@@ -37,6 +37,10 @@
 //   Recorded again in P9.2 on its tree (call 113), over P9.1's base (a copy of 3e4abc4, its unhashed signatures compared line by line
 //   with the tree's in all 48): the views, the theme classes and the mascot sign as before; the JSON tail has two named changes only,
 //   the Library's five sound records (the earthquake's sounds, 113 a) and the Ribeira Palace's Roofline and River parts (113 a).
+//   Recorded again in P9.3 on its tree (calls 114-115), over P9.2's base (a copy of 8ff1453, its unhashed signature compared part by
+//   part with the tree's): the views, the theme classes and the mascot sign as before; three named changes only: the Wall Life looks
+//   (#looks: the Living panel, the flow looks, depth layers, a sound, the carriage), the Library's hero and fixture records (#media, the
+//   Ready line) and the wall's and the palace's new uses with the palace's part palace_front (#world).
 // MUTATE=1: one reader skips its move (a section's start read as the raw field, not through pv): [same] turns red.
 const fs = require('fs'), path = require('path');
 const { chromium, labUrl } = require('./pw');

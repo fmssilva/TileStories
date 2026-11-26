@@ -49,7 +49,7 @@ D.wall.scenes=[{id:"quake1755",name:"The earthquake of 1755",place:"ribeira_pala
     {key:"cracks",name:"The cracks",at:{quick:[1.5,9],classic:[2,14],deep:[2,18]},min_s:6,flash_hz:0,
       full:"dark cracks with a light edge spread out from the palace along the tile grid",fun:"fewer cracks, the falling tiles leave their gaps",
       calm:"still 2: the cracks and the fall",reduced:"still 2",still:"the cracks drawn"},
-    {key:"fall",name:"The palace falls",at:{quick:[4,10],classic:[6,14],deep:[8,18]},min_s:5,flash_hz:0,part:"roofline",
+    {key:"fall",name:"The palace falls",at:{quick:[4,10],classic:[6,14],deep:[8,18]},min_s:5,flash_hz:0,part:"roofline",media:"media:h2_fall_video",
       full:"the palace's roofline drops behind its cover patch (a repaint of the gap), a dust cloud",fun:"tiles fall from the roofline like cards",
       calm:"still 2: the roofline gone, its cover patch",reduced:"still 2",still:"the roofline gone, its cover patch"},
     {key:"river",name:"The river",at:{classic:[12,26],deep:[16,36]},min_s:12,flash_hz:0,part:"river",layer:"water",versions:["expert"],

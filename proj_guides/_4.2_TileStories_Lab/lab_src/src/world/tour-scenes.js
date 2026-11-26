@@ -88,7 +88,12 @@ function twStep(id){var j=D.tour.guideSteps.findIndex(function(s){return s.id===
 /* wait until cond() holds (polled every 100 ms), at most ms: resolves with whether it held */
 function twUntil(cond,ms){var t0=performance.now();return new Promise(function(res){(function w(){var v=false;try{v=!!cond()}catch(e){}if(v)return res(true);if(performance.now()-t0>ms)return res(false);setTimeout(w,100)})()})}
 /* the world canvas's alpha at a phone point (0..255) */
-function twAlpha(x,y){var c=document.getElementById("world");if(!c)return-1;var q=c.width/ph.offsetWidth;return c.getContext("2d").getImageData(Math.round(x*q),Math.round(y*q),1,1).data[3]}
+/* how much the world layer darkens the wall at a phone point (0-255: its alpha when it paints black, 0 where it paints the wall's own
+   picture, as the flow looks do since round P9.3): the composite's brightness against the bare wall's under it */
+function twAlpha(x,y){var c=document.getElementById("world");if(!c)return-1;var q=c.width/ph.offsetWidth,d=c.getContext("2d").getImageData(Math.round(x*q),Math.round(y*q),1,1).data,a=d[3]/255;if(a<=0)return 0;
+  var im=LIFE.img;if(!im||!im.complete||!im.naturalWidth)return d[3];if(!TWSC.photo){TWSC.photo=document.createElement("canvas");TWSC.photo.width=im.naturalWidth;TWSC.photo.height=im.naturalHeight;TWSC.photo.getContext("2d").drawImage(im,0,0)}
+  var w=worldFromScreen(x,y),pl=D.wall.plane,px=Math.max(0,Math.min(im.naturalWidth-1,Math.round(w.x/pl.w*im.naturalWidth))),py=Math.max(0,Math.min(im.naturalHeight-1,Math.round(w.y/pl.h*im.naturalHeight))),b=TWSC.photo.getContext("2d").getImageData(px,py,1,1).data,
+    lum=function(v){return v[0]*0.299+v[1]*0.587+v[2]*0.114},L0=Math.max(1,lum(b)),L1=a*lum(d)+(1-a)*L0;return Math.round(Math.max(0,Math.min(1,1-L1/L0))*255)}
 /* the motion for a scene: "calm" (the motion level Calm), "reduced" (the visitor's Reduce Motion) or "" (as the phone) */
 function twMotion(m){D.app.theme.motion=scopeFull("D.app.theme.motion",m==="calm"?"calm":"follow");P.profile.motion=m==="reduced"?"reduced":"phone";LAB.phone.reduce=m==="reduced";applyTokens();emit("profileChanged","motion")}
 function twPutAll(r){var k=TWSC.k91||{};twMotion("");if(k.pol)D.app.effectPolicy.tour=k.pol;if(k.aud){P.profile.audience=k.aud;emit("profileChanged","audience")}if(k.up!=null)D.app.comfort.phoneUp=k.up;if(k.pts!=null)twPlace().world.onWall[1].points=k.pts;LAB.deviceTier=2;TWSC.k91=null;return twPut(r)}

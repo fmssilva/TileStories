@@ -937,3 +937,10 @@ What each test file in this folder checks, by the modules it covers. How to run 
   starting within one frame of the change and ringing 60 ms later, or right after the browser paints the change when that takes
   longer (the redrawn Editor's frame); Show each row's demo = Off. `MUTATE=1 node tests/test9n.js` drops
   the Specific Marker tab from the NO DEMO check: the checks named [every tab] turn red.
+- *Make media and the wall's file hosts* (`core/media`, `media/make`, `world/wall-hosts`, `media/make-scenes`, round P9.3):
+  `tests/test12s.js` (Node, 1 s) checks the record's pure rules: the AI record derived from make, the label rule (Animated with AI,
+  Reconstruction · AI), the four new checks, the quote, the providers' rights, the ladder and Make media's kinds (MUTATE: label, checks,
+  quote, ladder). `tests/test12t.js` checks the flow by real clicks (a use -> Make media for this use -> Generate: a job card in 2 clicks;
+  Add the files by a real file pick; a take on the wall; Approve: its label), 5.7 Authoring's rows, and Ask Azu's six scenes pressed in
+  the console (mm_make, mm_review, mm_video, mm_layers, mm_glb, mm_sound), the ✦ off the palace's marker after a tour stops (MUTATE:
+  flow, ladder, layers, sound, avoid).

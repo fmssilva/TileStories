@@ -1,40 +1,34 @@
-# Plan tracker: Lab round P9.2 (the earthquake v1 with sounds, a word per version, the tour's last fixes; call 113)
+# Plan tracker: Lab round P9.3 (Make media v0 and the hero hosts; calls 114, 115; study `_4.4` §9)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- P9.2". HEAD 3e4abc4 briefs it. Study `_4.3` §4 (d) D0-D3.
-Scratch: `...scratchpad\p92\`. Runs one at a time (free memory > 3 GB, CPU < 40 %, no stray node / Edge / bash test process). No git writes.
-Server 8642 stays up; "before" captures from a `git archive` of HEAD on 8644 (stopped by its port's pid). No self-test. No renders.
-Out: the gaiola's model, the portal / 360, D4, other scenes, new sound or voice generation, Unity, the FULL tier.
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- P9.3". HEAD 8ff1453 briefs it. Study `_4.4_Content_Generation_Study.md`.
+Scratch: `...scratchpad\p93\`. One heavy run at a time ACROSS TWO AGENTS (the `HEAVY_RUNNING` lock file, free memory > 3 GB,
+CPU < 40 %, no stray test process). No git writes. 8642 stays up; 8644 "before" copy stopped by its port's pid. Never write in
+`_4.2_TileStories_Lab/hero/` (the asset maker's): read it, wire H2 / H3 only when their `READY.json` exists. No paid generation.
 
-## Where it lives (world/ owns the wall; one home per feature)
-- `world/wall-moments.js` (pure, Node-tested; Unity `WallSceneDefinition`, `WallSceneRule`): the scene's six parts (rumble, cracks,
-  fall, river, fire, quiet) each timed per visit length in seconds (`at.{quick,classic,deep}`, `min_s`): a part that does not fit a
-  length is dropped, never sped up; versions (Expert: dust, fall, river, fire; Fun: 2 mm, tiles like cards, no river, no fire);
-  Quick and tier 0-1: the region, no water or fire; Calm / RM stills (before, cracks+fall, river, ash, rebuilt: 4 or 5); the sounds'
-  cues (`sc.sounds`: clip, part, at start / end, from where, volume); `sceneProblems` checks spans >= min_s, sounds' parts, 4-5 stills,
-  fire under 3 flashes a second. The one rule of a step's tapped word per version (`stepMomentOf`, `stepMomentMigrate`).
-- `world/wall-scene.js` (Unity `WallScene` Timeline + `WallSceneRunner`; sounds: Timeline Audio tracks of 3D `AudioSource`s at the
-  parts' world positions on the wall's mixer group): the drawing (cracks dark with a light edge spreading from the palace along the
-  grid; the roofline dropping behind its cover patch with dust; the river drawing back then rising over the quay with a scrolling
-  stripe "normal map"; the fire glow at 1.5 Hz, Expert); the sounds (Web Audio, a StereoPanner from the part's screen x; the guide's
-  mix: ducked under Azu's words as the music, the music ducked under the scene; Calm low; RM kept; mute / Settings' Sounds silence).
-- `world/places.js`: the palace's Roofline and the wall's River parts (roles `roofline`, `river`, boxes on the wall).
-- `../sfx/sounds.js` (new manifest, like `../music/tracks.js`), `core/media.js` (five `sound` records), `tools/publish.py`, `tools/serve.py` doc.
-- B: `mascot/expression.js` (Gesture row) + `world/step-onwall.js` (On the wall row): `gestureAt` / `onWallAt` = start | end | word,
-  the word per version `gestureWord` / `onWallWord` = {"<lang>|<audience>": N} (the line's own cell key: grows with its versions);
-  `core/scope.js` runs the migration on load; `guide/tour.js` g4's "river" in every version.
-- C: `world/pointing.js` + `world/world-tour.css` (pointers dimmed, under the balloon, never stepped off it), `core/effects.js` +
-  `tools/effects_check.js` (budget 15 approved; a scene's cost alone, said), `world/world-tour.js` (the Bead shows the step's icon
-  while Azu stands), `guide/tell-more.js` (the chip keeps off the told place's name: `tmChip.avoid` answered by world-tour).
-- Tests: test12q split (D): test12q keeps [rules] [onwall]+[word] [quake]+parts/sounds [lines] [editor]; test12r (new) takes [spot]
-  [life] [dock] [flip] + C's fixes. Console: tw_quake, tw_quake_calm extended; tw_word new.
+## Where it lives
+- `core/media.js` (pure, Node-tested; Unity `MediaRecord`, `MediaReadyRule`, `MediaQuoteRule`, `MediaLadderRule`): kinds video,
+  layers, sprite, text; fields role, files, format, fits, make, inputRights, fallback; `mediaAi` derived from `make`;
+  `mediaLabel` + "animated-ai"; `mediaProblems` + 4 checks; `MEDIA_PRICES` (dated), `mediaQuote`; `mediaRung` (the ladder);
+  `MEDIA_MAKE` (each Make media kind's declarations).
+- `media/make.js` + `make.css` (new; Unity `MediaMakeWindow`, `MediaJob`): + Make media (3.3.4) and Make media for this use (3.3.5),
+  one foldout of §4.2's steps, the quote line, Generate writes the job card (copy / download), Add the files (Draft takes), Review on
+  the wall (takes side by side on the region, the code twin toggle, the QA chips, Approve), 5.1's Review queue and chips, 5.7
+  Authoring v0 (providers, defaults, caps and spend, the style guide, prompt templates). `D.authoring` (account-wide, E6).
+- `world/wall-hosts.js` (new; each host names its Unity path): Living panel (`part:"video"`, stacked-alpha MP4 through the stage's
+  WebGL into the wall canvas: feather, grout re-laid, palette LUT, frame 0 crossfaded; Unity VideoPlayer -> RT -> Shader Graph), Depth
+  layers (`part:"layers"`, each layer at its cm through the camera's projection; Unity quads at z), a sound on a region (`part:"sound"`,
+  HRTF PannerNode; Unity AudioSource + Steam Audio), the agent's sprite sheet, H1's flow-map look (`part:"flow"`, Unity Shader Graph
+  flow map). The ladder file -> code twin -> still, one line saying which rung plays and why.
+- `media/model.js`: the wall slot takes a record and a clip (Unity glTFast + Animation). `world/wall-scene.js`: the fall track's choice
+  (code / the video / the GLB).
+- Fixtures (`assets/fixtures/`, committed, small): a 2 s stacked-alpha MP4, two PNG layers, a 3-frame sprite sheet, the arch with a clip.
 
 ## Steps
-- [x] A1 data: parts timed per length, versions, stills, sounds, River / Roofline parts; rules + sceneProblems
-- [x] A2 drawing: cracks, fall + dust, river, fire; stills
-- [x] A3 sounds: manifest, records, playback (pan, duck, calm, mute), publish
-- [x] A4 Editor rows (scene foldout: parts per length, sounds) + look (quake_sheet2)
-- [x] B word per version + migration + g4
-- [x] C1-C4 fixes + tour_fixes print
-- [x] E console scenes; test12q split/extend + MUTATE; test12r
-- [x] runs: test12q x2, test12p x2, test12r, test12o, test11l (re-recorded: two named changes), test12m; mutations
-- [x] maps, merge plan "P9.2 done", report
+- [x] A  the record shape and the label rule (core/media.js, library.js readers, STATE_MAP) + Node test (test12s [rules], MUTATE)
+- [x] C  the four hosts with fixtures + the ladder; H1 flow look
+- [x] B  Make media in place, the job card, Add the files, Review on the wall, the Review queue, Authoring v0
+- [x] D  H2 / H3 wired if READY (else Draft with fixtures); each record
+- [x] E  the ✦ label over the palace marker after a tour stops
+- [x] F  console scenes mm_make, mm_review, mm_video, mm_layers, mm_glb, mm_sound; test12s (feature file, MUTATE); prints
+- [x] runs alone twice: test12s, test12q, test12p; once: test12r, test12o, test11l
+- [x] maps (PROTOTYPE_STRUCTURE, README, STATE_MAP, MEDIA_MAP, EDITOR_INDEX changes in the report), the merge plan "P9.3 done"

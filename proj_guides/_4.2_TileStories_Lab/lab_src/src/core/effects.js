@@ -47,7 +47,7 @@ var EFFECT_KINDS={
   "marker effect": {name:"Marker looks · Marker effects",home:"2.4",surface:"wall",motion:"ambient loop",knobs:["period","strength","count","spread","dur","style"],at:"o",dur:"dur",strength:["strength"],looks:effectLib("marker effect")},
   "on tap":        {name:"On-tap looks",home:"1.3",surface:"screen",motion:"feedback",knobs:["focus","tag","place","actions","sheet","ask","on_wall","depth_cm","gap"],at:"o",looks:effectLib("on tap")},
   "model on wall": {name:"3D on the wall",home:"5.2",surface:"wall",motion:"transition",knobs:["rotate","zoom","rise","rise_s"],at:"o",looks:effectLib("model on wall")},
-  "wall life":     {name:"Wall Life looks",home:"5.2",surface:"wall",motion:"ambient loop",knobs:["part","sprite","count","speed_cm_s","size_cm","every_min_s","every_max_s","delay_s","edge","stay_s","hide_on_card","look","reveal","wipe_s","feather_cm","strength","subject","color","amp_cm","speed","cover","angle_deg","dur_s","interior","close_on_unfocus"],at:"o",strength:["strength","amp_cm"],looks:effectLib("wall life")},
+  "wall life":     {name:"Wall Life looks",home:"5.2",surface:"wall",motion:"ambient loop",knobs:["part","sprite","count","speed_cm_s","size_cm","every_min_s","every_max_s","delay_s","edge","stay_s","hide_on_card","look","reveal","wipe_s","feather_cm","strength","subject","color","amp_cm","speed","cover","angle_deg","dur_s","interior","close_on_unfocus","grout","palette_lock","cross_s","field","period_s","flow_cm","vol"],at:"o",strength:["strength","amp_cm","flow_cm"],looks:effectLib("wall life")},
   /* the mascot's gestures (P8.0, _3.9 §4): its looks are the Guide domain's library, D.guide.gestures (mascot/gestures.js), played only
      through the director (mascot/director.js); its motion kind "mascot" (play, play, still) */
   "gesture":       {name:"Mascot gestures",home:"7.1",surface:"mascot",motion:"mascot",knobs:["does","clip","bone","yaw_deg","pitch_deg","lean_deg","ease_s","travel","scale","sound","haptic","dur_s","still_t","weight","root_yaw_deg","tilt_deg","face_deg","in_view","arm","lift_px","crouch","bend_deg","look_s","tap1","tap2","drop"],at:"o",
@@ -69,12 +69,13 @@ var EFFECT_LABELS={from:"Comes from",dist:"Distance",dur:"Duration",ease:"Easing
   part:"Template",sprite:"Sprite",speed_cm_s:"Speed (cm/s)",size_cm:"Size (cm)",every_min_s:"Every, from (s)",every_max_s:"Every, to (s)",delay_s:"Delay (s)",edge:"Screen edge",stay_s:"Stays (s)",
   hide_on_card:"Hides on a card",look:"Look",reveal:"Reveal",wipe_s:"Wipe (s)",feather_cm:"Feather (cm)",subject:"Subject",color:"Colour",amp_cm:"Sway (cm)",cover:"Covers the panel",
   angle_deg:"Angle (°)",dur_s:"Duration (s)",interior:"Shows the inside",close_on_unfocus:"Closes with the card",
+  grout:"Grout re-laid",palette_lock:"Palette lock",cross_s:"Grows from the wall (s)",field:"Flow",period_s:"Flow cycle (s)",flow_cm:"Flow reach (cm)",vol:"Volume (%)",
   rotate:"Visitor may turn it",zoom:"Visitor may zoom",rise:"Appears",rise_s:"Rise (s)",
   does:"Does",clip:"Clip",bone:"Bone",yaw_deg:"Turn left or right (°)",pitch_deg:"Turn up or down (°)",lean_deg:"Lean (°)",tilt_deg:"Tips (°)",lift_px:"Lift over (px)",bend_deg:"Bend (°)",weight:"How much of the clip",ease_s:"Eases in (s)",travel:"Travel",scale:"Scale",
   sound:"Sound",haptic:"Haptic"};
 /* a choice knob's values in words, declared with the knobs (call 53 d: Library › 5.2's Wall Life looks read "Particles", never "particles") */
-var EFFECT_VALUES={does:{pose:"A pose from code",clip:"A clip"},bone:{head:"The head",body:"The body"},travel:{none:"None"},part:{repaint:"Repaint",flat:"Flat animation",hinged:"Hinged panel",agent:"A figure passing",particles:"Particles",guest:"Screen guest"},
-  sprite:{birds:"Birds",tram:"Tram"},rise:{none:"Stands there",rise:"Rises from the tiles",fade:"Fades in"},subject:{curtain:"Curtain"},look:{night:"Night"},reveal:{brush:"Brush stroke"},edge:{right:"Right",left:"Left"}};
+var EFFECT_VALUES={does:{pose:"A pose from code",clip:"A clip"},bone:{head:"The head",body:"The body"},travel:{none:"None"},part:{repaint:"Repaint",flat:"Flat animation",hinged:"Hinged panel",agent:"A figure passing",particles:"Particles",guest:"Screen guest",video:"Living panel",layers:"Depth layers",flow:"Flow (code)",sound:"A sound on a region"},
+  sprite:{birds:"Birds",tram:"Tram",ship:"Ship",carriage:"Carriage"},field:{clouds:"Clouds drifting",water:"Water flowing"},rise:{none:"Stands there",rise:"Rises from the tiles",fade:"Fades in"},subject:{curtain:"Curtain"},look:{night:"Night"},reveal:{brush:"Brush stroke"},edge:{right:"Right",left:"Left"}};
 /* a knob's word label (its path for a nested one) */
 function effectLabel(path){return EFFECT_LABELS[path]||EFFECT_LABELS[path.split(".").pop()]||path}
 /* a knob's value in words (its declared word, else the value as it is: a number, a colour) */
@@ -209,6 +210,19 @@ D.effects={looks:[
   {id:"wl_ships",name:"Ships at the quay",kind:"wall life",o:{part:"agent",sprite:"ship",size_cm:6,speed_cm_s:1,every_min_s:8,every_max_s:14},calm:{speed_cm_s:0.6},reduced:"still",still:"the ship standing at the quay",cost:"medium",cue:"step"},
   {id:"wl_curtain",name:"Curtain in the wind",kind:"wall life",o:{part:"flat",subject:"curtain",color:[243,230,200],amp_cm:1.2,speed:1,cover:true},calm:"still",reduced:"still",still:"a still frame",cost:"light",cue:"view"},
   {id:"wl_night",name:"Night repaint",kind:"wall life",motion:"transition",o:{part:"repaint",look:"night",reveal:"brush",wipe_s:2.4,feather_cm:2,strength:0.9,delay_s:0},calm:"same",reduced:{wipe_s:0},still:"the repainted panel, shown at once",cost:"heavy",cue:"view"},
+  /* round P9.3 (calls 114-115, study _4.4 §4.1, §9.5): the templates that play a file (world/wall-hosts.js), each falling down the
+     ladder to its code twin and its still (core/media.js mediaRung). The Living panel: a stacked-alpha video on a region (frame 0 the
+     wall, feathered, the grout re-laid, the palette locked), its code twin a flow look; the flow looks (H1: the sky and the river
+     breathing, a flow map on the wall's own picture that loops with no seam over 60 s; the code twin every video is judged against);
+     the depth layers (each layer at its cm off the wall: true parallax as the phone moves; flat under Reduce Motion); a sound on a
+     region (an HRTF panner at the region: not motion, kept under Reduce Motion, low at Calm); the carriage (a figure passing, its code
+     sprite the twin of a sprite-sheet record) */
+  {id:"wl_living",name:"Living panel",kind:"wall life",o:{part:"video",feather_cm:2,grout:true,palette_lock:0.6,cross_s:0.6},calm:"same",reduced:"still",still:"the panel as it is (frame 0 is the wall)",cost:"heavy",cue:"view"},
+  {id:"wl_flow_sky",name:"The sky breathes",kind:"wall life",o:{part:"flow",field:"clouds",period_s:6,flow_cm:0.8,feather_cm:4,grout:true,palette_lock:0.15},calm:{flow_cm:0.4},reduced:"still",still:"the sky as it is",cost:"medium",cue:"view"},
+  {id:"wl_flow_river",name:"The river flows",kind:"wall life",o:{part:"flow",field:"water",period_s:4,flow_cm:0.35,feather_cm:3,grout:true,palette_lock:0.15},calm:{flow_cm:0.18},reduced:"still",still:"the river as it is",cost:"medium",cue:"view"},
+  {id:"wl_layers",name:"Depth layers",kind:"wall life",o:{part:"layers",feather_cm:1},calm:"same",reduced:"same",still:"the layers flat on the wall",cost:"medium",cue:"view"},
+  {id:"wl_sound",name:"A sound on a region",kind:"wall life",o:{part:"sound",vol:70},calm:"same",reduced:"same",still:"the sound as it is (a sound is not motion)",cost:"light",cue:"view"},
+  {id:"wl_carriage",name:"A carriage crosses",kind:"wall life",o:{part:"agent",sprite:"carriage",size_cm:5,speed_cm_s:2,every_min_s:10,every_max_s:18},calm:{speed_cm_s:1.5},reduced:"still",still:"hidden (a repeating row always hides)",cost:"medium",cue:"view"},
   {id:"wl_window",name:"Window opens",kind:"wall life",motion:"transition",o:{part:"hinged",angle_deg:70,dur_s:0.9,interior:true,close_on_unfocus:true},calm:"same",reduced:{dur_s:0},still:"the window shown open",cost:"medium",cue:"focus"},
   /* 3D on the wall (merge P5.1, MEDIA_MAP §2.1, X13): the model of a place's 3D Model block standing at the place. It turns by a drag,
      yaw only and upright, and it stays at its place (fixed rules); Visitor may zoom (Off by default, call 14: the visitor walks closer)
@@ -225,8 +239,13 @@ D.app.effectPolicy={showcase:1,loops:3,tour:"dim"};
 /* the wall's own Media here on the wall (Places › The wall › On the wall, 3.1): W's two rows (each place's own: world/places.js); the
    wall's budget in cost points (3.1): every use on the wall counts, effectWallUses; a scene its own alone */
 D.wall.onWall=[{id:"ow1",name:"Birds over the roofs",look:"wl_birds",intensity:"normal",placement:{anchor:"the roofs"},cue:"view"},
-  {id:"ow2",name:"Mascot peek",look:"wl_guest",intensity:"normal",placement:{anchor:"the screen's right edge"},cue:"view"}];
+  {id:"ow2",name:"Mascot peek",look:"wl_guest",intensity:"normal",placement:{anchor:"the screen's right edge"},cue:"view"},
+  /* round P9.3: H1's sky (the flow look on the sky row, study §6) and the carriage at the left (its sprite cycle, H3) */
+  {id:"ow3",name:"The sky breathes",look:"wl_flow_sky",intensity:"normal",placement:{anchor:"the sky row",box:[0,0,640,115]},cue:"view"},
+  {id:"ow4",name:"The carriage",look:"wl_carriage",intensity:"normal",media:"media:h3_carriage_cycle",placement:{anchor:"the quay at the left",box:[2,332,64,352],path:[[42.75,352],[2,352]]},cue:"view"}];
 /* 15 (the developer, call 113 d): W's six Wall Life uses (one per template) cost 12, the Ribeira Palace's 3D on the wall (light) 1 and
    its Ships at the quay (medium, played only at a tour step's moment) 2. A scene (world/wall-moments.js) counts its own cost alone, never
-   added to the uses': it suspends the rest while it plays (tools/effects_check.js says each scene's cost) */
-D.wall.budget=15;
+   added to the uses': it suspends the rest while it plays (tools/effects_check.js says each scene's cost). PROPOSED 25 (round P9.3, a
+   question for the developer): the hero tests' uses add 10: the sky (medium 2), the river's Living panel (heavy 4), the palace's depth
+   layers (medium 2), the carriage (medium 2) */
+D.wall.budget=25;

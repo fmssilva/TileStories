@@ -1,0 +1,45 @@
+{
+ "what": "Higher-resolution photos of the Grande Panorama de Lisboa (Grande Vista de Lisboa, c. 1700, Museu Nacional do Azulejo), section around the Igreja de Sao Paulo: the section the Lab's wall photo shows",
+ "checked": "2026-11-26, on each file page via the Commons API (extmetadata + the page's licence template)",
+ "files": [
+  {
+   "file": "commons_51193736496.jpg",
+   "commons_title": "File:Museu do Azulejo - Lisboa - Portugal (51193736496).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Museu_do_Azulejo_-_Lisboa_-_Portugal_(51193736496).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Museu_do_Azulejo_-_Lisboa_-_Portugal_%2851193736496%29.jpg",
+   "size_px": [3820, 2100],
+   "sha1": "684340bebe6482d9d82d23017628c1502cbcfed7",
+   "author": "Vitor Oliveira from Torres Vedras, Portugal (Flickr: Portuguese_eyes)",
+   "date": "2019-12-25",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "attribution": "Photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons",
+   "covers_lab_px": "x 553-1280, fully from x 585 (all heights): the palace front, the Roofline part, the twin-tower church",
+   "detail_over_lab_photo": "about 2.0x"
+  },
+  {
+   "file": "commons_50043934777.jpg",
+   "commons_title": "File:Museu do Azulejo - Lisboa - Portugal (50043934777).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Museu_do_Azulejo_-_Lisboa_-_Portugal_(50043934777).jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Museu_do_Azulejo_-_Lisboa_-_Portugal_%2850043934777%29.jpg",
+   "size_px": [3798, 1850],
+   "sha1": "0f00374b8f505946f458b1d7b73e21e028a67af0",
+   "author": "Vitor Oliveira from Torres Vedras, Portugal (Flickr: Portuguese_eyes)",
+   "date": "2019-12-26",
+   "licence": "CC BY-SA 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "attribution": "Photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons",
+   "covers_lab_px": "x 0-405, fully to x 376 (all heights): the left of the wall, the carriage",
+   "detail_over_lab_photo": "about 1.7x"
+  }
+ ],
+ "licence_note": "No public-domain or CC0 photo of this section exists on Commons. The one CC0 photo of the panorama (File:Museu Nacional do Azulejo, Lisbon, townscape azulejo.jpg) shows the Belem end, not this section; the museum-style crops 'X (Grande Panorama de Lisboa, MNAz).png' are CC BY-SA 4.0 and cover only small parts (Igreja de Sao Paulo at ~7.8x over Lab x 934-1343). CC BY-SA 2.0 is a free licence: use with the attribution above, and any adapted image we publish (crops, layers, the fall's texture) is shared under CC BY-SA too. The tile panel itself (c. 1700) is public domain. Fine for the prototype; the shipped wall uses the developer's own photos (call 115 d).",
+ "registration": {
+  "file": "registration.json",
+  "method": "OpenCV SIFT (20k features, ratio 0.72) + RANSAC homography (3 px), refit on the inliers; then a dense DIS optical-flow refinement (smoothed, max 8 px at 2x) against the Lab photo",
+  "residual": "51193736496: 1650 inliers, RMS 1.17 Lab px; 50043934777: 693 inliers, RMS 1.14 Lab px (before the flow refinement)",
+  "mosaic": "registered_2x.jpg: 2560 x 1766 = the Lab photo's frame at 2x. Inside each photo's coverage: the Lab photo's colours and tones (upscaled) plus the Commons photo's fine luminance detail (high-pass at sigma 2, dark ink kept, glare clipped). Outside (Lab x 405-553, blended over 376-405 and 553-585): the Lab photo upscaled only. Every hero output is cut from this mosaic, so it sits in the Lab photo's pixel coordinates.",
+  "overlay_check": "registration_overlay.jpg: top, the mosaic with the Lab photo's edges in red and each photo's coverage in green; bottom, a 64 px checkerboard of the mosaic and the Lab photo"
+ },
+ "lab_photo": "lab_src/assets/wall/lisbon_1755.jpg (1280 x 883, credited (c) DDF/IMC, I.P.; a stand-in that never ships)"
+}

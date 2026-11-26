@@ -1,0 +1,143 @@
+{
+ "asset": "H3 · the palace in depth layers + a walking carriage",
+ "status": "ready",
+ "made": "2026-11-26",
+ "depth_layers": {
+  "spec": "H3/layers.json",
+  "crop_lab_px": {
+   "x0": 560,
+   "y0": 200,
+   "x1": 1000,
+   "y1": 883
+  },
+  "px_per_lab_px": 2,
+  "layers": [
+   {
+    "order": 0,
+    "name": "sky",
+    "depth_cm": 0.0,
+    "box_lab_px": {
+     "x0": 560,
+     "y0": 200.0,
+     "x1": 1000,
+     "y1": 883.0
+    },
+    "path": "H3/layer_0_sky.png",
+    "bytes": 2220137
+   },
+   {
+    "order": 1,
+    "name": "far_city",
+    "depth_cm": 1.2,
+    "box_lab_px": {
+     "x0": 560,
+     "y0": 218.0,
+     "x1": 1000,
+     "y1": 658.0
+    },
+    "path": "H3/layer_1_far_city.png",
+    "bytes": 1287341
+   },
+   {
+    "order": 2,
+    "name": "palace",
+    "depth_cm": 2.6,
+    "box_lab_px": {
+     "x0": 560,
+     "y0": 596.0,
+     "x1": 1000,
+     "y1": 724.0
+    },
+    "path": "H3/layer_2_palace.png",
+    "bytes": 416779
+   },
+   {
+    "order": 3,
+    "name": "quay",
+    "depth_cm": 4.0,
+    "box_lab_px": {
+     "x0": 560,
+     "y0": 684.0,
+     "x1": 1000,
+     "y1": 883.0
+    },
+    "path": "H3/layer_3_quay.png",
+    "bytes": 620756
+   }
+  ],
+  "grout_overlay": {
+   "box_lab_px": {
+    "x0": 560,
+    "y0": 200,
+    "x1": 1000,
+    "y1": 883
+   },
+   "draw": "last, on top of every layer, never offset: the tile grid stays fixed on the wall while the painting moves behind the glaze",
+   "path": "H3/grout_overlay.png",
+   "bytes": 247120
+  },
+  "preview": {
+   "note": "left: the cut lines (red skyline, green far city | palace, blue palace | quay); middle and right: the layers offset by half their depth in cm each way (about a 27 degree view), grout on top",
+   "path": "H3/layers_preview.png",
+   "bytes": 2136860
+  },
+  "how_to_draw": "back to front by order, each layer offset by the camera at its depth_cm (the sky layer is the wall, 0 cm, opaque), then the grout overlay unshifted on top; feather or mask the crop's left and right edges, where a shifted layer ends",
+  "how_made": [
+   "the crop Lab x 560-1000, y 200-883 of the registered 2x mosaic (source/registered_2x.jpg)",
+   "the tile grid found (morphological black-hat + projection peaks, each grout line traced) and taken out of the painting by OpenCV inpainting (Telea); the grid comes back as one overlay that never moves",
+   "Depth Anything V2 Small (ONNX, CPU, Apache-2.0). On the raw crop it reads the real tile surface (the photo's tilt and each tile's bulge), not the painted scene; on the grout-free, light-flattened crop it gives a far-to-near gradient, whose mean per band set the depths 0 / 1.2 / 2.6 / 4.0 cm",
+   "the cuts: hand polylines along the roofs (the skyline snapped to the ink per column), since the depth map has no object edges; SAM was not installed (a hand cut along the roofs is cleaner on a painted townscape than a depth threshold)",
+   "the holes behind each layer: its own painting mirrored 40 Lab px under its lower edge (softened as it goes), OpenCV inpainting (Telea) where a thin layer runs out of its own pixels"
+  ]
+ },
+ "carriage": {
+  "spec": "H3/sprite.json",
+  "sheet": {
+   "path": "H3/carriage_sheet.png",
+   "bytes": 126040
+  },
+  "cutout": {
+   "path": "H3/carriage_cutout.png",
+   "bytes": 31811
+  },
+  "cover": {
+   "path": "H3/carriage_cover.png",
+   "bytes": 19935
+  },
+  "preview": {
+   "path": "H3/carriage_preview.png",
+   "bytes": 754902
+  },
+  "frames": 4,
+  "fps": 8,
+  "frame_size_px": [
+   164,
+   77
+  ],
+  "px_per_lab_px": 2,
+  "box_lab_px": {
+   "x0": 44.5,
+   "y0": 665.5,
+   "x1": 126.5,
+   "y1": 704.0
+  },
+  "facing": "left (the horse leads to the left): move it along the quay toward -x",
+  "cover_note": "the wall with the carriage inpainted away (OpenCV Telea); draw it over the box while the sprite travels, so the carriage is not seen twice",
+  "how_made": "cut from the registered 2x mosaic (the left Commons photo, ~1.7x over the Lab photo) with a hand polygon trimmed to the ink; four hand warps of the cut-out (the coach rocks on its springs, the horse's legs swing in opposite phases, the head nods, the wheels turn 12 degrees a frame); the cover is OpenCV inpainting (Telea) of its place"
+ },
+ "source": {
+  "photos": [
+   "Wikimedia Commons, File:Museu do Azulejo - Lisboa - Portugal (51193736496).jpg (the layers)",
+   "File:Museu do Azulejo - Lisboa - Portugal (50043934777).jpg (the carriage)"
+  ],
+  "author": "Vitor Oliveira (Flickr: Portuguese_eyes)",
+  "licence": "CC BY-SA 2.0",
+  "attribution": "Photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons (Grande Panorama de Lisboa, Museu Nacional do Azulejo)",
+  "registered_to": "lab_src/assets/wall/lisbon_1755.jpg",
+  "see": "source/SOURCE.json"
+ },
+ "ai_used": true,
+ "ai_what": "Depth Anything V2 Small set the layers' depths (an analysis model; it generated no pixels). Every pixel is the painting's own, cut, mirrored or inpainted by OpenCV.",
+ "label_rule": "brings what is there to life, so per call 115 e the label is 'Animated with AI' if the developer counts a depth-estimation model as AI use; with hand-set depths (the same values) it is plain motion with no label. The carriage is hand-warped: no AI, no label (it is the painting's own figure moving). Never 'Reconstruction' (nothing lost is shown).",
+ "unity_path": "layers: quads at z offsets under the wall root (true parallax), the grout as a top quad at z 0; carriage: SpriteRenderer flipbook (or 2D Animation) on a Spline Animate path, the cover as a patch quad"
+}

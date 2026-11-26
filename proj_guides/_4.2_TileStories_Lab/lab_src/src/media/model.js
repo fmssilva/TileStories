@@ -170,6 +170,31 @@ on("camPaint.after",function(){if(ph.querySelector("[data-m3dwall]"))modelWallPl
 /* the state for the tests and the Editor: each place's model on the wall, its rise and why a host shows its fallback */
 function modelNow(){return{parses:STAGE.parses,renders:STAGE.renders,why:MODEL_WHY,rise:MODEL_RISE,state:MODEL_STATE,wall:modelWallUses().map(function(w){return{place:w.p.id,look:w.u.look,form:w.r.fx.form}})}}
 
+/* ----- a GLB on a part with its clip (round P9.3, study _4.4 §9.5): the wall slot takes a record and a clip name (the scene's fall
+   track: H2's Blender roofline as a GLB), drawn by the stage into the wall's canvas over a box, its clip at t seconds (once, held at its
+   end). Its rest box is fitted into the box, standing on the box's foot, seen straight on (orthographic: the wall's own view). The bytes:
+   the file over this computer's server, else its .glb.js (build.py). Unity: glTFast + its Animation clip, the wall's mesh as occluder ----- */
+var MODEL_CLIPS={},MODEL_CLIP_NOW={};
+function modelClipBytes(rec){var u=mediaUrl(rec);return fetch(u).then(function(r){if(!r.ok)throw new Error(u+": "+r.status);return r.arrayBuffer()}).catch(function(){return az3dBytes({id:u.split("/").pop().replace(/\.glb$/,""),glb:u})})}
+function modelClipScene(rec){return MODEL_CLIPS[rec.id]||(MODEL_CLIPS[rec.id]=stageLib().then(function(){return modelClipBytes(rec)}).then(function(buf){return new Promise(function(res,rej){new STAGE.GLTF().parse(buf,"",res,rej)})}).then(function(g){
+    var T=STAGE.T,sc=new T.Scene();sc.add(new T.HemisphereLight(0xffffff,0x8a7a66,1.6));var d=new T.DirectionalLight(0xffffff,1.2);d.position.set(-1,2,3);sc.add(d);sc.add(g.scene);
+    var clips={};(g.animations||[]).forEach(function(c){clips[c.name]=c});return{sc:sc,box:new T.Box3().setFromObject(g.scene),mixer:new T.AnimationMixer(g.scene),clips:clips,cam:new T.OrthographicCamera(-1,1,1,-1,-100,100),act:null,clip:null,cv:document.createElement("canvas")}})
+  .catch(function(e){delete MODEL_CLIPS[rec.id];throw e}))}
+/* draw a model record over box b (wall units) of the wall canvas, its clip at t s; returns its state {state, why, clip, t, dur, drawn} */
+function modelClipDraw(e,rec,clip,t,b){var CS=MODEL_CLIP_NOW[rec.id]||(MODEL_CLIP_NOW[rec.id]={state:"loading",why:"",drawn:0});
+  if(!CS.p&&!isSelfTest())CS.p=modelClipScene(rec).then(function(M){CS.M=M;CS.state="ready";worldKick()}).catch(function(err){CS.state="failed";CS.why=String(err&&err.message||err)});
+  if(!CS.M)return CS;var M=CS.M,T=STAGE.T;
+  if(M.clip!==clip){M.mixer.stopAllAction();M.act=M.clips[clip]?M.mixer.clipAction(M.clips[clip]):null;if(M.act){M.act.setLoop(T.LoopOnce,1);M.act.clampWhenFinished=true;M.act.play()}M.clip=clip}
+  var dur=M.act?M.act.getClip().duration:0;M.mixer.setTime(Math.max(0,Math.min(dur-1e-3,t)));
+  var sz=M.box.getSize(new T.Vector3()),c=M.box.getCenter(new T.Vector3()),bw=b.x1-b.x0,bh=b.y1-b.y0,s=Math.max(sz.x/bw,sz.y/bh),f=rec.fits||{},pl=D.wall.plane;
+  // registered on the wall (fits.origin in wall units, the model in cm: +x right, +y up, the wall at z 0): the box's frame in cm;
+  // else (a fixture) its rest box fitted into the box, standing on its foot
+  if(f.origin&&f.units==="cm"){var u=1/pl.pxcm;M.cam.left=(b.x0-f.origin[0])*u;M.cam.right=(b.x1-f.origin[0])*u;M.cam.top=(f.origin[1]-b.y0)*u;M.cam.bottom=(f.origin[1]-b.y1)*u}
+  else{M.cam.left=c.x-bw*s/2;M.cam.right=c.x+bw*s/2;M.cam.bottom=M.box.min.y;M.cam.top=M.box.min.y+bh*s}
+  M.cam.position.set(0,0,Math.max(10,M.box.max.z+10));M.cam.near=-100;M.cam.far=200;M.cam.updateProjectionMatrix();
+  var k=e.sc*e.dpr,w=Math.max(2,Math.min(768,Math.round(bw*k))),h=Math.max(2,Math.min(768,Math.round(bh*k)));if(M.cv.width!==w||M.cv.height!==h){M.cv.width=w;M.cv.height=h}
+  stageDraw(M.cv,M.sc,M.cam);e.ctx.drawImage(M.cv,b.x0,b.y0,bw,bh);CS.drawn++;CS.clip=M.act?clip:"";CS.t=Math.round(Math.min(dur,t)*100)/100;CS.dur=dur;WORLD.busy=true;return CS}
+
 /* ----- the Editor: the place's 3D, in its block's foldout on Places › 3.3.7 (its one configuration; the card's block, On tap and the wall read it) ----- */
 COMP["pl:m3d"]=["Places","Media"];
 blockMediaDef("model_3d","pl:m3d",function(b0,i0){var i=b0&&b0.kind==="model_3d"?i0:-1;if(i<0)D.poi.card.forEach(function(b,j){if(i<0&&b.kind==="model_3d")i=j});   /* drawn in its block's foldout (3.3.7, P6.5): that block */

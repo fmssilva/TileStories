@@ -12,9 +12,26 @@
    the build's media check (tools/media_check.js) warns in the Lab and fails a published build (python build.py --published).
    Edited on the Library tab (5.1 All media, the one home: media/library.js, with the phone's label and How we know); 3.3.4 and the
    uses link to it. This file is the records and their pure rules only (tools/media_check.js runs it in Node).
-   Unity: MediaRecord entries in the wall's MediaLibrary asset (PROPOSED), MediaRef (a `media:<id>` string field), MediaReadyRule (the
-   build check), ReconstructionLabelView. */
-var MEDIA_KINDS={picture:"Picture",model:"3D model",panorama:"360 panorama",voice:"Voice set",music:"Music track",sound:"Sound effect",stand:"Camera stand-in",scene:"Wall scene"};
+   Round P9.3 (calls 114-115, study _4.4 §4.3-§4.7): one record shape for every source (upload, generate, Blender, code, capture, stock):
+   its role on the wall, its files per target, its format, how it fits the wall (the box, frame 0, the feather, the grout, the palette),
+   how it was made (make: the tool, model and version, the inputs, the prompt, the takes, the cost, the job, the human steps), the rights
+   of its inputs and its code twin (fallback). Its AI record is derived from make (never typed: mediaAi). The label adds "Animated with
+   AI" for a file that brings the real wall to life (call 115 e). mediaProblems adds four checks (a generated record with inputs of
+   unknown rights, a moving wall file with no code twin, a reconstruction with no How we know, a box outside the wall). The prices
+   (MEDIA_PRICES, dated) and the quote (mediaQuote), the providers' licence facts (mediaGenAllowed), the ladder (mediaRung: the file, its
+   code twin, its still) and the Make media kinds (MEDIA_MAKE, media/make.js draws the flow) are pure rules here.
+   Unity: MediaRecord entries in the wall's MediaLibrary asset (PROPOSED: the fields above), MediaRef (a `media:<id>` string field),
+   MediaReadyRule (the build check), MediaQuoteRule, MediaLadderRule, ReconstructionLabelView. */
+var MEDIA_KINDS={picture:"Picture",video:"Video",layers:"Depth layers",sprite:"Sprite sheet",model:"3D model",panorama:"360 panorama",voice:"Voice set",music:"Music track",sound:"Sound effect",text:"Guide lines",stand:"Camera stand-in",scene:"Wall scene"};
+/* what a record does on the wall (its role): the living panel, an epoch repaint, a cover patch, a cut-out, a mask, one of the depth
+   layers, a sound bed, a one-shot, a keyframe, a golden frame of the style guide, a scene's effect clip (the fall, the dust) */
+var MEDIA_ROLES=[["","(none)"],["living","Living panel"],["repaint","Repaint"],["cover","Cover patch"],["cutout","Cut-out"],["mask","Mask"],["layer","Depth layers"],["bed","Sound bed"],["oneshot","One-shot"],["keyframe","Keyframe"],["golden","Golden frame"],["effect","A scene's effect clip"]];
+/* how a record was made (make.how): its AI record follows (mediaAi) */
+var MEDIA_HOW=[["upload","Upload"],["generate","Generate (AI)"],["blender","Blender"],["code","Code"],["capture","Capture"],["stock","Stock"]];
+/* the rights of a record's inputs (study §4.5 rule 2: a provider is offered only for inputs whose rights allow it; unknown blocks uploads) */
+var MEDIA_RIGHTS=[["own","Our own"],["pd","Public domain"],["open","An open licence (credited)"],["partner","A partner, with written leave"],["unknown","Unknown"]];
+/* the kinds that play on the wall in place of a code look: a moving file of these needs its code twin (the ladder's second rung) */
+var MEDIA_TWIN_KINDS=["video","layers","sprite"];
 var MEDIA_REVIEW=[["draft","Draft"],["review","In review"],["approved","Approved"]];
 var MEDIA_TIERS=[["essential","Essential"],["full","Full"],["showcase","Showcase"],["none","Not in a pack"]];
 var MEDIA_SURE=[["high","High"],["medium","Medium"],["low","Low"]];
@@ -22,27 +39,27 @@ var MEDIA_SURE=[["high","High"],["medium","Medium"],["low","Low"]];
    third (D.poi.card's Timeline, POINTS' t_time): mediaRefs reads both */
 var MEDIA_FIELDS=["img","imgs","before","after","pic","pic2","model","pano","still","media"];
 var COMMONS="https://commons.wikimedia.org/wiki/File:";
-function mRec(o){return Object.assign({size:0,home:"pois/painting",source:{by:"",from:"",url:""},licence:"",credit:T("",""),ai:{used:false,tool:"",prompt:"",when:""},
-  caption:T("",""),evidence:{kind:"record",sure:"high",how:T("","")},lods:[],moves:false,still:"",review:"approved",tier:"full",focus:[50,50]},o)}
+function mRec(o){return Object.assign({size:0,home:"pois/painting",source:{by:"",from:"",url:""},licence:"",credit:T("",""),make:{how:"upload"},inputRights:"unknown",role:"",
+  files:null,format:null,fits:null,fallback:"",caption:T("",""),evidence:{kind:"record",sure:"high",how:T("","")},lods:[],moves:false,still:"",review:"approved",tier:"full",focus:[50,50]},o)}
 D.media=[
   mRec({id:"paco_hero",kind:"picture",caption:T("The Terreiro do Paço in 1662","O Terreiro do Paço em 1662"),name:"Terreiro do Paço in 1662",file:"assets/paco_hero.jpg",size:48698,tier:"essential",
-    source:{by:"Dirk Stoop",from:"Wikimedia Commons",url:COMMONS+"Terreiro_do_Pa%C3%A7o_em_1662.jpg"},licence:"Public domain",credit:T("Dirk Stoop, c. 1662","Dirk Stoop, c. 1662"),
+    source:{by:"Dirk Stoop",from:"Wikimedia Commons",url:COMMONS+"Terreiro_do_Pa%C3%A7o_em_1662.jpg"},licence:"Public domain",inputRights:"pd",credit:T("Dirk Stoop, c. 1662","Dirk Stoop, c. 1662"),
     evidence:{kind:"record",sure:"high",how:T("A painting made in 1662, while the palace stood: the river front as Dirk Stoop saw it.","Uma pintura de 1662, quando o paço existia: a frente ribeirinha como Dirk Stoop a viu.")}}),
   mRec({id:"paco_gallery_1",kind:"picture",caption:T("A painting of the square with the palace and its corner tower by the river","Uma pintura da praça com o paço e o seu torreão junto ao rio"),name:"Royal procession, 23 April 1662",file:"assets/paco_gallery_1.jpg",size:52533,tier:"essential",
-    source:{by:"Unknown",from:"Wikimedia Commons",url:COMMONS+"Cortejo_Real_no_Terreiro_do_Pa%C3%A7o,_23_de_Abril_de_1662.png"},licence:"Public domain",credit:T("Anonymous, 1662","Anónimo, 1662"),
+    source:{by:"Unknown",from:"Wikimedia Commons",url:COMMONS+"Cortejo_Real_no_Terreiro_do_Pa%C3%A7o,_23_de_Abril_de_1662.png"},licence:"Public domain",inputRights:"pd",credit:T("Anonymous, 1662","Anónimo, 1662"),
     evidence:{kind:"record",sure:"high",how:T("A print of the royal procession of 1662 in the square, made at the time.","Uma gravura do cortejo real de 1662 na praça, feita na época.")}}),
   mRec({id:"paco_gallery_2",kind:"picture",caption:T("An engraving of the ruins the earthquake left","Uma gravura das ruínas que o terramoto deixou"),name:"Ruins of the Ópera do Tejo, 1757",file:"assets/paco_gallery_2.jpg",size:112843,
-    source:{by:"Jacques Philippe Le Bas",from:"Wikimedia Commons",url:COMMONS+"Ruinas_da_%C3%93pera_do_Tejo_ap%C3%B3s_o_Terramoto_de_1755_-_Jacques_Philippe_Le_Bas,_1757.png"},licence:"Public domain",credit:T("Jacques Philippe Le Bas, 1757","Jacques Philippe Le Bas, 1757"),
+    source:{by:"Jacques Philippe Le Bas",from:"Wikimedia Commons",url:COMMONS+"Ruinas_da_%C3%93pera_do_Tejo_ap%C3%B3s_o_Terramoto_de_1755_-_Jacques_Philippe_Le_Bas,_1757.png"},licence:"Public domain",inputRights:"pd",credit:T("Jacques Philippe Le Bas, 1757","Jacques Philippe Le Bas, 1757"),
     evidence:{kind:"record",sure:"high",how:T("An engraving of the ruins two years after the earthquake.","Uma gravura das ruínas dois anos depois do terramoto.")}}),
   mRec({id:"paco_gallery_3",kind:"picture",caption:T("A drawing of fireworks over a garden laid out on the square","Um desenho de fogo de artifício sobre um jardim desenhado na praça"),name:"The palace front and garden, 1687",file:"assets/paco_gallery_3.jpg",size:125714,focus:[50,47],
-    source:{by:"João dos Reis",from:"Wikimedia Commons",url:COMMONS+"Fogo_artif%C3%ADcio_representado_no_terreno_do_Pa%C3%A7o.jpg"},licence:"Public domain",credit:T("João dos Reis, 1687","João dos Reis, 1687"),
+    source:{by:"João dos Reis",from:"Wikimedia Commons",url:COMMONS+"Fogo_artif%C3%ADcio_representado_no_terreno_do_Pa%C3%A7o.jpg"},licence:"Public domain",inputRights:"pd",credit:T("João dos Reis, 1687","João dos Reis, 1687"),
     evidence:{kind:"record",sure:"high",how:T("A print of fireworks in the palace square, made in 1687.","Uma gravura de fogo de artifício na praça do paço, de 1687.")}}),
   mRec({id:"paco_before_1755",kind:"picture",caption:T("The palace as it looked before 1755","O paço tal como era antes de 1755"),name:"The square before the 1755 earthquake",file:"assets/paco_before_1755.jpg",size:87337,tier:"essential",
-    source:{by:"Unknown",from:"Wikimedia Commons",url:COMMONS+"Terreiro_do_Pa%C3%A7o_antes_do_Terramoto_de_1755.png"},licence:"Public domain",credit:T("Anonymous","Anónimo"),
+    source:{by:"Unknown",from:"Wikimedia Commons",url:COMMONS+"Terreiro_do_Pa%C3%A7o_antes_do_Terramoto_de_1755.png"},licence:"Public domain",inputRights:"pd",credit:T("Anonymous","Anónimo"),
     evidence:{kind:"reconstruction",sure:"medium",how:T("An anonymous view of the square before the earthquake. Its maker and its date are not known, so it is a reconstruction: its palace front agrees with the painting of 1662 and the print of 1687.","Uma vista anónima da praça antes do terramoto. Não se sabe quem a fez nem quando, por isso é uma reconstituição: a frente do paço concorda com a pintura de 1662 e a gravura de 1687.")}}),
   /* a wall scene's record (round P9.1, world/wall-scene.js): no file of its own (it is drawn from the wall's picture), its Reconstruction
      label and How we know; its still the engraving of the ruins */
-  mRec({id:"scene_quake1755",kind:"scene",name:"The earthquake of 1755 (a scene on the wall)",file:"",size:0,tier:"full",moves:true,still:"media:paco_gallery_2",home:"_wall",
+  mRec({id:"scene_quake1755",kind:"scene",make:{how:"code"},inputRights:"own",name:"The earthquake of 1755 (a scene on the wall)",file:"",size:0,tier:"full",moves:true,still:"media:paco_gallery_2",home:"_wall",
     source:{by:"TileStories, from the accounts of 1755",from:"the project",url:""},licence:"The project's own",credit:T("TileStories","TileStories"),
     evidence:{kind:"reconstruction",sure:"medium",how:T("A reconstruction of the morning of 1 November 1755, drawn from the accounts of those who lived it and the engravings of the ruins: the shaking and the cracks are shown to tell the story, not measured.","Uma reconstituição da manhã de 1 de novembro de 1755, feita a partir dos relatos de quem a viveu e das gravuras das ruínas: o tremor e as fendas mostram-se para contar a história, não foram medidos.")}}),
   mRec({id:"azulejo_arch",kind:"model",name:"Azulejo arch (a stand-in)",file:"assets/media/azulejo_arch.glb",size:15476,tier:"showcase",review:"approved",moves:true,still:"media:azulejo_arch_still",
@@ -63,13 +80,13 @@ D.media=[
     source:{by:"",from:"the Lab",url:""},licence:"A stand-in: never shipped"}),
   mRec({id:"voice_azure_sonia_raquel",kind:"voice",name:"Sonia · Raquel (Azure)",file:"voicebench/out/azure-sonia-raquel/",size:48088560,home:"guide",tier:"essential",set:"azure-sonia-raquel",
     source:{by:"The guide's written lines",from:"Azure Speech",url:""},licence:"Azure Speech terms (neural voices)",credit:T("Voices: Microsoft Azure","Vozes: Microsoft Azure"),
-    ai:{used:true,tool:"Azure Speech, the set's two neural voices: Sonia (en-GB) and Raquel (pt-PT)",prompt:"each line of the guide, as written (voicebench/render.py)",when:"2026-11"}}),
+    make:{how:"generate",tool:"Azure Speech, the set's two neural voices: Sonia (en-GB) and Raquel (pt-PT)",prompt:"each line of the guide, as written (voicebench/render.py)",when:"2026-11"},inputRights:"own"}),
   mRec({id:"voice_azure_ryan_duarte",kind:"voice",name:"Ryan · Duarte (Azure)",file:"voicebench/out/azure-ryan-duarte/",size:46039517,home:"guide",set:"azure-ryan-duarte",
     source:{by:"The guide's written lines",from:"Azure Speech",url:""},licence:"Azure Speech terms (neural voices)",credit:T("Voices: Microsoft Azure","Vozes: Microsoft Azure"),
-    ai:{used:true,tool:"Azure Speech, the set's two neural voices: Ryan (en-GB) and Duarte (pt-PT)",prompt:"each line of the guide, as written (voicebench/render.py)",when:"2026-11"}}),
+    make:{how:"generate",tool:"Azure Speech, the set's two neural voices: Ryan (en-GB) and Duarte (pt-PT)",prompt:"each line of the guide, as written (voicebench/render.py)",when:"2026-11"},inputRights:"own"}),
   mRec({id:"voice_eleven",kind:"voice",name:"ElevenLabs set",file:"voicebench/out/eleven-hpp4j3vqnfwauoo0d1us-ejartsrf33xovlh9hmuy/",size:2895717,home:"guide",review:"approved",set:"eleven-hpp4j3vqnfwauoo0d1us-ejartsrf33xovlh9hmuy",
     source:{by:"The guide's written lines",from:"ElevenLabs",url:""},licence:"ElevenLabs terms (to be checked for commercial use)",credit:T("Voices: ElevenLabs","Vozes: ElevenLabs"),
-    ai:{used:true,tool:"ElevenLabs text to speech",prompt:"each line of the guide, as written (voicebench/render.py)",when:"2026-11"}})
+    make:{how:"generate",tool:"ElevenLabs text to speech",prompt:"each line of the guide, as written (voicebench/render.py)",when:"2026-11"},inputRights:"own"})
 ].concat([
   /* the earthquake scene's five sounds (call 113, world/wall-scene.js; generated with ElevenLabs Sound Effects on the developer's go, their
      prompts and seconds as sfx/quake/sfx.json logs them) */
@@ -80,31 +97,102 @@ D.media=[
   ["rebuild_chord","The rebuilding chord",65244,4,"A warm hopeful rising string chord, gentle and short, uplifting, soft ending"]].map(function(t){
   return mRec({id:"sfx_"+t[0],kind:"sound",name:"Sound · "+t[1]+" ("+t[3]+" s)",file:"sfx/quake/"+t[0]+".mp3",size:t[2],home:"_wall",tier:"full",
     source:{by:"Generated for TileStories",from:"ElevenLabs Sound Effects",url:""},licence:"ElevenLabs terms (to be checked for commercial use)",credit:T("Sound effects: ElevenLabs","Efeitos sonoros: ElevenLabs"),
-    ai:{used:true,tool:"ElevenLabs Sound Effects",prompt:t[4],when:"2026-11"}})})).concat([["exploration",9446112,"exploration.mp3"],["bards-tale",3810344,"bards-tale.mp3"],["harvest-season",8568245,"harvest-season.mp3"],["rejoicing",4117555,"rejoicing.mp3"],["cabezon-duuiensela",4704971,"cabezon-duuiensela.ogg"]].map(function(t){
+    make:{how:"generate",tool:"ElevenLabs Sound Effects",model:"eleven_text_to_sound_v3",prompt:t[4],when:"2026-11"},inputRights:"own"})})).concat([["exploration",9446112,"exploration.mp3"],["bards-tale",3810344,"bards-tale.mp3"],["harvest-season",8568245,"harvest-season.mp3"],["rejoicing",4117555,"rejoicing.mp3"],["cabezon-duuiensela",4704971,"cabezon-duuiensela.ogg"]].map(function(t){
   /* a music track's source, licence and author are its track list's (music/tracks.js, the music's one manifest): mediaProv reads them */
-  return mRec({id:"music_"+t[0].replace(/-/g,"_"),kind:"music",name:"Music · "+t[0],file:"music/"+t[2],size:t[1],home:"guide",track:t[0],source:null,licence:null})}));
+  return mRec({id:"music_"+t[0].replace(/-/g,"_"),kind:"music",name:"Music · "+t[0],file:"music/"+t[2],size:t[1],home:"guide",track:t[0],source:null,licence:null,make:{how:"stock"}})})).concat([
+  /* round P9.3 (study _4.4 §6, §9.6): the hero tests' records, made by the asset maker into hero/ (each READY.json: its files, its
+     placement in the Lab photo's px, how it was made, its source photo: Wikimedia Commons, Vitor Oliveira, CC BY-SA 2.0, registered to
+     the Lab's photo). H2: the roofline's fall in Blender, as a stacked-alpha video (its 180 x 180 px window) and as a GLB with its clip
+     "fall" (cm on the wall, its origin the Roofline box's centre). H3: the palace in four depth layers with the grout as one overlay
+     that never moves, the carriage's four-frame cycle with its cover patch. Drafts until the developer approves them (5.1): until then
+     their uses play the code. H1 is a code look (core/effects.js wl_flow_sky, wl_flow_river): no file, no record */
+  mRec({id:"h2_fall_video",kind:"video",role:"effect",name:"The roofline falls (Blender, a stacked-alpha video, 2.5 s)",file:"hero/H2/roofline_fall_stacked.mp4",size:572514,home:"_wall",tier:"full",review:"draft",moves:true,still:"media:h2_fall_still",
+    files:{lab:"hero/H2/roofline_fall_stacked.mp4",unity:"hero/H2/roofline_fall_stacked.mp4"},format:{codec:"h264-stacked-alpha",w:720,h:720,fps:30,s:2.5,loop:"once",first_motion_s:0.2},
+    fits:{wall:"lisbon_1755",box:[341,287.5,431,377.5],frame0:false,feather_cm:0,grout:false,palette:"",cover:"code"},fallback:"scene:quake1755.fall",
+    make:{how:"blender",tool:"Blender 5.2.3 by script (Cell Fracture 0.2.1, Bullet rigid bodies, Cycles; ffmpeg stacked alpha)",model:"",version:"5.2.3",inputs:["media:wall_source_commons"],when:"2026-11",
+      steps:["the Roofline crop of the registered photo, upscaled 4x","a slab fractured into 40 tile-sized cells, rigid bodies, the top row stiff","baked to keyframes by hand, the painted faces kept to the viewer","an orthographic camera on the wall, film transparent, stacked alpha"]},inputRights:"open",
+    source:{by:"TileStories, from Vitor Oliveira's photo (Flickr: Portuguese_eyes)",from:"Wikimedia Commons",url:COMMONS+"Museu_do_Azulejo_-_Lisboa_-_Portugal_(51193736496).jpg"},licence:"The project's own, from a CC BY-SA 2.0 photo (credited)",credit:T("TileStories · photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons","TileStories · foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons"),evidence:{kind:"reconstruction",sure:"medium",how:T("The palace's roofline falling on 1 November 1755, simulated tile by tile from the panel's own picture: it shows the story, it was not measured.","O telhado do paço a cair a 1 de novembro de 1755, simulado azulejo a azulejo a partir da própria imagem do painel: mostra a história, não foi medido.")}}),
+  mRec({id:"h2_fall_glb",kind:"model",role:"effect",name:"The roofline falls (Blender, a GLB with its clip)",file:"hero/H2/roofline_fall.glb",size:250256,home:"_wall",tier:"full",review:"draft",moves:true,still:"media:h2_fall_still",
+    files:{lab:"hero/H2/roofline_fall.glb",unity:"hero/H2/roofline_fall.glb"},format:{clip:"fall",s:2.5,first_motion_s:0.2},
+    fits:{wall:"lisbon_1755",box:[341,287.5,431,377.5],origin:[386,306],units:"cm",frame0:false,cover:"code"},
+    make:{how:"blender",tool:"Blender 5.2.3 by script (Cell Fracture 0.2.1, Bullet rigid bodies; the glTF exporter, unlit materials)",model:"",version:"5.2.3",inputs:["media:wall_source_commons"],when:"2026-11",
+      steps:["the slab fractured into 40 cells, rigid bodies","baked to keyframes by hand","40 per-node clips merged into one clip, fall"]},inputRights:"open",
+    source:{by:"TileStories, from Vitor Oliveira's photo (Flickr: Portuguese_eyes)",from:"Wikimedia Commons",url:COMMONS+"Museu_do_Azulejo_-_Lisboa_-_Portugal_(51193736496).jpg"},licence:"The project's own, from a CC BY-SA 2.0 photo (credited)",credit:T("TileStories · photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons","TileStories · foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons"),evidence:{kind:"reconstruction",sure:"medium",how:T("The palace's roofline falling on 1 November 1755, simulated tile by tile from the panel's own picture: it shows the story, it was not measured.","O telhado do paço a cair a 1 de novembro de 1755, simulado azulejo a azulejo a partir da própria imagem do painel: mostra a história, não foi medido.")}}),
+  mRec({id:"h3_palace_layers",kind:"layers",role:"layer",name:"The palace front in four depth layers",file:"hero/H3/layer_0_sky.png",size:4544993,home:"pois/ribeira_palace",tier:"full",review:"draft",moves:false,
+    files:{lab:[{file:"hero/H3/layer_0_sky.png",cm:0,box:[280,100,500,441.5]},{file:"hero/H3/layer_1_far_city.png",cm:1.2,box:[280,109,500,329]},{file:"hero/H3/layer_2_palace.png",cm:2.6,box:[280,298,500,362]},{file:"hero/H3/layer_3_quay.png",cm:4,box:[280,342,500,441.5]}],
+      grout:{file:"hero/H3/grout_overlay.png",box:[280,100,500,441.5]}},format:{layers:4,cm:[0,1.2,2.6,4]},
+    fits:{wall:"lisbon_1755",box:[280,100,500,441.5],frame0:true,feather_cm:3},
+    make:{how:"code",tool:"OpenCV and hand cuts (hero/scripts/h3_layers.py); the depths set by Depth Anything V2 Small (an analysis model: it made no pixel)",version:"2026-11",inputs:["media:wall_source_commons"],when:"2026-11",
+      steps:["the tile grid traced and taken out (OpenCV inpainting), back as one overlay that never moves","depths by band from Depth Anything V2 Small: 0, 1.2, 2.6, 4 cm","hand cuts along the roofs","the holes behind each layer mirrored and inpainted"]},inputRights:"open",
+    source:{by:"TileStories, from Vitor Oliveira's photo (Flickr: Portuguese_eyes)",from:"Wikimedia Commons",url:COMMONS+"Museu_do_Azulejo_-_Lisboa_-_Portugal_(51193736496).jpg"},licence:"The project's own, from a CC BY-SA 2.0 photo (credited)",credit:T("TileStories · photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons","TileStories · foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons")}),
+  mRec({id:"h3_carriage_cycle",kind:"sprite",role:"cutout",name:"The carriage's cycle (4 frames, a sprite sheet)",file:"hero/H3/carriage_sheet.png",size:126040,home:"_wall",tier:"full",review:"draft",moves:true,still:"media:h3_carriage_still",
+    files:{lab:"hero/H3/carriage_sheet.png"},format:{frames:4,fps:8,w:164,h:77,facing:"left"},fits:{wall:"lisbon_1755",box:[22.25,332.75,63.25,352],frame0:true,cover:{file:"hero/H3/carriage_cover.png",box:[22.25,332.75,63.25,352]}},fallback:"look:wl_carriage",
+    make:{how:"code",tool:"a hand cut-out and four hand warps (hero/scripts/h3_carriage.py)",version:"2026-11",inputs:["media:wall_source_commons"],when:"2026-11",steps:["cut from the registered photo with a hand polygon","four hand warps: the coach rocks, the legs swing, the head nods, the wheels turn","its place inpainted as a cover patch"]},inputRights:"open",
+    source:{by:"TileStories, from Vitor Oliveira's photo (Flickr: Portuguese_eyes)",from:"Wikimedia Commons",url:COMMONS+"Museu_do_Azulejo_-_Lisboa_-_Portugal_(50043934777).jpg"},licence:"The project's own, from a CC BY-SA 2.0 photo (credited)",credit:T("TileStories · photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons","TileStories · foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons")}),
+  /* the stills (D8: every moving record has one): the fall's end, the shards at rest on the street; the carriage's cut-out at rest */
+  mRec({id:"h2_fall_still",kind:"picture",name:"The roofline fallen (H2's still: the shards at rest)",file:"hero/H2/roofline_fall_end.png",size:256442,home:"_wall",tier:"full",review:"draft",caption:T("The palace's roofline fallen, its tiles on the street","O telhado do paço caído, os azulejos na rua"),
+    make:{how:"blender",tool:"Blender 5.2.3 (the fall's last frame)",when:"2026-11"},inputRights:"open",source:{by:"TileStories, from Vitor Oliveira's photo",from:"Wikimedia Commons",url:COMMONS+"Museu_do_Azulejo_-_Lisboa_-_Portugal_(51193736496).jpg"},licence:"The project's own, from a CC BY-SA 2.0 photo (credited)",
+    credit:T("TileStories · photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons","TileStories · foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons"),evidence:{kind:"reconstruction",sure:"medium",how:T("The roofline after its fall in the simulation: it shows the story, it was not measured.","O telhado depois da queda na simulação: mostra a história, não foi medido.")}}),
+  mRec({id:"h3_carriage_still",kind:"picture",name:"The carriage at rest (H3's still: its cut-out)",file:"hero/H3/carriage_cutout.png",size:31811,home:"_wall",tier:"full",review:"draft",caption:T("A carriage on the quay, from the panel","Uma carruagem no cais, do painel"),
+    make:{how:"code",tool:"a hand cut-out (hero/scripts/h3_carriage.py)",when:"2026-11"},inputRights:"open",source:{by:"TileStories, from Vitor Oliveira's photo",from:"Wikimedia Commons",url:COMMONS+"Museu_do_Azulejo_-_Lisboa_-_Portugal_(50043934777).jpg"},licence:"The project's own, from a CC BY-SA 2.0 photo (credited)",
+    credit:T("TileStories · photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons","TileStories · foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons")}),
+  /* the generation source (call 115 d): the high-resolution photo of the Grande Panorama on Wikimedia Commons (the asset maker's
+     source/SOURCE.json), registered to the wall's Lab photo; no file in the Lab (the Architect's runner holds it). Its licence is CC BY-SA
+     2.0 (credited; EU DSM Art. 14 may leave a faithful photo of a public-domain work free: a question for the developer) */
+  mRec({id:"wall_source_commons",kind:"picture",name:"The Grande Panorama de Lisboa, high resolution (the generation source)",file:"",size:0,home:"_wall",tier:"none",review:"approved",inputRights:"open",
+    source:{by:"Vitor Oliveira (Flickr: Portuguese_eyes)",from:"Wikimedia Commons",url:COMMONS+"Museu_do_Azulejo_-_Lisboa_-_Portugal_(51193736496).jpg"},licence:"CC BY-SA 2.0",credit:T("Photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons","Foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons")}),
+  /* the hosts' fixtures (tools/fixtures.js, assets/fixtures/; the Lab's own, never shipped): each host is tested with its fixture, so the
+     hosts never wait on the hero assets */
+  mRec({id:"fx_arch_fall",kind:"model",role:"effect",name:"The arch falls (a fixture, its clip fall)",file:"assets/fixtures/arch_fall.glb",size:16816,home:"_wall",tier:"none",review:"draft",moves:true,
+    files:{lab:"assets/fixtures/arch_fall.glb"},format:{clip:"fall",s:2.5},fits:{wall:"lisbon_1755",box:[356,280,416,318],frame0:false},make:{how:"code",tool:"tools/fixtures.js (a fixture)",when:"2026-11"},source:{by:"",from:"the Lab",url:""},licence:"A fixture: never shipped"}),
+  mRec({id:"fx_palace_layers",kind:"layers",role:"layer",name:"The palace in two layers (a fixture)",file:"assets/fixtures/palace_far.png",size:394972,home:"pois/ribeira_palace",tier:"none",review:"draft",moves:false,
+    files:{lab:[{file:"assets/fixtures/palace_far.png",cm:1},{file:"assets/fixtures/palace_near.png",cm:4}]},format:{layers:2,cm:[1,4]},fits:{wall:"lisbon_1755",box:[280,280,500,390],frame0:true,feather_cm:1},make:{how:"code",tool:"tools/fixtures.js (a fixture)",when:"2026-11"},source:{by:"",from:"the Lab",url:""},licence:"A fixture: never shipped"}),
+  mRec({id:"fx_carriage_cycle",kind:"sprite",role:"cutout",name:"The carriage's cycle (a fixture, 3 frames)",file:"assets/fixtures/carriage_cycle.png",size:38606,home:"_wall",tier:"none",review:"draft",moves:true,
+    files:{lab:"assets/fixtures/carriage_cycle.png"},format:{frames:3,fps:6,w:100,h:45},fits:{wall:"lisbon_1755",box:[20,330,70,352.5],frame0:true},fallback:"look:wl_carriage",make:{how:"code",tool:"tools/fixtures.js (a fixture)",when:"2026-11"},source:{by:"",from:"the Lab",url:""},licence:"A fixture: never shipped"}),
+  mRec({id:"fx_quay_living",kind:"video",role:"living",name:"The quay, living (a fixture, 2 s)",file:"assets/fixtures/quay_living_2s.mp4",size:118435,home:"pois/ribeira_palace",tier:"none",review:"draft",moves:true,
+    files:{lab:"assets/fixtures/quay_living_2s.mp4"},format:{codec:"h264-stacked-alpha",w:420,h:124,fps:24,s:2,loop:"pingpong"},
+    fits:{wall:"lisbon_1755",box:[190,380,400,441.5],frame0:true,feather_cm:2,grout:true,palette:"panel"},fallback:"look:wl_flow_river",
+    make:{how:"code",tool:"tools/fixtures.js (a fixture)",when:"2026-11",steps:["fixture"]},inputRights:"unknown",source:{by:"",from:"the Lab",url:""},licence:"A fixture: never shipped"})]);
 /* ----- the rules (pure) ----- */
 function mediaId(ref){return typeof ref==="string"&&ref.indexOf("media:")===0?ref.slice(6):null}
 function mediaRec(ref){var id=mediaId(ref);if(!id)return null;for(var i=0;i<D.media.length;i++)if(D.media[i].id===id)return D.media[i];return null}
 /* the one reader of a file: a use's `media:<id>` -> its record's file ("" for a ref with no record: the Library's audit names it) */
-function mediaSrc(ref){var r=mediaRec(ref);return r?r.file:""}
+function mediaSrc(ref){var r=mediaRec(ref);return r?mediaUrl(r):""}
+/* a record's file as the page loads it: the hero assets live beside lab_src (../hero/ on this computer's server, hero/ beside the
+   published page) */
+function mediaUrl(r){return mediaFileUrl(r&&r.file||"")}
+function mediaFileUrl(f){return/^hero\//.test(f)&&typeof labLocal==="function"&&labLocal()?"../"+f:f}
 /* a record's credit as the visitor reads it: its words in the visitor's language (Anonymous / Anónimo), "" for none. Every reader on the
    phone (the Media frame, the gallery, the viewer, How we know) takes it here, never a block of its own */
 function mediaCredit(r){return r&&r.credit?L(r.credit):""}
 /* the record a file belongs to (the phone's label pass reads what a frame shows) */
-function mediaByFile(f){for(var i=0;i<D.media.length;i++)if(D.media[i].file===f)return D.media[i];return null}
+function mediaByFile(f){for(var i=0;i<D.media.length;i++)if(D.media[i].file&&(D.media[i].file===f||mediaUrl(D.media[i])===f))return D.media[i];return null}
 /* where a record comes from: its own, or (a music track) its track list's */
 function mediaProv(r){if(r.track&&typeof MUSICTRACKS!=="undefined"){var t=(MUSICTRACKS||[]).filter(function(x){return x.id===r.track})[0];if(t)return{by:t.author,from:"music/tracks.js",url:t.source,licence:t.licence}}
   return{by:r.source?r.source.by:"",from:r.source?r.source.from:"",url:r.source?r.source.url:"",licence:r.licence||""}}
-/* the disclosure label, a fixed rule (EU AI Act Art. 50): a reconstruction shows "Reconstruction", with the AI mark when AI took part;
-   an AI-made record that is no reconstruction shows "Made with AI"; anything else none */
-function mediaLabel(r){var rec=r&&r.evidence&&r.evidence.kind==="reconstruction",ai=r&&r.ai&&r.ai.used;return rec?(ai?"reconstruction-ai":"reconstruction"):ai?"ai":"none"}
+/* a record's AI record, derived from how it was made (never typed: it cannot disagree with the job): {used, tool, prompt, when} */
+function mediaAi(r){var m=r&&r.make||{};return{used:m.how==="generate",tool:m.how==="generate"?[m.tool,m.model].filter(Boolean).join(" · "):"",prompt:m.prompt||"",when:m.when||""}}
+/* a file that brings what is there to life: it moves, and its frame 0 is the real wall (a living panel of the panel itself) */
+function mediaAnimates(r){return!!(r&&r.moves&&r.fits&&r.fits.frame0)}
+/* the disclosure label, a fixed rule (EU AI Act Art. 50; call 115 e): a reconstruction (a lost or changed state) shows "Reconstruction",
+   with the AI mark when AI took part; an AI file that brings the real wall to life shows "Animated with AI"; any other AI-made record
+   "Made with AI"; anything else none */
+function mediaLabel(r){var rec=r&&r.evidence&&r.evidence.kind==="reconstruction",ai=mediaAi(r).used;return rec?(ai?"reconstruction-ai":"reconstruction"):ai?(mediaAnimates(r)?"animated-ai":"ai"):"none"}
 function mediaIsRecon(r){return!!r&&r.evidence&&r.evidence.kind==="reconstruction"}
-/* the problems that keep a record from visitors: in a pack (a path a visitor can reach) but not approved; moving with no still.
-   Returns [{id, name, what: "approval" | "still", line}] ([] = ready) */
-function mediaProblems(recs){var out=[];(recs||D.media).forEach(function(r){if(r.tier==="none")return;
-  if(r.review!=="approved")out.push({id:r.id,name:r.name,what:"approval",line:r.name+": "+(MEDIA_REVIEW.filter(function(x){return x[0]===r.review})[0]||["","not reviewed"])[1]+", not approved"});
-  if(r.moves&&!mediaRec(r.still))out.push({id:r.id,name:r.name,what:"still",line:r.name+": it moves, and has no still"})});return out}
+/* a word with no text in any language (a completeness check over every cell, like the scope's empty list: never a reader) */
+function mediaWordBlank(w){return!w||Object.keys(w).every(function(k){return!String(w[k]||"").trim()})}
+/* the problems that keep a record from visitors: in a pack (a path a visitor can reach) but not approved; moving with no still; made by
+   AI from inputs whose rights are unknown; a moving wall file (video, layers, sprite) with no code twin; a reconstruction with no How we
+   know; a box outside the wall (plane: the wall's units, D.wall.plane). Returns [{id, name, what: "approval" | "still" | "rights" |
+   "twin" | "how" | "box", line}] ([] = ready) */
+function mediaProblems(recs,plane){var out=[],pl=plane||(typeof D!=="undefined"&&D.wall&&D.wall.plane)||null;(recs||D.media).forEach(function(r){if(r.tier==="none")return;
+  var add=function(what,line){out.push({id:r.id,name:r.name,what:what,line:r.name+": "+line})};
+  if(r.review!=="approved")add("approval",(MEDIA_REVIEW.filter(function(x){return x[0]===r.review})[0]||["","not reviewed"])[1]+", not approved");
+  if(r.moves&&!mediaRec(r.still))add("still","it moves, and has no still");
+  if(mediaAi(r).used&&r.inputRights==="unknown")add("rights","made by AI from inputs whose rights are unknown");
+  if(r.moves&&MEDIA_TWIN_KINDS.indexOf(r.kind)>=0&&!r.fallback)add("twin","it moves on the wall and has no code twin");
+  if(mediaIsRecon(r)&&mediaWordBlank(r.evidence.how))add("how","a reconstruction with no How we know");
+  var b=r.fits&&r.fits.box;if(b&&pl&&(b[0]<0||b[1]<0||b[2]>pl.w||b[3]>pl.h||b[2]<=b[0]||b[3]<=b[1]))add("box","its box lies outside the wall")});return out}
 /* the pack meter: each tier's size (bytes) and its records */
 function mediaPacks(){var t={};MEDIA_TIERS.forEach(function(x){if(x[0]!=="none")t[x[0]]={size:0,n:0}});D.media.forEach(function(r){if(t[r.tier]){t[r.tier].size+=r.size||0;t[r.tier].n++}});return t}
 /* every use of a record: a walk of the uses' roots (the open point's card, story, hero and gallery; every point's; the wall's terms and
@@ -128,3 +216,99 @@ function mediaPicRefs(){return D.media.filter(function(r){return r.kind==="pictu
 /* a picture's focus point as an object-position (the centre by default): One at a time and every cover crop keep it in view */
 function mediaFocus(ref){var r=mediaRec(ref),f=r&&r.focus||[50,50];return f[0]+"% "+f[1]+"%"}
 
+/* ----- the prices, the providers and the quote (study §4.6; MEDIA_PRICES is the one place prices live, with the day they were
+   checked: a quote older than 30 days says so). Unity: MediaQuoteRule over a PriceTable asset ----- */
+/* the providers and their licence facts: trains (its standard terms train on inputs: never offered for a partner's picture), its key's
+   name in this Lab's keys (never the key: 5.7 shows found or not), credits (a plan counted in credits: its month's credits) */
+var MEDIA_PROVIDERS=[{id:"gemini",name:"Gemini API",key:"gemini",trains:false},{id:"kling",name:"Kling",key:"",trains:false},{id:"fal",name:"fal.ai",key:"",trains:false},
+  {id:"elevenlabs",name:"ElevenLabs",key:"eleven",trains:false,credits:131000},{id:"stability",name:"Stability AI",key:"",trains:false},{id:"meshy",name:"Meshy",key:"",trains:false},
+  {id:"runway",name:"Runway",key:"",trains:true},{id:"local",name:"This computer (open models, Blender)",key:"",trains:false,free:true}];
+var MEDIA_PRICES={checked:"2026-11-26",rows:[
+  {id:"omni_720",provider:"gemini",name:"Gemini Omni 1.2 Flash · 720p",model:"gemini-omni-1.2-flash",version:"2026-11-05",unit:"s",usd:0.07},
+  {id:"wan_vace_720",provider:"fal",name:"Wan 2.2 VACE 14B, masked · 720p",model:"fal-ai/wan-vace-14b/inpainting",version:"2.2",unit:"s",usd:0.08},
+  {id:"kling3_720",provider:"kling",name:"Kling 3.0 · 720p",model:"kling-v3",version:"3.0",unit:"s",usd:0.084},
+  {id:"aleph2",provider:"runway",name:"Runway Aleph 2 (our own renders only)",model:"aleph-2",version:"2",unit:"s",usd:0.28},
+  {id:"nb_pro",provider:"gemini",name:"Nano Banana Pro",model:"gemini-3-pro-image",version:"3",unit:"image",usd:0.134},
+  {id:"nb_21",provider:"gemini",name:"Nano Banana 2.1",model:"nano-banana-2.1",version:"2.1",unit:"image",usd:0.0336},
+  {id:"sam3",provider:"fal",name:"SAM 3 (masks and cut-outs)",model:"fal-ai/sam-3/image",version:"3",unit:"image",usd:0.005},
+  {id:"qwen_layered",provider:"local",name:"Qwen-Image-Layered + Depth Anything 3 Small (this computer)",model:"Qwen-Image-Layered",version:"2025-12",unit:"take",usd:0},
+  {id:"blender",provider:"local",name:"Blender 5.2 by script (the Architect)",model:"blender",version:"5.2",unit:"take",usd:0},
+  {id:"meshy_71",provider:"meshy",name:"Meshy 7.1 (30 credits a model)",model:"meshy-7.1",version:"7.1",unit:"model",usd:0.6},
+  {id:"trellis2",provider:"fal",name:"TRELLIS.2",model:"microsoft/trellis.2-4b",version:"2",unit:"model",usd:0.3},
+  {id:"eleven_sfx3",provider:"elevenlabs",name:"ElevenLabs Sound Effects v3",model:"eleven_text_to_sound_v3",version:"3",unit:"s",usd:0,credits:40},
+  {id:"stable_audio",provider:"stability",name:"Stable Audio 2.5",model:"stable-audio-2.5",version:"2.5",unit:"call",usd:0.08}]};
+function mediaPriceRow(id){return MEDIA_PRICES.rows.filter(function(r){return r.id===id})[0]||null}
+function mediaProvider(id){return MEDIA_PROVIDERS.filter(function(p){return p.id===id})[0]||null}
+/* the days between two "YYYY-MM-DD" dates */
+function mediaDays(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5)}
+/* a provider offered for these inputs (study §4.5 rule 2): never for inputs of unknown rights, never a provider that trains on inputs
+   for a partner's picture. Returns {ok, why} */
+function mediaGenAllowed(row,rights){var pv=row&&mediaProvider(row.provider);if(!row||!pv)return{ok:false,why:"no such generator"};if(pv.free)return{ok:true,why:"it runs on this computer"};
+  if(rights==="unknown")return{ok:false,why:"the input's rights are unknown: nothing is uploaded until they are known"};
+  if(rights==="partner"&&pv.trains)return{ok:false,why:pv.name+"'s terms train on inputs: never a partner's picture"};return{ok:true,why:""}}
+/* the money of a quote ($1.68; under a cent: $0.005) */
+function mediaUsd(v){return"$"+(v>0&&v<0.01?v.toFixed(3):v.toFixed(2))}
+/* the quote (pure; Unity MediaQuoteRule): q = {row, format, takes, month (the provider's quotes and jobs this month: $, or credits for a
+   credit plan), cap ($, or credits), today}. A take costs the row's price times its units (a video's seconds; one image, call, model or
+   take). Returns {takes, units, usd, credits, monthAfter, over, stale, free, line, why} */
+function mediaQuote(q){var row=q.row,pv=row&&mediaProvider(row.provider),f=q.format||{},takes=Math.max(1,+q.takes||1),units=row&&row.unit==="s"?(+f.s||0):1;
+  var out={takes:takes,units:units,usd:0,credits:0,monthAfter:+q.month||0,over:false,stale:false,free:!!(pv&&pv.free),line:"",why:""};if(!row||!pv){out.line="No generator: pick one";out.over=true;out.why="no generator";return out}
+  out.stale=q.today?mediaDays(MEDIA_PRICES.checked,q.today)>30:false;var tk=takes+(takes===1?" take":" takes");
+  if(out.free){out.line=tk+" · free ("+pv.name+")";return out}
+  if(pv.credits){out.credits=Math.round(takes*units*(row.credits||0));out.monthAfter=(+q.month||0)+out.credits;out.over=q.cap!=null&&out.monthAfter>q.cap;
+    out.line=tk+" · "+out.credits.toLocaleString("en-GB")+" credits · "+(Math.round(out.credits/pv.credits*1000)/10)+" % of the plan · "+pv.name+" this month "+(+q.month||0).toLocaleString("en-GB")+" of "+(+q.cap||0).toLocaleString("en-GB")+" credits"}
+  else{out.usd=Math.round(takes*units*row.usd*1000)/1000;out.monthAfter=Math.round(((+q.month||0)+out.usd)*1000)/1000;out.over=q.cap!=null&&out.monthAfter>q.cap;
+    out.line=tk+" · about "+mediaUsd(out.usd)+" · "+pv.name+" this month "+mediaUsd(+q.month||0)+" of "+mediaUsd(+q.cap||0)}
+  if(out.over)out.why="over "+pv.name+"'s monthly cap: Generate is off (the cap lives in Library › Authoring)";
+  if(out.stale)out.line+=" · prices checked on "+MEDIA_PRICES.checked;return out}
+
+/* ----- the ladder (study §4.7, call 115 g; Unity MediaLadderRule): what plays for a use that names a file: the file, else its code
+   twin (a weak phone, a load failure, Calm, another video playing, a Draft), else its still (Reduce Motion, loading), else nothing.
+   ctx = {preview (the Editor's review plays a take that is not approved yet), tier, calm, reduce, failed, loading, busy}. Returns {rung:
+   "file" | "twin" | "still" | "hidden", why, twin, still}: never silent, the use's line says which rung plays and why. A record that
+   does not move by itself (depth layers: the visitor's own move makes their parallax) keeps its file under Reduce Motion ----- */
+function mediaRung(r,ctx){ctx=ctx||{};var want,why;
+  if(!r){want="twin";why="no file: its code look"}
+  else if(r.review!=="approved"&&!ctx.preview){want="twin";why="the file is still a "+((MEDIA_REVIEW.filter(function(x){return x[0]===r.review})[0]||["","Draft"])[1])}
+  else if(ctx.reduce&&r.moves){want="still";why="Reduce Motion: its still"}
+  else if(ctx.calm){want="twin";why="Calm: its code look, calm"}
+  else if(ctx.tier===0){want="twin";why="a tier 0 phone: its code look"}
+  else if(ctx.failed){want="twin";why="the file did not load: its code look"}
+  else if(ctx.busy){want="twin";why="another video is playing (one decoder at a time): its code look"}
+  else if(ctx.loading){want="still";why="loading: its still until the file is ready"}
+  else{want="file";why=r.review==="approved"?"the approved file":"a take under review"}
+  var twin=r?r.fallback||"":"",still=r?r.still||"":"";
+  if(want==="twin"&&r&&!twin){want="still";why+=" (it has no code twin: its still)"}
+  if(want==="still"&&!still){want="hidden";why+=" (no still: nothing plays)"}
+  return{rung:want,why:why,twin:twin,still:still}}
+
+/* the colours of a picture (the style guide's palette, from the wall's own art: study §3.9's palette lock): k-means over its pixels
+   (RGBA bytes), started at the brightness quantiles so it gives the same answer every time; the k colours, darkest first. Pure */
+function mediaPaletteOf(px,k){var P=[];for(var i=0;i+3<px.length;i+=4)if(px[i+3]>8)P.push([px[i],px[i+1],px[i+2]]);if(!P.length)return[];
+  var lum=function(c){return c[0]*0.299+c[1]*0.587+c[2]*0.114},Q=P.slice().sort(function(a,b){return lum(a)-lum(b)}),C=[];for(var j=0;j<k;j++)C.push(Q[Math.min(Q.length-1,Math.floor((j+0.5)/k*Q.length))].slice());
+  for(var it=0;it<10;it++){var sum=C.map(function(){return[0,0,0,0]});P.forEach(function(p){var b=0,bd=1e9;C.forEach(function(c,ci){var d=(p[0]-c[0])*(p[0]-c[0])+(p[1]-c[1])*(p[1]-c[1])+(p[2]-c[2])*(p[2]-c[2]);if(d<bd){bd=d;b=ci}});var s=sum[b];s[0]+=p[0];s[1]+=p[1];s[2]+=p[2];s[3]++});
+    C=C.map(function(c,ci){var s=sum[ci];return s[3]?[s[0]/s[3],s[1]/s[3],s[2]/s[3]]:c})}
+  return C.map(function(c){return c.map(Math.round)}).sort(function(a,b){return lum(a)-lum(b)})}
+/* ----- Make media's kinds (study §4.2 step 1, media/make.js draws the flow): each declares its record's kind and role, the template
+   that plays it, its allowed sources (code: the look alone, no file), its generators (the first the default; 5.7 may pick another), its
+   format, its takes, its code twin (a look of Library › 5.2), its prompt template and whether it shows a lost state (a reconstruction).
+   A kind with later is listed, not offered yet. Unity: MediaMakeKind entries (PROPOSED) ----- */
+var MEDIA_SOURCES=[["code","Code look (no file)"],["upload","Upload"],["generate","Generate"],["blender","Blender (the Architect)"],["capture","Capture"],["stock","Stock"]];
+var MEDIA_MAKE=[
+  {id:"living",name:"Living panel",kind:"video",role:"living",template:"video",sources:["code","generate","blender","upload"],gen:["omni_720","wan_vace_720","kling3_720"],
+    format:{codec:"h264-stacked-alpha",w:720,h:720,fps:24,s:6,loop:"pingpong",feather_cm:2,grout:true,palette:"panel",frame0:true},takes:4,twin:"wl_flow_river",prompt:"living"},
+  {id:"repaint",name:"Epoch repaint",kind:"picture",role:"repaint",template:"repaint",sources:["code","generate","upload"],gen:["nb_pro"],format:{w:1024,h:1024,reveal:"grid"},takes:6,twin:"wl_night",prompt:"repaint",recon:true},
+  {id:"cover",name:"Cover patch",kind:"picture",role:"cover",template:"hinged",sources:["generate","upload"],gen:["nb_21","nb_pro"],format:{w:1024,h:1024},takes:4,prompt:"cover"},
+  {id:"cutout",name:"Cut-out",kind:"picture",role:"cutout",sources:["generate","upload"],gen:["sam3"],format:{alpha:true,refine:"BiRefNet"},takes:1,prompt:"cutout"},
+  {id:"layers",name:"Depth layers",kind:"layers",role:"layer",template:"layers",sources:["generate","upload"],gen:["qwen_layered"],format:{layers:3,cm:[0,2,4]},takes:1,prompt:"layers"},
+  {id:"walk",name:"Walk cycle",kind:"sprite",role:"cutout",template:"agent",sources:["code","blender","generate","upload"],gen:["omni_720"],format:{frames:3,fps:6,s:2},takes:3,twin:"wl_tram",prompt:"walk"},
+  {id:"model",name:"3D model",kind:"model",role:"",template:"model",sources:["generate","blender","upload","capture"],gen:["meshy_71","trellis2"],format:{max_mb:2,clip:""},takes:2,prompt:"model"},
+  {id:"fall",name:"Fall / dust (Blender)",kind:"video",role:"effect",template:"video",sources:["code","blender"],gen:["blender"],format:{codec:"h264-stacked-alpha",w:720,h:720,fps:24,s:2.5,loop:"once",feather_cm:1,grout:false,palette:"panel"},takes:1,prompt:"fall"},
+  {id:"bed",name:"Sound bed",kind:"sound",role:"bed",template:"sound",sources:["generate","upload","stock"],gen:["eleven_sfx3"],format:{s:20,loop:true},takes:3,prompt:"bed"},
+  {id:"sfx",name:"Sound effect",kind:"sound",role:"oneshot",template:"sound",sources:["generate","upload","stock"],gen:["eleven_sfx3"],format:{s:4,loop:false},takes:3,prompt:"sfx"},
+  {id:"music",name:"Music",kind:"music",role:"bed",sources:["generate","upload","stock"],gen:["stable_audio"],format:{s:120},takes:2,prompt:"music"},
+  {id:"pano",name:"360",kind:"panorama",later:"after the hero tests (D5)"},
+  {id:"lines",name:"Guide lines",kind:"text",later:"next (study §3.7: drafted from the place's sources)"}];
+function mediaMakeKind(id){return MEDIA_MAKE.filter(function(k){return k.id===id})[0]||null}
+/* the Make media kind a Wall Life template makes (a use's row starts the flow with it): the video template a living panel, and so on */
+function mediaMakeForTemplate(part){return MEDIA_MAKE.filter(function(k){return!k.later&&k.template===(part==="flow"?"video":part)})[0]||null}

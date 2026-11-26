@@ -118,6 +118,12 @@ details.fo.tagdim > summary,details.fo.tagdim > summary > .sub{color:#7E7E7E}
 .ml-focus{position:relative;display:inline-block;vertical-align:middle;width:120px;height:80px;border:1px solid var(--u-line);border-radius:3px;background-size:100% 100%;cursor:crosshair}
 .ml-focus__dot{position:absolute;width:12px;height:12px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #000;pointer-events:none}
 .ml-kind{margin:8px 0 2px;font-weight:700;color:var(--u-dim)}
+/* Make media (media/make.js, round P9.3): the flow's crop, the takes' auto-check chips, the style guide's palette */
+.mm-crop{display:block;max-width:100%;height:auto;margin:4px 0 2px;border-radius:4px;border:1px solid var(--u-line)}
+.mm-chips .chip{display:inline-block;margin:0 4px 2px 0;padding:1px 6px;border-radius:8px;background:var(--u-field);border:1px solid var(--u-line);font-size:11px}
+.mm-chips .chip.warn{border-color:var(--u-warn);color:var(--u-warn)}
+.mm-pal i{display:inline-block;width:22px;height:22px;margin-right:4px;border-radius:4px;vertical-align:middle;border:1px solid var(--u-line)}
+.mm-job{margin-top:6px}
 /* the vocabularies' tables (Marker Config › 2.1, 2.4 › Condition): a row's symbol on the phone's own tokens, its colour, its outline */
 .ksym{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:5px;background:var(--ts-surface);color:var(--ts-ink);vertical-align:middle}.ksym .ts-icon{width:16px;height:16px}
 .ksym.kbadge{border-radius:50%;background:var(--cond);color:var(--ts-on-status)}

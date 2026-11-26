@@ -104,6 +104,11 @@ D.wall.pois=(function(K){return[
     world:{presence:"point",point:"",region:"",tap:"",shapes:[{key:"shape_r",name:"The river front",type:"path",look:"rg_quiet",default_corner:"smooth",knots:[K(468,396),K(482,397)]}],
      parts:[{key:"palace",name:T("The palace","O paço"),at:{x:384,y:318},fact:0},{key:"quay",name:T("The quay","O cais"),at:{x:424,y:364},fact:1},{key:"tile",name:T("A tile by the palace","Um azulejo junto ao paço"),role:"tile",at:{x:316.2,y:358.3}},
        {key:"roofline",name:T("The palace's roofline","O telhado do paço"),role:"roofline",at:{x:386,y:306},box:{x0:356,y0:294,x1:416,y1:318}},
-       {key:"river",name:T("The river","O rio"),role:"river",at:{x:420,y:412},box:{x0:150,y0:382,x1:640,y1:441.5}}],
+       {key:"river",name:T("The river","O rio"),role:"river",at:{x:420,y:412},box:{x0:150,y0:382,x1:640,y1:441.5}},
+       {key:"palace_front",name:T("The palace front","A frente do paço"),at:{x:390,y:335},box:{x0:280,y0:280,x1:500,y1:390}}],
+     /* round P9.3 (study §6, §9.5): the river's Living panel (no approved file yet: it plays its code twin, H1's flow on the River
+        part; a take, once approved, plays in its place) and the palace in depth layers (H3's layers, a Draft until approved) */
      onWall:[{id:"rp1",name:"The palace rises",look:"m3_rise",intensity:"normal",placement:{block:"b_3d",height_cm:24},cue:"view"},
-       {id:"rp2",name:"Ships at the quay",look:"wl_ships",intensity:"normal",points:true,placement:{anchor:"shape_r",block:"b_facts"},cue:"step"}]}}]})(wallKnot);
+       {id:"rp2",name:"Ships at the quay",look:"wl_ships",intensity:"normal",points:true,placement:{anchor:"shape_r",block:"b_facts"},cue:"step"},
+       {id:"rp3",name:"The river, living",look:"wl_living",intensity:"normal",media:"",placement:{part:"river"},cue:"view"},
+       {id:"rp4",name:"The palace in depth",look:"wl_layers",intensity:"normal",media:"media:h3_palace_layers",placement:{part:"palace_front"},cue:"view"}]}}]})(wallKnot);

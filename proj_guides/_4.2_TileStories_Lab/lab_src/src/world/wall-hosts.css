@@ -1,0 +1,4 @@
+/* the wall file hosts (round P9.3, world/wall-hosts.js): the visitor's label over a playing file's box, in the wall's layer (like the standing model's, media/media.css) */
+.wh-label{position:absolute;z-index:2;height:0;pointer-events:none}
+.wh-label .ts-recon{top:0;bottom:auto;left:0;pointer-events:auto}
+.tapc ~ .wh-label{visibility:hidden}

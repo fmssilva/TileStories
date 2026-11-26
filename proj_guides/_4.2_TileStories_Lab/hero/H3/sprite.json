@@ -1,0 +1,24 @@
+{
+ "sheet": "carriage_sheet.png",
+ "layout": "frames left to right in one row",
+ "frames": 4,
+ "frame_size_px": [
+  164,
+  77
+ ],
+ "px_per_lab_px": 2,
+ "fps": 8,
+ "loop": true,
+ "box_lab_px": {
+  "x0": 44.5,
+  "y0": 665.5,
+  "x1": 126.5,
+  "y1": 704.0
+ },
+ "cutout": "carriage_cutout.png",
+ "cover": "carriage_cover.png",
+ "cover_note": "the wall with the carriage inpainted away (OpenCV Telea); draw it over the box while the sprite travels, so the carriage is not seen twice",
+ "anchor": "frame px (0,0) = box top-left; the wheels' ground line is at about y = 69 px of the frame",
+ "facing": "left (the horse leads to the left): move it along the quay toward -x",
+ "how": "four hand warps of the cut-out (soft displacement fields: the coach rocks on its springs, the horse's legs swing in opposite phases, the head nods, the wheels turn 12 degrees a frame); painted pixels only, nothing generated"
+}

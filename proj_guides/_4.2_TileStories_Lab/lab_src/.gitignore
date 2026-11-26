@@ -9,3 +9,4 @@ __pycache__/
 *.pyc
 assets/mascot/
 assets/media/
+assets/fixtures/*.glb.js

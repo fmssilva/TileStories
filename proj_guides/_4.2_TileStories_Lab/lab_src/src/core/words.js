@@ -119,6 +119,7 @@ var LABSTR=[["tour_promise", "gd:i:quizpromise", "The quiz promise, after the in
  ["compare_tiles","el:before_after","Then's label when the source is the tiles on the wall and the block names none.","The tiles","Os azulejos","","Compare · the tiles' label"],
  ["recon_label","ap:c:recon","The Reconstruction label on a reconstruction's picture or model (EU AI Act Art. 50).","Reconstruction","Reconstituição","","Reconstruction label"],
  ["recon_ai","ap:c:recon","The AI mark beside the label when AI took part.","AI","IA","","Reconstruction label · AI"],
+ ["anim_label","ap:c:recon","The label on an AI file that brings the real wall to life (a living panel; EU AI Act Art. 50(4), call 115 e).","Animated with AI","Animado com IA","","Animated with AI label"],
  ["howknow_title","ap:c:recon","How we know: the sheet's title, and the label's name for screen readers.","How we know","Como sabemos","","How we know · title"],
  ["howknow_sure","ap:c:recon","How we know: the question that shows how sure we are, on demand.","How sure are we?","Até que ponto temos a certeza?","","How we know · how sure"],
  ["howknow_sure_high","ap:c:recon","How sure: high.","Very sure: the records agree.","Muito seguros: os registos concordam.","","How sure · high"],

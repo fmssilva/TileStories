@@ -212,6 +212,25 @@ and the viewer (`card/pages.js:20-22`) moved into one module.
   256 px RenderTexture from a second camera, about 1 ms when he moves, a sprite otherwise: Design Review X6) + **Import** (the GLB).
   PROPOSED name: `MascotPortraitView` (no clash found).
 
+### 2.5b · The wall's file hosts (round P9.3, study `_4.4` §4.1, §9.5)
+- **The rule:** a wall use plays its look (code); a look that takes a file plays its record (`use.media`) down the fixed ladder
+  (call 115 g): the approved file › its code twin (a tier 0 phone, a load failure, Calm, another video playing, a Draft) › its still
+  (Reduce Motion, loading) › nothing; the use's line in 3.3.5 says which rung plays and why (`mediaRung`, `world/wall-hosts.js`).
+- **Living panel** (`wl_living`, `part:"video"`): a stacked-alpha H.264 MP4 (colour on top, matte below, Q4 a) decoded through the
+  stage's one WebGL renderer into the wall canvas at the record's box: feathered, the grout re-laid from the wall's own picture, the
+  palette locked to the wall's art (k-means, the style guide), frame 0 grown from the wall. One decoder at a time. Its code twin: a flow
+  look. Unity: VideoPlayer -> RenderTexture -> a stacked-alpha Shader Graph on the region's mesh (VP8 WebM with Keep Alpha the fallback).
+- **Flow looks** (`wl_flow_sky`, `wl_flow_river`, H1): the wall's picture displaced along a flow field, two phases crossfaded; the
+  period divides 60 s, so the loop has no seam; the grout and the palette as the video's. Unity: a Shader Graph flow map.
+- **Depth layers** (`wl_layers`): each layer at its cm (`camLift`: registered from the front, apart as the phone turns), the grout
+  overlay unshifted on top, the crop's left and right edges feathered; flat under Reduce Motion. Unity: quads at z under the wall root.
+- **A GLB on a part with its clip** (`modelClipDraw`): the scene's fall track picks a model record; its clip plays from the part's start
+  over the box (registered by `fits.origin` in cm, or fitted). Unity: glTFast + its Animation clip, the wall as occluder.
+- **A sound on a region** (`wl_sound`): its record looped through an HRTF PannerNode at the region; silent with why when the visitor's
+  Sounds is Off; low at Calm; kept under Reduce Motion. Unity: AudioSource (spatialBlend 1) + Steam Audio.
+- **A figure's sprite sheet** (`wl_carriage` and the agent template): its frames at its fps along the path, its cover patch under it.
+- The hero records (H2, H3 in `../hero/`) are Drafts until approved; the hosts' tests use the fixtures (`assets/fixtures/`, `fx_*`).
+
 ### 2.6 · Names (checked against `Assets/`)
 | Lab | Unity, existing | Unity, PROPOSED |
 |---|---|---|

@@ -16,7 +16,10 @@
      fades out before it and back in after: lifeAvoid), the place's own uses off its name only.
    - A scene takes the wall (world/wall-scene.js sets LIFE.suspend): every use is suspended while it plays.
    Unity: the EffectDirector's tour state (the told place, its avoid boxes) and its moment queue; the agent's Spline Animate fades its
-   sprite inside an avoid box. */
+   sprite inside an avoid box.
+   Round P9.3 (calls 114-115): the templates that play a file (the Living panel, the flow looks, depth layers, a sound on a region, a
+   figure's sprite sheet) are world/wall-hosts.js's, each down the ladder (the file, its code twin, its still); the video and the flow
+   loop in a loop slot, the layers and the sound stand (no slot). */
 
 /* the wall's uses, the wall's own first, each with its place (null: the wall's) */
 /* the wall's Wall Life uses (a place's 3D on the wall is media/model.js's: its look's kind tells them apart) */
@@ -25,14 +28,14 @@ function lifeUses(){var out=(D.wall.onWall||[]).map(function(u){return{u:u,p:nul
 /* a use's anchor shape on its place */
 function lifeShape(o){return o.p?o.p.world.shapes.filter(function(sh){return sh.key===(o.u.placement&&o.u.placement.anchor)})[0]||null:null}
 /* the template's way to play: once at the reveal, a loop, every N-M s, or on focus */
-function lifeTrigger(o,r){var part=r.o.part;if(o.u.cue==="step"||o.u.cue==="line")return"cue";if(part==="hinged"||o.u.cue==="focus")return"focus";if(part==="repaint")return"reveal";if(part==="flat")return"loop";return"every"}
+function lifeTrigger(o,r){var part=r.o.part;if(o.u.cue==="step"||o.u.cue==="line")return"cue";if(part==="hinged"||o.u.cue==="focus")return"focus";if(part==="repaint")return"reveal";if(part==="flat"||part==="video"||part==="flow")return"loop";if(part==="layers"||part==="sound")return"stand";return"every"}
 /* a showcase is a moment that transforms the wall (its look a transition: a repaint, a piece that opens); every other use is a loop */
 function lifeShowcase(r){return(r.motion||EFFECT_KINDS["wall life"].motion)==="transition"}
 /* how long one run lasts (s) */
 function lifeRunLen(o,r){var k=r.o.part,v=r.o,pl=D.wall.plane;if(k==="agent"){var sh=lifeShape(o);return sh?wallLen(wallShape(sh,pl.pxcm).pts)/(v.speed_cm_s*pl.pxcm)+0.6:4}
   if(k==="particles")return(pl.w+60)/(v.speed_cm_s*pl.pxcm);if(k==="guest")return 0.7+v.stay_s+0.7;if(k==="flat")return 4;if(k==="hinged")return v.dur_s*2+2;return 2}
 /* is the use's anchor on the phone now (a wall's use: always) */
-function lifeInView(o){var sh=lifeShape(o);if(!sh)return true;var b=wallBox(sh.knots.map(function(q){return[q.x,q.y]})),a=worldToScreen(b.x0,b.y0),z=worldToScreen(b.x1,b.y1);return z.x>0&&a.x<ph.offsetWidth&&z.y>0&&a.y<ph.offsetHeight}
+function lifeInView(o){var sh=lifeShape(o),b=sh?wallBox(sh.knots.map(function(q){return[q.x,q.y]})):(o.u.placement||{}).box||(o.u.placement||{}).part?lifeBox(o):null;if(!b)return true;var a=worldToScreen(b.x0,b.y0),z=worldToScreen(b.x1,b.y1);return z.x>0&&a.x<ph.offsetWidth&&z.y>0&&a.y<ph.offsetHeight}
 
 var LIFE={run:{},showUntil:-1e9,img:null,fire:{},drawn:{},suspend:""};
 function lifeReset(){LIFE.run={};LIFE.showUntil=-1e9;LIFE.fire={}}
@@ -60,6 +63,8 @@ function lifeStates(now){var pol=D.app.effectPolicy,loops=0,out=[],due=[],ease=f
     if(spot&&trig!=="focus"){if(!o.p||o.p.id!==T.id){st.on=false;st.paused="outside the told place";return}if(!lifeShowcase(r)&&++inside>1){st.on=false;st.paused="one loop inside the told place";return}}
     if(!st.on||still||trig!=="every")return;var rl=lifeRunLen(o,r);if(now-R.runStart<=rl){loops++;st.run=Math.max(0,Math.min(1,(now-R.runStart)/rl));st.env=1;st.t=now-R.runStart}});
   out.forEach(function(st){var o=st.o,r=st.r,R=st.R,show=lifeShowcase(r),start=st.start;if(!st.on||st.trig==="cue")return;
+    // a use that stands (depth layers, a sound): there while in view, no loop slot
+    if(st.trig==="stand"){st.env=1;return}
     if(st.still){if(st.trig!=="every")st.env=1;return}
     if(st.trig==="loop"){if(loops>=pol.loops){st.waiting=true;return}loops++;st.env=Math.min(1,(now-start)/0.5);st.run=((now-start)/lifeRunLen(o,r))%1;st.t=now-start;return}
     if(st.trig==="reveal"){var d=r.o.wipe_s||0;if(R.runStart<0){if(show&&now<LIFE.showUntil){st.waiting=true;return}R.runStart=now;if(show)LIFE.showUntil=now+d}
@@ -85,10 +90,11 @@ function lifeAvoidK(bx,av){var f=2*D.wall.plane.pxcm,k=1;av.forEach(function(a){
 
 /* ----- one frame: the repaint and the flat animation under the places, the rest over them, the guest on the screen ----- */
 function lifeDraw(e,now,layer){if(!prefOf("life"))return;if(!LIFE.img){LIFE.img=new Image();LIFE.img.onload=worldKick;LIFE.img.src=WALLS.lisbon.img()}
-  var sts=layer==="under"?(LIFE.cur=lifeStates(now)):LIFE.cur||[];
+  var sts=layer==="under"?(LIFE.cur=lifeStates(now)):LIFE.cur||[];if(layer==="under")lifeHostsFrame(e,layer);
   sts.forEach(function(s){var k=s.r.o.part,sh=lifeShape(s.o);if(s.env>0&&s.env<1||s.run>=0||s.trig==="loop"&&s.env>0||s.waiting)WORLD.busy=true;
-    if(layer==="under"){if(k==="repaint")lifeRepaint(e,s,sh);if(k==="flat")lifeFlat(e,s,sh)}
-    else{if(k==="hinged")lifeHinged(e,s,sh);if(k==="agent")lifeAgent(e,s,sh);if(k==="particles")lifeParticles(e,s,sh);if(k==="guest")lifeGuest(e,s)}})}
+    if(layer==="under"){if(k==="repaint")lifeRepaint(e,s,sh);if(k==="flat")lifeFlat(e,s,sh);if(s.env>0&&s.on){if(k==="flow")lifeFlow(e,s,now);if(k==="video")lifeVideo(e,s,now);if(k==="layers")lifeLayers(e,s)}}
+    else{if(k==="hinged")lifeHinged(e,s,sh);if(k==="agent")lifeAgent(e,s,sh);if(k==="particles")lifeParticles(e,s,sh);if(k==="guest")lifeGuest(e,s);if(k==="sound"&&s.env>0&&s.on)lifeSound(e,s)}});
+  if(layer!=="under")lifeHostsFrame(e,layer)}
 var LIFE_LOOKS={night:"brightness(0.5) saturate(0.7) contrast(1.1)",cartoon:"saturate(2.2) contrast(1.5) brightness(1.05)",then:"sepia(0.85) contrast(1.15) brightness(0.95)"};
 /* the art's colours (Color32) */
 var LIFE_ART={night:[25,40,100],glow:[255,200,110],glowEnd:[255,160,60],warm:[247,199,122],deep:[90,46,18],fold:[90,60,30],frame:[60,40,25],
@@ -120,11 +126,15 @@ function lifeHinged(e,s,sh){if(!sh)return;var open=s.env;if(open<=0.001)return;v
     if(cosA>0&&LIFE.img.complete)c.drawImage(LIFE.img,sx/e.pl.w*LIFE.img.naturalWidth,b.y0/e.pl.h*LIFE.img.naturalHeight,hw/N/e.pl.w*LIFE.img.naturalWidth,hh/e.pl.h*LIFE.img.naturalHeight,dx,cy-dh/2,dw,dh);
     else{c.fillStyle=c32(LIFE_ART.wood,1);c.fillRect(dx,cy-dh/2,dw,dh)}c.fillStyle=c32(WALL_ART.black,0.4*Math.sin(a)*(0.5+0.5*(u0+u1)/2));c.fillRect(dx,cy-dh/2,dw,dh)}});
   c.restore()}
-function lifeAgent(e,s,sh){if(!sh||s.run<0)return;var P=wallShape(sh,e.pl.pxcm).pts;if(P.length<2)return;var c=e.ctx,v=s.r.o,still=s.still,run=still?0.5:s.run,q=wallPointAt(P,wallLen(P)*run),sz=v.size_cm*e.pl.pxcm,dir=q.tx>=0?1:-1,fade=still?1:Math.max(0,Math.min(1,Math.min(run,1-run)*10));
+function lifeAgent(e,s,sh){if(s.run<0)return;var B=!sh&&lifeBox(s.o),pp=(s.o.u.placement||{}).path,P=sh?wallShape(sh,e.pl.pxcm).pts:pp?pp:B?[[B.x0,B.y1],[B.x1,B.y1]]:[];if(P.length<2)return;var c=e.ctx,v=s.r.o,still=s.still,run=still?0.5:s.run,q=wallPointAt(P,wallLen(P)*run),sz=v.size_cm*e.pl.pxcm,dir=q.tx>=0?1:-1,fade=still?1:Math.max(0,Math.min(1,Math.min(run,1-run)*10));
   var w=sz*1.7,hg=v.sprite==="ship"?sz*1.5:sz*0.95,av=lifeAvoid(s),ak=av.length?lifeAvoidK({x0:q.x-w/2,y0:q.y-hg-1,x1:q.x+w/2,y1:q.y},av):1;LIFE.drawn[s.o.u.id]={x0:q.x-w/2,y0:q.y-hg-1,x1:q.x+w/2,y1:q.y,a:fade*ak,at:performance.now()};
   if(fade*ak<=0.01)return;
+  whSheetCover(e,s,fade*ak);
   c.save();c.globalAlpha=fade*ak;c.translate(q.x,q.y);c.scale(dir,1);c.shadowColor=c32(WALL_ART.black,0.45);c.shadowBlur=3*e.dpr;
+  // a sprite sheet record plays its frames (world/wall-hosts.js); its twin the look's own code sprite
+  if(whSheetAgent(c,s,sz,still)){c.restore();return}
   if(v.sprite==="ship"){lifeShip(c,s,sz,still);c.restore();return}
+  if(v.sprite==="carriage"){lifeCarriage(c,s,sz,still);c.restore();return}
   var bob=Math.sin(s.t*14)*0.25;c.translate(0,-hg/2-1+bob);c.fillStyle=c32(LIFE_ART.tram,1);c.beginPath();c.roundRect(-w/2,-hg/2,w,hg,sz*0.18);c.fill();
   c.shadowBlur=0;c.fillStyle=c32(LIFE_ART.tramBand,1);c.fillRect(-w/2,hg*0.18,w,hg*0.12);c.fillStyle=c32(LIFE_ART.glass,1);for(var i=0;i<3;i++)c.fillRect(-w/2+w*(0.1+i*0.29),-hg*0.32,w*0.22,hg*0.36);
   c.strokeStyle=c32(LIFE_ART.wire,1);c.lineWidth=0.6;c.beginPath();c.moveTo(0,-hg/2);c.lineTo(sz*0.3,-hg/2-sz*0.5);c.stroke();c.fillStyle=c32(LIFE_ART.wheel,1);[-w*0.3,w*0.3].forEach(function(x){c.beginPath();c.arc(x,hg/2,sz*0.12,0,7);c.fill()});
@@ -142,6 +152,14 @@ function lifeShip(c,s,sz,still){var w=sz*1.6,hg=sz*0.42,rock=still?0:Math.sin(s.
   c.strokeStyle=c32(LIFE_ART.wire,1);c.lineWidth=0.7;c.beginPath();c.moveTo(-w*0.05,-hg);c.lineTo(-w*0.05,-hg-sz*1.05);c.stroke();
   c.fillStyle=c32(LIFE_ART.warm,0.95);c.beginPath();c.moveTo(-w*0.02,-hg-sz*0.98);c.quadraticCurveTo(w*0.36,-hg-sz*0.6,w*0.02,-hg-sz*0.12);c.closePath();c.fill();
   c.fillStyle=c32(LIFE_ART.glass,0.9);c.beginPath();c.moveTo(-w*0.08,-hg-sz*0.9);c.quadraticCurveTo(-w*0.34,-hg-sz*0.55,-w*0.08,-hg-sz*0.14);c.closePath();c.fill()}
+/* the carriage (round P9.3, the code twin of the carriage's sprite cycle): a coach body on two wheels behind a horse, a small bob.
+   Unity: a PSD Importer sprite on the road's spline */
+function lifeCarriage(c,s,sz,still){var w=sz*1.5,hg=sz*0.62,bob=still?0:Math.sin(s.t*9)*0.2;c.translate(0,bob);
+  c.fillStyle=c32(LIFE_ART.wood,1);c.fillRect(-w*0.15,-hg-sz*0.2,w*0.62,hg);c.fillStyle=c32(LIFE_ART.tramBand,1);c.fillRect(-w*0.15,-hg-sz*0.2,w*0.62,hg*0.18);
+  c.fillStyle=c32(LIFE_ART.glass,0.9);c.fillRect(-w*0.08,-hg-sz*0.05+hg*0.2,w*0.18,hg*0.35);
+  c.fillStyle=c32(LIFE_ART.deep,1);c.beginPath();c.ellipse(w*0.6,-sz*0.5,w*0.2,sz*0.16,0,0,7);c.fill();c.fillRect(w*0.66,-sz*0.85,sz*0.1,sz*0.35);
+  c.strokeStyle=c32(LIFE_ART.wheel,1);c.lineWidth=0.7;[w*0.5,w*0.7].forEach(function(x){c.beginPath();c.moveTo(x,-sz*0.4);c.lineTo(x+(still?0:Math.sin(s.t*8+x)*sz*0.06),0);c.stroke()});
+  c.fillStyle=c32(LIFE_ART.wheel,1);[w*0.0,w*0.36].forEach(function(x){c.beginPath();c.arc(x,-sz*0.18,sz*0.18,0,7);c.fill()})}
 /* the screen guest: a peek from the screen's edge (in screen px, not on the wall) */
 function lifeGuest(e,s){if(s.run<0)return;var c=e.ctx,v=s.r.o,dpr=e.dpr,m=e.m||{x:0,y:0},X0=m.x*dpr,W=(m.x+e.W)*dpr,H=e.H*dpr,r=30*dpr,tot=lifeRunLen(s.o,s.r),tt=s.run*tot,ease=function(q){q=Math.max(0,Math.min(1,q));return 1-Math.pow(1-q,3)},
     k=ease(tt/0.7)-ease((tt-0.7-v.stay_s)/0.7),right=v.edge!=="left",x=right?W+r*1.2-k*r*2.4:X0-r*1.2+k*r*2.4,y=m.y*dpr+H*0.62;

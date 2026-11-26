@@ -20,7 +20,7 @@ MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', '
            'src/card/contents.js', 'src/card/effects.js', 'src/guide/tour.js', 'src/editor/texts.js',
            'src/phone/preview-bar.js', 'src/phone/settings.js', 'src/card/terms.js', 'src/card/controls.js',
            'src/phone/preview-tools.js', 'src/phone/grabber.js', 'src/card/blocks.js', 'src/card/demo-card.js',
-           'src/card/pages.js', 'src/card/page-open.js', 'src/card/elements.js', 'src/media/compare.js', 'src/media/gallery.js', 'src/media/stage.js', 'src/media/model.js', 'src/media/panorama.js', 'src/media/library.js', 'src/card/block-looks.js',
+           'src/card/pages.js', 'src/card/page-open.js', 'src/card/elements.js', 'src/media/compare.js', 'src/media/gallery.js', 'src/media/stage.js', 'src/media/model.js', 'src/media/panorama.js', 'src/media/library.js', 'src/media/make.js', 'src/card/block-looks.js',
            'src/editor/marker-tab.js', 'src/card/hero.js', 'src/card/story.js', 'src/card/peek.js',
            'src/phone/redraw.js', 'src/card/chrome-pinned.js', 'src/card/locate.js', 'src/card/hints.js', 'src/card/states.js',
            'src/guide/ask.js', 'src/guide/readalong.js', 'src/guide/highlight.js', 'src/guide/focus.js', 'src/mascot/face.js', 'src/mascot/play.js',
@@ -28,16 +28,16 @@ MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', '
            'src/services/voice.js', 'src/guide/controls.js', 'src/guide/voice-test.js', 'src/guide/autotour.js', 'src/world/camera-ask.js', 'src/mascot/peek.js', 'src/mascot/walk.js',
            'src/world/wall.js', 'src/world/camera.js', 'src/world/guide-button.js', 'src/agent/agent.js', 'src/agent/tools.js', 'src/agent/console.js',
            'src/agent/scenes.js', 'src/mascot/azu3d.js', 'src/mascot/models.js', 'src/mascot/gestures.js', 'src/mascot/director.js', 'src/mascot/placement.js',
-           'src/mascot/size.js', 'src/world/markers.js', 'src/world/geometry.js', 'src/world/places.js', 'src/world/labels.js', 'src/world/world.js', 'src/world/wall-life.js', 'src/world/on-tap.js', 'src/editor/world-rows.js', 'src/guide/guide-scenes.js', 'src/services/voice-live.js', 'src/mascot/mouth.js',
+           'src/mascot/size.js', 'src/world/markers.js', 'src/world/geometry.js', 'src/world/places.js', 'src/world/labels.js', 'src/world/world.js', 'src/world/wall-life.js', 'src/world/wall-hosts.js', 'src/world/on-tap.js', 'src/editor/world-rows.js', 'src/guide/guide-scenes.js', 'src/services/voice-live.js', 'src/mascot/mouth.js',
            'src/guidance/catalog.js', 'src/guidance/scheduler.js', 'src/guidance/service.js', 'src/guidance/present.js',
-           'src/guidance/editor.js', 'src/guidance/scenes.js', 'src/guide/tell-more.js', 'src/guide/saved-place.js', 'src/guide/tour-end.js', 'src/guide/game-ask.js', 'src/services/voice-coverage.js', 'src/editor/guide-voice.js', 'src/editor/guide-gestures.js', 'src/mascot/expression.js', 'src/guide/mascot-profile.js', 'src/guide/hero-start.js', 'src/guide/teleprompter.js', 'src/guide/panel-look.js', 'src/guide/demo-hand.js', 'src/mascot/attention.js', 'src/mascot/idle.js', 'src/editor/guide-ladder.js', 'src/guide/tour-scroll.js', 'src/screen/main.js', 'src/world/pointing.js', 'src/world/balloon-leash.js', 'src/world/look-away.js', 'src/world/tour-stage.js', 'src/world/world-stage.js', 'src/world/world-tour.js', 'src/world/wall-moments.js', 'src/world/step-onwall.js', 'src/world/wall-scene.js', 'src/world/tour-scenes.js', 'src/editor/app-main.js', 'src/screen/explore.js', 'src/screen/start.js', 'src/screen/you.js', 'src/screen/album.js', 'src/editor/app-screens.js', 'src/core/boot.js']
+           'src/guidance/editor.js', 'src/guidance/scenes.js', 'src/guide/tell-more.js', 'src/guide/saved-place.js', 'src/guide/tour-end.js', 'src/guide/game-ask.js', 'src/services/voice-coverage.js', 'src/editor/guide-voice.js', 'src/editor/guide-gestures.js', 'src/mascot/expression.js', 'src/guide/mascot-profile.js', 'src/guide/hero-start.js', 'src/guide/teleprompter.js', 'src/guide/panel-look.js', 'src/guide/demo-hand.js', 'src/mascot/attention.js', 'src/mascot/idle.js', 'src/editor/guide-ladder.js', 'src/guide/tour-scroll.js', 'src/screen/main.js', 'src/world/pointing.js', 'src/world/balloon-leash.js', 'src/world/look-away.js', 'src/world/tour-stage.js', 'src/world/world-stage.js', 'src/world/world-tour.js', 'src/world/wall-moments.js', 'src/world/step-onwall.js', 'src/world/wall-scene.js', 'src/world/tour-scenes.js', 'src/media/make-scenes.js', 'src/editor/app-main.js', 'src/screen/explore.js', 'src/screen/start.js', 'src/screen/you.js', 'src/screen/album.js', 'src/editor/app-screens.js', 'src/core/boot.js']
 # the cascade depends on this order: a new style goes at the end, or beside the rule it overrides
 STYLES = ['src/core/fonts.css', 'src/core/base.css', 'src/card/card-base.css', 'src/phone/sheet.css', 'src/guide/tour.css', 'src/editor/texts.css', 'src/editor/accordion.css',
           'src/card/controls.css', 'src/card/blocks.css', 'src/card/elements.css', 'src/editor/marker-tab.css', 'src/card/hero.css',
           'src/phone/grabber.css', 'src/card/hints.css', 'src/card/states.css', 'src/card/terms.css', 'src/guide/readalong.css', 'src/guide/focus.css',
           'src/mascot/play.css', 'src/mascot/reactions.css', 'src/audiences/audiences.css', 'src/audiences/lenses.css', 'src/guide/person.css',
           'src/guide/dock.css', 'src/guide/controls.css', 'src/guide/voice-test.css', 'src/world/camera-ask.css', 'src/mascot/peek.css', 'src/mascot/expression.css', 'src/mascot/attention.css', 'src/mascot/walk.css',
-          'src/world/guide-button.css', 'src/agent/agent.css', 'src/agent/scenes.css', 'src/world/markers.css', 'src/world/on-tap.css', 'src/world/world-tour.css', 'src/world/wall-scene.css',
+          'src/world/guide-button.css', 'src/agent/agent.css', 'src/agent/scenes.css', 'src/world/markers.css', 'src/world/on-tap.css', 'src/world/world-tour.css', 'src/world/wall-scene.css', 'src/world/wall-hosts.css',
           'src/mascot/azu3d.css', 'src/mascot/models.css', 'src/mascot/size.css', 'src/editor/demo.css',
           'src/guidance/present.css', 'src/guidance/editor.css', 'src/guide/autotour.css', 'src/guide/tell-more.css',
           'src/guide/saved-place.css', 'src/guide/tour-end.css', 'src/guide/game-ask.css', 'src/guide/mascot-profile.css', 'src/guide/hero-start.css', 'src/guide/highlight.css', 'src/guide/teleprompter.css', 'src/guide/panel-look.css', 'src/card/page-open.css', 'src/guide/demo-hand.css', 'src/guide/tour-scroll.css', 'src/screen/screen.css', 'src/screen/main.css', 'src/screen/start.css', 'src/screen/you.css', 'src/components/frames.css', 'src/components/kit.css', 'src/components/buttons.css', 'src/components/chips.css', 'src/components/controls.css',
@@ -67,6 +67,8 @@ CARDMEDIA = os.path.join(D, '..', '..', '..', 'TileStories', 'Assets', 'Framewor
 MEDIA_MODELS = ('azulejo_arch',)
 COPY += [(os.path.join(CARDMEDIA, 'models', m + '.glb'), os.path.join('assets', 'media', m + '.glb')) for m in MEDIA_MODELS]
 COPY += [(os.path.join(CARDMEDIA, 'panoramas', 'tiled_room_360.jpg'), os.path.join('assets', 'media', 'tiled_room_360.jpg'))]
+# the hosts' fixtures (round P9.3, tools/fixtures.js, committed in assets/fixtures/): the model with a clip, also as its .glb.js
+FIXTURE_MODELS = ('arch_fall',)
 GLB_MAX = 12 * 1024 * 1024
 ASSET_REF = re.compile(r'assets/[\w./-]+\.(?:jpg|jpeg|png|glb|webp|mp3)')
 
@@ -84,7 +86,7 @@ def copy_assets():
 # model id (window.AZ3D_GLB), nothing else. mascot/azu3d.js loads the chosen model by <script> from it: the published artifact serves
 # no .glb, and a script loads from disk (file://) too. The .glb files stay for the local server and for Import.
 def glb_scripts():
-    for folder, m in [('mascot', m) for m in MASCOT_MODELS] + [('media', m) for m in MEDIA_MODELS]:
+    for folder, m in [('mascot', m) for m in MASCOT_MODELS] + [('media', m) for m in MEDIA_MODELS] + [('fixtures', m) for m in FIXTURE_MODELS]:
         glb = os.path.join(D, 'assets', folder, m + '.glb')
         assert os.path.getsize(glb) <= GLB_MAX, glb + ': a model over 12 MB cannot be published (its .glb.js passes the host limit of 16 MB a file)'
         js = glb + '.js'

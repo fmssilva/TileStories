@@ -189,11 +189,15 @@ function wsDustCloud(x,rf,u,al){var pl=D.wall.plane,c=pl.pxcm,w=rf.x1-rf.x0,n=34
 /* the fall (Expert): the cover patch over the roofline's box (the gap repainted from the wall just above it), then the roofline cut
    from the picture dropping into it in the part's first half, tilting, and sinking behind the front (clipped at the box's foot), a dark
    broken edge where it tore away */
-function wsFallDraw(x,s,rf,u){var h=rf.y1-rf.y0,pl=D.wall.plane,c=pl.pxcm;if(!LIFE.img||!LIFE.img.complete)return;if(s.k)s.k.fall=u;
+/* the cover patch over the roofline's box: the gap repainted from the wall just above it, a jagged dark torn edge at its foot (the code
+   fall's, and under a file's fall from its first motion) */
+function wsCoverPatch(x,rf){var h=rf.y1-rf.y0,c=D.wall.plane.pxcm;if(!LIFE.img||!LIFE.img.complete)return;
   var f0=x.filter&&x.filter!=="none"?x.filter+" ":"";x.save();x.filter=f0+"blur("+(0.12*c)+"px)";wsPicPart(x,{x0:rf.x0,y0:rf.y0-h,x1:rf.x1,y1:rf.y0},{x0:rf.x0,y0:rf.y0,x1:rf.x1,y1:rf.y1});x.restore();
   // the torn edge: a jagged dark line along the foot of what is left
   x.beginPath();for(var X=rf.x0,i=0;X<=rf.x1+0.01;X+=c*1.2,i++){var Y=rf.y1-c*(0.4+wsRand(i+500)*1.4);if(i===0)x.moveTo(X,Y);else x.lineTo(X,Y)}
-  x.strokeStyle=c32(WALL_ART.under,0.85);x.lineWidth=0.45*c;x.stroke();
+  x.strokeStyle=c32(WALL_ART.under,0.85);x.lineWidth=0.45*c;x.stroke()}
+function wsFallDraw(x,s,rf,u){var h=rf.y1-rf.y0,pl=D.wall.plane,c=pl.pxcm;if(!LIFE.img||!LIFE.img.complete)return;if(s.k)s.k.fall=u;
+  var f0=x.filter&&x.filter!=="none"?x.filter+" ":"";wsCoverPatch(x,rf);
   var v=Math.min(1,u/0.5);if(v>=1)return;var d=v*v*h*1.4,rot=v*v*0.1;x.save();x.beginPath();x.rect(rf.x0-h,rf.y0-h,rf.x1-rf.x0+2*h,rf.y1-rf.y0+h);x.clip();x.globalAlpha=Math.max(0,1-v*v*0.8);
   x.filter=f0||"none";x.translate((rf.x0+rf.x1)/2,rf.y1);x.rotate(rot);x.translate(-(rf.x0+rf.x1)/2,-rf.y1+d);wsPicPart(x,rf,rf);x.restore()}
 /* the river (the wall's River part): the water draws back from the quay (the riverbed bared), then rises over the quay as a sheet, its
@@ -242,7 +246,9 @@ on("world.drawUnder",function(e,now){var s=G.scene;if(!s||s.phase==="offer")retu
   // the quiet: ash grey (eased in over 2 s), then the colour back under the rebuilding line
   var ash=Q?Math.max(0,Math.min(1,(t-Q.t0)/2)):0;if(lines)ash*=back;s.ash=ash;
   if(ash>0)wsLayer(e,"ash",function(x){wsPic(x,B,0,0,WS_ASH)},B,ash);
-  // the fall: Expert's roofline into its cover patch with its dust cloud; Fun's tiles like cards (what it left stays until the rebuilding)
+  // the fall: a file when the track picks one and it plays (round P9.3: H2's Blender video or GLB, its ladder: else the code); Expert's
+  // roofline into its cover patch with its dust cloud; Fun's tiles like cards (what it left stays until the rebuilding)
+  if(kF>0&&F&&rf&&wsFallFile(e,s,F,rf,t,now)){}else
   if(kF>0&&F){wsLayer(e,"fall",function(x){if(p.falling)wsTilesDraw(x,s,B,t,F);else if(rf){if(ash>0){x.filter=WS_ASH}wsFallDraw(x,s,rf,kF);x.filter="none";var du=Math.max(0,(t-F.t0-(F.t1-F.t0)*0.15)/Math.max(0.001,(F.t1-F.t0)*0.85+4));if(du>0&&du<1)wsDustCloud(x,rf,Math.min(1,du*2),Math.min(1,du*8)*(1-du))}},B,lines?back:1)}
   // the cracks: out from the palace along the tile grid, then they stay (fading under the rebuilding line)
   var ck=sceneK(p,"cracks",t)||0;s.crackK=ck;if(ck>0)wsLayer(e,"cracks",function(x){wsCrackDraw(x,s,B,ck)},B,lines?Math.max(0.15,ash):1);
@@ -254,6 +260,18 @@ on("world.drawUnder",function(e,now){var s=G.scene;if(!s||s.phase==="offer")retu
   s.k.cracks=ck;s.k.rumble=sh.k;s.k.ash=ash;s.kSeen=s.kSeen||{};Object.keys(s.k).forEach(function(k){s.kSeen[k]=Math.max(s.kSeen[k]||0,s.k[k])});
   if(lines&&p.version==="fun")wsLayer(e,"grid",function(x){wsGridDraw(x,B,Math.min(1,(t-s.rebuildAt)/2))},B)});
 
+/* the fall track's file (round P9.3, study _4.4 §9.6 H2): the scene part's media, a video on the Living panel host or a GLB with its
+   clip on the model's wall slot, over the roofline's box, from the part's start; its ladder (a Draft or a weak phone: the code fall).
+   Returns true when the file drew (the code fall then stays out). Unity: the WallScene Timeline's fall track plays a VideoPlayer clip or
+   the GLB's Animation track */
+function wsFallRung(sc){var q=(sc.parts||[]).filter(function(x){return x.key==="fall"})[0],rec=q&&q.media?mediaRec(q.media):null,R=ui.mkReview;
+  var g=mediaRung(rec,{preview:!!(R&&rec&&R.take===rec.id&&R.scene),tier:LAB.deviceTier});if(!rec)g.why="the code fall (no file picked)";else if(g.rung!=="file")g.why+=": the code fall";return{rec:rec,rung:g.rung,why:g.why}}
+function wsFallFile(e,s,F,rf,t,now){var g=wsFallRung(s.sc);s.fallRung={rung:g.rung,why:g.why,rec:g.rec?g.rec.id:""};if(g.rung!=="file"||s.plan.version==="fun")return false;var rec=g.rec,u=t-F.t0;
+  // the code's cover patch over the roofline from the file's first motion (the shards leave the wall's own roofline)
+  if(u>=(+(rec.format||{}).first_motion_s||0)&&(rec.fits||{}).cover==="code"&&(rec.kind!=="model"||(MODEL_CLIP_NOW[rec.id]||{}).state==="ready"))wsCoverPatch(e.ctx,rf);
+  if(rec.kind==="video"){whVideoDraw(e,null,rec,whRecBox(rec,{u:{}})||rf,now,{at:u,cross_s:0});s.k.fall=Math.min(1,u/Math.max(0.1,F.t1-F.t0));s.fallDrawn=(s.fallDrawn||0)+1;return true}
+  if(rec.kind==="model"){var M=modelClipDraw(e,rec,(rec.format||{}).clip||"",u,whRecBox(rec,{u:{}})||rf);s.fallClip={state:M.state,clip:M.clip,t:M.t,drawn:M.drawn};if(M.state!=="ready")return false;s.k.fall=Math.min(1,u/Math.max(0.1,F.t1-F.t0));s.fallDrawn=(s.fallDrawn||0)+1;return true}
+  return false}
 /* ----- the voice registry (services/voice-coverage.js): each scene's lines for each audience, the offer at each visit's length ----- */
 on("voice.lines",function(R){(D.wall.scenes||[]).forEach(function(sc){var nm=sc.name;R.auds(function(a){var who=" ("+(AUDN[a]||a)+")";
     R.add("world/wall-scene","Scene · "+nm+" · the notice"+who,R.tx(sc.words.notice));
@@ -274,11 +292,17 @@ on("wallOnWall.after",function(h){return h+(D.wall.scenes||[]).map(function(sc,i
       row("The offer",mpTx(sc.words.offer),"Azu's ask, {0} its length in seconds for the visit.")+row("The quiet line",mpTx(sc.words.quiet,true),"Said in the balloon as the wall turns ash grey.")+row("The rebuilding line",mpTx(sc.words.rebuild,true),"Said after the scene, always (skipped or not): the city that rose again.")+
       rowRo("Mood","Solemn","While it is offered and plays: Azu serious, no jokes, no celebrate (fixed).")+
       rowRo("Its record",TXT("recon_label")+" · "+TXT("howknow_title"),"The Reconstruction label at the top while it plays; a tap opens How we know (Library › its record).")+
+      wsFallRow(sc,b)+
       rowRo("For this visit",wsPlanLine(pl),"What plays for the scope bar's visitor (audience, visit length, motion) on a tier "+LAB.deviceTier+" phone: each part's seconds, and each part left out with why. A part keeps its own time: one that does not fit a visit is left out, never sped up, and the time it held is taken out (the scene is shorter).")+
       sc.parts.map(function(q){return rowRo("Part · "+q.name,SCENE_LENGTHS.map(function(k){var a=(q.at||{})[k];return(k==="quick"?"Quick":k==="classic"?"Classic":"Deep")+" "+(a?a[0]+"-"+a[1]+" s":"left out")}).join(" · ")+" (its shortest "+q.min_s+" s"+(q.versions?"; "+q.versions.map(function(v){return AUDN[v]||v}).join(", ")+" only":"")+(q.layer?"; its "+q.layer+" layer: not on the region":"")+"). Full: "+q.full+". Fun: "+q.fun+". Calm: "+q.calm+". Reduce Motion: "+q.reduced+". Still: "+q.still+".",
         "When it plays at each visit length, and its forms, declared (a build check fails a part without one, or a time shorter than its shortest); under 3 flashes a second ("+q.flash_hz+" now).")}).join("")+
       (sc.sounds||[]).map(function(q,j){var sb=b+".sounds."+j;return row("Sound · "+q.name,psel(sb+".clip",D.media.filter(function(r){return r.kind==="sound"}).map(function(r){return["media:"+r.id,r.name]}))+pslider(sb+".vol",0,100,5),
         "The sound "+(q.part==="rebuild"?"at the rebuilding line, a moment before it is said":"at the "+(q.at==="end"?"end":"start")+" of "+((sc.parts.filter(function(x){return x.key===q.part})[0]||{}).name||q.part))+", from "+(q.from==="wall"?"the wall's middle":"where it happens (the place's "+q.from+")")+", and its volume (%). It plays under the guide's mix: the music ducked, itself ducked under Azu's words (Guide › Narration › Under the voice); low at the motion level Calm; kept under Reduce Motion; silent when the tour is muted or the visitor's Sounds is Off. A file is a Library record (Library › All media).")}).join("")},3)}).join("")});
+/* the fall track's pick (round P9.3): the code fall, or a file of the Library (H2's video or GLB), and the rung it plays now */
+function wsFallRow(sc,b){var j=(sc.parts||[]).map(function(x){return x.key}).indexOf("fall");if(j<0)return"";var g=wsFallRung(sc);
+  return row("The fall plays",psel(b+".parts."+j+".media",[["","The code fall (the roofline drops behind its cover patch)"]].concat(D.media.filter(function(r){return r.role==="effect"&&(r.kind==="video"||r.kind==="model")}).map(function(r){return["media:"+r.id,r.name+" · "+mediaWord(MEDIA_REVIEW,r.review)]}))),
+    "What the palace's fall plays: the code fall, or a file made for it (H2: the Blender fall as a stacked-alpha video on the Living panel host, or as a GLB with its clip on the model's wall slot), over the roofline's box from the part's start. A file plays once it is approved (a Draft plays the code fall; the review previews it). Fun keeps its tiles like cards.")+
+    rowRo("Plays now",g.rung==="file"?(g.rec.name+" · "+MEDIA_KINDS[g.rec.kind]):"The code fall: "+g.why,"Which rung of the ladder plays the fall now, and why.")}
 /* the plan for the scope bar's visitor, in one line: the parts with their seconds, the ones left out */
 function wsPlanLine(pl){return pl.len_s+" s, "+(pl.scope==="wall"?"the whole wall":"the region")+", "+(pl.version==="fun"?"Fun's gentle version":"Expert's")+(pl.form==="full"?"":pl.form==="calm"?", Calm's "+pl.stills.length+" stills":", Reduce Motion's "+pl.stills.length+" stills")+": "+
   pl.parts.map(function(p){return p.key+" "+Math.round(p.t0)+"-"+Math.round(p.t1)+" s"}).join(", ")+(pl.dropped.length?". Left out: "+pl.dropped.map(function(d){return d.key+" ("+d.why+")"}).join("; "):"")}

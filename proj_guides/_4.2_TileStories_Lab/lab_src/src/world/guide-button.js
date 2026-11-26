@@ -27,11 +27,23 @@ function fabLayer(){emitLatestFirst("fabLayer.before");ph.querySelectorAll(".gbt
   if(!(ui.view==="main"||ui.view==="explore"&&!cameraOn())||G.on||G.gb.tour||ui.stop==="peek"||(overlayOn("ask")&&ui.stop==="closed")||(ui.stop!=="closed"&&heroStartSeen())){setOverlay("menu",false);gbBand();return}
   ph.insertAdjacentHTML("beforeend",gbWrapHtml(false));
   if(overlayOn("menu")){ph.insertAdjacentHTML("beforeend",gbMenuHtml());placeNear(ph.querySelector(".gbmenu"))}
-  gbClear();gbBand();emit("fabLayer.after")}
+  gbClear();gbAvoid();gbBand();emit("fabLayer.after")}
 /* the ✦ and Azu keep clear of what shares the foot of the screen: on the card, on the Locate Button's side, they rise above its pin */
 function gbClear(){var w=ph.querySelector(".gbtn-wrap:not(.intour)");
   var lp=ph.querySelector(".ts-locate");if(!w||!lp||ui.stop==="closed"||getComputedStyle(lp).display==="none")return;var a=w.getBoundingClientRect(),b=lp.getBoundingClientRect(),q=ph.getBoundingClientRect().height/ph.offsetHeight;
   if(a.right>b.left&&a.left<b.right&&a.bottom>b.top&&a.top<b.bottom)w.style.bottom=Math.round((ph.getBoundingClientRect().bottom-b.top)/q+8)+"px"}
+/* on the wall the ✦ keeps off the places (round P9.3, test12r's find: once a tour stopped, its label sat over the palace's marker and a
+   tap there opened the ✦'s menu): over a marker or its name the label folds; still over one, the ✦ takes the other side of the screen, so a
+   tap on a marker always reaches its place. Again each time the wall moves (camPaint.after). Unity: the guide button's anchor rule over
+   the markers' screen rects (the same check, run on the camera's move) */
+function gbAvoid(){var w=ph.querySelector(".gbtn-wrap:not(.intour)");if(!w)return;var base=D.guide.gbSide==="right",btn=w.querySelector(".gbtn"),az=w.querySelector(".azfab");w.classList.remove("gb-folded");w.classList.toggle("side-right",base);if(az)az.classList.remove("gb-through");G.gb.avoid="";
+  if(ui.stop!=="closed"||!worldOn())return;var r=Math.max(22,(parseFloat(themeVar("--ts-touch-target"))||44)/2),hits=function(el){if(!el)return[];var a=phRect(el),m=4;
+    return D.wall.pois.filter(function(p){if(!scopeShown(p,scopeNow()))return false;var P=worldToScreen(p.pos.x,p.pos.y);return P.x+r>a.l-m&&P.x-r<a.l+a.w+m&&P.y+r>a.t-m&&P.y-r<a.t+a.h+m}).map(function(p){return p.id})
+      .concat((WORLD.labels||[]).filter(function(L){var b=L.box,s0=b&&worldToScreen(b.x,b.y),s1=b&&worldToScreen(b.x+b.w,b.y+b.h);return b&&s1.x>a.l&&s0.x<a.l+a.w&&s1.y>a.t&&s0.y<a.t+a.h}).map(function(L){return L.p?L.p.id:""}))};
+  // the ✦: its label folds, then it takes the other side; Azu beside it lets a tap through where he stands over a place
+  var h=hits(btn);if(h.length){w.classList.add("gb-folded");G.gb.avoid="folded:"+h.join(",");h=hits(btn);if(h.length){w.classList.toggle("side-right",!base);G.gb.avoid="side:"+h.join(",")}}
+  var ha=hits(az);if(ha.length){az.classList.add("gb-through");G.gb.avoid=(G.gb.avoid?G.gb.avoid+" · ":"")+"through:"+ha.join(",")}}
+on("camPaint.after",function(){if(ph.querySelector(".gbtn-wrap:not(.intour)"))gbAvoid()});
 /* on the card the ✦ and Azu never cover words: they stand on the card's foot band (card/chrome.js's cardFoot, the sheet's foot) */
 /* in a tour the same rule for the tour's ✦ and its caption above the dock: a band of the dock's own colour behind that row (from just above
    the ✦ and the caption down under the dock), so the card's words (the hero's eyebrow at the first step) never sit under them */

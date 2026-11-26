@@ -1,0 +1,98 @@
+{
+ "crop_lab_px": {
+  "x0": 560,
+  "y0": 200,
+  "x1": 1000,
+  "y1": 883
+ },
+ "px_per_lab_px": 2,
+ "layers": [
+  {
+   "order": 0,
+   "name": "sky",
+   "file": "layer_0_sky.png",
+   "depth_cm": 0.0,
+   "box_lab_px": {
+    "x0": 560,
+    "y0": 200.0,
+    "x1": 1000,
+    "y1": 883.0
+   },
+   "size_px": [
+    880,
+    1366
+   ],
+   "bytes": 2220137
+  },
+  {
+   "order": 1,
+   "name": "far_city",
+   "file": "layer_1_far_city.png",
+   "depth_cm": 1.2,
+   "box_lab_px": {
+    "x0": 560,
+    "y0": 218.0,
+    "x1": 1000,
+    "y1": 658.0
+   },
+   "size_px": [
+    880,
+    880
+   ],
+   "bytes": 1287341
+  },
+  {
+   "order": 2,
+   "name": "palace",
+   "file": "layer_2_palace.png",
+   "depth_cm": 2.6,
+   "box_lab_px": {
+    "x0": 560,
+    "y0": 596.0,
+    "x1": 1000,
+    "y1": 724.0
+   },
+   "size_px": [
+    880,
+    256
+   ],
+   "bytes": 416779
+  },
+  {
+   "order": 3,
+   "name": "quay",
+   "file": "layer_3_quay.png",
+   "depth_cm": 4.0,
+   "box_lab_px": {
+    "x0": 560,
+    "y0": 684.0,
+    "x1": 1000,
+    "y1": 883.0
+   },
+   "size_px": [
+    880,
+    398
+   ],
+   "bytes": 620756
+  }
+ ],
+ "grout_overlay": {
+  "file": "grout_overlay.png",
+  "box_lab_px": {
+   "x0": 560,
+   "y0": 200,
+   "x1": 1000,
+   "y1": 883
+  },
+  "size_px": [
+   880,
+   1366
+  ],
+  "draw": "last, on top of every layer, never offset: the tile grid stays fixed on the wall while the painting moves behind the glaze",
+  "lines": {
+   "vertical": 4,
+   "horizontal": 6
+  }
+ },
+ "note": "order 0 = back. Every layer spans the crop's full width; its box gives the rows it covers. depth_cm = how far in front of the wall plane the layer floats; the back layer (sky) is the wall itself at 0 cm and is opaque. Each upper layer is filled 40 Lab px under its lower edge, so offsets up to the layers' 4 cm never open a hole."
+}
