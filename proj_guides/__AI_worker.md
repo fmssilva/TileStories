@@ -19,101 +19,111 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.7c the search map with the loupe, the filters, the summary card (calls 141, 143 k, 145, 147), proj_guides\_4.6_Search_And_Your_Own_Route_Study.md + _4.6.1`
+## `And now: Lab round -- P10.7t the visit's time: importance, the real times and the Editor (calls 143, 145, 147), proj_guides\_4.6.1_Visit_Time_And_The_Search_Map_Study.md`
 GATE: Lab.
 
 **Where we are:**
-- **P10.7b is done** (3ee427b, its lines 12ce2df; review item 148). The Lab is republished (version 26) at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **Calls 141, 143, 145 and 147 settle this round. Read them:**
-  - several category filters at once with counts, plus sections (141 a);
-  - the loupe (143 k, 145 B4: the strip at the panel's foot, the square loupe above the finger);
-  - a main category plus up to two "also" (147: Q1).
-- **This round is the P10.7c row of `_4.6.1` §9** ("changed": the strip docked at the bottom while typing, and the square loupe above the finger).
-- **Read first:**
-  - `_4.6.1` v1.1: B1-B5, §6.1 and its arithmetic (§5, `s461/loupe.js`);
-  - `_4.6`: S2 (the summary card), S3 (the map: what stays), S4 (categories as filters);
-  - `_4.7` v1 §6.6 (the taxonomy): the filter reads categories as a list (a main one plus "also");
-  - how P10.7b's `world/find.js`, `find-plan.js` and `placeRow` work, and the strip (`world/wall-strip.js`), On tap's compact card and `pointers`.
+- **P10.7c is done.** Its commit and lines are in review item 151, and the Lab is republished (version 29) at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **This round is the engine of the visit's time.**
+  - Read calls 143, 145 and 147 in full first. They are the developer's own design.
+  - Then read `_4.6.1` v1.1: §0, §5 (the arithmetic and its fixtures in `scratchpad\s461\`), §6.2-§6.4 (the framework, the migration M3, the `route-plan.js` changes), V3 (a place's importance is its hierarchy level's Priority), V8 (the one estimator), V9 (the Editor) and V10.
+  - Then read §9's P10.7t row, `_2.3_Marker_Hierarchy.md` (the hierarchy's rules, kept), and `_4.7` v1 §6.6 (the taxonomy: interests as a kind of Terms; on blocks, rolled up to the place).
+- **The developer's design, in short:**
+  - Each block has an importance from 1 to 10, plus Never. The playing order is always the author's order of a POI's blocks.
+  - Quick, Normal and Deep (the dimension is named **Depth** / **Profundidade**; PT levels Rápida · Normal · Aprofundada) are references: the blocks of importance 1-3, 1-6 and all.
+  - Each level's time is the **real** sum, never a target.
+  - The visitor sets the time and the code fills to it. It takes blocks by importance, then by the place's importance (its hierarchy level's rank).
+  - There is no floor and there are no automatic cuts.
+  - The start screen keeps its visit-length choice. It sets the whole experience's Depth (which POIs by hierarchy, which blocks by importance), always preparing more than asked (for example one more hierarchy level and two more importance levels; the author's declarations).
 
 **The PC:**
-- **One heavy process at a time.** Use the `...\scratchpad\HEAVY_RUNNING` lock. Free memory must be over ~3 GB and the CPU under ~40 %. Check for stray processes. Run reruns as ONE background script. If you use helper subagents, at most one runs tests at a time, always under the lock. No self-test, and NOT the FULL or core tier.
-- **From 23:30 tonight the Architect's FULL tier takes the lock (`architect-full...`) for about 4 h.** While it holds it, keep building and run no browser test.
+- **One heavy process at a time.**
+  - Use the `...\scratchpad\HEAVY_RUNNING` lock.
+  - Keep free memory over ~3 GB and the CPU under ~40 %.
+  - Check for stray processes.
+  - Run reruns as ONE background script.
+  - If you use helper subagents, at most one runs tests at a time, always under the lock.
+- **No self-test, and NOT the FULL or core tier.**
+- **From 23:30 tonight the Architect's FULL tier takes the lock (`architect-full...`) for about 4 h.** While it holds the lock, keep building and run no browser test. Wait for it to end before your own runs.
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
-### Build
-1. **The search map: the strip at the panel's foot and the square loupe** (`_4.6.1` B5, §6.1):
-   - **The strip:**
-     - while typing, the strip docks at the bottom of the search panel, just above the keyboard (the suggestions sit above it);
-     - the strip shows the whole wall, the matches marked, ♥ badges and You;
-     - it never picks a place: the rows pick.
-   - **The loupe:**
-     - while the finger drags along the strip, a 160 pt square loupe (200 at text L) floats 28 pt above the finger, following it, and shows that part of the wall enlarged (84 pt a metre on the real wall, 160 on the Lab's), with place names in its margins;
-     - **on release** it stays, its places tappable;
-     - **moving it:** drag the strip to move it fast, or drag inside it to move it finely; − / + and a pinch zoom it;
-     - clusters hold places closer than 44 pt;
-     - its frame is drawn on the strip;
-     - the keyboard stays up;
-     - a tap on a place opens the summary card.
-   - **Accessibility:** the screen reader gets an adjustable strip (double-tap opens the loupe; a swipe moves it one section); Reduce Motion gives a 0.2 s fade and no momentum; Fun gets its glass.
-   - **Unity:** name the path (PROPOSED names).
-2. **The filters (S4, call 141 a):**
-   - chips under the field: several categories at once, with counts, plus a section filter (a tap on a strip chapter);
-   - a lasting pill shows what is on;
-   - categories read as a list: a main one plus up to two "also" (call 147 Q1); add an "also" category to one or two Lab places to show it.
-3. **The summary card (S2):**
-   - On tap's compact card, docked at the bottom when the place is off screen: a photo and two lines, ♥, and Take me there (disabled until P10.7d);
-   - `pointers.target` (the pointer follows the picked place) and `wallFar`;
-   - remove `ui.mapOpen`.
-4. **The Editor:**
-   - 2.6 › Search box gains The map (the strip and the loupe's declarations, passive) and Filters (On / Off, which lists);
-   - 3.3.1 › Category becomes a main category plus "also" (pickers in place).
-5. **New guide lines** (only if needed: an empty filter result, the loupe's first-time hint):
-   - EN and PT, Fun and Expert, warm;
-   - register them only.
+### Build (`_4.6.1` §9's P10.7t row, with calls 145 and 147)
+1. **The one estimator** (`lineSecs`, V8):
+   - it uses the rendered word times when a line exists, else 170 words a minute;
+   - it counts the steps that ask, the lines after a gesture, and a scene at its level's length.
+2. **A block's importance** (`tags.imp`: 1-10 and Never) and **the migration M3 "wow first"** (§6.3; call 145 c: change the content freely so each feature shows well):
+   - the M3 table as Lab data;
+   - give the Lab's card tours a Deep worth having.
+3. **A place's importance is its hierarchy level's rank** (V3, call 145 d):
+   - `D.wall.levels[i].priority`, edited in Marker Config › 2.2 as a Priority row with a passive "Used for" line;
+   - one reader, `levelRank(p)`, for the fill, the finder's tie-break, the pointers and the labels;
+   - keep `_2.3`'s rules.
+4. **Interests on blocks** (call 145 g, `_4.7` §6.6):
+   - interests become a kind of Terms (8.2) with the seven: Architecture, Daily life, Power and politics, Faith, The sea and trade, The earthquake, Art and tiles;
+   - a block's Topics row becomes Interests (pickers in place);
+   - `placeInterests(p)` rolls them up to the place, weighted by each block's seconds;
+   - **the `rtValue` fix:** compare the visitor's interests with the place's interests, never with its categories, and use `levelRank(p)`;
+   - correct EDITOR_INDEX's E7 row in your report.
+5. **The fill** (§6.4):
+   - `routeUnits`, `routeFillOrder`, `routeTellAt`, `routeNotchFor`, `routeLevelTimes`, `routeRefill`, `routeOverNotice`, and `routePlan` on a target (block by block, call 143 f);
+   - **retired:** `ROUTE_PACE`, `routeStopTrim`, `routeFit`'s shrink and drop, the floor, `routeLate` as a cut (the late joiner and the visit clock become information only), App › 1.1's minutes, the stops cap and the stop budgets;
+   - name each removal.
+6. **The start screen's length as the experience's Depth** (call 147 a):
+   - the length chosen at the start sets which POIs show (by hierarchy) and which blocks inside them (by importance), in the detail card, the markers and the search;
+   - it always prepares more than asked: +1 hierarchy level and +2 importance levels by default, as the author's declarations in App › 1.1;
+   - it uses the same three-level form with the real times.
+7. **"Classic" becomes "Normal"** in every visitor-facing word (the code key `classic` stays). The dimension is named Depth / Profundidade.
+8. **The Editor** (V9, call 143 b):
+   - **On each block's collapsed row**, an importance dropdown: click once to open a small table of 1-10 (plus Never), coloured by the default group (Quick 1-3, Normal 4-6, Deep 7-10); click again to pick it. Drop any Rank mode.
+   - **The place's own importance** is its level, shown in place.
+   - **The passive times:** each place's and each route's three real times; 6.1's three times; the passive checks.
+   - No per-field override buttons.
+9. **New guide lines:** only the words the start screen's Depth needs (EN and PT, Fun and Expert, warm). Register them; do not render. The visitor's panel and bars come in P10.7d.
 
 ### Tests (each alone; the feature's tests)
-1. **An arithmetic test** (`_4.6.1` §9's P10.7c row):
-   - the pt a metre on both walls (18.2 / 15.9 pt);
-   - the loupe at 84 pt a metre showing 1.90 m with 32 pt margins;
-   - the Lab's wall at 160 pt a metre, with every pair ≥ 44 pt;
-   - the loupe's centre within 96-297 pt;
-   - the layout with the keyboard up;
-   - the height budget;
-   - with MUTATE.
-2. **A console scene `fs_loupe`,** through the real controls: type "pa", drag along the strip (the loupe follows), release (it stays), drag inside it, press +, tap a place, and the card opens. Also a filter chip and a section chapter.
-3. **The feature file**, with MUTATE.
-   - test13l, test13k, test13j, test13h, test11x, test11y and test8q stay green alone.
-   - Run the new file twice.
-4. **The print `p107c\cap\loupe.png`:**
-   - the strip and the loupe (dragging, released, zoomed), Premium / Playful × light / dark, plus text L and RM;
-   - the chips and the pill;
-   - the card;
-   - the Editor's rows.
+1. **A Node test with `_4.6.1` §5's fixtures** (the developer's numbers), with MUTATE on each rule:
+   - the M3 table;
+   - the wall tour at 2.0 / 4.8 / 6.2 / 7.2 min with Ryan;
+   - the list at 1.2 / 3.7 / 4.8 / 5.8;
+   - 27 notches, with Quick at 10, Normal at 20 and Deep at 26;
+   - the authors' order kept;
+   - Normal without the Domed church at 5.1;
+   - the 20-place example's 13.7 / 57.7 / 76.6 / 90.0 and 30.1 min;
+   - swapping two levels' Priority changes the fill's place order and the finder's tie-break;
+   - the interest bonus now fires.
+   - Adjust a fixture only where M3's content changed, and name it.
+2. **A console scene `vt_rank`** through the real controls: open a place's block row, use the importance dropdown (two clicks), and the passive times change; change a level's Priority, and the fill order changes; pick a shorter length at the start, and a card shows fewer blocks while a deeper one is still reachable.
+3. **The feature file**, with MUTATE. These stay green alone: test13n, test13m, test13l, test13j, test13h, test12v (the route's runner), test12u (planner checks: update them to the new model and name each retirement), test13c (the late joiner is information now), test11y and test8q. Run the new file twice.
+4. **The print `p107t\cap\time.png`:**
+   - the dropdown's table in the four looks;
+   - the passive times;
+   - the Priority row;
+   - the start screen's Depth;
+   - a card at Quick against Deep.
 
 **Out of this round:**
-- the time (P10.7t);
-- Go and reorder (P10.7d);
-- games hiding answers (P10.7e);
-- the taxonomy's interests and the medals (P10.7t, P10.7f);
+- the visitor's level panel, time control, place bar and the time left during a tour (P10.7d);
+- the graph and the medals (P10.7f);
+- the in-tour asks (P10.7g);
 - the FULL and core tiers (the Architect's);
 - Unity;
 - paid media.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p107c\`.
+- Scratch folder: `...\scratchpad\p107t\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
-- Send EDITOR_INDEX changes in the report.
+- Send the EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round. Order: 1, 3, 2, 4, 5, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 1-5 with their tests and hand off 6-9 in the tracker). Order: 1, 2, 3, 4, 5, 7, 8, 6, 9, then the tests.
 
 WHAT (acceptance):
-1. **The loupe follows the finger and stays on release,** and its places open the card.
-2. **The filters combine,** with counts, sections and the pill.
-3. **The card docks** when the place is off screen, and the pointer follows it.
-4. **The arithmetic test and the scene are green.**
-5. **The tests are green alone and the print is made.** The merge plan has "P10.7c done" (the next free number; re-read the file's end), and the tracker is current.
+1. **One estimator gives real times;** blocks carry importance, and places rank by their level's Priority.
+2. **The fill works block by block to a target,** in the developer's order; the retired pieces are gone and named.
+3. **Interests are on blocks,** and the interest bonus fires.
+4. **The Editor's dropdown and passive times work,** and the start's length sets the experience's Depth with the extra levels.
+5. **The tests are green alone and the print is made.** The merge plan has "P10.7t done" (the next free number; re-read the file's end), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
@@ -121,7 +131,7 @@ Send ONE final report:
 - the prints;
 - the reds;
 - the counts;
-- the EDITOR_INDEX changes;
+- EDITOR_INDEX changes;
 - the decisions;
 - the questions (each one says what the feature does first);
 - the new lines;
