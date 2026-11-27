@@ -29,16 +29,22 @@ function wstBeads(R){var st=R.state,P=rtWayPath(R),nx=routeNext(st),later=(st.sk
   // icon (its category's symbol: church, palace, arch...), on a light disc
   var free=routeKind(rtRoute(R.id))==="free";
   return seq.map(function(id,i){var p=placeById(id),s=st.done.indexOf(id)>=0?"done":st.partial[id]?"partial":later.indexOf(id)>=0?"later":id===nx?"next":"ahead";return{id:id,n:i+1,lab:free?(s==="done"?"\u2713":""):fmtNum(i+1),icon:free&&s!=="done"?wallCat(p).symbol:"",x:wstX(p.pos.x),s:s,name:rtName(id)}})}
+/* the strip's chapters (round P10.5, C5, call 118 e): the wall's sections (world/zones.js), each its share of the band, its number and
+   name; the beads fall into them by where their places are. Unity: WallStripView's chapter marks from the WallSection assets */
+function wstChapters(){return wallSections().map(function(s,k){return{id:s.id,n:k+1,l:wstX(s.x0),r:wstX(s.x1),name:L(s.z.name)}})}
+function wstChapterAt(pct){var cs=wstChapters();for(var i=0;i<cs.length;i++)if(pct>=cs[i].l&&(pct<cs[i].r||i===cs.length-1))return cs[i];return null}
 /* You: where the visitor stands along the wall (the camera's centre), or null */
 function wstYou(){var v=visitorAlongWall();return v==null?null:Math.max(0,Math.min(100,v*100))}
 /* the camera's window on the band (the screen's left and right edges back on the wall) */
 function wstView(){var g=camGeom();if(!g.dw)return null;var a=camUnproject(0,g.H/2),b=camUnproject(g.W,g.H/2),l=(a.x-g.ox)/g.dw*100,r=(b.x-g.ox)/g.dw*100;return{l:Math.max(0,Math.min(100,l)),w:Math.max(1,Math.min(100,r)-Math.max(0,l))}}
 function wstHtml(){var W=wstRoute();if(!W)return"";var R=W.R,bs=wstBeads(R),you=wstYou(),open=wstIsOpen(),rest=wstResting(),cls="wstrip"+(open?" is-open":"")+(rest?" is-rest":"")+(W.dim?" is-dim":"")+(mainOn()?" on-main":"");
-  if(!open)return'<div class="'+cls+'"><button type="button" class="ws-bar" data-ws="open" aria-label="'+TXH("rt_strip_open")+'" aria-expanded="false"><span class="ws-line"></span>'+
+  var chs=wstChapters(),edges=function(c){return chs.slice(1).map(function(ch){return'<i class="'+c+'" style="left:'+ch.l.toFixed(1)+'%"></i>'}).join("")};
+  if(!open)return'<div class="'+cls+'"><button type="button" class="ws-bar" data-ws="open" aria-label="'+TXH("rt_strip_open")+'" aria-expanded="false"><span class="ws-line"></span>'+edges("ws-cut")+
     bs.map(function(b){return'<i class="ws-mk ws-mk--'+b.s+'" style="left:'+b.x.toFixed(1)+'%"></i>'}).join("")+(you!=null?'<i class="ws-mk ws-you" style="left:'+you.toFixed(1)+'%"></i>':"")+'</button></div>';
   var v=wstView(),pk=ui.wstPick&&bs.filter(function(b){return b.id===ui.wstPick})[0],min=rtMinNow(R),left=R.state.order.length?min:0;
-  var cap=pk?esc(pk.name+(rtFar(pk.id)?" · "+rtFar(pk.id):""))+(!(R.phase==="stop"&&R.stops[R.i]&&pk.id===R.stops[R.i].place)?" "+compHtml("chip",{label:TXT("rt_strip_go"),on:true,attrs:' data-ws="go" data-wsid="'+esc(pk.id)+'"'}):""):esc(fmt(TXT("rt_strip_left"),fmtNum(left)));
+  var ch=you!=null?wstChapterAt(you):null,cap=pk?esc(pk.name+(rtFar(pk.id)?" · "+rtFar(pk.id):""))+(!(R.phase==="stop"&&R.stops[R.i]&&pk.id===R.stops[R.i].place)?" "+compHtml("chip",{label:TXT("rt_strip_go"),on:true,attrs:' data-ws="go" data-wsid="'+esc(pk.id)+'"'}):""):(ch?'<b class="ws-chname">'+esc(fmtNum(ch.n)+". "+ch.name)+'</b>':"")+esc(fmt(TXT("rt_strip_left"),fmtNum(left)));
   return'<div class="'+cls+'" role="group" aria-label="'+TXH("rt_strip")+'"><div class="ws-band" data-ws="band" style="background-image:url('+curWall().img()+');background-position:50% '+wstSliceY(R).toFixed(1)+'%">'+
+    edges("ws-sec")+chs.map(function(c){return'<span class="ws-chn'+(ch&&ch.id===c.id?" is-here":"")+'" style="left:'+c.l.toFixed(1)+'%" aria-hidden="true">'+esc(fmtNum(c.n))+'</span>'}).join("")+
     (v?'<span class="ws-view" style="left:'+v.l.toFixed(1)+'%;width:'+v.w.toFixed(1)+'%"></span>':"")+(you!=null?'<span class="ws-you" style="left:'+you.toFixed(1)+'%"><b>'+TXH("rt_strip_you")+'</b></span>':"")+
     bs.map(function(b){return'<button type="button" class="ws-bead ws-bead--'+b.s+(b.icon?" ws-bead--icon":"")+(pk&&pk.id===b.id?" is-picked":"")+'" style="left:'+b.x.toFixed(1)+'%" data-ws="bead" data-wsid="'+esc(b.id)+'" aria-label="'+esc(b.n+". "+b.name)+'">'+(b.icon?uiIcon(b.icon):esc(b.lab))+'</button>'}).join("")+'</div>'+
     '<div class="ws-foot"><span class="ws-cap">'+cap+'</span>'+(rest?"":compHtml("iconButton",{icon:"close",size:"s",kind:"plain",aria:TXT("rt_strip_fold"),attrs:' data-ws="fold"'}))+'</div></div>'}

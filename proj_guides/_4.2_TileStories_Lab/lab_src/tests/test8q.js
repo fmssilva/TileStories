@@ -8,8 +8,10 @@
 // [editor]   7.1 › The mascot's moments: Walks to the wall and the three Try; "Walk to the Torreão" by a real click walks to it from the
 //            Lab's opening wall.
 // MUTATE=1: the walker and the peek left out of the live canvas's hosts (mascot/azu3d.js az3dHost): [peek] and [walk] turn red.
+// MUTATE=touch: the sit rule's touch tolerance (mascot/placement.js AZ_SIT_TOUCH, P10.5) set to 0: the guide block's edge has no free point
+//   (the arm's bottom and its gap lie 0.2 px into its first line), so [peek] turns red.
 const { chromium, labUrl } = require('./pw');
-const M = !!process.env.MUTATE;
+const MT = process.env.MUTATE === 'touch', M = !!process.env.MUTATE && !MT;
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
@@ -24,6 +26,7 @@ const M = !!process.env.MUTATE;
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms);
   const until = async (cond, ms) => { const t = Date.now(); while (Date.now() - t < ms) { if (await R(cond)) return true; await W(100) } return false };
   if (M) await R('az3dHost=function(){return ph.querySelector(".mascot")||(gbAzu()?ph.querySelector(".azfab"):null)};""');
+  if (MT) await R('AZ_SIT_TOUCH=0;""');
   await R('setWall("ribeira");D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;sampleFn=null;D.guidance.on=false;ui.view="main";ui.stop="full";renderAll(false);startTour();""');
   ok('[setup] the 3D model drawn live in the tour\'s figure', await until('Azu3D.state().ready&&!!Azu3D.canvas()&&!!Azu3D.canvas().closest(".mascot")', 60000), await R('JSON.stringify([Azu3D.state().ready,Azu3D.state().err])'));
   // ---------- [peek] ----------
@@ -87,6 +90,7 @@ const M = !!process.env.MUTATE;
   await q.close();
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
   if (M) console.log('MUTATION: the walker and the peek left out of the live canvas\'s hosts');
+  if (MT) console.log('MUTATION: the sit rule\'s touch tolerance set to 0');
   console.log(fails ? `${fails} FAILED` : 'ALL PASS');
   await b.close(); process.exit(fails ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1) });

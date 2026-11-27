@@ -14,12 +14,14 @@ function favToggle(id){var i=P.favourites.indexOf(id);if(i>=0)P.favourites.splic
 /* the wall's places a visitor can find (the authored wall's, a Lab wall's points) */
 function youPlaces(){return LAB.wall==="lisbon"?D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())}):[]}
 function youHtml(){var r=profileNow(),Y=D.app.you,ps=youPlaces(),N=ps.length,found=ps.filter(function(p){return albumFound(p.id)}).length,favs=ps.filter(function(p){return favOn(p.id)}),play=r.style==="playful",
-    alb=albumOn(),A=alb?albumCount():null;
+    alb=albumOn(),A=alb?albumCount():null,
+    /* round P10.5 (G7): Expert has no stickers; its count is the album's, places and details seen on the wall */
+    ex=audienceNow()==="expert",seen=ex?albumCount():null;
   var chip=function(icon,t){return compHtml("chip",{label:t,icon:icon,kind:"suggestion",attrs:' data-you="settings"'})};
   var head='<div class="you-head">'+compHtml("panel",{kind:"solid",html:'<div class="you-top"><span class="you-av">'+(play&&gbAzu()?mascotStill():uiIcon("user"))+'</span><div><b class="'+compCls("type",["title"])+'">'+TXH(play?"you_title_fun":"you_title")+'</b><small class="'+compCls("type",["caption"])+'">'+TXH("you_line")+'</small></div></div>'+
     compHtml("chipRow",{layout:"wrap",chips:[chip("people",TXT("aud_"+r.audience)),chip("clock",TXT("length_"+r.length)),chip("sparkle",TXT("style_"+r.style)),compHtml("chip",{label:TXT("you_change"),kind:"suggestion",attrs:' data-you="settings"'})]})+
-    (Y.stats?'<div class="you-stats">'+youStat("pin",found,N,TXT("you_found"))+youStat("heart",favs.length,null,TXT(play?"you_hearts":"you_saved"))+(alb?youStat("grid",A.got,A.all,TXT(play?"you_stickers":"you_album")):"")+'</div>'+
-      compHtml("progress",{form:"bar",v:N?found/N:0,n:found,m:N,label:TXT("you_found")}):"")})+'</div>';
+    (Y.stats?'<div class="you-stats">'+(ex?youStat("pin",seen.got,seen.all,TXT("you_seen")):youStat("pin",found,N,TXT("you_found")))+youStat("heart",favs.length,null,TXT(play?"you_hearts":"you_saved"))+(alb?youStat("grid",A.got,A.all,TXT(play?"you_stickers":"you_album")):"")+'</div>'+
+      (ex?compHtml("progress",{form:"bar",v:seen.all?seen.got/seen.all:0,n:seen.got,m:seen.all,label:TXT("you_seen")}):compHtml("progress",{form:"bar",v:N?found/N:0,n:found,m:N,label:TXT("you_found")})):"")})+'</div>';
   var saved=Y.saved?'<section class="you-sec" data-yousec="saved"><b class="'+compCls("type",["eyebrow"])+'">'+TXH(play?"you_saved_fun":"you_saved_t")+'</b>'+(favs.length?compHtml("list",{rows:favs.map(function(p){return{lead:{icon:"heart"},title:L(p.name),line:L(wallCat(p).name),lineIcon:wallCat(p).symbol,trail:{chev:1},attrs:' data-youplace="'+p.id+'" tabindex="0"'}})}):
     compHtml("states",{form:"empty",icon:"heart",title:TXT("you_empty_t"),text:TXT("you_empty")}))+'</section>':"";
   var coll=alb?'<section class="you-sec" data-yousec="album"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("you_coll")+'</b>'+compHtml("list",{rows:[{lead:{icon:"grid"},title:TXT("album_title"),line:fmt(TXT(play?"album_count_fun":"album_count"),fmtNum(A.got),fmtNum(A.all)),trail:{chev:1},attrs:' data-you="album" tabindex="0"'}]})+'</section>':"";

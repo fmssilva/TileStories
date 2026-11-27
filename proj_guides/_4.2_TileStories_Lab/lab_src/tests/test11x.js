@@ -13,7 +13,7 @@
 //           place while a flat one does not, the needle joins them; a real click from the side hits its place.
 // [markers] B's two markers on the Ribeira painting are drawn by the point looks through the resolver (a canvas each, its look the
 //           place's), a level's pick changes the drawing; Locate's found ring still plays (and blinks under Reduced).
-// [explore] without the camera Explore is home: Places and Tours, no Games or Moments, no Ask row; a real click on a Places row opens
+// [explore] without the camera Explore is home: Places, Tours and Games (P10.5: the hunt), no Moments, no Ask row; a real click on a Places row opens
 //           the card at Full; a Tours row plays the guide's tour on the rest view of the wall's photo (call 106 a); closing the card, or
 //           the tour stopped, goes back to Explore.
 // [soon]    a place not ready shows its Coming soon badge on tap; a real click opens its card in the Coming soon state (badge, name,
@@ -135,7 +135,8 @@ const { chromium, labUrl } = require('./pw');
   await home(); await R('cameraSet(false);""'); await W(500);
   const xp = await J('[ui.view,[].map.call(ph.querySelectorAll(".xp [data-xpsec]"),function(s){return s.dataset.xpsec}),!!document.getElementById("world")&&getComputedStyle(document.getElementById("world")).display!=="none"]');
   await click('.xp-q'); await p.keyboard.type('Ribe'); await W(300); const xq = await J('[[].map.call(ph.querySelectorAll(".xp [data-xpplace]"),function(r){return r.dataset.xpplace}),!!ph.querySelector("[data-xpask]")]');
-  ok('[explore] without the camera Explore is home: Places and Tours, no Games or Moments; the search filters them, no Ask row (it needs the camera); no wall drawn', xp[0] === 'explore' && xp[1].join() === 'place,tour' && !xp[2] && xq[0].join() === 'ribeira_palace' && !xq[1], [xp, xq]);
+  // P10.5 (G1): Explore's Games holds the hunt (its still form plays without the camera); Moments are still to come
+  ok('[explore] without the camera Explore is home: Places, Tours and Games (the hunt), no Moments; the search filters them, no Ask row (it needs the camera); no wall drawn', xp[0] === 'explore' && xp[1].join() === 'place,tour,games' && !xp[2] && xq[0].join() === 'ribeira_palace' && !xq[1], [xp, xq]);
   await R('ui.xpQ="";renderPhone(false);""'); await W(300);
   await click('.xp [data-xpplace="ribeira_palace"]'); await W(800); const xc = await J('[ui.view,ui.stop]');
   await click('.scr .ts-topbar [data-act="close"], .scr .ts-topbar [aria-label="Close"]').catch(() => false); await W(400);

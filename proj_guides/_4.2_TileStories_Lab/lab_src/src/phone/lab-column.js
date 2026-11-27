@@ -41,6 +41,6 @@ var LABKEY_STEP={pan:48,turn:5,zoom:1.1};
 document.addEventListener("keydown",function(e){if(!(labPhoneHot||ph.contains(document.activeElement)))return;var t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t&&t.isContentEditable)return;
   if(ui.view!=="main"||ui.stop!=="closed")return;var k=e.key,ar={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];
   if(ar&&(e.ctrlKey||e.metaKey)){camTurn(ui.camYaw+ar[0]*LABKEY_STEP.turn,ui.camPitch-ar[1]*LABKEY_STEP.turn,ui.camRoll)}
-  else if(ar){var g=camGeom(),sx=g.dw-g.W,sy=g.dh-g.H;if(sx>0)ui.camX=Math.max(0,Math.min(1,ui.camX+ar[0]*LABKEY_STEP.pan/sx));if(sy>0)ui.camY=Math.max(0,Math.min(1,ui.camY+ar[1]*LABKEY_STEP.pan/sy));emit("phone.moved");camPaint();camLayer()}
+  else if(ar){var g=camGeom(),sx=g.dw-g.W,sy=g.dh-g.H;if(sx>0)ui.camX=camPanClamp(ui.camX+ar[0]*LABKEY_STEP.pan/sx);if(sy>0)ui.camY=camPanClamp(ui.camY+ar[1]*LABKEY_STEP.pan/sy);emit("phone.moved");camPaint();camLayer()}
   else if(k==="+"||k==="="||k==="-"||k==="_"){ui.camZoom=camZoomClamp(ui.camZoom*(k==="+"||k==="="?LABKEY_STEP.zoom:1/LABKEY_STEP.zoom));emit("phone.moved");camPaint();camLayer()}
   else return;e.preventDefault();e.stopPropagation()},true);

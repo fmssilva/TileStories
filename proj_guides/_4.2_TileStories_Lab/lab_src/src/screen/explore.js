@@ -31,7 +31,7 @@ function exploreScreen(){var ps=poiList(),B=parseFloat(themeVar("--ts-thumb-size
   return'<div class="xp"><div class="xp-h"><div><b class="'+compCls("type",["display"])+'">'+TXH("explore_title")+'</b><small class="'+compCls("type",["caption"])+'">'+TXH("explore_line")+'</small></div>'+
    (cameraOn()?compHtml("iconButton",{icon:"close",aria:TXT("explore_wall"),attrs:' data-xpwall="1" title="'+TXH("explore_wall")+'"'}):"")+'</div>'+
    (E.search?compHtml("panel",{kind:"glass",bare:true,hook:"xp-search",html:uiIcon("search")+'<input data-visitor class="xp-q" type="search" autocomplete="off" aria-label="'+TXH("explore_search")+'" placeholder="'+TXH("explore_search")+'" value="'+esc(ui.xpQ)+'">'}):"")+
-   '<div class="xp-list">'+sec(E.places,"explore_places","place")+sec(E.tours,"explore_tours","tour")+ask+'</div></div>'}
+   '<div class="xp-list">'+sec(E.places,"explore_places","place")+sec(E.tours,"explore_tours","tour")+pipe("explore.secs","",xpMatch)+ask+'</div></div>'}
 screenDef("explore",{name:"Explore",draw:exploreScreen});
 /* the wall's way in is the action bar's Explore (screen/main.js) */
 on("renderPhone.after",function(){ph.classList.toggle("on-explore",ui.view==="explore")});

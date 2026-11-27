@@ -1017,3 +1017,18 @@ What each test file in this folder checks, by the modules it covers. How to run 
   open's icon beads, the told place's name an obstacle for the pointers and an offer an avoid box for Wall Life (MUTATE: wake, continue,
   clock, late, ambient, drop, icons, told, offer). Start the app is now followed by the welcome, so test9l, test9s, test11y, test11z and
   the gd8 console scenes, which test the guidance's own start (its first words the Opening message), turn the welcome Off.
+- *The wall's sections, the hunt, the album by looking, 6.0 and 6.2, and the P10.4 marks* (`world/zone-plan`, `world/zones`,
+  `world/wall-hunt`, `screen/album`, `world/wall-strip`, `world/wall-welcome`, round P10.5, calls 118 b and e): `tests/test13e.js` (Node,
+  1 s) runs the zones' pure rules on the Lab wall's real places and finds, read from their files: C5's count (8 for the real wall), the cut
+  into 4 named bands with their standing spots, the sets from the sections (a soon place never blocks, a find counts at any of its zones),
+  the hunt from the finds (Quick 6, the forms, never a crop of a pattern tile, the 1.2 s hold, the ladder at x2) and the two kinds of stamp
+  (MUTATE: cut, sets, hunt, stamp). `tests/test13f.js` plays it by real clicks and drags: the console's `wt_hunt` first (Play on the
+  welcome, a crop then a riddle, the ring held, a tap, the ladder, a set's story, the strip's chapters), 3.1's Cut into 5 and its Undo, 3.2
+  Zones (a zone's line opened is current, the wall draws the sections), 6.0's Games and 6.2's hunt with its Try, Explore's Games and the ✦
+  menu, the hold by a drag, a tap and a miss, A hint to I'll show you (no stamp), the pause for Ask, Reduce Motion's still ring and text
+  L's taller crop, the rest view's still form (a click on the photo), the album's two stamps and Expert's Places seen, the welcome's two
+  marks (the palace label off Azu, the doors as tonal buttons) and the strip's chapters (MUTATE: cut, hold, tap, stamp, ladder, still,
+  marks, chapters). test13d and `wt_welcome` check Play's gentle soon on a wall with no game (the hunt's Shown: Never); test11y's album set
+  is the section Castle hill · Arched gate and its sticker is checked for Fun (Expert has none); test11x's Explore without the camera has
+  Places, Tours and Games; test8u counts the wall tour's 6 scenes; test8q's [peek] counts an overlap under 1 px as touching (`AZ_SIT_TOUCH`;
+  MUTATE=touch: 0, red). test9x's [voice] is red until the hunt's new lines are rendered in the voice sets.

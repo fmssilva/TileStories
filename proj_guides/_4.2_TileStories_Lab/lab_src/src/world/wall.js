@@ -15,6 +15,9 @@ var WALLS={ribeira:{media:"media:paco_gallery_1",img:function(){return mediaSrc(
     {id:"palace",name:T("A palace by the river","Um palácio junto ao rio"),u:.81,v:.5},{id:"houses",name:T("Houses on the hill","Casas na encosta"),u:.39,v:.39},
     {id:"tagus",name:T("The Tagus","O Tejo"),u:.66,v:.72}]}};
 function curWall(){return WALLS[LAB.wall]||WALLS.ribeira}
+/* the pan kept in its range: the picture's edges (0 to 1), or wider where a feature lets the view pass them (cam.panRange: the hunt, so a
+   find at the wall's foot reaches the ring in the middle, as in AR the phone simply points lower) */
+function camPanClamp(v){var r=firstAnswer("cam.panRange")||[0,1];return Math.max(r[0],Math.min(r[1],v))}
 /* the zoom kept in its range (1 to 3.2); a feature may hold it (cam.zoomLock: the Lab's Real length, one section a frame, world/route-way.js) */
 function camZoomClamp(z){var f=firstAnswer("cam.zoomLock");return f!=null?f:Math.max(1,Math.min(3.2,z))}
 /* the camera: the wall's picture as the phone sees it, panned (camX, camY) and zoomed (camZoom: nearer the wall) */
@@ -36,7 +39,7 @@ ph.addEventListener("pointerdown",function(e){if(ui.stop!=="closed"||ui.view!=="
   camDrag=null;var ids=Object.keys(ptrs);if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:ui.camZoom};camPan=null}else camPan={x:e.clientX,y:e.clientY,cx:ui.camX,cy:ui.camY};e.stopPropagation()},true);
 ph.addEventListener("pointermove",function(e){if(!ptrs[e.pointerId])return;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};var g=camGeom(),q=ph.getBoundingClientRect().width/ph.offsetWidth;
   if(pinch){var ids=Object.keys(ptrs),a=ptrs[ids[0]],b=ptrs[ids[1]];if(a&&b){ui.camZoom=camZoomClamp(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d)}}
-  else if(camPan){var sx=g.dw-g.W,sy=g.dh-g.H;if(sx>0)ui.camX=Math.max(0,Math.min(1,camPan.cx-(e.clientX-camPan.x)/q/sx));if(sy>0)ui.camY=Math.max(0,Math.min(1,camPan.cy-(e.clientY-camPan.y)/q/sy))}
+  else if(camPan){var sx=g.dw-g.W,sy=g.dh-g.H;if(sx>0)ui.camX=camPanClamp(camPan.cx-(e.clientX-camPan.x)/q/sx);if(sy>0)ui.camY=camPanClamp(camPan.cy-(e.clientY-camPan.y)/q/sy)}
   if(pinch||camPan)emit("phone.moved")
   camPaint();camLayer();e.stopPropagation()},true);
 ["pointerup","pointercancel"].forEach(function(t){ph.addEventListener(t,function(e){delete ptrs[e.pointerId];if(Object.keys(ptrs).length<2)pinch=null;if(!Object.keys(ptrs).length)camPan=null},true)});

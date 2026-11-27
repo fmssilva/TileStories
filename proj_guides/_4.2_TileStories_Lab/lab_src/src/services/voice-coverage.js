@@ -31,7 +31,7 @@ function voiceLines(o){o=o||{};var out=[],seen={},keep={aud:P.profile.audience,t
   return out}
 /* the registry is made again only when what it is made from changed (the words, the tours, the cards, the games' data, the guide's and
    the guidance's settings, the audiences): the Editor draws the Guide tab often (the self-test's walk at each control) */
-function vsSig(){try{return JSON.stringify([D.wall.langs.list,D.words.tx,D.tour,ui.fullSteps,D.poi.card,D.poi.story,D.guide,D.guidance.items,D.guidance.kinds,D.app.audiences])}catch(e){return String(Math.random())}}
+function vsSig(){try{return JSON.stringify([D.wall.langs.list,D.words.tx,D.tour,ui.fullSteps,D.poi.card,D.poi.story,D.guide,D.guidance.items,D.guidance.kinds,D.app.audiences,D.wall.zones,D.wall.games])}catch(e){return String(Math.random())}}
 function vsScript(){var k=vsSig();if(!G.vsMemo||G.vsMemo.k!==k)G.vsMemo={k:k,sc:voiceLines()};return G.vsMemo.sc}
 /* a line recorded in a set: found by what it says in its language */
 function vsCovered(x,set){return!!(set&&set.files&&set.files[voiceKey(x.lang,x.text,x.recipe)])}

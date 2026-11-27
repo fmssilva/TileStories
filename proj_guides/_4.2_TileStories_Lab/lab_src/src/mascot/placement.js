@@ -48,14 +48,17 @@ function azSurface(el){if(!el)return null;var e=gdPR(el),top=null,rg=document.cr
   return top==null?null:{l:e.l,t:top,r:e.r,b:e.b}}
 /* the room the sit keeps from a word or a picture (px): the figure never touches them */
 var AZ_SIT_GAP=6;
+/* an overlap under this many px counts as touching, not covering (P10.5, test8q): the arm's bottom and its gap can land a sub-pixel
+   into a line's box after the layout's rounding; call 96 b holds, the figure never covers words by a whole pixel */
+var AZ_SIT_TOUCH=1;
 /* the sit spot on a block's top edge: the points from its right end (today's peek: right - 92) leftward, every 4 px, inside the block
-   and the phone's gutters; the first whose parts (azSitParts) cover no text box (words: [{l,t,r,b}], each grown by AZ_SIT_GAP) and sit below
+   and the phone's gutters; the first whose parts (azSitParts) cover no text box (words: [{l,t,r,b}], each grown by AZ_SIT_GAP, an overlap under AZ_SIT_TOUCH only touching) and sit below
    the screen's top band (topMin). Returns {x, y} (the sit box's left and the edge) or null: then the figure goes elsewhere, never over
    the words */
 function azSitSpot(edge,words,w,h,fig,arm,o){o=o||{};var gap=o.gap==null?AZ_SIT_GAP:o.gap,gut=o.gut==null?12:o.gut,W=o.W||390,x0=Math.min(edge.r-w-22,W-gut-w),x1=Math.max(edge.l+4,gut);
   if(edge.t-h+fig.t*h<(o.topMin||0))return null;
   for(var x=x0;x>=x1;x-=4){var parts=azSitParts(x,edge.t,w,h,fig,arm),hit=false;
-    for(var i=0;i<parts.length&&!hit;i++)for(var j=0;j<words.length;j++){var a=parts[i],b=words[j];if(a.r>b.l-gap&&a.l<b.r+gap&&a.b>b.t-gap&&a.t<b.b+gap){hit=true;break}}
+    for(var i=0;i<parts.length&&!hit;i++)for(var j=0;j<words.length;j++){var a=parts[i],b=words[j];var ov=Math.min(Math.min(a.r,b.r+gap)-Math.max(a.l,b.l-gap),Math.min(a.b,b.b+gap)-Math.max(a.t,b.t-gap));if(ov>0&&ov>=AZ_SIT_TOUCH){hit=true;break}}
     if(!hit)return{x:Math.round(x),y:Math.round(edge.t)}}
   return null}
 

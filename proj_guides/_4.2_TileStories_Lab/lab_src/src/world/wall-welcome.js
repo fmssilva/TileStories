@@ -29,7 +29,7 @@ function wlRoute(){return D.wall.routes[0]||null}
 function wlOn(){return!!ui.wl.phase}
 /* the doors now, for the visitor (and for 6.1's passive line, the scope bar's visitor): a route kept first, else Take the tour */
 function wlDoors(){var r=wlRoute(),of=r?rtHeldOffer(r.id):null,A=D.app.welcome;
-  return welcomeDoors({saved:of?{n:of.n,m:of.m}:null,play:A.play!==false&&A.play!=="false",watch:A.watch!==false&&A.watch!=="false",playReady:false,min:r?rtHonestMin(r):0})}
+  return welcomeDoors({saved:of?{n:of.n,m:of.m}:null,play:A.play!==false&&A.play!=="false",watch:A.watch!==false&&A.watch!=="false",playReady:huntPlayable(),min:r?rtHonestMin(r):0})}
 function wlLine(doors){var c=doors[0];return c.k==="continue"?rtFill(TXT("wl_back"),null,{0:fmtNum(c.n),1:fmtNum(c.m)}):rtFill(TXT("wl_hello"),null,{0:fmtNum(Math.max(1,c.min||1))})}
 function wlDoorLabel(d){var r=wlRoute();if(d.k==="continue"){var of=r&&rtHeldOffer(r.id);return of?of.label:TXT("sv_continue")}if(d.k==="again")return TXT("sv_again");
   if(d.k==="tour")return TXT("wl_d_tour")+" · "+fmt(TXT("guide_duration"),fmtNum(Math.max(1,d.min||1)));return TXT("wl_d_"+d.k)}
@@ -78,7 +78,13 @@ function wlDoorsShow(){var W=ui.wl;clearTimeout(W.t);if(!W.phase)return;W.phase=
 function wlToast(doors,line){ph.querySelectorAll(".wl-doors").forEach(function(x){x.remove()});var first=doors.filter(function(d){return d.k==="continue"||d.k==="tour"||d.k==="again"}),rest=doors.filter(function(d){return first.indexOf(d)<0});
   var b=function(d,kind){return{label:wlDoorLabel(d),kind:kind,size:"s",width:d.k==="again"?"":"full",attrs:' data-wl="'+d.k+'"'}};
   var w=document.createElement("div");w.innerHTML=compHtml("message",{form:"toast",stack:true,text:line,role:"dialog",hook:"rt-offer wl-doors",attrs:' aria-label="'+TXH("wl_doors")+'"',
-    actions:first.map(function(d,i){return b(d,i?"soft":"main")}),quiet:rest.map(function(d){return b(d,"soft")})});var d=w.firstChild;ph.appendChild(d);placeStopUi(d)}
+    actions:first.map(function(d,i){return b(d,i?"soft":"main")}),quiet:rest.map(function(d){return Object.assign(b(d,"tonal"),{width:""})})});var d=w.firstChild;ph.appendChild(d);placeStopUi(d)}
+/* round P10.5 (the P10.4 review's mark): while the welcome shows, Azu at home by the ✦ (he stays home, call 132 a) is an obstacle for the
+   wall's name labels (world/world.js wallLabelsDraw), so a label his figure would cover moves by the labels' spot rule; the doors' toast
+   too, so a moved label never lands under it (text L's taller toast). In wall units. Unity: the mascot's and the toast's screen rects back
+   through the AR camera onto the wall plane, added to the label placer's obstacles */
+function wlAzuBoxes(){if(!ui.wl.phase)return[];return[[".azfab.onwall","azu:home"],[".wl-doors","welcome:doors"]].map(function(k){var a=ph.querySelector(k[0]);if(!a||!a.getClientRects().length)return null;
+  var r=phRect(a),p=worldFromScreen(r.l,r.t),q=worldFromScreen(r.l+r.w,r.t+r.h);return{id:k[1],box:{x:Math.min(p.x,q.x),y:Math.min(p.y,q.y),w:Math.abs(q.x-p.x),h:Math.abs(q.y-p.y)}}}).filter(Boolean)}
 /* the welcome closes: its toast goes; Azu stays on the wall when a route takes him on (the tour's own Azu), else goes home */
 function wlClose(why,keepAzu){var W=ui.wl,was=W.phase;clearTimeout(W.t);W.phase=null;W.said="";ph.querySelectorAll(".wl-doors").forEach(function(x){x.remove()});if(was==="watch")wlWatchEnd(true);
   if(was&&!keepAzu&&!G.on&&typeof azWallOff==="function")azWallOff();if(was)emit("welcome.closed",why||"")}
@@ -87,7 +93,8 @@ ph.addEventListener("click",function(e){var W=ui.wl;if(W.phase==="wake"){e.stopP
   if(W.phase==="watch"){e.stopPropagation();e.preventDefault();wlWatchEnd();return}
   var b=e.target.closest&&e.target.closest("[data-wl]");if(!b||W.phase!=="doors")return;e.stopPropagation();e.preventDefault();feedback("tap");wlDoor(b.dataset.wl)},true);
 function wlDoor(k){var r=wlRoute(),W=ui.wl;if(typeof gdLog==="function")gdLog("event","the wall's welcome: "+k);emit("welcome.door",k);
-  if(k==="play"){W.soon=true;wlDoorsShow();return}
+  /* round P10.5: Play opens the hunt (Experiences › 6.2; Expert plays its own form); with no game to play, a gentle soon */
+  if(k==="play"){if(huntPlayable()){wlClose(k);stopSpeech();huntStart("the welcome's Play");return}W.soon=true;wlDoorsShow();return}
   if(k==="tour"||k==="again"){wlClose(k,true);stopSpeech();rtStart(r.id,{why:k==="again"?"the welcome's Start again":"the welcome"});return}
   if(k==="continue"){wlClose(k,true);stopSpeech();rtContinue(r.id);return}
   if(k==="watch"){wlClose(k);W.phase="watch";ph.classList.add("wl-watch");if(prefOf("life")&&typeof lifeReset==="function")lifeReset();worldKick();stopSpeech();say(TXT("wl_watch"),function(){},function(){});return}

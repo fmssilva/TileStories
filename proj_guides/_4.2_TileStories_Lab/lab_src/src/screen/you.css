@@ -29,6 +29,9 @@
 .al-tile{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
 .al-tile small{font:500 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-ink-2);overflow-wrap:anywhere}
 .al-tile.got small{color:var(--ts-ink)}
+/* round P10.5 (G7): a completed set's story, told and then written under its name; its button above the tiles */
+.al-story{margin:var(--ts-space-2) 0 0;font:400 var(--ts-size-body)/1.45 var(--ts-font-body);color:var(--ts-ink)}
+.al [data-alstory]{margin-bottom:var(--ts-space-3)}
 /* the sticker: a small card at the top of the phone for a moment */
 .al-cel{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);top:calc(var(--ts-touch-target) * 2 + var(--ts-space-3));z-index:var(--ts-layer-toast);pointer-events:none}
 .al-cel .ts-panel__in{flex-direction:row;align-items:center;gap:var(--ts-space-3)}

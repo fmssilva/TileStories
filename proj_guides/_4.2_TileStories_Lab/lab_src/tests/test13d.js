@@ -41,6 +41,9 @@ const { chromium, labUrl } = require('./pw');
     if (MUT.includes('offer')) await R('lifeOfferBoxes=function(){return[]};""'); };
   await p.goto(labUrl('#probe')); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await W(1200);
   await R('if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t13d")}P.guide.mute=true;P.introSeen=true;setWall("lisbon");P.profile.length="classic";emit("profileChanged","length");goScreen("main",{stop:"closed"});renderPhone(false);""'); await mutate();
+  // P10.5 (call 118, G1): the hunt plays from Play (test13f, the console's wt_hunt); this file checks Play's gentle soon on a wall with no game
+  // to play: the hunt's Shown set to Never (Experiences › 6.2)
+  await R('D.wall.games[0].shown="never";""');
   MUT.forEach(m => console.log('MUTATION: ' + m));
   const tap = async sel => { const c = await J(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;e.scrollIntoView({block:"nearest"});var q=e.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()`); if (!c) return false; await p.mouse.click(c[0], c[1]); return true };
   const clickDoc = async sel => { const c = await J(`(function(){var e=document.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;e.scrollIntoView({block:"nearest"});var q=e.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()`); if (!c) return false; await p.mouse.click(c[0], c[1]); return true };

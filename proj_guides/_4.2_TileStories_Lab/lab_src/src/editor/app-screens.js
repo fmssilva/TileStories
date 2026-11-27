@@ -20,10 +20,10 @@ edPart("ap:you",function(){var Y="D.app.you";return fo("ap:you",'You <span class
     row("Stats",pseg(Y+".stats",["true","false"],["On","Off"]),"Three numbers in the head: places found, saved, the album's; and the progress over the wall's places.")+
     row("Saved",pseg(Y+".saved",["true","false"],["On","Off"]),"The places the visitor saved with On tap's Save (♥): a row turns the phone to that place and opens its tap.")+ownbar("ap:you")+ownPanels("ap:you")},2)});
 edPart("ap:album",function(){var A="D.app.album";return fo("ap:album",'Album <span class="sub">· the wall\'s places to find, in sets; on in Playful</span>',null,function(){
-  return note("A place counts as found when its card opens (not its Coming soon state). The card's Collect block shows the same collection, its button opens the album.")+
+  return note("Two kinds of stamp (call 118 b): a place's when its card opens (not its Coming soon state); a detail's only when it is found on the wall (the hunt, Experiences › 6.2). The card's Collect block shows the same collection, its button opens the album. Expert sees no stickers: You says Places seen n of m.")+
     row("Album",pseg(A+".on",["playful","all","off"],["Playful only","Every style","Off"]),"Where the album shows: You's row, the bar's Album button, the sticker. Playful only (the default, call 14): for the Playful style.")+
     row("Sticker when a place is found",pseg(A+".sticker",["true","false"],["On","Off"]),"A small card at the top for a moment: “New sticker! You found …” and the set's count, with the success feedback.",true)+
-    row("Sets",'<span class="ro">'+esc(D.app.album.sets.map(function(s){return L(s.name)+" ("+s.items.length+")"}).join(" · "))+'</span>',"The album's sets, each a list of the wall's places (W's areas of the wall). Read only until the Collection games (Experiences › 6.2).")+ownbar("ap:album")+ownPanels("ap:album")},2)});
+    rowRo("Sets",albumSets().map(function(x){return L(x.s.name)+" ("+x.items.length+")"}).join(" · "),"The album's sets are the wall's sections (Places › Zones, automatic): each set holds its section's places and finds. A completed set offers Hear the set's story (the section's story, edited on its zone).")+ownbar("ap:album")+ownPanels("ap:album")},2)});
 /* Show Start and the sticker change what happens (at a launch, at a find), not a drawing: behaviour for the self-test; their demos show them */
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.start\\.on$|D\\.app\\.album\\.sticker$|"));
 /* each row's demo: the screen it changes */

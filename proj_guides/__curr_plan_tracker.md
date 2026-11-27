@@ -37,14 +37,32 @@ generation: new lines registered only. No self-test, no core / FULL tier.
     (130,333)-(160,348); a boatman (598,372)-(632,402). The crop: `tapPicture(null, box)` (`world/on-tap.js`). Find it's rule and
     timings: `guidance/present.js` `gdFind*` (ring radius phone width / 6, settled 1.2 s, hint 10 s, give up 20 s).
 
+## Part B plan (this session; the HANDOFF notes above stay true)
+- **Where:** `world/zones.js` (new, after `world/route-ambient.js`): `D.wall.zones` (sections + finds), the pure cut (`zonesCut`,
+  `zoneSectionOf`, `zoneSetsOf`, `zoneFinds`), Places › 3.1 "Cut into N sections" (part `wall:sections`), Places › 3.2 Zones as a list
+  node (items `places:zones`, the open zone current, as POIs do), the sections drawn on the wall while 3.2 is open. `world/wall-hunt.js`
+  + `.css` (new, after `screen/album.js`): `D.wall.games[]` (the automatic hunt), `HUNT_RULES` (code declarations: hold 1.2 s, tap, the
+  ladder at x2 its times, the reward), the hunt card (crop / riddle), the ring hold (Find it's `gdFindR` / `gdFindC` / `.gdseek`), the tap
+  on the wall, the ladder (Remind, Come closer + direction, Knock, I'll show you: Azu hops there), pauses (Ask, `solemn.now`), RM no
+  pulse, text L bigger crop, Play / the ✦ / Explore, the rest view's still list; Experiences › 6.0 (part `exp:gamerules`, passive) and
+  6.2 Games (list node, items `exp:games`; each find in place). `screen/album.js`: sets from the sections, detail stamps `zone:<id>`
+  only from the hunt, "Hear the set's story", Expert's "Places seen n of m" in You. `world/wall-strip.js`: the sections' chapters.
+- **Words:** a find's words (riddle, Expert's question, found line / explanation) and a section's story live on its zone (TAud, edited in
+  place with kWords); the hunt's own lines in LABSTR (owner `exp:hunt`); voice lines registered by `world/wall-hunt.js` (vsSig gains the zones).
+- **Marks:** 5a `wlAzuBoxes()` an obstacle in `wallLabelsDraw` while the welcome shows; 5b the three doors as outline buttons, no dots.
+- **Tests:** `tests/test13e.js` (Node: cut, sets, hunt from finds, detail stamp only by looking; MUTATE), console `wt_hunt`
+  (`world/route-scenes.js`), `tests/test13f.js` (feature, MUTATE, twice); test11y's album set check updated (sets are sections, call 118 b).
+
 ## Steps (brief order A, 5, 1, 2, 3, 4, 6, then the tests)
 - [x] A part A: a verdict each (see the report); green alone but the files the report names
-- [ ] 5 the two P10.4 marks (before prints first)
-- [ ] 1 sections (zones, the cut, the strip's chapters, the sets, the standing spots, 3.2)
-- [ ] 2 the hunt (finds, crop / riddle, ring hold, tap, ladder, Play, ✦, Explore, still list)
-- [ ] 3 the album by looking (detail stamps, sets, the set's story, Expert's seen count)
-- [ ] 4 6.0 and 6.2 minimal
-- [ ] 6 new lines registered
-- [ ] tests: test13e, wt_hunt, test13f (+ MUTATE, twice); test13d, 13c, 13b, 13a, 12z, 12y, 12v green alone
-- [ ] print hunt.png; docs (PROTOTYPE_STRUCTURE, STATE_MAP, tests/README, EDITOR_INDEX changes in the report)
+- [x] test8q: `AZ_SIT_TOUCH` 1 px (mascot/placement.js); test8q 14/0, MUTATE=touch red ([peek])
+- [x] 5 the two P10.4 marks: `wlAzuBoxes()` (Azu at home and the doors toast) obstacles in `wallLabelsDraw` while the welcome shows (the palace label moves right, M); the three doors tonal S buttons, fit, wrapping, no dots (`wall-welcome.css`). Before / after: `p105/cap/before`, `p105/cap/after`. Open: text L, the label (181 px) has no free spot beside Azu: the least-covered spot is kept
+- [x] 1 sections: `world/zone-plan.js` (pure) + `world/zones.js` (data, 3.1 `wall:sections`, 3.2 list node `places:zones`, the bands drawn while 3.2 is open); the strip's chapters (`wall-strip.js/.css`); the sets (album)
+- [x] 2 the hunt: `world/wall-hunt.js` + `.css` (card, ring hold via gdFindR/C, tap, ladder x2, I'll show you, pauses, RM, text L, Play / ✦ / Explore `explore.secs`, still form); Lab-only zoom 2.2 and `cam.panRange` (world/wall.js camPanClamp) so every find reaches the ring
+- [x] 3 the album: sets from sections, `albumLook` detail stamps, Hear the set's story, You's Places seen (Expert); test11y's set check to update
+- [x] 4 6.0 `exp:gamerules` (passive), 6.2 list node `exp:games` / part `exp:game`
+- [x] 6 lines: LABSTR `hunt_*`, `al_*`, `you_seen` (+ Expert TXAUD); find and story words on the zones; `voice.lines` in wall-hunt.js
+- [x] tests: test13e 20/0 (MUTATE cut, sets, hunt, stamp each red); wt_hunt passes alone; test13f 15/0 pending its two clean runs; the final batch (`p105/batch.sh`, log `p105/logs/sum.fin.txt`): test13f x2, its 8 MUTATE, test8q MUTATE=touch, test13d-12v, test11y, test8u (24 scenes), every part A file
+- [x] print `p105/cap/hunt.png` (frames `p105/prt/`, `p105/strip_*.js` for the strip); docs: PROTOTYPE_STRUCTURE, STATE_MAP, tests/README, `_4.5.1` §6 P10.5 ✓; EDITOR_INDEX changes go in the report
+- [x] merge plan item 135; the voice lines counted (134, 8,633 characters); test9ea's NO DEMO fixed (every zone and game row has its demo); test11y sticker for Fun, test11x Explore's Games (stale)
 - [x] merge plan item 134 (part A done, part B handed off); PROTOTYPE_STRUCTURE: Wall Life's loopCap, the column's 416 px default

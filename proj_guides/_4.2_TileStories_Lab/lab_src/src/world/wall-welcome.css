@@ -4,5 +4,10 @@
    by a USS transition */
 .wl-doors .ts-message__acts{display:flex;gap:var(--ts-space-2)}
 .wl-doors .ts-message__acts > *{flex:1 1 auto}
+/* round P10.5 (the P10.4 review's mark): the three smaller doors read as buttons, not loose text: tonal buttons (S) fitting their words,
+   in a row that wraps (text L: a second row), no dots between them */
+.wl-doors .ts-message__quiet{flex-wrap:wrap;gap:var(--ts-space-2);margin-top:var(--ts-space-2)}
+.wl-doors .ts-message__quiet .ts-btn{flex:0 1 auto}
+.wl-doors .ts-message__dot{display:none}
 .wl-watch .mainc,.wl-watch .wstrip{opacity:0;pointer-events:none;transition:opacity var(--ts-duration-slow) ease}
 .ts-motion-reduced.wl-watch .mainc,.ts-motion-reduced .wl-watch .mainc{transition:none}
