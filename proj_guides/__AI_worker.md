@@ -19,90 +19,121 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.5 part B: sections, the hunt and the album by looking (calls 118, 132, 133, 134), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
+## `And now: Lab round -- P10.6 put the tiles back, Fun's quest and family roles (calls 118 c, 137), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
 GATE: Lab.
 
 **Where we are:**
-- **P10.4 is done** (d332403, its lines rendered in bad4527; review item 131). The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **The developer made call 132. Read it:** Azu stays home at the welcome; Just look around leaves the wall free; a late joiner has under half the minutes left; this round.
-- **The FULL tier ran after P10.4** (item 133); its reds were part A of this round, now done (item 134).
-- **This round is `_4.5.1` §6's P10.5 row.** Read first:
-  - `_4.5` C5 (the sections and their arithmetic), G1 (the hunt), G7 (the album by looking), §5.1's "The game" row, §5.3's Editor table, Q6 and Q11;
-  - call 118 (b) (two kinds of stamp) and (e) (sections as zones, cut automatically, refined by the author);
-  - how the Lab's album, Find it on the wall, Ask about the view's hunt (`hunt.found`) and Places › Zones (3.2, planned) work today (EDITOR_INDEX 1.3, 3.2, 6.0, 6.2).
+- **P10.5 is done** (part A 3f69a36, part B a18b9fe, its lines rendered in 4ad2808; review item 136). The Lab is republished (version 15) at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **The developer made call 137. Read it:**
+  - (a) warm, hand-written section names on the Lab wall;
+  - (b) Azu steps to the ✦'s other side when a label has no room;
+  - (c) photo stamps stay;
+  - (d) this round;
+  - (e) Search as your own route: a later round, **not this one**;
+  - (f) FULL after P10.7.
+- **This round is `_4.5.1` §6's P10.6 row.** Read these first:
+  - `_4.5` G4 (put the tiles back), G8 (the story quest), G9 (family play on one phone), §5.5 (Fun · Quick 10 · Playful · a family: the quest played start to end), and the games' shared rules at the top of (G);
+  - call 118 (c): the first game is Fun's "Azu's lost tiles", find five details and put each tile back;
+  - how P10.5's hunt works today (`world/wall-hunt.js`, `world/zone-plan.js`, `world/zones.js`; EDITOR_INDEX 3.2, 6.0, 6.2) and onboarding's "Exploring together?" (EDITOR_INDEX 1.3).
 
 **The PC:** one heavy process at a time.
 - Use the `...\scratchpad\HEAVY_RUNNING` lock.
 - Free memory over ~3 GB and the CPU under ~40 %.
-- Check for stray processes. Run reruns as ONE background script.
-- No self-test, and NOT the FULL or core tier: the Architect runs those.
+- Check for stray processes.
+- Run reruns as ONE background script.
+- If you use helper subagents, at most one runs tests at a time, always under the lock.
+- No self-test, and NOT the FULL or core tier.
 
-### A. Part A is done (item 134; committed by the Architect)
-- 24 of the FULL tier's 25 reds are green alone (item 134 names each one stale or real).
-- **Read the tracker's HANDOFF section first** (`proj_guides/__curr_plan_tracker.md`): the places' x on the 640-unit plane, the eight finds (ten zones) checked by eye on `assets/wall/lisbon_1755.jpg` with their boxes, where the crop (`tapPicture(null, box)`) and Find it's rule (`gdFind*`) live, and where each P10.4 mark is fixed (`wlToast`'s quiet row, the `obs` list in `wallLabelsDraw`).
-- **test8q [peek] (the Architect's call):** the arm's bottom plus its 6 px gap lies 0.2 px into the guide block's first line, so Azu never peeks there. Treat an overlap under 1 px as touching, not covering: a sub-pixel tolerance in the free-spot rule (call 96 b still holds: the arm never covers words by a whole pixel). Name the tolerance as a constant; test8q green alone, MUTATE the tolerance to 0 red.
-- The Wall Life rule (`loopCap`: the always-on loops leave one slot while an occasional run is in view) stays as built.
+**Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
-### B. Build
-1. **Sections (C5, Q11 a): one zone concept used by all.**
-   - `D.wall.zones` with kinds: **section** (a band of the wall with its standing spot and name) and **find** (a detail with no card: a shape or a point);
-   - "Cut into N sections" on The wall cuts the wall automatically (default from the arithmetic in C5, ~8 for the real 22.5 m wall; for the Lab's wall pick what reads well, say 4-5), each named from its places; the author can rename, move an edge and set its standing spot;
-   - the sections feed: **the strip's chapters** (WallStripView groups its beads by section), **the album's sets** (a set = a section's places and finds, automatic) and **the standing spots** (a section's spot, shown in the Editor; Unity: `WallSection`);
-   - Places › Zones (3.2) minimal: the list as its accordion (each row a zone; opened: kind, shape, standing spot for a section, the "find" tag, its Reader line), in place.
-2. **The hunt (G1): find it on the wall.**
-   - `D.wall.games[]` of kind `hunt`; automatic: the zones tagged "find" (plus places, if chosen) become the hunt;
-   - the content: **8-10 finds on the Lab's wall** (details with no card: a ship, a bell, a bird, a window...), Fun 6 for Quick;
-   - each find shows as **a crop of the wall** (from the wall's picture, the hero's crop code) or **a riddle** ("something that rings"), Fun voiced; Expert's form: "find the detail that dates this church" with its explanation;
-   - found by: aim the ring and hold it in the middle 1.2 s (Find it's rule and timings), or tap it; hints climb the insistence ladder (Remind, Come closer with a direction, Knock, I'll show you: Azu walks to it); a wrong answer costs nothing; it pauses for Ask and a Solemn scene; RM: no ring pulse; text L: the crop is bigger;
-   - never a crop of a repeated pattern tile; a find accepts any matching zone;
-   - **Play** on the welcome opens the hunt (Fun); Expert's Play may say "soon" until the quiz rally (P10.7); the hunt is also in the ✦ menu and Explore;
-   - the rest view's still form (the crop as a list to tick by tapping the photo).
-3. **The album by looking (G7, call 118 b).**
-   - two kinds of stamp: a place stamp when its stop or card is done (as today), and **a detail stamp only when its find is found on the wall**;
-   - `P.found` gains `zone:<id>`; the album's sets are the sections (automatic), each set's items its places and finds;
-   - a set completed unlocks "Hear the set's story" (a line in place; a short warm line for each Lab section);
-   - Expert sees "Places seen 9 of 14" in You, no stickers.
-4. **Experiences › 6.0 and 6.2 minimal.**
-   - 6.0 Shared rules: the hunt's defaults (found by: hold 1.2 s / tap; the hint ladder's pace; the reward), each a code declaration with its value shown passively;
-   - 6.2 Games: a list node, the automatic hunt first ("Automatic · from the finds · N finds"); opened: its finds in order (open by default), each find in place (crop or riddle, its words EN / PT, Fun / Expert), its reward, Shown, Try.
-5. **The two P10.4 marks:**
-   - while the doors show, Azu stands over the palace's name label: move him (he stays home, call 132 a) or move the label by the wall labels' spot rule;
-   - the three smaller doors (Play, Watch the wall, Just look around) read as loose text: make them read as buttons, in the four looks and text L.
-6. **New guide lines** (the hunt's start, each find's riddle and its found line, the hints, the set's story, the end): EN and PT, Fun and Expert, warm, never "Now + name". Register them; the Architect renders them.
+### Build
+1. **G4 · Put the tiles back** (a game of its own on 6.2, and a clue kind for the quest):
+   - **The layout:** a section shows gaps, cover patches hide its pieces, and the pieces float beside the wall. Fun gets 3 big, magnetic pieces; Expert gets 5 with a tighter snap.
+   - **The play:** the visitor drags each piece to its place. It snaps within the tolerance with a clink (`tiles_clink`). The panel is whole again, and Azu tells what restorers really do.
+   - **Families** play co-op: anyone moves any piece.
+   - **The pieces** are cut from the wall's picture, and the drag works in wall coordinates. Unity: a raycast on the wall plane, `SnapRule` (plain C#), the pieces as quads under the wall root.
+   - **Comfort:** Reduce Motion makes the pieces fade into place; Calm has no float bob.
+   - **Never** on a Solemn point. With the phone lowered, or without the camera, it moves to the rest view (the photo), which is still playable.
+   - **Reuse** H2's shards and cover patch, Before / After's drag on the wall and Compare's drag code.
+2. **G8 · Fun's quest "Azu's lost tiles"** (call 118 c):
+   - **The opening:** Azu sneezes and five tiles fly off.
+   - **The clues:** each one is a find (P10.5's G1, by looking) followed by putting that tile back (G4), in order. Each answer unlocks the next clue and a piece of the story.
+   - **The end:** a short show or scene, then the album's stamps.
+   - **Never stuck:** the ladder ends on "I'll show you".
+   - **The Editor:** in 6.2 › the quest, its clues in order (each a find, in place), its story lines and its ending. A "Lost things" template makes a draft from the hunt's finds.
+   - **Fun's Play** on the welcome offers the quest first and the hunt beside it. Expert's quest ("The merchant's lost letter") is optional, so declare it "later".
+   - Unity: `WallQuest` with `QuestClue`s.
+3. **G9 · Family play on one phone (roles):**
+   - **The offer:** it comes when onboarding's "Exploring together?" is yes. Roles are offered, never enforced.
+   - **The roles:** Azu names the **Seeker** (the child who aims and finds) and the **Reader** (the grown-up, who gets a "psst" line: the hint or the extra fact; reuse the Secret line).
+   - **Between finds:** "Pass the phone!"
+   - **The score:** co-op team stars.
+   - **The Editor:** 6.0 › Games › With a family (Roles / Off). The Reader lines sit in place on each find ("For the grown-up").
+   - Unity: `FamilyMode` in the profile.
+4. **Call 137 (a) and (b):**
+   - (a) **The section names:** the Lab wall's 4 sections get warm, hand-written default names (EN / PT; for example "Up on the hill", "By the river"). A new automatic cut still names a section from its places.
+   - (b) **Azu changes sides:** when a wall label has no free spot beside Azu at home, he steps to the ✦'s other side, still home. The palace label at text L during the welcome is the case to fix.
+5. **P10.5's marks:**
+   - in Premium light, the smaller doors are pale tonal buttons that still read faintly;
+   - in the strip, a section's number badge touches the You label;
+   - tighten the find boxes onto their details by eye (the cross sits ~30 px off at the hunt's zoom);
+   - Expert's Knock line never plays (Expert's ladder stops at Remind), so drop it from the registry.
+6. **New guide lines:** the quest's sneeze and story, each clue, the restorer's line, the roles, "Pass the phone!" and the end.
+   - EN and PT, Fun and Expert where they play.
+   - Warm, never "Now + name".
+   - Register them; the Architect renders them.
 
 ### Tests (each alone; the feature's tests)
-1. **Node tests** for the cut into sections, the sets from the sections, the hunt from the finds and the detail stamp (only by looking), with MUTATE.
-2. **A console scene `wt_hunt`,** through the real controls:
-   - Play on the welcome opens the hunt; a crop, then a riddle;
-   - hold the ring 1.2 s on a find: found, its detail stamp; a tap also finds;
-   - a hint climbs the ladder to I'll show you;
-   - a set completed: its story offered;
-   - the strip's chapters by section.
-3. **A feature file**, with MUTATE. test13d, test13c, test13b, test13a, test12z, test12y and test12v stay green alone; run the new file twice. Every file of part A green alone.
-4. **The print `p105\cap\hunt.png`:**
-   - the sections on the wall and in the strip;
-   - the hunt (a crop, a riddle, a hint, found), Premium / Playful × light / dark, plus text L;
-   - the album with a detail stamp and a set completed;
-   - 6.2 opened;
-   - the two P10.4 marks fixed, before and after.
+1. **Node tests**, with MUTATE:
+   - the snap rule;
+   - the quest's clue order;
+   - the roles' line choice;
+   - the section names' default.
+2. **A console scene `wt_quest`,** through the real controls:
+   - Play (Fun) opens the quest, and the sneeze plays;
+   - a clue found by looking, then its tile dragged into place (snap, clink);
+   - a hint reaches "I'll show you";
+   - the family roles: the Reader's "psst" and "Pass the phone!";
+   - the end and the stamps;
+   - G4 alone from 6.2's Try.
+3. **A feature file**, with MUTATE.
+   - These stay green alone: test13f, test13e, test13d, test13c, test13b, test12z, test12v and test8q.
+   - Run the new file twice.
+4. **The print `p106\cap\quest.png`:**
+   - the sneeze;
+   - a clue;
+   - a piece dragged and snapped;
+   - the roles;
+   - the end;
+   - Premium / Playful × light / dark, plus text L;
+   - 6.2's quest opened;
+   - the section names;
+   - the palace label at text L;
+   - the four P10.5 marks, before and after.
 
-**Out of this round:** quests (G8), put it back (G4), the quiz rally, the sound walk, set rewards beyond the story, the FULL and core tiers (the Architect's), Unity, paid media.
+**Out of this round:**
+- the quiz rally and the timeline sort (P10.7);
+- Search as your own route (P10.7b);
+- the sound walk;
+- the FULL and core tiers (the Architect's);
+- Unity;
+- paid media.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p105\`.
-- 8642 stays up. Stop 8644 by its port's process.
+- Scratch folder: `...\scratchpad\p106\`.
+- Port 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
-- Send EDITOR_INDEX changes in the report.
+- Send the EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round. Order: test8q, 5, 1, 2, 3, 4, 6, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round. Order: 4, 5, 1, 2, 3, 6, then the tests.
 
 WHAT (acceptance):
-1. **test8q** is green alone with its named tolerance.
-2. **The wall is cut into sections**, and they feed the strip, the album's sets and the standing spots.
-3. **The hunt plays** from Play: crops and riddles, the ring's hold, the ladder; detail stamps only by looking.
-4. **6.0 and 6.2** show the hunt; the two P10.4 marks are fixed.
-5. **The tests are green alone, the print is made,** and the merge plan has "P10.5 done" (the next free number) and the tracker.
+1. **G4 plays:** drag, snap and clink, in its Fun and Expert forms, and in the rest view.
+2. **Fun's quest plays from Play,** start to end: find, then put back, five times, and the stamps.
+3. **The family roles** are offered and play: the Reader's "psst", "Pass the phone!" and the team stars.
+4. **Call 137 (a) and (b) and the four P10.5 marks** are done.
+5. **The tests are green alone and the print is made.** The merge plan has "P10.6 done" (the next free number) and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
@@ -110,7 +141,7 @@ Send ONE final report:
 - the prints;
 - the reds;
 - the counts;
-- EDITOR_INDEX changes;
+- the EDITOR_INDEX changes;
 - the decisions;
 - the questions (each one says what the feature does first);
 - the new lines;
