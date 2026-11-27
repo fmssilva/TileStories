@@ -3,7 +3,7 @@
    chip, compact card, immersive card, floating panel), its quick buttons (radial, capsule, in the tag, dock, tiles) and its screen card
    (none, peek, half). Story opens the card (doAction "card", at its opening stop); Tour and Ask are the router's other actions. The parts
    are the shared components (panel, iconButton, button); the look's form (the gate) names the class its motion keys on (.fx-still,
-   .fx-reduced). Save writes the visitor's Saved (P.favourites, screen/you.js). The media buttons (W's tap_actions "auto": a button shows
+   .fx-reduced). Save puts the place in My list (P.favourites through favToggle, screen/you.js: the one list every ♥ writes). The media buttons (W's tap_actions "auto": a button shows
    only when the place's card has its medium): Then & now opens the place's Compare full screen (media/compare.js), Gallery its pictures
    in the viewer (media/gallery.js), 3D its model (media/model.js) and 360 its panorama (media/panorama.js), each reading the card's block
    by its key; App › 1.3 › On tap › Media buttons turns each Off. Every button is a round icon button in the one row of the look (call 60
@@ -19,8 +19,8 @@ var TAP_ACTS={act_comp_1:{name:"Radial ring",kind:"radial",labels:true},act_comp
   act_comp_4:{name:"Dock",kind:"dock",labels:true},act_comp_5:{name:"Tiles",kind:"tiles",labels:true}};
 /* one row holds every button the place offers, up to 8 (call 60 a: the media's join Story, Tour, Ask and Save) */
 var TAP_ROW_MAX=8;
-/* the buttons a place offers, in the catalogue's order: Story (its card), Tour (its card's tour), Ask (the guide), Save (the visitor's
-   Saved, screen/you.js: it stays on the place, its heart filled); a place whose story is not written yet offers none (its tag says Coming soon) */
+/* the buttons a place offers, in the catalogue's order: Story (its card), Tour (its card's tour), Ask (the guide), Save (My list,
+   screen/you.js: it stays on the place, its heart filled); a place whose story is not written yet offers none (its tag says Coming soon) */
 var TAP_BUTTONS=[{a:"card",icon:"lines",word:"tap_story"},{a:"tour",icon:"tour",word:"tap_tour"},{a:"ask",icon:"spark",word:"tap_ask"},{a:"save",icon:"heart",word:"tap_save"}];
 /* the media buttons: each On (App › 1.3 › On tap › Media buttons) when the place's card has the medium */
 var TAP_MEDIA=[{a:"then_now",icon:"compare",word:"tap_then_now",has:function(p){return!!compareBlockOf(p.card)}},{a:"gallery",icon:"gallery",word:"tap_gallery",has:function(p){return galleryPics(p.card).length>0}},
@@ -61,7 +61,7 @@ function tapPaint(){var old=ph.querySelector(".tapc");if(old)old.remove();if(!ui
   var T=tapLookOf(p),o=T.o,sw=worldToScreen(p.pos.x,p.pos.y),lift=tapLift(p,o),s=lift?{x:sw.x+lift.x,y:sw.y+lift.y}:sw,W=ph.offsetWidth,H=ph.offsetHeight,G=o.gap||0,above=o.place==="above"||o.place==="auto"&&s.y>H*0.46,
     name=L(p.name),cat=L(wallCat(p).name),catH=cat?uiIcon(wallCat(p).symbol)+esc(cat):"",sum=p.soon?TXT("tap_soon_line"):L(p.summary),tag=T.tag,act=T.act,inside=act&&act.kind==="in_tag"||tag&&tag.buttons&&!act,
     btns=tapButtons(p),form=T.r.fx.form,
-    ib=function(b,lab){var sv=b.a==="save",on=sv&&favOn(p.id),w=on?"tap_saved":b.word;return compHtml("iconButton",{icon:b.icon,kind:b.a==="card"?"main":"",label:lab?TXT(w):"",aria:TXT(w),attrs:' data-tapact="'+b.a+'"'+(sv?' aria-pressed="'+on+'"':""),hook:"tap-b"+(on?" tap-b--on":"")})},
+    ib=function(b,lab){var sv=b.a==="save",on=sv&&favOn(p.id),w=on?"tap_saved":b.word;return compHtml("iconButton",{icon:b.icon,fill:on,kind:b.a==="card"?"main":"",label:lab?TXT(w):"",aria:TXT(w),attrs:' data-tapact="'+b.a+'"'+(sv?' aria-pressed="'+on+'"':""),hook:"tap-b"+(on?" tap-b--on":"")})},
     at=function(dy){return"left:"+Math.max(16,Math.min(W-16,s.x)).toFixed(0)+"px;"+(above?"bottom:"+(H-s.y+dy+G).toFixed(0)+"px":"top:"+(s.y+dy+G).toFixed(0)+"px")},h="";
   /* the focus on the place */
   if(o.focus==="spotlight")h+='<span class="tap-spot" style="--tx:'+sw.x.toFixed(0)+'px;--ty:'+sw.y.toFixed(0)+'px"></span>';

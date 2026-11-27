@@ -1,0 +1,171 @@
+/* Search (round P10.7b, call 141 a; study _4.6 S1, S10, §5.2): the one search field of the app, on Main AR (screen/main.js, floating
+   over the wall) and in Explore (screen/explore.js, its suggestions in the list's place), suggesting as the visitor types.
+   - The rows: the finder's (world/find-plan.js findQuery over the wall's places, sections and, when 2.6 says so, details), at most 5 (4 at
+     text L), each the one place row (world/places.js placeRow: its picture, the name with the typed letters in bold, its category, the
+     distance once the wall's scale is verified, the ♥ of My list; Coming soon's badge and no ♥), then "Ask Azu: …" last (with the camera:
+     a question no place answers goes to Ask about the view). Nothing exact: Azu's no-result line, one "Did you mean …" (the typo rule),
+     the Ask row.
+   - The keys and the screen reader (the WAI-ARIA APG grid combobox): the field is the combobox (aria-expanded, aria-controls,
+     aria-activedescendant naming the active cell); Down and Up move between the rows, Right reaches a row's ♥ (or a recent entry's ✕) and
+     Left comes back, Enter picks the place (or presses the ♥), Escape closes the rows and keeps the focus in the field (a second Escape
+     clears it). The popup is never in the Tab order. A polite live region, present from the start, says "4 places. 1 already in the
+     list." 300 ms after the typing pauses.
+   - S10: the field focused and empty shows Recent (Expert only, as 2.6 says: the last searches and places, each with its ✕; empty: its
+     line) and Near you (with the camera: your section first, then the metres; without it: Highlights, the most important places).
+     Recent stays on the phone (P.findRecent, at most 6 kept, 3 shown); Settings' Forget clears it.
+   - Azu's lines (the no-result line, the Ask row's line, Recent's empty line; My list's empty line is You's): Azu says each one the first
+     time it shows in a visit (findSayOnce), never over another line.
+   - Hidden ids: a running game answers find.hidden with the ids its answers have (its finds' zones or find tags), and the rows leave them
+     out (the games answer it in P10.7e).
+   State: ui.find (the field now: its host, the words, open, the active row and cell), P.findRecent; the switches are 2.6's (D.app.main.search:
+   suggest, finds, recent). Unity (PROPOSED): SearchFieldView (a TextField), SuggestionListView (a ListView of PlaceRowView, rich-text <b>),
+   RecentSearches in VisitorProfile, the screen reader through Unity's accessibility hierarchy. */
+ui.find={host:"",q:"",open:false,act:-1,cell:0,items:[],live:""};ui.findSaid={};P.findRecent=[];
+["find_none","find_recent_empty","main_ask_line","you_empty","find_mean"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
+/* ----- what the field finds ----- */
+/* the kinds 2.6 › Search box › What it finds asks for (without the camera: places only, a section or a detail has no view to turn to) */
+function findKinds(){var w=D.app.main.search.finds;if(!cameraOn())return["place"];return w==="places"?["place"]:w==="all"?["place","section","detail"]:["place","section"]}
+/* the rows at most (4 at text L) */
+function findRowsMax(){return["l","xl"].indexOf(profileNow().text)>=0?FIND_RULES.rowsL:FIND_RULES.rows}
+/* Recent is offered: 2.6's switch, and never for Fun */
+function findRecentOn(){return D.app.main.search.recent!==false&&audienceNow()!=="fun"}
+/* the entries the field searches now: the authored wall's places (as the visitor's options show them), its sections and finds, the Terms'
+   synonym groups; a Lab wall's points by their names */
+function findEntriesNow(){if(LAB.wall!=="lisbon")return(D.wall.wallPois||[]).map(function(p,i){return findEntry({id:p.id,kind:"place",names:findTexts(p.name),order:i,level:1})});
+  return findEntriesOf({places:D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())}),cats:D.wall.cats,plane:D.wall.plane,
+    sections:wallSections().map(function(s){return{id:s.id,name:s.z.name,x0:s.x0,x1:s.x1}}),finds:(D.wall.zones||[]).filter(function(z){return z.kind==="find"}),terms:D.wall.terms})}
+/* where the visitor stands (the camera's centre along the wall, its section) and what a game hides */
+function findCtx(){var v=LAB.wall==="lisbon"?visitorAlongWall():null,x=v==null?null:v*D.wall.plane.w,s=x==null?null:wallSections().filter(function(z){return x>=z.x0&&x<z.x1})[0],h=firstAnswer("find.hidden");
+  return{here:v,sec:s?s.id:"",hidden:Array.isArray(h)?h:[],kinds:findKinds(),n:findRowsMax()}}
+/* the field of this host holds words */
+function findTyping(host){return ui.find.host===host&&ui.find.q.trim()!==""}
+/* the field back to rest (a pick, a screen's row) */
+function findReset(){var F=ui.find;F.q="";F.open=false;F.act=-1;F.cell=0;F.items=[];F.live=""}
+/* Azu says a line of the search the first time it shows in a visit (the guide's voice; never over another line: then it waits for the
+   next time it shows) */
+function findSayOnce(k){if(ui.findSaid[k]||G.on||G.utter||G.recAudio)return;ui.findSaid[k]=true;say(TXT(k),function(){},function(){},{owner:"world/find"})}
+/* ----- the field and its popup ----- */
+function findCellId(host,k,c){return"fd-"+host+"-"+k+"-"+c}
+/* the field: the combobox, its popup (open while the field has the focus) and its live region. host: "main" | "explore"; ph1: its
+   placeholder; tools: the host's buttons in the field (Main AR's voice and filter); label: its name for screen readers */
+function findFieldHtml(host,ph1,tools,label){var F=ui.find,mine=F.host===host,open=mine&&F.open,id="fd-pop-"+host,pop=open?findPopWrap(host,findPopHtml(host)):"";
+  return'<div class="fd fd--'+host+(open?" fd--open":"")+'" data-fdhost="'+host+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"fd-box",html:uiIcon("search")+
+      '<input data-visitor class="fd-q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-haspopup="grid" aria-controls="'+id+'" aria-expanded="'+open+'"'+
+      (open&&F.act>=0?' aria-activedescendant="'+findCellId(host,F.act,F.cell)+'"':"")+' aria-label="'+esc(label||ph1)+'" placeholder="'+esc(ph1)+'" value="'+esc(mine?F.q:"")+'">'+(tools||"")})+
+    '<div class="fd-pop" id="'+id+'" role="grid" aria-label="'+TXH("find_rows")+'"'+(pop?"":" hidden")+'>'+pop+'</div>'+
+    '<div class="fd-live" role="status" aria-live="polite">'+esc(mine?F.live:"")+'</div></div>'}
+/* the popup's content in its host's frame: over the wall (Main AR) the app's glass panel, on Explore's page as it is */
+function findPopWrap(host,h){return h&&host==="main"?compHtml("panel",{kind:"glass",bare:true,hook:"fd-glass",html:h}):h}
+/* a block of rows in the popup: its words above (for the eye), its name for the screen reader */
+function findGroup(title,rows){return(title?'<b class="fd-eye '+compCls("type",["eyebrow"])+'" aria-hidden="true">'+esc(title)+'</b>':"")+compHtml("list",{role:"rowgroup",label:title||"",rows:rows})}
+/* one of Azu's lines in the popup: Azu's still (or the guide's spark) and the words */
+function findAzu(k,text){return'<div class="fd-azu" data-fdsay="'+k+'">'+(gbAzu()?mascotStill():uiIcon("spark"))+'<p>'+esc(text)+'</p></div>'}
+/* the popup's rows for the field's words (or the focus view when it is empty); F.items keeps each row's action, in order, for the keys */
+function findPopHtml(host){var F=ui.find,q=F.q.trim(),items=[],k=0,h="",cam=cameraOn(),
+    row=function(it,r){var i=k++;it.cells=it.fav||it.rm!=null?2:1;items.push(it);r.cell=findCellId(host,i,0);r.attrs=(r.attrs||"")+' data-fdk="'+i+'"'+(F.act===i?' aria-selected="true"':"");r.hook="fd-row"+(F.act===i?" fd-row--on fd-cell"+F.cell:"");return r},
+    place=function(p,o){o=o||{};var it={pick:"place",id:p.id,fav:p.soon?"":p.id};return row(it,placeRow(p,{q:o.q,far:cam?rtFar(p.id):"",heart:!o.noHeart,heartCell:findCellId(host,k,1)}))};
+  if(!q){
+    /* the focus view (S10): Recent (Expert), then Near you / Highlights */
+    if(findRecentOn()){var rec=(P.findRecent||[]).filter(function(x){return x.q||placeById(x.id)}).slice(0,FIND_RULES.recentShown);
+      h+=rec.length?findGroup(TXT("find_recent_t"),rec.map(function(x,j){var p=x.id&&placeById(x.id),nm=p?L(p.name):x.q,it={pick:p?"place":"recentq",id:x.id||"",q:x.q||"",rm:j,rec:x};
+          return row(it,{lead:{icon:p?"pin":"clock"},title:nm,line:p?L(wallCat(p).name):"",lineIcon:p?wallCat(p).symbol:"",trail:{sw:'<button type="button" class="fd-rm" role="gridcell" tabindex="-1" id="'+findCellId(host,k,1)+'" data-fdrm="'+j+'" aria-label="'+esc(nameIn(TXT("find_recent_rm"),"{0}",nm))+'">'+uiIcon("close")+'</button>'}})})):
+        findAzu("find_recent_empty",TXT("find_recent_empty"))}
+    if(LAB.wall==="lisbon"){var E=findEntriesNow(),cx=findCtx(),near=findNear(E,cx);
+      h+=findGroup(TXT(cx.here!=null?"find_near_t":"find_high_t"),near.map(function(e){return place(placeById(e.id))}))}
+    F.items=items;return h}
+  if(D.app.main.search.suggest===false){F.items=[];return""}
+  var res=findQuery(findEntriesNow(),q,findCtx()),rows=[];F.res=res;
+  res.rows.forEach(function(r){var e=r.e,p=placeById(e.id);
+    if(e.kind==="place"&&p)rows.push(place(p,{q:q}));
+    else if(e.kind==="place"){var w=byId(D.wall.wallPois||[],e.id);if(w)rows.push(row({pick:"point",id:e.id},{lead:{icon:"pin"},title:L(w.name),titleHtml:placeBold(L(w.name),q)}))}
+    else if(e.kind==="section"){var z=zoneById(e.id);if(z)rows.push(row({pick:"section",id:e.id},{lead:{icon:"route"},title:L(z.name),titleHtml:placeBold(L(z.name),q),line:fmt(TXT("find_section_line"),fmtNum(e.n))}))}
+    else if(e.kind==="detail"){var d=zoneById(e.id),s=wallSections().filter(function(x){return x.id===e.sec})[0];if(d)rows.push(row({pick:"detail",id:e.id},{lead:{icon:"search"},title:L(d.name),titleHtml:placeBold(L(d.name),q),line:fmt(TXT("find_detail_line"),s?L(s.z.name):"")}))}});
+  if(res.typo)h+=findAzu("find_none",TXT("find_none"))+findGroup(TXT("find_mean"),rows.slice(0,1));
+  else if(!rows.length)h+=findAzu("find_none",TXT("find_none"));
+  else h+=findGroup("",rows);
+  if(res.typo){items.length=Math.min(items.length,1);k=items.length}
+  if(cameraOn())h+=findGroup("",[row({pick:"ask",q:q},{lead:{icon:"spark"},title:nameIn(TXT("main_ask_q"),"{0}",q),line:TXT("main_ask_line")})]);
+  F.items=items;return h}
+/* the live region's words for the popup now: the places found and how many are already in the list; the results; or the no-result line */
+function findLiveText(){var F=ui.find,q=F.q.trim();if(!F.open)return"";
+  if(!q){var n=F.items.filter(function(it){return it.pick==="place"&&it.rm==null}).length;return fmt(TXT("find_live_near"),fmtNum(n))}
+  var r=F.res||{places:0,all:0,rows:[]};if(r.typo||!r.all)return TXT("find_none");
+  if(!r.places)return fmt(TXT("find_count_any"),fmtNum(r.all));var inl=r.rows.filter(function(x){return x.e.kind==="place"&&favOn(x.e.id)}).length;
+  return(r.places===1?TXT("find_count_1"):fmt(TXT("find_count"),fmtNum(r.places)))+"."+(inl?" "+fmt(TXT("find_in_list"),fmtNum(inl)):"")}
+/* the popup drawn again in place (the field keeps its focus and its caret): its rows, the combobox's states, Explore's list stepping aside;
+   false when no open field is on the phone (the host draws the phone instead) */
+function findRepaint(){var F=ui.find,box=F.host&&ph.querySelector('.fd[data-fdhost="'+F.host+'"]');if(!box||!F.open)return false;
+  var pop=box.querySelector(".fd-pop"),h=findPopWrap(F.host,findPopHtml(F.host));pop.innerHTML=h;pop.hidden=!h;box.classList.add("fd--open");findMark(box);
+  var xp=ph.querySelector(".xp");if(xp)xp.classList.toggle("xp--finding",findTyping("explore"));findLiveLater();return true}
+/* the active row and cell marked, and named by the combobox (no redraw: arrow keys only move the mark) */
+function findMark(box){var F=ui.find,inp=box.querySelector(".fd-q");if(!inp)return;inp.setAttribute("aria-expanded",String(F.open));
+  box.querySelectorAll(".fd-row").forEach(function(r){var on=+r.dataset.fdk===F.act;r.classList.toggle("fd-row--on",on);r.classList.toggle("fd-cell0",on&&F.cell===0);r.classList.toggle("fd-cell1",on&&F.cell===1);if(on)r.setAttribute("aria-selected","true");else r.removeAttribute("aria-selected")});
+  if(F.open&&F.act>=0){inp.setAttribute("aria-activedescendant",findCellId(F.host,F.act,F.cell));var c=document.getElementById(findCellId(F.host,F.act,F.cell));if(c&&c.scrollIntoView)c.scrollIntoView({block:"nearest"})}else inp.removeAttribute("aria-activedescendant")}
+/* the live region speaks once the typing pauses (FIND_RULES.liveMs); Azu's line of what shows, the first time it shows */
+function findLiveLater(){clearTimeout(ui.findLiveT);ui.findLiveT=setTimeout(function(){var F=ui.find,box=F.host&&ph.querySelector('.fd[data-fdhost="'+F.host+'"]');if(!box)return;F.live=findLiveText();var lv=box.querySelector(".fd-live");if(lv)lv.textContent=F.live;
+    var say1=box.querySelector("[data-fdsay]");if(say1)findSayOnce(say1.dataset.fdsay);else if(F.q.trim()&&F.items.some(function(it){return it.pick==="ask"}))findSayOnce("main_ask_line")},FIND_RULES.liveMs)}
+/* ----- what the visitor does ----- */
+/* remember a pick in Recent (when Recent is offered) */
+function findRemember(item){if(findRecentOn())P.findRecent=findRecentAdd(P.findRecent,item)}
+/* the camera turned to a point of the wall (its fractions), on Main AR */
+function findLook(fx,fy){findReset();if(ui.view!=="main")goScreen("main",{stop:"closed"});mainLookAt(fx,fy);renderPhone(false)}
+/* a row's action: its first cell picks (a place opens: the camera turns to it and its On tap opens, or its card without the camera; a
+   section or a detail turns the camera to it; a recent search fills the field; the Ask row asks), its second presses its ♥ or its ✕ */
+function findAct(k,cell){var F=ui.find,it=F.items[k];if(!it)return;
+  if(cell===1&&it.fav){favToggle(it.fav);findRepaint();return}
+  if(cell===1&&it.rm!=null){P.findRecent=P.findRecent.filter(function(x){return x!==it.rec});F.act=Math.min(F.act,F.items.length-2);F.cell=0;findRepaint();return}
+  var q=F.q.trim(),host=F.host;feedback("tap");
+  if(it.pick==="recentq"){F.q=it.q;F.act=-1;F.cell=0;var inp=ph.querySelector('.fd[data-fdhost="'+host+'"] .fd-q');if(inp)inp.value=it.q;findRepaint();return}
+  if(it.pick==="ask"){findRemember({q:q});findReset();if(host==="main")mainAsk(q);else{goScreen("main",{stop:"closed"});renderPhone(false);camAsk(q)}return}
+  if(it.pick==="place"){findRemember({id:it.id});findReset();if(LAB.wall==="lisbon")youOpenPlace(it.id);else mainGoPlace(it.id);return}
+  if(it.pick==="point"){findReset();mainGoPlace(it.id);return}
+  var z=zoneById(it.id),pl=D.wall.plane;if(!z)return;
+  if(it.pick==="section"){var s=wallSections().filter(function(x){return x.id===it.id})[0];if(s)findLook((s.x0+s.x1)/2/pl.w,0.5);return}
+  if(z.box)findLook((z.box.x0+z.box.x1)/2/pl.w,(z.box.y0+z.box.y1)/2/pl.h)}
+/* the field's own field, from an event inside it */
+function findInputOf(t){return t&&t.classList&&t.classList.contains("fd-q")?t:null}
+function findHostOf(el){var b=el&&el.closest&&el.closest(".fd");return b?b.dataset.fdhost:""}
+ph.addEventListener("focusin",function(e){var t=findInputOf(e.target);if(!t)return;var F=ui.find,host=findHostOf(t);if(F.host!==host){F.host=host;F.q=t.value}F.open=true;F.act=-1;F.cell=0;findRepaint()},true);
+ph.addEventListener("focusout",function(e){var t=findInputOf(e.target);if(!t)return;var box=t.closest(".fd");if(e.relatedTarget&&box&&box.contains(e.relatedTarget))return;
+  var F=ui.find;F.open=false;F.act=-1;var pop=box&&box.querySelector(".fd-pop");if(pop){pop.innerHTML="";pop.hidden=true}if(box){box.classList.remove("fd--open");findMark(box)}
+  var xp=ph.querySelector(".xp");if(xp)xp.classList.remove("xp--finding")},true);
+ph.addEventListener("input",function(e){var t=findInputOf(e.target);if(!t)return;var F=ui.find;F.host=findHostOf(t);F.q=t.value;F.open=true;F.act=-1;F.cell=0;findRepaint()},true);
+ph.addEventListener("keydown",function(e){var t=findInputOf(e.target);if(!t)return;var F=ui.find,n=F.items.length,it=F.items[F.act],box=t.closest(".fd"),k=e.key;
+  if(k==="ArrowDown"){e.preventDefault();if(!F.open){F.open=true;findRepaint();return}if(!n)return;F.act=Math.min(n-1,F.act+1);it=F.items[F.act];if(F.cell===1&&it.cells<2)F.cell=0;findMark(box);return}
+  if(k==="ArrowUp"){if(!F.open||F.act<0)return;e.preventDefault();F.act=F.act-1;if(F.act<0)F.cell=0;else if(F.cell===1&&F.items[F.act].cells<2)F.cell=0;findMark(box);return}
+  if(k==="ArrowRight"){if(!F.open||!it||it.cells<2||F.cell===1)return;e.preventDefault();F.cell=1;findMark(box);return}
+  if(k==="ArrowLeft"){if(!F.open||!it||F.cell!==1)return;e.preventDefault();F.cell=0;findMark(box);return}
+  if(k==="Escape"){e.preventDefault();if(F.open&&(n||F.q)){F.open=false;F.act=-1;F.cell=0;var pop=box.querySelector(".fd-pop");pop.innerHTML="";pop.hidden=true;box.classList.remove("fd--open");findMark(box);var xp=ph.querySelector(".xp");if(xp)xp.classList.remove("xp--finding");return}
+    F.q="";t.value="";F.open=true;findRepaint();return}
+  if(k==="Tab"){F.open=false;F.act=-1;return}
+  if(k!=="Enter")return;e.preventDefault();if(F.act>=0){findAct(F.act,F.cell);return}var q=F.q.trim();if(!q)return;
+  /* Enter with no row chosen: the first place found, else the question to Ask */
+  var first=F.items.findIndex(function(x){return x.pick==="place"||x.pick==="point"});if(first>=0){findAct(first,0);return}var ask=F.items.findIndex(function(x){return x.pick==="ask"});if(ask>=0)findAct(ask,0)},true);
+/* a tap in the popup keeps the field's focus (the rows are never focused: the field names them) */
+ph.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest(".fd-pop"))e.preventDefault()},true);
+ph.addEventListener("mousedown",function(e){if(e.target.closest&&e.target.closest(".fd-pop"))e.preventDefault()},true);
+ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest(".fd-pop"))return;if(t.closest("[data-fav]"))return;
+  var rm=t.closest("[data-fdrm]");if(rm){e.stopPropagation();var r=t.closest("[data-fdk]");findAct(+r.dataset.fdk,1);return}
+  var r2=t.closest("[data-fdk]");if(r2){e.stopPropagation();findAct(+r2.dataset.fdk,0)}},true);
+on("favourites.changed",function(){if(ui.find.open)findRepaint()});
+
+/* ----- the voice registry: Azu's search lines, each audience where it shows (Recent: Expert only) ----- */
+on("voice.lines",function(V){var O="world/find";V.auds(function(a){var who=" ("+(AUDN[a]||a)+")";
+  V.add(O,"Search · no result"+who,TXT("find_none"));V.add(O,"Search · the Ask row's line"+who,TXT("main_ask_line"));V.add(O,"My list · empty"+who,TXT("you_empty"));
+  if(a!=="fun")V.add(O,"Search · Recent, empty"+who,TXT("find_recent_empty"))})});
+
+/* ----- the Editor: Marker Config › 2.6 › Search box (its switches beside the field's own, editor/global-tab.js FIND_ROWS) and Places ›
+   3.3.1 Identity › Keywords (the place's own, in every language, in place) ----- */
+function findEditRows(){var M="D.app.main",E=LAB.wall==="lisbon"?findEntriesNow():[],ps=E.filter(function(e){return e.kind==="place"}),
+    miss=D.wall.pois.filter(function(p){return!L(p.summary)}),lost=D.wall.pois.filter(function(p){return!ps.some(function(e){return e.id===p.id})&&scopeShown(p,scopeNow())});
+  return row("Suggestions",pseg(M+".search.suggest",["true","false"],["On","Off"]),"Rows under the field as the visitor types: each place's picture, its name with the typed letters in bold, its category, how far it is and its ♥ (My list), then Ask last. Off: Enter alone finds the first place, or asks.")+
+    row("What it finds",psel(M+".search.finds",[["places","Places"],["sections","Places and sections"],["all","Everything (with the hunt's details)"]]),"Places by their names, keywords, synonyms (Languages & Terms › Terms) and category; the wall's sections by their names (Places › Zones); the hunt's details by theirs. A running game hides its own answers. Without the camera: places only.")+
+    row("Recent searches",pseg(M+".search.recent",["true","false"],["On","Off"]),"The field focused and empty shows the last searches and places picked (kept on the phone only; Settings › Forget clears them), never for Fun. A museum's loan phones turn it off.",true)+
+    rowRo("The rows",FIND_RULES.rows+" at most ("+FIND_RULES.rowsL+" at text L), then Ask; one typo from "+FIND_RULES.typoFrom+" letters (only when nothing matches exactly: Did you mean …); near you first (your section, then the metres), then the level, then the wall's order; Recent "+FIND_RULES.recentShown+" shown of "+FIND_RULES.recentKept+" kept; the live region "+FIND_RULES.liveMs+" ms after the typing pauses","Code declarations (FIND_RULES, PlaceFinder PROPOSED): the study's tokens, the same on every wall.")+
+    rowRo("Every place can be found",(lost.length?lost.length+" place"+(lost.length>1?"s":"")+" cannot be found: "+lost.map(function(p){return L(p.name)}).join(", "):"yes: "+ps.length+" places by their names")+"; "+(miss.length?miss.length+" without a summary ("+miss.map(function(p){return L(p.name)}).join(", ")+": the card shows one line)":"every place has its summary"),"A passive check: every place a visitor may see is found by its name, and its summary is written (3.3.1).")}
+on("find.editRows",function(h){return h+findEditRows()});
+edPart("pl:keywords",function(){var p=placeEdited();if(!p)return note("This point does not stand on the wall's panorama yet: its keywords come with it.");p.keywords=p.keywords||T("","");
+  var box=kWords(p.keywords,function(l){return'data-fdkw="'+esc(p.id)+'|'+l+'" aria-label="'+esc("Keywords of "+wordIn(p.name,"en")+" ("+langNameEn(l)+")")+'"'},{kind:"optional"});
+  return row("Keywords",box+kWordMarks(box),"Other words a visitor may type for this place, comma-separated, in each language (the search finds it by them: Marker Config › 2.6). A word several places share, or one with its translations, belongs in Languages & Terms › Terms (a synonym group).")});
+ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.fdkw)return;e.stopImmediatePropagation();var q=t.dataset.fdkw.split("|"),p=placeById(q[0]);if(!p)return;p.keywords=p.keywords||T("","");kWordSet(p.keywords,q[1],t.value);
+  clearTimeout(ui.fdkwT);ui.fdkwT=setTimeout(function(){if(ui.find.open)findRepaint()},250)},true);

@@ -1,0 +1,31 @@
+/* Search (world/find.js, round P10.7b): the field (Main AR's over the wall, Explore's on its page), its popup of suggestions (the one
+   place row, components/lists.css), the row and the cell the keys name, the typed letters in bold, Azu's lines, Recent's ✕, the live
+   region. Every value a token. Unity: SearchFieldView and SuggestionListView (USS), the live region an accessibility announcement. */
+.fd{position:relative;display:flex;flex-direction:column;gap:var(--ts-space-2)}
+.fd-box{display:flex;align-items:center;gap:var(--ts-space-2);min-height:var(--ts-touch-target);padding:0 var(--ts-space-1) 0 var(--ts-space-4);border-radius:var(--ts-pill-radius)}
+.fd-box > .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size);flex:none;color:var(--ts-ink-2)}
+.fd-q{flex:1;min-width:0;height:var(--ts-touch-target);border:0;background:var(--ts-clear);color:var(--ts-ink);font:500 var(--ts-size-body)/1.2 var(--ts-font-body);outline:none}
+.fd-q::placeholder{color:var(--ts-ink-2)}
+.fd--explore{margin:0 0 var(--ts-space-4)}
+.fd-pop[hidden]{display:none}
+.fd-pop,.fd-glass{display:flex;flex-direction:column;gap:var(--ts-space-2)}
+/* over the wall: the glass panel under the field, scrolling past six rows (text L's taller rows stay on the screen) */
+.fd-glass{padding:var(--ts-space-2);border-radius:var(--ts-radius-l);max-height:calc(var(--ts-row-height-2) * 6);overflow-y:auto}
+.fd-eye{margin:var(--ts-space-1) var(--ts-space-2) 0}
+.fd-pop .ts-row{cursor:pointer}
+/* the name in the body's weight, the letters typed in bold (S1) */
+.fd-pop .ts-row__text > b{font-weight:500}
+.fd-pop .ts-row__hit{font-weight:800}
+/* the row the keys name (aria-activedescendant): the chosen row's wash and its edge; its ♥ or ✕ ringed when the second cell is named */
+.fd-row--on{background:var(--ts-surface-2);box-shadow:inset var(--ts-chosen-border) 0 0 var(--ts-accent)}
+.fd-row--on.fd-cell1 .fav,.fd-row--on.fd-cell1 .fd-rm{box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-accent);border-radius:var(--ts-radius-round)}
+/* Azu's line (no result, Recent empty): Azu's still, the words */
+.fd-azu{display:flex;align-items:center;gap:var(--ts-space-3);padding:var(--ts-space-2) var(--ts-space-3)}
+.fd-azu .azstill{flex:none;width:var(--ts-chrome-disc);height:var(--ts-chrome-disc);object-fit:contain}
+.fd-azu > .ts-icon{flex:none;width:var(--ts-icon-size);height:var(--ts-icon-size);color:var(--ts-accent-text)}
+.fd-azu p{margin:0;font:400 var(--ts-size-body)/1.35 var(--ts-font-body);color:var(--ts-ink)}
+/* a recent entry's ✕: a plain glyph in a whole touch target */
+.fd-rm{appearance:none;display:grid;place-items:center;flex:none;width:var(--ts-touch-target);height:var(--ts-touch-target);margin:0;padding:0;border:0;background:var(--ts-clear);color:var(--ts-ink-2);cursor:pointer}
+.fd-rm .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+/* the live region: read by the screen reader, never seen (Unity: an AccessibilityManager announcement) */
+.fd-live{position:absolute;left:0;top:0;width:var(--ts-line-width);height:var(--ts-line-width);overflow:hidden;white-space:nowrap;opacity:0;pointer-events:none}

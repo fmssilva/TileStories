@@ -21,6 +21,10 @@
 //              at run time, "sec:"+id, is placed with its parent)
 //   sectionNumbers - a section number written in a module (a string that starts "3 · ", or a heading's "<span class="acct">2 · "):
 //              the engine (editor/plan.js) writes every node's number from the registry, no module writes one
+//   oldFinders - round P10.7b (study _4.6 §2.4, §5.2): one finder (world/find-plan.js findQuery) and one place row (world/places.js
+//              placeRow). Counts a matcher or a row builder the merge removed, by its name (mainResults, mainResultsHtml, xpMatch,
+//              xpPlaceRows, ui.mainQ, ui.xpQ: declared, assigned or read), a findQuery or placeRow declared anywhere but its home or
+//              more than once, and the agent's find not running findQuery
 // and one rule: no module or style is named after a version (v3.js, v8b.css...), so the layers cannot come back.
 //   lookReads - a look's values read outside the effects foundation (merge P4.0): motionById / effectById called, or D.blocks.motions /
 //              D.blocks.effects read, in a module other than core/effects.js (the resolver), core/catalogues.js and core/state.js (where
@@ -144,6 +148,16 @@ STYLES.forEach(f => { const css = fs.readFileSync(path.join(D, f), 'utf8'); (css
   for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v.type === 'string') walk(v) }
 })(ast);
 const list = k => Object.keys(fn).filter(n => k(fn[n]));
+// round P10.7b: the old matchers and row builders, by name; the one finder and the one row at their homes, once; the agent's find on it
+const OLD_FINDERS = ['mainResults', 'mainResultsHtml', 'xpMatch', 'xpPlaceRows'], oldFinders = [];
+(function walk(n) {
+  if (!n || typeof n.type !== 'string') return;
+  if (n.type === 'Identifier' && OLD_FINDERS.includes(n.name)) oldFinders.push(owner(n.start) + ': ' + n.name);
+  if (n.type === 'MemberExpression' && !n.computed && n.object.type === 'Identifier' && n.object.name === 'ui' && (n.property.name === 'mainQ' || n.property.name === 'xpQ')) oldFinders.push(owner(n.start) + ': ui.' + n.property.name);
+  for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v.type === 'string') walk(v) }
+})(ast);
+[['findQuery', 'src/world/find-plan.js'], ['placeRow', 'src/world/places.js']].forEach(([f, home]) => { const d = (fn[f] || { def: [] }).def; if (d.length !== 1 || d[0] !== home) oldFinders.push(f + ' declared in ' + (d.join(', ') || 'no module') + ' (its home: ' + home + ')') });
+{ const tools = fs.readFileSync(path.join(D, 'src/agent/tools.js'), 'utf8'), a = tools.indexOf('add("find",'), b = tools.indexOf('add("show_links",', a); if (a < 0 || b < 0 || tools.slice(a, b).indexOf('findQuery(') < 0) oldFinders.push('src/agent/tools.js: the agent\'s find does not run findQuery') }
 const now = {
   wraps: list(f => f.wrap.length).reduce((a, n) => a + fn[n].wrap.length, 0),
   replaces: list(f => f.replace.length).reduce((a, n) => a + fn[n].replace.length, 0),
@@ -159,12 +173,13 @@ const now = {
   sectionNumbers: sectionNumbers.length,
   lookReads: lookReads.length,
   effectGates: effectGates.length,
+  oldFinders: oldFinders.length,
 };
 if (process.argv.includes('--write-baseline')) { fs.writeFileSync(BASE, JSON.stringify(now, null, 1) + '\n'); console.log('baseline written', JSON.stringify(now)); process.exit(0) }
-const base = Object.assign({ wraps: 0, replaces: 0, redeclared: 0, defaults: 0, sRefs: 0, langRefs: 0, langCompares: 0, screenWrites: 0, widgets: 0, reduceClass: 0, unplaced: 0, sectionNumbers: 0, lookReads: 0, effectGates: 0 }, fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, 'utf8')) : {});
+const base = Object.assign({ wraps: 0, replaces: 0, redeclared: 0, defaults: 0, sRefs: 0, langRefs: 0, langCompares: 0, screenWrites: 0, widgets: 0, reduceClass: 0, unplaced: 0, sectionNumbers: 0, lookReads: 0, effectGates: 0, oldFinders: 0 }, fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, 'utf8')) : {});
 let bad = 0;
 console.log((versioned.length ? 'FAIL ' : 'ok   ') + 'named after a version: ' + (versioned.join(' ') || 'none')); if (versioned.length) bad++;
-const NAME = { sRefs: 'references to S.', langRefs: 'references to P.lang', langCompares: 'language compared to a literal', screenWrites: 'screen writes outside the router', widgets: 'Editor widgets outside the kit', reduceClass: 'the old .reduce class', unplaced: 'foldouts the Editor tree does not place', sectionNumbers: 'section numbers written in a module', lookReads: 'look values read outside the resolver', effectGates: 'old Reduce Motion gates on an effect' };
+const NAME = { sRefs: 'references to S.', langRefs: 'references to P.lang', langCompares: 'language compared to a literal', screenWrites: 'screen writes outside the router', widgets: 'Editor widgets outside the kit', reduceClass: 'the old .reduce class', unplaced: 'foldouts the Editor tree does not place', sectionNumbers: 'section numbers written in a module', lookReads: 'look values read outside the resolver', effectGates: 'old Reduce Motion gates on an effect', oldFinders: 'matchers and place rows besides the one finder and the one row' };
 for (const k in now) { const up = now[k] > base[k]; if (up) bad++; console.log((up ? 'FAIL ' : 'ok   ') + (NAME[k] || k).padEnd(11) + ' ' + now[k] + ' (allowed ' + base[k] + ')') }
 if (process.argv.includes('--list')) {
   list(f => f.def.length + f.wrap.length + f.replace.length > 1).forEach(n => console.log('  ' + n + ': def[' + fn[n].def + '] wrap[' + fn[n].wrap + '] replace[' + fn[n].replace + ']'));
@@ -179,6 +194,7 @@ if (process.argv.includes('--list')) {
   sectionNumbers.forEach(c => console.log('  a section number in a module: ' + c));
   lookReads.forEach(c => console.log('  a look read outside the resolver: ' + c));
   effectGates.forEach(c => console.log('  an old Reduce Motion gate on an effect: ' + c));
+  oldFinders.forEach(c => console.log('  a second matcher or row: ' + c));
 }
 if (bad) console.log('The structure got worse: a wrapper, a re-assignment, a second declaration, a default set twice, a reference to the old root S or to P.lang, a language compared to a literal, a screen write outside the router, an Editor widget outside editor/kit.js, the old .reduce class, a look read outside the resolver or an old Reduce Motion gate on an effect was added, or a file is named after a version. See PROTOTYPE_STRUCTURE.md, "Rules", and STATE_MAP.md.');
 process.exit(bad ? 1 : 0);

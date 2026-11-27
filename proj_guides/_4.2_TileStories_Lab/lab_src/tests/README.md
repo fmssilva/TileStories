@@ -1054,3 +1054,14 @@ What each test file in this folder checks, by the modules it covers. How to run 
   fly-back), Fun's Try again and stars and Expert's score, the pause for Ask, the rest view's photo, Quick's tour with a card a stop and
   the sort at its end, Reduce Motion and text L, the stamps' sticker, panel and Expert's count, the Editor's rows and the voice registry
   (MUTATE: near, stop, tries, pause, still, stamps). test13h's 6.2 list starts with its three games (the rally and the sort follow).
+- *Search: one finder, suggestions as you type, one list* (`world/find-plan`, `world/find`, `world/find-scenes`, `world/places` placeRow,
+  `screen/you` My list, `screen/main`, `screen/explore`, `agent/tools`, round P10.7b, call 141 a): `tests/test13k.js` (Node, 1 s) runs the
+  finder on the Lab wall's real places, keywords, sections, finds and Terms, read from their files: accents folded, a word's prefix before a
+  substring, one typo from 5 letters only when nothing matches, keywords and synonyms, a category's name, a section and a detail, near you
+  first, a game's hidden ids, the bold marks, Recent and the agent's any-word mode (MUTATE: fold, prefix, typo, cat, section, near,
+  hidden). `tests/test13l.js` types in the real field: the console's `fs_suggest` and `fs_keys` first, then Playwright's own keys (Down,
+  Right, Enter, Escape twice, the live region), the rows' cap (5, 4 at text L), Coming soon with no ♥, no result and Did you mean, Fun's
+  Near you and Expert's Recent with its ✕, Forget, Explore without the camera (places only, the list stepping aside, a row at Full, a ♥ on a
+  row), the one list (On tap's ♥, a suggestion's ♥, My list's ♥), the agent's find, 2.6's switches (Suggestions, What it finds with a game's
+  hidden id, Recent), 3.3.1's keywords typed in place, Azu's no-result line said once and the 14 registered lines (MUTATE: keys, live,
+  list, recent, hidden, say, keywords). test11x's search checks read the same field.

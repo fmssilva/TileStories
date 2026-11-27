@@ -1,16 +1,9 @@
-/* Main AR's chrome (screen/main.js) and Pointing (world/pointing.js): the shared panel, icon buttons, chips, list and navigation bar,
+/* Main AR's chrome (screen/main.js) and Pointing (world/pointing.js): the shared panel, icon buttons, chips, list and navigation bar (the
+   top part, the search and its suggestions, over the pointers),
    placed over the camera; on the tokens. Unity: UI/Screen/Main (one UI Toolkit screen over the camera). */
 .mainc{position:absolute;inset:0;z-index:5;pointer-events:none}
 .mainc > *,.mainc .mn-top > *{pointer-events:auto}
-.mn-top{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);top:calc(var(--ts-touch-target) + var(--ts-space-2));display:flex;flex-direction:column;gap:var(--ts-space-2);pointer-events:none}
-.mn-searchp{display:flex;align-items:center;gap:var(--ts-space-2);min-height:var(--ts-touch-target);padding:0 var(--ts-space-1) 0 var(--ts-space-4);border-radius:var(--ts-pill-radius)}
-.mn-searchp > .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size);flex:none;color:var(--ts-ink-2)}
-.mn-q{flex:1;min-width:0;height:var(--ts-touch-target);border:0;background:var(--ts-clear);color:var(--ts-ink);font:500 var(--ts-size-body)/1.2 var(--ts-font-body);outline:none}
-.mn-q::placeholder{color:var(--ts-ink-2)}
-.mn-results:empty{display:none}
-.mn-results{margin-top:var(--ts-space-2)}
-.mn-resp{padding:var(--ts-space-1) 0;border-radius:var(--ts-radius-l)}
-.mn-resp .ts-row{cursor:pointer}
+.mn-top{position:absolute;z-index:1;left:var(--ts-space-4);right:var(--ts-space-4);top:calc(var(--ts-touch-target) + var(--ts-space-2));display:flex;flex-direction:column;gap:var(--ts-space-2);pointer-events:none}
 .mn-lens{pointer-events:auto}
 /* the mini-map: a framed thumbnail in the bottom corner (top: under the search), the camera's window bright on a shaded picture */
 .mn-map{position:absolute;right:var(--ts-space-4);bottom:calc(var(--ts-navbar-height) * 1px + var(--ts-space-5));width:calc(var(--ts-touch-target) * 3);padding:var(--ts-space-1);border:var(--ts-line-width) solid var(--ts-app-glass-edge);border-radius:var(--ts-radius-m);background:var(--ts-app-glass);cursor:pointer;appearance:none}

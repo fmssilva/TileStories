@@ -4,7 +4,12 @@ D.wall.terms=[{id:"t1",words:"Torreão, corner tower, torre de canto",def:T("The
   page:[{kind:"picture",c:{img:"media:paco_gallery_3",cap:T("The Torreão at the corner of the river front, 1662.","O Torreão no canto da frente ribeirinha, 1662.")}},
    {kind:"paragraph",c:{text:T("Built for Philip I at the end of the 16th century, the tower stood at the corner of the palace, over the river. It fell with the palace in 1755.","Construído para Filipe I no fim do século XVI, o torreão erguia-se no canto do palácio, sobre o rio. Caiu com o palácio em 1755.")}}]},
  {id:"t2",words:"Pombaline, Pombalino, Pombal",def:T("The rebuilding of Lisbon after 1755, under the Marquis of Pombal.","A reconstrução de Lisboa depois de 1755, com o Marquês de Pombal."),page:[]},
- {id:"t3",words:"chapel, church, capela, igreja",def:T("",""),page:[]}];
+ {id:"t3",words:"church, chapel, cathedral, igreja, capela, sé",def:T("",""),page:[]},
+ /* round P10.7b: the synonym groups the search needs (a row with no definition is for the search only) */
+ {id:"t4",words:"palace, paço, palácio",def:T("",""),page:[]},
+ {id:"t5",words:"river, Tagus, rio, Tejo",def:T("",""),page:[]},
+ {id:"t6",words:"castle, fortress, castelo, fortaleza",def:T("",""),page:[]},
+ {id:"t7",words:"convent, monastery, convento, mosteiro",def:T("",""),page:[]}];
 ui.sel.term=null;ui.termOpen="t1";ui.txf="all";ui.txq="";
 function termWords(t){return t.words.split(",").map(function(w){return w.trim()}).filter(Boolean)}
 function termFor(word){var w=String(word).trim().toLowerCase();for(var i=0;i<D.wall.terms.length;i++)if(termWords(D.wall.terms[i]).some(function(x){return x.toLowerCase()===w}))return D.wall.terms[i];return null}

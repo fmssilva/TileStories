@@ -15,9 +15,9 @@ var GSECS=[["Labels, Text & Fonts","the marker labels' words, sizes and fonts"],
    They write the main screen's data (D.app.main, W's main settings); each row's demo is the main screen with its part ringed
    (editor/app-main.js). Unity: the Main screen's SearchBarView, FilterButtonView and MiniMapView options */
 var FIND_ROWS={"g:10s":function(){var M="D.app.main";
-    return row("Search",pseg(M+".search.at",["top","off"],["At the top","Off"]),"One field: it finds a place first (its On tap opens), then hands any other question to Ask about the view.")+
+    return row("Search",pseg(M+".search.at",["top","off"],["At the top","Off"]),"One field on Main AR and in Explore: it suggests places as the visitor types (its On tap opens), then hands any other question to Ask about the view.")+
       row("Voice",pseg(M+".search.voice",["true","false"],["On","Off"]),"A microphone in the field: it opens Ask about the view to talk.",true)+
-      row("“Near …”",pseg(M+".near",["search","off"],["In the search field","Off"]),"The place nearest the screen's centre names the search field: “Near Twin-tower church”.")},
+      row("“Near …”",pseg(M+".near",["search","off"],["In the search field","Off"]),"The place nearest the screen's centre names the search field: “Near Twin-tower church”.")+pipe("find.editRows","")},
   "g:10f":function(){var M="D.app.main";
     return row("Filter button",pseg(M+".search.filter",["true","false"],["On","Off"]),"Opens the category filter.")+
       row("Category filter",psel(M+".lenses.at",[["filter","Behind the filter button"],["search","Always, under the search"],["off","Off"]]),"Chips of the wall's categories (2.1): the chosen one dims the other places on the wall, in the mini-map and among the pointers. Behind the filter button keeps the screen calm until the visitor asks.")},

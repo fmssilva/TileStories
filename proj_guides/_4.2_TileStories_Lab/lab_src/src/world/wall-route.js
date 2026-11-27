@@ -248,9 +248,10 @@ on("pointers.list",function(out){var w=ui.wt;if(!w||!w.link)return out;return ou
 
 /* ----- a jump to any stop: the Mini's Stops, the route's list ----- */
 on("dock.miniCtl",function(h,o){if(!rtOn()||!G.on)return h;return h+dkIB("gd-mc rt-listb"+(o||""),{icon:"route",aria:TXT("rt_stops"),attrs:' data-rt="list" aria-expanded="'+!!ui.route.list+'"'})});
+/* each stop the one place row (world/places.js placeRow, round P10.7b): numbered, its minutes as its line, Here on the stop it is at */
 function rtListHtml(){var R=ui.route,rows=R.stops.map(function(s,k){var p=placeById(s.place),nm=rtName(s.place),ps=R.plan.stops?R.plan.stops[k]:null;
-    return{lead:{crop:tapPicture(p)},title:fmtNum(k+1)+". "+nm,line:ps?fmt(TXT("guide_duration"),fmtNum(Math.max(1,Math.round(ps.secs/60)))):"",trail:{badge:k===R.i?compHtml("badge",{text:TXT("rt_here")}):"",chev:k!==R.i?1:0},
-      attrs:' data-rtjump="'+k+'" tabindex="0" aria-label="'+esc(rtFill(TXT("rt_go"),[nm]))+'"'}});
+    return placeRow(p,{num:k+1,line:ps?fmt(TXT("guide_duration"),fmtNum(Math.max(1,Math.round(ps.secs/60)))):"",badge:k===R.i?compHtml("badge",{text:TXT("rt_here")}):"",chev:k!==R.i,
+      attrs:' data-rtjump="'+k+'" tabindex="0" aria-label="'+esc(rtFill(TXT("rt_go"),[nm]))+'"'})});
   return compHtml("panel",{kind:"solid",bare:true,hook:"rt-list",attrs:' role="dialog" aria-label="'+TXH("rt_stops")+'"',html:'<div class="rt-lh"><b class="'+compCls("type",["title"])+'">'+TXH("rt_stops")+'</b>'+
     compHtml("iconButton",{icon:"close",kind:"plain",aria:TXT("rt_close"),attrs:' data-rt="close"'})+'</div>'+compHtml("list",{rows:rows})})}
 function rtListOpen(){var R=ui.route;if(!R)return;rtListClose(true);R.list=true;if(G.on&&!G.paused)pauseTour();var d=document.createElement("div");d.innerHTML=rtListHtml();ph.appendChild(d.firstChild);renderGuide()}
@@ -275,10 +276,10 @@ ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
   if(t.dataset.rtjump!=null){feedback("tap");rtJump(+t.dataset.rtjump);return}var k=t.dataset.rt;if(k==="list"){feedback("tap");if(ui.route&&ui.route.list)rtListClose();else rtListOpen()}else if(k==="close")rtListClose()},true);
 
 /* ----- Explore › Tours: the route first (screen/explore.js) ----- */
-on("explore.tourRows",function(rows,match){return D.wall.routes.map(function(r){var nm=L(r.name);if(match&&!match(nm))return null;var n=rtStops(r).length,pl=rtPlan(r,rtLen()),of=rtHeldOffer(r.id);
+on("explore.tourRows",function(rows){return D.wall.routes.map(function(r){var nm=L(r.name),n=rtStops(r).length,pl=rtPlan(r,rtLen()),of=rtHeldOffer(r.id);
   return{lead:{icon:"route"},title:nm,line:of?of.label:rtFill(TXT("rt_explore_line"),null,{0:fmtNum(n),1:fmtNum(rtHonestMin(r))}),trail:{chev:1},attrs:' data-xproute="'+esc(r.id)+'"'+(of?' data-xpcont="1"':"")+' tabindex="0"'}}).filter(Boolean).concat(rows)});
 /* round P10.1: no pose (the route starts where the visitor stands); a held route's row continues it */
-ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-xproute]");if(!t)return;e.stopPropagation();ui.xpQ="";if(t.dataset.xpcont){rtContinue(t.dataset.xproute);return}rtStart(t.dataset.xproute,{why:"explore"})},true);
+ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-xproute]");if(!t)return;e.stopPropagation();findReset();if(t.dataset.xpcont){rtContinue(t.dataset.xproute);return}rtStart(t.dataset.xproute,{why:"explore"})},true);
 
 /* ----- the voice registry: the route's lines, each audience and visit length it plays at (the start, each arrival, each link between
    two stops, a jump's included, the end, each stop's cut lines) ----- */

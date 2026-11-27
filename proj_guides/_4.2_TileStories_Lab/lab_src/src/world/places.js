@@ -56,12 +56,15 @@ function pointPlace(id){id=id||ui.m&&ui.m.poi||"painting";return D.wall.pois.fil
 /* a place of the wall by its key */
 function placeById(id){return D.wall.pois.filter(function(p){return p.id===id})[0]||null}
 function wallKnot(x,y,corner,radius){return{x:x,y:y,corner:corner||"",radius:radius==null?6:radius}}
+/* a place's keywords (round P10.7b, Places › 3.3.1 Identity › Keywords): other words a visitor may type for it, comma-separated, in each
+   language; the search finds it by them (world/find-plan.js). A word with its translations, or one several places share, is a synonym
+   group in Languages & Terms › Terms instead. The two Coming soon places' summaries say their story is on its way */
 /* the places: W's six (positions and shapes in the plane's units), each a stand-in card (call 118 d: the four existing cards reused, no
    new card written now: the Arched gate the Tagus's, the Twin-tower church the square's, the Domed church the Torreão's, Castle hill the
    Ribeira Palace's), and the Ribeira Palace itself at the riverside (the Lab's sample, SCREENS_MAP decision 1; point: the point with a card it is). world.onWall: the place's Media here
    on the wall (Places › the POI › On the wall, 3.3.5), each a use of a Wall Life look; placement.anchor names its shape */
 D.wall.pois=(function(K){return[
-  {id:"twin_tower_church",name:T("Twin-tower church","Igreja das duas torres"),summary:T("A baroque church on the river square, lost in 1755.","Uma igreja barroca na praça do rio, perdida em 1755."),
+  {id:"twin_tower_church",name:T("Twin-tower church","Igreja das duas torres"),summary:T("A baroque church on the river square, lost in 1755.","Uma igreja barroca na praça do rio, perdida em 1755."),keywords:T("baroque, towers, bells, square, 1755, lost","barroca, torres, sinos, praça, 1755, perdida"),
     category:"category_2",level:"level_1",status:"lost",pos:{x:536,y:300},card:"square",
     world:{presence:"",point:"",region:"",tap:"",shapes:[
       {key:"shape_1",name:"Outline",type:"polygon",look:"",default_corner:"sharp",knots:[K(507,372),K(507,279),K(510,277),K(517.5,256),K(525,277),K(528,279),K(528,300),K(538,295),K(556,302),K(560,300),K(560,287),K(566,268),K(573,287),K(574,304),K(614,304),K(632,316),K(632,372)]},
@@ -71,26 +74,26 @@ D.wall.pois=(function(K){return[
       {key:"shape_5",name:"Tower window",type:"polygon",look:"rg_quiet",default_corner:"sharp",knots:[K(511,300),K(524,300),K(524,318),K(511,318)]}],
      onWall:[{id:"tw1",name:"Night facade",look:"wl_night",intensity:"normal",placement:{anchor:"shape_1"},cue:"view"},
        {id:"tw2",name:"Curtain",look:"wl_curtain",intensity:"normal",placement:{anchor:"shape_5"},cue:"view"}]}},
-  {id:"domed_church",name:T("Domed church","Igreja da cúpula"),summary:T("Its dome watched over the upper town.","A sua cúpula vigiava a cidade alta."),
+  {id:"domed_church",name:T("Domed church","Igreja da cúpula"),summary:T("Its dome watched over the upper town.","A sua cúpula vigiava a cidade alta."),keywords:T("dome, cupola, upper town, hill","cúpula, zimbório, cidade alta, colina"),
     category:"category_2",level:"level_2",status:"damaged",pos:{x:579,y:124},card:"torreao",
     world:{presence:"",point:"",region:"rg_wash",tap:"",shapes:[
       {key:"shape_1",name:"Outline",type:"polygon",look:"",default_corner:"sharp",knots:[K(568,156),K(568,123),K(571,118,"smooth"),K(579,115.5,"smooth"),K(587,118,"smooth"),K(591.5,123),K(591.5,140),K(611,140),K(611,156)]},
       {key:"shape_2",name:"Window",type:"polygon",look:"rg_quiet",default_corner:"sharp",knots:[K(573,123),K(586,123),K(586,140),K(573,140)]}],
      onWall:[{id:"dc1",name:"Shutters",look:"wl_window",intensity:"normal",placement:{anchor:"shape_2"},cue:"focus"}]}},
-  {id:"arched_gate",name:T("Arched gate","Porta em arco"),summary:T("Where goods came up from the river.","Por onde as mercadorias subiam do rio."),
+  {id:"arched_gate",name:T("Arched gate","Porta em arco"),summary:T("Where goods came up from the river.","Por onde as mercadorias subiam do rio."),keywords:T("arch, river, goods, trade, road, tram","arco, rio, mercadorias, comércio, estrada, elétrico"),
     category:"category_6",level:"level_3",status:"intact",pos:{x:267,y:356},card:"river",
     world:{presence:"both",point:"",region:"",tap:"",shapes:[
       {key:"shape_1",name:"Riverside road",type:"path",look:"rg_route",default_corner:"smooth",knots:[K(120,399),K(230,395),K(330,393),K(440,398)]}],
      onWall:[{id:"ag1",name:"Tram",look:"wl_tram",intensity:"normal",placement:{anchor:"shape_1"},cue:"view"}]}},
-  {id:"castle_hill",name:T("Castle hill","Colina do castelo"),summary:T("The castle's hill over the town.","A colina do castelo sobre a cidade."),
+  {id:"castle_hill",name:T("Castle hill","Colina do castelo"),summary:T("The castle's hill over the town.","A colina do castelo sobre a cidade."),keywords:T("walls, fortress, São Jorge, Moors, view","muralhas, fortaleza, São Jorge, mouros, vista"),
     category:"category_1",level:"level_2",status:"damaged",pos:{x:252,y:178},card:"painting",
     world:{presence:"",point:"",region:"",tap:"",shapes:[
       {key:"shape_1",name:"Outline",type:"polygon",look:"",default_corner:"sharp",knots:[K(220,204),K(220,156),K(228,148),K(236,154),K(236,163),K(254.5,153.5),K(269.5,163),K(270,161.5),K(282,161.5),K(282,204)]}],onWall:[]}},
-  {id:"hilltop_convent",name:T("Hilltop convent","Convento no alto"),summary:T("",""),category:"category_2",level:"level_3",status:"",soon:true,pos:{x:149,y:139},card:"",
+  {id:"hilltop_convent",name:T("Hilltop convent","Convento no alto"),summary:T("A convent high on the hill. Its story is on its way.","Um convento no alto da colina. A sua história vem a caminho."),keywords:T("nuns, monastery, bell tower, hill","freiras, mosteiro, torre sineira, colina"),category:"category_2",level:"level_3",status:"",soon:true,pos:{x:149,y:139},card:"",
     world:{presence:"",point:"",region:"",tap:"",shapes:[],onWall:[]}},
-  {id:"arcaded_house",name:T("Arcaded house","Casa com arcadas"),summary:T("",""),category:"category_4",level:"level_3",status:"",soon:true,pos:{x:160,y:361},card:"",
+  {id:"arcaded_house",name:T("Arcaded house","Casa com arcadas"),summary:T("A house with arches by the road. Its story is on its way.","Uma casa com arcadas junto à estrada. A sua história vem a caminho."),keywords:T("arches, arcade, home, road","arcos, arcadas, casa, estrada"),category:"category_4",level:"level_3",status:"",soon:true,pos:{x:160,y:361},card:"",
     world:{presence:"",point:"",region:"",tap:"",shapes:[],onWall:[]}},
-  {id:"ribeira_palace",name:T("The Ribeira Palace","O Paço da Ribeira"),summary:T("The king's palace on the river, before 1755.","O palácio do rei junto ao rio, antes de 1755."),
+  {id:"ribeira_palace",name:T("The Ribeira Palace","O Paço da Ribeira"),summary:T("The king's palace on the river, before 1755.","O palácio do rei junto ao rio, antes de 1755."),keywords:T("king, royal, river, Terreiro do Paço, library, 1755","rei, real, rio, Terreiro do Paço, biblioteca, 1755"),
     category:"category_1",level:"level_1",status:"lost",pos:{x:395,y:357},card:"painting",point:"painting",
     /* the lost building rises (merge P5.1): its card's 3D Model block (by its key) stands on the wall here, 24 cm tall, its look the
        showcase's "The lost building rises" (Library › 5.2) */
@@ -113,3 +116,14 @@ D.wall.pois=(function(K){return[
        {id:"rp2",name:"Ships at the quay",look:"wl_ships",intensity:"normal",points:true,placement:{anchor:"shape_r",block:"b_facts"},cue:"step"},
        {id:"rp3",name:"The river, living",look:"wl_living",intensity:"normal",media:"",placement:{part:"river"},cue:"view"},
        {id:"rp4",name:"The palace in depth",look:"wl_layers",intensity:"normal",media:"media:h3_palace_layers",placement:{part:"palace_front"},cue:"view"}]}}]})(wallKnot);
+/* the one row of a place (round P10.7b, study _4.6 §5.2: four builders became this one): every list that shows a place draws it (search's
+   rows, Explore's Places, You's My list, the Mini's Stops). Its picture (the place's crop of the wall, world/on-tap.js tapPicture), its name
+   (numbered by a list in order; the typed letters in bold in search), its category's symbol and name or the host's own line (a stop's
+   minutes), Coming soon's badge, the distance along the wall, the ♥ of My list (screen/you.js favHeart; none on a Coming soon place: no
+   tour to play yet), the chevron. o {num, q (the typed words), line, badge (html), far, heart, chev, attrs (the host's data hooks), cell
+   (the grid cell's id, search's combobox)}. Unity: PlaceRowView (PROPOSED), one ListView row template */
+function placeRow(p,o){o=o||{};var nm=L(p.name),c=wallCat(p),num=o.num?fmtNum(o.num)+". ":"";
+  return{lead:{crop:tapPicture(p)},title:num+nm,titleHtml:o.q?esc(num)+placeBold(nm,o.q):null,line:o.line!=null?o.line:L(c.name),lineIcon:o.line!=null?"":c.symbol,
+    trail:{badge:(p.soon?compHtml("badge",{text:TXT("tap_soon")}):"")+(o.badge||""),meta:o.far||"",sw:o.heart&&!p.soon?favHeart(p,o.heartCell):"",chev:o.chev?1:0},attrs:o.attrs||"",cell:o.cell||""}}
+/* a name with the typed letters in bold (the finder's marks, world/find-plan.js findMarks) */
+function placeBold(text,q){var out="",i=0;findMarks(text,q).forEach(function(m){out+=esc(text.slice(i,m[0]))+'<strong class="ts-row__hit">'+esc(text.slice(m[0],m[0]+m[1]))+'</strong>';i=m[0]+m[1]});return out+esc(text.slice(i))}

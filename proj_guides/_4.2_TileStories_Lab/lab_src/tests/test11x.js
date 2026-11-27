@@ -46,7 +46,7 @@ const { chromium, labUrl } = require('./pw');
   const pg = (sx, sy) => J(`(function(){var r=ph.getBoundingClientRect(),q=r.width/ph.offsetWidth;return{x:r.left+${sx}*q,y:r.top+${sy}*q}})()`);
   const wallPg = async (id) => { const s = await J(`(function(){var p=D.wall.pois.filter(function(x){return x.id==="${id}"})[0],s=worldToScreen(p.pos.x,p.pos.y);return[s.x,s.y]})()`); return pg(s[0], s[1]) };
   const click = async sel => { const lc = p.locator('#ph ' + sel).first(); if (!(await lc.count())) return false; await lc.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {}); const bx = await lc.boundingBox({ timeout: 3000 }).catch(() => null); if (!bx) return false; await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); return true };
-  const home = () => R('if(ui.tap)tapClose();stateHide();closeOverlays();ui.mainQ="";ui.catFilter="all";ui.catOpen=false;ui.mapOpen=false;camTurn(0,0,0);setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);""');
+  const home = () => R('if(ui.tap)tapClose();stateHide();closeOverlays();findReset();ui.catFilter="all";ui.catOpen=false;ui.mapOpen=false;camTurn(0,0,0);setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);""');
 
   // ---------- [open] ----------
   ok('[open] the Lab opens on the Lisbon 1755 panorama, on the router\'s screen "main" (no screen "card")', boot[0] === 'lisbon' && boot[1] === 'main' && boot[2] === 'closed' && await R('!SCREEN.card&&!!SCREEN.main'), boot);
@@ -70,16 +70,17 @@ const { chromium, labUrl } = require('./pw');
   for (const [st, md] of [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']]) {
     await prof(st, md); await home(); await W(500);
     looks.push(await J(`(function(){var bar=ph.querySelector(".mn-bar .ts-navbar"),g=ph.querySelector(".gbtn-wrap .gbtn"),slot=ph.querySelector('.mn-bar [data-navsec="azu"]');if(!bar||!g||!slot)return["${st} ${md}",false];var a=g.getBoundingClientRect(),s=slot.getBoundingClientRect();
-      return["${st} ${md}",!!ph.querySelector(".mn-search .mn-q"),[].map.call(ph.querySelectorAll(".mn-bar [data-navsec]"),function(x){return x.dataset.navsec}).join(),Math.abs((a.left+a.right)/2-(s.left+s.right)/2)<3,ph.querySelectorAll(".mn-ptr").length]})()`));
+      return["${st} ${md}",!!ph.querySelector(".mn-search .fd-q"),[].map.call(ph.querySelectorAll(".mn-bar [data-navsec]"),function(x){return x.dataset.navsec}).join(),Math.abs((a.left+a.right)/2-(s.left+s.right)/2)<3,ph.querySelectorAll(".mn-ptr").length]})()`));
   }
   ok('[chrome] Main AR\'s parts in Premium and Playful, light and dark: the search, the bar (Explore, the guide, You) with the ✦ in its middle slot, the pointers', looks.every(l => l[1] === true && l[2] === 'explore,azu,you' && l[3] === true && l[4] >= 1), looks);
   await prof('premium', 'light'); await home(); await W(400);
-  await click('.mn-q'); await p.keyboard.type('twin'); await W(300);
-  const rows = await J('[].map.call(ph.querySelectorAll(".mn-results [data-mainplace],.mn-results [data-mainask]"),function(r){return r.dataset.mainplace||"ask"})');
-  await click('.mn-results [data-mainplace="twin_tower_church"]'); await W(600);
+  // round P10.7b: the field is search's own (world/find.js): its rows are the finder's, each row's action in ui.find.items
+  await click('.mn-search .fd-q'); await p.keyboard.type('twin'); await W(400);
+  const rows = await J('ui.find.items.map(function(it){return it.pick==="ask"?"ask":it.id})');
+  await click('.mn-search .fd-pop .fd-row[data-fdk="0"] .ts-row__text'); await W(600);
   const s1 = await J('(function(){var p=D.wall.pois[0],s=worldToScreen(p.pos.x,p.pos.y);return[ui.tap&&ui.tap.id,Math.round(s.x-ph.offsetWidth/2)]})()');
   ok('[chrome] the search finds a place first (then Ask), a real click turns the camera to it and opens its On tap', rows[0] === 'twin_tower_church' && rows[rows.length - 1] === 'ask' && s1[0] === 'twin_tower_church' && Math.abs(s1[1]) < 40, [rows, s1]);
-  await home(); await W(300); await click('.mn-q'); await p.keyboard.type('what is this'); await W(200); await click('.mn-results [data-mainask]'); await W(500);
+  await home(); await W(300); await click('.mn-search .fd-q'); await p.keyboard.type('what is this'); await W(400); await click('.mn-search .fd-pop .fd-row:last-child .ts-row__text'); await W(500);
   ok('[chrome] a question no place answers goes to Ask about the view', await R('overlayOn("ask")'));
   await home(); await W(300); const nPtr = await R('ph.querySelectorAll(".mn-ptr").length');
   await click('[data-main="filter"]'); await W(300); const chips = await R('ph.querySelectorAll(".mn-lens [data-maincat]").length');
@@ -134,10 +135,10 @@ const { chromium, labUrl } = require('./pw');
   // ---------- [explore] ----------
   await home(); await R('cameraSet(false);""'); await W(500);
   const xp = await J('[ui.view,[].map.call(ph.querySelectorAll(".xp [data-xpsec]"),function(s){return s.dataset.xpsec}),!!document.getElementById("world")&&getComputedStyle(document.getElementById("world")).display!=="none"]');
-  await click('.xp-q'); await p.keyboard.type('Ribe'); await W(300); const xq = await J('[[].map.call(ph.querySelectorAll(".xp [data-xpplace]"),function(r){return r.dataset.xpplace}),!!ph.querySelector("[data-xpask]")]');
+  await click('.xp .fd-q'); await p.keyboard.type('Ribe'); await W(400); const xq = await J('[ui.find.items.filter(function(it){return it.pick==="place"}).map(function(it){return it.id}),ui.find.items.some(function(it){return it.pick==="ask"}),ph.querySelector(".xp").classList.contains("xp--finding")]');
   // P10.5 (G1): Explore's Games holds the hunt (its still form plays without the camera); Moments are still to come
-  ok('[explore] without the camera Explore is home: Places, Tours and Games (the hunt), no Moments; the search filters them, no Ask row (it needs the camera); no wall drawn', xp[0] === 'explore' && xp[1].join() === 'place,tour,games' && !xp[2] && xq[0].join() === 'ribeira_palace' && !xq[1], [xp, xq]);
-  await R('ui.xpQ="";renderPhone(false);""'); await W(300);
+  ok('[explore] without the camera Explore is home: Places, Tours and Games (the hunt), no Moments; its search suggests the place (the sections step aside), no Ask row (it needs the camera); no wall drawn', xp[0] === 'explore' && xp[1].join() === 'place,tour,games' && !xp[2] && xq[0].join() === 'ribeira_palace' && !xq[1] && xq[2], [xp, xq]);
+  await R('findReset();renderPhone(false);""'); await W(300);
   await click('.xp [data-xpplace="ribeira_palace"]'); await W(800); const xc = await J('[ui.view,ui.stop]');
   await click('.scr .ts-topbar [data-act="close"], .scr .ts-topbar [aria-label="Close"]').catch(() => false); await W(400);
   if (await R('ui.view') !== 'explore') { await R('sheetTo("closed");""'); await W(300) }

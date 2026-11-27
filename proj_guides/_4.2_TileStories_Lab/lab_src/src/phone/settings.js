@@ -22,7 +22,7 @@ P.prefs=prefsDefaults();
 /* a visitor preference, read by its feature (Pointing, the world, Wall Life, the mini-map) */
 function prefOf(k){return P.prefs[k]}
 ed.addEventListener("click",function(e){var t=e.target;
-  if(t.closest("[data-forget]")){e.stopPropagation();P.vis=visDefaults();P.prefs=prefsDefaults();P.favourites=[];P.found=[];P.kqDone={};P.guide={};profileForget();renderAll(true);t.textContent="Forgotten";setTimeout(function(){renderEditor()},900);return}
+  if(t.closest("[data-forget]")){e.stopPropagation();P.vis=visDefaults();P.prefs=prefsDefaults();P.favourites=[];P.findRecent=[];P.found=[];P.kqDone={};P.guide={};profileForget();renderAll(true);t.textContent="Forgotten";setTimeout(function(){renderEditor()},900);return}
   if(t.closest("[data-secreset]")){e.stopPropagation();D.card.sections=JSON.parse(SECTIONS0);scopeExpandAll();renderAll(true);show("main");return}
   if(t.closest("[data-contents-try]")){e.stopPropagation();goScreen("main",{stop:"full"});setOverlay("contents",true);renderPhone(false);return}},true);
 /* the sheet at Full (as the Contents sheet) whose body scrolls; each group its label in the Label caps role (call 25 G23: it follows the

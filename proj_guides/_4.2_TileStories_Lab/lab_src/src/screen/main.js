@@ -1,7 +1,8 @@
 /* Main AR (merge P4.2, call 14's screens line, call 53 a; from the frozen World Lab's 31_main.js mainChrome, BAR, nearPoi, wallAway,
    minimap): the router's screen "main", the wall the visitor looks at, and its chrome while no card is open. Its parts, each an
    option of App › Screens › Main AR screen (D.app.main), each on the shared components:
-   - the finding parts: one search field (places first, then the question handed to Ask about the view), its voice and filter buttons,
+   - the finding parts: one search field (search's own, world/find.js: suggestions as the visitor types, places first, then the question
+     handed to Ask about the view), its voice and filter buttons,
      the category filter (chips that dim the other places on the wall and the pointers), "Near …" (the place nearest the screen's centre);
    - Where am I: the wall mini-map (the panorama, the camera's window, the places' dots; a tap turns there), by default only while the
      phone points away from the wall, with Help's hint ("Point your phone at the tiles"); during a route it is the wall strip, one element
@@ -11,9 +12,9 @@
    - the zoom buttons (Unity's zoom_settings.show_ui_buttons), Pointing (world/pointing.js).
    Lab only: the preview bar's Phone · Scene switch (LAB.screen): Scene is W's Wall view, the wall without the app's chrome, every
    shape outlined. Unity: one UI Toolkit screen over the camera (UI/Screen/Main, new), NavBarView, MinimapView, SearchUIHost. */
-D.app.main={search:{at:"top",voice:true,filter:true},lenses:{at:"filter"},minimap:{at:"lost",dots:true},near:"search",
+D.app.main={search:{at:"top",voice:true,filter:true,suggest:true,finds:"sections",recent:true},lenses:{at:"filter"},minimap:{at:"lost",dots:true},near:"search",
   buttons:{items:["explore","azu","you","",""]},hints:{tracking:true},zoom:{buttons:false}};
-ui.catFilter="all";ui.catOpen=false;ui.mapOpen=false;ui.mainQ="";
+ui.catFilter="all";ui.catOpen=false;ui.mapOpen=false;
 /* the action bar's catalogue: what each button is and where it goes (Unity: one ScriptableObject row each); the default bar is W's
    Explore · ✦ · You (call 55 a): Settings lives inside You */
 var MAIN_BAR={explore:{icon:"list",word:"explore_open",go:function(){goScreen("explore");renderPhone(false)}},
@@ -35,18 +36,14 @@ function mainPlaces(){return LAB.wall==="lisbon"?D.wall.pois.filter(function(p){
 function mainNear(){if(camAway())return null;var W=ph.offsetWidth,H=ph.offsetHeight,best=null,bd=W*0.22;mainPlaces().forEach(function(p){var d=Math.hypot(p.x-W/2,p.y-H/2);if(d<bd){bd=d;best=p}});return best}
 /* the category filter lets a place through */
 function mainCatOk(p){return ui.catFilter==="all"||!p||p.category===ui.catFilter}
-/* the search: places whose name holds the words first, then the question for Ask about the view */
-function mainResults(q){q=(q||"").trim().toLowerCase();if(!q)return[];var hits=mainPlaces().filter(function(p){return p.name.toLowerCase().indexOf(q)>=0}).slice(0,4);return hits}
 
 /* ----- the chrome's parts ----- */
 /* the field's placeholder: "Near …" the place nearest the centre (when the option is on and a place is near), else the plain one */
 function mainSearchPh(np){return D.app.main.near==="search"&&np?nameIn(TXT("main_near"),"{0}",np.name):TXT("main_search_ph")}
+/* the search field: search's own (world/find.js findFieldHtml: its suggestions, keys and live region), with the voice and filter buttons */
 function mainSearch(){var Sr=D.app.main.search;if(Sr.at==="off")return"";var ph1=mainSearchPh(mainNear());
-  return'<div class="mn-search">'+compHtml("panel",{kind:"glass",bare:true,hook:"mn-searchp",html:uiIcon("search")+'<input data-visitor class="mn-q" type="search" autocomplete="off" aria-label="'+TXH("main_search_ph")+'" placeholder="'+esc(ph1)+'" value="'+esc(ui.mainQ)+'">'+
-    (Sr.voice?compHtml("iconButton",{icon:"mic",size:"s",aria:TXT("main_voice"),attrs:' data-main="voice"'}):"")+(Sr.filter?compHtml("iconButton",{icon:"sliders",size:"s",aria:TXT("main_filter"),attrs:' data-main="filter" aria-pressed="'+(ui.catOpen||ui.catFilter!=="all")+'"'}):"")})+
-    '<div class="mn-results">'+mainResultsHtml()+'</div></div>'}
-function mainResultsHtml(){var q=ui.mainQ.trim();if(!q)return"";var hits=mainResults(q);
-  return compHtml("panel",{kind:"glass",bare:true,hook:"mn-resp",html:compHtml("list",{rows:hits.map(function(p){return{lead:{icon:"pin"},title:p.name,line:p.place?L(wallCat(p.place).name):"",lineIcon:p.place?wallCat(p.place).symbol:"",attrs:' data-mainplace="'+esc(p.id)+'" tabindex="0"'}}).concat([{lead:{icon:"spark"},title:nameIn(TXT("main_ask_q"),"{0}",q),line:TXT("main_ask_line"),attrs:' data-mainask="1" tabindex="0"'}])})})}
+  return'<div class="mn-search">'+findFieldHtml("main",ph1,(Sr.voice?compHtml("iconButton",{icon:"mic",size:"s",aria:TXT("main_voice"),attrs:' data-main="voice"'}):"")+
+    (Sr.filter?compHtml("iconButton",{icon:"sliders",size:"s",aria:TXT("main_filter"),attrs:' data-main="filter" aria-pressed="'+(ui.catOpen||ui.catFilter!=="all")+'"'}):""),TXT("main_search_ph"))+'</div>'}
 function mainLenses(){var M=D.app.main;if(M.lenses.at==="off"||M.lenses.at==="filter"&&!ui.catOpen&&ui.catFilter==="all"||LAB.wall!=="lisbon")return"";
   return compHtml("chipRow",{layout:"scroll",hook:"mn-lens",chips:[compHtml("chip",{label:TXT("main_cat_all"),on:ui.catFilter==="all",attrs:' data-maincat="all"'})].concat(D.wall.cats.map(function(c){return compHtml("chip",{label:L(c.name),icon:c.symbol,on:ui.catFilter===c.key,attrs:' data-maincat="'+c.key+'"'})}))})}
 /* the mini-map: one element with the route's wall strip (round P10.2, Q8 a): world/wall-strip.js draws both forms */
@@ -60,32 +57,32 @@ function mainChrome(){return'<div class="mainc" data-items="'+mainBarItems().len
 function mainPaint(){var o=ph.querySelector(".mainc");if(o)o.remove();ph.classList.toggle("mainbar",mainBarHasGuide());ph.classList.toggle("on-scene",LAB.screen==="scene"&&ui.view==="main");
   /* a tour on the wall keeps only the pointers (call 113 c: dimmed like the markers, under the balloon; world/world-tour.js answers) */
   var only=!mainOn()&&firstAnswer("main.pointersOnly")===true;if(!mainOn()&&!only)return;
-  var d=document.createElement("div");d.innerHTML=only?'<div class="mainc mainc--ptr">'+pointersHtml()+'</div>':mainChrome();var el=d.firstChild,w=document.getElementById("wall");ph.insertBefore(el,w?w.nextSibling:null);pointersFit(el)}
+  var d=document.createElement("div");d.innerHTML=only?'<div class="mainc mainc--ptr">'+pointersHtml()+'</div>':mainChrome();var el=d.firstChild,w=document.getElementById("wall");ph.insertBefore(el,w?w.nextSibling:null);pointersFit(el);
+  /* the search open while the chrome is drawn again: its field keeps the focus, the caret at its end */
+  var q=ui.find.open&&ui.find.host==="main"&&el.querySelector(".fd-q");if(q&&document.activeElement!==q){q.focus({preventScroll:true});q.setSelectionRange(q.value.length,q.value.length)}}
 on("renderPhone.after",function(){mainPaint();if(mainBarHasGuide()&&!ph.querySelector(".gbtn-wrap"))fabLayer()});
 /* the camera moved: the parts that read it follow (Near, the map's window, the hint, the pointers), the field keeps its focus */
-on("camPaint.after",function(){if(!mainOn())return;var a=document.activeElement,typing=a&&a.classList&&a.classList.contains("mn-q");if(typing)return;mainPaint()});
+on("camPaint.after",function(){if(!mainOn())return;var a=document.activeElement,typing=a&&a.classList&&a.classList.contains("fd-q");if(typing)return;mainPaint()});
 on("configChanged",function(){if(ui.view==="main")mainPaint()});on("tap.opened",function(){mainPaint();fabLayer()});on("tap.closed",function(){mainPaint();fabLayer()});on("profileChanged",function(){if(ui.view==="main")mainPaint()});
 
 /* ----- what the visitor does ----- */
-/* a found place: the camera turns to it (frontal, its point at the screen's centre) and its On tap opens; a Lab wall's point: Ask names it */
-function mainGoPlace(id){ui.mainQ="";var p=D.wall.pois.filter(function(x){return x.id===id})[0];if(LAB.wall==="lisbon"&&p){var g=camGeom(),pl=D.wall.plane,sx=g.W-g.dw,sy=g.H-g.dh;ui.camYaw=ui.camPitch=ui.camRoll=0;
-    if(sx)ui.camX=Math.max(0,Math.min(1,(g.W/2-p.pos.x/pl.w*g.dw)/sx));if(sy)ui.camY=Math.max(0,Math.min(1,(g.H/2-p.pos.y/pl.h*g.dh)/sy));emit("phone.moved");camPaint();renderPhone(false);tapOpen(id);return}
+/* the camera turned frontal to a point of the wall (fx, fy: its fractions of the wall's width and height), that point at the screen's
+   centre (the Lab's pan standing in for the visitor walking there) */
+function mainLookAt(fx,fy){var g=camGeom(),sx=g.W-g.dw,sy=g.H-g.dh;ui.camYaw=ui.camPitch=ui.camRoll=0;
+  if(sx)ui.camX=Math.max(0,Math.min(1,(g.W/2-fx*g.dw)/sx));if(sy)ui.camY=Math.max(0,Math.min(1,(g.H/2-fy*g.dh)/sy));emit("phone.moved");camPaint()}
+/* a found place: the camera turns to it and its On tap opens; a Lab wall's point: Ask names it */
+function mainGoPlace(id){findReset();var p=D.wall.pois.filter(function(x){return x.id===id})[0];if(LAB.wall==="lisbon"&&p){var pl=D.wall.plane;mainLookAt(p.pos.x/pl.w,p.pos.y/pl.h);renderPhone(false);tapOpen(id);return}
   renderPhone(false);var w=(D.wall.wallPois||[]).filter(function(x){return x.id===id})[0];if(w)camAsk(L(w.name))}
 /* a question the places do not answer goes to Ask about the view, as typed */
-function mainAsk(q){ui.mainQ="";renderPhone(false);camAsk(q)}
-ph.addEventListener("input",function(e){var t=e.target;if(!t.classList||!t.classList.contains("mn-q"))return;ui.mainQ=t.value;var r=ph.querySelector(".mn-results");if(r)r.innerHTML=mainResultsHtml()},true);
-ph.addEventListener("keydown",function(e){var t=e.target;if(e.key!=="Enter"||!t.classList||!t.classList.contains("mn-q"))return;e.preventDefault();var q=t.value.trim();if(!q)return;var h=mainResults(q);if(h.length)mainGoPlace(h[0].id);else mainAsk(q)},true);
+function mainAsk(q){findReset();renderPhone(false);camAsk(q)}
 ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest(".mainc"))return;
-  var pl=t.closest("[data-mainplace]");if(pl){e.stopPropagation();feedback("tap");mainGoPlace(pl.dataset.mainplace);return}
-  if(t.closest("[data-mainask]")){e.stopPropagation();mainAsk(ui.mainQ.trim());return}
   var c=t.closest("[data-maincat]");if(c){e.stopPropagation();ui.catFilter=c.dataset.maincat;renderPhone(false);worldKick();return}
   var it=t.closest("[data-navsec]");if(it&&MAIN_BAR[it.dataset.navsec]&&MAIN_BAR[it.dataset.navsec].go){e.stopPropagation();feedback("tap");MAIN_BAR[it.dataset.navsec].go();return}
   var b=t.closest("[data-main]");if(!b)return;e.stopPropagation();var k=b.dataset.main;
   if(k==="filter"){ui.catOpen=!ui.catOpen;renderPhone(false)}
-  else if(k==="voice"){ui.mainQ="";openOverlay("ask");renderPhone(true);emit("view.opened","the search's voice")}
+  else if(k==="voice"){findReset();openOverlay("ask");renderPhone(true);emit("view.opened","the search's voice")}
   else if(k==="zin"||k==="zout"){ui.camZoom=Math.max(1,Math.min(3.2,ui.camZoom*(k==="zin"?1.25:0.8)));emit("phone.moved");camPaint();camLayer()}
-  else if(k==="map"){var r=b.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,g=camGeom(),sx=g.W-g.dw,sy=g.H-g.dh;ui.camYaw=ui.camPitch=ui.camRoll=0;
-    if(sx)ui.camX=Math.max(0,Math.min(1,(g.W/2-fx*g.dw)/sx));if(sy)ui.camY=Math.max(0,Math.min(1,(g.H/2-fy*g.dh)/sy));ui.mapOpen=false;emit("phone.moved");camPaint();renderPhone(false)}},true);
+  else if(k==="map"){var r=b.getBoundingClientRect();ui.mapOpen=false;mainLookAt((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);renderPhone(false)}},true);
 
 /* ----- Lab only: the preview bar's Phone · Scene switch (LAB.screen) ----- */
 on("ptool.html",function(h){return h+'<button type="button" data-pt="scene" aria-pressed="'+(LAB.screen==="scene")+'" title="'+TXH("pbar_tip_scene")+'">'+TXH(LAB.screen==="scene"?"pbar_scene":"pbar_phone_scene")+'</button>'});

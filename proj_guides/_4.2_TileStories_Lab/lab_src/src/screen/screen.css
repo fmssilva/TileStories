@@ -12,9 +12,8 @@
 .xp-h{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--ts-space-3);margin:0 var(--ts-space-1) var(--ts-space-4)}
 .xp-h small{display:block;margin-top:var(--ts-space-2)}
 .xp-list .ts-row{cursor:pointer}
-.xp-search{display:flex;align-items:center;gap:var(--ts-space-2);min-height:var(--ts-touch-target);margin:0 0 var(--ts-space-4);padding:0 var(--ts-space-4);border-radius:var(--ts-pill-radius)}
-.xp-search > .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size);flex:none;color:var(--ts-ink-2)}
-.xp-q{flex:1;min-width:0;height:var(--ts-touch-target);border:0;background:var(--ts-clear);color:var(--ts-ink);font:500 var(--ts-size-body)/1.2 var(--ts-font-body);outline:none}
+/* while the visitor types in its search field, the suggestions take the list's place (world/find.js) */
+.xp--finding .xp-list{display:none}
 .xp-sec{display:flex;flex-direction:column;gap:var(--ts-space-2);margin-bottom:var(--ts-space-5)}
 .xp-sec > b{margin:0 var(--ts-space-1)}
 /* Explore is a screen of its own, the whole screen in landscape too (the card's side sheet is the card's) */

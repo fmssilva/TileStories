@@ -23,8 +23,10 @@ function agTools(where,turn){var tg=agTargets(),ids=tg.map(function(t){return t.
   function only(list,set){var b=(list||[]).filter(function(x){return set.indexOf(x)<0});return b.length?"unknown id "+b.join(", "):!(list||[]).length?"no ids":""}
   add("search_library","Searches this point's library (texts and sources). Returns passages with their ids; cite them as [src:id].",{type:"object",properties:{query:{type:"string"}},required:["query"]},function(a){return a.query?"":"no query"},
     function(a){var r=agSearch(a.query,3);return r.length?r.map(function(c){return{id:c.ref,title:c.title,text:c.text}}):"Nothing in the library."});
+  /* round P10.7b: the app's one finder (world/find-plan.js findQuery) over the targets, any word (the more words, the better), accents
+     folded, a word's prefix, one typo */
   add("find","Finds blocks, story pages and points on the wall whose name matches. Returns ids for show_links or navigate_to.",{type:"object",properties:{query:{type:"string"}},required:["query"]},function(a){return a.query?"":"no query"},
-    function(a){var w=String(a.query).toLowerCase(),r=tg.filter(function(t){return(t.title+" "+t.kind).toLowerCase().indexOf(w)>=0||w.split(/\s+/).some(function(x){return x.length>3&&t.title.toLowerCase().indexOf(x)>=0})}).slice(0,5);
+    function(a){var E=tg.map(function(t,i){return findEntry({id:t.id,kind:"target",names:[t.title],keys:[t.kind],order:i,level:1})}),r=findQuery(E,a.query,{mode:"any",n:5}).rows.map(function(x){return tg[x.e.order]});
       return r.length?r.map(function(t){return{target_id:t.id,title:t.title,kind:t.kind}}):"Nothing found."});
   add("show_links","Shows up to 4 link cards under your answer, each a target and a short reason. Use it when the visitor asks where or what they can see, or when you cannot answer.",
     {type:"object",properties:{items:{type:"array",maxItems:4,items:{type:"object",properties:{target_id:{type:"string",enum:ids},reason:{type:"string"}},required:["target_id"]}}},required:["items"]},
