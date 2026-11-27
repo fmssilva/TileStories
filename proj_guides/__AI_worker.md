@@ -19,100 +19,101 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.7b one finder, suggestions as you type, one list (calls 137 e, 141, 143), proj_guides\_4.6_Search_And_Your_Own_Route_Study.md`
+## `And now: Lab round -- P10.7c the search map with the loupe, the filters, the summary card (calls 141, 143 k, 145, 147), proj_guides\_4.6_Search_And_Your_Own_Route_Study.md + _4.6.1`
 GATE: Lab.
 
 **Where we are:**
-- **P10.7 is done** (bc0a7f3, its lines 4a8085f; review item 144). The Lab is republished (version 22) at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN. The games' rounds are complete.
-- **Calls to read:**
-  - **Call 141 (a)** answered study `_4.6`: one list (My list is today's Saved), the order shown live, the visitor's order kept, Azu leads with "I'll explore them myself", several filters at once, search in a game hides the answers, the mic and Ask, one Make it mine.
-  - **Call 143** answered `_4.6.1`. Read it for later rounds; it does not change this one.
-  - **Call 140 (e):** the FULL tier runs tonight from 23:30.
-- **This round is `_4.6` §8's P10.7b row.** `_4.6.1` v1 §9 confirms it unchanged. Read `_4.6` first: S1 (suggestions as you type), S5 (My list), S10 (recent searches and the empty states), §2.4 (the gap: three matchers, four place-row builders, two visitor lists) and §5.2-§5.3 (the merged domain map and the code-merge plan). Then read `_4.6.1` §0 and V10, for the blocks' topics and categories the finder may read later.
+- **P10.7b is done** (3ee427b, its lines 12ce2df; review item 148). The Lab is republished (version 26) at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **Calls 141, 143, 145 and 147 settle this round. Read them:**
+  - several category filters at once with counts, plus sections (141 a);
+  - the loupe (143 k, 145 B4: the strip at the panel's foot, the square loupe above the finger);
+  - a main category plus up to two "also" (147: Q1).
+- **This round is the P10.7c row of `_4.6.1` §9** ("changed": the strip docked at the bottom while typing, and the square loupe above the finger).
+- **Read first:**
+  - `_4.6.1` v1.1: B1-B5, §6.1 and its arithmetic (§5, `s461/loupe.js`);
+  - `_4.6`: S2 (the summary card), S3 (the map: what stays), S4 (categories as filters);
+  - `_4.7` v1 §6.6 (the taxonomy): the filter reads categories as a list (a main one plus "also");
+  - how P10.7b's `world/find.js`, `find-plan.js` and `placeRow` work, and the strip (`world/wall-strip.js`), On tap's compact card and `pointers`.
 
 **The PC:**
-- **One heavy process at a time:**
-  - use the `...\scratchpad\HEAVY_RUNNING` lock;
-  - keep free memory over ~3 GB and the CPU under ~40 %;
-  - check for stray processes;
-  - run reruns as ONE background script;
-  - if you use helper subagents, at most one runs tests at a time, always under the lock.
-- **No self-test, and NOT the FULL or core tier.**
+- **One heavy process at a time.** Use the `...\scratchpad\HEAVY_RUNNING` lock. Free memory must be over ~3 GB and the CPU under ~40 %. Check for stray processes. Run reruns as ONE background script. If you use helper subagents, at most one runs tests at a time, always under the lock. No self-test, and NOT the FULL or core tier.
 - **From 23:30 tonight the Architect's FULL tier takes the lock (`architect-full...`) for about 4 h.** While it holds it, keep building and run no browser test.
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
-### Build (`_4.6` §8, P10.7b)
-1. **One finder, `world/find-plan.js` (pure; S1's rules):**
-   - it searches names, keywords, synonyms, categories, sections and the hunt's details;
-   - it folds accents in EN and PT, matches prefixes and allows one typo;
-   - it ranks the places near the visitor first;
-   - it hides ids a game wants hidden (the hook only; the games use it in P10.7e);
-   - it replaces the three matchers: `mainResults` (`main.js`), `xpMatch` (`explore.js`) and the agent's `find` (`agent/tools.js`).
-2. **One place row, `placeRow` in `places.js`:** Explore, You and the Mini's Stops all switch to it (four builders become one).
-3. **The search field, `world/find.js`,** on Main AR and in Explore:
-   - **the rows:** at most 5, each with the category, the name in bold, the distance and ♥ Add, with "Ask Azu" last;
-   - **accessibility:** the ARIA grid combobox, the keys and a live region;
-   - **S10:** Recent searches (not for Fun) and the empty states.
-4. **One list (call 141 a):**
-   - On tap's Save and every ♥ write `P.favourites` through `favToggle`;
-   - You › Saved is renamed **My list**: a list, no Go yet (Go comes in P10.7d).
-5. **The Editor:**
-   - 2.6's Search box rows;
-   - 3.3.1's keywords, EN and PT, in place;
-   - the synonym groups as Terms (8.2), for example "church / igreja / sé" and "palace / paço".
-6. **Content alongside:**
-   - every Lab place's keywords and the synonym groups the search needs;
-   - a "story on its way" summary line for the two Coming soon places.
-7. **New guide lines:** the empty list, no result, the Ask Azu row and Recent's empty state.
-   - EN and PT, Fun and Expert where they play;
-   - warm, never "Now + name";
-   - register them only; the Architect renders them.
+### Build
+1. **The search map: the strip at the panel's foot and the square loupe** (`_4.6.1` B5, §6.1):
+   - **The strip:**
+     - while typing, the strip docks at the bottom of the search panel, just above the keyboard (the suggestions sit above it);
+     - the strip shows the whole wall, the matches marked, ♥ badges and You;
+     - it never picks a place: the rows pick.
+   - **The loupe:**
+     - while the finger drags along the strip, a 160 pt square loupe (200 at text L) floats 28 pt above the finger, following it, and shows that part of the wall enlarged (84 pt a metre on the real wall, 160 on the Lab's), with place names in its margins;
+     - **on release** it stays, its places tappable;
+     - **moving it:** drag the strip to move it fast, or drag inside it to move it finely; − / + and a pinch zoom it;
+     - clusters hold places closer than 44 pt;
+     - its frame is drawn on the strip;
+     - the keyboard stays up;
+     - a tap on a place opens the summary card.
+   - **Accessibility:** the screen reader gets an adjustable strip (double-tap opens the loupe; a swipe moves it one section); Reduce Motion gives a 0.2 s fade and no momentum; Fun gets its glass.
+   - **Unity:** name the path (PROPOSED names).
+2. **The filters (S4, call 141 a):**
+   - chips under the field: several categories at once, with counts, plus a section filter (a tap on a strip chapter);
+   - a lasting pill shows what is on;
+   - categories read as a list: a main one plus up to two "also" (call 147 Q1); add an "also" category to one or two Lab places to show it.
+3. **The summary card (S2):**
+   - On tap's compact card, docked at the bottom when the place is off screen: a photo and two lines, ♥, and Take me there (disabled until P10.7d);
+   - `pointers.target` (the pointer follows the picked place) and `wallFar`;
+   - remove `ui.mapOpen`.
+4. **The Editor:**
+   - 2.6 › Search box gains The map (the strip and the loupe's declarations, passive) and Filters (On / Off, which lists);
+   - 3.3.1 › Category becomes a main category plus "also" (pickers in place).
+5. **New guide lines** (only if needed: an empty filter result, the loupe's first-time hint):
+   - EN and PT, Fun and Expert, warm;
+   - register them only.
 
 ### Tests (each alone; the feature's tests)
-1. **A Node test of the finder**, with MUTATE:
-   - folding, prefix and typo;
-   - category and section;
-   - near you first;
-   - hidden ids.
-2. **The scenes, through the real controls:**
-   - `fs_suggest`: type "chu" and see the rows (category, name, distance, ♥); ♥ one, then find it in My list; pick a row and the place opens;
-   - `fs_keys`: the arrow keys, Enter and Escape; the live region announces the count.
-3. **A structure check:** one matcher, one row builder, the old ones gone (named).
-4. **The feature file**, with MUTATE.
-   - test13j, test13h, test13f, test13d, test12v, test11y and test8q stay green alone.
+1. **An arithmetic test** (`_4.6.1` §9's P10.7c row):
+   - the pt a metre on both walls (18.2 / 15.9 pt);
+   - the loupe at 84 pt a metre showing 1.90 m with 32 pt margins;
+   - the Lab's wall at 160 pt a metre, with every pair ≥ 44 pt;
+   - the loupe's centre within 96-297 pt;
+   - the layout with the keyboard up;
+   - the height budget;
+   - with MUTATE.
+2. **A console scene `fs_loupe`,** through the real controls: type "pa", drag along the strip (the loupe follows), release (it stays), drag inside it, press +, tap a place, and the card opens. Also a filter chip and a section chapter.
+3. **The feature file**, with MUTATE.
+   - test13l, test13k, test13j, test13h, test11x, test11y and test8q stay green alone.
    - Run the new file twice.
-5. **The print `p107b\cap\search.png`:**
-   - the field and its rows, Premium / Playful × light / dark, plus text L;
-   - the keys and focus;
-   - Recent and the empty states;
-   - My list;
+4. **The print `p107c\cap\loupe.png`:**
+   - the strip and the loupe (dragging, released, zoomed), Premium / Playful × light / dark, plus text L and RM;
+   - the chips and the pill;
+   - the card;
    - the Editor's rows.
 
 **Out of this round:**
-- the map, the filters and the card (P10.7c);
 - the time (P10.7t);
 - Go and reorder (P10.7d);
-- search everywhere (P10.7e);
-- suggestions of related places (`_4.7`);
+- games hiding answers (P10.7e);
+- the taxonomy's interests and the medals (P10.7t, P10.7f);
 - the FULL and core tiers (the Architect's);
 - Unity;
 - paid media.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p107b\`.
+- Scratch folder: `...\scratchpad\p107c\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
-- Send the EDITOR_INDEX changes in the report.
+- Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round. Order: 1, 2, 4, 3, 5, 6, 7, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round. Order: 1, 3, 2, 4, 5, then the tests.
 
 WHAT (acceptance):
-1. **One finder** replaces the three matchers, and **one row builder** replaces the four.
-2. **Suggestions as you type**: the rows, the ♥, the keyboard and the screen reader.
-3. **My list is the one list**, filled by every ♥ and On tap's Save.
-4. **The Editor's keywords and synonyms** are edited in place.
-5. **The tests are green alone and the print is made.** The merge plan has "P10.7b done" (the next free number), and the tracker is current.
+1. **The loupe follows the finger and stays on release,** and its places open the card.
+2. **The filters combine,** with counts, sections and the pill.
+3. **The card docks** when the place is off screen, and the pointer follows it.
+4. **The arithmetic test and the scene are green.**
+5. **The tests are green alone and the print is made.** The merge plan has "P10.7c done" (the next free number; re-read the file's end), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
