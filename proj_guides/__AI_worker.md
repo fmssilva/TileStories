@@ -19,16 +19,19 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.7w the long Lab wall, the phone fitted to the column, a simple keyboard (call 153)`
+## `And now: Lab round -- P10.7d Go, your own route, the time panel and the time left (calls 141, 143, 147, 153), proj_guides\_4.6_Search_And_Your_Own_Route_Study.md + _4.6.1`
 GATE: Lab.
 
 **Where we are:**
-- **P10.7t is done.** It is committed as c19591e and 1eeda3b, its lines as 2e95314 (review item 154). The Lab is republished (version 33) at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **The developer made call 153. Read it.** This short round does exactly its (a)-(c), before P10.7d (Go, reorder, one place), which gains a long wall to walk.
+- **P10.7w is done** (887a9f9; review item 156). The Lab's default is now the long wall: 12 places, 6 sections, with a switch back to the short one. The Lab is republished (version 34) at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **The FULL tier runs tonight from 23:30, alone** (call 140 e). See The PC below.
+- **This round is the P10.7d row of `_4.6.1` §9** (changed from `_4.6` §8's P10.7d).
 - **Read first:**
-  - how the Lab's wall is drawn today: the wall picture `assets/wall/lisbon_1755.jpg`, the 640-unit plane, the Real length switch, `cam.panRange` and `camPanClamp` (`world/wall.js`);
-  - the places' x positions, the sections (`world/zones.js`, `zone-plan.js`) and the finds' boxes;
-  - the Lab column (`phone/lab-column.js`, `core/base.css`: the 416 px default, the phone at scale 1).
+  - calls 141 (a), 143 and 147 (the developer's own time design);
+  - `_4.6.1` v1.1 V1, V5, V6, V7, §6.5 (the lines) and §9's P10.7d row;
+  - `_4.6` S5 (My list and Go), S6 (reorder: rule 8, "Let Azu order it"), S7 (Take me there) and §5.5 (the visitor's Make it mine);
+  - P10.7t's fill (`routePlan` on a target, `routeRefill`, `routeOverNotice`, `world/visit-time.js`) and P10.7b's My list.
+- **Taken by default (the developer may still change them):** on the long wall a copy sits one hierarchy level below its source, so the wall's Hubs stay unique (the three Twin-tower church pills stacked in P10.7w's print); the long wall keeps its photo's 10.1 m; the keyboard stand-in stays 336 pt. Do the first one in this round (`world/long-wall.js`).
 
 **The PC:**
 - **One heavy process at a time:**
@@ -38,78 +41,85 @@ GATE: Lab.
   - run reruns as ONE background script;
   - if you use helper subagents, at most one runs tests at a time, always under the lock.
 - **No self-test, and NOT the FULL or core tier.**
-- **From 23:30 tonight the Architect's FULL tier holds the lock (`architect-full...`) for about 4 h.** While it holds the lock, keep building and run no browser test.
+- **The FULL tier starts at 23:30 and holds the lock (`architect-full...`) for about 4 h.** While it holds the lock, keep building and run no browser test; run your tests once it ends.
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
 ### Build
-1. **The long wall (call (c)):**
-   - **The picture:** the current wall picture copied 6 times side by side (5 if 6 is too heavy) is the Lab's default wall, one long, detailed panorama. The copies are drawn by repeating the texture; never store a 6× image file if a repeat or tiling does it.
-   - **The places:** spread the current POIs along it so the wall reads as a whole. Use the existing places, plus copies of the existing places and cards where the wall needs more (each with its own id and name, for example "the Twin-tower church (east)"). Change content freely to show the features.
-   - **What follows the wall:** re-cut the sections (about 6-8, with warm names), and set the finds' boxes in each copy where they help the hunt. The routes, the strip, the loupe and the search work on it.
-   - **The switch:** keep today's short wall behind a Lab switch (the Lab bar or Settings › Lab), named plainly. The older tests pin the short wall, through a URL parameter or their setup, so they stay valid. Retire or fold the old Real length switch if the long wall replaces it; name what you do.
-   - **Unity:** say what this means for Unity. The real wall is long already, so this is a Lab-only stand-in; say so.
-2. **The phone fitted to the column (call (b)):**
-   - the Lab's phone scales to the left column's available width, as far as it goes; the developer sizes it by dragging the column's edge;
-   - the column scrolls when the phone is taller than the window;
-   - keep crisp hairlines at the default width if you can (the 416 px default gives scale 1); a wider column may scale above 1;
-   - the tests that measure the phone pin the default width.
-3. **A simple keyboard stand-in (call (a)):**
-   - Lab only: a plain block with three or four letter keys, or less;
-   - it sits where a phone's keyboard would, while the search field has focus, so the strip and the loupe sit where they would on a phone;
-   - spend no time making it look real; it never ships.
-
-4. **Call 153 (d) and (e):**
-   - at Quick, the prepared places (one level past the chosen Depth) show as quieter markers;
-   - Azu says the Depth line aloud on the start screen (the 12 lines are rendered by the Architect);
-   - the card's "More about this place" opens the next importances on each further tap;
-   - Marker Config › 2.2 gains **"+ Add a level"** and **Remove** (a removed level's places fall back to the last level; `_2.3`'s rules; one Undo step each).
+1. **Your own route from My list** (`world/route-mine.js`):
+   - the visitor's route lives in `routes.visitor`;
+   - My list's sheet shows the planner's order live, with its passive line and the line on the map;
+   - **Go** starts it at once;
+   - Azu leads by default, and "I'll explore them myself" is beside Go;
+   - a route of one place is **Take me there** (S7). This also enables P10.7c's card button.
+2. **Reorder** (S6, rule 8; call 141 a):
+   - a handle, plus Move up / Move down for keys and the screen reader;
+   - the visitor's order is kept;
+   - **"Let Azu order it"** undoes the visitor's order and shows the walking it saves.
+3. **The time panel and the two bars** (V1, V5, V6), on My list's sheet, Explore's route rows, the start balloon ("Change the time") and the Mini's Stops:
+   - **the level panel:** Quick / Normal / Deep, each with its real time;
+   - **the time control:** block by block to a target;
+   - **the place bar:** tap a place to take it out (it turns transparent) or put it back; the three times update;
+   - **Fun's form:** two big buttons, "A bit less" and "A bit more", each about one minute.
+4. **The time left during a tour** (V7, call 143 h):
+   - the visitor can change it;
+   - only the places still to come are refilled;
+   - the over-target notice comes once a place;
+   - the finish times show.
+   - Remove the last of `noDrop`, the drop offer and the late joiner as a cut, and name each.
+5. **The visitor's Make it mine** (§5.5): Explore's route rows copy a route into My list (`routeCopyStops`). 6.1 gains a passive "Your own route" row.
+6. **New guide lines** (§6.5: Go, your order, Let Azu order it, Take me there, the time panel, the time left, the notice, Fun's buttons):
+   - EN and PT, Fun and Expert;
+   - warm, never "Now + name";
+   - register them only; the Architect renders them.
 
 ### Tests (each alone; the feature's tests)
-1. **A Node test**, with MUTATE:
-   - the long wall's place layout (no two places closer than the study's 44 pt rule at the loupe's scale; every place inside the wall);
-   - the sections' cut.
-2. **A scene `lw_walk`** through the real controls:
-   - pan along the long wall;
-   - search a place in another section, and the loupe finds it;
-   - the strip's chapters;
-   - switch to the short wall and back.
-3. **The phone and the column:**
-   - drag the column's edge, and the phone grows;
-   - the column scrolls;
-   - the keyboard shows on focus.
-4. **The feature file**, with MUTATE.
-   - These stay green alone: test13n, test13m, test13l, test13j, test13h, test13f, test12v, test11y, test8q and the P10.7t tests, with the short wall pinned where they need it.
+1. **Node fixtures for the visitor's route,** with MUTATE:
+   - `_4.6` S5 and S6's examples, with their walks;
+   - one stop;
+   - a long list;
+   - the visitor's order kept, against Azu's order;
+   - the refill of the places still to come.
+2. **Scenes, through the real controls:**
+   - **`vt_panel`:** on the long wall, open the wall tour's panel, see the three times, take a place out, drag to about 4 min, press Go, hear the start line;
+   - **`vt_left`:** at the second stop, set less time; only the stops to come change; the notice; Change the time;
+   - **`fs_go`:** heart three places, open My list, see the order, Go;
+   - **`fs_reorder`:** move a stop, then Let Azu order it.
+3. **The feature file**, with MUTATE.
+   - These stay green alone: test13r, test13q, test13p, test13o, test13n, test13l, test12v, test11y and test8q.
    - Run the new file twice.
-5. **The print `p107w\cap\longwall.png`:**
-   - the long wall in the rest view and the strip;
-   - the loupe on it;
-   - a route across it;
-   - the phone at two column widths;
-   - the keyboard stand-in;
-   - the four looks.
+4. **The print `p107d\cap\go.png`:**
+   - the sheet with its order and Go;
+   - reorder;
+   - the panel and both bars;
+   - Fun's buttons;
+   - the time left mid-tour;
+   - each in Premium / Playful × light / dark, plus text L.
 
 **Out of this round:**
-- Go, reorder and the visitor's panel (P10.7d);
+- games hiding their answers, Explore's merge and Ask's list (P10.7e);
+- the graph and the medals (P10.7f);
+- the in-tour asks and the suggestions (P10.7g);
 - the FULL and core tiers (the Architect's);
 - Unity;
 - paid media.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p107w\`.
+- Scratch folder: `...\scratchpad\p107d\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
-- Send the EDITOR_INDEX changes in the report.
+- Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one short round. Order: 2, 3, 4, 1, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 1-3 with their tests and hand off 4-6 in the tracker). Order: 1, 2, 3, 4, 5, 6, then the tests.
 
 WHAT (acceptance):
-1. **The long wall** is the Lab's default, with its places spread, its sections and its finds, and the short wall is one switch away.
-2. **The phone** fits the column's width and the column scrolls.
-3. **The keyboard stand-in** shows on focus.
-4. **The tests are green alone and the print is made.** The merge plan has "P10.7w done" (the next free number; re-read the file's end), and the tracker is current.
+1. **My list becomes a route:** Go, the live order, Take me there.
+2. **Reorder keeps the visitor's order,** and Let Azu order it shows the saving.
+3. **The panel and both bars** work, with Fun's buttons.
+4. **The time left** refills only what is to come.
+5. **The tests are green alone and the print is made.** The merge plan has "P10.7d done" (the next free number; re-read the file's end), and the tracker is current.
 
-Send ONE final report with:
+Send ONE final report:
 - what each part changed, in 2 lines;
 - the files changed;
 - the prints;
@@ -118,6 +128,7 @@ Send ONE final report with:
 - the EDITOR_INDEX changes;
 - the decisions;
 - the questions (each one says what the feature does first);
+- the new lines;
 - anything open;
 - the time;
 - one commit message.
