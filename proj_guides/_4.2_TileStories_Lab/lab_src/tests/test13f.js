@@ -124,7 +124,7 @@ const { chromium, labUrl } = require('./pw');
 
   // ---------- [album] ----------
   await fresh(); await R('albumFind("castle_hill");huntStart("t13f");huntShowFind(3);for(var i=0;i<6;i++)huntHint();""'); await W(800);
-  const al = await J('[P.found.slice(),albumFound("zone:zf_dome")]');
+  const al = await J('[P.found.filter(function(x){return!/^(route|badge):/.test(x)}),albumFound("zone:zf_dome")]');
   await R('huntEnd("t13f",true);P.profile.audience="expert";emit("profileChanged","audience");goScreen("you");renderPhone(false);""'); await W(400);
   const you = await J('(ph.querySelector(".you-stats")||{}).textContent||""');
   ok('[album] a place\'s stamp when its card opens; I\'ll show you gives no detail stamp; Expert\'s You says Places seen 1 of 13', al[0].join() === 'castle_hill' && !al[1] && /Places seen/.test(you) && /13/.test(you), { al, you });

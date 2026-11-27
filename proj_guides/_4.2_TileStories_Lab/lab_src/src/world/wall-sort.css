@@ -1,0 +1,28 @@
+/* The timeline sort's card (world/wall-sort.js, round P10.7, G5): the hunt card's panel above the bar, the strip of cards as a list from the
+   oldest at the top to the newest below (Fun: each with its picture), its ends named, a picked card raised in the accent, a card in place
+   ticked after a try (its date shown), the card flying back to the wall (the date on a small chip), and the card a stop gives (at the
+   phone's top, the sticker's place). Unity: a UI Toolkit drag list (these classes as USS), the fly-back a quad in world space */
+.ts-panel.srt-card,.ts-panel.srt-end{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);z-index:var(--ts-layer-guide);display:flex;flex-direction:column;gap:var(--ts-space-2)}
+.srt-end-l{margin:0;font:600 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-ink-2)}
+.srt-strip{display:flex;flex-direction:column;gap:var(--ts-space-1);margin:0;padding:0;list-style:none}
+.srt-slot{display:flex}
+.srt-c{position:relative;flex:1;display:flex;align-items:center;gap:var(--ts-space-2);min-height:var(--ts-touch-target);padding:var(--ts-space-1) var(--ts-space-2);border:0;border-radius:var(--ts-radius-s);
+  background:var(--ts-app-glass);color:var(--ts-ink);text-align:left;box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair);cursor:grab;touch-action:none;appearance:none;
+  transition:translate var(--ts-duration) var(--ts-ease),box-shadow var(--ts-duration) var(--ts-ease)}
+.srt-pic{display:block;flex:none;width:calc(var(--ts-touch-target) * 1.1);aspect-ratio:4/3;border-radius:var(--ts-radius-s);background:var(--ts-surface-2) center/cover no-repeat}
+.srt-tx{flex:1;min-width:0;font:600 var(--ts-size-caption)/1.25 var(--ts-font-body)}
+.srt-date{flex:none;font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-accent)}
+.srt-c.is-sel{box-shadow:inset 0 0 0 calc(var(--ts-line-width) * 2) var(--ts-accent);translate:var(--ts-space-2) 0}
+.srt-c.is-drag{z-index:2;box-shadow:inset 0 0 0 calc(var(--ts-line-width) * 2) var(--ts-accent),0 var(--ts-space-1) var(--ts-space-3) var(--ts-glass-shadow);transition:none}
+.srt-c.ok{box-shadow:inset 0 0 0 calc(var(--ts-line-width) * 2) var(--ts-accent)}
+.srt-c.no{box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair);background:var(--ts-surface-2)}
+.srt-c:disabled{cursor:default}
+.srt-mk{flex:none;display:grid;place-items:center;padding:var(--ts-chosen-border);border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent)}
+.srt-mk .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+/* the fly-back: the card shrinks into a date chip on its way to its place (Reduce Motion and Calm: it fades where it is) */
+.srt-fly{position:absolute;z-index:var(--ts-layer-guide);display:grid;place-items:center;border-radius:var(--ts-radius-s);background:var(--ts-accent);color:var(--ts-on-accent);font:700 var(--ts-size-body)/1 var(--ts-font-body);pointer-events:none}
+/* the card a stop gives (on a route with the sort at its end): the sticker's place at the top */
+.srt-got{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);top:calc(var(--ts-touch-target) * 1.6);z-index:var(--ts-layer-guide);pointer-events:none}
+.srt-got .ts-panel{display:flex;align-items:center;gap:var(--ts-space-2)}
+.srt-got .srt-pic{width:var(--ts-thumb-size)}
+.srt-on .ts-model-wall,.srt-on .ts-model-wall__label{visibility:hidden}

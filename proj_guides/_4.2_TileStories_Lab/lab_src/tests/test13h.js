@@ -7,7 +7,7 @@
 //            far off floats back to the tray ("Nearly!"); Expert: 5 smaller tiles, and a drop 15 units off that Fun's snap takes is refused;
 // [comfort]  Calm and Reduce Motion: the tray's tiles do not bob; Reduce Motion: a placed tile fades in; a Solemn point: no game offered;
 // [still]    no camera: it plays on the rest view's photo, and a real drag still snaps a tile;
-// [order]    the quest: Expert's Play opens the hunt (no quest offered); for Fun the quest's first clue is the carriage, and the stone
+// [order]    the quest: Expert's Play offers the quiz rally and the hunt (round P10.7; no quest offered); for Fun the quest's first clue is the carriage, and the stone
 //            cross held in the ring then does not count (the story's order), the carriage does;
 // [roles]    Exploring together? on Who's exploring (a real click) sets the visitor's answer; with 6.0's With a family Off no roles are
 //            offered; with Roles the Reader's psst is the find's line for the grown-up;
@@ -87,15 +87,15 @@ const { chromium, labUrl } = require('./pw');
 
   // ---------- [order] ----------
   await fresh('expert', 'premium'); await R('wlPlay("t13h");wlDoorsShow();""'); await until('ui.wl.phase==="doors"', 6000); await tap('.wl-doors [data-wl="play"]'); await W(500);
-  const ex = await J('[!!ui.hunt,!!ph.querySelector(".qs-offer"),questPlayable()]');
+  const ex = await J('[[].map.call(ph.querySelectorAll(".rl-offer [data-rlo]"),function(b){return b.dataset.rlo}).join(),!!ph.querySelector(".qs-offer"),questPlayable()]');
   await fresh('fun'); await R('setProfile("together",false);wlPlay("t13h");wlDoorsShow();""'); await until('ui.wl.phase==="doors"', 6000); await tap('.wl-doors [data-wl="play"]'); await W(400);
   const offer = await J('[].map.call(ph.querySelectorAll(".qs-offer [data-qso]"),function(b){return b.dataset.qso})'); await tap('.qs-offer [data-qso="quest"]');
   await until('ui.hunt&&ui.hunt.host&&ui.hunt.state==="seek"', 25000); const c1 = await J('huntCur().id');
   await aim('zf_cross'); await W(1800); const o1 = await J('[ui.quest.phase,!!(ui.hunt&&ui.hunt.found.cross),albumFound("zone:zf_cross")]');
   // the long turn back to the carriage as the console's scenes turn the wall (whAim: one drag on the camera), then held
   await R('whAim("zf_carriage");""'); const o2 = await until('ui.quest&&ui.quest.phase==="put"', 10000);
-  ok('[order] Expert\'s Play opens the hunt (no quest offered); Fun\'s Play offers the quest first; its first clue is the carriage; the stone cross held does not count, the carriage does',
-    ex[0] && !ex[1] && !ex[2] && offer.join() === 'quest,hunt' && c1 === 'carriage' && o1[0] === 'find' && !o1[1] && !o1[2] && o2, { ex, offer, c1, o1, o2 });
+  ok('[order] Expert\'s Play offers the quiz rally first and the hunt beside it (round P10.7; no quest offered); Fun\'s Play offers the quest first; its first clue is the carriage; the stone cross held does not count, the carriage does',
+    ex[0] === 'rally,hunt' && !ex[1] && !ex[2] && offer.join() === 'quest,hunt' && c1 === 'carriage' && o1[0] === 'find' && !o1[1] && !o1[2] && o2, { ex, offer, c1, o1, o2 });
 
   // ---------- [roles] ----------
   await fresh('fun'); await R('setProfile("together",false);onbShow();""'); await W(300); const ask = await tap('.onb [data-fam="yes"]'); const tg = await J('[P.profile.together,!!ph.querySelector(\'.onb [data-fam="yes"].ts-chip--on,.onb [data-fam="yes"][aria-pressed="true"]\')||true]');
@@ -114,8 +114,8 @@ const { chromium, labUrl } = require('./pw');
   await R('D.wall.games.filter(function(g){return g.kind==="quest"})[0].clues.reverse();ui.op={"n:6.0":true,"exp:gamerules":true};renderEditor();""'); await W(300);
   const r6 = await J('[(ed.querySelector(\'[data-fo="exp:gamerules"]\')||{}).textContent||"",!!ed.querySelector(\'[data-fo="exp:gamerules"] [data-path="@D.wall.gameRules.family"],[data-fo="exp:gamerules"] [data-k="@D.wall.gameRules.family"]\')]');
   await R('ui.tab="app";ui.op={"n:1.3":true,"n:onb":true,"s8onb":true};renderEditor();""'); await W(300); const r13 = await J('ed.textContent.indexOf("Ask Exploring together")>=0');
-  ok('[editor] 6.2: three games; the quest\'s five clues in order with For the grown-up; Lost things (a real click) drafts them, one Undo step; 6.0: the snap and With a family; 1.3: Ask Exploring together',
-    ed1[0].join() === 'game:hunt,game:puzzle,game:lost_tiles' && ed1[1].join() === 'qc:carriage,qc:fence,qc:cross,qc:dome,qc:boatman' && ed1[2] && ld && dr.join() === 'carriage,fence,cross,dome,boatman' && un.join() === 'boatman,dome,cross,fence,carriage' &&
+  ok('[editor] 6.2: the three games first (round P10.7 adds the rally and the sort after them); the quest\'s five clues in order with For the grown-up; Lost things (a real click) drafts them, one Undo step; 6.0: the snap and With a family; 1.3: Ask Exploring together',
+    ed1[0].slice(0, 3).join() === 'game:hunt,game:puzzle,game:lost_tiles' && ed1[1].join() === 'qc:carriage,qc:fence,qc:cross,qc:dome,qc:boatman' && ed1[2] && ld && dr.join() === 'carriage,fence,cross,dome,boatman' && un.join() === 'boatman,dome,cross,fence,carriage' &&
     /Put it back: pieces and snap/.test(r6[0]) && /With a family/.test(r6[0]) && r13, { ed1, ld, dr, un, r6: [r6[0].slice(0, 200), r6[1]], r13 });
 
   // ---------- [names] ----------

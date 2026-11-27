@@ -227,7 +227,9 @@ on("next.answer",function(how){var R=ui.route;if(!R||R.phase!=="link")return;if(
 /* Previous during a link: back into the stop it left */
 on("runStep.before",function(){var R=ui.route;if(!R||R.phase!=="link"||R.arriving||R.starting||!ui.wt)return;var w=ui.wt;w.link=null;w.place=R.stops[R.i].place;w.home=null;w.key="";R.phase="stop";R.next=null});
 /* a stop that ends the route: the end's What next? closed, the tour stopped, another tour started, the wall changed */
-on("stopTour.after",function(){var R=ui.route;if(!R||R.arriving||R.starting||R.phase==="lead")return;if(R.phase==="end"){ui.route=null;rtDrop(R.id);emit("route.ended","end");rtLog(R.abandon||!R.state.done.length?"route_abandoned":"route_completed",R,R.endWhy||fmtNum(R.state.done.length)+" of "+fmtNum(R.stops.length)+" stops");return}rtSuspend(R.holdKind||"detour",R.holdWhy||"the tour stopped")});
+on("stopTour.after",function(){var R=ui.route;if(!R||R.arriving||R.starting||R.phase==="lead")return;if(R.phase==="end"){ui.route=null;rtDrop(R.id);emit("route.ended","end");var done=!R.abandon&&R.state.done.length>0;rtLog(done?"route_completed":"route_abandoned",R,R.endWhy||fmtNum(R.state.done.length)+" of "+fmtNum(R.stops.length)+" stops");
+  // round P10.7 (G7): a route walked to its end gives its stamp (screen/album.js)
+  if(done)emit("route.completed",R.id,R.state.done.length);return}rtSuspend(R.holdKind||"detour",R.holdWhy||"the tour stopped")});
 /* the route's end for good: End, its last stop, a new route (round P10.1: a detour, Stop, a long pause or a walk-off hold it instead);
    its saved place goes */
 function rtEndRoute(why){var R=ui.route,H=ui.routeHeld;ui.routeHeld=null;rtOfferHide();if(R||H)rtDrop((R||H).id);if(R||H)rtLog("route_abandoned",R||H,"at "+rtName(rtAtStop(R||H))+" · "+why);if(!R){if(H)emit("route.ended",why);return}ui.route=null;rtListClose(true);if(ui.wt&&ui.wt.link){ui.wt.link=null;wtEnd()}emit("route.ended",why)}

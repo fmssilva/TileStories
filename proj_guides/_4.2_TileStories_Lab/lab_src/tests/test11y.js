@@ -97,11 +97,13 @@ const { chromium, labUrl } = require('./pw');
   // P10.5 (G7, call 118 b): Expert has no stickers (You says Places seen): the sticker is checked for Fun
   await prof('playful', 'light'); await home(); await R('P.found=[];P.profile.audience="fun";emit("profileChanged","audience");""'); await R('tapOpen("castle_hill");""'); await W(500);
   await click('.tapc [data-tapact="card"]'); await W(400);
-  const a1 = await J('[P.found,ui.view,ui.stop,!!ph.querySelector(".al-cel"),albumOn()]');
+  // round P10.7 (G7): P.found also holds the visitor's stamps (route:, badge:; Castle hill earns Royal Power): the places are compared
+  const a1 = await J('[P.found.filter(function(x){return!/^(route|badge):/.test(x)}),ui.view,ui.stop,!!ph.querySelector(".al-cel"),albumOn()]');
   ok('[album] in Playful, a real click on Story opens the card and counts the place found; the sticker shows', a1[0].join() === 'castle_hill' && a1[1] === 'main' && a1[2] !== 'closed' && a1[3] && a1[4], a1);
   await R('sheetTo("closed");goScreen("album");renderPhone(false);""'); await W(400);
   // P10.5 (call 118 b, Q6 a): the album's sets are the wall's sections; Castle hill is in the second (At the castle's feet, call 137 a)
-  const a2 = await J('[ph.querySelectorAll(".al .al-tile.got").length,!!ph.querySelector(\'.al [data-alset="sec_2"] .al-tile.got\'),albumCount()]');
+  // round P10.7: the album's first panel is the Stamps (not a set): the sets' tiles are counted
+  const a2 = await J('[ph.querySelectorAll(\'.al [data-alset]:not([data-alset="stamps"]) .al-tile.got\').length,!!ph.querySelector(\'.al [data-alset="sec_2"] .al-tile.got\'),albumCount()]');
   ok('[album] the album shows it found, in its set (the section At the castle\'s feet)', a2[0] === 1 && a2[1] && a2[2].got === 1, a2);
   // merge P6.4: Collect offers the album once its own place is collected (the Button's done state, then Open the album): the card's
   // point (the Ribeira Palace) found too, so the collection reads 2 of 7

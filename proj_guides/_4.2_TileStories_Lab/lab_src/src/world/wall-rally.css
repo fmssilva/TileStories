@@ -1,0 +1,30 @@
+/* The quiz rally's card (world/wall-rally.js, round P10.7, G6): the hunt card's panel above the bar (.hunt-top, .hunt-q, .hunt-hint,
+   .hunt-acts are its parts), the question, the verdict with its explanation, the choices as round buttons naming the places (the right
+   one in the accent once answered, a tried one struck through), and the end card: Expert's score with its best, Fun's stars. The ring
+   and the glint are Find it on the wall's (guidance/present.css .gdseek, .gdfound); the choices' halos are drawn on the wall.
+   Unity: QuizRally's card (UI Toolkit, these classes as USS) */
+.ts-panel.rl-card,.ts-panel.rl-end{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);z-index:var(--ts-layer-guide);display:flex;flex-direction:column;gap:var(--ts-space-2)}
+.rl-tools{display:flex;align-items:center;gap:var(--ts-space-1)}
+/* the choices: one row that scrolls sideways (text L: they wrap, one a line) */
+.rl-choices{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--ts-space-1);overflow-x:auto;scrollbar-width:none}
+.rl-or{flex:none;font:400 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
+.rl-ch{flex:none;white-space:nowrap;min-height:var(--ts-touch-target);padding:0 var(--ts-space-3);border:0;border-radius:var(--ts-radius-round);background:var(--ts-app-glass);color:var(--ts-ink);font:600 var(--ts-size-caption)/1.2 var(--ts-font-body);
+  box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair);cursor:pointer;appearance:none}
+.rl-ch.ok{background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:none}
+.rl-ch.no{color:var(--ts-ink-3);text-decoration:line-through}
+.rl-ch:disabled{cursor:default}
+.rl-verdict{margin:0;padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-radius-s);background:var(--ts-highlight);font:400 var(--ts-size-caption)/1.4 var(--ts-font-body);color:var(--ts-ink)}
+.rl-verdict b{font-weight:700}
+.rl-score{display:flex;align-items:baseline;gap:var(--ts-space-2)}
+.rl-score b{font:700 var(--ts-size-stat)/1 var(--ts-font-body);color:var(--ts-ink)}
+.rl-score b small{font-size:var(--ts-size-title);color:var(--ts-ink-2)}
+.rl-score span{font:400 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
+.rl-stars{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--ts-space-1);color:var(--ts-accent)}
+.rl-stars b{color:var(--ts-ink);font:600 var(--ts-size-caption)/1.3 var(--ts-font-body)}
+/* text L: the choices wrap one a line */
+.rl-card--l .rl-choices{flex-wrap:wrap}.rl-card--l .rl-or{flex-basis:100%}.rl-card--l .rl-ch{flex:1 1 100%;white-space:normal;text-align:left}
+/* while the rally plays the wall is the answer sheet: a model standing on it steps away (as for the quest), the edge pointers too */
+.rl-on .ts-model-wall,.rl-on .ts-model-wall__label{visibility:hidden}
+.rl-on .mn-ptr{display:none}
+/* paused (Ask about the view, a Solemn scene): the card and the ring step back */
+.rl-paused .rl-card,.rl-paused .gdseek{opacity:.35}

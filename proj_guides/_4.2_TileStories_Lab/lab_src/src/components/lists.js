@@ -48,6 +48,7 @@ componentDef("stamp",{name:"Stamp",family:"lists",cls:"ts-stamp",unity:"StampVie
   props:[["picture","the place's crop of the wall (tapPicture)"],["collected","full tile, accent frame, ✓ seal / an empty slot"],["symbol","the category's glyph on an empty slot"],["size","s / m / l"]],
   // p: {style (the picture's css), got, symbol, size, label (its words for screen readers)}
   html:function(p){var got=!!p.got;return'<span class="'+compCls("stamp",[p.size||"m"])+(got?" ts-stamp--got":"")+'" role="img" aria-label="'+esc(p.label||"")+'"'+(got&&p.style?' style="'+p.style+'"':"")+'>'+
-    (got?'<span class="ts-stamp__seal">'+uiIcon("check")+'</span>':uiIcon(p.symbol||"spark"))+'</span>'},
+    // a stamp with no picture of the wall (round P10.7: a route's, a badge's) shows its glyph once collected, in the accent
+    (got?(p.glyph?uiIcon(p.glyph):"")+'<span class="ts-stamp__seal">'+uiIcon("check")+'</span>':uiIcon(p.symbol||"spark"))+'</span>'},
   kit:function(){var pl=D.wall.pois.filter(function(x){return x.id==="ribeira_palace"})[0];
     return kitRow("Collected and not yet (the album, the sticker, Collect)",(pl?compHtml("stamp",{style:tapPicture(pl),got:true,size:"l",label:L(pl.name)}):"")+compHtml("stamp",{symbol:"church",size:"l",label:TXT("album_not_yet")})+(pl?compHtml("stamp",{style:tapPicture(pl),got:true,size:"s",label:L(pl.name)}):""),"row")}});

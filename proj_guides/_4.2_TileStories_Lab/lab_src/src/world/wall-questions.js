@@ -1,0 +1,85 @@
+/* The wall's question bank (round P10.7, D19; study _4.5 G6, §5.3; EDITOR_INDEX 3.1 › Questions). Unity (PROPOSED): GuideQuestion assets in
+   the wall's folder (a ScriptableObject each: its words per language and audience, its answers as WallPlace or WallZone references), read
+   by QuizRally, the tour's quiz and Knowledge Check blocks.
+   - Questions about several places live here, with what they are about: the wall holds both places (D19 A). A question about one place
+     stays in that place's bank (Places › the POI › Guide script, 3.3.8) and is read there, never copied.
+   - A question: its words (Fun and Expert each their own, EN and PT), its right answer (a place, or a section of the wall: "zone:<id>"),
+     its choices (the places it asks the visitor to pick among: they glow on the wall, and the choice buttons name them), its explanation
+     (said after any answer), its Shown (every visitor, Fun only, Expert only, never).
+   - Places › The wall › Questions: the bank as its accordion, each question in place (edit in place, no table).
+   State: D.wall.questions. */
+D.wall.questions=[
+  {id:"q_survived",shown:"all",ok:["arched_gate"],choices:["arched_gate","twin_tower_church","ribeira_palace"],
+    q:TAud({fun:T("One of these three came through the great earthquake of 1755 still standing. Can you point at it?","Um destes três aguentou o grande terramoto de 1755 de pé. Consegues apontar para ele?"),
+      expert:T("Which of these survived 1755? Point at it.","Qual destes sobreviveu a 1755? Aponte para ele.")}),
+    why:TAud({fun:T("The arched gate is still standing! The church with two towers and the palace were lost.","A porta em arco ainda está de pé! A igreja das duas torres e o palácio perderam-se."),
+      expert:T("The arched gate survived intact; the twin-tower church and the Ribeira Palace were both lost in 1755.","A porta em arco sobreviveu intacta; a igreja das duas torres e o Paço da Ribeira perderam-se ambos em 1755.")})},
+  {id:"q_king",shown:"all",ok:["ribeira_palace"],choices:["ribeira_palace","castle_hill","domed_church"],
+    q:TAud({fun:T("Where did the king live, right by the river? Point at his palace!","Onde vivia o rei, mesmo junto ao rio? Aponta para o palácio dele!"),
+      expert:T("Before 1755 the king lived by the river, not on the hill. Point at his palace.","Antes de 1755 o rei vivia junto ao rio, e não na colina. Aponte para o seu palácio.")}),
+    why:TAud({fun:T("The Ribeira Palace! The king could step out of his door and watch the ships come in.","O Paço da Ribeira! O rei saía à porta e via os navios a chegar."),
+      expert:T("Around 1500 King Manuel I left the castle and moved the court down to the Ribeira Palace, on the river.","Por volta de 1500, D. Manuel I deixou o castelo e mudou a corte para o Paço da Ribeira, junto ao rio.")})},
+  {id:"q_goods",shown:"all",ok:["arched_gate"],choices:["arched_gate","castle_hill","twin_tower_church"],
+    q:TAud({fun:T("Boats brought sacks and barrels to the city. Where did the goods come up from the river?","Os barcos traziam sacos e barris para a cidade. Por onde subiam as mercadorias do rio?"),
+      expert:T("Point at the way the goods came up from the river into the city.","Aponte para o caminho por onde as mercadorias subiam do rio para a cidade.")}),
+    why:TAud({fun:T("Through the arched gate! Carts rolled the goods up into the streets.","Pela porta em arco! As carroças levavam as mercadorias rua acima."),
+      expert:T("The arched gate opened the riverside road to the town: the river was the city's main way in for goods.","A porta em arco abria a estrada ribeirinha à cidade: o rio era a principal entrada das mercadorias.")})},
+  {id:"q_hill",shown:"all",ok:["castle_hill"],choices:["castle_hill","ribeira_palace","arched_gate"],
+    q:TAud({fun:T("Which place sits high above the town, like a lookout? Point at it!","Que lugar fica bem alto, por cima da cidade, como um miradouro? Aponta para ele!"),
+      expert:T("The kings lived up here before they moved down to the river. Point at the old royal hill.","Os reis viveram aqui em cima antes de descerem para o rio. Aponte para a antiga colina real.")}),
+    why:TAud({fun:T("Castle hill! From up there you could see the whole river.","A colina do castelo! Lá de cima via-se o rio inteiro."),
+      expert:T("The castle on its hill was the royal seat until the court moved to the river around 1500.","O castelo, na sua colina, foi a sede real até a corte se mudar para o rio, por volta de 1500.")})},
+  {id:"q_dome",shown:"all",ok:["domed_church"],choices:["domed_church","twin_tower_church"],
+    q:TAud({fun:T("Find the church with a round roof, like half an egg!","Encontra a igreja com um telhado redondo, como meio ovo!"),
+      expert:T("Two churches stand on the right of the wall. Point at the one crowned by a dome.","Há duas igrejas do lado direito da parede. Aponte para a que é coroada por uma cúpula.")}),
+    why:TAud({fun:T("That's the domed church! Its dome watched over the upper town.","É a igreja da cúpula! A sua cúpula vigiava a cidade alta."),
+      expert:T("The domed church stood over the upper town; 1755 damaged it, but did not destroy it.","A igreja da cúpula erguia-se sobre a cidade alta; 1755 danificou-a, mas não a destruiu.")})},
+  {id:"q_towers",shown:"all",ok:["twin_tower_church"],choices:["twin_tower_church","domed_church"],
+    q:TAud({fun:T("Which church had two towers, side by side?","Que igreja tinha duas torres, lado a lado?"),
+      expert:T("Point at the baroque church on the river square that 1755 took away.","Aponte para a igreja barroca da praça do rio que 1755 levou.")}),
+    why:TAud({fun:T("The twin-tower church! Sadly, the earthquake knocked it down.","A igreja das duas torres! Infelizmente, o terramoto deitou-a abaixo."),
+      expert:T("The twin-tower church, a baroque church on the river square, was lost in 1755.","A igreja das duas torres, uma igreja barroca na praça do rio, perdeu-se em 1755.")})},
+  {id:"q_torreao",shown:"all",ok:["ribeira_palace"],choices:["ribeira_palace","domed_church","twin_tower_church"],
+    q:TAud({fun:T("A tall tower was built on the corner of the king's home. Which place did it belong to?","Construíram uma torre alta no canto da casa do rei. A que lugar pertencia?"),
+      expert:T("The Torreão rose in the 1580s at the corner of one of these. Point at it.","O Torreão ergueu-se na década de 1580 no canto de um destes. Aponte para ele.")}),
+    why:TAud({fun:T("The palace! Its corner tower stood right over the water.","O palácio! A torre do canto ficava mesmo por cima da água."),
+      expert:T("The Torreão was the Ribeira Palace's corner tower, raised in the 1580s under Philip I.","O Torreão era a torre de canto do Paço da Ribeira, erguida na década de 1580, no reinado de Filipe I.")})},
+  {id:"q_damaged",shown:"all",ok:["domed_church"],choices:["domed_church","ribeira_palace","twin_tower_church"],
+    q:TAud({fun:T("The earthquake knocked two of these down, but one was only hurt. Which one?","O terramoto deitou abaixo dois destes, mas um ficou só ferido. Qual?"),
+      expert:T("Of these three, only one was damaged but not lost in 1755. Which?","Destes três, só um ficou danificado sem se perder em 1755. Qual?")}),
+    why:TAud({fun:T("The domed church! It was hurt, but it stayed up.","A igreja da cúpula! Ficou ferida, mas aguentou-se de pé."),
+      expert:T("The domed church was damaged; the palace and the twin-tower church were lost.","A igreja da cúpula ficou danificada; o paço e a igreja das duas torres perderam-se.")})},
+  {id:"q_square",shown:"expert",ok:["ribeira_palace"],choices:["ribeira_palace","castle_hill","arched_gate"],
+    q:TAud({fun:T("After the earthquake, a big square was built where one of these stood. Which one?","Depois do terramoto, construíram uma grande praça onde ficava um destes. Qual?"),
+      expert:T("After 1755 a great square took the place of one of these. Point at it.","Depois de 1755, uma grande praça ocupou o lugar de um destes. Aponte para ele.")}),
+    why:TAud({fun:T("The palace! Today its ground is a huge square by the river.","O palácio! Hoje o seu chão é uma praça enorme junto ao rio."),
+      expert:T("Where the palace stood, the Terreiro do Paço was rebuilt as the Praça do Comércio.","Onde ficava o paço, o Terreiro do Paço foi reconstruído como Praça do Comércio.")})},
+  {id:"q_river",shown:"fun",ok:["zone:sec_3"],choices:["zone:sec_3","zone:sec_1"],
+    q:TAud({fun:T("Where on the wall is the river, with its boats and its people? Point at that part!","Onde é que está o rio na parede, com os barcos e as pessoas? Aponta para essa parte!"),
+      expert:T("Point at the part of the wall along the river.","Aponte para a parte da parede junto ao rio.")}),
+    why:TAud({fun:T("By the river! That's where the boats landed and people walked along the shore.","Junto ao rio! Era aí que os barcos chegavam e as pessoas passeavam pela margem."),
+      expert:T("The river front: the quays, the boats and the people walking along the shore.","A frente ribeirinha: os cais, os barcos e as pessoas a passear pela margem.")})}];
+COMP["pl:questions"]=["Places","The wall › Questions"];
+/* a question by its id; an answer's name (a place's, or a section's) and its box on the wall (a place: RALLY_RULES.box round its point; a
+   section: its band, the wall's height) */
+function wqById(id){return(D.wall.questions||[]).filter(function(q){return q.id===id})[0]||null}
+function wqAnsName(id){var m=/^zone:(.+)$/.exec(id||"");if(m){var z=zoneById(m[1]);return z?L(z.name):m[1]}var p=placeById(id);return p?L(p.name):id}
+function wqAnsBox(id){var m=/^zone:(.+)$/.exec(id||""),H=D.wall.plane.h;if(m){var s=wallSections().filter(function(x){return x.id===m[1]})[0];if(s)return{x0:s.x0,x1:s.x1,y0:0,y1:H};var z=zoneById(m[1]);return z&&z.box||null}
+  var p=placeById(id);if(!p)return null;var w=RALLY_RULES.box[0]/2,h=RALLY_RULES.box[1]/2;return{x0:p.pos.x-w,x1:p.pos.x+w,y0:p.pos.y-h,y1:p.pos.y+h}}
+/* what an answer may be: the wall's places with a card, then its sections */
+function wqAnsOpts(){return D.wall.pois.filter(function(p){return!p.soon}).map(function(p){return[p.id,L(p.name)]}).concat(wallSections().map(function(s){return["zone:"+s.id,L(s.z.name)+" (a section)"]}))}
+
+/* ----- the Editor: Places › 3.1 The wall › Questions (the bank as its accordion, each question in place) ----- */
+edPart("wall:questions",function(){var qs=D.wall.questions||[];return fo("wall:questions",'Questions <span class="sub">· about several places: the quiz rally asks them, its answers on the wall</span>',null,function(){
+  var h=note("Questions that compare places (D19): each one's right answer is a place or a section of the wall, its choices glow on the wall while it is asked, and its explanation follows any answer. A question about one place stays in that place's Guide script (3.3.8). Read by the quiz rally (Experiences › 6.2); Unity: GuideQuestion assets.");
+  qs.forEach(function(q,i){var Q="D.wall.questions."+i,opts=wqAnsOpts(),sh={all:"every visitor",fun:"Fun",expert:"Expert",never:"never"}[q.shown]||q.shown;
+    h+=fo("wq:"+q.id,fmtNum(i+1)+". "+esc(String(L(q.q)).slice(0,56))+'… <span class="sub">· '+esc(wqAnsName(q.ok[0]))+" · "+sh+'</span>',null,function(){
+      return row("The question",kWords(q.q,function(l){return'aria-label="'+esc("The question ("+langNameEn(l)+")")+'"'},{rows:2}),"What the mascot asks (and the card shows), in the scope bar's language and audience: Fun and Expert each their own.")+
+        row("The right answer",psel(Q+".ok.0",opts),"A place of the wall, or a section of it. Held in the ring, tapped on the wall or picked among the choices. A near miss counts (6.0 › Games).")+
+        q.choices.map(function(c,k){return row("Choice "+fmtNum(k+1),psel(Q+".choices."+k,opts),"The places the visitor picks among: they glow on the wall while the question is asked, and the choice buttons name them. The right answer is one of them.")}).join("")+
+        row("The explanation",kWords(q.why,function(l){return'aria-label="'+esc("The explanation ("+langNameEn(l)+")")+'"'},{rows:2}),"Said after any answer, right or not (a wrong answer costs nothing). Fun: a warm fact; Expert: the explanation.")+
+        row("Shown",pseg(Q+".shown",["all","fun","expert","never"],["Every visitor","Fun only","Expert only","Never"]),"Who is asked it.")+
+        refRow("Asked by","the quiz rally",'data-wqgo="rally"',"Open Experiences › 6.2 ›","The rally reads the bank in place: its places, how many per visit length, along a route or as a finale.")},3)});
+  return h},2)});
+ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-wqgo]");if(!b)return;e.stopPropagation();e.preventDefault();var g=D.wall.games.filter(function(x){return x.kind==="rally"})[0];if(!g)return;
+  ui.game=g.id;ui.tab="exp";ui.op["n:6.2"]=true;ui.op["game:"+g.id]=true;renderEditor()},true);

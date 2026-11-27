@@ -1044,3 +1044,13 @@ What each test file in this folder checks, by the modules it covers. How to run 
   together? and the roles On / Off, 6.2's three games, the quest's clues and Lost things with its Undo, 6.0 and 1.3's rows, the sections'
   names on the strip and a new Cut, Azu stepping aside at text L, the doors' hairline and Expert's registered rungs (MUTATE: snap, clink,
   order, roles, side, names). `wt_hunt` presses the hunt in Fun's Play offer.
+- *The quiz rally, the timeline sort and the route's stamps* (`world/game-plan`, `world/wall-questions`, `world/wall-rally`, `world/wall-sort`,
+  `screen/album`, `screen/you`, `world/wall-route`, round P10.7, call 140): `tests/test13i.js` (Node, 1 s) runs the rules on the Lab wall's real
+  places, the wall's question bank, the cards' Timeline events and the badges, read from their files: the questions per visit length and
+  audience, at a stop, a place left out; an answer right, wrong, near, nothing; Try again; the eras, a try's marks, 3 tries, the Fun and
+  Expert decks, the stops' cards kept, the first order never sorted; the badges (MUTATE: pick, near, sort, badges). `tests/test13j.js`
+  plays it by real clicks and taps: the console's `wt_rally` first (Expert's Play opens the rally: held, tapped, chosen, a near miss; a
+  question at a stop of the tour of the wall; the route's stamps and Explorer; the timeline sort with a wrong try, then right, the
+  fly-back), Fun's Try again and stars and Expert's score, the pause for Ask, the rest view's photo, Quick's tour with a card a stop and
+  the sort at its end, Reduce Motion and text L, the stamps' sticker, panel and Expert's count, the Editor's rows and the voice registry
+  (MUTATE: near, stop, tries, pause, still, stamps). test13h's 6.2 list starts with its three games (the rally and the sort follow).

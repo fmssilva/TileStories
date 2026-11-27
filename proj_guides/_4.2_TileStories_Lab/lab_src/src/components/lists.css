@@ -44,6 +44,8 @@
 .ts-stamp{position:relative;box-sizing:border-box;display:grid;place-items:center;flex:none;aspect-ratio:1;border-radius:var(--ts-radius-m);border:var(--ts-outline-width) dashed var(--ts-hair);background:var(--ts-surface-2);background-size:cover;color:var(--ts-ink-3)   /* unity: sprite (a dashed slot) */}
 .ts-stamp--s{width:var(--ts-thumb-size)}.ts-stamp--m{width:100%}.ts-stamp--l{width:calc(var(--ts-thumb-size) * 2)}
 .ts-stamp > .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}.ts-stamp--l > .ts-icon{width:var(--ts-audio-glyph);height:var(--ts-audio-glyph)}
+/* a collected stamp with no picture (a route's, a badge's: round P10.7): its glyph in the accent */
+.ts-stamp--got > .ts-icon{color:var(--ts-accent)}
 .ts-stamp--got{border-style:solid;border-color:var(--ts-accent);box-shadow:var(--ts-shadow-ring)}
 .ts-stamp__seal{position:absolute;right:calc(var(--ts-space-1) * -1);bottom:calc(var(--ts-space-1) * -1);display:grid;place-items:center;padding:var(--ts-space-1);border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:0 0 0 var(--ts-outline-width) var(--ts-sheet-open)}
 .ts-stamp--seal-frame .ts-stamp__seal{display:none}
