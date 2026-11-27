@@ -64,9 +64,11 @@ const { chromium, labUrl } = require('./pw');
   ok('[times] the place\'s passive times: shortest · Quick · Normal · Deep, its level "1 · Hub", its interests; g8 from 5 to 2 (two real clicks) and Quick grows',
     /This place tells: shortest 12 s · Quick 1 min 44 · Normal 2 min 27 · Deep 3 min/.test(h0) && /1 · Hub/.test(h0) && /Interests: /.test(h0) && q(h1) && q(h1) !== q(h0), [h0, h1]);
   await R('byId(D.tour.guideSteps,"g8").tags.imp=5;ui.tab="exp";ui.op=Object.assign(ui.op||{},{"route:wall_tour":true});renderAll(true);""'); await W(300);
+  // the Deep end read from the plan itself (a re-render of the voice sets moves it by a tenth: the study's fixed numbers are test13o's)
+  const dp = await R('(rtPlan(D.wall.routes[0],{level:"classic"}).levels.deep/60).toFixed(1)');
   const r61 = await R('[].map.call(ed.querySelectorAll(\'[data-fo="route:wall_tour"] .row\'),function(r){return r.textContent}).filter(function(t){return/^Plays at|^The notches|^Checks/.test(t)}).join(" || ")');
-  ok('[times] 6.1: the route\'s three real times (Quick about 5 min · Normal 6 · Deep 8), its notches (31 steps, Quick at 10, Normal at 20, Deep at 30) and its checks',
-    /Quick about 5 min · Normal 6 · Deep 8/.test(r61) && /31 steps, 2\.0 to 8\.1 min · Quick at 10, Normal at 20, Deep at 30/.test(r61) && /^.*Checks/.test(r61), r61);
+  ok('[times] 6.1: the route\'s three real times (Quick about 5 min · Normal 6 · Deep 8), its notches (31 steps from 2.0 min to the plan Deep, Quick at 10, Normal at 20, Deep at 30) and its checks',
+    /Quick about 5 min · Normal 6 · Deep 8/.test(r61) && /31 steps, 2\.0 to \d\.\d min · Quick at 10, Normal at 20, Deep at 30/.test(r61) && r61.indexOf(' to ' + dp + ' min') > 0 && /^.*Checks/.test(r61), r61);
 
   // ---------- [priority] ----------
   await R('ui.tab="global";ui.op=Object.assign(ui.op||{},{"lv:looks":true,"lv:level_2":true});renderAll(true);""'); await W(300);

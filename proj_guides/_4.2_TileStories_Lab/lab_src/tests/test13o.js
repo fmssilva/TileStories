@@ -1,7 +1,7 @@
 // test13o (about 2 s, Node only): node tests/test13o.js -> PASS/FAIL per check. Round P10.7t (calls 143, 145, 147; study _4.6.1 v1.1 §5,
 // §6.2-§6.4, V3, V8, _4.7 §6.6): the visit's time on the developer's numbers. The pure rules run as the page runs them (vm: world/places.js
 // levelRank and interestRollup, world/route-plan.js's fill, core/scope.js's M3 rule and its table); the fixtures are the study's (§5): the
-// Lab's four tours' step lines in voicebench/script.json, timed by the Azure Ryan set's word times (the one estimator's rule: the last word's
+// Lab's four tours' step lines and the Azure Ryan set's word times, frozen in tests/fixtures/visit-time-ryan.json (the one estimator's rule: the last word's
 // end + 0.7 s, else 170 words a minute), the frame's lines and 12 s a link on the Lab's wall.
 // [m3]       M3 "wow first" on the Lab's data (the tours' items read from core/content.js and guide/tour.js): the study's §5.3 table, the
 //            heart, the opening words, a game's answer and the guard; Tell me more 7 for pictures, 8 for words;
@@ -25,7 +25,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info) : '')); };
 const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['m3', 'fill', 'notch', 'order', 'rank', 'interest', 'scene', 'refill'] : process.env.MUTATE.split(',')) : [];
-const SRC = path.join(__dirname, '..', 'src'), VB = path.join(__dirname, '..', '..', 'voicebench');
+const SRC = path.join(__dirname, '..', 'src');
 const cx = { console, on() {}, emit() {}, pipe(n, v) { return v }, T(en, pt) { return { en, pt } }, ph: null, ed: null, ui: {}, LAB: {} }; vm.createContext(cx);
 const mut = (k, s, a, b, why) => { if (!MUT.includes(k)) return s; if (s.indexOf(a) < 0) throw new Error('MUTATE ' + k + ': no ' + a); console.log('MUTATION: ' + why); return s.split(a).join(b) };
 const load = (f, m) => { let s = fs.readFileSync(path.join(SRC, f), 'utf8'); if (m) s = m(s); vm.runInContext(s, cx, { filename: f }) };
@@ -74,10 +74,12 @@ ok('[m3] Tell me more: 7 after a picture (the galleries), 8 after words (the Tor
   moreImp(run('impClassOf')({ kind: 'gallery' })) === 7 && moreImp(run('impClassOf')({ kind: 'inline' })) === 8 && M3.domed_church.t_deep.imp === 9 && M3.twin_tower_church.q_deep.imp === 9 && M3.arched_gate.v_deep.imp === 9);
 
 // ---------- the study's arithmetic inputs (voicebench) ----------
-const script = require(path.join(VB, 'script.json')), ryan = require(path.join(VB, 'out/azure-ryan-duarte/set.json')).files;
-const norm = t => String(t || '').replace(/\s+/g, ' ').trim(), byText = {}; Object.values(ryan).forEach(f => { byText[f.lang + '|' + norm(f.text)] = f });
-const secs = t => { if (!t) return 0; const f = byText['en|' + norm(t)]; if (f && f.words && f.words.length) return f.words[f.words.length - 1][1] + 0.7; return Math.max(1, (String(t).match(/\S+/g) || []).length) * 60 / 170 + 0.7 };
-const line = w => { const x = script.find(s => s.where === w && s.lang === 'en'); return x ? x.text : null };
+// the study's inputs frozen (tests/fixtures/visit-time-ryan.json: voicebench/script.json and the Ryan set as committed at c19591e, the
+// study _4.6.1 §5's own data, scratchpad s461/base.js), so a re-render of the voice sets never moves the planner's fixtures
+const FX = require(path.join(__dirname, 'fixtures', 'visit-time-ryan.json'));
+const norm = t => String(t || '').replace(/\s+/g, ' ').trim();
+const secs = t => { if (!t) return 0; const e = FX.ends[norm(t)]; if (e != null) return e + 0.7; return Math.max(1, (String(t).match(/\S+/g) || []).length) * 60 / 170 + 0.7 };
+const line = w => { if (!(w in FX.lines)) throw new Error('fixture: no line ' + w); return FX.lines[w] };
 const W = 'The written tour of The Ribeira Palace', TT = n => 'The tour of ' + n + ' (from its card)';
 const TOUR = { ribeira_palace: { steps: ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g7x', 'g8', 'g9'].map((id, i) => ({ id, w: W + ' · step ' + (i + 2) })),
     ask: { g2: 1, g6: 1, g9: 1 }, after: { g2: W + " · step 3 · the flipped card's back (the card's words)", g6: W + ' · step 7 · after the gesture', g9: W + ' · step 11 · after the gesture' },
@@ -97,7 +99,7 @@ function stepsOf(place, k) { k = k || 1; const t = TOUR[place];
 const ENT = { first: 'Routes · A tour of the wall · the start (Classic, Expert)', ribeira_palace: 'Routes · A tour of the wall · the arrival at The Ribeira Palace (Expert)',
   twin_tower_church: 'Routes · A tour of the wall · the arrival at Twin-tower church (Expert)', domed_church: 'Routes · A tour of the wall · the arrival at Domed church (Expert)' };
 const LINK = { 'arched_gate>ribeira_palace': 'Routes · A tour of the wall · the link to The Ribeira Palace (Expert)', 'ribeira_palace>twin_tower_church': 'Routes · A tour of the wall · the link to Twin-tower church (Expert)' };
-const exitLine = (a, b) => { if (!b) return line('Routes · A tour of the wall · the end (Expert)'); if (a === 'twin_tower_church' && b === 'domed_church') return script.filter(s => s.where === 'Routes · A tour of the wall · the link to Domed church (Expert)' && s.lang === 'en')[1].text; return line(LINK[a + '>' + b]) };
+const exitLine = (a, b) => { if (!b) return line('Routes · A tour of the wall · the end (Expert)'); if (a === 'twin_tower_church' && b === 'domed_church') return line('Routes · A tour of the wall · the link to Domed church (Expert) #2'); return LINK[a + '>' + b] ? line(LINK[a + '>' + b]) : null };
 const M = { arched_gate: 267 / 640 * 22.5, ribeira_palace: 395 / 640 * 22.5, twin_tower_church: 536 / 640 * 22.5, domed_church: 579 / 640 * 22.5 };
 const RANK = { ribeira_palace: 1, twin_tower_church: 1, domed_church: 2, arched_gate: 3 };
 function plan(order, want, walk) { const stops = order.map(p => ({ place: p, card: p })), vals = {}; order.forEach(p => { vals[p] = { rank: RANK[p], value: 0 } });

@@ -111,9 +111,13 @@ function recFile(text,set,recipe){set=set||currentSet();if(!set||!text)return nu
   if(!f){f=set.files[voiceKey(lg,text)];plain=!!recipe}return f?{set:set,file:f,plain:plain,url:(window.VOICEPACK&&window.VOICEPACK[set.id+"/"+f.src])||set.url+f.src}:null}
 /* ----- the one estimator (round P10.7t, study _4.6.1 V8; Unity, PROPOSED: NarrationClock.Seconds(lineKey) over the same set.json word
    times): how long a line takes. The visitor's voice set has the line: its last word's end; else its words at 170 a minute; then the 0.7 s
-   between lines; all at the visitor's speed. The planner, the seek bar and a tour's minutes all ask it ----- */
+   between lines; all at the visitor's speed. The planner, the seek bar and a tour's minutes all ask it. The word times are read from ONE
+   reference set (the first set every visitor may be offered: published, not developer-only), never the author's or the visitor's pick:
+   the minutes a line says ("a 2-minute tour") must not change with the voice picked, or the registered lines would no longer match a
+   rendered set's (its coverage, Settings' offer) ----- */
 var LINE_WPM=170,LINE_GAP_S=0.7;
-function lineSecs(text,speed,lang){if(!text)return 0;var sp=speed||1,set=typeof currentSet==="function"?currentSet():null,lg=lang||langNow().lang,f=set&&set.files?set.files[voiceKey(lg,text)]:null,w=f&&f.words;
+function lineRefSet(){var dev=typeof VOICE_DEV_ONLY!=="undefined"?VOICE_DEV_ONLY:{};return voiceSets().filter(function(s){return!s.private&&!dev[s.provider]})[0]||null}
+function lineSecs(text,speed,lang){if(!text)return 0;var sp=speed||1,set=lineRefSet(),lg=lang||langNow().lang,f=set&&set.files?set.files[voiceKey(lg,text)]:null,w=f&&f.words;
   if(w&&w.length)return w[w.length-1][1]/sp+LINE_GAP_S;return Math.max(1,(String(text).match(/\S+/g)||[]).length)*60/(LINE_WPM*sp)+LINE_GAP_S}
 
 /* ----- say: the one entry. o = {kind: "line" (default) | "answer", from: the word to start at, owner, recipe (VOICE_RECIPES' key)}. The service keeps the current line
