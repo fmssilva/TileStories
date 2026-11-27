@@ -39,6 +39,8 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 var labPhoneHot=false;ph.addEventListener("pointerenter",function(){labPhoneHot=true});ph.addEventListener("pointerleave",function(){labPhoneHot=false});
 var LABKEY_STEP={pan:48,turn:5,zoom:1.1};
 document.addEventListener("keydown",function(e){if(!(labPhoneHot||ph.contains(document.activeElement)))return;var t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t&&t.isContentEditable)return;
+  /* a phone control that owns the arrow keys (a slider: the search map's strip) keeps them */
+  if(t&&t.getAttribute&&t.getAttribute("role")==="slider")return;
   if(ui.view!=="main"||ui.stop!=="closed")return;var k=e.key,ar={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];
   if(ar&&(e.ctrlKey||e.metaKey)){camTurn(ui.camYaw+ar[0]*LABKEY_STEP.turn,ui.camPitch-ar[1]*LABKEY_STEP.turn,ui.camRoll)}
   else if(ar){var g=camGeom(),sx=g.dw-g.W,sy=g.dh-g.H;if(sx>0)ui.camX=camPanClamp(ui.camX+ar[0]*LABKEY_STEP.pan/sx);if(sy>0)ui.camY=camPanClamp(ui.camY+ar[1]*LABKEY_STEP.pan/sy);emit("phone.moved");camPaint();camLayer()}

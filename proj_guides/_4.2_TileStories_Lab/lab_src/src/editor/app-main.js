@@ -30,5 +30,5 @@ edPart("ap:explore",function(){var E="D.app.explore";return fo("ap:explore",'Exp
 function amDemoWall(){if(LAB.wall!=="lisbon")setWall("lisbon")}
 rowDemos(function(key){
   if(/^D\.app\.explore\./.test(key))return{view:"explore",stop:"closed",ring:".xp"};
-  var away=/^D\.app\.main\.(minimap\.(at|dots)|hints\.tracking)$/.test(key),ring=/search|near/.test(key)?".mn-search":/lenses/.test(key)?".mn-lens|.mn-search":/minimap/.test(key)?".mn-map":/hints/.test(key)?".mn-hint":/zoom/.test(key)?".mn-zoom":/buttons/.test(key)?".mn-bar":".mn-ptr|.mainc";
-  if(/^D\.app\.(main|pointing)\./.test(key))return{wall:true,wait:0,act:function(){amDemoWall();if(ui.tap)tapClose();if(away)camTurn(70,0,0);else if(!camFlat())camTurn(0,0,0);if(/lenses/.test(key))ui.catOpen=true;renderPhone(false)},ring:ring}});
+  var away=/^D\.app\.main\.(minimap\.(at|dots)|hints\.tracking)$/.test(key),ring=/search|near/.test(key)?".mn-search":/minimap/.test(key)?".mn-map":/hints/.test(key)?".mn-hint":/zoom/.test(key)?".mn-zoom":/buttons/.test(key)?".mn-bar":".mn-ptr|.mainc";
+  if(/^D\.app\.(main|pointing)\./.test(key))return{wall:true,wait:0,act:function(){amDemoWall();if(ui.tap)tapClose();if(away)camTurn(70,0,0);else if(!camFlat())camTurn(0,0,0);renderPhone(false)},ring:ring}});

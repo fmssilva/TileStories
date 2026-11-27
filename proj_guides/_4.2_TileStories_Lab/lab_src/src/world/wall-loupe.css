@@ -1,0 +1,81 @@
+/* The search map (round P10.7c; world/wall-strip.js wstFindHtml, world/wall-loupe.js): the strip at the search panel's foot (on the
+   phone just above the keyboard) and the square loupe 28 pt above it, following the finger. Every value a token; the sizes the loupe's
+   geometry gives (world/loupe-plan.js) are written by its code. Unity: WallStripView (Mode Search) and WallLoupeView, these classes as USS */
+.fdmap{position:relative;margin-top:var(--ts-space-2)}
+.fdm-bar{display:flex;align-items:center;gap:var(--ts-space-3);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-l)}
+.fdm-cap{flex:1;min-width:0;color:var(--ts-ink-2);font:600 var(--ts-size-caption)/1.3 var(--ts-font-body)}
+/* the map in the middle (the loupe can follow the finger both ways), the caption before it, the magnifier glyph at the end */
+.fdm-ico{flex:1;display:flex;justify-content:flex-end;color:var(--ts-ink-2)}
+.fdm-ico .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+/* the map: the wall's picture (a band, or the Lab's thumbnail), shaded so its marks read; a touch scrubs (never a pick) */
+.fdm-map{position:relative;flex:none;border-radius:var(--ts-radius-s);background-size:100% 100%;cursor:ew-resize;touch-action:none;outline:none}
+.fdm-map::before{content:"";position:absolute;inset:0;border-radius:var(--ts-radius-s);background:var(--ts-scrim);opacity:.3}
+.fdm-map:focus-visible{box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-accent)}
+.fdm-view{position:absolute;box-sizing:border-box;border:var(--ts-line-width) solid var(--ts-on-scrim);border-radius:var(--ts-radius-s);background:var(--ts-highlight);pointer-events:none}
+.fdm-sec{position:absolute;top:0;bottom:0;width:var(--ts-line-width);background:var(--ts-on-scrim);opacity:.55;pointer-events:none}
+/* a place: a dot; the typed words' matches lit and larger, the focused row's ringed, the filter's others and the unmatched dimmed */
+.fdm-pt{position:absolute;width:var(--ts-space-2);height:var(--ts-space-2);translate:-50% -50%;border-radius:50%;background:var(--ts-on-scrim);box-shadow:0 0 0 var(--ts-line-width) var(--ts-scrim);pointer-events:none}
+.fdm-pt.is-hit{width:var(--ts-space-3);height:var(--ts-space-3);background:var(--ts-accent);box-shadow:0 0 0 var(--ts-line-width) var(--ts-on-scrim)}
+.fdm-pt.is-on{box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-on-scrim),0 0 0 calc(var(--ts-chosen-border) * 2) var(--ts-accent)}
+.fdm-pt.dim{opacity:.35}
+.fdm-fav{position:absolute;left:50%;bottom:100%;translate:-50% 0;display:grid;color:var(--ts-on-scrim)}
+.fdm-fav .ts-icon{width:var(--ts-space-3);height:var(--ts-space-3);fill:currentColor}
+/* the loupe's frame on the strip (the same geometry as its crop) */
+.fdm-frame{position:absolute;box-sizing:border-box;border:var(--ts-chosen-border) solid var(--ts-accent);border-radius:var(--ts-radius-s);pointer-events:none}
+/* the chapters' numbers: the section filter's buttons, on the map's top edge */
+.fdm-chn{position:absolute;top:0;translate:-50% -60%;min-width:calc(var(--ts-touch-target) / 2);height:calc(var(--ts-touch-target) / 2);padding:0 var(--ts-space-1);box-sizing:border-box;
+  border:var(--ts-line-width) solid var(--ts-app-glass-edge);border-radius:var(--ts-pill-radius);background:var(--ts-app-glass);color:var(--ts-ink);font:700 var(--ts-size-caption)/1 var(--ts-font-body);cursor:pointer;appearance:none}
+.fdm-chn.is-on{border-color:var(--ts-accent);background:var(--ts-accent);color:var(--ts-on-accent)}
+/* the loupe: a square of the wall over the strip, its frame the glass's edge, a tail pointing at the finger's point */
+.fdl{position:absolute;z-index:2;box-sizing:border-box;border:var(--ts-chosen-border) solid var(--ts-app-glass-edge);border-radius:var(--ts-radius-l);background:var(--ts-surface-2);
+  box-shadow:0 0 0 var(--ts-line-width) var(--ts-scrim);animation:fdlPop var(--ts-duration) var(--ts-ease) both}
+/* its content clipped to the square (the tail, Fun's handle and the controls outside the clip) */
+.fdl-in{position:absolute;inset:0;border-radius:var(--ts-radius-m);overflow:hidden}
+.fdl-pic{position:absolute;inset:0;background-repeat:no-repeat;cursor:grab;touch-action:none}
+.fdl-tail{position:absolute;left:calc(50% + var(--fdl-tail, 0px));top:100%;width:var(--ts-space-3);height:var(--ts-space-3);translate:-50% -50%;rotate:45deg;
+  border-right:var(--ts-chosen-border) solid var(--ts-app-glass-edge);border-bottom:var(--ts-chosen-border) solid var(--ts-app-glass-edge);background:var(--ts-surface-2);pointer-events:none}
+/* a place: a whole touch target, its category's symbol on a disc (lit when the words found it), its name beside it (or in a margin) */
+.fdl-pt{position:absolute;width:var(--ts-touch-target);height:var(--ts-touch-target);translate:-50% -50%;padding:0;border:0;background:var(--ts-clear);cursor:pointer;appearance:none}
+.fdl-disc{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;place-items:center;width:calc(var(--ts-touch-target) * .6);height:calc(var(--ts-touch-target) * .6);box-sizing:border-box;
+  border:var(--ts-line-width) solid var(--ts-ink-2);border-radius:50%;background:var(--ts-surface);color:var(--ts-ink)}
+.fdl-disc .ts-icon{width:calc(var(--ts-touch-target) * .34);height:calc(var(--ts-touch-target) * .34)}
+.fdl-pt.is-hit .fdl-disc{border-color:var(--ts-on-accent);background:var(--ts-accent);color:var(--ts-on-accent)}
+.fdl-pt.dim .fdl-disc{opacity:.7}
+.fdl-fav{position:absolute;right:calc(var(--ts-space-1) * -1);top:calc(var(--ts-space-1) * -1);display:grid;color:var(--ts-accent)}
+.fdl-fav .ts-icon{width:var(--ts-space-3);height:var(--ts-space-3);fill:currentColor}
+.fdl-name{position:absolute;left:50%;top:calc(50% + var(--ts-touch-target) * .3);translate:-50% 0;padding:0 var(--ts-space-1);border-radius:var(--ts-radius-s);background:var(--ts-scrim);
+  color:var(--ts-on-scrim);font:700 var(--ts-size-caption)/1.3 var(--ts-font-body);white-space:nowrap;pointer-events:none}
+.fdl-pt--up .fdl-name{top:auto;bottom:calc(50% + var(--ts-touch-target) * .3)}
+/* near the loupe's sides the name runs inwards, so it stays inside the square */
+.fdl-pt--l .fdl-name{left:calc(var(--ts-touch-target) * .2);translate:0 0}
+.fdl-pt--r .fdl-name{left:auto;right:calc(var(--ts-touch-target) * .2);translate:0 0}
+/* a long wall: the names in the margins above and below the wall's band, each joined to its place by a leader */
+.fdl-lead{position:absolute;left:50%;width:var(--ts-line-width);height:var(--fdl-lead);background:var(--ts-on-scrim);pointer-events:none}
+.fdl-pt--mt .fdl-lead{bottom:50%}
+.fdl-pt--mb .fdl-lead{top:50%}
+.fdl-pt--mt .fdl-name{top:auto;bottom:calc(50% + var(--fdl-lead))}
+.fdl-pt--mb .fdl-name{top:calc(50% + var(--fdl-lead))}
+.fdl-cl{position:absolute;width:var(--ts-touch-target);height:var(--ts-touch-target);translate:-50% -50%;padding:0;box-sizing:border-box;border:var(--ts-chosen-border) solid var(--ts-on-accent);
+  border-radius:50%;background:var(--ts-accent);color:var(--ts-on-accent);font:800 var(--ts-size-body)/1 var(--ts-font-body);cursor:pointer;appearance:none}
+/* Expert's metres along the lower edge */
+.fdl-tick{position:absolute;bottom:var(--ts-space-1);translate:-50% 0;padding:0 var(--ts-space-1);border-left:var(--ts-line-width) solid var(--ts-on-scrim);background:var(--ts-scrim);color:var(--ts-on-scrim);
+  font:600 var(--ts-size-caption)/1.3 var(--ts-font-body);white-space:nowrap;pointer-events:none}
+.fdl-x{position:absolute;right:var(--ts-space-1);top:var(--ts-space-1)}
+.fdl-zout{position:absolute;left:var(--ts-space-1);bottom:var(--ts-space-1)}
+.fdl-zin{position:absolute;right:var(--ts-space-1);bottom:var(--ts-space-1)}
+.fdl-x,.fdl-zout,.fdl-zin{z-index:1}
+.fdl--marg .fdl-tick{bottom:var(--ts-space-1)}
+/* Fun: a round magnifying glass with a thick, friendly rim and its handle, big stamps, names in large type, one zoom */
+.fdl--fun{border:calc(var(--ts-chosen-border) * 3) solid var(--ts-accent);border-radius:50%}
+.fdl--fun .fdl-in{border-radius:50%}
+.fdl--fun .fdl-tail{display:none}
+.fdl-handle{position:absolute;right:calc(var(--ts-space-3) * -1);bottom:calc(var(--ts-space-5) * -1);width:var(--ts-space-4);height:var(--ts-touch-target);rotate:-45deg;border-radius:var(--ts-pill-radius);background:var(--ts-accent);pointer-events:none}
+.fdl--fun .fdl-disc{width:var(--ts-touch-target);height:var(--ts-touch-target)}
+.fdl--fun .fdl-disc .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+.fdl--fun .fdl-name{top:calc(50% + var(--ts-touch-target) * .5);font-size:var(--ts-size-body)}
+.fdl--fun .fdl-pt--up .fdl-name{top:auto;bottom:calc(50% + var(--ts-touch-target) * .5)}
+.fdl--fun .fdl-x{right:var(--ts-space-5);top:var(--ts-space-3)}
+/* Reduce Motion: a fade in place, no scale-up */
+.ts-motion-reduced .fdl{animation:fdlFade var(--ts-duration-fade) linear both}
+@keyframes fdlPop{from{opacity:0;scale:.92}to{opacity:1;scale:1}}   /* tween: WallLoupeView appearing over the strip (opacity 0 -> 1, scale .92 -> 1) */
+@keyframes fdlFade{from{opacity:0}to{opacity:1}}   /* tween: WallLoupeView, the Reduced form's fade */

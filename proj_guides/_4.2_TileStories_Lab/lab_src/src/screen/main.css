@@ -4,7 +4,6 @@
 .mainc{position:absolute;inset:0;z-index:5;pointer-events:none}
 .mainc > *,.mainc .mn-top > *{pointer-events:auto}
 .mn-top{position:absolute;z-index:1;left:var(--ts-space-4);right:var(--ts-space-4);top:calc(var(--ts-touch-target) + var(--ts-space-2));display:flex;flex-direction:column;gap:var(--ts-space-2);pointer-events:none}
-.mn-lens{pointer-events:auto}
 /* the mini-map: a framed thumbnail in the bottom corner (top: under the search), the camera's window bright on a shaded picture */
 .mn-map{position:absolute;right:var(--ts-space-4);bottom:calc(var(--ts-navbar-height) * 1px + var(--ts-space-5));width:calc(var(--ts-touch-target) * 3);padding:var(--ts-space-1);border:var(--ts-line-width) solid var(--ts-app-glass-edge);border-radius:var(--ts-radius-m);background:var(--ts-app-glass);cursor:pointer;appearance:none}
 .mn-map.top{bottom:auto;top:calc(var(--ts-touch-target) * 2 + var(--ts-space-4))}
@@ -33,3 +32,7 @@
 .mn-ptr--dot,.mn-ptr--arrow{justify-content:center;padding:0}
 /* the Lab's Scene view: the wall without the app's chrome (world/world.js outlines every shape) */
 .ph.on-scene .gbtn-wrap{display:none}
+/* round P10.7c: the one target's pointer (the route's next, the place picked in the search): ringed in the accent */
+.mn-ptr.is-tg{border-color:var(--ts-accent);box-shadow:0 0 0 var(--ts-line-width) var(--ts-accent)}
+/* round P10.7c: while Main AR's search is open (its panel and map over the wall) the pointers step back */
+.ph--finding .mn-ptr{visibility:hidden}

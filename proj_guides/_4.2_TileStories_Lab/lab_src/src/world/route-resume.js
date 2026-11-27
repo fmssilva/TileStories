@@ -70,7 +70,7 @@ function rtResumeTick(){var R=ui.route,H=ui.routeHeld,now=rtNow();
 setInterval(rtResumeTick,500);document.addEventListener("visibilitychange",rtResumeTick);
 
 /* ----- the offer: the Stop toast's Message, by Azu and the ✦ ----- */
-function rtOfferHtml(H){var r=rtRoute(H.id),nx=routeNext(H.state),far=nx?rtFar(nx):"";
+function rtOfferHtml(H){var r=rtRoute(H.id),nx=routeNext(H.state),far=nx?wallFar(nx):"";
   return compHtml("message",{form:"toast",stack:true,text:L(r.name),role:"status",hook:"rt-offer",attrs:' aria-label="'+esc(L(r.name))+'"',
     actions:[{label:rtFill(TXT("rt_continue_next"),[nx?rtName(nx):""])+(far?" "+far:""),kind:"main",size:"s",width:"full",attrs:' data-rtoff="cont"'}],quiet:[{label:TXT("rt_end_tour"),kind:"soft",size:"s",attrs:' data-rtoff="end"'}]})}
 function rtOfferShow(H){rtOfferHide();var w=document.createElement("div");w.innerHTML=rtOfferHtml(H);var d=w.firstChild;ph.appendChild(d);placeStopUi(d);emit("route.offer",H.id)}

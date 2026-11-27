@@ -11,7 +11,8 @@ var GSECS=[["Labels, Text & Fonts","the marker labels' words, sizes and fonts"],
  ["Hierarchy Levels","what shows at each level of the wall"],["LOD","how much detail shows with the distance"],["Zoom","how far the visitor zooms, and its steps"],
  ["Displacement","how labels make room for each other"],["Select, Filter & Search","selection, search, filters, results, minimap, voice, keyword fields"]];
 /* the finding parts' own switches (call 75 d: one home per finding part, its switch inside it): the Search box (shown and where, its
-   microphone, "Near …"), the Filters button (shown, and where the category chips sit), the Wall mini-map (when and where, its dots).
+   microphone, "Near …"; its suggestions, filters and map: world/find.js's rows), the Filters button (shown), the Wall mini-map (when and
+   where, its dots).
    They write the main screen's data (D.app.main, W's main settings); each row's demo is the main screen with its part ringed
    (editor/app-main.js). Unity: the Main screen's SearchBarView, FilterButtonView and MiniMapView options */
 var FIND_ROWS={"g:10s":function(){var M="D.app.main";
@@ -19,8 +20,7 @@ var FIND_ROWS={"g:10s":function(){var M="D.app.main";
       row("Voice",pseg(M+".search.voice",["true","false"],["On","Off"]),"A microphone in the field: it opens Ask about the view to talk.",true)+
       row("“Near …”",pseg(M+".near",["search","off"],["In the search field","Off"]),"The place nearest the screen's centre names the search field: “Near Twin-tower church”.")+pipe("find.editRows","")},
   "g:10f":function(){var M="D.app.main";
-    return row("Filter button",pseg(M+".search.filter",["true","false"],["On","Off"]),"Opens the category filter.")+
-      row("Category filter",psel(M+".lenses.at",[["filter","Behind the filter button"],["search","Always, under the search"],["off","Off"]]),"Chips of the wall's categories (2.1): the chosen one dims the other places on the wall, in the mini-map and among the pointers. Behind the filter button keeps the screen calm until the visitor asks.")},
+    return row("Filter button",pseg(M+".search.filter",["true","false"],["On","Off"]),"A button in the search field that opens the search on its filter chips (Search box › Filters); pressed while a filter is on. Hidden when the Filters are Off.")},
   "g:10m":function(){var M="D.app.main";
     return row("Wall mini-map",psel(M+".minimap.at",[["lost","Only when the wall is out of view"],["bottom","Always, bottom corner"],["top","Always, top corner"],["off","Off"]]),"The whole wall as a thumbnail: a bright window shows what the camera sees; a tap turns there.")+
       row("Places on the map",pseg(M+".minimap.dots",["true","false"],["On","Off"]),"A dot for each place on the mini-map.",true)}};

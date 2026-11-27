@@ -1065,3 +1065,17 @@ What each test file in this folder checks, by the modules it covers. How to run 
   row), the one list (On tap's ♥, a suggestion's ♥, My list's ♥), the agent's find, 2.6's switches (Suggestions, What it finds with a game's
   hidden id, Recent), 3.3.1's keywords typed in place, Azu's no-result line said once and the 14 registered lines (MUTATE: keys, live,
   list, recent, hidden, say, keywords). test11x's search checks read the same field.
+- *Search: the map with its loupe, the filters, the summary card* (`world/loupe-plan`, `world/wall-loupe`, `world/wall-strip` wstFindHtml,
+  `world/find` filters, `world/find-plan` filter rules, `world/on-tap` docked, `world/pointing` target, `world/places` placeCats, round P10.7c,
+  calls 143 k, 145 B4, 141 a, 147 Q1): `tests/test13m.js` (Node, 1 s) runs the geometry and the filter's rules on the real 22.47 x 1.14 m wall
+  and the Lab's own: the strip (18.2 pt tall, 15.9 pt a metre; the Lab's 93 x 64 thumbnail), the loupe at 84 pt a metre (1.90 m, 32 pt
+  margins, its frame 30 pt; − / + 47.7 and 127; text L's 200 pt), the Lab's 160 pt a metre with every pair 44 pt apart, the centre within
+  96-297 pt, the layout with the keyboard up (the strip 492-516, the loupe 304-464) and down, the height budget (372 / 452 under 457; the
+  two bands 476), the crop at the wall's ends, the leader clusters, the filter (Also, several, a section, the counts) (MUTATE: strip, scale,
+  steps, clamp, layout, cluster, also, filter). `tests/test13n.js` drags, clicks and types on the page: the console's `fs_loupe` first,
+  then the strip at the panel's foot (93 x 64, the match lit, a ♥ badge; a click picks nothing), a real drag (the 160 px loupe 28 px above
+  the strip, following the finger inside 96 px of each side, its frame, staying on release, a fine drag inside, + and −, ✕, a new letter, the
+  field's focus kept), text L's 200 px, Fun's round glass, Expert's ticks, Reduce Motion's fade, the docked summary card and its pointer
+  target, the hand-over to the anchored tag, the chips' counts and combinations, a greyed chip, a chapter, the pill, the screen reader's
+  slider, 2.6's Filters and The map, 3.3.1's Also by a real click (one Undo step) and the filter's empty line with the 8 registered lines
+  (MUTATE: follow, stay, gap, dock, target, filter, also, focus). test11x's filter check and test12f's [one] press the search's chips.

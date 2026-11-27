@@ -9,8 +9,14 @@
    by its key; App › 1.3 › On tap › Media buttons turns each Off. Every button is a round icon button in the one row of the look (call 60
    a), Story, Tour, Ask, Save and the media's, in the app's Button order (App › 1.3 › On tap), up to 8; a row that does not fit wraps,
    Story, Tour, Ask and Save on top and the media buttons below (call 62 b), every button whole and in view, no sideways scroll.
+   The summary card (round P10.7c, study _4.6 S2): a place picked in the search (the loupe's places, world/wall-loupe.js) opens On tap
+   from the search; while the place is off the screen (on the real 22.5 m wall a match is often metres away) its compact card is drawn
+   docked at the foot instead of anchored: the place's picture, its symbol, name and distance, its summary, Story, ♥ (My list) and Take me
+   there (disabled until P10.7d), ✕; the pointer names the place (pointers.target, world/pointing.js) and the wall keeps only the
+   pointers (main.pointersOnly). When the visitor turns to it and the place comes into view, the card hands over to the place's own
+   anchored look (one component, two placements). Reduce Motion: no rise. Expert: the condition after the category.
    Unity: OnTapLayout (the look), OnTapView (the parts on the phone's UI Toolkit layer over the camera; the wrap a flex-wrap row with its
-   break element). */
+   break element; PROPOSED: its Placement, Anchored or Docked). */
 
 /* the On-tap components the looks pick by key (W's catalogue: a tag's kind and what it shows; a button set's kind, how many, words) */
 var TAP_TAGS={tag_comp_1:{name:"Label",kind:"label"},tag_comp_2:{name:"Chip",kind:"chip",cat:true,summary:false},tag_comp_3:{name:"Compact card",kind:"card",cat:true,summary:true},
@@ -45,9 +51,9 @@ function tapPicture(p,bx){var b=bx||placeBox(p),pl=D.wall.plane,pad=bx?0:0.18,w=
   return"background-image:url("+WALLS.lisbon.img()+");background-size:"+(pl.w/bw*100).toFixed(1)+"% "+(pl.h/bh*100).toFixed(1)+"%;background-position:"+(x0/(pl.w-bw)*100).toFixed(1)+"% "+(y0/(pl.h-bh)*100).toFixed(1)+"%"}
 
 /* open, close, act */
-function tapOpen(id){var p=D.wall.pois.filter(function(x){return x.id===id})[0];if(!p)return false;ui.tap={id:id};WORLD.focus=id;WORLD.focusT0=performance.now()/1000;tapPaint();worldKick();emit("tap.opened",id);return true}
+function tapOpen(id,o){var p=D.wall.pois.filter(function(x){return x.id===id})[0];if(!p)return false;ui.tap={id:id,find:!!(o&&o.find)};WORLD.focus=id;WORLD.focusT0=performance.now()/1000;tapPaint();worldKick();emit("tap.opened",id);return true}
 function tapClose(){var was=ui.tap;ui.tap=null;WORLD.focus=null;var l=ph.querySelector(".tapc");if(l)l.remove();worldKick();if(was)emit("tap.closed",was.id)}
-function tapAct(a){var p=ui.tap&&D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;if(a==="save"){favToggle(p.id);tapPaint();return}tapClose();
+function tapAct(a){var p=ui.tap&&D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;if(a==="save"){favToggle(p.id);tapPaint();return}if(a==="take")return;tapClose();if(a==="close"){renderPhone(false);return}
   if(a==="soon")soonOpen(p.id);else if(a==="card"||a==="tour")doAction(a,p.card,"tap",p.id);else if(a==="ask")doAction("ask",null,"tap");
   else if(a==="gallery")galleryOpen(p.card,0,"tap");else doAction(a,p.card,"tap",p.id)}
 
@@ -55,9 +61,28 @@ function tapAct(a){var p=ui.tap&&D.wall.pois.filter(function(x){return x.id===ui
    they were laid out from the front as the phone turns (world/camera.js camLift: the parallax), null when nothing is lifted */
 function tapLift(p,o){var w=o.on_wall||{};if(!(w.tag||w.actions)||!(o.depth_cm>0))return null;var g=camGeom(),pl=D.wall.plane,k=g.dw/pl.w;
   return camLift(g.ox+p.pos.x*k,g.oy+p.pos.y/pl.h*g.dh,o.depth_cm*pl.pxcm*k)}
+/* the docked card stands over the guide's button and the mascot standing by it (their tops, measured on the phone) */
+function tapDockLift(dd){var c=dd.querySelector(".tap-docked");if(!c)return;var pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth,top=Infinity;
+  [].forEach.call(ph.querySelectorAll(".gbtn-wrap,.gbtn-wrap *"),function(e){var r=e.getBoundingClientRect();if(r.width&&r.height&&r.bottom>pr.top+pr.height*0.6)top=Math.min(top,r.top)});
+  if(top<Infinity)c.style.bottom=Math.max(0,(pr.bottom-top)/q+(parseFloat(themeVar("--ts-space-2"))||8)).toFixed(0)+"px"}
+/* the summary card docked: a place opened from the search while it is off the screen */
+function tapDocked(p){if(!ui.tap||!ui.tap.find||!p)return false;var s=worldToScreen(p.pos.x,p.pos.y);return!!(s.behind||s.x<0||s.x>ph.offsetWidth||s.y<0||s.y>ph.offsetHeight)}
+/* the docked card: the place's picture, its symbol, name and distance, its summary (Expert: its condition after the category), its row
+   (Story, ♥, Take me there: disabled until P10.7d) and ✕; a Coming soon place opens its Coming soon state and has no row */
+function tapDockHtml(p,T){var name=L(p.name),c=wallCat(p),far=wallFar(p.id),sum=p.soon?TXT("tap_soon_line"):L(p.summary),on=favOn(p.id),st=audienceNow()==="expert"&&p.status?conditionStep(p.status):null,
+    open=p.soon?"soon":p.card?"card":"",b=function(a,icon,w,more){return compHtml("iconButton",{icon:icon,fill:a==="save"&&on,kind:a==="card"?"main":"",label:TXT(w),aria:TXT(w),attrs:' data-tapact="'+a+'"'+(more||""),hook:"tap-b"+(a==="save"&&on?" tap-b--on":"")})};
+  return'<div class="tap-docked" role="group" aria-label="'+esc(name)+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"tap-dockp",html:
+    '<div class="tap-docktop"'+(open?' data-tapact="'+open+'"':"")+'><span class="tap-pic" style="'+tapPicture(p)+'"></span><span class="tap-words">'+
+      '<b class="tap-name">'+uiIcon(c.symbol)+esc(name)+(far?'<small class="tap-far"> · '+esc(far)+'</small>':"")+'</b>'+(p.soon?'<span class="tap-soon">'+esc(TXT("tap_soon"))+'</span>':"")+
+      '<span class="tap-sum">'+(st?'<b class="tap-cond">'+esc(L(st.row.name))+'</b> · ':"")+esc(sum)+'</span></span></div>'+
+    compHtml("iconButton",{icon:"close",size:"s",kind:"plain",aria:TXT("tap_close"),attrs:' data-tapact="close"',hook:"tap-dockx"})+
+    (p.soon||!p.card?"":'<div class="tap-row tap-dockrow">'+b("card","lines","tap_story")+b("save","heart",on?"tap_saved":"tap_save",' aria-pressed="'+on+'"')+
+      b("take","route","tap_take",' disabled aria-disabled="true" title="'+TXH("tap_take_soon")+'"')+'</div>')})+'</div>'}
 /* the layer: drawn for the open place at its place on the phone, each part from its component */
 function tapPaint(){var old=ph.querySelector(".tapc");if(old)old.remove();if(!ui.tap||!worldOn()||ui.stop!=="closed")return;
   var p=D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;
+  if(tapDocked(p)){var dd=document.createElement("div"),T0=tapLookOf(p),fm=T0.r.fx.form;dd.className="tapc tapc--docked"+(fm==="still"?" fx-still":fm==="reduced"?" fx-reduced":"");dd.dataset.tap=p.id;dd.innerHTML=tapDockHtml(p,T0);
+    var w0=document.getElementById("wall");ph.insertBefore(dd,w0?w0.nextSibling:null);tapDockLift(dd);return}
   var T=tapLookOf(p),o=T.o,sw=worldToScreen(p.pos.x,p.pos.y),lift=tapLift(p,o),s=lift?{x:sw.x+lift.x,y:sw.y+lift.y}:sw,W=ph.offsetWidth,H=ph.offsetHeight,G=o.gap||0,above=o.place==="above"||o.place==="auto"&&s.y>H*0.46,
     name=L(p.name),cat=L(wallCat(p).name),catH=cat?uiIcon(wallCat(p).symbol)+esc(cat):"",sum=p.soon?TXT("tap_soon_line"):L(p.summary),tag=T.tag,act=T.act,inside=act&&act.kind==="in_tag"||tag&&tag.buttons&&!act,
     btns=tapButtons(p),form=T.r.fx.form,
@@ -91,6 +116,9 @@ function tapPaint(){var old=ph.querySelector(".tapc");if(old)old.remove();if(!ui
 /* a button or the tag: its action (a tap on the layer's empty part closes it, as a tap on the wall does) */
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-tapact]");if(!b||!ui.tap)return;e.stopPropagation();e.preventDefault();feedback("tap");tapAct(b.dataset.tapact)},true);
 /* the layer follows the camera and every paint; it closes when the card opens, a tour starts or the wall is left */
-on("camPaint.after",function(){if(ui.tap)tapPaint()});
+on("camPaint.after",function(){if(ui.tap){tapPaint();if(ui.tap.find)mainPaint()}});
 on("renderPhone.after",function(){if(ui.tap&&(!worldOn()||ui.stop!=="closed"||G.on))tapClose();else if(ui.tap)tapPaint()});
 on("profileChanged",function(){if(ui.tap)tapPaint()});
+/* the docked card: the place picked is the pointers' target, and the wall keeps only its pointers (the chrome steps back) */
+on("pointers.target",function(){if(ui.tap&&ui.tap.find)return{id:ui.tap.id}});
+on("main.pointersOnly",function(){var p=ui.tap&&placeById(ui.tap.id);if(p&&tapDocked(p))return true});

@@ -29,3 +29,12 @@
 .fd-rm .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
 /* the live region: read by the screen reader, never seen (Unity: an AccessibilityManager announcement) */
 .fd-live{position:absolute;left:0;top:0;width:var(--ts-line-width);height:var(--ts-line-width);overflow:hidden;white-space:nowrap;opacity:0;pointer-events:none}
+/* round P10.7c: the filter chips under the field (Main AR; the chip component, its count its value), a chip with no place for the words
+   greyed out in its place; the section's chip with its ✕; the lasting pill in the closed field */
+.fd-chips{margin:0 0 var(--ts-space-1)}
+.fd-chip--none{opacity:.45;cursor:default}
+.fd-secchip .ts-icon:last-child{width:var(--ts-space-3);height:var(--ts-space-3)}
+.fd-pill{display:inline-flex;align-items:center;gap:var(--ts-space-1);flex:none;max-width:45%;min-height:calc(var(--ts-touch-target) * .7);padding:0 0 0 var(--ts-space-3);box-sizing:border-box;border-radius:var(--ts-pill-radius);
+  background:var(--ts-accent);color:var(--ts-on-accent);font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-pillx{appearance:none;display:grid;place-items:center;flex:none;width:calc(var(--ts-touch-target) * .7);height:calc(var(--ts-touch-target) * .7);margin:0;padding:0;border:0;border-radius:50%;background:var(--ts-clear);color:var(--ts-on-accent);cursor:pointer}
+.fd-pillx .ts-icon{width:var(--ts-space-3);height:var(--ts-space-3)}

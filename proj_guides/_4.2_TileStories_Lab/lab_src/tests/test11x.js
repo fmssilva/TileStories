@@ -46,7 +46,7 @@ const { chromium, labUrl } = require('./pw');
   const pg = (sx, sy) => J(`(function(){var r=ph.getBoundingClientRect(),q=r.width/ph.offsetWidth;return{x:r.left+${sx}*q,y:r.top+${sy}*q}})()`);
   const wallPg = async (id) => { const s = await J(`(function(){var p=D.wall.pois.filter(function(x){return x.id==="${id}"})[0],s=worldToScreen(p.pos.x,p.pos.y);return[s.x,s.y]})()`); return pg(s[0], s[1]) };
   const click = async sel => { const lc = p.locator('#ph ' + sel).first(); if (!(await lc.count())) return false; await lc.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {}); const bx = await lc.boundingBox({ timeout: 3000 }).catch(() => null); if (!bx) return false; await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); return true };
-  const home = () => R('if(ui.tap)tapClose();stateHide();closeOverlays();findReset();ui.catFilter="all";ui.catOpen=false;ui.mapOpen=false;camTurn(0,0,0);setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);""');
+  const home = () => R('if(ui.tap)tapClose();stateHide();closeOverlays();findReset();ui.findFilter={cats:[],sec:""};camTurn(0,0,0);setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);""');
 
   // ---------- [open] ----------
   ok('[open] the Lab opens on the Lisbon 1755 panorama, on the router\'s screen "main" (no screen "card")', boot[0] === 'lisbon' && boot[1] === 'main' && boot[2] === 'closed' && await R('!SCREEN.card&&!!SCREEN.main'), boot);
@@ -83,10 +83,11 @@ const { chromium, labUrl } = require('./pw');
   await home(); await W(300); await click('.mn-search .fd-q'); await p.keyboard.type('what is this'); await W(400); await click('.mn-search .fd-pop .fd-row:last-child .ts-row__text'); await W(500);
   ok('[chrome] a question no place answers goes to Ask about the view', await R('overlayOn("ask")'));
   await home(); await W(300); const nPtr = await R('ph.querySelectorAll(".mn-ptr").length');
-  await click('[data-main="filter"]'); await W(300); const chips = await R('ph.querySelectorAll(".mn-lens [data-maincat]").length');
-  await click('.mn-lens [data-maincat="category_2"]'); await W(400);
-  const fl = await J('[ui.catFilter,pointersList().every(function(o){return o.p.category==="category_2"}),ph.querySelectorAll(".mn-ptr").length]');
-  ok('[chrome] the filter button shows the category chips; a chip dims the others and the pointers keep only its places', chips === 7 && fl[0] === 'category_2' && fl[1] && fl[2] < nPtr, [chips, fl, nPtr]);
+  // round P10.7c: the filter button opens the search on its chips (world/find.js); the filter lasts once the search closes
+  await click('[data-main="filter"]'); await W(300); const chips = await R('ph.querySelectorAll(".fd-chips [data-fdcat]").length');
+  await click('.fd-chips [data-fdcat="category_2"]'); await W(400); await R('var f=ph.querySelector(".fd-q");if(f)f.blur();""'); await W(400);
+  const fl = await J('[ui.findFilter.cats.join(),pointersList().every(function(o){return o.p.category==="category_2"}),ph.querySelectorAll(".mn-ptr").length]');
+  ok('[chrome] the filter button opens the search on the category chips; a chip dims the others and the pointers keep only its places', chips === 7 && fl[0] === 'category_2' && fl[1] && fl[2] < nPtr, [chips, fl, nPtr]);
   await home(); await W(300); await click('.mn-bar [data-navsec="explore"]'); await W(400); const ex = await R('ui.view');
   await home(); await W(300); await click('.mn-bar [data-navsec="you"]'); await W(400); const se = await R('ui.view');
   ok('[chrome] the bar\'s Explore opens Explore and its You opens You (call 55 a: Explore · ✦ · You)', ex === 'explore' && se === 'you', [ex, se]);

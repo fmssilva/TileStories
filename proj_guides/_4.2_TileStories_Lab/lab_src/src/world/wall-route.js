@@ -200,7 +200,7 @@ function rtLinkStart(k,line){var R=ui.route,to=R.stops[k];if(firstAnswer("route.
   if(!ui.wt){rtArrive();return}
   // the card open at the stop's end: the wall again, the tour going on there
   if(ui.wt.where==="card"){ui.wt.where="wall";ui.wt.s=null;ui.wt.hop=true;goScreen("main",{stop:"closed"});renderPhone(false)}
-  var w=ui.wt;w.link={to:to.place,name:rtFill(TXT("rt_next"),[rtName(to.place)]),lead:TXT("rt_next").split("{0}")[0].replace(/[\s:,·]+$/,""),far:rtFar(to.place)};w.link.title=w.link.name+(w.link.far?" "+w.link.far:"");w.place=to.place;w.home=null;w.size="caption";w.key="";w.held=false;w.stage=null;w.spotT0=0;w.up=0;wsClear();
+  var w=ui.wt;w.link={to:to.place,name:rtFill(TXT("rt_next"),[rtName(to.place)]),lead:TXT("rt_next").split("{0}")[0].replace(/[\s:,·]+$/,""),far:wallFar(to.place)};w.link.title=w.link.name+(w.link.far?" "+w.link.far:"");w.place=to.place;w.home=null;w.size="caption";w.key="";w.held=false;w.stage=null;w.spotT0=0;w.up=0;wsClear();
   if(line){stopSpeech();G.tpText=line;renderGuide(line);say(line,function(i){markWord(i,null)},function(){})}
   if(w.rest||!cameraOn())rtGlide(to.place);emit("route.link",k);if(!R.tickOn){R.tickOn=true;rtTick(R)}wtKick()}
 /* each frame of a link: the next place in view (on the screen, the balloon tied to it), Azu arrived, the photo still, the link's beat
@@ -215,7 +215,7 @@ function rtTick(R0){var R=ui.route;if(!R||R!==R0||R.phase!=="link"){if(R0)R0.tic
   if(R.seen.mid&&!R.seen.walking&&!R.seen.glide&&!G.paused&&!R.list&&performance.now()-R.t0>=rtLinkBeat())rtArrive()}
 /* during a link: the pointer's distance follows the visitor; a walk past the next stop on its far side (1.5 m) plans again and the link
    turns to the new next, with its own line (routeReduce's moved; every half second) */
-function rtLinkMoved(R){var w=ui.wt;if(w&&w.link){var f=rtFar(w.link.to);if(f!==w.link.far){w.link.far=f;w.link.title=(w.link.name||w.link.title)+(f?" "+f:"");w.key=""}}var t=performance.now();if(t-(R.movedT||0)<500)return;R.movedT=t;
+function rtLinkMoved(R){var w=ui.wt;if(w&&w.link){var f=wallFar(w.link.to);if(f!==w.link.far){w.link.far=f;w.link.title=(w.link.name||w.link.title)+(f?" "+f:"");w.key=""}}var t=performance.now();if(t-(R.movedT||0)<500)return;R.movedT=t;
   var h=rtHere(),s2=routeReduce(R.state,{type:"moved"},rtCtx(R,h,true));if(s2.plans===R.state.plans)return;s2=routeReduce(R.state,{type:"moved"},rtCtx(R,h));R.state=s2;var nx=routeNext(s2);if(nx&&nx!==R.stops[R.next].place)rtLinkStart(rtIdx(R,nx),rtLinkLine(R.stops[R.i].place,nx))}
 function rtArrive(){var R=ui.route;if(!R||R.phase!=="link")return;var k=R.next;rtWalkMeasured(R);R.arriving=true;try{if(G.on)stopTour()}finally{R.arriving=false}rtGo(k)}
 /* a real walk between two stops (the camera live, the scale verified, at least 1 m, the photo not gliding): metres and seconds, kept

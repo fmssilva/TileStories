@@ -135,9 +135,10 @@ const LAB = path.join(__dirname, '..');
   const mk = await drawn('ribeira_palace');
   await R('closeOverlays();setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);tapOpen("ribeira_palace");""'); await W(900);
   const tapH = await J('(ph.querySelector(".tapc .tap-cat")||{}).innerHTML||""');
-  await R('closeOverlays();ui.tap=null;tapPaint();ui.catOpen=true;renderPhone(false);""'); await W(500);
-  const chipH = await J(`(ph.querySelector('[data-maincat="category_1"]')||{}).innerHTML||""`);
-  await R('ui.catOpen=false;goScreen("explore");renderPhone(false);""'); await W(500);
+  // round P10.7c: the filter chips are the search's (world/find.js), drawn with its popup open
+  await R('closeOverlays();ui.tap=null;tapPaint();renderPhone(false);""'); await W(500);
+  const chipH = await J(`(function(){var d=document.createElement("div");d.innerHTML=findChipsHtml();return(d.querySelector('[data-fdcat="category_1"]')||{}).innerHTML||""})()`);
+  await R('goScreen("explore");renderPhone(false);""'); await W(500);
   const xpH = await J(`(ph.querySelector('[data-xpplace="ribeira_palace"]')||{}).innerHTML||""`);
   await blockOpt('quick_facts', 'cat', 'cat'); await demo(); const qs = await at('quick_facts');
   const qfH = await J(`(scr.querySelector('${qs} .qf__row b')||{}).innerHTML||""`);

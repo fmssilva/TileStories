@@ -34,7 +34,7 @@ const { chromium, labUrl } = require('./pw');
     if (MUT.includes('detour')) { await R('rtSuspend=function(){rtEndRoute("mutated")};""'); }
     if (MUT.includes('offer')) { await R('rtOfferShow=function(){};""'); }
     if (MUT.includes('save')) { await R('rtSave=function(){};""'); }
-    if (MUT.includes('far')) { await R('rtFar=function(){return""};""'); } };
+    if (MUT.includes('far')) { await R('wallFar=function(){return""};""'); } };
   await p.goto(labUrl('#probe')); await load();
   MUT.forEach(m => console.log('MUTATION: ' + { plan: 'the route always starts at its first stop (no position)', detour: 'a detour ends the route', offer: 'no offer after a detour', save: 'nothing saved', far: 'no distance' }[m]));
   // a real tap on the phone (the element's centre); a real click anywhere on the page; a real drag of the wall bringing a place to the middle
@@ -71,7 +71,7 @@ const { chromium, labUrl } = require('./pw');
     const f1 = await J('[ui.wt&&ui.wt.link&&ui.wt.link.far,(ph.querySelector(".wt-dock .wt-dockfar")||ph.querySelector(".wt-ball .wt-ballfar")||{}).textContent||""]');
   await R('rtRealLength(false);""'); await W(300); const f2 = await J('[rtWall().verified,ui.wt&&ui.wt.link&&ui.wt.link.far]');
   await R('ui.tab="places";ui.level=9;ui.op={};renderEditor();""'); await W(300); const sc = await clickDoc('#ed [data-set="@D.wall.scaleOk"][data-v="true"]'); await W(400);
-  const f3 = await J('[rtWall().verified,rtFar("domed_church")]');
+  const f3 = await J('[rtWall().verified,wallFar("domed_church")]');
   ok('[far] a link\'s edge pointer says the distance with Real length ("→ N m"); unverified (Real length off), none; Places › 3.1\'s scale Verified (a real click) shows it again',
     /^[→←] \d+ m$/.test(f1[0] || '') && f1[1] === f1[0] && f2[0] === false && !f2[1] && sc && f3[0] === true && /^[→←] \d+ m$/.test(f3[1] || ''), { f1, f2, sc, f3 });
   await R('undo();rtRealLength(true);""'); await W(300);

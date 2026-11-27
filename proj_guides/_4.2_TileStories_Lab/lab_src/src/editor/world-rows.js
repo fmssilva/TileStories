@@ -71,7 +71,8 @@ function vocabSym(k){return'<span class="'+themeClasses()+' ksym" data-sym="'+es
 /* a step's outline as a sample line (the marker ring's own dash rhythm) */
 function vocabLine(l){return'<svg class="kline" viewBox="0 0 32 4" aria-hidden="true"><line x1="2" y1="2" x2="30" y2="2" stroke-dasharray="'+l.dash.join(" ")+'"/></svg>'}
 /* how many of the wall's places use a row (a category key, a condition key) */
-function vocabUses(field,key){return D.wall.pois.filter(function(p){return p[field]===key}).length}
+/* how many places use a row (a category: as their main one or an Also, call 147 Q1; the delete guard and the row's count read it) */
+function vocabUses(field,key){return D.wall.pois.filter(function(p){return p[field]===key||field==="category"&&(p.also||[]).indexOf(key)>=0}).length}
 function c32hex(c){return"#"+c.slice(0,3).map(function(v){return(v<16?"0":"")+Math.round(v).toString(16)}).join("")}
 /* "Used by": every surface that reads the list, each a link to its home (call 72 R1 item 3) */
 var VOCAB_USERS={cats:[["Markers: each point look's icon and category colour","2.4","mk:looks"],["On tap: the tag's category","1.3","tap:looks"],["Explore: each place's line","1.3","ap:explore"],
@@ -158,6 +159,17 @@ function placeEdited(){var id=ui.m&&ui.m.place,p=id&&placeById(id);if(p&&ui.op["
 function wrPlaceItems(){var ps=poiList(),n=ps.length;return D.wall.pois.filter(function(p){return!p.point}).map(function(p,i){return{fo:"poi:"+p.id,title:(n+i+1)+". "+L(p.name),sub:"on the wall"+(p.soon?" · coming soon":""),count:p.world.shapes.length+(p.world.shapes.length===1?" shape":" shapes"),cur:(ui.m&&ui.m.place)===p.id}})}
 ed.addEventListener("toggle",function(e){var d=e.target,id=d.dataset&&d.dataset.fo;if(!id||id.indexOf("poi:")!==0||!d.open||edQuiet(d))return;var pid=id.slice(4),p=placeById(pid);
   if(!p||p.point){if(ui.m)ui.m.place=null;return}ui.m.place=pid;if(LAB.wall!=="lisbon")setWall("lisbon");else renderAll(false)},true);
+/* Places › 3.3.1 Identity › Category (round P10.7c, call 147 Q1, in place): the main category (a select of 2.1's rows: the marker's colour
+   and symbol) and Also (a chip per other row, at most two pressed: the search's filters, and later the suggestions and the medals, read
+   them; the main one is never offered as an Also) */
+edPart("pl:cats",function(){var p=placeEdited();if(!p)return note("This point does not stand on the wall's panorama yet: its category comes with it.");var i=D.wall.pois.indexOf(p),al=placeCats(p).slice(1),full=al.length>=CAT_ALSO_MAX;
+  return row("Category",psel("D.wall.pois."+i+".category",D.wall.cats.map(function(c){return[c.key,L(c.name)]})),"What the place is: its marker takes the category's colour and symbol (Marker Config › 2.1), and the search's filter chips list it under it.")+
+    row("Also",'<div class="filters kcats">'+D.wall.cats.filter(function(c){return c.key!==p.category}).map(function(c){var on=al.indexOf(c.key)>=0;
+      return'<button class="chip" type="button" data-placso="'+esc(p.id+"|"+c.key)+'" aria-pressed="'+on+'"'+(full&&!on?" disabled":"")+'>'+esc(L(c.name))+'</button>'}).join("")+'</div>',
+      "Up to two more categories the place also is (the castle is Royal and also Military): the search's filter chips count it under each, and finding a category's name finds it. The marker keeps the main one's look.",true)});
+/* an Also chip pressed: the category joins the place's Also (at most two) or leaves it (one Undo step: the Editor's write point) */
+ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-placso]");if(!t)return;e.stopPropagation();var q=t.dataset.placso.split("|"),p=placeById(q[0]);if(!p||q[1]===p.category)return;
+  var a=(p.also||[]).filter(function(k){return k!==p.category}),i=a.indexOf(q[1]);if(i>=0)a.splice(i,1);else if(a.length<CAT_ALSO_MAX)a.push(q[1]);p.also=a;renderAll(true)},true);
 edPart("pl:look",function(){var p=placeEdited();if(!p)return note("This point does not stand on the wall's panorama yet: its marker look comes with it.");var i=D.wall.pois.indexOf(p),b="D.wall.pois."+i+".world";
   return fo("pl:look",'Marker look <span class="sub">· '+esc(L(p.name))+': its picks</span>',null,function(){return row("Shows as",psel(b+".presence",[["","Its level's"],["point","A point"],["region","Its regions"],["both","Both"]]),"Its level's layers, or its own.")+
     row("Point look",psel(b+".point",wrLookOpts("point","Its level's")),"Its point's look (Marker Config › Markers).")+row("Region look",psel(b+".region",wrLookOpts("region","Its level's")),"Its shapes' look, unless a shape picks its own.")+

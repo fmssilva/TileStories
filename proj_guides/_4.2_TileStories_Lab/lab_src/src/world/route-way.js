@@ -26,9 +26,6 @@ var ROUTE_WAY={foot_cm:3,below_cm:6,lane_cm:1.6,step_m:0.75};
 /* the wall's scale: its length (m) and whether it is verified (the author's, or the Lab's Real length standing in for a measured wall) */
 function rtScaleOk(){return D.wall.scaleOk===true||D.wall.scaleOk==="true"}
 function rtWall(){var pl=D.wall.plane,real=!!LAB.realLength;return{plane:pl,lengthM:real?ROUTE_FLEX.real_m:pl.w/pl.pxcm/100,verified:real||rtScaleOk(),real:real}}
-/* the distance to a stop from where the visitor stands: "→ 2 m" (Fun: "→ 3 big steps"), "" when the scale is not verified, no camera, or there */
-function rtFar(place){var w=rtWall(),h=rtHere(),p=placeById(place);if(!w.verified||h==null||!p)return"";var m=routeMetres(p.pos,w)-h,a=Math.abs(m);if(a<0.5)return"";
-  return(m<0?"← ":"→ ")+(audienceNow()==="fun"?fmt(TXT("rt_far_steps"),fmtNum(Math.max(1,Math.round(a/ROUTE_WAY.step_m)))):fmt(TXT("rt_far_m"),fmtNum(Math.round(a))))}
 
 /* ----- the route line ----- */
 var WAY={sig:"",t0:0,beads:[]};
@@ -69,8 +66,9 @@ on("world.tap",function(p,sx,sy){var W=rtWayState();if(!W)return;var b=rtBeadAt(
 /* the line follows each change of the route */
 ["route.started","route.stop","route.link","route.held","route.ended","route.continued"].forEach(function(n){on(n,function(){if(typeof worldKick==="function")worldKick()})});
 
-/* ----- the pointer: while the route is held and dimmed, the next stop's edge pointer comes first, with its distance; a tap continues ----- */
-on("pointers.list",function(out){var L0=ui.route&&ui.route.phase==="lead";if(!rtHeldDim()&&!L0)return out;var nx=routeNext((L0?ui.route:ui.routeHeld).state),o=out.filter(function(q){return q.p.id===nx})[0];if(!o)return out;o.far=rtFar(nx);o.rt=true;return[o].concat(out.filter(function(q){return q!==o}))});
+/* ----- the pointer: while the route is held and dimmed (or You lead), the next stop is the pointers' one target (world/pointing.js
+   pointers.target: first, with its distance; it outranks a place picked in the search); a tap continues ----- */
+on("pointers.target",function(){var L0=ui.route&&ui.route.phase==="lead";if(!rtHeldDim()&&!L0)return;var nx=routeNext((L0?ui.route:ui.routeHeld).state);return nx?{id:nx,rt:true}:undefined});
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-mainptr]");if(!b||!rtHeldDim())return;if(b.dataset.mainptr===routeNext(ui.routeHeld.state))rtContinue(ui.routeHeld.id)},true);
 
 /* ----- Lab only: Real length (the preview bar, developer-only): 22.5 m, one section a frame, the foot in view ----- */

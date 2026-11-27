@@ -56,3 +56,16 @@
 @keyframes tapFade{from{opacity:0}to{opacity:1}}   /* tween: OnTapView, the Reduced form's fade */
 @keyframes tapPulse{0%{scale:.8;opacity:1}100%{scale:1.6;opacity:0}}   /* tween: OnTapView, the pulse focus's ring growing and fading, looped */
 /* the media buttons' row (Then & now, Gallery): small tonal pills, in the tag, the screen card or their own glass */
+/* round P10.7c: the summary card docked at the foot (a place picked in the search, off the screen): its picture, two lines, its row and ✕ */
+.tapc .tap-docked{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);bottom:var(--ts-space-4);animation:tapUp var(--ts-duration) var(--ts-ease) both}
+.tapc .tap-dockp{position:relative;display:flex;flex-direction:column;gap:var(--ts-space-2);padding:var(--ts-space-3);border-radius:var(--ts-radius-l)}
+.tapc .tap-docktop{display:flex;align-items:center;gap:var(--ts-space-3);padding-right:var(--ts-touch-target);cursor:pointer}
+.tapc .tap-docked .tap-pic{width:72px;height:72px}
+.tapc .tap-docked .tap-name{display:flex;align-items:center;flex-wrap:wrap;gap:var(--ts-space-1);font:700 var(--ts-size-body)/1.25 var(--ts-font-body)}
+.tapc .tap-docked .tap-name .ts-icon{width:var(--ts-size-body);height:var(--ts-size-body);flex:none;color:var(--ts-ink-2)}
+.tapc .tap-far{color:var(--ts-ink-2);font:600 var(--ts-size-caption)/1.25 var(--ts-font-body)}
+.tapc .tap-cond{font-weight:700;color:var(--ts-ink)}
+.tapc .tap-dockx{position:absolute;right:var(--ts-space-1);top:var(--ts-space-1)}
+.tapc .tap-dockrow{padding-top:0;flex-wrap:wrap}
+.tapc .tap-dockrow [disabled]{opacity:.45;cursor:default}
+.tapc.fx-reduced .tap-docked{animation:tapFade var(--ts-duration-fade) linear both}

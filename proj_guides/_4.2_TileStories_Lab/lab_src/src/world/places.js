@@ -21,6 +21,11 @@ D.wall.cats=[{key:"category_1",name:T("Royal Government","Governo real"),color:[
 /* a place's category row; a place with none (or a key no row has) reads the fallback: no name, white, the question mark */
 var CAT_NONE={key:"",name:T("",""),color:[255,255,255],symbol:"question"};
 function wallCat(p){return D.wall.cats.filter(function(c){return c.key===(p&&p.category)})[0]||CAT_NONE}
+/* a place's categories as a list (round P10.7c, call 147 Q1; study _4.7 §6.6): its main one (its marker's colour and symbol, wallCat),
+   then up to two Also (p.also: the search's filter chips count and find it by them; the suggestions and the medals will read them), each
+   a key a row of 2.1 has, once. Unity (PROPOSED): POIData.also_categories */
+var CAT_ALSO_MAX=2;
+function placeCats(p){if(!p)return[];var out=[];[p.category].concat((p.also||[]).slice(0,CAT_ALSO_MAX)).forEach(function(k){if(k&&out.indexOf(k)<0&&D.wall.cats.some(function(c){return c.key===k}))out.push(k)});return out}
 /* the outline's line styles (Unity's outline_levels line_style: a ring sprite each): the five outline levels, in order of what is left of the
    line, each its dash rhythm in pt (drawn by the marker's status ring and by the card's sample of it; never colour alone); the last is
    faint (drawn at --ts-alpha-faint) and broken (pieces of uneven length), so a lost place never reads as a ruin. A fixed catalogue: a step
@@ -86,7 +91,7 @@ D.wall.pois=(function(K){return[
       {key:"shape_1",name:"Riverside road",type:"path",look:"rg_route",default_corner:"smooth",knots:[K(120,399),K(230,395),K(330,393),K(440,398)]}],
      onWall:[{id:"ag1",name:"Tram",look:"wl_tram",intensity:"normal",placement:{anchor:"shape_1"},cue:"view"}]}},
   {id:"castle_hill",name:T("Castle hill","Colina do castelo"),summary:T("The castle's hill over the town.","A colina do castelo sobre a cidade."),keywords:T("walls, fortress, São Jorge, Moors, view","muralhas, fortaleza, São Jorge, mouros, vista"),
-    category:"category_1",level:"level_2",status:"damaged",pos:{x:252,y:178},card:"painting",
+    category:"category_1",also:["category_3"],level:"level_2",status:"damaged",pos:{x:252,y:178},card:"painting",
     world:{presence:"",point:"",region:"",tap:"",shapes:[
       {key:"shape_1",name:"Outline",type:"polygon",look:"",default_corner:"sharp",knots:[K(220,204),K(220,156),K(228,148),K(236,154),K(236,163),K(254.5,153.5),K(269.5,163),K(270,161.5),K(282,161.5),K(282,204)]}],onWall:[]}},
   {id:"hilltop_convent",name:T("Hilltop convent","Convento no alto"),summary:T("A convent high on the hill. Its story is on its way.","Um convento no alto da colina. A sua história vem a caminho."),keywords:T("nuns, monastery, bell tower, hill","freiras, mosteiro, torre sineira, colina"),category:"category_2",level:"level_3",status:"",soon:true,pos:{x:149,y:139},card:"",
@@ -94,7 +99,7 @@ D.wall.pois=(function(K){return[
   {id:"arcaded_house",name:T("Arcaded house","Casa com arcadas"),summary:T("A house with arches by the road. Its story is on its way.","Uma casa com arcadas junto à estrada. A sua história vem a caminho."),keywords:T("arches, arcade, home, road","arcos, arcadas, casa, estrada"),category:"category_4",level:"level_3",status:"",soon:true,pos:{x:160,y:361},card:"",
     world:{presence:"",point:"",region:"",tap:"",shapes:[],onWall:[]}},
   {id:"ribeira_palace",name:T("The Ribeira Palace","O Paço da Ribeira"),summary:T("The king's palace on the river, before 1755.","O palácio do rei junto ao rio, antes de 1755."),keywords:T("king, royal, river, Terreiro do Paço, library, 1755","rei, real, rio, Terreiro do Paço, biblioteca, 1755"),
-    category:"category_1",level:"level_1",status:"lost",pos:{x:395,y:357},card:"painting",point:"painting",
+    category:"category_1",also:["category_5"],level:"level_1",status:"lost",pos:{x:395,y:357},card:"painting",point:"painting",
     /* the lost building rises (merge P5.1): its card's 3D Model block (by its key) stands on the wall here, 24 cm tall, its look the
        showcase's "The lost building rises" (Library › 5.2) */
     /* its named parts on the wall (round P9.0, call 106 d): the points Quick facts pin to in a tour on the wall, each carrying one fact of

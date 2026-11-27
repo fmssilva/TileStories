@@ -76,7 +76,7 @@ function placeFocus(p,now,rl){if(WORLD.focus!==p.id)return 0;var d=rl?rl.o.motio
 /* a tour's spotlight (call 110 a): the other places' markers and labels at WT_SPOT_DIM of their alpha (as a tapped place's focus dims
    the others), faded in with the spot (k) */
 var WT_SPOT_DIM=0.55;
-function worldPlace(e,p,now,fp,tp,told){var pres=placePresence(p),dim=(fp&&fp!==p?0.55:1)*(tp&&tp!==p?1-(1-WT_SPOT_DIM)*told.k:1)*(mainCatOk(p)?1:0.3),x=e.ctx,start=placeStart(p);
+function worldPlace(e,p,now,fp,tp,told){var pres=placePresence(p),dim=(fp&&fp!==p?0.55:1)*(tp&&tp!==p?1-(1-WT_SPOT_DIM)*told.k:1)*(findCatOk(p)?1:0.3),x=e.ctx,start=placeStart(p);
   var regs=p.world.shapes.map(function(sh){return{sh:sh,r:placeLook(p,"region",sh)}}),showRegion=pres!=="point"&&regs.some(function(q){return!lookQuiet(q.r.o)});
   var f=placeFocus(p,now,regs[0]&&regs[0].r);
   if(showRegion)regs.forEach(function(q,si){var still=q.r.fx.form==="still",T=still?Infinity:now-(start+si*0.25);if(T<0){WORLD.busy=true;return}

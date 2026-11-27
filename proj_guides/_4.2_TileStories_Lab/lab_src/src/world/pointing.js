@@ -2,16 +2,23 @@
    main screen, a pointer at the screen's edge for a place off the screen, in the direction to turn the phone; a tap turns the camera to
    it. App › Screens › Main AR screen › Pointing (D.app.pointing): which places (off, the best N, all), how many, the pointer's look (a
    chip with the name, a dot, an arrow; the arrow on the edge's side) and how far (off, or degrees to turn). The ranking: the higher level first, then the nearer
-   turn; the category filter leaves the others out. The pointers stay inside the screen, clear of the search and the action bar, and
+   turn; the search's filter leaves the others out (world/find.js findCatOk); one target first and always kept (pointers.target: the
+   route's next, else the place picked in the search, its distance said). The pointers stay inside the screen, clear of the search and the action bar, and
    never on one another (they slide along their edge). Unity: the pointer layer on the main screen (UI/Screen/Main). */
 D.app.pointing={others:"top",max:3,look:"chip",how_far:"off"};
 /* the places off the screen, ranked, each with its screen point (px; behind the phone: far off in its direction); a feature may take
    one out (pointers.list: a route's link names its next place on the tour's own edge pointer, world/wall-route.js) */
 function pointersList(){var P=D.app.pointing,W=ph.offsetWidth,H=ph.offsetHeight;if(P.others==="off"||LAB.wall!=="lisbon")return[];
   var lv=function(p){var i=D.wall.levels.indexOf(placeLevel(p));return i<0?9:i};
-  var out=D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())&&mainCatOk(p)}).map(function(p){var s=worldToScreen(p.pos.x,p.pos.y);return{p:p,s:s,d:Math.hypot(s.x-W/2,s.y-H/2)}})
+  var out=D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())&&findCatOk(p)}).map(function(p){var s=worldToScreen(p.pos.x,p.pos.y);return{p:p,s:s,d:Math.hypot(s.x-W/2,s.y-H/2)}})
     .filter(function(o){return o.s.behind||o.s.x<0||o.s.x>W||o.s.y<0||o.s.y>H});
-  out.sort(function(a,b){return lv(a.p)-lv(b.p)||a.d-b.d});out=pipe("pointers.list",out);return P.others==="top"?out.slice(0,Math.max(1,+P.max||1)):out}
+  out.sort(function(a,b){return lv(a.p)-lv(b.p)||a.d-b.d});
+  /* the one target (round P10.7c, study _4.6 §5.1 rule 4: the route's next, else the place picked in the search; pointers.target, the
+     latest answer first): first, kept past the cap, shown even when the filter dims it, with its distance. Unity (PROPOSED): WayTargetRule */
+  var tg=firstAnswer("pointers.target");if(tg&&tg.id){var o=out.filter(function(q){return q.p.id===tg.id})[0];
+    if(!o){var tp=placeById(tg.id);if(tp&&scopeShown(tp,scopeNow())){var ts=worldToScreen(tp.pos.x,tp.pos.y);if(ts.behind||ts.x<0||ts.x>W||ts.y<0||ts.y>H)o={p:tp,s:ts,d:Math.hypot(ts.x-W/2,ts.y-H/2)}}}
+    if(o){o.far=wallFar(tg.id);o.tg=true;if(tg.rt)o.rt=true;out=[o].concat(out.filter(function(q){return q!==o}))}}
+  out=pipe("pointers.list",out);return P.others==="top"?out.slice(0,Math.max(1,+P.max||1)):out}
 /* how far to turn the phone: the angle from the screen's centre (W's degrees) */
 function pointerFar(o){var W=ph.offsetWidth,H=ph.offsetHeight;return fmtNum(Math.round(Math.atan(o.d/camFocal())*180/Math.PI))+"°"}
 /* where a ray from the screen's centre to an off-screen point leaves the screen (a margin inside it), and its angle */
@@ -19,7 +26,7 @@ function pointerEdge(s){var W=ph.offsetWidth,H=ph.offsetHeight,m=parseFloat(them
   return{x:W/2+dx*k,y:H/2+dy*k,a:Math.atan2(dy,dx)*180/Math.PI}}
 function pointersHtml(){var P=D.app.pointing;if(!prefOf("pointers"))return"";return pointersList().map(function(o){var e=pointerEdge(o.s),cat=wallCat(o.p),name=L(o.p.name),side=e.x<ph.offsetWidth*0.3?" at-l":e.x>ph.offsetWidth*0.7?" at-r":"";
   var arrow='<span class="mn-chev" style="transform:rotate('+e.a.toFixed(0)+'deg)">'+uiIcon("chev")+'</span>',dot='<i class="mn-cd" style="background:'+c32(cat.color,1)+'"></i>';
-  return'<button type="button" class="mn-ptr mn-ptr--'+P.look+side+'" data-mainptr="'+esc(o.p.id)+'" style="left:'+e.x.toFixed(0)+'px;top:'+e.y.toFixed(0)+'px" aria-label="'+esc(nameIn(TXT("main_ptr"),"{0}",name))+'">'+
+  return'<button type="button" class="mn-ptr mn-ptr--'+P.look+side+(o.tg?" is-tg":"")+'" data-mainptr="'+esc(o.p.id)+'" style="left:'+e.x.toFixed(0)+'px;top:'+e.y.toFixed(0)+'px" aria-label="'+esc(nameIn(TXT("main_ptr"),"{0}",name))+'">'+
     (P.look==="dot"?dot:P.look==="arrow"?arrow:(side===" at-r"?"":arrow)+dot+'<span class="mn-pn">'+esc(name)+'</span>'+(o.far?'<small class="mn-far">'+esc(o.far)+'</small>':P.how_far==="deg"?'<small>'+pointerFar(o)+'</small>':"")+(side===" at-r"?arrow:""))+'</button>'}).join("")}
 /* after layout: each pointer inside the band between the search and the bar, then slid along its edge off the one before it */
 /* the told place's name on the wall and its marker (WORLD.told, world/world-tour.js), in the phone's px */
@@ -31,7 +38,9 @@ function pointersFit(root){var ps=[].slice.call(root.querySelectorAll(".mn-ptr")
     /* during a tour on the wall (the pointers alone, call 113 c): between the tour's top band and its dock */
     tour=root.classList.contains("mainc--ptr")&&typeof wtTopBand==="function";if(tour){t0=wtTopBand();b0=ph.offsetHeight-wtFootBand()}
     /* round P10.2: under the route's wall strip */
-    var ws=ph.querySelector(".wstrip");if(ws&&ws.getClientRects().length)t0=Math.max(t0,(ws.getBoundingClientRect().bottom-pr.top)/q+gap);var
+    var ws=ph.querySelector(".wstrip");if(ws&&ws.getClientRects().length)t0=Math.max(t0,(ws.getBoundingClientRect().bottom-pr.top)/q+gap);
+    /* round P10.7c: over the docked summary card (world/on-tap.js) */
+    var dk=ph.querySelector(".tapc .tap-docked");if(dk&&dk.getClientRects().length)b0=Math.min(b0,(dk.getBoundingClientRect().top-pr.top)/q-gap);var
     /* a model standing on the wall and its label: a pointer that meets them goes over them (under them when there is no room above; call
        62 d), then slides off the pointers before it. The tour balloon is no obstacle (call 113 c): during a world tour the other places'
        pointers stay at their edge, dimmed like their markers (world/world-tour.css), and may pass under the balloon */
