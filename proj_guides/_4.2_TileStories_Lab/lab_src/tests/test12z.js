@@ -14,7 +14,8 @@
 // [pace]    a real walk between two stops (Real length, a drag) is measured: the pace leaves 0.5 m/s;
 // [review]  Real length keeps the arch model at its real size against the wall (under a tenth of the phone's height); the held route's
 //           pointer pill keeps off Azu over the bar's ✦;
-// [shell]   at 1366x768 and 1920x1080 the phone fits its column whole; the preview bar is under the phone and folds to one chip (kept
+// [shell]   at 1366x768 and 1920x1080 the phone takes its column's width (call 153 b, which retired "the phone fits whole": the column
+//           scrolls when the phone is taller, the column inside the window); the preview bar is under the phone and folds to one chip (kept
 //           across a reload); a real drag of the column's handle resizes it (kept); the arrows, Ctrl+arrows and + over the phone move it.
 // MUTATE=1 (or a list: strip, rest, choices, log, pace, model, shell, keys): no strip; no glide in the rest view; Choices never
 //   shown; no log; no measured walk; the model at the plane's scale; the column not fitted; no keys. Each turns its checks red.
@@ -134,12 +135,15 @@ const { chromium, labUrl } = require('./pw');
   const shell = [];
   for (const [w, h] of [[1366, 768], [1920, 1080]]) {
     await p.setViewportSize({ width: w, height: h }); await W(700); await R('renderPhone(false);""'); await W(300);
-    shell.push(await J('(function(){var a=ph.getBoundingClientRect(),s=document.querySelector(".grid .stagebg").getBoundingClientRect(),t=document.getElementById("ptool").getBoundingClientRect();return{ph:[a.left,a.top,a.right,a.bottom],st:[s.left,s.top,s.right,s.bottom],pt:[t.top,t.bottom],H:innerHeight}})()'));
+    // the column scrolled to its end: the bar under the phone comes into view (the column scrolls)
+    shell.push(await J('(function(){var se=document.querySelector(".grid .stagebg"),a=ph.getBoundingClientRect(),s=se.getBoundingClientRect(),t=document.getElementById("ptool").getBoundingClientRect(),o={ph:[a.left,a.top,a.right,a.bottom],st:[s.left,s.top,s.right,s.bottom],pt:[t.top,t.bottom],H:innerHeight,page:document.scrollingElement.scrollHeight,sh:se.scrollHeight,ch:se.clientHeight};se.scrollTop=se.scrollHeight;var t2=document.getElementById("ptool").getBoundingClientRect();o.pt2=[t2.top,t2.bottom];se.scrollTop=0;return o})()'));
   }
-  // whole (inside the stage and the window, the bar under it) and as large as possible: it fills the room left by the bar on height or on width
-  const fitOk = s => s.ph[1] >= s.st[1] - 1 && s.ph[3] <= s.st[3] + 1 && s.ph[3] <= s.H && s.ph[0] >= s.st[0] - 1 && s.ph[2] <= s.st[2] + 1 && s.pt[0] >= s.ph[3] && s.pt[1] <= s.st[3] + 1 &&
-    Math.min(Math.abs((s.ph[3] - s.ph[1]) - ((s.st[3] - s.st[1]) - 20 - (s.pt[1] - s.pt[0]) - 10)), Math.abs((s.ph[2] - s.ph[0]) - ((s.st[2] - s.st[0]) - 24))) <= 4;
-  ok('[shell] at 1366x768 and 1920x1080 the phone fits its column whole and as large as it can (never cut, no page scroll to see it), the preview bar under it', shell.every(fitOk) && shell[1].ph[3] - shell[1].ph[1] > shell[0].ph[3] - shell[0].ph[1], shell);
+  // the column's width (the default 416 px: the 390 px phone at exactly scale 1, inside the stage), the bar under it; a phone taller than
+  // the column scrolls in it: the column itself stays inside the window (it is the column that scrolls, not a phone hung below the
+  // window), and scrolled to its end the bar shows inside the column
+  const fitOk = s => s.ph[0] >= s.st[0] - 1 && s.ph[2] <= s.st[2] + 1 && Math.abs((s.ph[2] - s.ph[0]) - 390) <= 0.5 && s.ph[1] >= s.st[1] - 1 && s.pt[0] >= s.ph[3] && s.st[3] <= s.H + 1 &&
+    (s.ph[3] <= s.st[3] + 1 && s.pt[1] <= s.st[3] + 1 || s.sh > s.ch && s.pt2[1] <= s.st[3] + 1 && s.pt2[0] >= s.st[1] - 1);
+  ok('[shell] at 1366x768 and 1920x1080 the phone takes its column\'s width (390 px at the default, scale 1), the preview bar under it; where it is taller than the window its column (inside the window) scrolls to the bar (call 153 b)', shell.every(fitOk) && shell[0].sh > shell[0].ch, shell);
   const fold = await clickDoc('#ptool [data-pt="fold"]'); await W(400); const f1 = await J('[document.getElementById("ptool").textContent,LAB.ptoolFolded]');
   await p.reload(); await load(); const f2 = await J('[document.getElementById("ptool").textContent,LAB.ptoolFolded]');
   await clickDoc('#ptool [data-pt="unfold"]'); await W(300); const f3 = await R('LAB.ptoolFolded');

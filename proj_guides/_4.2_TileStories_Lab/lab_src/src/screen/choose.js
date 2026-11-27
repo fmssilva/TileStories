@@ -42,7 +42,9 @@ function chooseHtml(qs){var O=D.app.onboarding,one=qs.length>1||D.app.onboarding
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-chs]");if(!b||!G.gd.pages)return;e.stopPropagation();var q=b.dataset.chs.split("|"),k=q[0],v=q[1];feedback("tap");
   if(k==="int"){var a=(P.profile.interests||[]).slice(),i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v);setProfile("interests",a,"settings")}
   else{if(k==="audience")P.profile.asked=true;setProfile(k,v,"settings")}
-  gdLog("event","Choose: "+k+" "+v);renderAll(true);gdPagePaint(false)},true);
+  gdLog("event","Choose: "+k+" "+v);renderAll(true);gdPagePaint(false);
+  // call 153 d: Azu says the picked Depth's line aloud (its recorded line in the visitor's voice set), the words under the choice
+  if(k==="length")say(TXT("depth_pick_"+v),function(){},function(){},{owner:"screen/choose"})},true);
 /* Let's go on a page that asked Who's exploring: the audience is answered (the default stands when the visitor picked none) */
 function chooseDone(n){if(n&&n.it&&n.it.page==="choose"&&(n.q?n.q==="aud":chooseQs().indexOf("aud")>=0))P.profile.asked=true}
 /* the self-test's signature: Choose as drawn for the bar's options (its questions, its layout's run) */

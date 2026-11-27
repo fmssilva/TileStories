@@ -17,14 +17,14 @@ const fileUrl = 'file:///' + path.join(__dirname, '..', 'tilestories-lab.html').
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
   const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  let pageBytes = 0; p.on('response', async r => { if (/tilestories-lab\.html$/.test(r.url().split('#')[0])) { try { pageBytes = (await r.body()).length } catch (e) {} } });
+  let pageBytes = 0; p.on('response', async r => { if (/tilestories-lab\.html$/.test(r.url().split(/[?#]/)[0])) { try { pageBytes = (await r.body()).length } catch (e) {} } });
   const go = async (pg, u) => { await pg.goto(u); await pg.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 30000 }); await pg.waitForTimeout(600) };
   await go(p, url);
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), T0 = Date.now();
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
 
   // ---------- [http] ----------
-  const loc = await p.evaluate(() => location.href.split('#')[0]);
+  const loc = await p.evaluate(() => location.origin + location.pathname);
   ok('[http] the page comes from the local server and is under 5 MB', loc === 'http://localhost:' + (Number(process.env.LAB_PORT) || 8642) + '/lab_src/tilestories-lab.html' && pageBytes > 1e6 && pageBytes < 5e6, { loc, MB: +(pageBytes / 1e6).toFixed(2) });
   const named = await p.evaluate(async () => { const html = document.documentElement.outerHTML, list = [...new Set(html.match(/assets\/[\w./-]+\.(?:jpg|png|glb)/g) || [])];
     const st = await Promise.all(list.map(a => fetch(a, { method: 'HEAD' }).then(r => r.status).catch(() => 0))); return list.map((a, i) => [a, st[i]]) });

@@ -2,8 +2,9 @@
    phone just above the keyboard) and the square loupe 28 pt above it, following the finger. Every value a token; the sizes the loupe's
    geometry gives (world/loupe-plan.js) are written by its code. Unity: WallStripView (Mode Search) and WallLoupeView, these classes as USS */
 .fdmap{position:relative;margin-top:var(--ts-space-2)}
-.fdm-bar{display:flex;align-items:center;gap:var(--ts-space-3);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-l)}
-.fdm-cap{flex:1;min-width:0;color:var(--ts-ink-2);font:600 var(--ts-size-caption)/1.3 var(--ts-font-body)}
+.fdm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ts-space-2) var(--ts-space-3);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-l)}
+/* the caption beside a short map (the Lab's thumbnail), on its own line above a map as wide as the panel (a long wall's band) */
+.fdm-cap{flex:1 1 8em;min-width:0;color:var(--ts-ink-2);font:600 var(--ts-size-caption)/1.3 var(--ts-font-body)}
 /* the map in the middle (the loupe can follow the finger both ways), the caption before it, the magnifier glyph at the end */
 .fdm-ico{flex:1;display:flex;justify-content:flex-end;color:var(--ts-ink-2)}
 .fdm-ico .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}

@@ -13,13 +13,30 @@ function depthOf(len){var t=(D.app.times||{})[len]||{},dp=D.app.depth||{},th=dep
   return{th:th,imp:Math.min(10,th+Math.max(0,+dp.extraImp||0)),rank:r,rankPrep:r>=LEVEL_RANK_NONE?LEVEL_RANK_NONE:r+Math.max(0,+dp.extraLevels||0)}}
 /* a place shown at a Depth: its level's rank within the Depth's places and the prepared level(s) (core/scope.js scopeTagsOff asks it) */
 function depthPlaceOk(p,len){var d=depthOf(len);return levelRank(p)<=d.rankPrep}
-/* ----- the card's More about this place: the blocks past the Depth but prepared, one tap away (per card, for this visit) ----- */
+/* a prepared place (call 153 d): shown at a Depth only as its prepared level (past the Depth's own places, within the prepared ones), so
+   the wall draws it as a quieter marker (world/world.js: DEPTH_PREP's alpha and size, no name), never hidden; len: the visitor's Depth */
+var DEPTH_PREP={alpha:0.5,size:0.75};
+function depthPlacePrepared(p,len){var d=depthOf(len||scopeNow().length),r=levelRank(p);return r>d.rank&&r<=d.rankPrep}
+/* ----- the card's More about this place (call 153 d): each tap opens the next importances, to the place's end (per card, for this
+   visit). The first tap opens the prepared ones (the Depth's importance + App › 1.1's Prepared beyond); each further tap as many more
+   importances again (at least the next importance a block has), until every block of the card shows. ui.cardMore[card]: the importance
+   the card shows up to now (none: the Depth's own) ----- */
 ui.cardMore={};
-function cardMoreOn(){return!!ui.cardMore[ui.m&&ui.m.poi||"painting"]}
-/* a card block or story row shown on the card now: its Depth's, or a prepared one once More is open */
-function cardItemShown(it,ctx){if(scopeShown(it,ctx))return true;if(!it||!scopeShown(it,ctx,{noImp:true}))return false;return cardMoreOn()&&scopeImp(it)<=depthOf(ctx.length).imp}
-/* how many prepared blocks the card keeps one tap away */
-function cardMoreCount(ctx){var d=depthOf(ctx.length);return(D.poi.card||[]).filter(function(b){var n=scopeImp(b);return n>d.th&&n<=d.imp&&scopeShown(b,ctx,{noImp:true})}).length}
+function cardMoreKey(){return ui.m&&ui.m.poi||"painting"}
+/* the importance the open card shows up to at this Depth: More's own, else the Depth's */
+function cardMoreUpTo(ctx){var d=depthOf(ctx.length),v=+ui.cardMore[cardMoreKey()]||0;return Math.max(d.th,v)}
+/* the importances of the card's blocks still to open (past upTo, its audience and Never applied), lowest first */
+function cardMoreLeft(ctx,upTo){return(D.poi.card||[]).filter(function(b){return scopeImp(b)>upTo&&scopeShown(b,ctx,{noImp:true})}).map(scopeImp).sort(function(a,b){return a-b})}
+/* the importance the next tap opens to: the prepared importance first, then upTo + the Prepared beyond step, never short of the next
+   importance a block has; null when nothing is left */
+function cardMoreNext(ctx){var d=depthOf(ctx.length),up=cardMoreUpTo(ctx),left=cardMoreLeft(ctx,up);if(!left.length)return null;
+  var step=up<d.imp?d.imp:Math.min(10,up+Math.max(1,d.imp-d.th));return Math.max(step,left[0])}
+/* a card block or story row shown on the card now: its Depth's, or one More has opened */
+function cardItemShown(it,ctx){if(scopeShown(it,ctx))return true;if(!it||!scopeShown(it,ctx,{noImp:true}))return false;return scopeImp(it)<=cardMoreUpTo(ctx)}
+/* how many blocks the next tap opens (0: the card shows all it has) */
+function cardMoreCount(ctx){var up=cardMoreUpTo(ctx),nx=cardMoreNext(ctx);return nx==null?0:cardMoreLeft(ctx,up).filter(function(n){return n<=nx}).length}
+/* a tap on More: the card opens to the next importance */
+function cardMoreOpen(ctx){var nx=cardMoreNext(ctx);if(nx!=null)ui.cardMore[cardMoreKey()]=nx;return nx}
 /* ----- a place's told steps, its times, its interests ----- */
 /* a card's told steps for the planner (world/wall-route.js rtInfos at Deep: every importance; its audience and Never) */
 function vtSteps(card,place,ctx){return rtInfos(card,place,Object.assign({},ctx||scopeNow(),{length:"deep"}))}

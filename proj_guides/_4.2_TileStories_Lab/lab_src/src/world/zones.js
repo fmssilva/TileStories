@@ -10,7 +10,8 @@
      the phone's wall draws the sections (their edges, names and standing spots) and the current find's box.
    Unity (PROPOSED): WallZone (a ScriptableObject: kind, shape, tag), WallSection (its band, its standing spot, the leash per section),
    the POI Editor's Zones list drawing the same rows. */
-/* the cut the Lab's wall takes (C5 says 8 for the real 22.5 m wall; the Lab's 1.7 m stand-in reads well in 4) */
+/* the cut the Lab's short wall takes (C5 says 8 for the real 22.5 m wall; the short 1.7 m stand-in reads well in 4; the long wall,
+   world/long-wall.js, takes 6, one a copy of its picture) */
 D.wall.sectionsN=4;
 /* the Lab wall's finds, each box drawn tight round its detail by eye on the wall's picture (assets/wall/lisbon_1755.jpg, the plane's units = its
    px / 2; at 6 px a unit): eight finds, ten
@@ -79,7 +80,7 @@ COMP["pl:zones"]=["Places","Zones"];
 /* ----- the Editor: Places › 3.1 The wall › The wall's sections (the cut) ----- */
 edPart("wall:sections",function(){return fo("wall:sections",'The wall\'s sections <span class="sub">· the wall cut into bands: the strip\'s chapters, the album\'s sets, the standing spots</span>',null,function(){var ss=wallSections();
   return row("Cut into",pslider("D.wall.sectionsN",1,12,1)+' <button class="del" type="button" data-zcut="1">Cut into '+fmtNum(+D.wall.sectionsN||1)+' sections</button>',"How many sections, then Cut: the wall is cut into that many equal bands, each named from its places (the ones with a card first, else its places coming soon), its standing spot in its middle. A cut replaces the sections (one Undo step; each section's story is kept by its number); refine each one in Zones (3.2): its name, its right edge, its standing spot. Unity: WallSectionCutter (PROPOSED).")+
-    rowRo("For the real wall",sectionsForLength(ROUTE_FLEX.real_m,ROUTE_FLEX.section_m)+" sections (C5: a phone frame is about "+ROUTE_FLEX.section_m+" m of wall from 2.5 m away; the real wall is "+ROUTE_FLEX.real_m+" m)","The arithmetic of the study (C5), a fixed rule: the real wall's length over one phone frame's width. The Lab's stand-in wall is cut into 4, which reads well at its size.")+
+    rowRo("For the real wall",sectionsForLength(ROUTE_FLEX.real_m,ROUTE_FLEX.section_m)+" sections (C5: a phone frame is about "+ROUTE_FLEX.section_m+" m of wall from 2.5 m away; the real wall is "+ROUTE_FLEX.real_m+" m)","The arithmetic of the study (C5), a fixed rule: the real wall's length over one phone frame's width. The Lab's short wall is cut into 4, which reads well at its size; the Lab's long wall into 6, one a copy of its picture.")+
     rowRo("Now",ss.map(function(s){return L(s.z.name)}).join(" | "),"The sections, left to right (open Zones to edit each one).")},2)});
 ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-zcut]");if(!b)return;e.preventDefault();e.stopPropagation();zonesCutWall(+D.wall.sectionsN||1);renderAll(true)},true);
 

@@ -985,7 +985,7 @@ What each test file in this folder checks, by the modules it covers. How to run 
   Skip with Seen it and Later, Crowd in front, +2 min until a stop shrinks and a named drop is offered, Deep's longer stop), Settings'
   Wall mini-map Off and Auto, the rest view's strip and its glide, Quick's Go on and Classic's Choices with End here, 6.0's and 1.1's
   rows, the Lab's log, a measured walk, the review notes (the arch model's real size under Real length, the held pointer off Azu), and
-  the Lab's phone column at 1366x768 and 1920x1080 (the phone whole, the bar under it and folded across a reload, the handle, the keys)
+  the Lab's phone column at 1366x768 and 1920x1080 (the phone at the column's width, the column scrolling to the bar, the bar under it and folded across a reload, the handle, the keys)
   (MUTATE: strip, rest, choices, log, pace, model, shell, keys). The phone's column puts the preview bar under the phone, so a test's
   click on the page scrolls with `block: "nearest"` (test12x, test12z): centring the bar scrolled the phone's top out of the window.
   test11l was recorded again: one named change, Explore's route row's honest minutes (#away).
@@ -1076,6 +1076,18 @@ What each test file in this folder checks, by the modules it covers. How to run 
   start and the card's More), a block's dropdown on its collapsed row (the table of 1-10, a digit, Escape, Never, one Undo step), the place's
   passive times moving, 6.1's references, notches and checks, 2.2's Priority and Used for, the Depth's places with no level prepared, the
   Quick card and its More, the words (the real minutes, Normal, Depth, the 12 registered lines) (MUTATE: open, times, prepared, more, normal).
+- *The long Lab wall, the phone fitted to the column, the keyboard's stand-in* (`world/long-wall`, `phone/lab-column`, `phone/lab-keyboard`,
+  `world/visit-time` the prepared places and More, `screen/choose` the Depth line, `editor/world-rows` 2.2's levels; round P10.7w, call 153):
+  the Lab opens on its long wall, so every test written for today's short wall pins it in one place (`tests/pw.js` labUrl: `?wall=short`
+  unless a test asks `{ wall: 'long' }`). `tests/test13q.js` (Node, 1 s) builds the long wall as the page does: 12 places on 3840 units, today's
+  seven once and five copies with their own ids and names, each on its painted building, two a copy; the study's 44 pt rule at the loupe's
+  scale; six sections, one a copy, with their names and stories; the finds in their copies; the short wall built back and the long one again
+  (MUTATE: shift, pair, cut, short). `tests/test13r.js` (about 60 s, on the long wall) clicks on the page: the console's `lw_walk` (a walk by
+  drags, a search typed on the keyboard's stand-in, the loupe on the strip, the six chapters, Long wall to the short wall and back); the
+  column at the default width at exactly scale 1, a real drag of its edge growing the phone, the column scrolling; the keyboard's stand-in on
+  the field's focus, a key typing, gone with the focus; Quick's prepared places quieter with no name; the Depth line said at the start; More
+  opening more on each tap to the card's end; 2.2's + Add a level and Remove (one Undo step each) (MUTATE: column, keyboard, prepared, say,
+  more, levels).
 - *Search: the map with its loupe, the filters, the summary card* (`world/loupe-plan`, `world/wall-loupe`, `world/wall-strip` wstFindHtml,
   `world/find` filters, `world/find-plan` filter rules, `world/on-tap` docked, `world/pointing` target, `world/places` placeCats, round P10.7c,
   calls 143 k, 145 B4, 141 a, 147 Q1): `tests/test13m.js` (Node, 1 s) runs the geometry and the filter's rules on the real 22.47 x 1.14 m wall

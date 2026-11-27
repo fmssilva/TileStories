@@ -117,17 +117,30 @@ ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
   var c=D.wall.cats[+t.dataset.catcol];if(!c)return;c.color=[0,2,4].map(function(k){return parseInt(m[1].substr(k,2),16)});ed.querySelectorAll('[data-catcol="'+t.dataset.catcol+'"]').forEach(function(o){if(o!==t)o.value="#"+m[1]});
   worldKick();if(ev==="change"){emit("configChanged");renderAll(true)}},true)});
 
-/* ----- 2.2 Hierarchy Levels: each level's Priority (round P10.7t) and what it is used for (passive), its layers, picks and reveal delay ----- */
-edPart("lv:looks",function(){return fo("lv:looks",'The wall\'s levels <span class="sub">· what each level shows and the looks it picks</span>',null,function(){
+/* ----- 2.2 Hierarchy Levels: each level's name and Priority (round P10.7t) and what it is used for (passive), its layers, picks and reveal
+   delay; + Add a level and each level's Remove (call 153 e, _2.3: as many levels as wanted, named freely; a removed level's places fall
+   back to the last level; one Undo step each, the Editor's write point) ----- */
+edPart("lv:looks",function(){return fo("lv:looks",'The wall\'s levels <span class="sub">· what each level shows and the looks it picks</span>',null,function(){var n=D.wall.levels.length;
   return D.wall.levels.map(function(l,i){var b="D.wall.levels."+i,rk=levelRank({level:l.key});return fo("lv:"+l.key,'<span class="tagchip">'+rk+'</span> '+esc(L(l.name))+' <span class="sub">· '+levelUses(l)+(levelUses(l)===1?" place":" places")+'</span>',null,function(){
-    return row("Priority",pslider(b+".priority",0,10,1),"Its rank, 1 the most important. Its own number, never the row's place in this table (moving a row changes nothing); two levels may share a rank (a tie falls to each reader's own tie-break); 0 is unset (the row's position stands in). It is also the importance of every place on this level: when time is short the telling keeps the blocks of the places that rank highest first. Unity: HierarchyLevelEntry.priority.")+
+    return row("Name",kWords(l.name,function(lg){return'aria-label="'+esc("The level's name ("+langNameEn(lg)+")")+'"'}),"Its name in every language (the POI's header chip, the Editor's lists), named freely. Unity: HierarchyLevelEntry.name.")+
+      row("Priority",pslider(b+".priority",0,10,1),"Its rank, 1 the most important. Its own number, never the row's place in this table (moving a row changes nothing); two levels may share a rank (a tie falls to each reader's own tie-break); 0 is unset (the row's position stands in). It is also the importance of every place on this level: when time is short the telling keeps the blocks of the places that rank highest first. Unity: HierarchyLevelEntry.priority.")+
       rowRo("Used for","Its places: "+levelUses(l)+" · rank "+rk+" · used for their look, the telling's order when time is short, the search's tie-break, the pointers' rank and the labels' order","Passive: everything that reads this level's Priority (world/places.js levelRank, the one reader).")+
       row("Point",pseg(b+".layers.point",["true","false"],["On","Off"]),"Its places show a point at rest.")+row("Region",pseg(b+".layers.region",["true","false"],["On","Off"]),"Its places show their regions at rest.")+
       row("Label",pseg(b+".layers.label",["true","false"],["On","Off"]),"Its places show their names.")+
       row("Point look",psel(b+".point",wrLookOpts("point","The wall's default")),"The point look its places take (Marker looks, 2.4).")+
       row("Region look",psel(b+".region",wrLookOpts("region","The wall's default")),"The region look its places' shapes take.")+
       row("On-tap look",psel(b+".tap",wrLookOpts("on tap","The app's default")),"What a tap on one of its places shows (App › Screens › On tap).")+
-      row("Reveal delay (s)",pslider(b+".reveal_delay_s",0,3,0.1),"Its places appear this long after the wall is found (lower levels later).")},3)}).join("")},2)});
+      row("Reveal delay (s)",pslider(b+".reveal_delay_s",0,3,0.1),"Its places appear this long after the wall is found (lower levels later).")+
+      '<div class="btnrow"><button class="ubtn sm" type="button" data-lvl="del|'+i+'"'+(n>1?'':' disabled title="The wall keeps at least one level"')+'>Remove</button>'+(levelUses(l)&&n>1?'<span class="uses">its '+levelUses(l)+' place'+(levelUses(l)===1?"":"s")+' move to '+esc(L(D.wall.levels[i===n-1?n-2:n-1].name))+'</span>':"")+'</div>'},3)}).join("")+
+    '<div class="btnrow"><button class="ubtn sm" type="button" data-lvl="add">+ Add a level</button></div>'},2)});
+/* + Add a level: a new level last, its rank the next after the highest; Remove: the level out, its places on the last level left */
+function levelAdd(){var A=D.wall.levels,k=1;while(A.some(function(l){return l.key==="level_"+k}))k++;var pr=A.reduce(function(m,l){return Math.max(m,+l.priority||0)},0)+1;
+  A.push({key:"level_"+k,priority:pr,name:T("Level "+k,"Nível "+k),layers:{point:true,region:false,label:true},point:"",region:"",tap:"",reveal_delay_s:0});return A[A.length-1]}
+function levelRemove(i){var A=D.wall.levels;if(A.length<2||!A[i])return false;var gone=A.splice(i,1)[0],to=A[A.length-1].key;
+  D.wall.pois.forEach(function(p){if(p.level===gone.key)p.level=to});return true}
+ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-lvl]");if(!t)return;e.preventDefault();e.stopPropagation();if(t.disabled)return;
+  var q=t.dataset.lvl.split("|");if(q[0]==="add"){var l=levelAdd();ui.op["lv:"+l.key]=true}else if(!levelRemove(+q[1]))return;
+  emit("configChanged");renderAll(true);worldKick()},true);
 
 /* ----- Places › 3.1 The wall: its own Media here on the wall and the budget every use counts against ----- */
 function wrUseRows(b,u){var kind=(effectLook(u.look)||{}).kind||"wall life",m3=kind==="model on wall";

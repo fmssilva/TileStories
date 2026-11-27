@@ -30,8 +30,10 @@ function wallFar(place){var w=rtWall(),h=rtHere(),p=placeById(place);if(!w.verif
 /* the visitor's place along the authored wall (the Wall Locator's You, merge P6.0): the middle of what the camera sees, as a share of the
    wall's width (0 to 1); null when the camera is off or sees another wall. Unity: the AR camera's pose projected on WallConfigData's plane */
 function visitorAlongWall(){if(!cameraOn()||LAB.wall!=="lisbon")return null;var g=camGeom();return g.dw?Math.max(0,Math.min(1,(g.W/2-g.ox)/g.dw)):null}
-/* the picture painted in the flat frame, the layer turned by the camera's pose (world/camera.js camPlace: from the side its box grows past the screen) */
-function camPaint(){var c=document.getElementById("camera");if(c&&ui.view==="main"&&wallPictureOn()){var g=camGeom(),m=camPlace(c);c.style.backgroundImage="url("+curWall().img()+")";c.style.backgroundSize=g.dw.toFixed(0)+"px "+g.dh.toFixed(0)+"px";c.style.backgroundPosition=(g.ox+m.x).toFixed(0)+"px "+(g.oy+m.y).toFixed(0)+"px"}emit("camPaint.after")}
+/* the picture painted in the flat frame, the layer turned by the camera's pose (world/camera.js camPlace: from the side its box grows past the screen);
+   a wall of copies (the Lab's long wall, world/long-wall.js) repeats its one picture side by side */
+function camPaint(){var c=document.getElementById("camera");if(c&&ui.view==="main"&&wallPictureOn()){var g=camGeom(),m=camPlace(c),wl=curWall(),n=wl.copies||1;c.style.backgroundImage="url("+(n>1?wl.tileImg():wl.img())+")";
+  c.style.backgroundSize=n>1?(g.dw/n).toFixed(2)+"px "+g.dh.toFixed(2)+"px":g.dw.toFixed(0)+"px "+g.dh.toFixed(0)+"px";c.style.backgroundRepeat=n>1?"repeat-x":"";c.style.backgroundPosition=(g.ox+m.x).toFixed(n>1?2:0)+"px "+(g.oy+m.y).toFixed(n>1?2:0)+"px"}emit("camPaint.after")}
 on("renderPhone.before",function(keep){D.wall.wallPois=curWall().pois});on("renderPhone.after",function(keep){camPaint();ph.classList.toggle("testwall",LAB.wall!=="ribeira");camLayer();fabLayer()});
 /* the Belém test wall's points are its markers, always shown (the card's wall keeps its own marker; the panorama's places are drawn by
    the world layer, world/world.js) */

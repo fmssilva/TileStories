@@ -76,16 +76,17 @@ function placeFocus(p,now,rl){if(WORLD.focus!==p.id)return 0;var d=rl?rl.o.motio
 /* a tour's spotlight (call 110 a): the other places' markers and labels at WT_SPOT_DIM of their alpha (as a tapped place's focus dims
    the others), faded in with the spot (k) */
 var WT_SPOT_DIM=0.55;
-function worldPlace(e,p,now,fp,tp,told){var pres=placePresence(p),dim=(fp&&fp!==p?0.55:1)*(tp&&tp!==p?1-(1-WT_SPOT_DIM)*told.k:1)*(findCatOk(p)?1:0.3),x=e.ctx,start=placeStart(p);
+function worldPlace(e,p,now,fp,tp,told){var prep=depthPlacePrepared(p),pres=placePresence(p),dim=(fp&&fp!==p?0.55:1)*(tp&&tp!==p?1-(1-WT_SPOT_DIM)*told.k:1)*(findCatOk(p)?1:0.3)*(prep?DEPTH_PREP.alpha:1),x=e.ctx,start=placeStart(p);
   var regs=p.world.shapes.map(function(sh){return{sh:sh,r:placeLook(p,"region",sh)}}),showRegion=pres!=="point"&&regs.some(function(q){return!lookQuiet(q.r.o)});
   var f=placeFocus(p,now,regs[0]&&regs[0].r);
   if(showRegion)regs.forEach(function(q,si){var still=q.r.fx.form==="still",T=still?Infinity:now-(start+si*0.25);if(T<0){WORLD.busy=true;return}
     drawWallRegion(e,p,q.sh,q.r,{T:T,t:now-WORLD.t0,f:f,alpha:dim,idle:!still})});
   var pt=placeLook(p,"point"),small=pres==="both";
   if(!showRegion||pres==="both"){var a=Math.max(0,Math.min(1,(now-start)/0.4));if(pt.fx.form==="still")a=1;else if(a<1)WORLD.busy=true;
-    drawWallPoint(x,p.pos.x,p.pos.y,1/e.sc*(small?0.75:1),p,pt,{a:a,f:showRegion?0:f,t:now,alpha:dim})}
+    drawWallPoint(x,p.pos.x,p.pos.y,1/e.sc*(small?0.75:1)*(prep?DEPTH_PREP.size:1),p,pt,{a:a,f:showRegion?0:f,t:now,alpha:dim})}
   var o=pt.o,kk=1/e.sc,lv=placeLevel(p),la=Math.max(0,Math.min(1,(now-start)/0.4))*dim;if(pt.fx.form==="still")la=dim;
-  if(!prefOf("labels")||lv&&lv.layers.label===false||o.label==="off"||o.label==="focus"&&!f)return;
+  // a prepared place (call 153 d) keeps its quieter marker and no name: the Depth's own places lead
+  if(prep||!prefOf("labels")||lv&&lv.layers.label===false||o.label==="off"||o.label==="focus"&&!f)return;
   var Rm=o.size_pt/2*kk*(small?0.75:1),name=L(p.name);
   if(showRegion&&pres==="region"){var b=placeBox(p);drawWallLabel(e,name,b.x0,b.y0-(o.label_pt/2+10)*kk,kk,o,la,"left",p)}
   else if(o.label_pos==="below")drawWallLabel(e,name,p.pos.x,p.pos.y+Rm+(wallLabelPt(o)/2+10)*kk,kk,o,la,"center",p);

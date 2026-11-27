@@ -1,6 +1,8 @@
 /* The phone's column of the Lab page (round P10.2, part 10; Lab only: the Lab's frame around the phone, never in the app, no Unity part).
-   - The column is the screen's height under the page's top: the phone is scaled to fit it whole, as large as possible, never cut, on
-     width and height (screen/device.js deviceFrame reads labColumnBox); the column never scrolls, the Editor pane scrolls on its own.
+   - The column is the screen's height under the page's top; the phone takes the column's width as far as it goes (call 153 b: the
+     developer sizes the phone by dragging the column's edge; screen/device.js deviceFrame reads labColumnBox and labColScale), and the
+     column scrolls when the phone is taller than the window; the Editor pane scrolls on its own. The default width (416 px) holds the
+     390 px phone at exactly scale 1 (crisp hairlines): a scale within LABCOL_SNAP of 1 that still fits is 1.
    - A handle on its border to the Editor resizes it; its width is remembered (localStorage, every access wrapped).
    - The preview bar sits under the phone and folds to one chip, "EDITOR ▸" (phone/preview-bar.js; the choice remembered here).
    - Keyboard twins of the phone's moves while the pointer is over the phone or the phone has focus: the arrows pan (as a one-finger
@@ -16,9 +18,14 @@ function labColLayout(){var g=document.querySelector(".grid");if(!g)return;var o
   var top=g.getBoundingClientRect().top+window.scrollY;g.style.setProperty("--lab-col-h",Math.max(420,window.innerHeight-top-8)+"px");
   var gw=g.getBoundingClientRect().width;if(LAB.colW)g.style.setProperty("--lab-col-w",Math.max(LABCOL_MIN,Math.min(gw*0.7,LAB.colW))+"px");else g.style.removeProperty("--lab-col-w");
   var v=g.querySelector(".view");if(v&&!v.querySelector(".lab-colgrip"))v.insertAdjacentHTML("beforeend",'<div class="lab-colgrip" role="separator" aria-orientation="vertical" aria-label="Resize the phone\'s column" title="Drag to resize the phone\'s column"></div>')}
-/* the room the phone has in its column: the stage's box less the preview bar under the phone; null outside the column mode */
+/* the room the phone has in its column: the stage's width less its margin (w) and its whole inner width (room); the height less the
+   preview bar under the phone (h, for the reader that wants it); null outside the column mode */
 function labColumnBox(){if(!labColOn())return null;var st=document.querySelector(".grid.lab-col .stagebg");if(!st)return null;var pt=document.getElementById("ptool"),pth=pt&&pt.offsetHeight&&LAB.previewBar?pt.offsetHeight+10:0;
-  return{w:st.clientWidth-24,h:st.clientHeight-20-pth}}
+  return{w:st.clientWidth-24,room:st.clientWidth,h:st.clientHeight-20-pth}}
+/* the phone's scale in the column (call 153 b): the column's width over the phone's, never under LABCOL_KMIN; within LABCOL_SNAP of 1 it
+   is 1 when the phone still fits the stage (the default width, its thin scrollbar's gutter taken: crisp hairlines) */
+var LABCOL_SNAP=0.03,LABCOL_KMIN=0.5;
+function labColScale(col,w){var k=Math.max(LABCOL_KMIN,col.w/w);return Math.abs(k-1)<=LABCOL_SNAP&&w<=col.room?1:k}
 /* the handle: a drag on the column's border to the Editor sets its width */
 var labGrip=null;
 document.addEventListener("pointerdown",function(e){var h=e.target.closest&&e.target.closest(".lab-colgrip");if(!h)return;var v=h.parentElement;labGrip={x:e.clientX,w:v.getBoundingClientRect().width};h.classList.add("on");h.setPointerCapture&&h.setPointerCapture(e.pointerId);e.preventDefault()},true);

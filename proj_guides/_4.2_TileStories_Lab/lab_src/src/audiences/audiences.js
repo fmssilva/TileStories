@@ -34,7 +34,7 @@ on("renderPhone.before",function(keep,cx){var a=cx.aud=audienceNow(),A=D.app.aud
   // place, world/visit-time.js cardItemShown); a block a playing tour shows is always drawn
   var ctx=scopeNow(),told={};if(G.on)(D.tour.guideSteps||[]).forEach(function(st){if(st.ref)told[st.ref]=true});
   scr.querySelectorAll('[data-ref^="b:"],[data-ref^="r:"]').forEach(function(el){el.classList.toggle("tagout",!told[el.dataset.ref]&&!cardItemShown(tagItem(el.dataset.ref),ctx))});
-  var om=scr.querySelector(".card-more");if(om)om.remove();var nm=ui.view==="main"&&!cardMoreOn()?cardMoreCount(ctx):0;
+  var om=scr.querySelector(".card-more");if(om)om.remove();var nm=ui.view==="main"?cardMoreCount(ctx):0;
   if(nm){var lastB=[].slice.call(scr.querySelectorAll('[data-ref^="b:"]:not(.tagout)')).pop();if(lastB)lastB.insertAdjacentHTML("afterend",'<div class="card-more">'+compHtml("button",{label:fmt(TXT("depth_more"),fmtNum(nm)),kind:"tonal",attrs:' data-cardmore="1"'})+'</div>')}
   var ask=D.app.onboarding.askAudience==="card"&&!P.profile.asked&&ui.view==="main"&&ui.stop!=="closed"&&ui.stop!=="peek",ob=ph.querySelector(".onb:not(.onb-start)");if(!ask&&ob)ob.remove();else if(ask&&!ob)onbShow()});
 /* ----- the first card: "Who's exploring?" One screen, two choices, Skip = the default audience (Expert) ----- */
@@ -92,4 +92,4 @@ function audWhereShow(){var w=D.app.onboarding.askAudience;P.profile.asked=false
 rowDemos({"D.app.onboarding.askAudience":{stop:"half",act:function(){audWhereShow()},ring:".onb|.gdchip"}});
 /* the card's More about this place (round P10.7t): the prepared blocks open in place, in the author's order, for this card and visit */
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-cardmore]");if(!b)return;e.stopPropagation();e.preventDefault();feedback("tap");
-  ui.cardMore[ui.m&&ui.m.poi||"painting"]=true;renderPhone(true);emit("card.more",ui.m&&ui.m.poi||"painting")},true);
+  cardMoreOpen(scopeNow());renderPhone(true);emit("card.more",ui.m&&ui.m.poi||"painting")},true);

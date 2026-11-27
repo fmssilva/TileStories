@@ -25,8 +25,9 @@ function deviceFrame(){var d=dev(),grid=document.querySelector(".grid"),wide=ui.
      the phone is never scaled for a bar that is gone */
   var pt=document.getElementById("ptool");if(pt)pt.style.display=LAB.previewBar?"":"none";var pth=pt&&pt.offsetHeight?pt.offsetHeight+10:0;
   var gw=grid?grid.getBoundingClientRect().width:1380,k=Math.min(1,(window.innerHeight-48-pth)/d.h,wide?Math.max(390,gw*.62)/d.w:1);
-  /* round P10.2 (part 10, Lab only): in the phone's column (phone/lab-column.js) the phone portrait fits it whole, as large as possible */
-  var col=!wide&&typeof labColumnBox==="function"?labColumnBox():null;if(col&&col.w>0&&col.h>0)k=Math.min(2,col.w/d.w,col.h/d.h);
+  /* Lab only (call 153 b): in the phone's column (phone/lab-column.js) the phone portrait takes the column's width, as far as it goes
+     (the column scrolls when it is taller than the window); labColScale keeps the default width at exactly 1 */
+  var col=!wide&&typeof labColumnBox==="function"?labColumnBox():null;if(col&&col.w>0)k=labColScale(col,d.w);
   fit.style.transform="scale("+k+")";fit.style.width=(d.w*k)+"px";fit.style.height=(d.h*k)+"px";fit.style.transformOrigin="top left";
   if(grid)grid.style.gridTemplateColumns=wide?"minmax(0,"+Math.ceil(d.w*k+30)+"px) minmax(0,1fr)":"";return k}
 var deviceT=0;window.addEventListener("resize",function(){clearTimeout(deviceT);deviceT=setTimeout(deviceFrame,120)});
