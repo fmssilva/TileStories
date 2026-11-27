@@ -24,7 +24,7 @@ function chooseQuick(){var pr=P.profile,r=profileNow(),langs=langCodes(),dk=r.mo
 /* one question's section */
 function chooseQ(k){var r=profileNow(),pr=P.profile,sec=function(word,html,opt){return'<section class="chs-q" data-chsq="'+k+'"><b class="'+compCls("type",["eyebrow"])+'">'+TXH(word)+(opt?' <small>'+TXH("onb_optional")+'</small>':"")+'</b>'+html+'</section>'};
   if(k==="style"){var st=themeOptions("style").map(function(o){return o.option});return sec("onb_style",compHtml("choice",{layout:"grid",items:st.map(function(s){return{text:TXT("style_"+s),line:TXT("onb_style_"+s),icon:s==="playful"?"sparkle":"spark",attrs:' data-chs="style|'+s+'"'}}),sel:st.indexOf(r.style)}))}
-  if(k==="aud")return sec("aud_title",audChoice(function(a){return' data-chs="audience|'+a+'"'})+'<small class="chs-note '+compCls("type",["caption"])+'">'+TXH("onb_aud_note")+'</small>');
+  if(k==="aud")return sec("aud_title",audChoice(function(a){return' data-chs="audience|'+a+'"'})+'<small class="chs-note '+compCls("type",["caption"])+'">'+TXH("onb_aud_note")+'</small>'+pipe("aud.extra",""));
   if(k==="length")return sec("onb_length",compHtml("choice",{layout:"grid",items:PROFILE_LENGTHS.map(function(t){return{text:TXT("length_"+t),line:fmt(TXT("length_minutes"),fmtNum(D.app.times[t].minutes)),attrs:' data-chs="length|'+t+'"'}}),sel:PROFILE_LENGTHS.indexOf(r.length)}));
   if(k==="interests"){var ints=pr.interests||[];return sec("onb_interests",compHtml("chipRow",{layout:"wrap",chips:D.wall.lenses.map(function(l){return compHtml("chip",{label:L(l.name),on:ints.indexOf(l.id)>=0,attrs:' data-chs="int|'+l.id+'"'})})}),true)}
   return""}

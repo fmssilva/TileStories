@@ -100,9 +100,9 @@ const { chromium, labUrl } = require('./pw');
   const a1 = await J('[P.found,ui.view,ui.stop,!!ph.querySelector(".al-cel"),albumOn()]');
   ok('[album] in Playful, a real click on Story opens the card and counts the place found; the sticker shows', a1[0].join() === 'castle_hill' && a1[1] === 'main' && a1[2] !== 'closed' && a1[3] && a1[4], a1);
   await R('sheetTo("closed");goScreen("album");renderPhone(false);""'); await W(400);
-  // P10.5 (call 118 b, Q6 a): the album's sets are the wall's sections; Castle hill is in the second (Castle hill · Arched gate)
+  // P10.5 (call 118 b, Q6 a): the album's sets are the wall's sections; Castle hill is in the second (At the castle's feet, call 137 a)
   const a2 = await J('[ph.querySelectorAll(".al .al-tile.got").length,!!ph.querySelector(\'.al [data-alset="sec_2"] .al-tile.got\'),albumCount()]');
-  ok('[album] the album shows it found, in its set (the section Castle hill · Arched gate)', a2[0] === 1 && a2[1] && a2[2].got === 1, a2);
+  ok('[album] the album shows it found, in its set (the section At the castle\'s feet)', a2[0] === 1 && a2[1] && a2[2].got === 1, a2);
   // merge P6.4: Collect offers the album once its own place is collected (the Button's done state, then Open the album): the card's
   // point (the Ribeira Palace) found too, so the collection reads 2 of 7
   await R('if(P.found.indexOf("ribeira_palace")<0)P.found.push("ribeira_palace");goScreen("main",{stop:"closed"});renderPhone(false);scr.insertAdjacentHTML("afterbegin",\'<div class="t11y">\'+KPREV.collect()+\'</div>\');""');

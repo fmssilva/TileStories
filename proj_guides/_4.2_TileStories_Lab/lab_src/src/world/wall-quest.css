@@ -1,0 +1,13 @@
+/* The quest and the family roles (world/wall-quest.js, world/game-family.js, round P10.6, G8 and G9): the tiles flying off at the
+   sneeze, the story's caption, the end card with its stamps (the album's Stamp) and the team's stars, Exploring together? beside Who's
+   exploring, the Reader's psst bubble (the Secret line's bubble) over the game's card. The offers and Pass the phone! are the Stop
+   toast's Message (.rt-offer). Unity: WallQuest's and FamilyMode's views (UI Toolkit, these classes as USS); a flying tile a quad on a
+   short Timeline */
+.qs-fly{position:absolute;z-index:var(--ts-layer-guide);border-radius:var(--ts-radius-s);background-repeat:no-repeat;pointer-events:none;box-shadow:0 var(--ts-space-2) var(--ts-space-4) var(--ts-glass-shadow)}
+.ts-panel.qs-end{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);z-index:var(--ts-layer-guide);display:flex;flex-direction:column;gap:var(--ts-space-2)}
+.qs-stamps{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--ts-space-2)}
+.fam-stars{display:flex;align-items:center;justify-content:center;gap:var(--ts-space-1);margin:0;color:var(--ts-accent-text);font:600 var(--ts-size-caption)/1.3 var(--ts-font-body)}
+.fam-stars .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+.fam-stars b{margin-left:var(--ts-space-1);color:var(--ts-ink)}
+.fam-ask{display:flex;flex-direction:column;gap:var(--ts-space-1);margin-top:var(--ts-space-2)}
+.fam-psst{position:absolute;z-index:var(--ts-layer-guide);max-width:72%;pointer-events:none}

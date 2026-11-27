@@ -12,36 +12,37 @@
    the POI Editor's Zones list drawing the same rows. */
 /* the cut the Lab's wall takes (C5 says 8 for the real 22.5 m wall; the Lab's 1.7 m stand-in reads well in 4) */
 D.wall.sectionsN=4;
-/* the Lab wall's finds, checked by eye on the wall's picture (assets/wall/lisbon_1755.jpg, the plane's units = its px / 2): eight finds, ten
+/* the Lab wall's finds, each box drawn tight round its detail by eye on the wall's picture (assets/wall/lisbon_1755.jpg, the plane's units = its
+   px / 2; at 6 px a unit): eight finds, ten
    zones (the stone cross and the three walkers are painted twice: one find each, found at either). Their order is the hunt's */
 var ZONE_FINDS_LAB=[
-  {id:"zf_cross",find:"cross",name:T("A stone cross","Uma cruz de pedra"),box:{x0:418,y0:343,x1:442,y1:372},
+  {id:"zf_cross",find:"cross",name:T("A stone cross","Uma cruz de pedra"),reader:T("It is in the square by the river, just above the three walkers.","Está na praça junto ao rio, mesmo acima dos três caminhantes."),box:{x0:427,y0:345,x1:441,y1:368},
     riddle:TAud({fun:T("Two stone lines that cross, standing tall. Can you find them?","Duas linhas de pedra que se cruzam, bem altas. Consegues encontrá-las?"),expert:T("Find the stone cross that marked a square or a churchyard.","Encontre a cruz de pedra que assinalava um largo ou um adro.")}),
     found:TAud({fun:T("You found the stone cross! People stopped here to pray on their way.","Encontraste a cruz de pedra! As pessoas paravam aqui para rezar pelo caminho."),expert:T("Stone crosses like this one marked churchyards and crossroads all over the old city.","Cruzes de pedra como esta assinalavam adros e encruzilhadas por toda a cidade antiga.")})},
-  {id:"zf_boatman",find:"boatman",name:T("A boatman","Um barqueiro"),box:{x0:598,y0:372,x1:632,y1:402},
+  {id:"zf_boatman",find:"boatman",name:T("A boatman","Um barqueiro"),reader:T("Look at the far right, on the water near the bottom.","Olhe para a ponta direita, na água, lá em baixo."),box:{x0:608,y0:375,x1:634,y1:398},
     riddle:TAud({fun:T("Someone is rowing on the river. Where is the little boat?","Alguém está a remar no rio. Onde está o barquinho?"),expert:T("Find the small boat rowed on the Tagus: the river was the city's busiest street.","Encontre o pequeno barco a remos no Tejo: o rio era a rua mais movimentada da cidade.")}),
     found:TAud({fun:T("There's the boatman! Boats like his carried people and goods all day long.","Aí está o barqueiro! Barcos como o dele levavam pessoas e mercadorias o dia todo."),expert:T("Small boats ferried people and goods across the Tagus and along the quays every day.","Pequenos barcos levavam pessoas e mercadorias pelo Tejo e ao longo dos cais todos os dias.")})},
-  {id:"zf_procession",find:"procession",name:T("A procession","Uma procissão"),box:{x0:345,y0:336,x1:390,y1:352},
+  {id:"zf_procession",find:"procession",name:T("A procession","Uma procissão"),reader:T("It is in the middle of the wall, a little above the shore.","Está a meio da parede, um pouco acima da margem."),box:{x0:346,y0:334,x1:388,y1:350},
     riddle:TAud({fun:T("Lots of people walking in a long line, one after another.","Muitas pessoas a caminhar numa fila comprida, umas atrás das outras."),expert:T("Find the procession crossing the square.","Encontre a procissão que atravessa a praça.")}),
     found:TAud({fun:T("A procession! On feast days long lines of people walked through the streets.","Uma procissão! Nos dias de festa, longas filas de pessoas desfilavam pelas ruas."),expert:T("Processions crossed the city's squares on feast days, a common sight before 1755.","As procissões atravessavam as praças da cidade nos dias de festa, uma imagem comum antes de 1755.")})},
-  {id:"zf_dome",find:"dome",name:T("A domed tower","Uma torre com cúpula"),box:{x0:482,y0:176,x1:502,y1:210},
+  {id:"zf_dome",find:"dome",name:T("A domed tower","Uma torre com cúpula"),reader:T("Look to the right, among the churches high on the hill.","Olhe para a direita, entre as igrejas no alto da colina."),box:{x0:483,y0:174,x1:499,y1:204},
     riddle:TAud({fun:T("A round roof, like half an egg on top of a tower.","Um telhado redondo, como meio ovo em cima de uma torre."),expert:T("Find the tower crowned by a dome among the churches on the hill.","Encontre a torre coroada por uma cúpula entre as igrejas da colina.")}),
     found:TAud({fun:T("That's the one! Domes like this made the city's skyline round and grand.","É essa! Cúpulas como esta deixavam o horizonte da cidade redondo e imponente."),expert:T("Domes and bell towers rose above the roofs and drew the city's skyline.","Cúpulas e torres sineiras erguiam-se acima dos telhados e desenhavam o horizonte da cidade.")})},
-  {id:"zf_fence",find:"fence",name:T("Posts in the water","Estacas na água"),box:{x0:310,y0:398,x1:385,y1:422},
+  {id:"zf_fence",find:"fence",name:T("Posts in the water","Estacas na água"),reader:T("Low down near the middle, standing in the river.","Cá em baixo, perto do meio, dentro do rio."),box:{x0:310,y0:397,x1:388,y1:420},
     riddle:TAud({fun:T("Wooden posts standing in the river, side by side.","Estacas de madeira dentro do rio, lado a lado."),expert:T("Find the row of posts in the water by the shore.","Encontre a fila de estacas na água junto à margem.")}),
     found:TAud({fun:T("Well spotted! Posts like these kept the boats close to the shore.","Bem visto! Estacas como estas seguravam os barcos junto à margem."),expert:T("Rows of posts in the shallows held boats and nets close to the shore.","Filas de estacas nas águas baixas seguravam barcos e redes junto à margem.")})},
-  {id:"zf_walkers",find:"walkers",name:T("Three walkers","Três caminhantes"),box:{x0:405,y0:398,x1:435,y1:418},
+  {id:"zf_walkers",find:"walkers",name:T("Three walkers","Três caminhantes"),reader:T("Near the shore, just right of the middle.","Junto à margem, um pouco à direita do meio."),box:{x0:412,y0:396,x1:440,y1:414},
     riddle:TAud({fun:T("Three friends out for a walk together. Can you spot them?","Três amigos a passear juntos. Consegues vê-los?"),expert:T("Find the three figures walking side by side.","Encontre as três figuras que caminham lado a lado.")}),
     found:TAud({fun:T("Found them! I wonder where they were going.","Encontraste-os! Para onde iriam eles?"),expert:T("The painters filled the panel with small figures like these, to make the city feel alive.","Os pintores encheram o painel de pequenas figuras como estas, para dar vida à cidade.")})},
-  {id:"zf_carriage",find:"carriage",name:T("A carriage","Uma carruagem"),box:{x0:28,y0:332,x1:70,y1:354},
+  {id:"zf_carriage",find:"carriage",name:T("A carriage","Uma carruagem"),reader:T("At the far left, on the road under the houses.","Na ponta esquerda, na estrada por baixo das casas."),box:{x0:24,y0:333,x1:61,y1:349},
     riddle:TAud({fun:T("It has wheels, and horses pull it along.","Tem rodas, e são os cavalos que a puxam."),expert:T("Find the coach drawn by horses.","Encontre o coche puxado por cavalos.")}),
     found:TAud({fun:T("Clip-clop! You found the carriage. Only rich families rode in one.","Encontraste a carruagem! Só as famílias ricas andavam numa."),expert:T("A coach and horses: in the city of the 1700s only the wealthy rode in one.","Um coche e cavalos: na cidade do século XVIII só os mais ricos andavam num.")})},
-  {id:"zf_belltower",find:"belltower",name:T("A small bell tower","Uma pequena torre sineira"),box:{x0:145,y0:128,x1:166,y1:152},
+  {id:"zf_belltower",find:"belltower",name:T("A small bell tower","Uma pequena torre sineira"),reader:T("Up near the top on the left, over the convent roofs.","Lá em cima, à esquerda, sobre os telhados do convento."),box:{x0:144,y0:126,x1:157,y1:140},
     riddle:TAud({fun:T("Something up high that rings: ding, dong!","Uma coisa lá no alto que toca: dlim, dlão!"),expert:T("Find the small bell tower that called the neighbourhood to Mass.","Encontre a pequena torre sineira que chamava o bairro à missa.")}),
     found:TAud({fun:T("Ding, dong! That's the bell tower.","Dlim, dlão! É a torre sineira."),expert:T("Bells marked the hours and called people to Mass long before clocks were common.","Os sinos marcavam as horas e chamavam as pessoas à missa, muito antes de os relógios serem comuns.")})},
   /* the second painting of two finds: found as the same find */
-  {id:"zf_cross_2",find:"cross",name:T("A stone cross (by the hill)","Uma cruz de pedra (junto à colina)"),box:{x0:143,y0:222,x1:160,y1:240}},
-  {id:"zf_walkers_2",find:"walkers",name:T("Three walkers (by the road)","Três caminhantes (junto à estrada)"),box:{x0:130,y0:333,x1:160,y1:348}}];
+  {id:"zf_cross_2",find:"cross",name:T("A stone cross (by the hill)","Uma cruz de pedra (junto à colina)"),box:{x0:144,y0:222,x1:157,y1:237}},
+  {id:"zf_walkers_2",find:"walkers",name:T("Three walkers (by the road)","Três caminhantes (junto à estrada)"),box:{x0:132,y0:331,x1:154,y1:345}}];
 /* each Lab section's story (the album's "Hear the set's story", G7), by the cut's ids */
 var ZONE_STORIES_LAB={
   sec_1:TAud({fun:T("Up here the town grew quiet: a convent on the hill, a coach on its way, and a little bell calling everyone to Mass.","Aqui em cima a cidade ficava sossegada: um convento na colina, um coche a caminho e um sininho a chamar todos à missa."),
@@ -52,16 +53,21 @@ var ZONE_STORIES_LAB={
     expert:T("The riverside square was the city's stage: the royal palace, the processions and the busy shore, all lost or changed in 1755.","A praça junto ao rio era o palco da cidade: o palácio real, as procissões e a margem cheia de vida, tudo perdido ou mudado em 1755.")}),
   sec_4:TAud({fun:T("So many towers and domes! Churches filled this part of the city, and boats rowed past below.","Tantas torres e cúpulas! As igrejas enchiam esta parte da cidade, e lá em baixo passavam barcos a remos."),
     expert:T("Churches crowd this end of the panel, their towers and domes drawing the skyline above the river traffic.","As igrejas enchem este extremo do painel, com as suas torres e cúpulas a desenhar o horizonte sobre o movimento do rio.")})};
+/* call 137 a: the Lab wall's four sections, named by hand as an author would (warm, short, from what each shows); a new Cut (3.1) names
+   its sections from their places again, and the author renames them in Zones (3.2) */
+var ZONE_NAMES_LAB={sec_1:T("Up on the hill","Lá no alto da colina"),sec_2:T("At the castle's feet","Aos pés do castelo"),sec_3:T("By the river","Junto ao rio"),
+  sec_4:T("Towers and domes","Torres e cúpulas")};
 /* the places as the cut reads them */
 function zonePlaces(){return D.wall.pois.map(function(p){return{id:p.id,x:p.pos.x,card:!!p.card,soon:!!p.soon}})}
 /* a section's automatic name, from its places' names (" · " between them), in each language */
 function zoneNameFrom(ids){var nm=function(l){return ids.map(function(id){var p=placeById(id);return p?wordIn(p.name,l):id}).join(" · ")};return ids.length?T(nm("en"),nm("pt")):null}
-/* cut the wall into n sections: the sections replaced (a story kept by its section's id), the finds kept */
-function zonesCutWall(n){var old={};(D.wall.zones||[]).forEach(function(z){if(z.kind==="section")old[z.id]=z});
-  var secs=zonesCut(n,D.wall.plane.w,zonePlaces()).map(function(s,k){var o=old[s.id]||{};return{id:s.id,kind:"section",name:zoneNameFrom(s.from)||T("Section "+(k+1),"Secção "+(k+1)),x1:s.x1,spot:s.spot,story:o.story||ZONE_STORIES_LAB[s.id]||TAud({fun:T("",""),expert:T("","")})}});
+/* cut the wall into n sections: the sections replaced (a story kept by its section's id), the finds kept; own: hand-written names by the
+   sections' ids (the Lab wall's first cut), none for a new Cut (its names from the places) */
+function zonesCutWall(n,own){own=own||{};var old={};(D.wall.zones||[]).forEach(function(z){if(z.kind==="section")old[z.id]=z});
+  var secs=zonesCut(n,D.wall.plane.w,zonePlaces()).map(function(s,k){var o=old[s.id]||{};return{id:s.id,kind:"section",name:zoneSectionName(own[s.id]||null,zoneNameFrom(s.from),T("Section "+(k+1),"Secção "+(k+1))),x1:s.x1,spot:s.spot,story:o.story||ZONE_STORIES_LAB[s.id]||TAud({fun:T("",""),expert:T("","")})}});
   D.wall.sectionsN=secs.length;D.wall.zones=secs.concat((D.wall.zones||[]).filter(function(z){return z.kind!=="section"}))}
 D.wall.zones=ZONE_FINDS_LAB.map(function(z){return Object.assign({kind:"find",reader:T("","")},z)});
-zonesCutWall(D.wall.sectionsN);
+zonesCutWall(D.wall.sectionsN,ZONE_NAMES_LAB);
 /* the wall's sections now ({id, x0, x1, z}) and its finds ({id, zones, home}) */
 function wallSections(){return zoneSections(D.wall.zones)}
 function wallFinds(){return zoneFinds(D.wall.zones)}
@@ -107,7 +113,7 @@ edPart("pl:zones",function(){var z=zoneCur();if(!z)return note("No zones on this
     rowRo("Shape","a box: "+[z.box.x0,z.box.y0,z.box.x1,z.box.y1].map(Math.round).join(", ")+" (the wall's units; about "+zoneMetres(z.box.x0,z.box.x1).toFixed(2)+" m wide)","Drawn on the phone's wall while this zone is open. Unity: WallZone's shape, edited with the Scene view's handles.")+
     rowRo("The find tag","“"+z.find+"”"+(f&&f.zones.length>1?": one find with "+f.zones.filter(function(id){return id!==z.id}).map(function(id){return L(zoneById(id).name)}).join(", ")+" (found at any of them)":""),"The zones that share a find tag are one find: the hunt accepts any of them (a detail painted twice). Tagged zones become the automatic hunt.")+
     row("A repeated pattern",pseg(P+".pattern",["false","true"],["No","Yes"]),"Yes for a zone on a pattern tile repeated across the wall: the hunt never shows it as a crop (a crop would match many tiles), only as a riddle.")+
-    row("Reader line",kWords(z.reader,function(l){return'aria-label="'+esc("The Reader line ("+langNameEn(l)+")")+'"'},{rows:2,kind:"optional"}),"For the grown-up (G9's Reader): a whispered hint or an extra fact, said when family roles play (a later round). Empty: none.")});
+    row("Reader line",kWords(z.reader,function(l){return'aria-label="'+esc("The Reader line ("+langNameEn(l)+")")+'"'},{rows:2,kind:"optional"}),"For the grown-up (G9's Reader, Experiences › 6.0 › Games › With a family): a whispered hint or an extra fact, the Reader's psst once the find's riddle or clue is said. Empty: the ladder's direction. Also in place on 6.2's finds and the quest's clues.")});
 /* each row's demo: the phone's wall with the sections drawn (a zone's edge, spot or pattern changes what it draws) */
 rowDemos(function(key){if(key==="D.wall.sectionsN"||/^D\.wall\.zones\.\d+\./.test(key))return{wall:true,wait:0,act:function(){ui.zonesOnWall=true;worldKick()},ring:".mainc|#camera"}});
 

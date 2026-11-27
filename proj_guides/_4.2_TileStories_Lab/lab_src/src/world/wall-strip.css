@@ -50,3 +50,8 @@
 .wtour .rt-choices .rt-ctitle{color:var(--ts-ink-2);font:600 var(--ts-size-caption)/1.3 var(--ts-font-body)}
 .wtour .rt-choices .ts-chip{max-width:100%;min-height:calc(var(--ts-touch-target) * .75);height:auto;justify-content:flex-start;white-space:normal;text-align:start}
 .wtour .rt-choices--big .ts-chip{min-height:var(--ts-touch-target);padding-inline:var(--ts-space-4)}
+/* round P10.6: a chapter's number the You label would touch joins the label ("3 You"), its own badge hidden */
+.ws-chn.is-joined{display:none}
+.ws-chn-in{display:inline-block;margin-right:var(--ts-space-1);padding:0 var(--ts-space-1);border-radius:var(--ts-radius-s);font-style:normal;background:var(--ts-on-scrim);color:var(--ts-scrim)}
+.ws-chn-in.is-here{background:var(--ws-mark);color:var(--ts-on-accent)}
+.ts-style-premium .ws-chn-in.is-here{color:var(--ts-ink)}

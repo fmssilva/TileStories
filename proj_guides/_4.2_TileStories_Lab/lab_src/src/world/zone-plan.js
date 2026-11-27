@@ -17,6 +17,9 @@ function zonesCut(n,W,places){n=Math.max(1,Math.floor(n)||1);var out=[];
       card=inB.filter(function(p){return p.card&&!p.soon}),from=(card.length?card:inB).slice(0,ZONE_CUT.names_max).map(function(p){return p.id});
     out.push({id:"sec_"+(k+1),kind:"section",x1:Math.round(x1*10)/10,spot:{x:Math.round((x0+x1)/2*10)/10},from:from})}
   return out}
+/* a section's name (call 137 a): the author's own (a hand-written name, as the Lab wall ships with: "Up on the hill") when it has one,
+   else the cut's name from its places (fromName: their names joined), else the fallback ("Section k"). own, fromName: a word or null */
+function zoneSectionName(own,fromName,fallback){return own||fromName||fallback}
 /* the sections in wall order, each with its x0 (the band before's x1) and x1; zones: every zone */
 function zoneSections(zones){var ss=(zones||[]).filter(function(z){return z.kind==="section"}).slice().sort(function(a,b){return a.x1-b.x1}),prev=0;
   return ss.map(function(s){var o={id:s.id,x0:prev,x1:s.x1,z:s};prev=s.x1;return o})}

@@ -240,6 +240,8 @@ function wallLabelsDraw(e){var L0=WORLD.labels;WORLD.labels=[];WORLD.placed=[];i
   var items=L0.map(function(q,i){var lv=q.p?placeLevel(q.p):null;return{id:q.p?q.p.id:"l"+i,x:q.box.x,y:q.box.y,w:q.box.w,h:q.box.h,ax:q.p?q.p.pos.x:q.box.x,ay:q.p?q.p.pos.y:q.box.y,r:q.P.size_pt/2*q.k,pri:lv?D.wall.levels.indexOf(lv):9}});
   var obs=items.filter(function(it,i){return L0[i].p&&placePresence(L0[i].p)!=="region"}).map(function(it){return{id:it.id,x:it.ax,y:it.ay,r:it.r}}).concat(modelWallBoxes(),wlAzuBoxes());
   var res=labelsPlace(items,obs,wallLabelBand(e),o,u,{x0:-e.g.ox/e.sc,x1:(e.W-e.g.ox)/e.sc,y0:-e.g.oy/e.sc,y1:(e.H-e.g.oy)/e.sc});
+  // round P10.6 (call 137 b): a feature reads where the labels landed (the welcome: a label with no free spot beside Azu moves Azu)
+  emit("wall.labelsPlaced",items,res,obs);
   L0.forEach(function(q,i){var r=res[i],P=q.P,k=q.k,b={x:r.x,y:r.y,w:q.box.w,h:q.box.h},y=b.y+b.h/2;WORLD.placed.push({id:items[i].id,text:q.text,x:(b.x*e.sc+e.g.ox),y:(b.y*e.sc+e.g.oy),w:b.w*e.sc,h:b.h*e.sc,hidden:r.hidden,off:!!r.off,moved:r.moved});if(r.hidden)return;
     c.save();c.globalAlpha=q.alpha;
     if(o.enabled&&o.leader_lines_enabled&&q.p&&r.moved>o.leader_line_min_distance_px){var tx=Math.max(b.x,Math.min(b.x+b.w,q.p.pos.x)),ty=Math.max(b.y,Math.min(b.y+b.h,q.p.pos.y));

@@ -50,7 +50,13 @@ function wstHtml(){var W=wstRoute();if(!W)return"";var R=W.R,bs=wstBeads(R),you=
     '<div class="ws-foot"><span class="ws-cap">'+cap+'</span>'+(rest?"":compHtml("iconButton",{icon:"close",size:"s",kind:"plain",aria:TXT("rt_strip_fold"),attrs:' data-ws="fold"'}))+'</div></div>'}
 /* the layer: drawn over the wall while it shows, kept when nothing changed (no flicker while the camera moves) */
 var WST={html:""};
-function wstPaint(){var h=wstOn()?wstHtml():"",el=ph.querySelector(".wstrip");if(h===WST.html&&(!!el===!!h))return;WST.html=h;if(el)el.remove();if(!h)return;var d=document.createElement("div");d.innerHTML=h;ph.appendChild(d.firstChild)}
+function wstPaint(){var h=wstOn()?wstHtml():"",el=ph.querySelector(".wstrip");if(h===WST.html&&(!!el===!!h))return;WST.html=h;if(el)el.remove();if(!h)return;var d=document.createElement("div");d.innerHTML=h;ph.appendChild(d.firstChild);wstYouChapter()}
+/* round P10.6 (the P10.5 review's mark): a section's number badge never touches the You label: the badge within a space-2 gap of it joins it
+   ("3 You": the number inside the label, on its chapter's colour) and its own badge hides. Measured once drawn (the strip's width varies).
+   Unity: the strip's label layout (a UI Toolkit row) */
+function wstYouChapter(){var y=ph.querySelector(".wstrip .ws-you b");if(!y)return;var yr=y.getBoundingClientRect(),q=ph.getBoundingClientRect().width/ph.offsetWidth,g=(parseFloat(themeVar("--ts-space-2"))||8)*q;
+  ph.querySelectorAll(".wstrip .ws-chn").forEach(function(c){var r=c.getBoundingClientRect();if(r.right+g<yr.left||r.left-g>yr.right||r.bottom+g<yr.top||r.top-g>yr.bottom)return;
+    c.classList.add("is-joined");if(!y.querySelector(".ws-chn-in"))y.insertAdjacentHTML("afterbegin",'<i class="ws-chn-in'+(c.classList.contains("is-here")?" is-here":"")+'" aria-hidden="true">'+esc(c.textContent)+'</i>')})}
 on("renderPhone.after",wstPaint);on("camPaint.after",wstPaint);on("wt.rest",function(){WST.html="";wstPaint()});on("profileChanged",function(){WST.html="";wstPaint()});
 ["route.started","route.stop","route.link","route.held","route.ended","route.continued","route.skipped","route.dropped","route.busy","route.choose"].forEach(function(n){on(n,function(){if(n==="route.started"||n==="route.ended")ui.wstPick=null;setTimeout(wstPaint,0)})});
 setInterval(function(){if(wstRoute())wstPaint()},1000);

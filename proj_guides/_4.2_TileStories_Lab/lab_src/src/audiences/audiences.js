@@ -43,14 +43,14 @@ function onbShow(host){ph.querySelectorAll(".onb").forEach(function(o){o.remove(
   /* the registry's parts: the title role, the choice's option cards (an icon tile, the name, its line), Skip a text button, the note a caption */
   d.innerHTML='<div class="onb-in"><b class="onb-t '+compCls("type",["title"])+'">'+TXH("aud_title")+'</b>'+
     audChoice(function(a){return' data-onb="'+a+'"'})+
-    compHtml("button",{label:TXT("aud_skip"),kind:"text",attrs:' data-onb="skip"'})+'<small class="onb-note '+compCls("type",["caption"])+'">'+TXH("aud_note")+'</small></div>';d.tabIndex=-1;(host||ph).appendChild(d);d.focus({preventScroll:true})}
+    pipe("aud.extra","")+compHtml("button",{label:TXT("aud_skip"),kind:"text",attrs:' data-onb="skip"'})+'<small class="onb-note '+compCls("type",["caption"])+'">'+TXH("aud_note")+'</small></div>';d.tabIndex=-1;(host||ph).appendChild(d);d.focus({preventScroll:true})}
 /* an answer: the same P.profile field the bar and Settings write (setProfile), then the point audience.asked */
 ph.addEventListener("click",function(e){var b=e.target.closest("[data-onb]");if(!b)return;e.stopPropagation();var a=b.dataset.onb;P.profile.asked=true;setProfile("audience",a==="skip"?profileDefaults().audience:a);var o=ph.querySelector(".onb");if(o)o.remove();emit("audience.asked",P.profile.audience,a==="skip");renderAll(true)},true);
 /* ----- Editor: App › Profiles (Who's exploring); Places › 4 · Audiences (coverage); the Guide script's time per step ----- */
 /* App › 1.3 Screens (editor/tree.js): Onboarding's Who's exploring (where it is asked, Try) and Settings and You's audience words, each
    drawn alone (edPart) */
 edPart("s8onb",function(){return comp("s8onb","asked once: Expert or Fun; Skip = the default (Expert)",row("Where to ask",pseg("D.app.onboarding.askAudience",AUD_WHERE.map(function(x){return x[0]}),AUD_WHERE.map(function(x){return x[1]})),"Where the one screen (two choices and Skip) is asked, once: At the app's start (the first pages ask it, after Hello: Guide › 7.4 The mascot speaks up › Sequences › First pages; the first card then does not), On the first card (the first time a card opens), or Never (every visitor is on the default audience, App › 1.1 › The visitor's defaults). Never again after an answer or a Skip; Settings and the profile bar can change it.")+
-      row("Try",'<button class="del" type="button" data-onbtry="1">Show it now</button>',"")+ownbar("s8onb")+ownPanels("s8onb"))});
+      pipe("s8onb.rows","")+row("Try",'<button class="del" type="button" data-onbtry="1">Show it now</button>',"")+ownbar("s8onb")+ownPanels("s8onb"))});
 edPart("s8set",function(){return comp("s8set","in the visitor's Settings: who's exploring, the visit length, the theme, light or dark, the text size, motion",ownbar("s8set")+ownPanels("s8set"))});
 /* Detail Card › 4.7 See it as: the chips a visitor picks during the visit (audiences/lenses.js fills it) */
 on("edCard.html",function(h){var sec=fo("s8","See it as",["new","NEW"],'<div class="note">Who is visiting (the audiences, their time, Who\'s exploring) is the App tab\'s Profiles.</div>',1);

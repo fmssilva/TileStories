@@ -1029,6 +1029,18 @@ What each test file in this folder checks, by the modules it covers. How to run 
   L's taller crop, the rest view's still form (a click on the photo), the album's two stamps and Expert's Places seen, the welcome's two
   marks (the palace label off Azu, the doors as tonal buttons) and the strip's chapters (MUTATE: cut, hold, tap, stamp, ladder, still,
   marks, chapters). test13d and `wt_welcome` check Play's gentle soon on a wall with no game (the hunt's Shown: Never); test11y's album set
-  is the section Castle hill · Arched gate and its sticker is checked for Fun (Expert has none); test11x's Explore without the camera has
+  is the section At the castle's feet (Castle hill, Arched gate) and its sticker is checked for Fun (Expert has none); test11x's Explore without the camera has
   Places, Tours and Games; test8u counts the wall tour's 6 scenes; test8q's [peek] counts an overlap under 1 px as touching (`AZ_SIT_TOUCH`;
   MUTATE=touch: 0, red). test9x's [voice] is red until the hunt's new lines are rendered in the voice sets.
+- *Put the tiles back, the quest "Azu's lost tiles", the family roles, call 137 and the P10.5 marks* (`world/game-plan`, `world/wall-puzzle`,
+  `world/wall-quest`, `world/game-family`, `world/zone-plan`, `world/zones`, `world/wall-welcome`, `world/wall-strip`, `world/wall-hunt`,
+  round P10.6, calls 118 c, 137): `tests/test13g.js` (Node, 1 s) runs the games' pure rules on the Lab wall's real places, finds, section
+  names and the quest's clues, read from their files: the puzzle's forms and pieces (the riverside section's finds first, apart, inside), the
+  snap and the magnet, Lost things' draft and the clue order, the Reader's psst, Pass the phone! and the stars, the sections' hand-written
+  names and a new cut's (MUTATE: snap, order, roles, names). `tests/test13h.js` plays it by real clicks and drags: the console's `wt_quest`
+  first (Play offers the quest, the sneeze, the roles, a find held, its tile dragged back with a clink, Pass the phone!, a hint to I'll show
+  you, the end's five stamps and stars, Put the tiles back from 6.2's Try), Fun's snap and a drop far off, Expert's tighter snap, Calm and
+  Reduce Motion (no bob, a fade), a Solemn point (no game), the rest view's photo, Expert's Play (the hunt) and the quest's order, Exploring
+  together? and the roles On / Off, 6.2's three games, the quest's clues and Lost things with its Undo, 6.0 and 1.3's rows, the sections'
+  names on the strip and a new Cut, Azu stepping aside at text L, the doors' hairline and Expert's registered rungs (MUTATE: snap, clink,
+  order, roles, side, names). `wt_hunt` presses the hunt in Fun's Play offer.

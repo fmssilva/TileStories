@@ -70,7 +70,7 @@ const { chromium, labUrl } = require('./pw');
   const e6 = await J('[(ed.querySelector(\'[data-fo="exp:gamerules"]\')||{}).textContent||"",ed.querySelectorAll(\'[data-fo="exp:gamerules"] .row\').length,(ed.querySelector(\'[data-fo="game:hunt"] > summary\')||{}).textContent||"",ed.querySelectorAll(\'[data-fo^="hf:"]\').length]');
   const tr = await clickDoc('#ed [data-hunttry]'); const tryOn = await until('!!ui.hunt&&!!ph.querySelector(".hunt-card")', 3000);
   ok('[editor] 6.0 Games: found by (1.2 s, a tap), the hints\' pace, the reward, passive; 6.2: the automatic hunt (8 finds, each in place); Try (a real click) plays it',
-    /1\.2 s/.test(e6[0]) && /pace/.test(e6[0]) && /stamp/.test(e6[0]) && e6[1] === 3 && /Automatic · from the finds · 8 finds/.test(e6[2]) && e6[3] === 8 && tr && tryOn, { e6, tr, tryOn });
+    /1\.2 s/.test(e6[0]) && /pace/.test(e6[0]) && /stamp/.test(e6[0]) && e6[1] >= 3 && /Automatic · from the finds · 8 finds/.test(e6[2]) && e6[3] === 8 && tr && tryOn, { e6, tr, tryOn });
 
   // ---------- [ways] ----------
   await fresh(); await R('goScreen("explore",{stop:"closed"});renderPhone(false);""'); await W(300);

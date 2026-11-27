@@ -8,6 +8,12 @@
    in a row that wraps (text L: a second row), no dots between them */
 .wl-doors .ts-message__quiet{flex-wrap:wrap;gap:var(--ts-space-2);margin-top:var(--ts-space-2)}
 .wl-doors .ts-message__quiet .ts-btn{flex:0 1 auto}
+/* round P10.6 (the P10.5 review's mark): on Premium's light glass the tonal ground nearly matches the toast, so the smaller doors keep a
+   hairline edge in the ink's line colour: they read as buttons in every look (Playful's frames already draw theirs) */
+.ts-style-premium .wl-doors .ts-message__quiet .ts-btn--tonal{box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-line)}
 .wl-doors .ts-message__dot{display:none}
 .wl-watch .mainc,.wl-watch .wstrip{opacity:0;pointer-events:none;transition:opacity var(--ts-duration-slow) ease}
 .ts-motion-reduced.wl-watch .mainc,.ts-motion-reduced .wl-watch .mainc{transition:none}
+/* call 137 b: Azu steps to the ✦'s other side while the welcome shows, when a wall label has no free spot beside him (still home) */
+.gbtn-wrap.az-swap{flex-direction:row-reverse}
+.gbtn-wrap.side-right.az-swap{flex-direction:row}
