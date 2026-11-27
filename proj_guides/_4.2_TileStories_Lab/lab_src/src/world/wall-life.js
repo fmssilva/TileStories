@@ -62,11 +62,14 @@ function lifeStates(now){var pol=D.app.effectPolicy,loops=0,out=[],due=[],ease=f
     // the told place's spotlight: the loops outside it pause, one quiet loop inside it plays
     if(spot&&trig!=="focus"){if(!o.p||o.p.id!==T.id){st.on=false;st.paused="outside the told place";return}if(!lifeShowcase(r)&&++inside>1){st.on=false;st.paused="one loop inside the told place";return}}
     if(!st.on||still||trig!=="every")return;var rl=lifeRunLen(o,r);if(now-R.runStart<=rl){loops++;st.run=Math.max(0,Math.min(1,(now-R.runStart)/rl));st.env=1;st.t=now-R.runStart}});
+  /* the continuous loops leave one slot to the wall's occasional runs (the birds, a guest) while any is in view: three always-on hosts
+     (a flow, a curtain, a living panel) would otherwise hold every slot and the occasional ones would never play */
+  var loopCap=pol.loops-(pol.loops>1&&out.some(function(x){return x.on&&!x.still&&x.trig==="every"})?1:0);
   out.forEach(function(st){var o=st.o,r=st.r,R=st.R,show=lifeShowcase(r),start=st.start;if(!st.on||st.trig==="cue")return;
     // a use that stands (depth layers, a sound): there while in view, no loop slot
     if(st.trig==="stand"){st.env=1;return}
     if(st.still){if(st.trig!=="every")st.env=1;return}
-    if(st.trig==="loop"){if(loops>=pol.loops){st.waiting=true;return}loops++;st.env=Math.min(1,(now-start)/0.5);st.run=((now-start)/lifeRunLen(o,r))%1;st.t=now-start;return}
+    if(st.trig==="loop"){if(loops>=loopCap){st.waiting=true;return}loops++;st.env=Math.min(1,(now-start)/0.5);st.run=((now-start)/lifeRunLen(o,r))%1;st.t=now-start;return}
     if(st.trig==="reveal"){var d=r.o.wipe_s||0;if(R.runStart<0){if(show&&now<LIFE.showUntil){st.waiting=true;return}R.runStart=now;if(show)LIFE.showUntil=now+d}
       st.env=d?Math.min(1,(now-R.runStart)/d):1;st.t=now-R.runStart;return}
     if(st.trig==="focus"){var dd=r.o.dur_s||0,isF=o.p&&WORLD.focus===o.p.id,closeOn=r.o.close_on_unfocus!==false;

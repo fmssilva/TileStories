@@ -7,7 +7,9 @@
 //   trip to another tab; One section open at a time On: opening one closes the others; Collapse all takes the tab back to its outline.
 // [links] a link to a deep place (Ask about the view's "Said by the guide: … What's in view", a real click) opens its path and lands it
 //   under the pinned headers; Captions' Highlight link (round 19) the same at level 2.
-// [sticky] 2 · The tour and its Guide panel open (real clicks), the page scrolled by the wheel: the section's header pinned at the top,
+// The Editor pane scrolls on its own (round P10.2 part 10, phone/lab-column.js: .grid.lab-col > .ed > .edbody): every top below is
+//   measured from the pane's scroll box (its top edge, PT), and the test scrolls the pane, not the window.
+// [sticky] 2 · The tour and its Guide panel open (real clicks), the pane scrolled by the wheel: the section's header pinned at the top,
 //   the panel's just under it, by the test's own arithmetic (each top = the one above's bottom, no overlap, one line each, the same at
 //   every wheel step); a row scrolled to lands under them (scroll-margin); a third level does not pin; a real tap on a pinned header
 //   scrolls back to its start and leaves it open.
@@ -41,6 +43,8 @@ const url = labUrl('#probe');
   await R('D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;LAB.rowDemo=false;G.gd&&(G.gd.manual=true);""');
   const SECS = ['s7mascot', 'gt1', 'gd:g:ontour', 'gt4', 'gt3', 'gt0'];
   const sum = id => `ed.querySelector('[data-fo="${id}"] > summary')`;
+  /* P10.2 part 10: the Editor pane is its own scroller; o is its scroll box's top in the window, every top is measured from it */
+  const PT = 'var o=ed.getBoundingClientRect().top+ed.clientTop;';
   const click = async id => { await p.locator(`[data-fo="${id}"] > summary`).first().click(CT).catch(NC); await W(200); };
   const openState = () => R(`[${SECS.map(id => `!!ed.querySelector('[data-fo="${id}"]').open`).join(',')}]`);
 
@@ -83,43 +87,43 @@ const url = labUrl('#probe');
   // ---------- [links] a link to a deep place lands under the pinned headers ----------
   await click('s7ask'); await click('s7cam');
   await p.locator('[data-fo="s7cam"] .row.ref [data-gonode="7.4|gd:g:inview"]').click(CT).catch(NC); await W(400);
-  const l1 = await R(`var t=ed.querySelector('[data-fo="gd:g:inview"]'),a=${sum('gt4')}.getBoundingClientRect(),c=${sum('gd:content')}.getBoundingClientRect(),r=t.getBoundingClientRect();
-    [["gt4","gd:content","gd:g:inview"].every(function(id){return ed.querySelector('[data-fo="'+id+'"]').open}),a.top,a.bottom,c.top,c.bottom,r.top,innerHeight]`);
-  ok(`[links] A real click on Ask about the view's reference row "Edit in Guide › The mascot speaks up" (The mascot comments) opens its path (4 · The mascot speaks up › Content › What's in view) and lands it under the two pinned headers (theirs at ${Math.round(l1[1])}-${Math.round(l1[2])} and ${Math.round(l1[3])}-${Math.round(l1[4])} px, it at ${Math.round(l1[5])} px)`,
-    l1[0] && Math.abs(l1[1]) < 0.6 && Math.abs(l1[3] - l1[2]) < 0.6 && l1[5] >= l1[4] - 0.5 && l1[5] < l1[6] / 2, l1);
+  const l1 = await R(`${PT}var t=ed.querySelector('[data-fo="gd:g:inview"]'),a=${sum('gt4')}.getBoundingClientRect(),c=${sum('gd:content')}.getBoundingClientRect(),r=t.getBoundingClientRect();
+    [["gt4","gd:content","gd:g:inview"].every(function(id){return ed.querySelector('[data-fo="'+id+'"]').open}),a.top-o,a.bottom-o,c.top-o,c.bottom-o,r.top-o,ed.clientHeight]`);
+  ok(`[links] A real click on Ask about the view's reference row "Edit in Guide › The mascot speaks up" (The mascot comments) opens its path (4 · The mascot speaks up › Content › What's in view) and lands it under the two pinned headers (from the pane's top: theirs at ${Math.round(l1[1])}-${Math.round(l1[2])} and ${Math.round(l1[3])}-${Math.round(l1[4])} px, it at ${Math.round(l1[5])} px)`,
+    l1[0] && Math.abs(l1[1]) < 0.6 && Math.abs(l1[3] - l1[2]) < 0.6 && l1[5] >= l1[4] - 0.5 && l1[5] < l1[6] / 2, l1);  // (the upper half of the pane)
   await R('ui.op={};ui.op.gt1=true;ui.op.s7cap=true;renderEditor();""'); await W(100);
   await p.locator('[data-fo="s7cap"] [data-goto="gt:speech"]').click(CT).catch(NC); await W(400);
-  const l2 = await R(`var a=${sum('s7mascot')}.getBoundingClientRect(),c=${sum('gt:speech')}.getBoundingClientRect(),d=ed.querySelector('[data-fo="gt:speech"]');[d.open,a.top,a.bottom,c.top,d.getBoundingClientRect().top]`);
+  const l2 = await R(`${PT}var a=${sum('s7mascot')}.getBoundingClientRect(),c=${sum('gt:speech')}.getBoundingClientRect(),d=ed.querySelector('[data-fo="gt:speech"]');[d.open,a.top-o,a.bottom-o,c.top-o,d.getBoundingClientRect().top-o]`);
   ok('[links] ...Captions\' Highlight link (round 19, a real click): 1 · The mascot › Speech on screen open, its header just under its section\'s, its start not under either', l2[0] && Math.abs(l2[1]) < 0.6 && l2[3] >= l2[2] - 0.5 && l2[3] - l2[2] < 2 && l2[4] >= l2[2] - 0.5, l2);
   tsec('links');
 
   // ---------- [sticky] two pinned headers, stacked exactly ----------
   await p.locator('.accbar [data-acc="collapse"]').click(CT).catch(NC); await W(300);
   await click('s7dock');
-  const pin = () => R(`var a=${sum('gt1')}.getBoundingClientRect(),c=${sum('s7dock')}.getBoundingClientRect(),d=ed.querySelector('[data-fo="s7dock"]').getBoundingClientRect(),u=${sum('s7dock')}.querySelector(".sub");
-    [a.top,a.bottom,c.top,c.bottom,d.top,a.height,c.height,!!u&&getComputedStyle(u).textOverflow==="ellipsis"&&getComputedStyle(${sum('gt1')}).whiteSpace==="nowrap",getComputedStyle(${sum('gt1')}).backgroundColor,getComputedStyle(${sum('s7dock')}).backgroundColor,getComputedStyle(${sum('s7dock')}).boxShadow]`);
-  const d0 = await R(`ed.querySelector('[data-fo="s7dock"]').getBoundingClientRect().top+scrollY`);
-  await p.evaluate(y => window.scrollTo(0, y - 60), d0); await W(150);
+  const pin = () => R(`${PT}var a=${sum('gt1')}.getBoundingClientRect(),c=${sum('s7dock')}.getBoundingClientRect(),d=ed.querySelector('[data-fo="s7dock"]').getBoundingClientRect(),u=${sum('s7dock')}.querySelector(".sub");
+    [a.top-o,a.bottom-o,c.top-o,c.bottom-o,d.top-o,a.height,c.height,!!u&&getComputedStyle(u).textOverflow==="ellipsis"&&getComputedStyle(${sum('gt1')}).whiteSpace==="nowrap",getComputedStyle(${sum('gt1')}).backgroundColor,getComputedStyle(${sum('s7dock')}).backgroundColor,getComputedStyle(${sum('s7dock')}).boxShadow]`);
+  /* the pane scrolled (P10.2: the pane, not the window) to 60 px above the Guide panel, the window at its top */
+  await R(`scrollTo(0,0);${PT}ed.scrollTop+=ed.querySelector('[data-fo="s7dock"]').getBoundingClientRect().top-o-60;""`); await W(150);
   const box = await p.locator('#ed').boundingBox(); await p.mouse.move(box.x + box.width / 2, 450);
   const steps = [];
   for (let i = 0; i < 5; i++) { await p.mouse.wheel(0, 90); await W(140); steps.push(await pin()); }
   const s3 = steps[steps.length - 1];
-  ok('[sticky] Scrolled by the wheel inside 2 · The tour › Guide panel: the section\'s header pinned at the top (0 px) and the panel\'s just under it, its top = the section header\'s bottom, at every one of 5 wheel steps',
+  ok('[sticky] Scrolled by the wheel inside 2 · The tour › Guide panel: the section\'s header pinned at the pane\'s top (0 px, P10.2) and the panel\'s just under it, its top = the section header\'s bottom, at every one of 5 wheel steps',
     steps.slice(1).every(s => Math.abs(s[0]) < 0.6 && Math.abs(s[2] - s[1]) < 0.6 && s[4] < s[2] - 1), steps.map(s => s.slice(0, 5).map(x => Math.round(x * 10) / 10)));
   ok('[sticky] ...nothing overlaps (the panel\'s header starts where the section\'s ends), each one line (34 and 32 px, the sub-line cut with an ellipsis), on the foldouts\' own opaque colours with a hairline under',
     s3[2] >= s3[1] - 0.5 && Math.abs(s3[5] - 34) < 0.6 && Math.abs(s3[6] - 32) < 0.6 && s3[7] && /rgb\(60, 60, 60\)/.test(s3[8]) && /rgb\(65, 65, 65\)/.test(s3[9]) && /1px/.test(s3[10]), s3.slice(5));
-  const rw = await R(`var r=rowEl(ed,"s7dock","Talk button");r.scrollIntoView({block:"start"});var c=${sum('s7dock')}.getBoundingClientRect(),x=r.getBoundingClientRect();[x.top,c.bottom,document.elementFromPoint(x.left+40,x.top+x.height/2)===r||r.contains(document.elementFromPoint(x.left+40,x.top+x.height/2))]`);
+  const rw = await R(`var r=rowEl(ed,"s7dock","Talk button");r.scrollIntoView({block:"start"});${PT}var c=${sum('s7dock')}.getBoundingClientRect(),x=r.getBoundingClientRect();[x.top-o,c.bottom-o,document.elementFromPoint(x.left+40,x.top+x.height/2)===r||r.contains(document.elementFromPoint(x.left+40,x.top+x.height/2))]`);
   ok(`[sticky] ...a row scrolled to (Talk button) lands under the pinned headers, not under them (its top ${Math.round(rw[0])} px, the headers' bottom ${Math.round(rw[1])} px), and is the one under a finger there`, rw[0] >= rw[1] - 0.5 && rw[2], rw);
-  await p.locator(`[data-fo="s7dock"] > summary`).click(CT).catch(NC); await until(`Math.abs(ed.querySelector('[data-fo="s7dock"]').getBoundingClientRect().top-34)<1.5`, 2500);
-  const bk = await R(`[ed.querySelector('[data-fo="s7dock"]').open,ed.querySelector('[data-fo="s7dock"]').getBoundingClientRect().top]`);
+  await p.locator(`[data-fo="s7dock"] > summary`).click(CT).catch(NC); await until(`${PT}Math.abs(ed.querySelector('[data-fo="s7dock"]').getBoundingClientRect().top-o-34)<1.5`, 2500);
+  const bk = await R(`${PT}[ed.querySelector('[data-fo="s7dock"]').open,ed.querySelector('[data-fo="s7dock"]').getBoundingClientRect().top-o]`);
   ok('[sticky] A real tap on the pinned Guide panel header scrolls back to its start (its top just under the section\'s header, 34 px) and leaves it open', bk[0] && Math.abs(bk[1] - 34) < 1.5, bk);
   await p.mouse.wheel(0, 300); await W(200);
-  await p.locator(`[data-fo="gt1"] > summary`).click(CT).catch(NC); await until(`Math.abs(ed.querySelector('[data-fo="gt1"]').getBoundingClientRect().top)<1.5`, 2500);
-  const bk2 = await R(`[ed.querySelector('[data-fo="gt1"]').open,ed.querySelector('[data-fo="gt1"]').getBoundingClientRect().top]`);
+  await p.locator(`[data-fo="gt1"] > summary`).click(CT).catch(NC); await until(`${PT}Math.abs(ed.querySelector('[data-fo="gt1"]').getBoundingClientRect().top-o)<1.5`, 2500);
+  const bk2 = await R(`${PT}[ed.querySelector('[data-fo="gt1"]').open,ed.querySelector('[data-fo="gt1"]').getBoundingClientRect().top-o]`);
   ok('[sticky] ...and on the pinned 2 · The tour: back to its start (0 px), still open', bk2[0] && Math.abs(bk2[1]) < 1.5, bk2);
   await click('gt:ways'); await click('s7gbtn');
-  await R(`var d=ed.querySelector('[data-fo="s7gbtn"]');scrollBy(0,d.getBoundingClientRect().top-66+40);""`); await W(150);
-  const l3 = await R(`var d=ed.querySelector('[data-fo="s7gbtn"]'),s=d.querySelector(":scope > summary");[getComputedStyle(s).position,s.getBoundingClientRect().top-d.getBoundingClientRect().top<1.5&&s.getBoundingClientRect().top<66,${sum('gt:ways')}.getBoundingClientRect().top]`);
+  await R(`${PT}var d=ed.querySelector('[data-fo="s7gbtn"]');ed.scrollTop+=d.getBoundingClientRect().top-o-66+40;""`); await W(150);
+  const l3 = await R(`${PT}var d=ed.querySelector('[data-fo="s7gbtn"]'),s=d.querySelector(":scope > summary");[getComputedStyle(s).position,s.getBoundingClientRect().top-d.getBoundingClientRect().top<1.5&&s.getBoundingClientRect().top-o<66,${sum('gt:ways')}.getBoundingClientRect().top-o]`);
   ok('[sticky] ...a third level (Ways in › Guide button) does not pin: it scrolls away under Ways in, which is pinned at 34 px', l3[0] === 'static' && l3[1] && Math.abs(l3[2] - 34) < 0.6, l3);
   tsec('sticky');
 
@@ -203,19 +207,18 @@ const url = labUrl('#probe');
   ok('[card & global] Detail Card, One section open at a time On: two real clicks on 4.6 Card Controls (closed, then opened) leave it open alone, its foldouts collapsed', JSON.stringify(co[0]) === '["s5"]' && co[1] === 0, co);
   /* the Navigation Bar's foldout (about 540 px open: a header stays pinned only while its foldout runs on under it) */
   await click('s5bar');
-  const cpin = () => R(`var a=${sum('s5')}.getBoundingClientRect(),c=${sum('s5bar')}.getBoundingClientRect(),d=ed.querySelector('[data-fo="s5bar"]').getBoundingClientRect();[a.top,a.bottom,c.top,c.bottom,d.top,d.height]`);
-  const c0 = await R(`ed.querySelector('[data-fo="s5bar"]').getBoundingClientRect().top+scrollY`);
-  await p.evaluate(y => window.scrollTo(0, y - 60), c0); await W(150);
+  const cpin = () => R(`${PT}var a=${sum('s5')}.getBoundingClientRect(),c=${sum('s5bar')}.getBoundingClientRect(),d=ed.querySelector('[data-fo="s5bar"]').getBoundingClientRect();[a.top-o,a.bottom-o,c.top-o,c.bottom-o,d.top-o,d.height]`);
+  await R(`scrollTo(0,0);${PT}ed.scrollTop+=ed.querySelector('[data-fo="s5bar"]').getBoundingClientRect().top-o-60;""`); await W(150);
   const eb = await p.locator('#ed').boundingBox(); await p.mouse.move(eb.x + eb.width / 2, 450);
   const cst = []; for (let i = 0; i < 4; i++) { await p.mouse.wheel(0, 70); await W(140); cst.push(await cpin()); }
-  ok('[card & global] ...its Navigation Bar opened too (a real click), scrolled by the wheel: 5 · Card Controls pinned at the top (0 px) and the Navigation Bar\'s header just under it (its top = the section header\'s bottom), at every wheel step',
+  ok('[card & global] ...its Navigation Bar opened too (a real click), scrolled by the wheel: 5 · Card Controls pinned at the pane\'s top (0 px, P10.2) and the Navigation Bar\'s header just under it (its top = the section header\'s bottom), at every wheel step',
     cst.slice(1).every(s => Math.abs(s[0]) < 0.6 && Math.abs(s[2] - s[1]) < 0.6 && s[4] < s[2] - 1), cst.map(s => s.map(x => Math.round(x * 10) / 10)));
   /* the links into both tabs: Languages & Terms' Go to (real clicks) opens the path and lands under the pinned headers */
   const land = async (owner, sec) => { await R('ui.op={w3:true};ui.level=1;ui.tab="words";renderEditor();scrollTo(0,0);""'); await W(200);
     await p.locator(`#ed [data-goloc="${owner}"]`).first().click(CT).catch(NC); await W(500);
-    return R(`var t=ed.querySelector('[data-fo="${owner}"]'),a=${sum(sec)}.getBoundingClientRect(),r=t?t.getBoundingClientRect():{top:-1};[ui.tab,!!t&&t.open&&ed.querySelector('[data-fo="${sec}"]').open,a.top,a.bottom,r.top,innerHeight]`); };
+    return R(`${PT}var t=ed.querySelector('[data-fo="${owner}"]'),a=${sum(sec)}.getBoundingClientRect(),r=t?t.getBoundingClientRect():{top:o-1};[ui.tab,!!t&&t.open&&ed.querySelector('[data-fo="${sec}"]').open,a.top-o,a.bottom-o,r.top-o,ed.clientHeight]`); };
   const lc = await land('s5top', 's5'), lg = await land('g:10s', 'g:10');
-  ok(`[card & global] Languages & Terms' Go to (real clicks) opens the path in Detail Card (4.6 Card Controls › Top bar) and in Marker Config (Select, Filter & Search › its search field), each landing under the pinned header (at ${Math.round(lc[4])} and ${Math.round(lg[4])} px, the headers' bottoms ${Math.round(lc[3])} and ${Math.round(lg[3])} px), in the upper half of the screen`,
+  ok(`[card & global] Languages & Terms' Go to (real clicks) opens the path in Detail Card (4.6 Card Controls › Top bar) and in Marker Config (Select, Filter & Search › its search field), each landing under the pinned header (at ${Math.round(lc[4])} and ${Math.round(lg[4])} px, the headers' bottoms ${Math.round(lc[3])} and ${Math.round(lg[3])} px), in the upper half of the pane`,
     lc[0] === 'card' && lc[1] && lc[4] >= lc[3] - 0.5 && lc[4] < lc[5] / 2 && lg[0] === 'global' && lg[1] && lg[4] >= lg[3] - 0.5 && lg[4] < lg[5] / 2, { card: lc, global: lg });
   await R('ui.op={};ui.level=1;ui.tab="guide";renderEditor();scrollTo(0,0);""');
   tsec('card & global');

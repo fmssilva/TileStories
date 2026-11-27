@@ -55,12 +55,16 @@ button:focus-visible:where(:not(.ts-app *)),select:focus-visible:where(:not(.ts-
   box-shadow:0 0 0 7px #0F1012,0 18px 40px rgba(0,0,0,.45)}
 .hint{position:absolute;left:10px;right:10px;top:10px;z-index:5;pointer-events:none;display:flex;justify-content:center}
 /* the phone's column (round P10.2, part 10; phone/lab-column.js): the screen's height under the page's top, never scrolling; the Editor
-   pane scrolls on its own; a handle on its border resizes it; the preview bar under the phone, folded to one chip */
-.grid.lab-col{grid-template-columns:var(--lab-col-w,420px) minmax(0,1fr);align-items:stretch;height:var(--lab-col-h,auto)}
+   pane scrolls on its own; a handle on its border resizes it; the preview bar under the phone, folded to one chip. Its default width
+   (416 px: the stage's 2 px border and 24 px of room around the phone) holds the 390 px phone at exactly its own size, never a
+   fractional scale that blurs every hairline; a column widened by the handle enlarges it */
+.grid.lab-col{grid-template-columns:var(--lab-col-w,416px) minmax(0,1fr);align-items:stretch;height:var(--lab-col-h,auto)}
 .grid.lab-col > .view{position:relative;top:auto;display:flex;flex-direction:column;height:100%;min-height:0;overflow:visible}
 .grid.lab-col > .view > .stagebg{flex:1;min-height:0;overflow:hidden;padding:10px 0;justify-content:flex-start;border-radius:0 0 8px 8px}
 .grid.lab-col > .ed{display:flex;flex-direction:column;height:100%;min-height:0}
-.grid.lab-col > .ed > .edbody{flex:1;min-height:0;overflow:auto}
+.grid.lab-col > .ed > .edbody{flex:1;min-height:0;overflow:auto;padding-top:0}
+/* the pane is the scroller: its room above the first part scrolls away with it, so a pinned header sticks at the pane's very top */
+.grid.lab-col > .ed > .edbody > :first-child{margin-top:10px}
 .lab-colgrip{position:absolute;top:0;bottom:0;right:-13px;width:8px;cursor:col-resize;z-index:9;border-radius:4px;touch-action:none}
 .lab-colgrip:hover,.lab-colgrip.on{background:rgba(111,168,255,.5)}
 .stagebg > .ptool{margin:10px auto 0}

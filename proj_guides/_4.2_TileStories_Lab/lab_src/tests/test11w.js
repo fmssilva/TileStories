@@ -91,8 +91,9 @@ const { chromium, labUrl } = require('./pw');
   ok('[tap] a real click on the Twin-tower church\'s point opens On tap in its look: the Immersive card with its picture, Story, Tour and Ask', t1[0] === 'twin_tower_church' && /tap-tag--immersive/.test(t1[1]) && t1[3] && ['card', 'tour', 'ask'].every(a => t1[2].includes(a)), t1);
   const sb = await p.locator('#ph .tapc .tap-row [data-tapact="card"]').first().boundingBox();
   if (sb) await p.mouse.click(sb.x + sb.width / 2, sb.y + sb.height / 2); await W(900);
-  const t2 = await J('[ui.view,ui.stop,D.card.cardCfg.openAt,ui.m&&ui.m.poi||"painting",!!ph.querySelector(".tapc")]');
-  ok('[tap] a real click on Story opens the card at its opening stop (' + t2[2] + '), the card that exists, and On tap closes', t2[0] === 'main' && t2[1] === t2[2] && t2[1] !== 'closed' && t2[3] === 'painting' && !t2[4], t2);
+  /* the card that opens is the place's own (round P10.0, call 118 d: each place a stand-in card, the Twin-tower church the square's) */
+  const t2 = await J('[ui.view,ui.stop,D.card.cardCfg.openAt,ui.m&&ui.m.poi||"painting",!!ph.querySelector(".tapc"),D.wall.pois.filter(function(p){return p.id==="twin_tower_church"})[0].card]');
+  ok('[tap] a real click on Story opens the card at its opening stop (' + t2[2] + '), the place\'s own card (' + t2[5] + ', P10.0 call 118 d), and On tap closes', t2[0] === 'main' && t2[1] === t2[2] && t2[1] !== 'closed' && !!t2[5] && t2[3] === t2[5] && !t2[4], t2);
   await R('setWall("lisbon");ui.camX=.92;ui.camZoom=1.1;camPaint();""'); await W(500); tw = await page(536, 300);
   await p.mouse.move(tw.x, tw.y); await p.mouse.down(); for (let i = 1; i <= 6; i++) await p.mouse.move(tw.x - i * 8, tw.y); await p.mouse.up(); await W(400);
   ok('[tap] a drag that starts on the place moves the wall and opens nothing', await R('!ui.tap'));
@@ -137,7 +138,9 @@ const { chromium, labUrl } = require('./pw');
   ok('[regress] five point looks, the default Glass chip; every level picks a point look', rg.points === 5 && rg.def === 'pt_glass' && rg.levels, [rg.points, rg.def, rg.levels]);
   ok('[regress] the badge marks differ per condition step, all five of the scale (call 72: a symbol each, never colour alone)', rg.marks === 5, rg.marks);
   ok('[regress] a shape with no pick, on a place and a level with none, falls back to the wall\'s default region look', rg.fb === rg.pick, [rg.fb, rg.pick]);
-  ok('[regress] the six Wall Life templates are on the wall (each at least once: P9.1 added the palace Ships at the quay, a second agent, call 111)', JSON.stringify([...new Set(rg.parts)]) === JSON.stringify(['agent', 'flat', 'guest', 'hinged', 'particles', 'repaint']), rg.parts);
+  /* W's six templates, each at least once (P9.1 added the palace Ships at the quay, a second agent, call 111), and P9.3's file hosts on
+     the wall too (calls 114-115: the Living panel video, the sky's flow, the palace's depth layers; world/wall-hosts.js) */
+  ok('[regress] the six Wall Life templates are on the wall, each at least once, and P9.3\'s hosts (video, flow, layers; calls 114-115)', JSON.stringify([...new Set(rg.parts)]) === JSON.stringify(['agent', 'flat', 'flow', 'guest', 'hinged', 'layers', 'particles', 'repaint', 'video']), rg.parts);
   await R('setWall("lisbon");ui.camX=.92;ui.camZoom=1;camPaint();tapOpen("domed_church");""'); await W(1600);
   const sh = await J('lifeNow().filter(function(u){return u.id==="dc1"})[0]');
   ok('[regress] the shutters open on focus (the Domed church tapped)', sh && sh.env > 0.5, sh);

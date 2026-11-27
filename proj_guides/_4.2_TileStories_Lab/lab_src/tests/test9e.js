@@ -240,6 +240,9 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   // P8.3: 7.1 › Asking the visitor, the insistence ladder (its Stops at, one foldout a rung, Try) is new (P8.5, call 104: Try it named Try,
   // each read-only row its own ▸)
   BEFORE.rows = BEFORE.rows.concat(['Stops atvaries|D.guide.ladder.stop', 'What happens|', 'At (s)|D.guide.ladder.remind_s', 'Its gesture|', 'Its line here|', 'At (s)|D.guide.ladder.closer_s', 'Its gesture|', 'Its line here|', 'At (s)|D.guide.ladder.knock_s', 'Its gesture|', 'Its line here|', 'Gives up at (s)varies|D.guide.ladder.show_s', 'What happens|', 'Its line here|', 'Try|']);
+  // P9.0 (calls 106 a, 108): 7.2 › In the world is new: Where the tour plays (On the wall / In the card) and the balloon's three sizes
+  // (world/world-tour.js: While the wall acts, While the guide tells, While the step asks)
+  BEFORE.rows = BEFORE.rows.concat(['Where the tour plays|D.guide.tourWhere', 'While the wall acts|D.guide.wtSize.wall', 'While the guide tells|D.guide.wtSize.tell', 'While the step asks|D.guide.wtSize.ask']);
   const fosIn = await R(`${JSON.stringify(BEFORE.fos)}.filter(function(id){return!ed.querySelector('[data-fo="'+id+'"]')})`);
   ok(`...it holds every former 6 · Guide row: ${BEFORE.rows.length} before, ${after.length} now, the same rows (and the ${BEFORE.fos.length} foldouts)`, sortJ(after) === sortJ(BEFORE.rows) && fosIn.length === 0, { missing: BEFORE.rows.filter(r => after.indexOf(r) < 0), extra: after.filter(r => BEFORE.rows.indexOf(r) < 0), fosIn });
   await R('ui.tab="card";renderEditor()');
@@ -255,7 +258,10 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
     /* opened from closed (a foldout already open fires no toggle: the round's reruns found The start sometimes drawn open); was it open is
        kept with the result */
     const was = await R(`var d=ed.querySelector('[data-fo="${id}"]');var w=d.open;d.open=false;w`); await W(60);
-    await R(`ed.querySelector('[data-fo="${id}"]').open=true`); await W(500); fx.push([id, await R('document.body.dataset.lastfocus||""'), was ? 'was open' : '']);
+    /* the mark is waited for (up to 3 s), not read at a fixed 500 ms: a part on another stop (the Guide panel at Full, The start on the
+       wall) redraws the phone first, and since P10.2-P10.4 (the column's re-fit, the wall's wake) that redraw can hold the page past
+       500 ms, so the read ran before focusPhone's own timer had marked it (tb probe: found at 95 ms after the redraw, read as "") */
+    await R(`ed.querySelector('[data-fo="${id}"]').open=true`); await until('!!document.body.dataset.lastfocus', 3000); fx.push([id, await R('document.body.dataset.lastfocus||""'), was ? 'was open' : '']);
   }
   ok('...opening a section shows its part on the phone (FOCUS): Guide panel, Azu (Mascot), The start', fx.every(f => /\|found\|/.test(f[1])), fx);
 

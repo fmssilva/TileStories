@@ -41,7 +41,7 @@ function rtWayDraw(e,now){var W=rtWayState();WAY.beads=[];if(!W||LAB.wall!=="lis
   var play=profileNow().style==="playful",col=themeVar(play?"--ts-accent":"--ts-wall-mark"),halo=themeVar("--ts-chrome-glass-hero")||themeVar("--ts-scrim"),lw=(parseFloat(themeVar("--ts-balloon-string"))||2)*u;
   var telling=G.on&&ui.wt&&!ui.wt.link,alpha=W.dim?0.45:telling?0.75:1;
   // a new plan draws in (the legs ahead); Calm and Reduce Motion: at once
-  var sig=seq.join(",")+"|"+st.plans;if(sig!==WAY.sig){WAY.sig=sig;WAY.t0=now}var dur=2*(themeMs("--ts-duration-long")||1100)/1000,at=motionCalm()||reduceMotion()||motionOf("entrance")!=="play"?1:Math.min(1,(now-WAY.t0)/dur);WAY.at=at;if(at<1)WORLD.busy=true;
+  var sig=seq.join(",")+"|"+st.plans;if(sig!==WAY.sig){WAY.sig=sig;WAY.t0=now}var dur=2*(themeMs("--ts-duration-long")||1100)/1000,at=motionCalm()||motionOf("entrance")!=="play"?1:Math.min(1,(now-WAY.t0)/dur);WAY.at=at;if(at<1)WORLD.busy=true;
   var legs=[];for(var j=0;j<seq.length-1;j++){var a=X[seq[j]],b=X[seq[j+1]];legs.push({a:a,b:b,y:b<a?y0+lane:y0,kind:j<ci?"behind":j===ci?"lit":"ahead"})}
   var aheadLen=legs.filter(function(l){return l.kind!=="behind"}).reduce(function(s,l){return s+Math.abs(l.b-l.a)},0),budget=aheadLen*at;
   x.save();x.globalAlpha=alpha;x.lineCap="round";

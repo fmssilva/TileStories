@@ -159,6 +159,10 @@ const url = labUrl('#probe');
   const back = async () => { await R('if(G.on)stopTour();pointOpen("painting");setWall("ribeira");ui.view="main";ui.stop="full";renderPhone(false);""'); };
   await back(); await toEnd(); await p.click('#ph .te-chev'); const pill = await box('ph.querySelector(".tepill")'); const noPanel = await R('!ph.querySelector(".tepanel")');
   await p.click('#ph .te-po'); const reopened = await until('!!ph.querySelector(".tepanel")', 2000); await settled();
+  /* P10.5 triage: the pill is placed above the bottom bar and re-placed by tour-end.js's 250 ms tick; tapped in that window, the real click
+     finds the bar where the pill was and Playwright's retry scrolls the page (711 px) and the phone (159 px sideways) to reach it, so the
+     swipe below, by the mouse, began off the screen. The phone back in view before the drag, as toEnd does after its real taps */
+  await R('ph.scrollLeft=0;ph.scrollTop=0;""'); await p.evaluate(() => window.scrollTo(0, 0));
   const hd = await box('ph.querySelector(".tepanel .te-head")'); const P0 = await R('JSON.stringify((function(){var P=ph.getBoundingClientRect(),q=P.height/ph.offsetHeight;return{x:P.left,y:P.top,q:q}})())').then(JSON.parse);
   await p.mouse.move(P0.x + 200 * P0.q, P0.y + (hd.t + 22) * P0.q); await p.mouse.down(); await p.mouse.move(P0.x + 200 * P0.q, P0.y + (hd.t + 90) * P0.q, { steps: 6 }); await p.mouse.up();
   const swiped = await until('G.te.open==="min"&&!!ph.querySelector(".tepill")', 2000); await until('performance.now()-(G.te.swiped||0)>450', 2000);

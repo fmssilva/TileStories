@@ -78,6 +78,11 @@ if (M) console.log('MUTATION: the Halo ring at the cue\'s tint, a reaction copie
     fs.mkdirSync(path.join(lab, 'assets'), { recursive: true }); copyDir(SRC, path.join(lab, 'src')); copyDir(path.join(LABD, 'tools'), path.join(lab, 'tools'));
     ['build.py', 'check_structure.js', 'structure_baseline.json', 'tilestories-lab.html'].forEach(f => fs.copyFileSync(path.join(LABD, f), path.join(lab, f)));
     fs.copyFileSync(path.join(LABD, 'assets', fs.readdirSync(path.join(LABD, 'assets')).filter(f => /\.(jpg|png)$/.test(f))[0]), path.join(lab, 'assets', 'one.jpg'));
+    // P9.4 (c077f5f, call 117): publish.py stages each hero/ file a media record names (tools/media_check.js --files) from the Lab's
+    // ../hero (git tracked, the asset maker's): the copy holds those files, as a clean checkout does
+    JSON.parse(spawnSync('node', [path.join(LABD, 'tools', 'media_check.js'), '--files'], { cwd: LABD, encoding: 'utf8' }).stdout).forEach(pub => {
+      const rel = pub.split('/').slice(1), to = path.join(root, 'hero', ...rel); fs.mkdirSync(path.dirname(to), { recursive: true });
+      fs.copyFileSync(path.join(LABD, '..', 'hero', ...rel), to) });
     if (mutate) { const b = path.join(lab, 'build.py'); fs.writeFileSync(b, fs.readFileSync(b, 'utf8').replace(/,\n\s*\('the theme ratchet', \[[^\]]*\]\)/, '')) }
     if (literal) fs.appendFileSync(path.join(lab, 'src', 'phone', 'sheet.css'), '\n.mutant{color:#123456}\n');
     const stage = path.join(root, 'stage');

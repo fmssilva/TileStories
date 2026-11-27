@@ -65,17 +65,28 @@ const { chromium, labUrl } = require('./pw');
   const st2 = await J('[D.poi.card.filter(function(b){return b.id==="b_3d"})[0].c.start_yaw,MODEL_STATE.b_3d&&MODEL_STATE.b_3d.start,undoCan&&undoCan()]');
   await click('[data-mvclose]'); await W(300);
   ok('[3d] an edit of Starting angle on Places › 3.3.7, in the 3D Model block\'s foldout (its own field) reaches all three hosts (each one\'s pixels change; the one state\'s yaw is 210)', edited && st2[0] === 210 && st2[1] === 210 && w2 && i2 && f2 && w2.h !== w1.h && i2.h !== i1.h && f2.h !== f1.h, { edited, st2, w: [w1 && w1.h, w2 && w2.h], i: [i1 && i1.h, i2 && i2.h], f: [f1 && f1.h, f2 && f2.h] });
-  await wall(); await W(1200);
+  await wall(); await W(1200); await R('window.__t12res=MODEL_RESUME;MODEL_RESUME=1e9;""');
   const cam0 = await J('[ui.camX,ui.camY]'), y0 = await J('[MODEL_STATE.b_3d.yaw,MODEL_STATE.b_3d.pitch]'), wb = await box('[data-m3dwall="ribeira_palace"]');
   if (wb) await drag(wb, 60, 40); await W(400);
-  const y1 = await J('[MODEL_STATE.b_3d.yaw,MODEL_STATE.b_3d.pitch]'), cam1 = await J('[ui.camX,ui.camY]'), w3 = await pix('[data-m3dwall="ribeira_palace"]');
-  await card3d('b_3d'); await W(600); const yc = await R('MODEL_STATE.b_3d.yaw');
-  ok('[3d] a real drag on the wall\'s model turns it, yaw only (the pitch stays 0, the wall does not pan), and the card shows the same yaw', !!wb && y1[0] !== y0[0] && y1[1] === 0 && cam1[0] === cam0[0] && cam1[1] === cam0[1] && w3 && w3.h !== (w2 && w2.h) && yc === y1[0], { y0, y1, cam0, cam1, yc });
+  const y1 = await J('[MODEL_STATE.b_3d.yaw,MODEL_STATE.b_3d.pitch]'), cam1 = await J('[ui.camX,ui.camY]');
+  /* P10.5 triage: the card's inline model resumes its auto-spin MODEL_RESUME (2 s) after the last touch (media/model.js, 12 deg/s), and
+     the steps from the drag to the card's read take about 2-2.5 s on this page: the spin's pause is the test's for this check (time is
+     the test's, 40-testing 4.2.4b 5), put back after it; the spin itself is not what this check is about */
+  await card3d('b_3d'); const ycA = await R('JSON.stringify([MODEL_STATE.b_3d.yaw,Math.round(performance.now()-MODEL_STATE.b_3d.touched),MODEL_RESUME])').then(JSON.parse), yc = ycA[0];
+  await wall(); await W(300); const w3 = await pix('[data-m3dwall="ribeira_palace"]');
+  ok('[3d] a real drag on the wall\'s model turns it, yaw only (the pitch stays 0, the wall does not pan), and the card shows the same yaw', !!wb && y1[0] !== y0[0] && y1[1] === 0 && cam1[0] === cam0[0] && cam1[1] === cam0[1] && w3 && w3.h !== (w2 && w2.h) && yc === y1[0], { y0, y1, cam0, cam1, yc: ycA });
+  await R('MODEL_RESUME=window.__t12res;""');
 
   // ---------- [rise] the showcase's clip, a place that stands, the gate ----------
-  const riseRun = async (setup) => { await R(setup + 'modelWallReplay();""'); await wall(); await R('modelWallReplay();""');
-    await W(250); const a = await J('[MODEL_RISE.ribeira_palace||null]'); const pa = await pix('[data-m3dwall="ribeira_palace"]'); await W(2200); const pb = await pix('[data-m3dwall="ribeira_palace"]'); const c = await J('MODEL_RISE.ribeira_palace||null');
-    return { start: a[0], end: c, na: pa && pa.n, nb: pb && pb.n, op: await R('(ph.querySelector(\'[data-m3dwall="ribeira_palace"]\')||{style:{}}).style.opacity') } };
+  // P10.5 triage: the drawn pixels are sampled in the page, every frame of the replay (na the fewest drawn on any frame), not read by the
+  // test's clock 250 ms after it: under the P10 wall the page's frames took about 220 ms each, so the clock's read landed at f 0.84-0.95
+  // (the rise nearly done) and the check went red with the clip playing (the clock made deterministic, never loosened: item 117)
+  const riseRun = async (setup) => { await R(setup + 'modelWallReplay();""'); await wall();
+    await R(`window.__t12r=[];var __t12t=performance.now();modelWallReplay();(function lp(){var c=ph.querySelector('[data-m3dwall="ribeira_palace"]'),Q=MODEL_RISE.ribeira_palace;
+      if(c&&c.width&&Q){var d=c.getContext("2d").getImageData(0,0,c.width,c.height).data,n=0;for(var i=0;i<d.length;i+=16)if(d[i+3]>0)n++;__t12r.push({n:n,r:{form:Q.form,how:Q.how,t0:Q.t0,d:Q.d,f:Q.f}})}
+      if(performance.now()-__t12t<2300)requestAnimationFrame(lp)})();""`);
+    await W(2450); const s = await J('__t12r'), pb = await pix('[data-m3dwall="ribeira_palace"]'), c = await J('MODEL_RISE.ribeira_palace||null');
+    return { start: s.length ? s[0].r : null, end: c, na: s.length ? Math.min.apply(null, s.map(x => x.n)) : null, nb: pb && pb.n, frames: s.length, op: await R('(ph.querySelector(\'[data-m3dwall="ribeira_palace"]\')||{style:{}}).style.opacity') } };
   const U = 'var u=D.wall.pois.filter(function(q){return q.id==="ribeira_palace"})[0].world.onWall[0];';
   const r1 = await riseRun(U + 'u.look="m3_rise";P.profile.motion="phone";LAB.phone.reduce=false;D.app.theme.motion=scopeFull("D.app.theme.motion","follow");');
   const r2 = await riseRun(U + 'u.look="m3_stand";');

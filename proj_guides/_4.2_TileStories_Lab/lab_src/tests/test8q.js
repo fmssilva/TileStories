@@ -31,14 +31,20 @@ const M = !!process.env.MUTATE;
      block has none (its edge has words: no peek, said so); the guide block (the card's first) has one, where it rises from the block's visible
      surface (mascot/placement.js's azSurface, below the element's own top) */
   const PEEK = 'scr.querySelector(\'[data-ref="b:b_guide"]\')';
-  await R('stopTour();ui.view="main";ui.stop="full";renderPhone(false);var f=scr.querySelector(\'[data-ref="b:b_facts"]\');scr.scrollTop+=f.getBoundingClientRect().top-scr.getBoundingClientRect().top-200;azPeek(f);""'); await W(300);
+  /* P10.5 triage: since P9.0 (call 106 a) the tour plays on the wall with the card sheet away (its top at 854, closed), so after the stop
+     the sheet travels back to Full and the card's blocks play their entrance (card/motion.js, .mv.pre -> .in); read mid-way, the edge is off
+     the card, or a line of words still sliding into place lies under the front arm (no free point at any height). Read at rest */
+  const REST = '(function(){return Math.abs(gdPR(scr).t-stopTop(ui.stop))<1&&!scr.getAnimations({subtree:true}).some(function(a){var t=a.effect&&a.effect.target;return a.playState==="running"&&a instanceof CSSTransition&&!!t&&(t===scr||!!(t.closest&&t.closest(".mv")))})})()';
+  await R('stopTour();ui.view="main";ui.stop="full";renderPhone(false);""'); const rest1 = await until(REST, 8000);
+  await R('var f=scr.querySelector(\'[data-ref="b:b_facts"]\');scr.scrollTop+=f.getBoundingClientRect().top-scr.getBoundingClientRect().top-200;azPeek(f);""'); await W(300);
   const pf = await R('JSON.stringify([!!ph.querySelector(".azpeek"),G.azSitWhy])').then(JSON.parse);
   ok('[peek] Quick facts under the guide block: no free point on its top edge, so no peek, and it says why (call 95 d)', !pf[0] && pf[1] === "this block's edge has words", pf);
   /* the block scrolled to the first height where its edge has a free point (the app's own rule, azSitOn), then the peek */
-  const FREE = 'var el=' + PEEK + ',o=[120,160,200,240,280,320].filter(function(d){scr.scrollTop+=el.getBoundingClientRect().top-scr.getBoundingClientRect().top-d;return!!azSitOn(el)})[0]||200;scr.scrollTop+=el.getBoundingClientRect().top-scr.getBoundingClientRect().top-o;azPeek(el);""';
-  await R(FREE); await W(900);
+  const FREE = 'var el=' + PEEK + ',o=[120,160,200,240,280,320].filter(function(d){scr.scrollTop+=el.getBoundingClientRect().top-scr.getBoundingClientRect().top-d;return!!azSitOn(el)})[0]||200;scr.scrollTop+=el.getBoundingClientRect().top-scr.getBoundingClientRect().top-o;JSON.stringify({o:o,sp:azPeek(el),why:G.azSitWhy})';
+  // P10.5 triage: the peek's start said in the check's info (the height scrolled to, the spot, the reason), so a red says where it failed
+  const rest2 = await until(REST, 8000); const free = await R(FREE); await W(900);
   const pk = await R('JSON.stringify((function(){var x=ph.querySelector(".azpeek"),e=' + PEEK + ';if(!x)return null;var s=x.querySelector(".azstill");return[Math.round(gdPR(x).b-azSurface(e).t),x.classList.contains("up"),getComputedStyle(x).overflow,!!x.querySelector("canvas.az3d"),s?getComputedStyle(s).display:"none"]})())').then(JSON.parse);
-  ok('[peek] Azu rises in a box whose bottom is the block\'s top edge (it clips), the 3D model\'s live canvas inside it (its still hidden)', pk && Math.abs(pk[0]) <= 2 && pk[1] && pk[2] === 'hidden' && pk[3] && pk[4] === 'none', pk);
+  ok('[peek] Azu rises in a box whose bottom is the block\'s top edge (it clips), the 3D model\'s live canvas inside it (its still hidden)', pk && Math.abs(pk[0]) <= 2 && pk[1] && pk[2] === 'hidden' && pk[3] && pk[4] === 'none', { pk, free, rest: [rest1, rest2], now: await R('JSON.stringify([!!G.azSit,G.on,ui.view,ui.stop])') });
   await W(3600);
   ok('[peek] ...and sinks back after a moment', await R('!ph.querySelector(".azpeek")'));
   // ---------- [walk] ----------

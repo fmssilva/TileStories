@@ -2,7 +2,7 @@
 // route's pure rules in world/route-plan.js and the route record in world/wall-route.js's data, run as the page runs them (vm: core/state.js,
 // world/places.js for the wall's places; world/route-plan.js).
 // [record]  one route record shape: the automatic "A tour of the wall" first, from the places, Azu leading, at Quick and Classic; who
-//           leads declares Azu (plays) and You, in order / You, open (later);
+//           leads declares Azu, You, in order and You, open, all three playing (P10.3, call 126 c);
 // [auto]    the automatic route from the Lab's wall: the four places with a card, one stop per card (the Arched gate the Tagus's, the
 //           Ribeira Palace its own, the Twin-tower church the square's, the Domed church the Torreão's), left to right; Castle hill (a
 //           second place of the palace's card) and the places Coming soon left out; a card's own place wins over one further left; a new
@@ -12,7 +12,8 @@
 //           they fit, the first that does not fit cut at its last sentence end that fits, a step that asks never cut, the rest left out;
 //           the show alone over the budget says so;
 // [plan]    the plan for Quick and Classic: each stop's budget the visit length's (60 s, 120 s), Quick never longer than Classic, a walk
-//           at each of the n - 1 links, the total the stops' and the links' seconds; Deep has no pace yet (later).
+//           at each of the n - 1 links, the total the stops' and the links' seconds; Deep at its own pace (P10.2, call 121 c: 180 s a stop,
+//           a 25 s walk).
 // MUTATE=1 (or a list: order, show, cut, pace): the stops keep the places' order; the show is not kept; no step is cut; the budget is
 //   ignored. Each turns its checks red.
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -36,10 +37,10 @@ const POINTS = ['painting', 'torreao', 'square', 'river'], known = c => POINTS.i
 
 // ---------- [record] ----------
 const R = run('D.wall.routes'), r0 = R[0] || {}, who = run('ROUTE_WHO');
-ok('[record] the automatic "A tour of the wall" first: from the places, Azu leading, at Quick and Classic, its name in every language',
-  R.length >= 1 && r0.id === 'wall_tour' && r0.from === 'places' && r0.who === 'azu' && JSON.stringify(r0.lengths) === '["quick","classic"]' && r0.name.en === 'A tour of the wall' && !!r0.name.pt && !r0.stops, r0);
-ok('[record] who leads: Azu plays; You, in order and You, open are declared, later',
-  JSON.stringify(who.map(w => [w.key, w.plays])) === '[["azu",true],["ordered",false],["open",false]]', who);
+ok('[record] the automatic "A tour of the wall" first: from the places, Azu leading, at Quick, Classic and Deep (Deep since P10.2, call 121 c), its name in every language',
+  R.length >= 1 && r0.id === 'wall_tour' && r0.from === 'places' && r0.who === 'azu' && JSON.stringify(r0.lengths) === '["quick","classic","deep"]' && r0.name.en === 'A tour of the wall' && !!r0.name.pt && !r0.stops, r0);
+ok('[record] who leads: Azu, You, in order and You, open, all three playing (P10.3, call 126 c)',
+  JSON.stringify(who.map(w => [w.key, w.plays])) === '[["azu",true],["ordered",true],["open",true]]', who);
 
 // ---------- [auto] ----------
 const places = run('D.wall.pois'), auto = cx.routeFromPlaces(places, known);
@@ -88,7 +89,8 @@ ok('[plan] each stop\'s budget is its visit length\'s (Quick 60 s, Classic 120 s
   q.stops.every(s => s.budget === 60) && c.stops.every(s => s.budget === 120) && q.secs <= c.secs && q.stops.every(s => s.secs <= 60), [q.stops.map(s => s.secs), c.stops.map(s => s.secs)]);
 ok('[plan] a walk at each of the n - 1 links (Quick 12 s, Classic 20 s), the line at each; the total the stops\' and the links\' seconds, in minutes',
   q.links.length === 3 && q.links[0].secs === 18 && q.links[2].secs === 6 && q.links[2].to === null && c.links[0].secs === 26 && q.secs === sum(q) && c.secs === sum(c) && q.min === Math.round(q.secs / 60), [q.links, q.secs, q.min]);
-ok('[plan] Deep has no pace yet (the full planner, P10.2)', dp.later === true && !dp.stops, dp);
+ok('[plan] Deep at its own pace (P10.2, call 121 c): each stop\'s budget Deep\'s (180 s), a 25 s walk at each link, Classic never longer than Deep',
+  !dp.later && dp.stops.length === 3 && dp.stops.every(s => s.budget === 180 && s.secs <= 180) && dp.links[0].secs === 31 && dp.links[0].walk === 25 && dp.links[2].to === null && c.secs <= dp.secs && dp.secs === sum(dp), dp);
 
 console.log(fails ? 'FAILED ' + fails : 'ALL PASS');
 process.exit(fails ? 1 : 0);

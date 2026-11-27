@@ -53,7 +53,9 @@ const { chromium, labUrl } = require('./pw');
     await home(); await R(BA + '.c.source="' + src + '";""'); await card(); await W(700);
     const sel = '#ph [data-ref="b:b_ba"] [data-compare="inline"]', bb = await see(sel); const got = [];
     for (const f of [-0.2, 0.5, 1.2]) { await drag(bb, f < 0 ? 0 : f > 1 ? 1 : f); got.push(await J('(function(){var e=ph.querySelector(\'' + sel.slice(4) + '\'),t=e.querySelector(".ts-compare__then"),r=e.getBoundingClientRect();return[+e.dataset.pos,Math.round(t.getBoundingClientRect().width/r.width*100)/100]})()')) }
-    const shape = await J('(function(){var e=ph.querySelector(\'' + sel.slice(4) + '\');return[e.dataset.src,!!e.querySelector(".ts-compare__tiles"),getComputedStyle(e.querySelector(".ts-compare__then")).clipPath,getComputedStyle(e.querySelector(".ts-compare__thenpic")).width===e.getBoundingClientRect().width+"px"]})()');
+    /* the picture's width against the frame's, both in CSS px (the frame's page box is scaled with the phone column: P10.2 part 10's 1.0103 made
+       350 px read 353.6 and failed this; the rule is 100cqw = the frame's own width at any scale) */
+    const shape = await J('(function(){var e=ph.querySelector(\'' + sel.slice(4) + '\');return[e.dataset.src,!!e.querySelector(".ts-compare__tiles"),getComputedStyle(e.querySelector(".ts-compare__then")).clipPath,getComputedStyle(e.querySelector(".ts-compare__thenpic")).width===getComputedStyle(e).width]})()');
     ok(`[compare] inline, ${src === 'pictures' ? 'Two pictures' : 'The tiles on the wall'}: a real drag moves the wipe (0.5 in the middle) and stops it at 0.02 and 0.98; Then's box as wide as the wipe, its picture the frame's width, no clip-path`,
       got[0][0] === 0.02 && Math.abs(got[1][0] - 0.5) < 0.03 && got[2][0] === 0.98 && got.slice(0, 3).every(g => Math.abs(g[0] - g[1]) <= 0.02) && shape[0] === src && shape[1] === (src === 'tiles') && shape[2] === 'none' && shape[3], [got, shape]);
     await click('[data-ref="b:b_ba"] [data-cmpfull]'); await W(600);

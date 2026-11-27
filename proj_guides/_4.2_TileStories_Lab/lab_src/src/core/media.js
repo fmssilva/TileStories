@@ -234,7 +234,7 @@ function mediaRefs(){var out=[],seen=[];
   function add(path,v){if(Array.isArray(v))v.forEach(function(x,i){add(path+"."+i,x)});else if(typeof v==="string"||v==null)out.push({path:path,ref:v})}
   function walk(o,path){if(!o||typeof o!=="object"||seen.indexOf(o)>=0)return;seen.push(o);
     if(Array.isArray(o)){o.forEach(function(x,i){walk(x,path+"."+i)});return}
-    Object.keys(o).forEach(function(k){var v=o[k];if(MEDIA_FIELDS.indexOf(k)>=0&&(typeof v==="string"||Array.isArray(v)&&v.every(function(x){return typeof x==="string"})))add(path+"."+k,v);
+    Object.keys(o).forEach(function(k){var v=o[k];if(MEDIA_FIELDS.indexOf(k)>=0&&!(k==="still"&&/^D\.wall\.scenes\.\d+\.parts\.\d+$/.test(path))&&(typeof v==="string"||Array.isArray(v)&&v.every(function(x){return typeof x==="string"})))add(path+"."+k,v);
       else if(k==="events"&&Array.isArray(v))v.forEach(function(e,i){if(Array.isArray(e)&&e.length>2)add(path+".events."+i+".2",e[2])});else walk(v,path+"."+k)})}
   walk(D.poi,"D.poi");walk(D.wall,"D.wall");if(typeof POINTS!=="undefined")walk(POINTS,"POINTS");if(typeof LAB!=="undefined"&&LAB.demoC)walk(LAB.demoC,"LAB.demoC");
   if(typeof WALLS!=="undefined")Object.keys(WALLS).forEach(function(w){out.push({path:"WALLS."+w+".media",ref:WALLS[w].media})});

@@ -200,10 +200,10 @@ function routeKeptStart(left,here,sectionM){if(here==null||!left||!left.length)r
    70 % heard (it ticks, never replayed); fresh under 20 % or only its entry line (from its teaser again); partial otherwise (its step and
    sentence kept: within 2 min at the sentence, later after "Where we were: …") */
 function routeCutState(run){var k=run.kept>0?run.heard/run.kept:0;if(run.show&&k>=ROUTE_FLEX.done)return"done";if(run.entryOnly||k<ROUTE_FLEX.fresh)return"fresh";return"partial"}
-/* a copy of a route's state */
-function routeCopy(st){st=st||{};return{id:st.id,ver:st.ver,len:st.len,done:(st.done||[]).slice(),skipped:(st.skipped||[]).slice(),partial:Object.assign({},st.partial||{}),at:st.at||null,
-  phase:st.phase||"stop",order:(st.order||[]).slice(),paused:st.paused||null,held:st.held||null,t0:st.t0||0,t:st.t||0,why:st.why||"",plans:st.plans||0,cut:st.cut||null,last:st.last||null,
-  blocked:Object.assign({},st.blocked||{}),dropped:(st.dropped||[]).slice(),budget:Object.assign({},st.budget||{}),keepAll:!!st.keepAll,laterOffered:(st.laterOffered||[]).slice(),over:st.over||0,secs:st.secs||0}}
+/* a copy of a route's state (rs: a route's state, never a guide step's) */
+function routeCopy(rs){rs=rs||{};return{id:rs.id,ver:rs.ver,len:rs.len,done:(rs.done||[]).slice(),skipped:(rs.skipped||[]).slice(),partial:Object.assign({},rs.partial||{}),at:rs.at||null,
+  phase:rs.phase||"stop",order:(rs.order||[]).slice(),paused:rs.paused||null,held:rs.held||null,t0:rs.t0||0,t:rs.t||0,why:rs.why||"",plans:rs.plans||0,cut:rs.cut||null,last:rs.last||null,
+  blocked:Object.assign({},rs.blocked||{}),dropped:(rs.dropped||[]).slice(),budget:Object.assign({},rs.budget||{}),keepAll:!!rs.keepAll,laterOffered:(rs.laterOffered||[]).slice(),over:rs.over||0,secs:rs.secs||0}}
 /* the one state machine (rule 9): st the state, ev {type, id, run, here, s, how, kind}, ctx {stops (the planner's, all), kind, here,
    now, pace, hubM}. It plans only on start, stopEnded, stopCut, jump, skip, detourEnded, continue, a walk past the next stop (moved) and
    a long dwell on another stop of the route; never on pause, resume, detour, walk-off or stopped; round P10.2: also on blocked, unblocked (a crowd in front, C6) and keepAll (the visitor

@@ -81,8 +81,10 @@ const LAB = path.join(__dirname, '..');
   const onTop = sel => J(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});if(!e)return null;var b=e.getBoundingClientRect(),t=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);return{top:!!t&&e.contains(t),w:b.width,h:b.height}})()`);
 
   // ---------- [records], on the page ----------
-  const refs = await J('(function(){var r=mediaRefs();return{n:r.length,bad:r.filter(function(u){return!/^media:[a-z0-9_]+$/.test(u.ref||"")||!mediaRec(u.ref)}).map(function(u){return u.path+"="+u.ref})}})()');
-  ok('[records] every use names a record by media:<id> and it resolves (' + refs.n + ' uses: the cards, the story, the hero, the gallery, the terms, the samples, the walls)', refs.n > 30 && refs.bad.length === 0, refs);
+  const refs = await J('(function(){var r=mediaRefs();return{n:r.length,bad:r.filter(function(u){if(u.ref===""&&/^D\\.wall\\.pois\\.\\d+\\.world\\.onWall\\.\\d+\\.media$/.test(u.path))return false;return!/^media:[a-z0-9_]+$/.test(u.ref||"")||!mediaRec(u.ref)}).map(function(u){return u.path+"="+u.ref})}})()');
+  // P9.3 (calls 114-115): a wall host of Make media with no approved take yet (the river's Living panel, media "") names no record:
+  // it plays its code twin until a take is approved; every other use names one
+  ok('[records] every use names a record by media:<id> and it resolves, a wall host with no approved take yet (media "", P9.3) aside (' + refs.n + ' uses: the cards, the story, the hero, the gallery, the terms, the samples, the walls)', refs.n > 30 && refs.bad.length === 0, refs);
   await card();
   const pics = await J('(function(){var out=[];[].forEach.call(scr.querySelectorAll("img[src]"),function(i){if(!mediaByFile(i.getAttribute("src")))out.push(i.getAttribute("src"))});return{n:scr.querySelectorAll("img[src]").length,orphans:out}})()');
   ok('[records] every picture the card draws (' + pics.n + ') is a record\'s file', pics.n > 5 && pics.orphans.length === 0, pics);
@@ -131,6 +133,9 @@ const LAB = path.join(__dirname, '..');
   // ---------- [ready], on the page: the Library's line, a real click on Review › Approved, Undo ----------
   const ri = await R('D.media.findIndex(function(r){return r.id==="azulejo_arch"})');
   await R('ui.tab="library";ui.level=1;ui.op={"n:5.1":true,"ml:all":true,"ml:r:azulejo_arch":true};renderEditor();""'); await W(800);
+  /* the counts from the records (P9.3-P9.4 added the heroes to the packs; call 117: H2's stacked-alpha video stays a Draft, not approved):
+     n in a pack, k of them approved before the test sets the stand-in In review */
+  const [pn, pk] = await J('[D.media.filter(function(r){return r.tier!=="none"}).length,D.media.filter(function(r){return r.tier!=="none"&&r.review==="approved"}).length]');
   await R('D.media[' + ri + '].review="review";renderEditor();""'); await W(400);  // the test sets the record unapproved itself (every record is approved, call 64 a)
   const line1 = await R('(ed.querySelector("[data-mlready]")||{}).textContent||""');
   await p.locator(`#ed [data-set="@D.media.${ri}.review"][data-v="approved"]`).first().click(); await W(600);
@@ -138,7 +143,7 @@ const LAB = path.join(__dirname, '..');
   await p.keyboard.press('Control+z'); await W(500); await R('renderEditor();""'); await W(400);
   const line3 = await J('[(ed.querySelector("[data-mlready]")||{}).textContent||"",D.media[' + ri + '].review]');
   ok('[ready] Library › 5.1\'s Ready for visitors line counts what a pack holds that is not approved (the stand-in model In review); a real click on its Approved takes it off; Undo puts it back',
-    /15 of 16 approved/.test(line1) && /Azulejo arch \(a stand-in\): In review, not approved/.test(line1) && /16 of 16 approved/.test(line2) && !/Azulejo arch/.test(line2) && line3[1] === 'review' && /15 of 16/.test(line3[0]), { line1, line2, line3 });
+    pn > 0 && line1.indexOf(' ' + (pk - 1) + ' of ' + pn + ' approved') > 0 && /Azulejo arch \(a stand-in\): In review, not approved/.test(line1) && line2.indexOf(' ' + pk + ' of ' + pn + ' approved') > 0 && !/Azulejo arch/.test(line2) && line3[1] === 'review' && line3[0].indexOf(' ' + (pk - 1) + ' of ' + pn + ' approved') > 0, { pn, pk, line1, line2, line3 });
   await R('D.media[' + ri + '].review="approved";renderEditor();""');
   await R('D.media[' + ri + '].still="";renderEditor();""'); await W(300);
   const line4 = await R('(ed.querySelector("[data-mlready]")||{}).textContent||""'); await R('D.media[' + ri + '].still="media:azulejo_arch_still";renderEditor();""');

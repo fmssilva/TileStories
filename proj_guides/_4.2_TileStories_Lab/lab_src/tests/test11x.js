@@ -104,9 +104,13 @@ const { chromium, labUrl } = require('./pw');
   const f0 = await pose(); await R('camTurn(35,0,0);""'); await W(300); const f1 = await pose();
   const camT = await R('document.getElementById("camera").style.transform');
   ok('[camera] a side view turns the picture (its transform) and moves the places\' points on the screen', /rotateY\(35/.test(camT) && Math.hypot(f1[0] - f0[0], f1[1] - f0[1]) > 10, [f0, f1, camT]);
-  const sep = async (look) => { await R(`camTurn(0,0,0);mainGoPlace("twin_tower_church");tapClose();ui.camY=.62;camPaint();D.wall.pois[0].world.tap="${look}";tapOpen("twin_tower_church");""`); await W(300);
+  // P10.5 triage: each read waits for the tag's rise (tapRise, its --ts-space-3 lift) to end: the camera's move redraws the tag and plays its
+  // rise again, and under the P10 wall the turned view's frames took about 220 ms, so the read 300 ms after the turn caught the tag still
+  // 12 px down (a flat tag read 12 px "apart"); its place on the wall is read at rest (the clock made deterministic, never loosened)
+  const risen = async () => { for (let i = 0; i < 30; i++) { if (await R('![].some.call(ph.querySelectorAll(".tapc .tap-tag"),function(e){return e.getAnimations().some(function(a){return a.animationName==="tapRise"&&a.playState!=="finished"})})')) return; await W(100) } };
+  const sep = async (look) => { await R(`camTurn(0,0,0);mainGoPlace("twin_tower_church");tapClose();ui.camY=.62;camPaint();D.wall.pois[0].world.tap="${look}";tapOpen("twin_tower_church");""`); await W(300); await risen();
     const a = await J('(function(){var t=ph.querySelector(".tapc .tap-tag").getBoundingClientRect(),s=worldToScreen(D.wall.pois[0].pos.x,D.wall.pois[0].pos.y),r=ph.getBoundingClientRect(),q=r.width/ph.offsetWidth;return[(t.left+t.right)/2/q-r.left/q-s.x,t.top/q-r.top/q-s.y]})()');
-    await R('camTurn(20,0,0);""'); await W(300);
+    await R('camTurn(20,0,0);""'); await W(300); await risen();
     const c = await J('(function(){var t=ph.querySelector(".tapc .tap-tag").getBoundingClientRect(),s=worldToScreen(D.wall.pois[0].pos.x,D.wall.pois[0].pos.y),r=ph.getBoundingClientRect(),q=r.width/ph.offsetWidth,n=ph.querySelector(".tap-needle");return[(t.left+t.right)/2/q-r.left/q-s.x,t.top/q-r.top/q-s.y,n?parseFloat(n.style.height):0]})()');
     return Math.hypot(c[0] - a[0], c[1] - a[1]) + '|' + c[2] };
   const lifted = (await sep('tap_floating')).split('|').map(Number), flatT = (await sep('tap_immersive')).split('|').map(Number);
