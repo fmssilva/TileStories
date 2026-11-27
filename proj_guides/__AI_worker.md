@@ -19,122 +19,105 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.7t the visit's time: importance, the real times and the Editor (calls 143, 145, 147), proj_guides\_4.6.1_Visit_Time_And_The_Search_Map_Study.md`
+## `And now: Lab round -- P10.7w the long Lab wall, the phone fitted to the column, a simple keyboard (call 153)`
 GATE: Lab.
 
 **Where we are:**
-- **P10.7c is done.** Its commit and lines are in review item 151, and the Lab is republished (version 29) at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **This round is the engine of the visit's time.**
-  - Read calls 143, 145 and 147 in full first. They are the developer's own design.
-  - Then read `_4.6.1` v1.1: §0, §5 (the arithmetic and its fixtures in `scratchpad\s461\`), §6.2-§6.4 (the framework, the migration M3, the `route-plan.js` changes), V3 (a place's importance is its hierarchy level's Priority), V8 (the one estimator), V9 (the Editor) and V10.
-  - Then read §9's P10.7t row, `_2.3_Marker_Hierarchy.md` (the hierarchy's rules, kept), and `_4.7` v1 §6.6 (the taxonomy: interests as a kind of Terms; on blocks, rolled up to the place).
-- **The developer's design, in short:**
-  - Each block has an importance from 1 to 10, plus Never. The playing order is always the author's order of a POI's blocks.
-  - Quick, Normal and Deep (the dimension is named **Depth** / **Profundidade**; PT levels Rápida · Normal · Aprofundada) are references: the blocks of importance 1-3, 1-6 and all.
-  - Each level's time is the **real** sum, never a target.
-  - The visitor sets the time and the code fills to it. It takes blocks by importance, then by the place's importance (its hierarchy level's rank).
-  - There is no floor and there are no automatic cuts.
-  - The start screen keeps its visit-length choice. It sets the whole experience's Depth (which POIs by hierarchy, which blocks by importance), always preparing more than asked (for example one more hierarchy level and two more importance levels; the author's declarations).
+- **P10.7t is done.** It is committed as c19591e and 1eeda3b, its lines as 2e95314 (review item 154). The Lab is republished (version 33) at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **The developer made call 153. Read it.** This short round does exactly its (a)-(c), before P10.7d (Go, reorder, one place), which gains a long wall to walk.
+- **Read first:**
+  - how the Lab's wall is drawn today: the wall picture `assets/wall/lisbon_1755.jpg`, the 640-unit plane, the Real length switch, `cam.panRange` and `camPanClamp` (`world/wall.js`);
+  - the places' x positions, the sections (`world/zones.js`, `zone-plan.js`) and the finds' boxes;
+  - the Lab column (`phone/lab-column.js`, `core/base.css`: the 416 px default, the phone at scale 1).
 
 **The PC:**
-- **One heavy process at a time.**
-  - Use the `...\scratchpad\HEAVY_RUNNING` lock.
-  - Keep free memory over ~3 GB and the CPU under ~40 %.
-  - Check for stray processes.
-  - Run reruns as ONE background script.
-  - If you use helper subagents, at most one runs tests at a time, always under the lock.
+- **One heavy process at a time:**
+  - use the `...\scratchpad\HEAVY_RUNNING` lock;
+  - keep free memory over ~3 GB and the CPU under ~40 %;
+  - check for stray processes;
+  - run reruns as ONE background script;
+  - if you use helper subagents, at most one runs tests at a time, always under the lock.
 - **No self-test, and NOT the FULL or core tier.**
-- **From 23:30 tonight the Architect's FULL tier takes the lock (`architect-full...`) for about 4 h.** While it holds the lock, keep building and run no browser test. Wait for it to end before your own runs.
+- **From 23:30 tonight the Architect's FULL tier holds the lock (`architect-full...`) for about 4 h.** While it holds the lock, keep building and run no browser test.
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
-### Build (`_4.6.1` §9's P10.7t row, with calls 145 and 147)
-1. **The one estimator** (`lineSecs`, V8):
-   - it uses the rendered word times when a line exists, else 170 words a minute;
-   - it counts the steps that ask, the lines after a gesture, and a scene at its level's length.
-2. **A block's importance** (`tags.imp`: 1-10 and Never) and **the migration M3 "wow first"** (§6.3; call 145 c: change the content freely so each feature shows well):
-   - the M3 table as Lab data;
-   - give the Lab's card tours a Deep worth having.
-3. **A place's importance is its hierarchy level's rank** (V3, call 145 d):
-   - `D.wall.levels[i].priority`, edited in Marker Config › 2.2 as a Priority row with a passive "Used for" line;
-   - one reader, `levelRank(p)`, for the fill, the finder's tie-break, the pointers and the labels;
-   - keep `_2.3`'s rules.
-4. **Interests on blocks** (call 145 g, `_4.7` §6.6):
-   - interests become a kind of Terms (8.2) with the seven: Architecture, Daily life, Power and politics, Faith, The sea and trade, The earthquake, Art and tiles;
-   - a block's Topics row becomes Interests (pickers in place);
-   - `placeInterests(p)` rolls them up to the place, weighted by each block's seconds;
-   - **the `rtValue` fix:** compare the visitor's interests with the place's interests, never with its categories, and use `levelRank(p)`;
-   - correct EDITOR_INDEX's E7 row in your report.
-5. **The fill** (§6.4):
-   - `routeUnits`, `routeFillOrder`, `routeTellAt`, `routeNotchFor`, `routeLevelTimes`, `routeRefill`, `routeOverNotice`, and `routePlan` on a target (block by block, call 143 f);
-   - **retired:** `ROUTE_PACE`, `routeStopTrim`, `routeFit`'s shrink and drop, the floor, `routeLate` as a cut (the late joiner and the visit clock become information only), App › 1.1's minutes, the stops cap and the stop budgets;
-   - name each removal.
-6. **The start screen's length as the experience's Depth** (call 147 a):
-   - the length chosen at the start sets which POIs show (by hierarchy) and which blocks inside them (by importance), in the detail card, the markers and the search;
-   - it always prepares more than asked: +1 hierarchy level and +2 importance levels by default, as the author's declarations in App › 1.1;
-   - it uses the same three-level form with the real times.
-7. **"Classic" becomes "Normal"** in every visitor-facing word (the code key `classic` stays). The dimension is named Depth / Profundidade.
-8. **The Editor** (V9, call 143 b):
-   - **On each block's collapsed row**, an importance dropdown: click once to open a small table of 1-10 (plus Never), coloured by the default group (Quick 1-3, Normal 4-6, Deep 7-10); click again to pick it. Drop any Rank mode.
-   - **The place's own importance** is its level, shown in place.
-   - **The passive times:** each place's and each route's three real times; 6.1's three times; the passive checks.
-   - No per-field override buttons.
-9. **New guide lines:** only the words the start screen's Depth needs (EN and PT, Fun and Expert, warm). Register them; do not render. The visitor's panel and bars come in P10.7d.
+### Build
+1. **The long wall (call (c)):**
+   - **The picture:** the current wall picture copied 6 times side by side (5 if 6 is too heavy) is the Lab's default wall, one long, detailed panorama. The copies are drawn by repeating the texture; never store a 6× image file if a repeat or tiling does it.
+   - **The places:** spread the current POIs along it so the wall reads as a whole. Use the existing places, plus copies of the existing places and cards where the wall needs more (each with its own id and name, for example "the Twin-tower church (east)"). Change content freely to show the features.
+   - **What follows the wall:** re-cut the sections (about 6-8, with warm names), and set the finds' boxes in each copy where they help the hunt. The routes, the strip, the loupe and the search work on it.
+   - **The switch:** keep today's short wall behind a Lab switch (the Lab bar or Settings › Lab), named plainly. The older tests pin the short wall, through a URL parameter or their setup, so they stay valid. Retire or fold the old Real length switch if the long wall replaces it; name what you do.
+   - **Unity:** say what this means for Unity. The real wall is long already, so this is a Lab-only stand-in; say so.
+2. **The phone fitted to the column (call (b)):**
+   - the Lab's phone scales to the left column's available width, as far as it goes; the developer sizes it by dragging the column's edge;
+   - the column scrolls when the phone is taller than the window;
+   - keep crisp hairlines at the default width if you can (the 416 px default gives scale 1); a wider column may scale above 1;
+   - the tests that measure the phone pin the default width.
+3. **A simple keyboard stand-in (call (a)):**
+   - Lab only: a plain block with three or four letter keys, or less;
+   - it sits where a phone's keyboard would, while the search field has focus, so the strip and the loupe sit where they would on a phone;
+   - spend no time making it look real; it never ships.
+
+4. **Call 153 (d) and (e):**
+   - at Quick, the prepared places (one level past the chosen Depth) show as quieter markers;
+   - Azu says the Depth line aloud on the start screen (the 12 lines are rendered by the Architect);
+   - the card's "More about this place" opens the next importances on each further tap;
+   - Marker Config › 2.2 gains **"+ Add a level"** and **Remove** (a removed level's places fall back to the last level; `_2.3`'s rules; one Undo step each).
 
 ### Tests (each alone; the feature's tests)
-1. **A Node test with `_4.6.1` §5's fixtures** (the developer's numbers), with MUTATE on each rule:
-   - the M3 table;
-   - the wall tour at 2.0 / 4.8 / 6.2 / 7.2 min with Ryan;
-   - the list at 1.2 / 3.7 / 4.8 / 5.8;
-   - 27 notches, with Quick at 10, Normal at 20 and Deep at 26;
-   - the authors' order kept;
-   - Normal without the Domed church at 5.1;
-   - the 20-place example's 13.7 / 57.7 / 76.6 / 90.0 and 30.1 min;
-   - swapping two levels' Priority changes the fill's place order and the finder's tie-break;
-   - the interest bonus now fires.
-   - Adjust a fixture only where M3's content changed, and name it.
-2. **A console scene `vt_rank`** through the real controls: open a place's block row, use the importance dropdown (two clicks), and the passive times change; change a level's Priority, and the fill order changes; pick a shorter length at the start, and a card shows fewer blocks while a deeper one is still reachable.
-3. **The feature file**, with MUTATE. These stay green alone: test13n, test13m, test13l, test13j, test13h, test12v (the route's runner), test12u (planner checks: update them to the new model and name each retirement), test13c (the late joiner is information now), test11y and test8q. Run the new file twice.
-4. **The print `p107t\cap\time.png`:**
-   - the dropdown's table in the four looks;
-   - the passive times;
-   - the Priority row;
-   - the start screen's Depth;
-   - a card at Quick against Deep.
+1. **A Node test**, with MUTATE:
+   - the long wall's place layout (no two places closer than the study's 44 pt rule at the loupe's scale; every place inside the wall);
+   - the sections' cut.
+2. **A scene `lw_walk`** through the real controls:
+   - pan along the long wall;
+   - search a place in another section, and the loupe finds it;
+   - the strip's chapters;
+   - switch to the short wall and back.
+3. **The phone and the column:**
+   - drag the column's edge, and the phone grows;
+   - the column scrolls;
+   - the keyboard shows on focus.
+4. **The feature file**, with MUTATE.
+   - These stay green alone: test13n, test13m, test13l, test13j, test13h, test13f, test12v, test11y, test8q and the P10.7t tests, with the short wall pinned where they need it.
+   - Run the new file twice.
+5. **The print `p107w\cap\longwall.png`:**
+   - the long wall in the rest view and the strip;
+   - the loupe on it;
+   - a route across it;
+   - the phone at two column widths;
+   - the keyboard stand-in;
+   - the four looks.
 
 **Out of this round:**
-- the visitor's level panel, time control, place bar and the time left during a tour (P10.7d);
-- the graph and the medals (P10.7f);
-- the in-tour asks (P10.7g);
+- Go, reorder and the visitor's panel (P10.7d);
 - the FULL and core tiers (the Architect's);
 - Unity;
 - paid media.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p107t\`.
+- Scratch folder: `...\scratchpad\p107w\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
 - Send the EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 1-5 with their tests and hand off 6-9 in the tracker). Order: 1, 2, 3, 4, 5, 7, 8, 6, 9, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one short round. Order: 2, 3, 4, 1, then the tests.
 
 WHAT (acceptance):
-1. **One estimator gives real times;** blocks carry importance, and places rank by their level's Priority.
-2. **The fill works block by block to a target,** in the developer's order; the retired pieces are gone and named.
-3. **Interests are on blocks,** and the interest bonus fires.
-4. **The Editor's dropdown and passive times work,** and the start's length sets the experience's Depth with the extra levels.
-5. **The tests are green alone and the print is made.** The merge plan has "P10.7t done" (the next free number; re-read the file's end), and the tracker is current.
+1. **The long wall** is the Lab's default, with its places spread, its sections and its finds, and the short wall is one switch away.
+2. **The phone** fits the column's width and the column scrolls.
+3. **The keyboard stand-in** shows on focus.
+4. **The tests are green alone and the print is made.** The merge plan has "P10.7w done" (the next free number; re-read the file's end), and the tracker is current.
 
-Send ONE final report:
+Send ONE final report with:
 - what each part changed, in 2 lines;
 - the files changed;
 - the prints;
 - the reds;
 - the counts;
-- EDITOR_INDEX changes;
+- the EDITOR_INDEX changes;
 - the decisions;
 - the questions (each one says what the feature does first);
-- the new lines;
 - anything open;
 - the time;
 - one commit message.
