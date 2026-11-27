@@ -19,101 +19,87 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.6 put the tiles back, Fun's quest and family roles (calls 118 c, 137), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
+## `And now: Lab round -- P10.7 the quiz rally, the timeline sort and the route's stamps (call 140), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
 GATE: Lab.
 
 **Where we are:**
-- **P10.5 is done** (part A 3f69a36, part B a18b9fe, its lines rendered in 4ad2808; review item 136). The Lab is republished (version 15) at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **The developer made call 137. Read it:**
-  - (a) warm, hand-written section names on the Lab wall;
-  - (b) Azu steps to the ✦'s other side when a label has no room;
-  - (c) photo stamps stay;
-  - (d) this round;
-  - (e) Search as your own route: a later round, **not this one**;
-  - (f) FULL after P10.7.
-- **This round is `_4.5.1` §6's P10.6 row.** Read these first:
-  - `_4.5` G4 (put the tiles back), G8 (the story quest), G9 (family play on one phone), §5.5 (Fun · Quick 10 · Playful · a family: the quest played start to end), and the games' shared rules at the top of (G);
-  - call 118 (c): the first game is Fun's "Azu's lost tiles", find five details and put each tile back;
-  - how P10.5's hunt works today (`world/wall-hunt.js`, `world/zone-plan.js`, `world/zones.js`; EDITOR_INDEX 3.2, 6.0, 6.2) and onboarding's "Exploring together?" (EDITOR_INDEX 1.3).
+- **P10.6 is done.** It was committed in 64d3728, and its lines were rendered in 76c6595 (review item 139). The Lab is republished (version 18) at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **The developer made call 140. Read it:**
+  - the gaps, the tray, the story and the section names stay as built;
+  - this round comes next;
+  - the rounds go on without a pause;
+  - **the FULL tier runs tonight from 23:30** (see The PC below).
+- **This round is the P10.7 row of `_4.5.1` §6.** Read these first:
+  - in `_4.5`: G5 (the timeline sort), G6 (the quiz rally, places as answers), G7 (the album: the route's stamps), the games' shared rules at the top of (G), and §5.1's "The game" row (a game as its own door, or as a layer on the tour);
+  - D19 (the wall's question bank, planned: Places › The wall › Questions);
+  - how the place banks (3.3.8), the quiz promise and finale, `game-ask.js`'s hints and the Timeline block work today;
+  - P10.5-P10.6's games: `world/wall-hunt.js` and its `huntStart(why, host)` host pattern, `world/game-plan.js`, `world/wall-quest.js`, 6.0 and 6.2's `GAME_EDIT[kind]`;
+  - the work plan's badges.
 
 **The PC:** one heavy process at a time.
-- Use the `...\scratchpad\HEAVY_RUNNING` lock.
-- Free memory over ~3 GB and the CPU under ~40 %.
-- Check for stray processes.
-- Run reruns as ONE background script.
-- If you use helper subagents, at most one runs tests at a time, always under the lock.
-- No self-test, and NOT the FULL or core tier.
-
-**Context:** keep the tracker current after each sub-step, so a handoff stays possible.
+- Use the `...\scratchpad\HEAVY_RUNNING` lock. Free memory must stay over ~3 GB and the CPU under ~40 %. Check for stray processes. Run reruns as ONE background script. If you use helper subagents, at most one of them runs tests at a time, and always under the lock. No self-test, and NOT the FULL or core tier.
+- **From 23:30 tonight, the Architect's FULL tier takes the lock (`architect-full...`) for about 4 h.** While it holds the lock, keep building and run no browser test. Wait for the lock to be free.
+- **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
 ### Build
-1. **G4 · Put the tiles back** (a game of its own on 6.2, and a clue kind for the quest):
-   - **The layout:** a section shows gaps, cover patches hide its pieces, and the pieces float beside the wall. Fun gets 3 big, magnetic pieces; Expert gets 5 with a tighter snap.
-   - **The play:** the visitor drags each piece to its place. It snaps within the tolerance with a clink (`tiles_clink`). The panel is whole again, and Azu tells what restorers really do.
-   - **Families** play co-op: anyone moves any piece.
-   - **The pieces** are cut from the wall's picture, and the drag works in wall coordinates. Unity: a raycast on the wall plane, `SnapRule` (plain C#), the pieces as quads under the wall root.
-   - **Comfort:** Reduce Motion makes the pieces fade into place; Calm has no float bob.
-   - **Never** on a Solemn point. With the phone lowered, or without the camera, it moves to the rest view (the photo), which is still playable.
-   - **Reuse** H2's shards and cover patch, Before / After's drag on the wall and Compare's drag code.
-2. **G8 · Fun's quest "Azu's lost tiles"** (call 118 c):
-   - **The opening:** Azu sneezes and five tiles fly off.
-   - **The clues:** each one is a find (P10.5's G1, by looking) followed by putting that tile back (G4), in order. Each answer unlocks the next clue and a piece of the story.
-   - **The end:** a short show or scene, then the album's stamps.
-   - **Never stuck:** the ladder ends on "I'll show you".
-   - **The Editor:** in 6.2 › the quest, its clues in order (each a find, in place), its story lines and its ending. A "Lost things" template makes a draft from the hunt's finds.
-   - **Fun's Play** on the welcome offers the quest first and the hunt beside it. Expert's quest ("The merchant's lost letter") is optional, so declare it "later".
-   - Unity: `WallQuest` with `QuestClue`s.
-3. **G9 · Family play on one phone (roles):**
-   - **The offer:** it comes when onboarding's "Exploring together?" is yes. Roles are offered, never enforced.
-   - **The roles:** Azu names the **Seeker** (the child who aims and finds) and the **Reader** (the grown-up, who gets a "psst" line: the hint or the extra fact; reuse the Secret line).
-   - **Between finds:** "Pass the phone!"
-   - **The score:** co-op team stars.
-   - **The Editor:** 6.0 › Games › With a family (Roles / Off). The Reader lines sit in place on each find ("For the grown-up").
-   - Unity: `FamilyMode` in the profile.
-4. **Call 137 (a) and (b):**
-   - (a) **The section names:** the Lab wall's 4 sections get warm, hand-written default names (EN / PT; for example "Up on the hill", "By the river"). A new automatic cut still names a section from its places.
-   - (b) **Azu changes sides:** when a wall label has no free spot beside Azu at home, he steps to the ✦'s other side, still home. The palace label at text L during the welcome is the case to fix.
-5. **P10.5's marks:**
-   - in Premium light, the smaller doors are pale tonal buttons that still read faintly;
-   - in the strip, a section's number badge touches the You label;
-   - tighten the find boxes onto their details by eye (the cross sits ~30 px off at the hunt's zoom);
-   - Expert's Knock line never plays (Expert's ladder stops at Remind), so drop it from the registry.
-6. **New guide lines:** the quest's sneeze and story, each clue, the restorer's line, the roles, "Pass the phone!" and the end.
-   - EN and PT, Fun and Expert where they play.
-   - Warm, never "Now + name".
-   - Register them; the Architect renders them.
+1. **D19 · the wall's question bank** (Places › The wall › Questions):
+   - questions about several places ("Which of these survived 1755? Point at it");
+   - each question has its answers as places (or regions), its choices for a picked answer, its explanation, EN / PT, Fun / Expert;
+   - seed 8-10 good questions for the Lab wall; the place banks (3.3.8) stay with their owners and are read, never copied.
+2. **G6 · the quiz rally (places as answers):**
+   - the visitor answers by aiming at a place and holding it (the hunt's ring, via the host pattern), by tapping a place on the wall, or by choosing;
+   - a near miss counts, and the ladder points;
+   - **along a route:** a question at each stop (layered on the tour: §5.1's "The game" row), or one finale;
+   - Expert keeps its score; Fun gets stars, Try again and co-op;
+   - Quick plays 3 questions, Deep 8;
+   - it pauses for Ask and a Solemn scene, and has a still form in the rest view;
+   - **Expert's Play** offers the rally first and the hunt beside it;
+   - Unity: `QuizRally` over `GuideQuestion` assets.
+3. **G5 · the timeline sort:**
+   - each stop gives a card ("1580s · the Torreão rises"), automatically from the places' Timeline blocks;
+   - at the end the visitor sorts 4-6 cards on a strip (Fun: 4 with pictures; Expert: 6, including 1755 and the Pombaline years);
+   - 3 tries, then the answer;
+   - on the wall, each card flies back to its place in order (Reduce Motion: they fade);
+   - uncertain dates ("c. 1500") are grouped into eras, so the sort is fair;
+   - Unity: a UI Toolkit drag list, then the fly-back in world space.
+4. **The route's stamps (G7):**
+   - a route completed gives its completion stamp;
+   - the work plan's badges become album stamps ("Explorer": the first route completed; name the others from the work plan);
+   - Expert sees them as a plain count in You, with no stickers.
+5. **The Editor:**
+   - **6.2:** Quiz rally (which places, how many per length, scoring from 6.0, along a route or as a finale, Shown, Try) and Timeline sort (Automatic · from the timelines; each card in place; Shown, Try), as `GAME_EDIT` kinds;
+   - **6.0 › Games:** the rally's scoring and the sort's tries, as code declarations;
+   - **Places › The wall › Questions:** the bank as its accordion, each question in place.
+6. **New guide lines** (the rally's start, each question, right / near / wrong, the explanations, the sort's start and its end, the stamps):
+   - EN and PT, Fun and Expert where they play;
+   - warm, never "Now + name";
+   - register them only; the Architect renders them.
 
 ### Tests (each alone; the feature's tests)
 1. **Node tests**, with MUTATE:
-   - the snap rule;
-   - the quest's clue order;
-   - the roles' line choice;
-   - the section names' default.
-2. **A console scene `wt_quest`,** through the real controls:
-   - Play (Fun) opens the quest, and the sneeze plays;
-   - a clue found by looking, then its tile dragged into place (snap, clink);
-   - a hint reaches "I'll show you";
-   - the family roles: the Reader's "psst" and "Pass the phone!";
-   - the end and the stamps;
-   - G4 alone from 6.2's Try.
+   - the rally's question choice per length;
+   - a near miss;
+   - the sort's eras and tries;
+   - the badges' rules.
+2. **A console scene `wt_rally`,** through the real controls:
+   - Expert's Play opens the rally: a question answered by holding the ring on a place, one by a tap, one by choosing;
+   - a near miss;
+   - the rally along the Classic route (a question at a stop);
+   - the timeline sort with a wrong try, then right, and the fly-back;
+   - the "Explorer" stamp after the first route.
 3. **A feature file**, with MUTATE.
-   - These stay green alone: test13f, test13e, test13d, test13c, test13b, test12z, test12v and test8q.
+   - test13h, test13g, test13f, test13e, test13d, test12v and test8q stay green alone.
    - Run the new file twice.
-4. **The print `p106\cap\quest.png`:**
-   - the sneeze;
-   - a clue;
-   - a piece dragged and snapped;
-   - the roles;
-   - the end;
-   - Premium / Playful × light / dark, plus text L;
-   - 6.2's quest opened;
-   - the section names;
-   - the palace label at text L;
-   - the four P10.5 marks, before and after.
+4. **The print `p107\cap\rally.png`:**
+   - the rally (a question, holding the ring, right, a near miss) and the sort (the strip, a try, the fly-back);
+   - each in Premium / Playful × light / dark, plus text L;
+   - the stamps in the album and Expert's You;
+   - 6.2's rally and sort opened;
+   - The wall's Questions.
 
 **Out of this round:**
-- the quiz rally and the timeline sort (P10.7);
-- Search as your own route (P10.7b);
+- Search as your own route (P10.7b; the Architect's study `_4.6` is written alongside: do not touch it);
+- Expert's quest;
 - the sound walk;
 - the FULL and core tiers (the Architect's);
 - Unity;
@@ -121,21 +107,21 @@ GATE: Lab.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p106\`.
-- Port 8642 stays up. Stop 8644 by its port's process.
+- Scratch folder: `...\scratchpad\p107\`.
+- 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
 - Send the EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round. Order: 4, 5, 1, 2, 3, 6, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round. Order: 1, 2, 3, 4, 5, 6, then the tests.
 
 WHAT (acceptance):
-1. **G4 plays:** drag, snap and clink, in its Fun and Expert forms, and in the rest view.
-2. **Fun's quest plays from Play,** start to end: find, then put back, five times, and the stamps.
-3. **The family roles** are offered and play: the Reader's "psst", "Pass the phone!" and the team stars.
-4. **Call 137 (a) and (b) and the four P10.5 marks** are done.
-5. **The tests are green alone and the print is made.** The merge plan has "P10.6 done" (the next free number) and the tracker is current.
+1. **The bank exists:** D19 holds 8-10 questions with places as answers.
+2. **The rally plays:** by holding, by tapping and by choosing; a near miss counts; it plays along a route and as a finale; Fun and Expert each in its own form.
+3. **The sort plays:** 3 tries, eras, the fly-back.
+4. **The stamps:** a completed route's stamp and "Explorer" land in the album.
+5. **The tests are green alone and the print is made.** The merge plan has "P10.7 done" (the next free number), and the tracker is current.
 
-Send ONE final report:
+Send ONE final report with:
 - what each part changed, in 2 lines;
 - the files changed;
 - the prints;
