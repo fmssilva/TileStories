@@ -5,23 +5,21 @@
 //           the Finale pin still last); two places woken out of order; ties by the author's order; no position: the author's order;
 // [wake]    routeWake: a place held in the middle wakes at 1.2 s, not at 1.1 s; another place restarts the clock; none resets it; the
 //           ambient pivot's 12 s with the same rule; routeWakeable: in order only the plan's next, open every place not yet seen;
-// [floor]   routeFit never fits below the floor (the visit's Quick plan): 60 s left with a 300 s floor keeps a whole route at Quick's
-//           budgets, nothing dropped; without the floor the same plan drops; the last stop is never dropped either way;
-// [story]   a story (kept) never reorders and never drops, even with 1 stop at most and 30 s left: it shrinks and says how far over;
+// [floor]   retired (round P10.7t, call 143 a, h): no floor and no fit; the minimum is every place's heart (test13o);
+// [story]   a story (kept) never reorders (routeOrder keeps the author's order wherever the visitor stands);
 // [start]   rule 8: routeKeptStart sends the visitor to the first stop left (its signed metres) when away from it; null at it (within
 //           half a section) or with no position.
-// MUTATE=1 (or a list: nearest, wake, floor, story, start): the free order searched like a list's; the wake at once; no floor; a story
-// drops; a story starts where the visitor stands. Each turns its checks red.
+// MUTATE=1 (or a list: nearest, wake, story, start): the free order searched like a list's; the wake at once; a story
+// reordered; a story starts where the visitor stands. Each turns its checks red.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info) : '')); };
-const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['nearest', 'wake', 'floor', 'story', 'start'] : process.env.MUTATE.split(',')) : [];
+const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['nearest', 'wake', 'story', 'start'] : process.env.MUTATE.split(',')) : [];
 const cx = {}; vm.createContext(cx);
 let src = fs.readFileSync(path.join(__dirname, '..', 'src', 'world', 'route-plan.js'), 'utf8');
 const mut = (k, a, b, why) => { if (!MUT.includes(k)) return; if (src.indexOf(a) < 0) throw new Error('MUTATE ' + k + ': no ' + a); src = src.split(a).join(b); console.log('MUTATION: ' + why) };
 mut('nearest', 'var free=ctx.kind==="free",', 'var free=false,', 'the free order searched like a list');
 mut('wake', 'woke:now-w.t>=(s||ROUTE_FLEX.wake_s)*1000?id:null', 'woke:id', 'the wake at once');
-mut('floor', 'Math.max(0,ctx.left,+ctx.floor||0)', 'Math.max(0,ctx.left)', 'no floor');
-mut('story', 'kept=ctx.kind==="kept"', 'kept=false', 'a story drops');
+mut('story', 'if(ctx.kind==="kept"||ctx.here==null&&!force)', 'if(ctx.here==null&&!force)', 'a story reordered');
 mut('start', 'return Math.abs(d)<=(sectionM||ROUTE_FLEX.section_m)/2?null:{walkTo:f.id,m:d}', 'return null', 'a story starts where the visitor stands');
 vm.runInContext(src, cx);
 const ids = r => r.order.join(',');
@@ -51,20 +49,10 @@ ok('[wake] in order only the plan\'s next may wake; open every place not yet see
   cx.routeWakeable(st, 'flexible', B).join() === '6' && cx.routeWakeable(st, 'kept', B).join() === '6' && cx.routeWakeable(st, 'free', B).join() === '1,2,5,6,7,8', [cx.routeWakeable(st, 'free', B)]);
 
 // ---------- [floor] ----------
+ok('[floor] retired: no routeFit, no floor (the minimum is every place\'s heart; nothing is cut for time)', typeof cx.routeFit === 'undefined');
 const F0 = { stops: B.slice(0, 4), len: 'classic', kind: 'flexible', here: 1.5, pace: 0.5, linkS: 4, walkTok: 12 };
-const f1 = cx.routeFit(['1', '2', '3', '4'], Object.assign({}, F0, { left: 60, floor: 300 })), f2 = cx.routeFit(['1', '2', '3', '4'], Object.assign({}, F0, { left: 60 }));
-ok('[floor] 60 s left with the Quick plan\'s 300 s as the floor: a whole route at Quick\'s budgets, nothing dropped (fits 300 s)',
-  !f1.dropped.length && f1.order.length === 4 && Object.keys(f1.budget).every(k => f1.budget[k] === 'quick') && f1.secs <= 300 && f1.over === 0, f1);
-ok('[floor] without the floor the same plan drops stops for time', f2.dropped.length > 0, f2);
-const f3 = cx.routeFit(['1', '2'], Object.assign({}, F0, { stops: B.slice(0, 2), left: 0, floor: 0 }));
-ok('[floor] the last stop is never dropped (no time at all, no floor)', f3.order.length === 1 && f3.dropped.length === 1, f3);
-const f4 = cx.routeFit(['1', '2', '3', '4'], Object.assign({}, F0, { left: 900, floor: 300 }));
-ok('[floor] with more time than the floor, the time left rules (900 s: nothing changes)', !f4.dropped.length && Object.keys(f4.budget).every(k => f4.budget[k] === 'classic'), f4);
 
 // ---------- [story] ----------
-const k1 = cx.routeFit(['1', '2', '3', '4'], Object.assign({}, F0, { kind: 'kept', left: 30, cap: 1, floor: 0 }));
-ok('[story] a story never drops (1 stop at most, 30 s left): every stop kept in order, shrunk to Quick, over says by how much',
-  k1.order.join() === '1,2,3,4' && !k1.dropped.length && Object.keys(k1.budget).every(k => k1.budget[k] === 'quick') && k1.over > 0, k1);
 const k2 = cx.routeOrder(B, { kind: 'kept', here: 15 });
 ok('[story] a story never reorders (from 15 m: 1 to 8 in the author\'s order)', ids(k2) === '1,2,3,4,5,6,7,8', ids(k2));
 

@@ -34,11 +34,12 @@ D.app.audiences={
   fun:{mascotLife:"lively"}};
 /* each audience's name in the Editor (English, the Editor's language; the phone's own words are aud_<id>, core/words.js) */
 var AUDN={expert:"Expert",fun:"Fun"};
-/* each visit length, in order (the shortest first): about how long (shown to the visitor). What each one shows is the content's tags
-   (From Quick, From Classic, Deep only: core/scope.js scopeShown), never a flag here */
-/* each visit length: about how long (minutes), its stops at most and a stop's telling at most (s; round P10.2, App › 1.1: the route
-   planner's cap and budget, world/wall-route.js rtPace / rtCap; study _4.5 §5.2's starting values) */
-D.app.times={quick:{minutes:10,stops:4,stopS:60},classic:{minutes:30,stops:7,stopS:120},deep:{minutes:60,stops:12,stopS:180}};
+/* the Depth levels (the dimension's options, the shortest first; the key classic is Normal). What each tells is the items' importance
+   (core/scope.js DEPTH_LEVELS), its time the real sum (round P10.7t: no minutes, stops or budgets here). places: the highest hierarchy
+   rank its places go to (0 = every level); D.app.depth: what every level prepares beyond it (call 147 a: +1 level of places shown, +2
+   importances one tap away on a card). App › 1.1. Unity: DepthSettings (PROPOSED) */
+D.app.times={quick:{places:2},classic:{places:0},deep:{places:0}};
+D.app.depth={extraLevels:1,extraImp:2};
 /* where Who's exploring is asked (at the app's start: the first pages' Choose; on the first card; never) and what else Choose asks:
    D.app.onboarding, screen/choose.js */
 /* the visitor's defaults that have no other home (App › 1.1 Profiles › The visitor's defaults; the style and the mode are the wall's

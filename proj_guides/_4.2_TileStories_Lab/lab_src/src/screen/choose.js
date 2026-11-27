@@ -11,9 +11,12 @@
    (the default) or one question per page (Layout); a page holding only Who's exploring is its own screen (audiences.js onbShow).
    Unity: UI/Screen/Onboarding (one UXML page per question, or one ScrollView). */
 D.app.onboarding={askAudience:"card",askStyle:true,askLength:true,askInterests:true,quick:true,layout:"one"};
+/* the start's Depth lines (round P10.7t): Azu's word on the picked level, Fun and Expert, registered for the voice */
+["depth_pick_quick","depth_pick_classic","depth_pick_deep"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
+on("voice.lines",function(R){R.auds(function(a){var who=AUDN[a]||a;PROFILE_LENGTHS.forEach(function(t){R.add("screen/choose","Choose · the Depth · "+LENGTH_NAMES[t]+" picked ("+who+")",TXT("depth_pick_"+t))})})});
 /* the questions Choose asks now (all: the Editor's plan, whether or not the visitor answered Who's exploring) */
 function chooseQs(all){var O=D.app.onboarding,q=[];if(O.askStyle)q.push("style");if(O.askAudience==="start"&&(all||!P.profile.asked))q.push("aud");if(O.askLength)q.push("length");
-  if(O.askInterests&&D.wall.lenses&&D.wall.lenses.length)q.push("interests");return q}
+  if(O.askInterests&&wallInterests().length)q.push("interests");return q}
 /* the run's entries for Choose: one page, or one per question (pg_choose:<question>) */
 function chooseRun(all){var q=chooseQs(all);if(!q.length)return[];return D.app.onboarding.layout==="each"&&q.length>1?q.map(function(k){return"pg_choose:"+k}):["pg_choose"]}
 /* the quick icons: one tap each (the mode, the language, the text size) */
@@ -25,8 +28,11 @@ function chooseQuick(){var pr=P.profile,r=profileNow(),langs=langCodes(),dk=r.mo
 function chooseQ(k){var r=profileNow(),pr=P.profile,sec=function(word,html,opt){return'<section class="chs-q" data-chsq="'+k+'"><b class="'+compCls("type",["eyebrow"])+'">'+TXH(word)+(opt?' <small>'+TXH("onb_optional")+'</small>':"")+'</b>'+html+'</section>'};
   if(k==="style"){var st=themeOptions("style").map(function(o){return o.option});return sec("onb_style",compHtml("choice",{layout:"grid",items:st.map(function(s){return{text:TXT("style_"+s),line:TXT("onb_style_"+s),icon:s==="playful"?"sparkle":"spark",attrs:' data-chs="style|'+s+'"'}}),sel:st.indexOf(r.style)}))}
   if(k==="aud")return sec("aud_title",audChoice(function(a){return' data-chs="audience|'+a+'"'})+'<small class="chs-note '+compCls("type",["caption"])+'">'+TXH("onb_aud_note")+'</small>'+pipe("aud.extra",""));
-  if(k==="length")return sec("onb_length",compHtml("choice",{layout:"grid",items:PROFILE_LENGTHS.map(function(t){return{text:TXT("length_"+t),line:fmt(TXT("length_minutes"),fmtNum(D.app.times[t].minutes)),attrs:' data-chs="length|'+t+'"'}}),sel:PROFILE_LENGTHS.indexOf(r.length)}));
-  if(k==="interests"){var ints=pr.interests||[];return sec("onb_interests",compHtml("chipRow",{layout:"wrap",chips:D.wall.lenses.map(function(l){return compHtml("chip",{label:L(l.name),on:ints.indexOf(l.id)>=0,attrs:' data-chs="int|'+l.id+'"'})})}),true)}
+  // round P10.7t (call 147 a): the visit's length is the experience's Depth, each level with its real time (the wall tour's), and Azu's word
+  // on the one picked (what it means: the best of each place, more always one tap away)
+  if(k==="length"){var mins=vtLevelMins();return sec("onb_length",compHtml("choice",{layout:"grid",items:PROFILE_LENGTHS.map(function(t){return{text:TXT("length_"+t),line:fmt(TXT("length_minutes"),fmtNum(mins[t])),attrs:' data-chs="length|'+t+'"'}}),sel:PROFILE_LENGTHS.indexOf(r.length)})+
+    '<small class="chs-note chs-depth '+compCls("type",["caption"])+'" data-depthline="'+r.length+'">'+esc(TXT("depth_pick_"+r.length))+'</small>')}
+  if(k==="interests"){var ints=pr.interests||[];return sec("onb_interests",compHtml("chipRow",{layout:"wrap",chips:wallInterests().map(function(l){return compHtml("chip",{label:L(l.name),on:ints.indexOf(l.id)>=0,attrs:' data-chs="int|'+l.id+'"'})})}),true)}
   return""}
 /* the page: its head (the welcome, the quick icons), its questions, the note; the guidance's layer adds the dots, Let's go and Skip */
 function chooseHtml(qs){var O=D.app.onboarding,one=qs.length>1||D.app.onboarding.layout!=="each";

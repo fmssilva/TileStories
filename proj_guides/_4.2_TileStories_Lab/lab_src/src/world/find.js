@@ -41,7 +41,7 @@ function findRecentOn(){return D.app.main.search.recent!==false&&audienceNow()!=
    synonym groups; a Lab wall's points by their names */
 function findEntriesNow(){if(LAB.wall!=="lisbon")return(D.wall.wallPois||[]).map(function(p,i){return findEntry({id:p.id,kind:"place",names:findTexts(p.name),order:i,level:1})});
   return findEntriesOf({places:D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())}),cats:D.wall.cats,plane:D.wall.plane,
-    sections:wallSections().map(function(s){return{id:s.id,name:s.z.name,x0:s.x0,x1:s.x1}}),finds:(D.wall.zones||[]).filter(function(z){return z.kind==="find"}),terms:D.wall.terms})}
+    sections:wallSections().map(function(s){return{id:s.id,name:s.z.name,x0:s.x0,x1:s.x1}}),finds:(D.wall.zones||[]).filter(function(z){return z.kind==="find"}),terms:termsOf("")})}
 /* where the visitor stands (the camera's centre along the wall, its section) and what a game hides */
 function findCtx(){var v=LAB.wall==="lisbon"?visitorAlongWall():null,x=v==null?null:v*D.wall.plane.w,s=x==null?null:wallSections().filter(function(z){return x>=z.x0&&x<z.x1})[0],h=firstAnswer("find.hidden");
   return{here:v,sec:s?s.id:"",hidden:Array.isArray(h)?h:[],kinds:findKinds(),n:findRowsMax(),filter:ui.find.host==="main"?findFilterNow():null}}

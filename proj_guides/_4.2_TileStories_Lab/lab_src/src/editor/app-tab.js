@@ -103,14 +103,17 @@ function appAudienceTable(){var cell=function(a,f,opts){return psel("D.app.audie
   /* one foldout per audience (call 75 d, edit in place): its line names it, its age band and whether it is the default; opened, its rows */
   return PROFILE_AUDIENCES.map(function(a){return fo("aud:"+a,'<b>'+esc(AUDN[a])+'</b> <span class="uses">· '+(a==="fun"?"7-11":"12+")+'</span>'+(a===D.app.defaultAudience?' <span class="sub">· the default</span>':""),null,function(){
     return rows.map(function(r){return row(r[0],r[1](a),r[2])}).join("")},3)}).join("")}
-/* the visit lengths, in order (merge P3.5b6: what each one shows is the content's tags, From Quick · From Classic · Deep only, edited on
-   each block, story row, step and place: editor/kit.js kTags; no visit length holds a flag of what it shows); one foldout each, its line
-   its name and minutes */
-var LENGTH_NAMES={quick:"Quick",classic:"Classic",deep:"Deep"};
-function appTimeTable(){return PROFILE_LENGTHS.map(function(k){return fo("len:"+k,'<b>'+LENGTH_NAMES[k]+'</b> <span class="uses">· about '+esc(String(pv("D.app.times."+k+".minutes")))+' min</span>'+(k===D.app.defaultLength?' <span class="sub">· the default</span>':""),null,function(){
-    return row("About",pslider("D.app.times."+k+".minutes",5,120,5),"About how long, in minutes: shown under Settings' visit length, and the time a route fits itself to (Experiences › 6.1: the minutes since the visit began are taken off; the stops shrink first, then named stops are offered as dropped). What each visit length shows is each item's own Shown (From Quick, From Classic, Deep only), in Places.")+
-      row("Stops at most",pslider("D.app.times."+k+".stops",1,15,1),"The most stops a route plays at this visit length: a longer route keeps its most valuable stops (their level, the visitor's interests) and offers the others for next time. A story route keeps all its stops.")+
-      row("A stop's telling at most",pslider("D.app.times."+k+".stopS",30,300,15),"The longest a route's stop tells, in seconds, at this visit length: the place's own tour shrinks to it (the visit length's tags first, then its steps in order, cut at a sentence end, the step the wall acts always kept); Classic and Deep fill what is left with the card's deeper parts (Tell me more). Unity: TimeSettings, read by RoutePlanner (PROPOSED).")},3)}).join("")}
+/* the Depth levels, in order (round P10.7t, calls 143, 147 a; study _4.6.1 §6.2, §6.9): references, never targets. What each tells is the
+   items' importance (Quick 1-3, Normal 1-6, Deep all: DEPTH_LEVELS, code tokens shown passively), its time the real sum (6.1 shows them);
+   the visitor sets the time. The start's Depth also sets the experience: each level's places (up to a hierarchy rank, Marker Config ›
+   2.2's Priority) and, for every level, what is prepared beyond it (D.app.depth: the next hierarchy level(s) of places shown, the next
+   importances one tap away on the card). One foldout each, its line its name and its real time */
+var LENGTH_NAMES={quick:"Quick",classic:"Normal",deep:"Deep"};
+function appTimeTable(){var mins=vtLevelMins();return PROFILE_LENGTHS.map(function(k){var d=depthOf(k);return fo("len:"+k,'<b>'+LENGTH_NAMES[k]+'</b> <span class="uses">· importance 1-'+DEPTH_LEVELS[k]+' · the wall tour about '+mins[k]+' min</span>'+(k===D.app.defaultLength?' <span class="sub">· the default</span>':""),null,function(){
+    return rowRo("Tells","importance 1-"+DEPTH_LEVELS[k]+(k==="deep"?" (everything)":"")+" · its cards keep 1-"+d.imp+" (the next one tap away)","Code tokens (round P10.7t): "+PROFILE_LENGTHS.map(function(x){return LENGTH_NAMES[x]+": importance 1-"+DEPTH_LEVELS[x]}).join(" · ")+". The visitor sets the time; nothing is cut for them. Each block's importance is its dropdown (Places › the POI › Card, Guide script).")+
+      row("Places",pslider("D.app.times."+k+".places",0,10,1),"The highest hierarchy rank its places go to (Marker Config › 2.2's Priority: 1 the hubs); 0 = every level. With what is prepared beyond (below), the places shown at this Depth: on the wall, in the search, the pointers and the lists. Now: "+(d.rankPrep>=LEVEL_RANK_NONE?"every level":"ranks 1-"+d.rankPrep)+".")},3)}).join("")+
+    row("Prepared beyond · levels",pslider("D.app.depth.extraLevels",0,3,1),"How many more hierarchy levels of places than a Depth asks for are shown, so the visitor can still explore beyond it (call 147 a). Default +1.")+
+    row("Prepared beyond · importance",pslider("D.app.depth.extraImp",0,4,1),"How many more importance numbers than a Depth tells a card keeps one tap away (More about this place, in place, in the author's order). Default +2: a Quick card shows 1-3 and keeps 4-5 ready.")}
 /* ----- The visitor's defaults (merge P3.5b2a, call 33 e; EDITOR_INDEX 1.1): each dimension's option the phone starts on, one row each,
    marked on the scope bar. A default stores nothing special (a plain value, no base): the style and the mode are the app's theme picks
    (D.app.theme.style / .mode; a wall may start on its own, Places › 3.1), the language the wall's Opens in (D.wall.langs.opensIn), the
@@ -122,7 +125,7 @@ function appDefaultRows(){var L=D.wall.langs||{},fb=(L.list||[]).filter(function
     edRefRow("Style","D.app.theme.style","1.2","ap:look")+edRefRow("Mode","D.app.theme.mode","1.2","ap:look")+
     row("Language",pseg("D.wall.langs.opensIn",["phone","fallback"],["Phone",fb?fb.name||fb.code:"The fallback"]),"The language of a first open, before the visitor picks one in Settings (their pick wins after that). Phone: the phone's language when the wall has it (its exact locale or its code; Languages & Terms › Same language, another region), else the wall's fallback. The fallback: always the wall's fallback language (Languages & Terms). The Lab's phone: the preview bar's Phone language (This computer's by default).")+
     row("Audience",pseg("D.app.defaultAudience",PROFILE_AUDIENCES,PROFILE_AUDIENCES.map(function(a){return AUDN[a]})),"Who a new visitor is until they answer Who's exploring? (or skip it). The audience changes neither the style nor the visit length: each starts on its own default.")+
-    row("Visit length",pseg("D.app.defaultLength",PROFILE_LENGTHS,["Quick","Classic","Deep"]),"How long a new visitor's visit is until they pick one (Settings › How long do you have?), whatever their audience.")}
+    row("Depth",pseg("D.app.defaultLength",PROFILE_LENGTHS,["Quick","Normal","Deep"]),"How long a new visitor's visit is until they pick one (Settings › How long do you have?), whatever their audience.")}
 /* a default's row writes its value, then the preview moves onto the new default (the bar with it); one Undo step (the Editor's write point) */
 on("setOpt.answer",function(key,v){var r=APP_DEFAULT_ROWS.filter(function(x){return key==="@"+x[1]})[0];if(!r)return;scopeSet(r[1],pval(v));
   P.profile[r[0]]=profileDefaults()[r[0]];emit("profileChanged","defaults");renderAll(true);show("main");return true});
@@ -135,7 +138,7 @@ function appProfiles(){var r=profileNow();
   return note("Who is visiting and for how long: the visitor picks one audience and one visit length (Who's exploring?, Settings, the scope bar above); each is defined once here. An audience changes only the content (the words, what shows, the mascot, the guidance), never the design. Now: "+esc(AUDN[r.audience])+" ("+r.ageBand+"), "+esc(r.length)+", "+esc(r.style)+".")+
     fo("ap:defaults",'The visitor\'s defaults <span class="sub">· the option of each dimension the phone starts on</span>',null,appDefaultRows,2)+
     fo("s8look",'Audience <span class="sub">· Expert, Fun: what each changes in the content (never the design)</span>',null,appAudienceTable(),2)+
-    fo("ap:time",'Visit length <span class="sub">· Quick, Classic, Deep</span>',null,appTimeTable(),2)+
+    fo("ap:time",'Depth <span class="sub">· Quick, Normal, Deep: how much of each place is told</span>',null,appTimeTable(),2)+
     pipe("appProfiles.html","")}
 // The tab
 function edApp(){var h="";

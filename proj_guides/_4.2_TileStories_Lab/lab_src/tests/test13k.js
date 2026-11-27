@@ -39,7 +39,7 @@ const load = f => vm.runInContext(fs.readFileSync(path.join(SRC, f), 'utf8'), cx
 load('core/state.js'); load('world/places.js'); load('world/zone-plan.js');
 // zones.js's data part (its finds, its sections' cut and names), up to its Editor part (which needs the page)
 { const z = fs.readFileSync(path.join(SRC, 'world', 'zones.js'), 'utf8'), cut = z.indexOf('/* ----- the Editor:'); vm.runInContext(z.slice(0, cut), cx, { filename: 'world/zones.js' }); }
-{ const t = fs.readFileSync(path.join(SRC, 'card', 'terms.js'), 'utf8'), m = /D\.wall\.terms=(\[[^]*?\]\}\]);/.exec(t); vm.runInContext('D.wall.terms=' + m[1].replace(/page:\[[^]*?\]\}/g, 'page:[]}'), cx); }
+{ const t = fs.readFileSync(path.join(SRC, 'card', 'terms.js'), 'utf8'), m = /D\.wall\.terms=(\[[^]*?\}\]);\r?\n/.exec(t); vm.runInContext('D.wall.terms=' + m[1].replace(/page:\[[^]*?\]\}/g, 'page:[]}'), cx); }
 vm.runInContext(fp, cx, { filename: 'world/find-plan.js' });
 const J = o => JSON.parse(JSON.stringify(o)), D = cx.D;
 const secs = vm.runInContext('zoneSections(D.wall.zones)', cx).map(s => ({ id: s.id, name: s.z.name, x0: s.x0, x1: s.x1 }));

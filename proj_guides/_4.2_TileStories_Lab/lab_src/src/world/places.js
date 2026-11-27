@@ -51,10 +51,24 @@ function conditionStep(key){var C=D.wall.conditions,i=C.map(function(c){return c
   var li=Math.max(0,OUTLINE_LINES.map(function(l){return l.key}).indexOf(C[i].line)),ci=CONDITION_COLOURS.map(function(c){return c.key}).indexOf(C[i].colour);
   return{row:C[i],i:i,n:C.length,line:OUTLINE_LINES[li],level:li+1,colour:(CONDITION_COLOURS[ci<0?Math.min(i,CONDITION_COLOURS.length-1):ci]).key}}
 /* the hierarchy levels (Marker Config › 2.2): what shows at rest (point, region, label) and each level's look picks ("" = the wall's
-   default pick, D.effects.picks), the reveal's delay in s */
-D.wall.levels=[{key:"level_1",name:T("Hub","Centro"),layers:{point:true,region:true,label:true},point:"pt_medallion",region:"rg_soft",tap:"",reveal_delay_s:0},
-  {key:"level_2",name:T("Landmark","Marco"),layers:{point:false,region:true,label:true},point:"pt_glass",region:"rg_soft",tap:"",reveal_delay_s:0.4},
-  {key:"level_3",name:T("Detail","Detalhe"),layers:{point:true,region:false,label:true},point:"pt_dot",region:"rg_hairline",tap:"tap_minimal",reveal_delay_s:0.8}];
+   default pick, D.effects.picks), the reveal's delay in s, and its Priority (round P10.7t, call 145 d; _2.3 §2-§3; study _4.6.1 V3): an
+   explicit 1-based rank, 1 the most important, never the row's position (reordering the table changes nothing); ties are legal; 0 or less
+   is unset (the row's position among the keyed rows stands in) */
+D.wall.levels=[{key:"level_1",priority:1,name:T("Hub","Centro"),layers:{point:true,region:true,label:true},point:"pt_medallion",region:"rg_soft",tap:"",reveal_delay_s:0},
+  {key:"level_2",priority:2,name:T("Landmark","Marco"),layers:{point:false,region:true,label:true},point:"pt_glass",region:"rg_soft",tap:"",reveal_delay_s:0.4},
+  {key:"level_3",priority:3,name:T("Detail","Detalhe"),layers:{point:true,region:false,label:true},point:"pt_dot",region:"rg_hairline",tap:"tap_minimal",reveal_delay_s:0.8}];
+/* a place's importance: its hierarchy level's rank (round P10.7t, call 145 d; _2.3's EffectivePriority; Unity: MarkerHierarchyResolver.
+   GetLevelPriority). The one reader of the level's order: the fill's place order, the search's tie-break, the pointers and the labels.
+   levels: D.wall.levels when omitted. A place with no level, or a deleted one, ranks last (99) */
+var LEVEL_RANK_NONE=99;
+function levelRank(p,levels){levels=levels||D.wall.levels;var key=p&&p.level,k=0;for(var i=0;i<levels.length;i++){var l=levels[i];if(!l||!l.key)continue;k++;
+    if(l.key===key)return+l.priority>0?Math.round(+l.priority):k}return LEVEL_RANK_NONE}
+/* a place's interests (round P10.7t, call 145 g; _4.7 §6.6): its blocks' interests (items [{interests, secs}]), each weighted by the seconds
+   of the blocks that carry it, the most first ("mostly architecture" above "a little faith") */
+function interestRollup(items){var w={},order=[];(items||[]).forEach(function(it){(it.interests||[]).forEach(function(i){if(!(i in w)){w[i]=0;order.push(i)}w[i]+=+it.secs||0})});
+  return order.map(function(i){return{id:i,secs:w[i]}}).sort(function(a,b){return b.secs-a.secs})}
+/* what a level's Priority is used for, and how many places are on it (Marker Config › 2.2's passive line) */
+function levelUses(l){var n=(D.wall.pois||[]).filter(function(p){return p.level===l.key}).length;return n}
 /* the wall's place a card's point stands on (its point key: the Ribeira Palace's "painting"); none: the open point's. null for a point on no
    place of the wall (the card's other stand-in points) */
 function pointPlace(id){id=id||ui.m&&ui.m.poi||"painting";return D.wall.pois.filter(function(p){return p.point===id||!p.point&&p.id===id})[0]||null}

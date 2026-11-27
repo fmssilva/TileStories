@@ -6,7 +6,7 @@
 function storyRowsHtml(){var t=note("The Story's page · "+D.poi.story.length+" rows. Each row's line shows its element, its style and its words; open it for its style and its content fields (EN / PT).");
   /* each row's tags (EDITOR_INDEX §1.4 "Shown"): its Shown row first in its foldout, the passive chip on its line, the line dimmed with
      its reason when the scope bar leaves it out (editor/kit.js kTags) */
-  var tagged=function(r,h){var it=tagItem("r:"+r.id);return it&&kTagWhy(it)?kTagDimFo(h):h},marks=function(r){var it=tagItem("r:"+r.id);return it?" "+kTagMarks(it):""},
+  var tagged=function(r,h){var it=tagItem("r:"+r.id);return it&&kTagWhy(it)?kTagDimFo(h):h},marks=function(r){var it=tagItem("r:"+r.id);return it?(r.kind==="heading"?"":kImp(it,"r:"+r.id,{secs:vtRefSecsLabel("r:"+r.id)}))+" "+kTagMarks(it):""},
     shown=function(r){var it=tagItem("r:"+r.id);return(it?kTagsRow(it,"r:"+r.id):"")+(r.kind==="heading"?"":kTopicsRow("r:"+r.id))};
   D.poi.story.forEach(function(r,i){
    if(r.pattern){var p=patternById(r.pattern);
@@ -47,9 +47,9 @@ function cardBlockFo(b,i){var d=D.card.blockDefs[b.kind]||{},sec=secById(grpOf(b
   var title=cardThumb(b)+' '+(i+1)+'. <b>'+esc(blockKindName(b.kind))+'</b>'+(b.pattern?' <span class="uses">· '+esc((patternById(b.pattern)||{}).name||"(missing)")+'</span>':'')+' <span class="sub">· '+esc(sec?L(sec.name):"(missing)")+(b.grp!=="inherit"?" *":"")+(b.kind==="story"?" · its page, "+D.poi.story.length+" rows":"")+'</span>';
   /* its tags (EDITOR_INDEX §1.4 "Shown"): the Shown row first, then its Topics (audiences/lenses.js kTopicsRow), the passive chip on
      its line, dimmed with the reason when the scope bar leaves it out */
-  var it=tagItem("b:"+b.id);if(it)title+=" "+kTagMarks(it);
+  var it=tagItem("b:"+b.id);if(it)title+=kImp(it,"b:"+b.id,{secs:vtRefSecsLabel("b:"+b.id)})+" "+kTagMarks(it);
   var h=fo("cb:"+b.id,title,null,function(){
-    var x=(it?kTagsRow(it,"b:"+b.id):"")+kTopicsRow("b:"+b.id)+row("Section",sel("cb.grp",[["inherit","As the block ("+L(secById(secOfKind(b.kind)).name)+")"]].concat(D.card.sections.map(function(s){return[s.id,L(s.name)]})),b.grp),"Place this block in another section for this point only.")+
+    var x=(it?kTagsRow(it,"b:"+b.id)+row("Tell me more",kImp(it,"b:"+b.id,{more:true}),"The importance of its Tell me more (a deeper part told after it in a tour): 7 after a picture, 8 after words by default."):"")+kTopicsRow("b:"+b.id)+row("Section",sel("cb.grp",[["inherit","As the block ("+L(secById(secOfKind(b.kind)).name)+")"]].concat(D.card.sections.map(function(s){return[s.id,L(s.name)]})),b.grp),"Place this block in another section for this point only.")+
       row("Entrance",sel("cb.enter",[["inherit",asB(d.enter,{family:"Family's"})]].concat(motionOpts("entrance",true)),b.enter),"How its preview comes into view.")+
       row("Tap",seg("cb.tap",["inherit","page","expand","nothing"],[asB(d.tap,{page:"page",expand:"expand",nothing:"nothing"}),"Open its page","Expand here","Nothing"],b.tap),"What a tap on its preview does.")+
       (eff(b,"tap")==="page"?row("Open Row",seg("cb.orow",["inherit","plain","nudge","shine"],[asB(d.orow,{}),"Plain","Nudge","Shine"],b.orow),"The words inviting the tap, and their motion."):"")+
@@ -85,7 +85,7 @@ var STARTERS={simple:["Simple point",["header","quick_facts","story","gallery","
    as the module loads would hold the words by language and read as edited) */
 var CARD0=null;on("renderEditor.before",function(){if(CARD0===null)CARD0=JSON.stringify(D.poi.card)});
 function storyMarks(){var out=[],seen=[];function walk(o,d){if(o==null||d>8)return;if(typeof o==="string"){var i=0,j;while((i=o.indexOf("[[",i))>=0){j=o.indexOf("]]",i+2);if(j<0)break;var m=o.slice(i+2,j),k=m.indexOf("|");out.push(k>=0?m.slice(k+1):m);i=j+2}return}if(typeof o!=="object"||seen.indexOf(o)>=0)return;seen.push(o);Object.keys(o).forEach(function(x){walk(o[x],d+1)})}walk(D.poi.story,0);return out}
-function cardWarnings(){var w=[],terms=D.wall.terms.map(function(t){return t.words.toLowerCase()}).join(",");
+function cardWarnings(){var w=[],terms=termsOf("").map(function(t){return t.words.toLowerCase()}).join(",");
   D.poi.card.forEach(function(b){var bd=D.card.blockDefs[b.kind]||{},sec=secById(grpOf(b));if(bd.offered===false)w.push(b.kind+" is not shown: its kind is Off for this wall (Detail Card › Blocks).");else if(sec&&!scopeShownSome(sec))w.push(b.kind+" is not shown: its section "+L(sec.name)+"'s Shown is Never.");else if(D.poi.poiSec[grpOf(b)]==="hide")w.push(b.kind+" is not shown: its section is hidden on this card.")});
   storyMarks().forEach(function(word){if(terms.indexOf(word.toLowerCase())<0)w.push("The story marks [["+word+"]], which Languages & Terms › Terms does not have.")});
   if(!D.poi.hero.pic)w.push("The Header needs its picture for the Image parallax look.");
@@ -156,7 +156,7 @@ edList("places:wall",function(){return[{fo:"wall:lisbon",title:"Lisbon 1755 pano
 edList("places:pois",function(){var cur=ui.m&&ui.m.poi||"painting",ps=poiList();
   return ps.map(function(p,i){var h=pointOf(p.id).hero||{},n=(pointOf(p.id).card||[]).length;
     /* a place's tags (merge P3.5b6): its chip, and dimmed with the reason when the scope bar's options leave it out (editor/kit.js) */
-    return{fo:"poi:"+p.id,title:(i+1)+". "+L(p.name),sub:L(h.eyebrow||""),marks:kTagMarks(p),dim:!!kTagWhy(p),count:n+(n===1?" block":" blocks"),cur:p.id===cur&&!(ui.m&&ui.m.place),
+    return{fo:"poi:"+p.id,title:(i+1)+". "+L(p.name),sub:L(h.eyebrow||""),marks:(p.level?' <span class="tagchip" title="Its importance: the rank of its hierarchy level (Marker Config › 2.2)">'+levelRank(p)+' · '+esc(L((placeLevel(p)||{}).name||""))+'</span>':"")+kTagMarks(p),dim:!!kTagWhy(p),count:n+(n===1?" block":" blocks"),cur:p.id===cur&&!(ui.m&&ui.m.place),
       actions:'<span class="lmove">'+'<button class="ubtn sm" type="button" data-poimove="'+esc(p.id)+'|-1" title="Move earlier" aria-label="Move earlier"'+(i?"":" disabled")+'>&#8593;</button>'+
         '<button class="ubtn sm" type="button" data-poimove="'+esc(p.id)+'|1" title="Move later" aria-label="Move later"'+(i<ps.length-1?"":" disabled")+'>&#8595;</button></span>'}}).concat(wrPlaceItems())});
 /* a POI's line opened by the developer: it becomes the current point; the other POIs' lines close (one point's sections at a time) */

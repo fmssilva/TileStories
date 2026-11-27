@@ -130,9 +130,9 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.welcome\\.|"
 rowDemos(function(key){if(/^D\.app\.welcome\./.test(key))return{wall:true,wait:0,act:function(){wlPlay("the Editor's demo")},ring:".wl-doors|.mainc"}});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-wltry]");if(!b)return;e.stopPropagation();e.preventDefault();wlPlay("the Editor's Try")},true);
 /* Experiences › 6.1: what the welcome would offer now, in one line (wall-route.js's expRoute.rows) */
-function wlPlanLine(){var A=D.app.welcome;if(A.on===false||A.on==="false")return"Off (App › 1.3 › The wall's welcome): no doors; the visit's clock starts at the first route";var len=rtLen(),left=rtLeft(len),mins=+(D.app.times[len]||{}).minutes||0,late=routeLate(left,mins);
-  return wlDoors().map(function(d){return d.k==="play"&&d.soon?wlDoorLabel(d)+" (soon)":wlDoorLabel(d)}).join(" · ")+" — "+(LENGTH_NAMES[len]||len)+", about "+Math.round((left==null?mins*60:left)/60)+" min left"+(late?" (a late joiner: the start line says so)":"")}
-on("expRoute.rows",function(h){return h+rowRo("The welcome",wlPlanLine(),"What the wall's welcome would offer now to the scope bar's visitor (App › 1.3 › The wall's welcome): its doors in their order (Continue first when this route is kept, Start again beside it), the tour's honest minutes and the visit's time left. Passive: nothing is set here.")});
+function wlPlanLine(){var A=D.app.welcome;if(A.on===false||A.on==="false")return"Off (App › 1.3 › The wall's welcome): no doors; the visit's clock starts at the first route";var len=rtLen(),r=D.wall.routes[0],used=ui.rtVisitT0?Math.round((rtNow()-ui.rtVisitT0)/60000):0;
+  return wlDoors().map(function(d){return d.k==="play"&&d.soon?wlDoorLabel(d)+" (soon)":wlDoorLabel(d)}).join(" · ")+" — "+(LENGTH_NAMES[len]||len)+", the tour about "+(r?rtPlan(r,{level:len}).min:1)+" min"+(ui.rtVisitT0?", at the wall for "+used+" min (information only: nothing is cut)":"")}
+on("expRoute.rows",function(h){return h+rowRo("The welcome",wlPlanLine(),"What the wall's welcome would offer now to the scope bar's visitor (App › 1.3 › The wall's welcome): its doors in their order (Continue first when this route is kept, Start again beside it), the tour's real minutes at the visitor's Depth and the visit's clock (information only, round P10.7t). Passive: nothing is set here.")});
 
 /* ----- the voice registry: the welcome (each length's minutes), Continue (each stop of the route), Play's soon, Watch the wall, Just
    look around, each audience ----- */

@@ -16,9 +16,8 @@ var TM_ROW=3;
 COMP.s7more=["Guide","Tell me more"];FOCUS.s7more=["main",".hero","full"];
 G.tm={pace:"short",more:0,skip:0,want:-1,playing:false,done:{},keys:{},said:{},tok:0,heard:[],log:[]};
 function tmLog(t){G.tm.log.push(t);if(G.tm.log.length>40)G.tm.log.shift()}
-/* a tour lover: a visitor shown the Deep-only items (core/scope.js scopeShown, the one reader of what shows: Deep adds the Deep-only
-   items and Tell me more's deep parts, merge P3.5b6); a deep part is such an item, tagged with the last visit length only */
-function tmLover(){var ls=scopeOptions("length");return scopeShown({tags:{len:ls[ls.length-1]}})}
+/* a tour lover: a visitor at Deep (core/scope.js scopeShown, the one reader of what shows: Deep tells every importance, 10 included) */
+function tmLover(){return scopeShown({tags:{imp:10}})}
 function tmStartPace(){var s=D.guide.tmStart;return s==="all"||s==="lover"&&tmLover()?"deep":"short"}
 /* a step's deep part in the visitor's language: a written step's own more words, else the tour from the card's; the units already heard in
    an earlier deep part of this tour left out (no fact twice, no sentence twice); null when there is none */

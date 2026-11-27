@@ -51,13 +51,13 @@ function settingsPanel(){var langs=(D.wall.langs&&D.wall.langs.list||[]).filter(
   /* each segment names its field: the profile's (data-prof: the same field the scope bar writes), the visitor's own (data-vis) or a preference (data-vpref) */
   var grp=function(title,cls,key,attr,items,cur){return settingsSeg(title,cls,attr,key,items,cur)},phone=TXT("mode_phone");
   var styles=themeOptions("style").map(function(o){return o.option}),ints=pr.interests||[];
-  var topics=D.wall.lenses&&D.wall.lenses.length?settingsGroup(TXT("onb_interests"),"vint",compHtml("chipRow",{layout:"wrap",chips:D.wall.lenses.map(function(l){return compHtml("chip",{label:L(l.name),on:ints.indexOf(l.id)>=0,attrs:' data-vint="'+l.id+'"'})})}))+'<small class="vsub">'+TXH("settings_int_line")+'</small>':"";
+  var topics=wallInterests().length?settingsGroup(TXT("onb_interests"),"vint",compHtml("chipRow",{layout:"wrap",chips:wallInterests().map(function(l){return compHtml("chip",{label:L(l.name),on:ints.indexOf(l.id)>=0,attrs:' data-vint="'+l.id+'"'})})}))+'<small class="vsub">'+TXH("settings_int_line")+'</small>':"";
   return('<div class="'+compCls("sheet",["sized","full"])+' vset" role="dialog" aria-label="'+TXH("settings_title")+'">'+
    compHtml("sheet",{part:"head",title:TXT("settings_title"),trail:compHtml("iconButton",{icon:"close",size:"s",aria:TXT("close"),attrs:' data-vset-close="1"'})})+
    '<section class="vsec" data-varea="visit">'+settingsArea("pin","settings_a_visit","vvisit")+
    grp(TXT("settings_aud"),"vaud","audience","prof",PROFILE_AUDIENCES.map(function(a){return[a,TXT("aud_"+a)]}),r.audience)+
    grp(TXT("settings_length"),"vlength","length","prof",PROFILE_LENGTHS.map(function(t){return[t,TXT("length_"+t)]}),r.length)+
-   '<small class="vsub">'+esc(fmt(TXT("length_minutes"),D.app.times[r.length].minutes))+'</small>'+topics+'</section>'+
+   '<small class="vsub">'+esc(fmt(TXT("length_minutes"),fmtNum(vtLevelMins()[r.length]||1)))+'</small>'+topics+'</section>'+
    '<section class="vsec" data-varea="look">'+settingsArea("eye","settings_a_look","vlook")+
    grp(TXT("settings_style"),"vstyle","style","prof",styles.map(function(l){return[l,TXT("style_"+l)]}),r.style)+
    grp(TXT("settings_mode"),"vmode","mode","prof",[["phone",phone],["light",TXT("mode_light")],["dark",TXT("mode_dark")]],pr.mode)+

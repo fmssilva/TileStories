@@ -132,17 +132,14 @@ AGSCENES.push({id:"wt_time",where:"wall",label:"The strip, Skip, a crowd and the
           // the tour again from Explore (the same visit: its clock goes on), standing by the palace
           rfsStand("ribeira_palace");goScreen("explore",{stop:"closed"});renderPhone(false);gsTouch(ph.querySelector('[data-xproute="wall_tour"]'));return twUntil(function(){return R0()&&R0().phase==="stop"&&G.on&&R0().state.done.length===0},8000)})}).then(function(ok){
         if(Array.isArray(ok))return ok;if(!ok)return bad("the tour did not start again");
-        // the time running short: +2 min until about 2 minutes are left, then the stop's end: the next stops shrink (never below the Quick
-        // plan: the floor); with Classic's Stops at most 2 (App › 1.1) the stop's end offers the drop
-        var ck=document.querySelector('[data-pt="rtclock"]');for(var i=0;i<14;i++){if(ck)ck.click();else LAB.rtClock+=120000}d.time={left:Math.round((rtLeft(R0().len)||0)/60),floor:Math.round(rtFloor(rtRoute("wall_tour"))/60)};D.app.times.classic.stops=2;rtsEnd();
-        return twUntil(function(){return R0()&&R0().choose&&R0().choose.kind==="drop"&&!!ph.querySelector('[data-rtchoose="drop"]')},20000)}).then(function(ok){if(Array.isArray(ok))return ok;var R=R0();d.time.ok=ok;d.time.budget=R&&R.state.budget;d.time.dropped=R&&R.state.dropped;d.time.offer=(ph.querySelector('[data-rtchoose="drop"]')||{}).textContent||"";d.time.said=G.tpText;
-        // the floor: the plan is fitted to the Quick plan's minutes at least, so it is never over them (the shrink itself: test12y)
-        var fits=R&&R.state.over===0&&R.state.secs<=Math.max(rtLeft(R.len)||0,rtFloor(rtRoute("wall_tour")))+1;if(!(ok&&fits&&d.time.dropped.length&&d.time.offer.indexOf(rtName(d.time.dropped[0]))>=0))return bad("the time running short did not fit the plan to the floor, then offer a named drop");
-        gsTouch(ph.querySelector('[data-rtc="ok"]'));
-        // Deep's longer stop: the palace told longer at Deep than at Classic
-        var r=rtRoute("wall_tour"),pc=rtPlan(r,"classic"),pd=rtPlan(r,"deep"),k=rtStops(r).map(function(s){return s.place}).indexOf("ribeira_palace");d.deep={classic:Math.round(pc.stops[k].secs),deep:Math.round(pd.stops[k].secs),budget:[rtPace("classic").stop,rtPace("deep").stop]};
-        var good=d.deep.deep>d.deep.classic&&d.deep.budget[1]>d.deep.budget[0];
-        return wtmPut(good?[true,"the strip opened with 4 beads and You and folded; Skip asked, Seen it filled "+rtName(d.seen.at)+", Later left "+rtName(d.seen.next)+" hollow; Crowd in front moved "+rtName(d.crowd.before)+" to the end; with "+d.time.left+" min left the plan fitted the floor (about "+d.time.floor+" min), and at 2 stops at most Azu offered “"+d.time.offer+"”; Deep's palace "+d.deep.deep+" s against Classic's "+d.deep.classic+" s",d]:[false,"Deep's stop is not longer than Classic's",d])})})}});
+        // round P10.7t (call 143 h): the time running short cuts nothing: +28 min on the clock, then the stop's end: every stop and block stays
+        var ck=document.querySelector('[data-pt="rtclock"]');for(var i=0;i<14;i++){if(ck)ck.click();else LAB.rtClock+=120000}var R1=R0();d.time={keep:R1.plan.stops.map(function(x){return x.keep.length}).join(),order:R1.state.order.length};rtsEnd();
+        return gsWait(1500)}).then(function(){var R=R0();d.time.after=R?R.plan.stops.map(function(x){return x.keep.length}).join():"";d.time.left=R?R.state.order.length:0;
+        if(!R||d.time.after!==d.time.keep||ph.querySelector('[data-rtchoose="drop"]'))return bad("the clock running on cut or dropped something ("+d.time.keep+" -> "+d.time.after+")");
+        // Deep's longer stop: the palace told longer at Deep than at Normal (its Deep-only block and its Tell me more)
+        var r=rtRoute("wall_tour"),pc=rtPlan(r,{level:"classic"}),pd=rtPlan(r,{level:"deep"}),k=rtStops(r).map(function(s){return s.place}).indexOf("ribeira_palace");d.deep={classic:Math.round(pc.stops[k].secs),deep:Math.round(pd.stops[k].secs),keep:[pc.stops[k].keep.length,pd.stops[k].keep.length]};
+        var good=d.deep.deep>d.deep.classic&&d.deep.keep[1]>d.deep.keep[0];
+        return wtmPut(good?[true,"the strip opened with 4 beads and You and folded; Skip asked, Seen it filled "+rtName(d.seen.at)+", Later left "+rtName(d.seen.next)+" hollow; Crowd in front moved "+rtName(d.crowd.before)+" to the end; 28 min on the clock cut nothing (blocks a stop "+d.time.after+"); Deep's palace "+d.deep.deep+" s against Normal's "+d.deep.classic+" s",d]:[false,"Deep's stop is not longer than Normal's",d])})})}});
 /* You lead, the ambient offer and a story's start tested in the prototype (round P10.3; Lab only): the scene wt_lead, pressing the
    developer's own controls (the preview bar's Real length, Explore › Tours' row, a drag that turns the phone, the offer's and the
    story's chips) with the author's Who leads and Type set as 6.1 sets them, and checking the phone at each beat: You, in order (the
@@ -217,15 +214,16 @@ AGSCENES.push({id:"wt_welcome",where:"wall",label:"The wall's welcome · Start t
       if(d.back.said.indexOf(fmtNum(2))<0)return bad("the welcome back does not name stop 2 ("+d.back.said+")");
       wwDoor("continue");return twUntil(function(){return ui.route&&ui.route.phase==="stop"&&G.on},8000)}).then(function(ok){if(Array.isArray(ok))return ok;d.back.at=ui.route&&ui.route.stops[ui.route.i].place;d.back.done=ui.route&&ui.route.state.done.length;
       if(!ok||d.back.at===d.tour.first||d.back.done<1)return bad("Continue did not go on with the next stop");
-      // ----- a late joiner: a later launch, Just look around, +2 min until 8 minutes are left, Explore › Tours
+      // ----- round P10.7t: the late joiner retired (call 143 h): a later launch, Just look around, +16 min, Explore › Tours: the start line says
+      // the plan's real minutes, never the time left
       rtEndRoute("the scene");return wwLaunch("later").then(function(){return twUntil(function(){return ui.wl.phase==="doors"},9000)})}).then(function(ok){if(Array.isArray(ok))return ok;if(!ok)return bad("the third launch's welcome did not show");
-      wwDoor("look");d.late={};return gsWait(300).then(function(){d.late.closed=!ui.wl.phase&&!ph.querySelector(".wl-doors");renderAll(true);var n=0;while(rtLeft("classic")>9*60&&n<20){var b=document.querySelector('[data-pt="rtclock"]');if(b)b.click();else LAB.rtClock+=120000;n++}d.late.presses=n;d.late.left=Math.round(rtLeft("classic")/60);
+      wwDoor("look");d.late={};return gsWait(300).then(function(){d.late.closed=!ui.wl.phase&&!ph.querySelector(".wl-doors");renderAll(true);for(var n=0;n<8;n++){var b=document.querySelector('[data-pt="rtclock"]');if(b)b.click();else LAB.rtClock+=120000}
         goScreen("explore",{stop:"closed"});renderPhone(false);var row=ph.querySelector('[data-xproute="wall_tour"]');if(!row)return bad("Explore › Tours has no A tour of the wall");gsTouch(row);return twUntil(function(){return ui.route&&ui.route.phase==="stop"&&G.on},6000)})}).then(function(ok){if(Array.isArray(ok))return ok;
-      d.late.entry=ui.route?ui.route.entry:"";if(!ok||!d.late.closed||d.late.entry.indexOf(TXT("rt_late").split("{0}")[0]+fmtNum(d.late.left)+" ")!==0)return bad("the late joiner's start line does not say the "+d.late.left+" minutes left ("+d.late.entry+")");
+      d.late.entry=ui.route?ui.route.entry:"";d.late.min=ui.route?ui.route.plan.min:0;if(!ok||!d.late.closed||d.late.entry.indexOf(fmtNum(d.late.min))<0)return bad("the start line does not say the plan's "+d.late.min+" minutes ("+d.late.entry+")");
       // ----- the ambient offer Off: 13 s on the palace bring no offer
       rtEndRoute("the scene");if(G.on)stopTour();D.wall.routeRules.ambient.on=false;ui.amb.seen={};if(!LAB.realLength)rtRealLength(true);goScreen("main",{stop:"closed"});renderPhone(false);rfsStand("ribeira_palace");
       return twUntil(function(){return!!ph.querySelector(".rt-amb")},13000).then(function(came){d.amb=came;if(came)return bad("the ambient offer came with its switch Off");
-        return wwPut([true,"the wall woke, then "+d.first.doors+" (the clock from the welcome); Play: soon; a route kept: "+d.back.doors+", Continue at "+rtName(d.back.at)+"; a late joiner heard "+d.late.left+" minutes left; the ambient offer Off: none in 13 s",d])})})}});
+        return wwPut([true,"the wall woke, then "+d.first.doors+" (the clock from the welcome); Play: soon; a route kept: "+d.back.doors+", Continue at "+rtName(d.back.at)+"; a later start heard the plan's "+d.late.min+" minutes; the ambient offer Off: none in 13 s",d])})})}});
 
 /* ----- round P10.5: the hunt (G1), the album by looking (G7), the strip's chapters (C5) ----- */
 /* the wall turned so a zone's middle sits in the ring (the visitor's drag); a tap on a zone where the wall shows it (the visitor's finger) */
@@ -413,3 +411,43 @@ AGSCENES.push({id:"wt_rally",where:"wall",label:"The quiz rally, the timeline so
       return twUntil(function(){return ui.sort&&ui.sort.phase==="end"&&ui.sort.landed===ui.sort.deck.length},30000)}).then(function(r){if(Array.isArray(r))return r;
       d.fly={landed:ui.sort&&ui.sort.landed,end:!!ph.querySelector(".srt-end")};if(!r)return bad("the cards did not all fly back to their places");
       return wrPut([true,"Expert's Play offered the rally first; held "+d.hold.s+" s right, a tap right, chosen right, a tap beside a near miss ("+d.right+" of 4); a stop's question on the tour ("+d.route.q+"); the route's stamps "+d.stamps.join(", ")+"; the sort: a wrong try, then right, "+d.fly.landed+" cards flown back",d])})}});
+/* The visit's time tested in the prototype (round P10.7t; Lab only): the scene vt_rank, pressing the developer's own controls: a step's
+   importance dropdown in Places › the POI › Guide script (two clicks: its chip, then a number), whose passive times move; a level's Priority
+   in Marker Config › 2.2 (its slider), which changes the fill's place order; the start's Depth (Choose: Quick), after which the palace's card
+   holds fewer blocks and keeps a deeper one one tap away (More about this place) */
+function vtSceneEd(tab){ui.tab=tab;ui.level=1;renderAll(true)}
+function vtFirstTwo(){var pl=rtPlan(D.wall.routes[0],{level:"classic"});var u=pl.order.filter(function(x){return x.imp===2})[0];return u?u.stop:""}
+function vtSlide(path,v){var el=ed.querySelector('input[type="range"][data-num="'+path+'"]');if(!el)return false;el.value=String(v);el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));return true}
+AGSCENES.push({id:"vt_rank",where:"wall",label:"The visit's time · a step's importance by its dropdown (two clicks: the Guide script's times move), a level's Priority (the fill's order changes), Quick at the start (the card holds fewer blocks, More about this place keeps a deeper one)",
+  q:T("nothing: in Places › the POI › Guide script, clicks “Now the story”'s importance chip, then 2; in Marker Config › 2.2 sets Detail's Priority to 1; then starts the app and picks Quick at the start, and opens the palace's card",
+    "nada: em Places › o POI › Guide script, clica no chip de importância de “Agora a história” e depois em 2; em Marker Config › 2.2 põe a Prioridade do Detalhe a 1; depois inicia a app, escolhe Rápida no início e abre o cartão do paço"),
+  expect:T("The chip opens a small table of 1 to 10 in three coloured groups; a click on 2 closes it, the chip reads 2 · Quick and the place's Quick time grows by that step; with Detail at Priority 1 the gate's blocks of importance 2 come before the palace's; at Quick the palace's card hides its pictures and longer texts and shows More about this place, which opens them in place",
+    "O chip abre uma pequena tabela de 1 a 10 em três grupos coloridos; um clique no 2 fecha-a, o chip diz 2 · Quick e o tempo Rápido do lugar cresce com esse passo; com o Detalhe na Prioridade 1 os 2 do arco vêm antes dos do paço; em Rápida o cartão do paço esconde as imagens e os textos longos e mostra Mais sobre este lugar, que os abre no sítio"),
+  setup:function(){twSetup();VTSC.k={len:P.profile.length,g3:JSON.stringify(byId(D.tour.guideSteps,"g3").tags||null),pr:D.wall.levels.map(function(l){return l.priority}),more:Object.assign({},ui.cardMore),gl:D.app.onboarding.layout,asked:P.profile.asked};
+    setProfile("length","classic","settings");ui.op=Object.assign(ui.op||{},{m3:true,"lv:looks":true,"lv:level_3":true});goScreen("main",{stop:"closed"});renderAll(true)},
+  act:function(){var d={},bad=function(why){return vtPut([false,why,d])},head=function(){return(ed.querySelector(".vt-head")||{}).textContent||""};
+    // ----- 1. the dropdown, two clicks
+    vtSceneEd("places");d.head0=head();var chip=ed.querySelector('[data-impopen="g:g3|imp"]');if(!chip)return Promise.resolve(bad("Guide script shows no importance chip on “Now the story”"));
+    chip.click();var tbl=ed.querySelector('[data-kimp="g:g3|imp"] .kimp__tbl');d.cells=tbl?tbl.querySelectorAll(".kimp__c").length:0;d.groups=tbl?[].map.call(tbl.querySelectorAll(".kimp__gn"),function(e){return e.textContent}).join(","):"";
+    if(d.cells!==10||d.groups!=="Quick,Normal,Deep")return Promise.resolve(bad("the chip's first click did not open the table of 1-10 in Quick, Normal and Deep ("+d.cells+", "+d.groups+")"));
+    var two=tbl.querySelector('[data-tag="g:g3|imp|2"]');two.click();d.imp=(byId(D.tour.guideSteps,"g3").tags||{}).imp;d.closed=!ed.querySelector(".kimp__tbl");d.chip=(ed.querySelector('[data-impopen="g:g3|imp"]')||{}).textContent||"";d.head1=head();
+    if(d.imp!==2||!d.closed||!/^2 · Quick/.test(d.chip)||d.head1===d.head0)return Promise.resolve(bad("the second click did not set 2, close the table and move the place's times ("+d.imp+", "+d.chip+")"));
+    // ----- 2. a level's Priority: the fill's place order
+    d.first0=vtFirstTwo();vtSceneEd("global");if(!vtSlide("@D.wall.levels.2.priority",1))return Promise.resolve(bad("Marker Config › 2.2 shows no Priority row for Detail"));d.rank=levelRank(placeById("arched_gate"));d.first1=vtFirstTwo();
+    if(d.first0!=="ribeira_palace"||d.first1!=="arched_gate"||d.rank!==1)return Promise.resolve(bad("Detail at Priority 1 did not put the gate's blocks of importance 2 first ("+d.first0+" -> "+d.first1+")"));vtSlide("@D.wall.levels.2.priority",3);
+    // ----- 3. Quick at the start: the card holds fewer blocks, a deeper one one tap away
+    var shown=function(){return[].filter.call(scr.querySelectorAll('[data-ref^="b:"]'),function(e){return!e.classList.contains("tagout")}).length};
+    pointOpen("painting");goScreen("main",{stop:"full"});renderAll(true);d.normal=shown();D.app.onboarding.layout="one";gdLaunch("first");var go=ph.querySelector('[data-start="go"]');if(go)gsTouch(go);
+    return twUntil(function(){return!!ph.querySelector('.gdpages [data-gdpg="next"]')},6000).then(function(ok){if(!ok)return bad("the first pages did not open");gsTouch(ph.querySelector('.gdpages [data-gdpg="next"]'));
+      return twUntil(function(){return!!ph.querySelector('[data-chs="length|quick"]')},6000)}).then(function(ok){if(Array.isArray(ok))return ok;if(!ok)return bad("Choose shows no Depth question");
+      d.lines=[].map.call(ph.querySelectorAll('[data-chsq="length"] .ts-choice__line, [data-chsq="length"] small'),function(e){return e.textContent}).join(" | ");
+      gsTouch(ph.querySelector('[data-chs="length|quick"]'));return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;d.len=P.profile.length;d.said=(ph.querySelector("[data-depthline]")||{}).textContent||"";
+      if(d.len!=="quick"||d.said!==TXT("depth_pick_quick"))return bad("Quick at the start did not set the Depth and its line ("+d.len+", "+d.said+")");
+      var sk=ph.querySelector('[data-gdpg="skip"]');if(sk)gsTouch(sk);if(G.gd.pages)gdPagesEnd("the scene");pointOpen("painting");goScreen("main",{stop:"full"});renderAll(true);return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;
+      d.quick=shown();var mb=ph.querySelector("[data-cardmore]");d.moreLabel=mb?mb.textContent:"";if(!(d.quick<d.normal)||!mb)return bad("the Quick card did not hold fewer blocks with More about this place ("+d.quick+" of "+d.normal+")");
+      gsTouch(mb);return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;d.after=shown();d.gal=!(scr.querySelector('[data-ref="b:b_gal"]')||{classList:{contains:function(){return true}}}).classList.contains("tagout");
+      if(!(d.after>d.quick)||!d.gal||ph.querySelector("[data-cardmore]"))return bad("More about this place did not open the deeper blocks in place ("+d.after+")");
+      return vtPut([true,"the chip opened 1-10 in Quick, Normal and Deep; 2 set (“"+d.chip+"”), the place's times moved; Detail at Priority 1 put the gate's blocks of importance 2 first; Quick at the start (“"+d.said+"”): the card showed "+d.quick+" of "+d.normal+" blocks, “"+d.moreLabel+"” opened "+(d.after-d.quick)+" more",d])})}});
+var VTSC={k:null};
+function vtPut(r){var k=VTSC.k||{};if(k.g3!=null){var st=byId(D.tour.guideSteps,"g3");var t=JSON.parse(k.g3);if(t)st.tags=t;else delete st.tags}if(k.pr)k.pr.forEach(function(v,i){D.wall.levels[i].priority=v});if(k.more)ui.cardMore=k.more;if(k.gl)D.app.onboarding.layout=k.gl;if(k.asked!=null){P.profile.asked=k.asked;var ob=ph.querySelector(".onb:not(.onb-start)");if(ob&&k.asked)ob.remove()}
+  if(G.gd&&G.gd.pages)gdPagesEnd("the scene");if(k.len)setProfile("length",k.len,"settings");ui.impOpen=null;VTSC.k=null;return twPut(r)}

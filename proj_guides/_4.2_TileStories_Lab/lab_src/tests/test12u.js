@@ -18,16 +18,14 @@
 //   ignored. Each turns its checks red.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info) : '')); };
-const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['order', 'show', 'cut', 'pace'] : process.env.MUTATE.split(',')) : [];
+const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['order', 'imp'] : process.env.MUTATE.split(',')) : [];
 const SRC = path.join(__dirname, '..', 'src');
 const cx = { console, on() {}, emit() {}, pipe(n, v) { return v }, T(en, pt) { return { en, pt } }, ph: null, ed: null, ui: {}, LAB: {} }; vm.createContext(cx);
 const load = (f, mut) => { let s = fs.readFileSync(path.join(SRC, f), 'utf8'); if (mut) s = mut(s); vm.runInContext(s, cx, { filename: f }) };
 load('core/state.js'); load('world/places.js');
 load('world/route-plan.js', s => {
   if (MUT.includes('order')) { s = s.replace('.sort(function(a,b){return a.pos.x-b.pos.x||a.pos.y-b.pos.y})', ''); console.log('MUTATION: the stops keep the places\' order') }
-  if (MUT.includes('show')) { s = s.replace('if(!show&&s.show&&!own(s))', 'if(false)'); console.log('MUTATION: the show is not kept') }
-  if (MUT.includes('cut')) { s = s.replace('if(!s.ask&&cs.length>1)while', 'if(false)while'); console.log('MUTATION: no step is cut') }
-  if (MUT.includes('pace')) { s = s.replace('if(secs+c<=budget){', 'if(true){'); console.log('MUTATION: the budget is ignored') }
+  if (MUT.includes('imp')) { s = s.replace('return x.imp-y.imp||', 'return '); console.log('MUTATION: the importance ignored by the fill') }
   return s });
 // the route record as world/wall-route.js declares it (its first line of data; the rest of the module needs the page)
 const wr = fs.readFileSync(path.join(SRC, 'world/wall-route.js'), 'utf8'), recLine = (wr.match(/^D\.wall\.routes=.*$/m) || [''])[0];
@@ -60,37 +58,22 @@ const A = { pos: { x: 100, y: 300 } }, d = [cx.routeLinkDir(A, { pos: { x: 200, 
 const real = [0, 1, 2].map(i => cx.routeLinkDir(places.find(p => p.id === auto[i].place), places.find(p => p.id === auto[i + 1].place)));
 ok('[dir] right, left, up, down (up or down when the climb is larger than the walk); the Lab\'s route: right, right, up', d.join() === 'right,left,up,down' && real.join() === 'right,right,up', [d, real]);
 
-// ---------- [trim] ----------
-// a stop's steps: the teaser, five steps of 20 s (the third has three sentences of 6, 6 and 8 s; the fourth asks), the show last of
-// all, the end
-const S = (id, secs, o) => Object.assign({ id, act: 'show', secs, cuts: [secs], show: false, ask: false }, o || {});
-const steps = [S('t', 9, { act: 'teaser' }), S('a', 20), S('b', 20), S('c', 20, { cuts: [6, 12, 20] }), S('q', 20, { ask: true, cuts: [8, 20] }), S('d', 20), S('w', 30, { show: true }), S('e', 7, { act: 'end' })];
-const t60 = cx.routeStopTrim(steps, 60, { entry: 5 });
-// entry 5 + the show 30 = 35; a (20) -> 55; b does not fit (75): cut? one sentence of 20 > 5 left: dropped, and the rest out
-ok('[trim] 60 s: the entry and the exit, the show (even last), the first step that fits; the rest out; 55 s planned',
-  t60.keep.join() === 't,a,w,e' && Object.keys(t60.cut).length === 0 && t60.secs === 55 && !t60.over, t60);
-const t80 = cx.routeStopTrim(steps, 80, { entry: 5 });
-// 35, a -> 55, b -> 75, c (20) does not fit: its first sentence (6) does not fit either (81): dropped
-ok('[trim] 80 s: whole steps in order while they fit (a, b), the next out when not even its first sentence fits', t80.keep.join() === 't,a,b,w,e' && t80.secs === 75, t80);
-const t90 = cx.routeStopTrim(steps, 90, { entry: 5 });
-// 75, c: 6 fits (81), 12 fits (87), 20 does not (95): c cut to its first 2 sentences; then nothing more
-ok('[trim] 90 s: the first step that does not fit is cut at its last sentence end that fits (c: 2 of 3 sentences), the rest out', t90.keep.join() === 't,a,b,c,w,e' && t90.cut.c === 2 && t90.secs === 87, t90);
-const ask = cx.routeStopTrim([S('t', 9, { act: 'teaser' }), S('q', 20, { ask: true, cuts: [8, 20] }), S('e', 7, { act: 'end' })], 20, { entry: 0 });
-ok('[trim] a step that asks is never cut (its answer is the visitor\'s): out when it does not fit whole (with its answer\'s 8 s)', ask.keep.join() === 't,e' && !ask.cut.q, ask);
-const over = cx.routeStopTrim([S('t', 9, { act: 'teaser' }), S('w', 70, { show: true }), S('e', 7, { act: 'end' })], 60, { entry: 5 });
-ok('[trim] the show alone over the budget: kept, and the trim says so', over.keep.join() === 't,w,e' && over.over === true, over);
-
-// ---------- [plan] ----------
+// ---------- [trim] retired (round P10.7t, call 143 h): routeStopTrim, ROUTE_PACE and ROUTE_LENS are gone; no budget, no sentence cut ----------
+ok('[trim] retired: no stop budget, no sentence cut, no visit-length pace (routeStopTrim, ROUTE_PACE, ROUTE_LENS are gone)', run('typeof routeStopTrim') === 'undefined' && run('typeof ROUTE_PACE') === 'undefined' && run('typeof ROUTE_LENS') === 'undefined');
+// ---------- [plan] the plan block by block (the full fixtures: test13o) ----------
+const U = (id, imp, secs, o) => Object.assign({ id, act: '', imp, secs, ask: false, after: 0, scene: null, more: null }, o || {});
+const steps = [U('t', 1, 9, { act: 'teaser' }), U('a', 1, 20), U('b', 3, 20), U('c', 5, 20), U('q', 2, 20, { ask: true }), U('w', 8, 10, { more: { imp: 9, secs: 6 } }), U('e', 1, 7, { act: 'end' })];
 const stops = [{ place: 'p1', card: 'k1' }, { place: 'p2', card: 'k2' }, { place: 'p3', card: 'k3' }];
-const o = { steps: () => steps, entry: () => 5, link: () => 6 };
-const q = cx.routePlan(stops, 'quick', o), c = cx.routePlan(stops, 'classic', o), dp = cx.routePlan(stops, 'deep', o);
-const sum = p => p.stops.reduce((a, s) => a + s.secs, 0) + p.links.reduce((a, l) => a + l.secs, 0);
-ok('[plan] each stop\'s budget is its visit length\'s (Quick 60 s, Classic 120 s), Quick never longer than Classic',
-  q.stops.every(s => s.budget === 60) && c.stops.every(s => s.budget === 120) && q.secs <= c.secs && q.stops.every(s => s.secs <= 60), [q.stops.map(s => s.secs), c.stops.map(s => s.secs)]);
-ok('[plan] a walk at each of the n - 1 links (Quick 12 s, Classic 20 s), the line at each; the total the stops\' and the links\' seconds, in minutes',
-  q.links.length === 3 && q.links[0].secs === 18 && q.links[2].secs === 6 && q.links[2].to === null && c.links[0].secs === 26 && q.secs === sum(q) && c.secs === sum(c) && q.min === Math.round(q.secs / 60), [q.links, q.secs, q.min]);
-ok('[plan] Deep at its own pace (P10.2, call 121 c): each stop\'s budget Deep\'s (180 s), a 25 s walk at each link, Classic never longer than Deep',
-  !dp.later && dp.stops.length === 3 && dp.stops.every(s => s.budget === 180 && s.secs <= 180) && dp.links[0].secs === 31 && dp.links[0].walk === 25 && dp.links[2].to === null && c.secs <= dp.secs && dp.secs === sum(dp), dp);
+const o = { steps: () => steps, entry: () => 5, link: () => 6, vals: { p1: { rank: 2 }, p2: { rank: 1 }, p3: { rank: 3 } } };
+const q = cx.routePlan(stops, { level: 'quick' }, o), c = cx.routePlan(stops, { level: 'classic' }, o), dp = cx.routePlan(stops, { level: 'deep' }, o);
+ok('[plan] each Depth level keeps the blocks of its importances, in the author\'s order (Quick 1-3: a, b, q; Normal 1-6 adds c; Deep everything, w and its Tell me more), the frame\'s steps never units',
+  q.stops[0].keep.join() === 'a,b,q' && c.stops[0].keep.join() === 'a,b,c,q' && dp.stops[0].keep.join() === 'a,b,c,q,w' && dp.stops[0].more.join() === 'w' && !q.stops[0].keep.includes('t'), [q.stops[0].keep, c.stops[0].keep, dp.stops[0].keep]);
+ok('[plan] the times are the real sums: Quick < Normal < Deep; a step that asks gets its answer\'s 8 s; a walk of 12 s at each of the n - 1 links (ROUTE_FLEX.walk_s), none after the last',
+  q.secs < c.secs && c.secs < dp.secs && q.stops[0].secs === 5 + 20 + 20 + 28 && q.links.map(l => l.walk).join() === '12,12,0' && q.min === Math.max(1, Math.round(q.secs / 60)), [q.secs, c.secs, dp.secs, q.stops[0].secs, q.links]);
+const t1 = cx.routePlan(stops, { notch: 1 }, o), t2 = cx.routePlan(stops, { notch: 2 }, o);
+ok('[plan] one notch more adds one block: the 2s of the place whose level ranks highest first (p2, then p1, then p3)', t1.stops[1].keep.join() === 'a,q' && t1.stops[0].keep.join() === 'a' && t2.stops[0].keep.join() === 'a,q' && t2.stops[2].keep.join() === 'a', [t1.stops.map(x => x.keep), t2.stops.map(x => x.keep)]);
+ok('[plan] retired: the shrink, the drop, the stops cap and the floor (routeFit, routeFitSecs); a story is told the same way (nothing to drop)', run('typeof routeFit') === 'undefined' && run('typeof routeFitSecs') === 'undefined');
+
 
 console.log(fails ? 'FAILED ' + fails : 'ALL PASS');
 process.exit(fails ? 1 : 0);

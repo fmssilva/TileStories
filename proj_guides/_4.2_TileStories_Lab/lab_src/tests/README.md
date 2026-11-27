@@ -1065,6 +1065,17 @@ What each test file in this folder checks, by the modules it covers. How to run 
   row), the one list (On tap's ♥, a suggestion's ♥, My list's ♥), the agent's find, 2.6's switches (Suggestions, What it finds with a game's
   hidden id, Recent), 3.3.1's keywords typed in place, Azu's no-result line said once and the 14 registered lines (MUTATE: keys, live,
   list, recent, hidden, say, keywords). test11x's search checks read the same field.
+- *The visit's time: importance, the real times and the Editor* (`world/route-plan` the fill, `core/scope` the importance and M3, `world/places`
+  levelRank and interestRollup, `world/visit-time` the Depth, `world/wall-route` the plan, `editor/kit` kImp, round P10.7t, calls 143, 145,
+  147): `tests/test13o.js` (Node, 2 s) runs the study's fixtures (`_4.6.1` §5) on the rules as the page runs them: M3 on the Lab's data gives
+  the study's table (the hearts, the guard, Tell me more 7 / 8, the new Deep blocks 9); the wall tour at 2.0 / 4.8 / 6.2 / 7.2 min with Ryan's
+  word times; 27 notches, Quick at 10, Normal at 20, Deep at 26, the nearest notch, the scene by level; the authors' order; My list 1.2 / 3.7 /
+  4.8 / 5.8; Normal without the Domed church 5.1; the 20-place example 13.7 / 57.7 / 76.6 / 90.0 and 30.1 min (routeRefill); a level's Priority
+  in the fill and the finder; the interest bonus; the over-time notice (MUTATE: m3, fill, notch, order, rank, interest, scene, refill).
+  `tests/test13p.js` (about 60 s) clicks on the page: the console's `vt_rank` (a step's dropdown in two clicks, a level's Priority, Quick at the
+  start and the card's More), a block's dropdown on its collapsed row (the table of 1-10, a digit, Escape, Never, one Undo step), the place's
+  passive times moving, 6.1's references, notches and checks, 2.2's Priority and Used for, the Depth's places with no level prepared, the
+  Quick card and its More, the words (the real minutes, Normal, Depth, the 12 registered lines) (MUTATE: open, times, prepared, more, normal).
 - *Search: the map with its loupe, the filters, the summary card* (`world/loupe-plan`, `world/wall-loupe`, `world/wall-strip` wstFindHtml,
   `world/find` filters, `world/find-plan` filter rules, `world/on-tap` docked, `world/pointing` target, `world/places` placeCats, round P10.7c,
   calls 143 k, 145 B4, 141 a, 147 Q1): `tests/test13m.js` (Node, 1 s) runs the geometry and the filter's rules on the real 22.47 x 1.14 m wall

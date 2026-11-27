@@ -302,30 +302,46 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 /* every draw starts its list of boxes; a word added since the last draw (a section, a question, a topic) is put in its cells first */
 on("renderEditor.before",function(){scopeExpandAll();KW_BOXES=[]});
 
-/* ---------- what shows (merge P3.5b6, call 34; EDITOR_INDEX §1.4 "Shown"): an item's tags, ONE widget for every kind (a block, a story
-   row, a guide step, a place), in the item's own foldout. No per-field click: the author writes the full version once and restricts it.
-   kTags(item, ref): two groups, Visit length (From Quick · From Classic · Deep only · Never: one pick; Never is how a step is left out)
-   and Audiences (Expert · Fun: each a toggle; the last one pressed cannot be let go). Its buttons carry data-tag="<ref>|len|<v>" or
-   "<ref>|aud|<a>"; the owner's one listener writes them with scopeTagSet (audiences/audiences.js). Two passive signals, no click:
-   kTagChip(item), a chip on a restricted item's row header ("Classic+", "Deep only", "Never", "Fun only"; nothing for everyone), and
-   kTagWhy(item), why the item is not on the phone at the scope bar's Visit length · Audience ("Not on Quick · Fun"; "" when it is),
-   which dims its row (kTagRow) ----- */
-function kTagLenOpts(){var ls=scopeOptions("length");return ls.map(function(k,i){var n=scopeOptName("length",k);return[i?k:"",i&&i===ls.length-1?n+" only":"From "+n]}).concat([["none","Never"]])}
-function kTags(item,ref){var t=item&&item.tags||{},as=scopeOptions("audience"),aud=t.aud||as,r=esc(ref);
-  return'<div class="ktags" data-tags="'+r+'"><div class="ktags__g"><span class="ktags__k">Visit length</span>'+
-    segOf(kTagLenOpts().map(function(o){return{attrs:'data-tag="'+r+'|len|'+o[0]+'"',label:esc(o[1]),on:(t.len||"")===o[0]}}))+'</div>'+
+/* ---------- what shows (merge P3.5b6, call 34; round P10.7t, call 143 b, study _4.6.1 V9; EDITOR_INDEX §1.4 "Shown"): an item's tags,
+   ONE widget for every kind (a block, a story row, a guide step, a place, a card section, a guidance item). No per-field click: the author
+   writes the full version once and restricts it; no Rank mode.
+   - kImp(item, ref): the importance dropdown, on the item's COLLAPSED row: its chip "2 · Quick" coloured by its default group (Quick
+     1-3, Normal 4-6, Deep 7-10, DEPTH_LEVELS). Click 1 opens a small table of 1-10 (the three groups' names above their cells, a heart on 1:
+     the shortest telling keeps only the hearts), click 2 picks; Never is a chip after the table. Keyboard in the open table: the arrows and
+     Enter, a digit (0 for 10), Escape. One table open at a time (ui.impOpen). A step that reads a block or a story row shows "3 · from its
+     block" (its block's number), no dropdown.
+   - kTags(item, ref): in the item's foldout: Audiences (Expert · Fun: each a toggle; the last one pressed cannot be let go) and Never.
+   Their buttons carry data-tag="<ref>|imp|<n>", "<ref>|len|none" or "<ref>|aud|<a>"; the owner's one listener writes them with scopeTagSet
+   (audiences/audiences.js). Two passive signals, no click: kTagChip(item), a chip on a restricted item's row ("Never", "Fun only"), and
+   kTagWhy(item), why the item is not on the phone at the scope bar's Depth · Audience ("Not on Quick: importance 5"), which dims its row ----- */
+function kImpGroupName(n){return scopeOptName("length",depthLevelOf(n))}
+function kImpCls(n){return"kimp--"+depthLevelOf(n)}
+// The dropdown: the chip, and the table when it is the open one. o: {from: the item it reads (a step reading its block: no dropdown),
+// secs (its seconds, passive), more (the item's Tell me more: "more" writes tags.more), label}
+function kImp(item,ref,o){o=o||{};var r=esc(ref),dim=o.more?"more":"imp",src=o.from||item,n=dim==="more"?scopeMoreImp(item):scopeImp(src),t=item&&item.tags||{},never=t.len==="none",open=!o.from&&ui.impOpen===ref+"|"+dim,
+    secs=o.secs!=null?' <span class="kimp__s">'+esc(o.secs)+'</span>':"",lab=esc((o.label?o.label+" ":"")+n+" · "+kImpGroupName(n)+(o.from?" · from its "+(o.fromWord||"block"):""));
+  if(o.from)return'<span class="kimp"><span class="kimp__chip kimp__chip--ro '+kImpCls(n)+'" title="Its importance is the '+esc(o.fromWord||"block")+'\'s: rank it there">'+lab+'</span>'+secs+'</span>';
+  var h='<span class="kimp" data-kimp="'+r+'|'+dim+'"><button type="button" class="kimp__chip '+(never&&dim==="imp"?"kimp--never":kImpCls(n))+'" data-impopen="'+r+'|'+dim+'" aria-haspopup="listbox" aria-expanded="'+open+'" title="Importance: 1 matters most. Click to change">'+
+    (never&&dim==="imp"?"Never":lab)+'</button>'+secs;
+  if(open){var ls=Object.keys(DEPTH_LEVELS),lo=1;h+='<span class="kimp__tbl" role="listbox" aria-label="Importance">';
+    ls.forEach(function(k){var hi=DEPTH_LEVELS[k];h+='<span class="kimp__g kimp--'+k+'"><span class="kimp__gn">'+esc(scopeOptName("length",k))+'</span><span class="kimp__cs">';
+      for(var i=lo;i<=hi;i++)h+='<button type="button" role="option" class="kimp__c" aria-selected="'+(i===n&&!(never&&dim==="imp"))+'" data-tag="'+r+'|'+dim+'|'+i+'"'+(i===1?' title="The heart: the shortest telling keeps only the 1s"':"")+'>'+i+(i===1?'<i class="kimp__heart" aria-hidden="true">♥</i>':"")+'</button>';
+      h+='</span></span>';lo=hi+1});
+    if(dim==="imp")h+='<button type="button" class="kimp__never" aria-pressed="'+never+'" data-tag="'+r+'|len|'+(never?"":"none")+'" title="Never: on no visit (it stays here, to bring back)">Never</button>';h+='</span>'}
+  return h+'</span>'}
+function kTags(item,ref){var t=item&&item.tags||{},as=scopeOptions("audience"),aud=t.aud||as,r=esc(ref),never=t.len==="none";
+  return'<div class="ktags" data-tags="'+r+'"><div class="ktags__g"><span class="ktags__k">Never</span>'+segOf([{attrs:'data-tag="'+r+'|len|"',label:"Shown",on:!never},{attrs:'data-tag="'+r+'|len|none"',label:"Never",on:never}])+'</div>'+
     '<div class="ktags__g"><span class="ktags__k">Audiences</span>'+segOf(as.map(function(a){var on=aud.indexOf(a)>=0,last=on&&aud.length<2;
       return{attrs:'data-tag="'+r+'|aud|'+a+'"'+(last?' title="Its only audience: to leave it out of every visit, pick Never"':""),label:esc(scopeOptName("audience",a)),on:on,off:last}}))+'</div></div>'}
 // The row of the tags in an item's foldout (help: what each pick does)
-function kTagsRow(item,ref){return row("Shown",kTags(item,ref),"What shows: the visit lengths and audiences this is for. From Quick: every visit (the default). From Classic: left out of a Quick visit. Deep only: only on a Deep visit, which also offers Tell me more's deep parts first to a tour lover. Never: on no visit (it stays here, to bring back). Audiences: who it is for, both by default. Nothing picked means everyone; the phone follows the scope bar.")}
-function kTagChip(item){var t=item&&item.tags;if(!t)return"";var ls=scopeOptions("length"),p=[];
-  if(t.len==="none")p.push("Never");else if(t.len)p.push(scopeOptName("length",t.len)+(t.len===ls[ls.length-1]?" only":"+"));
+function kTagsRow(item,ref){return row("Shown",kTags(item,ref),"Who it is for, and Never. Its importance (how soon it is told when time is short) is the dropdown on its row: Quick tells 1-3, Normal 1-6, Deep everything. Never: on no visit (it stays here, to bring back). Audiences: who it is for, both by default. The phone follows the scope bar.")}
+function kTagChip(item){var t=item&&item.tags;if(!t)return"";var p=[];if(t.len==="none")p.push("Never");
   if(t.aud&&t.len!=="none")p.push(t.aud.map(function(a){return scopeOptName("audience",a)}).join(", ")+" only");
   return p.length?' <span class="tagchip" title="Shown: '+esc(p.join(" · "))+'">'+esc(p.join(" · "))+'</span>':""}
 // via: the part a step shows (a block or a story row), left out with it ("Its block: Not on Fun")
 function kTagWhy(item,via){var at=scopeBarAt(),off=scopeTagsOff(item,at);
-  if(!off.length)return via&&kTagWhy(via)?"Its "+(via.kind&&byId(D.poi.card,via.id)===via?"block":"row")+": "+kTagWhy(via):"";if(item.tags.len==="none")return"Never shown";
-  return"Not on "+off.map(function(d){return scopeOptName(d,at[d])}).join(" · ")}
+  if(!off.length)return via&&kTagWhy(via)?"Its "+(via.kind&&byId(D.poi.card,via.id)===via?"block":"row")+": "+kTagWhy(via):"";if(item.tags&&item.tags.len==="none")return"Never shown";
+  return"Not on "+off.map(function(d){return scopeOptName(d,at[d])+(d==="length"&&item.level===undefined?": importance "+scopeImp(item):"")}).join(" · ")}
 // An item's row header marks: its chip, and when the bar's options leave it out its reason (and the row's class tagdim, dimmed)
 function kTagMarks(item,via){var w=kTagWhy(item,via);return kTagChip(item)+(w?' <span class="tagwhy">'+esc(w)+'</span>':"")}
 function kTagRow(html,item,via){return kTagWhy(item,via)?html.replace(/^<tr class="/,'<tr class="tagdim '):html}
@@ -343,7 +359,7 @@ function kTagDimFo(html){return html.replace('<details class="fo','<details clas
    options. Text size and Reduce motion are preview only, set apart: not dimensions. The options' words are the phone's own (the word
    table, in English, the Editor's language); the dimensions' names are the Editor's.
    Unity: the POI Editor's scope bar (an Editor tool; its preferences in EditorPrefs). */
-var SCOPE_TAB_NAME={style:"Style",mode:"Mode",lang:"Language",audience:"Audience",length:"Visit length"};
+var SCOPE_TAB_NAME={style:"Style",mode:"Mode",lang:"Language",audience:"Audience",length:"Depth"};
 // A word of the phone's table in English (the Editor's language)
 function scopeWord(k){var w=D.words.tx[k];return w?w.en:k}
 // One option's name on the bar: the phone's own word for it (a language: its code)

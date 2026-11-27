@@ -147,3 +147,6 @@
 .assets button[aria-pressed="true"]{border-color:#E07A1F}
 /* } LAB ONLY */
 .ts-motion-reduced .flip .in2,.ts-motion-reduced .deck .cd,.ts-motion-reduced .hs .pin::before,.ts-motion-calm .hs .pin::before{transition:none;animation:none}
+
+/* the card's More about this place (round P10.7t, audiences/audiences.js): the prepared blocks one tap away, centred under the last block */
+.card-more{display:flex;justify-content:center;padding:var(--ts-space-3) var(--ts-space-3) var(--ts-space-2)}

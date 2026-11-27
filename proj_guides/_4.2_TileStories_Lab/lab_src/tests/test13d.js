@@ -3,21 +3,22 @@
 // You, open's icon beads and the three marks of the P10.3 review, by real clicks and taps on the Lab page.
 // [scene]    the console's wt_welcome passes (the wall wakes and the four doors, Continue first, a late joiner, the ambient offer Off);
 // [editor]   App › 1.3 › Main AR screen › The wall's welcome (The welcome, The wake, Play, Watch the wall, Try): The wake None a real click,
-//            one Undo step; 6.0's The ambient offer (On / Off) and Look for; 6.1's The welcome line names the doors and the time left;
+//            one Undo step; 6.0's The ambient offer (On / Off) and Look for; 6.1's The welcome line names the doors and the tour's real minutes;
 // [wake]     the preview bar's Start the app, Start, Skip, Allow: the wall wakes (its light drawn on the wall), a tap skips to the doors;
 //            the doors Take the tour · its minutes, Play, Watch the wall, Just look around; guidance quiet, no Opening message;
-// [clock]    the visit's clock starts at the welcome, before any route; Classic's whole 30 minutes left;
+// [clock]    the visit's clock starts at the welcome, before any route (information only: the visit minutes retired, call 143 h);
 // [doors]    Play: games come soon, the doors stay; Watch the wall: the chrome steps back, a tap brings it back; Just look around: the
 //            doors go, nothing plays;
 // [continue] a stop played, then Start the app (a later launch): Continue the tour (stop 2 of 4) first, Start again beside it; Continue
 //            goes on with the next stop;
-// [late]     Just look around, the preview bar's +2 min until 8 minutes are left, Explore › Tours: the start line says the 8 minutes;
+// [late]     the late joiner retired (call 143 h): Just look around, +2 min 11 times, Explore › Tours: the start line says the plan's real
+//            minutes, never a time left, and every stop keeps its blocks;
 // [ambient]  6.0's The ambient offer Off: 13 s on the palace, no offer; On with Look for 6 s (typed): the offer after about 6 s;
-// [drop]     Classic's Stops at most 2: the drop offer says the minutes of the plan it offers, not the visit's 30;
+// [drop]     the drop offer and the stops cap retired (call 143 h): a stop's end goes on to the link, never a drop offer, every stop kept;
 // [icons]    You, open: the strip's places not seen show their small icon on a light disc, the seen one its tick;
 // [marks]    a pointer keeps off the told place's name on the wall; an offer by Azu over the wall is an avoid box for Wall Life.
 // MUTATE=1 (or a list: wake, continue, clock, late, ambient, drop, icons, told, offer): no light drawn; Continue never first; the clock left
-//   to the first route; never late; the ambient rule ignored; the drop line on the visit's clock; no icons; the told name no obstacle;
+//   to the first route; the start line says the time left; the ambient rule ignored; the clock drops the last stop; no icons; the told name no obstacle;
 //   the offer no avoid box. Each turns its checks red.
 const { chromium, labUrl } = require('./pw');
 (async () => {
@@ -33,9 +34,9 @@ const { chromium, labUrl } = require('./pw');
     if (MUT.includes('wake')) await R('wlSweep=function(e,t){var s=wlSpan(e);return{sp:s,w:s.x1-s.x0,bw:0,cx:-1e9}};""');
     if (MUT.includes('continue')) await R('welcomeDoors=function(o){return[{k:"tour",min:o.min},{k:"play",soon:true},{k:"watch"},{k:"look"}]};""');
     if (MUT.includes('clock')) await R('visitClock=function(t0,ev,now){return ev==="welcome"?t0:(t0||now)};""');
-    if (MUT.includes('late')) await R('routeLate=function(){return null};""');
+    if (MUT.includes('late')) await R('var _rsl=rtStartLine;rtStartLine=function(R,m){return"We have about 8 minutes left. "+_rsl(R,m)};""');
     if (MUT.includes('ambient')) await R('ambRule=function(){return{on:true,s:ROUTE_FLEX.pivot_s}};""');
-    if (MUT.includes('drop')) await R('rtChooseLine=(function(f){return function(R,c){return c.kind==="drop"?rtFill(TXT("rt_drop"),[null,rtNames(c.ids)],{0:fmtNum(Math.max(1,Math.round((rtLeft(R.len)||0)/60)))}):f(R,c)}})(rtChooseLine);""');
+    if (MUT.includes('drop')) await R('var _rae=rtAfterStop;rtAfterStop=function(R){if(R&&R.state&&R.state.order.length>1)R.state.order.pop();return _rae(R)};""');
     if (MUT.includes('icons')) await R('wstBeads=(function(f){return function(R){return f(R).map(function(b){b.icon="";return b})}})(wstBeads);""');
     if (MUT.includes('told')) await R('ptrToldBoxes=function(){return[]};""');
     if (MUT.includes('offer')) await R('lifeOfferBoxes=function(){return[]};""'); };
@@ -73,8 +74,8 @@ const { chromium, labUrl } = require('./pw');
   const rows6 = await J('(function(){var it=ed.querySelector(\'[data-fo="exp:shared"]\');return it?[].map.call(it.querySelectorAll(".row > label"),function(l){return l.textContent}):[]})()');
   await R('ui.tab="exp";ui.level=1;ui.op={"route:wall_tour":true,"n:6.1":true};renderEditor();""'); await W(400);
   const wl61 = await J('(function(){var it=ed.querySelector(\'[data-fo="route:wall_tour"]\')||ed,r=[].filter.call(it.querySelectorAll(".row"),function(x){var l=x.querySelector("label");return l&&l.textContent==="The welcome"})[0];return r?r.textContent:""})()');
-  ok('[editor] 6.0: The ambient offer and Look for; 6.1: The welcome line names the doors and the time left',
-    rows6.includes('The ambient offer') && rows6.includes('Look for') && /Take the tour/.test(wl61) && /Just look around/.test(wl61) && /30 min left/.test(wl61), { rows6, wl61 });
+  ok('[editor] 6.0: The ambient offer and Look for; 6.1: The welcome line names the doors and the tour\'s real minutes, no time left (call 143 h)',
+    rows6.includes('The ambient offer') && rows6.includes('Look for') && /Take the tour/.test(wl61) && /Just look around/.test(wl61) && /the tour about \d+ min/.test(wl61) && !/min left/.test(wl61), { rows6, wl61 });
 
   // ---------- [wake] ----------
   const before = await J('Date.now()');
@@ -87,8 +88,8 @@ const { chromium, labUrl } = require('./pw');
   const dk = await doors(), d1 = await said(), gate = await J('gdGate(gdContext(),gdNow())||""'), opening = await J('!!(G.gd.cur&&G.gd.cur.item.id==="opening")');
   ok('[wake] Start the app: the wall wakes (the row ' + lit + ' % brighter in its light), a tap skips to the doors; Take the tour · its minutes, Play, Watch the wall, Just look around; guidance quiet, no Opening message',
     wk0 && lit > 3 && skip && dk.join(',') === 'tour,play,watch,look' && /about \d+ min/.test(d1) && /welcome/.test(gate) && !opening, { wk0, lit, skip, dk, d1, gate, opening });
-  const ck = await J('[ui.rtVisitT0,!!ui.route,Math.round(rtLeft("classic")/60)]');
-  ok('[clock] the visit\'s clock starts at the welcome, before any route: Classic\'s 30 minutes left', ck[0] >= before && !ck[1] && ck[2] === 30, { ck, before });
+  const ck = await J('[ui.rtVisitT0,!!ui.route,typeof rtLeft,D.app.times.classic.minutes]');
+  ok('[clock] the visit\'s clock starts at the welcome, before any route; it only informs (no visit minutes, no time left: call 143 h)', ck[0] >= before && !ck[1] && ck[2] === 'undefined' && ck[3] == null, { ck, before });
 
   // ---------- [doors] ----------
   await tap('.wl-doors [data-wl="play"]'); await W(300); const pl = [await said(), (await doors()).join(',')];
@@ -114,11 +115,11 @@ const { chromium, labUrl } = require('./pw');
 
   // ---------- [late] ----------
   await R('rtEndRoute("t13d");if(G.on)stopTour();""'); await clickDoc('#ed [data-wltry]'); await until('ui.wl.phase==="doors"', 7000); await tap('.wl-doors [data-wl="look"]'); await W(200);
-  await R('renderAll(true);""'); let presses = 0; for (let i = 0; i < 20 && await J('rtLeft("classic")>9*60'); i++) { if (await clickDoc('[data-pt="rtclock"]')) presses++; else await R('LAB.rtClock+=120000;""'); await W(60); }
-  const left = await J('Math.round(rtLeft("classic")/60)'); await startAt('ribeira_palace'); await until('ui.route&&ui.route.phase==="stop"&&G.on', 6000);
-  const le = await J('[ui.route?ui.route.entry:"no route ("+ui.view+")",TXT("rt_late").split("{0}")[0]]');
-  ok('[late] Just look around, +2 min ' + presses + ' times: a late joiner starting the tour hears the ' + left + ' minutes left',
-    left === 8 && presses >= 10 && le[0].indexOf(le[1] + left + ' ') === 0, { left, presses, le });
+  await R('renderAll(true);""'); let presses = 0; for (let i = 0; i < 11; i++) { if (await clickDoc('[data-pt="rtclock"]')) presses++; else await R('LAB.rtClock+=120000;""'); await W(60); }
+  await startAt('ribeira_palace'); await until('ui.route&&ui.route.phase==="stop"&&G.on', 6000);
+  const le = await J('[ui.route?ui.route.entry:"no route ("+ui.view+")",ui.route?ui.route.plan.min:0,ui.route?ui.route.plan.stops.map(function(s){return s.keep.length}):[],Math.round((rtNow()-ui.rtVisitT0)/60000)]');
+  ok('[late] the late joiner retired (call 143 h): 22 minutes into the visit, the tour\'s start line says the plan\'s ' + le[1] + ' minutes, never a time left; every stop keeps its blocks',
+    le[3] >= 22 && new RegExp('\\b' + le[1] + ' min').test(le[0]) && !/left/.test(le[0]) && le[2].length === 4 && le[2].every(n => n > 0), le);
 
   // ---------- [ambient] ----------
   // the Lab's Real length (as wt_lead): a place held in the middle of the view, as on the real wall
@@ -141,12 +142,11 @@ const { chromium, labUrl } = require('./pw');
   await R('ambHide();D.wall.routeRules.ambient.s=12;""');
 
   // ---------- [drop] ----------
-  await fresh(); await R('window.__cap=D.app.times.classic.stops;D.app.times.classic.stops=2;""'); await startAt('ribeira_palace'); await until('ui.route&&ui.route.phase==="stop"&&G.on', 6000);
-  await R('rtsEnd();""'); const dr = await until('ui.route&&ui.route.choose&&ui.route.choose.kind==="drop"', 20000); await W(200);
-  const dl = await J('[G.tpText||"",rtMinNow(ui.route),Math.round(rtLeft(ui.route.len)/60)]');
-  ok('[drop] Classic\'s Stops at most 2: the drop offer says the minutes of the plan it offers (' + dl[1] + '), not the visit\'s ' + dl[2],
-    dr && dl[0].indexOf(' ' + dl[1] + ' ') > 0 && dl[1] !== dl[2] && dl[0].indexOf(' ' + dl[2] + ' ') < 0, { dr, dl });
-  await R('D.app.times.classic.stops=window.__cap;""');
+  await fresh(); await startAt('ribeira_palace'); await until('ui.route&&ui.route.phase==="stop"&&G.on', 6000);
+  const n0 = await J('ui.route.state.order.length'); await R('rtsEnd();""'); const dr = await until('ui.route&&(ui.route.phase==="link"||ui.route.choose)', 20000); await W(200);
+  const dl = await J('[ui.route&&ui.route.choose?ui.route.choose.kind:"",ui.route?ui.route.state.order.length:0,!!ph.querySelector(\'[data-rtchoose="drop"]\')]');
+  ok('[drop] the drop offer and the stops cap retired (call 143 h): the stop\'s end goes on, no drop offer, every stop still to play kept (' + n0 + ' -> ' + dl[1] + ')',
+    dr && dl[0] !== 'drop' && !dl[2] && dl[1] === n0 - 1, { n0, dl });
 
   // ---------- [icons] ----------
   await fresh(); await R('D.wall.routes[0].who="open";if(!LAB.realLength)rtRealLength(true);""'); await startAt('twin_tower_church'); await until('ui.route&&ui.route.phase==="stop"&&G.on', 6000);

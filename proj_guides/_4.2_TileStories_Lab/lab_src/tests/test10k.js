@@ -2,7 +2,7 @@
 // (editor/kit.js), each widget by real input in the Editor: its row writes its path, its demo shows on the phone, and one Undo step
 // (the top bar's button) reverts it.
 // [seg] App › 1.1 › The visitor's defaults › Mode = Dark (a segment); [select] App › Profiles › Audience › Expert's The mascot =
-// Lively (a select: an audience's content choice; it holds no style, call 36 c, nor a design value, call 37 a); [slider] App › Profiles › Time › Quick's About, dragged (a range: the whole drag one step) and typed (its number field);
+// Lively (a select: an audience's content choice; it holds no style, call 36 c, nor a design value, call 37 a); [slider] App › 1.1 › Depth › Quick's Places (round P10.7t: About retired, call 143 h), dragged (a range: the whole drag one step) and typed (its number field);
 // [swatch] App › Accent = Garden (a swatch row); [onoff] Specific Marker › Lenses: a block's topic On (a keyed On / Off, no checkbox);
 // [field] Detail Card › 6 · See it as is a fold, and a text field (a lens's name) writes as typed; [mark] App › Free colours on
 // Playful: with the scope bar on Playful (not the visitor's default: every option is editable, call 36 d) a colour typed saves into
@@ -45,18 +45,20 @@ const url = labUrl('#probe');
   await undo(); ok('[select] ...Undo: the guide\'s own again (empty: Guide › the mascot › Liveliness)', (await R('D.app.audiences.expert.mascotLife')) === '' && (await R('guideLife()===D.guide.life')));
 
   // ---------- [slider] ----------
-  await open('app', { 'ap:prof': true, 'ap:time': true, 'len:quick': true });   // one foldout per visit length
-  s0 = await steps(); const rng = '#ed input[type="range"][data-num="@D.app.times.quick.minutes"]';
+  // round P10.7t (call 143 h): Quick's About minutes retired; the same slider control is checked on Depth › Quick › Places (App › 1.1)
+  await open('app', { 'ap:prof': true, 'ap:time': true, 'len:quick': true });   // one foldout per Depth level
+  s0 = await steps(); const rng = '#ed input[type="range"][data-num="@D.app.times.quick.places"]';
   const box = await p.locator(rng).boundingBox();
   await p.mouse.move(box.x + 4, box.y + box.height / 2); await p.mouse.down();
   for (let i = 1; i <= 6; i++) { await p.mouse.move(box.x + 4 + i * box.width / 8, box.y + box.height / 2); await W(40) }
   await p.mouse.up(); await W(500);
-  const mins = await R('D.app.times.quick.minutes'), num = await R(`document.querySelector('#ed input[type="number"][data-num="@D.app.times.quick.minutes"]').value`);
-  ok('[slider] Time › Quick › About, dragged: D.app.times.quick.minutes moved, its number field follows, the whole drag one Undo step', mins > 10 && +num === mins && (await steps()) === s0 + 1, { mins, num, steps: await steps() - s0 });
-  await undo(); ok('[slider] ...Undo: 10 again', (await R('D.app.times.quick.minutes')) === 10);
-  const nb = '#ed input[type="number"][data-num="@D.app.times.quick.minutes"]';
-  await p.fill(nb, '25'); await p.press(nb, 'Tab'); await W(400);
-  ok('[slider] ...its number field typed (25): written, and Settings shows it (its demo: About 25 min at Quick)', (await R('D.app.times.quick.minutes')) === 25 && /25/.test(await R('(ph.querySelector(".vset .vsub")||{}).textContent||""')), await R('(ph.querySelector(".vset .vsub")||{}).textContent||""'));
+  const pl = await R('D.app.times.quick.places'), num = await R(`document.querySelector('#ed input[type="number"][data-num="@D.app.times.quick.places"]').value`);
+  ok('[slider] Depth › Quick › Places, dragged: D.app.times.quick.places moved, its number field follows, the whole drag one Undo step', pl > 2 && +num === pl && (await steps()) === s0 + 1, { pl, num, steps: await steps() - s0 });
+  await undo(); ok('[slider] ...Undo: 2 again', (await R('D.app.times.quick.places')) === 2);
+  const nb = '#ed input[type="number"][data-num="@D.app.times.quick.places"]';
+  await p.fill(nb, '1'); await p.press(nb, 'Tab'); await W(400);
+  ok('[slider] ...its number field typed (1): written, and the Depth reads it (Quick\'s places: ranks 1-2 with one level prepared)', (await R('D.app.times.quick.places')) === 1 && (await R('depthOf("quick").rankPrep')) === 2, await R('depthOf("quick").rankPrep'));
+  await R('D.app.times.quick.places=2;renderAll(true);""');
 
   // ---------- [swatch] ----------
   await open('app', { 'ap:look': true });

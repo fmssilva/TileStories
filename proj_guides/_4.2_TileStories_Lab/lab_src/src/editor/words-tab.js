@@ -13,7 +13,7 @@ function locRefs(){var out=[],add=function(ref,kind,label,where,go,w,opt){if(w&&
   add("hero:title","Content","Title",place+" › Header","row:D.poi.hero.title",D.poi.hero.title);
   D.poi.story.forEach(function(r,i){var each=function(kind,c,slot){(FIELDS[kind]||[]).forEach(function(f){if((f[1]==="ltext"||f[1]==="litems")&&c&&c[f[0]])add("story:"+r.id+":"+slot+":"+f[0],"Content",(KIND[kind]?KIND[kind].n:kind)+" · "+f[2],place+" › Story page › row "+(i+1),"story:"+r.id,c[f[0]])})};
     if(r.pattern){var p=patternById(r.pattern);if(p)p.rows.forEach(function(pr,j){each(pr.kind,r.slots[j],"s"+j)})}else each(r.kind,r.c,"c")});
-  D.wall.terms.forEach(function(t){add("term:"+t.id,"Content","Definition","Terms › "+(termWords(t)[0]||""),"term:"+t.id,t.def,"optional")});
+  termsOf("").forEach(function(t){add("term:"+t.id,"Content","Definition","Terms › "+(termWords(t)[0]||""),"term:"+t.id,t.def,"optional")});
   (ui.fullSteps||D.tour.guideSteps).forEach(function(st,j){var wh=place+" › Guide script › step "+(j+1);add("gstep:"+st.id,"Content","Says",wh,"gstep:"+st.id,st.text);
     add("gmore:"+st.id,"Content","Tell me more",wh,"gstep:"+st.id,st.more,"optional");add("gafter:"+st.id,"Content","After the gesture",wh,"gstep:"+st.id,st.after,"optional")});
   D.tour.guideAsks.forEach(function(q,i){add("gask:"+i,"Content","Suggested question "+(i+1),place+" › Guide script",gs,q)});
@@ -22,7 +22,7 @@ function locRefs(){var out=[],add=function(ref,kind,label,where,go,w,opt){if(w&&
     (q.a||[]).forEach(function(a,k){add("quiz:"+id+":a:"+k,"Content","Answer "+(k+1),wh,gs,a)});add("quiz:"+id+":why","Content","Why",wh,gs,q.why);add("quiz:"+id+":hint","Content","Hint",wh,gs,q.hint,"optional")});
   Object.keys(D.tour.tourGuess||{}).forEach(function(id){add("guess:"+id,"Content","Guess the year · question",place+" › Guide script",gs,D.tour.tourGuess[id].q)});
   if(D.tour.tourFind)add("find:thing","Content","Find it on the wall · its name","Guide › Games on the tour","gd:i:findwall",D.tour.tourFind.thing);
-  D.wall.lenses.forEach(function(l,i){add("lens:"+i,"Content","Topic name","See it as › The wall's topics","node:4.7",l.name)});
+  wallInterests().forEach(function(l,i){add("lens:"+i,"Content","Interest name","Terms › Interests","node:8.2",l.name)});
   return out}
 // One entry of the list by its ref (the Texts check's box)
 function locRef(ref){return locRefs().filter(function(r){return r.ref===ref})[0]||null}
@@ -57,7 +57,7 @@ function txRows(){var ans=firstAnswer("txRows.answer");if(ans!==undefined)return
        '<td><button class="del" type="button" data-goloc="'+esc(r.go)+'">Go to</button>'+(a?'<button class="del" type="button" data-locai="'+esc(r.ref+"|"+a)+'" title="Draft '+esc(AUDN[a])+'\'s words with AI from the other audience\'s, then review them on the word\'s box">'+(ui.locAiBusy===r.ref+"|"+a?"Drafting…":"Draft with AI")+'</button>':"")+'</td></tr>'})});
   return out||'<tr><td colspan="'+(D.wall.langs.list.length+2)+'" class="uses">No text matches.</td></tr>'}
 function wordsJson(){return{languages:langCodes(),fallback_language:D.wall.langs.fallback,
-  terms:D.wall.terms.map(function(t){var o={words:termWords(t)};if(langCodes().some(function(l){return wordFor(t.def,l)}))o.definition=t.def;if(t.page.length)o.page=t.page.map(function(r){return{element:r.kind,content:r.c}});return o}),strings_changed:changedTexts()}}
+  terms:termsOf("").map(function(t){var o={words:termWords(t)};if(langCodes().some(function(l){return wordFor(t.def,l)}))o.definition=t.def;if(t.page.length)o.page=t.page.map(function(r){return{element:r.kind,content:r.c}});return o}),strings_changed:changedTexts()}}
 function termPageEditor(t){var h='<div class="sub2">Its page (optional) · opened by Read more under the definition</div><table class="tbl"><thead><tr><th style="width:22px">#</th><th style="width:28%">Element</th><th>Content</th><th style="width:30px"></th></tr></thead><tbody>';
   t.page.forEach(function(r,i){h+='<tr><td class="uses">'+(i+1)+'</td><td><span class="kicon">'+KIND[r.kind].ab+'</span>'+KIND[r.kind].n+'</td><td style="white-space:normal">'+fieldsFor(r.kind,r.c,"termpage:"+t.id+":"+i)+'</td><td><button class="del" type="button" data-tprm="'+t.id+'|'+i+'">&#128465;</button></td></tr>'});
   return h+'</tbody></table><div class="btnrow">'+["paragraph","picture","carousel","video","pull_quote","before_after"].map(function(k){return'<button class="ubtn sm" type="button" data-tpadd="'+t.id+'|'+k+'">+ '+KIND[k].n+'</button>'}).join("")+'</div>'}
@@ -72,15 +72,15 @@ function edWords(){var h="";
   var tb='<div class="note">One row = one idea. Its words are equal in the search: a point holding any of them is found by all of them (Synonym Groups). A row with a definition is also a glossary term: a card text that writes <code>[[any of its words]]</code> shows it underlined, and a tap shows the definition. A term may have its own small page, built from the same elements as a block\'s page (Read more). The Guide\'s Ask reads the same rows.</div>'+
    '';
   /* one foldout per term (call 75 d, edit in place): its line its words, its definition and who uses it; opened, its fields */
-  D.wall.terms.forEach(function(t){var u=termUses(t),def=L(t.def),ws=termWords(t);
+  termsOf("").forEach(function(t){var u=termUses(t),def=L(t.def),ws=termWords(t);
     tb+=fo("term:"+t.id,'<b>'+esc(ws[0]||"(empty)")+'</b>'+(ws.length>1?' <span class="uses">· '+esc(ws.slice(1).join(", "))+'</span>':'')+' <span class="sub">· '+(def?esc(def.slice(0,60))+(def.length>60?"…":""):"search only")+'</span> <span class="used"><span class="chip2">Search</span>'+(def?'<span class="chip2'+(u.n?'':' off')+'">Card · '+u.rows.length+'</span>':'')+(t.page.length?'<span class="chip2">Page</span>':'')+'<span class="chip2">Guide</span></span>',null,
       '<div class="fields">'+row("Words",kField('data-term="'+t.id+'|words" value="'+esc(t.words)+'"'),"Comma-separated, in any language. The first is the row's name; every word links and searches alike.")+
       row("Definition",kWords(t.def,function(l){return'data-term="'+t.id+'|def|'+l+'"'},{rows:2,kind:"optional"}),"What a tap on the underlined word shows, in the bar's language. Empty in every language: the row is for the search only.")+
       (L(t.def)?termPageEditor(t):'')+
       '<div class="btnrow"><button class="del" type="button" data-termdel="'+t.id+'" '+(u.n?'disabled title="A card text still links it"':'')+'>Delete</button></div></div>',2,ui.sel.term===t.id)});
-  tb+='<div class="btnrow"><button class="ubtn sm" type="button" data-termadd="1">+ Add term</button></div>'+
+  tb+='<div class="btnrow"><button class="ubtn sm" type="button" data-termadd="1">+ Add term</button></div>'+interestRowsHtml()+
    row("Try a word",kField('data-termtry="1" placeholder="e.g. corner tower"'),"Shows what the search, the card and the Guide do with it.")+'<div class="note" id="termtry" aria-live="polite"></div>';
-  h+=fo("w2",'Terms <span class="sub">· the glossary and the search\'s synonyms, one list</span>',["new","NEW"],tb,1);
+  h+=fo("w2",'Terms <span class="sub">· the glossary, the search\'s synonyms and the interests, one list</span>',["new","NEW"],tb,1);
   var refs=locRefs(),miss=wordsEmptyAll().length,uiN=refs.filter(function(r){return r.kind==="Interface"}).length;
   var ck='<div class="note"><b>'+refs.length+'</b> words: '+uiN+' interface words (one row, by language) and '+(refs.length-uiN)+' content words (a row per audience) · <b'+(miss?' class="missing"':'')+'>'+miss+'</b> empty (the scope bar\'s count). Every row is the same value its part edits: change it here or there, both show it. Go to opens it in its part; Draft with AI writes an audience\'s words from the other audience\'s, marked on the word\'s box until reviewed.</div>'+(ui.locAiNote?note(esc(ui.locAiNote),"warn"):"")+
    '<div class="filters">'+kField('data-txq="1" placeholder="Find a text..." value="'+esc(ui.txq)+'"')+[["all","All"],["interface","Interface"],["content","Content"],["missing","Empty"],["new","New"],["retired","Retired ("+TXRET.length+")"],["app","App texts"]].map(function(f){return'<button class="chip" type="button" data-txf="'+f[0]+'" aria-pressed="'+(ui.txf===f[0])+'">'+f[1]+'</button>'}).join("")+'</div>'+

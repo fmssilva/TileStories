@@ -1,50 +1,50 @@
-# Plan tracker: Lab round P10.7c (the search map with the loupe, the filters, the summary card; calls 141 a, 143 k, 145 B4, 147 Q1; studies `_4.6` S2-S4, `_4.6.1` v1.1 B5, §5.6, §6.1, `_4.7` §6.6)
+# Plan tracker: Lab round P10.7t (the visit's time: importance, the real times and the Editor; calls 143, 145, 147; study `_4.6.1` v1.1 §5, §6.2-§6.4, V3, V8-V10, §9; `_4.7` §6.6)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- P10.7c". Scratch: `...scratchpad\p107c\` (print `p107c\cap\loupe.png`). One heavy run at a
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- P10.7t". Scratch: `...scratchpad\p107t\` (print `p107t\cap\time.png`). One heavy run at a
 time (the `HEAVY_RUNNING` lock, free memory > 3 GB, CPU < 40 %; from 23:30 the Architect's FULL tier holds it ~4 h: build only). No git
-writes. 8642 stays up. New voice lines registered only. No self-test, no core / FULL tier. Do not edit `_4.6*`, `_4.7*`.
+writes. 8642 stays up. New voice lines registered only. No self-test, no core / FULL tier. Do not edit `_4.6*`, `_4.7*`, `_2.3*`.
 
-## Where it lives
-- `world/loupe-plan.js` (new, pure, Node-tested; Unity PROPOSED `WallGeometry`, `WallLoupeRules`): `LOUPE_RULES` (160 / 200 pt square, 28 pt
-  above, 84 pt a metre or the 44 pt scale rounded up to 10, at most 8x the map, steps 3x / 5.3x / 8x, 16 pt gutters, a 64 pt thumbnail cap),
-  `SEARCH_LAYOUT` (the study's phone: 852 pt, 59 top, keyboard 336, home 34, field 60, chips 40, rows 48 / 64, strip 24), `stripGeom`, `pairMin`,
-  `loupeScale`, `loupeSteps`, `loupeView`, `loupeCentre`, `searchLayout`, `searchHeight`, `loupeCrop`, `loupeClusters`.
-- `world/wall-strip.js`: the strip's third form `wstFindHtml` (the wall as a band or a thumbnail at the panel's foot: matches lit, the focused
-  row's ring, ♥ badges, You, the camera's window, the chapters as buttons (the section filter), the loupe's frame); `wstCamBox` shared with
-  the mini-map; the mini-map without `ui.mapOpen`.
-- `world/wall-loupe.js` + `.css` (new; Unity PROPOSED `WallLoupeView`, `StripScrubManipulator`, `LoupePanManipulator`): the search map's layer
-  while Main AR's field is open (the strip docked above the keyboard, the loupe 28 pt above it), the scrub, the release, the fine drag, − / +
-  and the pinch, clusters, names, Expert's metres, Fun's glass, RM's fade, the screen reader's adjustable strip; the LAB ONLY keyboard stand-in.
-  State `ui.find.loupe`.
-- `world/find.js`: the filters (`ui.findFilter {cats, sec}`, `findCatOk` replacing `mainCatOk`, the chips under the field with counts, the
-  section chip, the lasting pill in the field); the rows and Near you filtered; a new letter closes the loupe; `find.painted`.
-- `world/find-plan.js`: an entry's category keys (main + also), the also categories' names searched, `findFilterOk`, `findCatCounts`, ctx.filter.
-- `world/places.js`: `placeCats(p)` (main + up to two also); `also` on Castle hill (Military) and the Ribeira Palace (Economic); 3.3.1's
-  Category part `pl:cats` (main select + Also chips, in place).
-- `world/on-tap.js`: the docked summary card (`tapOpen(id, {find})`: docked while the place is off the screen, handing over to the anchored
-  tag when it comes into view): photo, category · name · distance, summary, Story, ♥, Take me there (disabled until P10.7d), ✕;
-  `pointers.target` answered; `main.pointersOnly` while docked.
-- `world/pointing.js`: `pointers.target` (one target, first and always kept, its distance); the docked card a bottom obstacle.
-- `world/route-way.js`: its pointer reorder becomes a `pointers.target` answer; `rtFar` moved to `world/wall.js` as `wallFar` (callers renamed).
-- `screen/main.js`: `ui.mapOpen`, `mainLenses`, `ui.catFilter`, `ui.catOpen`, `mainCatOk`, `D.app.main.lenses` gone; Map and Filter open the search.
-- Editor: 2.6 › Search box: The map (On / Off + passive declarations + the 44 pt check), Filters (Categories and sections / Categories /
-  Sections / Off); 2.6 › Filters button: the Category filter row gone (moved); 3.3.1 › Category (main + Also); 2.1's uses count Also.
-- Words: the map's, the loupe's, the chips', the pill's, the card's; 2 new voice lines x Fun/Expert x EN/PT (empty filter, the loupe's hint).
-- Tests: `tests/test13m.js` (Node: the arithmetic + the filter rules, MUTATE); scene `fs_loupe` (`world/find-scenes.js`); `tests/test13n.js`
-  (feature, MUTATE, twice); test13l, 13k, 13j, 13h, 11x, 11y, 8q alone (+ test12x for wallFar, test12f's [one] for the chips).
+## Where it lives (decisions)
+- **Thresholds** `DEPTH_LEVELS {quick:3, classic:6, deep:10}` in `core/scope.js` (the one reader of what shows). `tags.imp` (1-10) replaces
+  `tags.len` "classic"/"deep"; Never stays `tags.len:"none"`; `tags.more` = a block's / step's Tell me more importance; `tags.interests` = its
+  interests (moved from `D.wall.tags` / `step.topics`). `scopeImp(item)`; a step: its own imp, else its item's (the item gates only audience
+  and Never for a step with its own words).
+- **M3** (`scopeImpM3`, pure, + its table `IMP_M3` as data) a branch of `scopeTagsMigrate`: classes W/G/V/T, the heart, opening words, a
+  game's answer (`ans` on quiz blocks / steps), the guard; the written tour's read steps write their item; Tell me more 7 (pictures) / 8.
+- **levelRank(p)** in `world/places.js` (Node-loadable) beside the levels; `D.wall.levels[i].priority` 1/2/3; readers: find-plan, pointing,
+  world.js labels, rtValue, the fill. Marker Config › 2.2: Priority row + passive "Used for".
+- **Interests**: `D.wall.terms` rows of `kind:"interest"` (the seven); `wallInterests()`; See it as, Settings, Choose read them;
+  `placeInterests(p)` (roll-up weighted by seconds) in `world/visit-time.js`; `rtValue` fixed.
+- **The estimator** `lineSecs(text, speed, lang)` in `services/voice.js`; `stepSecs`, `rtSecs`, `atSecs` call it.
+- **The fill** in `world/route-plan.js`: `routeUnits`, `routeFillOrder`, `routeTellAt`, `routeNotchFor`, `routeLevelTimes`, `routeRefill`,
+  `routeOverNotice`, `routePlan(stops, {level|target|notch}, o)`. Retired: `ROUTE_PACE`, `ROUTE_LENS`, `routeStopTrim`, `routeFitSecs`, `routeFit`,
+  `routeReduce`'s fit path, `routeLate`, `rtLeft`, `rtCap`, `rtFitCtx`, `rtFloor`, `rtPace`, the drop offer (`rt_drop*`), `rt_late`,
+  `D.app.times.*.minutes/stops/stopS`, App › 1.1's three rows.
+- **The experience's Depth** (call 147 a) `world/visit-time.js` `depthOf(len)`: blocks imp <= th shown on the card, th < imp <= th + extraImp
+  behind the card's "More of this place" (one tap, in place); places rank <= rank(len) + extraLevels shown. App › 1.1: per level "Places up
+  to level" and "Prepared beyond: +levels, +importance" (`D.app.depth`). Choose and Settings show the real times.
+- **Editor**: `kImp` (the two-click dropdown, coloured groups, Never chip) in `editor/kit.js`, on each block's and step's collapsed row
+  (3.3.7, 3.3.8); kTags keeps Audiences (+ Never); the POI header chip "1 · Hub"; passive times on the Guide script header and each row; 6.1's
+  three times and notches; passive checks.
 
-## Steps (brief order 1, 3, 2, 4, 5, then the tests)
-- [x] 1a `world/loupe-plan.js` (pure) + build.py
-- [x] 1b `wstFindHtml` + `world/wall-loupe.js/.css` (layer, scrub, release, fine drag, zoom, clusters, a11y, profiles, keyboard stand-in)
-- [x] 3 the docked card (on-tap), `pointers.target`, `wallFar`, `ui.mapOpen` gone
-- [x] 2 the filters (find.js chips, counts, section, pill; findCatOk; main.js lenses gone; places' also)
-- [x] 4 Editor (2.6 Search box: The map, Filters; Filters button; 3.3.1 Category; tree todo)
-- [x] 5 lines (2 x Fun/Expert x EN/PT) + voice registry
-- [x] build at 0; looks `p107c/l1`-`l3*` (fixed: names spilling, card under the ✦, controls glass, pointers hidden while searching), Editor `p107c/ed`
-- [x] test13m (Node) 10/0, each MUTATE red; fs_loupe + test13n 10/0 (57 s; fixed: leader clusters, touch slop, stale pointers, the Lab key twin leaves a slider its arrows)
-- [x] test13n 2nd run 10/0 (63 s); mutations red alone (follow, gap, dock, target, filter, focus; stay, also, MUTATE=1 rerun after a crash fix; clamp left to test13m); guards alone green: 13l 11/0, 13k 11/0, 13j 9/0, 13h 12/0, 11x 30/0, 11y 30/0, 8q 14/0, 12x 12/0; 12f [one] fixed (reads findChipsHtml), rerun in `runs2.sh`
-- [x] docs: PROTOTYPE_STRUCTURE (2 new rows + 12 notes), STATE_MAP, tests/README; self-test signature for 2.6 Search box (find.js modelSig)
-- [x] print `p107c/cap/loupe.png` (7 looks x 6 frames, the filters in two looks, the Editor); test12f 18/0; test13n MUTATE=1 8 red, stay, also red
-- [x] merge plan item 149; the report
+## Steps (brief order 1, 2, 3, 4, 5, 7, 8, 6, 9, then the tests)
+- [x] 1 the one estimator `lineSecs` (services/voice.js; stepSecs, atSecs, rtSecs call it)
+- [x] 2 `tags.imp`, M3 (scopeImpM3 + IMP_M3, impM3Place; `ans` on the quizzes, g9 ans g4; scopeMoreImp), readers (scopeTagsOff, stepShown, stepFits, rtInfos, tmLover, guidance words), kImp + kTags in kit.js (+ kit.css), listeners in audiences.js; Deep blocks t_deep q_deep v_deep (Deep only)
+- [x] 3 Priority + `levelRank` (places.js) + readers (find-plan, pointing, world.js labels) + 2.2 Priority row and Used for
+- [x] 4 interests as Terms (terms.js termsOf/wallInterests, 8.2 interestRowsHtml, 4.7 passive), Interests row, interestRollup (places.js), placeInterests (visit-time.js), rtValue fixed
+- [x] 5 the fill (route-plan.js) + retirements (wall-route rtPlan/rtInfos/startTour.before, route-choices drop, wall-welcome, route-lead, route-scenes wt_time/wt_welcome, profile times, app-tab 1.1, words rt_drop* rt_late)
+- [x] 7 Classic -> Normal (length_classic, LENGTH_NAMES, scope bar Depth, 1.1 default, scheduler, wall-scene)
+- [x] 8 Editor: kImp on block/row/step rows (+ Tell me more in the foldout), POI chip, Guide script head (times, bar, level, interests, checks), 6.1 Plays at / notches / checks
+- [x] 6 Depth: visit-time.js depthOf/depthPlaceOk/cardItemShown, card More (audiences.js), Choose + Settings real times, 1.1 Places + Prepared beyond
+- [x] 9 lines: depth_pick_quick/classic/deep (Fun + Expert, EN + PT; registered in choose.js voice.lines); UI word depth_more
+- [x] test13o (Node) all pass, 8 MUTATEs red; Node guards updated + green: 12u (MUTATE=1 8 red), 13c, 12y, 13a, 13k (Terms parse); test13p 11/0 (1st run); `vt_rank` in world/route-scenes.js; 12v updated (plan, editor rows); runs1 = 13p 2nd, 13n, 13l, 13j, 13h, 12v, 11y, 8q (background); runs2 = 13p MUTATE=1, the print, then 13b 13d 10k 12z 8m 11r 12h (to name reds). Was: `vt_rank` scene; test13p (feature, MUTATE, twice); 13n 13m 13l 13j 13h 12v 12u 13c 11y 8q
+- [~] print `p107t/cap/time.png` (look.js + compose.py, in runs2); [x] docs (PROTOTYPE_STRUCTURE rows + visit-time.js, tests/README, STATE_MAP); [x] merge plan item 152; [x] report (handed back)
 
-Notes: the Editor part `pl:cats` lives in `editor/world-rows.js` (places.js runs in Node for the checks); prefix `lp` (`wl` is the welcome's); no keyboard stand-in (a LAB ONLY region would raise the theme ratchet): the strip sits at the panel's foot; voice lines named "Search map ·" / "Search filters ·" (test13l counts "Search ·" = 14).
+Notes:
+- Probe (in page): wall tour 2.0 / 4.8 / 6.2 / 8.1 (Deep grew by the 3 new Deep blocks), 31 notches; palace head = study V9 example; Quick card 5 behind More.
+- Storage of interests kept in D.wall.tags[ref] / step.topics (not moved to tags.interests): fewer breaks; open for the Architect.
+- Tests to update after the engine: 12u, 12y, 13a, 13b, 13c, 13d, 10k (minutes slider), 12z (rtPace), 8m/11r/12h (topics list moved to 8.2).
+- runs1: 13p 11/0, 13n 10/0, 13l 11/0, 13j 9/0, 13h 12/0, 11y 30/0, 8q 14/0, 12v 21/3 (voice regex Classic->Normal fixed; [jump] rerun alone in runs3).
+- runs2: 13p MUTATE=1 8 red; the print made; reds outside the brief's list, testing retired features: 13b (floor, drop), 13d (late joiner, drop), 12z (rtPace), 10k (the Quick minutes slider), 8m (4.7 topics editor, chips), 11r (topic names list); 12h green. Handed to the Architect.
+- runs3: test12v 22/2 alone: voice fixed; [jump] still red (after a jump from the palace the teleprompter holds the arrival line; the link lands, jl and jarr true) -> open for the Architect (HEAD rerun to tell if it is this round's). Print redone (frames 3/4 scrolled to the blocks).
+- Review fixes: test12v [jump] was this round's (HEAD 12v ALL PASS on a read-only copy, 8644) -> R.saidLink kept through the guidance's delayed redraw; Next up skips the Depth's hidden blocks; 13b 13d 12z 10k 8m 11r rewritten (runs4: 12v 23/0, 10k 16/0, 8m 19/0, 13p 11/0; 12z 17/0 alone; runs5: 13b 13d 11r).

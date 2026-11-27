@@ -14,7 +14,8 @@
 //   equals tests/test11p_base.json (Fun's raw text exactly; Expert's as read, its r4 with the glossary's mark);
 // [draft] the AI draft's mark on a cell shows on its box ("AI draft · to review", its flags) on that cell's options only, and Still right
 //   (a real click) clears it, the words kept;
-// [list] one word of each newly listed family emptied for Fun · EN (the hero title, a topic name, Tell me more, After the gesture, a
+// [list] one word of each newly listed family emptied for Fun · EN (the hero title, an interest's name (round P10.7t, call 145 g: the
+//        topics are the wall's interests, Terms › 8.2), Tell me more, After the gesture, a
 //   suggested question, the quiz's question, the guess's question, the find's name): the bar's count rises by exactly as many and its list
 //   names each; the Texts check (8.3, Empty) lists each, its Fun row's EN box marked; each row's box carries its ⚠ on Fun · EN; the phone
 //   on Fun · EN shows no hero title, and on Expert · EN still shows it;
@@ -59,7 +60,7 @@ const fs = require('fs'), path = require('path');
     out.intro=scopeField("D.words.tx.guide_intro")[1];out.title=scopeField("D.words.tx.aud_title")[1];return JSON.stringify(out)})()`).then(JSON.parse);
   ok('[cells] every declared content word is a four-cell table en|expert, en|fun, pt|expert, pt|fun (' + c.four + ' of ' + c.paths + ' words)', c.paths > 60 && c.four === c.paths, c.bad.slice(0, 4));
   ok('[cells] each cell read through pv is the phone\'s reader\'s (wordFor) for its options (' + c.pv + ' cells)', c.pv === c.paths * 4 && c.pvBad.length === 0, c.pvBad.slice(0, 4));
-  ok('[cells] the families declared once each, by kind: the story, the steps, the quiz, the terms, the topics, the hero, the mascot\'s introduction are words', c.declTwice.length === 0 && c.intro === 'words' && ['D.poi.story.*.c.text', 'D.tour.guideSteps.*.text', 'D.tour.tourQ.*.q', 'D.wall.terms.*.def', 'D.wall.lenses.*.name', 'D.poi.hero.title', 'D.card.sections.*.name'].every(k => c.kinds.indexOf(k + '=words') >= 0), Object.keys(c.fam).length);
+  ok('[cells] the families declared once each, by kind: the story, the steps, the quiz, the terms, the topics, the hero, the mascot\'s introduction are words', c.declTwice.length === 0 && c.intro === 'words' && ['D.poi.story.*.c.text', 'D.tour.guideSteps.*.text', 'D.tour.tourQ.*.q', 'D.wall.terms.*.def', 'D.wall.terms.*.name', 'D.poi.hero.title', 'D.card.sections.*.name'].every(k => c.kinds.indexOf(k + '=words') >= 0), Object.keys(c.fam).length);
   ok('[cells] the interface words (the word table, kind ui) have two cells, en and pt (' + c.ui + ' words)', c.title === 'ui' && c.ui > 300 && c.uiBad.length === 0, c.uiBad.slice(0, 4));
 
   // ---------- [edit] ----------
@@ -132,17 +133,17 @@ const fs = require('fs'), path = require('path');
   await R(reset); await W(300);
   const n0 = await emptyN();
   const fam = await R(`(function(){var a="fun",l="en",set=function(w,v){w[l+"|"+a]=v};
-    set(D.poi.hero.title,"");set(D.wall.lenses[0].name,"");var g7=byId(D.tour.guideSteps,"g7"),g6=byId(D.tour.guideSteps,"g6");set(g7.more,"");set(g6.after,"");
+    set(D.poi.hero.title,"");set(wallInterests()[0].name,"");var g7=byId(D.tour.guideSteps,"g7"),g6=byId(D.tour.guideSteps,"g6");set(g7.more,"");set(g6.after,"");
     set(D.tour.guideAsks[0],"");set(D.tour.tourQ.g4.q,"");set(D.tour.tourGuess.g4.q,"");set(D.tour.tourFind.thing,"");renderAll(true);
     return JSON.stringify({more:scopeWordCell(g7.more,{lang:"pt",audience:a}),after:scopeWordCell(g6.after,{lang:"pt",audience:a})})})()`).then(JSON.parse);
   const REFS = ['hero:title', 'lens:0', 'gmore:g7', 'gafter:g6', 'gask:0', 'quiz:g4:q', 'guess:g4', 'find:thing'];
   const n1 = await emptyN();
   if (await p.locator('#pbar [data-pfempty]').count()) await tap('#pbar [data-pfempty]');
   const li = await R('JSON.stringify([].map.call(document.querySelectorAll("#pbar .pempties__row"),function(r){return r.textContent}))').then(JSON.parse);
-  const named = ['Header › Title', "The wall's topics › Topic name", 'Tell me more', 'After the gesture', 'Suggested question 1', 'the quiz › Question', 'Guess the year · question', 'Find it on the wall'].filter(n => !li.some(x => x.indexOf(n) >= 0 && /EN · Fun$/.test(x)));
+  const named = ['Header › Title', "Terms › Interests › Interest name", 'Tell me more', 'After the gesture', 'Suggested question 1', 'the quiz › Question', 'Guess the year · question', 'Find it on the wall'].filter(n => !li.some(x => x.indexOf(n) >= 0 && /EN · Fun$/.test(x)));
   ok('[list] eight words emptied for Fun · EN, one from each newly listed family: the bar\'s "⚠ n empty" rises by exactly 8', fam.more && fam.after && n1 === n0 + 8, { n0, n1 });
   ok('[list] the bar\'s list names each (its place, its field, "EN · Fun")', named.length === 0, named);
-  await R('ui.tab="words";ui.op={w3:true};ui.txf="all";ui.txq="";renderEditor();""'); await tap('#ed [data-txf="missing"]');
+  await R('ui.tab="words";ui.op={w3:true,w1:false,w2:false};ui.txf="all";ui.txq="";renderEditor();""'); if (await p.locator('#pbar .pempties').count()) await tap('#pbar [data-pfempty]'); await R('window.scrollTo(0,0);""'); await tap('#ed [data-txf="missing"]');
   const tx = await R('JSON.stringify(' + JSON.stringify(REFS) + '.map(function(r){var x=ed.querySelector(\'#txrows [data-loc="\'+r+\'|en|fun"]\');return r+":"+(x?(x.classList.contains("miss")?"miss":"filled"):"none")}))').then(JSON.parse);
   ok('[list] the Texts check (8.3, Empty) lists each, its Fun row\'s EN box marked', tx.every(x => /:miss$/.test(x)), tx.filter(x => !/:miss$/.test(x)));
   await bar(p, 'audience', 'fun');
@@ -151,7 +152,7 @@ const fs = require('fs'), path = require('path');
 
     ui.sel.gstep="g6";renderEditor();pick("gafter:g6",'[data-gafter="g6|en"]');
     ui.sel.gstep="g4";renderEditor();pick("quiz:g4:q",'[data-path="D.tour.tourQ.g4.q.en"]');pick("guess:g4",'[data-path="D.tour.tourGuess.g4.q.en"]');
-    ui.tab="card";renderEditor();pick("lens:0",'[data-lensn="0|en"]');ui.tab="guide";renderEditor();pick("find:thing",'[data-path="D.tour.tourFind.thing.en"]');LAB.ownAll=false;ui.level=1;ui.op={};ui.sel.page="story";renderEditor();return JSON.stringify(out)})()`).then(JSON.parse);
+    ui.tab="words";renderEditor();pick("lens:0",'[data-lensn="'+D.wall.terms.indexOf(wallInterests()[0])+'|en"]');ui.tab="guide";renderEditor();pick("find:thing",'[data-path="D.tour.tourFind.thing.en"]');LAB.ownAll=false;ui.level=1;ui.op={};ui.sel.page="story";renderEditor();return JSON.stringify(out)})()`).then(JSON.parse);
   ok('[list] each row\'s box carries its ⚠ with the bar on Fun · EN (the same list, the same rule)', REFS.every(r => warn[r] === 'warn'), warn);
   await R('goScreen("main",{stop:"half"});renderPhone(false);""'); await W(300);
   const heroFun = await R('(function(){var h=ph.querySelector(".hero h2");return h?h.textContent.trim():"(no title)"})()');

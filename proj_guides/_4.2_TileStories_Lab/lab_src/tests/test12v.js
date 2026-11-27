@@ -3,8 +3,9 @@
 // [explore]  Explore › Tours lists "A tour of the wall" first, its places and minutes at the visitor's visit length; a real tap starts it
 //            on the wall at the leftmost place, the card closed (round P10.1: the camera is no longer posed: the visitor stands at the
 //            wall's start first; on the Lab's short plane the author's order holds wherever they stand);
-// [plan]     Quick about 5 minutes (4-6), Classic at least as long; each stop's telling within its budget (Quick 60 s) unless its show
-//            alone passes it; each stop plays only what its plan keeps (the teaser and the end always);
+// [plan]     round P10.7t (the visit's time filled block by block): Quick about 5 minutes (4-6), Normal longer, Deep longer still (the
+//            references' real times); each stop keeps the blocks of its Depth's importances (no budget); each stop plays only what its plan
+//            keeps (the teaser and the end always);
 // [words]    the start names the places, the minutes and the first place; each link names the next place by the way it lies along the
 //            wall; the arrival names the place and its summary; the end names the places; Fun's lines are Fun's ("Follow me!"), Expert's
 //            calmer; no line opens with "Now";
@@ -22,7 +23,7 @@
 //            a real click on You, in order writes it (one Undo step) and the route's line says You, in order leads;
 // [voice]    the registry has the route's lines (the start per visit length and audience, each arrival, each link between two stops,
 //            the end), owned by world/wall-route.
-// MUTATE=1 (or a list: budget, link, pointer, walk, jump): every step plays; a stop's end goes to What next? (no link); the edge pointer
+// MUTATE=1 (or a list: budget, link, pointer, walk, jump): every step plays (the importance ignored); a stop's end goes to What next? (no link); the edge pointer
 //   keeps the place's own name; Azu hops instead of walking; the list's rows do nothing. Each turns its checks red.
 const { chromium, labUrl } = require('./pw');
 (async () => {
@@ -39,7 +40,7 @@ const { chromium, labUrl } = require('./pw');
   // a real tap on the phone: the element's centre, the mouse there (the phone's own pointer events)
   const tap = async sel => { const c = await J(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;var q=e.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()`); if (!c) return false; await p.mouse.click(c[0], c[1]); return true };
   const click = async sel => { const c = await J(`(function(){var e=ed.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;e.scrollIntoView({block:"center"});var q=e.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()`); if (!c) return false; await p.mouse.click(c[0], c[1]); return true };
-  if (MUT.includes('budget')) { await R('routeStopTrim=function(steps){return{keep:steps.map(function(s){return s.id}),cut:{},secs:0,over:false}};RT_MEMO={};""'); console.log('MUTATION: every step plays'); }
+  if (MUT.includes('budget')) { await R('var _rti=rtInfos;rtInfos=function(c,p,x){return _rti(c,p,x).map(function(s){return Object.assign({},s,{imp:1})})};RT_MEMO={};""'); console.log('MUTATION: every step plays (the importance ignored)'); }
   if (MUT.includes('link')) { await R('rtLinkStart=function(){var R=ui.route;R.phase="end";G.waiting=false;stopTour()};""'); console.log('MUTATION: a stop\'s end goes to What next? (no link)'); }
   if (MUT.includes('pointer')) { await R('var _rls=rtLinkStart;rtLinkStart=function(k,l){_rls(k,l);if(ui.wt&&ui.wt.link){ui.wt.link.title=rtName(ui.wt.link.to);ui.wt.link.lead=""}};""'); console.log('MUTATION: the edge pointer keeps the place\'s own name'); }
   if (MUT.includes('walk')) { await R('var _aws=azWallStand;azWallStand=function(to,size,hop,done,walk){return _aws(to,size,hop||!!walk,done,false)};""'); console.log('MUTATION: Azu hops instead of walking'); }
@@ -62,10 +63,10 @@ const { chromium, labUrl } = require('./pw');
   ok('[explore] a real tap starts it on the wall at the leftmost place (the Arched gate), the card closed, at Quick', st0.place === 'arched_gate' && st0.view === 'main' && st0.stop === 'closed' && st0.len === 'quick' && st0.stops.join() === 'arched_gate,ribeira_palace,twin_tower_church,domed_church', st0);
 
   // ---------- [plan] ----------
-  const plan = await J('(function(){var r=D.wall.routes[0],q=rtPlan(r,"quick"),c=rtPlan(r,"classic");return{q:q.secs,c:c.secs,qs:q.stops.map(function(s){return[Math.round(s.secs),s.budget,s.trim.over]}),cs:c.stops.map(function(s){return Math.round(s.secs)})}})()');
-  ok('[plan] Quick plays in about 5 minutes (4 to 6), Classic at least as long; each stop\'s telling within Quick\'s 60 s unless its show alone passes it',
-    plan.q >= 240 && plan.q <= 360 && plan.c >= plan.q && plan.qs.every(s => s[0] <= s[1] || s[2]), plan);
-  const played = await J('(function(){var R=ui.route;return{keep:R.trim.keep,played:D.tour.guideSteps.map(function(s){return s.id}),acts:D.tour.guideSteps.map(function(s){return s.act})}})()');
+  const plan = await J('(function(){var r=D.wall.routes[0],q=rtPlan(r,{level:"quick"}),c=rtPlan(r,{level:"classic"}),d=rtPlan(r,{level:"deep"});return{q:q.secs,c:c.secs,d:d.secs,qk:q.stops.map(function(s){return s.keep.length}),ck:c.stops.map(function(s){return s.keep.length})}})()');
+  ok('[plan] Quick plays in about 5 minutes (4 to 6), Normal longer, Deep longer still (real sums); each stop keeps fewer blocks at Quick than at Normal, none more',
+    plan.q >= 240 && plan.q <= 360 && plan.c > plan.q && plan.d > plan.c && plan.qk.every((n, i) => n <= plan.ck[i]) && plan.qk.some((n, i) => n < plan.ck[i]), plan);
+  const played = await J('(function(){var R=ui.route;return{keep:Object.keys(R.keep),played:D.tour.guideSteps.map(function(s){return s.id}),acts:D.tour.guideSteps.map(function(s){return s.act})}})()');
   ok('[plan] the stop plays only what its plan keeps, its teaser first and its end last', played.played.length > 1 && played.played.every(id => played.keep.indexOf(id) >= 0) && played.acts[0] === 'teaser' && played.acts[played.acts.length - 1] === 'end', played);
 
   // ---------- [words] ----------
@@ -145,17 +146,17 @@ const { chromium, labUrl } = require('./pw');
   const wrote = await click('[data-set="@D.wall.routes.0.who"][data-v="ordered"]'); await W(400);
   const ed3 = await J('[D.wall.routes[0].who,(ed.querySelector(\'[data-fo="route:wall_tour"] summary\')||{}).textContent||"",(function(){var it=ed.querySelector(\'[data-fo="route:wall_tour"]\'),r=it&&[].filter.call(it.querySelectorAll(".row"),function(x){var l=x.querySelector("label");return l&&l.textContent.indexOf("Who leads")===0})[0];return r?r.textContent:""})(),(function(){var it=ed.querySelector(\'[data-fo="route:wall_tour"]\'),r=it&&[].filter.call(it.querySelectorAll(".row"),function(x){var l=x.querySelector("label");return l&&l.textContent.indexOf("Plays now")===0})[0];return r?r.textContent:""})()]');
   await R('undo();""'); await W(300); const ed4 = await R('D.wall.routes[0].who');
-  ok('[editor] Experiences › 6.1 Routes: the automatic row first (Automatic · from the places, Azu leads, each length\'s minutes, 4 stops)',
-    ed1.node && ed1.item && ed1.first === 'route:wall_tour' && /A tour of the wall/.test(ed1.line) && /Automatic · from the places · Azu leads · Quick · about \d+ min · Classic · about \d+ min/.test(ed1.line) && /4 stops/.test(ed1.line), ed1);
-  ok('[editor] opened: Who leads (Azu; You, in order; You, open), each stop with its minutes at Quick and Classic, Try',
-    ed2.who.join('|') === 'Azu|You, in order|You, open' && ed2.rows.indexOf('Try') >= 0 && ed2.stops.length === 4 && ed2.stops.every(t => /Quick about \d+ min .* Classic about \d+ min/.test(t)), ed2);
+  ok('[editor] Experiences › 6.1 Routes: the automatic row first (Automatic · from the places, Azu leads, the three references\' real times, 4 stops)',
+    ed1.node && ed1.item && ed1.first === 'route:wall_tour' && /A tour of the wall/.test(ed1.line) && /Automatic · from the places · Azu leads · Quick about \d+ min · Normal \d+ · Deep \d+/.test(ed1.line) && /4 stops/.test(ed1.line), ed1);
+  ok('[editor] opened: Who leads (Azu; You, in order; You, open), each stop with its seconds and blocks at Quick, Normal and Deep (round P10.7t), Try',
+    ed2.who.join('|') === 'Azu|You, in order|You, open' && ed2.rows.indexOf('Try') >= 0 && ed2.stops.length === 4 && ed2.stops.every(t => /Quick \d+ s \(\d+ blocks.* Normal \d+ s \(\d+ blocks.* Deep \d+ s/.test(t)), ed2);
   ok('[editor] a real click on You, in order writes it (one Undo step back) and the route line says You, in order leads', undo0 === 'azu' && wrote && ed3[0] === 'ordered' && /You, in order leads/.test(ed3[1]) && !/later/.test(ed3[1]) && ed4 === 'azu', { undo0, ed3, ed4 });
 
   // ---------- [voice] ----------
   const vo = await J('(function(){var L=voiceLines({lang:"en"}).filter(function(x){return x.owner==="world/wall-route"});return{n:L.length,w:L.map(function(x){return x.where})}})()');
   const has = re => vo.w.some(w => re.test(w));
   ok('[voice] the registry has the route\'s lines: the start (each visit length and audience), the arrivals, the links between two stops, the end',
-    has(/the start \(Quick, Expert\)/) && has(/the start \(Classic, Fun\)/) && has(/the arrival at the Ribeira Palace|the arrival at The Ribeira Palace/) && vo.w.filter(w => /the link to/.test(w)).length >= 12 && has(/the end \(Expert\)/), vo);
+    has(/the start \(Quick, Expert\)/) && has(/the start \(Normal, Fun\)/) && has(/the arrival at the Ribeira Palace|the arrival at The Ribeira Palace/) && vo.w.filter(w => /the link to/.test(w)).length >= 12 && has(/the end \(Expert\)/), vo);
 
   console.log('page errors:', JSON.stringify(errs.slice(0, 5)));
   ok('[errors] no page error', errs.length === 0, errs.slice(0, 3));

@@ -21,7 +21,7 @@ D.tour.guideSteps=[
  {id:"g7",view:"story",ref:"r:r9",act:"read",onWall:"quake1755",onWallAt:"end",text:null,more:T("The king and his family were at Belém that morning, outside the city, and were spared.","O rei e a família estavam em Belém nessa manhã, fora da cidade, e escaparam.")},
  {id:"g7x",view:"story",ref:"r:r9",act:"show",tags:{len:"deep"},text:T("What was lost with it: the library of some seventy thousand books and the royal archive, burnt in the fire that followed the earthquake.","O que se perdeu com ele: a biblioteca de cerca de setenta mil livros e o arquivo real, queimados no incêndio que se seguiu ao terramoto.")},
  {id:"g8",view:"main",ref:"b:b_gal",act:"show",tags:{len:"classic"},text:T("Back on the card, the gallery shows the square through three centuries.","De volta ao cartão, a galeria mostra a praça ao longo de três séculos.")},
- {id:"g9",view:"main",ref:"b:b_quiz",act:"show",kind:"quiz",text:T("Ready for a question? Which king moved the court to the river? Tap your answer.","Pronto para uma pergunta? Que rei mudou a corte para o rio? Toque na sua resposta.")},
+ {id:"g9",view:"main",ref:"b:b_quiz",act:"show",kind:"quiz",ans:"g4",text:T("Ready for a question? Which king moved the court to the river? Tap your answer.","Pronto para uma pergunta? Que rei mudou a corte para o rio? Toque na sua resposta.")},
  {id:"g10",view:"main",ref:"hero",act:"end",text:T("That was the Ribeira Palace. Ask me anything, or explore on your own.","Este foi o Paço da Ribeira. Pergunte-me o que quiser, ou explore sozinho.")}];
 var G={on:false,i:0,paused:false,waiting:false,timer:null,utter:null,words:[],music:null,askOpen:false,answer:"",busy:false,ctl:null};
 /* the tour's length in minutes, as the hero's button and the guidance's invitation (A tour of {point}) say it: a point's (id; the open
@@ -210,16 +210,21 @@ on("edCard.html",function(h){var c=D.guide;
 function gstepShows(st,via){var c=corpus().filter(function(x){return x.ref===st.ref})[0];
   return st.ref==="hero"?"The hero (teaser)":c?c.title:via&&via.kind?"The "+via.kind:st.at&&st.at.kind?"The "+st.at.kind+" (no longer on the card)":"A block no longer on the card"}
 function gstepFo(st,j,all){var via=tagItem(st.ref),says=String(stepText(st)||"");
-  var title=(j+1)+'. <b>'+esc(gstepShows(st,via))+'</b> <span class="uses">· '+esc(st.act)+'</span>'+(says?' <span class="sub">· '+esc(says.slice(0,56))+(says.length>56?"…":"")+'</span>':"")+kTagMarks(st,via)+pipe("gstep.line","",st);
+  var title=(j+1)+'. <b>'+esc(gstepShows(st,via))+'</b> <span class="uses">· '+esc(st.act)+'</span>'+(says?' <span class="sub">· '+esc(says.slice(0,56))+(says.length>56?"…":"")+'</span>':"")+gstepImp(st,via)+kTagMarks(st,via)+pipe("gstep.line","",st);
   var h=fo("gs:"+st.id,title,null,function(){return pipe("gstep.first","",st,j)+gstepCtl(st,j,all)+
     (st.text?row("Says",kWords(st.text,function(lg){return'data-gtext="'+st.id+'|'+lg+'"'},{rows:2}),"What the guide says at this step, in the scope bar's language."):'<div class="note">Reads the block\'s own text.</div>')+
     pipe("gstep.words","",st,j)+pipe("gstep.last","",st,j)},ui.sel.gstep===st.id?0:2,ui.sel.gstep===st.id);
   return kTagWhy(st,via)?kTagDimFo(h):h}
 on("edMarker.html",function(h){var all=ui.fullSteps||D.tour.guideSteps;
   /* the steps at rest (ui.fullSteps while a tour plays its filtered copy) */
-  var t=pipe("gscript.note",'<div class="note">The tour of this point: one foldout per step, in order. Each step shows a block, says its words, and may ask the visitor (its Kind: a Request, or a quiz to answer).</div>')+
+  var t=pipe("gscript.note",'<div class="note">The tour of this point: one foldout per step, in order. Each step shows a block, says its words, and may ask the visitor (its Kind: a Request, or a quiz to answer).</div>')+vtPlaceHead()+
     pipe("gscript.top","")+pipe("gscript.list",all.map(function(st,j){return gstepFo(st,j,all)}).join(""))+pipe("gscript.end","");
   var sec=fo("m3","Guide script",["new","NEW"],t,1);var i=h.lastIndexOf('<div class="json">');return h.slice(0,i)+sec+h.slice(i)});
+/* a step's importance on its collapsed row (round P10.7t, study V9): the frame (the teaser, the end) has none (the route always says it);
+   a written step with its own words its dropdown; a step that reads its block or row, or one made from the card, its item's number */
+function gstepImp(st,via){if(/^(teaser|end|intro|recap)$/.test(st.act))return"";var secs=vtStepSecsLabel(st.id),gen=atIsGen(ui.fullSteps||D.tour.guideSteps);
+  if((gen||!st.text)&&via)return kImp(st,"g:"+st.id,{from:via,fromWord:via&&via.kind&&byId(D.poi.card,via.id)===via?"block":"row",secs:secs});
+  return kImp(st,"g:"+st.id,{secs:secs})}
 /* a written step's own controls (guidance round 16, the written tour edited step by step): what it does, where it is shown (its tags,
    one widget for every kind: editor/kit.js kTags; Never is the one way to leave a step out, call 21), its place in the tour */
 var GSTEP_ACTS=[["teaser","The teaser (on the hero)"],["show","Show the block and say its line"],["read","Read the block's own words"],["open","Open the block's page"],["end","The end (Ask me anything)"]];

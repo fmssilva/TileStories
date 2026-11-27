@@ -88,7 +88,7 @@ function gdZeroWhy(it,f){if(f.along===0)return"along the visit "+(it.along==="la
    context tc ({audience, length}): "only for Fun (the audience is Expert)", "from Classic (this visit is Quick)", "never (its Shown is Never)" */
 function gdTagsNo(t,off,tc){t=t||{};if(t.len==="none")return"never (its Shown is Never)";var w=[],ls=scopeOptions("length");
   if(off.indexOf("audience")>=0)w.push("only for "+t.aud.map(function(a){return scopeOptName("audience",a)}).join(", ")+" (the audience is "+scopeOptName("audience",tc.audience)+")");
-  if(off.indexOf("length")>=0)w.push((t.len===ls[ls.length-1]?scopeOptName("length",t.len)+" only":"from "+scopeOptName("length",t.len))+" (this visit is "+scopeOptName("length",tc.length)+")");
+  if(off.indexOf("length")>=0)w.push("importance "+scopeImp({tags:t})+", from "+scopeOptName("length",depthLevelOf(scopeImp({tags:t})))+" (this visit is "+scopeOptName("length",tc.length)+")");
   return w.join(", ")}
 function gdCheck(it,items,visitor,ctx,now){var vm=gdVisitOf(visitor,it.id),em=gdEverOf(visitor,it.id),v=visitor.visit,why=[];
   if(!it.on)return{no:"Off"};
@@ -293,7 +293,7 @@ function gdSpanWords2(Pl,b){var f=Pl.ids.indexOf(b.span[0])+1,l=Pl.ids.indexOf(b
 /* the plan in words (the Editor's "This tour's plan", the Log) */
 function gdPlanWords(Pl){if(!Pl)return"no tour has started yet";var b=Pl.beats.map(function(x){return x.label+(x.place==="instep"?" in "+gdSpanWords2(Pl,x):" at "+gdSeamWords(Pl,x.seam))+(x.state&&x.state!=="planned"?" ("+x.state+(x.why?": "+x.why:"")+")":"")});
   var pr=Pl.beats.some(function(x){return x.one}),sk=(Pl.skip||[]).map(function(x){return"“"+(x.title||x.id)+"”"}).join(", ");
-  return gdMmss(Pl.narr)+" of narration, "+Pl.content+" steps ("+({quick:"Quick",deep:"Deep"}[Pl.len]||"Classic")+"): room for "+Pl.budget+" beat"+(Pl.budget===1?"":"s")+" (one per "+Pl.every+" s, at most "+Pl.cap+(pr?"; the quiz's promise and the quiz count as one":"")+"). "+(b.length?b.join(" · "):"No beats")+"."+
+  return gdMmss(Pl.narr)+" of narration, "+Pl.content+" steps ("+({quick:"Quick",deep:"Deep"}[Pl.len]||"Normal")+"): room for "+Pl.budget+" beat"+(Pl.budget===1?"":"s")+" (one per "+Pl.every+" s, at most "+Pl.cap+(pr?"; the quiz's promise and the quiz count as one":"")+"). "+(b.length?b.join(" · "):"No beats")+"."+
     (sk?" The card's "+sk+" step is skipped: the mascot's quiz replaces it"+(Pl.quiz==="off"?" (no quiz now: it plays again)":"")+".":"")}
 /* a beat at its seam: planned there, and the live gates (never over a sentence; a game: Games on the tour, two Not nows; Calm; a screen reader) */
 function gdBeatCheck(it,ctx){var T=ctx.tour,Pl=ctx.plan;

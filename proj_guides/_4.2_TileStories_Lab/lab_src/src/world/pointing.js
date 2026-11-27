@@ -9,7 +9,7 @@ D.app.pointing={others:"top",max:3,look:"chip",how_far:"off"};
 /* the places off the screen, ranked, each with its screen point (px; behind the phone: far off in its direction); a feature may take
    one out (pointers.list: a route's link names its next place on the tour's own edge pointer, world/wall-route.js) */
 function pointersList(){var P=D.app.pointing,W=ph.offsetWidth,H=ph.offsetHeight;if(P.others==="off"||LAB.wall!=="lisbon")return[];
-  var lv=function(p){var i=D.wall.levels.indexOf(placeLevel(p));return i<0?9:i};
+  var lv=levelRank;
   var out=D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())&&findCatOk(p)}).map(function(p){var s=worldToScreen(p.pos.x,p.pos.y);return{p:p,s:s,d:Math.hypot(s.x-W/2,s.y-H/2)}})
     .filter(function(o){return o.s.behind||o.s.x<0||o.s.x>W||o.s.y<0||o.s.y>H});
   out.sort(function(a,b){return lv(a.p)-lv(b.p)||a.d-b.d});

@@ -54,7 +54,7 @@ var SCOPE_FIELDS=[]
     ["D.tour.tours.*.written.*.text","words"],["D.tour.tours.*.written.*.more","words"],["D.tour.tours.*.written.*.after","words"],
     ["D.tour.tourQ.*.q","words"],["D.tour.tourQ.*.a.*","words"],["D.tour.tourQ.*.why","words"],["D.tour.tourQ.*.hint","words"],
     ["D.tour.tourGuess.*.q","words"],["D.tour.tourFind.thing","words"],["D.tour.guideAsks.*","words"],["D.guide.teQs.*.*","words"],
-    ["D.wall.terms.*.def","words"],["D.wall.lenses.*.name","words"],["D.words.tx.guide_intro","words"],["D.words.tx.*","ui"]]);
+    ["D.wall.terms.*.def","words"],["D.wall.terms.*.name","words"],["D.words.tx.guide_intro","words"],["D.words.tx.*","ui"]]);
 // Declare one more field (its owner's module: a component option that varies); kind = a SCOPE_KINDS key or a list of dimensions; own =
 // the style's own value (see SCOPE_FIELDS)
 function scopeDeclare(path,kind,own){SCOPE_FIELDS.push([path,kind,own]);SCOPE_DIMS_OF={};SCOPE_FIELD_OF={}}
@@ -106,29 +106,103 @@ function scopeCell(path,ctx){var t=scopeTable(path);if(!t)return "";var k=scopeK
 // The value for the phone's options (ctx: the options, the phone's now when omitted): the exact cell; an empty one by the field's kind,
 // decided here only: a design cell shows the style's own value, any other cell "" (nothing)
 function pv(path,ctx){if(!scopeDims(path))return getPath(path);ctx=ctx||scopeNow();var v=scopeCell(path,ctx);return v===""&&scopeIsDesign(path)?scopeOwn(path,ctx):v}
-/* ----- what shows (merge P3.5b6, call 34): never a cell. Each block, story row, guide step and place carries ONE tag set, item.tags =
-   {len, aud}: len, the visit length it is shown from (an option of D.app.times, in their order: "classic" = From Classic, the last one
-   = Deep only; the first, From Quick, is never stored), or "none" (Never: on no visit; a step's old Skip); aud, the audiences it is for (a
-   list, never empty; all of them is never stored). No tags, or no key, means every visit length and every audience: a new item is for
-   everyone. The author writes the full version once and restricts it. (Topics join the same set in P4, as tags.topics.)
-   One reader for every kind: scopeShown(item, ctx), as pv reads a cell; no reader looks at a visit length's own data.
-   Unity: a ShownTags struct on BlockInstanceData, StoryRow, GuideStep and the POI, read by one ShownRule.IsShown(tags, options) ----- */
+/* ----- what shows (merge P3.5b6, call 34; round P10.7t, calls 143, 145, 147, study _4.6.1 V2, §6.2-§6.3): never a cell. Each block, story
+   row, guide step and place carries ONE tag set, item.tags = {imp, more, len, aud, interests}:
+   - imp, its importance (1-10, 1 matters most; study V2): how soon it is told when time is short. The Depth levels are references, never
+     targets: Quick is the items of importance 1-3, Normal 1-6, Deep all (DEPTH_LEVELS). An item with no imp is for every Depth (1);
+   - more, its Tell me more's importance (a deeper part told after it, 7 or 8 after the migration);
+   - len "none": Never, on no visit (a step's old Skip); it is not an importance;
+   - aud, the audiences it is for (a list, never empty; all of them is never stored);
+   - interests, the wall's interests it is about (Languages & Terms › 8.2, kind Interest; _4.7 §6.6).
+   No tags, or no key, means every Depth and every audience: a new item is for everyone. A guide step with its own words has its own
+   importance; a step that reads a block or a story row takes that item's. A place's own importance is its hierarchy level's rank
+   (world/places.js levelRank); the experience's Depth also says which places show (world/visit-time.js depthOf).
+   One reader for every kind: scopeShown(item, ctx), as pv reads a cell; no reader looks at a Depth level's own data.
+   Unity: a ShownTags struct {Importance, MoreImportance, Never, Audiences, Interests} on BlockInstanceData, StoryRow, GuideStep and the
+   POI, read by one ShownRule.IsShown(tags, options) and ImportanceRule (PROPOSED) ----- */
+/* the Depth levels' thresholds (code tokens, App › 1.1 shows them): the highest importance each level tells */
+var DEPTH_LEVELS={quick:3,classic:6,deep:10};
+/* an item's importance (1 when it has none: for every Depth) */
+function scopeImp(item){var v=item&&item.tags&&+item.tags.imp;return v>=1&&v<=10?Math.round(v):1}
+/* the first Depth level that tells an importance (Quick for 1-3, Normal for 4-6, Deep for 7-10) */
+function depthLevelOf(imp){var ls=Object.keys(DEPTH_LEVELS);for(var i=0;i<ls.length;i++)if(imp<=DEPTH_LEVELS[ls[i]])return ls[i];return ls[ls.length-1]}
+/* a Depth level's threshold (an option of D.app.times; an unknown one tells everything) */
+function depthTh(len){return DEPTH_LEVELS[len]||10}
 // The dimensions an item's tags leave it out of for these options (ctx: the phone's now when omitted): [] when it is shown; "length"
-// and / or "audience" (the Editor's reason reads it)
-function scopeTagsOff(item,ctx){var t=item&&item.tags,out=[];if(!t)return out;ctx=ctx||scopeNow();
-  if(t.len==="none")out.push("length");else if(t.len){var ls=scopeOptions("length");if(ls.indexOf(ctx.length)<ls.indexOf(t.len))out.push("length")}
-  if(t.aud&&t.aud.indexOf(ctx.audience)<0)out.push("audience");return out}
+// and / or "audience" (the Editor's reason reads it). o.noImp: the importance is the caller's (a step with its own words reads its block
+// for the audience and Never only)
+function scopeTagsOff(item,ctx,o){var t=item&&item.tags,out=[];if(!item)return out;ctx=ctx||scopeNow();
+  if(t&&t.len==="none")out.push("length");else if(!(o&&o.noImp)&&ctx.length&&scopeImp(item)>depthTh(ctx.length))out.push("length");
+  else if(item.level!==undefined&&item.pos&&ctx.length&&typeof depthPlaceOk==="function"&&!depthPlaceOk(item,ctx.length))out.push("length");
+  if(t&&t.aud&&t.aud.indexOf(ctx.audience)<0)out.push("audience");return out}
 // The one reader: is this item (a block, a story row, a step, a place; null = nothing to restrict) shown for these options?
-function scopeShown(item,ctx){return!scopeTagsOff(item,ctx).length}
-// Shown for at least one option (a step at rest: the saved place's numbering, the tour's end step): the reader over every audience and visit length
+function scopeShown(item,ctx,o){return!scopeTagsOff(item,ctx,o).length}
+// Shown for at least one option (a step at rest: the saved place's numbering, the tour's end step): the reader over every audience and Depth
 function scopeShownSome(item){return scopeCombos(["audience","length"]).some(function(c){return scopeShown(item,c)})}
-// The one write of a tag (the Editor's chips): len = a visit length option or "none" ("" or the first option: From Quick, no key);
-// aud = one audience toggled (the last one left is kept: an item for no audience is Never, a visit length). No key for everyone
-function scopeTagSet(item,dim,v){var t=item.tags||{},ls=scopeOptions("length"),as=scopeOptions("audience");
-  if(dim==="len"){if(!v||v===ls[0])delete t.len;else t.len=v}
+/* a guide step's importance: its own when it has its own words or number, else the block or story row it reads (item) */
+function stepImp(st,item){return st&&st.tags&&+st.tags.imp>=1?scopeImp(st):scopeImp(item)}
+/* a guide step told at these options: its importance against the Depth, Never and the audience on itself, its item's audience and Never */
+function stepShown(st,item,ctx){ctx=ctx||scopeNow();if(!scopeShown(st,ctx,{noImp:true})||item&&!scopeShown(item,ctx,{noImp:true}))return false;return!ctx.length||stepImp(st,item)<=depthTh(ctx.length)}
+// The one write of a tag (the Editor's chips): imp = 1-10 ("" clears it: for every Depth); len = "none" (Never) or "" (shown again);
+// aud = one audience toggled (the last one left is kept: an item for no audience is Never). No key for everyone
+function scopeTagSet(item,dim,v){var t=item.tags||{},as=scopeOptions("audience");
+  if(dim==="imp"||dim==="more"){var n=Math.round(+v);if(!(n>=1&&n<=10))delete t[dim];else t[dim]=n}
+  else if(dim==="len"){if(v==="none")t.len="none";else delete t.len}
   else if(dim==="aud"){var cur=t.aud||as.slice(),i=cur.indexOf(v);if(i>=0){if(cur.length<2)return false;cur.splice(i,1)}else cur.push(v);
     cur=as.filter(function(a){return cur.indexOf(a)>=0});if(cur.length===as.length)delete t.aud;else t.aud=cur}
   if(Object.keys(t).length)item.tags=t;else delete item.tags;return true}
+/* ----- the migration M3, "wow first" (round P10.7t, call 143 e, 145 c; study _4.6.1 §6.3; Unity, PROPOSED: ImportanceRule.Migrate): each
+   item's class, then its number. Pure: scopeImpM3(list) over one place's items in the author's order ----- */
+/* the classes: W a wow item (a wall moment, a scene, a 3D model, a before / after, the flip), G a game (a quiz, a request that is not a W),
+   V pictures (a gallery, a timeline, a carousel, a video, a panorama), T words (text, facts, a paragraph). The numbers by the item's old tag:
+   untagged (From Quick), From Classic, Deep only; the heart (the place's first W that moves, else its first W, else its first item) 1; the
+   place's opening words (its first T when the heart is not it) and a game's answer 3; Tell me more 7 for pictures, else 8. 10 is the
+   author's. The guard: a game is never more important than the item holding its answer */
+var IMP_M3={heart:1,opening:3,answer:3,W:{"":2,classic:4,deep:7},G:{"":2,classic:4,deep:7},V:{"":4,classic:5,deep:8},T:{"":5,classic:6,deep:9},more:{V:7,T:8}};
+/* list: [{id, cls (W | G | V | T), moves, len ("" | "classic" | "deep" | "none"), ans (the id of the item holding a game's answer), more
+   (it has a Tell me more), moreCls, head (a heading: the smallest number of its rows)}]; fresh: no item of the place ranked yet (else the heart
+   and the opening words are not picked again: a new item takes its class's number). Returns {id: {imp, more}} */
+function scopeImpM3(list,fresh){var out={},open=(list||[]).filter(function(x){return!x.len}),heart=null,opening=null,isAns={};
+  if(fresh!==false){heart=open.filter(function(x){return x.cls==="W"&&x.moves&&!x.head})[0]||open.filter(function(x){return x.cls==="W"&&!x.head})[0]||open.filter(function(x){return!x.head})[0]||null;
+    var ft=open.filter(function(x){return x.cls==="T"&&!x.head})[0];opening=ft&&ft!==heart?ft:null}
+  list.forEach(function(x){if(x.ans)isAns[x.ans]=true});
+  list.forEach(function(x){if(x.len==="none"||x.head)return;var col=x.len==="classic"||x.len==="deep"?x.len:"",n=(IMP_M3[x.cls]||IMP_M3.T)[col];
+    if(!col){if(x===heart)n=IMP_M3.heart;else if(x===opening)n=Math.min(n,IMP_M3.opening);else if(isAns[x.id])n=Math.min(n,IMP_M3.answer)}
+    out[x.id]={imp:n};if(x.more)out[x.id].more=IMP_M3.more[x.moreCls==="V"?"V":"T"]});
+  // the guard: a game after the item with its answer
+  list.forEach(function(x){if(x.ans&&out[x.id]&&out[x.ans])out[x.id].imp=Math.max(out[x.id].imp,out[x.ans].imp)});
+  // a heading: the smallest number of its rows (it shows whenever one of them does)
+  list.forEach(function(x,i){if(!x.head)return;var m=10;for(var j=i+1;j<list.length&&!list[j].head;j++)if(out[list[j].id])m=Math.min(m,out[list[j].id].imp);out[x.id]={imp:m}});
+  return out}
+/* a card block's or story row's class (the page's data: its kind, its pattern's slots, a flip card's Interactive pattern) */
+function impClassOf(it){if(!it)return"T";var k=it.kind||"",pat=it.pattern&&typeof patternById==="function"?patternById(it.pattern):null,sl=it.slots||[];
+  if(k==="model_3d")return"W";if(k==="before_after"||sl.some(function(q){return q&&(q.before||q.model)}))return"W";if(k==="inline"&&pat&&pat.cat==="Interactive")return"W";
+  if(k==="knowledge_check"||k==="poll"||k==="collect")return"G";
+  if(/^(gallery|timeline|carousel|video|panorama_360|hotspot_image)$/.test(k)||!k&&sl.some(function(q){return q&&q.img}))return"V";return"T"}
+/* one place's items for scopeImpM3: its card blocks (card order), its story rows (story order), its written tour's steps (tour order:
+   a step reads its block or row's class, a wall moment or a scene makes it a W that moves, a quiz a G, a step that opens a page words) */
+function impM3Items(arr,kind,pt){return(arr||[]).map(function(it){var t=it.tags||{},len=t.len||"";
+  if(kind==="step"){var m=/^(b|r):(.+)$/.exec(String(it.ref||"")),ref=m?byId(m[1]==="b"?pt.card||[]:pt.story||[],m[2]):null,cls=impClassOf(ref),ow=it.onWall&&it.onWall!=="none";
+    if(ow)cls="W";else if(it.kind==="quiz")cls="G";else if(it.kind==="request"&&cls!=="W")cls="G";else if(it.act==="open")cls="T";
+    return{id:it.id,cls:cls,moves:!!ow,len:len,ans:it.ans||"",more:!!it.more,moreCls:"T",read:!it.text,ref:ref,head:/^(teaser|end|intro|recap)$/.test(it.act)?"frame":false}}
+  return{id:it.id,cls:impClassOf(it),moves:it.kind==="model_3d",len:len,ans:it.ans||"",more:true,moreCls:impClassOf(it)==="V"?"V":"T",head:it.kind==="heading"}})}
+/* apply M3's numbers to the items still without one */
+function impM3Apply(todo,res){var n=0;todo.forEach(function(x){var it=x.src,r=res[x.id];if(!r)return;var t=it.tags=it.tags||{};
+  if(t.imp==null){t.imp=r.imp;n++}if(t.len&&t.len!=="none")delete t.len});return n}
+/* one place's M3 (pt: its card and story; steps: its written tour, or none): the written tour first (a step with its own words gets its
+   number, a step that reads gives its number to the item it reads, once), then the card's blocks (the card's own heart and opening words)
+   and the story's rows (no second heart when the tour ranked some of them) */
+function impM3Place(pt,steps){var n=0,has=function(o){return!!(o&&o.tags&&o.tags.imp!=null)},xsOf=function(arr,kind){var xs=impM3Items(arr,kind,pt);xs.forEach(function(x,i){x.src=arr[i]});return xs};
+  if(steps&&steps.length){var xs=xsOf(steps,"step").filter(function(x){return x.head!=="frame"}),
+      todo=xs.filter(function(x){return x.read&&x.ref?!has(x.ref):!has(x.src)});
+    if(todo.length){var res=scopeImpM3(xs,!xs.some(function(x){return has(x.src)||x.read&&has(x.ref)}));
+      todo.forEach(function(x){var r=res[x.id];if(!r)return;var st=x.src;if(st.tags&&st.tags.len&&st.tags.len!=="none"){delete st.tags.len;if(!Object.keys(st.tags).length)delete st.tags}
+        var it=x.read&&x.ref?x.ref:st,t=it.tags=it.tags||{};t.imp=r.imp;if(t.len&&t.len!=="none")delete t.len;n++})}}
+  [["card","block"],["story","row"]].forEach(function(k){var arr=pt[k[0]]||[],xs=xsOf(arr,k[1]),todo=xs.filter(function(x){return!has(x.src)&&!(x.head&&false)});if(!todo.length)return;
+    n+=impM3Apply(todo,scopeImpM3(xs,!xs.some(function(x){return has(x.src)})))});
+  return n}
+/* a block's or step's Tell me more importance: its own (tags.more), else M3's: 7 for pictures, 8 for words */
+function scopeMoreImp(item){var v=item&&item.tags&&+item.tags.more;return v>=1&&v<=10?Math.round(v):IMP_M3.more[impClassOf(item)==="V"?"V":"T"]}
 /* the migration (the one rule, run first by scopeExpandAll: a shipped default, an older config, a restored list): the stores the tags
    replace become tags, then go. D.app.audiences.<a>.hidden[ref] (a block "b:" or a story row "r:" hidden for that audience, on every point
    that has it) leaves that audience out of the item's aud (hidden for every audience: Never); a step's len, "notquick" (Not on Quick) its
@@ -191,6 +265,14 @@ function scopeTagsMigrate(){var n=0,A=D.app&&D.app.audiences,TM=D.app&&D.app.tim
       delete A[a].guidancePreset});
     GI.pace=pace;GI.ratio=ratio;oldKeys.forEach(function(k){delete GI[k]});n++}
   if(GI&&GI.kinds)GI.kinds.forEach(function(k){if("cap" in k||"gap" in k){delete k.cap;delete k.gap;n++}});
+  /* round P10.7t (call 143 e, study _4.6.1 §6.3): the importance. Each place's blocks, story rows and written tour ranked by M3 (once: a
+     new item takes its class's number); the items with no duration (a guidance item or group, a card section) keep only their group:
+     From Classic becomes 4, Deep only 7 */
+  if(typeof POINTS!=="undefined"&&D.tour&&typeof atIsGen==="function"){var open=ui.m&&ui.m.poi||"painting";Object.keys(POINTS).forEach(function(k){var pt=k===open?D.poi:POINTS[k];if(!pt||!pt.card)return;
+    var tw=D.tour.tours&&D.tour.tours[k],own=k===open?(ui.fullSteps||D.tour.guideSteps):null,steps=own&&!atIsGen(own)?own:tw&&tw.src==="written"&&tw.written?tw.written:null;n+=impM3Place(pt,steps)})}
+  var lenImp=function(o){var t=o&&o.tags;if(!t||t.len!=="classic"&&t.len!=="deep")return;if(t.imp==null)t.imp=t.len==="deep"?7:4;delete t.len;n++};
+  if(GI&&GI.items)Object.keys(GI.items).forEach(function(id){lenImp(GI.items[id])});if(GI&&GI.kinds)GI.kinds.forEach(function(k){(k.groups||[]).forEach(lenImp)});
+  if(D.card&&D.card.sections)D.card.sections.forEach(lenImp);(D.wall.pois||[]).forEach(lenImp);
   return n}
 // Every combination of the options of some dimensions, as contexts
 function scopeCombos(dims){var out=[{}];dims.forEach(function(d){var next=[];out.forEach(function(c){scopeOptions(d).forEach(function(o){var n=Object.assign({},c);n[d]=o;next.push(n)})});out=next});return out}

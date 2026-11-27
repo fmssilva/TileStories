@@ -117,10 +117,12 @@ ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
   var c=D.wall.cats[+t.dataset.catcol];if(!c)return;c.color=[0,2,4].map(function(k){return parseInt(m[1].substr(k,2),16)});ed.querySelectorAll('[data-catcol="'+t.dataset.catcol+'"]').forEach(function(o){if(o!==t)o.value="#"+m[1]});
   worldKick();if(ev==="change"){emit("configChanged");renderAll(true)}},true)});
 
-/* ----- 2.2 Hierarchy Levels: each level's layers, picks and reveal delay ----- */
+/* ----- 2.2 Hierarchy Levels: each level's Priority (round P10.7t) and what it is used for (passive), its layers, picks and reveal delay ----- */
 edPart("lv:looks",function(){return fo("lv:looks",'The wall\'s levels <span class="sub">· what each level shows and the looks it picks</span>',null,function(){
-  return D.wall.levels.map(function(l,i){var b="D.wall.levels."+i;return fo("lv:"+l.key,esc(L(l.name)),null,function(){
-    return row("Point",pseg(b+".layers.point",["true","false"],["On","Off"]),"Its places show a point at rest.")+row("Region",pseg(b+".layers.region",["true","false"],["On","Off"]),"Its places show their regions at rest.")+
+  return D.wall.levels.map(function(l,i){var b="D.wall.levels."+i,rk=levelRank({level:l.key});return fo("lv:"+l.key,'<span class="tagchip">'+rk+'</span> '+esc(L(l.name))+' <span class="sub">· '+levelUses(l)+(levelUses(l)===1?" place":" places")+'</span>',null,function(){
+    return row("Priority",pslider(b+".priority",0,10,1),"Its rank, 1 the most important. Its own number, never the row's place in this table (moving a row changes nothing); two levels may share a rank (a tie falls to each reader's own tie-break); 0 is unset (the row's position stands in). It is also the importance of every place on this level: when time is short the telling keeps the blocks of the places that rank highest first. Unity: HierarchyLevelEntry.priority.")+
+      rowRo("Used for","Its places: "+levelUses(l)+" · rank "+rk+" · used for their look, the telling's order when time is short, the search's tie-break, the pointers' rank and the labels' order","Passive: everything that reads this level's Priority (world/places.js levelRank, the one reader).")+
+      row("Point",pseg(b+".layers.point",["true","false"],["On","Off"]),"Its places show a point at rest.")+row("Region",pseg(b+".layers.region",["true","false"],["On","Off"]),"Its places show their regions at rest.")+
       row("Label",pseg(b+".layers.label",["true","false"],["On","Off"]),"Its places show their names.")+
       row("Point look",psel(b+".point",wrLookOpts("point","The wall's default")),"The point look its places take (Marker looks, 2.4).")+
       row("Region look",psel(b+".region",wrLookOpts("region","The wall's default")),"The region look its places' shapes take.")+

@@ -85,7 +85,7 @@ on("route.stop",function(){var R=ui.route;if(!R||!R.picture||R.picture.here==nul
    You, open's start and its nearest; the wake at each place; the lead to each place from either side; a story's start away from its
    first stop, from either side) ----- */
 on("voice.lines",function(V){D.wall.routes.forEach(function(r){var stops=rtStops(r),nm=L(r.name),O="world/route-lead",n=fmtNum(stops.length);if(!stops.length)return;V.auds(function(a){var who=AUDN[a]||a,at=" ("+who+")";
-  r.lengths.forEach(function(len){if(!ROUTE_PACE[len])return;var mn=fmtNum(rtPlan(r,len).min),al=" ("+(LENGTH_NAMES[len]||len)+", "+who+")";
+  r.lengths.forEach(function(len){if(!DEPTH_LEVELS[len])return;var mn=fmtNum(rtPlan(r,{level:len}).min),al=" ("+(LENGTH_NAMES[len]||len)+", "+who+")";
     stops.forEach(function(s){var f=rtName(s.place);V.add(O,"Routes · "+nm+" · You lead: the start by "+f+al,rtFill(TXT("rt_you_start"),[null,null,f],{0:n,1:mn}))})});
   stops.forEach(function(s){var f=rtName(s.place),p=placeById(s.place);
     V.add(O,"Routes · "+nm+" · You, open: the start by "+f+at,rtFill(TXT("rt_open_start"),[null,null,f],{0:n}));

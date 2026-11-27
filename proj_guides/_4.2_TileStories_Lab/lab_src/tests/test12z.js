@@ -103,11 +103,12 @@ const { chromium, labUrl } = require('./pw');
   await R('undo();renderEditor();""');
   await R('ui.tab="app";ui.level=1;ui.op={"ap:prof":true,"ap:time":true,"len:deep":true};renderEditor();""'); await W(400);
   const ed1 = await J('(function(){var it=ed.querySelector(\'[data-fo="len:deep"]\');return it?[].map.call(it.querySelectorAll(".row > label"),function(l){return l.textContent}):[]})()');
-  const pc = await J('(function(){var a=rtPace("deep").stop;D.app.times.deep.stopS=240;var b=rtPace("deep").stop;D.app.times.deep.stopS=180;return[a,b,rtCap("quick")]})()');
+  // round P10.7t (call 143 h): Stops at most and A stop's telling at most retired (no budget, no cap); 1.1's Depth rows are read instead
+  const pc = await J('(function(){var a=depthOf("deep");D.app.times.deep.places=2;var b=depthOf("deep");D.app.times.deep.places=0;return[a.th,a.rankPrep,b.rankPrep,depthOf("quick").imp]})()');
   ok('[editor] Experiences › 6.0 › Routes: At each stop and When a stop is blocked; a real click on Ask writes the bar\'s visit length\'s cell only',
     ed0.some(x => /^At each stop/.test(x)) && ed0.some(x => /^When a stop is blocked/.test(x)) && askC && cells[0] === 'ask' && cells[1] === 'go', { ed0, askC, cells });
-  ok('[editor] App › 1.1 › Deep: Stops at most and A stop\'s telling at most, which the planner reads (Deep 180 s, 240 s when set; Quick 4 stops)',
-    ed1.some(x => /^Stops at most/.test(x)) && ed1.some(x => /^A stop's telling at most/.test(x)) && pc[0] === 180 && pc[1] === 240 && pc[2] === 4, { ed1, pc });
+  ok('[editor] App › 1.1 › Deep: Tells (importance 1-10) and Places, which the Depth reads (every level; ranks 1-3 when set to 2 with one level prepared; Quick\'s cards keep 1-5); no Stops at most nor telling at most (call 143 h)',
+    ed1.some(x => /^Tells/.test(x)) && ed1.some(x => /^Places/.test(x)) && !ed1.some(x => /^Stops at most|^A stop's telling at most/.test(x)) && pc[0] === 10 && pc[1] === 99 && pc[2] === 3 && pc[3] === 5, { ed1, pc });
 
   // ---------- [pace] ----------
   await len('quick'); await R('ui.rtWalks=[];rfsStand("ribeira_palace");""'); await start(); await W(600); await endStop();

@@ -135,3 +135,31 @@ details.fo.tagdim > summary,details.fo.tagdim > summary > .sub{color:#7E7E7E}
 /* a segment of words (a line's words to tap one, as a step's Gesture row picks its word): wrapped as the line reads, each its own size */
 .seg.seg--words{display:flex;flex-wrap:wrap;justify-content:flex-start}
 .seg.seg--words button{flex:0 0 auto}
+/* the importance dropdown (round P10.7t, editor/kit.js kImp): the chip on a collapsed row, coloured by its default group; the table of 1-10
+   under it, the three groups' names above their cells, a heart on 1, Never after it */
+.kimp{position:relative;display:inline-flex;align-items:center;gap:4px;margin-left:6px;vertical-align:1px}
+.kimp__chip{padding:2px 7px;border:1px solid transparent;border-radius:10px;font:600 10px/1.3 var(--mono);white-space:nowrap;cursor:pointer;color:var(--u-text)}
+.kimp__chip--ro{cursor:default;opacity:.8}
+.kimp--quick{background:#5A3F14;border-color:#B9862E;color:#F6D9A0}
+.kimp--classic{background:#154A45;border-color:#2E9C8E;color:#A6E8DD}
+.kimp--deep{background:#3A2A5C;border-color:#7B62C4;color:#D7C9FF}
+.kimp--never{background:var(--u-field);border-color:var(--u-edge);color:var(--u-dim);text-decoration:line-through}
+.kimp__s{color:var(--u-dim);font:10px/1 var(--mono);white-space:nowrap}
+.kimp__tbl{position:absolute;z-index:30;top:calc(100% + 4px);left:0;display:flex;align-items:flex-end;gap:6px;padding:7px 8px;border:1px solid var(--u-edge);border-radius:6px;background:var(--u-dark)}
+.kimp__g{display:flex;flex-direction:column;gap:3px;padding:3px;border-radius:5px;background:transparent}
+.kimp__gn{font:600 9px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.kimp__g.kimp--quick .kimp__gn{color:#F6D9A0}.kimp__g.kimp--classic .kimp__gn{color:#A6E8DD}.kimp__g.kimp--deep .kimp__gn{color:#D7C9FF}
+.kimp__g.kimp--quick,.kimp__g.kimp--classic,.kimp__g.kimp--deep{border:0}
+.kimp__cs{display:flex;gap:3px}
+.kimp__c{position:relative;width:26px;height:26px;border:1px solid var(--u-edge);border-radius:4px;font:600 12px/1 var(--mono);color:var(--u-text);cursor:pointer;background:var(--u-field)}
+.kimp--quick .kimp__c{background:#4A3410}.kimp--classic .kimp__c{background:#123D39}.kimp--deep .kimp__c{background:#2F234B}
+.kimp__c[aria-selected=true]{border-color:var(--u-text);color:#FFF;font-weight:800}
+.kimp__c:focus-visible{border-color:#FFF;background:var(--u-bg)}
+.kimp__heart{position:absolute;top:1px;right:2px;font-size:7px;font-style:normal;color:#F28B82}
+.kimp__never{align-self:center;margin-left:2px;padding:4px 7px;border:1px solid var(--u-edge);border-radius:10px;font:600 10px/1 var(--mono);color:var(--u-dim);background:var(--u-field);cursor:pointer}
+.kimp__never[aria-pressed=true]{color:var(--u-text);border-color:var(--u-dim)}
+/* the place's passive times on its Guide script head (world/visit-time.js vtPlaceHead): a thin bar of its blocks in their groups' colours */
+.vt-head .vt-bar{display:flex;gap:1px;height:6px;margin:5px 0 3px;border-radius:3px;overflow:hidden}
+.vt-head .vt-bar i{display:block;min-width:2px;border:0}
+.vt-head .sub,.vt-head .vt-chk{display:block;margin-top:2px}
+.vt-head .vt-chk{color:#E8B04A}

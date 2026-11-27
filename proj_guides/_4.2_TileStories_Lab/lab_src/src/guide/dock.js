@@ -30,8 +30,7 @@ function dkLook(){var l=D.guide.look;return DLOOKS.some(function(x){return x[0]=
 /* ----- the time: each stop's length from its words' timing (a recorded line's own word times, else the words at the voice's speed) ----- */
 function stopSecs(j){return stepSecs(D.tour.guideSteps[j])}
 /* a step's seconds (its recorded words' times, else its words at the visitor's speed): the bar's and the tour plan's (guidance round 12) */
-function stepSecs(st){if(!st)return 0;var t=stepText(st),sp=guideSpeed(),r=typeof recFile==="function"?recFile(t):null,w=r&&r.file&&r.file.words;
-  if(w&&w.length)return w[w.length-1][1]/sp+.7;return Math.max(1,(t.match(/\S+/g)||[]).length)*60/(170*sp)+.7}
+function stepSecs(st){if(!st)return 0;return lineSecs(stepText(st)||" ",guideSpeed())}
 function dkTimes(){var a=[],tot=0;for(var j=0;j<D.tour.guideSteps.length;j++){var s=stopSecs(j);a.push({at:tot,len:s});tot+=s}return{stops:a,tot:tot}}
 /* the share of the line said: the stop's own line (a recorded line by its clock, else its words) */
 function dkShare(){var st=D.tour.guideSteps[G.i];if(!st||!voiceSaying(stepText(st)))return 0;if(G.recAudio&&G.recAudio.duration>0)return Math.min(1,G.recAudio.currentTime/G.recAudio.duration);

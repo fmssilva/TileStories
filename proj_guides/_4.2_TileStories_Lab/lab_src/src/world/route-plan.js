@@ -1,20 +1,16 @@
 /* A route's pure rules (round P10.0, call 118; study _4.5 §4 T1, T2, T4, §5.1-5.2; pure, Node-testable, no page; Unity, all PROPOSED:
-   WallRoute (a ScriptableObject: who leads, the visit lengths it plays at, its stops), RouteStop, WallRouteBuilder.FromPlaces,
-   VisitPlanner, StopTrimRule, RouteLink).
+   WallRoute (a ScriptableObject: who leads, the Depth levels it plays at, its stops), RouteStop, WallRouteBuilder.FromPlaces,
+   RouteTimeEstimator, ImportanceRule, RouteLink).
    - One route record for tours and circuits (call 118 a): who leads (Azu; You, in order; You, open), its stops (a place and its card,
      each with a budget, an entry and an exit), the visit lengths it plays at. All three lead (round P10.3: world/route-lead.js).
    - The automatic route "A tour of the wall" (T2): the places with a card, one stop per card (a card's own place first, else the first
      along the wall), left to right along the wall, since that is how people walk. A new place with a card joins it by itself.
-   - The planner (call 118 e, Q3: a place's tour shrinks automatically inside a route): for Quick and Classic, each stop's budget (a
-     stop's telling at most, study §5.2's starting values) and what plays in it: the visit length's tags first (the caller's), then the
-     budget: the entry and the exit always (their words are the route's), the stop's show always (the step the wall acts), then the
-     steps in their order while they fit, the first that does not fit cut at a sentence end (never a step that asks), the rest left out. */
+   - The visit's time (round P10.7t, calls 143, 145; study _4.6.1 V4, §6.2-§6.4): every block has an importance (1-10) and every place a
+     rank (its hierarchy level's Priority). The Depth levels are references, never targets: Quick is the blocks of importance 1-3, Normal
+     1-6, Deep all, each with its REAL time. The visitor sets the time and the code fills it block by block: every place's 1s first (the
+     minimum), then the 2s of the place that ranks highest, then the next place's, and so on, then the 3s; to cut, the exact reverse. A
+     place always plays its kept blocks in the author's order. No floor, no automatic cut, no sentence cut, no budget. */
 var ROUTE_WHO=[{key:"azu",name:"Azu",plays:true},{key:"ordered",name:"You, in order",plays:true},{key:"open",name:"You, open",plays:true}];
-/* each visit length's pace (seconds): a stop's telling at most and a link's walk (the phone may come down). The telling's defaults; the
-   author's own values are App › 1.1's visit length rows (D.app.times.<len>.stopS, passed in as o.pace; round P10.2, call 121 f) */
-var ROUTE_PACE={quick:{stop:60,walk:12},classic:{stop:120,walk:20},deep:{stop:180,walk:25}};
-/* the visit lengths, shortest first (a stop shrinks one length at a time: Deep, Classic, Quick) */
-var ROUTE_LENS=["quick","classic","deep"];
 /* a step that asks the visitor (a Request, a Quiz) is given this much more for the answer */
 var ROUTE_ASK_S=8;
 /* the automatic route's stops: places [{id, card, point, soon, pos}], known(card) whether the card exists. Returns [{place, card}] */
@@ -25,30 +21,60 @@ function routeFromPlaces(places,known){var by={},order=[];
   return order.map(function(c){return by[c]}).sort(function(a,b){return a.pos.x-b.pos.x||a.pos.y-b.pos.y}).map(function(p){return{place:p.id,card:p.card}})}
 /* the way from one place to the next along the wall: right or left, or up or down when the climb is larger than the walk */
 function routeLinkDir(a,b){var dx=b.pos.x-a.pos.x,dy=b.pos.y-a.pos.y;if(Math.abs(dy)>Math.abs(dx))return dy<0?"up":"down";return dx<0?"left":"right"}
-/* a stop's steps trimmed to its budget (s). steps: [{id, act, secs, cuts (the seconds of its first 1, 2, … sentences), show, ask}] in the
-   tour's order, after the visit length's tags; o.entry the entry line's seconds. Returns {keep: [ids in order], cut: {id: sentences kept},
-   secs (the stop's telling as planned), over (the show alone passes the budget)} */
-function routeStopTrim(steps,budget,o){o=o||{};var keep={},cut={},secs=+o.entry||0,show=null,deep=[];
-  var own=function(s){return s.act==="teaser"||s.act==="end"},cost=function(s){return(+s.secs||0)+(s.ask?ROUTE_ASK_S:0)};
-  steps.forEach(function(s){if(own(s))keep[s.id]=true});
-  steps.forEach(function(s){if(!show&&s.show&&!own(s)){show=s;keep[s.id]=true;secs+=cost(s)}});
-  var full=false;steps.forEach(function(s){if(keep[s.id]||full)return;var c=cost(s);
-    if(secs+c<=budget){keep[s.id]=true;secs+=c;return}
-    // the first that does not fit: cut at a sentence end, its first sentences that still fit (a step that asks is never cut)
-    var cs=s.cuts||[],k=0;if(!s.ask&&cs.length>1)while(k<cs.length-1&&secs+cs[k]<=budget)k++;
-    if(k>0){keep[s.id]=true;cut[s.id]=k;secs+=cs[k-1]}full=true});
-  // round P10.2 (call 121 f): Classic and Deep fill the stop with the card's deeper parts (each kept whole step's Tell me more), in order,
-  // while they fit; Quick never (o.deep false)
-  if(o.deep)steps.forEach(function(s){if(!keep[s.id]||cut[s.id]!=null||own(s)||!(+s.deep>0))return;if(secs+(+s.deep)<=budget){deep.push(s.id);secs+=+s.deep}});
-  return{keep:steps.filter(function(s){return keep[s.id]}).map(function(s){return s.id}),cut:cut,deep:deep,secs:secs,over:!!show&&(+o.entry||0)+cost(show)>budget}}
-/* the route planned for a visit length: stops [{place, card}]; o.steps(stop, i) the stop's steps (as routeStopTrim takes them), o.entry(i)
-   the entry line's seconds at stop i, o.link(i) the link line's seconds from stop i to the next. Returns {len, pace, stops: [{place,
-   card, budget, trim, secs}], links: [{from, to, secs}], secs, min}; a length with no pace yet (Deep): {len, later: true} */
-function routePlan(stops,len,o){var pace=o.pace||ROUTE_PACE[len];if(!pace)return{len:len,later:true};var total=0,links=[];
-  var out=stops.map(function(st,i){var tr=routeStopTrim(o.steps(st,i),pace.stop,{entry:o.entry?o.entry(i):0,deep:len!=="quick"});total+=tr.secs;return{place:st.place,card:st.card,budget:pace.stop,trim:tr,secs:tr.secs}});
-  // the walk: the measured metres at the visitor's pace once the wall's scale is verified (o.walk, round P10.1), else the length's token
-  for(var i=0;i<stops.length;i++){var wk=i<stops.length-1?(o.walk&&o.walk(i)!=null?o.walk(i):pace.walk):0,ls=(o.link?o.link(i):0)+wk;links.push({from:stops[i].place,to:i<stops.length-1?stops[i+1].place:null,secs:ls,walk:wk});total+=ls}
-  return{len:len,pace:pace,stops:out,links:links,secs:total,min:Math.max(1,Math.round(total/60))}}
+/* ----- the visit's time: units, the fill order, the notches (round P10.7t; Unity, PROPOSED: ImportanceRule.FillOrder, RoutePlanner.TellAt,
+   RouteTimeEstimator.LevelTimes, plain C# with the same fixtures in EditMode tests) ----- */
+/* the Depth levels' thresholds when the caller gives none (core/scope.js DEPTH_LEVELS holds the page's) */
+var ROUTE_LEVELS={quick:3,classic:6,deep:10};
+/* a stop's units, in the author's order: each told step [{id, act, imp, secs (its line), ask, after (s: its after-gesture line or a flipped
+   card's back), scene ({quick, classic, deep} s, or null), more ({imp, secs}: its Tell me more, or null)}]; the frame's steps (teaser, end)
+   are the route's, never units. stop: the place's id; i: its place in the route. Returns [{stop, i, id, imp, t, scene, a, of}] (a Tell me
+   more right after its step, of its step's id) */
+function routeUnits(steps,stop,i){var out=[];(steps||[]).forEach(function(s,a){if(/^(teaser|end|intro|recap)$/.test(s.act))return;var imp=Math.max(1,Math.min(10,Math.round(+s.imp||1)));
+    out.push({stop:stop,i:i,id:s.id,imp:imp,t:(+s.secs||0)+(s.ask?ROUTE_ASK_S:0)+(+s.after||0),scene:s.scene||null,a:a});
+    if(s.more&&+s.more.secs>0)out.push({stop:stop,i:i,id:s.id+"+more",of:s.id,imp:Math.max(1,Math.min(10,Math.round(+s.more.imp||8))),t:+s.more.secs,scene:null,a:a+0.5})});return out}
+/* the fill order (study V4): importance, then the place's rank (its level's Priority, 1 first), then its worth (vals[stop].value: an
+   interest, never seen), then the route's order, then the author's order. vals {stop: {rank, value}} */
+function routeFillOrder(units,vals){vals=vals||{};var v=function(u){return vals[u.stop]||{}};
+  return(units||[]).slice().sort(function(x,y){return x.imp-y.imp||(+v(x).rank||99)-(+v(y).rank||99)||(+v(y).value||0)-(+v(x).value||0)||x.i-y.i||x.a-y.a})}
+/* the units every notch keeps first: the minimum (importance 1: every place's heart) */
+function routeMinCount(order){var n=0;(order||[]).forEach(function(u){if(u.imp<=1)n++});return n}
+/* the Depth level a kept set sits in: the highest reference it keeps whole (below Normal reads Quick); th the thresholds */
+function routeLevelOf(kept,order,th){th=th||ROUTE_LEVELS;var whole=function(t){return order.every(function(u){return u.imp>t||kept[u.stop+"|"+u.id]})};return whole(th.deep)?"deep":whole(th.classic)?"classic":"quick"}
+/* what notch k keeps (k from 0, the minimum, to the last unit): {kept {stop|id: true}, n (units kept), level, k} */
+function routeTellAt(order,k,th){var n1=routeMinCount(order),last=order.length-n1,kk=Math.max(0,Math.min(last,Math.round(+k||0))),kept={};for(var i=0;i<n1+kk;i++)kept[order[i].stop+"|"+order[i].id]=true;
+  return{kept:kept,n:n1+kk,k:kk,level:routeLevelOf(kept,order,th)}}
+/* the seconds a kept set takes: its units, each scene at the level the set sits in, and the frame (fr: the frame's lines and the walks, s) */
+function routeSecsOf(tell,order,fr){var t=+fr||0;order.forEach(function(u){if(!tell.kept[u.stop+"|"+u.id])return;t+=u.t+(u.scene?+(u.scene[tell.level]||u.scene.classic||0):0)});return t}
+/* every notch's seconds, from the minimum (0) to Deep */
+function routeNotches(order,fr,th){var n1=routeMinCount(order),out=[];for(var k=0;k<=order.length-n1;k++)out.push(routeSecsOf(routeTellAt(order,k,th),order,fr));return out}
+/* the notch nearest a time (s): when two are equally near, the shorter; below the minimum, the minimum (under: true) */
+function routeNotchFor(order,secs,fr,th){var ns=routeNotches(order,fr,th),best=0;for(var k=1;k<ns.length;k++)if(Math.abs(ns[k]-secs)<Math.abs(ns[best]-secs)-1e-9)best=k;return{k:best,secs:ns[best],under:secs<ns[0]-1e-9}}
+/* a reference's notch: every unit of importance up to its threshold kept */
+function routeLevelNotch(order,len,th){th=th||ROUTE_LEVELS;var t=th[len]||10,n=0;order.forEach(function(u){if(u.imp<=t)n++});return Math.max(0,n-routeMinCount(order))}
+/* the three references' real times and the minimum (s), their notches and how many notches there are */
+function routeLevelTimes(order,fr,th){var ns=routeNotches(order,fr,th),k={quick:routeLevelNotch(order,"quick",th),classic:routeLevelNotch(order,"classic",th),deep:routeLevelNotch(order,"deep",th)};
+  return{min:ns[0],quick:ns[k.quick],classic:ns[k.classic],deep:ns[k.deep],notch:k,n:ns.length}}
+/* the route planned for what the visitor wants (want: {level} a reference, {target} s, or {notch}): stops [{place, card}]; o.steps(stop, i)
+   the stop's told steps (routeUnits' shape), o.vals {place: {rank, value}}, o.entry(i) the entry line's seconds at stop i, o.link(i) the
+   link line's seconds from stop i to the next, o.walk(i) the walk's seconds (null: the token, ROUTE_FLEX.walk_s), o.th the thresholds.
+   Returns {want, notch, level, levels (routeLevelTimes), stops: [{place, card, keep [step ids, the author's order], more [step ids whose
+   Tell me more is kept], secs}], links: [{from, to, secs, walk}], secs, min} */
+function routePlan(stops,want,o){want=want||{level:"classic"};var units=[],fr=0,links=[];
+  stops.forEach(function(st,i){units=units.concat(routeUnits(o.steps(st,i),st.place,i));fr+=o.entry?+o.entry(i)||0:0});
+  for(var i=0;i<stops.length;i++){var wk=i<stops.length-1?(o.walk&&o.walk(i)!=null?+o.walk(i):ROUTE_FLEX.walk_s):0,ls=(o.link?+o.link(i)||0:0)+wk;links.push({from:stops[i].place,to:i<stops.length-1?stops[i+1].place:null,secs:ls,walk:wk});fr+=ls}
+  var order=routeFillOrder(units,o.vals),lv=routeLevelTimes(order,fr,o.th),
+    k=want.notch!=null?+want.notch:want.target!=null?routeNotchFor(order,+want.target,fr,o.th).k:lv.notch[want.level]!=null?lv.notch[want.level]:lv.notch.classic,tell=routeTellAt(order,k,o.th),secs=routeSecsOf(tell,order,fr);
+  var out=stops.map(function(st,i){var mine=units.filter(function(u){return u.i===i}),keep=[],more=[],t=0;
+    mine.forEach(function(u){if(!tell.kept[u.stop+"|"+u.id])return;t+=u.t+(u.scene?+(u.scene[tell.level]||u.scene.classic||0):0);if(u.of)more.push(u.of);else keep.push(u.id)});
+    return{place:st.place,card:st.card,keep:keep,more:more,secs:t+(o.entry?+o.entry(i)||0:0)}});
+  return{want:want,notch:tell.k,level:tell.level,levels:lv,order:order,frame:fr,stops:out,links:links,secs:secs,min:Math.max(1,Math.round(secs/60))}}
+/* the time left changed during a tour (study V7): the places still to come (from index `from` of the plan's stops) refilled to the new target
+   (s); the place playing now and the ones before keep their plan. Returns the new plan of the places to come (routePlan's shape) */
+function routeRefill(stops,target,from,o){var rest=stops.slice(from);return routePlan(rest,{target:target},Object.assign({},o,{steps:function(st,i){return o.steps(st,i+from)},entry:o.entry?function(i){return o.entry(i+from)}:null,
+  link:o.link?function(i){return o.link(i+from)}:null,walk:o.walk?function(i){return o.walk(i+from)}:null}))}
+/* past the target (study V7: information only, never a cut): st {t0 (ms, the route's start), planned (s: the plan's seconds through the place
+   just finished), at (that place), told [places already noticed]}. The minutes past, once a place; null when on time (under a minute past) */
+function routeOverNotice(st,now){if(!st||!st.t0)return null;var past=(now-st.t0)/1000-(+st.planned||0);if(past<60||(st.told||[]).indexOf(st.at)>=0)return null;return{min:Math.round(past/60),at:st.at}}
 
 /* ----- The flexible route (round P10.1, call 121; study _4.5.1 §4.1-§4.3; pure, Node-testable; Unity, all PROPOSED: RoutePlanner, plain
    C# with the same fixtures in EditMode tests, and RouteState). One planner and one rule: each time it plans, it orders the stops left
@@ -63,7 +89,7 @@ function routePlan(stops,len,o){var pace=o.pace||ROUTE_PACE[len];if(!pace)return
    kept visible, a pause and a walk-off becoming Stopped, the sentence's resume, the ambient pivot's dwell, a walk past the next stop, a
    section and the Lab's real length (C5) */
 var ROUTE_FLEX={pace:0.5,story:2,near:1,exact:12,done:0.7,fresh:0.2,offer_s:8,kept_s:120,pause_s:120,walkoff_s:120,sentence_s:120,pivot_s:12,past_m:1.5,section_m:2.8,real_m:22.5,
-  blocked_s:180,pace_min:0.25,pace_max:1.5,walk_min_m:1,wake_s:1.2,late_share:0.5};
+  blocked_s:180,pace_min:0.25,pace_max:1.5,walk_min_m:1,wake_s:1.2,walk_s:12};
 /* a wall point's metres along the wall: wall {plane, lengthM} */
 function routeMetres(pos,wall){return pos.x/wall.plane.w*wall.lengthM}
 /* the walk (s) for some metres at the pace */
@@ -74,8 +100,8 @@ function routeKind(route){return route&&route.type==="story"?"kept":route&&route
 function routeStoryW(kind){return kind==="kept"?Infinity:kind==="free"?0:ROUTE_FLEX.story}
 /* the work plan's names, derived and read-only (the report and the analytics) */
 function routeTaxonomy(route){var k=routeKind(route);return{circuit_type:"gauntlet",entry_point_strategy:k==="kept"?"ordered_strict":"nearest_flexible",traversal_rule:"bidirectional",completion_rule:k==="kept"?"visit_in_order":"visit_all"}}
-/* the stops still to play: not done and not skipped (a partial stop is left) */
-function routeLeft(stops,st){var d=(st&&st.done)||[],sk=(st&&st.skipped)||[];return stops.filter(function(s){return d.indexOf(s.id)<0&&sk.indexOf(s.id)<0})}
+/* the stops still to play: not done, not skipped and not taken out by the visitor (state.out, the place bar; a partial stop is left) */
+function routeLeft(stops,st){var d=(st&&st.done)||[],sk=(st&&st.skipped)||[],ot=(st&&st.out)||[];return stops.filter(function(s){return d.indexOf(s.id)<0&&sk.indexOf(s.id)<0&&ot.indexOf(s.id)<0})}
 /* a link's cost (s): a the stop it leaves, or null for the first walk from ctx.here (counted 1 + near times: a long first walk with
    nothing told is waiting); b the stop it reaches; untold the stops still to tell (the pins left out: a finale is passed on purpose).
    The same waiting rule on every later link: walking past a stop still to tell counts 1 + near times from that stop on (the sweep's
@@ -140,38 +166,10 @@ function routeNearest(mid,fromM){var rest=mid.slice(),seq=[],at=fromM==null?0:fr
   while(rest.length){var b=null;rest.forEach(function(s){var d=Math.abs(s.m-at),bd=b?Math.abs(b.m-at):Infinity;if(d<bd-E||Math.abs(d-bd)<=E&&b&&s.idx<b.idx)b=s});seq.push(b);rest.splice(rest.indexOf(b),1);at=b.m}return seq}
 /* the stops blocked now (ctx.blocked {id: until ms}, ctx.now), in the author's order; a stop the visitor chose is never held back */
 function routeBlockedOf(left,ctx){var b=ctx.blocked||{},now=ctx.now||0;return left.filter(function(s){return b[s.id]&&b[s.id]>now&&s.id!==ctx.force}).sort(function(a,c){return a.idx-c.idx})}
-/* ----- Fitting the time left (round P10.2, call 121 c; study _4.5.1 §4.2 rule 6; Unity, PROPOSED: RoutePlanner.Fit) ----- */
-/* a stop's worth for the drop (the study's value): its level (1: 3, 2: 2, 3: 1), +1 for one of the visitor's interests, +0.5 if never
-   seen on an earlier visit */
-function routeValue(level,interest,seenBefore){return({1:3,2:2,3:1}[level]||1)+(interest?1:0)+(seenBefore?0:0.5)}
+/* ----- a place's worth inside one importance number (round P10.7t; study _4.6.1 V3, _4.7 §6.6): its level's rank sorts first (the fill
+   reads it apart); then one of the visitor's interests (+1: the place's interests, the roll-up of its blocks'), then never seen (+0.5) ----- */
+function routeValue(rank,interest,seenBefore){return(interest?1:0)+(seenBefore?0:0.5)}
 function routeById(stops){var o={};(stops||[]).forEach(function(s){o[s.id]=s});return o}
-/* a plan's seconds: each stop's telling at its budget's length, each link's line, the walks (metres at the pace from where the visitor
-   stands, or the length's token when the scale is not verified) */
-function routeFitSecs(ids,budget,ctx){var by=routeById(ctx.stops),t=0,pace=ctx.pace||ROUTE_FLEX.pace;ids.forEach(function(id,i){var s=by[id],sec=s.secs||{};t+=+(sec[budget[id]]!=null?sec[budget[id]]:sec[ctx.len])||0;
-    if(i)t+=(+ctx.linkS||0)+(ctx.walkTok!=null?+ctx.walkTok:Math.abs(by[ids[i-1]].m-s.m)/pace);else if(ctx.here!=null&&ctx.walkTok==null)t+=Math.abs(ctx.here-s.m)/pace});return t}
-/* the plan made to fit the time left (ctx.left, s, or null: no limit) and the visit length's cap (ctx.cap, stops at most, or null).
-   ctx {stops (the planner's stops: id, idx, m, role, secs {quick, classic, deep}, value), len, left, cap, kind, here, pace, linkS (a link
-   line's seconds), walkTok (a link's walk when the scale is not verified, else null), noDrop (the visitor kept every stop), and
-   routeOrder's own}. (a) it fits: nothing changes. (b) shrink first: the stop of lowest value lowers its telling one length (Deep, then
-   Classic, then Quick), then the next, until it fits. (c) then drop, for list and open routes only: the stop not pinned with the lowest
-   value per second (its telling plus the walk its removal saves) leaves, the order is solved again, until it fits; the stops dropped are
-   OFFERED by the runner ("For next time: ..."), never silent. (d) a story never drops: over says by how much. The cap drops first (no
-   shrink helps it). The floor (call 126 b): however late the visitor is, the time left is never taken below ctx.floor (s: the visit's
-   Quick plan), so a short, whole route is always offered; the last stop is never dropped either way.
-   Returns {order, budget {id: length}, dropped [ids], over (s), secs} */
-function routeFit(order,ctx){var by=routeById(ctx.stops),ids=order.slice(),budget={},dropped=[],kept=ctx.kind==="kept",cap=ctx.cap!=null&&ctx.cap>0?ctx.cap:null,left=ctx.left!=null?Math.max(0,ctx.left,+ctx.floor||0):null;
-  ids.forEach(function(id){budget[id]=ctx.len});var secs=function(){return routeFitSecs(ids,budget,ctx)},timeOk=function(){return left==null||secs()<=left+1e-6},capOk=function(){return cap==null||ids.length<=cap};
-  var pinned=function(id){var r=(by[id]||{}).role;return r==="opens"||r==="finale"||r==="both"};
-  // never the last stop: a route that keeps nothing is no route (the visitor still has the stop in front of them)
-  var drop=function(){if(ids.length<2)return false;var best=null,bs=Infinity,all=secs();ids.forEach(function(id){if(pinned(id))return;var s=by[id],rest=ids.filter(function(x){return x!==id}),
-      saved=Math.max(0,all-routeFitSecs(rest,budget,ctx)),sc=(+s.value||1)/Math.max(1,saved);if(sc<bs-1e-9||Math.abs(sc-bs)<=1e-9&&best&&s.idx>by[best].idx){bs=sc;best=id}});
-    if(!best)return false;dropped.push(best);var r=routeOrder(ids.filter(function(x){return x!==best}).map(function(x){return by[x]}),ctx);ids=r.order;return true};
-  // the cap first: a long route at a short length keeps its most valuable stops
-  while(!kept&&!ctx.noDrop&&!capOk())if(!drop())break;
-  // shrink: the lowest value first, the later stop first on a tie, one length at a time
-  while(!timeOk()){var c=ids.filter(function(id){return ROUTE_LENS.indexOf(budget[id])>0}).sort(function(a,b){return(+by[a].value||1)-(+by[b].value||1)||by[b].idx-by[a].idx})[0];if(!c)break;budget[c]=ROUTE_LENS[ROUTE_LENS.indexOf(budget[c])-1]}
-  while(!kept&&!ctx.noDrop&&!timeOk())if(!drop())break;
-  var t=secs();return{order:ids,budget:budget,dropped:dropped,over:left==null?0:Math.max(0,t-left),secs:t}}
 /* ----- The measured pace (round P10.2; study _4.5.1 §5: never a setting) ----- */
 /* the visitor's walking pace (m/s) from their real walks between stops [{m, s}] (a walk under 1 m or with no time is not counted): the
    metres over the seconds, kept between 0.25 and 1.5 m/s; 0.5 m/s until one walk is measured */
@@ -203,14 +201,14 @@ function routeCutState(run){var k=run.kept>0?run.heard/run.kept:0;if(run.show&&k
 /* a copy of a route's state (rs: a route's state, never a guide step's) */
 function routeCopy(rs){rs=rs||{};return{id:rs.id,ver:rs.ver,len:rs.len,done:(rs.done||[]).slice(),skipped:(rs.skipped||[]).slice(),partial:Object.assign({},rs.partial||{}),at:rs.at||null,
   phase:rs.phase||"stop",order:(rs.order||[]).slice(),paused:rs.paused||null,held:rs.held||null,t0:rs.t0||0,t:rs.t||0,why:rs.why||"",plans:rs.plans||0,cut:rs.cut||null,last:rs.last||null,
-  blocked:Object.assign({},rs.blocked||{}),dropped:(rs.dropped||[]).slice(),budget:Object.assign({},rs.budget||{}),keepAll:!!rs.keepAll,laterOffered:(rs.laterOffered||[]).slice(),over:rs.over||0,secs:rs.secs||0}}
+  blocked:Object.assign({},rs.blocked||{}),out:(rs.out||[]).slice(),laterOffered:(rs.laterOffered||[]).slice()}}
 /* the one state machine (rule 9): st the state, ev {type, id, run, here, s, how, kind}, ctx {stops (the planner's, all), kind, here,
    now, pace, hubM}. It plans only on start, stopEnded, stopCut, jump, skip, detourEnded, continue, a walk past the next stop (moved) and
-   a long dwell on another stop of the route; never on pause, resume, detour, walk-off or stopped; round P10.2: also on blocked, unblocked (a crowd in front, C6) and keepAll (the visitor
-   kept the stops the time would drop); with ctx.fit the plan is made to fit the time left (routeFit) */
+   a long dwell on another stop of the route; never on pause, resume, detour, walk-off or stopped; round P10.2: also on blocked and unblocked
+   (a crowd in front, C6). Round P10.7t: nothing is ever cut or dropped for time (the visitor's time is theirs) */
 function routeReduce(st,ev,ctx){var s=routeCopy(st),now=ctx.now||0,re=false,force=null,stops=ctx.stops||[],by=function(id){return stops.filter(function(x){return x.id===id})[0]||null};
   s.t=now;switch(ev.type){
-    case"start":s.done=[];s.skipped=[];s.partial={};s.held=null;s.paused=null;s.cut=null;s.last=null;s.t0=now;s.phase="stop";s.blocked={};s.dropped=[];s.keepAll=false;s.laterOffered=[];re=true;break;
+    case"start":s.done=[];s.skipped=[];s.partial={};s.held=null;s.paused=null;s.cut=null;s.last=null;s.t0=now;s.phase="stop";s.blocked={};s.laterOffered=[];re=true;break;
     case"stopEnded":if(s.done.indexOf(ev.id)<0)s.done.push(ev.id);delete s.partial[ev.id];s.last=ev.id;re=true;break;
     case"stopCut":var cs=routeCutState(ev.run||{});s.cut={id:ev.id,state:cs};s.last=ev.id;
       if(cs==="done"){if(s.done.indexOf(ev.id)<0)s.done.push(ev.id);delete s.partial[ev.id]}else if(cs==="partial")s.partial[ev.id]={step:(ev.run||{}).step||null,k:(ev.run||{}).k||0,t:now};else delete s.partial[ev.id];re=true;break;
@@ -226,28 +224,21 @@ function routeReduce(st,ev,ctx){var s=routeCopy(st),now=ctx.now||0,re=false,forc
     case"moved":var nx=by(routeNext(s)),pv=by(s.last);if(s.phase==="link"&&nx&&ctx.here!=null){var d=pv?Math.sign(nx.m-pv.m):0;if(d&&(ctx.here-nx.m)*d>ROUTE_FLEX.past_m)re=true}break;
     case"blocked":s.blocked[ev.id]=now+ROUTE_FLEX.blocked_s*1000;re=true;break;
     case"unblocked":delete s.blocked[ev.id];re=true;break;
-    case"keepAll":s.keepAll=true;re=true;break;
     case"laterOffered":if(s.laterOffered.indexOf(ev.id)<0)s.laterOffered.push(ev.id);break;
     case"dwell":if((ev.s||0)>=ROUTE_FLEX.pivot_s&&ev.id!==routeNext(s)&&routeLeft(stops,s).some(function(x){return x.id===ev.id})){force=ev.id;re=true}break}
   if(!re)return s;
   // where the visitor stands: the camera's place, else the stop just played (no camera: the rest view)
   var here=ctx.here!=null?ctx.here:s.last&&by(s.last)?by(s.last).m:null,oc=Object.assign({},ctx,{here:here,force:force,blocked:s.blocked,now:now}),r=routeOrder(routeLeft(stops,s),oc);
   s.order=r.order;s.why=r.why;s.cost=r.cost;s.walkM=r.walkM;s.plans++;s.at=r.order[0]||null;
-  // round P10.2: the plan made to fit the time left and the length's cap (ctx.fit: rule 6); a stop the visitor chose is never dropped
-  if(ctx.fit){var f=routeFit(r.order,Object.assign({},oc,ctx.fit,{stops:stops.map(function(x){return x.id===force?Object.assign({},x,{role:x.role||"opens"}):x}),noDrop:s.keepAll||ctx.fit.noDrop}));
-    s.order=f.order;s.budget=f.budget;s.dropped=f.dropped;s.over=f.over;s.secs=f.secs;s.at=f.order[0]||null}
   if(ev.type==="start")s.phase=s.at?"stop":"end";else if(ev.type==="stopEnded"||ev.type==="jump"||ev.type==="continue"||ev.type==="stopCut"||ev.type==="detourEnded")s.phase=s.at?"link":"end";return s}
 
-/* ----- round P10.4 (call 129 d; study _4.5 E1, §5.1, Q1 a; _4.5.1 §4.2 "Late joiner", §4.3 step 3): the welcome's doors, the late joiner
-   and the visit's clock (pure; Unity, PROPOSED: WallWelcome, VisitClock) ----- */
+/* ----- round P10.4 (call 129 d; study _4.5 E1, §5.1, Q1 a): the welcome's doors and the visit's clock (pure; Unity, PROPOSED: WallWelcome,
+   VisitClock). Round P10.7t: the late joiner retired (no visit minutes to be late against; the finish times inform instead) ----- */
 /* the welcome's doors in their order: the recommended one first. o: {saved: {n, m} (a route kept: stop n of m) or null, play, watch (the
    author's doors; Off leaves them out), playReady (a game plays: else Play says a gentle "soon"), min (the tour's honest minutes)}.
    A route kept: Continue the tour (stop n of m) first, Start again beside it; else Take the tour. Then Play, Watch the wall, and Just look
    around, always last (it is the visit's free exploring) */
 function welcomeDoors(o){o=o||{};var out=o.saved?[{k:"continue",n:o.saved.n,m:o.saved.m},{k:"again",beside:true}]:[{k:"tour",min:o.min||0}];
   if(o.play!==false)out.push({k:"play",soon:!o.playReady});if(o.watch!==false)out.push({k:"watch"});out.push({k:"look"});return out}
-/* the late joiner: the visit's clock has run past its share (less than half the visit length's minutes left), so the start line says the
-   time left honestly; null when not late or the time left is unknown */
-function routeLate(left,minutes){if(left==null||!(minutes>0))return null;return left<minutes*60*ROUTE_FLEX.late_share?{min:Math.max(1,Math.round(left/60))}:null}
 /* the visit's clock (ms): the welcome starts it (a new visit); a route starts it only when nothing has (a page opened mid-visit) */
 function visitClock(t0,ev,now){return ev==="welcome"?now:t0||now}

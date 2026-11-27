@@ -1,0 +1,54 @@
+/* The visit's time and the experience's Depth (round P10.7t, calls 143, 145, 147 a; study _4.6.1 V1-V4, V8, V9, §6.2; _4.7 §6.6; Unity,
+   PROPOSED: VisitDepth (the start's length as the experience's Depth), RouteTimeEstimator, InterestRollup, the POI Editor's passive times).
+   - The Depth (Quick, Normal, Deep; the code key classic stays) the visitor picks at the start (Choose), in Settings or on the scope bar
+     sets the whole experience, not only a tour: which places show (by their level's rank) and which blocks inside them (by importance).
+     It always prepares more than asked (App › 1.1's declarations, D.app.depth): a card shows the blocks of its Depth and keeps the next
+     importances (+2 by default) one tap away (More about this place); the places of the next hierarchy level (+1) show too.
+   - A place's told steps in routeUnits' shape (vtSteps: every importance, the audience and Never applied), its three real times
+     (vtPlaceTimes) and its interests (placeInterests: its blocks' interests rolled up by their seconds, world/places.js interestRollup).
+   - The real times the start and Settings show: the wall tour's three references (vtLevelMins). */
+/* a Depth level's places and blocks: th the importance it tells; imp the importance its cards keep one tap away; rank the hierarchy rank its
+   places go to (99: all), with the extra level(s) prepared */
+function depthOf(len){var t=(D.app.times||{})[len]||{},dp=D.app.depth||{},th=depthTh(len),r=+t.places>0?+t.places:LEVEL_RANK_NONE;
+  return{th:th,imp:Math.min(10,th+Math.max(0,+dp.extraImp||0)),rank:r,rankPrep:r>=LEVEL_RANK_NONE?LEVEL_RANK_NONE:r+Math.max(0,+dp.extraLevels||0)}}
+/* a place shown at a Depth: its level's rank within the Depth's places and the prepared level(s) (core/scope.js scopeTagsOff asks it) */
+function depthPlaceOk(p,len){var d=depthOf(len);return levelRank(p)<=d.rankPrep}
+/* ----- the card's More about this place: the blocks past the Depth but prepared, one tap away (per card, for this visit) ----- */
+ui.cardMore={};
+function cardMoreOn(){return!!ui.cardMore[ui.m&&ui.m.poi||"painting"]}
+/* a card block or story row shown on the card now: its Depth's, or a prepared one once More is open */
+function cardItemShown(it,ctx){if(scopeShown(it,ctx))return true;if(!it||!scopeShown(it,ctx,{noImp:true}))return false;return cardMoreOn()&&scopeImp(it)<=depthOf(ctx.length).imp}
+/* how many prepared blocks the card keeps one tap away */
+function cardMoreCount(ctx){var d=depthOf(ctx.length);return(D.poi.card||[]).filter(function(b){var n=scopeImp(b);return n>d.th&&n<=d.imp&&scopeShown(b,ctx,{noImp:true})}).length}
+/* ----- a place's told steps, its times, its interests ----- */
+/* a card's told steps for the planner (world/wall-route.js rtInfos at Deep: every importance; its audience and Never) */
+function vtSteps(card,place,ctx){return rtInfos(card,place,Object.assign({},ctx||scopeNow(),{length:"deep"}))}
+/* a place's three references and its minimum (s), its own telling only (no frame): {min, quick, classic, deep, n} */
+function vtPlaceTimes(card,place,ctx){var u=routeUnits(vtSteps(card,place,ctx),place.id,0),o=routeFillOrder(u,{});return routeLevelTimes(o,0,DEPTH_LEVELS)}
+/* a place's interests: the roll-up of its blocks' and steps' interests, by their seconds (_4.7 §6.6) */
+function placeInterests(p){if(!p||!p.card||!POINTS[p.card])return[];var pt=pointOf(p.card),items=[];
+  rtStepsOf(p.card).forEach(function(st){var it=rtItem(st,pt),tg=(st.topics||[]).concat(it?D.wall.tags[(/^b:/.test(st.ref)?"b:":"r:")+it.id]||[]:[]);if(tg.length)items.push({interests:tg,secs:rtSecs(rtText(st,pt))})});
+  return interestRollup(items).map(function(x){return x.id})}
+/* the wall tour's three references in minutes, for the start's question and Settings (about, at least 1) */
+function vtLevelMins(){var r=D.wall.routes&&D.wall.routes[0];if(!r||LAB.wall!=="lisbon"&&!rtStops(r).length)return{quick:1,classic:1,deep:1};var lv=rtPlan(r,{level:"classic"}).levels;
+  return{quick:rtMin(lv.quick),classic:rtMin(lv.classic),deep:rtMin(lv.deep)}}
+/* ----- the Editor's passive times (round P10.7t, study V9): the open place's told steps at the scope bar's language and audience, made
+   once a draw ----- */
+var VT_ED=null;on("renderEditor.before",function(){VT_ED=null});
+function vtEdSteps(){if(VT_ED)return VT_ED;var card=ui.m&&ui.m.poi||"painting",p=pointPlace(card)||{id:card},at=scopeBarAt(),inf=[];
+  try{inf=vtSteps(card,p,{lang:at.lang,audience:at.audience,length:"deep"})}catch(e){inf=[]}var by={},ref={},pt=pointOf(card);
+  inf.forEach(function(s){var st=byId(rtStepsOf(card),s.id),t=Math.round(s.secs+(s.ask?ROUTE_ASK_S:0)+(s.after||0));by[s.id]=t;if(st&&st.ref)ref[st.ref]=(ref[st.ref]||0)+t});
+  return VT_ED={inf:inf,by:by,ref:ref,card:card,place:p}}
+function vtRefSecsLabel(ref){var v=vtEdSteps().ref[ref];return v?v+" s":""}
+function vtStepSecsLabel(id){var v=vtEdSteps().by[id];return v?v+" s":""}
+function vtSecsMin(s){s=Math.round(s);return s<60?s+" s":Math.floor(s/60)+" min"+(s%60?" "+("0"+s%60).slice(-2):"")}
+/* the Guide script's head: "This place tells: shortest 12 s · Quick 1 min 44 · Normal 2 min 27 · Deep 3 min", a thin bar of its blocks in
+   their groups' colours, its level (its importance), its interests (the roll-up), and the passive checks */
+function vtPlaceHead(){var E=vtEdSteps(),u=routeUnits(E.inf,E.place.id,0);if(!u.length)return"";var lv=routeLevelTimes(routeFillOrder(u,{}),0,DEPTH_LEVELS),tot=u.reduce(function(a,x){return a+x.t},0)||1,
+    h1=u.filter(function(x){return x.imp===1&&!x.of}).length,pl=E.place&&E.place.level?E.place:null,ints=pl?placeInterests(pl):[],chk=[];
+  if(!h1)chk.push("it has no 1: its shortest telling is only its entry line");else if(h1>2)chk.push("it has "+h1+" hearts (importance 1): its shortest telling is long");
+  E.inf.forEach(function(s){var st=byId(rtStepsOf(E.card),s.id);if(st&&st.ans){var a=E.inf.filter(function(x){return x.id===st.ans})[0];if(a&&a.imp>s.imp)chk.push("the quiz ("+s.imp+") asks about a block at "+a.imp+": it would be kept without its answer")}});
+  return'<div class="note vt-head"><b>This place tells:</b> shortest '+vtSecsMin(lv.min)+' · '+LENGTH_NAMES.quick+' '+vtSecsMin(lv.quick)+' · '+LENGTH_NAMES.classic+' '+vtSecsMin(lv.classic)+' · '+LENGTH_NAMES.deep+' '+vtSecsMin(lv.deep)+
+    (pl?' · its level <span class="tagchip">'+levelRank(pl)+' · '+esc(L((placeLevel(pl)||{}).name||""))+'</span>':"")+
+    '<span class="vt-bar" aria-hidden="true">'+u.map(function(x){return'<i class="kimp--'+depthLevelOf(x.imp)+'" style="flex:'+(x.t/tot).toFixed(3)+'"></i>'}).join("")+'</span>'+
+    (ints.length?'<span class="sub">Interests: '+esc(ints.map(lensName).join(" · "))+'</span>':"")+(chk.length?'<span class="vt-chk">⚠ '+esc(chk.join(" · "))+'</span>':"")+'</div>'}

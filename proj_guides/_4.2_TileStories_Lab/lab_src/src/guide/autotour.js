@@ -106,8 +106,8 @@ on("lang.packs",function(R){var NEVER=/(?!)/;
   R.add("at.numw",AT_NUMW,{},"numbers in words");R.add("at.ref",AT_REF,NEVER,"a year after before or after");
   R.add("at.this",{en:[],pt:[[/\b([Dd])e este\b/g,"$1este"],[/\bem este\b/g,"neste"],[/\bEm este\b/g,"Neste"]]},[],"a preposition joined to this");
   R.add("at.decadeYear",{en:false,pt:true},false,"a decade read by its year");R.add("at.linkWords",{en:"",pt:" deste neste"},"","the link words' joined forms")});
-/* a tour's seconds at a voice's speed: each line's words at 170 a minute, and 0.7 s between lines (stepSecs' rule for a line not recorded) */
-function atSecs(texts,speed){return texts.reduce(function(a,t){return a+Math.max(1,atWords(t))*60/(170*(speed||1))+.7},0)}
+/* a tour's seconds at a voice's speed: each line by the one estimator (services/voice.js lineSecs: its rendered words, else 170 a minute) */
+function atSecs(texts,speed){return texts.reduce(function(a,t){return a+lineSecs(t||" ",speed||1)},0)}
 function atMins(secs){return Math.max(1,Math.ceil(secs/60-.15))}
 /* a story row's words, in one language: a paragraph, a heading, a before and after, or what it shows (its short title, its text, a caption) */
 function atRowSays(r,lang){var x=function(o){var t=wordIn(o,lang);return typeof plainTerms==="function"?plainTerms(t):t};

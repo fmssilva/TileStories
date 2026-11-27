@@ -117,14 +117,16 @@ function ownStrip(){return '<div class="ownstrip" style="height:24px;background:
 on("cardScreen.before",function(){ui._gseen={}});
 on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   h=null;
-  var secs=d.querySelectorAll(".gsec[data-ref]"),runs=cardRuns(),total=D.poi.card.length,pages=D.card.cardCfg.layout==="pages";
+  // round P10.7t: Next up counts only the blocks the visitor's Depth shows (a section whose blocks are all past it, or behind More, is skipped)
+  var cx0=scopeNow(),shownB=D.poi.card.filter(function(b){return cardItemShown(b,cx0)}),secs=d.querySelectorAll(".gsec[data-ref]"),
+    runs=cardRuns().map(function(r){return{sec:r.sec,blocks:r.blocks.filter(function(b){return shownB.indexOf(b)>=0})}}).filter(function(r){return r.blocks.length}),total=shownB.length,pages=D.card.cardCfg.layout==="pages";
   secs.forEach(function(x,i){var sid=x.dataset.ref.slice(4),sec=secById(sid);if(!sec)return;var st=startOf(sec);
     /* the rim: on the first block under Cards (one rim, never two: D5), the block frame's rim */
     if(D.card.secCfg.look==="cards"&&D.card.secCfg.rim&&i===0){var b0=x.querySelector(".bprev");if(b0)b0.classList.add("ts-frame","ts-frame--rim")}
     var divSec=pv("D.card.secCfg.divSec");if(i>0&&D.card.secCfg.look==="open"&&divSec!=="none"&&(st==="fade"||st==="plain")){var f=effectResolve({look:divSec}),dv=document.createElement("div");dv.className="secdiv";dv.innerHTML=divSec==="own"?ownStrip():f?(f.grp==="edge"?edgeSvg(f):lineSvg(f)):"";x.parentNode.insertBefore(dv,x)}
-    if(D.card.secCfg.nextUp&&D.card.cardCfg.layout!=="accordion"){var ri=-1;runs.forEach(function(r,k){if(r.sec.id===sid&&ri<0)ri=k});var nx=runs[ri+1],nb=nx&&nx.blocks[0];
+    if(D.card.secCfg.nextUp&&D.card.cardCfg.layout!=="accordion"){var ri=-1;runs.forEach(function(r,k){if(r.sec.id===sid&&ri<0)ri=k});if(ri<0)return;var nx=runs[ri+1],nb=nx&&nx.blocks[0];
       /* Next up (Sections › Next Up): its component (components/card.js); its button's hook data-act="nextsec:<id>" */
-      x.insertAdjacentHTML("beforeend",nb?compHtml("nextUp",{eyebrow:TXT("nav_next_up"),title:L(nx.sec.name)+" · "+kindName(nb.kind),line:pages?"":fmt(TXT("nav_next_up_position"),D.poi.card.indexOf(nb)+1,total),button:{label:TXT("nav_next_button")+" ›",act:"nextsec:"+nx.sec.id}}):compHtml("nextUp",{end:TXT("nav_next_up_done")}))}});
+      x.insertAdjacentHTML("beforeend",nb?compHtml("nextUp",{eyebrow:TXT("nav_next_up"),title:L(nx.sec.name)+" · "+kindName(nb.kind),line:pages?"":fmt(TXT("nav_next_up_position"),shownB.indexOf(nb)+1,total),button:{label:TXT("nav_next_button")+" ›",act:"nextsec:"+nx.sec.id}}):compHtml("nextUp",{end:TXT("nav_next_up_done")}))}});
   var lp=d.querySelector(".card-pager");if(lp){var ids=runs.map(function(r){return r.sec.id}),k=ids.indexOf(ui.activeSec);if(k<0)k=0;var nxs=secById(ids[(k+1)%ids.length]);
     lp.outerHTML=cardPager(ids[(k-1+ids.length)%ids.length],ids[(k+1)%ids.length],'<b>'+esc(L(secById(ids[k]).name))+'</b> '+esc(fmt(TXT("nav_pager_position"),k+1,ids.length)));
     var lp2=d.querySelector(".card-pager");lp2.insertAdjacentHTML("afterend",'<div class="card-pgedge">'+compHtml("chip",{kind:"suggestion",label:L(nxs.name)+" ›",dot:"--ts-"+SEC_TOKEN_OF(nxs.colour),attrs:' data-pagesec="'+nxs.id+'"'})+'</div>')}

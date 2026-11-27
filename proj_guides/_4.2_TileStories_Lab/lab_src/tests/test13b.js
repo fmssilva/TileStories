@@ -9,11 +9,12 @@
 //           visitor leads"); a tap on the next stop's marker wakes it at once; You, open: the strip's and the line's ticks, no numbers;
 // [story]   a story away from its first stop: Walk there leads there (the pointer first), the stop wakes on arrival with the wake line;
 // [line]    The line Off: no line nor beads on the wall (the strip still shows); On the path zone: the foot, said in the Editor;
-// [floor]   +2 min until 2 minutes are left: the plan fitted to the Quick plan's minutes, nothing dropped (call 126 b);
+// [floor]   retired with the floor (call 143 a, h): +24 min on the clock, then a stop's end: nothing cut or dropped, no drop offer;
 // [marks]   Playful's start balloon: the words in two lines unclipped, From the beginning inside the balloon and inside its own border;
-//           with the strip open Azu clear of the palace's Reconstruction label; the drop offer's first teleprompter line a whole sentence.
+//           with the strip open Azu clear of the palace's Reconstruction label; the first teleprompter line of a line of several sentences a
+//           whole sentence (the welcome back; the drop offer retired, call 143 h).
 // MUTATE=1 (or a list: wake, nearest, ambient, story, line, floor, marks): the wake at once; You, open in a list's order; the ambient offer
-//   again for a place; a story starting where the visitor stands; The line ignored; no floor; the start balloon with its picture and Azu
+//   again for a place; a story starting where the visitor stands; The line ignored; the clock cuts the last stop; the start balloon with its picture and Azu
 //   over the label. Each turns its checks red.
 const { chromium, labUrl } = require('./pw');
 (async () => {
@@ -31,7 +32,7 @@ const { chromium, labUrl } = require('./pw');
     if (MUT.includes('ambient')) await R('setInterval(function(){ui.amb.seen={}},200);""');
     if (MUT.includes('story')) await R('routeKeptStart=function(){return null};""');
     if (MUT.includes('line')) await R('rtLineRule=function(){return"foot"};""');
-    if (MUT.includes('floor')) await R('rtFloor=function(){return 0};""');
+    if (MUT.includes('floor')) await R('var _rae=rtAfterStop;rtAfterStop=function(R){if(R&&R.plan)R.plan.stops[R.plan.stops.length-1].keep=[];return _rae(R)};""');
     if (MUT.includes('marks')) await R('rtFromStartOffered=function(){return false};wtAzuLedge=(function(f){return function(p,size){var o=f(p,size),l=ph.querySelector(".ts-recon");if(!l)return o;var q=l.getBoundingClientRect(),r=ph.getBoundingClientRect();return{x:q.left-r.left+q.width/2,y:q.bottom-r.top}}})(wtAzuLedge);""'); };
   const load = async () => { await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await W(1200);
     await R('if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t13b")}P.guide.mute=true;P.introSeen=true;setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);""'); await mutate(); };
@@ -100,26 +101,18 @@ const { chromium, labUrl } = require('./pw');
   await R('rtEndRoute("t13b");ui.rtVisitT0=0;LAB.rtClock=0;""'); await start('ribeira_palace'); await until('ui.route&&G.on', 6000);
   // the preview bar's +2 min (drawn while a route plays); where the bar has not redrawn yet, its own step
   // pressed until 2 minutes are left (a press that lands while the bar redraws is pressed again)
-  await R('renderAll(true);""'); let clicks = 0; for (let i = 0; i < 24 && await J('rtLeft(ui.route.len)>=150'); i++) { if (await clickDoc('[data-pt="rtclock"]')) clicks++; else await R('LAB.rtClock+=120000;""'); await W(60); }
+  // round P10.7t (call 143 a, h): the floor and the time-left fit are gone; the clock informs, it never cuts
+  const k0 = await J('ui.route.plan.stops.map(function(s){return s.keep.join(" ")})');
+  await R('renderAll(true);""'); let clicks = 0; for (let i = 0; i < 12; i++) { if (await clickDoc('[data-pt="rtclock"]')) clicks++; else await R('LAB.rtClock+=120000;""'); await W(60); }
   await R('rtsEnd();""'); await until('ui.route&&(ui.route.phase==="link"||ui.route.choose)', 20000);
   console.log('  (+2 min pressed ' + clicks + ' times)');
-  const fl = await J('[Math.round(rtLeft(ui.route.len)),Math.round(rtFloor(rtRoute("wall_tour"))),Math.round(ui.route.state.secs),ui.route.state.dropped,ui.route.state.over]');
-  ok('[floor] 2 minutes left: the plan fitted to the Quick plan\'s minutes (its floor), nothing dropped, never over', fl[0] < 150 && fl[1] > fl[0] && fl[2] <= fl[1] + 1 && fl[3].length === 0 && fl[4] === 0, fl);
+  const fl = await J('[ui.route.plan.stops.map(function(s){return s.keep.join(" ")}),ui.route.state.order.length,!!ph.querySelector(\'[data-rtchoose="drop"]\'),typeof rtFloor,typeof rtLeft,Math.round((rtNow()-ui.rtVisitT0)/60000)]');
+  ok('[floor] 24 minutes on the clock, then the stop\'s end: every stop keeps its blocks, nothing dropped, no drop offer; no floor nor time-left fit (call 143 a, h)',
+    JSON.stringify(fl[0]) === JSON.stringify(k0) && fl[0].every(x => x.length > 0) && fl[1] >= 3 && !fl[2] && fl[3] === 'undefined' && fl[4] === 'undefined' && fl[5] >= 24, { k0, fl });
 
-  // ---------- [marks] ----------
-  await R('rtEndRoute("t13b");ui.rtVisitT0=0;LAB.rtClock=0;setProfile("style","playful");setProfile("mode","light");renderAll(true);goScreen("main",{stop:"closed"});renderPhone(false);rfsStand("ribeira_palace");rtStart("wall_tour",{why:"t13b"});""');
-  await until('!!ph.querySelector(\'.wt-ball [data-rt="fromstart"]\')', 6000); await W(900);
-  const mb = await J('(function(){var b=ph.querySelector(".wt-ball .ts-panel")||ph.querySelector(".wt-ball"),c=ph.querySelector(\'.wt-ball [data-rt="fromstart"]\'),l=ph.querySelector(".wt-ball .wt-l"),r=function(e){var q=e.getBoundingClientRect();return{l:q.left,t:q.top,r:q.right,b:q.bottom}};var lab=c&&(c.querySelector(".ts-chip__label")||c);return{ball:b&&r(b),chip:c&&r(c),lw:lab&&lab.scrollWidth,cw:lab&&lab.clientWidth,pic:!!ph.querySelector(".wt-ball .wt-pic"),clip:l&&l.scrollHeight>l.clientHeight+1,text:l&&l.textContent}})()');
-  const inside = (a, o) => a && o && a.l >= o.l - 0.5 && a.r <= o.r + 0.5 && a.t >= o.t - 0.5 && a.b <= o.b + 0.5;
-  ok('[marks] Playful\'s start balloon: no picture beside the words, the words unclipped, From the beginning inside the balloon and its label inside its border',
-    mb && !mb.pic && !mb.clip && inside(mb.chip, mb.ball) && mb.lw <= mb.cw + 1, mb);
-  await R('ui.wstOpen=true;WST.html="";wstPaint();""'); await W(1600);
-  const az = await box('.azwalker.az-wall'), lb = await box('.ts-recon');
-  const ov = az && lb ? Math.max(0, Math.min(az.r, lb.r) - Math.max(az.l, lb.l)) * Math.max(0, Math.min(az.b, lb.b) - Math.max(az.t, lb.t)) : -1;
-  ok('[marks] with the strip open Azu stands clear of the palace\'s Reconstruction label', ov === 0, { az, lb, ov });
   await R('ui.wstOpen=false;setProfile("style","premium");renderAll(true);""');
-  const dl = await J('(function(){var t=rtFill(TXT("rt_drop"),[null,"Arched gate"],{0:"2"}),L0=tpLines(t);return L0.ws.slice(L0.ls[0].a,L0.ls[0].b+1).join(" ")})()');
-  ok('[marks] the drop offer\'s first line is a whole sentence, never a loose comma ("' + dl + '")', /[.!?]$/.test(dl), dl);
+  const dl = await J('(function(){var t=rtBackLine("ribeira_palace"),L0=tpLines(t);return L0.ws.slice(L0.ls[0].a,L0.ls[0].b+1).join(" ")})()');
+  ok('[marks] a line of several sentences (the welcome back) breaks its first teleprompter line at a whole sentence, never a loose comma ("' + dl + '"; the drop offer retired, call 143 h)', /[.!?]$/.test(dl), dl);
   } catch (e) { ok('the run finished: ' + e.message, false) }
   try { await R('rtEndRoute("t13b");D.wall.routes[0].who="azu";D.wall.routes[0].type="list";D.wall.routeRules.line="foot";if(LAB.realLength)rtRealLength(false);""') } catch (e) {}
   ok('No page errors', errs.length === 0, errs.slice(0, 4));

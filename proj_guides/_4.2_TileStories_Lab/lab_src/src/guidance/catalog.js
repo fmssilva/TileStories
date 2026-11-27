@@ -427,7 +427,7 @@ function gdDeclareWord(k){var p="D.words.tx."+k;if(!SCOPE_FIELDS.some(function(f
 Object.keys(TXOWN).forEach(function(k){if(/^gd:i:/.test(TXOWN[k]))gdDeclareWord(k)});
 /* who and when it plays, in words, from its tags (merge P3.5b7: core/scope.js's tags; none: every visit length and audience) */
 function gdTagWords(o){var t=o&&o.tags,w=[],ls=scopeOptions("length");if(!t)return w;if(t.len==="none")return["never (its Shown is Never)"];
-  if(t.len)w.push(t.len===ls[ls.length-1]?"on "+scopeOptName("length",t.len)+" only":"from "+scopeOptName("length",t.len));
+  if(t.imp)w.push("importance "+t.imp+" (from "+scopeOptName("length",depthLevelOf(+t.imp))+")");
   if(t.aud)w.push("only for "+t.aud.map(function(a){return scopeOptName("audience",a)}).join(", "));return w}
 /* Spotlight is kept for Essential items and walkthrough steps (or it loses its force), and needs a target to cut out */
 function gdSpotOk(it){return!!it&&(it.form==="walk"||!!it.essential&&it.about!=="nothing")}
@@ -631,7 +631,7 @@ function gdBeatReadBack(it){var g=gdGroupOf(it),as=it.tags&&it.tags.aud||scopeOp
   if(it.needs)w.push("needs "+GD_NEEDS[it.needs]);if(it.pairs){var p=D.guidance.items[it.pairs];if(p)w.push("one pair with “"+p.label+"”")}
   if(it.scores)w.push("scores");if(it.game)w.push("a game (its 4 s Not now chip)");w.push(it.calm?"Calm too":"Lively only");
   w.push(it.tags&&it.tags.len==="none"?"never (its Shown is Never)":"for "+as.map(function(a){return scopeOptName("audience",a)+(a==="expert"&&it.beat==="promise"&&it.expert==="optin"?" (an opt-in)":"")}).join(", "));
-  if(it.tags&&it.tags.len&&it.tags.len!=="none")w=w.concat(gdTagWords({tags:{len:it.tags.len}}));
+  if(it.tags&&it.tags.imp&&it.tags.len!=="none")w=w.concat(gdTagWords({tags:{imp:it.tags.imp}}));
   return it.label+" · "+(g&&g.tour?"Games on the tour":"Fun › "+(g?g.name:"?"))+" · "+w.join(", ")+" · "+gdBeatHowOften(it)+" · never over a sentence, never on a Solemn point, never two seams in a row; the tour's rhythm, never Fun's visit cap."}
 
 /* ----- round 13, Don't say it! as data (research_tour_entertainment.md 5.4). Per point and per language: the word the author picked from
