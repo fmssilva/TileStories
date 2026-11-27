@@ -30,7 +30,8 @@ function rtWall(){var pl=D.wall.plane,real=!!LAB.realLength;return{plane:pl,leng
 /* ----- the route line ----- */
 var WAY={sig:"",t0:0,beads:[]};
 /* the route shown: playing, or held and still dimmed after its offer */
-function rtWayState(){var R=ui.route;if(R&&R.state)return{R:R,dim:false};if(typeof rtHeldDim==="function"&&rtHeldDim())return{R:ui.routeHeld,dim:true};return null}
+/* the route the line draws: the one playing, else a held one (dimmed), else (round P10.7d) a plan shown before Go (route.preview: My list's sheet) */
+function rtWayState(){var R=ui.route;if(R&&R.state)return{R:R,dim:false};if(typeof rtHeldDim==="function"&&rtHeldDim())return{R:ui.routeHeld,dim:true};var pv=firstAnswer("route.preview");return pv?{R:pv,dim:false}:null}
 /* the path: the stops played, then the plan; the index of the place the visitor is at (the stop playing, or the last one played) */
 function rtWayPath(R){var st=R.state,seq=st.done.concat(st.order.filter(function(id){return st.done.indexOf(id)<0})),ci=st.phase==="stop"&&st.at?seq.indexOf(st.at):st.done.length-1;return{seq:seq,ci:ci}}
 function rtWayDraw(e,now){var W=rtWayState();WAY.beads=[];if(!W||LAB.wall!=="lisbon"||rtLineRule()==="off")return;var R=W.R,st=R.state,x=e.ctx,u=1/e.sc,pl=e.pl,P=rtWayPath(R),seq=P.seq,ci=P.ci;if(seq.length<1)return;

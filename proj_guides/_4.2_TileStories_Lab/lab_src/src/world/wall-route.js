@@ -43,7 +43,9 @@ COMP["exp:route"]=["Experiences","Routes"];
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.routes\\.|"));
 
 /* ----- the record and its plan ----- */
-function rtRoute(id){return byId(D.wall.routes,id)}
+/* round P10.7d: the visitor's own route is not the author's: it joins through routes.visitor (world/route-mine.js), so rtRoute("mine") works
+   everywhere a route is read */
+function rtRoute(id){return byId(D.wall.routes,id)||firstAnswer("routes.visitor",id)||null}
 /* a route's stops: the automatic one's from the places (the cards the Lab has), a written one's its own */
 function rtStops(r){return!r?[]:r.from==="places"?routeFromPlaces(D.wall.pois,function(c){return!!POINTS[c]}):(r.stops||[])}
 /* the Depth level a route plays at: the visitor's */
@@ -54,7 +56,7 @@ function rtFill(t,names,nums){(names||[]).forEach(function(n,i){if(n!=null)t=nam
 /* the seconds a line takes at the voice's speed (the one estimator, services/voice.js lineSecs) */
 function rtSecs(t){return t?lineSecs(t,guideSpeed()):0}
 /* the entry at stop i (the route's start at the first, else the arrival), the exit after it (the link to `to`, else the route's end) */
-function rtEntryLine(stops,i,min){var p=placeById(stops[i].place);if(!i)return rtFill(TXT("rt_start"),[null,null,rtName(stops[0].place)],{0:fmtNum(stops.length),1:fmtNum(min||1)});
+function rtEntryLine(stops,i,min,n){var p=placeById(stops[i].place);if(!i)return rtFill(TXT("rt_start"),[null,null,rtName(stops[0].place)],{0:fmtNum(n||stops.length),1:fmtNum(min||1)});
   return rtFill(TXT("rt_arrive"),[rtName(p.id)],{1:p?L(p.summary):""})}
 function rtLinkLine(from,to){var a=placeById(from),b=placeById(to);return rtFill(TXT("rt_link_"+routeLinkDir(a,b)),[rtName(to)])}
 function rtExitLine(stops,i,to){return to!=null&&to<stops.length?rtLinkLine(stops[i].place,stops[to].place):rtFill(TXT("rt_end"),null,{0:fmtNum(stops.length)})}
@@ -79,18 +81,26 @@ function rtInfos(card,place,ctx){var pt=pointOf(card);return rtStepsOf(card).fil
     scene:sc&&sc.len?{quick:+sc.len.quick||0,classic:+sc.len.classic||0,deep:+sc.len.deep||0}:null,more:dp>0?{imp:scopeMoreImp(/^b:/.test(st.ref||"")&&it&&!st.more?it:st),secs:dp}:null}})}
 /* a step's deeper part (Tell me more, guide/tell-more.js: a written step's More, else what the card's tour left out), in seconds */
 function rtDeepSecs(st,ctx){if(!D.guide.tmOn||typeof tmDeepOf!=="function")return 0;var d=tmDeepOf(st,ctx&&ctx.lang);return d&&d.text?rtSecs(d.text):0}
-/* the route planned for what the visitor wants (want: {level}, {target} s or {notch}; a level's name alone is {level}), at the phone's
-   language and audience; each plan is made once for what it is made from. The stops' worth for the fill: each place's rank and value */
+/* the route planned for what the visitor wants (want: {level}, {target} s or {notch}; a level's name alone is {level}; round P10.7d: want.out
+   the places the visitor took out with the place bar, which tell nothing and walk nothing), at the phone's language and audience; each plan
+   is made once for what it is made from. The stops' worth for the fill: each place's rank and value */
 var RT_MEMO={};
 function rtPlan(r,want){if(typeof want==="string"||want==null)want={level:want||rtLen()};var stops=rtStops(r),ctx=Object.assign(scopeNow(),{length:"deep"}),key;
   try{key=JSON.stringify([r.id,want,ctx.lang,ctx.audience,guideSpeed(),stops,ui.m&&ui.m.poi,D.tour.tours,D.tour.guideSteps,ui.fullSteps,D.words.tx.rt_start,rtWall(),r.roles,D.words.tx.rt_arrive,D.wall.pois.map(function(p){return[p.id,p.summary,p.name,p.level]}),D.wall.levels,D.guide.tmOn,rtPaceNow(),cameraOn(),P.profile.interests,D.wall.tags])}catch(e){key=""}
   if(key&&RT_MEMO[key])return RT_MEMO[key];
+  var mk=function(min){return routePlan(stops,want,rtPlanOpts(r,stops,want.out,min,ctx))};
+  // the start line says the minutes: planned once with a guess, then with the minutes it came to
+  var p=mk(1);p=mk(p.min);p.stops.forEach(function(s,i){s.ctx=ctx;s.i=i});if(key){if(Object.keys(RT_MEMO).length>40)RT_MEMO={};RT_MEMO[key]=p}return p}
+/* the planner's options for stops in a given order (rtPlan's, and round P10.7d's refill of the places to come in the order they play):
+   each stop's told steps, its entry and exit lines, its walk, its worth; out the places taken out (they tell and walk nothing); min the
+   minutes the start line says */
+function rtPlanOpts(r,stops,out,min,ctx){ctx=ctx||Object.assign(scopeNow(),{length:"deep"});out=out||[];
   // the walk: the measured metres at the visitor's pace once the wall's scale is verified, else 12 s a link (ROUTE_FLEX.walk_s); no camera: none
   var w=rtWall(),ps=rtPS(r,stops),pc=rtPaceNow(),cam=cameraOn(),walk=function(i){return!cam?0:w.verified&&ps[i+1]?routeWalkSecs(ps[i+1].m-ps[i].m,pc):null},vals={};
   stops.forEach(function(s){var p=placeById(s.place);vals[s.place]={rank:levelRank(p),value:rtValue(p)}});
-  var mk=function(min){return routePlan(stops,want,{th:DEPTH_LEVELS,vals:vals,steps:function(st){return rtInfos(st.card,placeById(st.place),ctx)},entry:function(i){return rtSecs(rtEntryLine(stops,i,min))},link:function(i){return rtSecs(rtExitLine(stops,i,i+1))},walk:walk})};
-  // the start line says the minutes: planned once with a guess, then with the minutes it came to
-  var p=mk(1);p=mk(p.min);p.stops.forEach(function(s,i){s.ctx=ctx;s.i=i});if(key){if(Object.keys(RT_MEMO).length>40)RT_MEMO={};RT_MEMO[key]=p}return p}
+  var isOut=function(i){return out.indexOf(stops[i].place)>=0},nIn=stops.length-stops.filter(function(s,i){return isOut(i)}).length;
+  return{th:DEPTH_LEVELS,vals:vals,steps:function(st,i){return isOut(i)?[]:rtInfos(st.card,placeById(st.place),ctx)},entry:function(i){return isOut(i)?0:rtSecs(rtEntryLine(stops,i,min,nIn))},
+    link:function(i){return isOut(i)?0:rtSecs(rtExitLine(stops,i,i+1))},walk:function(i){return isOut(i)?0:walk(i)}}}
 
 /* ----- the flexible plan (round P10.1): the planner's stops, where the visitor stands, the words that say the plan ----- */
 function rtNow(){return Date.now()+(+LAB.rtClock||0)}
@@ -118,7 +128,7 @@ function rtSide(ps,a,b){var x=ps.filter(function(s){return s.id===a})[0],y=ps.fi
 function rtDirWord(d){return TXT(d<0?"rt_dir_left":"rt_dir_right")}
 /* the start line for a plan (order: the places in turn): From the beginning's own; the author's order from its first place, the P10.0 line;
    else "You're right by {first}, so let's begin here" and, with places on both sides, "{second} is just behind you, then we'll walk {way}" */
-function rtStartWords(r,stops,order,why,min,fromStart){var n=fmtNum(stops.length),m=fmtNum(min||1),ps=rtPS(r,stops),f=order[0];if(!f)return"";
+function rtStartWords(r,stops,order,why,min,fromStart){var n=fmtNum(order.length||stops.length),m=fmtNum(min||1),ps=rtPS(r,stops),f=order[0];if(!f)return"";
   if(fromStart)return rtFill(TXT("rt_from_start"),[null,null,rtName(f)],{0:n,1:m});
   if(order.length<2||f===stops[0].place&&why==="in order")return rtFill(TXT("rt_start"),[null,null,rtName(f)],{0:n,1:m});
   var d1=rtSide(ps,f,order[1]),both=order.slice(2).some(function(id){return rtSide(ps,f,id)!==d1});
@@ -141,12 +151,16 @@ function rtStopNow(){var R=ui.route;return!!R&&R.i>=0&&(ui.m&&ui.m.poi||"paintin
    (the Editor's Play it on the wall only: the Lab's stand-in for walking there) */
 function rtStart(id,o){o=o||{};var r=rtRoute(id);if(!r)return false;var stops=rtStops(r);if(!stops.length)return false;var notice=rtChangedNotice(id);rtEndRoute("a new route");if(G.on)stopTour();tapClose();rtListClose(true);
   if(LAB.wall!=="lisbon")setWall("lisbon");if(ui.view!=="main"||ui.stop!=="closed")goScreen("main",{stop:"closed"});var len=rtLen();ui.rtVisitT0=visitClock(ui.rtVisitT0,"route",rtNow());
-  ui.route={id:id,len:len,plan:rtPlan(r,{level:len}),stops:stops,i:-1,phase:"stop",why:o.why||"",from:o.from||"",notice:notice};var R=ui.route;
-  var ctx=rtCtx(R,o.from==="start"?rtPS(r,stops)[0].m:rtHere());R.state=routeReduce({id:id,ver:rtVer(r,stops),len:len},{type:"start"},ctx);
+  // round P10.7d: what the visitor picked for this route (its time and the places taken out: world/time-panel.js), else its Depth level
+  var want=rtWant(id,len);
+  ui.route={id:id,len:len,plan:rtPlan(r,want),want:want,stops:stops,i:-1,phase:"stop",why:o.why||"",from:o.from||"",notice:notice};var R=ui.route;
+  var ctx=rtCtx(R,o.from==="start"?rtPS(r,stops)[0].m:rtHere());R.state=routeReduce({id:id,ver:rtVer(r,stops),len:len,out:(want.out||[]).slice()},{type:"start"},ctx);
   if(o.at!=null){R.state=routeReduce(R.state,{type:"jump",id:stops[Math.max(0,Math.min(stops.length-1,+o.at))].place},ctx);R.state.phase="stop"}
   var k=rtIdx(R,R.state.at);if(o.pose&&cameraOn())rtPoseAt(stops[k].place);emit("route.started",id);rtLog("route_started",R,rtName(stops[k].place)+", about "+rtMinNow(R)+" min");
   // round P10.3: the visitor leads, or a story starts away from its first stop: route.begin (world/route-lead.js) answers; else Azu's first stop
   if(o.at!=null||firstAnswer("route.begin",R,k,o)!==true)rtGo(k);return true}
+/* what the visitor wants of a route (round P10.7d): the time panel's pick (route.want: a target and the places out), else the Depth level */
+function rtWant(id,len){return pipe("route.want",{level:len||rtLen()},id)}
 /* a stop begins: its place's tour, as On tap's Tour starts it */
 function rtGo(k){var R=ui.route,st=R.stops[k],pt=R.state.partial[st.place],from=null;R.i=k;R.saidLink=null;R.phase="stop";R.next=null;R.starting=true;R.cutRun=null;R.resumed=null;R.state.at=st.place;R.state.phase="stop";
   // a stop cut earlier (routeCutState: partial): within 2 min back to its sentence (guide/controls.js's G.startWord), later "Where we were: …" first
@@ -239,12 +253,13 @@ on("pointers.list",function(out){var w=ui.wt;if(!w||!w.link)return out;return ou
 
 /* ----- a jump to any stop: the Mini's Stops, the route's list ----- */
 on("dock.miniCtl",function(h,o){if(!rtOn()||!G.on)return h;return h+dkIB("gd-mc rt-listb"+(o||""),{icon:"route",aria:TXT("rt_stops"),attrs:' data-rt="list" aria-expanded="'+!!ui.route.list+'"'})});
-/* each stop the one place row (world/places.js placeRow, round P10.7b): numbered, its minutes as its line, Here on the stop it is at */
-function rtListHtml(){var R=ui.route,rows=R.stops.map(function(s,k){var p=placeById(s.place),nm=rtName(s.place),ps=R.plan.stops?R.plan.stops[k]:null;
-    return placeRow(p,{num:k+1,line:ps?fmt(TXT("guide_duration"),fmtNum(Math.max(1,Math.round(ps.secs/60)))):"",badge:k===R.i?compHtml("badge",{text:TXT("rt_here")}):"",chev:k!==R.i,
-      attrs:' data-rtjump="'+k+'" tabindex="0" aria-label="'+esc(rtFill(TXT("rt_go"),[nm]))+'"'})});
+/* each stop the one place row (world/places.js placeRow, round P10.7b): numbered, its minutes as its line, Here on the stop it is at; round
+   P10.7d: a place the visitor took out says so and has no minutes; the time left heads the list (route.listHead, world/time-panel.js) */
+function rtListHtml(){var R=ui.route,ot=(R.state&&R.state.out)||[],rows=R.stops.map(function(s,k){var p=placeById(s.place),nm=rtName(s.place),ps=R.plan.stops?R.plan.stops[k]:null,out=ot.indexOf(s.place)>=0;
+    return placeRow(p,{num:k+1,line:out?TXT("vt_out_row"):ps?fmt(TXT("guide_duration"),fmtNum(Math.max(1,Math.round(ps.secs/60)))):"",badge:k===R.i?compHtml("badge",{text:TXT("rt_here")}):"",chev:k!==R.i&&!out,
+      attrs:' data-rtjump="'+k+'" tabindex="0" aria-label="'+esc(rtFill(TXT("rt_go"),[nm]))+'"'+(out?' data-vtout="1"':"")})});
   return compHtml("panel",{kind:"solid",bare:true,hook:"rt-list",attrs:' role="dialog" aria-label="'+TXH("rt_stops")+'"',html:'<div class="rt-lh"><b class="'+compCls("type",["title"])+'">'+TXH("rt_stops")+'</b>'+
-    compHtml("iconButton",{icon:"close",kind:"plain",aria:TXT("rt_close"),attrs:' data-rt="close"'})+'</div>'+compHtml("list",{rows:rows})})}
+    compHtml("iconButton",{icon:"close",kind:"plain",aria:TXT("rt_close"),attrs:' data-rt="close"'})+'</div>'+pipe("route.listHead","",R)+compHtml("list",{rows:rows})})}
 function rtListOpen(){var R=ui.route;if(!R)return;rtListClose(true);R.list=true;if(G.on&&!G.paused)pauseTour();var d=document.createElement("div");d.innerHTML=rtListHtml();ph.appendChild(d.firstChild);renderGuide()}
 function rtListClose(quiet){var e=ph.querySelector(".rt-list");if(e)e.remove();var R=ui.route;if(!R||!R.list)return;R.list=false;if(!quiet&&G.on&&G.paused)resumeTour();if(!quiet)renderGuide()}
 /* a jump: the link to that stop (from the stop the route is at), its own line said now */
@@ -268,9 +283,10 @@ ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
 
 /* ----- Explore › Tours: the route first (screen/explore.js) ----- */
 on("explore.tourRows",function(rows){return D.wall.routes.map(function(r){var nm=L(r.name),n=rtStops(r).length,of=rtHeldOffer(r.id);
-  return{lead:{icon:"route"},title:nm,line:of?of.label:rtFill(TXT("rt_explore_line"),null,{0:fmtNum(n),1:fmtNum(rtHonestMin(r))}),trail:{chev:1},attrs:' data-xproute="'+esc(r.id)+'"'+(of?' data-xpcont="1"':"")+' tabindex="0"'}}).filter(Boolean).concat(rows)});
-/* round P10.1: no pose (the route starts where the visitor stands); a held route's row continues it */
-ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-xproute]");if(!t)return;e.stopPropagation();findReset();if(t.dataset.xpcont){rtContinue(t.dataset.xproute);return}rtStart(t.dataset.xproute,{why:"explore"})},true);
+  return{lead:{icon:"route"},title:nm,line:of?of.label:rtFill(TXT("rt_explore_line"),null,{0:fmtNum(n),1:fmtNum(rtHonestMin(r))}),trail:{sw:pipe("route.rowTools","",r),chev:1},attrs:' data-xproute="'+esc(r.id)+'"'+(of?' data-xpcont="1"':"")+' tabindex="0"'}}).filter(Boolean).concat(rows)});
+/* round P10.1: no pose (the route starts where the visitor stands); a held route's row continues it; round P10.7d: the row's own tools (its
+   time panel's button, world/time-panel.js) answer for themselves */
+ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-xproute]");if(!t||e.target.closest("[data-vtopen]"))return;e.stopPropagation();findReset();if(t.dataset.xpcont){rtContinue(t.dataset.xproute);return}rtStart(t.dataset.xproute,{why:"explore"})},true);
 
 /* ----- the voice registry: the route's lines, each audience and visit length it plays at (the start, each arrival, each link between
    two stops, a jump's included, the end, each stop's cut lines) ----- */
@@ -285,8 +301,8 @@ on("voice.lines",function(R){D.wall.routes.forEach(function(r){var stops=rtStops
     ps.forEach(function(s){var o=routeOrder(ps,{kind:routeKind(r),here:s.m});if(o.why!=="in order"||o.order[0]!==stops[0].place)R.add(O,"Routes · "+nm+" · the start by "+rtName(s.id)+at,rtStartWords(r,stops,o.order,o.why,pl.min,false))})});
   stops.forEach(function(s){R.add(O,"Routes · "+nm+" · back at "+rtName(s.place)+" ("+who+")",rtBackLine(s.place))})})})});
 
-/* a route's real minutes before it starts (round P10.7t): its plan at the visitor's Depth level */
-function rtHonestMin(r){return rtStops(r).length?rtPlan(r,{level:rtLen()}).min:1}
+/* a route's real minutes before it starts (round P10.7t): its plan at the visitor's Depth level, or (round P10.7d) the time they picked */
+function rtHonestMin(r){return rtStops(r).length?rtPlan(r,rtWant(r.id)).min:1}
 /* ----- the Editor: Experiences › 6.1 Routes (a list: each route one line, its rows inside; the automatic one first) ----- */
 function rtWhoName(k){var w=ROUTE_WHO.filter(function(x){return x.key===k})[0];return w?w.name:k}
 /* who leads, as the route plays it now (a leader still to come: Azu leads until it plays, and the Editor says so) */
@@ -295,7 +311,9 @@ function rtMin(s){return Math.max(1,Math.round(s/60))}
 /* a route's three references, real times (study V9: "Quick about 5 min · Normal 6 · Deep 7"), for the scope bar's language and audience */
 function rtPlaysAt(r){var lv=rtPlan(r,{level:"classic"}).levels;return(LENGTH_NAMES.quick)+" about "+rtMin(lv.quick)+" min · "+LENGTH_NAMES.classic+" "+rtMin(lv.classic)+" · "+LENGTH_NAMES.deep+" "+rtMin(lv.deep)}
 edList("exp:routes",function(){return D.wall.routes.map(function(r,i){var n=rtStops(r).length;
-  return{fo:"route:"+r.id,title:L(r.name),sub:(r.from==="places"?"Automatic · from the places":"Written")+" · "+rtWhoLine(r.who)+" · "+rtPlaysAt(r),count:n+(n===1?" stop":" stops"),cur:i===0}})});
+  return{fo:"route:"+r.id,title:L(r.name),sub:(r.from==="places"?"Automatic · from the places":"Written")+" · "+rtWhoLine(r.who)+" · "+rtPlaysAt(r),count:n+(n===1?" stop":" stops"),cur:i===0}})
+  // round P10.7d: the visitor's own route, read only (world/route-mine.js: its rules are code, its words in place)
+  .concat([{fo:"route:mine",title:"Your own route (the visitor's)",sub:"read only · My list, planned by the same planner",ro:true,html:mineEdRows()}])});
 edPart("exp:route",function(){var r=D.wall.routes[0];if(!r)return"";var stops=rtStops(r),P={};r.lengths.forEach(function(len){P[len]=rtPlan(r,{level:len})});
   var whoK=ROUTE_WHO.map(function(w){return w.key}),whoN=ROUTE_WHO.map(function(w){return w.name+(w.plays?"":" · later")}),w=ROUTE_WHO.filter(function(x){return x.key===r.who})[0];
   var h=row("Who leads",pseg("D.wall.routes.0.who",whoK,whoN),"Azu: Azu leads from stop to stop, each stop the place's own tour on the wall, a link between them (Next along the wall, Azu walking ahead). You, in order (a circuit): between two stops the balloon folds away and the visitor walks at their own pace; the line on the wall and the edge pointer lead to the plan's next, and a stop wakes on arrival (its place held in the middle of the view for 1.2 s), then its tour plays. You, open (C4): every place not yet seen may wake, in any order; the pointer and the line go to the nearest one not yet seen and the strip ticks the places seen. Unity: RouteLeadRule, OpenCircuitRule (PROPOSED).")+

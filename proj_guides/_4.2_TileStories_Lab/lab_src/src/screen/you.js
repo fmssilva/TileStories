@@ -30,9 +30,11 @@ function youHtml(){var r=profileNow(),Y=D.app.you,ps=youPlaces(),N=ps.length,fou
     (Y.stats?'<div class="you-stats">'+(ex?youStat("pin",seen.got,seen.all,TXT("you_seen")):youStat("pin",found,N,TXT("you_found")))+youStat("heart",favs.length,null,TXT(play?"you_hearts":"you_saved"))+(alb?youStat("grid",A.got,A.all,TXT(play?"you_stickers":"you_album")):"")+
       (ex?youStat("flag",albumStampCount().got,albumStampCount().all,TXT("you_stamps")):"")+'</div>'+
       (ex?compHtml("progress",{form:"bar",v:seen.all?seen.got/seen.all:0,n:seen.got,m:seen.all,label:TXT("you_seen")}):compHtml("progress",{form:"bar",v:N?found/N:0,n:found,m:N,label:TXT("you_found")})):"")})+'</div>';
-  /* My list: its places in the order added (the planner's order comes with Go, P10.7d), each the one place row with its ♥ pressed */
-  var mine=P.favourites.map(function(id){return ps.filter(function(p){return p.id===id})[0]}).filter(Boolean),
-    saved=Y.saved?'<section class="you-sec" data-yousec="saved"><b class="'+compCls("type",["eyebrow"])+'">'+TXH(play?"you_saved_fun":"you_saved_t")+'</b>'+(mine.length?compHtml("list",{rows:mine.map(function(p){return placeRow(p,{heart:true,chev:true,attrs:' data-youplace="'+p.id+'" tabindex="0"'})})}):
+  /* My list: round P10.7d, its places in the route's order with Go (world/route-mine.js: the same body as its sheet over Main AR); a place
+     with no story yet (Coming soon) stays a plain row under it */
+  var mine=P.favourites.map(function(id){return ps.filter(function(p){return p.id===id})[0]}).filter(Boolean),rest=mine.filter(function(p){return!mineWalkable(p.id)}),
+    saved=Y.saved?'<section class="you-sec" data-yousec="saved"><b class="'+compCls("type",["eyebrow"])+'">'+TXH(play?"you_saved_fun":"you_saved_t")+'</b>'+(mine.length?(mine.length>rest.length?pipe("you.mineHtml",""):"")+
+    (rest.length?compHtml("list",{rows:rest.map(function(p){return placeRow(p,{heart:true,chev:true,attrs:' data-youplace="'+p.id+'" tabindex="0"'})})}):""):
     compHtml("states",{form:"empty",icon:"heart",title:TXT("you_empty_t"),text:TXT("you_empty")}))+'</section>':"";
   var coll=alb?'<section class="you-sec" data-yousec="album"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("you_coll")+'</b>'+compHtml("list",{rows:[{lead:{icon:"grid"},title:TXT("album_title"),line:fmt(TXT(play?"album_count_fun":"album_count"),fmtNum(A.got),fmtNum(A.all)),trail:{chev:1},attrs:' data-you="album" tabindex="0"'}]})+'</section>':"";
   var set='<section class="you-sec" data-yousec="settings"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("settings_title")+'</b>'+compHtml("list",{rows:[{lead:{icon:"gear"},title:TXT("settings_title"),line:TXT("you_set_line"),trail:{chev:1},attrs:' data-you="settings" tabindex="0"'}]})+'</section>';

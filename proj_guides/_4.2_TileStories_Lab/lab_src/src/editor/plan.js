@@ -79,11 +79,13 @@ function edNodesOf(tab,parent){return ED_NODES.filter(function(n){return n.tab==
 function edNodeHtml(cx,n,body){var kids=edNodesOf(n.tab,n.id).map(function(k){return cx.drawn[k.id]}).join("");
   if(n.planned)return plannedNode(edNodeFo(n),edNodeTitle(n),n.planned,edTodo(n),1);
   var inner=(body||"")+kids,cnt="";
-  if(n.list){var its=ED_LISTS[n.items]?ED_LISTS[n.items]():[];inner=edItems(its,inner);if(n.counts)cnt=edCountTag(its.length+" "+n.counts[its.length===1?0:1])}
+  if(n.list){var its=ED_LISTS[n.items]?ED_LISTS[n.items]():[];inner=edItems(its,inner);if(n.counts){var nc=its.filter(function(it){return!it.ro}).length;cnt=edCountTag(nc+" "+n.counts[nc===1?0:1])}}
   return fo(edNodeFo(n),edNodeTitle(n),null,inner||" ",1).replace("<span class=\"sp\"></span>","<span class=\"sp\"></span>"+cnt+(cx.badge[edNodeFo(n)]||cx.badge[(ED_PLAN[n.id]||[{}])[0].all]||""))}
 // A list node's items, each a level-2 line (its title, sub, count and the actions on its line); only the item being edited holds the
 // node's parts (they edit that item: the open point's D.poi, the one wall)
-function edItems(its,inner){return its.map(function(it){var h=fo(it.fo,esc(it.title)+(it.sub?' <span class="sub">· '+esc(it.sub)+'</span>':"")+(it.marks||""),null,it.cur?inner||" ":" ",2,null,it.actions)
+/* a list node's items, each a level-2 line: the item being edited holds the node's parts; a read-only item (round P10.7d: 6.1's Your own
+   route) carries its own rows (it.html) and is not counted */
+function edItems(its,inner){return its.map(function(it){var h=fo(it.fo,esc(it.title)+(it.sub?' <span class="sub">· '+esc(it.sub)+'</span>':"")+(it.marks||""),null,it.cur?inner||" ":it.html||" ",2,null,it.actions)
     .replace("<span class=\"sp\"></span>","<span class=\"sp\"></span>"+(it.count?edCountTag(it.count):""));if(it.dim)h=kTagDimFo(h);return it.cur?h.replace('data-fo="'+it.fo+'"','data-fo="'+it.fo+'" data-cur="1"'):h}).join("")}
 /* a built node's TODO lines, after its parts (and after what a joiner put in it: the guide's sections are filled once placed); a list
    node's in the item being edited */

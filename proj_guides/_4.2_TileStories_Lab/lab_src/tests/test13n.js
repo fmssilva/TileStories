@@ -9,7 +9,8 @@
 //           it, a new letter closes it; the field keeps the focus all along (the keyboard stays up);
 // [profiles] text L: a 200 px loupe; Fun: a round glass, no − / +; Expert: the metre ticks; Reduce Motion: its fade;
 // [card]    a click on a place in the loupe closes the search and opens its summary card docked at the foot (the place off the screen):
-//           its picture, name, distance, summary, Story, ♥ (My list) and Take me there disabled; the pointer names the place first, lit,
+//           its picture, name, distance, summary, Story, ♥ (My list) and Take me there (on since P10.7d, call 141 a: it
+//           leads there, test13t [take]); the pointer names the place first, lit,
 //           with its distance; a click on the pointer turns to it and the card hands over to its anchored tag; ✕ closes;
 // [filters] the chips under the field count the places (Religious 3, Military 1 by its Also); Religious keeps the churches in the rows,
 //           the markers and the pointers; Military adds the castle; a chip with no place for the words greys out and does nothing; a
@@ -95,7 +96,7 @@ const { chromium, labUrl } = require('./pw');
   await click('.mn-ptr.is-tg'); await W(700); const c3 = await J('[!!ph.querySelector(".tapc .tap-docked"),!!ph.querySelector(".tapc .tap-tag"),ui.tap&&ui.tap.id]');
   await R('tapClose();tapOpen("' + (pickId || 'hilltop_convent') + '",{find:true});rfsStand("castle_hill");""'); await W(400); await click('.tap-docked [data-tapact="close"]'); await W(300); const c4 = await R('ui.tap');
   ok('[card] a click on ' + pickId + ' in the loupe closes the search and docks its card (' + c1.name + ' · ' + c1.sum + '; ' + c1.btns.join(', ') + '); the pointer ' + c1.ptr[0] + ' first; ♥ adds it; the pointer turns to it and the card hands over to its tag; ✕ closes',
-    !!pickId && c1.id === pickId && !c1.open && !c1.focus && c1.docked && c1.pic && /[←→]/.test(c1.name) && c1.sum.length > 5 && c1.btns.join() === 'card,close,card,save,take:off' && /\*\|[←→]/.test(c1.ptr[0]) && c1.ptr[0].indexOf(pickId) === 0 &&
+    !!pickId && c1.id === pickId && !c1.open && !c1.focus && c1.docked && c1.pic && /[←→]/.test(c1.name) && c1.sum.length > 5 && c1.btns.join() === 'card,close,card,save,take' && /\*\|[←→]/.test(c1.ptr[0]) && c1.ptr[0].indexOf(pickId) === 0 &&
     c2[0].indexOf(pickId) >= 0 && c2[1] && !c3[0] && c3[1] && c3[2] === pickId && c4 === null, { pickId, c1, c2, c3, c4 });
 
   // ---------- [filters] ----------

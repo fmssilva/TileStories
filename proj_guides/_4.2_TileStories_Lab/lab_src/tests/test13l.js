@@ -11,7 +11,8 @@
 //            Settings' Forget clears Recent and My list;
 // [explore]  without the camera Explore's field suggests places only, its sections step aside while it types, no Ask row; a real click
 //            on a row opens the card at Full; a ♥ on Explore's row adds the place without opening it;
-// [list]     On tap's ♥ and every ♥ write the one list (You › My list, in the order added), and a ♥ in My list takes it out;
+// [list]     On tap's ♥ and every ♥ write the one list (in the order added; You › My list shows the planner's order since P10.7d,
+//            call 141 a), and a ♥ in My list takes it out;
 // [agent]    the agent's find runs the finder (a typo, accents);
 // [editor]   2.6 › Search box: Suggestions Off leaves no rows; What it finds Everything finds the boatman (a detail), and a game's hidden id
 //            leaves it out; Recent searches Off hides Recent; 3.3.1 › Keywords typed in place find the place; the passive lines;
@@ -97,10 +98,11 @@ const { chromium, labUrl } = require('./pw');
   await fresh(); await R('tapOpen("domed_church");""'); await W(500); await click('.tapc [data-tapact="save"]'); await W(300); await R('tapClose();renderPhone(false);""'); await W(300);
   await typeIn('.mn-search .fd-q', 'arched'); await click('.fd-pop .fd-row[data-fdk="0"] [data-fav]'); await W(300); await p.keyboard.press('Escape');
   await R('findReset();goScreen("you");renderPhone(false);""'); await W(400);
-  const l1 = await J('[P.favourites,[].map.call(ph.querySelectorAll(\'[data-yousec="saved"] [data-youplace]\'),function(x){return x.dataset.youplace}),(ph.querySelector(\'[data-yousec="saved"] .you-sec > b, [data-yousec="saved"] > b\')||{}).textContent||""]');
+  const l1 = await J('[P.favourites,[].map.call(ph.querySelectorAll(\'[data-yousec="saved"] [data-youplace]\'),function(x){return x.dataset.youplace}),(ph.querySelector(\'[data-yousec="saved"] .you-sec > b, [data-yousec="saved"] > b\')||{}).textContent||"",minePlan().order]');
   await click('[data-yousec="saved"] [data-youplace="domed_church"] [data-fav]'); await W(300); const l2 = await J('[P.favourites,ui.view]');
-  ok('[list] On tap\'s ♥ and a suggestion\'s ♥ write the one list; You › My list shows them in the order added; a ♥ there takes one out',
-    l1[0].join() === 'domed_church,arched_gate' && l1[1].join() === 'domed_church,arched_gate' && /My list|A minha lista/.test(l1[2]) && l2[0].join() === 'arched_gate' && l2[1] === 'you', { l1, l2 });
+  // round P10.7d (call 141 a): My list shows the planner's order from where the visitor stands (it was the order added), Go beside it
+  ok('[list] On tap\'s ♥ and a suggestion\'s ♥ write the one list (in the order added); You › My list shows them in the planner\'s order (P10.7d); a ♥ there takes one out',
+    l1[0].join() === 'domed_church,arched_gate' && l1[1].length === 2 && l1[1].join() === l1[3].join() && /My list|A minha lista/.test(l1[2]) && l2[0].join() === 'arched_gate' && l2[1] === 'you', { l1, l2 });
 
   // ---------- [agent] ----------
   const ag = await J('(function(){var ts=agTools("card",{calls:[],chips:[],links:[]}),f=ts.filter(function(t){return t.name==="find"})[0];return Promise.all([agRunTool(ts,"find",{query:"palce"}),agRunTool(ts,"find",{query:"PALÁCE"})])})()');

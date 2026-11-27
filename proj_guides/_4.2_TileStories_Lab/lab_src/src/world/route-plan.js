@@ -68,9 +68,10 @@ function routePlan(stops,want,o){want=want||{level:"classic"};var units=[],fr=0,
     mine.forEach(function(u){if(!tell.kept[u.stop+"|"+u.id])return;t+=u.t+(u.scene?+(u.scene[tell.level]||u.scene.classic||0):0);if(u.of)more.push(u.of);else keep.push(u.id)});
     return{place:st.place,card:st.card,keep:keep,more:more,secs:t+(o.entry?+o.entry(i)||0:0)}});
   return{want:want,notch:tell.k,level:tell.level,levels:lv,order:order,frame:fr,stops:out,links:links,secs:secs,min:Math.max(1,Math.round(secs/60))}}
-/* the time left changed during a tour (study V7): the places still to come (from index `from` of the plan's stops) refilled to the new target
-   (s); the place playing now and the ones before keep their plan. Returns the new plan of the places to come (routePlan's shape) */
-function routeRefill(stops,target,from,o){var rest=stops.slice(from);return routePlan(rest,{target:target},Object.assign({},o,{steps:function(st,i){return o.steps(st,i+from)},entry:o.entry?function(i){return o.entry(i+from)}:null,
+/* the time left changed during a tour (study V7): the places still to come (from index `from` of stops, given in the order they play)
+   refilled to the new target (s; or a want: {notch}, {level}); the place playing now and the ones before keep their plan. Returns the new
+   plan of the places to come (routePlan's shape) */
+function routeRefill(stops,target,from,o){var rest=stops.slice(from);return routePlan(rest,typeof target==="object"?target:{target:target},Object.assign({},o,{steps:function(st,i){return o.steps(st,i+from)},entry:o.entry?function(i){return o.entry(i+from)}:null,
   link:o.link?function(i){return o.link(i+from)}:null,walk:o.walk?function(i){return o.walk(i+from)}:null}))}
 /* past the target (study V7: information only, never a cut): st {t0 (ms, the route's start), planned (s: the plan's seconds through the place
    just finished), at (that place), told [places already noticed]}. The minutes past, once a place; null when on time (under a minute past) */
@@ -94,8 +95,9 @@ var ROUTE_FLEX={pace:0.5,story:2,near:1,exact:12,done:0.7,fresh:0.2,offer_s:8,ke
 function routeMetres(pos,wall){return pos.x/wall.plane.w*wall.lengthM}
 /* the walk (s) for some metres at the pace */
 function routeWalkSecs(m,pace){return Math.abs(m)/(pace||ROUTE_FLEX.pace)}
-/* the order kind, derived, never stored as a choice: kept (Type: Story), free (You, open), flexible (otherwise) */
-function routeKind(route){return route&&route.type==="story"?"kept":route&&route.who==="open"?"free":"flexible"}
+/* the order kind, derived, never stored as a choice: kept (Type: Story), free (You, open), kept again for a visitor's own route they
+   reordered (round P10.7d: its order "mine"; exploring it themselves stays free), flexible (otherwise) */
+function routeKind(route){return route&&route.type==="story"?"kept":route&&route.who==="open"?"free":route&&route.order==="mine"?"kept":"flexible"}
 /* the story weight a kind gives a link against the author's order */
 function routeStoryW(kind){return kind==="kept"?Infinity:kind==="free"?0:ROUTE_FLEX.story}
 /* the work plan's names, derived and read-only (the report and the analytics) */
@@ -161,6 +163,17 @@ function routeOrder(left,ctx){ctx=Object.assign({kind:"flexible"},ctx||{});if(ct
   var r=out(seq,"");if(force){r.why="your choice";return r}if(free){r.why="nearest first";return r}
   var inOrder=seq.every(function(s,i){return!i||s.idx>seq[i-1].idx}),pre=fin&&seq.length>1?seq[seq.length-2]:null;
   r.why=inOrder?"in order":fin&&pre&&Math.abs(pre.m-fin.m)>ROUTE_FLEX.section_m?"back for the finale":opens&&opens.role!==""?"opens first":r.backs>0?"nearer end first":"from here";return r}
+/* ----- the visitor's own route (round P10.7d, call 141 a; study _4.6 S5-S7, §5.5; Unity, PROPOSED: VisitorRoute, WallRouteBuilder.CopyStops) ----- */
+/* the walking (m) the visitor's own order adds over the planner's: left the stops in the visitor's order (their idx), ctx {here, pace}.
+   Returns {mine, plan, extra} (metres; extra never below 0) */
+function routeOrderExtraM(left,ctx){var a=routeOrder(left,Object.assign({},ctx,{kind:"kept"})),b=routeOrder(left,Object.assign({},ctx,{kind:"flexible"}));return{mine:a.walkM,plan:b.walkM,extra:Math.max(0,a.walkM-b.walkM)}}
+/* a route's stops copied as the visitor's (Make it mine) or the author's: [{place, role}] in the route's order, each place once, its Role
+   kept (a finale stays last until the visitor reorders) */
+function routeCopyStops(route,stops){var seen={},roles=(route&&route.roles)||{};return(stops||[]).filter(function(s){if(seen[s.place])return false;seen[s.place]=true;return true}).map(function(s){var r=roles[s.place];return{place:s.place,role:r==="opens"||r==="finale"||r==="both"?r:""}})}
+/* Fun's two buttons (study V5): the notch nearest one minute (dS seconds) away from notch k, at least one notch; ns the notches' seconds
+   (routeNotches). Returns the new notch (the ends hold) */
+function routeNotchBy(ns,k,dS){var n=ns.length;if(!n)return 0;k=Math.max(0,Math.min(n-1,+k||0));var want=ns[k]+dS,best=null;
+  for(var j=0;j<n;j++){if(dS<0?j>=k:j<=k)continue;if(best==null||Math.abs(ns[j]-want)<Math.abs(ns[best]-want)-1e-9)best=j}return best==null?k:best}
 /* You, open (round P10.3, C4): the stops from the metres fromM, each time the nearest one left (ties: the author's order) */
 function routeNearest(mid,fromM){var rest=mid.slice(),seq=[],at=fromM==null?0:fromM,E=1e-9;
   while(rest.length){var b=null;rest.forEach(function(s){var d=Math.abs(s.m-at),bd=b?Math.abs(b.m-at):Infinity;if(d<bd-E||Math.abs(d-bd)<=E&&b&&s.idx<b.idx)b=s});seq.push(b);rest.splice(rest.indexOf(b),1);at=b.m}return seq}
@@ -225,6 +238,8 @@ function routeReduce(st,ev,ctx){var s=routeCopy(st),now=ctx.now||0,re=false,forc
     case"blocked":s.blocked[ev.id]=now+ROUTE_FLEX.blocked_s*1000;re=true;break;
     case"unblocked":delete s.blocked[ev.id];re=true;break;
     case"laterOffered":if(s.laterOffered.indexOf(ev.id)<0)s.laterOffered.push(ev.id);break;
+    // round P10.7d (study V6, V7): the visitor took places out or put them back (the place bar): the plan again, the place playing now kept first
+    case"out":s.out=(ev.out||[]).filter(function(id){return!(s.phase==="stop"&&id===s.at)});force=s.phase==="stop"?s.at:null;re=true;break;
     case"dwell":if((ev.s||0)>=ROUTE_FLEX.pivot_s&&ev.id!==routeNext(s)&&routeLeft(stops,s).some(function(x){return x.id===ev.id})){force=ev.id;re=true}break}
   if(!re)return s;
   // where the visitor stands: the camera's place, else the stop just played (no camera: the rest view)

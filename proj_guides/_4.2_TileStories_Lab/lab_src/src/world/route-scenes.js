@@ -188,7 +188,7 @@ AGSCENES.push({id:"wt_lead",where:"wall",label:"You lead, the ambient offer and 
 function wwLaunch(k){gd8Launch(k);return gsWait(300).then(function(){var s=ph.querySelector('.gdpages [data-gdpg="skip"]');if(s)gsTouch(s);return gsWait(300)}).then(function(){var a=ph.querySelector('.gdpages [data-gdpg="sys:allow"]');if(a)gsTouch(a);return gsWait(200)})}
 function wwDoor(k){var b=ph.querySelector('.wl-doors [data-wl="'+k+'"]');return b?gsTouch(b):false}
 function wwPut(r){var k=TWSC.ww||{};wlClose("the scene");if(k.shown)D.wall.games.forEach(function(g,i){if(k.shown[i])g.shown=k.shown[i]});if(G.gd&&G.gd.pages)gdPagesEnd("the scene",false);D.app.welcome.on=k.on;D.wall.routeRules.ambient.on=k.amb;D.app.start.on=k.start;G.gd.camPerm=k.cam||"allowed";TWSC.ww=null;return wlPut(r)}
-AGSCENES.push({id:"wt_welcome",where:"wall",label:"The wall's welcome · Start the app: the wall wakes, the four doors; a route kept: Continue first; a late joiner's honest minutes; the ambient offer Off",
+AGSCENES.push({id:"wt_welcome",where:"wall",label:"The wall's welcome · Start the app: the wall wakes, the four doors; a route kept: Continue first; a later start says the plan's real minutes; the ambient offer Off",
   q:T("nothing: presses Start the app (a first launch), Start, Skip and Allow; waits for the wall to wake; Play, then Take the tour; lets a stop end; Start the app again (a later launch) and Continue; then Just look around, +2 min until 8 minutes are left, Explore › Tours; the ambient offer Off, 13 s on the palace",
     "nada: carrega em Iniciar a app (um primeiro arranque), Começar, Saltar e Permitir; espera que a parede acorde; Jogar, depois Fazer a visita; deixa acabar uma paragem; Iniciar a app outra vez (um arranque seguinte) e Continuar; depois Só olhar à volta, +2 min até faltarem 8 minutos, Explorar › Visitas; a oferta ambiente desligada, 13 s no palácio"),
   expect:T("A first visit: the wall wakes (a light sweeps it, the places glint, Azu waves), then Azu's welcome with Take the tour · its minutes first, then Play, Watch the wall and Just look around; the visit's clock starts with it. Play says games come soon and the doors stay. A route kept: Continue the tour (stop 2 of 4) first, Start again beside it, and Continue goes on with the next stop. A late joiner hears about 8 minutes left. With the ambient offer Off, 13 s on the palace bring no offer.",
@@ -455,3 +455,63 @@ AGSCENES.push({id:"vt_rank",where:"wall",label:"The visit's time · a step's imp
 var VTSC={k:null};
 function vtPut(r){var k=VTSC.k||{};if(k.g3!=null){var st=byId(D.tour.guideSteps,"g3");var t=JSON.parse(k.g3);if(t)st.tags=t;else delete st.tags}if(k.pr)k.pr.forEach(function(v,i){D.wall.levels[i].priority=v});if(k.more)ui.cardMore=k.more;if(k.gl)D.app.onboarding.layout=k.gl;if(k.asked!=null){P.profile.asked=k.asked;var ob=ph.querySelector(".onb:not(.onb-start)");if(ob&&k.asked)ob.remove()}
   if(G.gd&&G.gd.pages)gdPagesEnd("the scene");if(k.len)setProfile("length",k.len,"settings");ui.impOpen=null;VTSC.k=null;return twPut(r)}
+/* The visitor's time tested in the prototype (round P10.7d; Lab only): vt_panel and vt_left press the visitor's own controls. The route's
+   sheet opens from Explore › Tours' clock; the slider is dragged with a finger's pointer events (vtsSlide), Change the time is the
+   start balloon's, the Mini's Stops' or the notice's chip, and the preview bar's +2 min moves the visit's clock. */
+var VTSD={k:null};
+function vtsSetup(){twSetup();VTSD.k={wall:LAB.wallLen,aud:P.profile.audience,rt:JSON.stringify(P.routeTime),clock:LAB.rtClock,scale:D.wall.scaleOk};P.routeTime={};LAB.rtClock=0;
+  if(LAB.wallLen!=="long")labWallLength("long");if(P.profile.audience!=="expert"){P.profile.audience="expert";emit("profileChanged","audience")}D.wall.scaleOk=true;rtEndRoute("the scene");goScreen("explore",{stop:"closed"});renderPhone(false)}
+function vtsPut(r){var k=VTSD.k||{};vtSheetClose(true);vtOverHide();rtListClose(true);rtEndRoute("the scene");if(k.rt)P.routeTime=JSON.parse(k.rt);LAB.rtClock=k.clock||0;D.wall.scaleOk=k.scale;
+  if(k.aud&&k.aud!==P.profile.audience){P.profile.audience=k.aud;emit("profileChanged","audience")}if(k.wall&&k.wall!==LAB.wallLen)labWallLength(k.wall);VTSD.k=null;return twPut(r)}
+/* a finger on the slider's track: down at its thumb, along to the fraction f, up */
+function vtsSlide(track,f){var r=track.getBoundingClientRect(),th=track.querySelector(".ts-slider__thumb").getBoundingClientRect(),y=r.top+r.height/2,x0=th.left+th.width/2,x1=r.left+f*r.width,
+    o=function(x){return{bubbles:true,cancelable:true,composed:true,pointerId:53,pointerType:"touch",isPrimary:true,clientX:x,clientY:y}};
+  track.dispatchEvent(new PointerEvent("pointerdown",o(x0)));for(var i=1;i<=8;i++)track.dispatchEvent(new PointerEvent("pointermove",o(x0+(x1-x0)*i/8)));track.dispatchEvent(new PointerEvent("pointerup",o(x1)));return true}
+/* the kept blocks of each stop of the route playing now */
+function vtsKeeps(){var R=ui.route,o={};R.stops.forEach(function(s,k){var p=R.plan.stops[k];o[s.place]=p?p.keep.join(","):""});return o}
+AGSCENES.push({id:"vt_panel",where:"wall",label:"The visitor's time · the wall tour's panel on the long wall: its three real times, a place out, the slider to about 4 min, Go and the start line",
+  q:T("nothing: in Explore › Tours taps the wall tour's clock, reads Quick, Normal and Deep, taps the last place of the bar, drags the time to about 4 minutes, then Go",
+    "nada: em Explorar › Percursos toca no relógio da volta à parede, lê Rápida, Normal e Aprofundada, toca no último lugar da barra, arrasta o tempo para cerca de 4 minutos e depois Ir"),
+  expect:T("The sheet shows the three levels, each with its real time, the time control and the places; the place tapped turns transparent and dashed and the three times shrink; the slider snaps to about 4 minutes; Go starts the tour at once, its start line saying the places that are in and the minutes of the time picked.",
+    "A folha mostra os três níveis, cada um com o seu tempo real, o controlo do tempo e os lugares; o lugar tocado fica transparente e tracejado e os três tempos encolhem; o cursor fica em cerca de 4 minutos; Ir começa logo a visita, e a frase de início diz os lugares que ficam e os minutos escolhidos."),
+  setup:vtsSetup,
+  act:function(){var d={},bad=function(why){return vtsPut([false,why,d])};
+    if(!gsTap('[data-xproute="wall_tour"] [data-vtopen]'))return Promise.resolve(bad("Explore › Tours' wall tour has no clock"));
+    return gsWait(400).then(function(){var s=ph.querySelector(".vt-sheet");if(!s)return bad("the clock opened no sheet");
+      d.times=[].map.call(s.querySelectorAll(".vt-levels .ts-choice__opt"),function(e){return e.textContent});var M0=vtModel("wall_tour");d.lv0s=[M0.plan.levels.quick,M0.plan.levels.classic,M0.plan.levels.deep];d.lv0=d.lv0s.map(rtMin);
+      if(d.times.length!==3||!d.times.every(function(t,i){return t.indexOf(fmtNum(d.lv0[i]))>=0}))return bad("the sheet does not show the three levels with their real times ("+d.times.join(" | ")+")");
+      var chips=s.querySelectorAll('[data-vt^="place|"]');d.out=chips[chips.length-1].dataset.vt.slice(6);gsTouch(chips[chips.length-1]);return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;
+      var s=ph.querySelector(".vt-sheet"),c=s&&s.querySelector('[data-vt="place|'+d.out+'"]'),cs=c?getComputedStyle(c):null,M=vtModel("wall_tour");d.outCss=cs?[cs.opacity,cs.outlineStyle]:null;d.lv1=[M.plan.levels.quick,M.plan.levels.classic,M.plan.levels.deep];
+      if(!c||!c.classList.contains("vt-place--out")||!(+cs.opacity<0.6)||cs.outlineStyle!=="dashed"||M.out.indexOf(d.out)<0||!(d.lv1[1]<d.lv0s[1]))return bad("the place tapped did not turn transparent and dashed, or the times did not shrink ("+JSON.stringify(d.outCss)+")");
+      var k4=0;M.ns.forEach(function(s2,k){if(Math.abs(s2-240)<Math.abs(M.ns[k4]-240))k4=k});d.k4=k4;d.n=M.ns.length;vtsSlide(s.querySelector("[data-vtslide]"),k4/(M.ns.length-1));return gsWait(400)}).then(function(r){if(Array.isArray(r))return r;
+      var M=vtModel("wall_tour");d.k=M.k;d.secs=M.ns[M.k];d.time=(ph.querySelector(".vt-sheet [data-vttime]")||{}).textContent||"";
+      if(Math.abs(d.k-d.k4)>1||Math.abs(d.secs-240)>45||d.time.indexOf(fmtNum(rtMin(d.secs)))<0)return bad("the slider did not snap to about 4 minutes ("+d.k+" of "+d.n+", "+Math.round(d.secs)+" s, "+d.time+")");
+      gsTap('.vt-sheet [data-vt="go"]');return twUntil(function(){return ui.route&&ui.route.entry},8000)}).then(function(r){if(Array.isArray(r))return r;
+      var R=ui.route;d.entry=R?R.entry:"";d.min=R?R.plan.min:0;d.stateOut=R?R.state.out:[];d.nIn=R?R.state.order.length:0;
+      if(!r||d.stateOut.indexOf(d.out)<0||d.entry.indexOf(fmtNum(d.min))<0||d.entry.indexOf(fmtNum(d.nIn))<0||Math.abs(R.plan.secs-d.secs)>1)return bad("Go did not start the tour at the time picked without the place, or its start line does not say it ("+d.entry+")");
+      return vtsPut([true,"the sheet showed "+d.times.join(" · ")+"; "+rtName(d.out)+" out (opacity "+d.outCss[0]+", "+d.outCss[1]+"); the slider at "+d.time+" (notch "+d.k+" of "+d.n+"); Go said: “"+d.entry+"”",d])})}});
+AGSCENES.push({id:"vt_left",where:"wall",label:"The time left · at the second stop: less time for the places to come only, the time left in the Mini's Stops, the notice past the time picked, Change the time",
+  q:T("nothing: starts the wall tour from Explore, plays the first stop to its end and walks to the second; opens the Mini's Stops, taps Change the time, picks Quick, Done; then +2 min five times and the stop's end",
+    "nada: começa a volta à parede no Explorar, toca a primeira paragem até ao fim e anda até à segunda; abre as paragens do Mini, toca em Mudar o tempo, escolhe Rápida, Feito; depois +2 min cinco vezes e o fim da paragem"),
+  expect:T("At the second stop the Mini's Stops head says the time left and its finish time; with Quick only the places still to come lose blocks (the place playing now and the one done keep theirs) and Azu says so; past the time picked Azu says it once, with one chip, Change the time, which opens the panel again.",
+    "Na segunda paragem o topo das paragens do Mini diz o tempo que falta e a hora de fim; com a Rápida só os lugares que faltam perdem blocos (o que está a tocar e o já feito mantêm os seus) e o Azu di-lo; passado o tempo escolhido o Azu di-lo uma vez, com um chip, Mudar o tempo, que volta a abrir o painel."),
+  setup:function(){vtsSetup();rfsStand("ribeira_palace")},
+  act:function(){var d={},bad=function(why){return vtsPut([false,why,d])};goScreen("explore",{stop:"closed"});renderPhone(false);
+    if(!gsTap('[data-xproute="wall_tour"]'))return Promise.resolve(bad("Explore › Tours has no wall tour"));
+    return twUntil(function(){return ui.route&&ui.route.phase==="stop"&&rtStopNow()&&!!ph.querySelector('.wtour [data-vt="left"]')},10000).then(function(ok){if(!ui.route)return bad("the tour did not start");d.first=ui.route.stops[ui.route.i].place;
+      d.ball=(ph.querySelector(".wtour")||{}).textContent||"";if(!ok)return bad("the start balloon has no Change the time ("+d.ball+")");rtsEnd();
+      // Normal's stops end with the choices (6.0 › At each stop): the visitor goes on to the next place
+      return twUntil(function(){return!!ph.querySelector('[data-rtc="next"]')||ui.route&&ui.route.phase==="link"},20000).then(function(){var c=ph.querySelector('[data-rtc="next"]');if(c)gsTouch(c);
+        return twUntil(function(){return ui.route&&ui.route.phase==="link"},20000)})}).then(function(r){if(Array.isArray(r))return r;if(!r)return bad("the first stop did not end");rtsTurn();
+      return twUntil(function(){var R=ui.route;return R&&R.phase==="stop"&&R.stops[R.i].place!==d.first&&rtStopNow()},20000)}).then(function(r){if(Array.isArray(r))return r;if(!r)return bad("the second stop did not begin");
+      var R=ui.route;d.second=R.stops[R.i].place;d.k0=vtsKeeps();gsTap('[data-rt="list"]');return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;
+      d.head=(ph.querySelector(".rt-list .vt-lefthead")||{}).textContent||"";if(!/·/.test(d.head))return bad("the Mini's Stops shows no time left");gsTap('.rt-list [data-vt="left"]');return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;
+      if(!ph.querySelector(".vt-sheet"))return bad("Change the time opened no sheet");d.coming=vtComing(ui.route);gsTap('.vt-sheet [data-vt="lvl|quick"]');return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;
+      d.k1=vtsKeeps();d.said=ui.vt.said;var same=function(id){return d.k1[id]===d.k0[id]};
+      d.changed=d.coming.filter(function(id){return!same(id)});if(!same(d.first)||!same(d.second)||!d.changed.length||d.said!==TXT("vt_left_less"))return bad("Quick did not change only the places to come ("+JSON.stringify([d.k0,d.k1])+")");
+      gsTap('.vt-sheet [data-vt="done"]');for(var i=0;i<5;i++){var ck=document.querySelector('[data-pt="rtclock"]');if(ck)ck.click();else LAB.rtClock+=120000}rtsEnd();
+      return twUntil(function(){return!!ph.querySelector(".vt-over")},20000)}).then(function(r){if(Array.isArray(r))return r;d.over=(ph.querySelector(".vt-over")||{}).textContent||"";
+      if(!r||!/\d/.test(d.over))return bad("past the time picked Azu said nothing");var R=ui.route;d.told=(R.overTold||[]).slice();
+      d.twice=routeOverNotice({t0:R.state.t0,planned:0,at:d.told[0],told:d.told},rtNow());if(d.twice)return bad("the notice would come twice at one place");
+      gsTap('.vt-over [data-vt="left"]');return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;d.reopen=!!ph.querySelector(".vt-sheet");if(!d.reopen)return bad("the notice's Change the time opened no sheet");
+      return vtsPut([true,"at "+rtName(d.second)+": the Mini's Stops said “"+d.head+"”; Quick changed only "+d.changed.map(rtName).join(", ")+" (the place playing and the one done kept theirs); past the time: “"+d.over+"”, once; Change the time opened the panel",d])})}});

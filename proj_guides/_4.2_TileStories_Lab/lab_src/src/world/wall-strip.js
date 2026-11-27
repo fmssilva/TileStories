@@ -23,7 +23,7 @@ function wstX(x){return Math.max(0,Math.min(100,x/D.wall.plane.w*100))}
 /* the band's slice of the picture: the places' height band, centred (background-position y in %) */
 function wstSliceY(R){var ys=R.stops.map(function(s){return placeById(s.place).pos.y}),m=(Math.min.apply(null,ys)+Math.max.apply(null,ys))/2;return Math.max(0,Math.min(100,m/D.wall.plane.h*100))}
 /* each bead's state, in the plan's order (the stops played first): done, partial, later (skipped or for next time), next, ahead */
-function wstBeads(R){var st=R.state,P=rtWayPath(R),nx=routeNext(st),later=(st.skipped||[]).concat(st.dropped||[]);
+function wstBeads(R){var st=R.state,P=rtWayPath(R),nx=routeNext(st),later=(st.skipped||[]).slice();
   var seq=P.seq.concat(later.filter(function(id){return P.seq.indexOf(id)<0}));
   // round P10.3: You, open has no order to number: the places seen are ticked; round P10.4 (call 129 c): the others show the place's small
   // icon (its category's symbol: church, palace, arch...), on a light disc
@@ -58,7 +58,7 @@ function wstYouChapter(){var y=ph.querySelector(".wstrip .ws-you b");if(!y)retur
   ph.querySelectorAll(".wstrip .ws-chn").forEach(function(c){var r=c.getBoundingClientRect();if(r.right+g<yr.left||r.left-g>yr.right||r.bottom+g<yr.top||r.top-g>yr.bottom)return;
     c.classList.add("is-joined");if(!y.querySelector(".ws-chn-in"))y.insertAdjacentHTML("afterbegin",'<i class="ws-chn-in'+(c.classList.contains("is-here")?" is-here":"")+'" aria-hidden="true">'+esc(c.textContent)+'</i>')})}
 on("renderPhone.after",wstPaint);on("camPaint.after",wstPaint);on("wt.rest",function(){WST.html="";wstPaint()});on("profileChanged",function(){WST.html="";wstPaint()});
-["route.started","route.stop","route.link","route.held","route.ended","route.continued","route.skipped","route.dropped","route.busy","route.choose"].forEach(function(n){on(n,function(){if(n==="route.started"||n==="route.ended")ui.wstPick=null;setTimeout(wstPaint,0)})});
+["route.started","route.stop","route.link","route.held","route.ended","route.continued","route.skipped","route.busy","route.choose"].forEach(function(n){on(n,function(){if(n==="route.started"||n==="route.ended")ui.wstPick=null;setTimeout(wstPaint,0)})});
 setInterval(function(){if(wstRoute())wstPaint()},1000);
 /* a tap: open, fold, a bead (named with Go there; in the rest view it goes there), the band in the rest view (the photo glides there) */
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ws]");if(!t)return;e.stopPropagation();e.preventDefault();var k=t.dataset.ws,W=wstRoute();feedback("tap");

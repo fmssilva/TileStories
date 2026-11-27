@@ -13,8 +13,7 @@
      with Start again beside it; then Play (a gentle "soon" while no game plays: games come with Experiences › 6.2), Watch the wall (the
      chrome steps back and the living wall plays until a tap; E2's show joins it in P10.8), Just look around (the wall is the visitor's:
      the ambient offer, Experiences › 6.0, is the gentle way into a place). The order is the pure rule welcomeDoors (world/route-plan.js).
-   - The visit's clock starts at the welcome (visitClock): the time left, Explore's honest minutes and the late joiner's start line count
-     from here (until P10.4 it started at the visit's first route).
+   - The visit's clock starts at the welcome (visitClock); it only informs: the finish times count from now (world/time-panel.js).
    - The welcome says the visit's first words: the Opening message counts as said, and the guidance stays quiet while it shows.
    State: D.app.welcome (App › 1.3 › Main AR screen › The wall's welcome), ui.wl (due, phase wake | doors | watch, t0, the doors shown). */
 D.app.welcome={on:true,wake:"wake",play:true,watch:true};

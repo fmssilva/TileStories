@@ -1,7 +1,7 @@
 // test13d (about 2.5 min, Edge over the local server): node tests/test13d.js -> PASS/FAIL per check. Round P10.4 (call 129; study _4.5
 // E1, §5.1, Q1 a; _4.5.1 §4.2 "Late joiner", §4.3 step 3, §5): the wall's welcome, the ambient offer's switch, the drop line's minutes,
 // You, open's icon beads and the three marks of the P10.3 review, by real clicks and taps on the Lab page.
-// [scene]    the console's wt_welcome passes (the wall wakes and the four doors, Continue first, a late joiner, the ambient offer Off);
+// [scene]    the console's wt_welcome passes (the wall wakes and the four doors, Continue first, a later start's real minutes, the ambient offer Off);
 // [editor]   App › 1.3 › Main AR screen › The wall's welcome (The welcome, The wake, Play, Watch the wall, Try): The wake None a real click,
 //            one Undo step; 6.0's The ambient offer (On / Off) and Look for; 6.1's The welcome line names the doors and the tour's real minutes;
 // [wake]     the preview bar's Start the app, Start, Skip, Allow: the wall wakes (its light drawn on the wall), a tap skips to the doors;

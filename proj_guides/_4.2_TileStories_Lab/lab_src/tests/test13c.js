@@ -1,5 +1,5 @@
 // test13c (about 1 s, Node only): node tests/test13c.js -> PASS/FAIL per check. Round P10.4 (call 129 d; study _4.5 E1, §5.1, Q1 a;
-// _4.5.1 §4.2 "Late joiner", §4.3 step 3): the welcome's door order, the late joiner and the visit's clock, in world/route-plan.js, run as
+// _4.5.1 §4.3 step 3): the welcome's door order, the notice past the visitor's time (the late joiner's place) and the visit's clock, in world/route-plan.js, run as
 // the page runs it (vm).
 // [doors]  welcomeDoors: a first visit: Take the tour (with its minutes), Play (soon while no game plays), Watch the wall, Just look around;
 //          a route kept: Continue the tour (stop n of m) first, Start again beside it, then the same three; the author's Play and Watch

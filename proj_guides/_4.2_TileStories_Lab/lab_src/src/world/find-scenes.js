@@ -95,3 +95,47 @@ AGSCENES.push({id:"fs_loupe",where:"wall",label:"Search · the map's loupe: type
       d.pill=(ph.querySelector(".mn-search .fd-pill")||{}).textContent||"";if(!d.pill)return bad("the closed field shows no filter pill");d.dim=!findCatOk(placeById("castle_hill"));
       return fsPut([true,"the loupe followed the finger ("+d.a.x.toFixed(2)+" → "+d.b.x.toFixed(2)+" m), stayed, moved "+d.fine.toFixed(3)+" m for 30 pt inside, + to "+Math.round(d.z.ppm)+" pt a metre, the field kept its focus; "+d.pick+" opened its card"+(d.docked?" docked, its pointer lit":"")+"; Religious "+d.count+" kept "+d.rows.length+" rows; chapter "+d.sec+"; pill “"+d.pill+"”",d])})}});
 
+/* Your own route tested in the prototype (round P10.7d; Lab only): fs_go hearts three places in Explore, opens My list from its pill by
+   the search field and presses Go; fs_reorder drags a row by its handle (a finger's pointer events), presses Move down, then Let Azu order
+   it. Each starts from fsSetup (nothing in My list, the scale verified, standing at Castle hill) and puts the visitor's route back. */
+var MNSC={k:null};
+function mnSetup(){fsSetup();MNSC.k={mine:JSON.stringify(P.myRoute),rt:JSON.stringify(P.routeTime)};P.myRoute={order:"plan",ids:[],roles:{}};P.routeTime={};mineSheetClose(true)}
+function mnPut(r){var k=MNSC.k||{};mineSheetClose(true);rtEndRoute("the scene");rtLeadHide();if(k.mine)P.myRoute=JSON.parse(k.mine);if(k.rt)P.routeTime=JSON.parse(k.rt);ui.mine.said="";MNSC.k=null;return fsPut(r)}
+/* hearts places in Explore › Places (their ♥), in the order given */
+function mnHeart(ids){goScreen("explore",{stop:"closed"});renderPhone(false);var n=0;ids.forEach(function(id){var h=ph.querySelector('[data-xpplace="'+id+'"] [data-fav]');if(h&&gsTouch(h))n++});return n}
+/* the sheet's rows, in order */
+function mnRows(){return[].map.call(ph.querySelectorAll(".mine-sheet [data-mineplace]"),function(e){return e.dataset.mineplace})}
+AGSCENES.push({id:"fs_go",where:"wall",label:"Your own route · heart three places, open My list: its planner's order live, the passive line and the line on the wall; Go",
+  q:T("nothing: in Explore › Places hearts the Domed church, the Ribeira Palace and the Twin-tower church; on the wall taps My list's pill, reads the rows, then Go",
+    "nada: em Explorar › Lugares põe ♥ na Igreja da cúpula, no Paço da Ribeira e na Igreja das duas torres; na parede toca na pílula de A minha lista, lê as linhas e depois Ir"),
+  expect:T("The pill by the search field says 3; the sheet lists the three places in the planner's order from where the visitor stands (not the order they were hearted), each with its minutes, a line with the minutes, the walking and the first place, and the route's line on the wall in that order; Go starts Your route at once with Azu's start line naming the first place.",
+    "A pílula junto ao campo de pesquisa diz 3; a folha mostra os três lugares pela ordem do planeador a partir de onde o visitante está (não pela ordem dos ♥), cada um com os seus minutos, uma linha com os minutos, a caminhada e o primeiro lugar, e a linha da rota na parede nessa ordem; Ir começa logo A sua rota, com a frase de início do Azu a nomear o primeiro lugar."),
+  setup:mnSetup,
+  act:function(){var d={},bad=function(why){return mnPut([false,why,d])},ids=["domed_church","ribeira_palace","twin_tower_church"];
+    d.hearted=mnHeart(ids);if(d.hearted!==3||P.favourites.join()!==ids.join())return Promise.resolve(bad("the three ♥ did not fill My list ("+P.favourites.join()+")"));
+    goScreen("main",{stop:"closed"});renderPhone(false);rfsStand("castle_hill");var pill=ph.querySelector('.mn-search [data-mine="open"]');d.pill=pill?pill.getAttribute("aria-label"):"";
+    if(!pill||!/3/.test(d.pill))return Promise.resolve(bad("Main AR shows no My list pill with 3"));gsTouch(pill);
+    return gsWait(400).then(function(){d.rows=mnRows();d.plan=minePlan().order;d.line=(ph.querySelector(".mine-sheet .mine-line")||{}).textContent||"";var W=rtWayState();d.way=W?W.R.state.order:null;
+      if(d.rows.join()!==d.plan.join()||d.rows.join()===ids.join())return bad("the rows are not the planner's order ("+d.rows.join()+" vs "+d.plan.join()+")");
+      if(!/min/.test(d.line)||d.line.toLowerCase().indexOf(rtName(d.plan[0]).toLowerCase())<0||!/ m /.test(d.line))return bad("the passive line lacks the minutes, the walking or the first place ("+d.line+")");
+      if(!d.way||d.way.join()!==d.plan.join())return bad("the line on the wall does not show the plan");
+      gsTap('.mine-sheet [data-mine="go"]');return twUntil(function(){return ui.route&&ui.route.id==="mine"&&ui.route.entry},8000)}).then(function(r){if(Array.isArray(r))return r;var R=ui.route;d.entry=R?R.entry:"";d.order=R?R.state.order:[];
+      if(!r||d.entry!==rtFill(TXT("mine_start"),[null,null,rtName(d.order[0])])||d.order.join()!==d.plan.join()||ph.querySelector(".mine-sheet"))return bad("Go did not start Your route in the plan's order with its start line ("+d.entry+")");
+      return mnPut([true,"the pill said “"+d.pill+"”; the rows "+d.rows.map(rtName).join(", ")+" (hearted "+ids.map(rtName).join(", ")+"); “"+d.line+"”; Go: “"+d.entry+"”",d])})}});
+AGSCENES.push({id:"fs_reorder",where:"wall",label:"Your own route · drag a stop by its handle to the top, Move down, then Let Azu order it (the walking it saves)",
+  q:T("nothing: with three places in My list, opens its sheet, drags the last row's handle to the top, presses the first row's Move down, then Let Azu order it",
+    "nada: com três lugares em A minha lista, abre a folha, arrasta a pega da última linha para o topo, carrega em Descer na primeira linha e depois em Deixar o Azu ordenar"),
+  expect:T("The row follows the finger and lands first; the order is now the visitor's (kept), with Let Azu order it and the walking the visitor's order adds; Move down moves a row one place; Let Azu order it brings back the planner's order and Azu says it walks less.",
+    "A linha segue o dedo e fica em primeiro; a ordem passa a ser a do visitante (mantida), com Deixar o Azu ordenar e a caminhada que a ordem do visitante acrescenta; Descer move uma linha um lugar; Deixar o Azu ordenar repõe a ordem do planeador e o Azu diz que anda menos."),
+  setup:mnSetup,
+  act:function(){var d={},bad=function(why){return mnPut([false,why,d])};P.favourites=["ribeira_palace","twin_tower_church","domed_church"];emit("favourites.changed");rfsStand("castle_hill");mineSheetOpen();
+    return gsWait(400).then(function(){d.r0=mnRows();var g=ph.querySelectorAll(".mine-sheet [data-minedrag]"),last=g[g.length-1],rows=ph.querySelectorAll(".mine-sheet [data-minek]");if(!last||rows.length!==3)return bad("the sheet has no handles");
+      var dy=rows[0].getBoundingClientRect().top-rows[2].getBoundingClientRect().top-8;gsTouch(last,dy);return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;
+      d.r1=mnRows();d.own=(ph.querySelector(".mine-sheet .mine-own")||{}).textContent||"";d.x=mineExtra();
+      if(d.r1[0]!==d.r0[2]||P.myRoute.order!=="mine"||routeKind(rtRoute("mine"))!=="kept"||d.own.indexOf(TXT("mine_letazu"))<0)return bad("the drag did not move the last row first and keep the visitor's order ("+d.r1.join()+", "+P.myRoute.order+")");
+      if(d.x.extra>=0.5&&d.own.indexOf(fmtNum(Math.round(d.x.extra)))<0)return bad("the walking the visitor's order adds is not said ("+d.own+")");
+      gsTap('.mine-sheet [data-mine="down"][data-minei="0"]');return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;d.r2=mnRows();
+      if(d.r2[1]!==d.r1[0]||d.r2[0]!==d.r1[1])return bad("Move down did not move the first row one place ("+d.r2.join()+")");
+      gsTap('.mine-sheet [data-mine="letazu"]');return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;d.r3=mnRows();d.said=(ph.querySelector(".mine-sheet .mine-said")||{}).textContent||"";
+      if(P.myRoute.order!=="plan"||d.r3.join()!==minePlan().order.join()||d.said!==TXT("mine_letazu_said")||ph.querySelector(".mine-sheet .mine-own"))return bad("Let Azu order it did not bring back the planner's order with Azu's word ("+d.r3.join()+")");
+      return mnPut([true,"dragged "+rtName(d.r0[2])+" first (“"+d.own+"”); Move down: "+d.r2.map(rtName).join(", ")+"; Let Azu order it: "+d.r3.map(rtName).join(", ")+" (“"+d.said+"”)",d])})}});

@@ -7,7 +7,7 @@
 //            it (its width the column's); dragged back, scale 1 again; the column scrolls when the phone is taller than the window;
 // [keyboard] a real click in Main AR's field shows the keyboard's stand-in at the phone's foot (the study's 336 pt) with the search
 //            map just above it; a real click on a key types its letter; a click outside the phone takes the focus and the block goes;
-// [depth]    at Quick the prepared level's places (Detail) stay on the wall as quieter markers with no name, the Depth's own places
+// [depth]    (a copy one level below its source since P10.7d) at Quick the prepared level's places (Detail) stay on the wall as quieter markers with no name, the Depth's own places
 //            keep theirs; at Normal every place keeps its name; picking Quick on the start's Depth says its line aloud;
 // [more]     the palace's card at Quick: More about this place opens more blocks on each real tap, until the card shows every block
 //            it has and More is gone;
@@ -71,10 +71,12 @@ const { chromium, labUrl } = require('./pw');
 
   // ---------- [depth] ----------
   const labels = async len => { await R(`findReset();setProfile("length","${len}","settings");goScreen("main",{stop:"closed"});var g=placeById("arched_gate"),pl=D.wall.plane;mainLookAt(g.pos.x/pl.w,g.pos.y/pl.h);renderAll(true);worldKick();""`); await W(1600);
-    return J('(function(){var ids=(WORLD.placed||[]).map(function(x){return x.id});return{ids:ids,gate:scopeShown(placeById("arched_gate"),scopeNow()),prep:depthPlacePrepared(placeById("arched_gate")),domed:depthPlacePrepared(placeById("domed_church_w"))}})()') };
+    return J('(function(){var ids=(WORLD.placed||[]).map(function(x){return x.id});return{ids:ids,gate:scopeShown(placeById("arched_gate"),scopeNow()),prep:depthPlacePrepared(placeById("arched_gate")),domed:depthPlacePrepared(placeById("domed_church_w")),twin:depthPlacePrepared(placeById("twin_tower_church_w")),lv:["twin_tower_church","twin_tower_church_w","twin_tower_church_e","domed_church","domed_church_w"].map(function(id){return placeById(id).level}).join()}})()') };
   const dq = await labels('quick'), dn = await labels('classic');
-  ok('[depth] at Quick the prepared level\'s place in view (the Arched gate, a Detail) stays on the wall as a quieter marker with no name, while a Landmark beside it keeps its own (' + dq.ids.join(', ') + ')',
-    dq.gate && dq.prep && !dq.domed && dq.ids.indexOf('arched_gate') < 0 && dq.ids.indexOf('domed_church_w') >= 0, dq);
+  // round P10.7d (call 156): a copy sits one hierarchy level below its source, so the Domed church (west) is a Detail now (it was a
+  // Landmark beside the gate) and the Twin-tower church's copies Landmarks under their Hub
+  ok('[depth] at Quick the prepared level\'s places in view (the Arched gate and the Domed church (west), Details) stay on the wall as quieter markers with no name; a copy sits one level below its source (the Twin-tower church\'s copies Landmarks, not prepared) (' + dq.ids.join(', ') + ')',
+    dq.gate && dq.prep && dq.domed && !dq.twin && dq.lv === 'level_1,level_2,level_2,level_2,level_3' && dq.ids.indexOf('arched_gate') < 0 && dq.ids.indexOf('domed_church_w') < 0, dq);
   ok('[depth] at Normal it is no longer prepared and keeps its name (' + dn.ids.join(', ') + ')', dn.gate && !dn.prep && dn.ids.indexOf('arched_gate') >= 0, dn);
   await R('window.__said=[];on("say.after",function(t){window.__said.push(t)});D.app.onboarding.layout="one";gdLaunch("first");var go=ph.querySelector(\'[data-start="go"]\');if(go)gsTouch(go);""'); await W(800);
   for (let i = 0; i < 5; i++) { if (await R('!!ph.querySelector(\'[data-chs="length|deep"]\')')) break; await R('var n=ph.querySelector(\'.gdpages [data-gdpg="next"]\');if(n)gsTouch(n);""'); await W(700) }

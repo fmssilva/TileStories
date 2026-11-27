@@ -53,11 +53,14 @@ var LW_SHORT=JSON.parse(JSON.stringify({pois:D.wall.pois,zones:D.wall.zones,w:D.
 function lwShift(p,dx){p.pos.x+=dx;(p.world.shapes||[]).forEach(function(sh){sh.knots.forEach(function(k){k.x+=dx})});
   (p.world.parts||[]).forEach(function(q){if(q.at)q.at.x+=dx;if(q.box){q.box.x0+=dx;q.box.x1+=dx}});return p}
 /* the long wall's places from the short wall's (a copy: its own id and name, no card point, its Media here kept only where a shape of its
-   own anchors it, each use its own id), in wall order */
+   own anchors it, each use its own id; round P10.7d, call 156: one hierarchy level below its source, so the wall's Hubs stay unique), in
+   wall order */
 function longWallPlaces(short){var by={};short.forEach(function(p){by[p.id]=p});
   return LONG_WALL.places.map(function(e){var p=lwShift(JSON.parse(JSON.stringify(by[e.from||e.id])),e.copy*LONG_WALL.tile);
-    if(e.from){p.id=e.id;p.name=e.name;delete p.point;p.world.onWall=(p.world.onWall||[]).filter(function(u){return u.placement&&u.placement.anchor}).map(function(u){return Object.assign({},u,{id:u.id+"_c"+e.copy})})}
+    if(e.from){p.id=e.id;p.name=e.name;delete p.point;p.level=lwLevelBelow(p.level);p.world.onWall=(p.world.onWall||[]).filter(function(u){return u.placement&&u.placement.anchor}).map(function(u){return Object.assign({},u,{id:u.id+"_c"+e.copy})})}
     return p}).sort(function(a,b){return a.pos.x-b.pos.x})}
+/* the hierarchy level just below a level (by the levels' Priority; the lowest stays itself) */
+function lwLevelBelow(key){var ls=D.wall.levels.slice().sort(function(a,b){return(+a.priority||99)-(+b.priority||99)}),i=ls.map(function(l){return l.key}).indexOf(key);return i>=0&&i<ls.length-1?ls[i+1].key:key}
 /* the long wall's finds from the short wall's: each zone's box in its copy, its reader line where it says where */
 function longWallFinds(zones){return zones.filter(function(z){return z.kind==="find"}).map(function(z0){var z=JSON.parse(JSON.stringify(z0)),f=LONG_WALL.finds[z.id]||{copy:0},dx=f.copy*LONG_WALL.tile;
   if(z.box){z.box.x0+=dx;z.box.x1+=dx}if(z.at)z.at.x+=dx;if(f.reader)z.reader=f.reader;return z})}

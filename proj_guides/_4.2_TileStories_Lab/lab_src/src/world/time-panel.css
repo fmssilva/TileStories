@@ -1,0 +1,32 @@
+/* The visitor's time (world/time-panel.js, round P10.7d): the route's sheet and the time left's (a solid panel above the dock, like the
+   Mini's Stops), the panel's three parts (the levels with their real times, the time control, the place bar), Fun's two big buttons, the
+   time left heading the Mini's Stops, the finish time on the start balloon. A place taken out is transparent AND dashed, so its state never
+   rests on opacity alone. Unity: VisitDepthPanelView, ContentDepthSlider, RouteStopToggleBar (PROPOSED), the sheet a UI Toolkit panel */
+.vt-sheet.ts-panel{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);bottom:calc(var(--ts-touch-target) * 2 + var(--ts-space-4));z-index:var(--ts-layer-guide);max-height:calc(100% - var(--ts-touch-target) * 5);overflow:auto;padding:var(--ts-space-2) var(--ts-space-3) var(--ts-space-3)}
+.vt-body{display:flex;flex-direction:column;gap:var(--ts-space-2)}
+.vt-said{padding:0}
+.vt-lefttime{color:var(--ts-accent-text)}
+.vt-panel{display:flex;flex-direction:column;gap:var(--ts-space-3)}
+.vt-levels{display:flex;flex-direction:column;gap:var(--ts-space-1)}
+.vt-levels .ts-choice--grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vt-cap,.vt-keeps{color:var(--ts-ink-2)}
+.vt-ctl{display:flex;align-items:flex-end;gap:var(--ts-space-2)}
+.vt-ctl .ts-slider{flex:1;min-width:0}
+.vt-ctl .ts-slider__head{display:none}
+.vt-time{color:var(--ts-accent-text)}
+.vt-levels .ts-choice__opt{padding:var(--ts-space-4) var(--ts-space-2) var(--ts-space-3)}
+.vt-levels .ts-choice__mark{top:var(--ts-space-1);right:var(--ts-space-1);width:var(--ts-space-4);height:var(--ts-space-4)}
+.vt-ctl{align-items:center}
+.vt-ctl > .ts-ibtn{margin-bottom:var(--ts-space-4)}
+.vt-fun{display:flex;flex-direction:column;align-items:center;gap:var(--ts-space-2)}
+.vt-funb{display:grid;grid-template-columns:1fr 1fr;gap:var(--ts-space-2);width:100%}
+.vt-funb .ts-btn[aria-disabled="true"]{opacity:.45}
+.vt-bar{display:flex;flex-wrap:wrap;gap:var(--ts-space-2)}
+.vt-place--out{/* unity: sprite (the out chip's dashed frame) */opacity:.4;outline:var(--ts-chosen-border) dashed var(--ts-ink-2);outline-offset:calc(var(--ts-chosen-border) * -1)}
+.vt-place[aria-disabled="true"]{cursor:not-allowed}
+.vt-acts{display:flex;flex-direction:column;gap:var(--ts-space-2);padding-top:var(--ts-space-1)}
+.vt-lefthead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ts-space-2);padding:0 0 var(--ts-space-2) var(--ts-space-1)}
+.vt-lefthead b{color:var(--ts-accent-text)}
+.rt-list [data-vtout] .ts-row__text small{font-style:italic}
+.wtour .vt-ballt{margin-top:var(--ts-space-1)}
+.ts-motion-reduced .vt-sheet,.ts-motion-reduced .mine-sheet{animation:none;transition:none}

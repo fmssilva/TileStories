@@ -1,0 +1,24 @@
+/* Your own route (world/route-mine.js, round P10.7d): My list's sheet over Main AR (a solid panel above the dock, like the Mini's Stops,
+   the wall and its line behind it), its rows in the route's order with Move up, Move down and the drag handle, the passive line, the
+   visitor's order chip with the walking it adds, Go and I'll explore them myself. A row being dragged lifts and follows the finger by its
+   real index. Unity: a UI Toolkit panel on the main screen (VisitorRouteSheet, PROPOSED) over ListRowView rows, a ListView with
+   reorderable = true and reorderMode = Animated */
+.mine-sheet.ts-panel{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);bottom:calc(var(--ts-touch-target) * 2 + var(--ts-space-4));z-index:var(--ts-layer-guide);max-height:calc(100% - var(--ts-touch-target) * 5);overflow:auto;padding:var(--ts-space-2) var(--ts-space-3) var(--ts-space-3)}
+.mine-body{display:flex;flex-direction:column;gap:var(--ts-space-2)}
+.mine-rows .ts-row__trail{gap:0}
+.mine-ud{display:flex;flex-direction:column}
+.mine-ud .ts-ibtn{min-height:0}
+/* Expert: the arrows stay for keys, switches and screen readers, out of sight until one has the focus (study _4.6 S6: the row's actions) */
+.mine-rows--grip:not(.mine-rows--arrows) .mine-ud:not(:focus-within){position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.mine-rows .ts-ibtn[disabled]{opacity:.35}
+.mine-grip{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--ts-touch-target);height:var(--ts-touch-target);cursor:grab;touch-action:none;color:var(--ts-ink-2)}
+.mine-grip .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+.mine-row--drag{position:relative;z-index:1;background:var(--ts-surface);box-shadow:var(--ts-shadow-raised);border-radius:var(--ts-radius-m)}
+.mine-line{color:var(--ts-ink-2)}
+.mine-own{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ts-space-2)}
+.mine-own small{color:var(--ts-ink-2)}
+.mine-acts{display:flex;flex-direction:column;gap:var(--ts-space-2);padding-top:var(--ts-space-1)}
+.mine-said{padding:0}
+.you .mine-body{padding-top:var(--ts-space-1)}
+/* the sheet scrolls inside its frame in every look (Playful's 9-slice panel keeps its content otherwise) */
+.ts-app .mine-sheet.ts-panel,.ts-app .vt-sheet.ts-panel{overflow-y:auto;overflow-x:hidden}

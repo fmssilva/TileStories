@@ -1000,20 +1000,21 @@ What each test file in this folder checks, by the modules it covers. How to run 
   line and the ambient row, the lead (the toast, no balloon, the line, guidance quiet, the strip's Go there waking a stop), You, open's
   ticks, a story's Walk there, The line Off and On the path zone, the floor after +2 min, and the three marks of the P10.2 review
   (Playful's start balloon, Azu off the Reconstruction label, the drop line's first sentence) (MUTATE: wake, nearest, ambient, story,
-  line, floor, marks). The floor changed `wt_time`'s time beat: +2 min no longer drops a stop for time (the plan fits the Quick plan's
-  minutes), so its drop offer now comes from Classic's Stops at most 2 (App › 1.1). With all three leaders playing, `test12v`'s two
+  line, floor, marks). The floor, the drop offer and the stops cap are retired (call 143 h): +2 min cuts and drops nothing, and `wt_time`
+  checks that the clock running on keeps every stop. With all three leaders playing, `test12v`'s two
   [editor] checks read Who leads without "later" and the route's line "You, in order leads".
 - *The wall's welcome, the ambient switch, the drop line's minutes, You, open's icons and the P10.3 marks* (`world/wall-welcome`,
   `world/route-plan`, `world/wall-route`, `world/route-resume`, `world/route-ambient`, `world/route-choices`, `world/wall-strip`,
   `world/route-way`, `world/pointing`, `world/wall-life`, round P10.4, call 129): `tests/test13c.js` (Node, 1 s) checks the welcome's door
   order (Take the tour, Play with its soon, Watch the wall, Just look around; a route kept: Continue first, Start again beside it; the
-  author's doors Off), the late joiner (under half the visit length's minutes left: 8 of Classic's 30 is late, 16 and exactly half are not)
-  and the visit's clock (the welcome starts it, a route only when none has) (MUTATE: doors, late, clock). `tests/test13d.js` plays it by real
+  author's doors Off), the notice past the visitor's time that replaced the late joiner (call 143 h: the minutes past, once a place, never
+  a cut) and the visit's clock (the welcome starts it, a route only when none has) (MUTATE: doors, late, clock). `tests/test13d.js` plays it by real
   clicks: the console's `wt_welcome` first (Start the app, the wall wakes, the four doors, Play's soon, Continue first after a later launch,
-  a late joiner's 8 minutes, the ambient offer Off), 1.3's The wall's welcome rows (The wake None, one Undo step), 6.0's The ambient offer
+  a later start's real minutes, the ambient offer Off), 1.3's The wall's welcome rows (The wake None, one Undo step), 6.0's The ambient offer
   and Look for, 6.1's The welcome line, the wake by the preview bar's Start the app (a row of the wall brighter in its light, a tap skips
   it), guidance quiet and no Opening message, the clock from the welcome, Play / Watch the wall / Just look around, Continue after a later
-  launch, the late joiner by +2 min and Explore, the ambient offer Off then On with Look for 6 s typed, the drop line's plan minutes, You,
+  launch, a later start by +2 min and Explore (the start line says the plan's real minutes), the ambient offer Off then On with Look for 6 s
+  typed, no drop offer at a stop's end (retired, call 143 h), You,
   open's icon beads, the told place's name an obstacle for the pointers and an offer an avoid box for Wall Life (MUTATE: wake, continue,
   clock, late, ambient, drop, icons, told, offer). Start the app is now followed by the welcome, so test9l, test9s, test11y, test11z and
   the gd8 console scenes, which test the guidance's own start (its first words the Opening message), turn the welcome Off.
@@ -1102,3 +1103,15 @@ What each test file in this folder checks, by the modules it covers. How to run 
   target, the hand-over to the anchored tag, the chips' counts and combinations, a greyed chip, a chapter, the pill, the screen reader's
   slider, 2.6's Filters and The map, 3.3.1's Also by a real click (one Undo step) and the filter's empty line with the 8 registered lines
   (MUTATE: follow, stay, gap, dock, target, filter, also, focus). test11x's filter check and test12f's [one] press the search's chips.
+- *Go, your own route, the time panel and the time left* (`world/route-mine`, `world/time-panel`, `world/route-plan` the visitor's order,
+  Make it mine's copy, Fun's step, the refill and the place bar's out, `world/wall-route` want and out, `world/long-wall` a copy one level
+  below, round P10.7d, calls 141 a, 143, 147, 156): `tests/test13s.js` (Node, 1 s) runs the study's worked examples on the real-length wall:
+  the plan from 12.0 m (the palace, the twin church, the domed church; 8.4 m, the cost 20.6; the twin church first 27.2), the visitor's order
+  kept (domed first: 19.8 m, about 11 m more), one place, a long list (14), Make it mine's roles, Fun's one-minute step, the refill of the
+  places to come only and the place bar during a tour (MUTATE: kept, extra, notchby, copy, refill, out). `tests/test13t.js` (about 3 min, on
+  the long wall) clicks and types on the page: the console's `fs_go`, `fs_reorder`, `vt_panel` and `vt_left` first; My list's pill, the
+  plan on the wall, Move up by the keyboard, I'll explore them myself; Explore's clock, Quick, the slider dragged by the mouse, ArrowLeft and
+  its `aria-valuetext`, a place out (transparent and dashed), the last place kept; Fun's A bit more; On tap's Take me there leading to a
+  place that wakes on arrival; the start balloon's Change the time and the Mini's Stops' time left; the new voice lines in EN and PT, Fun
+  and Expert; 6.1's read-only Your own route and 6.0's line (MUTATE: order, bar, slider, fun, take). Rewritten to the new model: test13n
+  [card] (Take me there is on), test13l [list] (My list in the planner's order), test13r [depth] (a copy one level below its source).

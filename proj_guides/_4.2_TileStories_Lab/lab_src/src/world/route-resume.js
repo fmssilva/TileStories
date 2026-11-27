@@ -88,6 +88,7 @@ on("gb.go",function(k){var r=D.wall.routes[0];if(!r)return;if(k==="rt_cont"){rtC
 /* Settings' Forget: the route's place goes with the visitor's */
 on("profileChanged",function(k){if(k!=="forget")return;D.wall.routes.forEach(function(r){rtDrop(r.id)});ui.routeHeld=null;rtOfferHide()});
 /* ----- Lab only: the clock +2 min (the preview bar, developer-only, while a route plays or is held) ----- */
-/* round P10.4: also once the visit's clock runs (the welcome starts it), so a late joiner can be tried */
+/* round P10.4: also once the visit's clock runs (the welcome starts it): the finish times and the notice past the visitor's time (round
+   P10.7d, world/time-panel.js) can be tried */
 on("ptool.html",function(h){return ui.route||ui.routeHeld||ui.rtVisitT0?h+'<button type="button" data-pt="rtclock" title="'+TXH("pbar_tip_rtclock")+'">'+TXH("pbar_rtclock")+'</button>':h});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-pt="rtclock"]');if(!b)return;e.stopPropagation();e.preventDefault();LAB.rtClock=(+LAB.rtClock||0)+120000;rtResumeTick()},true);

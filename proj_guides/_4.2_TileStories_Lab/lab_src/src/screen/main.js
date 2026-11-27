@@ -42,7 +42,9 @@ function mainSearchPh(np){return D.app.main.near==="search"&&np?nameIn(TXT("main
 /* the search field: search's own (world/find.js findFieldHtml: its suggestions, keys and live region), with the voice and filter buttons */
 function mainSearch(){var Sr=D.app.main.search;if(Sr.at==="off")return"";var ph1=mainSearchPh(mainNear());
   return'<div class="mn-search">'+findFieldHtml("main",ph1,(Sr.voice?compHtml("iconButton",{icon:"mic",size:"s",aria:TXT("main_voice"),attrs:' data-main="voice"'}):"")+
-    (Sr.filter&&D.app.main.search.filters!=="off"?compHtml("iconButton",{icon:"sliders",size:"s",aria:TXT("main_filter"),attrs:' data-main="filter" aria-pressed="'+findFilterOn()+'"'}):""),TXT("main_search_ph"))+'</div>'}
+    (Sr.filter&&D.app.main.search.filters!=="off"?compHtml("iconButton",{icon:"sliders",size:"s",aria:TXT("main_filter"),attrs:' data-main="filter" aria-pressed="'+findFilterOn()+'"'}):"")+
+    /* round P10.7d: the field's other tools (My list's pill, world/route-mine.js) */
+    pipe("main.searchTools",""),TXT("main_search_ph"))+'</div>'}
 /* the mini-map: one element with the route's wall strip (round P10.2, Q8 a): world/wall-strip.js draws both forms */
 function mainMinimap(){return wstMapHtml()}
 function mainHint(){if(!D.app.main.hints.tracking||!camAway())return"";return'<div class="mn-hint">'+compHtml("panel",{kind:"glass",lead:uiIcon("scan"),title:TXT("main_hint"),body:esc(TXT("main_hint_line")),hook:"mn-hintp"})+'</div>'}

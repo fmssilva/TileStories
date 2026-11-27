@@ -12,7 +12,7 @@
    The summary card (round P10.7c, study _4.6 S2): a place picked in the search (the loupe's places, world/wall-loupe.js) opens On tap
    from the search; while the place is off the screen (on the real 22.5 m wall a match is often metres away) its compact card is drawn
    docked at the foot instead of anchored: the place's picture, its symbol, name and distance, its summary, Story, ♥ (My list) and Take me
-   there (disabled until P10.7d), ✕; the pointer names the place (pointers.target, world/pointing.js) and the wall keeps only the
+   there (round P10.7d: a route of one place, world/route-mine.js), ✕; the pointer names the place (pointers.target, world/pointing.js) and the wall keeps only the
    pointers (main.pointersOnly). When the visitor turns to it and the place comes into view, the card hands over to the place's own
    anchored look (one component, two placements). Reduce Motion: no rise. Expert: the condition after the category.
    Unity: OnTapLayout (the look), OnTapView (the parts on the phone's UI Toolkit layer over the camera; the wrap a flex-wrap row with its
@@ -53,7 +53,9 @@ function tapPicture(p,bx){var b=bx||placeBox(p),pl=D.wall.plane,pad=bx?0:0.18,w=
 /* open, close, act */
 function tapOpen(id,o){var p=D.wall.pois.filter(function(x){return x.id===id})[0];if(!p)return false;ui.tap={id:id,find:!!(o&&o.find)};WORLD.focus=id;WORLD.focusT0=performance.now()/1000;tapPaint();worldKick();emit("tap.opened",id);return true}
 function tapClose(){var was=ui.tap;ui.tap=null;WORLD.focus=null;var l=ph.querySelector(".tapc");if(l)l.remove();worldKick();if(was)emit("tap.closed",was.id)}
-function tapAct(a){var p=ui.tap&&D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;if(a==="save"){favToggle(p.id);tapPaint();return}if(a==="take")return;tapClose();if(a==="close"){renderPhone(false);return}
+function tapAct(a){var p=ui.tap&&D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;if(a==="save"){favToggle(p.id);tapPaint();return}
+  // round P10.7d: Take me there leads there (world/route-mine.js: a route of one place)
+  if(a==="take"){tapClose();firstAnswer("tap.take",p.id);return}tapClose();if(a==="close"){renderPhone(false);return}
   if(a==="soon")soonOpen(p.id);else if(a==="card"||a==="tour")doAction(a,p.card,"tap",p.id);else if(a==="ask")doAction("ask",null,"tap");
   else if(a==="gallery")galleryOpen(p.card,0,"tap");else doAction(a,p.card,"tap",p.id)}
 
@@ -68,7 +70,7 @@ function tapDockLift(dd){var c=dd.querySelector(".tap-docked");if(!c)return;var 
 /* the summary card docked: a place opened from the search while it is off the screen */
 function tapDocked(p){if(!ui.tap||!ui.tap.find||!p)return false;var s=worldToScreen(p.pos.x,p.pos.y);return!!(s.behind||s.x<0||s.x>ph.offsetWidth||s.y<0||s.y>ph.offsetHeight)}
 /* the docked card: the place's picture, its symbol, name and distance, its summary (Expert: its condition after the category), its row
-   (Story, ♥, Take me there: disabled until P10.7d) and ✕; a Coming soon place opens its Coming soon state and has no row */
+   (Story, ♥, Take me there: the way there, world/route-mine.js) and ✕; a Coming soon place opens its Coming soon state and has no row */
 function tapDockHtml(p,T){var name=L(p.name),c=wallCat(p),far=wallFar(p.id),sum=p.soon?TXT("tap_soon_line"):L(p.summary),on=favOn(p.id),st=audienceNow()==="expert"&&p.status?conditionStep(p.status):null,
     open=p.soon?"soon":p.card?"card":"",b=function(a,icon,w,more){return compHtml("iconButton",{icon:icon,fill:a==="save"&&on,kind:a==="card"?"main":"",label:TXT(w),aria:TXT(w),attrs:' data-tapact="'+a+'"'+(more||""),hook:"tap-b"+(a==="save"&&on?" tap-b--on":"")})};
   return'<div class="tap-docked" role="group" aria-label="'+esc(name)+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"tap-dockp",html:
@@ -77,7 +79,7 @@ function tapDockHtml(p,T){var name=L(p.name),c=wallCat(p),far=wallFar(p.id),sum=
       '<span class="tap-sum">'+(st?'<b class="tap-cond">'+esc(L(st.row.name))+'</b> · ':"")+esc(sum)+'</span></span></div>'+
     compHtml("iconButton",{icon:"close",size:"s",kind:"plain",aria:TXT("tap_close"),attrs:' data-tapact="close"',hook:"tap-dockx"})+
     (p.soon||!p.card?"":'<div class="tap-row tap-dockrow">'+b("card","lines","tap_story")+b("save","heart",on?"tap_saved":"tap_save",' aria-pressed="'+on+'"')+
-      b("take","route","tap_take",' disabled aria-disabled="true" title="'+TXH("tap_take_soon")+'"')+'</div>')})+'</div>'}
+      b("take","route","tap_take")+'</div>')})+'</div>'}
 /* the layer: drawn for the open place at its place on the phone, each part from its component */
 function tapPaint(){var old=ph.querySelector(".tapc");if(old)old.remove();if(!ui.tap||!worldOn()||ui.stop!=="closed")return;
   var p=D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;
