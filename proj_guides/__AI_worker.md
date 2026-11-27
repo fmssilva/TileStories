@@ -19,109 +19,102 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.7 the quiz rally, the timeline sort and the route's stamps (call 140), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
+## `And now: Lab round -- P10.7b one finder, suggestions as you type, one list (calls 137 e, 141, 143), proj_guides\_4.6_Search_And_Your_Own_Route_Study.md`
 GATE: Lab.
 
 **Where we are:**
-- **P10.6 is done.** It was committed in 64d3728, and its lines were rendered in 76c6595 (review item 139). The Lab is republished (version 18) at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **The developer made call 140. Read it:**
-  - the gaps, the tray, the story and the section names stay as built;
-  - this round comes next;
-  - the rounds go on without a pause;
-  - **the FULL tier runs tonight from 23:30** (see The PC below).
-- **This round is the P10.7 row of `_4.5.1` §6.** Read these first:
-  - in `_4.5`: G5 (the timeline sort), G6 (the quiz rally, places as answers), G7 (the album: the route's stamps), the games' shared rules at the top of (G), and §5.1's "The game" row (a game as its own door, or as a layer on the tour);
-  - D19 (the wall's question bank, planned: Places › The wall › Questions);
-  - how the place banks (3.3.8), the quiz promise and finale, `game-ask.js`'s hints and the Timeline block work today;
-  - P10.5-P10.6's games: `world/wall-hunt.js` and its `huntStart(why, host)` host pattern, `world/game-plan.js`, `world/wall-quest.js`, 6.0 and 6.2's `GAME_EDIT[kind]`;
-  - the work plan's badges.
+- **P10.7 is done** (bc0a7f3, its lines 4a8085f; review item 144). The Lab is republished (version 22) at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN. The games' rounds are complete.
+- **Calls to read:**
+  - **Call 141 (a)** answered study `_4.6`: one list (My list is today's Saved), the order shown live, the visitor's order kept, Azu leads with "I'll explore them myself", several filters at once, search in a game hides the answers, the mic and Ask, one Make it mine.
+  - **Call 143** answered `_4.6.1`. Read it for later rounds; it does not change this one.
+  - **Call 140 (e):** the FULL tier runs tonight from 23:30.
+- **This round is `_4.6` §8's P10.7b row.** `_4.6.1` v1 §9 confirms it unchanged. Read `_4.6` first: S1 (suggestions as you type), S5 (My list), S10 (recent searches and the empty states), §2.4 (the gap: three matchers, four place-row builders, two visitor lists) and §5.2-§5.3 (the merged domain map and the code-merge plan). Then read `_4.6.1` §0 and V10, for the blocks' topics and categories the finder may read later.
 
-**The PC:** one heavy process at a time.
-- Use the `...\scratchpad\HEAVY_RUNNING` lock. Free memory must stay over ~3 GB and the CPU under ~40 %. Check for stray processes. Run reruns as ONE background script. If you use helper subagents, at most one of them runs tests at a time, and always under the lock. No self-test, and NOT the FULL or core tier.
-- **From 23:30 tonight, the Architect's FULL tier takes the lock (`architect-full...`) for about 4 h.** While it holds the lock, keep building and run no browser test. Wait for the lock to be free.
+**The PC:**
+- **One heavy process at a time:**
+  - use the `...\scratchpad\HEAVY_RUNNING` lock;
+  - keep free memory over ~3 GB and the CPU under ~40 %;
+  - check for stray processes;
+  - run reruns as ONE background script;
+  - if you use helper subagents, at most one runs tests at a time, always under the lock.
+- **No self-test, and NOT the FULL or core tier.**
+- **From 23:30 tonight the Architect's FULL tier takes the lock (`architect-full...`) for about 4 h.** While it holds it, keep building and run no browser test.
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
-### Build
-1. **D19 · the wall's question bank** (Places › The wall › Questions):
-   - questions about several places ("Which of these survived 1755? Point at it");
-   - each question has its answers as places (or regions), its choices for a picked answer, its explanation, EN / PT, Fun / Expert;
-   - seed 8-10 good questions for the Lab wall; the place banks (3.3.8) stay with their owners and are read, never copied.
-2. **G6 · the quiz rally (places as answers):**
-   - the visitor answers by aiming at a place and holding it (the hunt's ring, via the host pattern), by tapping a place on the wall, or by choosing;
-   - a near miss counts, and the ladder points;
-   - **along a route:** a question at each stop (layered on the tour: §5.1's "The game" row), or one finale;
-   - Expert keeps its score; Fun gets stars, Try again and co-op;
-   - Quick plays 3 questions, Deep 8;
-   - it pauses for Ask and a Solemn scene, and has a still form in the rest view;
-   - **Expert's Play** offers the rally first and the hunt beside it;
-   - Unity: `QuizRally` over `GuideQuestion` assets.
-3. **G5 · the timeline sort:**
-   - each stop gives a card ("1580s · the Torreão rises"), automatically from the places' Timeline blocks;
-   - at the end the visitor sorts 4-6 cards on a strip (Fun: 4 with pictures; Expert: 6, including 1755 and the Pombaline years);
-   - 3 tries, then the answer;
-   - on the wall, each card flies back to its place in order (Reduce Motion: they fade);
-   - uncertain dates ("c. 1500") are grouped into eras, so the sort is fair;
-   - Unity: a UI Toolkit drag list, then the fly-back in world space.
-4. **The route's stamps (G7):**
-   - a route completed gives its completion stamp;
-   - the work plan's badges become album stamps ("Explorer": the first route completed; name the others from the work plan);
-   - Expert sees them as a plain count in You, with no stickers.
+### Build (`_4.6` §8, P10.7b)
+1. **One finder, `world/find-plan.js` (pure; S1's rules):**
+   - it searches names, keywords, synonyms, categories, sections and the hunt's details;
+   - it folds accents in EN and PT, matches prefixes and allows one typo;
+   - it ranks the places near the visitor first;
+   - it hides ids a game wants hidden (the hook only; the games use it in P10.7e);
+   - it replaces the three matchers: `mainResults` (`main.js`), `xpMatch` (`explore.js`) and the agent's `find` (`agent/tools.js`).
+2. **One place row, `placeRow` in `places.js`:** Explore, You and the Mini's Stops all switch to it (four builders become one).
+3. **The search field, `world/find.js`,** on Main AR and in Explore:
+   - **the rows:** at most 5, each with the category, the name in bold, the distance and ♥ Add, with "Ask Azu" last;
+   - **accessibility:** the ARIA grid combobox, the keys and a live region;
+   - **S10:** Recent searches (not for Fun) and the empty states.
+4. **One list (call 141 a):**
+   - On tap's Save and every ♥ write `P.favourites` through `favToggle`;
+   - You › Saved is renamed **My list**: a list, no Go yet (Go comes in P10.7d).
 5. **The Editor:**
-   - **6.2:** Quiz rally (which places, how many per length, scoring from 6.0, along a route or as a finale, Shown, Try) and Timeline sort (Automatic · from the timelines; each card in place; Shown, Try), as `GAME_EDIT` kinds;
-   - **6.0 › Games:** the rally's scoring and the sort's tries, as code declarations;
-   - **Places › The wall › Questions:** the bank as its accordion, each question in place.
-6. **New guide lines** (the rally's start, each question, right / near / wrong, the explanations, the sort's start and its end, the stamps):
+   - 2.6's Search box rows;
+   - 3.3.1's keywords, EN and PT, in place;
+   - the synonym groups as Terms (8.2), for example "church / igreja / sé" and "palace / paço".
+6. **Content alongside:**
+   - every Lab place's keywords and the synonym groups the search needs;
+   - a "story on its way" summary line for the two Coming soon places.
+7. **New guide lines:** the empty list, no result, the Ask Azu row and Recent's empty state.
    - EN and PT, Fun and Expert where they play;
    - warm, never "Now + name";
    - register them only; the Architect renders them.
 
 ### Tests (each alone; the feature's tests)
-1. **Node tests**, with MUTATE:
-   - the rally's question choice per length;
-   - a near miss;
-   - the sort's eras and tries;
-   - the badges' rules.
-2. **A console scene `wt_rally`,** through the real controls:
-   - Expert's Play opens the rally: a question answered by holding the ring on a place, one by a tap, one by choosing;
-   - a near miss;
-   - the rally along the Classic route (a question at a stop);
-   - the timeline sort with a wrong try, then right, and the fly-back;
-   - the "Explorer" stamp after the first route.
-3. **A feature file**, with MUTATE.
-   - test13h, test13g, test13f, test13e, test13d, test12v and test8q stay green alone.
+1. **A Node test of the finder**, with MUTATE:
+   - folding, prefix and typo;
+   - category and section;
+   - near you first;
+   - hidden ids.
+2. **The scenes, through the real controls:**
+   - `fs_suggest`: type "chu" and see the rows (category, name, distance, ♥); ♥ one, then find it in My list; pick a row and the place opens;
+   - `fs_keys`: the arrow keys, Enter and Escape; the live region announces the count.
+3. **A structure check:** one matcher, one row builder, the old ones gone (named).
+4. **The feature file**, with MUTATE.
+   - test13j, test13h, test13f, test13d, test12v, test11y and test8q stay green alone.
    - Run the new file twice.
-4. **The print `p107\cap\rally.png`:**
-   - the rally (a question, holding the ring, right, a near miss) and the sort (the strip, a try, the fly-back);
-   - each in Premium / Playful × light / dark, plus text L;
-   - the stamps in the album and Expert's You;
-   - 6.2's rally and sort opened;
-   - The wall's Questions.
+5. **The print `p107b\cap\search.png`:**
+   - the field and its rows, Premium / Playful × light / dark, plus text L;
+   - the keys and focus;
+   - Recent and the empty states;
+   - My list;
+   - the Editor's rows.
 
 **Out of this round:**
-- Search as your own route (P10.7b; the Architect's study `_4.6` is written alongside: do not touch it);
-- Expert's quest;
-- the sound walk;
+- the map, the filters and the card (P10.7c);
+- the time (P10.7t);
+- Go and reorder (P10.7d);
+- search everywhere (P10.7e);
+- suggestions of related places (`_4.7`);
 - the FULL and core tiers (the Architect's);
 - Unity;
 - paid media.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p107\`.
+- Scratch folder: `...\scratchpad\p107b\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
 - Send the EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round. Order: 1, 2, 3, 4, 5, 6, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round. Order: 1, 2, 4, 3, 5, 6, 7, then the tests.
 
 WHAT (acceptance):
-1. **The bank exists:** D19 holds 8-10 questions with places as answers.
-2. **The rally plays:** by holding, by tapping and by choosing; a near miss counts; it plays along a route and as a finale; Fun and Expert each in its own form.
-3. **The sort plays:** 3 tries, eras, the fly-back.
-4. **The stamps:** a completed route's stamp and "Explorer" land in the album.
-5. **The tests are green alone and the print is made.** The merge plan has "P10.7 done" (the next free number), and the tracker is current.
+1. **One finder** replaces the three matchers, and **one row builder** replaces the four.
+2. **Suggestions as you type**: the rows, the ♥, the keyboard and the screen reader.
+3. **My list is the one list**, filled by every ♥ and On tap's Save.
+4. **The Editor's keywords and synonyms** are edited in place.
+5. **The tests are green alone and the print is made.** The merge plan has "P10.7b done" (the next free number), and the tracker is current.
 
-Send ONE final report with:
+Send ONE final report:
 - what each part changed, in 2 lines;
 - the files changed;
 - the prints;
