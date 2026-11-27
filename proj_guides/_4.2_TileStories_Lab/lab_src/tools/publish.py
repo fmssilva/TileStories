@@ -66,6 +66,37 @@ def packs_fresh():
             f.write('window.VOICEPACKS=' + json.dumps(names) + ';\n')
 
 
+# voice sets kept on this computer only (the developer, 2026-11-27: only Ryan · Duarte is rendered and published from now on; the
+# Lab version's 256 MiB): their packs stay home, and the published voicesets.js and packs.js leave them out
+HOME_ONLY_SETS = {'azure-sonia-raquel'}
+
+
+def home_only_dropped(src):
+    """voicesets.js or packs.js without the HOME_ONLY_SETS, written beside the hero scripts (stage_hero/voice/, not in git); the file
+    itself when nothing is dropped"""
+    txt = io.open(src, encoding='utf-8').read()
+    name = os.path.basename(src)
+    if name == 'voicesets.js':
+        a = txt.index('sets=') + len('sets=')
+        z = txt.index(';sets.forEach')
+        sets = json.loads(txt[a:z])
+        keep = [s for s in sets if s.get('id') not in HOME_ONLY_SETS]
+        if len(keep) == len(sets):
+            return src
+        txt = txt[:a] + json.dumps(keep, ensure_ascii=False) + txt[z:]
+    else:
+        a = txt.index('=') + 1
+        names = json.loads(txt[a:].strip().rstrip(';'))
+        keep = [n for n in names if n.split('/')[0] not in HOME_ONLY_SETS]
+        if len(keep) == len(names):
+            return src
+        txt = txt[:a] + json.dumps(keep) + ';\n'
+    dst = os.path.join(HERO_JS, 'voice', name)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    io.open(dst, 'w', encoding='utf-8', newline='\n').write(txt)
+    return dst
+
+
 def hero_glb_js(pub, glb):
     """the GLB's script at stage_hero/<its published path>.js, the build's form (build.py glb_scripts: it registers the bytes, base64, in
     window.AZ3D_GLB under the model's id, its file name; media/model.js modelClipBytes loads it when the .glb is not served)"""
@@ -109,8 +140,8 @@ def files():
     vo = os.path.join(ROOT, 'voicebench', 'out')
     for f in ('voicesets.js', 'packs.js'):
         if os.path.isfile(os.path.join(vo, f)):
-            out.append(('voicebench/out/' + f, os.path.join(vo, f)))
-    for s in sorted(d for d in os.listdir(vo) if os.path.isdir(os.path.join(vo, d))):
+            out.append(('voicebench/out/' + f, home_only_dropped(os.path.join(vo, f))))
+    for s in sorted(d for d in os.listdir(vo) if os.path.isdir(os.path.join(vo, d)) and d not in HOME_ONLY_SETS):
         sd = os.path.join(vo, s)
         packs = sorted(f for f in os.listdir(sd) if f.startswith('pack-') and f.endswith('.js'))
         for f in packs or sorted(os.listdir(sd)):

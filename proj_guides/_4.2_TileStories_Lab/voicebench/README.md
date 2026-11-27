@@ -43,8 +43,9 @@ python render.py gemini --en Kore --pt Kore               # needs: pip install l
   languages, every audience, and every count a game can say (the quiz's score for each number of questions, Don't say it!'s result and
   its callback for each slip count, its false taps 3 to 12). Lines made as the visitor plays or asks (the answers, a year's distance, the
   points in view) are live and never in it. 1773 lines, 137,547 characters.
-- **The sets:** `azure-ryan-duarte` (the guide's default) and `azure-sonia-raquel` cover the whole script (1591 of 1591, every line with the
-  mouth's curves), so both are offered to visitors. The ElevenLabs set `eleven-hpp4j3vqnfwauoo0d1us-ejartsrf33xovlh9hmuy` (Luis, pt-PT, and
+- **The sets:** `azure-ryan-duarte` (the guide's default) covers the whole script (every line with the mouth's curves) and is the
+  only set rendered and published from 2026-11-27 (the developer: the Lab version's 256 MiB; size work waits for Unity).
+  `azure-sonia-raquel` stays on this computer as it was (1591 lines), never published (`tools/publish.py` `HOME_ONLY_SETS`). The ElevenLabs set `eleven-hpp4j3vqnfwauoo0d1us-ejartsrf33xovlh9hmuy` (Luis, pt-PT, and
   Bella, en-US; Multilingual v2) keeps its 58 lines: it is a developer option (Creator plan credits), not offered to visitors. The Edge
   sets are this computer's only (`out-private/`). Each set keeps a few lines whose text has since changed (harmless, a few KB).
 - **Rendering what is missing:** after a change of words, `node export_script.js`, then `render.py` for each Azure set: a line already
