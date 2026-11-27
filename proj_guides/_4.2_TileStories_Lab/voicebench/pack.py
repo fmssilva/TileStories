@@ -14,12 +14,27 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out')
 LIMIT = 7 * 1024 * 1024  # characters a pack, well under the artifact's 16 MB a file
 
 
+def current_files(set_id):
+    """the set's MP3 names for the lines script.json still holds (by language and text), or None when either file is missing; the
+    published Lab holds at most 256 MiB a version, so the old lines stay on disk and out of the packs"""
+    sp = os.path.join(os.path.dirname(ROOT), 'script.json')
+    mp = os.path.join(ROOT, set_id, 'set.json')
+    if not (os.path.isfile(sp) and os.path.isfile(mp)):
+        return None
+    said = set((l['lang'], l['text']) for l in json.load(io.open(sp, encoding='utf-8')))
+    files = json.load(io.open(mp, encoding='utf-8')).get('files', {})
+    return set(v['src'] for v in files.values() if (v.get('lang'), v.get('text')) in said)
+
+
 def pack(set_id):
     d = os.path.join(ROOT, set_id)
     for f in os.listdir(d):
         if f.startswith('pack-') and f.endswith('.js'):
             os.remove(os.path.join(d, f))
     mp3 = sorted(f for f in os.listdir(d) if f.endswith('.mp3'))
+    cur_files = current_files(set_id)
+    if cur_files is not None:   # only the lines the script still says: a line whose text changed keeps its old MP3 on disk, never in a pack
+        mp3 = [f for f in mp3 if f in cur_files]
     packs, cur, size = [], [], 0
     for f in mp3:
         uri = 'data:audio/mpeg;base64,' + base64.b64encode(open(os.path.join(d, f), 'rb').read()).decode('ascii')
