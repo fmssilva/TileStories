@@ -19,13 +19,13 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.5 sections, the hunt and the album by looking (calls 118, 132, 133), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
+## `And now: Lab round -- P10.5 part B: sections, the hunt and the album by looking (calls 118, 132, 133, 134), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
 GATE: Lab.
 
 **Where we are:**
 - **P10.4 is done** (d332403, its lines rendered in bad4527; review item 131). The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
 - **The developer made call 132. Read it:** Azu stays home at the welcome; Just look around leaves the wall free; a late joiner has under half the minutes left; this round.
-- **The FULL tier ran after P10.4** (item 133: 141 files, 27 red in the run, 25 still red when rerun alone). Its reds are part A of this round.
+- **The FULL tier ran after P10.4** (item 133); its reds were part A of this round, now done (item 134).
 - **This round is `_4.5.1` §6's P10.5 row.** Read first:
   - `_4.5` C5 (the sections and their arithmetic), G1 (the hunt), G7 (the album by looking), §5.1's "The game" row, §5.3's Editor table, Q6 and Q11;
   - call 118 (b) (two kinds of stamp) and (e) (sections as zones, cut automatically, refined by the author);
@@ -37,82 +37,11 @@ GATE: Lab.
 - Check for stray processes. Run reruns as ONE background script.
 - No self-test, and NOT the FULL or core tier: the Architect runs those.
 
-### A. The FULL tier's reds (first)
-Each file below stayed red when the Architect reran it alone (logs in `...\scratchpad\tri104\<file>.log`). For each one:
-- decide **stale check** (the Lab changed on purpose in P10.1-P10.4: update the check to the new design, and say which call made the change) or **real bug** (fix the code);
-- never loosen a check just to pass it; never delete one without naming the call that retired it;
-- report each file in one line: stale or real, what changed, green alone after.
-
-Flaky (green alone, leave): test11u, test9g.
-
-- **test10a** (1):
-  - [opening] back plays the closing: the page shrinks into the preview, the card where the visitor left it (the preview 90 px down, as before) {"cl":[{"d...
-- **test10e** (2) -- the P10.2 Lab shell: the phone frame size:
-  - [size] phone_p: 390 x 844, its frame scaled to fit (never resized), portrait {"d":"phone_p","w":390,"h":844,"land":false,"tab":false,"k":1.01026,"r":[...
-  - [size] phone_p: 390 x 844, its frame scaled to fit (never resized), portrait {"d":"phone_p","w":390,"h":844,"land":false,"tab":false,"k":1.01026,"r":[...
-- **test10r** (1) -- likely real: `world/route-way.js` calls reduceMotion() itself; ask the service:
-  - [asked] no module decides by itself what "reduced" means: no reduceMotion() call outside the service ["world\\route-way.js: 1"]
-- **test10v** (1):
-  - [sizes] measured: buttons S 40 / M 48 / L 56; icon buttons 36 / 44 / 52 in a 48 target (D1-D3); the switch 52 x 32, its knob 24 (D4-D6); the slider's...
-- **test11a** (1):
-  - [edge] ...in Clear the edge is 3:1 or more against its ground on the rendered pixel, in the four looks; Quiet (a real click) puts the hairline back {"...
-- **test11f** (1):
-  - [dock-xl] at Text XL the open dock's eyebrow, in its four Looks, overlaps no control and is not cut (its words whole) {"xlBad":["paper {\"text\":\"Azu...
-- **test11j** (1):
-  - [publish] publish.py --stage on a clean copy runs the three checks and stages the page {"code":1,"out":"(allowed 0)\nok unity lint: 83 CSS files, 174...
-- **test11s** (2) -- likely real: a `world/` file uses a retired store or term (see the log's list):
-  - [tags] blocks, story rows, steps and places carry one tag shape ({len, aud}, known values, no old store); the shipped steps as tags (g5, g8 From Class...
-  - [none] no hidden[, step len, shortTour, deepDive or Keep / Skip store left in src/ (the migration rule in core/scope.js apart) ["world\\route-plan.js:...
-- **test11v** (4):
-  - [build] tools/effects_check.js passes on the tree (every look declares Calm, Reduced, a still and a cost; the wall within its budget) ""
-  - [build] a look without Calm (Rise) fails the check, named ""
-  - [build] a wall over its budget fails the check (the declared budget 25 lowered to 2: every use on the wall, the places included, over it) ""
-  - [library] Looks by kind lists every kind (17), each with its looks counted and, when it lives elsewhere, its home ["Card motions · Entrance · 8 looks...
-- **test11w** (3):
-  - [life] the wall's uses play: the birds, the guest and the curtain, and the night facade revealed ["ow3","tw1","tw2","rp3","rp4"]
-  - [tap] a real click on Story opens the card at its opening stop (half), the card that exists, and On tap closes ["main","half","half","square",false]
-  - [regress] the six Wall Life templates are on the wall (each at least once: P9.1 added the palace Ships at the quay, a second agent, call 111) ["agent"...
-- **test11x** (1):
-  - [camera] from the side (20°) a lifted On-tap part (Floating panels, 10 cm) moves apart from its place and the needle joins them; a flat one stays with...
-- **test11z** (2) -- older than P10 (red on HEAD before P10.4): Then's box as wide as the wipe:
-  - [compare] inline, Two pictures: a real drag moves the wipe (0.5 in the middle) and stops it at 0.02 and 0.98; Then's box as wide as the wipe, its pict...
-  - [compare] inline, The tiles on the wall: a real drag moves the wipe (0.5 in the middle) and stops it at 0.02 and 0.98; Then's box as wide as the wipe,...
-- **test12a** (1):
-  - [rise] the showcase place (The lost building rises) plays its clip: the model's drawn pixels grow over the rise; a use that picks Stands shows it at o...
-- **test12b** (2) -- [records] older than P10 (P9.2-P9.3's data, item 120):
-  - [records] every use names a record by media:<id> and it resolves (64 uses: the cards, the story, the hero, the gallery, the terms, the samples, the wa...
-  - [ready] Library › 5.1's Ready for visitors line counts what a pack holds that is not approved (the stand-in model In review); a real click on its Appr...
-- **test12j** (1):
-  - [matrix] each ▶ of each kind's 4.3 rows (a real click on its label) reaches its part: the ring found and in view on the phone (Premium light EN M, Pla...
-- **test12u** (3) -- likely stale: P10.1-P10.3 made Deep's pace and You, in order / You, open play:
-  - [record] the automatic "A tour of the wall" first: from the places, Azu leading, at Quick and Classic, its name in every language {"id":"wall_tour","f...
-  - [record] who leads: Azu plays; You, in order and You, open are declared, later [{"key":"azu","name":"Azu","plays":true},{"key":"ordered","name":"You,...
-  - [plan] Deep has no pace yet (the full planner, P10.2) {"len":"deep","pace":{"stop":180,"walk":25},"stops":[{"place":"p1","card":"k1","budget":180,"tri...
-- **test8n** (2) -- likely stale or real from the P10.2 Lab shell (the bar under the phone): the phone measures 853 / 730, not 844:
-  - The page: no title above the phone; the phone is 390 x 844 and its frame fits the window (900 - 48 >= 844: at its size) ["none",11,853,390,844]
-  - ...a shorter window: the same 844 px phone, its frame scaled to 760 - 48 [844,730]
-- **test8q** (1):
-  - [peek] Azu rises in a box whose bottom is the block's top edge (it clips), the 3D model's live canvas inside it (its still hidden) null
-- **test8u** (1):
-  - Scenes: 8 in the console, the guide's 7 (round 7: its controls' scenes), the guidance's 55 (rounds g1 and g2: 5 each; g3: 2; g4: 2; g5: 3; g6: 4; g7:...
-- **test9ea** (2) -- the Guide tab's rows (132 now; "Where the tour..." added) and its FOCUS:
-  - ...it holds every former 6 · Guide row: 128 before, 132 now, the same rows (and the 12 foldouts) {"missing":[],"extra":["Where the tour plays|D.guide....
-  - ...opening a section shows its part on the phone (FOCUS): Guide panel, Azu (Mascot), The start [["s7dock","",""],["s7mascot",".gblock|found|923",""],[...
-- **test9u** (1) -- crashed alone (a timeout in `skip`, line 150); in FULL it failed [pace]:
-  - [pace] three Tell me more in a row (real taps): the pace is deep, the next step offers it first ("More coming") and its deep part comes by itself afte...
-- **test9v** (0) -- crashed alone and in FULL: waits for `#ph .te-po` (line 165):
-- **test9x** (1):
-  - [name] ...and nowhere in the Editor does "Azu" remain: the Guide tab's text, help, labels and placeholders, every foldout open (the name is Lumi now)...
-- **test9y** (8) -- the P10.2 Lab shell (the full-height left column): the Editor's pinned headers and its links:
-  - [links] A real click on Ask about the view's reference row "Edit in Guide › The mascot speaks up" (The mascot comments) opens its path (4 · The mascot...
-  - [links] ...Captions' Highlight link (round 19, a real click): 1 · The mascot › Speech on screen open, its header just under its section's, its start n...
-  - [sticky] Scrolled by the wheel inside 2 · The tour › Guide panel: the section's header pinned at the top (0 px) and the panel's just under it, its top...
-  - [sticky] ...a row scrolled to (Talk button) lands under the pinned headers, not under them (its top 70 px, the headers' bottom 76 px), and is the one...
-  - [sticky] A real tap on the pinned Guide panel header scrolls back to its start (its top just under the section's header, 34 px) and leaves it open [tr...
-  - [sticky] ...a third level (Ways in › Guide button) does not pin: it scrolls away under Ways in, which is pinned at 34 px ["static",true,-16.25]
-  - and 2 more (the log)
-- **test9z** (1):
-  - [chip] the card's quiz chip 8 px or more from its eyebrow's words (the quiz's eyebrow), a 44 px hit area or more, and clear of the mascot {"gap":65.2,...
+### A. Part A is done (item 134; committed by the Architect)
+- 24 of the FULL tier's 25 reds are green alone (item 134 names each one stale or real).
+- **Read the tracker's HANDOFF section first** (`proj_guides/__curr_plan_tracker.md`): the places' x on the 640-unit plane, the eight finds (ten zones) checked by eye on `assets/wall/lisbon_1755.jpg` with their boxes, where the crop (`tapPicture(null, box)`) and Find it's rule (`gdFind*`) live, and where each P10.4 mark is fixed (`wlToast`'s quiet row, the `obs` list in `wallLabelsDraw`).
+- **test8q [peek] (the Architect's call):** the arm's bottom plus its 6 px gap lies 0.2 px into the guide block's first line, so Azu never peeks there. Treat an overlap under 1 px as touching, not covering: a sub-pixel tolerance in the free-spot rule (call 96 b still holds: the arm never covers words by a whole pixel). Name the tolerance as a constant; test8q green alone, MUTATE the tolerance to 0 red.
+- The Wall Life rule (`loopCap`: the always-on loops leave one slot while an occasional run is in view) stays as built.
 
 ### B. Build
 1. **Sections (C5, Q11 a): one zone concept used by all.**
@@ -166,14 +95,14 @@ Flaky (green alone, leave): test11u, test9g.
 - Keep the tracker current.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round. Order: A, 5, 1, 2, 3, 4, 6, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round. Order: test8q, 5, 1, 2, 3, 4, 6, then the tests.
 
 WHAT (acceptance):
-1. **Every part A file** is green alone, each named stale (with its call) or real (fixed).
+1. **test8q** is green alone with its named tolerance.
 2. **The wall is cut into sections**, and they feed the strip, the album's sets and the standing spots.
 3. **The hunt plays** from Play: crops and riddles, the ring's hold, the ladder; detail stamps only by looking.
 4. **6.0 and 6.2** show the hunt; the two P10.4 marks are fixed.
-5. **The tests are green alone, the print is made,** and the merge plan has "P10.5 done" and the tracker.
+5. **The tests are green alone, the print is made,** and the merge plan has "P10.5 done" (the next free number) and the tracker.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
