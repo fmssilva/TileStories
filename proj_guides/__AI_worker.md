@@ -19,35 +19,22 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.7e Search everywhere: games, the mic and Ask, Explore merged with its filters, the removals (calls 141, 150, 158), proj_guides\_4.6_Search_And_Your_Own_Route_Study.md + _4.6.1 + _4.7`
+## `And now: Lab round -- P10.7f The facets, the graph and the medals (calls 145, 147, 161), proj_guides\_4.7_Suggestions_Study.md`
 GATE: Lab.
 
 **Where we are:**
-- **P10.7d is done** (review item 159). My list is a route with Go, reorder, Take me there, the time panel with both bars, Fun's buttons and the time left. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **P10.7e is done** (review item 162): games hide their answers, the mic fills the field, Ask fills My list, Explore merged with its filter sheet and one `facetFilter`. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **Only the Ryan · Duarte voice set is rendered and published now** (call 161 e). Sonia · Raquel stays on this computer as it was. Spend no time on size or performance work: this is a prototype.
 - **The FULL tier runs tonight from 23:30, alone, for about 4 h** (call 140 e). See The PC below.
-- **This round is the P10.7e row of three studies, merged:**
-  - `_4.6` §8's P10.7e row;
-  - `_4.6.1` §9's P10.7e row (Ask sets the time's nearest notch; the removals count);
-  - `_4.7` §9's P10.7e row (Explore's filter sheet: categories, interests, the 1755 fate; one `facetFilter(p, f)` reader).
+- **This round is `_4.7` §9's P10.7f row.**
 - **Read first:**
-  - calls 141, 150 (b) and the P10.7d answers (the newest call; re-read the plan's end);
-  - `_4.6` S8 (games hide their answers, the hint, the ladder's rung), S9 (the mic), S4 and §5.2-§5.3 (Explore merged, the removals);
-  - `_4.7` §6.6 and its filter table (main and Also; the 1755 fate);
-  - P10.7b's finder (`world/find-plan.js`, `find.hidden`), P10.7d's route (`world/route-mine.js`, `routeCopyStops`, `routeNotchFor`) and Ask's tools (`make_route`).
-- **Fold in from P10.7d's review** (small fixes, named in your report):
-  - Main AR's list pill shows a heart, not the count, in its disc (the count may sit beside it);
-  - Playful's "A bit more" stays on one line;
-  - Text L: the time-left sheet's last line ("4 places, about 6 minutes") is no longer clipped;
-  - **test9x's two reds (the Architect's rerun):**
-    - [name]: "Let Azu order it" hardcodes the guide's name; the chip's words say `{name}` (EN and PT), and the Editor's scene labels and 6.1's read-only rows (`find-scenes.js` `fs_reorder`, `route-mine.js`) say "the guide";
-    - [voice]: the fake set's 2000 lines are now fewer than a real set's 2087 entries; give it 9000, so "a set with more lines" stays true.
-  - **the wake zone (P10.7d's Q4, taken by default):** a led place wakes when held anywhere in the view's central vertical band, not only its middle, so places high or low on the long wall wake too (every led route).
-  - **The voice packs as binary audio banks (review item 159, taken by default):**
-    - Why: the published Lab is near the artifact's 256 MiB a version (234 MB); base64 packs are a third bigger than their MP3s.
-    - What: `voicebench/pack.py` writes each pack as one binary file of the MP3s back to back (`pack-N.mp3`, served as `audio/mpeg`, under 15 MB; MP3 frames back to back are still a valid MP3, and the artifact takes only standard media types) plus a small index (file → offset, length) in `packs.js`.
-    - The Lab (`guide/voice.js`) fetches a bank once, slices a line's bytes into a Blob URL, and plays it as now.
-    - Keep: local runs read the MP3s directly; `tools/publish.py`'s `packs_fresh` and its file counts; test10q and test9x [voice] green.
-    - Report the new published size.
+  - calls 145 (A2 the medals, C2 the reasons, C10 interests orthogonal to categories) and 161;
+  - `_4.7` v1 §4 (the graph: facts, edges, strengths, reasons, the tiers), §6.6 (the taxonomy and Terms' Kinds), §6.8 (the medals) and §9's P10.7f row, with `graph.js`'s fixtures in the study;
+  - `_2.3_Marker_Hierarchy.md` (the levels), P10.7t's `placeInterests` and `levelRank`, and P10.7e's `facetFilter` and `placeFate`.
+- **Taken by default from P10.7e (the developer may still change them):**
+  - Ask's offline route chip keeps adding the nearest places until their Normal time reaches the minutes asked (at most 5), instead of always 3;
+  - the fate filter reads Ruin as Lost and Altered as Damaged.
+- **Fold in test10q's three reds** (the Architect's rerun; the expected result of call 161 e): Sonia · Raquel covers 1773 of 1825 lines and is no longer offered. Rewrite [editor], [set] and [offer] to one published Azure set (Ryan · Duarte offered, Sonia · Raquel named as "this computer only"); for the pick and the Undo use a complete stand-in set, as test9x does.
 
 **The PC:**
 - **One heavy process at a time:**
@@ -57,76 +44,74 @@ GATE: Lab.
   - run reruns as ONE background script;
   - if you use helper subagents, at most one runs tests at a time, always under the lock.
 - **No self-test, and NOT the FULL or core tier.**
-- **The FULL tier starts at 23:30 and holds the lock (`architect-full...`) for about 4 h.** While it holds the lock, keep building and run no browser test (Node tests and the build are fine); run your browser tests once it ends.
+- **The FULL tier holds the lock (`architect-full...`) from 23:30 for about 4 h.** While it holds it, keep building and run only Node tests and `python build.py`; run your browser tests once it ends.
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
 ### Build
-1. **Games hide their answers** (S8; call 150 b):
-   - while a hunt or a quest is on, the finder leaves out its hidden answers (`find.hidden`) and offers the hint row instead; tapping it climbs the game's hint ladder by one rung; nothing is counted as found;
-   - a detail found by search outside a game opens with **Show me**;
-   - then **What it finds** switches to **Everything** by default.
-2. **The mic fills the field** (S9): a mic button in the search field; in the Lab, the speech (or a plain stand-in when the browser has none) fills the field as typed text, and the finder runs on it.
-3. **Ask uses the finder and My list:**
-   - Ask's `make_route` becomes `list_add` (it adds places to My list, then offers Go: "Add 3 places to my list?"); its find uses the finder;
-   - "Make me a 20-minute route" and "only 30 more minutes" set the target's nearest notch (`routeNotchFor`), never a cut;
-   - offline, the same path runs from the route chip.
-4. **Explore merged** (S4, §5.2):
-   - Explore's sections in the study's new order, the same rows and chips as Main AR's search; Explore works as home with no camera, and Go starts on the rest view;
-   - **the filter sheet** (`_4.7`): categories, **interests** and the 1755 fate (Lost · Damaged · Survived), several at once with counts; one reader `facetFilter(p, f)` used by Explore, the map and the finder. Still standing joins in P10.7f.
-5. **The removals** (§5.2, `_4.6.1` §9), each named:
-   - `G.cam.route`, `mainLenses`, the `xpMatch` leftovers;
-   - `routeStopTrim`, `routeFit`, `routeLate`, `ROUTE_PACE` and `rt_drop` at 0 (count them);
-   - the code merge's structure counts in your report.
-6. **Make it a route (the author's)** in 6.1: a route made from a list of places, if P10.11 has not come first (it has not).
-7. **New guide lines** (the hint row, Show me, the mic, Ask's list_add and the time asks):
+1. **The facets** (§6.6):
+   - Terms (8.2) gain a Kind: Person, Style, Era, Function, Motif, Interest (the interests move here from 4.7);
+   - a place's **What it is** gains Also, Today and Built; **Its facts** gets pickers in place (a person, a style, an era, a function, a motif);
+   - a block's Facts are proposed from its text (passive, accepted in place);
+   - Explore's filter sheet gains **Still standing**;
+   - the Lab's demo facets on every place, so the graph has something to link (change content freely).
+2. **The graph** (`world/suggest-graph.js`, pure, §4):
+   - edges from shared facts, each with a strength (spec, noisy-or), a warm reason ("Same architect · Filippo Terzi") and its tier;
+   - the top 3 per place; a hidden pair never comes back;
+   - the old pick fields migrated, each named.
+3. **The Linked places accordion** in the Editor (each place):
+   - the top 3 with their reasons and passive marks; **Confirm**, **Edit the why**, **Hide** (one Undo step each);
+   - no per-field override buttons; the rows are the list itself.
+4. **The medals** (§6.8, call 145 A2):
+   - `medalsEarned`, `D.wall.medals`, 6.2 › Medals: the eleven, the split and the rename, the sets as section medals, the locked hints;
+   - themed medals stamp on the card and the album (Lost in 1755, Survivor of 1755, ...).
+5. **The P10.7e defaults above** (the offline chip's fill to the minutes; the fate's Ruin).
+6. **New guide lines** (the reasons' spoken forms, the medals):
    - EN and PT, Fun and Expert;
    - warm, never "Now + name";
-   - register them only; the Architect renders them.
+   - register them only; the Architect renders them in Ryan · Duarte.
 
 ### Tests (each alone; the feature's tests)
-1. **Node fixtures** with MUTATE:
-   - the finder with a game's hidden ids (the answer never listed, the hint row offered);
-   - `facetFilter` over categories, interests and the 1755 fate (main and Also, several at once, the counts);
-   - Ask's time phrases to the nearest notch;
-   - the removals' counts at 0.
+1. **A Node test with `graph.js`'s fixtures,** with MUTATE on each rule (spec, noisy-or, the threshold, top 3, a hidden pair):
+   - the 9 edges and their strengths 0.98, 0.97, 0.94, 0.72, 0.55;
+   - the reasons; spec 1.00 / 0.68 / 0.45; hide 0.98 → 0.97;
+   - the top 3 per place;
+   - the medals' coverage.
 2. **Scenes, through the real controls:**
-   - **`fs_game`:** the hunt on: "boat" → the hint row → the ladder's rung, nothing counted as found;
-   - **`fs_ask`:** the offline path: the route chip → "Add 3 places to my list?" → Go, planned, not left to right; then "only 30 more minutes" moves the notch;
-   - **`fs_explore`:** no camera: Explore as home, the filter sheet (an interest and a fate), the same rows and chips, Go on the rest view;
-   - **`fs_wake`:** on the long wall, a led place high on the picture wakes when held in the central band.
+   - **`sg_graph`:** open the palace's Linked places: the twin church "Same architect · Filippo Terzi", to glance at; Confirm; the mark goes; Hide the domed church on the castle; it is struck through and the castle's suggestions change;
+   - **`md_lost`:** open the palace and the twin church: Lost in 1755 is stamped; the gate: Survivor of 1755.
 3. **The feature file**, with MUTATE.
-   - These stay green alone: test13t, test13s, test13r, test13n, test13l, test13k, test12v, test11y, test9x (except [voice] until the render) and test8q.
+   - These stay green alone: test13u, test13v, test13t, test13m, test13n, test13l, test12v, test11y and test8q.
    - Run the new file twice.
-4. **The print `p107e\cap\find.png`:**
-   - the hint row in a game;
-   - Show me;
-   - the mic;
-   - Ask's list offer;
-   - Explore as home with its filter sheet;
+4. **The print `p107f\cap\graph.png`:**
+   - the Linked places accordion;
+   - the facets' pickers;
+   - Explore's Still standing;
+   - the medals on a card and in the album;
+   - 6.2 › Medals;
    - the four looks, plus text L.
 
 **Out of this round:**
-- the graph, the facets' Still standing and the medals (P10.7f);
-- the in-tour asks and the suggestions (P10.7g);
+- the suggest engine, the moments, the pace and the in-tour asks (P10.7g);
 - the FULL and core tiers (the Architect's);
 - Unity;
-- paid media.
+- paid media;
+- any size or performance work.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p107e\`.
+- Scratch folder: `...\scratchpad\p107f\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 1-4 with their tests and hand off 5-7 in the tracker). Order: the fold-ins, 1, 3, 4, 2, 5, 6, 7, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 1-3 with their tests and hand off 4-6 in the tracker). Order: 2, 1, 3, 4, 5, 6, then the tests.
 
 WHAT (acceptance):
-1. **Games hide their answers** and offer the hint; What it finds is Everything.
-2. **Ask adds to My list** and sets the time's notch; the mic fills the field.
-3. **Explore is merged** with its filter sheet and one `facetFilter`.
-4. **The removals are at 0** and named.
-5. **The tests are green alone and the print is made.** The merge plan has "P10.7e done" (the next free number; re-read the file's end), and the tracker is current.
+1. **The facets** are in Terms and on the places, and Explore filters Still standing.
+2. **The graph** gives the fixtures' strengths and reasons, top 3 a place.
+3. **The Linked places accordion** confirms, edits the why and hides, one Undo each.
+4. **Themed medals** are earned and stamped.
+5. **The tests are green alone and the print is made.** The merge plan has "P10.7f done" (the next free number; re-read the file's end), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
