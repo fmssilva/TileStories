@@ -22,3 +22,6 @@
 .you .mine-body{padding-top:var(--ts-space-1)}
 /* the sheet scrolls inside its frame in every look (Playful's 9-slice panel keeps its content otherwise) */
 .ts-app .mine-sheet.ts-panel,.ts-app .vt-sheet.ts-panel{overflow-y:auto;overflow-x:hidden}
+/* Main AR's list pill: the heart in the disc, the count on its corner (call 159: the disc never holds a number) */
+.mine-pill{position:relative;display:inline-flex;flex:none}
+.mine-pill__n{position:absolute;top:0;right:0;min-width:var(--ts-space-4);padding:0 var(--ts-space-1);border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent);font-family:var(--ts-font-body);font-size:var(--ts-size-caption);line-height:var(--ts-space-4);text-align:center;pointer-events:none}

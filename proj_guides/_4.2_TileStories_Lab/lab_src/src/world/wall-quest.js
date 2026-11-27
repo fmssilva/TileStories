@@ -103,6 +103,9 @@ on("world.drawOver",function(e){var Q=ui.quest;if(!Q||LAB.wall!=="lisbon")return
     cl.forEach(function(q,k){var pc=questPiece(k),sx=worldToScreen(pc.x,pc.y).x;if(!lit[k]&&sx>Wd*0.1&&sx<Wd*0.9)lit[k]=now;var a=lit[k]?(now-lit[k])/1000:-1;if(!still&&(a<0||a>1.2))return;var b=pzBox(questPiece(k)),w=b.x1-b.x0,g=still?0:a/1.2;x.globalAlpha=still?0.9:1-g;x.lineWidth=3*u;x.strokeStyle=col;x.strokeRect(b.x0-8*u*g,b.y0-8*u*g,w+16*u*g,w+16*u*g)});x.restore();if(t<QUEST_SHOW_S)WORLD.busy=true}
   WORLD.busy=WORLD.busy||Q.phase==="sneeze"});
 on("wall.picture",function(){return ui.quest?true:undefined});
+/* search during the quest (round P10.7e, S8): every clue's find is an answer the field leaves out, while the quest plays (its hint row:
+   the hosted hunt's ladder, world/wall-hunt.js find.hint) */
+on("find.hidden",function(){if(!ui.quest)return;return questClues(ui.quest.g).map(function(c){return c.find})});
 on("renderPhone.after",function(){ph.classList.toggle("qs-on",!!ui.quest)});
 
 /* ----- the ways in: Fun's Play on the welcome (the quest first, the hunt beside it), Explore's Games, the ✦ menu ----- */

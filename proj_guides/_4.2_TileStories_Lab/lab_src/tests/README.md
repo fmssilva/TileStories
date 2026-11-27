@@ -1115,3 +1115,18 @@ What each test file in this folder checks, by the modules it covers. How to run 
   place that wakes on arrival; the start balloon's Change the time and the Mini's Stops' time left; the new voice lines in EN and PT, Fun
   and Expert; 6.1's read-only Your own route and 6.0's line (MUTATE: order, bar, slider, fun, take). Rewritten to the new model: test13n
   [card] (Take me there is on), test13l [list] (My list in the planner's order), test13r [depth] (a copy one level below its source).
+- *Search everywhere: games, the mic and Ask, Explore merged with its filters, the removals* (`world/find-plan` the hidden count and
+  `facetFilter`, `world/ask-plan`, `world/find` the hint row, the mic, the filter sheet, `world/on-tap` a detail's card, `world/camera-ask`
+  Ask filling My list, `screen/explore` the merged order, `world/route-lead` the wake band, `phone/lab-mic`, `check_structure.js` the
+  removals, round P10.7e, calls 141 a, 150, 159): `tests/test13u.js` (Node, 3 s) runs the pure rules on the Lab wall's real fixtures: the
+  hunt's hidden answer never listed and counted for the hint row (places and sections still found), the 1755 fate from the condition
+  scale's ends, `facetFilter` (main and Also, any within a facet, every facet chosen, the counts with their own facet left aside), the time
+  asked in EN and PT and its nearest notch, `askPlaces`, and the structure check's removals at 0 (MUTATE: hid, fate, any, across, also,
+  minutes, more, removed). `tests/test13v.js` (about 90 s, on the long wall) clicks and types on the page: the console's `fs_game`, `fs_ask`,
+  `fs_explore` and `fs_wake` first; the hunt's hint row typed by the keyboard and its rung; the detail's card and Show me; the field's
+  microphone and the Lab's stand-in, 2.6 › Voice's three values; Ask's route chip, Add and Go; Explore's filter sheet without the camera and
+  the wall's reader after it; the list pill's heart; 6.1's Make it a route with its Undo step; the new lines in EN and PT, Fun and Expert
+  (MUTATE: hint, show, mic, list, facet). Moved to the new names: test13k [hidden]'s mutation, test13m [filter] (`facetFilter`,
+  `findFacetCounts`), test13n [filter]; test11y [explore] (the places grouped by section), test12v's tap (Tours scrolled into view), test13l [voice] (22
+  search lines), test13t [lines] ("Let the guide order it"), test8t (the agent's `list_add`, its ten words) and test8u (`list_add`; the
+  console's scenes counted to 115).

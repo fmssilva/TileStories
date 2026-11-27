@@ -10,7 +10,7 @@
      the levels and the time control; here the rows are the place bar); Go (Azu leads) and "I'll explore them myself" (You, open).
    - Reorder (S6, call 141 a): each row's handle drags it (pointer events by the rows' real places; the drop changes P.myRoute.ids), and
      Move up / Move down for keys, switches and screen readers. A move keeps the visitor's order (P.myRoute.order "mine": world/route-plan.js
-     routeKind reads it as kept); "Let Azu order it" goes back to the plan and says the walking it saves (routeOrderExtraM). Away from the
+     routeKind reads it as kept); "Let the guide order it" goes back to the plan and says the walking it saves (routeOrderExtraM). Away from the
      first place of the visitor's order, Go leads there first.
    - Take me there (S7): a route of one place ("take": the summary card's button, or Go with one place in the list): the line and the
      pointer lead to it and it wakes on arrival (held in view 1.2 s), then its tour plays; already in view (within half a section), it begins.
@@ -61,7 +61,7 @@ on("route.entry",function(R,place){if(R.played||R.woke||(R.id!=="mine"&&R.id!=="
    short balloon, the first time) */
 function mineMove(from,to){var ids=P.myRoute.order==="mine"?mineIds():minePlan().order;if(from<0||from>=ids.length||to<0||to>=ids.length||to===from)return;var id=ids.splice(from,1)[0];ids.splice(to,0,id);
   var was=P.myRoute.order;P.myRoute.ids=ids;P.myRoute.order="mine";P.myRoute.roles={};ui.mine.said=was!=="mine"?TXT("mine_moved"):"";feedback("tap");emit("mine.moved",id,to);minePaint()}
-/* the plan's order again ("Let Azu order it"): the walking it saves, said */
+/* the plan's order again ("Let the guide order it"): the walking it saves, said */
 function mineLetAzu(){var x=mineExtra();P.myRoute.order="plan";P.myRoute.ids=[];ui.mine.said=TXT("mine_letazu_said");feedback("done");emit("mine.letAzu",x.extra);minePaint()}
 /* the walking the visitor's order adds now (m) over the plan, from where they stand: {mine, plan, extra} */
 function mineExtra(){var r=mineRecord("mine"),ids=mineIds(),ps=rtPS(Object.assign({},r,{order:"mine"}),mineStopsOf(ids));return routeOrderExtraM(ps,{here:rtHere(),pace:rtPaceNow()})}
@@ -103,9 +103,9 @@ on("route.started",function(){mineSheetClose(true)});
 /* the line on the wall and the strip show the plan while the sheet is open (no route playing) */
 on("route.preview",function(){if(!ui.mine.sheet||ui.route||LAB.wall!=="lisbon")return;var ids=mineIds();if(!ids.length)return;var o=P.myRoute.order==="mine"?ids:minePlan().order;
   return{id:"mine",stops:mineStopsOf(ids),i:-1,state:{done:[],skipped:[],partial:{},order:o,phase:"plan",at:null,plans:0}}});
-/* the list's pill by Main AR's search field: My list · 3 (a tap opens the sheet) */
+/* the list's pill by Main AR's search field: the heart in its disc (My list's sign everywhere), the count beside it (a tap opens the sheet) */
 on("main.searchTools",function(h){var n=P.favourites.filter(mineWalkable).length;if(!n||LAB.wall!=="lisbon")return h;
-  return h+compHtml("iconButton",{icon:"heart",size:"s",more:fmtNum(n),aria:fmt(TXT("mine_pill"),fmtNum(n)),attrs:' data-mine="open"'})});
+  return h+'<span class="mine-pill">'+compHtml("iconButton",{icon:"heart",fill:true,size:"s",aria:fmt(TXT("mine_pill"),fmtNum(n)),attrs:' data-mine="open"'})+'<b class="mine-pill__n" aria-hidden="true">'+fmtNum(n)+'</b></span>'});
 /* You › My list: the same body in place (its rows in the route's order, Go) */
 on("you.mineHtml",function(){return'<div class="mine-body" data-minehost="you">'+mineBodyHtml("you")+'</div>'});
 
@@ -134,19 +134,27 @@ function mineMakeIt(id){var r=rtRoute(id);if(!r||r.type==="story"||/^(mine|take)
   emit("favourites.changed",null,true);ui.mine.said=rtFill(TXT("mine_made"),null,{0:fmtNum(cp.length)});return cp.length}
 
 /* ----- the voice registry: the start of Your route from each place, in the plan's and the visitor's order; the lead to the first place
-   away and Take me there from either side; Take me there right here; the visitor's order taken, Let Azu order it; Make it mine for each
+   away and Take me there from either side; Take me there right here; the visitor's order taken, Let the guide order it; Make it mine for each
    route (its places) ----- */
 on("voice.lines",function(V){if(LAB.wall!=="lisbon")return;var O="world/route-mine",ps=D.wall.pois.filter(function(p){return mineWalkable(p.id)});V.auds(function(a){var at=" ("+(AUDN[a]||a)+")";
   ps.forEach(function(p){var nm=rtName(p.id);V.add(O,"Your route · the start with "+nm+at,rtFill(TXT("mine_start"),[null,null,nm]));V.add(O,"Your route · in your order, the start with "+nm+at,rtFill(TXT("mine_start_mine"),[null,null,nm]));
     V.add(O,"Take me there · "+nm+" right here"+at,rtFill(TXT("mine_take_here"),[nm]));
     [-1,1].forEach(function(d){var w=" "+(d<0?"left":"right");V.add(O,"Take me there · "+nm+w+at,rtFill(TXT("mine_take"),[nm],{1:rtDirWord(d)}));V.add(O,"Your route · your first place "+nm+w+at,rtFill(TXT("mine_first_away"),[nm],{1:rtDirWord(d)}))})});
-  V.add(O,"Your route · your order kept"+at,TXT("mine_moved"));V.add(O,"Your route · Let Azu order it"+at,TXT("mine_letazu_said"));
+  V.add(O,"Your route · your order kept"+at,TXT("mine_moved"));V.add(O,"Your route · Let the guide order it"+at,TXT("mine_letazu_said"));
   D.wall.routes.forEach(function(r){if(r.type==="story")return;V.add(O,"Your route · Make it mine: "+L(r.name)+at,rtFill(TXT("mine_made"),null,{0:fmtNum(rtStops(r).length)}))})})});
 
 /* ----- the Editor: Experiences › 6.1's read-only item "Your own route (the visitor's)" (an item with its own rows, no settings: the
    visitor's route has no author) ----- */
 function mineEdRows(){var F=ROUTE_FLEX;return rowRo("Made from","My list: every ♥ in the app (On tap's, search's rows, Explore's places), the places with a story","The visitor's own list, P.favourites through favToggle. Unity: VisitorList in VisitorProfile (PROPOSED).")+
-  rowRo("Its rules","planned by the same planner (ties in the wall's order, left to right; exact for "+F.exact+" stops or fewer); nothing the visitor chose is dropped; a move keeps the visitor's order (kept, like a story); Let Azu order it goes back to the plan and says the walking it saves; one place is Take me there (the way there, then its tour)","Fixed rules in code (study _4.6 S5-S7): no setting, the route has no author. Unity: VisitorRoute, RoutePlanner (PROPOSED).")+
-  rowRo("Who leads","Azu by default; the visitor picks I'll explore them myself (You, open) beside Go","The visitor's choice at Go.")+
+  rowRo("Its rules","planned by the same planner (ties in the wall's order, left to right; exact for "+F.exact+" stops or fewer); nothing the visitor chose is dropped; a move keeps the visitor's order (kept, like a story); Let the guide order it goes back to the plan and says the walking it saves; one place is Take me there (the way there, then its tour)","Fixed rules in code (study _4.6 S5-S7): no setting, the route has no author. Unity: VisitorRoute, RoutePlanner (PROPOSED).")+
+  rowRo("Who leads","the guide by default; the visitor picks I'll explore them myself (You, open) beside Go","The visitor's choice at Go.")+
   rowRo("Make it mine","on a route's sheet in Explore (not a Story: its order is its point): its places added to My list, its roles kept until the visitor reorders","routeCopyStops, the one copy the author's Make it mine will use too (P10.11).")+
+  row("Make it a route",'<button class="del" type="button" data-minemake="1"'+(mineIds().length?"":" disabled")+'>Make it a route</button> <span class="uses">'+esc(mineIds().length?mineIds().length+" places in the preview's My list, in the planner's order":"the preview's My list is empty: ♥ places on the phone first")+'</span>',
+    "The author builds a route the way visitors do: ♥ places on the preview phone (search, Explore, On tap), press Go to try it, then this button makes My list a new written route here (its places in the planner's order from where the preview stands, each with its card; routeCopyStops, the same copy as Make it mine). One Undo step. Unity: WallRouteBuilder.CopyStops (PROPOSED).")+
   ownbar("exp:mine")+ownPanels("exp:mine")}
+/* Make it a route (round P10.7e, study _4.6 §5.5): the preview's My list as a new written route of 6.1, in the planner's order (the Editor's
+   click is one Undo step, editor/shell.js) */
+function mineMakeRoute(){var ids=minePlan().order;if(!ids.length)return null;var cp=routeCopyStops({roles:{}},ids.map(function(id){return{place:id}})),n=D.wall.routes.length+1,roles={};
+  cp.forEach(function(c){if(c.role)roles[c.place]=c.role});var r={id:"route_"+Date.now().toString(36),from:"stops",who:"azu",type:"list",roles:roles,lengths:["quick","classic","deep"],
+    name:T("From my list "+n,"Da minha lista "+n),stops:cp.map(function(c){return{place:c.place,card:placeById(c.place).card}})};D.wall.routes.push(r);emit("routes.made",r.id);return r}
+ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-minemake]");if(!b)return;e.preventDefault();e.stopPropagation();if(b.disabled)return;if(mineMakeRoute())renderAll(true)},true);

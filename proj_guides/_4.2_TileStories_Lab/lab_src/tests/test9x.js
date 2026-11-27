@@ -106,7 +106,7 @@ const url = labUrl('#probe');
   tsec('name');
 
   // ---------- [voice] the default set by its id; the coverage; the recorded source ----------
-  const v1 = await R('var s=voiceSets(),fake={id:"zz-more",provider:"azure",label:"Azure Neural · en-GB-Zed / pt-PT-Zed",voices:{en:"en-GB-ZedNeural",pt:"pt-PT-ZedNeural"},files:{},url:""};for(var i=0;i<2000;i++)fake.files["f"+i]={src:"x.mp3",text:"x"+i,lang:"en",words:[]};window.VOICESETS.push(fake);' +
+  const v1 = await R('var s=voiceSets(),fake={id:"zz-more",provider:"azure",label:"Azure Neural · en-GB-Zed / pt-PT-Zed",voices:{en:"en-GB-ZedNeural",pt:"pt-PT-ZedNeural"},files:{},url:""};for(var i=0;i<9000;i++)fake.files["f"+i]={src:"x.mp3",text:"x"+i,lang:"en",words:[]};window.VOICESETS.push(fake);' +
     'var a=[D.guide.voice.set,VOICE_DEFAULT,currentSet().id,voiceSetName(currentSet())];D.guide.voice.set="";a.push(currentSet().id);D.guide.voice.set=VOICE_DEFAULT;window.VOICESETS=window.VOICESETS.filter(function(x){return x!==fake});a');
   ok('[voice] the default is Ryan · Duarte (Azure) by its id: a set with more lines does not take its place (Best available would)', v1[0] === 'azure-ryan-duarte' && v1[1] === 'azure-ryan-duarte' && v1[2] === 'azure-ryan-duarte' && v1[3] === 'Ryan · Duarte (Azure)' && v1[4] === 'zz-more', v1);
   const cov = await R('var c=voiceCoverage(""),rib=voiceLines().filter(function(x){return x.how!=="live"&&/Ribeira/.test(x.where)});[c.all,c.have,c.miss.map(function(x){return x.where+" · "+x.lang+" · "+x.text.slice(0,50)}).slice(0,6),rib.length,rib.filter(function(x){return!vsCovered(x,currentSet())}).length,c.composed.length]');

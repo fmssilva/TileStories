@@ -122,11 +122,11 @@ AGSCENES.push({id:"fs_go",where:"wall",label:"Your own route · heart three plac
       gsTap('.mine-sheet [data-mine="go"]');return twUntil(function(){return ui.route&&ui.route.id==="mine"&&ui.route.entry},8000)}).then(function(r){if(Array.isArray(r))return r;var R=ui.route;d.entry=R?R.entry:"";d.order=R?R.state.order:[];
       if(!r||d.entry!==rtFill(TXT("mine_start"),[null,null,rtName(d.order[0])])||d.order.join()!==d.plan.join()||ph.querySelector(".mine-sheet"))return bad("Go did not start Your route in the plan's order with its start line ("+d.entry+")");
       return mnPut([true,"the pill said “"+d.pill+"”; the rows "+d.rows.map(rtName).join(", ")+" (hearted "+ids.map(rtName).join(", ")+"); “"+d.line+"”; Go: “"+d.entry+"”",d])})}});
-AGSCENES.push({id:"fs_reorder",where:"wall",label:"Your own route · drag a stop by its handle to the top, Move down, then Let Azu order it (the walking it saves)",
-  q:T("nothing: with three places in My list, opens its sheet, drags the last row's handle to the top, presses the first row's Move down, then Let Azu order it",
-    "nada: com três lugares em A minha lista, abre a folha, arrasta a pega da última linha para o topo, carrega em Descer na primeira linha e depois em Deixar o Azu ordenar"),
-  expect:T("The row follows the finger and lands first; the order is now the visitor's (kept), with Let Azu order it and the walking the visitor's order adds; Move down moves a row one place; Let Azu order it brings back the planner's order and Azu says it walks less.",
-    "A linha segue o dedo e fica em primeiro; a ordem passa a ser a do visitante (mantida), com Deixar o Azu ordenar e a caminhada que a ordem do visitante acrescenta; Descer move uma linha um lugar; Deixar o Azu ordenar repõe a ordem do planeador e o Azu diz que anda menos."),
+AGSCENES.push({id:"fs_reorder",where:"wall",label:"Your own route · drag a stop by its handle to the top, Move down, then Let the guide order it (the walking it saves)",
+  q:T("nothing: with three places in My list, opens its sheet, drags the last row's handle to the top, presses the first row's Move down, then Let the guide order it",
+    "nada: com três lugares em A minha lista, abre a folha, arrasta a pega da última linha para o topo, carrega em Descer na primeira linha e depois em Deixar o guia ordenar"),
+  expect:T("The row follows the finger and lands first; the order is now the visitor's (kept), with Let the guide order it and the walking the visitor's order adds; Move down moves a row one place; Let the guide order it brings back the planner's order and Azu says it walks less.",
+    "A linha segue o dedo e fica em primeiro; a ordem passa a ser a do visitante (mantida), com Deixar o guia ordenar e a caminhada que a ordem do visitante acrescenta; Descer move uma linha um lugar; Deixar o guia ordenar repõe a ordem do planeador e o Azu diz que anda menos."),
   setup:mnSetup,
   act:function(){var d={},bad=function(why){return mnPut([false,why,d])};P.favourites=["ribeira_palace","twin_tower_church","domed_church"];emit("favourites.changed");rfsStand("castle_hill");mineSheetOpen();
     return gsWait(400).then(function(){d.r0=mnRows();var g=ph.querySelectorAll(".mine-sheet [data-minedrag]"),last=g[g.length-1],rows=ph.querySelectorAll(".mine-sheet [data-minek]");if(!last||rows.length!==3)return bad("the sheet has no handles");
@@ -137,5 +137,110 @@ AGSCENES.push({id:"fs_reorder",where:"wall",label:"Your own route · drag a stop
       gsTap('.mine-sheet [data-mine="down"][data-minei="0"]');return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;d.r2=mnRows();
       if(d.r2[1]!==d.r1[0]||d.r2[0]!==d.r1[1])return bad("Move down did not move the first row one place ("+d.r2.join()+")");
       gsTap('.mine-sheet [data-mine="letazu"]');return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;d.r3=mnRows();d.said=(ph.querySelector(".mine-sheet .mine-said")||{}).textContent||"";
-      if(P.myRoute.order!=="plan"||d.r3.join()!==minePlan().order.join()||d.said!==TXT("mine_letazu_said")||ph.querySelector(".mine-sheet .mine-own"))return bad("Let Azu order it did not bring back the planner's order with Azu's word ("+d.r3.join()+")");
-      return mnPut([true,"dragged "+rtName(d.r0[2])+" first (“"+d.own+"”); Move down: "+d.r2.map(rtName).join(", ")+"; Let Azu order it: "+d.r3.map(rtName).join(", ")+" (“"+d.said+"”)",d])})}});
+      if(P.myRoute.order!=="plan"||d.r3.join()!==minePlan().order.join()||d.said!==TXT("mine_letazu_said")||ph.querySelector(".mine-sheet .mine-own"))return bad("Let the guide order it did not bring back the planner's order with Azu's word ("+d.r3.join()+")");
+      return mnPut([true,"dragged "+rtName(d.r0[2])+" first (“"+d.own+"”); Move down: "+d.r2.map(rtName).join(", ")+"; Let the guide order it: "+d.r3.map(rtName).join(", ")+" (“"+d.said+"”)",d])})}});
+
+/* Search everywhere tested in the prototype (round P10.7e; Lab only): fs_game types a game's answer while the hunt plays (the hint row, the
+   ladder's rung, nothing found), then the same outside the game (the detail's card, Show me); fs_ask runs Ask's route chip offline (Add N
+   places to my list?, Go in the planner's order) and asks "only 30 more minutes" in the dock during the route (the time left's nearest
+   notch); fs_explore turns the camera off (Explore as home), opens the filter sheet (an interest and a fate), hearts a place and presses
+   Go (the rest view); fs_wake leads to a place high on the long wall and holds it in the view's central band, high, until it wakes. */
+/* the field of a host typed into letter by letter (fsType's, for Explore's field too) */
+function fsTypeIn(host,text){var f=ph.querySelector('.fd[data-fdhost="'+host+'"] .fd-q');if(!f)return false;f.focus();text.split("").forEach(function(c){f.value+=c;f.dispatchEvent(new InputEvent("input",{bubbles:true,data:c,inputType:"insertText"}))});return true}
+/* the field cleared and let go */
+function fsClear(){var f=ph.querySelector(".fd-q");findReset();if(f){f.value="";f.blur()}}
+AGSCENES.push({id:"fs_game",where:"wall",label:"Search in a game · the hunt on: “boat” shows the hint row, not the boatman; its tap climbs the ladder one rung, nothing found; after the game “boat” finds the detail, Show me",
+  q:T("nothing: starts Find it on the wall, types “boat” in the search field, taps the hint row; stops the hunt, types “boat” again, taps the detail's row, then Show me",
+    "nada: começa Encontra na parede, escreve “boat” no campo de pesquisa, toca na linha da pista; para a caça, escreve “boat” outra vez, toca na linha do detalhe e depois em Mostra-me"),
+  expect:T("While the hunt plays the boatman is never listed: a warm row offers a hint instead; its tap closes the search and the hunt's card shows the ladder's next rung (Remind), nothing counted as found. With the hunt stopped, “boat” lists the detail (A detail · its section); its card shows the crop and where to look, and Show me turns the wall to it and it glints.",
+    "Enquanto a caça decorre o barqueiro nunca aparece: uma linha calorosa oferece uma pista; o toque fecha a pesquisa e o cartão da caça mostra o degrau seguinte da escada (Lembrar), nada contado como encontrado. Com a caça parada, “boat” mostra o detalhe (Um detalhe · a sua secção); o cartão mostra o recorte e onde olhar, e Mostra-me vira a parede para ele, que brilha."),
+  setup:function(){fsSetup();FSSC.found=(P.found||[]).slice()},
+  act:function(){var d={},bad=function(why){if(ui.hunt)huntEnd("the scene",true);tapDetailClose();fsClear();return fsPut([false,why,d])};
+    if(!huntStart("the scene"))return Promise.resolve(bad("the hunt did not start"));d.rung0=ui.hunt.rung;fsTypeIn("main","boat");
+    return gsWait(450).then(function(){d.items=ui.find.items.map(function(i){return i.pick+(i.id?":"+i.id:"")});d.hid=ui.find.res&&ui.find.res.hid;
+      if(d.items.some(function(x){return/^detail:/.test(x)}))return bad("the boatman is listed while the hunt plays");
+      var h=ph.querySelector(".fd-pop [data-fdhint]");if(!h||!d.hid)return bad("no hint row in the answer's place ("+d.items.join()+")");d.hintText=h.textContent.trim();
+      gsTap(".fd-pop [data-fdhint] .ts-row__text");return gsWait(500)}).then(function(r){if(Array.isArray(r))return r;
+      d.rung1=ui.hunt&&ui.hunt.rung;d.found=Object.keys(ui.hunt.found).length;d.album=(P.found||[]).length===FSSC.found.length;d.closed=!ui.find.open;
+      if(d.rung1===d.rung0||d.found||!d.album)return bad("the hint row did not climb one rung, or something was counted as found ("+d.rung0+" → "+d.rung1+", "+d.found+" found)");
+      if(!d.closed)return bad("the search stayed open over the hunt's hint");
+      huntEnd("the scene",true);renderPhone(false);fsTypeIn("main","boat");return gsWait(450)}).then(function(r){if(Array.isArray(r))return r;
+      var k=ui.find.items.findIndex(function(i){return i.pick==="detail"});d.items2=ui.find.items.map(function(i){return i.pick+(i.id?":"+i.id:"")});if(k<0)return bad("outside the game “boat” does not list the detail ("+d.items2.join()+")");
+      d.det=ui.find.items[k].id;gsTap('.fd-pop .fd-row[data-fdk="'+k+'"] .ts-row__text');return gsWait(450)}).then(function(r){if(Array.isArray(r))return r;
+      var c=ph.querySelector(".tapdet");d.card=c?c.textContent.replace(/\s+/g," ").trim():"";if(!c||!ui.tapDet||ui.tapDet.id!==d.det)return bad("the detail's row opened no card");
+      if(c.querySelector("[data-fav]"))return bad("the detail's card has a ♥ (a detail has no tour)");if(L(zoneById(d.det).reader)&&d.card.indexOf(L(zoneById(d.det).reader))<0)return bad("the card lacks its Reader line");
+      gsTap('.tapdet [data-tapdet="show"]');return gsWait(500)}).then(function(r){if(Array.isArray(r))return r;var g=ph.querySelector(".gdfound"),z=zoneById(d.det),m=zoneMid(z),s=worldToScreen(m.x,m.y);
+      d.glint=!!g;d.at=[Math.round(s.x),Math.round(s.y)];if(!ui.tapDet||!ui.tapDet.shown||!g)return bad("Show me did not make the detail glint");
+      if(s.behind||s.x<0||s.x>ph.offsetWidth||s.y<0||s.y>ph.offsetHeight)return bad("Show me did not turn the wall to the detail (it sits at "+d.at+")");
+      tapDetailClose();fsClear();return fsPut([true,"the hunt on: “boat” gave the hint row (“"+d.hintText+"”, "+d.hid+" answer hidden); its tap: "+d.rung0+" → "+d.rung1+", nothing found; after: the detail "+d.det+" (“"+d.card.slice(0,60)+"…”), Show me glinted it at "+d.at,d])})}});
+AGSCENES.push({id:"fs_ask",where:"wall",label:"Ask fills My list · offline: the route chip offers the places in view (Add N places to my list?), Go plans them; then “only 30 more minutes” and “only 3 more minutes” set the time left's nearest notch",
+  q:T("nothing: with an empty list, opens Ask about the view, taps Make me a 20-min route, then Add … to my list?, then Go; during the route types “only 30 more minutes” to the guide",
+    "nada: com a lista vazia, abre Perguntar sobre a vista, toca em Faz-me um percurso de 20 min, depois Junto … à tua lista?, depois Vamos; durante a rota escreve “only 30 more minutes” ao guia"),
+  expect:T("The guide names how many places are in view and offers one chip, Add N places to my list?; once added, My list holds them and the time is the notch nearest 20 minutes; Go starts Your route in the planner's order (not left to right); asked for 30 more minutes, the time left moves to its nearest notch and the guide says so; nothing is cut.",
+    "O guia diz quantos lugares estão à vista e oferece um chip, Junto N lugares à tua lista?; juntos, A minha lista tem-nos e o tempo é o passo mais perto de 20 minutos; Vamos começa A sua rota pela ordem do planeador (não da esquerda para a direita); pedidos mais 30 minutos, o tempo que falta vai para o passo mais perto e o guia di-lo; nada é cortado."),
+  setup:function(){mnSetup();ui.camZoom=1;G.cam={answer:"",busy:false,lit:[],hunt:null,offer:null};setOverlay("ask",true);renderPhone(false);
+    rfsStand("castle_hill");renderPhone(false)},
+  act:function(){var d={},bad=function(why){setOverlay("ask",false);return mnPut([false,why,d])};
+    var chip=ph.querySelector('.camask [data-cchip="route"]');if(!chip)return Promise.resolve(bad("Ask about the view shows no route chip"));gsTap('.camask [data-cchip="route"]');
+    return gsWait(600).then(function(){var o=G.cam.offer,c=ph.querySelector('.camask [data-camoffer="add"]');d.offer=o?o.ids.slice():[];d.min=o&&o.min;d.chip=c?c.textContent.trim():"";d.answer=G.cam.answer;
+      d.xorder=d.offer.slice().sort(function(a,b){return placeById(a).pos.x-placeById(b).pos.x});
+      if(!o||o.ids.length<2||!c||d.chip.indexOf(fmtNum(o.ids.length))<0)return bad("no “Add N places to my list?” offer for the places in view ("+d.chip+")");
+      if(d.min!==20)return bad("the route chip's 20 minutes were not read ("+d.min+")");gsTap('.camask [data-camoffer="add"]');return gsWait(500)}).then(function(r){if(Array.isArray(r))return r;
+      d.fav=P.favourites.slice();var M=vtModel("mine"),k=routeNotchFor(M.plan.order,1200,M.plan.frame,DEPTH_LEVELS).k;d.target=P.routeTime.mine&&P.routeTime.mine.target;d.near=M.ns[k];d.ns=M.ns.length;
+      if(d.offer.some(function(id){return d.fav.indexOf(id)<0}))return bad("My list does not hold the places offered ("+d.fav.join()+")");
+      if(d.target!==d.near)return bad("the time is not the notch nearest 20 minutes ("+d.target+" vs "+d.near+")");
+      d.plan=minePlan().order.slice();var go=ph.querySelector('.camask [data-camoffer="go"]');if(!go)return bad("no Go after the places were added");gsTap('.camask [data-camoffer="go"]');
+      return twUntil(function(){return ui.route&&ui.route.id==="mine"},8000)}).then(function(r){if(Array.isArray(r))return r;if(!r)return bad("Go did not start Your route");
+      d.order=ui.route.state.order.slice();if(d.order.join()!==d.plan.join())return bad("Go did not keep the planner's order ("+d.order.join()+" vs "+d.plan.join()+")");
+      return twUntil(function(){return ui.route&&(ui.route.phase==="stop"||ui.route.phase==="lead")&&!!ui.route.plan},6000)}).then(function(r){if(Array.isArray(r))return r;
+      var R=ui.route,M0=vtModel(R.id);d.left0=M0?M0.ns[M0.k]:null;if(!ph.querySelector("#gq")){var kb=ph.querySelector('[data-dock="type"]');if(kb)gsTap('[data-dock="type"]');else{ui.dockH="full";G.askOpen=true;renderGuide()}}
+      return gsWait(300).then(function(){var i=ph.querySelector("#gq");if(!i)return bad("the guide's ask field is not there during the route");i.value="only 30 more minutes";var f=i.closest("form");f.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));return gsWait(500)})}).then(function(r){if(Array.isArray(r))return r;
+      var R=ui.route,M=vtModel(R.id),k=routeNotchFor(M.plan.order,1800,M.plan.frame,DEPTH_LEVELS).k;d.left=R.left&&R.left.target;d.near30=M.ns[k];d.said=G.answer;
+      if(d.left==null||Math.abs(d.left-d.near30)>1)return bad("“only 30 more minutes” did not set the time left to its nearest notch ("+d.left+" vs "+d.near30+")");
+      if(String(d.said).indexOf(fmtNum(30))<0)return bad("the guide did not say the 30 minutes ("+d.said+")");
+      /* the Lab wall's three places take about 8 minutes at the most: 30 asked keeps the top notch (never stretched, nothing cut); 3 asked
+         moves the time left down to its nearest notch */
+      var i=ph.querySelector("#gq");if(!i){ui.dockH="full";G.askOpen=true;renderGuide();i=ph.querySelector("#gq")}if(!i)return bad("the guide's ask field went away");
+      i.value="only 3 more minutes";i.closest("form").dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));return gsWait(500)}).then(function(r){if(Array.isArray(r))return r;
+      var R=ui.route,M=vtModel(R.id),k=routeNotchFor(M.plan.order,180,M.plan.frame,DEPTH_LEVELS).k;d.left3=R.left&&R.left.target;d.near3=M.ns[k];d.said3=G.answer;
+      if(d.left3==null||Math.abs(d.left3-d.near3)>1||!(d.left3<d.left))return bad("“only 3 more minutes” did not move the time left down to its nearest notch ("+d.left3+" vs "+d.near3+")");
+      return mnPut([true,"offered "+d.offer.length+" places (“"+d.chip+"”, 20 min → notch "+Math.round(d.target)+" s of "+d.ns+"); Go in the planner's order "+d.order.map(rtName).join(", ")+" (left to right: "+d.xorder.map(rtName).join(", ")+"); “only 30 more minutes”: the time left "+Math.round(d.left0||0)+" → "+Math.round(d.left)+" s (the nearest notch: the top; “"+d.said+"”); “only 3 more minutes”: → "+Math.round(d.left3)+" s (“"+d.said3+"”)",d])})}});
+AGSCENES.push({id:"fs_explore",where:"wall",label:"Explore merged · no camera: Explore is home; the filter sheet (an interest and a fate, with counts); the same rows and chips; ♥ two places, Go on the rest view",
+  q:T("nothing: turns the camera off, opens Filters, taps Architecture and Lost, Show; hearts two places in the list; presses My list's Go",
+    "nada: desliga a câmara, abre Filtros, toca em Arquitetura e Perdido, Mostrar; põe ♥ em dois lugares da lista; carrega em Ir de A minha lista"),
+  expect:T("Without the camera Explore is home: the search field (with its microphone and Filters), the category chips, then the places by section, Tours and Games. The sheet counts each chip; Architecture and Lost keep the places about architecture lost in 1755. Two ♥ make My list appear first, with Go; Go starts Your route on the rest view (the wall's photo).",
+    "Sem câmara Explorar é o início: o campo de pesquisa (com o microfone e Filtros), os chips das categorias, depois os lugares por secção, Visitas e Jogos. A folha conta cada chip; Arquitetura e Perdido guardam os lugares de arquitetura perdidos em 1755. Dois ♥ fazem aparecer A minha lista primeiro, com Ir; Ir começa A sua rota na vista de descanso (a foto da parede)."),
+  setup:function(){mnSetup();findFilterReset();cameraSet(false)},
+  act:function(){var d={},bad=function(why){findSheetClose();findFilterReset();cameraSet(true);return mnPut([false,why,d])};
+    d.view=ui.view;d.secs=[].map.call(ph.querySelectorAll(".xp [data-xpsec]"),function(s){return s.dataset.xpsec});d.tools=[!!ph.querySelector(".xp [data-fdmic]"),!!ph.querySelector('.xp [data-fdsheet="open"]'),ph.querySelectorAll(".xp-chips .ts-chip").length];
+    if(d.view!=="explore"||d.secs.join()!=="place,tour,games")return Promise.resolve(bad("without the camera Explore is not home in the merged order ("+d.view+": "+d.secs.join()+")"));
+    if(!d.tools[0]||!d.tools[1]||d.tools[2]<2)return Promise.resolve(bad("Explore lacks the field's microphone, Filters or the chips"));
+    gsTap('.xp [data-fdsheet="open"]');return gsWait(400).then(function(){var a=ph.querySelector('.fd-sheet [data-fdfacet="ints|architecture"]'),l=ph.querySelector('.fd-sheet [data-fdfacet="fates|fate_lost"]');
+      if(!a||!l)return bad("the filter sheet has no Architecture or Lost chip");d.cnt=[(a.querySelector(".ts-chip__value")||{}).textContent,(l.querySelector(".ts-chip__value")||{}).textContent];
+      gsTap('.fd-sheet [data-fdfacet="ints|architecture"]');return gsWait(250)}).then(function(r){if(Array.isArray(r))return r;gsTap('.fd-sheet [data-fdfacet="fates|fate_lost"]');return gsWait(250)}).then(function(r){if(Array.isArray(r))return r;
+      d.show=(ph.querySelector('.fd-sheet [data-fdsheet="show"]')||{}).textContent||"";gsTap('.fd-sheet [data-fdsheet="show"]');return gsWait(400)}).then(function(r){if(Array.isArray(r))return r;
+      d.rows=[].map.call(ph.querySelectorAll('.xp [data-xpsec="place"] [data-xpplace]'),function(e){return e.dataset.xpplace});
+      var ok=d.rows.every(function(id){var p=placeById(id);return placeFate(p)==="fate_lost"&&placeInterests(p).indexOf("architecture")>=0}),all=D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())&&placeFate(p)==="fate_lost"&&placeInterests(p).indexOf("architecture")>=0});
+      if(!d.rows.length||!ok||d.rows.length!==all.length||ph.querySelector(".fd-sheet"))return bad("Architecture and Lost did not keep exactly the places about architecture lost in 1755 ("+d.rows.join()+")");
+      if(d.show.indexOf(fmtNum(all.length))<0)return bad("the sheet's Show did not count them ("+d.show+")");
+      d.hearted=0;d.rows.slice(0,2).forEach(function(id){var h=ph.querySelector('.xp [data-xpsec="place"] [data-xpplace="'+id+'"] [data-fav]');if(h&&gsTouch(h))d.hearted++});return gsWait(400)}).then(function(r){if(Array.isArray(r))return r;
+      d.secs2=[].map.call(ph.querySelectorAll(".xp [data-xpsec]"),function(s){return s.dataset.xpsec});d.mine=[].map.call(ph.querySelectorAll('.xp [data-xpsec="mine"] [data-xpplace]'),function(e){return e.dataset.xpplace});
+      if(d.hearted<2||d.secs2[0]!=="mine"||d.mine.length!==2||!ph.querySelector('.xp [data-xpgo]'))return bad("two ♥ did not bring My list first with Go ("+d.secs2.join()+")");
+      gsTap('.xp [data-xpgo]');return twUntil(function(){return ui.route&&ui.route.id==="mine"},8000)}).then(function(r){if(Array.isArray(r))return r;if(!r)return bad("Go did not start Your route");
+      return twUntil(function(){return!!(ui.wt&&ui.wt.rest)||!!ph.querySelector(".wt-resting")},6000)}).then(function(r){if(Array.isArray(r))return r;d.rest=!!r;
+      if(!d.rest)return bad("Your route did not play on the rest view");rtEndRoute("the scene");findFilterReset();cameraSet(true);
+      return mnPut([true,"Explore is home ("+d.secs.join()+", the mic, Filters, "+d.tools[2]+" chips); Architecture "+d.cnt[0]+" + Lost "+d.cnt[1]+" → “"+d.show.trim()+"”: "+d.rows.join(", ")+"; ♥ two: "+d.secs2.join()+"; Go on the rest view",d])})}});
+AGSCENES.push({id:"fs_wake",where:"wall",label:"The wake band · Take me there to a place high on the long wall: held in the view's central band, high, it wakes (not only in the middle)",
+  q:T("nothing: standing far away, opens the highest place's card and taps Take me there; turns the wall until the place stands in the central column of the view, high up, and holds it",
+    "nada: longe, abre o cartão do lugar mais alto e toca em Leve-me lá; vira a parede até o lugar ficar na coluna central da vista, lá em cima, e segura-o"),
+  expect:T("The lead to the place begins (the line and the pointer); held in the central band of the view, though high on the picture and not in its middle, after 1.2 s the place wakes and its tour begins.",
+    "Começa o caminho até ao lugar (a linha e o ponteiro); segurado na faixa central da vista, embora alto na imagem e fora do meio, ao fim de 1,2 s o lugar acorda e a sua visita começa."),
+  setup:function(){mnSetup();ui.camZoom=1},
+  act:function(){var d={},bad=function(why){return mnPut([false,why,d])},ps=D.wall.pois.filter(function(p){return mineWalkable(p.id)}).sort(function(a,b){return a.pos.y-b.pos.y}),top=ps[0],far=ps.slice().sort(function(a,b){return Math.abs(b.pos.x-top.pos.x)-Math.abs(a.pos.x-top.pos.x)})[0];
+    d.place=top.id;d.from=far.id;rfsStand(far.id);tapOpen(top.id,{find:true});renderPhone(false);
+    return gsWait(400).then(function(){if(!ph.querySelector('.tapc [data-tapact="take"]'))return bad("the place's card has no Take me there");gsTap('.tapc [data-tapact="take"]');
+      return twUntil(function(){return ui.route&&ui.route.id==="take"&&ui.route.phase==="lead"},6000)}).then(function(r){if(Array.isArray(r))return r;if(!r)return bad("Take me there did not lead to the place");
+      var pl=D.wall.plane;mainLookAt(top.pos.x/pl.w,0.5);renderPhone(false);var s=worldToScreen(top.pos.x,top.pos.y),c=gdCentral();d.at=[Math.round(s.x),Math.round(s.y),ph.offsetWidth,ph.offsetHeight];d.middle=!!(c&&c.middle&&rtPlaceOfPoint(c.id)===top.id);
+      if(Math.abs(s.x-ph.offsetWidth/2)>ph.offsetWidth/6||s.y>ph.offsetHeight/3||d.middle)return bad("the place is not high in the central band ("+d.at+")");d.t0=performance.now();
+      return twUntil(function(){return ui.route&&ui.route.phase==="stop"&&ui.route.stops[ui.route.i]&&ui.route.stops[ui.route.i].place===top.id},5000)}).then(function(r){if(Array.isArray(r))return r;d.s=((performance.now()-d.t0)/1000).toFixed(1);
+      if(!r)return bad("held high in the central band, the place did not wake ("+d.at+")");return mnPut([true,rtName(d.place)+" (from "+rtName(d.from)+") held at "+d.at.slice(0,2)+" of "+d.at.slice(2)+" (high, outside the middle cell) woke after "+d.s+" s",d])})}});

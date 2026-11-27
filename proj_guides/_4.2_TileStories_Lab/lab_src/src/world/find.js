@@ -28,8 +28,9 @@
    State: ui.find (the field now: its host, the words, open, the active row and cell, the loupe), ui.findFilter (cats, sec: lasting while the
    visit's page lives), P.findRecent; the switches are 2.6's (D.app.main.search: suggest, finds, recent, map, filters). Unity (PROPOSED): SearchFieldView (a TextField), SuggestionListView (a ListView of PlaceRowView, rich-text <b>),
    RecentSearches in VisitorProfile, the screen reader through Unity's accessibility hierarchy. */
-ui.find={host:"",q:"",open:false,act:-1,cell:0,items:[],live:"",loupe:null};ui.findSaid={};P.findRecent=[];ui.findFilter={cats:[],sec:""};
-["find_none","find_recent_empty","main_ask_line","you_empty","find_mean","find_none_filter","find_loupe_hint"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
+ui.find={host:"",q:"",open:false,act:-1,cell:0,items:[],live:"",loupe:null};ui.findSaid={};P.findRecent=[];ui.findFilter={cats:[],ints:[],fates:[],sec:""};ui.findSheet=false;
+["find_none","find_recent_empty","main_ask_line","you_empty","find_mean","find_none_filter","find_loupe_hint","find_hint","find_mic","find_mic_listen","find_mic_none","find_det_eye","find_det_show","find_det_shown",
+ "find_filters","find_sheet_cats","find_sheet_ints","find_sheet_fates","find_fate_lost","find_fate_damaged","find_fate_survived","find_sheet_show","find_sheet_clear"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 /* ----- what the field finds ----- */
 /* the kinds 2.6 › Search box › What it finds asks for (without the camera: places only, a section or a detail has no view to turn to) */
 function findKinds(){var w=D.app.main.search.finds;if(!cameraOn())return["place"];return w==="places"?["place"]:w==="all"?["place","section","detail"]:["place","section"]}
@@ -40,11 +41,16 @@ function findRecentOn(){return D.app.main.search.recent!==false&&audienceNow()!=
 /* the entries the field searches now: the authored wall's places (as the visitor's options show them), its sections and finds, the Terms'
    synonym groups; a Lab wall's points by their names */
 function findEntriesNow(){if(LAB.wall!=="lisbon")return(D.wall.wallPois||[]).map(function(p,i){return findEntry({id:p.id,kind:"place",names:findTexts(p.name),order:i,level:1})});
-  return findEntriesOf({places:D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())}),cats:D.wall.cats,plane:D.wall.plane,
+  return findEntriesOf({places:D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())}).map(function(p){return Object.assign({},p,{ints:findInts(p),fate:placeFate(p)})}),cats:D.wall.cats,plane:D.wall.plane,
     sections:wallSections().map(function(s){return{id:s.id,name:s.z.name,x0:s.x0,x1:s.x1}}),finds:(D.wall.zones||[]).filter(function(z){return z.kind==="find"}),terms:termsOf("")})}
+/* a place's interests for the facets (world/visit-time.js placeInterests: its blocks' roll-up), kept while the content and the visitor's
+   options stay as they are (the field asks at every letter) */
+var FIND_INTS={k:"",v:{}};
+function findInts(p){var k=audienceNow()+"|"+langNow().lang;if(FIND_INTS.k!==k)FIND_INTS={k:k,v:{}};var c=p.card||"";if(!(c in FIND_INTS.v))FIND_INTS.v[c]=placeInterests(p);return FIND_INTS.v[c]}
+on("configChanged",function(){FIND_INTS={k:"",v:{}}});
 /* where the visitor stands (the camera's centre along the wall, its section) and what a game hides */
 function findCtx(){var v=LAB.wall==="lisbon"?visitorAlongWall():null,x=v==null?null:v*D.wall.plane.w,s=x==null?null:wallSections().filter(function(z){return x>=z.x0&&x<z.x1})[0],h=firstAnswer("find.hidden");
-  return{here:v,sec:s?s.id:"",hidden:Array.isArray(h)?h:[],kinds:findKinds(),n:findRowsMax(),filter:ui.find.host==="main"?findFilterNow():null}}
+  return{here:v,sec:s?s.id:"",hidden:Array.isArray(h)?h:[],kinds:findKinds(),n:findRowsMax(),filter:findFilterNow()}}
 /* the field of this host holds words */
 function findTyping(host){return ui.find.host===host&&ui.find.q.trim()!==""}
 /* the field back to rest (a pick, a screen's row) */
@@ -52,27 +58,33 @@ function findReset(){var F=ui.find;F.q="";F.open=false;F.act=-1;F.cell=0;F.items
 /* ----- the filters (round P10.7c) ----- */
 /* the lists 2.6 › Search box › Filters offers */
 function findFilterLists(){var f=D.app.main.search.filters||"both";return{cats:f==="both"||f==="cats",sec:f==="both"||f==="sections"}}
-/* the filter now: only the lists offered count */
-function findFilterNow(){var o=findFilterLists(),f=ui.findFilter;return{cats:o.cats?f.cats.slice():[],sec:o.sec?f.sec:""}}
-function findFilterOn(){var f=findFilterNow();return f.cats.length>0||!!f.sec}
+/* the filter now: only the lists offered count (the sheet's interests and fates with the categories; 2.6's Off turns every one off) */
+function findFilterNow(){var o=findFilterLists(),f=ui.findFilter,off=(D.app.main.search.filters||"both")==="off";
+  return{cats:o.cats?(f.cats||[]).slice():[],ints:off?[]:(f.ints||[]).slice(),fates:off?[]:(f.fates||[]).slice(),sec:o.sec?f.sec||"":""}}
+function findFilterOn(){var f=findFilterNow();return f.cats.length>0||f.ints.length>0||f.fates.length>0||!!f.sec}
 /* a place's section on the wall (the last one past its end) */
 function findSecOf(p){var cs=wallSections(),s=cs.filter(function(z){return p.pos.x>=z.x0&&p.pos.x<z.x1})[0]||cs[cs.length-1];return s?s.id:""}
-/* the filter lets a place through (world/find-plan.js findFilterOk on its categories, main and Also, and its section): the one reader of
-   the wall's markers, the pointers, the mini-map and the search map. Unity (PROPOSED): CategoryFilterRule */
-function findCatOk(p){if(!p||!findFilterOn())return true;return findFilterOk({catKeys:placeCats(p),sec:findSecOf(p)},findFilterNow())}
+/* the filter lets a place through (world/find-plan.js facetFilter on its categories, main and Also, its interests, its 1755 fate and its
+   section): the reader of the wall's markers, the pointers, the mini-map, the search map and Explore's places. Unity (PROPOSED):
+   FacetFilterRule */
+function findCatOk(p){if(!p||!findFilterOn())return true;return facetFilter({catKeys:placeCats(p),ints:findInts(p),fate:placeFate(p),sec:findSecOf(p)},findFilterNow())}
 /* the filter changed: the popup in place (or the chrome, the search closed), the wall's markers dimmed again */
-function findFilterChanged(){if(!findRepaint()&&ui.view==="main"&&mainOn())mainPaint();worldKick();emit("find.filter")}
+function findFilterChanged(){if(ui.findSheet)findSheetPaint();if(!findRepaint()){if(ui.view==="main"&&mainOn())mainPaint();else if(ui.view==="explore"&&!ui.findSheet)renderPhone(false)}worldKick();emit("find.filter")}
 /* a category chip pressed (the key; "" is All: every filter off) */
-function findCatToggle(k){var f=ui.findFilter;if(!k){f.cats=[];f.sec=""}else{var i=f.cats.indexOf(k);if(i<0)f.cats.push(k);else f.cats.splice(i,1)}findFilterChanged()}
+function findCatToggle(k){findFacetToggle("cats",k)}
+/* a facet's chip pressed (Search's chips, Explore's sheet): its value on or off, the others kept; "" every filter off */
+function findFacetToggle(facet,k){var f=ui.findFilter;FACETS.forEach(function(x){if(x!=="sec"&&!Array.isArray(f[x]))f[x]=[]});if(!k){findFilterReset()}else{var l=f[facet],i=l.indexOf(k);if(i<0)l.push(k);else l.splice(i,1)}findFilterChanged()}
+function findFilterReset(){ui.findFilter={cats:[],ints:[],fates:[],sec:""}}
 /* a chapter of the map pressed: its section on, or off when it was on */
 function findSecToggle(id){var f=ui.findFilter;f.sec=f.sec===id?"":id;findFilterChanged()}
 /* the pill's ✕: every filter off */
-function findFilterClear(){ui.findFilter={cats:[],sec:""};findFilterChanged()}
-/* the filter's words: each chosen category's name, then the section's */
-function findFilterNames(){var f=findFilterNow(),out=f.cats.map(function(k){return L(wallCat({category:k}).name)});if(f.sec){var z=zoneById(f.sec);if(z)out.push(L(z.name))}return out}
+function findFilterClear(){findFilterReset();findFilterChanged()}
+/* the filter's words: each chosen category's name, the interests', the fates', then the section's */
+function findFilterNames(){var f=findFilterNow(),out=f.cats.map(function(k){return L(wallCat({category:k}).name)}).concat(f.ints.map(lensName),f.fates.map(function(k){return TXT("find_"+k)}));
+  if(f.sec){var z=zoneById(f.sec);if(z)out.push(L(z.name))}return out}
 /* the chips under the field (Main AR): All, the section when one is on (its ✕), then each category with its symbol and its count; a chip
    with no place for the typed words greys out, in its place */
-function findChipsHtml(){var o=findFilterLists(),f=ui.findFilter;if(!o.cats&&!o.sec||LAB.wall!=="lisbon")return"";var cnt=o.cats?findCatCounts(findEntriesNow(),ui.find.q,findCtx()):{},
+function findChipsHtml(host){host=host||"main";var o=findFilterLists(),f=ui.findFilter;if(!o.cats&&!o.sec||LAB.wall!=="lisbon")return"";var cnt=o.cats?findFacetCounts(findEntriesNow(),ui.find.host===host?ui.find.q:"",findCtx(),"cats"):{},
     chips=[compHtml("chip",{label:TXT("main_cat_all"),on:!findFilterOn(),attrs:' data-fdcat=""'})];
   if(o.sec&&f.sec){var z=zoneById(f.sec);if(z)chips.push(compHtml("chip",{label:L(z.name),on:true,attrs:' data-fdsecx="'+esc(f.sec)+'" aria-label="'+esc(nameIn(TXT("find_pill_rm"),"{0}",L(z.name)))+'"',after:uiIcon("close"),hook:"fd-secchip"}))}
   if(o.cats)D.wall.cats.forEach(function(c){var n=cnt[c.key]||0,on=f.cats.indexOf(c.key)>=0;chips.push(compHtml("chip",{label:L(c.name),value:fmtNum(n),icon:c.symbol,on:on,attrs:' data-fdcat="'+esc(c.key)+'"'+(n||on?"":' aria-disabled="true"'),hook:n||on?"":"fd-chip--none"}))});
@@ -116,6 +128,8 @@ function findPopHtml(host){var F=ui.find,q=F.q.trim(),items=[],k=0,h="",cam=came
     F.items=items;return h}
   if(D.app.main.search.suggest===false){F.items=[];return""}
   var res=findQuery(findEntriesNow(),q,findCtx()),rows=[];F.res=res;
+  /* a game's answer typed (S8): its hint row first, never the answer (places still show); a tap climbs the game's hint ladder one rung */
+  if(res.hid)rows.push(row({pick:"hint"},{lead:{icon:"spark"},title:TXT("find_hint"),attrs:' data-fdsay="find_hint" data-fdhint="1"'}));
   res.rows.forEach(function(r){var e=r.e,p=placeById(e.id);
     if(e.kind==="place"&&p)rows.push(place(p,{q:q}));
     else if(e.kind==="place"){var w=byId(D.wall.wallPois||[],e.id);if(w)rows.push(row({pick:"point",id:e.id},{lead:{icon:"pin"},title:L(w.name),titleHtml:placeBold(L(w.name),q)}))}
@@ -124,6 +138,7 @@ function findPopHtml(host){var F=ui.find,q=F.q.trim(),items=[],k=0,h="",cam=came
   /* nothing through the filter, though the words find places without it: the filter's own line */
   var cx2=findCtx();cx2.filter=null;
   if(!rows.length&&findFilterOn()&&findQuery(findEntriesNow(),q,cx2).all)h+=findAzu("find_none_filter",TXT("find_none_filter"));
+  else if(res.hid)h+=findGroup("",rows);
   else if(res.typo)h+=findAzu("find_none",TXT("find_none"))+findGroup(TXT("find_mean"),rows.slice(0,1));
   else if(!rows.length)h+=findAzu("find_none",TXT("find_none"));
   else h+=findGroup("",rows);
@@ -133,7 +148,7 @@ function findPopHtml(host){var F=ui.find,q=F.q.trim(),items=[],k=0,h="",cam=came
 /* the live region's words for the popup now: the places found and how many are already in the list; the results; or the no-result line */
 function findLiveText(){var F=ui.find,q=F.q.trim();if(!F.open)return"";
   if(!q){var n=F.items.filter(function(it){return it.pick==="place"&&it.rm==null}).length;return fmt(TXT("find_live_near"),fmtNum(n))}
-  var r=F.res||{places:0,all:0,rows:[]};if(!r.all&&findFilterOn())return TXT("find_none_filter");if(r.typo||!r.all)return TXT("find_none");
+  var r=F.res||{places:0,all:0,rows:[]};if(r.hid&&!r.all)return TXT("find_hint");if(!r.all&&findFilterOn())return TXT("find_none_filter");if(r.typo||!r.all)return TXT("find_none");
   if(!r.places)return fmt(TXT("find_count_any"),fmtNum(r.all));var inl=r.rows.filter(function(x){return x.e.kind==="place"&&favOn(x.e.id)}).length;
   return(r.places===1?TXT("find_count_1"):fmt(TXT("find_count"),fmtNum(r.places)))+"."+(inl?" "+fmt(TXT("find_in_list"),fmtNum(inl)):"")}
 /* the popup drawn again in place (the field keeps its focus and its caret): its rows, the combobox's states, Explore's list stepping aside;
@@ -164,9 +179,14 @@ function findAct(k,cell){var F=ui.find,it=F.items[k];if(!it)return;
   if(it.pick==="ask"){findRemember({q:q});findReset();if(host==="main")mainAsk(q);else{goScreen("main",{stop:"closed"});renderPhone(false);camAsk(q)}return}
   if(it.pick==="place"){findRemember({id:it.id});findReset();if(LAB.wall==="lisbon")youOpenPlace(it.id);else mainGoPlace(it.id);return}
   if(it.pick==="point"){findReset();mainGoPlace(it.id);return}
+  /* the game's hint (S8): the field closes, the game climbs its ladder one rung (world/wall-hunt.js answers find.hint); nothing is found */
+  if(it.pick==="hint"){findBlur();firstAnswer("find.hint");emit("find.hinted");return}
   var z=zoneById(it.id),pl=D.wall.plane;if(!z)return;
   if(it.pick==="section"){var s=wallSections().filter(function(x){return x.id===it.id})[0];if(s)findLook((s.x0+s.x1)/2/pl.w,0.5);return}
-  if(z.box)findLook((z.box.x0+z.box.x1)/2/pl.w,(z.box.y0+z.box.y1)/2/pl.h)}
+  /* a detail outside a game: its own docked card, with Show me (world/on-tap.js) */
+  if(it.pick==="detail"){findBlur();if(ui.view!=="main")goScreen("main",{stop:"closed"});renderPhone(false);tapDetailOpen(it.id)}}
+/* the field put back to rest and its focus let go (the keyboard down), the popup closed */
+function findBlur(){var f=ph.querySelector('.fd[data-fdhost="'+(ui.find.host||"main")+'"] .fd-q');findReset();if(f){f.value="";if(document.activeElement===f)f.blur()}}
 /* the field's own field, from an event inside it */
 function findInputOf(t){return t&&t.classList&&t.classList.contains("fd-q")?t:null}
 function findHostOf(el){var b=el&&el.closest&&el.closest(".fd");return b?b.dataset.fdhost:""}
@@ -201,12 +221,58 @@ ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest
   var s=t.closest("[data-fdsecx]");if(s){e.stopPropagation();feedback("tap");findSecToggle(s.dataset.fdsecx);return}
   var x=t.closest("[data-fdpill]");if(x){e.stopPropagation();e.preventDefault();feedback("tap");findFilterClear()}},true);
 
+/* ----- the microphone (round P10.7e, study _4.6 S9): the field's mic fills the field as typed text, and the finder runs on it ----- */
+/* what the field's voice does (2.6 › Search box › Voice): "field" (it fills the field), "ask" (it opens Ask about the view), "off" */
+function findVoice(){var v=D.app.main.search.voice;return v===true?"field":v===false?"off":v||"field"}
+/* the host's buttons in the field: its microphone (when it fills the field), and in Explore the Filters button (pressed while a filter
+   is on); Main AR adds its own (screen/main.js) */
+function findFieldTools(host){var h=findVoice()==="field"?compHtml("iconButton",{icon:"mic",size:"s",aria:TXT("find_mic"),attrs:' data-fdmic="'+host+'" aria-pressed="'+(ui.find.mic===host)+'"',hook:"fd-mic"}):"";
+  if(host==="explore"&&LAB.wall==="lisbon"&&findFilterLists().cats)h+=compHtml("iconButton",{icon:"sliders",size:"s",aria:TXT("find_filters"),attrs:' data-fdsheet="open" aria-pressed="'+findFilterOn()+'"'});return h}
+/* the mic pressed: the field opens and the phone listens (its interim words typed in as they come); a browser with no recogniser, or one
+   that cannot listen, hands over to the Lab's stand-in (phone/lab-mic.js) and says so under the field. Unity (PROPOSED): SpeechInput */
+function findMic(host){var inp=ph.querySelector('.fd[data-fdhost="'+host+'"] .fd-q');if(inp)inp.focus({preventScroll:true});var F=ui.find,Rec=window.SpeechRecognition||window.webkitSpeechRecognition,rec;
+  if(LAB.noMic||!Rec){labMicOpen(host);return}try{rec=new Rec()}catch(e){labMicOpen(host);return}
+  rec.lang=langLocale();rec.interimResults=true;F.mic=host;F.rec=rec;if(inp)inp.placeholder=TXT("find_mic_listen");
+  rec.onresult=function(ev){var got="";for(var i=0;i<ev.results.length;i++)got+=ev.results[i][0].transcript;findHeard(host,got)};
+  rec.onerror=function(e){if(F.rec!==rec)return;F.mic="";F.rec=null;if(e.error!=="no-speech"&&e.error!=="aborted"){F.live=TXT("find_mic_none");labMicOpen(host)}};
+  rec.onend=function(){if(F.rec!==rec)return;F.mic="";F.rec=null;findRepaint()};try{rec.start();feedback("tap")}catch(e){F.mic="";F.rec=null;labMicOpen(host)}}
+/* the words heard so far, in the field as if typed: the finder runs on them (a place's name picks nothing by itself: the visitor sees the
+   rows first) */
+function findHeard(host,text){var F=ui.find,inp=ph.querySelector('.fd[data-fdhost="'+host+'"] .fd-q');F.host=host;F.q=String(text||"");F.open=true;F.act=-1;F.cell=0;F.loupe=null;
+  if(inp){inp.value=F.q;if(document.activeElement!==inp)inp.focus({preventScroll:true})}findRepaint();emit("find.heard",F.q)}
+ph.addEventListener("click",function(e){var m=e.target.closest&&e.target.closest("[data-fdmic]");if(!m)return;e.stopPropagation();e.preventDefault();findMic(m.dataset.fdmic)},true);
+
+/* ----- the filter sheet (round P10.7e, study _4.7 §6.6, §9; Explore's Filters button): What it is (the categories, main and Also), What you
+   love (the interests the wall's places carry), In the 1755 earthquake (Lost · Damaged · Survived); several at once, each chip with how
+   many places it would show; Show N places, Clear all. The same filter as Search's chips (ui.findFilter, its one reader facetFilter), so
+   the wall, the maps and the pointers keep it after the sheet closes. Unity (PROPOSED): FilterSheetView over FacetFilterRule ----- */
+function findSheetHtml(){var E=findEntriesNow(),cx=findCtx(),f=findFilterNow(),q=ui.find.host==="explore"?ui.find.q:"",ok=E.filter(function(e){return e.kind==="place"&&facetFilter(e,f)}).length,
+    group=function(word,facet,vals){var cnt=findFacetCounts(E,q,cx,facet),chips=vals.map(function(v){var n=cnt[v.k]||0,on=f[facet].indexOf(v.k)>=0;
+        return compHtml("chip",{label:v.name,value:fmtNum(n),icon:v.icon||"",on:on,attrs:' data-fdfacet="'+facet+'|'+esc(v.k)+'"'+(n||on?"":' aria-disabled="true"'),hook:n||on?"":"fd-chip--none"})});
+      return'<div class="fd-sheetg" data-fdgroup="'+facet+'"><b class="'+compCls("type",["eyebrow"])+'">'+TXH(word)+'</b>'+compHtml("chipRow",{layout:"wrap",chips:chips})+'</div>'};
+  return compHtml("panel",{kind:"solid",bare:true,hook:"fd-sheet",attrs:' role="dialog" aria-label="'+TXH("find_filters")+'"',html:'<div class="fd-sheeth"><b class="'+compCls("type",["title"])+'">'+TXH("find_filters")+'</b>'+
+      compHtml("iconButton",{icon:"close",size:"s",kind:"plain",aria:TXT("close"),attrs:' data-fdsheet="close"'})+'</div>'+
+    group("find_sheet_cats","cats",D.wall.cats.map(function(c){return{k:c.key,name:L(c.name),icon:c.symbol}}))+
+    group("find_sheet_ints","ints",wallInterests().map(function(t){return{k:t.id,name:L(t.name)}}))+
+    group("find_sheet_fates","fates",FATES.map(function(k){return{k:k,name:TXT("find_"+k)}}))+
+    '<div class="fd-sheeta">'+compHtml("button",{label:fmt(TXT("find_sheet_show"),fmtNum(ok)),kind:"main",width:"full",attrs:' data-fdsheet="show"'})+
+      compHtml("button",{label:TXT("find_sheet_clear"),kind:"soft",width:"full",attrs:' data-fdsheet="clear"'+(findFilterOn()?"":' aria-disabled="true"')})+'</div>'})}
+function findSheetOpen(){ui.findSheet=true;findSheetPaint();emit("find.sheet",true)}
+function findSheetClose(){var was=ui.findSheet;ui.findSheet=false;var e=ph.querySelector(".fd-sheet");if(e)e.remove();if(was){emit("find.sheet",false);if(ui.view==="explore")renderPhone(false)}}
+function findSheetPaint(){var old=ph.querySelector(".fd-sheet"),sc=old?old.scrollTop:0;if(old)old.remove();if(!ui.findSheet)return;var d=document.createElement("div");d.innerHTML=findSheetHtml();var el=d.firstChild;ph.appendChild(el);el.scrollTop=sc}
+on("renderPhone.after",function(){if(ui.findSheet){if(ui.view!=="explore")findSheetClose();else findSheetPaint()}});
+ph.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var b=t.closest("[data-fdsheet]");
+  if(b){e.stopPropagation();e.preventDefault();if(b.getAttribute("aria-disabled")==="true")return;feedback("tap");var k=b.dataset.fdsheet;if(k==="open")findSheetOpen();else if(k==="clear")findFilterClear();else findSheetClose();return}
+  var c=t.closest("[data-fdfacet]");if(c){e.stopPropagation();e.preventDefault();if(c.getAttribute("aria-disabled")==="true")return;feedback("tap");var q=c.dataset.fdfacet.split("|");findFacetToggle(q[0],q[1])}},true);
+
 /* ----- the voice registry: Azu's search lines, each audience where it shows (Recent: Expert only) ----- */
 on("voice.lines",function(V){var O="world/find";V.auds(function(a){var who=" ("+(AUDN[a]||a)+")";
   V.add(O,"Search · no result"+who,TXT("find_none"));V.add(O,"Search · the Ask row's line"+who,TXT("main_ask_line"));V.add(O,"My list · empty"+who,TXT("you_empty"));
   if(a!=="fun")V.add(O,"Search · Recent, empty"+who,TXT("find_recent_empty"));
   /* round P10.7c: the filters leaving no place, the map's first-time hint */
-  V.add(O,"Search filters · no place"+who,TXT("find_none_filter"));V.add(O,"Search map · the loupe's hint"+who,TXT("find_loupe_hint"))})});
+  V.add(O,"Search filters · no place"+who,TXT("find_none_filter"));V.add(O,"Search map · the loupe's hint"+who,TXT("find_loupe_hint"));
+  /* round P10.7e: a game's hint row, a detail's Show me */
+  V.add(O,"Search · a game's hint row"+who,TXT("find_hint"));V.add("world/on-tap","Search · a detail's Show me"+who,TXT("find_det_shown"))})});
 
 /* ----- the Editor: Marker Config › 2.6 › Search box (its switches beside the field's own, editor/global-tab.js FIND_ROWS) and Places ›
    3.3.1 Identity › Keywords (the place's own, in every language, in place) ----- */

@@ -131,7 +131,8 @@ const { chromium, labUrl } = require('./pw');
   // ---------- [explore] ----------
   await home(); await R('goScreen("explore");renderPhone(false);""'); await W(400);
   const x1 = await J('[[].map.call(ph.querySelectorAll(\'.xp [data-xpsec="place"] [data-xpplace]\'),function(r){return[r.dataset.xpplace,!!r.querySelector(".ts-badge")]}),D.wall.pois.map(function(p){return[p.id,!!p.soon]})]');
-  ok('[explore] Explore lists every place on the wall, the not-ready ones with Coming soon (call 55 c)', JSON.stringify(x1[0]) === JSON.stringify(x1[1]), x1);
+  // round P10.7e (study _4.6 S11): the places are grouped by the wall's sections, so the list's order is the sections', not the table's
+  ok('[explore] Explore lists every place on the wall once, the not-ready ones with Coming soon (call 55 c), grouped by section', JSON.stringify(x1[0].slice().sort()) === JSON.stringify(x1[1].slice().sort()), x1);
   await click('[data-xpplace="hilltop_convent"]'); await W(500); const x2 = await J('[ui.view,ui.soonPlace,!!ph.querySelector(".st-soon-card")]');
   await R('stateHide();goScreen("explore");renderPhone(false);""'); await W(300); await click('[data-xpplace="domed_church"]'); await W(500); const x3 = await J('[ui.view,ui.stop]');
   ok('[explore] a real click opens a not-ready place\'s Coming soon state, a ready one\'s card', x2[1] === 'hilltop_convent' && x2[2] && x3[0] === 'main' && x3[1] !== 'closed', [x2, x3]);

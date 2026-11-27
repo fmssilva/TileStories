@@ -39,7 +39,7 @@ const { chromium, labUrl } = require('./pw');
     if (MUT.includes('gap')) await R('LOUPE_RULES.gap=0;""');
     if (MUT.includes('dock')) await R('tapDocked=function(){return false};""');
     if (MUT.includes('target')) await R('extPoint("pointers.target").length=0;""');
-    if (MUT.includes('filter')) await R('findFilterOk=function(){return true};""');
+    if (MUT.includes('filter')) await R('facetFilter=function(){return true};""');
     if (MUT.includes('also')) await R('D.wall.pois.forEach(function(p){delete p.also});""');
     if (MUT.includes('focus')) await R('ph.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest(".fdm-map")){var f=ph.querySelector(".fd-q");if(f)f.blur()}},true);""'); };
   await p.goto(labUrl('#probe')); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await W(1200);
@@ -135,7 +135,7 @@ const { chromium, labUrl } = require('./pw');
   await R('ui.tab="places";ui.m=ui.m||{};ui.m.place="castle_hill";ui.op={"n:3.3":true,"poi:castle_hill":true,"n:3.3.1":true};renderEditor();""'); await W(500);
   const u0 = await R('undoCan().undo');
   const ac = await J('(function(){var b=document.querySelector(\'[data-placso="castle_hill|category_6"]\');if(!b)return null;b.scrollIntoView({block:"center"});var r=b.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]})()'); if (ac) await p.mouse.click(ac[0], ac[1]); await W(400);
-  const e5 = await J('[(placeById("castle_hill").also||[]).slice(),undoCan().undo]'); const cntI = await J('findCatCounts(findEntriesNow(),"",{}).category_6');
+  const e5 = await J('[(placeById("castle_hill").also||[]).slice(),undoCan().undo]'); const cntI = await J('findFacetCounts(findEntriesNow(),"",{},"cats").category_6');
   await R('undo();renderAll(true);""'); await W(300); const e6 = await J('(placeById("castle_hill").also||[]).slice()');
   ok('[editor] Filters Off: no chips, no filter button; Categories: no chapter buttons; The map Off: no strip; the Search box\'s rows; 3.3.1 › Also by a real click: ' + JSON.stringify(e5[0]) + ', one Undo step (' + u0 + ' → ' + e5[1] + '), undone ' + JSON.stringify(e6) + '; the Infrastructure chip counts it (' + cntI + ')',
     !e1[0] && !e1[1] && !e1[2] && e2[0] && !e2[1] && !e3 && /Filters/.test(e4) && /The map/.test(e4) && /The strip and the loupe/.test(e4) && /Every place can be tapped in the loupe/.test(e4) &&

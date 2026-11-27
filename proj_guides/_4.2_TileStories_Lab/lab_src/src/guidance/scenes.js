@@ -94,7 +94,7 @@ var GDSCENES2=[
         if(t===130000){var m=ph.querySelector("[data-marker]");if(m)gsTouch(m)}
         if(t===160000){sheetTo("closed");renderPhone(false)}
         if(t===200000){if(G.gd.cur&&G.gd.cur.item.id==="askview"&&!G.gd.cur.pull)gdTap();else gbGo("view")}
-        if(t===220000){G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);renderPhone(false)}}).then(function(){
+        if(t===220000){G.cam={answer:"",busy:false,lit:[],hunt:null,offer:null};setOverlay("ask",false);renderPhone(false)}}).then(function(){
         var sh=gdScShows(t0),app=sh.filter(function(s){return s.kind==="app"}),con=sh.filter(function(s){return s.kind==="content"});
         var firstC=con[0],appBefore=firstC?app.filter(function(s){return s.t<firstC.t}).length:app.length,sC=firstC?stages[firstC.t]:null;
         var perMin=sh.reduce(function(m,s){return Math.max(m,sh.filter(function(x){return x.t>s.t-60000&&x.t<=s.t}).length)},0),scored=sh.every(function(s){return/score \d/.test(s.why)});
@@ -275,7 +275,7 @@ GDSCENES6.forEach(function(s){s.where=s.id==="gd6_finger"?"card":"wall";AGSCENES
    a Solemn point (no fun), Christmas on the wall (Today is in December). Each keeps what it changes (the guidance, Today is, Solemn, the
    audience, the points' jokes, Liveliness) and gives it back after; only Fun (and the part of it the scene is about) is On ----- */
 function gd7Keep(){G.gd.sc7={g:JSON.parse(JSON.stringify(D.guidance)),today:LAB.gdToday,solemn:D.poi.solemn,aud:P.profile.audience,life:D.guide.life,tap:D.guide.azuTap,jk:JSON.parse(JSON.stringify(D.tour.ptJokes))};
-  if(G.on)stopTour();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);goScreen("main",{stop:"closed"});renderPhone(false)}
+  if(G.on)stopTour();G.cam={answer:"",busy:false,lit:[],hunt:null,offer:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);goScreen("main",{stop:"closed"});renderPhone(false)}
 function gd7Done(r){var k=G.gd.sc7;if(k){gdStop("the scene ended");if(G.on)stopTour();D.guidance=k.g;LAB.gdToday=k.today;D.poi.solemn=k.solemn;P.profile.audience=k.aud;D.guide.life=k.life;D.guide.azuTap=k.tap;D.tour.ptJokes=k.jk;setOverlay("ask",false);G.gd.sc7=null;renderPhone(false)}return gdScDone(r)}
 /* the scene's start: a first visit whose opening was said 30 s ago, every kind but Fun resting, only the Fun items named On */
 function gd7Only(ids){gdScSetup(10,true,"fun");D.guidance.kinds.forEach(function(k){k.on=k.id==="fun"});["ontour","play"].forEach(function(g){gdGroupById(g).on=true});
@@ -423,7 +423,7 @@ GDSCENES9[0].where="wall";GDSCENES9[1].where="wall";GDSCENES9[2].where="card";GD
    introduction, Liveliness) and gives it back after; the tour runs with its own voice, and where a scene needs a later seam it moves the
    tour there (the steps between counted as heard, said in its question). Only Fun › On the tour is On ----- */
 function gd12Keep(){G.gd.sc12={g:JSON.parse(JSON.stringify(D.guidance)),q:JSON.parse(JSON.stringify(D.tour.tourQ)),gs:JSON.parse(JSON.stringify(D.tour.tourGuess)),aud:P.profile.audience,len:P.profile.length,intro:P.introSeen,life:D.guide.life,solemn:D.poi.solemn,look:D.guide.look};
-  if(G.on)stopTour();gdBeatClose();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);goScreen("main",{stop:"full"});renderPhone(false)}
+  if(G.on)stopTour();gdBeatClose();G.cam={answer:"",busy:false,lit:[],hunt:null,offer:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);goScreen("main",{stop:"full"});renderPhone(false)}
 function gd12Done(r){var k=G.gd.sc12;if(k){gdStop("the scene ended");if(G.on)stopTour();gdBeatClose();G.gd.owed=null;D.guidance=k.g;D.tour.tourQ=k.q;D.tour.tourGuess=k.gs;P.profile.audience=k.aud;P.profile.length=k.len;P.introSeen=k.intro;D.guide.life=k.life;D.poi.solemn=k.solemn;G.gd.sc12=null;goScreen("main",{stop:"full"});renderPhone(false)}return gdScDone(r)}
 /* the scene's start: a first visit, only Fun › On the tour On, Lively, no introduction (the tour starts at its welcome); the visitor is
    Expert with the quiz promise As the others (its Deal and star; Expert's own default, the opt-in question, is gd12_expert's) */

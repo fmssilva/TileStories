@@ -16,7 +16,8 @@
 // [agent]    the agent's find runs the finder (a typo, accents);
 // [editor]   2.6 › Search box: Suggestions Off leaves no rows; What it finds Everything finds the boatman (a detail), and a game's hidden id
 //            leaves it out; Recent searches Off hides Recent; 3.3.1 › Keywords typed in place find the place; the passive lines;
-// [voice]    Azu says the no-result line the first time it shows, never twice in a visit; the voice registry holds the 14 new lines.
+// [voice]    Azu says the no-result line the first time it shows, never twice in a visit; the voice registry holds the 22 search lines
+//            (P10.7b's 14, P10.7e's hint row and Show me).
 // MUTATE=1 (or a list: keys, live, list, recent, hidden, say, keywords): the keys move no mark; the live region stays silent; a ♥ writes
 //   nothing; nothing is remembered; a game's hidden ids are ignored; Azu says nothing; a keyword typed is not kept. Each turns its checks red.
 const { chromium, labUrl } = require('./pw');
@@ -127,7 +128,8 @@ const { chromium, labUrl } = require('./pw');
   await fresh(); await R('window.__said=[];on("say.before",function(t){window.__said.push(t)});window.__calls=[];var f0=findSayOnce;findSayOnce=function(k){window.__calls.push([k,!!ui.findSaid[k],G.on,!!G.utter,!!G.recAudio]);return f0(k)};""'); const quiet = await until('!G.on&&!G.utter&&!G.recAudio', 15000);
   await typeIn('.mn-search .fd-q', 'xyzzy'); await W(300); await typeIn('.mn-search .fd-q', 'qqqqq'); await W(300); const said = await J('window.__said.filter(function(t){return t===TXT("find_none")}).length');
   const vl = await J('(function(){var L0=typeof vcLines==="function"?vcLines():typeof voiceLines==="function"?voiceLines():[];return L0.filter(function(x){return/^(Search ·|My list ·)/.test(x.where)}).length})()').catch(() => -1);
-  ok('[voice] Azu says the no-result line once in a visit (' + said + '); the voice registry holds the 14 new lines (' + vl + ')', quiet && said === 1 && vl === 14, { quiet, said, vl, calls: await J('window.__calls'), all: await J('window.__said') });
+  // round P10.7e: + the game's hint row and a detail's Show me (EN and PT, Fun and Expert: 8 more)
+  ok('[voice] Azu says the no-result line once in a visit (' + said + '); the voice registry holds the 22 search lines (' + vl + ')', quiet && said === 1 && vl === 22, { quiet, said, vl, calls: await J('window.__calls'), all: await J('window.__said') });
 
   ok('no page errors', errs.length === 0, errs.slice(0, 5));
   } finally { await b.close(); }

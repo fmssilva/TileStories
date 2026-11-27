@@ -50,6 +50,10 @@ D.wall.conditions=[{key:"intact",name:T("Intact","Intacto"),line:"full",badge:"c
 function conditionStep(key){var C=D.wall.conditions,i=C.map(function(c){return c.key}).indexOf(key);if(i<0)return null;
   var li=Math.max(0,OUTLINE_LINES.map(function(l){return l.key}).indexOf(C[i].line)),ci=CONDITION_COLOURS.map(function(c){return c.key}).indexOf(C[i].colour);
   return{row:C[i],i:i,n:C.length,line:OUTLINE_LINES[li],level:li+1,colour:(CONDITION_COLOURS[ci<0?Math.min(i,CONDITION_COLOURS.length-1):ci]).key}}
+/* a place's 1755 fate (round P10.7e; study _4.7 §4.1 F5, §6.6: Explore's filter sheet): read from its condition (2.4), never a field of
+   its own: the scale's first step Survived, its last Lost, every step between Damaged; a place with no condition has no fate ("").
+   Unity (PROPOSED): FacetRules.Fate(ConditionScale, step) */
+function placeFate(p){var c=p&&p.status?conditionStep(p.status):null;if(!c)return"";return c.i===0?"fate_survived":c.i===c.n-1?"fate_lost":"fate_damaged"}
 /* the hierarchy levels (Marker Config › 2.2): what shows at rest (point, region, label) and each level's look picks ("" = the wall's
    default pick, D.effects.picks), the reveal's delay in s, and its Priority (round P10.7t, call 145 d; _2.3 §2-§3; study _4.6.1 V3): an
    explicit 1-based rank, 1 the most important, never the row's position (reordering the table changes nothing); ties are legal; 0 or less

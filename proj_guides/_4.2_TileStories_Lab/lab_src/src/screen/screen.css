@@ -16,6 +16,12 @@
 .xp--finding .xp-list{display:none}
 .xp-sec{display:flex;flex-direction:column;gap:var(--ts-space-2);margin-bottom:var(--ts-space-5)}
 .xp-sec > b{margin:0 var(--ts-space-1)}
+/* round P10.7e: the places under their section's name; the filter chips under the field */
+.xp-zone{display:flex;flex-direction:column;gap:var(--ts-space-1)}
+.xp-zone + .xp-zone{margin-top:var(--ts-space-2)}
+.xp-zone__t{margin:0 var(--ts-space-1);color:var(--ts-ink-2)}
+.xp-chips{margin:var(--ts-space-2) 0 var(--ts-space-4)}
+.xp--finding .xp-chips{display:none}
 /* Explore is a screen of its own, the whole screen in landscape too (the card's side sheet is the card's) */
 .ph.on-explore,.ph.on-explore .scr{background:var(--ts-bg)}
 .ph.land.on-explore .scr{left:0;width:auto;border-radius:0}

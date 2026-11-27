@@ -12,7 +12,7 @@
    - the zoom buttons (Unity's zoom_settings.show_ui_buttons), Pointing (world/pointing.js).
    Lab only: the preview bar's Phone · Scene switch (LAB.screen): Scene is W's Wall view, the wall without the app's chrome, every
    shape outlined. Unity: one UI Toolkit screen over the camera (UI/Screen/Main, new), NavBarView, MinimapView, SearchUIHost. */
-D.app.main={search:{at:"top",voice:true,filter:true,suggest:true,finds:"sections",recent:true,map:true,filters:"both"},minimap:{at:"lost",dots:true},near:"search",
+D.app.main={search:{at:"top",voice:"field",filter:true,suggest:true,finds:"all",recent:true,map:true,filters:"both"},minimap:{at:"lost",dots:true},near:"search",
   buttons:{items:["explore","azu","you","",""]},hints:{tracking:true},zoom:{buttons:false}};
 /* the action bar's catalogue: what each button is and where it goes (Unity: one ScriptableObject row each); the default bar is W's
    Explore · ✦ · You (call 55 a): Settings lives inside You */
@@ -41,7 +41,8 @@ function mainOpenSearch(){var q=ph.querySelector(".mn-search .fd-q");if(q)q.focu
 function mainSearchPh(np){return D.app.main.near==="search"&&np?nameIn(TXT("main_near"),"{0}",np.name):TXT("main_search_ph")}
 /* the search field: search's own (world/find.js findFieldHtml: its suggestions, keys and live region), with the voice and filter buttons */
 function mainSearch(){var Sr=D.app.main.search;if(Sr.at==="off")return"";var ph1=mainSearchPh(mainNear());
-  return'<div class="mn-search">'+findFieldHtml("main",ph1,(Sr.voice?compHtml("iconButton",{icon:"mic",size:"s",aria:TXT("main_voice"),attrs:' data-main="voice"'}):"")+
+  /* the voice (2.6 › Search box › Voice, round P10.7e): its microphone fills the field (search's own, world/find.js), or opens Ask */
+  return'<div class="mn-search">'+findFieldHtml("main",ph1,(findVoice()==="ask"?compHtml("iconButton",{icon:"mic",size:"s",aria:TXT("main_voice"),attrs:' data-main="voice"'}):findFieldTools("main"))+
     (Sr.filter&&D.app.main.search.filters!=="off"?compHtml("iconButton",{icon:"sliders",size:"s",aria:TXT("main_filter"),attrs:' data-main="filter" aria-pressed="'+findFilterOn()+'"'}):"")+
     /* round P10.7d: the field's other tools (My list's pill, world/route-mine.js) */
     pipe("main.searchTools",""),TXT("main_search_ph"))+'</div>'}

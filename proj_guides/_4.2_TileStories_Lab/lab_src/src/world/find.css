@@ -38,3 +38,12 @@
   background:var(--ts-accent);color:var(--ts-on-accent);font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fd-pillx{appearance:none;display:grid;place-items:center;flex:none;width:calc(var(--ts-touch-target) * .7);height:calc(var(--ts-touch-target) * .7);margin:0;padding:0;border:0;border-radius:50%;background:var(--ts-clear);color:var(--ts-on-accent);cursor:pointer}
 .fd-pillx .ts-icon{width:var(--ts-space-3);height:var(--ts-space-3)}
+/* the filter sheet (round P10.7e, Explore's Filters): a solid panel over the screen's foot, like My list's sheet; its three groups of
+   chips wrap, its two buttons at the foot. Unity: FilterSheetView (PROPOSED), a UI Toolkit panel of ChipRowViews */
+.fd-sheet.ts-panel{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);bottom:calc(var(--ts-touch-target) * 2 + var(--ts-space-4));z-index:var(--ts-layer-guide);max-height:calc(100% - var(--ts-touch-target) * 4);overflow-y:auto;overflow-x:hidden;padding:var(--ts-space-2) var(--ts-space-3) var(--ts-space-3);display:flex;flex-direction:column;gap:var(--ts-space-3)}
+.fd-sheeth{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-2)}
+.fd-sheetg{display:flex;flex-direction:column;gap:var(--ts-space-1)}
+.fd-sheeta{display:flex;flex-direction:column;gap:var(--ts-space-2)}
+.fd .fd-mic[aria-pressed="true"]{color:var(--ts-accent-text)}
+.ts-motion-reduced .fd-sheet{animation:none;transition:none}
+.ts-app .fd-sheet.ts-panel{overflow-y:auto;overflow-x:hidden}

@@ -488,7 +488,7 @@ function gdHowAsk(q,it){it=it||gdHowFind(q);if(!it)return false;emitLatestFirst(
 /* joined latest first, so before the live agent: with the live agent on, the agent answers (its tool show_how); without, the match */
 on("ask.answer",function(q){if(G.agTurn&&G.agTurn.how)G.agTurn=null;if(!q||!String(q).trim()||agLive())return;var it=gdHowFind(q);if(!it)return;return gdHowAsk(q,it)});
 on("camAsk.answer",function(q,kind){if(G.cam.turn&&G.cam.turn.how)G.cam.turn=null;if(kind||!q||!String(q).trim()||agLive())return;var it=gdHowFind(q);if(!it)return;
-  var t=gdTryHowLine(it);setOverlay("ask",true);G.cam.route=[];G.cam.lit=[];G.cam.hunt=null;G.cam.turn=gdHowTurn(q,it,t);gdTold(it.id,"Ask about the view, offline");camSay(t);return true});
+  var t=gdTryHowLine(it);setOverlay("ask",true);G.cam.lit=[];G.cam.offer=null;G.cam.hunt=null;G.cam.turn=gdHowTurn(q,it,t);gdTold(it.id,"Ask about the view, offline");camSay(t);return true});
 /* the features used, from the visitor's own touch (registered on the document, so a module that stops a tap from going on never hides it) */
 document.addEventListener("pointerdown",function(e){var b=!G.handAct&&ph.contains(e.target)&&e.target.closest("[data-compare]");G.gd.baDrag=b?{x:e.clientX,id:e.pointerId,used:false}:null},{capture:true,passive:true});
 document.addEventListener("pointermove",function(e){var d=G.gd.baDrag;if(!d||d.used||e.pointerId!==d.id)return;if(Math.abs(e.clientX-d.x)>12){d.used=true;gdUsed("ba","dragged")}},{capture:true,passive:true});

@@ -38,7 +38,7 @@ on("camLayer.after",function(){var pins=ph.querySelector(".campins");if(!pins||L
 /* ----- the Wall switch on the preview bar: the card's wall, the Belém test wall, the Lisbon 1755 panorama (the authored wall's picture,
    world/world.js), in turn, one tap from anywhere ----- */
 var WALL_CYCLE=["lisbon","ribeira","belem"];
-function setWall(w){if(G.on)stopTour();LAB.wall=w;goScreen("main",{stop:"closed"});setOverlay("ask",false);G.cam.lit=[];G.cam.route=[];G.cam.hunt=null;
+function setWall(w){if(G.on)stopTour();LAB.wall=w;goScreen("main",{stop:"closed"});setOverlay("ask",false);G.cam.lit=[];G.cam.offer=null;G.cam.hunt=null;
   ui.camX=w==="belem"?.35:w==="lisbon"?.82:.4;ui.camY=.5;ui.camZoom=w==="lisbon"?1.1:1;if(typeof tapClose==="function"&&ui.tap)tapClose();renderAll(true)}
 on("ptool.html",function(h){var w=WALL_CYCLE.indexOf(LAB.wall)>=0?LAB.wall:"lisbon";return h+'<button type="button" data-pt="wall" aria-pressed="'+(w!=="lisbon")+'" title="'+TXH("pbar_tip_wall")+'">'+TXH("pbar_wall_"+w)+'</button>'});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-pt="wall"]');if(!b)return;e.stopPropagation();e.preventDefault();setWall(WALL_CYCLE[(WALL_CYCLE.indexOf(LAB.wall)+1)%WALL_CYCLE.length])},true);

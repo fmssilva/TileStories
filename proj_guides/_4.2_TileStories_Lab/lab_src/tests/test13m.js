@@ -30,7 +30,7 @@ mut('clamp', 'lp', 'x=Math.max(lo,Math.min(hi,fx))', 'x=fx', 'the centre is not 
 mut('layout', 'lp', 'lb=st-o.gap', 'lb=st', 'no gap over the strip');
 mut('cluster', 'lp', 'return Math.hypot(p.x-k.x,p.y-k.y)<minPt', 'return false', 'no cluster');
 mut('also', 'fp', '[p.category].concat(p.also||[])', '[p.category]', 'Also is not read');
-mut('filter', 'fp', 'function findFilterOk(e,f){if(!f)return true;', 'function findFilterOk(e,f){return true;', 'the filter lets everything through');
+mut('filter', 'fp', 'function facetFilter(e,f){if(!f)return true;', 'function facetFilter(e,f){return true;', 'the filter lets everything through');
 // the page's own files in one context: the state, the places, the zones' rules and cut, the finder, the loupe's geometry
 const cx = { console, on() {}, emit() {}, pipe(n, v) { return v }, edPart() {}, COMP: {}, T(en, pt) { return { en, pt } }, wordIn(w, l) { return w && w[l] || '' }, TAud(by) { const w = {}; Object.keys(by).forEach(a => Object.keys(by[a]).forEach(l => { w[l + '|' + a] = by[a][l] })); return w }, ph: null, ed: { addEventListener() {} }, ui: {}, LAB: {} };
 vm.createContext(cx);
@@ -93,7 +93,7 @@ const secs = vm.runInContext('zoneSections(D.wall.zones)', cx).map(s => ({ id: s
 const E = cx.findEntriesOf({ places: D.wall.pois, cats: D.wall.cats, plane: D.wall.plane, sections: secs, finds: [], terms: [] });
 const q = (s, f) => JSON.parse(JSON.stringify(cx.findQuery(E, s, { kinds: ['place'], n: 99, filter: f }).rows.map(r => r.e.id)));
 const all = f => JSON.parse(JSON.stringify(cx.findNear(E, { filter: f }, 99).map(e => e.id)));
-const mil = all({ cats: ['category_3'], sec: '' }), eco = all({ cats: ['category_5'], sec: '' }), two = all({ cats: ['category_2', 'category_3'], sec: '' }), cnt0 = cx.findCatCounts(E, '', {}), cntC = cx.findCatCounts(E, 'church', {});
+const mil = all({ cats: ['category_3'], sec: '' }), eco = all({ cats: ['category_5'], sec: '' }), two = all({ cats: ['category_2', 'category_3'], sec: '' }), cnt0 = cx.findFacetCounts(E, '', {}, 'cats'), cntC = cx.findFacetCounts(E, 'church', {}, 'cats');
 const sec4 = secs[secs.length - 1].id, inSec = all({ cats: [], sec: sec4 }), relSec = all({ cats: ['category_2'], sec: sec4 }), word = q('military', null), none = q('castle', { cats: ['category_2'], sec: '' });
 ok('[filter] Military keeps ' + mil.join() + ' (its Also); Economic ' + eco.join() + '; Religious + Military add up (' + two.length + '); the last section keeps ' + inSec.join() + ', with Religious ' + relSec.join() + '; counts ' + JSON.stringify(cnt0) + ', for "church" ' + JSON.stringify(cntC) + '; "military" finds ' + word.join() + '; "castle" under Religious finds nothing',
   mil.join() === 'castle_hill' && eco.join() === 'ribeira_palace' && two.length === 4 && inSec.length >= 1 && inSec.every(id => E.find(e => e.id === id).sec === sec4) && relSec.every(id => D.wall.pois.find(p => p.id === id).category === 'category_2') &&

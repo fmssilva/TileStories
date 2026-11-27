@@ -52,7 +52,7 @@ function tapPicture(p,bx){var b=bx||placeBox(p),pl=D.wall.plane,pad=bx?0:0.18,w=
 
 /* open, close, act */
 function tapOpen(id,o){var p=D.wall.pois.filter(function(x){return x.id===id})[0];if(!p)return false;ui.tap={id:id,find:!!(o&&o.find)};WORLD.focus=id;WORLD.focusT0=performance.now()/1000;tapPaint();worldKick();emit("tap.opened",id);return true}
-function tapClose(){var was=ui.tap;ui.tap=null;WORLD.focus=null;var l=ph.querySelector(".tapc");if(l)l.remove();worldKick();if(was)emit("tap.closed",was.id)}
+function tapClose(){var was=ui.tap;ui.tap=null;WORLD.focus=null;var l=ph.querySelector(".tapc:not(.tapdet)");if(l)l.remove();worldKick();if(was)emit("tap.closed",was.id)}
 function tapAct(a){var p=ui.tap&&D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;if(a==="save"){favToggle(p.id);tapPaint();return}
   // round P10.7d: Take me there leads there (world/route-mine.js: a route of one place)
   if(a==="take"){tapClose();firstAnswer("tap.take",p.id);return}tapClose();if(a==="close"){renderPhone(false);return}
@@ -81,7 +81,7 @@ function tapDockHtml(p,T){var name=L(p.name),c=wallCat(p),far=wallFar(p.id),sum=
     (p.soon||!p.card?"":'<div class="tap-row tap-dockrow">'+b("card","lines","tap_story")+b("save","heart",on?"tap_saved":"tap_save",' aria-pressed="'+on+'"')+
       b("take","route","tap_take")+'</div>')})+'</div>'}
 /* the layer: drawn for the open place at its place on the phone, each part from its component */
-function tapPaint(){var old=ph.querySelector(".tapc");if(old)old.remove();if(!ui.tap||!worldOn()||ui.stop!=="closed")return;
+function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet)");if(old)old.remove();if(!ui.tap||!worldOn()||ui.stop!=="closed")return;
   var p=D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;
   if(tapDocked(p)){var dd=document.createElement("div"),T0=tapLookOf(p),fm=T0.r.fx.form;dd.className="tapc tapc--docked"+(fm==="still"?" fx-still":fm==="reduced"?" fx-reduced":"");dd.dataset.tap=p.id;dd.innerHTML=tapDockHtml(p,T0);
     var w0=document.getElementById("wall");ph.insertBefore(dd,w0?w0.nextSibling:null);tapDockLift(dd);return}
@@ -124,3 +124,34 @@ on("profileChanged",function(){if(ui.tap)tapPaint()});
 /* the docked card: the place picked is the pointers' target, and the wall keeps only its pointers (the chrome steps back) */
 on("pointers.target",function(){if(ui.tap&&ui.tap.find)return{id:ui.tap.id}});
 on("main.pointersOnly",function(){var p=ui.tap&&placeById(ui.tap.id);if(p&&tapDocked(p))return true});
+
+/* ----- a detail's summary card (round P10.7e, call 150 b; study _4.6 S8): a detail of the wall (a find of the hunt, Places › Zones) found
+   by the search outside a game opens this docked card: its crop of the wall, "A detail · its section", its name, its Reader line (where to
+   look) and Show me, ✕; no ♥ (a detail has no tour). Show me turns the camera to it and it glints, Azu says so. During a game a detail is
+   never found (the game hides it: world/find.js's hint row). Unity (PROPOSED): OnTapView's detail form (Docked), WallZone's reader ----- */
+ui.tapDet=null;
+function tapDetailOpen(id){var z=zoneById(id);if(!z||!z.box)return false;tapClose();ui.tapDet={id:id,shown:false};tapDetailPaint();emit("tap.detail",id);return true}
+function tapDetailClose(){var was=ui.tapDet;ui.tapDet=null;ph.querySelectorAll(".tapdet,.gdfound.tapdet-glint").forEach(function(x){x.remove()});if(was)emit("tap.detailClosed",was.id)}
+/* the card: the crop, its eyebrow (A detail · the section), its name, the Reader line, Show me and ✕ */
+function tapDetailHtml(z){var sec=wallSections().filter(function(x){return z.box.x0>=x.x0&&z.box.x0<x.x1})[0],rd=L(z.reader||"");
+  return'<div class="tap-docked" role="group" aria-label="'+esc(L(z.name))+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"tap-dockp",html:
+    '<div class="tap-docktop"><span class="tap-pic" style="'+tapPicture(null,z.box)+'"></span><span class="tap-words"><small class="tap-cat">'+uiIcon("search")+esc(fmt(TXT("find_det_eye"),sec?L(sec.z.name):""))+'</small>'+
+      '<b class="tap-name">'+esc(L(z.name))+'</b>'+(rd?'<span class="tap-sum">'+esc(rd)+'</span>':"")+'</span></div>'+
+    compHtml("iconButton",{icon:"close",size:"s",kind:"plain",aria:TXT("tap_close"),attrs:' data-tapdet="close"',hook:"tap-dockx"})+
+    '<div class="tap-row tap-dockrow">'+compHtml("button",{label:TXT("find_det_show"),icon:"search",kind:"main",size:"s",attrs:' data-tapdet="show"'})+'</div>'})+'</div>'}
+function tapDetailPaint(){var old=ph.querySelector(".tapdet");if(old)old.remove();var D0=ui.tapDet,z=D0&&zoneById(D0.id);if(!z||!worldOn()||ui.stop!=="closed"||ui.view!=="main")return;
+  var dd=document.createElement("div");dd.className="tapc tapc--docked tapdet";dd.dataset.tapdet=D0.id;dd.innerHTML=tapDetailHtml(z);var w0=document.getElementById("wall");ph.insertBefore(dd,w0?w0.nextSibling:null);tapDockLift(dd);
+  if(D0.shown){var m=zoneMid(z),g=huntGlint(worldToScreen(m.x,m.y)),e=ph.querySelector(".gdfound");if(e)e.classList.add("tapdet-glint")}}
+/* Show me: the camera turns to the detail, it glints, Azu says so */
+function tapDetailShow(){var D0=ui.tapDet,z=D0&&zoneById(D0.id);if(!z)return;var pl=D.wall.plane,m=zoneMid(z);D0.shown=true;
+  /* Lab-only, as the hunt's (world/wall-hunt.js): the view comes nearer and may pass the picture's edges, so a detail low or high on the
+     wall reaches the middle; in AR the phone simply points there */
+  if(ui.camZoom<HUNT_LAB_ZOOM)ui.camZoom=camZoomClamp(HUNT_LAB_ZOOM);mainLookAt(m.x/pl.w,m.y/pl.h);var g=camGeom(),sx=g.W-g.dw,sy=g.H-g.dh;
+  if(sx)ui.camX=camPanClamp((g.W/2-m.x/pl.w*g.dw)/sx);if(sy)ui.camY=camPanClamp((g.H/2-m.y/pl.h*g.dh)/sy);camPaint();renderPhone(false);tapDetailPaint();
+  stopSpeech();say(TXT("find_det_shown"),function(){},function(){},{owner:"world/on-tap"});emit("tap.detailShown",D0.id)}
+ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-tapdet]");if(!b||!b.closest(".tapdet")||!ui.tapDet)return;e.stopPropagation();e.preventDefault();feedback("tap");
+  if(b.dataset.tapdet==="close")tapDetailClose();else if(b.dataset.tapdet==="show")tapDetailShow()},true);
+on("camPaint.after",function(){if(ui.tapDet)tapDetailPaint()});
+on("cam.panRange",function(){if(ui.tapDet&&ui.tapDet.shown)return HUNT_LAB_PAN});
+on("renderPhone.after",function(){if(ui.tapDet&&(!worldOn()||ui.stop!=="closed"||ui.view!=="main"||G.on))tapDetailClose();else if(ui.tapDet)tapDetailPaint()});
+on("tap.opened",function(){if(ui.tapDet)tapDetailClose()});

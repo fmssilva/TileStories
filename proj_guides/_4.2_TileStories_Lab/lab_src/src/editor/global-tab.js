@@ -17,7 +17,7 @@ var GSECS=[["Labels, Text & Fonts","the marker labels' words, sizes and fonts"],
    (editor/app-main.js). Unity: the Main screen's SearchBarView, FilterButtonView and MiniMapView options */
 var FIND_ROWS={"g:10s":function(){var M="D.app.main";
     return row("Search",pseg(M+".search.at",["top","off"],["At the top","Off"]),"One field on Main AR and in Explore: it suggests places as the visitor types (its On tap opens), then hands any other question to Ask about the view.")+
-      row("Voice",pseg(M+".search.voice",["true","false"],["On","Off"]),"A microphone in the field: it opens Ask about the view to talk.",true)+
+      row("Voice",pseg(M+".search.voice",["field","ask","off"],["Fills the field","Opens Ask","Off"]),"A microphone in the field (on Main AR and in Explore). Fills the field: what the visitor says is written in the field as if typed, and the rows appear as they would for typing; a place's name picks nothing by itself. Opens Ask: it opens Ask about the view to talk. Without a microphone the visitor types.",true)+
       row("“Near …”",pseg(M+".near",["search","off"],["In the search field","Off"]),"The place nearest the screen's centre names the search field: “Near Twin-tower church”.")+pipe("find.editRows","")},
   "g:10f":function(){var M="D.app.main";
     return row("Filter button",pseg(M+".search.filter",["true","false"],["On","Off"]),"A button in the search field that opens the search on its filter chips (Search box › Filters); pressed while a filter is on. Hidden when the Filters are Off.")},

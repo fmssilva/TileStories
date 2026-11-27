@@ -97,12 +97,16 @@ function vtSheetHtml(id){var r=rtRoute(id),R=vtRunning(id),M=vtModel(id);if(!M)r
   return compHtml("panel",{kind:"solid",bare:true,hook:"vt-sheet",attrs:' role="dialog" aria-label="'+esc(R?TXT("vt_title"):L(r.name))+'"',html:'<div class="rt-lh"><b class="'+compCls("type",["title"])+'">'+esc(R?TXT("vt_title"):L(r.name))+'</b>'+
     compHtml("iconButton",{icon:"close",kind:"plain",aria:TXT("close"),attrs:' data-vt="close"'})+'</div><div class="vt-body">'+vtSaidHtml()+head+vtPanelHtml({id:id})+'<div class="vt-acts">'+acts+'</div></div>'})}
 function vtSheetOpen(id){var R=vtRunning(id);vtSheetClose(true);if(!R){findReset();tapClose();if(cameraOn()&&(ui.view!=="main"||ui.stop!=="closed"))goScreen("main",{stop:"closed"});renderPhone(false)}else{rtListClose(true);if(G.on&&!G.paused)pauseTour()}
-  ui.vt.sheet={id:id};ui.vt.said=R?"":vtOpenLine(id);var d=document.createElement("div");d.innerHTML=vtSheetHtml(id);ph.appendChild(d.firstChild);emit("vt.sheet",id)}
+  ui.vt.sheet={id:id};ui.vt.said=R?"":vtOpenLine(id);var d=document.createElement("div");d.innerHTML=vtSheetHtml(id);ph.appendChild(d.firstChild);vtSheetLift();emit("vt.sheet",id)}
+/* the sheet's foot over the guide's dock during a tour (call 159: at text L the Mini grows taller than the sheet's token offset and its
+   line hid under the sheet): the dock's top, measured on the phone, plus the small space */
+function vtSheetLift(){var s=ph.querySelector(".vt-sheet"),dk=ph.querySelector(".gdock");if(!s||!dk||!dk.getClientRects().length)return;var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight||1,t=dk.getBoundingClientRect().top;
+  if(t<pr.bottom)s.style.bottom=Math.max(0,(pr.bottom-t)/q+(parseFloat(themeVar("--ts-space-2"))||8)).toFixed(0)+"px"}
 function vtSheetClose(quiet){var e=ph.querySelector(".vt-sheet");if(e)e.remove();var was=ui.vt.sheet;ui.vt.sheet=null;ui.vt.said="";if(was&&!quiet){var R=vtRunning(was.id);if(R&&G.on&&G.paused)resumeTour();emit("vt.sheet",null)}}
 /* the panel's opening words: the three references' real times */
 function vtOpenLine(id){var M=vtModel(id);if(!M)return"";var lv=M.plan.levels;return fmt(TXT("vt_say_open"),fmtNum(vtMin(lv.quick)),fmtNum(vtMin(lv.classic)),fmtNum(vtMin(lv.deep)))}
 /* the panel drawn again where it is: the route's sheet, My list's sheet or You's My list */
-function vtRepaint(id){var s=ph.querySelector(".vt-sheet");if(s&&ui.vt.sheet&&ui.vt.sheet.id===id){var d=document.createElement("div");d.innerHTML=vtSheetHtml(id);s.replaceWith(d.firstChild)}
+function vtRepaint(id){var s=ph.querySelector(".vt-sheet");if(s&&ui.vt.sheet&&ui.vt.sheet.id===id){var d=document.createElement("div");d.innerHTML=vtSheetHtml(id);s.replaceWith(d.firstChild);vtSheetLift()}
   if(id==="mine"&&typeof minePaint==="function"){ui.mine.said=ui.vt.said;minePaint()}worldKick()}
 on("route.started",function(){if(ui.vt.sheet&&!vtRunning(ui.vt.sheet.id))vtSheetClose(true)});on("route.ended",function(){if(ui.vt.sheet)vtSheetClose(true)});
 on("screenChanged",function(){if(ui.vt.sheet&&ui.view!=="main")vtSheetClose()});
@@ -117,6 +121,9 @@ function vtToggle(id,place){var M=vtModel(id);if(!M)return;var out=M.out.slice()
 /* move the time by notches (− / +, the slider's keys and drag), or to a reference; the words Azu says for it */
 function vtNotch(id,k){var M=vtModel(id);if(!M)return;var n=M.ns.length;if(k<0){ui.vt.said=fmt(TXT("vt_say_under"),fmtNum(vtMin(M.ns[0])));vtRepaint(id);return}k=Math.min(n-1,k);if(k===M.k)return;
   vtSetTarget(id,M.ns[k],k===0?TXT("vt_say_min"):TXT(k<M.k?"vt_say_less":"vt_say_more"))}
+/* a time asked in words (Ask, round P10.7e: "a 20-minute route", "only 30 more minutes"): the notch nearest it (route-plan.js
+   routeNotchFor over this route's plan, or its time left during a tour), never a cut; said: Azu's word. Returns {k, secs} */
+function vtTargetNear(id,secs,said){var M=vtModel(id);if(!M)return null;var k=routeNotchFor(M.plan.order,secs,M.plan.frame,DEPTH_LEVELS).k;vtSetTarget(id,M.ns[k],said||"");return{k:k,secs:M.ns[k]}}
 function vtLevel(id,l){var M=vtModel(id);if(!M)return;var k=M.plan.levels.notch[l];vtSetTarget(id,M.ns[k],TXT("vt_say_"+l))}
 /* Fun's buttons: about a minute each, at least one block */
 function vtFunStep(id,d){var M=vtModel(id);if(!M)return;if(d<0&&M.k<=0){vtNotch(id,-1);return}var k=routeNotchBy(M.ns,M.k,d*60);if(k===M.k)return;vtSetTarget(id,M.ns[k],k===0?TXT("vt_say_min"):TXT(d<0?"vt_say_less":"vt_say_more"))}

@@ -60,10 +60,10 @@ const url = labUrl('#probe');
   ok('Scripted + offline search: no model call', await R('AG.mockSeen===null'));
   await R('D.guide.ask="ai";stopTour()');
   // 10. the wall: points lit, the camera turns to a point; Off leaves a tool out; Confirm asks first
-  await R('LAB.wall="belem";ui.view="main";ui.stop="closed";ui.camX=.2;ui.camY=.5;ui.camZoom=1.4;D.agent.pol.make_route="off";renderAll(false);setOverlay("ask",true);camLayer();' +
+  await R('LAB.wall="belem";ui.view="main";ui.stop="closed";ui.camX=.2;ui.camY=.5;ui.camZoom=1.4;D.agent.pol.list_add="off";renderAll(false);setOverlay("ask",true);camLayer();' +
     'AG.mock={calls:[{name:"highlight_points",args:{poi_ids:["poi:belem","poi:jeronimos"]}},{name:"navigate_to",args:{target_id:"poi:jeronimos"}},{name:"start_tour",args:{}}],text:"The oldest is the Jerónimos Monastery; Belém Tower is in front of you."};camAsk("What is oldest?")');
   await W(500);
-  const w1 = await R('[G.cam.lit.join(),camView().central&&camView().central.id,AG.mockSeen.tools.indexOf("make_route"),AG.mockSeen.tools.indexOf("highlight_points")>=0,(ph.querySelector(".camask .agchip.confirm")||{}).textContent||"",/"in_view"/.test(AG.mockSeen.prompt)]');
+  const w1 = await R('[G.cam.lit.join(),camView().central&&camView().central.id,AG.mockSeen.tools.indexOf("list_add"),AG.mockSeen.tools.indexOf("highlight_points")>=0,(ph.querySelector(".camask .agchip.confirm")||{}).textContent||"",/"in_view"/.test(AG.mockSeen.prompt)]');
   ok('Wall: Light points lights the two it names (and Go to keeps them lit)', /belem/.test(w1[0]) && /jeronimos/.test(w1[0]), w1);
   ok('...Go to a point turns the camera to it (it is now the middle one)', w1[1] === 'jeronimos', w1);
   ok('...a tool set to Off is not offered to the model; the points in view are in the prompt', w1[2] === -1 && w1[3] && w1[5], w1);
@@ -98,7 +98,8 @@ const url = labUrl('#probe');
   await R('renderEditor()');
   const e1 = await R('var a=ed.querySelector(\'[data-fo="s7ask"]\'),k=ed.querySelector(\'[data-fo="gt:know"]\'),f=ed.querySelector(\'[data-fo="s7agent"]\'),has=function(id,ls){return ls.filter(function(l){return!rowEl(ed,id,l)})};[!!a&&!!k&&!!f&&a.nextElementSibling===k&&k.nextElementSibling===f,f&&has("s7ask",["Answers from","The answers\' voice","Link cards","Trace under each answer"]).concat(has("gt:know",["App context","Photo of the view","What it reads","General knowledge","Targets","Actions in the app"]),has("s7agent",["Guide mode","Model","Claude tier (published)","Cost","Text and voice","Test the key","Model steps","Timeout","Questions a session"])).concat(f.querySelector(".agcon")?[]:["the test console"]),k&&k.querySelectorAll(".agtools tbody tr").length,(TXO.s7agent||[]).length,ed.innerHTML.indexOf("TESTKEY")<0&&ed.innerHTML.indexOf("TESTANT")<0,/from keys\\.local\\.js/.test(ed.textContent)]');
   ok('Editor: 5 · Ask Azu in three parts (round 14): What the visitor sees, Knowledge, The engine (with the test console), each with its rows', e1[0] && e1[1] && e1[1].length === 0, e1);
-  ok('...the nine tools (guidance round 9: show_how), each with its policy; its eleven words', e1[2] === 9 && e1[3] === 11, e1);
+  // round P10.7e: make_route is list_add, its chip's word Ask's own (ask_list_offer, owner s7cam): the agent keeps ten words
+  ok('...the nine tools (guidance round 9: show_how), each with its policy; its ten words', e1[2] === 9 && e1[3] === 10, e1);
   ok('...the keys: where they came from, never the key itself', e1[4] && e1[5], e1);
   await R('var s=ed.querySelector(\'select[data-sel="@D.agent.pol.navigate_to"]\');s.value="confirm";s.dispatchEvent(new Event("change",{bubbles:true}))');
   ok('...a policy set in the Editor is the agent\'s', await R('D.agent.pol.navigate_to==="confirm"'));

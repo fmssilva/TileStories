@@ -90,7 +90,12 @@ function routeOverNotice(st,now){if(!st||!st.t0)return null;var past=(now-st.t0)
    kept visible, a pause and a walk-off becoming Stopped, the sentence's resume, the ambient pivot's dwell, a walk past the next stop, a
    section and the Lab's real length (C5) */
 var ROUTE_FLEX={pace:0.5,story:2,near:1,exact:12,done:0.7,fresh:0.2,offer_s:8,kept_s:120,pause_s:120,walkoff_s:120,sentence_s:120,pivot_s:12,past_m:1.5,section_m:2.8,real_m:22.5,
-  blocked_s:180,pace_min:0.25,pace_max:1.5,walk_min_m:1,wake_s:1.2,walk_s:12};
+  blocked_s:180,pace_min:0.25,pace_max:1.5,walk_min_m:1,wake_s:1.2,walk_s:12,wake_band:1/3};
+/* the place that may wake now (P10.7d's Q4, call 159): held anywhere in the view's central vertical band (wake_band of its width, at any
+   height: a place high or low on the long wall wakes too), the one nearest the band's centre line. cands [{id, x, y, on}] (screen px; on:
+   in front of the camera), W and H the view's size. Returns the id, or null */
+function routeBandPick(cands,W,H,band){var b=(band||ROUTE_FLEX.wake_band)*W/2,best=null,bd=Infinity;
+  (cands||[]).forEach(function(c){if(!c.on||c.y<0||c.y>H)return;var d=Math.abs(c.x-W/2);if(d<=b&&d<bd){bd=d;best=c.id}});return best}
 /* a wall point's metres along the wall: wall {plane, lengthM} */
 function routeMetres(pos,wall){return pos.x/wall.plane.w*wall.lengthM}
 /* the walk (s) for some metres at the pace */

@@ -2,13 +2,13 @@
    OpenCircuitRule over RouteRunner, the wake read from the tracked wall's central place, RouteStoryStart for rule 8).
    - Who leads (Experiences › 6.1 › the route): Azu (the tour: the balloon and Azu walk ahead, world/wall-route.js's link); You, in
      order (a circuit: between two stops the balloon folds away and the visitor walks at their own pace; the line on the wall and the
-     edge pointer lead to the plan's next, with its distance; the stop wakes on arrival, its place held in the middle of the view for
+     edge pointer lead to the plan's next, with its distance; the stop wakes on arrival, its place held in the view's central band for
      1.2 s, and its tour begins with the wake line); You, open (C4: every place not yet seen may wake, in any order; the plan, the
      pointer and the line go to the nearest one not yet seen; the strip and the line tick the places seen).
    - The lead (ui.route.phase "lead"): no tour plays; Main AR's chrome, the line and the strip show the plan; a tap on a stop's marker
      (or its bead, or the Mini's Stops) wakes it at once; a tap on another place is a detour (the route held, as during a stop);
      guidance stays quiet as in a tour (guidance/service.js gdContext's route).
-   - Type: Story (T7, rule 8): a story keeps its order and never drops (world/route-plan.js routeFit). Away from its first stop it
+   - Type: Story (T7, rule 8): a story keeps its order and nothing is ever cut from it. Away from its first stop it
      offers Walk there (the lead to that stop, whoever leads: the line and the pointer lead, the stop wakes on arrival) or Start here
      on the picture (the first stops play on the rest view's photo, the links gliding it, until the story reaches the visitor's part
      of the wall, then live). It never starts mid-story. */
@@ -42,11 +42,13 @@ function rtLeadToast(line,acts){rtLeadHide();var w=document.createElement("div")
 function rtLeadHide(){clearTimeout(LEAD.t);ph.querySelectorAll(".rt-lead").forEach(function(x){x.remove()})}
 on("route.stop",rtLeadHide);on("route.ended",rtLeadHide);on("route.held",rtLeadHide);
 
-/* ----- the wake: a place that may wake, held in the middle of the view for 1.2 s (routeWake), begins its stop ----- */
+/* ----- the wake: a place that may wake, held in the view's central band for 1.2 s (routeBandPick, routeWake), begins its stop ----- */
 function rtLeadTick(){var R=ui.route;if(!R||R.phase!=="lead")return;
   // only on the wall with nothing over it, and a beat after the lead began (the place just told never wakes again at once)
   if(!rtFree()||performance.now()-R.leadT0<rtLinkBeat()){R.wakeW=null;return}
-  var r=rtRoute(R.id),c=typeof gdCentral==="function"?gdCentral():null,ok=routeWakeable(R.state,routeKind(r),rtPS(r,R.stops)),id=c&&c.middle?rtPlaceOfPoint(c.id):null;if(ok.indexOf(id)<0)id=null;
+  // the place held in the view's central band (routeBandPick), not only its middle: high or low on the long wall it wakes too
+  var r=rtRoute(R.id),ok=routeWakeable(R.state,routeKind(r),rtPS(r,R.stops)),id=ui.view==="main"&&ui.stop==="closed"?routeBandPick(ok.map(function(pid){var p=placeById(pid),s=p?worldToScreen(p.pos.x,p.pos.y):null;
+    return{id:pid,x:s?s.x:-1,y:s?s.y:-1,on:!!s&&!s.behind}}),ph.offsetWidth,ph.offsetHeight):null;
   R.wakeW=routeWake(R.wakeW,id,performance.now());if(R.wakeW.woke)rtWake(rtIdx(R,R.wakeW.woke))}
 setInterval(rtLeadTick,100);
 /* the place a point of the view stands for (the wall's points are the places, named by their card's point when they have one) */

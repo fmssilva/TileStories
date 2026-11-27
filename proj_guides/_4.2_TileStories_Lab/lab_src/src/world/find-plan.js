@@ -9,10 +9,12 @@
      matched exactly (the field then says "Did you mean …").
    - How it ranks: places, then sections, then details; then the match (the name's prefix, the name, a keyword, a synonym, the category);
      then near you (the section you stand in, then the distance along the wall); then the level; then the wall's order.
-   - Hidden ids: a running game names its answers (ctx.hidden: an entry's id or its find tag) and the finder leaves them out.
-   - The filter (round P10.7c, study _4.6 S4, call 141 a; call 147 Q1): a place's categories are a list, its main one and up to two Also
-     (each searched by its names, each a filter's chip); ctx.filter {cats, sec} keeps the places in any chosen category and in the chosen
-     section (findFilterOk), and the chips count the typed words' places per category (findCatCounts).
+   - Hidden ids: a running game names its answers (ctx.hidden: an entry's id or its find tag) and the finder leaves them out, counting
+     the ones the words would have found (res.hid: the field offers the game's hint instead, round P10.7e, S8).
+   - The facets (round P10.7c's categories; round P10.7e's interests and 1755 fate, study _4.7 §6.6): a place's categories are a list, its
+     main one and up to two Also (each searched by its names, each a filter's chip); ctx.filter {cats, ints, fates, sec} keeps the places
+     through the one reader facetFilter (any value within a facet, every facet chosen), and the chips and the sheet count the typed words'
+     places per value (findFacetCounts).
    Unity (PROPOSED): PlaceFinder (FindQuery) over a SearchIndex (FindEntry rows), plain C# EditMode-tested on the same fixtures. */
 var FIND_RULES={rows:5,rowsL:4,typoFrom:5,substrFrom:3,recentKept:6,recentShown:3,nearShown:3,liveMs:300};
 /* the match tiers, best first: a word's prefix in the name, a substring of the name, a keyword, a synonym, the category's name; a typo last */
@@ -29,23 +31,24 @@ function findTexts(w){if(w==null)return[];if(typeof w==="string")return[w];retur
 function findList(w){var out=[];findTexts(w).forEach(function(s){s.split(",").forEach(function(x){x=x.trim();if(x)out.push(x)})});return out}
 /* one entry the finder searches: o {id, kind, names, keys, syns, cats (arrays of texts), at (0..1 along the wall, or null), sec (its
    section's id), level (1 = the most important), order (the wall's order), also (a find tag), n (a section's places), soon, catKeys (a
-   place's categories: its main one, then its Also)}. Each text field is kept folded */
+   place's categories: its main one, then its Also), ints (its interests' ids, _4.7 §6.6), fate (its 1755 fate: lost, damaged, survived
+   or "")}. Each text field is kept folded */
 function findEntry(o){var f=function(a){return(a||[]).map(foldText).map(function(s){return s.replace(/\s+/g," ").trim()}).filter(Boolean)};
-  return{id:o.id,kind:o.kind||"place",also:o.also||"",at:o.at==null?null:o.at,sec:o.sec||"",level:o.level||9,order:o.order||0,n:o.n||0,soon:!!o.soon,catKeys:o.catKeys||[],
+  return{id:o.id,kind:o.kind||"place",also:o.also||"",at:o.at==null?null:o.at,sec:o.sec||"",level:o.level||9,order:o.order||0,n:o.n||0,soon:!!o.soon,catKeys:o.catKeys||[],ints:o.ints||[],fate:o.fate||"",
     f:{name:f(o.names),key:f(o.keys),syn:f(o.syns),cat:f(o.cats)}}}
 /* the synonym groups of the wall's Terms (a row's words, every one equal for the search) that touch these texts (a group's word is one
    of the texts' words, or a phrase of them): their words */
 function findSynonyms(texts,groups){var hay=" "+(texts||[]).map(foldText).join(" ").replace(/\s+/g," ")+" ",out=[];
   (groups||[]).forEach(function(g){var ws=g.map(foldText).map(function(s){return s.replace(/\s+/g," ").trim()}).filter(Boolean);
     if(ws.some(function(w){return hay.indexOf(" "+w+" ")>=0}))g.forEach(function(w){if(out.indexOf(w)<0)out.push(w)})});return out}
-/* the wall's entries: src {places [{id, name, keywords, category, also (up to two more category keys), level, pos, soon}], cats [{key, name}], plane {w}, sections [{id, name,
+/* the wall's entries: src {places [{id, name, keywords, category, also (up to two more category keys), level, pos, soon, ints, fate}], cats [{key, name}], plane {w}, sections [{id, name,
    x0, x1}], finds [{id, find, name, box}], terms [{words}] (each row a synonym group)}. A place's section is the one its x falls in */
 function findEntriesOf(src){var W=src.plane&&src.plane.w||1,secs=src.sections||[],groups=(src.terms||[]).map(function(t){return findList(t.words)}),
     secOf=function(x){var s=secs.filter(function(z){return x>=z.x0&&x<z.x1})[0]||secs[secs.length-1];return s?s.id:""},catOf=function(k){return(src.cats||[]).filter(function(c){return c.key===k})[0]},
     out=[];
   (src.places||[]).forEach(function(p,i){var names=findTexts(p.name),keys=findList(p.keywords),ck=[p.category].concat(p.also||[]).filter(function(k){return!!catOf(k)}),
       cn=[];ck.forEach(function(k){cn=cn.concat(findTexts(catOf(k).name))});
-    out.push(findEntry({id:p.id,kind:"place",names:names,keys:keys,syns:findSynonyms(names.concat(keys),groups),cats:cn,catKeys:ck,at:p.pos.x/W,sec:secOf(p.pos.x),level:levelRank(p,src.levels),order:i,soon:p.soon}))});
+    out.push(findEntry({id:p.id,kind:"place",names:names,keys:keys,syns:findSynonyms(names.concat(keys),groups),cats:cn,catKeys:ck,ints:p.ints,fate:p.fate,at:p.pos.x/W,sec:secOf(p.pos.x),level:levelRank(p,src.levels),order:i,soon:p.soon}))});
   secs.forEach(function(s,i){out.push(findEntry({id:s.id,kind:"section",names:findTexts(s.name),at:(s.x0+s.x1)/2/W,sec:s.id,level:5,order:i,n:(src.places||[]).filter(function(p){return secOf(p.pos.x)===s.id}).length}))});
   (src.finds||[]).forEach(function(z,i){var x=(z.box.x0+z.box.x1)/2;out.push(findEntry({id:z.id,kind:"detail",also:z.find,names:findTexts(z.name),at:x/W,sec:secOf(x),level:6,order:i}))});
   return out}
@@ -64,18 +67,21 @@ function findWordTypo(e,w){if(w.length<FIND_RULES.typoFrom)return false;var all=
    find tags left out), kinds (the kinds wanted; all by default), mode ("all": every word must match, the default; "any": the more words the
    better, for the agent), n (rows at most)}. Returns {rows [{e, tier, typo, words}], all (every match, before the cap), places (of them
    places), typo (the rows are the typo's: nothing matched exactly)}; "any" leaves out the words under 3 letters ("of", "a") */
-function findQuery(E,q,ctx){ctx=ctx||{};var any=ctx.mode==="any",ws=findWords(q).filter(function(w){return!any||w.length>=FIND_RULES.substrFrom}),hid=ctx.hidden||[],kinds=ctx.kinds,n=ctx.n==null?FIND_RULES.rows:ctx.n,res={rows:[],all:0,places:0,typo:false};if(!ws.length)return res;
-  var pool=(E||[]).filter(function(e){return hid.indexOf(e.id)<0&&!(e.also&&hid.indexOf(e.also)>=0)&&(!kinds||kinds.indexOf(e.kind)>=0)&&(e.kind!=="place"||findFilterOk(e,ctx.filter))}),
+function findQuery(E,q,ctx){ctx=ctx||{};var any=ctx.mode==="any",ws=findWords(q).filter(function(w){return!any||w.length>=FIND_RULES.substrFrom}),hid=ctx.hidden||[],kinds=ctx.kinds,n=ctx.n==null?FIND_RULES.rows:ctx.n,res={rows:[],all:0,places:0,typo:false,hid:0};if(!ws.length)return res;
+  var hidden=function(e){return hid.indexOf(e.id)>=0||!!(e.also&&hid.indexOf(e.also)>=0)},
+    pool=(E||[]).filter(function(e){return!hidden(e)&&(!kinds||kinds.indexOf(e.kind)>=0)&&(e.kind!=="place"||facetFilter(e,ctx.filter))}),
     score=function(e,typo){var tiers=ws.map(function(w){var t=findWordTier(e,w);if(t<0&&typo&&findWordTypo(e,w))t=FIND_TIERS.typo;return t}),hit=tiers.filter(function(t){return t>=0});
       if(any?!hit.length:hit.length<ws.length)return null;return{e:e,tier:any?Math.min.apply(null,hit):Math.max.apply(null,hit),words:hit.length,typo:hit.some(function(t){return t===FIND_TIERS.typo})}},
     pick=function(typo){return pool.map(function(e){return score(e,typo)}).filter(Boolean)};
   var got=pick(false);if(!got.length){got=pick(true);res.typo=got.length>0}
+  /* round P10.7e (S8): the hidden answers the words would have found (any kind, no typo): the field offers the game's hint in their place */
+  if(hid.length)res.hid=(E||[]).filter(function(e){return hidden(e)&&score(e,false)}).length;
   var near=ctx.here!=null;got.sort(function(a,b){return(FIND_KINDS[a.e.kind]-FIND_KINDS[b.e.kind])||(any?b.words-a.words:0)||(a.tier-b.tier)||
     (near?((a.e.sec===ctx.sec?0:1)-(b.e.sec===ctx.sec?0:1))||(Math.abs(a.e.at-ctx.here)-Math.abs(b.e.at-ctx.here)):0)||(a.e.level-b.e.level)||(a.e.order-b.e.order)});
   res.all=got.length;res.places=got.filter(function(r){return r.e.kind==="place"}).length;res.rows=got.slice(0,n);return res}
 /* the entries nearest you (the focus view's Near you): places only, your section first, then the distance; without the camera the wall's
    order (the most important level first) */
-function findNear(E,ctx,n){ctx=ctx||{};var hid=ctx.hidden||[],near=ctx.here!=null;return(E||[]).filter(function(e){return e.kind==="place"&&hid.indexOf(e.id)<0&&findFilterOk(e,ctx.filter)}).sort(function(a,b){
+function findNear(E,ctx,n){ctx=ctx||{};var hid=ctx.hidden||[],near=ctx.here!=null;return(E||[]).filter(function(e){return e.kind==="place"&&hid.indexOf(e.id)<0&&facetFilter(e,ctx.filter)}).sort(function(a,b){
     return near?((a.sec===ctx.sec?0:1)-(b.sec===ctx.sec?0:1))||(Math.abs(a.at-ctx.here)-Math.abs(b.at-ctx.here)):(a.level-b.level)||(a.order-b.order)}).slice(0,n==null?FIND_RULES.nearShown:n)}
 /* where the typed letters sit in a text (for the row's bold): [[start, length]] of each query word at the start of a word of the text,
    else anywhere in it; ranges merged, in order */
@@ -84,11 +90,21 @@ function findMarks(text,q){var t=foldText(text),out=[];findWords(q).forEach(func
   out.sort(function(a,b){return a[0]-b[0]});var m2=[];out.forEach(function(r){var l=m2[m2.length-1];if(l&&r[0]<=l[0]+l[1])l[1]=Math.max(l[1],r[0]+r[1]-l[0]);else m2.push(r.slice())});return m2}
 /* the visitor's recent searches after one more (a place picked {id}, or a question asked {q}): newest first, one of each, at most kept */
 function findRecentAdd(list,item){var k=function(x){return x.id?"id:"+x.id:"q:"+foldText(x.q).trim()},key=k(item);return[item].concat((list||[]).filter(function(x){return k(x)!==key})).slice(0,FIND_RULES.recentKept)}
-/* a place's entry passes a filter f {cats (category keys: any of them), sec (a section's id)}: in any chosen category (its main one or an
-   Also) and in the chosen section; no filter passes everything */
-function findFilterOk(e,f){if(!f)return true;var cs=f.cats||[];return(!cs.length||(e.catKeys||[]).some(function(k){return cs.indexOf(k)>=0}))&&(!f.sec||e.sec===f.sec)}
-/* the filter chips' counts: for each category key, the places the typed words find (every place when nothing is typed) in the chosen
-   section, the chosen categories left aside (several chips add up: a place shows if it is in any); a place counts once per category */
-function findCatCounts(E,q,ctx){ctx=ctx||{};var f={cats:[],sec:ctx.filter&&ctx.filter.sec||""},c={},hid=ctx.hidden||[],
-    ps=findWords(q).length?findQuery(E,q,{here:ctx.here,sec:ctx.sec,hidden:hid,kinds:["place"],n:Infinity,filter:f}).rows.map(function(r){return r.e}):(E||[]).filter(function(e){return e.kind==="place"&&hid.indexOf(e.id)<0&&findFilterOk(e,f)});
-  ps.forEach(function(e){e.catKeys.forEach(function(k){c[k]=(c[k]||0)+1})});return c}
+/* ----- the facets (round P10.7e, call 145 g; study _4.7 §6.6, §9: Explore's filter sheet, Search's chips, the maps) ----- */
+/* the facets a filter holds, in the sheet's order: categories (a place's main one and its Also), interests (the roll-up of its blocks'),
+   the 1755 fate (Lost · Damaged · Survived, from its condition), the section (a chapter of the map) */
+var FACETS=["cats","ints","fates","sec"],FATES=["fate_lost","fate_damaged","fate_survived"];
+/* a place's values for one facet: cats / ints / fates a list, sec its section's id */
+function facetValues(e,k){return k==="cats"?e.catKeys||[]:k==="ints"?e.ints||[]:k==="fates"?(e.fate?[e.fate]:[]):[e.sec||""]}
+/* the one filter reader: a place (its entry, or any {catKeys, ints, fate, sec}) passes f {cats, ints, fates (lists: any of them), sec (one
+   section's id)}: within a facet any chosen value lets it through, across facets every facet that has a choice must (Religious + Lost:
+   the churches lost in 1755). No filter, or one with nothing chosen, passes everything. Read by the finder, findCatOk (the wall's markers,
+   the pointers, the mini-map and the search map) and Explore's sections. Unity (PROPOSED): FacetFilterRule */
+function facetFilter(e,f){if(!f)return true;for(var i=0;i<FACETS.length;i++){var k=FACETS[i],want=k==="sec"?(f.sec?[f.sec]:[]):f[k]||[];if(!want.length)continue;
+    var has=facetValues(e,k);if(!has.some(function(v){return want.indexOf(v)>=0}))return false}return true}
+/* a facet's counts: for each of its values, the places the typed words find (every place when nothing is typed) through the filter with
+   that facet left aside (several chips of one facet add up: a place shows if it has any of them); a place counts once per value. ctx
+   {here, sec, hidden, filter}; facet "cats" | "ints" | "fates" */
+function findFacetCounts(E,q,ctx,facet){ctx=ctx||{};var f=Object.assign({cats:[],ints:[],fates:[],sec:""},ctx.filter||{}),c={},hid=ctx.hidden||[];f[facet]=[];
+  var ps=findWords(q).length?findQuery(E,q,{here:ctx.here,sec:ctx.sec,hidden:hid,kinds:["place"],n:Infinity,filter:f}).rows.map(function(r){return r.e}):(E||[]).filter(function(e){return e.kind==="place"&&hid.indexOf(e.id)<0&&facetFilter(e,f)});
+  ps.forEach(function(e){facetValues(e,facet).forEach(function(k){c[k]=(c[k]||0)+1})});return c}

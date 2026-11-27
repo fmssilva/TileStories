@@ -31,7 +31,7 @@ mut('typo', 'if(t<0&&typo&&findWordTypo(e,w))', 'if(false)', 'no typo is allowed
 mut('cat', 'if(best<0&&pre(e.f.cat))take(FIND_TIERS.cat);', '', 'categories are not searched');
 mut('section', 'secs.forEach(function(s,i){out.push(', 'secs.forEach(function(s,i){if(0)out.push(', 'sections are not indexed');
 mut('near', 'var near=ctx.here!=null;got.sort', 'var near=false;got.sort', 'near you is ignored');
-mut('hidden', 'return hid.indexOf(e.id)<0&&!(e.also&&hid.indexOf(e.also)>=0)&&', 'return ', 'hidden ids are ignored');
+mut('hidden', 'var hidden=function(e){return hid.indexOf(e.id)>=0||!!(e.also&&hid.indexOf(e.also)>=0)},', 'var hidden=function(e){return false},', 'hidden ids are ignored');
 // the page's own files in one context: the state, the places, the zones' rules and cut, the Terms' list, the finder
 const cx = { console, on() {}, emit() {}, pipe(n, v) { return v }, edPart() {}, COMP: {}, T(en, pt) { return { en, pt } }, wordIn(w, l) { return w && w[l] || '' }, TAud(by) { const w = {}; Object.keys(by).forEach(a => Object.keys(by[a]).forEach(l => { w[l + '|' + a] = by[a][l] })); return w }, ph: null, ed: { addEventListener() {} }, ui: {}, LAB: {} };
 vm.createContext(cx);

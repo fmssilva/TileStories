@@ -11,10 +11,13 @@ var AGTOOLS={search_library:{ro:true,label:"Search the library",what:"Searches t
   highlight_points:{label:"Light points",what:"Lights the named points on the wall and dims the rest (on the wall)."},
   open_feature:{label:"Open a feature",what:"Opens one of the point's features: the before and after, the gallery, the story, the video."},
   navigate_to:{label:"Go to",what:"Takes the visitor to a block, a story page, or a point (on the wall, the camera turns to it; a point with a card opens it)."},
-  make_route:{label:"Route",what:"Draws a numbered route over 2-8 points of the wall, in order."},
+  list_add:{label:"Add to my list",what:"Offers to add places of the wall to the visitor's list (My list), with the minutes they asked; Go then plans the walk (the planner orders it, never the agent)."},
   start_tour:{label:"Start the tour",what:"Plays the point's authored tour, in the mascot's recorded voice."},
   /* round 9 (_3.8 section 3.4): "how do I…?" about the app, answered from the guidance's own App items (their words) with a Show me card */
   show_how:{ro:true,label:"Show how",what:"Answers a “how do I…” about the app from its own tips (Guide › The mascot speaks up: the feature's words) and adds a Show me card under the answer that plays the gesture. Never for the history."}};
+/* the wall's places a list_add names (its "poi:" ids are the wall's points: a place's point, world/route-lead.js rtPlaceOfPoint), those
+   with a story, each once */
+function agListPlaces(ids){var out=[];(ids||[]).forEach(function(x){var id=rtPlaceOfPoint(x.slice(4))||x.slice(4);if(mineWalkable(id)&&out.indexOf(id)<0)out.push(id)});return out}
 function agTools(where,turn){var tg=agTargets(),ids=tg.map(function(t){return t.id}),pois=D.wall.wallPois.map(function(p){return"poi:"+p.id}),fk=agFeatures().map(function(f){return f.kind}),out=[];
   function add(name,desc,schema,check,run,label){var pol=D.agent.pol[name]||"auto",d=AGTOOLS[name];if(pol==="off")return;if(!d.ro&&name!=="show_links"&&!D.agent.actions)return;if(name==="show_links"&&!D.agent.links)return;
     out.push({name:name,description:desc,inputSchema:schema,execute:function(a){a=a||{};var bad=check(a),call={name:name,args:a,ok:!bad,policy:d.ro?"auto":pol};turn.calls.push(call);
@@ -33,8 +36,11 @@ function agTools(where,turn){var tg=agTargets(),ids=tg.map(function(t){return t.
     function(a){return only((a.items||[]).map(function(i){return i.target_id}),ids)},function(a){a.items.slice(0,4).forEach(function(i){if(!turn.links.some(function(l){return l.id===i.target_id}))turn.links.push({id:i.target_id,title:agTitle(i.target_id),reason:i.reason||""})});return"Shown."},function(){return""});
   if(where==="wall"){add("highlight_points","Lights the named points on the wall and dims the rest.",{type:"object",properties:{poi_ids:{type:"array",items:{type:"string",enum:pois}}},required:["poi_ids"]},function(a){return only(a.poi_ids,pois)},
       function(a){camLight(a.poi_ids.map(function(x){return x.slice(4)}));return"Lit."},function(a){return fmt(TXT("ag_chip_light"),a.poi_ids.map(agTitle).join(", "))});
-    add("make_route","Draws a numbered route over the points, in this order (2 to 8, each once).",{type:"object",properties:{poi_ids:{type:"array",minItems:2,maxItems:8,items:{type:"string",enum:pois}}},required:["poi_ids"]},
-      function(a){return only(a.poi_ids,pois)||((a.poi_ids||[]).length<2?"a route needs 2 points":"")},function(a){G.cam.route=a.poi_ids.map(function(x){return x.slice(4)});camLight(G.cam.route);return"Drawn."},function(){return TXT("ag_chip_route")})}
+    /* round P10.7e (study _4.6 S9): a route asked becomes places for My list (world/camera-ask.js askListAdd); the planner orders them at Go */
+    add("list_add","Offers to add places to the visitor's list (1 to "+ASK_RULES.listMax+", each once; any order: the app plans the walk). minutes: the time they asked for, if any.",{type:"object",properties:{poi_ids:{type:"array",minItems:1,maxItems:ASK_RULES.listMax,items:{type:"string",enum:pois}},minutes:{type:"number"}},required:["poi_ids"]},
+      function(a){return only(a.poi_ids,pois)||(agListPlaces(a.poi_ids).length?"":"none of these places has a story yet")},
+      function(a){askListAdd({ids:agListPlaces(a.poi_ids),min:+a.minutes||null,added:false});return"Added."},
+      function(a){var n=agListPlaces(a.poi_ids).length;return n===1?TXT("ask_list_offer_one"):fmt(TXT("ask_list_offer"),fmtNum(n))})}
   add("open_feature","Opens one of this point's features.",{type:"object",properties:{kind:{type:"string",enum:fk}},required:["kind"]},function(a){return fk.indexOf(a.kind)<0?"unknown feature "+a.kind:""},
     function(a){var f=agFeatures().filter(function(x){return x.kind===a.kind})[0];return agGo(f.ref)},function(a){var f=agFeatures().filter(function(x){return x.kind===a.kind})[0];return fmt(TXT("ag_chip_open"),f?L(f.name):a.kind)});
   add("navigate_to","Takes the visitor to a block, a story page or a point (on the wall the camera turns to it).",{type:"object",properties:{target_id:{type:"string",enum:ids}},required:["target_id"]},function(a){return only([a.target_id],ids)},

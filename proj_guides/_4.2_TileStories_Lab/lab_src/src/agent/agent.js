@@ -1,7 +1,7 @@
 /* Ask Azu, the live agent: one model adapter (Claude in the published Lab, Gemini or the Claude API with this computer's key, offline), the prompt, link cards, the Editor's panel. */
 D.agent={provider:"auto",gemModel:"gemini-flash-lite-latest",claudeModel:"claude-haiku-5-5",tier:"quick",maxOut:400,steps:3,timeout:12,cap:40,
   photo:false,ctx:true,general:true,links:true,actions:true,
-  pol:{search_library:"auto",find:"auto",show_links:"auto",highlight_points:"auto",open_feature:"suggest",navigate_to:"auto",make_route:"suggest",start_tour:"confirm",show_how:"auto"}};
+  pol:{search_library:"auto",find:"auto",show_links:"auto",highlight_points:"auto",open_feature:"suggest",navigate_to:"auto",list_add:"suggest",start_tour:"confirm",show_how:"auto"}};
 COMP.s7agent=["Guide","Ask the mascot (the live agent)"];
 var AG={claude:null,fn:null,keys:{},log:[],evals:[],count:0,last:null,mock:null,con:{q:"",text:"",calls:[],st:null,busy:false},showCtx:false,sig:""};
 try{var kk=JSON.parse(localStorage.getItem("lab.agentKeys")||"{}");if(kk&&typeof kk==="object")AG.keys=kk}catch(e){}
@@ -122,7 +122,7 @@ on("ask.answer",function(q){if(!q||!q.trim()||!agLive())return;
     fail:function(code,turn){G.busy=false;G.askFound="";var t=pipe("answer.text",agNote(code)+searchAnswer(q),q);G.answer=t;G.agTurn=null;emit("ask.after",t);renderGuide();if(D.guide.voice.answers.spoken)say(t,function(){},function(){},{kind:"answer"})}});return true});
 /* the wall: Ask about the view, with the same manifest (scripted only answers from the view, without a model) */
 on("camAsk.answer",function(q,kind){if(kind||!sampleFn)return;if(D.guide.ask!=="ai"&&sampleFn===AG.fn){setOverlay("ask",true);camLayer();camSay(camOffline("what"));return true}if(!agLive())return;
-  setOverlay("ask",true);G.cam.busy=true;G.cam.route=[];G.cam.lit=[];G.cam.hunt=null;G.cam.turn=null;camLayer();
+  setOverlay("ask",true);G.cam.busy=true;G.cam.lit=[];G.cam.offer=null;G.cam.hunt=null;G.cam.turn=null;camLayer();
   agentAsk(q,"wall",{start:function(){},text:function(t){G.cam.busy=false;G.cam.answer=t;var e=ph.querySelector(".ca-ans");if(e)e.textContent=t},
     done:function(t,turn){G.cam.turn=turn;if(D.guide.voice.answers.spoken)camSay(t);else{G.cam.busy=false;G.cam.answer=t;camLayer()}},
     fail:function(code){G.cam.turn=null;camSay(agNote(code)+camOffline("what"))}});return true});

@@ -132,6 +132,11 @@ on("cam.panRange",function(){if(ui.hunt)return HUNT_LAB_PAN});
 on("wall.picture",function(){return ui.hunt?true:undefined});
 on("screenChanged",function(){if(ui.hunt)huntPaint()});
 
+/* ----- search during the hunt (round P10.7e, call 150 b; study _4.6 S8; Unity PROPOSED: IFindHider on WallHunt): its finds are the
+   answers the field leaves out (world/find.js offers the hint row instead); the row's tap climbs the hint ladder one rung, as the card's
+   A hint does; nothing is counted as found. Inside the quest the quest answers for every clue (world/wall-quest.js) ----- */
+on("find.hidden",function(){var H=ui.hunt;if(!H||ui.quest)return;return H.list.map(function(it){return it.id})});
+on("find.hint",function(){if(!ui.hunt)return;huntHint();return true});
 /* ----- the ways in: the welcome's Play, the ✦ menu, Explore's Games ----- */
 on("gb.items",function(out){if(!huntPlayable()||ui.hunt||G.on)return out;return out.concat(["hunt"])});
 on("gb.item",function(k){if(k==="hunt")return{title:TXT("hunt_row"),line:fmt(TXT("hunt_row_line"),fmtNum(huntList().length)),icon:"search"}});

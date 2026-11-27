@@ -19,7 +19,10 @@
 .vt-ctl{align-items:center}
 .vt-ctl > .ts-ibtn{margin-bottom:var(--ts-space-4)}
 .vt-fun{display:flex;flex-direction:column;align-items:center;gap:var(--ts-space-2)}
-.vt-funb{display:grid;grid-template-columns:1fr 1fr;gap:var(--ts-space-2);width:100%}
+/* Fun's two buttons side by side, each on one line (call 159: Playful's frame left "A bit more" too narrow); too wide for one row (text L),
+   they stack, never break a word */
+.vt-funb{display:flex;flex-wrap:wrap;gap:var(--ts-space-2);width:100%}
+.vt-funb .ts-btn{flex:1 1 0;white-space:nowrap}
 .vt-funb .ts-btn[aria-disabled="true"]{opacity:.45}
 .vt-bar{display:flex;flex-wrap:wrap;gap:var(--ts-space-2)}
 .vt-place--out{/* unity: sprite (the out chip's dashed frame) */opacity:.4;outline:var(--ts-chosen-border) dashed var(--ts-ink-2);outline-offset:calc(var(--ts-chosen-border) * -1)}

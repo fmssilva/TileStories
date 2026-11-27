@@ -2,7 +2,7 @@
 // §5.5, _4.6.1 V1, V5-V7, §6.5): Go, your own route, the time panel and the time left, on the long wall, by real clicks and keys where the
 // visitor presses them.
 // [scene]  the console's fs_go, fs_reorder, vt_panel and vt_left pass (My list's planner's order, its line and Go; the drag, Move down and
-//          Let Azu order it; the wall tour's panel, a place out, the slider at about 4 min and Go; at the second stop less time for the
+//          Let the guide order it; the wall tour's panel, a place out, the slider at about 4 min and Go; at the second stop less time for the
 //          places to come only, the notice once, Change the time);
 // [pill]   Main AR's My list pill (a real click) opens the sheet over the wall, the line drawn on the wall in the sheet's order; a row's
 //          Move up reached by the keyboard (Tab to it, Enter) keeps the visitor's order; I'll explore them myself (a real click) starts
@@ -14,7 +14,7 @@
 // [take]   On tap's Take me there (enabled, a real click) far from the place: the lead to it (Azu's way line, the place named), and on
 //          arrival (the place held in view) its tour begins;
 // [left]   during a tour the Mini's Stops head says the time left and its finish time, the start balloon its Change the time;
-// [lines]  the new voice lines registered: Your route's starts, Take me there, the visitor's order, Let Azu order it, Make it mine,
+// [lines]  the new voice lines registered: Your route's starts, Take me there, the visitor's order, Let the guide order it, Make it mine,
 //          less and more time left, the notice; each in EN and PT, Fun and Expert;
 // [editor] Experiences › 6.1's read-only item "Your own route (the visitor's)" with its rows (the list still counts 1 route); 6.0 ›
 //          Routes' "The visitor's time" passive line.
@@ -113,7 +113,7 @@ const { chromium, labUrl } = require('./pw');
   await fresh();
 
   // ---------- [lines] ----------
-  const ln = await J('(function(){var L=voiceLines().filter(function(l){return l.owner==="world/route-mine"||l.owner==="world/time-panel"});return{n:L.length,kinds:["Your route · the start with","Your route · in your order","Take me there ·","Your route · your first place","Your route · your order kept","Your route · Let Azu order it","Your route · Make it mine","The time left · less time","The time left · more time","past the time picked"].map(function(k){var o={};L.forEach(function(l){if((l.where||"").indexOf(k)>=0)o[l.lang+"|"+(/\\(Fun\\)$/.test(l.where)?"fun":/\\(Expert\\)$/.test(l.where)?"expert":"?")]=1});return k+": "+Object.keys(o).sort().join(",")})}})()');
+  const ln = await J('(function(){var L=voiceLines().filter(function(l){return l.owner==="world/route-mine"||l.owner==="world/time-panel"});return{n:L.length,kinds:["Your route · the start with","Your route · in your order","Take me there ·","Your route · your first place","Your route · your order kept","Your route · Let the guide order it","Your route · Make it mine","The time left · less time","The time left · more time","past the time picked"].map(function(k){var o={};L.forEach(function(l){if((l.where||"").indexOf(k)>=0)o[l.lang+"|"+(/\\(Fun\\)$/.test(l.where)?"fun":/\\(Expert\\)$/.test(l.where)?"expert":"?")]=1});return k+": "+Object.keys(o).sort().join(",")})}})()');
   ok('[lines] the new voice lines registered (' + ln.n + '): each kind in EN and PT for Fun and Expert (the notice: Fun with no number, Expert at each minute)',
     ln.n > 100 && ln.kinds.every(k => /en\|expert,en\|fun,pt\|expert,pt\|fun$/.test(k)), ln);
 

@@ -244,7 +244,7 @@ function teFlyTarget(p){var wl=teWall(),z=Math.max(ui.camZoom,1.35),W=ph.offsetW
 function teFly(p,done){var a={x:ui.camX,y:ui.camY,z:ui.camZoom},b=teFlyTarget(p),tok=G.te.flyTok=(G.te.flyTok||0)+1;emit("phone.moved");
   var put=function(e){ui.camX=a.x+(b.x-a.x)*e;ui.camY=a.y+(b.y-a.y)*e;ui.camZoom=a.z+(b.z-a.z)*e;camPaint();camLayer()};
   if(motionOf("travel")!=="play"){put(1);done();return}var t0=performance.now();(function f(){if(G.te.flyTok!==tok)return;var u=Math.min(1,(performance.now()-t0)/TE_FLY_MS),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;put(e);if(u<1)requestAnimationFrame(f);else{emit("phone.moved");done()}})()}
-function teNearGo(id){var p=byId(teWall().pois||[],id);if(!p)return;teSet("min");G.te.inv=null;goScreen("main",{stop:"closed"});setOverlay("ask",false);setOverlay("menu",false);if(LAB.wall!=="ribeira"){LAB.wall="ribeira";G.cam.lit=[];G.cam.route=[]}renderPhone(false);G.te.flying=id;
+function teNearGo(id){var p=byId(teWall().pois||[],id);if(!p)return;teSet("min");G.te.inv=null;goScreen("main",{stop:"closed"});setOverlay("ask",false);setOverlay("menu",false);if(LAB.wall!=="ribeira"){LAB.wall="ribeira";G.cam.lit=[];G.cam.offer=null}renderPhone(false);G.te.flying=id;
   teFly(p,function(){G.te.flying=null;if(POINTS[id]){pointOpen(id);goScreen("main",{stop:"half"});renderPhone(false);emit("card.opened","What next? › Explore nearby");teInvite(id)}
     else{setOverlay("ask",true);renderPhone(true);emit("view.opened","What next? › Explore nearby");camAsk("","what");camLight([id])}})}
 /* its invitation: the words of Guide › Azu speaks up › Tours › A tour of {point} ("A short tour of the Torreão?"; a place kept: Continue the
