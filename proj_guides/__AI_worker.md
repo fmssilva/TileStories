@@ -19,19 +19,35 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.7d Go, your own route, the time panel and the time left (calls 141, 143, 147, 153), proj_guides\_4.6_Search_And_Your_Own_Route_Study.md + _4.6.1`
+## `And now: Lab round -- P10.7e Search everywhere: games, the mic and Ask, Explore merged with its filters, the removals (calls 141, 150, 158), proj_guides\_4.6_Search_And_Your_Own_Route_Study.md + _4.6.1 + _4.7`
 GATE: Lab.
 
 **Where we are:**
-- **P10.7w is done** (887a9f9; review item 156). The Lab's default is now the long wall: 12 places, 6 sections, with a switch back to the short one. The Lab is republished (version 34) at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **The FULL tier runs tonight from 23:30, alone** (call 140 e). See The PC below.
-- **This round is the P10.7d row of `_4.6.1` §9** (changed from `_4.6` §8's P10.7d).
+- **P10.7d is done** (review item 159). My list is a route with Go, reorder, Take me there, the time panel with both bars, Fun's buttons and the time left. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **The FULL tier runs tonight from 23:30, alone, for about 4 h** (call 140 e). See The PC below.
+- **This round is the P10.7e row of three studies, merged:**
+  - `_4.6` §8's P10.7e row;
+  - `_4.6.1` §9's P10.7e row (Ask sets the time's nearest notch; the removals count);
+  - `_4.7` §9's P10.7e row (Explore's filter sheet: categories, interests, the 1755 fate; one `facetFilter(p, f)` reader).
 - **Read first:**
-  - calls 141 (a), 143 and 147 (the developer's own time design);
-  - `_4.6.1` v1.1 V1, V5, V6, V7, §6.5 (the lines) and §9's P10.7d row;
-  - `_4.6` S5 (My list and Go), S6 (reorder: rule 8, "Let Azu order it"), S7 (Take me there) and §5.5 (the visitor's Make it mine);
-  - P10.7t's fill (`routePlan` on a target, `routeRefill`, `routeOverNotice`, `world/visit-time.js`) and P10.7b's My list.
-- **Taken by default (the developer may still change them):** on the long wall a copy sits one hierarchy level below its source, so the wall's Hubs stay unique (the three Twin-tower church pills stacked in P10.7w's print); the long wall keeps its photo's 10.1 m; the keyboard stand-in stays 336 pt. Do the first one in this round (`world/long-wall.js`).
+  - calls 141, 150 (b) and the P10.7d answers (the newest call; re-read the plan's end);
+  - `_4.6` S8 (games hide their answers, the hint, the ladder's rung), S9 (the mic), S4 and §5.2-§5.3 (Explore merged, the removals);
+  - `_4.7` §6.6 and its filter table (main and Also; the 1755 fate);
+  - P10.7b's finder (`world/find-plan.js`, `find.hidden`), P10.7d's route (`world/route-mine.js`, `routeCopyStops`, `routeNotchFor`) and Ask's tools (`make_route`).
+- **Fold in from P10.7d's review** (small fixes, named in your report):
+  - Main AR's list pill shows a heart, not the count, in its disc (the count may sit beside it);
+  - Playful's "A bit more" stays on one line;
+  - Text L: the time-left sheet's last line ("4 places, about 6 minutes") is no longer clipped;
+  - **test9x's two reds (the Architect's rerun):**
+    - [name]: "Let Azu order it" hardcodes the guide's name; the chip's words say `{name}` (EN and PT), and the Editor's scene labels and 6.1's read-only rows (`find-scenes.js` `fs_reorder`, `route-mine.js`) say "the guide";
+    - [voice]: the fake set's 2000 lines are now fewer than a real set's 2087 entries; give it 9000, so "a set with more lines" stays true.
+  - **the wake zone (P10.7d's Q4, taken by default):** a led place wakes when held anywhere in the view's central vertical band, not only its middle, so places high or low on the long wall wake too (every led route).
+  - **The voice packs as binary audio banks (review item 159, taken by default):**
+    - Why: the published Lab is near the artifact's 256 MiB a version (234 MB); base64 packs are a third bigger than their MP3s.
+    - What: `voicebench/pack.py` writes each pack as one binary file of the MP3s back to back (`pack-N.mp3`, served as `audio/mpeg`, under 15 MB; MP3 frames back to back are still a valid MP3, and the artifact takes only standard media types) plus a small index (file → offset, length) in `packs.js`.
+    - The Lab (`guide/voice.js`) fetches a bank once, slices a line's bytes into a Blob URL, and plays it as now.
+    - Keep: local runs read the MP3s directly; `tools/publish.py`'s `packs_fresh` and its file counts; test10q and test9x [voice] green.
+    - Report the new published size.
 
 **The PC:**
 - **One heavy process at a time:**
@@ -41,63 +57,56 @@ GATE: Lab.
   - run reruns as ONE background script;
   - if you use helper subagents, at most one runs tests at a time, always under the lock.
 - **No self-test, and NOT the FULL or core tier.**
-- **The FULL tier starts at 23:30 and holds the lock (`architect-full...`) for about 4 h.** While it holds the lock, keep building and run no browser test; run your tests once it ends.
+- **The FULL tier starts at 23:30 and holds the lock (`architect-full...`) for about 4 h.** While it holds the lock, keep building and run no browser test (Node tests and the build are fine); run your browser tests once it ends.
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
 ### Build
-1. **Your own route from My list** (`world/route-mine.js`):
-   - the visitor's route lives in `routes.visitor`;
-   - My list's sheet shows the planner's order live, with its passive line and the line on the map;
-   - **Go** starts it at once;
-   - Azu leads by default, and "I'll explore them myself" is beside Go;
-   - a route of one place is **Take me there** (S7). This also enables P10.7c's card button.
-2. **Reorder** (S6, rule 8; call 141 a):
-   - a handle, plus Move up / Move down for keys and the screen reader;
-   - the visitor's order is kept;
-   - **"Let Azu order it"** undoes the visitor's order and shows the walking it saves.
-3. **The time panel and the two bars** (V1, V5, V6), on My list's sheet, Explore's route rows, the start balloon ("Change the time") and the Mini's Stops:
-   - **the level panel:** Quick / Normal / Deep, each with its real time;
-   - **the time control:** block by block to a target;
-   - **the place bar:** tap a place to take it out (it turns transparent) or put it back; the three times update;
-   - **Fun's form:** two big buttons, "A bit less" and "A bit more", each about one minute.
-4. **The time left during a tour** (V7, call 143 h):
-   - the visitor can change it;
-   - only the places still to come are refilled;
-   - the over-target notice comes once a place;
-   - the finish times show.
-   - Remove the last of `noDrop`, the drop offer and the late joiner as a cut, and name each.
-5. **The visitor's Make it mine** (§5.5): Explore's route rows copy a route into My list (`routeCopyStops`). 6.1 gains a passive "Your own route" row.
-6. **New guide lines** (§6.5: Go, your order, Let Azu order it, Take me there, the time panel, the time left, the notice, Fun's buttons):
+1. **Games hide their answers** (S8; call 150 b):
+   - while a hunt or a quest is on, the finder leaves out its hidden answers (`find.hidden`) and offers the hint row instead; tapping it climbs the game's hint ladder by one rung; nothing is counted as found;
+   - a detail found by search outside a game opens with **Show me**;
+   - then **What it finds** switches to **Everything** by default.
+2. **The mic fills the field** (S9): a mic button in the search field; in the Lab, the speech (or a plain stand-in when the browser has none) fills the field as typed text, and the finder runs on it.
+3. **Ask uses the finder and My list:**
+   - Ask's `make_route` becomes `list_add` (it adds places to My list, then offers Go: "Add 3 places to my list?"); its find uses the finder;
+   - "Make me a 20-minute route" and "only 30 more minutes" set the target's nearest notch (`routeNotchFor`), never a cut;
+   - offline, the same path runs from the route chip.
+4. **Explore merged** (S4, §5.2):
+   - Explore's sections in the study's new order, the same rows and chips as Main AR's search; Explore works as home with no camera, and Go starts on the rest view;
+   - **the filter sheet** (`_4.7`): categories, **interests** and the 1755 fate (Lost · Damaged · Survived), several at once with counts; one reader `facetFilter(p, f)` used by Explore, the map and the finder. Still standing joins in P10.7f.
+5. **The removals** (§5.2, `_4.6.1` §9), each named:
+   - `G.cam.route`, `mainLenses`, the `xpMatch` leftovers;
+   - `routeStopTrim`, `routeFit`, `routeLate`, `ROUTE_PACE` and `rt_drop` at 0 (count them);
+   - the code merge's structure counts in your report.
+6. **Make it a route (the author's)** in 6.1: a route made from a list of places, if P10.11 has not come first (it has not).
+7. **New guide lines** (the hint row, Show me, the mic, Ask's list_add and the time asks):
    - EN and PT, Fun and Expert;
    - warm, never "Now + name";
    - register them only; the Architect renders them.
 
 ### Tests (each alone; the feature's tests)
-1. **Node fixtures for the visitor's route,** with MUTATE:
-   - `_4.6` S5 and S6's examples, with their walks;
-   - one stop;
-   - a long list;
-   - the visitor's order kept, against Azu's order;
-   - the refill of the places still to come.
+1. **Node fixtures** with MUTATE:
+   - the finder with a game's hidden ids (the answer never listed, the hint row offered);
+   - `facetFilter` over categories, interests and the 1755 fate (main and Also, several at once, the counts);
+   - Ask's time phrases to the nearest notch;
+   - the removals' counts at 0.
 2. **Scenes, through the real controls:**
-   - **`vt_panel`:** on the long wall, open the wall tour's panel, see the three times, take a place out, drag to about 4 min, press Go, hear the start line;
-   - **`vt_left`:** at the second stop, set less time; only the stops to come change; the notice; Change the time;
-   - **`fs_go`:** heart three places, open My list, see the order, Go;
-   - **`fs_reorder`:** move a stop, then Let Azu order it.
+   - **`fs_game`:** the hunt on: "boat" → the hint row → the ladder's rung, nothing counted as found;
+   - **`fs_ask`:** the offline path: the route chip → "Add 3 places to my list?" → Go, planned, not left to right; then "only 30 more minutes" moves the notch;
+   - **`fs_explore`:** no camera: Explore as home, the filter sheet (an interest and a fate), the same rows and chips, Go on the rest view;
+   - **`fs_wake`:** on the long wall, a led place high on the picture wakes when held in the central band.
 3. **The feature file**, with MUTATE.
-   - These stay green alone: test13r, test13q, test13p, test13o, test13n, test13l, test12v, test11y and test8q.
+   - These stay green alone: test13t, test13s, test13r, test13n, test13l, test13k, test12v, test11y, test9x (except [voice] until the render) and test8q.
    - Run the new file twice.
-4. **The print `p107d\cap\go.png`:**
-   - the sheet with its order and Go;
-   - reorder;
-   - the panel and both bars;
-   - Fun's buttons;
-   - the time left mid-tour;
-   - each in Premium / Playful × light / dark, plus text L.
+4. **The print `p107e\cap\find.png`:**
+   - the hint row in a game;
+   - Show me;
+   - the mic;
+   - Ask's list offer;
+   - Explore as home with its filter sheet;
+   - the four looks, plus text L.
 
 **Out of this round:**
-- games hiding their answers, Explore's merge and Ask's list (P10.7e);
-- the graph and the medals (P10.7f);
+- the graph, the facets' Still standing and the medals (P10.7f);
 - the in-tour asks and the suggestions (P10.7g);
 - the FULL and core tiers (the Architect's);
 - Unity;
@@ -105,19 +114,19 @@ GATE: Lab.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p107d\`.
+- Scratch folder: `...\scratchpad\p107e\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 1-3 with their tests and hand off 4-6 in the tracker). Order: 1, 2, 3, 4, 5, 6, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 1-4 with their tests and hand off 5-7 in the tracker). Order: the fold-ins, 1, 3, 4, 2, 5, 6, 7, then the tests.
 
 WHAT (acceptance):
-1. **My list becomes a route:** Go, the live order, Take me there.
-2. **Reorder keeps the visitor's order,** and Let Azu order it shows the saving.
-3. **The panel and both bars** work, with Fun's buttons.
-4. **The time left** refills only what is to come.
-5. **The tests are green alone and the print is made.** The merge plan has "P10.7d done" (the next free number; re-read the file's end), and the tracker is current.
+1. **Games hide their answers** and offer the hint; What it finds is Everything.
+2. **Ask adds to My list** and sets the time's notch; the mic fills the field.
+3. **Explore is merged** with its filter sheet and one `facetFilter`.
+4. **The removals are at 0** and named.
+5. **The tests are green alone and the print is made.** The merge plan has "P10.7e done" (the next free number; re-read the file's end), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
