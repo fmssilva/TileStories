@@ -19,34 +19,37 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- B2 Where: the wall in the world, and today's city on the tiles (calls 178, 184), proj_guides\_4.10_Map_Overlay_Study.md`
+## `And now: Lab round -- B3 The beat: one shape for stories, acts and routes (calls 178, 187), proj_guides\_4.9_Storytelling_And_Reels_Study.md`
 GATE: Lab.
 
 **Where we are:**
-- **B1 is done** (review item 183; its answers call 184).
-  - The wall has one shared time (`G.time`, `setTime`, `timeChanged`, `D.wall.time`), and the city grows and loses its places through it.
+- **B2 is done** (review item 186; its answers call 187).
+  - The wall has one shared time (B1: `G.time`, `setTime`, `timeChanged`) and one place in the world (B2: `D.wall.geo`, `geoToWall` / `wallToGeo`, `poi.today`).
   - The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **This round is B2, the second shared foundation of call 178:** Where, the wall in the world. It is `_4.10`'s P10.M1, plus the core of P10.M2 (today's streets, shoreline and spots on the tiles).
-  - It is a foundation. Later rounds read its API: B3's beats carry a Where; the map's 80 % round adds "you are here", the arrow and Today's city screen; games ask "where is it today?".
-  - Design `geoToWall` / `wallToGeo` and the place's today spot for those readers.
+- **This round is B3, the last shared foundation of call 178:** The beat. It is `_4.9`'s P10.11a, built as the shape every later round reads.
+  - A **beat** is one moment of a story: **When** (B1's time) + **Where** (a part, a frame or a spot through B2) + **What** (its line, its wall use, an act by reference, a media).
+  - The acts, the show's parts and the card's Story block become stories made of beats, each read by reference, never copied (D11).
+  - Later rounds read it: P10.11's story route S5 (its links are beats) and the cameo; the shelf and the weave; Time's highlights (a zoom stop can be a beat); the map's "where is it today?".
 - **Read first:**
-  - `_4.10_Map_Overlay_Study.md`:
-    - §2 what exists;
-    - §3.3 Google's terms: nothing of Google's is drawn on the painting;
-    - §5.1-5.4 and §5.6 the data, the bake, the layers, the reach and the fixed rules;
-    - §6.2 the P10.M1 and P10.M2 rows;
-  - calls 178 and 184;
+  - `_4.9_Storytelling_And_Reels_Study.md`:
+    - §2.3 the gap;
+    - §5.1 the Story record;
+    - §5.2 one story, five hosts (this round: on the wall, like a film, in the card);
+    - §5.3 lengths and profiles;
+    - §5.4 the reach;
+    - §5.6 the Editor;
+    - §5.8 the fixed rules;
+    - §5.9 S1 and S4;
+    - §6.2's P10.11a row;
+  - calls 178 and 187;
   - `_4.5.1` §6.1.1;
-  - B1's `world/time-plan.js` and `time-wall.js` (the time API the layers read);
-  - `_4.9` only for what a beat's Where needs.
+  - B1's `world/time-plan.js` and B2's `world/geo-plan.js` (the When and the Where a beat carries);
+  - P10.9's acts, film and aim (`world/wall-acts.js`, `show-watch.js`).
 - **The 80 % rule (call 178 d):**
   - Build the main path to work, with good design and its wow in every look, and its Unity path named.
   - List the rest in the tracker under **"To 100 %"**.
   - Fix only reds that block this round.
-- **Data:** open data only, credited (OpenStreetMap ODbL; DGT CC BY 4.0; Wikidata CC0).
-  - One small Overpass query, made once, becomes a fixture for the Lab's section, with no key. Free and open, no sign-ups.
-  - Google is never an input to a bake (a build check refuses it).
-- **No paid media.** Only the Ryan · Duarte voice set is rendered and published. No size or performance work.
+- **No paid media.** Only the Ryan · Duarte voice set is rendered and published. No size or performance work. S1's cameo (Pombal's wig) is the words and a prop look only; its second voice is P10.11's.
 
 **The PC:**
 - **One heavy process at a time:**
@@ -60,92 +63,63 @@ GATE: Lab.
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
 ### Build
-0. **B1's answers first (call 184),** on B1's time model:
-   - **(a) The sweep:**
-     - Fun gets four ticks (1147 "Long, long ago").
-     - Moving between ticks (a tap, ⌂, a tour step) sweeps the years in between quickly and smoothly, so the places appear one by one in chronological order.
-     - For every profile; Reduce Motion steps through them; Calm goes slower.
-   - **(b) What follows the time:**
-     - The damage rings and badges stay on at every date (a foreshadowing).
-     - The place's real representation follows the ruler's date: the marker's look, a 3D model, its pictures, its uses on the wall.
-     - Without touching the ruler, the wall is as painted, c. 1700.
-     - Fix B1's "rings hidden while the ruler is open".
-   - **(c) Highlights:**
-     - The ruler is uniform, in its normal colours.
-     - A **highlight** is a component the developer adds on an axis (3.1 › Time: its span, name and zoom), drawn in an accent colour token (orange in both themes; pass the theme ratchet).
-     - The first one is the earthquake. Tapping it opens its **zoom ruler**: a smaller ruler over the span the developer sets (hours, one or more days), here the morning of 1 November and the day after, reusing the quake's acts and stops.
-     - Its own pictures come in the Time 80 % round.
-     - Show the global ruler and the zoom ruler together, like a mini-map and its zoom.
-   - Test them in the feature file (`tm_sweep`, `tm_rings`, `tm_highlight`), and put them in the print.
-1. **The wall in the world (the foundation),** `world/geo-plan.js`, pure, as in `_4.10` §5.1:
-   - **The fit:** `geoFit` (along the river, by the strip camera, then the smooth warp, with the fold check); `geoToWall` and `wallToGeo`; `geoProblems`.
-   - **The data:** `D.wall.geo` with the Lab photo's real section, which is São Paulo and the riverfront around it (`_4.10`'s Q8 answer), and 10-12 control points marked **demo**.
-   - **The site:** `site` (the wall's spot and facing). It sits beside the Immersal map in Places › 3.1 › Tracking, as **Georeference**, one record with the map id:
-     - Immersal gives the phone's pose in the wall's frame;
-     - this record ties that frame to the world and the painting to geography;
-     - "derived when the Immersal map is geo-aligned" is a passive line.
-   - **The fit is shown, never hidden:** a passive line ("Median 38 m · worst: …"), and each point's error in metres and in tiles.
-2. **Each place's spot today:**
-   - `poi.today` becomes a record (`at: {lat, lon}`, `state` Standing / In part / Gone, `from: wikidata | osm | author`), migrating `today` with one reader.
-   - The Lab's stand-in places get demo spots, marked demo.
-   - In 3.3.1 › Today: Where it stands today (Confirm · Pick · Same as painted).
-   - 3.3.2's painted spot, read only, from `wallToGeo`.
-3. **The wow: today's city on the tiles** (P10.M2's core):
-   - **The layers:** the look family **Map layer** (Library › 5.2), with:
-     - `ml_streets`: today's main streets as thin glowing lines;
-     - `ml_shore`: today's shoreline running through the painted ships;
-     - `ml_spots`: each place where it stands today, with "this way, 2.8 km" from the wall's site.
-   - **The bake:** the layers are made once in the Editor into wall units, as media records with their sources and credit. A new fit re-bakes them in one Undo step. The phone needs no map engine, no network and no key.
-   - **The one look rule:**
-     - the painting dims to at most 70 % (85 % for Calm);
-     - the lines keep a constant width;
-     - at most 5 street names;
-     - a reveal along the river (Reduce Motion fades);
-     - the art is always visible under every layer.
-   - **The time link** (B1's API): the layers carry a When of Today.
-     - When the time control reaches Today, the visitor is offered "See today's city" (a cue Time and date).
-     - From ✦ › **Today's city** (cue Button), the layers move the wall's time to Today with `by:"map"`.
-     - Back at ⌂ As painted, they fade.
-   - **The forms:** Fun ("where is it now?"), Expert (street names and the fit's honesty line, "drawn to about 40 m"), Calm, Reduce Motion, the four looks, and text L.
-4. **The Editor:**
-   - 3.1 › Tracking › **Georeference** in place:
-     - the site and facing;
-     - the control points as an accordion with Confirm · Off;
-     - drag a point on the wall, and the passive fit line changes;
-     - Re-bake is automatic.
-   - 5.2 › Map layer looks.
-   - 3.3.1 › Today.
-   - Each row's ▶ shows its layer on the wall.
-5. **New guide lines** (the offer at Today, the streets, the shoreline, "where it stands today", the honesty line): EN and PT; warm, never "Now + name"; register them only.
+0. **B2's answers first (call 187):**
+   - **(a)** The highlight's orange stays as built (`--ts-time-highlight`).
+   - **(b) More contrast for Today's city,** keeping the one look rule (the art always visible, the painting dimmed to at most 70 %):
+     - thicker street lines with a dark casing under the glow, and a brighter glow;
+     - the shore's water band wider; the spots' rings larger;
+     - the `--ts-map-*` tokens adjusted in both themes (pass the theme ratchet);
+     - a before / after strip in the print (`b3\cap\map_contrast.png`), Premium and Playful, light and dark.
+   - **(c)** Expert's honesty line keeps showing the current fit (it follows the fit by itself).
+   - **From B2's review:** in Fun the highlight's name sits over the tick of the same name; show it once.
+1. **The beat (the foundation),** `world/story-plan.js`, pure, as in `_4.9` §5.1:
+   - **The record:** `Story` and `Beat` with When (B1) and Where (a part, a `box_cm` frame, or a spot through B2), and What (line, use, act or moment by reference, media).
+   - **One reader:** `storyOf(id)` for a one-place story (its card's Story block) and a story across places (`D.wall.stories[]`).
+   - **The plan:** `storyPlan(story, {len, aud, motion})` per length (Quick within Classic within Deep), audience and Reduce Motion / Calm.
+   - **The reach:** `storyReach(story)`, derived, never typed (§5.4).
+   - **The problems:** `storyProblems` in the build (§5.8: a beat that points at nothing on the wall; no kind; more than one choice, cameo or question; a cameo without a source not labelled "as he might have said").
+   - **The adapters:** the acts (E3's), the show's parts and the card's Story block read as stories through `storyOf`, with no copy.
+   - Unity names: `StoryDefinition`, `StoryBeat`, `StoryRule`, `StoryRunner`, `HonestyLabelView`.
+2. **Two hosts, the two ways of the show:**
+   - **On the wall:** each beat's part lit, its use fired, the guide pointing, the line in the balloon, the aim target when the part is off screen.
+   - **Like a film (the reel):** upright 9:16 framing a detail by pan and zoom, captions, the segments, a tap forward (the tap always wins), and **Look up** at the end with the aim target. No feed: it ends on "Another story here · Back to the wall".
+   - The visitor's show way (`sgMem().showWay`) picks the default; with the camera on, the wall first.
+3. **The two stories (the wow):**
+   - **S1 "Bury the dead, heal the living": Pombal and the rebuilding**, on Experiences › 6.4, its wall media being E3's acts by reference; the disputed lines say "people say"; the cameo as words and a prop.
+   - **S4 "The empty square"**, on the square's card, with its find (aim at the square, hold, the ladder) and its end offer (the show's square part, labelled as the app's addition).
+   - Each in Quick, Classic and Deep, Fun and Expert, EN and PT.
+4. **The kind label and How we know:** History · Legend · Curiosity · Imagined (a `recon` variant), "people say" on a disputed beat, How we know as a Deep beat or a row.
+5. **Triggers (reached, never typed):** the card's Story block (▶ Watch and Tell it on the wall), the moments and the guide's offers at the one pace (`OFFER_PACE`), the suggestions' facets (a story is a suggestion kind), and the finale's "Tell me the story" (Expert) after E3's acts.
+6. **The Editor** (§5.6, edited in place, no per-field override button):
+   - Places › the POI › 7 Card › the Story block: Kind, How sure, Hook, Teller, The end; each row (a beat) gains When, Frame, On the wall, Disputed, Find; passive "Plays in 40 s at Quick · 85 s at Classic", "Reached from: …"; Try ▶ (On the wall / Like a film).
+   - Experiences › **6.4 Stories** (a new list node, an accordion; the first row "Automatic · from the cards").
+   - Guide › 7.2 The tour › **Stories** (the story words, Aa in place).
+   - Count the clicks: a card's story becomes a reel with zero clicks.
+7. **Fold-ins:**
+   - g3's "Now the story." (`guide/tour.js:17`) becomes a warm hook (never "Now + name").
+   - T7's "1750" becomes c. 1700.
+8. **New guide lines** (the kind lines, "people say", Look up, Another story here, the two stories' beats): EN and PT; warm; register them only.
 
 ### Tests (each alone; the feature's tests)
-1. **A Node test for the fit and the bake,** with MUTATE on each rule:
-   - a synthetic wall made from a known strip camera: the fit recovers it within 1 %;
-   - a moved point raises the worst;
-   - two crossed points make a fold;
-   - a street's points land within the fit's error;
-   - the credit is on;
-   - Google is refused as a bake source;
-   - the layers' When is Today.
+1. **A Node test of `story-plan.js`,** with MUTATE on each rule: the lengths nest (Quick within Classic within Deep); the profiles; a beat with no wall target is a problem; two choices are a problem; an act read by reference is not copied; the reach lists the card and 6.4.
 2. **Scenes, through the real controls:**
-   - **`geo_points`:** open 3.1 › Georeference, drag a point; the fit line and the worst point change;
-   - **`geo_streets`:** ✦ › Today's city; the streets reveal, and the time moves to Today;
-   - **`geo_shore`:** the shoreline through the ships;
-   - **`geo_spots`:** a place's today spot with "this way";
-   - **`geo_time`:** drag the time control to Today; the offer; ⌂ fades the layers.
+   - **`st_wall`:** the card's Story block › Tell it on the wall; the beats light their parts, in order.
+   - **`st_film`:** ▶ Watch; the reel's segments, a tap forward, Look up with the aim target.
+   - **`st_pombal`:** S1 at Classic, its acts by reference, "people say".
+   - **`st_square`:** S4's find, the ladder, the end offer.
+   - **`st_editor`:** 6.4 Stories and the Story block's rows; a change shows in the passive length line.
 3. **The feature file**, with MUTATE. Run the new file twice.
-   - These stay green alone: test14f, test14g, test14b, test14c, test14d, test12s and test8u.
-4. **The print `b2\cap\where.png`:**
-   - the streets, the shoreline and the spots on the tiles, in Fun and Expert;
-   - the offer at Today;
-   - the Editor's Georeference with the fit line, and 3.3.1 › Today;
+   - These stay green alone: test14h, test14i, test14f, test14g, test14d, test8u.
+4. **The print `b3\cap\beat.png`:**
+   - S1 and S4 on the wall and like a film, in Fun and Expert;
+   - the kind label and How we know;
+   - the Editor's Story block and 6.4;
    - the four looks, plus text L.
 
 **Out of this round:**
-- "you are here", the arrow, Go see it and Today's city screen (the map's 80 % round);
-- the 3D Baixa from the painter's eye;
-- B3;
-- Google's photo city (Unity);
+- the shelf, the weave and the visit card's Your stories (P10.11c);
+- S5, the cameo's second voice and the dilemma (P10.11);
+- the comic, myth or fact and the sound story (P10.11d);
 - any paid media;
 - the FULL and core tiers;
 - Unity;
@@ -153,19 +127,20 @@ GATE: Lab.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\b2\`.
+- Scratch folder: `...\scratchpad\b3\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current, with its "To 100 %" list carried forward.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 0-3 with their tests and hand off 4-5 in the tracker). Order: 0, 1, 2, 3, 4, 5, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 0-5 with their tests and hand off 6-8 in the tracker). Order: 0, 1, 2, 3, 4, 5, 6, 7, 8, then the tests.
 
 WHAT (acceptance):
-0. **The ruler sweeps in chronological order, the rings stay on, and the quake is a highlight with its zoom ruler** (call 184).
-1. **One georeference per wall, beside the Immersal map,** with a shown fit and one API (`geoToWall` / `wallToGeo`) that later rounds read.
-2. **Each place has its spot today.**
-3. **Today's streets, shoreline and spots glow on the tiles,** tied to the time control's Today, in the four looks.
-4. **The tests are green alone and the print is made.** The merge plan has "B2 done" (the next free number; re-read the file's end; the last is 184), and the tracker is current.
+0. **B2's answers are in** (call 187): Today's city stands out more, the art still visible.
+1. **One Story record on beats (When + Where + What), read by one function,** with the acts, the show's parts and the card's Story block as stories by reference.
+2. **Two hosts:** on the wall and like a film, ending on Look up.
+3. **S1 and S4 play in three lengths, two audiences, two languages,** with their honesty labels.
+4. **Stories are reached from the card, the offers, the suggestions and the finale,** and edited in place.
+5. **The tests are green alone and the print is made.** The merge plan has "B3 done" (the next free number; re-read the file's end; the last is 187), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
