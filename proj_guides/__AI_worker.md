@@ -19,29 +19,33 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- B1 When: the wall's shared time, and the city grows (calls 178, 181), proj_guides\_4.8_Timeline_Study.md`
+## `And now: Lab round -- B2 Where: the wall in the world, and today's city on the tiles (calls 178, 184), proj_guides\_4.10_Map_Overlay_Study.md`
 GATE: Lab.
 
 **Where we are:**
-- **P10.10 is done** (review item 180; its answers call 181): the end's postcard, selfie composite, visit card and sharing. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **Call 178 sets a new order.** It starts with three shared foundations, the developer's "global tokens":
-  - B1 When (this round);
-  - B2 Where;
-  - B3 The beat.
-
-  Then each feature is built to 80 %. The details from 80 to 100 % come at the very end.
-- **This round is B1: the timeline's base** (`_4.8` P10.T1, plus the When tag on content and media).
-  - It is a foundation. Every later round reads its state and its API (B3's beats carry a When; B2's map layers and the stories read it). Design the API for those readers, not only for this round's screens.
+- **B1 is done** (review item 183; its answers call 184).
+  - The wall has one shared time (`G.time`, `setTime`, `timeChanged`, `D.wall.time`), and the city grows and loses its places through it.
+  - The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **This round is B2, the second shared foundation of call 178:** Where, the wall in the world. It is `_4.10`'s P10.M1, plus the core of P10.M2 (today's streets, shoreline and spots on the tiles).
+  - It is a foundation. Later rounds read its API: B3's beats carry a Where; the map's 80 % round adds "you are here", the arrow and Today's city screen; games ask "where is it today?".
+  - Design `geoToWall` / `wallToGeo` and the place's today spot for those readers.
 - **Read first:**
-  - `_4.8_Timeline_Study.md`: §2 (the five loose time pieces), §5 (the data, the state, When, the readers) and §6 (the P10.T1 row);
-  - call 178 and call 181;
-  - `_4.5.1` §6.1.1 (the 80 % sequence);
-  - the sibling studies `_4.9` and `_4.10`, only for what they will need from the time state;
-  - P10.9's `world/time-plan.js`, `wall-acts.js`, `time-scenes.js` and the build's acts check.
+  - `_4.10_Map_Overlay_Study.md`:
+    - §2 what exists;
+    - §3.3 Google's terms: nothing of Google's is drawn on the painting;
+    - §5.1-5.4 and §5.6 the data, the bake, the layers, the reach and the fixed rules;
+    - §6.2 the P10.M1 and P10.M2 rows;
+  - calls 178 and 184;
+  - `_4.5.1` §6.1.1;
+  - B1's `world/time-plan.js` and `time-wall.js` (the time API the layers read);
+  - `_4.9` only for what a beat's Where needs.
 - **The 80 % rule (call 178 d):**
   - Build the main path to work, with good design and its wow in every look, and its Unity path named.
-  - List what remains (rare cases, polish, fine tests) in the tracker under **"To 100 %"**.
-  - Do not chase the old FULL list; it waits for the last phase. A red that blocks this round's features is fixed.
+  - List the rest in the tracker under **"To 100 %"**.
+  - Fix only reds that block this round.
+- **Data:** open data only, credited (OpenStreetMap ODbL; DGT CC BY 4.0; Wikidata CC0).
+  - One small Overpass query, made once, becomes a fixture for the Lab's section, with no key. Free and open, no sign-ups.
+  - Google is never an input to a bake (a build check refuses it).
 - **No paid media.** Only the Ryan · Duarte voice set is rendered and published. No size or performance work.
 
 **The PC:**
@@ -56,66 +60,92 @@ GATE: Lab.
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
 ### Build
-1. **The wall's time (the foundation):**
-   - **The data:** `D.wall.time`, with its axes as in `_4.8` §5.1:
-     - the **Years** axis, home c. 1700 "as painted": P10.9's four stops, plus the stops proposed from the places' Built years;
-     - the **Day** axis declared (dawn, morning, dusk, night), with Dusk as its stop through the existing moment. Its dial and the night picture come in the Time 80 % round.
-   - **The state:** `G.time` (a position per axis, the zoom slot, and `by`: who moved it last).
-   - **One API that every surface uses:** `timeAt`, `axisStops`, `placeAt`, `setTime(axis, v, by)` and a change event. No surface keeps its own clock. `parseDate` moves into `time-plan.js`, and the timeline sort calls it there.
-   - **The five loose pieces read it:**
-     - P10.9's acts take their stops from the axis, with no change in behaviour. The build's `timeProblems` replaces the fixed order in `actsProblems`.
-     - The Timeline block's dates are parsed, and its "now" follows the state.
-     - The places' Built years and Lost.
-     - Dusk is the Day axis's stop.
-     - The cue **Time and date** finally fires: a use's When on the wall shows or hides it by the state.
-2. **When on content** (`_4.8` §5.1's table; each carrier at its own home):
-   - **places:** Built and Lost, in 3.3.1;
-   - **media records:** **Depicts** in 5.1, proposed passively from the caption's years. The build checks the labels: a record whose Depicts is before 1800 can never be labelled "Today".
-     - Fix the palace's Before and After: its "Today" is a 1757 engraving of the ruins. Use H7's today photo (`hero/H7/act4_today_halun_9656.jpg`, already a media record), or a library photo.
-   - **uses on the wall:** the cue's When.
-   - **blocks and story rows:** When, beside Shown and Topics, proposed from the years in their words. It is the data only; the card's readers come later.
-3. **The wow: the city grows** (W3):
-   - Drag back through time and each place's marker appears in its built year. After 1755 a lost place takes the **Lost** look (2.4, new).
-   - Add a **Through time** mode for the markers.
-   - Calm and Reduce Motion fade instead of growing.
-4. **The time control** (`world/time-control.js`, extracted from P10.9's slider):
-   - ⌂ As painted, and ticks drawn from the axis's stops by importance per profile (Fun three ticks, Expert all of them).
-   - Reached from ✦ › **Through time** and after the quake's acts.
-   - The four looks and text L.
-5. **The Editor:** Places › 3.1 The wall › **Time** (new, in place):
-   - the axes and their stops as accordions, with the Automatic proposals (from Built, the captions and the Timeline blocks) to accept in one click;
-   - 3.3.1's Lost;
-   - 5.1's Depicts.
-   - Each row's ▶ moves the wall's time.
-6. **The developer's P10.10 answers (call 181):** nothing to build (the postcard pose goes to "To 100 %"; the keepsakes row stays on every tour). Carry P10.10's "To 100 %" list forward in the tracker, adding test14e's flaky end_card.
-7. **New guide lines** (the control's offer, As painted, the city growing in Fun and Expert, a lost place's line): EN and PT; warm, never "Now + name"; register them only.
+0. **B1's answers first (call 184),** on B1's time model:
+   - **(a) The sweep:**
+     - Fun gets four ticks (1147 "Long, long ago").
+     - Moving between ticks (a tap, ⌂, a tour step) sweeps the years in between quickly and smoothly, so the places appear one by one in chronological order.
+     - For every profile; Reduce Motion steps through them; Calm goes slower.
+   - **(b) What follows the time:**
+     - The damage rings and badges stay on at every date (a foreshadowing).
+     - The place's real representation follows the ruler's date: the marker's look, a 3D model, its pictures, its uses on the wall.
+     - Without touching the ruler, the wall is as painted, c. 1700.
+     - Fix B1's "rings hidden while the ruler is open".
+   - **(c) Highlights:**
+     - The ruler is uniform, in its normal colours.
+     - A **highlight** is a component the developer adds on an axis (3.1 › Time: its span, name and zoom), drawn in an accent colour token (orange in both themes; pass the theme ratchet).
+     - The first one is the earthquake. Tapping it opens its **zoom ruler**: a smaller ruler over the span the developer sets (hours, one or more days), here the morning of 1 November and the day after, reusing the quake's acts and stops.
+     - Its own pictures come in the Time 80 % round.
+     - Show the global ruler and the zoom ruler together, like a mini-map and its zoom.
+   - Test them in the feature file (`tm_sweep`, `tm_rings`, `tm_highlight`), and put them in the print.
+1. **The wall in the world (the foundation),** `world/geo-plan.js`, pure, as in `_4.10` §5.1:
+   - **The fit:** `geoFit` (along the river, by the strip camera, then the smooth warp, with the fold check); `geoToWall` and `wallToGeo`; `geoProblems`.
+   - **The data:** `D.wall.geo` with the Lab photo's real section, which is São Paulo and the riverfront around it (`_4.10`'s Q8 answer), and 10-12 control points marked **demo**.
+   - **The site:** `site` (the wall's spot and facing). It sits beside the Immersal map in Places › 3.1 › Tracking, as **Georeference**, one record with the map id:
+     - Immersal gives the phone's pose in the wall's frame;
+     - this record ties that frame to the world and the painting to geography;
+     - "derived when the Immersal map is geo-aligned" is a passive line.
+   - **The fit is shown, never hidden:** a passive line ("Median 38 m · worst: …"), and each point's error in metres and in tiles.
+2. **Each place's spot today:**
+   - `poi.today` becomes a record (`at: {lat, lon}`, `state` Standing / In part / Gone, `from: wikidata | osm | author`), migrating `today` with one reader.
+   - The Lab's stand-in places get demo spots, marked demo.
+   - In 3.3.1 › Today: Where it stands today (Confirm · Pick · Same as painted).
+   - 3.3.2's painted spot, read only, from `wallToGeo`.
+3. **The wow: today's city on the tiles** (P10.M2's core):
+   - **The layers:** the look family **Map layer** (Library › 5.2), with:
+     - `ml_streets`: today's main streets as thin glowing lines;
+     - `ml_shore`: today's shoreline running through the painted ships;
+     - `ml_spots`: each place where it stands today, with "this way, 2.8 km" from the wall's site.
+   - **The bake:** the layers are made once in the Editor into wall units, as media records with their sources and credit. A new fit re-bakes them in one Undo step. The phone needs no map engine, no network and no key.
+   - **The one look rule:**
+     - the painting dims to at most 70 % (85 % for Calm);
+     - the lines keep a constant width;
+     - at most 5 street names;
+     - a reveal along the river (Reduce Motion fades);
+     - the art is always visible under every layer.
+   - **The time link** (B1's API): the layers carry a When of Today.
+     - When the time control reaches Today, the visitor is offered "See today's city" (a cue Time and date).
+     - From ✦ › **Today's city** (cue Button), the layers move the wall's time to Today with `by:"map"`.
+     - Back at ⌂ As painted, they fade.
+   - **The forms:** Fun ("where is it now?"), Expert (street names and the fit's honesty line, "drawn to about 40 m"), Calm, Reduce Motion, the four looks, and text L.
+4. **The Editor:**
+   - 3.1 › Tracking › **Georeference** in place:
+     - the site and facing;
+     - the control points as an accordion with Confirm · Off;
+     - drag a point on the wall, and the passive fit line changes;
+     - Re-bake is automatic.
+   - 5.2 › Map layer looks.
+   - 3.3.1 › Today.
+   - Each row's ▶ shows its layer on the wall.
+5. **New guide lines** (the offer at Today, the streets, the shoreline, "where it stands today", the honesty line): EN and PT; warm, never "Now + name"; register them only.
 
 ### Tests (each alone; the feature's tests)
-1. **A Node test for the time model,** with MUTATE on each rule:
-   - `timeAt` and `placeAt` on the stops;
-   - the proposals from Built;
-   - `timeProblems`;
-   - the Depicts label check;
-   - Through time's presence: before built hidden, after 1755 lost;
-   - one clock: a surface cannot set the time without `by`.
+1. **A Node test for the fit and the bake,** with MUTATE on each rule:
+   - a synthetic wall made from a known strip camera: the fit recovers it within 1 %;
+   - a moved point raises the worst;
+   - two crossed points make a fold;
+   - a street's points land within the fit's error;
+   - the credit is on;
+   - Google is refused as a bake source;
+   - the layers' When is Today.
 2. **Scenes, through the real controls:**
-   - **`tm_grow`:** drag 1147 → 1755 → today on the control; the markers appear and take the Lost look;
-   - **`tm_home`:** ⌂ As painted returns to c. 1700;
-   - **`tm_fun`:** Fun's three ticks;
-   - **`tm_cue`:** a use with a When shows and hides as the time moves;
-   - **`tm_editor`:** 3.1 › Time accepts a proposal, and the control shows its new tick.
+   - **`geo_points`:** open 3.1 › Georeference, drag a point; the fit line and the worst point change;
+   - **`geo_streets`:** ✦ › Today's city; the streets reveal, and the time moves to Today;
+   - **`geo_shore`:** the shoreline through the ships;
+   - **`geo_spots`:** a place's today spot with "this way";
+   - **`geo_time`:** drag the time control to Today; the offer; ⌂ fades the layers.
 3. **The feature file**, with MUTATE. Run the new file twice.
-   - These stay green alone (unchanged in behaviour): test14b, test14c, test14d, test14e, test14a, test12s and test8u.
-4. **The print `b1\cap\time.png`:**
-   - the city at 1147, 1500, c. 1700, 1755 (lost) and today;
-   - the control in Fun and Expert;
-   - the palace's Before and After with its true Today;
-   - the Editor's Time;
+   - These stay green alone: test14f, test14g, test14b, test14c, test14d, test12s and test8u.
+4. **The print `b2\cap\where.png`:**
+   - the streets, the shoreline and the spots on the tiles, in Fun and Expert;
+   - the offer at Today;
+   - the Editor's Georeference with the fit line, and 3.3.1 › Today;
    - the four looks, plus text L.
 
 **Out of this round:**
-- time in the card's readers, the zoom into 1755 and the Day's dial and night picture (the Time 80 % round);
-- B2 and B3;
+- "you are here", the arrow, Go see it and Today's city screen (the map's 80 % round);
+- the 3D Baixa from the painter's eye;
+- B3;
+- Google's photo city (Unity);
 - any paid media;
 - the FULL and core tiers;
 - Unity;
@@ -123,19 +153,19 @@ GATE: Lab.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\b1\`.
+- Scratch folder: `...\scratchpad\b2\`.
 - 8642 stays up. Stop 8644 by its port's process.
-- Keep the tracker current, with its "To 100 %" list.
+- Keep the tracker current, with its "To 100 %" list carried forward.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 1-4 with their tests and hand off 5-7 in the tracker). Order: 1, 2, 4, 3, 5, 6, 7, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 0-3 with their tests and hand off 4-5 in the tracker). Order: 0, 1, 2, 3, 4, 5, then the tests.
 
 WHAT (acceptance):
-1. **One time state per wall,** read by every surface through one API; the five loose pieces are on it.
-2. **The city grows and fades** as the visitor drags through time, in the four looks.
-3. **Media carry Depicts,** and the build catches a wrong "Today".
-4. **The Editor's 3.1 › Time** edits the axes in place, with proposals.
-5. **The tests are green alone and the print is made.** The merge plan has "B1 done" (the next free number; re-read the file's end; the last is 181), and the tracker is current.
+0. **The ruler sweeps in chronological order, the rings stay on, and the quake is a highlight with its zoom ruler** (call 184).
+1. **One georeference per wall, beside the Immersal map,** with a shown fit and one API (`geoToWall` / `wallToGeo`) that later rounds read.
+2. **Each place has its spot today.**
+3. **Today's streets, shoreline and spots glow on the tiles,** tied to the time control's Today, in the four looks.
+4. **The tests are green alone and the print is made.** The merge plan has "B2 done" (the next free number; re-read the file's end; the last is 184), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
