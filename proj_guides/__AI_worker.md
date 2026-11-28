@@ -19,22 +19,21 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.7f The facets, the graph and the medals (calls 145, 147, 161), proj_guides\_4.7_Suggestions_Study.md`
+## `And now: Lab round -- P10.7g Suggestions: the engine, the moments, the one pace and the in-tour asks (calls 145, 164, 166), proj_guides\_4.7_Suggestions_Study.md`
 GATE: Lab.
 
 **Where we are:**
-- **P10.7e is done** (review item 162): games hide their answers, the mic fills the field, Ask fills My list, Explore merged with its filter sheet and one `facetFilter`. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **Only the Ryan · Duarte voice set is rendered and published now** (call 161 e). Sonia · Raquel stays on this computer as it was. Spend no time on size or performance work: this is a prototype.
-- **The FULL tier runs tonight from 23:30, alone, for about 4 h** (call 140 e). See The PC below.
-- **This round is `_4.7` §9's P10.7f row.**
+- **P10.7f is done** (review item 165): the facets, the graph (`world/suggest-graph.js`), the Linked places accordion and the themed medals. Its 70 new lines are rendered in Ryan · Duarte. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **This round is `_4.7` §9's P10.7g row.** It is the last suggestions round before P10.8.
 - **Read first:**
-  - calls 145 (A2 the medals, C2 the reasons, C10 interests orthogonal to categories) and 161;
-  - `_4.7` v1 §4 (the graph: facts, edges, strengths, reasons, the tiers), §6.6 (the taxonomy and Terms' Kinds), §6.8 (the medals) and §9's P10.7f row, with `graph.js`'s fixtures in the study;
-  - `_2.3_Marker_Hierarchy.md` (the levels), P10.7t's `placeInterests` and `levelRank`, and P10.7e's `facetFilter` and `placeFate`.
-- **Taken by default from P10.7e (the developer may still change them):**
-  - Ask's offline route chip keeps adding the nearest places until their Normal time reaches the minutes asked (at most 5), instead of always 3;
-  - the fate filter reads Ruin as Lost and Altered as Damaged.
-- **Fold in test10q's three reds** (the Architect's rerun; the expected result of call 161 e): Sonia · Raquel covers 1773 of 1825 lines and is no longer offered. Rewrite [editor], [set] and [offer] to one published Azure set (Ryan · Duarte offered, Sonia · Raquel named as "this computer only"); for the pick and the Undo use a complete stand-in set, as test9x does.
+  - calls 145 (C1 only at pauses, A3, X1, T the in-tour asks), 164 and 166;
+  - `_4.7` v1 §4.5 (the ranker on the graph), §4.7 (Azu's line per facet), §4.8 (the visit's memory), §4.9 (the gates), §5 (W) (F) (A) (T), §6.1 to §6.3, §6.7 (configure during the tour) and §9's P10.7g row;
+  - P10.7f's `suggest-graph.js`, `suggest.js` and `medalsEarned`, and P10.7e's `facetFilter`.
+- **The developer's answers to P10.7f (call 166):**
+  - every place's name carries its article, as the palace's does (EN "the Arched gate", PT "a Igreja das duas torres");
+  - the Arched gate gets the study's Also: Economic. Its edge with the palace reads 0.98; update test13u and test13m's counts.
+- **Only the Ryan · Duarte voice set is rendered and published.** Spend no time on size or performance work: this is a prototype.
+- **FULL fold-ins:** see the end of this brief.
 
 **The PC:**
 - **One heavy process at a time:**
@@ -43,75 +42,86 @@ GATE: Lab.
   - check for stray processes;
   - run reruns as ONE background script;
   - if you use helper subagents, at most one runs tests at a time, always under the lock.
-- **No self-test, and NOT the FULL or core tier.**
-- **The FULL tier holds the lock (`architect-full...`) from 23:30 for about 4 h.** While it holds it, keep building and run only Node tests and `python build.py`; run your browser tests once it ends.
+- **No self-test, and NOT the FULL tier.** Run the **core tier once, alone, at the end** (§9's row): `node run_tests.js` with the core list, as ONE background script under the lock.
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
 ### Build
-1. **The facets** (§6.6):
-   - Terms (8.2) gain a Kind: Person, Style, Era, Function, Motif, Interest (the interests move here from 4.7);
-   - a place's **What it is** gains Also, Today and Built; **Its facts** gets pickers in place (a person, a style, an era, a function, a motif);
-   - a block's Facts are proposed from its text (passive, accepted in place);
-   - Explore's filter sheet gains **Still standing**;
-   - the Lab's demo facets on every place, so the graph has something to link (change content freely).
-2. **The graph** (`world/suggest-graph.js`, pure, §4):
-   - edges from shared facts, each with a strength (spec, noisy-or), a warm reason ("Same architect · Filippo Terzi") and its tier;
-   - the top 3 per place; a hidden pair never comes back;
-   - the old pick fields migrated, each named.
-3. **The Linked places accordion** in the Editor (each place):
-   - the top 3 with their reasons and passive marks; **Confirm**, **Edit the why**, **Hide** (one Undo step each);
-   - no per-field override buttons; the rows are the list itself.
-4. **The medals** (§6.8, call 145 A2):
-   - `medalsEarned`, `D.wall.medals`, 6.2 › Medals: the eleven, the split and the rename, the sets as section medals, the locked hints;
-   - themed medals stamp on the card and the album (Lost in 1755, Survivor of 1755, ...).
-5. **The P10.7e defaults above** (the offline chip's fill to the minutes; the fate's Ruin).
-6. **New guide lines** (the reasons' spoken forms, the medals):
+1. **The engine** (`world/suggest-plan.js`, pure, over the graph):
+   - `suggestRank` and `suggestWhy`;
+   - `offerPace`;
+   - the visit's memory, with Fun learning too;
+   - the gates of §4.9 before any score.
+2. **The moments** (C1: only where the visitor already pauses):
+   - W1: a stop's end, with Add to the tour and the honest minutes;
+   - W3: the look;
+   - W4: What next?'s For you;
+   - W5: the search's For you.
+   - Each uses §4.7's `sg_*` lines. Also build A3 and X1 (Fun gets one chip and a motif line).
+3. **The one pace** for the ambient offer, the look and the asks:
+   - when two are due at once, the ask goes first;
+   - at most three asks a visit;
+   - nothing during the earthquake or for 2 min after;
+   - if the visitor stays silent, the default stays.
+4. **The in-tour asks** (`world/tour-asks.js`, `TOUR_ASKS`):
+   - interests, the quiz along the tour, exploring together, captions;
+   - Settings' new rows;
+   - App › 1.3's Where to ask, for the four questions;
+   - 6.0 › Azu's offers;
+   - Settings › The guide › Suggestions.
+5. **P10.7f's EDITOR_INDEX proposals** (review item 165; its report: 3.3.1 Linked places and Its facts, 3.3.7 Facts, 3.3.8 → 3.3.1, 3.2 a find's Motif, 8.2 the facet kinds, 6.2 › Medals and 1.3 → 6.2, 2.6 Still standing, 4.3 Points from): write them into EDITOR_INDEX with this round's own.
+6. **The answers above:** the articles on the Lab's places (EN and PT, every place, the hero's and the lines' forms), and the gate's Economic Also.
+7. **New guide lines** (the asks, the moments' lines, the pace's):
    - EN and PT, Fun and Expert;
    - warm, never "Now + name";
    - register them only; the Architect renders them in Ryan · Duarte.
+- **Kept for later** (after P10.8): the ghost bead (H3), the wildcard (D2), the Related block's For you source.
 
 ### Tests (each alone; the feature's tests)
-1. **A Node test with `graph.js`'s fixtures,** with MUTATE on each rule (spec, noisy-or, the threshold, top 3, a hidden pair):
-   - the 9 edges and their strengths 0.98, 0.97, 0.94, 0.72, 0.55;
-   - the reasons; spec 1.00 / 0.68 / 0.45; hide 0.98 → 0.97;
-   - the top 3 per place;
-   - the medals' coverage.
+1. **test13w extended** (Node), with MUTATE on each rule:
+   - the ranker's top 3 of §4.5;
+   - the session's three steps;
+   - the pace with the asks (two due at once → the ask first; three asks at most; silence keeps the default);
+   - the gate's 0.98.
 2. **Scenes, through the real controls:**
-   - **`sg_graph`:** open the palace's Linked places: the twin church "Same architect · Filippo Terzi", to glance at; Confirm; the mark goes; Hide the domed church on the castle; it is struck through and the castle's suggestions change;
-   - **`md_lost`:** open the palace and the twin church: Lost in 1755 is stamped; the gate: Survivor of 1755.
-3. **The feature file**, with MUTATE.
-   - These stay green alone: test13u, test13v, test13t, test13m, test13n, test13l, test12v, test11y and test8q.
-   - Run the new file twice.
-4. **The print `p107f\cap\graph.png`:**
-   - the Linked places accordion;
-   - the facets' pickers;
-   - Explore's Still standing;
-   - the medals on a card and in the album;
-   - 6.2 › Medals;
+   - **`sg_stop`:** the wall tour; the palace's end offers Castle hill with the king's line; Add; the minutes are honest.
+   - **`ask_quiz`:** at the second stop's end, "Sorry to interrupt…"; Yes → a question at the next stop; Settings shows Quiz along the tour: At stops.
+   - **`ask_pace`:** an ambient offer at 3:00, so the interests ask waits until 7:00; nothing during the earthquake or for 2 min after.
+   - **`sg_fun`:** Fun shows one chip and a motif line, and the memory learns.
+3. **The feature file**, with MUTATE. Run the new file twice.
+   - These stay green alone: test13x, test13u, test13v, test13t, test13m, test13n, test13l, test12v, test11y and test8q.
+4. **The core tier, once, alone, at the end.** List its reds; fix only the ones this round caused.
+5. **The print `p107g\cap\suggest.png`:**
+   - the stop's end offer;
+   - the look;
+   - What next?'s For you;
+   - the search's For you;
+   - an in-tour ask;
+   - Settings › The guide › Suggestions;
+   - 6.0 › Azu's offers;
    - the four looks, plus text L.
 
 **Out of this round:**
-- the suggest engine, the moments, the pace and the in-tour asks (P10.7g);
-- the FULL and core tiers (the Architect's);
+- the ghost bead, the wildcard and the Related block's For you;
+- the FULL tier (the Architect's);
 - Unity;
 - paid media;
 - any size or performance work.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p107f\`.
+- Scratch folder: `...\scratchpad\p107g\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 1-3 with their tests and hand off 4-6 in the tracker). Order: 2, 1, 3, 4, 5, 6, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 1-3 with their tests and hand off 4-7 in the tracker). Order: 6, 1, 2, 3, 4, 5, 7, the FULL fold-ins, then the tests.
 
 WHAT (acceptance):
-1. **The facets** are in Terms and on the places, and Explore filters Still standing.
-2. **The graph** gives the fixtures' strengths and reasons, top 3 a place.
-3. **The Linked places accordion** confirms, edits the why and hides, one Undo each.
-4. **Themed medals** are earned and stamped.
-5. **The tests are green alone and the print is made.** The merge plan has "P10.7f done" (the next free number; re-read the file's end), and the tracker is current.
+1. **The engine** gives the study's top 3, and the pace orders the offers and the asks.
+2. **The four moments** offer with their reasons and accept in one tap.
+3. **The in-tour asks** ask once at a pause and set the setting; Settings shows it.
+4. **The places carry their articles**, and the gate is Economic too.
+5. **The tests are green alone, the core tier ran and the print is made.** The merge plan has "P10.7g done" (the next free number; re-read the file's end), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
@@ -127,6 +137,59 @@ Send ONE final report:
 - the time;
 - one commit message.
 
+### FULL fold-ins (the Architect's triage of the 2026-11-27 FULL, item 167)
+The FULL tier ran from 23:30 on 2026-11-27 to 04:01 (271 min). It ran at 79e989d with P10.7f still in progress in the tree, and 41 files failed. The Architect then reran those 41 alone at 8cfb558, after the 70 lines were rendered:
+- **Green alone:** test10p, test10q, test9f, test9x, test13w and test13x.
+- **Still red:** the rest, listed below with the Architect's reading.
+
+**How to work through them:**
+- For each file, decide whether the test is **stale** or the code has a **real regression**:
+  - **stale** means the design moved on: rewrite the check to today's design, citing the call;
+  - **real** means a regression: fix the code.
+- Timebox this to about a quarter of the round. Hand the rest off in the tracker by name.
+- Never weaken a check just to make it green.
+- Run each file alone, once your own work is done and before the core tier.
+
+1. **Stale: Sonia · Raquel is no longer offered (call 161 e).**
+   - test10m: [every], plus [keep] ×3. Use a complete stand-in set, as test10q and test9x do.
+   - test9da: Sonia offered.
+   - test10n: [offer] and [composed]. Check what [offer] still expects beyond Ryan · Duarte 1885/1885 plus the device.
+2. **Stale: names, counts and retired features:**
+   - test11m: the bar's last tab is "Depth", not "Visit length". Use today's name.
+   - test11n: "⚠ 109 empty" instead of "⚠ 1 empty". Make the test's own empty cell the only one, or count relative to the base.
+   - test12f: Related's Picked by hand is now Linked places (P10.7f).
+   - test13f: the album's stamps are now medals; You says Stamps.
+   - test8u: the console's scene counts (the new sg_* and md_* scenes).
+   - test10y [todo]: node 6.2 has no TODO lines. Add them, or drop it from the planned nodes if it is built.
+   - test12b: a media record that does not resolve. Name it.
+   - test9b: the live ElevenLabs answer (network). Mark it as needing the network and leave it out of the tiers' expected greens.
+3. **Real (probably): rows with no demo.**
+   - `D.app.depth.extraLevels` and `D.app.depth.extraImp` have no demo.
+   - Affected: test9db ×3, test9ea, test9n ×2, test9dc (crash at a null scrollIntoView, probably the same rows).
+   - Give the rows their demos.
+4. **Real (probably): the tags and Shown.**
+   - test11s (10 fails, then a timeout), test11t (5, then a timeout), test12g [inplace], test8l (Fun in the block's Shown, then a timeout), test11u [varies] ×2.
+   - The block's Shown foldout and the tag migration (`{len, aud}`) disagree with these tests since P10.7c/d's Depth and visit-length work. Find out which side moved.
+5. **Real (probably): routes and the strip.**
+   - test12x: wt_flex, "tapping Castle hill did not hold the route", then a null `.state`.
+   - test12z: the mini-map strip Off/Auto and Rest, then a null `.phase`.
+   - test13b: a null `.state`.
+   - test8p: a route's numbered pins; "I can't see any point of the wall right now".
+   - test12r: tw_spot "the spotlight or the balloon's fixes are not all there".
+6. **Real (probably): the tour's words and minutes.**
+   - test9t ×6 ([teaser], [minutes], [intro], [short], [length], [article]) and test9u ×2 ([deep], [minutes]).
+   - The tour's minutes or its intro lines changed. Note that [article] overlaps this round's articles.
+7. **Others to read:**
+   - test10x: 3.3.1 `pl:keywords` is drawn 129 times on 3.1. That is real: a row drawn on the wrong node.
+   - test10h: Glass = Solid.
+   - test12m: celebrate/shrug hooks (the medals' stickers?).
+   - test9s: the ✦ menu's list is 35 px into the notch at 712.
+   - test9i: [ratio] and [x10]; "Expert · Normal" is now the depth's name.
+   - test8n: a shorter window's frame, 730 instead of 844.
+   - test11q and test11v: click timeouts.
+8. **Known, leave as is:**
+   - test10c [http]: the page is 5.37 MB, over the test's 5 MB. Raise the bound to 8 MB (no size work in the prototype; call 161 e).
+   - test11l: the 48 combinations' signatures. Re-baseline them only if your change explains them.
 ## `DO THIS IN 2 MAIN STEPS: PLAN AND ACT`
 ## `STEP 1 - PLAN`
 Before you start executing and implementing things, perform a critical review of the project on disk, and prepare a granular blueprint for the given tasks to be done. For that do the following: 
