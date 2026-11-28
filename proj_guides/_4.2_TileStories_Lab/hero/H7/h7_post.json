@@ -1,0 +1,138 @@
+{
+ "box_lab_px": [
+  560.0,
+  546.25,
+  1000.0,
+  793.75
+ ],
+ "px_per_lab_px": 4,
+ "size_px": [
+  1760,
+  990
+ ],
+ "wall_palette_dE_self": 6.54,
+ "wall_joint_px": 10411,
+ "wall_grid_kept_6px_self": 0.318,
+ "act3": {
+  "vista_terreiro": {
+   "file": "H7/act3_vista_terreiro.jpg",
+   "from": "H7/sources/a3_vista_terreiro.jpg",
+   "crop_src_px": [
+    77,
+    0,
+    1843,
+    993
+   ],
+   "kind": "library",
+   "palette_dE_to_wall": 6.32
+  },
+  "illustration_1862": {
+   "file": "H7/act3_illustration_1862.jpg",
+   "from": "H7/sources/a3_illustration_1862.jpg",
+   "crop_src_px": [
+    0,
+    185,
+    1190,
+    854
+   ],
+   "kind": "library",
+   "palette_dE_to_wall": 6.23
+  },
+  "festejos_1858": {
+   "file": "H7/act3_festejos_1858.jpg",
+   "from": "H7/sources/a3_festejos_1858.jpg",
+   "crop_src_px": [
+    0,
+    6,
+    625,
+    358
+   ],
+   "kind": "library",
+   "palette_dE_to_wall": 6.07
+  },
+  "plan_1756": {
+   "file": "H7/act3_plan_1756.jpg",
+   "from": "H7/sources/a3_plan_1756.jpg",
+   "crop_src_px": [
+    518,
+    621,
+    1498,
+    1172
+   ],
+   "kind": "library",
+   "palette_dE_to_wall": 6.33
+  },
+  "arrival_statue_1775": {
+   "file": "H7/act3_arrival_statue_1775.jpg",
+   "from": "H7/sources/a3_arrival_statue_1775.jpg",
+   "crop_src_px": [
+    103,
+    307,
+    1652,
+    1178
+   ],
+   "kind": "library",
+   "palette_dE_to_wall": 6.11
+  },
+  "ai_take1": {
+   "file": "H7/act3_ai_take1.jpg",
+   "from": "H7/takes/act3_ai_take1.jpg",
+   "kind": "ai",
+   "palette_dE_to_wall": 5.58,
+   "raw_palette_dE_to_wall": 6.46,
+   "wall_grid_kept_6px": 0.127
+  },
+  "ai_take2": {
+   "file": "H7/act3_ai_take2.jpg",
+   "from": "H7/takes/act3_ai_take2.jpg",
+   "kind": "ai",
+   "palette_dE_to_wall": 5.87,
+   "raw_palette_dE_to_wall": 6.45,
+   "wall_grid_kept_6px": 0.026
+  }
+ },
+ "act4": {
+  "today_halun_9656": {
+   "file": "H7/act4_today_halun_9656.jpg",
+   "from": "H7/sources/a4_today_halun_9656.jpg",
+   "crop_src_px": [
+    0,
+    362,
+    2304,
+    1658
+   ]
+  },
+  "today_halun_9660": {
+   "file": "H7/act4_today_halun_9660.jpg",
+   "from": "H7/sources/a4_today_halun_9660.jpg",
+   "crop_src_px": [
+    0,
+    692,
+    2688,
+    2204
+   ]
+  },
+  "today_simoes_2010": {
+   "file": "H7/act4_today_simoes_2010.jpg",
+   "from": "H7/sources/a4_today_simoes_2010.jpg",
+   "crop_src_px": [
+    0,
+    461,
+    998,
+    1022
+   ]
+  }
+ },
+ "contact": {
+  "file": "H7/contact.png",
+  "size_px": [
+   2080,
+   2838
+  ],
+  "picks": {
+   "act3": "ai_take1",
+   "act3_library": "vista_terreiro",
+   "act4": "today_halun_9656"
+  }
+ }
+}

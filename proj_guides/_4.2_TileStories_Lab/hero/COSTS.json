@@ -886,8 +886,96 @@
    "note": "start = end = the quay frame, 5 s, audio off; fal bills by its listed price (no usage in the response): the estimate is the cost",
    "seconds_waited": 88.4,
    "request_id": "01a221fa-9f57-75b2-aa68-15ba893dd431"
+  },
+  {
+   "n": 28,
+   "run": "3",
+   "hero": "H7 act3",
+   "take": 1,
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.04,
+   "cost_usd": 0.0414,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T12:35:29",
+   "ended": "2026-11-28T12:35:58",
+   "status": "ok",
+   "note": "act 3, the palace crop alone",
+   "seconds_waited": 29.7,
+   "usage": {
+    "promptTokenCount": 1281,
+    "candidatesTokenCount": 1920,
+    "totalTokenCount": 3980,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 161
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 779,
+    "serviceTier": "standard"
+   },
+   "bytes": 977735
+  },
+  {
+   "n": 29,
+   "run": "3",
+   "hero": "H7 act3",
+   "take": 2,
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.04,
+   "cost_usd": 0.0428,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T12:36:04",
+   "ended": "2026-11-28T12:36:28",
+   "status": "ok",
+   "note": "act 3, the palace crop + a3_vista_terreiro as the layout reference",
+   "seconds_waited": 23.5,
+   "usage": {
+    "promptTokenCount": 2432,
+    "candidatesTokenCount": 1727,
+    "totalTokenCount": 4904,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 192
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 2240
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 745,
+    "serviceTier": "standard"
+   },
+   "bytes": 1060830
   }
  ],
- "total_usd": 2.9929,
+ "total_usd": 3.0771,
  "total_eleven_credits": 1320
 }

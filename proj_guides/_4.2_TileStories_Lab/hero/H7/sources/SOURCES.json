@@ -1,0 +1,174 @@
+{
+ "what": "H7 library candidates for E3 acts 3 (the Pombaline rebuilding) and 4 (today), from Wikimedia Commons, 2026-11-28. Commons served thumbnails (1920 px, 3840 px for the 2025 photos); full-size originals were refused to the script (HTTP 429). The prototype may use any image (inputRights prototype); the licences and credits are recorded for later.",
+ "made": "2026-11-28",
+ "files": [
+  {
+   "file": "H7/sources/a3_vista_terreiro.jpg",
+   "act": "act3",
+   "title": "Vista do Terreiro do Paço, séc. XVIII.png",
+   "url": "https://commons.wikimedia.org/wiki/File:Vista_do_Terreiro_do_Pa%C3%A7o,_s%C3%A9c._XVIII.png",
+   "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Vista_do_Terreiro_do_Pa%C3%A7o%2C_s%C3%A9c._XVIII.png/1920px-Vista_do_Terreiro_do_Pa%C3%A7o%2C_s%C3%A9c._XVIII.png",
+   "author": "Unknown author",
+   "date": "18th century",
+   "licence": "Public domain",
+   "credit": "Unknown author, 18th century. Public domain, via Wikimedia Commons",
+   "holder_or_source": "Palácio do Correio Velho",
+   "size_px": [
+    1920,
+    1006
+   ],
+   "original_px": [
+    2072,
+    1086
+   ],
+   "note": "oil painting; Commons dates it '18th century' and calls it an imagined view; the steamship in it points to the mid-19th century. It shows the square as first planned, with domed corner towers (never built so) and the arch"
+  },
+  {
+   "file": "H7/sources/a3_illustration_1862.jpg",
+   "act": "act3",
+   "title": "L'Illustration 1862 gravure L'Avènement du Roi de Portugal.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:L%27Illustration_1862_gravure_L%27Av%C3%A8nement_du_Roi_de_Portugal.jpg",
+   "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/L%27Illustration_1862_gravure_L%27Av%C3%A8nement_du_Roi_de_Portugal.jpg/1920px-L%27Illustration_1862_gravure_L%27Av%C3%A8nement_du_Roi_de_Portugal.jpg",
+   "author": "Godefroy Durand",
+   "date": "1862 (L'Illustration, January 1862, p. 33)",
+   "licence": "Public domain",
+   "credit": "Godefroy Durand, 1862. Public domain, via Wikimedia Commons",
+   "holder_or_source": "L'Illustration, Journal Universel, janvier 1862 p 33, scan Havang(nl)",
+   "size_px": [
+    1920,
+    1420
+   ],
+   "original_px": [
+    5702,
+    4216
+   ],
+   "note": "wood engraving by Godefroy Durand after a photograph by M. A. Fillon: the acclamation of King Luís I on the square"
+  },
+  {
+   "file": "H7/sources/a3_festejos_1858.jpg",
+   "act": "act3",
+   "title": "Festejos do casamento de Dom Pedro V, gravura, 1858.png",
+   "url": "https://commons.wikimedia.org/wiki/File:Festejos_do_casamento_de_Dom_Pedro_V,_gravura,_1858.png",
+   "downloaded_from": "https://upload.wikimedia.org/wikipedia/commons/9/95/Festejos_do_casamento_de_Dom_Pedro_V%2C_gravura%2C_1858.png",
+   "author": "Unknown author",
+   "date": "1858",
+   "licence": "Public domain",
+   "credit": "Unknown author, 1858. Public domain, via Wikimedia Commons",
+   "holder_or_source": "Arquivo Municipal de Lisboa",
+   "size_px": [
+    635,
+    369
+   ],
+   "original_px": [
+    635,
+    369
+   ],
+   "note": "engraving, 1858: the wedding festivities of King Pedro V on the square (arcades, the statue); a small scan (635 px)"
+  },
+  {
+   "file": "H7/sources/a3_plan_1756.jpg",
+   "act": "act3",
+   "title": "Pombaline Baixa Lisbon map 1756.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Pombaline_Baixa_Lisbon_map_1756.jpg",
+   "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Pombaline_Baixa_Lisbon_map_1756.jpg/1920px-Pombaline_Baixa_Lisbon_map_1756.jpg",
+   "author": "Eugénio dos Santos (1711-1760) and Carlos Mardel (1696-1763)",
+   "date": "1756",
+   "licence": "Public domain",
+   "credit": "Eugénio dos Santos (1711-1760) and Carlos Mardel (1696-1763), 1756. Public domain, via Wikimedia Commons",
+   "holder_or_source": "revistadiagonal",
+   "size_px": [
+    1920,
+    1242
+   ],
+   "original_px": [
+    3732,
+    2414
+   ],
+   "note": "the Eugénio dos Santos and Carlos Mardel rebuilding plan (Planta n.º 2), 1756: the Baixa's grid and the Praça do Comércio, seen from above"
+  },
+  {
+   "file": "H7/sources/a3_arrival_statue_1775.jpg",
+   "act": "act3",
+   "title": "Chegada da estátua de D. José ao Terreiro do Paço, 1775.png",
+   "url": "https://commons.wikimedia.org/wiki/File:Chegada_da_est%C3%A1tua_de_D._Jos%C3%A9_ao_Terreiro_do_Pa%C3%A7o,_1775.png",
+   "downloaded_from": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Chegada_da_est%C3%A1tua_de_D._Jos%C3%A9_ao_Terreiro_do_Pa%C3%A7o%2C_1775.png",
+   "author": "António da Rocha",
+   "date": "1775-05-25",
+   "licence": "Public domain",
+   "credit": "António da Rocha, 1775-05-25. Public domain, via Wikimedia Commons",
+   "holder_or_source": "Museu Nacional de Arte Antiga",
+   "size_px": [
+    1721,
+    2048
+   ],
+   "original_px": [
+    1721,
+    2048
+   ],
+   "note": "pen and wash drawing, 1775: the equestrian statue arrives on the square, the new arcades behind (a close view, not the river front)"
+  },
+  {
+   "file": "H7/sources/a4_today_halun_9656.jpg",
+   "act": "act4",
+   "title": "View of Praça do Comércio from the Tagus River in Lisbon, 20250604 2038 9656.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:View_of_Pra%C3%A7a_do_Com%C3%A9rcio_from_the_Tagus_River_in_Lisbon,_20250604_2038_9656.jpg",
+   "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/View_of_Pra%C3%A7a_do_Com%C3%A9rcio_from_the_Tagus_River_in_Lisbon%2C_20250604_2038_9656.jpg/3840px-View_of_Pra%C3%A7a_do_Com%C3%A9rcio_from_the_Tagus_River_in_Lisbon%2C_20250604_2038_9656.jpg",
+   "author": "Jakub Hałun",
+   "date": "2025-06-04 20:38:24",
+   "licence": "CC BY 4.0",
+   "credit": "Photo: Jakub Hałun, CC BY 4.0, via Wikimedia Commons",
+   "holder_or_source": "Own work",
+   "size_px": [
+    3840,
+    1808
+   ],
+   "original_px": [
+    5852,
+    2755
+   ],
+   "note": "photo from the Tagus, 2025-06-04: the arch, the statue, the east wing"
+  },
+  {
+   "file": "H7/sources/a4_today_halun_9660.jpg",
+   "act": "act4",
+   "title": "View of Praça do Comércio from the Tagus River in Lisbon, 20250604 2038 9660.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:View_of_Pra%C3%A7a_do_Com%C3%A9rcio_from_the_Tagus_River_in_Lisbon,_20250604_2038_9660.jpg",
+   "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/View_of_Pra%C3%A7a_do_Com%C3%A9rcio_from_the_Tagus_River_in_Lisbon%2C_20250604_2038_9660.jpg/3840px-View_of_Pra%C3%A7a_do_Com%C3%A9rcio_from_the_Tagus_River_in_Lisbon%2C_20250604_2038_9660.jpg",
+   "author": "Jakub Hałun",
+   "date": "2025-06-04 20:38:37",
+   "licence": "CC BY 4.0",
+   "credit": "Photo: Jakub Hałun, CC BY 4.0, via Wikimedia Commons",
+   "holder_or_source": "Own work",
+   "size_px": [
+    3840,
+    2564
+   ],
+   "original_px": [
+    4984,
+    3328
+   ],
+   "note": "photo from the Tagus, 2025-06-04: the same view, more water below"
+  },
+  {
+   "file": "H7/sources/a4_today_simoes_2010.jpg",
+   "act": "act4",
+   "title": "\"Terreiro do Paço\" seen from the river (4487596196).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:%22Terreiro_do_Pa%C3%A7o%22_seen_from_the_river_(4487596196).jpg",
+   "downloaded_from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/%22Terreiro_do_Pa%C3%A7o%22_seen_from_the_river_%284487596196%29.jpg/1920px-%22Terreiro_do_Pa%C3%A7o%22_seen_from_the_river_%284487596196%29.jpg",
+   "author": "Pedro Ribeiro Simões from Lisboa, Portugal",
+   "date": "2010-04-03 18:46",
+   "licence": "CC BY 2.0",
+   "credit": "Photo: Pedro Ribeiro Simões from Lisboa, Portugal, CC BY 2.0, via Wikimedia Commons",
+   "holder_or_source": "\"Terreiro do Paço\" seen from the river",
+   "size_px": [
+    1920,
+    1071
+   ],
+   "original_px": [
+    3615,
+    2016
+   ],
+   "note": "photo from the Tagus, 2010-04-03: the whole river front, the square low in the frame, warm evening light"
+  }
+ ]
+}

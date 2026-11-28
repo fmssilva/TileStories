@@ -1,0 +1,677 @@
+{
+ "asset": "H7 · the city through time at the palace's region (E3 acts 3 and 4): library sources fitted by code + 2 AI drafts of act 3",
+ "status": "drafts for the developer's pick; no final made (the drafts-only rule, call 174 d)",
+ "made": "2026-11-28",
+ "region": {
+  "box_lab_px": [
+   560.0,
+   546.25,
+   1000.0,
+   793.75
+  ],
+  "box_wall_units": [
+   280,
+   273.125,
+   500,
+   396.875
+  ],
+  "size_px": [
+   1760,
+   990
+  ],
+  "px_per_lab_px": 4,
+  "from": "H6's palace crop (H6/inputs/h6_palace_mosaic.jpg; H3's palace layer band, Lab y 596-724, lies inside it)"
+ },
+ "act3": {
+  "pick": {
+   "file": "H7/act3_ai_take1.jpg",
+   "why": "the most striking on the wall: the panel itself seems rebuilt. It keeps the region's tile grid, the crack and the panel's brush, and paints the Pombaline square in their place (arcaded wings, the arch, the statue, the quay steps). The joints line up by eye (the joint detector finds 13 % of the traced grid within 6 px, against 32 % on the wall itself); palette dE 5.58 to the wall's palette (the wall's own 6.54)",
+   "record": {
+    "id": "h7_act3_ai_take1",
+    "kind": "picture",
+    "role": "repaint",
+    "name": "The rebuilt Pombaline square (an AI draft)",
+    "file": "hero/H7/act3_ai_take1.jpg",
+    "home": "pois/ribeira_palace",
+    "review": "draft",
+    "tier": "full",
+    "fits": {
+     "wall": "lisbon_1755",
+     "box": [
+      280,
+      273.125,
+      500,
+      396.875
+     ],
+     "grout": true
+    },
+    "make": {
+     "how": "generate",
+     "tool": "Gemini API",
+     "model": "gemini-nano-banana-2.1",
+     "version": "2.1",
+     "inputs": [
+      "media:wall_photo"
+     ],
+     "takes": 2,
+     "picked": 1,
+     "cost": {
+      "usd": 0.0414
+     },
+     "when": "2026-11",
+     "steps": [
+      "Nano Banana 2.1 at 1K (1376 x 768) on the palace crop",
+      "resized to 1760 x 990",
+      "chroma lock: a and b pulled 70 % onto the wall's cobalt axis",
+      "grout overlay on top (H7/palace_grout_overlay.png)"
+     ],
+     "raw": "hero/H7/takes/act3_ai_take1.jpg",
+     "prompt": "the palace crop alone; the rebuilt Pombaline square from the river (arcaded wings, the arch, the statue, the quay), the tile grid kept, cobalt on tin-white (full text in scripts/h7_ai.py)"
+    },
+    "evidence": {
+     "kind": "reconstruction",
+     "sure": "low",
+     "how": "an AI draft of the rebuilt Pombaline square on the panel: the historian checks it"
+    },
+    "inputRights": "prototype",
+    "fallback": "look:the Repaint palette swap on the grid",
+    "source": {
+     "by": "Generated for TileStories",
+     "from": "Gemini API (Nano Banana 2.1)",
+     "url": ""
+    },
+    "licence": "Google Gemini API terms (to be checked for commercial use)",
+    "credit": "Image: Google Gemini (AI), draft",
+    "label": "Reconstruction · AI"
+   }
+  },
+  "library_pick": {
+   "file": "H7/act3_vista_terreiro.jpg",
+   "why": "the best library view, and free: frontal from the river like the panel, the whole arcaded square, the arch and the domed towers of the first plan. Recoloured by code it reads as cobalt on white under the wall's grout, but flatter and greyer than the AI draft (its sky and water become mid-tones), and not the panel's brush",
+   "record": {
+    "id": "h7_act3_vista_terreiro",
+    "kind": "picture",
+    "role": "repaint",
+    "name": "The rebuilt square, after an old painting (a reconstruction, draft)",
+    "file": "hero/H7/act3_vista_terreiro.jpg",
+    "home": "pois/ribeira_palace",
+    "review": "draft",
+    "tier": "full",
+    "fits": {
+     "wall": "lisbon_1755",
+     "box": [
+      280,
+      273.125,
+      500,
+      396.875
+     ],
+     "grout": true
+    },
+    "make": {
+     "how": "stock",
+     "tool": "Wikimedia Commons + code (scripts/h7_post.py)",
+     "takes": 1,
+     "picked": 1,
+     "cost": {
+      "usd": 0
+     },
+     "when": "2026-11",
+     "steps": [
+      "crop: a hand-picked 16:9 box in the source (frontal, the square's buildings in the region's middle band)",
+      "palette lock: edge-keeping smooth, CLAHE, tones 65 % by lightness rank + 35 % stretch, four soft steps, each the wall's own colour at that rank",
+      "glaze: the wall's white level over ~1 tile, +-4 %",
+      "grout: H4's joints + H3's traced grid, one RGBA overlay (H7/palace_grout_overlay.png) on top"
+     ],
+     "crop_src_px": [
+      77,
+      0,
+      1843,
+      993
+     ]
+    },
+    "evidence": {
+     "kind": "reconstruction",
+     "sure": "low",
+     "how": "oil painting; Commons dates it '18th century' and calls it an imagined view; the steamship in it points to the mid-19th century. It shows the square as first planned, with domed corner towers (never built so) and the arch; recoloured by code: the historian checks it"
+    },
+    "inputRights": "prototype",
+    "fallback": "look:the Repaint palette swap on the grid",
+    "source": {
+     "by": "Unknown author",
+     "from": "Wikimedia Commons",
+     "url": "https://commons.wikimedia.org/wiki/File:Vista_do_Terreiro_do_Pa%C3%A7o,_s%C3%A9c._XVIII.png"
+    },
+    "licence": "Public domain",
+    "credit": "Unknown author, 18th century. Public domain, via Wikimedia Commons",
+    "label": "Reconstruction"
+   }
+  },
+  "alternatives": [
+   {
+    "file": "H7/act3_ai_take2.jpg",
+    "why_not": "striking (the Vista's layout drawn as azulejo: domes, ships) but it draws its own finer tile grid, so the wall's grout doubles it (grid kept 3 %)",
+    "record": {
+     "id": "h7_act3_ai_take2",
+     "kind": "picture",
+     "role": "repaint",
+     "name": "The rebuilt square, after the Vista (an AI draft)",
+     "file": "hero/H7/act3_ai_take2.jpg",
+     "home": "pois/ribeira_palace",
+     "review": "draft",
+     "tier": "full",
+     "fits": {
+      "wall": "lisbon_1755",
+      "box": [
+       280,
+       273.125,
+       500,
+       396.875
+      ],
+      "grout": true
+     },
+     "make": {
+      "how": "generate",
+      "tool": "Gemini API",
+      "model": "gemini-nano-banana-2.1",
+      "version": "2.1",
+      "inputs": [
+       "media:wall_photo",
+       "media:h7_act3_vista_terreiro"
+      ],
+      "takes": 2,
+      "picked": 2,
+      "cost": {
+       "usd": 0.0428
+      },
+      "when": "2026-11",
+      "steps": [
+       "Nano Banana 2.1 at 1K (1376 x 768) on the palace crop",
+       "resized to 1760 x 990",
+       "chroma lock: a and b pulled 70 % onto the wall's cobalt axis",
+       "grout overlay on top (H7/palace_grout_overlay.png)"
+      ],
+      "raw": "hero/H7/takes/act3_ai_take2.jpg",
+      "prompt": "the palace crop + H7/sources/a3_vista_terreiro.jpg as the layout reference; the same prompt"
+     },
+     "evidence": {
+      "kind": "reconstruction",
+      "sure": "low",
+      "how": "an AI draft of the rebuilt Pombaline square on the panel: the historian checks it"
+     },
+     "inputRights": "prototype",
+     "fallback": "look:the Repaint palette swap on the grid",
+     "source": {
+      "by": "Generated for TileStories",
+      "from": "Gemini API (Nano Banana 2.1)",
+      "url": ""
+     },
+     "licence": "Google Gemini API terms (to be checked for commercial use)",
+     "credit": "Image: Google Gemini (AI), draft",
+     "label": "Reconstruction · AI"
+    }
+   },
+   {
+    "file": "H7/act3_illustration_1862.jpg",
+    "why_not": "a rich engraving (the statue, the arcades, the river) but oblique and crowded with the 1862 ceremony",
+    "record": {
+     "id": "h7_act3_illustration_1862",
+     "kind": "picture",
+     "role": "repaint",
+     "name": "The square in 1862, from L'Illustration (a reconstruction, draft)",
+     "file": "hero/H7/act3_illustration_1862.jpg",
+     "home": "pois/ribeira_palace",
+     "review": "draft",
+     "tier": "full",
+     "fits": {
+      "wall": "lisbon_1755",
+      "box": [
+       280,
+       273.125,
+       500,
+       396.875
+      ],
+      "grout": true
+     },
+     "make": {
+      "how": "stock",
+      "tool": "Wikimedia Commons + code (scripts/h7_post.py)",
+      "takes": 1,
+      "picked": 1,
+      "cost": {
+       "usd": 0
+      },
+      "when": "2026-11",
+      "steps": [
+       "crop: a hand-picked 16:9 box in the source (frontal, the square's buildings in the region's middle band)",
+       "palette lock: edge-keeping smooth, CLAHE, tones 65 % by lightness rank + 35 % stretch, four soft steps, each the wall's own colour at that rank",
+       "glaze: the wall's white level over ~1 tile, +-4 %",
+       "grout: H4's joints + H3's traced grid, one RGBA overlay (H7/palace_grout_overlay.png) on top"
+      ],
+      "crop_src_px": [
+       0,
+       185,
+       1190,
+       854
+      ]
+     },
+     "evidence": {
+      "kind": "reconstruction",
+      "sure": "low",
+      "how": "wood engraving by Godefroy Durand after a photograph by M. A. Fillon: the acclamation of King Luís I on the square; recoloured by code: the historian checks it"
+     },
+     "inputRights": "prototype",
+     "fallback": "look:the Repaint palette swap on the grid",
+     "source": {
+      "by": "Godefroy Durand",
+      "from": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:L%27Illustration_1862_gravure_L%27Av%C3%A8nement_du_Roi_de_Portugal.jpg"
+     },
+     "licence": "Public domain",
+     "credit": "Godefroy Durand, 1862. Public domain, via Wikimedia Commons",
+     "label": "Reconstruction"
+    }
+   },
+   {
+    "file": "H7/act3_festejos_1858.jpg",
+    "why_not": "the east wing and the statue, but a small scan (635 px) and half sky",
+    "record": {
+     "id": "h7_act3_festejos_1858",
+     "kind": "picture",
+     "role": "repaint",
+     "name": "The square in 1858 (a reconstruction, draft)",
+     "file": "hero/H7/act3_festejos_1858.jpg",
+     "home": "pois/ribeira_palace",
+     "review": "draft",
+     "tier": "full",
+     "fits": {
+      "wall": "lisbon_1755",
+      "box": [
+       280,
+       273.125,
+       500,
+       396.875
+      ],
+      "grout": true
+     },
+     "make": {
+      "how": "stock",
+      "tool": "Wikimedia Commons + code (scripts/h7_post.py)",
+      "takes": 1,
+      "picked": 1,
+      "cost": {
+       "usd": 0
+      },
+      "when": "2026-11",
+      "steps": [
+       "crop: a hand-picked 16:9 box in the source (frontal, the square's buildings in the region's middle band)",
+       "palette lock: edge-keeping smooth, CLAHE, tones 65 % by lightness rank + 35 % stretch, four soft steps, each the wall's own colour at that rank",
+       "glaze: the wall's white level over ~1 tile, +-4 %",
+       "grout: H4's joints + H3's traced grid, one RGBA overlay (H7/palace_grout_overlay.png) on top"
+      ],
+      "crop_src_px": [
+       0,
+       6,
+       625,
+       358
+      ]
+     },
+     "evidence": {
+      "kind": "reconstruction",
+      "sure": "low",
+      "how": "engraving, 1858: the wedding festivities of King Pedro V on the square (arcades, the statue); a small scan (635 px); recoloured by code: the historian checks it"
+     },
+     "inputRights": "prototype",
+     "fallback": "look:the Repaint palette swap on the grid",
+     "source": {
+      "by": "Unknown author",
+      "from": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Festejos_do_casamento_de_Dom_Pedro_V,_gravura,_1858.png"
+     },
+     "licence": "Public domain",
+     "credit": "Unknown author, 1858. Public domain, via Wikimedia Commons",
+     "label": "Reconstruction"
+    }
+   },
+   {
+    "file": "H7/act3_plan_1756.jpg",
+    "why_not": "the Eugénio dos Santos and Carlos Mardel plan: the true 'the grid rises' story, but a map from above, not a view; better for How we know or an overlay than for the repaint",
+    "record": {
+     "id": "h7_act3_plan_1756",
+     "kind": "picture",
+     "role": "repaint",
+     "name": "The 1756 rebuilding plan (Eugénio dos Santos, Carlos Mardel)",
+     "file": "hero/H7/act3_plan_1756.jpg",
+     "home": "pois/ribeira_palace",
+     "review": "draft",
+     "tier": "full",
+     "fits": {
+      "wall": "lisbon_1755",
+      "box": [
+       280,
+       273.125,
+       500,
+       396.875
+      ],
+      "grout": true
+     },
+     "make": {
+      "how": "stock",
+      "tool": "Wikimedia Commons + code (scripts/h7_post.py)",
+      "takes": 1,
+      "picked": 1,
+      "cost": {
+       "usd": 0
+      },
+      "when": "2026-11",
+      "steps": [
+       "crop: a hand-picked 16:9 box in the source (frontal, the square's buildings in the region's middle band)",
+       "palette lock: edge-keeping smooth, CLAHE, tones 65 % by lightness rank + 35 % stretch, four soft steps, each the wall's own colour at that rank",
+       "glaze: the wall's white level over ~1 tile, +-4 %",
+       "grout: H4's joints + H3's traced grid, one RGBA overlay (H7/palace_grout_overlay.png) on top"
+      ],
+      "crop_src_px": [
+       518,
+       621,
+       1498,
+       1172
+      ]
+     },
+     "evidence": {
+      "kind": "reconstruction",
+      "sure": "low",
+      "how": "the Eugénio dos Santos and Carlos Mardel rebuilding plan (Planta n.º 2), 1756: the Baixa's grid and the Praça do Comércio, seen from above; recoloured by code: the historian checks it"
+     },
+     "inputRights": "prototype",
+     "fallback": "look:the Repaint palette swap on the grid",
+     "source": {
+      "by": "Eugénio dos Santos (1711-1760) and Carlos Mardel (1696-1763)",
+      "from": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Pombaline_Baixa_Lisbon_map_1756.jpg"
+     },
+     "licence": "Public domain",
+     "credit": "Eugénio dos Santos (1711-1760) and Carlos Mardel (1696-1763), 1756. Public domain, via Wikimedia Commons",
+     "label": "Reconstruction"
+    }
+   },
+   {
+    "file": "H7/act3_arrival_statue_1775.jpg",
+    "why_not": "an eyewitness drawing of the new arcades in 1775, but a close view of one front with the statue's red cart, not the river front",
+    "record": {
+     "id": "h7_act3_arrival_statue_1775",
+     "kind": "picture",
+     "role": "repaint",
+     "name": "The statue arrives, 1775 (a reconstruction, draft)",
+     "file": "hero/H7/act3_arrival_statue_1775.jpg",
+     "home": "pois/ribeira_palace",
+     "review": "draft",
+     "tier": "full",
+     "fits": {
+      "wall": "lisbon_1755",
+      "box": [
+       280,
+       273.125,
+       500,
+       396.875
+      ],
+      "grout": true
+     },
+     "make": {
+      "how": "stock",
+      "tool": "Wikimedia Commons + code (scripts/h7_post.py)",
+      "takes": 1,
+      "picked": 1,
+      "cost": {
+       "usd": 0
+      },
+      "when": "2026-11",
+      "steps": [
+       "crop: a hand-picked 16:9 box in the source (frontal, the square's buildings in the region's middle band)",
+       "palette lock: edge-keeping smooth, CLAHE, tones 65 % by lightness rank + 35 % stretch, four soft steps, each the wall's own colour at that rank",
+       "glaze: the wall's white level over ~1 tile, +-4 %",
+       "grout: H4's joints + H3's traced grid, one RGBA overlay (H7/palace_grout_overlay.png) on top"
+      ],
+      "crop_src_px": [
+       103,
+       307,
+       1652,
+       1178
+      ]
+     },
+     "evidence": {
+      "kind": "reconstruction",
+      "sure": "low",
+      "how": "pen and wash drawing, 1775: the equestrian statue arrives on the square, the new arcades behind (a close view, not the river front); recoloured by code: the historian checks it"
+     },
+     "inputRights": "prototype",
+     "fallback": "look:the Repaint palette swap on the grid",
+     "source": {
+      "by": "António da Rocha",
+      "from": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Chegada_da_est%C3%A1tua_de_D._Jos%C3%A9_ao_Terreiro_do_Pa%C3%A7o,_1775.png"
+     },
+     "licence": "Public domain",
+     "credit": "António da Rocha, 1775-05-25. Public domain, via Wikimedia Commons",
+     "label": "Reconstruction"
+    }
+   }
+  ]
+ },
+ "act4": {
+  "pick": {
+   "file": "H7/act4_today_halun_9656.jpg",
+   "why": "the sharpest frontal view from the river (a 3840 px source): the arch, the statue and the arcaded wings fill the box at about act 3's framing, so the crossfade reads as the same place 250 years on",
+   "record": {
+    "id": "h7_act4_today_halun_9656",
+    "kind": "picture",
+    "role": "keyframe",
+    "name": "Today's river front (a photo)",
+    "file": "hero/H7/act4_today_halun_9656.jpg",
+    "home": "pois/ribeira_palace",
+    "review": "draft",
+    "tier": "full",
+    "fits": {
+     "wall": "lisbon_1755",
+     "box": [
+      280,
+      273.125,
+      500,
+      396.875
+     ],
+     "grout": false,
+     "blend": "crossfade"
+    },
+    "make": {
+     "how": "stock",
+     "tool": "Wikimedia Commons + code (scripts/h7_post.py)",
+     "takes": 1,
+     "picked": 1,
+     "cost": {
+      "usd": 0
+     },
+     "when": "2026-11",
+     "steps": [
+      "crop: 16:9, the arch and the arcades in the box",
+      "a gentle grade: saturation 0.88, a soft S-curve, the white point 25 % toward the wall's glaze"
+     ],
+     "crop_src_px": [
+      0,
+      362,
+      2304,
+      1658
+     ]
+    },
+    "evidence": {
+     "kind": "photo",
+     "sure": "high",
+     "how": "photo from the Tagus, 2025-06-04: the arch, the statue, the east wing"
+    },
+    "inputRights": "prototype",
+    "fallback": "",
+    "source": {
+     "by": "Jakub Hałun",
+     "from": "Wikimedia Commons",
+     "url": "https://commons.wikimedia.org/wiki/File:View_of_Pra%C3%A7a_do_Com%C3%A9rcio_from_the_Tagus_River_in_Lisbon,_20250604_2038_9656.jpg"
+    },
+    "licence": "CC BY 4.0",
+    "credit": "Photo: Jakub Hałun, CC BY 4.0, via Wikimedia Commons",
+    "label": "Today · photo"
+   }
+  },
+  "alternatives": [
+   {
+    "file": "H7/act4_today_halun_9660.jpg",
+    "why_not": "the same view, with more water and a duller light",
+    "record": {
+     "id": "h7_act4_today_halun_9660",
+     "kind": "picture",
+     "role": "keyframe",
+     "name": "Today's river front (a photo, wider)",
+     "file": "hero/H7/act4_today_halun_9660.jpg",
+     "home": "pois/ribeira_palace",
+     "review": "draft",
+     "tier": "full",
+     "fits": {
+      "wall": "lisbon_1755",
+      "box": [
+       280,
+       273.125,
+       500,
+       396.875
+      ],
+      "grout": false,
+      "blend": "crossfade"
+     },
+     "make": {
+      "how": "stock",
+      "tool": "Wikimedia Commons + code (scripts/h7_post.py)",
+      "takes": 1,
+      "picked": 1,
+      "cost": {
+       "usd": 0
+      },
+      "when": "2026-11",
+      "steps": [
+       "crop: 16:9, the arch and the arcades in the box",
+       "a gentle grade: saturation 0.88, a soft S-curve, the white point 25 % toward the wall's glaze"
+      ],
+      "crop_src_px": [
+       0,
+       692,
+       2688,
+       2204
+      ]
+     },
+     "evidence": {
+      "kind": "photo",
+      "sure": "high",
+      "how": "photo from the Tagus, 2025-06-04: the same view, more water below"
+     },
+     "inputRights": "prototype",
+     "fallback": "",
+     "source": {
+      "by": "Jakub Hałun",
+      "from": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:View_of_Pra%C3%A7a_do_Com%C3%A9rcio_from_the_Tagus_River_in_Lisbon,_20250604_2038_9660.jpg"
+     },
+     "licence": "CC BY 4.0",
+     "credit": "Photo: Jakub Hałun, CC BY 4.0, via Wikimedia Commons",
+     "label": "Today · photo"
+    }
+   },
+   {
+    "file": "H7/act4_today_simoes_2010.jpg",
+    "why_not": "warm evening light, but the square sits low, the arch is hidden and the hill's houses dominate",
+    "record": {
+     "id": "h7_act4_today_simoes_2010",
+     "kind": "picture",
+     "role": "keyframe",
+     "name": "Today's river front, evening (a photo)",
+     "file": "hero/H7/act4_today_simoes_2010.jpg",
+     "home": "pois/ribeira_palace",
+     "review": "draft",
+     "tier": "full",
+     "fits": {
+      "wall": "lisbon_1755",
+      "box": [
+       280,
+       273.125,
+       500,
+       396.875
+      ],
+      "grout": false,
+      "blend": "crossfade"
+     },
+     "make": {
+      "how": "stock",
+      "tool": "Wikimedia Commons + code (scripts/h7_post.py)",
+      "takes": 1,
+      "picked": 1,
+      "cost": {
+       "usd": 0
+      },
+      "when": "2026-11",
+      "steps": [
+       "crop: 16:9, the arch and the arcades in the box",
+       "a gentle grade: saturation 0.88, a soft S-curve, the white point 25 % toward the wall's glaze"
+      ],
+      "crop_src_px": [
+       0,
+       461,
+       998,
+       1022
+      ]
+     },
+     "evidence": {
+      "kind": "photo",
+      "sure": "high",
+      "how": "photo from the Tagus, 2010-04-03: the whole river front, the square low in the frame, warm evening light"
+     },
+     "inputRights": "prototype",
+     "fallback": "",
+     "source": {
+      "by": "Pedro Ribeiro Simões from Lisboa, Portugal",
+      "from": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:%22Terreiro_do_Pa%C3%A7o%22_seen_from_the_river_(4487596196).jpg"
+     },
+     "licence": "CC BY 2.0",
+     "credit": "Photo: Pedro Ribeiro Simões from Lisboa, Portugal, CC BY 2.0, via Wikimedia Commons",
+     "label": "Today · photo"
+    }
+   }
+  ]
+ },
+ "grout_overlay": {
+  "file": "H7/palace_grout_overlay.png",
+  "box_lab_px": [
+   560.0,
+   546.25,
+   1000.0,
+   793.75
+  ],
+  "draw": "on top of the act-3 picture, never moved (already baked into the act3_*.jpg files; the overlay is for a host that draws a repaint raw)"
+ },
+ "sources": "H7/sources/SOURCES.json (8 files: 5 for act 3, 3 for act 4; URL, title, author, date, licence, credit)",
+ "contact": "H7/contact.png (the wall with the box outlined; each act-3 candidate on the wall; each act-4 candidate on the wall; the picks marked, with why)",
+ "measures": "H7/h7_post.json (the crops, the palette dE to the wall's 10-colour palette, the AI takes' grid kept)",
+ "scripts": [
+  "scripts/h7_ai.py (the 2 paid takes, a ledger row before each call)",
+  "scripts/h7_post.py (fit, grout, grade, contact)",
+  "scripts/h7_ready.py"
+ ],
+ "ledger": {
+  "rows": [
+   28,
+   29
+  ],
+  "run": "3",
+  "run_usd": 0.0842,
+  "run_cap_usd": 0.5,
+  "all_usd": 3.0771,
+  "cap_usd": 10.0
+ },
+ "notes": [
+  "Commons served thumbnails only (1920 px; 3840 px for the 2025 photos); full-size originals answered HTTP 429 to the script. Enough for drafts at 1760 x 990.",
+  "The Vista is dated '18th century' on Commons, but it shows a steamship: likely mid-19th century. It shows the first plan's domed corner towers, which were not built so.",
+  "Searched on Wikimedia Commons only (its Rijksmuseum Lisbon prints are pre-1755); the Biblioteca Nacional Digital, the British Library and the Met were not searched, since Commons covered both acts."
+ ]
+}
