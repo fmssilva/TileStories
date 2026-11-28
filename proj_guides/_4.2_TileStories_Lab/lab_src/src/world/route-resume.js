@@ -31,10 +31,10 @@ function rtHeldOffer(id){if(ui.route)return null;var H=ui.routeHeld,st=null;if(H
 
 /* ----- holding the route ----- */
 /* the route playing now held: the stop it cut (what was heard: done, partial or fresh), why, the saved place */
-function rtSuspend(kind,why){var R=ui.route;if(!R)return;if(!R.cutRun&&R.phase==="stop"&&G.on&&rtStopNow())R.cutRun=rtRun(R);var ctx=rtCtx(R,rtHere());
+function rtSuspend(kind,why,place){var R=ui.route;if(!R)return;if(!R.cutRun&&R.phase==="stop"&&G.on&&rtStopNow())R.cutRun=rtRun(R);var ctx=rtCtx(R,rtHere());
   if(R.phase==="stop"&&R.cutRun)R.state=routeReduce(R.state,{type:"stopCut",id:R.stops[R.i].place,run:R.cutRun},Object.assign({},ctx,{now:R.cutT||ctx.now}));
-  R.cutRun=null;R.cutT=0;R.state=routeReduce(R.state,{type:kind==="walkoff"?"walkoff":kind==="detour"?"detour":"stopped",kind:why},ctx);
-  ui.route=null;ui.routeHeld=R;R.holdKind=null;R.holdWhy=null;R.offered=false;R.offerAt=0;R.heldAt=rtNow();rtListClose(true);if(ui.wt&&ui.wt.link){ui.wt.link=null;wtEnd()}
+  R.cutRun=null;R.cutT=0;R.state=routeReduce(R.state,{type:kind==="walkoff"?"walkoff":kind==="detour"?"detour":"stopped",kind:why,id:kind==="detour"?place||"":""},ctx);
+  ui.route=null;ui.routeHeld=R;R.holdKind=null;R.holdWhy=null;R.holdPlace=null;R.offered=false;R.offerAt=0;R.heldAt=rtNow();rtListClose(true);if(ui.wt&&ui.wt.link){ui.wt.link=null;wtEnd()}
   // the route owns the way back: the POI tour's own Stop place is not offered beside it
   G.resumeAt=null;rtSave(R);emit("route.held",kind);if(typeof worldKick==="function")worldKick()}
 /* what was heard, read before the tour stops (its step and its sentence are still there) */

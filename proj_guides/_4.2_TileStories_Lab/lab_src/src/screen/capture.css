@@ -1,0 +1,28 @@
+/* The end's keepsakes (screen/capture.js, round P10.10): What next?'s row (the offer's line, the chips, Not now), the freeze's flash and
+   the sheet (the picture, the honesty line, Share and the other keepsakes, the status line). Text L stacks the buttons. Calm and Reduce
+   Motion: no flash. Unity: a UI Toolkit panel over the main screen (CaptureSheetView, PROPOSED), the flash a full-screen VisualElement's
+   opacity transition */
+.cap-row{display:flex;flex-direction:column;gap:var(--ts-space-2);padding:var(--ts-space-2) 0 var(--ts-space-1)}
+.cap-row--offer{padding:var(--ts-space-3);border-radius:var(--ts-radius-m);background:var(--ts-highlight)}
+.cap-say{margin:0;color:var(--ts-ink)}
+.cap-eye{color:var(--ts-ink-2)}
+.cap-chips{display:flex;flex-wrap:wrap;gap:var(--ts-space-2)}
+.cap-flash{position:absolute;inset:0;z-index:var(--ts-layer-guide);background:var(--ts-on-scrim);opacity:1;pointer-events:none;transition:opacity var(--ts-duration-slow) var(--ts-ease)}   /* tween: the flash's opacity */
+.cap-flash--out{opacity:0}
+.cap-sheet.ts-panel{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);bottom:var(--ts-space-3);top:calc(var(--ts-touch-target) + var(--ts-space-3));z-index:var(--ts-layer-guide);
+  display:flex;flex-direction:column;gap:var(--ts-space-3);padding:var(--ts-space-3);overflow:auto}
+.cap-head{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-2)}
+.cap-title{color:var(--ts-ink)}
+.cap-pic{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+.cap-pic img{display:block;max-width:100%;max-height:100%;border-radius:var(--ts-radius-s);box-shadow:var(--ts-shadow-floating)}
+.cap-pic--busy{min-height:calc(var(--ts-touch-target) * 6);border-radius:var(--ts-radius-s);background:var(--ts-highlight)}
+.cap-wait{width:var(--ts-touch-target);height:var(--ts-touch-target);border-radius:var(--ts-radius-round);border:var(--ts-line-width) solid var(--ts-hair);border-top-color:var(--ts-accent);animation:cap-spin var(--ts-duration-slower) linear infinite}   /* tween: the waiting ring's turn */
+@keyframes cap-spin{to{rotate:1turn}}
+.ts-motion-reduced .cap-wait{animation:none}
+.cap-honest{margin:0;color:var(--ts-ink-2)}
+.cap-acts{display:flex;flex-wrap:wrap;gap:var(--ts-space-2)}
+.cap-acts .ts-btn{flex:1 1 auto;white-space:nowrap}
+.cap-sheet--l .cap-acts{flex-direction:column}
+.cap-status{margin:0;color:var(--ts-accent-text)}
+/* the 3D mascot's canvas lent for the postcard's pose: on the page (it renders only there), never seen */
+.cap-azuhost{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none}

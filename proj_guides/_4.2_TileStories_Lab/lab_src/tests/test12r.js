@@ -108,10 +108,15 @@ const { chromium, labUrl } = require('./pw');
   const tmBox = async () => J('(function(){var c=ph.querySelector(".gtmore"),p=twPlace(),lb=(WORLD.placed||[]).filter(function(q){return q.id===p.id&&!q.hidden})[0],P=worldToScreen(p.pos.x,p.pos.y),r=24;if(!c||!lb)return{chip:!!c,label:!!lb};var b=phRect(c),C={l:b.l,t:b.t,r:b.l+b.w,b:b.t+b.h},N={l:lb.x,t:lb.y,r:lb.x+lb.w,b:lb.y+lb.h},M={l:P.x-r,t:P.y-r,r:P.x+r,b:P.y+r};' +
     'var hit=function(a,c){return a.l<c.r&&c.l<a.r&&a.t<c.b&&c.t<a.b};return{chip:true,label:true,C:C,N:N,overName:hit(C,N),overMark:hit(C,M)}})()');
   await step('g7'); await until('ph.querySelector(".gtmore")', 8000); await W(400); const tm1 = await tmBox();
-  await until('G.scene&&G.scene.phase==="offer"&&ph.querySelector(\'[data-ws="show"]\')', 40000); await clickSel('[data-ws="show"]'); await until('G.scene&&G.scene.phase==="play"', 5000); await R('G.scene.speed=0;G.scene.t=9;tmChip();""'); await W(500);
-  const tm2 = await tmBox(); await R('if(G.scene)sceneEnd("aborted");""');
+  // the scene's offer: what is under the press is read first (the chip itself, or what covers it), then the scene is held in the same
+  // evaluation that reads it (a scene can end between two evaluations: the old crash, "setting 'speed' of null"), and why it ended is kept
+  await until('G.scene&&G.scene.phase==="offer"&&ph.querySelector(\'[data-ws="show"]\')', 40000);
+  const shw = await J('(function(){var e=ph.querySelector(\'[data-ws="show"]\');if(!e)return null;var q=e.getBoundingClientRect(),h=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);return{own:!!(h&&e.contains(h)),hit:h?String(h.className&&h.className.baseVal!=null?h.className.baseVal:h.className||h.tagName).slice(0,60):"",phase:G.scene&&G.scene.phase}})()');
+  await clickSel('[data-ws="show"]'); await until('!G.scene||G.scene.phase==="play"', 5000);
+  const qk = await J('(function(){var s=G.scene;if(!s||s.phase!=="play")return{held:false,phase:s&&s.phase,last:G.sceneLast&&{id:G.sceneLast.id,choice:G.sceneLast.choice,log:(G.sceneLast.log||[]).slice(-8)}};s.speed=0;s.t=9;tmChip();return{held:true}})()'); await W(500);
+  const tm2 = Object.assign(await tmBox(), { press: shw, scene: qk }); await R('if(G.scene)sceneEnd("aborted");""');
   await R('D.app.pointing.others="top";""');
-  ok('[tm] Tell me more\'s chip clear of the told place\'s name and marker: in the 1755 step and while its scene plays', tm1.chip && tm1.label && !tm1.overName && !tm1.overMark && tm2.chip && !tm2.overName && !tm2.overMark, { tm1, tm2 });
+  ok('[tm] Tell me more\'s chip clear of the told place\'s name and marker: in the 1755 step and while its scene plays', tm1.chip && tm1.label && !tm1.overName && !tm1.overMark && tm2.scene.held && tm2.chip && !tm2.overName && !tm2.overMark, { tm1, tm2 });
   await put();
 
   // ---------- [flip] ----------

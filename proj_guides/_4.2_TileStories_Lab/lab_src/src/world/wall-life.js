@@ -158,8 +158,10 @@ function lifeHinged(e,s,sh){if(!sh)return;var open=s.env;if(open<=0.001)return;v
   c.save();if(CI&&CI.ok&&cb){var cw=cb[2]-cb[0],ch=cb[3]-cb[1];c.drawImage(CI.im,cb[0],cb[1],cw,ch);if(LIFE.img.complete&&(cov.format||{}).grain){c.globalCompositeOperation="soft-light";c.globalAlpha=0.7;
       c.drawImage(LIFE.img,(cb[0]-cw*1.1)/e.pl.w*LIFE.img.naturalWidth,cb[1]/e.pl.h*LIFE.img.naturalHeight,cw/e.pl.w*LIFE.img.naturalWidth,ch/e.pl.h*LIFE.img.naturalHeight,cb[0],cb[1],cw,ch);c.globalCompositeOperation="source-over";c.globalAlpha=1}
     WH.labels[s.o.u.id]={rec:cov.id,box:{x0:cb[0],y0:cb[1],x1:cb[2],y1:cb[3]}};c.beginPath();c.rect(b.x0,b.y0,w,hh);c.clip(wallPath(sh.knots.map(function(q){return[q.x,q.y]}),true))}
-  if(v.interior){var gr=c.createRadialGradient(b.x0+w/2,b.y0+hh*.55,1,b.x0+w/2,b.y0+hh*.55,hh*.8);gr.addColorStop(0,c32(LIFE_ART.lit,0.95*open));gr.addColorStop(1,c32(LIFE_ART.dark,1));c.fillStyle=gr}else c.fillStyle=c32(LIFE_ART.dark,1);
-  c.fillRect(b.x0,b.y0,w,hh);var hw=w/2,N=10,cosA=Math.cos(a),grow=1+0.22*Math.sin(a);
+  // call 177 d: the doorway opens dark, with a soft warm glow deep inside (a small dim ember low in the dark, never a lit arch): it sits in
+  // the tiles and keeps its mystery
+  c.fillStyle=c32(LIFE_ART.dark,1);c.fillRect(b.x0,b.y0,w,hh);
+  if(v.interior){var gx=b.x0+w/2,gy=b.y0+hh*.64,gr=c.createRadialGradient(gx,gy,0,gx,gy,Math.min(w,hh)*.5);gr.addColorStop(0,c32(LIFE_ART.warm,0.55*open));gr.addColorStop(0.5,c32(LIFE_ART.deep,0.35*open));gr.addColorStop(1,c32(LIFE_ART.dark,0));c.fillStyle=gr;c.fillRect(b.x0,b.y0,w,hh)}var hw=w/2,N=10,cosA=Math.cos(a),grow=1+0.22*Math.sin(a);
   [-1,1].forEach(function(side){var hinge=side<0?b.x0:b.x1;for(var i=0;i<N;i++){var u0=i/N,u1=(i+1)/N,k=1+(grow-1)*(u0+u1)/2,x0=side<0?hinge+hw*cosA*u0:hinge-hw*cosA*u0,x1=side<0?hinge+hw*cosA*u1:hinge-hw*cosA*u1,
     dx=Math.min(x0,x1),dw=Math.abs(x1-x0)+0.35,dh=hh*k,sx=side<0?b.x0+hw*u0:b.x1-hw*u1;
     if(cosA>0&&LIFE.img.complete)c.drawImage(LIFE.img,sx/e.pl.w*LIFE.img.naturalWidth,b.y0/e.pl.h*LIFE.img.naturalHeight,hw/N/e.pl.w*LIFE.img.naturalWidth,hh/e.pl.h*LIFE.img.naturalHeight,dx,cy-dh/2,dw,dh);

@@ -3,7 +3,8 @@
    - The offer: the first time this visit the chips are the two ways, "On your phone, like a film" and "On the wall", and Not now; once
      a way is picked, Show me and Not now. Without the camera the film is the only way (no ask). The author may fix one way (6.3 › the
      show › How to watch). A start from the ✦ menu with no way yet asks the same (its line, the chips; outside a tour on the phone).
-   - The film: the rest view (the wall's reference picture, the pose of the phone ignored) opens on the whole wall, letterboxed, then
+   - The film: the rest view (the wall's reference picture, the pose of the phone ignored) opens on the show's span (letterboxed when it is
+     the whole wall), then
      glides to each shot as its parts start and ends on the palace; Reduce Motion cuts; the phone can be lowered. The camera's pose comes
      back at the end. Unity: RestView's quad, a Cinemachine camera per shot on the WallMoment Timeline (a CinemachineTrack, its blends
      the glides), the letterbox a UI Toolkit band.
@@ -13,8 +14,9 @@
      never replayed. Unity: AR Foundation's camera; the good spot from the tracked pose against the wall's plane (the share of the span
      inside the frustum); the aim a UI Toolkit reticle at Camera.WorldToScreenPoint of the shot's anchor, its arrow the pointers' edge
      arrow (Unity PROPOSED: ShowWatchRunner, GoodSpotRule, ShowShotRule).
-   - The tour's strategic end: while a route's finale is a show, the planner prefers to end at a far end of the stops
-     (route.showEnds: world/route-plan.js's soft rule). */
+   - The tour's end (call 177 c): the author marks a spot to watch the show from (Places › 3.1 › The leash: along the wall, and further
+     back than the safe standing spot); while a route's finale is a show the tour ends by it (route.showSpot: world/route-plan.js's soft
+     rule), and On the wall's good-spot guide starts from it (the Lab: the camera stands there). Unity: WallConfigData.showSpot (PROPOSED). */
 ["ws_not_now","ws_offer_remind_m","sw_way_film","sw_way_wall","sw_ask","sw_spot_back","sw_spot_left","sw_spot_right","sw_spot_ok","sw_spot_here","sw_spot_meter",
   "sw_aim_river","sw_aim_bells","sw_aim_square","sw_aim_light"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 var WCH={el:{},raf:0};
@@ -36,12 +38,12 @@ ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
 on("scene.play",function(s){var m=wchMoment(s);if(!m)return;s.way=s.way||(s.started&&s.why!=="the ✦ menu"?"":wchWayOf(m))||"";
   s.shots=showShots(s.plan,wchBoxes());s.span=showSpan(s.shots);s.aim={i:-1,seen:{},missed:[],said:[]};
   if(s.way==="film"){s.pose={x:ui.camX,y:ui.camY,z:ui.camZoom,yaw:ui.camYaw,pitch:ui.camPitch,roll:ui.camRoll};var mo=motionNow();s.film=filmPath(s.shots,{w:D.wall.plane.w,h:D.wall.plane.h},{reduce:!!mo.reduce,calm:!!mo.calm});ph.classList.add("wch-film");wchFilmPut(filmAt(s.film,0))}
-  if(s.way==="wall"&&s.span){s.hold="spot";s.spot={say:"",at:0,ok:0,said:[]};wchSpotTick(s)}
+  if(s.way==="wall"&&s.span){s.hold="spot";s.spot={say:"",at:0,ok:0,said:[],from:""};if(s.then||s.why==="the Editor's demo")wchFromSpot(s);wchSpotTick(s)}
   wchLoop()});
 on("scene.end",function(s){if(!s.way)return;ph.classList.remove("wch-film","wch-spotting");var q=s.pose;if(q){ui.camX=q.x;ui.camY=q.y;ui.camZoom=q.z;camTurn(q.yaw,q.pitch,q.roll)}
-  if(G.sceneLast)G.sceneLast.watch={way:s.way,shots:(s.shots||[]).map(function(x){return{t0:x.t0,uses:x.uses}}),aim:s.aim?{seen:Object.keys(s.aim.seen).map(Number),missed:s.aim.missed,said:s.aim.said}:null,spot:s.spot?{done:s.spot.done||"",said:s.spot.said}:null,film:s.filmSeen||null};
+  if(G.sceneLast)G.sceneLast.watch={way:s.way,shots:(s.shots||[]).map(function(x){return{t0:x.t0,uses:x.uses}}),aim:s.aim?{seen:Object.keys(s.aim.seen).map(Number),missed:s.aim.missed,said:s.aim.said}:null,spot:s.spot?{done:s.spot.done||"",said:s.spot.said,from:s.spot.from||""}:null,film:s.filmSeen||null};
   wchClear()});
-/* the camera at a film frame {cx, cy, span}: the frame's middle there, the span across the phone's width (the whole wall letterboxed) */
+/* the camera at a film frame {cx, cy, span}: the frame's middle there, the span across the phone's width (a span as wide as the wall letterboxed) */
 function wchFilmPut(f){var wl=curWall(),pl=D.wall.plane,W=ph.offsetWidth,H=ph.offsetHeight,k0=Math.max(W/wl.w,H/wl.h),dw=W*pl.w/Math.max(1,f.span),z=dw/(wl.w*k0),dh=wl.h*k0*z,cl=function(v){return Math.max(0,Math.min(1,v))};
   ui.camYaw=ui.camPitch=ui.camRoll=0;ui.camZoom=z;ui.camX=dw<=W+0.5?0.5:cl((W/2-f.cx/pl.w*dw)/(W-dw));ui.camY=dh<=H+0.5?0.5:cl((H/2-f.cy/pl.h*dh)/(H-dh));camPaint();camLayer()}
 /* one loop while a show plays with a way: the film's frame, the good spot's guide, the aim target */
@@ -87,9 +89,17 @@ function wchAsk(m){return m&&m.kind==="show"&&!wchWayOf(m)}
 /* outside a tour the offer has no balloon: its line and chips on the phone itself */
 on("scene.event",function(ev){var s=G.scene;if(ev!=="offer"||!wchMoment(s))return;setTimeout(function f(){var s2=G.scene;if(s2!==s||s.phase!=="offer"){wchDraw("ask",null);return}
   if(!ph.querySelector(".wtour"))wchDraw("ask",firstAnswer("ws.chips",s));requestAnimationFrame(function(){setTimeout(f,120)})},300)});
-/* the tour's strategic end: the far ends of the stops while the finale will be a show (the planner's soft rule) */
-on("route.showEnds",function(R,ps){if(!wmFinale()||!ps||ps.length<3)return;var ms=ps.map(function(s){return s.m});return[Math.min.apply(null,ms),Math.max.apply(null,ms)]});
+/* the tour's end: the show's spot (metres along the wall) while the finale will be a show (the planner's soft rule) */
+on("route.showSpot",function(R){var sp=D.wall.showSpot;if(!wmFinale()||!sp||sp.x==null)return;return routeMetres({x:+sp.x},rtWall())});
+/* the good spot's start: the visitor came to the show's spot (the tour ended by it): the Lab's camera stands there, its view the width
+   seen from that far back (the standing spot's distance over the spot's: the zoom) */
+function wchFromSpot(s){var sp=D.wall.showSpot;if(!sp||sp.x==null)return false;var wl=curWall(),pl=D.wall.plane,W=ph.offsetWidth,H=ph.offsetHeight,k0=Math.max(W/wl.w,H/wl.h),
+    z=Math.max(WCH_ZOOM_MIN,Math.min(1,(+D.wall.standM||2.6)/Math.max(0.5,+sp.backM||5)));wchFilmPut({cx:+sp.x,cy:pl.h/2,span:W*pl.w/(z*wl.w*k0)});s.spot.from="the show's spot";return true}
 
+/* Places › 3.1 › The leash › A spot to watch the show: its demo plays the show On the wall from the spot (the good spot's guide from there) */
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.showSpot\\.|"));
+rowDemos(function(key){if(/^D\.wall\.showSpot\./.test(key))return{wall:true,wait:0,act:function(){var m=wmFinale();if(G.on)stopTour();if(G.scene)sceneEnd("aborted");if(LAB.wall!=="lisbon")setWall("lisbon");
+  goScreen("main",{stop:"closed"});renderPhone(false);sgMem().showWay="wall";if(m)wmStart(m,{why:"the Editor's demo"})},ring:".wch-spot|.mainc"}});
 /* ----- the voice registry: the choice, the good spot's advice, the aim target's words, each audience ----- */
 on("voice.lines",function(V){var O="world/show-watch";V.auds(function(a){var who=" ("+(AUDN[a]||a)+")";
   [["sw_ask","the choice"],["ws_offer_remind_m","the offer's Remind"],["sw_spot_back","the good spot, step back"],["sw_spot_left","the good spot, to the left"],["sw_spot_right","the good spot, to the right"],["sw_spot_ok","the good spot, there"],

@@ -55,7 +55,7 @@ const { chromium, labUrl } = require('./pw');
   // ---------- [settings] Suggestions Off / From this visit (real taps in Settings › The guide) ----------
   await R('if(typeof findClose==="function")findClose();goScreen("main",{stop:"closed"});setOverlay("settings",true);renderPhone(false);""'); await W(400);
   const offB = await tapPh('.vsuggest [data-vpref="suggest|off"]', 400);
-  const off = await J('[P.prefs.suggest,suggestFor("end","ribeira_palace").length,pipe("te.top","","painting").length,pipe("find.forYou","",function(p){return{title:p.id}}).length]');
+  const off = await J('[P.prefs.suggest,suggestFor("end","ribeira_palace").length,(pipe("te.top","","painting").match(/sg-foryou/g)||[]).length,pipe("find.forYou","",function(p){return{title:p.id}}).length]');
   ok('[settings] Settings › The guide › Suggestions: Off (a real tap) leaves What next? and the search with no For you', offB && off[0] === 'off' && off[1] === 0 && off[2] === 0 && off[3] === 0, { offB, off });
   await tapPh('.vsuggest [data-vpref="suggest|visit"]', 400);
   const on2 = await J('[P.prefs.suggest,suggestFor("end","ribeira_palace").length>0,pipe("te.top","","painting").indexOf("sg-foryou")>=0]');

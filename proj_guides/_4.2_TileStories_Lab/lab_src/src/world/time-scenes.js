@@ -45,22 +45,24 @@ AGSCENES.push({id:"ct_acts",where:"wall",label:"The city through time · the 175
       return gsWait(400).then(function(){d.calmAt=G.scene&&G.scene.actK&&G.scene.actK.still;twMotion("");if(d.calmAt!=="arcades")return bad("Calm's third still did not draw the arcades ("+d.calmAt+")");
         return wmsPut([true,"acts "+d.seen.join(" → ")+" ("+d.len+" s), act 3's label “"+d.labels.rebuild+"”, the rebuilding and today's lines said; the slider back to c. 1700 ("+d.top+"), Done; Calm: "+d.calm.join(", "),d])})})}});
 
-AGSCENES.push({id:"ws_film",where:"wall",label:"The show for everyone · at A tour of the wall's end: the two ways and Not now; On your phone: the whole wall, then the ships, the bells, the square, ending on the palace",
+AGSCENES.push({id:"ws_film",where:"wall",label:"The show for everyone · at A tour of the wall's end: the two ways and Not now; On your phone: the show's span, then the ships, the bells, the square, ending on the palace",
   q:T("nothing: plays A tour of the wall to its end at Normal and presses On your phone, like a film",
     "nada: toca Uma volta à parede até ao fim em Normal e carrega em No telemóvel, como um filme"),
-  expect:T("At the tour's end Azu offers the show with three chips: On your phone, like a film · On the wall · Not now. On your phone: the whole wall shows, letterboxed, then the view glides to the ships, the bells and the square as each plays, and ends on the palace in light; the camera comes back after.",
-    "No fim da visita o Azu oferece o espetáculo com três botões: No telemóvel, como um filme · Na parede · Agora não. No telemóvel: a parede inteira aparece, em faixa, depois a vista desliza para os barcos, os sinos e o largo à medida que tocam, e acaba no paço à luz; a câmara volta depois."),
+  expect:T("At the tour's end Azu offers the show with three chips: On your phone, like a film · On the wall · Not now. On your phone: the show's span shows (from its first part to the palace), then the view glides to the ships, the bells and the square as each plays, and ends on the palace in light; the camera comes back after.",
+    "No fim da visita o Azu oferece o espetáculo com três botões: No telemóvel, como um filme · Na parede · Agora não. No telemóvel: aparece o troço do espetáculo (da primeira parte ao paço), depois a vista desliza para os barcos, os sinos e o largo à medida que tocam, e acaba no paço à luz; a câmara volta depois."),
   setup:function(){ctsSetup()},
   act:function(){var d={},bad=function(why){return ctsPut([false,why,d])};
     return ctsTourEnd().then(function(r){if(!r)return bad("the tour's end offered no show ("+(ui.route&&ui.route.showWhy||"")+")");d.chips=ctsChips();if(d.chips!=="film,wall,tell")return bad("the offer's chips are not the two ways and Not now ("+d.chips+")");
       d.cam0=[ui.camX,ui.camY,ui.camZoom];gsTap('[data-ws="film"]');return twUntil(function(){return G.scene&&G.scene.phase==="play"},4000)}).then(function(r){if(Array.isArray(r))return r;var s=G.scene;if(!r)return bad("On your phone did not play it");
-      d.way=s.way;d.kept=sgMem().showWay;d.z0=Math.round(ui.camZoom*100)/100;d.film=ph.classList.contains("wch-film");if(d.way!=="film"||d.kept!=="film"||!d.film||!(d.z0<1))return bad("the film did not open on the whole wall ("+JSON.stringify(d)+")");
+      d.way=s.way;d.kept=sgMem().showWay;d.z0=Math.round(ui.camZoom*100)/100;d.film=ph.classList.contains("wch-film");var v0=wchView(),sp0=s.span;d.view=[Math.round(v0.x0),Math.round(v0.x1)];d.span=[Math.round(sp0.x0),Math.round(sp0.x1)];
+      // call 177 b: the opening frames the show's span (its first part to the palace), not the whole wall: the view holds it, and no more than a fifth wider
+      if(d.way!=="film"||d.kept!=="film"||!d.film||!(v0.x0<=sp0.x0+2&&v0.x1>=sp0.x1-2)||(v0.x1-v0.x0)>(sp0.x1-sp0.x0)*1.2+2)return bad("the film did not open on the show's span ("+JSON.stringify(d)+")");
       d.shots=s.shots.map(function(x){return x.uses.join("+")});s.speed=6;// (the scene wrapped: a finale's scene carries a then of its own, which a promise would take for a thenable)
       return twUntil(function(){return!G.scene||G.scene!==s||G.scene.phase!=="play"},40000).then(function(){return{s:s}})}).then(function(w){if(Array.isArray(w))return w;var s=w.s;
       d.seen=(s.filmSeen||[]).map(function(i){return i<0?"wall":d.shots[i]});var has=function(re){return d.seen.some(function(x){return re.test(x)})};
       if(!has(/rp2/)||!has(/tw3|dc2/)||!has(/sq1/))return bad("the film did not glide to the ships, the bells and the square ("+d.seen.join(" | ")+")");if(!/rp5/.test(d.seen[d.seen.length-1]))return bad("the film did not end on the palace ("+d.seen.join(" | ")+")");
       if(G.scene)sceneEnd("aborted");d.cam1=[ui.camX,ui.camY,ui.camZoom];if(Math.abs(d.cam1[2]-d.cam0[2])>0.01)return bad("the camera did not come back ("+d.cam0+" → "+d.cam1+")");
-      return ctsPut([true,"the offer's chips "+d.chips+"; On your phone: the whole wall (zoom "+d.z0+"), then "+d.seen.join(" → ")+"; the way kept for the visit, the camera back",d])})}});
+      return ctsPut([true,"the offer's chips "+d.chips+"; On your phone: the show's span ("+d.span.join("-")+", the view "+d.view.join("-")+"), then "+d.seen.join(" → ")+"; the way kept for the visit, the camera back",d])})}});
 
 AGSCENES.push({id:"ws_ar",where:"wall",label:"The show for everyone · from the ✦ menu On the wall: the good spot (back and to the side), then the aim target on the ships, then the bells",
   q:T("nothing: opens the ✦ menu, presses The wall comes alive, then On the wall; steps back with the zoom-out key and to the side with the arrow keys",

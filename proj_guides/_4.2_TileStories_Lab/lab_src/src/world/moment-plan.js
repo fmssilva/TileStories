@@ -98,13 +98,14 @@ function momentProblems(moments,uses,budget,costs){var out=[],by={};(uses||[]).f
    - The shots: the show's parts grouped by time (a part starting within shot_gap_s of a shot's first joins it), each shot the box round
      its uses, held until the next shot starts; Calm's and Reduce Motion's stills are a shot each. The film glides to them and the aim
      target sits on them: one list for both ways.
-   - The film (on the phone): the rest view opens on the whole wall (held open_s, the establishing shot), then glides to each shot (arriving lead_s before its first part,
+   - The film (on the phone): the rest view opens on the show's span (its first part to the palace, with open_room round it, never wider than
+     the wall: on a long wall it stays large; held open_s, the establishing shot, call 177 b), then glides to each shot (arriving lead_s before its first part,
      never sooner than hold_s after the last arrival), framing its box with room round it, and stays on the last (the palace). Calm glides
      slower; Reduce Motion cuts.
    - On the wall (AR): the good spot first: the share of the show's span in view (spot_fit: most of the wall) and the view's middle near
      the span's middle (spot_side of its width): "back", "side" (left or right) or "ok". */
 MOMENT_RULES.shot_gap_s=4;MOMENT_RULES.lead_s=0.6;MOMENT_RULES.hold_s=2;MOMENT_RULES.glide_s=1.4;MOMENT_RULES.calm_glide_s=2.4;MOMENT_RULES.open_s=4;
-MOMENT_RULES.shot_room=2.4;MOMENT_RULES.shot_min=0.22;MOMENT_RULES.spot_fit=0.7;MOMENT_RULES.spot_side=0.15;MOMENT_RULES.ways=["film","wall"];
+MOMENT_RULES.shot_room=2.4;MOMENT_RULES.open_room=1.1;MOMENT_RULES.shot_min=0.22;MOMENT_RULES.spot_fit=0.7;MOMENT_RULES.spot_side=0.15;MOMENT_RULES.ways=["film","wall"];
 /* the shots of a plan. boxes {use id: {x0, y0, x1, y1, points}} (wall units; points: the use points at the content). Returns [{i, t0, t1, uses, box}] in time order */
 function showShots(plan,boxes){var out=[],B=boxes||{},src=plan.form==="full"?plan.parts.map(function(p){return{t0:p.t0,uses:[p.use]}}):(plan.stills||[]).map(function(s){return{t0:s.t0,uses:s.uses.slice(),still:s.key}});
   src.forEach(function(q){var cur=out[out.length-1];if(cur&&!q.still&&q.t0-cur.t0<MOMENT_RULES.shot_gap_s){q.uses.forEach(function(u){if(cur.uses.indexOf(u)<0)cur.uses.push(u)})}else out.push({t0:q.t0,uses:q.uses.slice(),still:q.still||""})});
@@ -115,8 +116,9 @@ function showShots(plan,boxes){var out=[],B=boxes||{},src=plan.form==="full"?pla
 /* the show's span on the wall: the box round every shot */
 function showSpan(shots){var b=null;(shots||[]).forEach(function(s){b=b?{x0:Math.min(b.x0,s.box.x0),y0:Math.min(b.y0,s.box.y0),x1:Math.max(b.x1,s.box.x1),y1:Math.max(b.y1,s.box.y1)}:Object.assign({},s.box)});return b}
 /* the film's path: keyframes {t0 (its glide starts), t1 (it arrives), cx, cy (the frame's middle, wall units), span (the wall's width the
-   frame shows), shot (-1: the whole wall)}. wall {w, h}; ctx {reduce, calm} */
-function filmPath(shots,wall,ctx){ctx=ctx||{};var R=MOMENT_RULES,g=ctx.reduce?0:ctx.calm?R.calm_glide_s:R.glide_s,out=[{t0:0,t1:0,cx:wall.w/2,cy:wall.h/2,span:wall.w,shot:-1}],arrived=R.open_s-R.hold_s;
+   frame shows), shot (-1: the opening, the show's span)}. wall {w, h}; ctx {reduce, calm} */
+function filmPath(shots,wall,ctx){ctx=ctx||{};var R=MOMENT_RULES,g=ctx.reduce?0:ctx.calm?R.calm_glide_s:R.glide_s,sp=showSpan(shots)||{x0:0,y0:0,x1:wall.w,y1:wall.h},
+    ow=Math.min(wall.w,(sp.x1-sp.x0)*R.open_room),out=[{t0:0,t1:0,cx:(sp.x0+sp.x1)/2,cy:(sp.y0+sp.y1)/2,span:Math.round(ow*10)/10,shot:-1}],arrived=R.open_s-R.hold_s;
   (shots||[]).forEach(function(s){var b=s.box,w=Math.min(wall.w,Math.max(wall.w*R.shot_min,(b.x1-b.x0)*R.shot_room)),t1=Math.max(arrived+Math.max(R.hold_s,g),s.t0-R.lead_s+(ctx.reduce?R.lead_s:0)),t0=Math.max(0,t1-g);
     out.push({t0:Math.round(t0*100)/100,t1:Math.round(t1*100)/100,cx:(b.x0+b.x1)/2,cy:(b.y0+b.y1)/2,span:Math.round(w*10)/10,shot:s.i});arrived=t1});return out}
 /* where the film's frame is at t: between the keyframe it left and the one it glides to (an ease in and out; a cut under Reduce Motion) */

@@ -1171,11 +1171,22 @@ What each test file in this folder checks, by the modules it covers. How to run 
 - **The city through time and the show for everyone** (`world/time-plan`, `world/wall-acts`, `world/show-watch`, `world/time-scenes`, round
   P10.9, calls 118 Q8, 173, 174): `tests/test14b.js` (Node, 1 s) runs the pure rules on the Lab wall's real scene and moments: [acts] the
   four acts in order at Normal and Deep, the quake shifted after act 1; [quick] acts 1-3 in 40 s on the region; [stills] one still an act;
-  [slider] four stops, continuous; [finale] 45, 75, 90 s; [notnow] never offered again the same visit; [end] the strategic end as a soft
-  rule (a hub route ends at the far end for no more walk; a finale, a story, a jump, a costlier end unchanged); [shots] the shots and the
-  film (the whole wall first, each arrival, the palace last; Calm slower, Reduce Motion cuts); [spot] back, side, there, a long wall's
+  [slider] four stops, continuous; [finale] 45, 75, 90 s; [notnow] never offered again the same visit; [end] the tour's end at the show's spot as a soft
+  rule (call 177 c: the walk to the spot counted; a finale, a story, a jump unchanged); [shots] the shots and the
+  film (the show's span first, call 177 b, never the whole long wall; each arrival, the palace last; Calm slower, Reduce Motion cuts); [spot] back, side, there, a long wall's
   reachable target (MUTATE: acts, quick, stills, slider, notnow, end, shots, spot). `tests/test14c.js` (about 5 min) presses the
   developer's controls: the console's `ct_acts`, `ws_film`, `ws_ar`, `ws_quick`, `hero_wall`; Not now by a real click; Places › 3.1's
   Acts in place, 6.3's How to watch (one Undo step), Make media's library-first sources (MUTATE: acts, film, spot, aim, notnow, hero).
   Moved: test14a's `wl_show` (the offer's Show me and Not now: the film kept for the scenes, `wmsSetup`), test8u (the console's scenes
   counted to 130).
+- **The end's keepsakes** (`screen/capture-plan`, `screen/capture`, `screen/visit-card`, `screen/capture-scenes`, round P10.10, calls 118 Q9,
+  177): `tests/test14d.js` (Node, 1 s) runs the pure rules with the route state's reducer on the Lab wall's places: [path] the walked log
+  (arrived, a detour's place; a skipped stop never in it) and the path as walked (the detour flagged, a revisit, one visit for the same
+  place twice); [card] Fun's stamps, Expert's score only when a quiz was played, the places seen and fewer names at text L, the author's
+  Off; [offer] once a visit at the route's end, never from Only in What next? or Off; [frame] the credit line always, Fun's stickers and
+  find count; [keep] the photo only (MUTATE: path, card, offer, frame, keep). `tests/test14e.js` (about 5 min) presses the developer's
+  controls: the console's `end_postcard`, `end_selfie`, `end_card`, `end_editor`; [share] the download when there is no share sheet (a
+  real download); [private] no request off this computer, nothing written to storage; [motion] Calm's freeze with no flash, text L's
+  stacked buttons and fewer names; [editor] App › 1.3 › Capture and share in place (one Undo step); [spot] call 177 c's spot on 3.1, the
+  planner's metres and the good spot from it (MUTATE: offer, share, flash, spot). Moved: test14b [end] (the show's spot) and [shots] (the
+  span's opening), the console's `ws_film` (the view holds the show's span), test8u (the console's scenes counted to 134).

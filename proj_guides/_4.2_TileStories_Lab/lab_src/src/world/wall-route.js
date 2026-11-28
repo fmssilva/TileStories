@@ -119,9 +119,9 @@ ui.rtVisitT0=0;ui.rtWalks=[];
 function rtPaceNow(){return routePace(ui.rtWalks)}
 /* where the visitor stands (m along the wall), or null without the camera (the rest view: the author's order) */
 function rtHere(){var v=visitorAlongWall();return v==null?null:v*rtWall().lengthM}
-/* round P10.9 (call 174 a): ends, the far ends' metres when the route's finale is a show (route.showEnds: world/show-watch.js), for the
-   planner's soft rule */
-function rtCtx(R,here){var r=rtRoute(R.id),ps=rtPS(r,R.stops),hub=ps.filter(function(s){return s.role==="both"})[0],en=firstAnswer("route.showEnds",R,ps);return{stops:ps,kind:routeKind(r),here:here,now:rtNow(),hubM:hub?hub.m:null,pace:rtPaceNow(),ends:en||null}}
+/* call 177 c: spot, the metres of the spot to watch the show from when the route's finale is a show (route.showSpot: world/show-watch.js),
+   for the planner's soft rule (the tour ends by it) */
+function rtCtx(R,here){var r=rtRoute(R.id),ps=rtPS(r,R.stops),hub=ps.filter(function(s){return s.role==="both"})[0],sp=firstAnswer("route.showSpot",R);return{stops:ps,kind:routeKind(r),here:here,now:rtNow(),hubM:hub?hub.m:null,pace:rtPaceNow(),spot:sp==null?null:sp}}
 function rtIdx(R,place){for(var i=0;i<R.stops.length;i++)if(R.stops[i].place===place)return i;return-1}
 /* a route's version: its Type and its stops (a saved place of another version starts again) */
 function rtVer(r,stops){return JSON.stringify([r.type||"list",(stops||rtStops(r)).map(function(s){return s.place})])}
@@ -167,6 +167,8 @@ function rtWant(id,len){return pipe("route.want",{level:len||rtLen()},id)}
 function rtGo(k){var R=ui.route,st=R.stops[k],pt=R.state.partial[st.place],from=null;R.i=k;R.saidLink=null;R.phase="stop";R.next=null;R.starting=true;R.cutRun=null;R.resumed=null;R.state.at=st.place;R.state.phase="stop";
   // a stop cut earlier (routeCutState: partial): within 2 min back to its sentence (guide/controls.js's G.startWord), later "Where we were: …" first
   if(pt&&pt.step){var within=rtNow()-pt.t<=ROUTE_FLEX.sentence_s*1000;from={id:pt.step};R.resumed=within?"sentence":"recap";if(within)G.startWord=pt.k||0;else G.svRecap={id:pt.step,text:svRecapOf(st.card,pt.step)}}
+  // round P10.10 (E7): the path as walked (the visit card draws it): this stop arrived at
+  R.state=routeReduce(R.state,{type:"arrived",id:st.place},rtCtx(R,rtHere()));
   try{doAction("tour",st.card,"route",st.place,from)}finally{R.starting=false}rtSave(R);emit("route.stop",k);rtLog("route_stop",R,rtName(st.place)+" ("+R.len+", notch "+R.plan.notch+")")}
 /* the trim, the entry and the exit of the stop starting now (before guide/audiences.js filters its steps: the latest joiner runs first) */
 on("startTour.before",function(){var R=ui.route;if(!R)return;if(!R.starting){rtSuspend("detour","another tour");return}
@@ -237,9 +239,9 @@ on("next.answer",function(how){var R=ui.route;if(!R||R.phase!=="link")return;if(
 /* Previous during a link: back into the stop it left */
 on("runStep.before",function(){var R=ui.route;if(!R||R.phase!=="link"||R.arriving||R.starting||!ui.wt)return;var w=ui.wt;w.link=null;w.place=R.stops[R.i].place;w.home=null;w.key="";R.phase="stop";R.next=null});
 /* a stop that ends the route: the end's What next? closed, the tour stopped, another tour started, the wall changed */
-on("stopTour.after",function(){var R=ui.route;if(!R||R.arriving||R.starting||R.phase==="lead")return;if(R.phase==="end"){ui.route=null;rtDrop(R.id);emit("route.ended","end");var done=!R.abandon&&R.state.done.length>0;rtLog(done?"route_completed":"route_abandoned",R,R.endWhy||fmtNum(R.state.done.length)+" of "+fmtNum(R.stops.length)+" stops");
+on("stopTour.after",function(){var R=ui.route;if(!R||R.arriving||R.starting||R.phase==="lead")return;if(R.phase==="end"){ui.route=null;rtDrop(R.id);emit("route.ended","end",R);var done=!R.abandon&&R.state.done.length>0;rtLog(done?"route_completed":"route_abandoned",R,R.endWhy||fmtNum(R.state.done.length)+" of "+fmtNum(R.stops.length)+" stops");
   // round P10.7 (G7): a route walked to its end gives its stamp (screen/album.js)
-  if(done)emit("route.completed",R.id,R.state.done.length);return}rtSuspend(R.holdKind||"detour",R.holdWhy||"the tour stopped")});
+  if(done)emit("route.completed",R.id,R.state.done.length);return}rtSuspend(R.holdKind||"detour",R.holdWhy||"the tour stopped",R.holdPlace)});
 /* the route's end for good: End, its last stop, a new route (round P10.1: a detour, Stop, a long pause or a walk-off hold it instead);
    its saved place goes */
 function rtEndRoute(why){var R=ui.route,H=ui.routeHeld;ui.routeHeld=null;rtOfferHide();if(R||H)rtDrop((R||H).id);if(R||H)rtLog("route_abandoned",R||H,"at "+rtName(rtAtStop(R||H))+" · "+why);if(!R){if(H)emit("route.ended",why);return}ui.route=null;rtListClose(true);if(ui.wt&&ui.wt.link){ui.wt.link=null;wtEnd()}emit("route.ended",why)}
@@ -280,9 +282,9 @@ function rtRun(R){var steps=D.tour.guideSteps,i=Math.max(0,G.i),w=(G.words||[]).
 /* a tap on the wall during a route (world.tap): a stop's marker is a jump, another place a detour (the route held, its On tap opens);
    the stop playing now, nothing */
 on("world.tap",function(p){var R=ui.route;if(!R||!p||R.phase==="end")return;var k=rtIdx(R,p.id);
-  if(R.phase==="lead"){if(k>=0){rtWake(k);return true}rtSuspend("detour","another place");tapOpen(p.id);return true}
+  if(R.phase==="lead"){if(k>=0){rtWake(k);return true}rtSuspend("detour","another place",p.id);tapOpen(p.id);return true}
   if(k>=0){if(!(k===R.i&&R.phase==="stop"))rtJump(k);return true}
-  if(!G.on)return;R.holdKind="detour";R.holdWhy="another place";stopTour();tapOpen(p.id);return true});
+  if(!G.on)return;R.holdKind="detour";R.holdWhy="another place";R.holdPlace=p.id;stopTour();tapOpen(p.id);return true});
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-rt],[data-rtjump]");if(!t)return;e.stopPropagation();e.preventDefault();
   if(t.dataset.rtjump!=null){feedback("tap");rtJump(+t.dataset.rtjump);return}var k=t.dataset.rt;if(k==="list"){feedback("tap");if(ui.route&&ui.route.list)rtListClose();else rtListOpen()}else if(k==="close")rtListClose()},true);
 

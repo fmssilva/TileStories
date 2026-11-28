@@ -11,6 +11,9 @@ D.wall.tiles={cm:14.1,ox:21.5,oy:10};
    from the wall at its safe spot (m), and the leash (m on the wall) past which the balloon's string lets go, its default the length of
    about 25 degrees of turn from there (world/balloon-leash.js leashFromAngle: 2.6 m -> 1.2 m) */
 D.wall.standM=2.6;D.wall.leashM=1.2;
+/* the spot to watch the show from (call 177 c; Places › 3.1 › The leash, among the safe standing spots): along the wall (the plane's units)
+   and how far back (m, further than the standing spot, so most of the show's span fits); the tour ends by it when the show follows */
+D.wall.showSpot={x:320,backM:5.5};
 /* the categories (Marker Config › 2.1, E7: their one home; Unity category_styles): one row each, every other place reads a row by its key
    (a place's category, 3.3.1). A row: its key (generated, hidden), its name (every language: the On-tap tag, Explore, the filter chips,
    Quick Facts and the search say it), its colour (the markers' art takes it: a Color32, the wall's paint, in light and dark alike) and its

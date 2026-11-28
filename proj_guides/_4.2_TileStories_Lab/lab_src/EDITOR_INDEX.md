@@ -1,7 +1,19 @@
-# The TileStories Editor index (version 2.20.0, edit in place, 2026-11-28)
+# The TileStories Editor index (version 2.21.0, edit in place, 2026-11-28)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.21.0** (2026-11-28) records round P10.10 (the end: the photo, the visit card, share; call 177), with 1.3's Capture and
+share built, one row added on 3.1 and 6.3's tour's end turned into a reference, and no node moved:
+- **1.3 Screens › Capture and share** (planned → built, in place, `D.app.capture`, with Try): Capture and share (On / Off); Where it is
+  offered (At the route's end · Only in What next?); The postcard; The selfie composite; The frame (a clean tile frame · the sticker
+  frame; it varies by Style · Mode); Fun's stickers and find count; The credit line (read only, fixed; its words in Aa); The visit card and
+  its six rows (the time, the strip and the path as walked, the places seen, Fun's stamps, Expert's quiz score, the photo). An edit redraws
+  the open keepsake in place. Unity (PROPOSED): `CaptureShareSettings`, `CaptureSheetView`, `VisitCardView`.
+- **3.1 The wall › The leash › A spot to watch the show** (new, call 177 c, `D.wall.showSpot`): along the wall and from the wall. While
+  the finale is a show, a tour ends there and the wall way's good-spot guide starts from it. The "Safe standing spots" TODO line stays.
+- **6.3 Moments › the show:** The tour's end is now a reference to 3.1 ("By the spot to watch the show"; the 12 s far-end rule is gone);
+  How to watch › On the phone opens on the show's span (call 177 b).
 
 **Version 2.20.0** (2026-11-28) records round P10.9 (the city through time on the palace's region; the show's two ways to watch),
 with rows added on 3.1 and 6.3, 5.7's Source reordered and no node moved:

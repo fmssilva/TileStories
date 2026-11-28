@@ -7,9 +7,10 @@
 // [slider]  the time slider's four stops, continuous between them;
 // [finale]  the show's finale at Quick, Classic and Deep: 45, 75 and 90 s, every part inside it;
 // [notnow]  Not now never brings the offer back the same visit (the one pace); a new visit may offer it;
-// [end]     the tour's strategic end: an order ending at a far end is taken when it walks at most 12 s more; an author's finale, a story's
-//           order, a jump and a costlier far end are never changed;
-// [shots]   the shots: parts grouped by time, aimed at the uses that point at the content; the film opens on the whole wall, arrives before
+// [end]     the tour's end at the show's spot (call 177 c): the walk from the last stop to the spot counts, so the order ending by it is
+//           taken (a far end too, when the walk back would cost more); a spot by the shortest order's end changes nothing; an author's
+//           finale, a story's order and a jump are never changed;
+// [shots]   the shots: parts grouped by time, aimed at the uses that point at the content; the film opens on the show's span (call 177 b), arrives before
 //           each shot, ends on the palace; Calm glides slower, Reduce Motion cuts;
 // [spot]    the good spot: step back while the view holds under 70 % of the span, then to the side towards its middle, then there; a long wall's target is
 //           most of what the furthest spot can see.
@@ -36,7 +37,7 @@ load('world/time-plan.js', s => {
   s = mut('slider', s, 'k:Math.round((x-i)*1000)/1000}', 'k:Math.round(x-i)}', 'the slider snapping to its stops');
   return s });
 load('world/suggest-plan.js', s => mut('notnow', s, 'if((+st.shows||0)>=P.show_max)', 'if(false)', 'a show offered twice a visit'));
-load('world/route-plan.js', s => mut('end', s, 'if(ctx.ends&&!fin&&mid.length>1)', 'if(false)', 'the soft rule gone'));
+load('world/route-plan.js', s => mut('end', s, 'if(ctx.spot!=null&&!fin&&mid.length>1)', 'if(false)', 'the soft rule gone'));
 const run = src => vm.runInContext(src, cx);
 
 // ---------- [acts] ----------
@@ -75,19 +76,22 @@ ok('[notnow] offered once (Not now closes it): never again the same visit, even 
 
 // ---------- [end] ----------
 const order = (stops, ctx) => run('routeOrder(' + JSON.stringify(stops) + ',' + JSON.stringify(ctx) + ')');
-// a hub route (it opens and ends at e): the least walk ends on c, mid-wall, by the author's order; the show's end takes a, the far end, for no more walk
+// a hub route (it opens at e): the least walk ends on c, mid-wall, by the author's order; a spot by a (9 m) ends the tour there for the same walk
 const HUB = [{ id: 'a', idx: 3, m: 9, role: '' }, { id: 'b', idx: 0, m: 11, role: '' }, { id: 'c', idx: 4, m: 11, role: '' }, { id: 'd', idx: 1, m: 14, role: '' }, { id: 'e', idx: 2, m: 17, role: 'both' }];
-const base = order(HUB, { kind: 'flexible', here: 16, pace: 0.5, hubM: 17 }), endOn = order(HUB, { kind: 'flexible', here: 16, pace: 0.5, hubM: 17, ends: [9, 17] });
-ok('[end] while the finale is a show, the route ends at a far end when it walks at most 12 s more', base.order[4] === 'c' && endOn.order[4] === 'a' && endOn.order[0] === 'e' && endOn.cost <= base.cost + 12 && /far end/.test(endOn.why), { base, endOn });
+const C0 = { kind: 'flexible', here: 16, pace: 0.5, hubM: 17 }, base = order(HUB, C0), spA = order(HUB, Object.assign({ spot: 9 }, C0)), spC = order(HUB, Object.assign({ spot: 11 }, C0));
+ok('[end] while the finale is a show, the tour ends by the spot to watch it from (a spot by a: it ends at a, for the same walk); a spot by the shortest order\'s end changes nothing',
+  base.order[4] === 'c' && spA.order[4] === 'a' && spA.order[0] === 'e' && spA.cost === base.cost && /show's spot/.test(spA.why) && spA.spotWalkS === 0 && spC.order.join() === base.order.join() && spC.spotWalkS === 0, { base, spA, spC });
+const far = [{ id: 'a', idx: 0, m: 0, role: '' }, { id: 'b', idx: 1, m: 20, role: '' }, { id: 'c', idx: 2, m: 22, role: '' }, { id: 'd', idx: 3, m: 40, role: '' }];
+const far1 = order(far, { kind: 'flexible', here: 21, pace: 0.5 }), far2 = order(far, { kind: 'flexible', here: 21, pace: 0.5, spot: 40 });
+ok('[end] the walk to the spot counts: a spot at the far end (40 m) takes the order ending there, though its stops walk 2 s more (the walk back would be 80 s)',
+  far1.order[3] === 'a' && far2.order[3] === 'd' && far2.cost <= far1.cost + 2 && far2.spotWalkS === 0, { far1, far2 });
 const S4 = [{ id: 'a', idx: 0, m: 0, role: '' }, { id: 'b', idx: 1, m: 4, role: '' }, { id: 'c', idx: 2, m: 9, role: '' }, { id: 'd', idx: 3, m: 11, role: '' }];
 const finS = S4.map(s => Object.assign({}, s, { role: s.id === 'b' ? 'finale' : '' }));
-const fin1 = order(finS, { kind: 'flexible', here: 5, pace: 0.5 }), fin2 = order(finS, { kind: 'flexible', here: 5, pace: 0.5, ends: [0, 11] });
-const kept1 = order(S4, { kind: 'kept', here: 5, pace: 0.5 }), kept2 = order(S4, { kind: 'kept', here: 5, pace: 0.5, ends: [0, 11] });
-const fo1 = order(S4, { kind: 'flexible', here: 5, pace: 0.5, force: 'c', ends: [0, 11] });
-const far = [{ id: 'a', idx: 0, m: 0, role: '' }, { id: 'b', idx: 1, m: 20, role: '' }, { id: 'c', idx: 2, m: 22, role: '' }, { id: 'd', idx: 3, m: 40, role: '' }];
-const far1 = order(far, { kind: 'flexible', here: 21, pace: 0.5 }), far2 = order(far, { kind: 'flexible', here: 21, pace: 0.5, ends: [0, 40] });
-ok('[end] a soft rule: an author\'s finale, a story\'s order and a jump stay as they were; a far end costing more than 12 s is not taken',
-  fin1.order.join() === fin2.order.join() && fin2.order[3] === 'b' && kept1.order.join() === kept2.order.join() && fo1.order[0] === 'c' && far1.order.join() === far2.order.join(), { fin1, fin2, kept2, fo1, far1, far2 });
+const fin1 = order(finS, { kind: 'flexible', here: 5, pace: 0.5 }), fin2 = order(finS, { kind: 'flexible', here: 5, pace: 0.5, spot: 0 });
+const kept1 = order(S4, { kind: 'kept', here: 5, pace: 0.5 }), kept2 = order(S4, { kind: 'kept', here: 5, pace: 0.5, spot: 0 });
+const fo1 = order(S4, { kind: 'flexible', here: 5, pace: 0.5, force: 'c', spot: 0 });
+ok('[end] a soft rule: an author\'s finale, a story\'s order and a jump stay as they were with a spot marked',
+  fin1.order.join() === fin2.order.join() && fin2.order[3] === 'b' && kept1.order.join() === kept2.order.join() && fo1.order[0] === 'c', { fin1, fin2, kept2, fo1 });
 
 // ---------- [shots] ----------
 const boxes = { ow3: { x0: 0, y0: 0, x1: 640, y1: 115 }, rp3: { x0: 150, y0: 382, x1: 640, y1: 441 }, rp2: { x0: 468, y0: 390, x1: 482, y1: 400, points: true }, tw3: { x0: 511, y0: 300, x1: 524, y1: 318, points: true },
@@ -97,11 +101,13 @@ ok('[shots] the parts grouped by time (the river\'s three in one shot), each sho
   sh[0].uses.join() === 'ow3,rp3,rp2' && sh[0].box.x0 === 468 && sh[0].box.x1 === 482 && sh.some(s => s.uses.join() === 'sq1') && sh[sh.length - 1].uses.join() === 'rp5', sh.map(s => s.uses.join('+') + '@' + s.t0));
 const fp = o => run('filmPath(' + JSON.stringify(sh) + ',{w:640,h:441.5},' + JSON.stringify(o) + ')');
 const film = fp({}), calm = fp({ calm: true }), rm = fp({ reduce: true });
-ok('[shots] the film opens on the whole wall, arrives before each shot\'s first part (never sooner than 2 s after the last), and ends on the palace',
-  film[0].span === 640 && film[0].shot === -1 && film[1].t1 === 4 && film.slice(2).every((k, i) => k.t1 <= sh[i + 1].t0 && k.t1 - film[i + 1].t1 >= 2 - 1e-9) && film[film.length - 1].shot === sh.length - 1 && Math.abs(film[film.length - 1].cx - 390) < 1, film);
+const spn = run('showSpan(' + JSON.stringify(sh) + ')'), longF = run('filmPath(' + JSON.stringify(sh) + ',{w:3840,h:441.5},{})');
+ok('[shots] the film opens on the show\'s span (its first part to the palace, a tenth of room round it, never wider than the wall), arrives before each shot\'s first part (never sooner than 2 s after the last), and ends on the palace',
+  film[0].shot === -1 && Math.abs(film[0].cx - (spn.x0 + spn.x1) / 2) < 0.01 && film[0].span === Math.round(Math.min(640, (spn.x1 - spn.x0) * 1.1) * 10) / 10 && film[1].t1 === 4 && film.slice(2).every((k, i) => k.t1 <= sh[i + 1].t0 && k.t1 - film[i + 1].t1 >= 2 - 1e-9) && film[film.length - 1].shot === sh.length - 1 && Math.abs(film[film.length - 1].cx - 390) < 1, film);
 ok('[shots] Calm glides over 2.4 s, Reduce Motion cuts (no glide)', calm.slice(1).every(k => Math.abs(k.t1 - k.t0 - 2.4) < 0.01 || k.t0 === 0) && rm.slice(1).every(k => k.t1 === k.t0), { calm: calm.slice(1, 3), rm: rm.slice(1, 3) });
 const fa = run('[filmAt(' + JSON.stringify(film) + ',0),filmAt(' + JSON.stringify(film) + ',' + film[2].t1 + ')]');
-ok('[shots] the frame at the start is the whole wall, at an arrival the shot\'s', fa[0].span === 640 && fa[1].shot === film[2].shot && Math.abs(fa[1].cx - film[2].cx) < 0.01, fa);
+ok('[shots] on a long wall (3840) the opening frames the show\'s span, not the whole wall', longF[0].span <= (spn.x1 - spn.x0) * 1.1 + 0.1 && longF[0].span < 3840 / 4, { span: spn, open: longF[0] });
+ok('[shots] the frame at the start is the opening\'s, at an arrival the shot\'s', fa[0].span === film[0].span && fa[1].shot === film[2].shot && Math.abs(fa[1].cx - film[2].cx) < 0.01, fa);
 
 // ---------- [spot] ----------
 const sp = (v, best) => run('spotGuide(' + JSON.stringify(v) + ',{x0:0,x1:600}' + (best != null ? ',' + best : '') + ')');
