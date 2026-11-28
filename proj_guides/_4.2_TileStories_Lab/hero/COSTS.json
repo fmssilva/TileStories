@@ -205,8 +205,689 @@
    "headers": {
     "character-cost": "220"
    }
+  },
+  {
+   "n": 10,
+   "run": "2",
+   "hero": "H6 cover",
+   "take": 1,
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.04,
+   "cost_usd": 0.0429,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:26:03",
+   "ended": "2026-11-28T11:26:18",
+   "status": "ok",
+   "note": "cover",
+   "seconds_waited": 15.4,
+   "usage": {
+    "promptTokenCount": 2332,
+    "candidatesTokenCount": 1415,
+    "totalTokenCount": 4524,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 92
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 2240
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 777,
+    "serviceTier": "standard"
+   },
+   "bytes": 612564
+  },
+  {
+   "n": 11,
+   "run": "2",
+   "hero": "H6 cover",
+   "take": 2,
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.04,
+   "cost_usd": 0.0383,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:26:50",
+   "ended": "2026-11-28T11:27:04",
+   "status": "ok",
+   "note": "cover",
+   "seconds_waited": 14.0,
+   "usage": {
+    "promptTokenCount": 2332,
+    "candidatesTokenCount": 1438,
+    "totalTokenCount": 3931,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 2240
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 92
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 161,
+    "serviceTier": "standard"
+   },
+   "bytes": 615937
+  },
+  {
+   "n": 12,
+   "run": "2",
+   "hero": "H6 cover",
+   "take": 3,
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.04,
+   "cost_usd": 0.0377,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:27:04",
+   "ended": "2026-11-28T11:27:15",
+   "status": "ok",
+   "note": "cover",
+   "seconds_waited": 10.3,
+   "usage": {
+    "promptTokenCount": 2332,
+    "candidatesTokenCount": 1424,
+    "totalTokenCount": 3841,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 92
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 2240
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 85,
+    "serviceTier": "standard"
+   },
+   "bytes": 613935
+  },
+  {
+   "n": 13,
+   "run": "2",
+   "hero": "H6 cover",
+   "take": 4,
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.04,
+   "cost_usd": 0.0416,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:27:15",
+   "ended": "2026-11-28T11:27:29",
+   "status": "ok",
+   "note": "cover",
+   "seconds_waited": 14.5,
+   "usage": {
+    "promptTokenCount": 2332,
+    "candidatesTokenCount": 1413,
+    "totalTokenCount": 4339,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 92
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 2240
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 594,
+    "serviceTier": "standard"
+   },
+   "bytes": 613338
+  },
+  {
+   "n": 14,
+   "run": "2",
+   "hero": "H6 colour",
+   "take": 1,
+   "provider": "gemini",
+   "model": "gemini-3-pro-image",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.134,
+   "est_usd": 0.15,
+   "cost_usd": 0.138,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:27:30",
+   "ended": "2026-11-28T11:27:52",
+   "status": "ok",
+   "note": "colour",
+   "seconds_waited": 22.4,
+   "usage": {
+    "promptTokenCount": 586,
+    "candidatesTokenCount": 1272,
+    "totalTokenCount": 2093,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 70
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 516
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 235,
+    "serviceTier": "standard"
+   },
+   "bytes": 2566813
+  },
+  {
+   "n": 15,
+   "run": "2",
+   "hero": "H6 colour",
+   "take": 2,
+   "provider": "gemini",
+   "model": "gemini-3-pro-image",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.134,
+   "est_usd": 0.15,
+   "cost_usd": 0.1382,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:27:52",
+   "ended": "2026-11-28T11:28:15",
+   "status": "ok",
+   "note": "colour",
+   "seconds_waited": 22.8,
+   "usage": {
+    "promptTokenCount": 586,
+    "candidatesTokenCount": 1294,
+    "totalTokenCount": 2132,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 70
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 516
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 252,
+    "serviceTier": "standard"
+   },
+   "bytes": 2851809
+  },
+  {
+   "n": 16,
+   "run": "2",
+   "hero": "H6 colour",
+   "take": 3,
+   "provider": "gemini",
+   "model": "gemini-3-pro-image",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.134,
+   "est_usd": 0.15,
+   "cost_usd": 0.1377,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:28:15",
+   "ended": "2026-11-28T11:28:38",
+   "status": "ok",
+   "note": "colour",
+   "seconds_waited": 23.2,
+   "usage": {
+    "promptTokenCount": 586,
+    "candidatesTokenCount": 1285,
+    "totalTokenCount": 2079,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 70
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 516
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 208,
+    "serviceTier": "standard"
+   },
+   "bytes": 2655485
+  },
+  {
+   "n": 17,
+   "run": "2",
+   "hero": "H6 colour",
+   "take": 4,
+   "provider": "gemini",
+   "model": "gemini-3-pro-image",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.134,
+   "est_usd": 0.15,
+   "cost_usd": 0.1375,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:28:38",
+   "ended": "2026-11-28T11:29:01",
+   "status": "ok",
+   "note": "colour",
+   "seconds_waited": 22.3,
+   "usage": {
+    "promptTokenCount": 586,
+    "candidatesTokenCount": 1288,
+    "totalTokenCount": 2070,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 70
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 516
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 196,
+    "serviceTier": "standard"
+   },
+   "bytes": 2783113
+  },
+  {
+   "n": 18,
+   "run": "2",
+   "hero": "H6 colour",
+   "take": 5,
+   "provider": "gemini",
+   "model": "gemini-3-pro-image",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.134,
+   "est_usd": 0.15,
+   "cost_usd": 0.1372,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:29:01",
+   "ended": "2026-11-28T11:29:23",
+   "status": "ok",
+   "note": "colour",
+   "seconds_waited": 21.9,
+   "usage": {
+    "promptTokenCount": 586,
+    "candidatesTokenCount": 1280,
+    "totalTokenCount": 2035,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 70
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 516
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 169,
+    "serviceTier": "standard"
+   },
+   "bytes": 2892114
+  },
+  {
+   "n": 19,
+   "run": "2",
+   "hero": "H6 colour",
+   "take": 6,
+   "provider": "gemini",
+   "model": "gemini-3-pro-image",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.134,
+   "est_usd": 0.15,
+   "cost_usd": 0.1373,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:29:23",
+   "ended": "2026-11-28T11:29:44",
+   "status": "ok",
+   "note": "colour",
+   "seconds_waited": 21.0,
+   "usage": {
+    "promptTokenCount": 586,
+    "candidatesTokenCount": 1279,
+    "totalTokenCount": 2039,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 70
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 516
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 174,
+    "serviceTier": "standard"
+   },
+   "bytes": 2654254
+  },
+  {
+   "n": 20,
+   "run": "2",
+   "hero": "H4 360p a",
+   "take": 1,
+   "provider": "gemini",
+   "model": "gemini-omni-1.2-flash",
+   "units": 6,
+   "unit": "s",
+   "unit_usd": 0.0232,
+   "est_usd": 0.172,
+   "cost_usd": 0.1497,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:30:39",
+   "ended": "2026-11-28T11:31:00",
+   "status": "ok",
+   "note": "first=last frame (study 6's quay crop, mosaic), 360p, 16:9, 6 s, prompt a; from the usage (output tokens at the video rate, thought at the text rate)",
+   "seconds_waited": 21.4,
+   "usage": {
+    "total_tokens": 14689,
+    "total_input_tokens": 2299,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 99
+     },
+     {
+      "modality": "image",
+      "tokens": 2200
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 11586,
+    "output_tokens_by_modality": [
+     {
+      "modality": "video",
+      "tokens": 11586
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 804,
+    "initial_input_tokens": 2299
+   },
+   "bytes": 1591673
+  },
+  {
+   "n": 21,
+   "run": "2",
+   "hero": "H4 360p b",
+   "take": 2,
+   "provider": "gemini",
+   "model": "gemini-omni-1.2-flash",
+   "units": 6,
+   "unit": "s",
+   "unit_usd": 0.0232,
+   "est_usd": 0.172,
+   "cost_usd": 0.1517,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:31:01",
+   "ended": "2026-11-28T11:31:20",
+   "status": "ok",
+   "note": "first=last frame (study 6's quay crop, mosaic), 360p, 16:9, 6 s, prompt b; from the usage (output tokens at the video rate, thought at the text rate)",
+   "seconds_waited": 19.2,
+   "usage": {
+    "total_tokens": 14945,
+    "total_input_tokens": 2337,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 137
+     },
+     {
+      "modality": "image",
+      "tokens": 2200
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 11586,
+    "output_tokens_by_modality": [
+     {
+      "modality": "video",
+      "tokens": 11586
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 1022,
+    "initial_input_tokens": 2337
+   },
+   "bytes": 1556720
+  },
+  {
+   "n": 22,
+   "run": "2",
+   "hero": "H4 720p c",
+   "take": 3,
+   "provider": "gemini",
+   "model": "gemini-omni-1.2-flash",
+   "units": 6,
+   "unit": "s",
+   "unit_usd": 0.0695,
+   "est_usd": 0.45,
+   "cost_usd": 0.4251,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:33:59",
+   "ended": "2026-11-28T11:34:29",
+   "status": "ok",
+   "note": "first=last frame (study 6's quay crop, mosaic), 720p, 16:9, 6 s, prompt c; from the usage (output tokens at the video rate, thought at the text rate)",
+   "seconds_waited": 29.6,
+   "usage": {
+    "total_tokens": 37619,
+    "total_input_tokens": 2358,
+    "input_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 2200
+     },
+     {
+      "modality": "text",
+      "tokens": 158
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 34752,
+    "output_tokens_by_modality": [
+     {
+      "modality": "video",
+      "tokens": 34752
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 509,
+    "initial_input_tokens": 2358
+   },
+   "bytes": 2137544
+  },
+  {
+   "n": 23,
+   "run": "2",
+   "hero": "H4 720p c",
+   "take": 4,
+   "provider": "gemini",
+   "model": "gemini-omni-1.2-flash",
+   "units": 6,
+   "unit": "s",
+   "unit_usd": 0.0695,
+   "est_usd": 0.45,
+   "cost_usd": 0.45,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:34:29",
+   "ended": "2026-11-28T11:35:07",
+   "status": "stopped by the agent mid-call (the developer new rule: drafts only); no video received; billing unknown",
+   "note": "first=last frame (study 6's quay crop, mosaic), 720p, 16:9, 6 s, prompt c; counted at the estimate until the Cloud console shows otherwise"
+  },
+  {
+   "n": 24,
+   "run": "2",
+   "hero": "H5 sam3 boats",
+   "take": 1,
+   "provider": "fal",
+   "model": "fal-ai/sam-3/image",
+   "units": 1,
+   "unit": "request",
+   "unit_usd": 0.005,
+   "est_usd": 0.005,
+   "cost_usd": 0.005,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:40:38",
+   "ended": "2026-11-28T11:40:45",
+   "status": "ok",
+   "note": "SAM 3, prompt 'boat', on the quay frame (1280 x 720); fal bills by its listed price (no usage in the response): the estimate is the cost",
+   "seconds_waited": 7.0,
+   "request_id": "01a221f5-16e3-76a3-81cb-0277cb0f2e19"
+  },
+  {
+   "n": 25,
+   "run": "2",
+   "hero": "H5 vace 480p",
+   "take": 1,
+   "provider": "fal",
+   "model": "fal-ai/wan-vace-14b/inpainting",
+   "units": 5.062,
+   "unit": "s",
+   "unit_usd": 0.04,
+   "est_usd": 0.2025,
+   "cost_usd": 0.2025,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:41:09",
+   "ended": "2026-11-28T11:44:20",
+   "status": "ok",
+   "note": "480p, 81 frames at 16 fps, the boats' mask, the still clip as source; fal bills by its listed price (no usage in the response): the estimate is the cost",
+   "seconds_waited": 191.5,
+   "request_id": "01a221f5-8cef-70f1-b929-1034da26b44f"
+  },
+  {
+   "n": 26,
+   "run": "2",
+   "hero": "H5 vace 480p",
+   "take": 2,
+   "provider": "fal",
+   "model": "fal-ai/wan-vace-14b/inpainting",
+   "units": 5.062,
+   "unit": "s",
+   "unit_usd": 0.04,
+   "est_usd": 0.2025,
+   "cost_usd": 0.2025,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:44:21",
+   "ended": "2026-11-28T11:46:39",
+   "status": "ok",
+   "note": "480p, 81 frames at 16 fps, the boats' mask, the still clip as source; fal bills by its listed price (no usage in the response): the estimate is the cost",
+   "seconds_waited": 137.4,
+   "request_id": "01a221f8-7e3f-7911-a32a-2245eb0bd7f2"
+  },
+  {
+   "n": 27,
+   "run": "2",
+   "hero": "H5 kling std",
+   "take": 1,
+   "provider": "fal",
+   "model": "fal-ai/kling-video/v3/standard/image-to-video",
+   "units": 5,
+   "unit": "s",
+   "unit_usd": 0.084,
+   "est_usd": 0.42,
+   "cost_usd": 0.42,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:46:41",
+   "ended": "2026-11-28T11:48:09",
+   "status": "ok",
+   "note": "start = end = the quay frame, 5 s, audio off; fal bills by its listed price (no usage in the response): the estimate is the cost",
+   "seconds_waited": 88.4,
+   "request_id": "01a221fa-9f57-75b2-aa68-15ba893dd431"
   }
  ],
- "total_usd": 0.0,
+ "total_usd": 2.9929,
  "total_eleven_credits": 1320
 }

@@ -1,79 +1,247 @@
 {
- "asset": "H4 · the living quay (Gemini Omni 1.2 Flash)",
- "status": "stopped: no take made",
- "made": "2026-11-28",
- "why": "The Gemini API key is on the free tier. gemini-omni-1.2-flash has no free tier (pricing page, checked 2026-11-28): the first take returned HTTP 429 'limit: 0 requests per day on Free Tier', not billed. Per the brief, H4 stopped; no other paid model was tried.",
- "checked": {
-  "model_listed": "models/gemini-omni-1.2-flash (Gemini Omni 1.2 Flash, version 001, generateContent; video through POST v1beta/interactions)",
-  "price": "$12.00 per 1M video output tokens, 5,792 tokens per s at 720p = about $0.0695 per s (study: $0.07); thinking $9.00 per 1M; input $1.50 per 1M; free tier: not available (aistudio.google.com/docs/pricing, 2026-11-28)",
-  "quote": "4 takes x 6 s x $0.0695 = $1.67 (+ about $0.03 thinking and inputs)",
-  "api": "interactions: input [frame 0 image, the same image as the last frame, the prompt], response_format {type video, resolution 720p, duration 6s, aspect_ratio 16:9}; first+last frame allows 3-10 s; audio is always generated (dropped in post)"
+ "asset": "H4 Â· the living quay (Gemini Omni 1.2 Flash)",
+ "status": "drafts ready for the developer's pick; the 720p final is waiting for the developer's pick",
+ "rule": "the developer, 2026-11-28: drafts first; the final quality only after the developer confirms the product",
+ "final_720p": {
+  "status": "waiting for the developer's pick",
+  "quote": "2 takes x 6 s x $0.0695 + thinking = about $0.90",
+  "early_sample": "one 720p take (quay_720pc_take3.mp4, prompt c) was made before the rule reached the agent; a second (take 4) was stopped mid-call: no video, billing unknown, counted at its $0.45 estimate in the ledger"
  },
+ "made": "2026-11-28",
+ "method": "_4.4.1 4.1: 2 drafts at 360p (prompt a = study 6 word for word; b = a + one sentence holding all but the quay still). Both drafts added figures and boats that are not painted on the wall (a swapped the palisade for sailboats); b held more. The final's proposed prompt c = b + 'Do not add, remove or replace anything: only what is already painted moves, and only a little.' The preview below is post-processed from the best draft (360p upscaled to the 720p frame), enough to judge it on the wall",
  "files": {
-  "frame0": {
-   "path": "H4/quay_first_frame.jpg",
-   "bytes": 397069,
+  "video_stacked_alpha": {
+   "path": "H4/quay_living_draft_stacked.mp4",
+   "bytes": 478271,
    "size_px": [
     1280,
-    720
+    752
    ],
-   "note": "the first and the last frame to upload: the Commons photo only, warped into the Lab frame"
+   "fps": 24.0,
+   "frames": 286,
+   "seconds": 11.92,
+   "loop": "pingpong",
+   "codec": "H.264 High, yuv420p, BT.709 limited, faststart, no audio",
+   "layout": "colour on top (1280 x 376, colour x alpha: black where transparent), alpha below (grey = alpha)"
+  },
+  "first": {
+   "path": "H4/quay_living_draft_first.png",
+   "note": "RGBA: the wall's band with the alpha: frame 0 = the wall"
+  },
+  "mask": {
+   "path": "H4/quay_mask.png"
+  },
+  "grout_overlay": {
+   "path": "H4/quay_grout_overlay.png",
+   "note": "the wall's own joints in the band, RGBA, drawn unshifted on top"
+  },
+  "frame_sent": {
+   "path": "H4/quay_first_frame.jpg",
+   "note": "the first and the last frame sent (the registered mosaic)"
+  },
+  "takes": {
+   "quay_360pa_take1.mp4": "H4/takes/quay_360pa_take1.mp4",
+   "quay_360pb_take2.mp4": "H4/takes/quay_360pb_take2.mp4",
+   "quay_720pc_take3.mp4": "H4/takes/quay_720pc_take3.mp4"
   },
   "contact": {
-   "path": "H4/contact.png",
-   "note": "the wall | frame 0 as uploaded | frame 0 after the colour map"
+   "path": "H4/contact.png"
   }
  },
  "crop_lab_px": {
   "window": {
-   "x0": 580.0,
+   "x0": 380.0,
    "y0": 646.75,
-   "x1": 1000.0,
+   "x1": 800.0,
    "y1": 883.0
   },
   "living_band": {
-   "x0": 580.0,
+   "x0": 380.0,
    "y0": 760,
-   "x1": 1000.0,
+   "x1": 800.0,
    "y1": 883
   },
-  "study_crop": {
-   "x0": 380,
-   "y0": 760,
-   "x1": 800,
-   "y1": 883
-  },
-  "why_moved": "Lab x < 575.5 has no open-licence source: only the Lab photo ((c) DDF/IMC, input rights unknown), which is never uploaded (study 4.5 rule 2). The window keeps the crop's 420 Lab px width and the quay band, moved 200 px right onto the Commons photo (boats and the three walking figures at Lab x 820-870 are inside it), and is 16:9 for 720p."
+  "video_px_per_lab_px": 3.0476190476190474,
+  "placement": "draw the colour (1280 x 376) over Lab x 380-800, y 760-883 (scale 3.0476 px per Lab px; the band's last row repeated once for an even height)"
  },
  "label": "Animated with AI",
  "source": {
-  "photo": "Wikimedia Commons, File:Museu do Azulejo - Lisboa - Portugal (51193736496).jpg",
-  "author": "Vitor Oliveira (Flickr: Portuguese_eyes)",
-  "licence": "CC BY-SA 2.0",
+  "photo": "the registered mosaic (source/registered_2x.jpg): the Lab photo ((c) DDF/IMC) with the Commons detail (Vitor Oliveira, CC BY-SA 2.0)",
   "input_rights": "prototype",
-  "attribution": "Photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons"
+  "note": "the developer, 2026-11-28: any photo may be used in the prototype; nothing in the Lab ships, Unity redoes everything"
  },
- "quote_line": "4 takes · about $1.70 · Gemini this month $0.00 of $10",
- "prompt": "A blue-and-white 18th-century Portuguese azulejo tile painting comes gently alive. Locked-off camera, no zoom, no pan. The small boats rock slowly on the river, two painted figures walk a few steps along the quay, the water ripples. Keep the hand-painted cobalt-on-white brush style, flat, no photorealism, no 3D, no new objects, no text. Every colour stays cobalt blue on tin white.",
+ "quote_line": "2 drafts at 360p Â· about $0.30 Â· Gemini this month $2.99 of $10 (all heroes, run 2)",
+ "prompt_a": "A blue-and-white 18th-century Portuguese azulejo tile painting comes gently alive. Locked-off camera, no zoom, no pan. The small boats rock slowly on the river, two painted figures walk a few steps along the quay, the water ripples. Keep the hand-painted cobalt-on-white brush style, flat, no photorealism, no 3D, no new objects, no text. Every colour stays cobalt blue on tin white.",
+ "prompt_c_adds": "Only the boats, the water and the small figures on the quay move; the buildings, the tile joints and every line elsewhere stay perfectly still. The last frame is identical to the first. Do not add, remove or replace anything: only what is already painted moves, and only a little.",
+ "best": {
+  "take": "quay_360pb_take2.mp4",
+  "why": "Draft b (the study's prompt plus one sentence holding all but the quay still) holds the tile grid 3.5 times steadier than draft a (joints dL 1.0 against 3.6) with no camera drift, keeps the palisade (draft a swapped it for sailboats), and still moves the quay band 3.4 times more than the rest; both drafts add two walking figures and a boat that are not painted there, the reason for the final's proposed prompt c"
+ },
  "judge_measures": {
-  "frame0_vs_wall_dE76_mean_raw": 19.32,
-  "frame0_vs_wall_dE76_mean_after_colour_map": 11.34,
-  "frame0_vs_wall_dE76_p95_after_colour_map": 27.39,
-  "frame0_vs_wall_dE76_mean_after_colour_map_quay_band": 11.61,
-  "frame0_vs_wall_shift_px_at_720p": [
-   -0.16,
-   0.01
-  ],
-  "note": "frame 0 here is the uploaded Commons frame, not a take: these are the floor the takes start from. The Lab host draws frame 0 from the wall itself (call 115, P9.3), so only the moving parts carry this gap"
+  "takes": {
+   "h4_360pa_take1.mp4": {
+    "file": "h4_360pa_take1.mp4",
+    "frames": 144,
+    "fps": 24.0,
+    "seconds": 6.0,
+    "frame0_dE": 13.22,
+    "last_dE": 13.25,
+    "drift_px_720p": 0.08,
+    "grid_dL_mean": 3.59,
+    "grid_dL_worst": 4.99,
+    "motion_band": 4.84,
+    "motion_above": 0.75,
+    "motion_ratio": 6.42,
+    "palette_dE_moving": 5.42,
+    "seam_ratio": 4.92,
+    "frame_step_dE": 0.45,
+    "motion_boats": 1.86,
+    "motion_band_not_boats": 5.11,
+    "boats_only_ratio": 0.36,
+    "moving_outside_boats_share": 0.181
+   },
+   "h4_360pb_take2.mp4": {
+    "file": "h4_360pb_take2.mp4",
+    "frames": 144,
+    "fps": 24.0,
+    "seconds": 6.0,
+    "frame0_dE": 13.22,
+    "last_dE": 13.22,
+    "drift_px_720p": 0.05,
+    "grid_dL_mean": 1.02,
+    "grid_dL_worst": 1.22,
+    "motion_band": 2.48,
+    "motion_above": 0.74,
+    "motion_ratio": 3.35,
+    "palette_dE_moving": 5.83,
+    "seam_ratio": 5.32,
+    "frame_step_dE": 0.39,
+    "motion_boats": 0.82,
+    "motion_band_not_boats": 2.63,
+    "boats_only_ratio": 0.31,
+    "moving_outside_boats_share": 0.095
+   },
+   "h4_720pc_take3.mp4": {
+    "file": "h4_720pc_take3.mp4",
+    "frames": 144,
+    "fps": 24.0,
+    "seconds": 6.0,
+    "frame0_dE": 2.87,
+    "last_dE": 2.87,
+    "drift_px_720p": 0.06,
+    "grid_dL_mean": 0.69,
+    "grid_dL_worst": 0.81,
+    "motion_band": 1.82,
+    "motion_above": 0.41,
+    "motion_ratio": 4.45,
+    "palette_dE_moving": 6.32,
+    "seam_ratio": 4.16,
+    "frame_step_dE": 0.3,
+    "motion_boats": 0.91,
+    "motion_band_not_boats": 1.9,
+    "boats_only_ratio": 0.48,
+    "moving_outside_boats_share": 0.08
+   },
+   "h5_vace480_take1.mp4": {
+    "file": "h5_vace480_take1.mp4",
+    "frames": 81,
+    "fps": 16.0,
+    "seconds": 5.06,
+    "frame0_dE": 11.01,
+    "last_dE": 14.78,
+    "drift_px_720p": 1.46,
+    "grid_dL_mean": 3.42,
+    "grid_dL_worst": 4.18,
+    "motion_band": 1.07,
+    "motion_above": 1.25,
+    "motion_ratio": 0.86,
+    "palette_dE_moving": 8.72,
+    "seam_ratio": 14.6,
+    "frame_step_dE": 0.58,
+    "motion_boats": 1.14,
+    "motion_band_not_boats": 1.06,
+    "boats_only_ratio": 1.07,
+    "moving_outside_boats_share": 0.027
+   },
+   "h5_vace480_take2.mp4": {
+    "file": "h5_vace480_take2.mp4",
+    "frames": 81,
+    "fps": 16.0,
+    "seconds": 5.06,
+    "frame0_dE": 10.95,
+    "last_dE": 14.17,
+    "drift_px_720p": 1.5,
+    "grid_dL_mean": 4.02,
+    "grid_dL_worst": 4.36,
+    "motion_band": 0.98,
+    "motion_above": 1.17,
+    "motion_ratio": 0.83,
+    "palette_dE_moving": 8.83,
+    "seam_ratio": 14.01,
+    "frame_step_dE": 0.58,
+    "motion_boats": 1.03,
+    "motion_band_not_boats": 0.97,
+    "boats_only_ratio": 1.06,
+    "moving_outside_boats_share": 0.024
+   },
+   "h5_kling_take1.mp4": {
+    "file": "h5_kling_take1.mp4",
+    "frames": 121,
+    "fps": 24.0,
+    "seconds": 5.04,
+    "frame0_dE": 2.22,
+    "last_dE": 2.45,
+    "drift_px_720p": 0.03,
+    "grid_dL_mean": 0.56,
+    "grid_dL_worst": 0.81,
+    "motion_band": 0.29,
+    "motion_above": 0.31,
+    "motion_ratio": 0.95,
+    "palette_dE_moving": 7.69,
+    "seam_ratio": 9.8,
+    "frame_step_dE": 0.1,
+    "motion_boats": 0.31,
+    "motion_band_not_boats": 0.29,
+    "boats_only_ratio": 1.09,
+    "moving_outside_boats_share": 0.0
+   }
+  },
+  "finished": {
+   "file": "H4/quay_living_draft_stacked.mp4",
+   "bytes": 478271,
+   "size_px": [
+    1280,
+    752
+   ],
+   "fps": 24.0,
+   "frames": 286,
+   "seconds": 11.92,
+   "loop": "pingpong",
+   "from": "h4_360pb_take2.mp4",
+   "frame0_on_wall_dE": 0.0,
+   "palette_dE_moving_after_lock": 5.54,
+   "seam_ratio_pingpong": 1.23,
+   "grid_dL_on_wall_joints": 0.0,
+   "moving_share_of_band": 0.254,
+   "mask_threshold_std_L": 2.5,
+   "colour_map_fit": "2nd-order RGB, frame 0 -> the wall",
+   "band_lab_px": [
+    380.0,
+    760,
+    800.0,
+    883
+   ]
+  },
+  "how": "scripts/h4_post.py: frame0/last dE76 vs the wall; drift = the largest whole-frame shift (phase correlation); grid dL = |dL| on the wall's joints vs frame 0; motion = std of L over time in the quay band and above it; palette dE = moving pixels to the nearest of the wall's 10 k-means colours; seam = last-vs-first dE over the mean frame step"
  },
- "post_planned": [
-  "drop the audio",
-  "ping-pong (frames 0..N-1, N-2..1: a 12 s loop)",
-  "the mask of what moves: the per-pixel temporal deviation of the take (after the colour map), thresholded, closed, kept inside the quay band, feathered 2 cm",
-  "palette lock: the frame-0 colour map (2nd-order RGB polynomial fitted frame 0 -> wall) on every frame, then chroma clamped to the wall's cobalt-white axis",
-  "the grout overlay: H3/grout_overlay.png covers this window (Lab x 560-1000, y 200-883), drawn unshifted on top",
-  "stacked-alpha MP4 (colour over alpha, H.264 High, BT.709, faststart) of the band's mask box",
-  "measures: frame-0 dE vs the wall, grid steadiness (the grout lines' phase-correlation drift per frame), palette dE95, loop seam (frame N-1 vs 0 against the mean frame step)"
+ "post": [
+  "audio dropped",
+  "palette lock: a 2nd-order RGB map fitted frame 0 -> the wall on every frame, then a and b held to the wall's cobalt-white axis (the residual halved, clipped to 2 sd)",
+  "frame 0 = the wall: the take's frame-0 difference faded out over the first 0.5 s",
+  "the mask: the std of L over time, thresholded, opened, closed, dilated, feathered ~2 Lab px; the band's top 12 px fade in",
+  "the grout: the wall's joints (black-hat, long thin lines) cut out of the alpha (the wall's joints show through) and given as an RGBA overlay",
+  "ping-pong (0..N-1, N-2..1)",
+  "stacked-alpha MP4 (imageio-ffmpeg's libx264)"
  ],
  "ledger": [
   {
@@ -94,40 +262,204 @@
    "status": "HTTP 429, no video (not billed)",
    "note": "first=last frame (the quay window), 720p, 16:9, 6 s",
    "seconds_waited": 0.7
+  },
+  {
+   "n": 20,
+   "run": "2",
+   "hero": "H4 360p a",
+   "take": 1,
+   "provider": "gemini",
+   "model": "gemini-omni-1.2-flash",
+   "units": 6,
+   "unit": "s",
+   "unit_usd": 0.0232,
+   "est_usd": 0.172,
+   "cost_usd": 0.1497,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:30:39",
+   "ended": "2026-11-28T11:31:00",
+   "status": "ok",
+   "note": "first=last frame (study 6's quay crop, mosaic), 360p, 16:9, 6 s, prompt a; from the usage (output tokens at the video rate, thought at the text rate)",
+   "seconds_waited": 21.4,
+   "usage": {
+    "total_tokens": 14689,
+    "total_input_tokens": 2299,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 99
+     },
+     {
+      "modality": "image",
+      "tokens": 2200
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 11586,
+    "output_tokens_by_modality": [
+     {
+      "modality": "video",
+      "tokens": 11586
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 804,
+    "initial_input_tokens": 2299
+   },
+   "bytes": 1591673
+  },
+  {
+   "n": 21,
+   "run": "2",
+   "hero": "H4 360p b",
+   "take": 2,
+   "provider": "gemini",
+   "model": "gemini-omni-1.2-flash",
+   "units": 6,
+   "unit": "s",
+   "unit_usd": 0.0232,
+   "est_usd": 0.172,
+   "cost_usd": 0.1517,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:31:01",
+   "ended": "2026-11-28T11:31:20",
+   "status": "ok",
+   "note": "first=last frame (study 6's quay crop, mosaic), 360p, 16:9, 6 s, prompt b; from the usage (output tokens at the video rate, thought at the text rate)",
+   "seconds_waited": 19.2,
+   "usage": {
+    "total_tokens": 14945,
+    "total_input_tokens": 2337,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 137
+     },
+     {
+      "modality": "image",
+      "tokens": 2200
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 11586,
+    "output_tokens_by_modality": [
+     {
+      "modality": "video",
+      "tokens": 11586
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 1022,
+    "initial_input_tokens": 2337
+   },
+   "bytes": 1556720
+  },
+  {
+   "n": 22,
+   "run": "2",
+   "hero": "H4 720p c",
+   "take": 3,
+   "provider": "gemini",
+   "model": "gemini-omni-1.2-flash",
+   "units": 6,
+   "unit": "s",
+   "unit_usd": 0.0695,
+   "est_usd": 0.45,
+   "cost_usd": 0.4251,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:33:59",
+   "ended": "2026-11-28T11:34:29",
+   "status": "ok",
+   "note": "first=last frame (study 6's quay crop, mosaic), 720p, 16:9, 6 s, prompt c; from the usage (output tokens at the video rate, thought at the text rate)",
+   "seconds_waited": 29.6,
+   "usage": {
+    "total_tokens": 37619,
+    "total_input_tokens": 2358,
+    "input_tokens_by_modality": [
+     {
+      "modality": "image",
+      "tokens": 2200
+     },
+     {
+      "modality": "text",
+      "tokens": 158
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 34752,
+    "output_tokens_by_modality": [
+     {
+      "modality": "video",
+      "tokens": 34752
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 509,
+    "initial_input_tokens": 2358
+   },
+   "bytes": 2137544
+  },
+  {
+   "n": 23,
+   "run": "2",
+   "hero": "H4 720p c",
+   "take": 4,
+   "provider": "gemini",
+   "model": "gemini-omni-1.2-flash",
+   "units": 6,
+   "unit": "s",
+   "unit_usd": 0.0695,
+   "est_usd": 0.45,
+   "cost_usd": 0.45,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:34:29",
+   "ended": "2026-11-28T11:35:07",
+   "status": "stopped by the agent mid-call (the developer new rule: drafts only); no video received; billing unknown",
+   "note": "first=last frame (study 6's quay crop, mosaic), 720p, 16:9, 6 s, prompt c; counted at the estimate until the Cloud console shows otherwise"
   }
  ],
+ "cost_run2_usd": 1.1765,
  "suggested_record": {
   "id": "h4_quay_living",
   "kind": "video",
   "role": "living",
   "name": "The quay, living (Gemini Omni, 6 s, ping-pong)",
+  "file": "hero/H4/quay_living_draft_stacked.mp4",
+  "size": 478271,
   "home": "pois/ribeira_palace",
+  "tier": "full",
   "review": "draft",
   "moves": true,
+  "note_draft": "a 360p draft preview: the record's file becomes the 720p final once picked",
+  "still": "media:h4_quay_still (the wall: H4/quay_living_draft_first.png)",
   "files": {
-   "lab": "hero/H4/quay_living_stacked.mp4",
-   "unity": "hero/H4/quay_living_stacked.mp4"
+   "lab": "hero/H4/quay_living_draft_stacked.mp4",
+   "unity": "hero/H4/quay_living_draft_stacked.mp4"
   },
   "format": {
    "codec": "h264-stacked-alpha",
    "w": 1280,
-   "h": "the band's mask box",
-   "fps": 24,
-   "s": 6,
+   "h": 376,
+   "fps": 24.0,
+   "s": 11.92,
    "loop": "pingpong"
   },
   "fits": {
    "wall": "lisbon_1755",
    "box": [
-    290,
+    190.0,
     380,
-    500,
+    400.0,
     441.5
    ],
    "frame0": true,
    "feather_cm": 2,
    "grout": true,
-   "palette": "panel"
+   "palette": "panel",
+   "grout_file": "hero/H4/quay_grout_overlay.png"
   },
   "make": {
    "how": "generate",
@@ -135,28 +467,31 @@
    "model": "gemini-omni-1.2-flash",
    "version": "001",
    "inputs": [
-    "media:wall_source_commons"
+    "media:wall_photo"
    ],
-   "takes": 4,
-   "picked": null,
+   "prompt": "study 6's prompt + the two holding sentences (READY.json prompt_c_adds)",
+   "takes": 3,
+   "picked": "quay_360pb_take2.mp4",
    "cost": {
-    "usd": null
+    "usd": 1.1765
    },
    "when": "2026-11",
    "steps": [
-    "commons warp to the Lab frame",
-    "first=last frame",
-    "pingpong",
+    "360p drafts",
+    "720p finals",
+    "palette lock",
+    "frame 0 = the wall",
     "motion mask",
-    "palette",
     "grout",
+    "pingpong",
     "stacked alpha"
    ]
   },
   "inputRights": "prototype",
   "fallback": "look:wl_flow_river",
-  "still": "the wall (frame 0)",
-  "note": "fits.box in wall units (Lab px / 2): Lab x 580-1000, y 760-883"
- },
- "rerun": "enable billing on the Gemini key's Google Cloud project (AI Studio > Get API key > the project > Set up billing; a $10 budget alert), then: python h4_prep.py <work>; python h4_generate.py <work> 1 2 3 4"
+  "evidence": {
+   "kind": "record"
+  },
+  "note": "fits.box in wall units (Lab px / 2); the label is computed: Animated with AI (frame 0 is the wall)"
+ }
 }

@@ -16,13 +16,15 @@ def part(path, mime="image/jpeg"):
 
 if JOB == "colour":
     MODEL, PRICE, EST = "gemini-3-pro-image", 0.134, 0.15   # 1K/2K image $0.134 + two input images ~$0.002 + thinking
+    IN_TOK, TH_TOK = 2.0e-6, 12.0e-6                         # input $2.00, text and thinking $12.00 per 1M (no Batch tier listed)
     PROMPT = ("Repaint only the palace as it may have looked in colour, using the reference painting for its colours; keep every line, "
               "window and tile joint of the tile painting exactly in place; painted, flat, no photorealism.")
     parts = [{"text": "Image 1 is the tile painting to repaint. Image 2 is the reference painting (1662)."},
-             part("h6_palace.jpg"), part("paco_hero.jpg"), {"text": PROMPT}]
+             part("h6_palace_mosaic.jpg"), part("paco_hero.jpg"), {"text": PROMPT}]   # run 2: study 6's crop from the mosaic
     cfg = {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "16:9", "imageSize": "2K"}}
 else:
     MODEL, PRICE, EST = "gemini-nano-banana-2.1", 0.0336, 0.04   # 1K image
+    IN_TOK, TH_TOK = 1.5e-6, 7.5e-6
     PROMPT = ("Remove the arched door outlined in red in image 2 from the tile painting in image 1 and paint plain wall and tiles in "
               "its place, continuing the wall's own brushwork and the tile joints around it; change nothing else; cobalt blue on "
               "tin white, painted, flat, no photorealism, no red line.")
@@ -58,7 +60,7 @@ for t in TAKES:
             if d and d.get("data"):
                 img = (base64.b64decode(d["data"]), d.get("mimeType") or d.get("mime_type"))
     u = j.get("usageMetadata", {})
-    cost = round(PRICE + (u.get("promptTokenCount", 0)) * 2e-6 + (u.get("thoughtsTokenCount", 0)) * 12e-6, 4)
+    cost = round(PRICE + (u.get("promptTokenCount", 0)) * IN_TOK + (u.get("thoughtsTokenCount", 0)) * TH_TOK, 4)
     if img:
         ext = ".png" if "png" in (img[1] or "") else ".jpg"
         open(os.path.join(WORK, "h6_%s_take%d%s" % (JOB, t, ext)), "wb").write(img[0])
@@ -66,5 +68,5 @@ for t in TAKES:
         print("take", t, "ok", len(img[0]), dt, "s cost", cost, "total", total)
     else:
         fr = [c.get("finishReason") for c in j.get("candidates", [])]
-        total = ledger_close(n, "200 but no image (%s)" % fr, cost_usd=round(u.get("promptTokenCount", 0) * 2e-6, 4), seconds_waited=dt, usage=u)
+        total = ledger_close(n, "200 but no image (%s)" % fr, cost_usd=round(u.get("promptTokenCount", 0) * IN_TOK + u.get("thoughtsTokenCount", 0) * TH_TOK, 4), seconds_waited=dt, usage=u)
         print("take", t, "no image", fr, j.get("promptFeedback"))

@@ -21,6 +21,11 @@ cv2.imwrite(os.path.join(OUT, "h6_palace.jpg"), img, [cv2.IMWRITE_JPEG_QUALITY, 
 cv2.imwrite(os.path.join(OUT, "h6_palace_wall.png"), mosaic_crop(*P, 4))
 shutil.copy(os.path.join(REPO, "proj_guides", "_4.2_TileStories_Lab", "lab_src", "assets", "paco_hero.jpg"), os.path.join(OUT, "paco_hero.jpg"))
 
+# run 2 (2026-11-28, the developer: in the prototype any photo may be used, inputRights "prototype"): the colour back's input is
+# study 6's own crop from the registered mosaic (the wall as the Lab shows it), Lab x 560-1000 made 16:9 round y 560-780
+P2 = (560.0, 670.0 - 123.75, 1000.0, 670.0 + 123.75)
+cv2.imwrite(os.path.join(OUT, "h6_palace_mosaic.jpg"), mosaic_crop(*P2, 4), [cv2.IMWRITE_JPEG_QUALITY, 95])
+
 D = (988.0, 636.0, 1148.0, 756.0)
 door_wu = [(525, 362), (525, 342), (534, 334), (543, 342), (543, 362)]   # the arch knot is "smooth": drawn as a round top below
 img2, v2 = commons_crop(*D, 4)
@@ -40,6 +45,6 @@ guide = img2.copy()
 cnt, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
 cv2.drawContours(guide, cnt, -1, (0, 0, 255), 3)
 cv2.imwrite(os.path.join(OUT, "h6_door_guide.jpg"), guide, [cv2.IMWRITE_JPEG_QUALITY, 95])
-json.dump({"palace_lab_px": P, "door_crop_lab_px": D, "px_per_lab_px": 4, "door_shape_wall_units": door_wu,
+json.dump({"palace_lab_px": P, "palace_mosaic_lab_px": P2, "door_crop_lab_px": D, "px_per_lab_px": 4, "door_shape_wall_units": door_wu,
            "door_box_lab_px": [1050, 668, 1086, 724]}, open(os.path.join(OUT, "h6_inputs.json"), "w"), indent=1)
 print("ok", img.shape, img2.shape, int((mask > 0).sum()))

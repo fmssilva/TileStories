@@ -14,6 +14,8 @@ SRC = os.path.join(HERO, "source")
 LEDGER = os.path.join(HERO, "COSTS.json")
 CAP_USD = 10.0
 ELEVEN_CREDIT_CAP = 5000
+RUN = os.environ.get("HERO_RUN", "1")            # run 1: the first try (free tier); run 2: after billing (2026-11-28), $5 a run
+RUN_CAP_USD = float(os.environ.get("HERO_RUN_CAP", "10"))
 
 
 def key(name):
@@ -54,9 +56,12 @@ def ledger_open(provider, model, hero, take, units, unit, unit_usd, est_usd=None
     committed = L["total_usd"]
     if committed + est_usd > CAP_USD + 1e-9:
         raise RuntimeError("cap: %.3f + %.3f would pass $%.2f" % (committed, est_usd, CAP_USD))
+    run_total = sum((r.get("cost_usd") if r.get("cost_usd") is not None else r.get("est_usd", 0)) for r in L["rows"] if r.get("run", "1") == RUN)
+    if run_total + est_usd > RUN_CAP_USD + 1e-9:
+        raise RuntimeError("run cap: %.3f + %.3f would pass $%.2f for run %s" % (run_total, est_usd, RUN_CAP_USD, RUN))
     if provider == "elevenlabs" and est_credits is not None and L["total_eleven_credits"] + est_credits > ELEVEN_CREDIT_CAP:
         raise RuntimeError("ElevenLabs credit cap")
-    row = {"n": len(L["rows"]) + 1, "hero": hero, "take": take, "provider": provider, "model": model, "units": units, "unit": unit,
+    row = {"n": len(L["rows"]) + 1, "run": RUN, "hero": hero, "take": take, "provider": provider, "model": model, "units": units, "unit": unit,
            "unit_usd": unit_usd, "est_usd": est_usd, "cost_usd": None, "est_credits": est_credits, "credits": None,
            "started": now(), "ended": None, "status": "calling", "note": note}
     L["rows"].append(row)

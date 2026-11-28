@@ -1,6 +1,6 @@
 {
- "asset": "H6 · two repaints (Nano Banana Pro colour back, Nano Banana 2.1 cover patch) and two sound beds (ElevenLabs SFX v3)",
- "status": "partial: the sound beds ready (Drafts); both repaints stopped, no take",
+ "asset": "H6 Â· two repaints (Nano Banana Pro colour back, Nano Banana 2.1 cover patch) and two sound beds (ElevenLabs SFX v3)",
+ "status": "drafts ready for the developer's pick: the sound beds (6 takes), the cover patch (4 takes), the colour back (6 takes); no final made",
  "made": "2026-11-28",
  "sound": {
   "made": "ElevenLabs Sound Effects v3 (eleven_text_to_sound_v3), loop on, 20 s, mp3_44100_128, 3 takes of each prompt",
@@ -102,7 +102,7 @@
     "id": "h6_bed_river",
     "kind": "sound",
     "role": "bed",
-    "name": "Sound · the river at the quay (20 s loop)",
+    "name": "Sound Â· the river at the quay (20 s loop)",
     "file": "hero/H6/sound_river_3.mp3",
     "home": "pois/ribeira_palace",
     "review": "draft",
@@ -159,7 +159,7 @@
     "id": "h6_bed_market",
     "kind": "sound",
     "role": "bed",
-    "name": "Sound · a far market (20 s loop)",
+    "name": "Sound Â· a far market (20 s loop)",
     "file": "hero/H6/sound_market_1.mp3",
     "home": "pois/ribeira_palace",
     "review": "draft",
@@ -215,50 +215,126 @@
   ]
  },
  "colour_back": {
-  "status": "stopped: no take",
-  "why": "gemini-3-pro-image (Nano Banana Pro) has no free tier; the key is on the free tier: HTTP 429 'limit: 0', not billed",
-  "price_checked": "$0.134 per 1K/2K image, $0.24 per 4K; input $0.0011 an image (2026-11-28, as the study): 6 takes about $0.84",
-  "crop_lab_px": {
-   "x0": 580,
-   "y0": 556,
-   "x1": 1000,
-   "y1": 792,
-   "study": [
-    560,
-    560,
-    1000,
-    780
-   ],
-   "why_moved": "x 560-575 has no open-licence source (the Lab photo, never uploaded); made 16:9 for the model's aspect"
-  },
-  "inputs": [
-   "H6/inputs/h6_palace.jpg (the Commons photo only, 4 px per Lab px)",
-   "H6/inputs/paco_hero.jpg (lab_src/assets/paco_hero.jpg, PD)"
-  ],
+  "status": "drafts: 6 takes; none is a registered recolour",
+  "model": "gemini-3-pro-image (Nano Banana Pro), 2K (2752 x 1536), sync; input = study 6's palace crop from the mosaic (Lab x 560-1000, y 546.25-793.75, 4 px per Lab px) + paco_hero (Dirk Stoop, c. 1662, PD)",
   "prompt": "Repaint only the palace as it may have looked in colour, using the reference painting for its colours; keep every line, window and tile joint of the tile painting exactly in place; painted, flat, no photorealism.",
-  "label": "Reconstruction · AI",
-  "quote_line": "6 takes · about $0.84 · Gemini this month $0.00 of $10",
-  "post_planned": [
-   "register the take to the input (ECC homography on the edges)",
-   "edge overlap (Canny IoU) as the registration measure",
-   "an RGBA picture over the palace box at 2x Lab px",
-   "How we know drafted from the 1662 painting and the panel; the historian checks it"
-  ],
+  "takes": {
+   "take1": {
+    "file": "H6/takes/colour_take1.jpg",
+    "size_px": [
+     2752,
+     1536
+    ],
+    "edge_recall_3px": 0.835,
+    "edge_recall_3px_palace_band": 0.827,
+    "shift_px_at_4x": [
+     0.0,
+     -0.1
+    ],
+    "repainted_share_dE20": 0.159,
+    "repainted_share_dE20_palace_band": 0.225
+   },
+   "take2": {
+    "file": "H6/takes/colour_take2.jpg",
+    "size_px": [
+     2752,
+     1536
+    ],
+    "edge_recall_3px": 0.844,
+    "edge_recall_3px_palace_band": 0.849,
+    "shift_px_at_4x": [
+     0.1,
+     -0.1
+    ],
+    "repainted_share_dE20": 0.19,
+    "repainted_share_dE20_palace_band": 0.286
+   },
+   "take3": {
+    "file": "H6/takes/colour_take3.jpg",
+    "size_px": [
+     2752,
+     1536
+    ],
+    "edge_recall_3px": 0.803,
+    "edge_recall_3px_palace_band": 0.846,
+    "shift_px_at_4x": [
+     0.0,
+     -0.3
+    ],
+    "repainted_share_dE20": 0.232,
+    "repainted_share_dE20_palace_band": 0.24
+   },
+   "take4": {
+    "file": "H6/takes/colour_take4.jpg",
+    "size_px": [
+     2752,
+     1536
+    ],
+    "edge_recall_3px": 0.83,
+    "edge_recall_3px_palace_band": 0.818,
+    "shift_px_at_4x": [
+     0.0,
+     -0.1
+    ],
+    "repainted_share_dE20": 0.168,
+    "repainted_share_dE20_palace_band": 0.246
+   },
+   "take5": {
+    "file": "H6/takes/colour_take5.jpg",
+    "size_px": [
+     2752,
+     1536
+    ],
+    "edge_recall_3px": 0.563,
+    "edge_recall_3px_palace_band": 0.665,
+    "shift_px_at_4x": [
+     0.1,
+     -0.2
+    ],
+    "repainted_share_dE20": 0.926,
+    "repainted_share_dE20_palace_band": 0.919
+   },
+   "take6": {
+    "file": "H6/takes/colour_take6.jpg",
+    "size_px": [
+     2752,
+     1536
+    ],
+    "edge_recall_3px": 0.866,
+    "edge_recall_3px_palace_band": 0.887,
+    "shift_px_at_4x": [
+     0.0,
+     -0.1
+    ],
+    "repainted_share_dE20": 0.123,
+    "repainted_share_dE20_palace_band": 0.148
+   }
+  },
+  "cost_usd": 0.8259,
+  "finding": "takes 1-4 paste a new domed palace taken from the 1662 painting over the panel's own houses (not registered: its windows and lines are not the tiles'); take 5 repaints the whole crop as an oil painting (93 % changed); take 6 recolours the panel's own buildings in the band roughly in place (ochre walls, terracotta roofs; the joints and most lines kept). The edge recall stays 80-87 % in takes 1-4 only because the rest of the crop is untouched",
+  "best": {
+   "take": "H6/takes/colour_take6.jpg",
+   "why": "the only take that recolours what the panel shows instead of pasting the 1662 palace over it: lines kept 87 % (89 % in the palace band), 12 % repainted; still a draft: some houses are redrawn"
+  },
+  "label": "Reconstruction Â· AI",
+  "measures_how": "scripts/h6_post.py: each take resized to the input; lines kept = the share of the input's ink edges (Canny) with a take edge within 3 px; repainted = the share of pixels whose colour moved by dE76 > 20 (in the palace band Lab y 596-724 too); shift = phase correlation",
+  "waiting": "the final waits for the developer's pick (and likely a different method: see the questions)",
   "suggested_record": {
    "id": "h6_palace_colour",
    "kind": "picture",
    "role": "repaint",
-   "name": "The palace front in colour (a reconstruction)",
-   "file": "hero/H6/palace_colour.png",
+   "name": "The palace front in colour (a reconstruction, draft)",
+   "file": "hero/H6/takes/colour_take6.jpg",
    "home": "pois/ribeira_palace",
    "review": "draft",
+   "tier": "full",
    "fits": {
     "wall": "lisbon_1755",
     "box": [
-     290,
-     278,
+     280,
+     273.125,
      500,
-     396
+     396.875
     ],
     "grout": true
    },
@@ -268,10 +344,14 @@
     "model": "gemini-3-pro-image",
     "version": "3",
     "inputs": [
-     "media:wall_source_commons",
+     "media:wall_photo",
      "media:paco_hero"
     ],
     "takes": 6,
+    "picked": 6,
+    "cost": {
+     "usd": 0.8259
+    },
     "when": "2026-11"
    },
    "evidence": {
@@ -284,38 +364,147 @@
   }
  },
  "cover_patch": {
-  "status": "stopped: no take",
-  "why": "gemini-nano-banana-2.1 has no free tier; the key is on the free tier: HTTP 429 'limit: 0', not billed",
-  "price_checked": "$0.0336 per 1K image (2K $0.0504): 4 takes about $0.13",
-  "door": "the wall's only Door shape is the Twin-tower church's (D.wall.pois twin_tower_church shape_2, wall units x 525-543, y 334-362 = Lab px x 1050-1086, y 668-724); the Ribeira Palace has no Door shape",
-  "crop_lab_px": [
-   988.0,
-   636.0,
-   1148.0,
-   756.0
-  ],
-  "inputs": [
-   "H6/inputs/h6_door.jpg",
-   "H6/inputs/h6_door_guide.jpg (the Door shape outlined in red)",
-   "H6/inputs/h6_door_mask.png"
-  ],
-  "prompt": "(study 6 gives no exact words) Remove the arched door outlined in red in image 2 from the tile painting in image 1 and paint plain wall and tiles in its place, continuing the wall's own brushwork and the tile joints around it; change nothing else; cobalt blue on tin white, painted, flat, no photorealism, no red line.",
+  "status": "drafts: 4 takes; the picked one cut into a patch file",
+  "model": "gemini-nano-banana-2.1, 1K (1200 x 896), sync; input = the Commons crop round the Twin-tower church's Door shape (Lab x 988-1148, y 636-756, 4 px per Lab px) + the same with the Door outlined in red",
+  "door": "the Twin-tower church's Door shape (D.wall.pois twin_tower_church shape_2: Lab px x 1050-1086, y 668-724), as the developer confirmed",
+  "takes": {
+   "take1": {
+    "file": "H6/takes/cover_take1.jpg",
+    "kept_outside_dE76_mean": 2.39,
+    "kept_outside_dE76_p95": 4.41,
+    "door_gone_L_gap": 10.8,
+    "door_L_gap_before": 16.2,
+    "on_wall_patch_vs_ring_dE76": 14.27,
+    "on_wall_seam_gradient_ratio": 0.91,
+    "ecc_affine": [
+     [
+      1.0,
+      -0.0,
+      -0.0108
+     ],
+     [
+      -0.0,
+      1.0043,
+      -1.0594
+     ]
+    ]
+   },
+   "take2": {
+    "file": "H6/takes/cover_take2.jpg",
+    "kept_outside_dE76_mean": 2.3,
+    "kept_outside_dE76_p95": 4.04,
+    "door_gone_L_gap": 7.7,
+    "door_L_gap_before": 16.2,
+    "on_wall_patch_vs_ring_dE76": 13.14,
+    "on_wall_seam_gradient_ratio": 0.9,
+    "ecc_affine": [
+     [
+      1.0,
+      -0.0,
+      0.0158
+     ],
+     [
+      -0.0,
+      1.0044,
+      -1.0607
+     ]
+    ]
+   },
+   "take3": {
+    "file": "H6/takes/cover_take3.jpg",
+    "kept_outside_dE76_mean": 2.51,
+    "kept_outside_dE76_p95": 4.65,
+    "door_gone_L_gap": 7.2,
+    "door_L_gap_before": 16.2,
+    "on_wall_patch_vs_ring_dE76": 13.54,
+    "on_wall_seam_gradient_ratio": 0.89,
+    "ecc_affine": [
+     [
+      1.0,
+      0.0,
+      0.0119
+     ],
+     [
+      -0.0,
+      1.0044,
+      -1.0565
+     ]
+    ]
+   },
+   "take4": {
+    "file": "H6/takes/cover_take4.jpg",
+    "kept_outside_dE76_mean": 2.28,
+    "kept_outside_dE76_p95": 4.27,
+    "door_gone_L_gap": 6.8,
+    "door_L_gap_before": 16.2,
+    "on_wall_patch_vs_ring_dE76": 9.24,
+    "on_wall_seam_gradient_ratio": 0.82,
+    "ecc_affine": [
+     [
+      1.0,
+      0.0,
+      -0.0201
+     ],
+     [
+      -0.0,
+      1.0044,
+      -1.0575
+     ]
+    ]
+   }
+  },
+  "score": {
+   "take1": 3.075,
+   "take2": 2.644,
+   "take3": 2.686,
+   "take4": 2.24
+  },
+  "best_by_score": "take4",
+  "best": {
+   "take": "H6/takes/cover_take3.jpg",
+   "why": "by eye over the score: take 3 removes the door cleanly, keeps the pilasters and adds nothing (take 4 scores best only because a faint blue ghost of the door stays, which matches the wall's mottle; take 2 invents a tile joint across the patch; take 1 leaves the frame's outline)"
+  },
+  "file": {
+   "path": "H6/door_cover.png",
+   "box_lab_px": [
+    1046,
+    664,
+    1090,
+    728
+   ],
+   "size_px": [
+    88,
+    128
+   ],
+   "from": "take3"
+  },
+  "on_wall": "the patch reads as plain wall; it is smoother and a little lighter than the wall's mottled glaze, so the arch's outline still shows faintly (on_wall_patch_vs_ring_dE76 9-14). A grain pass (the wall's own high-pass) in post or the host would hide it",
+  "cost_usd": 0.1605,
+  "measures_how": "scripts/h6_post.py: each take aligned to the input by ECC (affine) outside the door; kept = dE76 outside the door (12 px clear); door gone = |L inside the door - L of the ring round it| (16.2 before); patch vs ring dE76 and the edge gradient ratio after the colour map onto the wall",
+  "label": "Reconstruction (restored infill: plain wall, labelled as restored)",
   "suggested_record": {
    "id": "h6_door_cover",
    "kind": "picture",
    "role": "cover",
-   "name": "The church door's cover patch (plain wall)",
+   "name": "The church door's cover patch (plain wall, draft)",
    "file": "hero/H6/door_cover.png",
    "home": "_wall",
    "review": "draft",
+   "tier": "full",
    "fits": {
     "wall": "lisbon_1755",
     "box": [
-     525,
-     334,
-     543,
-     362
+     523,
+     332,
+     545,
+     364
     ]
+   },
+   "format": {
+    "w": 88,
+    "h": 128,
+    "px_per_lab_px": 2,
+    "alpha": "feathered ~2 Lab px"
    },
    "make": {
     "how": "generate",
@@ -325,7 +514,17 @@
     "inputs": [
      "media:wall_source_commons"
     ],
-    "takes": 4
+    "takes": 4,
+    "picked": 3,
+    "cost": {
+     "usd": 0.1605
+    },
+    "when": "2026-11",
+    "steps": [
+     "ECC align",
+     "colour map onto the wall",
+     "cut to the door + 3 Lab px, feathered"
+    ]
    },
    "evidence": {
     "kind": "reconstruction",
@@ -529,5 +728,456 @@
    }
   }
  ],
- "rerun": "after billing is enabled on the Gemini key's project: python h6_prep.py <work>; python h6_images.py <work> colour 1 2 3 4 5 6; python h6_images.py <work> cover 1 2 3 4"
+ "rerun": "after billing is enabled on the Gemini key's project: python h6_prep.py <work>; python h6_images.py <work> colour 1 2 3 4 5 6; python h6_images.py <work> cover 1 2 3 4",
+ "rule": "the developer, 2026-11-28: drafts first, the final quality only after the developer confirms the product. The cover patch's 4 takes and the colour back's 6 were made before that rule reached the agent (the earlier instruction): kept, and stopped there",
+ "batch_api": "not tried. The pricing page (2026-11-28) lists a Batch tier for Nano Banana 2.1 (50 %: $15 per 1M image tokens, about $0.0168 a 1K image) but none for Nano Banana Pro (gemini-3-pro-image: Standard only). The takes were sync calls",
+ "files_run2": {
+  "takes": "H6/takes/ (colour_take1-6.jpg, cover_take1-4.jpg)",
+  "cover_patch": "H6/door_cover.png",
+  "contact": "H6/contact.png (colour back takes, the cover takes on the wall, the sound seams)",
+  "inputs": "H6/inputs/ (+ h6_palace_mosaic.jpg)"
+ },
+ "ledger_run2": [
+  {
+   "n": 10,
+   "run": "2",
+   "hero": "H6 cover",
+   "take": 1,
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.04,
+   "cost_usd": 0.0429,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:26:03",
+   "ended": "2026-11-28T11:26:18",
+   "status": "ok",
+   "note": "cover",
+   "seconds_waited": 15.4,
+   "usage": {
+    "promptTokenCount": 2332,
+    "candidatesTokenCount": 1415,
+    "totalTokenCount": 4524,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 92
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 2240
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 777,
+    "serviceTier": "standard"
+   },
+   "bytes": 612564
+  },
+  {
+   "n": 11,
+   "run": "2",
+   "hero": "H6 cover",
+   "take": 2,
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.04,
+   "cost_usd": 0.0383,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:26:50",
+   "ended": "2026-11-28T11:27:04",
+   "status": "ok",
+   "note": "cover",
+   "seconds_waited": 14.0,
+   "usage": {
+    "promptTokenCount": 2332,
+    "candidatesTokenCount": 1438,
+    "totalTokenCount": 3931,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 2240
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 92
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 161,
+    "serviceTier": "standard"
+   },
+   "bytes": 615937
+  },
+  {
+   "n": 12,
+   "run": "2",
+   "hero": "H6 cover",
+   "take": 3,
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.04,
+   "cost_usd": 0.0377,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:27:04",
+   "ended": "2026-11-28T11:27:15",
+   "status": "ok",
+   "note": "cover",
+   "seconds_waited": 10.3,
+   "usage": {
+    "promptTokenCount": 2332,
+    "candidatesTokenCount": 1424,
+    "totalTokenCount": 3841,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 92
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 2240
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 85,
+    "serviceTier": "standard"
+   },
+   "bytes": 613935
+  },
+  {
+   "n": 13,
+   "run": "2",
+   "hero": "H6 cover",
+   "take": 4,
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.04,
+   "cost_usd": 0.0416,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:27:15",
+   "ended": "2026-11-28T11:27:29",
+   "status": "ok",
+   "note": "cover",
+   "seconds_waited": 14.5,
+   "usage": {
+    "promptTokenCount": 2332,
+    "candidatesTokenCount": 1413,
+    "totalTokenCount": 4339,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 92
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 2240
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 594,
+    "serviceTier": "standard"
+   },
+   "bytes": 613338
+  },
+  {
+   "n": 14,
+   "run": "2",
+   "hero": "H6 colour",
+   "take": 1,
+   "provider": "gemini",
+   "model": "gemini-3-pro-image",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.134,
+   "est_usd": 0.15,
+   "cost_usd": 0.138,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:27:30",
+   "ended": "2026-11-28T11:27:52",
+   "status": "ok",
+   "note": "colour",
+   "seconds_waited": 22.4,
+   "usage": {
+    "promptTokenCount": 586,
+    "candidatesTokenCount": 1272,
+    "totalTokenCount": 2093,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 70
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 516
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 235,
+    "serviceTier": "standard"
+   },
+   "bytes": 2566813
+  },
+  {
+   "n": 15,
+   "run": "2",
+   "hero": "H6 colour",
+   "take": 2,
+   "provider": "gemini",
+   "model": "gemini-3-pro-image",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.134,
+   "est_usd": 0.15,
+   "cost_usd": 0.1382,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:27:52",
+   "ended": "2026-11-28T11:28:15",
+   "status": "ok",
+   "note": "colour",
+   "seconds_waited": 22.8,
+   "usage": {
+    "promptTokenCount": 586,
+    "candidatesTokenCount": 1294,
+    "totalTokenCount": 2132,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 70
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 516
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 252,
+    "serviceTier": "standard"
+   },
+   "bytes": 2851809
+  },
+  {
+   "n": 16,
+   "run": "2",
+   "hero": "H6 colour",
+   "take": 3,
+   "provider": "gemini",
+   "model": "gemini-3-pro-image",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.134,
+   "est_usd": 0.15,
+   "cost_usd": 0.1377,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:28:15",
+   "ended": "2026-11-28T11:28:38",
+   "status": "ok",
+   "note": "colour",
+   "seconds_waited": 23.2,
+   "usage": {
+    "promptTokenCount": 586,
+    "candidatesTokenCount": 1285,
+    "totalTokenCount": 2079,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 70
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 516
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 208,
+    "serviceTier": "standard"
+   },
+   "bytes": 2655485
+  },
+  {
+   "n": 17,
+   "run": "2",
+   "hero": "H6 colour",
+   "take": 4,
+   "provider": "gemini",
+   "model": "gemini-3-pro-image",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.134,
+   "est_usd": 0.15,
+   "cost_usd": 0.1375,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:28:38",
+   "ended": "2026-11-28T11:29:01",
+   "status": "ok",
+   "note": "colour",
+   "seconds_waited": 22.3,
+   "usage": {
+    "promptTokenCount": 586,
+    "candidatesTokenCount": 1288,
+    "totalTokenCount": 2070,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 70
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 516
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 196,
+    "serviceTier": "standard"
+   },
+   "bytes": 2783113
+  },
+  {
+   "n": 18,
+   "run": "2",
+   "hero": "H6 colour",
+   "take": 5,
+   "provider": "gemini",
+   "model": "gemini-3-pro-image",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.134,
+   "est_usd": 0.15,
+   "cost_usd": 0.1372,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:29:01",
+   "ended": "2026-11-28T11:29:23",
+   "status": "ok",
+   "note": "colour",
+   "seconds_waited": 21.9,
+   "usage": {
+    "promptTokenCount": 586,
+    "candidatesTokenCount": 1280,
+    "totalTokenCount": 2035,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 70
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 516
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 169,
+    "serviceTier": "standard"
+   },
+   "bytes": 2892114
+  },
+  {
+   "n": 19,
+   "run": "2",
+   "hero": "H6 colour",
+   "take": 6,
+   "provider": "gemini",
+   "model": "gemini-3-pro-image",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.134,
+   "est_usd": 0.15,
+   "cost_usd": 0.1373,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T11:29:23",
+   "ended": "2026-11-28T11:29:44",
+   "status": "ok",
+   "note": "colour",
+   "seconds_waited": 21.0,
+   "usage": {
+    "promptTokenCount": 586,
+    "candidatesTokenCount": 1279,
+    "totalTokenCount": 2039,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 70
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 516
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 174,
+    "serviceTier": "standard"
+   },
+   "bytes": 2654254
+  }
+ ],
+ "cost_run2_usd": 0.9864
 }
