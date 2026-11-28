@@ -32,6 +32,8 @@ Status as of 2026-11-03.
 | Service | Used for | Key name(s) | Status | Cost and limits |
 |---|---|---|---|---|
 | **Google AI Studio** (Gemini) | the agent's model in the local Lab, embeddings for the library, TTS voices | `GEMINI_API_KEY` | **Working.** Text, embeddings and TTS answer. The local Lab's Ask Azu runs on it (Flash-Lite: first words in about 2 s, about $0.0013 a question). A page opened from a file may call it (CORS allows origin `null`). | Free tier for development only: Google may use the data, and EEA users need the paid tier. Text free tier: limits per Google Cloud project (not per key), shown in AI Studio > Rate limits; they reset at midnight Pacific time, and per-minute limits are low (Run all scenes asks two model steps per scene). On a 429 the Lab says `rate_limited`. TTS free tier is 10 requests a day for each model, so voices come from Azure. |
+| **Gemini API paid tier** (media) | Omni video, Nano Banana images (the heroes; January's content) | `GEMINI_API_KEY` (the same key) | **Paid Tier on** (2026-11-28): the project TileStories, prepaid about €20 | Prepaid credits expire a year after purchase; the API stops at a zero balance (no surprise bills). Drafts first (`_4.4` §4.6). The Google Cloud $300 welcome credit does not pay for the Gemini API (nor, since 2026-11-16, Gemini on Vertex). |
+| **fal.ai** | models Google does not sell: Wan VACE (masked video), Kling, SAM 3, TRELLIS.2, Rodin | `FAL_KEY` | Credit bought (2026-11-28); the key to create | Pay per use from prepaid credits (bought credits last 365 days; bonus credits as the billing page says). About $17 a wall in the recommended mix (`_4.4.1` §8). |
 | **Anthropic** (Claude) | the recommended agent model (Haiku 5.5) for the app and the user study | `ANTHROPIC_API_KEY` | Not created | Pay as you go; prompt caching cuts the library's cost. |
 | **Azure Speech** (Azure for Students) | recorded voices with exact word times (pt-PT Raquel, Duarte, Fernanda; en-GB Sonia, Ryan) | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | **Working** (2026-11-03): a Speech resource, region `germanywestcentral`. The Raquel + Sonia and Duarte + Ryan sets are rendered (every line) and published with the Lab. | F0: 0.5 M neural characters a month, free. A full set is about 5,200 characters. |
 | **ElevenLabs** | recorded voices with word times (`with-timestamps`); the live answers' voice (`v9a`) | `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_PT`, `ELEVENLABS_VOICE_EN` | **Working** (2026-11-04): the Creator plan (131,000 characters a month, reset on the 3rd); the voices are Luis (pt-PT, professional) and Bella (en-US, premade); a full set is published | Free: 10k characters a month, non-commercial. Starter: $6 a month. Creator: the developer's plan. |
@@ -131,6 +133,15 @@ voice beside the Azure sets, put another voice id in `ELEVENLABS_VOICE_EN` and r
    with the add-on connected (port 9876), while the Architect uses it.
 
 *The Architect builds the tile mascot in Blender, rigs it and exports GLB/FBX for Unity (see _3.7).*
+
+### fal.ai (about 3 minutes)
+
+1. fal.ai > Settings > Developer > **API Keys** > Create API key.
+2. Name `TileStories`; Expiration: none (or a year); IP allowlist: off (a home IP changes).
+3. Permissions: the preset **API** (Recommended: model execution, workflows, storage). Optional in Custom: Balance › Read and Usage › Read, so a script can show the spend.
+4. Copy the key at once (it is shown once) into `FAL_KEY=` in `.secrets/keys.env`. Never paste it in a chat.
+
+*The Architect's hero agent runs H5 (Wan VACE and Kling) and the cut-outs with it, drafts first.*
 
 ### Meshy or Tripo (optional)
 
