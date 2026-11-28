@@ -19,18 +19,30 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.10 The end: the photo, the visit card, share (calls 118 Q9, 177), proj_guides\_4.5_Wall_Experiences_Study.md`
+## `And now: Lab round -- B1 When: the wall's shared time, and the city grows (calls 178, 181), proj_guides\_4.8_Timeline_Study.md`
 GATE: Lab.
 
 **Where we are:**
-- **P10.9 is done** (review item 176): the city through time on the palace's region (four acts and the slider) and the show's two ways to watch (the film, the wall with the aim target), plus the heroes' drafts on the wall. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **This round is `_4.5.1` §6.1's P10.10 row** (E6, E7, the share sheet), plus the developer's P10.9 answers (call 177).
+- **P10.10 is done** (review item 180; its answers call 181): the end's postcard, selfie composite, visit card and sharing. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **Call 178 sets a new order.** It starts with three shared foundations, the developer's "global tokens":
+  - B1 When (this round);
+  - B2 Where;
+  - B3 The beat.
+
+  Then each feature is built to 80 %. The details from 80 to 100 % come at the very end.
+- **This round is B1: the timeline's base** (`_4.8` P10.T1, plus the When tag on content and media).
+  - It is a foundation. Every later round reads its state and its API (B3's beats carry a When; B2's map layers and the stories read it). Design the API for those readers, not only for this round's screens.
 - **Read first:**
-  - `_4.5` §4 (E) E6 and E7, the end's row in the visit's frame ("The end", "Sharing") and Q9 (call 118 e: the postcard first, then the selfie composite);
-  - call 177;
-  - P10.9's `wall-show.js`, `show-watch.js` and What next? (the finale and the panel that follows it);
-  - the wall strip (`wall-route.js`), You's stats, the album and its stamps, and the freeze frame (decision 17).
-- **No paid media.** Frames, stickers and the card are code looks. Only the Ryan · Duarte voice set is rendered and published. No size or performance work.
+  - `_4.8_Timeline_Study.md`: §2 (the five loose time pieces), §5 (the data, the state, When, the readers) and §6 (the P10.T1 row);
+  - call 178 and call 181;
+  - `_4.5.1` §6.1.1 (the 80 % sequence);
+  - the sibling studies `_4.9` and `_4.10`, only for what they will need from the time state;
+  - P10.9's `world/time-plan.js`, `wall-acts.js`, `time-scenes.js` and the build's acts check.
+- **The 80 % rule (call 178 d):**
+  - Build the main path to work, with good design and its wow in every look, and its Unity path named.
+  - List what remains (rare cases, polish, fine tests) in the tracker under **"To 100 %"**.
+  - Do not chase the old FULL list; it waits for the last phase. A red that blocks this round's features is fixed.
+- **No paid media.** Only the Ryan · Duarte voice set is rendered and published. No size or performance work.
 
 **The PC:**
 - **One heavy process at a time:**
@@ -44,56 +56,66 @@ GATE: Lab.
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
 ### Build
-1. **E6 · the photo moment:**
-   - **(a) The postcard** (first): the back camera's frame frozen (the freeze frame) with Azu on the ledge waving, the place in the spotlight, a tile frame and the wall's name. Fun: stickers on the frame and the find count. Premium: a clean tile frame with a fixed credit line (the artwork's, Library › 5.6).
-   - **(b) The selfie composite** (then): the front camera with Azu beside the visitor and a crop of the panel behind. It is a composite, said honestly (the front camera cannot see the wall). In the Lab, a stand-in picture plays the front camera when there is none.
-   - Offered at the route's end by default (after the finale), and from What next?. Calm and RM: no animation on the freeze; text L layout.
-   - Lab: a canvas composite to a PNG. Each piece names its Unity path (ScreenCapture into a RenderTexture composite; the OS share sheet through a small native plugin).
-   - **Privacy:** no upload, nothing stored but the visitor's own photo; no face processing.
-2. **E7 · the visit card:**
-   - One card the visitor keeps: the wall strip with their path **as walked** (from `State`, not the plan: a skipped stop is left out, a detour is drawn), the places seen, the album's stamps (Fun) or the quiz score (Expert), the time ("Tour complete · 28 min") and the photo when one was taken.
-   - All profiles; text L layout; the four looks.
-3. **Share:** the postcard, the selfie and the visit card go out through the browser's share sheet (Web Share with files; a download fallback when it is missing). No account, no upload.
-4. **The Editor:** App › 1.3 › **Capture and share** (new, in place): the frames per look (Fun's stickers, Premium's credit line), the credit line, where it is offered (the route's end by default; What next?), The visit card (On by default) and its rows. Edit in place, no summary table.
-5. **The developer's P10.9 answers (call 177):** (the show, `wall-show.js` / `show-watch.js`; the planner, `route-plan.js`):
-   - **(a)** the show's flow stays as built (approved).
-   - **(b)** the film's opening shot frames the show's span (its first part to the palace), not the whole wall; check it on the Lab's long wall.
-   - **(c)** the strategic end becomes **a spot the author marks**: "A spot to watch the show" in 3.1 (with the safe standing spots, further back). When the show follows, a tour ends there (a soft rule: it never breaks the route's other rules); the good-spot guide starts from it. It replaces the far-end rule (12 s); move its test.
-   - **(d)** the church door opens **dark, with a soft warm glow deep inside** (not the bright golden arch), over its cover patch.
-   - **test12r:** its quake section is red again alone, intermittently ("Cannot set properties of null (setting 'speed')" at `tests/test12r.js:111`: the scene is null right after its play phase). Find whether the test races or the scene closes early, and fix the cause; with tw_spot and tw_word.
-6. **Fold-ins** (timebox to about a quarter of the round; hand the rest off by name in the tracker):
-   - test12r's console scenes tw_spot ("As is, the tram") and tw_word ("On tap's Tour") stay red inside the file: fix or explain;
-   - test12g [inplace] and test13h [roles] [editor]: P10.9 called them stale; bring each to today's feature;
-   - then the rest of the handed-off FULL list (the tracker), in its order.
-7. **New guide lines** (the photo's offer and its poses, the selfie's honesty line, the card's line, share): EN and PT; warm, never "Now + name"; register them only. The Architect renders them in Ryan · Duarte.
+1. **The wall's time (the foundation):**
+   - **The data:** `D.wall.time`, with its axes as in `_4.8` §5.1:
+     - the **Years** axis, home c. 1700 "as painted": P10.9's four stops, plus the stops proposed from the places' Built years;
+     - the **Day** axis declared (dawn, morning, dusk, night), with Dusk as its stop through the existing moment. Its dial and the night picture come in the Time 80 % round.
+   - **The state:** `G.time` (a position per axis, the zoom slot, and `by`: who moved it last).
+   - **One API that every surface uses:** `timeAt`, `axisStops`, `placeAt`, `setTime(axis, v, by)` and a change event. No surface keeps its own clock. `parseDate` moves into `time-plan.js`, and the timeline sort calls it there.
+   - **The five loose pieces read it:**
+     - P10.9's acts take their stops from the axis, with no change in behaviour. The build's `timeProblems` replaces the fixed order in `actsProblems`.
+     - The Timeline block's dates are parsed, and its "now" follows the state.
+     - The places' Built years and Lost.
+     - Dusk is the Day axis's stop.
+     - The cue **Time and date** finally fires: a use's When on the wall shows or hides it by the state.
+2. **When on content** (`_4.8` §5.1's table; each carrier at its own home):
+   - **places:** Built and Lost, in 3.3.1;
+   - **media records:** **Depicts** in 5.1, proposed passively from the caption's years. The build checks the labels: a record whose Depicts is before 1800 can never be labelled "Today".
+     - Fix the palace's Before and After: its "Today" is a 1757 engraving of the ruins. Use H7's today photo (`hero/H7/act4_today_halun_9656.jpg`, already a media record), or a library photo.
+   - **uses on the wall:** the cue's When.
+   - **blocks and story rows:** When, beside Shown and Topics, proposed from the years in their words. It is the data only; the card's readers come later.
+3. **The wow: the city grows** (W3):
+   - Drag back through time and each place's marker appears in its built year. After 1755 a lost place takes the **Lost** look (2.4, new).
+   - Add a **Through time** mode for the markers.
+   - Calm and Reduce Motion fade instead of growing.
+4. **The time control** (`world/time-control.js`, extracted from P10.9's slider):
+   - ⌂ As painted, and ticks drawn from the axis's stops by importance per profile (Fun three ticks, Expert all of them).
+   - Reached from ✦ › **Through time** and after the quake's acts.
+   - The four looks and text L.
+5. **The Editor:** Places › 3.1 The wall › **Time** (new, in place):
+   - the axes and their stops as accordions, with the Automatic proposals (from Built, the captions and the Timeline blocks) to accept in one click;
+   - 3.3.1's Lost;
+   - 5.1's Depicts.
+   - Each row's ▶ moves the wall's time.
+6. **The developer's P10.10 answers (call 181):** nothing to build (the postcard pose goes to "To 100 %"; the keepsakes row stays on every tour). Carry P10.10's "To 100 %" list forward in the tracker, adding test14e's flaky end_card.
+7. **New guide lines** (the control's offer, As painted, the city growing in Fun and Expert, a lost place's line): EN and PT; warm, never "Now + name"; register them only.
 
 ### Tests (each alone; the feature's tests)
-1. **A Node test for the card and the photo's rules,** with MUTATE on each rule:
-   - the path as walked (a skip, a detour, a revisit);
-   - Fun's stamps against Expert's score;
-   - the offer at the end, once a visit;
-   - the credit line always on Premium's frame;
-   - nothing stored but the photo.
+1. **A Node test for the time model,** with MUTATE on each rule:
+   - `timeAt` and `placeAt` on the stops;
+   - the proposals from Built;
+   - `timeProblems`;
+   - the Depicts label check;
+   - Through time's presence: before built hidden, after 1755 lost;
+   - one clock: a surface cannot set the time without `by`.
 2. **Scenes, through the real controls:**
-   - **`end_postcard`:** a short tour ends; the show (or Not now); the photo's offer; the postcard with Azu waving; Share.
-   - **`end_selfie`:** the selfie composite with the stand-in front camera; its honesty line.
-   - **`end_card`:** a tour with one stop skipped and one detour; the visit card draws the path as walked; Fun's stamps, then Expert's score.
-   - **`end_editor`:** App › 1.3 › Capture and share: a frame's change shows on the postcard in place.
+   - **`tm_grow`:** drag 1147 → 1755 → today on the control; the markers appear and take the Lost look;
+   - **`tm_home`:** ⌂ As painted returns to c. 1700;
+   - **`tm_fun`:** Fun's three ticks;
+   - **`tm_cue`:** a use with a When shows and hides as the time moves;
+   - **`tm_editor`:** 3.1 › Time accepts a proposal, and the control shows its new tick.
 3. **The feature file**, with MUTATE. Run the new file twice.
-   - These stay green alone: test14c, test14b, test14a, test13z, test13y, test12s, test12j, test8q and test8u.
-4. **The print `p1010\cap\end.png`:**
-   - the photo's offer;
-   - the postcard (Fun and Premium);
-   - the selfie composite;
-   - the visit card (Fun and Expert);
-   - the share step;
-   - the Editor's Capture and share;
+   - These stay green alone (unchanged in behaviour): test14b, test14c, test14d, test14e, test14a, test12s and test8u.
+4. **The print `b1\cap\time.png`:**
+   - the city at 1147, 1500, c. 1700, 1755 (lost) and today;
+   - the control in Fun and Expert;
+   - the palace's Before and After with its true Today;
+   - the Editor's Time;
    - the four looks, plus text L.
 
 **Out of this round:**
-- "You in the tiles" (E6 c);
-- several phones (E8);
-- more routes (P10.11);
+- time in the card's readers, the zoom into 1755 and the Day's dial and night picture (the Time 80 % round);
+- B2 and B3;
 - any paid media;
 - the FULL and core tiers;
 - Unity;
@@ -101,18 +123,19 @@ GATE: Lab.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p1010\`.
+- Scratch folder: `...\scratchpad\b1\`.
 - 8642 stays up. Stop 8644 by its port's process.
-- Keep the tracker current.
+- Keep the tracker current, with its "To 100 %" list.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 1-4 with their tests and hand off 5-7 in the tracker). Order: 5, 1, 2, 3, 4, 7, 6, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 1-4 with their tests and hand off 5-7 in the tracker). Order: 1, 2, 4, 3, 5, 6, 7, then the tests.
 
 WHAT (acceptance):
-1. **Every tour ends** with the photo's offer: the postcard first, then the selfie composite, each shareable.
-2. **The visit card** draws the path as walked, with stamps (Fun) or the score (Expert), and is shareable.
-3. **The Editor's Capture and share** edits the frames and the card in place.
-4. **The tests are green alone and the print is made.** The merge plan has "P10.10 done" (the next free number; re-read the file's end; the last is 177), and the tracker is current.
+1. **One time state per wall,** read by every surface through one API; the five loose pieces are on it.
+2. **The city grows and fades** as the visitor drags through time, in the four looks.
+3. **Media carry Depicts,** and the build catches a wrong "Today".
+4. **The Editor's 3.1 › Time** edits the axes in place, with proposals.
+5. **The tests are green alone and the print is made.** The merge plan has "B1 done" (the next free number; re-read the file's end; the last is 181), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
@@ -124,6 +147,7 @@ Send ONE final report:
 - the decisions;
 - the questions (each one says what the feature does first);
 - the new lines;
+- the "To 100 %" list;
 - anything open;
 - the time;
 - one commit message.
