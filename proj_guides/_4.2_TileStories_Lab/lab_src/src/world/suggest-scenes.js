@@ -81,11 +81,11 @@ function sgsStopEnd(){var R=ui.route;rtsEnd();return twUntil(function(){return u
 /* the choices' Next along the wall pressed, then the next stop reached (the phone turned to it) */
 function sgsNext(){gsTap('[data-rtc="next"]');return twUntil(function(){return ui.route&&ui.route.phase==="link"},12000).then(function(){if(ui.route&&ui.route.phase==="link")rtsTurn();return twUntil(function(){return ui.route&&ui.route.phase==="stop"&&G.on},15000)})}
 function sgsChips(){return[].map.call(ph.querySelectorAll("[data-rtc]"),function(x){return x.dataset.rtc+":"+x.textContent.replace(/\s+/g," ").trim()})}
-AGSCENES.push({id:"sg_stop",where:"wall",label:"Suggestions · the wall tour: at the palace's end, Choices offer Add the Castle hill with the court's line and its honest minutes; Add takes it into the tour",
-  q:T("nothing: starts A tour of the wall at Normal, ends the gate's stop, presses Next, ends the palace's stop, then presses Add the Castle hill",
-    "nada: começa Uma volta à parede em Normal, acaba a paragem da porta, carrega em Seguinte, acaba a paragem do paço e carrega em Juntar a Colina do castelo"),
-  expect:T("At the palace's end Azu says the court's line (\"The court moved down from the castle to the river…\") and the choices gain \"Add the Castle hill? · about N min\" (the castle is not on the tour), its reason under them; N is the castle's planned minutes. Add takes it into the plan (nothing cut) and Azu says the change.",
-    "No fim do paço o Azu diz a frase da corte (\"A corte desceu do castelo…\") e as escolhas ganham \"Juntar a Colina do castelo? · cerca de N min\"; N são os minutos planeados do castelo. Juntar põe-no no plano (nada cortado) e o Azu diz a mudança."),
+AGSCENES.push({id:"sg_stop",where:"wall",label:"Suggestions · the wall tour: at the palace's end, Choices offer Add Castle Hill with the court's line and its honest minutes; Add takes it into the tour",
+  q:T("nothing: starts A tour of the wall at Normal, ends the gate's stop, presses Next, ends the palace's stop, then presses Add Castle Hill",
+    "nada: começa Uma volta à parede em Normal, acaba a paragem da porta, carrega em Seguinte, acaba a paragem do paço e carrega em Juntar a Colina do Castelo"),
+  expect:T("At the palace's end Azu says the court's line (\"The court moved down from the castle to the river…\") and the choices gain \"Add Castle Hill? · about N min\" (the castle is not on the tour), its reason under them; N is the castle's planned minutes. Add makes it the next stop, the rest of the tour after it (nothing cut), and Azu says the change (call 170 a).",
+    "No fim do paço o Azu diz a frase da corte (\"A corte desceu do castelo…\") e as escolhas ganham \"Juntar a Colina do Castelo? · cerca de N min\"; N são os minutos planeados do castelo. Juntar faz dele a próxima paragem, o resto da visita depois (nada cortado), e o Azu diz a mudança."),
   setup:function(){sgsSetup({ints:["architecture"],often:"off",min:5})},
   act:function(){var d={},bad=function(why){return sgsPut([false,why,d])};
     rtStart("wall_tour",{why:"the scene",from:"start",pose:true});return twUntil(function(){return ui.route&&ui.route.phase==="stop"&&G.on},15000).then(function(ok){if(!ok)return bad("the wall tour did not start");
@@ -94,15 +94,17 @@ AGSCENES.push({id:"sg_stop",where:"wall",label:"Suggestions · the wall tour: at
         return sgsStopEnd().then(function(){if(!ui.route||!ui.route.choose)return false;return sgsNext()}).then(function(ok){return ok===false?false:toPalace()})};return toPalace()}).then(function(r){if(Array.isArray(r))return r;
       if(r===false||!ui.route)return bad("the tour did not reach the palace's end (played: "+d.before.join()+")");return twUntil(function(){return ph.querySelector('[data-rtc="add"]')||ui.route&&ui.route.choose&&!ui.route.choose.add},4000)}).then(function(r){if(Array.isArray(r))return r;
       var R=ui.route,c=R.choose;d.c2=sgsChips();d.said=G.tpText||"";d.title=(ph.querySelector(".rt-ctitle")||{}).textContent||"";
-      if(!c||!c.add||c.add.id!=="castle_hill")return bad("the palace's choices do not offer the Castle hill ("+d.c2.join(" · ")+")");
+      if(!c||!c.add||c.add.id!=="castle_hill")return bad("the palace's choices do not offer Castle Hill ("+d.c2.join(" · ")+")");
       if(d.said.indexOf("The court moved down from the castle")<0)return bad("Azu did not say the court's line ("+d.said+")");
-      var chip=d.c2.filter(function(x){return/^add:/.test(x)})[0]||"";d.chip=chip;if(chip.indexOf("Add the Castle hill?")<0||chip.indexOf("about "+c.add.min+" min")<0)return bad("the Add chip does not name the castle and its minutes ("+chip+")");
+      var chip=d.c2.filter(function(x){return/^add:/.test(x)})[0]||"";d.chip=chip;if(chip.indexOf("Add Castle Hill?")<0||chip.indexOf("about "+c.add.min+" min")<0)return bad("the Add chip does not name the castle and its minutes ("+chip+")");
       d.min=c.add.min;d.on0=R.stops.length;gsTap('[data-rtc="add"]');return twUntil(function(){return rtIdx(R,"castle_hill")>=0&&R.state.order.indexOf("castle_hill")>=0},5000)}).then(function(r){if(Array.isArray(r))return r;var R=ui.route;
       if(!r)return bad("Add did not take the castle into the tour");var k=rtIdx(R,"castle_hill"),ps=R.plan.stops[k]||{};d.secs=Math.round(+ps.secs||0);d.order=R.state.order.slice();
       return twUntil(function(){return/That adds about \d+ minutes/.test(G.tpText||"")},4000).then(function(){d.said2=G.tpText||"";
         if(!/That adds about \d+ minutes/.test(d.said2)||d.said2.indexOf(String(d.min))<0)return bad("Azu did not say the honest change ("+d.said2+")");
         if(!(d.secs>0)||Math.abs(d.min*60-d.secs)>90)return bad("the minutes said ("+d.min+") are not the castle's planned time ("+d.secs+" s)");
         if(R.stops.length!==d.on0+1||d.order.length<2)return bad("the tour lost a stop when the castle was added ("+d.order.join()+")");
+        // call 170 a: the place added comes next, the rest of the route after it
+        if(d.order[0]!=="castle_hill"||!/next/.test(d.said2))return bad("the castle added is not the next stop ("+d.order.join()+"; “"+d.said2+"”)");
         return sgsPut([true,"the palace's choices: "+d.c2.join(" · ")+" (“"+d.title+"”); said “"+d.said.slice(0,90)+"…”; Add → “"+d.said2+"”; the castle planned "+d.secs+" s; the plan "+d.order.join(", "),d])})})}});
 AGSCENES.push({id:"ask_quiz",where:"wall",label:"In-tour asks · the quiz: at the second stop's end \"Sorry to interrupt…\"; Yes, let's; a question at the next stop; Settings › The guide shows Quiz along the tour: At stops",
   q:T("nothing: starts A tour of the wall, ends two stops, answers Yes, let's, ends the next stop, then opens Settings",

@@ -60,6 +60,9 @@ function placeFate(p){var c=p&&p.status?conditionStep(p.status):null;if(!c)retur
 var PLACE_TODAY=[["standing","Standing"],["part","In part"],["gone","Gone"]];
 /* a facet pick's roles for a person (People: Built it · Ordered it · Lived here · In its story; the line Azu says follows the role) */
 var PLACE_ROLES=[["built","Built it"],["ordered","Ordered it"],["lived","Lived here"],["story","In its story"]];
+/* a region shape's role (round P10.8, _4.5 E4 b: Places › the POI › 3.3.2 › its shapes): what the shape is on the wall, read by the moments
+   (Dusk: every region with the role Window or door glows). Unity: RegionShape.role (PROPOSED) */
+var REGION_ROLES=[["","None"],["window","Window or door"]];
 /* the hierarchy levels (Marker Config › 2.2): what shows at rest (point, region, label) and each level's look picks ("" = the wall's
    default pick, D.effects.picks), the reveal's delay in s, and its Priority (round P10.7t, call 145 d; _2.3 §2-§3; study _4.6.1 V3): an
    explicit 1-based rank, 1 the most important, never the row's position (reordering the table changes nothing); ties are legal; 0 or less
@@ -94,11 +97,12 @@ function wallKnot(x,y,corner,radius){return{x:x,y:y,corner:corner||"",radius:rad
    visit-time.js placeInterests), links [{place, why (every language and audience), state: "own" | "confirmed" | "hidden", facet}]: the
    author's decisions on its Linked places (world/suggest.js), stored once, on the place where the author made them. The two own links of
    §4.4; the gate takes the Manueline style and the Economic Also, and the twin church Filippo Terzi, to show those facets.
-   Every place's name carries its article, as the palace's does (call 166 a: EN The, PT O or A; nameIn lower-cases it mid-sentence and
-   joins it to a PT preposition, "da Porta em arco"). Unity: POIData.today, built_years,
+   A name's article is its own, per language and per name (call 170 b), stored with the name as written: EN "The Arched gate" has one,
+   "Castle Hill" none; in PT every name has its own ("A Colina do Castelo", "O Paço da Ribeira"). nameIn lower-cases an article the name
+   has mid-sentence and joins it to a PT preposition ("da Porta em arco"); a name without one stays as written. Unity: POIData.today, built_years,
    facets (FacetPick {term_key, role}), own_interests, links (PlaceLink) (PROPOSED) */
 /* the places: W's six (positions and shapes in the plane's units), each a stand-in card (call 118 d: the four existing cards reused, no
-   new card written now: the Arched gate the Tagus's, the Twin-tower church the square's, the Domed church the Torreão's, Castle hill the
+   new card written now: the Arched gate the Tagus's, the Twin-tower church the square's, the Domed church the Torreão's, Castle Hill the
    Ribeira Palace's), and the Ribeira Palace itself at the riverside (the Lab's sample, SCREENS_MAP decision 1; point: the point with a card it is). world.onWall: the place's Media here
    on the wall (Places › the POI › On the wall, 3.3.5), each a use of a Wall Life look; placement.anchor names its shape */
 D.wall.pois=(function(K){return[
@@ -107,19 +111,24 @@ D.wall.pois=(function(K){return[
     today:"gone",built:[1590],facts:{people:[{t:"pe_terzi",role:"built"}],style:["st_mannerist"],fn:["fn_worship"],motif:[]},ints:["faith","quake","architecture"],links:[],
     world:{presence:"",point:"",region:"",tap:"",shapes:[
       {key:"shape_1",name:"Outline",type:"polygon",look:"",default_corner:"sharp",knots:[K(507,372),K(507,279),K(510,277),K(517.5,256),K(525,277),K(528,279),K(528,300),K(538,295),K(556,302),K(560,300),K(560,287),K(566,268),K(573,287),K(574,304),K(614,304),K(632,316),K(632,372)]},
-      {key:"shape_2",name:"Door",type:"polygon",look:"rg_media",default_corner:"sharp",knots:[K(525,362),K(525,342),K(534,334,"smooth"),K(543,342),K(543,362)]},
-      {key:"shape_3",name:"Windows",type:"points",look:"rg_quiet",default_corner:"sharp",knots:[K(533,321),K(517,322),K(566,322),K(590,332),K(605,332)]},
+      {key:"shape_2",name:"Door",type:"polygon",look:"rg_media",default_corner:"sharp",role:"window",knots:[K(525,362),K(525,342),K(534,334,"smooth"),K(543,342),K(543,362)]},
+      {key:"shape_3",name:"Windows",type:"points",look:"rg_quiet",default_corner:"sharp",role:"window",knots:[K(533,321),K(517,322),K(566,322),K(590,332),K(605,332)]},
       {key:"shape_4",name:"Cornice",type:"path",look:"rg_hairline",default_corner:"sharp",knots:[K(575,304),K(620,299)]},
-      {key:"shape_5",name:"Tower window",type:"polygon",look:"rg_quiet",default_corner:"sharp",knots:[K(511,300),K(524,300),K(524,318),K(511,318)]}],
+      {key:"shape_5",name:"Tower window",type:"polygon",look:"rg_quiet",default_corner:"sharp",role:"window",knots:[K(511,300),K(524,300),K(524,318),K(511,318)]},
+      {key:"shape_6",name:"The square",type:"path",look:"rg_quiet",default_corner:"smooth",knots:[K(506,371),K(632,371)]}],
      onWall:[{id:"tw1",name:"Night facade",look:"wl_night",intensity:"normal",placement:{anchor:"shape_1"},cue:"view"},
-       {id:"tw2",name:"Curtain",look:"wl_curtain",intensity:"normal",placement:{anchor:"shape_5"},cue:"view"}]}},
+       {id:"tw2",name:"Curtain",look:"wl_curtain",intensity:"normal",placement:{anchor:"shape_5"},cue:"view"},
+       /* round P10.8 (_4.5 E2): the show's uses here, cued In a moment: its bells (a sound on its tower window) and people crossing its square */
+       {id:"tw3",name:"The bells",look:"wl_sound",intensity:"normal",points:true,media:"media:sfx_bell_distant",placement:{anchor:"shape_5"},cue:"moment"},
+       {id:"sq1",name:"People cross the square",look:"wl_walkers",intensity:"normal",placement:{anchor:"shape_6"},cue:"moment"}]}},
   {id:"domed_church",name:T("The Domed church","A Igreja da cúpula"),summary:T("Its dome watched over the upper town.","A sua cúpula vigiava a cidade alta."),keywords:T("dome, cupola, upper town, hill","cúpula, zimbório, cidade alta, colina"),
     category:"category_2",level:"level_2",status:"damaged",pos:{x:579,y:124},card:"torreao",
     today:"standing",built:[1700],facts:{people:[],style:["st_baroque"],fn:["fn_worship"],motif:[]},ints:["faith","architecture"],links:[],
     world:{presence:"",point:"",region:"rg_wash",tap:"",shapes:[
       {key:"shape_1",name:"Outline",type:"polygon",look:"",default_corner:"sharp",knots:[K(568,156),K(568,123),K(571,118,"smooth"),K(579,115.5,"smooth"),K(587,118,"smooth"),K(591.5,123),K(591.5,140),K(611,140),K(611,156)]},
-      {key:"shape_2",name:"Window",type:"polygon",look:"rg_quiet",default_corner:"sharp",knots:[K(573,123),K(586,123),K(586,140),K(573,140)]}],
-     onWall:[{id:"dc1",name:"Shutters",look:"wl_window",intensity:"normal",placement:{anchor:"shape_2"},cue:"focus"}]}},
+      {key:"shape_2",name:"Window",type:"polygon",look:"rg_quiet",default_corner:"sharp",role:"window",knots:[K(573,123),K(586,123),K(586,140),K(573,140)]}],
+     onWall:[{id:"dc1",name:"Shutters",look:"wl_window",intensity:"normal",placement:{anchor:"shape_2"},cue:"focus"},
+       {id:"dc2",name:"The bells",look:"wl_sound",intensity:"normal",points:true,media:"media:sfx_bell_distant",placement:{anchor:"shape_2"},cue:"moment"}]}},
   {id:"arched_gate",name:T("The Arched gate","A Porta em arco"),summary:T("Where goods came up from the river.","Por onde as mercadorias subiam do rio."),keywords:T("arch, river, goods, trade, road, tram","arco, rio, mercadorias, comércio, estrada, elétrico"),
     category:"category_6",also:["category_5"],level:"level_3",status:"intact",pos:{x:267,y:356},card:"river",
     today:"gone",built:[1520],facts:{people:[],style:["st_manueline"],fn:["fn_trade","fn_wayin"],motif:["mo_ships"]},ints:["sea","daily"],
@@ -127,7 +136,7 @@ D.wall.pois=(function(K){return[
     world:{presence:"both",point:"",region:"",tap:"",shapes:[
       {key:"shape_1",name:"Riverside road",type:"path",look:"rg_route",default_corner:"smooth",knots:[K(120,399),K(230,395),K(330,393),K(440,398)]}],
      onWall:[{id:"ag1",name:"Tram",look:"wl_tram",intensity:"normal",placement:{anchor:"shape_1"},cue:"view"}]}},
-  {id:"castle_hill",name:T("The Castle hill","A Colina do castelo"),summary:T("The castle's hill over the town.","A colina do castelo sobre a cidade."),keywords:T("walls, fortress, São Jorge, Moors, view","muralhas, fortaleza, São Jorge, mouros, vista"),
+  {id:"castle_hill",name:T("Castle Hill","A Colina do Castelo"),summary:T("The castle's hill over the town.","A colina do castelo sobre a cidade."),keywords:T("walls, fortress, São Jorge, Moors, view","muralhas, fortaleza, São Jorge, mouros, vista"),
     category:"category_1",also:["category_3"],level:"level_2",status:"damaged",pos:{x:252,y:178},card:"painting",
     today:"standing",built:[1147],facts:{people:[{t:"pe_manuel",role:"lived"}],style:["st_medieval"],fn:["fn_royal","fn_defence"],motif:[]},ints:["politics","architecture"],
     links:[{place:"ribeira_palace",why:T("The court moved down from the castle to the river, around 1500.","A corte desceu do castelo para junto do rio, por volta de 1500."),state:"own"}],
@@ -163,7 +172,9 @@ D.wall.pois=(function(K){return[
      onWall:[{id:"rp1",name:"The palace rises",look:"m3_rise",intensity:"normal",placement:{block:"b_3d",height_cm:24},cue:"view"},
        {id:"rp2",name:"Ships at the quay",look:"wl_ships",intensity:"normal",points:true,placement:{anchor:"shape_r",block:"b_facts"},cue:"step"},
        {id:"rp3",name:"The river, living",look:"wl_living",intensity:"normal",media:"",placement:{part:"river"},cue:"view"},
-       {id:"rp4",name:"The palace in depth",look:"wl_layers",intensity:"normal",media:"media:h3_palace_layers",placement:{part:"palace_front"},cue:"view"}]}}]})(wallKnot);
+       {id:"rp4",name:"The palace in depth",look:"wl_layers",intensity:"normal",media:"media:h3_palace_layers",placement:{part:"palace_front"},cue:"view"},
+       /* round P10.8 (_4.5 E2): the show ends on the palace in light (cue In a moment) */
+       {id:"rp5",name:"The palace in light",look:"wl_golden",intensity:"normal",points:true,placement:{part:"palace_front"},cue:"moment"}]}}]})(wallKnot);
 /* the one row of a place (round P10.7b, study _4.6 §5.2: four builders became this one): every list that shows a place draws it (search's
    rows, Explore's Places, You's My list, the Mini's Stops). Its picture (the place's crop of the wall, world/on-tap.js tapPicture), its name
    (numbered by a list in order; the typed letters in bold in search), its category's symbol and name or the host's own line (a stop's

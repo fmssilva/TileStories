@@ -32,7 +32,7 @@ const url = labUrl('#probe');
     await until('!tsBusy()&&!G.trav&&!DH.job&&performance.now()>=(G.autoScrollTill||0)', 6000); await W(400); };
 
   const defs = await R('[D.guide.look,D.guide.pWords,D.guide.pBars,D.guide.pSpeed,D.guide.music,D.guide.musicTrack,D.guide.musicVol,D.guide.musicDuck,D.app.settings.guide.music]');
-  ok('The new rows\' defaults: Look Ink glass, Words Teleprompter, Voice moving On, Speed button Shown; Music bed Off, Track Exploration, Music volume 15 %, Under the voice 30 %, Visitor can choose Shown', JSON.stringify(defs) === JSON.stringify(['ink', 'prompter', true, true, false, 'exploration', 15, 30, true]), defs);
+  ok('The new rows\' defaults: Look Ink glass, Words Teleprompter, Voice moving On, Speed button Shown; Music bed On, Track Exploration, Music volume 75 % (the developer, 2026-11-28: the tours play music by default), Under the voice 30 %, Visitor can choose Shown', JSON.stringify(defs) === JSON.stringify(['ink', 'prompter', true, true, true, 'exploration', 75, 30, true]), defs);
   // ---------- 1. each Look, Mini and Open, light and dark ----------
   const CR = 'var px=function(c){var m=c.match(/[\\d.]+/g).map(Number);return{r:m[0],g:m[1],b:m[2],a:m.length>3?m[3]:1}},lum=function(c){return[c.r,c.g,c.b].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce(function(a,v,i){return a+v*[.2126,.7152,.0722][i]},0)},cr=function(a,b){var x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};';
   const audit = h => R(CR + `var d=ph.querySelector(".gdock"),pr=ph.getBoundingClientRect(),r=d.getBoundingClientRect(),o={};

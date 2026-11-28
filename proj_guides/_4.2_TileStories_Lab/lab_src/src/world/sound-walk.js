@@ -1,0 +1,68 @@
+/* The sound walk (round P10.8, calls 115, 170; study _4.5 E5, _4.4 §3.6; the shares: world/zone-plan.js walkWeights).
+   - As the visitor walks along the wall, each section's period sound (Places › 3.2 Zones › a section › Its sound: D.wall.zones[].sound)
+     crossfades by where they stand (visitorAlongWall(): the camera's place on the wall), an equal-power crossfade over SOUND_WALK.fade_m
+     around each section's edge, every sound looped.
+   - Under Azu's voice: the guide's mix (Guide › Narration › Under the voice, as the music and a scene's sounds are ducked: wall-scene.js
+     wsSndDuck); low at the motion level Calm (SCENE_CALM_SOUND); silent when the tour is muted or the visitor's Sounds is Off
+     (Settings › Sound and motion), and while a scene takes the wall or a moment plays (their own sounds play).
+   - Captions describe it: with the visitor's captions on (Settings › The guide), the section's caption ("[church bells]") shows while its
+     sound plays, the one heard most.
+   - A sound not made yet is a job card (Library › 5.7 › Jobs, one each: an ElevenLabs Sound Effects v3 loop, never rendered here: no paid
+     media); its section stays silent until its take is approved.
+   Unity: an AudioSource per section on the wall root (spatialBlend 1, looped, Steam Audio), its volume the share of the visitor's place
+   along the wall (SoundWalkRule, plain C#), on the wall's AudioMixer group under the guide's snapshot; the caption a UI Toolkit label. */
+var SOUND_WALK={fade_m:1.2,fade_max:0.6,tick_ms:150,ramp_s:0.25};
+/* the sounds still to make: each a job card's prompt (study _4.4 §3.6: ambient beds per region) */
+var SW_JOBS={river:{name:"The river and the gulls",prompt:"A calm river lapping at a stone quay with distant seagulls, Lisbon in 1700, wooden boats creaking, no voices, no music, seamless loop"},
+  market:{name:"The market",prompt:"A busy eighteenth-century street market, the murmur of a crowd, a cart's wheels on cobbles, a distant vendor's call, no clear words, no music, seamless loop"}};
+var SW={src:{},now:null};
+/* the sections and their sounds, with their edges (wall units) */
+function swSections(){return wallSections().map(function(s){return{id:s.id,x0:s.x0,x1:s.x1,z:s.z,snd:s.z.sound||{clip:"",vol:0,cap:T("","")}}})}
+/* the fade's width in the wall's units: fade_m, but never more than SOUND_WALK.fade_max of the narrowest section (each keeps its middle) */
+function swFadeU(secs){var w=rtWall(),f=SOUND_WALK.fade_m/Math.max(0.1,w.lengthM)*D.wall.plane.w,n=Math.min.apply(null,(secs||[]).map(function(s){return s.x1-s.x0}).concat([D.wall.plane.w]));return Math.min(f,n*SOUND_WALK.fade_max)}
+/* why the walk is silent now ("" when it plays) */
+function swSilent(){if(LAB.wall!=="lisbon"||ui.view!=="main")return"not on the wall";var a=visitorAlongWall();if(a==null)return"no camera: the rest view";
+  var w=wsSndSilent();if(w)return w;if(G.scene&&(G.scene.phase==="play"||G.scene.phase==="lines"))return"a scene or a moment plays";return""}
+/* every tick: the shares where the visitor stands, each section's source and its gain (ducked under Azu, low at Calm), the caption */
+function swTick(){var why=swSilent(),secs=swSections(),a=visitorAlongWall(),x=a==null?null:a*D.wall.plane.w,W=x==null?{}:walkWeights(secs,x,swFadeU(secs)),
+    calm=motionNow().calm,duck=wsSndDuck(),now={x:x==null?null:Math.round(x),at:a==null?null:Math.round(a*rtWall().lengthM*10)/10,w:W,g:{},playing:[],why:why,cap:"",sec:""};
+  var top=null;secs.forEach(function(s){var sn=s.snd,w=W[s.id]||0,g=why||!sn.clip?0:walkGain(w)*Math.max(0,Math.min(100,+sn.vol||0))/100*swRecGain(sn.clip)*(calm?SCENE_CALM_SOUND:1)*duck;
+    now.g[s.id]=Math.round(g*1000)/1000;if(w>((top&&W[top.id])||0))top=s;
+    var SN=SW.src[s.id];if(g<=0.001){if(SN)swStop(s.id);return}
+    if(!SN||SN.clip!==sn.clip){if(SN)swStop(s.id);SN=swStart(s.id,sn.clip);if(!SN)return}
+    try{SN.gn.gain.setTargetAtTime(g,actx.currentTime,SOUND_WALK.ramp_s)}catch(e){}now.playing.push(s.id)});
+  now.sec=top?top.id:"";var cap=top&&now.playing.indexOf(top.id)>=0&&guideSetting("captions")?L(top.snd.cap):"";now.cap=cap;SW.now=now;swCaption(cap)}
+/* a record's own gain (its format.gain_db: a quiet bed lifted to a bed's level, H6's +20 dB and +12 dB), as a factor */
+function swRecGain(clip){var r=mediaRec(clip),db=r&&r.format?+r.format.gain_db||0:0;return Math.pow(10,db/20)}
+/* a section's loop started (its file decoded once: wall-scene.js wsSndLoad); null while it loads */
+function swStart(id,clip){var b=wsSndLoad(clip);if(!b)return null;try{if(actx.state==="suspended")actx.resume();var src=actx.createBufferSource(),gn=actx.createGain();src.buffer=b;src.loop=true;gn.gain.value=0;src.connect(gn);gn.connect(actx.destination);src.start();
+  return SW.src[id]={src:src,gn:gn,clip:clip}}catch(e){return null}}
+function swStop(id){var SN=SW.src[id];if(!SN)return;try{SN.gn.gain.setTargetAtTime(0,actx.currentTime,0.1);SN.src.stop(actx.currentTime+0.5)}catch(e){}delete SW.src[id]}
+setInterval(swTick,SOUND_WALK.tick_ms);
+/* the caption on the phone (the captions' place: under the top band, at the left) */
+function swCaption(t){var e=ph.querySelector(".sw-cap");if(!t){if(e)e.remove();return}if(!e){e=document.createElement("div");e.className="sw-cap";e.setAttribute("aria-live","polite");ph.appendChild(e)}
+  if(e.textContent!==t)e.textContent=t;e.style.top=(wtTopBand()+parseFloat(themeVar("--ts-touch-target")||48))+"px"}
+/* the visitor's Sounds switch (Settings › Sound and motion) shows while the wall's sections have sounds: the walk can be turned off */
+on("settings.sounds",function(v){return v||swSections().some(function(s){return!!s.snd.clip})});
+/* what the walk does now (the tests, the console, the Editor's line) */
+function soundWalkNow(){return SW.now}
+
+/* ----- the job cards for the sounds still to make (Library › 5.7 › Jobs): one per job, never twice ----- */
+function swJobs(){var used={};swSections().forEach(function(s){if(s.snd.job&&!s.snd.clip)used[s.snd.job]=1});
+  Object.keys(used).forEach(function(k){var J=SW_JOBS[k],id="walk_"+k;if(!J||D.authoring.jobs.some(function(j){return j.use===id}))return;
+    D.authoring.jobs.push({id:"job_"+id,kind:"bed",record:{kind:"sound",role:"bed"},home:"_wall",use:id,crop:null,input:{record:"",name:"",rights:"own"},source:"generate",
+      generator:{id:"eleven_sfx3",provider:"elevenlabs",model:"eleven_text_to_sound_v3",version:"3"},format:{s:20,loop:true},takes:3,prompt:J.prompt,negatives:"no voices, no music",twin:"",
+      quote:{usd:0,credits:mediaPriceRow("eleven_sfx3").credits*20*3,line:"3 takes of a 20 s loop: "+(mediaPriceRow("eleven_sfx3").credits*60)+" credits (ElevenLabs Sound Effects v3, "+mediaPriceRow("eleven_sfx3").credits+" a second)",prices_checked:mediaPriceRow("eleven_sfx3").checked||MEDIA_PRICES.checked},when:mkToday(),state:"written",
+      returns:"a result JSON: {job, takes: [{file, qa: {length_s, size_mb}}]} with the files beside the Lab; the take approved becomes the section's sound"})})}
+swJobs();
+
+/* ----- the Editor: Places › 3.2 Zones › a section › Its sound (in place, through zones.js's zone.rows) ----- */
+on("zone.rows",function(h,z,P){if(z.kind!=="section")return h;var sn=z.sound||{},job=sn.job&&!sn.clip?D.authoring.jobs.filter(function(j){return j.use==="walk_"+sn.job})[0]:null;
+  return h+row("Its sound",psel(P+".sound.clip",[["","None (silent)"]].concat(D.media.filter(function(r){return r.kind==="sound"}).map(function(r){return["media:"+r.id,r.name]}))),"The section's period sound in the sound walk (E5): looped while the visitor stands here, crossfading with the next section's over "+SOUND_WALK.fade_m+" m round their edge, under Azu's voice (ducked as the music), low at Calm, silent when the visitor's Sounds is Off. A file is a Library record (Library › All media).")+
+    (job?rowRo("Its recording",job.id+" · "+SW_JOBS[sn.job].name+" · "+job.state+" (Library › 5.7 › Jobs)","Not made yet: its job card waits for the Architect's runner (ElevenLabs Sound Effects v3, a 20 s loop); the section is silent until a take is approved and picked here."):"")+
+    row("Its volume",pslider(P+".sound.vol",0,100,5),"Its loudness at the section's middle (%).",true)+
+    row("Its caption",kWords(sn.cap,function(l){return'aria-label="'+esc("The sound's caption ("+langNameEn(l)+")")+'"'}),"What the captions say while it plays (the visitor's captions on: Settings › The guide), in brackets: \"[church bells]\".",true)+
+    rowRo("Now",swNowLine(z.id),"Where the preview phone stands, this section's share of the walk and its gain (the walk's rule: a fixed rule, SoundWalkRule PROPOSED).",true)});
+function swNowLine(id){var n=SW.now;if(!n)return"the phone is not on the wall";if(n.why)return"silent: "+n.why;return"share "+Math.round((n.w[id]||0)*100)+" %, gain "+Math.round((n.g[id]||0)*100)+" %"+(n.cap&&n.sec===id?", the caption shows "+n.cap:"")}
+/* each row's demo: the phone on the wall at the section's middle (its sound heard, its caption with the captions on) */
+rowDemos(function(key){var m=/^D\.wall\.zones\.(\d+)\.sound\./.exec(key);if(m)return{wall:true,wait:0,act:function(){var z=D.wall.zones[+m[1]],s=z&&wallSections().filter(function(x){return x.id===z.id})[0];if(s&&typeof mainLookAt==="function"){mainLookAt((s.x0+s.x1)/2/D.wall.plane.w,0.5);renderPhone(false)}},ring:".sw-cap|.mainc"}});

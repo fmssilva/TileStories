@@ -126,7 +126,7 @@ const { chromium, labUrl } = require('./pw');
   const sn = await J('[(ph.querySelector(".wstrip .ws-chname")||{}).textContent||"",(function(){var y=ph.querySelector(".wstrip .ws-you b");if(!y)return-1;var a=y.getBoundingClientRect(),n=0;ph.querySelectorAll(".wstrip .ws-chn").forEach(function(c){if(getComputedStyle(c).display==="none")return;var r=c.getBoundingClientRect();if(!(r.right+2<a.left||r.left-2>a.right||r.bottom+2<a.top||r.top-2>a.bottom))n++});return n})()]');
   await R('rtEndRoute("t13h");""');
   ok('[names] the sections\' hand-written names (' + nm.join(' | ') + '); a new Cut names them from their places, Undo brings them back; the strip names You\'s section and no number touches its You label',
-    nm.join('|') === "Up on the hill|At the castle's feet|By the river|Towers and domes" && /Castle hill/.test(cutN[1]) && unN.join('|') === nm.join('|') && /^3\. By the river/.test(sn[0]) && sn[1] === 0, { nm, cutN, unN, sn });
+    nm.join('|') === "Up on the hill|At the castle's feet|By the river|Towers and domes" && /Castle Hill/.test(cutN[1]) && unN.join('|') === nm.join('|') && /^3\. By the river/.test(sn[0]) && sn[1] === 0, { nm, cutN, unN, sn });
 
   // ---------- [marks] ----------
   await fresh('expert', 'premium', 'l'); await R('setProfile("mode","light");wlPlay("t13h");wlDoorsShow();""'); await until('ui.wl.phase==="doors"', 6000); await W(1800);

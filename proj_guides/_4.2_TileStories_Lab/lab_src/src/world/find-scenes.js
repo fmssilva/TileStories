@@ -11,7 +11,7 @@ function fsKey(k){var f=ph.querySelector(".fd-q");if(!f)return false;f.dispatchE
 /* the field's state as a screen reader meets it: expanded, the active cell, the live region's words, the focus */
 function fsAria(){var f=ph.querySelector(".fd-q")||{getAttribute:function(){return null}},lv=ph.querySelector(".fd-live");
   return{expanded:f.getAttribute("aria-expanded"),active:f.getAttribute("aria-activedescendant"),live:lv?lv.textContent:"",focus:document.activeElement===f,open:!!ph.querySelector(".fd-pop:not([hidden])")}}
-/* the scenes' start: the wall, Expert, nothing in My list nor in Recent, the scale verified, standing at Castle hill (the churches a metre
+/* the scenes' start: the wall, Expert, nothing in My list nor in Recent, the scale verified, standing at Castle Hill (the churches a metre
    away to the right) */
 function fsSetup(){twSetup();FSSC.k={fav:P.favourites.slice(),rec:(P.findRecent||[]).slice(),scale:D.wall.scaleOk,aud:P.profile.audience,said:ui.findSaid};
   P.favourites=[];P.findRecent=[];ui.findSaid={};D.wall.scaleOk=true;P.profile.audience="expert";emit("profileChanged","audience");findReset();tapClose();goScreen("main",{stop:"closed"});renderPhone(false);rfsStand("castle_hill")}
@@ -97,7 +97,7 @@ AGSCENES.push({id:"fs_loupe",where:"wall",label:"Search · the map's loupe: type
 
 /* Your own route tested in the prototype (round P10.7d; Lab only): fs_go hearts three places in Explore, opens My list from its pill by
    the search field and presses Go; fs_reorder drags a row by its handle (a finger's pointer events), presses Move down, then Let Azu order
-   it. Each starts from fsSetup (nothing in My list, the scale verified, standing at Castle hill) and puts the visitor's route back. */
+   it. Each starts from fsSetup (nothing in My list, the scale verified, standing at Castle Hill) and puts the visitor's route back. */
 var MNSC={k:null};
 function mnSetup(){fsSetup();MNSC.k={mine:JSON.stringify(P.myRoute),rt:JSON.stringify(P.routeTime)};P.myRoute={order:"plan",ids:[],roles:{}};P.routeTime={};mineSheetClose(true)}
 function mnPut(r){var k=MNSC.k||{};mineSheetClose(true);rtEndRoute("the scene");rtLeadHide();if(k.mine)P.myRoute=JSON.parse(k.mine);if(k.rt)P.routeTime=JSON.parse(k.rt);ui.mine.said="";MNSC.k=null;return fsPut(r)}

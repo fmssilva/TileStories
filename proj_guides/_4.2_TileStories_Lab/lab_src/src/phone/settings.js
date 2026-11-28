@@ -70,7 +70,8 @@ function settingsPanel(){var langs=(D.wall.langs&&D.wall.langs.list||[]).filter(
      grp(TXT("settings_minimap"),"vminimap","minimap","vpref",[["auto",TXT("settings_minimap_auto")],["always",TXT("settings_minimap_always")],["off",TXT("settings_off")]],R.minimap)+'<small class="vsub">'+TXH("settings_minimap_line")+'</small>'+
      settingsSwitch(TXT("settings_labels"),"vlabels","vpref","labels",R.labels)+settingsSwitch(TXT("settings_pointers"),"vpointers","vpref","pointers",R.pointers)+settingsSwitch(TXT("settings_life"),"vlife","vpref","life",R.life)+'</section>':"")+
    '<section class="vsec" data-varea="sound">'+settingsArea("sound","settings_a_sound","vsound")+
-   (AS.sound!==false&&D.card.fb.sound?settingsSwitch(TXT("settings_sounds"),"vsounds","vis","sounds",P.vis.sounds!==false):"")+
+   /* round P10.8: the Sounds switch shows when the app's UI sounds are on, or the wall plays sounds of its own (settings.sounds: the sound walk) */
+   (AS.sound!==false&&(D.card.fb.sound||pipe("settings.sounds",false))?settingsSwitch(TXT("settings_sounds"),"vsounds","vis","sounds",P.vis.sounds!==false):"")+
    (AS.sound!==false&&D.card.fb.haptics?settingsSwitch(TXT("settings_vibration"),"vvibration","vis","vibration",P.vis.vibration!==false):"")+
    grp(TXT("settings_reduce"),"vreduce","motion","prof",[["phone",phone],["reduced",TXT("reduce_on")]],pr.motion)+'</section>'+
    pipe("settingsSlot.guide","")+

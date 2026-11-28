@@ -55,6 +55,14 @@ var ZONE_STORIES_LAB={
     expert:T("The riverside square was the city's stage: the royal palace, the processions and the busy shore, all lost or changed in 1755.","A praça junto ao rio era o palco da cidade: o palácio real, as procissões e a margem cheia de vida, tudo perdido ou mudado em 1755.")}),
   sec_4:TAud({fun:T("So many towers and domes! Churches filled this part of the city, and boats rowed past below.","Tantas torres e cúpulas! As igrejas enchiam esta parte da cidade, e lá em baixo passavam barcos a remos."),
     expert:T("Churches crowd this end of the panel, their towers and domes drawing the skyline above the river traffic.","As igrejas enchem este extremo do painel, com as suas torres e cúpulas a desenhar o horizonte sobre o movimento do rio.")})};
+/* round P10.8 (_4.5 E5, the sound walk: world/sound-walk.js): each Lab section's period sound, by the cut's ids: its clip (a Library sound
+   record; "" while its recording waits for its job card: the section is silent), its volume (%), its caption in every language (what the
+   captions say while it plays) and, for a sound still to make, its job (sound-walk.js SW_JOBS). The bells are the Lab's own recorded bell;
+   the river and the market H6's ElevenLabs beds (Drafts, the developer's ear on the wall decides) */
+var ZONE_SOUNDS_LAB={sec_1:{clip:"media:sfx_bell_distant",vol:40,cap:T("[a convent bell]","[o sino de um convento]")},sec_2:{clip:"media:h6_bed_market",vol:60,cap:T("[the market]","[o mercado]"),job:"market"},
+  sec_3:{clip:"media:h6_bed_river",vol:60,cap:T("[the river and the gulls]","[o rio e as gaivotas]"),job:"river"},sec_4:{clip:"media:sfx_bell_distant",vol:60,cap:T("[church bells]","[sinos de igreja]")}};
+/* a section's sound, a copy of the Lab's by its id (none: silent, its caption empty) */
+function zoneSoundOf(id,from){var s=(from||ZONE_SOUNDS_LAB)[id];return s?JSON.parse(JSON.stringify(s)):{clip:"",vol:60,cap:T("","")}}
 /* call 137 a: the Lab wall's four sections, named by hand as an author would (warm, short, from what each shows); a new Cut (3.1) names
    its sections from their places again, and the author renames them in Zones (3.2) */
 var ZONE_NAMES_LAB={sec_1:T("Up on the hill","Lá no alto da colina"),sec_2:T("At the castle's feet","Aos pés do castelo"),sec_3:T("By the river","Junto ao rio"),
@@ -66,7 +74,7 @@ function zoneNameFrom(ids){var nm=function(l){return ids.map(function(id){var p=
 /* cut the wall into n sections: the sections replaced (a story kept by its section's id), the finds kept; own: hand-written names by the
    sections' ids (the Lab wall's first cut), none for a new Cut (its names from the places) */
 function zonesCutWall(n,own){own=own||{};var old={};(D.wall.zones||[]).forEach(function(z){if(z.kind==="section")old[z.id]=z});
-  var secs=zonesCut(n,D.wall.plane.w,zonePlaces()).map(function(s,k){var o=old[s.id]||{};return{id:s.id,kind:"section",name:zoneSectionName(own[s.id]||null,zoneNameFrom(s.from),T("Section "+(k+1),"Secção "+(k+1))),x1:s.x1,spot:s.spot,story:o.story||ZONE_STORIES_LAB[s.id]||TAud({fun:T("",""),expert:T("","")})}});
+  var secs=zonesCut(n,D.wall.plane.w,zonePlaces()).map(function(s,k){var o=old[s.id]||{};return{id:s.id,kind:"section",name:zoneSectionName(own[s.id]||null,zoneNameFrom(s.from),T("Section "+(k+1),"Secção "+(k+1))),x1:s.x1,spot:s.spot,story:o.story||ZONE_STORIES_LAB[s.id]||TAud({fun:T("",""),expert:T("","")}),sound:o.sound||zoneSoundOf(s.id)}});
   D.wall.sectionsN=secs.length;D.wall.zones=secs.concat((D.wall.zones||[]).filter(function(z){return z.kind!=="section"}))}
 D.wall.zones=ZONE_FINDS_LAB.map(function(z){return Object.assign({kind:"find",reader:T("","")},z)});
 zonesCutWall(D.wall.sectionsN,ZONE_NAMES_LAB);
@@ -108,7 +116,8 @@ edPart("pl:zones",function(){var z=zoneCur();if(!z)return note("No zones on this
         rowRo("Its right edge","the wall's right end","The last section ends at the wall's end."))+
       row("Standing spot",pslider(P+".spot.x",Math.ceil(s.x0),Math.floor(s.x1),1),"Where a visitor stands for this section, along the wall (its units): in front of it, "+dist+" m from the wall (Places › 3.1 › The leash's Standing spot). Unity: WallSection's standing spot, the leash per section.")+
       rowRo("Its set",(st.places.map(function(id){var p=placeById(id);return L(p.name)+(p.soon?" (soon: never blocks the set)":"")}).concat(st.finds.map(function(id){var f=wallFinds().filter(function(x){return x.id===id})[0];return L(f.home.name)+" (a find)"}))).join(" · ")||"nothing yet","The album's set (G7): its places and its finds, automatic from where they are on the wall.")+
-      row("The set's story",kWords(z.story,function(l){return'aria-label="'+esc("The set's story ("+langNameEn(l)+")")+'"'},{rows:3,kind:"optional"}),"What Azu tells when the visitor completes this set in the album (Hear the set's story), in the scope bar's language and audience (Fun and Expert each their own). Empty: the set offers no story.")}
+      row("The set's story",kWords(z.story,function(l){return'aria-label="'+esc("The set's story ("+langNameEn(l)+")")+'"'},{rows:3,kind:"optional"}),"What Azu tells when the visitor completes this set in the album (Hear the set's story), in the scope bar's language and audience (Fun and Expert each their own). Empty: the set offers no story.")+
+      pipe("zone.rows","",z,P)}
   var f=zoneFindOf(wallFinds(),z.id);
   return rowRo("Kind","Find","A detail with no card (G1): the hunt's (Experiences › 6.2). A find's words are edited there, in place.")+
     row("Name",kWords(z.name,function(l){return'aria-label="'+esc("The find's name ("+langNameEn(l)+")")+'"'}),"Its name in the album and in the Editor, in the scope bar's language.")+

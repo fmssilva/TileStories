@@ -188,8 +188,8 @@ const LAB = path.join(__dirname, '..');
   await prof('premium', 'light', 'en'); const rCatEN = await rel('category');
   const wantNear = await J(`(function(){var me=placeById("ribeira_palace");return D.wall.pois.filter(function(p){return p!==me}).sort(function(a,b){return Math.hypot(a.pos.x-me.pos.x,a.pos.y-me.pos.y)-Math.hypot(b.pos.x-me.pos.x,b.pos.y-me.pos.y)}).slice(0,3).map(function(p){return p.name.pt})})()`);
   const wantLinked = await J(`placeLinkedIds(placeById("ribeira_palace"),"expert").map(function(id){return placeById(id).name.pt}).slice(0,6)`);
-  ok('[facts] Related reads the wall\'s places by name (with their articles, call 166 a) in the visitor\'s language: Same category (A Colina do castelo / The Castle hill), Nearest (the three closest), Linked places (the palace\'s: its two own links first, then the twin church)',
-    JSON.stringify(rCat) === '["A Colina do castelo"]' && JSON.stringify(rCatEN) === '["The Castle hill"]' && JSON.stringify(rNear) === JSON.stringify(wantNear) && JSON.stringify(rHand) === JSON.stringify(wantLinked) && wantLinked.slice(0, 3).join() === 'A Porta em arco,A Colina do castelo,A Igreja das duas torres', { rCat, rCatEN, rNear, wantNear, rHand, wantLinked });
+  ok('[facts] Related reads the wall\'s places by name (with their articles, call 166 a) in the visitor\'s language: Same category (A Colina do Castelo / Castle Hill, call 170 b), Nearest (the three closest), Linked places (the palace\'s: its two own links first, then the twin church)',
+    JSON.stringify(rCat) === '["A Colina do Castelo"]' && JSON.stringify(rCatEN) === '["Castle Hill"]' && JSON.stringify(rNear) === JSON.stringify(wantNear) && JSON.stringify(rHand) === JSON.stringify(wantLinked) && wantLinked.slice(0, 3).join() === 'A Porta em arco,A Colina do Castelo,A Igreja das duas torres', { rCat, rCatEN, rNear, wantNear, rHand, wantLinked });
   await blockOpt('related', 'from', 'linked'); await blockOpt('quick_facts', 'cat', 'no');
   tsec('facts');
 

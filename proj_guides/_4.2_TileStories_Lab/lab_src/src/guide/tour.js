@@ -1,5 +1,5 @@
 /* The Guide's tour: its settings and steps (D.guide, D.tour.guideSteps), startTour, runStep (a step's line heard: tourStep.ended), next, the captions (renderGuide) and the teaser; its length (tourMinutes). */
-Object.assign(D.guide,{heroButton:true,block:true,music:false,captions:true,highlight:true,coach:true,mascot:true,ask:"ai"});
+Object.assign(D.guide,{heroButton:true,block:true,music:true,captions:true,highlight:true,coach:true,mascot:true,ask:"ai"});
 /* a guide setting as the visitor gets it: the visitor's own choice (P.guide: Settings › The guide, the tour's CC / Aa) where the App's
    Settings offer it (D.app.settings.guide), else the author's (D.guide). The visitor's choice never writes D (STATE_MAP.md); the voice
    and its speed are the voice service's (services/voice.js) */
@@ -61,7 +61,9 @@ function stepText(st){var w=firstAnswer("stepText.answer",st);if(w!==undefined)r
    looping <audio> (a file from this computer: its volume is the gain, the page may not route it through Web Audio) or the drone's
    GainNode. Unity: an AudioSource with loop, an AudioMixer group and two snapshots (normal / ducked) blended while the voice speaks;
    Add your own is an AudioClip field in the POI Editor ----- */
-D.guide.musicVol=15;D.guide.musicDuck=30;D.guide.musicTrack="exploration";
+/* the developer, 2026-11-28 (P10.8): the tours play their music by default, the Explorer track at 75 %, to make them livelier; it ducks
+   under Azu's voice (musicDuck) and the visitor's own pick in Settings › The guide › Music still wins */
+D.guide.musicVol=75;D.guide.musicDuck=30;D.guide.musicTrack="exploration";
 var MUSIC_FULL=1/3;
 window.MUSICTRACKS=window.MUSICTRACKS||[];
 scriptFirst(["music/tracks.js","../music/tracks.js"],renderEditorLater);
@@ -188,7 +190,7 @@ on("edCard.html",function(h){var c=D.guide;
   var gb=row("Start from the hero",pseg("D.guide.heroButton",["true","false"],["Shown","Hidden"]),"A Start the guide button on the hero (replaces the Listen pill).")+
    row("Guide block",pseg("D.guide.block",["true","false"],["Shown","Hidden"]),"A Guide block first in the first section.")+
    row("Music bed",pseg("D.guide.music",["true","false"],["On","Off"]),"Soft music that loops under the voice and ducks while the mascot speaks. Off: none, unless the visitor picks one in Settings › The guide › Music.")+
-   row("Music volume",pslider("D.guide.musicVol",0,100,5),"0-100 % (15): the music's level against the voice (the visitor's own in Settings when they set it).",true)+
+   row("Music volume",pslider("D.guide.musicVol",0,100,5),"0-100 % (75): the music's level against the voice (the visitor's own in Settings when they set it).",true)+
    row("Under the voice",pslider("D.guide.musicDuck",0,100,5),"How low the music goes while the mascot speaks, as a share of its volume (30 %); it comes back up between the lines. Unity: an AudioMixer snapshot.",true)+
    row("Track",psel("D.guide.musicTrack",musicTracks().map(function(t){return[t.id,L(t.name)+" · "+t.licence+", "+t.author]}).concat([["drone","Soft drone (built in)"],["own",G.musicOwn?"Your file · "+G.musicOwn.name:"Add your own…"]])),
      (musicTracks().length?musicTracks().length+" approved tracks from music/tracks.js (each with its licence and source; the Architect adds them), then the Soft drone, then Add your own… (a file from this computer, for this session; Unity: an AudioClip in the POI Editor). The first track is the default.":"music/tracks.js is not on this page: only the Soft drone and Add your own… (the Exploration default plays the Soft drone, and Playing now says so)."),true)+

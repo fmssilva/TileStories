@@ -19,6 +19,16 @@ function zonesCut(n,W,places){n=Math.max(1,Math.floor(n)||1);var out=[];
   return out}
 /* a section's name (call 137 a): the author's own (a hand-written name, as the Lab wall ships with: "Up on the hill") when it has one,
    else the cut's name from its places (fromName: their names joined), else the fallback ("Section k"). own, fromName: a word or null */
+/* round P10.8 (_4.5 E5, the sound walk; Unity PROPOSED SoundWalkRule): each section's share of the sound where the visitor stands, x
+   along the wall (its units): a box of fade units around x laid over the sections, so a section is 1 in its middle and two sections
+   cross 0.5 / 0.5 at their edge, the shares always summing to 1 (the gains are their square roots: an equal-power crossfade). secs
+   [{id, x0, x1}] in order. Returns {id: share} */
+function walkWeights(secs,x,fade){var f=Math.max(0.001,+fade||0),a=x-f/2,b=x+f/2,out={},tot=0;(secs||[]).forEach(function(s){var o=Math.max(0,Math.min(b,s.x1)-Math.max(a,s.x0))/f;out[s.id]=o;tot+=o});
+  // past the wall's ends the nearest section takes the rest
+  if(secs&&secs.length&&tot<1){var e=x<secs[0].x0+f?secs[0]:secs[secs.length-1];out[e.id]+=1-tot}
+  Object.keys(out).forEach(function(k){out[k]=Math.round(out[k]*1000)/1000});return out}
+/* the gain of a share (an equal-power crossfade: the loudness holds through the edge) */
+function walkGain(w){return Math.sqrt(Math.max(0,Math.min(1,+w||0)))}
 function zoneSectionName(own,fromName,fallback){return own||fromName||fallback}
 /* the sections in wall order, each with its x0 (the band before's x1) and x1; zones: every zone */
 function zoneSections(zones){var ss=(zones||[]).filter(function(z){return z.kind==="section"}).slice().sort(function(a,b){return a.x1-b.x1}),prev=0;

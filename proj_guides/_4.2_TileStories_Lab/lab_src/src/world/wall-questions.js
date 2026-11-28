@@ -27,7 +27,7 @@ D.wall.questions=[
   {id:"q_hill",shown:"all",ok:["castle_hill"],choices:["castle_hill","ribeira_palace","arched_gate"],
     q:TAud({fun:T("Which place sits high above the town, like a lookout? Point at it!","Que lugar fica bem alto, por cima da cidade, como um miradouro? Aponta para ele!"),
       expert:T("The kings lived up here before they moved down to the river. Point at the old royal hill.","Os reis viveram aqui em cima antes de descerem para o rio. Aponte para a antiga colina real.")}),
-    why:TAud({fun:T("Castle hill! From up there you could see the whole river.","A colina do castelo! Lá de cima via-se o rio inteiro."),
+    why:TAud({fun:T("Castle Hill! From up there you could see the whole river.","A Colina do Castelo! Lá de cima via-se o rio inteiro."),
       expert:T("The castle on its hill was the royal seat until the court moved to the river around 1500.","O castelo, na sua colina, foi a sede real até a corte se mudar para o rio, por volta de 1500.")})},
   {id:"q_dome",shown:"all",ok:["domed_church"],choices:["domed_church","twin_tower_church"],
     q:TAud({fun:T("Find the church with a round roof, like half an egg!","Encontra a igreja com um telhado redondo, como meio ovo!"),

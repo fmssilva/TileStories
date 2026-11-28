@@ -44,14 +44,20 @@ function wsWord(sc,k){return TXT(sc.words[k])}
 function wsOfferLine(sc,plan){return fmt(TXT(sc.words.offer),plan.len_s)}
 function wsLog(s,ev,why){s.log.push({ev:ev,why:why||"",t:Math.round((performance.now()-s.born)/100)/10});emit("scene.event",ev,why)}
 
-/* ----- the offer: a Request with a choice ----- */
-function sceneOffer(sc,st){var plan=scenePlan(sc,wsCtx());if(!plan.offer){G.sceneLast={id:sc.id,offered:false,why:plan.why,log:[]};return false}
-  var s=G.scene={sc:sc,st:st,i:G.i,run:G.run,plan:plan,phase:"offer",born:performance.now(),clock:0,speed:1,choice:"",log:[],pulses:0,said:{},rung:"ask",saying:false,lastTouch:-1e9,snd:[]};
-  plan.sounds.forEach(function(q){wsSndLoad(q.clip)});
-  G.waiting=true;wsLog(s,"offer",plan.len_s+" s, "+plan.version+", "+plan.form+", "+plan.scope);ui.wt.size="caption";ui.wt.home=null;ui.wt.key="";
+/* ----- the offer: a Request with a choice -----
+   Round P10.8 (_4.5 E2, E4 b): every moment of Experiences › 6.3 plays in this frame too (sc.kind "show" | "dusk", world/wall-show.js):
+   o {plan (its own plan: world/moment-plan.js), then (called at its end instead of the tour going on: the route's finale), why}; a moment
+   has no notice and no quiet line, says its end line (sc.words.end) and does not take the wall (its own parts play: LIFE.show) */
+function wsNew(sc,st,plan,o){return{sc:sc,st:st,i:G.i,run:G.run,plan:plan,phase:"offer",born:performance.now(),clock:0,speed:1,choice:"",log:[],pulses:0,said:{},rung:"ask",saying:false,lastTouch:-1e9,snd:[],then:o&&o.then||null,why:o&&o.why||"",started:!!(o&&o.started)}}
+function sceneOffer(sc,st,o){var plan=o&&o.plan||scenePlan(sc,wsCtx());if(plan.offer===false){G.sceneLast={id:sc.id,offered:false,why:plan.why,log:[]};return false}
+  var s=G.scene=wsNew(sc,st,plan,o);
+  (plan.sounds||[]).forEach(function(q){wsSndLoad(q.clip)});
+  G.waiting=true;wsLog(s,"offer",plan.len_s+" s, "+plan.version+", "+plan.form+(plan.scope?", "+plan.scope:""));if(ui.wt){ui.wt.size="caption";ui.wt.home=null;ui.wt.key=""}
   // the notice, then the ask (after the step's own line has ended)
-  setTimeout(function(){if(G.scene!==s)return;wsSay(s,[wsWord(sc,"notice"),wsOfferLine(sc,plan)],function(){s.at=performance.now()})},250);return true}
-function wsSay(s,lines,then){var i=0;s.saying=true;(function nx(){if(G.scene!==s)return;if(i>=lines.length){s.saying=false;if(then)then();return}var t=lines[i++];s.said[t]=1;renderGuide(t);ui.wt.key="";say(t,function(k){markWord(k,null)},nx)})()}
+  setTimeout(function(){if(G.scene!==s)return;wsSay(s,(sc.words.notice?[wsWord(sc,"notice")]:[]).concat([wsOfferLine(sc,plan)]),function(){s.at=performance.now()})},250);return true}
+/* a moment the visitor started (the ✦ menu, Watch the wall, the Editor's Try): it plays at once, no offer (they chose it) */
+function sceneShow(sc,plan,o){if(G.scene)sceneEnd("aborted");var s=G.scene=wsNew(sc,null,plan,Object.assign({},o,{started:true}));s.choice="show";wsLog(s,"show me",s.why||"the visitor's start");scenePlay();return true}
+function wsSay(s,lines,then){var i=0;s.saying=true;(function nx(){if(G.scene!==s)return;if(i>=lines.length){s.saying=false;if(then)then();return}var t=lines[i++];s.said[t]=1;renderGuide(t);if(ui.wt)ui.wt.key="";say(t,function(k){markWord(k,null)},nx)})()}
 /* the ladder's clock for the offer: it runs while nothing is said and the phone is quiet; Remind at its time, then at I'll show you's
    time the guide goes gently on without the scene */
 setInterval(function(){var s=G.scene;if(!s||s.phase!=="offer"||!s.at||s.saying||G.paused)return;var now=performance.now();if(now-s.lastTouch<ATTN_QUIET_S*1000)return;
@@ -60,30 +66,37 @@ setInterval(function(){var s=G.scene;if(!s||s.phase!=="offer"||!s.at||s.saying||
   else if(s.clock>=show.at*1000){wsLog(s,"gave up","no answer by "+show.at+" s: on without the scene");wsSay(s,[TXT("ws_offer_on")],function(){wsChoose("tell","no answer")})}},100);
 ph.addEventListener("pointerdown",function(e){var s=G.scene;if(s&&s.phase==="offer"&&e.isTrusted&&!(e.target.closest&&e.target.closest("[data-ws]")))s.lastTouch=performance.now()},true);
 /* the visitor's choice (a tap on a chip, or the ladder's gentle way on) */
-function wsChoose(c,why){var s=G.scene;if(!s||s.phase!=="offer")return;s.choice=c;stopSpeech();wsLog(s,c==="show"?"show me":"just tell me",why);if(c==="show")scenePlay();else sceneEnd("just tell me")}
+function wsChoose(c,why){var s=G.scene;if(!s||s.phase!=="offer")return;s.choice=c;stopSpeech();wsLog(s,c==="show"?"show me":"just tell me",why);if(c==="show"){scenePlay();return}
+  // a moment's Just tell me: its end line, said without the visuals
+  if(s.sc.kind&&s.sc.words.end){s.phase="lines";wsSay(s,[wsWord(s.sc,"end")],function(){sceneEnd("just tell me")});return}sceneEnd("just tell me")}
 
 /* ----- the run ----- */
-function scenePlay(){var s=G.scene;if(!s)return;s.phase="play";ph.classList.add("ws-playing");s.t=0;s.last=performance.now();LIFE.suspend="the scene “"+s.sc.name+"”";ui.wt.size="bead";ui.wt.home=null;ui.wt.key="";musicDuck(true);wsTop(true);wsLog(s,"play");s.sndPlan=s.plan.sounds.map(function(q){return Object.assign({},q)});
-  requestAnimationFrame(wsFrame)}
+function scenePlay(){var s=G.scene;if(!s)return;s.phase="play";ph.classList.add("ws-playing");s.t=0;s.last=performance.now();if(!s.sc.kind)LIFE.suspend="the scene “"+s.sc.name+"”";if(ui.wt){ui.wt.size="bead";ui.wt.home=null;ui.wt.key=""}musicDuck(true);wsTop(true);wsLog(s,"play");s.sndPlan=(s.plan.sounds||[]).map(function(q){return Object.assign({},q)});
+  emit("scene.play",s);requestAnimationFrame(wsFrame)}
 function wsFrame(now){var s=G.scene;if(!s||s.phase==="offer")return;var dt=Math.min(0.25,(now-s.last)/1000)*s.speed;s.last=now;if(!G.paused)s.t+=dt;var p=s.plan,t=s.t;
   // a pulse a beat of the rumble while the shake is felt
   if(s.phase==="play"&&p.haptics&&p.form!=="calm"){var sh=sceneShakeAt(p,t),beat=Math.floor(t/0.5);if(p.form==="reduced"?scenePartAt(p,t)==="rumble":sh.k>0.15){if(beat!==s.beat){s.beat=beat;s.pulses++;feedback("rumble")}}}
-  wsSndTick(s);
-  var part=p.form==="full"?scenePartAt(p,t):(sceneStillAt(p,t)||{}).key;if(part&&part!==s.part){s.part=part;s.seen=(s.seen||[]).concat([part]);wsLog(s,"part",part)}
+  wsSndTick(s);if(s.sc.kind){emit("scene.frame",s,t);if(G.scene!==s)return}
+  var part=s.sc.kind?"":p.form==="full"?scenePartAt(p,t):(sceneStillAt(p,t)||{}).key;if(part&&part!==s.part){s.part=part;s.seen=(s.seen||[]).concat([part]);wsLog(s,"part",part)}
   // the quiet's line, said in the balloon
-  if(s.phase==="play"&&t>=p.quietAt&&!s.quiet){s.quiet=true;ui.wt.size="caption";ui.wt.home=null;ui.wt.key="";wsSay(s,[wsWord(s.sc,"quiet")])}
+  if(s.phase==="play"&&s.sc.words.quiet&&t>=p.quietAt&&!s.quiet){s.quiet=true;if(ui.wt){ui.wt.size="caption";ui.wt.home=null;ui.wt.key=""}wsSay(s,[wsWord(s.sc,"quiet")])}
   // the end of its time: the rebuilding line, the colour back
   if(s.phase==="play"&&t>=p.len_s&&!s.saying)wsRebuild(s);
   worldKick();requestAnimationFrame(wsFrame)}
-function wsRebuild(s){if(s.phase!=="play")return;s.phase="lines";s.rebuildAt=s.t;wsLog(s,"rebuild");ui.wt.size="caption";ui.wt.home=null;ui.wt.key="";
+function wsRebuild(s){if(s.phase!=="play")return;s.phase="lines";s.rebuildAt=s.t;wsLog(s,"rebuild");if(ui.wt){ui.wt.size="caption";ui.wt.home=null;ui.wt.key=""}
   var ch=(s.sndPlan||[]).filter(function(q){return q.t<0&&!q.done}).map(function(q){q.done=true;return wsSndPlay(s,q)}).some(function(r){return r.played});
-  s.saying=true;setTimeout(function(){if(G.scene!==s)return;wsSay(s,[wsWord(s.sc,"rebuild")],function(){sceneEnd("its end")})},ch?WS_CHORD_LEAD_MS:0)}
+  // a scene's rebuilding line; a moment's end line (none: it ends)
+  var endK=s.sc.words.rebuild?"rebuild":s.sc.words.end&&s.plan.endLine!==false?"end":"";if(!endK){sceneEnd("its end");return}
+  s.saying=true;setTimeout(function(){if(G.scene!==s)return;wsSay(s,[wsWord(s.sc,endK)],function(){sceneEnd("its end")})},ch?WS_CHORD_LEAD_MS:0)}
 /* the rebuilding's chord leads its line by a moment */
 var WS_CHORD_LEAD_MS=900;
 /* Skip: the visuals stop, the rebuilding line still follows (a loss is never left without it) */
 function sceneSkip(){var s=G.scene;if(!s||s.phase!=="play")return;stopSpeech();wsSndStop();(s.sndPlan||[]).forEach(function(q){if(q.t>=0)q.done=true});s.saying=false;s.skipped=true;wsLog(s,"skip");s.t=Math.max(s.t,s.plan.len_s);wsRebuild(s)}
 function sceneEnd(why){var s=G.scene;if(!s)return;G.scene=null;ph.classList.remove("ws-playing");LIFE.suspend="";musicDuck(false);wsTop(false);wsLog(s,"end",why);if(why==="aborted")wsSndStop();
-  G.sceneLast={id:s.sc.id,offered:true,choice:s.choice,log:s.log,plan:s.plan,pulses:s.pulses,seen:s.seen||[],skipped:!!s.skipped,said:Object.keys(s.said),snd:s.snd,k:s.kSeen||{},crack:{rung:s.crackRung,file:s.crackFile||null,px:s.crackPx||null}};
+  G.sceneLast={id:s.sc.id,kind:s.sc.kind||"scene",offered:!s.started,choice:s.choice,log:s.log,plan:s.plan,pulses:s.pulses,seen:s.seen||[],skipped:!!s.skipped,said:Object.keys(s.said),snd:s.snd,k:s.kSeen||{},fired:s.fired||[],crack:{rung:s.crackRung,file:s.crackFile||null,px:s.crackPx||null}};
+  emit("scene.end",s,why);
+  // the route's finale goes on with the route (its then), never with the tour's next step
+  if(s.then){var f=s.then;s.then=null;if(why!=="aborted")setTimeout(f,0);worldKick();return}
   if(ui.wt){ui.wt.size=ui.wt.stage?balloonSizeFor(ui.wt.stage.stage,wtAsks(D.tour.guideSteps[G.i]),D.guide.wtSize):"caption";ui.wt.home=null;ui.wt.key=""}
   if(G.on&&G.i===s.i&&G.run===s.run&&why!=="aborted"){G.waiting=false;tourNextLater(700)}worldKick()}
 on("runStep.before",function(){if(G.scene)sceneEnd("aborted")});
@@ -98,10 +111,10 @@ on("scene.takesWall",function(){return wsPlaying()&&G.scene.plan.scope==="wall"?
 
 /* ----- the balloon's words and the top bar ----- */
 on("wt.balloon",function(){var s=G.scene;if(!s)return;
-  if(s.phase==="offer")return'<span class="ws-notice">'+esc(wsWord(s.sc,"notice"))+'</span><span class="ws-chips">'+compHtml("chip",{label:TXT("ws_show_me"),attrs:' data-ws="show"'})+compHtml("chip",{label:TXT("ws_just_tell"),attrs:' data-ws="tell"'})+'</span>';
-  if(s.phase==="lines"&&s.plan.version==="fun")return'<span class="ws-gaiola">'+uiIcon("landmark")+'<span>'+esc(TXT("ws_gaiola_ph"))+'</span></span>';return""});
-function wsTop(on){var l=ph.querySelector(".wtour"),t=l&&l.querySelector(".ws-top");if(!on){if(t)t.remove();return}if(!l)return;if(!t){t=document.createElement("div");t.className="ws-top";l.appendChild(t)}
-  t.innerHTML=compHtml("recon",{id:G.scene.sc.record})+compHtml("chip",{label:TXT("ws_skip"),attrs:' data-ws="skip"'});t.style.top=wtTopBand()+"px"}
+  if(s.phase==="offer")return(s.sc.words.notice?'<span class="ws-notice">'+esc(wsWord(s.sc,"notice"))+'</span>':"")+'<span class="ws-chips">'+compHtml("chip",{label:TXT("ws_show_me"),attrs:' data-ws="show"'})+compHtml("chip",{label:TXT("ws_just_tell"),attrs:' data-ws="tell"'})+'</span>';
+  if(s.phase==="lines"&&s.plan.version==="fun"&&!s.sc.kind)return'<span class="ws-gaiola">'+uiIcon("landmark")+'<span>'+esc(TXT("ws_gaiola_ph"))+'</span></span>';return""});
+function wsTop(on){var l=ph.querySelector(".wtour"),t=ph.querySelector(".ws-top");if(!on){if(t)t.remove();return}if(!l&&!G.scene.sc.kind)return;if(!t){t=document.createElement("div");t.className="ws-top"+(l?"":" ws-top--free");(l||ph).appendChild(t)}
+  t.innerHTML=(G.scene.sc.record?compHtml("recon",{id:G.scene.sc.record}):"")+compHtml("chip",{label:TXT("ws_skip"),attrs:' data-ws="skip"'});t.style.top=wtTopBand()+"px"}
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-ws]");if(!t||!G.scene)return;e.stopPropagation();e.preventDefault();var k=t.dataset.ws;
   if(k==="show"||k==="tell"){feedback("tap");if(k==="show"){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume()}catch(x){}}wsChoose(k,"the visitor's tap")}else if(k==="skip"){feedback("tap");sceneSkip()}},true);
 
@@ -115,7 +128,7 @@ ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
 window.SFXBASE=window.SFXBASE||"";
 scriptFirst(["sfx/sounds.js","../sfx/sounds.js"]);
 var WS_SND={buf:{},live:[]};
-function wsSndUrl(ref){var f=mediaSrc(ref);return f&&window.SFXBASE?window.SFXBASE+f.replace(/^sfx\//,""):""}
+function wsSndUrl(ref){var f=mediaSrc(ref);if(f&&!/^sfx\//.test(f))return f;return f&&window.SFXBASE?window.SFXBASE+f.replace(/^sfx\//,""):""}
 /* a sound's file decoded once (Web Audio); null until it is */
 function wsSndLoad(ref){if(WS_SND.buf[ref]!==undefined)return WS_SND.buf[ref];var u=wsSndUrl(ref);if(!u)return null;WS_SND.buf[ref]=null;
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();fetch(u).then(function(r){return r.arrayBuffer()}).then(function(a){return actx.decodeAudioData(a)}).then(function(b){WS_SND.buf[ref]=b}).catch(function(){WS_SND.buf[ref]=false})}catch(e){WS_SND.buf[ref]=false}return null}
@@ -251,7 +264,7 @@ function wsStillDraw(e,s,B,key,al){if(al<=0||key==="before")return;var rv=wsPart
   else if(key==="river"){wsLayer(e,"st4",function(x){wsFallen(x,s,B)},B,al);wsCracksLayer(e,s,B,1,al,"st4c");if(rv)wsLayer(e,"st4r",function(x){wsRiverDraw(x,s,rv,1,0,true)},B,al)}
   else if(key==="ash"){wsLayer(e,"st2",function(x){wsPic(x,B,0,0,WS_ASH);x.save();x.filter=WS_ASH;wsFallen(x,s,B);x.restore()},B,al);wsCracksLayer(e,s,B,1,al,"st2c")}
   else if(key==="rebuilt")wsLayer(e,"st3",function(x){wsGridDraw(x,B,1)},B,al)}
-on("world.drawUnder",function(e,now){var s=G.scene;if(!s||s.phase==="offer")return;var p=s.plan,t=s.t,B=wsScope(s),pl=D.wall.plane;WORLD.busy=true;s.pxu=e.sc;
+on("world.drawUnder",function(e,now){var s=G.scene;if(!s||s.phase==="offer"||s.sc.kind)return;var p=s.plan,t=s.t,B=wsScope(s),pl=D.wall.plane;WORLD.busy=true;s.pxu=e.sc;
   if(p.form!=="full"){var St=sceneStillAt(p,Math.min(t,p.len_s-0.001));if(s.phase==="lines")St={i:p.stills.length-1,key:"rebuilt",next:0};if(!St)return;wsStillDraw(e,s,B,St.key,1-St.next);if(St.next>0)wsStillDraw(e,s,B,p.stills[St.i+1].key,St.next);s.still=St.key;return}
   var part=function(k){return p.parts.filter(function(q){return q.key===k})[0]},R=part("rumble"),F=part("fall"),Q=part("quiet"),rf=wsPartBox(s,"roofline",B),rv=wsPartBox(s,"river",B),
     kF=sceneK(p,"fall",t),kR=sceneK(p,"river",t),kX=sceneK(p,"fire",t),lines=s.phase==="lines",back=lines?Math.max(0,1-(t-s.rebuildAt)/2.5):1;s.k={};

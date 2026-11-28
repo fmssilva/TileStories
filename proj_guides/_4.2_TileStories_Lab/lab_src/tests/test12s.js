@@ -73,7 +73,7 @@ const q1 = run('var o=mediaPriceRow("omni_720"),e=mediaPriceRow("eleven_sfx3"),b
   'mediaQuote({row:e,format:{s:20},takes:3,month:800,cap:59500,today:"2026-11-26"}),mediaQuote({row:b,format:{},takes:1,today:"2026-11-26"}),mediaQuote({row:mediaPriceRow("nb_pro"),takes:6,month:0,cap:10,today:"2027-01-10"})].map(function(q){return[q.usd,q.credits,q.over,q.free,q.stale,q.line,q.why]})');
 ok('[quote] 4 takes x 6 s x $0.07 = $1.68 against the month and the cap; over the cap Generate is off and says why; a credit plan in credits and its share; free on this computer; a price row over 30 days old says when it was checked',
   q1[0][0] === 1.68 && q1[0][5] === '4 takes · about $1.68 · Gemini API this month $3.40 of $10.00' && !q1[0][2] && q1[1][2] && /monthly cap: Generate is off \(the cap lives in Library › Authoring\)/.test(q1[1][6]) &&
-  q1[2][1] === 2400 && q1[2][5] === '3 takes · 2,400 credits · 1.8 % of the plan · ElevenLabs this month 800 of 59,500 credits' && q1[3][3] && q1[3][0] === 0 && /free/.test(q1[3][5]) &&
+  q1[2][1] === 660 && q1[2][5] === '3 takes · 660 credits · 0.5 % of the plan · ElevenLabs this month 800 of 59,500 credits' && q1[3][3] && q1[3][0] === 0 && /free/.test(q1[3][5]) &&
   q1[4][0] === 0.804 && q1[4][4] && /prices checked on 2026-11-26$/.test(q1[4][5]) && !q1[0][4], q1);
 
 // [rights]

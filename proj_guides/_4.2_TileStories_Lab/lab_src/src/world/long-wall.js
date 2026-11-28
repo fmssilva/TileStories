@@ -18,17 +18,22 @@ var LONG_WALL={copies:6,tile:640,tilePx:1280,
   /* each place and its copy (0 the left end); a copy of a place: from (the place it copies), its own id and name */
   places:[
     {id:"arcaded_house",copy:0},{id:"ribeira_palace",copy:0},
-    {id:"castle_hill",copy:1},{from:"twin_tower_church",id:"twin_tower_church_w",copy:1,name:T("Twin-tower church (west)","Igreja das duas torres (poente)")},
-    {id:"arched_gate",copy:2},{from:"domed_church",id:"domed_church_w",copy:2,name:T("Domed church (west)","Igreja da cúpula (poente)")},
-    {from:"castle_hill",id:"castle_hill_e",copy:3,name:T("Castle hill (east)","Colina do castelo (nascente)")},{id:"twin_tower_church",copy:3},
-    {from:"arched_gate",id:"arched_gate_e",copy:4,name:T("Arched gate (east)","Porta em arco (nascente)")},{id:"domed_church",copy:4},
-    {id:"hilltop_convent",copy:5},{from:"twin_tower_church",id:"twin_tower_church_e",copy:5,name:T("Twin-tower church (east)","Igreja das duas torres (nascente)")}],
+    {id:"castle_hill",copy:1},{from:"twin_tower_church",id:"twin_tower_church_w",copy:1,name:T("The Twin-tower church (west)","A Igreja das duas torres (poente)")},
+    {id:"arched_gate",copy:2},{from:"domed_church",id:"domed_church_w",copy:2,name:T("The Domed church (west)","A Igreja da cúpula (poente)")},
+    {from:"castle_hill",id:"castle_hill_e",copy:3,name:T("Castle Hill (east)","A Colina do Castelo (nascente)")},{id:"twin_tower_church",copy:3},
+    {from:"arched_gate",id:"arched_gate_e",copy:4,name:T("The Arched gate (east)","A Porta em arco (nascente)")},{id:"domed_church",copy:4},
+    {id:"hilltop_convent",copy:5},{from:"twin_tower_church",id:"twin_tower_church_e",copy:5,name:T("The Twin-tower church (east)","A Igreja das duas torres (nascente)")}],
   /* each find zone's copy, and its reader line where the old one no longer says where it is */
   finds:{zf_carriage:{copy:0},zf_cross:{copy:1},zf_walkers:{copy:1,reader:T("Near the shore, on the stretch up to the castle.","Junto à margem, no troço que sobe ao castelo.")},
     zf_procession:{copy:2,reader:T("Through the arched gate's stretch, a little above the shore.","No troço da porta em arco, um pouco acima da margem.")},
     zf_fence:{copy:3,reader:T("By the church square, low down, standing in the river.","Junto ao largo da igreja, cá em baixo, dentro do rio.")},zf_walkers_2:{copy:3},
     zf_dome:{copy:4,reader:T("Under the dome: among the churches high on the hill.","Debaixo da cúpula: entre as igrejas no alto da colina.")},zf_cross_2:{copy:4},
     zf_boatman:{copy:5},zf_belltower:{copy:5,reader:T("Up near the top, over the hilltop convent's roofs.","Lá em cima, sobre os telhados do convento no alto.")}},
+  /* round P10.8 (_4.5 E5): the six sections' period sounds (zones.js ZONE_SOUNDS_LAB's shape): the river and its gulls by the palace,
+     the market up to the castle and through the gate, the church bells on the square and under the dome, a small convent bell at the end */
+  sounds:{sec_1:{clip:"media:h6_bed_river",vol:60,cap:T("[the river and the gulls]","[o rio e as gaivotas]"),job:"river"},sec_2:{clip:"media:h6_bed_market",vol:60,cap:T("[the market]","[o mercado]"),job:"market"},
+    sec_3:{clip:"media:h6_bed_market",vol:55,cap:T("[the market]","[o mercado]"),job:"market"},sec_4:{clip:"media:sfx_bell_distant",vol:60,cap:T("[church bells]","[sinos de igreja]")},
+    sec_5:{clip:"media:sfx_bell_distant",vol:50,cap:T("[church bells]","[sinos de igreja]")},sec_6:{clip:"media:sfx_bell_distant",vol:35,cap:T("[a convent bell]","[o sino de um convento]")}},
   /* the six sections' names, by hand as an author would, and their stories (the album's "Hear the set's story") */
   names:{sec_1:T("By the king's palace","Junto ao paço do rei"),sec_2:T("Up to the castle","A subir ao castelo"),sec_3:T("Through the arched gate","Pela porta em arco"),
     sec_4:T("The church square","O largo da igreja"),sec_5:T("Under the dome","Debaixo da cúpula"),sec_6:T("The quiet hilltop","O alto sossegado")},
@@ -69,7 +74,7 @@ function longWallApply(len){var sw=JSON.parse(JSON.stringify(LW_SHORT)),long=len
   D.wall.plane.w=sw.w*n;WALLS.lisbon.w=LONG_WALL.tilePx*n;WALLS.lisbon.copies=n;
   if(!long){D.wall.pois=sw.pois;D.wall.zones=sw.zones;D.wall.sectionsN=sw.sectionsN;D.wall.scaleOk=sw.scaleOk}
   else{D.wall.pois=longWallPlaces(sw.pois);D.wall.zones=longWallFinds(sw.zones);zonesCutWall(LONG_WALL.copies,LONG_WALL.names);
-    D.wall.zones.forEach(function(z){if(z.kind==="section"&&LONG_WALL.stories[z.id])z.story=LONG_WALL.stories[z.id]});D.wall.scaleOk=true}
+    D.wall.zones.forEach(function(z){if(z.kind!=="section")return;if(LONG_WALL.stories[z.id])z.story=LONG_WALL.stories[z.id];z.sound=zoneSoundOf(z.id,LONG_WALL.sounds)});D.wall.scaleOk=true}
   longWallFrame()}
 /* the camera on the Ribeira Palace (the Lab's first view, as on the short wall: call 53 a) */
 function longWallFrame(){var p=placeById("ribeira_palace"),pl=D.wall.plane,d=dev(),W=ph.offsetWidth||d.w,H=ph.offsetHeight||d.h,wl=WALLS.lisbon,k=Math.max(W/wl.w,H/wl.h)*ui.camZoom,dw=wl.w*k;
@@ -107,10 +112,10 @@ function lwStripPress(fx){var m=ph.querySelector(".fdm-map");if(!m)return false;
 function lwSectionHere(){var g=camGeom(),ss=wallSections();if(!g.dw)return 0;var s=zoneSectionOf((g.W/2-g.ox)/g.dw*D.wall.plane.w,ss);return s?ss.indexOf(s)+1:0}
 function lwPut(r){var k=LWSC.k||{};if(k.len&&LAB.wallLen!==k.len)labWallLength(k.len);findReset();if(k.len0)setProfile("length",k.len0,"settings");LWSC.k=null;return twPut(r)}
 AGSCENES.push({id:"lw_walk",where:"wall",label:"The long wall · a walk along it by drags, a search for a place in another section through the keyboard's stand-in and the loupe on the strip, the strip's six chapters, the short wall and back by the preview bar's Long wall",
-  q:T("nothing: drags the wall to the left three times, taps the search field, types c, a, s on the keyboard's stand-in, presses the strip at Castle hill (east), then presses Long wall on the preview bar twice",
-    "nada: arrasta a parede para a esquerda três vezes, toca no campo de pesquisa, escreve c, a, s no teclado substituto, carrega na faixa na Colina do castelo (nascente) e depois carrega duas vezes em Parede longa na barra"),
-  expect:T("The view walks right along the long wall into its second section and on; the search lists Castle hill (east), four sections along, and the strip, just above the keyboard's stand-in, opens the loupe on it; the strip shows the six sections' chapters; Long wall off brings today's short wall (7 places, 4 sections), on again the long one (12 places, 6 sections)",
-    "A vista anda para a direita ao longo da parede longa até à segunda secção e mais além; a pesquisa mostra a Colina do castelo (nascente), quatro secções adiante, e a faixa, logo acima do teclado substituto, abre a lupa nela; a faixa mostra os capítulos das seis secções; Parede longa desligada traz a parede curta de hoje (7 lugares, 4 secções), ligada outra vez a longa (12 lugares, 6 secções)"),
+  q:T("nothing: drags the wall to the left three times, taps the search field, types c, a, s on the keyboard's stand-in, presses the strip at Castle Hill (east), then presses Long wall on the preview bar twice",
+    "nada: arrasta a parede para a esquerda três vezes, toca no campo de pesquisa, escreve c, a, s no teclado substituto, carrega na faixa na Colina do Castelo (nascente) e depois carrega duas vezes em Parede longa na barra"),
+  expect:T("The view walks right along the long wall into its second section and on; the search lists Castle Hill (east), four sections along, and the strip, just above the keyboard's stand-in, opens the loupe on it; the strip shows the six sections' chapters; Long wall off brings today's short wall (7 places, 4 sections), on again the long one (12 places, 6 sections)",
+    "A vista anda para a direita ao longo da parede longa até à segunda secção e mais além; a pesquisa mostra a Colina do Castelo (nascente), quatro secções adiante, e a faixa, logo acima do teclado substituto, abre a lupa nela; a faixa mostra os capítulos das seis secções; Parede longa desligada traz a parede curta de hoje (7 lugares, 4 secções), ligada outra vez a longa (12 lugares, 6 secções)"),
   setup:function(){twSetup();LWSC.k={len:LAB.wallLen,len0:P.profile.length};if(LAB.wallLen!=="long")labWallLength("long");setProfile("length","classic","settings");findReset();goScreen("main",{stop:"closed"});ui.camZoom=1.1;longWallFrame();renderAll(true)},
   act:function(){var d={},bad=function(why){return lwPut([false,why,d])};
     // ----- 1. the walk: three drags to the left (the phone turned right along the wall)
@@ -126,10 +131,10 @@ AGSCENES.push({id:"lw_walk",where:"wall",label:"The long wall · a walk along it
       d.chn=ph.querySelectorAll(".fdm-sec").length+1;d.chapters=wstChapters().map(function(c){return c.name}).join(" | ");
       if(!lwStripPress(p.pos.x/D.wall.plane.w))return bad("the search shows no strip");return gsWait(400)}).then(function(r){if(Array.isArray(r))return r;
       var lp=ph.querySelector(".fdl"),pk=lp&&lp.querySelector('[data-fdlpick="castle_hill_e"]');d.loupe=!!lp;d.inLoupe=!!pk;d.secs=wallSections().length;
-      if(!pk||d.secOf<=d.sec1)return bad("the loupe did not open on Castle hill (east) in another section ("+d.secOf+")");
+      if(!pk||d.secOf<=d.sec1)return bad("the loupe did not open on Castle Hill (east) in another section ("+d.secOf+")");
       if(d.secs!==6||d.chn!==6||d.chapters!==wallSections().map(function(s){return L(s.z.name)}).join(" | "))return bad("the strip did not show the six sections' chapters ("+d.chn+": "+d.chapters+")");
       // ----- 4. the short wall and back: the preview bar's Long wall, twice
       findReset();var b=document.querySelector('#ptool [data-pt="longwall"]');if(!b)return bad("the preview bar shows no Long wall");b.click();
       d.short=[LAB.wallLen,D.wall.pois.length,wallSections().length,D.wall.plane.w];b=document.querySelector('#ptool [data-pt="longwall"]');b.click();d.long=[LAB.wallLen,D.wall.pois.length,wallSections().length,D.wall.plane.w];
       if(d.short.join()!=="short,7,4,640"||d.long.join()!=="long,12,6,3840")return bad("Long wall did not switch to the short wall and back ("+d.short+" / "+d.long+")");
-      return lwPut([true,"the drags walked from section "+d.sec0+" to "+d.sec1+"; c a s on the keyboard's stand-in found Castle hill (east) in section "+d.secOf+" and the strip "+d.gap+" px above the keyboard opened the loupe on it; six chapters ("+d.chapters+"); Long wall: "+d.short.join(" ")+" then "+d.long.join(" "),d])})}});
+      return lwPut([true,"the drags walked from section "+d.sec0+" to "+d.sec1+"; c a s on the keyboard's stand-in found Castle Hill (east) in section "+d.secOf+" and the strip "+d.gap+" px above the keyboard opened the loupe on it; six chapters ("+d.chapters+"); Long wall: "+d.short.join(" ")+" then "+d.long.join(" "),d])})}});

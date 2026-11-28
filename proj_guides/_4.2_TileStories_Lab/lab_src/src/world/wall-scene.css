@@ -7,6 +7,8 @@
 /* the top bar while it plays: its record's label (a tap opens How we know) and Skip */
 .wtour .ws-top{position:absolute;left:50%;top:var(--ts-space-4);translate:-50% 0;display:flex;align-items:center;gap:var(--ts-space-2);pointer-events:auto}
 .wtour .ws-top .ts-recon{position:relative;left:auto;bottom:auto}
+/* a moment the visitor started outside a tour (round P10.8: Watch the wall, the ✦ menu): the same bar on the phone itself */
+.ws-top--free{position:absolute;left:50%;z-index:6;translate:-50% 0;display:flex;align-items:center;gap:var(--ts-space-2);pointer-events:auto}
 /* Fun's rebuilding: the gaiola's place, a labelled placeholder until its model */
 .wtour .ws-gaiola{display:flex;align-items:center;gap:var(--ts-space-2);margin-top:var(--ts-space-1);padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-radius-m);
   background:var(--ts-surface-2);color:var(--ts-ink-2);font:600 var(--ts-size-eyebrow)/1.3 var(--ts-font-body)}

@@ -206,7 +206,7 @@ const LAB = path.join(__dirname, '..');
   await prof('playful', 'dark', 'pt', 'l', 'phone'); await demo(); const scp = await at('compare_points'); await W(1600);
   nm.strength = await J(`(function(){var e=ph.querySelector('${scp} .cond__name'),o=1;for(var x=e;x&&x!==scr;x=x.parentElement)o*=+getComputedStyle(x).opacity;return{op:o,ink:getComputedStyle(e).color,bg:getComputedStyle(scr).backgroundColor}})()`);
   ok('[names] PT: no English place name in Compare (Scale, Ring), Related (Strip, Next along the wall), the Wall Locator\'s Neighbours and the Compare page; Compare in Playful dark, motion on, at full strength once its entrance has played',
-    ['scale', 'ring', 'next', 'neighbours', 'strip', 'page'].every(k => nm[k].length === 0) && nm.scalePt && nm.ringPt && /Igreja das duas torres|Colina do castelo/.test(nm.stripTxt) && nm.strength.op === 1, nm);
+    ['scale', 'ring', 'next', 'neighbours', 'strip', 'page'].every(k => nm[k].length === 0) && nm.scalePt && nm.ringPt && /Igreja das duas torres|Colina do Castelo/.test(nm.stripTxt) && nm.strength.op === 1, nm);
   tsec('names');
 
   ok('no page error', errs.length === 0, errs.slice(0, 4));

@@ -150,7 +150,8 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const t1 = await tapSet('[data-gset="speed|1.25"]', 'String(guideSpeed())');
   const t2 = await tapSet('.vcc .ts-switch', 'String(guideSetting("captions"))');
   const t3 = await tapSet('[data-gset="voice|device"]', 'voicePlan("line").set');
-  const t4 = await tapSet('.vmus .ts-seg__item:nth-child(2)', 'String(musicPick())');
+  // the tours' music is on by default (the Explorer track, 2026-11-28): the visitor's tap on Off changes it
+  const t4 = await tapSet('.vmus .ts-seg__item:nth-child(1)', 'String(musicPick())');
   const t5 = await tapSet('[data-gdpref="tips|essentials"]', 'gdPrefs().tips');
   const t6 = await tapSet('.vstay .ts-switch', 'String(!!gdPrefs().stay)');
   const t7 = await tapSet('.vgamesel .ts-switch', 'gdPrefs().games||"on"');

@@ -135,6 +135,17 @@ D.media=[
     files:{lab:"hero/H3/carriage_sheet.png"},format:{frames:4,fps:8,w:164,h:77,facing:"left"},fits:{wall:"lisbon_1755",box:[22.25,332.75,63.25,352],frame0:true,cover:{file:"hero/H3/carriage_cover.png",box:[22.25,332.75,63.25,352]}},fallback:"look:wl_carriage",
     make:{how:"code",tool:"a hand cut-out and four hand warps (hero/scripts/h3_carriage.py)",version:"2026-11",inputs:["media:wall_source_commons"],when:"2026-11",steps:["cut from the registered photo with a hand polygon","four hand warps: the coach rocks, the legs swing, the head nods, the wheels turn","its place inpainted as a cover patch"]},inputRights:"prototype",
     source:{by:"TileStories, from Vitor Oliveira's photo (Flickr: Portuguese_eyes)",from:"Wikimedia Commons",url:COMMONS+"Museu_do_Azulejo_-_Lisboa_-_Portugal_(50043934777).jpg"},licence:"The project's own, from a CC BY-SA 2.0 photo (credited)",credit:T("TileStories · photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons","TileStories · foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons")}),
+  /* round P10.8 (the developer, 2026-11-28; the hero agent's hero/H6/READY.json): the sound walk's two beds, ElevenLabs Sound Effects v3
+     20 s loops (their seams checked), Drafts for the developer to judge on the wall; both very quiet (RMS -47 and -42 dBFS), so each
+     carries its gain (format.gain_db: +20 dB the river, +12 dB the market) to sit as a bed under Azu's voice */
+  mRec({id:"h6_bed_river",kind:"sound",role:"bed",name:"Sound · the river at the quay (20 s loop)",file:"hero/H6/sound_river_3.mp3",size:321035,home:"pois/ribeira_palace",tier:"full",review:"draft",moves:false,
+    files:{lab:"hero/H6/sound_river_3.mp3",unity:"hero/H6/sound_river_3.mp3"},format:{s:20,loop:true,gain_db:20},fits:{wall:"lisbon_1755",part:"river",box:[150,382,640,441.5],pan:"hrtf"},
+    make:{how:"generate",tool:"ElevenLabs Sound Effects",model:"eleven_text_to_sound_v3",version:"3",prompt:"gentle river water lapping at a stone quay, distant gulls, no voices, no music",takes:3,picked:3,cost:{usd:0,credits:660},when:"2026-11",steps:["loop on","seam check"]},inputRights:"own",
+    source:{by:"Generated for TileStories",from:"ElevenLabs Sound Effects",url:""},licence:"ElevenLabs terms (to be checked for commercial use)",credit:T("Sound effects: ElevenLabs","Efeitos sonoros: ElevenLabs")}),
+  mRec({id:"h6_bed_market",kind:"sound",role:"bed",name:"Sound · a far market (20 s loop)",file:"hero/H6/sound_market_1.mp3",size:321035,home:"pois/ribeira_palace",tier:"full",review:"draft",moves:false,
+    files:{lab:"hero/H6/sound_market_1.mp3",unity:"hero/H6/sound_market_1.mp3"},format:{s:20,loop:true,gain_db:12},fits:{wall:"lisbon_1755",part:"palace_front",box:[280,280,500,390],pan:"hrtf"},
+    make:{how:"generate",tool:"ElevenLabs Sound Effects",model:"eleven_text_to_sound_v3",version:"3",prompt:"a quiet 18th-century market murmur, far away, no clear words",takes:3,picked:1,cost:{usd:0,credits:660},when:"2026-11",steps:["loop on","seam check"]},inputRights:"own",
+    source:{by:"Generated for TileStories",from:"ElevenLabs Sound Effects",url:""},licence:"ElevenLabs terms (to be checked for commercial use)",credit:T("Sound effects: ElevenLabs","Efeitos sonoros: ElevenLabs")}),
   /* round P9.4 (call 117, the asset maker's hero/H2c/READY.json): the quake's cracks as an asset, a crack mask over the whole wall (its
      colour and coverage: a dark core, a light chipped-glaze edge on the lit side, a faint shadow, the chips) with its reveal map (each
      pixel the time its nearest crack appears, 0 the palace, 1 the last: linear data); played by the scene's cracks part, its progress
@@ -268,7 +279,8 @@ var MEDIA_PRICES={checked:"2026-11-26",rows:[
   {id:"blender",provider:"local",name:"Blender 5.2 by script (the Architect)",model:"blender",version:"5.2",unit:"take",usd:0},
   {id:"meshy_71",provider:"meshy",name:"Meshy 7.1 (30 credits a model)",model:"meshy-7.1",version:"7.1",unit:"model",usd:0.6},
   {id:"trellis2",provider:"fal",name:"TRELLIS.2",model:"microsoft/trellis.2-4b",version:"2",unit:"model",usd:0.3},
-  {id:"eleven_sfx3",provider:"elevenlabs",name:"ElevenLabs Sound Effects v3",model:"eleven_text_to_sound_v3",version:"3",unit:"s",usd:0,credits:40},
+  /* checked 2026-11-28 on H6's beds (hero/H6/READY.json): a 20 s loop cost 220 credits, 11 a second (the study's 40 was too high) */
+  {id:"eleven_sfx3",provider:"elevenlabs",name:"ElevenLabs Sound Effects v3",model:"eleven_text_to_sound_v3",version:"3",unit:"s",usd:0,credits:11,checked:"2026-11-28"},
   {id:"stable_audio",provider:"stability",name:"Stable Audio 2.5",model:"stable-audio-2.5",version:"2.5",unit:"call",usd:0.08}]};
 function mediaPriceRow(id){return MEDIA_PRICES.rows.filter(function(r){return r.id===id})[0]||null}
 function mediaProvider(id){return MEDIA_PROVIDERS.filter(function(p){return p.id===id})[0]||null}
@@ -286,7 +298,7 @@ function mediaUsd(v){return"$"+(v>0&&v<0.01?v.toFixed(3):v.toFixed(2))}
    take). Returns {takes, units, usd, credits, monthAfter, over, stale, free, line, why} */
 function mediaQuote(q){var row=q.row,pv=row&&mediaProvider(row.provider),f=q.format||{},takes=Math.max(1,+q.takes||1),units=row&&row.unit==="s"?(+f.s||0):1;
   var out={takes:takes,units:units,usd:0,credits:0,monthAfter:+q.month||0,over:false,stale:false,free:!!(pv&&pv.free),line:"",why:""};if(!row||!pv){out.line="No generator: pick one";out.over=true;out.why="no generator";return out}
-  out.stale=q.today?mediaDays(MEDIA_PRICES.checked,q.today)>30:false;var tk=takes+(takes===1?" take":" takes");
+  out.stale=q.today?mediaDays(row.checked||MEDIA_PRICES.checked,q.today)>30:false;var tk=takes+(takes===1?" take":" takes");
   if(out.free){out.line=tk+" · free ("+pv.name+")";return out}
   if(pv.credits){out.credits=Math.round(takes*units*(row.credits||0));out.monthAfter=(+q.month||0)+out.credits;out.over=q.cap!=null&&out.monthAfter>q.cap;
     out.line=tk+" · "+out.credits.toLocaleString("en-GB")+" credits · "+(Math.round(out.credits/pv.credits*1000)/10)+" % of the plan · "+pv.name+" this month "+(+q.month||0).toLocaleString("en-GB")+" of "+(+q.cap||0).toLocaleString("en-GB")+" credits"}

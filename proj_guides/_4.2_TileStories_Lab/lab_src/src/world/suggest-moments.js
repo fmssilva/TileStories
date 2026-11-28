@@ -95,8 +95,9 @@ ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest
   emit("suggest.answered",k,id)},true);
 /* ----- W4: What next?'s For you (the route's end and a tour's end) ----- */
 on("te.top",function(h,poi){var anchor=sgAnchorNow(poi),list=anchor?suggestFor("end",anchor):[];if(!list.length)return h;var fun=sgAud()==="fun";
-  return h+'<div class="te-near te-sc sg-foryou" role="list" aria-label="'+TXH("sg_foryou")+'"><small class="'+compCls("type",["eyebrow"])+'">'+TXH(fun?"sg_foryou_fun":"sg_foryou")+'</small>'+
-    list.map(function(c,i){var p=placeById(c.id);return'<button type="button" role="listitem" class="te-card" data-sgfor="'+esc(c.id)+'" style="--i:'+i+'"><i class="te-th" style="'+sgThumb(p)+'"></i><span class="te-ct"><b>'+esc(L(p.name))+'</b><small>'+esc(fun?sgLineFor(c,anchor):sgReasonWords(c,anchor))+'</small></span></button>'}).join("")+'</div>'});
+  // the eyebrow sits above the row (a flex item of the scroller it was squeezed into its first card's place)
+  return h+'<div class="sg-foryou"><small class="sg-foryou__eye '+compCls("type",["eyebrow"])+'">'+TXH(fun?"sg_foryou_fun":"sg_foryou")+'</small><div class="te-near te-sc" role="list" aria-label="'+TXH("sg_foryou")+'">'+
+    list.map(function(c,i){var p=placeById(c.id);return'<button type="button" role="listitem" class="te-card" data-sgfor="'+esc(c.id)+'" style="--i:'+i+'"><i class="te-th" style="'+sgThumb(p)+'"></i><span class="te-ct"><b>'+esc(L(p.name))+'</b><small>'+esc(fun?sgLineFor(c,anchor):sgReasonWords(c,anchor))+'</small></span></button>'}).join("")+'</div></div>'});
 /* the place the end is about: the route's last stop, else the place the card's point stands on */
 function sgAnchorNow(poi){var R=ui.route;if(R&&R.i>=0&&R.stops[R.i])return R.stops[R.i].place;if(ui.wt&&ui.wt.place&&placeById(ui.wt.place))return ui.wt.place;var Sm=sgMem();if(Sm.lastHeard&&placeById(Sm.lastHeard))return Sm.lastHeard;var p=pointPlace(poi);return p?p.id:null}
 /* a place's picture for its row: its card's hero */

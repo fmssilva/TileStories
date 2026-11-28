@@ -1154,3 +1154,17 @@ What each test file in this folder checks, by the modules it covers. How to run 
   Suggestions Off and back; App › 1.3's Where to ask and 6.0 › Azu's offers' How often, each one Undo step (MUTATE: add, pace, ask, fun,
   foryou). Moved: test13u and test13m (the gate's Economic Also: two Economic places), test13x [facts] (0.98), test11y (Choose asks the
   look only by default: its onboarding checks set Where to ask At the start), test8u (the console's scenes counted to 121).
+- **The wall comes alive: the moments, the show, Dusk and the sound walk** (`world/moment-plan`, `world/wall-show`, `world/sound-walk`,
+  `world/moment-scenes`, round P10.8, calls 115, 170): `tests/test13z.js` (Node, 1 s) runs the moments' rules on the Lab wall's real
+  moments and uses: [order] the parts in time order (the build check names them out of order), [auto] 6.3's Automatic row left to right,
+  [quick] Quick's 45 s (each part sooner, its own run, a part at the end left out), [forms] Calm's four stills cross-faded, Reduce Motion's,
+  Fun's beats, [pace] one show a visit, 10 min from a show or a scene, never two shows in a row, How often Off leaving the finale alone,
+  [budget] the show counted alone (20 of 25), the moment uses out of the ambient budget, [dusk] one by one under 3 light changes a
+  second, Calm and Reduce Motion, [walk] the sound walk's shares and equal-power gains (MUTATE: order, auto, quick, pace, budget, walk).
+  `tests/test14a.js` (about 2 min) presses the developer's controls: the console's `wl_show`, `wl_calm`, `wl_glow`, `wl_walk`; 6.3's list
+  and the show's parts in place, + Add a part one Undo step, Try; 3.2's section sound (the market's H6 bed and its +12 dB); 3.3.2's shapes' Role; call 170's
+  names, the central band and `sg_stop` (the castle added comes next); What next?'s For you eyebrow above its row (MUTATE: fire, finale,
+  calm, glow, walk). Moved: test12f, test12j, test12g, test12e, test13h (Castle Hill, call 170 b), test8u (the console's scenes counted
+  to 125), test9o and test11e (the tours' music on by default: the Explorer track at 75 %), test12s (ElevenLabs SFX at 11
+  credits a second), test13b's wt_lead (the palace, heard, gives its look offer: P10.7g W3, call 170 c), test13d (the palace unheard for
+  the ambient offer's own timing).

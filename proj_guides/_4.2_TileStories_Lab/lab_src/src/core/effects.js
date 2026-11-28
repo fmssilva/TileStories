@@ -17,7 +17,10 @@
 /* ----- the cues: when a use plays (one list, §1 and §8.2; W's Wall Life triggers map onto them: reveal, loop and every -> in view,
    focus and unfocus -> focus, lapse -> time and date). Unity: EffectCue ----- */
 var EFFECT_CUES=[{id:"found",name:"Wall found"},{id:"view",name:"In view"},{id:"focus",name:"Focus"},{id:"tap",name:"Tap"},
-  {id:"card",name:"Card open"},{id:"step",name:"Tour step"},{id:"line",name:"Guide line"},{id:"time",name:"Time and date"},{id:"button",name:"Button"}];
+  {id:"card",name:"Card open"},{id:"step",name:"Tour step"},{id:"line",name:"Guide line"},{id:"time",name:"Time and date"},{id:"button",name:"Button"},
+  /* round P10.8 (_4.5 E2): a use that plays only when a moment fires it (Experiences › 6.3): never in the ambient, so the wall's budget
+     counts it with its moment, alone (as a scene counts) */
+  {id:"moment",name:"In a moment"}];
 /* the forms, loudest first: the gate only ever moves right */
 var EFFECT_FORMS=["full","calm","reduced","still"];
 /* the cost classes and their points against a wall's budget (PROPOSED values, call 18 §5.14) */
@@ -126,13 +129,14 @@ function effectProblems(looks,uses,budget){var out=[],cues=EFFECT_CUES.map(funct
     if(!l.still||typeof l.still!=="string")out.push(n+": no still");
     if(!(l.cost in EFFECT_COSTS))out.push(n+": no cost class");
     if(cues.indexOf(l.cue)<0)out.push(n+": no cue")});
-  var pts=0;(uses||[]).forEach(function(u){var l=looks.filter(function(x){return x.id===u.look})[0];if(!l)out.push("a use picks "+u.look+", which no look has");else pts+=EFFECT_COSTS[l.cost]||0});
+  // a use cued In a moment plays only inside its moment, which counts it alone (world/moment-plan.js momentProblems)
+  var pts=0;(uses||[]).forEach(function(u){var l=looks.filter(function(x){return x.id===u.look})[0];if(!l)out.push("a use picks "+u.look+", which no look has");else if(u.cue!=="moment")pts+=EFFECT_COSTS[l.cost]||0});
   if(budget!=null&&pts>budget)out.push("the wall's uses cost "+pts+", over its budget of "+budget);
   return out}
 /* every use on the wall: the wall's own (D.wall.onWall) and each place's (its world.onWall, world/places.js), what the budget counts */
 function effectWallUses(){var out=(D.wall.onWall||[]).slice();(D.wall.pois||[]).forEach(function(p){out=out.concat((p.world&&p.world.onWall)||[])});return out}
-/* the points a list of uses costs */
-function effectCost(uses){return(uses||[]).reduce(function(n,u){var l=effectLook(u.look);return n+(l?EFFECT_COSTS[l.cost]||0:0)},0)}
+/* the points a list of uses costs in the wall's ambient (a use cued In a moment counts with its moment, alone) */
+function effectCost(uses){return(uses||[]).reduce(function(n,u){var l=effectLook(u.look);return n+(l&&u.cue!=="moment"?EFFECT_COSTS[l.cost]||0:0)},0)}
 
 /* ----- every use of a look (Used by N, a link each): {where, node, ref} (the words name the place; node the Editor node it opens;
    ref the part's data-ref there, when it has one) ----- */
@@ -223,6 +227,11 @@ D.effects={looks:[
   {id:"wl_layers",name:"Depth layers",kind:"wall life",o:{part:"layers",feather_cm:1},calm:"same",reduced:"same",still:"the layers flat on the wall",cost:"medium",cue:"view"},
   {id:"wl_sound",name:"A sound on a region",kind:"wall life",o:{part:"sound",vol:70},calm:"same",reduced:"same",still:"the sound as it is (a sound is not motion)",cost:"light",cue:"view"},
   {id:"wl_carriage",name:"A carriage crosses",kind:"wall life",o:{part:"agent",sprite:"carriage",size_cm:5,speed_cm_s:2,every_min_s:10,every_max_s:18},calm:{speed_cm_s:1.5},reduced:"still",still:"hidden (a repeating row always hides)",cost:"medium",cue:"view"},
+  /* round P10.8 (_4.5 E2, a moment's uses, cue In a moment): people crossing a square (a figure passing, three small walkers; Unity a
+     sprite on a Spline Animate path) and a place in golden light (a repaint: a warm light swept over the region, never darkening; Unity a
+     Shader Graph screen tint on the region's repaint quad, revealed in the Timeline) */
+  {id:"wl_walkers",name:"People walking",kind:"wall life",o:{part:"agent",sprite:"walkers",size_cm:3.5,speed_cm_s:2.5,every_min_s:12,every_max_s:20},calm:{speed_cm_s:1.8},reduced:"still",still:"the walkers standing on the square",cost:"medium",cue:"moment"},
+  {id:"wl_golden",name:"In golden light",kind:"wall life",motion:"transition",o:{part:"repaint",look:"golden",reveal:"sweep",wipe_s:3,feather_cm:3,strength:0.85,delay_s:0},calm:"same",reduced:{wipe_s:0},still:"the region in its golden light, shown at once",cost:"heavy",cue:"moment"},
   {id:"wl_window",name:"Window opens",kind:"wall life",motion:"transition",o:{part:"hinged",angle_deg:70,dur_s:0.9,interior:true,close_on_unfocus:true},calm:"same",reduced:{dur_s:0},still:"the window shown open",cost:"medium",cue:"focus"},
   /* 3D on the wall (merge P5.1, MEDIA_MAP §2.1, X13): the model of a place's 3D Model block standing at the place. It turns by a drag,
      yaw only and upright, and it stays at its place (fixed rules); Visitor may zoom (Off by default, call 14: the visitor walks closer)

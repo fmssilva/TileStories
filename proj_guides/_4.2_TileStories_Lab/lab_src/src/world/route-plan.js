@@ -242,8 +242,9 @@ function routeReduce(st,ev,ctx){var s=routeCopy(st),now=ctx.now||0,re=false,forc
     case"moved":var nx=by(routeNext(s)),pv=by(s.last);if(s.phase==="link"&&nx&&ctx.here!=null){var d=pv?Math.sign(nx.m-pv.m):0;if(d&&(ctx.here-nx.m)*d>ROUTE_FLEX.past_m)re=true}break;
     case"blocked":s.blocked[ev.id]=now+ROUTE_FLEX.blocked_s*1000;re=true;break;
     case"unblocked":delete s.blocked[ev.id];re=true;break;
-    // round P10.7g (_4.7 A1): a suggested place added (its stop already in ctx.stops): the plan again takes it in at its best position
-    case"insert":re=true;break;
+    // _4.7 A1, call 170 a: a suggested place added (its stop already in ctx.stops) comes next: the visitor who taps Add wants to go
+    // there now; the rest of the route is planned again after it (the honest minutes said)
+    case"insert":force=ev.id;re=true;break;
     case"laterOffered":if(s.laterOffered.indexOf(ev.id)<0)s.laterOffered.push(ev.id);break;
     // round P10.7d (study V6, V7): the visitor took places out or put them back (the place bar): the plan again, the place playing now kept first
     case"out":s.out=(ev.out||[]).filter(function(id){return!(s.phase==="stop"&&id===s.at)});force=s.phase==="stop"?s.at:null;re=true;break;

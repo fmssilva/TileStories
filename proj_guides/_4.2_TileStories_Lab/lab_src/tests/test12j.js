@@ -206,10 +206,10 @@ const LAB = path.join(__dirname, '..');
   const after = await names(); await prof('premium', 'light', 'pt', 'm'); const afterPt = await names();
   const own = await J(`(function(){var b=byId(D.poi.card,"${nb.id}");return{c:b.c||null,kind:KWORDS.compare_points.with}})()`);
   await R(`D.poi.card=D.poi.card.filter(function(b){return b.id!=="${nb.id}"});renderAll(false);""`);
-  ok('[compares] Compare Points\' Compares row sits inside its block\'s foldout on 3.3.7 (a block added by + Add block, a real click): this place and the Domed church by default; a real pick of Castle hill makes the phone compare with it (EN "Castle hill", PT "Colina do castelo"); the pick is the block\'s own (b.c.with), the kind\'s default unchanged',
-    added && nb.kind === 'compare_points' && JSON.stringify(before) === JSON.stringify(['The Ribeira Palace', 'Domed church']) && !!row && row.label === 'Compares' && row.node === '3.3.7' && row.cur === 'domed_church' &&
-    row.opts.indexOf('castle_hill') >= 0 && row.opts.indexOf('ribeira_palace') < 0 && pickedC && JSON.stringify(after) === JSON.stringify(['The Ribeira Palace', 'Castle hill']) &&
-    JSON.stringify(afterPt) === JSON.stringify(['O Paço da Ribeira', 'Colina do castelo']) && own.c && own.c.with === 'castle_hill' && own.kind === 'domed_church', { n0, added, nb, before, row, after, afterPt, own });
+  ok('[compares] Compare Points\' Compares row sits inside its block\'s foldout on 3.3.7 (a block added by + Add block, a real click): this place and the Domed church by default; a real pick of Castle hill makes the phone compare with it (EN "Castle Hill", PT "A Colina do Castelo", call 170 b); the pick is the block\'s own (b.c.with), the kind\'s default unchanged',
+    added && nb.kind === 'compare_points' && JSON.stringify(before) === JSON.stringify(['The Ribeira Palace', 'The Domed church']) && !!row && row.label === 'Compares' && row.node === '3.3.7' && row.cur === 'domed_church' &&
+    row.opts.indexOf('castle_hill') >= 0 && row.opts.indexOf('ribeira_palace') < 0 && pickedC && JSON.stringify(after) === JSON.stringify(['The Ribeira Palace', 'Castle Hill']) &&
+    JSON.stringify(afterPt) === JSON.stringify(['O Paço da Ribeira', 'A Colina do Castelo']) && own.c && own.c.with === 'castle_hill' && own.kind === 'domed_church', { n0, added, nb, before, row, after, afterPt, own });
   tsec('compares');
 
   ok('no page error', errs.length === 0, errs.slice(0, 5));

@@ -182,7 +182,7 @@ function statusStep(){var p=pointPlace();return p&&conditionStep(p.status)?p.sta
 function factsCategory(lang){var p=pointPlace(),c=p&&wallCat(p),lv=p&&placeLevel(p),w=function(o){return lang?wordIn(o,lang):L(o)};
   return c&&c.key?{name:w(c.name),level:lv?w(lv.name):"",symbol:c.symbol}:null}
 /* Related's places (call 72 R1): the wall's places (Places' list, D.wall.pois), never words of its own. Linked (round P10.7f: the old
-   hand-picked list migrated, its Castle hill now the castle's own link, its Twin-tower church proposed by the code): the card's place's
+   hand-picked list migrated, its Castle Hill now the castle's own link, its Twin-tower church proposed by the code): the card's place's
    Linked places (world/suggest.js placeLinkedIds); Same category: the places of the card's place's category (2.1); Nearest: the closest
    places on the wall. Never the card's own place, at most 6; a card on no place of the wall has none */
 /* the places a Compare Points block compares (call 81 a): the card's own place, then the place it compares with, a place of the wall by its

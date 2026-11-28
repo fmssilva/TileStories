@@ -103,7 +103,7 @@ const LAB = path.join(__dirname, '..');
   const rl = await J(`(function(){var blk=scr.querySelector('${s}'),st=blk.querySelector(".rel"),ss=st&&getComputedStyle(st);return{cards:[].map.call(blk.querySelectorAll(".rel__card"),function(c){var p=placeById(c.dataset.rel),k=wallCat(p);return{name:(c.querySelector(".rel__name")||{}).textContent,want:wordIn(p.name,"pt"),cat:(c.querySelector(".rel__cat")||{}).textContent,wantCat:wordIn(k.name,"pt"),sym:(c.querySelector(".rel__sym")||{}).innerHTML||"",wantSym:uiIcon(k.symbol)}}),snap:ss&&ss.scrollSnapType,pad:ss&&ss.scrollPaddingLeft,gutter:themeVar("--ts-card-gutter")}})()`);
   const norm = h => h.replace(/<(path|circle|rect|line|polyline|polygon)([^>]*?)\/>/g, '<$1$2></$1>');
   ok('[related] the wall\'s places by their PT names, each with its category\'s symbol (2.1) and its category\'s PT word; the strip snaps to the inset',
-    rl.cards.length >= 2 && rl.cards.every(c => c.name === c.want && c.cat === c.wantCat && c.sym && norm(c.sym) === norm(c.wantSym)) && rl.cards.some(c => c.name === 'Colina do castelo') && /x/.test(rl.snap) && rl.pad === rl.gutter, rl);
+    rl.cards.length >= 2 && rl.cards.every(c => c.name === c.want && c.cat === c.wantCat && c.sym && norm(c.sym) === norm(c.wantSym)) && rl.cards.some(c => c.name === 'A Colina do Castelo') && /x/.test(rl.snap) && rl.pad === rl.gutter, rl);
   tsec('related');
 
   // ---------- [info] ----------

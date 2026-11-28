@@ -129,14 +129,16 @@ const { chromium, labUrl } = require('./pw');
   await clickDoc('#ed [data-set="@D.wall.routeRules.ambient.on"][data-v="true"]'); await W(200);
   const inp = p.locator('#ed input.u[data-num="@D.wall.routeRules.ambient.s"]'); await inp.scrollIntoViewIfNeeded(); await inp.fill('6'); await inp.press('Enter'); await W(250);
   const sv = await J('[D.wall.routeRules.ambient.on,D.wall.routeRules.ambient.s]');
-  await R('ui.amb.seen={};ambHide();stopSpeech();rfsStand("domed_church");""'); await W(300); await R('rfsStand("ribeira_palace");""'); const at0 = Date.now();
+  // the palace not heard in this visit (a heard place offers its look instead: P10.7g W3; the palace is looked at in the central band, call 170 c)
+  await R('P.suggest=sgMemNew();ui.amb.seen={};ambHide();stopSpeech();rfsStand("domed_church");""'); await W(300); await R('rfsStand("ribeira_palace");""'); const at0 = Date.now();
   const came = await until('!!ph.querySelector(".rt-amb")', 11000); const secs = (Date.now() - at0) / 1000;
   ok('[ambient] 6.0 The ambient offer Off: none in 13 s; On with Look for 6 s typed: the offer after about 6 s (' + secs.toFixed(1) + ' s)',
     aOff && none && sv[0] === true && +sv[1] === 6 && came && secs >= 5 && secs < 9.5, { aOff, none, sv, came, secs });
   await R('ambHide();""');
 
   // ---------- [marks] the offer is an avoid box for Wall Life ----------
-  await R('stopSpeech();ui.amb.seen={};ui.amb.w=null;rfsStand("ribeira_palace");""'); const oc = await until('!!ph.querySelector(".rt-amb")', 16000);
+  // the visit's memory again: the pace held the palace's second offer within its gap (P10.7g's one pace)
+  await R('stopSpeech();P.suggest=sgMemNew();ui.amb.seen={};ui.amb.w=null;rfsStand("ribeira_palace");""'); const oc = await until('!!ph.querySelector(".rt-amb")', 16000);
   const of = await J('(function(){LIFE.offB=null;var b=lifeOfferBoxes(),m=b[0];if(!m)return{n:0,came:' + oc + '};var c={x0:(m.x0+m.x1)/2-1,y0:(m.y0+m.y1)/2-1,x1:(m.x0+m.x1)/2+1,y1:(m.y0+m.y1)/2+1};return{n:b.length,k:lifeAvoidK(c,lifeAvoid({o:{p:null}}))}})()');
   ok('[marks] an offer by Azu over the wall (the ambient offer) is an avoid box: Wall Life fades out under it (the tram\'s yellow block)', of.n === 1 && of.k === 0, of);
   await R('ambHide();D.wall.routeRules.ambient.s=12;""');

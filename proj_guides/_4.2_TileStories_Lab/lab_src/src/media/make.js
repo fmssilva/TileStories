@@ -64,7 +64,8 @@ function mkRegions(p){if(!p)return[];var out=(p.world.parts||[]).filter(function
 /* the kind's prompt template filled from the style guide and the place */
 function mkPrompt(K,p,R){var t=D.authoring.templates[K.prompt]||"",st=D.authoring.style;return t.replace("{place}",p?L(p.name):"the wall").replace("{region}",R?R.name.toLowerCase():"the region").replace("{negatives}",st.negatives).replace("{motion}",st.motion)}
 /* the job card (MediaJob): what the Architect's runner needs and nothing secret */
-function mkJobOf(s,m){var n=D.authoring.jobs.length+1,b=s.region?s.region.box:null;return{id:"job_"+("000"+n).slice(-4),kind:s.K.id,record:{kind:s.K.kind,role:s.K.role},home:m.home,use:m.use||"",
+/* its id the next number (a job written for a use the author did not make here, such as the sound walk's, is named by that use) */
+function mkJobOf(s,m){var n=D.authoring.jobs.filter(function(j){return/^job_\d+$/.test(j.id)}).length+1,b=s.region?s.region.box:null;return{id:"job_"+("000"+n).slice(-4),kind:s.K.id,record:{kind:s.K.kind,role:s.K.role},home:m.home,use:m.use||"",
   crop:b?{wall:"lisbon_1755",box:[b.x0,b.y0,b.x1,b.y1].map(function(v){return Math.round(v*10)/10}),units:"the wall's plane (640 x 441.5, 3.8 a cm)",margin:0.1,frame0:!!s.K.format.frame0}:null,
   input:{record:D.wall.genSource,name:s.input?s.input.name:"",rights:s.rights},source:s.src,generator:s.row?{id:s.row.id,provider:s.row.provider,model:s.row.model,version:s.row.version}:null,
   format:s.K.format,takes:s.takes,prompt:s.prompt,negatives:D.authoring.style.negatives,twin:s.K.twin?"look:"+s.K.twin:"",

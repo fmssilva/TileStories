@@ -25,6 +25,9 @@
 .te-field::placeholder{color:var(--ts-ink-2);opacity:1}
 .te-mic{flex:none}
 .te-near{margin-top:var(--ts-space-2)}
+/* What next?'s For you (world/suggest-moments.js W4): its eyebrow above its row, at the row's own inset */
+.sg-foryou__eye{display:block;margin-top:var(--ts-space-2);padding:0 var(--ts-space-4);color:var(--ts-ink-2)}
+.sg-foryou .te-near{margin-top:var(--ts-space-1)}
 .te-card{flex:none;display:flex;align-items:center;gap:var(--ts-space-2);width:178px;height:60px;box-sizing:border-box;padding:var(--ts-space-2) var(--ts-space-2) var(--ts-space-2) var(--ts-space-2);border-radius:var(--ts-chip-radius);border:var(--ts-line-width) solid var(--ts-hair);background:var(--ts-sheet-open);color:var(--ts-ink);text-align:left;scroll-snap-align:start;box-shadow:var(--ts-shadow-floating)}
 .ts-app.ts-mode-dark .te-card{background:var(--ts-surface-2);box-shadow:none}
 .te-th{flex:none;width:44px;height:44px;border-radius:var(--ts-radius-m);background-color:var(--ts-surface-2);background-repeat:no-repeat;box-shadow:inset 0 0 0 1px var(--ts-hair)}

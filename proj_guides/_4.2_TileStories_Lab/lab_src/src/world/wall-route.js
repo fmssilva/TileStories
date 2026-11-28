@@ -193,9 +193,11 @@ on("tourEnd.answer",function(){var R=ui.route;if(!R)return;if(R.phase==="link")r
   var st=R.stops[R.i];R.state=routeReduce(R.state,{type:"stopEnded",id:st.place},rtCtx(R,rtHere()));rtSave(R);return rtAfterStop(R)||undefined});
 /* after a stop (its end, or a choice made there): an in-tour ask first (route.ask: world/tour-asks.js, paced, before any choice), then a
    feature may hold the route there (route.afterStop: the drop offer, Later on
-   the way, the choices, a crowd; each answers once and calls this again), then the link to the plan's next, else the end (false: the
-   caller ends the tour: rtTourEnd) */
-function rtAfterStop(R){if(ui.route!==R)return true;var nx=routeNext(R.state);if(firstAnswer("route.ask",R,nx)===true||firstAnswer("route.afterStop",R,nx)===true)return true;if(!nx){R.phase="end";return false}
+   the way, the choices, a crowd, a game's finale; each answers once and calls this again), then the link to the plan's next, else the
+   route's finale moment (route.finale, once) and the end (false: the caller ends the tour: rtTourEnd) */
+function rtAfterStop(R){if(ui.route!==R)return true;var nx=routeNext(R.state);if(firstAnswer("route.ask",R,nx)===true||firstAnswer("route.afterStop",R,nx)===true)return true;
+  // round P10.8 (_4.5 §5.1): the route's end, nothing else holding it: its finale moment may (route.finale: world/wall-show.js)
+  if(!nx){if(firstAnswer("route.finale",R)===true)return true;R.phase="end";return false}
   var cur=R.stops[R.i].place,line=R.linkLine||(R.exitKind!=="link"||nx!==R.saidNext?rtLinkLine(cur,nx):null);R.linkLine=null;rtLinkStart(rtIdx(R,nx),line);return true}
 /* the tour's end reached from a choice (End here, the last stop skipped): the route's end, then What next? (world/world-tour.js) */
 function rtTourEnd(){var R=ui.route;if(R)R.phase="end";var st=D.tour.guideSteps[D.tour.guideSteps.length-1];if(G.on)firstAnswer("tourEnd.answer",st)}

@@ -1,7 +1,7 @@
 /* The ambient pivot (round P10.3, call 126 c; study _4.5.1 §3 (Serrell: 10 s or more is engagement), §4.2 rule 9, §4.3's dwell token;
    Unity, PROPOSED: AmbientPivotRule over the tracked wall's central place, the offer a UI Toolkit toast by the mascot).
-   - With no route playing (none led by Azu nor by the visitor) and no tour, a place with a card held in the middle of the view for
-     12 s (ROUTE_FLEX.pivot_s) makes Azu offer it, gently: "You've been looking at the palace for a while! Shall I tell you its story?",
+   - With no route playing (none led by Azu nor by the visitor) and no tour, a place with a card held in the view's central band
+     (call 170 c: as a stop's wake, ambLookedAt) for 12 s (ROUTE_FLEX.pivot_s) makes Azu offer it, gently: "You've been looking at the palace for a while! Shall I tell you its story?",
      with Hear its story (its minutes beside it; the place's tour on the wall, as On tap's Tour starts it) and Not now, in the Stop
      toast's Message by Azu; it folds away after the offer's 8 s.
    - One offer per place, never twice for the same place in a visit; never over a card, a panel, On tap, a tip that is showing, the
@@ -18,12 +18,15 @@ function ambRule(){var A=D.wall.routeRules.ambient||{},s=+A.s;return{on:A.on!==f
 function ambFree(){return!(typeof wlOn==="function"&&wlOn())&&!ui.route&&!G.on&&rtFree()&&!(G.gd&&G.gd.cur)&&!G.utter&&!ph.querySelector(".rt-offer")}
 /* every quarter second: the place in the middle (a place with a card, not offered this visit) held for 12 s */
 function ambTick(){var A=ui.amb;if(A.visit!==G.svVisit){A.visit=G.svVisit;A.seen={}}var rule=ambRule();if(LAB.wall!=="lisbon"||!rule.on||!ambFree()){A.w=null;return}
-  var c=typeof gdCentral==="function"?gdCentral():null,id=c&&c.middle?rtPlaceOfPoint(c.id):null,p=id?placeById(id):null;if(!p||!p.card||p.soon||A.seen[id])id=null;
-  A.w=routeWake(A.w,id,performance.now(),rule.s);if(!A.w.woke)return;
+  A.w=routeWake(A.w,ambLookedAt(),performance.now(),rule.s);if(!A.w.woke)return;
   // round P10.7g: the one pace (world/suggest-moments.js amb.woke): an ask due goes first, a place already heard offers its best linked
   // place, and the offer waits while the pace holds it (the look starts again)
   var wk=A.w.woke;if(firstAnswer("amb.woke",wk)===true){A.w=null;if(ph.querySelector(".rt-offer"))A.seen[wk]=true;return}ambOffer(wk)}
 setInterval(ambTick,250);
+/* the place the visitor is looking at (call 170 c): a place with a card, not offered this visit, held in the view's central band
+   (routeBandPick, as a stop's wake: P10.7e), high or low on the picture, not only in its middle cell; null when none */
+function ambLookedAt(){if(ui.view!=="main"||ui.stop!=="closed")return null;var A=ui.amb;
+  return routeBandPick(D.wall.pois.filter(function(p){return p.card&&!p.soon&&!A.seen[p.id]}).map(function(p){var s=worldToScreen(p.pos.x,p.pos.y);return{id:p.id,x:s.x,y:s.y,on:!s.behind}}),ph.offsetWidth,ph.offsetHeight)}
 /* the offer: Azu's line said and shown, Hear its story and Not now */
 function ambOffer(id){var A=ui.amb,p=placeById(id);A.seen[id]=true;A.w=null;var line=rtFill(TXT("rt_ambient"),[rtName(id)]),min=Math.max(1,Math.round(+tourMinutes(p.card)||1));
   ambHide();var w=document.createElement("div");w.innerHTML=compHtml("message",{form:"toast",stack:true,text:line,role:"status",hook:"rt-offer rt-amb",attrs:' data-ambid="'+esc(id)+'"',
