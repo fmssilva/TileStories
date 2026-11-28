@@ -1,0 +1,56 @@
+{
+ "sound_river_1.mp3": {
+  "seconds": 20.0,
+  "rms_dbfs": -49.6,
+  "peak_dbfs": -27.9,
+  "seam_jump_x_median_step": 1.0,
+  "seam_level_db": -0.73,
+  "seam_flux_percentile": 86.4,
+  "loops_clean": true
+ },
+ "sound_river_2.mp3": {
+  "seconds": 20.0,
+  "rms_dbfs": -45.2,
+  "peak_dbfs": -17.6,
+  "seam_jump_x_median_step": 1.71,
+  "seam_level_db": -4.88,
+  "seam_flux_percentile": 76.6,
+  "loops_clean": false
+ },
+ "sound_river_3.mp3": {
+  "seconds": 20.0,
+  "rms_dbfs": -46.9,
+  "peak_dbfs": -25.5,
+  "seam_jump_x_median_step": 0.91,
+  "seam_level_db": -0.76,
+  "seam_flux_percentile": 88.2,
+  "loops_clean": true
+ },
+ "sound_market_1.mp3": {
+  "seconds": 20.0,
+  "rms_dbfs": -41.6,
+  "peak_dbfs": -25.3,
+  "seam_jump_x_median_step": 5.01,
+  "seam_level_db": -0.1,
+  "seam_flux_percentile": 85.0,
+  "loops_clean": true
+ },
+ "sound_market_2.mp3": {
+  "seconds": 20.0,
+  "rms_dbfs": -40.8,
+  "peak_dbfs": -24.6,
+  "seam_jump_x_median_step": 2.83,
+  "seam_level_db": -1.12,
+  "seam_flux_percentile": 89.4,
+  "loops_clean": true
+ },
+ "sound_market_3.mp3": {
+  "seconds": 20.0,
+  "rms_dbfs": -41.2,
+  "peak_dbfs": -23.4,
+  "seam_jump_x_median_step": 10.28,
+  "seam_level_db": -0.83,
+  "seam_flux_percentile": 99.2,
+  "loops_clean": false
+ }
+}

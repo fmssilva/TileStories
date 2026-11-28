@@ -1,0 +1,533 @@
+{
+ "asset": "H6 � two repaints (Nano Banana Pro colour back, Nano Banana 2.1 cover patch) and two sound beds (ElevenLabs SFX v3)",
+ "status": "partial: the sound beds ready (Drafts); both repaints stopped, no take",
+ "made": "2026-11-28",
+ "sound": {
+  "made": "ElevenLabs Sound Effects v3 (eleven_text_to_sound_v3), loop on, 20 s, mp3_44100_128, 3 takes of each prompt",
+  "prompts": {
+   "river": "gentle river water lapping at a stone quay, distant gulls, no voices, no music",
+   "market": "a quiet 18th-century market murmur, far away, no clear words"
+  },
+  "credits": "220 a take (the response's character-cost header; the account 2,551 -> 3,871 of 131,000), 1,320 in all, not the study's 800 a take",
+  "files": {
+   "sound_river_1.mp3": {
+    "seconds": 20.0,
+    "rms_dbfs": -49.6,
+    "peak_dbfs": -27.9,
+    "seam_jump_x_median_step": 1.0,
+    "seam_level_db": -0.73,
+    "seam_flux_percentile": 86.4,
+    "loops_clean": true,
+    "path": "H6/sound_river_1.mp3",
+    "bytes": 321035,
+    "best": false
+   },
+   "sound_river_2.mp3": {
+    "seconds": 20.0,
+    "rms_dbfs": -45.2,
+    "peak_dbfs": -17.6,
+    "seam_jump_x_median_step": 1.71,
+    "seam_level_db": -4.88,
+    "seam_flux_percentile": 76.6,
+    "loops_clean": false,
+    "path": "H6/sound_river_2.mp3",
+    "bytes": 321035,
+    "best": false
+   },
+   "sound_river_3.mp3": {
+    "seconds": 20.0,
+    "rms_dbfs": -46.9,
+    "peak_dbfs": -25.5,
+    "seam_jump_x_median_step": 0.91,
+    "seam_level_db": -0.76,
+    "seam_flux_percentile": 88.2,
+    "loops_clean": true,
+    "path": "H6/sound_river_3.mp3",
+    "bytes": 321035,
+    "best": true
+   },
+   "sound_market_1.mp3": {
+    "seconds": 20.0,
+    "rms_dbfs": -41.6,
+    "peak_dbfs": -25.3,
+    "seam_jump_x_median_step": 5.01,
+    "seam_level_db": -0.1,
+    "seam_flux_percentile": 85.0,
+    "loops_clean": true,
+    "path": "H6/sound_market_1.mp3",
+    "bytes": 321035,
+    "best": true
+   },
+   "sound_market_2.mp3": {
+    "seconds": 20.0,
+    "rms_dbfs": -40.8,
+    "peak_dbfs": -24.6,
+    "seam_jump_x_median_step": 2.83,
+    "seam_level_db": -1.12,
+    "seam_flux_percentile": 89.4,
+    "loops_clean": true,
+    "path": "H6/sound_market_2.mp3",
+    "bytes": 321035,
+    "best": false
+   },
+   "sound_market_3.mp3": {
+    "seconds": 20.0,
+    "rms_dbfs": -41.2,
+    "peak_dbfs": -23.4,
+    "seam_jump_x_median_step": 10.28,
+    "seam_level_db": -0.83,
+    "seam_flux_percentile": 99.2,
+    "loops_clean": false,
+    "path": "H6/sound_market_3.mp3",
+    "bytes": 321035,
+    "best": false
+   }
+  },
+  "best": {
+   "river": {
+    "take": "H6/sound_river_3.mp3",
+    "why": "a steady water bed the whole 20 s (the others are near-silence with gull calls: take 1 at -49.6 dBFS, take 2 fades at the seam by 4.9 dB); seam: no jump (0.9x), level -0.8 dB, spectral change at the seam at the 88th percentile of its own"
+   },
+   "market": {
+    "take": "H6/sound_market_1.mp3",
+    "why": "the cleanest seam of the three (level -0.1 dB, spectral change p85); take 2 also loops (p89), take 3 does not (a jump 10x and a change at p99)"
+   }
+  },
+  "loop_seam_check": "scripts/h6_sound_check.py: the jump at the wrap, the level end vs start, the spectral change across the seam as a percentile of the take's own (clean: jump < 20x, |level| < 3 dB, percentile < 97). Measured, not listened to: the developer listens.",
+  "loudness": "quiet: RMS -41 to -50 dBFS, peaks -18 to -28 dBFS: the host should raise them (about +20 dB for the river, +12 dB for the market) or the files be normalised once picked",
+  "gapless": "an MP3 has encoder padding: loop it through Web Audio (decodeAudioData + AudioBufferSourceNode.loop), never <audio loop>; Unity: import as Decompress On Load, loop on (the decoder trims the LAME padding)",
+  "label": "none on the wall (an ambient sound, credited in the credits page: Sound effects: ElevenLabs)",
+  "suggested_records": [
+   {
+    "id": "h6_bed_river",
+    "kind": "sound",
+    "role": "bed",
+    "name": "Sound � the river at the quay (20 s loop)",
+    "file": "hero/H6/sound_river_3.mp3",
+    "home": "pois/ribeira_palace",
+    "review": "draft",
+    "moves": false,
+    "files": {
+     "lab": "hero/H6/sound_river_3.mp3",
+     "unity": "hero/H6/sound_river_3.mp3"
+    },
+    "format": {
+     "s": 20,
+     "loop": true,
+     "gain_db": 20
+    },
+    "fits": {
+     "wall": "lisbon_1755",
+     "part": "river",
+     "box": [
+      150,
+      382,
+      640,
+      441.5
+     ],
+     "pan": "hrtf"
+    },
+    "make": {
+     "how": "generate",
+     "tool": "ElevenLabs Sound Effects",
+     "model": "eleven_text_to_sound_v3",
+     "version": "3",
+     "prompt": "gentle river water lapping at a stone quay, distant gulls, no voices, no music",
+     "takes": 3,
+     "picked": 3,
+     "cost": {
+      "usd": 0,
+      "credits": 660
+     },
+     "when": "2026-11",
+     "steps": [
+      "loop on",
+      "seam check"
+     ]
+    },
+    "inputRights": "own",
+    "fallback": "",
+    "source": {
+     "by": "Generated for TileStories",
+     "from": "ElevenLabs Sound Effects",
+     "url": ""
+    },
+    "licence": "ElevenLabs terms (to be checked for commercial use)",
+    "credit": "Sound effects: ElevenLabs"
+   },
+   {
+    "id": "h6_bed_market",
+    "kind": "sound",
+    "role": "bed",
+    "name": "Sound � a far market (20 s loop)",
+    "file": "hero/H6/sound_market_1.mp3",
+    "home": "pois/ribeira_palace",
+    "review": "draft",
+    "moves": false,
+    "files": {
+     "lab": "hero/H6/sound_market_1.mp3",
+     "unity": "hero/H6/sound_market_1.mp3"
+    },
+    "format": {
+     "s": 20,
+     "loop": true,
+     "gain_db": 12
+    },
+    "fits": {
+     "wall": "lisbon_1755",
+     "part": "palace_front",
+     "box": [
+      280,
+      280,
+      500,
+      390
+     ],
+     "pan": "hrtf"
+    },
+    "make": {
+     "how": "generate",
+     "tool": "ElevenLabs Sound Effects",
+     "model": "eleven_text_to_sound_v3",
+     "version": "3",
+     "prompt": "a quiet 18th-century market murmur, far away, no clear words",
+     "takes": 3,
+     "picked": 1,
+     "cost": {
+      "usd": 0,
+      "credits": 660
+     },
+     "when": "2026-11",
+     "steps": [
+      "loop on",
+      "seam check"
+     ]
+    },
+    "inputRights": "own",
+    "fallback": "",
+    "source": {
+     "by": "Generated for TileStories",
+     "from": "ElevenLabs Sound Effects",
+     "url": ""
+    },
+    "licence": "ElevenLabs terms (to be checked for commercial use)",
+    "credit": "Sound effects: ElevenLabs"
+   }
+  ]
+ },
+ "colour_back": {
+  "status": "stopped: no take",
+  "why": "gemini-3-pro-image (Nano Banana Pro) has no free tier; the key is on the free tier: HTTP 429 'limit: 0', not billed",
+  "price_checked": "$0.134 per 1K/2K image, $0.24 per 4K; input $0.0011 an image (2026-11-28, as the study): 6 takes about $0.84",
+  "crop_lab_px": {
+   "x0": 580,
+   "y0": 556,
+   "x1": 1000,
+   "y1": 792,
+   "study": [
+    560,
+    560,
+    1000,
+    780
+   ],
+   "why_moved": "x 560-575 has no open-licence source (the Lab photo, never uploaded); made 16:9 for the model's aspect"
+  },
+  "inputs": [
+   "H6/inputs/h6_palace.jpg (the Commons photo only, 4 px per Lab px)",
+   "H6/inputs/paco_hero.jpg (lab_src/assets/paco_hero.jpg, PD)"
+  ],
+  "prompt": "Repaint only the palace as it may have looked in colour, using the reference painting for its colours; keep every line, window and tile joint of the tile painting exactly in place; painted, flat, no photorealism.",
+  "label": "Reconstruction � AI",
+  "quote_line": "6 takes � about $0.84 � Gemini this month $0.00 of $10",
+  "post_planned": [
+   "register the take to the input (ECC homography on the edges)",
+   "edge overlap (Canny IoU) as the registration measure",
+   "an RGBA picture over the palace box at 2x Lab px",
+   "How we know drafted from the 1662 painting and the panel; the historian checks it"
+  ],
+  "suggested_record": {
+   "id": "h6_palace_colour",
+   "kind": "picture",
+   "role": "repaint",
+   "name": "The palace front in colour (a reconstruction)",
+   "file": "hero/H6/palace_colour.png",
+   "home": "pois/ribeira_palace",
+   "review": "draft",
+   "fits": {
+    "wall": "lisbon_1755",
+    "box": [
+     290,
+     278,
+     500,
+     396
+    ],
+    "grout": true
+   },
+   "make": {
+    "how": "generate",
+    "tool": "Gemini API",
+    "model": "gemini-3-pro-image",
+    "version": "3",
+    "inputs": [
+     "media:wall_source_commons",
+     "media:paco_hero"
+    ],
+    "takes": 6,
+    "when": "2026-11"
+   },
+   "evidence": {
+    "kind": "reconstruction",
+    "sure": "low",
+    "how": "drafted from the 1662 painting (Dirk Stoop) and the panel: the historian checks it"
+   },
+   "inputRights": "prototype",
+   "fallback": "look:the Repaint palette swap on the grid"
+  }
+ },
+ "cover_patch": {
+  "status": "stopped: no take",
+  "why": "gemini-nano-banana-2.1 has no free tier; the key is on the free tier: HTTP 429 'limit: 0', not billed",
+  "price_checked": "$0.0336 per 1K image (2K $0.0504): 4 takes about $0.13",
+  "door": "the wall's only Door shape is the Twin-tower church's (D.wall.pois twin_tower_church shape_2, wall units x 525-543, y 334-362 = Lab px x 1050-1086, y 668-724); the Ribeira Palace has no Door shape",
+  "crop_lab_px": [
+   988.0,
+   636.0,
+   1148.0,
+   756.0
+  ],
+  "inputs": [
+   "H6/inputs/h6_door.jpg",
+   "H6/inputs/h6_door_guide.jpg (the Door shape outlined in red)",
+   "H6/inputs/h6_door_mask.png"
+  ],
+  "prompt": "(study 6 gives no exact words) Remove the arched door outlined in red in image 2 from the tile painting in image 1 and paint plain wall and tiles in its place, continuing the wall's own brushwork and the tile joints around it; change nothing else; cobalt blue on tin white, painted, flat, no photorealism, no red line.",
+  "suggested_record": {
+   "id": "h6_door_cover",
+   "kind": "picture",
+   "role": "cover",
+   "name": "The church door's cover patch (plain wall)",
+   "file": "hero/H6/door_cover.png",
+   "home": "_wall",
+   "review": "draft",
+   "fits": {
+    "wall": "lisbon_1755",
+    "box": [
+     525,
+     334,
+     543,
+     362
+    ]
+   },
+   "make": {
+    "how": "generate",
+    "tool": "Gemini API",
+    "model": "gemini-nano-banana-2.1",
+    "version": "2.1",
+    "inputs": [
+     "media:wall_source_commons"
+    ],
+    "takes": 4
+   },
+   "evidence": {
+    "kind": "reconstruction",
+    "sure": "medium",
+    "how": "restored infill: plain wall where the door is, labelled as restored"
+   },
+   "inputRights": "prototype",
+   "fallback": "look:the Hinged panel's code face"
+  }
+ },
+ "source": {
+  "photo": "Wikimedia Commons, File:Museu do Azulejo - Lisboa - Portugal (51193736496).jpg",
+  "author": "Vitor Oliveira (Flickr: Portuguese_eyes)",
+  "licence": "CC BY-SA 2.0",
+  "input_rights": "prototype"
+ },
+ "contact": "H6/contact.png (the repaints' inputs on the wall's crop; the six sound takes' seams); H6/contact_sound.png (the sound part alone)",
+ "ledger": [
+  {
+   "n": 2,
+   "hero": "H6 colour",
+   "take": 1,
+   "provider": "gemini",
+   "model": "gemini-3-pro-image",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.134,
+   "est_usd": 0.15,
+   "cost_usd": 0.0,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T09:03:02",
+   "ended": "2026-11-28T09:03:02",
+   "status": "HTTP 429, no image (not billed)",
+   "note": "colour",
+   "seconds_waited": 0.5
+  },
+  {
+   "n": 3,
+   "hero": "H6 cover",
+   "take": 1,
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.04,
+   "cost_usd": 0.0,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T09:03:03",
+   "ended": "2026-11-28T09:03:03",
+   "status": "HTTP 429, no image (not billed)",
+   "note": "cover",
+   "seconds_waited": 0.4
+  },
+  {
+   "n": 4,
+   "hero": "H6 sound river",
+   "take": 1,
+   "provider": "elevenlabs",
+   "model": "eleven_text_to_sound_v3",
+   "units": 20,
+   "unit": "s",
+   "unit_usd": 0.0,
+   "est_usd": 0.0,
+   "cost_usd": 0.0,
+   "est_credits": 800,
+   "credits": 220,
+   "started": "2026-11-28T09:03:30",
+   "ended": "2026-11-28T09:03:37",
+   "status": "ok",
+   "note": "loop on, 20 s, mp3_44100_128; the plan's credits (Creator), no $; actual 220: the account count lagged at the call (2551 before, 3871 after all six = 6 x 220), the header character-cost read 220 on every other take",
+   "seconds_waited": 3.3,
+   "bytes": 321035,
+   "account_after": 2551
+  },
+  {
+   "n": 5,
+   "hero": "H6 sound river",
+   "take": 2,
+   "provider": "elevenlabs",
+   "model": "eleven_text_to_sound_v3",
+   "units": 20,
+   "unit": "s",
+   "unit_usd": 0.0,
+   "est_usd": 0.0,
+   "cost_usd": 0.0,
+   "est_credits": 800,
+   "credits": 220,
+   "started": "2026-11-28T09:03:59",
+   "ended": "2026-11-28T09:04:05",
+   "status": "ok",
+   "note": "loop on, 20 s, mp3_44100_128; the plan's credits (Creator), no $",
+   "seconds_waited": 2.8,
+   "bytes": 321035,
+   "account_before": 2551,
+   "account_after": 2551,
+   "headers": {
+    "character-cost": "220"
+   }
+  },
+  {
+   "n": 6,
+   "hero": "H6 sound river",
+   "take": 3,
+   "provider": "elevenlabs",
+   "model": "eleven_text_to_sound_v3",
+   "units": 20,
+   "unit": "s",
+   "unit_usd": 0.0,
+   "est_usd": 0.0,
+   "cost_usd": 0.0,
+   "est_credits": 800,
+   "credits": 220,
+   "started": "2026-11-28T09:04:07",
+   "ended": "2026-11-28T09:04:13",
+   "status": "ok",
+   "note": "loop on, 20 s, mp3_44100_128; the plan's credits (Creator), no $",
+   "seconds_waited": 2.8,
+   "bytes": 321035,
+   "account_before": 2551,
+   "account_after": 2551,
+   "headers": {
+    "character-cost": "220"
+   }
+  },
+  {
+   "n": 7,
+   "hero": "H6 sound market",
+   "take": 1,
+   "provider": "elevenlabs",
+   "model": "eleven_text_to_sound_v3",
+   "units": 20,
+   "unit": "s",
+   "unit_usd": 0.0,
+   "est_usd": 0.0,
+   "cost_usd": 0.0,
+   "est_credits": 800,
+   "credits": 220,
+   "started": "2026-11-28T09:04:15",
+   "ended": "2026-11-28T09:04:24",
+   "status": "ok",
+   "note": "loop on, 20 s, mp3_44100_128; the plan's credits (Creator), no $",
+   "seconds_waited": 4.6,
+   "bytes": 321035,
+   "account_before": 2551,
+   "account_after": 2551,
+   "headers": {
+    "character-cost": "220"
+   }
+  },
+  {
+   "n": 8,
+   "hero": "H6 sound market",
+   "take": 2,
+   "provider": "elevenlabs",
+   "model": "eleven_text_to_sound_v3",
+   "units": 20,
+   "unit": "s",
+   "unit_usd": 0.0,
+   "est_usd": 0.0,
+   "cost_usd": 0.0,
+   "est_credits": 800,
+   "credits": 220,
+   "started": "2026-11-28T09:04:26",
+   "ended": "2026-11-28T09:04:32",
+   "status": "ok",
+   "note": "loop on, 20 s, mp3_44100_128; the plan's credits (Creator), no $",
+   "seconds_waited": 2.9,
+   "bytes": 321035,
+   "account_before": 2551,
+   "account_after": 2551,
+   "headers": {
+    "character-cost": "220"
+   }
+  },
+  {
+   "n": 9,
+   "hero": "H6 sound market",
+   "take": 3,
+   "provider": "elevenlabs",
+   "model": "eleven_text_to_sound_v3",
+   "units": 20,
+   "unit": "s",
+   "unit_usd": 0.0,
+   "est_usd": 0.0,
+   "cost_usd": 0.0,
+   "est_credits": 800,
+   "credits": 220,
+   "started": "2026-11-28T09:04:34",
+   "ended": "2026-11-28T09:04:40",
+   "status": "ok",
+   "note": "loop on, 20 s, mp3_44100_128; the plan's credits (Creator), no $",
+   "seconds_waited": 2.6,
+   "bytes": 321035,
+   "account_before": 2551,
+   "account_after": 3871,
+   "headers": {
+    "character-cost": "220"
+   }
+  }
+ ],
+ "rerun": "after billing is enabled on the Gemini key's project: python h6_prep.py <work>; python h6_images.py <work> colour 1 2 3 4 5 6; python h6_images.py <work> cover 1 2 3 4"
+}

@@ -1,0 +1,162 @@
+{
+ "asset": "H4 · the living quay (Gemini Omni 1.2 Flash)",
+ "status": "stopped: no take made",
+ "made": "2026-11-28",
+ "why": "The Gemini API key is on the free tier. gemini-omni-1.2-flash has no free tier (pricing page, checked 2026-11-28): the first take returned HTTP 429 'limit: 0 requests per day on Free Tier', not billed. Per the brief, H4 stopped; no other paid model was tried.",
+ "checked": {
+  "model_listed": "models/gemini-omni-1.2-flash (Gemini Omni 1.2 Flash, version 001, generateContent; video through POST v1beta/interactions)",
+  "price": "$12.00 per 1M video output tokens, 5,792 tokens per s at 720p = about $0.0695 per s (study: $0.07); thinking $9.00 per 1M; input $1.50 per 1M; free tier: not available (aistudio.google.com/docs/pricing, 2026-11-28)",
+  "quote": "4 takes x 6 s x $0.0695 = $1.67 (+ about $0.03 thinking and inputs)",
+  "api": "interactions: input [frame 0 image, the same image as the last frame, the prompt], response_format {type video, resolution 720p, duration 6s, aspect_ratio 16:9}; first+last frame allows 3-10 s; audio is always generated (dropped in post)"
+ },
+ "files": {
+  "frame0": {
+   "path": "H4/quay_first_frame.jpg",
+   "bytes": 397069,
+   "size_px": [
+    1280,
+    720
+   ],
+   "note": "the first and the last frame to upload: the Commons photo only, warped into the Lab frame"
+  },
+  "contact": {
+   "path": "H4/contact.png",
+   "note": "the wall | frame 0 as uploaded | frame 0 after the colour map"
+  }
+ },
+ "crop_lab_px": {
+  "window": {
+   "x0": 580.0,
+   "y0": 646.75,
+   "x1": 1000.0,
+   "y1": 883.0
+  },
+  "living_band": {
+   "x0": 580.0,
+   "y0": 760,
+   "x1": 1000.0,
+   "y1": 883
+  },
+  "study_crop": {
+   "x0": 380,
+   "y0": 760,
+   "x1": 800,
+   "y1": 883
+  },
+  "why_moved": "Lab x < 575.5 has no open-licence source: only the Lab photo ((c) DDF/IMC, input rights unknown), which is never uploaded (study 4.5 rule 2). The window keeps the crop's 420 Lab px width and the quay band, moved 200 px right onto the Commons photo (boats and the three walking figures at Lab x 820-870 are inside it), and is 16:9 for 720p."
+ },
+ "label": "Animated with AI",
+ "source": {
+  "photo": "Wikimedia Commons, File:Museu do Azulejo - Lisboa - Portugal (51193736496).jpg",
+  "author": "Vitor Oliveira (Flickr: Portuguese_eyes)",
+  "licence": "CC BY-SA 2.0",
+  "input_rights": "prototype",
+  "attribution": "Photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons"
+ },
+ "quote_line": "4 takes · about $1.70 · Gemini this month $0.00 of $10",
+ "prompt": "A blue-and-white 18th-century Portuguese azulejo tile painting comes gently alive. Locked-off camera, no zoom, no pan. The small boats rock slowly on the river, two painted figures walk a few steps along the quay, the water ripples. Keep the hand-painted cobalt-on-white brush style, flat, no photorealism, no 3D, no new objects, no text. Every colour stays cobalt blue on tin white.",
+ "judge_measures": {
+  "frame0_vs_wall_dE76_mean_raw": 19.32,
+  "frame0_vs_wall_dE76_mean_after_colour_map": 11.34,
+  "frame0_vs_wall_dE76_p95_after_colour_map": 27.39,
+  "frame0_vs_wall_dE76_mean_after_colour_map_quay_band": 11.61,
+  "frame0_vs_wall_shift_px_at_720p": [
+   -0.16,
+   0.01
+  ],
+  "note": "frame 0 here is the uploaded Commons frame, not a take: these are the floor the takes start from. The Lab host draws frame 0 from the wall itself (call 115, P9.3), so only the moving parts carry this gap"
+ },
+ "post_planned": [
+  "drop the audio",
+  "ping-pong (frames 0..N-1, N-2..1: a 12 s loop)",
+  "the mask of what moves: the per-pixel temporal deviation of the take (after the colour map), thresholded, closed, kept inside the quay band, feathered 2 cm",
+  "palette lock: the frame-0 colour map (2nd-order RGB polynomial fitted frame 0 -> wall) on every frame, then chroma clamped to the wall's cobalt-white axis",
+  "the grout overlay: H3/grout_overlay.png covers this window (Lab x 560-1000, y 200-883), drawn unshifted on top",
+  "stacked-alpha MP4 (colour over alpha, H.264 High, BT.709, faststart) of the band's mask box",
+  "measures: frame-0 dE vs the wall, grid steadiness (the grout lines' phase-correlation drift per frame), palette dE95, loop seam (frame N-1 vs 0 against the mean frame step)"
+ ],
+ "ledger": [
+  {
+   "n": 1,
+   "hero": "H4",
+   "take": 1,
+   "provider": "gemini",
+   "model": "gemini-omni-1.2-flash",
+   "units": 6,
+   "unit": "s",
+   "unit_usd": 0.0695,
+   "est_usd": 0.45,
+   "cost_usd": 0.0,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-28T09:02:05",
+   "ended": "2026-11-28T09:02:06",
+   "status": "HTTP 429, no video (not billed)",
+   "note": "first=last frame (the quay window), 720p, 16:9, 6 s",
+   "seconds_waited": 0.7
+  }
+ ],
+ "suggested_record": {
+  "id": "h4_quay_living",
+  "kind": "video",
+  "role": "living",
+  "name": "The quay, living (Gemini Omni, 6 s, ping-pong)",
+  "home": "pois/ribeira_palace",
+  "review": "draft",
+  "moves": true,
+  "files": {
+   "lab": "hero/H4/quay_living_stacked.mp4",
+   "unity": "hero/H4/quay_living_stacked.mp4"
+  },
+  "format": {
+   "codec": "h264-stacked-alpha",
+   "w": 1280,
+   "h": "the band's mask box",
+   "fps": 24,
+   "s": 6,
+   "loop": "pingpong"
+  },
+  "fits": {
+   "wall": "lisbon_1755",
+   "box": [
+    290,
+    380,
+    500,
+    441.5
+   ],
+   "frame0": true,
+   "feather_cm": 2,
+   "grout": true,
+   "palette": "panel"
+  },
+  "make": {
+   "how": "generate",
+   "tool": "Gemini API",
+   "model": "gemini-omni-1.2-flash",
+   "version": "001",
+   "inputs": [
+    "media:wall_source_commons"
+   ],
+   "takes": 4,
+   "picked": null,
+   "cost": {
+    "usd": null
+   },
+   "when": "2026-11",
+   "steps": [
+    "commons warp to the Lab frame",
+    "first=last frame",
+    "pingpong",
+    "motion mask",
+    "palette",
+    "grout",
+    "stacked alpha"
+   ]
+  },
+  "inputRights": "prototype",
+  "fallback": "look:wl_flow_river",
+  "still": "the wall (frame 0)",
+  "note": "fits.box in wall units (Lab px / 2): Lab x 580-1000, y 760-883"
+ },
+ "rerun": "enable billing on the Gemini key's Google Cloud project (AI Studio > Get API key > the project > Set up billing; a $10 budget alert), then: python h4_prep.py <work>; python h4_generate.py <work> 1 2 3 4"
+}
