@@ -151,7 +151,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
   const qo = await J('({said:Object.keys(G.scene.said),mood:azMood(),chips:[].map.call(ph.querySelectorAll("[data-ws]"),function(e){return e.textContent}),notice:(ph.querySelector(".ws-notice")||{}).textContent})');
   const qt = await clickSel('[data-ws="tell"]'); const qd = await J('({scene:!!G.scene,last:G.sceneLast&&G.sceneLast.choice})'); await until('G.i!==7||!G.on', 8000);
   ok('[quake] after the 1755 step\'s line: the notice and the offer with its length (Show me / Just tell me), Azu serious; Just tell me (a real click): no scene, the tour goes on',
-    q0 && qo.said.length === 2 && /1755/.test(qo.said[0]) && /40 seconds/.test(qo.said[1]) && qo.chips.length === 2 && qo.mood === 'serious' && qt && !qd.scene && qd.last === 'tell' && (await R('G.i!==7')), { qo, qd });
+    q0 && qo.said.length === 2 && /1755/.test(qo.said[0]) && /74 seconds/.test(qo.said[1]) && qo.chips.length === 2 && qo.mood === 'serious' && qt && !qd.scene && qd.last === 'tell' && (await R('G.i!==7')), { qo, qd });
   // the Show me run with the tour's sound on (the scene's sounds play; Azu's lines are said)
   await R('P.guide.mute=false;""');
   const q1 = await toOffer(); await showRun(8);
@@ -166,11 +166,11 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
   // Fun on a Quick visit (the region, the gentle version), skipped by a real click once its tiles fall: the rebuilding line still
   // follows, with the gaiola's placeholder
   await R('stopTour();wtEnd();P.profile.audience="fun";P.profile.length="quick";emit("profileChanged","audience");""'); await restart();
-  const q3 = await toOffer(); await showRun(8); await until('G.scene&&G.scene.phase==="play"&&G.scene.t>5', 20000);
+  const q3 = await toOffer(); await showRun(8); await until('G.scene&&G.scene.phase==="play"&&G.scene.t>9', 20000);
   const sk = await clickSel('[data-ws="skip"]'); const qf = await sceneDone();
-  ok('[quake] Skip (a real click): the scene stops and the rebuilding line still follows', q3 && sk && qf.last.skipped && qf.last.said.some(t => /got back up/.test(t)), { sk, last: qf.last });
-  ok('[quake] Fun on a Quick visit: the place\'s region, 20 s, the gentle version (tiles falling, 2 mm, no river, no fire), its words, the gaiola\'s labelled placeholder under the rebuilding line',
-    q3 && qf.last.plan.version === 'fun' && qf.last.plan.scope === 'region' && qf.last.plan.len === 20 && qf.last.plan.falling && qf.last.plan.dropped.join() === 'river,fire' && qf.mid.shook <= 2 && qf.mid.gaiola && qf.last.said.some(t => /got back up/.test(t)), qf);
+  ok('[quake] Skip (a real click): the scene stops and the rebuilding line still follows', q3 && sk && qf.last.skipped && qf.last.said.some(t => /built it all again/.test(t)), { sk, last: qf.last });
+  ok('[quake] Fun on a Quick visit: the place\'s region, acts 1-3 in 40 s (round P10.9), the gentle version (tiles falling, 2 mm, no river, no fire), its words, the gaiola\'s labelled placeholder under the rebuilding line',
+    q3 && qf.last.plan.version === 'fun' && qf.last.plan.scope === 'region' && qf.last.plan.len === 40 && qf.last.plan.falling && qf.last.plan.dropped.join() === 'river,fire' && qf.mid.shook <= 2 && qf.mid.gaiola && qf.last.said.some(t => /built it all again/.test(t)), qf);
   // muted, skipped at 5 s: the sounds due by then and the chord logged silent with why; none after the skip
   const fs5 = (qf.last.snd || []).map(x => x.key);
   ok('[quake] muted: every sound due is silent and says why (the tour is muted); skipped, the parts\' later sounds never come, the rebuilding\'s chord still cued',
@@ -180,9 +180,9 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
   const q4 = await toOffer(); await showRun(8); const qc = await sceneDone();
   await R('stopTour();wtEnd();twMotion("reduced");LAB.deviceTier=1;""'); await restart();
   const q5 = await toOffer(); await showRun(8); const qr = await sceneDone();
-  ok('[quake] Calm: five stills (before, the cracks and the fall, the river, ash grey, rebuilt), nothing shakes, no pulses; Reduce Motion on a tier 1 phone: the region (no water), four stills, no pulses',
-    q4 && qc.last.plan.form === 'calm' && JSON.stringify(qc.last.seen) === JSON.stringify(['before', 'cracks', 'river', 'ash', 'rebuilt']) && !qc.mid.shook && qc.last.pulses === 0 &&
-    q5 && qr.last.plan.form === 'reduced' && qr.last.plan.scope === 'region' && JSON.stringify(qr.last.seen) === JSON.stringify(['before', 'cracks', 'ash', 'rebuilt']) && qr.last.pulses === 0, { calm: qc.last, rm: qr.last });
+  ok('[quake] Calm: one still an act (round P10.9: before, the cracks and the fall, the arcades, today), nothing shakes, no pulses; Reduce Motion on a tier 1 phone: the region (no water), the same four stills, no pulses',
+    q4 && qc.last.plan.form === 'calm' && JSON.stringify(qc.last.seen) === JSON.stringify(['before', 'cracks', 'arcades', 'today']) && !qc.mid.shook && qc.last.pulses === 0 &&
+    q5 && qr.last.plan.form === 'reduced' && qr.last.plan.scope === 'region' && JSON.stringify(qr.last.seen) === JSON.stringify(['before', 'cracks', 'arcades', 'today']) && qr.last.pulses === 0, { calm: qc.last, rm: qr.last });
   await put();
 
   // ---------- [lines] ----------

@@ -366,7 +366,8 @@ on("gstep.first",function(h,st,j){var p=wtPlaceOfCard(),s=p?wtStageOf(st,p):null
 function wtPlaceOfCard(){var pt=ui.m&&ui.m.poi||"painting";return pointPlace(pt)||D.wall.pois.filter(function(p){return p.card===pt})[0]||null}
 /* the rows' demos, each on the wall */
 function wtDemoTour(at,set){if(G.on)stopTour();wtEnd();if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main",{stop:"closed"});LAB.lowered=false;renderPhone(false);if(set)set();
-  var p=wtPlaceOfCard();if(!p)return;tapOpen(p.id);ui.wt=null;doAction("tour",p.card,"tap",p.id);if(at){var j=D.tour.guideSteps.findIndex(function(s){return s.id===at});if(j>0){G.i=j;stopSpeech();runStep()}}}
+  // round P10.9 (test12j [matrix]): the camera faces the place first, so on the long wall the balloon and its row's ring are in view
+  var p=wtPlaceOfCard();if(!p)return;tapOpen(p.id);ui.wt=null;doAction("tour",p.card,"tap",p.id);if(ui.wt)wtPose(p);if(at){var j=D.tour.guideSteps.findIndex(function(s){return s.id===at});if(j>0){G.i=j;stopSpeech();runStep()}}}
 rowDemos(function(key){
   if(key==="D.guide.tourWhere")return{wall:true,wait:0,act:function(){wtDemoTour("g1")},ring:".wt-ball|.gdock"};
   var m=/^D\.guide\.wtSize\.(wall|tell|ask)$/.exec(key);if(m)return{wall:true,wait:0,act:function(){wtDemoTour({wall:"g1",tell:"g3",ask:"g9"}[m[1]])},ring:".wt-ball"};

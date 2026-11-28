@@ -18,8 +18,9 @@ function curWall(){return WALLS[LAB.wall]||WALLS.ribeira}
 /* the pan kept in its range: the picture's edges (0 to 1), or wider where a feature lets the view pass them (cam.panRange: the hunt, so a
    find at the wall's foot reaches the ring in the middle, as in AR the phone simply points lower) */
 function camPanClamp(v){var r=firstAnswer("cam.panRange")||[0,1];return Math.max(r[0],Math.min(r[1],v))}
-/* the zoom kept in its range (1 to 3.2); a feature may hold it (cam.zoomLock: the Lab's Real length, one section a frame, world/route-way.js) */
-function camZoomClamp(z){var f=firstAnswer("cam.zoomLock");return f!=null?f:Math.max(1,Math.min(3.2,z))}
+/* the zoom kept in its range (1 to 3.2); a feature may hold it (cam.zoomLock: the Lab's Real length, one section a frame, world/route-way.js)
+   or widen it (cam.zoomRange: the show's good spot lets the visitor step back further than the picture's frame, world/show-watch.js) */
+function camZoomClamp(z){var f=firstAnswer("cam.zoomLock");if(f!=null)return f;var r=firstAnswer("cam.zoomRange")||[1,3.2];return Math.max(r[0],Math.min(r[1],z))}
 /* the camera: the wall's picture as the phone sees it, panned (camX, camY) and zoomed (camZoom: nearer the wall) */
 function camGeom(){var wl=curWall(),W=ph.offsetWidth,H=ph.offsetHeight,k=Math.max(W/wl.w,H/wl.h)*ui.camZoom,dw=wl.w*k,dh=wl.h*k;return{W:W,H:H,dw:dw,dh:dh,ox:(W-dw)*ui.camX,oy:(H-dh)*ui.camY}}
 /* the distance along the wall from where the visitor stands to a place (round P10.7c, study _4.6 §5.2: moved from the route's rtFar, now

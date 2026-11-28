@@ -129,13 +129,18 @@ const { chromium, labUrl } = require('./pw');
   await put();
 
   // ---------- the hand-test scenes, in a page of their own (as the developer opens the Lab and its console) ----------
+  // round P10.9: the first page closed first, so its tour's animation no longer shares the frames the spotlight's pixels are measured in
+  // (tw_spot green alone in a page of its own, red beside the first page's running tour)
+  await p.close();
   const p2 = await b.newPage({ viewport: { width: 1500, height: 1000 } }); p2.on('pageerror', e => errs.push(e.message));
   await p2.goto(labUrl('#probe')); await p2.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await p2.waitForTimeout(1200);
   const J2 = src => p2.evaluate(s => LAB.run(s), 'Promise.resolve(' + src + ').then(function(v){return JSON.stringify(v)})').then(JSON.parse);
-  await J2('P.guide.mute=true');
+  // (the page set up as the first one is: the first run's pages seen and gone, the authored wall; without it the onboarding sat over the
+  // spotlight's pixels and tw_spot was red here, green alone)
+  await J2('(function(){if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t12r")}P.guide.mute=true;P.introSeen=true;var ob=ph.querySelector(".onb");if(ob)ob.remove();setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);return true})()');
   const sc = [];
   for (const id of ['tw_spot', 'tw_flip', 'tw_onwall', 'tw_word']) sc.push([id].concat(await J2(`Promise.resolve((function(){var s=AGSCENES.filter(function(x){return x.id==="${id}"})[0];s.setup();return s.act()})()).then(function(r){return[r[0],r[1]]})`)));
-  ok('[scenes] the hand-test scenes pass from Ask Azu\'s console (tw_spot, tw_flip, and test12q\'s tw_onwall, tw_word)', sc.every(x => x[1] === true), sc);
+  ok('[scenes] the hand-test scenes pass from Ask Azu\'s console (tw_spot, tw_flip, and test12q\'s tw_onwall, tw_word)', sc.every(x => x[1] === true), sc.filter(x => x[1] !== true));
   await p2.close();
 
   } catch (e) { ok('the run reached its end (a section stopped: ' + String(e.message).slice(0, 160) + ')', false); }

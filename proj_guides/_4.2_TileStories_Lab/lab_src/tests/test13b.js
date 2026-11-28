@@ -41,7 +41,9 @@ const { chromium, labUrl } = require('./pw');
   const tap = async sel => { const c = await J(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;var q=e.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()`); if (!c) return false; await p.mouse.click(c[0], c[1]); return true };
   const clickDoc = async sel => { const c = await J(`(function(){var e=document.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;e.scrollIntoView({block:"nearest"});var q=e.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()`); if (!c) return false; await p.mouse.click(c[0], c[1]); return true };
   const box = sel => J(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;var q=e.getBoundingClientRect();return{l:q.left,t:q.top,r:q.right,b:q.bottom}})()`);
-  const start = async at => { await R(`rtEndRoute("t13b");if(G.on)stopTour();ambHide();rtLeadHide();goScreen("main",{stop:"closed"});renderPhone(false);rfsStand("${at}");goScreen("explore",{stop:"closed"});renderPhone(false);""`); await tap('.xp [data-xproute="wall_tour"]'); };
+  const start = async at => { await R(`rtEndRoute("t13b");if(G.on)stopTour();ambHide();rtLeadHide();goScreen("main",{stop:"closed"});renderPhone(false);rfsStand("${at}");goScreen("explore",{stop:"closed"});renderPhone(false);""`);
+    // round P10.9: Explore's Tours sit below its places (P10.7e's order): the visitor scrolls to the row first, then taps it
+    await R('var e=ph.querySelector(".xp [data-xproute=wall_tour]");if(e)e.scrollIntoView({block:"center"});""'); await W(300); await tap('.xp [data-xproute="wall_tour"]'); };
   const setRoute = (who, type) => R(`D.wall.routes[0].who="${who}";D.wall.routes[0].type="${type}";""`);
   await R('P.profile.length="classic";emit("profileChanged","length");if(!LAB.realLength)rtRealLength(true);""');
 
@@ -104,6 +106,8 @@ const { chromium, labUrl } = require('./pw');
   // round P10.7t (call 143 a, h): the floor and the time-left fit are gone; the clock informs, it never cuts
   const k0 = await J('ui.route.plan.stops.map(function(s){return s.keep.join(" ")})');
   await R('renderAll(true);""'); let clicks = 0; for (let i = 0; i < 12; i++) { if (await clickDoc('[data-pt="rtclock"]')) clicks++; else await R('LAB.rtClock+=120000;""'); await W(60); }
+  // round P10.9: a press lost while the bar redrew left the clock 2 minutes short: the clock topped up to the 24 minutes this check is about
+  await R('var m=rtNow()-ui.rtVisitT0;if(m<24*60000)LAB.rtClock+=24*60000-m;""');
   await R('rtsEnd();""'); await until('ui.route&&(ui.route.phase==="link"||ui.route.choose)', 20000);
   console.log('  (+2 min pressed ' + clicks + ' times)');
   const fl = await J('[ui.route.plan.stops.map(function(s){return s.keep.join(" ")}),ui.route.state.order.length,!!ph.querySelector(\'[data-rtchoose="drop"]\'),typeof rtFloor,typeof rtLeft,Math.round((rtNow()-ui.rtVisitT0)/60000)]');

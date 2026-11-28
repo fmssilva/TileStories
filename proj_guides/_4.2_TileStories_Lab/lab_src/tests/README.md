@@ -1168,3 +1168,14 @@ What each test file in this folder checks, by the modules it covers. How to run 
   to 125), test9o and test11e (the tours' music on by default: the Explorer track at 75 %), test12s (ElevenLabs SFX at 11
   credits a second), test13b's wt_lead (the palace, heard, gives its look offer: P10.7g W3, call 170 c), test13d (the palace unheard for
   the ambient offer's own timing).
+- **The city through time and the show for everyone** (`world/time-plan`, `world/wall-acts`, `world/show-watch`, `world/time-scenes`, round
+  P10.9, calls 118 Q8, 173, 174): `tests/test14b.js` (Node, 1 s) runs the pure rules on the Lab wall's real scene and moments: [acts] the
+  four acts in order at Normal and Deep, the quake shifted after act 1; [quick] acts 1-3 in 40 s on the region; [stills] one still an act;
+  [slider] four stops, continuous; [finale] 45, 75, 90 s; [notnow] never offered again the same visit; [end] the strategic end as a soft
+  rule (a hub route ends at the far end for no more walk; a finale, a story, a jump, a costlier end unchanged); [shots] the shots and the
+  film (the whole wall first, each arrival, the palace last; Calm slower, Reduce Motion cuts); [spot] back, side, there, a long wall's
+  reachable target (MUTATE: acts, quick, stills, slider, notnow, end, shots, spot). `tests/test14c.js` (about 5 min) presses the
+  developer's controls: the console's `ct_acts`, `ws_film`, `ws_ar`, `ws_quick`, `hero_wall`; Not now by a real click; Places › 3.1's
+  Acts in place, 6.3's How to watch (one Undo step), Make media's library-first sources (MUTATE: acts, film, spot, aim, notnow, hero).
+  Moved: test14a's `wl_show` (the offer's Show me and Not now: the film kept for the scenes, `wmsSetup`), test8u (the console's scenes
+  counted to 130).

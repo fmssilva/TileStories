@@ -33,7 +33,7 @@ function lifeTrigger(o,r){var part=r.o.part;if(o.u.cue==="step"||o.u.cue==="line
 function lifeShowcase(r){return(r.motion||EFFECT_KINDS["wall life"].motion)==="transition"}
 /* how long one run lasts (s) */
 function lifeRunLen(o,r){var k=r.o.part,v=r.o,pl=D.wall.plane;if(k==="agent"){var sh=lifeShape(o);return sh?wallLen(wallShape(sh,pl.pxcm).pts)/(v.speed_cm_s*pl.pxcm)+0.6:4}
-  if(k==="particles")return(pl.w+60)/(v.speed_cm_s*pl.pxcm);if(k==="guest")return 0.7+v.stay_s+0.7;if(k==="flat")return 4;if(k==="hinged")return v.dur_s*2+2;return 2}
+  if(k==="particles")return(pl.w+60)/(v.speed_cm_s*pl.pxcm);if(k==="guest")return 0.7+v.stay_s+0.7;if(k==="flat")return 4;if(k==="hinged")return v.dur_s*2+2;if(k==="repaint")return(+v.wipe_s||0)+4;return 2}
 /* is the use's anchor on the phone now (a wall's use: always) */
 function lifeInView(o){var sh=lifeShape(o),b=sh?wallBox(sh.knots.map(function(q){return[q.x,q.y]})):(o.u.placement||{}).box||(o.u.placement||{}).part?lifeBox(o):null;if(!b)return true;var a=worldToScreen(b.x0,b.y0),z=worldToScreen(b.x1,b.y1);return z.x>0&&a.x<ph.offsetWidth&&z.y>0&&a.y<ph.offsetHeight}
 
@@ -68,7 +68,8 @@ function lifeStates(now){var pol=D.app.effectPolicy,loops=0,out=[],due=[],ease=f
     // a step's moment: one run when fired, in the showcase slot (one moment at a time)
     if(trig==="cue"){st.on=true;var rl=lifeRunLen(o,r),F=LIFE.fire[id];if(F&&now-F.at>F.ttl){delete LIFE.fire[id];F=null}
       if(F){if(now<LIFE.showUntil){st.waiting=true;return}R.runStart=now;LIFE.showUntil=now+rl;R.why=F.why;delete LIFE.fire[id]}
-      if(now-R.runStart<=rl){st.run=Math.max(0,Math.min(1,(now-R.runStart)/rl));st.env=1;st.t=now-R.runStart;WORLD.busy=true}return}
+      // round P10.9: a fired transition opens over its own time and closes at its run's end (a repaint's wipe, a hinged piece's swing)
+      if(now-R.runStart<=rl){var tq=now-R.runStart,rp=r.o.part==="repaint"?+r.o.wipe_s||0:r.o.part==="hinged"?+r.o.dur_s||0:0;st.run=Math.max(0,Math.min(1,tq/rl));st.env=rp>0?Math.max(0,Math.min(1,tq/rp,(rl-tq)/Math.min(rp,0.6))):1;st.t=tq;WORLD.busy=true}return}
     // the told place's spotlight: the loops outside it pause, one quiet loop inside it plays
     if(spot&&trig!=="focus"){if(!o.p||o.p.id!==T.id){st.on=false;st.paused="outside the told place";return}if(!lifeShowcase(r)&&++inside>1){st.on=false;st.paused="one loop inside the told place";return}}
     if(!st.on||still||trig!=="every")return;var rl=lifeRunLen(o,r);if(now-R.runStart<=rl){loops++;st.run=Math.max(0,Math.min(1,(now-R.runStart)/rl));st.env=1;st.t=now-R.runStart}});
@@ -114,7 +115,7 @@ function lifeDraw(e,now,layer){if(!prefOf("life"))return;if(!LIFE.img){LIFE.img=
     if(layer==="under"){if(k==="repaint")lifeRepaint(e,s,sh);if(k==="flat")lifeFlat(e,s,sh);if(s.env>0&&s.on){if(k==="flow")lifeFlow(e,s,now);if(k==="video")lifeVideo(e,s,now);if(k==="layers")lifeLayers(e,s)}}
     else{if(k==="hinged")lifeHinged(e,s,sh);if(k==="agent")lifeAgent(e,s,sh);if(k==="particles")lifeParticles(e,s,sh);if(k==="guest")lifeGuest(e,s);if(k==="sound"&&s.env>0&&s.on)lifeSound(e,s)}});
   if(layer!=="under")lifeHostsFrame(e,layer)}
-var LIFE_LOOKS={night:"brightness(0.5) saturate(0.7) contrast(1.1)",cartoon:"saturate(2.2) contrast(1.5) brightness(1.05)",then:"sepia(0.85) contrast(1.15) brightness(0.95)",
+var LIFE_LOOKS={colour:"sepia(0.6) saturate(1.9) hue-rotate(-14deg) brightness(1.06)",night:"brightness(0.5) saturate(0.7) contrast(1.1)",cartoon:"saturate(2.2) contrast(1.5) brightness(1.05)",then:"sepia(0.85) contrast(1.15) brightness(0.95)",
   /* round P10.8: golden light (the show's end on the palace): warmer and brighter, never darker */
   golden:"sepia(0.3) saturate(1.3) brightness(1.18)"};
 /* the art's colours (Color32) */
@@ -124,7 +125,11 @@ var LIFE_ART={night:[25,40,100],glow:[255,200,110],glowEnd:[255,160,60],warm:[24
 function lifeRepaint(e,s,sh){if(s.env<=0||!LIFE.img.complete)return;var g=sh?wallShape(sh,e.pl.pxcm):null,B0=!sh&&lifeBox(s.o);
   // round P10.8: a repaint placed on a named part's box (the palace in light) repaints that box
   if(B0)g={closed:true,pts:[[B0.x0,B0.y0],[B0.x1,B0.y0],[B0.x1,B0.y1],[B0.x0,B0.y1]]};if(!g||!g.closed)return;var v=s.r.o,pl=e.pl,o=worldOff("repaint",e),x=o.getContext("2d");
-  x.setTransform.apply(x,e.base);x.filter=LIFE_LOOKS[v.look]||"none";x.drawImage(LIFE.img,0,0,pl.w,pl.h);x.filter="none";
+  // round P10.9 (study _4.4 §4.1: Repaint takes a picture): the use's picture record over its box when it plays (world/wall-hosts.js's
+  // ladder: the file, else this look's code repaint, its twin), labelled; the reveal the same
+  var rec=whRec(s.o),rg=rec&&rec.kind==="picture"?whRung(s,rec):null,I=rg&&rg.rung==="file"?whImg(rec.file):null,fb=rec&&rec.fits&&rec.fits.box;s.host=rg?rg.rung:"code";
+  x.setTransform.apply(x,e.base);if(I&&I.ok&&fb){x.clearRect(-1e4,-1e4,2e4,2e4);x.drawImage(I.im,fb[0],fb[1],fb[2]-fb[0],fb[3]-fb[1]);WH.labels[s.o.u.id]={rec:rec.id,box:{x0:fb[0],y0:fb[1],x1:fb[2],y1:fb[3]}}}
+  else{x.filter=LIFE_LOOKS[v.look]||"none";x.drawImage(LIFE.img,0,0,pl.w,pl.h);x.filter="none"}
   if(v.look==="golden"){x.globalCompositeOperation="source-atop";x.fillStyle=c32(LIFE_ART.warm,0.22);x.fillRect(0,0,pl.w,pl.h);x.globalCompositeOperation="source-over"}
   if(v.look==="night"){x.globalCompositeOperation="source-atop";x.fillStyle=c32(LIFE_ART.night,0.38);x.fillRect(0,0,pl.w,pl.h);x.globalCompositeOperation="lighter";
     s.o.p.world.shapes.filter(function(q){return q.type==="points"}).forEach(function(W){W.knots.forEach(function(q){var gr=x.createRadialGradient(q.x,q.y,0,q.x,q.y,9);gr.addColorStop(0,c32(LIFE_ART.glow,0.95));gr.addColorStop(1,c32(LIFE_ART.glowEnd,0));x.fillStyle=gr;x.fillRect(q.x-10,q.y-10,20,20)})});
@@ -133,8 +138,12 @@ function lifeRepaint(e,s,sh){if(s.env<=0||!LIFE.img.complete)return;var g=sh?wal
   if(s.env<1&&v.reveal==="brush"){var rows=5,hh=(b.y1-b.y0)/rows,P=[];for(var i=0;i<=rows;i++){var y=b.y0+hh*(i+0.5),l=i%2?b.x1+8:b.x0-8,rr=i%2?b.x0-8:b.x1+8;P.push([l,y],[rr,y+hh*0.35])}
     var part=wallSlice(P,0,P.length-1,s.env);x.globalCompositeOperation="destination-in";x.lineWidth=hh*1.5;x.lineCap="round";x.lineJoin="round";x.strokeStyle=c32(WALL_ART.black,1);
     if(part.length>1)x.stroke(wallPath(part,false));else x.clearRect(-1e4,-1e4,2e4,2e4)}
+  // round P10.9: the reveal along the tile grid: half-tile cells from the ground up, each row left to right (the colour comes back tile
+  // by tile; Unity: a per-cell threshold in the repaint's Shader Graph)
+  else if(s.env<1&&v.reveal==="grid"){var Tg=D.wall.tiles||{cm:14,ox:0,oy:0},gg=Tg.cm*pl.pxcm/2,cells=[];for(var cy=Tg.oy+Math.floor((b.y1-0.01-Tg.oy)/gg)*gg;cy+gg>b.y0;cy-=gg)for(var cx=Tg.ox+Math.floor((b.x0-Tg.ox)/gg)*gg;cx<b.x1;cx+=gg)cells.push([cx,cy]);
+    var nn=Math.ceil(s.env*cells.length);x.globalCompositeOperation="destination-in";x.fillStyle=c32(WALL_ART.black,1);x.beginPath();cells.slice(0,nn).forEach(function(q){x.rect(q[0],q[1],gg,gg)});if(nn>0)x.fill();else x.clearRect(-1e4,-1e4,2e4,2e4)}
   else if(s.env<1){var wx=b.x0+(b.x1-b.x0+20)*s.env,gw=x.createLinearGradient(wx-20,0,wx,0);gw.addColorStop(0,c32(WALL_ART.black,1));gw.addColorStop(1,c32(WALL_ART.black,0));x.globalCompositeOperation="destination-in";x.fillStyle=gw;x.fillRect(b.x0-30,b.y0-30,b.x1-b.x0+60,b.y1-b.y0+60)}
-  var c=e.ctx;c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=Math.min(1,v.strength);c.drawImage(o,0,0);c.restore()}
+  var c=e.ctx;if(!o.width||!o.height)return;c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=Math.min(1,v.strength);c.drawImage(o,0,0);c.restore()}
 function lifeFlat(e,s,sh){if(!sh||s.env<=0)return;var c=e.ctx,v=s.r.o,b=wallBox(sh.knots.map(function(q){return[q.x,q.y]})),w=b.x1-b.x0,hh=b.y1-b.y0,t=(s.still?0:s.t)*v.speed,amp=v.amp_cm*e.pl.pxcm*0.6;
   c.save();c.globalAlpha=s.env;c.beginPath();c.rect(b.x0,b.y0,w,hh);c.clip();
   if(v.cover){var gr=c.createRadialGradient(b.x0+w*.6,b.y0+hh*.4,1,b.x0+w*.6,b.y0+hh*.4,hh);gr.addColorStop(0,c32(LIFE_ART.warm,1));gr.addColorStop(1,c32(LIFE_ART.deep,1));c.fillStyle=gr;c.fillRect(b.x0,b.y0,w,hh)}
@@ -143,7 +152,13 @@ function lifeFlat(e,s,sh){if(!sh||s.env<=0)return;var c=e.ctx,v=s.r.o,b=wallBox(
   c.strokeStyle=c32(LIFE_ART.fold,0.35);c.lineWidth=0.6;for(var k=1;k<=3;k++){c.beginPath();for(var j=0;j<=12;j++){var yy=b.y0+hh*j/12,xx=b.x0+(edge(yy)-b.x0)*k/4;j?c.lineTo(xx,yy):c.moveTo(xx,yy)}c.stroke()}
   c.restore();c.save();c.strokeStyle=c32(LIFE_ART.frame,0.8);c.lineWidth=0.8;c.strokeRect(b.x0,b.y0,w,hh);c.restore()}
 function lifeHinged(e,s,sh){if(!sh)return;var open=s.env;if(open<=0.001)return;var c=e.ctx,v=s.r.o,b=wallBox(sh.knots.map(function(q){return[q.x,q.y]})),w=b.x1-b.x0,hh=b.y1-b.y0,cy=(b.y0+b.y1)/2,a=open*v.angle_deg*Math.PI/180;
-  c.save();if(v.interior){var gr=c.createRadialGradient(b.x0+w/2,b.y0+hh*.55,1,b.x0+w/2,b.y0+hh*.55,hh*.8);gr.addColorStop(0,c32(LIFE_ART.lit,0.95*open));gr.addColorStop(1,c32(LIFE_ART.dark,1));c.fillStyle=gr}else c.fillStyle=c32(LIFE_ART.dark,1);
+  // round P10.9 (call 174 d): a cover record under the door (Hinged panel takes a picture: the plain wall where the door was, H6's draft),
+  // a grain pass from the wall's own glaze beside it hiding its outline; the opening then only inside the door's own shape
+  var cov=whRec(s.o),cg=cov&&cov.role==="cover"?whRung(s,cov):null,CI=cg&&cg.rung==="file"?whImg(cov.file):null,cb=cov&&cov.fits&&cov.fits.box;s.host=cg?cg.rung:"code";
+  c.save();if(CI&&CI.ok&&cb){var cw=cb[2]-cb[0],ch=cb[3]-cb[1];c.drawImage(CI.im,cb[0],cb[1],cw,ch);if(LIFE.img.complete&&(cov.format||{}).grain){c.globalCompositeOperation="soft-light";c.globalAlpha=0.7;
+      c.drawImage(LIFE.img,(cb[0]-cw*1.1)/e.pl.w*LIFE.img.naturalWidth,cb[1]/e.pl.h*LIFE.img.naturalHeight,cw/e.pl.w*LIFE.img.naturalWidth,ch/e.pl.h*LIFE.img.naturalHeight,cb[0],cb[1],cw,ch);c.globalCompositeOperation="source-over";c.globalAlpha=1}
+    WH.labels[s.o.u.id]={rec:cov.id,box:{x0:cb[0],y0:cb[1],x1:cb[2],y1:cb[3]}};c.beginPath();c.rect(b.x0,b.y0,w,hh);c.clip(wallPath(sh.knots.map(function(q){return[q.x,q.y]}),true))}
+  if(v.interior){var gr=c.createRadialGradient(b.x0+w/2,b.y0+hh*.55,1,b.x0+w/2,b.y0+hh*.55,hh*.8);gr.addColorStop(0,c32(LIFE_ART.lit,0.95*open));gr.addColorStop(1,c32(LIFE_ART.dark,1));c.fillStyle=gr}else c.fillStyle=c32(LIFE_ART.dark,1);
   c.fillRect(b.x0,b.y0,w,hh);var hw=w/2,N=10,cosA=Math.cos(a),grow=1+0.22*Math.sin(a);
   [-1,1].forEach(function(side){var hinge=side<0?b.x0:b.x1;for(var i=0;i<N;i++){var u0=i/N,u1=(i+1)/N,k=1+(grow-1)*(u0+u1)/2,x0=side<0?hinge+hw*cosA*u0:hinge-hw*cosA*u0,x1=side<0?hinge+hw*cosA*u1:hinge-hw*cosA*u1,
     dx=Math.min(x0,x1),dw=Math.abs(x1-x0)+0.35,dh=hh*k,sx=side<0?b.x0+hw*u0:b.x1-hw*u1;
@@ -151,7 +166,7 @@ function lifeHinged(e,s,sh){if(!sh)return;var open=s.env;if(open<=0.001)return;v
     else{c.fillStyle=c32(LIFE_ART.wood,1);c.fillRect(dx,cy-dh/2,dw,dh)}c.fillStyle=c32(WALL_ART.black,0.4*Math.sin(a)*(0.5+0.5*(u0+u1)/2));c.fillRect(dx,cy-dh/2,dw,dh)}});
   c.restore()}
 function lifeAgent(e,s,sh){if(s.run<0)return;var B=!sh&&lifeBox(s.o),pp=(s.o.u.placement||{}).path,P=sh?wallShape(sh,e.pl.pxcm).pts:pp?pp:B?[[B.x0,B.y1],[B.x1,B.y1]]:[];if(P.length<2)return;var c=e.ctx,v=s.r.o,still=s.still,run=still?0.5:s.run,q=wallPointAt(P,wallLen(P)*run),sz=v.size_cm*e.pl.pxcm,dir=q.tx>=0?1:-1,fade=still?1:Math.max(0,Math.min(1,Math.min(run,1-run)*10));
-  var w=sz*1.7,hg=v.sprite==="ship"?sz*1.5:sz*0.95,av=lifeAvoid(s),ak=av.length?lifeAvoidK({x0:q.x-w/2,y0:q.y-hg-1,x1:q.x+w/2,y1:q.y},av):1;LIFE.drawn[s.o.u.id]={x0:q.x-w/2,y0:q.y-hg-1,x1:q.x+w/2,y1:q.y,a:fade*ak,at:performance.now()};
+  var w=sz*1.7,hg=v.sprite==="ship"?sz*1.5:sz*0.95,av=lifeAvoid(s),ak=av.length?lifeAvoidK({x0:q.x-w/2,y0:q.y-hg-1,x1:q.x+w/2,y1:q.y},av):1;LIFE.drawn[s.o.u.id]={x0:q.x-w/2,y0:q.y-hg-1,x1:q.x+w/2,y1:q.y,a:fade*ak,at:performance.now(),av:av};
   if(fade*ak<=0.01)return;
   whSheetCover(e,s,fade*ak);
   c.save();c.globalAlpha=fade*ak;c.translate(q.x,q.y);c.scale(dir,1);c.shadowColor=c32(WALL_ART.black,0.45);c.shadowBlur=3*e.dpr;

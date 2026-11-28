@@ -1,76 +1,71 @@
-# Plan tracker: Lab round P10.8 (The wall comes alive: moments 6.3, E2 the show, E4 b the window glows, E5 the sound walk; calls 115, 170; study `_4.5` §4 (E) E2, E4 b, E5, §5.1, §5.3)
+# Plan tracker: Lab round P10.9 (The city through time, and the show for everyone; calls 118 Q8, 173, 174; study `_4.5` §4 (E) E3, E2; `_4.4` §4)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- P10.8". Scratch: `...scratchpad\p108\` (print `p108\cap\alive.png`). One heavy run at a
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- P10.9". Scratch: `...scratchpad\p109\` (print `p109\cap\time.png`). One heavy run at a
 time (the `HEAVY_RUNNING` lock, free memory > 3 GB, CPU < 40 %). No git writes. 8642 stays up. Do not touch `hero/`. New voice lines registered
-only. No self-test, no FULL or core tier. No size or performance work. No paid media.
+only. No self-test, no FULL or core tier. No size or performance work. No paid media. Build at 0 at the start (p109/build0.txt).
+
+## The show's flow (analysed first, brief 2)
+- **The offer** (the route's finale at Quick 45 s, Classic 75 s, Deep 90 s; or the ✦ menu): Azu's line with the length, then ONE tap starts it:
+  the first time this visit, the chips are the two ways, "On your phone, like a film" · "On the wall", plus "Not now"; once a way is
+  picked (remembered for the visit, `sgMem().showWay`), the chips are "Show me" · "Not now". Without the camera only the film exists (no ask).
+  Not now closes it (the show stays in the ✦ menu; the one pace never offers it again this visit).
+- **The film** (Unity: RestView's quad + a Cinemachine camera per shot on the WallMoment Timeline, blends between shots): the rest view opens
+  on the whole wall (letterboxed), then glides to each shot as its parts start (the same shots as the aim), and ends on the palace; Reduce
+  Motion cuts; the phone can be lowered (the film ignores the pose); the camera pose comes back at the end.
+- **On the wall** (Unity: AR Foundation's live camera; the good spot from the tracked pose and the frustum; the aim a UI Toolkit reticle at
+  `Camera.WorldToScreenPoint` of the shot's anchor; the arrow the pointers' edge arrow): first the good spot: Azu asks to step back and to
+  the side, a meter shows how much of the show's span is in view (target 70 %) and which way to step; at the spot (or "Start here") the
+  show starts. During it the aim target (a pilot's sight) sits on the shot's middle, an arrow at the edge when it is off the screen, Azu
+  points; a shot the visitor misses is logged, never replayed.
+- **The tour's strategic end:** the planner's soft rule (the finale is a show): among near-equal orders, end at a far end of the stops
+  (`ROUTE_FLEX.show_end`, a small weight; pins, kept order, a jump and blocked stops always win).
 
 ## Where it lives (decisions)
-- **The moments' pure rules** (`world/moment-plan.js`, new, after wall-moments.js; also run by `tools/effects_check.js` and the Node test;
-  Unity PROPOSED `WallMomentDefinition`, `WallMomentRule`, `DuskRule`, plain C#): `D.wall.moments` (The wall comes alive: its parts
-  `{use, at_s}` in time order, its lengths Quick 45 / Classic 75 / Deep 90, its four stills, its words; Dusk: automatic from the regions with
-  the role Window or door), `MOMENT_RULES`, `momentAuto(uses)` (6.3's first row: every use that points at the content, left to right),
-  `momentPlan(m, ctx)` (the parts in time order at this length, never sped up; Calm's 4 stills cross-faded, Reduce Motion's stills; Fun's
-  beats Azu conducts; Expert's end line), `duskPlan(windows, ctx)` (one by one left to right, under 3 light changes a second; Calm all at
-  once; RM a still), `momentProblems` (the build check: order, the uses exist, the cost alone within the budget, four stills, lengths).
-- **The one pace** (`world/suggest-plan.js` `offerPace` kind "show"): one show a visit, none within 10 min of another show or scene, never
-  two shows in a row (OFFER_PACE.show_gap_min, show_max).
-- **The show and Dusk on the wall** (`world/wall-show.js` + `.css`, new, after wall-scene.js; Unity `WallMoment` a Timeline firing EffectUses;
-  Dusk region materials with an emissive tint): run through the scene frame (`world/wall-scene.js` generalised: a scene of kind show / dusk,
-  an offer without a notice, an end line, `then` at its end, the Skip bar outside a tour); fires its parts through `lifeFire` (`world/wall-life.js`
-  LIFE.show: the show's uses play together, every other use waits); Classic's and Deep's finale (`route.afterStop`), the welcome's Watch the
-  wall, the ✦ menu; Calm's stills; Fun's conductor; the glows. Editor: Experiences › 6.3 Moments (a list node: Automatic first, the show,
-  Dusk; each moment's parts in place).
-- **The sound walk** (`world/sound-walk.js`, new; weights pure in `world/zone-plan.js` `walkWeights`; Unity AudioSources per section,
-  spatialBlend 1): each section's sound (`D.wall.zones[].sound`) crossfaded by `visitorAlongWall()`, under Azu's voice; Calm low; Sounds Off
-  silent; captions "[bells]". Editor: Places › 3.2 Zones › a section › Its sound (in place, through `zone.rows`). Missing sounds: job cards.
-- **Region roles** (`world/places.js` `REGION_ROLES`, a shape's `role`; Editor Places › 3.3.2 › its shapes' Role, part `pl:shapes`).
-- **The answers:** (a) `routeReduce` insert forces the added place next; (b) the article per name and language (Castle Hill / A Colina do
-  Castelo; the copies' names); (c) the ambient look uses the central band (`routeBandPick`).
+- `world/time-plan.js` (new, pure, Node-testable; Unity PROPOSED `WallSceneActs`, `ActsRule`, `TimeSliderRule`): E3's acts on the quake
+  scene (`sc.acts`: c. 1700 · the earthquake · the rebuilding · today, each its seconds per visit length, its forms, its still, its record and
+  label), `actsPlan(sc, quakePlan, ctx)` (act 1 first, the quake's parts shifted after it, acts 3-4 on the palace's region; Quick acts 1-3 in
+  40 s; Calm / Reduce Motion four stills, one an act), `TIME_STOPS` / `timeAt(v)` (the slider's four stops, continuous), `actsProblems`.
+- `world/wall-acts.js` + `.css` (new): the acts drawn as region patches (act 3: the tinted repaint revealed along the tile grid with the
+  arcades rising; act 4: a crossfade to today's look; a picture record when one plays), the act's label in the top bar (Reconstruction ·
+  AI / Reconstruction / the photo's credit), the acts' lines, the time slider after the scene (phase `slider`), the Editor's Acts rows on
+  Places › 3.1 › On the wall › the scene (in place). `world/wall-scene.js`: the frame's hooks only (the plan through `wsPlan`, the
+  rebuilding at act 3, the slider phase).
+- `world/moment-plan.js`: `showShots`, `filmPath`, `spotGuide`, `MOMENT_RULES` additions (pure). `world/show-watch.js` + `.css` (new): the two
+  ways (the offer's chips, the film, the good spot, the aim target and arrow, the lines). `world/wall-show.js`: Quick's finale, Not now.
+- `world/route-plan.js`: `routeEndCost` (the soft rule); `world/wall-route.js` `rtCtx` passes the ends when the finale is a show.
+- `core/media.js`: MEDIA_SOURCES in the library-first order, each kind's sources in that order, Stock the default where the kind has it;
+  the heroes' draft records (`labDraft`: a draft the prototype plays, call 174 d) and `mediaRung`'s prototype rule.
+- `world/wall-life.js` / `wall-hosts.js`: the Repaint host plays a picture record with the grid reveal; the Hinged host lays a cover
+  record under the door (with the grain pass); `world/places.js`: rp3 gets the quay's living take, new uses rp6 (the palace in colour) and
+  tw4 (the door opens).
+- `world/time-scenes.js` (new, Lab only): ct_acts, ws_film, ws_ar, ws_quick, hero_wall. Tests: `tests/test14b.js` (Node, MUTATE), `tests/test14c.js`.
 
-## Steps (brief order: 5, 1, 2, 3, 4, 6, 7, the FULL fold-ins, then the tests)
-- [x] 5 the answers (a) (b) (c)
-- [x] 1 moment-plan.js + 6.3 (list node, parts in place) + lifeFire show mode + cue "In a moment" + the budget alone
-- [x] 2 E2 the show (scene frame generalised; finale via route.finale; Watch the wall; ✦; Calm / RM / Fun / Expert / Quick)
-- [x] 3 E4 b Dusk (roles, glows, grade)
-- [x] 4 E5 the sound walk (sections' sounds, crossfade, captions, job cards, Zones rows)
-- [x] 6 new lines registered (EN, PT, Fun, Expert)
-- [x] 7 What next?'s For you eyebrow (built; to look at in the print)
-- [x] FULL fold-ins touched by this round (names: test12f, 12j, 12g's name, 12e, 13h's regex; test8u's count; test12s's price); the rest handed off below
-- [x] tests: Node test13z (MUTATE), scenes wl_show wl_calm wl_glow wl_walk, feature file test14a x2 + MUTATE, the green-alone list (batch1; batch2 reruns)
-- [x] print p108/cap/alive.png; docs (PROTOTYPE_STRUCTURE, STATE_MAP, tests/README); merge plan item 171; report
+## Steps (brief order: 2 (flow first), 1, 3, 5, 4, then the tests)
+- [x] 2 the show for everyone: pure rules, show-watch.js, Not now, Quick's finale, the strategic end (built; scenes being probed)
+- [x] 1 E3: time-plan.js, wall-acts.js, the frame's hooks, the slider, Editor Acts, Make media's source order (built)
+- [x] 3 the heroes' drafts: the quay plays draft b's finished MP4 as it is (no H.264 encoder on this PC for take 3's finish: imageio-ffmpeg absent, Playwright's ffmpeg has no libx264); cover patch + grain (tw4); palace colour take 2 (rp6); H7 read: acts 3-4 play its picks
+- [x] 5 new lines registered (EN, PT; words.js + voice.lines in wall-acts.js, show-watch.js, wall-show.js)
+- [x] 4 fold-ins: a tap frees a scene's voice; test12j real, fixed (tour demos face the place), green alone; test13b green alone (scroll to the tour row, clock topped up); test12r's quake crash gone in 4 runs, its console tw_spot / tw_word red inside the file (handed off); test12g, test13h stale (handed off); test12s moved (the drafts' credits fixed)
+- [x] tests: test14b ALL PASS + 8 MUTATEs red; test14c run 2 ALL PASS (run 1: one selector fixed) + 6 MUTATEs red; green alone: test12q (moved), 14a, 8u (moved), 13z, 13y, 13x, 13u, 12s (moved), 11y, 8q; reds: 12r, 13b (batch2 reruns)
+- [x] print p109/cap/time.png (five looks, 13 phone states, the Editor's Acts and How to watch); docs (PROTOTYPE_STRUCTURE, STATE_MAP, tests/README); merge plan item 175; final: test14c green a third and fourth time (test14c_c, _e), build at 0 (build11), no strays; report sent
 
 ## Notes
-- Built (build at 0): route-plan.js insert forces next; places.js / long-wall.js names (Castle Hill, the copies' articles); route-ambient.js
-  ambLookedAt (the band); core/effects.js cue "moment", looks wl_walkers, wl_golden, the ambient budget leaves moment uses out; places.js
-  uses tw3 dc2 sq1 rp5, shape_6 The square, shapes' role, REGION_ROLES; wall-life.js LIFE.show + lifeFire(id,why,o), walkers, golden,
-  a repaint on a part's box; moment-plan.js (new); suggest-plan.js offerPace "show" + paceAfter played; wall-scene.js frame generalised
-  (sceneOffer o, sceneShow, scene.play / frame / end, then, end line, the free Skip bar, ui.wt guards); wall-route.js route.finale;
-  wall-show.js (new); zones.js ZONE_SOUNDS_LAB + zone.rows; long-wall.js sounds; zone-plan.js walkWeights, walkGain; sound-walk.js + .css
-  (new); make.js job numbering; words.js 6 words + Expert cells; tree.js 6.3 list, 3.3.2 built part pl:shapes, 3.2's TODO gone;
-  world-rows.js pl:shapes; suggest-moments.js + tour-end.css For you eyebrow; tools/effects_check.js momentProblems; build.py modules.
-- Probes (p108/out_probe*.txt): the show fires its 9 parts in order; the finale offered at the route's end (Expert line, Show me / Just tell
-  me), Skip -> the end line; Quick 45 s plan; Calm 4 stills; Fun beats; the menu lists both moments; Dusk lights left to right; the walk
-  crossfades, the caption shows, Sounds Off silent. Tests updated for call 170 b: test12f, 12j, 12g, 12e, 13h (names); sg_stop (next).
+- Build at 0 (p109/build0.txt, then build6). New: world/time-plan.js, wall-acts.js(+css), show-watch.js(+css), time-scenes.js, tests/test14b.js.
+  Changed: wall-scene.js (wsPlan, scene.acts, wsRebuildStart, scene.after, ws.chips, ws.topLabel, hold, Not now), wall-show.js (Quick
+  finale, ask, How to watch rows), moment-plan.js (shots, film, spot), route-plan.js (soft end rule), wall-route.js (rtCtx ends),
+  wall.js / main.js (cam.zoomRange), wall-life.js (repaint file + grid reveal, hinged cover + grain, cued transitions ramp), effects.js
+  (wl_colour), places.js (rp3 media, rp6, tw4), media.js (MEDIA_PROTOTYPE + labDraft, source order, 8 records), make.js (sources),
+  words.js (24 words + Expert cells), moment-scenes.js (wmsSetup keeps the film), effects_check.js (actsProblems), build.py.
+- test14b ALL PASS; its 8 MUTATEs each red (2-3 checks).
+- H7 READY.json read (12:43): act 3 = h7_act3_ai_take1 (Reconstruction · AI), its library pick h7_act3_vista the other choice; act 4 =
+  h7_act4_today (photo, CC BY 4.0, credit shown).
 
-- The developer's two additions (the Architect, mid-round): E5 plays H6's beds (`h6_bed_river` +20 dB, `h6_bed_market` +12 dB, Drafts,
-  Web Audio loops; read from hero/H6, never edited); MEDIA_PRICES' ElevenLabs SFX row 11 credits a second (checked 2026-11-28); the tours'
-  music on by default (the Explorer track at 75 %, ducked under Azu; the visitor's pick wins). test9o, test11e, test12s, test14a updated.
-- batch1 (09:42-10:40): test14a twice ALL PASS; its MUTATEs fire, finale, calm, glow, walk each red; test13z ALL PASS (its 6 MUTATEs red);
-  green alone: test13y, 13x, 13w, 13u, 13l, 12s, 11y, 8q, 12e, 13e. Red, fixed and rerun in batch2: test12r (a scene's wsSay wrote ui.wt
-  outside a tour), test13d (the same: Watch the wall's show), test13b (a finale offer outlived its route: now ended with it), test12f,
-  test12j (stale names), test12t (job numbering: the walk's jobs gone now H6's beds play). test12q: the dust's sound 1.3 s late (tolerance
-  1.2): rerun alone. test12g [inplace] and test13h [roles] [editor]: checks of other rounds' features (the tags and Shown; P10.7g's asks,
-  6.2's games): handed off.
-- batch2-4 (10:44-11:46, each file alone): test14a c and d ALL PASS (after the additions); test12t, 12f, 9o, 11e, 13d, 12q ALL PASS;
-  test13b: wt_lead PASSES (the palace in the central band, the ambient offer after 12.3 s; the scene starts the visit's memory again),
-  its later "Cannot read properties of null (reading 'state')" remains (the null state of item 169: open); test12r: tw_spot's tram shown
-  inside the palace's box in 1 frame of 9 and tw_word's "On tap's Tour was not there" (once): flaky under load, its quake part green
-  alone in a debug run; test12j [matrix] (two 4.3 rows' rings out of view: the tags and Shown group, handed off); test12g [inplace] and
-  test13h [roles] [editor]: other rounds' features, handed off. Round done; report sent.
-## FULL fold-ins handed off by P10.7g (each still to do unless ticked above)
+## FULL fold-ins handed off (P10.7g, P10.8, P10.9; each still to do)
+- P10.9's: test12r [scenes] tw_spot (As is, the tram) and tw_word inside the file; test12g [inplace] (the tags became importance numbers: the test's Deep only); test13h [roles] [editor] (Exploring together's ask moved, P10.7g).
 - test10m [every] [keep]x3 (a complete stand-in set as test10q / test9x); test10n [offer] [composed]; test11n (108 shipped empty cells:
   fill them, or count relative to the base); test10y [todo] (node 6.2: the TODO lines the test expects); test12b (POINTS.square.card.3.c.events.3
   and 4 have an empty media ref: name a record); test9b (its header says no network, the live answer is a real MP3); the tags and Shown
   (test11s, test11t, test12g, test8l, test11u); routes and the strip (test12x, test12z, test13b, test8p, test12r); the tour's words and minutes
   (test9t x6, test9u x2: the articles change [article]); test10x, test10h, test12m, test9s, test9i, test8n, test11q, test11v; test11l
   (re-baseline only if explained). Flaky (P10.8 makes their waits deterministic): test13y ask_quiz, test9da's drag and Compact.
+  P10.8's: test12j [matrix], test12g [inplace], test13h [roles] [editor] (decide stale or real).

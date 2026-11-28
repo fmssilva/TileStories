@@ -80,7 +80,7 @@ ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest
   var b=t.closest("[data-main]");if(!b)return;e.stopPropagation();var k=b.dataset.main;
   if(k==="filter"){feedback("tap");mainOpenSearch()}
   else if(k==="voice"){findReset();openOverlay("ask");renderPhone(true);emit("view.opened","the search's voice")}
-  else if(k==="zin"||k==="zout"){ui.camZoom=Math.max(1,Math.min(3.2,ui.camZoom*(k==="zin"?1.25:0.8)));emit("phone.moved");camPaint();camLayer()}
+  else if(k==="zin"||k==="zout"){ui.camZoom=camZoomClamp(ui.camZoom*(k==="zin"?1.25:0.8));emit("phone.moved");camPaint();camLayer()}
   else if(k==="map"){var r=b.getBoundingClientRect();mainLookAt((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);renderPhone(false)}},true);
 
 /* ----- Lab only: the preview bar's Phone · Scene switch (LAB.screen) ----- */

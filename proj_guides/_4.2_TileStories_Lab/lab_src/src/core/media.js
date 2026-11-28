@@ -146,6 +146,57 @@ D.media=[
     files:{lab:"hero/H6/sound_market_1.mp3",unity:"hero/H6/sound_market_1.mp3"},format:{s:20,loop:true,gain_db:12},fits:{wall:"lisbon_1755",part:"palace_front",box:[280,280,500,390],pan:"hrtf"},
     make:{how:"generate",tool:"ElevenLabs Sound Effects",model:"eleven_text_to_sound_v3",version:"3",prompt:"a quiet 18th-century market murmur, far away, no clear words",takes:3,picked:1,cost:{usd:0,credits:660},when:"2026-11",steps:["loop on","seam check"]},inputRights:"own",
     source:{by:"Generated for TileStories",from:"ElevenLabs Sound Effects",url:""},licence:"ElevenLabs terms (to be checked for commercial use)",credit:T("Sound effects: ElevenLabs","Efeitos sonoros: ElevenLabs")}),
+  /* round P10.9 (call 174 d: the prototype's media are drafts only, picked for the effect's wow; labDraft: a Draft the prototype plays on
+     the wall, never a shipped build, mediaRung): the heroes' drafts on the wall. H4: the living quay, draft b's finished preview as it is (take 2:
+     palette lock, motion mask, grout, ping-pong; the 720p take 3 waits for a finish: no H.264 encoder on this PC), on the River's
+     Living panel (rp3), labelled Animated with AI. H6: the church door's cover patch (take 3) under the Twin-tower church's door, a grain
+     pass in code hiding its outline (tw4); the palace in colour (take 2: a domed palace pasted in, the most striking) revealed along the
+     tile grid by the Repaint host (rp6), Reconstruction · AI */
+  mRec({id:"h4_quay_living",kind:"video",role:"living",name:"The quay, living (Gemini Omni, a draft: take 2, finished, ping-pong)",file:"hero/H4/quay_living_draft_stacked.mp4",size:478271,home:"pois/ribeira_palace",tier:"full",review:"draft",labDraft:true,moves:true,still:"media:h4_quay_still",
+    files:{lab:"hero/H4/quay_living_draft_stacked.mp4",unity:"hero/H4/quay_living_draft_stacked.mp4"},format:{codec:"h264-stacked-alpha",w:1280,h:376,fps:24,s:11.92,loop:"pingpong"},
+    fits:{wall:"lisbon_1755",box:[190,380,400,441.5],frame0:true,feather_cm:2,grout:true,palette:"panel"},fallback:"look:wl_flow_river",
+    make:{how:"generate",tool:"Gemini API",model:"gemini-omni-1.2-flash",version:"001",inputs:["media:wall_source_commons"],prompt:"study 6's prompt + two holding sentences (hero/H4/READY.json prompt_c_adds)",takes:3,picked:2,cost:{usd:1.1765},when:"2026-11",
+      steps:["360p drafts","palette lock","frame 0 = the wall","motion mask","grout","ping-pong","stacked alpha"]},inputRights:"prototype",
+    source:{by:"Generated for TileStories from Vitor Oliveira's photo",from:"Gemini API",url:""},licence:"The project's own (an AI draft from a CC BY-SA 2.0 photo, credited)",credit:T("Animated with Gemini · photo: Vitor Oliveira, CC BY-SA 2.0","Animado com Gemini · foto: Vitor Oliveira, CC BY-SA 2.0"),evidence:{kind:"record"}}),
+  mRec({id:"h4_quay_still",kind:"picture",name:"The quay at rest (H4's still: frame 0, the wall)",file:"hero/H4/quay_living_draft_first.png",size:967014,home:"pois/ribeira_palace",tier:"full",review:"draft",labDraft:true,
+    make:{how:"code",tool:"the living quay's frame 0",when:"2026-11"},inputRights:"prototype",source:{by:"TileStories, from Vitor Oliveira's photo",from:"Wikimedia Commons",url:""},licence:"The project's own, from a CC BY-SA 2.0 photo (credited)",credit:T("TileStories · photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons","TileStories · foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons")}),
+  mRec({id:"h6_door_cover",kind:"picture",role:"cover",name:"The church door's cover patch (plain wall, a draft: take 3)",file:"hero/H6/door_cover.png",size:23508,home:"_wall",tier:"full",review:"draft",labDraft:true,
+    files:{lab:"hero/H6/door_cover.png"},format:{w:88,h:128,px_per_unit:4,grain:true},fits:{wall:"lisbon_1755",box:[523,332,545,364]},
+    make:{how:"generate",tool:"Gemini API",model:"gemini-nano-banana-2.1",version:"2.1",inputs:["media:wall_source_commons"],takes:4,picked:3,cost:{usd:0.1605},when:"2026-11",steps:["ECC align","colour map onto the wall","cut to the door + 3 Lab px, feathered","the grain pass in code (the wall's own glaze over it)"]},inputRights:"prototype",
+    source:{by:"Generated for TileStories from Vitor Oliveira's photo",from:"Gemini API",url:""},licence:"The project's own (an AI draft from a CC BY-SA 2.0 photo, credited)",credit:T("Restored with Gemini · photo: Vitor Oliveira, CC BY-SA 2.0","Restaurado com Gemini · foto: Vitor Oliveira, CC BY-SA 2.0"),
+    evidence:{kind:"reconstruction",sure:"medium",how:T("Restored infill: plain wall drawn where the door is, so the door can open; it is labelled as restored.","Preenchimento restaurado: parede lisa desenhada onde está a porta, para que a porta possa abrir; está marcado como restaurado.")}}),
+  mRec({id:"h6_palace_colour",kind:"picture",role:"repaint",name:"The palace in colour (a reconstruction, a draft: take 2)",file:"hero/H6/takes/colour_take2.jpg",size:1063362,home:"pois/ribeira_palace",tier:"full",review:"draft",labDraft:true,
+    files:{lab:"hero/H6/takes/colour_take2.jpg"},format:{w:2752,h:1536,reveal:"grid"},fits:{wall:"lisbon_1755",box:[280,273.125,500,396.875],grout:true},fallback:"look:wl_colour",
+    make:{how:"generate",tool:"Gemini API",model:"gemini-3-pro-image",version:"3",inputs:["media:wall_source_commons","media:paco_hero"],takes:6,picked:2,cost:{usd:0.8259},when:"2026-11"},inputRights:"prototype",
+    source:{by:"Generated for TileStories from Vitor Oliveira's photo and Dirk Stoop's painting (c. 1662, public domain)",from:"Gemini API",url:""},licence:"The project's own (an AI draft, credited)",credit:T("Repainted with Gemini · after Dirk Stoop, c. 1662 · photo: Vitor Oliveira, CC BY-SA 2.0","Repintado com Gemini · segundo Dirk Stoop, c. 1662 · foto: Vitor Oliveira, CC BY-SA 2.0"),
+    evidence:{kind:"reconstruction",sure:"low",how:T("A draft: the palace as it may have looked in colour, painted by AI after the 1662 painting by Dirk Stoop. The historian checks it before any final.","Um rascunho: o paço como talvez fosse a cores, pintado por IA a partir da pintura de Dirk Stoop de 1662. O historiador verifica-o antes de qualquer versão final.")}}),
+  /* round P10.9 (the hero agent's hero/H7/READY.json, read at the round's end: the one swap): E3's act files on the palace's region,
+     drafts the prototype plays (labDraft). Act 3: the AI draft take 1 (the panel itself seems rebuilt: Reconstruction · AI), the library
+     pick (an old painting of the square, recoloured by code: Reconstruction) its other choice; act 4: a photo of today from the river
+     (CC BY 4.0, its credit shown) */
+  mRec({id:"h7_act3_ai_take1",kind:"picture",role:"repaint",name:"The rebuilt Pombaline square (an AI draft, take 1)",file:"hero/H7/act3_ai_take1.jpg",size:626220,home:"pois/ribeira_palace",tier:"full",review:"draft",labDraft:true,
+    files:{lab:"hero/H7/act3_ai_take1.jpg"},fits:{wall:"lisbon_1755",box:[280,273.125,500,396.875],grout:true},fallback:"scene:quake1755.rebuild",
+    make:{how:"generate",tool:"Gemini API",model:"gemini-nano-banana-2.1",version:"2.1",inputs:["media:wall_source_commons"],takes:2,picked:1,cost:{usd:0.0414},when:"2026-11",steps:["1K on the palace crop","resized to 1760 x 990","chroma lock onto the wall's cobalt axis","the grout overlay on top"]},inputRights:"prototype",
+    source:{by:"Generated for TileStories",from:"Gemini API (Nano Banana 2.1)",url:""},licence:"Google Gemini API terms (to be checked for commercial use)",credit:T("Image: Google Gemini (AI), draft · photo: Vitor Oliveira, CC BY-SA 2.0","Imagem: Google Gemini (IA), rascunho · foto: Vitor Oliveira, CC BY-SA 2.0"),
+    evidence:{kind:"reconstruction",sure:"low",how:T("An AI draft of the rebuilt Pombaline square painted on the panel: the arcaded wings, the arch and the statue where the palace stood. The historian checks it.","Um rascunho por IA da praça pombalina reconstruída, pintada no painel: as alas com arcadas, o arco e a estátua onde estava o paço. O historiador verifica-o.")}}),
+  mRec({id:"h7_act3_vista",kind:"picture",role:"repaint",name:"The rebuilt square, after an old painting (recoloured by code, a draft)",file:"hero/H7/act3_vista_terreiro.jpg",size:443710,home:"pois/ribeira_palace",tier:"full",review:"draft",labDraft:true,
+    files:{lab:"hero/H7/act3_vista_terreiro.jpg"},fits:{wall:"lisbon_1755",box:[280,273.125,500,396.875],grout:true},fallback:"scene:quake1755.rebuild",
+    make:{how:"stock",tool:"Wikimedia Commons + code (palette lock, glaze, grout)",takes:1,picked:1,cost:{usd:0},when:"2026-11"},inputRights:"pd",
+    source:{by:"Unknown author",from:"Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/File:Vista_do_Terreiro_do_Pa%C3%A7o,_s%C3%A9c._XVIII.png"},licence:"Public domain",credit:T("Unknown author, 18th century. Public domain, via Wikimedia Commons","Autor desconhecido, século XVIII. Domínio público, via Wikimedia Commons"),
+    evidence:{kind:"reconstruction",sure:"low",how:T("An imagined view of the square as first planned (domed corner towers never built so), recoloured by code into the panel's blue: the historian checks it.","Uma vista imaginada da praça tal como primeiro planeada (torres de cúpula nunca construídas assim), recolorida por código no azul do painel: o historiador verifica-a.")}}),
+  mRec({id:"h7_act4_today",kind:"picture",role:"keyframe",name:"Today's river front (a photo from the Tagus)",file:"hero/H7/act4_today_halun_9656.jpg",size:626913,home:"pois/ribeira_palace",tier:"full",review:"draft",labDraft:true,
+    files:{lab:"hero/H7/act4_today_halun_9656.jpg"},fits:{wall:"lisbon_1755",box:[280,273.125,500,396.875],grout:false,blend:"crossfade"},
+    make:{how:"stock",tool:"Wikimedia Commons + code (crop, a gentle grade)",takes:1,picked:1,cost:{usd:0},when:"2026-11"},inputRights:"open",
+    source:{by:"Jakub Hałun",from:"Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/File:View_of_Pra%C3%A7a_do_Com%C3%A9rcio_from_the_Tagus_River_in_Lisbon,_20250604_2038_9656.jpg"},licence:"CC BY 4.0",
+    credit:T("Photo: Jakub Hałun, CC BY 4.0, via Wikimedia Commons","Foto: Jakub Hałun, CC BY 4.0, via Wikimedia Commons"),evidence:{kind:"photo",sure:"high",how:T("A photo from the Tagus, 4 June 2025: the arch, the statue and the east wing.","Uma fotografia tirada do Tejo, a 4 de junho de 2025: o arco, a estátua e a ala nascente.")}}),
+  /* round P10.9 (E3): the acts' own records, the code's patches until their files come (call 174 d: then one swap): the rebuilding's
+     arcades (a tinted repaint by code: Reconstruction) and today's river front (its colours by code until its photo, which carries its credit) */
+  mRec({id:"scene_rebuild1758",kind:"scene",make:{how:"code"},inputRights:"own",name:"The rebuilding, 1758 (act 3 of the scene)",file:"",size:0,tier:"full",moves:true,home:"_wall",review:"approved",
+    source:{by:"TileStories, after Pombal's plan for the Baixa",from:"the project",url:""},licence:"The project's own",credit:T("TileStories","TileStories"),
+    evidence:{kind:"reconstruction",sure:"medium",how:T("The Praça do Comércio's arcades as the plan of 1758 laid them out, painted by code over the palace's place: an impression of the rebuilding, not a measured drawing.","As arcadas da Praça do Comércio tal como o plano de 1758 as traçou, pintadas por código no lugar do paço: uma impressão da reconstrução, não um desenho medido.")}}),
+  mRec({id:"scene_today",kind:"scene",make:{how:"code"},inputRights:"own",name:"Today's river front (act 4 of the scene)",file:"",size:0,tier:"full",moves:true,home:"_wall",review:"approved",
+    source:{by:"TileStories",from:"the project",url:""},licence:"The project's own",credit:T("TileStories","TileStories"),
+    evidence:{kind:"reconstruction",sure:"low",how:T("Today's square in its colours, painted by code over the palace's place until its photo comes: an impression, not a photograph.","A praça de hoje nas suas cores, pintada por código no lugar do paço até chegar a sua fotografia: uma impressão, não uma fotografia.")}}),
   /* round P9.4 (call 117, the asset maker's hero/H2c/READY.json): the quake's cracks as an asset, a crack mask over the whole wall (its
      colour and coverage: a dark core, a light chipped-glaze edge on the lit side, a faint shadow, the chips) with its reveal map (each
      pixel the time its nearest crack appears, 0 the palace, 1 the last: linear data); played by the scene's cracks part, its progress
@@ -312,16 +363,19 @@ function mediaQuote(q){var row=q.row,pv=row&&mediaProvider(row.provider),f=q.for
    ctx = {preview (the Editor's review plays a take that is not approved yet), tier, calm, reduce, failed, loading, busy}. Returns {rung:
    "file" | "twin" | "still" | "hidden", why, twin, still}: never silent, the use's line says which rung plays and why. A record that
    does not move by itself (depth layers: the visitor's own move makes their parallax) keeps its file under Reduce Motion ----- */
+/* round P10.9 (call 174 d): the Lab is the prototype, where a Draft marked labDraft (the developer's pick for the wow) plays on the wall;
+   a shipped build never plays a Draft */
+var MEDIA_PROTOTYPE=true;
 function mediaRung(r,ctx){ctx=ctx||{};var want,why;
   if(!r){want="twin";why="no file: its code look"}
-  else if(r.review!=="approved"&&!ctx.preview){want="twin";why="the file is still a "+((MEDIA_REVIEW.filter(function(x){return x[0]===r.review})[0]||["","Draft"])[1])}
+  else if(r.review!=="approved"&&!ctx.preview&&!(r.labDraft&&(ctx.prototype!=null?ctx.prototype:MEDIA_PROTOTYPE))){want="twin";why="the file is still a "+((MEDIA_REVIEW.filter(function(x){return x[0]===r.review})[0]||["","Draft"])[1])}
   else if(ctx.reduce&&r.moves){want="still";why="Reduce Motion: its still"}
   else if(ctx.calm){want="twin";why="Calm: its code look, calm"}
   else if(ctx.tier===0){want="twin";why="a tier 0 phone: its code look"}
   else if(ctx.failed){want="twin";why="the file did not load: its code look"}
   else if(ctx.busy){want="twin";why="another video is playing (one decoder at a time): its code look"}
   else if(ctx.loading){want="still";why="loading: its still until the file is ready"}
-  else{want="file";why=r.review==="approved"?"the approved file":"a take under review"}
+  else{want="file";why=r.review==="approved"?"the approved file":r.labDraft&&!ctx.preview?"a draft the prototype plays (call 174 d)":"a take under review"}
   var twin=r?r.fallback||"":"",still=r?r.still||"":"";
   if(want==="twin"&&r&&!twin){want="still";why+=" (it has no code twin: its still)"}
   if(want==="still"&&!still){want="hidden";why+=" (no still: nothing plays)"}
@@ -338,16 +392,18 @@ function mediaPaletteOf(px,k){var P=[];for(var i=0;i+3<px.length;i+=4)if(px[i+3]
    that plays it, its allowed sources (code: the look alone, no file), its generators (the first the default; 5.7 may pick another), its
    format, its takes, its code twin (a look of Library › 5.2), its prompt template and whether it shows a lost state (a reconstruction).
    A kind with later is listed, not offered yet. Unity: MediaMakeKind entries (PROPOSED) ----- */
-var MEDIA_SOURCES=[["code","Code look (no file)"],["upload","Upload"],["generate","Generate"],["blender","Blender (the Architect)"],["capture","Capture"],["stock","Stock"]];
+/* the sources in the library-first order (call 173 g, a fixed rule): Code look · Stock (CC0, public domain, CC BY with its credit) · Upload ·
+   Blender · Capture · Generate last; each kind lists its own in this order (mediaSourcesOf) and starts on Stock where it has it */
+var MEDIA_SOURCES=[["code","Code look (no file)"],["stock","Stock"],["upload","Upload"],["blender","Blender (the Architect)"],["capture","Capture"],["generate","Generate"]];
 var MEDIA_MAKE=[
   {id:"living",name:"Living panel",kind:"video",role:"living",template:"video",sources:["code","generate","blender","upload"],gen:["omni_720","wan_vace_720","kling3_720"],
     format:{codec:"h264-stacked-alpha",w:720,h:720,fps:24,s:6,loop:"pingpong",feather_cm:2,grout:true,palette:"panel",frame0:true},takes:4,twin:"wl_flow_river",prompt:"living"},
-  {id:"repaint",name:"Epoch repaint",kind:"picture",role:"repaint",template:"repaint",sources:["code","generate","upload"],gen:["nb_pro"],format:{w:1024,h:1024,reveal:"grid"},takes:6,twin:"wl_night",prompt:"repaint",recon:true},
+  {id:"repaint",name:"Epoch repaint",kind:"picture",role:"repaint",template:"repaint",sources:["code","stock","generate","upload"],gen:["nb_pro"],format:{w:1024,h:1024,reveal:"grid"},takes:6,twin:"wl_night",prompt:"repaint",recon:true},
   {id:"cover",name:"Cover patch",kind:"picture",role:"cover",template:"hinged",sources:["generate","upload"],gen:["nb_21","nb_pro"],format:{w:1024,h:1024},takes:4,prompt:"cover"},
-  {id:"cutout",name:"Cut-out",kind:"picture",role:"cutout",sources:["generate","upload"],gen:["sam3"],format:{alpha:true,refine:"BiRefNet"},takes:1,prompt:"cutout"},
+  {id:"cutout",name:"Cut-out",kind:"picture",role:"cutout",sources:["stock","generate","upload"],gen:["sam3"],format:{alpha:true,refine:"BiRefNet"},takes:1,prompt:"cutout"},
   {id:"layers",name:"Depth layers",kind:"layers",role:"layer",template:"layers",sources:["generate","upload"],gen:["qwen_layered"],format:{layers:3,cm:[0,2,4]},takes:1,prompt:"layers"},
   {id:"walk",name:"Walk cycle",kind:"sprite",role:"cutout",template:"agent",sources:["code","blender","generate","upload"],gen:["omni_720"],format:{frames:3,fps:6,s:2},takes:3,twin:"wl_tram",prompt:"walk"},
-  {id:"model",name:"3D model",kind:"model",role:"",template:"model",sources:["generate","blender","upload","capture"],gen:["meshy_71","trellis2"],format:{max_mb:2,clip:""},takes:2,prompt:"model"},
+  {id:"model",name:"3D model",kind:"model",role:"",template:"model",sources:["stock","generate","blender","upload","capture"],gen:["meshy_71","trellis2"],format:{max_mb:2,clip:""},takes:2,prompt:"model"},
   {id:"fall",name:"Fall / dust (Blender)",kind:"video",role:"effect",template:"video",sources:["code","blender"],gen:["blender"],format:{codec:"h264-stacked-alpha",w:720,h:720,fps:24,s:2.5,loop:"once",feather_cm:1,grout:false,palette:"panel"},takes:1,prompt:"fall"},
   {id:"bed",name:"Sound bed",kind:"sound",role:"bed",template:"sound",sources:["generate","upload","stock"],gen:["eleven_sfx3"],format:{s:20,loop:true},takes:3,prompt:"bed"},
   {id:"sfx",name:"Sound effect",kind:"sound",role:"oneshot",template:"sound",sources:["generate","upload","stock"],gen:["eleven_sfx3"],format:{s:4,loop:false},takes:3,prompt:"sfx"},
@@ -355,5 +411,9 @@ var MEDIA_MAKE=[
   {id:"pano",name:"360",kind:"panorama",later:"after the hero tests (D5)"},
   {id:"lines",name:"Guide lines",kind:"text",later:"next (study §3.7: drafted from the place's sources)"}];
 function mediaMakeKind(id){return MEDIA_MAKE.filter(function(k){return k.id===id})[0]||null}
+/* a kind's sources in the library-first order, and the one it starts on: Stock where the kind has it (library first), else Generate where
+   it grows from the wall (a living panel, a cover patch), else its first */
+function mediaSourcesOf(K){var o=MEDIA_SOURCES.map(function(x){return x[0]});return(K&&K.sources||[]).slice().sort(function(a,b){return o.indexOf(a)-o.indexOf(b)})}
+function mediaSourceStart(K){var s=mediaSourcesOf(K);return s.indexOf("stock")>=0?"stock":s.indexOf("generate")>=0?"generate":s[0]}
 /* the Make media kind a Wall Life template makes (a use's row starts the flow with it): the video template a living panel, and so on */
 function mediaMakeForTemplate(part){return MEDIA_MAKE.filter(function(k){return!k.later&&k.template===(part==="flow"?"video":part)})[0]||null}

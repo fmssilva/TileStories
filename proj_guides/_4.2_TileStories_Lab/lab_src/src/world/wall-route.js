@@ -119,7 +119,9 @@ ui.rtVisitT0=0;ui.rtWalks=[];
 function rtPaceNow(){return routePace(ui.rtWalks)}
 /* where the visitor stands (m along the wall), or null without the camera (the rest view: the author's order) */
 function rtHere(){var v=visitorAlongWall();return v==null?null:v*rtWall().lengthM}
-function rtCtx(R,here){var r=rtRoute(R.id),ps=rtPS(r,R.stops),hub=ps.filter(function(s){return s.role==="both"})[0];return{stops:ps,kind:routeKind(r),here:here,now:rtNow(),hubM:hub?hub.m:null,pace:rtPaceNow()}}
+/* round P10.9 (call 174 a): ends, the far ends' metres when the route's finale is a show (route.showEnds: world/show-watch.js), for the
+   planner's soft rule */
+function rtCtx(R,here){var r=rtRoute(R.id),ps=rtPS(r,R.stops),hub=ps.filter(function(s){return s.role==="both"})[0],en=firstAnswer("route.showEnds",R,ps);return{stops:ps,kind:routeKind(r),here:here,now:rtNow(),hubM:hub?hub.m:null,pace:rtPaceNow(),ends:en||null}}
 function rtIdx(R,place){for(var i=0;i<R.stops.length;i++)if(R.stops[i].place===place)return i;return-1}
 /* a route's version: its Type and its stops (a saved place of another version starts again) */
 function rtVer(r,stops){return JSON.stringify([r.type||"list",(stops||rtStops(r)).map(function(s){return s.place})])}

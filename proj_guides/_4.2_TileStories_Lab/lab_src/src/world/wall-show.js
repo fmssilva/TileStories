@@ -4,7 +4,7 @@
      lowered (the rest view goes on), skipped (Skip at the top; the end line still follows), its Calm and Reduce Motion forms. A moment
      does not take the wall: its own parts play (Wall Life's LIFE.show, world/wall-life.js lifeFire: they play together, every other use
      waits) and nothing else of the wall's life runs meanwhile.
-   - Where it starts: the route's finale at Classic and Deep (route.afterStop at the last stop's end, after a game's finale if one is set;
+   - Where it starts: the route's finale at every visit length (round P10.9, call 174 b: Quick's 45 s too; route.afterStop at the last stop's end, after a game's finale if one is set;
      the one pace, world/suggest-plan.js offerPace "show": once a visit, never within 10 min of another show or a scene, never two shows
      in a row), the welcome's Watch the wall (the show plays; a tap ends it), the ✦ menu (each moment the visitor may start) and the
      Editor's Try.
@@ -34,6 +34,8 @@ function wmFinale(){return(D.wall.moments||[]).filter(function(m){return m.final
 function wmVisitor(){return(D.wall.moments||[]).filter(function(m){return(m.visitor===true||m.visitor==="true")&&(m.kind!=="show"||momentParts(m,wmUses()).length)})}
 /* a moment started: offered in the tour's balloon (o.offer, its step o.st: the route's finale), else played at once (the visitor chose it) */
 function wmStart(m,o){o=o||{};if(!m||!worldOn())return false;var plan=wmPlan(m),sc=wmScene(m);
+  // round P10.9: a visitor's start that must ask the way first (world/show-watch.js): offered with the choice's line, never paced
+  if(o.ask){if(G.scene)sceneEnd("aborted");return sceneOffer(sc,null,{plan:plan,why:o.why,line:TXT("sw_ask")})}
   if(o.offer){if(!sceneOffer(sc,o.st,{plan:plan,then:o.then,why:o.why}))return false;sgPaced("show","shown");if(typeof gdLog==="function")gdLog("event","a moment offered · "+sc.name+" · "+(o.why||""));return true}
   sceneShow(sc,plan,{then:o.then,why:o.why||"the visitor's start"});if(typeof gdLog==="function")gdLog("event","a moment · "+sc.name+" · "+(o.why||""));return true}
 function wmNow(){var s=G.scene;return s&&s.sc.kind?s:null}
@@ -74,10 +76,11 @@ on("world.drawUnder",function(e,now){var s=wmNow();if(!s||s.phase==="offer")retu
     if(w.pts){c.globalCompositeOperation="screen";c.fillStyle=c32(LIFE_ART.lit,0.6*k);c.fill(wallPath(w.pts,true))}c.restore()})});
 
 /* ----- where a moment starts: the route's finale, Watch the wall, the ✦ menu ----- */
-/* the finale (Classic and Deep), once: the route's end with nothing else holding it (wall-route.js route.finale); a game's finale that
+/* the finale (every visit length), once: the route's end with nothing else holding it (wall-route.js route.finale); a game's finale that
    played there (the rally's One finale, the timeline sort: they hold the end first) is the finale instead */
 on("route.finale",function(R){if(R.showAsked||R.rlFinale||R.srtDone||!G.on)return;var m=wmFinale();if(!m)return;
-  R.showAsked=true;var len=rtLen(),pc=sgPace("show");if(len!=="classic"&&len!=="deep"){R.showWhy="a "+len+" visit has no finale show";return}if(!pc.ok){R.showWhy="the pace: "+pc.why;return}
+  // round P10.9 (call 174 b): Quick's finale too, in its 45 s form (Classic 75 s, Deep 90 s)
+  R.showAsked=true;var pc=sgPace("show");if(!pc.ok){R.showWhy="the pace: "+pc.why;return}
   return wmStart(m,{offer:true,st:D.tour.guideSteps[G.i]||null,why:"the route's finale",then:function(){if(ui.route===R&&!rtAfterStop(R))rtTourEnd()}})?true:undefined});
 /* a finale offered or playing goes with its route: the route ended any other way (End, a new route, the scene's clean-up) ends it */
 on("route.ended",function(){var s=wmNow();if(s&&s.then)sceneEnd("aborted")});
@@ -86,13 +89,13 @@ on("welcome.door",function(k){if(k!=="watch")return;var m=wmFinale()||wmVisitor(
 on("welcome.closed",function(why){var s=wmNow();if(why==="watch ended"&&s&&s.why==="Watch the wall"&&s.phase==="play")sceneSkip()});
 on("gb.items",function(out){if(G.on||G.scene||ui.route)return out;return out.concat(wmVisitor().map(function(m){return"mo:"+m.id}))});
 on("gb.item",function(k){var m=/^mo:/.test(k)?momentById(k.slice(3)):null;if(!m)return;var pl=wmPlan(m);return{title:L(m.name),line:fmt(TXT("ws_moment_row"),fmtNum(Math.round(pl.len_s))),icon:m.kind==="dusk"?"spark":"sparkles"}});
-on("gb.go",function(k){var m=/^mo:/.test(k)?momentById(k.slice(3)):null;if(!m)return;wmStart(m,{why:"the ✦ menu"});return true});
+on("gb.go",function(k){var m=/^mo:/.test(k)?momentById(k.slice(3)):null;if(!m)return;wmStart(m,{why:"the ✦ menu",ask:wchAsk(m)});return true});
 /* the parts stay in time order whatever a second's edit does (the Editor's rows draw them so) */
 on("configChanged",function(){(D.wall.moments||[]).forEach(function(m){if(m.parts)m.parts.sort(function(a,b){return a.at_s-b.at_s})})});
 
 /* ----- the voice registry: each moment's offer at each visit length, its end line and Fun's start, each audience ----- */
 on("voice.lines",function(V){var O="world/wall-show";(D.wall.moments||[]).forEach(function(m){if(m.kind==="show"&&!momentParts(m,wmUses()).length)return;var nm=L(m.name);V.auds(function(a){var who=" ("+(AUDN[a]||a)+")",w=m.words||{};
-    if(m.finale===true||m.finale==="true")MOMENT_LENGTHS.forEach(function(k){if(k!=="quick")V.add(O,"Moment · "+nm+" · the offer, "+k+who,fmt(V.tx(w.offer),m.len[k]))});
+    if(m.finale===true||m.finale==="true")MOMENT_LENGTHS.forEach(function(k){V.add(O,"Moment · "+nm+" · the offer, "+k+who,fmt(V.tx(w.offer),m.len[k]))});
     if(w.end&&V.tx(w.end))V.add(O,"Moment · "+nm+" · the end line"+who,V.tx(w.end));if(w.beat&&V.tx(w.beat))V.add(O,"Moment · "+nm+" · Azu conducts"+who,V.tx(w.beat))})})});
 
 /* ----- the Editor: Experiences › 6.3 Moments (a list: each moment one line, its rows inside; Automatic first) ----- */
@@ -100,7 +103,7 @@ ui.moment=null;
 function wmCur(){return momentById(ui.moment)||(D.wall.moments||[])[1]||(D.wall.moments||[])[0]||null}
 function wmUseName(id){var o=lifeUses().filter(function(x){return x.u.id===id})[0];return o?(o.p?L(o.p.name):"The wall")+" · "+o.u.name:id+" (missing)"}
 function wmLine(m){var u=wmUses();if(m.kind==="dusk"){var n=wmWindows().length;return{sub:"automatic · every region with the role Window or door glows",count:n+(n===1?" window":" windows")}}
-  var n2=momentParts(m,u).length;return{sub:m.auto?"every use that points at the content, left to right":(m.finale===true||m.finale==="true"?"the finale of Classic and Deep · ":"")+momentPlan(m,Object.assign(wmCtx(),{len:"classic"})).len_s+" s",count:n2+(n2===1?" part":" parts")}}
+  var n2=momentParts(m,u).length;return{sub:m.auto?"every use that points at the content, left to right":(m.finale===true||m.finale==="true"?"the finale of every tour · ":"")+momentPlan(m,Object.assign(wmCtx(),{len:"classic"})).len_s+" s",count:n2+(n2===1?" part":" parts")}}
 edList("exp:moments",function(){var cur=wmCur();return(D.wall.moments||[]).map(function(m){var s=wmLine(m);return{fo:"mom:"+m.id,title:m.auto==="points"?"Automatic · every use that points at the content, left to right":L(m.name),sub:s.sub,count:s.count,cur:!!cur&&cur.id===m.id}})});
 ed.addEventListener("toggle",function(e){var d=e.target,id=d.dataset&&d.dataset.fo;if(!id||id.indexOf("mom:")!==0||!d.open||edQuiet(d))return;var mid=id.slice(4);
   Object.keys(ui.op).forEach(function(k){if(k.indexOf("mom:")===0&&k!==id)ui.op[k]=false});ui.op[id]=true;if(wmCur()&&mid===wmCur().id)return;ui.moment=mid;renderAll(false)},true);
@@ -111,7 +114,10 @@ var WM_LEN_NAMES={quick:"Quick",classic:"Normal",deep:"Deep"};
 edPart("exp:moment",function(){var m=wmCur();if(!m)return note("No moments on this wall yet.");var i=D.wall.moments.indexOf(m),b="D.wall.moments."+i,us=wmUses(),opts=us.map(function(u){return[u.id,wmUseName(u.id)]}),cost=momentCost(m,us.map(function(u){return{id:u.id,cost:u.cost}}),EFFECT_COSTS);
   var lens=MOMENT_LENGTHS.map(function(k){return row("Length · "+WM_LEN_NAMES[k],pslider(b+".len."+k,m.kind==="show"&&!m.auto?MOMENT_RULES.show_min_s:10,m.kind==="show"&&!m.auto?MOMENT_RULES.show_max_s:90,5),"How long it lasts on a "+k+" visit (s); the offer says it. A shorter one starts its parts sooner, each playing its own run (never sped up); a part that would start after the end is left out.")}).join("");
   var starts=row("The visitor may start it",pseg(b+".visitor",["true","false"],["On","Off"]),"On: it is in the ✦ menu"+(m.kind==="show"?", and the welcome's Watch the wall plays it":"")+" (how one starts: the visitor; a date comes later, E9).")+
-    (m.kind==="show"&&!m.auto?row("Offered as the finale",pseg(b+".finale",["true","false"],["Classic and Deep","Never"]),"At the route's last stop's end, after a game's finale if one is set: offered with its length (Show me / Just tell me), once a visit, never within 10 min of another show or a scene and never two shows in a row (the one pace, Experiences › 6.0 › Azu's offers)."):"");
+    (m.kind==="show"&&!m.auto?row("Offered as the finale",pseg(b+".finale",["true","false"],["Every tour","Never"]),"At the route's last stop's end (Quick, Classic and Deep, each at its length), after a game's finale if one is set: offered with its length (the two ways or Show me, and Not now), once a visit, never within 10 min of another show or a scene and never two shows in a row (the one pace, Experiences › 6.0 › Azu's offers). Not now closes it; it stays in the ✦ menu.")+
+      row("How to watch",pseg(b+".watch",["choice","film","wall"],["The visitor's choice","On the phone","On the wall"]),"The visitor's choice (the default): asked once at the offer, “On your phone, like a film” or “On the wall”, and kept for the visit; without the camera the film. On the phone: the rest view opens on the whole wall and glides to each part as it plays, ending on the palace (Unity: RestView and a Cinemachine camera per shot on the Timeline). On the wall: Azu first guides the visitor to a good spot (back and to the side, most of the wall in view), then an aim target and an arrow lead the eye to each part; a part missed is not replayed (Unity: AR Foundation, a reticle at Camera.WorldToScreenPoint).")+
+      rowRo("The good spot",Math.round(MOMENT_RULES.spot_fit*100)+" % of the show's span in view, its middle within "+Math.round(MOMENT_RULES.spot_side*100)+" % · then Start here or the spot itself","A fixed rule (GoodSpotRule PROPOSED): before the show on the wall, the visitor steps back until most of the show's span fits, and to the side towards its middle; Start here starts it anyway.")+
+      rowRo("The tour's end","A far end of the stops where it costs at most "+ROUTE_FLEX.show_end_s+" s more walking","A soft rule of the route planner while the finale is a show: the last stop is a far end when that is nearly as short; an author's Finale, a story's order, a jump and a blocked stop always win."):"");
   var tail=rowRo("For this visit",wmPlanLine(m),"What plays for the scope bar's visitor (audience, visit length, motion): each part's seconds, the stills of Calm and Reduce Motion, what is left out and why.")+
     rowRo("Its cost",cost+" of "+D.wall.budget+" points, counted alone","While it plays its parts' uses play together and every other use waits, so it counts alone in the wall's budget (as a scene does); the build checks it (tools/effects_check.js).")+
     row("Try",'<button class="ubtn sm" type="button" data-wmtry="'+esc(m.id)+'">Play it on the phone</button>',"Plays it now on the preview phone, as the visitor would start it (no offer).");

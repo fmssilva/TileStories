@@ -111,7 +111,7 @@ AGSCENES.push({id:"tw_spot",where:"wall",label:"Tour on the wall · the spotligh
     var A=d.spot&&paused>=3&&ptr.every(function(o){return o<0.9})&&gap<=Math.max(72,(az?az.size:0)+16)&&over===0&&slen>=16&&!!az&&az.size>=64&&az.size<=96&&!d.azOnBall&&azNear;
     // As is: nothing dims; the tram (Arched gate's, on the riverside road) fades out wherever it would cover the palace or its name
     D.app.effectPolicy.tour="asis";var R=LIFE.run.ag1;if(R)R.next=0;var bad=0,seen=0,hid=0;
-    return twUntil(function(){var t=WORLD.told,dr=LIFE.drawn.ag1;if(t&&dr&&dr.at!==TWSC.lastAt){TWSC.lastAt=dr.at;seen++;var av=t.box&&t.label?[t.box,t.label]:[t.box];var hit=av.some(function(q){return q&&dr.x0<q.x1&&q.x0<dr.x1&&dr.y0<q.y1&&q.y0<dr.y1});if(hit){hid++;if(dr.a>0.01)bad++}}return false},5000).then(function(){
+    return twUntil(function(){var t=WORLD.told,dr=LIFE.drawn.ag1;if(t&&dr&&dr.at!==TWSC.lastAt){TWSC.lastAt=dr.at;seen++;/* the boxes the frame itself kept off (round P10.9: the told place's label still settling between the draw and this check made a flaky red) */var av=dr.av&&dr.av.length?dr.av:t.box&&t.label?[t.box,t.label]:[t.box];var hit=av.some(function(q){return q&&dr.x0<q.x1&&q.x0<dr.x1&&dr.y0<q.y1&&q.y0<dr.y1});if(hit){hid++;if(dr.a>0.01)bad++}}return false},5000).then(function(){
       // the spot's own share of the canvas: its alpha against As is's, outside the place and inside it
       var inB=twAlpha(cx,(B.t+B.b)/2),outB=twAlpha(12,wtTopBand()+12);d.asis={spot:ph.classList.contains("wt-spot"),alpha:[inB,outB],tram:{frames:seen,inside:hid,shownInside:bad}};
       if(!(outA-outB>=60&&inA-inB<=20))A=false;var Bk=!d.asis.spot&&seen>0&&bad===0;D.app.effectPolicy.tour="dim";

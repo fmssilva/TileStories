@@ -10,7 +10,7 @@
      parts start sooner on a shorter show, each playing its own run, never sped up; a part that would start after the end is left out.
      Calm: its four stills cross-faded with their sound; Reduce Motion: the stills (cuts or 0.2 s fades); Fun: Azu conducts (a beat at
      each part's start); Expert: the end line about the painters' workshop (its words' Expert cell). The budget: the show counts alone
-     (its parts' uses play at once while every other use waits), as a scene does. Offered once a visit as the finale of Classic and Deep
+     (its parts' uses play at once while every other use waits), as a scene does. Offered once a visit as the finale of every tour (round P10.9: Quick's too)
      (world/suggest-plan.js offerPace "show": none within 10 minutes of another show or scene, never two shows in a row).
    - E4 b, Dusk (automatic): every region with the role Window or door (world/places.js REGION_ROLES) glows, one by one left to right
      (one light change each, under 3 a second), with a warm grade over the wall: painted glows only, never darkening. Calm: all at once,
@@ -32,7 +32,7 @@ D.wall.moments=[
     parts:[{use:"ow3",at_s:0},{use:"rp3",at_s:1},{use:"rp2",at_s:3},{use:"tw3",at_s:14},{use:"dc2",at_s:19},{use:"sq1",at_s:26},{use:"ow4",at_s:36},{use:"ow1",at_s:46},{use:"rp5",at_s:58}],
     stills:[{key:"river",name:T("Ships on the river","Barcos no rio"),uses:["rp3","rp2"]},{key:"bells",name:T("The bells","Os sinos"),uses:["tw3","dc2"]},
       {key:"square",name:T("The square","O largo"),uses:["sq1","ow4"]},{key:"light",name:T("The palace in light","O paço à luz"),uses:["rp5"]}],
-    words:{offer:"ws_show_offer",end:"ws_show_end",beat:"ws_show_beat"},finale:true,visitor:true},
+    words:{offer:"ws_show_offer",end:"ws_show_end",beat:"ws_show_beat"},finale:true,visitor:true,watch:"choice"},
   {id:"dusk",kind:"dusk",auto:"window",name:T("Dusk","Ao cair da tarde"),len:{quick:20,classic:30,deep:40},step_s:0.6,ramp_s:0.8,grade:0.14,cost:"medium",
     words:{offer:"ws_dusk_offer",end:"ws_dusk_end"},finale:false,visitor:true}];
 
@@ -92,3 +92,43 @@ function momentProblems(moments,uses,budget,costs){var out=[],by={};(uses||[]).f
     if(m.kind==="dusk"&&!(1/(+m.step_s||0.001)<MOMENT_RULES.max_hz))out.push(n+": a glow every "+m.step_s+" s is "+MOMENT_RULES.max_hz+" or more light changes a second");
     var c=momentCost(m,uses,costs);if(budget!=null&&c>budget)out.push(n+": costs "+c+" alone, over the wall's budget of "+budget)});
   return out}
+
+/* ----- round P10.9 (call 174 a-c): the show for everyone, two ways to watch (Unity PROPOSED: ShowShotRule, FilmPathRule, GoodSpotRule,
+   plain C#, EditMode-tested: these functions) -----
+   - The shots: the show's parts grouped by time (a part starting within shot_gap_s of a shot's first joins it), each shot the box round
+     its uses, held until the next shot starts; Calm's and Reduce Motion's stills are a shot each. The film glides to them and the aim
+     target sits on them: one list for both ways.
+   - The film (on the phone): the rest view opens on the whole wall (held open_s, the establishing shot), then glides to each shot (arriving lead_s before its first part,
+     never sooner than hold_s after the last arrival), framing its box with room round it, and stays on the last (the palace). Calm glides
+     slower; Reduce Motion cuts.
+   - On the wall (AR): the good spot first: the share of the show's span in view (spot_fit: most of the wall) and the view's middle near
+     the span's middle (spot_side of its width): "back", "side" (left or right) or "ok". */
+MOMENT_RULES.shot_gap_s=4;MOMENT_RULES.lead_s=0.6;MOMENT_RULES.hold_s=2;MOMENT_RULES.glide_s=1.4;MOMENT_RULES.calm_glide_s=2.4;MOMENT_RULES.open_s=4;
+MOMENT_RULES.shot_room=2.4;MOMENT_RULES.shot_min=0.22;MOMENT_RULES.spot_fit=0.7;MOMENT_RULES.spot_side=0.15;MOMENT_RULES.ways=["film","wall"];
+/* the shots of a plan. boxes {use id: {x0, y0, x1, y1, points}} (wall units; points: the use points at the content). Returns [{i, t0, t1, uses, box}] in time order */
+function showShots(plan,boxes){var out=[],B=boxes||{},src=plan.form==="full"?plan.parts.map(function(p){return{t0:p.t0,uses:[p.use]}}):(plan.stills||[]).map(function(s){return{t0:s.t0,uses:s.uses.slice(),still:s.key}});
+  src.forEach(function(q){var cur=out[out.length-1];if(cur&&!q.still&&q.t0-cur.t0<MOMENT_RULES.shot_gap_s){q.uses.forEach(function(u){if(cur.uses.indexOf(u)<0)cur.uses.push(u)})}else out.push({t0:q.t0,uses:q.uses.slice(),still:q.still||""})});
+  // the shot's box: round its uses that point at the content (the ships, the bells: what the eye is led to), else round them all
+  var round=function(ids){var bb=null;ids.forEach(function(u){var b=B[u];if(!b)return;bb=bb?{x0:Math.min(bb.x0,b.x0),y0:Math.min(bb.y0,b.y0),x1:Math.max(bb.x1,b.x1),y1:Math.max(bb.y1,b.y1)}:{x0:b.x0,y0:b.y0,x1:b.x1,y1:b.y1}});return bb};
+  out.forEach(function(s,i){s.i=i;s.t1=i<out.length-1?out[i+1].t0:plan.len_s;s.box=round(s.uses.filter(function(u){return B[u]&&B[u].points}))||round(s.uses)});
+  return out.filter(function(s){return!!s.box}).map(function(s,i){s.i=i;return s})}
+/* the show's span on the wall: the box round every shot */
+function showSpan(shots){var b=null;(shots||[]).forEach(function(s){b=b?{x0:Math.min(b.x0,s.box.x0),y0:Math.min(b.y0,s.box.y0),x1:Math.max(b.x1,s.box.x1),y1:Math.max(b.y1,s.box.y1)}:Object.assign({},s.box)});return b}
+/* the film's path: keyframes {t0 (its glide starts), t1 (it arrives), cx, cy (the frame's middle, wall units), span (the wall's width the
+   frame shows), shot (-1: the whole wall)}. wall {w, h}; ctx {reduce, calm} */
+function filmPath(shots,wall,ctx){ctx=ctx||{};var R=MOMENT_RULES,g=ctx.reduce?0:ctx.calm?R.calm_glide_s:R.glide_s,out=[{t0:0,t1:0,cx:wall.w/2,cy:wall.h/2,span:wall.w,shot:-1}],arrived=R.open_s-R.hold_s;
+  (shots||[]).forEach(function(s){var b=s.box,w=Math.min(wall.w,Math.max(wall.w*R.shot_min,(b.x1-b.x0)*R.shot_room)),t1=Math.max(arrived+Math.max(R.hold_s,g),s.t0-R.lead_s+(ctx.reduce?R.lead_s:0)),t0=Math.max(0,t1-g);
+    out.push({t0:Math.round(t0*100)/100,t1:Math.round(t1*100)/100,cx:(b.x0+b.x1)/2,cy:(b.y0+b.y1)/2,span:Math.round(w*10)/10,shot:s.i});arrived=t1});return out}
+/* where the film's frame is at t: between the keyframe it left and the one it glides to (an ease in and out; a cut under Reduce Motion) */
+function filmAt(path,t){var k=0;for(var i=1;i<path.length;i++)if(t>=path[i].t0)k=i;var a=path[Math.max(0,k-1)],b=path[k];if(k===0)return{cx:b.cx,cy:b.cy,span:b.span,shot:b.shot,u:1};
+  var u=b.t1>b.t0?Math.max(0,Math.min(1,(t-b.t0)/(b.t1-b.t0))):1,e=u<0.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+  return{cx:a.cx+(b.cx-a.cx)*e,cy:a.cy+(b.cy-a.cy)*e,span:a.span+(b.span-a.span)*e,shot:u>=1?b.shot:a.shot,u:u}}
+/* the good spot: view {x0, x1} (what the camera sees across, wall units), span {x0, x1}, best (the share the furthest standing spot can
+   see: a long wall never fits, so the target is most of what can: spot_fit, or 95 % of best). Returns {fit (0..1), want, off (the view's
+   middle from the span's middle, a share of the span), say: "back" | "side" | "ok", side: "left" | "right" | "" (the way to step)} */
+function spotGuide(view,span,best){var R=MOMENT_RULES,sw=Math.max(1e-6,span.x1-span.x0),fit=Math.max(0,Math.min(view.x1,span.x1)-Math.max(view.x0,span.x0))/sw,want=Math.min(R.spot_fit,best!=null?+best*0.95:1),
+    off=((view.x0+view.x1)/2-(span.x0+span.x1)/2)/sw,side=off>R.spot_side?"left":off<-R.spot_side?"right":"";
+  // step back while the view is too narrow to hold the target (more width), then to the side while its middle is off (more of it in)
+  var wide=(view.x1-view.x0)/sw;return{fit:Math.round(fit*100)/100,want:Math.round(want*100)/100,wide:Math.round(wide*100)/100,off:Math.round(off*100)/100,side:side,say:wide<want?"back":side?"side":"ok"}}
+/* the shot playing at t (the aim target's): its index, else -1 */
+function shotAt(shots,t){var k=-1;(shots||[]).forEach(function(s,i){if(t>=s.t0)k=i});return k}

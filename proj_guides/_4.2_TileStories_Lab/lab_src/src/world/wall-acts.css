@@ -1,0 +1,13 @@
+/* E3 · the city through time (world/wall-acts.js, round P10.9): the act's date and its credit in the scene's top bar, and the time slider
+   after the scene (its four stops under it, Done beside). The parts are the shared chip and Reconstruction label; this file places them.
+   Unity: a UI Toolkit label in the scene's bar, a UI Toolkit Slider with its stops as Buttons. */
+.wa-year{display:inline-flex;align-items:center;min-height:calc(var(--ts-touch-target) * 0.6);padding:0 var(--ts-space-2);border-radius:var(--ts-pill-radius);
+  background:var(--ts-app-glass);color:var(--ts-ink);font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);box-shadow:var(--ts-glass-shadow)}
+.wa-credit{display:inline-flex;align-items:center;min-width:calc(var(--ts-touch-target) * 3.5);max-width:calc(var(--ts-touch-target) * 5);padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-radius-s);
+  background:var(--ts-app-glass);color:var(--ts-ink-2);font:400 var(--ts-size-eyebrow)/1.25 var(--ts-font-body)}
+/* the slider: on the app's glass under the scene's top bar (its top set in code: clear of Azu on his ledge and of the dock), the shared
+   Slider (its stops as ticks) across, Done beside it */
+.wa-slider{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);z-index:6;display:flex;align-items:center;gap:var(--ts-space-3);
+  padding:var(--ts-space-2) var(--ts-space-3) var(--ts-space-4);border-radius:var(--ts-radius-l);background:var(--ts-app-glass);box-shadow:var(--ts-glass-shadow)}
+.wa-slider .ts-slider{flex:1;min-width:0}
+.wa-slider .ts-chip{flex:none}

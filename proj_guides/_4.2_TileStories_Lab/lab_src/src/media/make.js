@@ -53,7 +53,7 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.authoring\\.|D\\.w
 function mkMonth(prov,month){return D.authoring.jobs.filter(function(j){return j.generator&&j.generator.provider===prov&&String(j.when).slice(0,7)===month}).reduce(function(n,j){return n+(j.quote&&(j.quote.credits||j.quote.usd)||0)},0)}
 function mkToday(){return new Date().toISOString().slice(0,10)}
 /* the flow's values now: each from its declaration (the kind, 5.7's default, the style guide, the use) unless the author picked another */
-function mkState(){var m=ui.mk;if(!m)return null;var K=mediaMakeKind(m.kind)||MEDIA_MAKE[0],src=K.sources&&K.sources.indexOf(m.source)>=0?m.source:(K.sources||["upload"])[0];
+function mkState(){var m=ui.mk;if(!m)return null;var K=mediaMakeKind(m.kind)||MEDIA_MAKE[0],src=K.sources&&K.sources.indexOf(m.source)>=0?m.source:mediaSourceStart(K);
   var genId=m.gen&&(K.gen||[]).indexOf(m.gen)>=0?m.gen:src==="blender"?"blender":D.authoring.kinds[K.id]||(K.gen||[])[0],row=mediaPriceRow(src==="blender"?"blender":genId),inp=mediaRec(D.wall.genSource),rights=inp?inp.inputRights:"unknown";
   var p=placeById(m.home),reg=mkRegions(p),R=reg.filter(function(x){return x.key===m.part})[0]||reg[0]||null,takes=+m.takes||K.takes||1;
   var q=src==="generate"||src==="blender"?mediaQuote({row:row,format:K.format,takes:takes,month:row?mkMonth(row.provider,mkToday().slice(0,7)):0,cap:row?D.authoring.caps[row.provider]:null,today:mkToday()}):null,al=row?mediaGenAllowed(row,rights):{ok:false,why:"no generator"};
@@ -92,7 +92,7 @@ function mkUseOf(j){var p=placeById(j.home),all=p?(p.world.onWall||[]):D.wall.on
 function mkTakes(jobId){return D.media.filter(function(r){return r.make&&r.make.job===jobId})}
 
 /* ----- the flow, one foldout (drawn where it was opened: 3.3.4, or in the use's foldout on 3.3.5) ----- */
-function mkOpen(o){var p=placeById(o.home),K=mediaMakeKind(o.kind)||MEDIA_MAKE[0];ui.mk=Object.assign({home:o.home,use:"",kind:K.id,part:"",source:K.sources.indexOf("generate")>=0?"generate":K.sources[0],gen:"",prompt:null,takes:0},o);
+function mkOpen(o){var p=placeById(o.home),K=mediaMakeKind(o.kind)||MEDIA_MAKE[0];ui.mk=Object.assign({home:o.home,use:"",kind:K.id,part:"",source:mediaSourceStart(K),gen:"",prompt:null,takes:0},o);
   ui.op["mk:flow"]=true;ui.mkJob="";return ui.mk}
 function mkFlow(where){var m=ui.mk;if(!m||(m.use||"")!==(where||""))return"";var s=mkState(),K=s.K;
   return fo("mk:flow",'Make media <span class="sub">· '+esc(K.name)+(s.region?' for '+esc(s.region.name):"")+'</span>',null,function(){
@@ -100,7 +100,7 @@ function mkFlow(where){var m=ui.mk;if(!m||(m.use||"")!==(where||""))return"";var
     return'<div class="mm-flow" data-mkflow="1">'+
       row("What",kSelect('data-mk="kind"',MEDIA_MAKE.map(function(k){return[k.id,k.name+(k.later?" (later: "+k.later+")":""),!!k.later]}),K.id),"What to make: each kind declares its record, the template that plays it, its sources, its generators, its format and its prompt template (Library › 5.7 Authoring holds the defaults).")+
       row("For",kSelect('data-mk="part"',s.regions.map(function(x){return[x.key,x.name]}),s.region?s.region.key:"")+(b?'<canvas class="mm-crop" data-mkcrop="'+[b.x0,b.y0,b.x1,b.y1].join(",")+'" aria-label="The crop" width="'+Math.round((b.x1-b.x0)*2)+'" height="'+Math.round((b.y1-b.y0)*2)+'"></canvas><span class="uses">Frame 0: the wall as it is, so the file grows out of the real tiles</span>':""),"The region the file fits (a part or a shape of the place; started from a use, its anchor): its crop from the wall, at the box plus 10 % (the job card names it in the wall's units).")+
-      row("Source",segOf(K.sources.map(function(v){var w=(MEDIA_SOURCES.filter(function(x){return x[0]===v})[0]||[v,v])[1];return{attrs:'data-mksrc="'+v+'"',label:esc(w),on:v===s.src}})),"Code look: the use keeps its look, no file (the first choice for what the code already draws well). Generate: a job for the Architect's runner. Blender: a job for the Architect's Blender script. Upload: a file you have.")+
+      row("Source",segOf(mediaSourcesOf(K).map(function(v){var w=(MEDIA_SOURCES.filter(function(x){return x[0]===v})[0]||[v,v])[1];return{attrs:'data-mksrc="'+v+'"',label:esc(w),on:v===s.src}})),"Library first (a fixed rule): the sources in this order. Code look: the use keeps its look, no file (the first choice for what the code already draws well). Stock: a free library asset (CC0, public domain, CC BY with its credit), palette-locked to the wall. Upload: a file you have. Blender: a job for the Architect's Blender script. Capture: a photo or a scan. Generate: a job for the Architect's runner, last, when no library asset fits or the asset grows from the wall.")+
       (ch?note("The code look: nothing to make. "+(K.twin?"Its look, "+((effectResolve({look:K.twin})||{}).name||K.twin)+", plays on the region (the code twin of any file).":"")):
        (s.src==="upload"?note("Upload: put the file beside the Lab and add it with Add the files (its record is a Draft until you approve it)."):
         row("With",'<span class="ro" data-mkwith="1">'+esc(s.row?s.row.name+(K.format.s?" · "+K.format.s+" s":"")+" · "+s.takes+(s.takes===1?" take":" takes"):"no generator")+'</span>'+

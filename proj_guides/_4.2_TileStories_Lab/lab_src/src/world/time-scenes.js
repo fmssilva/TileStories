@@ -1,0 +1,107 @@
+/* The city through time and the show for everyone, tested in the prototype (round P10.9; study _4.5 E3, E2, call 174; Lab only): the
+   console's scenes press what the developer presses. ct_acts plays the 1755 step's scene (its four acts, the rebuilding line, the time
+   slider dragged back to c. 1700, Done; then Calm's four stills); ws_film takes the show at A tour of the wall's end "On your phone"
+   (the rest view glides to the ships, the bells and the square, and ends on the palace); ws_ar starts it from the ✦ menu "On the wall"
+   (the good spot: stepped back with the zoom-out key and to the side with the arrow keys; the aim target on the ships, then the bells);
+   ws_quick ends a Quick tour with the 45 s show; hero_wall plays the heroes' drafts (the living quay, the door over its cover patch,
+   the palace's colour along the grid), each labelled. */
+var CTSC={};
+/* the scene's own setup on top of the moments' (world/moment-scenes.js wmsSetup): the visit's way to watch forgotten */
+/* (and the solemn scene's quiet minutes before a show, so each scene starts as a fresh visit) */
+function ctsSetup(){wmsSetup();CTSC.way=sgMem().showWay;sgMem().showWay="";CTSC.zb=D.app.main.zoom.buttons;CTSC.sol=sgMem().solemnEnd;sgMem().solemnEnd=0}
+function ctsPut(r){sgMem().showWay=CTSC.way;sgMem().solemnEnd=CTSC.sol||0;D.app.main.zoom.buttons=CTSC.zb;ph.dispatchEvent(new PointerEvent("pointerleave"));return wmsPut(r)}
+/* a key the developer presses with the pointer over the phone (world's keyboard twins: - steps back, the arrows step to the side) */
+function ctsKey(k){ph.dispatchEvent(new PointerEvent("pointerenter"));document.dispatchEvent(new KeyboardEvent("keydown",{key:k,bubbles:true,cancelable:true}))}
+/* A tour of the wall played to its last stop's end (the other stops skipped as seen): the finale's offer */
+function ctsTourEnd(){rtStart("wall_tour",{why:"the scene",from:"start",pose:true});return twUntil(function(){return ui.route&&ui.route.phase==="stop"&&G.on},15000).then(function(ok){if(!ok)return false;
+  var R=ui.route,cur=R.stops[R.i].place;R.stops.forEach(function(s){if(s.place!==cur)R.state=routeReduce(R.state,{type:"skip",id:s.place,how:"seen"},rtCtx(R,rtHere()))});
+  rtsEnd();return twUntil(function(){return G.scene&&G.scene.sc.kind==="show"&&G.scene.phase==="offer"&&G.scene.at},20000)})}
+/* the slider's track pressed at a share of its width (the visitor's drag ends there) */
+function ctsSlide(el,f){var r=el.getBoundingClientRect(),o={bubbles:true,cancelable:true,composed:true,pointerId:53,pointerType:"touch",isPrimary:true,clientX:r.left+r.width*f,clientY:r.top+r.height/2};
+  el.dispatchEvent(new PointerEvent("pointerdown",o));document.dispatchEvent(new PointerEvent("pointerup",o))}
+function ctsChips(){return[].map.call(ph.querySelectorAll('[data-ws="show"],[data-ws="film"],[data-ws="wall"],[data-ws="tell"]'),function(x){return x.dataset.ws}).join()}
+
+AGSCENES.push({id:"ct_acts",where:"wall",label:"The city through time · the 1755 step's scene: c. 1700, the quake, the rebuilding, today on the palace; the slider back to c. 1700; Calm's four stills",
+  q:T("nothing: starts the palace's tour at its 1755 step, presses Show me, drags the years slider back to c. 1700 and presses Done; then at Calm plays it again",
+    "nada: começa a visita do paço no passo de 1755, carrega em Mostra-me, arrasta o seletor dos anos até c. 1700 e carrega em Pronto; depois em Calma toca outra vez"),
+  expect:T("The wall c. 1700 with its line, the earthquake, then on the palace's front the Praça do Comércio's arcades rise tile by tile (Reconstruction at the top) with the rebuilding line, then today's square fades in. The years slider appears; at c. 1700 the palace is back. At Calm: four stills, one an act.",
+    "A parede c. 1700 com a sua frase, o terramoto, depois na frente do paço as arcadas da Praça do Comércio sobem azulejo a azulejo (Reconstituição em cima) com a frase da reconstrução, depois a praça de hoje aparece. Surge o seletor dos anos; em c. 1700 o paço volta. Em Calma: quatro imagens, uma por ato."),
+  setup:function(){wmsSetup()},
+  act:function(){var d={labels:{}},bad=function(why){return wmsPut([false,why,d])};wsDemo();twUntil(function(){return!!ui.wt},4000).then(function(){if(ui.wt)wtPose(wtPlace())});
+    return twUntil(function(){return G.scene&&!G.scene.sc.kind&&G.scene.phase==="offer"&&ph.querySelector('[data-ws="show"]')},40000).then(function(r){if(!r)return bad("the 1755 step offered no scene");d.len=G.scene.plan.len_s;d.acts=G.scene.plan.acts.map(function(a){return a.key});
+      if(d.acts.join()!=="c1700,quake,rebuild,today")return bad("the plan's acts are not the four in order ("+d.acts+")");gsTap('[data-ws="show"]');return twUntil(function(){return G.scene&&G.scene.phase==="play"},4000)}).then(function(r){if(Array.isArray(r))return r;if(!r)return bad("Show me did not play it");
+      G.scene.speed=6;var w=setInterval(function(){var s=G.scene;if(!s||!s.plan.acts)return;var k=actAt(s.plan,s.t);if(k>=0){var key=s.plan.acts[k].key,t=ph.querySelector(".ws-top");if(t&&!d.labels[key])d.labels[key]=t.textContent}},60);
+      return twUntil(function(){return G.scene&&G.scene.phase==="slider"},60000).then(function(ok){clearInterval(w);return ok})}).then(function(r){if(Array.isArray(r))return r;var s=G.scene;if(!r)return bad("the slider did not follow the acts ("+(s&&s.phase)+")");
+      d.seen=s.actsSeen;d.k=s.actKSeen;d.said=Object.keys(s.said);if(d.seen.join()!=="c1700,quake,rebuild,today")return bad("the acts did not play in order ("+d.seen+")");
+      if(!(d.k.rebuild>=1&&d.k.today>=1))return bad("the rebuilding or today did not draw on the region ("+JSON.stringify(d.k)+")");
+      if(!/Reconstruction/.test(d.labels.rebuild||"")||!/1758/.test(d.labels.rebuild||""))return bad("act 3 has no label at the top ("+JSON.stringify(d.labels)+")");
+      if(!d.said.some(function(t){return/Pombal/.test(t)})||!d.said.some(function(t){return/Today the Praça/.test(t)}))return bad("the rebuilding's or today's line was not said ("+d.said.join(" | ")+")");
+      var rg=ph.querySelector('.wa-slider [data-wa="v"]');if(!rg)return bad("no slider on the phone");d.v0=s.v;ctsSlide(rg,0);return gsWait(400).then(function(){d.v=s.v;d.at=s.actK;d.top=(ph.querySelector(".ws-top")||{}).textContent||"";
+        if(d.v!==0||d.at.a!=="c1700"||d.at.k!==0||!/c\. 1700/.test(d.top))return bad("the slider did not take the region back to c. 1700 ("+JSON.stringify({v:d.v,at:d.at,top:d.top})+")");
+        gsTap('.wa-slider [data-wa="done"]');return twUntil(function(){return!G.scene||G.scene!==s},3000)})}).then(function(r){if(Array.isArray(r))return r;if(!r)return bad("Done did not close the slider");d.last=G.sceneLast.acts;
+      sceneEnd("aborted");if(G.on)stopTour();twMotion("calm");wsDemo();twUntil(function(){return!!ui.wt},4000).then(function(){if(ui.wt)wtPose(wtPlace())});return twUntil(function(){return G.scene&&G.scene.phase==="offer"&&ph.querySelector('[data-ws="show"]')},40000)}).then(function(r){if(Array.isArray(r))return r;if(!r)return bad("the scene was not offered at Calm");
+      gsTap('[data-ws="show"]');return twUntil(function(){return G.scene&&G.scene.phase==="play"},4000)}).then(function(r){if(Array.isArray(r))return r;var p=G.scene.plan;d.calm=p.stills.map(function(x){return x.key});
+      if(p.form!=="calm"||d.calm.join()!=="before,cracks,arcades,today")return bad("Calm's stills are not one an act ("+p.form+": "+d.calm+")");G.scene.t=(p.stills[2].t0+p.stills[2].t1)/2;
+      return gsWait(400).then(function(){d.calmAt=G.scene&&G.scene.actK&&G.scene.actK.still;twMotion("");if(d.calmAt!=="arcades")return bad("Calm's third still did not draw the arcades ("+d.calmAt+")");
+        return wmsPut([true,"acts "+d.seen.join(" → ")+" ("+d.len+" s), act 3's label “"+d.labels.rebuild+"”, the rebuilding and today's lines said; the slider back to c. 1700 ("+d.top+"), Done; Calm: "+d.calm.join(", "),d])})})}});
+
+AGSCENES.push({id:"ws_film",where:"wall",label:"The show for everyone · at A tour of the wall's end: the two ways and Not now; On your phone: the whole wall, then the ships, the bells, the square, ending on the palace",
+  q:T("nothing: plays A tour of the wall to its end at Normal and presses On your phone, like a film",
+    "nada: toca Uma volta à parede até ao fim em Normal e carrega em No telemóvel, como um filme"),
+  expect:T("At the tour's end Azu offers the show with three chips: On your phone, like a film · On the wall · Not now. On your phone: the whole wall shows, letterboxed, then the view glides to the ships, the bells and the square as each plays, and ends on the palace in light; the camera comes back after.",
+    "No fim da visita o Azu oferece o espetáculo com três botões: No telemóvel, como um filme · Na parede · Agora não. No telemóvel: a parede inteira aparece, em faixa, depois a vista desliza para os barcos, os sinos e o largo à medida que tocam, e acaba no paço à luz; a câmara volta depois."),
+  setup:function(){ctsSetup()},
+  act:function(){var d={},bad=function(why){return ctsPut([false,why,d])};
+    return ctsTourEnd().then(function(r){if(!r)return bad("the tour's end offered no show ("+(ui.route&&ui.route.showWhy||"")+")");d.chips=ctsChips();if(d.chips!=="film,wall,tell")return bad("the offer's chips are not the two ways and Not now ("+d.chips+")");
+      d.cam0=[ui.camX,ui.camY,ui.camZoom];gsTap('[data-ws="film"]');return twUntil(function(){return G.scene&&G.scene.phase==="play"},4000)}).then(function(r){if(Array.isArray(r))return r;var s=G.scene;if(!r)return bad("On your phone did not play it");
+      d.way=s.way;d.kept=sgMem().showWay;d.z0=Math.round(ui.camZoom*100)/100;d.film=ph.classList.contains("wch-film");if(d.way!=="film"||d.kept!=="film"||!d.film||!(d.z0<1))return bad("the film did not open on the whole wall ("+JSON.stringify(d)+")");
+      d.shots=s.shots.map(function(x){return x.uses.join("+")});s.speed=6;// (the scene wrapped: a finale's scene carries a then of its own, which a promise would take for a thenable)
+      return twUntil(function(){return!G.scene||G.scene!==s||G.scene.phase!=="play"},40000).then(function(){return{s:s}})}).then(function(w){if(Array.isArray(w))return w;var s=w.s;
+      d.seen=(s.filmSeen||[]).map(function(i){return i<0?"wall":d.shots[i]});var has=function(re){return d.seen.some(function(x){return re.test(x)})};
+      if(!has(/rp2/)||!has(/tw3|dc2/)||!has(/sq1/))return bad("the film did not glide to the ships, the bells and the square ("+d.seen.join(" | ")+")");if(!/rp5/.test(d.seen[d.seen.length-1]))return bad("the film did not end on the palace ("+d.seen.join(" | ")+")");
+      if(G.scene)sceneEnd("aborted");d.cam1=[ui.camX,ui.camY,ui.camZoom];if(Math.abs(d.cam1[2]-d.cam0[2])>0.01)return bad("the camera did not come back ("+d.cam0+" → "+d.cam1+")");
+      return ctsPut([true,"the offer's chips "+d.chips+"; On your phone: the whole wall (zoom "+d.z0+"), then "+d.seen.join(" → ")+"; the way kept for the visit, the camera back",d])})}});
+
+AGSCENES.push({id:"ws_ar",where:"wall",label:"The show for everyone · from the ✦ menu On the wall: the good spot (back and to the side), then the aim target on the ships, then the bells",
+  q:T("nothing: opens the ✦ menu, presses The wall comes alive, then On the wall; steps back with the zoom-out key and to the side with the arrow keys",
+    "nada: abre o menu ✦, carrega em A parede ganha vida e depois em Na parede; recua com a tecla de afastar e vai para o lado com as setas"),
+  expect:T("Azu asks how to watch; On the wall: he asks you to step back and to the side, a meter shows how much of the wall is in view; at the spot he says so and the show starts. A pilot's sight sits on the ships, then moves to the bells (an arrow at the edge when it is off the screen).",
+    "O Azu pergunta como ver; Na parede: pede para recuar e ir para o lado, um medidor mostra quanto da parede está à vista; no sítio certo diz-o e o espetáculo começa. Uma mira fica nos barcos e depois passa para os sinos (uma seta na borda quando está fora do ecrã)."),
+  setup:function(){ctsSetup()},
+  act:function(){var d={keys:0},bad=function(why){return ctsPut([false,why,d])};gbMenu(true);
+    return gsWait(300).then(function(){var b=ph.querySelector('[data-gbgo="mo:alive"]');if(!b)return bad("the ✦ menu has no show");gsTouch(b);return twUntil(function(){return G.scene&&G.scene.phase==="offer"&&ph.querySelector('[data-ws="wall"]')},6000)}).then(function(r){if(Array.isArray(r))return r;
+      if(!r)return bad("the ✦ menu did not ask the way");d.chips=ctsChips();gsTap('[data-ws="wall"]');return twUntil(function(){return G.scene&&G.scene.phase==="play"&&G.scene.hold==="spot"&&ph.querySelector(".wch-spot")},4000)}).then(function(r){if(Array.isArray(r))return r;var s=G.scene;
+      if(!r)return bad("On the wall did not start the good spot");d.fit0=s.spot.g.fit;d.say0=s.spot.g.say;if(d.say0!=="back")return bad("the good spot did not ask to step back first ("+JSON.stringify(s.spot.g)+")");
+      // step back (the zoom-out key), then to the side (the arrow keys), as the meter says
+      return(function step(n){var g=G.scene&&G.scene.spot&&G.scene.spot.g;if(!G.scene||G.scene.hold!=="spot"||n>40)return Promise.resolve();d.keys++;ctsKey(g.say==="back"?"-":g.side==="left"?"ArrowLeft":"ArrowRight");return gsWait(160).then(function(){return step(n+1)})})(0).then(function(){return twUntil(function(){return G.scene&&!G.scene.hold},12000)})}).then(function(r){if(Array.isArray(r))return r;var s=G.scene;
+      if(!r||!s)return bad("the good spot was not reached ("+JSON.stringify(s&&s.spot&&s.spot.g)+", "+d.keys+" keys)");d.spot={done:s.spot.done,said:s.spot.said,fit:s.spot.g.fit};if(s.spot.said[0]!=="sw_spot_back"||s.spot.done!=="the good spot")return bad("the good spot's words did not lead there ("+JSON.stringify(d.spot)+")");
+      return twUntil(function(){return s.aim.i>=0&&ph.querySelector(".wch-aim")},4000).then(function(){var sh=s.shots[s.aim.i],a=ph.querySelector(".wch-aim");d.first=sh&&sh.uses.join("+");d.aimAt=a&&[parseFloat(a.style.left),parseFloat(a.style.top)];
+        var b=sh&&sh.box,P=b&&worldToScreen((b.x0+b.x1)/2,(b.y0+b.y1)/2);d.target=P&&[Math.round(P.x),Math.round(P.y)];if(!/rp2/.test(d.first||"")||!d.aimAt||Math.hypot(d.aimAt[0]-P.x,d.aimAt[1]-P.y)>2)return bad("the aim target is not on the ships ("+JSON.stringify(d)+")");
+        s.speed=5;return twUntil(function(){return s.aim.i>=1},12000)})}).then(function(r){if(Array.isArray(r))return r;var s=G.scene;if(!r||!s)return bad("the aim target did not move on");var sh=s.shots[s.aim.i];d.second=sh.uses.join("+");d.said=s.aim.said;
+      if(!/tw3|dc2/.test(d.second))return bad("the aim target did not move to the bells ("+d.second+")");var a=ph.querySelector(".wch-aim"),ar=ph.querySelector(".wch-arrow");d.off=!!(a&&a.classList.contains("is-off"));d.arrow=!!ar;if(d.off&&!d.arrow)return bad("the bells are off the screen and no arrow points to them");
+      if(G.scene)sceneEnd("aborted");return ctsPut([true,"the ✦ menu asked "+d.chips+"; On the wall: “step back” at "+Math.round(d.fit0*100)+" %, "+d.keys+" keys to "+Math.round(d.spot.fit*100)+" % ("+d.spot.said.join(", ")+"); the aim on "+d.first+", then "+d.second+(d.off?" (off the screen, its arrow)":""),d])})}});
+
+AGSCENES.push({id:"ws_quick",where:"wall",label:"The show for everyone · a Quick tour of the wall ends with the 45 s show",
+  q:T("nothing: plays A tour of the wall to its end at Quick and presses On your phone, like a film",
+    "nada: toca Uma volta à parede até ao fim em Rápida e carrega em No telemóvel, como um filme"),
+  expect:T("At the Quick tour's end Azu offers the show, \"About 45 seconds\", and it plays its 45 s form.","No fim da visita Rápida o Azu oferece o espetáculo, \"Cerca de 45 segundos\", e toca a sua forma de 45 s."),
+  setup:function(){ctsSetup();P.profile.length="quick";emit("profileChanged","length")},
+  act:function(){var d={},bad=function(why){return ctsPut([false,why,d])};
+    return ctsTourEnd().then(function(r){if(!r)return bad("the Quick tour's end offered no show ("+(ui.route&&ui.route.showWhy||"")+")");var s=G.scene;d.said=Object.keys(s.said);d.len=s.plan.len_s;
+      if(d.len!==45||!d.said.some(function(t){return/About 45 seconds/.test(t)}))return bad("the offer is not the 45 s show ("+d.len+": "+d.said.join(" | ")+")");gsTap('[data-ws="film"]');return twUntil(function(){return G.scene&&G.scene.phase==="play"},4000)}).then(function(r){if(Array.isArray(r))return r;
+      if(!r)return bad("the 45 s show did not play");d.parts=G.scene.plan.parts.length;d.last=G.scene.plan.parts[d.parts-1].t0;sceneEnd("aborted");return ctsPut(d.last<45?[true,"Quick's tour ends with the show offered “"+d.said[d.said.length-1]+"”, its "+d.parts+" parts in 45 s (the last at "+d.last+" s)",d]:[false,"a part starts after 45 s",d])})}});
+
+AGSCENES.push({id:"hero_wall",where:"wall",label:"The heroes' drafts on the wall · the living quay, the door over its cover patch, the palace's colour along the grid, each labelled",
+  q:T("nothing: frames the quay, the Twin-tower church's door and the palace, and plays each one's draft",
+    "nada: enquadra o cais, a porta da Igreja das torres gémeas e o paço, e toca o rascunho de cada um"),
+  expect:T("The quay moves (Animated with AI); the church's door opens over plain wall, its patch's outline hidden by the wall's grain (Reconstruction · AI); the palace turns to colour tile by tile along the grid (Reconstruction · AI).",
+    "O cais mexe (Animado com IA); a porta da igreja abre-se sobre parede lisa, o contorno do remendo escondido pelo grão da parede (Reconstituição · IA); o paço ganha cor azulejo a azulejo pela grelha (Reconstituição · IA)."),
+  setup:function(){wmsSetup()},
+  act:function(){var d={},bad=function(why){return wmsPut([false,why,d])},frame=function(b,z){mmFrame(b,z);return gsWait(300)},lab=function(id){var e=ph.querySelector('[data-whlabel="'+id+'"]');return e?e.textContent.replace(/\s+/g," ").trim():""};
+    return frame([190,380,400,441.5],1.6).then(function(){lifeFire("rp3","the scene");return twUntil(function(){var v=(lifeHostNow().video||[]).filter(function(x){return x.id==="h4_quay_living"})[0];return v&&v.drawn>2&&lab("rp3")},20000)}).then(function(r){d.quay={rung:(WH.rung.rp3||{}).rung,label:lab("rp3")};
+      if(!r||d.quay.rung!=="file"||!/Animated/.test(d.quay.label))return bad("the living quay did not play its draft with its label ("+JSON.stringify(d.quay)+")");
+      return frame([515,325,555,370],2.6).then(function(){lifeFire("tw4","the scene");return twUntil(function(){var x=lifeNow().filter(function(q){return q.id==="tw4"})[0];return x&&x.env>=0.99&&lab("tw4")},8000)})}).then(function(r){if(Array.isArray(r))return r;d.door={rung:(WH.rung.tw4||{}).rung,label:lab("tw4")};
+      if(!r||!/Reconstruction/.test(d.door.label))return bad("the door did not open over its cover patch with its label ("+JSON.stringify(d.door)+")");
+      return frame([280,273,500,397],1.4).then(function(){lifeFire("rp6","the scene");d.env=[];var w=setInterval(function(){var x=lifeNow().filter(function(q){return q.id==="rp6"})[0];if(x)d.env.push(x.env)},80);return twUntil(function(){var x=lifeNow().filter(function(q){return q.id==="rp6"})[0];return x&&x.env>=0.99&&lab("rp6")},10000).then(function(ok){clearInterval(w);return ok})})}).then(function(r){if(Array.isArray(r))return r;
+      d.colour={label:lab("rp6"),partial:d.env.filter(function(v){return v>0.05&&v<0.95}).length};if(!r||!/Reconstruction/.test(d.colour.label)||!/AI/.test(d.colour.label)||d.colour.partial<2)return bad("the palace's colour did not reveal along the grid with its label ("+JSON.stringify(d.colour)+")");
+      return wmsPut([true,"the quay: its draft (“"+d.quay.label+"”); the door: “"+d.door.label+"”; the palace's colour: "+d.colour.partial+" frames of the reveal, “"+d.colour.label+"”",d])})}});

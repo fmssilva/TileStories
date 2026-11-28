@@ -88,9 +88,9 @@ function routeOverNotice(st,now){if(!st||!st.t0)return null;var past=(now-st.t0)
    author's order: about 1 m of walking, it only breaks near-ties), the first walk's weight (+1: counted double, a silent wait), the
    exact search's size, the cut stop's thresholds (done at its show and 70 % heard, fresh under 20 %), the offer after a detour, the route
    kept visible, a pause and a walk-off becoming Stopped, the sentence's resume, the ambient pivot's dwell, a walk past the next stop, a
-   section and the Lab's real length (C5) */
+   section and the Lab's real length (C5), the strategic end's extra walk at most (s: the show's soft rule, round P10.9) */
 var ROUTE_FLEX={pace:0.5,story:2,near:1,exact:12,done:0.7,fresh:0.2,offer_s:8,kept_s:120,pause_s:120,walkoff_s:120,sentence_s:120,pivot_s:12,past_m:1.5,section_m:2.8,real_m:22.5,
-  blocked_s:180,pace_min:0.25,pace_max:1.5,walk_min_m:1,wake_s:1.2,walk_s:12,wake_band:1/3};
+  blocked_s:180,pace_min:0.25,pace_max:1.5,walk_min_m:1,wake_s:1.2,walk_s:12,wake_band:1/3,show_end_s:12};
 /* the place that may wake now (P10.7d's Q4, call 159): held anywhere in the view's central vertical band (wake_band of its width, at any
    height: a place high or low on the long wall wakes too), the one nearest the band's centre line. cands [{id, x, y, on}] (screen px; on:
    in front of the camera), W and H the view's size. Returns the id, or null */
@@ -166,6 +166,12 @@ function routeOrder(left,ctx){ctx=Object.assign({kind:"flexible"},ctx||{});if(ct
   // nearest unseen); the pins still hold
   var free=ctx.kind==="free",body=free?routeNearest(mid,opens?opens.m:c2.here):mid.length<=ROUTE_FLEX.exact?routeExact(mid,opens,fin,c2):routeSweep(mid,opens,fin,c2),seq=(opens?[opens]:[]).concat(body,fin?[fin]:[]);
   var r=out(seq,"");if(force){r.why="your choice";return r}if(free){r.why="nearest first";return r}
+  // round P10.9 (call 174 a): the strategic end for the show, a soft rule: when the finale is a show (ctx.ends) and no stop is pinned
+  // last, an order ending at a far end of the stops is taken if it walks at most show_end_s more; every other rule above still holds
+  if(ctx.ends&&!fin&&mid.length>1){var last=seq[seq.length-1],far=[mid.reduce(function(a,s){return s.m<a.m?s:a}),mid.reduce(function(a,s){return s.m>a.m?s:a})];
+    if(far.indexOf(last)<0){var best=null;far.forEach(function(e){var rest=mid.filter(function(s){return s!==e}),b2=rest.length<=ROUTE_FLEX.exact?routeExact(rest,opens,e,c2):routeSweep(rest,opens,e,c2),q2=(opens?[opens]:[]).concat(b2,[e]),rc=routeCost(q2,ctx,[opens].filter(Boolean));
+      if(rc.c<=r.cost+ROUTE_FLEX.show_end_s&&(!best||rc.c<best.rc.c))best={q:q2,rc:rc}});
+      if(best)return{order:best.q.map(function(s){return s.id}),cost:best.rc.c,backs:best.rc.b,walkM:best.rc.m,secsWalk:best.rc.m/(ctx.pace||ROUTE_FLEX.pace),why:"ends at a far end for the show"}}}
   var inOrder=seq.every(function(s,i){return!i||s.idx>seq[i-1].idx}),pre=fin&&seq.length>1?seq[seq.length-2]:null;
   r.why=inOrder?"in order":fin&&pre&&Math.abs(pre.m-fin.m)>ROUTE_FLEX.section_m?"back for the finale":opens&&opens.role!==""?"opens first":r.backs>0?"nearer end first":"from here";return r}
 /* ----- the visitor's own route (round P10.7d, call 141 a; study _4.6 S5-S7, §5.5; Unity, PROPOSED: VisitorRoute, WallRouteBuilder.CopyStops) ----- */

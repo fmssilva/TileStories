@@ -1,7 +1,20 @@
-# The TileStories Editor index (version 2.19.0, edit in place, 2026-11-28)
+# The TileStories Editor index (version 2.20.0, edit in place, 2026-11-28)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.20.0** (2026-11-28) records round P10.9 (the city through time on the palace's region; the show's two ways to watch),
+with rows added on 3.1 and 6.3, 5.7's Source reordered and no node moved:
+- **3.1 The wall › On the wall › the scene › Acts** (new, in place, `world/wall-acts.js`): the earthquake scene's four acts (c. 1700,
+  the quake, the rebuilding 1758, today), each a foldout with its length per visit length (Quick, Classic, Deep), its line (Fun · Expert,
+  EN · PT), Calm's still and its media record (a reference to 5.1, "Edit ›"; the act's label, "Reconstruction · AI" or the photo's
+  credit, is the record's). After the acts, **The time slider** (its four stops; Done or 25 s untouched continues; Skip leaves it out).
+- **6.3 Moments › the show › How to watch** (new): the visitor's choice (asked once a visit: On your phone, like a film · On the wall ·
+  Not now), **On the phone** (the film: the whole wall, then the glide to each part, ending on the palace), **On the wall** (the aim
+  target and its edge arrow); **The good spot** (the move-back guide's target share of the wall in view); **The tour's end** (the planner's
+  soft rule: end at a far end of the stops when it walks at most 12 s more). Each way names its Unity path.
+- **3.3.4 / 5.7 Make media › Source** is in the library-first order (call 173 g): Code look · Stock · Upload · Blender · Capture ·
+  Generate. Drafts play only in the prototype (`labDraft`, call 174 d).
 
 **Version 2.18.0** (2026-11-23) records round P6.6 (closing P6: every block kind's parts in the reach table, the whole demo card in
 the matrix; call 81's small fixes), with one row added on 3.3.7 and one on 5.1, five tokens approved on 1.2 and no node moved:

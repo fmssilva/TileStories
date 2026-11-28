@@ -120,7 +120,9 @@ D.wall.pois=(function(K){return[
        {id:"tw2",name:"Curtain",look:"wl_curtain",intensity:"normal",placement:{anchor:"shape_5"},cue:"view"},
        /* round P10.8 (_4.5 E2): the show's uses here, cued In a moment: its bells (a sound on its tower window) and people crossing its square */
        {id:"tw3",name:"The bells",look:"wl_sound",intensity:"normal",points:true,media:"media:sfx_bell_distant",placement:{anchor:"shape_5"},cue:"moment"},
-       {id:"sq1",name:"People cross the square",look:"wl_walkers",intensity:"normal",placement:{anchor:"shape_6"},cue:"moment"}]}},
+       {id:"sq1",name:"People cross the square",look:"wl_walkers",intensity:"normal",placement:{anchor:"shape_6"},cue:"moment"},
+       /* round P10.9 (call 174 d): the door opens over its cover patch (H6's draft take 3, a grain pass in code), played In a moment */
+       {id:"tw4",name:"The door opens",look:"wl_window",intensity:"normal",media:"media:h6_door_cover",placement:{anchor:"shape_2"},cue:"moment"}]}},
   {id:"domed_church",name:T("The Domed church","A Igreja da cúpula"),summary:T("Its dome watched over the upper town.","A sua cúpula vigiava a cidade alta."),keywords:T("dome, cupola, upper town, hill","cúpula, zimbório, cidade alta, colina"),
     category:"category_2",level:"level_2",status:"damaged",pos:{x:579,y:124},card:"torreao",
     today:"standing",built:[1700],facts:{people:[],style:["st_baroque"],fn:["fn_worship"],motif:[]},ints:["faith","architecture"],links:[],
@@ -167,14 +169,16 @@ D.wall.pois=(function(K){return[
        {key:"roofline",name:T("The palace's roofline","O telhado do paço"),role:"roofline",at:{x:386,y:306},box:{x0:356,y0:294,x1:416,y1:318}},
        {key:"river",name:T("The river","O rio"),role:"river",at:{x:420,y:412},box:{x0:150,y0:382,x1:640,y1:441.5}},
        {key:"palace_front",name:T("The palace front","A frente do paço"),at:{x:390,y:335},box:{x0:280,y0:280,x1:500,y1:390}}],
-     /* round P9.3 (study §6, §9.5): the river's Living panel (no approved file yet: it plays its code twin, H1's flow on the River
-        part; a take, once approved, plays in its place) and the palace in depth layers (H3's layers, a Draft until approved) */
+     /* round P9.3 (study §6, §9.5): the river's Living panel (round P10.9: H4's draft take, the quay living, plays in the prototype;
+        its code twin H1's flow on the River part) and the palace in depth layers (H3's layers, a Draft until approved) */
      onWall:[{id:"rp1",name:"The palace rises",look:"m3_rise",intensity:"normal",placement:{block:"b_3d",height_cm:24},cue:"view"},
        {id:"rp2",name:"Ships at the quay",look:"wl_ships",intensity:"normal",points:true,placement:{anchor:"shape_r",block:"b_facts"},cue:"step"},
-       {id:"rp3",name:"The river, living",look:"wl_living",intensity:"normal",media:"",placement:{part:"river"},cue:"view"},
+       {id:"rp3",name:"The river, living",look:"wl_living",intensity:"normal",media:"media:h4_quay_living",placement:{part:"river"},cue:"view"},
        {id:"rp4",name:"The palace in depth",look:"wl_layers",intensity:"normal",media:"media:h3_palace_layers",placement:{part:"palace_front"},cue:"view"},
        /* round P10.8 (_4.5 E2): the show ends on the palace in light (cue In a moment) */
-       {id:"rp5",name:"The palace in light",look:"wl_golden",intensity:"normal",points:true,placement:{part:"palace_front"},cue:"moment"}]}}]})(wallKnot);
+       {id:"rp5",name:"The palace in light",look:"wl_golden",intensity:"normal",points:true,placement:{part:"palace_front"},cue:"moment"},
+       /* round P10.9 (call 174 d): the palace in colour, H6's most striking draft (take 2) revealed along the tile grid, In a moment */
+       {id:"rp6",name:"The palace in colour",look:"wl_colour",intensity:"normal",media:"media:h6_palace_colour",placement:{part:"palace_front"},cue:"moment"}]}}]})(wallKnot);
 /* the one row of a place (round P10.7b, study _4.6 §5.2: four builders became this one): every list that shows a place draws it (search's
    rows, Explore's Places, You's My list, the Mini's Stops). Its picture (the place's crop of the wall, world/on-tap.js tapPicture), its name
    (numbered by a list in order; the typed letters in bold in search), its category's symbol and name or the host's own line (a stop's

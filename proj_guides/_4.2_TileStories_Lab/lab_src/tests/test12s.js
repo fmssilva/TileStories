@@ -111,7 +111,8 @@ const p1 = run('var fromPh=D.media.filter(function(r){return((r.make||{}).inputs
   'mediaProblems(null,null,"shipped").filter(function(p){return p.what==="prototype"}).map(function(p){return p.id}).sort().join(","),' +
   'mediaProtoOnly(mRec({inputRights:"own",make:{how:"blender",inputs:["media:wall_source_commons"]}})),mediaProtoOnly(mRec({inputRights:"own",make:{how:"upload"}})),MEDIA_RIGHTS.some(function(x){return x[0]==="prototype"})]');
 ok('[proto] every record made from the CC BY-SA photos is for the prototype only; the Lab\'s stage names none, the shipped stage each one in a pack (the source photo itself is in no pack); a record made from one is too; an own photo never',
-  p1[0] === 7 && p1[1].length === 0 && p1[2] === 0 && p1[3] === 'h2_fall_glb,h2_fall_still,h2_fall_video,h3_carriage_cycle,h3_carriage_still,h3_palace_layers' && p1[4] === true && p1[5] === false && p1[6] === true, p1);
+  // round P10.9: the heroes' drafts made from the photo join them (H4's quay and its still, H6's door patch and colour, H7's act 3)
+  p1[0] === 11 && p1[1].length === 0 && p1[2] === 0 && p1[3] === 'h2_fall_glb,h2_fall_still,h2_fall_video,h3_carriage_cycle,h3_carriage_still,h3_palace_layers,h4_quay_living,h4_quay_still,h6_door_cover,h6_palace_colour,h7_act3_ai_take1' && p1[4] === true && p1[5] === false && p1[6] === true, p1);
 
 // [credits]
 const k1 = run('var CR="Vitor Oliveira, CC BY-SA 2.0",ph=D.media.filter(function(r){return mediaProtoOnly(r)}),C=mediaCredits();' +

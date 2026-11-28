@@ -232,6 +232,9 @@ D.effects={looks:[
      Shader Graph screen tint on the region's repaint quad, revealed in the Timeline) */
   {id:"wl_walkers",name:"People walking",kind:"wall life",o:{part:"agent",sprite:"walkers",size_cm:3.5,speed_cm_s:2.5,every_min_s:12,every_max_s:20},calm:{speed_cm_s:1.8},reduced:"still",still:"the walkers standing on the square",cost:"medium",cue:"moment"},
   {id:"wl_golden",name:"In golden light",kind:"wall life",motion:"transition",o:{part:"repaint",look:"golden",reveal:"sweep",wipe_s:3,feather_cm:3,strength:0.85,delay_s:0},calm:"same",reduced:{wipe_s:0},still:"the region in its golden light, shown at once",cost:"heavy",cue:"moment"},
+  /* round P10.9 (call 174 d): the palace in colour, a repaint revealed along the tile grid (its file H6's draft; its code twin a warm
+     recolour of the wall's own picture); Unity a Shader Graph repaint quad with a per-cell threshold */
+  {id:"wl_colour",name:"In colour",kind:"wall life",motion:"transition",o:{part:"repaint",look:"colour",reveal:"grid",wipe_s:3.2,feather_cm:2,strength:1,delay_s:0},calm:"same",reduced:{wipe_s:0},still:"the region in colour, shown at once",cost:"heavy",cue:"moment"},
   {id:"wl_window",name:"Window opens",kind:"wall life",motion:"transition",o:{part:"hinged",angle_deg:70,dur_s:0.9,interior:true,close_on_unfocus:true},calm:"same",reduced:{dur_s:0},still:"the window shown open",cost:"medium",cue:"focus"},
   /* 3D on the wall (merge P5.1, MEDIA_MAP §2.1, X13): the model of a place's 3D Model block standing at the place. It turns by a drag,
      yaw only and upright, and it stays at its place (fixed rules); Visitor may zoom (Off by default, call 14: the visitor walks closer)
