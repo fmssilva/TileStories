@@ -69,7 +69,7 @@ ok('[fate] ...on the Lab wall: the palace and the twin church lost, Castle hill 
 
 // ---------- [facet] ----------
 const pass = f => E.filter(e => e.kind === 'place' && cx.facetFilter(e, f)).map(e => e.id).sort().join();
-ok('[facet] a category, main or Also: Military keeps Castle hill (its Also); Economic keeps the palace (its Also)', pass({ cats: ['category_3'] }) === 'castle_hill' && pass({ cats: ['category_5'] }) === 'ribeira_palace', [pass({ cats: ['category_3'] }), pass({ cats: ['category_5'] })]);
+ok('[facet] a category, main or Also: Military keeps Castle hill (its Also); Economic keeps the gate and the palace (each its Also, call 166 b)', pass({ cats: ['category_3'] }) === 'castle_hill' && pass({ cats: ['category_5'] }) === 'arched_gate,ribeira_palace', [pass({ cats: ['category_3'] }), pass({ cats: ['category_5'] })]);
 ok('[facet] several values of one facet add up: The sea and trade or Art and tiles is the arched gate and the domed church', pass({ ints: ['sea', 'art'] }) === 'arched_gate,domed_church', pass({ ints: ['sea', 'art'] }));
 ok('[facet] the facets narrow each other: Architecture + Lost is the palace and the twin church; Religious + Survived is none',
   pass({ ints: ['architecture'], fates: ['fate_lost'] }) === 'ribeira_palace,twin_tower_church' && pass({ cats: ['category_2'], fates: ['fate_survived'] }) === '', [pass({ ints: ['architecture'], fates: ['fate_lost'] }), pass({ cats: ['category_2'], fates: ['fate_survived'] })]);

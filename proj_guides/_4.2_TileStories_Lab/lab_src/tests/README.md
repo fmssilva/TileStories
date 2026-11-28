@@ -1143,3 +1143,14 @@ What each test file in this folder checks, by the modules it covers. How to run 
   test13i ([badges] now test13w [medals]; its places regex reads an Also), test11y and test13j (the medal stamps, 6.2's Medals item, 1.3's
   reference), test9v [nearby] (the picks are the palace's Linked places), test10q [editor] [set] [offer] (one published Azure set: Ryan ·
   Duarte offered, Sonia · Raquel this computer only; the pick on a complete stand-in set).
+- **The suggestions' engine, the moments, the one pace and the in-tour asks** (`world/suggest-plan`, `world/suggest-moments`, `world/tour-asks`,
+  `world/suggest-scenes`, round P10.7g, calls 145, 164, 166): `tests/test13w.js` (Node) also runs the engine on the same fixtures: [rank] the
+  ranker's top 3 per place (§4.5, MMR, offered at 0.40; Fun's top 1 on the domes), [session] the visit's three steps (the domed church
+  "worship, from the Twin-tower church"; Fun's step 3; the half-life; the gates; Not this kind), [pace] the one pace (an ambient offer at
+  3:00 holds the ask until 7:00; the ask first; three asks; the first minutes; a Solemn scene and 2 min after; two ignored double the
+  gap; silence keeps the default) and [gate] the Lab's gate with its Economic Also at 0.98 (MUTATE adds prior, mmr, memory, order, asks,
+  silence, solemn). `tests/test13y.js` (about 3 min) presses the developer's controls: the console's `sg_stop`, `ask_quiz`, `ask_pace`
+  and `sg_fun`; What next?'s For you at a tour's end on the wall and the search's For you (a real tap opens one); Settings › The guide ›
+  Suggestions Off and back; App › 1.3's Where to ask and 6.0 › Azu's offers' How often, each one Undo step (MUTATE: add, pace, ask, fun,
+  foryou). Moved: test13u and test13m (the gate's Economic Also: two Economic places), test13x [facts] (0.98), test11y (Choose asks the
+  look only by default: its onboarding checks set Where to ask At the start), test8u (the console's scenes counted to 121).

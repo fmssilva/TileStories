@@ -93,14 +93,16 @@ function wallKnot(x,y,corner,radius){return{x:x,y:y,corner:corner||"",radius:rad
    own motifs; the finds in its section add theirs)}, ints (its own interests, beside the roll-up of the blocks it really tells: world/
    visit-time.js placeInterests), links [{place, why (every language and audience), state: "own" | "confirmed" | "hidden", facet}]: the
    author's decisions on its Linked places (world/suggest.js), stored once, on the place where the author made them. The two own links of
-   §4.4; the gate takes the Manueline style and the twin church Filippo Terzi to show those facets. Unity: POIData.today, built_years,
+   §4.4; the gate takes the Manueline style and the Economic Also, and the twin church Filippo Terzi, to show those facets.
+   Every place's name carries its article, as the palace's does (call 166 a: EN The, PT O or A; nameIn lower-cases it mid-sentence and
+   joins it to a PT preposition, "da Porta em arco"). Unity: POIData.today, built_years,
    facets (FacetPick {term_key, role}), own_interests, links (PlaceLink) (PROPOSED) */
 /* the places: W's six (positions and shapes in the plane's units), each a stand-in card (call 118 d: the four existing cards reused, no
    new card written now: the Arched gate the Tagus's, the Twin-tower church the square's, the Domed church the Torreão's, Castle hill the
    Ribeira Palace's), and the Ribeira Palace itself at the riverside (the Lab's sample, SCREENS_MAP decision 1; point: the point with a card it is). world.onWall: the place's Media here
    on the wall (Places › the POI › On the wall, 3.3.5), each a use of a Wall Life look; placement.anchor names its shape */
 D.wall.pois=(function(K){return[
-  {id:"twin_tower_church",name:T("Twin-tower church","Igreja das duas torres"),summary:T("A baroque church on the river square, lost in 1755.","Uma igreja barroca na praça do rio, perdida em 1755."),keywords:T("baroque, towers, bells, square, 1755, lost","barroca, torres, sinos, praça, 1755, perdida"),
+  {id:"twin_tower_church",name:T("The Twin-tower church","A Igreja das duas torres"),summary:T("A baroque church on the river square, lost in 1755.","Uma igreja barroca na praça do rio, perdida em 1755."),keywords:T("baroque, towers, bells, square, 1755, lost","barroca, torres, sinos, praça, 1755, perdida"),
     category:"category_2",level:"level_1",status:"lost",pos:{x:536,y:300},card:"square",
     today:"gone",built:[1590],facts:{people:[{t:"pe_terzi",role:"built"}],style:["st_mannerist"],fn:["fn_worship"],motif:[]},ints:["faith","quake","architecture"],links:[],
     world:{presence:"",point:"",region:"",tap:"",shapes:[
@@ -111,30 +113,30 @@ D.wall.pois=(function(K){return[
       {key:"shape_5",name:"Tower window",type:"polygon",look:"rg_quiet",default_corner:"sharp",knots:[K(511,300),K(524,300),K(524,318),K(511,318)]}],
      onWall:[{id:"tw1",name:"Night facade",look:"wl_night",intensity:"normal",placement:{anchor:"shape_1"},cue:"view"},
        {id:"tw2",name:"Curtain",look:"wl_curtain",intensity:"normal",placement:{anchor:"shape_5"},cue:"view"}]}},
-  {id:"domed_church",name:T("Domed church","Igreja da cúpula"),summary:T("Its dome watched over the upper town.","A sua cúpula vigiava a cidade alta."),keywords:T("dome, cupola, upper town, hill","cúpula, zimbório, cidade alta, colina"),
+  {id:"domed_church",name:T("The Domed church","A Igreja da cúpula"),summary:T("Its dome watched over the upper town.","A sua cúpula vigiava a cidade alta."),keywords:T("dome, cupola, upper town, hill","cúpula, zimbório, cidade alta, colina"),
     category:"category_2",level:"level_2",status:"damaged",pos:{x:579,y:124},card:"torreao",
     today:"standing",built:[1700],facts:{people:[],style:["st_baroque"],fn:["fn_worship"],motif:[]},ints:["faith","architecture"],links:[],
     world:{presence:"",point:"",region:"rg_wash",tap:"",shapes:[
       {key:"shape_1",name:"Outline",type:"polygon",look:"",default_corner:"sharp",knots:[K(568,156),K(568,123),K(571,118,"smooth"),K(579,115.5,"smooth"),K(587,118,"smooth"),K(591.5,123),K(591.5,140),K(611,140),K(611,156)]},
       {key:"shape_2",name:"Window",type:"polygon",look:"rg_quiet",default_corner:"sharp",knots:[K(573,123),K(586,123),K(586,140),K(573,140)]}],
      onWall:[{id:"dc1",name:"Shutters",look:"wl_window",intensity:"normal",placement:{anchor:"shape_2"},cue:"focus"}]}},
-  {id:"arched_gate",name:T("Arched gate","Porta em arco"),summary:T("Where goods came up from the river.","Por onde as mercadorias subiam do rio."),keywords:T("arch, river, goods, trade, road, tram","arco, rio, mercadorias, comércio, estrada, elétrico"),
-    category:"category_6",level:"level_3",status:"intact",pos:{x:267,y:356},card:"river",
+  {id:"arched_gate",name:T("The Arched gate","A Porta em arco"),summary:T("Where goods came up from the river.","Por onde as mercadorias subiam do rio."),keywords:T("arch, river, goods, trade, road, tram","arco, rio, mercadorias, comércio, estrada, elétrico"),
+    category:"category_6",also:["category_5"],level:"level_3",status:"intact",pos:{x:267,y:356},card:"river",
     today:"gone",built:[1520],facts:{people:[],style:["st_manueline"],fn:["fn_trade","fn_wayin"],motif:["mo_ships"]},ints:["sea","daily"],
     links:[{place:"ribeira_palace",why:T("The goods came up from the river, where the crown lived.","As mercadorias subiam do rio, onde vivia a coroa."),state:"own"}],
     world:{presence:"both",point:"",region:"",tap:"",shapes:[
       {key:"shape_1",name:"Riverside road",type:"path",look:"rg_route",default_corner:"smooth",knots:[K(120,399),K(230,395),K(330,393),K(440,398)]}],
      onWall:[{id:"ag1",name:"Tram",look:"wl_tram",intensity:"normal",placement:{anchor:"shape_1"},cue:"view"}]}},
-  {id:"castle_hill",name:T("Castle hill","Colina do castelo"),summary:T("The castle's hill over the town.","A colina do castelo sobre a cidade."),keywords:T("walls, fortress, São Jorge, Moors, view","muralhas, fortaleza, São Jorge, mouros, vista"),
+  {id:"castle_hill",name:T("The Castle hill","A Colina do castelo"),summary:T("The castle's hill over the town.","A colina do castelo sobre a cidade."),keywords:T("walls, fortress, São Jorge, Moors, view","muralhas, fortaleza, São Jorge, mouros, vista"),
     category:"category_1",also:["category_3"],level:"level_2",status:"damaged",pos:{x:252,y:178},card:"painting",
     today:"standing",built:[1147],facts:{people:[{t:"pe_manuel",role:"lived"}],style:["st_medieval"],fn:["fn_royal","fn_defence"],motif:[]},ints:["politics","architecture"],
     links:[{place:"ribeira_palace",why:T("The court moved down from the castle to the river, around 1500.","A corte desceu do castelo para junto do rio, por volta de 1500."),state:"own"}],
     world:{presence:"",point:"",region:"",tap:"",shapes:[
       {key:"shape_1",name:"Outline",type:"polygon",look:"",default_corner:"sharp",knots:[K(220,204),K(220,156),K(228,148),K(236,154),K(236,163),K(254.5,153.5),K(269.5,163),K(270,161.5),K(282,161.5),K(282,204)]}],onWall:[]}},
-  {id:"hilltop_convent",name:T("Hilltop convent","Convento no alto"),summary:T("A convent high on the hill. Its story is on its way.","Um convento no alto da colina. A sua história vem a caminho."),keywords:T("nuns, monastery, bell tower, hill","freiras, mosteiro, torre sineira, colina"),category:"category_2",level:"level_3",status:"",soon:true,pos:{x:149,y:139},card:"",
+  {id:"hilltop_convent",name:T("The Hilltop convent","O Convento no alto"),summary:T("A convent high on the hill. Its story is on its way.","Um convento no alto da colina. A sua história vem a caminho."),keywords:T("nuns, monastery, bell tower, hill","freiras, mosteiro, torre sineira, colina"),category:"category_2",level:"level_3",status:"",soon:true,pos:{x:149,y:139},card:"",
     today:"",built:[1300],facts:{people:[],style:["st_gothic"],fn:["fn_worship","fn_home"],motif:[]},ints:["faith","daily"],links:[],
     world:{presence:"",point:"",region:"",tap:"",shapes:[],onWall:[]}},
-  {id:"arcaded_house",name:T("Arcaded house","Casa com arcadas"),summary:T("A house with arches by the road. Its story is on its way.","Uma casa com arcadas junto à estrada. A sua história vem a caminho."),keywords:T("arches, arcade, home, road","arcos, arcadas, casa, estrada"),category:"category_4",level:"level_3",status:"",soon:true,pos:{x:160,y:361},card:"",
+  {id:"arcaded_house",name:T("The Arcaded house","A Casa com arcadas"),summary:T("A house with arches by the road. Its story is on its way.","Uma casa com arcadas junto à estrada. A sua história vem a caminho."),keywords:T("arches, arcade, home, road","arcos, arcadas, casa, estrada"),category:"category_4",level:"level_3",status:"",soon:true,pos:{x:160,y:361},card:"",
     today:"",built:[],facts:{people:[],style:[],fn:["fn_home"],motif:[]},ints:["daily"],links:[],
     world:{presence:"",point:"",region:"",tap:"",shapes:[],onWall:[]}},
   {id:"ribeira_palace",name:T("The Ribeira Palace","O Paço da Ribeira"),summary:T("The king's palace on the river, before 1755.","O palácio do rei junto ao rio, antes de 1755."),keywords:T("king, royal, river, Terreiro do Paço, library, 1755","rei, real, rio, Terreiro do Paço, biblioteca, 1755"),

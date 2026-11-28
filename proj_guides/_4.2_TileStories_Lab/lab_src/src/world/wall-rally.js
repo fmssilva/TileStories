@@ -16,7 +16,7 @@
    - Ways in: Expert's Play on the wall's welcome (the rally first, the hunt beside it), Explore's Games, the ✦ menu, 6.2's Try.
    State: D.wall.games (the rally: its places, its counts, along a route, Shown), ui.rally (playing: the questions, the one asked, the
    tries, the answers, the clock and the rung). */
-D.wall.games.push({id:"rally",kind:"rally",name:T("The quiz rally","O rali de perguntas"),shown:"all",route:"off",n:{quick:RALLY_RULES.n.quick,classic:RALLY_RULES.n.classic,deep:RALLY_RULES.n.deep},
+D.wall.games.push({id:"rally",kind:"rally",name:T("The quiz rally","O rali de perguntas"),shown:"all",route:"stops",n:{quick:RALLY_RULES.n.quick,classic:RALLY_RULES.n.classic,deep:RALLY_RULES.n.deep},
   places:(function(){var o={};D.wall.pois.forEach(function(p){if(!p.soon)o[p.id]=true});return o})()});
 ui.rally=null;
 COMP["exp:rally"]=["Experiences","Games › The quiz rally"];
@@ -161,9 +161,12 @@ on("world.drawOver",function(e){var X=ui.rally;if(!X||!X.it||!X.it.wall||LAB.wal
    its end (the places of the stops played) ----- */
 /* what the rally asks after this stop: "stop" (a question about its place), "finale" (the route's end), or null; it asks nothing twice at
    a stop. The timeline sort at a route's end waits for it (world/wall-sort.js) */
-function rallyWants(R,nx){var g=rallyGame();if(!g||g.route==="off"||ui.rally||!R||R.i<0||!rallyPlayable())return null;var place=R.stops[R.i].place;
-  if(g.route==="stops")return R.rlAt!==place&&R.i>0&&(R.rlUsed||[]).length<(RALLY_RULES.route_cap[R.len]||3)&&rallyPick0({n:1,at:place,used:R.rlUsed||[]}).length?"stop":null;
-  return g.route==="finale"&&!nx&&!R.rlFinale?"finale":null}
+function rallyWants(R,nx){var g=rallyGame(),rt=rallyRouteNow(g);if(!g||rt==="off"||ui.rally||!R||R.i<0||!rallyPlayable())return null;var place=R.stops[R.i].place;
+  if(rt==="stops")return R.rlAt!==place&&R.i>0&&(R.rlUsed||[]).length<(RALLY_RULES.route_cap[R.len]||3)&&rallyPick0({n:1,at:place,used:R.rlUsed||[]}).length?"stop":null;
+  return rt==="finale"&&!nx&&!R.rlFinale?"finale":null}
+/* the rally along this visitor's route (round P10.7g, call 145 a): the author's Along a route is the most the visitor may turn on; the
+   visitor's own (P.prefs.rallyAlong) is Off until Azu asks (world/tour-asks.js) or Settings › The guide › Quiz along the tour turns it on */
+function rallyRouteNow(g){return!g||P.prefs.rallyAlong!=="stops"?"off":g.route}
 on("route.afterStop",function(R,nx){var w=rallyWants(R,nx),g=rallyGame(),place=R.stops[R.i]&&R.stops[R.i].place;if(!w)return;
   if(w==="stop"){R.rlAt=place;return rallyStart("a stop",{route:R,at:place,n:1})?true:undefined}
   R.rlFinale=true;var seen=R.stops.map(function(s){return s.place});return rallyStart("the route's finale",{route:R,finale:true,places:seen.filter(function(id){return rallyPlaces(g).indexOf(id)>=0}),n:rallyCount(R.len)})?true:undefined});
@@ -208,7 +211,7 @@ GAME_EDIT.rally={line:function(g){var n=rallyPick(rallyPool(),{aud:audienceNow()
   D.wall.pois.filter(function(p){return!p.soon}).forEach(function(p){h+=row(esc(L(p.name)),pseg(G0+".places."+p.id,["true","false"],["Asked","Left out"]),"Left out: no question that names this place is asked.")});
   h+=["quick","classic","deep"].map(function(len){return row("How many · "+esc(TXT("length_"+len)),pslider(G0+".n."+len,1,10,1),"How many questions the rally asks on its own at this visit length (Quick 3, Classic 5, Deep 8 by default), at most as many as it has.")}).join("")+
     refRow("Scoring","from Shared rules (6.0 › Games): Expert's score kept, Fun's stars and Try again",'data-rlgo="rules"',"Open 6.0 ›","The rules every rally starts with.")+
-    row("Along a route",pseg(G0+".route",["off","stops","finale"],["Off","A question at each stop","One finale"]),"Layered on the tour (study §5.1, The game): a question at a stop after its telling (never the first stop; at most the planner's rhythm), or a few questions at the route's end. Off: the rally plays only on its own door.")+
+    row("Along a route",pseg(G0+".route",["off","stops","finale"],["Off","A question at each stop","One finale"]),"Layered on the tour (study §5.1, The game): a question at a stop after its telling (never the first stop; at most the planner's rhythm), or a few questions at the route's end. The most the visitor may turn on (round P10.7g): the visitor's quiz along the tour is Off until asked (Ask in the tour, below) or turned on in Settings. Off: the rally plays only on its own door.")+pipe("rally.alongRows","",G0)+
     row("Shown",pseg(G0+".shown",["all","fun","expert","never"],["Every visitor","Fun only","Expert only","Never"]),"Who is offered it: Expert's Play on the welcome (first, the hunt beside it), Explore's Games, the ✦ menu. Fun plays its own form (stars, Try again).")+
     row("Try",'<button class="del" type="button" data-rltry="1">Play the rally</button>',"The rally on the phone now, for the scope bar's visitor.")+ownbar("exp:rally")+ownPanels("exp:rally");return h}};
 ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rltry],[data-rlgo]");if(!b)return;e.stopPropagation();e.preventDefault();

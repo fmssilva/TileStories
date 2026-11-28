@@ -12,7 +12,7 @@
      found together) on the quest's end card.
    State: D.app.onboarding.askTogether, D.wall.gameRules.family, P.profile.together (the visitor's), ui.family (the roles accepted, the
    stars, the psst said). */
-D.app.onboarding.askTogether=true;
+D.app.onboarding.askTogether="tour";
 D.wall.gameRules={family:"roles"};
 ui.family=null;
 COMP["exp:family"]=["Experiences","Games › With a family"];
@@ -24,7 +24,7 @@ function familyMay(){return D.wall.gameRules.family==="roles"&&P.profile.togethe
 function familyOn(){return familyMay()&&!!(ui.family&&ui.family.on)}
 
 /* ----- onboarding: Exploring together? beside Who's exploring (Choose's who and the first card's screen) ----- */
-on("aud.extra",function(h){if(!D.app.onboarding.askTogether)return h;var t=P.profile.together;
+on("aud.extra",function(h){if(D.app.onboarding.askTogether!=="start")return h;var t=P.profile.together;
   return h+'<div class="fam-ask" role="group" aria-label="'+TXH("fam_ask")+'"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("fam_ask")+'</b>'+compHtml("chipRow",{layout:"wrap",chips:[
     compHtml("chip",{label:TXT("fam_yes"),on:t===true,attrs:' data-fam="yes"'}),compHtml("chip",{label:TXT("fam_no"),on:t===false,attrs:' data-fam="no"'})]})+'</div>'});
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fam]");if(!b)return;e.stopPropagation();e.preventDefault();feedback("tap");setProfile("together",b.dataset.fam==="yes","settings");
@@ -71,7 +71,7 @@ on("voice.lines",function(V){var O="world/game-family";V.auds(function(a){if(a!=
 
 /* ----- the Editor: 6.0 › Games › With a family; App › 1.3 › Onboarding › Ask Exploring together ----- */
 on("exp.gamerules",function(h){return h+row("With a family",pseg("D.wall.gameRules.family",["roles","off"],["Roles","Off"]),"G9: when the visitor explores together (onboarding's Exploring together?), the mascot offers roles at the quest's start: the Seeker aims and finds, the Reader (the grown-up) gets each find's line for the grown-up as a whispered psst (else the hint), Pass the phone! between finds, and the team's stars. Offered, never enforced. Off: no roles. Unity: FamilyMode (PROPOSED).")});
-on("s8onb.rows",function(h){return h+row("Ask Exploring together",pseg("D.app.onboarding.askTogether",["true","false"],["On","Off"]),"Beside Who's exploring (wherever it is asked): Exploring together? Yes, together / Just me. Yes lets the games offer family roles (Experiences › 6.0 › Games › With a family).")});
+on("s8onb.rows",function(h){return h+row("Exploring together · Where to ask",pseg("D.app.onboarding.askTogether",ASK_WHERE.map(function(x){return x[0]}),ASK_WHERE.map(function(x){return x[1]})),"Exploring together? Yes, together / Just me. In the tour (the default, call 145 a): Azu asks at the first game's start (with the visitor's own action, not paced). At the start: beside Who's exploring. Never: not asked (Settings › Your visit has it). Yes lets the games offer family roles (Experiences › 6.0 › Games › With a family).")});
 rowDemos(function(key){
   if(key==="D.wall.gameRules.family")return{wall:true,wait:0,act:function(){if(ui.quest)questEnd("demo",true);setProfile("together",true);ui.family=null;goScreen("main",{stop:"closed"});renderPhone(false);questStart("the Editor's demo")},ring:".fam-offer|.hunt-card|#camera"};
   if(key==="D.app.onboarding.askTogether")return{wait:0,act:function(){onbShow()},ring:".fam-ask|.onb"}});

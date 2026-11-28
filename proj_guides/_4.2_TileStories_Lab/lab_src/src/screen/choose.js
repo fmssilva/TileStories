@@ -10,13 +10,15 @@
    Over them the quick icons (Light or dark, the language, the text size: each one tap, the phone's own setting by default). One page
    (the default) or one question per page (Layout); a page holding only Who's exploring is its own screen (audiences.js onbShow).
    Unity: UI/Screen/Onboarding (one UXML page per question, or one ScrollView). */
-D.app.onboarding={askAudience:"card",askStyle:true,askLength:true,askInterests:true,quick:true,layout:"one"};
+/* round P10.7g (call 145 a, _4.7 §6.7): How long and interests have Where to ask (At the start · In the tour, the default · Never): In the
+   tour, How long is the first route's panel (world/time-panel.js) and interests an in-tour ask (world/tour-asks.js); Choose asks only the look */
+D.app.onboarding={askAudience:"card",askStyle:true,askLength:"tour",askInterests:"tour",quick:true,layout:"one"};
 /* the start's Depth lines (round P10.7t): Azu's word on the picked level, Fun and Expert, registered for the voice */
 ["depth_pick_quick","depth_pick_classic","depth_pick_deep"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 on("voice.lines",function(R){R.auds(function(a){var who=AUDN[a]||a;PROFILE_LENGTHS.forEach(function(t){R.add("screen/choose","Choose · the Depth · "+LENGTH_NAMES[t]+" picked ("+who+")",TXT("depth_pick_"+t))})})});
 /* the questions Choose asks now (all: the Editor's plan, whether or not the visitor answered Who's exploring) */
-function chooseQs(all){var O=D.app.onboarding,q=[];if(O.askStyle)q.push("style");if(O.askAudience==="start"&&(all||!P.profile.asked))q.push("aud");if(O.askLength)q.push("length");
-  if(O.askInterests&&wallInterests().length)q.push("interests");return q}
+function chooseQs(all){var O=D.app.onboarding,q=[];if(O.askStyle)q.push("style");if(O.askAudience==="start"&&(all||!P.profile.asked))q.push("aud");if(O.askLength==="start")q.push("length");
+  if(O.askInterests==="start"&&wallInterests().length)q.push("interests");return q}
 /* the run's entries for Choose: one page, or one per question (pg_choose:<question>) */
 function chooseRun(all){var q=chooseQs(all);if(!q.length)return[];return D.app.onboarding.layout==="each"&&q.length>1?q.map(function(k){return"pg_choose:"+k}):["pg_choose"]}
 /* the quick icons: one tap each (the mode, the language, the text size) */

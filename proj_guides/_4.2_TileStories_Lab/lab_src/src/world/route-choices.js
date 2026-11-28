@@ -35,7 +35,9 @@ on("route.exit",function(R,place,nx){if(nx){var k=rtAtStopRule(R);if(k!=="go")re
 on("route.afterStop",function(R,nx){var st=R.state,cur=R.stops[R.i].place;
   if(nx){var ps=rtPS(rtRoute(R.id),R.stops),near=routeLaterNear(st,ps,ps[R.i].m,rtSectionM());if(near){R.state=routeReduce(st,{type:"laterOffered",id:near},{now:rtNow()});rtChoose(R,{kind:"near",id:near});return true}}
   if(!nx){var sk=rtLaterLeft(R);if(sk&&!R.laterEndAsked){R.laterEndAsked=true;rtChoose(R,{kind:"end",id:sk,say:R.exitKind!=="later"});return true}return}
-  if(R.choseAt!==cur&&(R.exitKind==="ask"||R.exitKind==="choices")){R.choseAt=cur;rtChoose(R,{kind:R.exitKind,id:nx,say:false});return true}});
+  if(R.choseAt!==cur&&(R.exitKind==="ask"||R.exitKind==="choices")){R.choseAt=cur;var c={kind:R.exitKind,id:nx,say:false};
+    // round P10.7g (_4.7 W1): Choices offer a related place not on the route (world/suggest-moments.js route.suggest), its line said
+    if(c.kind==="choices"){c.add=firstAnswer("route.suggest",R)||null;if(c.add&&c.add.line)c.say=true}rtChoose(R,c);return true}});
 
 /* a moment shown: its line said (the stop's last line already said the choices'), its chips on the balloon; without a choice the route
    goes on after the ladder's time (Skip waits: the tour is paused) */
@@ -43,19 +45,24 @@ function rtChoose(R,c){R.choose=c;var line=rtChooseLine(R,c);if(ui.wt){ui.wt.siz
   clearTimeout(R.chooseT);if(c.kind!=="skip")R.chooseT=setTimeout(function(){if(ui.route===R&&R.choose===c)rtPick(R,RT_CHOOSE_DEF[c.kind])},rtChooseWait());
   emit("route.choose",c.kind);if(c.say!==false&&line)rtSay(line);else renderGuide();if(typeof wtKick==="function")wtKick()}
 var RT_CHOOSE_DEF={choices:"next",ask:"next",near:"notnow",end:"endtour"};
-function rtChooseLine(R,c){if(c.kind==="skip")return rtFill(TXT("rt_skip_q"),[rtName(c.id)]);if(c.kind==="near")return rtFill(TXT("rt_later_near"),[rtName(c.id)]);if(c.kind==="end")return rtFill(TXT("rt_later_end"),[rtName(c.id)]);
+function rtChooseLine(R,c){if(c.add)return c.add.line;if(c.kind==="skip")return rtFill(TXT("rt_skip_q"),[rtName(c.id)]);if(c.kind==="near")return rtFill(TXT("rt_later_near"),[rtName(c.id)]);if(c.kind==="end")return rtFill(TXT("rt_later_end"),[rtName(c.id)]);
   // round P10.4 (call 129 b): the minutes of the plan Azu offers (the fitted plan's honest minutes), not the visit's clock
   return""}
 /* Azu says a line now (the teleprompter and the balloon show it) */
 function rtSay(line,then){stopSpeech();G.tpText=line;renderGuide(line);var done=false,go=function(){if(done)return;done=true;if(then)then()};say(line,function(i){markWord(i,null)},go);if(then)setTimeout(go,rtSecs(line)*1000+1500)}
 /* the answers of the moment asked, the default first (highlighted): [key, label, main]; a title for the time-short offer */
 function rtChoiceList(R){var c=R.choose,fun=audienceNow()==="fun",it=[],t="";
-  if(c.kind==="choices"){var alt=R.state.order[1];it=[["next",rtFill(TXT("rt_next"),[rtName(c.id)]),1],["skip",rtFill(TXT("rt_c_skip"),[rtName(c.id)])]];if(!fun&&alt&&alt!==c.id)it.push(["jump",rtFill(TXT("rt_c_jump"),[rtName(alt)])]);if(!fun)it.push(["end",TXT("rt_c_end")])}
+  if(c.kind==="choices"){var alt=rtJumpTo(R);it=[["next",rtFill(TXT("rt_next"),[rtName(c.id)]),1],["skip",rtFill(TXT("rt_c_skip"),[rtName(c.id)])]];if(!fun&&alt&&alt!==c.id)it.push(["jump",rtFill(TXT("rt_c_jump"),[rtName(alt)])]);
+    // round P10.7g: Add a related place (the honest minutes on the chip; Expert its reason as the title line); Fun one big chip in two
+    if(c.add){var ad=["add",rtFill(TXT("sg_add"),[rtName(c.add.id)],{1:fmtNum(c.add.min)})];if(fun)it=[it[0],ad];else{it.splice(1,0,ad);t=c.add.reason||""}}if(!fun)it.push(["end",TXT("rt_c_end")])}
   else if(c.kind==="ask")it=[["next",rtFill(TXT("rt_next"),[rtName(c.id)]),1],["end",TXT("rt_c_end")]];
   else if(c.kind==="skip")it=[["seen",TXT("rt_seen")],["later",TXT("rt_later")]];
   else if(c.kind==="near")it=[["hear",TXT("rt_hear_now"),1],["notnow",TXT("rt_not_now")]];
   else if(c.kind==="end")it=[["hear",TXT("rt_hear_now"),1],["endtour",TXT("rt_end_tour")]];
   return{title:t,items:it,fun:fun}}
+/* "another stop first": the most related stop still ahead (round P10.7g, _4.7 W1: world/suggest-moments.js route.jumpTo), else the
+   plan's second */
+function rtJumpTo(R){return firstAnswer("route.jumpTo",R)||R.state.order[1]||null}
 /* the chips on the balloon */
 function rtChoiceChips(R){var l=rtChoiceList(R);return'<span class="rt-choices'+(l.fun?" rt-choices--big":"")+'" role="group" data-rtchoose="'+R.choose.kind+'">'+(l.title?'<small class="rt-ctitle">'+esc(l.title)+'</small>':"")+
   l.items.map(function(x){return compHtml("chip",{label:x[1],on:!!x[2],attrs:' data-rtc="'+x[0]+'"'})}).join("")+'</span>'}
@@ -73,7 +80,8 @@ on("wt.pic",function(){var R=ui.route;if(R&&R.choose&&G.on)return false});
 /* ----- a choice made (a tap, the Mini's Next for the default, or the wait) ----- */
 function rtPick(R,k){var c=R.choose;if(!c||ui.route!==R||!k)return;clearTimeout(R.chooseT);R.choose=null;var cur=R.stops[R.i].place,ctx=function(){return rtCtx(R,rtHere())},go=function(){if(!rtAfterStop(R))rtTourEnd()};
   if(c.kind==="choices"||c.kind==="ask"){if(k==="next")return go();if(k==="skip")return rtChoose(R,{kind:"skip",id:c.id,after:true});if(k==="end")return rtEndHere(R);
-    if(k==="jump"){var alt=R.state.order[1];if(alt)R.state=routeReduce(R.state,{type:"jump",id:alt},ctx());rtSave(R);return go()}}
+    if(k==="jump"){var alt=rtJumpTo(R);if(alt)R.state=routeReduce(R.state,{type:"jump",id:alt},ctx());rtSave(R);return go()}
+    if(k==="add"&&c.add){var said=sgAddToRoute(R,c.add);emit("suggest.answered","add",c.add.id);if(said)return rtSay(said,go);return go()}}
   if(c.kind==="skip"&&(k==="seen"||k==="later")){R.state=routeReduce(R.state,{type:"skip",id:c.id,how:k},ctx());rtSave(R);rtLog("route_skipped",R,rtName(c.id)+" ("+(k==="seen"?"Seen it":"Later")+")");emit("route.skipped",c.id,k);
     if(c.after)return go();
     // the stop playing now skipped at its start: on to the plan's next, else the route's end

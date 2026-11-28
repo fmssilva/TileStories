@@ -127,7 +127,7 @@ const { chromium, labUrl } = require('./pw');
   const al = await J('[P.found.filter(function(x){return!/^(route|badge):/.test(x)}),albumFound("zone:zf_dome")]');
   await R('huntEnd("t13f",true);P.profile.audience="expert";emit("profileChanged","audience");goScreen("you");renderPhone(false);""'); await W(400);
   const you = await J('(ph.querySelector(".you-stats")||{}).textContent||""');
-  ok('[album] a place\'s stamp when its card opens; I\'ll show you gives no detail stamp; Expert\'s You says Places seen 1 of 13', al[0].join() === 'castle_hill' && !al[1] && /Places seen/.test(you) && /13/.test(you), { al, you });
+  ok('[album] a place\'s stamp when its card opens (the castle, and the medal it completes: Royal Power, call 145 b); I\'ll show you gives no detail stamp; Expert\'s You says Places seen 1 of 13', al[0].join() === 'castle_hill,medal:royal' && !al[1] && /Places seen/.test(you) && /13/.test(you), { al, you });
 
   // ---------- [marks] ----------
   await fresh('expert', 'premium'); await R('wlPlay("t13f");wlDoorsShow();""'); await until('ui.wl.phase==="doors"', 6000); await W(1500);

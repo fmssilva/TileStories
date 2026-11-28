@@ -84,7 +84,8 @@ const { chromium, labUrl } = require('./pw');
   // Forget reset the guide's own state too: muted again, nothing of the guide's started
   await R('P.guide.mute=true;P.introSeen=true;if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t13l")}renderAll(true);""'); await W(300);
   ok('[profiles] Fun: Near you, no Recent; Expert: Recent\'s empty line, then the place picked with its ✕ (which removes it); Forget clears Recent and My list',
-    fun[0].length === 1 && !/Recent/.test(fun[0].join()) && !fun[1] && !fun[2] && /Recent/.test(ex0[0].join()) === false && ex0[1] && ex1[0][0] === 'recent:domed_church' && ex1[1] && ex2[0] === 0 && ex2[1] && fg[0] === 0 && fg[1] === 0, { fun, ex0, ex1, ex2, fg });
+    // round P10.7g (_4.7 W5): once the visit has signals, For you (Fun: Just for you) comes first; the groups checked here are the others
+    fun[0].filter(e => !/for you/i.test(e)).length === 1 && !/Recent/.test(fun[0].join()) && !fun[1] && !fun[2] && /Recent/.test(ex0[0].join()) === false && ex0[1] && ex1[0][0] === 'recent:domed_church' && ex1[1] && ex2[0] === 0 && ex2[1] && fg[0] === 0 && fg[1] === 0, { fun, ex0, ex1, ex2, fg });
 
   // ---------- [explore] ----------
   await fresh(); await R('cameraSet(false);""'); await W(500); await typeIn('.xp .fd-q', 'church');

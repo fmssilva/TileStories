@@ -152,7 +152,7 @@ function teSecHtml(id,poi){var c=teCfg();if(c.teSec&&c.teSec[id]===false)return"
     if(pz)return'<div class="te-acts te-pz">'+tb("cont",svLabel(pz),"main","te-cont")+tb("again",TXT("te_again"))+'</div>';
     return'<div class="te-acts">'+tb("again",TXT("te_again"))+(qz?dot+tb("quiz",TXT("te_quiz")):"")+dot+tb("done",TXT("te_done_btn"),"text","te-fin")+'</div>'}
   return""}
-function tePanelHtml(poi){poi=poi||svPoi();return'<i class="te-grab" aria-hidden="true"></i>'+teHeadHtml(poi)+(teCfg().teOrder||[]).map(function(id){return teSecHtml(id,poi)}).join("")}
+function tePanelHtml(poi){poi=poi||svPoi();return'<i class="te-grab" aria-hidden="true"></i>'+teHeadHtml(poi)+pipe("te.top","",poi)+(teCfg().teOrder||[]).map(function(id){return teSecHtml(id,poi)}).join("")}
 function tePillHtml(){var face=guideSetting("mascot")!==false?'<span class="te-head-crop">'+mascotStill()+'</span>':uiIcon("sparkles","fill");return'<button type="button" class="te-po" data-te="open" aria-label="'+TXH("te_title")+'"><span class="te-face">'+face+'</span><span class="te-pt">'+TXH("te_title")+'</span>'+uiIcon("up")+'</button>'+compHtml("iconButton",{icon:"close",kind:"plain",hook:"te-x",aria:TXT("te_close"),attrs:' data-te="done"'})}
 /* ----- drawing and placing ----- */
 function teShown(){return!!G.te.open&&!G.on&&(ui.view==="main"||ui.view==="story"&&G.te.mode==="paused")&&(ui.stop==="full"||ui.stop==="half")&&G.te.poi===svPoi()&&!overlayOn("settings")&&!overlayOn("contents")}

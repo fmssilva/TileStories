@@ -5,7 +5,7 @@
 //           Lost in 1755, the album's tile; the gate Survivor of 1755) pass;
 // [facts]   Places › the castle › Identity: Its facts' People chip Filippo Terzi (a real click) proposes a new linked place, the twin
 //           church, with its reason and Azu's line, one Undo step; Today and Built in What it is; the graph in the page is the study's
-//           (the five edges with a card at 0.97, 0.97, 0.94, 0.72, 0.55: the gate keeps no Economic Also);
+//           (the five edges with a card at 0.98, 0.97, 0.94, 0.72, 0.55: the gate's Economic Also, call 166 b);
 // [why]     the palace's twin church: Edit the why (a real click) makes it your own link, the why typed (real keys) is Azu's line, one
 //           Undo step each;
 // [today]   Explore's filter sheet: Still standing (a real tap) keeps the castle and the domed church;
@@ -44,7 +44,7 @@ const { chromium, labUrl } = require('./pw');
 
   // ---------- [facts] ----------
   const g = await J('sgGraph("expert").filter(function(e){return e.s>=0.4&&!e.soon}).map(function(e){return[e.a,e.b,Math.round(e.s*100)/100,e.why]})');
-  const five = { 'arched_gate|ribeira_palace': 0.97, 'castle_hill|ribeira_palace': 0.97, 'ribeira_palace|twin_tower_church': 0.94, 'domed_church|twin_tower_church': 0.72, 'castle_hill|domed_church': 0.55 };
+  const five = { 'arched_gate|ribeira_palace': 0.98, 'castle_hill|ribeira_palace': 0.97, 'ribeira_palace|twin_tower_church': 0.94, 'domed_church|twin_tower_church': 0.72, 'castle_hill|domed_church': 0.55 };
   const key = e => [e[0], e[1]].sort().join('|');
   ok('[facts] the page\'s graph between places with a card: the study\'s five edges and strengths (the gate keeps no Economic Also: 0.97)', g.length === 5 && g.every(e => five[key(e)] === e[2]), g);
   await R('ui.tab="places";ui.m.place="castle_hill";Object.keys(ui.op).forEach(function(k){if(/^(poi:|sg:)/.test(k))ui.op[k]=false});ui.op["poi:castle_hill"]=true;ui.op["n:3.3.1"]=true;ui.op["pl:links"]=true;renderAll(false);""'); await W(500);

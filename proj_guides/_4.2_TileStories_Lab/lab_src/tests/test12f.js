@@ -13,7 +13,7 @@
 //          category's colour, or a block maps a step by its key fails, naming the file; a place's pick (category: "category_2") passes.
 // [facts]  Quick Facts reads the real lists: Category and level (its control) says the place's category from 2.1 with its symbol and its
 //          level's name from 2.2, in EN and PT (never "Level 1"); Related (its control's three sources) lists the wall's places by name
-//          in the visitor's language: Same category, Nearest, Picked by hand.
+//          in the visitor's language: Same category, Nearest, Linked places (P10.7f: Picked by hand became the place's Linked places).
 // MUTATE=1 (or a list: one, badge, card, copy, facts): the users read a copy of the categories taken at load; the badge back to three
 // groups; Status and Compare default to the Scale; the check passes every copy; Quick Facts says demo words. Each turns its section red.
 const { chromium, labUrl } = require('./pw');
@@ -79,8 +79,8 @@ const LAB = path.join(__dirname, '..');
     st1.length === 1 && st1[0].look === 'marker' && st1[0].badge === 'gone' && st1[0].svg.indexOf(lostSvg.slice(0, 30)) >= 0 && st1[0].dash === '5 5 1.5 8' && st1[0].word === 'Lost' && st1[0].line === '1755', st1);
   // merge P6.6 (call 81 a): Compare Points compares with its Compares row's place, the Domed church by default (Damaged); the names are
   // places.js's own ("The Ribeira Palace")
-  ok('[card] Compare: one such row per place: its name, its step\'s badge and line (The Ribeira Palace Lost broken, the Domed church Damaged, its crack and dashed 2.5 3.5) and the step\'s word',
-    cp1.length === 2 && cp1.every(c => c.look === 'marker') && cp1[0].name === 'The Ribeira Palace' && cp1[0].badge === 'gone' && cp1[0].dash === '5 5 1.5 8' && cp1[1].name === 'Domed church' && cp1[1].badge === 'crack' && cp1[1].dash === '2.5 3.5' && cp1[1].word === 'Damaged', cp1);
+  ok('[card] Compare: one such row per place: its name, its step\'s badge and line (The Ribeira Palace Lost broken, The Domed church (its article, call 166 a) Damaged, its crack and dashed 2.5 3.5) and the step\'s word',
+    cp1.length === 2 && cp1.every(c => c.look === 'marker') && cp1[0].name === 'The Ribeira Palace' && cp1[0].badge === 'gone' && cp1[0].dash === '5 5 1.5 8' && cp1[1].name === 'The Domed church' && cp1[1].badge === 'crack' && cp1[1].dash === '2.5 3.5' && cp1[1].word === 'Damaged', cp1);
   await R(`placeById("ribeira_palace").status="intact";renderAll(false);""`); await W(300); ss = await at('status');
   const st2 = await cardCond(ss); await R(`placeById("ribeira_palace").status="lost";renderAll(false);""`);
   ok('[card] Intact (the place\'s own condition, call 75 b): the check badge and a full line (no dash)', st2[0] && st2[0].badge === 'check' && !st2[0].dash && st2[0].word === 'Intact', st2);
@@ -184,12 +184,13 @@ const LAB = path.join(__dirname, '..');
   ok('[facts] Category and level (its control): the place\'s category from 2.1 with its symbol and its level\'s name from 2.2: "Royal Government · Hub", PT "Governo real · Centro"; never "Level 1" nor demo words; the guide says it too',
     fEN && fEN.label === 'Category' && fEN.value === 'Royal Government · Hub' && fEN.svg.indexOf(crown) >= 0 && fPT && fPT.value === 'Governo real · Centro' && !/Level 1|Nível 1|Royal palace|Palácio real/.test(fEN.all + fPT.all) && qSays && qSays[1] === 'Governo real', { fEN, fPT, qSays });
   const rel = async from => { await blockOpt('related', 'from', from); await demo(); const s = await at('related'); return J(`[].map.call(scr.querySelectorAll('${s} .rel__name'),function(b){return b.textContent})`) };
-  const rCat = await rel('category'), rNear = await rel('nearest'), rHand = await rel('hand');
+  const rCat = await rel('category'), rNear = await rel('nearest'), rHand = await rel('linked');
   await prof('premium', 'light', 'en'); const rCatEN = await rel('category');
   const wantNear = await J(`(function(){var me=placeById("ribeira_palace");return D.wall.pois.filter(function(p){return p!==me}).sort(function(a,b){return Math.hypot(a.pos.x-me.pos.x,a.pos.y-me.pos.y)-Math.hypot(b.pos.x-me.pos.x,b.pos.y-me.pos.y)}).slice(0,3).map(function(p){return p.name.pt})})()`);
-  ok('[facts] Related reads the wall\'s places by name in the visitor\'s language: Same category (Colina do castelo / Castle hill), Nearest (the three closest), Picked by hand (Colina do castelo, Igreja das duas torres)',
-    JSON.stringify(rCat) === '["Colina do castelo"]' && JSON.stringify(rCatEN) === '["Castle hill"]' && JSON.stringify(rNear) === JSON.stringify(wantNear) && JSON.stringify(rHand) === '["Colina do castelo","Igreja das duas torres"]', { rCat, rCatEN, rNear, wantNear, rHand });
-  await blockOpt('related', 'from', 'hand'); await blockOpt('quick_facts', 'cat', 'no');
+  const wantLinked = await J(`placeLinkedIds(placeById("ribeira_palace"),"expert").map(function(id){return placeById(id).name.pt}).slice(0,6)`);
+  ok('[facts] Related reads the wall\'s places by name (with their articles, call 166 a) in the visitor\'s language: Same category (A Colina do castelo / The Castle hill), Nearest (the three closest), Linked places (the palace\'s: its two own links first, then the twin church)',
+    JSON.stringify(rCat) === '["A Colina do castelo"]' && JSON.stringify(rCatEN) === '["The Castle hill"]' && JSON.stringify(rNear) === JSON.stringify(wantNear) && JSON.stringify(rHand) === JSON.stringify(wantLinked) && wantLinked.slice(0, 3).join() === 'A Porta em arco,A Colina do castelo,A Igreja das duas torres', { rCat, rCatEN, rNear, wantNear, rHand, wantLinked });
+  await blockOpt('related', 'from', 'linked'); await blockOpt('quick_facts', 'cat', 'no');
   tsec('facts');
 
   ok('no page error', errs.length === 0, errs.slice(0, 5));

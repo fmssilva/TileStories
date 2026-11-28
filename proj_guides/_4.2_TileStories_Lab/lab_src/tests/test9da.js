@@ -8,7 +8,7 @@
 const { chromium, labUrl, tourLanded } = require('./pw');
 const fs = require('fs'), path = require('path');
 const url = labUrl('#probe');
-const OUT = path.join(__dirname, '..', '..', 'voicebench', 'out', 'azure-sonia-raquel');
+const OUT = path.join(__dirname, '..', '..', 'voicebench', 'out', 'azure-ryan-duarte');
 const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.endsWith('.mp3')).sort()[0]));
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
@@ -52,7 +52,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   await R('stopTour();P.profile.mode="phone";renderAll(false)');
   tsec('a. Azu beside the block (6 landings)');
   // b. the mouth on a recorded line: at a pause it rests (the curves do not hold it open); under Reduce Motion it does not move
-  await R(base + 'P.guide.mute=false;P.profile.lang="pt";D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.set="azure-sonia-raquel";ui.view="main";ui.stop="full";renderAll(false);startTour();G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="g1"});stopSpeech();runStep()');
+  await R(base + 'P.guide.mute=false;P.profile.lang="pt";D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.set="azure-ryan-duarte";ui.view="main";ui.stop="full";renderAll(false);startTour();G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="g1"});stopSpeech();runStep()');
   const curves = await until('mouthNow().kind==="curves"&&G.recAudio&&G.recAudio.currentTime>.6', 8000);
   await R('G.explicitPause=true;pauseTour();G.explicitPause=false'); await W(200);
   const held = new Set(); for (let i = 0; i < 10; i++) { held.add(await R('JSON.stringify(Azu3D.state().to)')); await W(60); }
@@ -162,11 +162,11 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   await tap('[data-gset="speed|1.25"]'); await W(200);
   /* a set that left the offer (a line with no recording: services/voice-coverage.js) is not pickable: the check says so, and the pick
      waits for its render (call 103) */
-  const srOff = await R('[voicesOffered().indexOf("azure-sonia-raquel")>=0,voiceOfferWords("azure-sonia-raquel"),!!ph.querySelector(\'[data-gset="voice|azure-sonia-raquel"]\')]');
-  if (!srOff[0]) ok('...Sonia · Raquel is offered to visitors, so Settings can pick it (not offered: ' + srOff[1] + '; Settings does not show it: ' + !srOff[2] + ')', false, srOff);
-  else { await tap('[data-gset="voice|azure-sonia-raquel"]'); await W(200); }
+  const srOff = await R('[voicesOffered().indexOf("azure-ryan-duarte")>=0,voiceOfferWords("azure-ryan-duarte"),!!ph.querySelector(\'[data-gset="voice|azure-ryan-duarte"]\')]');
+  if (!srOff[0]) ok('...Ryan · Duarte (the one published Azure set, call 161 e) is offered to visitors, so Settings can pick it (not offered: ' + srOff[1] + '; Settings does not show it: ' + !srOff[2] + ')', false, srOff);
+  else { await tap('[data-gset="voice|azure-ryan-duarte"]'); await W(200); }
   if (!srOff[0]) ok('...its speed sets the visitor\'s guide (P.guide: speed 1.25; the author\'s D.guide untouched)', await R('P.guide.speed===1.25&&guideSpeed()===1.25&&D.guide.voice.speed===1&&D.guide.voice.set==="device"&&ph.querySelector(\'[data-gset="speed|1.25"]\').getAttribute("aria-checked")==="true"'));
-  else ok('...its choices set the visitor\'s guide (P.guide: speed 1.25; Sonia · Raquel; the author\'s D.guide untouched)', await R('P.guide.speed===1.25&&P.guide.voice==="azure-sonia-raquel"&&guideSpeed()===1.25&&D.guide.voice.speed===1&&D.guide.voice.set==="device"&&ph.querySelector(\'[data-gset="speed|1.25"]\').getAttribute("aria-checked")==="true"'));
+  else ok('...its choices set the visitor\'s guide (P.guide: speed 1.25; Ryan · Duarte; the author\'s D.guide untouched)', await R('P.guide.speed===1.25&&P.guide.voice==="azure-ryan-duarte"&&guideSpeed()===1.25&&D.guide.voice.speed===1&&D.guide.voice.set==="device"&&ph.querySelector(\'[data-gset="speed|1.25"]\').getAttribute("aria-checked")==="true"'));
   await R('P.guide={};setOverlay("settings",false);renderAll(true)');
   // on the wall: in the corner; Ask about the view, named after the point in the middle
   await R(base + 'setWall("ribeira")'); await W(500);

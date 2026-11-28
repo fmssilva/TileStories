@@ -19,7 +19,10 @@ function ambFree(){return!(typeof wlOn==="function"&&wlOn())&&!ui.route&&!G.on&&
 /* every quarter second: the place in the middle (a place with a card, not offered this visit) held for 12 s */
 function ambTick(){var A=ui.amb;if(A.visit!==G.svVisit){A.visit=G.svVisit;A.seen={}}var rule=ambRule();if(LAB.wall!=="lisbon"||!rule.on||!ambFree()){A.w=null;return}
   var c=typeof gdCentral==="function"?gdCentral():null,id=c&&c.middle?rtPlaceOfPoint(c.id):null,p=id?placeById(id):null;if(!p||!p.card||p.soon||A.seen[id])id=null;
-  A.w=routeWake(A.w,id,performance.now(),rule.s);if(A.w.woke)ambOffer(A.w.woke)}
+  A.w=routeWake(A.w,id,performance.now(),rule.s);if(!A.w.woke)return;
+  // round P10.7g: the one pace (world/suggest-moments.js amb.woke): an ask due goes first, a place already heard offers its best linked
+  // place, and the offer waits while the pace holds it (the look starts again)
+  var wk=A.w.woke;if(firstAnswer("amb.woke",wk)===true){A.w=null;if(ph.querySelector(".rt-offer"))A.seen[wk]=true;return}ambOffer(wk)}
 setInterval(ambTick,250);
 /* the offer: Azu's line said and shown, Hear its story and Not now */
 function ambOffer(id){var A=ui.amb,p=placeById(id);A.seen[id]=true;A.w=null;var line=rtFill(TXT("rt_ambient"),[rtName(id)]),min=Math.max(1,Math.round(+tourMinutes(p.card)||1));

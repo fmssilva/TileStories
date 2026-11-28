@@ -133,6 +133,8 @@ on("setOpt.answer",function(key,v){var r=APP_DEFAULT_ROWS.filter(function(x){ret
 on("undo.applied",function(kind,was){var o=profileDefaults(JSON.parse(was)),n=profileDefaults(),ch=SCOPE_DIMS.filter(function(k){return o[k]!==n[k]&&P.profile[k]===o[k]});
   if(!ch.length)return;ch.forEach(function(k){P.profile[k]=n[k]});emit("profileChanged","defaults");renderAll(true)});
 /* the default audience shows what an audience changes, content (call 37 a): a story paragraph with each audience's own words */
+/* the Depth's Prepared beyond (round P10.7t): the quieter markers beyond a Depth on the Lisbon wall; a card's More about this place */
+rowDemos({"D.app.depth.extraLevels":{wall:true,wait:0,act:function(){if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false)},ring:"#world"},"D.app.depth.extraImp":{stop:"full",wait:0,ring:".hero"}});
 rowDemos({"D.app.defaultAudience":{view:"story",stop:"full",wait:0,scroll:'[data-ref="r:r2"]',ring:'[data-ref="r:r2"]'},"D.app.defaultLength":{stop:"half",wait:0,act:function(){setOverlay("settings",true);renderPhone(true)},ring:".vset .vlength|.vset"}});
 function appProfiles(){var r=profileNow();
   return note("Who is visiting and for how long: the visitor picks one audience and one visit length (Who's exploring?, Settings, the scope bar above); each is defined once here. An audience changes only the content (the words, what shows, the mascot, the guidance), never the design. Now: "+esc(AUDN[r.audience])+" ("+r.ageBand+"), "+esc(r.length)+", "+esc(r.style)+".")+

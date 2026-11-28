@@ -85,7 +85,7 @@ function rtDeepSecs(st,ctx){if(!D.guide.tmOn||typeof tmDeepOf!=="function")retur
    the places the visitor took out with the place bar, which tell nothing and walk nothing), at the phone's language and audience; each plan
    is made once for what it is made from. The stops' worth for the fill: each place's rank and value */
 var RT_MEMO={};
-function rtPlan(r,want){if(typeof want==="string"||want==null)want={level:want||rtLen()};var stops=rtStops(r),ctx=Object.assign(scopeNow(),{length:"deep"}),key;
+function rtPlan(r,want,own){if(typeof want==="string"||want==null)want={level:want||rtLen()};var stops=own||rtStops(r),ctx=Object.assign(scopeNow(),{length:"deep"}),key;
   try{key=JSON.stringify([r.id,want,ctx.lang,ctx.audience,guideSpeed(),stops,ui.m&&ui.m.poi,D.tour.tours,D.tour.guideSteps,ui.fullSteps,D.words.tx.rt_start,rtWall(),r.roles,D.words.tx.rt_arrive,D.wall.pois.map(function(p){return[p.id,p.summary,p.name,p.level]}),D.wall.levels,D.guide.tmOn,rtPaceNow(),cameraOn(),P.profile.interests,D.wall.tags])}catch(e){key=""}
   if(key&&RT_MEMO[key])return RT_MEMO[key];
   var mk=function(min){return routePlan(stops,want,rtPlanOpts(r,stops,want.out,min,ctx))};
@@ -191,10 +191,11 @@ on("tm.auto",function(st){var R=ui.route;if(R&&G.on&&st&&R.deep&&R.deep[st.id]&&
 on("tourEnd.answer",function(){var R=ui.route;if(!R)return;if(R.phase==="link")return true;if(R.phase!=="stop"||!rtStopNow())return;
   // the stop done: planned again from where the visitor stands; the link to the plan's next (its own line when the plan changed)
   var st=R.stops[R.i];R.state=routeReduce(R.state,{type:"stopEnded",id:st.place},rtCtx(R,rtHere()));rtSave(R);return rtAfterStop(R)||undefined});
-/* after a stop (its end, or a choice made there): a feature may hold the route there first (route.afterStop: the drop offer, Later on
+/* after a stop (its end, or a choice made there): an in-tour ask first (route.ask: world/tour-asks.js, paced, before any choice), then a
+   feature may hold the route there (route.afterStop: the drop offer, Later on
    the way, the choices, a crowd; each answers once and calls this again), then the link to the plan's next, else the end (false: the
    caller ends the tour: rtTourEnd) */
-function rtAfterStop(R){if(ui.route!==R)return true;var nx=routeNext(R.state);if(firstAnswer("route.afterStop",R,nx)===true)return true;if(!nx){R.phase="end";return false}
+function rtAfterStop(R){if(ui.route!==R)return true;var nx=routeNext(R.state);if(firstAnswer("route.ask",R,nx)===true||firstAnswer("route.afterStop",R,nx)===true)return true;if(!nx){R.phase="end";return false}
   var cur=R.stops[R.i].place,line=R.linkLine||(R.exitKind!=="link"||nx!==R.saidNext?rtLinkLine(cur,nx):null);R.linkLine=null;rtLinkStart(rtIdx(R,nx),line);return true}
 /* the tour's end reached from a choice (End here, the last stop skipped): the route's end, then What next? (world/world-tour.js) */
 function rtTourEnd(){var R=ui.route;if(R)R.phase="end";var st=D.tour.guideSteps[D.tour.guideSteps.length-1];if(G.on)firstAnswer("tourEnd.answer",st)}

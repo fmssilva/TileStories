@@ -409,7 +409,7 @@ function gdToast(text,undo,more){ph.querySelectorAll(".gdtoast").forEach(functio
   w.innerHTML=compHtml("message",{form:"toast",text:text,sub:more||"",role:"status",hook:"gtoast gdtoast"+(more?" gdtoast-2":""),actions:undo?[{label:TXT("gd_undo"),attrs:' data-gdundo="1"'}]:null});var d=w.firstChild;ph.appendChild(d);G.gd.toastT=setTimeout(function(){d.remove()},6000);return d}
 ph.addEventListener("click",function(e){var t=e.target.closest("[data-gdpref],[data-gdagain],[data-gdundo]");if(!t)return;e.stopPropagation();
   if(t.dataset.gdpref){var q=t.dataset.gdpref.split("|"),Pl=gdPrefs();if(q[0]==="tips")gdTipsSet(q[1]);else{Pl[q[0]]=q[0]==="stay"?q[1]==="true":q[1];gdLog("event","the visitor set "+(q[0]==="stay"?"Tips stay until I tap them "+(Pl.stay?"On":"Off"):q[0]+": "+q[1]))}renderPhone(true);return}
-  if(t.dataset.gdagain){gdTipsAgain();renderPhone(true);gdToast(TXT("gd_tips_again_done"),true);return}
+  if(t.dataset.gdagain){gdTipsAgain();emit("gd.tipsAgain");renderPhone(true);gdToast(TXT("gd_tips_again_done"),true);return}
   if(t.dataset.gdundo){gdTipsUndo();t.closest(".gdtoast").remove();renderPhone(true)}},true);
 /* ----- the dock's conversation: the tips shown this visit, under Tips (guide/dock.js's dockThread.html) ----- */
 on("dockThread.html",function(h){var l=(P.gdVisitor.visit.tips||[]).slice(-8);if(!l.length)return h;

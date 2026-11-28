@@ -123,6 +123,8 @@ function findPopHtml(host){var F=ui.find,q=F.q.trim(),items=[],k=0,h="",cam=came
       h+=rec.length?findGroup(TXT("find_recent_t"),rec.map(function(x,j){var p=x.id&&placeById(x.id),nm=p?L(p.name):x.q,it={pick:p?"place":"recentq",id:x.id||"",q:x.q||"",rm:j,rec:x};
           return row(it,{lead:{icon:p?"pin":"clock"},title:nm,line:p?L(wallCat(p).name):"",lineIcon:p?wallCat(p).symbol:"",trail:{sw:'<button type="button" class="fd-rm" role="gridcell" tabindex="-1" id="'+findCellId(host,k,1)+'" data-fdrm="'+j+'" aria-label="'+esc(nameIn(TXT("find_recent_rm"),"{0}",nm))+'">'+uiIcon("close")+'</button>'}})})):
         findAzu("find_recent_empty",TXT("find_recent_empty"))}
+    // round P10.7g (_4.7 W5): For you first, once the visit has signals (world/suggest-moments.js)
+    if(LAB.wall==="lisbon")h+=pipe("find.forYou","",place);
     if(LAB.wall==="lisbon"){var E=findEntriesNow(),cx=findCtx(),near=findNear(E,cx);
       h+=near.length?findGroup(TXT(cx.here!=null?"find_near_t":"find_high_t"),near.map(function(e){return place(placeById(e.id))})):findFilterOn()?findAzu("find_none_filter",TXT("find_none_filter")):""}
     F.items=items;return h}

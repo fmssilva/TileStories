@@ -131,8 +131,8 @@ function runStep(){var wall=G.on&&tourOnWall();if(G.on&&!wall&&firstAnswer("runS
   say(text,function(k){markWord(k,target)},function(){if(!G.on||G.paused||D.tour.guideSteps[G.i]!==st)return;emit("tourStep.ended",st);
     /* a module may hold the step for the visitor (tourStep.hold: a Request, mascot/attention.js; a Quiz, guide/person.js) */
     if(firstAnswer("tourStep.hold",st)===true)return;
-    /* the end (round 17c): a feature may answer for it (tourEnd.answer: guide/tour-end.js, where the tour leaves the visitor and What next?), else Ask opens */
-    if(st.act==="end"){if(firstAnswer("tourEnd.answer",st)===undefined){G.askOpen=D.guide.ask!=="off";renderGuide(text)}return}
+    /* round P10.7g: tour.ending first (the tour heard to its end: the visit's memory, the in-tour asks); the end (round 17c): a feature may answer for it (tourEnd.answer: guide/tour-end.js, where the tour leaves the visitor and What next?), else Ask opens */
+    if(st.act==="end"){emit("tour.ending",st);if(firstAnswer("tourEnd.answer",st)===undefined){G.askOpen=D.guide.ask!=="off";renderGuide(text)}return}
     tourNextLater(700)},{recipe:firstAnswer("stepLine.recipe",st)||""})}emit("runStep.after")}
 /* next: a feature may answer for it (next.answer) and go on later with nextStep; how: "skip" when the visitor pressed Next (Skip ahead,
    round 17: Tell me more counts it), else the step ended on its own */
@@ -194,7 +194,7 @@ on("edCard.html",function(h){var c=D.guide;
      (musicTracks().length?musicTracks().length+" approved tracks from music/tracks.js (each with its licence and source; the Architect adds them), then the Soft drone, then Add your own… (a file from this computer, for this session; Unity: an AudioClip in the POI Editor). The first track is the default.":"music/tracks.js is not on this page: only the Soft drone and Add your own… (the Exploration default plays the Soft drone, and Playing now says so)."),true)+
    (musicCredit(D.guide.musicTrack)?row("Credit",'<span class="uses mcredit">'+esc(musicCredit(D.guide.musicTrack))+'</span>',"This track's licence asks for this credit: the visitor sees it under the choice and in Settings › The guide › Music credits.",true):"")+
    row("Playing now",'<span class="uses musicnow">'+esc(musicNowText())+'</span>'+mpPlay("musicnow"),"The music playing now and its licence, and why when the Soft drone stands in for a track this page does not have (no silent fallback).",true)+
-   row("Captions",pseg("D.guide.captions",["true","false"],["On","Off"]),"On by default (accessibility, noisy places).")+row("Highlight what is read",pseg("D.guide.highlight",["true","false"],["On","Off"]),"The words light up in the text as they are spoken.")+
+   row("Captions",pseg("D.guide.captions",["true","false"],["On","Off"]),"On by default (accessibility, noisy places).")+pipe("captions.rows","")+row("Highlight what is read",pseg("D.guide.highlight",["true","false"],["On","Off"]),"The words light up in the text as they are spoken.")+
    row("Mascot",pseg("D.guide.mascot",["true","false"],["On","Off"]),"A small tile character that follows the block being told. Still under Reduce Motion. Off: no mascot anywhere: the ✦ alone on the card and on the wall, and the guide's bubbles signed with a small ✦ in their corner.")+
    row("Ask the guide",pseg("D.guide.ask",["off","search","ai"],["Off","Search (offline)","AI (cloud)"]),"Search: offline keyword search that jumps to a block. AI: answers only from this card's content and scrolls to the block that helps.")+
    '<div class="note fixed">Fixed rules: one visible pause that stops voice, scroll and mascot (WCAG 2.2.2); any drag by the visitor pauses the tour and offers Resume; captions available; Reduce Motion = no auto-scroll animation, a still mascot.</div>';

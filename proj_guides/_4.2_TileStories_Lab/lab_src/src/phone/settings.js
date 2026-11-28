@@ -17,12 +17,15 @@
    the guide's choices (voice, speed, captions, music, the mascot, mute); never D. */
 function visDefaults(){return{sounds:true,vibration:true}}
 P.vis=visDefaults();setOverlay("settings",false);
-function prefsDefaults(){return{minimap:"auto",labels:true,pointers:true,life:true}}
+/* round P10.7g: suggest (Settings › The guide › Suggestions: visit, look, off) and rallyAlong (› Quiz along the tour: "" not chosen, Off
+   until asked; stops; off) are words, not switches (SETTINGS_PREF_WORDS) */
+function prefsDefaults(){return{minimap:"auto",labels:true,pointers:true,life:true,suggest:"visit",rallyAlong:""}}
+var SETTINGS_PREF_WORDS=["minimap","suggest","rallyAlong"];
 P.prefs=prefsDefaults();
 /* a visitor preference, read by its feature (Pointing, the world, Wall Life, the mini-map) */
 function prefOf(k){return P.prefs[k]}
 ed.addEventListener("click",function(e){var t=e.target;
-  if(t.closest("[data-forget]")){e.stopPropagation();P.vis=visDefaults();P.prefs=prefsDefaults();P.favourites=[];P.findRecent=[];P.found=[];P.kqDone={};P.guide={};profileForget();renderAll(true);t.textContent="Forgotten";setTimeout(function(){renderEditor()},900);return}
+  if(t.closest("[data-forget]")){e.stopPropagation();P.vis=visDefaults();P.prefs=prefsDefaults();P.suggest=sgMemNew();P.asksDone={};P.favourites=[];P.findRecent=[];P.found=[];P.kqDone={};P.guide={};profileForget();renderAll(true);t.textContent="Forgotten";setTimeout(function(){renderEditor()},900);return}
   if(t.closest("[data-secreset]")){e.stopPropagation();D.card.sections=JSON.parse(SECTIONS0);scopeExpandAll();renderAll(true);show("main");return}
   if(t.closest("[data-contents-try]")){e.stopPropagation();goScreen("main",{stop:"full"});setOverlay("contents",true);renderPhone(false);return}},true);
 /* the sheet at Full (as the Contents sheet) whose body scrolls; each group its label in the Label caps role (call 25 G23: it follows the
@@ -57,7 +60,7 @@ function settingsPanel(){var langs=(D.wall.langs&&D.wall.langs.list||[]).filter(
    '<section class="vsec" data-varea="visit">'+settingsArea("pin","settings_a_visit","vvisit")+
    grp(TXT("settings_aud"),"vaud","audience","prof",PROFILE_AUDIENCES.map(function(a){return[a,TXT("aud_"+a)]}),r.audience)+
    grp(TXT("settings_length"),"vlength","length","prof",PROFILE_LENGTHS.map(function(t){return[t,TXT("length_"+t)]}),r.length)+
-   '<small class="vsub">'+esc(fmt(TXT("length_minutes"),fmtNum(vtLevelMins()[r.length]||1)))+'</small>'+topics+'</section>'+
+   '<small class="vsub">'+esc(fmt(TXT("length_minutes"),fmtNum(vtLevelMins()[r.length]||1)))+'</small>'+topics+pipe("settingsSlot.visit","")+'</section>'+
    '<section class="vsec" data-varea="look">'+settingsArea("eye","settings_a_look","vlook")+
    grp(TXT("settings_style"),"vstyle","style","prof",styles.map(function(l){return[l,TXT("style_"+l)]}),r.style)+
    grp(TXT("settings_mode"),"vmode","mode","prof",[["phone",phone],["light",TXT("mode_light")],["dark",TXT("mode_dark")]],pr.mode)+
@@ -75,6 +78,6 @@ function settingsPanel(){var langs=(D.wall.langs&&D.wall.langs.list||[]).filter(
      settingsLink("vprivacy","settings_privacy","settings_privacy_line","")+settingsLink("vabout","settings_about","settings_about_line","credits")+pipe("settingsSlot.help","")+'</section>':pipe("settingsSlot.help",""))+'</div>')}
 /* the visitor's own preferences and topics: P, never D (no Undo step); See the welcome again: the first pages again */
 ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest(".vset"))return;
-  var pf=t.closest("[data-vpref]");if(pf){e.stopPropagation();var q=pf.dataset.vpref.split("|"),k=q[0];P.prefs[k]=k==="minimap"?q[1]:q[1]==="true";emit("profileChanged","prefs");renderAll(true);return}
+  var pf=t.closest("[data-vpref]");if(pf){e.stopPropagation();var q=pf.dataset.vpref.split("|"),k=q[0];P.prefs[k]=SETTINGS_PREF_WORDS.indexOf(k)>=0?q[1]:q[1]==="true";emit("profileChanged","prefs");renderAll(true);return}
   var it=t.closest("[data-vint]");if(it){e.stopPropagation();var id=it.dataset.vint,a=(P.profile.interests||[]).slice(),i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.push(id);setProfile("interests",a,"settings");renderAll(true);return}
   var hp=t.closest("[data-vhelp]");if(hp){e.stopPropagation();if(hp.dataset.vhelp==="welcome"){setOverlay("settings",false);onbAgain()}else emit("settings.help",hp.dataset.vhelp)}},true);

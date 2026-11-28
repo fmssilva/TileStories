@@ -1,4 +1,5 @@
-/* The facets, the graph and the medals tested in the prototype (round P10.7f; study _4.7 §9's P10.7f row; Lab only): the scenes press
+/* The facets, the graph and the medals tested in the prototype (round P10.7f; study _4.7 §9's P10.7f row; Lab only), and round P10.7g's
+   moments, pace and asks (sg_stop, ask_quiz, ask_pace, sg_fun, at this file's end): the scenes press
    what the developer presses. sg_graph works the Editor's Linked places accordion with real clicks (Places › 3.3.1: a row's Confirm and
    Hide, each one Undo step, both undone at the end); md_lost opens cards from the wall as a visitor does (a tap on the place, the card's
    button) and watches the themed medals stamp in the album. */
@@ -58,3 +59,105 @@ AGSCENES.push({id:"md_lost",where:"wall",label:"Medals · open the palace and th
       back();renderPhone(false);return mdScOpen("arched_gate")}).then(function(r){if(Array.isArray(r))return r;d.g=r;
       if(!albumFound("medal:survivor"))return bad("the gate did not stamp Survivor of 1755 ("+P.found.join()+")");
       return put([true,"the palace: "+d.p.join(", ")+"; + the twin church: "+d.t.filter(function(x){return/^medal:/.test(x)}).join(", ")+" (the stickers: "+d.stk+"); the album's tile “"+d.tile[1]+"” (Survivor locked: “"+d.locked+"”); the gate: Survivor of 1755",d])})}});
+/* ----- round P10.7g: the moments, the one pace and the in-tour asks, pressed as the developer does (study _4.7 §9's P10.7g row) ----- */
+/* the scenes' common state: the visit's memory fresh, the visit's clock at m minutes (the preview bar's +2 min's clock, LAB.rtClock), the
+   asks answered none, the ambient offer quick (Look for 1 s: the scene's stand-in for 12 s), the audience; put back by sgsPut */
+function sgsSetup(o){twSetup();SGSC.g={clock:LAB.rtClock||0,mem:P.suggest,done:P.asksDone,prefs:JSON.stringify(P.prefs),ints:(P.profile.interests||[]).slice(),aud:P.profile.audience,len:P.profile.length,
+    amb:JSON.stringify(D.wall.routeRules.ambient),often:D.wall.offers.often,cap:P.guide.captions,dcap:D.guide.captions,snd:LAB.soundOff,tog:P.profile.together,fav:(P.favourites||[]).slice()};
+  P.suggest=sgMemNew();P.asksDone={};P.prefs.rallyAlong="";P.profile.interests=o.ints||[];P.profile.audience=o.aud||"expert";P.profile.length="classic";emit("profileChanged","audience");
+  D.wall.routeRules.ambient={on:!!o.amb,s:1};ui.amb.seen={};ui.amb.w=null;D.wall.offers.often=o.often||"sometimes";setWall("lisbon");sgsAt(o.min||0)}
+/* a place held in the middle of the view, as a visitor does: the phone turned (a drag of the wall) until the place sits in the view's
+   middle, read back after each drag (the camera's central place, guidance/service.js gdCentral) */
+function sgsHold(id,n){n=n==null?6:n;var c=gdCentral(),v=camView().pois.filter(function(q){return rtPlaceOfPoint(q.id)===id})[0];if(c&&c.middle&&rtPlaceOfPoint(c.id)===id)return Promise.resolve(true);if(!n)return Promise.resolve(false);
+  if(v)twDrag(ph.offsetWidth/2-v.x,ph.offsetHeight*0.45-v.y,6);else rfsStand(id);return gsWait(450).then(function(){return sgsHold(id,n-1)})}
+/* the visit's clock set to m minutes since the visit's start */
+function sgsAt(m){var Sm=sgMem();Sm.t0=rtNow()-m*60000}
+function sgsAdd(m){LAB.rtClock=(+LAB.rtClock||0)+m*60000}
+function sgsPut(r){var k=SGSC.g||{};if(ui.route)rtEndRoute("the scene");if(ui.rally)rallyEnd("the scene",true);if(G.scene)sceneEnd("aborted");askHide();sgLookHide();ambHide();ui.ask=null;
+  LAB.rtClock=k.clock||0;P.suggest=k.mem||sgMemNew();P.asksDone=k.done||{};if(k.prefs)P.prefs=JSON.parse(k.prefs);P.profile.interests=k.ints||[];P.profile.length=k.len||P.profile.length;P.profile.together=k.tog;P.favourites=k.fav||[];
+  if(k.amb)D.wall.routeRules.ambient=JSON.parse(k.amb);D.wall.offers.often=k.often||"sometimes";P.guide.captions=k.cap;D.guide.captions=k.dcap;LAB.soundOff=!!k.snd;if(k.aud){P.profile.audience=k.aud;emit("profileChanged","audience")}SGSC.g=null;setOverlay("settings",false);return twPut(r)}
+/* a route's stop played to its end (the console's jump to its last step), then its choices or its ask */
+function sgsStopEnd(){var R=ui.route;rtsEnd();return twUntil(function(){return ui.route!==R||R.choose||ph.querySelector(".ta-ask")||R.phase==="link"},20000)}
+/* the choices' Next along the wall pressed, then the next stop reached (the phone turned to it) */
+function sgsNext(){gsTap('[data-rtc="next"]');return twUntil(function(){return ui.route&&ui.route.phase==="link"},12000).then(function(){if(ui.route&&ui.route.phase==="link")rtsTurn();return twUntil(function(){return ui.route&&ui.route.phase==="stop"&&G.on},15000)})}
+function sgsChips(){return[].map.call(ph.querySelectorAll("[data-rtc]"),function(x){return x.dataset.rtc+":"+x.textContent.replace(/\s+/g," ").trim()})}
+AGSCENES.push({id:"sg_stop",where:"wall",label:"Suggestions · the wall tour: at the palace's end, Choices offer Add the Castle hill with the court's line and its honest minutes; Add takes it into the tour",
+  q:T("nothing: starts A tour of the wall at Normal, ends the gate's stop, presses Next, ends the palace's stop, then presses Add the Castle hill",
+    "nada: começa Uma volta à parede em Normal, acaba a paragem da porta, carrega em Seguinte, acaba a paragem do paço e carrega em Juntar a Colina do castelo"),
+  expect:T("At the palace's end Azu says the court's line (\"The court moved down from the castle to the river…\") and the choices gain \"Add the Castle hill? · about N min\" (the castle is not on the tour), its reason under them; N is the castle's planned minutes. Add takes it into the plan (nothing cut) and Azu says the change.",
+    "No fim do paço o Azu diz a frase da corte (\"A corte desceu do castelo…\") e as escolhas ganham \"Juntar a Colina do castelo? · cerca de N min\"; N são os minutos planeados do castelo. Juntar põe-no no plano (nada cortado) e o Azu diz a mudança."),
+  setup:function(){sgsSetup({ints:["architecture"],often:"off",min:5})},
+  act:function(){var d={},bad=function(why){return sgsPut([false,why,d])};
+    rtStart("wall_tour",{why:"the scene",from:"start",pose:true});return twUntil(function(){return ui.route&&ui.route.phase==="stop"&&G.on},15000).then(function(ok){if(!ok)return bad("the wall tour did not start");
+      // the stops before the palace played to their end, Next pressed at each (the planner's order: the gate first from the start)
+      d.before=[];var n=0,toPalace=function(){var R=ui.route;if(!R)return false;var at=R.stops[R.i].place;if(at==="ribeira_palace")return sgsStopEnd();d.before.push(at);if(++n>3)return false;
+        return sgsStopEnd().then(function(){if(!ui.route||!ui.route.choose)return false;return sgsNext()}).then(function(ok){return ok===false?false:toPalace()})};return toPalace()}).then(function(r){if(Array.isArray(r))return r;
+      if(r===false||!ui.route)return bad("the tour did not reach the palace's end (played: "+d.before.join()+")");return twUntil(function(){return ph.querySelector('[data-rtc="add"]')||ui.route&&ui.route.choose&&!ui.route.choose.add},4000)}).then(function(r){if(Array.isArray(r))return r;
+      var R=ui.route,c=R.choose;d.c2=sgsChips();d.said=G.tpText||"";d.title=(ph.querySelector(".rt-ctitle")||{}).textContent||"";
+      if(!c||!c.add||c.add.id!=="castle_hill")return bad("the palace's choices do not offer the Castle hill ("+d.c2.join(" · ")+")");
+      if(d.said.indexOf("The court moved down from the castle")<0)return bad("Azu did not say the court's line ("+d.said+")");
+      var chip=d.c2.filter(function(x){return/^add:/.test(x)})[0]||"";d.chip=chip;if(chip.indexOf("Add the Castle hill?")<0||chip.indexOf("about "+c.add.min+" min")<0)return bad("the Add chip does not name the castle and its minutes ("+chip+")");
+      d.min=c.add.min;d.on0=R.stops.length;gsTap('[data-rtc="add"]');return twUntil(function(){return rtIdx(R,"castle_hill")>=0&&R.state.order.indexOf("castle_hill")>=0},5000)}).then(function(r){if(Array.isArray(r))return r;var R=ui.route;
+      if(!r)return bad("Add did not take the castle into the tour");var k=rtIdx(R,"castle_hill"),ps=R.plan.stops[k]||{};d.secs=Math.round(+ps.secs||0);d.order=R.state.order.slice();
+      return twUntil(function(){return/That adds about \d+ minutes/.test(G.tpText||"")},4000).then(function(){d.said2=G.tpText||"";
+        if(!/That adds about \d+ minutes/.test(d.said2)||d.said2.indexOf(String(d.min))<0)return bad("Azu did not say the honest change ("+d.said2+")");
+        if(!(d.secs>0)||Math.abs(d.min*60-d.secs)>90)return bad("the minutes said ("+d.min+") are not the castle's planned time ("+d.secs+" s)");
+        if(R.stops.length!==d.on0+1||d.order.length<2)return bad("the tour lost a stop when the castle was added ("+d.order.join()+")");
+        return sgsPut([true,"the palace's choices: "+d.c2.join(" · ")+" (“"+d.title+"”); said “"+d.said.slice(0,90)+"…”; Add → “"+d.said2+"”; the castle planned "+d.secs+" s; the plan "+d.order.join(", "),d])})})}});
+AGSCENES.push({id:"ask_quiz",where:"wall",label:"In-tour asks · the quiz: at the second stop's end \"Sorry to interrupt…\"; Yes, let's; a question at the next stop; Settings › The guide shows Quiz along the tour: At stops",
+  q:T("nothing: starts A tour of the wall, ends two stops, answers Yes, let's, ends the next stop, then opens Settings",
+    "nada: começa Uma volta à parede, acaba duas paragens, responde Sim, vamos, acaba a paragem seguinte e abre as Definições"),
+  expect:T("No ask at the first stop's end; at the second's, before the choices, Azu asks \"Sorry to interrupt: shall we do a little quiz now and then, to keep us sharp?\"; Yes sets the visitor's Quiz along the tour to At stops; the next stop ends with a rally question; Settings › The guide shows Quiz along the tour: At stops.",
+    "Sem pergunta no fim da primeira paragem; no fim da segunda, antes das escolhas, o Azu pergunta \"Desculpe interromper: fazemos um pequeno questionário…?\"; Sim põe Perguntas ao longo da visita em Nas paragens; a paragem seguinte acaba com uma pergunta do rali; as Definições mostram-no."),
+  setup:function(){sgsSetup({ints:["architecture"],min:5})},
+  act:function(){var d={},bad=function(why){return sgsPut([false,why,d])};if(!rallyPlayable())return bad("the rally does not play on this wall");
+    rtStart("wall_tour",{why:"the scene",from:"start",pose:true});return twUntil(function(){return ui.route&&ui.route.phase==="stop"&&G.on},15000).then(function(ok){if(!ok)return bad("the wall tour did not start");return sgsStopEnd()}).then(function(r){if(Array.isArray(r))return r;
+      d.ask1=!!ph.querySelector(".ta-ask");if(d.ask1)return bad("an ask came at the first stop's end");return sgsNext()}).then(function(r){if(Array.isArray(r))return r;return sgsStopEnd()}).then(function(r){if(Array.isArray(r))return r;
+      var a=ph.querySelector('.ta-ask[data-taid="quiz"]');d.line=a?a.textContent.replace(/\s+/g," ").trim():"";d.choose=!!ui.route.choose;
+      if(!a||d.line.indexOf("Sorry to interrupt")<0)return bad("no quiz ask at the second stop's end ("+d.line+")");if(d.choose)return bad("the choices showed with the ask (two at once)");
+      gsTap('.ta-ask [data-ask="stops"]');return twUntil(function(){return ui.route&&ui.route.choose},6000)}).then(function(r){if(Array.isArray(r))return r;
+      d.pref=P.prefs.rallyAlong;if(d.pref!=="stops")return bad("Yes did not set the quiz along the tour ("+d.pref+")");if(!r)return bad("the route did not go on to its choices after the answer");
+      d.rally0=!!ui.rally;return sgsNext()}).then(function(r){if(Array.isArray(r))return r;if(d.rally0)return bad("the rally asked at the same stop as the ask");var tries=0,one=function(){tries++;d.at=ui.route&&ui.route.stops[ui.route.i].place;return sgsStopEnd().then(function(){if(ui.route&&ui.route.choose)gsTap('[data-rtc="next"]');return twUntil(function(){return ui.rally},6000)}).then(function(ok){if(ok||tries>=2||!ui.route)return ok;return twUntil(function(){return ui.route&&ui.route.phase==="link"},8000).then(function(){if(ui.route&&ui.route.phase==="link")rtsTurn();return twUntil(function(){return ui.route&&ui.route.phase==="stop"&&G.on},15000)}).then(one)})};return one()}).then(function(r){if(Array.isArray(r))return r;
+      d.rally=!!ui.rally;d.q=ui.rally&&ui.rally.it?L(ui.rally.it.q):"";if(!d.rally)return bad("no rally question at the next stops (the last tried: "+d.at+")");rallyEnd("the scene",true);rtEndRoute("the scene");
+      setOverlay("settings",true);renderPhone(false);return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;var g=ph.querySelector(".vquiz");d.set=g?g.textContent.replace(/\s+/g," ").trim():"";d.on=g?[].map.call(g.querySelectorAll('[aria-pressed="true"],[aria-checked="true"],.on,.is-on'),function(x){return x.textContent.trim()}).join():"";
+      if(!g||d.on.indexOf("At stops")<0)return bad("Settings does not show Quiz along the tour: At stops ("+d.set+" / "+d.on+")");
+      return sgsPut([true,"no ask at the first stop; at the second “"+d.line.slice(0,80)+"…” before the choices; Yes → At stops; a question at "+rtName(d.at)+" (“"+d.q.slice(0,60)+"”); Settings: "+d.set,d])})}});
+AGSCENES.push({id:"ask_pace",where:"wall",label:"In-tour asks · the one pace: an ambient offer at 3:00 (the twin church held), so the interests ask waits until 7:00; nothing during the earthquake or for 2 min after it",
+  q:T("nothing: holds the Twin-tower church at 3:00 (the ambient offer), hears the gate's tour, waits to 4:00 and 7:00; then plays the earthquake's offer and waits after it",
+    "nada: segura a igreja das duas torres aos 3:00 (a oferta ambiente), ouve a visita da porta, espera até aos 4:00 e 7:00; depois a oferta do terramoto e espera depois dela"),
+  expect:T("The ambient offer at 3:00; the interests ask is due after the gate's tour but waits: at 4:00 nothing, at 7:00 it comes (\"I'd love to tell you more…\"). With the captions ask due, nothing during the earthquake's offer, nor 1 minute after it; 2 minutes after, it comes.",
+    "A oferta ambiente aos 3:00; a pergunta dos interesses espera: aos 4:00 nada, aos 7:00 vem. Com a das legendas pendente, nada durante a oferta do terramoto, nem 1 minuto depois; 2 minutos depois, vem."),
+  setup:function(){sgsSetup({amb:true,min:3})},
+  act:function(){var d={},bad=function(why){return sgsPut([false,why,d])},has=function(id){return!!ph.querySelector('.ta-ask[data-taid="'+id+'"]')};
+    goScreen("main",{stop:"closed"});renderPhone(false);return sgsHold("twin_tower_church").then(function(h){d.held=h;return twUntil(function(){return ph.querySelector(".rt-amb")},6000)}).then(function(ok){if(!ok)return bad("no ambient offer when the twin church was held at 3:00 (held: "+d.held+")");
+      d.amb=true;gsTap('.rt-amb [data-amb="no"]');var p=placeById("arched_gate");doAction("tour",p.card,"the scene",p.id);return twUntil(function(){return G.on},8000)}).then(function(r){if(Array.isArray(r))return r;
+      rtsEnd();return twUntil(function(){return sgMem().due.interests},20000)}).then(function(r){if(Array.isArray(r))return r;if(!r)return bad("the gate's tour heard did not make the interests ask due");
+      if(G.on)stopTour();wtEnd();goScreen("main",{stop:"closed"});renderPhone(false);sgsAdd(1);return gsWait(2500)}).then(function(r){if(Array.isArray(r))return r;
+      d.at4=has("interests");d.why4=sgPace("ask").why;if(d.at4)return bad("the interests ask came at 4:00, one minute after the ambient offer");sgsAdd(3);return twUntil(function(){return has("interests")},4000)}).then(function(r){if(Array.isArray(r))return r;
+      d.line=(ph.querySelector(".ta-ask")||{textContent:""}).textContent.replace(/\s+/g," ").trim();if(!r||d.line.indexOf("I'd love to tell you more")<0)return bad("the interests ask did not come at 7:00 ("+d.line+")");
+      gsTap('.ta-ask [data-ask]');d.ints=(P.profile.interests||[]).slice();if(!d.ints.length)return bad("an interest picked did not set the visitor's interests");
+      // the earthquake: the captions ask due (a voiced line with the sound off), then the scene offered on the palace's tour
+      D.guide.captions=false;P.guide.captions=undefined;LAB.soundOff=true;sgsAdd(1);say(TXT("rt_not_now"),function(){},function(){});return twUntil(function(){return sgMem().due.captions||has("captions")},4000)}).then(function(r){if(Array.isArray(r))return r;
+      if(has("captions"))return bad("the captions ask came at 8:00, one minute after the interests ask");if(!sgMem().due.captions)return bad("a voiced line with the sound off did not make the captions ask due");
+      tapClose();goScreen("main",{stop:"closed"});renderPhone(false);var pq=placeById("ribeira_palace");doAction("tour",pq.card,"the scene",pq.id);return twUntil(function(){return G.on},8000).then(function(ok){if(!ok)return false;twStep("g7");return twUntil(function(){return G.scene&&G.scene.phase==="offer"},30000)})}).then(function(r){if(Array.isArray(r))return r;if(!r)return bad("the earthquake was not offered (the tour: "+G.on+", step "+G.i+", the last scene: "+JSON.stringify(G.sceneLast&&{id:G.sceneLast.id,offered:G.sceneLast.offered,why:G.sceneLast.why})+")");
+      sgsAdd(4);d.during=has("captions")||sgPace("ask").why;if(sgPace("ask").ok||has("captions"))return bad("the pace let an ask speak during the earthquake, at 12:00");sceneEnd("declined");if(G.on)stopTour();wtEnd();goScreen("main",{stop:"closed"});renderPhone(false);return gsWait(2500)}).then(function(r){if(Array.isArray(r))return r;
+      d.after1=has("captions");d.why1=sgPace("ask").why;if(d.after1)return bad("the captions ask came right after the earthquake, at 12:00 (its gap was over)");sgsAdd(1);return gsWait(2500)}).then(function(r){if(Array.isArray(r))return r;
+      d.after1b=has("captions");if(d.after1b)return bad("the captions ask came 1 minute after the earthquake");sgsAdd(1.2);return twUntil(function(){return has("captions")},4000)}).then(function(r){if(Array.isArray(r))return r;
+      if(!r)return bad("the captions ask did not come 2 minutes after the earthquake ("+sgPace("ask").why+")");gsTap('.ta-ask [data-ask="off"]');
+      return sgsPut([true,"the ambient offer at 3:00; at 4:00 no ask ("+d.why4+"); at 7:00 “"+d.line.slice(0,60)+"…” → "+d.ints.join()+"; during the earthquake: "+d.during+"; right after: "+d.why1+"; 2 min after: the captions ask",d])})}});
+AGSCENES.push({id:"sg_fun",where:"wall",label:"Suggestions · Fun: the twin church heard, then held again: one chip and a motif line (\"There are more domes over at the Domed church!\"), Maybe later!; the visit's memory learns",
+  q:T("nothing: in Fun, hears the Twin-tower church's tour, holds it in view again, then presses Let's go!",
+    "nada: em Divertido, ouve a visita da Igreja das duas torres, segura-a outra vez à vista e carrega em Vamos!"),
+  expect:T("Held again after its tour, the twin church offers one place, in Fun's words: \"Still looking at the Twin-tower church? There are more domes over at the Domed church! Can you spot them?\", one chip (Let's go!) and Maybe later!; the visit's memory holds the tour heard and the look; Let's go! opens the Domed church.",
+    "Segurada outra vez depois da visita, a igreja oferece um só lugar, nas palavras do Divertido (\"Há mais cúpulas ali na Igreja da cúpula!\"), um botão (Vamos!) e Talvez mais logo!; a memória da visita guarda a visita e o olhar; Vamos! abre a Igreja da cúpula."),
+  setup:function(){sgsSetup({amb:true,aud:"fun",min:5,ints:["faith"]})},
+  act:function(){var d={},bad=function(why){return sgsPut([false,why,d])},p=placeById("twin_tower_church");
+    doAction("tour",p.card,"the scene",p.id);return twUntil(function(){return G.on},8000).then(function(ok){if(!ok)return bad("the twin church's tour did not start");rtsEnd();return twUntil(function(){return sgMem().heard.indexOf(p.id)>=0},20000)}).then(function(r){if(Array.isArray(r))return r;
+      if(!r)return bad("the tour's end was not kept in the visit's memory");d.ev0=sgMem().mem.events.length;if(G.on)stopTour();wtEnd();goScreen("main",{stop:"closed"});renderPhone(false);sgsAdd(4.5);return sgsHold(p.id).then(function(h){d.held=h;return twUntil(function(){return ph.querySelector(".sg-look")},8000)})}).then(function(r){if(Array.isArray(r))return r;var t=ph.querySelector(".sg-look");
+      if(!t)return bad("no suggestion when the twin church was held again after its tour (held: "+d.held+"; "+sgPace("look").why+")");d.line=(t.querySelector(".ts-message__text")||t).textContent.replace(/\s+/g," ").trim();
+      d.main=t.querySelectorAll(".ts-message__acts [data-sglook]").length;d.quiet=[].map.call(t.querySelectorAll(".ts-message__quiet [data-sglook]"),function(x){return x.textContent.trim()});d.ev1=sgMem().mem.events.length;
+      if(d.line.indexOf("There are more domes over at the Domed church")<0)return bad("Fun's line is not the motif line ("+d.line+")");
+      if(d.main!==1||d.quiet.join()!=="Maybe later!")return bad("Fun does not show one chip and Maybe later! ("+d.main+" · "+d.quiet.join()+")");
+      if(!(d.ev1>d.ev0&&d.ev0>=1))return bad("the visit's memory did not learn the tour and the look ("+d.ev0+" → "+d.ev1+")");
+      gsTap('.sg-look [data-sglook="go"]');return twUntil(function(){return ui.tap&&ui.tap.id==="domed_church"},4000)}).then(function(r){if(Array.isArray(r))return r;
+      if(!r)return bad("Let's go! did not open the Domed church");return sgsPut([true,"“"+d.line+"”; one chip, "+d.quiet.join()+"; the memory "+d.ev0+" → "+d.ev1+" events; Let's go! opened the Domed church",d])})}});
