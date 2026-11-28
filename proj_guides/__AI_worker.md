@@ -19,26 +19,18 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.9 The city through time, and the show for everyone (calls 118, 173, 174), proj_guides\_4.5_Wall_Experiences_Study.md`
+## `And now: Lab round -- P10.10 The end: the photo, the visit card, share (calls 118 Q9, 177), proj_guides\_4.5_Wall_Experiences_Study.md`
 GATE: Lab.
 
 **Where we are:**
-- **P10.8 is done** (review item 172): moments, the show (E2), Dusk and the sound walk. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **This round is `_4.5.1` §6.1's P10.9 row** (E3's acts 3-4 and the slider, on the palace's region), plus the developer's P10.8 answers (call 174).
+- **P10.9 is done** (review item 176): the city through time on the palace's region (four acts and the slider) and the show's two ways to watch (the film, the wall with the aim target), plus the heroes' drafts on the wall. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **This round is `_4.5.1` §6.1's P10.10 row** (E6, E7, the share sheet), plus the developer's P10.9 answers (call 177).
 - **Read first:**
-  - `_4.5` §4 (E) E3 and the scene frame at the head of (E);
-  - call 118 (Q8: the palace's region first);
-  - calls 173 and 174 (library first; drafts only in the prototype; the show's two ways to watch);
-  - `_4.4` §4 (Make media, the hosts, the ladder) and the earthquake scene (`world/wall-scene.js`, P9.1-P9.2);
-  - P10.8's `wall-show.js`, `moment-plan.js` and the rest view.
-- **The media are drafts only** (call 174 d): pick by the effect's wow, never by accuracy. No paid calls from this round.
-- **A hero agent works in `hero/H7/` at the same time:**
-  - it looks for library sources for acts 3 and 4 first (public-domain engravings of the Pombaline Praça do Comércio, a free photo of today's river front);
-  - it makes 2 cheap AI drafts of act 3;
-  - it writes `hero/H7/READY.json` with the suggested records.
-  - Read it near the end. If it is not there yet, the acts play their code twins (a tinted repaint and a crossfade) and the records come in the next round as one swap.
-  - Do not edit `hero/`.
-- **Only the Ryan · Duarte voice set is rendered and published.** No size or performance work.
+  - `_4.5` §4 (E) E6 and E7, the end's row in the visit's frame ("The end", "Sharing") and Q9 (call 118 e: the postcard first, then the selfie composite);
+  - call 177;
+  - P10.9's `wall-show.js`, `show-watch.js` and What next? (the finale and the panel that follows it);
+  - the wall strip (`wall-route.js`), You's stats, the album and its stamps, and the freeze frame (decision 17).
+- **No paid media.** Frames, stickers and the card are code looks. Only the Ryan · Duarte voice set is rendered and published. No size or performance work.
 
 **The PC:**
 - **One heavy process at a time:**
@@ -47,95 +39,80 @@ GATE: Lab.
   - check for stray processes;
   - run reruns as ONE background script;
   - if you use helper subagents, at most one runs tests at a time, always under the lock.
-- **The hero agent may hold the lock** (as `heroes`). Wait for it.
 - **No self-test, and NOT the FULL or core tier.**
+- **Never delete a file you did not create.**
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
 ### Build
-1. **E3 · the city through time, on the palace's region:**
-   - Two new acts after the earthquake in the same scene (one `WallScene`; acts as region patches):
-     - act 3 is the Pombaline rebuilding (the Praça do Comércio's arcades rise where the palace stood);
-     - act 4 is today (a photo crossfade of the river front).
-   - **The time slider:** the kind's control after the scene. Code, a continuous control: c. 1700 → the quake → the rebuilding → today.
-   - **Labels and How we know:** each act carries its label ("Reconstruction · AI" for an AI repaint; "Reconstruction" for an engraving recoloured by code). Today's photo carries its credit.
-   - **Forms:** Fun ("and they built it again, stronger"); Expert (dates and the Marquis of Pombal's plan); Calm and RM (four stills); Quick (acts 1-3 in 40 s, the region only).
-   - **The Editor:** Places › The wall › On the wall › the scene gains Acts, each with its forms and its record, in place.
-   - **Make media's sources** follow the library-first order (call 173 g): Code look · Stock · Upload · Blender · Capture · Generate.
-2. **The show for everyone (call 174 a-c):**
-   - **The offer reads "Show me" / "Not now".** Not now closes it; the show stays in the ✦ menu.
-   - **The show is Quick's finale too,** in its 45 s form (Classic 75 s, Deep 90 s).
-   - **Two ways to watch, the visitor's choice. Analyse the best flow first** (step 1 of the brief's 2 main steps), then build it:
-     - **On the phone (a film):** the rest view shows the whole wall and glides to each part as it plays, ending on the palace. The phone can be lowered.
-     - **On the real wall (AR):**
-       - Azu first guides the visitor to a good spot: step back and to the side, so most of the wall fits;
-       - during the show, an **aim target** (like a pilot's sight, at the spot the camera should point) plus an arrow and Azu lead the eye to each part;
-       - a part the visitor misses is not replayed; the show goes on.
-     - **Tours try to end at a strategic point** for the show (a far end, or further back). The planner adds this as a soft rule for the finale's last stop.
-     - The choice is asked once at the offer ("On your phone, like a film · On the wall"). It is remembered for the visit, and each way names its Unity path.
-   - **Put the print of the flow in front of the developer:** the choice, the move-back guide, the aim target and the film.
-3. **The heroes' drafts on the wall** (call 174 d; read `hero/H4`, `hero/H6` READY.json; do not edit `hero/`):
-   - **The living quay:** the most striking take already made. That is probably the 720p take 3, post-processed like draft b's preview with the same mask, palette lock, grout and ping-pong; or draft b's stacked MP4 as it is if processing a take is heavy.
-     - Use the Living-panel host on the quay. Draft, labelled "Animated with AI". The code twin stays the fallback.
-     - Any processing runs under the lock, writes into `lab_src/assets/` (not `hero/`), and keeps its script beside the round's scratch.
-   - **The cover patch:** take 3 (`hero/H6/door_cover.png`) on the Twin-tower church's door. A free grain pass in code makes the arch's outline vanish. The door opens over it.
-   - **The palace's colour:** the most striking colour draft already made (take 6 recolours in place; takes 1-4 paste a domed palace, which may be more striking: pick by wow). Use the Repaint host with its reveal along the tile grid, labelled "Reconstruction · AI".
-4. **Fold-ins:**
-   - **test12r** is red twice alone (its quake section: "Cannot set properties of null (setting 'speed')"). It is real: fix it.
-   - **test13b** keeps a null `.state` after wt_lead: fix it.
-   - **test12j [matrix],** test12g [inplace] and test13h [roles] [editor] (P10.8's report): decide stale or real.
-   - **The rest of the handed-off FULL list** (the tracker): timebox to about a quarter of the round, and hand the rest off by name.
-5. **New guide lines** (the acts' Fun and Expert lines, the slider's, the show's choice, the move-back guide, the aim target's prompts):
-   - EN and PT;
-   - warm, never "Now + name";
-   - register them only; the Architect renders them in Ryan · Duarte.
+1. **E6 · the photo moment:**
+   - **(a) The postcard** (first): the back camera's frame frozen (the freeze frame) with Azu on the ledge waving, the place in the spotlight, a tile frame and the wall's name. Fun: stickers on the frame and the find count. Premium: a clean tile frame with a fixed credit line (the artwork's, Library › 5.6).
+   - **(b) The selfie composite** (then): the front camera with Azu beside the visitor and a crop of the panel behind. It is a composite, said honestly (the front camera cannot see the wall). In the Lab, a stand-in picture plays the front camera when there is none.
+   - Offered at the route's end by default (after the finale), and from What next?. Calm and RM: no animation on the freeze; text L layout.
+   - Lab: a canvas composite to a PNG. Each piece names its Unity path (ScreenCapture into a RenderTexture composite; the OS share sheet through a small native plugin).
+   - **Privacy:** no upload, nothing stored but the visitor's own photo; no face processing.
+2. **E7 · the visit card:**
+   - One card the visitor keeps: the wall strip with their path **as walked** (from `State`, not the plan: a skipped stop is left out, a detour is drawn), the places seen, the album's stamps (Fun) or the quiz score (Expert), the time ("Tour complete · 28 min") and the photo when one was taken.
+   - All profiles; text L layout; the four looks.
+3. **Share:** the postcard, the selfie and the visit card go out through the browser's share sheet (Web Share with files; a download fallback when it is missing). No account, no upload.
+4. **The Editor:** App › 1.3 › **Capture and share** (new, in place): the frames per look (Fun's stickers, Premium's credit line), the credit line, where it is offered (the route's end by default; What next?), The visit card (On by default) and its rows. Edit in place, no summary table.
+5. **The developer's P10.9 answers (call 177):** (the show, `wall-show.js` / `show-watch.js`; the planner, `route-plan.js`):
+   - **(a)** the show's flow stays as built (approved).
+   - **(b)** the film's opening shot frames the show's span (its first part to the palace), not the whole wall; check it on the Lab's long wall.
+   - **(c)** the strategic end becomes **a spot the author marks**: "A spot to watch the show" in 3.1 (with the safe standing spots, further back). When the show follows, a tour ends there (a soft rule: it never breaks the route's other rules); the good-spot guide starts from it. It replaces the far-end rule (12 s); move its test.
+   - **(d)** the church door opens **dark, with a soft warm glow deep inside** (not the bright golden arch), over its cover patch.
+   - **test12r:** its quake section is red again alone, intermittently ("Cannot set properties of null (setting 'speed')" at `tests/test12r.js:111`: the scene is null right after its play phase). Find whether the test races or the scene closes early, and fix the cause; with tw_spot and tw_word.
+6. **Fold-ins** (timebox to about a quarter of the round; hand the rest off by name in the tracker):
+   - test12r's console scenes tw_spot ("As is, the tram") and tw_word ("On tap's Tour") stay red inside the file: fix or explain;
+   - test12g [inplace] and test13h [roles] [editor]: P10.9 called them stale; bring each to today's feature;
+   - then the rest of the handed-off FULL list (the tracker), in its order.
+7. **New guide lines** (the photo's offer and its poses, the selfie's honesty line, the card's line, share): EN and PT; warm, never "Now + name"; register them only. The Architect renders them in Ryan · Duarte.
 
 ### Tests (each alone; the feature's tests)
-1. **A Node test for the acts and the show's ways,** with MUTATE on each rule:
-   - the acts' order and lengths per visit length (Quick 40 s, region only);
-   - the slider's four stops;
-   - the show's finale for Quick, Classic and Deep (45, 75 and 90 s);
-   - "Not now" never replays the offer the same visit;
-   - the strategic end as a soft rule (it never breaks the route's other rules).
+1. **A Node test for the card and the photo's rules,** with MUTATE on each rule:
+   - the path as walked (a skip, a detour, a revisit);
+   - Fun's stamps against Expert's score;
+   - the offer at the end, once a visit;
+   - the credit line always on Premium's frame;
+   - nothing stored but the photo.
 2. **Scenes, through the real controls:**
-   - **`ct_acts`:** the quake plays, then acts 3 and 4 on the palace; the slider goes back to c. 1700; Calm shows the stills.
-   - **`ws_film`:** the show's offer; "On your phone"; the rest view glides to the ships, the bells and the square, and ends on the palace.
-   - **`ws_ar`:** "On the wall"; the move-back guide; the aim target sits on the ships' part, then moves to the bells.
-   - **`ws_quick`:** Quick's tour ends with the 45 s show.
-   - **`hero_wall`:** the living quay plays on the quay, the door opens over its cover patch, and the palace's colour reveals along the grid. Each is labelled.
+   - **`end_postcard`:** a short tour ends; the show (or Not now); the photo's offer; the postcard with Azu waving; Share.
+   - **`end_selfie`:** the selfie composite with the stand-in front camera; its honesty line.
+   - **`end_card`:** a tour with one stop skipped and one detour; the visit card draws the path as walked; Fun's stamps, then Expert's score.
+   - **`end_editor`:** App › 1.3 › Capture and share: a frame's change shows on the postcard in place.
 3. **The feature file**, with MUTATE. Run the new file twice.
-   - These stay green alone: test14a, test13z, test13y, test13x, test13u, test12s, test11y and test8q, plus test12r and test13b once fixed.
-4. **The print `p109\cap\time.png`:**
-   - the four acts and the slider;
-   - the show's choice;
-   - the move-back guide;
-   - the aim target;
-   - the film's glide;
-   - the living quay, the door and the colour on the wall;
-   - the Editor's Acts;
+   - These stay green alone: test14c, test14b, test14a, test13z, test13y, test12s, test12j, test8q and test8u.
+4. **The print `p1010\cap\end.png`:**
+   - the photo's offer;
+   - the postcard (Fun and Premium);
+   - the selfie composite;
+   - the visit card (Fun and Expert);
+   - the share step;
+   - the Editor's Capture and share;
    - the four looks, plus text L.
 
 **Out of this round:**
-- E3 on the whole wall;
-- the photo moment (P10.10);
-- any paid media (the hero agent's);
+- "You in the tiles" (E6 c);
+- several phones (E8);
+- more routes (P10.11);
+- any paid media;
 - the FULL and core tiers;
 - Unity;
 - any size or performance work.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p109\`.
+- Scratch folder: `...\scratchpad\p1010\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 1-3 with their tests and hand off 4-5 in the tracker). Order: 2 (the flow's analysis first), 1, 3, 5, 4, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 1-4 with their tests and hand off 5-7 in the tracker). Order: 5, 1, 2, 3, 4, 7, 6, then the tests.
 
 WHAT (acceptance):
-1. **The palace's region** goes from c. 1700 through the quake and the rebuilding to today, with a slider, labelled.
-2. **The show is offered at every tour's end** with "Not now", and plays as a film or on the wall, the visitor's choice, guided in AR by the aim target.
-3. **The heroes' drafts** play on the wall with their labels.
-4. **test12r and test13b are green alone, the tests are green alone and the print is made.** The merge plan has "P10.9 done" (the next free number; re-read the file's end; the last is 174), and the tracker is current.
+1. **Every tour ends** with the photo's offer: the postcard first, then the selfie composite, each shareable.
+2. **The visit card** draws the path as walked, with stamps (Fun) or the score (Expert), and is shareable.
+3. **The Editor's Capture and share** edits the frames and the card in place.
+4. **The tests are green alone and the print is made.** The merge plan has "P10.10 done" (the next free number; re-read the file's end; the last is 177), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
