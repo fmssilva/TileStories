@@ -50,6 +50,10 @@ var EFFECT_KINDS={
   "marker effect": {name:"Marker looks · Marker effects",home:"2.4",surface:"wall",motion:"ambient loop",knobs:["period","strength","count","spread","dur","style"],at:"o",dur:"dur",strength:["strength"],looks:effectLib("marker effect")},
   "on tap":        {name:"On-tap looks",home:"1.3",surface:"screen",motion:"feedback",knobs:["focus","tag","place","actions","sheet","ask","on_wall","depth_cm","gap"],at:"o",looks:effectLib("on tap")},
   "model on wall": {name:"3D on the wall",home:"5.2",surface:"wall",motion:"transition",knobs:["rotate","zoom","rise","rise_s"],at:"o",looks:effectLib("model on wall")},
+  /* round B2 (_4.10 §5.2): today's city on the painting, drawn from the baked layers (world/map-layers.js; Unity MapLayerView): its kind
+     of layer (streets, shore, spots), the line's width and glow on the screen (constant: never the city's true width), the painting's dim
+     under it (the one look rule: at most 30 %, Calm 15 %), how many names, the reveal along the river and its time, the leaders to a spot */
+  "map layer":     {name:"Map layer looks",home:"5.2",surface:"wall",motion:"transition",knobs:["layer","width_pt","glow_pt","dim","labels","reveal","reveal_s","leaders"],at:"o",dur:"reveal_s",looks:effectLib("map layer")},
   "wall life":     {name:"Wall Life looks",home:"5.2",surface:"wall",motion:"ambient loop",knobs:["part","sprite","count","speed_cm_s","size_cm","every_min_s","every_max_s","delay_s","edge","stay_s","hide_on_card","look","reveal","wipe_s","feather_cm","strength","subject","color","amp_cm","speed","cover","angle_deg","dur_s","interior","close_on_unfocus","grout","palette_lock","cross_s","field","period_s","flow_cm","vol"],at:"o",strength:["strength","amp_cm","flow_cm"],looks:effectLib("wall life")},
   /* the mascot's gestures (P8.0, _3.9 §4): its looks are the Guide domain's library, D.guide.gestures (mascot/gestures.js), played only
      through the director (mascot/director.js); its motion kind "mascot" (play, play, still) */
@@ -72,6 +76,7 @@ var EFFECT_LABELS={from:"Comes from",dist:"Distance",dur:"Duration",ease:"Easing
   part:"Template",sprite:"Sprite",speed_cm_s:"Speed (cm/s)",size_cm:"Size (cm)",every_min_s:"Every, from (s)",every_max_s:"Every, to (s)",delay_s:"Delay (s)",edge:"Screen edge",stay_s:"Stays (s)",
   hide_on_card:"Hides on a card",look:"Look",reveal:"Reveal",wipe_s:"Wipe (s)",feather_cm:"Feather (cm)",subject:"Subject",color:"Colour",amp_cm:"Sway (cm)",cover:"Covers the panel",
   angle_deg:"Angle (°)",dur_s:"Duration (s)",interior:"Shows the inside",close_on_unfocus:"Closes with the card",
+  layer:"Layer",width_pt:"Line width (pt)",glow_pt:"Glow (pt)",dim:"Dims the painting",labels:"Names at most",reveal_s:"Reveal (s)",leaders:"Leaders to the spot",
   grout:"Grout re-laid",palette_lock:"Palette lock",cross_s:"Grows from the wall (s)",field:"Flow",period_s:"Flow cycle (s)",flow_cm:"Flow reach (cm)",vol:"Volume (%)",
   rotate:"Visitor may turn it",zoom:"Visitor may zoom",rise:"Appears",rise_s:"Rise (s)",
   does:"Does",clip:"Clip",bone:"Bone",yaw_deg:"Turn left or right (°)",pitch_deg:"Turn up or down (°)",lean_deg:"Lean (°)",tilt_deg:"Tips (°)",lift_px:"Lift over (px)",bend_deg:"Bend (°)",weight:"How much of the clip",ease_s:"Eases in (s)",travel:"Travel",scale:"Scale",
@@ -130,13 +135,17 @@ function effectProblems(looks,uses,budget){var out=[],cues=EFFECT_CUES.map(funct
     if(!(l.cost in EFFECT_COSTS))out.push(n+": no cost class");
     if(cues.indexOf(l.cue)<0)out.push(n+": no cue")});
   // a use cued In a moment plays only inside its moment, which counts it alone (world/moment-plan.js momentProblems)
-  var pts=0;(uses||[]).forEach(function(u){var l=looks.filter(function(x){return x.id===u.look})[0];if(!l)out.push("a use picks "+u.look+", which no look has");else if(u.cue!=="moment")pts+=EFFECT_COSTS[l.cost]||0});
+  var pts=0;(uses||[]).forEach(function(u){var l=looks.filter(function(x){return x.id===u.look})[0];if(!l)out.push("a use picks "+u.look+", which no look has");else if(u.cue!=="moment"&&!effectAlone(u,l))pts+=EFFECT_COSTS[l.cost]||0});
   if(budget!=null&&pts>budget)out.push("the wall's uses cost "+pts+", over its budget of "+budget);
   return out}
 /* every use on the wall: the wall's own (D.wall.onWall) and each place's (its world.onWall, world/places.js), what the budget counts */
 function effectWallUses(){var out=(D.wall.onWall||[]).slice();(D.wall.pois||[]).forEach(function(p){out=out.concat((p.world&&p.world.onWall)||[])});return out}
 /* the points a list of uses costs in the wall's ambient (a use cued In a moment counts with its moment, alone) */
-function effectCost(uses){return(uses||[]).reduce(function(n,u){var l=effectLook(u.look);return n+(l&&u.cue!=="moment"?EFFECT_COSTS[l.cost]||0:0)},0)}
+function effectCost(uses){return(uses||[]).reduce(function(n,u){var l=effectLook(u.look);return n+(l&&u.cue!=="moment"&&!effectAlone(u,l)?EFFECT_COSTS[l.cost]||0:0)},0)}
+/* a use's When (round B2): its look's (a Map layer belongs to Today), else its own (a use cued Time and date); null: always */
+function effectWhen(u){var l=u&&effectLook(u.look);return l&&l.when||u&&u.when||null}
+/* a use that counts alone, never in the ambient sum (round B2): a map layer cued Button plays as one group while the visitor has it on */
+function effectAlone(u,l){return!!l&&l.kind==="map layer"&&u.cue==="button"}
 
 /* ----- every use of a look (Used by N, a link each): {where, node, ref} (the words name the place; node the Editor node it opens;
    ref the part's data-ref there, when it has one) ----- */
@@ -242,7 +251,12 @@ D.effects={looks:[
      wall shows it. The lost building rises: a clip rising through the model over rise_s, then it stands (a showcase's: one model, a clip
      in its shader, light); Calm: it fades in; Reduced: shown at once (the gate) */
   {id:"m3_stand",name:"Stands",kind:"model on wall",o:{rotate:true,zoom:false,rise:"none",rise_s:0},calm:"same",reduced:"same",still:"the model standing at its place",cost:"light",cue:"view"},
-  {id:"m3_rise",name:"The lost building rises",kind:"model on wall",o:{rotate:true,zoom:false,rise:"rise",rise_s:1.6},calm:{rise:"fade"},reduced:"still",still:"the model standing at its place, risen",cost:"light",cue:"view"}],
+  {id:"m3_rise",name:"The lost building rises",kind:"model on wall",o:{rotate:true,zoom:false,rise:"rise",rise_s:1.6},calm:{rise:"fade"},reduced:"still",still:"the model standing at its place, risen",cost:"light",cue:"view"},
+  /* round B2 (_4.10 M1-M3, §5.2): the Map layer looks, each with its When (the wall's time at Today: the layers belong to today) and its
+     forms; Calm: lines only, no glow, a fade, the painting at 85 %; Reduce Motion: a fade */
+  {id:"ml_streets",name:"Today's streets",kind:"map layer",o:{layer:"streets",width_pt:2.5,glow_pt:7,dim:0.3,labels:5,reveal:"river",reveal_s:2.4,leaders:false},calm:{glow_pt:0,dim:0.15,reveal:"fade"},reduced:{reveal:"fade",reveal_s:"fade"},still:"the streets standing, no reveal",cost:"light",cue:"button",when:{axis:"years",stops:["today"]}},
+  {id:"ml_shore",name:"Today's shore",kind:"map layer",o:{layer:"shore",width_pt:3,glow_pt:8,dim:0.3,labels:1,reveal:"river",reveal_s:2.4,leaders:false},calm:{glow_pt:0,dim:0.15,reveal:"fade"},reduced:{reveal:"fade",reveal_s:"fade"},still:"the shoreline standing",cost:"light",cue:"button",when:{axis:"years",stops:["today"]}},
+  {id:"ml_spots",name:"Where it stands today",kind:"map layer",o:{layer:"spots",width_pt:1.5,glow_pt:6,dim:0.3,labels:5,reveal:"river",reveal_s:2.4,leaders:true},calm:{glow_pt:0,dim:0.15,reveal:"fade",leaders:false},reduced:{reveal:"fade",reveal_s:"fade"},still:"the spots standing, their leaders drawn",cost:"light",cue:"button",when:{axis:"years",stops:["today"]}}],
   /* each kind's default look pick (Library › 5.2 for its own kinds; a marker kind's is 2.4's, the On-tap layout's 1.3's) */
   picks:{"point":"pt_glass","region":"rg_soft","marker effect":"mk_pin","on tap":"tap_immersive"}};
 /* App policy (App › 1.5): one showcase at a time, at most 3 loops in view (EffectDirector applies them at run time, P4); during a tour
@@ -254,7 +268,12 @@ D.wall.onWall=[{id:"ow1",name:"Birds over the roofs",look:"wl_birds",intensity:"
   {id:"ow2",name:"Mascot peek",look:"wl_guest",intensity:"normal",placement:{anchor:"the screen's right edge"},cue:"view"},
   /* round P9.3: H1's sky (the flow look on the sky row, study §6) and the carriage at the left (its sprite cycle, H3) */
   {id:"ow3",name:"The sky breathes",look:"wl_flow_sky",intensity:"normal",placement:{anchor:"the sky row",box:[0,0,640,115]},cue:"view"},
-  {id:"ow4",name:"The carriage",look:"wl_carriage",intensity:"normal",media:"media:h3_carriage_cycle",placement:{anchor:"the quay at the left",box:[2,332,64,352],path:[[42.75,352],[2,352]]},cue:"view"}];
+  {id:"ow4",name:"The carriage",look:"wl_carriage",intensity:"normal",media:"media:h3_carriage_cycle",placement:{anchor:"the quay at the left",box:[2,332,64,352],path:[[42.75,352],[2,352]]},cue:"view"},
+  /* round B2 (_4.10 §5.2, §5.4): today's city, three uses cued Button (the ✦ menu's Today's city, the time control's offer at Today), each
+     its baked record; the group counts alone while it is on, as a moment does (effectCost) */
+  {id:"ow_streets",name:"Today's streets",look:"ml_streets",intensity:"normal",media:"media:geo_streets",placement:{anchor:"the whole wall"},cue:"button"},
+  {id:"ow_shore",name:"Today's shore",look:"ml_shore",intensity:"normal",media:"media:geo_shore",placement:{anchor:"the whole wall"},cue:"button"},
+  {id:"ow_spots",name:"Where each place stands today",look:"ml_spots",intensity:"normal",media:"media:geo_spots",placement:{anchor:"each place's spot"},cue:"button"}];
 /* 15 (the developer, call 113 d): W's six Wall Life uses (one per template) cost 12, the Ribeira Palace's 3D on the wall (light) 1 and
    its Ships at the quay (medium, played only at a tour step's moment) 2. A scene (world/wall-moments.js) counts its own cost alone, never
    added to the uses': it suspends the rest while it plays (tools/effects_check.js says each scene's cost). 25 (round P9.3; approved by the

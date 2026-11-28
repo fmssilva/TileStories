@@ -1,7 +1,26 @@
-# The TileStories Editor index (version 2.22.0, edit in place, 2026-11-28)
+# The TileStories Editor index (version 2.23.0, edit in place, 2026-11-28)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.23.0** (2026-11-28) records round B2 (Where: the wall in the world, and today's city on the tiles, calls 178 and 184),
+with parts added on 3.1, 3.3.1, 3.3.2 and 5.2, and no node moved:
+- **3.1 The wall › Tracking** (a new heading over `wall:scale` and the new part **Georeference**, `wall:geo`, `D.wall.geo`; Unity PROPOSED
+  `WallGeoreference`, `GeoWarp`): one record per wall beside the Immersal map (the map line: "derived when the Immersal map is
+  geo-aligned"); the site and its facing; the control points as an accordion (Confirm · Off, its error in metres and in tiles; drag its
+  handle on the wall); the passive fit line ("Median 31 m · 90 % under 48 m · worst: …"). A new fit re-bakes the map layers in one
+  Undo step. The 3.1 TODO now reads "Tracking: map, reference photo, QR code, fine-lock photos".
+- **3.1 › Time › an axis's Highlights** (call 184 c): each highlight has its name, Fun's words, its span, its zoom (from, to, Hours ·
+  Days) and its stops; ▶ opens its zoom ruler; + Add a highlight. Drawn in the accent token `--ts-time-highlight`.
+- **3.1 › On the wall:** three map uses (Today's streets, Today's shore, Where they stand today), cue Button, counted alone as one
+  group in the wall's budget.
+- **3.3.1 › Today › Where it stands today** (`poi.today` is a record: `at`, `state` Standing · In part · Gone, `from` wikidata · osm ·
+  author; Confirm the nearest open-data feature · Pick on the wall · Same as painted) and **Its name today**.
+- **3.3.2 › Its painted spot** (`pl:geo`, read only, from `wallToGeo`, with its drift from today's spot); the TODO "Lat / lon,
+  derived" is removed.
+- **5.2 Media looks › Map layer looks** (new look family: `ml_streets`, `ml_shore`, `ml_spots`; each with a When of Today; baked
+  from open data only, credited; Google is refused by the build; Unity PROPOSED `MapLayerView`).
+- **The ✦ menu › Today's city** (moves the wall's time to Today with `by:"map"`).
 
 **Version 2.22.0** (2026-11-28) records round B1 (When: the wall's shared time, call 178 e), with one part added on 3.1 and on 2.4,
 and When rows added on 3.3.1, 3.3.5, 3.3.7 and 5.1, and no node moved:

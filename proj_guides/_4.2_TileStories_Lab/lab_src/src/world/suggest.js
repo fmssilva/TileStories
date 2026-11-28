@@ -22,7 +22,7 @@ function sgRefShown(ref){return /^b:/.test(ref)?!!byId(D.poi.card||[],ref.slice(
 function placeFacetVals(p){var f=p.facts||{},bf=placeBlockFacts(p),kindOf=function(id){var t=byId(D.wall.terms,id);return t&&t.kind},era=[];
   (p.built||[]).forEach(function(y){var t=termEraOf(y);if(t&&era.indexOf(t.id)<0)era.push(t.id)});
   var people=(f.people||[]).map(function(x){return x.t}),style=(f.style||[]).slice();bf.forEach(function(t){var k=kindOf(t);if(k==="person"&&people.indexOf(t)<0)people.push(t);if(k==="style"&&style.indexOf(t)<0)style.push(t)});
-  return{people:people,style:style,era:era,fate:placeFate(p)?[placeFate(p)]:[],today:p.today==="standing"?["standing"]:[],fn:(f.fn||[]).slice(),category:placeCats(p),
+  return{people:people,style:style,era:era,fate:placeFate(p)?[placeFate(p)]:[],today:placeToday(p)==="standing"?["standing"]:[],fn:(f.fn||[]).slice(),category:placeCats(p),
     interest:placeInterests(p),motif:placeMotifs(p),section:[findSecOf(p)]}}
 /* the wall's places as the graph takes them: their metres along the real wall (the Lab's plane taken as the real 22.5 m wall) */
 function sgPlaces(){var W=D.wall.plane.w||1;return D.wall.pois.map(function(p){return{id:p.id,m:p.pos.x/W*ROUTE_FLEX.real_m,soon:!!p.soon,vals:placeFacetVals(p)}})}
@@ -125,7 +125,7 @@ on("voice.lines",function(V){V.auds(function(a){var G=sgGraph(a),seen={};D.wall.
     if(t&&!seen[t]){seen[t]=1;V.add("world/suggest","Suggestions · "+wordIn(p.name,"en")+" to "+wordIn(o.name,"en")+" ("+(AUDN[a]||a)+")",t)}})})})});
 /* each row's demo: a place's facts and links feed the graph the Related block, the tour's end and Explore's filters read: the place's
    card; Today: Explore's filter sheet (Still standing); a facet term's Kind: the card too */
-rowDemos(function(key){if(/^D\.wall\.pois\.\d+\.today$/.test(key))return{view:"explore",act:function(){findSheetOpen()},ring:".fd-sheet|.xp"};
+rowDemos(function(key){if(/^D\.wall\.pois\.\d+\.today\.state$/.test(key))return{view:"explore",act:function(){findSheetOpen()},ring:".fd-sheet|.xp"};
   if(/^D\.wall\.pois\.\d+\.(links|facts)\./.test(key)||/^D\.wall\.terms\.\d+\.kind$/.test(key))return{stop:"full",ring:'[data-ref^="b:"]|.hero'}});
 /* the facts, the links, a term's kind and a find's motif change what the graph links and the medals count, not a drawing: behaviour for
    the self-test (their demos show where they are read) */

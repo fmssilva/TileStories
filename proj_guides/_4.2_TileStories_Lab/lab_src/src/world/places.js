@@ -58,9 +58,19 @@ function conditionStep(key){var C=D.wall.conditions,i=C.map(function(c){return c
    a ruin reads as lost, on the Lab's five steps Ruin and Lost); every step between Damaged (Altered, Damaged); a place with no condition
    has no fate (""). Unity (PROPOSED): FacetRules.Fate(ConditionScale, step) */
 function placeFate(p){var c=p&&p.status?conditionStep(p.status):null;if(!c)return"";return c.i===0?"fate_survived":c.i>(c.n-1)/2?"fate_lost":"fate_damaged"}
-/* a place's Today (round P10.7f, call 145 g; _4.7 §4.1 F6): is it still standing in the city? A closed list in code (Standing · In part ·
-   Gone, "" not set); Explore's filter sheet offers Still standing, the medals and the suggestions read it. Unity: POIData.today */
+/* a place's Today (round P10.7f, call 145 g; _4.7 §4.1 F6; round B2, _4.10 §5.3): is it still standing in the city, and where. A record,
+   today = {state, at {lat, lon}, from, wikidata, name, demo}: its state a closed list in code (Standing · In part · Gone, "" not set:
+   Explore's filter sheet offers Still standing, the medals and the suggestions read it), its spot today (the building, or the site where
+   it stood: the map layers' spots, the distance from the wall's site, later "where is it today?"), where that spot came from (wikidata:Q…,
+   osm:way/…, author, painted: the painted spot), its name today (per language, with its own article). One reader each: placeToday(p) the
+   state, placeTodaySpot(p) the spot; an older config's string migrates into the record (placeTodayMigrate, on load). The Lab's spots are
+   demo (call 178 c): a real feature of the section near each stand-in's painted spot. Unity: POIData.today (PROPOSED TodaySpot) */
 var PLACE_TODAY=[["standing","Standing"],["part","In part"],["gone","Gone"]];
+function placeToday(p){return p&&p.today&&p.today.state||""}
+function placeTodaySpot(p){var a=p&&p.today&&p.today.at;return a&&isFinite(+a.lat)&&isFinite(+a.lon)?{lat:+a.lat,lon:+a.lon}:null}
+/* an older config's Today (a string: "gone") becomes the record, its state kept, no spot yet; -> how many it moved */
+function placeTodayMigrate(){var n=0;(D.wall.pois||[]).forEach(function(p){if(p.today==null||typeof p.today==="string"){p.today={state:p.today||"",at:null,from:"",wikidata:"",name:T("","")};n++}});return n}
+on("scope.migrate",function(n){return n+placeTodayMigrate()});
 /* a facet pick's roles for a person (People: Built it · Ordered it · Lived here · In its story; the line Azu says follows the role) */
 var PLACE_ROLES=[["built","Built it"],["ordered","Ordered it"],["lived","Lived here"],["story","In its story"]];
 /* a region shape's role (round P10.8, _4.5 E4 b: Places › the POI › 3.3.2 › its shapes): what the shape is on the wall, read by the moments
@@ -111,7 +121,7 @@ function wallKnot(x,y,corner,radius){return{x:x,y:y,corner:corner||"",radius:rad
 D.wall.pois=(function(K){return[
   {id:"twin_tower_church",name:T("The Twin-tower church","A Igreja das duas torres"),summary:T("A baroque church on the river square, lost in 1755.","Uma igreja barroca na praça do rio, perdida em 1755."),keywords:T("baroque, towers, bells, square, 1755, lost","barroca, torres, sinos, praça, 1755, perdida"),
     category:"category_2",level:"level_1",status:"lost",pos:{x:536,y:300},card:"square",
-    today:"gone",built:[1590],facts:{people:[{t:"pe_terzi",role:"built"}],style:["st_mannerist"],fn:["fn_worship"],motif:[]},ints:["faith","quake","architecture"],links:[],
+    today:{state:"gone",at:{lat:38.70796,lon:-9.14547},from:"osm:way/95417232",wikidata:"Q30939114",name:T("the Igreja de São Paulo","a Igreja de São Paulo"),demo:true},built:[1590],facts:{people:[{t:"pe_terzi",role:"built"}],style:["st_mannerist"],fn:["fn_worship"],motif:[]},ints:["faith","quake","architecture"],links:[],
     world:{presence:"",point:"",region:"",tap:"",shapes:[
       {key:"shape_1",name:"Outline",type:"polygon",look:"",default_corner:"sharp",knots:[K(507,372),K(507,279),K(510,277),K(517.5,256),K(525,277),K(528,279),K(528,300),K(538,295),K(556,302),K(560,300),K(560,287),K(566,268),K(573,287),K(574,304),K(614,304),K(632,316),K(632,372)]},
       {key:"shape_2",name:"Door",type:"polygon",look:"rg_media",default_corner:"sharp",role:"window",knots:[K(525,362),K(525,342),K(534,334,"smooth"),K(543,342),K(543,362)]},
@@ -128,7 +138,7 @@ D.wall.pois=(function(K){return[
        {id:"tw4",name:"The door opens",look:"wl_window",intensity:"normal",media:"media:h6_door_cover",placement:{anchor:"shape_2"},cue:"moment"}]}},
   {id:"domed_church",name:T("The Domed church","A Igreja da cúpula"),summary:T("Its dome watched over the upper town.","A sua cúpula vigiava a cidade alta."),keywords:T("dome, cupola, upper town, hill","cúpula, zimbório, cidade alta, colina"),
     category:"category_2",level:"level_2",status:"damaged",pos:{x:579,y:124},card:"torreao",
-    today:"standing",built:[1700],facts:{people:[],style:["st_baroque"],fn:["fn_worship"],motif:[]},ints:["faith","architecture"],links:[],
+    today:{state:"standing",at:{lat:38.71501,lon:-9.14537},from:"osm:relation/19385651",wikidata:"Q62884696",name:T("the São Pedro de Alcântara convent","o Convento de São Pedro de Alcântara"),demo:true},built:[1700],facts:{people:[],style:["st_baroque"],fn:["fn_worship"],motif:[]},ints:["faith","architecture"],links:[],
     world:{presence:"",point:"",region:"rg_wash",tap:"",shapes:[
       {key:"shape_1",name:"Outline",type:"polygon",look:"",default_corner:"sharp",knots:[K(568,156),K(568,123),K(571,118,"smooth"),K(579,115.5,"smooth"),K(587,118,"smooth"),K(591.5,123),K(591.5,140),K(611,140),K(611,156)]},
       {key:"shape_2",name:"Window",type:"polygon",look:"rg_quiet",default_corner:"sharp",role:"window",knots:[K(573,123),K(586,123),K(586,140),K(573,140)]}],
@@ -136,26 +146,26 @@ D.wall.pois=(function(K){return[
        {id:"dc2",name:"The bells",look:"wl_sound",intensity:"normal",points:true,media:"media:sfx_bell_distant",placement:{anchor:"shape_2"},cue:"moment"}]}},
   {id:"arched_gate",name:T("The Arched gate","A Porta em arco"),summary:T("Where goods came up from the river.","Por onde as mercadorias subiam do rio."),keywords:T("arch, river, goods, trade, road, tram","arco, rio, mercadorias, comércio, estrada, elétrico"),
     category:"category_6",also:["category_5"],level:"level_3",status:"intact",pos:{x:267,y:356},card:"river",
-    today:"gone",built:[1520],facts:{people:[],style:["st_manueline"],fn:["fn_trade","fn_wayin"],motif:["mo_ships"]},ints:["sea","daily"],
+    today:{state:"gone",at:{lat:38.7088,lon:-9.14922},from:"osm:way/146283137",wikidata:"",name:T("the Rua da Boavista","a Rua da Boavista"),demo:true},built:[1520],facts:{people:[],style:["st_manueline"],fn:["fn_trade","fn_wayin"],motif:["mo_ships"]},ints:["sea","daily"],
     links:[{place:"ribeira_palace",why:T("The goods came up from the river, where the crown lived.","As mercadorias subiam do rio, onde vivia a coroa."),state:"own"}],
     world:{presence:"both",point:"",region:"",tap:"",shapes:[
       {key:"shape_1",name:"Riverside road",type:"path",look:"rg_route",default_corner:"smooth",knots:[K(120,399),K(230,395),K(330,393),K(440,398)]}],
      onWall:[{id:"ag1",name:"Tram",look:"wl_tram",intensity:"normal",placement:{anchor:"shape_1"},cue:"view"}]}},
   {id:"castle_hill",name:T("Castle Hill","A Colina do Castelo"),summary:T("The castle's hill over the town.","A colina do castelo sobre a cidade."),keywords:T("walls, fortress, São Jorge, Moors, view","muralhas, fortaleza, São Jorge, mouros, vista"),
     category:"category_1",also:["category_3"],level:"level_2",status:"damaged",pos:{x:252,y:178},card:"painting",
-    today:"standing",built:[1147],facts:{people:[{t:"pe_manuel",role:"lived"}],style:["st_medieval"],fn:["fn_royal","fn_defence"],motif:[]},ints:["politics","architecture"],
+    today:{state:"standing",at:{lat:38.71279,lon:-9.15042},from:"osm:relation/3280489",wikidata:"Q61929567",name:T("the Jesus convent","o Convento de Jesus"),demo:true},built:[1147],facts:{people:[{t:"pe_manuel",role:"lived"}],style:["st_medieval"],fn:["fn_royal","fn_defence"],motif:[]},ints:["politics","architecture"],
     links:[{place:"ribeira_palace",why:T("The court moved down from the castle to the river, around 1500.","A corte desceu do castelo para junto do rio, por volta de 1500."),state:"own"}],
     world:{presence:"",point:"",region:"",tap:"",shapes:[
       {key:"shape_1",name:"Outline",type:"polygon",look:"",default_corner:"sharp",knots:[K(220,204),K(220,156),K(228,148),K(236,154),K(236,163),K(254.5,153.5),K(269.5,163),K(270,161.5),K(282,161.5),K(282,204)]}],onWall:[]}},
   {id:"hilltop_convent",name:T("The Hilltop convent","O Convento no alto"),summary:T("A convent high on the hill. Its story is on its way.","Um convento no alto da colina. A sua história vem a caminho."),keywords:T("nuns, monastery, bell tower, hill","freiras, mosteiro, torre sineira, colina"),category:"category_2",level:"level_3",status:"",soon:true,pos:{x:149,y:139},card:"",
-    today:"",built:[1300],facts:{people:[],style:["st_gothic"],fn:["fn_worship","fn_home"],motif:[]},ints:["faith","daily"],links:[],
+    today:{state:"",at:null,from:"",wikidata:"",name:T("","")},built:[1300],facts:{people:[],style:["st_gothic"],fn:["fn_worship","fn_home"],motif:[]},ints:["faith","daily"],links:[],
     world:{presence:"",point:"",region:"",tap:"",shapes:[],onWall:[]}},
   {id:"arcaded_house",name:T("The Arcaded house","A Casa com arcadas"),summary:T("A house with arches by the road. Its story is on its way.","Uma casa com arcadas junto à estrada. A sua história vem a caminho."),keywords:T("arches, arcade, home, road","arcos, arcadas, casa, estrada"),category:"category_4",level:"level_3",status:"",soon:true,pos:{x:160,y:361},card:"",
-    today:"",built:[],facts:{people:[],style:[],fn:["fn_home"],motif:[]},ints:["daily"],links:[],
+    today:{state:"",at:null,from:"",wikidata:"",name:T("","")},built:[],facts:{people:[],style:[],fn:["fn_home"],motif:[]},ints:["daily"],links:[],
     world:{presence:"",point:"",region:"",tap:"",shapes:[],onWall:[]}},
   {id:"ribeira_palace",name:T("The Ribeira Palace","O Paço da Ribeira"),summary:T("The king's palace on the river, before 1755.","O palácio do rei junto ao rio, antes de 1755."),keywords:T("king, royal, river, Terreiro do Paço, library, 1755","rei, real, rio, Terreiro do Paço, biblioteca, 1755"),
     category:"category_1",also:["category_5"],level:"level_1",status:"lost",pos:{x:395,y:357},card:"painting",point:"painting",
-    today:"gone",built:[1500,1580],facts:{people:[{t:"pe_manuel",role:"ordered"},{t:"pe_philip",role:"ordered"},{t:"pe_terzi",role:"built"}],style:["st_manueline","st_mannerist"],fn:["fn_royal","fn_trade"],motif:["mo_ships"]},
+    today:{state:"gone",at:{lat:38.70754,lon:-9.1468},from:"osm:way/40444534",wikidata:"",name:T("the Praça Dom Luís I","a Praça Dom Luís I"),demo:true},built:[1500,1580],facts:{people:[{t:"pe_manuel",role:"ordered"},{t:"pe_philip",role:"ordered"},{t:"pe_terzi",role:"built"}],style:["st_manueline","st_mannerist"],fn:["fn_royal","fn_trade"],motif:["mo_ships"]},
     ints:["politics","architecture","sea","quake","art"],links:[],
     /* the lost building rises (merge P5.1): its card's 3D Model block (by its key) stands on the wall here, 24 cm tall, its look the
        showcase's "The lost building rises" (Library › 5.2) */

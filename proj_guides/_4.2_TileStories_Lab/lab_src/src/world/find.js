@@ -67,7 +67,7 @@ function findSecOf(p){var cs=wallSections(),s=cs.filter(function(z){return p.pos
 /* the filter lets a place through (world/find-plan.js facetFilter on its categories, main and Also, its interests, its 1755 fate and its
    section): the reader of the wall's markers, the pointers, the mini-map, the search map and Explore's places. Unity (PROPOSED):
    FacetFilterRule */
-function findCatOk(p){if(!p||!findFilterOn())return true;return facetFilter({catKeys:placeCats(p),ints:findInts(p),fate:placeFate(p),today:p.today,sec:findSecOf(p)},findFilterNow())}
+function findCatOk(p){if(!p||!findFilterOn())return true;return facetFilter({catKeys:placeCats(p),ints:findInts(p),fate:placeFate(p),today:placeToday(p),sec:findSecOf(p)},findFilterNow())}
 /* the filter changed: the popup in place (or the chrome, the search closed), the wall's markers dimmed again */
 function findFilterChanged(){if(ui.findSheet)findSheetPaint();if(!findRepaint()){if(ui.view==="main"&&mainOn())mainPaint();else if(ui.view==="explore"&&!ui.findSheet)renderPhone(false)}worldKick();emit("find.filter")}
 /* a category chip pressed (the key; "" is All: every filter off) */

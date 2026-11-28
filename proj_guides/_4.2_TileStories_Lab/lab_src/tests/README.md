@@ -1192,7 +1192,7 @@ What each test file in this folder checks, by the modules it covers. How to run 
   span's opening), the console's `ws_film` (the view holds the show's span), test8u (the console's scenes counted to 134).
 - **The wall's time, and the city grows** (`world/time-plan`, `world/time-control`, `world/time-wall`, `world/time-scenes`, round B1, calls 178,
   181): `tests/test14f.js` (Node, 1 s) runs the pure rules on the Lab wall's real axes, places, records and cards: [at] timeAt and timeYear on
-  the stops; [visible] Fun's three stops, Expert's all; [parse] the one date parser; [place] before, standing, struck, gone (Built, Lost in,
+  the stops; [visible] Fun's four stops (1147 among them), Expert's all; [parse] the one date parser; [place] before, standing, struck, gone (Built, Lost in,
   the condition); [proposals] 1300, 1590, 1662 from Built and the pictures, never a stop's date or a recent year, never a hidden one; Accept
   in time order; [problems] the real wall clean, a stop out of order, an act off the axis, the acts out of its order; [depicts] proposed and
   own, the Today label check; [clock] no move without `by`, one `timeChanged`, home; [when] the palace in depth's When (MUTATE: at, visible,
@@ -1200,3 +1200,15 @@ What each test file in this folder checks, by the modules it covers. How to run 
   `tm_grow`, `tm_home`, `tm_fun`, `tm_cue`, `tm_editor` and `ct_acts`; [keys] the track's End and ArrowLeft and its screen reader words;
   [card] the palace's true Today; [editor] 3.1 › Time, 2.4 › Through time (one Undo step), Lost in, Depicts (MUTATE: grow, home, fun, cue,
   editor). Moved: test14b [slider] (the acts' stops on the axis), test13i [sort] (`parseDate`), the console's `ct_acts` (the time control).
+- **The wall in the world, today's city on the tiles, and the time's sweep, rings and highlight** (`world/geo-plan`, `world/geo-osm-lab`,
+  `world/geo-wall`, `world/map-layers`, `world/geo-scenes`, `world/time-plan`, `world/time-control`, round B2, calls 178, 184): `tests/test14h.js`
+  (Node, 2 s): [fit] a synthetic wall from a known strip camera recovered within 1 %; [worst] a moved point raises the worst; [fold] two
+  crossed points fold, named; [streets] a street's baked points on the camera's projection, and back through `wallToGeo` within the fit's
+  median; [credit] the map records credited (ODbL); [google] Google refused as a bake source; [when] the layers' When is Today; [api] the
+  door of São Paulo, the site's 3.4 km, the today record and its migration; [sweep] each Built year on its own beat in time order, Calm
+  slower, Reduce Motion steps; [zoom] the quake's highlight and its zoom (MUTATE: fit, worst, fold, streets, credit, google, when, sweep,
+  zoom). `tests/test14i.js` (about 2 min) presses the developer's controls: the console's `tm_sweep`, `tm_rings`, `tm_highlight`,
+  `geo_points`, `geo_streets`, `geo_shore`, `geo_spots`, `geo_time`; [forms] Fun, Reduce Motion, text L; [editor] Georeference, Highlights,
+  Where it stands today (one Undo step), the painted spot, 5.2's Map layer looks (MUTATE: sweep, rings, highlight, points, streets, shore,
+  spots, time). Moved: test14f [visible] and the console's `tm_fun` (Fun's four ticks), `tm_grow`'s and `ct_acts`' waits (the sweep runs),
+  test13x (3.3.1's Today row at `today.state`), test8u (the console's scenes counted with B2's 8).

@@ -324,13 +324,14 @@ function scopeFull(path,v){var t={};scopeCombos(scopeDims(path)).forEach(functio
 // its cells, the value the phone showed for every combination (recorded as its shipped value), the stores of what shows become tags
 // first (scopeTagsMigrate); a table keyed by other dimensions (an
 // older config: the card's named looks were Style · Audience until call 37 a) or by an option a dimension renamed (the three audiences
-// until call 33 d) is re-keyed (scopeRekey); a field already in its cells, or a wall field not set, is left as it is
+// until call 33 d) is re-keyed (scopeRekey); a field already in its cells, or a wall field not set, is left as it is; a domain's own record
+// migration joins at scope.migrate (round B2: a place's Today string becomes its record, world/places.js)
 /* call 113 b: a step's tapped word was one position for every version of its line ("word:N", the Gesture row's and the On the wall row's):
    it becomes the word of Expert EN's version, the one it was tapped in when nothing else is known (world/wall-moments.js stepMomentMigrate) */
 function scopeStepWordsMigrate(){var n=0;if(!D.tour||typeof stepMomentMigrate==="undefined")return 0;var def=scopeKey("D.tour.guideSteps.0.text",{lang:"en",audience:"expert"});
   [D.tour.guideSteps,ui.fullSteps].concat(Object.keys(D.tour.tours||{}).map(function(k){return D.tour.tours[k].written})).forEach(function(list){(list||[]).forEach(function(st){
     if(stepMomentMigrate(st,"gestureAt","gestureWord",st.gestureIn,def))n++;if(stepMomentMigrate(st,"onWallAt","onWallWord",st.onWallIn,def))n++})});return n}
-function scopeExpandAll(){var n=scopeTagsMigrate()+scopeStepWordsMigrate(),done={};SCOPE_FIELDS.forEach(function(f){scopeExpandPaths(f[0]).forEach(function(p){if(done[p])return;done[p]=1;var v=getPath(p);
+function scopeExpandAll(){var n=scopeTagsMigrate()+scopeStepWordsMigrate()+pipe("scope.migrate",0),done={};SCOPE_FIELDS.forEach(function(f){scopeExpandPaths(f[0]).forEach(function(p){if(done[p])return;done[p]=1;var v=getPath(p);
     if(v===undefined)return;if(scopeIsWord(p)){if(scopeWordExpand(p,v))n++;return}
     if(v!==null&&typeof v==="object"){if(scopeOtherKeys(p,v)){setPath(p,scopeRekey(p,v));n++}return}
     SCOPE_SHIPPED[p]=v;setPath(p,scopeFull(p,v));n++})});return n}

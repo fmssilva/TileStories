@@ -56,4 +56,8 @@
 .ts-slider--ticks .ts-slider__track{margin-bottom:var(--ts-space-4)}
 .ts-slider__tick{position:absolute;top:50%;width:var(--ts-chosen-border);height:var(--ts-space-3);translate:-50% -50%;background:var(--ts-ink-2);border-radius:var(--ts-radius-s)}
 .ts-slider__tick em{position:absolute;top:calc(100% + var(--ts-space-2));left:50%;translate:-50% 0;white-space:nowrap;font:600 var(--ts-size-eyebrow)/1 var(--ts-font-body);font-style:normal;color:var(--ts-ink-2)}
+/* a highlight along the track (round B2, call 184 c): an event in the accent --ts-time-highlight over the uniform ruler, a tick on it in the same colour */
+.ts-slider__band{position:absolute;top:50%;height:var(--ts-space-2);translate:0 -50%;border-radius:var(--ts-radius-round);background:var(--ts-time-highlight);cursor:pointer}
+.ts-slider__tick--hl{background:var(--ts-time-highlight)}
+.ts-slider__tick--hl em{color:var(--ts-time-highlight-text)}
 .ts-slider__ends{display:flex;justify-content:space-between;font:400 var(--ts-size-caption)/1 var(--ts-font-body);color:var(--ts-ink-2)}

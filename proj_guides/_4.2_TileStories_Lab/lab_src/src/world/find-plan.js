@@ -48,7 +48,7 @@ function findEntriesOf(src){var W=src.plane&&src.plane.w||1,secs=src.sections||[
     out=[];
   (src.places||[]).forEach(function(p,i){var names=findTexts(p.name),keys=findList(p.keywords),ck=[p.category].concat(p.also||[]).filter(function(k){return!!catOf(k)}),
       cn=[];ck.forEach(function(k){cn=cn.concat(findTexts(catOf(k).name))});
-    out.push(findEntry({id:p.id,kind:"place",names:names,keys:keys,syns:findSynonyms(names.concat(keys),groups),cats:cn,catKeys:ck,ints:p.ints,fate:p.fate,today:p.today,at:p.pos.x/W,sec:secOf(p.pos.x),level:levelRank(p,src.levels),order:i,soon:p.soon}))});
+    out.push(findEntry({id:p.id,kind:"place",names:names,keys:keys,syns:findSynonyms(names.concat(keys),groups),cats:cn,catKeys:ck,ints:p.ints,fate:p.fate,today:placeToday(p),at:p.pos.x/W,sec:secOf(p.pos.x),level:levelRank(p,src.levels),order:i,soon:p.soon}))});
   secs.forEach(function(s,i){out.push(findEntry({id:s.id,kind:"section",names:findTexts(s.name),at:(s.x0+s.x1)/2/W,sec:s.id,level:5,order:i,n:(src.places||[]).filter(function(p){return secOf(p.pos.x)===s.id}).length}))});
   (src.finds||[]).forEach(function(z,i){var x=(z.box.x0+z.box.x1)/2;out.push(findEntry({id:z.id,kind:"detail",also:z.find,names:findTexts(z.name),at:x/W,sec:secOf(x),level:6,order:i}))});
   return out}

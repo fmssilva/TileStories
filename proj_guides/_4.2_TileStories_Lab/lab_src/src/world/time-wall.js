@@ -4,7 +4,10 @@
      wall's year: before its first Built year it hides (Marker Config › Markers › Through time: Hide · Ghost · Always shown), at its
      Built year it pops in (Calm and Reduce Motion: a fade), at the scene's year (1755) a damaged or lost place shows its condition, and
      after its Lost year it takes the Lost look (Hollow: an outline, dashed, no fill; or Faded) with "Lost in 1755" by its name. At home
-     with the control closed, the markers are as painted (as before). The tour's told place is never hidden (its pointer wins);
+     with the control closed, the markers are as painted (as before). The tour's told place is never hidden (its pointer wins). The
+     damage rings and badges stay on at every date, a foreshadowing (round B2, call 184 b); what follows the date is the place's real
+     representation: its marker, its 3D model on the wall (media/model.js asks life.timeWait), its region's pictures (world/wall-acts.js)
+     and its uses on the wall;
    - the guide: the city growing (once a control's session, as the first place appears) and a lost place (as the first turns Lost);
    - the cue Time and date: a use cued so plays while its When fits the wall's time (world/wall-life.js asks whenFits);
    - Dusk is the Day axis's stop: while the Dusk moment plays, the Day axis is at dusk (by the moment), then home;
@@ -28,7 +31,7 @@ function twlPlace(p,now){if(!timeLive())return;var TS=timeState(),y=timeYear("ye
     if(ui.tc&&was==="before"&&st!=="before")twlLine("tm_grow");if(ui.tc&&st==="gone"&&was&&was!=="gone")twlLine("tm_lost")}
   var to=twlAlpha(st),k=Math.max(0,Math.min(1,(now-TWL.at[id])/TWL_RULES.pop_s)),e=1-Math.pow(1-k,3),a=TWL.from[id]+(to-TWL.from[id])*e;if(k<1)WORLD.busy=true;
   var quiet=reduceMotion()||motionCalm(),pop=!quiet&&TWL.from[id]<0.5&&to>=0.5&&k<1?0.4+0.6*(1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2)):1;
-  if(told)a=1;return{a:a,grow:pop,state:st,gone:st==="gone"&&D.wall.timeMarkers.after==="hollow",ring:st==="struck"||st==="gone",ghost:st==="before"&&a>0,tag:st==="gone"&&pa.lostIn!=null&&audienceNow()!=="fun"?fmt(TXT("tm_lost_tag"),pa.lostIn):""}}
+  if(told)a=1;return{a:a,grow:pop,state:st,gone:st==="gone"&&D.wall.timeMarkers.after==="hollow",ring:true,ghost:st==="before"&&a>0,tag:st==="gone"&&pa.lostIn!=null&&audienceNow()!=="fun"?fmt(TXT("tm_lost_tag"),pa.lostIn):""}}
 on("world.placeTime",function(p,now){return twlPlace(p,now)});
 /* a place's own uses on the wall (its Wall Life) wait while it is not built yet, or once it is gone (world/wall-life.js asks) */
 on("life.timeWait",function(o){if(!o.p||!timeLive())return;var st=placeAt(o.p,timeYear("years",timeState().years)).state;return st==="before"?"its place is not built yet":st==="gone"?"its place is gone":undefined});
@@ -36,7 +39,7 @@ on("life.timeWait",function(o){if(!o.p||!timeLive())return;var st=placeAt(o.p,ti
 function twlLine(k){if(TWL.said[k])return;TWL.said[k]=1;if(G.scene&&G.scene.saying)return;say(TXT(k),function(){},function(){})}
 on("tc.opened",function(){TWL.said={}});
 on("tc.closed",function(){worldKick()});
-on("timeChanged",function(){worldKick();twlPointers()});
+on("timeChanged",function(){worldKick();twlPointers();if(ph.querySelector("[data-m3dwall]")||timeLive())modelWallPlace()});
 /* the main screen's pointers to places off the screen (world/pointing.js) follow the wall's time: a place not built yet has none; they
    are drawn again only when the set of places present changes */
 on("pointers.list",function(out){if(!timeLive())return out;var y=timeYear("years",timeState().years);return out.filter(function(o){return o.tg||twlAlpha(placeAt(o.p,y).state)>=0.5})});
@@ -59,7 +62,7 @@ edPart("mk:time",function(){var none=D.wall.pois.filter(function(p){return!(p.bu
 rowDemos(function(key){if(/^D\.wall\.timeMarkers\./.test(key))return{wall:true,wait:0,act:function(){if(!ui.tc)tcShow({host:"menu"});setTime("years",0,"editor")},ring:".tc"}});
 
 /* ----- Editor: a place's Lost (3.3.1, beside Built: editor/world-rows.js draws it) and its presence line ----- */
-function twlLostRow(p){if(p.today!=="gone")return"";var L0=placeLost(p);
+function twlLostRow(p){if(placeToday(p)!=="gone")return"";var L0=placeLost(p);
   return row("Lost in",kField('data-pllost="'+esc(p.id)+'" value="'+esc(p.lostIn!=null?String(p.lostIn):"")+'" placeholder="'+esc(L0?String(L0.y):"")+'" aria-label="Lost: its year"'),"The year it was lost (its Today is Gone). Empty: the wall's scene year, "+(L0?L0.y:"none")+" (proposed). After it the marker takes the Lost look (Marker Config › Markers › Through time).")+
     rowRo("Through time",twlPresence(p),"Its presence as the visitor drags through time (the markers through time).")}
 function twlPresence(p){var a=placeAt(p,0),L0=placeLost(p);return(a.built!=null?"On the wall from "+a.built:"No Built year: shown at every time")+(L0?"; lost in "+L0.y+", the Lost look after":"")}

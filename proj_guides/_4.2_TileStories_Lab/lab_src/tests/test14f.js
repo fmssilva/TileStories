@@ -2,7 +2,7 @@
 // the pure rules of world/time-plan.js run as the page runs them (one context: core/state.js, core/effects.js, core/media.js, core/content.js,
 // world/places.js, world/wall-moments.js, world/moment-plan.js, world/time-plan.js), on the Lab wall's real axes, places, records and cards.
 // [at]        timeAt and timeYear on the Years axis's stops: a stop alone, the blend half way, its year between two stops' years; clamped;
-// [visible]   axisStops: Fun the three stops of importance 1 (c. 1700, the quake, today); Expert at a Quick visit 1-2; Expert every stop;
+// [visible]   axisStops: Fun the four stops of importance 1 (1147, c. 1700, the quake, today: call 184 a); Expert at a Quick visit 1-2; Expert every stop;
 // [parse]     the one date parser: "c. 1500" 1475-1525, "1580s" 1580-1589, "1495-1505" a span, "today" this year and now, no year null;
 // [place]     placeAt: before its first Built year it waits; built, it stands; at 1755 a struck place shows its condition; after its Lost
 //             year (its own, else the scene's year for a place whose Today is Gone) it is gone; no Built year, it stands at every year;
@@ -54,8 +54,8 @@ ok('[at] timeYear: 1147 at the first stop, 1727.5 half way from c. 1700 to 1755,
 
 // ---------- [visible] ----------
 const vis = c => J('axisStops("years",' + JSON.stringify(c) + ').map(function(s){return s.id})').join();
-ok('[visible] Fun sees the three stops of importance 1: c. 1700, the quake, today', vis({ aud: 'fun', len: 'classic' }) === 'c1700,quake,today', vis({ aud: 'fun' }));
-ok('[visible] Expert sees every stop; at a Quick visit importance 1-2 (1147 left out)', vis({ aud: 'expert', len: 'classic' }) === stops.join() && vis({ aud: 'expert', len: 'quick' }) === 'y1500,y1580,c1700,quake,rebuild,today', [vis({ aud: 'expert' }), vis({ aud: 'expert', len: 'quick' })]);
+ok('[visible] Fun sees the four stops of importance 1: 1147, c. 1700, the quake, today', vis({ aud: 'fun', len: 'classic' }) === 'y1147,c1700,quake,today', vis({ aud: 'fun' }));
+ok('[visible] Expert sees every stop; at a Quick visit importance 1-2 (every stop of this wall: none is 3)', vis({ aud: 'expert', len: 'classic' }) === stops.join() && vis({ aud: 'expert', len: 'quick' }) === 'y1147,y1500,y1580,c1700,quake,rebuild,today', [vis({ aud: 'expert' }), vis({ aud: 'expert', len: 'quick' })]);
 
 // ---------- [parse] ----------
 const pd = d => J('parseDate(' + JSON.stringify(d) + ')');

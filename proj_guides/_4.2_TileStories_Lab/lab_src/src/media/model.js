@@ -151,7 +151,8 @@ function modelWallRise(placeId,m){var R=MODEL_RISE[placeId];if(R)return R;var o=
    the wall's 3D never draws over the hero (call 77 d). Unity: the card is a UI Toolkit panel sorted above the camera's world-space
    content (the AR layer), so the model is under the sheet by draw order */
 function modelWallPlace(){var on=worldOn()&&ui.view==="main"&&ui.stop!=="full",keep={};
-  if(on)modelWallUses().forEach(function(w){var m=modelWallOf(w.p.id);if(!m)return;keep[w.p.id]=1;var cv=ph.querySelector('[data-m3dwall="'+w.p.id+'"]');
+  // round B2 (call 184 b): a model follows the wall's time as its place does (before it was built, or once gone, it stands down)
+  if(on)modelWallUses().forEach(function(w){var m=modelWallOf(w.p.id);if(!m||firstAnswer("life.timeWait",{p:w.p,u:w.u}))return;keep[w.p.id]=1;var cv=ph.querySelector('[data-m3dwall="'+w.p.id+'"]');
     if(!cv){cv=document.createElement("canvas");cv.className="ts-model-wall";cv.dataset.m3dwall=w.p.id;cv.setAttribute("aria-hidden","true");ph.insertBefore(cv,scr)}
     cv.dataset.rotate=w.r.o.rotate===false?"off":"on";cv.dataset.zoom=w.r.o.zoom?"on":"off";if(!w.r.o.zoom)delete MODEL_WALLZOOM[w.p.id];
     var s=worldToScreen(w.p.pos.x,w.p.pos.y),g=camGeom(),pl=D.wall.plane,hpx=(+((w.u.placement||{}).height_cm)||40)*modelWallCm()*g.dw/pl.w*(MODEL_WALLZOOM[w.p.id]||1);

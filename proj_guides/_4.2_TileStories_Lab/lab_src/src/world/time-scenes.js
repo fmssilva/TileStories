@@ -36,7 +36,7 @@ AGSCENES.push({id:"ct_acts",where:"wall",label:"The city through time · the 175
       if(!(d.k.rebuild>=1&&d.k.today>=1))return bad("the rebuilding or today did not draw on the region ("+JSON.stringify(d.k)+")");
       if(!/Reconstruction/.test(d.labels.rebuild||"")||!/1758/.test(d.labels.rebuild||""))return bad("act 3 has no label at the top ("+JSON.stringify(d.labels)+")");
       if(!d.said.some(function(t){return/Pombal/.test(t)})||!d.said.some(function(t){return/Today the Praça/.test(t)}))return bad("the rebuilding's or today's line was not said ("+d.said.join(" | ")+")");
-      var rg=ph.querySelector('.tc [data-tc="v"]');if(!rg)return bad("no time control on the phone");d.v0=timeState().years;ctsSlide(rg,0);return gsWait(400).then(function(){d.v=timeState().years;d.at=s.actK;d.top=(ph.querySelector(".ws-top")||{}).textContent||"";
+      var rg=ph.querySelector('.tc [data-tc="v"]');if(!rg)return bad("no time control on the phone");d.v0=timeState().years;ctsSlide(rg,0);return tmsSettle().then(function(){return gsWait(300)}).then(function(){d.v=timeState().years;d.at=s.actK;d.top=(ph.querySelector(".ws-top")||{}).textContent||"";
         if(d.v!==stopIndex("years","c1700")||d.at.a!=="c1700"||d.at.k!==0||!/c\. 1700/.test(d.top))return bad("the slider did not take the region back to c. 1700 ("+JSON.stringify({v:d.v,at:d.at,top:d.top})+")");
         gsTap('.tc [data-tc="done"]');return twUntil(function(){return!G.scene||G.scene!==s},3000)})}).then(function(r){if(Array.isArray(r))return r;if(!r)return bad("Done did not close the slider");d.last=G.sceneLast.acts;
       sceneEnd("aborted");if(G.on)stopTour();twMotion("calm");wsDemo();twUntil(function(){return!!ui.wt},4000).then(function(){if(ui.wt)wtPose(wtPlace())});return twUntil(function(){return G.scene&&G.scene.phase==="offer"&&ph.querySelector('[data-ws="show"]')},40000)}).then(function(r){if(Array.isArray(r))return r;if(!r)return bad("the scene was not offered at Calm");
@@ -113,8 +113,10 @@ AGSCENES.push({id:"hero_wall",where:"wall",label:"The heroes' drafts on the wall
    tm_home returns to c. 1700; tm_fun shows Fun's three ticks; tm_cue a use with a When shows and hides; tm_editor accepts a proposal ----- */
 /* the control opened as the visitor opens it: the ✦'s menu, its Through time row */
 function tmsOpen(){gbMenu(true);return gsWait(300).then(function(){var r=ph.querySelector('[data-gbgo="time"]');if(!r)return false;gsTap('[data-gbgo="time"]');return twUntil(function(){return!!ph.querySelector('.tc [data-tc="v"]')},3000)})}
-/* the track pressed at a tick (its index among the control's ticks), then a wait for the markers' pops */
-function tmsTick(j){var el=ph.querySelector('.tc [data-tc="v"]'),n=Math.max(1,tcTicks().length-1);if(!el)return gsWait(0).then(function(){return false});ctsSlide(el,j/n);return gsWait(900).then(function(){return true})}
+/* the track pressed at a tick (its index among the control's ticks): the sweep runs to it (round B2), then a wait for the markers' pops */
+function tmsTick(j){var el=ph.querySelector('.tc [data-tc="v"]'),n=Math.max(1,tcTicks().length-1);if(!el)return gsWait(0).then(function(){return false});ctsSlide(el,j/n);return tmsSettle().then(function(){return gsWait(600)}).then(function(){return true})}
+/* the sweep running ends (a tap, ⌂, a highlight) */
+function tmsSettle(){return gsWait(50).then(function(){return twUntil(function(){return!G.timeGlide},6000)})}
 /* each place's marker now (world.placeTime: its state and its alpha) */
 function tmsMarks(){var now=performance.now()/1000,o={};D.wall.pois.forEach(function(p){var t=twlPlace(p,now);o[p.id]=t?{st:t.state,a:Math.round(t.a*100)/100,gone:t.gone,tag:t.tag}:null});return o}
 function tmsShown(m){return Object.keys(m).filter(function(k){return m[k]&&m[k].a>0.5}).length}
@@ -147,14 +149,14 @@ AGSCENES.push({id:"tm_home",where:"wall",label:"Through time · ⌂ As painted: 
       if(!r||d.by!=="home"||!/c\. 1700/.test(d.val)||!Object.keys(d.m).every(function(k){return!d.m[k]||d.m[k].a>0.95&&!d.m[k].gone}))return bad("⌂ did not take the wall home ("+JSON.stringify(d)+")");
       return tmsEnd([true,"today, then ⌂: “"+d.val+"”, by "+d.by+", every marker as painted",d])})}});
 
-AGSCENES.push({id:"tm_fun",where:"wall",label:"Through time · Fun: three ticks in words (Long ago, The big shake, Today)",
+AGSCENES.push({id:"tm_fun",where:"wall",label:"Through time · Fun: four ticks in words (Long, long ago, Long ago, The big shake, Today)",
   q:T("nothing: at Fun, opens Through time from the ✦ menu","nada: em Diversão, abre Através do tempo no menu ✦"),
-  expect:T("Three ticks: Long ago, The big shake, Today; the track moves between them.","Três marcas: Há muito tempo, O grande abanão, Hoje; a barra move-se entre elas."),
+  expect:T("Four ticks: Long, long ago, Long ago, The big shake, Today; the track moves between them.","Quatro marcas: Há muito, muito tempo, Há muito tempo, O grande abanão, Hoje; a barra move-se entre elas."),
   setup:function(){ctsSetup();P.profile.audience="fun";emit("profileChanged","audience")},
   act:function(){var d={},bad=function(why){return tmsEnd([false,why,d])};
     return tmsOpen().then(function(ok){if(!ok)return bad("no control from the ✦ menu");d.ticks=tcTicks().join();d.words=[].map.call(ph.querySelectorAll(".tc .ts-slider__tick em"),function(e){return e.textContent});d.fun=ph.querySelector(".tc").classList.contains("tc--fun");
-      if(d.ticks!=="c1700,quake,today"||d.words.length!==3||d.words[0]!==L(stopOf("years","c1700").fun)||!d.fun)return bad("Fun's control has not its three ticks in words ("+JSON.stringify(d)+")");return tmsTick(1)}).then(function(r){if(Array.isArray(r))return r;d.at=axisOf("years").stops[timeStop("years",timeState().years)].id;
-      if(d.at!=="quake")return bad("the middle tick is not the big shake ("+d.at+")");return tmsEnd([true,"three ticks: "+d.words.join(" · ")+"; the middle one is the quake",d])})}});
+      if(d.ticks!=="y1147,c1700,quake,today"||d.words.length!==4||d.words[0]!==L(stopOf("years","y1147").fun)||d.words[1]!==L(stopOf("years","c1700").fun)||!d.fun)return bad("Fun's control has not its four ticks in words ("+JSON.stringify(d)+")");return tmsTick(2)}).then(function(r){if(Array.isArray(r))return r;d.at=axisOf("years").stops[timeStop("years",timeState().years)].id;
+      if(d.at!=="quake")return bad("the third tick is not the big shake ("+d.at+")");return tmsEnd([true,"four ticks: "+d.words.join(" · ")+"; the third one is the quake",d])})}});
 
 AGSCENES.push({id:"tm_cue",where:"wall",label:"Through time · the cue Time and date: the palace in depth (until 1755) shows at c. 1700, waits today, shows again at home",
   q:T("nothing: opens Through time, drags to today, then presses As painted","nada: abre Através do tempo, arrasta até hoje e carrega em Como foi pintada"),
@@ -177,3 +179,44 @@ AGSCENES.push({id:"tm_editor",where:"wall",label:"Through time · the Editor's P
       return tmsOpen()}).then(function(r){if(Array.isArray(r))return r;d.ticks=tcTicks().join();d.words=[].map.call(ph.querySelectorAll(".tc .ts-slider__tick em"),function(e){return e.textContent});if(d.ticks.indexOf("y1590")<0||d.words.indexOf("1590")<0)return bad("the control has no 1590 tick ("+JSON.stringify(d)+")");
       tcHide();undo();renderAll(false);return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;d.after=axisOf("years").stops.map(function(s){return s.id}).join();if(d.after.indexOf("y1590")>=0)return bad("Undo did not take 1590 out ("+d.after+")");
       return tmsEnd([true,"Accept: "+d.stops+"; the control's ticks "+d.words.join(" · ")+"; Undo: "+d.after,d])})}});
+
+/* ----- round B2 (call 184): the sweep, the rings always on, the highlight and its zoom ruler, through the control's own presses ----- */
+/* each place's first moment over half its strength (a pop) while the sweep runs, in ms since the press; -> a promise of {id: ms} */
+function tmsWatch(ms){var t0=performance.now(),seen={},was={},R={};return new Promise(function(res){var iv=setInterval(function(){var m=tmsMarks();Object.keys(m).forEach(function(id){var on=!!m[id]&&m[id].a>0.5;
+    if(was[id]!=null&&on!==was[id]&&R[id]==null)R[id]=Math.round(performance.now()-t0);was[id]=on});if(performance.now()-t0>ms&&!G.timeGlide){clearInterval(iv);res(R)}},40)})}
+AGSCENES.push({id:"tm_sweep",where:"wall",label:"Through time · the sweep: a tap on 1147, then on today; the places go and come one by one, in the order of time",
+  q:T("nothing: opens Through time from the ✦ menu, taps 1147, then today","nada: abre Através do tempo no menu ✦, toca em 1147 e depois em hoje"),
+  expect:T("Back to 1147 the places leave one by one, the newest first; on to today they come back one by one, the castle first; the years sweep, they never jump.","Até 1147 os lugares saem um a um, os mais novos primeiro; até hoje voltam um a um, o castelo primeiro; os anos varrem, nunca saltam."),
+  setup:function(){ctsSetup()},
+  act:function(){var d={},bad=function(why){return tmsEnd([false,why,d])},ids;
+    return tmsOpen().then(function(ok){if(!ok)return bad("no control from the ✦ menu");ids=tcTicks();ctsSlide(ph.querySelector('.tc [data-tc="v"]'),0);d.sw=G.timeGlide?G.timeGlide.sw.events.map(function(e){return e.y}):null;return tmsWatch(600)}).then(function(r){if(Array.isArray(r))return r;d.back=r;
+      ctsSlide(ph.querySelector('.tc [data-tc="v"]'),1);return tmsWatch(600)}).then(function(r){if(Array.isArray(r))return r;d.fwd=r;
+      var yr=function(id){var p=placeById(id);return Math.min.apply(null,(p.built||[9999]).concat([9999]))},o=Object.keys(d.fwd).filter(function(id){return yr(id)<9999}).sort(function(a,b){return d.fwd[a]-d.fwd[b]}),
+        ob=Object.keys(d.back).sort(function(a,b){return d.back[a]-d.back[b]}),inOrder=o.every(function(id,i){return i===0||yr(id)>=yr(o[i-1])}),backOrder=ob.every(function(id,i){return i===0||yr(id)<=yr(ob[i-1])}),
+        times=o.map(function(id){return d.fwd[id]}),distinct=times.filter(function(t,i){return i===0||t-times[i-1]>=150}).length;d.order=o;d.bo=ob;
+      if(!d.sw||d.sw.length<4||o.length<4||!inOrder||!backOrder||distinct<4)return bad("the places did not come one by one in the order of time ("+JSON.stringify(d)+")");
+      return tmsEnd([true,"back: "+ob.join(", ")+"; forward: "+o.map(function(id){return id+" "+d.fwd[id]+" ms"}).join(", "),d])})}});
+AGSCENES.push({id:"tm_rings",where:"wall",label:"Through time · the rings stay on at every date; the 3D palace and the region's pictures follow the time",
+  q:T("nothing: opens Through time, taps 1147, c. 1700 and today","nada: abre Através do tempo e toca em 1147, c. 1700 e hoje"),
+  expect:T("The damage rings show at c. 1700 and today; at 1147 the palace's 3D model is gone, back at c. 1700; today its region shows today's river front.","Os anéis de dano aparecem em c. 1700 e hoje; em 1147 o modelo 3D do paço desaparece, volta em c. 1700; hoje a sua região mostra a frente ribeirinha de hoje."),
+  setup:function(){ctsSetup()},
+  act:function(){var d={},bad=function(why){return tmsEnd([false,why,d])},ids,m3=function(){return!!ph.querySelector('[data-m3dwall="ribeira_palace"]')},ring=function(){var t=twlPlace(placeById("castle_hill"),performance.now()/1000);return t?t.ring:null};
+    return tmsOpen().then(function(ok){if(!ok)return bad("no control from the ✦ menu");ids=tcTicks();return tmsTick(0)}).then(function(r){if(Array.isArray(r))return r;d.y1147={m3:m3(),ring:ring()};
+      return tmsTick(ids.indexOf("c1700"))}).then(function(r){if(Array.isArray(r))return r;d.c1700={m3:m3(),ring:ring(),st:(twlPlace(placeById("castle_hill"),performance.now()/1000)||{}).state};
+      return tmsTick(ids.length-1)}).then(function(r){if(Array.isArray(r))return r;d.today={m3:m3(),ring:ring(),wa:WA.stop};
+      if(d.y1147.m3||!d.c1700.m3||d.c1700.ring!==true||d.c1700.st!=="standing"||d.today.ring!==true||d.today.m3||!d.today.wa||[d.today.wa.a,d.today.wa.b].indexOf("today")<0)return bad("the rings or the place's representation do not follow the time ("+JSON.stringify(d)+")");
+      return tmsEnd([true,"rings at c. 1700 (standing) and today; the 3D palace: 1147 none, c. 1700 standing, today none; today's region "+JSON.stringify(d.today.wa),d])})}});
+AGSCENES.push({id:"tm_highlight",where:"wall",label:"Through time · the earthquake's highlight: a tap opens its zoom ruler (the morning of 1 November 1755) under the years; its stops show the scene's stills; Back to the years",
+  q:T("nothing: opens Through time, taps the orange earthquake, slides its zoom ruler, then Back to the years","nada: abre Através do tempo, toca no terramoto a laranja, desliza a régua de pormenor e volta aos anos"),
+  expect:T("The years sweep to 1755 and the zoom ruler opens under them, joined by its lens; 09:40 shows the cracks, 10:20 the river; Back to the years closes it.","Os anos varrem até 1755 e a régua de pormenor abre por baixo, ligada pela lente; 09:40 mostra as fendas, 10:20 o rio; Voltar aos anos fecha-a."),
+  setup:function(){ctsSetup()},
+  act:function(){var d={},bad=function(why){return tmsEnd([false,why,d])};
+    return tmsOpen().then(function(ok){if(!ok)return bad("no control from the ✦ menu");d.band=!!ph.querySelector('.tc .ts-slider__band[data-hl="hl_quake"]');if(!d.band)return bad("no highlight band on the ruler");gsTap('.tc [data-tc="hl"]');
+      return twUntil(function(){var z=timeState().zoom;return z&&z.id==="hl_quake"},6000)}).then(function(r){if(Array.isArray(r))return r;d.y=timeYear("years",timeState().years);d.zoom=!!ph.querySelector(".tc__zoom");d.lens=!!ph.querySelector(".tc__lens polygon");d.global=!!ph.querySelector('.tc [data-tc="v"]');
+      if(!r||d.y!==1755||!d.zoom||!d.lens||!d.global)return bad("the zoom ruler did not open under the years ("+JSON.stringify(d)+")");
+      var z=ph.querySelector('.tc [data-tc="z"]');ctsSlide(z,0.25);return gsWait(500)}).then(function(r){if(Array.isArray(r))return r;d.at1={v:timeState().zoom.v,still:WA.zoomStill};ctsSlide(ph.querySelector('.tc [data-tc="z"]'),0.5);return gsWait(500)}).then(function(r){if(Array.isArray(r))return r;
+      d.at2={v:timeState().zoom.v,still:WA.zoomStill,val:(ph.querySelector(".tc__zoom .ts-slider__value")||{}).textContent};
+      if(!d.at1.still||d.at1.still.a!=="cracks"||!d.at2.still||d.at2.still.a!=="river"||!/10:20/.test(d.at2.val))return bad("the zoom's stops do not show the scene's stills ("+JSON.stringify(d)+")");
+      gsTap('.tc [data-tc="zback"]');return gsWait(400)}).then(function(r){if(Array.isArray(r))return r;d.back={z:timeState().zoom,y:timeYear("years",timeState().years),box:!!ph.querySelector(".tc__zoom")};
+      if(d.back.z||d.back.box||d.back.y!==1755)return bad("Back to the years did not close the zoom ("+JSON.stringify(d.back)+")");
+      return tmsEnd([true,"1755 · its zoom: 09:40 the cracks, “"+d.at2.val+"” the river; back to the years at 1755",d])})}});

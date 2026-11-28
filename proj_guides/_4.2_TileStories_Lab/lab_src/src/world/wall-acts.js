@@ -65,6 +65,16 @@ on("world.drawUnder",function(e){var s=G.scene;if(!s||s.sc.kind||!s.plan||!s.pla
   var k3=actK(p,"rebuild",t),k4=actK(p,"today",t);s.actK.rebuild=k3;s.actK.today=k4;s.actKSeen=s.actKSeen||{};s.actKSeen.rebuild=Math.max(s.actKSeen.rebuild||0,k3);s.actKSeen.today=Math.max(s.actKSeen.today||0,k4);
   if(k3>0&&k4<1)wsLayer(e,"wa_rebuild",function(x){waPatch(x,s,B,k3,"stone")},B,1);if(k4>0)wsLayer(e,"wa_today",function(x){waPatch(x,s,B,1,"today")},B,k4)});
 
+/* ----- round B2 (call 184 b, c): the region's pictures follow the wall's time outside the scene too (the ✦ menu's Through time: 1755 the
+   ash, 1758 the arcades, today's river front), and a highlight's zoom ruler shows the scene's still at each of its stops (before, the
+   cracks, the river, the ash), cross-faded between two; one stand-in of the scene's state (its plan's Calm form), made once a frame ----- */
+function waStub(e){var sc=(D.wall.scenes||[]).filter(function(x){return x.id==="quake1755"})[0];if(!sc)return null;var c=Object.assign({},wsCtx(),{calm:true});
+  return{sc:sc,plan:wsPlan(sc,c),log:[],k:{},pxu:e.sc,stub:true}}
+on("world.drawUnder",function(e){if(G.scene||!timeLive())return;var TS=timeState(),s=waStub(e);if(!s)return;var Z=TS.zoom?hlOf(TS.zoom.id):null;WA.zoomStill=null;
+  if(Z){var za=zoomAt(Z,TS.zoom.v),a=zoomStop(Z,za.a),b=zoomStop(Z,za.b),B=wsScope(s);WORLD.busy=true;wsStillDraw(e,s,B,a.still,1-za.k);if(za.k>0&&b.still!==a.still)wsStillDraw(e,s,B,b.still,za.k);WA.zoomStill={a:a.still,b:b.still,k:za.k};return}
+  var tv=timeAt("years",TS.years),B2=waBox(s);waStop(e,s,B2,tv.a,1-tv.k);waStop(e,s,B2,tv.b,tv.k);WA.stop={a:tv.a,b:tv.b,k:tv.k}});
+var WA={zoomStill:null,stop:null};
+
 /* ----- the time control after the scene (world/time-control.js, on the acts' stops): the wall's clock at today, the journey's ----- */
 on("scene.after",function(s){if(!s.plan||!s.plan.acts||s.skipped||s.sc.slider===false)return;s.phase="slider";var st=actStops(s.sc);setTime("years",stopIndex("years",st[st.length-1]),"journey");wsLog(s,"slider");
   wsTop(true);tcShow({host:"journey",stops:st,scene:s});wsSay(s,[TXT("ws_slider_line")]);worldKick();return true});

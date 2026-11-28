@@ -1,7 +1,9 @@
 /* The time control (world/time-control.js, round B1; study _4.8 W1): on the app's glass, three rows: the stop now (its date and name,
    the focal point), the shared Slider over the axis's stops (its ticks, each stop's words under it), then ⌂ As painted and Done. Low over
    the view above the guide and the action bar; on a journey under the scene's top bar (its top or bottom set in code). Fun: the three
-   ticks large and round, their words bold; text L: the stop's name larger, the ticks as dots. Every value a theme token.
+   ticks large and round, their words bold; text L: the stop's name larger, the ticks as dots. Round B2: a highlight's band and name in
+   --ts-time-highlight (its hit area a touch target), the zoom ruler under the global one in an outlined box, the lens joining them.
+   Every value a theme token.
    Unity: TimeControlView (UI Toolkit), its USS from the same tokens. */
 .tc{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);z-index:6;display:flex;flex-direction:column;gap:var(--ts-space-1);
   padding:var(--ts-space-3) var(--ts-space-4) var(--ts-space-3);border-radius:var(--ts-radius-l);background:var(--ts-app-glass);box-shadow:var(--ts-glass-shadow)}
@@ -9,13 +11,29 @@
 .tc .ts-slider__head{justify-content:flex-start;margin:0 calc(var(--ts-space-3) * -1)}
 .tc .ts-slider__head > span:empty{display:none}
 .tc .ts-slider__value{font:700 var(--ts-size-lede)/1.25 var(--ts-font-display);color:var(--ts-ink);text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tc__acts{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-2)}
+.tc__acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--ts-space-2)}
 /* ⌂ at home: quiet (the wall is as painted already) */
 .tc [data-tc="home"][aria-current="true"]{opacity:var(--ts-alpha-faint)}
-/* Fun: the three ticks large and round, their words bold */
-.tc--fun .ts-slider__tick{width:var(--ts-space-3);height:var(--ts-space-3);border-radius:var(--ts-radius-round);background:var(--ts-accent)}
+/* Fun: the four ticks large and round, their words bold; the ruler uniform, in its normal colours (round B2, call 184 c) */
+.tc--fun .ts-slider__tick{width:var(--ts-space-3);height:var(--ts-space-3);border-radius:var(--ts-radius-round)}
 .tc--fun .ts-slider__tick em{font-weight:700;color:var(--ts-ink);font-size:var(--ts-size-caption)}
 /* text L: the stop's name larger and free to wrap, the ticks as dots (no words under them) */
 .tc--big .ts-slider__value{font-size:var(--ts-size-heading);white-space:normal}
 .tc--big .ts-slider--ticks .ts-slider__track{margin-bottom:0}
 .tc--big .ts-slider__tick{width:var(--ts-space-2);height:var(--ts-space-2);border-radius:var(--ts-radius-round)}
+/* a highlight's band (round B2, call 184 c): its name above it, a touch target round it */
+.tc .ts-slider__band::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--ts-touch-target));height:var(--ts-touch-target);translate:-50% -50%}
+.tc .ts-slider__band em{position:absolute;bottom:calc(100% + var(--ts-space-1));left:50%;translate:-50% 0;white-space:nowrap;font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);font-style:normal;color:var(--ts-time-highlight-text)}
+.tc .ts-slider__band[aria-pressed="true"]{height:var(--ts-space-3)}
+/* the zoom ruler: an outlined box under the global ruler, its day and Back to the years, its own track */
+.tc__zoom{position:relative;z-index:1;display:flex;flex-direction:column;gap:var(--ts-space-1);margin-top:var(--ts-space-2);padding:var(--ts-space-2) var(--ts-space-3);
+  border:var(--ts-chosen-border) solid var(--ts-time-highlight);border-radius:var(--ts-radius-m)}
+.tc__zhead{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-2)}
+.tc__zday{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);text-transform:uppercase;color:var(--ts-time-highlight-text)}
+.tc__zoom .ts-slider{padding:0 var(--ts-space-2)}
+.tc__zoom .ts-slider__value{font:700 var(--ts-size-body)/1.25 var(--ts-font-display);color:var(--ts-ink)}
+.tc--big .tc__zoom .ts-slider__value{font-size:var(--ts-size-lede);white-space:normal}
+/* the lens: the band's ends joined to the zoom's box (a mini-map and its zoom) */
+.tc__lens{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.tc__lens polygon{fill:var(--ts-time-highlight);opacity:calc(var(--ts-tint-wash) / 100)}
+.tc__lens line{stroke:var(--ts-time-highlight);stroke-width:var(--ts-chosen-border);opacity:var(--ts-alpha-faint)}

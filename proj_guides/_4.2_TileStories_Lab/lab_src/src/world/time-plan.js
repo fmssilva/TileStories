@@ -7,12 +7,17 @@
      c. 1700 "as painted"; the four stops of the quake's acts among them) and The day (dawn, morning, dusk, night; home the morning; Dusk
      is the Dusk moment);
    - the state, G.time (runtime only): a position per axis (a stop's index, fractional between two stops: 4.5 is half way from the 5th
-     stop to the 6th), the zoom (none yet) and by (who moved it last). One clock: setTime(axis, v, by) is its only writer, and it refuses
+     stop to the 6th), the zoom (a highlight's zoom ruler open: its id and its position, written only by setZoom) and by (who moved
+     it last). One clock: setTime(axis, v, by) is its only writer, and it refuses
      a move that does not say who made it; timeChanged tells every reader;
    - the rules every surface reads: timeAt (the two stops either side and the blend), timeYear, axisStops (the stops a visitor sees),
      placeAt (a place before it was built, standing, damaged, lost), whenFits (a When tag against the state), depictsOf (the year a
      picture shows), timeProposals (stops proposed from the places' Built years, the Timeline blocks and the pictures) and timeProblems
-     (the build's check: the axes, the acts in the axis's order, a picture labelled Today that shows the past).
+     (the build's check: the axes, the acts in the axis's order, a picture labelled Today that shows the past);
+   - the sweep (round B2, call 184 a): moving between two stops (a tap on a tick, ⌂, a tour step) sweeps the years between them quickly
+     and smoothly, each place's Built (or Lost) year on its own beat, in time order (timeSweep: Calm slower, Reduce Motion steps);
+   - the highlights (call 184 c): an event or a short period on an axis, drawn in the accent --ts-highlight on the uniform ruler, each
+     with its zoom ruler (the span the author sets: hours, one or more days), its stops naming the scene's stills and acts.
    The earthquake scene's acts (P10.9) are four of the Years axis's stops, played in one WallScene:
    - act 1, c. 1700: the wall as it is (the panel's own date), act 1's line;
    - act 2, the earthquake: the built v1 (world/wall-moments.js scenePlan) at its length, its parts after act 1;
@@ -35,18 +40,31 @@
    home_min: a visit paused this long goes home; glide_s: a glide's shortest and longest seconds (Reduce Motion: a cut); by: who may move
    the wall's time */
 var TIME_RULES={approx:25,near:5,recent:30,today_from:1800,home_min:30,glide_s:[0.6,2],imp_max:{fun:1,quick:2,all:3},
-  by:["home","visitor","journey","step","card","ask","offer","moment","editor"],lost_default:"the wall's scene year (a place whose Today is Gone)"};
+  by:["home","visitor","journey","step","card","ask","offer","moment","editor","map"],
+  /* the sweep (call 184 a): a beat a Built or Lost year (s), Calm's pace (x), the lead in and out, the longest sweep; Reduce Motion
+     steps: each beat a cut */
+  sweep:{beat_s:0.34,calm:1.6,lead_s:0.18,out_s:0.3,max_s:3.4},lost_default:"the wall's scene year (a place whose Today is Gone)"};
 var TIME_NOW_Y=new Date().getFullYear();
 /* the wall's axes (Places › The wall › Time; Unity WallTimeDefinition) */
 D.wall.time={axes:[
   {id:"years",kind:"years",name:T("Through the years","Ao longo dos anos"),home:"c1700",scale:"sequential",stops:[
-    {id:"y1147",date:"1147",name:T("The castle is taken","O castelo é conquistado"),imp:3},
+    {id:"y1147",date:"1147",name:T("The castle is taken","O castelo é conquistado"),fun:T("Long, long ago","Há muito, muito tempo"),imp:1},
     {id:"y1500",date:"c. 1500",name:T("The court moves to the river","A corte muda-se para o rio"),imp:2},
     {id:"y1580",date:"1580s",name:T("The Torreão rises","Ergue-se o Torreão"),imp:2},
     {id:"c1700",date:"c. 1700",name:T("As painted","Como foi pintada"),fun:T("Long ago","Há muito tempo"),imp:1},
     {id:"quake",date:"1755",name:T("The earthquake","O terramoto"),fun:T("The big shake","O grande abanão"),imp:1,scene:"quake1755"},
     {id:"rebuild",date:"1758",name:T("The rebuilding","A reconstrução"),fun:T("Built again","Construída de novo"),imp:2},
-    {id:"today",date:"today",name:T("Today","Hoje"),imp:1}]},
+    {id:"today",date:"today",name:T("Today","Hoje"),imp:1}],
+   /* the highlights (call 184 c; Places › The wall › Time › the axis's Highlights): an event on the axis (its span, its name) and its zoom
+      ruler: the span it opens (from, to: a day and an hour), its unit and its stops, each naming the scene's still it shows (the
+      earthquake's Calm stills: before, cracks, river, ash) and the act it belongs to. The zoom's own pictures come in the Time 80 % round */
+   highlights:[{id:"hl_quake",name:T("The earthquake","O terramoto"),fun:T("The big shake","O grande abanão"),span:{from:"1755",to:"1755"},scene:"quake1755",
+     zoom:{from:"1 Nov 1755, 09:00",to:"2 Nov 1755",unit:"hours",stops:[
+       {id:"z_morning",at:T("09:30","09:30"),day:T("1 November 1755","1 de novembro de 1755"),name:T("All Saints' morning","Manhã de Todos os Santos"),fun:T("A quiet morning","Uma manhã calma"),still:"before",act:"c1700"},
+       {id:"z_shock",at:T("09:40","09:40"),day:T("1 November 1755","1 de novembro de 1755"),name:T("The ground shakes","A terra treme"),fun:T("The big shake!","O grande abanão!"),still:"cracks",act:"quake"},
+       {id:"z_wave",at:T("10:20","10:20"),day:T("1 November 1755","1 de novembro de 1755"),name:T("The river draws back, then rises","O rio recua e depois sobe"),fun:T("The river jumps up","O rio salta"),still:"river",act:"quake"},
+       {id:"z_fire",at:T("Noon","Meio-dia"),day:T("1 November 1755","1 de novembro de 1755"),name:T("Fires spread through the city","Os incêndios espalham-se pela cidade"),fun:T("Fires everywhere","Fogo por todo o lado"),still:"ash",act:"quake"},
+       {id:"z_after",at:T("2 Nov","2 nov."),day:T("2 November 1755","2 de novembro de 1755"),name:T("The day after","O dia seguinte"),fun:T("The next day","No dia a seguir"),still:"ash",act:"quake"}]}}]},
   {id:"day",kind:"day",name:T("The day","O dia"),home:"morning",stops:[
     {id:"dawn",date:"",name:T("Dawn","Amanhecer"),imp:2},
     {id:"morning",date:"",name:T("Morning","Manhã"),imp:1},
@@ -93,14 +111,49 @@ function timeState(){if(!G.time){G.time={zoom:null,by:"home",at:0};((D.wall.time
 function setTime(axis,v,by){if(TIME_RULES.by.indexOf(by)<0)throw new Error("setTime: who moves the wall's time? ("+axis+", by "+by+")");var A=axisOf(axis);if(!A)return false;
   var TS=timeState(),n=A.stops.length-1,x=Math.round(Math.max(0,Math.min(n,+v||0))*1000)/1000,was=TS[axis];TS.by=by;if(x===was)return false;TS[axis]=x;TS.at=Date.now();
   emit("timeChanged",{axis:axis,v:x,was:was,by:by});return true}
-/* every axis home (⌂ As painted; a tour's end; a long pause) */
-function timeHome(by){((D.wall.time||{}).axes||[]).forEach(function(a){setTime(a.id,axisHome(a),by||"home")})}
+/* every axis home (⌂ As painted; a tour's end; a long pause); a zoom open closes */
+function timeHome(by){if(timeState().zoom)setZoom(null,0,by||"home");((D.wall.time||{}).axes||[]).forEach(function(a){setTime(a.id,axisHome(a),by||"home")})}
+/* the zoom's one writer (a highlight's zoom ruler): its id (null closes it) and its position over its stops (fractional between two);
+   refuses a move with no by, as setTime does. Returns true when it changed */
+function setZoom(id,v,by){if(TIME_RULES.by.indexOf(by)<0)throw new Error("setZoom: who moves the wall's time? (zoom "+id+", by "+by+")");var TS=timeState(),was=TS.zoom,
+    H=id?hlOf(id):null,n=H?H.zoom.stops.length-1:0,x=H?Math.round(Math.max(0,Math.min(n,+v||0))*1000)/1000:0,now=H?{id:id,v:x}:null;
+  TS.by=by;if(JSON.stringify(was)===JSON.stringify(now))return false;TS.zoom=now;TS.at=Date.now();emit("timeChanged",{axis:"zoom",v:x,was:was,by:by,id:id});return true}
+/* ----- the highlights (call 184 c): an axis's events, their place on it, and their zoom rulers ----- */
+function axisHighlights(axis){var A=typeof axis==="string"?axisOf(axis):axis;return A&&A.highlights||[]}
+function hlOf(id){var out=null;((D.wall.time||{}).axes||[]).forEach(function(a){(a.highlights||[]).forEach(function(h){if(h.id===id)out=h})});return out}
+/* the axis position of a year (timeYear's inverse, between the stops either side; clamped to the axis's ends) */
+function timeVOf(axis,y){var A=typeof axis==="string"?axisOf(axis):axis;if(!A)return 0;var ys=A.stops.map(stopYear),n=ys.length-1;if(y<=ys[0])return 0;if(y>=ys[n])return n;
+  for(var i=0;i<n;i++)if(y<=ys[i+1])return i+(ys[i+1]===ys[i]?0:(y-ys[i])/(ys[i+1]-ys[i]));return n}
+/* a highlight's span on its axis: its first and last positions {v0, v1} (a single year: the same position) */
+function hlSpanV(axis,h){var f=parseDate(h.span.from),t=parseDate(h.span.to||h.span.from);return{v0:f?timeVOf(axis,f.lo):0,v1:t?timeVOf(axis,t.hi):0}}
+/* the zoom's position as two of its stops and a blend (as timeAt does for an axis) */
+function zoomAt(h,v){var st=h.zoom.stops,n=st.length-1,x=Math.max(0,Math.min(n,+v||0)),i=Math.min(Math.max(0,n-1),Math.floor(x));if(n<1)return{a:st[0].id,b:st[0].id,k:0,i:0,n:0};
+  return{a:st[i].id,b:st[i+1].id,i:Math.round(x),n:n,k:Math.round((x-i)*1000)/1000}}
+function zoomStop(h,id){return h.zoom.stops.filter(function(s){return s.id===id})[0]||null}
+
+/* ----- the sweep (call 184 a; TimeRule.Sweep): from one position of an axis to another, the years between them paced so every place's
+   Built year (and Lost year) arrives on its own beat, in time order, and the visitor sees the order of time without asking. o {places,
+   calm, reduce}. Returns {knots [[t (s), v]], dur_s, events [{y, ids, t}], steps}: the runner moves the axis along the knots, linearly
+   between two (Reduce Motion: holds each knot, a cut a beat). No event between: one glide, 0.6-2 s by the distance ----- */
+function timeSweep(axis,from,to,o){var A=typeof axis==="string"?axisOf(axis):axis;o=o||{};var R=TIME_RULES.sweep,G0=TIME_RULES.glide_s,d=Math.abs(to-from);
+  if(!A||d<0.001)return{knots:[[0,to]],dur_s:0,events:[],steps:!!o.reduce};
+  var ya=timeYear(A,from),yb=timeYear(A,to),lo=Math.min(ya,yb),hi=Math.max(ya,yb),fwd=yb>=ya,by={};
+  (o.places||[]).forEach(function(p){var b=(p.built||[]).filter(function(y){return isFinite(+y)}),L=placeLost(p),ys=[];if(b.length)ys.push(Math.min.apply(null,b));if(L)ys.push(L.y);
+    ys.forEach(function(y){if(y>lo&&y<=hi){(by[y]=by[y]||[]).push(p.id)}})});
+  var ev=Object.keys(by).map(Number).sort(function(a,b){return fwd?a-b:b-a}).map(function(y){return{y:y,ids:by[y]}}),pace=o.calm?R.calm:1;
+  if(!ev.length){if(o.reduce)return{knots:[[0,to]],dur_s:0,events:[],steps:true};var g=Math.max(G0[0],Math.min(G0[1],d*0.4))*pace;return{knots:[[0,from],[g,to]],dur_s:g,events:[],steps:!!o.reduce}}
+  // each event a beat (shorter when many share the longest sweep), the axis just past the event's year at the beat's middle
+  var beat=Math.min(R.beat_s*pace,(R.max_s*pace-R.lead_s-R.out_s)/ev.length),t=R.lead_s,knots=[[0,from]],eps=0.02*(fwd?1:-1);
+  ev.forEach(function(e,i){var v=Math.max(0,Math.min(A.stops.length-1,timeVOf(A,e.y)+eps));e.t=Math.round((t+beat*(i+0.5))*1000)/1000;knots.push([e.t,Math.round(v*1000)/1000])});
+  var dur=Math.round((t+beat*ev.length+R.out_s)*1000)/1000;knots.push([dur,to]);return{knots:knots,dur_s:dur,events:ev,steps:!!o.reduce}}
+/* the sweep's position at t (s): linear between two knots; steps (Reduce Motion): the last knot reached */
+function sweepAt(sw,t){var K=sw.knots;if(t>=sw.dur_s)return K[K.length-1][1];for(var i=K.length-1;i>=0;i--)if(t>=K[i][0]){if(sw.steps||i===K.length-1)return K[i][1];var a=K[i],b=K[i+1];return a[1]+(b[1]-a[1])*(t-a[0])/Math.max(0.001,b[0]-a[0])}return K[0][1]}
 /* is the wall's time away from home on any axis */
 function timeAway(){var TS=timeState();return((D.wall.time||{}).axes||[]).some(function(a){return TS[a.id]!==axisHome(a)})}
 
 /* ----- a place through time (PlaceTimeRule): its presence at a year from its Built years and its Lost year ----- */
 /* its Lost year: its own (lostIn), else (Today: Gone) the wall's scene year, proposed */
-function placeLost(p){if(p.lostIn!=null&&p.lostIn!=="")return{y:+p.lostIn,proposed:false};if(p.today==="gone"){var e=timeEventYear();return e!=null?{y:e,proposed:true}:null}return null}
+function placeLost(p){if(p.lostIn!=null&&p.lostIn!=="")return{y:+p.lostIn,proposed:false};if(placeToday(p)==="gone"){var e=timeEventYear();return e!=null?{y:e,proposed:true}:null}return null}
 /* -> {present, state: "before" | "standing" | "struck" | "gone", built, lostIn}: before its first Built year it waits; at the scene's year
    a place struck (its condition in the upper half of the condition scale: Damaged and worse, Marker Config › Markers › Condition, or
    lost that year) shows its condition; after its Lost year it is gone; a place with no Built year stands at every year */
@@ -197,6 +250,10 @@ function timeProblems(o){o=o||{};var out=[],T0=D.wall.time||{axes:[]},ids={};
     var last=-1e9,sid={};A.stops.forEach(function(s){var m=n+" › "+s.id;if(sid[s.id])out.push(m+": two stops with this id");sid[s.id]=1;
       if(!(+s.imp>=1&&+s.imp<=3))out.push(m+": its importance is not 1-3");if(!s.name||!s.name.en||!s.name.pt)out.push(m+": no name in every language");
       if(A.kind==="years"){var d=parseDate(s.date);if(!d){out.push(m+": its date (“"+s.date+"”) has no year");return}if(d.y<last)out.push(m+": out of time order ("+s.date+")");last=d.y}})});
+  T0.axes.forEach(function(A){(A.highlights||[]).forEach(function(h){var n="The wall's time › "+(A.name&&A.name.en||A.id)+" › the highlight "+h.id,f=parseDate(h.span&&h.span.from),t=parseDate(h.span&&(h.span.to||h.span.from));
+    if(!f||!t){out.push(n+": its span has no year");return}var ys=A.stops.map(stopYear).filter(function(y){return y!=null});if(ys.length&&(f.lo<Math.min.apply(null,ys)||t.hi>Math.max.apply(null,ys)))out.push(n+": its span is off the axis");
+    if(!h.name||!h.name.en||!h.name.pt)out.push(n+": no name in every language");var Z=h.zoom;if(!Z||!(Z.stops||[]).length)return;if(Z.stops.length<2)out.push(n+": its zoom has fewer than two stops");
+    Z.stops.forEach(function(z){if(!z.at||!z.day||!z.name||!z.name.en||!z.name.pt)out.push(n+" › "+z.id+": no time, day or name in every language");if(!z.still)out.push(n+" › "+z.id+": no still")})})});
   var Y=axisOf("years");(o.scenes||[]).forEach(function(sc){if(!sc.acts)return;var n=(sc.name||sc.id)+" (its acts)",keys=sc.acts.map(function(a){return a.key});
     keys.forEach(function(k){if(!Y||stopIndex(Y,k)<0)out.push(n+" › "+k+": not a stop of the Years axis")});
     if(Y&&actStops(sc).join()!==keys.join())out.push(n+": the acts are not in the Years axis's order ("+keys.join(", ")+")");

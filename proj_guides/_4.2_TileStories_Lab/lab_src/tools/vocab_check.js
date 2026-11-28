@@ -23,7 +23,7 @@ const OTHER = [['card/states.js', 'lost', 'the card state Wall not found: the ca
 const PICKS = /^(category|status|step|steps|level|value)$/;
 
 // the lists, read by running their home in a sandbox (its tables only need T)
-const box = { D: { wall: {} }, ui: {}, T: (en, pt) => ({ en, pt }) };
+const box = { D: { wall: {} }, ui: {}, T: (en, pt) => ({ en, pt }), on() {} };
 vm.runInNewContext(fs.readFileSync(path.join(SRC, HOME), 'utf8'), box, { filename: HOME });
 const W = box.D.wall, LISTS = [['category', W.cats, 'Marker Config › 2.1'], ['level', W.levels, 'Marker Config › 2.2'], ['condition step', W.conditions, 'Marker Config › 2.4 › Condition']];
 const keys = new Map(), words = new Map(), colours = new Map();

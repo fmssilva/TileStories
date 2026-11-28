@@ -34,13 +34,15 @@ componentDef("switch",{name:"Switch",family:"controls",cls:"ts-switch",unity:"a 
 componentDef("slider",{name:"Slider",family:"controls",cls:"ts-slider",unity:"AudioScrubber lifted into Components/ (the marks: the end words and the pin as children of the track)",
   options:[{key:"value",label:"Its value",values:["shown","hidden"],labels:["Shown","Hidden"],def:"shown",help:"The value in words above the track's end, as it moves."}],
   props:[["value","0-1"],["marks","the ends' words and a pin (F8)"],["words","what it sets (its label)"],["ticks","named marks along the track (round P10.7d: the time control's Quick, Normal and Deep)"],
-    ["steps","a slider of whole steps: its screen reader's numbers and the words it says (aria-valuetext)"]],
-  // p: {v 0-1, label, marks:{from, to, pin 0-1, pinLabel}, valueText, kit, ticks:[{at 0-1, label}], aria:{min, max, now, text}, attrs (the host's data hooks on the track)}
+    ["steps","a slider of whole steps: its screen reader's numbers and the words it says (aria-valuetext)"],
+    ["bands","highlights along the track (round B2, call 184 c: the time control's events, in --ts-time-highlight): from, to 0-1, the host's hooks"]],
+  // p: {v 0-1, label, marks:{from, to, pin 0-1, pinLabel}, valueText, kit, ticks:[{at 0-1, label}], bands:[{from, to 0-1, label, attrs}], aria:{min, max, now, text}, attrs (the host's data hooks on the track)}
   html:function(p){var pc=p.ticks?Math.round(p.v*1000)/10+"%":Math.round(p.v*100)+"%",m=p.marks,a=p.aria;
     return'<div class="'+compCls("slider",[m?"marks":"",p.ticks?"ticks":""])+'">'+'<div class="ts-slider__head"><span>'+esc(p.label||"")+'</span><b class="ts-slider__value">'+esc(p.valueText||pc)+'</b></div>'+
       '<div class="ts-slider__track" role="slider" tabindex="0" aria-label="'+esc(p.label||"")+'" aria-valuemin="'+(a?a.min:0)+'" aria-valuemax="'+(a?a.max:100)+'" aria-valuenow="'+(a?a.now:Math.round(p.v*100))+'"'+(a&&a.text?' aria-valuetext="'+esc(a.text)+'"':"")+(p.kit?' data-kitdrag="'+p.kit+'"':"")+(p.attrs||"")+'>'+
         '<i class="ts-slider__fill" style="width:'+pc+'"></i>'+(m?'<i class="ts-slider__pin" style="left:'+Math.round(m.pin*100)+'%"><em>'+esc(m.pinLabel)+'</em></i>':"")+
-        (p.ticks||[]).map(function(t){return'<i class="ts-slider__tick" style="left:'+Math.round(t.at*1000)/10+'%"><em>'+esc(t.label)+'</em></i>'}).join("")+'<i class="ts-slider__thumb" style="left:'+pc+'"></i></div>'+
+        (p.bands||[]).map(function(b){return'<i class="ts-slider__band" style="left:'+Math.round(b.from*1000)/10+'%;width:'+Math.round((b.to-b.from)*1000)/10+'%"'+(b.attrs||"")+'>'+(b.label?'<em>'+esc(b.label)+'</em>':"")+'</i>'}).join("")+
+        (p.ticks||[]).map(function(t){return'<i class="ts-slider__tick'+(t.hl?" ts-slider__tick--hl":"")+'" style="left:'+Math.round(t.at*1000)/10+'%"><em>'+esc(t.label)+'</em></i>'}).join("")+'<i class="ts-slider__thumb" style="left:'+pc+'"></i></div>'+
       (m?'<div class="ts-slider__ends"><span>'+esc(m.from)+'</span><span>'+esc(m.to)+'</span></div>':"")+'</div>'},
   kit:function(){var v=ui.kit.slide,year=Math.round(1500+v*400);
     return kitRow("Drag it",compHtml("slider",{v:v,label:L(KIT_CTL.then)+" ⇄ "+L(KIT_CTL.now),kit:"a"}),"col")+

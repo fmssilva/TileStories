@@ -22,12 +22,12 @@
    code twin, its still) and the Make media kinds (MEDIA_MAKE, media/make.js draws the flow) are pure rules here.
    Unity: MediaRecord entries in the wall's MediaLibrary asset (PROPOSED: the fields above), MediaRef (a `media:<id>` string field),
    MediaReadyRule (the build check), MediaQuoteRule, MediaLadderRule, ReconstructionLabelView. */
-var MEDIA_KINDS={picture:"Picture",video:"Video",layers:"Depth layers",sprite:"Sprite sheet",model:"3D model",panorama:"360 panorama",voice:"Voice set",music:"Music track",sound:"Sound effect",text:"Guide lines",stand:"Camera stand-in",scene:"Wall scene"};
+var MEDIA_KINDS={picture:"Picture",video:"Video",map:"Map layer (baked)",layers:"Depth layers",sprite:"Sprite sheet",model:"3D model",panorama:"360 panorama",voice:"Voice set",music:"Music track",sound:"Sound effect",text:"Guide lines",stand:"Camera stand-in",scene:"Wall scene"};
 /* what a record does on the wall (its role): the living panel, an epoch repaint, a cover patch, a cut-out, a mask, one of the depth
    layers, a sound bed, a one-shot, a keyframe, a golden frame of the style guide, a scene's effect clip (the fall, the dust) */
 var MEDIA_ROLES=[["","(none)"],["living","Living panel"],["repaint","Repaint"],["cover","Cover patch"],["cutout","Cut-out"],["mask","Mask"],["layer","Depth layers"],["bed","Sound bed"],["oneshot","One-shot"],["keyframe","Keyframe"],["golden","Golden frame"],["effect","A scene's effect clip"]];
 /* how a record was made (make.how): its AI record follows (mediaAi) */
-var MEDIA_HOW=[["upload","Upload"],["generate","Generate (AI)"],["blender","Blender"],["code","Code"],["capture","Capture"],["stock","Stock"]];
+var MEDIA_HOW=[["upload","Upload"],["generate","Generate (AI)"],["blender","Blender"],["code","Code"],["capture","Capture"],["stock","Stock"],["geo","Geo (baked from open map data)"]];
 /* the rights of a record's inputs (study §4.5 rule 2: a provider is offered only for inputs whose rights allow it; unknown blocks uploads) */
 var MEDIA_RIGHTS=[["own","Our own"],["pd","Public domain"],["open","An open licence (credited)"],["prototype","An open licence, for the prototype only (credited)"],["partner","A partner, with written leave"],["unknown","Unknown"]];
 /* the kinds that play on the wall in place of a code look: a moving file of these needs its code twin (the ladder's second rung) */
@@ -197,6 +197,18 @@ D.media=[
   mRec({id:"scene_today",kind:"scene",make:{how:"code"},inputRights:"own",name:"Today's river front (act 4 of the scene)",file:"",size:0,tier:"full",moves:true,home:"_wall",review:"approved",
     source:{by:"TileStories",from:"the project",url:""},licence:"The project's own",credit:T("TileStories","TileStories"),
     evidence:{kind:"reconstruction",sure:"low",how:T("Today's square in its colours, painted by code over the palace's place until its photo comes: an impression, not a photograph.","A praça de hoje nas suas cores, pintada por código no lugar do paço até chegar a sua fotografia: uma impressão, não uma fotografia.")}}),
+  /* round B2 (_4.10 §5.1, M1-M3): the map layers, baked into the wall's units from open map data (world/geo-plan.js geoBake: the
+     baked lines are written into each record's baked field at the bake; a new fit bakes them again); never Google's (the build refuses
+     it); the credit shows while a layer shows. Unity: MapLayerAsset entries in the wall's MediaLibrary */
+  mRec({id:"geo_streets",kind:"map",make:{how:"geo",from:["osm"],tool:"world/geo-plan.js geoBake"},inputRights:"open",name:"Today's streets (a map layer, baked)",file:"",size:0,tier:"essential",moves:false,home:"_wall",review:"approved",
+    source:{by:"OpenStreetMap contributors",from:"OpenStreetMap, one Overpass API query (world/geo-osm-lab.js)",url:"https://www.openstreetmap.org/copyright"},licence:"ODbL 1.0 (Open Database License)",credit:T("© OpenStreetMap contributors","© contribuidores do OpenStreetMap"),
+    evidence:{kind:"data",sure:"medium",how:T("Today's main streets from OpenStreetMap, projected onto the painting through the wall's georeference: where they run today, drawn to the fit's error (Places › The wall › Tracking › Georeference).","As ruas principais de hoje, do OpenStreetMap, projetadas na pintura pela georreferência da parede: por onde passam hoje, desenhadas com o erro do ajuste.")}}),
+  mRec({id:"geo_shore",kind:"map",make:{how:"geo",from:["osm"],tool:"world/geo-plan.js geoBake"},inputRights:"open",name:"Today's shoreline (a map layer, baked)",file:"",size:0,tier:"essential",moves:false,home:"_wall",review:"approved",
+    source:{by:"OpenStreetMap contributors",from:"OpenStreetMap, one Overpass API query (world/geo-osm-lab.js)",url:"https://www.openstreetmap.org/copyright"},licence:"ODbL 1.0 (Open Database License)",credit:T("© OpenStreetMap contributors","© contribuidores do OpenStreetMap"),
+    evidence:{kind:"data",sure:"medium",how:T("Today's riverbank (OpenStreetMap's coastline) projected onto the painting: the land the city won from the Tagus lies between it and the painted quay.","A margem de hoje (a linha de costa do OpenStreetMap) projetada na pintura: a terra que a cidade ganhou ao Tejo fica entre ela e o cais pintado.")}}),
+  mRec({id:"geo_spots",kind:"map",make:{how:"geo",from:["osm","wikidata","author"],tool:"world/geo-plan.js geoBake"},inputRights:"open",name:"Where each place stands today (a map layer, baked)",file:"",size:0,tier:"essential",moves:false,home:"_wall",review:"approved",
+    source:{by:"OpenStreetMap contributors",from:"OpenStreetMap, one Overpass API query (world/geo-osm-lab.js)",url:"https://www.openstreetmap.org/copyright"},licence:"ODbL 1.0 (Open Database License)",credit:T("© OpenStreetMap contributors","© contribuidores do OpenStreetMap"),
+    evidence:{kind:"data",sure:"medium",how:T("Each place's spot today (Places › the place › What it is › Today), projected onto the painting: the building, or the site where it stood.","O lugar de hoje de cada sítio, projetado na pintura: o edifício, ou o lugar onde esteve.")}}),
   /* round P9.4 (call 117, the asset maker's hero/H2c/READY.json): the quake's cracks as an asset, a crack mask over the whole wall (its
      colour and coverage: a dark core, a light chipped-glaze edge on the lit side, a faint shadow, the chips) with its reveal map (each
      pixel the time its nearest crack appears, 0 the palace, 1 the last: linear data); played by the scene's cracks part, its progress
