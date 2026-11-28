@@ -42,7 +42,7 @@ const url = labUrl('#probe');
   const base = `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();LAB.previewBar=false;D.card.hints.on=false;D.guidance.on=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.app.theme.mode="light";
     D.guide.voice.set="device";D.guide.look="ink";LAB.rowDemo=false;D.guide.music=false;P.guide.music=null;P.guide.speed=2;D.guide.voice.answers.spoken=false;G.gd.manual=true;D.guide.dockStart="mini";gdPrefs().games="off";
     window.__calls=[];sampleFn=function(pr){window.__calls.push(String(pr));return Promise.resolve({text:"A stub answer."})};D.guide.ask="ai";renderAll(true);""`;
-  const DEF = await (async () => { await load(); await R(base); return R('JSON.stringify({teOn:D.guide.teOn,teWhere:D.guide.teWhere,teBlock:D.guide.teBlock,teStart:D.guide.teStart,teSec:D.guide.teSec,teOrder:D.guide.teOrder,teQsN:D.guide.teQsN,teQsSrc:D.guide.teQsSrc,teQs:D.guide.teQs,teNearN:D.guide.teNearN,teNearRule:D.guide.teNearRule,tePicks:D.guide.tePicks})'); })();
+  const DEF = await (async () => { await load(); await R(base); return R('JSON.stringify({teOn:D.guide.teOn,teWhere:D.guide.teWhere,teBlock:D.guide.teBlock,teStart:D.guide.teStart,teSec:D.guide.teSec,teOrder:D.guide.teOrder,teQsN:D.guide.teQsN,teQsSrc:D.guide.teQsSrc,teQs:D.guide.teQs,teNearN:D.guide.teNearN,teNearRule:D.guide.teNearRule})'); })();
   const reset = () => R(`Object.assign(D.guide,JSON.parse(${JSON.stringify(DEF)}));G.te.played={};""`);
   // the panel at rest: drawn, its entrance over, the scroll where the end put it
   const settled = () => until('!!ph.querySelector(".tepanel,.tepill")&&!document.getAnimations().some(function(a){var t=a.effect&&a.effect.target;return a.playState==="running"&&!!t&&!!t.closest&&!!t.closest(".tepanel,.tepill,.teazu")})&&(!G.te.sc||Math.abs(scr.scrollTop-G.te.scTop)<2||G.te.userScroll)', 6000);
@@ -140,11 +140,13 @@ const url = labUrl('#probe');
     const rest = WALL.p.filter(x => x.id !== poi && picks.indexOf(x.id) < 0).sort((a, c) => d(a) - d(c)); const all = picks.concat(rest.filter(x => x.cat === me.cat).map(x => x.id), rest.filter(x => x.cat !== me.cat).map(x => x.id)), card = id => WALL.p.find(x => x.id === id).card;
     return all.filter(card).concat(all.filter(id => !card(id))).slice(0, n); };
   const cards = () => R('JSON.stringify([].map.call(ph.querySelectorAll(".te-card"),function(x){return{id:x.dataset.tenear,why:x.querySelector("small").textContent}}))').then(JSON.parse);
+  // round P10.7f: a point's picks are its place's Linked places (the palace's: the gate's own link, the twin church by the same architect)
+  const PK = JSON.parse(await R('JSON.stringify(tePicksOf("painting"))'));
   await toEnd(); const N1 = await cards();
-  await R('D.guide.tePicks={painting:{p1:"river"}};D.guide.teNearN="5";""'); await toEnd(); const N2 = await cards(); await reset();
-  ok('[nearby] 3 cards, most related first: the points with a card and a tour first (the same category, the Torreão: "Part of this palace"; then the nearest by the wall\'s coordinates), the places without one after',
-    N1.length === 3 && JSON.stringify(N1.map(x => x.id)) === JSON.stringify(expect('painting', [], 3)) && N1[0].why === 'Part of this palace', { got: N1, want: expect('painting', [], 3) });
-  ok('[nearby] a pick first ("Recommended · …"), How many 5: five cards, picks -> category -> distance among the points with a card, then the places without one (the city on the hill, the arcades) in the same order', JSON.stringify(N2.map(x => x.id)) === JSON.stringify(expect('painting', ['river'], 5)) && /^Recommended · /.test(N2[0].why), { got: N2, want: expect('painting', ['river'], 5) });
+  await R('D.guide.teNearN="5";""'); await toEnd(); const N2 = await cards(); await reset();
+  ok('[nearby] 3 cards, most related first: the picks (its place\'s Linked places: ' + PK.join(', ') + ', "Recommended · …"), then the points with a card and a tour (the same category, then the nearest by the wall\'s coordinates), the places without one after',
+    PK.length === 2 && N1.length === 3 && JSON.stringify(N1.map(x => x.id)) === JSON.stringify(expect('painting', PK, 3)) && /^Recommended · /.test(N1[0].why), { got: N1, want: expect('painting', PK, 3), PK });
+  ok('[nearby] How many 5: five cards, picks -> category -> distance among the points with a card, then the places without one (the city on the hill, the arcades) in the same order', JSON.stringify(N2.map(x => x.id)) === JSON.stringify(expect('painting', PK, 5)) && /^Recommended · /.test(N2[0].why), { got: N2, want: expect('painting', PK, 5) });
   await toEnd(); await p.click('#ph .te-card[data-tenear="torreao"]'); const minAt = await R('G.te.open');
   const landed = await until('ui.m.poi==="torreao"&&ui.stop==="half"&&!!ph.querySelector(".teinv")', 6000);
   const NV = JSON.parse(await R('var c=camView(),p=WALLS.ribeira.pois.filter(function(x){return x.id==="torreao"})[0],s=poiScreen(p),t=teFlyTarget(p);JSON.stringify({inv:ph.querySelector(".teinv").textContent.replace(/\\s*›\\s*$/,""),x:s.x,y:s.y,W:ph.offsetWidth,H:ph.offsetHeight,cam:[ui.camX,ui.camY],t:t,min:tourMinutes("torreao")})'));
@@ -221,7 +223,6 @@ const url = labUrl('#probe');
   await edCase('Questions from: the templates only', seg('teQsSrc', 'tpl'), v => v.qs >= 2 && !v.own);
   await edCase('Nearby How many 5', seg('teNearN', '5'), v => v.near.length === 5);
   await edCase('Order: the nearest only', sel('teNearRule', 'd'), v => /^Nearby · /.test(v.why0));
-  await edCase('This point\'s picks: the Tagus', sel('tePicks.painting.p1', 'river'), v => v.near[0] === 'river');
   await edCase('▼ on Suggested questions: Ask right away first', () => p.click('#ed [data-teord="qs|1"]'), v => v.secs.indexOf('te-ask') >= 0 && v.secs.indexOf('te-ask') < v.secs.indexOf('te-qs'));
   await edCase('a point\'s own question typed', async () => { await p.click('#ed [data-teqadd]'); const i = await p.$$('#ed [data-teqin^="painting|1|en"]'); await i[0].click(); await p.keyboard.type('What did the king eat?'); await p.click('#ed [data-teqplay="1"]'); },
     v => v.chips.indexOf('What did the king eat?') >= 0);
@@ -230,8 +231,9 @@ const url = labUrl('#probe');
   await R('D.words.tx.te_tq_year=JSON.parse(TX0).te_tq_year;""');
   // the ▸ on each new row's label
   /* merge P6.8 (call 85 d, a safe cut): the ▸ pressed on 3 of the 12 rows (a switch, a choice, and This point's picks on Places), the
-     others' demos covered by test9n's and test9db's presses and by the NO DEMO check below (every row of The tour's end declares one) */
-  const keys = ['teOn', 'teWhere', 'tePicks.painting.p1'], PL = [];
+     others' demos covered by test9n's and test9db's presses and by the NO DEMO check below (every row of The tour's end declares one);
+     round P10.7f: This point's picks is a reference to Places › 3.3.1 Linked places now (no row of its own) */
+  const keys = ['teOn', 'teWhere'], PL = [];
   await R('renderEditor();""');
   // merge P3.5a: This point's picks is Places › 3.3.8 Guide script's row; the others the Guide's
   for (const k of keys) { await R('if(G.on)stopTour();G.te.open=false;teDraw();document.body.dataset.rowdemo="";' + (/^tePicks\./.test(k) ? 'ui.tab="places";ui.op={m3:true};renderEditor();' : 'if(ui.tab!=="guide"){ui.tab="guide";renderEditor()}') + '""'); const lb = await p.$(`#ed .row:has([data-set="@D.guide.${k}"],[data-sel="@D.guide.${k}"]) > label.rd`);

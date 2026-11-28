@@ -109,7 +109,7 @@ var KOPT={
  "wall_locator":[["look","Look",["strip","neighbours"],["Strip","Neighbours"],"Strip: the wall as a strip, with this point and You are here. Neighbours: the points beside it, with arrows.","strip"]],
  "today_map":[["look","Look",["map","thennow"],["Map","Then and now"],"Then and now: the wall's place and today's place side by side. Directions are built from the coordinates when the marker gives no link.","map"]],
  "related":[["look","Look",["strip","next","list"],["Picture cards","Next along the wall","List"],"Picture cards (the default): each place a picture with its category's symbol (Marker Config › 2.1), its name and its category, on a strip that snaps. Next along the wall: one large card for the next place. List: one row a place, its symbol, name and category.","strip"],
-   ["from","Points from",["hand","category","nearest"],["Picked by hand","Same category","Nearest"],"Up to 6 points. Picked by hand: the marker lists them.","hand"]],
+   ["from","Points from",["linked","category","nearest"],["Linked places","Same category","Nearest"],"Up to 6 points. Linked places (the default): the card's place's Linked places (Places › 3.3.1: your own links first, then the code's proposals by strength).","linked"]],
  "sources":[["look","Look",["notes","list","confidence"],["Footnotes","List","With confidence"],"Footnotes (the default): numbered like a book's notes, the author in small capitals, the title in italics, the year; a tap on one marks it and says what the card took from it. List: a plain list. With confidence: each row says Verified or Draft.","notes"]],
  "dialogue":[["look","Look",["chat","script"],["Chat","Script"],"Chat (the default): the speaker's line in a bubble under their name, the visitor's (You) on the other side, hugging its words, then the replies to pick. Script: a play's page, each name in small capitals before its line.","chat"]],
  "practical_info":[["look","Look",["rows","pairs"],["Rows with icons","Label and value"],"Rows with icons (the default): each fact a row, its symbol, its label and its value, the values lined up in one column. Label and value: the label beside its value, no symbol.","rows"]],
@@ -181,15 +181,16 @@ function statusStep(){var p=pointPlace();return p&&conditionStep(p.status)?p.sta
    has no category. Unity: QuickFactsBlockView reads the marker's category_styles row and hierarchy level */
 function factsCategory(lang){var p=pointPlace(),c=p&&wallCat(p),lv=p&&placeLevel(p),w=function(o){return lang?wordIn(o,lang):L(o)};
   return c&&c.key?{name:w(c.name),level:lv?w(lv.name):"",symbol:c.symbol}:null}
-/* Related's places (call 72 R1): the wall's places (Places' list, D.wall.pois), never words of its own. Picked by hand: the block's list
-   of places (by key); Same category: the places of the card's place's category (2.1); Nearest: the closest places on the wall. Never the
-   card's own place, at most 6; a card on no place of the wall has only its hand-picked ones */
+/* Related's places (call 72 R1): the wall's places (Places' list, D.wall.pois), never words of its own. Linked (round P10.7f: the old
+   hand-picked list migrated, its Castle hill now the castle's own link, its Twin-tower church proposed by the code): the card's place's
+   Linked places (world/suggest.js placeLinkedIds); Same category: the places of the card's place's category (2.1); Nearest: the closest
+   places on the wall. Never the card's own place, at most 6; a card on no place of the wall has none */
 /* the places a Compare Points block compares (call 81 a): the card's own place, then the place it compares with, a place of the wall by its
    key (the block's Compares, Places › 3.3.7; else its kind's) */
 function comparePlaces(b){var me=pointPlace(b&&b.point),w=placeById(kindWords(b,"compare_points").with);return[me,w!==me?w:null].filter(Boolean)}
 function relatedPlaces(from){var me=pointPlace(),others=D.wall.pois.filter(function(p){return p!==me}),d=function(p){return Math.hypot(p.pos.x-me.pos.x,p.pos.y-me.pos.y)};
   var out=from==="category"?(me?others.filter(function(p){return p.category===me.category}):[]):from==="nearest"?(me?others.slice().sort(function(a,b){return d(a)-d(b)}).slice(0,3):[]):
-    (kindWords(null,"related").hand||[]).map(placeById).filter(Boolean);
+    me?placeLinkedIds(me).map(placeById).filter(Boolean):[];
   return out.slice(0,6)}
 /* a block's words: its own (b.c: the wall's other points) or its kind's on the demo point's card (KWORDS, core/content.js), field by field
    (round 17b: a block's own words with no lines, facts, events… keep their kind's for that field; before, a Dialogue whose own words had no

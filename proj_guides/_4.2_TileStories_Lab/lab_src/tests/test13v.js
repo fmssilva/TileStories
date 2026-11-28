@@ -7,7 +7,8 @@
 // [detail] the hunt over, "boat" typed: the detail's row (a click) opens its card (no ♥, its Reader line), Show me (a click) glints it;
 // [mic]    Main AR's microphone (a click) with no recogniser: the Lab's stand-in; "the palace" (a click) fills the field word by word and
 //          the palace's row shows; 2.6 › Voice: Opens Ask puts back Ask's microphone, Off none;
-// [ask]    Ask about the view's route chip (a click): Add 3 places to my list? (a click) fills My list, Go (a click) starts Your route;
+// [ask]    Ask about the view's route chip (a click): Add N places to my list? (its 20 minutes filled with the nearest places' Normal times,
+//          at most 5: round P10.7f) (a click) fills My list, Go (a click) starts Your route;
 // [sheet]  no camera: Explore's Filters (a click), Lost (a click) counts and keeps the lost places, the wall's reader agrees (findCatOk);
 // [pill]   Main AR's list pill: the heart in its disc, the count beside it;
 // [editor] 6.1 › Your own route's Make it a route (a real click) adds a written route of My list in the planner's order; Undo takes it
@@ -77,12 +78,15 @@ const { chromium, labUrl } = require('./pw');
   // ---------- [ask] ----------
   await R('rfsStand("castle_hill");setOverlay("ask",true);renderPhone(false);""'); await W(300);
   await click('.camask [data-cchip="route"]', 900);
-  const a0 = await J('[G.cam.offer?G.cam.offer.ids.slice():[],(ph.querySelector(\'.camask [data-camoffer="add"]\')||{}).textContent||""]');
+  // round P10.7f (P10.7e's default, call 162): the chip's 20 minutes are filled with the nearest places' Normal times, at most 5
+  const a0 = await J('[G.cam.offer?G.cam.offer.ids.slice():[],(ph.querySelector(\'.camask [data-camoffer="add"]\')||{}).textContent||"",askFill(camPlacesNear(),20,camPlaceSecs),G.cam.offer?G.cam.offer.ids.reduce(function(a,id){return a+camPlaceSecs(id)},0):0]');
   await click('.camask [data-camoffer="add"]', 600);
   const a1 = await J('[P.favourites.slice(),!!ph.querySelector(\'.camask [data-camoffer="go"]\')]');
   await click('.camask [data-camoffer="go"]', 900);
   const a2 = await J('[ui.route&&ui.route.id,ui.route?ui.route.state.order.slice():[]]');
-  ok('[ask] the route chip (a click): "' + a0[1].trim() + '"; Add (a click) fills My list; Go (a click) starts Your route over them', a0[0].length === 3 && /3/.test(a0[1]) && a0[0].every(id => a1[0].includes(id)) && a1[1] && a2[0] === 'mine' && a2[1].length === 3, { a0, a1, a2 });
+  const nA = a0[0].length;
+  ok('[ask] the route chip (a click): "' + a0[1].trim() + '" (its ' + nA + ' places fill the 20 minutes, or the 5 at most); Add (a click) fills My list; Go (a click) starts Your route over them',
+    nA >= 1 && nA <= 5 && a0[0].join() === a0[2].join() && (nA === 5 || a0[3] >= 1200) && new RegExp(String(nA)).test(a0[1]) && a0[0].every(id => a1[0].includes(id)) && a1[1] && a2[0] === 'mine' && a2[1].length === nA, { a0, a1, a2 });
   await fresh();
 
   // ---------- [sheet] ----------

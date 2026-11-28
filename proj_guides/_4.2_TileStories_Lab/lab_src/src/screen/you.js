@@ -26,7 +26,7 @@ function youHtml(){var r=profileNow(),Y=D.app.you,ps=youPlaces(),N=ps.length,fou
   var chip=function(icon,t){return compHtml("chip",{label:t,icon:icon,kind:"suggestion",attrs:' data-you="settings"'})};
   var head='<div class="you-head">'+compHtml("panel",{kind:"solid",html:'<div class="you-top"><span class="you-av">'+(play&&gbAzu()?mascotStill():uiIcon("user"))+'</span><div><b class="'+compCls("type",["title"])+'">'+TXH(play?"you_title_fun":"you_title")+'</b><small class="'+compCls("type",["caption"])+'">'+TXH("you_line")+'</small></div></div>'+
     compHtml("chipRow",{layout:"wrap",chips:[chip("people",TXT("aud_"+r.audience)),chip("clock",TXT("length_"+r.length)),chip("sparkle",TXT("style_"+r.style)),compHtml("chip",{label:TXT("you_change"),kind:"suggestion",attrs:' data-you="settings"'})]})+
-    /* round P10.7 (G7): Expert's stamps (routes completed, badges) as a plain count, no stickers */
+    /* round P10.7 (G7): Expert's stamps (routes completed, medals) as a plain count, no stickers */
     (Y.stats?'<div class="you-stats">'+(ex?youStat("pin",seen.got,seen.all,TXT("you_seen")):youStat("pin",found,N,TXT("you_found")))+youStat("heart",favs.length,null,TXT(play?"you_hearts":"you_saved"))+(alb?youStat("grid",A.got,A.all,TXT(play?"you_stickers":"you_album")):"")+
       (ex?youStat("flag",albumStampCount().got,albumStampCount().all,TXT("you_stamps")):"")+'</div>'+
       (ex?compHtml("progress",{form:"bar",v:seen.all?seen.got/seen.all:0,n:seen.got,m:seen.all,label:TXT("you_seen")}):compHtml("progress",{form:"bar",v:N?found/N:0,n:found,m:N,label:TXT("you_found")})):"")})+'</div>';

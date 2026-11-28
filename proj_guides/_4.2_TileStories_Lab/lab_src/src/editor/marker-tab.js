@@ -7,7 +7,7 @@ function storyRowsHtml(){var t=note("The Story's page · "+D.poi.story.length+" 
   /* each row's tags (EDITOR_INDEX §1.4 "Shown"): its Shown row first in its foldout, the passive chip on its line, the line dimmed with
      its reason when the scope bar leaves it out (editor/kit.js kTags) */
   var tagged=function(r,h){var it=tagItem("r:"+r.id);return it&&kTagWhy(it)?kTagDimFo(h):h},marks=function(r){var it=tagItem("r:"+r.id);return it?(r.kind==="heading"?"":kImp(it,"r:"+r.id,{secs:vtRefSecsLabel("r:"+r.id)}))+" "+kTagMarks(it):""},
-    shown=function(r){var it=tagItem("r:"+r.id);return(it?kTagsRow(it,"r:"+r.id):"")+(r.kind==="heading"?"":kTopicsRow("r:"+r.id))};
+    shown=function(r){var it=tagItem("r:"+r.id);return(it?kTagsRow(it,"r:"+r.id):"")+(r.kind==="heading"?"":kTopicsRow("r:"+r.id)+kFactsRow("r:"+r.id))};
   D.poi.story.forEach(function(r,i){
    if(r.pattern){var p=patternById(r.pattern);
      t+=tagged(r,fo("sr:"+r.id,(i+1)+'. <span class="kicon p">Pt</span><b>'+(p?esc(p.name):'<span class="missing">(missing)</span>')+'</b> <span class="sub">· block layout · '+(p?p.rows.length:0)+' slots</span>'+marks(r),null,function(){
@@ -49,7 +49,7 @@ function cardBlockFo(b,i){var d=D.card.blockDefs[b.kind]||{},sec=secById(grpOf(b
      its line, dimmed with the reason when the scope bar leaves it out */
   var it=tagItem("b:"+b.id);if(it)title+=kImp(it,"b:"+b.id,{secs:vtRefSecsLabel("b:"+b.id)})+" "+kTagMarks(it);
   var h=fo("cb:"+b.id,title,null,function(){
-    var x=(it?kTagsRow(it,"b:"+b.id)+row("Tell me more",kImp(it,"b:"+b.id,{more:true}),"The importance of its Tell me more (a deeper part told after it in a tour): 7 after a picture, 8 after words by default."):"")+kTopicsRow("b:"+b.id)+row("Section",sel("cb.grp",[["inherit","As the block ("+L(secById(secOfKind(b.kind)).name)+")"]].concat(D.card.sections.map(function(s){return[s.id,L(s.name)]})),b.grp),"Place this block in another section for this point only.")+
+    var x=(it?kTagsRow(it,"b:"+b.id)+row("Tell me more",kImp(it,"b:"+b.id,{more:true}),"The importance of its Tell me more (a deeper part told after it in a tour): 7 after a picture, 8 after words by default."):"")+kTopicsRow("b:"+b.id)+kFactsRow("b:"+b.id)+row("Section",sel("cb.grp",[["inherit","As the block ("+L(secById(secOfKind(b.kind)).name)+")"]].concat(D.card.sections.map(function(s){return[s.id,L(s.name)]})),b.grp),"Place this block in another section for this point only.")+
       row("Entrance",sel("cb.enter",[["inherit",asB(d.enter,{family:"Family's"})]].concat(motionOpts("entrance",true)),b.enter),"How its preview comes into view.")+
       row("Tap",seg("cb.tap",["inherit","page","expand","nothing"],[asB(d.tap,{page:"page",expand:"expand",nothing:"nothing"}),"Open its page","Expand here","Nothing"],b.tap),"What a tap on its preview does.")+
       (eff(b,"tap")==="page"?row("Open Row",seg("cb.orow",["inherit","plain","nudge","shine"],[asB(d.orow,{}),"Plain","Nudge","Shine"],b.orow),"The words inviting the tap, and their motion."):"")+

@@ -78,9 +78,9 @@ function edWords(){var h="";
       row("Definition",kWords(t.def,function(l){return'data-term="'+t.id+'|def|'+l+'"'},{rows:2,kind:"optional"}),"What a tap on the underlined word shows, in the bar's language. Empty in every language: the row is for the search only.")+
       (L(t.def)?termPageEditor(t):'')+
       '<div class="btnrow"><button class="del" type="button" data-termdel="'+t.id+'" '+(u.n?'disabled title="A card text still links it"':'')+'>Delete</button></div></div>',2,ui.sel.term===t.id)});
-  tb+='<div class="btnrow"><button class="ubtn sm" type="button" data-termadd="1">+ Add term</button></div>'+interestRowsHtml()+
+  tb+='<div class="btnrow"><button class="ubtn sm" type="button" data-termadd="1">+ Add term</button></div>'+interestRowsHtml()+facetTermRowsHtml()+
    row("Try a word",kField('data-termtry="1" placeholder="e.g. corner tower"'),"Shows what the search, the card and the Guide do with it.")+'<div class="note" id="termtry" aria-live="polite"></div>';
-  h+=fo("w2",'Terms <span class="sub">· the glossary, the search\'s synonyms and the interests, one list</span>',["new","NEW"],tb,1);
+  h+=fo("w2",'Terms <span class="sub">· the glossary, the search\'s synonyms, the interests and the facets, one list</span>',["new","NEW"],tb,1);
   var refs=locRefs(),miss=wordsEmptyAll().length,uiN=refs.filter(function(r){return r.kind==="Interface"}).length;
   var ck='<div class="note"><b>'+refs.length+'</b> words: '+uiN+' interface words (one row, by language) and '+(refs.length-uiN)+' content words (a row per audience) · <b'+(miss?' class="missing"':'')+'>'+miss+'</b> empty (the scope bar\'s count). Every row is the same value its part edits: change it here or there, both show it. Go to opens it in its part; Draft with AI writes an audience\'s words from the other audience\'s, marked on the word\'s box until reviewed.</div>'+(ui.locAiNote?note(esc(ui.locAiNote),"warn"):"")+
    '<div class="filters">'+kField('data-txq="1" placeholder="Find a text..." value="'+esc(ui.txq)+'"')+[["all","All"],["interface","Interface"],["content","Content"],["missing","Empty"],["new","New"],["retired","Retired ("+TXRET.length+")"],["app","App texts"]].map(function(f){return'<button class="chip" type="button" data-txf="'+f[0]+'" aria-pressed="'+(ui.txf===f[0])+'">'+f[1]+'</button>'}).join("")+'</div>'+
@@ -138,3 +138,32 @@ rowDemos(function(key){var m=/^D\.wall\.langs\.list\.(\d+)\.locale$/.exec(key);i
 on("refreshJsonV4.answer",function(){if(ui.tab==="words"){var pre=ed.querySelector(".json pre");if(pre)pre.textContent=JSON.stringify(wordsJson(),null,2);return true}});
 /* ----- self-test: every text, demo field, term and term page must reach the phone (or say why not) ----- */
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.langs\\.|"));
+/* ----- Languages & Terms › 8.2 Terms: the facets' kinds (round P10.7f, call 145 g, 147 Q2; _4.7 §6.4, §6.6) ----- */
+/* how many places (or finds, for a motif) hold a facet term: "Used by n places" */
+function facetTermUses(t){var k=(TERM_FACET_KINDS.filter(function(x){return x.kind===t.kind})[0]||{}).facet;if(!k)return 0;return sgPlaces().filter(function(p){return(p.vals[k]||[]).indexOf(t.id)>=0}).length}
+/* one group a kind (People, Styles, Eras, Functions, Motifs): each term one foldout, its line its kind, its name in EN · PT and its use;
+   opened: its Kind, its name, its words (a person's or a style's: how a block's text names it), an era's span, a function's phrase,
+   Remove; and the kind's + Add */
+function facetTermRowsHtml(){var h='<div class="note">The facets: the facts that link places (Places › 3.3.1 Its facts and Built; a find\'s motif, 3.2). One list each, defined here once; the suggestions\' graph and the medals read them. A category says what a place is (Marker Config › 2.1); an interest what a visitor cares about.</div>';
+  TERM_FACET_KINDS.forEach(function(K){var ts=termsOf(K.kind);h+='<div class="sub2 gth">'+esc(K.many)+' <span class="sub">· '+ts.length+' · kind '+esc(K.name)+'</span></div>';
+    ts.forEach(function(t){var i=D.wall.terms.indexOf(t),n=facetTermUses(t);
+      h+=fo("fterm:"+t.id,'<span class="tagchip">'+esc(K.name)+'</span> <b>'+esc(wordIn(t.name,"en"))+'</b> <span class="uses">· '+esc(wordIn(t.name,"pt"))+'</span> <span class="sub">· '+(n?"used by "+n+(n===1?" place":" places"):"not used yet")+(t.kind==="era"?" · "+(t.from!=null?t.from:"…")+"–"+(t.to!=null?t.to:"…"):"")+'</span>',null,function(){
+        var x=row("Kind",psel("D.wall.terms."+i+".kind",TERM_FACET_KINDS.map(function(k){return[k.kind,k.name]}).concat([["interest","Interest"]])),"What kind of fact it is: each kind is its own list on the places.")+
+          row("Its name",kWords(t.name,function(c){return'data-ftname="'+i+'|'+c+'" aria-label="'+esc(K.name+" "+t.id+" ("+c+")")+'"'}),"Its words for the visitor, in every language (a chip in the Editor, Azu's line: \"by the same architect, Filippo Terzi\").");
+        if(t.kind==="person"||t.kind==="style")x+=row("Found in the text by",kField('data-ftwords="'+i+'" value="'+esc(t.words||"")+'"'),"Comma-separated words a block's text may name it by (any language): a block that says one proposes it in its Facts row, as the glossary finds its terms.");
+        if(t.kind==="era")x+=row("From",kField('data-ftspan="'+i+'|from" value="'+esc(t.from==null?"":t.from)+'" inputmode="numeric"'),"Its first year (empty: open).")+row("To",kField('data-ftspan="'+i+'|to" value="'+esc(t.to==null?"":t.to)+'" inputmode="numeric"'),"The year after its last (empty: open). A place's Built years fall in one era each.");
+        if(t.kind==="function")x+=row("Azu's phrase",kWords(t.phrase,function(c){return'data-ftphrase="'+i+'|'+c+'" aria-label="'+esc("The phrase ("+c+")")+'"'}),"What Azu says: \"{place} was a place to pray too\" (every language).");
+        return x+'<div class="btnrow"><button class="del" type="button" data-ftdel="'+i+'">Remove</button></div>'},3)});
+    h+='<div class="btnrow"><button class="ubtn sm" type="button" data-ftadd="'+K.kind+'">'+esc(K.add)+'</button></div>'});return h}
+ed.addEventListener("input",function(e){var t=e.target,d=t.dataset||{};if(!d.ftname&&!d.ftwords&&!d.ftspan&&!d.ftphrase)return;e.stopImmediatePropagation();
+  if(d.ftname){var q=d.ftname.split("|");kWordSet(D.wall.terms[+q[0]].name,q[1],t.value)}else if(d.ftphrase){var r=d.ftphrase.split("|"),tf=D.wall.terms[+r[0]];tf.phrase=tf.phrase||T("","");kWordSet(tf.phrase,r[1],t.value)}
+  else if(d.ftwords)D.wall.terms[+d.ftwords].words=t.value;else{var sp=d.ftspan.split("|"),v=parseInt(t.value,10),te=D.wall.terms[+sp[0]];if(isFinite(v))te[sp[1]]=v;else delete te[sp[1]]}
+  clearTimeout(ui.ftT);ui.ftT=setTimeout(function(){renderPhone(true)},250)},true);
+/* + Add (a new term of that kind) and Remove (the term, and every pick of it on the places, the finds, the blocks and the medals) */
+ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ftadd],[data-ftdel]");if(!b)return;e.stopPropagation();
+  if(b.dataset.ftadd){var k=b.dataset.ftadd,K=TERM_FACET_KINDS.filter(function(x){return x.kind===k})[0],n=termsOf(k).length+1,t={id:nid(k.slice(0,2)),kind:k,name:T(K.name+" "+n,K.name+" "+n)};
+    if(k==="person"||k==="style")t.words="";if(k==="function")t.phrase=T("","");D.wall.terms.push(t);ui.op["fterm:"+t.id]=true}
+  else{var gone=D.wall.terms.splice(+b.dataset.ftdel,1)[0],id=gone&&gone.id;D.wall.pois.forEach(function(p){var f=p.facts||{};if(f.people)f.people=f.people.filter(function(x){return x.t!==id});["style","fn","motif"].forEach(function(k2){if(f[k2])f[k2]=f[k2].filter(function(x){return x!==id})})});
+    (D.wall.zones||[]).forEach(function(z){if(z.motif===id)z.motif=""});Object.keys(D.wall.facts||{}).forEach(function(r){D.wall.facts[r]=D.wall.facts[r].filter(function(x){return x!==id})});
+    (D.wall.medals||[]).forEach(function(m){if(m.value===id)m.value=""})}
+  renderAll(true)},true);

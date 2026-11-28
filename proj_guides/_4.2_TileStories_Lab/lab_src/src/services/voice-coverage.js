@@ -30,8 +30,8 @@ function voiceLines(o){o=o||{};var out=[],seen={},keep={aud:P.profile.audience,t
   finally{P.profile.audience=keep.aud;G.tm=keep.tm}
   return out}
 /* the registry is made again only when what it is made from changed (the words, the tours, the cards, the games' data, the guide's and
-   the guidance's settings, the audiences): the Editor draws the Guide tab often (the self-test's walk at each control) */
-function vsSig(){try{return JSON.stringify([D.wall.langs.list,D.words.tx,D.tour,ui.fullSteps,D.poi.card,D.poi.story,D.guide,D.guidance.items,D.guidance.kinds,D.app.audiences,D.wall.zones,D.wall.games])}catch(e){return String(Math.random())}}
+   the guidance's settings, the audiences, the medals and the places' facts and links: round P10.7f): the Editor draws the Guide tab often (the self-test's walk at each control) */
+function vsSig(){try{return JSON.stringify([D.wall.langs.list,D.words.tx,D.tour,ui.fullSteps,D.poi.card,D.poi.story,D.guide,D.guidance.items,D.guidance.kinds,D.app.audiences,D.wall.zones,D.wall.games,D.wall.medals,D.wall.terms,D.wall.facts,D.wall.pois.map(function(p){return[p.facts,p.links,p.today,p.built,p.ints]})])}catch(e){return String(Math.random())}}
 function vsScript(){var k=vsSig();if(!G.vsMemo||G.vsMemo.k!==k)G.vsMemo={k:k,sc:voiceLines()};return G.vsMemo.sc}
 /* a line recorded in a set: found by what it says in its language */
 function vsCovered(x,set){return!!(set&&set.files&&set.files[voiceKey(x.lang,x.text,x.recipe)])}
@@ -46,7 +46,10 @@ function voiceCoverageIn(setId,lang){var set=voiceSets().filter(function(s){retu
 /* a set visitors may be offered: published (not this computer's private Edge sets), not developer-only (ElevenLabs and Gemini: merge
    plan §5 call 2), and covering every line in every language; the phone's voice is always offered */
 var VOICE_DEV_ONLY={eleven:"ElevenLabs is a developer option (Creator plan credits)",gemini:"Gemini is developer-only (10 requests a day)",edge:"Edge is this computer's only (no licence to publish)"};
-function voiceOfferWhy(s){var c=voiceCoverage(s.id);if(s.private||VOICE_DEV_ONLY[s.provider])return{ok:false,c:c,why:VOICE_DEV_ONLY[s.provider]||"this computer only"};
+/* the sets kept on this computer, never published nor offered (call 161 e: only Ryan · Duarte is rendered and published; the same list as
+   tools/publish.py HOME_ONLY_SETS, tests/test10q checks both) */
+var VOICE_HOME_ONLY=["azure-sonia-raquel"];
+function voiceOfferWhy(s){var c=voiceCoverage(s.id);if(s.private||VOICE_DEV_ONLY[s.provider]||VOICE_HOME_ONLY.indexOf(s.id)>=0)return{ok:false,c:c,why:VOICE_DEV_ONLY[s.provider]||"this computer only"};
   return c.have<c.all?{ok:false,c:c,why:c.have+" of "+c.all+" lines"}:{ok:true,c:c,why:""}}
 function voicesOffered(){var k=vsSig()+"|"+voiceSets().map(function(s){return s.id+":"+Object.keys(s.files||{}).length}).join(",");
   if(!G.vsOffer||G.vsOffer.k!==k)G.vsOffer={k:k,ids:voiceSets().filter(function(s){return voiceOfferWhy(s).ok}).map(function(s){return s.id}).concat(["device"])};return G.vsOffer.ids}

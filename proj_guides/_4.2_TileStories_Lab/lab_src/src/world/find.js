@@ -28,9 +28,9 @@
    State: ui.find (the field now: its host, the words, open, the active row and cell, the loupe), ui.findFilter (cats, sec: lasting while the
    visit's page lives), P.findRecent; the switches are 2.6's (D.app.main.search: suggest, finds, recent, map, filters). Unity (PROPOSED): SearchFieldView (a TextField), SuggestionListView (a ListView of PlaceRowView, rich-text <b>),
    RecentSearches in VisitorProfile, the screen reader through Unity's accessibility hierarchy. */
-ui.find={host:"",q:"",open:false,act:-1,cell:0,items:[],live:"",loupe:null};ui.findSaid={};P.findRecent=[];ui.findFilter={cats:[],ints:[],fates:[],sec:""};ui.findSheet=false;
+ui.find={host:"",q:"",open:false,act:-1,cell:0,items:[],live:"",loupe:null};ui.findSaid={};P.findRecent=[];ui.findFilter={cats:[],ints:[],fates:[],today:[],sec:""};ui.findSheet=false;
 ["find_none","find_recent_empty","main_ask_line","you_empty","find_mean","find_none_filter","find_loupe_hint","find_hint","find_mic","find_mic_listen","find_mic_none","find_det_eye","find_det_show","find_det_shown",
- "find_filters","find_sheet_cats","find_sheet_ints","find_sheet_fates","find_fate_lost","find_fate_damaged","find_fate_survived","find_sheet_show","find_sheet_clear"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
+ "find_filters","find_sheet_cats","find_sheet_ints","find_sheet_fates","find_fate_lost","find_fate_damaged","find_fate_survived","find_sheet_today","find_today_standing","find_sheet_show","find_sheet_clear"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 /* ----- what the field finds ----- */
 /* the kinds 2.6 › Search box › What it finds asks for (without the camera: places only, a section or a detail has no view to turn to) */
 function findKinds(){var w=D.app.main.search.finds;if(!cameraOn())return["place"];return w==="places"?["place"]:w==="all"?["place","section","detail"]:["place","section"]}
@@ -43,10 +43,10 @@ function findRecentOn(){return D.app.main.search.recent!==false&&audienceNow()!=
 function findEntriesNow(){if(LAB.wall!=="lisbon")return(D.wall.wallPois||[]).map(function(p,i){return findEntry({id:p.id,kind:"place",names:findTexts(p.name),order:i,level:1})});
   return findEntriesOf({places:D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())}).map(function(p){return Object.assign({},p,{ints:findInts(p),fate:placeFate(p)})}),cats:D.wall.cats,plane:D.wall.plane,
     sections:wallSections().map(function(s){return{id:s.id,name:s.z.name,x0:s.x0,x1:s.x1}}),finds:(D.wall.zones||[]).filter(function(z){return z.kind==="find"}),terms:termsOf("")})}
-/* a place's interests for the facets (world/visit-time.js placeInterests: its blocks' roll-up), kept while the content and the visitor's
-   options stay as they are (the field asks at every letter) */
+/* a place's interests for the facets (world/visit-time.js placeInterests: its blocks' roll-up and its own picks), kept per place while
+   the content and the visitor's options stay as they are (the field asks at every letter) */
 var FIND_INTS={k:"",v:{}};
-function findInts(p){var k=audienceNow()+"|"+langNow().lang;if(FIND_INTS.k!==k)FIND_INTS={k:k,v:{}};var c=p.card||"";if(!(c in FIND_INTS.v))FIND_INTS.v[c]=placeInterests(p);return FIND_INTS.v[c]}
+function findInts(p){var k=audienceNow()+"|"+langNow().lang;if(FIND_INTS.k!==k)FIND_INTS={k:k,v:{}};var c=p.id||"";if(!(c in FIND_INTS.v))FIND_INTS.v[c]=placeInterests(p);return FIND_INTS.v[c]}
 on("configChanged",function(){FIND_INTS={k:"",v:{}}});
 /* where the visitor stands (the camera's centre along the wall, its section) and what a game hides */
 function findCtx(){var v=LAB.wall==="lisbon"?visitorAlongWall():null,x=v==null?null:v*D.wall.plane.w,s=x==null?null:wallSections().filter(function(z){return x>=z.x0&&x<z.x1})[0],h=firstAnswer("find.hidden");
@@ -60,27 +60,27 @@ function findReset(){var F=ui.find;F.q="";F.open=false;F.act=-1;F.cell=0;F.items
 function findFilterLists(){var f=D.app.main.search.filters||"both";return{cats:f==="both"||f==="cats",sec:f==="both"||f==="sections"}}
 /* the filter now: only the lists offered count (the sheet's interests and fates with the categories; 2.6's Off turns every one off) */
 function findFilterNow(){var o=findFilterLists(),f=ui.findFilter,off=(D.app.main.search.filters||"both")==="off";
-  return{cats:o.cats?(f.cats||[]).slice():[],ints:off?[]:(f.ints||[]).slice(),fates:off?[]:(f.fates||[]).slice(),sec:o.sec?f.sec||"":""}}
-function findFilterOn(){var f=findFilterNow();return f.cats.length>0||f.ints.length>0||f.fates.length>0||!!f.sec}
+  return{cats:o.cats?(f.cats||[]).slice():[],ints:off?[]:(f.ints||[]).slice(),fates:off?[]:(f.fates||[]).slice(),today:off?[]:(f.today||[]).slice(),sec:o.sec?f.sec||"":""}}
+function findFilterOn(){var f=findFilterNow();return f.cats.length>0||f.ints.length>0||f.fates.length>0||f.today.length>0||!!f.sec}
 /* a place's section on the wall (the last one past its end) */
 function findSecOf(p){var cs=wallSections(),s=cs.filter(function(z){return p.pos.x>=z.x0&&p.pos.x<z.x1})[0]||cs[cs.length-1];return s?s.id:""}
 /* the filter lets a place through (world/find-plan.js facetFilter on its categories, main and Also, its interests, its 1755 fate and its
    section): the reader of the wall's markers, the pointers, the mini-map, the search map and Explore's places. Unity (PROPOSED):
    FacetFilterRule */
-function findCatOk(p){if(!p||!findFilterOn())return true;return facetFilter({catKeys:placeCats(p),ints:findInts(p),fate:placeFate(p),sec:findSecOf(p)},findFilterNow())}
+function findCatOk(p){if(!p||!findFilterOn())return true;return facetFilter({catKeys:placeCats(p),ints:findInts(p),fate:placeFate(p),today:p.today,sec:findSecOf(p)},findFilterNow())}
 /* the filter changed: the popup in place (or the chrome, the search closed), the wall's markers dimmed again */
 function findFilterChanged(){if(ui.findSheet)findSheetPaint();if(!findRepaint()){if(ui.view==="main"&&mainOn())mainPaint();else if(ui.view==="explore"&&!ui.findSheet)renderPhone(false)}worldKick();emit("find.filter")}
 /* a category chip pressed (the key; "" is All: every filter off) */
 function findCatToggle(k){findFacetToggle("cats",k)}
 /* a facet's chip pressed (Search's chips, Explore's sheet): its value on or off, the others kept; "" every filter off */
 function findFacetToggle(facet,k){var f=ui.findFilter;FACETS.forEach(function(x){if(x!=="sec"&&!Array.isArray(f[x]))f[x]=[]});if(!k){findFilterReset()}else{var l=f[facet],i=l.indexOf(k);if(i<0)l.push(k);else l.splice(i,1)}findFilterChanged()}
-function findFilterReset(){ui.findFilter={cats:[],ints:[],fates:[],sec:""}}
+function findFilterReset(){ui.findFilter={cats:[],ints:[],fates:[],today:[],sec:""}}
 /* a chapter of the map pressed: its section on, or off when it was on */
 function findSecToggle(id){var f=ui.findFilter;f.sec=f.sec===id?"":id;findFilterChanged()}
 /* the pill's ✕: every filter off */
 function findFilterClear(){findFilterReset();findFilterChanged()}
 /* the filter's words: each chosen category's name, the interests', the fates', then the section's */
-function findFilterNames(){var f=findFilterNow(),out=f.cats.map(function(k){return L(wallCat({category:k}).name)}).concat(f.ints.map(lensName),f.fates.map(function(k){return TXT("find_"+k)}));
+function findFilterNames(){var f=findFilterNow(),out=f.cats.map(function(k){return L(wallCat({category:k}).name)}).concat(f.ints.map(lensName),f.fates.map(function(k){return TXT("find_"+k)}),f.today.map(function(k){return TXT("find_"+k)}));
   if(f.sec){var z=zoneById(f.sec);if(z)out.push(L(z.name))}return out}
 /* the chips under the field (Main AR): All, the section when one is on (its ✕), then each category with its symbol and its count; a chip
    with no place for the typed words greys out, in its place */
@@ -243,7 +243,7 @@ function findHeard(host,text){var F=ui.find,inp=ph.querySelector('.fd[data-fdhos
 ph.addEventListener("click",function(e){var m=e.target.closest&&e.target.closest("[data-fdmic]");if(!m)return;e.stopPropagation();e.preventDefault();findMic(m.dataset.fdmic)},true);
 
 /* ----- the filter sheet (round P10.7e, study _4.7 §6.6, §9; Explore's Filters button): What it is (the categories, main and Also), What you
-   love (the interests the wall's places carry), In the 1755 earthquake (Lost · Damaged · Survived); several at once, each chip with how
+   love (the interests the wall's places carry), In the 1755 earthquake (Lost · Damaged · Survived), Today (Still standing, round P10.7f); several at once, each chip with how
    many places it would show; Show N places, Clear all. The same filter as Search's chips (ui.findFilter, its one reader facetFilter), so
    the wall, the maps and the pointers keep it after the sheet closes. Unity (PROPOSED): FilterSheetView over FacetFilterRule ----- */
 function findSheetHtml(){var E=findEntriesNow(),cx=findCtx(),f=findFilterNow(),q=ui.find.host==="explore"?ui.find.q:"",ok=E.filter(function(e){return e.kind==="place"&&facetFilter(e,f)}).length,
@@ -255,6 +255,7 @@ function findSheetHtml(){var E=findEntriesNow(),cx=findCtx(),f=findFilterNow(),q
     group("find_sheet_cats","cats",D.wall.cats.map(function(c){return{k:c.key,name:L(c.name),icon:c.symbol}}))+
     group("find_sheet_ints","ints",wallInterests().map(function(t){return{k:t.id,name:L(t.name)}}))+
     group("find_sheet_fates","fates",FATES.map(function(k){return{k:k,name:TXT("find_"+k)}}))+
+    group("find_sheet_today","today",TODAYS.map(function(k){return{k:k,name:TXT("find_"+k)}}))+
     '<div class="fd-sheeta">'+compHtml("button",{label:fmt(TXT("find_sheet_show"),fmtNum(ok)),kind:"main",width:"full",attrs:' data-fdsheet="show"'})+
       compHtml("button",{label:TXT("find_sheet_clear"),kind:"soft",width:"full",attrs:' data-fdsheet="clear"'+(findFilterOn()?"":' aria-disabled="true"')})+'</div>'})}
 function findSheetOpen(){ui.findSheet=true;findSheetPaint();emit("find.sheet",true)}

@@ -12,7 +12,7 @@
      (never after the last); the team's stars, one a find the family found together.
    - The quiz rally (G6, round P10.7): which questions a rally asks (per visit length, at a stop), an answer judged on the wall (right, a
      near miss that counts, wrong, nothing), what follows it (Fun's Try again). The timeline sort (G5): a date's era, the deck (one card a
-     stop, Expert's 1755 and Pombaline years), a try judged by eras, its tries. The badges (G7's stamps): the work plan's trigger kinds.
+     stop, Expert's 1755 and Pombaline years), a try judged by eras, its tries. The medals (round P10.7f): one rule each, a facet, a value and a count.
      world/wall-rally.js, world/wall-sort.js and screen/album.js call them. */
 var PUZZLE_FORMS={fun:{n:3,size:56,tol:24,magnet:true},expert:{n:5,size:36,tol:8,magnet:false}};
 /* the form an audience plays (an audience with none plays Fun's) */
@@ -108,9 +108,16 @@ function sortJudge(order){var later=function(a,b){return!sortSameEra(a.era,b.era
 function sortShuffle(deck){var d=(deck||[]).slice(),o=d.filter(function(c,i){return i%2}).concat(d.filter(function(c,i){return!(i%2)}).reverse());if(o.length>1&&sortJudge(o).ok){var t=o[0];o[0]=o[1];o[1]=t}return o}
 /* after a try (tryNo: the tries used): right, again, or the answer shown (SORT_RULES.tries used) */
 function sortNext(ok,tryNo){return ok?"right":tryNo>=SORT_RULES.tries?"answer":"again"}
-/* ----- the stamps (G7's route stamps, round P10.7; Unity PROPOSED: BadgeRule over the badges' triggers) ----- */
-/* the badges a visitor holds, by the work plan's trigger kinds: badges [{id, rule: {type, category | steps | count}}], f {seen: [{id,
-   category, status}] (the places whose card opened), routes: [ids] (the routes completed)} -> ids */
-function badgesEarned(badges,f){f=f||{};var seen=f.seen||[],routes=f.routes||[];return(badges||[]).filter(function(b){var r=b.rule||{};
-  if(r.type==="first_route_completed")return routes.length>=1;if(r.type==="first_visit_of_category")return seen.some(function(p){return p.category===r.category});
-  if(r.type==="first_visit_of_status")return seen.some(function(p){return(r.steps||[]).indexOf(p.status)>=0});if(r.type==="poi_count_threshold")return seen.length>=(+r.count||1);return false}).map(function(b){return b.id})}
+/* ----- the medals (round P10.7f, call 145 b, 147 Q4; study _4.7 §6.8; Unity PROPOSED: MedalRule.Earned(entry, found, places)) ----- */
+/* every medal is one rule, "a facet, a value and a count", over the same facets the suggestions and the filters read: a medal {id, of:
+   "places" | "finds" | "routes", facet, value (none: any place), count (a number, or "all": every place with a card holding the value)}.
+   places [{id, soon, vals: {facet: [values]}}] (world/suggest.js placeFacetVals); a place Coming soon never counts */
+function medalAvail(m,places){if(!m||m.of!=="places")return[];return(places||[]).filter(function(p){return!p.soon&&(!m.facet||((p.vals||{})[m.facet]||[]).indexOf(m.value)>=0)}).map(function(p){return p.id})}
+/* how many a medal needs: its count, or every place that can give it (All) */
+function medalNeed(m,places){return m.count==="all"?medalAvail(m,places).length:Math.max(1,+m.count||1)}
+/* how far a visitor is: {have, need}; got {places: [ids seen: a card opened], finds: [find ids found], routes: [route ids completed]} */
+function medalProgress(m,got,places){got=got||{};var need=medalNeed(m,places),have=0;
+  if(m.of==="places"){var av=medalAvail(m,places);have=(got.places||[]).filter(function(id,i,a){return a.indexOf(id)===i&&av.indexOf(id)>=0}).length}
+  else have=(got[m.of]||[]).length;return{have:have,need:need}}
+/* the medals a visitor holds now -> ids (a medal no place can give is never earned) */
+function medalsEarned(medals,got,places){return(medals||[]).filter(function(m){var p=medalProgress(m,got,places);return p.need>0&&p.have>=p.need&&(m.of!=="places"||medalAvail(m,places).length>0)}).map(function(m){return m.id})}

@@ -32,9 +32,9 @@ function findList(w){var out=[];findTexts(w).forEach(function(s){s.split(",").fo
 /* one entry the finder searches: o {id, kind, names, keys, syns, cats (arrays of texts), at (0..1 along the wall, or null), sec (its
    section's id), level (1 = the most important), order (the wall's order), also (a find tag), n (a section's places), soon, catKeys (a
    place's categories: its main one, then its Also), ints (its interests' ids, _4.7 §6.6), fate (its 1755 fate: lost, damaged, survived
-   or "")}. Each text field is kept folded */
+   or ""), today (round P10.7f: "standing" when it still stands, PLACE_TODAY)}. Each text field is kept folded */
 function findEntry(o){var f=function(a){return(a||[]).map(foldText).map(function(s){return s.replace(/\s+/g," ").trim()}).filter(Boolean)};
-  return{id:o.id,kind:o.kind||"place",also:o.also||"",at:o.at==null?null:o.at,sec:o.sec||"",level:o.level||9,order:o.order||0,n:o.n||0,soon:!!o.soon,catKeys:o.catKeys||[],ints:o.ints||[],fate:o.fate||"",
+  return{id:o.id,kind:o.kind||"place",also:o.also||"",at:o.at==null?null:o.at,sec:o.sec||"",level:o.level||9,order:o.order||0,n:o.n||0,soon:!!o.soon,catKeys:o.catKeys||[],ints:o.ints||[],fate:o.fate||"",today:o.today||"",
     f:{name:f(o.names),key:f(o.keys),syn:f(o.syns),cat:f(o.cats)}}}
 /* the synonym groups of the wall's Terms (a row's words, every one equal for the search) that touch these texts (a group's word is one
    of the texts' words, or a phrase of them): their words */
@@ -48,7 +48,7 @@ function findEntriesOf(src){var W=src.plane&&src.plane.w||1,secs=src.sections||[
     out=[];
   (src.places||[]).forEach(function(p,i){var names=findTexts(p.name),keys=findList(p.keywords),ck=[p.category].concat(p.also||[]).filter(function(k){return!!catOf(k)}),
       cn=[];ck.forEach(function(k){cn=cn.concat(findTexts(catOf(k).name))});
-    out.push(findEntry({id:p.id,kind:"place",names:names,keys:keys,syns:findSynonyms(names.concat(keys),groups),cats:cn,catKeys:ck,ints:p.ints,fate:p.fate,at:p.pos.x/W,sec:secOf(p.pos.x),level:levelRank(p,src.levels),order:i,soon:p.soon}))});
+    out.push(findEntry({id:p.id,kind:"place",names:names,keys:keys,syns:findSynonyms(names.concat(keys),groups),cats:cn,catKeys:ck,ints:p.ints,fate:p.fate,today:p.today,at:p.pos.x/W,sec:secOf(p.pos.x),level:levelRank(p,src.levels),order:i,soon:p.soon}))});
   secs.forEach(function(s,i){out.push(findEntry({id:s.id,kind:"section",names:findTexts(s.name),at:(s.x0+s.x1)/2/W,sec:s.id,level:5,order:i,n:(src.places||[]).filter(function(p){return secOf(p.pos.x)===s.id}).length}))});
   (src.finds||[]).forEach(function(z,i){var x=(z.box.x0+z.box.x1)/2;out.push(findEntry({id:z.id,kind:"detail",also:z.find,names:findTexts(z.name),at:x/W,sec:secOf(x),level:6,order:i}))});
   return out}
@@ -92,10 +92,11 @@ function findMarks(text,q){var t=foldText(text),out=[];findWords(q).forEach(func
 function findRecentAdd(list,item){var k=function(x){return x.id?"id:"+x.id:"q:"+foldText(x.q).trim()},key=k(item);return[item].concat((list||[]).filter(function(x){return k(x)!==key})).slice(0,FIND_RULES.recentKept)}
 /* ----- the facets (round P10.7e, call 145 g; study _4.7 §6.6, §9: Explore's filter sheet, Search's chips, the maps) ----- */
 /* the facets a filter holds, in the sheet's order: categories (a place's main one and its Also), interests (the roll-up of its blocks'),
-   the 1755 fate (Lost · Damaged · Survived, from its condition), the section (a chapter of the map) */
-var FACETS=["cats","ints","fates","sec"],FATES=["fate_lost","fate_damaged","fate_survived"];
-/* a place's values for one facet: cats / ints / fates a list, sec its section's id */
-function facetValues(e,k){return k==="cats"?e.catKeys||[]:k==="ints"?e.ints||[]:k==="fates"?(e.fate?[e.fate]:[]):[e.sec||""]}
+   the 1755 fate (Lost · Damaged · Survived, from its condition), today (Still standing: round P10.7f, _4.7 §6.6), the section (a chapter
+   of the map) */
+var FACETS=["cats","ints","fates","today","sec"],FATES=["fate_lost","fate_damaged","fate_survived"],TODAYS=["today_standing"];
+/* a place's values for one facet: cats / ints / fates / today a list, sec its section's id */
+function facetValues(e,k){return k==="cats"?e.catKeys||[]:k==="ints"?e.ints||[]:k==="fates"?(e.fate?[e.fate]:[]):k==="today"?(e.today==="standing"?["today_standing"]:[]):[e.sec||""]}
 /* the one filter reader: a place (its entry, or any {catKeys, ints, fate, sec}) passes f {cats, ints, fates (lists: any of them), sec (one
    section's id)}: within a facet any chosen value lets it through, across facets every facet that has a choice must (Religious + Lost:
    the churches lost in 1755). No filter, or one with nothing chosen, passes everything. Read by the finder, findCatOk (the wall's markers,
@@ -104,7 +105,7 @@ function facetFilter(e,f){if(!f)return true;for(var i=0;i<FACETS.length;i++){var
     var has=facetValues(e,k);if(!has.some(function(v){return want.indexOf(v)>=0}))return false}return true}
 /* a facet's counts: for each of its values, the places the typed words find (every place when nothing is typed) through the filter with
    that facet left aside (several chips of one facet add up: a place shows if it has any of them); a place counts once per value. ctx
-   {here, sec, hidden, filter}; facet "cats" | "ints" | "fates" */
-function findFacetCounts(E,q,ctx,facet){ctx=ctx||{};var f=Object.assign({cats:[],ints:[],fates:[],sec:""},ctx.filter||{}),c={},hid=ctx.hidden||[];f[facet]=[];
+   {here, sec, hidden, filter}; facet "cats" | "ints" | "fates" | "today" */
+function findFacetCounts(E,q,ctx,facet){ctx=ctx||{};var f=Object.assign({cats:[],ints:[],fates:[],today:[],sec:""},ctx.filter||{}),c={},hid=ctx.hidden||[];f[facet]=[];
   var ps=findWords(q).length?findQuery(E,q,{here:ctx.here,sec:ctx.sec,hidden:hid,kinds:["place"],n:Infinity,filter:f}).rows.map(function(r){return r.e}):(E||[]).filter(function(e){return e.kind==="place"&&hid.indexOf(e.id)<0&&facetFilter(e,f)});
   ps.forEach(function(e){facetValues(e,facet).forEach(function(k){c[k]=(c[k]||0)+1})});return c}

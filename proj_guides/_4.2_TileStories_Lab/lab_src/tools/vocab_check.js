@@ -19,8 +19,8 @@ const OTHER = [['card/states.js', 'lost', 'the card state Wall not found: the ca
   ['screen/main.js', 'lost', "the minimap's At: shown while the wall is lost (App › Screens › Main AR screen), not the condition"],
   ['world/wall-strip.js', 'lost', "the minimap's At, read where the mini-map is drawn (one element with the wall strip), not the condition"],
   ['world/look-away.js', 'lost', 'the look-away state Lost: tracking lost while the phone still points (LookAwayRule, call 106 c), not the condition']];
-// the fields that hold a row's key: a pick, never a copy
-const PICKS = /^(category|status|step|steps|level)$/;
+// the fields that hold a row's key: a pick, never a copy (value: a medal's rule picks a facet's value, round P10.7f)
+const PICKS = /^(category|status|step|steps|level|value)$/;
 
 // the lists, read by running their home in a sandbox (its tables only need T)
 const box = { D: { wall: {} }, ui: {}, T: (en, pt) => ({ en, pt }) };

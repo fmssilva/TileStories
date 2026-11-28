@@ -2,8 +2,11 @@
 // Settings (editor/guide-voice.js's Voice and guide, editor/app-tab.js's App › Settings, world/guide-button.js's Settings › The guide,
 // phone/settings.js's Forget), VOICE_MAP.md §5.3:
 // [editor] Guide › 1 · The mascot › Voice and guide: its rows in order, every label read whole (none cut), each row with a key has its ▸,
-//   Coverage's ▸ on Coverage's own line, Offered to visitors names each set, the music under the voice;
-// [set] an Editor change of the voice set (a real pick) reaches the phone (the line's voice, Settings' voices) and Undo returns it;
+//   Coverage's ▸ on Coverage's own line, Offered to visitors names each set (round P10.7f, call 161 e: one published Azure set, Ryan ·
+//   Duarte, offered once every line is rendered; Sonia · Raquel "this computer only", the page's list the same as tools/publish.py
+//   HOME_ONLY_SETS), the music under the voice;
+// [set] an Editor change of the voice set (a real pick of a complete stand-in set: a set covering every line under other voices, as
+//   test9x's stand-in: a file for every recorded line) reaches the phone (the line's voice, Settings' voices) and Undo returns it;
 // [offer] App › Settings › The voice Off (a real click): Settings › The guide shows no voices and a visitor's own voice gives way to the
 //   author's; Undo: offered again; The visitor may change the language Off: no Language in Settings; Undo;
 // [mascot] App › Settings › The mascot On: Settings › The guide offers it; Off there (a real tap): no mascot on the card, the ✦ alone;
@@ -43,25 +46,33 @@ const url = labUrl('#probe');
   const cov = await R('var c=ed.querySelector(".vscov"),b=ed.querySelector("[data-vsdemo]"),l=[].filter.call(ed.querySelectorAll(\'[data-fo="gt:voice"] .row > label\'),function(x){return x.textContent==="Coverage"})[0];var rc=c.getBoundingClientRect(),rb=b.getBoundingClientRect(),rl=l.getBoundingClientRect();[Math.round(rb.top-rc.top),Math.round(rb.left-rc.right),Math.round(rl.top-rc.top)]');
   ok('[editor] Coverage\'s ▸ sits on Coverage\'s own line, beside its count, the label level with it', Math.abs(cov[0]) <= 8 && cov[1] >= -2 && cov[1] < 40 && Math.abs(cov[2]) <= 8, cov);
   const off = await R('(ed.querySelector(".gvoffer")||{}).textContent||""');
-  ok('[editor] Offered to visitors names each set: Ryan · Duarte and Sonia · Raquel offered, the phone\'s voice always', /Ryan · Duarte: offered/.test(off) && /Sonia · Raquel: offered/.test(off) && /phone's voice: always offered/.test(off), off);
+  const homeOnly = (/HOME_ONLY_SETS = \{([^}]*)\}/.exec(fs.readFileSync(path.join(__dirname, '..', 'tools', 'publish.py'), 'utf8')) || [, ''])[1].replace(/['\s]/g, '').split(',').filter(Boolean).sort().join();
+  const pageHome = await R('VOICE_HOME_ONLY.slice().sort().join()');
+  ok('[editor] Offered to visitors names each set: Ryan · Duarte offered, Sonia · Raquel this computer only (the page\'s list is publish.py\'s: ' + homeOnly + '), the phone\'s voice always',
+    /Ryan · Duarte: offered/.test(off) && /Sonia · Raquel: not offered \(this computer only\)/.test(off) && /phone's voice: always offered/.test(off) && homeOnly === 'azure-sonia-raquel' && pageHome === homeOnly, [off, homeOnly, pageHome]);
+  // the complete stand-in set ([set], [offer]): a file for every recorded line of the registry (so it is complete whatever is rendered
+  // yet), under other voices; Ryan · Duarte's own recordings stand in for the sound
+  await R('var rd=voiceSets().filter(function(s){return s.id==="azure-ryan-duarte"})[0],fl={};voiceLines().forEach(function(x){if(x.how==="live")return;var k=voiceKey(x.lang,x.text,x.recipe);fl[k]=rd.files[k]||{src:"x.mp3",text:x.text,lang:x.lang,words:[]}});' +
+    'var zz={id:"zz-full",provider:"azure",label:"Azure Neural · en-GB-Zed / pt-PT-Zoe",voices:{en:"en-GB-ZedNeural",pt:"pt-PT-ZoeNeural"},files:fl,url:rd.url};window.VOICESETS.push(zz);G.vsOffer=null;G.vsMemo=null;renderEditor();""'); await W(300);
 
   // ---------- [set] ----------
-  await p.locator('[data-fo="gt:voice"] [data-sel="@D.guide.voice.set"]').first().selectOption('azure-sonia-raquel'); await W(300);
+  await p.locator('[data-fo="gt:voice"] [data-sel="@D.guide.voice.set"]').first().selectOption('zz-full'); await W(300);
   const s1 = await R('[D.guide.voice.set,voicePlan("line").label,undoCan?undoCan().undo:null]');
   await R('setOverlay("settings",true);renderPhone(true);""'); const sv = await R('var b=ph.querySelector(\'.vvoice [aria-checked="true"]\');b&&b.textContent');
   await R('closeOverlays();renderPhone(true);""'); await tap('#undo');
   const s2 = await R('[D.guide.voice.set,voicePlan("line").label]');
-  ok('[set] The voice set to Sonia · Raquel (a real pick): the line\'s voice Sonia · Raquel, Settings\' voice pressed; Undo: Ryan · Duarte', s1[0] === 'azure-sonia-raquel' && /Sonia/.test(s1[1]) && /Sonia/.test(sv || '') && s2[0] === 'azure-ryan-duarte' && /Ryan/.test(s2[1]), [s1, sv, s2]);
+  ok('[set] The voice set to the stand-in Zed · Zoe (a real pick): the line\'s voice Zed, Settings\' voice pressed; Undo: Ryan · Duarte', s1[0] === 'zz-full' && /Zed/.test(s1[1]) && /Zed/.test(sv || '') && s2[0] === 'azure-ryan-duarte' && /Ryan/.test(s2[1]), [s1, sv, s2]);
 
   // ---------- [offer] ----------
   // the voice's "Visitor may change it" sits in 7.1 under The voice (P6.4: Settings' switches in their elements)
-  await R('P.guide.voice="azure-sonia-raquel";ui.tab="guide";ui.op={s7mascot:true,"gt:voice":true};renderEditor();""');
+  await R('P.guide.voice="zz-full";ui.tab="guide";ui.op={s7mascot:true,"gt:voice":true};renderEditor();""');
   const o0 = await R('voicePlan("line").set');
   await tap('[data-set="@D.app.settings.guide.voice"][data-v="false"]');
   await R('setOverlay("settings",true);renderPhone(true);""'); const o1 = await R('[D.app.settings.guide.voice,!ph.querySelector(".vvoice"),voicePlan("line").set]');
   await R('closeOverlays();renderPhone(true);""'); await tap('#undo'); await R('setOverlay("settings",true);renderPhone(true);""');
   const o2 = await R('[D.app.settings.guide.voice,!!ph.querySelector(".vvoice"),voicePlan("line").set]');
-  ok('[offer] App › Settings › The voice Off (a real click): no voices in Settings, the visitor\'s Sonia · Raquel gives way to the author\'s Ryan · Duarte; Undo: offered, the visitor\'s again', o0 === 'azure-sonia-raquel' && o1[0] === false && o1[1] && o1[2] === 'azure-ryan-duarte' && o2[0] === true && o2[1] && o2[2] === 'azure-sonia-raquel', [o0, o1, o2]);
+  ok('[offer] App › Settings › The voice Off (a real click): no voices in Settings, the visitor\'s stand-in Zed · Zoe gives way to the author\'s Ryan · Duarte; Undo: offered, the visitor\'s again', o0 === 'zz-full' && o1[0] === false && o1[1] && o1[2] === 'azure-ryan-duarte' && o2[0] === true && o2[1] && o2[2] === 'zz-full', [o0, o1, o2]);
+  await R('window.VOICESETS=window.VOICESETS.filter(function(x){return x.id!=="zz-full"});G.vsOffer=null;""');
   await R('closeOverlays();P.guide={mute:true};renderAll(true);""');
   await R('ui.tab="words";ui.op={w1:true};renderEditor();""');   // the language's "Visitor may change it" sits in 8.1 Languages (P6.4)
   await tap('[data-set="@D.app.settings.language"][data-v="false"]'); await R('setOverlay("settings",true);renderPhone(true);""');

@@ -97,8 +97,8 @@ const { chromium, labUrl } = require('./pw');
   // P10.5 (G7, call 118 b): Expert has no stickers (You says Places seen): the sticker is checked for Fun
   await prof('playful', 'light'); await home(); await R('P.found=[];P.profile.audience="fun";emit("profileChanged","audience");""'); await R('tapOpen("castle_hill");""'); await W(500);
   await click('.tapc [data-tapact="card"]'); await W(400);
-  // round P10.7 (G7): P.found also holds the visitor's stamps (route:, badge:; Castle hill earns Royal Power): the places are compared
-  const a1 = await J('[P.found.filter(function(x){return!/^(route|badge):/.test(x)}),ui.view,ui.stop,!!ph.querySelector(".al-cel"),albumOn()]');
+  // round P10.7 (G7): P.found also holds the visitor's stamps (route:, medal:; Castle hill earns Royal Power): the places are compared
+  const a1 = await J('[P.found.filter(function(x){return!/^(route|medal):/.test(x)}),ui.view,ui.stop,!!ph.querySelector(".al-cel"),albumOn()]');
   ok('[album] in Playful, a real click on Story opens the card and counts the place found; the sticker shows', a1[0].join() === 'castle_hill' && a1[1] === 'main' && a1[2] !== 'closed' && a1[3] && a1[4], a1);
   await R('sheetTo("closed");goScreen("album");renderPhone(false);""'); await W(400);
   // P10.5 (call 118 b, Q6 a): the album's sets are the wall's sections; Castle hill is in the second (At the castle's feet, call 137 a)

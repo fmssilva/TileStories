@@ -5,7 +5,8 @@
      as its time left). Digits or the number words up to an hour, EN and PT, accents folded (world/find-plan.js foldText). The minutes are
      only a target: the visitor's time panel takes the nearest notch (route-plan.js routeNotchFor), nothing is cut for it.
    - The places for a list (askPlaces): the places a story can be told at, the nearest the view's middle first (the ones in view, then
-     the nearest along the wall), at most ASK_RULES.listMax (the agent's pick) or ASK_RULES.offline (the offline route chip's); the planner orders them later (Go), never this rule (the Rijksmuseum principle: the visitor or the agent picks
+     the nearest along the wall), at most ASK_RULES.listMax (the agent's pick); the offline route chip's fill to the minutes asked (askFill,
+     at most ASK_RULES.listMax; ASK_RULES.offline with no minutes); the planner orders them later (Go), never this rule (the Rijksmuseum principle: the visitor or the agent picks
      what, the planner picks the order). */
 var ASK_RULES={listMax:5,offline:3,minMin:1,maxMin:240};
 /* number words, folded (EN, PT), up to an hour */
@@ -25,3 +26,8 @@ function askMinutes(q){var t=" "+foldText(q).replace(/\s+/g," ").trim()+" ",min=
   return{min:Math.round(min),more:/ (more|another|extra|left|mais|outros|outras|restam|resta) /.test(t)}}
 /* the places for a list: view [{id, d (from the view's middle, px), ok (a story can be told there)}], at most max (ASK_RULES.listMax) */
 function askPlaces(view,max){return(view||[]).filter(function(v){return v.ok}).slice().sort(function(a,b){return a.d-b.d}).slice(0,max==null?ASK_RULES.listMax:max).map(function(v){return v.id})}
+/* the places for a time asked (round P10.7f, P10.7e's default, call 162): the nearest places a story can be told at, added one by one
+   until their Normal times reach the minutes asked, at most ASK_RULES.listMax; with no minutes, ASK_RULES.offline of them. secs(id): a
+   place's Normal time in seconds */
+function askFill(view,min,secs,max){var ids=askPlaces(view,max==null?ASK_RULES.listMax:max);if(!(min>0))return ids.slice(0,ASK_RULES.offline);var out=[],t=0;
+  for(var i=0;i<ids.length&&t<min*60;i++){out.push(ids[i]);t+=+secs(ids[i])||0}return out}

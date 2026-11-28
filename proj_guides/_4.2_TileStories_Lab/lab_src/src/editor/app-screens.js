@@ -24,14 +24,10 @@ edPart("ap:album",function(){var A="D.app.album";return fo("ap:album",'Album <sp
     row("Album",pseg(A+".on",["playful","all","off"],["Playful only","Every style","Off"]),"Where the album shows: You's row, the bar's Album button, the sticker. Playful only (the default, call 14): for the Playful style.")+
     row("Sticker when a place is found",pseg(A+".sticker",["true","false"],["On","Off"]),"A small card at the top for a moment: “New sticker! You found …” and the set's count, with the success feedback.",true)+
     rowRo("Sets",albumSets().map(function(x){return L(x.s.name)+" ("+x.items.length+")"}).join(" · "),"The album's sets are the wall's sections (Places › Zones, automatic): each set holds its section's places and finds. A completed set offers Hear the set's story (the section's story, edited on its zone).")+
-    /* round P10.7 (G7): the stamps, the album's first panel: each route's (automatic) and each badge's (in place: its name; its rule a
-       code declaration of the work plan's trigger kinds) */
+    /* round P10.7 (G7): the stamps, the album's first panel: each route's (automatic), then the wall's medals (round P10.7f: their home is
+       Experiences › 6.2 › Medals, shown here passively) */
     rowRo("Route stamps",D.wall.routes.map(function(r){return fmt(TXT("stamp_route"),L(r.name))}).join(" · "),"A route walked to its end gives its stamp (Experiences › 6.1, automatic: one a route). Expert sees the stamps as a plain count in You, no stickers.")+
-    note("Badges: each a stamp the visitor earns by what they do (the work plan's badges), opened: its name and its rule.")+
-    (D.wall.badges||[]).map(function(b,i){var r=b.rule||{},rl=r.type==="first_route_completed"?"the first route walked to its end":r.type==="first_visit_of_category"?"the first place of the category "+L(wallCat({category:r.category}).name)+" seen":
-      r.type==="first_visit_of_status"?"the first place seen whose condition is "+(r.steps||[]).map(function(k){var c=conditionStep(k);return c?L(c.row.name):k}).join(" or "):r.type==="poi_count_threshold"?r.count+" places seen":r.type;
-      return fo("ab:"+b.id,esc(L(b.name))+' <span class="sub">· '+esc(rl)+'</span>',null,function(){return row("Its name",kWords(b.name,function(l){return'aria-label="'+esc("The badge's name ("+langNameEn(l)+")")+'"'}),"The stamp's name in the album and on the sticker, in the scope bar's language.")+
-        rowRo("Earned by",rl,"The work plan's trigger kinds (first route completed, first of a category, first of a condition, a count of places): a code declaration (BadgeRule, PROPOSED). Earned once, kept on the phone.")},3)}).join("")+ownbar("ap:album")+ownPanels("ap:album")},2)});
+    refRow("Medals",fmtNum((D.wall.medals||[]).length)+" medals, and a medal for each of the album's sets",'data-gonode="6.2|game:medals"',"Edit in Experiences › Games › Medals","The medals are the wall's (round P10.7f): each one rule, a facet, a value and a count, edited in place in Experiences › 6.2 › Medals; the album shows them on its first panel.")+ownbar("ap:album")+ownPanels("ap:album")},2)});
 /* Show Start and the sticker change what happens (at a launch, at a find), not a drawing: behaviour for the self-test; their demos show them */
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.start\\.on$|D\\.app\\.album\\.sticker$|"));
 /* each row's demo: the screen it changes */

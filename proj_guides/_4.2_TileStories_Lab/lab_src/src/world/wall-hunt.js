@@ -169,9 +169,10 @@ edPart("exp:gamerules",function(){return fo("exp:gamerules",'Games <span class="
 
 /* ----- the Editor: Experiences › 6.2 Games (a list node: the automatic hunt first) ----- */
 /* round P10.6: the games are of several kinds; each kind's module registers its line and its rows (GAME_EDIT), the open game is current */
-var GAME_EDIT={};ui.game=null;
-function gameCur(){return D.wall.games.filter(function(g){return g.id===ui.game})[0]||D.wall.games[0]||null}
-edList("exp:games",function(){var cur=gameCur();return D.wall.games.map(function(g){var e=GAME_EDIT[g.kind],s=e?e.line(g):{sub:"",count:""};return{fo:"game:"+g.id,title:L(g.name),sub:s.sub,count:s.count,cur:!!cur&&g.id===cur.id}})});
+/* round P10.7f: the list's last item is the album's Medals (screen/album.js GAME_MEDALS: not a game, the prizes the games give) */
+var GAME_EDIT={medals:{line:function(){return medalsLine()},rows:function(){return medalsRows()}}};ui.game=null;
+function gameCur(){var id=ui.game;if(ui.op["game:medals"]&&id!=="medals"&&!ui.op["game:"+id])id="medals";if(id==="medals")return GAME_MEDALS;return D.wall.games.filter(function(g){return g.id===id})[0]||D.wall.games[0]||null}
+edList("exp:games",function(){var cur=gameCur();return D.wall.games.concat([GAME_MEDALS]).map(function(g){var e=GAME_EDIT[g.kind],s=e?e.line(g):{sub:"",count:""};return{fo:"game:"+g.id,title:L(g.name),sub:s.sub,count:s.count,cur:!!cur&&g.id===cur.id}})});
 ed.addEventListener("toggle",function(e){var d=e.target,id=d.dataset&&d.dataset.fo;if(!id||id.indexOf("game:")!==0||!d.open||edQuiet(d))return;var gid=id.slice(5);
   Object.keys(ui.op).forEach(function(k){if(k.indexOf("game:")===0&&k!==id)ui.op[k]=false});ui.op[id]=true;if(gameCur()&&gid===gameCur().id)return;ui.game=gid;renderAll(false)},true);
 edPart("exp:game",function(){var g=gameCur();if(!g)return"";var e=GAME_EDIT[g.kind];return e?e.rows(g):""});

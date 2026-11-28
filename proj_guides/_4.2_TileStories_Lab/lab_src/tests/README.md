@@ -1130,3 +1130,16 @@ What each test file in this folder checks, by the modules it covers. How to run 
   `findFacetCounts`), test13n [filter]; test11y [explore] (the places grouped by section), test12v's tap (Tours scrolled into view), test13l [voice] (22
   search lines), test13t [lines] ("Let the guide order it"), test8t (the agent's `list_add`, its ten words) and test8u (`list_add`; the
   console's scenes counted to 115).
+- **The facets, the graph and the medals** (`world/suggest-graph`, `world/suggest`, `world/suggest-scenes`, `world/game-plan` the medals,
+  `screen/album` `D.wall.medals`, `card/terms` the facet kinds, `world/places` the demo facts, round P10.7f, calls 145 b, e, g): `tests/test13w.js`
+  (Node, 1 s) runs the graph on the study's fixtures (`s47/graph.js`: the seven places, their demo facets, the two own links): a value's
+  specificity (1.00 / 0.68 / 0.45), the 9 proposed edges of the 17 pairs sharing a facet, the five with a card at 0.98, 0.97, 0.94, 0.72,
+  0.55 with their reasons and tiers, the gate's years hidden (0.98 -> 0.97), a hidden pair struck through and never back, each place's top
+  3, the dots, Fun's confidences, and the eleven medals' coverage on the Lab's real `D.wall.medals` (MUTATE: spec, noisyor, threshold, top,
+  hidden, medal). `tests/test13x.js` (about 45 s) clicks on the page: the console's `sg_graph` and `md_lost`; the page's graph; Its facts'
+  Filippo Terzi on the castle proposing the twin church with its line (one Undo step); Explore's Still standing; 8.2's facet kinds and
+  + Add; 6.2 › Medals' How many and its check; a block's Facts draft accepted; the Related block's Linked source (MUTATE: confirm, hide,
+  facts, today, medal). Moved to the new model: test13u [fate] (Ruin reads Lost), test13v [ask] (the chip fills its 20 minutes, at most 5),
+  test13i ([badges] now test13w [medals]; its places regex reads an Also), test11y and test13j (the medal stamps, 6.2's Medals item, 1.3's
+  reference), test9v [nearby] (the picks are the palace's Linked places), test10q [editor] [set] [offer] (one published Azure set: Ryan ·
+  Duarte offered, Sonia · Raquel this computer only; the pick on a complete stand-in set).

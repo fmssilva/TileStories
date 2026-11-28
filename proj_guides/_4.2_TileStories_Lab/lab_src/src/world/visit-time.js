@@ -42,10 +42,13 @@ function cardMoreOpen(ctx){var nx=cardMoreNext(ctx);if(nx!=null)ui.cardMore[card
 function vtSteps(card,place,ctx){return rtInfos(card,place,Object.assign({},ctx||scopeNow(),{length:"deep"}))}
 /* a place's three references and its minimum (s), its own telling only (no frame): {min, quick, classic, deep, n} */
 function vtPlaceTimes(card,place,ctx){var u=routeUnits(vtSteps(card,place,ctx),place.id,0),o=routeFillOrder(u,{});return routeLevelTimes(o,0,DEPTH_LEVELS)}
-/* a place's interests: the roll-up of its blocks' and steps' interests, by their seconds (_4.7 §6.6) */
-function placeInterests(p){if(!p||!p.card||!POINTS[p.card])return[];var pt=pointOf(p.card),items=[];
-  rtStepsOf(p.card).forEach(function(st){var it=rtItem(st,pt),tg=(st.topics||[]).concat(it?D.wall.tags[(/^b:/.test(st.ref)?"b:":"r:")+it.id]||[]:[]);if(tg.length)items.push({interests:tg,secs:rtSecs(rtText(st,pt))})});
-  return interestRollup(items).map(function(x){return x.id})}
+/* a place's interests (_4.7 §6.6, §4.10 note 4): the roll-up of its blocks' and steps' interests, by their seconds, then its own picks
+   (Places › 3.3.1 Its facts: a place with no blocks yet, or a theme no block carries; each counts as one block). A stand-in place (its
+   card is another point's: the Lab's castle shows the palace's card, the churches and the gate the square's, the Torreão's and the
+   river's) rolls up nothing: only a place its card's point stands on really tells that card's blocks */
+function placeInterests(p){if(!p)return[];var items=[],tells=!!(p.card&&POINTS[p.card]&&pointPlace(p.card)===p);
+  if(tells){var pt=pointOf(p.card);rtStepsOf(p.card).forEach(function(st){var it=rtItem(st,pt),tg=(st.topics||[]).concat(it?D.wall.tags[(/^b:/.test(st.ref)?"b:":"r:")+it.id]||[]:[]);if(tg.length)items.push({interests:tg,secs:rtSecs(rtText(st,pt))})})}
+  var out=interestRollup(items).map(function(x){return x.id});(p.ints||[]).forEach(function(i){if(out.indexOf(i)<0)out.push(i)});return out}
 /* the wall tour's three references in minutes, for the start's question and Settings (about, at least 1) */
 function vtLevelMins(){var r=D.wall.routes&&D.wall.routes[0];if(!r||LAB.wall!=="lisbon"&&!rtStops(r).length)return{quick:1,classic:1,deep:1};var lv=rtPlan(r,{level:"classic"}).levels;
   return{quick:rtMin(lv.quick),classic:rtMin(lv.classic),deep:rtMin(lv.deep)}}

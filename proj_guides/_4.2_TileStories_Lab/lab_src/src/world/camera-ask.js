@@ -1,6 +1,6 @@
 /* Ask about the view: the points in view as text, the middle one, the model's tools to light points and fill My list, a treasure hunt
    (camLayer, camSay, camAsk). Round P10.7e (study _4.6 S9, _4.6.1 §9): "Make me a route" fills My list, never a route of its own: the
-   places in view (world/ask-plan.js askPlaces) are offered with one chip, "Add 3 places to my list?" (the agent's list_add, its policy
+   places in view (world/ask-plan.js askPlaces; offline askFill, round P10.7f) are offered with one chip, "Add N places to my list?" (the agent's list_add, its policy
    Suggest; offline, the route chip), then Go, where the planner orders them (world/route-mine.js); a time asked ("a 20-minute route",
    "only 30 more minutes", askMinutes) sets the visitor's time to its nearest notch (world/time-panel.js vtTargetNear), before Go for My
    list, during a route for its time left; nothing is cut for it. State: G.cam.offer {ids, min, added} (the chip shown). */
@@ -52,9 +52,10 @@ function camOffline(kind){var v=camView(),Pl=v.pois;if(!Pl.length)return TXT("ca
   if(kind==="kids"){var h=camHuntPick(Pl);G.cam.hunt=h.id;G.cam.lit=[];return nameIn(TXT("cam_hunt"),"{0}",h.name)}
   return""}
 /* ----- Ask fills My list (round P10.7e) ----- */
-/* the offer (offline): the places nearest the view a story can be told at (askPlaces, ASK_RULES.offline of them), lit, and the line before
-   the chip; min: the minutes asked */
-function camListOffer(min){var ids=askPlaces(camPlacesNear(),ASK_RULES.offline);if(!ids.length){G.cam.offer=null;return TXT("cam_none")}
+/* the offer (offline): the places nearest the view a story can be told at, added until their Normal times reach the minutes asked (round
+   P10.7f: askFill, at most ASK_RULES.listMax; no minutes: ASK_RULES.offline of them), lit, and the line before the chip; min: the minutes */
+function camPlaceSecs(id){var p=placeById(id);if(!p||!p.card)return 0;try{return vtPlaceTimes(p.card,p).classic||0}catch(e){return 0}}
+function camListOffer(min){var ids=askFill(camPlacesNear(),min,camPlaceSecs);if(!ids.length){G.cam.offer=null;return TXT("cam_none")}
   G.cam.offer={ids:ids,min:min||null,added:false};camLight(ids);return camListLine(ids.length,min)}
 /* the line before the offer: how many places (one: its own words, never "1 places"), and the minutes asked */
 function camListLine(n,min){var one=n===1?"_one":"";return min?fmt(TXT("ask_list_time"+one),fmtNum(n),fmtNum(min)):fmt(TXT("ask_list_line"+one),fmtNum(n))}

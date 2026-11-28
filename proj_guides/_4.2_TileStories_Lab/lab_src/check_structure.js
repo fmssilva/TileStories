@@ -27,8 +27,9 @@
 //              more than once, and the agent's find not running findQuery
 //   removed - round P10.7e (study _4.6 §5.2, _4.6.1 §9): what the search and the visit's time merged away, by its name (identifiers, a
 //              member's name and string literals; comments not counted): G.cam.route (Ask's numbered route), mainLenses, xpMatch,
-//              routeStopTrim, routeFit, routeLate, ROUTE_PACE, rt_drop (its word), make_route (the agent's tool, now list_add); and one
-//              filter reader: facetFilter declared once, in world/find-plan.js
+//              routeStopTrim, routeFit, routeLate, ROUTE_PACE, rt_drop (its word), make_route (the agent's tool, now list_add); round
+//              P10.7f's migrations: D.guide.tePicks (tePicks) and KWORDS.related.hand (now the places' Linked places), D.wall.badges and
+//              badgesEarned (now D.wall.medals, medalsEarned); and one filter reader: facetFilter declared once, in world/find-plan.js
 // and one rule: no module or style is named after a version (v3.js, v8b.css...), so the layers cannot come back.
 //   lookReads - a look's values read outside the effects foundation (merge P4.0): motionById / effectById called, or D.blocks.motions /
 //              D.blocks.effects read, in a module other than core/effects.js (the resolver), core/catalogues.js and core/state.js (where
@@ -165,13 +166,16 @@ const OLD_FINDERS = ['mainResults', 'mainResultsHtml', 'xpMatch', 'xpPlaceRows']
 [['findQuery', 'src/world/find-plan.js'], ['placeRow', 'src/world/places.js']].forEach(([f, home]) => { const d = (fn[f] || { def: [] }).def; if (d.length !== 1 || d[0] !== home) oldFinders.push(f + ' declared in ' + (d.join(', ') || 'no module') + ' (its home: ' + home + ')') });
 { const tools = fs.readFileSync(path.join(D, 'src/agent/tools.js'), 'utf8'), a = tools.indexOf('add("find",'), b = tools.indexOf('add("show_links",', a); if (a < 0 || b < 0 || tools.slice(a, b).indexOf('findQuery(') < 0) oldFinders.push('src/agent/tools.js: the agent\'s find does not run findQuery') }
 // round P10.7e: the names the merge removed (identifiers, members, string literals), and the one facet reader at its home
-const REMOVED = ['mainLenses', 'xpMatch', 'routeStopTrim', 'routeFit', 'routeLate', 'ROUTE_PACE', 'rt_drop', 'make_route'], removed = [];
+// round P10.7f (study _4.7 §4.3, §6.8): the old pick fields migrated to the places' links, the badges to the medals
+const REMOVED = ['mainLenses', 'xpMatch', 'routeStopTrim', 'routeFit', 'routeLate', 'ROUTE_PACE', 'rt_drop', 'make_route', 'tePicks', 'badgesEarned'], removed = [];
 (function walk(n) {
   if (!n || typeof n.type !== 'string') return;
   if (n.type === 'Identifier' && REMOVED.includes(n.name)) removed.push(owner(n.start) + ': ' + n.name);
   if (n.type === 'Literal' && typeof n.value === 'string' && REMOVED.includes(n.value)) removed.push(owner(n.start) + ': "' + n.value + '"');
   if (n.type === 'MemberExpression' && !n.computed && n.property.name === 'route' && mpath(n) === 'G.cam.route') removed.push(owner(n.start) + ': G.cam.route');
   if (n.type === 'Property' && n.key && (n.key.name === 'make_route' || n.key.value === 'make_route')) removed.push(owner(n.start) + ': make_route (a key)');
+  if (n.type === 'MemberExpression' && !n.computed && n.property.name === 'badges' && mpath(n) === 'D.wall.badges') removed.push(owner(n.start) + ': D.wall.badges');
+  if (n.type === 'Property' && n.key && (n.key.name === 'related' || n.key.value === 'related') && n.value && n.value.type === 'ObjectExpression' && n.value.properties.some(q => q.key && (q.key.name === 'hand' || q.key.value === 'hand'))) removed.push(owner(n.start) + ': KWORDS.related.hand');
   for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v.type === 'string') walk(v) }
 })(ast);
 { const d = (fn.facetFilter || { def: [] }).def; if (d.length !== 1 || d[0] !== 'src/world/find-plan.js') removed.push('facetFilter declared in ' + (d.join(', ') || 'no module') + ' (its home: src/world/find-plan.js)') }

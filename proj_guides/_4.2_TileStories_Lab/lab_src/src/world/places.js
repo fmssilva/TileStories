@@ -50,10 +50,16 @@ D.wall.conditions=[{key:"intact",name:T("Intact","Intacto"),line:"full",badge:"c
 function conditionStep(key){var C=D.wall.conditions,i=C.map(function(c){return c.key}).indexOf(key);if(i<0)return null;
   var li=Math.max(0,OUTLINE_LINES.map(function(l){return l.key}).indexOf(C[i].line)),ci=CONDITION_COLOURS.map(function(c){return c.key}).indexOf(C[i].colour);
   return{row:C[i],i:i,n:C.length,line:OUTLINE_LINES[li],level:li+1,colour:(CONDITION_COLOURS[ci<0?Math.min(i,CONDITION_COLOURS.length-1):ci]).key}}
-/* a place's 1755 fate (round P10.7e; study _4.7 §4.1 F5, §6.6: Explore's filter sheet): read from its condition (2.4), never a field of
-   its own: the scale's first step Survived, its last Lost, every step between Damaged; a place with no condition has no fate ("").
-   Unity (PROPOSED): FacetRules.Fate(ConditionScale, step) */
-function placeFate(p){var c=p&&p.status?conditionStep(p.status):null;if(!c)return"";return c.i===0?"fate_survived":c.i===c.n-1?"fate_lost":"fate_damaged"}
+/* a place's 1755 fate (round P10.7e; study _4.7 §4.1 F5, §6.6: Explore's filter sheet, the suggestions, the medals): read from its
+   condition (2.4), never a field of its own: the scale's first step Survived; the steps past its middle Lost (P10.7e's default, call 162:
+   a ruin reads as lost, on the Lab's five steps Ruin and Lost); every step between Damaged (Altered, Damaged); a place with no condition
+   has no fate (""). Unity (PROPOSED): FacetRules.Fate(ConditionScale, step) */
+function placeFate(p){var c=p&&p.status?conditionStep(p.status):null;if(!c)return"";return c.i===0?"fate_survived":c.i>(c.n-1)/2?"fate_lost":"fate_damaged"}
+/* a place's Today (round P10.7f, call 145 g; _4.7 §4.1 F6): is it still standing in the city? A closed list in code (Standing · In part ·
+   Gone, "" not set); Explore's filter sheet offers Still standing, the medals and the suggestions read it. Unity: POIData.today */
+var PLACE_TODAY=[["standing","Standing"],["part","In part"],["gone","Gone"]];
+/* a facet pick's roles for a person (People: Built it · Ordered it · Lived here · In its story; the line Azu says follows the role) */
+var PLACE_ROLES=[["built","Built it"],["ordered","Ordered it"],["lived","Lived here"],["story","In its story"]];
 /* the hierarchy levels (Marker Config › 2.2): what shows at rest (point, region, label) and each level's look picks ("" = the wall's
    default pick, D.effects.picks), the reveal's delay in s, and its Priority (round P10.7t, call 145 d; _2.3 §2-§3; study _4.6.1 V3): an
    explicit 1-based rank, 1 the most important, never the row's position (reordering the table changes nothing); ties are legal; 0 or less
@@ -82,6 +88,13 @@ function wallKnot(x,y,corner,radius){return{x:x,y:y,corner:corner||"",radius:rad
 /* a place's keywords (round P10.7b, Places › 3.3.1 Identity › Keywords): other words a visitor may type for it, comma-separated, in each
    language; the search finds it by them (world/find-plan.js). A word with its translations, or one several places share, is a synonym
    group in Languages & Terms › Terms instead. The two Coming soon places' summaries say their story is on its way */
+/* round P10.7f (call 145 c, e, g; study _4.7 §4.4: the Lab's demo facets, content serving the features): each place's facts. today
+   (PLACE_TODAY), built (its years: its eras, 8.2 kind Era), facts {people [{t: a Person term, role (PLACE_ROLES)}], style, fn, motif (its
+   own motifs; the finds in its section add theirs)}, ints (its own interests, beside the roll-up of the blocks it really tells: world/
+   visit-time.js placeInterests), links [{place, why (every language and audience), state: "own" | "confirmed" | "hidden", facet}]: the
+   author's decisions on its Linked places (world/suggest.js), stored once, on the place where the author made them. The two own links of
+   §4.4; the gate takes the Manueline style and the twin church Filippo Terzi to show those facets. Unity: POIData.today, built_years,
+   facets (FacetPick {term_key, role}), own_interests, links (PlaceLink) (PROPOSED) */
 /* the places: W's six (positions and shapes in the plane's units), each a stand-in card (call 118 d: the four existing cards reused, no
    new card written now: the Arched gate the Tagus's, the Twin-tower church the square's, the Domed church the Torreão's, Castle hill the
    Ribeira Palace's), and the Ribeira Palace itself at the riverside (the Lab's sample, SCREENS_MAP decision 1; point: the point with a card it is). world.onWall: the place's Media here
@@ -89,6 +102,7 @@ function wallKnot(x,y,corner,radius){return{x:x,y:y,corner:corner||"",radius:rad
 D.wall.pois=(function(K){return[
   {id:"twin_tower_church",name:T("Twin-tower church","Igreja das duas torres"),summary:T("A baroque church on the river square, lost in 1755.","Uma igreja barroca na praça do rio, perdida em 1755."),keywords:T("baroque, towers, bells, square, 1755, lost","barroca, torres, sinos, praça, 1755, perdida"),
     category:"category_2",level:"level_1",status:"lost",pos:{x:536,y:300},card:"square",
+    today:"gone",built:[1590],facts:{people:[{t:"pe_terzi",role:"built"}],style:["st_mannerist"],fn:["fn_worship"],motif:[]},ints:["faith","quake","architecture"],links:[],
     world:{presence:"",point:"",region:"",tap:"",shapes:[
       {key:"shape_1",name:"Outline",type:"polygon",look:"",default_corner:"sharp",knots:[K(507,372),K(507,279),K(510,277),K(517.5,256),K(525,277),K(528,279),K(528,300),K(538,295),K(556,302),K(560,300),K(560,287),K(566,268),K(573,287),K(574,304),K(614,304),K(632,316),K(632,372)]},
       {key:"shape_2",name:"Door",type:"polygon",look:"rg_media",default_corner:"sharp",knots:[K(525,362),K(525,342),K(534,334,"smooth"),K(543,342),K(543,362)]},
@@ -99,25 +113,34 @@ D.wall.pois=(function(K){return[
        {id:"tw2",name:"Curtain",look:"wl_curtain",intensity:"normal",placement:{anchor:"shape_5"},cue:"view"}]}},
   {id:"domed_church",name:T("Domed church","Igreja da cúpula"),summary:T("Its dome watched over the upper town.","A sua cúpula vigiava a cidade alta."),keywords:T("dome, cupola, upper town, hill","cúpula, zimbório, cidade alta, colina"),
     category:"category_2",level:"level_2",status:"damaged",pos:{x:579,y:124},card:"torreao",
+    today:"standing",built:[1700],facts:{people:[],style:["st_baroque"],fn:["fn_worship"],motif:[]},ints:["faith","architecture"],links:[],
     world:{presence:"",point:"",region:"rg_wash",tap:"",shapes:[
       {key:"shape_1",name:"Outline",type:"polygon",look:"",default_corner:"sharp",knots:[K(568,156),K(568,123),K(571,118,"smooth"),K(579,115.5,"smooth"),K(587,118,"smooth"),K(591.5,123),K(591.5,140),K(611,140),K(611,156)]},
       {key:"shape_2",name:"Window",type:"polygon",look:"rg_quiet",default_corner:"sharp",knots:[K(573,123),K(586,123),K(586,140),K(573,140)]}],
      onWall:[{id:"dc1",name:"Shutters",look:"wl_window",intensity:"normal",placement:{anchor:"shape_2"},cue:"focus"}]}},
   {id:"arched_gate",name:T("Arched gate","Porta em arco"),summary:T("Where goods came up from the river.","Por onde as mercadorias subiam do rio."),keywords:T("arch, river, goods, trade, road, tram","arco, rio, mercadorias, comércio, estrada, elétrico"),
     category:"category_6",level:"level_3",status:"intact",pos:{x:267,y:356},card:"river",
+    today:"gone",built:[1520],facts:{people:[],style:["st_manueline"],fn:["fn_trade","fn_wayin"],motif:["mo_ships"]},ints:["sea","daily"],
+    links:[{place:"ribeira_palace",why:T("The goods came up from the river, where the crown lived.","As mercadorias subiam do rio, onde vivia a coroa."),state:"own"}],
     world:{presence:"both",point:"",region:"",tap:"",shapes:[
       {key:"shape_1",name:"Riverside road",type:"path",look:"rg_route",default_corner:"smooth",knots:[K(120,399),K(230,395),K(330,393),K(440,398)]}],
      onWall:[{id:"ag1",name:"Tram",look:"wl_tram",intensity:"normal",placement:{anchor:"shape_1"},cue:"view"}]}},
   {id:"castle_hill",name:T("Castle hill","Colina do castelo"),summary:T("The castle's hill over the town.","A colina do castelo sobre a cidade."),keywords:T("walls, fortress, São Jorge, Moors, view","muralhas, fortaleza, São Jorge, mouros, vista"),
     category:"category_1",also:["category_3"],level:"level_2",status:"damaged",pos:{x:252,y:178},card:"painting",
+    today:"standing",built:[1147],facts:{people:[{t:"pe_manuel",role:"lived"}],style:["st_medieval"],fn:["fn_royal","fn_defence"],motif:[]},ints:["politics","architecture"],
+    links:[{place:"ribeira_palace",why:T("The court moved down from the castle to the river, around 1500.","A corte desceu do castelo para junto do rio, por volta de 1500."),state:"own"}],
     world:{presence:"",point:"",region:"",tap:"",shapes:[
       {key:"shape_1",name:"Outline",type:"polygon",look:"",default_corner:"sharp",knots:[K(220,204),K(220,156),K(228,148),K(236,154),K(236,163),K(254.5,153.5),K(269.5,163),K(270,161.5),K(282,161.5),K(282,204)]}],onWall:[]}},
   {id:"hilltop_convent",name:T("Hilltop convent","Convento no alto"),summary:T("A convent high on the hill. Its story is on its way.","Um convento no alto da colina. A sua história vem a caminho."),keywords:T("nuns, monastery, bell tower, hill","freiras, mosteiro, torre sineira, colina"),category:"category_2",level:"level_3",status:"",soon:true,pos:{x:149,y:139},card:"",
+    today:"",built:[1300],facts:{people:[],style:["st_gothic"],fn:["fn_worship","fn_home"],motif:[]},ints:["faith","daily"],links:[],
     world:{presence:"",point:"",region:"",tap:"",shapes:[],onWall:[]}},
   {id:"arcaded_house",name:T("Arcaded house","Casa com arcadas"),summary:T("A house with arches by the road. Its story is on its way.","Uma casa com arcadas junto à estrada. A sua história vem a caminho."),keywords:T("arches, arcade, home, road","arcos, arcadas, casa, estrada"),category:"category_4",level:"level_3",status:"",soon:true,pos:{x:160,y:361},card:"",
+    today:"",built:[],facts:{people:[],style:[],fn:["fn_home"],motif:[]},ints:["daily"],links:[],
     world:{presence:"",point:"",region:"",tap:"",shapes:[],onWall:[]}},
   {id:"ribeira_palace",name:T("The Ribeira Palace","O Paço da Ribeira"),summary:T("The king's palace on the river, before 1755.","O palácio do rei junto ao rio, antes de 1755."),keywords:T("king, royal, river, Terreiro do Paço, library, 1755","rei, real, rio, Terreiro do Paço, biblioteca, 1755"),
     category:"category_1",also:["category_5"],level:"level_1",status:"lost",pos:{x:395,y:357},card:"painting",point:"painting",
+    today:"gone",built:[1500,1580],facts:{people:[{t:"pe_manuel",role:"ordered"},{t:"pe_philip",role:"ordered"},{t:"pe_terzi",role:"built"}],style:["st_manueline","st_mannerist"],fn:["fn_royal","fn_trade"],motif:["mo_ships"]},
+    ints:["politics","architecture","sea","quake","art"],links:[],
     /* the lost building rises (merge P5.1): its card's 3D Model block (by its key) stands on the wall here, 24 cm tall, its look the
        showcase's "The lost building rises" (Library › 5.2) */
     /* its named parts on the wall (round P9.0, call 106 d): the points Quick facts pin to in a tour on the wall, each carrying one fact of

@@ -1,6 +1,6 @@
 // test13i (about 1 s, Node only): node tests/test13i.js -> PASS/FAIL per check. Round P10.7 (call 140; study _4.5 G5, G6, G7, D19; _4.5.1
-// §6's P10.7 row): the quiz rally's, the timeline sort's and the badges' pure rules in world/game-plan.js, run as the page runs them (vm), on
-// the Lab wall's real fixtures (its places, the wall's question bank, the cards' Timeline events, the badges), read from their files.
+// §6's P10.7 row): the quiz rally's and the timeline sort's pure rules in world/game-plan.js, run as the page runs them (vm), on
+// the Lab wall's real fixtures (its places, the wall's question bank, the cards' Timeline events), read from their files.
 // [pick]    the rally's questions per visit length (Quick 3, Classic 5, Deep 8), each audience its own (Fun's river, Expert's square), at a
 //           stop only the questions about its place (its place the right answer first), a place left out leaves out every question naming
 //           it, a question asked is not asked again;
@@ -10,24 +10,22 @@
 // [sort]    a date's era ("c. 1500" spans 1475-1525, "1580s" 1580-1589); one era's cards are right in either order; a try's marks; 3 tries
 //           then the answer; the Lab wall's deck: Fun 4 with pictures, Expert 6 with 1755 and the Pombaline years; the cards given at the
 //           stops stay in the deck; the strip's first order is never sorted;
-// [badges]  the work plan's badges: Explorer only once a route is completed, Religious Lisbon by a religious place, Survivor of 1755 by
-//           a lost one, Connoisseur at five places, none from nothing.
-// MUTATE=1 (or a list: pick, near, sort, badges): the count is ignored; a near miss counts as nothing; "c. 1500" is one year; Explorer
-//   holds from the start. Each turns its checks red.
+// (The badges' rules became the medals' in round P10.7f: medalsEarned, checked by tests/test13w's [medals] on the Lab's real medals.)
+// MUTATE=1 (or a list: pick, near, sort): the count is ignored; a near miss counts as nothing; "c. 1500" is one year. Each turns its
+//   checks red.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 700) : '')); };
-const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['pick', 'near', 'sort', 'badges'] : process.env.MUTATE.split(',')) : [];
+const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['pick', 'near', 'sort'] : process.env.MUTATE.split(',')) : [];
 const SRC = path.join(__dirname, '..', 'src'), W = path.join(SRC, 'world');
 let gp = fs.readFileSync(path.join(W, 'game-plan.js'), 'utf8');
 const mut = (k, a, b, why) => { if (!MUT.includes(k)) return; if (gp.indexOf(a) < 0) throw new Error('MUTATE ' + k + ': no ' + a); gp = gp.split(a).join(b); console.log('MUTATION: ' + why) };
 mut('pick', 'return qs.slice(0,o.n==null?qs.length:Math.max(0,o.n))', 'return qs.slice(0,qs.length)', 'the count is ignored');
 mut('near', 'return nb?{how:"near",id:nb.id}:{how:"none",id:null}', 'return{how:"none",id:null}', 'a near miss counts as nothing');
 mut('sort', 'return{lo:y-SORT_RULES.approx,hi:y+SORT_RULES.approx,y:y,approx:true}', 'return{lo:y,hi:y,y:y,approx:true}', 'an uncertain date is a single year (no era)');
-mut('badges', 'if(r.type==="first_route_completed")return routes.length>=1;', 'if(r.type==="first_route_completed")return true;', 'Explorer holds from the start');
 const cx = {}; vm.createContext(cx); vm.runInContext(gp, cx);
 const J = o => JSON.parse(JSON.stringify(o));
 // ----- the real fixtures -----
-const pt = fs.readFileSync(path.join(W, 'places.js'), 'utf8'), places = []; { const re = /\{id:"([a-z_]+)",name:T\([^]*?category:"([a-z_0-9]+)",level:"[a-z_0-9]+",status:"([a-z]*)",(soon:true,)?pos:\{x:([\d.]+),y:([\d.]+)\},card:"([^"]*)"/g; let m;
+const pt = fs.readFileSync(path.join(W, 'places.js'), 'utf8'), places = []; { const re = /\{id:"([a-z_]+)",name:T\([^]*?category:"([a-z_0-9]+)",(?:also:\[[^\]]*\],)?level:"[a-z_0-9]+",status:"([a-z]*)",(soon:true,)?pos:\{x:([\d.]+),y:([\d.]+)\},card:"([^"]*)"/g; let m;
   while ((m = re.exec(pt))) places.push({ id: m[1], category: m[2], status: m[3], soon: !!m[4], x: +m[5], y: +m[6], card: m[7] }); }
 const place = id => places.filter(p => p.id === id)[0];
 const qt = fs.readFileSync(path.join(W, 'wall-questions.js'), 'utf8'), bank = []; { const re = /\{id:"(q_[a-z]+)",shown:"([a-z]+)",ok:\[([^\]]*)\],choices:\[([^\]]*)\]/g; let m;
@@ -36,10 +34,8 @@ const qt = fs.readFileSync(path.join(W, 'wall-questions.js'), 'utf8'), bank = []
 const ct = fs.readFileSync(path.join(SRC, 'core', 'content.js'), 'utf8'), events = {}; { const re = /pointBlock\("[a-z]_time","timeline",\{events:\[([^]*?)\]\}\)/g, ev = /\["([^"]+)",T\("([^"]*)","[^"]*"\),"([^"]*)"\]/g; let m;
   const cards = []; { const r2 = /\n (river|torreao|square):\{label:/g; let q; while ((q = r2.exec(ct))) cards.push({ card: q[1], at: q.index }); }
   while ((m = re.exec(ct))) { const card = cards.filter(c => c.at < m.index).pop().card, p = places.filter(x => x.card === card)[0]; let e; const out = []; while ((e = ev.exec(m[1]))) out.push({ id: p.id + '|' + out.length, date: e[1], text: e[2], pic: e[3] }); events[p.id] = out; } }
-const at = fs.readFileSync(path.join(SRC, 'screen', 'album.js'), 'utf8'), badges = []; { const re = /\{id:"([a-z]+)",name:T\("([^"]*)"[^]*?rule:(\{[^}]*\})\}/g; let m;
-  while ((m = re.exec(at))) badges.push({ id: m[1], name: m[2], rule: (0, eval)('(' + m[3] + ')') }); }
-ok('[setup] the real fixtures: 7 places, the bank\'s 10 questions, 3 cards with a Timeline (the river, the Torreão, the square), 5 badges', places.length === 7 && bank.length === 10 && Object.keys(events).length === 3 && badges.length === 5,
-  { p: places.length, q: bank.length, ev: Object.keys(events), b: badges.map(b => b.id) });
+ok('[setup] the real fixtures: 7 places, the bank\'s 10 questions, 3 cards with a Timeline (the river, the Torreão, the square)', places.length === 7 && bank.length === 10 && Object.keys(events).length === 3,
+  { p: places.length, q: bank.length, ev: Object.keys(events) });
 const R = J(cx.RALLY_RULES), card = places.filter(p => !p.soon).map(p => p.id);
 
 // ---------- [pick] ----------
@@ -80,13 +76,5 @@ const given = route.map((evs, k) => J(cx.sortDeck(route.slice(0, k + 1), { n: 99
 ok('[sort] the cards given at the stops (the gate c. 1500, the church 1755, the dome 1580s) stay in the route\'s deck', given.length === 3 && given.every(id => rd.some(x => x.id === id)), { given, rd: rd.map(x => x.id) });
 const sh = J(cx.sortShuffle(exp));
 ok('[sort] the strip\'s first order is never sorted', !cx.sortJudge(sh).ok && sh.length === exp.length, sh.map(x => x.date));
-
-// ---------- [badges] ----------
-const seen = ids => ids.map(id => ({ id, category: place(id).category, status: place(id).status })), earn = (ids, routes) => J(cx.badgesEarned(badges, { seen: seen(ids), routes: routes || [] })).sort().join();
-ok('[badges] the work plan\'s names: Explorer, Religious Lisbon, Royal Power, Survivor of 1755, Connoisseur', badges.map(b => b.name).join() === 'Explorer,Religious Lisbon,Royal Power,Survivor of 1755,Connoisseur', badges.map(b => b.name));
-ok('[badges] nothing seen, none; Explorer only once a route is completed', earn([]) === '' && earn([], ['route:wall_tour']) === 'explorer' && earn(['arched_gate']).indexOf('explorer') < 0, [earn([]), earn([], ['route:wall_tour'])]);
-ok('[badges] Religious Lisbon by the domed church, Royal Power and Survivor of 1755 by the palace (royal, lost), Connoisseur at five places', earn(['domed_church']) === 'religious' && earn(['ribeira_palace']) === 'royal,survivor' &&
-  earn(['domed_church', 'ribeira_palace', 'arched_gate', 'castle_hill', 'twin_tower_church']) === 'connoisseur,religious,royal,survivor' && earn(['domed_church', 'ribeira_palace', 'arched_gate', 'castle_hill']).indexOf('connoisseur') < 0,
-  [earn(['domed_church']), earn(['ribeira_palace'])]);
 
 console.log(fails ? fails + ' FAILED' : 'ALL PASS'); process.exit(fails ? 1 : 0);

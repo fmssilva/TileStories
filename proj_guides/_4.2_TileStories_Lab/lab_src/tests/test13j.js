@@ -13,9 +13,9 @@
 //           no sticker, You counts the stamps;
 // [editor]  6.2 lists the five games; the rally opened: its places, its three counts, Along a route; the sort opened: its cards in place
 //           and On a route; 6.0 holds the rally's and the sort's rules; Places › The wall › Questions holds the ten questions; App › 1.3
-//           › Album holds the badges; the voice registry holds the new lines.
+//           › Album names the medals (round P10.7f: their home 6.2 › Medals, eleven in place); the voice registry holds the new lines.
 // MUTATE=1 (or a list: near, stop, tries, pause, still, stamps): a near miss counts as nothing; no question at a stop; Fun gets one try;
-//   the rally never pauses; the fly-back always flies; no badges. Each turns its checks red.
+//   the rally never pauses; the fly-back always flies; no medals. Each turns its checks red.
 const { chromium, labUrl } = require('./pw');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 900) : '')); };
@@ -32,7 +32,7 @@ const { chromium, labUrl } = require('./pw');
     if (MUT.includes('tries')) await R('RALLY_RULES.fun.tries=1;""');
     if (MUT.includes('pause')) await R('huntPaused=function(){return false};""');
     if (MUT.includes('still')) await R('motionCalm=function(){return false};motionOf=(function(f){return function(k){return k==="transition"?"play":f(k)}})(motionOf);""');
-    if (MUT.includes('stamps')) await R('albumBadgesCheck=function(){};""'); };
+    if (MUT.includes('stamps')) await R('albumMedalsCheck=function(){};""'); };
   await p.goto(labUrl('#probe')); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await W(1200);
   await R('if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t13j")}P.guide.mute=true;P.introSeen=true;setWall("lisbon");P.profile.length="classic";emit("profileChanged","length");goScreen("main",{stop:"closed"});renderPhone(false);""'); await mutate();
   MUT.forEach(m => console.log('MUTATION: ' + m));
@@ -96,9 +96,10 @@ const { chromium, labUrl } = require('./pw');
   await fresh('fun', 'playful'); await R('emit("route.completed","wall_tour",4);""'); await W(300); const sk = await J('(ph.querySelector(".al-cel")||{}).textContent||""');
   await R('goScreen("album");renderPhone(false);""'); await W(300); const al = await J('[[].map.call(ph.querySelectorAll(\'[data-alset="stamps"] .al-tile--stamp.got\'),function(t){return t.dataset.alstamp}),(ph.querySelector(\'[data-alset="stamps"] .ts-badge\')||{}).textContent||""]');
   await fresh('expert', 'premium'); await R('emit("route.completed","wall_tour",4);""'); await W(300); const xs = await J('!!ph.querySelector(".al-cel")'); await R('goScreen("you");renderPhone(false);""'); await W(300);
-  const yu = await J('(ph.querySelector(".you-stats")||{}).textContent||""');
-  ok('[stamps] Fun Playful: a route completed shows "New stamp!" (' + sk.slice(0, 40) + '); the Stamps panel holds the route\'s stamp and Explorer; Expert: no sticker, You counts 2 stamps',
-    /New stamp|Selo novo/.test(sk) && al[0].indexOf('route:wall_tour') >= 0 && al[0].indexOf('badge:explorer') >= 0 && !xs && /2\s*\/\s*6\s*(Stamps|Selos)/.test(yu), { sk, al, xs, yu });
+  const yu = await J('(ph.querySelector(".you-stats")||{}).textContent||""'), nAll = await J('albumStampCount().all');
+  // round P10.7f: the badges became the medals (D.wall.medals: eleven, and the four sets' section medals): 1 route + 15 medals
+  ok('[stamps] Fun Playful: a route completed shows "New stamp!" (' + sk.slice(0, 40) + '); the Stamps panel holds the route\'s stamp and the Explorer medal; Expert: no sticker, You counts 2 of ' + nAll + ' stamps',
+    /New stamp|Selo novo/.test(sk) && al[0].indexOf('route:wall_tour') >= 0 && al[0].indexOf('medal:explorer') >= 0 && !xs && nAll === 16 && new RegExp('2\\s*\\/\\s*' + nAll + '\\s*(Stamps|Selos)').test(yu), { sk, al, xs, yu, nAll });
   await R('goScreen("main",{stop:"closed"});renderPhone(false);""');
 
   // ---------- [editor] ----------
@@ -108,11 +109,13 @@ const { chromium, labUrl } = require('./pw');
   const e2 = await J('[[].map.call(ed.querySelectorAll(\'details[data-fo^="sc:"]\'),function(d){return d.dataset.fo}).length,(ed.querySelector(\'[data-fo="game:timeline"]\')||{}).textContent||""]');
   await R('ui.op={"n:6.0":true,"exp:gamerules":true};renderEditor();""'); await W(300); const e3 = await J('(ed.querySelector(\'[data-fo="exp:gamerules"]\')||{}).textContent||""');
   await R('ui.tab="places";ui.op={"n:3.1":true,"wall:lisbon":true,"wall:questions":true};renderEditor();""'); await W(300); const e4 = await J('ed.querySelectorAll(\'details[data-fo^="wq:"]\').length');
-  await R('ui.tab="app";ui.op={"n:1.3":true,"ap:album":true};renderEditor();""'); await W(300); const e5 = await J('ed.querySelectorAll(\'details[data-fo^="ab:"]\').length');
-  const vl = await J('(function(){var L0=(typeof vcLines==="function"?vcLines():typeof voiceLines==="function"?voiceLines():[]);return[L0.filter(function(x){return/The rally ·/.test(x.where)}).length,L0.filter(function(x){return/The timeline sort ·/.test(x.where)}).length,L0.filter(function(x){return/a new stamp/.test(x.where)}).map(function(x){return x.where}).filter(function(w,i,a){return a.indexOf(w)===i}).length]})()').catch(() => [-1, -1, -1]);
-  ok('[editor] 6.2: five games; the rally: its places, three counts, Along a route; the sort: its 6 cards in place, On a route; 6.0: the rally\'s and the sort\'s rules; 3.1: ten questions; 1.3 Album: five badges; the voice registry: ' + vl.join(' / '),
-    e1[0].join() === 'game:hunt,game:puzzle,game:lost_tiles,game:rally,game:timeline' && /Asked/.test(e1[1]) && /How many/.test(e1[1]) && /Along a route/.test(e1[1]) && e2[0] === 6 && /On a route/.test(e2[1]) &&
-    /A rally is answered by/.test(e3) && /timeline sort's tries/.test(e3) && e4 === 10 && e5 === 5 && vl[0] > 40 && vl[1] >= 12 && vl[2] === 6, { e1: [e1[0], e1[1].slice(0, 120)], e2: [e2[0], e2[1].slice(0, 120)], e3: e3.slice(0, 160), e4, e5, vl });
+  // round P10.7f: 1.3 Album names the medals passively (their home: 6.2 › Medals, its last item, eleven foldouts in place)
+  await R('ui.tab="app";ui.op={"n:1.3":true,"ap:album":true};renderEditor();""'); await W(300); const e5a = await J('[ed.querySelectorAll(\'details[data-fo^="ab:"]\').length,!!ed.querySelector(\'[data-fo="ap:album"] [data-gonode^="6.2"]\')]');
+  await R('ui.tab="exp";ui.game="medals";ui.op={"n:6.2":true,"game:medals":true};renderEditor();""'); await W(300); const e5 = e5a[0] === 0 && e5a[1] ? await J('ed.querySelectorAll(\'details[data-fo^="md:"]\').length') : -1;
+  const vl = await J('(function(){var L0=(typeof vcLines==="function"?vcLines():typeof voiceLines==="function"?voiceLines():[]);return[L0.filter(function(x){return/The rally ·/.test(x.where)}).length,L0.filter(function(x){return/The timeline sort ·/.test(x.where)}).length,L0.filter(function(x){return/a new (stamp|medal)/.test(x.where)}).map(function(x){return x.where}).filter(function(w,i,a){return a.indexOf(w)===i}).length]})()').catch(() => [-1, -1, -1]);
+  ok('[editor] 6.2: five games; the rally: its places, three counts, Along a route; the sort: its 6 cards in place, On a route; 6.0: the rally\'s and the sort\'s rules; 3.1: ten questions; 1.3 Album: the medals named, 6.2 › Medals: eleven; the voice registry: ' + vl.join(' / '),
+    e1[0].join() === 'game:hunt,game:puzzle,game:lost_tiles,game:rally,game:timeline,game:medals' && /Asked/.test(e1[1]) && /How many/.test(e1[1]) && /Along a route/.test(e1[1]) && e2[0] === 6 && /On a route/.test(e2[1]) &&
+    /A rally is answered by/.test(e3) && /timeline sort's tries/.test(e3) && e4 === 10 && e5 === 11 && vl[0] > 40 && vl[1] >= 12 && vl[2] === 16, { e1: [e1[0], e1[1].slice(0, 120)], e2: [e2[0], e2[1].slice(0, 120)], e3: e3.slice(0, 160), e4, e5, vl });
 
   ok('no page errors', errs.length === 0, errs.slice(0, 5));
   } finally { await b.close(); }

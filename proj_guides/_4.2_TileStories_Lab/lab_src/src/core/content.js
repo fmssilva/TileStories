@@ -66,9 +66,6 @@ var KWORDS={
  /* the place Compare Points compares the card's own place with: a place of the wall by its key (world/places.js; each block picks its
     own in its Compares row, Places › 3.3.7) */
  "compare_points":{with:"domed_church"},
- /* Related's hand-picked places, by their keys on the wall (Same category and Nearest come from the wall's places: card/blocks.js
-    relatedPlaces) */
- "related":{hand:["castle_hill","twin_tower_church"]},
  "hotspot_image":{spots:[[38,42,T("The Torreão: the corner tower of the 1580s.","O Torreão: a torre de canto da década de 1580.")],[72,58,T("The river front where the court landed.","A frente ribeirinha onde a corte desembarcava.")]]},
  "audio_guide":{chapters:[["0:00",T("The river palace","O palácio do rio")],["1:20",T("The opera","A ópera")],["2:30",T("1755","1755")]]}};
 /* the wall's other points with a card of their own (guidance round 16, the developer: every point gets a tour from its card): the

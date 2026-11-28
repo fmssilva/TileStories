@@ -29,3 +29,5 @@ em.missing{font-style:normal;color:#FF8A7A}
 .pfocus{outline:3px solid #E07A1F!important;outline-offset:3px;border-radius:10px}
 /* the Open Row on a preview: the ring just outside its words (never over them) */
 .bprev .ts-openrow.pfocus{outline-offset:-3px;padding:2px 9px;margin-left:-9px;margin-right:-9px;margin-bottom:-4px}
+/* round P10.7f: a draft chip (a block's Facts found in its text, not accepted yet) reads as a proposal: quieter, in italics */
+.chip.draft{opacity:.72;font-style:italic}

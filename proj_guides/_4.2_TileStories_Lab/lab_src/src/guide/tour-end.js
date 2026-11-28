@@ -20,7 +20,9 @@
 D.guide.teOn=true;D.guide.teWhere="show";D.guide.teBlock={};D.guide.teStart="open";
 D.guide.teSec={qs:true,ask:true,near:true,act:true};D.guide.teOrder=["qs","ask","near","act"];
 D.guide.teQsN="3";D.guide.teQsSrc="own";D.guide.teQs={painting:[T("Who lived in the palace?","Quem vivia no paço?")]};
-D.guide.teNearN="3";D.guide.teNearRule="pcd";D.guide.tePicks={};Object.keys(POINTS).forEach(function(k){D.guide.tePicks[k]={p1:"",p2:""}});
+D.guide.teNearN="3";D.guide.teNearRule="pcd";
+/* round P10.7f (_4.7 §4.3): a point's picks are its place's Linked places (Places › 3.3.1: the author's own links and the code's
+   proposals), no field of their own here (D.guide.tePicks migrated: its picks were all empty) */
 COMP.s7end=["Guide","The tour's end"];FOCUS.s7end=["main",".hero","full"];
 G.te={open:false,offer:false,poi:null,len:0,quiz:null,played:{},steps:null,ends:{},line:null,inv:null};
 /* the showcase: the first block of the card in this order (the one list; Unity: GuideTourEnd.ShowcaseOrder) */
@@ -114,7 +116,10 @@ function teQuestions(poi,lang,steps){poi=poi||svPoi();lang=lang||langNow().lang;
 /* ----- 4. Explore nearby: the Editor's picks, then the same category, then the nearest (the wall's own coordinates); at most How many ----- */
 function teWall(){return WALLS.ribeira}
 function teDist(a,b){var wl=teWall();return Math.hypot((a.u-b.u)*wl.w,(a.v-b.v)*wl.h)}
-function tePicksOf(poi){var pk=(teCfg().tePicks||{})[poi]||{},ps=teWall().pois||[],out=[];[pk.p1,pk.p2].forEach(function(id){if(id&&id!==poi&&out.indexOf(id)<0&&byId(ps,id))out.push(id)});return out}
+/* the picks: the card's place's linked places (world/suggest.js placeLinkedIds: own links first, then the proposals by strength), each
+   read as the point its card stands on; never the point itself, once each */
+function tePicksOf(poi){var me=pointPlace(poi),ps=teWall().pois||[],out=[];if(!me)return out;
+  placeLinkedIds(me).forEach(function(id){var q=placeById(id),pt=q&&(q.point||q.card);if(pt&&pt!==poi&&out.indexOf(pt)<0&&byId(ps,pt))out.push(pt)});return out.slice(0,2)}
 function teLenWord(id,lang){if(!POINTS[id])return wordIn(D.words.tx.te_len_view,lang);var m=tourMinutes(id);return+m<2?wordIn(D.words.tx.te_len_short,lang):fmt(wordIn(D.words.tx.te_len,lang),m)}
 function teNear(poi,lang){poi=poi||svPoi();lang=lang||langNow().lang;var c=teCfg(),ps=teWall().pois||[],me=byId(ps,poi);if(!me)return[];var picks=tePicksOf(poi);
   var rest=ps.filter(function(p){return p.id!==poi&&picks.indexOf(p.id)<0}).sort(function(a,b){return teDist(a,me)-teDist(b,me)});
@@ -262,7 +267,7 @@ function teInvGo(){var v=G.te.inv;if(!v)return;G.te.inv=null;teInvDraw();goScree
 
 /* ----- the Editor: Guide › 7.2 The tour › The tour's end (after Ways in) ----- */
 function teRingSel(key){key=String(key||"");if(/teWhere|teBlock/.test(key)){var sc=G.te.sc||teShowcase();return sc.ref==="hero"?".hero":'[data-ref="'+sc.ref+'"]'}
-  if(/teSec\.qs|teQs|tq/.test(key))return".te-qs|.tepanel|.tepill";if(/teSec\.ask/.test(key))return".te-ask|.tepanel|.tepill";if(/teSec\.near|teNear|tePicks/.test(key))return".te-near|.tepanel|.tepill";
+  if(/teSec\.qs|teQs|tq/.test(key))return".te-qs|.tepanel|.tepill";if(/teSec\.ask/.test(key))return".te-ask|.tepanel|.tepill";if(/teSec\.near|teNear/.test(key))return".te-near|.tepanel|.tepill";
   if(/teSec\.act/.test(key))return".te-acts|.tepanel|.tepill";if(key==="asks")return".tebub|.teazu|.tepanel";if(/teStart/.test(key))return".tepill|.tepanel";return".tepanel|.tepill|.gdock|.gask"}
 /* each row's demo: the tour's last step played (its line said), then the end as configured, the part the row changes ringed */
 function teEndStep(){return(D.tour.guideSteps||[]).filter(function(s){return s.act==="end"&&scopeShownSome(s)}).pop()||null}
@@ -291,7 +296,7 @@ function teEdHtml(){var c=teCfg(),poi=svPoi(),nm=nameMid(teName(poi,"en"),"en"),
       '<div class="note tesub"><b>'+esc(nm.charAt(0).toUpperCase()+nm.slice(1))+'\'s own questions</b></div>'+teOwnHtml(poi)+'<div class="note tesub"><b>The templates\' words</b> (the same words as Languages & Terms; {0} the card\'s heading, date or name, {point} the point\'s name)</div>'+teTplHtml(),
     near:row("How many",pseg("D.guide.teNearN",["3","4","5"],["3","4","5"]),"The most cards (3-5): people rarely look past the first 3 or 4.",true)+
       row("Order",psel("D.guide.teNearRule",[["pcd","This point's picks, then the same category, then the nearest"],["pd","This point's picks, then the nearest"],["d","The nearest only"]]),"Most related first, and always the points with a card and a tour first; the places without one (the city on the hill, the arcades: a tap opens Ask about the view about them) after them, in the same order. The same category: the wall's points share one (the palace: the Ribeira Palace and the Torreão; the square: the Terreiro do Paço and the arcades). The nearest: by the wall's own coordinates. Now for "+nm+": "+nearNow.map(function(x){return x.name+" ("+x.why+")"}).join(", ")+".",true)+
-      row("This point's picks",psel("D.guide.tePicks."+poi+".p1",[["","No pick"]].concat(teNearOpts(poi)))+" "+psel("D.guide.tePicks."+poi+".p2",[["","No second pick"]].concat(teNearOpts(poi))),"The points the Editor wants first after "+nm+"'s tour, before any rule (“Recommended”).",true)};
+      refRow("This point's picks",tePicksOf(poi).map(function(id){var q=byId(teWall().pois||[],id);return q?L(q.name):id}).join(" · ")||"none yet",'data-gonode="3.3.1|pl:links"',"Edit in Places › Identity › Linked places","The points shown first after "+nm+"'s tour, before any rule (“Recommended”): its place's Linked places, the author's own links first, then the code's proposals.")};
   return'<div class="note teone"><b>Where the tour leaves the visitor.</b> Every tour, written or from the card, ends the same way: after its end line the card scrolls to its showcase, the mascot asks “'+esc((teAfterLine(poi,langNow().lang,0)||{text:""}).text)+'” (The mascot\'s intro lines › After the tour), and a small What next? panel rises above the bottom bar: at most a third of the screen, the card behind still scrolls and plays. Its chevron or a swipe down makes it a small pill; Done closes it and the ✦ menu offers What next? until the visitor leaves the point.</div>'+
     row("What next? panel",pseg("D.guide.teOn",["true","false"],["On","Off"]),"On: the end as above. Off: the tour ends on the hero and Ask the mascot opens (the end before round 17c).")+
     row("Where the tour ends",psel("D.guide.teWhere",[["show","The showcase"],["hero","The hero"],["pick","A block I pick"]]),"The showcase: the card's first block in this order: "+TE_SHOW.map(function(x){return x[2]}).join(", ")+"; none: the hero. It sits whole in the part of the screen above the panel. Now for "+nm+": "+teNowShow(poi)+".")+
@@ -300,7 +305,6 @@ function teEdHtml(){var c=teCfg(),poi=svPoi(),nm=nameMid(teName(poi,"en"),"en"),
     '<div class="sub2 gth">Its parts <span class="sub">· each On or Off, ▲▼ their order in the panel</span></div>'+ord.map(function(id,j){return secRow(id,j)+(subs[id]||"")}).join("")+
     row("The mascot asks",'<span class="uses">“'+esc((teAfterLine(poi,langNow().lang,0)||{text:"(no line)"}).text)+'” and '+Math.max(0,atIntroLines("after",langNow().lang).length-1)+' more, in turn</span> <span class="atin"><button class="atplay" type="button" data-tedemo="asks" title="Play the tour\'s end" aria-label="Show the mascot asking on the phone">&#9656;</button></span> <button class="ubtn sm" type="button" data-goto="s7auto">Edit: Tour from the card › The mascot\'s intro lines › After the tour &#8250;</button>',"The mascot's question beside the panel, spoken, then the bubble stays a few seconds and fades. Its lines are a set of the mascot's intro lines (After the tour), picked by the point like the others, the next one at each end there.")+
     '<div class="note">Unity: GuideTourEnd (plain C#, EditMode-tested: the showcase, the questions from the card\'s words and the CardStrings templates, the nearby order from the marker\'s picks, its category and the wall\'s coordinates); the panel a UI Toolkit VisualElement with two snap heights (a PanelSnap manipulator on its header), its chips and cards in horizontal ScrollViews, the rise and the cards\' stagger as USS transitions (DOTween for the ScrollView\'s scroll to the showcase); Reduced Motion: opacity only.</div>'}
-function teNearOpts(poi){return(teWall().pois||[]).filter(function(p){return p.id!==poi}).map(function(p){return[p.id,L(p.name)+(POINTS[p.id]?"":" (no card)")]})}
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var at=d.querySelector('[data-fo="s7more"]')||d.querySelector('[data-fo="s7auto"]');if(!at)return d.innerHTML;
   at.insertAdjacentHTML("afterend",comp("s7end","where the tour leaves the visitor, and What next?",teEdHtml()));var f=innerOf(d,"s7end");if(f)f.insertAdjacentHTML("beforeend",ownbar("s7end")+ownPanels("s7end"));return d.innerHTML});
 ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-teord],[data-teqadd],[data-teqdel],[data-teqplay],[data-tetpl],[data-tedemo]");if(!b)return;e.stopPropagation();var c=teCfg(),poi=svPoi();

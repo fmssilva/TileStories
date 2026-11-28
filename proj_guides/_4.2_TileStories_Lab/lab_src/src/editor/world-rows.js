@@ -181,7 +181,31 @@ edPart("pl:cats",function(){var p=placeEdited();if(!p)return note("This point do
   return row("Category",psel("D.wall.pois."+i+".category",D.wall.cats.map(function(c){return[c.key,L(c.name)]})),"What the place is: its marker takes the category's colour and symbol (Marker Config › 2.1), and the search's filter chips list it under it.")+
     row("Also",'<div class="filters kcats">'+D.wall.cats.filter(function(c){return c.key!==p.category}).map(function(c){var on=al.indexOf(c.key)>=0;
       return'<button class="chip" type="button" data-placso="'+esc(p.id+"|"+c.key)+'" aria-pressed="'+on+'"'+(full&&!on?" disabled":"")+'>'+esc(L(c.name))+'</button>'}).join("")+'</div>',
-      "Up to two more categories the place also is (the castle is Royal and also Military): the search's filter chips count it under each, and finding a category's name finds it. The marker keeps the main one's look.",true)});
+      "Up to two more categories the place also is (the castle is Royal and also Military): the search's filter chips count it under each, and finding a category's name finds it. The marker keeps the main one's look.",true)+
+    /* round P10.7f (call 145 g; _4.7 §6.6): Today and Built, in place */
+    row("Today",pseg("D.wall.pois."+i+".today",["standing","part","gone",""],PLACE_TODAY.map(function(x){return x[1]}).concat(["Not set"])),"Is it still standing in the city? Explore's filters offer Still standing, the medals count it (Still standing) and the suggestions link the places you can still visit.")+
+    row("Built",kField('data-plbuilt="'+esc(p.id)+'" value="'+esc((p.built||[]).join(", "))+'" aria-label="Built: its years"'),"The years it was built or rebuilt, comma-separated (1500, 1580). Its eras follow (Languages & Terms › 8.2, kind Era: "+((p.built||[]).map(termEraOf).filter(Boolean).map(function(t){return L(t.name)}).join(" · ")||"none yet")+"): places of the same years are linked.")});
+/* Built typed: its years (whole numbers), one Undo step for the field's edit */
+ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.plbuilt)return;e.stopImmediatePropagation();var p=placeById(t.dataset.plbuilt);if(!p)return;
+  p.built=String(t.value).split(/[,;\s]+/).map(function(x){return parseInt(x,10)}).filter(function(y){return isFinite(y)});clearTimeout(ui.plBuiltT);ui.plBuiltT=setTimeout(function(){renderPhone(true)},250)},true);
+/* Places › 3.3.1 Identity › Its facts (round P10.7f, call 145 g; _4.7 §4.1, §6.6): the place's picks from Languages & Terms › 8.2, chips
+   in place (one tap a value): People (each with its role), Style, Function, Motifs (beside the ones its section's finds give), and its own
+   Interests (beside the roll-up of its blocks'). The suggestions' graph (Linked places, below) and the medals read them */
+edPart("pl:facts",function(){var p=placeEdited();if(!p)return note("This point does not stand on the wall's panorama yet: its facts come with it.");var i=D.wall.pois.indexOf(p),f=p.facts||{},
+    chips=function(facet,kind){var have=facet==="people"?(f.people||[]).map(function(x){return x.t}):facet==="ints"?(p.ints||[]):(f[facet]||[]);
+      return'<div class="filters">'+termsOf(kind).map(function(t){return'<button class="chip" type="button" data-plfact="'+esc(p.id+"|"+facet+"|"+t.id)+'" aria-pressed="'+(have.indexOf(t.id)>=0)+'">'+esc(L(t.name))+'</button>'}).join("")+'</div>'},
+    own=p.ints||[],roll=placeInterests(p).filter(function(x){return own.indexOf(x)<0}),fromFinds=placeMotifs(p).filter(function(m){return(f.motif||[]).indexOf(m)<0});
+  return row("People",chips("people","person"),"Who it is linked to (8.2, kind Person): the same architect, patron or king links places (\"by the same architect\"). Each pick has its role, below.")+
+    (f.people||[]).map(function(x,j){var t=byId(D.wall.terms,x.t);return row("· "+(t?L(t.name):x.t),pseg("D.wall.pois."+i+".facts.people."+j+".role",PLACE_ROLES.map(function(r){return r[0]}),PLACE_ROLES.map(function(r){return r[1]})),"Their part in this place: Azu says \"by the same architect\" for Built it on both.",true)}).join("")+
+    row("Style",chips("style","style"),"Its styles (8.2, kind Style): Manueline, Mannerist, Baroque.")+
+    row("Function",chips("fn","function"),"What it was for (8.2, kind Function, each with Azu's short phrase: \"a place to pray\").")+
+    row("Motifs",chips("motif","motif"),"What it shows (8.2, kind Motif)"+(fromFinds.length?"; from the finds in its section: "+fromFinds.map(function(m){return sgTermName(m)}).join(", "):"")+".")+
+    row("Interests",chips("ints","interest"),"What a visitor who cares about these finds here (8.2, kind Interest). Its blocks say their own (their Interests row): "+(roll.length?roll.map(lensName).join(", ")+" (the roll-up, passive)":"none rolled up")+"; pick one here only for a place with no blocks yet, or a theme no block carries.")});
+/* a fact chip pressed: the value joins the place's picks or leaves them (a person joins with the role In its story), one Undo step */
+ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-plfact]");if(!t)return;e.stopPropagation();var q=t.dataset.plfact.split("|"),p=placeById(q[0]);if(!p)return;
+  if(q[1]==="ints"){var a=p.ints=p.ints||[],k=a.indexOf(q[2]);if(k<0)a.push(q[2]);else a.splice(k,1);renderAll(true);return}
+  var f=p.facts=p.facts||{};if(q[1]==="people"){var ps=f.people=f.people||[],j=ps.map(function(x){return x.t}).indexOf(q[2]);if(j<0)ps.push({t:q[2],role:"story"});else ps.splice(j,1)}
+  else{var l=f[q[1]]=f[q[1]]||[],m=l.indexOf(q[2]);if(m<0)l.push(q[2]);else l.splice(m,1)}renderAll(true)},true);
 /* an Also chip pressed: the category joins the place's Also (at most two) or leaves it (one Undo step: the Editor's write point) */
 ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-placso]");if(!t)return;e.stopPropagation();var q=t.dataset.placso.split("|"),p=placeById(q[0]);if(!p||q[1]===p.category)return;
   var a=(p.also||[]).filter(function(k){return k!==p.category}),i=a.indexOf(q[1]);if(i>=0)a.splice(i,1);else if(a.length<CAT_ALSO_MAX)a.push(q[1]);p.also=a;renderAll(true)},true);

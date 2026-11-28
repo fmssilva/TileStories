@@ -3,7 +3,8 @@
 // places, condition scale and categories: world/places.js; its sections and the hunt's finds: world/zones.js; the Terms: card/terms.js).
 // [hidden]  S8: a game's answers (the boatman's find tag) are never listed, and the finder counts the ones the words would have found
 //           (res.hid: the field's hint row); places and sections still show; outside the game "boat" lists the detail;
-// [fate]    the 1755 fate read from the condition scale's ends: the first step Survived, the last Lost, every step between Damaged, none
+// [fate]    the 1755 fate read from the condition scale: the first step Survived, the steps past its middle Lost (Ruin and Lost: round
+//           P10.7f, P10.7e's default), every step between Damaged (Altered, Damaged), none
 //           without a condition;
 // [facet]   facetFilter, the one reader: a category main or Also (Military keeps Castle hill by its Also), several values of a facet add up
 //           (any), the facets narrow each other (all: Architecture + Lost is the palace and the twin church); the counts per value with
@@ -25,7 +26,7 @@ const cx = { console, on() {}, emit() {}, pipe(n, v) { return v }, edPart() {}, 
 vm.createContext(cx);
 const load = (f, m) => { let s = fs.readFileSync(path.join(SRC, f), 'utf8'); if (m) s = m(s); vm.runInContext(s, cx, { filename: f }) };
 load('core/state.js');
-load('world/places.js', s => mut('fate', s, 'return c.i===0?"fate_survived":c.i===c.n-1?"fate_lost":"fate_damaged"', 'return c.i===0?"fate_lost":c.i===c.n-1?"fate_survived":"fate_damaged"', 'the fate\'s ends swapped'));
+load('world/places.js', s => mut('fate', s, 'return c.i===0?"fate_survived":c.i>(c.n-1)/2?"fate_lost":"fate_damaged"', 'return c.i===0?"fate_lost":c.i>(c.n-1)/2?"fate_survived":"fate_damaged"', 'the fate\'s ends swapped'));
 load('world/zone-plan.js');
 { const z = fs.readFileSync(path.join(SRC, 'world', 'zones.js'), 'utf8'), cut = z.indexOf('/* ----- the Editor:'); vm.runInContext(z.slice(0, cut), cx, { filename: 'world/zones.js' }); }
 { const t = fs.readFileSync(path.join(SRC, 'card', 'terms.js'), 'utf8'), m = /D\.wall\.terms=(\[[^]*?\}\]);\r?\n/.exec(t); vm.runInContext('D.wall.terms=' + m[1].replace(/page:\[[^]*?\]\}/g, 'page:[]}'), cx); }
@@ -59,8 +60,8 @@ ok('[hidden] ...places and sections still show during the game ("river": the pla
 
 // ---------- [fate] ----------
 const fateOf = st => cx.placeFate({ status: st });
-ok('[fate] the condition scale\'s ends: Intact survived, Lost lost; Altered, Damaged and Ruin damaged; no condition no fate',
-  fateOf('intact') === 'fate_survived' && fateOf('lost') === 'fate_lost' && ['altered', 'damaged', 'ruin'].every(s => fateOf(s) === 'fate_damaged') && fateOf('') === '' && fateOf('nope') === '',
+ok('[fate] the condition scale: Intact survived; Ruin and Lost lost (P10.7e\'s default); Altered and Damaged damaged; no condition no fate',
+  fateOf('intact') === 'fate_survived' && fateOf('lost') === 'fate_lost' && fateOf('ruin') === 'fate_lost' && ['altered', 'damaged'].every(s => fateOf(s) === 'fate_damaged') && fateOf('') === '' && fateOf('nope') === '',
   ['intact', 'altered', 'damaged', 'ruin', 'lost', ''].map(fateOf));
 ok('[fate] ...on the Lab wall: the palace and the twin church lost, Castle hill and the domed church damaged, the arched gate survived, the two Coming soon places none',
   JSON.stringify(D.wall.pois.map(p => p.id + ':' + cx.placeFate(p))) === JSON.stringify(['twin_tower_church:fate_lost', 'domed_church:fate_damaged', 'arched_gate:fate_survived', 'castle_hill:fate_damaged', 'hilltop_convent:', 'arcaded_house:', 'ribeira_palace:fate_lost']),
