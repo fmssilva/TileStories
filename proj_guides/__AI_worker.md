@@ -19,23 +19,26 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.8 The wall comes alive (calls 115, 170), proj_guides\_4.5_Wall_Experiences_Study.md`
+## `And now: Lab round -- P10.9 The city through time, and the show for everyone (calls 118, 173, 174), proj_guides\_4.5_Wall_Experiences_Study.md`
 GATE: Lab.
 
 **Where we are:**
-- **P10.7g is done** (review item 169). Built: the suggestions' engine, the moments, the one pace and the in-tour asks. Its 680 lines are rendered in Ryan · Duarte, and the Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **This round is `_4.5.1` §6.1's P10.8 row.** It is the shape of `_4.5` §8's old P10.6 row.
+- **P10.8 is done** (review item 172): moments, the show (E2), Dusk and the sound walk. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **This round is `_4.5.1` §6.1's P10.9 row** (E3's acts 3-4 and the slider, on the palace's region), plus the developer's P10.8 answers (call 174).
 - **Read first:**
-  - `_4.5` §4 (E): E2 (the show), E4 (only b, the window glows) and E5 (the sound walk); the scene frame at the head of (E); §5.1 (the show: at most one per 10 minutes, offered, never two in a row); §5.3 (the Editor);
-  - `_4.4` §5 (the hosts, the ladder file → code twin → still);
-  - call 115 (the method: the easiest way that shows it, with its Unity path named) and call 170 (the developer's answers to P10.7g);
-  - the Wall Life uses as they are (`lifeFire`, the Living panel, the river flows, the carriage, a sound on a region), Zones and sections (P10.5), the earthquake scene's frame, and P10.7g's `offerPace`.
-- **The developer's answers to P10.7g (call 170):**
-  - (a) **A place added at a stop's end comes next.** It is the next stop, the rest of the route follows it, and the minutes stay honest. Update `routeReduce`'s `insert` and test13y's sg_stop.
-  - (b) **The article is per language and per name.** EN "Castle Hill" has none, "the Arched gate" has one; in PT every name has its own. Store it on the name, not as a rule.
-  - (c) **"Looking at" uses the view's central band,** as the wake does (P10.7e), not the older Ribeira wall's middle cell. The palace then gets its 12 s look offer. Check test13b against it.
-- **The paid heroes H4-H6 run in parallel, outside `src/`,** by the Architect's hero agent in `hero/`. Do not touch `hero/`. E2 uses today's assets: the code twins and the approved H1-H3. The quay's living video may replace its twin later, as one record swap.
-- **Only the Ryan · Duarte voice set is rendered and published.** Spend no time on size or performance work: this is a prototype.
+  - `_4.5` §4 (E) E3 and the scene frame at the head of (E);
+  - call 118 (Q8: the palace's region first);
+  - calls 173 and 174 (library first; drafts only in the prototype; the show's two ways to watch);
+  - `_4.4` §4 (Make media, the hosts, the ladder) and the earthquake scene (`world/wall-scene.js`, P9.1-P9.2);
+  - P10.8's `wall-show.js`, `moment-plan.js` and the rest view.
+- **The media are drafts only** (call 174 d): pick by the effect's wow, never by accuracy. No paid calls from this round.
+- **A hero agent works in `hero/H7/` at the same time:**
+  - it looks for library sources for acts 3 and 4 first (public-domain engravings of the Pombaline Praça do Comércio, a free photo of today's river front);
+  - it makes 2 cheap AI drafts of act 3;
+  - it writes `hero/H7/READY.json` with the suggested records.
+  - Read it near the end. If it is not there yet, the acts play their code twins (a tinted repaint and a crossfade) and the records come in the next round as one swap.
+  - Do not edit `hero/`.
+- **Only the Ryan · Duarte voice set is rendered and published.** No size or performance work.
 
 **The PC:**
 - **One heavy process at a time:**
@@ -44,96 +47,95 @@ GATE: Lab.
   - check for stray processes;
   - run reruns as ONE background script;
   - if you use helper subagents, at most one runs tests at a time, always under the lock.
-- **The hero agent may hold the lock** for its local processing (masks, ffmpeg). Wait while it does; it waits for you too.
-- **No self-test, and NOT the FULL or core tier** (core ran in P10.7g).
+- **The hero agent may hold the lock** (as `heroes`). Wait for it.
+- **No self-test, and NOT the FULL or core tier.**
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
 ### Build
-1. **Moments (6.3)** (`D.wall.moments[]`, `{parts:[{use, at_s}]}`, fired through `lifeFire`):
-   - a moment is a named order of the uses that already exist;
-   - the Editor's 6.3 lists each moment's parts in time order, in place: each part a use picked from Places, at a second;
-   - each moment has its offer line and its length per visit length;
-   - the first row is "Automatic · every use that points at the content, left to right";
-   - the scene frame (offered with its length, Show me / Just tell me, lowered and skipped) is reused as it is.
-2. **E2 · the show**, 60-90 s across the whole wall:
-   - ships sail in on the river, the bells ring left to right, people cross the square and a carriage passes, birds lift from the castle, and it ends on the palace in light;
-   - **Quick:** 45 s;
-   - **Calm:** 4 stills crossfading with the sound;
-   - **RM:** stills;
-   - **Fun:** Azu conducts;
-   - **Expert:** a line about the painters' workshop at the end;
-   - **the budget:** the show counts alone (as scenes do), is offered once a visit, and is the finale of Classic and Deep;
-   - it follows P10.7g's one pace: never two shows in a row, at most one per 10 minutes.
-3. **E4 b · the window glows** (6.3 › Dusk, automatic):
-   - every region with the role "Window or door" glows one by one, as canvas tints and glow sprites;
-   - Calm: on at once, no flicker; RM: a still; always under 3 flashes a second;
-   - painted glows and a warm grade only, never darkening.
-   - (The full dusk, E4 a, stays for later.)
-4. **E5 · the sound walk:**
-   - each section's period sound crossfades by `visitorAlongWall()`, under Azu's voice (the guide's mix and ducking);
-   - Places › Zones › each section › its sound, in place;
-   - Calm: low; off when the visitor's Sounds is off; captions describe it ("[bells]");
-   - use the Lab's existing sfx; register what is missing as job cards; no paid render.
-5. **The answers (a) (b) (c) above.**
-6. **New guide lines** (the show's offer and its Fun and Expert lines, the sound walk's captions):
-   - EN and PT, Fun and Expert;
+1. **E3 · the city through time, on the palace's region:**
+   - Two new acts after the earthquake in the same scene (one `WallScene`; acts as region patches):
+     - act 3 is the Pombaline rebuilding (the Praça do Comércio's arcades rise where the palace stood);
+     - act 4 is today (a photo crossfade of the river front).
+   - **The time slider:** the kind's control after the scene. Code, a continuous control: c. 1700 → the quake → the rebuilding → today.
+   - **Labels and How we know:** each act carries its label ("Reconstruction · AI" for an AI repaint; "Reconstruction" for an engraving recoloured by code). Today's photo carries its credit.
+   - **Forms:** Fun ("and they built it again, stronger"); Expert (dates and the Marquis of Pombal's plan); Calm and RM (four stills); Quick (acts 1-3 in 40 s, the region only).
+   - **The Editor:** Places › The wall › On the wall › the scene gains Acts, each with its forms and its record, in place.
+   - **Make media's sources** follow the library-first order (call 173 g): Code look · Stock · Upload · Blender · Capture · Generate.
+2. **The show for everyone (call 174 a-c):**
+   - **The offer reads "Show me" / "Not now".** Not now closes it; the show stays in the ✦ menu.
+   - **The show is Quick's finale too,** in its 45 s form (Classic 75 s, Deep 90 s).
+   - **Two ways to watch, the visitor's choice. Analyse the best flow first** (step 1 of the brief's 2 main steps), then build it:
+     - **On the phone (a film):** the rest view shows the whole wall and glides to each part as it plays, ending on the palace. The phone can be lowered.
+     - **On the real wall (AR):**
+       - Azu first guides the visitor to a good spot: step back and to the side, so most of the wall fits;
+       - during the show, an **aim target** (like a pilot's sight, at the spot the camera should point) plus an arrow and Azu lead the eye to each part;
+       - a part the visitor misses is not replayed; the show goes on.
+     - **Tours try to end at a strategic point** for the show (a far end, or further back). The planner adds this as a soft rule for the finale's last stop.
+     - The choice is asked once at the offer ("On your phone, like a film · On the wall"). It is remembered for the visit, and each way names its Unity path.
+   - **Put the print of the flow in front of the developer:** the choice, the move-back guide, the aim target and the film.
+3. **The heroes' drafts on the wall** (call 174 d; read `hero/H4`, `hero/H6` READY.json; do not edit `hero/`):
+   - **The living quay:** the most striking take already made. That is probably the 720p take 3, post-processed like draft b's preview with the same mask, palette lock, grout and ping-pong; or draft b's stacked MP4 as it is if processing a take is heavy.
+     - Use the Living-panel host on the quay. Draft, labelled "Animated with AI". The code twin stays the fallback.
+     - Any processing runs under the lock, writes into `lab_src/assets/` (not `hero/`), and keeps its script beside the round's scratch.
+   - **The cover patch:** take 3 (`hero/H6/door_cover.png`) on the Twin-tower church's door. A free grain pass in code makes the arch's outline vanish. The door opens over it.
+   - **The palace's colour:** the most striking colour draft already made (take 6 recolours in place; takes 1-4 paste a domed palace, which may be more striking: pick by wow). Use the Repaint host with its reveal along the tile grid, labelled "Reconstruction · AI".
+4. **Fold-ins:**
+   - **test12r** is red twice alone (its quake section: "Cannot set properties of null (setting 'speed')"). It is real: fix it.
+   - **test13b** keeps a null `.state` after wt_lead: fix it.
+   - **test12j [matrix],** test12g [inplace] and test13h [roles] [editor] (P10.8's report): decide stale or real.
+   - **The rest of the handed-off FULL list** (the tracker): timebox to about a quarter of the round, and hand the rest off by name.
+5. **New guide lines** (the acts' Fun and Expert lines, the slider's, the show's choice, the move-back guide, the aim target's prompts):
+   - EN and PT;
    - warm, never "Now + name";
    - register them only; the Architect renders them in Ryan · Duarte.
-7. **P10.7g's open polish point:** What next?'s "For you" eyebrow does not show in its row.
-- Each part names its Unity path (`_4.5` E2: a `WallMoment` Timeline firing EffectUses; E4 b: region materials with an emissive tint; E5: AudioSources per section).
 
 ### Tests (each alone; the feature's tests)
-1. **A Node test for the moments,** with MUTATE on each rule:
-   - parts in time order;
-   - Automatic left to right;
-   - Quick 45 s;
-   - one show a visit, none within 10 minutes of another;
-   - the budget counts the show alone;
-   - the sound walk's crossfade weights along the wall.
+1. **A Node test for the acts and the show's ways,** with MUTATE on each rule:
+   - the acts' order and lengths per visit length (Quick 40 s, region only);
+   - the slider's four stops;
+   - the show's finale for Quick, Classic and Deep (45, 75 and 90 s);
+   - "Not now" never replays the offer the same visit;
+   - the strategic end as a soft rule (it never breaks the route's other rules).
 2. **Scenes, through the real controls:**
-   - **`wl_show`:** Classic's tour reaches its end; the show is offered with its length; Show me; the parts fire in order; skip works; Quick's is 45 s.
-   - **`wl_calm`:** Calm shows 4 stills crossfading; RM shows a still.
-   - **`wl_glow`:** Dusk; the windows glow one by one; Calm on at once.
-   - **`wl_walk`:** the visitor moves along the wall; the section's sound crossfades; the caption names it; Sounds off is silent.
+   - **`ct_acts`:** the quake plays, then acts 3 and 4 on the palace; the slider goes back to c. 1700; Calm shows the stills.
+   - **`ws_film`:** the show's offer; "On your phone"; the rest view glides to the ships, the bells and the square, and ends on the palace.
+   - **`ws_ar`:** "On the wall"; the move-back guide; the aim target sits on the ships' part, then moves to the bells.
+   - **`ws_quick`:** Quick's tour ends with the 45 s show.
+   - **`hero_wall`:** the living quay plays on the quay, the door opens over its cover patch, and the palace's colour reveals along the grid. Each is labelled.
 3. **The feature file**, with MUTATE. Run the new file twice.
-   - These stay green alone: test13y, test13x, test13w, test13u, test13l, test12r, test12q, test12s, test11y and test8q.
-4. **FULL fold-ins handed off by P10.7g** (the tracker lists each). Timebox them to about a quarter of the round; hand the rest off by name.
-   - First the groups this round touches: routes and the strip (test12x, test12z, test13b, test8p, test12r) and the tour's words and minutes (test9t ×6, test9u ×2; the articles change [article]).
-   - Then test10m and test10n (a complete stand-in set) and test12b (name a record).
-   - Make test13y's ask_quiz and test9da's drag and Compact waits deterministic: each was red once and green on a rerun alone (review item 169).
-   - Stale means rewrite the check to today's design, citing the call; real means fix the code; never weaken a check.
-5. **The print `p108\cap\alive.png`:**
-   - the show's offer;
-   - three moments of the show;
-   - Calm's still;
-   - the window glows;
-   - the sound walk's caption;
-   - the Editor's 6.3 (a moment's parts) and Zones › a section's sound;
+   - These stay green alone: test14a, test13z, test13y, test13x, test13u, test12s, test11y and test8q, plus test12r and test13b once fixed.
+4. **The print `p109\cap\time.png`:**
+   - the four acts and the slider;
+   - the show's choice;
+   - the move-back guide;
+   - the aim target;
+   - the film's glide;
+   - the living quay, the door and the colour on the wall;
+   - the Editor's Acts;
    - the four looks, plus text L.
 
 **Out of this round:**
-- E3 (P10.9), E1's changes, the full dusk (E4 a), E9;
-- the paid heroes (the Architect's hero agent);
+- E3 on the whole wall;
+- the photo moment (P10.10);
+- any paid media (the hero agent's);
 - the FULL and core tiers;
 - Unity;
-- paid media;
 - any size or performance work.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p108\`.
+- Scratch folder: `...\scratchpad\p109\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 1-3 with their tests and hand off 4-7 in the tracker). Order: 5, 1, 2, 3, 4, 6, 7, the FULL fold-ins, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 1-3 with their tests and hand off 4-5 in the tracker). Order: 2 (the flow's analysis first), 1, 3, 5, 4, then the tests.
 
 WHAT (acceptance):
-1. **Moments** are authored in 6.3 and fire their parts in order.
-2. **The show** plays across the wall as Classic's finale, with its Quick, Calm, RM, Fun and Expert forms.
-3. **The windows glow** and **the sound walk** crossfades by section.
-4. **The answers** (added next, the per-name article, the central band) are built.
-5. **The tests are green alone and the print is made.** The merge plan has "P10.8 done" (the next free number; re-read the file's end), and the tracker is current.
+1. **The palace's region** goes from c. 1700 through the quake and the rebuilding to today, with a slider, labelled.
+2. **The show is offered at every tour's end** with "Not now", and plays as a film or on the wall, the visitor's choice, guided in AR by the aim target.
+3. **The heroes' drafts** play on the wall with their labels.
+4. **test12r and test13b are green alone, the tests are green alone and the print is made.** The merge plan has "P10.9 done" (the next free number; re-read the file's end; the last is 174), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
