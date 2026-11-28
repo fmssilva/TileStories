@@ -98,6 +98,7 @@ function mediaRecRows(r){var i=D.media.indexOf(r),P="D.media."+i+".",pv=mediaPro
     row("Evidence",pseg(P+"evidence.kind",["record","reconstruction"],["A record","A reconstruction"]),"A record: made from the thing itself, or at its time. A reconstruction: how it may have looked; the phone shows its Reconstruction label and How we know.")+
     row("How sure are we?",pseg(P+"evidence.sure",MEDIA_SURE.map(function(x){return x[0]}),MEDIA_SURE.map(function(x){return x[1]})),"Shown on demand, in How we know.")+
     row("How we know",kWords(r.evidence.how,function(){return'data-mlhow="'+i+'"'}),"The evidence in a few words: what How we know says on the phone.")+
+    twlDepictsRow(r,i)+
     rowRo("Disclosure label",MEDIA_LABEL_WORDS[mediaLabel(r)],"A fixed rule over its evidence and its AI record (EU AI Act Art. 50): a reconstruction shows its label, with the AI mark when AI took part.")+
     (r.moves?row("Still",psel(P+"still",[["","(none)"]].concat(mediaOpts(["picture"]))),"What a moving record shows when it does not move: under Reduce Motion, in a still capture, while it loads. Every moving record needs one."):"")+
     (r.kind==="model"?rowRo("Levels of detail",(r.lods||[]).map(function(l){return l.level+" "+mediaMB(l.size)}).join(" · ")||"(one)","Its LODs: the device's detail level picks one (Unity: a LODGroup)."):"")+

@@ -4,7 +4,7 @@
    - Its cards come by themselves from the places' Timeline blocks (Places › the POI › Card: each block's events; a card's words are the
      event's, edited in place on 6.2 or on the block, one set of words): one card a stop ("1580s · The Torreão rises"), then topped up to
      the visitor's count, never two of one era. Fun: 4 cards, each with its picture; Expert: 6, with 1755 and the Pombaline years.
-   - Uncertain dates ("c. 1500", "1580s") are spans: cards whose spans meet are one era, right in either order (sortEra, sortJudge).
+   - Uncertain dates ("c. 1500", "1580s") are spans: cards whose spans meet are one era, right in either order (parseDate, sortJudge).
    - The strip: the cards as a list, the oldest at the top; a tap on two cards swaps them, or a drag drops one on another; Check. A try
      marks the cards in place; 3 tries, then the answer (the cards slide into order, each with its date).
    - The fly-back: in time order, the view goes to each card's place and the card flies there from the strip; the wall keeps the timeline
@@ -132,13 +132,13 @@ on("voice.lines",function(V){var O="world/wall-sort",g=sortGame();if(!g)return;V
 
 /* ----- the Editor: 6.0 › Games (the sort's rules), 6.2 › the timeline sort (its cards in place, on a route, Shown, Try) ----- */
 on("exp.gamerules",function(h){return h+rowRo("The timeline sort's tries",SORT_RULES.tries+" tries, then the answer (the cards slide into order with their dates)","G5: a try marks the cards in place. A code declaration (SortRules, PROPOSED).")+
-  rowRo("The timeline sort's cards","Fun "+SORT_RULES.fun.n+", each with its picture; Expert "+SORT_RULES.expert.n+", with 1755 and the Pombaline years (1756 to 1777); an approximate date spans "+SORT_RULES.approx+" years either side, and cards of one era are right in either order","Uncertain dates are grouped into eras so the sort is fair. A code declaration.")});
+  rowRo("The timeline sort's cards","Fun "+SORT_RULES.fun.n+", each with its picture; Expert "+SORT_RULES.expert.n+", with 1755 and the Pombaline years (1756 to 1777); an approximate date spans "+TIME_RULES.approx+" years either side (the one date parser, The wall › Time), and cards of one era are right in either order","Uncertain dates are grouped into eras so the sort is fair. A code declaration.")});
 GAME_EDIT.sort={line:function(g){var n=sortDeckOf(sortPlaces()).length;return{sub:"Automatic · from the timelines · "+n+" cards"+(g.route==="finale"?" · a route's end":""),count:n+(n===1?" card":" cards")}},rows:function(g){
   var G0="D.wall.games."+D.wall.games.indexOf(g),deck=sortDeckOf(sortPlaces()),ids=deck.map(function(c){return c.id});
   var h=rowRo("Kind","A timeline sort (G5)","The visitor puts the wall's moments in order on a strip; on the wall each card flies back to its place. Unity: a UI Toolkit drag list, then the fly-back in world space (PROPOSED).")+
     rowRo("Made from","Automatic · from the timelines: each place's Timeline block (Places › the POI › Card), "+sortPlaces().length+" places","A new event on a place's Timeline joins by itself. One card a stop; the visitor's count (6.0).")+
     note("Its cards for the scope bar's audience, in time order (each opened: its words in place, its date's era, its place). A card's words are its Timeline event's: edited here or on the block, one set of words.");
-  deck.forEach(function(c,k){var e=sortEra(c.date);h+=fo("sc:"+c.id,fmtNum(k+1)+". "+esc(c.date)+" · "+esc(c.text)+' <span class="sub">· '+esc(rtName(c.place))+'</span>',null,function(){
+  deck.forEach(function(c,k){var e=parseDate(c.date);h+=fo("sc:"+c.id,fmtNum(k+1)+". "+esc(c.date)+" · "+esc(c.text)+' <span class="sub">· '+esc(rtName(c.place))+'</span>',null,function(){
     return row("Its words",kWords(c.words,function(l){return'aria-label="'+esc("The card's words ("+langNameEn(l)+")")+'"'},{rows:2}),"The Timeline event's words, in the scope bar's language: the card says them on the strip.")+
       rowRo("Its date",esc(c.date)+(e.approx?" · an era: "+e.lo+" to "+e.hi:" · "+e.lo),"From the event. An uncertain date is a span: cards whose spans meet are right in either order.")+
       refRow("Its place",rtName(c.place)+(c.pic?" · with its picture":""),'data-srgo="'+esc(c.place)+'"',"Edit in Places › the POI › Card ›","Where it flies back on the wall; its Timeline block holds the date and the picture.")},3)});

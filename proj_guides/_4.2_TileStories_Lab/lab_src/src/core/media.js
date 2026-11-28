@@ -188,7 +188,7 @@ D.media=[
     files:{lab:"hero/H7/act4_today_halun_9656.jpg"},fits:{wall:"lisbon_1755",box:[280,273.125,500,396.875],grout:false,blend:"crossfade"},
     make:{how:"stock",tool:"Wikimedia Commons + code (crop, a gentle grade)",takes:1,picked:1,cost:{usd:0},when:"2026-11"},inputRights:"open",
     source:{by:"Jakub Hałun",from:"Wikimedia Commons",url:"https://commons.wikimedia.org/wiki/File:View_of_Pra%C3%A7a_do_Com%C3%A9rcio_from_the_Tagus_River_in_Lisbon,_20250604_2038_9656.jpg"},licence:"CC BY 4.0",
-    credit:T("Photo: Jakub Hałun, CC BY 4.0, via Wikimedia Commons","Foto: Jakub Hałun, CC BY 4.0, via Wikimedia Commons"),evidence:{kind:"photo",sure:"high",how:T("A photo from the Tagus, 4 June 2025: the arch, the statue and the east wing.","Uma fotografia tirada do Tejo, a 4 de junho de 2025: o arco, a estátua e a ala nascente.")}}),
+    credit:T("Photo: Jakub Hałun, CC BY 4.0, via Wikimedia Commons","Foto: Jakub Hałun, CC BY 4.0, via Wikimedia Commons"),depicts:"2025",evidence:{kind:"photo",sure:"high",how:T("A photo from the Tagus, 4 June 2025: the arch, the statue and the east wing.","Uma fotografia tirada do Tejo, a 4 de junho de 2025: o arco, a estátua e a ala nascente.")}}),
   /* round P10.9 (E3): the acts' own records, the code's patches until their files come (call 174 d: then one swap): the rebuilding's
      arcades (a tinted repaint by code: Reconstruction) and today's river front (its colours by code until its photo, which carries its credit) */
   mRec({id:"scene_rebuild1758",kind:"scene",make:{how:"code"},inputRights:"own",name:"The rebuilding, 1758 (act 3 of the scene)",file:"",size:0,tier:"full",moves:true,home:"_wall",review:"approved",

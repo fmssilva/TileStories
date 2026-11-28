@@ -308,10 +308,13 @@ var KPREV={
     strip's inset lit (stripFollow: the dot moves as the strip snaps, M1). Unity: NavStrip of TileViews, the rail a line element and dot
     elements, the date's scrim a ramp sprite */
  "timeline":function(b){var tw=kindWords(b,"timeline"),ev=(tw.events||[]).slice(),now=kopt("timeline","now")==="true",pics=kopt("timeline","pics")==="true",lk=kopt("timeline","look");
-   if(now&&tw.now)ev.push([TXT("timeline_now"),tw.now,"media:paco_gallery_2"]);
+   if(now&&tw.now)ev.push([TXT("timeline_now"),tw.now,"media:h7_act4_today"]);
    if(lk==="vertical")return '<div class="tl">'+ev.map(function(e){return'<div><b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}).join("")+'</div>';
    if(lk==="strip")return hstrip(ev.map(function(e){return'<div class="tcard">'+(pics?tilePic(e[2]||"media:paco_gallery_1"):"")+'<b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}));
-   return '<div class="hstrip tlr" data-follow>'+ev.map(function(e,i){return'<div class="tlr__ev'+(i?"":" is-at")+'"><span class="tlr__node"><i class="tlr__dot"></i></span><div class="tlr__card">'+(pics?tilePic(e[2]||"media:paco_gallery_1"):"")+
+   // round B1: each event's date read by the one date parser (its span on the event); the lit event follows the wall's time while it is
+   // away from home (world/time-plan.js timeLitIndex), else the first
+   var lit=timeAway()?Math.max(0,timeLitIndex(ev.map(function(e){return e[0]}),timeYear("years",timeState().years))):0,span=function(d){var p=parseDate(d);return p?' data-lo="'+p.lo+'" data-hi="'+p.hi+'"':""};
+   return '<div class="hstrip tlr" data-follow>'+ev.map(function(e,i){return'<div class="tlr__ev'+(i===lit?" is-at":"")+'"'+span(e[0])+'><span class="tlr__node"><i class="tlr__dot"></i></span><div class="tlr__card">'+(pics?tilePic(e[2]||"media:paco_gallery_1"):"")+
      '<b class="tlr__date">'+esc(e[0])+'</b></div><span class="tlr__words">'+esc(L(e[1]))+'</span></div>'}).join("")+'</div>'},
  /* Compare Points (P6.5, B.3): the places it compares are the wall's (world/places.js, placeById), as Related's: each one's name in the
     visitor's language and its own condition (Places › the POI), never words of its own */

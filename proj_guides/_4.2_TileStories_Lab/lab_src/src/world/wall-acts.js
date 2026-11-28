@@ -6,10 +6,11 @@
      a tinted repaint (the code twin) or a picture record in its place; the rebuilding line as it begins;
    - act 4, today: today's river front crossfades in over the same region (a photo with its credit; its code twin the square's colours).
    The top bar shows the act's date and its label (Reconstruction, with the AI mark for an AI repaint; the photo's credit for today).
-   Then the time slider (a continuous control, the kind's: c. 1700 → 1755 → 1758 → today), the region following it; Done, or a quiet
-   while, and the tour goes on. Skip leaves the slider out. Unity: the WallScene Timeline's act tracks (region quads with a grid-reveal
-   Shader Graph, a crossfade track), the slider a UI Toolkit Slider driving the same material blend (WallSceneActs, ActsRule,
-   TimeSliderRule PROPOSED). */
+   The acts are stops of the wall's Years axis (world/time-plan.js D.wall.time, round B1): then the time control (world/time-control.js)
+   opens on the acts' stops (c. 1700 → 1755 → 1758 → today, continuous), moving the wall's one clock (G.time, by the journey); the region
+   follows the clock, and so do the markers. Done, or a quiet while, and the tour goes on; the scene's end takes the wall home. Skip
+   leaves the control out. Unity: the WallScene Timeline's act tracks (region quads with a grid-reveal Shader Graph, a crossfade track),
+   driven by TimeState's blend (WallSceneActs, ActsRule PROPOSED; the control TimeControlView). */
 ["ws_act_1700","ws_act_today","ws_slider_line","ws_stop_1700","ws_stop_1755","ws_stop_1758","ws_stop_today","ws_slider_aria","ws_slider_done"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 /* the acts' code colours (a tinted repaint): the new stone of 1758, today's ochre and its white trim, the arches' shade */
 var ACT_ART={stone:[232,218,190],ochre:[238,196,98],trim:[250,246,236],shade:[96,76,56],sky:[196,216,234]};
@@ -27,7 +28,7 @@ on("scene.acts",function(s,t){var p=s.plan,k=actAt(p,t);if(k<0)return;var a=p.ac
   // an act's line, once the guide is free
   if(s.actLine&&!s.saying&&s.phase==="play"){var w=s.actLine;s.actLine="";wsSay(s,[TXT(w)])}});
 /* the top bar: the act's date (the slider's stop) and its label */
-on("ws.topLabel",function(s){if(!s||!s.plan||!s.plan.acts)return;var key=s.phase==="slider"?ACT_RULES.stops[timeStop(s.v)]:(s.plan.acts[Math.max(0,actAt(s.plan,s.t))]||{}).key;if(!key)return;return waLabel(s,key)});
+on("ws.topLabel",function(s){if(!s||!s.plan||!s.plan.acts)return;var key=s.phase==="slider"?axisOf("years").stops[timeStop("years",timeState().years)].id:(s.plan.acts[Math.max(0,actAt(s.plan,s.t))]||{}).key;if(!key)return;return waLabel(s,key)});
 function waLabel(s,key){var a=actOf(s.sc,key);if(!a)return"";var yr='<span class="wa-year">'+esc(TXT(a.stop))+'</span>',g=a.region?waRung(s.sc,key):null,rec=g&&g.rung==="file"?g.rec:a.record?mediaRec("media:"+a.record):null;if(!rec)return yr;
   var lb=mediaLabel(rec);if(lb==="none")return yr+'<span class="wa-credit">'+esc(L(rec.credit))+'</span>';return yr+compHtml("recon",{id:rec.id,ai:/-ai$/.test(lb)})}
 /* the label the act shows (the tests and the Editor): its words */
@@ -55,34 +56,21 @@ function waArcades(x,B,look){var W=B.x1-B.x0,H=B.y1-B.y0,f={x0:B.x0+W*0.03,x1:B.
   // the cornice and the floors' lines (today: the white trim)
   x.save();x.strokeStyle=c32(today?ACT_ART.trim:ACT_ART.shade,today?0.9:0.5);x.lineWidth=0.5*D.wall.plane.pxcm;[f.y0,f.y0+fh*0.5,f.y1-fh*0.45].forEach(function(y){x.beginPath();x.moveTo(f.x0,y);x.lineTo(f.x1,y);x.stroke()});x.restore()}
 /* one stop of the slider (or a still) over the region at alpha a: c. 1700 nothing, 1755 the ash still, 1758 the arcades, today today's */
-function waStop(e,s,B,key,a){if(a<=0.01||key==="c1700")return;if(key==="quake"){wsStillDraw(e,s,B,"ash",a);return}wsLayer(e,"wa_"+key,function(x){waPatch(x,s,B,1,key==="today"?"today":"stone")},B,a)}
+function waStop(e,s,B,key,a){if(a<=0.01||key==="c1700"||!actOf(s.sc,key))return;if(key==="quake"){wsStillDraw(e,s,B,"ash",a);return}wsLayer(e,"wa_"+key,function(x){waPatch(x,s,B,1,key==="today"?"today":"stone")},B,a)}
 on("world.drawUnder",function(e){var s=G.scene;if(!s||s.sc.kind||!s.plan||!s.plan.acts||s.phase==="offer")return;var p=s.plan,B=waBox(s),t=s.t;WORLD.busy=true;s.pxu=e.sc;s.actK={};
-  if(s.phase==="slider"){var tv=timeAt(s.v);waStop(e,s,B,tv.a,1-tv.k);waStop(e,s,B,tv.b,tv.k);s.actK={a:tv.a,b:tv.b,k:tv.k};return}
+  if(s.phase==="slider"){var tv=timeAt("years",timeState().years);waStop(e,s,B,tv.a,1-tv.k);waStop(e,s,B,tv.b,tv.k);s.actK={a:tv.a,b:tv.b,k:tv.k};return}
   // Calm and Reduce Motion: the acts' stills (the arcades, today) cross-faded; the earthquake's own are wall-scene's
   if(p.form!=="full"){var St=sceneStillAt(p,Math.min(t,p.len_s-0.001));if(!St)return;var nx=p.stills[St.i+1],m={arcades:"stone",today:"today"};
     if(m[St.key])wsLayer(e,"wa_st"+St.i,function(x){waPatch(x,s,B,1,m[St.key])},B,1-St.next);if(St.next>0&&nx&&m[nx.key])wsLayer(e,"wa_st"+(St.i+1),function(x){waPatch(x,s,B,1,m[nx.key])},B,St.next);s.actK.still=St.key;return}
   var k3=actK(p,"rebuild",t),k4=actK(p,"today",t);s.actK.rebuild=k3;s.actK.today=k4;s.actKSeen=s.actKSeen||{};s.actKSeen.rebuild=Math.max(s.actKSeen.rebuild||0,k3);s.actKSeen.today=Math.max(s.actKSeen.today||0,k4);
   if(k3>0&&k4<1)wsLayer(e,"wa_rebuild",function(x){waPatch(x,s,B,k3,"stone")},B,1);if(k4>0)wsLayer(e,"wa_today",function(x){waPatch(x,s,B,1,"today")},B,k4)});
 
-/* ----- the time slider after the scene (the kind's control: code) ----- */
-on("scene.after",function(s){if(!s.plan||!s.plan.acts||s.skipped||s.sc.slider===false)return;s.phase="slider";s.v=ACT_RULES.stops.length-1;s.slid={from:s.v,stops:[timeStop(s.v)],moves:0};s.lastTouch=performance.now();wsLog(s,"slider");
-  wsTop(true);waSlider(s);wsSay(s,[TXT("ws_slider_line")]);worldKick();
-  var iv=setInterval(function(){if(G.scene!==s||s.phase!=="slider"){clearInterval(iv);return}if(performance.now()-s.lastTouch>ACT_RULES.slider_idle_s*1000&&!s.saying){clearInterval(iv);wsLog(s,"slider idle");sceneEnd("its end")}},500);return true});
-/* the slider: the shared Slider component (its four stops as ticks), Done beside it; dragged on its track, or its arrow keys */
-function waSlider(s){var el=ph.querySelector(".wa-slider");if(!el){el=document.createElement("div");el.className="wa-slider";ph.appendChild(el)}var n=ACT_RULES.stops.length-1,i=timeStop(s.v),word=function(k){return TXT(actOf(s.sc,k).stop)};
-  el.innerHTML=compHtml("slider",{v:s.v/n,label:TXT("ws_slider_aria"),valueText:word(ACT_RULES.stops[i]),ticks:ACT_RULES.stops.map(function(k,j){return{at:j/n,label:word(k)}}),aria:{min:0,max:n,now:Math.round(s.v*100)/100,text:word(ACT_RULES.stops[i])},attrs:' data-wa="v"'})+
-    compHtml("chip",{label:TXT("ws_slider_done"),attrs:' data-wa="done"'});el.style.top=(wtTopBand()+48)+"px"}
-function waSet(s,v,why){s.v=Math.max(0,Math.min(ACT_RULES.stops.length-1,Math.round((+v||0)*100)/100));s.lastTouch=performance.now();s.slid.moves++;var i=timeStop(s.v);if(s.slid.stops[s.slid.stops.length-1]!==i)s.slid.stops.push(i);s.slid.min=Math.min(s.slid.min==null?9:s.slid.min,s.v);
-  waSlider(s);wsTop(true);worldKick()}
-/* the track follows the pointer from its press (Unity: the Slider's PointerMove) */
-ph.addEventListener("pointerdown",function(e){var t=e.target.closest&&e.target.closest('[data-wa="v"]'),s=G.scene;if(!t||!s||s.phase!=="slider")return;e.preventDefault();e.stopPropagation();
-  var n=ACT_RULES.stops.length-1,put=function(x){var r=ph.querySelector('.wa-slider [data-wa="v"]').getBoundingClientRect();waSet(s,Math.max(0,Math.min(1,(x-r.left)/r.width))*n,"drag")};put(e.clientX);
-  var mv=function(ev){put(ev.clientX)},up=function(){document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up)};document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up)},true);
-ph.addEventListener("keydown",function(e){var t=e.target.closest&&e.target.closest('[data-wa="v"]'),s=G.scene;if(!t||!s||s.phase!=="slider")return;var d={ArrowLeft:-0.1,ArrowDown:-0.1,ArrowRight:0.1,ArrowUp:0.1,Home:-9,End:9}[e.key];if(d==null)return;e.preventDefault();e.stopPropagation();
-  waSet(s,s.v+d,"key");var k=ph.querySelector('.wa-slider [data-wa="v"]');if(k)k.focus()},true);
-ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest('[data-wa="done"]');if(!t||!G.scene||G.scene.phase!=="slider")return;e.stopPropagation();e.preventDefault();feedback("tap");wsLog(G.scene,"slider done");sceneEnd("its end")},true);
-on("scene.end",function(s){var el=ph.querySelector(".wa-slider");if(el)el.remove();if(!s.plan||!s.plan.acts||!G.sceneLast)return;
-  G.sceneLast.acts={seen:s.actsSeen||[],plan:s.plan.acts.map(function(a){return a.key+" "+a.t0+"-"+a.t1}),dropped:s.plan.actsDropped,k:s.actKSeen||{},rung:s.actRung||{},slider:s.slid||null,v:s.v}});
+/* ----- the time control after the scene (world/time-control.js, on the acts' stops): the wall's clock at today, the journey's ----- */
+on("scene.after",function(s){if(!s.plan||!s.plan.acts||s.skipped||s.sc.slider===false)return;s.phase="slider";var st=actStops(s.sc);setTime("years",stopIndex("years",st[st.length-1]),"journey");wsLog(s,"slider");
+  wsTop(true);tcShow({host:"journey",stops:st,scene:s});wsSay(s,[TXT("ws_slider_line")]);worldKick();return true});
+/* the scene's end: its control closes and the wall goes home (the patches leave with the scene) */
+on("scene.end",function(s){if(ui.tc&&ui.tc.scene===s)tcHide();if(s.plan&&s.plan.acts&&timeAway())timeHome("home");if(!s.plan||!s.plan.acts||!G.sceneLast)return;
+  G.sceneLast.acts={seen:s.actsSeen||[],plan:s.plan.acts.map(function(a){return a.key+" "+a.t0+"-"+a.t1}),dropped:s.plan.actsDropped,k:s.actKSeen||{},rung:s.actRung||{},slider:s.slid||null,v:timeState().years}});
 
 /* ----- the voice registry: each act's line, the slider's, each audience ----- */
 on("voice.lines",function(V){(D.wall.scenes||[]).forEach(function(sc){if(!sc.acts)return;var nm=sc.name;V.auds(function(a){var who=" ("+(AUDN[a]||a)+")";
@@ -99,6 +87,6 @@ on("wsc.rows",function(h,sc,b){if(!sc.acts)return h;var pl=wsPlan(sc);
           rowRo("Act "+(j+1)+" · its label",waLabelWords(sc,a.key)+" · "+waRung(sc,a.key).why,"The label shown at the top while it plays, computed from its record (Reconstruction, with the AI mark when AI made it; a photo's credit); a tap opens How we know."):"";
       return rowRo("Act "+(j+1)+" · "+L(a.name),"Full: "+a.full+". Fun: "+a.fun+". Calm: "+a.calm+". Reduce Motion: "+a.reduced+". Still: "+a.still+".","Its forms, declared (the build checks each act has them: tools/effects_check.js).")+lens+
         (a.line&&a.key!=="rebuild"?row("Act "+(j+1)+" · its line",mpTx(a.line,true),"Said as the act begins (Fun's and Expert's versions with the scope bar)."):"")+rec}).join("")+
-    rowRo("The time slider","After the scene: "+ACT_RULES.stops.map(function(k){return TXT(actOf(sc,k).stop)}).join(" → ")+", continuous; Done, or "+ACT_RULES.slider_idle_s+" s untouched, and the tour goes on; Skip leaves it out",
-      "The kind's control (code, 6.3's rule: a continuous control is code): the visitor slides through the years and the region follows. Unity: a UI Toolkit Slider driving the acts' material blend.")});
+    rowRo("The time slider","After the scene: the time control on "+actStops(sc).map(function(k){return TXT(actOf(sc,k).stop)}).join(" → ")+", continuous, with ⌂ As painted; Done, or "+ACT_RULES.slider_idle_s+" s untouched, and the tour goes on; Skip leaves it out",
+      "The kind's control (code, 6.3's rule: a continuous control is code): the visitor slides through the years and the region and the markers follow the wall's one clock; its stops are the Years axis's (The wall › Time). Unity: TimeControlView driving TimeState.")});
 rowDemos(function(key){if(/^D\.wall\.scenes\.\d+\.acts\./.test(key)||/^tx:ws_(act|slider|stop)_/.test(key))return{wall:true,wait:0,act:wsDemo,ring:".wt-ball|.wtour"}});

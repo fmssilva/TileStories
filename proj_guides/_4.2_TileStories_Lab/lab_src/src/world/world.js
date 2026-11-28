@@ -76,18 +76,21 @@ function placeFocus(p,now,rl){if(WORLD.focus!==p.id)return 0;var d=rl?rl.o.motio
 /* a tour's spotlight (call 110 a): the other places' markers and labels at WT_SPOT_DIM of their alpha (as a tapped place's focus dims
    the others), faded in with the spot (k) */
 var WT_SPOT_DIM=0.55;
-function worldPlace(e,p,now,fp,tp,told){var prep=depthPlacePrepared(p),pres=placePresence(p),dim=(fp&&fp!==p?0.55:1)*(tp&&tp!==p?1-(1-WT_SPOT_DIM)*told.k:1)*(findCatOk(p)?1:0.3)*(prep?DEPTH_PREP.alpha:1),x=e.ctx,start=placeStart(p);
+/* round B1: the wall's time (world.placeTime, world/time-wall.js): a place not built yet waits (hidden or a ghost), pops in at its Built
+   year, takes the Lost look after its Lost year; nothing changes while the time is at home with the control closed */
+function worldPlace(e,p,now,fp,tp,told){var tm=firstAnswer("world.placeTime",p,now)||null;if(tm&&tm.a<=0.01)return;
+  var prep=depthPlacePrepared(p),pres=placePresence(p),dim=(fp&&fp!==p?0.55:1)*(tp&&tp!==p?1-(1-WT_SPOT_DIM)*told.k:1)*(findCatOk(p)?1:0.3)*(prep?DEPTH_PREP.alpha:1)*(tm?tm.a:1),x=e.ctx,start=placeStart(p);
   var regs=p.world.shapes.map(function(sh){return{sh:sh,r:placeLook(p,"region",sh)}}),showRegion=pres!=="point"&&regs.some(function(q){return!lookQuiet(q.r.o)});
   var f=placeFocus(p,now,regs[0]&&regs[0].r);
   if(showRegion)regs.forEach(function(q,si){var still=q.r.fx.form==="still",T=still?Infinity:now-(start+si*0.25);if(T<0){WORLD.busy=true;return}
     drawWallRegion(e,p,q.sh,q.r,{T:T,t:now-WORLD.t0,f:f,alpha:dim,idle:!still})});
   var pt=placeLook(p,"point"),small=pres==="both";
   if(!showRegion||pres==="both"){var a=Math.max(0,Math.min(1,(now-start)/0.4));if(pt.fx.form==="still")a=1;else if(a<1)WORLD.busy=true;
-    drawWallPoint(x,p.pos.x,p.pos.y,1/e.sc*(small?0.75:1)*(prep?DEPTH_PREP.size:1),p,pt,{a:a,f:showRegion?0:f,t:now,alpha:dim})}
+    drawWallPoint(x,p.pos.x,p.pos.y,1/e.sc*(small?0.75:1)*(prep?DEPTH_PREP.size:1)*(tm?tm.grow:1),p,pt,{a:a,f:showRegion?0:f,t:now,alpha:dim,gone:!!(tm&&tm.gone),ring:tm?tm.ring:true})}
   var o=pt.o,kk=1/e.sc,lv=placeLevel(p),la=Math.max(0,Math.min(1,(now-start)/0.4))*dim;if(pt.fx.form==="still")la=dim;
   // a prepared place (call 153 d) keeps its quieter marker and no name: the Depth's own places lead
   if(prep||!prefOf("labels")||lv&&lv.layers.label===false||o.label==="off"||o.label==="focus"&&!f)return;
-  var Rm=o.size_pt/2*kk*(small?0.75:1),name=L(p.name);
+  var Rm=o.size_pt/2*kk*(small?0.75:1),name=L(p.name)+(tm&&tm.tag?" · "+tm.tag:"");
   if(showRegion&&pres==="region"){var b=placeBox(p);drawWallLabel(e,name,b.x0,b.y0-(o.label_pt/2+10)*kk,kk,o,la,"left",p)}
   else if(o.label_pos==="below")drawWallLabel(e,name,p.pos.x,p.pos.y+Rm+(wallLabelPt(o)/2+10)*kk,kk,o,la,"center",p);
   else drawWallLabel(e,name,p.pos.x+Rm+6*kk,p.pos.y,kk,o,la,"left",p)}
@@ -177,7 +180,8 @@ function drawWallFill(e,p,F,g,A,idle,t,I,per){var x=e.ctx,px=e.pl.pxcm,pl=e.pl,m
 
 /* ----- a point (W's drawMarker): the shape and its fill, the category, the icon, the rim, the shadow, the status ring, the badge and its
    effect (a marker effect look, resolved: its period and strength; still under Calm and Reduced); k = pt -> the context's units;
-   st = {a: reveal 0..1, f: focus 0..1, t: clock, alpha} ----- */
+   st = {a: reveal 0..1, f: focus 0..1, t: clock, alpha, gone (round B1: the Lost look, hollow: an outline, dashed, no fill), ring
+   (false: no condition ring, a place before the scene's year through time)} ----- */
 function worldColours(){var m=themeMode();return{mode:m,glass:themeVar("--ts-app-glass"),surface:themeVar("--ts-surface"),ink:themeVar("--ts-ink"),accent:themeVar("--ts-accent"),label:themeVar("--ts-app-glass"),labelInk:themeVar("--ts-ink")}}
 function drawWallPoint(c,x,y,k,p,r,st){var P=r.o,C=worldColours(),cat=c32(wallCat(p).color,1),a=st.a==null?1:st.a,f=st.f||0,t=st.t||0,still=r.fx.form==="still";
   var fxl=P.effect!=="none"?effectResolve({look:"mk_"+P.effect}):null,fx=fxl&&fxl.fx.form!=="still"&&!still?fxl.o:null,FX=WALL_ART.fx,ease=function(v){v=Math.max(0,Math.min(1,v));return 1-Math.pow(1-v,3)};
@@ -193,6 +197,10 @@ function drawWallPoint(c,x,y,k,p,r,st){var P=r.o,C=worldColours(),cat=c32(wallCa
   if(P.shape!=="none"&&P.shadow>0){c.beginPath();c.ellipse(0,R*(0.95+0.25*f),R*(0.75-0.1*f),R*0.22,0,0,7);c.fillStyle=c32(WALL_ART.black,0.22*P.shadow*(1-0.4*f));c.filter="blur("+(3*k)+"px)";c.fill();c.filter="none"}
   var shape=new Path2D();if(P.shape==="tile")shape.roundRect(-R,-R,2*R,2*R,R*0.32);else if(P.shape==="diamond"){shape.moveTo(0,-R*1.12);shape.lineTo(R*1.12,0);shape.lineTo(0,R*1.12);shape.lineTo(-R*1.12,0);shape.closePath()}else if(P.shape!=="none")shape.arc(0,0,R,0,7);
   var fillCol=P.cat==="fill"||P.fill==="category"?cat:P.fill==="accent"?C.accent:P.fill==="ink"?C.ink:P.fill==="surface"?C.surface:P.fill==="tin"?c32(WALL_ART.tin,1):C.glass;
+  /* the Lost look: the marker's outline only, dashed in the wall's ink over a dark under-stroke (it reads on white and on cobalt), its
+     symbol faint inside: the place is gone, the tiles remember it */
+  if(st.gone&&P.shape!=="none"){c.setLineDash([3*k,2.5*k]);c.lineCap="round";c.lineWidth=3.5*k;c.strokeStyle=c32(WALL_ART.under,0.55);c.stroke(shape);c.lineWidth=2*k;c.strokeStyle=c32(WALL_ART.ink,1);c.stroke(shape);c.setLineDash([]);
+    var ls=2*R*P.icon_ratio/24;c.save();c.globalAlpha*=0.6;c.translate(-12*ls,-12*ls);c.scale(ls,ls);c.lineWidth=P.icon_stroke*(24/(2*R*P.icon_ratio))*k*1.1;c.lineCap="round";c.lineJoin="round";c.strokeStyle=c32(WALL_ART.ink,1);c.stroke(uiIconPath(wallCat(p).symbol));c.restore();c.restore();return}
   if(P.shape!=="none"){c.save();if(P.shadow>0){c.shadowColor=c32(WALL_ART.black,(0.42+0.25*f)*P.shadow);c.shadowBlur=(10+6*f)*k;c.shadowOffsetY=(3+3*f)*k}c.fillStyle=fillCol;c.fill(shape);c.restore();
     if(P.fill==="glass"){var gg=c.createLinearGradient(0,-R,0,R);gg.addColorStop(0,c32(WALL_ART.white,0.35));gg.addColorStop(0.45,c32(WALL_ART.white,0));gg.addColorStop(1,c32(WALL_ART.black,0.14));c.fillStyle=gg;c.fill(shape)}
     if(P.fill==="glass"||P.fill==="surface"){c.save();c.clip(shape);c.beginPath();c.arc(0,R*0.08,R-1.2*k,Math.PI*1.15,Math.PI*1.85);c.strokeStyle=c32(WALL_ART.white,0.5);c.lineWidth=k;c.stroke();c.restore()}
@@ -205,7 +213,7 @@ function drawWallPoint(c,x,y,k,p,r,st){var P=r.o,C=worldColours(),cat=c32(wallCa
   if(P.cat==="dot"&&P.shape!=="none"){c.beginPath();c.arc(R*0.68,-R*0.68,R*0.24,0,7);c.fillStyle=cat;c.fill();c.lineWidth=1.2*k;c.strokeStyle=c32(WALL_ART.white,1);c.stroke()}
   /* the status ring: the step's line style (its outline level's dash rhythm, D.wall.conditions) in the wall ink over a dark under-stroke
      (it reads on white and on cobalt) */
-  var cs=conditionStep(p.status),sh=P.status==="ring"&&cs?cs.line:null;
+  var cs=st.ring===false?null:conditionStep(p.status),sh=P.status==="ring"&&cs?cs.line:null;
   if(sh){var Rr=Math.max(R*1.18,R+P.status_gap_pt*k),ring=function(){c.beginPath();if(P.shape==="tile")c.roundRect(-Rr,-Rr,2*Rr,2*Rr,Rr*0.34);else c.arc(0,0,Rr,0,7)};
     var fa=sh.faint?parseFloat(themeVar("--ts-alpha-faint"))||1:1;c.save();c.globalAlpha*=fa;
     c.setLineDash(sh.dash.map(function(v){return v*k}));c.lineCap="round";ring();c.lineWidth=3.5*k;c.strokeStyle=c32(WALL_ART.under,0.55);c.stroke();ring();c.lineWidth=2*k;c.strokeStyle=c32(WALL_ART.ink,1);c.stroke();c.setLineDash([]);c.restore()}
@@ -226,8 +234,10 @@ function drawWallLabel(e,text,x,y,k,P,alpha,anchor,p){if(alpha<=0||!text)return;
   WORLD.labels.push({text:text,P:P,k:k,alpha:alpha,p:p,pt:pt,padX:padX,box:{x:lx,y:y-hg/2,w:w,h:hg}})}
 function wallLabelFont(P,pt,k){return(P.label_face==="display"?600:700)+" "+(pt*k)+"px "+themeVar(P.label_face==="display"?"--ts-font-display":"--ts-font-body")}
 /* the screen's safe band in wall units: inside the phone, between the main screen's search and its action bar when they show */
-function wallLabelBand(e){var M=6,top=M,bot=e.H-M,sr=ph.querySelector(".mainc .mn-top"),br=ph.querySelector(".mainc .mn-bar");
+function wallLabelBand(e){var M=6,top=M,bot=e.H-M,sr=ph.querySelector(".mainc .mn-top"),br=ph.querySelector(".mainc .mn-bar"),tc=ph.querySelector(".tc--menu");
   if(sr)top=Math.max(top,sr.offsetTop+sr.offsetHeight+M);if(br)bot=Math.min(bot,br.offsetTop-M);
+  // round B1: the time control open low on the screen keeps the names above it
+  if(tc)bot=Math.min(bot,tc.offsetTop-M);
   return{x0:(M-e.g.ox)/e.sc,x1:(e.W-M-e.g.ox)/e.sc,y0:(top-e.g.oy)/e.sc,y1:(bot-e.g.oy)/e.sc}}
 /* every label of the frame, placed (D.wall.displacement), then drawn, with its leader line when it moved */
 /* the places a phone rect covers (round P9.4, one rule for every chrome that keeps off the places: the ✦ and Azu, world/guide-button.js;
@@ -256,9 +266,10 @@ function wallLabelsDraw(e){var L0=WORLD.labels;WORLD.labels=[];WORLD.placed=[];i
 
 /* ----- a tap on the wall: the place under the finger (a point within half the touch target, else the smallest region it falls in) ----- */
 function worldHit(sx,sy){var best=null,bd=1e9,tt=(parseFloat(themeVar("--ts-touch-target"))||48)/2,w=worldFromScreen(sx,sy),pl=D.wall.plane;
-  D.wall.pois.forEach(function(p){if(!scopeShown(p,scopeNow()))return;var pres=placePresence(p);if(pres!=="region"){var s=worldToScreen(p.pos.x,p.pos.y),d=Math.hypot(s.x-sx,s.y-sy);if(d<=tt&&d<bd){bd=d;best=p}}});
+  var hid=function(p){var t=firstAnswer("world.placeTime",p,performance.now()/1000);return!!t&&t.a<0.5};
+  D.wall.pois.forEach(function(p){if(!scopeShown(p,scopeNow())||hid(p))return;var pres=placePresence(p);if(pres!=="region"){var s=worldToScreen(p.pos.x,p.pos.y),d=Math.hypot(s.x-sx,s.y-sy);if(d<=tt&&d<bd){bd=d;best=p}}});
   if(best)return best;var area=1e12;
-  D.wall.pois.forEach(function(p){if(!scopeShown(p,scopeNow())||placePresence(p)==="point")return;p.world.shapes.forEach(function(sh){var g=wallShape(sh,pl.pxcm);if(!g.closed||!wallInside(g.pts,w.x,w.y))return;var b=wallBox(g.pts),a=(b.x1-b.x0)*(b.y1-b.y0);if(a<area){area=a;best=p}})});
+  D.wall.pois.forEach(function(p){if(!scopeShown(p,scopeNow())||placePresence(p)==="point"||hid(p))return;p.world.shapes.forEach(function(sh){var g=wallShape(sh,pl.pxcm);if(!g.closed||!wallInside(g.pts,w.x,w.y))return;var b=wallBox(g.pts),a=(b.x1-b.x0)*(b.y1-b.y0);if(a<area){area=a;best=p}})});
   return best}
 /* a tap is a move under 10 px (BLOCKS_MAP's fixed rule): a drag of the wall never taps a place */
 var worldDown=null;

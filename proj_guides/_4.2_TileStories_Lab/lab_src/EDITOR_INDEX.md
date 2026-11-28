@@ -1,7 +1,21 @@
-# The TileStories Editor index (version 2.21.0, edit in place, 2026-11-28)
+# The TileStories Editor index (version 2.22.0, edit in place, 2026-11-28)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.22.0** (2026-11-28) records round B1 (When: the wall's shared time, call 178 e), with one part added on 3.1 and on 2.4,
+and When rows added on 3.3.1, 3.3.5, 3.3.7 and 5.1, and no node moved:
+- **3.1 The wall › Time** (new part `wall:time`, `D.wall.time`; Unity PROPOSED `WallTimeDefinition`, `TimeState`): the wall's axes
+  (Through the years; The day), each a foldout with **Home** and the **Automatic** proposals (from the places' Built years, the media's
+  Depicts and the Timeline blocks' dates; Accept · Hide); its stops as an accordion (Date, It is, Name, Fun's words, Importance, ▶ moves
+  the wall's time). One clock (`G.time`), written only through `setTime(axis, v, by)`; every surface reads it.
+- **2.4 Markers › Through time** (new part `mk:time`, one mode per wall): Before it was built (Hide · Ghost · Always shown); Once it is
+  gone (Hollow · Faded).
+- **3.3.1 › Lost in** (beside Built; proposed from the scene's year when Today is Gone), with a read-only presence line.
+- **3.3.5 (and 3.1 On the wall) › a use's cue Time and date › When** (from, to).
+- **3.3.7 › a block's and a story row's When** (beside Shown and Topics; proposed from the years in its words).
+- **5.1 All media › a record › Depicts** (the year or span the picture shows; proposed from its caption, name or credit). The build
+  checks that nothing depicting before 1800 is labelled "Today".
 
 **Version 2.21.0** (2026-11-28) records round P10.10 (the end: the photo, the visit card, share; call 177), with 1.3's Capture and
 share built, one row added on 3.1 and 6.3's tour's end turned into a reference, and no node moved:

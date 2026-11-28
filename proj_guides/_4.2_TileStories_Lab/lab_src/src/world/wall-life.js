@@ -60,6 +60,11 @@ function lifeStates(now){var pol=D.app.effectPolicy,loops=0,out=[],due=[],ease=f
     out.push(st);
     // a scene takes the wall: everything waits
     if(LIFE.suspend){st.on=false;st.paused=LIFE.suspend;return}
+    // round B1: the cue Time and date: the use plays while its When fits the wall's time (world/time-plan.js whenFits); outside it, it
+    // waits, and plays again from its start when the time comes back
+    if(o.u.cue==="time"&&!whenFits(o.u.when)){st.on=false;st.paused="its When ("+whenWords(o.u.when)+")";R.runStart=-1;R.openT=-1e9;return}
+    // and a place's uses follow its presence through time (world/time-wall.js: not built yet, gone)
+    var tw=firstAnswer("life.timeWait",o);if(tw){st.on=false;st.paused=tw;R.runStart=-1;R.openT=-1e9;return}
     // a moment plays (round P10.8): its fired parts play together, each one run of its own length; every other use waits
     if(LIFE.show){var M=LIFE.show.fire[id];st.show=true;if(!M){st.on=false;st.paused="the moment “"+LIFE.show.name+"”";return}
       var tt=now-M.at;st.on=true;if(tt<0||tt>M.len){st.env=0;return}st.t=tt;WORLD.busy=true;R.why=M.why;

@@ -80,13 +80,11 @@ function rallyJudge(p,cands,ok,o){o=o||{};var pad=o.pad||0,r=o.r||0,near=o.near|
 function rallyStep(how,tryNo,form){if(how==="right"||how==="near")return"right";if(how!=="wrong")return"wait";return tryNo<(form||RALLY_RULES.fun).tries?"again":"answer"}
 /* ----- the timeline sort (G5, round P10.7; Unity PROPOSED: SortPlan) ----- */
 /* its rules (code declarations, shown on 6.0 › Games): 3 tries, then the answer; Fun 4 cards, each with its picture; Expert 6, with 1755
-   and the Pombaline years (1756 to 1777) always among them; an approximate date ("c. 1500") spans approx years either side */
-var SORT_RULES={tries:3,approx:25,fun:{n:4,pics:true},expert:{n:6,pics:false,must:[[1755,1755],[1756,1777]]}};
+   and the Pombaline years (1756 to 1777) always among them; an approximate date ("c. 1500") spans the date parser's years either side (TIME_RULES.approx) */
+var SORT_RULES={tries:3,fun:{n:4,pics:true},expert:{n:6,pics:false,must:[[1755,1755],[1756,1777]]}};
 function sortFormOf(aud){return aud==="expert"?SORT_RULES.expert:SORT_RULES.fun}
-/* a Timeline event's date as a span of years (its era): "1755" -> 1755 to 1755; "1580s" -> 1580 to 1589; "c. 1500" -> 1475 to 1525; null
-   with no year in it. Uncertain dates make a span, so two cards whose spans meet are one era: either order is right */
-function sortEra(date){var s=String(date||""),m=/(\d{3,4})(s?)/.exec(s);if(!m)return null;var y=+m[1];if(m[2])return{lo:y,hi:y+9,y:y+4.5,approx:true};
-  if(/^\s*(c\.|ca\.|circa|about)/i.test(s))return{lo:y-SORT_RULES.approx,hi:y+SORT_RULES.approx,y:y,approx:true};return{lo:y,hi:y,y:y,approx:false}}
+/* a Timeline event's date as a span of years (its era) is the one date parser's (world/time-plan.js parseDate: "1580s" -> 1580 to 1589,
+   "c. 1500" -> 1475 to 1525). Uncertain dates make a span, so two cards whose spans meet are one era: either order is right */
 function sortSameEra(a,b){return!!a&&!!b&&a.lo<=b.hi&&b.lo<=a.hi}
 /* the deck: stops [[{id, date, text, pic}]] (each stop's place's Timeline events, in the stops' order), o {n, pics (only events with a
    picture), must ([[from, to]]: an era the deck always holds)} -> the cards (each its era and its stop k) in time order. One card a stop
@@ -94,7 +92,7 @@ function sortSameEra(a,b){return!!a&&!!b&&a.lo<=b.hi&&b.lo<=a.hi}
    place (kept before the stop cards when the deck is full); then the rest of the events tops it up; never two of one era, at most n */
 function sortDeck(stops,o){o=o||{};var n=o.n||4,out=[],all=[],given=[],musts=[],inAny=function(L,e){return L.some(function(c){return sortSameEra(c.era,e.era)})},has=function(e){return inAny(out,e)},
     spans=function(e,sp){return e.era.lo<=sp[1]&&sp[0]<=e.era.hi};
-  (stops||[]).forEach(function(evs,k){(evs||[]).forEach(function(e){var x=Object.assign({},e,{era:sortEra(e.date),stop:k});if(x.era&&(!o.pics||x.pic))all.push(x)})});
+  (stops||[]).forEach(function(evs,k){(evs||[]).forEach(function(e){var x=Object.assign({},e,{era:parseDate(e.date),stop:k});if(x.era&&(!o.pics||x.pic))all.push(x)})});
   (stops||[]).forEach(function(evs,k){var e=all.filter(function(x){return x.stop===k&&!inAny(given,x)})[0];if(e)given.push(e)});
   (o.must||[]).forEach(function(sp){var L=given.concat(musts);if(L.some(function(c){return spans(c,sp)}))return;var e=all.filter(function(x){return spans(x,sp)&&!inAny(L,x)})[0];if(e)musts.push(e)});
   musts.concat(given).forEach(function(e){if(out.length<n&&!has(e))out.push(e)});

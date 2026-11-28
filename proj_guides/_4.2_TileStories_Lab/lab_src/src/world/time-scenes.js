@@ -4,7 +4,7 @@
    (the rest view glides to the ships, the bells and the square, and ends on the palace); ws_ar starts it from the ✦ menu "On the wall"
    (the good spot: stepped back with the zoom-out key and to the side with the arrow keys; the aim target on the ships, then the bells);
    ws_quick ends a Quick tour with the 45 s show; hero_wall plays the heroes' drafts (the living quay, the door over its cover patch,
-   the palace's colour along the grid), each labelled. */
+   the palace's colour along the grid), each labelled. Round B1: tm_grow, tm_home, tm_fun, tm_cue and tm_editor (the wall's time, at the end). */
 var CTSC={};
 /* the scene's own setup on top of the moments' (world/moment-scenes.js wmsSetup): the visit's way to watch forgotten */
 /* (and the solemn scene's quiet minutes before a show, so each scene starts as a fresh visit) */
@@ -36,9 +36,9 @@ AGSCENES.push({id:"ct_acts",where:"wall",label:"The city through time · the 175
       if(!(d.k.rebuild>=1&&d.k.today>=1))return bad("the rebuilding or today did not draw on the region ("+JSON.stringify(d.k)+")");
       if(!/Reconstruction/.test(d.labels.rebuild||"")||!/1758/.test(d.labels.rebuild||""))return bad("act 3 has no label at the top ("+JSON.stringify(d.labels)+")");
       if(!d.said.some(function(t){return/Pombal/.test(t)})||!d.said.some(function(t){return/Today the Praça/.test(t)}))return bad("the rebuilding's or today's line was not said ("+d.said.join(" | ")+")");
-      var rg=ph.querySelector('.wa-slider [data-wa="v"]');if(!rg)return bad("no slider on the phone");d.v0=s.v;ctsSlide(rg,0);return gsWait(400).then(function(){d.v=s.v;d.at=s.actK;d.top=(ph.querySelector(".ws-top")||{}).textContent||"";
-        if(d.v!==0||d.at.a!=="c1700"||d.at.k!==0||!/c\. 1700/.test(d.top))return bad("the slider did not take the region back to c. 1700 ("+JSON.stringify({v:d.v,at:d.at,top:d.top})+")");
-        gsTap('.wa-slider [data-wa="done"]');return twUntil(function(){return!G.scene||G.scene!==s},3000)})}).then(function(r){if(Array.isArray(r))return r;if(!r)return bad("Done did not close the slider");d.last=G.sceneLast.acts;
+      var rg=ph.querySelector('.tc [data-tc="v"]');if(!rg)return bad("no time control on the phone");d.v0=timeState().years;ctsSlide(rg,0);return gsWait(400).then(function(){d.v=timeState().years;d.at=s.actK;d.top=(ph.querySelector(".ws-top")||{}).textContent||"";
+        if(d.v!==stopIndex("years","c1700")||d.at.a!=="c1700"||d.at.k!==0||!/c\. 1700/.test(d.top))return bad("the slider did not take the region back to c. 1700 ("+JSON.stringify({v:d.v,at:d.at,top:d.top})+")");
+        gsTap('.tc [data-tc="done"]');return twUntil(function(){return!G.scene||G.scene!==s},3000)})}).then(function(r){if(Array.isArray(r))return r;if(!r)return bad("Done did not close the slider");d.last=G.sceneLast.acts;
       sceneEnd("aborted");if(G.on)stopTour();twMotion("calm");wsDemo();twUntil(function(){return!!ui.wt},4000).then(function(){if(ui.wt)wtPose(wtPlace())});return twUntil(function(){return G.scene&&G.scene.phase==="offer"&&ph.querySelector('[data-ws="show"]')},40000)}).then(function(r){if(Array.isArray(r))return r;if(!r)return bad("the scene was not offered at Calm");
       gsTap('[data-ws="show"]');return twUntil(function(){return G.scene&&G.scene.phase==="play"},4000)}).then(function(r){if(Array.isArray(r))return r;var p=G.scene.plan;d.calm=p.stills.map(function(x){return x.key});
       if(p.form!=="calm"||d.calm.join()!=="before,cracks,arcades,today")return bad("Calm's stills are not one an act ("+p.form+": "+d.calm+")");G.scene.t=(p.stills[2].t0+p.stills[2].t1)/2;
@@ -107,3 +107,73 @@ AGSCENES.push({id:"hero_wall",where:"wall",label:"The heroes' drafts on the wall
       return frame([280,273,500,397],1.4).then(function(){lifeFire("rp6","the scene");d.env=[];var w=setInterval(function(){var x=lifeNow().filter(function(q){return q.id==="rp6"})[0];if(x)d.env.push(x.env)},80);return twUntil(function(){var x=lifeNow().filter(function(q){return q.id==="rp6"})[0];return x&&x.env>=0.99&&lab("rp6")},10000).then(function(ok){clearInterval(w);return ok})})}).then(function(r){if(Array.isArray(r))return r;
       d.colour={label:lab("rp6"),partial:d.env.filter(function(v){return v>0.05&&v<0.95}).length};if(!r||!/Reconstruction/.test(d.colour.label)||!/AI/.test(d.colour.label)||d.colour.partial<2)return bad("the palace's colour did not reveal along the grid with its label ("+JSON.stringify(d.colour)+")");
       return wmsPut([true,"the quay: its draft (“"+d.quay.label+"”); the door: “"+d.door.label+"”; the palace's colour: "+d.colour.partial+" frames of the reveal, “"+d.colour.label+"”",d])})}});
+
+/* ----- round B1 (calls 178, 181; study _4.8 W1, W3): the wall's time through its controls: the ✦ menu's Through time, the time control's
+   track, ⌂ As painted, the Editor's Time. tm_grow drags the years 1147 → 1755 → today (the markers wait, appear, take the Lost look);
+   tm_home returns to c. 1700; tm_fun shows Fun's three ticks; tm_cue a use with a When shows and hides; tm_editor accepts a proposal ----- */
+/* the control opened as the visitor opens it: the ✦'s menu, its Through time row */
+function tmsOpen(){gbMenu(true);return gsWait(300).then(function(){var r=ph.querySelector('[data-gbgo="time"]');if(!r)return false;gsTap('[data-gbgo="time"]');return twUntil(function(){return!!ph.querySelector('.tc [data-tc="v"]')},3000)})}
+/* the track pressed at a tick (its index among the control's ticks), then a wait for the markers' pops */
+function tmsTick(j){var el=ph.querySelector('.tc [data-tc="v"]'),n=Math.max(1,tcTicks().length-1);if(!el)return gsWait(0).then(function(){return false});ctsSlide(el,j/n);return gsWait(900).then(function(){return true})}
+/* each place's marker now (world.placeTime: its state and its alpha) */
+function tmsMarks(){var now=performance.now()/1000,o={};D.wall.pois.forEach(function(p){var t=twlPlace(p,now);o[p.id]=t?{st:t.state,a:Math.round(t.a*100)/100,gone:t.gone,tag:t.tag}:null});return o}
+function tmsShown(m){return Object.keys(m).filter(function(k){return m[k]&&m[k].a>0.5}).length}
+function tmsEnd(r){if(ui.tc)tcHide();timeHome("home");return wmsPut(r)}
+
+AGSCENES.push({id:"tm_grow",where:"wall",label:"Through time · the city grows: the ✦ menu's Through time, the track dragged to 1147, 1755 and today; the markers wait, appear and take the Lost look",
+  q:T("nothing: opens Through time from the ✦ menu and drags the years to 1147, then 1755, then today",
+    "nada: abre Através do tempo no menu ✦ e arrasta os anos até 1147, depois 1755, depois hoje"),
+  expect:T("At 1147 only Castle Hill and the place with no year show; by 1755 every place stands and the struck ones show their condition; today the palace, the Twin-tower church and the Arched gate are hollow, “until 1755” by their names.",
+    "Em 1147 só aparecem a Colina do Castelo e o lugar sem ano; em 1755 todos os lugares estão de pé e os atingidos mostram o seu estado; hoje o paço, a Igreja das duas torres e a Porta em arco estão vazados, com “até 1755” junto ao nome."),
+  setup:function(){ctsSetup()},
+  act:function(){var d={},bad=function(why){return tmsEnd([false,why,d])},ids;
+    return tmsOpen().then(function(ok){if(!ok)return bad("the ✦ menu has no Through time, or it opened no control");ids=tcTicks();d.ticks=ids.join();if(ids.length!==7)return bad("Expert's control has not every stop ("+d.ticks+")");return tmsTick(0)}).then(function(r){if(Array.isArray(r))return r;
+      d.y0=timeYear("years",timeState().years);d.m0=tmsMarks();d.n0=tmsShown(d.m0);d.v0=(ph.querySelector(".tc .ts-slider__value")||{}).textContent;
+      if(d.y0!==1147||d.m0.domed_church.a>0.05||d.m0.ribeira_palace.a>0.05||!(d.m0.castle_hill.a>0.95)||!(d.m0.arcaded_house.a>0.95)||!/1147/.test(d.v0))return bad("at 1147 the places not built yet still show ("+JSON.stringify({y:d.y0,v:d.v0,m:d.m0})+")");
+      return tmsTick(ids.indexOf("quake"))}).then(function(r){if(Array.isArray(r))return r;d.m1=tmsMarks();d.n1=tmsShown(d.m1);
+      if(d.n1!==D.wall.pois.length||d.m1.ribeira_palace.st!=="struck"||d.m1.twin_tower_church.st!=="struck")return bad("at 1755 the city is not all there, its struck places not struck ("+JSON.stringify(d.m1)+")");
+      return tmsTick(ids.length-1)}).then(function(r){if(Array.isArray(r))return r;d.m2=tmsMarks();var g=["ribeira_palace","twin_tower_church","arched_gate"];
+      if(!g.every(function(k){return d.m2[k].st==="gone"&&d.m2[k].gone&&/1755/.test(d.m2[k].tag)})||d.m2.castle_hill.st==="gone")return bad("today the lost places have not the Lost look ("+JSON.stringify(d.m2)+")");
+      d.by=timeState().by;if(d.by!=="visitor")return bad("the control did not move the clock as the visitor's ("+d.by+")");
+      return tmsEnd([true,"1147: "+d.n0+" places (Castle Hill, the house with no year); 1755: all "+d.n1+", the palace struck; today: "+g.length+" places hollow, “"+d.m2.ribeira_palace.tag+"”; moved by the "+d.by,d])})}});
+
+AGSCENES.push({id:"tm_home",where:"wall",label:"Through time · ⌂ As painted: the years dragged to today, then ⌂ glides home to c. 1700",
+  q:T("nothing: opens Through time, drags to today and presses As painted","nada: abre Através do tempo, arrasta até hoje e carrega em Como foi pintada"),
+  expect:T("The wall glides back to c. 1700 (As painted); the control says it, every marker as painted.","A parede volta suavemente a c. 1700 (Como foi pintada); o controlo di-lo, cada marcador como foi pintado."),
+  setup:function(){ctsSetup()},
+  act:function(){var d={},bad=function(why){return tmsEnd([false,why,d])};
+    return tmsOpen().then(function(ok){if(!ok)return bad("no control from the ✦ menu");return tmsTick(tcTicks().length-1)}).then(function(r){if(Array.isArray(r))return r;d.away=timeAway();if(!d.away)return bad("the track did not move the wall's time");
+      gsTap('.tc [data-tc="home"]');return twUntil(function(){return timeState().years===axisHome("years")},3500)}).then(function(r){if(Array.isArray(r))return r;d.v=timeState().years;d.by=timeState().by;d.val=(ph.querySelector(".tc .ts-slider__value")||{}).textContent;d.m=tmsMarks();
+      if(!r||d.by!=="home"||!/c\. 1700/.test(d.val)||!Object.keys(d.m).every(function(k){return!d.m[k]||d.m[k].a>0.95&&!d.m[k].gone}))return bad("⌂ did not take the wall home ("+JSON.stringify(d)+")");
+      return tmsEnd([true,"today, then ⌂: “"+d.val+"”, by "+d.by+", every marker as painted",d])})}});
+
+AGSCENES.push({id:"tm_fun",where:"wall",label:"Through time · Fun: three ticks in words (Long ago, The big shake, Today)",
+  q:T("nothing: at Fun, opens Through time from the ✦ menu","nada: em Diversão, abre Através do tempo no menu ✦"),
+  expect:T("Three ticks: Long ago, The big shake, Today; the track moves between them.","Três marcas: Há muito tempo, O grande abanão, Hoje; a barra move-se entre elas."),
+  setup:function(){ctsSetup();P.profile.audience="fun";emit("profileChanged","audience")},
+  act:function(){var d={},bad=function(why){return tmsEnd([false,why,d])};
+    return tmsOpen().then(function(ok){if(!ok)return bad("no control from the ✦ menu");d.ticks=tcTicks().join();d.words=[].map.call(ph.querySelectorAll(".tc .ts-slider__tick em"),function(e){return e.textContent});d.fun=ph.querySelector(".tc").classList.contains("tc--fun");
+      if(d.ticks!=="c1700,quake,today"||d.words.length!==3||d.words[0]!==L(stopOf("years","c1700").fun)||!d.fun)return bad("Fun's control has not its three ticks in words ("+JSON.stringify(d)+")");return tmsTick(1)}).then(function(r){if(Array.isArray(r))return r;d.at=axisOf("years").stops[timeStop("years",timeState().years)].id;
+      if(d.at!=="quake")return bad("the middle tick is not the big shake ("+d.at+")");return tmsEnd([true,"three ticks: "+d.words.join(" · ")+"; the middle one is the quake",d])})}});
+
+AGSCENES.push({id:"tm_cue",where:"wall",label:"Through time · the cue Time and date: the palace in depth (until 1755) shows at c. 1700, waits today, shows again at home",
+  q:T("nothing: opens Through time, drags to today, then presses As painted","nada: abre Através do tempo, arrasta até hoje e carrega em Como foi pintada"),
+  expect:T("The palace's depth layers stand while the palace stands, wait after 1755 (its When), and come back as painted.","As camadas de profundidade do paço estão lá enquanto o paço existe, esperam depois de 1755 (o seu Quando) e voltam como foi pintada."),
+  setup:function(){ctsSetup()},
+  act:function(){var d={},bad=function(why){return tmsEnd([false,why,d])},rp=function(){return lifeNow().filter(function(x){return x.id==="rp4"})[0]||{}};
+    return tmsOpen().then(function(ok){if(!ok)return bad("no control from the ✦ menu");return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;d.home=rp();if(/When/.test(d.home.paused||""))return bad("at c. 1700 the use waits ("+JSON.stringify(d.home)+")");
+      return tmsTick(tcTicks().length-1)}).then(function(r){if(Array.isArray(r))return r;d.today=rp();if(!/its When/.test(d.today.paused||"")||d.today.on)return bad("today the use still plays ("+JSON.stringify(d.today)+")");
+      gsTap('.tc [data-tc="home"]');return twUntil(function(){return timeState().years===axisHome("years")},3500)}).then(function(r){if(Array.isArray(r))return r;d.back=rp();if(/When/.test(d.back.paused||""))return bad("back home the use still waits ("+JSON.stringify(d.back)+")");
+      return tmsEnd([true,"c. 1700: plays; today: “"+d.today.paused+"”; home: plays again",d])})}});
+
+AGSCENES.push({id:"tm_editor",where:"wall",label:"Through time · the Editor's Places › The wall › Time: Accept a proposed stop (1590, the Twin-tower church); the control shows its tick; Undo",
+  q:T("nothing: in Places › The wall › Time presses Accept on 1590, opens Through time, then Undo","nada: em Locais › A parede › Tempo carrega em Aceitar em 1590, abre Através do tempo e depois Desfazer"),
+  expect:T("1590 joins the Years axis between the 1580s and c. 1700, and the control has its tick; Undo takes it out.","1590 entra no eixo dos anos entre a década de 1580 e c. 1700, e o controlo tem a sua marca; Desfazer retira-a."),
+  setup:function(){ctsSetup()},
+  act:function(){var d={},bad=function(why){return tmsEnd([false,why,d])};ui.tab="places";ui.level=9;ui.op["wall:time"]=true;ui.op["tm:years"]=true;renderAll(false);
+    var ps=tmProposals(),i=ps.map(function(p){return p.id}).indexOf("p1590"),b=ed.querySelector('[data-tmacc="'+i+'"]');d.props=ps.map(function(p){return p.id}).join();d.u0=undoCan().undo;
+    if(i<0||!b)return bad("Time does not propose 1590 with an Accept ("+d.props+")");b.click();
+    return gsWait(300).then(function(){d.stops=axisOf("years").stops.map(function(s){return s.id}).join();d.u1=undoCan().undo;if(d.stops.indexOf("y1580,y1590,c1700")<0||d.u1!==d.u0+1)return bad("Accept did not put 1590 in time order as one Undo step ("+JSON.stringify(d)+")");
+      return tmsOpen()}).then(function(r){if(Array.isArray(r))return r;d.ticks=tcTicks().join();d.words=[].map.call(ph.querySelectorAll(".tc .ts-slider__tick em"),function(e){return e.textContent});if(d.ticks.indexOf("y1590")<0||d.words.indexOf("1590")<0)return bad("the control has no 1590 tick ("+JSON.stringify(d)+")");
+      tcHide();undo();renderAll(false);return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;d.after=axisOf("years").stops.map(function(s){return s.id}).join();if(d.after.indexOf("y1590")>=0)return bad("Undo did not take 1590 out ("+d.after+")");
+      return tmsEnd([true,"Accept: "+d.stops+"; the control's ticks "+d.words.join(" · ")+"; Undo: "+d.after,d])})}});

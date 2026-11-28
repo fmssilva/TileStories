@@ -1,6 +1,7 @@
 // test13i (about 1 s, Node only): node tests/test13i.js -> PASS/FAIL per check. Round P10.7 (call 140; study _4.5 G5, G6, G7, D19; _4.5.1
 // §6's P10.7 row): the quiz rally's and the timeline sort's pure rules in world/game-plan.js, run as the page runs them (vm), on
-// the Lab wall's real fixtures (its places, the wall's question bank, the cards' Timeline events), read from their files.
+// the Lab wall's real fixtures (its places, the wall's question bank, the cards' Timeline events), read from their files; the sort's dates
+// read by the one date parser, world/time-plan.js parseDate (round B1), loaded first as the page loads it.
 // [pick]    the rally's questions per visit length (Quick 3, Classic 5, Deep 8), each audience its own (Fun's river, Expert's square), at a
 //           stop only the questions about its place (its place the right answer first), a place left out leaves out every question naming
 //           it, a question asked is not asked again;
@@ -17,12 +18,14 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 700) : '')); };
 const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['pick', 'near', 'sort'] : process.env.MUTATE.split(',')) : [];
 const SRC = path.join(__dirname, '..', 'src'), W = path.join(SRC, 'world');
-let gp = fs.readFileSync(path.join(W, 'game-plan.js'), 'utf8');
+let gp = fs.readFileSync(path.join(W, 'game-plan.js'), 'utf8'), tp = fs.readFileSync(path.join(W, 'time-plan.js'), 'utf8');
 const mut = (k, a, b, why) => { if (!MUT.includes(k)) return; if (gp.indexOf(a) < 0) throw new Error('MUTATE ' + k + ': no ' + a); gp = gp.split(a).join(b); console.log('MUTATION: ' + why) };
 mut('pick', 'return qs.slice(0,o.n==null?qs.length:Math.max(0,o.n))', 'return qs.slice(0,qs.length)', 'the count is ignored');
 mut('near', 'return nb?{how:"near",id:nb.id}:{how:"none",id:null}', 'return{how:"none",id:null}', 'a near miss counts as nothing');
-mut('sort', 'return{lo:y-SORT_RULES.approx,hi:y+SORT_RULES.approx,y:y,approx:true}', 'return{lo:y,hi:y,y:y,approx:true}', 'an uncertain date is a single year (no era)');
-const cx = {}; vm.createContext(cx); vm.runInContext(gp, cx);
+if (MUT.includes('sort')) { const a = 'return{lo:y-TIME_RULES.approx,hi:y+TIME_RULES.approx,y:y,approx:true}'; if (tp.indexOf(a) < 0) throw new Error('MUTATE sort: no ' + a); tp = tp.split(a).join('return{lo:y,hi:y,y:y,approx:true}') }
+mut('sort', 'parseDate(e.date)', 'parseDate(e.date)', 'an uncertain date is a single year (no era)');
+// the date parser's file reads D and T at load (its axes): the page's roots stood in
+const cx = { D: { wall: {} }, T(en, pt) { return { en, pt } } }; vm.createContext(cx); vm.runInContext(tp, cx); vm.runInContext(gp, cx);
 const J = o => JSON.parse(JSON.stringify(o));
 // ----- the real fixtures -----
 const pt = fs.readFileSync(path.join(W, 'places.js'), 'utf8'), places = []; { const re = /\{id:"([a-z_]+)",name:T\([^]*?category:"([a-z_0-9]+)",(?:also:\[[^\]]*\],)?level:"[a-z_0-9]+",status:"([a-z]*)",(soon:true,)?pos:\{x:([\d.]+),y:([\d.]+)\},card:"([^"]*)"/g; let m;
@@ -61,8 +64,8 @@ ok('[near] what follows: a near miss is right; Fun\'s wrong first try is Try aga
   cx.rallyStep('near', 1, F) === 'right' && cx.rallyStep('wrong', 1, F) === 'again' && cx.rallyStep('wrong', 2, F) === 'answer' && cx.rallyStep('wrong', 1, X) === 'answer' && cx.rallyStep('none', 0, F) === 'wait' && F.reward === 'stars' && X.reward === 'score');
 
 // ---------- [sort] ----------
-const e = d => J(cx.sortEra(d)), c = (id, d) => ({ id, era: e(d) });
-ok('[sort] a date\'s era: "c. 1500" spans 1475-1525, "1580s" 1580-1589, "1755" itself; no year, none', e('c. 1500').lo === 1475 && e('c. 1500').hi === 1525 && e('1580s').lo === 1580 && e('1580s').hi === 1589 && e('1755').lo === 1755 && e('1755').hi === 1755 && cx.sortEra('soon') === null);
+const e = d => J(cx.parseDate(d)), c = (id, d) => ({ id, era: e(d) });
+ok('[sort] a date\'s era: "c. 1500" spans 1475-1525, "1580s" 1580-1589, "1755" itself; no year, none', e('c. 1500').lo === 1475 && e('c. 1500').hi === 1525 && e('1580s').lo === 1580 && e('1580s').hi === 1589 && e('1755').lo === 1755 && e('1755').hi === 1755 && cx.parseDate('soon') === null);
 const tie1 = J(cx.sortJudge([c('a', 'c. 1500'), c('b', '1510'), c('d', '1755')])), tie2 = J(cx.sortJudge([c('b', '1510'), c('a', 'c. 1500'), c('d', '1755')])), bad = J(cx.sortJudge([c('a', 'c. 1500'), c('d', '1755'), c('t', '1580s')]));
 ok('[sort] one era\'s cards in either order: "c. 1500" and 1510 both ways right; 1755 before the 1580s: those two marked, c. 1500 in place', tie1.ok && tie2.ok && !bad.ok && bad.right.join() === 'true,false,false', { tie1, tie2, bad });
 ok('[sort] 3 tries, then the answer', cx.sortNext(false, 1) === 'again' && cx.sortNext(false, 2) === 'again' && cx.sortNext(false, 3) === 'answer' && cx.sortNext(true, 1) === 'right');

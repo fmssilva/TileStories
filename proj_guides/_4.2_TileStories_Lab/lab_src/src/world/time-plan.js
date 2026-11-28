@@ -1,6 +1,19 @@
-/* E3 · the city through time (round P10.9, calls 118 Q8, 173, 174; study _4.5 §4 (E) E3): pure, Node-testable (tests/test14b runs this
-   file as the page runs it; tools/effects_check.js runs actsProblems in the build). The earthquake scene gains acts, on the palace's
-   region first (Q8), in one WallScene:
+/* The wall's time (round B1, calls 178, 181; study _4.8 §5) and E3 · the city through time (round P10.9, calls 118 Q8, 173, 174; study
+   _4.5 §4 (E) E3): pure, Node-testable (tests/test14f and tests/test14b run this file as the page runs it; tools/effects_check.js runs
+   timeProblems in the build). The one home of dates and of the wall's time:
+   - the data, D.wall.time: the wall declares its axes (Places › The wall › Time). Each axis is a line of stops; a stop has its date (one
+     text, read by parseDate: "1147", "c. 1500", "1580s", "today"), its name (Fun's own words where they differ), its importance (1-3: a
+     visit sees the stops up to its rank, as places do) and what it calls (a scene, a moment). This wall: Years (1147 to today, home
+     c. 1700 "as painted"; the four stops of the quake's acts among them) and The day (dawn, morning, dusk, night; home the morning; Dusk
+     is the Dusk moment);
+   - the state, G.time (runtime only): a position per axis (a stop's index, fractional between two stops: 4.5 is half way from the 5th
+     stop to the 6th), the zoom (none yet) and by (who moved it last). One clock: setTime(axis, v, by) is its only writer, and it refuses
+     a move that does not say who made it; timeChanged tells every reader;
+   - the rules every surface reads: timeAt (the two stops either side and the blend), timeYear, axisStops (the stops a visitor sees),
+     placeAt (a place before it was built, standing, damaged, lost), whenFits (a When tag against the state), depictsOf (the year a
+     picture shows), timeProposals (stops proposed from the places' Built years, the Timeline blocks and the pictures) and timeProblems
+     (the build's check: the axes, the acts in the axis's order, a picture labelled Today that shows the past).
+   The earthquake scene's acts (P10.9) are four of the Years axis's stops, played in one WallScene:
    - act 1, c. 1700: the wall as it is (the panel's own date), act 1's line;
    - act 2, the earthquake: the built v1 (world/wall-moments.js scenePlan) at its length, its parts after act 1;
    - act 3, the rebuilding (1758): the Praça do Comércio's arcades rise where the palace stood, a region patch revealed along the tile
@@ -8,13 +21,133 @@
    - act 4, today: today's river front crossfades in over the region (a photo with its credit; its code twin until the photo).
    Each act carries its record and so its label: Reconstruction · AI for an AI repaint, Reconstruction for an engraving recoloured by
    code (or the code's own patch), the photo's credit for today. Quick: acts 1-3 in 40 s, the region only (act 4 has no time at a Quick
-   visit; act 3 takes the rest of the 40 s). Calm and Reduce Motion: four stills, one an act (Quick three). Then the time slider, the
-   kind's control (6.3's rule: a continuous control is code): c. 1700 → the quake → the rebuilding → today, continuous.
-   Unity PROPOSED: WallSceneActs (the acts on the WallSceneDefinition), ActsRule and TimeSliderRule (plain C#, EditMode-tested: this file);
-   the acts' patches region quads on the WallScene Timeline (a grid-reveal Shader Graph, a crossfade track), the slider a UI Toolkit Slider. */
+   visit; act 3 takes the rest of the 40 s). Calm and Reduce Motion: four stills, one an act (Quick three). Then the time control
+   (world/time-control.js) on the acts' stops.
+   Unity PROPOSED: WallTimeDefinition (the axes, a ScriptableObject), TimeAxisDefinition, TimeStop, TimeState (the runtime value per axis,
+   its one writer and its changed event), TimeRule (At, Year, Visible, ParseDate), PlaceTimeRule, TimeTag (Fits), TimeValidator (the
+   build's checks), WallSceneActs, ActsRule (plain C#, EditMode-tested: this file); the acts' patches region quads on the WallScene
+   Timeline (a grid-reveal Shader Graph, a crossfade track). */
 
-/* the fixed rules: Quick's three acts in 40 s; the slider's stops in order; the slider's quiet time before the tour goes on by itself */
-var ACT_RULES={quick_s:40,quick_acts:["c1700","quake","rebuild"],stops:["c1700","quake","rebuild","today"],slider_idle_s:25,reveal:0.6,cross_s:2.5};
+/* ----- the rules of time (code; Unity TimeRules) ----- */
+/* approx: a "c." date's years either side; near: a proposal within these years of a stop is that stop; recent: a date within these
+   years of now is the Today stop's (a photo of 2025 is today); today_from: a picture that
+   depicts a year before it is never labelled Today; event: the year a damaged place shows its condition (the wall's scene stop's year);
+   home_min: a visit paused this long goes home; glide_s: a glide's shortest and longest seconds (Reduce Motion: a cut); by: who may move
+   the wall's time */
+var TIME_RULES={approx:25,near:5,recent:30,today_from:1800,home_min:30,glide_s:[0.6,2],imp_max:{fun:1,quick:2,all:3},
+  by:["home","visitor","journey","step","card","ask","offer","moment","editor"],lost_default:"the wall's scene year (a place whose Today is Gone)"};
+var TIME_NOW_Y=new Date().getFullYear();
+/* the wall's axes (Places › The wall › Time; Unity WallTimeDefinition) */
+D.wall.time={axes:[
+  {id:"years",kind:"years",name:T("Through the years","Ao longo dos anos"),home:"c1700",scale:"sequential",stops:[
+    {id:"y1147",date:"1147",name:T("The castle is taken","O castelo é conquistado"),imp:3},
+    {id:"y1500",date:"c. 1500",name:T("The court moves to the river","A corte muda-se para o rio"),imp:2},
+    {id:"y1580",date:"1580s",name:T("The Torreão rises","Ergue-se o Torreão"),imp:2},
+    {id:"c1700",date:"c. 1700",name:T("As painted","Como foi pintada"),fun:T("Long ago","Há muito tempo"),imp:1},
+    {id:"quake",date:"1755",name:T("The earthquake","O terramoto"),fun:T("The big shake","O grande abanão"),imp:1,scene:"quake1755"},
+    {id:"rebuild",date:"1758",name:T("The rebuilding","A reconstrução"),fun:T("Built again","Construída de novo"),imp:2},
+    {id:"today",date:"today",name:T("Today","Hoje"),imp:1}]},
+  {id:"day",kind:"day",name:T("The day","O dia"),home:"morning",stops:[
+    {id:"dawn",date:"",name:T("Dawn","Amanhecer"),imp:2},
+    {id:"morning",date:"",name:T("Morning","Manhã"),imp:1},
+    {id:"dusk",date:"",name:T("Dusk","Entardecer"),imp:1,moment:"dusk"},
+    {id:"night",date:"",name:T("Night","Noite"),imp:1}]}],
+  /* the proposals the author hid (Automatic › Hide), by their id */
+  hidden:[]};
+
+/* ----- one date parser (TimeRule.ParseDate): every reader of a date calls it (the sort, the Timeline block, the stops, the proposals,
+   the build's checks). "1755" -> 1755; "1580s" -> 1580-1589; "c. 1500" -> 1475-1525; "1495-1505" a span; "today" -> this year, now;
+   null with no year in it ----- */
+function parseDate(date){var s=String(date==null?"":date).trim();if(/^(today|now|hoje|agora)$/i.test(s))return{lo:TIME_NOW_Y,hi:TIME_NOW_Y,y:TIME_NOW_Y,approx:false,now:true};
+  var sp=/(\d{3,4})\s*[-–]\s*(\d{3,4})/.exec(s);if(sp)return{lo:+sp[1],hi:+sp[2],y:(+sp[1]+ +sp[2])/2,approx:true};
+  var m=/(\d{3,4})(s?)/.exec(s);if(!m)return null;var y=+m[1];if(m[2])return{lo:y,hi:y+9,y:y+4.5,approx:true};
+  if(/^\s*(c\.|ca\.|circa|about|por volta)/i.test(s))return{lo:y-TIME_RULES.approx,hi:y+TIME_RULES.approx,y:y,approx:true};return{lo:y,hi:y,y:y,approx:false}}
+
+/* ----- the axes and their stops ----- */
+function axisOf(id){return((D.wall.time||{}).axes||[]).filter(function(a){return a.id===id})[0]||null}
+function stopOf(axis,id){var a=typeof axis==="string"?axisOf(axis):axis;return a?a.stops.filter(function(s){return s.id===id})[0]||null:null}
+function stopIndex(axis,id){var a=typeof axis==="string"?axisOf(axis):axis;return a?a.stops.map(function(s){return s.id}).indexOf(id):-1}
+/* a stop's year (its date's middle; today this year), null on an axis with no dates (the day) */
+function stopYear(st){var d=st&&parseDate(st.date);return d?d.y:null}
+/* the axis's position v as two stops and a blend (TimeRule.At): {a, b (their ids), k (b's share), i (the nearest stop's index), n} */
+function timeAt(axis,v){var A=typeof axis==="string"?axisOf(axis):axis,st=A?A.stops:[],n=st.length-1;if(n<1)return{a:st[0]?st[0].id:"",b:st[0]?st[0].id:"",k:0,i:0,n:n};
+  var x=Math.max(0,Math.min(n,+v||0)),i=Math.min(n-1,Math.floor(x));return{a:st[i].id,b:st[i+1].id,i:Math.round(x),n:n,k:Math.round((x-i)*1000)/1000}}
+/* the stop nearest v (its index) */
+function timeStop(axis,v){return timeAt(axis,v).i}
+/* the year at v (a years axis): between two stops' years by the blend */
+function timeYear(axis,v){var A=typeof axis==="string"?axisOf(axis):axis,t=timeAt(A,v);if(!A)return null;var ya=stopYear(stopOf(A,t.a)),yb=stopYear(stopOf(A,t.b));if(ya==null)return null;return yb==null?ya:Math.round((ya+(yb-ya)*t.k)*10)/10}
+/* the stops a visitor sees (TimeRule.Visible), in the axis's order: the importance up to the visit's rank (Fun 1; Expert at a Quick
+   visit 2; Expert 3, every stop); ctx {aud, len} */
+function axisStops(axis,ctx){var A=typeof axis==="string"?axisOf(axis):axis;if(!A)return[];ctx=ctx||{};var R=TIME_RULES.imp_max,max=ctx.aud==="fun"?R.fun:ctx.len==="quick"?R.quick:R.all;
+  return A.stops.filter(function(s){return(+s.imp||1)<=max})}
+/* the axis's home (its index) */
+function axisHome(axis){var A=typeof axis==="string"?axisOf(axis):axis;return A?Math.max(0,stopIndex(A,A.home)):0}
+/* the year of the wall's scene stop (the event a damaged place shows its condition at): the years axis's stop that calls a scene */
+function timeEventYear(){var A=axisOf("years"),s=A&&A.stops.filter(function(x){return x.scene})[0];return s?stopYear(s):null}
+
+/* ----- the state: one clock (TimeState) ----- */
+/* G.time, made at its first read from the axes' homes */
+function timeState(){if(!G.time){G.time={zoom:null,by:"home",at:0};((D.wall.time||{}).axes||[]).forEach(function(a){G.time[a.id]=axisHome(a)})}return G.time}
+/* the one writer: an axis's position, and who moved it (TIME_RULES.by). A move with no by is refused (it throws): no surface keeps a
+   clock of its own or moves the wall's time unnamed. Returns true when the position changed */
+function setTime(axis,v,by){if(TIME_RULES.by.indexOf(by)<0)throw new Error("setTime: who moves the wall's time? ("+axis+", by "+by+")");var A=axisOf(axis);if(!A)return false;
+  var TS=timeState(),n=A.stops.length-1,x=Math.round(Math.max(0,Math.min(n,+v||0))*1000)/1000,was=TS[axis];TS.by=by;if(x===was)return false;TS[axis]=x;TS.at=Date.now();
+  emit("timeChanged",{axis:axis,v:x,was:was,by:by});return true}
+/* every axis home (⌂ As painted; a tour's end; a long pause) */
+function timeHome(by){((D.wall.time||{}).axes||[]).forEach(function(a){setTime(a.id,axisHome(a),by||"home")})}
+/* is the wall's time away from home on any axis */
+function timeAway(){var TS=timeState();return((D.wall.time||{}).axes||[]).some(function(a){return TS[a.id]!==axisHome(a)})}
+
+/* ----- a place through time (PlaceTimeRule): its presence at a year from its Built years and its Lost year ----- */
+/* its Lost year: its own (lostIn), else (Today: Gone) the wall's scene year, proposed */
+function placeLost(p){if(p.lostIn!=null&&p.lostIn!=="")return{y:+p.lostIn,proposed:false};if(p.today==="gone"){var e=timeEventYear();return e!=null?{y:e,proposed:true}:null}return null}
+/* -> {present, state: "before" | "standing" | "struck" | "gone", built, lostIn}: before its first Built year it waits; at the scene's year
+   a place struck (its condition in the upper half of the condition scale: Damaged and worse, Marker Config › Markers › Condition, or
+   lost that year) shows its condition; after its Lost year it is gone; a place with no Built year stands at every year */
+function placeAt(p,year){var b=(p.built||[]).filter(function(y){return isFinite(+y)}),built=b.length?Math.min.apply(null,b):null,L=placeLost(p),lostIn=L?L.y:null,ev=timeEventYear(),st="standing",
+    cs=typeof conditionStep==="function"?conditionStep(p.status):null,hit=!!cs&&cs.i>=Math.floor(cs.n/2);
+  if(year==null)return{present:true,state:"standing",built:built,lostIn:lostIn};
+  if(built!=null&&year<built)st="before";else if(lostIn!=null&&year>lostIn)st="gone";else if(ev!=null&&year>=ev&&(year===lostIn||hit))st="struck";
+  return{present:st!=="before",state:st,built:built,lostIn:lostIn}}
+
+/* ----- When: a tag on content (TimeTag), {axis, stops: [ids]} or {axis, from, to} (dates), read against the state ----- */
+function whenFits(tag,TS){if(!tag||!tag.axis)return true;var A=axisOf(tag.axis);if(!A)return true;TS=TS||timeState();var v=TS[tag.axis];
+  if(tag.stops&&tag.stops.length)return tag.stops.indexOf(A.stops[timeStop(A,v)].id)>=0;
+  var y=timeYear(A,v);if(y==null)return true;var f=parseDate(tag.from),t=parseDate(tag.to);return(!f||y>=f.lo)&&(!t||y<=t.hi)}
+/* a When in words, for the Editor: "1500 to 1755", "until 1755", "c. 1700 · Today" */
+function whenWords(tag){if(!tag||!tag.axis)return"";var A=axisOf(tag.axis);if(tag.stops&&tag.stops.length)return tag.stops.map(function(id){var s=stopOf(A,id);return s?s.date||L(s.name):id}).join(" · ");
+  return tag.from&&tag.to?tag.from+" to "+tag.to:tag.to?"until "+tag.to:tag.from?"from "+tag.from:""}
+
+/* the years in a text as a When's date (a block's or a story row's, proposed): "1755", "1500-1580" (its first and last year); "" with none */
+function whenFromWords(s){var m=String(s||"").match(/(1[0-9]{3}|20[0-2][0-9])s?/g);if(!m)return"";var ys=m.map(function(x){return parseInt(x,10)}),lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys);return lo===hi?String(lo):lo+"-"+hi}
+
+/* the Timeline block's lit event at a year: the last event whose date's span starts at or before it (the "Now" event for today); -1
+   before the first */
+function timeLitIndex(dates,year){var k=-1;(dates||[]).forEach(function(d,i){var p=parseDate(d);if(p&&p.lo<=year)k=i});return k}
+
+/* ----- Depicts: the year a picture shows (a media record's own, else proposed from its caption, its name or its credit) ----- */
+function depictsOf(rec){if(!rec)return null;if(rec.depicts)return{date:rec.depicts,span:parseDate(rec.depicts),proposed:false,from:"its own"};
+  var src=[["its caption",rec.caption&&rec.caption.en],["its name",rec.name],["its credit",rec.credit&&rec.credit.en]];
+  for(var i=0;i<src.length;i++){var s=String(src[i][1]||"");if(/\btoday'?s?\b/i.test(s))return{date:"today",span:parseDate("today"),proposed:true,from:src[i][0]};
+    var m=/(c\.\s*)?\b(1[0-9]{3}|20[0-9]{2})s?\b/.exec(s);if(m)return{date:m[0],span:parseDate(m[0]),proposed:true,from:src[i][0]}}return null}
+
+/* ----- the Automatic proposals (3.1 › Time): stops the wall's content implies that the axis lacks. o {places, events [{date, text, src}],
+   media}. A date within TIME_RULES.near years of a stop (or inside its span) is that stop; one proposal a year; the hidden ones left out.
+   -> [{id, date, name, from: "built" | "timeline" | "media", src, why}] in time order ----- */
+function timeProposals(axis,o){var A=typeof axis==="string"?axisOf(axis):axis;if(!A)return[];o=o||{};var hid=(D.wall.time&&D.wall.time.hidden)||[],out=[],seen={};
+  var near=function(y){return A.stops.some(function(s){var d=parseDate(s.date);return d&&(d.now?y>=d.y-TIME_RULES.recent:y>=d.lo&&y<=d.hi||Math.abs(y-d.y)<=TIME_RULES.near)})||out.some(function(p){return Math.abs(parseDate(p.date).y-y)<=TIME_RULES.near})};
+  var add=function(date,name,from,src,why){var d=parseDate(date);if(!d||d.now)return;var id="p"+Math.round(d.y);if(seen[id]||hid.indexOf(id)>=0||near(d.y))return;seen[id]=1;out.push({id:id,date:String(date),name:name,from:from,src:src,why:why})};
+  (o.places||[]).forEach(function(p){(p.built||[]).forEach(function(y){add(String(y),p.name,"built",p.id,"Built")})});
+  (o.events||[]).forEach(function(e){add(e.date,e.text,"timeline",e.src||"","a Timeline block")});
+  (o.media||[]).forEach(function(r){var d=depictsOf(r);if(d&&r.kind==="picture")add(d.date,T(r.name,r.name),"media",r.id,"what the picture depicts")});
+  return out.sort(function(a,b){return parseDate(a.date).y-parseDate(b.date).y})}
+/* a proposal accepted: a new stop of importance 3 (Expert's) in the axis's time order; returns its id */
+function timeAccept(axis,p){var A=typeof axis==="string"?axisOf(axis):axis,y=parseDate(p.date).y,id="y"+Math.round(y),st={id:id,date:p.date,name:JSON.parse(JSON.stringify(p.name)),imp:3,from:p.from+":"+p.src};
+  var i=A.stops.filter(function(s){var d=parseDate(s.date);return d&&d.y<y}).length;A.stops.splice(i,0,st);return id}
+
+/* the acts' fixed rules: Quick's three acts in 40 s; the time control's quiet time after the scene before the tour goes on by itself (the acts'
+   stops are the Years axis's: actStops) */
+var ACT_RULES={quick_s:40,quick_acts:["c1700","quake","rebuild"],slider_idle_s:25,reveal:0.6,cross_s:2.5};
 /* the scene's acts (Places › The wall › On the wall › the scene's Acts): each its seconds per visit length (the quake: the scene's own),
    its shortest, its line, its still's key (stillKey: Calm and Reduce Motion), its slider stop's word, whether it plays on the region, its record (the
    label and How we know), its file (media: a picture record, H7's drafts; none: the code twin) and its forms in words */
@@ -50,14 +183,31 @@ function actsPlan(sc,qp,ctx){if(!sc||!sc.acts||!sc.acts.length||sc.actsOn===fals
 function actAt(plan,t){var k=-1;(plan.acts||[]).forEach(function(a,i){if(t>=a.t0)k=i});return k}
 /* an act's progress at t: 0 before it, 1 once its reveal is done (act 3: the first reveal share of its span; act 4: its crossfade) */
 function actK(plan,key,t){var a=(plan.acts||[]).filter(function(x){return x.key===key})[0];if(!a)return 0;var span=key==="today"?ACT_RULES.cross_s:(a.t1-a.t0)*ACT_RULES.reveal;return Math.max(0,Math.min(1,(t-a.t0)/Math.max(0.01,span)))}
-/* the time slider (TimeSliderRule): v from 0 (c. 1700) to 3 (today), continuous. Returns {a, b (the stops either side), k (b's share)} */
-function timeAt(v){var st=ACT_RULES.stops,n=st.length-1,x=Math.max(0,Math.min(n,+v||0)),i=Math.min(n-1,Math.floor(x));return{a:st[i],b:st[i+1],k:Math.round((x-i)*1000)/1000}}
-/* the stop nearest v (its index) */
-function timeStop(v){return Math.max(0,Math.min(ACT_RULES.stops.length-1,Math.round(+v||0)))}
-/* the build's check: each act its forms, its still, its stop's word, a time for Classic and Deep (the quake its own), Quick's three acts
-   within 40 s, the acts in the slider's order, a region act's record. Returns the problems, one line each */
-function actsProblems(scenes,qlen){var out=[];(scenes||[]).forEach(function(sc){if(!sc.acts)return;var n=(sc.name||sc.id)+" (its acts)";
-  if(sc.acts.map(function(a){return a.key}).join()!==ACT_RULES.stops.join())out.push(n+": the acts are not c. 1700, the quake, the rebuilding, today in that order");
-  sc.acts.forEach(function(a){ACT_FORMS.forEach(function(f){if(!a[f]||typeof a[f]!=="string")out.push(n+" › "+a.key+": no "+f+" form")});if(!a.stillKey)out.push(n+" › "+a.key+": no still");if(!a.stop)out.push(n+" › "+a.key+": no slider stop");
-    if(!a.quake)["classic","deep"].forEach(function(k){if(!(+(a.at||{})[k]>=+a.min_s))out.push(n+" › "+a.key+": no "+k+" time of at least "+a.min_s+" s")});if(a.region&&!a.record)out.push(n+" › "+a.key+": no record (its label)")});
-  var a1=actOf(sc,"c1700"),rb=actOf(sc,"rebuild");if(a1&&rb&&qlen!=null&&+a1.at.quick+qlen+(+rb.min_s)>ACT_RULES.quick_s)out.push(n+": Quick's acts 1-3 do not fit "+ACT_RULES.quick_s+" s")});return out}
+/* the acts' stops: the scene's acts, which are stops of the Years axis, in the axis's order (the time control's ticks after the scene) */
+function actStops(sc){var A=axisOf("years");if(!A||!sc||!sc.acts)return[];var keys=sc.acts.map(function(a){return a.key});return A.stops.filter(function(s){return keys.indexOf(s.id)>=0}).map(function(s){return s.id})}
+
+/* ----- the build's check (TimeValidator): every axis has stops, its home among them, each stop a date that reads (a years axis), in
+   time order, an importance 1-3 and a name; the scene's acts are stops of the Years axis in its order, each with its forms, its still,
+   its tick's word, a time for Classic and Deep (the quake its own) and a region act's record, and Quick's acts 1-3 fit 40 s; a picture
+   labelled Today (a Before and After's After) never depicts a year before TIME_RULES.today_from. o {scenes, qlen (the quake's Quick
+   length), cards [{where, blocks}], media}. Returns the problems, one line each ----- */
+function timeProblems(o){o=o||{};var out=[],T0=D.wall.time||{axes:[]},ids={};
+  T0.axes.forEach(function(A){var n="The wall's time › "+(A.name&&A.name.en||A.id);if(ids[A.id])out.push(n+": two axes named "+A.id);ids[A.id]=1;
+    if(!A.stops||A.stops.length<2){out.push(n+": fewer than two stops");return}if(stopIndex(A,A.home)<0)out.push(n+": its home ("+A.home+") is not one of its stops");
+    var last=-1e9,sid={};A.stops.forEach(function(s){var m=n+" › "+s.id;if(sid[s.id])out.push(m+": two stops with this id");sid[s.id]=1;
+      if(!(+s.imp>=1&&+s.imp<=3))out.push(m+": its importance is not 1-3");if(!s.name||!s.name.en||!s.name.pt)out.push(m+": no name in every language");
+      if(A.kind==="years"){var d=parseDate(s.date);if(!d){out.push(m+": its date (“"+s.date+"”) has no year");return}if(d.y<last)out.push(m+": out of time order ("+s.date+")");last=d.y}})});
+  var Y=axisOf("years");(o.scenes||[]).forEach(function(sc){if(!sc.acts)return;var n=(sc.name||sc.id)+" (its acts)",keys=sc.acts.map(function(a){return a.key});
+    keys.forEach(function(k){if(!Y||stopIndex(Y,k)<0)out.push(n+" › "+k+": not a stop of the Years axis")});
+    if(Y&&actStops(sc).join()!==keys.join())out.push(n+": the acts are not in the Years axis's order ("+keys.join(", ")+")");
+    sc.acts.forEach(function(a){ACT_FORMS.forEach(function(f){if(!a[f]||typeof a[f]!=="string")out.push(n+" › "+a.key+": no "+f+" form")});if(!a.stillKey)out.push(n+" › "+a.key+": no still");if(!a.stop)out.push(n+" › "+a.key+": no tick word");
+      if(!a.quake)["classic","deep"].forEach(function(k){if(!(+(a.at||{})[k]>=+a.min_s))out.push(n+" › "+a.key+": no "+k+" time of at least "+a.min_s+" s")});if(a.region&&!a.record)out.push(n+" › "+a.key+": no record (its label)")});
+    var a1=actOf(sc,"c1700"),rb=actOf(sc,"rebuild");if(a1&&rb&&o.qlen!=null&&+a1.at.quick+o.qlen+(+rb.min_s)>ACT_RULES.quick_s)out.push(n+": Quick's acts 1-3 do not fit "+ACT_RULES.quick_s+" s")});
+  return out.concat(timeLabelProblems(o.cards,o.media))}
+/* the Depicts label check: a Before and After whose After is labelled Today (or Now) shows a record that depicts the present, never a
+   year before TIME_RULES.today_from (the palace's Today was a 1757 engraving of the ruins) */
+function timeLabelProblems(cards,media){var out=[],rec=function(ref){var id=String(ref||"").replace(/^media:/,"");return(media||[]).filter(function(r){return r.id===id})[0]||null};
+  (cards||[]).forEach(function(c){(c.blocks||[]).forEach(function(b){if(b.kind!=="before_after"||!b.c||!b.c.alabel)return;var lb=b.c.alabel,today=/^(today|now)$/i.test(String(lb.en||"").trim())||/^(hoje|agora)$/i.test(String(lb.pt||"").trim());if(!today)return;
+    var r=rec(b.c.after),d=depictsOf(r);if(!r){out.push(c.where+" › "+b.id+": its After (Today) names no record ("+b.c.after+")");return}
+    if(!d||!d.span)out.push(c.where+" › "+b.id+": its After is labelled Today, and “"+r.name+"” says no year it depicts (5.1 › Depicts)");
+    else if(!d.span.now&&d.span.hi<TIME_RULES.today_from)out.push(c.where+" › "+b.id+": its After is labelled Today, and “"+r.name+"” depicts "+d.date+" (before "+TIME_RULES.today_from+")")})});return out}

@@ -1171,7 +1171,7 @@ What each test file in this folder checks, by the modules it covers. How to run 
 - **The city through time and the show for everyone** (`world/time-plan`, `world/wall-acts`, `world/show-watch`, `world/time-scenes`, round
   P10.9, calls 118 Q8, 173, 174): `tests/test14b.js` (Node, 1 s) runs the pure rules on the Lab wall's real scene and moments: [acts] the
   four acts in order at Normal and Deep, the quake shifted after act 1; [quick] acts 1-3 in 40 s on the region; [stills] one still an act;
-  [slider] four stops, continuous; [finale] 45, 75, 90 s; [notnow] never offered again the same visit; [end] the tour's end at the show's spot as a soft
+  [slider] the acts' four stops on the Years axis, continuous; [finale] 45, 75, 90 s; [notnow] never offered again the same visit; [end] the tour's end at the show's spot as a soft
   rule (call 177 c: the walk to the spot counted; a finale, a story, a jump unchanged); [shots] the shots and the
   film (the show's span first, call 177 b, never the whole long wall; each arrival, the palace last; Calm slower, Reduce Motion cuts); [spot] back, side, there, a long wall's
   reachable target (MUTATE: acts, quick, stills, slider, notnow, end, shots, spot). `tests/test14c.js` (about 5 min) presses the
@@ -1190,3 +1190,13 @@ What each test file in this folder checks, by the modules it covers. How to run 
   stacked buttons and fewer names; [editor] App › 1.3 › Capture and share in place (one Undo step); [spot] call 177 c's spot on 3.1, the
   planner's metres and the good spot from it (MUTATE: offer, share, flash, spot). Moved: test14b [end] (the show's spot) and [shots] (the
   span's opening), the console's `ws_film` (the view holds the show's span), test8u (the console's scenes counted to 134).
+- **The wall's time, and the city grows** (`world/time-plan`, `world/time-control`, `world/time-wall`, `world/time-scenes`, round B1, calls 178,
+  181): `tests/test14f.js` (Node, 1 s) runs the pure rules on the Lab wall's real axes, places, records and cards: [at] timeAt and timeYear on
+  the stops; [visible] Fun's three stops, Expert's all; [parse] the one date parser; [place] before, standing, struck, gone (Built, Lost in,
+  the condition); [proposals] 1300, 1590, 1662 from Built and the pictures, never a stop's date or a recent year, never a hidden one; Accept
+  in time order; [problems] the real wall clean, a stop out of order, an act off the axis, the acts out of its order; [depicts] proposed and
+  own, the Today label check; [clock] no move without `by`, one `timeChanged`, home; [when] the palace in depth's When (MUTATE: at, visible,
+  parse, place, proposals, problems, depicts, clock, when). `tests/test14g.js` (about 2 min) presses the developer's controls: the console's
+  `tm_grow`, `tm_home`, `tm_fun`, `tm_cue`, `tm_editor` and `ct_acts`; [keys] the track's End and ArrowLeft and its screen reader words;
+  [card] the palace's true Today; [editor] 3.1 › Time, 2.4 › Through time (one Undo step), Lost in, Depicts (MUTATE: grow, home, fun, cue,
+  editor). Moved: test14b [slider] (the acts' stops on the axis), test13i [sort] (`parseDate`), the console's `ct_acts` (the time control).

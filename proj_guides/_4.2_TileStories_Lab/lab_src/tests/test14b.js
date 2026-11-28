@@ -60,9 +60,10 @@ ok('[stills] Calm: four stills, one an act (before, the cracks, the arcades, tod
 ok('[stills] Reduce Motion: the same four stills; Quick at Calm: three', prm.stills.length === 4 && prm.form === 'reduced' && pqc.stills.length === 3, { rm: prm.stills, q: pqc.stills });
 
 // ---------- [slider] ----------
-const ts = v => run('timeAt(' + v + ')');
-ok('[slider] four stops in order: c. 1700, the quake, the rebuilding, today', run('ACT_RULES.stops').join() === 'c1700,quake,rebuild,today' && run('timeStop(0)') === 0 && run('timeStop(3)') === 3 && run('timeStop(1.6)') === 2);
-ok('[slider] continuous between the stops: 0 is c. 1700 alone; 1.5 half the quake, half the rebuilding; 2.25 a quarter of today', ts(0).a === 'c1700' && ts(0).k === 0 && ts(1.5).a === 'quake' && ts(1.5).b === 'rebuild' && ts(1.5).k === 0.5 && ts(2.25).b === 'today' && ts(2.25).k === 0.25, [ts(0), ts(1.5), ts(2.25)]);
+// round B1: the acts' four stops are stops of the wall's Years axis (world/time-plan.js D.wall.time, actStops), at its indices 3 to 6
+const ts = v => run('timeAt("years",' + v + ')'), i0 = run('stopIndex("years","c1700")');
+ok('[slider] four stops in order: c. 1700, the quake, the rebuilding, today (stops of the Years axis, in its order)', run('actStops(D.wall.scenes[0])').join() === 'c1700,quake,rebuild,today' && run('timeStop("years",' + i0 + ')') === i0 && run('timeStop("years",' + (i0 + 3) + ')') === i0 + 3 && run('timeStop("years",' + (i0 + 1.6) + ')') === i0 + 2);
+ok('[slider] continuous between the stops: c. 1700 alone; half the quake, half the rebuilding; a quarter of today', ts(i0).a === 'c1700' && ts(i0).k === 0 && ts(i0 + 1.5).a === 'quake' && ts(i0 + 1.5).b === 'rebuild' && ts(i0 + 1.5).k === 0.5 && ts(i0 + 2.25).b === 'today' && ts(i0 + 2.25).k === 0.25, [ts(i0), ts(i0 + 1.5), ts(i0 + 2.25)]);
 
 // ---------- [finale] ----------
 const mp = len => run('(function(){var m=momentById("alive"),u=momentParts(m,[]).map(function(p){return{id:p.use,part:"agent",run_s:4,x:0,points:true}});return momentPlan(m,{len:"' + len + '",aud:"expert",uses:u})})()');

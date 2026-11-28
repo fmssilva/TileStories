@@ -177,7 +177,8 @@ D.wall.pois=(function(K){return[
      onWall:[{id:"rp1",name:"The palace rises",look:"m3_rise",intensity:"normal",placement:{block:"b_3d",height_cm:24},cue:"view"},
        {id:"rp2",name:"Ships at the quay",look:"wl_ships",intensity:"normal",points:true,placement:{anchor:"shape_r",block:"b_facts"},cue:"step"},
        {id:"rp3",name:"The river, living",look:"wl_living",intensity:"normal",media:"media:h4_quay_living",placement:{part:"river"},cue:"view"},
-       {id:"rp4",name:"The palace in depth",look:"wl_layers",intensity:"normal",media:"media:h3_palace_layers",placement:{part:"palace_front"},cue:"view"},
+       /* round B1 (study _4.8 W4): the palace in depth is cued Time and date: its layers show while the palace stands (until 1755) */
+       {id:"rp4",name:"The palace in depth",look:"wl_layers",intensity:"normal",media:"media:h3_palace_layers",placement:{part:"palace_front"},cue:"time",when:{axis:"years",to:"1755"}},
        /* round P10.8 (_4.5 E2): the show ends on the palace in light (cue In a moment) */
        {id:"rp5",name:"The palace in light",look:"wl_golden",intensity:"normal",points:true,placement:{part:"palace_front"},cue:"moment"},
        /* round P10.9 (call 174 d): the palace in colour, H6's most striking draft (take 2) revealed along the tile grid, In a moment */
