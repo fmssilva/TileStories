@@ -19,115 +19,133 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.13 · The whole prototype fits together: the matrix pass, the FULL tier alone, and the Unity plan's input (calls 115, 137, 178, 205), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
+## `And now: Lab round -- 80 → 100 % · The wall and Time (calls 178, 207, 208), proj_guides\_4.11_Unity_Plan_Input.md §8.1, §8.2`
 GATE: Lab.
 
 **Where we are:**
-- **The foundations are done:** B1 When, B2 Where, B3 The beat.
-- **The 80 % rounds are all done:**
-  - **Routes:** story and topic routes, the Butterfly.
-  - **Time:** the zoom into 1755, the day (a circle), time in the card.
-  - **Stories:** the shelf, the weave, the endings, S2 and S3.
-  - **The map:** You are here, the arrow, Go see it, Today's city, the Baixa from the painter's eye.
-  - **Play and extras:** the loupe, a day in 1700, Guess the year, several phones.
-  - The merge plan's last items record them. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **This round is P10.13** in `_4.5.1` §6 and §6.1.1: "The whole prototype fits together".
-  - The matrix pass over every route, game and moment.
-  - **The FULL tier, alone.**
-  - The Unity plan's input.
-  
-  **It builds no new feature.** It finds where the domains built one by one collide, and fixes those seams. What follows is the 80 → 100 % phase, domain by domain.
+- **P10.13 is done and reviewed (items 206, 207):**
+  - The full tier ran alone, with every red sorted and a new baseline.
+  - The matrix (16 rows by 14 columns) is played through the real controls.
+  - `_4.11_Unity_Plan_Input.md` is written.
+  - The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **The 80 → 100 % phase begins.** It goes domain by domain in `_4.11` §6's order: Services and the wall, then Time, the map, the card's time and today, stories and moments, routes with Search, play, the album and the end, and several phones.
+- **This round is the first: the wall and Time.** Services has no item of its own (§8.11).
+- **The Architect decided, with the developer out (item 208, to confirm):**
+  - `_4.11` §9 question 3: the Lab-tagged items come first.
+  - Question 9: the day's looks fold into the effects' Looks by kind.
 - **Read first:**
-  - `_4.5.1` §6 (P10.13's row) and §6.1.1;
-  - calls 115 (a: no Unity work until the whole prototype is finished, then a global structure and a defined plan), 137 (e: Search as your own route) and 178 (d: the 80 % rule; the old FULL list moves to the last phase, except reds that block a round);
-  - call 205 (Play and extras' questions, decided by the Architect) and item 204 (its review: the weak frames);
-  - `lab_src/README.md` "Levels" (the full tier, the baseline, the 300 s rule) and `tests/README.md`;
-  - `lab_src/PROTOTYPE_STRUCTURE.md` (the module table) and `lab_src/EDITOR_INDEX.md` (each "Unity PROPOSED" name);
-  - the tracker's "To 100 %" list.
+  - `_4.11` §1 (the wall's and Time's rows), §8.1 The wall, §8.2 Time, §8.12 (the rows below) and §9 question 9;
+  - call 178 (the 80 % rule: "To 100 %" is this phase) and items 206-208 of `_4.2_Lab_Merge_Plan.md`;
+  - `_4.8` (the Time study: T1-T5) where an item names it;
+  - `lab_src/README.md` "Levels" and `tests/README.md`;
+  - `PROTOTYPE_STRUCTURE.md` and `EDITOR_INDEX.md` (3.1 › Time, 5.2 Looks).
 
-**Media: none. No paid calls.** The Architect renders the Ryan · Duarte voices of any new line. No size or performance work.
+**Media:**
+- **$0. No paid calls.**
+- Pictures and sounds come only from public-domain or CC0 sources. At most 1-2 drafts each, picked for wow, with the source and licence in the media record (memory "prototype media: drafts only").
+- The Architect renders the Ryan · Duarte voices of any new line.
+- No size or performance work.
 
-**The PC (this round is the heaviest of all):**
-- **The FULL tier runs ALONE**, as ONE background script under the `...\scratchpad\HEAVY_RUNNING` lock, about 3.5 h plus the mutations.
-  - While it runs: **no browser, no other test, no build loop.** Only reading and writing docs.
-  - Keep free memory over ~3 GB and the CPU under ~40 % before you start it; check for stray processes before and after.
-  - Never put it under Monitor (its expiry leaves the loop alive). Never run two heavy things at once: the PC froze twice.
-- If you use helper subagents, at most one runs tests at a time, always under the lock.
-- **No self-test walk** beyond what the full tier itself runs.
-- **Never delete a file you did not create.**
-- **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
+**The PC:**
+- One heavy process at a time, under the `...\scratchpad\HEAVY_RUNNING` lock.
+- Before a run: free memory over ~3 GB and CPU under ~40 %. Check for strays before and after.
+- Long loops go in ONE background script, never under Monitor.
+- Never delete a file you did not create.
+- Keep the tracker current after each sub-step.
 
-### Build
-0. **Play and extras' answers first (call 205):**
-   - **(2) The time games' switches move to 6.2 Games** (Guess the year, Which came first?), edited in place there; 3.1 › Time keeps a passive line "Games through time: in 6.2 ›". test10x, test10y and test9x follow.
-   - **The map's City in 3D is now drawn from the buildings' footprints** (H8 take 2, 3366 footprints; the Architect, 89f7edd): its rise goes into the print, standing and rising, in the phone.
-   - **test14i is flaky:** two different scenes each failed once today (geo_shore: the layer taps did not register; geo_time: the control at Today did not offer today's city), each green on its rerun alone. Find the race (bin a or b if a visitor can meet it, else c).
-   - **Item 204's weak frames, checked first in the matrix:** A day in 1700's four hours must read as the Time round's looks do (Dawn, Dusk, Night with its floor, the lanterns): if the show does not drive the day's looks, that is a seam (a); the two phones' frame shows both phones; Ask's panel closes before the loupe opens (a seam if the loupe opens under it).
-1. **The FULL tier, alone** (start it first, in the background):
-   - `tests/runtest8.ps1`, then `node run_tests.js` (every file), then every mutation the tests name (`MUTATE=1`). One script, its output in `...\scratchpad\p1013\full\`.
-   - Keep `TestResults`-style evidence: each file's last line and its reds, in one table.
-   - **Sort every red into three bins:**
-     - **(a) a seam:** two domains collide (for example a route's stack against a story's weave, the time state against a card, the map's badge against a tour step). Fix these in this round.
-     - **(b) a blocker:** it stops a path a visitor takes at 80 %. Fix these too.
-     - **(c) the rest:** older reds, single-domain polish, a stale expectation. Each goes to "To 100 %" under its domain, with the test's name and its first failing line.
-   - **A test whose expectation is stale** (the feature changed on purpose in a later round): update the test, never the feature, and say which call changed it.
-   - The results replace `tests_baseline.json` (a new baseline), after the fixes' files are rerun alone.
-2. **The Unity plan's input** (written while the full tier runs: reading and writing only). A new study, `proj_guides/_4.11_Unity_Plan_Input.md`:
-   - **The domain map:** each domain (the wall, the card, the guide, routes, time, stories, the map, play, the album and the end, the Editor, the services), its Lab modules, its lowest owner, and what it reads from the others. One picture plus a table.
-   - **The PROPOSED names:** every "Unity PROPOSED" name in EDITOR_INDEX and the studies (`RouteState`, `RoutePlanner`, `StoryShelf`, `StoryWeave`, ...), each with its domain, what it owns, and the Lab module it comes from. Duplicates or overlaps are flagged.
-   - **The data shapes:** the records the Editor writes (the wall, a place, a card's blocks, a story and its beats, a route, the time axes, the georeference, a media record, a question, a moment), each as a short schema, with the one home of each field.
-   - **The Lab-to-Unity map:** each Lab technique that Unity will do another way (a canvas lighten → a shader's max(), a pre-rendered H8 → a live mesh or Google's 3D city, the BroadcastChannel → real networking, ...), collected from the rounds' reports and EDITOR_INDEX.
-   - **Search as your own route** (P10.7b, call 137 e) as it stands in the Lab, and how it joins Make it mine.
-   - **The "To 100 %" lists merged by domain** (the tracker's, plus the full tier's bin c), each item tagged Lab · Unity · both.
-   - **The open questions** for the developer, each saying what the feature does first, with a recommended option.
-   - It proposes a global structure; **the developer decides it** (call 115 a). No Unity code, no Unity project changes.
-3. **The matrix pass** (after the full tier ends; browser work, under the lock):
-   - **The rows:** every route (A tour of the wall, the topic routes, S5 the story route, the visitor's own route from Search), every game (the hunt, the quiz rally, put the tiles back, Fun's quest, Guess the year, the pairs, Where is this today?), every moment and show (the acts, a day in 1700, the reels, the stories on the shelf).
-   - **The columns:** the four looks; Fun, Classic and Expert; Quick, Calm and Reduce Motion; text L; a detour and its return (the Butterfly, Ask, a card); time moved (the years, the day); two phones.
-   - Played **through the real controls**, as the console's scenes (a new family `mx_*`, one per row, each stepping through its columns), never a separate test page.
-   - Each cell: works · breaks · n/a. A break is sorted into the same three bins as 1. Fix (a) and (b).
-   - The matrix itself is a table in `_4.11` (§ The matrix), the rows by the columns.
-4. **The Editor fits together:** test10x and test10y green alone against EDITOR_INDEX; every row added in the 80 % rounds has its ▸ demo and its ? help (test9x). Fix gaps in place.
+### Build (each item to 100 %, or a line saying why it stays: Unity, the historian's content, a paid asset)
+0. **The review's note (item 207):**
+   - The wall's ✦ menu holds every domain's row and now scrolls inside its room.
+   - At text L its rows had squeezed into each other. Fixed with `flex-shrink:0`; test9s [rows] guards it.
+   - **The matrix's `mxShown` checks only a part's width:** add "no row inside it overlaps the next" so the matrix catches this kind of break itself. test14v-y follow.
+1. **The day's looks, one look system (question 9):**
+   - `D.wall.dayLooks` (Dawn, Dusk, Night) fold into the effects' Looks by kind: one family, one Calm / Reduce Motion / still declaration each. `tools/effects_check.js` and test11v follow (§8.12: "Looks by kind 18; the budget check").
+   - **Dusk's warm grade reads faintly at 390 px:** tune it in Library › 5.2 › The time of day.
+   - **The 17 "NO EFFECT" rows of the day's looks' grades** (the self-test's bad) get their demo: a look's frame on the phone.
+   - **The Day axis becomes cyclic** (night → dawn forward), one dial per wall. Fun gets a lever and the guide yawning at night.
+2. **The time state, safe:**
+   - `G.time` holds stop ids, not indices, so an Undo that adds or removes a stop never sends the wall home.
+   - The fixed rules become data with their rows:
+     - home after a 30 min pause;
+     - one control on screen (the time control and the city bar are never open together).
+   - The Timeline block's "Now" picture and the Header's Split then and now become data (today, code literals).
+   - Calm's growth goes "an era at a time".
+   - Fun's ruler: the first tick's words are no longer clipped at the track's left end.
+3. **The card in time:**
+   - C3's reorder: When-tagged blocks and rows come first in that year.
+   - The condition line ("In 1758: in ruins").
+   - Fun's picture ticks and the guide holding a lever.
+   - Expert's era bands, the true-spacing switch and the durations.
+   - A step's stop picker per step (3.3.8). Fun's lever and the Expert's date said aloud.
+4. **The zoom and the day:**
+   - The zoom's own pictures: Le Bas's engravings (public domain), 1-2 drafts. A use can be tagged to a zoom hour.
+   - Lit like now: the sunset's minute (Expert) and the museum's opening hours.
+   - S1's beds: dawn birds and a night watchman. 13 June and Christmas: CC0 library sounds only.
+   - Before and After's Two stops: the other stops show the place's tiles.
+   - G1's fly-back: the cards land on the track as marks.
+   - J3 as a 6.3 journey: a rebuilding line after the quiet. The eyewitness quotes stay listed, as they wait for the historian.
+5. **Play through time:**
+   - **The loupe:** Expert's How we know for each change, the edge arrow, a fade-in, and the glass inside a scene or a story.
+   - **What changed:** Expert's change list per region, and the Time detective stamp's art.
+   - **A day in 1700:** the bells' hour names (Expert), Fun's guide waking the city, and its 6.3 row (Along: the day is data).
+   - **M1:** the model's sink is a cut, and the rise follows the replay. The gaiola at 1758 stays listed (its Blender model).
+6. **The wall:**
+   - **Label crowding** where several long "· until 1755" names meet on the long wall: a shorter Lost tag, or the tag on focus only.
+   - **The spots' words** go on focus only at small sizes.
+   - **The stray `drawImage` with a 0-size canvas** at camera zoom 0.3: find it, or prove it cannot happen.
+7. **This domain's bin (c) reds** (`_4.11` §8.12):
+   - test10r: `reduceMotion()` is called outside the motion service (geo-rise and others). Ask the service.
+   - test11v: the effects check, done with 1.
+   - test11m's `time_` word key in time-loupe.js.
+   - Any other red file that 1-6 touch.
+   - A stale expectation: update the test, never the feature, and name the call that changed it.
 
 ### Tests
-- The full tier (1) is this round's main test. Then **each file a fix touched, rerun alone**, and the new `mx_*` scenes run twice.
-- **The print `p1013\cap\matrix.png`:** a contact sheet with one frame per matrix row in its most demanding cell (Fun at text L, Calm, a detour mid-way), plus each fixed seam before and after.
+- **The feature tests of every file touched**, each rerun alone. Then the matrix's time rows: test14y (the acts, A day in 1700) and test14x (Guess the year). Also test14g, test13z, test10x, test10y and test9x.
+- **The core tier is due:** P10.13 was the full tier, and this is the next round. Do not run it this round.
+- **The print `t100\cap\time100.png`:**
+  - the day's four looks on the wall at 390 px (dusk visibly warm);
+  - the cyclic dial;
+  - the card at 1758 with its condition line;
+  - Fun's and Expert's rulers;
+  - the zoom with its engraving;
+  - the loupe's How we know;
+  - the long wall's labels before and after.
 
 **Out of this round:**
-- new features;
+- the other domains;
 - Unity code;
-- any paid media;
-- any size or performance work;
-- the 80 → 100 % polish itself (it is listed, not done).
+- paid media;
+- size or performance work;
+- items tagged Unity, which stay listed.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p1013\`.
+- Scratch folder: `...\scratchpad\t100\`.
 - 8642 stays up. Stop 8644 by its port's process.
-- Keep the tracker current, with its "To 100 %" list carried forward and merged by domain.
+- Keep the tracker current: its "To 100 %" list carries the items left.
+- Tick `_4.11` §8.1 and §8.2's items done, with the round's name.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one long round. If it runs long, finish 1 and 2 with the reds sorted, and hand off 3 and 4 in the tracker. Order: 0, start 1 in the background, 2 while it runs, then 3, then 4, then the reruns.
+WORKER MODEL: Opus, effort High. Budget: one long round. If it runs long, finish 0-3 and hand off 4-7 in the tracker. Order: 0, 1, 2, 3, 6, 7, 4, 5, then the reruns.
 
 WHAT (acceptance):
-1. **The full tier has run alone, with every red sorted:** the seams and blockers fixed, the rest in "To 100 %"; a new baseline.
-2. **`_4.11_Unity_Plan_Input.md` exists:** the domain map, the PROPOSED names, the data shapes, the Lab-to-Unity map, Search as your own route, the merged "To 100 %" and the open questions.
-3. **The matrix is played through the real controls and recorded in `_4.11`.**
-4. **The Editor's index and rows agree** (test10x, test10y, test9x green alone).
-5. **The merge plan has "P10.13 done"** (the next free number; re-read the file's end; the last is 205), and the tracker is current.
+1. **§8.1 and §8.2's Lab items are each done, or carry a line saying why they stay.**
+2. **One look system:** the day's looks are Looks by kind, dusk reads warm at 390 px, and every grade row has its demo.
+3. **The time state holds ids,** and its rules are data with their rows.
+4. **The matrix catches overlapping rows.** test14v-y are green alone, twice.
+5. **The merge plan has "80 → 100 % · The wall and Time done"** (the next free number; re-read the file's end; the last is 208), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
 - the files changed;
-- the full tier's numbers (files, checks, reds by bin) and its time;
 - the prints;
-- the fixes (each seam: what collided and how it was fixed);
 - the counts;
 - the EDITOR_INDEX changes;
 - the decisions;
 - the questions (each one says what the feature does first);
 - any new lines;
-- the "To 100 %" list by domain;
+- what stays in "To 100 %" and why;
 - anything open;
 - the time;
 - one commit message.

@@ -244,3 +244,10 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - (none yet)
 
 - 18:25 status asked by the developer. P10.13: FULL tier done (184 files, 3455 checks green, 202 red in 75 files, 6 crashed; 295 min); mutations 94/154; builder still running (steps 1 sort, 3 matrix, 4 Editor, reruns left). Reply given in PT-PT.
+
+## P10.13 reviewed (22:20-23:10)
+- Builder report in: full tier 184 files, 3455 pass, 202 fail in 75 files (bins: a 8 files / 4 seams fixed, b 0, c 67), matrix 224 cells (199 works, 25 n/a), _4.11 written (11 questions).
+- My review found a break the matrix missed: the wall's ✦ menu rows overlapped at Fun + text L (flex column with max-height). Fixed in guide-button.css; test9s [rows] added (red without the fix, green with). test9s 01 flaky first state: now waits. test9s, 14w, 14x green alone.
+- Committed b249d84; published Lab v81 (page only). No new lines.
+- Decided (to confirm), item 208: accept the 50 unmutated files for the closing full tier; accept the builder's decisions; Q3 Lab To-100 items first; Q9 fold the day's looks into Looks by kind; next round 80 → 100 % · The wall and Time.
+- Open for the developer: _4.11 §9 questions 1, 2, 4-8, 10, 11 (structure A/B/C and the Unity order are the developer's).
