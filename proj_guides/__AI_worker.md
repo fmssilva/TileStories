@@ -19,148 +19,115 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- 80 % · Play and extras: a day in 1700, the time loupe, Guess the year, and several phones (calls 178, 202), proj_guides\_4.8_Timeline_Study.md`
+## `And now: Lab round -- P10.13 · The whole prototype fits together: the matrix pass, the FULL tier alone, and the Unity plan's input (calls 115, 137, 178, 205), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
 GATE: Lab.
 
 **Where we are:**
 - **The foundations are done:** B1 When, B2 Where, B3 The beat.
-- **The 80 % rounds done so far:**
+- **The 80 % rounds are all done:**
   - **Routes:** story and topic routes, the Butterfly.
-  - **Time:** the zoom into 1755, the day (now a circle), time in the card.
+  - **Time:** the zoom into 1755, the day (a circle), time in the card.
   - **Stories:** the shelf, the weave, the endings, S2 and S3.
-  - **The map:** You are here, the arrow, Go see it, Today's city, the Baixa from the painter's eye, Where is it today.
+  - **The map:** You are here, the arrow, Go see it, Today's city, the Baixa from the painter's eye.
+  - **Play and extras:** the loupe, a day in 1700, Guess the year, several phones.
   - The merge plan's last items record them. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **This round is "80 % · Play and extras"** in `_4.5.1` §6.1.1. It covers:
-  - `_4.8`'s **P10.T4** (journeys, a day in 1700, the time loupe) and **P10.T5** (games and Ask through time);
-  - `_4.5`'s **E8** as **P10.12** (several phones, Lab only).
+- **This round is P10.13** in `_4.5.1` §6 and §6.1.1: "The whole prototype fits together".
+  - The matrix pass over every route, game and moment.
+  - **The FULL tier, alone.**
+  - The Unity plan's input.
   
-  This is the last 80 % round before P10.13.
+  **It builds no new feature.** It finds where the domains built one by one collide, and fixes those seams. What follows is the 80 → 100 % phase, domain by domain.
 - **Read first:**
-  - **`_4.8_Timeline_Study.md`:**
-    - J1, J2 (journeys and the show along the day);
-    - W5 (the time loupe) and G3 (What changed);
-    - V2 (journeys as a film);
-    - M1 (the palace's model rises);
-    - G2 (Guess the year), G4 (Fun's pairs), G5 (Ask's `set_time`), G6 (the postcard's stamp);
-    - L2 (the era filters), C5 (the Gallery by date);
-    - §5 the framework;
-    - §6.2's P10.T4 and P10.T5 rows;
-    - its question about the loupe.
-  - **`_4.5_Wall_Experiences_Study.md`:** E8.
-  - **`_4.5.1`:** §4.2 (the late joiner) and the P10.12 row.
-  - Calls 178 and 202 (the map's questions, decided by the Architect).
-  - B1's `world/time-plan.js`, `time-control.js`, `time-wall.js`; the Time round's `time-day.js`, `time-card.js`; the moments (6.3) and the acts (test14b, test14c); P10.10's postcard and visit card.
-- **The 80 % rule (call 178 d):**
-  - Build the main path to work, with good design and its wow in every look, and its Unity path named.
-  - List the rest in the tracker under **"To 100 %"**.
-  - Fix only reds that block this round.
+  - `_4.5.1` §6 (P10.13's row) and §6.1.1;
+  - calls 115 (a: no Unity work until the whole prototype is finished, then a global structure and a defined plan), 137 (e: Search as your own route) and 178 (d: the 80 % rule; the old FULL list moves to the last phase, except reds that block a round);
+  - call 205 (Play and extras' questions, decided by the Architect) and item 204 (its review: the weak frames);
+  - `lab_src/README.md` "Levels" (the full tier, the baseline, the 300 s rule) and `tests/README.md`;
+  - `lab_src/PROTOTYPE_STRUCTURE.md` (the module table) and `lab_src/EDITOR_INDEX.md` (each "Unity PROPOSED" name);
+  - the tracker's "To 100 %" list.
 
-**Media: $0 only.** The loupe and What changed use the palace's existing patches (P10.T1, H7, H3). The palace's rising model uses the existing H2 model or its renders; there is no .glb in the Lab beyond what already ships. No paid calls. The Architect renders the Ryan · Duarte voices. No size or performance work.
+**Media: none. No paid calls.** The Architect renders the Ryan · Duarte voices of any new line. No size or performance work.
 
-**The PC:**
-- **One heavy process at a time:**
-  - use the `...\scratchpad\HEAVY_RUNNING` lock;
-  - keep free memory over ~3 GB and the CPU under ~40 %;
-  - check for stray processes;
-  - run reruns as ONE background script;
-  - if you use helper subagents, at most one runs tests at a time, always under the lock.
-- **Two phone frames double the page's load.** Test them in one page, never two browsers at once.
-- **No self-test, and NOT the FULL or core tier.**
+**The PC (this round is the heaviest of all):**
+- **The FULL tier runs ALONE**, as ONE background script under the `...\scratchpad\HEAVY_RUNNING` lock, about 3.5 h plus the mutations.
+  - While it runs: **no browser, no other test, no build loop.** Only reading and writing docs.
+  - Keep free memory over ~3 GB and the CPU under ~40 % before you start it; check for stray processes before and after.
+  - Never put it under Monitor (its expiry leaves the loop alive). Never run two heavy things at once: the PC froze twice.
+- If you use helper subagents, at most one runs tests at a time, always under the lock.
+- **No self-test walk** beyond what the full tier itself runs.
 - **Never delete a file you did not create.**
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
 ### Build
-0. **The map's answers first (call 202):** nothing to build. Facing stays as built; the footprints are the Architect's (do not query Overpass).
-   Carry the map round's "To 100 %" forward untouched.
-1. **The time loupe (W5) and What changed (G3):**
-   - **First, a print** of the loupe on the palace (its patches before and after 1755) in two forms. Choose the one with the most wow, and record why.
-   - The loupe is a glass the visitor drags over the wall that shows another time inside it (the Years stop picked on its rim).
-   - What changed: the loupe finds the arcades on the palace by hand. Fun's "magic glass" finds three changes for a stamp.
-2. **A day in 1700 (J2) and journeys (J1, V2):**
-   - The show along the day: the wall's dawn to night with the city's uses (the market by day, the lanterns at night), in its Quick, Calm and Reduce Motion forms.
-   - J1: journeys are 6.3 moments. The acts migrate onto them, and test14b and test14c must stay identical.
-   - V2: a journey plays as a film in the reel host.
-3. **The palace's model rises (M1):** before 1755, as the years sweep, using the existing model or its renders.
-4. **Games and Ask through time (P10.T5):**
-   - G2 Guess the year (Kind Year in the question bank; three guesses);
-   - G4 Fun's pairs;
-   - G5 Ask's `set_time` (Ask moves the wall: "show me the palace before the quake");
-   - G6 the postcard's stamp (the wall's year on it);
-   - L2 Explore's era filters;
-   - C5 the Gallery by date.
-5. **Several phones (P10.12, E8, Lab only, developer-only):**
-   - A second phone frame in the Lab page (the preview bar's "Add a phone"), sharing the session through a BroadcastChannel (or in-page events), with only the clock and the events sent.
-   - Scenes and shows play in sync; a find on one phone ticks for all; the shared route state.
-   - The late joiner: "You joined at stop 4: hear the first three on the bench?"
-   - No chat, no names.
-   - 6.0 › Shared play: On · Off, its join words.
-6. **The Editor** (`_4.8` §5.8, E8's row), edited in place, with no per-field override button. Every new row gets its ▸ demo and its ? help through the row demos (test9x checks it).
-7. **New guide lines** (the loupe, What changed, a day in 1700, Guess the year, the pairs, Ask's time, the stamp, the joiner): EN and PT, Fun and Expert, warm, never "Now + name". Register them only.
+0. **Play and extras' answers first (call 205):**
+   - **(2) The time games' switches move to 6.2 Games** (Guess the year, Which came first?), edited in place there; 3.1 › Time keeps a passive line "Games through time: in 6.2 ›". test10x, test10y and test9x follow.
+   - **The map's City in 3D is now drawn from the buildings' footprints** (H8 take 2, 3366 footprints; the Architect, 89f7edd): its rise goes into the print, standing and rising, in the phone.
+   - **test14i is flaky:** two different scenes each failed once today (geo_shore: the layer taps did not register; geo_time: the control at Today did not offer today's city), each green on its rerun alone. Find the race (bin a or b if a visitor can meet it, else c).
+   - **Item 204's weak frames, checked first in the matrix:** A day in 1700's four hours must read as the Time round's looks do (Dawn, Dusk, Night with its floor, the lanterns): if the show does not drive the day's looks, that is a seam (a); the two phones' frame shows both phones; Ask's panel closes before the loupe opens (a seam if the loupe opens under it).
+1. **The FULL tier, alone** (start it first, in the background):
+   - `tests/runtest8.ps1`, then `node run_tests.js` (every file), then every mutation the tests name (`MUTATE=1`). One script, its output in `...\scratchpad\p1013\full\`.
+   - Keep `TestResults`-style evidence: each file's last line and its reds, in one table.
+   - **Sort every red into three bins:**
+     - **(a) a seam:** two domains collide (for example a route's stack against a story's weave, the time state against a card, the map's badge against a tour step). Fix these in this round.
+     - **(b) a blocker:** it stops a path a visitor takes at 80 %. Fix these too.
+     - **(c) the rest:** older reds, single-domain polish, a stale expectation. Each goes to "To 100 %" under its domain, with the test's name and its first failing line.
+   - **A test whose expectation is stale** (the feature changed on purpose in a later round): update the test, never the feature, and say which call changed it.
+   - The results replace `tests_baseline.json` (a new baseline), after the fixes' files are rerun alone.
+2. **The Unity plan's input** (written while the full tier runs: reading and writing only). A new study, `proj_guides/_4.11_Unity_Plan_Input.md`:
+   - **The domain map:** each domain (the wall, the card, the guide, routes, time, stories, the map, play, the album and the end, the Editor, the services), its Lab modules, its lowest owner, and what it reads from the others. One picture plus a table.
+   - **The PROPOSED names:** every "Unity PROPOSED" name in EDITOR_INDEX and the studies (`RouteState`, `RoutePlanner`, `StoryShelf`, `StoryWeave`, ...), each with its domain, what it owns, and the Lab module it comes from. Duplicates or overlaps are flagged.
+   - **The data shapes:** the records the Editor writes (the wall, a place, a card's blocks, a story and its beats, a route, the time axes, the georeference, a media record, a question, a moment), each as a short schema, with the one home of each field.
+   - **The Lab-to-Unity map:** each Lab technique that Unity will do another way (a canvas lighten → a shader's max(), a pre-rendered H8 → a live mesh or Google's 3D city, the BroadcastChannel → real networking, ...), collected from the rounds' reports and EDITOR_INDEX.
+   - **Search as your own route** (P10.7b, call 137 e) as it stands in the Lab, and how it joins Make it mine.
+   - **The "To 100 %" lists merged by domain** (the tracker's, plus the full tier's bin c), each item tagged Lab · Unity · both.
+   - **The open questions** for the developer, each saying what the feature does first, with a recommended option.
+   - It proposes a global structure; **the developer decides it** (call 115 a). No Unity code, no Unity project changes.
+3. **The matrix pass** (after the full tier ends; browser work, under the lock):
+   - **The rows:** every route (A tour of the wall, the topic routes, S5 the story route, the visitor's own route from Search), every game (the hunt, the quiz rally, put the tiles back, Fun's quest, Guess the year, the pairs, Where is this today?), every moment and show (the acts, a day in 1700, the reels, the stories on the shelf).
+   - **The columns:** the four looks; Fun, Classic and Expert; Quick, Calm and Reduce Motion; text L; a detour and its return (the Butterfly, Ask, a card); time moved (the years, the day); two phones.
+   - Played **through the real controls**, as the console's scenes (a new family `mx_*`, one per row, each stepping through its columns), never a separate test page.
+   - Each cell: works · breaks · n/a. A break is sorted into the same three bins as 1. Fix (a) and (b).
+   - The matrix itself is a table in `_4.11` (§ The matrix), the rows by the columns.
+4. **The Editor fits together:** test10x and test10y green alone against EDITOR_INDEX; every row added in the 80 % rounds has its ▸ demo and its ? help (test9x). Fix gaps in place.
 
-### Tests (each alone; the feature's tests)
-1. **A Node test** with MUTATE on each rule:
-   - the loupe's stop pick;
-   - What changed's three finds;
-   - Guess the year's scoring (close · right);
-   - `set_time`'s parse;
-   - the era filter;
-   - the session's events (a find ticks once per phone; the late joiner's rest view).
-2. **Scenes, through the real controls:**
-   - **`tm_loupe`:** the loupe finds the arcades by hand.
-   - **`tm_journey`:** a journey as a moment; the acts identical.
-   - **`tm_dayshow`:** A day in 1700 in its Quick, Calm and Reduce Motion forms.
-   - **`tm_guess`:** three guesses.
-   - **`tm_ask`:** Ask moves the wall.
-   - **`mp_two`:** two phones in sync, a shared find, the late joiner.
-3. **The feature file**, with MUTATE. Run the new file twice.
-   - These must stay green alone: test14b, test14c (the acts), test14j, test14k, test14l, test14m, test14o, test14q, test14r, test14s (the map's), test8u, test9x, and the files this round touches (name them).
-4. **The print `play\cap\play80.png`:**
-   - the loupe (both forms first, then the one chosen);
-   - What changed;
-   - A day in 1700;
-   - the rising palace;
-   - Guess the year;
-   - the pairs;
-   - Ask's time;
-   - the stamp;
-   - two phones;
-   - the Editor's rows;
-   - the four looks, plus text L.
+### Tests
+- The full tier (1) is this round's main test. Then **each file a fix touched, rerun alone**, and the new `mx_*` scenes run twice.
+- **The print `p1013\cap\matrix.png`:** a contact sheet with one frame per matrix row in its most demanding cell (Fun at text L, Calm, a detour mid-way), plus each fixed seam before and after.
 
 **Out of this round:**
-- real networking (Unity);
-- the FULL and core tiers (P10.13);
-- Unity;
+- new features;
+- Unity code;
 - any paid media;
-- any size or performance work.
+- any size or performance work;
+- the 80 → 100 % polish itself (it is listed, not done).
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\play\`.
+- Scratch folder: `...\scratchpad\p1013\`.
 - 8642 stays up. Stop 8644 by its port's process.
-- Keep the tracker current, with its "To 100 %" list carried forward.
+- Keep the tracker current, with its "To 100 %" list carried forward and merged by domain.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 0-4 with their tests and hand off 5-7 in the tracker). Order: 0, 1, 2, 3, 4, 5, 6, 7, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one long round. If it runs long, finish 1 and 2 with the reds sorted, and hand off 3 and 4 in the tracker. Order: 0, start 1 in the background, 2 while it runs, then 3, then 4, then the reruns.
 
 WHAT (acceptance):
-1. **The loupe shows another time on the wall by hand,** and What changed finds the palace's changes.
-2. **A day in 1700 plays from dawn to night** with the city's uses. Journeys are moments, and the acts are unchanged.
-3. **Guess the year, the pairs, Ask's time and the stamp work.**
-4. **Two phone frames share one session,** in sync, with a shared find and the late joiner.
-5. **The tests are green alone and the print is made.** The merge plan has "Play and extras 80 % done" (the next free number; re-read the file's end; the last is 202), and the tracker is current.
+1. **The full tier has run alone, with every red sorted:** the seams and blockers fixed, the rest in "To 100 %"; a new baseline.
+2. **`_4.11_Unity_Plan_Input.md` exists:** the domain map, the PROPOSED names, the data shapes, the Lab-to-Unity map, Search as your own route, the merged "To 100 %" and the open questions.
+3. **The matrix is played through the real controls and recorded in `_4.11`.**
+4. **The Editor's index and rows agree** (test10x, test10y, test9x green alone).
+5. **The merge plan has "P10.13 done"** (the next free number; re-read the file's end; the last is 205), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
 - the files changed;
+- the full tier's numbers (files, checks, reds by bin) and its time;
 - the prints;
-- the reds;
+- the fixes (each seam: what collided and how it was fixed);
 - the counts;
 - the EDITOR_INDEX changes;
 - the decisions;
 - the questions (each one says what the feature does first);
-- the new lines;
-- the "To 100 %" list;
+- any new lines;
+- the "To 100 %" list by domain;
 - anything open;
 - the time;
 - one commit message.

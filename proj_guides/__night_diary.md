@@ -201,5 +201,44 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
   - Then the matrix pass through the real controls (scenes `mx_*`), and the Editor's index checks.
   - No new features, no Unity code, $0.
 
+- **The Play and extras round reported (item 203).**
+  - The time loupe (the clear glass, What changed with three finds for a stamp, Fun's Magic glass).
+  - Journeys as 6.3 moments ("The city through time" holds the acts by reference; "The palace's three lives"); A day in 1700 along the day.
+  - The palace rising again before 1755; Guess the year (a Year question kind), Which came first? (Fun); Ask's `set_time`; the postcard's postmark ("Lisbon 1758"); the era filter (Expert); the Gallery by date.
+  - Two phones (Lab only): a second frame over a BroadcastChannel, the late joiner.
+  - **Its two open reds were older, found and fixed by me:**
+    - **test13z [budget] 26 of 25:** its Node context did not load `time-plan.js`, so the night's lanterns counted in the ambient budget. Red since Time 80 %; confirmed on the HEAD copy. The test now loads it.
+    - **test14c ws_film (and test14a wl_show, the same helper):** traced second by second. Since Stories 80 % the tour's end plays the weave's callback (Pombal, about 10 s) before the show's offer, and the offer's line ends past the helper's 20 s wait. The offer wait in the two tour-end helpers is now 40 s.
+    - **test14a's 6.3 list** now expects this round's journeys and A day in 1700 (a stale expectation).
+  - **Seen in the print (to check in P10.13's matrix):**
+    - A day in 1700's four frames barely differ;
+    - the two phones' frame missed the second phone;
+    - Ask's panel stays open under the loupe in the dark and Playful frames.
+  - EDITOR_INDEX 2.29.0 written. The rerun runs alone (`scratchpad/playr/`). The voices are rendered: 2732 lines, 211,307 characters.
+- **P1 · The loupe stays Off by default at Calm** (as built).
+  - **Why:** holding the phone up and dragging a glass is the effort Calm spares; the author can turn it On.
+- **P2 · The time games' switches move to 6.2 Games** (Guess the year, Which came first?), in P10.13's step 0.
+  - **Why:** a game's home is Games (domain-centric, lowest owner).
+- **The Play builder's decisions, accepted:**
+  - the clear glass is the default, the magnifier an option;
+  - the journey holds the acts by reference;
+  - the second phone is an iframe with a BroadcastChannel;
+  - What changed's patch is the palace's whole region;
+  - ct_acts accepts act 4's today's-city words (changed on purpose in the map round).
+- Items 204-205 and P10.13's step 0 are scripted (`scratchpad/plan_call204.py`).
+
+- **The Play rerun:** test14t, 14u, 14b, 13z, 14j-m, 14o, 14q, 14s, 8u, 10x, 10y, 9x green; test14c and test14a green alone after the fixes.
+- **Commits:**
+  - 9fc2070: the code, item 203 and my fixes;
+  - f36e3b5: the voices (2732 lines, 42.3 % of F0, 18 packs).
+  - Published as Lab v77-79 (202.3 MB).
+- **The footprints answered on the fifth try** (the main server, about 10:50): 3366 buildings.
+  - H8 take 2 rendered from them (Blender, 92 s, under the lock). It is a real, dense city where take 1 had three strips of road.
+  - It is copied over `city3d_take1.png`, the file the record names; take 1 is kept beside it. The static maps are redrawn with the buildings.
+  - test14s green; test14i failed once in geo_time and was green twice alone, so it is flaky (as geo_shore was).
+  - Commit 89f7edd; published as Lab v80 (204.9 MB).
+- Items 204-205 are written. The P10.13 brief (with step 0: P2, the weak frames, the 3D city in the print, test14i's flake) is swapped into `__AI_worker.md`.
+- **Round P10.13 launched** (it will add item 206): the FULL tier alone first (hours), `_4.11_Unity_Plan_Input.md`, the matrix. Everything in it is $0.
+
 ## Open decisions (for the morning)
 - (none yet)
