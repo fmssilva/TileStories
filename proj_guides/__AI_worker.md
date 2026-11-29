@@ -19,37 +19,24 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- B3 The beat: one shape for stories, acts and routes (calls 178, 187), proj_guides\_4.9_Storytelling_And_Reels_Study.md`
+## `And now: Lab round -- 80 % · Routes: P10.11 More routes, with the story route S5 and the cameo (calls 178, 190), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
 GATE: Lab.
 
 **Where we are:**
-- **B2 is done** (review item 186; its answers call 187).
-  - The wall has one shared time (B1: `G.time`, `setTime`, `timeChanged`) and one place in the world (B2: `D.wall.geo`, `geoToWall` / `wallToGeo`, `poi.today`).
+- **The three shared foundations are done:** B1 When (`G.time`, `setTime`), B2 Where (`D.wall.geo`, `geoToWall` / `wallToGeo`, `poi.today`), B3 The beat (`world/story-plan.js`: the Story record on beats, `storyOf`, `storyPlan`, `storyReach`, the two hosts in `world/story-show.js`, S1 and S4). B3's review is item 189; its answers are call 190.
   - The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **This round is B3, the last shared foundation of call 178:** The beat. It is `_4.9`'s P10.11a, built as the shape every later round reads.
-  - A **beat** is one moment of a story: **When** (B1's time) + **Where** (a part, a frame or a spot through B2) + **What** (its line, its wall use, an act by reference, a media).
-  - The acts, the show's parts and the card's Story block become stories made of beats, each read by reference, never copied (D11).
-  - Later rounds read it: P10.11's story route S5 (its links are beats) and the cameo; the shelf and the weave; Time's highlights (a zoom stop can be a beat); the map's "where is it today?".
+- **This round is the first 80 % feature round of call 178:** Routes, `_4.5.1` §6.1.1's "80 % · Routes": P10.11 as planned (`_4.5.1` §6.1, its P10.11 row), built on B3's beat.
 - **Read first:**
-  - `_4.9_Storytelling_And_Reels_Study.md`:
-    - §2.3 the gap;
-    - §5.1 the Story record;
-    - §5.2 one story, five hosts (this round: on the wall, like a film, in the card);
-    - §5.3 lengths and profiles;
-    - §5.4 the reach;
-    - §5.6 the Editor;
-    - §5.8 the fixed rules;
-    - §5.9 S1 and S4;
-    - §6.2's P10.11a row;
-  - calls 178 and 187;
-  - `_4.5.1` §6.1.1;
-  - B1's `world/time-plan.js` and B2's `world/geo-plan.js` (the When and the Where a beat carries);
-  - P10.9's acts, film and aim (`world/wall-acts.js`, `show-watch.js`).
+  - `_4.5.1_Route_Flexibility_And_Roadmap.md`: §6.1's P10.11 row and §6.1.1; Parallel Tracks (its row in the modes table) and the interruption table (the Butterfly, the stack);
+  - `_4.5_Wall_Experiences_Study.md`: T3 (themed routes), T4 (the link beat), T7 (a story route), T8 (resume), §5.4 (the example to play by hand);
+  - `_4.9_Storytelling_And_Reels_Study.md`: §5.1 (a beat's `link`, `teller`, `choice`), §5.9 S5 "A ship comes in, c. 1700", §6.2's P10.11 row, Q5's answer (the cameo voice);
+  - calls 178 and 190;
+  - the existing route code: `world/route-plan.js`, `wall-route.js`, `route-mine.js`, `route-resume.js`, `route-choices.js`, `route-lead.js`; and B3's `story-plan.js`, `story-show.js`, `story-editor.js`.
 - **The 80 % rule (call 178 d):**
   - Build the main path to work, with good design and its wow in every look, and its Unity path named.
   - List the rest in the tracker under **"To 100 %"**.
   - Fix only reds that block this round.
-- **No paid media.** Only the Ryan · Duarte voice set is rendered and published. No size or performance work. S1's cameo (Pombal's wig) is the words and a prop look only; its second voice is P10.11's.
+- **No paid media.** Voices: the Ryan · Duarte set, and the approved cameo voices (the Architect renders them after the round). No size or performance work.
 
 **The PC:**
 - **One heavy process at a time:**
@@ -63,63 +50,57 @@ GATE: Lab.
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
 ### Build
-0. **B2's answers first (call 187):**
-   - **(a)** The highlight's orange stays as built (`--ts-time-highlight`).
-   - **(b) More contrast for Today's city,** keeping the one look rule (the art always visible, the painting dimmed to at most 70 %):
-     - thicker street lines with a dark casing under the glow, and a brighter glow;
-     - the shore's water band wider; the spots' rings larger;
-     - the `--ts-map-*` tokens adjusted in both themes (pass the theme ratchet);
-     - a before / after strip in the print (`b3\cap\map_contrast.png`), Premium and Playful, light and dark.
-   - **(c)** Expert's honesty line keeps showing the current fit (it follows the fit by itself).
-   - **From B2's review:** in Fun the highlight's name sits over the tick of the same name; show it once.
-1. **The beat (the foundation),** `world/story-plan.js`, pure, as in `_4.9` §5.1:
-   - **The record:** `Story` and `Beat` with When (B1) and Where (a part, a `box_cm` frame, or a spot through B2), and What (line, use, act or moment by reference, media).
-   - **One reader:** `storyOf(id)` for a one-place story (its card's Story block) and a story across places (`D.wall.stories[]`).
-   - **The plan:** `storyPlan(story, {len, aud, motion})` per length (Quick within Classic within Deep), audience and Reduce Motion / Calm.
-   - **The reach:** `storyReach(story)`, derived, never typed (§5.4).
-   - **The problems:** `storyProblems` in the build (§5.8: a beat that points at nothing on the wall; no kind; more than one choice, cameo or question; a cameo without a source not labelled "as he might have said").
-   - **The adapters:** the acts (E3's), the show's parts and the card's Story block read as stories through `storyOf`, with no copy.
-   - Unity names: `StoryDefinition`, `StoryBeat`, `StoryRule`, `StoryRunner`, `HonestyLabelView`.
-2. **Two hosts, the two ways of the show:**
-   - **On the wall:** each beat's part lit, its use fired, the guide pointing, the line in the balloon, the aim target when the part is off screen.
-   - **Like a film (the reel):** upright 9:16 framing a detail by pan and zoom, captions, the segments, a tap forward (the tap always wins), and **Look up** at the end with the aim target. No feed: it ends on "Another story here · Back to the wall".
-   - The visitor's show way (`sgMem().showWay`) picks the default; with the camera on, the wall first.
-3. **The two stories (the wow):**
-   - **S1 "Bury the dead, heal the living": Pombal and the rebuilding**, on Experiences › 6.4, its wall media being E3's acts by reference; the disputed lines say "people say"; the cameo as words and a prop.
-   - **S4 "The empty square"**, on the square's card, with its find (aim at the square, hold, the ladder) and its end offer (the show's square part, labelled as the app's addition).
-   - Each in Quick, Classic and Deep, Fun and Expert, EN and PT.
-4. **The kind label and How we know:** History · Legend · Curiosity · Imagined (a `recon` variant), "people say" on a disputed beat, How we know as a Deep beat or a row.
-5. **Triggers (reached, never typed):** the card's Story block (▶ Watch and Tell it on the wall), the moments and the guide's offers at the one pace (`OFFER_PACE`), the suggestions' facets (a story is a suggestion kind), and the finale's "Tell me the story" (Expert) after E3's acts.
-6. **The Editor** (§5.6, edited in place, no per-field override button):
-   - Places › the POI › 7 Card › the Story block: Kind, How sure, Hook, Teller, The end; each row (a beat) gains When, Frame, On the wall, Disputed, Find; passive "Plays in 40 s at Quick · 85 s at Classic", "Reached from: …"; Try ▶ (On the wall / Like a film).
-   - Experiences › **6.4 Stories** (a new list node, an accordion; the first row "Automatic · from the cards").
-   - Guide › 7.2 The tour › **Stories** (the story words, Aa in place).
-   - Count the clicks: a card's story becomes a reel with zero clicks.
-7. **Fold-ins:**
-   - g3's "Now the story." (`guide/tour.js:17`) becomes a warm hook (never "Now + name").
-   - T7's "1750" becomes c. 1700.
-8. **New guide lines** (the kind lines, "people say", Look up, Another story here, the two stories' beats): EN and PT; warm; register them only.
+0. **B3's answers first (call 190):**
+   - **(a) The cameo's prop on the guide's head.**
+     - When a cameo speaks, the guide puts the prop on (a wig for Pombal, a captain's hat for S5's captain) and takes it off after; on the wall, in the reel and in the card.
+     - Props are look assets in Guide › 7.1 (the mascot's look), reusable by any cameo, attached to the model's head bone. Build them as $0 drafts (simple three.js shapes, or a small drawn sprite in 2D surfaces).
+     - Reduce Motion: the prop appears, no flourish.
+     - Unity name: `MascotProp` (an attachment on the head bone).
+   - **(b)** The caption on the wall stays above the action bar; beside the target is Unity's (already in "To 100 %").
+1. **The story route (S5 "A ship comes in, c. 1700", T7):**
+   - A route with Type: Story reads its links from its story's beats (`link: stopPlaceId`), never its own words (`_4.9` §5.1, P3).
+   - S5 as a 6.4 story (kind Imagined, "Tomé is made up. Everything he sees is real") with its stops (the river → the square → the palace → the Twin-tower church's bells → Castle Hill), its links (T4: the guide walks the ledge, the next marker pulses), the captain's cameo, and **the one dilemma** (F9 at the square: the cargo or the market, then they rejoin).
+   - Quick, Classic and Deep by the beats' tags; Fun and Expert; EN and PT.
+   - The ending: the callback ("Find Tomé's ship again on the river") and Fun's tell it back.
+   - Reached from Explore › Tours (as a route) and from the story's card surfaces (as a story); Fun's welcome may offer it as "the story tour".
+2. **The cameo voice (Q5, approved):**
+   - A cameo beat's `teller.voice: "other"` plays in the voice set's other voice: Sonia (EN) and Raquel (PT) for a woman's cameo; for a man's (Pombal, the captain), Ryan and Duarte lowered in pitch and pace (SSML, about −10 % pitch, −8 % rate).
+   - Register each cameo line with its voice and prosody, so the voicebench script and `render.py` can render it (extend them if needed, without rendering: the Architect renders after the round).
+   - Guide › 7.1 › Voice and guide: "The cameo voice" as a passive code declaration.
+3. **Themed routes (T3):** every wall topic with at least 3 places becomes a route ("Automatic · topic" in 6.1; Hide · Make it mine), ranked by onboarding's interests; at most 3 in the wall's welcome, the rest in Explore.
+4. **Written routes, topics and icon:** a route's topics (from 4.7) and its icon in 6.1; Make it mine copies an automatic route into an editable one.
+5. **Parallel Tracks:** starting another route during a route is a switch, the **Butterfly** prompt ("Switch to … ? Your place here is kept"); the paused route goes on **a stack**; Explore's row says Continue (stop n of m); resume follows `_4.5.1` §4.3's rules.
+6. **Explore's Games and Moments rows** (as planned in P10.11).
+7. **The Editor**, edited in place, no per-field override button:
+   - 6.1 › a route › Type: Story › Its story (a picker into 6.4); its links edited in the story;
+   - 6.4 › a beat's Link (before a stop) and Choice (at most one a story);
+   - 6.1's automatic topic routes; topics and icon;
+   - 7.1 › the props (a look asset list);
+   - count the clicks.
+8. **New guide lines** (S5's beats and links, the captain's cameo, the dilemma, the Butterfly, Continue, the themed routes' intros): EN and PT; warm, never "Now + name"; register them only.
 
 ### Tests (each alone; the feature's tests)
-1. **A Node test of `story-plan.js`,** with MUTATE on each rule: the lengths nest (Quick within Classic within Deep); the profiles; a beat with no wall target is a problem; two choices are a problem; an act read by reference is not copied; the reach lists the card and 6.4.
+1. **A Node test** for the story route's plan and the stack, with MUTATE on each rule: the links come from the beats; Quick / Classic / Deep pick the stops; one choice at most; the stack pushes, pops and resumes at the cut stop; a themed route needs 3 places.
 2. **Scenes, through the real controls:**
-   - **`st_wall`:** the card's Story block › Tell it on the wall; the beats light their parts, in order.
-   - **`st_film`:** ▶ Watch; the reel's segments, a tap forward, Look up with the aim target.
-   - **`st_pombal`:** S1 at Classic, its acts by reference, "people say".
-   - **`st_square`:** S4's find, the ladder, the end offer.
-   - **`st_editor`:** 6.4 Stories and the Story block's rows; a change shows in the passive length line.
+   - **`rt_story`:** Explore › Tours › A ship comes in; the links walk the ledge; the captain's cameo with the hat on the guide's head;
+   - **`rt_choice`:** the dilemma at the square; each branch rejoins;
+   - **`rt_theme`:** a themed route from the topics, started from the welcome;
+   - **`rt_butterfly`:** start another route mid-route; the Butterfly; Continue from Explore at the cut stop;
+   - **`rt_prop`:** Pombal's wig on the guide's head in S1 (on the wall and in the reel);
+   - **`rt_editor`:** 6.1 Type: Story › Its story; 6.4's Link and Choice; the passive "Plays in" changes.
 3. **The feature file**, with MUTATE. Run the new file twice.
-   - These stay green alone: test14h, test14i, test14f, test14g, test14d, test8u.
-4. **The print `b3\cap\beat.png`:**
-   - S1 and S4 on the wall and like a film, in Fun and Expert;
-   - the kind label and How we know;
-   - the Editor's Story block and 6.4;
+   - These stay green alone: test14j, test14k, test14g, test8u, and the route files this round touches (name them).
+4. **The print `p1011\cap\routes.png`:**
+   - S5 on the wall (a link, the cameo with the hat, the dilemma), in Fun and Expert;
+   - Pombal's wig in S1;
+   - a themed route at the welcome; the Butterfly and Continue;
+   - the Editor's 6.1 Type: Story, 6.4's Link and Choice, 7.1's props;
    - the four looks, plus text L.
 
 **Out of this round:**
-- the shelf, the weave and the visit card's Your stories (P10.11c);
-- S5, the cameo's second voice and the dilemma (P10.11);
-- the comic, myth or fact and the sound story (P10.11d);
+- the shelf, the weave, the endings beyond S5's, the comic, myth or fact, S2 and S3 (80 % · Stories);
+- several phones and crowds beyond what exists;
+- rendering any voice (the Architect does it);
 - any paid media;
 - the FULL and core tiers;
 - Unity;
@@ -127,20 +108,20 @@ GATE: Lab.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\b3\`.
+- Scratch folder: `...\scratchpad\p1011\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current, with its "To 100 %" list carried forward.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 0-5 with their tests and hand off 6-8 in the tracker). Order: 0, 1, 2, 3, 4, 5, 6, 7, 8, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 0-2 and 5 with their tests and hand off 3, 4, 6-8 in the tracker). Order: 0, 1, 2, 5, 3, 4, 6, 7, 8, then the tests.
 
 WHAT (acceptance):
-0. **B2's answers are in** (call 187): Today's city stands out more, the art still visible.
-1. **One Story record on beats (When + Where + What), read by one function,** with the acts, the show's parts and the card's Story block as stories by reference.
-2. **Two hosts:** on the wall and like a film, ending on Look up.
-3. **S1 and S4 play in three lengths, two audiences, two languages,** with their honesty labels.
-4. **Stories are reached from the card, the offers, the suggestions and the finale,** and edited in place.
-5. **The tests are green alone and the print is made.** The merge plan has "B3 done" (the next free number; re-read the file's end; the last is 187), and the tracker is current.
+0. **A cameo puts its prop on the guide's head** (call 190).
+1. **S5 plays as a story route** whose links are its beats, with the captain's cameo and one dilemma, in three lengths, two audiences, two languages.
+2. **Cameo lines are registered with their voice,** ready for the Architect's render.
+3. **Themed routes appear from the topics,** at most 3 at the welcome.
+4. **A second route started mid-route is a Butterfly switch with a stack,** and Continue resumes at the cut stop.
+5. **The tests are green alone and the print is made.** The merge plan has "P10.11 done" (the next free number; re-read the file's end; the last is 190), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
@@ -151,7 +132,7 @@ Send ONE final report:
 - the EDITOR_INDEX changes;
 - the decisions;
 - the questions (each one says what the feature does first);
-- the new lines;
+- the new lines (with the cameo lines and their voices listed apart);
 - the "To 100 %" list;
 - anything open;
 - the time;
