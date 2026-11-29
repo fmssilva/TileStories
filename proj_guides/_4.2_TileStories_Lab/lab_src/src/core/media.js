@@ -295,10 +295,10 @@ D.media=[
 /* round 80 % · The map (_4.10 M6 a): today's city from the painter's eye, the H8 draft (hero/H8: the massing projected through the wall's
    strip camera, rendered in Blender as a ceramic model; transparent where nothing stands). Its massing is the streets-only fallback until
    the footprints' query is made (hero/H8/README.md) */
-D.media.push(mRec({id:"h8_city3d",kind:"picture",role:"repaint",name:"Today's city from the painter's eye (a Blender draft, take 1)",file:"hero/H8/city3d_take1.png",home:"_wall",tier:"full",review:"draft",labDraft:true,depicts:"today",
+D.media.push(mRec({id:"h8_city3d",kind:"picture",role:"repaint",name:"Today's city from the painter's eye (a Blender draft from the buildings' footprints, take 2)",file:"hero/H8/city3d_take1.png",home:"_wall",tier:"full",review:"draft",labDraft:true,depicts:"today",
   files:{lab:"hero/H8/city3d_take1.png"},format:{w:2560,h:1766},fits:{wall:"lisbon_1755",box:[0,0,640,441.5],grout:false},
   make:{how:"blender",tool:"hero/H8 (h8_mesh.py, h8_project.js, h8_blender.py)",takes:1,picked:1,cost:{usd:0},when:"2026-11",steps:["the massing on a 4 m grid","projected through the wall's strip camera","Blender Cycles, white glaze, cobalt Freestyle lines"]},inputRights:"open",
-  source:{by:"OpenStreetMap contributors (the streets; heights estimated)",from:"OpenStreetMap, one Overpass API query (world/geo-osm-lab.js), rendered by the project",url:"https://www.openstreetmap.org/copyright"},licence:"ODbL 1.0 (Open Database License)",
+  source:{by:"OpenStreetMap contributors (3366 buildings' footprints; heights from height, else levels x 3.2 m, else 12 m)",from:"OpenStreetMap, one Overpass API query (hero/H8/h8_fetch.py, source/osm_buildings.json), rendered by the project",url:"https://www.openstreetmap.org/copyright"},licence:"ODbL 1.0 (Open Database License)",
   credit:T("City in 3D: © OpenStreetMap contributors, heights estimated","Cidade em 3D: © contribuidores do OpenStreetMap, alturas estimadas"),
   evidence:{kind:"reconstruction",sure:"low",how:T("A plain model of today's city blocks along its streets, seen from the painter's own eye through the wall's georeference: a draft of the look, not the buildings one by one.","Um modelo simples dos quarteirões de hoje ao longo das ruas, visto do próprio olhar do pintor pela georreferência da parede: um rascunho do aspeto, não os edifícios um a um.")}}));
 /* ----- the rules (pure) ----- */

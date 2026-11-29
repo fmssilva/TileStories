@@ -28,10 +28,11 @@ Then `python ../scripts/m13_static_maps.py` draws the static maps again (they ad
 
 ## The draft now
 
-- **Take 1 is picked** (`city3d_take1.png`, the record `h8_city3d` in `lab_src/src/core/media.js`): about a minute on two threads.
-- **It is the fallback massing** (the streets-only blocks, 14 m): the footprints' query did not answer (the main Overpass server gave
-  502, a public mirror timed out) and the round's cap is two queries, so no third was sent. **To 100 %:** run `python h8_fetch.py` once,
-  then steps 2-4, and the static maps again; the record's evidence then says "footprints".
+- **Take 2 is picked** (rendered from the buildings' footprints on 2026-11-29, by the Architect; copied over `city3d_take1.png`, the file the
+  record `h8_city3d` in `lab_src/src/core/media.js` names): about 90 s on two threads. The footprints' query answered on its fifth try
+  that day (the main server had given 502 three times, a mirror twice timed out): 3366 footprints, heights from `height` (52),
+  `building:levels` (839) or 12 m (2475). Take 1 (`takes/city3d_take1.png`, the streets-only fallback blocks at 14 m) is kept beside
+  it for comparison. The static maps were drawn again with the footprints.
 - **Unity:** the massing built in the Editor from the footprints and the DGT LiDAR heights, drawn by `StripCameraProjection` (the same
   projection as a Shader Graph custom function), 0-4 cm proud of the wall plane; the rise a per-cell threshold in its shader.
 
