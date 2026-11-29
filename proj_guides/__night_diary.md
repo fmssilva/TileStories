@@ -80,9 +80,30 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
     - then items 195-196 and the Stories brief, swapped into `__AI_worker.md`.
   - Published as Lab v68-70 (184.5 MB).
 - **Round 80 % · Stories launched** (it will add item 197). Its step 0 is the cyclic day (T3). It may spend ≤ $0.63 on the story pilot.
+- **About 06:00, the Stories round reported (item 197).**
+  - Step 0: the day is a circle (T3).
+  - The shelf: Explore › Stories by section, "n of m heard", Heard ✓.
+  - S2 "Two ravens and a ship" with its tile-comic panel and myth or fact; S3 "Seven months of opera" with its panel and Le Bas's 1757 ruins.
+  - The weave on the wall tour: the hook, a teaser paid off at the next stop, the callback, Pombal once.
+  - The ambient offer through the one owner; close your eyes; the visit card's "You heard 2 of the wall's 10 stories".
+  - **The pilot:** 4 panel takes for $0.1645 of the $0.63 allowed. No video.
+  - **Seen in the print (To 100 %):** a set story named after its section sits under a heading of the same name.
+  - **Review:** EDITOR_INDEX 2.27.0 written. The rerun runs alone after the render (2594 lines): test14p, 14q, 14d, 14f, 14j-o, 8u, 10x, 9x.
+  - **The rerun:** all 13 green alone at the first run (test9x's [voice] green after the render).
+  - **Commits:**
+    - e71fbf5: the code and item 197;
+    - 5320b47: the voices (2594 lines, 40.4 % of F0, 17 packs);
+    - then items 198-199 and the map brief, swapped into `__AI_worker.md`.
+  - Published as Lab v71-73 (193.2 MB).
+- **Round 80 % · The map launched** (it will add item 200). Its step 0 is the card's 3 stories with "More stories ›" (S2). Everything in it is $0.
 - **The map brief is drafted:** `scratchpad/brief_map.md` ("80 % · The map": `_4.10`'s P10.M3 + P10.M4).
   - It covers You are here, the arrow (only once the facing is Verified), Go see it with Save it for later, the card's real Today Map, the Today's city screen, and the Baixa rising from the painter's eye.
   - **All $0:** a Blender 5.2 draft from OSM footprints, plus static maps drawn by us from the OSM data. No tiles in bulk, no keys, nothing paid.
+
+- **The Play and extras brief is drafted:** `scratchpad/brief_play.md` (`_4.8`'s P10.T4 + P10.T5, plus P10.12, several phones in the Lab).
+  - The loupe gets a print of two forms first.
+  - Journeys become moments, with the acts kept identical.
+  - Everything is $0.
 
 ## Decisions taken overnight (to confirm)
 - **R1 · The cameo's prop over the guide's own hat** (the guide's look already wears a tricorn).
@@ -113,6 +134,24 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
   - the life line's internal key is "fall";
   - step times are kept by content ref;
   - the night floor is a lighten (a max() in Unity).
+
+- **S1 · The weave runs on routes of places** (the wall tour and the topic routes), never on a story route.
+  - **Why:** a story route is already one story, and threading other stories through it would cut across it.
+- **S2 · The card's Stories section shows 3, then "More stories ›"** (the palace's card listed 8). The 3 nearest the place come first, unheard before heard. Built in the map round's step 0.
+  - **Why:** 8 rows under a card's picture is a long wall of text; 3 plus a door keeps the card short.
+- **S3 · The album's set stories stay on the shelf** as one-beat stories.
+  - **Why:** they make the shelf "almost one more collection" and cost nothing.
+- **The Stories builder's decisions, accepted:**
+  - one switch for the shelf and the card's section, placed after the places;
+  - heard stories are kept across visits only with Remember across visits;
+  - an ask that is held back says its answer;
+  - the offer never offers a story route's story;
+  - the weave's words are each story's tease, gist and callback;
+  - S2's find comes after the verdict;
+  - S3's guess is spoken for now;
+  - panels propose no time stops;
+  - the cameo plays after its stop;
+  - the hook is in the first stop's opening.
 
 ## Open decisions (for the morning)
 - (none yet)

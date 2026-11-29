@@ -19,147 +19,138 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- 80 % · Stories: the shelf, the weave, the endings, the tile comic, myth or fact, S2 and S3 (calls 178, 196), proj_guides\_4.9_Storytelling_And_Reels_Study.md`
+## `And now: Lab round -- 80 % · The map: you are here, the arrow, Go see it, Today's city, and the Baixa from the painter's eye (calls 178, 199), proj_guides\_4.10_Map_Overlay_Study.md`
 GATE: Lab.
 
 **Where we are:**
 - **The foundations are done:**
-  - B1 When: the wall's time.
-  - B2 Where: the wall in the world.
-  - B3 The beat: `story-plan.js`, `story-show.js`, S1 and S4.
+  - B1 When: `G.time`, `setTime`, the time control.
+  - B2 Where: `world/geo-plan.js` (`geoFit`, `geoToWall` / `wallToGeo`, `geoBearing`, `geoDistance`, `geoWalkMin`, `placePaintedSpot`); `poi.today`; the Map layers `ml_*` (streets, shore, spots) with the OSM fixture.
+  - B3 The beat: `storyOf`, `storyPlan`, the two hosts.
 - **The 80 % rounds done so far:**
-  - **Routes:** S5 as a story route, the cameo's prop and voice, topic routes, the Butterfly.
+  - **Routes:** story and topic routes, the Butterfly.
   - **Time:** the zoom into 1755, the day, time in the card.
+  - **Stories:** the shelf, the weave, the endings, S2 and S3.
   - The merge plan's last items record them. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **This round is "80 % · Stories"** in `_4.5.1` §6.1.1: `_4.9`'s **P10.11c** (stories everywhere) and **P10.11d** (story formats), built to 80 % on B3's beat.
+- **This round is "80 % · The map"** in `_4.5.1` §6.1.1: `_4.10`'s **P10.M3** (from the wall to the city) and **P10.M4** (today's city from the painter's eye), built to 80 % on B2's georeference.
 - **Read first:**
-  - **`_4.9_Storytelling_And_Reels_Study.md`:**
-    - §4's F5 (the tile comic), F8 (close your eyes), F10 (the endings: a, myth or fact; b, the question; c, tell it back);
-    - P4 (the weave), P7 (the ambient offer), P8 (the visit card);
-    - §5.4 (the reach), §5.5 (the story spine), §5.6 (the Editor), §5.7 (the pipeline and its costs), §5.8 (the fixed rules);
-    - §5.9 S2 "Two ravens and a ship" and S3 (the opera);
-    - §6.2's P10.11c and P10.11d rows.
-  - Calls 178 and 196 (Time's questions, decided overnight).
-  - B3's `story-plan.js`, `story-show.js`, `story-editor.js`; Routes' `story-route.js`; P10.7g's one pace (`OFFER_PACE`); P10.10's visit card.
+  - **`_4.10_Map_Overlay_Study.md`:**
+    - §4 M5, M6 (a only), M7, M8, M9, M10, M11, M13, M14, M16;
+    - §5.1 (the registration), §5.4 (the one owner of each way in), §5.6 (the fixed rules: privacy, network, licences);
+    - §6.2's P10.M3 and P10.M4 rows.
+  - Calls 178 and 199 (Stories' questions, decided overnight).
+  - Plan item 185 (B2 done) and `world/geo-plan.js`, `world/geo-scenes.js`, the Map layers; `world/wall-strip.js` (the strip's You), `world/route-way.js` (the edge pointer), `guide/tour-end.js` (What next?), `screen/visit-card.js` (P10.10), `card/blocks.js`'s Today Map, `screen/main.js`'s Map button.
 - **The 80 % rule (call 178 d):**
   - Build the main path to work, with good design and its wow in every look, and its Unity path named.
   - List the rest in the tracker under **"To 100 %"**.
   - Fix only reds that block this round.
 
-**Media.** The developer approved the five-story pilot in call 178: about $0.63 in all, one comic panel per story plus at most one short video shot.
-- **The painting first:**
-  - pan and zoom;
-  - the wall's effects;
-  - the acts by reference;
-  - then free engravings and portraits (Wikimedia Commons, public domain; for S2, Lisbon's coat of arms).
-- **Then the tile comic (F5):**
-  - At most 2 takes per panel, and only for the stories that need one (S2's ship and ravens, S3's opera; S1, S4 and S5 only if the painting cannot show the beat).
-  - In the painted tile style: cobalt on tin white, flat, no photorealism.
-  - Use Nano Banana 2.1 (about $0.034 a take).
-- **At most one short video shot** (about $0.28; Gemini Omni Flash, on `hero/scripts/h4_generate.py`'s pattern), only where nothing else can show the beat.
-- **The rules for every paid call:**
-  - one new script, `hero/scripts/s11_media.py`, on `h6_images.py`'s pattern;
-  - the ledger row is written BEFORE each call (`h4_lib.ledger_open` / `ledger_close`, `hero/COSTS.json`);
-  - the key is read in-process only, with `h4_lib.key`;
-  - never print a key, and never write one to any file, page or log;
-  - **the total spend stays under $0.63.**
-- **Pick the takes with the most wow.** The Lab uses drafts only.
-- **No other paid media.** The Architect renders the Ryan · Duarte voices (and the cameo voices). No size or performance work.
+**Media: $0 only.**
+- **The Baixa from the painter's eye (M6 a):** a Blender draft (Blender 5.2 is at `C:\Program Files\Blender Foundation\Blender 5.2`).
+  - Plain massing: OSM building footprints (one Overpass query for the Lab section, credited "© OpenStreetMap contributors, ODbL"), heights from `height` or `building:levels` (× 3.2 m; 12 m when unknown).
+  - Render it from B2's fitted strip camera for the Lab section, in the ceramic look: white glaze, cobalt edges.
+  - 1-2 drafts, picked for wow, as one pre-rendered image (and a depth or mask pass if the rise needs it). **No .glb in the Lab.**
+  - Write the steps as a new `hero/H8/` folder with its script and a README (sources, credits, the command).
+- **The static maps (M13, M14):** draw them ourselves from the OSM fixture's data (streets, shore, footprints) with Python. **Never download map tiles in bulk; no API keys; no paid service.**
+- **M8 (one draped old map), only if time allows:** a public-domain or CC0 scan of Tinoco's 1650 plan of the Baixa from the city's open-data catalogue, with its terms recorded.
+- **No other media; no paid calls.** The Architect renders the Ryan · Duarte voices. No size or performance work.
 
 **The PC:**
 - **One heavy process at a time:**
-  - use the `...\scratchpad\HEAVY_RUNNING` lock;
+  - use the `...\scratchpad\HEAVY_RUNNING` lock (a Blender render counts as heavy);
   - keep free memory over ~3 GB and the CPU under ~40 %;
-  - check for stray processes;
+  - check for stray processes, Blender included;
   - run reruns as ONE background script;
-  - if you use helper subagents, at most one runs tests at a time, always under the lock.
+  - if you use helper subagents, at most one runs tests or Blender at a time, always under the lock.
 - **No self-test, and NOT the FULL or core tier.**
 - **Never delete a file you did not create.**
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
 ### Build
-0. **Time's answers first (call 196):**
-   - **(3) The day is cyclic:** on the dial (`world/time-day.js`), night leads on to dawn. A drag past night carries on to dawn; a tap glides forward round the clock, never back through the day. Keep its speed rule (at most 2.2 light changes a second; Calm slower; Reduce Motion a cut) and test it in `tm_day` (night › dawn without passing dusk).
-1. **The shelf (P10.11c):**
-   - Explore › Stories, grouped by section, with "n of m heard". A finite list: no feed, nothing autoplays the next.
-   - The card's Stories section lists every story of the place, read only, each with "Edit in its home ›" in the Editor.
-   - The album's set stories become one-beat stories through `storyOf`.
-   - The visit's memory `heard` (Heard ✓, never offered twice); it is kept across visits only if the visitor allows it.
-2. **The weave (P4, §5.5):**
-   - On the wall tour, the welcome's hook is paid off at the finale.
-   - Finite teasers between stops, each paid off at the next.
-   - The callback at the end.
-   - Once a tour, a cameo.
-3. **The ambient story offer (P7):**
-   - A story is offered when its first place is held in view 12 s.
-   - It goes through the one pace (`OFFER_PACE`) and the one owner of the guide's offers.
-   - At most one unprompted story offer every 4 minutes.
-4. **The endings (F10):**
-   - **Myth or fact** (a): for S2 and S3.
-   - **The question** (b): it may join the rally.
-   - **Tell it back** (c): for Fun.
-   - Never two stories in a row ending on a question.
-5. **The two new stories:**
-   - **S2 "Two ravens and a ship"** (Legend; its kind's line first; the find "a ship on the river with a bird above it").
-   - **S3** (the opera) as `_4.9` §5.9 outlines it.
-   - Each in Quick, Classic and Deep, Fun and Expert, EN and PT, with their comic panel where made.
-6. **Story formats (P10.11d):**
-   - **The tile comic** (F5): a panel as a beat's media, shown in both hosts, labelled as the app's drawing.
-   - **Close your eyes** (F8): a sound beat on the existing beds, with a "close your eyes" cue and Reduce Motion's still.
-7. **The visit card's Your stories** (P8): the stories heard on the visit card (P10.10); On / Off in App › 1.3.
-8. **The Editor** (`_4.9` §5.6), edited in place, with no per-field override button:
-   - App › 1.3 Screens › Explore menu › Stories (On / Off and its order);
-   - 6.0 Shared rules › Stories (the reel's code declarations, The thread On / Off, the end's pace: passive);
-   - 6.4's beat Media through Make media in place (the panel);
-   - a place's Stories section (a view);
-   - 1.3 › The visit card › Your stories.
+0. **Stories' answers first (call 199):**
+   - **(2) The card's Stories section shows 3, then "More stories ›"** (`world/story-shelf.js`; the palace's card listed 8): the 3 nearest the place first (its own place's stories, then the ones passing through), unheard before heard. "More stories ›" opens Explore › Stories on that place's section. Test it in `st_card` or its scene.
+1. **You are here (M9):** the museum's spot on the painting from `D.wall.geo.site` (or "the museum, 400 m past this end" off the right end), on the wall and on the strip. Never GPS. Fun's sticker with the guide waving from it.
+2. **This way, and how far (M10):** with a place in focus, a direction badge, an arrow and the distance, from `geoBearing(site, today.at)` minus the wall's facing.
+   - Hidden until the facing is **Verified** (a wrong value never shows), with the passive line on 3.1.
+   - Fun: walking minutes or "a tram ride", never km alone; Expert: km and the bearing in words.
+3. **Go see it (M11):**
+   - From the card's Today Map, from M2's tap and from What next?. It opens a Maps URL in a new tab with only the destination.
+   - The Lab's Settings › Maps app (Ask · Google · Apple).
+   - The guide's warm line first, plus "Save it for later": it joins My list, and the visit card shows "To see in the city".
+   - Fun's button is addressed to the grown-up. Never offered during a tour step.
+4. **The card's Today Map, made real (M14):** a static map drawn from the fixture per place (its credit on it), with today's spot, You and the painted spot. **Show it on the wall** (the wall flies there, M2's leader lit). Directions works (M11).
+5. **Today's city screen (M13):** the Map button's second view **On the wall · Today's city**.
+   - A static map of the section, with the panorama's band along the shore (its sections numbered as on the strip), the places' today spots, You, and the route's stops.
+   - A tap shows the summary card; Show me on the wall. The selection is shared with the strip.
+   - Fun: the treasure-map look. Text L: the list first.
+6. **The Baixa from the painter's eye (M6 a, M7, M5):**
+   - The H8 draft rises out of the tiles along the tile grid, through the Repaint host (Calm: one slow rise; Reduce Motion: a cross-fade).
+   - M7: act 4's "today's city" form beside the photo, a wipe on `_4.8`'s control (3.1's Acts: "Today shows: the photo · today's city · both").
+   - M5: the grid over the old city as a part of act 3, labelled "Reconstruction · from the 1756 plan".
+7. **Where today, in play (M16):** "Where is this today?" in the question bank (the rally can use it).
+8. **The Editor** (`_4.10`'s Editor rows), edited in place, with no per-field override button:
+   - 3.1 › Georeference › The wall's site;
+   - 4.3 › Today Map (Look: Map · Then and now; Show it on the wall);
+   - App › 1.3 › What next? › Go see it;
+   - Marker Config › 2.6 › Wall mini-map › Today's city;
+   - App › 1.2 › Components › Map;
+   - the look `ml_city3d` (Library › 5.2) and its use on 3.1 › On the wall;
+   - `ml_grid` as an act's part.
    - Every new row gets its ▸ demo and its ? help through the row demos (test9x checks it).
-9. **New guide lines** (S2, S3, the teasers, the callbacks, the offers, myth or fact, tell it back, the shelf's words): EN and PT, warm, never "Now + name". Register them only.
+9. **New guide lines** (You are here, the arrow's words, Go see it, Save it for later, Today's city, the rise, the grid; Fun and Expert): EN and PT, warm, never "Now + name". Register them only.
 
 ### Tests (each alone; the feature's tests)
-1. **A Node test** for the shelf's grouping and counts, `heard`, the weave's pairs (each teaser paid off), the endings' rule (never two questions in a row) and the offer's pace, with MUTATE on each rule.
+1. **A Node test** with MUTATE on each rule:
+   - bearings and distances against hand-checked values (haversine, two or three real pairs; B2's `geoDistance` / `geoBearing`);
+   - a facing that is not Verified hides the arrow;
+   - the Maps URL carries only the destination;
+   - Fun's distance words.
 2. **Scenes, through the real controls:**
-   - **`st_shelf`:** Explore › Stories; play one; Heard ✓; "n of m heard" moves.
-   - **`st_weave`:** the wall tour's hook, a teaser and its payoff.
-   - **`st_offer`:** a place held 12 s; the offer; a second offer waits the pace.
-   - **`st_myth`:** S2's myth or fact, both answers.
-   - **`st_comic`:** a panel beat in the film and on the wall.
-   - **`st_card`:** the visit card's Your stories.
+   - **`geo_here`:** You are here on the wall and the strip; the arrow appears only once Verified.
+   - **`geo_go`:** Go see it from the card; the URL; Save it for later reaches the visit card.
+   - **`geo_city`:** Today's city screen; tap a pin; Show me on the wall.
+   - **`geo_rise`:** the massing rises; Reduce Motion's cross-fade.
+   - **`geo_wipe`:** act 4's today's-city wipe.
+   - **`geo_quiz`:** Where is this today?
 3. **The feature file**, with MUTATE. Run the new file twice.
-   - These must stay green alone: test14j, test14k, test14l, test14m, test14o (the dial), test8u, test9x, and the files this round touches (name them).
-4. **The print `stories\cap\stories.png`:**
-   - the shelf;
-   - S2 with its panel and myth or fact;
-   - S3;
-   - a teaser and its payoff;
-   - the offer;
-   - the visit card's Your stories;
+   - These must stay green alone: test14i (B2's geo scenes), test14q (the stories' scenes), test14j, test14k, test14l, test14m, test14o, test8u, test9x, and the files this round touches (name them).
+4. **The print `map\cap\map80.png`:**
+   - You are here;
+   - the arrow (Fun and Expert);
+   - Go see it with Save it for later;
+   - the card's real Today Map;
+   - Today's city screen;
+   - the Baixa rising and the wipe;
+   - the grid over the old city;
    - the Editor's rows;
    - the four looks, plus text L.
 
 **Out of this round:**
+- M6 b (Google's photo city), M12 (Street View), M15 (outdoors);
+- a live map engine or network in the published Lab;
 - several phones (P10.12);
 - Unity;
-- any paid media beyond the pilot;
+- any paid media;
 - the FULL and core tiers;
 - any size or performance work.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\stories\`.
+- Scratch folder: `...\scratchpad\map\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current, with its "To 100 %" list carried forward.
 - Send EDITOR_INDEX changes in the report.
+- Scan any new hero script for keys yourself before you finish (none may appear in a file).
 
-WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 0-5 with their tests and hand off 6-9 in the tracker). Order: 0, 1, 5, 4, 2, 3, 6, 7, 8, 9, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 0-5 with their tests and hand off 6-9 in the tracker). Order: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, then the tests.
 
 WHAT (acceptance):
-0. **Night leads on to dawn on the dial** (call 196).
-1. **The shelf, the heard memory and the card's Stories section work,** finite and honest.
-2. **The weave pays every teaser off,** and the ambient offer keeps the one pace.
-3. **S2 and S3 play with their endings** (myth or fact, the question, tell it back) and their panels.
-4. **The visit card lists the stories heard.**
-5. **The tests are green alone and the print is made.** The merge plan has "Stories 80 % done" (the next free number; re-read the file's end; the last is 196), and the tracker is current, including what was spent.
+0. **The card's Stories section shows 3 and More stories ›** (call 199).
+1. **The wall shows You are here,** and a Verified facing shows the way and the distance to each place.
+2. **Go see it hands off to the visitor's maps** with only the destination, and Save it for later reaches the visit card.
+3. **The card's Today Map and Today's city screen are real maps** (static, drawn from open data, credited).
+4. **The Baixa rises from the tiles from the painter's eye** (the H8 draft), and act 4 wipes to it.
+5. **The tests are green alone and the print is made.** The merge plan has "The map 80 % done" (the next free number; re-read the file's end; the last is 199), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
@@ -167,11 +158,11 @@ Send ONE final report:
 - the prints;
 - the reds;
 - the counts;
-- the media (searched, made, spent);
+- the media (sources, credits, the H8 command);
 - the EDITOR_INDEX changes;
 - the decisions;
 - the questions (each one says what the feature does first);
-- the new lines (cameo lines and their voices listed apart);
+- the new lines;
 - the "To 100 %" list;
 - anything open;
 - the time;
