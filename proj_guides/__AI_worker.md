@@ -19,46 +19,52 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- 80 % · Time: time in the card, the zoom into 1755, and the day (calls 178, 184, 193), proj_guides\_4.8_Timeline_Study.md`
+## `And now: Lab round -- 80 % · Stories: the shelf, the weave, the endings, the tile comic, myth or fact, S2 and S3 (calls 178, 196), proj_guides\_4.9_Storytelling_And_Reels_Study.md`
 GATE: Lab.
 
 **Where we are:**
 - **The foundations are done:**
-  - B1 When: `G.time`, `setTime(axis, v, by)`, `timeChanged`, `D.wall.time`;
-  - B2 Where: the highlights and their zoom ruler;
-  - B3 The beat: `storyOf`, `storyPlan`, the two hosts.
-- **80 % · Routes** (P10.11) is done; see the merge plan's last items. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **This round is "80 % · Time"** in `_4.5.1` §6.1.1: `_4.8`'s **P10.T2** (time in the card) and **P10.T3** (the zoom into 1755 and the day), built to 80 % on B1's time model and B2's highlight component.
+  - B1 When: the wall's time.
+  - B2 Where: the wall in the world.
+  - B3 The beat: `story-plan.js`, `story-show.js`, S1 and S4.
+- **The 80 % rounds done so far:**
+  - **Routes:** S5 as a story route, the cameo's prop and voice, topic routes, the Butterfly.
+  - **Time:** the zoom into 1755, the day, time in the card.
+  - The merge plan's last items record them. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **This round is "80 % · Stories"** in `_4.5.1` §6.1.1: `_4.9`'s **P10.11c** (stories everywhere) and **P10.11d** (story formats), built to 80 % on B3's beat.
 - **Read first:**
-  - `_4.8_Timeline_Study.md`:
-    - §2 what exists;
-    - A2, A3, A4, A5 (the axes);
-    - W4 (uses by time);
-    - C1-C4 (in the card);
-    - L1 (the time-of-day looks);
-    - J3, J4 (journeys);
-    - G1 (the sort);
-    - S1 (sound);
-    - §5 the framework (5.1 the data, 5.3 the readers, 5.7 the words, 5.8 the Editor);
-    - §6.2's P10.T2 and P10.T3 rows;
-  - calls 178 and 184 and 193 (Routes' questions, decided overnight);
-  - B1's `world/time-plan.js`, `time-control.js`, `time-wall.js`;
-  - B2's highlight and zoom ruler (in `time-control.js`);
-  - B3's `story-plan.js` (a beat's When).
+  - **`_4.9_Storytelling_And_Reels_Study.md`:**
+    - §4's F5 (the tile comic), F8 (close your eyes), F10 (the endings: a, myth or fact; b, the question; c, tell it back);
+    - P4 (the weave), P7 (the ambient offer), P8 (the visit card);
+    - §5.4 (the reach), §5.5 (the story spine), §5.6 (the Editor), §5.7 (the pipeline and its costs), §5.8 (the fixed rules);
+    - §5.9 S2 "Two ravens and a ship" and S3 (the opera);
+    - §6.2's P10.11c and P10.11d rows.
+  - Calls 178 and 196 (Time's questions, decided overnight).
+  - B3's `story-plan.js`, `story-show.js`, `story-editor.js`; Routes' `story-route.js`; P10.7g's one pace (`OFFER_PACE`); P10.10's visit card.
 - **The 80 % rule (call 178 d):**
   - Build the main path to work, with good design and its wow in every look, and its Unity path named.
   - List the rest in the tracker under **"To 100 %"**.
   - Fix only reds that block this round.
 
-**Media (approved by the developer in call 178: up to 2 night drafts, about $0.27 in all):**
-- **Library first:** search the repo's media and free, open sources (Wikimedia Commons, public domain) for a night or dawn picture of Lisbon's riverfront or a night view usable as Night's painted part. Record what you searched.
-- **If nothing fits, make at most 2 draft takes** of the palace's night patch, in the painted tile style (cobalt on tin white at night, lanterns warm). Use the Nano Banana 2.1 model (~$0.034 a take) or Pro (~$0.134). Follow `hero/scripts/h6_images.py`'s pattern:
-  - write a new script `hero/scripts/t3_night.py`;
-  - write the ledger row BEFORE each call (`h4_lib.ledger_open` / `ledger_close`, `hero/COSTS.json`);
-  - read the key in-process only with `h4_lib.key` (never print a key, never write it to any file, page or log);
-  - spend no more than $0.27 in total.
-- Pick the take with the most wow; the Lab uses drafts only.
-- **Nothing else paid.** Only the Ryan · Duarte voice set is rendered (by the Architect). No size or performance work.
+**Media.** The developer approved the five-story pilot in call 178: about $0.63 in all, one comic panel per story plus at most one short video shot.
+- **The painting first:**
+  - pan and zoom;
+  - the wall's effects;
+  - the acts by reference;
+  - then free engravings and portraits (Wikimedia Commons, public domain; for S2, Lisbon's coat of arms).
+- **Then the tile comic (F5):**
+  - At most 2 takes per panel, and only for the stories that need one (S2's ship and ravens, S3's opera; S1, S4 and S5 only if the painting cannot show the beat).
+  - In the painted tile style: cobalt on tin white, flat, no photorealism.
+  - Use Nano Banana 2.1 (about $0.034 a take).
+- **At most one short video shot** (about $0.28; Gemini Omni Flash, on `hero/scripts/h4_generate.py`'s pattern), only where nothing else can show the beat.
+- **The rules for every paid call:**
+  - one new script, `hero/scripts/s11_media.py`, on `h6_images.py`'s pattern;
+  - the ledger row is written BEFORE each call (`h4_lib.ledger_open` / `ledger_close`, `hero/COSTS.json`);
+  - the key is read in-process only, with `h4_lib.key`;
+  - never print a key, and never write one to any file, page or log;
+  - **the total spend stays under $0.63.**
+- **Pick the takes with the most wow.** The Lab uses drafts only.
+- **No other paid media.** The Architect renders the Ryan · Duarte voices (and the cameo voices). No size or performance work.
 
 **The PC:**
 - **One heavy process at a time:**
@@ -72,87 +78,88 @@ GATE: Lab.
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
 ### Build
-0. **Routes' answers first (call 193) and the print's finding:**
-   - **(b) A route held by any detour stays on the stack:** an open card, Ask or a scene holds the route instead of ending it; starting another route asks the Butterfly; Continue resumes at the cut stop. Extend `route-stack.js` and test it in its scene (`rt_butterfly`).
-   - **The wall's marker pills show over the Explore screen** (Routes' print, `p1011/cap/routes.png`: "The Domed church", "Castle Hill" above Explore's list). Explore covers the wall: hide them there.
-1. **The zoom into 1755 (A2, J3):** B2's highlight and zoom ruler become the full zoom.
-   - Add the ⌕ and the breadcrumb ("1755 › 1 November").
-   - The quake's parts at hours (09:30 All Saints' morning, 09:40 the ground shakes, 10:20 the river, noon the fires, 2 Nov the day after), each moving the wall's parts and uses.
-   - J3: the morning as a scene for Expert and Deep, its beats as B3's beats.
-   - The Solemn frame holds.
-2. **The day (A3, L1, W4):**
-   - The Day axis and its dial: dawn · morning (as painted) · dusk · night.
-   - Dusk is a stop; Dawn and Night are named looks in Library › 5.2, each a grade on the wall's copy plus its painted parts.
-     - Night has a floor, so the painting never goes below its own darkest blue, plus glows.
-     - Under 3 light changes a second; labels keep their plate.
-   - Night's painted part is the draft or the library picture.
-   - W4: uses cued Time and date carry a When on the Day axis (the lanterns at night, the carriage before 1755).
-3. **Lit like now and the year's round (A4, A5):**
-   - The visitor's real hour is an offer ("It's evening here too: see the city at dusk?"), with `sunPhase` and the Lab clock.
-   - 1 November's date-aware offer.
-   - Offers only, at the one pace.
-4. **Time in the card (C1-C4):**
-   - C1: the Timeline block joins the wall: the events' spans, the lit dot following the wall's time, See it on the wall.
-   - C2: Before and After from the stops (Two stops).
-   - C3: the card follows the wall's time: the In 1758 chip; When from the words.
-   - C4: the place's life line in Quick Facts.
-5. **Journeys and games (J4, G1):**
-   - J4: a tour step may move time (Go to a time); the tour's end goes home.
-   - G1: the sort's fly-back onto the time track.
-6. **Sound (S1):** the beds carry a When (dawn birds, night quiet, the quake's silence), from the existing beds only.
-7. **The Editor** (`_4.8` §5.8), edited in place, no per-field override button:
-   - 3.1 › The wall's time › the Day axis and its stops (each picks its look);
-   - a highlight's zoom stops as parts and uses;
-   - 5.2 › Dawn · Dusk · Night looks;
-   - 3.3.7's Timeline block › See it on the wall;
-   - a tour step's Go to a time.
-8. **New guide lines** (the zoom, the breadcrumb, the dial, the offers at dusk, night and 1 November, the card's In 1758, the life line): EN and PT; warm, never "Now + name"; register them only.
+0. **Time's answers first (call 196):**
+   - **(3) The day is cyclic:** on the dial (`world/time-day.js`), night leads on to dawn. A drag past night carries on to dawn; a tap glides forward round the clock, never back through the day. Keep its speed rule (at most 2.2 light changes a second; Calm slower; Reduce Motion a cut) and test it in `tm_day` (night › dawn without passing dusk).
+1. **The shelf (P10.11c):**
+   - Explore › Stories, grouped by section, with "n of m heard". A finite list: no feed, nothing autoplays the next.
+   - The card's Stories section lists every story of the place, read only, each with "Edit in its home ›" in the Editor.
+   - The album's set stories become one-beat stories through `storyOf`.
+   - The visit's memory `heard` (Heard ✓, never offered twice); it is kept across visits only if the visitor allows it.
+2. **The weave (P4, §5.5):**
+   - On the wall tour, the welcome's hook is paid off at the finale.
+   - Finite teasers between stops, each paid off at the next.
+   - The callback at the end.
+   - Once a tour, a cameo.
+3. **The ambient story offer (P7):**
+   - A story is offered when its first place is held in view 12 s.
+   - It goes through the one pace (`OFFER_PACE`) and the one owner of the guide's offers.
+   - At most one unprompted story offer every 4 minutes.
+4. **The endings (F10):**
+   - **Myth or fact** (a): for S2 and S3.
+   - **The question** (b): it may join the rally.
+   - **Tell it back** (c): for Fun.
+   - Never two stories in a row ending on a question.
+5. **The two new stories:**
+   - **S2 "Two ravens and a ship"** (Legend; its kind's line first; the find "a ship on the river with a bird above it").
+   - **S3** (the opera) as `_4.9` §5.9 outlines it.
+   - Each in Quick, Classic and Deep, Fun and Expert, EN and PT, with their comic panel where made.
+6. **Story formats (P10.11d):**
+   - **The tile comic** (F5): a panel as a beat's media, shown in both hosts, labelled as the app's drawing.
+   - **Close your eyes** (F8): a sound beat on the existing beds, with a "close your eyes" cue and Reduce Motion's still.
+7. **The visit card's Your stories** (P8): the stories heard on the visit card (P10.10); On / Off in App › 1.3.
+8. **The Editor** (`_4.9` §5.6), edited in place, with no per-field override button:
+   - App › 1.3 Screens › Explore menu › Stories (On / Off and its order);
+   - 6.0 Shared rules › Stories (the reel's code declarations, The thread On / Off, the end's pace: passive);
+   - 6.4's beat Media through Make media in place (the panel);
+   - a place's Stories section (a view);
+   - 1.3 › The visit card › Your stories.
+   - Every new row gets its ▸ demo and its ? help through the row demos (test9x checks it).
+9. **New guide lines** (S2, S3, the teasers, the callbacks, the offers, myth or fact, tell it back, the shelf's words): EN and PT, warm, never "Now + name". Register them only.
 
 ### Tests (each alone; the feature's tests)
-1. **A Node test** for the zoom's stops, the Day axis, `sunPhase`, the night floor and the card's follow, with MUTATE on each rule.
+1. **A Node test** for the shelf's grouping and counts, `heard`, the weave's pairs (each teaser paid off), the endings' rule (never two questions in a row) and the offer's pace, with MUTATE on each rule.
 2. **Scenes, through the real controls:**
-   - **`tm_zoom`:** the highlight › the zoom › 09:40 › the breadcrumb back;
-   - **`tm_day`:** dawn to night on the dial; the night floor; the lanterns;
-   - **`tm_now`:** the Lab clock at a dusk hour; the offer;
-   - **`tm_card`:** a card opened at 1758 opens on 1758; See it moves the wall;
-   - **`tm_step`:** a tour step visits 1580 and comes back.
+   - **`st_shelf`:** Explore › Stories; play one; Heard ✓; "n of m heard" moves.
+   - **`st_weave`:** the wall tour's hook, a teaser and its payoff.
+   - **`st_offer`:** a place held 12 s; the offer; a second offer waits the pace.
+   - **`st_myth`:** S2's myth or fact, both answers.
+   - **`st_comic`:** a panel beat in the film and on the wall.
+   - **`st_card`:** the visit card's Your stories.
 3. **The feature file**, with MUTATE. Run the new file twice.
-   - These stay green alone: test14f, test14g, test14j, test14k, test8u, and the files this round touches (name them).
-4. **The print `time\cap\time80.png`:**
-   - the zoom with its breadcrumb;
-   - dawn, dusk and night (the night draft);
-   - the card at 1758 with its life line;
-   - a tour step moving time;
-   - the offer at dusk;
-   - the Editor's Day axis and 5.2's looks;
+   - These must stay green alone: test14j, test14k, test14l, test14m, test14o (the dial), test8u, test9x, and the files this round touches (name them).
+4. **The print `stories\cap\stories.png`:**
+   - the shelf;
+   - S2 with its panel and myth or fact;
+   - S3;
+   - a teaser and its payoff;
+   - the offer;
+   - the visit card's Your stories;
+   - the Editor's rows;
    - the four looks, plus text L.
 
 **Out of this round:**
-- journeys, a day in 1700, the time loupe, What changed and the palace's model rising (P10.T4, "80 % · Play and extras");
-- Explore's era filters (L2, unless trivial);
-- B3's shelf and stories (80 % · Stories);
-- any paid media beyond the 2 drafts;
-- the FULL and core tiers;
+- several phones (P10.12);
 - Unity;
+- any paid media beyond the pilot;
+- the FULL and core tiers;
 - any size or performance work.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\time\`.
+- Scratch folder: `...\scratchpad\stories\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current, with its "To 100 %" list carried forward.
 - Send EDITOR_INDEX changes in the report.
-- Scan any new hero script for keys yourself before you finish (none may appear in a file).
 
-WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 0-4 with their tests and hand off 5-8 in the tracker). Order: 0, 1, 2, 3, 4, 5, 6, 7, 8, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 0-5 with their tests and hand off 6-9 in the tracker). Order: 0, 1, 5, 4, 2, 3, 6, 7, 8, 9, then the tests.
 
 WHAT (acceptance):
-0. **Any detour keeps a route on the stack, and Explore shows no wall pills** (call 193).
-1. **The quake zooms hour by hour,** with a breadcrumb back to the years.
-2. **The day turns from dawn to night** on the dial, with a painted night and its floor, and uses that follow the hour.
-3. **The visitor's own hour and the date are offers.**
-4. **The card follows the wall's time** (C1-C4), and a tour step can move time.
-5. **The tests are green alone and the print is made.** The merge plan has "Time 80 % done" (the next free number; re-read the file's end; the last is 193), and the tracker is current, including what was spent on drafts.
+0. **Night leads on to dawn on the dial** (call 196).
+1. **The shelf, the heard memory and the card's Stories section work,** finite and honest.
+2. **The weave pays every teaser off,** and the ambient offer keeps the one pace.
+3. **S2 and S3 play with their endings** (myth or fact, the question, tell it back) and their panels.
+4. **The visit card lists the stories heard.**
+5. **The tests are green alone and the print is made.** The merge plan has "Stories 80 % done" (the next free number; re-read the file's end; the last is 196), and the tracker is current, including what was spent.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
@@ -164,7 +171,7 @@ Send ONE final report:
 - the EDITOR_INDEX changes;
 - the decisions;
 - the questions (each one says what the feature does first);
-- the new lines;
+- the new lines (cameo lines and their voices listed apart);
 - the "To 100 %" list;
 - anything open;
 - the time;
