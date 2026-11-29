@@ -416,7 +416,9 @@ function atSteps(poi,raw){poi=poi||ui.m&&ui.m.poi||"painting";var p=pointOf(poi)
   var out=base.map(function(st){var t={},lk={},dp={},hasD=false;langs.forEach(function(l){var m=by[l].filter(function(x){return x.id===st.id})[0];t[l]=m?m.text:st.text;lk[l]=m&&m.at?m.at.link||"":"";
       /* round 17: each language's deep part (Tell me more), its units with their fact keys */
       dp[l]=m&&m.at&&m.at.deep?{kind:m.at.deep.kind,units:m.at.deep.units,text:m.at.deepText||"",lead:m.at.deep.lead||null}:null;if(dp[l])hasD=true});
-    var s=Object.assign({},st,{text:t,at:Object.assign({},st.at,{tpl:t,links:lk,deeps:hasD?dp:null})}),a=ai[st.id];
+    var s=Object.assign({},st,{text:t,at:Object.assign({},st.at,{tpl:t,links:lk,deeps:hasD?dp:null})}),a=ai[st.id],tw=(atTour(poi).time||{})[st.ref];
+    /* round Time 80 % (_4.8 J4): a step's Go to a time (3.3.8 › a step › On the wall), kept by its content's ref in the point's tour */
+    if(tw)s.onWallTime=tw;
     if(!raw&&D.guide.autoAI&&a&&!a.off&&a.base===atHash(t)&&langs.some(function(l){return a[l]&&a[l]!==t[l]})){s.text={};langs.forEach(function(l){s.text[l]=a[l]||t[l]});s.at.ai=true;if(s.act==="read")s.act="show"}return s});
   out.skipped=base.skipped;out.said=base.said;return out}
 /* the open point's tour as the phone plays it: its written tour, or the one made from its card (made again when no tour plays) */

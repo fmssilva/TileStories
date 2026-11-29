@@ -16,17 +16,25 @@ var SOUND_WALK={fade_m:1.2,fade_max:0.6,tick_ms:150,ramp_s:0.25};
 var SW_JOBS={river:{name:"The river and the gulls",prompt:"A calm river lapping at a stone quay with distant seagulls, Lisbon in 1700, wooden boats creaking, no voices, no music, seamless loop"},
   market:{name:"The market",prompt:"A busy eighteenth-century street market, the murmur of a crowd, a cart's wheels on cobbles, a distant vendor's call, no clear words, no music, seamless loop"}};
 var SW={src:{},now:null};
+/* round Time 80 % (_4.8 S1): the beds follow the wall's time, from the existing beds only. A bed's When on the Day axis (its at: always, by
+   day, at night; the market by day); the day's loudness (a fixed rule: the dawn's birds and gulls a little lower, the night quiet), blended
+   between two stops; while a highlight's zoom holds the city still (the quake's silence) every bed is silent. Unity: SectionAudio's
+   TimeTag and the mixer's snapshot by the Day axis */
+var SW_DAY={dawn:0.7,morning:1,dusk:0.85,night:0.4},SW_AT={always:null,day:{axis:"day",stops:["dawn","morning","dusk"]},night:{axis:"day",stops:["dusk","night"]}};
+function swDayGain(){var A=typeof axisOf==="function"?axisOf("day"):null;if(!A)return 1;var t=timeAt(A,timeState().day),ga=SW_DAY[t.a],gb=SW_DAY[t.b];return Math.round(((ga==null?1:ga)*(1-t.k)+(gb==null?1:gb)*t.k)*1000)/1000}
+function swFits(sn){var w=SW_AT[sn&&sn.at||"always"];return!w||whenFits(w)}
 /* the sections and their sounds, with their edges (wall units) */
 function swSections(){return wallSections().map(function(s){return{id:s.id,x0:s.x0,x1:s.x1,z:s.z,snd:s.z.sound||{clip:"",vol:0,cap:T("","")}}})}
 /* the fade's width in the wall's units: fade_m, but never more than SOUND_WALK.fade_max of the narrowest section (each keeps its middle) */
 function swFadeU(secs){var w=rtWall(),f=SOUND_WALK.fade_m/Math.max(0.1,w.lengthM)*D.wall.plane.w,n=Math.min.apply(null,(secs||[]).map(function(s){return s.x1-s.x0}).concat([D.wall.plane.w]));return Math.min(f,n*SOUND_WALK.fade_max)}
 /* why the walk is silent now ("" when it plays) */
 function swSilent(){if(LAB.wall!=="lisbon"||ui.view!=="main")return"not on the wall";var a=visitorAlongWall();if(a==null)return"no camera: the rest view";
-  var w=wsSndSilent();if(w)return w;if(G.scene&&(G.scene.phase==="play"||G.scene.phase==="lines"))return"a scene or a moment plays";return""}
+  var w=wsSndSilent();if(w)return w;if(G.scene&&(G.scene.phase==="play"||G.scene.phase==="lines"))return"a scene or a moment plays";
+  var zn=typeof zoomNow==="function"?zoomNow():null;if(zn&&zn.stop.life!=="on")return"the zoom's quiet (the quake's silence)";return""}
 /* every tick: the shares where the visitor stands, each section's source and its gain (ducked under Azu, low at Calm), the caption */
 function swTick(){var why=swSilent(),secs=swSections(),a=visitorAlongWall(),x=a==null?null:a*D.wall.plane.w,W=x==null?{}:walkWeights(secs,x,swFadeU(secs)),
     calm=motionNow().calm,duck=wsSndDuck(),now={x:x==null?null:Math.round(x),at:a==null?null:Math.round(a*rtWall().lengthM*10)/10,w:W,g:{},playing:[],why:why,cap:"",sec:""};
-  var top=null;secs.forEach(function(s){var sn=s.snd,w=W[s.id]||0,g=why||!sn.clip?0:walkGain(w)*Math.max(0,Math.min(100,+sn.vol||0))/100*swRecGain(sn.clip)*(calm?SCENE_CALM_SOUND:1)*duck;
+  var top=null;secs.forEach(function(s){var sn=s.snd,w=W[s.id]||0,g=why||!sn.clip||!swFits(sn)?0:walkGain(w)*Math.max(0,Math.min(100,+sn.vol||0))/100*swRecGain(sn.clip)*(calm?SCENE_CALM_SOUND:1)*duck*swDayGain();
     now.g[s.id]=Math.round(g*1000)/1000;if(w>((top&&W[top.id])||0))top=s;
     var SN=SW.src[s.id];if(g<=0.001){if(SN)swStop(s.id);return}
     if(!SN||SN.clip!==sn.clip){if(SN)swStop(s.id);SN=swStart(s.id,sn.clip);if(!SN)return}
@@ -61,6 +69,7 @@ on("zone.rows",function(h,z,P){if(z.kind!=="section")return h;var sn=z.sound||{}
   return h+row("Its sound",psel(P+".sound.clip",[["","None (silent)"]].concat(D.media.filter(function(r){return r.kind==="sound"}).map(function(r){return["media:"+r.id,r.name]}))),"The section's period sound in the sound walk (E5): looped while the visitor stands here, crossfading with the next section's over "+SOUND_WALK.fade_m+" m round their edge, under Azu's voice (ducked as the music), low at Calm, silent when the visitor's Sounds is Off. A file is a Library record (Library › All media).")+
     (job?rowRo("Its recording",job.id+" · "+SW_JOBS[sn.job].name+" · "+job.state+" (Library › 5.7 › Jobs)","Not made yet: its job card waits for the Architect's runner (ElevenLabs Sound Effects v3, a 20 s loop); the section is silent until a take is approved and picked here."):"")+
     row("Its volume",pslider(P+".sound.vol",0,100,5),"Its loudness at the section's middle (%).",true)+
+    row("When",pseg(P+".sound.at",["always","day","night"],["Always","By day","At night"]),"Its When on the wall's Day axis (the time control's dial): Always, By day (dawn to dusk: the market) or At night (dusk and night). The day sets the beds' loudness too (the night quiet), and a highlight's zoom silences them (the quake's silence).",true)+
     row("Its caption",kWords(sn.cap,function(l){return'aria-label="'+esc("The sound's caption ("+langNameEn(l)+")")+'"'}),"What the captions say while it plays (the visitor's captions on: Settings › The guide), in brackets: \"[church bells]\".",true)+
     rowRo("Now",swNowLine(z.id),"Where the preview phone stands, this section's share of the walk and its gain (the walk's rule: a fixed rule, SoundWalkRule PROPOSED).",true)});
 function swNowLine(id){var n=SW.now;if(!n)return"the phone is not on the wall";if(n.why)return"silent: "+n.why;return"share "+Math.round((n.w[id]||0)*100)+" %, gain "+Math.round((n.g[id]||0)*100)+" %"+(n.cap&&n.sec===id?", the caption shows "+n.cap:"")}

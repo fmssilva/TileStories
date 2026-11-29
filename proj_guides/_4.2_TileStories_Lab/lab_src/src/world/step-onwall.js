@@ -75,3 +75,24 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.tour\\.guideSteps\
 /* each row's demo: the tour on the wall at that step */
 rowDemos(function(key){var m=/^(?:D\.tour\.guideSteps|ui\.fullSteps)\.(\d+)\.(onWall|onWallAt)$/.exec(key);if(m){var st=(ui.fullSteps||D.tour.guideSteps)[+m[1]];return st?{wall:true,wait:0,act:function(){wtDemoTour(st.id)},ring:"#world|.wtour"}:null}
   var q=/^D\.wall\.pois\.(\d+)\.world\.onWall\.(\d+)\.points$/.exec(key);if(q)return{wall:true,wait:0,act:function(){var p=D.wall.pois[+q[1]],u=p&&p.world.onWall[+q[2]];wtDemoTour("g1");if(u)setTimeout(function(){lifeFire(u.id,"its row's demo")},1200)},ring:"#world"}});
+
+/* ----- round Time 80 % (_4.8 J4): a tour step that moves time. A step's Go to a time (3.3.8 › a step › On the wall › Go to a time, a stop
+   of the wall's Years axis; kept in the point's tour by the step's content ref, so a tour made again from the card keeps it): as the step
+   begins the wall's time sweeps there (by the step: the markers, the region's pictures and the uses follow); at the next step without one
+   it sweeps home; the tour's end, or its Stop, always takes the wall home (a fixed rule: a tour never leaves the wall in 1580). Calm: the
+   sweep is slower; Reduce Motion: a cut (timeGlide's rules). Unity: GuideStep.TimeStop, applied by TourRunner through TimeState ----- */
+/* the palace's tour: Manuel's row (r2) goes back to c. 1500, the Torreão's row (r4, Deep) to the 1580s */
+(function(){var t=atTour("painting");t.time=t.time||{"r:r2":"y1500","r:r4":"y1580"}})();
+function sowTimeGo(v){if(typeof timeGlide==="function")timeGlide(v,"step");else setTime("years",v,"step")}
+on("runStep.before",function(){var st=G.on&&D.tour.guideSteps[G.i];if(!st)return;var id=stepTimeOf(st,atTour().time);
+  if(id){G.stepTime=id;sowTimeGo(stopIndex("years",id));emit("step.time",id);return}
+  if(G.stepTime){G.stepTime=null;sowTimeGo(axisHome("years"));emit("step.time","")}});
+on("stopTour.before",function(){if(G.stepTime||timeState().by==="step"&&timeAway()){G.stepTime=null;timeHome("step")}});
+/* the Editor: 3.3.8 › a step › On the wall › Go to a time, in place */
+on("gstep.first",function(h,st,j){if(!st||!st.ref||st.act==="intro"||st.act==="teaser")return h;var poi=ui.m&&ui.m.poi||"painting",A=axisOf("years");if(!A)return h;var tt=atTour(poi);tt.time=tt.time||{};
+  /* kept by the step's ref: two steps on one block share it, so only the first draws the row (the others a passive note) */
+  var all=ui.fullSteps||D.tour.guideSteps||[],k0=-1;all.some(function(s,i){if(s&&s.ref===st.ref&&s.act!=="intro"&&s.act!=="teaser"){k0=i;return true}});
+  if(k0>=0&&j!=null&&k0!==j)return h+'<div class="note">Go to a time: as step '+(k0+1)+' (the same block); '+(tt.time[st.ref]?tmStopWords(A,tt.time[st.ref]):"none")+'.</div>';
+  return h+row("Go to a time",psel("D.tour.tours."+poi+".time."+st.ref,[["","None"]].concat(A.stops.map(function(s){return[s.id,(s.date?s.date+" · ":"")+L(s.name)]}))),
+    "The wall's time sweeps to this stop as the step begins (the markers, the region's pictures and the uses follow), and back home at the next step without one; the tour's end always goes home. "+(tt.time[st.ref]?"This step: "+tmStopWords(A,tt.time[st.ref])+".":"None: the wall stays where it is."))});
+rowDemos(function(key){var m=/^D\.tour\.tours\.[^.]+\.time\.(.+)$/.exec(key);if(!m)return;return{wall:true,wait:0,act:function(){var poi=ui.m&&ui.m.poi||"painting",id=(atTour(poi).time||{})[m[1]];if(!ui.tc)tcShow({host:"menu"});tcGlide(id?stopIndex("years",id):axisHome("years"),"editor")},ring:".tc"}});

@@ -145,7 +145,9 @@ function effectCost(uses){return(uses||[]).reduce(function(n,u){var l=effectLook
 /* a use's When (round B2): its look's (a Map layer belongs to Today), else its own (a use cued Time and date); null: always */
 function effectWhen(u){var l=u&&effectLook(u.look);return l&&l.when||u&&u.when||null}
 /* a use that counts alone, never in the ambient sum (round B2): a map layer cued Button plays as one group while the visitor has it on */
-function effectAlone(u,l){return!!l&&l.kind==="map layer"&&u.cue==="button"}
+/* (round Time 80 %, W4) a use cued Time and date whose When does not fit the wall at home (the lanterns: dusk and night) plays only once
+   the visitor moves the wall's time, so it counts alone, as a moment does, never in the wall's resting budget */
+function effectAlone(u,l){return!!l&&(l.kind==="map layer"&&u.cue==="button"||u.cue==="time"&&!!u.when&&typeof whenFitsHome==="function"&&!whenFitsHome(u.when))}
 
 /* ----- every use of a look (Used by N, a link each): {where, node, ref} (the words name the place; node the Editor node it opens;
    ref the part's data-ref there, when it has one) ----- */
@@ -235,6 +237,9 @@ D.effects={looks:[
   {id:"wl_flow_river",name:"The river flows",kind:"wall life",o:{part:"flow",field:"water",period_s:4,flow_cm:0.35,feather_cm:3,grout:true,palette_lock:0.15},calm:{flow_cm:0.18},reduced:"still",still:"the river as it is",cost:"medium",cue:"view"},
   {id:"wl_layers",name:"Depth layers",kind:"wall life",o:{part:"layers",feather_cm:1},calm:"same",reduced:"same",still:"the layers flat on the wall",cost:"medium",cue:"view"},
   {id:"wl_sound",name:"A sound on a region",kind:"wall life",o:{part:"sound",vol:70},calm:"same",reduced:"same",still:"the sound as it is (a sound is not motion)",cost:"light",cue:"view"},
+  /* round Time 80 % (W4, L1): lanterns, warm points that glow while their use's When fits (the ships' lanterns at dusk and night); a slow
+     flicker well under 3 light changes a second; Calm and Reduce Motion steady. Unity: emissive sprites on the wall copy, a Light2D each */
+  {id:"wl_lanterns",name:"Lanterns",kind:"wall life",o:{part:"glow",size_cm:1.6,flicker_hz:0.4,flicker:0.18},calm:{flicker:0},reduced:{flicker:0},still:"the lanterns lit, steady",cost:"light",cue:"time"},
   {id:"wl_carriage",name:"A carriage crosses",kind:"wall life",o:{part:"agent",sprite:"carriage",size_cm:5,speed_cm_s:2,every_min_s:10,every_max_s:18},calm:{speed_cm_s:1.5},reduced:"still",still:"hidden (a repeating row always hides)",cost:"medium",cue:"view"},
   /* round P10.8 (_4.5 E2, a moment's uses, cue In a moment): people crossing a square (a figure passing, three small walkers; Unity a
      sprite on a Spline Animate path) and a place in golden light (a repaint: a warm light swept over the region, never darkening; Unity a
@@ -268,7 +273,12 @@ D.wall.onWall=[{id:"ow1",name:"Birds over the roofs",look:"wl_birds",intensity:"
   {id:"ow2",name:"Mascot peek",look:"wl_guest",intensity:"normal",placement:{anchor:"the screen's right edge"},cue:"view"},
   /* round P9.3: H1's sky (the flow look on the sky row, study §6) and the carriage at the left (its sprite cycle, H3) */
   {id:"ow3",name:"The sky breathes",look:"wl_flow_sky",intensity:"normal",placement:{anchor:"the sky row",box:[0,0,640,115]},cue:"view"},
-  {id:"ow4",name:"The carriage",look:"wl_carriage",intensity:"normal",media:"media:h3_carriage_cycle",placement:{anchor:"the quay at the left",box:[2,332,64,352],path:[[42.75,352],[2,352]]},cue:"view"},
+  {id:"ow4",name:"The carriage",look:"wl_carriage",intensity:"normal",media:"media:h3_carriage_cycle",placement:{anchor:"the quay at the left",box:[2,332,64,352],path:[[42.75,352],[2,352]]},cue:"view",
+    /* round Time 80 % (W4): the carriage belongs to its time, before 1755 (its When on the Years axis) */
+    when:{axis:"years",to:"1755"}},
+  /* round Time 80 % (W4): the lanterns on the 1700 ships, cued Time and date: before 1755 and at dusk or night (both axes fit) */
+  {id:"ow_lanterns",name:"Lanterns on the ships",look:"wl_lanterns",intensity:"normal",placement:{anchor:"the ships and the quay",box:[80,385,630,415],
+    points:[[95,404],[150,396],[252,402],[342,409],[476,394],[561,398],[612,403]]},cue:"time",when:[{axis:"years",to:"1755"},{axis:"day",stops:["dusk","night"]}]},
   /* round B2 (_4.10 §5.2, §5.4): today's city, three uses cued Button (the ✦ menu's Today's city, the time control's offer at Today), each
      its baked record; the group counts alone while it is on, as a moment does (effectCost) */
   {id:"ow_streets",name:"Today's streets",look:"ml_streets",intensity:"normal",media:"media:geo_streets",placement:{anchor:"the whole wall"},cue:"button"},

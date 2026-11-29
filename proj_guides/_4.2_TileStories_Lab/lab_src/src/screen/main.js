@@ -56,7 +56,8 @@ function mainBar(){var its=mainBarItems();if(its.length<2)return"";
 function mainChrome(){return'<div class="mainc" data-items="'+mainBarItems().length+'"><div class="mn-top">'+mainSearch()+'</div>'+mainHint()+mainMinimap()+mainZoom()+pointersHtml()+mainBar()+'</div>'}
 function mainPaint(){var o=ph.querySelector(".mainc");if(o)o.remove();ph.classList.toggle("mainbar",mainBarHasGuide());ph.classList.toggle("on-scene",LAB.screen==="scene"&&ui.view==="main");
   /* a tour on the wall keeps only the pointers (call 113 c: dimmed like the markers, under the balloon; world/world-tour.js answers) */
-  var only=!mainOn()&&firstAnswer("main.pointersOnly")===true;if(!mainOn()&&!only)return;
+  /* (the Time round: the pointers belong to the main screen; another screen over the wall, Explore, You, never shows them) */
+  var only=ui.view==="main"&&!mainOn()&&firstAnswer("main.pointersOnly")===true;if(!mainOn()&&!only)return;
   var d=document.createElement("div");d.innerHTML=only?'<div class="mainc mainc--ptr">'+pointersHtml()+'</div>':mainChrome();var el=d.firstChild,w=document.getElementById("wall");ph.insertBefore(el,w?w.nextSibling:null);pointersFit(el);
   /* the search open while the chrome is drawn again: its field keeps the focus, the caret at its end */
   var q=ui.find.open&&ui.find.host==="main"&&el.querySelector(".fd-q");if(q&&document.activeElement!==q){q.focus({preventScroll:true});q.setSelectionRange(q.value.length,q.value.length)}}

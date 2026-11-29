@@ -28,7 +28,7 @@ function lifeUses(){var out=(D.wall.onWall||[]).map(function(u){return{u:u,p:nul
 /* a use's anchor shape on its place */
 function lifeShape(o){return o.p?o.p.world.shapes.filter(function(sh){return sh.key===(o.u.placement&&o.u.placement.anchor)})[0]||null:null}
 /* the template's way to play: once at the reveal, a loop, every N-M s, or on focus */
-function lifeTrigger(o,r){var part=r.o.part;if(o.u.cue==="step"||o.u.cue==="line"||o.u.cue==="moment")return"cue";if(part==="hinged"||o.u.cue==="focus")return"focus";if(part==="repaint")return"reveal";if(part==="flat"||part==="video"||part==="flow")return"loop";if(part==="layers"||part==="sound")return"stand";return"every"}
+function lifeTrigger(o,r){var part=r.o.part;if(o.u.cue==="step"||o.u.cue==="line"||o.u.cue==="moment")return"cue";if(part==="hinged"||o.u.cue==="focus")return"focus";if(part==="repaint")return"reveal";if(part==="flat"||part==="video"||part==="flow")return"loop";if(part==="layers"||part==="sound"||part==="glow")return"stand";return"every"}
 /* a showcase is a moment that transforms the wall (its look a transition: a repaint, a piece that opens); every other use is a loop */
 function lifeShowcase(r){return(r.motion||EFFECT_KINDS["wall life"].motion)==="transition"}
 /* how long one run lasts (s) */
@@ -62,7 +62,9 @@ function lifeStates(now){var pol=D.app.effectPolicy,loops=0,out=[],due=[],ease=f
     if(LIFE.suspend){st.on=false;st.paused=LIFE.suspend;return}
     // round B1: the cue Time and date: the use plays while its When fits the wall's time (world/time-plan.js whenFits); outside it, it
     // waits, and plays again from its start when the time comes back
-    if(o.u.cue==="time"&&!whenFits(o.u.when)){st.on=false;st.paused="its When ("+whenWords(o.u.when)+")";R.runStart=-1;R.openT=-1e9;return}
+    // (round Time 80 %, W4: any use may carry a When, the cue Time and date is the use with no other trigger: the carriage until 1755,
+    // the lanterns at dusk and night)
+    if((o.u.cue==="time"||o.u.when)&&!whenFits(o.u.when)){st.on=false;st.paused="its When ("+whenWords(o.u.when)+")";R.runStart=-1;R.openT=-1e9;return}
     // and a place's uses follow its presence through time (world/time-wall.js: not built yet, gone)
     var tw=firstAnswer("life.timeWait",o);if(tw){st.on=false;st.paused=tw;R.runStart=-1;R.openT=-1e9;return}
     // a moment plays (round P10.8): its fired parts play together, each one run of its own length; every other use waits
@@ -118,15 +120,20 @@ function lifeDraw(e,now,layer){if(!prefOf("life"))return;if(!LIFE.img){LIFE.img=
   if(layer==="under")LIFE.offB=null;var sts=layer==="under"?(LIFE.cur=lifeStates(now)):LIFE.cur||[];if(layer==="under")lifeHostsFrame(e,layer);
   sts.forEach(function(s){var k=s.r.o.part,sh=lifeShape(s.o);if(s.env>0&&s.env<1||s.run>=0||s.trig==="loop"&&s.env>0||s.waiting)WORLD.busy=true;
     if(layer==="under"){if(k==="repaint")lifeRepaint(e,s,sh);if(k==="flat")lifeFlat(e,s,sh);if(s.env>0&&s.on){if(k==="flow")lifeFlow(e,s,now);if(k==="video")lifeVideo(e,s,now);if(k==="layers")lifeLayers(e,s)}}
-    else{if(k==="hinged")lifeHinged(e,s,sh);if(k==="agent")lifeAgent(e,s,sh);if(k==="particles")lifeParticles(e,s,sh);if(k==="guest")lifeGuest(e,s);if(k==="sound"&&s.env>0&&s.on)lifeSound(e,s)}});
+    else{if(k==="hinged")lifeHinged(e,s,sh);if(k==="agent")lifeAgent(e,s,sh);if(k==="particles")lifeParticles(e,s,sh);if(k==="guest")lifeGuest(e,s);if(k==="sound"&&s.env>0&&s.on)lifeSound(e,s);if(k==="glow"&&s.env>0&&s.on)lifeGlow(e,s)}});
   if(layer!=="under")lifeHostsFrame(e,layer)}
 var LIFE_LOOKS={colour:"sepia(0.6) saturate(1.9) hue-rotate(-14deg) brightness(1.06)",night:"brightness(0.5) saturate(0.7) contrast(1.1)",cartoon:"saturate(2.2) contrast(1.5) brightness(1.05)",then:"sepia(0.85) contrast(1.15) brightness(0.95)",
   /* round P10.8: golden light (the show's end on the palace): warmer and brighter, never darker */
   golden:"sepia(0.3) saturate(1.3) brightness(1.18)"};
+/* round Time 80 % (W4): lanterns, each point a warm glow and a small lit core; a slow flicker (flicker_hz, its depth flicker: 0 steady) */
+function lifeGlow(e,s){var c=e.ctx,v=s.r.o,pts=(s.o.u.placement||{}).points||[],R=v.size_cm*e.pl.pxcm,t=s.still?0:s.t;if(v.flicker>0&&!s.still)WORLD.busy=true;
+  c.save();c.globalCompositeOperation="lighter";pts.forEach(function(p,i){var f=1-v.flicker*0.5*(1+Math.sin(2*Math.PI*v.flicker_hz*t+i*1.7)),a=s.env*f,g=c.createRadialGradient(p[0],p[1],0,p[0],p[1],R);
+    g.addColorStop(0,c32(LIFE_ART.glow,0.9*a));g.addColorStop(0.35,c32(LIFE_ART.glowEnd,0.45*a));g.addColorStop(1,c32(LIFE_ART.glowEnd,0));c.fillStyle=g;c.fillRect(p[0]-R,p[1]-R,2*R,2*R);
+    c.fillStyle=c32(LIFE_ART.lit,a);c.beginPath();c.arc(p[0],p[1],R*0.14,0,2*Math.PI);c.fill()});c.restore()}
 /* the art's colours (Color32) */
 var LIFE_ART={night:[25,40,100],glow:[255,200,110],glowEnd:[255,160,60],warm:[247,199,122],deep:[90,46,18],fold:[90,60,30],frame:[60,40,25],
   lit:[255,205,120],dark:[40,18,8],wood:[107,74,46],tram:[232,197,71],tramBand:[59,42,18],glass:[207,231,245],wire:[42,42,42],wheel:[34,34,34],
-  bird:[18,18,24],guest:[47,111,179],guestInk:[20,36,58]};
+  bird:[18,18,24],mist:[236,241,248],guest:[47,111,179],guestInk:[20,36,58]};
 function lifeRepaint(e,s,sh){if(s.env<=0||!LIFE.img.complete)return;var g=sh?wallShape(sh,e.pl.pxcm):null,B0=!sh&&lifeBox(s.o);
   // round P10.8: a repaint placed on a named part's box (the palace in light) repaints that box
   if(B0)g={closed:true,pts:[[B0.x0,B0.y0],[B0.x1,B0.y0],[B0.x1,B0.y1],[B0.x0,B0.y1]]};if(!g||!g.closed)return;var v=s.r.o,pl=e.pl,o=worldOff("repaint",e),x=o.getContext("2d");

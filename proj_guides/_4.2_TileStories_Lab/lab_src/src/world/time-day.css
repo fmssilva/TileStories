@@ -1,0 +1,15 @@
+/* The day's dial (world/time-day.js, round Time 80 %; study _4.8 A3): a small round knob in the time control's actions row: its ring (the sun's path), the horizon across it, the four stops as dots (dawn left, morning top, dusk right, night below), the
+   knob (the sun; at night a crescent: the knob bitten by the glass) and its word beside it, between As painted and Done. Every value a
+   theme token. Unity: TimeDayDial (a VisualElement drawn by Painter2D), its USS from the same tokens. */
+.tc-day{display:flex;align-items:center;gap:var(--ts-space-1);min-height:var(--ts-touch-target);cursor:pointer;touch-action:none;border-radius:var(--ts-radius-m)}
+.tc-day__dial{width:calc(var(--ts-touch-target) + var(--ts-space-1));height:calc(var(--ts-touch-target) + var(--ts-space-1));display:block;overflow:visible}
+.tc-day__ring{fill:var(--ts-surface);stroke:var(--ts-line);stroke-width:1.5}
+.tc-day__horizon{stroke:var(--ts-line);stroke-width:1}
+.tc-day__stop{fill:var(--ts-ink-3)}
+.tc-day__stop.is-at{fill:var(--ts-ink)}
+.tc-day__knob{fill:var(--ts-time-highlight);stroke:var(--ts-surface);stroke-width:1.5}
+.tc-day.is-night .tc-day__knob{fill:var(--ts-ink-2)}
+.tc-day__bite{fill:var(--ts-surface)}
+.tc-day__word{font:700 var(--ts-size-caption)/1.1 var(--ts-font-body);color:var(--ts-ink-2);white-space:nowrap}
+/* text L: the dial a step larger, its word wraps */
+.tc--big .tc-day__word{white-space:normal}

@@ -12,10 +12,11 @@
      a story route: the ✦ menu and Explore). */
 ui.routeStack=[];ui.rsAsk=null;
 ["rt_switch","rt_switch_yes","rt_switch_no"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
-/* the route playing now: a list route (ui.route) or a story route (a story told with its route); from Explore, also the route held by the
-   visit to Explore itself (a detour: the visitor is still on it) */
+/* the route playing now: a list route (ui.route) or a story route (a story told with its route); else the route held by a detour (call 193 b,
+   the Time round: any detour, an open card, Ask, a scene, the Stop or Explore, holds it, so another route started from anywhere, the
+   welcome's chips, My list, Explore, asks the Butterfly and the held route goes on the stack instead of ending) */
 function rsPlaying(o){if(ui.route)return{id:ui.route.id,kind:"list"};if(G.story&&G.story.route)return{id:G.story.route,kind:"story"};
-  if(o&&(o.why==="explore"||o.cont)&&ui.routeHeld)return{id:ui.routeHeld.id,kind:"held"};return null}
+  if(ui.routeHeld)return{id:ui.routeHeld.id,kind:"held"};return null}
 /* rtStart and rtContinue ask here first: another route playing is a switch (o.switched: the visitor said Switch) */
 on("route.switch",function(r,o){var cur=rsPlaying(o);if(!cur||cur.id===r.id||o&&o.switched)return;rsAsk(r,o||{},cur);return true});
 function rsAsk(r,o,cur){rsHide();ui.rsAsk={id:r.id,o:o,from:cur.id};var line=fmt(TXT("rt_switch"),rtRouteName(r)),w=document.createElement("div");

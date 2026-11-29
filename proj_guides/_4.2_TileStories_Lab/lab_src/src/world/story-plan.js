@@ -138,7 +138,10 @@ function storyOfMoment(id){var m=(D.wall.moments||[]).filter(function(x){return 
   return{id:"moment:"+id,home:"moment",moment:id,name:m.name,kind:"imagined",sure:"high",sources:[],hook:null,teller:"guide",end:{kind:"none"},
     beats:m.stills.map(function(x){return{id:"mo_"+x.key,moment:{id:id,part:x.key},line:x.name}})}}
 /* any story by its id: a 6.4 story, "card:<point>", "acts:<scene>", "moment:<id>" (null when there is none) */
-function storyOf(id){id=String(id||"");var m=/^(card|acts|moment):(.+)$/.exec(id);if(m)return m[1]==="card"?storyOfCard(m[2]):m[1]==="acts"?storyOfActs(m[2]):storyOfMoment(m[2]);
+/* round Time 80 % (J3): a highlight's zoom told as a story ("zoom:<highlight>"): its telling lives on the highlight (Places › The wall ›
+   Time › the highlight › Its telling), its beats the zoom's stops; reached only from its zoom (never the ✦ menu's A story here) */
+function storyOfZoom(id){var h=typeof hlOf==="function"?hlOf(id):null;if(!h||!h.telling)return null;return Object.assign({id:"zoom:"+id,home:"zoom",zoom:id,teller:"guide",end:{kind:"none"},sources:[]},h.telling)}
+function storyOf(id){id=String(id||"");var m=/^(card|acts|moment|zoom):(.+)$/.exec(id);if(m)return m[1]==="card"?storyOfCard(m[2]):m[1]==="acts"?storyOfActs(m[2]):m[1]==="zoom"?storyOfZoom(m[2]):storyOfMoment(m[2]);
   var st=(D.wall.stories||[]).filter(function(x){return x.id===id})[0];return st?Object.assign({home:"list"},st):null}
 /* every story a visitor can be told: the 6.4 stories, then each card's Story block (Automatic · from the cards) */
 function storyList(){var out=(D.wall.stories||[]).map(function(x){return storyOf(x.id)});

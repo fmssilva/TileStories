@@ -1,0 +1,22 @@
+/* Time in the card (world/time-card.js, round Time 80 %; study _4.8 C1, C3, C4): the chip under the hero (In 1758 ×), See it on the wall
+   under a Timeline event, and the place's life line under Quick Facts (a thin rail, three dots: built, lost, today; Fun with icons; text
+   L a list). Every value a theme token. Unity: CardTimeChip, the event's SeeItOnWall button, QuickFactsBlockView's LifeLine row. */
+.tm-chip{display:flex;padding:var(--ts-space-2) var(--ts-card-gutter) 0}
+.tm-chip [data-tmchip]{border-color:var(--ts-time-highlight);color:var(--ts-time-highlight-text)}
+.tlr__ev [data-tmsee],.tl [data-tmsee]{margin-top:var(--ts-space-1);align-self:flex-start}
+.tm-life{display:flex;flex-direction:column;gap:var(--ts-space-1);margin-top:var(--ts-space-3);padding-top:var(--ts-space-2);border-top:var(--ts-line-width) solid var(--ts-line)}
+.tm-life__label{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);text-transform:uppercase;color:var(--ts-ink-3)}
+.tm-life__rail{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:var(--ts-space-2)}
+.tm-life__rail::before{content:"";position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);top:calc(var(--ts-touch-target) / 2 - var(--ts-line-width));height:var(--ts-chosen-border);background:var(--ts-line)}
+.tm-life__dot{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--ts-space-1);min-width:var(--ts-touch-target);padding:0;border:0;background:none;cursor:pointer;
+  font:600 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-ink-2)}
+.tm-life__dot i{display:block;width:var(--ts-space-3);height:var(--ts-space-3);margin-top:calc(var(--ts-touch-target) / 2 - var(--ts-space-3) / 2);border-radius:var(--ts-radius-round);background:var(--ts-ink-2);border:var(--ts-chosen-border) solid var(--ts-surface)}
+.tm-life__dot--fall i{background:var(--ts-time-highlight)}
+.tm-life__dot--today i{background:var(--ts-accent)}
+.tm-life__dot .ts-icon{width:var(--ts-touch-target);height:var(--ts-touch-target);padding:var(--ts-space-2);border-radius:var(--ts-radius-round);background:var(--ts-surface);color:var(--ts-ink)}
+.tm-life--fun .tm-life__dot--fall .ts-icon{color:var(--ts-time-highlight-text)}
+/* text L: the dots as a list, one a line */
+.tm-life--list .tm-life__rail{flex-direction:column}
+.tm-life--list .tm-life__rail::before{display:none}
+.tm-life--list .tm-life__dot{flex-direction:row;font-size:var(--ts-size-body)}
+.tm-life--list .tm-life__dot i{margin-top:0}

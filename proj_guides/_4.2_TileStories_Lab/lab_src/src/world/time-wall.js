@@ -34,7 +34,10 @@ function twlPlace(p,now){if(!timeLive())return;var TS=timeState(),y=timeYear("ye
   if(told)a=1;return{a:a,grow:pop,state:st,gone:st==="gone"&&D.wall.timeMarkers.after==="hollow",ring:true,ghost:st==="before"&&a>0,tag:st==="gone"&&pa.lostIn!=null&&audienceNow()!=="fun"?fmt(TXT("tm_lost_tag"),pa.lostIn):""}}
 on("world.placeTime",function(p,now){return twlPlace(p,now)});
 /* a place's own uses on the wall (its Wall Life) wait while it is not built yet, or once it is gone (world/wall-life.js asks) */
-on("life.timeWait",function(o){if(!o.p||!timeLive())return;var st=placeAt(o.p,timeYear("years",timeState().years)).state;return st==="before"?"its place is not built yet":st==="gone"?"its place is gone":undefined});
+/* (round Time 80 %, A2: the Solemn frame) while a highlight's zoom is open the city holds still: a use plays only at a zoom stop whose
+   life is on (the quiet morning) or when its own When names the zoom */
+on("life.timeWait",function(o){var zn=zoomNow();if(zn&&zn.stop.life!=="on"&&!(o.u.when&&(o.u.when.zoom||Array.isArray(o.u.when)&&o.u.when.some(function(t){return t.zoom}))))return"the zoom's "+L(zn.stop.name).toLowerCase()+": the city holds still";
+  if(!o.p||!timeLive())return;var st=placeAt(o.p,timeYear("years",timeState().years)).state;return st==="before"?"its place is not built yet":st==="gone"?"its place is gone":undefined});
 /* a line once a control's session (the guide's, while it is free) */
 function twlLine(k){if(TWL.said[k])return;TWL.said[k]=1;if(G.scene&&G.scene.saying)return;say(TXT(k),function(){},function(){})}
 on("tc.opened",function(){TWL.said={}});

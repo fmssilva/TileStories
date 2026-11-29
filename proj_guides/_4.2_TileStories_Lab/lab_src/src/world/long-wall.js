@@ -31,8 +31,8 @@ var LONG_WALL={copies:6,tile:640,tilePx:1280,
     zf_boatman:{copy:5},zf_belltower:{copy:5,reader:T("Up near the top, over the hilltop convent's roofs.","Lá em cima, sobre os telhados do convento no alto.")}},
   /* round P10.8 (_4.5 E5): the six sections' period sounds (zones.js ZONE_SOUNDS_LAB's shape): the river and its gulls by the palace,
      the market up to the castle and through the gate, the church bells on the square and under the dome, a small convent bell at the end */
-  sounds:{sec_1:{clip:"media:h6_bed_river",vol:60,cap:T("[the river and the gulls]","[o rio e as gaivotas]"),job:"river"},sec_2:{clip:"media:h6_bed_market",vol:60,cap:T("[the market]","[o mercado]"),job:"market"},
-    sec_3:{clip:"media:h6_bed_market",vol:55,cap:T("[the market]","[o mercado]"),job:"market"},sec_4:{clip:"media:sfx_bell_distant",vol:60,cap:T("[church bells]","[sinos de igreja]")},
+  sounds:{sec_1:{clip:"media:h6_bed_river",vol:60,cap:T("[the river and the gulls]","[o rio e as gaivotas]"),job:"river"},sec_2:{clip:"media:h6_bed_market",vol:60,cap:T("[the market]","[o mercado]"),job:"market",at:"day"},
+    sec_3:{clip:"media:h6_bed_market",vol:55,cap:T("[the market]","[o mercado]"),job:"market",at:"day"},sec_4:{clip:"media:sfx_bell_distant",vol:60,cap:T("[church bells]","[sinos de igreja]")},
     sec_5:{clip:"media:sfx_bell_distant",vol:50,cap:T("[church bells]","[sinos de igreja]")},sec_6:{clip:"media:sfx_bell_distant",vol:35,cap:T("[a convent bell]","[o sino de um convento]")}},
   /* the six sections' names, by hand as an author would, and their stories (the album's "Hear the set's story") */
   names:{sec_1:T("By the king's palace","Junto ao paço do rei"),sec_2:T("Up to the castle","A subir ao castelo"),sec_3:T("Through the arched gate","Pela porta em arco"),

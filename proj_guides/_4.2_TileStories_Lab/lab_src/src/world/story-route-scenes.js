@@ -5,7 +5,8 @@
    - rt_choice: the dilemma at the square: The market plays its own beat at once, then the paths rejoin; again with The cargo;
    - rt_theme: the wall's welcome offers a topic route (ranked by the visitor's interest), started from its chip, its warm intro;
    - rt_butterfly: the wall tour playing, Explore › A ship comes in: the Butterfly; Switch; × (held); Explore's rows say Continue (stop n
-     of m); Continue the wall tour at the stop it was cut at;
+     of m); Continue the wall tour at the stop it was cut at; (the Time round, call 193 b) the tour held by a card's balloon, Take me
+     there asks the Butterfly too, the tour kept on the stack and resumed at its cut stop;
    - rt_prop: S1 from 6.4's Try, on the wall and like a film: Pombal's wig on the guide's head while he speaks;
    - rt_editor: 6.1 › A ship comes in › Type: Story › Its story; 6.4 › a beat's Link set to none changes 6.1's passive Its stops, Undo
      puts it back; the dilemma's Choice row; 7.1 › Props. */
@@ -61,7 +62,7 @@ AGSCENES.push({id:"rt_theme",where:"wall",label:"Routes · a topic route from th
 
 AGSCENES.push({id:"rt_butterfly",where:"wall",label:"Routes · Parallel Tracks: another route mid-route asks the Butterfly; Switch; Continue from Explore at the cut stop",
   q:T("nothing: plays the wall tour, opens Explore, taps A ship comes in, Switch, then × on the story, then Explore › the wall tour's Continue","nada: põe a visita da parede a tocar, abre Explorar, toca em Chega um navio, Mudar, depois × na história e Explorar › Continuar da visita da parede"),
-  expect:T("The guide asks “Switch to “A ship comes in”? Your place here is kept”; Switch plays the story, the wall tour paused on the stack; after ×, Explore's rows both say Continue the tour (stop n of m); the wall tour's Continue goes back to the stop it was cut at.","O guia pergunta «Mudar para «Chega um navio»? O seu lugar aqui fica guardado»; Mudar toca a história, a visita da parede em pausa na pilha; depois do ×, as duas linhas de Explorar dizem Continuar a visita (paragem n de m); o Continuar da visita da parede volta à paragem onde foi cortada."),
+  expect:T("The guide asks “Switch to “A ship comes in”? Your place here is kept”; Switch plays the story, the wall tour paused on the stack; after ×, Explore's rows both say Continue the tour (stop n of m); the wall tour's Continue goes back to the stop it was cut at. Then a tap on Castle Hill holds the tour (its card's balloon); Take me there asks the Butterfly too, Switch keeps the tour on the stack, and Continue after it resumes at its cut stop.","O guia pergunta «Mudar para «Chega um navio»? O seu lugar aqui fica guardado»; Mudar toca a história, a visita da parede em pausa na pilha; depois do ×, as duas linhas de Explorar dizem Continuar a visita (paragem n de m); o Continuar da visita da parede volta à paragem onde foi cortada. Depois um toque na Colina do Castelo segura a visita (o balão do seu cartão); Levar-me lá também pergunta pela Borboleta, Mudar guarda a visita na pilha e o Continuar depois retoma na paragem cortada."),
   setup:function(){rssSetup()},
   act:function(){var d={},bad=function(why){return rssEnd([false,why,d])};rtStart("wall_tour",{why:"the scene"});
     return twUntil(function(){return ui.route&&ui.route.phase==="stop"&&G.on},8000).then(function(ok){if(!ok)return bad("the wall tour did not start");d.cut=ui.route.stops[ui.route.i].place;return gsWait(1200)}).then(function(r){if(Array.isArray(r))return r;
@@ -72,7 +73,17 @@ AGSCENES.push({id:"rt_butterfly",where:"wall",label:"Routes · Parallel Tracks: 
       var e=ph.querySelector('[data-xproute="wall_tour"]');if(!e)return bad("no wall tour row");gsTouch(e);return twUntil(function(){return ui.route&&ui.route.id==="wall_tour"&&ui.route.i>=0},8000)}).then(function(r){if(Array.isArray(r))return r;var R=ui.route;d.back=R?R.stops[R.i].place:"";
       if(!/Switch to/.test(d.ask)||!/kept/.test(d.ask)||!d.switched||d.stack.join()!=="wall_tour"||d.stack2.length!==2||!/Continue the tour \(stop \d+ of \d+\)/.test(d.rowTour)||!/Continue the tour \(stop \d+ of \d+\)/.test(d.rowShip)||d.back!==d.cut)
         return bad("the Butterfly, the stack or Continue did not work ("+JSON.stringify(d)+")");
-      return rssEnd([true,"“"+d.ask.slice(0,70)+"”; Switch; the stack "+d.stack2.join(", ")+"; Explore: “"+d.rowTour.slice(0,60)+"”; Continue back at "+d.back,d])})}});
+      // (call 193 b, the Time round) any detour keeps the route: the wall tour held by a tap on Castle Hill (its card's balloon), then
+      // Take me there from that balloon asks the Butterfly too; Switch puts the wall tour on the stack; ending the other route offers it back
+      return twUntil(function(){return ui.route&&ui.route.phase==="stop"&&G.on},8000)}).then(function(r){if(Array.isArray(r))return r;d.cut2=ui.route?ui.route.stops[ui.route.i].place:"";
+      firstAnswer("world.tap",placeById("castle_hill"));return twUntil(function(){return!ui.route&&!!ui.routeHeld&&ui.tap&&ui.tap.id==="castle_hill"},4000)}).then(function(r){if(Array.isArray(r))return r;d.held2=!!r;
+      if(!r)return bad("the tap did not hold the wall tour ("+JSON.stringify(d)+")");tapAct("take");return twUntil(function(){return!!ph.querySelector(".rs-ask")},3000)}).then(function(r){if(Array.isArray(r))return r;
+      d.ask2=(ph.querySelector(".rs-ask")||{}).textContent||"";if(!r)return bad("Take me there with the tour held by a card did not ask the Butterfly ("+JSON.stringify(d)+")");gsTap('.rs-ask [data-rsw="yes"]');
+      return twUntil(function(){return ui.route&&ui.route.id==="take"},5000)}).then(function(r){if(Array.isArray(r))return r;d.stack3=ui.routeStack.map(function(x){return x.id});if(!r||d.stack3.indexOf("wall_tour")<0)return bad("Switch did not keep the held wall tour on the stack ("+JSON.stringify(d)+")");
+      rtEndRoute("the scene's End");return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;d.offer=rtHeldOffer("wall_tour");if(!d.offer)return bad("the held wall tour is not offered back ("+JSON.stringify(d)+")");
+      rtContinue("wall_tour");return twUntil(function(){return ui.route&&ui.route.id==="wall_tour"&&ui.route.i>=0},8000)}).then(function(r){if(Array.isArray(r))return r;d.back2=ui.route?ui.route.stops[ui.route.i].place:"";
+      if(d.back2!==d.cut2)return bad("Continue after the card's detour did not resume at the cut stop ("+JSON.stringify(d)+")");
+      return rssEnd([true,"“"+d.ask.slice(0,70)+"”; Switch; the stack "+d.stack2.join(", ")+"; Explore: “"+d.rowTour.slice(0,60)+"”; Continue back at "+d.back+"; held by a card: Take me there asks “"+d.ask2.slice(0,40)+"”, the stack "+d.stack3.join(", ")+", Continue at "+d.back2,d])})}});
 
 AGSCENES.push({id:"rt_prop",where:"wall",label:"Routes · the cameo's prop: Pombal's wig on the guide's head in S1, on the wall and in the reel",
   q:T("nothing: in Experiences › 6.4 presses S1's Try ▶ On the wall, then Next to Pombal; then ▶ Like a film, the same","nada: em Experiências › 6.4 carrega em Experimentar ▶ Na parede da S1, depois Seguinte até ao Pombal; depois ▶ Como um filme, o mesmo"),

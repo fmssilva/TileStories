@@ -59,7 +59,7 @@ var ZONE_STORIES_LAB={
    record; "" while its recording waits for its job card: the section is silent), its volume (%), its caption in every language (what the
    captions say while it plays) and, for a sound still to make, its job (sound-walk.js SW_JOBS). The bells are the Lab's own recorded bell;
    the river and the market H6's ElevenLabs beds (Drafts, the developer's ear on the wall decides) */
-var ZONE_SOUNDS_LAB={sec_1:{clip:"media:sfx_bell_distant",vol:40,cap:T("[a convent bell]","[o sino de um convento]")},sec_2:{clip:"media:h6_bed_market",vol:60,cap:T("[the market]","[o mercado]"),job:"market"},
+var ZONE_SOUNDS_LAB={sec_1:{clip:"media:sfx_bell_distant",vol:40,cap:T("[a convent bell]","[o sino de um convento]")},sec_2:{clip:"media:h6_bed_market",vol:60,cap:T("[the market]","[o mercado]"),job:"market",at:"day"},
   sec_3:{clip:"media:h6_bed_river",vol:60,cap:T("[the river and the gulls]","[o rio e as gaivotas]"),job:"river"},sec_4:{clip:"media:sfx_bell_distant",vol:60,cap:T("[church bells]","[sinos de igreja]")}};
 /* a section's sound, a copy of the Lab's by its id (none: silent, its caption empty) */
 function zoneSoundOf(id,from){var s=(from||ZONE_SOUNDS_LAB)[id];return s?JSON.parse(JSON.stringify(s)):{clip:"",vol:60,cap:T("","")}}

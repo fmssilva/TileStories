@@ -974,8 +974,96 @@
     "serviceTier": "standard"
    },
    "bytes": 1060830
+  },
+  {
+   "n": 30,
+   "run": "t3",
+   "hero": "T3 night",
+   "take": 1,
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0457,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-29T03:12:02",
+   "ended": "2026-11-29T03:12:20",
+   "status": "ok",
+   "note": "the palace at night, take 1 (the H7 palace crop)",
+   "seconds_waited": 18.6,
+   "usage": {
+    "promptTokenCount": 1285,
+    "candidatesTokenCount": 1459,
+    "totalTokenCount": 4102,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 165
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 1358,
+    "serviceTier": "standard"
+   },
+   "bytes": 870804
+  },
+  {
+   "n": 31,
+   "run": "t3",
+   "hero": "T3 night",
+   "take": 2,
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0453,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-29T03:12:20",
+   "ended": "2026-11-29T03:12:37",
+   "status": "ok",
+   "note": "the palace at night, take 2 (the H7 palace crop)",
+   "seconds_waited": 16.7,
+   "usage": {
+    "promptTokenCount": 1309,
+    "candidatesTokenCount": 1540,
+    "totalTokenCount": 4147,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 189
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 1298,
+    "serviceTier": "standard"
+   },
+   "bytes": 857366
   }
  ],
- "total_usd": 3.0771,
+ "total_usd": 3.1681,
  "total_eleven_credits": 1320
 }

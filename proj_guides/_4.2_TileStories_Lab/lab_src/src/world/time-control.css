@@ -37,3 +37,24 @@
 .tc__lens{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .tc__lens polygon{fill:var(--ts-time-highlight);opacity:calc(var(--ts-tint-wash) / 100)}
 .tc__lens line{stroke:var(--ts-time-highlight);stroke-width:var(--ts-chosen-border);opacity:var(--ts-alpha-faint)}
+/* round Time 80 % (A2, J3): the ⌕ on a highlighted tick (a small disc in the accent, the band its touch target); the zoom's breadcrumb
+   (its year the way back, then the day: "‹ 1755 › 1 November"); Expert's clock face beside the moment (its hands at the zoom's hour) */
+.tc__zoomin{display:inline-flex;vertical-align:middle;margin-left:var(--ts-space-1)}
+.tc__zoomin .ts-icon{width:var(--ts-size-body);height:var(--ts-size-body)}
+.tc__crumb{display:flex;align-items:center;gap:var(--ts-space-1);flex:none;white-space:nowrap}
+.tc__zhead{flex-wrap:wrap}
+.tc__crumb-back{display:inline-flex;align-items:center;gap:var(--ts-space-1);min-height:var(--ts-touch-target);padding:0 var(--ts-space-2) 0 0;border:0;background:none;cursor:pointer;
+  font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);text-transform:uppercase;color:var(--ts-time-highlight-text)}
+.tc__crumb-back .ts-icon{width:var(--ts-size-body);height:var(--ts-size-body)}
+.tc__crumb-sep{color:var(--ts-ink-3);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body)}
+.tc__zclock{position:absolute;right:var(--ts-space-3);top:calc(var(--ts-touch-target) + var(--ts-space-2))}
+.tc__zoom .ts-slider__head{padding-right:calc(var(--ts-touch-target) + var(--ts-space-1))}
+.tc__clock{width:var(--ts-touch-target);height:var(--ts-touch-target);display:block}
+.tc__clock circle{fill:var(--ts-surface);stroke:var(--ts-time-highlight);stroke-width:1.4}
+.tc__clock line{stroke:var(--ts-ink);stroke-linecap:round;transition:all var(--ts-duration-fast) var(--ts-ease)}
+.tc__clock .tc__clock-h{stroke-width:2}
+.tc__clock .tc__clock-m{stroke-width:1.3}
+.tc__clock .tc__clock-c{fill:var(--ts-time-highlight);stroke:none}
+/* the story's caption while a zoom is open: the clock and the hour (J3) */
+.st-cap__clock{display:inline-flex;align-items:center;gap:var(--ts-space-1);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);color:var(--ts-time-highlight-text)}
+.st-cap__clock .tc__clock{width:var(--ts-size-heading);height:var(--ts-size-heading)}

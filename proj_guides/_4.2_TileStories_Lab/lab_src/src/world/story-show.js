@@ -130,7 +130,7 @@ function stCapDraw(s){var o=s.cap||{},b=o.beat,P=s.plan,film=s.way==="film"&&!s.
     acts=s.choosing&&s.choosing.b===b?compHtml("chip",{label:b.choice.a.pick,icon:"next",kind:"suggestion",attrs:' data-st="pick" data-pick="a"'})+compHtml("chip",{label:b.choice.b.pick,icon:"next",kind:"suggestion",attrs:' data-st="pick" data-pick="b"'}):s.looking?(s.other?ch("st_another","another","bookOpen",' data-story="'+esc(s.other)+'"'):"")+ch("st_back","back","scan"):s.offer?ch("st_fill_yes","yes","sparkles")+ch("ws_not_now","no"):
       film?"":ch("st_next","next","next")+compHtml("iconButton",{icon:"close",size:"s",aria:TXT("close"),attrs:' data-st="stop"'}),
     who='<span class="st-cap__who">'+esc(b&&b.cameo&&!o.after&&!o.pre?b.cameo.who:mascotName())+'</span>';
-  var html='<div class="st-cap__top">'+stKindHtml(s)+tags+(film?"":'<span class="st-cap__name">'+esc(P.name||"")+'</span>')+'</div>'+cam+'<p class="st-cap__line">'+who+esc(pg[k]||o.text||"")+'</p>'+(o.hint?'<p class="st-cap__hint">'+esc(o.hint)+'</p>':"")+
+  var html='<div class="st-cap__top">'+pipe("st.capTop","",s,b)+stKindHtml(s)+tags+(film?"":'<span class="st-cap__name">'+esc(P.name||"")+'</span>')+'</div>'+cam+'<p class="st-cap__line">'+who+esc(pg[k]||o.text||"")+'</p>'+(o.hint?'<p class="st-cap__hint">'+esc(o.hint)+'</p>':"")+
     (acts?'<div class="st-cap__acts">'+acts+'</div>':"");
   if(film){stReel(s);var r=ST.el.reel;if(!r)return;var c=r.querySelector(".st-reel__cap");if(c&&c._h!==html){c.innerHTML=html;c._h=html}stDraw("cap",null,null);return}
   var e=stDraw("cap","st-cap"+(stBig()?" st-cap--big":"")+(s.looking?" st-cap--look":""),html);stPlaceCap(e)}

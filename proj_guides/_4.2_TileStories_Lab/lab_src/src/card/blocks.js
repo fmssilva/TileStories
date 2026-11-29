@@ -76,7 +76,8 @@ var KOPT={
    ["listen","Listen button",["true","false"],["Shown","Hidden"],"The compact Listen pill in the hero's actions row: it plays the card's first audio guide (Unity's Audio Guide › Hero Chip).","true"]],
  "status":[["look","Look",["marker","scale","ring"],["As on the markers","Scale","Ring"],"As on the markers (the default): the step's badge, a sample of its outline line and its word, as the wall's marker draws them (Marker Config › 2.4 › Condition). Scale: the scale's steps in order of damage, filled up to this place's, its word under it. Ring: one arc per step after the first, counting what survives (Lost: an empty ring), its word beside it. All three read the one scale. Never a percentage, never colour alone.","marker"]],
  "quick_facts":[["look","Look",["rows","grid","chips","big"],["Rows","Grid","Chips","Big numbers"],"Rows: one fact a row on hairlines, its label at the start and its value (the display face) at the end, a long value under its label, never broken. Grid: label / value pairs in two columns. Chips: one pill per fact. Big numbers: the numbers large (they count up once).","rows"],
-   ["cat","Show category",["no","cat","catlevel"],["No","Category","Category and level"],"Adds the point's category (and its level on the wall) as the first fact.","no"]],
+   ["cat","Show category",["no","cat","catlevel"],["No","Category","Category and level"],"Adds the point's category (and its level on the wall) as the first fact.","no"],
+   ["life","Its life line",["true","false"],["Shown","Hidden"],"Round Time 80 % (_4.8 C4): one passive row under the facts from the place's Built, Lost and Today (Places › the place › What it is): built · lost · today on a thin rail, each dot a tap to that year on the wall. Fun: three dots with icons; text L: a list.","true"]],
  "actions":[["look","Look",["pills","circles","sticky"],["Main and quiet","Circles","Sticky"],"Main and quiet: the first action the one main button across the block, the others quiet (tonal) two by two. Circles: icon buttons with their words, the first the main one. Sticky: the first button is pinned at the card's foot (Card Controls › Sticky Action decides where it shows).","pills"]],
  "story":[["preview","Preview",["auto","custom"],["Automatic","Custom"],"Automatic: the page's first picture, an eyebrow right above the title, the title and the first text, cut at half the card with a fade (the title is never cut). Custom: the rows the marker picks.","auto"],
    ["layout","Page layout",["scroll","chapters"],["One scroll","Chapters"],"Chapters: one chapter at a time, a chapter starting at each Heading in the Chapter style, with Previous / Next and \"Chapter 1 of 3\". Nothing turns by itself.","scroll"],
@@ -285,12 +286,12 @@ var KPREV={
  /* Status (call 75 b): the condition of the place the card stands on (Places › the POI › its condition, a step of 2.4), never a step kept
     in the block; the block keeps only its own line (the year). A card on no place of the wall draws no step */
  "status":function(b){var sw=kindWords(b,"status"),lk=kopt("status","look"),st=statusStep();return st?conditionHtml(st,lk,lk==="scale"?"":sw.year||""):""},
- "quick_facts":function(b){var lk=kopt("quick_facts","look"),cat=kopt("quick_facts","cat"),qw=kindWords(b,"quick_facts"),f=(qw.facts||[]).map(function(x){return[L(x[0]),L(x[1])]});
+ "quick_facts":function(b){return function(b){var lk=kopt("quick_facts","look"),cat=kopt("quick_facts","cat"),qw=kindWords(b,"quick_facts"),f=(qw.facts||[]).map(function(x){return[L(x[0]),L(x[1])]});
    var fc=cat!=="no"?factsCategory():null,v=function(x){return(x[2]?uiIcon(x[2]):"")+esc(x[1])};if(fc)f.unshift([TXT("facts_category"),fc.name+(cat==="catlevel"&&fc.level?" · "+fc.level:""),fc.symbol]);
    if(lk==="chips")return '<div class="qchips">'+f.map(function(x){return'<span><small>'+esc(x[0])+'</small>'+v(x)+'</span>'}).join("")+'</div>';
    if(lk==="big")return '<div class="qbig"><div><b>c. 1500</b><small>'+esc(f[f.length-2][0])+'</small></div><div><b>1755</b><small>'+esc(f[f.length-1][0])+'</small></div>'+(fc?'<div class="wide"><small>'+esc(f[0][0])+'</small>'+v(f[0])+'</div>':"")+'</div>';
    if(lk==="rows")return '<div class="qf qf--rows">'+f.map(function(x){return'<div class="qf__row"><small>'+esc(x[0])+'</small><b>'+v(x)+'</b></div>'}).join("")+'</div>';
-   return '<div class="qf">'+f.map(function(x){return'<div><small>'+esc(x[0])+'</small><b>'+v(x)+'</b></div>'}).join("")+'</div>'},
+   return '<div class="qf">'+f.map(function(x){return'<div><small>'+esc(x[0])+'</small><b>'+v(x)+'</b></div>'}).join("")+'</div>'}(b)+pipe("quickFacts.after","",b)},
  /* Actions (P6.2): every button the Button / Icon button component; one main (the accent, L, across the block), the quiet ones tonal two by
     two, so no action ever wraps alone; Circles: icon buttons with their words (the first the main one); Sticky: the main Button L */
  "actions":function(){var lk=kopt("actions","look"),a=[["pin",TXT("locate_label")],["bookOpen",L(T("Read the story","Ler a história"))],["chat",L(T("Share","Partilhar"))]];
@@ -312,13 +313,13 @@ var KPREV={
     elements, the date's scrim a ramp sprite */
  "timeline":function(b){var tw=kindWords(b,"timeline"),ev=(tw.events||[]).slice(),now=kopt("timeline","now")==="true",pics=kopt("timeline","pics")==="true",lk=kopt("timeline","look");
    if(now&&tw.now)ev.push([TXT("timeline_now"),tw.now,"media:h7_act4_today"]);
-   if(lk==="vertical")return '<div class="tl">'+ev.map(function(e){return'<div><b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}).join("")+'</div>';
+   if(lk==="vertical")return '<div class="tl">'+ev.map(function(e,i){return'<div><b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span>'+pipe("timeline.event","",e,i)+'</div>'}).join("")+'</div>';
    if(lk==="strip")return hstrip(ev.map(function(e){return'<div class="tcard">'+(pics?tilePic(e[2]||"media:paco_gallery_1"):"")+'<b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}));
    // round B1: each event's date read by the one date parser (its span on the event); the lit event follows the wall's time while it is
    // away from home (world/time-plan.js timeLitIndex), else the first
    var lit=timeAway()?Math.max(0,timeLitIndex(ev.map(function(e){return e[0]}),timeYear("years",timeState().years))):0,span=function(d){var p=parseDate(d);return p?' data-lo="'+p.lo+'" data-hi="'+p.hi+'"':""};
    return '<div class="hstrip tlr" data-follow>'+ev.map(function(e,i){return'<div class="tlr__ev'+(i===lit?" is-at":"")+'"'+span(e[0])+'><span class="tlr__node"><i class="tlr__dot"></i></span><div class="tlr__card">'+(pics?tilePic(e[2]||"media:paco_gallery_1"):"")+
-     '<b class="tlr__date">'+esc(e[0])+'</b></div><span class="tlr__words">'+esc(L(e[1]))+'</span></div>'}).join("")+'</div>'},
+     '<b class="tlr__date">'+esc(e[0])+'</b></div><span class="tlr__words">'+esc(L(e[1]))+'</span>'+pipe("timeline.event","",e,i)+'</div>'}).join("")+'</div>'},
  /* Compare Points (P6.5, B.3): the places it compares are the wall's (world/places.js, placeById), as Related's: each one's name in the
     visitor's language and its own condition (Places › the POI), never words of its own */
  "compare_points":function(b){var lk=kopt("compare_points","look");return '<div class="cmp cmp--'+lk+'">'+comparePlaces(b).map(function(p){return'<div class="cmp__pt">'+conditionHtml(p.status,lk,lk==="ring"?TXT("status_heading"):"",L(p.name))+'</div>'}).join("")+'</div>'},

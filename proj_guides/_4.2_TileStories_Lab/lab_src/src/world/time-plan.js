@@ -57,19 +57,43 @@ D.wall.time={axes:[
     {id:"today",date:"today",name:T("Today","Hoje"),imp:1}],
    /* the highlights (call 184 c; Places › The wall › Time › the axis's Highlights): an event on the axis (its span, its name) and its zoom
       ruler: the span it opens (from, to: a day and an hour), its unit and its stops, each naming the scene's still it shows (the
-      earthquake's Calm stills: before, cracks, river, ash) and the act it belongs to. The zoom's own pictures come in the Time 80 % round */
+      earthquake's Calm stills: before, cracks, river, ash) and the act it belongs to. Round Time 80 % (A2): each stop's hour h (hours
+      from the zoom's first midnight: 33 is 09:00 the next day; the clock face reads it) and its life: "on" (the city goes on, the wall's
+      uses play: the quiet morning) or quiet (the default: only a use whose When names this stop plays, the Solemn frame) */
    highlights:[{id:"hl_quake",name:T("The earthquake","O terramoto"),fun:T("The big shake","O grande abanão"),span:{from:"1755",to:"1755"},scene:"quake1755",
      zoom:{from:"1 Nov 1755, 09:00",to:"2 Nov 1755",unit:"hours",stops:[
-       {id:"z_morning",at:T("09:30","09:30"),day:T("1 November 1755","1 de novembro de 1755"),name:T("All Saints' morning","Manhã de Todos os Santos"),fun:T("A quiet morning","Uma manhã calma"),still:"before",act:"c1700"},
-       {id:"z_shock",at:T("09:40","09:40"),day:T("1 November 1755","1 de novembro de 1755"),name:T("The ground shakes","A terra treme"),fun:T("The big shake!","O grande abanão!"),still:"cracks",act:"quake"},
-       {id:"z_wave",at:T("10:20","10:20"),day:T("1 November 1755","1 de novembro de 1755"),name:T("The river draws back, then rises","O rio recua e depois sobe"),fun:T("The river jumps up","O rio salta"),still:"river",act:"quake"},
-       {id:"z_fire",at:T("Noon","Meio-dia"),day:T("1 November 1755","1 de novembro de 1755"),name:T("Fires spread through the city","Os incêndios espalham-se pela cidade"),fun:T("Fires everywhere","Fogo por todo o lado"),still:"ash",act:"quake"},
-       {id:"z_after",at:T("2 Nov","2 nov."),day:T("2 November 1755","2 de novembro de 1755"),name:T("The day after","O dia seguinte"),fun:T("The next day","No dia a seguir"),still:"ash",act:"quake"}]}}]},
+       {id:"z_morning",at:T("09:30","09:30"),day:T("1 November 1755","1 de novembro de 1755"),name:T("All Saints' morning","Manhã de Todos os Santos"),fun:T("A quiet morning","Uma manhã calma"),still:"before",act:"c1700",h:9.5,life:"on"},
+       {id:"z_shock",at:T("09:40","09:40"),day:T("1 November 1755","1 de novembro de 1755"),name:T("The ground shakes","A terra treme"),fun:T("The big shake!","O grande abanão!"),still:"cracks",act:"quake",h:9.667},
+       {id:"z_wave",at:T("10:20","10:20"),day:T("1 November 1755","1 de novembro de 1755"),name:T("The river draws back, then rises","O rio recua e depois sobe"),fun:T("The river jumps up","O rio salta"),still:"river",act:"quake",h:10.333},
+       {id:"z_fire",at:T("Noon","Meio-dia"),day:T("1 November 1755","1 de novembro de 1755"),name:T("Fires spread through the city","Os incêndios espalham-se pela cidade"),fun:T("Fires everywhere","Fogo por todo o lado"),still:"ash",act:"quake",h:12},
+       {id:"z_after",at:T("2 Nov","2 nov."),day:T("2 November 1755","2 de novembro de 1755"),name:T("The day after","O dia seguinte"),fun:T("The next day","No dia a seguir"),still:"ash",act:"quake",h:33}]},
+     /* round Time 80 % (J3): the zoom told as a story, "The morning of 1 November" (world/story-plan.js storyOf("zoom:hl_quake")): History,
+        How sure medium (the hours vary between the sources: "about"), Solemn (no music, the scene's quiet at its end, never playful);
+        its beats the zoom's stops; offered in the zoom (Watch the morning) for Expert at Classic and Deep, never Fun, never Quick */
+     telling:{name:T("The morning of 1 November","A manhã de 1 de novembro"),kind:"history",sure:"medium",solemn:true,
+       sources:[{by:"Eyewitness letters of 1755 (the historian's pick)",title:T("The hours are given as about: the sources differ by minutes","As horas são aproximadas: as fontes diferem por minutos"),url:""}],
+       hook:T("One morning in 1755 changed this city for ever. Shall we live it, hour by hour?","Uma manhã de 1755 mudou esta cidade para sempre. Vamos vivê-la, hora a hora?"),
+       beats:[
+        {id:"m1",line:T("All Saints' Day, 1755. About half past nine: the churches are full, and candles burn on every altar.","Dia de Todos os Santos, 1755. Por volta das nove e meia: as igrejas estão cheias e há velas acesas em todos os altares."),
+         when:{stop:"quake",zoom:{id:"hl_quake",stop:"z_morning"}},frame:{place:"twin_tower_church"}},
+        {id:"m2",line:T("About twenty to ten, the ground shakes: three times, for close to ten minutes. The great churches fall on the people inside.","Por volta das dez menos vinte, a terra treme: três vezes, durante quase dez minutos. As grandes igrejas caem sobre quem lá está dentro."),
+         when:{stop:"quake",zoom:{id:"hl_quake",stop:"z_shock"}},frame:{place:"ribeira_palace",part:"palace_front"}},
+        {id:"m3",line:T("Many run to the open quay, away from the falling stone. Then the river draws back, and returns as a wave.","Muitos fogem para o cais aberto, longe da pedra que cai. Depois o rio recua, e volta como uma onda."),
+         when:{stop:"quake",zoom:{id:"hl_quake",stop:"z_wave"}},frame:{place:"ribeira_palace",part:"river"}},
+        {id:"m4",line:T("By noon, the fallen candles have lit the ruins. The fires will burn for five days.","Ao meio-dia, as velas caídas incendeiam as ruínas. O fogo vai arder durante cinco dias."),
+         when:{stop:"quake",zoom:{id:"hl_quake",stop:"z_fire"}},frame:{place:"ribeira_palace",part:"palace_front"},tags:{len:"classic"}},
+        {id:"m5",line:T("The next morning, the palace and its library are ashes. And still, the city began again.","Na manhã seguinte, o paço e a sua biblioteca são cinzas. E mesmo assim, a cidade recomeçou."),
+         when:{stop:"quake",zoom:{id:"hl_quake",stop:"z_after"}},frame:{place:"ribeira_palace",part:"palace_front"}}]}}]},
   {id:"day",kind:"day",name:T("The day","O dia"),home:"morning",stops:[
-    {id:"dawn",date:"",name:T("Dawn","Amanhecer"),imp:2},
-    {id:"morning",date:"",name:T("Morning","Manhã"),imp:1},
-    {id:"dusk",date:"",name:T("Dusk","Entardecer"),imp:1,moment:"dusk"},
-    {id:"night",date:"",name:T("Night","Noite"),imp:1}]}],
+    /* round Time 80 % (A3, L1): each stop its look (Library › 5.2's Dawn, Dusk, Night: D.wall.dayLooks); the morning is as painted;
+       Fun's words (Wake the city, Put the city to bed); offer: the visitor's real hour may offer it (A4, Lit like now) */
+    {id:"dawn",date:"",name:T("Dawn","Amanhecer"),fun:T("Wake the city","Acordar a cidade"),imp:2,look:"tod_dawn"},
+    {id:"morning",date:"",name:T("Morning","Manhã"),fun:T("Daytime","Dia"),imp:1},
+    {id:"dusk",date:"",name:T("Dusk","Entardecer"),fun:T("Evening","Fim do dia"),imp:1,moment:"dusk",look:"tod_dusk"},
+    {id:"night",date:"",name:T("Night","Noite"),fun:T("Put the city to bed","Pôr a cidade a dormir"),imp:1,look:"tod_night"}],
+   /* the visitor's real hour as an offer (A4, Places › The wall › Time › The day › Offer it at the real hour): on (offered once a visit,
+      at the one pace) or off */
+   realHour:"offer"}],
   /* the proposals the author hid (Automatic › Hide), by their id */
   hidden:[]};
 
@@ -164,11 +188,18 @@ function placeAt(p,year){var b=(p.built||[]).filter(function(y){return isFinite(
   return{present:st!=="before",state:st,built:built,lostIn:lostIn}}
 
 /* ----- When: a tag on content (TimeTag), {axis, stops: [ids]} or {axis, from, to} (dates), read against the state ----- */
-function whenFits(tag,TS){if(!tag||!tag.axis)return true;var A=axisOf(tag.axis);if(!A)return true;TS=TS||timeState();var v=TS[tag.axis];
+/* (round Time 80 %, §5.2) a list of tags fits when every one fits (the lanterns on the 1700 ships: {years until 1755} and {day: dusk,
+   night}); a zoom tag {zoom: a highlight's id, stops} fits only while that zoom is open at one of its stops (a use of the morning) */
+function whenFits(tag,TS){if(Array.isArray(tag))return tag.every(function(t){return whenFits(t,TS)});if(tag&&tag.zoom){TS=TS||timeState();var Z=TS.zoom,H=Z&&Z.id===tag.zoom?hlOf(Z.id):null;
+    return!!H&&(tag.stops||[]).indexOf(H.zoom.stops[zoomAt(H,Z.v).i].id)>=0}
+  if(!tag||!tag.axis)return true;var A=axisOf(tag.axis);if(!A)return true;TS=TS||timeState();var v=TS[tag.axis];
   if(tag.stops&&tag.stops.length)return tag.stops.indexOf(A.stops[timeStop(A,v)].id)>=0;
   var y=timeYear(A,v);if(y==null)return true;var f=parseDate(tag.from),t=parseDate(tag.to);return(!f||y>=f.lo)&&(!t||y<=t.hi)}
+/* a When against the wall at home (every axis at its home, no zoom): does the content play at rest */
+function whenFitsHome(tag){var H={zoom:null};((D.wall.time||{}).axes||[]).forEach(function(a){H[a.id]=axisHome(a)});return whenFits(tag,H)}
 /* a When in words, for the Editor: "1500 to 1755", "until 1755", "c. 1700 · Today" */
-function whenWords(tag){if(!tag||!tag.axis)return"";var A=axisOf(tag.axis);if(tag.stops&&tag.stops.length)return tag.stops.map(function(id){var s=stopOf(A,id);return s?s.date||L(s.name):id}).join(" · ");
+function whenWords(tag){if(Array.isArray(tag))return tag.map(whenWords).filter(Boolean).join(" and ");if(tag&&tag.zoom){var H=hlOf(tag.zoom);return(tag.stops||[]).map(function(id){var z=H&&zoomStop(H,id);return z?L(z.at):id}).join(" · ")}
+  if(!tag||!tag.axis)return"";var A=axisOf(tag.axis);if(tag.stops&&tag.stops.length)return tag.stops.map(function(id){var s=stopOf(A,id);return s?s.date||L(s.name):id}).join(" · ");
   return tag.from&&tag.to?tag.from+" to "+tag.to:tag.to?"until "+tag.to:tag.from?"from "+tag.from:""}
 
 /* the years in a text as a When's date (a block's or a story row's, proposed): "1755", "1500-1580" (its first and last year); "" with none */
@@ -268,3 +299,72 @@ function timeLabelProblems(cards,media){var out=[],rec=function(ref){var id=Stri
     var r=rec(b.c.after),d=depictsOf(r);if(!r){out.push(c.where+" › "+b.id+": its After (Today) names no record ("+b.c.after+")");return}
     if(!d||!d.span)out.push(c.where+" › "+b.id+": its After is labelled Today, and “"+r.name+"” says no year it depicts (5.1 › Depicts)");
     else if(!d.span.now&&d.span.hi<TIME_RULES.today_from)out.push(c.where+" › "+b.id+": its After is labelled Today, and “"+r.name+"” depicts "+d.date+" (before "+TIME_RULES.today_from+")")})});return out}
+
+/* ===== round Time 80 % (calls 178, 184, 193; study _4.8 A2-A5, L1, W4, C1-C4, J4): the pure rules of the zoom's hours, the day, the
+   visitor's real hour and the card's time (Node-tested by tests/test14n; Unity PROPOSED TimeRule.ZoomHour, DayLookRule, SolarRule,
+   TimeOfferRule, PlaceTimeRule.LifeLine) ===== */
+/* the zoom's hour at v (between two of its stops' hours by the blend): the clock face's hour (Expert's) */
+function zoomHour(h,v){var za=zoomAt(h,v),a=zoomStop(h,za.a),b=zoomStop(h,za.b);if(!a||a.h==null)return null;return b&&b.h!=null?Math.round((a.h+(b.h-a.h)*za.k)*1000)/1000:a.h}
+/* a clock's hands at an hour (degrees from 12, clockwise): the hour hand and the minute hand */
+function clockHands(h){var x=((+h%24)+24)%24;return{h:Math.round((x%12)/12*3600)/10,m:Math.round((x%1)*3600)/10}}
+/* the zoom stop playing now ({h (the highlight), stop, i}) or null (no zoom open) */
+function zoomNow(TS){TS=TS||timeState();var Z=TS.zoom,H=Z?hlOf(Z.id):null;if(!H)return null;var za=zoomAt(H,Z.v);return{h:H,stop:H.zoom.stops[za.i],i:za.i}}
+
+/* ----- the day's looks (L1; Library › 5.2 › On the wall: Dawn, Dusk, Night; Unity DayLookVolume, a URP Volume profile on the wall
+   copy's material, never the camera feed): each a grade on the wall's copy (blend, its tint (Color32) and strength), a floor (the
+   painting's own darkest blue: the grade never takes the painting below it), its painted parts: the windows' and the lanterns' glows,
+   a mist on the river (Dawn), stars (Night) and a painted region patch (Night's: the palace at night, a draft) ----- */
+D.wall.dayLooks=[
+  {id:"tod_dawn",name:T("Dawn","Amanhecer"),grade:{blend:"screen",tint:[176,196,236],k:0.46},mist:0.7,glows:0,
+    words:T("cool and pale, a mist on the river","fresco e pálido, uma névoa no rio")},
+  {id:"tod_dusk",name:T("Dusk","Entardecer"),grade:{blend:"screen",tint:[247,186,110],k:0.42},glows:0.8,
+    words:T("warm, the windows lit one by one (the Dusk moment)","quente, as janelas acesas uma a uma (o momento Entardecer)")},
+  {id:"tod_night",name:T("Night","Noite"),grade:{blend:"multiply",tint:[58,78,140],k:0.82},floor:[24,44,104],glows:1,stars:true,
+    patch:{place:"ribeira_palace",part:"palace_front",media:"media:t3_night"},
+    words:T("the painted night: the palace at night, lanterns, the windows lit, a few stars","a noite pintada: o paço à noite, lanternas, as janelas acesas, algumas estrelas")}];
+/* the day's fixed rules: a glide's seconds a stop (at least the shortest; Calm slower; Reduce Motion a cut) keep the light under 3
+   changes a second; the light a stop changes at most once (a blend between two looks) */
+var DAY_RULES={stop_s:0.45,min_s:0.6,calm_x:2,max_hz:3};
+function dayLookOf(id){return(D.wall.dayLooks||[]).filter(function(x){return x.id===id})[0]||null}
+/* the Day axis at v as two looks and a blend: {a, b (the looks, null for the morning: as painted), ka, kb (their strengths), sa, sb} */
+function dayBlend(v){var A=axisOf("day");if(!A)return{a:null,b:null,ka:0,kb:0};var t=timeAt(A,v),sa=stopOf(A,t.a),sb=stopOf(A,t.b);
+  return{a:sa&&sa.look?dayLookOf(sa.look):null,b:sb&&sb.look?dayLookOf(sb.look):null,ka:Math.round((1-t.k)*1000)/1000,kb:t.k,sa:t.a,sb:t.b}}
+/* one painting's pixel under a look at strength k (0..1): the grade (multiply or screen by the tint), then the floor (Night: the
+   painting's own darkest blue; the canvas draws it as a lighten with the floor colour at k: max(x, floor)). The rule the wall's drawing
+   follows, per pixel; Unity's shader does the same max() */
+function dayPixel(p,look,k){if(!look||!(k>0))return p.slice();var g=look.grade,t=g.tint,s=g.k*k,out=p.map(function(c,i){return g.blend==="multiply"?c*(1-s+s*t[i]/255):255-(255-c)*(255-t[i]*s)/255});
+  if(look.floor)out=out.map(function(x,i){return x+(Math.max(x,look.floor[i])-x)*k});return out.map(function(x){return Math.round(Math.max(0,Math.min(255,x)))})}
+/* a glide on the Day axis from one position to another: its seconds and its light changes a second (each stop passed is one change):
+   o {calm, reduce}. Reduce Motion: a cut (one change, 0 s) */
+function dayGlidePlan(from,to,o){o=o||{};var n=Math.abs(to-from),ch=Math.max(1,Math.ceil(n-0.001));if(n<0.001)return{dur_s:0,changes:0,hz:0};if(o.reduce)return{dur_s:0,changes:1,hz:0};
+  var d=Math.max(DAY_RULES.min_s,n*DAY_RULES.stop_s)*(o.calm?DAY_RULES.calm_x:1);return{dur_s:Math.round(d*100)/100,changes:ch,hz:Math.round(ch/d*100)/100}}
+
+/* ----- the sun (A4; Unity SolarRule): Lisbon's sun at a moment, a NOAA-style formula (the sun's declination and hour angle from the
+   days since J2000). -> {elev (degrees), morning, phase: "dawn" | "day" | "dusk" | "night"} ----- */
+var SUN_RULES={lisbon:[38.7077,-9.1365],day_deg:6,night_deg:-6};
+function sunPhase(date,lat,lon){var r=Math.PI/180,d=date.getTime()/864e5-10957.5,g=(357.529+0.98560028*d)*r,q=280.459+0.98564736*d,Lr=(q+1.915*Math.sin(g)+0.02*Math.sin(2*g))*r,e=(23.439-0.00000036*d)*r,
+    ra=Math.atan2(Math.cos(e)*Math.sin(Lr),Math.cos(Lr))/r,dec=Math.asin(Math.sin(e)*Math.sin(Lr)),gmst=((18.697374558+24.06570982441908*d)%24+24)%24,ha=((gmst*15+lon-ra)%360+540)%360-180,
+    el=Math.asin(Math.sin(lat*r)*Math.sin(dec)+Math.cos(lat*r)*Math.cos(dec)*Math.cos(ha*r))/r,R=SUN_RULES;
+  return{elev:Math.round(el*10)/10,morning:ha<0,phase:el>=R.day_deg?"day":el<R.night_deg?"night":ha<0?"dawn":"dusk"}}
+/* the Day axis's stop for a phase of the sun */
+function dayStopOfPhase(ph){return{dawn:"dawn",day:"morning",dusk:"dusk",night:"night"}[ph]||"morning"}
+
+/* ----- the offers (A4, A5; Unity TimeOfferRule): never automatic, once a visit, at the one pace (world/time-day.js asks offerPace) ----- */
+/* the dates the wall marks (A5): 1 November, the earthquake's anniversary (Expert only, Solemn: sober, once), its stop and its line */
+var TIME_OFFERS={real:["dusk","night"],dates:[{md:"11-01",stop:"quake",aud:["expert"],solemn:true,line:"tm_offer_1nov"}]};
+/* the visitor's real hour: the Day stop to offer (dusk or night outside, the wall not there already, not offered yet), else null */
+function realHourOffer(phase,dayV,said){var st=dayStopOfPhase(phase);if(said||TIME_OFFERS.real.indexOf(st)<0)return null;return Math.round(+dayV)===stopIndex("day",st)?null:st}
+/* the date's offer (MM-DD, the audience): the day the wall marks, else null; Fun never the anniversary */
+function dateOfferOf(md,aud){return TIME_OFFERS.dates.filter(function(x){return x.md===md&&x.aud.indexOf(aud)>=0})[0]||null}
+
+/* ----- time in the card (C1, C4; Unity TimelineEventYearField, QuickFactsLifeLine) ----- */
+/* the Years stop an event's date matches (C1's See it on the wall): its span meets the stop's, or the nearest within TIME_RULES.near
+   years; "" when none (1875: the markers only) */
+function timeStopOfDate(date){var d=parseDate(date),A=axisOf("years");if(!d||!A)return"";var best="",bd=1e9;
+  A.stops.forEach(function(s){var p=parseDate(s.date);if(!p||!!p.now!==!!d.now)return;var gap=d.now?0:Math.max(0,p.lo-d.hi,d.lo-p.hi),dy=Math.abs(p.y-d.y);if(gap<=TIME_RULES.near&&dy<bd){bd=dy;best=s.id}});return best}
+/* the place's life line (C4): built · lost · today, each a dot with its year (Built's first, Lost's own or proposed); today its state */
+function placeLifeLine(p){var b=(p.built||[]).filter(function(y){return isFinite(+y)}),L0=placeLost(p),out=[];if(b.length)out.push({k:"built",y:Math.min.apply(null,b)});
+  if(L0)out.push({k:"fall",y:L0.y,proposed:L0.proposed});out.push({k:"today",y:TIME_NOW_Y,state:typeof placeToday==="function"?placeToday(p):""});return out}
+/* a guide step's Go to a time (J4: 3.3.8 › a step › On the wall): its own, else its point's tour's by the step's ref (times); its Years
+   stop's id, "" with none */
+function stepTimeOf(st,times){var t=st&&(st.onWallTime||times&&times[st.ref]);t=t?String(t).replace(/^stop:/,""):"";return t&&stopIndex("years",t)>=0?t:""}

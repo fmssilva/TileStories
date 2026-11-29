@@ -1,7 +1,22 @@
-# The TileStories Editor index (version 2.25.0, edit in place, 2026-11-29)
+# The TileStories Editor index (version 2.26.0, edit in place, 2026-11-29)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.26.0** (2026-11-29) records round 80 % · Time (`_4.8`'s P10.T2 time in the card and P10.T3 the zoom into 1755 and the
+day, calls 178, 184 and 193). It adds parts on 3.1, 3.2, 3.3.7, 3.3.8, 4.3 and 5.2, plus the preview bar; no node moved:
+- **3.1 › The wall's time › The day** (the Day axis): **Offer it at the real hour** (Offer · Off); each stop's **Its look** (As
+  painted · Dawn · Dusk · Night). Unity PROPOSED `DayAxis`, `DayLook`.
+- **3.1 › The wall's time › a highlight:** its zoom stops gain **an hour** and **a life** (after the first, the city holds still and
+  the beds go silent). Its telling (J3, "The morning of 1 November") is reached from the zoom, read only for now.
+- **3.2 › a section › Its sound:** gains **When** (Always · By day · At night).
+- **3.3.7 › Before and After › Source:** gains **Two stops**, with **Then stop** and **Now stop**.
+- **3.3.8 › a step:** gains **Go to a time** (a Years stop picker); the wall goes home at the next step and at the tour's end.
+- **4.3 › Blocks › Quick Facts:** gains **Its life line** (Shown · Hidden).
+- **Library › 5.2 › The time of day** (a new part, `tod:looks`): **Dawn**, **Dusk** and **Night**, each with Grade (Lighter ·
+  Darker), Strength and the windows' glows; Dawn adds Mist on the river. The night floor (never below the painting's darkest blue) and
+  Night's painted part are named in its help. Unity PROPOSED a grade on the wall's copy plus a max() floor in the shader.
+- **The preview bar** gains **The hour** (the Lab clock, for the real hour's offers).
 
 **Version 2.25.0** (2026-11-29) records round 80 % · Routes (P10.11: the story route, the cameo's prop and voice, topic routes and
 the Butterfly, calls 178 and 190), with parts added on 6.1, 6.4 and 7.1, and no node moved:

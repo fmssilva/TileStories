@@ -1228,3 +1228,13 @@ What each test file in this folder checks, by the modules it covers. How to run 
   place (MUTATE: links, lengths, choice, stack, themes). `tests/test14m.js` (about 2 min) presses the developer's controls: the console's
   `rt_story`, `rt_choice`, `rt_theme`, `rt_butterfly`, `rt_prop`, `rt_editor`; [forms] Reduce Motion, PT's Butterfly, no camera (MUTATE:
   story, choice, theme, butterfly, prop, editor, forms). Moved: test8u (the console's scenes counted with this round's 6).
+- **Time 80 %: the zoom into 1755, the day, the visitor's hour, time in the card, a step that moves time** (`world/time-plan`, `world/time-day`,
+  `world/time-card`, `world/time-day-scenes`, `media/compare`, `world/step-onwall`, `world/sound-walk`, `world/route-stack`, round Time 80 %,
+  calls 178, 184, 193): `tests/test14n.js` (Node, 1 s): [zoom] the zoom's hours, the clock's hands, a zoom tag, J3's telling; [day] the Day
+  axis's looks and blend, Night's floor over every pixel, Dawn and Dusk never darker, the glide under 3 light changes a second; [sun]
+  `sunPhase` at known Lisbon hours; [offers] the real hour and 1 November; [card] an event's stop, the life line; [step] a step's Go to a
+  time; [when] a list of tags (the lanterns, the carriage), a use resting out of its When alone (MUTATE: zoom, day, sun, offers, card,
+  when). `tests/test14o.js` (about 4 min) presses the developer's controls: the console's `tm_zoom`, `tm_day`, `tm_now`, `tm_card`,
+  `tm_step`, `rt_butterfly` (call 193 b); [pills] no wall pointer over Explore (call 193); [forms] Fun, Reduce Motion, text L, PT; [editor]
+  3.1 › The day, 5.2 › The time of day, Two stops, Its life line, Go to a time, a sound's When (MUTATE: zoom, day, now, card, step,
+  butterfly, pills, forms, editor). Moved: test8u (the console's scenes counted with this round's 5).

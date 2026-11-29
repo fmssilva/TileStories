@@ -150,3 +150,9 @@ ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest
   if(b.dataset.srgo){var p=placeById(b.dataset.srgo);if(p&&POINTS[p.card])pointOpen(p.card);edGoNode("3.3.7");return}
   if(LAB.wall!=="lisbon")setWall("lisbon");if(ui.sort)sortEnd("tried again",true);goScreen("main",{stop:"closed"});renderPhone(false);sortStart("the Editor's Try")},true);
 rowDemos(function(key){var g=gameOfKey(key);if(g&&g.kind==="sort")return{wall:true,wait:0,act:function(){if(ui.sort)sortEnd("demo",true);goScreen("main",{stop:"closed"});renderPhone(false);sortStart("the Editor's demo")},ring:".srt-card|#camera"}});
+/* ----- round Time 80 % (_4.8 G1): the fly-back joins the wall's time: the time control opens as the cards fly, and as each card lands the
+   years sweep to its year (one date parser, world/time-plan.js), so the visitor sees the order of time on the track too; at the end the
+   control closes and the wall goes home. Unity: SortPlan reads TimeRule.ParseDate, the fly-back drives TimeState ----- */
+on("sort.fly",function(){if(axisOf("years")&&!ui.tc)tcShow({host:"menu"});if(ui.tc)ui.tc.by="journey"});
+on("sort.landed",function(place,k){var X=ui.sort,c=X&&X.deck[k],d=c&&parseDate(c.date);if(!d||!ui.tc)return;ui.tc.lastTouch=performance.now();tcGlide(Math.round(timeVOf("years",d.y)*1000)/1000,"journey")});
+on("sort.done",function(){if(ui.tc&&!ui.tc.scene){tcHide();timeHome("home")}});
