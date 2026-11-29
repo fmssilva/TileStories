@@ -19,24 +19,46 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- 80 % · Routes: P10.11 More routes, with the story route S5 and the cameo (calls 178, 190), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
+## `And now: Lab round -- 80 % · Time: time in the card, the zoom into 1755, and the day (calls 178, 184, 193), proj_guides\_4.8_Timeline_Study.md`
 GATE: Lab.
 
 **Where we are:**
-- **The three shared foundations are done:** B1 When (`G.time`, `setTime`), B2 Where (`D.wall.geo`, `geoToWall` / `wallToGeo`, `poi.today`), B3 The beat (`world/story-plan.js`: the Story record on beats, `storyOf`, `storyPlan`, `storyReach`, the two hosts in `world/story-show.js`, S1 and S4). B3's review is item 189; its answers are call 190.
-  - The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **This round is the first 80 % feature round of call 178:** Routes, `_4.5.1` §6.1.1's "80 % · Routes": P10.11 as planned (`_4.5.1` §6.1, its P10.11 row), built on B3's beat.
+- **The foundations are done:**
+  - B1 When: `G.time`, `setTime(axis, v, by)`, `timeChanged`, `D.wall.time`;
+  - B2 Where: the highlights and their zoom ruler;
+  - B3 The beat: `storyOf`, `storyPlan`, the two hosts.
+- **80 % · Routes** (P10.11) is done; see the merge plan's last items. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **This round is "80 % · Time"** in `_4.5.1` §6.1.1: `_4.8`'s **P10.T2** (time in the card) and **P10.T3** (the zoom into 1755 and the day), built to 80 % on B1's time model and B2's highlight component.
 - **Read first:**
-  - `_4.5.1_Route_Flexibility_And_Roadmap.md`: §6.1's P10.11 row and §6.1.1; Parallel Tracks (its row in the modes table) and the interruption table (the Butterfly, the stack);
-  - `_4.5_Wall_Experiences_Study.md`: T3 (themed routes), T4 (the link beat), T7 (a story route), T8 (resume), §5.4 (the example to play by hand);
-  - `_4.9_Storytelling_And_Reels_Study.md`: §5.1 (a beat's `link`, `teller`, `choice`), §5.9 S5 "A ship comes in, c. 1700", §6.2's P10.11 row, Q5's answer (the cameo voice);
-  - calls 178 and 190;
-  - the existing route code: `world/route-plan.js`, `wall-route.js`, `route-mine.js`, `route-resume.js`, `route-choices.js`, `route-lead.js`; and B3's `story-plan.js`, `story-show.js`, `story-editor.js`.
+  - `_4.8_Timeline_Study.md`:
+    - §2 what exists;
+    - A2, A3, A4, A5 (the axes);
+    - W4 (uses by time);
+    - C1-C4 (in the card);
+    - L1 (the time-of-day looks);
+    - J3, J4 (journeys);
+    - G1 (the sort);
+    - S1 (sound);
+    - §5 the framework (5.1 the data, 5.3 the readers, 5.7 the words, 5.8 the Editor);
+    - §6.2's P10.T2 and P10.T3 rows;
+  - calls 178 and 184 and 193 (Routes' questions, decided overnight);
+  - B1's `world/time-plan.js`, `time-control.js`, `time-wall.js`;
+  - B2's highlight and zoom ruler (in `time-control.js`);
+  - B3's `story-plan.js` (a beat's When).
 - **The 80 % rule (call 178 d):**
   - Build the main path to work, with good design and its wow in every look, and its Unity path named.
   - List the rest in the tracker under **"To 100 %"**.
   - Fix only reds that block this round.
-- **No paid media.** Voices: the Ryan · Duarte set, and the approved cameo voices (the Architect renders them after the round). No size or performance work.
+
+**Media (approved by the developer in call 178: up to 2 night drafts, about $0.27 in all):**
+- **Library first:** search the repo's media and free, open sources (Wikimedia Commons, public domain) for a night or dawn picture of Lisbon's riverfront or a night view usable as Night's painted part. Record what you searched.
+- **If nothing fits, make at most 2 draft takes** of the palace's night patch, in the painted tile style (cobalt on tin white at night, lanterns warm). Use the Nano Banana 2.1 model (~$0.034 a take) or Pro (~$0.134). Follow `hero/scripts/h6_images.py`'s pattern:
+  - write a new script `hero/scripts/t3_night.py`;
+  - write the ledger row BEFORE each call (`h4_lib.ledger_open` / `ledger_close`, `hero/COSTS.json`);
+  - read the key in-process only with `h4_lib.key` (never print a key, never write it to any file, page or log);
+  - spend no more than $0.27 in total.
+- Pick the take with the most wow; the Lab uses drafts only.
+- **Nothing else paid.** Only the Ryan · Duarte voice set is rendered (by the Architect). No size or performance work.
 
 **The PC:**
 - **One heavy process at a time:**
@@ -50,78 +72,87 @@ GATE: Lab.
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
 ### Build
-0. **B3's answers first (call 190):**
-   - **(a) The cameo's prop on the guide's head.**
-     - When a cameo speaks, the guide puts the prop on (a wig for Pombal, a captain's hat for S5's captain) and takes it off after; on the wall, in the reel and in the card.
-     - Props are look assets in Guide › 7.1 (the mascot's look), reusable by any cameo, attached to the model's head bone. Build them as $0 drafts (simple three.js shapes, or a small drawn sprite in 2D surfaces).
-     - Reduce Motion: the prop appears, no flourish.
-     - Unity name: `MascotProp` (an attachment on the head bone).
-   - **(b)** The caption on the wall stays above the action bar; beside the target is Unity's (already in "To 100 %").
-1. **The story route (S5 "A ship comes in, c. 1700", T7):**
-   - A route with Type: Story reads its links from its story's beats (`link: stopPlaceId`), never its own words (`_4.9` §5.1, P3).
-   - S5 as a 6.4 story (kind Imagined, "Tomé is made up. Everything he sees is real") with its stops (the river → the square → the palace → the Twin-tower church's bells → Castle Hill), its links (T4: the guide walks the ledge, the next marker pulses), the captain's cameo, and **the one dilemma** (F9 at the square: the cargo or the market, then they rejoin).
-   - Quick, Classic and Deep by the beats' tags; Fun and Expert; EN and PT.
-   - The ending: the callback ("Find Tomé's ship again on the river") and Fun's tell it back.
-   - Reached from Explore › Tours (as a route) and from the story's card surfaces (as a story); Fun's welcome may offer it as "the story tour".
-2. **The cameo voice (Q5, approved):**
-   - A cameo beat's `teller.voice: "other"` plays in the voice set's other voice: Sonia (EN) and Raquel (PT) for a woman's cameo; for a man's (Pombal, the captain), Ryan and Duarte lowered in pitch and pace (SSML, about −10 % pitch, −8 % rate).
-   - Register each cameo line with its voice and prosody, so the voicebench script and `render.py` can render it (extend them if needed, without rendering: the Architect renders after the round).
-   - Guide › 7.1 › Voice and guide: "The cameo voice" as a passive code declaration.
-3. **Themed routes (T3):** every wall topic with at least 3 places becomes a route ("Automatic · topic" in 6.1; Hide · Make it mine), ranked by onboarding's interests; at most 3 in the wall's welcome, the rest in Explore.
-4. **Written routes, topics and icon:** a route's topics (from 4.7) and its icon in 6.1; Make it mine copies an automatic route into an editable one.
-5. **Parallel Tracks:** starting another route during a route is a switch, the **Butterfly** prompt ("Switch to … ? Your place here is kept"); the paused route goes on **a stack**; Explore's row says Continue (stop n of m); resume follows `_4.5.1` §4.3's rules.
-6. **Explore's Games and Moments rows** (as planned in P10.11).
-7. **The Editor**, edited in place, no per-field override button:
-   - 6.1 › a route › Type: Story › Its story (a picker into 6.4); its links edited in the story;
-   - 6.4 › a beat's Link (before a stop) and Choice (at most one a story);
-   - 6.1's automatic topic routes; topics and icon;
-   - 7.1 › the props (a look asset list);
-   - count the clicks.
-8. **New guide lines** (S5's beats and links, the captain's cameo, the dilemma, the Butterfly, Continue, the themed routes' intros): EN and PT; warm, never "Now + name"; register them only.
+0. **Routes' answers first (call 193) and the print's finding:**
+   - **(b) A route held by any detour stays on the stack:** an open card, Ask or a scene holds the route instead of ending it; starting another route asks the Butterfly; Continue resumes at the cut stop. Extend `route-stack.js` and test it in its scene (`rt_butterfly`).
+   - **The wall's marker pills show over the Explore screen** (Routes' print, `p1011/cap/routes.png`: "The Domed church", "Castle Hill" above Explore's list). Explore covers the wall: hide them there.
+1. **The zoom into 1755 (A2, J3):** B2's highlight and zoom ruler become the full zoom.
+   - Add the ⌕ and the breadcrumb ("1755 › 1 November").
+   - The quake's parts at hours (09:30 All Saints' morning, 09:40 the ground shakes, 10:20 the river, noon the fires, 2 Nov the day after), each moving the wall's parts and uses.
+   - J3: the morning as a scene for Expert and Deep, its beats as B3's beats.
+   - The Solemn frame holds.
+2. **The day (A3, L1, W4):**
+   - The Day axis and its dial: dawn · morning (as painted) · dusk · night.
+   - Dusk is a stop; Dawn and Night are named looks in Library › 5.2, each a grade on the wall's copy plus its painted parts.
+     - Night has a floor, so the painting never goes below its own darkest blue, plus glows.
+     - Under 3 light changes a second; labels keep their plate.
+   - Night's painted part is the draft or the library picture.
+   - W4: uses cued Time and date carry a When on the Day axis (the lanterns at night, the carriage before 1755).
+3. **Lit like now and the year's round (A4, A5):**
+   - The visitor's real hour is an offer ("It's evening here too: see the city at dusk?"), with `sunPhase` and the Lab clock.
+   - 1 November's date-aware offer.
+   - Offers only, at the one pace.
+4. **Time in the card (C1-C4):**
+   - C1: the Timeline block joins the wall: the events' spans, the lit dot following the wall's time, See it on the wall.
+   - C2: Before and After from the stops (Two stops).
+   - C3: the card follows the wall's time: the In 1758 chip; When from the words.
+   - C4: the place's life line in Quick Facts.
+5. **Journeys and games (J4, G1):**
+   - J4: a tour step may move time (Go to a time); the tour's end goes home.
+   - G1: the sort's fly-back onto the time track.
+6. **Sound (S1):** the beds carry a When (dawn birds, night quiet, the quake's silence), from the existing beds only.
+7. **The Editor** (`_4.8` §5.8), edited in place, no per-field override button:
+   - 3.1 › The wall's time › the Day axis and its stops (each picks its look);
+   - a highlight's zoom stops as parts and uses;
+   - 5.2 › Dawn · Dusk · Night looks;
+   - 3.3.7's Timeline block › See it on the wall;
+   - a tour step's Go to a time.
+8. **New guide lines** (the zoom, the breadcrumb, the dial, the offers at dusk, night and 1 November, the card's In 1758, the life line): EN and PT; warm, never "Now + name"; register them only.
 
 ### Tests (each alone; the feature's tests)
-1. **A Node test** for the story route's plan and the stack, with MUTATE on each rule: the links come from the beats; Quick / Classic / Deep pick the stops; one choice at most; the stack pushes, pops and resumes at the cut stop; a themed route needs 3 places.
+1. **A Node test** for the zoom's stops, the Day axis, `sunPhase`, the night floor and the card's follow, with MUTATE on each rule.
 2. **Scenes, through the real controls:**
-   - **`rt_story`:** Explore › Tours › A ship comes in; the links walk the ledge; the captain's cameo with the hat on the guide's head;
-   - **`rt_choice`:** the dilemma at the square; each branch rejoins;
-   - **`rt_theme`:** a themed route from the topics, started from the welcome;
-   - **`rt_butterfly`:** start another route mid-route; the Butterfly; Continue from Explore at the cut stop;
-   - **`rt_prop`:** Pombal's wig on the guide's head in S1 (on the wall and in the reel);
-   - **`rt_editor`:** 6.1 Type: Story › Its story; 6.4's Link and Choice; the passive "Plays in" changes.
+   - **`tm_zoom`:** the highlight › the zoom › 09:40 › the breadcrumb back;
+   - **`tm_day`:** dawn to night on the dial; the night floor; the lanterns;
+   - **`tm_now`:** the Lab clock at a dusk hour; the offer;
+   - **`tm_card`:** a card opened at 1758 opens on 1758; See it moves the wall;
+   - **`tm_step`:** a tour step visits 1580 and comes back.
 3. **The feature file**, with MUTATE. Run the new file twice.
-   - These stay green alone: test14j, test14k, test14g, test8u, and the route files this round touches (name them).
-4. **The print `p1011\cap\routes.png`:**
-   - S5 on the wall (a link, the cameo with the hat, the dilemma), in Fun and Expert;
-   - Pombal's wig in S1;
-   - a themed route at the welcome; the Butterfly and Continue;
-   - the Editor's 6.1 Type: Story, 6.4's Link and Choice, 7.1's props;
+   - These stay green alone: test14f, test14g, test14j, test14k, test8u, and the files this round touches (name them).
+4. **The print `time\cap\time80.png`:**
+   - the zoom with its breadcrumb;
+   - dawn, dusk and night (the night draft);
+   - the card at 1758 with its life line;
+   - a tour step moving time;
+   - the offer at dusk;
+   - the Editor's Day axis and 5.2's looks;
    - the four looks, plus text L.
 
 **Out of this round:**
-- the shelf, the weave, the endings beyond S5's, the comic, myth or fact, S2 and S3 (80 % · Stories);
-- several phones and crowds beyond what exists;
-- rendering any voice (the Architect does it);
-- any paid media;
+- journeys, a day in 1700, the time loupe, What changed and the palace's model rising (P10.T4, "80 % · Play and extras");
+- Explore's era filters (L2, unless trivial);
+- B3's shelf and stories (80 % · Stories);
+- any paid media beyond the 2 drafts;
 - the FULL and core tiers;
 - Unity;
 - any size or performance work.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p1011\`.
+- Scratch folder: `...\scratchpad\time\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current, with its "To 100 %" list carried forward.
 - Send EDITOR_INDEX changes in the report.
+- Scan any new hero script for keys yourself before you finish (none may appear in a file).
 
-WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 0-2 and 5 with their tests and hand off 3, 4, 6-8 in the tracker). Order: 0, 1, 2, 5, 3, 4, 6, 7, 8, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 0-4 with their tests and hand off 5-8 in the tracker). Order: 0, 1, 2, 3, 4, 5, 6, 7, 8, then the tests.
 
 WHAT (acceptance):
-0. **A cameo puts its prop on the guide's head** (call 190).
-1. **S5 plays as a story route** whose links are its beats, with the captain's cameo and one dilemma, in three lengths, two audiences, two languages.
-2. **Cameo lines are registered with their voice,** ready for the Architect's render.
-3. **Themed routes appear from the topics,** at most 3 at the welcome.
-4. **A second route started mid-route is a Butterfly switch with a stack,** and Continue resumes at the cut stop.
-5. **The tests are green alone and the print is made.** The merge plan has "P10.11 done" (the next free number; re-read the file's end; the last is 190), and the tracker is current.
+0. **Any detour keeps a route on the stack, and Explore shows no wall pills** (call 193).
+1. **The quake zooms hour by hour,** with a breadcrumb back to the years.
+2. **The day turns from dawn to night** on the dial, with a painted night and its floor, and uses that follow the hour.
+3. **The visitor's own hour and the date are offers.**
+4. **The card follows the wall's time** (C1-C4), and a tour step can move time.
+5. **The tests are green alone and the print is made.** The merge plan has "Time 80 % done" (the next free number; re-read the file's end; the last is 193), and the tracker is current, including what was spent on drafts.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
@@ -129,10 +160,11 @@ Send ONE final report:
 - the prints;
 - the reds;
 - the counts;
+- the media (searched, made, spent);
 - the EDITOR_INDEX changes;
 - the decisions;
 - the questions (each one says what the feature does first);
-- the new lines (with the cameo lines and their voices listed apart);
+- the new lines;
 - the "To 100 %" list;
 - anything open;
 - the time;
