@@ -1,436 +1,1617 @@
 {
- "test8f.js": {
-  "pass": 35,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 89
+ "_meta": {
+  "round": "P10.13",
+  "date": "2026-11-29",
+  "from": "the FULL tier (p1013/full/full.json, 11:40-16:34) with each file rerun alone after the fixes (p1013/rr) in its place",
+  "files": 188,
+  "red": 62
  },
- "test8g.js": {
-  "pass": 24,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 43
- },
- "test8h.js": {
-  "pass": 43,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 64
- },
- "test8i.js": {
-  "pass": 14,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 44
- },
- "test8j.js": {
-  "pass": 19,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 70
- },
- "test8k.js": {
+ "test10a.js": {
   "pass": 29,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 77
+  "s": 134
  },
- "test8l.js": {
-  "pass": 31,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 101
- },
- "test8m.js": {
-  "pass": 19,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 23
- },
- "test8n.js": {
-  "pass": 20,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 57
- },
- "test8o.js": {
-  "pass": 24,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 36
- },
- "test8p.js": {
-  "pass": 15,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 23
- },
- "test8q.js": {
-  "pass": 14,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 34
- },
- "test8r.js": {
-  "pass": 12,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 27
- },
- "test8s.js": {
+ "test10b.js": {
   "pass": 17,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 39
- },
- "test8t.js": {
-  "pass": 36,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 37
- },
- "test8u.js": {
-  "pass": 23,
   "fail": 0,
   "failed": [],
   "crashed": "",
   "s": 50
  },
- "test8v.js": {
-  "pass": 16,
+ "test10c.js": {
+  "pass": 10,
   "fail": 0,
   "failed": [],
   "crashed": "",
   "s": 25
  },
- "test8w.js": {
-  "pass": 18,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 54
- },
- "test8x.js": {
+ "test10d.js": {
   "pass": 33,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 67
+  "s": 24
  },
- "test8z.js": {
-  "pass": 6,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 46
- },
- "test9a.js": {
-  "pass": 13,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 30
- },
- "test9b.js": {
-  "pass": 9,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 70
- },
- "test9c.js": {
-  "pass": 29,
+ "test10e.js": {
+  "pass": 22,
   "fail": 0,
   "failed": [],
   "crashed": "",
   "s": 36
  },
- "test9da.js": {
-  "pass": 67,
+ "test10f.js": {
+  "pass": 9,
+  "fail": 2,
+  "failed": [
+   "[list] the page, assets/ (26 files: the pictures, the Lisbon 1755 panorama, the five models and their thumbnails, merge P5.1's stand-in",
+   "D 1"
+  ],
+  "crashed": "",
+  "s": 37
+ },
+ "test10g.js": {
+  "pass": 43,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 221
+  "s": 0,
+  "rerun": "node (alone, P10.13)"
  },
- "test9db.js": {
-  "pass": 8,
+ "test10h.js": {
+  "pass": 19,
+  "fail": 2,
+  "failed": [
+   "[knobs] Glass = Solid: Main AR's search field (a glass panel) with no blur, its glass the look's own (0.78 under Premium: merge plan ca",
+   "D 1"
+  ],
+  "crashed": "",
+  "s": 43
+ },
+ "test10i.js": {
+  "pass": 20,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 224
+  "s": 0,
+  "rerun": "node (alone, P10.13)"
  },
- "test9dc.js": {
-  "pass": 2,
+ "test10j.js": {
+  "pass": 21,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 142
+  "s": 42
  },
- "test9e.js": {
-  "pass": 48,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 76
- },
- "test9ea.js": {
-  "pass": 12,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 293
- },
- "test9f.js": {
-  "pass": 61,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 204
- },
- "test9g.js": {
-  "pass": 46,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 138
- },
- "test9h.js": {
-  "pass": 40,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 133
- },
- "test9i.js": {
-  "pass": 40,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 188
- },
- "test9ja.js": {
-  "pass": 50,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 155
- },
- "test9jb.js": {
-  "pass": 3,
+ "test10k.js": {
+  "pass": 16,
   "fail": 0,
   "failed": [],
   "crashed": "",
   "s": 46
  },
- "test9k.js": {
-  "pass": 51,
+ "test10l.js": {
+  "pass": 23,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 166
+  "s": 0
  },
- "test9l.js": {
-  "pass": 48,
-  "fail": 0,
-  "failed": [],
+ "test10m.js": {
+  "pass": 8,
+  "fail": 5,
+  "failed": [
+   "[every] Sonia · Raquel is offered to visitors, so Settings › The guide can pick it (not offered: 1228 of 2732 lines · not offered to vi",
+   "[every] The phone's voice (a real tap): every speaker on the device, the answer included (one setting changes every speaker)  {\"step\":n",
+   "[keep] Pause and Play (real taps): the same recorded audio holds, then plays on from where it was (Sonia · Raquel)  {\"a0\":[\"recorded\",\"",
+   "[keep] 10 s back (a real tap): the tour goes back to the step and word 10 s earlier, its clip seeked to that word, still recorded in So",
+   "[keep] Back to the game (asking during a game, then Back): the step's line goes on recorded in Sonia · Raquel from its word, its clip a"
+  ],
   "crashed": "",
-  "s": 100
+  "s": 63
  },
- "test9m.js": {
-  "pass": 32,
-  "fail": 0,
-  "failed": [],
+ "test10n.js": {
+  "pass": 10,
+  "fail": 2,
+  "failed": [
+   "[offer] every voice offered to visitors covers every line in every language (and the phone's voice is offered)  [[\"azure-ryan-duarte\",2",
+   "[composed] the live lines are listed with how they speak and their owner: the answers (guide/ask), the points in view (world/camera-ask"
+  ],
   "crashed": "",
-  "s": 79
+  "s": 24
  },
- "test9n.js": {
+ "test10o.js": {
   "pass": 37,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 56
+  "s": 0
  },
- "test9o.js": {
-  "pass": 60,
-  "fail": 0,
-  "failed": [],
+ "test10p.js": {
+  "pass": 21,
+  "fail": 1,
+  "failed": [
+   "[locale] Ready for visitors: English and Portuguese Ready (every word, a voice at 100 %, their packs)  [\"Ready for visitors: Ready for "
+  ],
   "crashed": "",
-  "s": 143
+  "s": 52
  },
- "test9p.js": {
-  "pass": 60,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 238
- },
- "test9q.js": {
-  "pass": 48,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 149
- },
- "test9qs.js": {
-  "pass": 15,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 207
- },
- "test9r.js": {
-  "pass": 28,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 41
- },
- "test9s.js": {
-  "pass": 56,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 309
- },
- "test9sb.js": {
-  "pass": 37,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 292
- },
- "test9sc.js": {
-  "pass": 110,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 251
- },
- "test9sd.js": {
-  "pass": 38,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 120
- },
- "test9se.js": {
+ "test10q.js": {
   "pass": 12,
+  "fail": 1,
+  "failed": [
+   "[editor] Voice and guide holds its rows in order, the music under the voice  [\"The voice\",\"Visitor may change it\",\"Offered to visitors\",\"Coverage\",\"Speaking now\",\"Speeds\",\"Speed\",\"Visitor may change it\",\"A line with no recording\",\"The cameo voice\",\"Voice in this browser\",\"Spoken answer\",\"Voice of th"
+  ],
+  "crashed": "",
+  "s": 38,
+  "rerun": "g3 (alone, P10.13)"
+ },
+ "test10r.js": {
+  "pass": 18,
+  "fail": 2,
+  "failed": [
+   "[asked] no module decides by itself what \"reduced\" means: no reduceMotion() call outside the service  [\"world\\\\geo-rise.js: 1\",\"world\\\\",
+   "D 1 (test10r)"
+  ],
+  "crashed": "",
+  "s": 0
+ },
+ "test10s.js": {
+  "pass": 18,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 92
+  "s": 37
  },
- "test9sf.js": {
-  "pass": 2,
+ "test10t.js": {
+  "pass": 7,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 212
+  "s": 0
  },
- "test9sg.js": {
-  "pass": 2,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 206
- },
- "test9t.js": {
-  "pass": 50,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 184
- },
- "test9u.js": {
-  "pass": 19,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 199
- },
- "test9ub.js": {
+ "test10u.js": {
   "pass": 5,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 147
+  "s": 70
  },
- "test9v.js": {
-  "pass": 28,
+ "test10v.js": {
+  "pass": 9,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 306
+  "s": 64
  },
- "test9w.js": {
-  "pass": 31,
+ "test10w.js": {
+  "pass": 6,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 195
+  "s": 32
  },
- "test9x.js": {
-  "pass": 27,
+ "test10x.js": {
+  "pass": 40,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 128
+  "s": 44,
+  "rerun": "g4 (alone, P10.13)"
  },
- "test9y.js": {
-  "pass": 32,
+ "test10y.js": {
+  "pass": 37,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 81
+  "s": 60,
+  "rerun": "g4 (alone, P10.13)"
  },
- "test9z.js": {
-  "pass": 22,
+ "test10z.js": {
+  "pass": 10,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 127
+  "s": 105
  },
- "test10a.js": {
-  "pass": 28,
+ "test11a.js": {
+  "pass": 16,
+  "fail": 2,
+  "failed": [
+   "[media] every block picture of the demo card (20: every kind) is drawn by the Media frame, none with a radius of its own (the frame's 1",
+   "D 1"
+  ],
+  "crashed": "",
+  "s": 111
+ },
+ "test11b.js": {
+  "pass": 11,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 154
+  "s": 362
  },
- "test11w.js": {
-  "pass": 28,
+ "test11c.js": {
+  "pass": 6,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 202
+ },
+ "test11d.js": {
+  "pass": 5,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 230
+ },
+ "test11e.js": {
+  "pass": 19,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 99
+ },
+ "test11f.js": {
+  "pass": 12,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 118
+ },
+ "test11g.js": {
+  "pass": 6,
   "fail": 0,
   "failed": [],
   "crashed": "",
   "s": 33
  },
- "test11x.js": {
-  "pass": 29,
+ "test11h.js": {
+  "pass": 16,
+  "fail": 2,
+  "failed": [
+   "[art] play.js's DATA region holds the props' palette PROP_ART (17 colours) and builds AZPROPS from it: no colour outside the palette, e",
+   "D 1"
+  ],
+  "crashed": "",
+  "s": 52
+ },
+ "test11i.js": {
+  "pass": 24,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 61
+  "s": 67
+ },
+ "test11j.js": {
+  "pass": 12,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 76
+ },
+ "test11k.js": {
+  "pass": 47,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0,
+  "rerun": "node (alone, P10.13)"
+ },
+ "test11l.js": {
+  "pass": 5,
+  "fail": 2,
+  "failed": [
+   "[same] every one of the 48 combinations of today's options signs exactly as the base (card, demo, story, gallery, the theme classes, th",
+   "[one] ...each put back: all 48 combinations sign as before again  [\"premium|light|expert|quick|en\",\"premium|light|expert|quick|pt\",\"pre"
+  ],
+  "crashed": "",
+  "s": 59
+ },
+ "test11m.js": {
+  "pass": 31,
+  "fail": 4,
+  "failed": [
+   "[words] EN: \"Settings\", the groups in W's order (Who's exploring?, How long do you have?, Style, Light or dark, Text size, Language, Re",
+   "[words] PT: \"Definições\", Quem explora?, Quanto tempo tem?, Algo de que goste?, Estilo, Claro ou escuro, Tamanho do texto, Idioma, Redu",
+   "[names] no \"look|\", \"Appearance\", appearance_, a word key time_ or profileBar left in src/  [\"world\\\\time-loupe.js /\\\\btime_/\"]",
+   "D 3  (55 s)"
+  ],
+  "crashed": "",
+  "s": 64
+ },
+ "test11n.js": {
+  "pass": 28,
+  "fail": 4,
+  "failed": [
+   "[warn] the bar counts it: \"⚠ 1 empty\"  \"⚠ 123 empty\"",
+   "[warn] the list names the cell by its field and options: \"Card layout and top band › Top band\", \"Premium · Light\"  \"[[\\\"Card layout and",
+   "[warn] filling it (Glass, a real click) takes the ⚠ and the count away, and the phone shows the cell's Glass band  {\"band2\":\"ts-topbar ",
+   "D 3  (97 s)"
+  ],
+  "crashed": "",
+  "s": 106
+ },
+ "test11o.js": {
+  "pass": 16,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 37
+ },
+ "test11p.js": {
+  "pass": 22,
+  "fail": 7,
+  "failed": [
+   "[words] Fun reads Family's words at HEAD, field by field (EN, 42 fields, the raw text)  [[\"g:g3\",\"Want to see the palace as it really w",
+   "[words] Fun reads Family's words at HEAD, field by field (PT, 42 fields, the raw text)  [[\"g:g3\",\"Quer ver o paço como era de verdade? ",
+   "[words] Expert reads Expert's words at HEAD, field by field (EN, 42 fields, as read)  [[\"g:g3\",\"Want to see the palace as it really was",
+   "[words] ...Expert's raw text differs only by the glossary's mark on its second paragraph (EN)  [\"r:r4\",\"g:g3\"]",
+   "[words] Expert reads Expert's words at HEAD, field by field (PT, 42 fields, as read)  [[\"g:g3\",\"Quer ver o paço como era de verdade? Es",
+   "[words] ...Expert's raw text differs only by the glossary's mark on its second paragraph (PT)  [\"r:r4\",\"g:g3\"]",
+   "D 6  (41 s)"
+  ],
+  "crashed": "",
+  "s": 42
+ },
+ "test11q.js": {
+  "pass": 14,
+  "fail": 1,
+  "failed": [
+   "crashed: locator.click: Timeout 30000ms exceeded."
+  ],
+  "crashed": "",
+  "s": 52
+ },
+ "test11r.js": {
+  "pass": 23,
+  "fail": 6,
+  "failed": [
+   "[same] Expert · EN reads exactly what it read at HEAD (42 words, as read)  [[\"g:g3\",\"Want to see the palace as it really was? This draw",
+   "[same] Expert · PT reads exactly what it read at HEAD (42 words, as read)  [[\"g:g3\",\"Quer ver o paço como era de verdade? Este desenho ",
+   "[same] Fun · EN reads exactly what it read at HEAD (42 words, the raw text)  [[\"g:g3\",\"Want to see the palace as it really was? This dr",
+   "[same] Fun · PT reads exactly what it read at HEAD (42 words, the raw text)  [[\"g:g3\",\"Quer ver o paço como era de verdade? Este desenh",
+   "[none] no D.words.ov, setOv, ovMap, ovState, hashOf or OV_BASE left in src/, and no \"|| x.en\" fallback  [\"world/route-themes.js /\\\\|\\\\|",
+   "D 5  (31 s)"
+  ],
+  "crashed": "",
+  "s": 41
+ },
+ "test11s.js": {
+  "pass": 5,
+  "fail": 10,
+  "failed": [
+   "[same] each of the 6 combinations (Expert / Fun x Quick / Classic / Deep) shows the base: the card's blocks and story rows, the tour's ",
+   "[same] an older config migrates on load: Fun's hidden quiz and row become their tags (Expert only), a skipped step Never, hidden and sk",
+   "[same] ...and the phone shows what HEAD showed with that config, for each of the 6 combinations  [[\"expert|quick\",[[\"blocks\",[\"b:b_guid",
+   "[tags] blocks, story rows, steps and places carry one tag shape ({len, aud}, known values, no old store); the shipped steps as tags (g5",
+   "[tags] a new block (a real click on + Add block › Timeline) has no tags and is shown for every audience and visit length  [11,\"timeline",
+   "[tags] one reader for every kind: a block, a story row, a step and a place tagged Deep only · Fun are shown for fun|deep alone  [\"fun|d",
+   "[tags] ...and the phone follows it for each kind (the block on the card, the row in the story, the step in the tour, the place's pin an",
+   "[edit] the block's own foldout holds the tags: Visit length From Quick* · From Classic · Deep only · Never, Audiences Expert* · Fun*  [",
+   "[edit] a real click on Fun lets it go: the block is tagged Expert only, and the Fun phone hides it at once  \"{\\\"imp\\\":2,\\\"aud\\\":[\\\"expe",
+   "[edit] one Undo puts it back: no tags, the Fun phone shows the quiz"
+  ],
+  "crashed": "",
+  "s": 156
+ },
+ "test11t.js": {
+  "pass": 29,
+  "fail": 6,
+  "failed": [
+   "[same] Simulate a visit: each of the 6 combinations (Expert / Fun x Quick / Classic / Deep) gives every scripted visitor its HEAD timel",
+   "[same] every guidance word Expert and Fun hear, in EN and PT, is the HEAD word (each item's lines in turn, a returning visit's, a point",
+   "[same] ...and with it the 6 timelines and every word are the base's  [[[\"expert|quick\",[[\"plan\",\"{\\\"cap\\\":2,\\\"budget\\\":1,\\\"len\\\":\\\"quic",
+   "[pace] ...the two neighbouring combinations' timelines are the base's (Fun · Classic, Expert · Quick; the 6 are [same]'s)  [[\"expert|qu",
+   "[ratio] ...the two neighbouring combinations' timelines are the base's (Expert · Quick, Fun · Classic; the 6 are [same]'s)  [[\"expert|q",
+   "[tags] a tip's Only if holds its Shown: Visit length From Quick* · From Classic · Deep only · Never, Audiences Expert* · Fun*  [\"Shown*"
+  ],
+  "crashed": "",
+  "s": 474
+ },
+ "test11u.js": {
+  "pass": 14,
+  "fail": 4,
+  "failed": [
+   "[varies] → on its slider with the bar on Quick (a real key) writes Quick's cell (4) only and marks the row, on Classic too; its tooltip",
+   "[varies] The pace marks itself from its path (no hand-passed kVaries left); The ratio passes its 6 paths: one mark each, the ratio's to",
+   "[cost] on every tab \"varies\" takes at most 10 % of the draw (or 2 ms), its placing pass at most 10 % (or 5 ms)  [\"app 22.7 / 0.52 / 5.1",
+   "D 3  (108 s)"
+  ],
+  "crashed": "",
+  "s": 118
+ },
+ "test11v.js": {
+  "pass": 4,
+  "fail": 5,
+  "failed": [
+   "[build] tools/effects_check.js passes on the tree (every look declares Calm, Reduced, a still and a cost; the wall within its budget)  ",
+   "[build] a look without Calm (Rise) fails the check, named  \"\"",
+   "[build] a wall over its budget fails the check (the declared budget 25 lowered to 2: every use on the wall, the places included, over i",
+   "[library] Looks by kind lists every kind (18), each with its looks counted and, when it lives elsewhere, its home  [\"Card motions · Ent",
+   "(error) locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded."
+  ],
+  "crashed": "",
+  "s": 57
+ },
+ "test11w.js": {
+  "pass": 27,
+  "fail": 2,
+  "failed": [
+   "[regress] the six Wall Life templates are on the wall, each at least once, and P9.3's hosts (video, flow, layers; calls 114-115)  [\"agent\",\"agent\",\"agent\",\"agent\",\"flat\",\"flow\",\"glow\",\"guest\",\"hinged\",\"hinged\",\"layers\",\"particles\",\"repaint\",\"repaint\",\"repaint\",\"sound\",\"sound\",\"video\"]",
+   "D 1 (41 s)"
+  ],
+  "crashed": "",
+  "s": 61,
+  "rerun": "g1 (alone, P10.13)"
+ },
+ "test11x.js": {
+  "pass": 29,
+  "fail": 2,
+  "failed": [
+   "[explore] without the camera Explore is home: Places, Tours and Games (the hunt), no Moments; its search suggests the place (the sections step aside), no Ask row (it needs the camera); no wall drawn  [[\"explore\",[\"place\",\"stories\",\"tour\",\"games\"],false],[[\"ribeira_palace\"],false,true]]",
+   "D 1 (90 s)"
+  ],
+  "crashed": "",
+  "s": 96,
+  "rerun": "g1 (alone, P10.13)"
  },
  "test11y.js": {
   "pass": 30,
   "fail": 0,
   "failed": [],
   "crashed": "",
-  "s": 109
+  "s": 160
+ },
+ "test11z.js": {
+  "pass": 19,
+  "fail": 2,
+  "failed": [
+   "[sound] ...each switch shows only while App › 1.4 uses its channel (both Off: none; Reduce motion always)  [true,false,true]",
+   "D 1 (52 s)"
+  ],
+  "crashed": "",
+  "s": 63
+ },
+ "test12a.js": {
+  "pass": 10,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 90
+ },
+ "test12b.js": {
+  "pass": 18,
+  "fail": 4,
+  "failed": [
+   "[ready] the tree: the published build refuses the records made for the prototype only (exit 1), each named, and nothing else (call 117 ",
+   "[ready] with them taken out (a copy) the published build passes (exit 0, \"0 not ready\")  \"FAIL media: Sound · the river at the quay (20",
+   "[records] every use names a record by media:<id> and it resolves, a wall host with no approved take yet (media \"\", P9.3) aside (87 uses",
+   "D 3"
+  ],
+  "crashed": "",
+  "s": 129
+ },
+ "test12c.js": {
+  "pass": 22,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 121
+ },
+ "test12d.js": {
+  "pass": 11,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 101
+ },
+ "test12e.js": {
+  "pass": 8,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 178
+ },
+ "test12f.js": {
+  "pass": 18,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 144
+ },
+ "test12g.js": {
+  "pass": 20,
+  "fail": 1,
+  "failed": [
+   "[inplace] 3.3.7's Story foldout holds its Shown row: Deep only (a real click) and the bar's Quick dim its line with the reason and leav"
+  ],
+  "crashed": "",
+  "s": 64
+ },
+ "test12h.js": {
+  "pass": 14,
+  "fail": 1,
+  "failed": [
+   "[stage] the card at Half on the palace: the wall's 3D and its Reconstruction label are on the phone and reach into the hero's top band,"
+  ],
+  "crashed": "",
+  "s": 57
+ },
+ "test12i.js": {
+  "pass": 13,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 133
+ },
+ "test12j.js": {
+  "pass": 8,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 400
+ },
+ "test12k.js": {
+  "pass": 24,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 85
+ },
+ "test12l.js": {
+  "pass": 14,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 48
+ },
+ "test12m.js": {
+  "pass": 16,
+  "fail": 1,
+  "failed": [
+   "[clips] the page asks celebrate at its six hooks (the games' quiz, Guess the year, Find it, the treasure, a Request done by the visitor"
+  ],
+  "crashed": "",
+  "s": 66
+ },
+ "test12n.js": {
+  "pass": 23,
+  "fail": 2,
+  "failed": [
+   "[request] a real click on the flip card completes the step, by the visitor; celebrate is decided  {\"done\":\"\",\"cel\":[]}",
+   "[request] then the tour goes on (the next step runs)  {\"i\":2,\"on\":true}"
+  ],
+  "crashed": "",
+  "s": 202,
+  "rerun": "g3 (alone, P10.13)"
+ },
+ "test12o.js": {
+  "pass": 9,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test12p.js": {
+  "pass": 25,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 131
+ },
+ "test12q.js": {
+  "pass": 26,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 343
+ },
+ "test12r.js": {
+  "pass": 11,
+  "fail": 2,
+  "failed": [
+   "[scenes] the hand-test scenes pass from Ask Azu's console (tw_spot, tw_flip, and test12q's tw_onwall, tw_word)  [[\"tw_spot\",false,\"the spotlight or the balloon's fixes are not all there (As is, tram)\"]]",
+   "D 1"
+  ],
+  "crashed": "",
+  "s": 110,
+  "rerun": "g3 (alone, P10.13)"
+ },
+ "test12s.js": {
+  "pass": 11,
+  "fail": 3,
+  "failed": [
+   "[proto] every record made from the CC BY-SA photos is for the prototype only; the Lab's stage names none, the shipped stage each one in",
+   "[credits] the photos' credit on every record made from them; the credits page lists it once, for the approved records (never the Draft ",
+   "D 2"
+  ],
+  "crashed": "",
+  "s": 0
+ },
+ "test12t.js": {
+  "pass": 20,
+  "fail": 3,
+  "failed": [
+   "[flow] the use's Plays line says its code look plays (no file yet)  \"PlaysPlays: The quay, living (Gemini Omni, a draft: take 2, finish",
+   "[authoring] 5.7: the providers with key found yes / no (never a key) and the prices' date, each kind's default generator, the palette's",
+   "D 2 (106 s)"
+  ],
+  "crashed": "",
+  "s": 107
+ },
+ "test12u.js": {
+  "pass": 13,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0,
+  "rerun": "node (alone, P10.13)"
+ },
+ "test12v.js": {
+  "pass": 22,
+  "fail": 2,
+  "failed": [
+   "[end] the last stop's end line is the route's end; the balloon becomes What next?; the route is over  {\"ended\":false,\"en\":[false,\"To close, may I bring the whole wall to life for you? About 45 seconds.\"]}",
+   "D 1 (85 s)"
+  ],
+  "crashed": "",
+  "s": 86,
+  "rerun": "g1 (alone, P10.13)"
+ },
+ "test12w.js": {
+  "pass": 27,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test12x.js": {
+  "pass": 1,
+  "fail": 3,
+  "failed": [
+   "[scene] the console's wt_flex passes: the start in the middle is not left, then right  {\"ok\":false,\"note\":\"the start in the middle is not left, then right\",\"answer\":{\"here\":13.886718749999998,\"start\":{\"order\":[\"ribeira_palace\",\"twin_tower_church\",\"domed_church\",\"arched_gate\"],\"why\":\"ends by the show",
+   "crashed: page.evaluate: TypeError: Cannot read properties of null (reading 'state')",
+   "D 2 (29 s)"
+  ],
+  "crashed": "",
+  "s": 29,
+  "rerun": "g1 (alone, P10.13)"
+ },
+ "test12y.js": {
+  "pass": 9,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test12z.js": {
+  "pass": 2,
+  "fail": 3,
+  "failed": [
+   "[strip] Settings › Wall mini-map Off (a real click): no strip during a route; Auto: the strip, folded, its beads and You as marks  {\"offC\":true,\"s0\":[\"off\",false],\"s1\":[\"off\",false,0]}",
+   "[strip] the Mini's Rest (a real click): the strip opens by itself; a real click on its band's right end glides the photo there  {\"restB\":false,\"r0\":[false,0.6338435913705585],\"r1\":0.6338435913705585}",
+   "crashed: page.evaluate: TypeError: Cannot read properties of null (reading 'phase')"
+  ],
+  "crashed": "",
+  "s": 77,
+  "rerun": "g1 (alone, P10.13)"
+ },
+ "test13a.js": {
+  "pass": 14,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test13b.js": {
+  "pass": 9,
+  "fail": 1,
+  "failed": [
+   "[scene] the console's wt_lead passes: no offer after 16 s on the palace  {\"ok\":false,\"note\":\"no offer after 16 s on the palace\"}"
+  ],
+  "crashed": "",
+  "s": 137,
+  "rerun": "g1 (alone, P10.13)"
+ },
+ "test13c.js": {
+  "pass": 9,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test13d.js": {
+  "pass": 10,
+  "fail": 4,
+  "failed": [
+   "[wake] Start the app: the wall wakes (the row 13.7 % brighter in its light), a tap skips to the doors; Take the tour · its minutes, Play, Watch the wall, Just look around; guidance quiet, no Opening message  {\"wk0\":true,\"lit\":13.7,\"skip\":true,\"dk\":[\"tour\",\"play\",\"watch\",\"look\",\"route:theme:architect",
+   "[doors] Play: games come soon and the doors stay; Watch the wall: the chrome steps back, a tap brings it back; Just look around: the doors go, nothing plays  {\"pl\":[\"The wall's games are on their way and will be ready soon. In the meantime, the tour is a fine place to begin.\",\"tour,play,watch,look,r",
+   "[ambient] 6.0 The ambient offer Off: none in 13 s; On with Look for 6 s typed: the offer after about 6 s (11.1 s)  {\"aOff\":true,\"none\":true,\"sv\":[true,6],\"came\":false,\"secs\":11.112}",
+   "[marks] an offer by Azu over the wall (the ambient offer) is an avoid box: Wall Life fades out under it (the tram's yellow block)  {\"n\":0,\"came\":false}"
+  ],
+  "crashed": "",
+  "s": 162,
+  "rerun": "g1 (alone, P10.13)"
+ },
+ "test13e.js": {
+  "pass": 20,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test13f.js": {
+  "pass": 14,
+  "fail": 1,
+  "failed": [
+   "[marks] the welcome: the palace's name label keeps off Azu at home (no overlap); the three smaller doors are tonal buttons, no dots  {\""
+  ],
+  "crashed": "",
+  "s": 99
+ },
+ "test13g.js": {
+  "pass": 16,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test13h.js": {
+  "pass": 9,
+  "fail": 3,
+  "failed": [
+   "[roles] Exploring together? Yes (a real click) sets the visitor's answer; With a family Off: no roles offered; Roles: offered, and the Reader's psst is the carriage's line for the grown-up  {\"ask\":false,\"tg\":[false,true],\"noOffer\":true,\"offAsk\":true,\"off2\":true,\"ps\":true,\"pt\":[\"Psst…For the grown-up",
+   "[editor] 6.2: the three games first (round P10.7 adds the rally and the sort after them); the quest's five clues in order with For the grown-up; Lost things (a real click) drafts them, one Undo step; 6.0: the snap and With a family; 1.3: Ask Exploring together  {\"ed1\":[[\"game:hunt\",\"game:puzzle\",\"ga",
+   "[marks] text L, Premium light: the palace's label had no spot beside Azu, so Azu stepped aside and the label is free; the smaller doors keep a hairline edge; Expert's ladder plays no Knock and none is registered (0)  {\"mk\":{\"over\":0,\"swap\":false,\"edge\":\"rgb(111, 102, 90) 0px 0px 0px 1px inset\"},\"vx\""
+  ],
+  "crashed": "",
+  "s": 211,
+  "rerun": "g4 (alone, P10.13)"
+ },
+ "test13i.js": {
+  "pass": 13,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test13j.js": {
+  "pass": 0,
+  "fail": 1,
+  "failed": [
+   "[scene] the console's wt_rally passes: no question came after the second stop's telling (or one came at the first)  {\"ok\":false,\"note\":\"no question came after the second stop's telling (or one came at the first)\"}"
+  ],
+  "crashed": "Node.js v22.19.0",
+  "s": 76,
+  "rerun": "g4 (alone, P10.13)"
+ },
+ "test13k.js": {
+  "pass": 11,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test13l.js": {
+  "pass": 11,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 58
+ },
+ "test13m.js": {
+  "pass": 10,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test13n.js": {
+  "pass": 10,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 59
+ },
+ "test13o.js": {
+  "pass": 11,
+  "fail": 11,
+  "failed": [
+   "[m3] M3 on the Lab's data gives the study's table: the hearts (the ships on the wall, each card's first block), the wow blocks and game",
+   "[ref] the wall tour on the Lab's wall (12 s a link, Ryan): the minimum 2.0, Quick 4.8, Normal 6.2, Deep 7.2 min  [1.9,4.7,6.2,7.2]",
+   "[notch] 27 notches, one block each: Quick at 10, Normal at 20, Deep at 26  [28,{\"quick\":10,\"classic\":21,\"deep\":27}]",
+   "[notch] every step one block, the time never going down; one block less from Quick (4.6: the Domed church's quiz out), one more (4.9: t",
+   "[notch] the scene grows with the level the notch sits in: 20 s below Normal, 40 s once every 6 is in (Normal 6.2 against the notch unde",
+   "[order] at Quick each stop keeps its references' blocks (the study's §5.4): the gate s2 + its quiz, the palace g1 g2 g4 g6 g7 g9, the c",
+   "[list] My list (the palace, the Twin-tower church, the Domed church; the real length's walks): 1.2 / 3.7 / 4.8 / 5.8 min  [1.1,3.6,4.8,",
+   "[bar] the wall tour without the Domed church (the place bar): Normal 5.1 min (Quick 3.9, Deep 5.9)  [5.1,3.8,5.9]",
+   "[real] the 12 places to come (9-20) on the real wall: the minimum 13.7, Quick 57.7, Normal 76.6, Deep 90.0 min, 79 notches  [12.1,56.1,",
+   "[real] \"only 30 more minutes\" at place 8: the places to come refilled to 30.1 min (the notch under it is 28.2); places 10 and 14 keep t",
+   "[real] other targets for the same 12 places (the study's table: the notch at or under each): 20 min 18.5, 45 min 44.0, 60 min 59.5 (Qui"
+  ],
+  "crashed": "",
+  "s": 0
+ },
+ "test13p.js": {
+  "pass": 7,
+  "fail": 4,
+  "failed": [
+   "[scene] the console's vt_rank passes: Choose shows no Depth question  {\"ok\":false,\"note\":\"Choose shows no Depth question\"}",
+   "[times] the place's passive times: shortest · Quick · Normal · Deep, its level \"1 · Hub\", its interests; g8 from 5 to 2 (two real clicks) and Quick grows  [\"This place tells: shortest 12 s · Quick 1 min 44 · Normal 2 min 29 · Deep 3 min 01 · its level 1 · HubInterests: Architecture · Daily life · Po",
+   "[times] 6.1: the route's three real times (Quick about 5 min · Normal 6 · Deep 8), its notches (31 steps from 2.0 min to the plan Deep, Quick at 10, Normal at 20, Deep at 30) and its checks  \"Plays atQuick about 5 min · Normal 7 · Deep 9 (English · Expert · Ryan · Duarte (Azure) · 1×)? || The notche",
+   "[words] the levels' real minutes 5 / 6 / 8; \"Normal\" for Classic (EN and PT, the scope bar's option and the Editor's name); the dimension \"Depth\"; Azu's 3 Depth lines x Fun and Expert x EN and PT registered  [{\"quick\":5,\"classic\":7,\"deep\":9},\"Normal\",\"Normal\",\"Normal\",\"Depth\",\"Normal\",12]"
+  ],
+  "crashed": "",
+  "s": 42,
+  "rerun": "g1 (alone, P10.13)"
+ },
+ "test13q.js": {
+  "pass": 9,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test13r.js": {
+  "pass": 14,
+  "fail": 2,
+  "failed": [
+   "[depth] a real click on Deep at the start sets the Depth and Azu says its line aloud (“”)  [\"classic\",\"\",\"Deep it is: every story, and every little extra I know.\"]",
+   "D 1"
+  ],
+  "crashed": "",
+  "s": 57,
+  "rerun": "g1 (alone, P10.13)"
+ },
+ "test13s.js": {
+  "pass": 9,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test13t.js": {
+  "pass": 16,
+  "fail": 3,
+  "failed": [
+   "[scene] the console's fs_go passes: Go did not start Your route in the plan's order with its start line (Your route is ready, in the shortest walk I could find. We begin with the Ribeira Palace. Keep one question in mind as we walk: why isn't the great palace by the river there anymore? By the end, ",
+   "[scene] the console's vt_left passes: past the time picked Azu said nothing  {\"ok\":false,\"note\":\"past the time picked Azu said nothing\"}",
+   "[editor] 6.1 holds the read-only item \"Your own route (the visitor's)\" with its rows and no setting, the list still counts its routes; 6.0 › Routes says \"The visitor's time\"  {\"item\":true,\"rows\":[\"Made fromMy li\",\"Its rulesplann\",\"Who leadsthe g\",\"Make it mineon\",\"Make it a rout\"],\"segs\":0,\"counted\""
+  ],
+  "crashed": "",
+  "s": 116,
+  "rerun": "g4 (alone, P10.13)"
+ },
+ "test13u.js": {
+  "pass": 16,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 2,
+  "rerun": "node (alone, P10.13)"
+ },
+ "test13v.js": {
+  "pass": 16,
+  "fail": 1,
+  "failed": [
+   "[scene] the console's fs_explore passes: without the camera Explore is not home in the merged order (explore: place,stories,tour,games)  {\"ok\":false,\"note\":\"without the camera Explore is not home in the merged order (explore: place,stories,tour,games)\"}"
+  ],
+  "crashed": "",
+  "s": 88,
+  "rerun": "g4 (alone, P10.13)"
+ },
+ "test13w.js": {
+  "pass": 36,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test13x.js": {
+  "pass": 12,
+  "fail": 1,
+  "failed": [
+   "[medals] 6.2 › Medals: eleven in place; Lost in 1755 \"earnable: 2 of 2\"; How many 3 (a real pick): its check names the count over its places; Undo: 2  {\"m0\":[12,\"Lost in 1755 · See 2 places · 1755 fate: Lost · earnable: 2 of 2 places\"],\"m1\":[\"Lost in 1755 · See 3 places · 1755 fate: Lost · earnable:"
+  ],
+  "crashed": "",
+  "s": 62,
+  "rerun": "g4 (alone, P10.13)"
+ },
+ "test13y.js": {
+  "pass": 11,
+  "fail": 3,
+  "failed": [
+   "[scene] the console's ask_quiz passes: the route did not go on to its choices after the answer  {\"ok\":false,\"note\":\"the route did not go on to its choices after the answer\"}",
+   "[scene] the console's ask_pace passes: no ambient offer when the twin church was held at 3:00 (held: true)  {\"ok\":false,\"note\":\"no ambient offer when the twin church was held at 3:00 (held: true)\"}",
+   "[scene] the console's sg_fun passes: no suggestion when the twin church was held again after its tour (held: true; the gap)  {\"ok\":false,\"note\":\"no suggestion when the twin church was held again after its tour (held: true; the gap)\"}"
+  ],
+  "crashed": "",
+  "s": 127,
+  "rerun": "g1 (alone, P10.13)"
+ },
+ "test13z.js": {
+  "pass": 24,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0,
+  "rerun": "g4 (alone, P10.13)"
+ },
+ "test14a.js": {
+  "pass": 17,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 137,
+  "rerun": "g2 (alone, P10.13)"
+ },
+ "test14b.js": {
+  "pass": 21,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test14c.js": {
+  "pass": 10,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 199,
+  "rerun": "g2 (alone, P10.13)"
+ },
+ "test14d.js": {
+  "pass": 15,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test14e.js": {
+  "pass": 11,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 108
+ },
+ "test14f.js": {
+  "pass": 21,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test14g.js": {
+  "pass": 12,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 120,
+  "rerun": "g4 (alone, P10.13)"
+ },
+ "test14h.js": {
+  "pass": 10,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 1
+ },
+ "test14i.js": {
+  "pass": 13,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 110,
+  "rerun": "g4 (alone, P10.13)"
+ },
+ "test14j.js": {
+  "pass": 8,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test14k.js": {
+  "pass": 8,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 101,
+  "rerun": "g4 (alone, P10.13)"
+ },
+ "test14l.js": {
+  "pass": 8,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test14m.js": {
+  "pass": 8,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 120
+ },
+ "test14n.js": {
+  "pass": 12,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test14o.js": {
+  "pass": 11,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 126
+ },
+ "test14p.js": {
+  "pass": 7,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test14q.js": {
+  "pass": 8,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 251
+ },
+ "test14r.js": {
+  "pass": 7,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test14s.js": {
+  "pass": 9,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 102
+ },
+ "test14t.js": {
+  "pass": 16,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0
+ },
+ "test14u.js": {
+  "pass": 8,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 116,
+  "rerun": "g4 (alone, P10.13)"
+ },
+ "test14v.js": {
+  "pass": 5,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0,
+  "rerun": "g6 (alone, P10.13)"
+ },
+ "test14w.js": {
+  "pass": 5,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0,
+  "rerun": "g5 (alone, P10.13)"
+ },
+ "test14x.js": {
+  "pass": 5,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0,
+  "rerun": "g5 (alone, P10.13)"
+ },
+ "test14y.js": {
+  "pass": 5,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 0,
+  "rerun": "g5 (alone, P10.13)"
+ },
+ "test8f.js": {
+  "pass": 35,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 83
+ },
+ "test8g.js": {
+  "pass": 24,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 45
+ },
+ "test8h.js": {
+  "pass": 43,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 68
+ },
+ "test8i.js": {
+  "pass": 14,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 40
+ },
+ "test8j.js": {
+  "pass": 18,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 52
+ },
+ "test8k.js": {
+  "pass": 29,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 70
+ },
+ "test8l.js": {
+  "pass": 25,
+  "fail": 3,
+  "failed": [
+   "Editor: App › 1.1 Profiles holds the audiences' definitions, 1.3 Screens Who's exploring (its words) and Audience in Settings; Detail Card › 6 · See it as after Card Controls",
+   "A tap on Fun in the block's Shown leaves Fun out (the block tagged Expert only)",
+   "...a second tap brings Fun back (no tags: everyone)"
+  ],
+  "crashed": "Node.js v22.19.0",
+  "s": 97,
+  "rerun": "g3 (alone, P10.13)"
+ },
+ "test8m.js": {
+  "pass": 19,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 33
+ },
+ "test8n.js": {
+  "pass": 19,
+  "fail": 1,
+  "failed": [
+   "...a shorter window: the same 844 px phone, its frame scaled to fit its column (P10.2 part 10: the column's room, not the window less 48)  [844,844,730]"
+  ],
+  "crashed": "",
+  "s": 47,
+  "rerun": "g3 (alone, P10.13)"
+ },
+ "test8o.js": {
+  "pass": 23,
+  "fail": 1,
+  "failed": [
+   "A suggested question: asked, in the conversation (Full), with its answer"
+  ],
+  "crashed": "",
+  "s": 31,
+  "rerun": "g3 (alone, P10.13)"
+ },
+ "test8p.js": {
+  "pass": 12,
+  "fail": 3,
+  "failed": [
+   "A route: numbered pins (1, 2, 3…) left to right, and the list  [\"I can't see any point of the wall right now. Point the phone at the tiles.\",[]]",
+   "With the model: it gets the view as text (no photo), lights points and draws the route with its tools  [\"Here you go.\",0,0,true]",
+   "Editor: Ask about the view in What the visitor sees, after Answers from (round 14), its rows, the wall's points and its words"
+  ],
+  "crashed": "",
+  "s": 19,
+  "rerun": "g3 (alone, P10.13)"
+ },
+ "test8q.js": {
+  "pass": 14,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 62
+ },
+ "test8r.js": {
+  "pass": 12,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 21
+ },
+ "test8s.js": {
+  "pass": 6,
+  "fail": 0,
+  "failed": [],
+  "crashed": "eeded\u001b[22m\r\n\u001b[2m       - done scrolling\u001b[22m\r\n\u001b[2m       - element is outside of the viewport\u001b[22m\r\n\u001b[2m     - retrying click action\u001b[22m\r\n\u001b[2m       - waiting 500ms\u001b[22m\r\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\r\n\r\n    at C:\\Users\\franc\\Desktop\\TileStories\\proj_guides\\_4.2_TileStories_Lab\\lab_src\\tests\\test8s.js:37:112 {\r\n  name: 'TimeoutError'\r\n}\r\n\r\nNode.js v22.19.0\r\n",
+  "s": 54
+ },
+ "test8t.js": {
+  "pass": 36,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 49,
+  "rerun": "g4 (alone, P10.13)"
+ },
+ "test8u.js": {
+  "pass": 23,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 70
+ },
+ "test8v.js": {
+  "pass": 17,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 34
+ },
+ "test8w.js": {
+  "pass": 17,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 57
+ },
+ "test8x.js": {
+  "pass": 32,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 88
+ },
+ "test8z.js": {
+  "pass": 6,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 44
+ },
+ "test9a.js": {
+  "pass": 13,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 47
+ },
+ "test9b.js": {
+  "pass": 8,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 76
+ },
+ "test9c.js": {
+  "pass": 29,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 41
+ },
+ "test9da.js": {
+  "pass": 57,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 219,
+  "rerun": "g4 (alone, P10.13)"
+ },
+ "test9db.js": {
+  "pass": 7,
+  "fail": 1,
+  "failed": [
+   "The self-test fails a row of the Guide tab with no demo (NO DEMO, counted as bad)  [[\"@D.wall.routes.0.icon NO DEMO\",\"@D.guide.noDemoRo"
+  ],
+  "crashed": "",
+  "s": 292
+ },
+ "test9dc.js": {
+  "pass": 2,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 98
+ },
+ "test9dd.js": {
+  "pass": 16,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 147,
+  "rerun": "g2 (alone, P10.13)"
+ },
+ "test9e.js": {
+  "pass": 48,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 107
+ },
+ "test9ea.js": {
+  "pass": 10,
+  "fail": 2,
+  "failed": [
+   "...it holds every former 6 · Guide row: 132 before, 134 now, the same rows (and the 12 foldouts)  {\"missing\":[],\"extra\":[\"Props|\",\"The ",
+   "The self-test fails a row of the Guide tab with no demo (NO DEMO)  [\"exp @D.wall.routes.0.icon NO DEMO\",\"guide @D.guidance.noDemoRow NO"
+  ],
+  "crashed": "",
+  "s": 100
+ },
+ "test9f.js": {
+  "pass": 60,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 301
+ },
+ "test9g.js": {
+  "pass": 46,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 187,
+  "rerun": "g3 (alone, P10.13)"
+ },
+ "test9h.js": {
+  "pass": 40,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 204,
+  "rerun": "g4 (alone, P10.13)"
+ },
+ "test9i.js": {
+  "pass": 31,
+  "fail": 2,
+  "failed": [
+   "[ratio] Overall › Talkativeness › The ratio: a 3 × 2 table (App, Content, Fun at the start and at the end); 45 typed (real keys) in App at the start writes Expert · Classic's cell only; App's read-back says 45 %, its line starts at 45  [\"{\\\"audience:expert|length:quick\\\":60,\\\"audience:expert|length:",
+   "[x10] The pace's own demo: a tip, then the ×10 countdown of the pace in force (Expert · Classic: a tip at most every 50 s), then the next tip  [\"×10 · a tip at most every 50 s (Expert · Normal)\",\"×10 · the pace: 47 s\"]"
+  ],
+  "crashed": "",
+  "s": 236,
+  "rerun": "g3 (alone, P10.13)"
+ },
+ "test9ja.js": {
+  "pass": 29,
+  "fail": 0,
+  "failed": [],
+  "crashed": "ded\u001b[22m\r\n\u001b[2m       - done scrolling\u001b[22m\r\n\u001b[2m       - element is outside of the viewport\u001b[22m\r\n\u001b[2m     - retrying click action\u001b[22m\r\n\u001b[2m       - waiting 500ms\u001b[22m\r\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\r\n\r\n    at C:\\Users\\franc\\Desktop\\TileStories\\proj_guides\\_4.2_TileStories_Lab\\lab_src\\tests\\test9ja.js:160:107 {\r\n  name: 'TimeoutError'\r\n}\r\n\r\nNode.js v22.19.0\r\n",
+  "s": 131
+ },
+ "test9jb.js": {
+  "pass": 3,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 270
+ },
+ "test9k.js": {
+  "pass": 51,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 227
+ },
+ "test9l.js": {
+  "pass": 48,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 106
+ },
+ "test9m.js": {
+  "pass": 32,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 100,
+  "rerun": "g4 (alone, P10.13)"
+ },
+ "test9n.js": {
+  "pass": 34,
+  "fail": 3,
+  "failed": [
+   "[every tab] The self-test's NO DEMO check walks every tab and finds no row without a demo (rows with a key: {\"app\":170,\"global\":411,\"pl",
+   "[every tab] A row's demo taken away (Card Controls, a block's option, Guide › Preview & Test, a marker's block) or a row added with non",
+   "A change's demo starts within one frame of the change (as soon as the change's own handlers end: under 17 ms after) and rings 60 ms lat"
+  ],
+  "crashed": "",
+  "s": 93
+ },
+ "test9o.js": {
+  "pass": 60,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 149
+ },
+ "test9p.js": {
+  "pass": 59,
+  "fail": 2,
+  "failed": [
+   "…the question answered, \"Back to our story.\" and the next step",
+   "Draft with AI (sampleFn stubbed, a real click): the draft from the step's own text, marked AI draft, not reviewed (it never plays)  [\"How long did the kings live by the river?\",3,\"ai\",false,true,true,false,false]"
+  ],
+  "crashed": "",
+  "s": 287,
+  "rerun": "g3 (alone, P10.13)"
+ },
+ "test9q.js": {
+  "pass": 41,
+  "fail": 7,
+  "failed": [
+   "The word suggestions from the tour's own text, best first, with count and span: EN \"palace: 2 times in steps 4-5\", PT \"palácio: 2 times in steps 7-8\" (g6-g7, where both audiences say it twice: call 48 b); each rule it bends named (the demo tour's short span)  [\"palace: 3 times in steps 4-5 (0:25)\",[",
+   "The slips' matcher: the word, its possessive and plural; never a near word (\"place\"); the demo's words said 2 times in their spans  [[true,true,true,false],3,2]",
+   "A tap on Azu before the word (a real click): a false alarm, “Nope!” for 1 s, no voice of its own; pokes are off (no poke), the story goes on  [0,false,0,true]",
+   "[window] The slip's window from the word time: the word's start to its end + 2.5 s  [2852.9411764705883,352.94117647058823,\"palace\",4721]",
+   "Previous (a real tap): the sentence again lights the same slip; a tap in its new window never counts it twice  [2,2,1,1,1]",
+   "The result at the seam after the span: “I said it 2 times. You caught 1!”  [\"I said it 3 times. You caught 1!\",{\"word\":\"palace\",\"caught\":1,\"n\":3,\"falses\":2}]",
+   "Specific Marker › Guide script: the word per language with its suggestions (count and span), a Reviewed tick each, the find's line  [true,false,true,2,true]"
+  ],
+  "crashed": "",
+  "s": 155,
+  "rerun": "g3 (alone, P10.13)"
+ },
+ "test9qs.js": {
+  "pass": 15,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 251
+ },
+ "test9r.js": {
+  "pass": 28,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 61
+ },
+ "test9s.js": {
+  "pass": 56,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 314,
+  "rerun": "g2 (alone, P10.13)"
+ },
+ "test9sb.js": {
+  "pass": 37,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 289
+ },
+ "test9sc.js": {
+  "pass": 110,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 293
+ },
+ "test9sd.js": {
+  "pass": 38,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 141
+ },
+ "test9se.js": {
+  "pass": 12,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 106
+ },
+ "test9sf.js": {
+  "pass": 2,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 272
+ },
+ "test9sg.js": {
+  "pass": 2,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 252
+ },
+ "test9t.js": {
+  "pass": 43,
+  "fail": 8,
+  "failed": [
+   "[teaser] Ribeira, From the card (the Guide tab's own row): step 0 is the teaser at the hero, two sentences at most, the point's name, the minutes it says, EN and PT  {\"before\":{\"src\":\"written\",\"n\":12,\"first\":\"g0\",\"min\":3},\"src\":\"card\",\"en\":\"The Ribeira Palace: for about 250 years the kings of Portug",
+   "[minutes] the minutes computed from the words at the voice's speed: tourMinutes() = the test's own sum, said by the teaser and the hero's button (the written tour said 3)  {\"min\":2,\"test\":3,\"secs\":136,\"hero\":\"▶ Start the guide · 2 min\"}",
+   "[intro] [links] every step's intro line from its kind's set (the words the Editor edits), at its step's start, never twice in a tour, the name in at most two, under 20 words; a leading line goes on into the block's own words (its caption, its date kept); none of the robot links (\"Now the story.\", \"F",
+   "[short] a tour under 2 minutes is a short tour, from 2 up its minutes (the test's own sum, EN and PT): the teaser (\"… a short tour: …\" / \"… uma visita curta: …\", else \"… a tour of about N minutes: …\"), the hero's button (\"· short\" / \"· curta\", else \"· N min\"), the invitation (\"A short tour of the To",
+   "[length] the ✦ menu's Start the tour and the Guide block's line say the tour's length as the hero's button and the invitation do (\"Start the tour · short\", \"Narrated tour · short · …\"; from 2 minutes \"· 2 min\"; the written tour keeps its 3), the four points, EN and PT  [[\"painting:en\",\"Start the tou",
+   "[article] the Portuguese names carry their article: the hero (\"O Terreiro do Paço\", \"O Paço da Ribeira\") and the marker as written, the teaser starting with it; mid-sentence lower case and joined to its preposition: the real invitation about the square in the middle \"Uma visita curta ao Terreiro do ",
+   "[one fact] one fact left has its own line (One fact) and is said as a sentence: the Torreão \"Keep this one in mind: it was lost on 1 November 1755.\" / \"Guarde este facto na memória: foi perdido a 1 de novembro de 1755.\"; the square \"…: it was laid out around 1500, with the palace.\"; the Tagus \"…: in",
+   "D 7"
+  ],
+  "crashed": "",
+  "s": 264,
+  "rerun": "g3 (alone, P10.13)"
+ },
+ "test9u.js": {
+  "pass": 17,
+  "fail": 2,
+  "failed": [
+   "[deep] each step's deep part is the words its rule left out: the Torreão's text its further sentence (\"In the paintings of the river front…\"), each gallery its pictures' own captions after a lead of its set (round 17b: \"Swipe through and you'll find the square with the palace…, then …\"), EN and PT; ",
+   "[minutes] the tour's length is the short version's (tourMinutes = the short lines' own sum, the hero's \"· short\"); the Editor's step list shows both lengths and each deep part under its step  {\"min\":1,\"short\":1,\"ln\":{\"note\":\"The tour made from the Torreão's card: 8 steps, a short tour (under 2 minut"
+  ],
+  "crashed": "",
+  "s": 218,
+  "rerun": "g3 (alone, P10.13)"
+ },
+ "test9ub.js": {
+  "pass": 5,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 205
+ },
+ "test9v.js": {
+  "pass": 26,
+  "fail": 3,
+  "failed": [
+   "[panel] light: at most 34 % of 844 px (287 px), above the bottom bar, inside the phone, no sideways scroll, every target 44 px, its words 4.5:1  {\"h\":286.953125,\"bot\":768,\"nav\":768,\"l\":0,\"r\":390,\"sx\":0,\"px\":0,\"n\":13,\"nt\":8,\"bad\":[{\"el\":\"ts-chip ts-chip--selected-tint ts-chip--check-on ts-chip--filte",
+   "[panel] dark: at most 34 % of 844 px (287 px), above the bottom bar, inside the phone, no sideways scroll, every target 44 px, its words 4.5:1  {\"h\":286.953125,\"bot\":768,\"nav\":768,\"l\":0,\"r\":390,\"sx\":0,\"px\":0,\"n\":13,\"nt\":8,\"bad\":[{\"el\":\"ts-chip ts-chip--selected-tint ts-chip--check-on ts-chip--filter",
+   "D 2"
+  ],
+  "crashed": "",
+  "s": 270,
+  "rerun": "g3 (alone, P10.13)"
+ },
+ "test9w.js": {
+  "pass": 30,
+  "fail": 2,
+  "failed": [
+   "[pause] Guess the year during Ask: its clock and its 8 s still (the test's readings 1.5 s apart), the slider unmoved by a real drag, the chip 44 px, no scroll, no restart  {\"c0\":682.3999999761581,\"c1\":682.3999999761581,\"left0\":17327.900000035763,\"left1\":17327.900000035763,\"v0\":1550,\"v1\":1550,\"ch\":46",
+   "D 1"
+  ],
+  "crashed": "",
+  "s": 230,
+  "rerun": "g3 (alone, P10.13)"
+ },
+ "test9x.js": {
+  "pass": 28,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 199,
+  "rerun": "g4 (alone, P10.13)"
+ },
+ "test9y.js": {
+  "pass": 32,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 94
+ },
+ "test9z.js": {
+  "pass": 21,
+  "fail": 2,
+  "failed": [
+   "[seek] forward 10 s (a real tap) lands 10 s on along the tour's timeline, in the next step, the time shown there; back 10 s lands back in the step before  {\"prep\":{\"i\":2,\"at\":17.688,\"len\":4.425,\"k\":3},\"s0\":{\"i\":2,\"el\":19.923},\"s1\":{\"i\":3,\"to\":{\"j\":3,\"k\":22,\"by\":10,\"t\":29.923,\"from\":19.923},\"el\":29.6",
+   "D 1"
+  ],
+  "crashed": "",
+  "s": 121,
+  "rerun": "g3 (alone, P10.13)"
  }
 }

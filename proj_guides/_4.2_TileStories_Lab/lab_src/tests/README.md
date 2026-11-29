@@ -1264,3 +1264,13 @@ What each test file in this folder checks, by the modules it covers. How to run 
   `tests/test14u.js` (about 5 min) presses the developer's and the visitor's controls: the console's `tm_loupe`, `tm_journey`, `tm_dayshow`,
   `tm_guess`, `tm_ask`, `mp_two`; [stamp] the postcard's postmark (MUTATE: loupe, journey, day, guess, ask, two, stamp). Moved: test8u (the
   console's scenes counted with this round's 6).
+- **P10.13 · The whole prototype fits together: the matrix pass** (`world/matrix-scenes.js`, `tests/mxlib.js`, round P10.13, calls 115, 178, 205):
+  one console scene a row (`mx_*`: every route, game and moment, each started by its own control) played through 14 columns (the four looks;
+  Fun, Classic, Expert; Quick, Calm, Reduce Motion; text L; a detour and back: the Butterfly for a route, Ask about the view for a game, a
+  place tapped for a moment; time moved; two phones); each cell works, breaks or n/a with its reason, and a `MATRIX` line per row (the
+  table of `_4.11` §7). `tests/test14v.js` (about 4 min): the routes (mx_tour, mx_topic, mx_story_route, mx_mine); `tests/test14w.js`
+  (about 4 min): mx_hunt, mx_rally, mx_puzzle, mx_quest; `tests/test14x.js` (about 4 min): mx_sort, mx_guess, mx_pairs, mx_today;
+  `tests/test14y.js` (about 3 min): mx_acts, mx_day (with item 204's check: the show drives the day's looks, Night with its floor), mx_reel,
+  mx_shelf (MUTATE: shown, every row's part reported outside the phone). Stale expectations updated in the same round (each says the call
+  that changed it): test8t (set_time), test9da, test9m, test9h (the wall's moments in the ✦ menu), test10g, test10i, test11k (pipe), test12u
+  (the routes' record), test13j (6.2's list, call 205), test13u (two mutations on one line), test14g (Time's foldouts).

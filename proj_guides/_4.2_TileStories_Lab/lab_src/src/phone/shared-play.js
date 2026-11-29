@@ -18,7 +18,10 @@ function spChannel(){if(SP.ch||typeof BroadcastChannel!=="function")return SP.ch
 /* send: cleaned to its kind's fields, never while applying a message received (no echo) */
 function spSend(m){if(!spOn()||SP.apply)return;var c=sessionClean(Object.assign({phone:SP.phone},m));if(!c||!spChannel())return;SP.ch.postMessage(c);SP.log.push({out:c.kind,what:c.what||"",at:Date.now()})}
 /* the host's state for a joiner: its clock and its route */
-function spState(){var TS=timeState(),R=ui.route;return{kind:"state",years:TS.years,day:TS.day,zoom:TS.zoom,route:R?{id:R.id,order:(R.state&&R.state.order||R.stops||[]).slice(),at:Math.max(0,R.i),phase:R.phase}:null}}
+function spState(){var TS=timeState(),R=ui.route;return{kind:"state",years:TS.years,day:TS.day,zoom:TS.zoom,route:R?{id:R.id,order:(R.state&&R.state.order||R.stops||[]).slice(),at:Math.max(0,R.i),phase:R.phase}:spStoryRoute()}}
+/* (P10.13, the seam with the story route: a story route plays as a story, G.story with its route, never ui.route; its state is sent as a
+   route's is: its stops' places in order, the stop it is at) */
+function spStoryRoute(){var s=G.story,r=s&&s.route?rtRoute(s.route):null;if(!r)return null;return{id:r.id,order:srStops(r,lengthNow()).map(function(x){return x.place}),at:Math.max(0,s.stop||0),phase:"story"}}
 /* receive: apply what the other phone did, as that phone's (by "session"), without sending it back */
 function spReceive(m){m=sessionClean(m);if(!m||m.phone===SP.phone)return;SP.peers[m.phone]=Date.now();SP.log.push({in:m.kind,what:m.what||"",at:Date.now()});SP.apply=true;try{
     if(m.kind==="hello"&&!LAB.joiner){SP.apply=false;spSend(spState());return}
@@ -46,6 +49,7 @@ on("scene.play",function(s){if(s&&s.sc)spSend({kind:"event",what:s.sc.kind?"show
 on("scene.end",function(s){if(s&&s.sc)spSend({kind:"event",what:s.sc.kind?"show_end":"scene_end",id:s.sc.kind?s.sc.moment:s.sc.id})});
 on("tl.found",function(id){if(!id||!spOn())return;var r=sessionFind(SP.finds,id,SP.phone);SP.finds=r.finds;if(r.ticked)spSend({kind:"event",what:"find",id:id})});
 on("route.stop",function(){var R=ui.route;if(R)spSend({kind:"route",id:R.id,order:(R.state&&R.state.order||R.stops||[]).slice(),at:Math.max(0,R.i),phase:R.phase})});
+["story.started","story.stop"].forEach(function(n){on(n,function(){var x=spStoryRoute();if(x)spSend(Object.assign({kind:"route"},x))})});
 /* Lab only: the joining frame's handle for the host page's scene (mp_two): its state, read across the frame (the modules' names are not
    the frame's window's) */
 if(LAB.joiner)window.labPhone2={state:function(){return{years:timeState().years,scene:G.scene?(G.scene.sc.moment||G.scene.sc.id):"",found:ui.tl&&ui.tl.game?ui.tl.game.found.slice():[],finds:JSON.parse(JSON.stringify(SP.finds)),

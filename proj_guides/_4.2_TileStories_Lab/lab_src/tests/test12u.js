@@ -28,7 +28,7 @@ load('world/route-plan.js', s => {
   if (MUT.includes('imp')) { s = s.replace('return x.imp-y.imp||', 'return '); console.log('MUTATION: the importance ignored by the fill') }
   return s });
 // the route record as world/wall-route.js declares it (its first line of data; the rest of the module needs the page)
-const wr = fs.readFileSync(path.join(SRC, 'world/wall-route.js'), 'utf8'), recLine = (wr.match(/^D\.wall\.routes=.*$/m) || [''])[0];
+const wr = fs.readFileSync(path.join(SRC, 'world/wall-route.js'), 'utf8'), recLine = (wr.match(/^D\.wall\.routes=[\s\S]*?\];/m) || [''])[0];   /* P10.13: since P10.11 the records span two lines (ship_route) */
 vm.runInContext(recLine, cx);
 const run = s => vm.runInContext(s, cx);
 const POINTS = ['painting', 'torreao', 'square', 'river'], known = c => POINTS.indexOf(c) >= 0;

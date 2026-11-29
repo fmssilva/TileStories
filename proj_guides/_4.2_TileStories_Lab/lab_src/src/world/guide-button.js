@@ -53,9 +53,13 @@ function gbBand(){cardFoot()}
 seenLabel({label:function(){return ph.querySelector(".gbtn:not(.tour) .gb-lab")},live:function(){return D.guide.gbFold&&D.guide.gbIcon!=="word"&&ui.view==="main"&&ui.stop!=="peek"},
   done:function(){return G.gb.folded},add:function(ms){return G.gb.shown+=ms},fold:function(){G.gb.folded=true;var l=ph.querySelector(".gbtn:not(.tour) .gb-lab");if(l)l.classList.add("fold")}});
 /* the menu just above the ✦ and Azu, on their side */
+var GB_NOTCH=47,GB_MENU_MIN=160;
 function placeNear(d){var w=ph.querySelector(".gbtn-wrap");if(!w)return;var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,r=w.getBoundingClientRect();
   d.style.bottom=Math.round((pr.bottom-r.top)/q+8)+"px";if(D.guide.gbSide==="right"){d.style.right=Math.round((pr.right-r.right)/q)+"px";d.style.left="auto"}else{d.style.left=Math.round((r.left-pr.left)/q)+"px";d.style.right="auto"}
   /* the menu stays inside the phone's side margins: aligned to a ✦ near the edge (the wall's corner), its 224 px could run past it */
+  /* (P10.13: every domain offers its row here (time, the map, the games, the moments, stories): on the wall the menu can grow past the
+     phone's top; it keeps to the room above the ✦, under the notch (47 px), and scrolls inside it) */
+  var room=Math.floor((r.top-pr.top)/q-8-GB_NOTCH);d.style.maxHeight=Math.max(GB_MENU_MIN,room)+"px";d.style.overflowY="auto";
   var m=parseFloat(themeVar("--ts-space-2"))||8,W=ph.offsetWidth,x=d.offsetLeft,dw=d.offsetWidth;if(x+dw>W-m){d.style.left=Math.max(m,W-m-dw)+"px";d.style.right="auto"}else if(x<m){d.style.left=m+"px";d.style.right="auto"}}
 /* ----- the ✦'s menu: Start (or Resume) the tour, Ask by typing or talking, Ask about the view (on the wall), How does this work? (Guide ›
    Guidance › How to use the card, In the ✦ menu: on the card it walks the card, on the wall one bubble says how the wall works), Things to

@@ -59,13 +59,14 @@ const url = labUrl('#probe');
   const m1 = await R(menuItems);
   await fresh(); await p.locator('#ph .gbtn').click(); await W(200);
   const m2 = await R(menuItems);
+  // (P10.13: the wall's ✦ menu also offers the wall's moments since P10.8-P10.9 and Play and extras (mo:*, on purpose: calls 174, 203); they are left out here)
   ok('The ✦ menu has Things to try (real clicks): on the card Start the tour, Ask, How does this work?, Things to try, Guide settings; on the wall Ask about the view too; 44 px items',
-    m1[0] === 'tour,ask,how,try,settings' && m2[0] === 'tour,ask,view,how,try,settings' && m1[1].concat(m2[1]).every(h => h >= 44), [m1, m2]);
+    m1[0] === 'tour,ask,how,try,settings' && String(m2[0]).replace(/,mo:\w+/g, '') === 'tour,ask,view,how,try,settings' && m1[1].concat(m2[1]).every(h => h >= 44), [m1, m2]);
   await R('D.guidance.tryMenu=false;setOverlay("menu",false);fabLayer();setOverlay("menu",true);fabLayer()');
   const m3 = await R(menuItems);
   await R('setOverlay("menu",false);fabLayer();setOverlay("settings",true);renderPhone(false)'); await p.locator('#ph .vset .vtry').click(); await W(200);
   const m4 = await R(`[!!ph.querySelector(".gdtry"),!overlayOn("settings"),${rowsNow}.length]`);
-  ok('Things to try Hidden: not in the ✦ menu; Settings › The guide › Things to try › still opens it (a real click), Settings closed', m3[0] === 'tour,ask,view,how,settings' && m4[0] && m4[1] && m4[2] === 8, [m3, m4]);
+  ok('Things to try Hidden: not in the ✦ menu; Settings › The guide › Things to try › still opens it (a real click), Settings closed', String(m3[0]).replace(/,mo:\w+/g, '') === 'tour,ask,view,how,settings' && m4[0] && m4[1] && m4[2] === 8, [m3, m4]);
 
   lap('before 3');
   // ---------- 3. the sheet: the rows, the count, the ticks, the all-done line; 44 px, contrast, nothing over its words ----------

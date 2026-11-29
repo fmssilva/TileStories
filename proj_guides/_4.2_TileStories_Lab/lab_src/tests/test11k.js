@@ -23,7 +23,7 @@ const LAB = path.join(__dirname, '..');
 let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
 const D = { theme: { knobs: [{ knob: 'style', option: 'premium' }, { knob: 'style', option: 'playful' }, { knob: 'accent', option: 'heritage' }], modes: [{ key: 'light' }, { key: 'dark' }] },
   wall: { langs: { list: [{ code: 'en' }, { code: 'pt' }] }, theme: {} }, app: { audiences: { expert: {}, fun: {} }, times: { quick: {}, classic: {}, deep: {} }, theme: {} }, t: {} };
-const cx = { D, P: {}, ui: {}, LAB: {}, console };
+const cx = { D, P: {}, ui: {}, LAB: {}, pipe(n, v) { return v }, console };
 vm.createContext(cx);
 /* core/scope.js declares the content's words from the element kinds' fields (core/catalogues.js FIELDS): none here */
 cx.FIELDS = {};

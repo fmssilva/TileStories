@@ -121,5 +121,7 @@ edPart("wall:questions",function(){var qs=D.wall.questions||[];return fo("wall:q
         row("Shown",pseg(Q+".shown",["all","fun","expert","never"],["Every visitor","Fun only","Expert only","Never"]),"Who is asked it.")+
         refRow("Asked by","the quiz rally",'data-wqgo="rally"',"Open Experiences › 6.2 ›","The rally reads the bank in place: its places, how many per visit length, along a route or as a finale.")},3)});
   return h},2)});
-ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-wqgo]");if(!b)return;e.stopPropagation();e.preventDefault();var g=D.wall.games.filter(function(x){return x.kind==="rally"})[0];if(!g)return;
+/* the way to a game that asks the bank (the rally; since P10.13 Guess the year, data-wqgo its game's id), or back to the bank (data-wqbank) */
+ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-wqgo]");if(!b)return;e.stopPropagation();e.preventDefault();if(b.dataset.wqbank){edGoNode("3.1|wall:questions");return}
+  var g=D.wall.games.filter(function(x){return x.id===b.dataset.wqgo})[0]||D.wall.games.filter(function(x){return x.kind==="rally"})[0];if(!g)return;
   ui.game=g.id;ui.tab="exp";ui.op["n:6.2"]=true;ui.op["game:"+g.id]=true;renderEditor()},true);

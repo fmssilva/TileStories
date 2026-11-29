@@ -24,7 +24,7 @@ function tlScene(){return(D.wall.scenes||[]).filter(function(x){return x.id==="q
 function tlCur(){var A=axisOf("years");return A.stops[timeStop(A,timeState().years)].id}
 function tlStops(){return loupeStops(tlScene(),tlCur())}
 /* open it at the screen's middle on the author's stop; o {game: "changed" | "stayed" | "" (Fun: What changed at once), x, y} */
-function tlOpen(o){o=o||{};if(!tlOn())return false;if(ui.tc)tcHide();var W=ph.offsetWidth,H=ph.offsetHeight,c=loupeCircle(o.x!=null?o.x:W/2,o.y!=null?o.y:H*0.46,W,H,audienceNow());
+function tlOpen(o){o=o||{};if(!tlOn())return false;if(ui.tc)tcHide();if(overlayOn("ask"))setOverlay("ask",false);/* (P10.13, item 204: the glass never opens under Ask's panel) */var W=ph.offsetWidth,H=ph.offsetHeight,c=loupeCircle(o.x!=null?o.x:W/2,o.y!=null?o.y:H*0.46,W,H,audienceNow());
   ui.tl={x:c.x,y:c.y,r:c.r,stop:loupeStopPick(tlStops(),o.stop||D.wall.time.loupe.stop),game:null,said:{},t0:performance.now()};setTimeout(tlModels,0);
   var g=o.game!=null?o.game:audienceNow()==="fun"?"changed":"";if(g)tlGame(g);else tlSay("tl_open_line");tlDraw();worldKick();emit("tl.opened",ui.tl.stop);return true}
 function tlClose(){var el=ph.querySelector(".tlp");if(el)el.remove();ui.tl=null;worldKick();tlModels();emit("tl.closed")}

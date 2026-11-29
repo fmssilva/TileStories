@@ -242,3 +242,5 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 
 ## Open decisions (for the morning)
 - (none yet)
+
+- 18:25 status asked by the developer. P10.13: FULL tier done (184 files, 3455 checks green, 202 red in 75 files, 6 crashed; 295 min); mutations 94/154; builder still running (steps 1 sort, 3 matrix, 4 Editor, reruns left). Reply given in PT-PT.

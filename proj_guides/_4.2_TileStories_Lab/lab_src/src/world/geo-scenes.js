@@ -12,7 +12,8 @@ function gsgEnd(r){mlClose();if(ui.tc)tcHide();timeHome("home");ui.city.layers={
 /* the city opened as the visitor opens it: the ✦ menu's row */
 function gsgOpen(){gbMenu(true);return gsWait(300).then(function(){if(!ph.querySelector('[data-gbgo="city"]'))return false;gsTap('[data-gbgo="city"]');return twUntil(function(){return ui.city.shown&&ML.drawn.streets>=0.99&&ML.env&&ML.env.sweep>=1},9000).then(function(ok){return gsWait(150).then(function(){return ok})})})}
 /* only one layer on, by the bar's switches (a real press each) */
-function gsgOnly(k){["streets","shore","spots"].forEach(function(x){var on=!!ui.city.layers[x];if(on!==(x===k))gsTap('.ml-bar [data-ml="'+x+'"]')});var want='{"'+k+'":1}';return twUntil(function(){return JSON.stringify(ML.drawn)===want},4000).then(function(){return gsWait(150)})}
+/* (P10.13: each press recorded, gsgOnly.taps, so a red says whether the switch was there and the press changed it) */
+function gsgOnly(k){gsgOnly.taps=[];["streets","shore","spots"].forEach(function(x){var on=!!ui.city.layers[x];if(on!==(x===k)){var hit=gsTap('.ml-bar [data-ml="'+x+'"]');gsgOnly.taps.push(x+":"+(hit?"pressed":"no switch")+":"+(!!ui.city.layers[x]!==on?"changed":"unchanged"))}});var want='{"'+k+'":1}';return twUntil(function(){return JSON.stringify(ML.drawn)===want},4000).then(function(){return gsWait(150)})}
 
 AGSCENES.push({id:"geo_points",where:"wall",label:"The wall in the world · Georeference: a control point dragged on the wall; the fit line and the worst point change; Undo",
   q:T("nothing: opens Places › The wall › Georeference, drags a control point on the wall, then Undo","nada: abre Locais › A parede › Georreferência, arrasta um ponto de controlo na parede e depois Desfazer"),
@@ -46,7 +47,7 @@ AGSCENES.push({id:"geo_shore",where:"wall",label:"Today's city · the shore alon
   expect:T("Only the shore shows: a river-blue line out in the painted river, where the ships are.","Só a margem aparece: uma linha azul de rio lá fora no rio pintado, onde estão os barcos."),
   setup:function(){ctsSetup()},
   act:function(){var d={},bad=function(why){return gsgEnd([false,why,d])};
-    return gsgOpen().then(function(ok){if(!ok)return bad("Today's city did not open");ML.shorePts=0;return gsgOnly("shore")}).then(function(r){if(Array.isArray(r))return r;d.drawn=JSON.stringify(ML.drawn);d.painted=ML.shorePts;var rv=(placeById("ribeira_palace").world.parts||[]).filter(function(q){return q.role==="river"})[0].box,
+    return gsgOpen().then(function(ok){if(!ok)return bad("Today's city did not open");ML.shorePts=0;return gsgOnly("shore")}).then(function(r){if(Array.isArray(r))return r;d.drawn=JSON.stringify(ML.drawn);d.painted=ML.shorePts;d.taps=gsgOnly.taps;d.layers=JSON.stringify(ui.city.layers);var rv=(placeById("ribeira_palace").world.parts||[]).filter(function(q){return q.role==="river"})[0].box,
         pts=[].concat.apply([],geoRebake().shore.map(function(s){return s.pts})).filter(function(q){return q[0]>=0&&q[0]<=D.wall.plane.w});d.n=pts.length;d.inRiver=pts.filter(function(q){return q[1]>=rv.y0&&q[1]<=rv.y1}).length;d.river=rv;
       if(d.drawn!=='{"shore":1}'||d.n<5||!(d.painted>=5)||d.inRiver<d.n*0.8)return bad("the shore alone is not drawn in the painted river ("+JSON.stringify(d)+")");
       return gsgEnd([true,"the shore alone; "+d.inRiver+" of its "+d.n+" points in the painted river (y "+rv.y0+"-"+rv.y1+")",d])})}});

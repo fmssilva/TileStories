@@ -88,7 +88,9 @@ on("route.ended",function(){var s=wmNow();if(s&&s.then)sceneEnd("aborted")});
 /* Watch the wall (App › 1.3 › The wall's welcome): the show plays while the chrome steps back; a tap ends the watch and skips it */
 on("welcome.door",function(k){if(k!=="watch")return;var m=wmFinale()||wmVisitor()[0];if(m&&m.kind==="show")setTimeout(function(){if(ui.wl.phase==="watch")wmStart(m,{why:"Watch the wall"})},0)});
 on("welcome.closed",function(why){var s=wmNow();if(why==="watch ended"&&s&&s.why==="Watch the wall"&&s.phase==="play")sceneSkip()});
-on("gb.items",function(out){if(G.on||G.scene||ui.route)return out;return out.concat(wmVisitor().map(function(m){return"mo:"+m.id}))});
+/* (P10.13, the seam with the guide's ✦ menu: the wall's moments play on the wall, so they are offered on the wall only, never in the
+   card's ✦ menu, where they had pushed the card's own items past the phone's top) */
+on("gb.items",function(out){if(G.on||G.scene||ui.route||ui.stop!=="closed")return out;return out.concat(wmVisitor().map(function(m){return"mo:"+m.id}))});
 on("gb.item",function(k){var m=/^mo:/.test(k)?momentById(k.slice(3)):null;if(!m)return;var pl=wmPlan(m);return{title:L(m.name),line:fmt(TXT("ws_moment_row"),fmtNum(Math.round(pl.len_s))),icon:m.kind==="dusk"?"spark":"sparkles"}});
 on("gb.go",function(k){var m=/^mo:/.test(k)?momentById(k.slice(3)):null;if(!m)return;wmStart(m,{why:"the ✦ menu",ask:wchAsk(m)});return true});
 /* the parts stay in time order whatever a second's edit does (the Editor's rows draw them so) */

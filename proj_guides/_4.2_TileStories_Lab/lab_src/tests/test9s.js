@@ -51,7 +51,7 @@ const CAP = process.env.CAP || '';
   const V = (looks, heights, themes, extra) => { const out = []; for (const H of [844, 712]) looks.forEach((look, li) => { for (const h of heights) for (const theme of (H === 712 ? ['light'] : themes)) { if (!CAP && ((theme === 'dark' && li > 0) || (H === 712 && li > 1))) continue; out.push(Object.assign({ look, h, theme, H }, extra || {})); } }); return out; };
   const LT = ['light', 'dark'];
   // 1. the ✦ and its menu, Azu beside it, on the card (past the hero) and on the wall
-  add('01', 'gbtn-card', V(['-'], ['-'], LT), async o => { await R(base(o) + card + 'scr.scrollTop=900;scr.dispatchEvent(new Event("scroll"));'); await W(500); return R('!!ph.querySelector(".gbtn")'); });
+  add('01', 'gbtn-card', V(['-'], ['-'], LT), async o => { await R(base(o) + card + 'scr.scrollTop=900;scr.dispatchEvent(new Event("scroll"));'); await W(500); return until('!!ph.querySelector(".gbtn")', 2000); /* the first state after the page loads: the card's ✦ comes once the scroll settles (P10.13 review: 01 light failed now and then) */ });
   add('02', 'gbtn-menu-card', V(['-'], ['-'], LT), async o => { await R(base(o) + card + 'scr.scrollTop=900;scr.dispatchEvent(new Event("scroll"));'); await W(500); await tap('.gbtn'); return until('!!ph.querySelector(".gbmenu")', 1500); });
   add('03', 'gbtn-wall', V(['-'], ['-'], LT), async o => { await R(base(o) + wall); await W(400); return R('!!ph.querySelector(".gbtn")'); });
   add('04', 'gbtn-menu-wall', V(['-'], ['-'], LT), async o => { await R(base(o) + wall); await W(400); await tap('.gbtn'); return until('!!ph.querySelector(".gbmenu")', 1500); });
@@ -143,6 +143,14 @@ const CAP = process.env.CAP || '';
     rm.push([s.name, await R('var t=G15.text();[ph.classList.contains("ts-motion-reduced"),t.length,t.filter(function(x){return x.cr<4.5}).length,[].filter.call(ph.querySelectorAll(".gdbub,.gdock,.gbtn,.azbub,.mascot"),function(e){var a=getComputedStyle(e);return a.animationName!=="none"&&parseFloat(a.animationDuration)>0&&a.animationIterationCount==="infinite"}).length]')]);
     if (CAP) { const r = await p.locator('#ph').boundingBox(); await p.screenshot({ path: path.join(CAP, `${nn}_${s.name}_${v.look}_${v.h}_light-reduce.png`), clip: { x: r.x, y: r.y, width: r.width, height: r.height } }); } }
   if (rm.length) ok(`[reduce] Reduce Motion: ${rm.map(x => x[0]).join(', ')} still read (their words there at 4.5:1, nothing looping)`, rm.every(x => x[1][0] && x[1][1] > 0 && x[1][2] === 0 && x[1][3] === 0), rm);
+  // P10.13 review: the wall's ✦ menu holds every domain's row and scrolls inside its room (guide-button.js placeNear); at Fun and text L its
+  // rows keep their height (a real tap opens it): none squeezed into the next, none clipping its own words
+  if (only.length ? only.includes('04') : inPart('04')) {
+    await R(base({ H: 844, theme: 'light' }) + 'setProfile("audience","fun");setProfile("text","l");' + wall); await W(400); await tap('.gbtn'); await until('!!ph.querySelector(".gbmenu")', 1500); await W(400);
+    const mr = JSON.parse(await R('(function(){var m=ph.querySelector(".gbmenu");if(!m)return JSON.stringify({none:true});var k=[].slice.call(m.children),ov=[],cl=[];for(var i=1;i<k.length;i++){var a=k[i-1].getBoundingClientRect(),c=k[i].getBoundingClientRect();if(c.top<a.bottom-1)ov.push(i)}k.forEach(function(x,i){if(x.scrollHeight>x.clientHeight+2)cl.push(i)});return JSON.stringify({rows:k.length,ov:ov,cl:cl,scrolls:m.scrollHeight>m.clientHeight})})()'));
+    ok(`[rows] the wall's ✦ menu at Fun and text L (${mr.rows} rows${mr.scrolls ? ', scrolling inside its room' : ''}): no row squeezed into the next, none clipping its words`, !mr.none && !mr.ov.length && !mr.cl.length, mr);
+    await R('setOverlay("menu",false);setProfile("text","phone");setProfile("audience","expert");renderAll(false);""');
+  }
   await R('if(G.on)stopTour();gdStop("test");ui.device="phone_p";DEVICES.phone_p.h=844;P.profile.mode="phone";D.app.theme.mode="light";D.guidance=JSON.parse(window.__g0);renderAll(false)');
   ok('No page error', errs.length === 0, errs.slice(0, 5));
   tsec('end');

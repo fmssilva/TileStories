@@ -38,7 +38,9 @@ function mineRecord(id){var one=id==="take",stops=mineRunning(id)||(one?(ui.mine
     lengths:["quick","classic","deep"],name:one?D.words.tx.tap_take:D.words.tx.mine_title,stops:stops}}
 on("routes.visitor",function(id){if(id==="mine"||id==="take")return mineRecord(id)});
 /* the planner's order for My list now, from where the visitor stands: {order, walkM, why} */
-function minePlan(){var r=mineRecord("mine"),ps=rtPS(r,r.stops);return routeOrder(ps,{kind:routeKind(r),here:rtHere(),pace:rtPaceNow()})}
+/* (P10.13, the seam with the finale's spot, call 177 c: the sheet plans as Go's runner does (world/wall-route.js rtCtx), the show's spot
+   included, so the order My list shows is the order the visitor walks) */
+function minePlan(){var r=mineRecord("mine"),ps=rtPS(r,r.stops),sp=firstAnswer("route.showSpot",null);return routeOrder(ps,{kind:routeKind(r),here:rtHere(),pace:rtPaceNow(),spot:sp==null?null:sp})}
 
 /* ----- Go ----- */
 /* start the visitor's route: o.one a place (Take me there), o.who "azu" (Azu leads, the default) or "open" (I'll explore them myself) */

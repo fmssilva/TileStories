@@ -99,7 +99,9 @@ const url = labUrl('#probe');
   const e1 = await R('var a=ed.querySelector(\'[data-fo="s7ask"]\'),k=ed.querySelector(\'[data-fo="gt:know"]\'),f=ed.querySelector(\'[data-fo="s7agent"]\'),has=function(id,ls){return ls.filter(function(l){return!rowEl(ed,id,l)})};[!!a&&!!k&&!!f&&a.nextElementSibling===k&&k.nextElementSibling===f,f&&has("s7ask",["Answers from","The answers\' voice","Link cards","Trace under each answer"]).concat(has("gt:know",["App context","Photo of the view","What it reads","General knowledge","Targets","Actions in the app"]),has("s7agent",["Guide mode","Model","Claude tier (published)","Cost","Text and voice","Test the key","Model steps","Timeout","Questions a session"])).concat(f.querySelector(".agcon")?[]:["the test console"]),k&&k.querySelectorAll(".agtools tbody tr").length,(TXO.s7agent||[]).length,ed.innerHTML.indexOf("TESTKEY")<0&&ed.innerHTML.indexOf("TESTANT")<0,/from keys\\.local\\.js/.test(ed.textContent)]');
   ok('Editor: 5 · Ask Azu in three parts (round 14): What the visitor sees, Knowledge, The engine (with the test console), each with its rows', e1[0] && e1[1] && e1[1].length === 0, e1);
   // round P10.7e: make_route is list_add, its chip's word Ask's own (ask_list_offer, owner s7cam): the agent keeps ten words
-  ok('...the nine tools (guidance round 9: show_how), each with its policy; its ten words', e1[2] === 9 && e1[3] === 10, e1);
+  // round 80 % · Play and extras (calls 202, 203; stale since then, updated in P10.13): set_time is the tenth tool, its two words (ask_time_line,
+  // ask_time_year) the agent's eleventh and twelfth
+  ok('...the ten tools (guidance round 9: show_how; Play and extras: set_time), each with its policy; its twelve words', e1[2] === 10 && e1[3] === 12, e1);
   ok('...the keys: where they came from, never the key itself', e1[4] && e1[5], e1);
   await R('var s=ed.querySelector(\'select[data-sel="@D.agent.pol.navigate_to"]\');s.value="confirm";s.dispatchEvent(new Event("change",{bubbles:true}))');
   ok('...a policy set in the Editor is the agent\'s', await R('D.agent.pol.navigate_to==="confirm"'));

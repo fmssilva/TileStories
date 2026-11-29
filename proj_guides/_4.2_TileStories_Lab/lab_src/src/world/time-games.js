@@ -15,9 +15,12 @@
    PostcardComposer reading TimeState, GalleryBlockView's Order. */
 ["tg_title","tg_menu_line","tg_check","tg_next","tg_right","tg_close","tg_far","tg_end_line","tg_aria","tg_done","pr_title","pr_menu_line","pr_right","pr_wrong","pr_end_line",
  "ask_time_line","ask_time_year","cap_stamp","cap_stamp_day"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
-/* the games' switches (3.1 › Time › Games through time): Guess the year, Which came first? for Fun */
-D.wall.time.games={guess:true,pairs:true};
-function tgOnOf(k){var v=(D.wall.time.games||{})[k];return v===true||v==="true"}
+/* the games' records (round P10.13, call 205 (2): a game's home is Experiences › 6.2 Games, one owner): Guess the year (every visitor),
+   Which came first? (Fun's only); each is a game of D.wall.games with its Shown, as the hunt, the rally and the sort are */
+D.wall.games.push({id:"guess_year",kind:"guess",name:T("Guess the year","Adivinha o ano"),shown:"all"});
+D.wall.games.push({id:"pairs",kind:"pairs",name:T("Which came first?","O que veio primeiro?"),shown:"fun"});
+function tgGame(k){return D.wall.games.filter(function(g){return g.kind===k})[0]||null}
+function tgOnOf(k){var g=tgGame(k==="guess"?"guess":"pairs");return!!g&&huntShownFor(g,audienceNow())}
 
 /* ----- G2: Guess the year ----- */
 /* the bank's year questions this visitor is asked (3 a round) */
@@ -96,12 +99,25 @@ on("voice.lines",function(V){V.auds(function(a){var who=" ("+(AUDN[a]||a)+")";[[
   ["pr_title","Which came first? · the start"],["pr_right","Which came first? · right"],["pr_wrong","Which came first? · not this time"],["pr_end_line","Which came first? · the end"],["ask_time_line","Ask through time · the wall moves"],["ask_time_year","Ask through time · a year"]].forEach(function(x){V.add("world/time-games",x[1]+who,fmt(V.tx(x[0]),"3","1758"))});
   (D.wall.questions||[]).filter(function(q){return q.kind==="year"&&(q.shown==="all"||q.shown===a)}).forEach(function(q){V.add("world/time-games","Guess the year · "+q.id+": the question"+who,L(q.q));V.add("world/time-games","Guess the year · "+q.id+": the explanation"+who,L(q.why))})})});
 
-/* ----- the Editor: Places › The wall › Time › Games through time ----- */
-on("tm.rows",function(h){var b="D.wall.time.games";return h+fo("tm:games",'Games through time <span class="sub">· Guess the year'+(tgOnOf("guess")?" On":" Off")+" · Which came first? "+(tgOnOf("pairs")?"On":"Off")+'</span>',null,function(){
-  return row("Guess the year",pseg(b+".guess",["true","false"],["On","Off"]),"The guide shows a change and asks when it happened: the bank's questions of kind Year (3.1 › Questions), three a round. Expert slides the time control to a guess (±"+YEAR_RULES.right_y+" years count as right, ±"+YEAR_RULES.close_y+" as close); Fun picks one of three stops. Never a fail. In the ✦ menu.")+
-    row("Which came first? (Fun)",pseg(b+".pairs",["true","false"],["On","Off"]),"Fun's quick pair: two places' pictures, a tap on the older; "+PAIR_RULES.rounds+" rounds, each pair from two eras ("+PAIR_RULES.gap_y+"+ years apart). In Fun's ✦ menu.")+
+/* ----- the Editor: Places › The wall › Time › Games through time (passive since P10.13: the games are edited in 6.2 Games) ----- */
+var TG_SHOWN={all:"every visitor",fun:"Fun",expert:"Expert",never:"never shown"};
+on("tm.rows",function(h){var gy=tgGame("guess"),gp=tgGame("pairs");return h+fo("tm:games",'Games through time <span class="sub">· in 6.2 Games</span>',null,function(){
+  return refRow("Games through time",L(gy.name)+" ("+TG_SHOWN[gy.shown]+") · "+L(gp.name)+" ("+TG_SHOWN[gp.shown]+")",'data-wqgo="guess_year"',"Edit in 6.2 Games","The games played on the wall's time live with the other games (Experiences › 6.2 Games): their Shown and Try are there.")+
     rowRo("Ask through time","set_time · the stops "+axisOf("years").stops.map(function(s){return s.id}).join(", "),"The live agent's tool (7.5 › Ask's tools, Auto): \"show me the palace before the earthquake\" moves the wall; a year between the stops moves the markers and the guide says what stood then.")+
     rowRo("The postcard's stamp",capTimeStamp(),"The postcard is stamped with the wall's time as it is taken (App › 1.3 › Capture and share): the Years stop, and the time of day when it is not the morning.")},4)});
-rowDemos(function(key){if(key==="D.wall.time.games.guess")return{wall:true,wait:0,act:function(){if(G.scene)sceneEnd("aborted");if(ui.guess)tgEnd();tgStart()},ring:".tg"};
-  if(key==="D.wall.time.games.pairs")return{wall:true,wait:0,act:function(){if(ui.pairs){ui.pairs=null;prDraw()}prStart()},ring:".tg"};
+/* ----- the Editor: Experiences › 6.2 Games › Guess the year, Which came first? (call 205 (2): edited in place there) ----- */
+function tgTry(k){if(LAB.wall!=="lisbon")setWall("lisbon");if(G.scene)sceneEnd("aborted");if(ui.guess)tgEnd();if(ui.pairs){ui.pairs=null;prDraw()}goScreen("main",{stop:"closed"});renderPhone(false);return k==="pairs"?prStart():tgStart()}
+GAME_EDIT.guess={line:function(g){var n=tgQuestions().length;return{sub:"On the wall's time · "+n+" year questions · "+TG_SHOWN[g.shown],count:n+(n===1?" question":" questions")}},rows:function(g){var G0="D.wall.games."+D.wall.games.indexOf(g);
+  return rowRo("Kind","Guess the year (G2)","The guide shows a change and asks when it happened. Expert slides the time control to a guess (the wall follows: the slider is the game controller); Fun picks one of three stops, words before numbers. Never a fail. Unity: QuizQuestion.Kind.Year with YearScoreRule and GuessYearView over TimeControlView (PROPOSED).")+
+    refRow("Made from","the bank's questions of kind Year · "+tgQuestions().length+" a round",'data-wqgo="guess_year" data-wqbank="1"',"Edit in 3.1 › Questions","Three a round, from the wall's question bank (Places › 3.1 The wall › Questions, the kind Year): the question, the change it shows, the explanation.")+
+    rowRo("Scoring","within "+YEAR_RULES.right_y+" years right, within "+YEAR_RULES.close_y+" close, else how far: never a fail","Said kindly (“Only 11 years out!”), then the explanation. A code declaration (YearScoreRule, PROPOSED).")+
+    row("Shown",pseg(G0+".shown",["all","fun","expert","never"],["Every visitor","Fun only","Expert only","Never"]),"Who is offered it (the ✦ menu on the wall). Expert plays it on the time control, Fun on three stops.")+
+    row("Try",'<button class="del" type="button" data-tgtry="guess">Play Guess the year</button>',"The game on the phone now, for the scope bar's visitor.")}};
+GAME_EDIT.pairs={line:function(g){return{sub:"On the wall's time · "+PAIR_RULES.rounds+" pairs · "+TG_SHOWN[g.shown],count:PAIR_RULES.rounds+" pairs"}},rows:function(g){var G0="D.wall.games."+D.wall.games.indexOf(g);
+  return rowRo("Kind","Which came first? (G4, Fun's quick pair)","Two places' pictures, a tap on the older; each pair from two eras. Unity: SortPlan.PairMode (PROPOSED).")+
+    rowRo("Made from","the places' Built years · "+prItems().length+" places · "+PAIR_RULES.rounds+" rounds, "+PAIR_RULES.gap_y+"+ years apart","Automatic: a place with a Built year (Places › the POI › When) joins by itself.")+
+    row("Shown",pseg(G0+".shown",["fun","never"],["Fun only","Never"]),"Fun's only (in Fun's ✦ menu on the wall): Classic and Expert play Guess the year.")+
+    row("Try",'<button class="del" type="button" data-tgtry="pairs">Play Which came first?</button>',"The game on the phone now (it plays for Fun).")}};
+ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-tgtry]");if(!b)return;e.stopPropagation();e.preventDefault();tgTry(b.dataset.tgtry)},true);
+rowDemos(function(key){var g=gameOfKey(key);if(g&&(g.kind==="guess"||g.kind==="pairs"))return{wall:true,wait:0,act:function(){tgTry(g.kind)},ring:".tg"};
   if(/^tx:(tg|pr)_/.test(key))return{wall:true,wait:0,act:function(){if(!ui.guess)tgStart()},ring:".tg"}});

@@ -34,7 +34,9 @@ load('world/find-plan.js', s => {
   s = mut('hid', s, 'if(hid.length)res.hid=', 'if(false)res.hid=', 'the hidden answers not counted');
   s = mut('any', s, 'if(!has.some(function(v){return want.indexOf(v)>=0}))return false', 'if(!want.every(function(v){return has.indexOf(v)>=0}))return false', 'a facet\'s values must all match');
   s = mut('across', s, 'for(var i=0;i<FACETS.length;i++){var k=FACETS[i]', 'var any0=false,set0=false;for(var i=0;i<FACETS.length;i++){var k=FACETS[i]', 'the facets add up instead of narrowing');
-  s = mut('across', s, 'var has=facetValues(e,k);if(!has.some(function(v){return want.indexOf(v)>=0}))return false}return true}', 'set0=true;var has=facetValues(e,k);if(has.some(function(v){return want.indexOf(v)>=0}))any0=true}return!set0||any0}', 'the facets add up instead of narrowing');
+  // (P10.13: with 'any' applied too (MUTATE=1) the loop's test is any's; the two mutations were applied to the same words and 'across' threw)
+  s = MUT.includes('any') ? mut('across', s, 'var has=facetValues(e,k);if(!want.every(function(v){return has.indexOf(v)>=0}))return false}return true}', 'set0=true;var has=facetValues(e,k);if(want.every(function(v){return has.indexOf(v)>=0}))any0=true}return!set0||any0}', 'the facets add up instead of narrowing')
+    : mut('across', s, 'var has=facetValues(e,k);if(!has.some(function(v){return want.indexOf(v)>=0}))return false}return true}', 'set0=true;var has=facetValues(e,k);if(has.some(function(v){return want.indexOf(v)>=0}))any0=true}return!set0||any0}', 'the facets add up instead of narrowing');
   s = mut('also', s, 'return k==="cats"?e.catKeys||[]', 'return k==="cats"?(e.catKeys||[]).slice(0,1)', 'Also ignored');
   return s });
 load('world/route-plan.js');

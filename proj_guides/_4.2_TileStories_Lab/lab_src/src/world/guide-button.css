@@ -34,7 +34,8 @@
 /* the ✦'s menu: the app glass (a panel over the card or the camera follows the mode), 44 px items, their icons in the accent */
 .gbmenu{position:absolute;z-index:var(--ts-layer-cue);display:flex;flex-direction:column;gap:var(--ts-chosen-border);min-width:224px;max-width:300px;padding:var(--ts-space-1);border-radius:var(--ts-radius-l);background:var(--ts-app-glass);border:var(--ts-line-width) solid var(--ts-app-glass-edge);box-shadow:var(--ts-shadow-overlay);-webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));animation:gbin var(--ts-duration) ease/* unity: camera-glass (the app glass: the camera-blur shader, Glass Solid 0) */}
 /* P3.4a2: the entries are the List's rows (components/lists.js); the menu keeps its glass and its place by the ✦ */
-.gbmenu .ts-row{padding:0 var(--ts-space-3);border-radius:var(--ts-radius-m)}
+.gbmenu .ts-row{flex-shrink:0;padding:0 var(--ts-space-3);border-radius:var(--ts-radius-m)}
+.gbmenu>*{flex-shrink:0}/* P10.13 review: the menu scrolls inside its room (a max-height); its rows keep their height, never squeezed into each other at text L */
 .ts-motion-reduced .gbtn-wrap *,.ts-motion-reduced .gbmenu{animation:none!important;transition:none!important}
 
 /* (guidance round 7) the band of the card's paper behind the ✦ and Azu on the card: the words scroll away under it, never under the ✦ (Unity: a

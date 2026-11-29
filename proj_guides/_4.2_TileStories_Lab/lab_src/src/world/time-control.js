@@ -79,7 +79,10 @@ function tcRelease(){var T0=ui.tc;if(!T0||!motionCalm())return;var ix=tcIdx(),n=
 function timeGlide(v,by,then){var TS=timeState(),from=TS.years,sw=timeSweep("years",from,v,{places:D.wall.pois,calm:motionCalm(),reduce:reduceMotion()}),t0=performance.now();
   timeGlideStop();if(!sw.dur_s){setTime("years",v,by);if(then)then();return}
   var run=G.timeGlide={sw:sw,to:v,by:by,raf:0},step=function(now){if(G.timeGlide!==run)return;var t=(now-t0)/1000;
-    if(t<sw.dur_s){setTime("years",Math.round(sweepAt(sw,t)*1000)/1000,by);run.raf=requestAnimationFrame(step)}else{G.timeGlide=null;setTime("years",v,by);if(then)then()}};
+    if(t<sw.dur_s){setTime("years",Math.round(sweepAt(sw,t)*1000)/1000,by);run.raf=requestAnimationFrame(step)}else{G.timeGlide=null;
+      // the sweep's end is always heard (P10.13, the seam with the map's offer at Today): when the last frame already reached v, setTime
+      // changes nothing and says nothing, so the readers that wait for the sweep to end (the offer, the control's chips) get it here
+      if(!setTime("years",v,by)){var x=timeState().years;emit("timeChanged",{axis:"years",v:x,was:x,by:by,settled:true})}if(then)then()}};
   run.raf=requestAnimationFrame(step)}
 /* a sweep stopped where it is (a drag takes over, the control closes) */
 function timeGlideStop(){var g=G.timeGlide;if(g){cancelAnimationFrame(g.raf);G.timeGlide=null}}

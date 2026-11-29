@@ -127,6 +127,7 @@ const url = labUrl('#probe');
   const mi = await R('[].map.call(ph.querySelectorAll(".gbmenu [data-gbgo]"),function(b){return b.dataset.gbgo}).join()');
   await p.locator('#ph [data-gbgo="how"]').click(); await W(400);
   const s2 = await R('[G.on,D.tour.guideSteps[G.i].id,!!ph.querySelector("#grab.gfocus"),!ph.querySelector(".gbmenu")]');
+  // (P10.13: the wall's ✦ menu also offers the wall's moments since P10.8-P10.9 and Play and extras (mo:*, on purpose: calls 174, 203); they are left out here)
   ok('From the ✦ on the card (real clicks): its menu has How does this work?, which walks the card (Guidance Off: no gate stops a pull)', mi === 'tour,ask,how,try,settings' && s2.every(Boolean), [mi, s2]);
   await R('stopTour()');
 
@@ -139,7 +140,7 @@ const url = labUrl('#probe');
     /* the tip's own landing (pw.js tipPlaced, merge P6.8: Azu's hop over, the tip placed from where Azu stands), then the measure */ 
     const placed = await tipPlaced(p, 8000, 'howto:wall'); const l = await R(look); const az = await R('[!ph.querySelector(".gbmenu"),!!ph.querySelector(".gdring"),G.gd.cur&&G.gd.cur.pull,G.gd.az!=null]');
     ok(`On the wall (${dark ? 'dark' : 'light'}): the ✦ menu has it; one bubble (the menu closed), beside the nearest marker, Azu pointing, its ring; 2 lines, 7:1, 0 px over words or the ✦; the chip Open a card, 44 px, 7:1`,
-      placed && wi === 'tour,ask,view,how,try,settings' && az.every(Boolean) && l[0] <= 2 && l[1] >= 7 && l[2] === 0 && l[3] === 0 && l[4] === await R('TXT("gd_how_wall")') && l[5] >= 44 && l[6] >= 7 && /^Open a card/.test(l[7]), [wi, az, l]);
+      placed && String(wi).replace(/,mo:\w+/g, '') === 'tour,ask,view,how,try,settings' && az.every(Boolean) && l[0] <= 2 && l[1] >= 7 && l[2] === 0 && l[3] === 0 && l[4] === await R('TXT("gd_how_wall")') && l[5] >= 44 && l[6] >= 7 && /^Open a card/.test(l[7]), [wi, az, l]);
   }
   await R('P.profile.mode="phone";P.profile.lang="pt";renderAll(true)'); await W(250); const placedPt = await tipPlaced(p, 8000, 'howto:wall'); const lpt = await R(look);
   // the tip's PT words: its word's cell for the audience now (a guidance word is a content word, Language · Audience, since merge P3.5b7)
@@ -152,7 +153,7 @@ const url = labUrl('#probe');
   await R('var g=gdGroupById("howto");g.inMenu=true;g.inSettings=false;ui.view="main";ui.stop="half";setOverlay("settings",true);renderPhone(false)'); const h2 = await R('!ph.querySelector(".vhow")');
   await R('var g=gdGroupById("howto");g.inSettings=true;g.on=false;setOverlay("settings",true);renderPhone(false)'); const h3 = await R('[!ph.querySelector(".vhow"),gbItems().indexOf("how")<0,gdWalk("test")===false]');
   await R('gdGroupById("howto").on=true;setOverlay("settings",false);renderPhone(false)');
-  ok('Its entries follow the group: In the ✦ menu Hidden: no item; In Settings Hidden: no button; the group Off: neither, and nothing opens', h1 === 'tour,ask,view,try,settings' && h2 && h3.every(Boolean), [h1, h2, h3]);
+  ok('Its entries follow the group: In the ✦ menu Hidden: no item; In Settings Hidden: no button; the group Off: neither, and nothing opens', String(h1).replace(/,mo:\w+/g, '') === 'tour,ask,view,try,settings' && h2 && h3.every(Boolean), [h1, h2, h3]);
 
   // ---------- 5. Card Controls > Hints: a view of the same data ----------
   await fresh(); await R('ui.tab="card";ui.level=1;ui.op={s5:true,s5hints:true};renderEditor()'); await W(200);

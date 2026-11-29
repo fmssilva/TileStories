@@ -36,6 +36,9 @@ function steStoryRows(sto,b){var E=sto.end||{};return rowRo("Plays in",steLens(s
 /* a beat's rows: p the path of its beat fields (a card row's beat, or a 6.4 beat), B those fields, place its place */
 function steBeatRows(p,B,place,lenPath){var pl=placeById(place),A=axisOf("years"),parts=pl?((pl.world.parts||[]).map(function(q){return[q.key,L(q.name)]}).concat((pl.world.shapes||[]).map(function(q){return[q.key,q.name]}))):[],
     uses=pl?(pl.world.onWall||[]).map(function(u){return[u.id,u.name]}):[],w=B.when||{},h=w.stop?axisHighlights(A).filter(function(x){var sp=hlSpanV(A,x);var i=stopIndex(A,w.stop);return i>=sp.v0-0.01&&i<=sp.v1+0.01})[0]:null;
+  // (P10.13, the seam with the time's zoom: a beat at a stop inside a highlight gets its zoom record {id, stop}, so "Its moment" writes a
+  // field that exists; "" is no moment, as story-plan.js reads it)
+  if(h&&B.when&&!(B.when.zoom&&B.when.zoom.id===h.id))B.when.zoom={id:h.id,stop:""};
   return row("When",psel(p+".when.stop",[["","As the wall is (its act's stop, if any)"]].concat(A?A.stops.map(function(x){return[x.id,x.date+" · "+L(x.name)]}):[])),"The wall's time while it is told (B1): the years sweep to it (its pictures, markers and model follow); empty: the wall as it is, or its act's stop.",true)+
     (h?row("Its moment",psel(p+".when.zoom.stop",[["","None"]].concat(h.zoom.stops.map(function(x){return[x.id,L(x.at)+" · "+L(x.name)]}))),"A stop of the highlight's zoom ruler (the scene's still it shows).",true):"")+
     (B.frame&&B.frame.box_cm?rowRo("Frame","a frame on the wall, "+B.frame.box_cm.x0+"-"+B.frame.box_cm.x1+" × "+B.frame.box_cm.y0+"-"+B.frame.box_cm.y1+" cm","Where to look (the reel's crop, the wall's aim): a frame in cm drawn on the wall."):

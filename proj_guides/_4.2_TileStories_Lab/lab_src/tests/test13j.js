@@ -103,6 +103,7 @@ const { chromium, labUrl } = require('./pw');
   await R('goScreen("main",{stop:"closed"});renderPhone(false);""');
 
   // ---------- [editor] ----------
+  // (P10.13, call 205 (2): Guess the year and Which came first? are games of 6.2 now, between the timeline sort and the medals)
   await fresh('expert', 'premium'); await R('ui.tab="exp";ui.level=1;ui.game="rally";ui.op={"n:6.2":true,"game:rally":true};renderEditor();""'); await W(400);
   const e1 = await J('[[].map.call(ed.querySelectorAll(\'[data-node="6.2"] details[data-fo^="game:"]\'),function(d){return d.dataset.fo}),(ed.querySelector(\'[data-fo="game:rally"]\')||{}).textContent||""]');
   await R('ui.game="timeline";ui.op={"n:6.2":true,"game:timeline":true};renderEditor();""'); await W(300);
@@ -114,7 +115,7 @@ const { chromium, labUrl } = require('./pw');
   await R('ui.tab="exp";ui.game="medals";ui.op={"n:6.2":true,"game:medals":true};renderEditor();""'); await W(300); const e5 = e5a[0] === 0 && e5a[1] ? await J('ed.querySelectorAll(\'details[data-fo^="md:"]\').length') : -1;
   const vl = await J('(function(){var L0=(typeof vcLines==="function"?vcLines():typeof voiceLines==="function"?voiceLines():[]);return[L0.filter(function(x){return/The rally ·/.test(x.where)}).length,L0.filter(function(x){return/The timeline sort ·/.test(x.where)}).length,L0.filter(function(x){return/a new (stamp|medal)/.test(x.where)}).map(function(x){return x.where}).filter(function(w,i,a){return a.indexOf(w)===i}).length]})()').catch(() => [-1, -1, -1]);
   ok('[editor] 6.2: five games; the rally: its places, three counts, Along a route; the sort: its 6 cards in place, On a route; 6.0: the rally\'s and the sort\'s rules; 3.1: ten questions; 1.3 Album: the medals named, 6.2 › Medals: eleven; the voice registry: ' + vl.join(' / '),
-    e1[0].join() === 'game:hunt,game:puzzle,game:lost_tiles,game:rally,game:timeline,game:medals' && /Asked/.test(e1[1]) && /How many/.test(e1[1]) && /Along a route/.test(e1[1]) && e2[0] === 6 && /On a route/.test(e2[1]) &&
+    e1[0].join() === 'game:hunt,game:puzzle,game:lost_tiles,game:rally,game:timeline,game:guess_year,game:pairs,game:medals' && /Asked/.test(e1[1]) && /How many/.test(e1[1]) && /Along a route/.test(e1[1]) && e2[0] === 6 && /On a route/.test(e2[1]) &&
     /A rally is answered by/.test(e3) && /timeline sort's tries/.test(e3) && e4 === 10 && e5 === 11 && vl[0] > 40 && vl[1] >= 12 && vl[2] === 16, { e1: [e1[0], e1[1].slice(0, 120)], e2: [e2[0], e2[1].slice(0, 120)], e3: e3.slice(0, 160), e4, e5, vl });
 
   ok('no page errors', errs.length === 0, errs.slice(0, 5));

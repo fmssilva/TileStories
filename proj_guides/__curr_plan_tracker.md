@@ -1,39 +1,28 @@
-# Plan tracker: Lab round 80 % · Play and extras (P10.T4, P10.T5, P10.12; calls 178, 202; study `_4.8` W5, G2-G6, J1, J2, V2, M1, L2, C5; `_4.5` E8)
+# Plan tracker: Lab round P10.13 · The whole prototype fits together (the matrix pass, the FULL tier alone, the Unity plan's input; calls 115, 137, 178, 205)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- 80 % · Play and extras". Scratch: `...scratchpad\play\` (print `play\cap\play80.png`). One heavy
-run at a time (the `HEAVY_RUNNING` lock, name `builder-play`; free memory > 3 GB, CPU < 40 %). No git writes. 8642 stays up. Do not touch `__cond.md`,
-`IPCE/`, `___todo.md`, `__night_diary.md`. New voice lines registered only. No self-test, no FULL or core tier. No size or performance work. Media $0
-(the palace's existing patches, the existing palace model). Built to 80 %; the rest under "To 100 %".
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- P10.13". Scratch: `...scratchpad\p1013\` (print `p1013\cap\matrix.png`; the full tier in
+`p1013ull\`, its script `p1013ull_run.sh`). One heavy run at a time (the `HEAVY_RUNNING` lock; the FULL tier holds it for its whole run). No git
+writes. 8642 stays up. Do not touch `__cond.md`, `IPCE/`, `___todo.md`, `__night_diary.md`. No new feature: seams (a) and blockers (b) fixed, the rest
+(c) to "To 100 %". Media $0; new lines registered only. No size or performance work, no Unity code.
 
-## Where it lives (decisions)
-- **Pure rules** in new `world/time-play-plan.js` (Node-tested by `tests/test14t.js`; Unity PROPOSED `TimeLoupeRule`, `WhatChangedRule`, `YearScoreRule`,
-  `AskTimeParse`, `JourneyRule`, `DayShowRule`, `GalleryOrderRule`, the era facet in `FacetFilterRule`): the loupe's stops and stop pick, the circle,
-  `whatChanged` (the changes between two stops: the patches, the lost and built places; Expert's "what stayed"), `loupeOver` (the find in the glass),
-  `yearScore` / `yearChoices` (Guess the year: close · right, never a fail), `parseAskTime` (Ask's `set_time`), `placeEras` (L2), `galleryByDate` (C5),
-  `journeyPlan` (J1, the through-time journey's stops identical to the acts), `dayShowV` (J2, the Day axis along the show's clock).
-- **The shared session** pure in new `phone/session-plan.js` (Unity PROPOSED `SharedSessionRule`): the messages (only the clock and the events), a
-  find ticks once per phone, the late joiner's rest view.
-- **UI:** new `world/time-loupe.js` (+css: W5 the glass on the wall, G3 What changed, ✦ › Time loupe / Magic glass, 3.1 › Time › The time loupe);
-  new `world/time-journey.js` (J1 journeys as 6.3 moments, V2 the film through the story reel, J2 A day in 1700, M1 the palace model's rise);
-  new `world/time-games.js` (+css: G2 Guess the year, G4 Fun's pairs, G5 Ask's `set_time`, G6 the postcard's stamp, L2, C5's rows);
-  new `phone/shared-play.js` (+css: P10.12, the second phone frame, BroadcastChannel, Lab only, developer-only); scenes in new `world/play-scenes.js`.
-- **Tests:** `tests/test14t.js` (Node, MUTATE), `tests/test14u.js` (scenes tm_loupe, tm_journey, tm_dayshow, tm_guess, tm_ask, mp_two, MUTATE), run twice.
-
-## Steps (brief order: 0-7, then the tests)
-- [x] 0 the map's answers (call 202): nothing to build; facing as built; the map's To 100 % carried forward
-- [x] 1 the loupe (W5) + What changed (G3): print of two forms (play/cap/loupe_forms.png); the clear glass chosen (registration on the real tiles), the magnifier an option
-- [x] 2 J1 journeys as 6.3 moments (through_time = the acts by reference; palace_lives authored), V2 the film (story reel), J2 A day in 1700 (day1700 along the Day axis)
-- [x] 3 M1 the palace's model rises again as the years return before 1755 (its use stands down with its place)
-- [x] 4 G2 Guess the year (kind Year questions), G4 pairs (Fun), G5 set_time (tool + offline), G6 the postmark, L2 the era facet (Expert), C5 the Gallery's order (row To 100 %)
-- [x] 5 several phones (P10.12): session-plan.js, shared-play.js, 6.0 › Shared play, Add a phone, the late joiner
-- [x] 6 Editor rows (3.1 › Time › The time loupe, Games through time; 6.3 journeys; 6.0 › Shared play; 3.1 › Questions' Year), demos registered
-- [x] 7 lines registered (47 words, 26 with a voice; Fun + Expert, EN + PT)
-- [x] tests, print, docs, merge plan 203: test14t ALL PASS (MUTATE=1: 10 red; each named mutation red alone); test14u ALL PASS on its last run (runs before: tm_loupe's drag panned the wall, fixed; mp_two's find already ticked by tm_loupe, fixed), MUTATE=1 7 red; green alone: test14b, 14j, 14k, 14l, 14m, 14o, 14q, 14r, 14s, 14e, test8u (+6 scenes); test14c: ct_acts fixed (act 4 says today's city's line since the map round), ws_film red ("the tour's end offered no show", not yet traced); test9x red only on [voice] (new lines, not rendered); test13z [budget] red (26 of 25; Time 80 %'s To 100 % says it was not run since the lanterns); print play/cap/play80.png; PROTOTYPE_STRUCTURE, tests/README; build at 0
+## Steps (brief order: 0, start 1 in the background, 2 while it runs, then 3, then 4, then the reruns)
+- [x] 0.2 the time games' switches moved to 6.2 Games (call 205 (2)); EDITOR_INDEX 2.30.0; test13j's list (stale since call 205)
+- [x] 0.3 test14i's race: the sweep's end never heard when its last frame reached Today (time-control: settled emit), bin (a); geo_shore's presses recorded
+- [x] 0.4 item 204's frames, checked in the matrix: the day show drives the looks (dusk faint: To 100 %); two phones' frame a print matter; Ask under the loupe not reachable, guarded
+- [x] 1 the FULL tier alone (p1013/full): self-test bad=1076 (NO EFFECT), 184 files / 3455 pass / 202 fail in 75 files / 6 crashed, 295 min; mutations of the
+  104 changed files (rest stopped: decision); sorted (p1013/bins.md -> _4.11 §8.12): a 8 files (4 seams fixed), b 0, c 67 (6 only stale, updated);
+  reruns alone p1013/rr/g1-g6 + node; new tests_baseline.json (188 files, 62 red, all c)
+- [x] 2 `_4.11_Unity_Plan_Input.md` (all sections, §7 the matrix, §8.12 the reds, §9 eleven questions)
+- [x] 3 the matrix: world/matrix-scenes.js, tests/mxlib.js, test14v-y (16 rows x 14 columns), twice green alone, MUTATE red (test14y 5 FAIL); S5 x two
+  phones fixed (shared-play); print p1013/cap/matrix.png
+- [x] 4 test10x, test10y, test9x green alone
+- [x] docs: PROTOTYPE_STRUCTURE, tests/README, EDITOR_INDEX 2.30.0, merge plan 206
 
 ## Notes
-- Build at 0 at the start (play/build0.txt).
+- Build at 0 before the full tier (p1013/full/build.txt).
 
-## To 100 % (call 178: built to 80 %; the rest for the final 80 -> 100 % phase)
+## To 100 %
+Merged by domain, with the full tier's bin (c), in `proj_guides/_4.11_Unity_Plan_Input.md` §8 (the list below is the rounds' own record, kept; call 178: built to 80 %, the rest for the final 80 -> 100 % phase).
 - (Play 80 %) test14c's ws_film red (the tour's end offered no show) after ct_acts: trace it against the committed tree (is it this round's journeys in 6.3, or the pace after ct_acts?); test13z's [budget] 26 of 25.
 - (Play 80 %) The print: A day in 1700's dawn, dusk and night grades read faintly in the captures (JN.day passes them all; judge the grade on the phone); the two phones' frame sits below the stage (scroll); the loupe's dark and Playful frames were taken behind Ask's leftover panel.
 - (Play 80 %) The loupe: Expert's How we know per change, the edge arrow to a change off the screen, a fade-in of the inside at open; the glass inside a scene or a story not offered (it closes); the clear glass's other time drawn on the camera's frame without the true perspective (Unity's stencil-masked TimePatch under a screen-space circle).
