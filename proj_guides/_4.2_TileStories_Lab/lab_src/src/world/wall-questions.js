@@ -71,6 +71,24 @@ D.wall.questions=[
       expert:T("Where is this today? Point at the spot on the painting where the Cais do Sodré station stands now.","Onde fica isto hoje? Aponte o sítio da pintura onde hoje fica a estação do Cais do Sodré.")}),
     why:TAud({fun:T("Right there, by the water! In the painting it's still the river's edge: the land was built out later.","Mesmo ali, junto à água! Na pintura ainda é a beira do rio: o terreno foi ganho mais tarde."),
       expert:T("The station stands on land won from the Tagus in the 19th century: in the painting this is still the shore.","A estação está em terra ganha ao Tejo no século XIX: na pintura isto ainda é a margem.")})}];
+/* round 80 % · Play and extras (G2): questions of kind Year, Guess the year's (world/time-games.js; the rally leaves them out): the change
+   they show (a place), their answer a date the one parser reads (a year, a decade), Fun's and Expert's words */
+D.wall.questions.push(
+  {id:"q_year_arcades",kind:"year",shown:"all",ans:"1758",ok:["ribeira_palace"],choices:[],
+    q:TAud({fun:T("Where the palace stood, a new square with arcades rose. When do you think it was built?","Onde estava o paço, nasceu uma praça nova com arcadas. Quando achas que foi construída?"),
+      expert:T("Where the palace stood, the arcades of a new square rose. When did the building begin?","Onde estava o paço, ergueram-se as arcadas de uma praça nova. Quando começou a obra?")}),
+    why:TAud({fun:T("Right after the big shake, the city was built again, stronger than before!","Logo a seguir ao grande abanão, a cidade foi construída de novo, mais forte do que antes!"),
+      expert:T("Work on the new square began in 1758, in Pombal's plan, on the palace's ruins.","A obra da praça nova começou em 1758, no plano de Pombal, sobre as ruínas do paço.")})},
+  {id:"q_year_torreao",kind:"year",shown:"all",ans:"1580s",ok:["ribeira_palace"],choices:[],
+    q:TAud({fun:T("A tall tower once stood over the river at the palace's end. When did it go up?","Uma torre alta erguia-se sobre o rio, na ponta do paço. Quando foi construída?"),
+      expert:T("The Torreão, the palace's tower over the river: when did it rise?","O Torreão, a torre do paço sobre o rio: quando se ergueu?")}),
+    why:TAud({fun:T("It went up when a king from Spain ruled Portugal, more than four hundred years ago.","Foi construída quando um rei de Espanha governava Portugal, há mais de quatrocentos anos."),
+      expert:T("Philip II of Spain, also king of Portugal, had it built in the 1580s, to Filippo Terzi's design.","Filipe II de Espanha, também rei de Portugal, mandou-o construir nos anos 1580, com desenho de Filippo Terzi.")})},
+  {id:"q_year_quake",kind:"year",shown:"all",ans:"1755",ok:["twin_tower_church"],choices:[],
+    q:TAud({fun:T("This church with two towers fell in the big shake. In which year was that?","Esta igreja com duas torres caiu no grande abanão. Em que ano foi?"),
+      expert:T("The church with two towers fell in the earthquake. In which year?","A igreja das duas torres caiu no terramoto. Em que ano?")}),
+    why:TAud({fun:T("It was on All Saints' Day, the first of November, 1755.","Foi no Dia de Todos os Santos, o primeiro de novembro de 1755."),
+      expert:T("The morning of 1 November 1755: the earthquake, the wave and the fires.","A manhã de 1 de novembro de 1755: o terramoto, a onda e os incêndios.")})});
 COMP["pl:questions"]=["Places","The wall › Questions"];
 /* a question by its id; an answer's name (a place's, or a section's) and its box on the wall (a place: RALLY_RULES.box round its point; a
    section: its band, the wall's height) */
@@ -91,6 +109,11 @@ edPart("wall:questions",function(){var qs=D.wall.questions||[];return fo("wall:q
   var h=note("Questions that compare places (D19): each one's right answer is a place or a section of the wall, its choices glow on the wall while it is asked, and its explanation follows any answer. A question about one place stays in that place's Guide script (3.3.8). Read by the quiz rally (Experiences › 6.2); Unity: GuideQuestion assets.");
   qs.forEach(function(q,i){var Q="D.wall.questions."+i,opts=wqAnsOpts(),sh={all:"every visitor",fun:"Fun",expert:"Expert",never:"never"}[q.shown]||q.shown;
     h+=fo("wq:"+q.id,fmtNum(i+1)+". "+esc(String(L(q.q)).slice(0,56))+'… <span class="sub">· '+esc(wqAnsName(q.ok[0]))+" · "+sh+'</span>',null,function(){
+      if(q.kind==="year")return rowRo("Kind","Year (G2): Guess the year asks it; its answer a date ("+q.ans+" · "+tmSpanWords(q.ans)+"), scored close or right, never a fail","Expert slides the time control to a guess, Fun picks one of three stops (world/time-games.js); the rally leaves it out.")+
+        row("The question",kWords(q.q,function(l){return'aria-label="'+esc("The question ("+langNameEn(l)+")")+'"'},{rows:2}),"What the guide asks while the change shows, Fun and Expert each their own.")+
+        row("It shows",psel(Q+".ok.0",opts),"The place the change is on: its card's spot is lit while the question is asked.")+
+        row("The explanation",kWords(q.why,function(l){return'aria-label="'+esc("The explanation ("+langNameEn(l)+")")+'"'},{rows:2}),"Said after the guess, right or not.")+
+        row("Shown",pseg(Q+".shown",["all","fun","expert","never"],["Every visitor","Fun only","Expert only","Never"]),"Who is asked it.");
       return(q.kind==="where_today"?rowRo("Kind","Where today (M16): its answers are spots of today's city, each one's box on the wall where the georeference puts it, as wide as the fit's error (about "+(geoHonestM()||"?")+" m)","The rally asks it like any other question; a spot where the fit is poor would be unfair, so the fit's line on 3.1 › Georeference is its check."):"")+row("The question",kWords(q.q,function(l){return'aria-label="'+esc("The question ("+langNameEn(l)+")")+'"'},{rows:2}),"What the mascot asks (and the card shows), in the scope bar's language and audience: Fun and Expert each their own.")+
         row("The right answer",psel(Q+".ok.0",opts),"A place of the wall, or a section of it. Held in the ring, tapped on the wall or picked among the choices. A near miss counts (6.0 › Games).")+
         q.choices.map(function(c,k){return row("Choice "+fmtNum(k+1),psel(Q+".choices."+k,opts),"The places the visitor picks among: they glow on the wall while the question is asked, and the choice buttons name them. The right answer is one of them.")}).join("")+

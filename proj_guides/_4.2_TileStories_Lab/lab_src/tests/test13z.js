@@ -21,7 +21,8 @@ const mut = (k, s, a, b, why) => { if (!MUT.includes(k)) return s; if (s.indexOf
 const cx = { console, on() {}, emit() {}, pipe(n, v) { return v }, T(en, pt) { return { en, pt } } };
 vm.createContext(cx);
 const load = (f, m) => { let s = fs.readFileSync(path.join(SRC, f), 'utf8'); if (m) s = m(s); vm.runInContext(s, cx, { filename: f }) };
-['core/state.js', 'core/effects.js', 'world/places.js'].forEach(f => load(f));
+// world/time-plan.js as the page loads it: effectAlone reads its whenFitsHome (a use out of its When, the night's lanterns, counts alone; Time 80 %)
+['core/state.js', 'core/effects.js', 'world/places.js', 'world/time-plan.js'].forEach(f => load(f));
 load('world/moment-plan.js', s => {
   s = mut('order', s, 'function momentParts(m,uses){return(m.auto==="points"?momentAuto(uses):(m.parts||[]).slice()).sort(function(a,b){return a.at_s-b.at_s})}', 'function momentParts(m,uses){return m.auto==="points"?momentAuto(uses):(m.parts||[]).slice()}', 'the parts kept as written');
   s = mut('auto', s, '.slice().sort(function(a,b){return a.x-b.x}).map(function(u,i){return{use:u.id,at_s:i*MOMENT_RULES.auto_gap_s}})', '.map(function(u,i){return{use:u.id,at_s:i*MOMENT_RULES.auto_gap_s}})', 'Automatic in the list\'s order');

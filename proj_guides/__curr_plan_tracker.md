@@ -1,48 +1,53 @@
-# Plan tracker: Lab round 80 % · The map (P10.M3 from the wall to the city, P10.M4 today's city from the painter's eye; calls 178, 199; study `_4.10`)
+# Plan tracker: Lab round 80 % · Play and extras (P10.T4, P10.T5, P10.12; calls 178, 202; study `_4.8` W5, G2-G6, J1, J2, V2, M1, L2, C5; `_4.5` E8)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- 80 % · The map". Scratch: `...scratchpad\map\` (print `map\cap\map80.png`). One heavy run
-at a time (the `HEAVY_RUNNING` lock, name `builder-map`; free memory > 3 GB, CPU < 40 %). No git writes. 8642 stays up. Do not touch `__cond.md`, `IPCE/`,
-`___todo.md`, `__night_diary.md`. New voice lines registered only. No self-test, no FULL or core tier. No size or performance work. Media $0: one
-Overpass query (building footprints of the Lab section, for H8 and the static maps), Python and Blender drafts. Built to 80 %; the rest under "To 100 %".
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- 80 % · Play and extras". Scratch: `...scratchpad\play\` (print `play\cap\play80.png`). One heavy
+run at a time (the `HEAVY_RUNNING` lock, name `builder-play`; free memory > 3 GB, CPU < 40 %). No git writes. 8642 stays up. Do not touch `__cond.md`,
+`IPCE/`, `___todo.md`, `__night_diary.md`. New voice lines registered only. No self-test, no FULL or core tier. No size or performance work. Media $0
+(the palace's existing patches, the existing palace model). Built to 80 %; the rest under "To 100 %".
 
 ## Where it lives (decisions)
-- **Step 0 (call 199 (2)):** pure `storyCardPick` in `world/story-shelf-plan.js` (own place's stories first, then the ones passing through, by the
-  distance along the wall; unheard before heard inside each; 3, then "More stories ›"); `world/story-shelf.js` draws it; More stories › opens Explore ›
-  Stories scrolled to that place's section (`ui.xpStoryAt`).
-- **Pure rules** in new `world/geo-way-plan.js` (Unity PROPOSED `GeoDirectionRule`, `MapsHandoffRule`, `YouAreHereRule`, `StaticMapProjection`):
-  `geoWay` (the arrow's angle = bearing − the facing, hidden unless Verified; the distance; Fun's walk or "a tram ride"; Expert's km and compass),
-  `geoMapsUrl` (only the destination), `geoMapsApp` (Ask · Google · Apple), `geoSitePlace` (the museum on the wall or past an end), `geoMapPx`.
-  Facing = the compass direction a visitor looks in when facing the tiles (the help says so).
-- **UI** in new `world/geo-way.js` (You are here on the wall with Today's city and on the strip; the direction badge on a tapped place; Go see it
-  sheet with the guide's line and Save it for later; Settings › Maps app; What next?'s Go see it section; the card's Today Map made real with Show
-  it on the wall and Directions) and new `world/city-screen.js` (screen `city`: the static map, the band, the pins, You, the route's stops, the
-  summary card, Show me on the wall; Fun the treasure look; text L the list first).
-- **Static maps** drawn by `hero/scripts/m13_static_maps.py` from the OSM fixture + the footprints (`assets/media/map_city_lab.png`,
-  `map_today_<place>.png`), records `map_city_lab`, `map_today_*` in `core/media.js` (kind map, ODbL credit on the image and in the record).
-- **H8** `hero/H8/` (README, `h8_fetch.py` one Overpass query, `h8_project.js` the strip camera through `geo-plan.js`, `h8_blender.py` the
-  ceramic render); the record `h8_city3d` (picture, role repaint); look `ml_city3d` (Map layer, Massing) in `world/geo-rise.js` with the rise
-  along the tile grid (Calm one slow rise, Reduce Motion a cross-fade); act 4's `shows` (photo · city · both: the wipe); act 3's part `ml_grid`.
-- **M16** a question kind `where_today` in `D.wall.questions` (answers `today:<spot>`, boxes from the fit's tolerance).
-- **Tests:** `tests/test14r.js` (Node, MUTATE), `tests/test14s.js` (scenes geo_here, geo_go, geo_city, geo_rise, geo_wipe, geo_quiz + st_card's 3,
-  MUTATE), run twice.
+- **Pure rules** in new `world/time-play-plan.js` (Node-tested by `tests/test14t.js`; Unity PROPOSED `TimeLoupeRule`, `WhatChangedRule`, `YearScoreRule`,
+  `AskTimeParse`, `JourneyRule`, `DayShowRule`, `GalleryOrderRule`, the era facet in `FacetFilterRule`): the loupe's stops and stop pick, the circle,
+  `whatChanged` (the changes between two stops: the patches, the lost and built places; Expert's "what stayed"), `loupeOver` (the find in the glass),
+  `yearScore` / `yearChoices` (Guess the year: close · right, never a fail), `parseAskTime` (Ask's `set_time`), `placeEras` (L2), `galleryByDate` (C5),
+  `journeyPlan` (J1, the through-time journey's stops identical to the acts), `dayShowV` (J2, the Day axis along the show's clock).
+- **The shared session** pure in new `phone/session-plan.js` (Unity PROPOSED `SharedSessionRule`): the messages (only the clock and the events), a
+  find ticks once per phone, the late joiner's rest view.
+- **UI:** new `world/time-loupe.js` (+css: W5 the glass on the wall, G3 What changed, ✦ › Time loupe / Magic glass, 3.1 › Time › The time loupe);
+  new `world/time-journey.js` (J1 journeys as 6.3 moments, V2 the film through the story reel, J2 A day in 1700, M1 the palace model's rise);
+  new `world/time-games.js` (+css: G2 Guess the year, G4 Fun's pairs, G5 Ask's `set_time`, G6 the postcard's stamp, L2, C5's rows);
+  new `phone/shared-play.js` (+css: P10.12, the second phone frame, BroadcastChannel, Lab only, developer-only); scenes in new `world/play-scenes.js`.
+- **Tests:** `tests/test14t.js` (Node, MUTATE), `tests/test14u.js` (scenes tm_loupe, tm_journey, tm_dayshow, tm_guess, tm_ask, mp_two, MUTATE), run twice.
 
-## Steps (brief order: 0-9, then the tests)
-- [x] 0 the card's Stories: `storyCardPick` (story-shelf-plan.js), 3 then More stories (n) › → Explore › Stories at the place's section; scene st_more
-- [x] 1 You are here (M9): geo-way.js tag at the wall's right end with Today's city (Fun the sticker with the guide waving), the strip's museum mark; 3.1 passive rows
-- [x] 2 This way (M10): the badge on a tapped place, the arrow only with Facing verified; Fun walk/tram, Expert km + compass
-- [x] 3 Go see it (M11): sheet (the guide's line, Google/Apple per Settings › Maps app, destination-only URL), Save it for later (My list + P.cityLater), the visit card's row `city`, What next?'s section `city`; never in a tour step
-- [x] 4 the card's Today Map (M14): hero/scripts/m13_static_maps.py PNGs (light, dark), records map_today_*, pins (today, painted, You), Show it on the wall, Directions; 4.3 › Today Map › Show it on the wall
-- [x] 5 Today's city (M13): city-screen.js (screen `city`, switch in the search's map, band + sections, pins, You, route, summary, Show me on the wall, Fun treasure, text L list first); 2.6 › Wall mini-map › Today's city
-- [x] 6 H8 (blocks fallback: the footprints query failed twice, cap reached), geo-rise.js: ml_city3d rise along the grid, act 4 shows both (wipe), act 3 grid; 3.1 acts rows
-- [x] 7 M16: q_today_station (kind where_today, answers today:<spot>, box from the fit)
-- [x] 8 Editor rows (see the report's EDITOR_INDEX changes), row demos registered
-- [x] 9 lines registered (voice.lines): gw_here_line, gw_arrow_line, gw_go_line, gw_save_line, city_line, ml_city3d_line, ws_grid_line, ws_city_line (Fun + Expert, EN + PT)
-- [x] tests, print, docs, merge plan 200: test14r ALL PASS 7 (MUTATE=1: 7 red); test14s green on runs 2, 3 and 4 (run 1's geo_rise red: Reduce Motion set before a reset, fixed), MUTATE=1 7 red, MUTATE=arrow and =save red alone; green alone: test14h, test14i (moved: 5 looks), test14q (st_shelf moved to the 3-story pick), test14j, 14k, 14l, 14m, 14o, test14p, test14b, test14e, test8u (+7 scenes); test9x red only on [voice] (44 new lines, not rendered); test12g red only on [inplace] (stale before the round), [map] moved; test9v red on [panel] with Go see it Off too (not this round's); print map/cap/map80.png; PROTOTYPE_STRUCTURE, tests/README, hero/H8/README; build at 0
+## Steps (brief order: 0-7, then the tests)
+- [x] 0 the map's answers (call 202): nothing to build; facing as built; the map's To 100 % carried forward
+- [x] 1 the loupe (W5) + What changed (G3): print of two forms (play/cap/loupe_forms.png); the clear glass chosen (registration on the real tiles), the magnifier an option
+- [x] 2 J1 journeys as 6.3 moments (through_time = the acts by reference; palace_lives authored), V2 the film (story reel), J2 A day in 1700 (day1700 along the Day axis)
+- [x] 3 M1 the palace's model rises again as the years return before 1755 (its use stands down with its place)
+- [x] 4 G2 Guess the year (kind Year questions), G4 pairs (Fun), G5 set_time (tool + offline), G6 the postmark, L2 the era facet (Expert), C5 the Gallery's order (row To 100 %)
+- [x] 5 several phones (P10.12): session-plan.js, shared-play.js, 6.0 › Shared play, Add a phone, the late joiner
+- [x] 6 Editor rows (3.1 › Time › The time loupe, Games through time; 6.3 journeys; 6.0 › Shared play; 3.1 › Questions' Year), demos registered
+- [x] 7 lines registered (47 words, 26 with a voice; Fun + Expert, EN + PT)
+- [x] tests, print, docs, merge plan 203: test14t ALL PASS (MUTATE=1: 10 red; each named mutation red alone); test14u ALL PASS on its last run (runs before: tm_loupe's drag panned the wall, fixed; mp_two's find already ticked by tm_loupe, fixed), MUTATE=1 7 red; green alone: test14b, 14j, 14k, 14l, 14m, 14o, 14q, 14r, 14s, 14e, test8u (+6 scenes); test14c: ct_acts fixed (act 4 says today's city's line since the map round), ws_film red ("the tour's end offered no show", not yet traced); test9x red only on [voice] (new lines, not rendered); test13z [budget] red (26 of 25; Time 80 %'s To 100 % says it was not run since the lanterns); print play/cap/play80.png; PROTOTYPE_STRUCTURE, tests/README; build at 0
 
 ## Notes
-- Build at 0 at the start (map/build0.txt).
+- Build at 0 at the start (play/build0.txt).
 
 ## To 100 % (call 178: built to 80 %; the rest for the final 80 -> 100 % phase)
+- (Play 80 %) test14c's ws_film red (the tour's end offered no show) after ct_acts: trace it against the committed tree (is it this round's journeys in 6.3, or the pace after ct_acts?); test13z's [budget] 26 of 25.
+- (Play 80 %) The print: A day in 1700's dawn, dusk and night grades read faintly in the captures (JN.day passes them all; judge the grade on the phone); the two phones' frame sits below the stage (scroll); the loupe's dark and Playful frames were taken behind Ask's leftover panel.
+- (Play 80 %) The loupe: Expert's How we know per change, the edge arrow to a change off the screen, a fade-in of the inside at open; the glass inside a scene or a story not offered (it closes); the clear glass's other time drawn on the camera's frame without the true perspective (Unity's stencil-masked TimePatch under a screen-space circle).
+- (Play 80 %) What changed's finds: the patch's box is the scene's whole region (one change, the arcades); Expert's change list per region in Unity's several regions; the Time detective stamp's sticker art.
+- (Play 80 %) Journeys: The city through time's stops are edited on the scene's foldout and in 6.3 (the same data); "The acts' rows move to 6.3" stays a link (test14c pins the scene's rows); Add a stop / Remove a stop in 6.3 not built; J3 (the morning) not yet a journey.
+- (Play 80 %) A day in 1700: the night's lanterns are its last part (the painted night picture at the palace only); the bells' hour names (Expert: prime, vespers) and Fun's guide waking the city not said; the show's Along: The day is data (no 6.3 row yet).
+- (Play 80 %) M1: the model's sink is a cut (it stands down with its place); the rise follows the replay, not the sweep's own year; the gaiola at 1758 waits for its Blender model; 3.3.5 › the model's use › When not built (it follows its place).
+- (Play 80 %) Guess the year: along a route (one question a stop) not wired; Expert's free slide counts the control's year (the track's stops are uneven); Fun's choices are three stops, no picture ticks; the confetti (and its Reduce Motion off) not built.
+- (Play 80 %) Which came first?: from the places' Built years and the wall's tiles (tapPicture), not the sort's own cards; 6.2 › the timeline sort › Pairs for Fun proposed (the switch is on 3.1 › Time › Games through time).
+- (Play 80 %) Ask through time: the offline reading answers "show / see / what was" questions only; the live agent's set_time is registered but not tried with a key (no paid call); "a year with no content moves only the markers" said in the answer's words.
+- (Play 80 %) The postcard's stamp: the visit card's stops visited not listed; the selfie carries the same postmark.
+- (Play 80 %) The era filter: Search's chips row not given the eras (the sheet only); 2.6 › Filters › Era (On / Off) is data `D.app.main.search.eras` with no row yet. The Gallery by date: 5.2 › Gallery looks › Order's row and the year band under the counter not drawn (`galleryYears` is built).
+- (Play 80 %) Several phones: the second frame is this whole page again (its load doubles the page's); the show's clock is not shared (each phone plays from the event), a scene ended on one ends on the other; the bench's missed stops are recorded (sp.bench) but not played as a reel; the QR code and "Pass the phone" not built; Unity's Netcode / Relay or Nearby.
+- (Play 80 %) test10x / test10y (3.1 › Time's new foldouts, 6.3's journeys, 6.0's Shared play against EDITOR_INDEX) and the self-test not run.
 - (The map 80 %) H8 and the static maps are drawn from the streets alone: the footprints' Overpass query failed twice (502, a mirror's timeout) and the round's cap is two, so no third was sent. Run `hero/H8/h8_fetch.py` once, then h8_mesh, h8_project, h8_blender and `hero/scripts/m13_static_maps.py`: the massing becomes buildings, the maps gain them. DGT LiDAR heights in Unity.
 - (The map 80 %) The rise is the picture revealed cell by cell (each cell sliding up out of its tile); Fun's pop and soft tick, Expert's heights on tap and the sources line not built; the massing a few cm proud of the wall (true parallax) is Unity's.
 - (The map 80 %) Act 4's wipe runs on the act's own time (both: the photo first); a wipe the visitor drags, or follows the time control, is Unity's shader mask (`_4.8`'s control). The grid is today's streets inside the palace's region; the old streets of the 1756-58 plan (faint, "Reconstruction") and the whole Baixa await the plan's georeference (half a day of points); M8 (Tinoco's 1650 plan draped) not built.
@@ -54,6 +59,7 @@ Overpass query (building footprints of the Lab section, for H8 and the static ma
 - (The map 80 %) M16: one Where today question (the station); Expert's "drag today's pin onto the painting", the distance off in metres, the hint ladder's "Warmer" by distance not built; the bank's Editor shows the kind (passive) but no Add a spot.
 - (The map 80 %) App › 1.2 › Components › Map (the Map component's looks per theme, moved up from 4.3's element) proposed to the index, not built: the static images carry the looks (light, dark, treasure).
 - (The map 80 %) test10x / test10y (the new 2.6, 3.1, 4.3, 1.3 rows against EDITOR_INDEX) and the self-test not run.
+- (The map review) The Ribeira Palace's today spot reads "Praça Dom Luís I" in Today's city's list while its Today Map page says "Praça do Comércio" (one today per place, from one home); act 3's grid and act 4's wipe shots covered by the tour's tap card in the print; City in 3D faint (street blocks); test14i's geo_shore flaky once.
 - (Stories 80 %) S3's guess is a spoken line (Seventy years? Seven years?): the Guess the year slider in months (§5.9) not built; S3's lady at the opera (Raquel · Sonia cameo) not written.
 - (Stories 80 %) The shelf's Fun look (big tiles with the guide's face, the kind as a sticker) and Expert's sources' count not built: one list for all; the set stories are History with their section's name.
 - (Stories 80 %) The weave's teasers come only from 6.4 stories with words (tease, gist, callback); a card's Story block has none; the hook is the finale's story (S1) said at the first stop, not in the welcome's own words; the payoff at the route's end line, not after the show.
@@ -98,15 +104,12 @@ Overpass query (building footprints of the Lab section, for H8 and the static ma
 - (B3) The finale's Tell me the story is tested on the time control's journey host with a stand-in scene, not after a played scene.
 - (B3) test10x, test10y (the 6.4 node, 7.2 › Stories, the parity with EDITOR_INDEX) and the self-test (6.4's rows' demos) not run.
 - (B3) Today's city: the contrast tokens judged on the real wall in Unity (the Lab's wall picture is soft); a casing per street class.
-- (B2) The fit's along-river stage is one line for every section; the 22 m panel needs a scale a stretch (piecewise, joined smoothly); the
-  section blending of the camera is built but only tested on one section.
+- (B2) The fit's along-river stage is one line for every section; the 22 m panel needs a scale a stretch (piecewise, joined smoothly); the section blending of the camera is built but only tested on one section.
 - (B2) The terrain is a demo profile inland of the river (d -> z), not the DGT LiDAR; the points' heights typed by hand.
-- (B2) Half-automatic registration: the Wikidata proposals by name (a place's Q id field on 3.3.1), the point proposer of §5.5; the proposal
-  today is the nearest named feature of the OSM fixture within 400 m.
+- (B2) Half-automatic registration: the Wikidata proposals by name (a place's Q id field on 3.3.1), the point proposer of §5.5; the proposal today is the nearest named feature of the OSM fixture within 400 m.
 - (B2) "Pick on the map" is Pick on the wall (no map in the Editor yet): the map round's screen gives a real map picker.
 - (B2) The Today Map block still has its own geo field: it should read the place's today.at (one source; the card round).
-- (B2) A tour step's today form (cue Tour step, the palace: "Today, this is the Praça…"), Ask the guide's show_today tool, the route's end's
-  offer (_4.10 §5.4); the "this way" arrow and the facing (the map's 80 % round).
+- (B2) A tour step's today form (cue Tour step, the palace: "Today, this is the Praça…"), Ask the guide's show_today tool, the route's end's offer (_4.10 §5.4); the "this way" arrow and the facing (the map's 80 % round).
 - (B2) Expert's street years ("Rua Augusta, 1760s") and the shore's landfill strip with its decades (the historian); the 1700 shore.
 - (B2) Fun's chalk lines: an audience changes only content (call 37 a), so a chalk look is a Playful style option to propose.
 - (B2) The bake runs in the Lab at load and on each change (the records keep counts, the lines in memory); Unity bakes into MapLayerAsset files.

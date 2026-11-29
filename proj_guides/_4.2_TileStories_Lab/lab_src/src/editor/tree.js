@@ -155,7 +155,7 @@ var ED_PLAN={
   "2.4":[{part:"mk:looks"},{part:"cond:table"},{part:"mk:time"},{fo:"g:1"},{fo:"g:3"},{fo:"g:4"},{fo:"g:5"}],
   "2.5":[{fo:"g:2"},{fo:"g:7"},{fo:"g:8"},{fo:"g:9"}],
   "2.6":[{all:"g:10"}],
-  "6.0":[{part:"exp:shared"},{part:"exp:gamerules"},{part:"exp:suggest"},{part:"exp:offers"},{part:"exp:storyrules"}],
+  "6.0":[{part:"exp:shared"},{part:"exp:gamerules"},{part:"exp:suggest"},{part:"exp:offers"},{part:"exp:storyrules"},{part:"exp:sharedplay"}],
   "6.2":[{part:"exp:game"}],
   "6.1":[{part:"exp:route"}],
   "6.3":[{part:"exp:moment"}],

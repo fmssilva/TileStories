@@ -1255,3 +1255,12 @@ What each test file in this folder checks, by the modules it covers. How to run 
   `tests/test14s.js` (about 6 min) presses the developer's and the visitor's controls: the console's `st_more`, `geo_here`, `geo_go`,
   `geo_city`, `geo_rise`, `geo_wipe`, `geo_quiz`; [forms] Fun's treasure map, text L's list first (MUTATE: more, here, arrow, go, save, city,
   rise, wipe, quiz). Moved: test8u (the console's scenes counted with this round's 7).
+- **80 % · Play and extras: the time loupe, journeys, A day in 1700, Guess the year, several phones** (`world/time-play-plan`, `world/time-loupe`,
+  `world/time-journey`, `world/time-games`, `phone/session-plan`, `phone/shared-play`, `world/play-scenes`, round 80 % · Play and extras, calls 178, 202):
+  `tests/test14t.js` (Node, 1 s): [loupe] the rim's stops and pick, the circle; [changed] What changed and What stayed, the find held 1 s;
+  [year] right, close, far, Fun's choices; [ask] set_time's parse; [era] a place's eras and the filter; [journey] the through-time journey is
+  the acts' plan, the authored journey, the build's check; [day] the Day axis along the show; [session] the cleaned messages, a find once per
+  phone, the late joiner, the Gallery by date and Fun's pairs (MUTATE: loupe, changed, year, ask, era, journey, day, session).
+  `tests/test14u.js` (about 5 min) presses the developer's and the visitor's controls: the console's `tm_loupe`, `tm_journey`, `tm_dayshow`,
+  `tm_guess`, `tm_ask`, `mp_two`; [stamp] the postcard's postmark (MUTATE: loupe, journey, day, guess, ask, two, stamp). Moved: test8u (the
+  console's scenes counted with this round's 6).

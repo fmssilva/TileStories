@@ -39,8 +39,9 @@ const { chromium, labUrl } = require('./pw');
   // ---------- [editor] 6.3 Moments ----------
   await R('ui.tab="exp";Object.keys(ui.op).forEach(function(k){ui.op[k]=false});ui.op["n:6.3"]=true;renderAll(false);""'); await W(500);
   const items = await J('[].map.call(ed.querySelectorAll(\'details[data-fo^="mom:"]\'),function(d){var s=d.querySelector(":scope > summary");return d.dataset.fo+"|"+(s?s.textContent.replace(/\\s+/g," ").trim():"")})');
-  ok('[editor] Experiences › 6.3 Moments lists Automatic first ("every use that points at the content, left to right"), then The wall comes alive and Dusk',
-    items.length === 3 && /^mom:auto\|.*Automatic · every use that points at the content, left to right/.test(items[0]) && /^mom:alive\|.*The wall comes alive/.test(items[1]) && /^mom:dusk\|.*Dusk/.test(items[2]), items);
+  // Play and extras 80 % added the journeys (The city through time, The palace's three lives) and A day in 1700 after these three
+  ok('[editor] Experiences › 6.3 Moments lists Automatic first ("every use that points at the content, left to right"), then The wall comes alive and Dusk (then the journeys and A day in 1700)',
+    items.length === 6 && /^mom:through_time\|/.test(items[3]) && /^mom:palace_lives\|/.test(items[4]) && /^mom:day1700\|/.test(items[5]) && /^mom:auto\|.*Automatic · every use that points at the content, left to right/.test(items[0]) && /^mom:alive\|.*The wall comes alive/.test(items[1]) && /^mom:dusk\|.*Dusk/.test(items[2]), items);
   const opened = await click('#ed details[data-fo="mom:alive"] > summary', 500);
   const rows = await J('(function(){var d=ed.querySelector(\'details[data-fo="mom:alive"]\');return d?[].map.call(d.querySelectorAll(".row .rl,.row > label,.row > span:first-child"),function(x){return x.textContent.replace(/\\s+/g," ").trim()}).filter(Boolean):[]})()');
   const parts = await J('ed.querySelectorAll(\'details[data-fo="mom:alive"] [data-wmdel]\').length');

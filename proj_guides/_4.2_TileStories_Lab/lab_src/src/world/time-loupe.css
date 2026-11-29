@@ -1,0 +1,29 @@
+/* The time loupe (world/time-loupe.js, round 80 % · Play and extras): the glass's rim over the wall (the other time is drawn inside it on
+   the wall's canvas), the stop chip on its rim, its close button, "No change here" and What changed's counter. Every value a theme
+   token. Unity: TimeLoupeView (a UI Toolkit ring, USS from the same tokens) over the stencil-masked TimePatch layer. */
+.tlp{position:absolute;z-index:6;box-sizing:border-box;border-radius:var(--ts-radius-round);box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent),0 0 0 var(--ts-space-1) var(--ts-app-glass),var(--ts-glass-shadow);pointer-events:none}
+.tlp__glass{position:absolute;inset:0;border-radius:var(--ts-radius-round);cursor:grab;pointer-events:auto;touch-action:none}
+.tlp__glass:active{cursor:grabbing}
+/* the rim's soft ripple while the glass rests (none under Reduce Motion) */
+.tlp::after{content:"";position:absolute;inset:calc(-1 * var(--ts-space-1));border-radius:var(--ts-radius-round);border:var(--ts-line-width) solid var(--ts-accent);opacity:0;animation:tl-ripple var(--ts-duration-pulse) var(--ts-ease) infinite;pointer-events:none}
+@keyframes tl-ripple{0%{opacity:0.7;scale:1}100%{opacity:0;scale:1.08}}   /* tween: TimeLoupeView's rim ripple (opacity 0.7 -> 0, scale 1 -> 1.08), none under Reduce Motion */
+.tlp--still::after{animation:none}
+/* nothing changes inside: a quiet rim and its words, so what stayed is part of the lesson */
+.tlp--same{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-ink-3),0 0 0 var(--ts-space-1) var(--ts-app-glass),var(--ts-glass-shadow)}
+.tlp__same{position:absolute;left:50%;bottom:var(--ts-space-3);translate:-50% 0;width:max-content;max-width:90%;padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-pill-radius);
+  background:var(--ts-app-glass);color:var(--ts-ink);font:600 var(--ts-size-caption)/1.2 var(--ts-font-body);text-align:center}
+/* the stop chip on the rim, at its top; a tap moves to the next stop */
+.tlp__stop{position:absolute;left:50%;top:0;translate:-50% -50%;display:flex;align-items:center;gap:var(--ts-space-1);width:max-content;max-width:150%;min-height:var(--ts-touch-target);
+  padding:0 var(--ts-space-3);border:0;border-radius:var(--ts-pill-radius);background:var(--ts-accent);color:var(--ts-on-accent);font:700 var(--ts-size-caption)/1.1 var(--ts-font-body);cursor:pointer;pointer-events:auto}
+.tlp__stop .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+.tlp__x{position:absolute;right:0;top:12%;translate:40% -50%;width:var(--ts-touch-target);height:var(--ts-touch-target);display:grid;place-items:center;border:0;border-radius:var(--ts-radius-round);
+  background:var(--ts-app-glass);color:var(--ts-ink);box-shadow:var(--ts-glass-shadow);cursor:pointer;pointer-events:auto}
+.tlp__count{position:absolute;left:50%;bottom:0;translate:-50% 50%;width:max-content;padding:var(--ts-space-1) var(--ts-space-3);border-radius:var(--ts-pill-radius);
+  background:var(--ts-surface);color:var(--ts-ink);font:700 var(--ts-size-body)/1.2 var(--ts-font-display);box-shadow:var(--ts-glass-shadow)}
+.tlp__acts{position:absolute;left:50%;top:100%;translate:-50% var(--ts-space-3);display:flex;gap:var(--ts-space-2);width:max-content;pointer-events:auto}
+/* Fun: the magic glass, a thicker rim */
+.tlp--fun{box-shadow:inset 0 0 0 calc(2 * var(--ts-chosen-border)) var(--ts-accent),0 0 0 var(--ts-space-2) var(--ts-surface),var(--ts-glass-shadow)}
+.tlp--fun .tlp__stop{font-size:var(--ts-size-body)}
+/* text L: the stop chip large, under the glass (outside the circle) */
+.tlp--big .tlp__stop{top:auto;bottom:0;translate:-50% calc(100% + var(--ts-space-2));font-size:var(--ts-size-body)}
+.tlp--big .tlp__acts{translate:-50% calc(var(--ts-touch-target) + var(--ts-space-4))}

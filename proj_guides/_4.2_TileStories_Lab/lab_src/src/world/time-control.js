@@ -200,7 +200,7 @@ edPart("wall:time",function(){var T0=D.wall.time,props=tmProposals(),TS=timeStat
                 (yrs?row("Fun's words",tmWords(ai,si,"fun"),"Fun's own words for it, when they differ (Long ago, The big shake): words before numbers. Empty: its name."):"")+
                 row("Importance",pseg(sb+".imp",["1","2","3"],["1","2","3"]),"Who sees it, as places do: Fun sees importance 1 (four ticks), Expert at a Quick visit 1-2, Expert every stop.")+
                 (!yrs&&typeof tdStopRows==="function"?tdStopRows(a,s,sb):"")},4)}).join("")+
-          (yrs?tmHighlights(a,ai):"")},3)}).join("")})});
+          (yrs?tmHighlights(a,ai):"")},3)}).join("")+pipe("tm.rows","")})});
 /* 3.1 › Time › an axis's Highlights (round B2, call 184 c): each an event of the axis drawn in the accent on the uniform ruler, its span,
    its name, and its zoom ruler (the span it opens, its unit, its stops: each a moment and the scene's still it shows), in place; + Add a
    highlight at the stop the wall shows; each row's ▶ opens its zoom on the phone. Unity: TimeHighlight entries on TimeAxisDefinition */

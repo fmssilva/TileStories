@@ -192,7 +192,7 @@ on("voice.lines",function(V){var O="world/wall-rally",g=rallyGame();if(!g)return
   ["quick","classic","deep"].forEach(function(len){var n=Math.min(rallyCount(len),rallyPick(rallyPool(),{aud:a,places:rallyPlaces(g)}).length);if(ns.indexOf(n)<0)ns.push(n)});
   if(a==="expert")V.add(O,"The rally · Play's offer"+who,TXT("rally_offer"));ns.forEach(function(n){V.add(O,"The rally · the start, "+n+" questions"+who,fmt(TXT("rally_start"),fmtNum(n)))});
   V.add(O,"The rally · a stop's question"+who,TXT("rally_stop"));V.add(O,"The rally · the finale"+who,TXT("rally_finale"));
-  (D.wall.questions||[]).forEach(function(q){if(!(q.shown==="all"||q.shown===a))return;V.add(O,"The rally · "+q.id+": the question"+who,L(q.q));V.add(O,"The rally · "+q.id+": the explanation"+who,L(q.why));
+  (D.wall.questions||[]).forEach(function(q){if(!(q.shown==="all"||q.shown===a)||q.kind==="year")return;V.add(O,"The rally · "+q.id+": the question"+who,L(q.q));V.add(O,"The rally · "+q.id+": the explanation"+who,L(q.why));
     V.add(O,"The rally · "+q.id+": not quite"+who,rtFill(TXT("rally_wrong"),[wqAnsName(q.ok[0])]))});
   [1,2,3].forEach(function(k){V.add(O,"The rally · right "+k+who,TXT("rally_right_"+k))});["near","none"].concat(rallyFormOf(a).tries>1?["again"]:[]).forEach(function(k){V.add(O,"The rally · "+k+who,TXT("rally_"+k))});
   ["all","most","some","none"].forEach(function(k){V.add(O,"The rally · the end, "+k+who,TXT("rally_end_"+k))})})});

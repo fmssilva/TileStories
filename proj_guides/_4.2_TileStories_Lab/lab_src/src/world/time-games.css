@@ -1,0 +1,19 @@
+/* Games through time (world/time-games.js, round 80 % · Play and extras): Guess the year's card at the phone's top (the question, Fun's
+   three choices or Expert's That's my guess, the verdict) and Which came first?'s two pictures. Every value a theme token. Unity:
+   GuessYearView, PairModeView (UI Toolkit USS from the same tokens). */
+.tg{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);top:var(--ts-space-4);z-index:7;display:flex;flex-direction:column;gap:var(--ts-space-2);padding:var(--ts-space-3) var(--ts-space-4);
+  border-radius:var(--ts-radius-l);background:var(--ts-app-glass);box-shadow:var(--ts-glass-shadow);color:var(--ts-ink)}
+.tg__h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--ts-space-2);font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-accent-text);text-transform:uppercase}
+.tg__q{margin:0;font:600 var(--ts-size-body)/1.35 var(--ts-font-display)}
+.tg__choices{display:flex;flex-wrap:wrap;gap:var(--ts-space-2)}
+.tg__choices>*{flex:1 1 30%}
+.tg__v{margin:0;font:700 var(--ts-size-lede)/1.25 var(--ts-font-display)}
+.tg__v--right{color:var(--ts-accent-text)}
+.tg--fun .tg__q{font-size:var(--ts-size-lede)}
+.tg--big .tg__q{font-size:var(--ts-size-heading)}
+/* Which came first?: two tiles of the wall, a tap on the older; once picked, each tile's year and a ring on the right one */
+.tg__pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--ts-space-3)}
+.tg__pic{position:relative;min-height:calc(3 * var(--ts-touch-target));border:var(--ts-outline-width) solid var(--ts-surface);border-radius:var(--ts-radius-m);background-size:cover;background-position:center;cursor:pointer;overflow:hidden}
+.tg__pic span{position:absolute;left:0;right:0;bottom:0;padding:var(--ts-space-1) var(--ts-space-2);background:var(--ts-scrim);color:var(--ts-on-scrim);font:700 var(--ts-size-caption)/1.2 var(--ts-font-body)}
+.tg__pic.is-right{border-color:var(--ts-accent)}
+.tg__pic.is-wrong{opacity:0.7}

@@ -34,7 +34,7 @@ function findList(w){var out=[];findTexts(w).forEach(function(s){s.split(",").fo
    place's categories: its main one, then its Also), ints (its interests' ids, _4.7 §6.6), fate (its 1755 fate: lost, damaged, survived
    or ""), today (round P10.7f: "standing" when it still stands, PLACE_TODAY)}. Each text field is kept folded */
 function findEntry(o){var f=function(a){return(a||[]).map(foldText).map(function(s){return s.replace(/\s+/g," ").trim()}).filter(Boolean)};
-  return{id:o.id,kind:o.kind||"place",also:o.also||"",at:o.at==null?null:o.at,sec:o.sec||"",level:o.level||9,order:o.order||0,n:o.n||0,soon:!!o.soon,catKeys:o.catKeys||[],ints:o.ints||[],fate:o.fate||"",today:o.today||"",
+  return{id:o.id,kind:o.kind||"place",also:o.also||"",at:o.at==null?null:o.at,sec:o.sec||"",level:o.level||9,order:o.order||0,n:o.n||0,soon:!!o.soon,catKeys:o.catKeys||[],ints:o.ints||[],fate:o.fate||"",today:o.today||"",eras:o.eras||[],
     f:{name:f(o.names),key:f(o.keys),syn:f(o.syns),cat:f(o.cats)}}}
 /* the synonym groups of the wall's Terms (a row's words, every one equal for the search) that touch these texts (a group's word is one
    of the texts' words, or a phrase of them): their words */
@@ -48,7 +48,7 @@ function findEntriesOf(src){var W=src.plane&&src.plane.w||1,secs=src.sections||[
     out=[];
   (src.places||[]).forEach(function(p,i){var names=findTexts(p.name),keys=findList(p.keywords),ck=[p.category].concat(p.also||[]).filter(function(k){return!!catOf(k)}),
       cn=[];ck.forEach(function(k){cn=cn.concat(findTexts(catOf(k).name))});
-    out.push(findEntry({id:p.id,kind:"place",names:names,keys:keys,syns:findSynonyms(names.concat(keys),groups),cats:cn,catKeys:ck,ints:p.ints,fate:p.fate,today:placeToday(p),at:p.pos.x/W,sec:secOf(p.pos.x),level:levelRank(p,src.levels),order:i,soon:p.soon}))});
+    out.push(findEntry({id:p.id,kind:"place",names:names,keys:keys,syns:findSynonyms(names.concat(keys),groups),cats:cn,catKeys:ck,ints:p.ints,fate:p.fate,today:placeToday(p),eras:typeof placeEras==="function"&&typeof termsOf==="function"?placeEras(p,termsOf("era")):[],at:p.pos.x/W,sec:secOf(p.pos.x),level:levelRank(p,src.levels),order:i,soon:p.soon}))});
   secs.forEach(function(s,i){out.push(findEntry({id:s.id,kind:"section",names:findTexts(s.name),at:(s.x0+s.x1)/2/W,sec:s.id,level:5,order:i,n:(src.places||[]).filter(function(p){return secOf(p.pos.x)===s.id}).length}))});
   (src.finds||[]).forEach(function(z,i){var x=(z.box.x0+z.box.x1)/2;out.push(findEntry({id:z.id,kind:"detail",also:z.find,names:findTexts(z.name),at:x/W,sec:secOf(x),level:6,order:i}))});
   return out}
@@ -94,9 +94,9 @@ function findRecentAdd(list,item){var k=function(x){return x.id?"id:"+x.id:"q:"+
 /* the facets a filter holds, in the sheet's order: categories (a place's main one and its Also), interests (the roll-up of its blocks'),
    the 1755 fate (Lost · Damaged · Survived, from its condition), today (Still standing: round P10.7f, _4.7 §6.6), the section (a chapter
    of the map) */
-var FACETS=["cats","ints","fates","today","sec"],FATES=["fate_lost","fate_damaged","fate_survived"],TODAYS=["today_standing"];
+var FACETS=["cats","ints","fates","today","eras","sec"],FATES=["fate_lost","fate_damaged","fate_survived"],TODAYS=["today_standing"];
 /* a place's values for one facet: cats / ints / fates / today a list, sec its section's id */
-function facetValues(e,k){return k==="cats"?e.catKeys||[]:k==="ints"?e.ints||[]:k==="fates"?(e.fate?[e.fate]:[]):k==="today"?(e.today==="standing"?["today_standing"]:[]):[e.sec||""]}
+function facetValues(e,k){return k==="cats"?e.catKeys||[]:k==="ints"?e.ints||[]:k==="fates"?(e.fate?[e.fate]:[]):k==="today"?(e.today==="standing"?["today_standing"]:[]):k==="eras"?e.eras||[]:[e.sec||""]}
 /* the one filter reader: a place (its entry, or any {catKeys, ints, fate, sec}) passes f {cats, ints, fates (lists: any of them), sec (one
    section's id)}: within a facet any chosen value lets it through, across facets every facet that has a choice must (Religious + Lost:
    the churches lost in 1755). No filter, or one with nothing chosen, passes everything. Read by the finder, findCatOk (the wall's markers,

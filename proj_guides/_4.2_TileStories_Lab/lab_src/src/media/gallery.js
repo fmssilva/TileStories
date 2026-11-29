@@ -18,8 +18,8 @@ D.poi.galleryImgs=["media:paco_gallery_1","media:paco_gallery_2","media:paco_gal
 ui.viewerAt=0;ui.gallery=null;   // the viewer's picture, and {point, from: "card" | "tap"} while it is open
 var GALLERY_SWIPE=40;   // px: a swipe is a horizontal move this long, more across than down (a tap is under 10 px: BLOCKS_MAP's rule)
 /* a point's pictures: the open point's own list, another point's Gallery block */
-function galleryPics(pointId){var cur=ui.m&&ui.m.poi||"painting";if(!pointId||pointId===cur)return D.poi.galleryImgs;
-  var b=((POINTS[pointId]||{}).card||[]).filter(function(x){return x.kind==="gallery"})[0];return b&&b.c&&b.c.imgs||[]}
+function galleryPics(pointId){var cur=ui.m&&ui.m.poi||"painting";if(!pointId||pointId===cur)return pipe("gallery.items",D.poi.galleryImgs);
+  var b=((POINTS[pointId]||{}).card||[]).filter(function(x){return x.kind==="gallery"})[0];return pipe("gallery.items",b&&b.c&&b.c.imgs||[])}
 /* the still look of each layout: Peek strip, Grid, Filmstrip, Stack, One at a time (its first frame) */
 function carouselStill(st,c){var o=st.o,ci=c.imgs||D.poi.galleryImgs,arch=o.frame==="arch"?" arch":"",h;
   var marks=o.marks==="dots"?'<div class="cmarks">'+ci.map(function(x,i){return'<i class="'+(i===0?"on":"")+'"></i>'}).join("")+'</div>':o.marks==="count"?'<div class="cmarks n">'+esc(fmt(TXT("viewer_position"),1,ci.length))+'</div>':"";

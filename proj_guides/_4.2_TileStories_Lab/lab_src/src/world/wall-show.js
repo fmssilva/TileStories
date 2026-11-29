@@ -26,14 +26,15 @@ function wmWindows(){var out=[];D.wall.pois.forEach(function(p){(p.world.shapes|
   else if(g.pts.length>1){var b=wallBox(g.pts);out.push({id:p.id+":"+sh.key,x:(b.x0+b.x1)/2,box:b,pts:g.closed?g.pts:null})}})});return out}
 /* the visitor's context for a plan */
 function wmCtx(){var m=motionNow();return{len:lengthNow(),aud:audienceNow(),reduce:!!m.reduce,calm:!!m.calm,fade_s:D.app.motion.reduced==="cut"?0:(motionMs("fade")||200)/1000,uses:wmUses()}}
-function wmPlan(m){return m.kind==="dusk"?duskPlan(m,wmWindows(),wmCtx()):momentPlan(m,wmCtx())}
+function wmPlan(m){return m.kind==="journey"?jnPlan(m):m.kind==="dusk"?duskPlan(m,wmWindows(),wmCtx()):momentPlan(m,wmCtx())}
 /* the moment as the scene frame plays it */
 function wmScene(m){return{id:"m_"+m.id,kind:m.kind,name:L(m.name),moment:m.id,words:m.words,record:""}}
 /* the moment offered as the route's finale (the first with finale on), the ones the visitor may start */
 function wmFinale(){return(D.wall.moments||[]).filter(function(m){return m.finale===true||m.finale==="true"})[0]||null}
 function wmVisitor(){return(D.wall.moments||[]).filter(function(m){return(m.visitor===true||m.visitor==="true")&&(m.kind!=="show"||momentParts(m,wmUses()).length)})}
 /* a moment started: offered in the tour's balloon (o.offer, its step o.st: the route's finale), else played at once (the visitor chose it) */
-function wmStart(m,o){o=o||{};if(!m||!worldOn())return false;var plan=wmPlan(m),sc=wmScene(m);
+/* round 80 % · Play and extras (J1): a journey plays in its own host (world/time-journey.js: its scene's frame, or the story reel) */
+function wmStart(m,o){o=o||{};if(!m||!worldOn())return false;if(m.kind==="journey")return jnStart(m,o);var plan=wmPlan(m),sc=wmScene(m);
   // round P10.9: a visitor's start that must ask the way first (world/show-watch.js): offered with the choice's line, never paced
   if(o.ask){if(G.scene)sceneEnd("aborted");return sceneOffer(sc,null,{plan:plan,why:o.why,line:TXT("sw_ask")})}
   if(o.offer){if(!sceneOffer(sc,o.st,{plan:plan,then:o.then,why:o.why}))return false;sgPaced("show","shown");if(typeof gdLog==="function")gdLog("event","a moment offered · "+sc.name+" · "+(o.why||""));return true}
@@ -102,13 +103,13 @@ on("voice.lines",function(V){var O="world/wall-show";(D.wall.moments||[]).forEac
 ui.moment=null;
 function wmCur(){return momentById(ui.moment)||(D.wall.moments||[])[1]||(D.wall.moments||[])[0]||null}
 function wmUseName(id){var o=lifeUses().filter(function(x){return x.u.id===id})[0];return o?(o.p?L(o.p.name):"The wall")+" · "+o.u.name:id+" (missing)"}
-function wmLine(m){var u=wmUses();if(m.kind==="dusk"){var n=wmWindows().length;return{sub:"automatic · every region with the role Window or door glows",count:n+(n===1?" window":" windows")}}
+function wmLine(m){var u=wmUses();if(m.kind==="journey")return jnLine(m);if(m.kind==="dusk"){var n=wmWindows().length;return{sub:"automatic · every region with the role Window or door glows",count:n+(n===1?" window":" windows")}}
   var n2=momentParts(m,u).length;return{sub:m.auto?"every use that points at the content, left to right":(m.finale===true||m.finale==="true"?"the finale of every tour · ":"")+momentPlan(m,Object.assign(wmCtx(),{len:"classic"})).len_s+" s",count:n2+(n2===1?" part":" parts")}}
 edList("exp:moments",function(){var cur=wmCur();return(D.wall.moments||[]).map(function(m){var s=wmLine(m);return{fo:"mom:"+m.id,title:m.auto==="points"?"Automatic · every use that points at the content, left to right":L(m.name),sub:s.sub,count:s.count,cur:!!cur&&cur.id===m.id}})});
 ed.addEventListener("toggle",function(e){var d=e.target,id=d.dataset&&d.dataset.fo;if(!id||id.indexOf("mom:")!==0||!d.open||edQuiet(d))return;var mid=id.slice(4);
   Object.keys(ui.op).forEach(function(k){if(k.indexOf("mom:")===0&&k!==id)ui.op[k]=false});ui.op[id]=true;if(wmCur()&&mid===wmCur().id)return;ui.moment=mid;renderAll(false)},true);
 /* the plan for the scope bar's visitor in one line */
-function wmPlanLine(m){var p=wmPlan(m);if(m.kind==="dusk")return p.len_s+" s, "+(p.form==="full"?p.glows.length+" windows one by one, one every "+p.step_s+" s ("+p.hz+" light changes a second)":p.form==="calm"?"Calm: every window on at once, no flicker":"Reduce Motion: a still, every window lit")+", the warm grade "+Math.round(p.grade*100)+" %";
+function wmPlanLine(m){var p=wmPlan(m);if(m.kind==="journey")return jnPlanLine(p);if(m.kind==="dusk")return p.len_s+" s, "+(p.form==="full"?p.glows.length+" windows one by one, one every "+p.step_s+" s ("+p.hz+" light changes a second)":p.form==="calm"?"Calm: every window on at once, no flicker":"Reduce Motion: a still, every window lit")+", the warm grade "+Math.round(p.grade*100)+" %";
   return p.len_s+" s, "+(p.form==="full"?(p.version==="fun"?"Fun: Azu conducts":"Expert")+": "+p.parts.map(function(q){return q.use+" "+q.t0+"-"+q.t1+" s"}).join(", "):(p.form==="calm"?"Calm":"Reduce Motion")+": "+p.stills.map(function(q){return q.key+" "+q.t0+"-"+q.t1+" s"}).join(", ")+(p.fade_s?", "+p.fade_s+" s cross-fades":", cuts"))+(p.dropped.length?". Left out: "+p.dropped.map(function(d){return d.use+" ("+d.why+")"}).join("; "):"")}
 var WM_LEN_NAMES={quick:"Quick",classic:"Normal",deep:"Deep"};
 edPart("exp:moment",function(){var m=wmCur();if(!m)return note("No moments on this wall yet.");var i=D.wall.moments.indexOf(m),b="D.wall.moments."+i,us=wmUses(),opts=us.map(function(u){return[u.id,wmUseName(u.id)]}),cost=momentCost(m,us.map(function(u){return{id:u.id,cost:u.cost}}),EFFECT_COSTS);
@@ -121,6 +122,7 @@ edPart("exp:moment",function(){var m=wmCur();if(!m)return note("No moments on th
   var tail=rowRo("For this visit",wmPlanLine(m),"What plays for the scope bar's visitor (audience, visit length, motion): each part's seconds, the stills of Calm and Reduce Motion, what is left out and why.")+
     rowRo("Its cost",cost+" of "+D.wall.budget+" points, counted alone","While it plays its parts' uses play together and every other use waits, so it counts alone in the wall's budget (as a scene does); the build checks it (tools/effects_check.js).")+
     row("Try",'<button class="ubtn sm" type="button" data-wmtry="'+esc(m.id)+'">Play it on the phone</button>',"Plays it now on the preview phone, as the visitor would start it (no offer).");
+  if(m.kind==="journey")return jnRows(m,b,i,lens,starts,tail);
   if(m.kind==="dusk"){var wins=wmWindows();
     return rowRo("Kind","Dusk · automatic","Every region with the role Window or door (Places › the place › 3.3.2 › its shapes' Role) glows, one by one from the left, with a warm grade over the wall: painted glows only, never darkening. Calm: all at once, no flicker; Reduce Motion: a still. Unity: region materials with an emissive tint, URP's soft grade on the wall copy only.")+
       rowRo("Its windows",wins.length+": "+wins.map(function(w){return w.id}).join(", ")||"none yet","Automatic, left to right: give a region the role Window or door to add it.")+

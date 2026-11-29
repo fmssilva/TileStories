@@ -237,7 +237,7 @@ function storyOfSet(id){var z=typeof zoneById==="function"?zoneById(id):null,sec
   var k=D.wall.plane.pxcm||1,ps=(D.wall.pois||[]).filter(function(p){return p.pos.x>=sec.x0&&p.pos.x<sec.x1}).sort(function(a,b){return a.pos.x-b.pos.x}),pl=ps.filter(function(p){return p.card})[0]||ps[0];
   return{id:"set:"+id,home:"set",zone:id,place:pl?pl.id:"",name:z.name,kind:"history",sure:"medium",sources:[],hook:null,teller:"guide",end:{kind:"none"},
     beats:[{id:"set",line:z.story,frame:{place:pl?pl.id:"",box_cm:{x0:Math.round(sec.x0/k),y0:20,x1:Math.round(sec.x1/k),y1:Math.round(D.wall.plane.h/k)-10}}}]}}
-function storyOf(id){id=String(id||"");var m=/^(card|acts|moment|zoom|set):(.+)$/.exec(id);if(m)return m[1]==="card"?storyOfCard(m[2]):m[1]==="acts"?storyOfActs(m[2]):m[1]==="zoom"?storyOfZoom(m[2]):m[1]==="set"?storyOfSet(m[2]):storyOfMoment(m[2]);
+function storyOf(id){id=String(id||"");var m=/^(card|acts|moment|zoom|set|journey):(.+)$/.exec(id);if(m)return m[1]==="journey"?(typeof storyOfJourney==="function"?storyOfJourney(m[2]):null):m[1]==="card"?storyOfCard(m[2]):m[1]==="acts"?storyOfActs(m[2]):m[1]==="zoom"?storyOfZoom(m[2]):m[1]==="set"?storyOfSet(m[2]):storyOfMoment(m[2]);
   var st=(D.wall.stories||[]).filter(function(x){return x.id===id})[0];return st?Object.assign({home:"list"},st):null}
 /* every story a visitor can be told: the 6.4 stories, then each card's Story block (Automatic · from the cards) */
 function storyList(){var out=(D.wall.stories||[]).map(function(x){return storyOf(x.id)});

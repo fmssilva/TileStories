@@ -90,6 +90,8 @@ function capFramed(fr,fn,words){var cv=document.createElement("canvas");cv.width
     c.fillStyle=capCol("--ts-accent-text");if(words.eyebrow)capText(c,words.eyebrow.toUpperCase(),x,y,maxW,"600",26*k,"--ts-font-body");
     c.fillStyle=capCol("--ts-ink");capText(c,words.title,x,y+66*k,maxW,"600",58*k,"--ts-font-display");
     c.fillStyle=capCol("--ts-ink-2");capText(c,words.credit,x,y+118*k,L0.w-12,"400",23*k,"--ts-font-body");
+    // round 80 % · Play and extras (G6): the wall's time as a postmark on the window's top right ("Lisbon · 1758")
+    if(words.stamp&&typeof capPostmark==="function")capPostmark(c,L0,words.stamp,dark);
     if(fr.stickers)capStickers(c,L0,fr,words);return cv})}
 /* Fun's stickers: a tile, a heart and a star round the window's corners (each white-edged, a little turned), and the find count */
 function capStickers(c,L0,fr,words){var sh=function(fn,x,y,rot){c.save();c.translate(x,y);c.rotate(rot);c.shadowColor=c32(CAP_ART.night,0.28);c.shadowBlur=14;c.shadowOffsetY=5;fn();c.restore()};
@@ -130,7 +132,7 @@ function capPostcard(){var fr=capFrame(),p=capPlace(),pl=D.wall.plane;
       // Azu on the ledge at the place's foot, on the side with room, waving (his feet on the ledge: the picture's own margin under them)
       if(az){var s=Math.min(320,L0.w*0.32),foot=Math.min(L0.y0+L0.h-16,cy+rr*0.62),right=cx+rr*0.3+s<L0.x0+L0.w,ax=right?cx+rr*0.3:cx-rr*0.3-s;ax=Math.max(L0.x0,Math.min(L0.x0+L0.w-s,ax));
         c.fillStyle=c32(CAP_ART.night,0.34);c.beginPath();c.ellipse(ax+s/2,foot,s*0.24,s*0.045,0,0,Math.PI*2);c.fill();c.drawImage(az,ax,foot-s*0.96,s,s);ui.cap.azuBox={x:Math.round(ax),y:Math.round(foot-s*0.96),s:Math.round(s)}}
-      ui.cap.spot={place:p?p.id:"",x:Math.round(cx),y:Math.round(cy)}},{eyebrow:p?L(p.name):"",title:TXT("cap_wall"),credit:TXT("cap_credit"),finds:fmt(TXT("cap_finds"),fmtNum(capFindCount()))})}).then(function(cv){ui.cap.frame=fr;return cv})}
+      ui.cap.spot={place:p?p.id:"",x:Math.round(cx),y:Math.round(cy)}},{eyebrow:p?L(p.name):"",title:TXT("cap_wall"),credit:TXT("cap_credit"),finds:fmt(TXT("cap_finds"),fmtNum(capFindCount())),stamp:typeof capTimeStamp==="function"?capTimeStamp():""})}).then(function(cv){ui.cap.frame=fr;return cv})}
 /* Fun's find count: the places and details the visitor found (the album's) */
 function capFindCount(){try{var c=albumCount();return c.got}catch(e){return 0}}
 
@@ -154,7 +156,7 @@ function capSelfie(){var fr=capFrame(),p=capPlace();
       if(az){var s=Math.min(330,fw*0.4);c.drawImage(az,fx+fw-s*0.92,fy+fh-s*0.98,s,s);ui.cap.azuBox={x:Math.round(fx+fw-s*0.92),y:Math.round(fy+fh-s*0.98),s:Math.round(s)}}
       // said honestly, on the picture itself: a composite
       var lab=TXT("cap_composite");c.font=capFont("600",24,"--ts-font-body");var tw=c.measureText(lab).width+36;c.fillStyle=c32(CAP_ART.night,0.62);capRound(c,L0.x0+18,L0.y0+18,tw,46,23);c.fill();
-      c.fillStyle=c32(CAP_ART.white,1);c.textAlign="left";c.fillText(lab,L0.x0+36,L0.y0+50);ui.cap.label=lab},{eyebrow:p?L(p.name):"",title:TXT("cap_wall"),credit:TXT("cap_credit"),finds:fmt(TXT("cap_finds"),fmtNum(capFindCount()))})}).then(function(cv){ui.cap.frame=fr;return cv})}
+      c.fillStyle=c32(CAP_ART.white,1);c.textAlign="left";c.fillText(lab,L0.x0+36,L0.y0+50);ui.cap.label=lab},{eyebrow:p?L(p.name):"",title:TXT("cap_wall"),credit:TXT("cap_credit"),finds:fmt(TXT("cap_finds"),fmtNum(capFindCount())),stamp:typeof capTimeStamp==="function"?capTimeStamp():""})}).then(function(cv){ui.cap.frame=fr;return cv})}
 
 /* ----- the sheet: the picture, Share, the other keepsakes, Done ----- */
 var CAP_MAKE={postcard:capPostcard,selfie:capSelfie,card:function(){return vcRender(vcModelNow())}};

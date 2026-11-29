@@ -15,7 +15,7 @@ function ctsKey(k){ph.dispatchEvent(new PointerEvent("pointerenter"));document.d
 /* A tour of the wall played to its last stop's end (the other stops skipped as seen): the finale's offer */
 function ctsTourEnd(){rtStart("wall_tour",{why:"the scene",from:"start",pose:true});return twUntil(function(){return ui.route&&ui.route.phase==="stop"&&G.on},15000).then(function(ok){if(!ok)return false;
   var R=ui.route,cur=R.stops[R.i].place;R.stops.forEach(function(s){if(s.place!==cur)R.state=routeReduce(R.state,{type:"skip",id:s.place,how:"seen"},rtCtx(R,rtHere()))});
-  rtsEnd();return twUntil(function(){return G.scene&&G.scene.sc.kind==="show"&&G.scene.phase==="offer"&&G.scene.at},20000)})}
+  rtsEnd();return twUntil(function(){return G.scene&&G.scene.sc.kind==="show"&&G.scene.phase==="offer"&&G.scene.at},40000)/* 40 s: since Stories 80 % the tour's end plays the weave's callback (about 10 s) before the show's offer and its line */})}
 /* the slider's track pressed at a share of its width (the visitor's drag ends there) */
 function ctsSlide(el,f){var r=el.getBoundingClientRect(),o={bubbles:true,cancelable:true,composed:true,pointerId:53,pointerType:"touch",isPrimary:true,clientX:r.left+r.width*f,clientY:r.top+r.height/2};
   el.dispatchEvent(new PointerEvent("pointerdown",o));document.dispatchEvent(new PointerEvent("pointerup",o))}
@@ -35,7 +35,7 @@ AGSCENES.push({id:"ct_acts",where:"wall",label:"The city through time · the 175
       d.seen=s.actsSeen;d.k=s.actKSeen;d.said=Object.keys(s.said);if(d.seen.join()!=="c1700,quake,rebuild,today")return bad("the acts did not play in order ("+d.seen+")");
       if(!(d.k.rebuild>=1&&d.k.today>=1))return bad("the rebuilding or today did not draw on the region ("+JSON.stringify(d.k)+")");
       if(!/Reconstruction/.test(d.labels.rebuild||"")||!/1758/.test(d.labels.rebuild||""))return bad("act 3 has no label at the top ("+JSON.stringify(d.labels)+")");
-      if(!d.said.some(function(t){return/Pombal/.test(t)})||!d.said.some(function(t){return/Today the Praça/.test(t)}))return bad("the rebuilding's or today's line was not said ("+d.said.join(" | ")+")");
+      if(!d.said.some(function(t){return/Pombal/.test(t)})||!d.said.some(function(t){return/Today the Praça|today's city/.test(t)}))return bad("the rebuilding's or today's line was not said ("+d.said.join(" | ")+")");
       var rg=ph.querySelector('.tc [data-tc="v"]');if(!rg)return bad("no time control on the phone");d.v0=timeState().years;ctsSlide(rg,0);return tmsSettle().then(function(){return gsWait(300)}).then(function(){d.v=timeState().years;d.at=s.actK;d.top=(ph.querySelector(".ws-top")||{}).textContent||"";
         if(d.v!==stopIndex("years","c1700")||d.at.a!=="c1700"||d.at.k!==0||!/c\. 1700/.test(d.top))return bad("the slider did not take the region back to c. 1700 ("+JSON.stringify({v:d.v,at:d.at,top:d.top})+")");
         gsTap('.tc [data-tc="done"]');return twUntil(function(){return!G.scene||G.scene!==s},3000)})}).then(function(r){if(Array.isArray(r))return r;if(!r)return bad("Done did not close the slider");d.last=G.sceneLast.acts;

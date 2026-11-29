@@ -1,7 +1,27 @@
-# The TileStories Editor index (version 2.28.0, edit in place, 2026-11-29)
+# The TileStories Editor index (version 2.29.0, edit in place, 2026-11-29)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.29.0** (2026-11-29) records round 80 % · Play and extras (`_4.8`'s P10.T4 journeys, a day in 1700 and the time loupe,
+P10.T5 games and Ask through time, and `_4.5`'s E8 as P10.12 several phones; calls 178 and 202). It adds parts on 3.1, 6.0, 6.3 and 7.5;
+no node moved:
+- **3.1 The wall › Time:** a new foldout **The time loupe** (On · Off, Opens on (a stop), Look: Clear glass · Magnifier, At Calm (Off by
+  default), What changed (passive: the changes the glass can find, the palace's arcades)), and a new foldout **Games through time**
+  (Guess the year, Which came first? (Fun), Ask through time (passive: Ask's `set_time`), The postcard's stamp (passive)). Unity PROPOSED
+  `TimeLoupe`.
+- **3.1 › Questions:** a question may be of the kind **Year** (The question, It shows, The explanation, Shown): Guess the year asks it,
+  three a round (Expert on the time control: within 5 years right, within 25 close; Fun one of three stops).
+- **6.3 Moments:** gains the kind **Journey**: Its scene (a link: "The city through time" holds the earthquake scene's acts by
+  reference, one home), its stops as an accordion (an act or a stop picked from 3.1 › Time, the seconds per visit length, its line),
+  How to watch (On the wall · Like a film · Ask), and the shared rows. **A day in 1700** is a show along The day (its "Along" data only,
+  no row yet).
+- **6.0 Shared rules › Shared play** (a new part, `exp:sharedplay`, LAB ONLY): Shared play (On · Off, Off by default), Its join words,
+  The late joiner (passive: "You joined at stop 4: hear the first 3 on the bench?"). The preview bar gains **Add a phone**. Unity
+  PROPOSED `SharedSession` (real networking).
+- **7.5 Ask's tools:** gains `set_time` (Auto): Ask moves the wall's time ("show me the palace before the quake").
+- **Proposed, data only so far:** 2.6 › Filters › **Era** (Expert), 5.2 › Gallery looks › **Order** (by date), 1.3 › Capture and share
+  › **The postmark** (the wall's year on the postcard); Guess the year and Which came first? proposed to move to **6.2 Games**.
 
 **Version 2.28.0** (2026-11-29) records round 80 % · The map (`_4.10`'s P10.M3 from the wall to the city and P10.M4 today's city
 from the painter's eye, calls 178 and 199). It adds parts on 3.1, 4.3, 1.3, 2.6, 5.1, 5.2 and the visitor's Settings; no node moved:
