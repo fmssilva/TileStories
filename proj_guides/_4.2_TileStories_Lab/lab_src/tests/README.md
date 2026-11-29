@@ -1238,3 +1238,12 @@ What each test file in this folder checks, by the modules it covers. How to run 
   `tm_step`, `rt_butterfly` (call 193 b); [pills] no wall pointer over Explore (call 193); [forms] Fun, Reduce Motion, text L, PT; [editor]
   3.1 › The day, 5.2 › The time of day, Two stops, Its life line, Go to a time, a sound's When (MUTATE: zoom, day, now, card, step,
   butterfly, pills, forms, editor). Moved: test8u (the console's scenes counted with this round's 5).
+- **80 % Stories: the shelf, the weave, the endings, the tile comic, myth or fact, S2 and S3** (`world/story-shelf-plan`, `world/story-shelf`,
+  `world/story-weave`, `world/story-shelf-scenes`, `world/story-plan`, `world/story-show`, `world/time-plan`'s cyclic day, round 80 %
+  Stories, calls 178, 196): `tests/test14p.js` (Node, 1 s): [stories] S2 and S3's lengths, media and ends; [shelf] every story once by
+  section, n of m heard; [heard] the memory kept across visits only when allowed; [weave] the wall tour's spine (hook, teaser paid off at its
+  next stop, callback, cameo; Fun one, Quick none); [ends] never two asks in a row; [offer] a story's first place, the 4 min gap; [day]
+  night on to dawn (MUTATE: shelf, heard, weave, ends, offer, day). `tests/test14q.js` (about 5 min) presses the developer's controls: the
+  console's `st_shelf`, `st_weave`, `st_offer`, `st_myth`, `st_comic`, `st_card`; [forms] PT, Fun's stars, text L's panel (MUTATE: shelf,
+  weave, offer, myth, comic, card). Moved: test14o's `tm_day` (night › dawn forward), test8u (the console's scenes counted with this
+  round's 6).

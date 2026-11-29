@@ -20,7 +20,7 @@
    beat; a find's time to aim and hold, a cameo's hand-over; Calm's longer pause; text L's characters a caption; the reel's characters a
    beat and beats at Classic (code declarations); Calm's zoom; at most one choice, one cameo and one question a story; the kinds whose
    opening line is said (a legend, an imagined story); the frame round a place's marker (wall units) */
-var STORY_RULES={kinds:["history","legend","curiosity","imagined"],sure:["high","medium","low"],ends:["question","tellback","offer","callback","none"],
+var STORY_RULES={kinds:["history","legend","curiosity","imagined"],sure:["high","medium","low"],ends:["question","myth","tellback","offer","callback","told","none"],asks:["question","myth"],
   lens:["quick","classic","deep"],wps:2.5,pad_s:1.2,find_s:5,cameo_s:1.5,calm_pad_s:1.5,text_l_chars:140,reel_chars:280,classic_max:8,
   calm_zoom:1.5,zoom:3,find_hold_s:1.2,max:{choice:1,cameo:1,question:1},kind_said:["legend","imagined"],marker_r:22,spot_r:12,
   quotes:["sourced","as_said"]};
@@ -63,7 +63,17 @@ D.wall.stories=[
     frame:{place:"ribeira_palace",part:"palace_front"},tags:{len:"deep",aud:["expert"]}}],
   end:{kind:"question",line:TAud({expert:T("A question for you: what did the new houses hide inside their walls?","Uma pergunta para si: o que escondiam as casas novas dentro das paredes?"),fun:T("Tell your grown-up what Pombal said first!","Conta ao teu crescido o que o Pombal disse primeiro!")}),
     fun:"tellback",answer:T("A wooden cage, the gaiola.","Uma gaiola de madeira."),
-    look:TAud({expert:T("And the old palace? It's still right here, in the tiles, as it was.","E o velho paço? Continua aqui mesmo, nos azulejos, tal como era."),fun:T("And the old palace? It's still right here in the tiles. Look up and find it!","E o velho palácio? Continua aqui nos azulejos. Olha lá para cima e encontra-o!")})}},
+    look:TAud({expert:T("And the old palace? It's still right here, in the tiles, as it was.","E o velho paço? Continua aqui mesmo, nos azulejos, tal como era."),fun:T("And the old palace? It's still right here in the tiles. Look up and find it!","E o velho palácio? Continua aqui nos azulejos. Olha lá para cima e encontra-o!")}),
+    // round 80 % Stories (F10 b): the question may join the quiz rally (Expert), as a question of the rally's own shape: point at the answer
+    rally:{ok:["ribeira_palace"],choices:["ribeira_palace","twin_tower_church","arched_gate"],
+      q:TAud({expert:T("After 1755, where did the great new square open to the river? Point at it.","Depois de 1755, onde se abriu a grande praça nova para o rio? Aponte para ela."),fun:T("Where did they build the giant square after the earthquake? Point at it!","Onde fizeram a praça gigante depois do terramoto? Aponta para ela!")}),
+      why:TAud({expert:T("Where the Ribeira Palace had stood: the Praça do Comércio.","Onde estivera o Paço da Ribeira: a Praça do Comércio."),fun:T("Right where the palace used to be!","Mesmo onde era o palácio!")})}},
+  // round 80 % Stories (P4, §5.5): the weave's words: its tease (the wall tour's hook, said at the welcome when this story is the finale's),
+  // its gist (the payoff) and its callback (the end recalls it)
+  tease:TAud({expert:T("Keep one question in mind as we walk: why isn't the great palace by the river there anymore? By the end, you'll know.","Guarde uma pergunta enquanto caminhamos: porque é que o grande paço junto ao rio já lá não está? No fim, vai saber."),
+    fun:T("Here's a mystery for our walk: the biggest house on this wall isn't there anymore. Why? By the end, you'll know!","Um mistério para o nosso passeio: a maior casa desta parede já não existe. Porquê? No fim, vais saber!")}),
+  gist:TAud({expert:T("And now you know why the palace isn't there anymore: one November morning in 1755 the earthquake took it, and the city opened a great square in its place.","E agora já sabe porque é que o paço já lá não está: numa manhã de novembro de 1755 o terramoto levou-o, e a cidade abriu uma grande praça no seu lugar."),
+    fun:T("Now you know where the palace went: the great earthquake of 1755 knocked it down, and the city built a giant square right there!","Agora já sabes onde foi o palácio: o grande terramoto de 1755 deitou-o abaixo, e a cidade fez ali mesmo uma praça gigante!")})},
  /* round P10.11 (_4.9 §5.9 S5, P3, F6, F9; _4.5 T7): S5, the story route. Imagined (Tomé is made up, the places real), c. 1700 so he sees
     the city the wall shows. Its stops are its beats' links (link: the place the beat walks to), never typed: the Tagus (the Arched
     gate, the first beat's place) → the square (the Twin-tower church's card) → the Ribeira Palace → the bells (the Domed church) →
@@ -106,7 +116,87 @@ D.wall.stories=[
       fun:T("From up on the castle hill he sees everything at once: the river, the ships, the palace, the roofs. Just like you, now!","Lá do alto do castelo vê tudo de uma vez: o rio, os navios, o palácio, os telhados. Tal como tu, agora!")}),frame:{box_cm:{x0:4,y0:30,x1:158,y1:110}},tags:{len:"deep"}}],
   end:{kind:"callback",line:TAud({expert:T("Remember Tomé's ship? Find it again on the river.","Lembra-se do navio do Tomé? Encontre-o outra vez no rio."),fun:T("Remember Tomé's ship? Find it again on the river!","Lembras-te do navio do Tomé? Encontra-o outra vez no rio!")}),
     find:{place:"ribeira_palace",part:"river"},hint:TAud({expert:T("Look along the river, where the ships ride at anchor.","Procure ao longo do rio, onde os navios estão ancorados."),fun:T("Look along the river, where the ships are!","Procura ao longo do rio, onde estão os navios!")}),tell:T("Tell your grown-up what Tomé chose at the square!","Conta ao teu crescido o que o Tomé escolheu na praça!"),
-    look:TAud({expert:T("And Tomé's Lisbon? It's still right here, in the tiles.","E a Lisboa do Tomé? Continua aqui mesmo, nos azulejos."),fun:T("And Tomé's Lisbon? It's all still here in the tiles. Look up!","E a Lisboa do Tomé? Está toda aqui nos azulejos. Olha lá para cima!")})}}];
+    look:TAud({expert:T("And Tomé's Lisbon? It's still right here, in the tiles.","E a Lisboa do Tomé? Continua aqui mesmo, nos azulejos."),fun:T("And Tomé's Lisbon? It's all still here in the tiles. Look up!","E a Lisboa do Tomé? Está toda aqui nos azulejos. Olha lá para cima!")})}},
+ /* round 80 % Stories (_4.9 §5.9 S2, F5, F8, F10 a, F11): S2 "Two ravens and a ship", a Legend (the relics' voyage of 1173 is recorded,
+    the ravens are the legend): its kind's line first; its media the painting first (the ship on the river, the living river, the birds
+    over it), then Lisbon's arms (an 1890 print, public domain) and the tile comic's panel (the app's drawing); Classic's sound beat (close
+    your eyes: the river's bed); its end myth or fact, then the find "a ship on the river with a bird above it" (Fun then tells it back) */
+ {id:"s2_ravens",name:T("Two ravens and a ship","Dois corvos e um navio"),kind:"legend",sure:"low",
+  sources:[{by:"Lisbon's heraldry",title:T("The city's arms: a ship with a raven at the bow and the stern, after the relics of Saint Vincent (1173)","As armas da cidade: um navio com um corvo na proa e na popa, das relíquias de São Vicente (1173)"),url:""},
+    {by:"The chronicles",title:T("The relics' voyage of 1173 is recorded; the ravens are the legend","A viagem das relíquias em 1173 está registada; os corvos são a lenda"),url:""}],
+  kind_line:TAud({expert:T("This one's a legend. Nobody can prove it, but Lisbon has told it for eight hundred years.","Esta é uma lenda. Ninguém a pode provar, mas Lisboa conta-a há oitocentos anos."),
+    fun:T("This one's a legend! Nobody can prove it, but Lisbon has been telling it for eight hundred years.","Esta é uma lenda! Ninguém a consegue provar, mas Lisboa conta-a há oitocentos anos.")}),
+  hook:TAud({expert:T("Lisbon's coat of arms has a ship and two black birds on it. Why birds?","O brasão de Lisboa tem um navio e duas aves negras. Porquê aves?"),
+    fun:T("Lisbon's flag has a ship and two black birds on it. Why birds, of all things?","A bandeira de Lisboa tem um navio e duas aves pretas. Porquê aves, logo?")}),
+  teller:"guide",
+  beats:[
+   {id:"r1",line:TAud({expert:T("Long ago a saint called Vincent died far away in Spain. The story says two ravens guarded his body, so no animal could touch it.","Há muito tempo, um santo chamado Vicente morreu longe, em Espanha. Conta-se que dois corvos guardaram o seu corpo, para que nenhum animal lhe tocasse."),
+      fun:T("Long ago, a saint called Vincent died far away. The story says two ravens stood guard over him, day and night!","Há muito tempo, um santo chamado Vicente morreu longe daqui. Conta-se que dois corvos o guardaram, de dia e de noite!")}),
+    frame:{place:"arched_gate",part:"shape_1"},media:"media:s11_s2_panel"},
+   {id:"r2",line:TAud({expert:T("Close your eyes for a moment and listen: the river, the oars, the gulls. Centuries later, in 1173, King Afonso Henriques sent a ship to bring the saint home to Lisbon…","Feche os olhos por um momento e escute: o rio, os remos, as gaivotas. Séculos depois, em 1173, o rei D. Afonso Henriques mandou um navio trazer o santo para Lisboa…"),
+      fun:T("Close your eyes and listen: the river, the oars, the seagulls! Hundreds of years later, Portugal's very first king sent a ship to bring the saint home…","Fecha os olhos e escuta: o rio, os remos, as gaivotas! Centenas de anos depois, o primeiro rei de Portugal mandou um navio trazer o santo para casa…")}),
+    after:TAud({expert:T("Open your eyes: there's the river.","Abra os olhos: ali está o rio."),fun:T("Now open your eyes: there's the river!","Agora abre os olhos: ali está o rio!")}),
+    sounds:T("[the river lapping, oars, gulls]","[o rio a bater, remos, gaivotas]"),frame:{place:"ribeira_palace",part:"river"},media:"media:h6_bed_river",look:"none",tags:{len:"classic"}},
+   {id:"r3",line:TAud({expert:T("…and the two ravens flew beside the ship all the way, up the coast and into the Tagus.","…e os dois corvos voaram ao lado do navio o caminho todo, costa acima e Tejo adentro."),
+      fun:T("…and the two ravens flew right beside the ship, all the way up the coast and into this river!","…e os dois corvos voaram mesmo ao lado do navio, costa acima, até entrarem neste rio!")}),
+    frame:{place:"ribeira_palace",part:"river"},use:"ow1"},
+   {id:"r4",line:TAud({expert:T("That's why Lisbon's arms still show a ship with a raven at each end.","É por isso que as armas de Lisboa ainda mostram um navio com um corvo em cada ponta."),
+      fun:T("That's why Lisbon's flag still has a ship with a raven at each end. Look for it in the streets today!","É por isso que a bandeira de Lisboa ainda tem um navio com um corvo em cada ponta. Procura-a hoje nas ruas!")}),
+    frame:{place:"arched_gate",part:"shape_1"},media:"media:s11_s2_arms"},
+   {id:"r_how",how:true,line:T("How we know: the ship that brought Saint Vincent's relics in 1173 is in the chronicles; the ravens are the legend's part, told ever since.","Como sabemos: o navio que trouxe as relíquias de São Vicente em 1173 está nas crónicas; os corvos são a parte da lenda, contada desde então."),
+    frame:{place:"arched_gate",part:"shape_1"},tags:{len:"deep",aud:["expert"]}}],
+  end:{kind:"myth",verdict:"myth",
+    line:TAud({expert:T("Myth or fact: two ravens flew beside the ship all the way from the Algarve?","Mito ou facto: dois corvos voaram ao lado do navio desde o Algarve?"),fun:T("Myth or fact? Two ravens flew next to the ship all the way to Lisbon!","Mito ou facto? Dois corvos voaram ao lado do navio até Lisboa!")}),
+    answer:TAud({expert:T("A legend! The ship and the saint's relics are history; the ravens are the part people love to tell.","Uma lenda! O navio e as relíquias do santo são história; os corvos são a parte que as pessoas adoram contar."),fun:T("It's a legend! Nobody saw the ravens for sure, but Lisbon loves this story.","É uma lenda! Ninguém viu os corvos de certeza, mas Lisboa adora esta história.")}),
+    find:{place:"arched_gate",part:"shape_1"},find_line:TAud({expert:T("Now find a ship on the river with a bird above it.","Agora encontre um navio no rio com uma ave por cima."),fun:T("Now find a ship on the river with a bird above it!","Agora encontra um navio no rio com uma ave por cima!")}),
+    hint:TAud({expert:T("Look along the river, at the ships by the arched gate.","Procure ao longo do rio, nos navios junto à porta em arco."),fun:T("Look along the river, near the arched gate!","Procura ao longo do rio, perto da porta em arco!")}),
+    tell:T("Tell your grown-up why Lisbon's flag has two ravens!","Conta ao teu crescido porque é que a bandeira de Lisboa tem dois corvos!"),
+    reader:T("For the grown-up: Saint Vincent is Lisbon's patron saint; his relics came up the Tagus by ship in 1173.","Para o crescido: São Vicente é o padroeiro de Lisboa; as suas relíquias subiram o Tejo de barco em 1173."),
+    look:TAud({expert:T("And the ravens' river? It's right here in the tiles, ships and all.","E o rio dos corvos? Está aqui mesmo nos azulejos, com navios e tudo."),fun:T("And the ravens' river? It's right here in the tiles. Look up!","E o rio dos corvos? Está aqui nos azulejos. Olha lá para cima!")})},
+  tease:TAud({expert:T("Keep an eye on the river ahead: two black birds are about to explain Lisbon's flag.","Fique de olho no rio mais à frente: duas aves negras vão explicar a bandeira de Lisboa."),
+    fun:T("Watch the river up ahead: two black birds are going to tell us a secret about Lisbon's flag!","Olha para o rio ali à frente: duas aves pretas vão contar-nos um segredo da bandeira de Lisboa!")}),
+  gist:TAud({expert:T("Here's the river I promised: the legend says two ravens guarded Saint Vincent's ship all the way here, and Lisbon's arms still carry them.","Aqui está o rio que prometi: diz a lenda que dois corvos guardaram o navio de São Vicente até aqui, e as armas de Lisboa ainda os mostram."),
+    fun:T("Here's the river I promised! The legend says two ravens flew with a saint's ship all the way here, and they're still on Lisbon's flag.","Aqui está o rio que prometi! Diz a lenda que dois corvos voaram com o navio de um santo até aqui, e ainda estão na bandeira de Lisboa.")}),
+  callback:TAud({expert:T("Remember the two ravens on the river? Look for them on Lisbon's flags and lampposts in the city today.","Lembra-se dos dois corvos no rio? Procure-os hoje nas bandeiras e candeeiros da cidade."),
+    fun:T("Remember the two ravens on the river? Look for them on Lisbon's flags and lampposts today!","Lembras-te dos dois corvos no rio? Procura-os hoje nas bandeiras e candeeiros de Lisboa!")})},
+ /* round 80 % Stories (_4.9 §5.9 S3, F5, F10 a): S3 "Seven months of opera", a Curiosity about the painting as a document of a date: the
+    opera house beside the palace's west end, built fifty years after the tiles (an empty patch on the wall); the tile comic's panel of its
+    façade (Imagined · AI) and Le Bas's engraving of its ruins (1757, public domain); its end myth or fact */
+ {id:"s3_opera",name:T("Seven months of opera","Sete meses de ópera"),kind:"curiosity",sure:"high",
+  sources:[{by:"The Ópera do Tejo",title:T("Opened on 31 March 1755 (Galli-Bibiena's design), destroyed on 1 November 1755","Inaugurada a 31 de março de 1755 (projeto de Galli-Bibiena), destruída a 1 de novembro de 1755"),url:""},
+    {by:"Jacques-Philippe Le Bas",title:T("The ruins of the opera, an engraving of 1757","As ruínas da ópera, gravura de 1757"),url:"https://commons.wikimedia.org/wiki/File:Opera_do_Tejo_ruins_by_Jacques_Philippe_Le_Bas_1757.jpg"}],
+  hook:TAud({expert:T("Lisbon built one of the grandest opera houses in Europe, right here beside the palace. Guess how long it lasted?","Lisboa construiu uma das maiores casas de ópera da Europa, mesmo aqui ao lado do paço. Adivinhe quanto tempo durou?"),
+    fun:T("Lisbon built a giant, golden opera house right here, next to the palace. Guess how long it lasted!","Lisboa construiu uma ópera gigante e dourada mesmo aqui, ao lado do palácio. Adivinha quanto tempo durou!")}),
+  teller:"guide",
+  beats:[
+   {id:"o1",line:TAud({expert:T("Seventy years? Seven years? Take a guess…","Setenta anos? Sete anos? Arrisque um palpite…"),fun:T("Seventy years? Seven years? Have a guess…","Setenta anos? Sete anos? Dá um palpite…")}),
+    frame:{place:"ribeira_palace",box_cm:{x0:56,y0:74,x1:80,y1:102}}},
+   {id:"o2",line:TAud({expert:T("Seven months! It opened on the 31st of March 1755, and the earthquake took it on the 1st of November.","Sete meses! Abriu a 31 de março de 1755, e o terramoto levou-a a 1 de novembro."),
+      fun:T("Just seven months! It opened in the spring of 1755, and the big earthquake knocked it down that November.","Só sete meses! Abriu na primavera de 1755, e o grande terramoto deitou-a abaixo nesse novembro.")}),
+    frame:{place:"ribeira_palace",box_cm:{x0:56,y0:74,x1:80,y1:102}}},
+   {id:"o3",line:TAud({expert:T("King José loved opera, so he brought an Italian architect, Giovanni Carlo Galli-Bibiena, to build it.","O rei D. José adorava ópera, por isso trouxe um arquiteto italiano, Giovanni Carlo Galli-Bibiena, para a construir."),
+      fun:T("King José loved opera so much that he brought a famous architect all the way from Italy to build it.","O rei D. José gostava tanto de ópera que trouxe um arquiteto famoso lá de Itália para a construir.")}),
+    frame:{place:"ribeira_palace",part:"palace_front"},tags:{len:"classic"}},
+   {id:"o4",line:TAud({expert:T("And here's the strange part: you won't find it in the tiles. The painter worked around 1700, fifty years before it was built.","E aqui vem a parte estranha: não a vai encontrar nos azulejos. O pintor trabalhou por volta de 1700, cinquenta anos antes de ela ser construída."),
+      fun:T("And here's the funny part: it's not in the tiles! The painter finished fifty years before it was built.","E agora a parte engraçada: não está nos azulejos! O pintor acabou cinquenta anos antes de ela ser construída.")}),
+    frame:{place:"ribeira_palace",box_cm:{x0:56,y0:74,x1:80,y1:102}}},
+   {id:"o5",line:TAud({expert:T("So here is how it might have looked, drawn in tiles, just for you.","Por isso, aqui está como talvez fosse, desenhada em azulejos, só para si."),fun:T("So I drew it for you, in tiles, just as it might have looked!","Por isso desenhei-a para ti, em azulejos, tal como talvez fosse!")}),
+    frame:{place:"ribeira_palace",box_cm:{x0:56,y0:74,x1:80,y1:102}},media:"media:s11_s3_panel",tags:{len:"classic"}},
+   {id:"o6",line:TAud({expert:T("All that's left are drawings of its ruins, like this engraving by Le Bas, from 1757.","Só restam desenhos das suas ruínas, como esta gravura de Le Bas, de 1757."),fun:T("All that's left are old drawings of its ruins, like this one.","Só restam desenhos antigos das suas ruínas, como este.")}),
+    frame:{place:"ribeira_palace",box_cm:{x0:56,y0:74,x1:80,y1:102}},media:"media:s11_s3_ruins",tags:{len:"deep"}}],
+  end:{kind:"myth",verdict:"myth",
+    line:TAud({expert:T("Myth or fact: the opera house is in the painting?","Mito ou facto: a casa da ópera está no painel?"),fun:T("Myth or fact? The opera house is in this tile painting!","Mito ou facto? A ópera está neste painel de azulejos!")}),
+    answer:TAud({expert:T("Myth! It came fifty years after the tiles were painted.","Mito! Veio cinquenta anos depois de os azulejos serem pintados."),fun:T("Myth! The painter finished long before it was built.","Mito! O pintor acabou muito antes de ela ser construída.")}),
+    tell:T("Tell your grown-up how long the opera house lasted!","Conta ao teu crescido quanto tempo durou a ópera!"),
+    reader:T("For the grown-up: the Ópera do Tejo opened on 31 March 1755 and fell on 1 November, seven months later.","Para o crescido: a Ópera do Tejo abriu a 31 de março de 1755 e caiu a 1 de novembro, sete meses depois."),
+    look:TAud({expert:T("And the palace beside it? It's still right here, in the tiles.","E o paço ao lado? Continua aqui mesmo, nos azulejos."),fun:T("And the palace next door? It's still right here in the tiles. Look up!","E o palácio ao lado? Continua aqui nos azulejos. Olha lá para cima!")})},
+  tease:TAud({expert:T("At the palace, a lost neighbour waits: an opera house that lasted seven months.","No paço, espera-nos uma vizinha perdida: uma casa de ópera que durou sete meses."),
+    fun:T("At the palace I'll tell you about an opera house that only lasted seven months!","No palácio conto-te de uma ópera que só durou sete meses!")}),
+  gist:TAud({expert:T("The opera house I promised stood just beside the palace's west end: opened in March 1755, gone that November, and never in the tiles.","A ópera que prometi ficava mesmo ao lado do extremo poente do paço: abriu em março de 1755, desapareceu nesse novembro, e nunca esteve nos azulejos."),
+    fun:T("The opera house I promised stood right next to the palace: it opened in spring 1755 and was gone by November!","A ópera que prometi ficava mesmo ao lado do palácio: abriu na primavera de 1755 e em novembro já não existia!")}),
+  callback:TAud({expert:T("Remember the opera house that lasted seven months? You won't find it in the tiles: it came fifty years after them.","Lembra-se da ópera que durou sete meses? Não a encontra nos azulejos: veio cinquenta anos depois deles."),
+    fun:T("Remember the opera house that lasted seven months? It's the one thing you'll never find in these tiles!","Lembras-te da ópera que durou sete meses? É a única coisa que nunca vais encontrar nestes azulejos!")})}];
+
 
 /* ----- the words: a word's cell for a language and an audience (a TAud's "en|fun", else the language's plain word) ----- */
 function storyWord(w,ctx){if(w==null)return"";if(typeof w==="string")return w;ctx=ctx||{};var l=ctx.lang||"en",v=w[l+"|"+(ctx.aud||"expert")];if(v==null||v==="")v=w[l];return v==null?"":String(v)}
@@ -141,11 +231,20 @@ function storyOfMoment(id){var m=(D.wall.moments||[]).filter(function(x){return 
 /* round Time 80 % (J3): a highlight's zoom told as a story ("zoom:<highlight>"): its telling lives on the highlight (Places › The wall ›
    Time › the highlight › Its telling), its beats the zoom's stops; reached only from its zoom (never the ✦ menu's A story here) */
 function storyOfZoom(id){var h=typeof hlOf==="function"?hlOf(id):null;if(!h||!h.telling)return null;return Object.assign({id:"zoom:"+id,home:"zoom",zoom:id,teller:"guide",end:{kind:"none"},sources:[]},h.telling)}
-function storyOf(id){id=String(id||"");var m=/^(card|acts|moment|zoom):(.+)$/.exec(id);if(m)return m[1]==="card"?storyOfCard(m[2]):m[1]==="acts"?storyOfActs(m[2]):m[1]==="zoom"?storyOfZoom(m[2]):storyOfMoment(m[2]);
+/* round 80 % Stories (_4.9 §5.1, P6): the album's set story as a one-beat story ("set:<section>"): its words stay on the section (Places ›
+   Zones › the section › The set's story), read by reference; its frame the section's band; no kind label of its own beyond History */
+function storyOfSet(id){var z=typeof zoneById==="function"?zoneById(id):null,sec=z&&typeof wallSections==="function"?wallSections().filter(function(x){return x.id===id})[0]:null;if(!z||!sec||!z.story)return null;
+  var k=D.wall.plane.pxcm||1,ps=(D.wall.pois||[]).filter(function(p){return p.pos.x>=sec.x0&&p.pos.x<sec.x1}).sort(function(a,b){return a.pos.x-b.pos.x}),pl=ps.filter(function(p){return p.card})[0]||ps[0];
+  return{id:"set:"+id,home:"set",zone:id,place:pl?pl.id:"",name:z.name,kind:"history",sure:"medium",sources:[],hook:null,teller:"guide",end:{kind:"none"},
+    beats:[{id:"set",line:z.story,frame:{place:pl?pl.id:"",box_cm:{x0:Math.round(sec.x0/k),y0:20,x1:Math.round(sec.x1/k),y1:Math.round(D.wall.plane.h/k)-10}}}]}}
+function storyOf(id){id=String(id||"");var m=/^(card|acts|moment|zoom|set):(.+)$/.exec(id);if(m)return m[1]==="card"?storyOfCard(m[2]):m[1]==="acts"?storyOfActs(m[2]):m[1]==="zoom"?storyOfZoom(m[2]):m[1]==="set"?storyOfSet(m[2]):storyOfMoment(m[2]);
   var st=(D.wall.stories||[]).filter(function(x){return x.id===id})[0];return st?Object.assign({home:"list"},st):null}
 /* every story a visitor can be told: the 6.4 stories, then each card's Story block (Automatic · from the cards) */
 function storyList(){var out=(D.wall.stories||[]).map(function(x){return storyOf(x.id)});
   Object.keys(POINTS).forEach(function(pt){var c=storyOfCard(pt);if(c)out.push(c)});return out}
+
+/* round 80 % Stories (P6): every story on the shelf: storyList's, then each section's set story with words (the album's) */
+function storyShelfList(){var out=storyList();if(typeof wallSections==="function")wallSections().forEach(function(x){var st=storyOfSet(x.id);if(st&&storyWord(st.beats[0].line,{lang:"en"}).trim())out.push(st)});return out}
 
 /* ----- When and Where ----- */
 /* a beat's When (B1): its own stop (and zoom stop), else its act's stop (an act's key is a stop of the Years axis); null: the wall's time
@@ -210,7 +309,7 @@ function storyPlan(story,ctx){ctx=Object.assign({len:"classic",aud:"expert",lang
   var mk=function(b){var line=storyBeatLine(b,ctx),after=storyWord(b.after,ctx),cameo=!!(b.teller&&b.teller.who),find=storyFind(b),d=storyLineS(line,pad)+(after?storyLineS(after,0):0)+(cameo?R.cameo_s:0)+(find?R.find_s:0);
     return{id:b.id,line:line,after:after,captions:storyCaptions(line,cap).concat(after?storyCaptions(after,cap):[]),d:d,
       when:storyBeatWhen(b),where:storyBeatWhere(b,story),use:b.use||"",act:b.act||null,moment:b.moment||null,media:b.media||"",disputed:storyOn(b.disputed),find:find,how:storyOn(b.how),link:b.link||"",
-      cameo:cameo?{who:storyWord(b.teller.who,ctx),prop:b.teller.prop||"",quote:b.teller.quote||"",source:b.teller.source||"",recipe:storyCameoRecipe(b.teller)}:null}};
+      sounds:storyWord(b.sounds,ctx),look:b.look||"",cameo:cameo?{who:storyWord(b.teller.who,ctx),prop:b.teller.prop||"",quote:b.teller.quote||"",source:b.teller.source||"",recipe:storyCameoRecipe(b.teller)}:null}};
   var br=storyBranchIds(story);
   (story.beats||[]).forEach(function(b){if(br[b.id])return;if(!storyBeatIn(b,ctx)){dropped.push({id:b.id,why:(b.tags||{}).aud&&(b.tags.aud.indexOf(ctx.aud)<0)?"not for "+ctx.aud:"from "+((b.tags||{}).len||"quick")});return}
     var x=mk(b),d=x.d;delete x.d;x.i=out.length;
@@ -222,8 +321,16 @@ function storyPlan(story,ctx){ctx=Object.assign({len:"classic",aud:"expert",lang
   P.stops=storyStops(out);var k=-1;out.forEach(function(x){var s=x.link||(k<0&&x.where?x.where.place:"");if(s&&P.stops.indexOf(s)>k)k=P.stops.indexOf(s);x.stop=Math.max(0,k)});
   // the end: Quick ends without a question (an offer and a callback stay); Fun's question is its tell it back; a callback is a find of an
   // earlier beat's thing (the ship on the river) and, for Fun, the tell it back after it
-  var E=story.end||{kind:"none"},ek=E.kind||"none";if(ctx.len==="quick"&&ek!=="offer"&&ek!=="callback")ek="none";if(ek==="question"&&ctx.aud==="fun"&&E.fun)ek=E.fun;
-  P.end={kind:ek,line:ek==="none"?"":storyWord(E.line,ctx),answer:ek==="question"?storyWord(E.answer,ctx):"",offer:ek==="offer"?(E.offer||null):null};if(P.end.line)t+=storyLineS(P.end.line,pad);
+  var E=story.end||{kind:"none"},ek=E.kind||"none",fun=ctx.aud==="fun";if(ctx.len==="quick"&&ek!=="offer"&&ek!=="callback")ek=fun&&E.tell?"tellback":"none";if(ek==="question"&&fun&&E.fun)ek=E.fun;
+  // round 80 % Stories (F10, §5.8 rule 9): never two stories in a row ending on an ask (a question, myth or fact): the planner tells the
+  // second one's answer instead of asking it (ctx.lastAsk: the visit's last story ended on an ask)
+  var held=R.asks.indexOf(ek)>=0&&!!ctx.lastAsk;if(held)ek="told";
+  P.end={kind:ek,held:held,line:ek==="none"?"":ek==="told"?storyWord(E.answer,ctx):ek==="tellback"&&E.tell&&E.kind!=="question"?storyWord(E.tell,ctx):storyWord(E.line,ctx),
+    answer:ek==="question"||ek==="myth"?storyWord(E.answer,ctx):"",offer:ek==="offer"?(E.offer||null):null};if(P.end.line)t+=storyLineS(P.end.line,pad);
+  // myth or fact (F10 a): the claim, the visitor's pick (Myth · Fact), the verdict said; then its find (F11) and Fun's tell it back with the
+  // Reader's line for the grown-up
+  if(ek==="myth"){P.end.verdict=E.verdict==="fact"?"fact":"myth";t+=R.find_s+storyLineS(P.end.answer,pad);if(E.find&&E.find.part){P.end.find=storyBeatWhere({id:"end",frame:E.find},story);P.end.find_line=storyWord(E.find_line,ctx);t+=R.find_s+storyLineS(P.end.find_line,pad)}}
+  if(ek==="myth"||ek==="told"||ek==="tellback"){P.end.tell=fun&&ek!=="tellback"?storyWord(E.tell,ctx):"";P.end.reader=fun?storyWord(E.reader,ctx):"";if(P.end.tell)t+=storyLineS(P.end.tell,pad)}
   if(ek==="callback"){P.end.find=storyBeatWhere({id:"end",frame:E.find||{}},story);P.end.tell=ctx.aud==="fun"?storyWord(E.tell,ctx):"";t+=R.find_s+(P.end.tell?storyLineS(P.end.tell,pad):0)}
   P.look=storyWord(E.look,ctx);if(P.look)t+=storyLineS(P.look,pad);
   P.beats=out;P.dropped=dropped;P.len_s=Math.round(t*10)/10;return P}
@@ -267,6 +374,6 @@ function storyProblems(list){var out=[],R=STORY_RULES;(list||storyList()).forEac
     if(b.act){var sc=(D.wall.scenes||[]).filter(function(x){return x.id===b.act.scene})[0];if(!sc||!actOf(sc,b.act.key))out.push(nm+": beat "+b.id+" uses an act that is not there ("+b.act.scene+" "+b.act.key+")")}
     if(b.link&&!placeById(b.link))out.push(nm+": beat "+b.id+"'s link names no place of the wall ("+b.link+")");
     if(b.choice&&!(storyBeatById(s,b.choice.a)&&storyBeatById(s,b.choice.b)))out.push(nm+": beat "+b.id+"'s choice names a branch that is not one of its beats")});
-  if((s.end||{}).kind==="question")n.question++;
+  if(R.asks.indexOf((s.end||{}).kind)>=0)n.question++;if((s.end||{}).kind==="myth"&&["myth","fact"].indexOf(s.end.verdict)<0)out.push(nm+": its myth or fact has no verdict (Myth or Fact)");
   Object.keys(R.max).forEach(function(k){if(n[k]>R.max[k])out.push(nm+": "+n[k]+" "+k+"s (at most "+R.max[k]+" a story)")})});
   return out}

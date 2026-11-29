@@ -1062,8 +1062,184 @@
     "serviceTier": "standard"
    },
    "bytes": 857366
+  },
+  {
+   "n": 32,
+   "run": "s11",
+   "hero": "S2 ravens panel",
+   "take": 1,
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0412,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-29T04:41:48",
+   "ended": "2026-11-29T04:42:02",
+   "status": "ok",
+   "note": "the tile comic's panel, take s2_1",
+   "seconds_waited": 13.8,
+   "usage": {
+    "promptTokenCount": 1304,
+    "candidatesTokenCount": 1456,
+    "totalTokenCount": 3517,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 184
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 757,
+    "serviceTier": "standard"
+   },
+   "bytes": 855161
+  },
+  {
+   "n": 33,
+   "run": "s11",
+   "hero": "S2 ravens panel",
+   "take": 2,
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0411,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-29T04:42:02",
+   "ended": "2026-11-29T04:42:17",
+   "status": "ok",
+   "note": "the tile comic's panel, take s2_2",
+   "seconds_waited": 14.5,
+   "usage": {
+    "promptTokenCount": 1301,
+    "candidatesTokenCount": 1505,
+    "totalTokenCount": 3545,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 181
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 739,
+    "serviceTier": "standard"
+   },
+   "bytes": 946056
+  },
+  {
+   "n": 34,
+   "run": "s11",
+   "hero": "S3 opera panel",
+   "take": 1,
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0409,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-29T04:42:17",
+   "ended": "2026-11-29T04:42:31",
+   "status": "ok",
+   "note": "the tile comic's panel, take s3_1",
+   "seconds_waited": 13.9,
+   "usage": {
+    "promptTokenCount": 1311,
+    "candidatesTokenCount": 1524,
+    "totalTokenCount": 3545,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 191
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 710,
+    "serviceTier": "standard"
+   },
+   "bytes": 942972
+  },
+  {
+   "n": 35,
+   "run": "s11",
+   "hero": "S3 opera panel",
+   "take": 2,
+   "provider": "gemini",
+   "model": "gemini-nano-banana-2.1",
+   "units": 1,
+   "unit": "image",
+   "unit_usd": 0.0336,
+   "est_usd": 0.045,
+   "cost_usd": 0.0413,
+   "est_credits": null,
+   "credits": null,
+   "started": "2026-11-29T04:42:31",
+   "ended": "2026-11-29T04:42:45",
+   "status": "ok",
+   "note": "the tile comic's panel, take s3_2",
+   "seconds_waited": 14.2,
+   "usage": {
+    "promptTokenCount": 1305,
+    "candidatesTokenCount": 1498,
+    "totalTokenCount": 3571,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 185
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 768,
+    "serviceTier": "standard"
+   },
+   "bytes": 1039524
   }
  ],
- "total_usd": 3.1681,
+ "total_usd": 3.3326,
  "total_eleven_credits": 1320
 }

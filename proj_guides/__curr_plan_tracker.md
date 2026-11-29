@@ -1,68 +1,82 @@
-# Plan tracker: Lab round 80 % · Time (P10.T2 time in the card, P10.T3 the zoom into 1755 and the day; calls 178, 184, 193; study `_4.8`)
+# Plan tracker: Lab round 80 % · Stories (P10.11c stories everywhere, P10.11d story formats; calls 178, 196; study `_4.9`)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- 80 % · Time". Scratch: `...scratchpad\time\` (print `time\cap\time80.png`). One heavy run
-at a time (the `HEAVY_RUNNING` lock, name `builder-time`; free memory > 3 GB, CPU < 40 %). No git writes. 8642 stays up. Do not touch `hero/` (except the
-new `hero/scripts/t3_night.py`), `__cond.md`, `IPCE/`, `___todo.md`, `__night_diary.md`. New voice lines registered only (no render). No self-test, no FULL
-or core tier. No size or performance work. Paid: at most 2 night drafts (~$0.27 in all). Built to 80 %; the rest under "To 100 %".
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- 80 % · Stories". Scratch: `...scratchpad\stories\` (print `stories\cap\stories.png`). One
+heavy run at a time (the `HEAVY_RUNNING` lock, name `builder-stories`; free memory > 3 GB, CPU < 40 %). No git writes. 8642 stays up. Do not touch
+`hero/` (except the new `hero/scripts/s11_media.py` and its ledger rows), `__cond.md`, `IPCE/`, `___todo.md`, `__night_diary.md`. New voice lines registered
+only (no render). No self-test, no FULL or core tier. No size or performance work. Paid: the five-story pilot, under $0.63 in all. Built to 80 %; the rest
+under "To 100 %".
 
 ## Where it lives (decisions)
-- **Step 0 (call 193 b), any detour keeps the route:** `world/route-stack.js` `rsPlaying`: a route held by any detour (a card, Ask, a scene,
-  the Stop, Explore) is "held" for every start of another route (not only from Explore), so the Butterfly asks and Switch pushes it on the
-  stack; Continue resumes at the cut stop. Scene `rt_butterfly` extended (a card holds the wall tour; the welcome's route chip asks).
-  **The pills over Explore:** `screen/main.js` `mainPaint`: the tour's pointers-only layer draws on the main screen only.
-- **Step 1, the zoom (A2, J3):** `world/time-plan.js` the zoom stops gain `h` (the hour, for the clock) and `parts` (the scene's parts
-  shown); `whenFits` reads a zoom tag (`{zoom, stops}`) and a Day tag; `world/time-control.js`: the ⌕ on a highlighted tick (a tap opens its
-  zoom), the breadcrumb "1755 › 1 November" (1755 is the way back), Expert's clock face; J3 "The morning of 1 November" a 6.4 story
-  (`world/story-plan.js`, its beats the zoom's stops, Solemn: no music, its quiet end), offered in the zoom (Watch the morning) for Expert
-  at Classic and Deep (never Fun, never Quick); uses with a zoom When (the ships at the quay at 09:30 only) and every other use waits while
-  the zoom is open (the Solemn frame).
-- **Step 2, the day (A3, L1, W4):** new `world/time-day.js` (Unity `TimeDayDial`, `DayLookVolume`): the Day axis's dial in the time control
-  (dawn · morning · dusk · night; a drag turns it, a tap glides; at most one light change a stop, the glide >= 0.4 s a stop: under 3 a
-  second); the looks Dawn, Dusk, Night (`D.wall.dayLooks`, Library › 5.2): each a grade on the wall's copy (Dawn cool and pale + mist on
-  the river; Dusk warm; Night a multiply by the night blue, then a floor (canvas `lighten` with the painting's darkest blue: the painting
-  never goes below it), the windows' and lanterns' glows), blended between two stops; Night's painted part (the draft, else the library
-  picture) as a region patch on the palace. W4: the lanterns (a new use, `D.wall.onWall`, When the Day axis's dusk and night) and the
-  carriage (When before 1755). Pure rules in `time-plan.js`: `dayGrade(look, k)`, `nightFloor`, `dayGlide`.
-- **Step 3, offers (A4, A5):** `time-plan.js` `sunPhase(date, lat, lon)` (NOAA's formula); `time-day.js`: the Lab clock (the preview bar's
-  "The hour", cycling dawn · noon · dusk · night · this computer's), the offer at the one pace (ambient): "It's evening here too: see the
-  city at dusk?" (Show me · Not now), once a visit; on 1 November (Test › Today is) the anniversary's sober offer, Expert only.
-- **Step 4, time in the card (C1-C4):** new `world/time-card.js` (Unity `TimelineEventYearField`, `CardTimeChip`, `QuickFactsLifeLine`):
-  C1 the Timeline's strip opens on the lit event, each event matching a stop has See it on the wall (the card lowers, the wall sweeps there,
-  the control opens); C2 Before and After's Source Two stops (its sides from the stops' records); C3 the In 1758 × chip under the hero (the
-  card opened from the control keeps the wall's time; × home); C4 the life line in Quick Facts (built · lost · today, each a tap to that year).
-  The ✦'s control no longer sends the wall home when a card opens (it closes and comes back when the card closes).
-- **Step 5:** J4 `world/step-onwall.js` (a step's Go to a time; the tour's end goes home); G1 `world/wall-sort.js` (the fly-back opens the
-  control and sweeps to each card's year).
-- **Step 6, S1:** `world/sound-walk.js` a bed's When (dawn birds, night quiet, the quake's silence) from the existing beds.
-- **Step 7, the Editor:** 3.1 › Time › The day (its stops, each its look); a highlight's zoom stops (parts, uses); 5.2 › Dawn · Dusk · Night;
-  3.3.7 Timeline › See it on the wall; Before and After › Two stops; 3.3.8 a step's Go to a time; each with ▸ demo and ? help.
-- **Step 8, lines:** registered EN + PT, Fun + Expert.
-- **Tests:** `tests/test14n.js` (Node, MUTATE), `tests/test14o.js` (feature: tm_zoom, tm_day, tm_now, tm_card, tm_step from new
-  `world/time-day-scenes.js`, MUTATE), run twice; green alone: test14f, test14g, test14j, test14k, test8u, test14m (route-stack), test14i.
+- **Step 0 (call 196 (3)), the day is cyclic:** `world/time-plan.js`: the Day axis `cyclic:true`; `timeAt` / `setTime` wrap a cyclic axis on
+  [0, n+1) (between night and n+1 the blend is night → dawn); pure `dayForward(from, to, span)` (a tap's target, forward round the clock);
+  `world/time-day.js`: a tap and an offer glide forward (`tdGlide`), a drag past night carries on to dawn (`tdVOfPoint` no longer clamps), the
+  arrows step with the wrap. Speed rule kept (`dayGlidePlan`). Scene `tm_day` extended: night › dawn without passing dusk.
+- **Step 1, the shelf (P10.11c):** pure rules in new `world/story-shelf-plan.js` (Unity PROPOSED `StoryShelfRule`, `StoryMemory`, `RouteSpineRule`,
+  `StoryOfferRule`, `StoryEndRule`): `storyShelf` (grouped by the wall's sections, n of m heard), `storyHeardAdd` / `storyHeardOf` (this visit;
+  kept across visits only when Remember across visits is On and the visitor's Suggestions remember the visit), `storyEndPlan` (never two asks in a
+  row), `routeSpine` (hook, teasers, callback, the cameo stop), `storyOfferDue` (a story's first place, unheard, unoffered, 4 min between story
+  offers). The UI in new `world/story-shelf.js` (Unity PROPOSED `StoryShelfView`, `CardStoriesView`): Explore › Stories (`explore.secs`; On / Off
+  and Where it sits in App › 1.3 › Explore menu), the card's Stories section (after the hero), Heard ✓, the album's set stories
+  (`storyOf("set:<zone>")` one-beat stories in `story-plan.js`), the heard memory written at Look up and at the album's Hear the set's story.
+- **Step 5, S2 and S3:** in `world/story-plan.js` `D.wall.stories` (S2 Legend, its kind's line first, its find "a ship on the river with a bird
+  above it"; S3 Curiosity with an Imagined panel, its guess); EN and PT, Fun and Expert, Quick / Classic / Deep.
+- **Step 4, the endings (F10):** `end.kind` gains `myth` (a claim, its verdict Myth · Fact, How we know's line); a question's `rally:true` joins
+  the rally's bank (derived); Fun's tell it back with the Reader's For the grown-up line; `storyEndPlan` keeps two asks apart (the second is told,
+  not asked). The host: `world/story-show.js` (Myth · Fact chips, the verdict, stars for Fun).
+- **Step 2, the weave (P4):** new `world/story-weave.js` (loaded after the route modules): the wall tour's first stop says the hook (the finale's
+  story), the end line pays it off and says the callback; at most 2 teasers (Fun 1, Quick none), each said on the link and paid off at the next
+  stop's entry (committed on `route.link`); once a tour a cameo at its story's stop (`route.afterStop`).
+- **Step 3, the ambient story offer (P7):** one owner: `amb.woke` (route-ambient's tick, suggest-moments' pace first); the story candidate when
+  the woken place is a story's first place (`storyOfferDue`); story-show's own 1 s tick retired.
+- **Step 6, formats (P10.11d):** the tile comic (F5): a beat's `media` a picture record with the role Panel, revealed tile by tile beside its
+  place on the wall and as the reel's frame, labelled as the app's drawing (Imagined · AI); close your eyes (F8): a beat with a sound bed and
+  `look:"none"` (the cue, the bed, Reduce Motion's still, captions "[gulls]").
+- **Step 7, the visit card's Your stories (P8):** `screen/capture-plan.js` row `stories`; `screen/visit-card.js` draws it; 1.3 › The visit card ›
+  Your stories.
+- **Step 8, the Editor:** 1.3 › Explore menu › Stories (On / Off, Where it sits; passive count); 6.0 › Stories (code declarations, The thread
+  On / Off, the end's pace passive); 6.4's beat Media (Make media in place: Panel); the Story rows' The end (Myth or fact, its claim, verdict);
+  Places › the POI › 7 Card › its Stories section (a view: each with Edit in its home ›); 1.3 › The visit card › Your stories. Each row its ▸ demo
+  and ? help.
+- **Step 9, lines:** registered EN + PT, Fun + Expert (S2, S3, teasers, callbacks, offers, myth or fact, tell it back, the shelf's words).
+- **Tests:** `tests/test14p.js` (Node, MUTATE), `tests/test14q.js` (feature: st_shelf, st_weave, st_offer, st_myth, st_comic, st_card from new
+  `world/story-shelf-scenes.js`, MUTATE), run twice; green alone: test14j, test14k, test14l, test14m, test14o, test8u, test9x.
 
-## Steps (brief order: 0, 1, 2, 3, 4, 5, 6, 7, 8, then the tests)
-- [x] 0 call 193 b (route-stack rsPlaying: any held route asks) + the pills over Explore (main.js mainPaint: main screen only); rt_butterfly extended (card hold, Take me there)
-- [x] 1 the zoom: ⌕ on the band, the breadcrumb (‹ 1755 › 1 November), Expert's clock face (zoomHour, clockHands), stops' h and life, the Solemn frame (life.timeWait), J3 the zoom's telling (storyOf("zoom:hl_quake")), Watch the morning
-- [x] 2 the day: world/time-day.js (the dial, the looks: grade + floor + parts), D.wall.dayLooks, the night draft (media t3_night), W4 (ow_lanterns + wl_lanterns part glow; the carriage's When; effectAlone for a use resting out of its When)
-- [x] 3 sunPhase, the Lab clock (preview bar The hour), the offers (hour, 1 November) in time-day.js
-- [x] 4 world/time-card.js (C1 See it, the strip on the lit event; C3 the chip; C4 the life line, 4.3 Quick Facts › Its life line); C2 media/compare.js Two stops; time-control keeps the time when a card opens
-- [x] 5 J4 step-onwall.js (atTour(poi).time by ref, autotour's onWallTime; home at the next step and at the end); G1 wall-sort.js
-- [x] 6 S1 sound-walk.js (a bed's at: always / by day / at night; the day's loudness; the zoom's silence)
-- [x] 7 the Editor: 3.1 › Time › The day (Its look a stop, Offer it at the real hour); 5.2 › The time of day (tod:looks: Grade, Strength, the windows' glows, Mist); Before and After › Source Two stops (Then stop, Now stop); 4.3 › Quick Facts › Its life line; 3.3.8 › a step › Go to a time; 3.2 › a section › Its sound › When; each row its ▸ demo (rowDemos) and ? help
-- [x] 8 the new lines (core/words.js: tc_zoom_watch, tm_crumb_line, tc_day_aria, tm_dial_line, tm_offer_dusk, tm_offer_night, tm_offer_1nov, tm_offer_yes, tm_chip*, tm_seeit, tm_life*, pbar_hour*; Expert's in the expert map; J3's five beats on the highlight's telling); registered in voice.lines, not rendered
-- [x] tests, print, docs, merge plan 194: test14n ALL PASS 12 + 6 MUTATEs red; test14o green runs 4, 6, 7 (runs 1-3, 5 reds mine, fixed) + MUTATE=1 10 reds; green alone: test14f, test14g, test14j, test14k, test14l, test14h, test14m, test14i, test8u (moved +5 scenes); print time/cap/time80.png; PROTOTYPE_STRUCTURE, tests/README; merge plan 194 "Time 80 % done"; build at 0 (build5 + the run2 build)
+## Steps (brief order: 0, 1, 5, 4, 2, 3, 6, 7, 8, 9, then the tests)
+- [x] 0 the day cyclic: time-plan.js `cyclic:true`, `timeWrap`, `dayForward`, timeAt's night → dawn blend; time-day.js tap forward, drag on past night, arrows wrap; realHourOffer by timeStop; tm_day extended (night › dawn forward)
+- [x] 1 the shelf: story-shelf-plan.js (pure), story-shelf.js (P.stories memory, Explore › Stories after the places or last, the card's Stories section, album heard, rally bank), storyOfSet / storyShelfList in story-plan.js
+- [x] 5 S2 "Two ravens and a ship" (Legend) and S3 "Seven months of opera" (Curiosity) on 6.4, EN/PT, Fun/Expert, Quick/Classic/Deep
+- [x] 4 the endings: `myth` (verdict, its find, Fun's stars, tell it back + Reader line), `told` (never two asks in a row), S1's rally question
+- [x] 2 the weave: story-weave.js (hook via `route.entryLine`, teasers on `route.afterStop` committed on `route.link`, payoff, end's payoff + callback via `route.exitLine`, the cameo once); wall-route.js gains the two pipes
+- [x] 3 the ambient story offer through `amb.woke` (one owner, after the one pace; 4 min between story offers; never a story route's story); story-show's own tick retired
+- [x] 6 formats: the tile comic (stMedia: panel unfolding tile by tile on the wall beside its place, over the reel in the film; label); close your eyes (stEyes: bed, dim, cue, sounds caption); media: s11_media.py 4 takes, 2 library engravings
+- [x] 7 the visit card's Your stories (capture-plan row `stories`, visit-card.js, 1.3 row)
+- [x] 8 the Editor: 1.3 › Explore menu › Stories, Where it sits, The shelf now; 6.0 › Stories (exp:storyrules); 6.4 › The end: Myth or fact rows, The rally; a beat's Media + Make a panel (MEDIA_MAKE `panel`); 3.3.7 › Its Stories section (pl:stories); 1.3 › The visit card › Your stories
+- [x] 9 the new lines registered (story-show's voice.lines: S2, S3 beats, kind lines, hooks, verdicts, finds, tell it back, tease/gist/callback; st_myth_right/wrong): not rendered
+- [x] tests, print, docs, merge plan 197: test14p ALL PASS 7 + 6 MUTATEs red; test14q green on runs 4 and 5 (runs 1-3 reds mine, fixed) + MUTATE=1 7 reds; green alone: test14j, 14k, 14l, 14m, 14n, 14o (tm_day moved), 14d, 14f, test8u (+6 scenes); test9x red only on [voice] (new lines registered, not rendered); print stories/cap/stories.png; PROTOTYPE_STRUCTURE, tests/README; merge plan 197 "Stories 80 % done"; build at 0
 
 ## Notes
-- Build at 0 at the start (time/build0.txt) and at the end. Round end: no strays (0 Playwright Edge; the two node processes are the servers of 2026-11-25), the lock free, 8642 up, 8644 not started, about 6.5 GB free.
-- A stray copy of the lock (HEAVY_RUNNING in _4.2_TileStories_Lab, written by a mistyped path of mine) was removed. hero/: only the new scripts/t3_night.py and the ledger rows it wrote (COSTS.json, run t3).
+- Build at 0 at the start (stories/build0.txt) and after each step.
+- test8u's scene count moved +6. test14f: the arms print's name and credit carry no year (a picture's year in its name proposes a stop), the panels carry no depicts.
+- The last build (build14) adds two changes after the green runs: a guard in st_weave for a missing weave (only reached under MUTATE) and two badge words taken out of the voice registry (never said).
 
 ## Media
-- Searched: the Lab's media (core/media.js, MEDIA_MAP.md: no night or dawn picture; only the Epoch repaint template) and the web (Wikimedia
-  Commons / public domain: no night view of the riverfront in the tile style; the Gabriel del Barco panorama is the day). Made: 2 takes
-  with Nano Banana 2.1 on H7's palace crop (hero/scripts/t3_night.py, ledger rows run t3): take 1 $0.0457, take 2 $0.0453, $0.091 in all
-  (ledger total $3.1681). Picked take 1 (more lit windows, the wow) -> lab_src/assets/media/t3_night_take1.jpg, record media:t3_night.
+- Searched the library first (Wikimedia Commons, public domain): Lisbon's arms (Archivo historico nº 34, 1890) and Le Bas's 1757 engraving of
+  the opera's ruins, both recoloured by code into the tile's blue (assets/media/s11_s2_arms.jpg, s11_s3_lebas_ruins.jpg; $0).
+- Made: the tile comic's panels, Nano Banana 2.1 at 1K, square, 2 takes each for S2 and S3 (hero/scripts/s11_media.py, ledger run s11):
+  s2_1 $0.0412, s2_2 $0.0411, s3_1 $0.0409, s3_2 $0.0413 = **$0.1645** (ledger total $3.3326). Picked s2 take 1 (the ravens large and readable)
+  and s3 take 1 (the façade clear, people arriving) -> assets/media/s11_s2_panel_take1.jpg, s11_s3_panel_take1.jpg. No video shot (the painting,
+  the living river and the birds show every beat). The other takes stay in the round's scratch (stories/media/).
 
 ## To 100 % (call 178: built to 80 %; the rest for the final 80 -> 100 % phase)
+- (Stories 80 %) S3's guess is a spoken line (Seventy years? Seven years?): the Guess the year slider in months (§5.9) not built; S3's lady at the opera (Raquel · Sonia cameo) not written.
+- (Stories 80 %) The shelf's Fun look (big tiles with the guide's face, the kind as a sticker) and Expert's sources' count not built: one list for all; the set stories are History with their section's name.
+- (Stories 80 %) The weave's teasers come only from 6.4 stories with words (tease, gist, callback); a card's Story block has none; the hook is the finale's story (S1) said at the first stop, not in the welcome's own words; the payoff at the route's end line, not after the show.
+- (Stories 80 %) The rally takes a heard story's question (S1's) as a point-at-it question; the rally's Editor does not list it (derived).
+- (Stories 80 %) Close your eyes plays the river's bed under the line at a fixed level; earbuds suggestion, Expert's period sounds named and Fun's short form with a find after not built; Calm's sound lower only.
+- (Stories 80 %) The panel's unfold order is from its place's side along the grid (code); the acts' grid-reveal shader in Unity; the panel's own caption under it at text L, Fun's speech bubbles and Expert's dates in captions not built.
+- (Stories 80 %) The kept memory across visits lives in P.stories (in memory, as the guidance's visitor); no saved store.
+- (Stories 80 %) The welcome's story door (Deep's fifth door, E9's date) and P10's date start not built.
+- (Stories 80 %) test10x / test10y (the new 1.3, 6.0, 6.4, 3.3.7 rows against EDITOR_INDEX) and the self-test not run.
 - (Time 80 %) C3's reorder (When-tagged blocks and rows first, `audiences/lenses.js`'s way) and the condition line in that year ("In 1758: in ruins") not built: the chip, the Timeline's follow and See it are.
 - (Time 80 %) The Day axis is linear (night to dawn goes back through the day on the dial); a cyclic axis (night → dawn forward) to build; the dial is one per wall (the Day axis), Fun's "lever" and the guide yawning at night not built.
 - (Time 80 %) The day's looks are their own list (D.wall.dayLooks, Library › 5.2 › The time of day), not yet a kind of the effects foundation's Looks by kind (EFFECT_KINDS): fold them in (one family, one Calm / Reduce Motion / still declaration each).

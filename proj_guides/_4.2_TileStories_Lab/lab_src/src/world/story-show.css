@@ -61,3 +61,28 @@
 .st-ask__acts{display:flex;flex-wrap:wrap;gap:var(--ts-space-2)}
 /* the card's Story block: its two ways in under its preview */
 .st-acts{display:flex;flex-wrap:wrap;gap:var(--ts-space-2);margin-top:var(--ts-space-3)}
+/* round 80 % Stories (F5): the tile comic's panel: a framed square beside its place on the wall (the side with more room), over the reel's
+   frame in the film; its tiles unfold along the grid on its canvas (world/story-show.js stPanelTick); the label under it says it is the
+   app's drawing (or the engraving's credit). Unity: a quad beside the region with the acts' grid-reveal Shader Graph; in the reel a UI
+   Toolkit image */
+.st-panel{position:absolute;z-index:6;display:flex;flex-direction:column;align-items:center;gap:var(--ts-space-1);pointer-events:none}
+.st-panel canvas{display:block;border-radius:var(--ts-radius-s);background:var(--ts-surface);box-shadow:var(--ts-glass-shadow)}
+.st-panel--film{z-index:9}
+/* F8, close your eyes: the wall dimmed (the spotlight's dim on the whole wall), the cue in the middle; Reduce Motion: a still cue */
+.st-eyes-cue{position:absolute;left:50%;top:38%;translate:-50% -50%;z-index:8;display:flex;flex-direction:column;align-items:center;gap:var(--ts-space-2);
+  padding:var(--ts-space-4) var(--ts-space-5);border-radius:var(--ts-radius-l);background:var(--ts-scrim);color:var(--ts-on-scrim);pointer-events:none;text-align:center}
+.st-eyes-cue b{font:600 var(--ts-size-lede)/1.3 var(--ts-font-display)}
+.st-eyes-cue__ring{display:grid;place-items:center;width:var(--ts-touch-target);height:var(--ts-touch-target);border-radius:var(--ts-radius-round);border:var(--ts-line-width) solid var(--ts-on-scrim);
+  animation:st-breathe var(--ts-duration-drift) var(--ts-ease) infinite alternate}
+.st-eyes-cue__ring svg{width:60%;height:60%}
+.st-eyes-cue--still .st-eyes-cue__ring{animation:none}
+@keyframes st-breathe{from{scale:.92;opacity:.7}to{scale:1.08;opacity:1}}   /* tween: StoryEyesCue, the ring breathing (scale .92 -> 1.08, opacity .7 -> 1), none at Reduce Motion */
+.st-filming.st-eyes .st-reel__frame{background:var(--ts-scrim)}
+.st-cap__sounds{font-style:italic}
+.st-eyes-dim{position:absolute;inset:0;z-index:5;background:var(--ts-scrim);pointer-events:none}
+/* F10: myth or fact's verdict, Fun's stars */
+.st-stars{font:700 var(--ts-size-body)/1 var(--ts-font-body);color:var(--ts-accent-text);letter-spacing:.1em}
+/* P6: the shelf in Explore (its head: Stories · n of m heard) and the card's Stories section under the hero */
+.xp-st__h{display:flex;align-items:baseline;justify-content:space-between;gap:var(--ts-space-2)}
+.xp-st__n{color:var(--ts-ink-2)}
+.st-shelf{display:flex;flex-direction:column;gap:var(--ts-space-1);margin:var(--ts-space-3) var(--ts-card-gutter) 0}

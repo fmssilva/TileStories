@@ -3,7 +3,7 @@
    - tm_zoom: the ✦ menu's Through time, the earthquake's band (its ⌕), the zoom slid to 09:40: the breadcrumb 1755 › 1 November, Expert's
      clock at 09:40, the city held still (the Solemn frame); the breadcrumb's 1755 back to the years; then Watch the morning (J3): the
      morning told as a story, its beats the zoom's hours, the caption's clock;
-   - tm_day: the dial from dawn to night (each a tap on the dial): Dawn's mist, Night's floor (no pixel of the wall below the painting's
+   - tm_day: the dial from dawn to night (each a tap on the dial), and on from night to dawn (forward round the clock, call 196): Dawn's mist, Night's floor (no pixel of the wall below the painting's
      darkest blue), its painted part and the lanterns on the ships (W4), under 3 light changes a second; today at night the lanterns wait;
    - tm_now: the preview bar's Lab clock pressed to a dusk hour: the guide's offer at a pause; Show me opens the control at dusk; on
      1 November (Test › Today is) Expert is offered the earthquake's morning;
@@ -41,8 +41,8 @@ AGSCENES.push({id:"tm_zoom",where:"wall",label:"Through time · the zoom into 17
       return tdsEnd([true,"“"+d.crumb.replace(/\s+/g," ")+"”, the clock at "+d.hour+", the cracks, the city held still; 1755 back to the years; the morning told at "+d.hours.join(" · "),d])})}});
 
 AGSCENES.push({id:"tm_day",where:"wall",label:"Through time · the day: the dial from dawn to night; Night's floor and painted part, the lanterns; today at night they wait",
-  q:T("nothing: opens Through time, taps the dial's dawn, then its night, then drags the years to today","nada: abre Através do tempo, toca na madrugada do botão, depois na noite, depois arrasta os anos até hoje"),
-  expect:T("Dawn: a cool pale wall, mist on the river. Night: the painted night (never below the tiles' darkest blue), the palace at night, the windows and the ships' lanterns lit, never 3 light changes a second. Today at night the 1700 lanterns wait.","Madrugada: uma parede fresca e pálida, névoa no rio. Noite: a noite pintada (nunca abaixo do azul mais escuro dos azulejos), o paço à noite, as janelas e as lanternas dos navios acesas, nunca 3 mudanças de luz por segundo. Hoje à noite as lanternas de 1700 esperam."),
+  q:T("nothing: opens Through time, taps the dial's dawn, then its night, then drags the years to today, then taps dawn again","nada: abre Através do tempo, toca na madrugada do botão, depois na noite, depois arrasta os anos até hoje e volta a tocar na madrugada"),
+  expect:T("Dawn: a cool pale wall, mist on the river. Night: the painted night (never below the tiles' darkest blue), the palace at night, the windows and the ships' lanterns lit, never 3 light changes a second. Today at night the 1700 lanterns wait. From night, dawn comes next: the dial turns on round the clock, never back through the day.","Madrugada: uma parede fresca e pálida, névoa no rio. Noite: a noite pintada (nunca abaixo do azul mais escuro dos azulejos), o paço à noite, as janelas e as lanternas dos navios acesas, nunca 3 mudanças de luz por segundo. Hoje à noite as lanternas de 1700 esperam. Depois da noite vem a madrugada: o botão roda em frente, nunca para trás pelo dia."),
   setup:function(){tdsSetup()},
   act:function(){var d={},bad=function(why){return tdsEnd([false,why,d])},lan=function(){return lifeNow().filter(function(x){return x.id==="ow_lanterns"})[0]||{}};
     return tmsOpen().then(function(ok){if(!ok)return bad("no control from the ✦ menu");if(!tdsDial(0))return bad("the control has no dial");d.hz=[];d.hz.push(G.dayGlide?G.dayGlide.plan.hz:0);return tdsDayWait()}).then(function(r){if(Array.isArray(r))return r;
@@ -52,7 +52,11 @@ AGSCENES.push({id:"tm_day",where:"wall",label:"Through time · the day: the dial
       if(!dr.floor||dr.b!=="tod_night"||dr.kb!==1||dr.patch!=="t3_night"||!dr.glows||!d.night.lan||!m||m[0]<fl[0]-3||m[1]<fl[1]-3||m[2]<fl[2]-3||d.hz.some(function(h){return!(h<DAY_RULES.max_hz)}))
         return bad("the night is not painted over its floor with its lanterns, or the light changed too fast ("+JSON.stringify(d)+")");
       return tmsTick(tcTicks().length-1)}).then(function(r){if(Array.isArray(r))return r;d.today=lan();if(d.today.on||!/When/.test(d.today.paused||""))return bad("today at night the 1700 lanterns still play ("+JSON.stringify(d.today)+")");
-      return tdsEnd([true,"dawn: “"+d.dawn.word+"”, the mist; night: “"+d.night.word+"”, the floor (the darkest pixel "+d.night.dark.join(",")+"), the palace at night, "+d.night.drawn.glows+" windows, the lanterns; "+d.hz.join(" / ")+" light changes a second; today: the lanterns wait",d])})}});
+      // call 196 (3): the day is a circle: from night a tap on dawn glides forward, night on to dawn, never back through dusk and the morning
+      d.path=[];var smp=function(){d.path.push(timeState().day);if((G.dayGlide||d.path.length<2)&&d.path.length<600)requestAnimationFrame(smp)};tdsDial(0);d.hz.push(G.dayGlide?G.dayGlide.plan.hz:0);requestAnimationFrame(smp);return tdsDayWait()}).then(function(r){if(Array.isArray(r))return r;
+      d.path.push(timeState().day);d.wrap={n:d.path.length,max:Math.max.apply(null,d.path),back:d.path.filter(function(v){return v>0.5&&v<2.5}).length,at:timeStop("day",timeState().day),word:(ph.querySelector(".tc-day__word")||{}).textContent};
+      if(d.wrap.at!==0||d.wrap.back||d.wrap.max<3.2||d.hz.some(function(h){return!(h<DAY_RULES.max_hz)}))return bad("night did not lead on to dawn (forward, under 3 light changes a second) ("+JSON.stringify(d.wrap)+")");
+      return tdsEnd([true,"dawn: “"+d.dawn.word+"”, the mist; night: “"+d.night.word+"”, the floor (the darkest pixel "+d.night.dark.join(",")+"), the palace at night, "+d.night.drawn.glows+" windows, the lanterns; "+d.hz.join(" / ")+" light changes a second; today: the lanterns wait; night › dawn forward ("+d.wrap.n+" frames up to "+d.wrap.max+", none through the day)",d])})}});
 
 AGSCENES.push({id:"tm_now",where:"wall",label:"Through time · Lit like now: the Lab clock at dusk, the guide's offer, Show me; 1 November's offer (Expert)",
   q:T("nothing: presses the preview bar's The hour until dusk, waits at the wall; Show me; then sets Test › Today is to 1 November","nada: carrega em A hora da barra de pré-visualização até ao entardecer, espera na parede; Mostra-me; depois põe Teste › Hoje é a 1 de novembro"),

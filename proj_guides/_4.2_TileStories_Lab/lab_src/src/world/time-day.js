@@ -28,7 +28,7 @@ function tdXY(deg,r){var a=deg*Math.PI/180,c=TD_RULES.dial/2;return[Math.round((
 /* the stop's words: Fun's own, else its name */
 function tdWord(s){return L(audienceNow()==="fun"&&s.fun||s.name)}
 function tdDialHtml(){var A=axisOf("day");if(!A||A.stops.length<2)return"";var v=timeState().day,at=A.stops[timeStop(A,v)],word=tdWord(at),R=TD_RULES.ring,c=TD_RULES.dial/2,k=tdXY(tdAngle(v),R),night=v>2.5||v<0.25;
-  return'<div class="tc-day'+(night?" is-night":"")+'" data-tcday role="slider" tabindex="0" aria-label="'+esc(TXT("tc_day_aria"))+'" aria-valuemin="1" aria-valuemax="'+A.stops.length+'" aria-valuenow="'+(Math.round((v+1)*100)/100)+'" aria-valuetext="'+esc(word)+'">'+
+  return'<div class="tc-day'+(night?" is-night":"")+'" data-tcday role="slider" tabindex="0" aria-label="'+esc(TXT("tc_day_aria"))+'" aria-valuemin="1" aria-valuemax="'+A.stops.length+'" aria-valuenow="'+(timeStop(A,v)+1)+'" aria-valuetext="'+esc(word)+'">'+
     '<svg class="tc-day__dial" viewBox="0 0 '+TD_RULES.dial+' '+TD_RULES.dial+'" aria-hidden="true"><circle class="tc-day__ring" cx="'+c+'" cy="'+c+'" r="'+R+'"></circle>'+
     '<path class="tc-day__horizon" d="M'+(c-R-4)+' '+c+'H'+(c+R+4)+'"></path>'+
     A.stops.map(function(s,i){var p=tdXY(tdAngle(i),R);return'<circle class="tc-day__stop'+(s.id===at.id?" is-at":"")+'" cx="'+p[0]+'" cy="'+p[1]+'" r="2.2"></circle>'}).join("")+
@@ -36,14 +36,17 @@ function tdDialHtml(){var A=axisOf("day");if(!A||A.stops.length<2)return"";var v
     '<span class="tc-day__word">'+esc(word)+'</span></div>'}
 on("tc.acts",function(h){return h+tdDialHtml()});
 /* the Day axis glides to a position (the dial's tap, an offer): dayGlidePlan's seconds, linear (Reduce Motion: a cut); G.dayGlide its run */
-function tdGlide(to,by,then){var TS=timeState(),from=TS.day,pl=dayGlidePlan(from,to,{calm:motionCalm(),reduce:reduceMotion()}),t0=performance.now();tdGlideStop();
+/* call 196 (3): on the cyclic day a glide goes forward round the clock (night on to dawn, never back through the day); o.raw: straight to it
+   (the arrows' one step back) */
+function tdGlide(to,by,then,o){var TS=timeState(),from=TS.day;if(!(o&&o.raw))to=dayForward(from,to,"day");var pl=dayGlidePlan(from,to,{calm:motionCalm(),reduce:reduceMotion()}),t0=performance.now();tdGlideStop();
   if(!pl.dur_s){setTime("day",to,by);if(then)then();return pl}var run=G.dayGlide={plan:pl,to:to,by:by,raf:0},step=function(now){if(G.dayGlide!==run)return;var t=(now-t0)/1000;
     if(t<pl.dur_s){setTime("day",Math.round((from+(to-from)*t/pl.dur_s)*1000)/1000,by);run.raf=requestAnimationFrame(step)}else{G.dayGlide=null;setTime("day",to,by);if(then)then()}};
   run.raf=requestAnimationFrame(step);return pl}
 function tdGlideStop(){var g=G.dayGlide;if(g){cancelAnimationFrame(g.raf);G.dayGlide=null}}
 /* a point on the dial as the axis's position: its angle from the top, dawn at the left; the night-to-dawn quarter goes to the nearer end */
-function tdVOfPoint(el,x,y){var r=el.querySelector(".tc-day__dial").getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),deg=(Math.atan2(dx,-dy)*180/Math.PI+360)%360,v=((deg-270+360)%360)/90,n=axisOf("day").stops.length-1;
-  return v>n?(v>(n+4)/2?0:n):v}
+function tdVOfPoint(el,x,y){var r=el.querySelector(".tc-day__dial").getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),deg=(Math.atan2(dx,-dy)*180/Math.PI+360)%360,v=((deg-270+360)%360)/90,A=axisOf("day"),n=A.stops.length-1;
+  // call 196 (3): the cyclic day keeps the night-to-dawn quarter (a drag past night carries on to dawn); a tap there goes to the nearer stop
+  return A.cyclic?v:v>n?(v>(n+4)/2?0:n):v}
 /* the dial's first turn: the guide's line (once a control's session) */
 function tdTouched(){if(ui.tc)ui.tc.lastTouch=performance.now();if(TD.said.dial)return;TD.said.dial=1;if(!(G.scene&&G.scene.saying))say(TXT("tm_dial_line"),function(){},function(){})}
 on("tc.opened",function(){TD.said={}});
@@ -51,10 +54,10 @@ ph.addEventListener("pointerdown",function(e){var d=e.target.closest&&e.target.c
   var x0=e.clientX,y0=e.clientY,drag=false,mv=function(ev){if(!drag&&!tapMoved(ev.clientX-x0,ev.clientY-y0))return;drag=true;var el=ph.querySelector(".tc [data-tcday]");if(el)setTime("day",Math.round(tdVOfPoint(el,ev.clientX,ev.clientY)*100)/100,"visitor");tdTouched()},
     up=function(ev){document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);var el=ph.querySelector(".tc [data-tcday]");if(!el)return;feedback("tap");
       // a tap glides to the stop pointed at; a drag let go settles on the nearest stop (Calm, Reduce Motion) or stays
-      var v=drag?timeState().day:tdVOfPoint(el,ev.clientX,ev.clientY);if(!drag||motionCalm()||reduceMotion())tdGlide(Math.round(v),"visitor");tdTouched()};
+      var v=drag?timeState().day:tdVOfPoint(el,ev.clientX,ev.clientY),m=axisOf("day").stops.length;if(!drag||motionCalm()||reduceMotion())tdGlide(Math.round(v)%m,"visitor");tdTouched()};
   document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up)},true);
 ph.addEventListener("keydown",function(e){var d=e.target.closest&&e.target.closest(".tc [data-tcday]");if(!d||!ui.tc)return;var st={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(st==null)return;e.preventDefault();e.stopPropagation();
-  var n=axisOf("day").stops.length-1;tdGlide(Math.max(0,Math.min(n,Math.round(timeState().day)+st)),"visitor",function(){var k=ph.querySelector(".tc [data-tcday]");if(k)k.focus()});tdTouched()},true);
+  var A=axisOf("day"),n=A.stops.length-1,v=Math.round(timeState().day)+st,to=A.cyclic?v:Math.max(0,Math.min(n,v));tdGlide(to,"visitor",function(){var k=ph.querySelector(".tc [data-tcday]");if(k)k.focus()},{raw:true});tdTouched()},true);
 /* the ✦'s control closed: the day stays where the visitor left it only while the years are away too; Done and ⌂ take every axis home */
 on("tc.closed",function(){tdGlideStop()});
 

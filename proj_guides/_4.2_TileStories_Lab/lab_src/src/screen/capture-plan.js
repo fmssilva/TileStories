@@ -12,7 +12,7 @@
      Fun's stickers and find count on any frame, and the credit line ALWAYS (a fixed rule: the artwork's rights, Library › 5.6).
    - What is kept (CAPTURE_KEEPS, captureKeep): the visitor's own photo only, in the visit's memory; no upload, no face processing.
    Unity (PROPOSED): VisitPathRule, VisitCardModel, CaptureOfferRule, CaptureFrameRule (plain C#, EditMode-tested on the same cases). */
-var CAPTURE_RULES={names_max:6,names_max_l:3,stamps_max:8,rows:["time","strip","places","stamps","score","photo"]};
+var CAPTURE_RULES={names_max:6,names_max_l:3,stamps_max:8,stories_max:3,stories_max_l:2,rows:["time","strip","places","stories","stamps","score","photo"]};
 var CAPTURE_KEEPS=["photo"];
 /* the path as walked. walked [{id, how: "stop" | "detour"}] (the route state's log, in order); known {id: {x}} (the places with a position on
    the wall, plane units). Returns [{id, how: "stop" | "detour" | "revisit", n (1, 2, ...), x}] */
@@ -24,14 +24,18 @@ function visitPath(walked,known){var out=[],stopped={},K=known||{};
 function visitPlacesSeen(path){var seen={},out=[];(path||[]).forEach(function(p){if(!seen[p.id]){seen[p.id]=1;out.push(p.id)}});return out}
 /* the visit card's model. ctx {walked, known, of (the wall's places shown to this visitor), aud ("fun" | "expert"), stamps [{entry, kind}]
    (Fun: the album's stamps got this visit), quiz {right, n} | null (Expert: the visit's quizzes), minutes, photo (bool), rows {key: bool}
-   (the author's), textL (bool)}. Returns {rows [keys in order], path, seen [ids], names [ids, the first], more (the rest's count), of,
+   (the author's), textL (bool), stories [{id, name}] (round 80 % Stories, P8: the stories heard this visit), storiesOf (the wall's
+   stories)}. Returns {rows [keys in order], path, seen [ids], names [ids, the first], more (the rest's count), of, stories (the first
+   names), storiesN, storiesOf,
    minutes, stamps, quiz} */
 function visitCardModel(ctx){var c=ctx||{},R=c.rows||{},on=function(k){return R[k]!==false},path=visitPath(c.walked,c.known),seen=visitPlacesSeen(path),
     max=c.textL?CAPTURE_RULES.names_max_l:CAPTURE_RULES.names_max,fun=c.aud==="fun",stamps=fun?(c.stamps||[]).slice(0,CAPTURE_RULES.stamps_max):[],
     quiz=!fun&&c.quiz&&+c.quiz.n>0?{right:+c.quiz.right||0,n:+c.quiz.n}:null,rows=[];
   CAPTURE_RULES.rows.forEach(function(k){if(!on(k))return;
-    if(k==="strip"&&!path.length||k==="places"&&!seen.length||k==="stamps"&&!stamps.length||k==="score"&&!quiz||k==="photo"&&!c.photo)return;rows.push(k)});
-  return{rows:rows,path:path,seen:seen,names:seen.slice(0,max),more:Math.max(0,seen.length-max),of:+c.of||seen.length,minutes:Math.max(1,Math.round(+c.minutes||0)),stamps:stamps,quiz:quiz}}
+    if(k==="strip"&&!path.length||k==="places"&&!seen.length||k==="stories"&&!(c.stories||[]).length||k==="stamps"&&!stamps.length||k==="score"&&!quiz||k==="photo"&&!c.photo)return;rows.push(k)});
+  var sts=c.stories||[],smax=c.textL?CAPTURE_RULES.stories_max_l:CAPTURE_RULES.stories_max;
+  return{rows:rows,path:path,seen:seen,names:seen.slice(0,max),more:Math.max(0,seen.length-max),of:+c.of||seen.length,minutes:Math.max(1,Math.round(+c.minutes||0)),stamps:stamps,quiz:quiz,
+    stories:sts.slice(0,smax),storiesN:sts.length,storiesOf:Math.max(sts.length,+c.storiesOf||0)}}
 /* the photo's offer. mem (the visit's memory: capOffered), ctx {at: "end" | "next", on (Capture and share on), offer ("end" | "next" |
    "off": where it is offered), walked (stops arrived at this route)}. Returns {ok, why} */
 function captureOfferDue(mem,ctx){var c=ctx||{},m=mem||{};if(!c.on||c.offer==="off")return{ok:false,why:"off"};

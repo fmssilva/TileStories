@@ -93,7 +93,9 @@ D.wall.time={axes:[
     {id:"night",date:"",name:T("Night","Noite"),fun:T("Put the city to bed","Pôr a cidade a dormir"),imp:1,look:"tod_night"}],
    /* the visitor's real hour as an offer (A4, Places › The wall › Time › The day › Offer it at the real hour): on (offered once a visit,
       at the one pace) or off */
-   realHour:"offer"}],
+   realHour:"offer",
+   /* call 196 (3): the day is a circle: night leads on to dawn (a drag past night carries on, a tap glides forward round the clock) */
+   cyclic:true}],
   /* the proposals the author hid (Automatic › Hide), by their id */
   hidden:[]};
 
@@ -113,7 +115,17 @@ function stopIndex(axis,id){var a=typeof axis==="string"?axisOf(axis):axis;retur
 function stopYear(st){var d=st&&parseDate(st.date);return d?d.y:null}
 /* the axis's position v as two stops and a blend (TimeRule.At): {a, b (their ids), k (b's share), i (the nearest stop's index), n} */
 function timeAt(axis,v){var A=typeof axis==="string"?axisOf(axis):axis,st=A?A.stops:[],n=st.length-1;if(n<1)return{a:st[0]?st[0].id:"",b:st[0]?st[0].id:"",k:0,i:0,n:n};
+  // a cyclic axis (the day): past its last stop it blends on into its first (night into dawn)
+  if(A.cyclic){var c=timeWrap(A,v);if(c>n){var kc=Math.round((c-n)*1000)/1000;return{a:st[n].id,b:st[0].id,i:kc<0.5?n:0,n:n,k:kc}}}
   var x=Math.max(0,Math.min(n,+v||0)),i=Math.min(n-1,Math.floor(x));return{a:st[i].id,b:st[i+1].id,i:Math.round(x),n:n,k:Math.round((x-i)*1000)/1000}}
+/* round Stories (call 196 (3)): a position on an axis as it is kept: a cyclic axis wraps on [0, n+1) (n+1 is its first stop again), any
+   other is held to [0, n] */
+function timeWrap(axis,v){var A=typeof axis==="string"?axisOf(axis):axis,n=A?A.stops.length-1:0,x=+v||0;if(!A||n<1)return 0;
+  if(!A.cyclic)return Math.max(0,Math.min(n,x));var m=n+1;x=((x%m)+m)%m;return Math.round(x*1000)/1000%m}
+/* a tap's target on a cyclic axis, forward round the clock (never back through the day): the position to glide to from "from" (above it,
+   by less than one turn; the glide's setTime wraps it). A non-cyclic axis goes straight there */
+function dayForward(from,to,axis){var A=typeof axis==="string"?axisOf(axis):axis||axisOf("day"),n=A?A.stops.length-1:0;if(!A||!A.cyclic)return to;var m=n+1,f=timeWrap(A,from),t=timeWrap(A,to);
+  return Math.round((t<f-0.0005?t+m:t)*1000)/1000}
 /* the stop nearest v (its index) */
 function timeStop(axis,v){return timeAt(axis,v).i}
 /* the year at v (a years axis): between two stops' years by the blend */
@@ -133,7 +145,7 @@ function timeState(){if(!G.time){G.time={zoom:null,by:"home",at:0};((D.wall.time
 /* the one writer: an axis's position, and who moved it (TIME_RULES.by). A move with no by is refused (it throws): no surface keeps a
    clock of its own or moves the wall's time unnamed. Returns true when the position changed */
 function setTime(axis,v,by){if(TIME_RULES.by.indexOf(by)<0)throw new Error("setTime: who moves the wall's time? ("+axis+", by "+by+")");var A=axisOf(axis);if(!A)return false;
-  var TS=timeState(),n=A.stops.length-1,x=Math.round(Math.max(0,Math.min(n,+v||0))*1000)/1000,was=TS[axis];TS.by=by;if(x===was)return false;TS[axis]=x;TS.at=Date.now();
+  var TS=timeState(),x=Math.round(timeWrap(A,v)*1000)/1000,was=TS[axis];TS.by=by;if(x===was)return false;TS[axis]=x;TS.at=Date.now();
   emit("timeChanged",{axis:axis,v:x,was:was,by:by});return true}
 /* every axis home (⌂ As painted; a tour's end; a long pause); a zoom open closes */
 function timeHome(by){if(timeState().zoom)setZoom(null,0,by||"home");((D.wall.time||{}).axes||[]).forEach(function(a){setTime(a.id,axisHome(a),by||"home")})}
@@ -353,7 +365,7 @@ function dayStopOfPhase(ph){return{dawn:"dawn",day:"morning",dusk:"dusk",night:"
 /* the dates the wall marks (A5): 1 November, the earthquake's anniversary (Expert only, Solemn: sober, once), its stop and its line */
 var TIME_OFFERS={real:["dusk","night"],dates:[{md:"11-01",stop:"quake",aud:["expert"],solemn:true,line:"tm_offer_1nov"}]};
 /* the visitor's real hour: the Day stop to offer (dusk or night outside, the wall not there already, not offered yet), else null */
-function realHourOffer(phase,dayV,said){var st=dayStopOfPhase(phase);if(said||TIME_OFFERS.real.indexOf(st)<0)return null;return Math.round(+dayV)===stopIndex("day",st)?null:st}
+function realHourOffer(phase,dayV,said){var st=dayStopOfPhase(phase);if(said||TIME_OFFERS.real.indexOf(st)<0)return null;return timeStop("day",+dayV)===stopIndex("day",st)?null:st}
 /* the date's offer (MM-DD, the audience): the day the wall marks, else null; Fun never the anniversary */
 function dateOfferOf(md,aud){return TIME_OFFERS.dates.filter(function(x){return x.md===md&&x.aud.indexOf(aud)>=0})[0]||null}
 

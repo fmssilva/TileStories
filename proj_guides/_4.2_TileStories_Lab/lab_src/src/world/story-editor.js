@@ -27,8 +27,8 @@ function steStoryRows(sto,b){var E=sto.end||{};return rowRo("Plays in",steLens(s
     row("How sure",pseg(b+".sure",STE_SURE.map(function(x){return x[0]}),STE_SURE.map(function(x){return x[1]})),"How we know (the label's tap): how sure the sources are; with its sources and the beats marked People say.")+
     row("Hook",kWords(pv(b.replace(/^@/,"")+".hook")||T("",""),function(l){return'data-path="'+b.replace(/^@/,"")+'.hook.'+l+'"'}),"The question first (a dramatic question, 10 s): said before the first beat. Fun's and Expert's words with the scope bar.")+
     rowRo("Teller","The guide"+((sto.beats||[]).some(function(x){return x.teller&&x.teller.who})?" · a cameo beat hands over (its label: as he might have said)":""),"The guide tells every story; one beat may hand over to a cameo (a written line with a prop, never an AI likeness, never a free-form character). The cameo speaks in the cameo voice (Guide › 7.1 › Voice and guide) and the guide wears its prop while it speaks (7.1 › Look › Props).")+
-    row("The end",pseg(b+".end.kind",["none","question","offer"],["None","A question (Fun: tell it back)","An offer"]),"After the last beat: a light question (Expert; Fun tells it back to a grown-up), an offer (S4: the show's square part, labelled Added by the app), or none. Quick never ends on a question. Then Look up.")+
-    (E.kind&&E.kind!=="none"?row("Its words",kWords(E.line||T("",""),function(l){return'data-path="'+b.replace(/^@/,"")+'.end.line.'+l+'"'}),"The end's line (Fun's and Expert's with the scope bar).",true):"")+
+    row("The end",pseg(b+".end.kind",["none","question","myth","offer"],["None","A question (Fun: tell it back)","Myth or fact","An offer"]),"After the last beat: a light question (Expert; Fun tells it back to a grown-up), myth or fact (a legend's claim, the visitor picks Myth or Fact, then the verdict: F10 a), an offer (S4: the show's square part, labelled Added by the app), or none. Quick never ends on an ask; never two stories in a row end on one (6.0 › Stories). Then Look up.")+
+    (E.kind&&E.kind!=="none"?row(E.kind==="myth"?"Its claim":"Its words",kWords(E.line||T("",""),function(l){return'data-path="'+b.replace(/^@/,"")+'.end.line.'+l+'"'}),E.kind==="myth"?"The claim the visitor judges (“Myth or fact: …?”), Fun's and Expert's with the scope bar.":"The end's line (Fun's and Expert's with the scope bar).",true):"")+steEndRows(E,b)+
     row("Look up",kWords(E.look||T("",""),function(l){return'data-path="'+b.replace(/^@/,"")+'.end.look.'+l+'"'}),"Said as the story gives the wall back (the reel's last beat sends the visitor to the real wall); empty: the shared Look up (Guide › 7.2 › Stories).")+
     rowRo("Reached from",steReach(sto),"Derived, never typed (_4.9 §5.4): its places' cards, 6.4, the scene or show it uses, the finale, the ✦ menu and the guide's offer at its first place (the one pace).")+
     rowRo("Ready",steReady(sto),"The build's check (world/story-plan.js storyProblems): a kind, How sure, every beat pointing at the wall, at most one choice, cameo and question, a cameo labelled.")+
@@ -43,7 +43,7 @@ function steBeatRows(p,B,place,lenPath){var pl=placeById(place),A=axisOf("years"
     row("On the wall",psel(p+".use",[["","Nothing"]].concat(uses)),"A use of its place that plays with the beat (Places › the POI › 3.3.5 On the wall).",true)+
     row("Disputed",pseg(p+".disputed",["true","false"],["People say","No"]),"The sources disagree (H2): the beat carries People say, and the guide says so before the story's first one.",true)+
     row("Find",psel(p+".find.part",[["","None"]].concat(parts)),"Before this beat the visitor finds it: aim and hold 1.2 s (the film: a tap on the picture); the ladder: a hint at 6 s, then the guide shows it at 12 s.",true)+
-    row("Length",psel(lenPath,STE_LEN),"Quick within Classic within Deep: the visit lengths that tell this beat.",true)}
+    row("Length",psel(lenPath,STE_LEN),"Quick within Classic within Deep: the visit lengths that tell this beat.",true)+steMediaRow(p,B,place)}
 
 /* ----- Places › the POI › 7 Card › the Story block: its story, in place ----- */
 on("cb.story",function(h,b,i){var c=b.c||{},pt=ui.m&&ui.m.poi||"painting";if(!c.story)return h+row("Its story",'<button class="ubtn sm" type="button" data-stmake="'+i+'">Give it a kind</button>',"Every Story block is a story: its rows are the beats. A kind (and How sure) makes it ready.");
@@ -93,3 +93,16 @@ ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
     sto.beats.splice(+q[1]+1,0,a,b);B.choice={a:a.id,b:b.id,join:T("","")}}renderAll(true)},true);
 /* the part's own mark, first in every branch of its drawing (the editor tree's once check finds the part by it) */
 (function(f){ED_PARTS["exp:story"]=function(){return'<i hidden data-part-mark="exp:story"></i>'+f.apply(this,arguments)}})(ED_PARTS["exp:story"]);
+
+/* round 80 % Stories (F10, F5, F8): the end's own rows in place (myth or fact's verdict and its words, Fun's tell it back and the Reader's
+   line, the question's rally) and a beat's Media (the tile comic's panel, a library engraving, a sound bed) with Make media in place */
+function steEndRows(E,b){var B=b.replace(/^@/,""),w=function(lab,k,h){return row(lab,kWords(E[k]||T("",""),function(l){return'data-path="'+B+'.end.'+k+'.'+l+'"'}),h,true)};
+  if(E.kind==="myth")return row("Its verdict",pseg(b+".end.verdict",["myth","fact"],["Myth","Fact"]),"Which the claim is: the visitor's pick is right or not quite, then the verdict is said (Fun: stars for a right one).",true)+
+    w("The verdict's words","answer","Said after the pick (and when none comes in 12 s): what is history and what is the legend.")+w("Tell it back (Fun)","tell","Fun only, after the verdict: the child tells a grown-up (tell it back).")+w("For the grown-up","reader","The Reader's line under Fun's tell it back.");
+  if(E.kind==="question")return rowRo("The rally",E.rally?"its question joins the quiz rally once the story is heard (a point-at-it question)":"not in the rally","F10 b: the question after may join the rally's bank (Places › The wall › Questions' shape).");return""}
+var STE_MEDIA_ROLES=["panel","keyframe","bed"];
+function steMediaRow(p,B,place){var cur=B.media||"",recs=D.media.filter(function(r){return STE_MEDIA_ROLES.indexOf(r.role)>=0}),where=p.replace(/^@/,"");
+  return row("Media",psel(p+".media",[["","None (the painting itself)"]].concat(recs.map(function(r){return["media:"+r.id,r.name]}))),"The painting first: most beats need none. A tile comic panel (the story drawn in tiles, labelled as the app's drawing), a library engraving, or a sound bed (close your eyes: the wall dims, the bed plays under the line).",true)+
+    row("Make media",'<button class="ubtn sm" type="button" data-stmk="'+esc(place||"")+'|'+esc(where)+'">Make a panel ›</button>',"Make media in place, for this beat: a Story panel (the tile comic), library first (Stock), then Generate (two cheap drafts), Upload.",true)+
+    (typeof mkFlow==="function"?mkFlow(where):"")}
+ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-stmk]");if(!t)return;e.preventDefault();e.stopPropagation();var q=t.dataset.stmk.split("|");mkOpen({home:q[0]||"ribeira_palace",kind:"panel",use:q[1]});renderAll(false)},true);

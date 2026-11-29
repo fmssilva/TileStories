@@ -21,11 +21,15 @@ edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR scre
         row("How far",pseg(P+".how_far",["off","deg"],["Off","Degrees to turn"]),"On a chip: how far to turn the phone.")},3)+
     /* round P10.4: a part of the main screen another module owns adds its foldout here (world/wall-welcome.js: The wall's welcome) */
     pipe("apMain.parts","")},2)});
-edPart("ap:explore",function(){var E="D.app.explore";return fo("ap:explore",'Explore menu <span class="sub">· the places, the tours and the search</span>',null,function(){
+edPart("ap:explore",function(){var E="D.app.explore";return fo("ap:explore",'Explore menu <span class="sub">· the places, the stories, the tours and the search</span>',null,function(){
   return edRefRow("Its categories: each place's line",null,"2.1","cat:table")+note("Explore lists what there is to see, and without the camera it is the app's home. Games and Moments join it when they open something (Experiences); a wall-only feature is hidden without the camera.")+
     row("Places",pseg(E+".places",["true","false"],["On","Off"]),"The places with a card, in the wall's order: a tap opens the card.")+
     row("Tours",pseg(E+".tours",["true","false"],["On","Off"]),"Each place's guided tour: a tap opens its card with the tour.")+
-    row("Search",pseg(E+".search",["true","false"],["On","Off"]),"One field: it filters the places and tours; with the camera, a question no place answers goes to Ask about the view.")},2)});
+    row("Search",pseg(E+".search",["true","false"],["On","Off"]),"One field: it filters the places and tours; with the camera, a question no place answers goes to Ask about the view.")+
+    /* round 80 % Stories (_4.9 P6, §5.6): the shelf, finite and honest (world/story-shelf.js) */
+    row("Stories",pseg(E+".stories",["true","false"],["On","Off"]),"The shelf: every story of the wall once, grouped by its sections, each with its kind, its length at this visit and Heard ✓, under “n of m heard”; and the card's Stories section (every story of the place, under its picture). A tap tells it on the wall with the camera, else like a film. A finite list: nothing plays the next story by itself, no streaks. Off: neither shows. Unity: StoryShelfView (PROPOSED).")+
+    row("Where it sits",pseg(E+".storiesAt",["places","last"],["After the places","Last"]),"Its place among Explore's sections: right after the places (the default), or last, after the tours, the games and the moments.",true)+
+    rowRo("The shelf now",typeof stShelfLine==="function"?stShelfLine():"","Passive: what the shelf lists (the stories across places of 6.4, every card's Story block, the album's set stories) and how many this visit has heard.")},2)});
 /* each row's demo: the main screen on the Lisbon 1755 wall, the part ringed (the wall turned away for the mini-map and the hint) */
 function amDemoWall(){if(LAB.wall!=="lisbon")setWall("lisbon")}
 rowDemos(function(key){

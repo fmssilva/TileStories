@@ -26,7 +26,7 @@ function rallyGame(){return D.wall.games.filter(function(g){return g.kind==="ral
 function rallyPlaces(g){g=g||rallyGame();return Object.keys(g&&g.places||{}).filter(function(id){return g.places[id]===true||g.places[id]==="true"})}
 /* its questions as rallyPick reads them: the wall's bank, then the place's own bank (the point with the tour's questions; each reviewed in
    the visitor's language) */
-function rallyPool(){var pp=pointPlace("painting"),l=langNow().lang,bank=(D.wall.questions||[]).slice();
+function rallyPool(){var pp=pointPlace("painting"),l=langNow().lang,bank=pipe("rally.bank",(D.wall.questions||[]).slice());
   if(pp)Object.keys(D.tour.tourQ||{}).forEach(function(k){if(gdQOk(D.tour.tourQ[k],l))bank.push({id:"pb:"+k,shown:"all",ok:[pp.id],choices:[],bank:k})});return bank}
 /* a question as it plays: its words, its explanation, its right answers, its choices (each named; on the wall: its box) */
 function rallyItem(id){var m=/^pb:(.+)$/.exec(id);if(m){var t=D.tour.tourQ[m[1]];return{id:id,src:"place",q:L(t.q),why:L(t.why),ok:[String(t.ok)],wall:false,

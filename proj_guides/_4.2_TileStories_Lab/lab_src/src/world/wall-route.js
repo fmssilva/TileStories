@@ -191,6 +191,9 @@ on("startTour.before",function(){var R=ui.route;if(!R)return;if(!R.starting){rtS
   // after their step's line, guide/tell-more.js tm.auto); the entry and the exit are the route's
   var inf=rtInfos(st.card,pl,Object.assign({},ctx,{length:"deep"})),ps=R.plan.stops[R.i]||{keep:[],more:[]};R.keep={};inf.forEach(function(s){if(s.act==="teaser"||s.act==="end")R.keep[s.id]=true});ps.keep.forEach(function(id){R.keep[id]=true});R.deep={};ps.more.forEach(function(id){R.deep[id]=true});
   R.trim={secs:ps.secs};
+  // round 80 % Stories: the stop's opening and closing lines may carry the visit's story thread (world/story-weave.js: the hook, a teaser's
+  // payoff, the end's payoff and callback)
+  R.entry=pipe("route.entryLine",R.entry,R,st.place);R.exit=pipe("route.exitLine",R.exit,R,st.place);
   // what the cut rule reads (routeCutState): each kept step's seconds, the entry's, the stop's show
   R.secs={};inf.forEach(function(s){R.secs[s.id]=s.secs});R.entrySecs=rtSecs(R.entry);R.showId=(inf.filter(function(s){return s.show&&R.keep[s.id]&&s.act!=="teaser"&&s.act!=="end"})[0]||{}).id||null});
 /* a route's stop starting is never the POI tour's own saved place: the route keeps its own (world/route-resume.js) */

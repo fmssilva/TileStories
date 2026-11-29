@@ -13,7 +13,7 @@
 /* the scene's state restored: no story, the palace's card the open point, the wall home */
 function stsEnd(r){if(G.story)storyEnd("the scene");pointOpen("painting");if(timeAway())timeHome("home");ui.tab="places";goScreen("main",{stop:"closed"});return wmsPut(r)}
 /* the setup: a visitor at the wall (the scenes' wmsSetup), no way kept for the show, the guide's offer quiet, a card open at Full */
-function stsSetup(pt){ctsSetup();sgMem().showWay="";G.storyHeard=[];pointOpen(pt||"painting");goScreen("main",{stop:"full"});renderPhone(false)}
+function stsSetup(pt){ctsSetup();sgMem().showWay="";storyMemReset();pointOpen(pt||"painting");goScreen("main",{stop:"full"});renderPhone(false)}
 /* the card's Story block's button (film | wall) pressed as the visitor does */
 function stsCardPlay(way){return gsWait(500).then(function(){var b=ph.querySelector('[data-stplay^="'+way+'|"]');if(!b)return false;b.scrollIntoView({block:"center"});return gsWait(200).then(function(){gsTouch(b);return twUntil(function(){return G.story&&G.story.way===way},4000)})})}
 /* the step running now */

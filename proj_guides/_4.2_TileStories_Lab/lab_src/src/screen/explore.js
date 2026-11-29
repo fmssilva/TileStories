@@ -19,7 +19,9 @@ function cameraOn(){return!LAB.noCamera}
 function wallPictureOn(){return cameraOn()||firstAnswer("wall.picture")===true}
 /* the title, the search field with its microphone and Filters, the chips, then the sections in the merged order (round P10.7e, study _4.6
    S11, §5.2): My list (its places in the route's order, Go), the places by section (the wall's sections left to right, each place the one
-   place row with its ♥, through the filter: world/find.js findCatOk, the one facetFilter), the Tours, then the Games (explore.secs) */
+   place row with its ♥, through the filter: world/find.js findCatOk, the one facetFilter), the Tours, then the Games (explore.secs); round
+   80 % Stories: the Stories (world/story-shelf.js) after the places (explore.afterPlaces) or last (explore.secs), by App › 1.3 › Explore
+   menu › Stories › Where it sits */
 function exploreScreen(){var ps=poiList(),B=parseFloat(themeVar("--ts-thumb-size"))||64,E=D.app.explore,lis=LAB.wall==="lisbon",
     sec=function(on,word,kind,body){if(!on||!body)return"";return'<section class="xp-sec" data-xpsec="'+kind+'"><b class="'+compCls("type",["eyebrow"])+'">'+TXH(word)+'</b>'+body+'</section>'},
     list=function(rows){return rows.length?compHtml("list",{rows:rows}):""};
@@ -39,7 +41,7 @@ function exploreScreen(){var ps=poiList(),B=parseFloat(themeVar("--ts-thumb-size
   return'<div class="xp'+(E.search&&findTyping("explore")&&ui.find.open?" xp--finding":"")+'"><div class="xp-h"><div><b class="'+compCls("type",["display"])+'">'+TXH("explore_title")+'</b><small class="'+compCls("type",["caption"])+'">'+TXH("explore_line")+'</small></div>'+
    (cameraOn()?compHtml("iconButton",{icon:"close",aria:TXT("explore_wall"),attrs:' data-xpwall="1" title="'+TXH("explore_wall")+'"'}):"")+'</div>'+
    (E.search?findFieldHtml("explore",TXT("explore_search"),findFieldTools("explore")):"")+(lis&&E.places?'<div class="xp-chips">'+findChipsHtml("explore")+'</div>':"")+
-   '<div class="xp-list">'+mine+places+tours+pipe("explore.secs","")+'</div></div>'}
+   '<div class="xp-list">'+mine+places+pipe("explore.afterPlaces","")+tours+pipe("explore.secs","")+'</div></div>'}
 screenDef("explore",{name:"Explore",draw:exploreScreen});
 /* the wall's way in is the action bar's Explore (screen/main.js) */
 on("renderPhone.after",function(){ph.classList.toggle("on-explore",ui.view==="explore")});

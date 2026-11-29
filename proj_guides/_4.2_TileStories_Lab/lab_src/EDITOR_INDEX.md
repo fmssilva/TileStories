@@ -1,7 +1,22 @@
-# The TileStories Editor index (version 2.26.0, edit in place, 2026-11-29)
+# The TileStories Editor index (version 2.27.0, edit in place, 2026-11-29)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.27.0** (2026-11-29) records round 80 % · Stories (`_4.9`'s P10.11c stories everywhere and P10.11d story formats, calls
+178 and 196). It adds parts on 1.3, 3.3.7, 5.1, 5.7, 6.0 and 6.4; no node moved:
+- **App › 1.3 Screens › Explore menu:** gains **Stories** (On · Off; one switch for the shelf and the card's Stories section),
+  **Where it sits** (After the places · Last) and **The shelf now** (passive: its stories, kinds and the heard count).
+- **App › 1.3 › Capture and share › The visit card:** gains **Your stories** (On · Off).
+- **6.0 Shared rules › Stories** (a new part, `exp:storyrules`): The reel's limits, **The thread** (On · Off), The thread now, The
+  end's pace and The story offer (all passive but The thread: code declarations). Unity PROPOSED `StoryShelf`, `StoryWeave`.
+- **6.4 Stories › a story › The end:** gains **Myth or fact** (Its claim, Its verdict, The verdict's words), **Tell it back** (Fun) and
+  **For the grown-up**; a question shows The rally (passive). Each story gains its **tease**, **gist** and **callback** (the weave's
+  words). Each beat gains **Media** with **Make a panel** in place. These rows also show on 3.3.7's Story block.
+- **3.3.7 Card › Its Stories section** (a new part, `pl:stories`): a view, every story touching the place, each with "Edit in its
+  home ›".
+- **Library › 5.7 Make media** gains the kind **Story panel** (the tile comic, its prompt template); **5.1**'s media roles gain "A
+  story's panel" (labelled "Drawn for you by the app · AI" wherever it shows).
 
 **Version 2.26.0** (2026-11-29) records round 80 % · Time (`_4.8`'s P10.T2 time in the card and P10.T3 the zoom into 1755 and the
 day, calls 178, 184 and 193). It adds parts on 3.1, 3.2, 3.3.7, 3.3.8, 4.3 and 5.2, plus the preview bar; no node moved:

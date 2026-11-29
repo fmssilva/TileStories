@@ -12,7 +12,7 @@
 /* the card's model for this visit (the route just walked, else the tour just played) */
 function vcModelNow(){var v=capVisitNow(),R=capCfg().rows||{},aud=audienceNow(),q=v.quiz&&+v.quiz.n>0?v.quiz:G.te&&G.te.quiz||null;
   return visitCardModel({walked:v.walked,known:capKnown(),of:youPlaces().length||(D.wall.pois||[]).length,aud:aud,stamps:aud==="fun"?vcStamps(v):[],quiz:q,minutes:capMinutes(v),
-    photo:!!ui.cap.kept.photo,rows:R,textL:capTextL()})}
+    photo:!!ui.cap.kept.photo,rows:R,textL:capTextL(),stories:typeof stVisitStories==="function"?stVisitStories():[],storiesOf:typeof stShelfCount==="function"?stShelfCount():0})}
 /* Fun's stamps this visit: the album's marks held (the route's, the medals, the sets'), then the places walked that are found */
 function vcStamps(v){var out=[],seen={};try{albumStamps().forEach(function(it){if(albumItemGot(it))out.push({entry:it.entry,glyph:albumMarkGlyph(it)})})}catch(e){}
   (v.walked||[]).forEach(function(w){var p=placeById(w.id);if(!p||seen[w.id]||!albumFound(w.id))return;seen[w.id]=1;var sym=p&&wallCat(p).symbol;out.push({entry:w.id,glyph:UI_ICONS[sym]?sym:"pin"})});return out}
@@ -47,6 +47,10 @@ function vcRender(M){var cv=document.createElement("canvas");cv.width=CAP_W;cv.h
       M.names.forEach(function(id){var p=placeById(id);capText(c,"· "+(p?L(p.name):id),X,ty,colW,"400",28*k,"--ts-font-body");ty+=42*k});if(M.more){capText(c,fmt(TXT("cap_more"),fmtNum(M.more)),X,ty,colW,"400",28*k,"--ts-font-body");ty+=42*k}}
     if(photo&&ph0){var fw=W*0.4,fh=fw*ph0.naturalHeight/ph0.naturalWidth,fx=X+W-fw,fy=y+30;c.save();c.translate(fx+fw/2,fy+fh/2);c.rotate(0.05);c.shadowColor=c32(CAP_ART.night,0.3);c.shadowBlur=22;c.shadowOffsetY=8;
       c.fillStyle=c32(CAP_ART.white,1);c.fillRect(-fw/2-10,-fh/2-10,fw+20,fh+20);c.shadowColor="transparent";c.drawImage(ph0,-fw/2,-fh/2,fw,fh);c.restore();ty=Math.max(ty,fy+fh+20)}
+    // round 80 % Stories (P8): Your stories: how many of the wall's stories were heard, the first names (the first one starred: the one to remember)
+    if(M.rows.indexOf("stories")>=0){ty=Math.max(ty,y+64*k)+30*k;c.fillStyle=accT;capText(c,TXT("cap_stories").toUpperCase(),X,ty,W,"600",26*k,"--ts-font-body");ty+=50*k;c.fillStyle=ink;
+      capText(c,fmt(TXT("cap_stories_n"),fmtNum(M.storiesN),fmtNum(M.storiesOf)),X,ty,W,"600",40*k,"--ts-font-display");ty+=50*k;c.fillStyle=ink2;
+      M.stories.forEach(function(st,i){capText(c,(i?"· ":"★ ")+st.name,X,ty,W,i?"400":"600",28*k,"--ts-font-body");ty+=42*k});vcLast.stories={n:M.storiesN,of:M.storiesOf,names:M.stories.map(function(x){return x.name})}}
     // Fun's stamps, or Expert's quiz score
     ty+=30*k;
     if(M.rows.indexOf("stamps")>=0){c.fillStyle=accT;capText(c,TXT("cap_stamps").toUpperCase(),X,ty,W,"600",26*k,"--ts-font-body");ty+=30*k;var sr=44*k,gap=16;

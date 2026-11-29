@@ -32,6 +32,7 @@ D.authoring={
     living:"A blue-and-white 18th-century Portuguese azulejo tile painting of {region} at {place} comes gently alive. {motion}. Keep the hand-painted cobalt-on-white brush style, flat; {negatives}.",
     repaint:"Repaint only {region} at {place} as it may have looked in colour, using the reference painting for its colours; keep every line, window and tile joint of the tile painting exactly in place; painted, flat; {negatives}.",
     cover:"Remove the {region} and paint plain wall and tiles in its place, matching the tile painting around it exactly; {negatives}.",
+    panel:"One square comic panel of a story beat at {place}, painted as a Portuguese azulejo tile panel in the style of the reference tiles: cobalt brushwork on a tin-white glaze, a grid of square tiles with thin grout joints, a simple blue border; flat, hand-painted; {negatives}.",
     cutout:"Cut out {region} from the tile painting with clean edges (an alpha matte).",
     layers:"Split the tile painting of {region} into 3 layers by depth (sky, the far city, the near quay with its figures), each with the background filled behind its objects.",
     walk:"The painted {region} of the azulejo moves a few steps to the right on a plain ground; {motion}; {negatives}.",

@@ -62,7 +62,8 @@ D.wall.questions=[
 COMP["pl:questions"]=["Places","The wall › Questions"];
 /* a question by its id; an answer's name (a place's, or a section's) and its box on the wall (a place: RALLY_RULES.box round its point; a
    section: its band, the wall's height) */
-function wqById(id){return(D.wall.questions||[]).filter(function(q){return q.id===id})[0]||null}
+/* round 80 % Stories (F10 b): a heard story's question joins the bank by its id ("st:<story>", world/story-shelf.js) */
+function wqById(id){return(D.wall.questions||[]).filter(function(q){return q.id===id})[0]||firstAnswer("wall.question",id)||null}
 function wqAnsName(id){var m=/^zone:(.+)$/.exec(id||"");if(m){var z=zoneById(m[1]);return z?L(z.name):m[1]}var p=placeById(id);return p?L(p.name):id}
 function wqAnsBox(id){var m=/^zone:(.+)$/.exec(id||""),H=D.wall.plane.h;if(m){var s=wallSections().filter(function(x){return x.id===m[1]})[0];if(s)return{x0:s.x0,x1:s.x1,y0:0,y1:H};var z=zoneById(m[1]);return z&&z.box||null}
   var p=placeById(id);if(!p)return null;var w=RALLY_RULES.box[0]/2,h=RALLY_RULES.box[1]/2;return{x0:p.pos.x-w,x1:p.pos.x+w,y0:p.pos.y-h,y1:p.pos.y+h}}
