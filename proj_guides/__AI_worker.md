@@ -19,138 +19,136 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- 80 % · The map: you are here, the arrow, Go see it, Today's city, and the Baixa from the painter's eye (calls 178, 199), proj_guides\_4.10_Map_Overlay_Study.md`
+## `And now: Lab round -- 80 % · Play and extras: a day in 1700, the time loupe, Guess the year, and several phones (calls 178, 202), proj_guides\_4.8_Timeline_Study.md`
 GATE: Lab.
 
 **Where we are:**
-- **The foundations are done:**
-  - B1 When: `G.time`, `setTime`, the time control.
-  - B2 Where: `world/geo-plan.js` (`geoFit`, `geoToWall` / `wallToGeo`, `geoBearing`, `geoDistance`, `geoWalkMin`, `placePaintedSpot`); `poi.today`; the Map layers `ml_*` (streets, shore, spots) with the OSM fixture.
-  - B3 The beat: `storyOf`, `storyPlan`, the two hosts.
+- **The foundations are done:** B1 When, B2 Where, B3 The beat.
 - **The 80 % rounds done so far:**
   - **Routes:** story and topic routes, the Butterfly.
-  - **Time:** the zoom into 1755, the day, time in the card.
+  - **Time:** the zoom into 1755, the day (now a circle), time in the card.
   - **Stories:** the shelf, the weave, the endings, S2 and S3.
+  - **The map:** You are here, the arrow, Go see it, Today's city, the Baixa from the painter's eye, Where is it today.
   - The merge plan's last items record them. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **This round is "80 % · The map"** in `_4.5.1` §6.1.1: `_4.10`'s **P10.M3** (from the wall to the city) and **P10.M4** (today's city from the painter's eye), built to 80 % on B2's georeference.
+- **This round is "80 % · Play and extras"** in `_4.5.1` §6.1.1. It covers:
+  - `_4.8`'s **P10.T4** (journeys, a day in 1700, the time loupe) and **P10.T5** (games and Ask through time);
+  - `_4.5`'s **E8** as **P10.12** (several phones, Lab only).
+  
+  This is the last 80 % round before P10.13.
 - **Read first:**
-  - **`_4.10_Map_Overlay_Study.md`:**
-    - §4 M5, M6 (a only), M7, M8, M9, M10, M11, M13, M14, M16;
-    - §5.1 (the registration), §5.4 (the one owner of each way in), §5.6 (the fixed rules: privacy, network, licences);
-    - §6.2's P10.M3 and P10.M4 rows.
-  - Calls 178 and 199 (Stories' questions, decided overnight).
-  - Plan item 185 (B2 done) and `world/geo-plan.js`, `world/geo-scenes.js`, the Map layers; `world/wall-strip.js` (the strip's You), `world/route-way.js` (the edge pointer), `guide/tour-end.js` (What next?), `screen/visit-card.js` (P10.10), `card/blocks.js`'s Today Map, `screen/main.js`'s Map button.
+  - **`_4.8_Timeline_Study.md`:**
+    - J1, J2 (journeys and the show along the day);
+    - W5 (the time loupe) and G3 (What changed);
+    - V2 (journeys as a film);
+    - M1 (the palace's model rises);
+    - G2 (Guess the year), G4 (Fun's pairs), G5 (Ask's `set_time`), G6 (the postcard's stamp);
+    - L2 (the era filters), C5 (the Gallery by date);
+    - §5 the framework;
+    - §6.2's P10.T4 and P10.T5 rows;
+    - its question about the loupe.
+  - **`_4.5_Wall_Experiences_Study.md`:** E8.
+  - **`_4.5.1`:** §4.2 (the late joiner) and the P10.12 row.
+  - Calls 178 and 202 (the map's questions, decided by the Architect).
+  - B1's `world/time-plan.js`, `time-control.js`, `time-wall.js`; the Time round's `time-day.js`, `time-card.js`; the moments (6.3) and the acts (test14b, test14c); P10.10's postcard and visit card.
 - **The 80 % rule (call 178 d):**
   - Build the main path to work, with good design and its wow in every look, and its Unity path named.
   - List the rest in the tracker under **"To 100 %"**.
   - Fix only reds that block this round.
 
-**Media: $0 only.**
-- **The Baixa from the painter's eye (M6 a):** a Blender draft (Blender 5.2 is at `C:\Program Files\Blender Foundation\Blender 5.2`).
-  - Plain massing: OSM building footprints (one Overpass query for the Lab section, credited "© OpenStreetMap contributors, ODbL"), heights from `height` or `building:levels` (× 3.2 m; 12 m when unknown).
-  - Render it from B2's fitted strip camera for the Lab section, in the ceramic look: white glaze, cobalt edges.
-  - 1-2 drafts, picked for wow, as one pre-rendered image (and a depth or mask pass if the rise needs it). **No .glb in the Lab.**
-  - Write the steps as a new `hero/H8/` folder with its script and a README (sources, credits, the command).
-- **The static maps (M13, M14):** draw them ourselves from the OSM fixture's data (streets, shore, footprints) with Python. **Never download map tiles in bulk; no API keys; no paid service.**
-- **M8 (one draped old map), only if time allows:** a public-domain or CC0 scan of Tinoco's 1650 plan of the Baixa from the city's open-data catalogue, with its terms recorded.
-- **No other media; no paid calls.** The Architect renders the Ryan · Duarte voices. No size or performance work.
+**Media: $0 only.** The loupe and What changed use the palace's existing patches (P10.T1, H7, H3). The palace's rising model uses the existing H2 model or its renders; there is no .glb in the Lab beyond what already ships. No paid calls. The Architect renders the Ryan · Duarte voices. No size or performance work.
 
 **The PC:**
 - **One heavy process at a time:**
-  - use the `...\scratchpad\HEAVY_RUNNING` lock (a Blender render counts as heavy);
+  - use the `...\scratchpad\HEAVY_RUNNING` lock;
   - keep free memory over ~3 GB and the CPU under ~40 %;
-  - check for stray processes, Blender included;
+  - check for stray processes;
   - run reruns as ONE background script;
-  - if you use helper subagents, at most one runs tests or Blender at a time, always under the lock.
+  - if you use helper subagents, at most one runs tests at a time, always under the lock.
+- **Two phone frames double the page's load.** Test them in one page, never two browsers at once.
 - **No self-test, and NOT the FULL or core tier.**
 - **Never delete a file you did not create.**
 - **Context:** keep the tracker current after each sub-step, so a handoff stays possible.
 
 ### Build
-0. **Stories' answers first (call 199):**
-   - **(2) The card's Stories section shows 3, then "More stories ›"** (`world/story-shelf.js`; the palace's card listed 8): the 3 nearest the place first (its own place's stories, then the ones passing through), unheard before heard. "More stories ›" opens Explore › Stories on that place's section. Test it in `st_card` or its scene.
-1. **You are here (M9):** the museum's spot on the painting from `D.wall.geo.site` (or "the museum, 400 m past this end" off the right end), on the wall and on the strip. Never GPS. Fun's sticker with the guide waving from it.
-2. **This way, and how far (M10):** with a place in focus, a direction badge, an arrow and the distance, from `geoBearing(site, today.at)` minus the wall's facing.
-   - Hidden until the facing is **Verified** (a wrong value never shows), with the passive line on 3.1.
-   - Fun: walking minutes or "a tram ride", never km alone; Expert: km and the bearing in words.
-3. **Go see it (M11):**
-   - From the card's Today Map, from M2's tap and from What next?. It opens a Maps URL in a new tab with only the destination.
-   - The Lab's Settings › Maps app (Ask · Google · Apple).
-   - The guide's warm line first, plus "Save it for later": it joins My list, and the visit card shows "To see in the city".
-   - Fun's button is addressed to the grown-up. Never offered during a tour step.
-4. **The card's Today Map, made real (M14):** a static map drawn from the fixture per place (its credit on it), with today's spot, You and the painted spot. **Show it on the wall** (the wall flies there, M2's leader lit). Directions works (M11).
-5. **Today's city screen (M13):** the Map button's second view **On the wall · Today's city**.
-   - A static map of the section, with the panorama's band along the shore (its sections numbered as on the strip), the places' today spots, You, and the route's stops.
-   - A tap shows the summary card; Show me on the wall. The selection is shared with the strip.
-   - Fun: the treasure-map look. Text L: the list first.
-6. **The Baixa from the painter's eye (M6 a, M7, M5):**
-   - The H8 draft rises out of the tiles along the tile grid, through the Repaint host (Calm: one slow rise; Reduce Motion: a cross-fade).
-   - M7: act 4's "today's city" form beside the photo, a wipe on `_4.8`'s control (3.1's Acts: "Today shows: the photo · today's city · both").
-   - M5: the grid over the old city as a part of act 3, labelled "Reconstruction · from the 1756 plan".
-7. **Where today, in play (M16):** "Where is this today?" in the question bank (the rally can use it).
-8. **The Editor** (`_4.10`'s Editor rows), edited in place, with no per-field override button:
-   - 3.1 › Georeference › The wall's site;
-   - 4.3 › Today Map (Look: Map · Then and now; Show it on the wall);
-   - App › 1.3 › What next? › Go see it;
-   - Marker Config › 2.6 › Wall mini-map › Today's city;
-   - App › 1.2 › Components › Map;
-   - the look `ml_city3d` (Library › 5.2) and its use on 3.1 › On the wall;
-   - `ml_grid` as an act's part.
-   - Every new row gets its ▸ demo and its ? help through the row demos (test9x checks it).
-9. **New guide lines** (You are here, the arrow's words, Go see it, Save it for later, Today's city, the rise, the grid; Fun and Expert): EN and PT, warm, never "Now + name". Register them only.
+0. **The map's answers first (call 202):** nothing to build. Facing stays as built; the footprints are the Architect's (do not query Overpass).
+   Carry the map round's "To 100 %" forward untouched.
+1. **The time loupe (W5) and What changed (G3):**
+   - **First, a print** of the loupe on the palace (its patches before and after 1755) in two forms. Choose the one with the most wow, and record why.
+   - The loupe is a glass the visitor drags over the wall that shows another time inside it (the Years stop picked on its rim).
+   - What changed: the loupe finds the arcades on the palace by hand. Fun's "magic glass" finds three changes for a stamp.
+2. **A day in 1700 (J2) and journeys (J1, V2):**
+   - The show along the day: the wall's dawn to night with the city's uses (the market by day, the lanterns at night), in its Quick, Calm and Reduce Motion forms.
+   - J1: journeys are 6.3 moments. The acts migrate onto them, and test14b and test14c must stay identical.
+   - V2: a journey plays as a film in the reel host.
+3. **The palace's model rises (M1):** before 1755, as the years sweep, using the existing model or its renders.
+4. **Games and Ask through time (P10.T5):**
+   - G2 Guess the year (Kind Year in the question bank; three guesses);
+   - G4 Fun's pairs;
+   - G5 Ask's `set_time` (Ask moves the wall: "show me the palace before the quake");
+   - G6 the postcard's stamp (the wall's year on it);
+   - L2 Explore's era filters;
+   - C5 the Gallery by date.
+5. **Several phones (P10.12, E8, Lab only, developer-only):**
+   - A second phone frame in the Lab page (the preview bar's "Add a phone"), sharing the session through a BroadcastChannel (or in-page events), with only the clock and the events sent.
+   - Scenes and shows play in sync; a find on one phone ticks for all; the shared route state.
+   - The late joiner: "You joined at stop 4: hear the first three on the bench?"
+   - No chat, no names.
+   - 6.0 › Shared play: On · Off, its join words.
+6. **The Editor** (`_4.8` §5.8, E8's row), edited in place, with no per-field override button. Every new row gets its ▸ demo and its ? help through the row demos (test9x checks it).
+7. **New guide lines** (the loupe, What changed, a day in 1700, Guess the year, the pairs, Ask's time, the stamp, the joiner): EN and PT, Fun and Expert, warm, never "Now + name". Register them only.
 
 ### Tests (each alone; the feature's tests)
 1. **A Node test** with MUTATE on each rule:
-   - bearings and distances against hand-checked values (haversine, two or three real pairs; B2's `geoDistance` / `geoBearing`);
-   - a facing that is not Verified hides the arrow;
-   - the Maps URL carries only the destination;
-   - Fun's distance words.
+   - the loupe's stop pick;
+   - What changed's three finds;
+   - Guess the year's scoring (close · right);
+   - `set_time`'s parse;
+   - the era filter;
+   - the session's events (a find ticks once per phone; the late joiner's rest view).
 2. **Scenes, through the real controls:**
-   - **`geo_here`:** You are here on the wall and the strip; the arrow appears only once Verified.
-   - **`geo_go`:** Go see it from the card; the URL; Save it for later reaches the visit card.
-   - **`geo_city`:** Today's city screen; tap a pin; Show me on the wall.
-   - **`geo_rise`:** the massing rises; Reduce Motion's cross-fade.
-   - **`geo_wipe`:** act 4's today's-city wipe.
-   - **`geo_quiz`:** Where is this today?
+   - **`tm_loupe`:** the loupe finds the arcades by hand.
+   - **`tm_journey`:** a journey as a moment; the acts identical.
+   - **`tm_dayshow`:** A day in 1700 in its Quick, Calm and Reduce Motion forms.
+   - **`tm_guess`:** three guesses.
+   - **`tm_ask`:** Ask moves the wall.
+   - **`mp_two`:** two phones in sync, a shared find, the late joiner.
 3. **The feature file**, with MUTATE. Run the new file twice.
-   - These must stay green alone: test14i (B2's geo scenes), test14q (the stories' scenes), test14j, test14k, test14l, test14m, test14o, test8u, test9x, and the files this round touches (name them).
-4. **The print `map\cap\map80.png`:**
-   - You are here;
-   - the arrow (Fun and Expert);
-   - Go see it with Save it for later;
-   - the card's real Today Map;
-   - Today's city screen;
-   - the Baixa rising and the wipe;
-   - the grid over the old city;
+   - These must stay green alone: test14b, test14c (the acts), test14j, test14k, test14l, test14m, test14o, test14q, test14r, test14s (the map's), test8u, test9x, and the files this round touches (name them).
+4. **The print `play\cap\play80.png`:**
+   - the loupe (both forms first, then the one chosen);
+   - What changed;
+   - A day in 1700;
+   - the rising palace;
+   - Guess the year;
+   - the pairs;
+   - Ask's time;
+   - the stamp;
+   - two phones;
    - the Editor's rows;
    - the four looks, plus text L.
 
 **Out of this round:**
-- M6 b (Google's photo city), M12 (Street View), M15 (outdoors);
-- a live map engine or network in the published Lab;
-- several phones (P10.12);
+- real networking (Unity);
+- the FULL and core tiers (P10.13);
 - Unity;
 - any paid media;
-- the FULL and core tiers;
 - any size or performance work.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\map\`.
+- Scratch folder: `...\scratchpad\play\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current, with its "To 100 %" list carried forward.
 - Send EDITOR_INDEX changes in the report.
-- Scan any new hero script for keys yourself before you finish (none may appear in a file).
 
-WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 0-5 with their tests and hand off 6-9 in the tracker). Order: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, then the tests.
+WORKER MODEL: Opus, effort High. Budget: one round (if it runs long, finish 0-4 with their tests and hand off 5-7 in the tracker). Order: 0, 1, 2, 3, 4, 5, 6, 7, then the tests.
 
 WHAT (acceptance):
-0. **The card's Stories section shows 3 and More stories ›** (call 199).
-1. **The wall shows You are here,** and a Verified facing shows the way and the distance to each place.
-2. **Go see it hands off to the visitor's maps** with only the destination, and Save it for later reaches the visit card.
-3. **The card's Today Map and Today's city screen are real maps** (static, drawn from open data, credited).
-4. **The Baixa rises from the tiles from the painter's eye** (the H8 draft), and act 4 wipes to it.
-5. **The tests are green alone and the print is made.** The merge plan has "The map 80 % done" (the next free number; re-read the file's end; the last is 199), and the tracker is current.
+1. **The loupe shows another time on the wall by hand,** and What changed finds the palace's changes.
+2. **A day in 1700 plays from dawn to night** with the city's uses. Journeys are moments, and the acts are unchanged.
+3. **Guess the year, the pairs, Ask's time and the stamp work.**
+4. **Two phone frames share one session,** in sync, with a shared find and the late joiner.
+5. **The tests are green alone and the print is made.** The merge plan has "Play and extras 80 % done" (the next free number; re-read the file's end; the last is 202), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
@@ -158,7 +156,6 @@ Send ONE final report:
 - the prints;
 - the reds;
 - the counts;
-- the media (sources, credits, the H8 command);
 - the EDITOR_INDEX changes;
 - the decisions;
 - the questions (each one says what the feature does first);

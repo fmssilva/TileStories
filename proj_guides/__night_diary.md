@@ -153,5 +153,53 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
   - the cameo plays after its stop;
   - the hook is in the first stop's opening.
 
+## Morning of 2026-11-29 (the developer's answers)
+- **Confirmed by the developer:** R1, R2, T1, T2, T3, S1, S2, S3.
+  - The builders' decisions that were accepted as they are stay in place.
+- **About R1, explained to the developer:** in Unity the prop does go on the guide (Pombal's wig on the guide's head). The only difference is that the guide's own tricorn mesh is hidden while the prop is worn, so the wig sits on the head and not over the hat.
+- **Sunday:** the developer is out and will ask for a situation report when free. The Architect keeps going alone, as at night:
+  - decide the recommended options and log them here as "to confirm";
+  - after the map round, launch Play and extras;
+  - then P10.13.
+
+## Sunday 2026-11-29 · day (the developer out)
+- **About 07:50, the map round reported (item 200).**
+  - You are here (Fun's sticker with the guide waving); the arrow, only with Facing verified On ("3.4 km · south-west"; Fun's "a 55-minute walk, or a tram ride!"); Go see it with Save it for later; the card's real Today Map (static, drawn from OSM, credited); Today's city (Fun's treasure map); the Baixa rising from the tiles (H8, Blender); act 4's wipe and act 3's grid; Where is this today?; the card's 3 stories with More stories ›.
+  - **Caveat:** the footprints query failed twice for the builder (a 502, a mirror's timeout), so H8 and the maps use street blocks. The 3D city is faint.
+  - **Review:**
+    - no strays, build at 0, no keys in `hero/H8`;
+    - the print looks good; São Paulo at 3.4 km to the south-west checks out by hand;
+    - EDITOR_INDEX 2.28.0 written;
+    - the rerun runs alone after the render: test14r, 14s, 14h, 14i, 14q, 14j-m, 14o, 14p, 14b, 8u, 10x, 10y, 9x (`scratchpad/mapr/`).
+  - **Seen in the print (To 100 %):** the palace's today spot reads "Praça Dom Luís I" in Today's city's list but "Praça do Comércio" on its Today Map page.
+- **M1 · The footprints:** I sent the query once more (main server: 502 again) and once to the private.coffee mirror (a timeout). I stopped there. One more try later today, else To 100 %.
+- **M2 · Facing = the direction a visitor looks when facing the tiles** (kept as built).
+  - **Why:** the arrow is relative to the visitor's gaze as they stand at the wall, so bearing minus facing is "how far to turn from straight ahead". It stays hidden until Verified.
+- **The map builder's decisions, accepted:**
+  - the street-block fallback, labelled as a draft;
+  - the distance without an arrow when the facing is not Verified;
+  - "in focus" = a tapped place;
+  - the Today Map on its own page;
+  - the card's pick order;
+  - act 4 defaults to "both";
+  - the rise revealed cell by cell.
+- The plan's items 201-202 and the Play brief's step 0 are scripted (`scratchpad/plan_call201.py`), to run after the rerun.
+- **The rerun:** 14 of 16 green alone at the first run.
+  - **test14i [geo_shore]:** the layer taps did not register once (every layer stayed on). Green alone on the rerun: flaky, noted for To 100 %.
+  - **test10y [todo]:** a stale label. The Routes and Stories rounds gave TODO lines the rounds "80 → 100 %", "later" and "P10.11c", which the test's list of rounds did not know, and 6.4's TODO (the shelf) is already built.
+    - Fixed: "later" became "80 → 100 %"; 6.4's TODO is now the panel caption's remainder; test10y knows the round "80 → 100 %" (call 178 d).
+- **Commits:**
+  - 95d8179: the code, item 200, H8 and the test10y fix;
+  - 760a977: the voices (2638 lines, 41.1 % of F0).
+- Published as Lab v74-76 (198.2 MB).
+- Items 201-202 are written. The Play brief has its step 0 and is swapped into `__AI_worker.md`.
+- **Round 80 % · Play and extras launched** (it will add item 203). Everything in it is $0.
+- **The P10.13 brief is drafted:** `scratchpad/brief_p1013.md`.
+  - The FULL tier runs alone first (~3.5 h plus the mutations, one background script, nothing else heavy alongside).
+  - Its reds are sorted into seams (fixed), blockers (fixed) and the rest (To 100 %), with a new baseline.
+  - While it runs, the builder writes a new study, `_4.11_Unity_Plan_Input.md`: the domain map, the PROPOSED names, the data shapes, the Lab-to-Unity map, Search as your own route, To 100 % merged by domain, and the open questions. The developer decides the global structure (call 115 a).
+  - Then the matrix pass through the real controls (scenes `mx_*`), and the Editor's index checks.
+  - No new features, no Unity code, $0.
+
 ## Open decisions (for the morning)
 - (none yet)
