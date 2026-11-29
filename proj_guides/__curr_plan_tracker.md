@@ -1,65 +1,77 @@
-# Plan tracker: Lab round B2 (Where: the wall in the world, and today's city on the tiles; calls 178, 184; study `_4.10` §2, §3.3, §5.1-5.4, §5.6, §6.2 P10.M1 + the core of P10.M2)
+# Plan tracker: Lab round B3 (The beat: one shape for stories, acts and routes; calls 178, 187; study `_4.9` §2.3, §5.1-5.4, §5.6, §5.8, §5.9 S1 + S4, §6.2 P10.11a)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- B2". Scratch: `...scratchpad\b2\` (print `b2\cap\where.png`). One heavy run at a
-time (the `HEAVY_RUNNING` lock, name `builder-b2`; free memory > 3 GB, CPU < 40 %). No git writes. 8642 stays up. Do not touch `hero/`,
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- B3". Scratch: `...scratchpad\b3\` (prints `b3\cap\beat.png`, `b3\cap\map_contrast.png`). One heavy run
+at a time (the `HEAVY_RUNNING` lock, name `builder-b3`; free memory > 3 GB, CPU < 40 %). No git writes. 8642 stays up. Do not touch `hero/`,
 `__cond.md`, `IPCE/`, `___todo.md`. New voice lines registered only. No self-test, no FULL or core tier. No size or performance work. No paid media.
-A foundation (call 178): later rounds read `geoToWall` / `wallToGeo`, the site and each place's today spot. Built to 80 %; the rest under "To 100 %".
-Data: one Overpass query (ODbL, credited) for the Lab section; Google never an input to a bake (the build refuses it).
+The last shared foundation of call 178: later rounds read `storyOf`, `storyPlan`, `storyReach`, a beat's When / Where / What. Built to 80 %; the rest under "To 100 %".
 
 ## Where it lives (decisions)
-- **Step 0 (call 184), on B1's time model:** `world/time-plan.js` gains `timeSweep` (pure: the years between two positions paced so each
-  place's Built year arrives on its own beat, in time order; Calm slower, Reduce Motion steps), the axis's `highlights` (span, name, zoom with
-  its stops naming the quake's stills and acts), `setZoom` (the zoom's one writer, `G.time.zoom`), "map" in `TIME_RULES.by`; Fun's fourth
-  tick (1147 "Long, long ago", importance 1). `world/time-control.js`: a tap on a tick, ⌂ and a step's move sweep (`tcGlide` on `timeSweep`);
-  the ruler uniform (no accent ticks), the highlight band + chip in `--ts-highlight` (new token, proposed, orange in both modes); the zoom
-  ruler under the global one (the connector lines, its own ticks, ×). `world/time-wall.js`: the rings and badges always on (fix B1's ring
-  hidden at a standing date); the 3D model (rp1) follows the date; `world/wall-acts.js`: the region's pictures (1758 arcades, today's photo)
-  follow the ✦ ruler too, and the zoom's stills (before, cracks, river, ash) draw from `G.time.zoom`. Editor: 3.1 › Time › an axis's
-  **Highlights** (in place, + Add). Tests in the feature file: `tm_sweep`, `tm_rings`, `tm_highlight` (time-scenes.js).
-- **Step 1, the georeference** `world/geo-plan.js` (pure, Node-tested; Unity `WallGeoreference`, `GeoWarp`, `StripCameraProjection`):
-  `D.wall.geo` {demo, map_id, aligned, site {lat, lon, facing_deg, verified}, shore (today's, from the OSM fixture), terrain (demo profile),
-  points (11 demo control points), camera.sections, warp {tps, lambda}, fit (passive)}; `geoFit` (stage 1 monotone along the river, stage 2
-  the strip camera per section by variable projection, stage 3 the TPS, the fold check), `geoToWall`, `wallToGeo`, `geoProblems`,
-  `geoDistance`, `geoBearing`, `geoWords` (the passive fit line). Editor 3.1 › Tracking (heading over `wall:scale`) › **Georeference**
-  (`wall:geo`, `editor`-side rows in `world/geo-editor.js`): the Immersal map record line, the site and facing, the fit line, the points as
-  an accordion (Confirm · Off, its error in m and tiles, ▶), the handles on the Lab's wall (drag = one Undo step, refit + re-bake).
-- **Step 2, today's spot:** `poi.today` a record {state, at {lat, lon}, from, demo, name}; one reader `placeToday(p)` (state) and
-  `placeTodaySpot(p)` (world/places.js); the readers moved (find-plan, find, suggest, time-plan, time-wall, world-rows); 3.3.1 › Today ›
-  Where it stands today (Confirm the OSM proposal · Pick on the wall · Same as painted); 3.3.2 › Painted spot (derived, read only, the drift).
-- **Step 3, the wow** `world/map-layers.js` + `.css` (Unity `MapLayerAsset`, `MapLayerView`): kind **map layer** in `core/effects.js`
-  (Library › 5.2) with `ml_streets`, `ml_shore`, `ml_spots`; three uses on 3.1 › On the wall (cue Button); the bake (`geoBake`, into the
-  media records `geo_streets`, `geo_shore`, `geo_spots`, kind map, make.how geo, ODbL) at boot and on every refit; the OSM fixture
-  `world/geo-osm-lab.js` (one Overpass query, credited); the one look rule (dim ≤ 30 % / Calm 15 %, constant width, ≤ 5 names (Fun and
-  text L 3), a reveal along the river (RM a fade), the art under every layer); the time link (the layers' When is Today: at Today the
-  control offers See today's city; ✦ › Today's city sweeps to Today by "map"; ⌂ fades them); the city bar (title, the three switches,
-  the credit, Expert's honesty line, text L's list, ⌂).
-- **Step 4, the Editor:** 3.1 › Georeference; 5.2 › Map layer looks (automatic in Looks by kind); 3.3.1 › Today; each row's ▶.
-- **Step 5, lines:** ml_offer, ml_streets_line, ml_shore_line, ml_spots_line, ml_honest_line (Fun + Expert, EN + PT), registered only.
-- **Tests:** `tests/test14h.js` (Node, MUTATE: the synthetic camera recovered within 1 %, a moved point raises the worst, crossed points
-  fold, a street's points within the fit's error, the credit on, Google refused, the layers' When is Today; the sweep's order); `tests/test14i.js`
-  (feature: tm_sweep, tm_rings, tm_highlight, geo_points, geo_streets, geo_shore, geo_spots, geo_time + the Editor, MUTATE), run twice.
-  Green alone: test14f, test14g (moved: Fun's four ticks), test14b, test14c, test14d, test12s, test8u (scenes count moves).
-- **Editor index (proposed to the Architect):** 3.1 › **Tracking** heading › **Georeference** (part `wall:geo`); 3.1 › Time › an axis's
-  **Highlights**; 3.3.1 › Today › **Where it stands today**; 3.3.2 › **Painted spot** (part `pl:geo`); 5.2 › **Map layer looks**; 3.1 ›
-  On the wall: the three map uses (cue Button); the ✦ menu's **Today's city** row.
+- **Step 0 (call 187), on B2's map layers:** `core/effects.js` Map layer knobs `casing_pt`, `band_pt`, `ring_pt` (names in `EFFECT_KNOB_NAMES`), the
+  streets 3.4 pt over a 2.2 pt dark casing, glow 12; the shore a 16 pt water band; the spots' rings 8 pt with a casing disc; `core/theme.js`
+  `--ts-map-ink` #FFFBF0, `--ts-map-glow` #FFB547 (alpha 1), `--ts-map-water` #9BEBFF, new `--ts-map-casing` #140C04@0.78 and `--ts-map-water-band`
+  #3FB8E8@0.34 (both modes, proposed + awaiting); `world/map-layers.js` `mlPath` / `mlCasing` (every casing of a layer before any line); the dim
+  cap stays 0.3 (the painting at 70 %). Fun's ruler: a tick inside a highlight with the band's own words drops its label (`tcSameWords`,
+  `world/time-control.js`).
+- **Step 1, the beat** `world/story-plan.js` (pure, Node-tested; Unity `StoryDefinition`, `StoryBeat`, `StoryRule`): `STORY_RULES`; `D.wall.stories`
+  (S1 on 6.4); a one-place story is its card's Story block (`b.c.story`: kind, sure, sources, hook, teller, end) + the page rows as beats (each
+  row's `beat`: when, frame, use, act, moment, disputed, find, tags.len); `storyOf(id)` ("card:<point>" or a 6.4 id), `storyList()`,
+  `storyBeatWhen` (B1: a stop, or an act's stop, plus a zoom stop), `storyBeatWhere` (B2: a part, a `box_cm` frame, a place's spot today
+  through `geoToWall`, else its place's marker), `storyPlan(story, {len, aud, motion, lang, text})`, `storyReach(story)`, `storyProblems`
+  (run in the build by `tools/effects_check.js`), the adapters `storyFromActs(scene)` and `storyFromMoment(moment)` (by reference, no copy).
+- **Step 2, two hosts** `world/story-show.js` + `.css` (Unity `StoryRunner`, `ReelView`, `HonestyLabelView`): `G.story`; `storyPlay(id, {way, by})`;
+  On the wall (each beat's target lit with the show's aim target (`aimTargetDraw`, extracted from show-watch's aim), its use fired
+  (`lifeFire`), its When set (`setTime` / `setZoom` by "story"), the guide pointing, the line said; the arrow when off screen); Like a film
+  (the rest view framing each beat's detail upright 9:16 by pan and zoom (`wchFilmPut`), captions, the segments, a tap forward, Look up at
+  the end with the aim target, "Another story here · Back to the wall"); the default way: the camera on the wall first, else
+  `sgMem().showWay`, else the film.
+- **Step 3, the stories:** S1 "Bury the dead, heal the living" on 6.4 (E3's acts by reference); S4 "The empty square" on the square's card
+  (its find, its end offer: the show's square part `sq1`, labelled the app's addition). Quick / Classic / Deep, Fun / Expert, EN / PT.
+- **Step 4, the kind label:** History · Legend · Curiosity · Imagined (the `recon` message's variant), "people say" on a disputed beat, How we
+  know (a Deep beat or a row).
+- **Step 5, triggers:** the card's Story block (▶ Watch · Tell it on the wall); the finale's "Tell me the story" (Expert, after E3's acts, in
+  the control's acts); a story as a suggestion kind and an offer at the one pace.
+- **Step 6, the Editor:** 3.3.7 › the Story block: its story rows (Kind, How sure, Hook, Teller, The end) + each row's beat (When, Frame, On
+  the wall, Disputed, Find), passive length and reach lines, Try ▶; Experiences › **6.4 Stories** (new list node, first row "Automatic ·
+  from the cards"); Guide › 7.2 › **Stories** (the story words, Aa).
+- **Step 7, fold-ins:** g3's "Now the story." a warm hook; T7's "1750" → c. 1700.
+- **Step 8, lines:** the kind lines, "people say", Look up, Another story here, the two stories' beats; EN + PT, Fun + Expert; registered.
+- **Tests:** `tests/test14j.js` (Node, MUTATE); `tests/test14k.js` (feature: st_wall, st_film, st_pombal, st_square, st_editor from
+  `world/story-scenes.js`, MUTATE), run twice; green alone: test14h, test14i, test14f, test14g, test14d, test8u.
+- **Editor index (proposed to the Architect):** Experiences › **6.4 Stories** (list node, items `exp:stories`, part `exp:story`); 3.3.7 › the
+  Story block's story rows (part of the block's foldout); Guide › 7.2 › **Stories** (words foldout `gt:stories`).
 
-## Steps (brief order: 0, 1, 2, 3, 4, 5, then the tests)
-- [x] 0 (built; looked at: z_pl sweep frames, the band, the zoom with its lens, the Editor's Highlights) call 184: the sweep, the rings always on (+ the 3D model and the region's pictures follow), the highlight and its zoom ruler, 3.1 › Time › Highlights
-- [x] 1 (built; Node fit: Median 31 m · 90 % under 48 m · worst Chagas 56 m; looked at: Georeference, the handles, a drag + Undo) geo-plan.js (fit, API, problems), D.wall.geo (São Paulo section, 11 demo points), 3.1 › Tracking › Georeference, the handles
-- [x] 2 (built; readers moved: find-plan, find, suggest, time-plan, time-wall, world-rows; test13x's selector moved to .today.state) poi.today record, one reader, 3.3.1 › Where it stands today, 3.3.2 painted spot
-- [x] 3 (built; Overpass query made once (the 2nd try; the 1st 502, no data); looked at: the streets, shore, spots, the bar, the offer at Today) the OSM fixture, the bake, the map layer looks, the drawing, the city bar, the ✦ row, the time link, the forms
-- [x] 4 (built) the Editor rows' ▶, 5.2 looks, the passive lines
-- [x] 5 (words.js: tc_zoom_line, ml_offer, ml_streets_line, ml_shore_line, ml_spots_line, ml_honest_line; Fun + Expert, EN + PT) new guide lines registered
-- [x] tests: test14h ALL PASS 10 + 9 MUTATEs red; test14i ALL PASS (runs 3-7) + 8 MUTATEs red (shore's made red by counting the drawn points); green alone: 14f (moved), 14g (moved), 14b, 14c, 14d, 12s, 8u (moved: +8 scenes); test9x [name] green, [voice] 2 reds only for the 24 new recordings
-- [x] print b2/cap/where.png (six rows: the four looks, text L, Calm; looked at and fixed: the framing, the street names' room (four stretches each), the spots' words before the streets', Fun's shorter Gone stamp, text L's list capped at six, the control's acts wrapping); [x] docs (PROTOTYPE_STRUCTURE, STATE_MAP, tests/README); [x] merge plan 185 "B2 done"; build at 0 (build8)
+## Steps (brief order: 0-8, then the tests)
+- [x] 0 call 187 (built; looked at: `b3/cap/map_contrast.png`, before / after in the four looks; Fun's ruler "The big shake" once)
+- [x] 1 story-plan.js, the record, the reader, plan, reach, problems, adapters (built; test14j ALL PASS 8, its 5 MUTATEs red; storyProblems in the build: 0)
+- [x] 2 the two hosts (story-show.js / .css; looked at: wall p1, p3 cameo, Look up; film p1, p7 arcades, How we know; S4 find and offer; the card's two ways in)
+- [x] 3 S1 (D.wall.stories) and S4 (POINTS.square's Story block + rows)
+- [x] 4 the kind label (recon's story variant) and How we know (the sheet; S1's How we know a Deep Expert beat)
+- [x] 5 triggers: the card's ▶ Watch · Tell it on the wall, the ✦ menu's A story here, the finale's Tell me the story, the guide's offer at a held place (OFFER_PACE ambient)
+- [x] 6 the Editor (world/story-editor.js: 3.3.7 › the Story block's story rows and each row's beat; 6.4 Stories (Automatic first, S1 in place); 7.2 › Stories words; st_editor green)
+- [x] 7 fold-ins (g3 in guide/tour.js and guide/focus.js: "Want to see the palace as it really was?"; T7's 1750 → c. 1700 in _4.5 and _4.9 §2.2)
+- [x] 8 new lines (words.js gt:stories: 30 rows, 12 Expert words; the stories' beats in the voice registry)
+- [x] tests: test14j ALL PASS 8 + 5 MUTATEs red; test14k green runs 3-4 (runs 1-2 reds mine: the people-say tag during its lead-in, the find's hold region, the palace rows' frames all one marker, the test's Calm via twMotion; fixed) + 7 MUTATEs red; green alone: 14h, 14i, 14f, 14g, 14d, 8u (moved: +5 scenes); print b3/cap/beat.png (five looks, text L; the Editor) and b3/cap/map_contrast.png; docs (STATE_MAP, PROTOTYPE_STRUCTURE, tests/README); merge plan 188 "B3 done"; build at 0 (build12)
 
 ## Notes
-- Build at 0 at the start (b2/build0.txt).
-- Overpass: the first try returned 502 (the server at capacity; no data); the retry gave the fixture (255 KB raw, 182 streets, 25 places, the coastline), trimmed into world/geo-osm-lab.js (35 KB).
-- test14h (Node) ALL PASS 10 checks, its 9 MUTATEs each red; test14i run 1-2 reds were mine (the reveal's wait, Fun's setup, Reduce Motion's fade read in ms), fixed; runs 3-4 below.
-- The fit's error metric: metres along the river by the section's scale and inland by the eye's local scale (capped 6x): near the eye's level a wall unit covers too much ground.
+- Build at 0 at the start (b3/build0.txt); after step 0 (build1).
+- Step 0's before shots were taken on the B2 build (the same page) before the step-0 build.
+- Round end: no strays (node, Edge), the lock free, 8642 up, 5.3 GB free; build at 0 (build12).
+- A sed with \S broke story-plan.js and story-show.js once (both rewritten whole): never sed a regex class into code.
 
 ## To 100 % (call 178: built to 80 %; the rest for the final 80 -> 100 % phase)
+- (B3) A beat's length is its own tag (a 6.4 beat's `tags.len`, a card row's `beat.len`), beside the tags' importance (scopeShown): fold it onto the importance when beats become guide steps.
+- (B3) The cameo: the wig drawn on the guide's head (a look asset, Guide › 7.1) and its second voice (P10.11; Sonia · Raquel, call 178 b); today a card with the prop beside the words.
+- (B3) S1's p4 (the parish questions) frames the palace front: its engraving or document scan (Stock); p6's gaiola as the 3D cage (F7, the Blender model).
+- (B3) A story as a kind in the suggestions' facets (world/suggest.js); today the ✦ menu's A story here and the guide's offer at a held place.
+- (B3) Experiences › 6.0 › Shared rules › Stories (the reel's code declarations, the thread On / Off, the end's pace) not built.
+- (B3) 6.4: Add / Move / Remove a beat, a place picker per beat, Choice, Link before a stop; Automatic's Edit in its card opens 3.3.7 only when that place is the open one.
+- (B3) The Story block's Starts (a date, E9), How we know as a row, Ready · n of m reviewed (the historian's tick a beat).
+- (B3) The guide's point aimed at the beat's target (the director's point is plain today); the wall caption can cover a target low on the screen (its arrow points).
+- (B3) The reel's landscape letterbox when the phone is turned; Calm's slow cross-fades between frames (a glide today); pause and resume at a beat (§5.8 rule 10).
+- (B3) Heard ✓ and the visit's `heard` across visits (P10.11c's shelf); the square's Story block preview shows the palace's picture (one storyPic).
+- (B3) The finale's Tell me the story is tested on the time control's journey host with a stand-in scene, not after a played scene.
+- (B3) test10x, test10y (the 6.4 node, 7.2 › Stories, the parity with EDITOR_INDEX) and the self-test (6.4's rows' demos) not run; the new lines and g3's changed words to render in Ryan · Duarte.
+- (B3) Today's city: the contrast tokens judged on the real wall in Unity (the Lab's wall picture is soft); a casing per street class.
 - (B2) The fit's along-river stage is one line for every section; the 22 m panel needs a scale a stretch (piecewise, joined smoothly); the
   section blending of the camera is built but only tested on one section.
 - (B2) The terrain is a demo profile inland of the river (d -> z), not the DGT LiDAR; the points' heights typed by hand.

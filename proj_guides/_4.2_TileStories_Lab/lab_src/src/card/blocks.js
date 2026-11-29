@@ -299,9 +299,12 @@ var KPREV={
    return '<div class="apills">'+a.map(function(x,i){return compHtml("button",{label:x[1],icon:i?"":x[0],kind:i?"tonal":"main",size:i?"s":"l",width:"full"})}).join("")+'</div>'},
  /* the Story (P6.2, M9): one row while the visitor has a story half read, the Button "Continue reading · N min left" (the pill only: the
     Open Row leaves, storyResumes); its title's hyphenated words never break (typeNoBreak: "beira-rio") */
- "story":function(b){var custom=(b.preview&&b.preview!=="inherit"?b.preview:kopt("story","preview"))==="custom",ti=typeNoBreak(esc(L(DEMO.title)));
+ /* round B3: a block's own title and lede (another point's story: S4 on the square's card) over the demo's; the story's ways in under it
+    (world/story-show.js joins story.preview: ▶ Watch · Tell it on the wall) */
+ "story":function(b){var custom=(b.preview&&b.preview!=="inherit"?b.preview:kopt("story","preview"))==="custom",cw=b.c||{},ti=typeNoBreak(esc(L(cw.title||DEMO.title)));
    var h=custom?'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+ti+'</h3>'+renderEl("pull_quote",defStyle("pull_quote"),{},0,true):
-     storyPic()+'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+ti+'</h3><p class="capfade">'+esc(L(DEMO.lede))+'</p>';
+     storyPic()+'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+ti+'</h3><p class="capfade">'+esc(L(cw.lede||DEMO.lede))+'</p>';
+   h=pipe("story.preview",h,b);
    return h+(storyResumes(b)?'<div class="resume">'+compHtml("button",{label:TXT("story_resume")+" · "+fmt(TXT("story_resume_left"),storyMinsLeft(b)),kind:"tonal",icon:"bookOpen",attrs:' data-go="story"',hook:"resume__go"})+'</div>':"")},
  /* the Timeline (P6.3, "the river of time"): Rail of pictures, the default: each event a tall picture (the Media frame) with its date set
     large on the numerals face over its top, its words under it; a rail of time runs across the top, one dot an event, the event at the

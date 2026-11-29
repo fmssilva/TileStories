@@ -1,0 +1,204 @@
+/* The beat (round B3, calls 178, 187; study _4.9 §5.1-5.4, §5.8, §6.2 P10.11a): one shape for stories, acts and routes. Pure,
+   Node-testable (tests/test14j runs this file as the page runs it; tools/effects_check.js runs storyProblems in the build).
+   - A story: its name, its kind (History · Legend · Curiosity · Imagined: the honesty label), how sure we are and its sources (How we
+     know), its hook (the question first), its teller (the guide; a beat may hand over to a cameo), its beats and its end (a question,
+     Fun's tell it back, an offer, or none; then Look up). Its places are derived from its beats, never typed.
+   - A beat is one moment of a story: When (B1: a stop of the wall's Years axis, an act's stop, a highlight's zoom stop), Where (B2: a part
+     of a place, a frame in cm on the wall, a place's spot today, else its place's marker) and What (its line; a wall use; an act or a
+     show's part by reference; a media record), its honesty (disputed: "people say"; a cameo's quote: sourced, or "as he might have
+     said"), a find (aim and hold) and its length tag (from Quick, from Classic, Deep only: Quick within Classic within Deep).
+   - One reader, storyOf(id): a story across places is D.wall.stories[] (Experiences › 6.4); a story of one place is its card's Story block
+     ("card:<point>": the block holds the story's fields, its page's rows are the beats, read by reference); the quake's acts and the show
+     read as stories too ("acts:<scene>", "moment:<id>"), by reference, never copied (D11).
+   - storyPlan (per length, audience, Calm / Reduce Motion and text size), storyReach (where a story is reached, derived, never typed) and
+     storyProblems (the build's check of §5.8's fixed rules).
+   Unity PROPOSED: StoryDefinition (a ScriptableObject in the wall's content), StoryBeat (a serialised class), StoryRule (plain C#,
+   EditMode-tested: this file), StoryRunner (plays a plan on a host: world/story-show.js), HonestyLabelView. */
+
+/* ----- the fixed rules (code, not settings: _4.9 §5.8) ----- */
+/* the kinds and their honesty label; how sure; the ends; the lengths in order; the guide's pace (words a second) and the pause after a
+   beat; a find's time to aim and hold, a cameo's hand-over; Calm's longer pause; text L's characters a caption; the reel's characters a
+   beat and beats at Classic (code declarations); Calm's zoom; at most one choice, one cameo and one question a story; the kinds whose
+   opening line is said (a legend, an imagined story); the frame round a place's marker (wall units) */
+var STORY_RULES={kinds:["history","legend","curiosity","imagined"],sure:["high","medium","low"],ends:["question","tellback","offer","none"],
+  lens:["quick","classic","deep"],wps:2.5,pad_s:1.2,find_s:5,cameo_s:1.5,calm_pad_s:1.5,text_l_chars:140,reel_chars:280,classic_max:8,
+  calm_zoom:1.5,zoom:3,find_hold_s:1.2,max:{choice:1,cameo:1,question:1},kind_said:["legend","imagined"],marker_r:22,spot_r:12,
+  quotes:["sourced","as_said"]};
+
+/* the stories across places (Experiences › 6.4 Stories): S1, E3's acts told as a human story, its wall media the acts by reference */
+D.wall.stories=[
+ {id:"s1_pombal",name:T("Bury the dead, heal the living","Enterrar os mortos, cuidar dos vivos"),kind:"history",sure:"high",
+  sources:[{by:"T. D. Kendrick",title:T("The Lisbon Earthquake (1956): the doubt about the famous words","O Terramoto de Lisboa (1956): a dúvida sobre as palavras famosas"),url:""},
+    {by:"Arquivo Nacional da Torre do Tombo",title:T("The parish answers of 1756 (the Marquis of Pombal's questions)","As respostas das paróquias de 1756 (o inquérito do Marquês de Pombal)"),url:""}],
+  hook:TAud({expert:T("The city lies in ruins, and the king turns to one man and asks: what now? What would you do first?","A cidade está em ruínas, e o rei vira-se para um homem e pergunta: e agora? O que faria primeiro?"),
+    fun:T("The whole city has fallen down. If you were in charge, what would you do first?","A cidade inteira caiu. Se mandasses tu, o que fazias primeiro?")}),
+  teller:"guide",
+  beats:[
+   {id:"p1",line:TAud({expert:T("The first of November, 1755. In one morning the palace, its seventy thousand books and the brand-new opera house were gone.","Primeiro de novembro de 1755. Numa só manhã, o paço, os seus setenta mil livros e a ópera acabada de estrear desapareceram."),
+      fun:T("One November morning in 1755, the ground shook so hard that this whole palace, and all its books, came tumbling down.","Numa manhã de novembro de 1755, a terra tremeu tanto que este palácio inteiro, e todos os seus livros, vieram abaixo.")}),
+    when:{stop:"quake",zoom:{id:"hl_quake",stop:"z_shock"}},frame:{place:"ribeira_palace",part:"palace_front"},act:{scene:"quake1755",key:"quake"}},
+   {id:"p2",line:TAud({expert:T("The king was out at Belém that morning, and was spared. Afterwards he could never again bear to sleep under a stone roof.","O rei estava em Belém nessa manhã e escapou. Depois disso, nunca mais conseguiu dormir debaixo de um teto de pedra."),
+      fun:T("The king was out of town that morning, so he was safe. But he was so scared that he slept in a tent for years!","O rei estava fora da cidade nessa manhã, por isso ficou a salvo. Mas ficou com tanto medo que dormiu numa tenda durante anos!")}),
+    when:{stop:"quake",zoom:{id:"hl_quake",stop:"z_wave"}},frame:{place:"ribeira_palace",part:"river"},disputed:true,tags:{len:"classic"}},
+   {id:"p3",line:T("Bury the dead, and heal the living.","Enterrem-se os mortos e cuidem-se os vivos."),
+    after:TAud({expert:T("That's what people say he answered. Historians still argue about who really said it.","É o que dizem que ele respondeu. Os historiadores ainda discutem quem o disse de facto."),
+      fun:T("That's what people say he answered. Grown-ups still argue about who really said it!","É o que dizem que ele respondeu. Os crescidos ainda discutem quem o disse mesmo!")}),
+    teller:{who:T("The Marquis of Pombal","O Marquês de Pombal"),prop:"wig",voice:"other",quote:"as_said"},disputed:true,
+    when:{stop:"quake",zoom:{id:"hl_quake",stop:"z_after"}},frame:{place:"ribeira_palace",part:"palace_front"}},
+   {id:"p4",line:TAud({expert:T("Then he did something nobody had done before: he sent questions to every parish. How long did the ground shake? Did the sea rise or fall first? Some call it the first survey of an earthquake.","Depois fez o que ninguém fizera antes: mandou perguntas a todas as paróquias. Quanto tempo tremeu a terra? O mar subiu ou desceu primeiro? Há quem lhe chame o primeiro inquérito a um sismo."),
+      fun:T("Then he sent questions to every town: how long did the ground shake? Did the sea go up or down first? Like giant homework for a whole country!","Depois mandou perguntas a todas as terras: quanto tempo tremeu o chão? O mar subiu ou desceu primeiro? Como um trabalho de casa gigante para um país inteiro!")}),
+    when:{stop:"quake",zoom:{id:"hl_quake",stop:"z_after"}},frame:{box_cm:{x0:72,y0:72,x1:134,y1:104}},tags:{len:"deep"}},
+   {id:"p5",line:TAud({expert:T("Manuel da Maia drew five plans; the king chose the boldest. Eugénio dos Santos and Carlos Mardel built it.","Manuel da Maia desenhou cinco planos; o rei escolheu o mais ousado. Eugénio dos Santos e Carlos Mardel construíram-no."),
+      fun:T("And then a brand-new plan: straight streets, like a chessboard!","E depois um plano novinho: ruas direitas, como um tabuleiro de xadrez!")}),
+    frame:{place:"ribeira_palace",part:"palace_front"},act:{scene:"quake1755",key:"rebuild"}},
+   {id:"p6",line:TAud({expert:T("Inside the new walls they hid a wooden cage, the gaiola, that bends but does not break. As the story goes, soldiers marched around a model to test it.","Dentro das paredes novas esconderam uma gaiola de madeira, que verga mas não parte. Conta-se que soldados marcharam à volta de um modelo para a testar."),
+      fun:T("Inside the new walls they hid a wooden cage that bends but doesn't break. The story goes that soldiers marched around a model to shake it!","Dentro das paredes novas esconderam uma gaiola de madeira que verga mas não parte. Conta-se que soldados marcharam à volta de um modelo para a abanar!")}),
+    frame:{place:"ribeira_palace",part:"palace"},when:{stop:"rebuild"},disputed:true,tags:{len:"classic"}},
+   {id:"p7",line:TAud({expert:T("Where the palace had stood, a great square opened to the river: the Praça do Comércio.","Onde estivera o paço, abriu-se uma grande praça para o rio: a Praça do Comércio."),
+      fun:T("And where the palace had stood, they made a giant square, wide open to the river!","E onde estava o palácio, fizeram uma praça gigante, aberta para o rio!")}),
+    frame:{place:"ribeira_palace",part:"palace_front"},act:{scene:"quake1755",key:"rebuild"}},
+   {id:"p8",line:TAud({expert:T("You can still walk under those arcades today.","Ainda hoje se pode passear debaixo dessas arcadas."),fun:T("And guess what? You can walk under those arches today!","E sabes que mais? Hoje podes passear debaixo desses arcos!")}),
+    frame:{place:"ribeira_palace",part:"palace_front"},act:{scene:"quake1755",key:"today"},tags:{len:"classic"}},
+   {id:"p_how",how:true,line:T("How we know: the parishes' answers of 1756 survive in the national archive. The famous words were printed years later, and the historian T. D. Kendrick doubted Pombal ever said them.","Como sabemos: as respostas das paróquias de 1756 guardam-se no arquivo nacional. As palavras famosas só foram impressas anos depois, e o historiador T. D. Kendrick duvidou que Pombal as tivesse dito."),
+    frame:{place:"ribeira_palace",part:"palace_front"},tags:{len:"deep",aud:["expert"]}}],
+  end:{kind:"question",line:TAud({expert:T("A question for you: what did the new houses hide inside their walls?","Uma pergunta para si: o que escondiam as casas novas dentro das paredes?"),fun:T("Tell your grown-up what Pombal said first!","Conta ao teu crescido o que o Pombal disse primeiro!")}),
+    fun:"tellback",answer:T("A wooden cage, the gaiola.","Uma gaiola de madeira."),
+    look:TAud({expert:T("And the old palace? It's still right here, in the tiles, as it was.","E o velho paço? Continua aqui mesmo, nos azulejos, tal como era."),fun:T("And the old palace? It's still right here in the tiles. Look up and find it!","E o velho palácio? Continua aqui nos azulejos. Olha lá para cima e encontra-o!")})}}];
+
+/* ----- the words: a word's cell for a language and an audience (a TAud's "en|fun", else the language's plain word) ----- */
+function storyWord(w,ctx){if(w==null)return"";if(typeof w==="string")return w;ctx=ctx||{};var l=ctx.lang||"en",v=w[l+"|"+(ctx.aud||"expert")];if(v==null||v==="")v=w[l];return v==null?"":String(v)}
+/* a card's row's words (a beat read by reference): its text, its caption, else its block layout's last text */
+function storyRowWord(r){if(!r)return null;var c=r.c||{};if(c.text)return c.text;if(c.cap)return c.cap;var sl=(r.slots||[]).filter(function(x){return x&&x.text});return sl.length?sl[sl.length-1].text:null}
+
+/* an On / Off field (the Editor writes "true" / "false") */
+function storyOn(v){return v===true||v==="true"}
+/* a beat's find, when it names its part (an empty one: none) */
+function storyFind(b){return b&&b.find&&b.find.part?b.find:null}
+
+/* ----- one reader ----- */
+/* the place a card belongs to (its point first, else the first place showing that card) */
+function storyPointPlace(pt){var ps=D.wall.pois||[];return(ps.filter(function(p){return p.point===pt})[0]||ps.filter(function(p){return p.card===pt})[0]||{}).id||""}
+/* the story of a card's Story block: the block's story fields, the page's rows as beats (by reference: each beat names its row) */
+function storyOfCard(pt){var P=pointOf(pt),b=(P.card||[]).filter(function(x){return x.kind==="story"})[0];if(!b)return null;var St=(b.c&&b.c.story)||{},place=storyPointPlace(pt);
+  var beats=(P.story||[]).filter(function(r){return r.kind!=="heading"&&storyRowWord(r)}).map(function(r){var B=r.beat||{};
+    return{id:r.id,ref:"r:"+r.id,card:pt,place:place,when:B.when,frame:B.frame,use:B.use,act:B.act,moment:B.moment,disputed:storyOn(B.disputed),find:B.find,how:storyOn(B.how),teller:B.teller,
+      tags:{len:B.len||"",aud:r.tags&&r.tags.aud}}});
+  return{id:"card:"+pt,home:"card",point:pt,block:b.id,place:place,name:St.name||(b.c&&b.c.title)||(P.hero&&P.hero.title)||null,kind:St.kind||"",sure:St.sure||"",sources:St.sources||[],hook:St.hook||null,
+    teller:St.teller||"guide",end:St.end||{kind:"none"},beats:beats}}
+/* the quake's acts as a story (by reference: each beat names its act; its line is the act's own) */
+function storyOfActs(id){var sc=(D.wall.scenes||[]).filter(function(x){return x.id===id})[0];if(!sc||!sc.acts)return null;
+  return{id:"acts:"+id,home:"scene",scene:id,place:sc.place,name:null,title:sc.name,kind:"history",sure:"high",sources:[],hook:null,teller:"guide",end:{kind:"none"},
+    beats:sc.acts.map(function(a){return{id:"act_"+a.key,act:{scene:id,key:a.key},place:sc.place,tags:{len:ACT_RULES.quick_acts.indexOf(a.key)>=0?"":"classic"}}})}}
+/* a show's parts as a story (by reference: each beat names the moment's still, its uses the show's own); the people the show adds are the
+   app's: its kind Imagined */
+function storyOfMoment(id){var m=(D.wall.moments||[]).filter(function(x){return x.id===id})[0];if(!m||!(m.stills||[]).length)return null;
+  return{id:"moment:"+id,home:"moment",moment:id,name:m.name,kind:"imagined",sure:"high",sources:[],hook:null,teller:"guide",end:{kind:"none"},
+    beats:m.stills.map(function(x){return{id:"mo_"+x.key,moment:{id:id,part:x.key},line:x.name}})}}
+/* any story by its id: a 6.4 story, "card:<point>", "acts:<scene>", "moment:<id>" (null when there is none) */
+function storyOf(id){id=String(id||"");var m=/^(card|acts|moment):(.+)$/.exec(id);if(m)return m[1]==="card"?storyOfCard(m[2]):m[1]==="acts"?storyOfActs(m[2]):storyOfMoment(m[2]);
+  var st=(D.wall.stories||[]).filter(function(x){return x.id===id})[0];return st?Object.assign({home:"list"},st):null}
+/* every story a visitor can be told: the 6.4 stories, then each card's Story block (Automatic · from the cards) */
+function storyList(){var out=(D.wall.stories||[]).map(function(x){return storyOf(x.id)});
+  Object.keys(POINTS).forEach(function(pt){var c=storyOfCard(pt);if(c)out.push(c)});return out}
+
+/* ----- When and Where ----- */
+/* a beat's When (B1): its own stop (and zoom stop), else its act's stop (an act's key is a stop of the Years axis); null: the wall's time
+   as it is. {stop, v, zoom: {id, stop, v}} */
+function storyBeatWhen(b){var w=b&&b.when,stop=w&&w.stop||(b&&b.act?b.act.key:"");if(!stop)return null;var v=stopIndex("years",stop);if(v<0)return null;
+  var out={stop:stop,v:v,zoom:null};if(w&&w.zoom){var h=hlOf(w.zoom.id),j=h?h.zoom.stops.map(function(x){return x.id}).indexOf(w.zoom.stop):-1;if(j>=0)out.zoom={id:w.zoom.id,stop:w.zoom.stop,v:j}}return out}
+/* the box of a place's part (its box, else a box round its point) or shape (its knots' bounds) */
+function storyPartBox(p,key){var W=p.world||{},pt=(W.parts||[]).filter(function(q){return q.key===key})[0];if(pt)return pt.box?{x0:pt.box.x0,y0:pt.box.y0,x1:pt.box.x1,y1:pt.box.y1}:{x0:pt.at.x-14,y0:pt.at.y-14,x1:pt.at.x+14,y1:pt.at.y+14};
+  var sh=(W.shapes||[]).filter(function(q){return q.key===key})[0];if(!sh||!sh.knots.length)return null;var xs=sh.knots.map(function(k){return k.x}),ys=sh.knots.map(function(k){return k.y}),
+    b={x0:Math.min.apply(null,xs),y0:Math.min.apply(null,ys),x1:Math.max.apply(null,xs),y1:Math.max.apply(null,ys)};if(b.y1-b.y0<16){b.y0-=12;b.y1+=6}return b}
+function storyMarkerBox(p){var r=STORY_RULES.marker_r;return{x0:p.pos.x-r,y0:p.pos.y-r,x1:p.pos.x+r,y1:p.pos.y+r}}
+/* a use's place and box (its anchor shape or part, else its place's marker; a wall use with no box: none) */
+function storyUseWhere(id){var hit=null;(D.wall.pois||[]).forEach(function(p){(p.world.onWall||[]).forEach(function(u){if(u.id===id)hit={u:u,p:p}})});
+  if(!hit){var w=(D.wall.onWall||[]).filter(function(u){return u.id===id})[0];return w?{place:"",box:w.placement&&w.placement.box?{x0:w.placement.box[0],y0:w.placement.box[1],x1:w.placement.box[2],y1:w.placement.box[3]}:null,use:w}:null}
+  var pl=hit.u.placement||{},bx=pl.anchor?storyPartBox(hit.p,pl.anchor):pl.part?storyPartBox(hit.p,pl.part):null;return{place:hit.p.id,box:bx||storyMarkerBox(hit.p),use:hit.u}}
+/* the largest boxed part of a place (an act plays on its place's region) */
+function storyRegionBox(p){var best=null;((p.world||{}).parts||[]).forEach(function(q){if(!q.box)return;var a=(q.box.x1-q.box.x0)*(q.box.y1-q.box.y0);if(q.role==="river")return;if(!best||a>best.a)best={a:a,b:q.box}});
+  return best?{x0:best.b.x0,y0:best.b.y0,x1:best.b.x1,y1:best.b.y1}:storyMarkerBox(p)}
+/* a beat's Where (B2): {box (wall units), place, by: box | part | spot | use | act | moment | place}, or null when it points at nothing on
+   the wall (the build's problem). A frame first (a box in cm, a part, a place's spot today), then its use, its act, its moment, its place */
+function storyBeatWhere(b,story){if(!b)return null;var f=b.frame||{},pid=f.place||b.place||story&&story.place||"",p=pid?placeById(pid):null,pl=D.wall.plane;
+  if(f.box_cm){var k=pl.pxcm||1;return{box:{x0:f.box_cm.x0*k,y0:f.box_cm.y0*k,x1:f.box_cm.x1*k,y1:f.box_cm.y1*k},place:pid,by:"box"}}
+  if(f.part){var pb=p?storyPartBox(p,f.part):null;return pb?{box:pb,place:pid,by:"part"}:null}
+  if(f.spot){var sp=placeById(f.spot),at=sp&&sp.today&&sp.today.at,g=at&&typeof geoToWall==="function"?geoToWall(+at.lat,+at.lon):null,r=STORY_RULES.spot_r;
+    return g&&g.inside?{box:{x0:g.x-r,y0:g.y-r,x1:g.x+r,y1:g.y+r},place:f.spot,by:"spot"}:null}
+  if(b.use){var u=storyUseWhere(b.use);return u&&u.box?{box:u.box,place:u.place||pid,by:"use"}:null}
+  if(b.act){var sc=(D.wall.scenes||[]).filter(function(x){return x.id===b.act.scene})[0],sp2=sc&&placeById(sc.place);return sc&&actOf(sc,b.act.key)&&sp2?{box:storyRegionBox(sp2),place:sp2.id,by:"act"}:null}
+  if(b.moment){var m=(D.wall.moments||[]).filter(function(x){return x.id===b.moment.id})[0],st=m&&(m.stills||[]).filter(function(x){return x.key===b.moment.part})[0];if(!st)return null;
+    var bs=st.uses.map(storyUseWhere).filter(function(x){return x&&x.box});if(!bs.length)return null;
+    return{box:{x0:Math.min.apply(null,bs.map(function(x){return x.box.x0})),y0:Math.min.apply(null,bs.map(function(x){return x.box.y0})),x1:Math.max.apply(null,bs.map(function(x){return x.box.x1})),y1:Math.max.apply(null,bs.map(function(x){return x.box.y1}))},place:bs[0].place,by:"moment"}}
+  return p?{box:storyMarkerBox(p),place:pid,by:"place"}:null}
+/* the places a story touches, in the order its beats meet them (derived, never typed) */
+function storyPlaces(story){var out=[];(story&&story.beats||[]).forEach(function(b){var w=storyBeatWhere(b,story);if(w&&w.place&&out.indexOf(w.place)<0)out.push(w.place)});return out}
+
+/* ----- What: a beat's line (its own words, else its row's, else its act's line), read when the plan is made: never copied ----- */
+function storyBeatLine(b,ctx){if(!b)return"";if(b.line)return storyWord(b.line,ctx);
+  if(b.ref&&b.card){var P=pointOf(b.card),r=(P.story||[]).filter(function(x){return"r:"+x.id===b.ref})[0];return storyWord(storyRowWord(r),ctx)}
+  if(b.act){var sc=(D.wall.scenes||[]).filter(function(x){return x.id===b.act.scene})[0],a=actOf(sc,b.act.key),tx=D.words&&D.words.tx;return a&&a.line&&tx&&tx[a.line]?storyWord(tx[a.line],ctx):""}
+  return""}
+
+/* ----- the plan ----- */
+function storyLenRank(k){var i=STORY_RULES.lens.indexOf(k);return i<0?0:i}
+/* a beat told at this length and audience (its length tag: from Quick when it has none; its audiences, everyone when it has none) */
+function storyBeatIn(b,ctx){var t=b.tags||{};if(storyLenRank(ctx.len||"classic")<storyLenRank(t.len||"quick"))return false;return!(t.aud&&t.aud.length&&t.aud.indexOf(ctx.aud||"expert")<0)}
+/* a line's captions: at most the text size's characters each (text L 140), cut at a sentence, else at a word */
+function storyCaptions(s,max){s=String(s||"").trim();if(!s)return[];if(s.length<=max)return[s];var out=[],parts=s.match(/[^.!?…]+[.!?…]+["”’)]*\s*|[^.!?…]+$/g)||[s],cur="";
+  parts.forEach(function(p){p=p.trim();if(!p)return;if(cur&&(cur+" "+p).length>max){out.push(cur);cur=""}if(p.length>max){p.split(/\s+/).forEach(function(w){if(cur&&(cur+" "+w).length>max){out.push(cur);cur=""}cur=cur?cur+" "+w:w})}else cur=cur?cur+" "+p:p});
+  if(cur)out.push(cur);return out}
+/* the seconds a line takes at the guide's pace, plus the pause after it */
+function storyLineS(s,pad){var n=(String(s||"").match(/\S+/g)||[]).length;return Math.round((n/STORY_RULES.wps+pad)*10)/10}
+/* the story for a visitor (StoryRule.Plan): ctx {len, aud, lang, motion: {reduce, calm}, text}. Returns {id, kind, len, aud, form
+   (full | calm | reduced), auto (the reel moves on by itself: never at Calm), zoom_max, kind_line (a legend's or an imagined story's),
+   hook, beats [{id, i, line, after, captions, t0, t1, when, where, use, act, moment, media, disputed, find, cameo, how}], end {kind, line,
+   answer, offer}, look (Look up), len_s, dropped [{id, why}]} */
+function storyPlan(story,ctx){ctx=Object.assign({len:"classic",aud:"expert",lang:"en",motion:{},text:"m"},ctx||{});var R=STORY_RULES,mo=ctx.motion||{},form=mo.reduce?"reduced":mo.calm?"calm":"full",
+    pad=form==="calm"?R.calm_pad_s:R.pad_s,cap=["l","xl"].indexOf(ctx.text)>=0?R.text_l_chars:R.reel_chars,t=0,dropped=[],out=[];
+  var P={id:story.id,name:storyWord(story.name,ctx),kind:story.kind,sure:story.sure,len:ctx.len,aud:ctx.aud,form:form,auto:form!=="calm",zoom_max:form==="calm"?R.calm_zoom:R.zoom,cut:form==="reduced",
+    kind_line:R.kind_said.indexOf(story.kind)>=0?"st_kind_"+story.kind+"_line":"",hook:storyWord(story.hook,ctx)};
+  if(P.kind_line)t+=3;
+  if(P.hook){P.hook_s=storyLineS(P.hook,pad);t+=P.hook_s}
+  (story.beats||[]).forEach(function(b){if(!storyBeatIn(b,ctx)){dropped.push({id:b.id,why:(b.tags||{}).aud&&(b.tags.aud.indexOf(ctx.aud)<0)?"not for "+ctx.aud:"from "+((b.tags||{}).len||"quick")});return}
+    var line=storyBeatLine(b,ctx),after=storyWord(b.after,ctx),cameo=!!(b.teller&&b.teller.who),find=storyFind(b),d=storyLineS(line,pad)+(after?storyLineS(after,0):0)+(cameo?R.cameo_s:0)+(find?R.find_s:0);
+    out.push({id:b.id,i:out.length,line:line,after:after,captions:storyCaptions(line,cap).concat(after?storyCaptions(after,cap):[]),t0:Math.round(t*10)/10,t1:Math.round((t+d)*10)/10,
+      when:storyBeatWhen(b),where:storyBeatWhere(b,story),use:b.use||"",act:b.act||null,moment:b.moment||null,media:b.media||"",disputed:storyOn(b.disputed),find:find,how:storyOn(b.how),
+      cameo:cameo?{who:storyWord(b.teller.who,ctx),prop:b.teller.prop||"",quote:b.teller.quote||"",source:b.teller.source||""}:null});t+=d});
+  // the end: Quick ends without a question (only an offer stays); Fun's question is its tell it back
+  var E=story.end||{kind:"none"},ek=E.kind||"none";if(ctx.len==="quick"&&ek!=="offer")ek="none";if(ek==="question"&&ctx.aud==="fun"&&E.fun)ek=E.fun;
+  P.end={kind:ek,line:ek==="none"?"":storyWord(E.line,ctx),answer:ek==="question"?storyWord(E.answer,ctx):"",offer:ek==="offer"?(E.offer||null):null};if(P.end.line)t+=storyLineS(P.end.line,pad);
+  P.look=storyWord(E.look,ctx);if(P.look)t+=storyLineS(P.look,pad);
+  P.beats=out;P.dropped=dropped;P.len_s=Math.round(t*10)/10;return P}
+
+/* ----- the reach (derived, never typed: _4.9 §5.4) ----- */
+/* every surface a story is reached from: the cards of its places, Experiences › 6.4 (a 6.4 story, or a card's in Automatic), the scene or
+   show whose parts it uses, the finale (a story using the scene's acts: Expert's Tell me the story), the suggestions (a story kind) and
+   the guide's offer at its first place (the one pace) */
+function storyReach(story){if(!story)return[];var out=[],pl=storyPlaces(story);
+  pl.forEach(function(id){var p=placeById(id),pt=p&&(p.point||p.card);if(pt&&POINTS[pt])out.push({kind:"card",point:pt,place:id})});
+  if(story.home==="card"&&!out.some(function(r){return r.point===story.point}))out.unshift({kind:"card",point:story.point,place:story.place});
+  out.push({kind:"list",node:"6.4",auto:story.home==="card"});
+  var acts={},mos={};(story.beats||[]).forEach(function(b){if(b.act)(acts[b.act.scene]=acts[b.act.scene]||[]).indexOf(b.act.key)<0&&acts[b.act.scene].push(b.act.key);if(b.moment)(mos[b.moment.id]=mos[b.moment.id]||[]).push(b.moment.part)});
+  Object.keys(acts).forEach(function(k){out.push({kind:"scene",scene:k,acts:acts[k]});if(acts[k].length>=2)out.push({kind:"finale",scene:k})});
+  Object.keys(mos).forEach(function(m){out.push({kind:"moment",moment:m,parts:mos[m]})});
+  var E=story.end||{};if(E.offer&&E.offer.moment)out.push({kind:"moment",moment:E.offer.moment,parts:[E.offer.part],offer:true});
+  out.push({kind:"suggest"});if(pl[0])out.push({kind:"offer",place:pl[0]});return out}
+
+/* ----- the problems (the build's check, _4.9 §5.8) ----- */
+/* each story's problems as plain sentences: no kind (or an unknown one), no sure, no beats; a beat that points at nothing on the wall (no
+   frame, part, use, act or place that is there); more than one choice, cameo or question; a cameo with no source not said "as he might
+   have said"; a When that names no stop */
+function storyProblems(list){var out=[],R=STORY_RULES;(list||storyList()).forEach(function(s){if(!s)return;var nm="Story "+(storyWord(s.name,{})||s.id)+" ("+s.id+")",bs=s.beats||[];
+  if(R.kinds.indexOf(s.kind)<0)out.push(nm+": no kind (History, Legend, Curiosity or Imagined), so no honesty label");
+  if(R.sure.indexOf(s.sure)<0)out.push(nm+": How sure is not set");
+  if(!bs.length)out.push(nm+": no beats");
+  var n={choice:0,cameo:0,question:0};bs.forEach(function(b){if(b.choice)n.choice++;if(b.teller&&b.teller.who)n.cameo++;if(b.question)n.question++;
+    if(!storyBeatWhere(b,s))out.push(nm+": beat "+b.id+" points at nothing on the wall");
+    if(b.when&&b.when.stop&&stopIndex("years",b.when.stop)<0)out.push(nm+": beat "+b.id+"'s When names no stop of the wall's time ("+b.when.stop+")");
+    if(b.teller&&b.teller.who&&R.quotes.indexOf(b.teller.quote)<0)out.push(nm+": beat "+b.id+"'s cameo is not labelled (a sourced quote, or \"as he might have said\")");
+    if(b.teller&&b.teller.who&&b.teller.quote==="sourced"&&!b.teller.source)out.push(nm+": beat "+b.id+"'s cameo is called sourced but names no source");
+    if(b.act){var sc=(D.wall.scenes||[]).filter(function(x){return x.id===b.act.scene})[0];if(!sc||!actOf(sc,b.act.key))out.push(nm+": beat "+b.id+" uses an act that is not there ("+b.act.scene+" "+b.act.key+")")}});
+  if((s.end||{}).kind==="question")n.question++;
+  Object.keys(R.max).forEach(function(k){if(n[k]>R.max[k])out.push(nm+": "+n[k]+" "+k+"s (at most "+R.max[k]+" a story)")})});
+  return out}

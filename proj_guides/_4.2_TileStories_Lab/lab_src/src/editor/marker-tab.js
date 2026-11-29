@@ -7,7 +7,7 @@ function storyRowsHtml(){var t=note("The Story's page · "+D.poi.story.length+" 
   /* each row's tags (EDITOR_INDEX §1.4 "Shown"): its Shown row first in its foldout, the passive chip on its line, the line dimmed with
      its reason when the scope bar leaves it out (editor/kit.js kTags) */
   var tagged=function(r,h){var it=tagItem("r:"+r.id);return it&&kTagWhy(it)?kTagDimFo(h):h},marks=function(r){var it=tagItem("r:"+r.id);return it?(r.kind==="heading"?"":kImp(it,"r:"+r.id,{secs:vtRefSecsLabel("r:"+r.id)}))+" "+kTagMarks(it):""},
-    shown=function(r){var it=tagItem("r:"+r.id);return(it?kTagsRow(it,"r:"+r.id):"")+(r.kind==="heading"?"":kTopicsRow("r:"+r.id)+kFactsRow("r:"+r.id)+twlWhenRow(r,"r:"+r.id))};
+    shown=function(r){var it=tagItem("r:"+r.id);return(it?kTagsRow(it,"r:"+r.id):"")+(r.kind==="heading"?"":kTopicsRow("r:"+r.id)+kFactsRow("r:"+r.id)+twlWhenRow(r,"r:"+r.id))+pipe("sr.beat","",r,D.poi.story.indexOf(r))};
   D.poi.story.forEach(function(r,i){
    if(r.pattern){var p=patternById(r.pattern);
      t+=tagged(r,fo("sr:"+r.id,(i+1)+'. <span class="kicon p">Pt</span><b>'+(p?esc(p.name):'<span class="missing">(missing)</span>')+'</b> <span class="sub">· block layout · '+(p?p.rows.length:0)+' slots</span>'+marks(r),null,function(){
@@ -56,7 +56,7 @@ function cardBlockFo(b,i){var d=D.card.blockDefs[b.kind]||{},sec=secById(grpOf(b
       (b.kind==="inline"?row("Block layout",sel("cb.pattern",D.blocks.patterns.filter(function(p){return!p.host}).map(function(p){return[p.id,p.name]}),b.pattern),"What it places on the card."):"")+
       (b.kind==="compare_points"?row("Compares",sel("cb.c.with",D.wall.pois.filter(function(p){return p!==pointPlace()&&!p.soon}).map(function(p){return[p.id,L(p.name)]}),kindWords(b,"compare_points").with),"The place this block compares this place with: any place of the wall (Places › The wall's POIs), its condition drawn beside this place's (Detail Card › 4.3 › Compare Points › Look). The Domed church by default."):"")+
       (hostOf.length?row("Ends with",sel("cb.pattern",[["","Nothing"]].concat(hostOf.map(function(p){return[p.id,p.name]})),b.pattern||""),"A block inside this one, at its end (call 68): its words are filled in below."):"");
-    var content=b.kind==="story"?fo("pg:story",'Its page <span class="sub">· '+D.poi.story.length+' rows, in order</span>',["ext","EXTENDED"],storyRowsHtml,3):
+    var content=b.kind==="story"?pipe("cb.story","",b,i)+fo("pg:story",'Its page <span class="sub">· '+D.poi.story.length+' rows, in order</span>',["ext","EXTENDED"],storyRowsHtml,3):
       BLOCK_MEDIA[b.kind]?BLOCK_MEDIA[b.kind].draw(b,i):"";
     return'<div class="fields">'+x+'</div>'+content+nestWordsHtml(b)+'<div class="btnrow">'+mv2("cmove",i)+'</div>'},2,ui.sel.cblock===b.id);
   return it&&kTagWhy(it)?kTagDimFo(h):h}

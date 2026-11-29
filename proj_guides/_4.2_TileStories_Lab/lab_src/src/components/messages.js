@@ -47,9 +47,12 @@ componentDef("badge",{name:"Badge and tag",family:"messages",cls:"ts-badge",unit
 componentDef("recon",{name:"Reconstruction label",family:"messages",cls:"ts-recon",parts:["ts-howknow"],unity:"ReconstructionLabelView (new): a tag on a reconstruction's frame, its tap the HowWeKnowSheet (media/library.js)",
   options:[{key:"form",label:"Shows",values:["words","icon"],labels:["Its word","The icon alone"],def:"words",
     help:"How the label reads on a reconstruction's picture or model: its word, “Reconstruction” (the default: a visitor reads it at first view, D5), or the icon alone, its word for screen readers. A frame under 120 px wide always takes the icon. Either way one tap opens How we know."}],
-  props:[["id","the record it labels (media:<id>): How we know opens its evidence"],["ai","the AI mark, when AI took part (EU AI Act Art. 50)"],["compact","a frame under 120 px wide: the icon alone"],["inert","inside a control (a quiz's answer): shown, not a button"]],
-  // p: {id, ai, compact, inert}
-  html:function(p){var w=TXT(p.anim?"anim_label":"recon_label"),tag=p.inert?"span":"button",mods=[p.compact?"compact":"",p.inert?"inert":"",p.anim?"anim":""];
+  props:[["id","the record it labels (media:<id>): How we know opens its evidence"],["ai","the AI mark, when AI took part (EU AI Act Art. 50)"],["compact","a frame under 120 px wide: the icon alone"],["inert","inside a control (a quiz's answer): shown, not a button"],
+    ["kind","round B3 (_4.9 H1): a story's kind, History · Legend · Curiosity · Imagined, the label's word in the line (not on a picture); its tap opens the story's How we know"],["story","the story it labels (world/story-plan.js storyOf's id)"]],
+  // p: {id, ai, compact, inert} or, for a story, {kind, story, inert}
+  html:function(p){if(p.kind){var kw=TXT("st_kind_"+p.kind),kt=p.inert?"span":"button";
+      return'<'+kt+(p.inert?"":' type="button" data-storyhow="'+esc(p.story||"")+'"')+' class="'+compCls("recon",["kind","kind-"+p.kind,p.inert?"inert":""],p)+'" aria-label="'+esc(kw+(p.inert?"":" · "+TXT("howknow_title")))+'">'+uiIcon("help")+'<span class="ts-recon__w">'+esc(kw)+'</span></'+kt+'>'}
+    var w=TXT(p.anim?"anim_label":"recon_label"),tag=p.inert?"span":"button",mods=[p.compact?"compact":"",p.inert?"inert":"",p.anim?"anim":""];
     return'<'+tag+(p.inert?"":' type="button" data-howknow="'+esc(p.id)+'"')+' class="'+compCls("recon",mods,p)+'" aria-label="'+esc(w+(p.ai?" · "+TXT("recon_ai"):"")+(p.inert?"":" · "+TXT("howknow_title")))+'">'+
       uiIcon("help")+'<span class="ts-recon__w">'+esc(w)+'</span>'+(p.ai?'<span class="ts-recon__ai">'+esc(TXT("recon_ai"))+'</span>':"")+'</'+tag+'>'},
   kit:function(){var pic=function(h){return'<div class="ts-kit__pic ts-recon-host" style="background-image:url('+mediaSrc("media:paco_before_1755")+')" data-nolabel="1">'+h+'</div>'};

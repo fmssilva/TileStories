@@ -307,3 +307,6 @@ ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset
 on("modelSig.before",function(cx){if(!sigWant(/^@D\.app\.main\.search/)||LAB.wall!=="lisbon")return;var F=ui.find,keep={host:F.host,q:F.q,open:F.open,act:F.act,cell:F.cell,items:F.items,live:F.live,loupe:F.loupe,res:F.res};
   try{F.host="main";F.open=true;F.act=-1;F.loupe=null;F.q="";var a=findPopAll("main");F.q="r";cx.find="#find:"+a+"#r:"+findPopAll("main")}finally{Object.keys(keep).forEach(function(k){F[k]=keep[k]})}});
 on("modelSig.sig",function(s,cx){return s+(cx.find||"")});
+
+/* the part's own mark, first in every branch of its drawing (the editor tree's once check finds the part by it) */
+(function(f){ED_PARTS["pl:keywords"]=function(){return'<i hidden data-part-mark="pl:keywords"></i>'+f.apply(this,arguments)}})(ED_PARTS["pl:keywords"]);

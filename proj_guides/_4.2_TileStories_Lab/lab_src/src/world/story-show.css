@@ -1,0 +1,58 @@
+/* A story told (world/story-show.js, round B3): on the wall, the caption above the action bar (the kind label, "people say", a cameo's card,
+   the line, Next and ×); like a film, the reel (upright 9:16 on the phone's scrim: its segments, its head, its caption); the end's offer,
+   "Added by the app", How we know, the guide's offer at a place and the card's two ways in. The parts are the shared chip, button, badge
+   and the Reconstruction label's story variant on the app's glass; this file places them. Unity: ReelView (UI Toolkit over RestView, the
+   letterbox a band), StoryCaptionView, HonestyLabelView. */
+/* the wall: the caption card (its bottom set in code: above the action bar and the guide's ledge) */
+.st-cap,.st-ask{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);z-index:7}
+.st-cap{display:flex;flex-direction:column;gap:var(--ts-space-2);padding:var(--ts-space-3) var(--ts-space-4);border-radius:var(--ts-radius-l);background:var(--ts-app-glass);
+  color:var(--ts-ink);box-shadow:var(--ts-glass-shadow)}
+.st-cap__top{display:flex;align-items:center;flex-wrap:wrap;gap:var(--ts-space-2)}
+.st-cap__name{font:700 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
+.st-cap__line{margin:0;font:500 var(--ts-size-body)/1.45 var(--ts-font-body);color:var(--ts-ink)}
+.st-cap__who{display:block;font:700 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-accent-text)}
+.st-cap__hint{margin:0;font:700 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-accent-text)}
+.st-reel__cap .st-cap__hint{color:var(--ts-on-scrim)}
+.st-cap__acts{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:var(--ts-space-2)}
+.st-cap--big .st-cap__line{font-size:var(--ts-size-lede)}
+.st-cap--look .st-cap__hint{margin:0;font:700 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-accent-text)}
+.st-reel__cap .st-cap__hint{color:var(--ts-on-scrim)}
+.st-cap__acts{justify-content:center}
+/* a cameo's card: its prop (the wig), its name and its label, "as he might have said" */
+.st-cameo{display:flex;align-items:center;gap:var(--ts-space-2);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-m);background:var(--ts-surface-2);color:var(--ts-ink)}
+.st-cameo b{font:700 var(--ts-size-body)/1.25 var(--ts-font-display)}
+.st-cameo i{font:italic 500 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
+.st-prop{display:flex;width:var(--ts-touch-target);height:var(--ts-touch-target);color:var(--ts-ink)}
+.st-prop svg{width:100%;height:100%;fill:currentColor}
+/* the film: the reel over the phone (the main screen's chrome hidden), its bands on the scrim, the frame clear over the rest view */
+.st-filming .mainc .mn-top,.st-filming .mainc .mn-bar,.st-filming .gbtn-wrap,.st-filming .ml-bar,.st-filming .mainc--ptr,.st-filming .mn-ptr{visibility:hidden}
+.st-reel{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;cursor:pointer}
+.st-reel__band{flex:none;height:var(--st-band);background:var(--ts-scrim)}
+.st-reel__frame{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:var(--ts-space-3)}
+.st-reel__segs{display:flex;gap:var(--ts-space-1)}
+.st-reel__segs i{position:relative;flex:1;height:calc(var(--ts-line-width) * 3);border-radius:var(--ts-pill-radius);background:var(--ts-on-scrim);opacity:0.45;overflow:hidden}
+.st-reel__segs b{position:absolute;left:0;top:0;bottom:0;width:calc(var(--st-k,0) * 100%);background:var(--ts-on-scrim)}
+.st-reel__head{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-2);margin-top:var(--ts-space-2);color:var(--ts-on-scrim);
+  font:700 var(--ts-size-body)/1.25 var(--ts-font-display)}
+.st-reel__head b{padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-radius-s);background:var(--ts-scrim)}
+.st-reel__cap{margin-top:auto;display:flex;flex-direction:column;gap:var(--ts-space-2);padding:var(--ts-space-3);border-radius:var(--ts-radius-l);background:var(--ts-scrim);color:var(--ts-on-scrim)}
+.st-reel__cap .st-cap__line{color:var(--ts-on-scrim);font-size:var(--ts-size-lede)}
+.st-reel__cap .st-cap__who{color:var(--ts-on-scrim);opacity:0.8}
+.st-reel__cap .st-cap__top{gap:var(--ts-space-2)}
+.st-reel__cap .st-cameo{background:var(--ts-on-scrim);color:var(--ts-scrim)}
+.st-reel__cap .st-cameo i,.st-reel__cap .st-prop{color:var(--ts-scrim)}
+/* How we know (the kind label's tap): a sheet on the glass */
+.st-how{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);top:calc(var(--ts-touch-target) * 2);z-index:9;display:flex;flex-direction:column;gap:var(--ts-space-2);
+  padding:var(--ts-space-3) var(--ts-space-4);border-radius:var(--ts-radius-l);background:var(--ts-app-glass);color:var(--ts-ink);box-shadow:var(--ts-glass-shadow);
+  font:500 var(--ts-size-body)/1.4 var(--ts-font-body)}
+.st-how p,.st-how ul{margin:0}
+.st-how ul{padding-left:var(--ts-space-4)}
+.st-how__head{display:flex;align-items:center;justify-content:space-between;font:700 var(--ts-size-lede)/1.25 var(--ts-font-display)}
+.st-how__sub{font-weight:700;color:var(--ts-ink-2)}
+/* the guide's offer at a place held in view */
+.st-ask{display:flex;flex-direction:column;gap:var(--ts-space-2);padding:var(--ts-space-3) var(--ts-space-4);border-radius:var(--ts-radius-l);background:var(--ts-app-glass);color:var(--ts-ink);
+  box-shadow:var(--ts-glass-shadow);font:600 var(--ts-size-body)/1.4 var(--ts-font-body)}
+.st-ask p{margin:0}
+.st-ask__acts{display:flex;flex-wrap:wrap;gap:var(--ts-space-2)}
+/* the card's Story block: its two ways in under its preview */
+.st-acts{display:flex;flex-wrap:wrap;gap:var(--ts-space-2);margin-top:var(--ts-space-3)}

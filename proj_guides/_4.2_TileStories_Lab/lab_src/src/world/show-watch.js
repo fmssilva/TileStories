@@ -77,10 +77,14 @@ function wchSpotDone(why){var s=G.scene;if(!s||s.hold!=="spot")return;s.hold="";
 /* ----- the aim target (on the wall): a pilot's sight on the shot playing, an arrow at the edge when it is off the screen ----- */
 function wchAimTick(s){var k=shotAt(s.shots,s.t),A=s.aim;if(k<0){wchDraw("aim",null);wchDraw("arrow",null);return}var sh=s.shots[k],b=sh.box,P=worldToScreen((b.x0+b.x1)/2,(b.y0+b.y1)/2),W=ph.offsetWidth,H=ph.offsetHeight;
   if(k!==A.i){if(A.i>=0&&!A.seen[A.i])A.missed.push(A.i);A.i=k;gesturePlay("point",{why:"the aim target: shot "+(k+1)});var w=wchAimWord(s,sh);if(w&&!s.saying){A.said.push(w);wsSay(s,[TXT(w)])}}
-  var on=!P.behind&&P.x>=0&&P.x<=W&&P.y>=0&&P.y<=H;if(on&&Math.abs(P.x-W/2)<W*0.3&&Math.abs(P.y-H/2)<H*0.35)A.seen[k]=true;
-  var e=wchDraw("aim",'<i></i><i></i><i></i><i></i><b></b>');e.style.left=P.x+"px";e.style.top=P.y+"px";e.classList.toggle("is-off",!on);e.classList.toggle("is-on",!!A.seen[k]);
-  if(on){wchDraw("arrow",null);return}var cx=W/2,cy=H/2,dx=P.x-cx,dy=P.y-cy,m=Math.max(Math.abs(dx)/(W/2-28),Math.abs(dy)/(H/2-28))||1,ar=wchDraw("arrow",uiIcon("next"));
-  ar.style.left=(cx+dx/m)+"px";ar.style.top=(cy+dy/m)+"px";ar.style.rotate=Math.atan2(dy,dx)+"rad"}
+  var on=!P.behind&&P.x>=0&&P.x<=W&&P.y>=0&&P.y<=H;if(on&&Math.abs(P.x-W/2)<W*0.3&&Math.abs(P.y-H/2)<H*0.35)A.seen[k]=true;aimTargetAt(P,!!A.seen[k])}
+/* the aim target, a pilot's sight at the screen point P (on the wall: the show's shot, a story's beat), "seen" once the visitor has it in
+   the middle; off the screen an arrow at the edge points to it. Returns whether P is on the screen. aimTargetClear takes both away */
+function aimTargetAt(P,seen){var W=ph.offsetWidth,H=ph.offsetHeight,on=!P.behind&&P.x>=0&&P.x<=W&&P.y>=0&&P.y<=H,e=wchDraw("aim",'<i></i><i></i><i></i><i></i><b></b>');
+  e.style.left=P.x+"px";e.style.top=P.y+"px";e.classList.toggle("is-off",!on);e.classList.toggle("is-on",!!seen);
+  if(on){wchDraw("arrow",null);return true}var cx=W/2,cy=H/2,dx=P.x-cx,dy=P.y-cy,m=Math.max(Math.abs(dx)/(W/2-28),Math.abs(dy)/(H/2-28))||1,ar=wchDraw("arrow",uiIcon("next"));
+  ar.style.left=(cx+dx/m)+"px";ar.style.top=(cy+dy/m)+"px";ar.style.rotate=Math.atan2(dy,dx)+"rad";return false}
+function aimTargetClear(){wchDraw("aim",null);wchDraw("arrow",null)}
 /* the shot's words: the still its uses belong to (the river, the bells, the square, the palace in light) */
 function wchAimWord(s,sh){var m=wchMoment(s),st=m&&(m.stills||[]).filter(function(x){return(x.uses||[]).some(function(u){return sh.uses.indexOf(u)>=0})})[0];return st&&D.words.tx["sw_aim_"+st.key]?"sw_aim_"+st.key:""}
 

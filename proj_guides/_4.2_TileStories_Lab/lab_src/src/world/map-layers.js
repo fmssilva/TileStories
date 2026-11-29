@@ -1,7 +1,8 @@
 /* Today's city on the tiles (round B2, calls 178, 184; study _4.10 M1-M3, §5.2, §5.4, P10.M2's core): the Map layer looks drawn on the
    wall from the baked layers (world/geo-plan.js geoRebake: today's streets and shore from the OSM fixture, each place's spot today), the
    painting always visible under them. One look rule (fixed, _4.10 Q6): the painting dims to at most 70 % (85 % for Calm: the look's dim
-   knob, its Calm form), the lines a constant width on the screen (never the city's true width: a 15 m street is 3 mm of tiles), at most 5
+   knob, its Calm form), the lines a constant width on the screen, each over a dark casing with a bright glow, the shore over a wide water
+   band, the spots' rings large (call 187 b: the contrast that lets them stand out on any tile) (never the city's true width: a 15 m street is 3 mm of tiles), at most 5
    street names (Fun and text L 3, the rest in a list under the bar for text L), a reveal along the river from the museum's end (Calm and
    Reduce Motion: a fade), the credit while a layer shows ("© OpenStreetMap contributors"), Expert's honesty line ("drawn to about 30 m").
    - The doors (_4.10 §5.4): the ✦ menu's Today's city (cue Button: the wall's time sweeps to Today, by "map", then the layers reveal) and
@@ -15,8 +16,8 @@
    in the marker-label system), the bar a UI Toolkit view; the dim a quad over the wall's art. */
 ["ml_title","ml_menu_line","ml_streets","ml_shore","ml_places","ml_credit","ml_honest","ml_see","ml_km","ml_walk","ml_still","ml_part","ml_gone","ml_inview","ml_more","ml_shore_tag",
  "ml_offer","ml_streets_line","ml_shore_line","ml_spots_line","ml_honest_line"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
-/* the fixed rules: Fun's and text L's names at most; the fade out (s); the reveal's soft edge (the plane's share); the spots' dot (pt) */
-var ML_RULES={labels_small:3,out_s:0.6,edge:0.08,dot_pt:5,inview:6};
+/* the fixed rules: Fun's and text L's names at most; the fade out (s); the reveal's soft edge (the plane's share); text L's list */
+var ML_RULES={labels_small:3,out_s:0.6,edge:0.08,inview:6};
 /* the visitor's group (runtime): on, which layers, the reveal's start, the lines said this time */
 ui.city={on:false,layers:{streets:true,shore:true,spots:true},t0:0,hideT0:0,shown:false,said:{},offered:false,by:""};
 /* the wall's map uses (Places › The wall › On the wall, cue Button), each resolved now */
@@ -95,16 +96,22 @@ on("world.drawOver",function(e){var rank={shore:0,spot:1,street:2},P=(ML.pend||[
     x.save();x.globalAlpha=env.a;x.translate(a.anchor==="left"?spot.bx.x0:a.anchor==="right"?spot.bx.x1:(spot.bx.x0+spot.bx.x1)/2,(spot.bx.y0+spot.bx.y1)/2);x.rotate(a.ang||0);x.textAlign=a.anchor==="left"?"left":a.anchor==="right"?"right":"center";x.textBaseline="middle";x.lineJoin="round";x.lineWidth=3*u;x.strokeStyle=halo;
     q.lines.forEach(function(t,k){var dy=q.lines.length>1?(k?0.55:-0.55)*q.pt*u:0;x.font=q.font[k];x.strokeText(t,0,dy);x.fillStyle=q.col;x.fillText(t,0,dy)});x.restore()})});
 var ML={drawn:{},labels:[],env:null,dim:0,pend:[],x0:0};
-/* a polyline with its glow (on the screen: the knobs in pt, constant whatever the camera's distance) */
-function mlLine(x,pts,w,glow,col,gcol,dpr,sc){if(pts.length<2)return;x.beginPath();x.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<pts.length;i++)x.lineTo(pts[i][0],pts[i][1]);x.lineJoin="round";x.lineCap="round";
-  if(glow>0){x.save();x.strokeStyle=gcol;x.shadowColor=gcol;x.shadowBlur=glow*dpr;x.lineWidth=w*1.4;x.globalCompositeOperation="lighter";x.globalAlpha*=0.55;x.stroke();x.restore()}x.strokeStyle=col;x.lineWidth=w;x.stroke()}
+/* a polyline's path (on the screen: the knobs in pt, constant whatever the camera's distance) */
+function mlPath(x,pts){x.beginPath();x.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<pts.length;i++)x.lineTo(pts[i][0],pts[i][1]);x.lineJoin="round";x.lineCap="round"}
+/* a polyline's dark casing (call 187 b): wider than its line by cas on each side, drawn for every line of a layer before any glow, so a
+   crossing never cuts a line already drawn; it keeps the line readable on pale and dark tiles alike */
+function mlCasing(x,pts,w,cas){if(pts.length<2||!(cas>0))return;mlPath(x,pts);x.save();x.strokeStyle=themeVar("--ts-map-casing");x.lineWidth=w+2*cas;x.stroke();x.restore()}
+/* a polyline with its glow over the casing: the glow added light (brighter than the painting under it), then the line itself */
+function mlLine(x,pts,w,glow,col,gcol,dpr){if(pts.length<2)return;mlPath(x,pts);
+  if(glow>0){x.save();x.strokeStyle=gcol;x.shadowColor=gcol;x.shadowBlur=glow*dpr;x.lineWidth=w*1.6;x.globalCompositeOperation="lighter";x.globalAlpha*=0.8;x.stroke();x.restore()}x.strokeStyle=col;x.lineWidth=w;x.stroke()}
 /* a label's font in the wall's units (the wall labels' size: never under 13 pt, following the text step), its weight, a share of it */
 function mlFont(w,k){var pt=wallLabelPt({label_pt:13})*(k||1);return w+" "+(pt/(WORLD.env?WORLD.env.sc:1))+"px "+themeVar("--ts-font-body")}
 /* today's streets: each class a width (primary the knob's, secondary and tertiary thinner); their names asked for, the most important
    first (class, then the longest stretch on the screen), along their longest straight stretch (level when steep), at most the look's
    (Fun and text L 3) */
-function mlStreets(e,SS,r,u){var x=e.ctx,w=(+r.o.width_pt||2)*u,ink=themeVar("--ts-map-ink"),gl=themeVar("--ts-map-glow"),k=[1,1,0.8,0.62],by={},band=wallLabelBand(e),pt=wallLabelPt({label_pt:13});
-  SS.forEach(function(s){mlLine(x,s.pts,w*k[s.c],+r.o.glow_pt||0,ink,gl,e.dpr,e.sc);
+function mlStreets(e,SS,r,u){var x=e.ctx,w=(+r.o.width_pt||2)*u,cas=(+r.o.casing_pt||0)*u,ink=themeVar("--ts-map-ink"),gl=themeVar("--ts-map-glow"),k=[1,1,0.8,0.62],by={},band=wallLabelBand(e),pt=wallLabelPt({label_pt:13});
+  SS.forEach(function(s){mlCasing(x,s.pts,w*k[s.c],cas)});
+  SS.forEach(function(s){mlLine(x,s.pts,w*k[s.c],+r.o.glow_pt||0,ink,gl,e.dpr);
     for(var i=0;i<s.pts.length-1;i++){var a=s.pts[i],b=s.pts[i+1],L0=Math.hypot(b[0]-a[0],b[1]-a[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(m[0]<band.x0||m[0]>band.x1||m[1]<band.y0||m[1]>band.y1)continue;
       var c=by[s.n]||(by[s.n]={n:s.n,c:s.c,L:0,segs:[]});c.c=Math.min(c.c,s.c);c.L=Math.max(c.L,L0);c.segs.push({a:a,b:b,m:m,L:L0})}});
   var n=mlFun()||mlBig()?Math.min(ML_RULES.labels_small,+r.o.labels||0):+r.o.labels||0;
@@ -112,16 +119,20 @@ function mlStreets(e,SS,r,u){var x=e.ctx,w=(+r.o.width_pt||2)*u,ink=themeVar("--
     c.segs.sort(function(p,q){return q.L-p.L}).slice(0,4).forEach(function(sg){var ang=Math.atan2(sg.b[1]-sg.a[1],sg.b[0]-sg.a[0]);if(ang>Math.PI/2)ang-=Math.PI;if(ang<-Math.PI/2)ang+=Math.PI;if(Math.abs(ang)>0.6)ang=0;
       at.push({x:sg.m[0],y:sg.m[1]-pt*u*0.7,ang:ang},{x:sg.m[0],y:sg.m[1]+pt*u*0.7,ang:ang})});
     ML.pend.push({kind:"street",max:n,lines:[c.n],font:[mlFont(600)],pt:pt,col:ink,at:at})})}
-/* today's shore: the river's line, and its name over its stretch on the screen (the middle first) */
-function mlShore(e,SS,r,u){var x=e.ctx,col=themeVar("--ts-map-water");ML.shorePts=0;SS.forEach(function(s){ML.shorePts+=s.pts.length;mlLine(x,s.pts,(+r.o.width_pt||3)*u,+r.o.glow_pt||0,col,col,e.dpr,e.sc)});
+/* today's shore: a wide water band (call 187 b), its casing, the river's line, and its name over its stretch on the screen (the middle first) */
+function mlShore(e,SS,r,u){var x=e.ctx,col=themeVar("--ts-map-water"),w=(+r.o.width_pt||3)*u,bw=(+r.o.band_pt||0)*u;ML.shorePts=0;
+  SS.forEach(function(s){if(bw>0&&s.pts.length>1){mlPath(x,s.pts);x.save();x.strokeStyle=themeVar("--ts-map-water-band");x.lineWidth=bw;x.stroke();x.restore()}mlCasing(x,s.pts,w,(+r.o.casing_pt||0)*u)});
+  SS.forEach(function(s){ML.shorePts+=s.pts.length;mlLine(x,s.pts,w,+r.o.glow_pt||0,col,col,e.dpr)});
   var s0=SS[0];if(!s0||!(+r.o.labels>0))return;var band=wallLabelBand(e),in_=s0.pts.filter(function(q){return q[0]>band.x0+30*u&&q[0]<band.x1-30*u});if(!in_.length)return;var pt=wallLabelPt({label_pt:13});
   ML.pend.unshift({kind:"shore",max:1,lines:[TXT("ml_shore_tag")],font:[mlFont(700)],pt:pt,col:col,at:[0.5,0.3,0.7,0.15,0.85].map(function(f){var q=in_[Math.floor(f*(in_.length-1))];return{x:q[0],y:q[1]-pt*u*0.9}})})}
 /* each place's spot today: its dot by its state (standing a solid dot, in part a half, gone a dotted ring), a dashed leader from its
    marker (Calm none), and its words asked for: Fun the stamp, Expert its name today; then its distance from here (Fun a walk) */
-function mlSpots(e,SS,r,u){var x=e.ctx,ink=themeVar("--ts-map-ink"),R=ML_RULES.dot_pt*u,pt=wallLabelPt({label_pt:13}),fun=mlFun();ML.spots=[];
+function mlSpots(e,SS,r,u){var x=e.ctx,ink=themeVar("--ts-map-ink"),R=(+r.o.ring_pt||6)*u,cas=(+r.o.casing_pt||0)*u,pt=wallLabelPt({label_pt:13}),fun=mlFun();ML.spots=[];
   SS.forEach(function(s){var p=placeById(s.id);if(!p||!s.inside||!scopeShown(p,scopeNow()))return;var st=s.state;
     if(r.o.leaders){x.save();x.setLineDash([3*u,3*u]);x.strokeStyle=ink;x.globalAlpha*=0.8;x.lineWidth=(+r.o.width_pt||1.5)*u;x.beginPath();x.moveTo(p.pos.x,p.pos.y);x.lineTo(s.x,s.y);x.stroke();x.restore()}
-    x.save();x.shadowColor=themeVar("--ts-map-glow");x.shadowBlur=(+r.o.glow_pt||0)*e.dpr;x.lineWidth=2*u;x.strokeStyle=ink;x.fillStyle=ink;x.beginPath();x.arc(s.x,s.y,R,0,Math.PI*2);
+    // the ring's dark casing first (a disc a casing wider), then the ring itself with its glow
+    if(cas>0){x.save();x.fillStyle=themeVar("--ts-map-casing");x.beginPath();x.arc(s.x,s.y,R+cas+u,0,Math.PI*2);x.fill();x.restore()}
+    x.save();x.shadowColor=themeVar("--ts-map-glow");x.shadowBlur=(+r.o.glow_pt||0)*e.dpr;x.lineWidth=2.4*u;x.strokeStyle=ink;x.fillStyle=ink;x.beginPath();x.arc(s.x,s.y,R,0,Math.PI*2);
     if(st==="gone"){x.setLineDash([2*u,2.4*u]);x.stroke()}else if(st==="part"){x.stroke();x.beginPath();x.moveTo(s.x,s.y-R);x.arc(s.x,s.y,R,-Math.PI/2,Math.PI/2);x.closePath();x.fill()}else x.fill();x.restore();
     var nm=L(p.today.name||T("",""))||L(p.name),w1=fun?TXT(st==="gone"?"ml_gone":st==="part"?"ml_part":"ml_still"):nm.charAt(0).toUpperCase()+nm.slice(1),w2=fun?fmt(TXT("ml_walk"),s.walk):fmt(TXT("ml_km"),fmtNum(s.km)),g=R+5*u;
     ML.pend.push({kind:"spot",lines:[w1,w2],font:[mlFont(700),mlFont(600,0.92)],pt:pt,col:ink,at:[{x:s.x+g,y:s.y,anchor:"left"},{x:s.x-g,y:s.y,anchor:"right"},{x:s.x,y:s.y+g+pt*u*1.2},{x:s.x,y:s.y-g-pt*u*1.2},{x:s.x+g,y:s.y-g-pt*u*1.4,anchor:"left"},{x:s.x-g,y:s.y-g-pt*u*1.4,anchor:"right"},{x:s.x,y:s.y-g-pt*u*3.4}]});

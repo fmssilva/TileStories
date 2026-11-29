@@ -89,6 +89,9 @@
 .ts-recon--inert::before{content:none}
 .ts-recon__ai{padding:0 var(--ts-space-1);border-radius:var(--ts-radius-s);background:var(--ts-on-scrim);color:var(--ts-scrim)}
 .ts-recon-host{position:relative}
+/* a story's kind label (round B3): the same tag in the caption's line, not on a picture's frame; Imagined in the accent (the app made it up) */
+.ts-recon--kind{position:relative;left:auto;bottom:auto;flex:none}
+.ts-recon--kind-imagined{background:var(--ts-accent);color:var(--ts-on-accent)}
 /* How we know: a sheet over the phone, the scrim behind it; its words on the solid panel (7:1) */
 .ts-howknow{position:absolute;inset:0;z-index:60;display:flex;align-items:flex-end}
 .ts-howknow__scrim{position:absolute;inset:0;background:var(--ts-scrim)}

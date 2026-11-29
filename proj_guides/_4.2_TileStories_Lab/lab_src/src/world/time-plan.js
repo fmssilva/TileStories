@@ -40,7 +40,7 @@
    home_min: a visit paused this long goes home; glide_s: a glide's shortest and longest seconds (Reduce Motion: a cut); by: who may move
    the wall's time */
 var TIME_RULES={approx:25,near:5,recent:30,today_from:1800,home_min:30,glide_s:[0.6,2],imp_max:{fun:1,quick:2,all:3},
-  by:["home","visitor","journey","step","card","ask","offer","moment","editor","map"],
+  by:["home","visitor","journey","step","card","ask","offer","moment","editor","map","story"],
   /* the sweep (call 184 a): a beat a Built or Lost year (s), Calm's pace (x), the lead in and out, the longest sweep; Reduce Motion
      steps: each beat a cut */
   sweep:{beat_s:0.34,calm:1.6,lead_s:0.18,out_s:0.3,max_s:3.4},lost_default:"the wall's scene year (a place whose Today is Gone)"};

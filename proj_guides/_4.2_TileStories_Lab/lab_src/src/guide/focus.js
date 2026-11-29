@@ -11,7 +11,7 @@ D.guide.cue="bar";D.guide.scrim=0.4;D.guide.zoom="zoom";D.guide.point=true;
 COMP.s7focus=["Guide","Focus"];FOCUS.s7focus=["story",'[data-ref="r:r1"]',"full"];
 /* the demo point: step 4 tells the 1662 drawing, and names three spots in it */
 (function(){var g=byId(D.tour.guideSteps,"g3");if(!g)return;
-  g.text=T("Now the story. This drawing shows the square in 1662: the long palace along the back, its great corner tower on the left, and a fountain built for a night of fireworks.","Agora a história. Este desenho mostra a praça em 1662: o longo palácio ao fundo, o grande torreão à esquerda e uma fonte erguida para uma noite de fogo de artifício.");
+  g.text=T("Want to see the palace as it really was? This drawing shows the square in 1662: the long palace along the back, its great corner tower on the left, and a fountain built for a night of fireworks.","Quer ver o paço como era de verdade? Este desenho mostra a praça em 1662: o longo palácio ao fundo, o grande torreão à esquerda e uma fonte erguida para uma noite de fogo de artifício.");
   g.cues=[{at:T("palace","palácio"),region:[.2,.42,.8,.2]},{at:T("tower","torreão"),region:[0,.2,.25,.42]},{at:T("fountain","fonte"),region:[.34,.5,.34,.34]}]})();
 var VIEWBOX=window.CSS&&CSS.supports&&CSS.supports("object-view-box","inset(0px)");
 function cueWord(w){return String(w||"").toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,"")}

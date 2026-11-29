@@ -1,0 +1,81 @@
+/* The stories in the Editor (round B3, _4.9 §5.6: each thing at its lowest owner, edited in place, no per-field override button):
+   - Places › the POI › 7 Card › the Story block (a story of one place): its story rows in place (Kind, How sure, Hook, Teller, The end and
+     Look up), the passive lines (Plays in … at Quick · … at Classic · … at Deep; Reached from: …; Ready or its problems) and Try (On the
+     wall · Like a film); each row of its page (a beat) gains When, Frame, On the wall, Disputed, Find and its length (from Quick, Classic,
+     Deep only) beside its Shown.
+   - Experiences › 6.4 Stories (a list node, an accordion: the collapsed rows are the list): first "Automatic · from the cards" (every
+     card's Story block is a story: each with Edit in its card ›), then the stories across places (S1), each its rows and its beats in place.
+   - Guide › 7.2 The tour › Stories: the story words (Aa in place, owner gt:stories).
+   Count the clicks: a card's story is a reel with zero clicks (▶ Watch on its card); a kind and a hook are two fields in place.
+   Unity: the StoryDefinition inspector (the Story block's foldout on the card, the 6.4 list), StoryBeat's serialised rows. */
+["D.poi.card.*.c.story.hook","D.poi.card.*.c.story.end.line","D.poi.card.*.c.story.end.look"].forEach(function(p){scopeDeclare(p,"words")});
+COMP["exp:stories"]=["Experiences","Stories"];
+ui.storyEd=null;
+var STE_KINDS=[["history","History"],["legend","Legend"],["curiosity","Curiosity"],["imagined","Imagined"]],STE_SURE=[["high","High"],["medium","Medium"],["low","Low"]],
+  STE_LEN=[["","From Quick"],["classic","From Classic"],["deep","Deep only"]];
+/* a beat's editable records present (an empty When, Frame, Find: nothing set, read as none), so a row's control writes into them */
+function steFields(B){B.when=B.when||{};if(!B.frame)B.frame={};B.find=B.find||{};return B}
+/* the passive lines of a story: its seconds at each length (the scope bar's audience), where it is reached from, whether it is ready */
+function steLens(sto){var c=stCtx();return["quick","classic","deep"].map(function(k){var p=storyPlan(sto,Object.assign({},c,{len:k}));return Math.round(p.len_s)+" s at "+(k==="classic"?"Classic":k.charAt(0).toUpperCase()+k.slice(1))+" ("+p.beats.length+" beats)"}).join(" · ")}
+function steReach(sto){return storyReach(sto).map(function(r){var p=r.place&&placeById(r.place);return r.kind==="card"?"the card of "+(p?L(p.name):r.point):r.kind==="list"?(r.auto?"Experiences › 6.4 (Automatic)":"Experiences › 6.4"):
+  r.kind==="scene"?"the earthquake's acts ("+r.acts.join(", ")+")":r.kind==="finale"?"the finale's Tell me the story (Expert)":r.kind==="moment"?"the show's part "+r.parts.join(", ")+(r.offer?" (its end offer)":""):
+  r.kind==="suggest"?"the ✦ menu's A story here":"the guide's offer at "+(p?L(p.name):r.place)}).join(" · ")}
+function steReady(sto){var pr=storyProblems([sto]);return pr.length?pr.map(function(x){return x.replace(/^Story [^:]*: /,"")}).join(" · "):"Ready: every beat points at the wall, its kind and labels set"}
+/* a story's own rows: b the path of its story fields (the card's c.story, or the 6.4 story itself) */
+function steStoryRows(sto,b){var E=sto.end||{};return rowRo("Plays in",steLens(sto),"The guide's pace (about 2.5 words a second) and its pauses, for the scope bar's audience: Quick within Classic within Deep (each beat's length tag).")+
+    row("Kind",pseg(b+".kind",STE_KINDS.map(function(x){return x[0]}),STE_KINDS.map(function(x){return x[1]})),"Its honesty label (H1), on the caption and the reel: History, Legend, Curiosity or Imagined (a made-up person in real places, the show's people). A legend and an imagined story open with the guide's line saying so. The build fails a story with no kind.")+
+    row("How sure",pseg(b+".sure",STE_SURE.map(function(x){return x[0]}),STE_SURE.map(function(x){return x[1]})),"How we know (the label's tap): how sure the sources are; with its sources and the beats marked People say.")+
+    row("Hook",kWords(pv(b.replace(/^@/,"")+".hook")||T("",""),function(l){return'data-path="'+b.replace(/^@/,"")+'.hook.'+l+'"'}),"The question first (a dramatic question, 10 s): said before the first beat. Fun's and Expert's words with the scope bar.")+
+    rowRo("Teller","The guide"+((sto.beats||[]).some(function(x){return x.teller&&x.teller.who})?" · a cameo beat hands over (its label: as he might have said)":""),"The guide tells every story; one beat may hand over to a cameo (a written line with a prop, never an AI likeness, never a free-form character). The cameo's second voice: P10.11.")+
+    row("The end",pseg(b+".end.kind",["none","question","offer"],["None","A question (Fun: tell it back)","An offer"]),"After the last beat: a light question (Expert; Fun tells it back to a grown-up), an offer (S4: the show's square part, labelled Added by the app), or none. Quick never ends on a question. Then Look up.")+
+    (E.kind&&E.kind!=="none"?row("Its words",kWords(E.line||T("",""),function(l){return'data-path="'+b.replace(/^@/,"")+'.end.line.'+l+'"'}),"The end's line (Fun's and Expert's with the scope bar).",true):"")+
+    row("Look up",kWords(E.look||T("",""),function(l){return'data-path="'+b.replace(/^@/,"")+'.end.look.'+l+'"'}),"Said as the story gives the wall back (the reel's last beat sends the visitor to the real wall); empty: the shared Look up (Guide › 7.2 › Stories).")+
+    rowRo("Reached from",steReach(sto),"Derived, never typed (_4.9 §5.4): its places' cards, 6.4, the scene or show it uses, the finale, the ✦ menu and the guide's offer at its first place (the one pace).")+
+    rowRo("Ready",steReady(sto),"The build's check (world/story-plan.js storyProblems): a kind, How sure, every beat pointing at the wall, at most one choice, cameo and question, a cameo labelled.")+
+    row("Try",'<button class="ubtn sm" type="button" data-sttry="wall|'+esc(sto.id)+'">▶ On the wall</button> <button class="ubtn sm" type="button" data-sttry="film|'+esc(sto.id)+'">▶ Like a film</button>',"Plays it now on the preview phone, for the scope bar's visitor.")}
+/* a beat's rows: p the path of its beat fields (a card row's beat, or a 6.4 beat), B those fields, place its place */
+function steBeatRows(p,B,place,lenPath){var pl=placeById(place),A=axisOf("years"),parts=pl?((pl.world.parts||[]).map(function(q){return[q.key,L(q.name)]}).concat((pl.world.shapes||[]).map(function(q){return[q.key,q.name]}))):[],
+    uses=pl?(pl.world.onWall||[]).map(function(u){return[u.id,u.name]}):[],w=B.when||{},h=w.stop?axisHighlights(A).filter(function(x){var sp=hlSpanV(A,x);var i=stopIndex(A,w.stop);return i>=sp.v0-0.01&&i<=sp.v1+0.01})[0]:null;
+  return row("When",psel(p+".when.stop",[["","As the wall is (its act's stop, if any)"]].concat(A?A.stops.map(function(x){return[x.id,x.date+" · "+L(x.name)]}):[])),"The wall's time while it is told (B1): the years sweep to it (its pictures, markers and model follow); empty: the wall as it is, or its act's stop.",true)+
+    (h?row("Its moment",psel(p+".when.zoom.stop",[["","None"]].concat(h.zoom.stops.map(function(x){return[x.id,L(x.at)+" · "+L(x.name)]}))),"A stop of the highlight's zoom ruler (the scene's still it shows).",true):"")+
+    (B.frame&&B.frame.box_cm?rowRo("Frame","a frame on the wall, "+B.frame.box_cm.x0+"-"+B.frame.box_cm.x1+" × "+B.frame.box_cm.y0+"-"+B.frame.box_cm.y1+" cm","Where to look (the reel's crop, the wall's aim): a frame in cm drawn on the wall."):
+      row("Frame",psel(p+".frame.part",[["","Its place (the marker)"]].concat(parts)),"Where to look (the reel's crop, the wall's aim target): a part or shape of "+(pl?L(pl.name):"its place")+"; every beat points at the wall (the build checks it).",true))+
+    row("On the wall",psel(p+".use",[["","Nothing"]].concat(uses)),"A use of its place that plays with the beat (Places › the POI › 3.3.5 On the wall).",true)+
+    row("Disputed",pseg(p+".disputed",["true","false"],["People say","No"]),"The sources disagree (H2): the beat carries People say, and the guide says so before the story's first one.",true)+
+    row("Find",psel(p+".find.part",[["","None"]].concat(parts)),"Before this beat the visitor finds it: aim and hold 1.2 s (the film: a tap on the picture); the ladder: a hint at 6 s, then the guide shows it at 12 s.",true)+
+    row("Length",psel(lenPath,STE_LEN),"Quick within Classic within Deep: the visit lengths that tell this beat.",true)}
+
+/* ----- Places › the POI › 7 Card › the Story block: its story, in place ----- */
+on("cb.story",function(h,b,i){var c=b.c||{},pt=ui.m&&ui.m.poi||"painting";if(!c.story)return h+row("Its story",'<button class="ubtn sm" type="button" data-stmake="'+i+'">Give it a kind</button>',"Every Story block is a story: its rows are the beats. A kind (and How sure) makes it ready.");
+  var sto=storyOf("card:"+pt);return h+(sto?fo("cbs:"+b.id,'Its story <span class="sub">· '+esc(TXT("st_kind_"+(sto.kind||"history")))+' · '+sto.beats.length+' beats</span>',null,function(){var E=c.story.end=c.story.end||{kind:"none"};return steStoryRows(sto,"D.poi.card."+i+".c.story")},3):"")});
+/* each row of the page (a beat): its beat rows under its Shown */
+on("sr.beat",function(h,r,i){if(r.kind==="heading")return h;r.beat=r.beat||{};var pt=ui.m&&ui.m.poi||"painting",B=steFields(r.beat);
+  return h+'<div class="sub2">The beat (its story on the wall and in the reel)</div>'+steBeatRows("D.poi.story."+i+".beat",B,storyPointPlace(pt),"D.poi.story."+i+".beat.len")});
+ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-stmake],[data-sttry]");if(!t)return;e.preventDefault();e.stopPropagation();
+  if(t.dataset.stmake!=null){var b=D.poi.card[+t.dataset.stmake];b.c=b.c||{};b.c.story={kind:"history",sure:"medium",teller:"guide",end:{kind:"none"}};renderAll(true);return}
+  var q=t.dataset.sttry.split("|");if(G.on)stopTour();if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);storyPlay(q[1],{way:q[0],by:"the Editor's Try"})},true);
+
+/* ----- Experiences › 6.4 Stories (a list: Automatic first, then each story across places) ----- */
+function steCur(){var id=ui.storyEd;return id==="auto"?"auto":(D.wall.stories||[]).filter(function(x){return x.id===id})[0]||(D.wall.stories||[])[0]||"auto"}
+edList("exp:stories",function(){var cur=steCur(),cards=storyList().filter(function(x){return x.home==="card"});
+  return[{fo:"sty:auto",title:"Automatic · from the cards",sub:"every place's Story block is a story",count:cards.length+(cards.length===1?" story":" stories"),cur:cur==="auto"}].concat((D.wall.stories||[]).map(function(x){var sto=storyOf(x.id);
+    return{fo:"sty:"+x.id,title:L(x.name),sub:TXT("st_kind_"+x.kind)+" · "+storyPlaces(sto).length+" places",count:(x.beats||[]).length+" beats",cur:cur!=="auto"&&cur.id===x.id}}))});
+ed.addEventListener("toggle",function(e){var d=e.target,id=d.dataset&&d.dataset.fo;if(!id||id.indexOf("sty:")!==0||!d.open||edQuiet(d))return;var sid=id.slice(4);
+  Object.keys(ui.op).forEach(function(k){if(k.indexOf("sty:")===0&&k!==id)ui.op[k]=false});ui.op[id]=true;var cur=steCur();if((cur==="auto"&&sid==="auto")||(cur!=="auto"&&cur.id===sid))return;ui.storyEd=sid;renderAll(false)},true);
+edPart("exp:story",function(){var cur=steCur();
+  if(cur==="auto")return note("Every place's Story block is a story (zero clicks): its rows are the beats, its block holds its kind, hook and end. Edit each in its card.")+
+    storyList().filter(function(x){return x.home==="card"}).map(function(x){var p=placeById(x.place);return refRow((p?L(p.name):x.point)+"'s story",(TXT("st_kind_"+(x.kind||"history")))+" · "+x.beats.length+" beats · "+steLens(x).split(" · ")[1],'data-gonode="3.3.7|cb:'+esc(x.block)+'"',"Edit in its card","Its home is Places › "+(p?L(p.name):x.point)+" › 7 Card › its Story block (open that place first).")}).join("");
+  var i=D.wall.stories.indexOf(cur),b="D.wall.stories."+i,sto=storyOf(cur.id);cur.end=cur.end||{kind:"none"};
+  return row("Its name",kWords(cur.name,function(l){return'data-path="'+b+'.name.'+l+'"'}),"The story's name on the reel, the caption and How we know.")+steStoryRows(sto,b)+
+    (cur.beats||[]).map(function(B,j){var bp=b+".beats."+j,w=storyBeatWhere(B,sto);B.tags=B.tags||{};steFields(B);
+      return fo("stb:"+cur.id+":"+B.id,fmtNum(j+1)+'. <b>'+esc(B.how?"How we know":B.teller&&B.teller.who?L(B.teller.who):"The guide")+'</b> <span class="sub">· '+esc(storyBeatLine(B,stCtx()).slice(0,56))+'…'+(B.act?" · act "+B.act.key:"")+(w?" · "+w.by:"")+'</span>',null,function(){
+        return row("Its line",kWords(B.line||T("",""),function(l){return'data-path="'+bp+'.line.'+l+'"'}),"What the guide (or the cameo) says, 15-35 words; Fun's and Expert's with the scope bar.")+
+          (B.act?rowRo("An act","the earthquake's "+B.act.key+" (by reference: the act's own pictures and label, the wall's time at its stop)","A beat points at an act or a show's part by reference (D11): it never copies it."):"")+
+          steBeatRows(bp,B,(B.frame&&B.frame.place)||w&&w.place||"",bp+".tags.len")},4)}).join("")});
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.stories\\.|D\\.poi\\.card\\.\\d+\\.c\\.story\\.|D\\.poi\\.story\\.\\d+\\.beat\\.|"));
+/* each row's demo: its story told on the preview phone (the way of its Try: the film) */
+rowDemos(function(key){var m=/^D\.wall\.stories\.(\d+)\./.exec(key),id=m?(D.wall.stories[+m[1]]||{}).id:/^D\.poi\.(card\.\d+\.c\.story|story\.\d+\.beat)\./.test(key)?"card:"+(ui.m&&ui.m.poi||"painting"):/^tx:st_/.test(key)?"s1_pombal":"";
+  if(id)return{wall:true,wait:0,act:function(){if(G.on)stopTour();if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);storyPlay(id,{way:"film",by:"the Editor's demo"})},ring:".st-reel|.st-cap"}});
+
+/* the part's own mark, first in every branch of its drawing (the editor tree's once check finds the part by it) */
+(function(f){ED_PARTS["exp:story"]=function(){return'<i hidden data-part-mark="exp:story"></i>'+f.apply(this,arguments)}})(ED_PARTS["exp:story"]);

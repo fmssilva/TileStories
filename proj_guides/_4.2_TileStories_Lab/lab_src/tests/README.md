@@ -1212,3 +1212,12 @@ What each test file in this folder checks, by the modules it covers. How to run 
   Where it stands today (one Undo step), the painted spot, 5.2's Map layer looks (MUTATE: sweep, rings, highlight, points, streets, shore,
   spots, time). Moved: test14f [visible] and the console's `tm_fun` (Fun's four ticks), `tm_grow`'s and `ct_acts`' waits (the sweep runs),
   test13x (3.3.1's Today row at `today.state`), test8u (the console's scenes counted with B2's 8).
+- **The beat: stories on the wall and like a film** (`world/story-plan`, `world/story-show`, `world/story-editor`, `world/story-scenes`, round B3,
+  calls 178, 187): `tests/test14j.js` (Node, 1 s): [record] one reader (S1 on 6.4, the palace's and the square's card stories by reference
+  to their rows, the acts, the show); [lengths] Quick within Classic within Deep; [profiles] Fun, Expert, PT, Calm, Reduce Motion, text L,
+  a legend's kind line; [when] a beat's stop and zoom stop, an act's stop; [where] a part, a frame in cm, a marker, a spot today, an act's
+  region; [problems] the build's checks on copies; [ref] an act's and a row's words read by reference; [reach] the cards, 6.4, the acts,
+  the finale, the offer (MUTATE: lengths, profiles, problems, ref, reach). `tests/test14k.js` (about 2 min) presses the developer's
+  controls: the console's `st_wall`, `st_film`, `st_pombal`, `st_square`, `st_editor`; [forms] Fun, Reduce Motion, Calm, text L, PT in the
+  reel; [ways] the ✦ menu's A story here, the finale's Tell me the story, How we know (MUTATE: wall, film, pombal, square, editor, forms,
+  ways). Moved: test8u (the console's scenes counted with B3's 5).

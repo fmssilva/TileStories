@@ -57,7 +57,8 @@ function tcDraw(){var T0=ui.tc;if(!T0)return;var el=ph.querySelector(".tc");if(!
   el.className="tc tc--"+T0.host+(big?" tc--big":"")+(fun?" tc--fun":"")+(Z?" tc--zoom":"");el.setAttribute("role","group");el.setAttribute("aria-label",TXT("tc_title"));
   // the stop now (its date and name: the focal point), the track over the ticks (a highlight its band), the zoom ruler when one is open,
   // then the actions: ⌂ As painted, a host's own (the map's offer at Today), Done
-  el.innerHTML=compHtml("slider",{v:f,label:"",valueText:word,ticks:ids.map(function(id,j){return{at:j/n,label:big?"":tcStopWord(id,false),hl:hls.some(function(h){return h.ids.indexOf(id)>=0})}}),
+  // a tick inside a highlight whose words are the band's own (Fun's "The big shake") leaves them to the band: the name shows once
+  el.innerHTML=compHtml("slider",{v:f,label:"",valueText:word,ticks:ids.map(function(id,j){var w=big?"":tcStopWord(id,false),h0=hls.filter(function(h){return h.ids.indexOf(id)>=0})[0];return{at:j/n,label:h0&&tcSameWords(w,h0.label)?"":w,hl:!!h0}}),
       bands:hls.map(function(h){return{from:h.from,to:h.to,label:h.label,attrs:' data-tc="hl" data-hl="'+esc(h.id)+'" role="button" tabindex="0" aria-label="'+esc(fmt(TXT("tc_hl_aria"),h.label))+'"'+(Z&&Z.id===h.id?' aria-pressed="true"':' aria-pressed="false"')}}),
       aria:{min:1,max:ids.length,now:Math.round((f*n+1)*100)/100,text:TXT("tc_aria")+", "+word+(at>=0?", "+(at+1)+" / "+ids.length:"")},attrs:' data-tc="v"'})+
     (Z?tcZoomHtml(Z,TS.zoom.v):"")+
@@ -122,6 +123,8 @@ var TC_HL={min:0.05};
 function tcHls(){var T0=ui.tc;if(!T0)return[];var ix=tcIdx(),A=axisOf("years"),fun=audienceNow()==="fun";if(ix.length<2)return[];
   return axisHighlights(A).map(function(h){var sp=hlSpanV(A,h);if(sp.v1<ix[0]-0.01||sp.v0>ix[ix.length-1]+0.01||!h.zoom||!(h.zoom.stops||[]).length)return null;var a=tcFracOf(sp.v0),b=tcFracOf(sp.v1),m=(a+b)/2,w=Math.max(TC_HL.min,b-a);
     return{id:h.id,from:Math.max(0,m-w/2),to:Math.min(1,m+w/2),label:L(fun&&h.fun||h.name),ids:T0.stops.filter(function(id){var i=stopIndex(A,id);return i>=sp.v0-0.01&&i<=sp.v1+0.01})}}).filter(Boolean)}
+/* two labels say the same words (case and the end's punctuation aside) */
+function tcSameWords(a,b){var n=function(s){return String(s||"").toLowerCase().replace(/[!?.\s]+$/,"").trim()};return!!a&&n(a)===n(b)}
 /* a highlight tapped: the years sweep to its span and its zoom opens at its first stop (again: it closes) */
 function tcHlOpen(id){var T0=ui.tc,h=hlOf(id);if(!T0||!h)return;T0.lastTouch=performance.now();feedback("tap");var TS=timeState();if(TS.zoom&&TS.zoom.id===id){setZoom(null,0,"visitor");return}
   var sp=hlSpanV("years",h),by=T0.by;tcGlide(sp.v0,by,function(){setZoom(id,0,by);if(ui.tc&&ui.tc.said.indexOf("tc_zoom_line")<0&&!(G.scene&&G.scene.saying)){ui.tc.said.push("tc_zoom_line");say(TXT("tc_zoom_line"),function(){},function(){})}emit("tc.zoomed",id)})}
@@ -162,7 +165,7 @@ function tmEvents(){var out=[],add=function(where,bl){(bl||[]).forEach(function(
   add("the Ribeira Palace",D.poi.card);Object.keys(POINTS).forEach(function(k){if(POINTS[k].card)add(POINTS[k].label,POINTS[k].card)});return out}
 function tmProposals(){return timeProposals("years",{places:D.wall.pois,events:tmEvents(),media:D.media})}
 var TM_FROM={built:"from a place's Built year",timeline:"from a Timeline block's date",media:"from what a picture depicts"};
-edPart("wall:time",function(){var T0=D.wall.time,props=tmProposals(),TS=timeState();return fo("wall:time",'Time <span class="sub">· the wall\'s axes and their stops: where the wall rests, and what the time control offers</span>',null,function(){
+edPart("wall:time",function(){var T0=D.wall.time,props=tmProposals(),TS=timeState();return fo("wall:time",'The wall\'s time <span class="sub">· the wall\'s axes and their stops: where the wall rests, and what the time control offers</span>',null,function(){
   return rowRo("Through time",T0.axes.map(function(a){return L(a.name)+" ("+a.stops.length+" stops, home "+tmStopWords(a,a.home)+")"}).join(" · "),
       "The wall's one clock: every surface reads it (the scene's acts, the markers through time, the uses' When, the card's Timeline). A wall with no axis shows no time control. Unity: WallTimeDefinition, TimeState.")+
     T0.axes.map(function(a,ai){var b="D.wall.time.axes."+ai,yrs=a.kind==="years",vis=yrs?tcVisible():null;
