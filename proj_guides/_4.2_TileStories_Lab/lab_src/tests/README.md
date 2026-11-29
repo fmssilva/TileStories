@@ -1221,3 +1221,10 @@ What each test file in this folder checks, by the modules it covers. How to run 
   controls: the console's `st_wall`, `st_film`, `st_pombal`, `st_square`, `st_editor`; [forms] Fun, Reduce Motion, Calm, text L, PT in the
   reel; [ways] the ✦ menu's A story here, the finale's Tell me the story, How we know (MUTATE: wall, film, pombal, square, editor, forms,
   ways). Moved: test8u (the console's scenes counted with B3's 5).
+- **More routes: the story route, the cameo's prop, topic routes, the Butterfly** (`world/story-route`, `world/route-stack`, `world/route-themes`,
+  `mascot/props`, `world/story-route-scenes`, round P10.11, calls 178, 190): `tests/test14l.js` (Node, 1 s): [links] S5's stops are its links;
+  [lengths] Quick 3, Classic 4, Deep 5 stops; [choice] the one dilemma's branches, never in the flow; [cameo] the captain's hat and the man's
+  cameo voice; [end] the callback; [stack] push, take, find, the max; [themes] a topic with 3 places, the ranking; [problems] a link to no
+  place (MUTATE: links, lengths, choice, stack, themes). `tests/test14m.js` (about 2 min) presses the developer's controls: the console's
+  `rt_story`, `rt_choice`, `rt_theme`, `rt_butterfly`, `rt_prop`, `rt_editor`; [forms] Reduce Motion, PT's Butterfly, no camera (MUTATE:
+  story, choice, theme, butterfly, prop, editor, forms). Moved: test8u (the console's scenes counted with this round's 6).

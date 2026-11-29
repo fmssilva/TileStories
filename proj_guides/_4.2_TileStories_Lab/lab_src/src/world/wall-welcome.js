@@ -77,7 +77,10 @@ function wlDoorsShow(){var W=ui.wl;clearTimeout(W.t);if(!W.phase)return;W.phase=
 function wlToast(doors,line){ph.querySelectorAll(".wl-doors").forEach(function(x){x.remove()});var first=doors.filter(function(d){return d.k==="continue"||d.k==="tour"||d.k==="again"}),rest=doors.filter(function(d){return first.indexOf(d)<0});
   var b=function(d,kind){return{label:wlDoorLabel(d),kind:kind,size:"s",width:d.k==="again"?"":"full",attrs:' data-wl="'+d.k+'"'}};
   var w=document.createElement("div");w.innerHTML=compHtml("message",{form:"toast",stack:true,text:line,role:"dialog",hook:"rt-offer wl-doors",attrs:' aria-label="'+TXH("wl_doors")+'"',
-    actions:first.map(function(d,i){return b(d,i?"soft":"main")}),quiet:rest.map(function(d){return Object.assign(b(d,"tonal"),{width:""})})});var d=w.firstChild;ph.appendChild(d);placeStopUi(d)}
+    actions:first.map(function(d,i){return b(d,i?"soft":"main")}),quiet:rest.map(function(d){return Object.assign(b(d,"tonal"),{width:""})}).concat(wlRoutes().map(function(r){return{label:r.label,kind:"tonal",size:"s",attrs:' data-wl="route:'+esc(r.id)+'"'}}))});var d=w.firstChild;ph.appendChild(d);placeStopUi(d)}
+/* round P10.11 (_4.5 T3): the other routes the welcome offers beside its tour, at most ROUTE_FLEX.welcome_max (welcome.routes: the topic
+   routes ranked by the visitor's interests, Fun's story tour first: world/route-themes.js); none while a route is kept (Continue first) */
+function wlRoutes(){var r=wlRoute();if(r&&rtHeldOffer(r.id))return[];return pipe("welcome.routes",[]).slice(0,ROUTE_FLEX.welcome_max)}
 /* round P10.5 (the P10.4 review's mark): while the welcome shows, Azu at home by the ✦ (he stays home, call 132 a) is an obstacle for the
    wall's name labels (world/world.js wallLabelsDraw), so a label his figure would cover moves by the labels' spot rule; the doors' toast
    too, so a moved label never lands under it (text L's taller toast). In wall units. Unity: the mascot's and the toast's screen rects back
@@ -108,6 +111,7 @@ function wlDoor(k){var r=wlRoute(),W=ui.wl;if(typeof gdLog==="function")gdLog("e
   if(k==="play"){if(firstAnswer("welcome.play")===true)return;if(huntPlayable()){wlClose(k);stopSpeech();huntStart("the welcome's Play");return}W.soon=true;wlDoorsShow();return}
   if(k==="tour"||k==="again"){wlClose(k,true);stopSpeech();rtStart(r.id,{why:k==="again"?"the welcome's Start again":"the welcome"});return}
   if(k==="continue"){wlClose(k,true);stopSpeech();rtContinue(r.id);return}
+  if(k.indexOf("route:")===0){wlClose(k,true);stopSpeech();rtStart(k.slice(6),{why:"the welcome"});return}
   if(k==="watch"){wlClose(k);W.phase="watch";ph.classList.add("wl-watch");if(prefOf("life")&&typeof lifeReset==="function")lifeReset();worldKick();stopSpeech();say(TXT("wl_watch"),function(){},function(){});return}
   if(k==="look"){wlClose(k);stopSpeech();say(TXT("wl_look"),function(){},function(){})}}
 /* Watch the wall ends at a tap: the chrome comes back */

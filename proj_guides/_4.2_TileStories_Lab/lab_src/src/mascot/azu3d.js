@@ -53,7 +53,7 @@ var Azu3D=(function(){var T=null,GL=null,cv=null,R=null,scene=null,cam=null,mode
     /* its feet on the canvas (a share of its height): every growth scales about them (call 102 b: it grows in place, never off it) */
     cam.updateMatrixWorld(true);var fv=new T.Vector3(c.x,box.min.y,c.z).project(cam);st.feet=Math.max(.5,Math.min(1,(1-fv.y)/2));if(cv)cv.style.setProperty("--az-feet",(st.feet*100).toFixed(1)+"%");
     mixer=new T.AnimationMixer(model);acts={};g.animations.forEach(function(a){var x=mixer.clipAction(a);if(AZ3D_ONCE.indexOf(a.name)>=0){x.setLoop(T.LoopOnce);x.clampWhenFinished=true}acts[a.name]=x});
-    st.clip="";st.src=src;st.info=check(g);st.bones={head:bones.head&&bones.head.name,body:bones.body&&bones.body.name};play("idle",0)}
+    st.clip="";st.src=src;st.info=check(g);st.bones={head:bones.head&&bones.head.name,body:bones.body&&bones.body.name};play("idle",0);if(G.azProp)propPut(G.azProp.id)}
   function morph(name,v){if(!model)return;model.traverse(function(o){var i=o.morphTargetDictionary&&o.morphTargetDictionary[name];if(i!==undefined)o.morphTargetInfluences[i]=v})}
   /* a clip's weight: how much of it plays over the rest pose (a gesture's Calm form or the liveliness' gain: celebrate smaller); 1 else */
   function play(name,fade,w){if(!acts[name])name=acts.idle?"idle":Object.keys(acts)[0];if(!name||name===st.clip)return;var nx=acts[name],cu=acts[st.clip];
@@ -96,10 +96,20 @@ var Azu3D=(function(){var T=null,GL=null,cv=null,R=null,scene=null,cam=null,mode
     /* the head bone's place on the canvas (a share of its width and height), as drawn: what a tip's bubble follows through a hop's
        crouch and lean (guidance/present.js's gdBubFollow; Unity: the head Transform projected each frame) */
     if(bones.head){var hv=bones.head.getWorldPosition(new T.Vector3()).project(cam);st.headAt={x:(hv.x+1)/2,y:(1-hv.y)/2}}
-    frontPass();R.render(scene,cam);["head","body"].forEach(function(k){if(!bones[k])return;bones[k].userData.azPosed=bones[k].getWorldQuaternion(new T.Quaternion());if(bones[k].userData.azClip)bones[k].quaternion.copy(bones[k].userData.azClip)});st.frames++;raf=requestAnimationFrame(frame)}
+    propTick(now);frontPass();R.render(scene,cam);["head","body"].forEach(function(k){if(!bones[k])return;bones[k].userData.azPosed=bones[k].getWorldQuaternion(new T.Quaternion());if(bones[k].userData.azClip)bones[k].quaternion.copy(bones[k].userData.azClip)});st.frames++;raf=requestAnimationFrame(frame)}
   /* the sit's second pass (call 96 b; Unity: the MascotFront camera, its culling mask the front arm's layer): the front-arm mesh alone,
      the same camera and pose, copied into the sit's front box (.azsit-front, over the card); the full figure is drawn after it */
   function armOnly(fn){var hid=[];model.traverse(function(o){if(o.isMesh&&fronts.indexOf(o)<0&&o.visible){o.visible=false;hid.push(o)}});try{R.render(scene,cam);return fn()}finally{hid.forEach(function(o){o.visible=true})}}
+  /* round P10.11 (call 190 a): the prop the guide wears (mascot/props.js azPropMesh, Unity MascotProp): built in the head's units, set
+     in the world at the top of the head (the model's top over the head bone: the head's height its unit), then parented to the head
+     bone keeping that place, so it follows every turn and clip; a model with no head bone carries it on its root. Its drop onto the
+     head (PROP_RULES; none when still) plays in the frame */
+  var prop=null;
+  function propPut(id){if(prop){if(prop.parent)prop.parent.remove(prop);prop=null}st.prop=id||"";st.propOn="";if(!id||!model)return;var g=azPropMesh(T,id);if(!g)return;
+    model.updateMatrixWorld(true);var box=bounds(model),top=box.max.y,hb=bones.head?bones.head.getWorldPosition(new T.Vector3()):box.getCenter(new T.Vector3()),h=Math.max(.05,(top-hb.y)||box.getSize(new T.Vector3()).y*.3);
+    g.position.set(hb.x,top-h*.02,hb.z);g.scale.setScalar(h);scene.add(g);g.updateMatrixWorld(true);(bones.head||model).attach(g);g.userData.azS=g.scale.clone();g.userData.azP=g.position.clone();prop=g;st.propOn=bones.head?"head":"root";st.propT0=performance.now()}
+  function propTick(now){if(!prop)return;var a=G.azProp,k=a&&!a.still?Math.min(1,(now-st.propT0)/(PROP_RULES.drop_s*1000)):1,e=.6+.4*k+PROP_RULES.over*Math.sin(Math.PI*k),s=prop.userData.azS;
+    prop.scale.set(s.x*e,s.y*e,s.z*e)}
   function frontPass(){var f=cv.parentNode&&cv.parentNode.classList.contains("azpeek-in")&&ph.querySelector(".azsit-front");if(!f||!fronts.length)return;
     var c=f.querySelector("canvas");if(!c){c=document.createElement("canvas");c.className="az3d-front";c.width=cv.width;c.height=cv.height;f.appendChild(c)}
     armOnly(function(){var x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);x.drawImage(cv,0,0)})}
@@ -112,6 +122,11 @@ var Azu3D=(function(){var T=null,GL=null,cv=null,R=null,scene=null,cam=null,mode
     /* the Editor picked another model: parse it (once) and draw it; an imported file stays until the next pick */
     sync:function(){var m=az3dModel();if(!st.ready||st.swapping||st.model===m.id)return;st.swapping=true;
       get(m).then(function(g){use(g,m.name,m.bones);st.model=m.id;st.swapping=false;if(ed.querySelector('[data-fo="s7mascot"]'))renderEditorLater()}).catch(function(e){st.swapping=false;st.model=m.id;st.err=String(e&&e.message||e);console.warn("Azu3D",e)})},
+    /* the prop worn now (mascot/props.js azPropWear / azPropOff; null takes it off); st.prop and st.propOn ("head" | "root") say it */
+    prop:function(id){st.prop=id||"";if(st.ready)propPut(id)},
+    /* the prop's place in the model (tests, the Editor): its parent bone's name, its meshes, its world box's centre against the head bone */
+    propInfo:function(){if(!prop)return null;var n=0;prop.traverse(function(o){if(o.isMesh)n++});var b=new T.Box3().setFromObject(prop),c=b.getCenter(new T.Vector3()),hb=bones.head?bones.head.getWorldPosition(new T.Vector3()):null;
+      return{parent:prop.parent&&prop.parent.name||"",head:bones.head&&bones.head.name||"",meshes:n,above:hb?c.y-hb.y:null,scale:prop.scale.x}},
     canvas:function(){return st.ready?cv:null},start:function(){if(st.ready&&!raf)raf=requestAnimationFrame(frame)},
     /* a continuous mouth (mascot/mouth.js: Azure's facial curves, or the loudness): the morphs ease to these each frame */
     mouthTo:function(o,w,r){st.to={Open:o||0,Wide:w||0,Round:r||0}},
@@ -201,7 +216,8 @@ function az3dBonesNow(){var b=Azu3D.state().bones;return b?{head:!!b.head,body:!
 /* (call 102 a: with the guide's panel at Full the panel covers the tour's figure, so an Expression gesture plays on the panel's own small
    Azu, its avatar in the panel's head: the live canvas moves there while it plays (expAvatarActs), then back. Unity: the same
    RenderTexture shown in the avatar's element, no second camera) */
-function az3dHost(){return ph.querySelector(".azwalker")||ph.querySelector(".azpeek-in")||(expAvatarActs()?expAvatar():null)||ph.querySelector(".mascot")||(gbAzu()?ph.querySelector(".azfab"):null)}
+/* (round P10.11, call 190 a: a story's cameo card carries the guide's figure, .st-guide, in its costume: world/story-show.js) */
+function az3dHost(){return ph.querySelector(".azwalker")||ph.querySelector(".st-guide")||ph.querySelector(".azpeek-in")||(expAvatarActs()?expAvatar():null)||ph.querySelector(".mascot")||(gbAzu()?ph.querySelector(".azfab"):null)}
 /* a host the canvas left shows its own drawing again: the model's still (mascotStill()) */
 function az3dShow(h){h.querySelectorAll(".azstill").forEach(function(x){x.style.display=""})}
 /* the fallback: until the model draws (loading, the self-test, file://, three.js or WebGL failing) every host keeps its still */

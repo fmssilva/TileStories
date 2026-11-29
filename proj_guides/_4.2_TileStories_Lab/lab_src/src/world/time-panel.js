@@ -154,7 +154,7 @@ function vtOverHide(){clearTimeout(ui.vt.overT);ph.querySelectorAll(".vt-over").
 on("route.ended",vtOverHide);
 
 /* ----- the hosts' doors: Explore's route rows, the start balloon, the Mini's Stops ----- */
-on("route.rowTools",function(h,r){return h+compHtml("iconButton",{icon:"clock",size:"s",kind:"plain",aria:TXT("vt_title"),attrs:' data-vtopen="'+esc(r.id)+'"'})});
+on("route.rowTools",function(h,r){if(rtStoryOf(r))return h;return h+compHtml("iconButton",{icon:"clock",size:"s",kind:"plain",aria:TXT("vt_title"),attrs:' data-vtopen="'+esc(r.id)+'"'})});
 /* the first stop's balloon: the finish time and Change the time (the late joiner's place: the visitor's own time) */
 function vtBalloon(){var R=ui.route,w=ui.wt;if(!R||R.phase!=="stop"||R.state.done.length||!rtStopNow()||w&&w.link)return"";var M=vtModel(R.id);if(!M)return"";var s=vtLeftSecs(M);
   return'<small class="wt-ballfar vt-ballt">'+esc(fmt(TXT("vt_time"),fmtNum(vtMin(s)),vtClock(rtNow()+s*1000)))+'</small>'+compHtml("chip",{label:TXT("vt_title"),kind:"suggestion",icon:"clock",attrs:' data-vt="left"'})}

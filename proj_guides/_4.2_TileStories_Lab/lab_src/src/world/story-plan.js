@@ -20,7 +20,7 @@
    beat; a find's time to aim and hold, a cameo's hand-over; Calm's longer pause; text L's characters a caption; the reel's characters a
    beat and beats at Classic (code declarations); Calm's zoom; at most one choice, one cameo and one question a story; the kinds whose
    opening line is said (a legend, an imagined story); the frame round a place's marker (wall units) */
-var STORY_RULES={kinds:["history","legend","curiosity","imagined"],sure:["high","medium","low"],ends:["question","tellback","offer","none"],
+var STORY_RULES={kinds:["history","legend","curiosity","imagined"],sure:["high","medium","low"],ends:["question","tellback","offer","callback","none"],
   lens:["quick","classic","deep"],wps:2.5,pad_s:1.2,find_s:5,cameo_s:1.5,calm_pad_s:1.5,text_l_chars:140,reel_chars:280,classic_max:8,
   calm_zoom:1.5,zoom:3,find_hold_s:1.2,max:{choice:1,cameo:1,question:1},kind_said:["legend","imagined"],marker_r:22,spot_r:12,
   quotes:["sourced","as_said"]};
@@ -63,7 +63,50 @@ D.wall.stories=[
     frame:{place:"ribeira_palace",part:"palace_front"},tags:{len:"deep",aud:["expert"]}}],
   end:{kind:"question",line:TAud({expert:T("A question for you: what did the new houses hide inside their walls?","Uma pergunta para si: o que escondiam as casas novas dentro das paredes?"),fun:T("Tell your grown-up what Pombal said first!","Conta ao teu crescido o que o Pombal disse primeiro!")}),
     fun:"tellback",answer:T("A wooden cage, the gaiola.","Uma gaiola de madeira."),
-    look:TAud({expert:T("And the old palace? It's still right here, in the tiles, as it was.","E o velho paço? Continua aqui mesmo, nos azulejos, tal como era."),fun:T("And the old palace? It's still right here in the tiles. Look up and find it!","E o velho palácio? Continua aqui nos azulejos. Olha lá para cima e encontra-o!")})}}];
+    look:TAud({expert:T("And the old palace? It's still right here, in the tiles, as it was.","E o velho paço? Continua aqui mesmo, nos azulejos, tal como era."),fun:T("And the old palace? It's still right here in the tiles. Look up and find it!","E o velho palácio? Continua aqui nos azulejos. Olha lá para cima e encontra-o!")})}},
+ /* round P10.11 (_4.9 §5.9 S5, P3, F6, F9; _4.5 T7): S5, the story route. Imagined (Tomé is made up, the places real), c. 1700 so he sees
+    the city the wall shows. Its stops are its beats' links (link: the place the beat walks to), never typed: the Tagus (the Arched
+    gate, the first beat's place) → the square (the Twin-tower church's card) → the Ribeira Palace → the bells (the Domed church) →
+    Castle Hill. The captain's cameo (his hat on the guide's head, the man's cameo voice), one dilemma at the square (each branch a beat
+    of its own, then they rejoin), and the end's callback: find Tomé's ship again on the river (Fun: then tell it back) */
+ {id:"s5_ship",name:T("A ship comes in","Chega um navio"),kind:"imagined",sure:"high",
+  sources:[{by:"the wall",title:T("The places, the ships and the bells are the painting's own (c. 1700); Tomé is made up","Os lugares, os navios e os sinos são do próprio painel (c. 1700); o Tomé é inventado"),url:""}],
+  kind_line:TAud({expert:T("Tomé is made up. Everything he sees is real, and still right here in the tiles.","O Tomé é inventado. Tudo o que ele vê é real, e continua aqui mesmo nos azulejos."),
+    fun:T("Tomé is made up, but everything he sees is real, and it's all still here in the tiles!","O Tomé é inventado, mas tudo o que ele vê é verdadeiro, e está tudo aqui nos azulejos!")}),
+  hook:TAud({expert:T("Meet Tomé. He's twelve, and this is his first voyage. Tonight he'll sleep in Lisbon. Shall we follow him?","Conheça o Tomé. Tem doze anos e esta é a sua primeira viagem. Esta noite dorme em Lisboa. Vamos segui-lo?"),
+    fun:T("Meet Tomé! He's twelve, it's his very first voyage, and tonight he sleeps in Lisbon. Shall we follow him?","Este é o Tomé! Tem doze anos, é a primeira viagem dele, e esta noite dorme em Lisboa. Vamos atrás dele?")}),
+  teller:"guide",
+  beats:[
+   {id:"t1",line:TAud({expert:T("About 1700. His ship drops anchor in the Tagus among hundreds of masts: Lisbon is one of the busiest ports in Europe.","Por volta de 1700. O navio dele lança âncora no Tejo, entre centenas de mastros: Lisboa é um dos portos mais movimentados da Europa."),
+      fun:T("His ship drops anchor in the Tagus. He's never seen so many masts!","O navio dele lança âncora no Tejo. Nunca viu tantos mastros!")}),
+    frame:{place:"arched_gate",part:"shape_1"},use:"rp3"},
+   {id:"t2",line:T("Off you go, boy, and don't get lost!","Vai lá, rapaz, e não te percas!"),
+    after:TAud({expert:T("No pressure, then. Ship's boys were sent ashore on errands from their very first day.","Sem pressão, portanto. Os grumetes iam a terra fazer recados logo no primeiro dia."),fun:T("No pressure, then!","Sem pressão, portanto!")}),
+    teller:{who:T("The ship's captain","O capitão do navio"),prop:"captain_hat",voice:"other",cast:"man",quote:"as_said"},frame:{place:"arched_gate",part:"shape_1"},tags:{len:"classic"}},
+   {id:"l1",link:"twin_tower_church",line:TAud({expert:T("Tomé jumps onto the quay and follows the noise along the river, to the great square.","O Tomé salta para o cais e segue o barulho ao longo do rio, até à grande praça."),
+      fun:T("Tomé jumps onto the quay and follows the noise…","O Tomé salta para o cais e vai atrás do barulho…")}),frame:{place:"twin_tower_church",part:"shape_6"}},
+   {id:"t3",line:TAud({expert:T("At the square he stops. Follow the cargo to the palace, or his nose to the market?","Na praça, para. Seguir a carga até ao paço, ou o nariz até ao mercado?"),
+      fun:T("Follow the cargo to the palace, or Tomé's nose to the market? You choose!","Seguir a carga até ao palácio, ou o nariz do Tomé até ao mercado? Escolhe tu!")}),
+    frame:{place:"twin_tower_church",part:"shape_6"},choice:{a:"t3a",b:"t3b",
+      join:TAud({expert:T("Both were real: the king's own warehouses stood right beside the market, and the whole square smelled of pepper and bread.","As duas eram verdade: os armazéns do próprio rei ficavam mesmo ao lado do mercado, e a praça inteira cheirava a pimenta e a pão."),
+        fun:T("And guess what? Both were right here, side by side!","E sabes que mais? As duas coisas estavam mesmo aqui, lado a lado!")})},tags:{len:"classic"}},
+   {id:"t3a",branch:true,pick:T("The cargo","A carga"),line:TAud({expert:T("Sacks of pepper from India, carried straight to the king's own warehouses.","Sacos de pimenta da Índia, levados direitinhos para os armazéns do próprio rei."),
+      fun:T("Sacks of pepper from India, carried to the king's own warehouses!","Sacos de pimenta da Índia, levados para os armazéns do próprio rei!")}),frame:{place:"ribeira_palace",part:"quay"},tags:{len:"classic"}},
+   {id:"t3b",branch:true,pick:T("The market","O mercado"),line:TAud({expert:T("Fish, oranges and bread hot from the oven: the market fed the whole city.","Peixe, laranjas e pão quentinho do forno: o mercado alimentava a cidade inteira."),
+      fun:T("Fish, oranges, bread hot from the oven!","Peixe, laranjas, pão quentinho do forno!")}),frame:{place:"twin_tower_church",part:"shape_6"},use:"sq1",tags:{len:"classic"}},
+   {id:"l2",link:"ribeira_palace",line:TAud({expert:T("Right beside the square stands the biggest house he has ever seen…","Mesmo ao lado da praça ergue-se a maior casa que ele alguma vez viu…"),
+      fun:T("Right beside the square stands the biggest house he's ever seen…","Mesmo ao lado da praça está a maior casa que ele alguma vez viu…")}),frame:{place:"ribeira_palace",part:"palace_front"}},
+   {id:"t4",line:TAud({expert:T("The king lives here, right by the river, where the ships come in: the court watches the trade arrive.","O rei vive aqui, mesmo junto ao rio, onde chegam os navios: a corte vê o comércio chegar."),
+      fun:T("The king lives here, right by the river, where the ships come in!","O rei vive aqui, mesmo junto ao rio, onde chegam os navios!")}),frame:{place:"ribeira_palace",part:"palace"}},
+   {id:"l3",link:"domed_church",line:T("Suddenly: bells. Dozens of them.","De repente: sinos. Dezenas deles."),use:"dc2",tags:{len:"classic"}},
+   {id:"t5",line:TAud({expert:T("Every church in Lisbon is ringing. Tomé counts… and gives up.","Todas as igrejas de Lisboa estão a tocar. O Tomé conta… e desiste."),
+      fun:T("Every church in Lisbon is ringing. Tomé counts… and gives up!","Todas as igrejas de Lisboa estão a tocar. O Tomé conta… e desiste!")}),frame:{place:"domed_church",part:"shape_1"},use:"tw3",tags:{len:"classic"}},
+   {id:"l4",link:"castle_hill",line:T("He climbs. And climbs.","Ele sobe. E sobe."),frame:{place:"castle_hill",part:"shape_1"},tags:{len:"deep"}},
+   {id:"t6",line:TAud({expert:T("From the castle hill he sees all of it at once: the river, the ships, the palace, the roofs. Just as you do now.","Do alto do castelo vê tudo de uma vez: o rio, os navios, o paço, os telhados. Tal como o vê agora."),
+      fun:T("From up on the castle hill he sees everything at once: the river, the ships, the palace, the roofs. Just like you, now!","Lá do alto do castelo vê tudo de uma vez: o rio, os navios, o palácio, os telhados. Tal como tu, agora!")}),frame:{box_cm:{x0:4,y0:30,x1:158,y1:110}},tags:{len:"deep"}}],
+  end:{kind:"callback",line:TAud({expert:T("Remember Tomé's ship? Find it again on the river.","Lembra-se do navio do Tomé? Encontre-o outra vez no rio."),fun:T("Remember Tomé's ship? Find it again on the river!","Lembras-te do navio do Tomé? Encontra-o outra vez no rio!")}),
+    find:{place:"ribeira_palace",part:"river"},hint:TAud({expert:T("Look along the river, where the ships ride at anchor.","Procure ao longo do rio, onde os navios estão ancorados."),fun:T("Look along the river, where the ships are!","Procura ao longo do rio, onde estão os navios!")}),tell:T("Tell your grown-up what Tomé chose at the square!","Conta ao teu crescido o que o Tomé escolheu na praça!"),
+    look:TAud({expert:T("And Tomé's Lisbon? It's still right here, in the tiles.","E a Lisboa do Tomé? Continua aqui mesmo, nos azulejos."),fun:T("And Tomé's Lisbon? It's all still here in the tiles. Look up!","E a Lisboa do Tomé? Está toda aqui nos azulejos. Olha lá para cima!")})}}];
 
 /* ----- the words: a word's cell for a language and an audience (a TAud's "en|fun", else the language's plain word) ----- */
 function storyWord(w,ctx){if(w==null)return"";if(typeof w==="string")return w;ctx=ctx||{};var l=ctx.lang||"en",v=w[l+"|"+(ctx.aud||"expert")];if(v==null||v==="")v=w[l];return v==null?"":String(v)}
@@ -157,19 +200,39 @@ function storyLineS(s,pad){var n=(String(s||"").match(/\S+/g)||[]).length;return
 function storyPlan(story,ctx){ctx=Object.assign({len:"classic",aud:"expert",lang:"en",motion:{},text:"m"},ctx||{});var R=STORY_RULES,mo=ctx.motion||{},form=mo.reduce?"reduced":mo.calm?"calm":"full",
     pad=form==="calm"?R.calm_pad_s:R.pad_s,cap=["l","xl"].indexOf(ctx.text)>=0?R.text_l_chars:R.reel_chars,t=0,dropped=[],out=[];
   var P={id:story.id,name:storyWord(story.name,ctx),kind:story.kind,sure:story.sure,len:ctx.len,aud:ctx.aud,form:form,auto:form!=="calm",zoom_max:form==="calm"?R.calm_zoom:R.zoom,cut:form==="reduced",
-    kind_line:R.kind_said.indexOf(story.kind)>=0?"st_kind_"+story.kind+"_line":"",hook:storyWord(story.hook,ctx)};
-  if(P.kind_line)t+=3;
+    kind_line:R.kind_said.indexOf(story.kind)>=0?"st_kind_"+story.kind+"_line":"",kind_text:storyWord(story.kind_line,ctx),hook:storyWord(story.hook,ctx)};
+  if(P.kind_line)t+=P.kind_text?storyLineS(P.kind_text,pad):3;
   if(P.hook){P.hook_s=storyLineS(P.hook,pad);t+=P.hook_s}
-  (story.beats||[]).forEach(function(b){if(!storyBeatIn(b,ctx)){dropped.push({id:b.id,why:(b.tags||{}).aud&&(b.tags.aud.indexOf(ctx.aud)<0)?"not for "+ctx.aud:"from "+((b.tags||{}).len||"quick")});return}
-    var line=storyBeatLine(b,ctx),after=storyWord(b.after,ctx),cameo=!!(b.teller&&b.teller.who),find=storyFind(b),d=storyLineS(line,pad)+(after?storyLineS(after,0):0)+(cameo?R.cameo_s:0)+(find?R.find_s:0);
-    out.push({id:b.id,i:out.length,line:line,after:after,captions:storyCaptions(line,cap).concat(after?storyCaptions(after,cap):[]),t0:Math.round(t*10)/10,t1:Math.round((t+d)*10)/10,
-      when:storyBeatWhen(b),where:storyBeatWhere(b,story),use:b.use||"",act:b.act||null,moment:b.moment||null,media:b.media||"",disputed:storyOn(b.disputed),find:find,how:storyOn(b.how),
-      cameo:cameo?{who:storyWord(b.teller.who,ctx),prop:b.teller.prop||"",quote:b.teller.quote||"",source:b.teller.source||""}:null});t+=d});
-  // the end: Quick ends without a question (only an offer stays); Fun's question is its tell it back
-  var E=story.end||{kind:"none"},ek=E.kind||"none";if(ctx.len==="quick"&&ek!=="offer")ek="none";if(ek==="question"&&ctx.aud==="fun"&&E.fun)ek=E.fun;
+  // a beat planned: its words, its seconds (d), its When, Where and What, its cameo (and its voice's recipe), the stop it walks to (link)
+  var mk=function(b){var line=storyBeatLine(b,ctx),after=storyWord(b.after,ctx),cameo=!!(b.teller&&b.teller.who),find=storyFind(b),d=storyLineS(line,pad)+(after?storyLineS(after,0):0)+(cameo?R.cameo_s:0)+(find?R.find_s:0);
+    return{id:b.id,line:line,after:after,captions:storyCaptions(line,cap).concat(after?storyCaptions(after,cap):[]),d:d,
+      when:storyBeatWhen(b),where:storyBeatWhere(b,story),use:b.use||"",act:b.act||null,moment:b.moment||null,media:b.media||"",disputed:storyOn(b.disputed),find:find,how:storyOn(b.how),link:b.link||"",
+      cameo:cameo?{who:storyWord(b.teller.who,ctx),prop:b.teller.prop||"",quote:b.teller.quote||"",source:b.teller.source||"",recipe:storyCameoRecipe(b.teller)}:null}};
+  var br=storyBranchIds(story);
+  (story.beats||[]).forEach(function(b){if(br[b.id])return;if(!storyBeatIn(b,ctx)){dropped.push({id:b.id,why:(b.tags||{}).aud&&(b.tags.aud.indexOf(ctx.aud)<0)?"not for "+ctx.aud:"from "+((b.tags||{}).len||"quick")});return}
+    var x=mk(b),d=x.d;delete x.d;x.i=out.length;
+    // the one dilemma (F9): its two branches planned with it (a tap picks one, it plays at once), then the paths rejoin with its join line
+    if(b.choice){var A=storyBeatById(story,b.choice.a),B=storyBeatById(story,b.choice.b);if(A&&B){var a=mk(A),c=mk(B),j=storyWord(b.choice.join,ctx);a.pick=storyWord(A.pick,ctx);c.pick=storyWord(B.pick,ctx);
+      x.choice={a:a,b:c,join:j};d+=Math.max(a.d,c.d)+(j?storyLineS(j,pad):0)+R.find_s}}
+    x.t0=Math.round(t*10)/10;x.t1=Math.round((t+d)*10)/10;out.push(x);t+=d});
+  // the stops the plan walks (a story route's: storyStops), each beat's stop
+  P.stops=storyStops(out);var k=-1;out.forEach(function(x){var s=x.link||(k<0&&x.where?x.where.place:"");if(s&&P.stops.indexOf(s)>k)k=P.stops.indexOf(s);x.stop=Math.max(0,k)});
+  // the end: Quick ends without a question (an offer and a callback stay); Fun's question is its tell it back; a callback is a find of an
+  // earlier beat's thing (the ship on the river) and, for Fun, the tell it back after it
+  var E=story.end||{kind:"none"},ek=E.kind||"none";if(ctx.len==="quick"&&ek!=="offer"&&ek!=="callback")ek="none";if(ek==="question"&&ctx.aud==="fun"&&E.fun)ek=E.fun;
   P.end={kind:ek,line:ek==="none"?"":storyWord(E.line,ctx),answer:ek==="question"?storyWord(E.answer,ctx):"",offer:ek==="offer"?(E.offer||null):null};if(P.end.line)t+=storyLineS(P.end.line,pad);
+  if(ek==="callback"){P.end.find=storyBeatWhere({id:"end",frame:E.find||{}},story);P.end.tell=ctx.aud==="fun"?storyWord(E.tell,ctx):"";t+=R.find_s+(P.end.tell?storyLineS(P.end.tell,pad):0)}
   P.look=storyWord(E.look,ctx);if(P.look)t+=storyLineS(P.look,pad);
   P.beats=out;P.dropped=dropped;P.len_s=Math.round(t*10)/10;return P}
+/* the beats a choice plays (they are told only through it) */
+function storyBranchIds(story){var o={};(story&&story.beats||[]).forEach(function(b){if(b.choice){o[b.choice.a]=1;o[b.choice.b]=1}});return o}
+function storyBeatById(story,id){return(story&&story.beats||[]).filter(function(b){return b.id===id})[0]||null}
+/* a cameo's voice (Q5): "other" is the voice set's other voice: a woman's cameo Sonia · Raquel, a man's Ryan · Duarte lowered
+   (services/voice.js VOICE_RECIPES cameo_woman, cameo_man); none: the guide's own voice */
+function storyCameoRecipe(t){return t&&t.who&&t.voice==="other"?(t.cast==="woman"?"cameo_woman":"cameo_man"):""}
+/* the stops a planned story walks (P3: a story route's stops are its beats' links, never typed): the first beat's place, then each link's
+   place in turn, each once */
+function storyStops(beats){var out=[];(beats||[]).forEach(function(b,i){var s=b.link||(!out.length&&b.where?b.where.place:"");if(s&&out.indexOf(s)<0)out.push(s)});return out}
 
 /* ----- the reach (derived, never typed: _4.9 §5.4) ----- */
 /* every surface a story is reached from: the cards of its places, Experiences › 6.4 (a 6.4 story, or a card's in Automatic), the scene or
@@ -198,7 +261,9 @@ function storyProblems(list){var out=[],R=STORY_RULES;(list||storyList()).forEac
     if(b.when&&b.when.stop&&stopIndex("years",b.when.stop)<0)out.push(nm+": beat "+b.id+"'s When names no stop of the wall's time ("+b.when.stop+")");
     if(b.teller&&b.teller.who&&R.quotes.indexOf(b.teller.quote)<0)out.push(nm+": beat "+b.id+"'s cameo is not labelled (a sourced quote, or \"as he might have said\")");
     if(b.teller&&b.teller.who&&b.teller.quote==="sourced"&&!b.teller.source)out.push(nm+": beat "+b.id+"'s cameo is called sourced but names no source");
-    if(b.act){var sc=(D.wall.scenes||[]).filter(function(x){return x.id===b.act.scene})[0];if(!sc||!actOf(sc,b.act.key))out.push(nm+": beat "+b.id+" uses an act that is not there ("+b.act.scene+" "+b.act.key+")")}});
+    if(b.act){var sc=(D.wall.scenes||[]).filter(function(x){return x.id===b.act.scene})[0];if(!sc||!actOf(sc,b.act.key))out.push(nm+": beat "+b.id+" uses an act that is not there ("+b.act.scene+" "+b.act.key+")")}
+    if(b.link&&!placeById(b.link))out.push(nm+": beat "+b.id+"'s link names no place of the wall ("+b.link+")");
+    if(b.choice&&!(storyBeatById(s,b.choice.a)&&storyBeatById(s,b.choice.b)))out.push(nm+": beat "+b.id+"'s choice names a branch that is not one of its beats")});
   if((s.end||{}).kind==="question")n.question++;
   Object.keys(R.max).forEach(function(k){if(n[k]>R.max[k])out.push(nm+": "+n[k]+" "+k+"s (at most "+R.max[k]+" a story)")})});
   return out}

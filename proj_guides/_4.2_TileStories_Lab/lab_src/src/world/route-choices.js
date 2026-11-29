@@ -108,7 +108,7 @@ rowDemos({"D.wall.routeRules.atStop":{wall:true,wait:0,act:function(){rtStart("w
 
 /* ----- the voice registry: the lines of this round (the choices and Ask with each next place, Skip and Later for each place, the
    time-short offer with each place for a plan of 3, 4 and 5 minutes (round P10.4, call 129 b), End here, a crowd's three answers for each place) ----- */
-on("voice.lines",function(V){D.wall.routes.forEach(function(r){var stops=rtStops(r).map(function(s){return s.place}),nm=L(r.name),O="world/route-choices";V.auds(function(a){var who=AUDN[a]||a,at=" ("+who+")";
+on("voice.lines",function(V){D.wall.routes.forEach(function(r){if(rtStoryOf(r))return;var stops=rtStops(r).map(function(s){return s.place}),nm=L(r.name),O="world/route-choices";V.auds(function(a){var who=AUDN[a]||a,at=" ("+who+")";
   stops.forEach(function(id){var n=rtName(id);V.add(O,"Routes · "+nm+" · the choices, next "+n+at,rtFill(TXT("rt_choose"),[n]));V.add(O,"Routes · "+nm+" · Ask, next "+n+at,rtFill(TXT("rt_ask"),[n]));
     V.add(O,"Routes · "+nm+" · Skip "+n+"?"+at,rtFill(TXT("rt_skip_q"),[n]));V.add(O,"Routes · "+nm+" · Later on the way: "+n+at,rtFill(TXT("rt_later_near"),[n]));V.add(O,"Routes · "+nm+" · Later at the end: "+n+at,rtFill(TXT("rt_later_end"),[n]));
     V.add(O,"Routes · "+nm+" · busy, on the picture: "+n+at,rtFill(TXT("rt_busy_picture"),[n]));V.add(O,"Routes · "+nm+" · busy, wait: "+n+at,rtFill(TXT("rt_busy_wait"),[n]));

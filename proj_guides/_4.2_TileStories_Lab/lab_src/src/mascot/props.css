@@ -1,0 +1,6 @@
+/* The mascot's props (mascot/props.js, round P10.11, call 190 a): the drawn sprite on a guide host that shows the model's still picture
+   (the live 3D model wears its own prop on the head bone and drops it on; the sprite appears). The Editor's prop list
+   (Guide › 7.1 › Look › Props) is in mascot/azu3d.css's Lab-only region. Unity: MascotProp's sprite on the 2D surfaces. */
+.azwalker,.mascot,.azfab,.st-guide,.azpeek-in{--az-prop-top:-14%}
+.az-prop{position:absolute;left:50%;top:var(--az-prop-top);width:64%;translate:-50% 0;z-index:2;pointer-events:none;line-height:0}
+.az-prop svg{display:block;width:100%;height:auto}

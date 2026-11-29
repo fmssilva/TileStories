@@ -19,12 +19,13 @@
 ["st_kind_history","st_kind_legend","st_kind_curiosity","st_kind_imagined","st_kind_legend_line","st_kind_imagined_line","st_people_say","st_people_say_line","st_as_said",
  "st_sure_high","st_sure_medium","st_sure_low","st_sources","st_watch","st_onwall","st_next","st_look_line","st_another","st_another_line","st_back","st_menu",
  "st_finale","st_offer","st_offer_yes","st_fill_yes","st_added","st_answer","st_find_tap","st_find_hint","st_find_show"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
-["name","hook","beats.*.line","beats.*.after","end.line","end.answer","end.look"].forEach(function(f){scopeDeclare("D.wall.stories.*."+f,"words")});
+["name","hook","kind_line","beats.*.line","beats.*.after","beats.*.pick","beats.*.choice.join","end.line","end.answer","end.look","end.tell","end.hint"].forEach(function(f){scopeDeclare("D.wall.stories.*."+f,"words")});
 /* the host's rules (code): a glide between two frames (s); the drift over a beat (Ken Burns, full form only); the frame round a beat's box;
    the detail lifted above the caption (the frame's share); a find's wider frame (the visitor looks for it);
    the find's ladder (s); an offer's fold (s); a place held in view this long before the guide offers its story (s); the reel's frame; the
-   pause between two steps (s); the answer shown (s); the app's addition shown (s) */
-var ST_RULES={glide_s:1.3,drift:0.07,margin:1.7,lift:0.12,find_margin:2,hint_s:6,show_s:12,fold_s:8,held_s:12,ratio:16/9,gap_s:0.5,answer_s:2.5,added_s:4};
+   pause between two steps (s); the answer shown (s); the app's addition shown (s); round P10.11: a dilemma's wait before the first
+   branch plays by itself (s); a link's marker pulse (s, none at Calm or Reduce Motion); the guide's size on the wall (pt) */
+var ST_RULES={glide_s:1.3,drift:0.07,margin:1.7,lift:0.12,find_margin:2,hint_s:6,show_s:12,fold_s:8,held_s:12,ratio:16/9,gap_s:0.5,answer_s:2.5,added_s:4,choice_s:12,pulse_s:1.2,guide_pt:64};
 var ST={el:{},raf:0,held:{id:"",t0:0},iv:0};
 G.story=null;G.storyLast=null;G.storyHeard=G.storyHeard||[];
 /* the visitor's options for a plan */
@@ -37,33 +38,55 @@ function stWayDefault(){if(!cameraOn())return"film";return sgMem().showWay==="fi
 function storyPlay(id,o){o=o||{};var sto=storyOf(id);if(!sto)return false;if(G.story)storyEnd("another story");if(G.on)stopTour();if(G.scene)sceneEnd("aborted");if(ui.tc)tcHide();if(ui.city&&ui.city.on)mlClose();
   if(ui.view!=="main"||ui.stop!=="closed")goScreen("main",{stop:"closed"});
   var way=o.way==="film"||o.way==="wall"?o.way:stWayDefault(),plan=storyPlan(sto,stCtx());
-  var s=G.story={id:id,sto:sto,plan:plan,way:way,by:o.by||"visitor",step:-1,steps:stSteps(plan),tok:0,log:[],seen:[],lit:null,litT0:0,fr:null,pose:null,cap:null,word:0,said:[],taps:0,find:null,offer:null};
+  var s=G.story={id:id,sto:sto,plan:plan,way:way,by:o.by||"visitor",route:o.route||"",step:-1,steps:stSteps(plan),tok:0,log:[],seen:[],lit:null,litT0:0,fr:null,pose:null,cap:null,word:0,said:[],taps:0,find:null,offer:null,stop:-1,linking:null,choosing:null,chose:null};
   if(way==="film"){s.pose={x:ui.camX,y:ui.camY,z:ui.camZoom,yaw:ui.camYaw,pitch:ui.camPitch,roll:ui.camRoll};ph.classList.add("st-filming")}
-  stLog(s,"start",way+" · "+plan.len+" · "+plan.aud+" · "+plan.form);emit("story.started",s);stLoop();stGo(0);return true}
+  stLog(s,"start",way+" · "+plan.len+" · "+plan.aud+" · "+plan.form+(o.stop?" · from stop "+(o.stop+1):""));emit("story.started",s);stLoop();stGo(stStepOfStop(s,o.stop||0));return true}
+/* round P10.11: a story route continued at its cut stop: the first step of that stop's first beat (its kind line and hook were heard) */
+function stStepOfStop(s,k){if(!k)return 0;for(var j=0;j<s.steps.length;j++){var st=s.steps[j];if(st.i!=null&&(s.plan.beats[st.i].stop||0)>=k)return j}return 0}
 /* the steps a plan plays: its kind's line (a legend, an imagined story), its hook, each beat (a find first where it has one), its end, Look up */
 function stSteps(p){var out=[];if(p.kind_line)out.push({k:"kind"});if(p.hook)out.push({k:"hook"});p.beats.forEach(function(b,i){if(b.find)out.push({k:"find",i:i});out.push({k:"beat",i:i})});
   if(p.end&&p.end.kind!=="none")out.push({k:"end"});out.push({k:"look"});return out}
 function stLog(s,what,why){s.log.push({what:what,why:why||"",at:performance.now()})}
 /* go to step j: each step says its words, then moves on (the reel at Calm waits for a tap); a newer step drops an older step's callback */
-function stGo(j){var s=G.story;if(!s)return;stopSpeech();s.step=j;var st=s.steps[j];if(!st){storyEnd("its end");return}var tok=++s.tok,P=s.plan,
+function stGo(j){var s=G.story;if(!s)return;stopSpeech();if(G.azProp&&G.azProp.by==="story")azPropOff();s.choosing=null;s.choiceGo=null;s.step=j;var st=s.steps[j];if(!st){storyEnd("its end");return}var tok=++s.tok,P=s.plan,
     next=function(){if(G.story===s&&s.tok===tok)stGo(j+1)},after=function(){if(G.story!==s||s.tok!==tok)return;if(s.way==="film"&&!P.auto&&st.k==="beat")return;setTimeout(next,ST_RULES.gap_s*1000)};
   s.word=0;stLog(s,st.k,st.i!=null?P.beats[st.i].id:"");
-  if(st.k==="kind"){stCap(s,{text:TXT(P.kind_line)});stSay(s,TXT(P.kind_line),after);return}
+  if(st.k==="kind"){var kt=P.kind_text||TXT(P.kind_line);stCap(s,{text:kt});stSay(s,kt,after);return}
   if(st.k==="hook"){var b0=P.beats[0];if(b0&&b0.where&&!b0.find)stLight(s,b0.where.box,b0.where.place,true);stCap(s,{text:P.hook,hook:true});stSay(s,P.hook,after);return}
   if(st.k==="find"){stFind(s,P.beats[st.i],next);return}
   if(st.k==="beat"){stBeat(s,P.beats[st.i],after);return}
   if(st.k==="end"){stEnd(s,after,next);return}
   if(st.k==="look"){stLook(s);return}}
 /* the guide says a line (its words follow in the caption), then cb */
-function stSay(s,text,cb){if(!text){if(cb)cb();return}s.said.push(text);say(text,function(i){s.word=i;stCapWord(s)},function(){if(cb)cb()})}
+function stSay(s,text,cb,recipe){if(!text){if(cb)cb();return}s.said.push(text);say(text,function(i){s.word=i;stCapWord(s)},function(){if(cb)cb()},recipe?{recipe:recipe}:undefined)}
 /* a beat: its When on the wall's clock, its target lit, its use (or the show's part) fired, the guide pointing, its line (and a cameo's,
    then the guide's after it), "people say" said once a story before its first disputed beat (a cameo's own after-line says it already) */
 function stBeat(s,b,after){s.seen.push(b.id);if(b.when)stWhen(s,b.when);if(b.where)stLight(s,b.where.box,b.where.place,true);
+  // round P10.11: the stop this beat plays at (a story route's place kept for Continue); a link beat (T4) walks the guide along the ledge
+  // to its stop, the stop's marker pulsing
+  if(b.stop!=null&&b.stop!==s.stop){s.stop=b.stop;emit("story.stop",s,b.stop)}s.linking=b.link||null;
   if(b.use)lifeFire(b.use,"a story's beat");if(b.moment){var m=momentById(b.moment.id),st=m&&(m.stills||[]).filter(function(x){return x.key===b.moment.part})[0];if(st)st.uses.forEach(function(u){lifeFire(u,"a story's beat")})}
   if(s.way==="wall")gesturePlay("point",{why:"a story's beat: "+b.id});
   var pre=b.disputed&&!b.cameo&&!s.peopleSaid?TXT("st_people_say_line"):"";if(pre)s.peopleSaid=true;
-  var line=function(){stCap(s,{beat:b,text:b.line});stSay(s,b.line,function(){if(G.story!==s)return;if(b.after){stCap(s,{beat:b,text:b.after,after:true});stSay(s,b.after,after)}else after()})};
+  // a cameo (F6, call 190 a): the guide wears its prop while the cameo speaks, in the cameo's voice (its recipe), and takes it off for its own
+  // line after; a dilemma (F9) asks, then waits for the visitor's pick
+  var done=b.choice?function(){if(G.story!==s||s.choiceDone)return;s.choiceDone=true;s.choiceGo=null;stChoice(s,b,after)}:after;if(b.choice){s.choiceDone=false;s.choiceGo=done}
+  var line=function(){if(b.cameo&&b.cameo.prop)azPropWear(b.cameo.prop,"story");stCap(s,{beat:b,text:b.line});stSay(s,b.line,function(){if(G.story!==s)return;
+    if(b.after){if(G.azProp&&G.azProp.by==="story")azPropOff();stCap(s,{beat:b,text:b.after,after:true});stSay(s,b.after,done)}else done()},b.cameo&&b.cameo.recipe)};
   if(pre){stCap(s,{beat:b,text:pre,pre:true});stSay(s,pre,function(){if(G.story===s)line()})}else line()}
+/* the one dilemma (F9): its two branches as chips; a pick plays its branch at once, then the join line (what was real), then the story goes
+   on; with no pick its first branch plays after ST_RULES.choice_s */
+function stChoice(s,b,after){s.choosing={b:b,t0:performance.now(),after:after};stCap(s,{beat:b,text:b.line});clearTimeout(s.choiceT);
+  s.choiceT=setTimeout(function(){if(G.story===s&&s.choosing&&s.choosing.b===b)stPick(s,"a","waited")},ST_RULES.choice_s*1000)}
+function stPick(s,k,how){var c=s.choosing;if(!c||!c.b.choice[k])return;clearTimeout(s.choiceT);s.choosing=null;var x=Object.assign({},c.b.choice[k],{stop:c.b.stop});s.chose={beat:c.b.id,pick:k,id:x.id,how:how};stLog(s,"chose",k+" "+x.id+" ("+how+")");emit("story.chose",s.chose);
+  stopSpeech();stBeat(s,x,function(){if(G.story!==s)return;var j=c.b.choice.join;if(!j){c.after();return}stCap(s,{beat:c.b,text:j});stSay(s,j,c.after)})}
+/* the guide on the wall for a story that walks (its plan has stops): on the ledge by its stop, walking to the next at a link beat (T4;
+   mascot/walk.js azWallStand: Reduce Motion and Calm's travel, he appears there); the figure by the guide button steps aside meanwhile.
+   Mascot Off: none */
+function stGuideTick(s){var on=s.way==="wall"&&!s.looking&&!s.done&&s.plan.stops&&s.plan.stops.length>1&&guideSetting("mascot")!==false;ph.classList.toggle("st-walking",!!on);
+  if(!on){if(s.walker){azWallOff();s.walker=false}return}var id=s.linking||s.plan.stops[Math.max(0,s.stop)],p=placeById(id);if(!p)return;
+  var P=worldToScreen(p.pos.x,p.pos.y),W=ph.offsetWidth,H=ph.offsetHeight,g=typeof wtAzuSize==="function"?wtAzuSize():ST_RULES.guide_pt,to={x:Math.max(g/2+8,Math.min(W-g/2-8,P.behind?W/2:P.x)),y:Math.max(g*2,Math.min(H*0.55,P.behind?H/2:P.y+g*0.4))},first=!s.walker;
+  s.walker=true;azWallStand(to,g,first,null,!first)}
 /* the When of a beat (B1): the years sweep to its stop (Reduce Motion: a cut), then its zoom stop (the scene's still); none: a zoom open closes */
 function stWhen(s,w){var TS=timeState(),z=function(){if(w.zoom)setZoom(w.zoom.id,w.zoom.v,"story");else if(timeState().zoom)setZoom(null,0,"story")};
   if(TS.zoom&&(!w.zoom||TS.zoom.id!==w.zoom.id))setZoom(null,0,"story");if(Math.abs(TS.years-w.v)<0.01){z();return}
@@ -71,7 +94,8 @@ function stWhen(s,w){var TS=timeState(),z=function(){if(w.zoom)setZoom(w.zoom.id
 /* a beat's target lit (the tour's spotlight, world.told), the film framing it */
 function stLight(s,box,place,frame){s.lit={box:box,place:place};s.litT0=performance.now();if(s.way==="film"&&frame!==false)stFrame(s,box);worldKick()}
 on("world.placeTime",function(p){var s=G.story;if(s&&s.way==="film"&&!s.looking&&(!s.lit||s.lit.place!==p.id))return{a:0}});
-on("world.told",function(){var s=G.story;if(!s||!s.lit||s.done)return;var k=Math.min(1,(performance.now()-s.litT0)/400);return{id:s.lit.place||"",box:s.lit.box,k:k,dim:true}});
+on("world.told",function(){var s=G.story;if(!s||!s.lit||s.done)return;var now=performance.now(),k=Math.min(1,(now-s.litT0)/400);
+  if(s.linking&&motionOf("ambient loop")==="play"&&!motionCalm())k*=0.72+0.28*Math.cos((now-s.litT0)/1000*2*Math.PI/ST_RULES.pulse_s);return{id:s.lit.place||"",box:s.lit.box,k:k,dim:true}});
 
 /* ----- the film's frame: upright 9:16, the beat's detail, a glide by pan and zoom ----- */
 /* the frame {cx, cy, span} that holds a box in the 9:16 frame, no closer than the plan's zoom allows */
@@ -85,7 +109,7 @@ function stLoop(){if(ST.raf)return;(function f(){ST.raf=0;var s=G.story;if(!s){s
     wchFilmPut({cx:A.cx+(B.cx-A.cx)*e,cy:A.cy+(B.cy-A.cy)*e,span:(A.span+(B.span-A.span)*e)*d})}
   if(s.lit&&(s.way==="wall"||s.looking)){var b=s.lit.box,P=worldToScreen((b.x0+b.x1)/2,(b.y0+b.y1)/2),W=ph.offsetWidth,H=ph.offsetHeight,mid=!P.behind&&Math.abs(P.x-W/2)<W*0.3&&Math.abs(P.y-H/2)<H*0.3;
     aimTargetAt(P,false);s.aimOn=mid}else aimTargetClear();
-  if(s.find)stFindTick(s,now);
+  if(s.find)stFindTick(s,now);stGuideTick(s);
   if(s.way==="film"&&!s.looking)stSegs(s,now);
   ST.raf=requestAnimationFrame(f)})()}
 function stClearAll(){Object.keys(ST.el).forEach(function(k){if(ST.el[k])ST.el[k].remove();ST.el[k]=null});aimTargetClear();ph.classList.remove("st-filming")}
@@ -100,10 +124,10 @@ function stBig(){return["l","xl"].indexOf(profileNow().text)>=0}
 function stCap(s,o){s.cap=o;s.word=0;s.capPages=storyCaptions(o.text||"",stBig()?STORY_RULES.text_l_chars:STORY_RULES.reel_chars);stCapDraw(s)}
 function stCapWord(s){if(s.capPages&&s.capPages.length>1)stCapDraw(s)}
 function stCapDraw(s){var o=s.cap||{},b=o.beat,P=s.plan,film=s.way==="film"&&!s.looking,pg=s.capPages||[],n=0,k=0;pg.some(function(c,i){n+=(c.match(/\S+/g)||[]).length;k=i;return s.word<n});
-  var cam=b&&b.cameo&&!o.after&&!o.pre?'<div class="st-cameo">'+(b.cameo.prop==="wig"?'<span class="st-prop" aria-hidden="true">'+ST_WIG+'</span>':"")+'<b>'+esc(b.cameo.who)+'</b><i>'+esc(b.cameo.quote==="as_said"?TXT("st_as_said"):b.cameo.source)+'</i></div>':"",
+  var cam=b&&b.cameo&&!o.after&&!o.pre?'<div class="st-cameo">'+(b.cameo.prop?'<span class="st-guide" aria-hidden="true">'+mascotStill()+'</span>':"")+'<span class="st-cameo__who"><b>'+esc(b.cameo.who)+'</b><i>'+esc(b.cameo.quote==="as_said"?TXT("st_as_said"):b.cameo.source)+'</i></span></div>':"",
     tags=(b&&b.disputed?compHtml("badge",{text:TXT("st_people_say"),tone:"soft"}):"")+(s.added&&s.addedOn?compHtml("badge",{text:TXT("st_added"),tone:"soft"}):""),
     ch=function(w,k,ic,x){return compHtml("chip",{label:TXT(w),icon:ic,kind:"suggestion",attrs:' data-st="'+k+'"'+(x||"")})},
-    acts=s.looking?(s.other?ch("st_another","another","bookOpen",' data-story="'+esc(s.other)+'"'):"")+ch("st_back","back","scan"):s.offer?ch("st_fill_yes","yes","sparkles")+ch("ws_not_now","no"):
+    acts=s.choosing&&s.choosing.b===b?compHtml("chip",{label:b.choice.a.pick,icon:"next",kind:"suggestion",attrs:' data-st="pick" data-pick="a"'})+compHtml("chip",{label:b.choice.b.pick,icon:"next",kind:"suggestion",attrs:' data-st="pick" data-pick="b"'}):s.looking?(s.other?ch("st_another","another","bookOpen",' data-story="'+esc(s.other)+'"'):"")+ch("st_back","back","scan"):s.offer?ch("st_fill_yes","yes","sparkles")+ch("ws_not_now","no"):
       film?"":ch("st_next","next","next")+compHtml("iconButton",{icon:"close",size:"s",aria:TXT("close"),attrs:' data-st="stop"'}),
     who='<span class="st-cap__who">'+esc(b&&b.cameo&&!o.after&&!o.pre?b.cameo.who:mascotName())+'</span>';
   var html='<div class="st-cap__top">'+stKindHtml(s)+tags+(film?"":'<span class="st-cap__name">'+esc(P.name||"")+'</span>')+'</div>'+cam+'<p class="st-cap__line">'+who+esc(pg[k]||o.text||"")+'</p>'+(o.hint?'<p class="st-cap__hint">'+esc(o.hint)+'</p>':"")+
@@ -123,9 +147,9 @@ function stSegs(s,now){var e=ST.el.reel;if(!e)return;var st=s.steps[s.step]||{},
   [].forEach.call(segs,function(x,i){var v=i<cur?1:i>cur?0:Math.min(1,(now-(s.beatT0||now))/Math.max(1,d));x.style.setProperty("--st-k",v.toFixed(3))})}
 
 /* ----- the find: aim and hold (the film: a tap on the picture), its ladder ----- */
-function stFind(s,b,next){var f=b.find,w=b.where;s.find={b:b,t0:performance.now(),held:0,said:0,done:false,next:next,box:w&&w.box,hint:f.hint?storyWord(f.hint,stCtx()):TXT("st_find_hint")};
+function stFind(s,b,next,text){var f=b.find,w=b.where;s.find={b:b,t0:performance.now(),held:0,said:0,done:false,next:next,box:w&&w.box,hint:f.hint?storyWord(f.hint,stCtx()):TXT("st_find_hint")};
   // the hook asked the question; the target waits unlit until it is found, or shown
-  s.lit=null;if(s.way==="film"&&F0box(s))stFrame(s,F0box(s));stCap(s,{text:s.plan.hook,hook:true,hint:s.way==="film"?TXT("st_find_tap"):""})}
+  s.lit=null;if(s.way==="film"&&F0box(s))stFrame(s,F0box(s));stCap(s,{text:text||s.plan.hook,hook:true,hint:s.way==="film"?TXT("st_find_tap"):""})}
 /* the find's box grown by its margin (the film frames it wide, so the visitor still has to look) */
 function F0box(s){var b=s.find&&s.find.box;if(!b)return null;var m=ST_RULES.find_margin,cx=(b.x0+b.x1)/2,cy=(b.y0+b.y1)/2,w=(b.x1-b.x0)*m/2,h=(b.y1-b.y0)*m/2;return{x0:cx-w,y0:cy-h,x1:cx+w,y1:cy+h}}
 function stFindTick(s,now){var F=s.find;if(!F||F.done||!F.box)return;var t=(now-F.t0)/1000,b=F.box;
@@ -137,6 +161,9 @@ function stFound(s,how){var F=s.find;if(!F||F.done)return;F.done=true;F.how=how;
 
 /* ----- the end and Look up ----- */
 function stEnd(s,after,next){var E=s.plan.end;stCap(s,{text:E.line});
+  // round P10.11: a callback finds an earlier beat's thing again (S5: Tomé's ship on the river), then Fun tells it back
+  if(E.kind==="callback"){var tell=function(){if(G.story!==s)return;if(E.tell){stCap(s,{text:E.tell});stSay(s,E.tell,after)}else after()};
+    stSay(s,E.line,function(){if(G.story!==s)return;if(!E.find){tell();return}stFind(s,{id:"end",find:{part:"end",hint:s.sto.end&&s.sto.end.hint},where:E.find},tell,E.line)});return}
   if(E.kind==="offer"){stSay(s,E.line,function(){if(G.story!==s)return;s.offer={t0:performance.now()};stOfferChips(s,next)});return}
   stSay(s,E.line,function(){if(G.story!==s)return;if(E.kind==="question"&&E.answer){stCap(s,{text:TXT("st_answer")+": "+E.answer});setTimeout(after,ST_RULES.answer_s*1000)}else after()})}
 /* the end's offer: Yes (its use plays, labelled the app's addition) · Not now; it folds by itself */
@@ -155,10 +182,10 @@ function stLook(s){var P=s.plan,last=P.beats.filter(function(b){return b.where})
 function stAnother(s){var last=s.plan.beats.filter(function(b){return b.where&&b.where.place}).slice(-1)[0],pid=last&&last.where.place;if(!pid)return"";
   var o=storyList().filter(function(x){return x.id!==s.id&&storyPlaces(x).indexOf(pid)>=0})[0];return o?o.id:""}
 /* the story ends (its end, Back to the wall, ×, another story): the wall home, its time home, the camera given back */
-function storyEnd(why){var s=G.story;if(!s)return;G.story=null;s.done=true;stopSpeech();clearTimeout(s.offerT);if(s.pose&&!s.looking){var q=s.pose;ui.camX=q.x;ui.camY=q.y;ui.camZoom=q.z;camTurn(q.yaw,q.pitch,q.roll)}
+function storyEnd(why){var s=G.story;if(!s)return;G.story=null;s.done=true;stopSpeech();clearTimeout(s.offerT);clearTimeout(s.choiceT);if(G.azProp&&G.azProp.by==="story")azPropOff();if(s.walker){azWallOff();s.walker=false}ph.classList.remove("st-walking");if(s.pose&&!s.looking){var q=s.pose;ui.camX=q.x;ui.camY=q.y;ui.camZoom=q.z;camTurn(q.yaw,q.pitch,q.roll)}
   if(timeState().zoom)setZoom(null,0,"story");if(timeAway())timeHome("story");stClearAll();stLog(s,"end",why);
   G.storyLast={id:s.id,way:s.way,plan:{len:s.plan.len,aud:s.plan.aud,form:s.plan.form,kind:s.plan.kind,beats:s.plan.beats.map(function(b){return b.id}),len_s:s.plan.len_s},seen:s.seen,said:s.said,
-    log:s.log.map(function(x){return x.what+(x.why?" "+x.why:"")}),found:s.found||"",added:s.added||"",other:s.other||"",why:why};
+    log:s.log.map(function(x){return x.what+(x.why?" "+x.why:"")}),found:s.found||"",added:s.added||"",other:s.other||"",why:why,route:s.route||"",stop:s.stop,stops:s.plan.stops||[],chose:s.chose};
   emit("story.ended",G.storyLast);camPaint();camLayer();worldKick()}
 
 /* ----- the taps: the reel moves forward (the tap always wins), Next, ×, the end's chips, the find's tap ----- */
@@ -168,9 +195,12 @@ ph.addEventListener("click",function(e){var s=G.story,t=e.target.closest&&e.targ
   if(k==="stop"||k==="back"){storyEnd(k==="back"?"back to the wall":"stopped");return}
   if(k==="another"){storyPlay(t.dataset.story,{way:s.way,by:"another story"});return}
   if(k==="yes"||k==="no"){if(s.offer)stOfferAnswer(s,k==="yes");return}
+  if(k==="pick"){if(s.choosing)stPick(s,t.dataset.pick,"tapped");return}
+  // Next during the dilemma's question goes to its two picks (a dilemma is never skipped)
+  if(s.choiceGo&&!s.choiceDone){stLog(s,"tap","to the dilemma");stopSpeech();s.choiceGo();return}
   if(s.find&&s.way==="film"){var b=s.find.box,r=ph.getBoundingClientRect(),q=r.width/ph.offsetWidth,W=worldFromScreen((e.clientX-r.left)/q,(e.clientY-r.top)/q),m=8;
     if(W.x>=b.x0-m&&W.x<=b.x1+m&&W.y>=b.y0-m&&W.y<=b.y1+m)stFound(s,"tapped");return}
-  if(k==="next"||!k){var st=s.steps[s.step];if(!st||st.k==="look"||s.offer)return;stLog(s,"tap","forward");stGo(s.step+1)}},true);
+  if(k==="next"||!k){var st=s.steps[s.step];if(!st||st.k==="look"||s.offer||s.choosing)return;stLog(s,"tap","forward");stGo(s.step+1)}},true);
 /* How we know (the kind label's tap): the kind and how sure, the sources, "people say" and a cameo's label */
 function stHow(id){var sto=storyOf(id);if(!sto)return;var c=stCtx(),P=storyPlan(sto,c),src=(sto.sources||[]).map(function(x){return'<li><b>'+esc(x.by)+'</b> · '+esc(storyWord(x.title,c))+'</li>'}).join("");
   var e=stDraw("how","st-how",'<div class="st-how__head"><b>'+esc(TXT("howknow_title"))+'</b>'+compHtml("iconButton",{icon:"close",size:"s",aria:TXT("close"),attrs:' data-sthow="close"'})+'</div>'+
@@ -210,13 +240,15 @@ ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
 ST.iv=setInterval(stOfferTick,1000);
 on("screenChanged",function(){if(G.story&&(ui.view!=="main"||ui.stop!=="closed"))storyEnd("another screen")});
 
-/* the wig, the cameo's prop (a drawing: its colour the line's) */
-var ST_WIG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3.3 0-6 2.4-6 5.6 0 1.1.3 2 .8 2.8-.8.5-1.3 1.4-1.3 2.4 0 1 .5 1.8 1.2 2.3-.4.5-.7 1.1-.7 1.8 0 1.5 1.2 2.6 2.7 2.6h.8v-5.3c0-1.8 1.1-3.2 2.5-3.2s2.5 1.4 2.5 3.2v5.3h.8c1.5 0 2.7-1.1 2.7-2.6 0-.7-.3-1.3-.7-1.8.7-.5 1.2-1.3 1.2-2.3 0-1-.5-1.9-1.3-2.4.5-.8.8-1.7.8-2.8C18 5.4 15.3 3 12 3z"/></svg>';
 
 /* ----- the voice registry: the story words said, and each story's lines (each audience) ----- */
 on("voice.lines",function(V){var O="world/story-show";V.auds(function(a){var who=" ("+(AUDN[a]||a)+")";
   [["st_kind_legend_line","a legend's opening"],["st_kind_imagined_line","an imagined story's opening"],["st_people_say_line","people say"],["st_look_line","Look up"],["st_another_line","another story here"],["st_offer","the offer at a place ({0} its story)"],
     ["st_find_hint","a find's hint"],["st_find_show","a find shown"]].forEach(function(x){V.add(O,"Stories · "+x[1]+who,V.tx(x[0]))});
   storyList().forEach(function(sto){var c={lang:V.lang,aud:a},nm=storyWord(sto.name,c)||sto.id,add=function(lab,w){var t=storyWord(w,c);if(t)V.add(O,"Story · "+nm+" · "+lab+who,t)};
-    add("its hook",sto.hook);(sto.beats||[]).forEach(function(b){var t=storyBeatLine(b,c);if(t)V.add(O,"Story · "+nm+" · beat "+b.id+who,t);if(b.after)add("beat "+b.id+", after",b.after);if(b.find&&b.find.hint)add("beat "+b.id+", the hint",b.find.hint)});
-    var E=sto.end||{};add("its end",E.line);add("Look up",E.look)})})});
+    // round P10.11: a story's own kind line; a cameo's line in its cameo voice (Q5: its recipe, rendered by the Architect); a dilemma's join;
+    // a callback's hint and Fun's tell it back
+    add("its kind line",sto.kind_line);add("its hook",sto.hook);(sto.beats||[]).forEach(function(b){var t=storyBeatLine(b,c),rc=storyCameoRecipe(b.teller);
+      if(t)V.add(O,"Story · "+nm+" · beat "+b.id+(rc?", the cameo: "+storyWord(b.teller.who,c)+" ("+VOICE_RECIPES[rc].name+")":"")+who,t,undefined,rc);
+      if(b.after)add("beat "+b.id+", after",b.after);if(b.find&&b.find.hint)add("beat "+b.id+", the hint",b.find.hint);if(b.choice)add("beat "+b.id+", the dilemma's join",b.choice.join)});
+    var E=sto.end||{};add("its end",E.line);add("its end, the hint",E.hint);if(a==="fun")add("its end, tell it back",E.tell);add("Look up",E.look)})})});

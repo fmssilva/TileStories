@@ -143,3 +143,11 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.moments\\.|
 /* each row's demo: the moment played on the preview phone (its Try) */
 function wmDemo(key){var m=/^D\.wall\.moments\.(\d+)\./.exec(key),M=m?D.wall.moments[+m[1]]:wmCur();if(G.on)stopTour();if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);if(M)wmStart(M,{why:"the Editor's demo"})}
 rowDemos(function(key){if(/^D\.wall\.moments\./.test(key)||/^tx:ws_(show|dusk)_/.test(key))return{wall:true,wait:0,act:function(){wmDemo(key)},ring:".ws-top|.mainc"}});
+/* round P10.11 (_4.5.1 §6.1's P10.11 row): Explore's Moments, after its Games: each moment a visitor may start (wmVisitor: its Visitor may
+   start it On, a show with parts), its name and its length; a tap plays it on the wall at once (the visitor chose it). A wall-only feature:
+   without the camera the section is hidden, as Ask about the view is */
+on("explore.secs",function(h){if(!cameraOn()||LAB.wall!=="lisbon")return h;var rows=wmVisitor().map(function(m){var p=wmPlan(m);
+    return{lead:{icon:m.kind==="dusk"?"clock":"sparkle"},title:L(m.name),line:fmt(TXT("guide_duration"),fmtNum(Math.max(1,Math.round((p.len_s||60)/60)))),trail:{chev:1},attrs:' data-xpmoment="'+esc(m.id)+'" tabindex="0"'}});
+  if(!rows.length)return h;return h+'<section class="xp-sec" data-xpsec="moments"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("explore_moments")+'</b>'+compHtml("list",{rows:rows})+'</section>'});
+ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-xpmoment]");if(!t)return;e.stopPropagation();e.preventDefault();feedback("tap");findReset();var m=momentById(t.dataset.xpmoment);
+  if(G.on)stopTour();goScreen("main",{stop:"closed"});renderPhone(false);if(m)wmStart(m,{why:"Explore"})},true);

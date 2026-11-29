@@ -26,7 +26,8 @@ function rtSavedState(id){var o=rtSavedRead(id),r=rtRoute(id);if(!o||!r||o.visit
 /* a new start of a route whose kept place has changed says so once (the existing sv_changed line) */
 function rtChangedNotice(id){var s=rtSavedState(id);return!!(s&&s.changed&&D.guide.svOn)}
 /* the one offer back into a held or kept route: its words "Continue the tour (stop 3 of 4)"; null when nothing is offered */
-function rtHeldOffer(id){if(ui.route)return null;var H=ui.routeHeld,st=null;if(H&&H.id===id)st=H.state;else if(!H&&D.guide.svOn){var s=rtSavedState(id);if(s&&!s.expired&&!s.changed)st=s.o.state}
+/* (round P10.11: a route paused on the stack by a switch, world/route-stack.js, is offered even while another route plays) */
+function rtHeldOffer(id){var stk=routeStackFind(ui.routeStack,id),H=ui.routeHeld,st=null;if(stk)st=stk.state;else{if(ui.route||G.story&&G.story.route===id)return null;if(H&&H.id===id)st=H.state;else if(!H&&D.guide.svOn){var s=rtSavedState(id);if(s&&!s.expired&&!s.changed)st=s.o.state}}
   if(!st)return null;var n=rtStops(rtRoute(id)).length,k=Math.min(n,(st.done||[]).length+1);return{label:fmt(TXT("rt_continue"),fmtNum(k),fmtNum(n)),id:id,n:k,m:n}}
 
 /* ----- holding the route ----- */
@@ -43,7 +44,11 @@ on("stopTour.before",function(){var R=ui.route;if(R&&!R.arriving&&!R.starting&&R
 on("stopTap.answer",function(){var R=ui.route;if(R&&G.on){R.holdKind="stopped";R.holdWhy="Stop"}});
 /* Continue (the offer, the ✦ menu, Explore, the Stop toast, the dimmed line or pointer): planned again from where the visitor now stands;
    at a stop the visitor chose (a bead) that stop first. A route kept from an earlier visit is rebuilt from its saved state */
-function rtContinue(id,at){var H=ui.routeHeld;if(!H||H.id!==id){var s=rtSavedState(id);if(!s||s.expired||s.changed){rtStart(id,{why:"continue"});return}
+/* round P10.11: Continue during another route is a switch (the Butterfly, route.switch); a story route continues as its story (route.continue:
+   world/story-route.js); a route paused on the stack comes off it (the held one, if any, goes on it: its place kept too) */
+function rtContinue(id,at){var r0=rtRoute(id);if(r0&&firstAnswer("route.switch",r0,{cont:true,at:at})===true)return;if(firstAnswer("route.continue",id,at)===true)return;
+  var H=ui.routeHeld,T0=routeStackTake(ui.routeStack,id);if(T0.rec&&(!H||H.id!==id)){ui.routeStack=T0.rest;if(H)ui.routeStack=routeStackPush(ui.routeStack,H,ROUTE_FLEX.stack_max);ui.routeHeld=H=T0.rec}
+  if(!H||H.id!==id){var s=rtSavedState(id);if(!s||s.expired||s.changed){rtStart(id,{why:"continue"});return}
     var r=rtRoute(id),stops=rtStops(r),len=rtLen();H={id:id,len:len,plan:rtPlan(r,len),stops:stops,i:-1,phase:"stop",why:"continue",from:"",played:true,state:Object.assign(routeCopy(s.o.state),{id:id,ver:s.o.ver,len:len})};
     // an earlier visit: a cut stop always starts with "Where we were: …" (guide/saved-place.js's rule), never mid-sentence
     Object.keys(H.state.partial).forEach(function(k){H.state.partial[k]=Object.assign({},H.state.partial[k],{t:0})})}
@@ -71,7 +76,7 @@ setInterval(rtResumeTick,500);document.addEventListener("visibilitychange",rtRes
 
 /* ----- the offer: the Stop toast's Message, by Azu and the ✦ ----- */
 function rtOfferHtml(H){var r=rtRoute(H.id),nx=routeNext(H.state),far=nx?wallFar(nx):"";
-  return compHtml("message",{form:"toast",stack:true,text:L(r.name),role:"status",hook:"rt-offer",attrs:' aria-label="'+esc(L(r.name))+'"',
+  return compHtml("message",{form:"toast",stack:true,text:rtRouteName(r),role:"status",hook:"rt-offer",attrs:' aria-label="'+esc(rtRouteName(r))+'"',
     actions:[{label:rtFill(TXT("rt_continue_next"),[nx?rtName(nx):""])+(far?" "+far:""),kind:"main",size:"s",width:"full",attrs:' data-rtoff="cont"'}],quiet:[{label:TXT("rt_end_tour"),kind:"soft",size:"s",attrs:' data-rtoff="end"'}]})}
 function rtOfferShow(H){rtOfferHide();var w=document.createElement("div");w.innerHTML=rtOfferHtml(H);var d=w.firstChild;ph.appendChild(d);placeStopUi(d);emit("route.offer",H.id)}
 function rtOfferHide(){ph.querySelectorAll(".rt-offer").forEach(function(x){x.remove()})}
@@ -86,7 +91,7 @@ on("gb.items",function(out){if(G.on)return out;var r=D.wall.routes[0];if(!r||!rt
 on("gb.item",function(k){var r=D.wall.routes[0];if(!r)return;if(k==="rt_cont"){var of=rtHeldOffer(r.id);return of?{title:of.label,line:L(r.name),icon:"play"}:undefined}if(k==="rt_again")return{title:TXT("sv_again"),line:L(r.name),icon:"again"}});
 on("gb.go",function(k){var r=D.wall.routes[0];if(!r)return;if(k==="rt_cont"){rtContinue(r.id);return true}if(k==="rt_again"){rtStart(r.id,{why:"the ✦ menu"});return true}});
 /* Settings' Forget: the route's place goes with the visitor's */
-on("profileChanged",function(k){if(k!=="forget")return;D.wall.routes.forEach(function(r){rtDrop(r.id)});ui.routeHeld=null;rtOfferHide()});
+on("profileChanged",function(k){if(k!=="forget")return;D.wall.routes.forEach(function(r){rtDrop(r.id)});ui.routeHeld=null;ui.routeStack=[];rtOfferHide()});
 /* ----- Lab only: the clock +2 min (the preview bar, developer-only, while a route plays or is held) ----- */
 /* round P10.4: also once the visit's clock runs (the welcome starts it): the finish times and the notice past the visitor's time (round
    P10.7d, world/time-panel.js) can be tried */

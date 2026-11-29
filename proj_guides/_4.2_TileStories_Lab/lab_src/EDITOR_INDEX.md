@@ -1,7 +1,22 @@
-# The TileStories Editor index (version 2.24.0, edit in place, 2026-11-29)
+# The TileStories Editor index (version 2.25.0, edit in place, 2026-11-29)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.25.0** (2026-11-29) records round 80 % · Routes (P10.11: the story route, the cameo's prop and voice, topic routes and
+the Butterfly, calls 178 and 190), with parts added on 6.1, 6.4 and 7.1, and no node moved:
+- **6.1 Routes** lists every route; the one edited follows the open item. **A story route** (Type: Story): **Its story** (a picker into
+  6.4), Its stops (passive, from the story's Link beats), Plays at (Quick · Classic · Deep), Try ▶. **The topic routes** ("Automatic ·
+  topic": a topic with at least 3 places that have a card): Made from, Shown, Plays at, Hide · Make it mine. Every authored route gains
+  **Topics** (from 4.7) and **Icon**. The TODO now reads "Written routes from scratch (80→100 %)". Unity PROPOSED `RouteStory`,
+  `RouteStack` (the Butterfly and the paused routes), `TopicRouteRule`.
+- **6.4 Stories › a beat:** **Link** (before a stop: the stop's place), **Choice** ("Make it the dilemma", at most one a story), **Its
+  pick** and **Its join** on the branches. The P10.11 TODO line is removed.
+- **7.1 The mascot › Look › Props** (a look-asset list: the powdered wig, the captain's hat; each with "Worn by" its cameo beats and Try
+  ▶; Unity PROPOSED `MascotProp` on the head bone).
+- **7.1 › Voice and guide › The cameo voice** (passive, a code declaration: a man's cameo is the set's voice lowered, pitch −10 %, rate
+  −8 %; a woman's cameo is the set's other voice, Sonia · Raquel).
+- **The app's Explore screen** gains a **Moments** section (owner 6.3).
 
 **Version 2.24.0** (2026-11-29) records round B3 (The beat: one shape for stories, acts and routes, calls 178 and 187), with one node
 added (6.4 Stories), one part added on 3.3.7 and one on 7.2, and no node moved:

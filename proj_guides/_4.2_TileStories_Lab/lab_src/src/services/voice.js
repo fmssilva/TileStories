@@ -104,7 +104,13 @@ function fnvKey(s){var b=new TextEncoder().encode(s),h=0x811c9dc5;for(var i=0;i<
    needs no code. voicebench/export_script.js writes each such line's recipe and settings into script.json, render.py applies them
    (Azure SSML) and keys the file by "lang|recipe|text" (voiceKey). The Secret line: EN Ryan whispers (style "whispering"), PT Duarte
    speaks soft and slower (prosody: Duarte cannot whisper). Unity: the VoiceSet's clip per line and recipe (GuideStep.lineKind Secret) */
-var VOICE_RECIPES={secret:{name:"Secret line",en:{style:"whispering"},pt:{prosody:{volume:"x-soft",rate:"-10%"}}}};
+/* round P10.11 (Q5, approved; call 178 b): a cameo's line (a story beat's teller.voice "other") in the voice set's other voice: a woman's
+   cameo Sonia (EN) and Raquel (PT) (settings.voice: render.py renders that line with it, into the guide's own set); a man's (Pombal, the
+   ship's captain) the set's own Ryan and Duarte lowered in pitch and pace (pt-PT has one male Azure voice, Duarte, the guide's own).
+   Unity: the VoiceSet's clip per line and recipe (StoryBeat.teller's voice) */
+var VOICE_RECIPES={secret:{name:"Secret line",en:{style:"whispering"},pt:{prosody:{volume:"x-soft",rate:"-10%"}}},
+  cameo_man:{name:"a man's cameo voice",en:{prosody:{pitch:"-10%",rate:"-8%"}},pt:{prosody:{pitch:"-10%",rate:"-8%"}}},
+  cameo_woman:{name:"a woman's cameo voice",en:{voice:"en-GB-SoniaNeural"},pt:{voice:"pt-PT-RaquelNeural"}}};
 function voiceKey(lang,text,recipe){return fnvKey(lang+"|"+(recipe?recipe+"|":"")+String(text).trim())}
 /* a line's recording in a set: with a recipe, its own rendering first, else the line's plain one (plain: true, the stand-in, said) */
 function recFile(text,set,recipe){set=set||currentSet();if(!set||!text)return null;var lg=langNow().lang,f=recipe?set.files[voiceKey(lg,text,recipe)]:null,plain=false;

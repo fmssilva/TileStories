@@ -90,7 +90,21 @@ function routeOverNotice(st,now){if(!st||!st.t0)return null;var past=(now-st.t0)
    kept visible, a pause and a walk-off becoming Stopped, the sentence's resume, the ambient pivot's dwell, a walk past the next stop, a
    section and the Lab's real length (C5), how many stops nearest the show's spot the planner tries as the last (call 177 c) */
 var ROUTE_FLEX={pace:0.5,story:2,near:1,exact:12,done:0.7,fresh:0.2,offer_s:8,kept_s:120,pause_s:120,walkoff_s:120,sentence_s:120,pivot_s:12,past_m:1.5,section_m:2.8,real_m:22.5,
-  blocked_s:180,pace_min:0.25,pace_max:1.5,walk_min_m:1,wake_s:1.2,walk_s:12,wake_band:1/3,spot_tries:3};
+  blocked_s:180,pace_min:0.25,pace_max:1.5,walk_min_m:1,wake_s:1.2,walk_s:12,wake_band:1/3,spot_tries:3,stack_max:3,theme_min:3,welcome_max:3};
+/* round P10.11 (_4.5 T3, _4.5.1 §4.1 Parallel Tracks; Unity PROPOSED: WallRouteBuilder's topic filter, RouteStack): the code's tokens above
+   end with the paused routes kept on the stack (stack_max), the places a topic needs to be a route (theme_min) and the routes the wall's
+   welcome offers at most (welcome_max) */
+/* the topic routes: each topic of the places with a card that gathers at least min of them (one stop per card, as the automatic route,
+   left to right); topicsOf(place) its topics (world/visit-time.js placeInterests). Returns [{topic, stops}] */
+function routeThemes(places,topicsOf,known,min){var by={};(places||[]).forEach(function(p){if(!p||!p.card||p.soon||known&&!known(p.card))return;(topicsOf(p)||[]).forEach(function(t){(by[t]=by[t]||[]).push(p)})});
+  return Object.keys(by).sort().map(function(t){return{topic:t,stops:routeFromPlaces(by[t],known)}}).filter(function(x){return x.stops.length>=(min||ROUTE_FLEX.theme_min)})}
+/* their order for a visitor: one of the visitor's interests first (onboarding), then more stops, then the topic's key */
+function routeThemesRank(list,interests){var ints=interests||[];return(list||[]).slice().sort(function(a,b){var ia=ints.indexOf(a.topic)>=0?0:1,ib=ints.indexOf(b.topic)>=0?0:1;return ia-ib||b.stops.length-a.stops.length||(a.topic<b.topic?-1:a.topic>b.topic?1:0)})}
+/* Parallel Tracks: the stack of paused routes, the most recent last; a route is on it once; the oldest leaves past max */
+function routeStackPush(stack,rec,max){var out=(stack||[]).filter(function(x){return x.id!==rec.id});out.push(rec);while(max&&out.length>max)out.shift();return out}
+/* take a route off the stack: {rec (null when it is not there), rest} */
+function routeStackTake(stack,id){var rec=null,rest=(stack||[]).filter(function(x){if(!rec&&x.id===id){rec=x;return false}return true});return{rec:rec,rest:rest}}
+function routeStackFind(stack,id){return(stack||[]).filter(function(x){return x.id===id})[0]||null}
 /* the place that may wake now (P10.7d's Q4, call 159): held anywhere in the view's central vertical band (wake_band of its width, at any
    height: a place high or low on the long wall wakes too), the one nearest the band's centre line. cands [{id, x, y, on}] (screen px; on:
    in front of the camera), W and H the view's size. Returns the id, or null */

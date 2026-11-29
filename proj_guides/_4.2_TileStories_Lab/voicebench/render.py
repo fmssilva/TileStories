@@ -76,7 +76,8 @@ def mouth_string(frames60):
     return ''.join(out)
 def recipe_tags(settings):
     """A line's voice recipe (script.json's settings, from the Lab's VOICE_RECIPES) as the SSML around its words: a style
-    (<mstts:express-as style="whispering">: Ryan can whisper) and / or a prosody (volume, rate: Duarte speaks soft and slower)."""
+    (<mstts:express-as style="whispering">: Ryan can whisper) and / or a prosody (volume, rate, pitch: Duarte speaks soft and slower; a
+    man's cameo is the voice lowered, pitch -10 %, rate -8 %). A recipe's voice (a woman's cameo) is picked in main(), not here."""
     o, c = '', ''
     if settings and settings.get('style'):
         o += '<mstts:express-as style="%s">' % settings['style']; c = '</mstts:express-as>' + c
@@ -220,6 +221,9 @@ def main():
     for l in lines:
         voice = a.en if l['lang'] == 'en' else a.pt
         rec = l.get('recipe', '')
+        # a recipe may name its own voice (a woman's cameo: the set's other voice, Sonia / Raquel), rendered into this set under its recipe
+        if rec and (l.get('settings') or {}).get('voice'):
+            voice = l['settings']['voice']
         if rec and a.provider != 'azure':  # only Azure's SSML carries a recipe: never a plain take filed as the recipe's
             print('skip', l['key'], 'recipe', rec, 'needs azure'); continue
         fk = fnv(l['lang'] + '|' + (rec + '|' if rec else '') + l['text'])

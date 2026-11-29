@@ -17,4 +17,10 @@ canvas.az3d{pointer-events:none}
 .az3dimp{display:inline-flex;align-items:center;cursor:pointer}
 .az3dres{margin-top:6px}
 .az3dgen td,.az3dgen th{font-size:calc(11px*var(--ts-text-step,1));vertical-align:top}
+/* round P10.11: Look › Props, the prop list (mascot/props.js): each look asset, its drawing, its name in place, who wears it, Try */
+.mp-asset{display:flex;align-items:center;gap:8px;padding:6px 0}
+.mp-asset+.mp-asset{border-top:1px solid var(--u-line)}
+.mp-asset__pic{flex:none;display:flex;width:44px;height:32px}
+.mp-asset__pic svg{width:100%;height:100%}
+.mp-asset__body{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
 /* } LAB ONLY */
