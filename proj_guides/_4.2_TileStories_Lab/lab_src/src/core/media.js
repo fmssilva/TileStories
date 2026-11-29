@@ -277,6 +277,30 @@ D.media=[
     files:{lab:"assets/fixtures/quay_living_2s.mp4"},format:{codec:"h264-stacked-alpha",w:420,h:124,fps:24,s:2,loop:"pingpong"},
     fits:{wall:"lisbon_1755",box:[190,380,400,441.5],frame0:true,feather_cm:2,grout:true,palette:"panel"},fallback:"look:wl_flow_river",
     make:{how:"code",tool:"tools/fixtures.js (a fixture)",when:"2026-11",steps:["fixture"]},inputRights:"unknown",source:{by:"",from:"the Lab",url:""},licence:"A fixture: never shipped"})]);
+/* round 80 % · The map (_4.10 M13, M14): the static maps of today's city, drawn by hero/scripts/m13_static_maps.py from the open map data
+   (the streets fixture world/geo-osm-lab.js; the footprints of hero/H8/source when present), their credit drawn on each: the section's map
+   (Today's city screen; its dark form and Fun's treasure map) and each place's window round its spot today (the card's Today Map). Each
+   its bbox [south, west, north, east] and size (world/geo-way-plan.js geoMapPx places the pins). Unity: the same PNGs as Texture2D in the
+   wall's MediaLibrary, or Cesium's 2D view later (M13 Unity). */
+[["map_city_lab","Today's city, the Lab section",[38.7035,-9.157,38.715,-9.1395],1200,1011,["","_dark","_treasure"]],
+ ["map_today_twin_tower_church","Today's map round the Igreja de São Paulo",[38.706161,-9.149158,38.709759,-9.141782],720,450,["","_dark"]],
+ ["map_today_domed_church","Today's map round the São Pedro de Alcântara convent",[38.713211,-9.149058,38.716809,-9.141682],720,450,["","_dark"]],
+ ["map_today_arched_gate","Today's map round the Conde Barão square",[38.707001,-9.152908,38.710599,-9.145532],720,450,["","_dark"]],
+ ["map_today_castle_hill","Today's map round the Jesus convent",[38.710991,-9.154108,38.714589,-9.146732],720,450,["","_dark"]],
+ ["map_today_ribeira_palace","Today's map round the Praça Dom Luís I",[38.705741,-9.150488,38.709339,-9.143112],720,450,["","_dark"]]].forEach(function(m){m[5].forEach(function(v){
+  D.media.push(mRec({id:m[0]+v,kind:"map",role:"",name:m[1]+(v==="_dark"?" (dark)":v==="_treasure"?" (Fun's treasure map)":"")+" (a static map, drawn)",file:"assets/media/"+m[0]+v+".png",home:"_wall",tier:"essential",review:"draft",labDraft:true,
+    format:{w:m[3],h:m[4],bbox:m[2]},make:{how:"geo",from:["osm"],tool:"hero/scripts/m13_static_maps.py",cost:{usd:0},when:"2026-11"},inputRights:"open",
+    source:{by:"OpenStreetMap contributors",from:"OpenStreetMap, one Overpass API query (world/geo-osm-lab.js), drawn by the project",url:"https://www.openstreetmap.org/copyright"},licence:"ODbL 1.0 (Open Database License)",
+    credit:T("© OpenStreetMap contributors","© contribuidores do OpenStreetMap"),evidence:{kind:"data",sure:"medium",how:T("Today's streets, shore and landmarks from OpenStreetMap, drawn as a plain map by the project.","As ruas, a margem e os marcos de hoje, do OpenStreetMap, desenhados como um mapa simples pelo projeto.")}}))})});
+/* round 80 % · The map (_4.10 M6 a): today's city from the painter's eye, the H8 draft (hero/H8: the massing projected through the wall's
+   strip camera, rendered in Blender as a ceramic model; transparent where nothing stands). Its massing is the streets-only fallback until
+   the footprints' query is made (hero/H8/README.md) */
+D.media.push(mRec({id:"h8_city3d",kind:"picture",role:"repaint",name:"Today's city from the painter's eye (a Blender draft, take 1)",file:"hero/H8/city3d_take1.png",home:"_wall",tier:"full",review:"draft",labDraft:true,depicts:"today",
+  files:{lab:"hero/H8/city3d_take1.png"},format:{w:2560,h:1766},fits:{wall:"lisbon_1755",box:[0,0,640,441.5],grout:false},
+  make:{how:"blender",tool:"hero/H8 (h8_mesh.py, h8_project.js, h8_blender.py)",takes:1,picked:1,cost:{usd:0},when:"2026-11",steps:["the massing on a 4 m grid","projected through the wall's strip camera","Blender Cycles, white glaze, cobalt Freestyle lines"]},inputRights:"open",
+  source:{by:"OpenStreetMap contributors (the streets; heights estimated)",from:"OpenStreetMap, one Overpass API query (world/geo-osm-lab.js), rendered by the project",url:"https://www.openstreetmap.org/copyright"},licence:"ODbL 1.0 (Open Database License)",
+  credit:T("City in 3D: © OpenStreetMap contributors, heights estimated","Cidade em 3D: © contribuidores do OpenStreetMap, alturas estimadas"),
+  evidence:{kind:"reconstruction",sure:"low",how:T("A plain model of today's city blocks along its streets, seen from the painter's own eye through the wall's georeference: a draft of the look, not the buildings one by one.","Um modelo simples dos quarteirões de hoje ao longo das ruas, visto do próprio olhar do pintor pela georreferência da parede: um rascunho do aspeto, não os edifícios um a um.")}}));
 /* ----- the rules (pure) ----- */
 function mediaId(ref){return typeof ref==="string"&&ref.indexOf("media:")===0?ref.slice(6):null}
 function mediaRec(ref){var id=mediaId(ref);if(!id)return null;for(var i=0;i<D.media.length;i++)if(D.media[i].id===id)return D.media[i];return null}

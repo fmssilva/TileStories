@@ -261,7 +261,11 @@ D.effects={looks:[
      forms; Calm: lines only, no glow, a fade, the painting at 85 %; Reduce Motion: a fade */
   {id:"ml_streets",name:"Today's streets",kind:"map layer",o:{layer:"streets",width_pt:3.4,casing_pt:2.2,glow_pt:12,band_pt:0,ring_pt:0,dim:0.3,labels:5,reveal:"river",reveal_s:2.4,leaders:false},calm:{glow_pt:0,dim:0.15,reveal:"fade"},reduced:{reveal:"fade",reveal_s:"fade"},still:"the streets standing, no reveal",cost:"light",cue:"button",when:{axis:"years",stops:["today"]}},
   {id:"ml_shore",name:"Today's shore",kind:"map layer",o:{layer:"shore",width_pt:3.6,casing_pt:2.2,glow_pt:12,band_pt:16,ring_pt:0,dim:0.3,labels:1,reveal:"river",reveal_s:2.4,leaders:false},calm:{glow_pt:0,dim:0.15,reveal:"fade"},reduced:{reveal:"fade",reveal_s:"fade"},still:"the shoreline standing",cost:"light",cue:"button",when:{axis:"years",stops:["today"]}},
-  {id:"ml_spots",name:"Where it stands today",kind:"map layer",o:{layer:"spots",width_pt:1.8,casing_pt:2.2,glow_pt:10,band_pt:0,ring_pt:8,dim:0.3,labels:5,reveal:"river",reveal_s:2.4,leaders:true},calm:{glow_pt:0,dim:0.15,reveal:"fade",leaders:false},reduced:{reveal:"fade",reveal_s:"fade"},still:"the spots standing, their leaders drawn",cost:"light",cue:"button",when:{axis:"years",stops:["today"]}}],
+  {id:"ml_spots",name:"Where it stands today",kind:"map layer",o:{layer:"spots",width_pt:1.8,casing_pt:2.2,glow_pt:10,band_pt:0,ring_pt:8,dim:0.3,labels:5,reveal:"river",reveal_s:2.4,leaders:true},calm:{glow_pt:0,dim:0.15,reveal:"fade",leaders:false},reduced:{reveal:"fade",reveal_s:"fade"},still:"the spots standing, their leaders drawn",cost:"light",cue:"button",when:{axis:"years",stops:["today"]}},
+  /* round 80 % · The map (_4.10 M6 a, M5): the city in 3D (Massing: its picture rises out of the tiles along the tile grid; Calm one slow
+     rise, Reduce Motion a cross-fade; Full tier only) and the new grid (an act's part: today's streets drawn over the act's region) */
+  {id:"ml_city3d",name:"Today's city in 3D (Massing)",kind:"map layer",o:{layer:"city3d",width_pt:0,casing_pt:0,glow_pt:0,band_pt:0,ring_pt:0,dim:0.3,labels:0,reveal:"grid",reveal_s:4.5,leaders:false},calm:{reveal_s:9,dim:0.15},reduced:{reveal:"fade",reveal_s:"fade"},still:"the city standing over the painting",cost:"heavy",cue:"button",tier:"full",when:{axis:"years",stops:["today"]}},
+  {id:"ml_grid",name:"The new grid (an act's part)",kind:"map layer",o:{layer:"grid",width_pt:2.4,casing_pt:2.2,glow_pt:0,band_pt:0,ring_pt:0,dim:0,labels:0,reveal:"draw",reveal_s:3,leaders:false},calm:"same",reduced:{reveal:"fade",reveal_s:"fade"},still:"the grid drawn over the region",cost:"light",cue:"moment",when:{axis:"years",stops:["today"]}}],
   /* each kind's default look pick (Library › 5.2 for its own kinds; a marker kind's is 2.4's, the On-tap layout's 1.3's) */
   picks:{"point":"pt_glass","region":"rg_soft","marker effect":"mk_pin","on tap":"tap_immersive"}};
 /* App policy (App › 1.5): one showcase at a time, at most 3 loops in view (EffectDirector applies them at run time, P4); during a tour
@@ -283,7 +287,9 @@ D.wall.onWall=[{id:"ow1",name:"Birds over the roofs",look:"wl_birds",intensity:"
      its baked record; the group counts alone while it is on, as a moment does (effectCost) */
   {id:"ow_streets",name:"Today's streets",look:"ml_streets",intensity:"normal",media:"media:geo_streets",placement:{anchor:"the whole wall"},cue:"button"},
   {id:"ow_shore",name:"Today's shore",look:"ml_shore",intensity:"normal",media:"media:geo_shore",placement:{anchor:"the whole wall"},cue:"button"},
-  {id:"ow_spots",name:"Where each place stands today",look:"ml_spots",intensity:"normal",media:"media:geo_spots",placement:{anchor:"each place's spot"},cue:"button"}];
+  {id:"ow_spots",name:"Where each place stands today",look:"ml_spots",intensity:"normal",media:"media:geo_spots",placement:{anchor:"each place's spot"},cue:"button"},
+  /* round 80 % · The map (M6 a): the city in 3D, its picture the H8 draft, one more switch of the group */
+  {id:"ow_city3d",name:"Today's city in 3D",look:"ml_city3d",intensity:"normal",media:"media:h8_city3d",placement:{anchor:"the whole wall"},cue:"button"}];
 /* 15 (the developer, call 113 d): W's six Wall Life uses (one per template) cost 12, the Ribeira Palace's 3D on the wall (light) 1 and
    its Ships at the quay (medium, played only at a tour step's moment) 2. A scene (world/wall-moments.js) counts its own cost alone, never
    added to the uses': it suspends the rest while it plays (tools/effects_check.js says each scene's cost). 25 (round P9.3; approved by the

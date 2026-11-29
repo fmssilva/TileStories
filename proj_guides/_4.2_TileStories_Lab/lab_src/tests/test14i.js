@@ -9,7 +9,7 @@
 // [forms]   Fun: "Where is it now?", the stamps and the walk; Calm: the painting at 85 %, no reveal sweep; text L: the streets in view in words;
 // [editor]  Places › The wall › Tracking › Georeference (the fit line, 11 points); 3.1 › Time › Highlights (the earthquake); 3.3.1 › Where it
 //           stands today: Same as painted (a real click) is one Undo step, its spot "painted", Undo back; 3.3.2 › Its painted spot (its drift);
-//           Library › 5.2's Map layer looks (three).
+//           Library › 5.2's Map layer looks (five: round 80 % · The map adds the city in 3D and the new grid).
 // MUTATE=1 (or a list: sweep, rings, highlight, points, streets, shore, spots, time): the years jump; the rings only when struck; the
 //   highlight opens nothing; no handles; no streets; no shore; no spots; the layers' When never fits. Each turns its checks red.
 const { chromium, labUrl } = require('./pw');
@@ -62,7 +62,7 @@ const { chromium, labUrl } = require('./pw');
     clicked && t0.from === 'osm:way/40444534' && t1.from === 'painted' && t1.u === t0.u + 1 && !!t1.at && t2 === 'osm:way/40444534' && /painted \d+ m [a-z-]+ of where it stands today/.test(t0.painted), { t0, t1, t2, clicked });
   await R('ui.tab="library";ui.level=9;Object.keys(ui.op).forEach(function(k){ui.op[k]=false});renderAll(false);""'); await W(600);
   const lk = await J('(function(){var t=ed.textContent;return{kind:/Map layer looks/.test(t),looks:effectLooks("map layer").map(function(l){return l.name})}})()');
-  ok('[editor] Library › 5.2: the Map layer looks (Today\'s streets, Today\'s shore, Where it stands today)', lk.kind && lk.looks.join() === "Today's streets,Today's shore,Where it stands today", lk);
+  ok('[editor] Library › 5.2: the Map layer looks (Today\'s streets, Today\'s shore, Where it stands today; round 80 % · The map: the city in 3D and the new grid)', lk.kind && lk.looks.join() === "Today's streets,Today's shore,Where it stands today,Today's city in 3D (Massing),The new grid (an act's part)", lk);
   } catch (e) { ok('the run finished: ' + e.message, false) }
   ok('no page errors', errs.length === 0, errs.slice(0, 5));
   console.log(fails ? 'FAILED ' + fails : 'ALL PASS');

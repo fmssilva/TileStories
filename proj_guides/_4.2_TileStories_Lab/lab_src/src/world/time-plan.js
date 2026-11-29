@@ -252,9 +252,9 @@ var ACT_RULES={quick_s:40,quick_acts:["c1700","quake","rebuild"],slider_idle_s:2
       full:"the wall as it is, the panel's own date at the top and act 1's line",fun:"the same, Fun's line",calm:"still 1: the wall c. 1700",reduced:"still 1",still:"the wall as it is"},
     {key:"quake",name:T("The earthquake · 1755","O terramoto · 1755"),stop:"ws_stop_1755",quake:true,stillKey:"cracks",record:"scene_quake1755",
       full:"the earthquake's parts at their own seconds (its rows above)",fun:"Fun's gentle version",calm:"still 2: the cracks and the fall",reduced:"still 2",still:"the cracks and the fall"},
-    {key:"rebuild",name:T("The rebuilding · 1758","A reconstrução · 1758"),stop:"ws_stop_1758",at:{quick:16,classic:16,deep:20},min_s:8,region:true,line:"ws_quake_rebuild",stillKey:"arcades",record:"scene_rebuild1758",media:"media:h7_act3_ai_take1",twin:"arcades",
+    {key:"rebuild",name:T("The rebuilding · 1758","A reconstrução · 1758"),stop:"ws_stop_1758",at:{quick:16,classic:16,deep:20},min_s:8,region:true,line:"ws_quake_rebuild",stillKey:"arcades",record:"scene_rebuild1758",media:"media:h7_act3_ai_take1",twin:"arcades",grid:true,
       full:"the Praça do Comércio's arcades rise where the palace stood, tile by tile along the grid (its code twin a tinted repaint; a picture record, an engraving recoloured or an AI repaint, in its place)",fun:"the same, Fun's line: built again, stronger",calm:"still 3: the arcades standing",reduced:"still 3",still:"the arcades standing"},
-    {key:"today",name:T("Today","Hoje"),stop:"ws_stop_today",at:{classic:12,deep:16},min_s:8,region:true,line:"ws_act_today",stillKey:"today",record:"scene_today",media:"media:h7_act4_today",twin:"today",
+    {key:"today",name:T("Today","Hoje"),stop:"ws_stop_today",at:{classic:12,deep:16},min_s:8,region:true,line:"ws_act_today",stillKey:"today",record:"scene_today",media:"media:h7_act4_today",twin:"today",shows:"both",
       full:"today's river front crossfades in over the region (a photo with its credit; its code twin the square's colours today)",fun:"the same, Fun's line",calm:"still 4: today",reduced:"still 4",still:"today's river front"}]});
 var ACT_FORMS=["full","fun","calm","reduced","still"];
 /* an act by its key */

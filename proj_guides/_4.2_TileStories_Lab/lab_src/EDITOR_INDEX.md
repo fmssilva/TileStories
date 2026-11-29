@@ -1,7 +1,28 @@
-# The TileStories Editor index (version 2.27.0, edit in place, 2026-11-29)
+# The TileStories Editor index (version 2.28.0, edit in place, 2026-11-29)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.28.0** (2026-11-29) records round 80 % · The map (`_4.10`'s P10.M3 from the wall to the city and P10.M4 today's city
+from the painter's eye, calls 178 and 199). It adds parts on 3.1, 4.3, 1.3, 2.6, 5.1, 5.2 and the visitor's Settings; no node moved:
+- **3.1 The wall › Tracking › Georeference:** Facing's help says "the compass direction a visitor looks in when facing the tiles"
+  (the arrow turns by the place's bearing minus the facing). Two new passive rows: **You are here** (the museum's spot from the
+  wall's site, never GPS) and **The way to the places** ("Facing not verified: directions hidden" until Facing verified is On).
+- **3.1 › On the wall:** a new use `ow_city3d` (the look `ml_city3d`, cue Button): the Baixa from the painter's eye rises out of
+  the tiles (Calm: one slow rise; Reduce Motion: a cross-fade).
+- **3.1 › the scene's Acts:** **Act 3 · the new grid** (On · Off; the part `ml_grid`, "Reconstruction · from the 1756 plan") and
+  **Act 4 · Today shows** (photo · today's city · both; default both, a wipe from the photo to the city).
+- **3.1 › Questions:** a question may be of the kind **Where today** (a passive Kind row; its answers are today's spots, its box as
+  wide as the fit's error). The quiz rally asks it.
+- **4.3 › Blocks › Today Map:** gains **Show it on the wall** (On · Off). The map is a static image drawn from open data, with its
+  credit on it; Directions hands off to Go see it.
+- **App › 1.3 Screens › What next?:** a new section **Go see it** (On · Off, ordered). **App › 1.3 › Capture and share › The visit
+  card:** gains **To see in the city** (On · Off; the places saved with Save it for later).
+- **Marker Config › 2.6 › Wall mini-map:** gains **Today's city** (A second view · Off): the Map button's On the wall · Today's city.
+- **Library › 5.2 › Map layer looks:** gains `ml_city3d` (Massing, the H8 draft) and `ml_grid` (an act's part). **5.1** gains the
+  records `h8_city3d` and `map_*` (© OpenStreetMap contributors, ODbL).
+- **The visitor's Settings:** gains **Maps app** (Ask each time · Google · Apple).
+- **Proposed, not built:** App › 1.2 › Components › **Map** (moved up from 4.3's element look).
 
 **Version 2.27.0** (2026-11-29) records round 80 % · Stories (`_4.9`'s P10.11c stories everywhere and P10.11d story formats, calls
 178 and 196). It adds parts on 1.3, 3.3.7, 5.1, 5.7, 6.0 and 6.4; no node moved:

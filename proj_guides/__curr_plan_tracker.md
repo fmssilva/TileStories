@@ -1,73 +1,59 @@
-# Plan tracker: Lab round 80 % · Stories (P10.11c stories everywhere, P10.11d story formats; calls 178, 196; study `_4.9`)
+# Plan tracker: Lab round 80 % · The map (P10.M3 from the wall to the city, P10.M4 today's city from the painter's eye; calls 178, 199; study `_4.10`)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- 80 % · Stories". Scratch: `...scratchpad\stories\` (print `stories\cap\stories.png`). One
-heavy run at a time (the `HEAVY_RUNNING` lock, name `builder-stories`; free memory > 3 GB, CPU < 40 %). No git writes. 8642 stays up. Do not touch
-`hero/` (except the new `hero/scripts/s11_media.py` and its ledger rows), `__cond.md`, `IPCE/`, `___todo.md`, `__night_diary.md`. New voice lines registered
-only (no render). No self-test, no FULL or core tier. No size or performance work. Paid: the five-story pilot, under $0.63 in all. Built to 80 %; the rest
-under "To 100 %".
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- 80 % · The map". Scratch: `...scratchpad\map\` (print `map\cap\map80.png`). One heavy run
+at a time (the `HEAVY_RUNNING` lock, name `builder-map`; free memory > 3 GB, CPU < 40 %). No git writes. 8642 stays up. Do not touch `__cond.md`, `IPCE/`,
+`___todo.md`, `__night_diary.md`. New voice lines registered only. No self-test, no FULL or core tier. No size or performance work. Media $0: one
+Overpass query (building footprints of the Lab section, for H8 and the static maps), Python and Blender drafts. Built to 80 %; the rest under "To 100 %".
 
 ## Where it lives (decisions)
-- **Step 0 (call 196 (3)), the day is cyclic:** `world/time-plan.js`: the Day axis `cyclic:true`; `timeAt` / `setTime` wrap a cyclic axis on
-  [0, n+1) (between night and n+1 the blend is night → dawn); pure `dayForward(from, to, span)` (a tap's target, forward round the clock);
-  `world/time-day.js`: a tap and an offer glide forward (`tdGlide`), a drag past night carries on to dawn (`tdVOfPoint` no longer clamps), the
-  arrows step with the wrap. Speed rule kept (`dayGlidePlan`). Scene `tm_day` extended: night › dawn without passing dusk.
-- **Step 1, the shelf (P10.11c):** pure rules in new `world/story-shelf-plan.js` (Unity PROPOSED `StoryShelfRule`, `StoryMemory`, `RouteSpineRule`,
-  `StoryOfferRule`, `StoryEndRule`): `storyShelf` (grouped by the wall's sections, n of m heard), `storyHeardAdd` / `storyHeardOf` (this visit;
-  kept across visits only when Remember across visits is On and the visitor's Suggestions remember the visit), `storyEndPlan` (never two asks in a
-  row), `routeSpine` (hook, teasers, callback, the cameo stop), `storyOfferDue` (a story's first place, unheard, unoffered, 4 min between story
-  offers). The UI in new `world/story-shelf.js` (Unity PROPOSED `StoryShelfView`, `CardStoriesView`): Explore › Stories (`explore.secs`; On / Off
-  and Where it sits in App › 1.3 › Explore menu), the card's Stories section (after the hero), Heard ✓, the album's set stories
-  (`storyOf("set:<zone>")` one-beat stories in `story-plan.js`), the heard memory written at Look up and at the album's Hear the set's story.
-- **Step 5, S2 and S3:** in `world/story-plan.js` `D.wall.stories` (S2 Legend, its kind's line first, its find "a ship on the river with a bird
-  above it"; S3 Curiosity with an Imagined panel, its guess); EN and PT, Fun and Expert, Quick / Classic / Deep.
-- **Step 4, the endings (F10):** `end.kind` gains `myth` (a claim, its verdict Myth · Fact, How we know's line); a question's `rally:true` joins
-  the rally's bank (derived); Fun's tell it back with the Reader's For the grown-up line; `storyEndPlan` keeps two asks apart (the second is told,
-  not asked). The host: `world/story-show.js` (Myth · Fact chips, the verdict, stars for Fun).
-- **Step 2, the weave (P4):** new `world/story-weave.js` (loaded after the route modules): the wall tour's first stop says the hook (the finale's
-  story), the end line pays it off and says the callback; at most 2 teasers (Fun 1, Quick none), each said on the link and paid off at the next
-  stop's entry (committed on `route.link`); once a tour a cameo at its story's stop (`route.afterStop`).
-- **Step 3, the ambient story offer (P7):** one owner: `amb.woke` (route-ambient's tick, suggest-moments' pace first); the story candidate when
-  the woken place is a story's first place (`storyOfferDue`); story-show's own 1 s tick retired.
-- **Step 6, formats (P10.11d):** the tile comic (F5): a beat's `media` a picture record with the role Panel, revealed tile by tile beside its
-  place on the wall and as the reel's frame, labelled as the app's drawing (Imagined · AI); close your eyes (F8): a beat with a sound bed and
-  `look:"none"` (the cue, the bed, Reduce Motion's still, captions "[gulls]").
-- **Step 7, the visit card's Your stories (P8):** `screen/capture-plan.js` row `stories`; `screen/visit-card.js` draws it; 1.3 › The visit card ›
-  Your stories.
-- **Step 8, the Editor:** 1.3 › Explore menu › Stories (On / Off, Where it sits; passive count); 6.0 › Stories (code declarations, The thread
-  On / Off, the end's pace passive); 6.4's beat Media (Make media in place: Panel); the Story rows' The end (Myth or fact, its claim, verdict);
-  Places › the POI › 7 Card › its Stories section (a view: each with Edit in its home ›); 1.3 › The visit card › Your stories. Each row its ▸ demo
-  and ? help.
-- **Step 9, lines:** registered EN + PT, Fun + Expert (S2, S3, teasers, callbacks, offers, myth or fact, tell it back, the shelf's words).
-- **Tests:** `tests/test14p.js` (Node, MUTATE), `tests/test14q.js` (feature: st_shelf, st_weave, st_offer, st_myth, st_comic, st_card from new
-  `world/story-shelf-scenes.js`, MUTATE), run twice; green alone: test14j, test14k, test14l, test14m, test14o, test8u, test9x.
+- **Step 0 (call 199 (2)):** pure `storyCardPick` in `world/story-shelf-plan.js` (own place's stories first, then the ones passing through, by the
+  distance along the wall; unheard before heard inside each; 3, then "More stories ›"); `world/story-shelf.js` draws it; More stories › opens Explore ›
+  Stories scrolled to that place's section (`ui.xpStoryAt`).
+- **Pure rules** in new `world/geo-way-plan.js` (Unity PROPOSED `GeoDirectionRule`, `MapsHandoffRule`, `YouAreHereRule`, `StaticMapProjection`):
+  `geoWay` (the arrow's angle = bearing − the facing, hidden unless Verified; the distance; Fun's walk or "a tram ride"; Expert's km and compass),
+  `geoMapsUrl` (only the destination), `geoMapsApp` (Ask · Google · Apple), `geoSitePlace` (the museum on the wall or past an end), `geoMapPx`.
+  Facing = the compass direction a visitor looks in when facing the tiles (the help says so).
+- **UI** in new `world/geo-way.js` (You are here on the wall with Today's city and on the strip; the direction badge on a tapped place; Go see it
+  sheet with the guide's line and Save it for later; Settings › Maps app; What next?'s Go see it section; the card's Today Map made real with Show
+  it on the wall and Directions) and new `world/city-screen.js` (screen `city`: the static map, the band, the pins, You, the route's stops, the
+  summary card, Show me on the wall; Fun the treasure look; text L the list first).
+- **Static maps** drawn by `hero/scripts/m13_static_maps.py` from the OSM fixture + the footprints (`assets/media/map_city_lab.png`,
+  `map_today_<place>.png`), records `map_city_lab`, `map_today_*` in `core/media.js` (kind map, ODbL credit on the image and in the record).
+- **H8** `hero/H8/` (README, `h8_fetch.py` one Overpass query, `h8_project.js` the strip camera through `geo-plan.js`, `h8_blender.py` the
+  ceramic render); the record `h8_city3d` (picture, role repaint); look `ml_city3d` (Map layer, Massing) in `world/geo-rise.js` with the rise
+  along the tile grid (Calm one slow rise, Reduce Motion a cross-fade); act 4's `shows` (photo · city · both: the wipe); act 3's part `ml_grid`.
+- **M16** a question kind `where_today` in `D.wall.questions` (answers `today:<spot>`, boxes from the fit's tolerance).
+- **Tests:** `tests/test14r.js` (Node, MUTATE), `tests/test14s.js` (scenes geo_here, geo_go, geo_city, geo_rise, geo_wipe, geo_quiz + st_card's 3,
+  MUTATE), run twice.
 
-## Steps (brief order: 0, 1, 5, 4, 2, 3, 6, 7, 8, 9, then the tests)
-- [x] 0 the day cyclic: time-plan.js `cyclic:true`, `timeWrap`, `dayForward`, timeAt's night → dawn blend; time-day.js tap forward, drag on past night, arrows wrap; realHourOffer by timeStop; tm_day extended (night › dawn forward)
-- [x] 1 the shelf: story-shelf-plan.js (pure), story-shelf.js (P.stories memory, Explore › Stories after the places or last, the card's Stories section, album heard, rally bank), storyOfSet / storyShelfList in story-plan.js
-- [x] 5 S2 "Two ravens and a ship" (Legend) and S3 "Seven months of opera" (Curiosity) on 6.4, EN/PT, Fun/Expert, Quick/Classic/Deep
-- [x] 4 the endings: `myth` (verdict, its find, Fun's stars, tell it back + Reader line), `told` (never two asks in a row), S1's rally question
-- [x] 2 the weave: story-weave.js (hook via `route.entryLine`, teasers on `route.afterStop` committed on `route.link`, payoff, end's payoff + callback via `route.exitLine`, the cameo once); wall-route.js gains the two pipes
-- [x] 3 the ambient story offer through `amb.woke` (one owner, after the one pace; 4 min between story offers; never a story route's story); story-show's own tick retired
-- [x] 6 formats: the tile comic (stMedia: panel unfolding tile by tile on the wall beside its place, over the reel in the film; label); close your eyes (stEyes: bed, dim, cue, sounds caption); media: s11_media.py 4 takes, 2 library engravings
-- [x] 7 the visit card's Your stories (capture-plan row `stories`, visit-card.js, 1.3 row)
-- [x] 8 the Editor: 1.3 › Explore menu › Stories, Where it sits, The shelf now; 6.0 › Stories (exp:storyrules); 6.4 › The end: Myth or fact rows, The rally; a beat's Media + Make a panel (MEDIA_MAKE `panel`); 3.3.7 › Its Stories section (pl:stories); 1.3 › The visit card › Your stories
-- [x] 9 the new lines registered (story-show's voice.lines: S2, S3 beats, kind lines, hooks, verdicts, finds, tell it back, tease/gist/callback; st_myth_right/wrong): not rendered
-- [x] tests, print, docs, merge plan 197: test14p ALL PASS 7 + 6 MUTATEs red; test14q green on runs 4 and 5 (runs 1-3 reds mine, fixed) + MUTATE=1 7 reds; green alone: test14j, 14k, 14l, 14m, 14n, 14o (tm_day moved), 14d, 14f, test8u (+6 scenes); test9x red only on [voice] (new lines registered, not rendered); print stories/cap/stories.png; PROTOTYPE_STRUCTURE, tests/README; merge plan 197 "Stories 80 % done"; build at 0
+## Steps (brief order: 0-9, then the tests)
+- [x] 0 the card's Stories: `storyCardPick` (story-shelf-plan.js), 3 then More stories (n) › → Explore › Stories at the place's section; scene st_more
+- [x] 1 You are here (M9): geo-way.js tag at the wall's right end with Today's city (Fun the sticker with the guide waving), the strip's museum mark; 3.1 passive rows
+- [x] 2 This way (M10): the badge on a tapped place, the arrow only with Facing verified; Fun walk/tram, Expert km + compass
+- [x] 3 Go see it (M11): sheet (the guide's line, Google/Apple per Settings › Maps app, destination-only URL), Save it for later (My list + P.cityLater), the visit card's row `city`, What next?'s section `city`; never in a tour step
+- [x] 4 the card's Today Map (M14): hero/scripts/m13_static_maps.py PNGs (light, dark), records map_today_*, pins (today, painted, You), Show it on the wall, Directions; 4.3 › Today Map › Show it on the wall
+- [x] 5 Today's city (M13): city-screen.js (screen `city`, switch in the search's map, band + sections, pins, You, route, summary, Show me on the wall, Fun treasure, text L list first); 2.6 › Wall mini-map › Today's city
+- [x] 6 H8 (blocks fallback: the footprints query failed twice, cap reached), geo-rise.js: ml_city3d rise along the grid, act 4 shows both (wipe), act 3 grid; 3.1 acts rows
+- [x] 7 M16: q_today_station (kind where_today, answers today:<spot>, box from the fit)
+- [x] 8 Editor rows (see the report's EDITOR_INDEX changes), row demos registered
+- [x] 9 lines registered (voice.lines): gw_here_line, gw_arrow_line, gw_go_line, gw_save_line, city_line, ml_city3d_line, ws_grid_line, ws_city_line (Fun + Expert, EN + PT)
+- [x] tests, print, docs, merge plan 200: test14r ALL PASS 7 (MUTATE=1: 7 red); test14s green on runs 2, 3 and 4 (run 1's geo_rise red: Reduce Motion set before a reset, fixed), MUTATE=1 7 red, MUTATE=arrow and =save red alone; green alone: test14h, test14i (moved: 5 looks), test14q (st_shelf moved to the 3-story pick), test14j, 14k, 14l, 14m, 14o, test14p, test14b, test14e, test8u (+7 scenes); test9x red only on [voice] (44 new lines, not rendered); test12g red only on [inplace] (stale before the round), [map] moved; test9v red on [panel] with Go see it Off too (not this round's); print map/cap/map80.png; PROTOTYPE_STRUCTURE, tests/README, hero/H8/README; build at 0
 
 ## Notes
-- Build at 0 at the start (stories/build0.txt) and after each step.
-- test8u's scene count moved +6. test14f: the arms print's name and credit carry no year (a picture's year in its name proposes a stop), the panels carry no depicts.
-- The last build (build14) adds two changes after the green runs: a guard in st_weave for a missing weave (only reached under MUTATE) and two badge words taken out of the voice registry (never said).
-
-## Media
-- Searched the library first (Wikimedia Commons, public domain): Lisbon's arms (Archivo historico nº 34, 1890) and Le Bas's 1757 engraving of
-  the opera's ruins, both recoloured by code into the tile's blue (assets/media/s11_s2_arms.jpg, s11_s3_lebas_ruins.jpg; $0).
-- Made: the tile comic's panels, Nano Banana 2.1 at 1K, square, 2 takes each for S2 and S3 (hero/scripts/s11_media.py, ledger run s11):
-  s2_1 $0.0412, s2_2 $0.0411, s3_1 $0.0409, s3_2 $0.0413 = **$0.1645** (ledger total $3.3326). Picked s2 take 1 (the ravens large and readable)
-  and s3 take 1 (the façade clear, people arriving) -> assets/media/s11_s2_panel_take1.jpg, s11_s3_panel_take1.jpg. No video shot (the painting,
-  the living river and the birds show every beat). The other takes stay in the round's scratch (stories/media/).
+- Build at 0 at the start (map/build0.txt).
 
 ## To 100 % (call 178: built to 80 %; the rest for the final 80 -> 100 % phase)
+- (The map 80 %) H8 and the static maps are drawn from the streets alone: the footprints' Overpass query failed twice (502, a mirror's timeout) and the round's cap is two, so no third was sent. Run `hero/H8/h8_fetch.py` once, then h8_mesh, h8_project, h8_blender and `hero/scripts/m13_static_maps.py`: the massing becomes buildings, the maps gain them. DGT LiDAR heights in Unity.
+- (The map 80 %) The rise is the picture revealed cell by cell (each cell sliding up out of its tile); Fun's pop and soft tick, Expert's heights on tap and the sources line not built; the massing a few cm proud of the wall (true parallax) is Unity's.
+- (The map 80 %) Act 4's wipe runs on the act's own time (both: the photo first); a wipe the visitor drags, or follows the time control, is Unity's shader mask (`_4.8`'s control). The grid is today's streets inside the palace's region; the old streets of the 1756-58 plan (faint, "Reconstruction") and the whole Baixa await the plan's georeference (half a day of points); M8 (Tinoco's 1650 plan draped) not built.
+- (The map 80 %) You are here shows with Today's city (and the strip during a route); on the Wall Locator and in the welcome not yet; Expert's "the Madre de Deus convent, 1509" line not written (the site's name shows).
+- (The map 80 %) The badge's place in focus is a tapped place (On tap); a place held in view, the "all of Lisbon around you" ring and Reduce Motion's no-swing not built; the arrow's angle is the facing's, not yet the tracked camera's yaw (Unity GeoDirectionRule).
+- (The map 80 %) Go see it: Expert's walking and transit times and the opening line from Practical Info not shown; the geo: URL (Android's default) is declared but the Lab offers Google and Apple; Fun's "Let's go!" shown to the family's reader (the Reader) not wired.
+- (The map 80 %) The card's Today Map: its words (Praça do Comércio, Baixa) are the block's own and the Lab's demo spot is the Praça Dom Luís I (one source: the block reads today.at, B2's To 100 %); the reference card holds no Today Map block, so the page (Visit › Map today) is where it shows.
+- (The map 80 %) Today's city: street names in Expert drawn on the image (Python), a scale bar, the search's filters on the pins, Calm's no fly-to, the route's line through every stop; the treasure map's lines heavier than they should be; a dark treasure form.
+- (The map 80 %) M16: one Where today question (the station); Expert's "drag today's pin onto the painting", the distance off in metres, the hint ladder's "Warmer" by distance not built; the bank's Editor shows the kind (passive) but no Add a spot.
+- (The map 80 %) App › 1.2 › Components › Map (the Map component's looks per theme, moved up from 4.3's element) proposed to the index, not built: the static images carry the looks (light, dark, treasure).
+- (The map 80 %) test10x / test10y (the new 2.6, 3.1, 4.3, 1.3 rows against EDITOR_INDEX) and the self-test not run.
 - (Stories 80 %) S3's guess is a spoken line (Seventy years? Seven years?): the Guess the year slider in months (§5.9) not built; S3's lady at the opera (Raquel · Sonia cameo) not written.
 - (Stories 80 %) The shelf's Fun look (big tiles with the guide's face, the kind as a sticker) and Expert's sources' count not built: one list for all; the set stories are History with their section's name.
 - (Stories 80 %) The weave's teasers come only from 6.4 stories with words (tease, gist, callback); a card's Story block has none; the hook is the finale's story (S1) said at the first stop, not in the welcome's own words; the payoff at the route's end line, not after the show.

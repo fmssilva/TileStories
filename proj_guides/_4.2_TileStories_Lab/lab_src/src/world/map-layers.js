@@ -19,7 +19,7 @@
 /* the fixed rules: Fun's and text L's names at most; the fade out (s); the reveal's soft edge (the plane's share); text L's list */
 var ML_RULES={labels_small:3,out_s:0.6,edge:0.08,inview:6};
 /* the visitor's group (runtime): on, which layers, the reveal's start, the lines said this time */
-ui.city={on:false,layers:{streets:true,shore:true,spots:true},t0:0,hideT0:0,shown:false,said:{},offered:false,by:""};
+ui.city={on:false,layers:{streets:true,shore:true,spots:true,city3d:false},t0:0,hideT0:0,shown:false,said:{},offered:false,by:""};
 /* the wall's map uses (Places › The wall › On the wall, cue Button), each resolved now */
 function mlUses(){return(D.wall.onWall||[]).map(function(u){var r=effectResolve(u);return r&&r.kind==="map layer"?{u:u,r:r,layer:r.o.layer}:null}).filter(Boolean)}
 /* is the time at Today (every map look's When) */
@@ -56,15 +56,15 @@ ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
   if(k==="see"){if(ui.tc)ui.tc.lastTouch=performance.now();mlOpen("offer");if(ui.tc)tcDraw();return}
   if(k==="home"){mlClose();timeGlide(axisHome("years"),"home");return}
   // a layer's switch: on or off (its line the first time it comes on)
-  var was=C.layers[k];C.layers[k]=!was;if(!was){var ln=k==="spots"?"ml_spots_line":k==="shore"?"ml_shore_line":"ml_streets_line";if(!C.said[ln]){C.said[ln]=1;say(TXT(ln),function(){},function(){})}}mlBar();worldKick()},true);
+  var was=C.layers[k];C.layers[k]=!was;emit("ml.layer",k,!was);if(!was&&k!=="city3d"){var ln=k==="spots"?"ml_spots_line":k==="shore"?"ml_shore_line":"ml_streets_line";if(!C.said[ln]){C.said[ln]=1;say(TXT(ln),function(){},function(){})}}mlBar();worldKick()},true);
 
 /* ----- the bar: the title, the switches, the credit and the honesty line, ⌂ ----- */
 function mlBar(){var el=ph.querySelector(".ml-bar"),C=ui.city,show=C.on&&C.shown;if(!show){if(el)el.remove();return}if(!el){el=document.createElement("div");el.className="ml-bar";el.setAttribute("role","group");ph.appendChild(el)}
   el.setAttribute("aria-label",TXT("ml_title"));var big=mlBig(),hm=geoHonestM(),inv=big?mlInView():[];
   el.className="ml-bar"+(big?" ml-bar--big":"");
   el.innerHTML='<div class="ml-bar__head"><b class="ml-bar__title">'+esc(TXT("ml_title"))+'</b>'+compHtml("chip",{label:TXT("tc_home"),icon:"home",kind:"suggestion",attrs:' data-ml="home"'})+'</div>'+
-    '<div class="ml-bar__layers">'+[["streets","ml_streets"],["shore","ml_shore"],["spots","ml_places"]].map(function(x){return compHtml("chip",{label:TXT(x[1]),kind:"filter",on:!!C.layers[x[0]],attrs:' data-ml="'+x[0]+'" aria-pressed="'+!!C.layers[x[0]]+'"'})}).join("")+'</div>'+
-    '<div class="ml-bar__credit">'+esc(TXT("ml_credit"))+(!mlFun()&&hm?' · '+esc(fmt(TXT("ml_honest"),hm)):"")+'</div>'+
+    '<div class="ml-bar__layers">'+[["streets","ml_streets"],["shore","ml_shore"],["spots","ml_places"]].concat(mlUses().some(function(m){return m.layer==="city3d"})?[["city3d","ml_city3d"]]:[]).map(function(x){return compHtml("chip",{label:TXT(x[1]),kind:"filter",on:!!C.layers[x[0]],attrs:' data-ml="'+x[0]+'" aria-pressed="'+!!C.layers[x[0]]+'"'})}).join("")+'</div>'+
+    '<div class="ml-bar__credit">'+esc(TXT("ml_credit"))+(C.layers.city3d?' · '+esc(TXT("ml_city3d_credit")):"")+(!mlFun()&&hm?' · '+esc(fmt(TXT("ml_honest"),hm)):"")+'</div>'+
     (inv.length?'<div class="ml-bar__inview">'+esc(fmt(TXT("ml_inview"),fmtList(inv.slice(0,ML_RULES.inview).concat(inv.length>ML_RULES.inview?[fmt(TXT("ml_more"),inv.length-ML_RULES.inview)]:[]))))+'</div>':"");
   var sr=ph.querySelector(".mainc .mn-top");el.style.top=(sr&&sr.getClientRects().length?sr.offsetTop+sr.offsetHeight+8:wtTopBand()+8)+"px"}
 /* the streets in view (text L's list): every baked street with a stretch on the screen, by class, each name once */
@@ -81,7 +81,7 @@ on("world.drawUnder",function(e,now){var U=mlUses();ML.pend=[];if(!U.length||!wo
   // the painting dims (the one look rule's cap), then each layer, revealed along the river from the museum's end (the right)
   x.save();if(dim>0){x.globalAlpha=Math.min(0.3,dim)*env.a;x.fillStyle=themeVar("--ts-map-dim");x.fillRect(-pl.w,-pl.h,pl.w*3,pl.h*3);x.globalAlpha=1}
   var x0=env.sweep<1?pl.w*(1-env.sweep*(1+ML_RULES.edge)):-pl.w;if(env.sweep<1){x.beginPath();x.rect(x0,-pl.h,pl.w*3,pl.h*3);x.clip()}ML.x0=x0;
-  act.forEach(function(m){x.globalAlpha=env.a;if(m.layer==="streets")mlStreets(e,B.streets,m.r,u);else if(m.layer==="shore")mlShore(e,B.shore,m.r,u);else if(m.layer==="spots")mlSpots(e,B.spots,m.r,u);ML.drawn[m.layer]=Math.round(env.a*100)/100});
+  act.forEach(function(m){x.globalAlpha=env.a;if(m.layer==="streets")mlStreets(e,B.streets,m.r,u);else if(m.layer==="shore")mlShore(e,B.shore,m.r,u);else if(m.layer==="spots")mlSpots(e,B.spots,m.r,u);else if(m.layer==="city3d"&&typeof mlCity3d==="function")mlCity3d(e,m.r,env);ML.drawn[m.layer]=Math.round(env.a*100)/100});
   x.restore();ML.env=env;ML.dim=Math.min(0.3,dim)*env.a});
 /* the layers' words over everything, after the places' names are placed (world.drawOver): each kept off the markers, the places' names
    (WORLD.placed) and each other, the most important first (the shore's, the spots', then the streets'); one that finds no room is left out */

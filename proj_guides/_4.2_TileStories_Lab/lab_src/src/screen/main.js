@@ -12,7 +12,7 @@
    - the zoom buttons (Unity's zoom_settings.show_ui_buttons), Pointing (world/pointing.js).
    Lab only: the preview bar's Phone · Scene switch (LAB.screen): Scene is W's Wall view, the wall without the app's chrome, every
    shape outlined. Unity: one UI Toolkit screen over the camera (UI/Screen/Main, new), NavBarView, MinimapView, SearchUIHost. */
-D.app.main={search:{at:"top",voice:"field",filter:true,suggest:true,finds:"all",recent:true,map:true,filters:"both"},minimap:{at:"lost",dots:true},near:"search",
+D.app.main={search:{at:"top",voice:"field",filter:true,suggest:true,finds:"all",recent:true,map:true,filters:"both"},minimap:{at:"lost",dots:true,city:"second"},near:"search",
   buttons:{items:["explore","azu","you","",""]},hints:{tracking:true},zoom:{buttons:false}};
 /* the action bar's catalogue: what each button is and where it goes (Unity: one ScriptableObject row each); the default bar is W's
    Explore · ✦ · You (call 55 a): Settings lives inside You */

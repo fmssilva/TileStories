@@ -12,7 +12,7 @@
 /* the card's model for this visit (the route just walked, else the tour just played) */
 function vcModelNow(){var v=capVisitNow(),R=capCfg().rows||{},aud=audienceNow(),q=v.quiz&&+v.quiz.n>0?v.quiz:G.te&&G.te.quiz||null;
   return visitCardModel({walked:v.walked,known:capKnown(),of:youPlaces().length||(D.wall.pois||[]).length,aud:aud,stamps:aud==="fun"?vcStamps(v):[],quiz:q,minutes:capMinutes(v),
-    photo:!!ui.cap.kept.photo,rows:R,textL:capTextL(),stories:typeof stVisitStories==="function"?stVisitStories():[],storiesOf:typeof stShelfCount==="function"?stShelfCount():0})}
+    photo:!!ui.cap.kept.photo,rows:R,textL:capTextL(),stories:typeof stVisitStories==="function"?stVisitStories():[],storiesOf:typeof stShelfCount==="function"?stShelfCount():0,city:typeof gwLaterNames==="function"?gwLaterNames():[]})}
 /* Fun's stamps this visit: the album's marks held (the route's, the medals, the sets'), then the places walked that are found */
 function vcStamps(v){var out=[],seen={};try{albumStamps().forEach(function(it){if(albumItemGot(it))out.push({entry:it.entry,glyph:albumMarkGlyph(it)})})}catch(e){}
   (v.walked||[]).forEach(function(w){var p=placeById(w.id);if(!p||seen[w.id]||!albumFound(w.id))return;seen[w.id]=1;var sym=p&&wallCat(p).symbol;out.push({entry:w.id,glyph:UI_ICONS[sym]?sym:"pin"})});return out}
@@ -51,6 +51,9 @@ function vcRender(M){var cv=document.createElement("canvas");cv.width=CAP_W;cv.h
     if(M.rows.indexOf("stories")>=0){ty=Math.max(ty,y+64*k)+30*k;c.fillStyle=accT;capText(c,TXT("cap_stories").toUpperCase(),X,ty,W,"600",26*k,"--ts-font-body");ty+=50*k;c.fillStyle=ink;
       capText(c,fmt(TXT("cap_stories_n"),fmtNum(M.storiesN),fmtNum(M.storiesOf)),X,ty,W,"600",40*k,"--ts-font-display");ty+=50*k;c.fillStyle=ink2;
       M.stories.forEach(function(st,i){capText(c,(i?"· ":"★ ")+st.name,X,ty,W,i?"400":"600",28*k,"--ts-font-body");ty+=42*k});vcLast.stories={n:M.storiesN,of:M.storiesOf,names:M.stories.map(function(x){return x.name})}}
+    // round 80 % · The map (M11): To see in the city: the places saved for later, each with its pin
+    if(M.rows.indexOf("city")>=0){ty=Math.max(ty,y+64*k)+30*k;c.fillStyle=accT;capText(c,TXT("cap_city").toUpperCase(),X,ty,W,"600",26*k,"--ts-font-body");ty+=50*k;c.fillStyle=ink;
+      M.city.forEach(function(q){vcIcon(c,"pin",X,ty-26*k,30*k,ink);capText(c,q.name,X+42*k,ty,W-42*k,"600",30*k,"--ts-font-body");ty+=44*k});vcLast.city={n:M.cityN,names:M.city.map(function(x){return x.name})}}
     // Fun's stamps, or Expert's quiz score
     ty+=30*k;
     if(M.rows.indexOf("stamps")>=0){c.fillStyle=accT;capText(c,TXT("cap_stamps").toUpperCase(),X,ty,W,"600",26*k,"--ts-font-body");ty+=30*k;var sr=44*k,gap=16;

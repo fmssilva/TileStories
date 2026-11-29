@@ -1,0 +1,57 @@
+/* From the wall to the city (world/geo-way.js, round 80 % · The map): You are here's tag on the wall (Fun's sticker with the guide
+   waving), the direction badge of the place in focus, the Go see it sheet, the card's Today Map made real (the static map and its pins),
+   What next?'s Go see it row and the strip's museum mark. Every value a theme token. Unity: YouAreHereView (world-space), DirectionBadgeView,
+   MapsHandoffView, TodayMapBlockView (UI Toolkit USS from the same tokens). */
+.gw-here{position:absolute;z-index:6;display:flex;align-items:center;gap:var(--ts-space-2);translate:-50% -50%;width:max-content;max-width:min(17em,85%);
+  padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-pill-radius);background:var(--ts-app-glass);box-shadow:var(--ts-glass-shadow);color:var(--ts-ink);cursor:pointer;pointer-events:auto}
+.gw-here--right{translate:-100% -50%}
+.gw-here--left{translate:0 -50%}
+.gw-here__t{display:flex;flex-direction:column;min-width:0}
+.gw-here__t b{font:700 var(--ts-size-body)/1.2 var(--ts-font-display);white-space:nowrap}
+.gw-here__t small{font:600 var(--ts-size-caption)/1.25 var(--ts-font-body);color:var(--ts-ink-2)}
+.gw-here__end{font:700 var(--ts-size-heading)/1 var(--ts-font-display);color:var(--ts-accent-text);font-style:normal}
+/* Fun: a sticker, a little tilted, the guide's face waving from its corner */
+.gw-here--fun{background:var(--ts-surface);border:var(--ts-outline-width) solid var(--ts-accent);border-radius:var(--ts-radius-l);rotate:-4deg}
+.gw-here--fun .gw-here__t b{font-size:var(--ts-size-lede)}
+.gw-here__guide{display:block;width:var(--ts-icon-button-l);height:var(--ts-icon-button-l);margin:calc(-1 * var(--ts-space-4)) 0 calc(-1 * var(--ts-space-2)) calc(-1 * var(--ts-space-3));flex:none}
+.gw-here__guide img{width:100%;height:100%;object-fit:contain}
+.gw-here__guide.is-waving img{transform-origin:50% 90%;animation:gw-wave var(--ts-duration-slower) var(--ts-ease-in-out) infinite}
+@keyframes gw-wave{0%,100%{rotate:0deg}25%{rotate:-8deg}75%{rotate:8deg}}   /* tween: YouAreHereView, the guide waving (rotate -8 -> 8 deg about its foot), none at Calm and Reduce Motion */
+/* the direction badge: the arrow, the place's name today and its distance, Go see it */
+.gw-dir{position:absolute;left:50%;z-index:6;translate:-50% 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;width:max-content;gap:var(--ts-space-3);max-width:calc(100% - 2 * var(--ts-space-3));
+  padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-l);background:var(--ts-app-glass);box-shadow:var(--ts-glass-shadow);color:var(--ts-ink)}
+.gw-dir__arrow{display:grid;place-items:center;flex:none;width:var(--ts-icon-button-m);height:var(--ts-icon-button-m);border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent)}
+.gw-arrow{width:var(--ts-icon-size);height:var(--ts-icon-size);transition:transform var(--ts-duration-slow) var(--ts-ease)}
+.gw-dir__t{display:flex;flex-direction:column;min-width:10em}
+.gw-dir__t small{font:600 var(--ts-size-caption)/1.25 var(--ts-font-body);color:var(--ts-ink-2)}
+.gw-dir__t b{font:700 var(--ts-size-body)/1.25 var(--ts-font-body);white-space:nowrap}
+.gw-dir--big .gw-dir__t b{font-size:var(--ts-size-lede)}
+/* the Go see it sheet: a scrim and the panel at the foot */
+.gw-go{position:absolute;inset:0;z-index:var(--ts-layer-dialog);display:flex;align-items:flex-end}
+.gw-go__scrim{position:absolute;inset:0;background:var(--ts-scrim)}
+.gw-go .gw-go__panel{position:relative;width:100%;margin:var(--ts-space-3);border-radius:var(--ts-radius-xl);box-shadow:var(--ts-shadow-overlay)}
+.gw-go .gw-go__panel .ts-ibtn{position:absolute;top:var(--ts-space-2);right:var(--ts-space-2)}
+.gw-go__face{display:block;width:var(--ts-icon-button-l);height:var(--ts-icon-button-l)}
+.gw-go__face img{width:100%;height:100%;object-fit:contain}
+.gw-go__btns{display:flex;flex-direction:column;gap:var(--ts-space-2);margin-top:var(--ts-space-3)}
+/* the card's Today Map, real: the static map, today's spot (the pin), the painted spot (a hollow ring), You (an edge arrow off the map) */
+.tmap-real{position:relative;overflow:hidden;border-radius:var(--ts-radius-m);line-height:0}
+.tmap-real img{width:100%;height:auto;display:block}
+.tmap-real__pin{position:absolute;translate:-50% -100%;color:var(--ts-accent);line-height:0}
+.tmap-real__pin .ts-icon{width:var(--ts-icon-button-m);height:var(--ts-icon-button-m)}
+.tmap-real__painted{position:absolute;width:var(--ts-dot-size);height:var(--ts-dot-size);translate:-50% -50%;border-radius:var(--ts-radius-round);
+  border:var(--ts-outline-width) dashed var(--ts-ink);background:var(--ts-clear) /* unity: sprite (a dashed ring) */}
+.tmap-real__you{position:absolute;translate:-50% -50%;display:flex;align-items:center;gap:var(--ts-space-1);padding:var(--ts-space-1) var(--ts-space-2);
+  border-radius:var(--ts-pill-radius);background:var(--ts-ink);color:var(--ts-surface);font:700 var(--ts-size-caption)/1.2 var(--ts-font-body)}
+.tmap-real__you.is-edge{translate:-100% -50%}
+.tmap-real__you i{font-style:normal}
+.tmap-real__btns{display:flex;flex-wrap:wrap;gap:var(--ts-space-2);margin-top:var(--ts-space-3)}
+/* What next?'s Go see it */
+.te-city{display:flex;align-items:center;gap:var(--ts-space-2);flex-wrap:wrap}
+.te-city small{font:600 var(--ts-size-caption)/1.25 var(--ts-font-body);color:var(--ts-ink-2)}
+/* the strip's museum mark at its end */
+.ws-museum{position:absolute;top:50%;translate:-100% -50%;padding:0 var(--ts-space-1);border-radius:var(--ts-pill-radius);background:var(--ts-ink);color:var(--ts-surface);
+  font:700 var(--ts-size-caption)/1.4 var(--ts-font-body);white-space:nowrap;pointer-events:none}
+.ws-museum--left{translate:0 -50%}
+.ws-bar .ws-museum b{display:none}
+.ws-bar .ws-museum{width:var(--ts-dot-size);height:var(--ts-dot-size);padding:0}

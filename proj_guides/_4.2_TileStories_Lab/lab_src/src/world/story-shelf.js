@@ -14,7 +14,7 @@
    Unity PROPOSED: StoryMemory (the visit's), StoryShelfView (UI Toolkit ListView, grouped), CardStoriesView, StoryOfferRule in
    AmbientPivotRule. */
 D.app.explore.stories=true;D.app.explore.storiesAt="places";
-["st_shelf","st_shelf_n","st_shelf_here","st_heard","st_len"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
+["st_shelf","st_shelf_n","st_shelf_here","st_heard","st_len","st_more"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 P.stories=null;
 
 /* ----- the visit's memory ----- */
@@ -51,12 +51,24 @@ on("explore.secs",function(h){return D.app.explore.storiesAt==="last"?h+stShelfH
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-xpstory]");if(!t)return;e.preventDefault();e.stopPropagation();feedback("tap");if(typeof findReset==="function")findReset();
   storyPlay(t.dataset.xpstory,{by:t.closest(".st-shelf")?"the card's Stories":"the shelf"})},true);
 
-/* ----- the card's Stories section: every story of the place (its Story block's and every story that touches it), under the hero ----- */
-function stCardStories(pt){var ids=(D.wall.pois||[]).filter(function(p){return p.card===pt||p.point===pt}).map(function(p){return p.id});
+/* ----- the card's Stories section: the place's stories, the 3 nearest first (call 199 (2): its own, then the ones passing through,
+   unheard before heard; storyCardPick), then "More stories ›" (Explore › Stories at that place's section), under the hero ----- */
+function stCardIds(pt){return(D.wall.pois||[]).filter(function(p){return p.card===pt||p.point===pt}).map(function(p){return p.id})}
+function stCardStories(pt){var ids=stCardIds(pt);
   return storyShelfList().filter(function(x){return x.beats&&x.beats.length&&(x.point===pt||storyPlaces(x).some(function(id){return ids.indexOf(id)>=0}))})}
-function stCardHtml(pt){if(!stShelfOn())return"";var c=stCtx(),list=stCardStories(pt);if(!list.length)return"";var mem=stMem();
+/* each story's facts for the pick: its own (its card's, or it starts here), how far along the wall its nearest place is, heard */
+function stCardFacts(pt,list){var ids=stCardIds(pt),me=ids[0]?placeById(ids[0]):null,mem=stMem();
+  return list.map(function(x){var pl=storyPlaces(x),dx=me?Math.min.apply(null,[1e9].concat(pl.map(function(id){var q=placeById(id);return q?Math.abs(q.pos.x-me.pos.x):1e9}))):0;
+    return{id:x.id,own:x.point===pt||ids.indexOf(pl[0])>=0,dx:dx,heard:storyIsHeard(mem,x.id)}})}
+function stCardHtml(pt){if(!stShelfOn())return"";var c=stCtx(),list=stCardStories(pt);if(!list.length)return"";var mem=stMem(),pick=storyCardPick(stCardFacts(pt,list)),by={};list.forEach(function(x){by[x.id]=x});
+  var ids=stCardIds(pt),me=ids[0]?placeById(ids[0]):null,sec=me&&typeof findSecOf==="function"?findSecOf(me):"";
   return'<section class="st-shelf" data-stshelf="'+esc(pt)+'"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("st_shelf_here")+'</b>'+
-    compHtml("list",{rows:list.map(function(x){var f=stShelfFacts(x,c);f.heard=storyIsHeard(mem,x.id);return stShelfRow(f)})})+'</section>'}
+    compHtml("list",{rows:pick.ids.map(function(id){var x=by[id],f=stShelfFacts(x,c);f.heard=storyIsHeard(mem,x.id);return stShelfRow(f)})})+
+    (pick.more?compHtml("button",{label:fmt(TXT("st_more"),fmtNum(pick.more)),kind:"text",size:"s",hook:"st-more",attrs:' data-stmore="'+esc(sec)+'"'}):"")+'</section>'}
+/* More stories ›: Explore › Stories, scrolled to the place's section of the shelf */
+ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-stmore]");if(!t)return;e.preventDefault();e.stopPropagation();feedback("tap");
+  ui.xpStoryAt=t.dataset.stmore||"";goScreen("explore",{stop:"closed"});renderPhone(false)},true);
+on("renderPhone.after",function(){if(ui.view!=="explore"||ui.xpStoryAt==null)return;var z=ph.querySelector('.xp-st [data-xpzone="'+ui.xpStoryAt+'"]')||ph.querySelector(".xp-st");ui.xpStoryAt=null;if(z)z.scrollIntoView({block:"start"})});
 on("cardScreen.html",function(h){if(typeof inDemoCard!=="undefined"&&inDemoCard)return h;var pt=ui.m&&ui.m.poi||"painting",c=stCardHtml(pt);if(!c)return h;
   var i=h.indexOf('<div class="hero"');if(i<0)return c+h;var j=h.indexOf("</div></div>",i);return j<0?h:h.slice(0,j+12)+c+h.slice(j+12)});
 on("story.memory",function(){if(ui.view==="explore"||ph.querySelector(".st-shelf"))renderPhone(false)});

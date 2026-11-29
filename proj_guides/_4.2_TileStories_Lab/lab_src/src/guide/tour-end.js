@@ -18,7 +18,8 @@
    ScrollViews, its rise and the cards' stagger as USS transitions (translate and opacity, transition-delay per card; DOTween for the
    ScrollView's scrollOffset to the showcase); Reduced Motion: opacity only (AccessibilitySettings) */
 D.guide.teOn=true;D.guide.teWhere="show";D.guide.teBlock={};D.guide.teStart="open";
-D.guide.teSec={qs:true,ask:true,near:true,act:true};D.guide.teOrder=["qs","ask","near","act"];
+/* round 80 % · The map (M11): Go see it, the place today (world/geo-way.js answers te.city) */
+D.guide.teSec={qs:true,ask:true,near:true,city:true,act:true};D.guide.teOrder=["qs","ask","near","city","act"];
 D.guide.teQsN="3";D.guide.teQsSrc="own";D.guide.teQs={painting:[T("Who lived in the palace?","Quem vivia no paço?")]};
 D.guide.teNearN="3";D.guide.teNearRule="pcd";
 /* round P10.7f (_4.7 §4.3): a point's picks are its place's Linked places (Places › 3.3.1: the author's own links and the code's
@@ -28,7 +29,7 @@ G.te={open:false,offer:false,poi:null,len:0,quiz:null,played:{},steps:null,ends:
 /* the showcase: the first block of the card in this order (the one list; Unity: GuideTourEnd.ShowcaseOrder) */
 var TE_SHOW=[["play",["knowledge_check","poll"],"a game or the quiz the visitor has not played"],["model",["model_3d"],"a 3D model"],["video",["video"],"a video"],
   ["gallery",["gallery"],"a gallery"],["ba",["before_after"],"a before and after"]];
-var TE_SECS={qs:"Suggested questions",ask:"Ask right away",near:"Explore nearby",act:"Small actions"};
+var TE_SECS={qs:"Suggested questions",ask:"Ask right away",near:"Explore nearby",city:"Go see it",act:"Small actions"};
 /* the region the showcase sits in: below the card's close and settings, above the panel (and Azu's bubble when the block fits there too) */
 var TE_TOP=64,TE_FLY_MS=750,TE_FLY_Y=.3,TE_BUB_MS=3500;
 function teCfg(){return D.guide}
@@ -151,6 +152,7 @@ function teSecHtml(id,poi){var c=teCfg();if(c.teSec&&c.teSec[id]===false)return"
     var tb=function(k,w,kind,hook){return compHtml("button",{label:w,kind:kind||"soft",size:"s",hook:hook||"",attrs:' data-te="'+k+'"'})},dot='<i class="te-dot" aria-hidden="true"></i>';
     if(pz)return'<div class="te-acts te-pz">'+tb("cont",svLabel(pz),"main","te-cont")+tb("again",TXT("te_again"))+'</div>';
     return'<div class="te-acts">'+tb("again",TXT("te_again"))+(qz?dot+tb("quiz",TXT("te_quiz")):"")+dot+tb("done",TXT("te_done_btn"),"text","te-fin")+'</div>'}
+  if(id==="city")return pipe("te.city","",poi);
   return""}
 function tePanelHtml(poi){poi=poi||svPoi();return'<i class="te-grab" aria-hidden="true"></i>'+teHeadHtml(poi)+pipe("te.top","",poi)+(teCfg().teOrder||[]).map(function(id){return teSecHtml(id,poi)}).join("")}
 function tePillHtml(){var face=guideSetting("mascot")!==false?'<span class="te-head-crop">'+mascotStill()+'</span>':uiIcon("sparkles","fill");return'<button type="button" class="te-po" data-te="open" aria-label="'+TXH("te_title")+'"><span class="te-face">'+face+'</span><span class="te-pt">'+TXH("te_title")+'</span>'+uiIcon("up")+'</button>'+compHtml("iconButton",{icon:"close",kind:"plain",hook:"te-x",aria:TXT("te_close"),attrs:' data-te="done"'})}
@@ -268,7 +270,7 @@ function teInvGo(){var v=G.te.inv;if(!v)return;G.te.inv=null;teInvDraw();goScree
 /* ----- the Editor: Guide › 7.2 The tour › The tour's end (after Ways in) ----- */
 function teRingSel(key){key=String(key||"");if(/teWhere|teBlock/.test(key)){var sc=G.te.sc||teShowcase();return sc.ref==="hero"?".hero":'[data-ref="'+sc.ref+'"]'}
   if(/teSec\.qs|teQs|tq/.test(key))return".te-qs|.tepanel|.tepill";if(/teSec\.ask/.test(key))return".te-ask|.tepanel|.tepill";if(/teSec\.near|teNear/.test(key))return".te-near|.tepanel|.tepill";
-  if(/teSec\.act/.test(key))return".te-acts|.tepanel|.tepill";if(key==="asks")return".tebub|.teazu|.tepanel";if(/teStart/.test(key))return".tepill|.tepanel";return".tepanel|.tepill|.gdock|.gask"}
+  if(/teSec\.city/.test(key))return".te-city|.tepanel|.tepill";if(/teSec\.act/.test(key))return".te-acts|.tepanel|.tepill";if(key==="asks")return".tebub|.teazu|.tepanel";if(/teStart/.test(key))return".tepill|.tepanel";return".tepanel|.tepill|.gdock|.gask"}
 /* each row's demo: the tour's last step played (its line said), then the end as configured, the part the row changes ringed */
 function teEndStep(){return(D.tour.guideSteps||[]).filter(function(s){return s.act==="end"&&scopeShownSome(s)}).pop()||null}
 function teDemo(key,o){o=o||{};if(G.on)stopTour();var st=teEndStep();goScreen("main",{stop:"full"});setOverlay("settings",false);P.introSeen=true;G.te.demoKey=key;G.te.lineForce=o.line||null;
@@ -289,6 +291,7 @@ function teEdHtml(){var c=teCfg(),poi=svPoi(),nm=nameMid(teName(poi,"en"),"en"),
   var secRow=function(id,j){var h={qs:"2-3 chips, one line each (a row that scrolls sideways if needed): this point's own questions (below), else made from the card's own words by the templates (a heading that asks, a date, a king or queen, a heading or a name), with no AI; never one the tour answered word for word. A tap asks Ask the mascot at once, the answer in the guide panel.",
       ask:"One row: a field (“"+nameIn(TXT("te_ask_ph"),"{point}",teName(poi),langNow().lang)+"”) and a 44 px microphone, Ask the mascot's own path: its full view opens with the question asked (or listening).",
       near:"3-5 cards: the point's picture (its hero's crop of the wall), its name and why (“Part of this palace”, “On the same square”, “Nearby · short tour”), most related first. A tap makes the panel minimal, flies the wall to the point and opens its card with its invitation (“A short tour of the Torreão?”); a point with no card opens Ask about the view about it.",
+      city:"One row (round 80 % · The map, M11): Go see it · the place's name today, with how far it is in the visitor's words. A tap opens the guide's warm line, the maps app (Settings › Maps app: Ask, Google, Apple; a URL with only the destination, in a new tab) and Save it for later (My list, and the visit card's To see in the city). Shown when the place has a spot today (3.3.1); never during a tour step.",
       act:"One quiet row: Start again · Play the quiz (only while the card's quiz is not played) · Done. Done closes the panel; the ✦ menu then offers What next? until the visitor leaves the point."}[id];
     return row(TE_SECS[id],pseg("D.guide.teSec."+id,["true","false"],["On","Off"])+'<span class="teord"><button class="del" type="button" data-teord="'+id+'|-1"'+(j===0?" disabled":"")+' aria-label="Move '+esc(TE_SECS[id])+' up">&#9650;</button><button class="del" type="button" data-teord="'+id+'|1"'+(j===ord.length-1?" disabled":"")+' aria-label="Move '+esc(TE_SECS[id])+' down">&#9660;</button></span>',h+" ▲▼: its place in the panel.")};
   var subs={qs:row("How many",pseg("D.guide.teQsN",["2","3"],["2","3"]),"The most chips (2 or 3); fewer when the card gives fewer.",true)+

@@ -18,7 +18,7 @@
    State: D.app.capture (the author's), ui.cap (the sheet, the pictures made, the kept photo), ui.capVisit (the route just walked: its walked
    log, its time, its quiz), sgMem().capOffered (the visit's one offer). */
 COMP["ap:capture"]=["Screens","Capture and share"];
-D.app.capture={on:true,offer:"end",postcard:true,selfie:true,funStickers:true,card:true,rows:{time:true,strip:true,places:true,stories:true,stamps:true,score:true,photo:true}};
+D.app.capture={on:true,offer:"end",postcard:true,selfie:true,funStickers:true,card:true,rows:{time:true,strip:true,places:true,stories:true,city:true,stamps:true,score:true,photo:true}};
 /* the frame, a design pick per style (Style · Mode cells): Premium's clean tile frame, Playful's sticker frame */
 scopeDeclare("D.app.capture.frame","design",function(c){return c.style==="playful"?"stickers":"tiles"});
 D.app.capture.frame=scopeFull("D.app.capture.frame",function(c){return c.style==="playful"?"stickers":"tiles"});
@@ -221,7 +221,7 @@ edPart("ap:capture",function(){var C="D.app.capture";return fo("ap:capture",'Cap
     rowRo("The credit line",TXT("cap_credit"),"On every frame and the visit card, always: a fixed rule (the artwork's rights, Library › 5.6). Its words: Aa below.")+
     row("The visit card",pseg(C+".card",["true","false"],["On","Off"]),"One card the visitor keeps: the wall strip with the path as walked (a skipped stop left out, a detour drawn), the places seen, Fun's stamps or Expert's quiz score, the time and the photo. Unity: a UI Toolkit panel rendered to a texture (VisitCardView, PROPOSED).")+
     [["time","The time","“Tour complete · 28 min”, the visit's real time."],["strip","The wall strip and the path","The wall's picture as a band, each place walked numbered in order; a detour dashed; a skipped stop not drawn."],
-     ["places","The places seen","How many of the wall's places, and the first names (fewer at text L)."],["stories","Your stories","The stories heard this visit (P8): “You heard 2 of the wall's 7 stories”, the first names, the first starred to remember (fewer at text L); left out when none was heard."],["stamps","Fun's stamps","The album's stamps this visit: the route's, the medals, the places."],
+     ["places","The places seen","How many of the wall's places, and the first names (fewer at text L)."],["stories","Your stories","The stories heard this visit (P8): “You heard 2 of the wall's 7 stories”, the first names, the first starred to remember (fewer at text L); left out when none was heard."],["city","To see in the city","The places the visitor saved for later from Go see it (M11), each with its pin; left out when none was saved."],["stamps","Fun's stamps","The album's stamps this visit: the route's, the medals, the places."],
      ["score","Expert's quiz score","The visit's quiz answers, when a quiz was played; otherwise the row is left out."],["photo","The photo","The postcard or the selfie, when one was taken."]]
       .map(function(x){return row("The visit card · "+x[1],pseg(C+".rows."+x[0],["true","false"],["On","Off"]),x[2],true)}).join("")+
     row("Try",'<button class="ubtn sm" type="button" data-captry="postcard">The postcard</button> <button class="ubtn sm" type="button" data-captry="selfie">The selfie</button> <button class="ubtn sm" type="button" data-captry="card">The visit card</button>',"Shows it on the preview phone, as the visitor would open it from What next?.")+

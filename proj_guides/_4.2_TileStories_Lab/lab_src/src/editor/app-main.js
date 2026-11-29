@@ -33,6 +33,7 @@ edPart("ap:explore",function(){var E="D.app.explore";return fo("ap:explore",'Exp
 /* each row's demo: the main screen on the Lisbon 1755 wall, the part ringed (the wall turned away for the mini-map and the hint) */
 function amDemoWall(){if(LAB.wall!=="lisbon")setWall("lisbon")}
 rowDemos(function(key){
+  if(key==="D.app.main.minimap.city")return;   // world/city-screen.js shows Today's city
   if(/^D\.app\.explore\./.test(key))return{view:"explore",stop:"closed",ring:".xp"};
   var away=/^D\.app\.main\.(minimap\.(at|dots)|hints\.tracking)$/.test(key),ring=/search|near/.test(key)?".mn-search":/minimap/.test(key)?".mn-map":/hints/.test(key)?".mn-hint":/zoom/.test(key)?".mn-zoom":/buttons/.test(key)?".mn-bar":".mn-ptr|.mainc";
   if(/^D\.app\.(main|pointing)\./.test(key))return{wall:true,wait:0,act:function(){amDemoWall();if(ui.tap)tapClose();if(away)camTurn(70,0,0);else if(!camFlat())camTurn(0,0,0);renderPhone(false)},ring:ring}});

@@ -5,7 +5,8 @@
 //            real swipe moves the lit dot to the event at the inset (M1), the PT words.
 // [dialogue] on the Bubble and Chip components (no button of its own: the [reuse] ratchet has no Dialogue), the visitor's bubble hugs its
 //            words (never the block's width) in the accent (no colour-mix), the speaker named over the first line.
-// [map]      Today Map says the place in words (its name, its area, where it stood, PT) and never coordinates.
+// [map]      Today Map says the place in words (its name, its area, where it stood, PT) and never coordinates; its map (round 80 % · The map: the
+//            static map of the place, .tmap-real).
 // [related]  the wall's places by their PT names, each with its category's symbol (Marker Config › 2.1) and category word; the strip snaps.
 // [info]     Practical Info: the values in one column (every value's left edge the same), a real tap on See more opens it (See less), the
 //            block drawn again keeps it open (the trace, M2), the label row Visitar.
@@ -94,7 +95,7 @@ const LAB = path.join(__dirname, '..');
 
   // ---------- [map] ----------
   s = await at('today_map');
-  const mp = await J(`(function(){var blk=scr.querySelector('${s}');return{text:blk.innerText,place:(blk.querySelector(".tmap__place")||{}).textContent,area:(blk.querySelector(".tmap__area")||{}).textContent,map:!!blk.querySelector(".tmap__map .map")}})()`);
+  const mp = await J(`(function(){var blk=scr.querySelector('${s}');return{text:blk.innerText,place:(blk.querySelector(".tmap__place")||{}).textContent,area:(blk.querySelector(".tmap__area")||{}).textContent,map:!!blk.querySelector(".tmap__map .map,.tmap__map .tmap-real")}})()`);
   ok('[map] the place in words (Praça do Comércio, Baixa, Lisboa, where the palace stood) and never coordinates', mp.place === 'Praça do Comércio' && /Baixa, Lisboa/i.test(mp.area) && /O paço ficava/.test(mp.text) && !/\d+\.\d{3,}/.test(mp.text) && mp.map, mp);
   tsec('map');
 

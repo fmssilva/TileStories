@@ -1,0 +1,31 @@
+/* Today's city, the map's second view (world/city-screen.js, round 80 % · The map, M13): the static map edge to edge with the band, the
+   pins, You and the route; the summary of the picked place; the list (text L: first). Fun's treasure map: big pins on the parchment. Every
+   value a theme token. Unity: CityMapView (UI Toolkit USS from the same tokens). */
+.cs{display:flex;flex-direction:column;gap:var(--ts-space-3);min-height:100%;padding:var(--ts-space-4) var(--ts-space-3) calc(var(--ts-navbar-height) + var(--ts-space-4));background:var(--ts-bg);color:var(--ts-ink);overflow-y:auto}
+.cs-h{display:flex;align-items:center;gap:var(--ts-space-2)}
+.cs-switch{display:flex}
+.cs-map{position:relative;width:100%;border-radius:var(--ts-radius-l);overflow:hidden;line-height:0;box-shadow:var(--ts-elevation-1)}
+.cs-map img{position:absolute;inset:0;width:100%;height:100%}
+.cs-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cs-band{fill:var(--ts-map-water-band);stroke:var(--ts-map-water);stroke-width:3}
+.cs-sec circle{fill:var(--ts-surface);stroke:var(--ts-map-water);stroke-width:2.5}
+.cs-sec text{fill:var(--ts-ink);font:700 var(--ts-size-caption) var(--ts-font-body);text-anchor:middle}
+.cs-route{fill:none;stroke:var(--ts-accent);stroke-width:4;stroke-dasharray:10 8;stroke-linecap:round}
+.cs-band-tag{position:absolute;left:var(--ts-space-2);bottom:var(--ts-space-2);padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-pill-radius);background:var(--ts-surface);
+  color:var(--ts-ink);font:600 var(--ts-size-caption)/1.3 var(--ts-font-body)}
+.cs-pin{position:absolute;translate:-50% -50%;display:grid;place-items:center;width:var(--ts-touch-target);height:var(--ts-touch-target);padding:0;border:0;background:var(--ts-clear);cursor:pointer;
+  font:700 var(--ts-size-caption)/1 var(--ts-font-body);color:var(--ts-on-accent)}
+.cs-pin::before{content:"";position:absolute;width:var(--ts-icon-button-m);height:var(--ts-icon-button-m);border-radius:var(--ts-radius-round);background:var(--ts-accent);box-shadow:var(--ts-shadow-ring);z-index:-1}
+.cs-pin{isolation:isolate}
+.cs-pin--gone::before{background:var(--ts-ink-2)}
+.cs-pin.is-on::before{outline:var(--ts-outline-width) solid var(--ts-ink);outline-offset:2px /* unity: sprite (a ring) */}
+.cs-you{position:absolute;translate:-50% -50%;display:flex;align-items:center;gap:var(--ts-space-1);padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-pill-radius);
+  background:var(--ts-ink);color:var(--ts-surface);font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);line-height:1.2;white-space:nowrap}
+.cs-you.is-edge{translate:-100% -50%}
+.cs-you i{font-style:normal}
+.cs-credit{font:600 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
+.cs-pick .cs-pick__btns{display:flex;flex-wrap:wrap;gap:var(--ts-space-2);margin-top:var(--ts-space-2)}
+.cs-list{display:flex;flex-direction:column;gap:var(--ts-space-1)}
+/* Fun's treasure map: bigger pins */
+.cs--treasure .cs-pin::before{width:var(--ts-touch-target);height:var(--ts-touch-target)}
+.cs--treasure .cs-pin{font-size:var(--ts-size-body)}

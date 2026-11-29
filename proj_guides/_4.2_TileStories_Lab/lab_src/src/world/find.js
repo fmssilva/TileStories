@@ -108,7 +108,7 @@ function findFieldHtml(host,ph1,tools,label){var F=ui.find,mine=F.host===host,op
 /* the popup's whole content: over the wall (Main AR) the chips and the rows in the app's glass panel, then the map at its foot (the
    strip and its loupe: on the phone just above the keyboard); on Explore's page the rows as they are */
 function findPopAll(host){var h=findPopHtml(host);if(host!=="main")return h;var body=findChipsHtml()+h,map=D.app.main.search.map!==false&&LAB.wall==="lisbon"?wstFindHtml(lpGeom()):"";
-  return(body?compHtml("panel",{kind:"glass",bare:true,hook:"fd-glass",html:body}):"")+map}
+  return(body?compHtml("panel",{kind:"glass",bare:true,hook:"fd-glass",html:body}):"")+(map?pipe("find.map",map):"")}
 /* a block of rows in the popup: its words above (for the eye), its name for the screen reader */
 function findGroup(title,rows){return(title?'<b class="fd-eye '+compCls("type",["eyebrow"])+'" aria-hidden="true">'+esc(title)+'</b>':"")+compHtml("list",{role:"rowgroup",label:title||"",rows:rows})}
 /* one of Azu's lines in the popup: Azu's still (or the guide's spark) and the words */

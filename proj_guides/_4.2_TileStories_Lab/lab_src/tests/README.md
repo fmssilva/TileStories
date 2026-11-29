@@ -1247,3 +1247,11 @@ What each test file in this folder checks, by the modules it covers. How to run 
   console's `st_shelf`, `st_weave`, `st_offer`, `st_myth`, `st_comic`, `st_card`; [forms] PT, Fun's stars, text L's panel (MUTATE: shelf,
   weave, offer, myth, comic, card). Moved: test14o's `tm_day` (night › dawn forward), test8u (the console's scenes counted with this
   round's 6).
+- **80 % · The map: from the wall to the city, today's city from the painter's eye** (`world/geo-way-plan`, `world/geo-way`,
+  `world/city-screen`, `world/geo-rise`, `world/geo-way-scenes`, `world/story-shelf-plan`'s card pick, round 80 % · The map, calls 178, 199):
+  `tests/test14r.js` (Node, 1 s): [bearing] distances and bearings against hand-worked values; [facing] the arrow hidden until Verified,
+  bearing minus facing; [url] only the destination; [words] Fun's walk or tram, Expert's km and compass; [here] the museum past the wall's
+  right end; [mappx] a spot on a static map; [pick] the card's 3 stories (MUTATE: bearing, facing, url, words, here, mappx, pick).
+  `tests/test14s.js` (about 6 min) presses the developer's and the visitor's controls: the console's `st_more`, `geo_here`, `geo_go`,
+  `geo_city`, `geo_rise`, `geo_wipe`, `geo_quiz`; [forms] Fun's treasure map, text L's list first (MUTATE: more, here, arrow, go, save, city,
+  rise, wipe, quiz). Moved: test8u (the console's scenes counted with this round's 7).

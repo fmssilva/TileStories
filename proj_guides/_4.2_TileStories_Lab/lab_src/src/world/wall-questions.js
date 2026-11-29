@@ -58,24 +58,40 @@ D.wall.questions=[
     q:TAud({fun:T("Where on the wall is the river, with its boats and its people? Point at that part!","Onde é que está o rio na parede, com os barcos e as pessoas? Aponta para essa parte!"),
       expert:T("Point at the part of the wall along the river.","Aponte para a parte da parede junto ao rio.")}),
     why:TAud({fun:T("By the river! That's where the boats landed and people walked along the shore.","Junto ao rio! Era aí que os barcos chegavam e as pessoas passeavam pela margem."),
-      expert:T("The river front: the quays, the boats and the people walking along the shore.","A frente ribeirinha: os cais, os barcos e as pessoas a passear pela margem.")})}];
+      expert:T("The river front: the quays, the boats and the people walking along the shore.","A frente ribeirinha: os cais, os barcos e as pessoas a passear pela margem.")})},
+  /* round 80 % · The map (_4.10 M16): Where is this today? A question of the kind Where today: its answers are spots of today's city
+     ("today:<key>", its spots: each with its name and where it is, from the open map data), each answer's box on the wall where the wall's
+     georeference puts it, as wide as the fit's error (world/geo-plan.js); the rally asks it like any other. Unity: WallQuestion kind
+     WhereToday (PROPOSED) */
+  {id:"q_today_station",kind:"where_today",shown:"all",ok:["today:cais_sodre"],choices:["today:cais_sodre","today:ribeira_market","today:sao_paulo"],
+    spots:{cais_sodre:{name:T("the Cais do Sodré station","a estação do Cais do Sodré"),at:{lat:38.7059,lon:-9.1446},from:"osm"},
+      ribeira_market:{name:T("the Ribeira market","o Mercado da Ribeira"),at:{lat:38.7068,lon:-9.1459},from:"osm"},
+      sao_paulo:{name:T("the Igreja de São Paulo","a Igreja de São Paulo"),at:{lat:38.70796,lon:-9.14547},from:"osm:way/95417232"}},
+    q:TAud({fun:T("Where is this today? Today, trains and ferries leave from the Cais do Sodré station. Can you point where it is on the painting?","Onde fica isto hoje? Hoje, os comboios e os barcos partem da estação do Cais do Sodré. Consegues apontar onde fica na pintura?"),
+      expert:T("Where is this today? Point at the spot on the painting where the Cais do Sodré station stands now.","Onde fica isto hoje? Aponte o sítio da pintura onde hoje fica a estação do Cais do Sodré.")}),
+    why:TAud({fun:T("Right there, by the water! In the painting it's still the river's edge: the land was built out later.","Mesmo ali, junto à água! Na pintura ainda é a beira do rio: o terreno foi ganho mais tarde."),
+      expert:T("The station stands on land won from the Tagus in the 19th century: in the painting this is still the shore.","A estação está em terra ganha ao Tejo no século XIX: na pintura isto ainda é a margem.")})}];
 COMP["pl:questions"]=["Places","The wall › Questions"];
 /* a question by its id; an answer's name (a place's, or a section's) and its box on the wall (a place: RALLY_RULES.box round its point; a
    section: its band, the wall's height) */
 /* round 80 % Stories (F10 b): a heard story's question joins the bank by its id ("st:<story>", world/story-shelf.js) */
 function wqById(id){return(D.wall.questions||[]).filter(function(q){return q.id===id})[0]||firstAnswer("wall.question",id)||null}
-function wqAnsName(id){var m=/^zone:(.+)$/.exec(id||"");if(m){var z=zoneById(m[1]);return z?L(z.name):m[1]}var p=placeById(id);return p?L(p.name):id}
-function wqAnsBox(id){var m=/^zone:(.+)$/.exec(id||""),H=D.wall.plane.h;if(m){var s=wallSections().filter(function(x){return x.id===m[1]})[0];if(s)return{x0:s.x0,x1:s.x1,y0:0,y1:H};var z=zoneById(m[1]);return z&&z.box||null}
+/* a Where today answer's spot ("today:<key>": the bank's spots), its name and its box on the wall (as wide as the fit's error, in the wall's
+   units along the river; at least RALLY_RULES.box) */
+function wqTodaySpot(id){var m=/^today:(.+)$/.exec(id||"");if(!m)return null;var q=(D.wall.questions||[]).filter(function(x){return x.spots&&x.spots[m[1]]})[0];return q?q.spots[m[1]]:null}
+function wqTodayBox(sp){var F=geoNow(),v=sp&&geoToWall(sp.at.lat,sp.at.lon,null,F);if(!v)return null;var r=Math.max(RALLY_RULES.box[0]/2,(F.median_m||0)*F.along.b);return{x0:v.x-r,x1:v.x+r,y0:v.y-r,y1:v.y+r}}
+function wqAnsName(id){var ts=wqTodaySpot(id);if(ts)return L(ts.name);var m=/^zone:(.+)$/.exec(id||"");if(m){var z=zoneById(m[1]);return z?L(z.name):m[1]}var p=placeById(id);return p?L(p.name):id}
+function wqAnsBox(id){var ts=wqTodaySpot(id);if(ts)return wqTodayBox(ts);var m=/^zone:(.+)$/.exec(id||""),H=D.wall.plane.h;if(m){var s=wallSections().filter(function(x){return x.id===m[1]})[0];if(s)return{x0:s.x0,x1:s.x1,y0:0,y1:H};var z=zoneById(m[1]);return z&&z.box||null}
   var p=placeById(id);if(!p)return null;var w=RALLY_RULES.box[0]/2,h=RALLY_RULES.box[1]/2;return{x0:p.pos.x-w,x1:p.pos.x+w,y0:p.pos.y-h,y1:p.pos.y+h}}
 /* what an answer may be: the wall's places with a card, then its sections */
-function wqAnsOpts(){return D.wall.pois.filter(function(p){return!p.soon}).map(function(p){return[p.id,L(p.name)]}).concat(wallSections().map(function(s){return["zone:"+s.id,L(s.z.name)+" (a section)"]}))}
+function wqAnsOpts(){return D.wall.pois.filter(function(p){return!p.soon}).map(function(p){return[p.id,L(p.name)]}).concat(wallSections().map(function(s){return["zone:"+s.id,L(s.z.name)+" (a section)"]})).concat([].concat.apply([],(D.wall.questions||[]).filter(function(q){return q.spots}).map(function(q){return Object.keys(q.spots).map(function(k){return["today:"+k,L(q.spots[k].name)+" (today's city)"]})})))}
 
 /* ----- the Editor: Places › 3.1 The wall › Questions (the bank as its accordion, each question in place) ----- */
 edPart("wall:questions",function(){var qs=D.wall.questions||[];return fo("wall:questions",'Questions <span class="sub">· about several places: the quiz rally asks them, its answers on the wall</span>',null,function(){
   var h=note("Questions that compare places (D19): each one's right answer is a place or a section of the wall, its choices glow on the wall while it is asked, and its explanation follows any answer. A question about one place stays in that place's Guide script (3.3.8). Read by the quiz rally (Experiences › 6.2); Unity: GuideQuestion assets.");
   qs.forEach(function(q,i){var Q="D.wall.questions."+i,opts=wqAnsOpts(),sh={all:"every visitor",fun:"Fun",expert:"Expert",never:"never"}[q.shown]||q.shown;
     h+=fo("wq:"+q.id,fmtNum(i+1)+". "+esc(String(L(q.q)).slice(0,56))+'… <span class="sub">· '+esc(wqAnsName(q.ok[0]))+" · "+sh+'</span>',null,function(){
-      return row("The question",kWords(q.q,function(l){return'aria-label="'+esc("The question ("+langNameEn(l)+")")+'"'},{rows:2}),"What the mascot asks (and the card shows), in the scope bar's language and audience: Fun and Expert each their own.")+
+      return(q.kind==="where_today"?rowRo("Kind","Where today (M16): its answers are spots of today's city, each one's box on the wall where the georeference puts it, as wide as the fit's error (about "+(geoHonestM()||"?")+" m)","The rally asks it like any other question; a spot where the fit is poor would be unfair, so the fit's line on 3.1 › Georeference is its check."):"")+row("The question",kWords(q.q,function(l){return'aria-label="'+esc("The question ("+langNameEn(l)+")")+'"'},{rows:2}),"What the mascot asks (and the card shows), in the scope bar's language and audience: Fun and Expert each their own.")+
         row("The right answer",psel(Q+".ok.0",opts),"A place of the wall, or a section of it. Held in the ring, tapped on the wall or picked among the choices. A near miss counts (6.0 › Games).")+
         q.choices.map(function(c,k){return row("Choice "+fmtNum(k+1),psel(Q+".choices."+k,opts),"The places the visitor picks among: they glow on the wall while the question is asked, and the choice buttons name them. The right answer is one of them.")}).join("")+
         row("The explanation",kWords(q.why,function(l){return'aria-label="'+esc("The explanation ("+langNameEn(l)+")")+'"'},{rows:2}),"Said after any answer, right or not (a wrong answer costs nothing). Fun: a warm fact; Expert: the explanation.")+

@@ -1,7 +1,7 @@
 /* Ask the guide's console scenes for stories everywhere and the story formats (round 80 % Stories, calls 178, 196; study _4.9; Lab only),
    each through the developer's own controls:
    - st_shelf: Explore › Stories (n of m heard, grouped by the wall's sections); a row tells S3; Back to the wall; the row says Heard ✓, the
-     count moved, and the palace's card's Stories section says it too;
+     count moved, and the palace's card's Stories section shows 3 unheard ones (call 199 (2): heard after unheard, S3 left to More stories);
    - st_weave: Explore › Tours' A tour of the wall at Classic: the first stop's opening ends on the hook (S1's tease), the link to the
      palace teases S3, the palace's opening pays it off, Pombal's cameo once (the wig), the end pays the hook off and calls S3 back;
    - st_offer: the palace held in view 12 s: the guide offers S1 (one owner, the one pace); Not now; the river's gate held 12 s: no second
@@ -41,8 +41,8 @@ AGSCENES.push({id:"st_shelf",where:"wall",label:"Stories · Explore › Stories:
       d.end=G.storyLast&&G.storyLast.why;goScreen("explore",{stop:"closed"});renderPhone(false);return gsWait(400)}).then(function(r){if(Array.isArray(r))return r;var row2=ph.querySelector('[data-xpstory="s3_opera"]');d.n1=cnt();d.heard=!!row2&&row2.dataset.heard==="1"&&/Heard ✓/.test(row2.textContent);
       goScreen("main",{stop:"closed"});renderPhone(false);pointOpen("painting");goScreen("main",{stop:"full"});renderPhone(false);return twUntil(function(){return!!ph.querySelector(".st-shelf")},4000)}).then(function(r){if(Array.isArray(r))return r;var cs=ph.querySelector(".st-shelf");d.card=cs?[].map.call(cs.querySelectorAll("[data-xpstory]"),function(x){return x.dataset.xpstory+(x.dataset.heard?"✓":"")}):[];
       var m0=/^(\d+) of (\d+)/.exec(d.n0)||[],m1=/^(\d+) of (\d+)/.exec(d.n1)||[];
-      if(d.groups<2||d.rows<5||m0[1]!=="0"||m1[1]!=="1"||m0[2]!==m1[2]||!d.heard||d.end!=="back to the wall"||d.by!=="the shelf"||d.card.indexOf("s3_opera✓")<0||d.card.length<2)return bad("the shelf, Heard ✓ or the card's Stories are not right ("+JSON.stringify(d)+")");
-      return sssEnd([true,"Explore › Stories: "+d.rows+" stories in "+d.groups+" sections, “"+d.n0+"” → “"+d.n1+"”; S3 told "+d.way+", Heard ✓; the palace's card: "+d.card.join(", "),d])})}});
+      if(d.groups<2||d.rows<5||m0[1]!=="0"||m1[1]!=="1"||m0[2]!==m1[2]||!d.heard||d.end!=="back to the wall"||d.by!=="the shelf"||d.card.length!==3||d.card.some(function(x){return/✓$/.test(x)}))return bad("the shelf, Heard ✓ or the card's Stories are not right ("+JSON.stringify(d)+")");
+      return sssEnd([true,"Explore › Stories: "+d.rows+" stories in "+d.groups+" sections, “"+d.n0+"” → “"+d.n1+"”; S3 told "+d.way+", Heard ✓; the palace's card (call 199 (2): 3, unheard first, S3 heard left to More stories): "+d.card.join(", "),d])})}});
 
 AGSCENES.push({id:"st_weave",where:"wall",label:"Stories · the weave on A tour of the wall: the hook, a teaser paid off at the next stop, the cameo once, the end's payoff and callback",
   q:T("nothing: taps Explore › Tours' A tour of the wall at Classic, lets each stop end and turns to the next","nada: toca em Explorar › Visitas › Uma volta à parede em Clássica, deixa cada paragem acabar e vira-se para a seguinte"),

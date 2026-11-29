@@ -12,8 +12,9 @@
      unprompted story offer every 4 minutes (on top of the one pace, OFFER_PACE, which the caller asks first).
    Unity PROPOSED: StoryMemory (the visit's, plain C#), StoryShelfRule, RouteSpineRule, StoryOfferRule, StoryEndRule (EditMode-tested). */
 
-/* the rules (code, not settings): the teasers a route (Fun one, Expert two, Quick none), the minutes between two unprompted story offers */
-var SHELF_RULES={teasers:{fun:1,expert:2,quick:0},offer_gap_min:4};
+/* the rules (code, not settings): the teasers a route (Fun one, Expert two, Quick none), the minutes between two unprompted story offers,
+   the stories the card's Stories section shows before "More stories ›" (call 199 (2)) */
+var SHELF_RULES={teasers:{fun:1,expert:2,quick:0},offer_gap_min:4,card:3};
 
 /* ----- the visit's memory ----- */
 function storyMemNew(){return{heard:[],ends:[],offered:[],offerAt:null,kept:[]}}
@@ -36,6 +37,14 @@ function storyShelf(stories,sections,mem){var secs=sections||[],seen={},groups=s
     var k=secs.map(function(s){return st.x!=null&&st.x>=s.x0&&st.x<s.x1}).indexOf(true),g=k>=0?groups[k]:last;if(!g)return;var h=storyIsHeard(mem,st.id);
     g.rows.push({id:st.id,name:st.name,kind:st.kind,len_s:st.len_s,places:st.places||[],heard:h});n++;if(h)nh++});
   return{groups:groups.filter(function(g){return g.rows.length}),n:n,heard:nh}}
+
+/* the card's Stories section (call 199 (2)): the few nearest the place, then "More stories ›". stories: [{id, own (the place's own: its
+   card's story or a story starting there), dx (wall units from the place to the story's nearest place), heard}]; n (SHELF_RULES.card).
+   The place's own first, then the ones passing through; inside each, unheard before heard, then the nearest; -> {ids, more (how many
+   are left for More stories ›)} */
+function storyCardPick(stories,n){var L0=(stories||[]).slice(),k=n==null?SHELF_RULES.card:n;
+  L0.sort(function(a,b){return(a.own?0:1)-(b.own?0:1)||(a.heard?1:0)-(b.heard?1:0)||(+a.dx||0)-(+b.dx||0)});
+  return{ids:L0.slice(0,k).map(function(x){return x.id}),more:Math.max(0,L0.length-k)}}
 
 /* ----- the spine of a route (P4) ----- */
 /* stops: the route's places in order; stories: [{id, first (its first place), tease, gist, callback (bools: its words exist), finale (it is
