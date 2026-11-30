@@ -75,6 +75,8 @@ blockKind("related",{family:"Visit",name:"Related",why:"Other points.",from:"car
   parts:{c: [['.bt', 'font-size', '--ts-size-eyebrow']], css: [['card/blocks.css', '\\.rel\\b|\\.rel__|\\.nextalong|\\.hstrip']], js: ['KPREV.related', 'tilePic']}});
 blockKind("practical_info",{family:"Visit",name:"Practical Info",why:"Hours, prices: data.",from:"label / value pairs",nameKey:"kind_practical_info",label:"auto",labelKey:"practical_info_heading",openKey:"open_row_expand",
   parts:{c: [['.info dt', 'color', '--ts-ink-2']], css: [['card/card-base.css', '\\.info\\b'], ['card/blocks.css', '\\.info\\b|\\.info__']], js: ['practicalInfoHtml']}});
+blockKind("learn_more",{family:"Visit",name:"Learn more",isNew:true,why:"NEW (call 229): where to go deeper, placed by the author anywhere on the card: the place's own links, the same data as the card's foot (a card with the block leaves them out of its foot).",from:"list",nameKey:"kind_learn_more",label:"auto",labelKey:"kind_learn_more",
+  parts:{c: [['.lmore .ts-row__text b', 'font-size', '--ts-size-body'], ['.lmore .ts-row__text small', 'color', '--ts-ink-2']], css: [['card/blocks.css', '\\.lmore']], js: ['KPREV.learn_more']}});
 blockKind("sources",{family:"Meta",name:"Sources",why:"Credits and licences.",from:"list",nameKey:"kind_sources",label:"auto",labelKey:"sources_heading",openKey:"open_row_expand",
   parts:{c: [['.srcn .ts-row__text b', 'font-size', '--ts-size-caption']], css: [['card/blocks.css', '\\.srcs|\\.srcn|\\.fmt\\b']], js: ['KPREV.sources']}});
 blockKind("nav_contents",{family:"Navigation",name:"Contents",why:"Rebuild planned on the bar's pattern.",from:"list",nameKey:"kind_nav_contents",label:"auto",labelKey:"nav_menu",

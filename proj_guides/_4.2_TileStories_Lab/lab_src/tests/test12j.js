@@ -2,7 +2,7 @@
 // P6.6, closing P6: every kind's parts in the reach table, the whole demo card in the matrix, and call 81's small fixes, by real input on
 // the phone and on the Editor's own controls.
 // [reach]    the build's [reach] (tools/block_check.js): the tree's every kind complete (its css, its js, its classes as its drawing has
-//            them: 27 complete, 0 incomplete); a copy of the table with one part missing fails, naming the kind and the part (the Gallery
+//            them: 28 complete, 0 incomplete); a copy of the table with one part missing fails, naming the kind and the part (the Gallery
 //            without galleryCapHtml, the Poll's css pointing at no rule, Sources without .fmt). Its Editor rows: each kind's foldout on
 //            Detail Card › 4.3 opens on a real click and draws a row for each of its options (KOPT) and its Label row (but the Header).
 // [matrix]   the whole demo card in the four looks (Premium and Playful, light and dark) at text M and L, PT and EN, re-themed in one
@@ -40,8 +40,8 @@ const LAB = path.join(__dirname, '..');
   const stale = table('stale', t => { kindOf(t, 'poll').css = [['card/blocks.css', '\\.pollx']].concat(kindOf(t, 'poll').css.slice(1)) });
   const noFmt = table('nofmt', t => { const s = kindOf(t, 'sources'); s.css = [['card/blocks.css', '\\.srcs|\\.srcn']] });
   const tree = check(MUT.includes('reach') ? noCap : null), c1 = check(noCap), c2 = check(stale), c3 = check(noFmt);
-  ok('[reach] the build\'s [reach]: every kind of the registry complete on the tree (27 complete, 0 incomplete; exit 0); a copy with one part missing fails, naming the kind and the part: the Gallery without galleryCapHtml, the Poll\'s css at no rule, Sources without .fmt',
-    tree.status === 0 && / 27 complete \(0 incomplete, allowed 0\)/.test(tree.stdout) && c1.status === 1 && /\[reach\] gallery: incomplete.*galleryCapHtml/.test(c1.stdout) &&
+  ok('[reach] the build\'s [reach]: every kind of the registry complete on the tree (28 complete, 0 incomplete; exit 0); a copy with one part missing fails, naming the kind and the part: the Gallery without galleryCapHtml, the Poll\'s css at no rule, Sources without .fmt',
+    tree.status === 0 && / 28 complete \(0 incomplete, allowed 0\)/.test(tree.stdout) && c1.status === 1 && /\[reach\] gallery: incomplete.*galleryCapHtml/.test(c1.stdout) &&
     c2.status === 1 && /\[reach\] poll: incomplete.*\\\.pollx styles no rule/.test(c2.stdout) && c3.status === 1 && /\[reach\] sources: incomplete.*class \.fmt/.test(c3.stdout),
     { tree: tree.stdout.split('\n').slice(0, 3), c1: c1.stdout.split('\n')[1], c2: c2.stdout.split('\n')[1], c3: c3.stdout.split('\n')[1] });
   fs.rmSync(tmp, { recursive: true, force: true });
@@ -84,8 +84,8 @@ const LAB = path.join(__dirname, '..');
     const want = KOPT[k].concat(k === 'header' ? [] : ['Label']), miss = want.filter(w => !labels.some(l => l === w || l.indexOf(w + ' ') === 0));
     if (miss.length) edMiss[k] = miss;
   }
-  ok('[reach] each kind\'s Editor rows: its foldout on Detail Card › 4.3 opens on a real click and draws a row for each of its options (KOPT) and its Label row (the Header has none), the 27 kinds',
-    Object.keys(KOPT).length === 27 && Object.keys(edMiss).length === 0, edMiss);
+  ok('[reach] each kind\'s Editor rows: its foldout on Detail Card › 4.3 opens on a real click and draws a row for each of its options (KOPT) and its Label row (the Header has none), the 28 kinds (call 229: Learn more the 28th)',
+    Object.keys(KOPT).length === 28 && Object.keys(edMiss).length === 0, edMiss);
   tsec('reach (Editor)');
 
   // ---------- [matrix]: the demo card in the four looks, M and L, PT and EN ----------

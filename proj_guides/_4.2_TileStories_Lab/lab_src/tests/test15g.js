@@ -4,8 +4,9 @@
 //            pins and list;
 // [rank]     a search filter on: its places' markers one size up (1.3), the others one size down (0.8); 2.6 › Markers by the visit's
 //            topic Off: no ranking;
-// [fate]     2.6 › Today's city · Pins By fate (a real click): each pin's colour by its fate (gone, changed, the same today), the
-//            legend counts them;
+// [state]    (decision pass, call 229 (1)) Today's city open: each pin carries the wall marker's
+//            condition badge (Marker Config › 2.4 › Condition: the step's symbol, its colour role as the wall's canvas reads it), each
+//            list row leads with it, the legend is drawn from the scale (its order, each step's word and count); 2.6 has no pins switch;
 // [street]   Go see it gains See it in Street View; a real click opens Google's Street View at the place's spot today (recorded);
 // [river]    the console's adds_river (Fun opens the water, Expert never); Reduce Motion: the water open, its picture still;
 // [caption]  a real click on a caption's spot through the camera lights its place (focus) and draws the line; 3.1 › Caption anchors
@@ -14,12 +15,12 @@
 // [clip]     What next?'s keepsakes row offers A short clip; Record counts ten seconds, the preview with its frame, Share;
 // [challenge] the console's end_challenge; the welcome's doors show the challenge with its progress; 6.2 › The month's challenge's
 //            Today's code is the desk screen's.
-// MUTATE=1 (or a list: numbers, rank, fate, river, caption, story, challenge): no number; no ranking; pins never by fate; the water never
+// MUTATE=1 (or a list: numbers, rank, state, river, caption, story, challenge): no number; no ranking; pins without the badge; the water never
 // opens; a caption never lights; a sticker never placed; a code that changes. Each turns its checks red.
 const { chromium, labUrl } = require('./pw');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 1400) : '')); };
-  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['numbers', 'rank', 'fate', 'river', 'caption', 'story', 'challenge'] : process.env.MUTATE.split(',')) : [];
+  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['numbers', 'rank', 'state', 'river', 'caption', 'story', 'challenge'] : process.env.MUTATE.split(',')) : [];
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--autoplay-policy=no-user-gesture-required', '--disable-accelerated-2d-canvas'] });
   const p = await b.newPage({ viewport: { width: 1500, height: 1000 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -30,7 +31,7 @@ const { chromium, labUrl } = require('./pw');
   const base = (aud) => 'if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t15g")}P.guide.mute=true;P.introSeen=true;P.profile.asked=true;var ob=ph.querySelector(".onb");if(ob)ob.remove();D.app.welcome.on=false;D.wall.routeRules.ambient.on=false;setWall("lisbon");setProfile("lang","en");P.profile.audience="' + (aud || 'expert') + '";P.profile.motion="phone";P.profile.text="m";emit("profileChanged","audience");if(G.scene)sceneEnd("aborted");camTurn(0,0,0);goScreen("main",{stop:"closed"});renderPhone(false);';
   if (MUT.includes('numbers')) await R('extPoint("world.labelName").length=0;""');
   if (MUT.includes('rank')) await R('extPoint("world.placeRank").length=0;""');
-  if (MUT.includes('fate')) await R('csFate=function(){return false};""');
+  if (MUT.includes('state')) await R('csBadge=function(){return""};""');
   if (MUT.includes('river')) await R('urBelow=function(){return false};""');
   if (MUT.includes('caption')) await R('caLight=function(){return false};""');
   if (MUT.includes('story')) await R('psAdd=function(){};""');
@@ -53,13 +54,15 @@ const { chromium, labUrl } = require('./pw');
   await R('D.wall.topicRank="off";""'); const rk0 = await J('D.wall.pois.map(function(p){return firstAnswer("world.placeRank",p)||1})'); await R('D.wall.topicRank="on";ui.findFilter={cats:[],ints:[],fates:[],today:[],eras:[],sec:""};worldKick();""');
   ok('[rank] a filter on: its places one size up (1.3), the rest one size down (0.8); Off: none', rk.some(x => x[0]) && rk.every(x => x[1] === (x[0] ? 1.3 : 0.8)) && rk0.every(v => v === 1), { rk, rk0 });
 
-  // ---------- [fate] ----------
+  // ---------- [state] ----------
   await R(base() + '""');
-  const fb = await edRow('2.6', '[data-set="@D.app.main.minimap.pins"][data-v="fate"]'); if (fb) await fb.click(); await W(300);
-  await R('cityOpen();""'); await W(1200);
-  const fa = await J('(function(){var pins=[].map.call(ph.querySelectorAll(".cs-pin[data-cspin]"),function(b){return[b.dataset.cspin,(/cs-pin--fate-(\\w+)/.exec(b.className)||[])[1]]}),leg=(ph.querySelector(".cs-legend")||{}).textContent||"";return{pins:pins,leg:leg,want:pins.map(function(x){return placeFateKey(placeById(x[0]))})}})()');
-  ok('[fate] 2.6 › Pins By fate (a real click): each pin coloured by its fate, the legend counts them', !!fb && fa.pins.length > 2 && fa.pins.every((x, i) => x[1] === fa.want[i]) && /The same today/.test(fa.leg) && /Lost · \d/.test(fa.leg), fa);
-  await R('D.app.main.minimap.pins="today";cityBack();""');
+  const sw = await edRow('2.6', '[data-set="@D.app.main.minimap.pins"]');
+  await R(base() + 'cityOpen();""'); await W(1200);
+  const sa = await J('(function(){var pins=[].map.call(ph.querySelectorAll(".cs-pin[data-cspin]"),function(b){var g=b.querySelector(".cs-badge");return{id:b.dataset.cspin,cond:b.dataset.cond||"",badge:g?g.dataset.badge:"",bg:g?getComputedStyle(g).backgroundColor:""}}),rows={};[].forEach.call(ph.querySelectorAll(".cs-list .ts-row[data-cspin]"),function(r){var t=r.querySelector(".ts-row__tile");rows[r.dataset.cspin]=t?getComputedStyle(t).backgroundColor:""});var leg=[].map.call(ph.querySelectorAll(".cs-legend__i"),function(i){return[i.dataset.cond,i.textContent]});return{view:ui.view,pins:pins,rows:rows,leg:leg,want:pins.map(function(x){var cs=conditionStep(placeById(x.id).status);return cs?{cond:cs.row.key,badge:cs.row.badge,bg:themeVar(cs.colour),word:L(cs.row.name)}:null}),scale:D.wall.conditions.map(function(c){return c.key})}})()');
+  const legOk = sa.leg.length > 1 && sa.leg.every((x, i) => i === 0 || sa.scale.indexOf(x[0]) > sa.scale.indexOf(sa.leg[i - 1][0])) && sa.leg.reduce((n, x) => n + (+(/ · (\d+)$/.exec(x[1]) || [0, 0])[1]), 0) === sa.want.filter(Boolean).length;
+  ok('[state] Today\'s city: each pin and list row carries the wall marker\'s condition badge in its colour, the legend from the scale; no pins switch on 2.6', !sw && sa.view === 'city' && sa.pins.length > 2 && sa.want.some(Boolean) &&
+    sa.pins.every((x, i) => !sa.want[i] ? !x.badge : x.cond === sa.want[i].cond && x.badge === sa.want[i].badge && x.bg === sa.want[i].bg && sa.rows[x.id] === sa.want[i].bg) && legOk, { sw: !!sw, sa });
+  await R('cityBack();""');
 
   // ---------- [street] ----------
   await R(base() + 'ui.gw.dry=true;gwGoOpen("ribeira_palace","t15g");""'); await W(500);
@@ -75,7 +78,8 @@ const { chromium, labUrl } = require('./pw');
   ok('[river] Reduce Motion: the water open, its picture still (the ambient loop off)', rm.k >= 1 && rm.loop !== 'play', rm);
 
   // ---------- [caption] ----------
-  await R(base() + 'var c=D.wall.captions[0];mainLookAt(c.at.x/D.wall.plane.w,c.at.y/D.wall.plane.h);worldKick();""'); await W(1500);
+  // the phone in view first: an Editor row's scrollIntoView before may have left the page scrolled past it (the click is a page point)
+  await R(base() + 'window.scrollTo(0,0);ph.scrollIntoView({block:"center"});var c=D.wall.captions[0];mainLookAt(c.at.x/D.wall.plane.w,c.at.y/D.wall.plane.h);worldKick();""'); await W(1500);
   const cs = await J('(function(){var c=D.wall.captions[0],s=worldToScreen(c.at.x,c.at.y),r=ph.getBoundingClientRect(),k=r.width/ph.offsetWidth;return{x:r.left+s.x*k,y:r.top+s.y*k}})()');
   await p.mouse.click(cs.x, cs.y); await W(500);
   const lit = await J('({lit:ui.ca.lit,focus:WORLD.focus,tap:!!(ui.tap&&ui.tap.id)})');

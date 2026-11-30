@@ -69,9 +69,6 @@ function placeFate(p){var c=p&&p.status?conditionStep(p.status):null;if(!c)retur
    (PROPOSED TodaySpot) */
 var PLACE_TODAY=[["standing","Standing"],["part","In part"],["gone","Gone"]];
 function placeToday(p){return p&&p.today&&p.today.state||""}
-/* (round The developer's notes) a place's fate in three words for the map's pins: gone (gone or a ruin today), the same today (standing and
-   it survived 1755 intact), changed (it survived, standing or altered, changed since). Unity PROPOSED PlaceFateRule */
-function placeFateKey(p){var t=placeToday(p);if(t==="gone"||t==="ruin")return"gone";return t==="standing"&&placeFate(p)==="fate_survived"?"same":"changed"}
 function placeTodaySpot(p){var a=p&&p.today&&p.today.at;return a&&isFinite(+a.lat)&&isFinite(+a.lon)?{lat:+a.lat,lon:+a.lon}:null}
 /* an older config's Today (a string: "gone") becomes the record, its state kept, no spot yet; -> how many it moved */
 function placeTodayMigrate(){var n=0;(D.wall.pois||[]).forEach(function(p){if(p.today==null||typeof p.today==="string"){p.today={state:p.today||"",at:null,from:"",wikidata:"",name:T("","")};n++}});return n}

@@ -97,17 +97,23 @@ on("route.stop",function(){var R=ui.route;if(R)spSend({kind:"route",id:R.id,orde
 if(LAB.joiner)window.labPhone2={state:function(){return{years:timeState().years,scene:G.scene?(G.scene.sc.moment||G.scene.sc.id):"",found:ui.tl&&ui.tl.game?ui.tl.game.found.slice():[],finds:JSON.parse(JSON.stringify(SP.finds)),
   join:ui.spJoin?{line:ui.spJoin.line,missed:ui.spJoin.rest.missed.length}:null,role:spRole(),mode:SP.mode,day:timeState().day,line:(ph.querySelector(".sp-role,.sp-screen")||{}).textContent||"",guide:SP.guideLast}},mode:function(m){spMode(m)},loupe:function(g){return tlOpen({game:g})},close:function(){if(ui.tl)tlClose()}};
 /* a joiner says hello once its page is up; the host answers with its state */
-if(LAB.joiner)setTimeout(function(){document.body.classList.add("lab-joiner");if(LAB.display){document.body.classList.add("lab-display");deviceTo("tablet_l")}spChannel();spSend({kind:"hello"})},0);
+/* the big screen (a fixed rule): watched, never handled: landscape, no tips (Guidance off), no guide button, the band large */
+if(LAB.joiner)setTimeout(function(){document.body.classList.add("lab-joiner");if(LAB.display){document.body.classList.add("lab-display");D.guidance.on=false;deviceTo("tablet_l")}spChannel();spSend({kind:"hello"})},0);
 
 /* ----- the preview bar's Add a phone (LAB ONLY): the second phone frame beside this one ----- */
 on("ptool.html",function(h){if(LAB.joiner||!(D.app.shared.on===true||D.app.shared.on==="true"))return h;var on2=!!document.querySelector(".lab-phone2");
   var on3=!!document.querySelector(".lab-screen3");
   return h+'<button type="button" data-pt="addPhone" aria-pressed="'+on2+'" title="Lab only: a second phone frame joins this visit (Experiences › 6.0 › Shared play)">'+TXH(on2?"sp_remove":"sp_add")+'</button>'+
     (D.app.shared.roles==="guide"?'<button type="button" data-pt="addScreen" aria-pressed="'+on3+'" title="Lab only: the big screen joins as a follower with no camera (6.0 › Shared play › Roles)">'+TXH(on3?"sp_remove_screen":"sp_add_screen")+'</button>':"")});
-function spAddPhone(){var f=document.querySelector(".lab-phone2");if(f){f.remove();spRepaintBar();return null}spChannel();f=document.createElement("iframe");f.className="lab-phone2 "+themeClasses();f.title="The second phone (Lab only)";
-  f.src=location.pathname+location.search+"#phone2";var st=document.querySelector(".stagebg")||document.body;st.appendChild(f);spRepaintBar();return f}
-function spAddScreen(){var f=document.querySelector(".lab-screen3");if(f){f.remove();spRepaintBar();return null}spChannel();f=document.createElement("iframe");f.className="lab-phone2 lab-screen3 "+themeClasses();f.title="The big screen (Lab only)";
-  f.src=location.pathname+location.search+"#display";var st=document.querySelector(".stagebg")||document.body;st.appendChild(f);spRepaintBar();return f}
+function spAddPhone(){var f=document.querySelector(".lab-phone2:not(.lab-screen3)");if(f){spFrameGone(f);return null}spChannel();f=document.createElement("iframe");f.className="lab-phone2 "+themeClasses();f.title="The second phone (Lab only)";
+  f.src=location.pathname+location.search+"#phone2";var row=spDevices();row.insertBefore(f,row.querySelector(".lab-screen3"));spRepaintBar();return f}
+function spAddScreen(){var f=document.querySelector(".lab-screen3");if(f){spFrameGone(f);return null}spChannel();f=document.createElement("iframe");f.className="lab-phone2 lab-screen3 "+themeClasses();f.title="The big screen (Lab only)";
+  f.src=location.pathname+location.search+"#display";spDevices().appendChild(f);spRepaintBar();return f}
+/* the other devices' row (LAB ONLY): right under the Lab's grid, the width of the page, so the second phone stands at its full height and
+   the big screen reads landscape at a museum screen's proportions (the stage's column is one phone wide: a frame there was squeezed) */
+function spDevices(){var row=document.querySelector(".lab-devices");if(row)return row;row=document.createElement("div");row.className="lab-devices";var g=document.querySelector("body > .grid");
+  if(g&&g.parentNode)g.parentNode.insertBefore(row,g.nextSibling);else document.body.appendChild(row);return row}
+function spFrameGone(f){var row=f.parentNode;f.remove();if(row&&row.classList.contains("lab-devices")&&!row.children.length)row.remove();spRepaintBar()}
 function spRepaintBar(){var b=document.getElementById("ptool");if(b&&typeof ptool==="function")b.innerHTML=ptool()}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-pt="addPhone"],[data-pt="addScreen"]');if(!b)return;e.stopPropagation();e.preventDefault();if(b.dataset.pt==="addScreen")spAddScreen();else spAddPhone()},true);
 

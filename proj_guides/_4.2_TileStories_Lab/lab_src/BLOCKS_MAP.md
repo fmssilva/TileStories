@@ -13,7 +13,7 @@ was not measured. **PROPOSED** = a new option, token or Unity change for the dev
 at `b76edf2` and `Runtime/<path>` (Unity; `Blocks/` = `Runtime/Blocks/`, `Views/` = `Runtime/UI/Blocks/`).
 
 ## 0 · Summary
-- **B has 27 block kinds; Unity has 35, plus one the LivingRoom app registers** (`size_comparison`). 26 of B's map one to one onto
+- **B has 28 block kinds (Learn more, `learn_more`, added by call 229: the place's links, Feedback's data, placed anywhere on the card); Unity has 35, plus one the LivingRoom app registers** (`size_comparison`). 26 of B's map one to one onto
   a Unity key. B's **Inline** has no Unity kind: it is the developer's merge of 2026-10-31 (`core/catalogues.js:72`, `GONE`), which
   folded Rich Text, Pull Quote, Process Steps, Fun Fact and Person into patterns of elements. Unity still has those five, plus
   Story Chapters, Zoom Image, Show On Wall and Swatches, which B merged elsewhere (§1.4). Those 9 kinds hold 29 of the 108 block

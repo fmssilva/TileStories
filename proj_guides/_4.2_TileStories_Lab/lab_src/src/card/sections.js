@@ -11,7 +11,7 @@ D.card.sections=[
  {id:"media",name:T("Media","Multimédia"),icon:"image",colour:"media",onBar:true,start:"inherit",kinds:["gallery","before_after","hotspot_image","video","model_3d","panorama_360"]},
  {id:"listen",name:T("Listen","Ouvir"),icon:"headphones",colour:"listen",onBar:true,start:"inherit",kinds:["audio_guide"]},
  {id:"play",name:T("Play","Jogar"),icon:"playRound",colour:"play",onBar:true,start:"inherit",kinds:["knowledge_check","poll","collect","feedback","place_in_ar"]},
- {id:"visit",name:T("Visit","Visitar"),icon:"pin",colour:"visit",onBar:true,start:"inherit",kinds:["wall_locator","today_map","related","practical_info","sources","nav_contents"]}];
+ {id:"visit",name:T("Visit","Visitar"),icon:"pin",colour:"visit",onBar:true,start:"inherit",kinds:["wall_locator","today_map","related","practical_info","learn_more","sources","nav_contents"]}];
 D.card.ctl={bar:{on:true,pos:"bottom",indicator:"raised",depth:1,iconColour:"section",labels:"both",hide:false},jump:{motion:"smooth",opens:"full"},
  top:{title:true,settings:true},crumb:"pages",prevnext:true,openrow:"nudge",locate:{on:true,style:"pin_label",colour:"teal",size:1,float:true},sticky:"auto"};
 D.poi.poiSec={};D.words.texts=[["Open the story","Read the story","Ler a história"],["Close","Close","Fechar"],["Show on the wall","Find it on the wall","Encontre na parede"],["Minutes","min","min"]];

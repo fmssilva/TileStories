@@ -1,8 +1,11 @@
 /* LAB ONLY: several phones (phone/shared-play.js, round 80 % · Play and extras): the second phone frame beside the first, the joining
    page showing only its phone, and the late joiner's rest view. Every value a theme token. Unity: the host's QR code and the joiner's
    rest view (UI Toolkit USS from the same tokens). */
-iframe.lab-phone2{display:block;width:calc(14 * var(--ts-touch-target));height:calc(19 * var(--ts-touch-target));margin:var(--ts-space-4) auto 0;border:var(--ts-line-width) solid var(--ts-line);border-radius:var(--ts-radius-l);background:var(--ts-surface)}
-.lab-joiner header,.lab-joiner .ed,.lab-joiner .notes,.lab-joiner .vbar,.lab-joiner #ptool,.lab-joiner .lab-phone2{display:none}
+/* the other devices' row under the grid: the second phone at a phone's proportions (its whole height), the big screen at a museum
+   screen's (landscape, about 25 touch targets wide: its band reads at a glance) */
+.lab-devices{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:var(--ts-space-5);padding:var(--ts-space-4) var(--ts-space-3)}
+iframe.lab-phone2{display:block;flex:none;width:calc(9 * var(--ts-touch-target));max-width:100%;height:auto;aspect-ratio:390 / 844;border:var(--ts-line-width) solid var(--ts-line);border-radius:var(--ts-radius-l);background:var(--ts-surface)}
+.lab-joiner header,.lab-joiner .ed,.lab-joiner .notes,.lab-joiner .vbar,.lab-joiner #ptool,.lab-joiner .lab-devices{display:none}
 .lab-joiner .grid{display:block}
 .sp-join{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);bottom:calc(2 * var(--ts-touch-target));z-index:7;display:flex;flex-direction:column;gap:var(--ts-space-2);padding:var(--ts-space-3) var(--ts-space-4);
   border-radius:var(--ts-radius-l);background:var(--ts-app-glass);box-shadow:var(--ts-glass-shadow);color:var(--ts-ink);font:600 var(--ts-size-body)/1.35 var(--ts-font-body)}
@@ -17,5 +20,9 @@ iframe.lab-phone2{display:block;width:calc(14 * var(--ts-touch-target));height:c
 .sp-role .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size);flex:0 0 auto}
 .sp-screen{position:absolute;left:var(--ts-space-4);bottom:var(--ts-space-4);z-index:7;display:flex;flex-direction:column;gap:var(--ts-space-1);max-width:60%;
   padding:var(--ts-space-3) var(--ts-space-4);border-radius:var(--ts-radius-l);background:var(--ts-app-glass);box-shadow:var(--ts-glass-shadow);color:var(--ts-ink)}
-.lab-display .mn-top,.lab-display .mn-bar,.lab-display #navbar,.lab-display .azfab,.lab-display .sp-role{display:none}
-iframe.lab-phone2.lab-screen3{width:calc(20 * var(--ts-touch-target));height:calc(14 * var(--ts-touch-target))}
+.lab-display .mn-top,.lab-display .mn-bar,.lab-display #navbar,.lab-display .azfab,.lab-display .sp-role,.lab-display .gbtn-wrap,.lab-display .gdbub{display:none}
+/* the big screen's band: read from across the room (the title on the display size, the year on the heading size) */
+.lab-display .sp-screen{left:var(--ts-space-5);bottom:var(--ts-space-5);max-width:50%;padding:var(--ts-space-4) var(--ts-space-5)}
+.lab-display .sp-screen b{font-size:var(--ts-size-hero-narrow);line-height:1.1}
+.lab-display .sp-screen span{font:600 var(--ts-size-heading)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
+iframe.lab-phone2.lab-screen3{width:min(100%, calc(25 * var(--ts-touch-target)));aspect-ratio:1180 / 820}

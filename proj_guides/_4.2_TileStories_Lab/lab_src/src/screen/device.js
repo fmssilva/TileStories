@@ -24,7 +24,8 @@ function deviceFrame(){var d=dev(),grid=document.querySelector(".grid"),wide=ui.
   /* the preview bar docked above the phone (call 55 d) takes its height from the window's: shown or hidden first (Preview bar Shown), so
      the phone is never scaled for a bar that is gone */
   var pt=document.getElementById("ptool");if(pt)pt.style.display=LAB.previewBar?"":"none";var pth=pt&&pt.offsetHeight?pt.offsetHeight+10:0;
-  var gw=grid?grid.getBoundingClientRect().width:1380,k=Math.min(1,(window.innerHeight-48-pth)/d.h,wide?Math.max(390,gw*.62)/d.w:1);
+  /* (Lab only) the big screen's page (#display, phone/shared-play.js) has no Editor beside it: its device takes the page's whole width */
+  var gw=grid?grid.getBoundingClientRect().width:1380,k=Math.min(1,(window.innerHeight-48-pth)/d.h,wide?Math.max(390,gw*(LAB.display?1:.62)-(LAB.display?30:0))/d.w:1);
   /* Lab only (call 153 b): in the phone's column (phone/lab-column.js) the phone portrait takes the column's width, as far as it goes
      (the column scrolls when it is taller than the window); labColScale keeps the default width at exactly 1 */
   var col=!wide&&typeof labColumnBox==="function"?labColumnBox():null;if(col&&col.w>0)k=labColScale(col,d.w);

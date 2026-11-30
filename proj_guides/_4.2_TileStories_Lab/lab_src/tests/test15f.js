@@ -9,6 +9,9 @@
 //            keys: the outbox holds an addition, its "To add";
 // [learn]    the card's foot: Learn more's three links, a real click opens one (recorded); 3.3.7 › Learn more › + Add a link adds a
 //            link, one Undo step takes it away;
+// [learnblock] (decision pass, call 229 (3)) 3.3.7's + Add block › Learn more (a real click) puts the block on the place's card; placed
+//            mid-card (its section Stories) it draws the place's three links, a real click on one opens it, the card's foot keeps no
+//            link (none said twice); 4.3's Look Chips draws them as three chips;
 // [consent]  after Start the consent shows (non-modal); No thanks: a card opened sends nothing; Yes: an anonymous id and the card's
 //            open event in the schema;
 // [study]    the console's fb_study (study mode, the variant on every event, the stars, SUS 75, UEQ-S 2 / 2, the study's row); the
@@ -17,12 +20,13 @@
 // [roles]    the Guide (this page) with a follower (#phone2) and the big screen (#display): the follower and the screen follow the
 //            Guide's years and its scene; the follower's Explore (a real click in its frame) keeps its own years while the Guide moves;
 //            Back to the guide re-joins; the Guide's roster counts them; the screen's band names the scene.
-// MUTATE=1 (or a list: plan, correct, consent, study, roles): the schema keeps every field; Send writes nothing; the metrics ignore the
-// consent; no SUS score; the Guide sends no role (every phone applies every message). Each turns its checks red.
+// MUTATE=1 (or a list: plan, correct, learnblock, consent, study, roles): the schema keeps every field; Send writes nothing; the Learn
+// more block draws nothing; the metrics ignore the consent; no SUS score; the Guide sends no role (every phone applies every message).
+// Each turns its checks red.
 const { chromium, labUrl } = require('./pw');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 1400) : '')); };
-  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['plan', 'correct', 'consent', 'study', 'roles'] : process.env.MUTATE.split(',')) : [];
+  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['plan', 'correct', 'learnblock', 'consent', 'study', 'roles'] : process.env.MUTATE.split(',')) : [];
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--autoplay-policy=no-user-gesture-required', '--disable-accelerated-2d-canvas'] });
   const p = await b.newPage({ viewport: { width: 1500, height: 1000 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -32,6 +36,7 @@ const { chromium, labUrl } = require('./pw');
   const base = 'if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t15f")}P.guide.mute=true;P.introSeen=true;P.profile.asked=true;var ob=ph.querySelector(".onb");if(ob)ob.remove();D.app.welcome.on=false;D.wall.routeRules.ambient.on=false;setWall("lisbon");setProfile("lang","en");P.profile.audience="expert";P.profile.motion="phone";P.profile.text="m";emit("profileChanged","audience");if(G.scene)sceneEnd("aborted");goScreen("main",{stop:"closed"});renderPhone(false);';
   if (MUT.includes('plan')) await R('fbEvent=function(b,e){return Object.assign({},b,e)};""');
   if (MUT.includes('correct')) await R('fbFormSend=function(){return null};""');
+  if (MUT.includes('learnblock')) await R('KPREV.learn_more=function(){return""};""');
   if (MUT.includes('consent')) await R('fbLog=(function(f){return function(ev,ft,w,ms){var c=P.fb.consent;P.fb.consent="yes";try{return f(ev,ft,w,ms)}finally{P.fb.consent=c}}})(fbLog);""');
   if (MUT.includes('study')) await R('susScore=function(){return null};""');
   if (MUT.includes('roles')) await R('spRole=function(){return""};""');
@@ -77,6 +82,16 @@ const { chromium, labUrl } = require('./pw');
   const nL2 = await J('(placeById("arched_gate").learnMore||[]).length'); await R('undo();renderAll(true);""'); await W(400);
   const nL3 = await J('(placeById("arched_gate").learnMore||[]).length');
   ok('[learn] 3.3.7 › Learn more of the Arched gate (none yet) › + Add a link (a real click) adds a link; one Undo step takes it away', !!addBtn && nL2 === nL + 1 && nL3 === nL, { found: !!addBtn, nL, nL2, nL3 });
+
+  // ---------- [learnblock] ----------
+  await R(base + 'D.poi.card=D.poi.card.filter(function(b){return b.kind!=="learn_more"});fbDemoCard();ui.fbx.dry=true;ui.fbx.opened=[];edGoNode("3.3.7");ui.op.mcard=true;renderEditor();var f=ed.querySelector(\'[data-fo="mcard"] [data-cadd="learn_more"]\');if(f)f.scrollIntoView({block:"center"});""'); await W(800);
+  const lmAdd = await p.$('[data-fo="mcard"] [data-cadd="learn_more"]'); if (lmAdd) { await lmAdd.click(); await W(600); }
+  const lmb = await J('(function(){var b=D.poi.card.filter(function(x){return x.kind==="learn_more"})[0];if(!b)return null;b.grp="stories";fbDemoCard();var e=scr.querySelector(\'[data-ref="b:\'+b.id+\'"]\'),items=[].map.call(scr.querySelectorAll(".item[data-ref]"),function(x){return x.dataset.ref});if(e)e.scrollIntoView({block:"center"});var ft=ph.querySelector(".fb-foot");return{id:b.id,rows:e?e.querySelectorAll(".ts-row[data-fblink]").length:0,at:items.indexOf("b:"+b.id),n:items.length,foot:ft?ft.querySelectorAll("[data-fblink]").length:0}})()');
+  if (lmb && lmb.rows) { await p.click('[data-ref="b:' + lmb.id + '"] [data-fblink="1"]'); await W(300); }
+  const lmOpened = await J('ui.fbx.opened.slice()');
+  const lmChips = await J('(function(){D.card.blockDefs.learn_more.o.look="chips";renderAll(false);var b=D.poi.card.filter(function(x){return x.kind==="learn_more"})[0],e=b&&scr.querySelector(\'[data-ref="b:\'+b.id+\'"]\');var n=e?e.querySelectorAll(".ts-chip[data-fblink]").length:0;D.card.blockDefs.learn_more.o.look="rows";D.poi.card=D.poi.card.filter(function(x){return x.kind!=="learn_more"});ui.fbx.dry=false;renderAll(true);return n})()');
+  ok('[learnblock] 3.3.7 › + Add block › Learn more (a real click): mid-card it draws the place\'s three links, a real click opens one; the foot keeps none; Chips: three chips',
+    !!lmAdd && !!lmb && lmb.rows === 3 && lmb.at > 0 && lmb.at < lmb.n - 1 && lmb.foot === 0 && lmOpened.length === 1 && /museudelisboa/.test(lmOpened[0]) && lmChips === 3, { found: !!lmAdd, lmb, lmOpened, lmChips });
 
   // ---------- [consent] ----------
   await R(base + 'P.fb={consent:null,id:"",session:"",variant:{},asked:{},open:{}};emit("start.done");""'); await W(500);

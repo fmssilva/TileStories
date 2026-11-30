@@ -15,9 +15,18 @@ function fbPlaceNow(){return pointPlace(svPoi())}
 
 /* ----- the card's foot ----- */
 function fbFootHtml(){var p=fbPlaceNow(),links=p&&p.learnMore||[],h="";
-  if(links.length)h+='<b class="fb-foot__eye '+compCls("type",["eyebrow"])+'">'+TXH("fb_foot_more")+'</b>'+compHtml("list",{rows:links.map(function(l,i){return{lead:{icon:FB_LINK_ICON[l.kind]||"info"},title:L(l.title),line:fbHost(l.url),trail:{chev:1},attrs:' data-fblink="'+i+'" tabindex="0"'}})});
+  if(links.length&&!fbLinksPlaced())h+='<b class="fb-foot__eye '+compCls("type",["eyebrow"])+'">'+TXH("fb_foot_more")+'</b>'+fbLinksHtml(p,"rows");
   if(fbContentOn())h+='<div class="fb-foot__acts">'+compHtml("button",{label:TXT("fb_correct"),icon:"chat",kind:"tonal",size:"s",attrs:' data-fbfoot="correct"'})+compHtml("button",{label:TXT("fb_add"),icon:"add",kind:"tonal",size:"s",attrs:' data-fbfoot="add"'})+'</div>';
   return h?'<section class="fb-foot">'+h+'</section>':""}
+/* the place's links, one drawing for the card's foot and the Learn more block (card/blocks.js KPREV.learn_more, call 229 (3)): Rows (the
+   List: the kind's icon, the words, the site) or Chips (one chip a link, on a row that wraps); each opens with fbOpenLink */
+function fbLinksHtml(p,look){var links=p&&p.learnMore||[];if(!links.length)return"";
+  if(look==="chips")return compHtml("chipRow",{layout:"wrap",chips:links.map(function(l,i){return compHtml("chip",{icon:FB_LINK_ICON[l.kind]||"info",label:L(l.title),attrs:' data-fblink="'+i+'"'})})});
+  return compHtml("list",{rows:links.map(function(l,i){return{lead:{icon:FB_LINK_ICON[l.kind]||"info"},title:L(l.title),line:fbHost(l.url),trail:{chev:1},attrs:' data-fblink="'+i+'" tabindex="0"'}})})}
+/* a fixed rule (no link said twice): the card holds a Learn more block (its kind offered), so the foot leaves its links out */
+function fbLinksPlaced(){return(D.card.blockDefs.learn_more||{}).offered!==false&&(D.poi.card||[]).some(function(b){return b.kind==="learn_more"})}
+/* a place with no link leaves its Learn more block out of the card (as a kind not offered does) */
+on("cardRuns.runs",function(runs){return runs.map(function(r){return{sec:r.sec,blocks:r.blocks.filter(function(b){var p=b.kind==="learn_more"&&pointPlace(b.point);return b.kind!=="learn_more"||!!(p&&(p.learnMore||[]).length)})}})});
 function fbHost(u){var m=/^https?:\/\/([^\/?#]+)/.exec(u||"");return m?m[1].replace(/^www\./,""):""}
 on("cardScreen.html",function(h){if(typeof inDemoCard!=="undefined"&&inDemoCard)return h;var f=fbFootHtml();if(!f)return h;var i=h.lastIndexOf('<div style="height:60px"></div>');return i<0?h+f:h.slice(0,i)+f+h.slice(i)});
 /* a link opened: the browser (Unity: Application.OpenURL); the Lab's scenes record it instead (dry) */

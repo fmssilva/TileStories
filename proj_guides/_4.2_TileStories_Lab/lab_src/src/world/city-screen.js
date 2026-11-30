@@ -71,12 +71,14 @@ function csMapHtml(){var rec=csRec();if(!rec||!rec.format)return"";var f=rec.for
     names.map(function(n){return'<span class="cs-street'+(fun?" cs-street--big":"")+'" style="left:'+n.x.toFixed(1)+'%;top:'+n.y.toFixed(1)+'%;rotate:'+n.ang+'deg">'+esc(n.n)+'</span>'}).join("")+
     // a spot past the map's edge: its pin held at that edge, an arrow pointing on
     P.map(function(x){var q=csPct(f,x.at),si=st.indexOf(x.p),ex=Math.max(3,Math.min(97,q.x)),ey=Math.max(6,Math.min(94,q.y)),out=!q.inside,a=Math.round(Math.atan2(q.y-ey,q.x-ex)*180/Math.PI);
-      return'<button type="button" class="cs-pin cs-pin--'+esc(placeToday(x.p)||"standing")+(csFate()?" cs-pin--fate-"+placeFateKey(x.p):"")+(ui.cityPick===x.p.id?" is-on":"")+(out?" is-edge":"")+'" data-cspin="'+esc(x.p.id)+'" style="left:'+ex.toFixed(1)+'%;top:'+ey.toFixed(1)+'%" aria-label="'+esc(fmtNum(x.n)+". "+L(x.p.name)+" · "+gwName(x.p))+'">'+esc(fmtNum(si>=0?si+1:x.n))+(out?'<i class="cs-pin__arrow" style="rotate:'+a+'deg" aria-hidden="true">›</i>':"")+'</button>'}).join("")+
+      var cs=conditionStep(x.p.status);
+      return'<button type="button" class="cs-pin'+(ui.cityPick===x.p.id?" is-on":"")+(out?" is-edge":"")+'" data-cspin="'+esc(x.p.id)+'"'+(cs?' data-cond="'+esc(cs.row.key)+'"':"")+' style="left:'+ex.toFixed(1)+'%;top:'+ey.toFixed(1)+'%" aria-label="'+esc(fmtNum(x.n)+". "+L(x.p.name)+" · "+gwName(x.p)+(cs?" · "+L(cs.row.name):""))+'">'+esc(fmtNum(si>=0?si+1:x.n))+csBadge(cs)+(out?'<i class="cs-pin__arrow" style="rotate:'+a+'deg" aria-hidden="true">›</i>':"")+'</button>'}).join("")+
     (sc?'<span class="cs-scale" data-scale="'+sc.m+'" style="width:'+sc.pct.toFixed(1)+'%" aria-label="'+esc(fmt(TXT("city_scale"),sc.words))+'"><i></i><b>'+esc(sc.words)+'</b></span>':"")+
     '<span class="cs-you'+(site.inside?"":" is-edge")+'" style="left:'+sx.toFixed(1)+'%;top:'+sy.toFixed(1)+'%">'+(site.inside?"":'<i style="rotate:'+ang+'deg">›</i>')+'<b>'+TXH("gw_here")+'</b></span>'+
     (B?'<span class="cs-band-tag">'+TXH("city_band")+'</span>':"")+'</div>'}
 /* the list: each place, its name today and how far (text L: first) */
-function csListHtml(){return compHtml("list",{rows:csPlaces().map(function(x){var w=gwWay(x.p);return{lead:{icon:"pin"},title:fmtNum(x.n)+". "+L(x.p.name),line:gwName(x.p)+" · "+gwWords(w),trail:{chev:1},attrs:' data-cspin="'+esc(x.p.id)+'" tabindex="0"'+(ui.cityPick===x.p.id?' aria-current="true"':"")}})})}
+function csListHtml(){return compHtml("list",{rows:csPlaces().map(function(x){var w=gwWay(x.p),cs=conditionStep(x.p.status);return{lead:{icon:cs?cs.row.badge:"pin"},title:fmtNum(x.n)+". "+L(x.p.name),line:(cs?L(cs.row.name)+" · ":"")+gwName(x.p)+" · "+gwWords(w),trail:{chev:1},
+    attrs:' data-cspin="'+esc(x.p.id)+'" tabindex="0"'+(cs?' data-cond="'+esc(cs.row.key)+'" style="--cond:var('+cs.colour+')"':"")+(ui.cityPick===x.p.id?' aria-current="true"':"")}})})}
 /* the picked place's summary: its name today, how far, Show me on the wall, Go see it */
 function csPickHtml(){var p=ui.cityPick&&placeById(ui.cityPick);if(!p)return"";var w=gwWay(p);
   return compHtml("panel",{kind:"solid",hook:"cs-pick",eyebrow:L(p.name),title:gwName(p),body:gwWords(w),html:'<div class="cs-pick__btns">'+compHtml("button",{label:TXT("city_show"),icon:"frame",kind:"main",size:"s",attrs:' data-csshow="'+esc(p.id)+'"'})+
@@ -86,11 +88,14 @@ function cityScreen(){var fun=audienceNow()==="fun",big=["l","xl"].indexOf(profi
     kept=csKept(),flt=kept?'<small class="cs-filtered" role="status">'+esc(fmt(TXT("city_filtered"),fmtNum(csPlaces().length),fmtNum(csPlaces(true).length)))+'</small>':"";
   return'<div class="cs'+(fun?" cs--treasure":"")+(big?" cs--big":"")+'"><div class="cs-h">'+compHtml("iconButton",{icon:"back",aria:TXT("city_wall"),attrs:' data-csback="1"'})+'<b class="'+compCls("type",["display"])+'">'+TXH("city_title")+'</b></div>'+
     csSwitch("city")+flt+(big?list+map:map)+csLegend()+'<small class="cs-credit">'+TXH("city_credit")+'</small>'+csPickHtml()+(big?"":list)+'</div>'}
-/* (round The developer's notes) the pins by fate: gone, changed (it survived), the same today, each its colour role of the condition scale,
-   and the legend under the map; 2.6 › Today's city › Pins (By today's state · By fate). Unity: CityMapView's pin style, PlaceFateRule */
-function csFate(){return(D.app.main.minimap.pins||"today")==="fate"}
-function csLegend(){if(!csFate())return"";var n={gone:0,changed:0,same:0};csPlaces().forEach(function(x){n[placeFateKey(x.p)]++});
-  return'<div class="cs-legend" role="list">'+["same","changed","gone"].map(function(k){return'<span role="listitem" class="cs-legend__i cs-legend__i--'+k+'"><i aria-hidden="true"></i>'+esc(TXT("city_fate_"+k))+' · '+esc(fmtNum(n[k]))+'</span>'}).join("")+'</div>'}
+/* (decision pass, call 229 (1): one look system for a place's state) a place's state on the map is the wall's one condition scale (Marker
+   Config › 2.4 › Condition, conditionStep): each pin carries the badge the wall's marker carries (the step's symbol on a disc in its
+   colour role), the list's rows lead with it, and the legend under the map is drawn from the scale (each step a pin shows, in the scale's
+   order: its badge, its word, how many). Unity: CityMapView's pin and the marker's badge sprite (one ConditionScale) */
+function csBadge(cs){return cs?'<span class="cs-badge" data-badge="'+esc(cs.row.badge)+'" style="--cond:var('+cs.colour+')" aria-hidden="true">'+uiIcon(cs.row.badge)+'</span>':""}
+function csLegend(){var n={};csPlaces().forEach(function(x){var cs=conditionStep(x.p.status);if(cs)n[cs.row.key]=(n[cs.row.key]||0)+1});
+  var used=D.wall.conditions.filter(function(c){return n[c.key]});if(!used.length)return"";
+  return'<div class="cs-legend" role="list" aria-label="'+TXH("city_legend")+'">'+used.map(function(c){return'<span role="listitem" class="cs-legend__i" data-cond="'+esc(c.key)+'">'+csBadge(conditionStep(c.key))+esc(L(c.name))+' · '+esc(fmtNum(n[c.key]))+'</span>'}).join("")+'</div>'}
 screenDef("city",{name:"Today's city",draw:cityScreen});
 /* the door: the search's map (Main AR) gains the switch On the wall · Today's city */
 on("find.map",function(h){if(!csOn())return h;return csSwitch("wall")+h});
@@ -108,8 +113,5 @@ ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
   if(t.dataset.cspin){cityPick(t.dataset.cspin);return}if(t.dataset.csshow){cityShow(t.dataset.csshow);return}if(t.dataset.csback){cityBack();return}
   var k=t.dataset.csswitch;if(k==="city"&&ui.view!=="city")cityOpen();else if(k==="wall"&&ui.view==="city"){cityBack();mainOpenSearch()}},true);
 on("voice.lines",function(V){V.auds(function(a){V.add("world/city-screen","Today's city · the screen opens ("+(AUDN[a]||a)+")",V.tx("city_line"))})});
-/* the Editor: Marker Config › 2.6 › Wall mini-map › Today's city's ▸ opens the screen */
-D.app.main.minimap.pins="today";
-/* (round The developer's notes) Marker Config › 2.6 › Today's city · Pins: by today's state, or by fate (the legend under the map) */
-edPart("city:pins",function(){return row("Today's city · Pins",pseg("D.app.main.minimap.pins",["today","fate"],["By today's state","By fate"]),"By fate: each pin coloured lost, survived (changed since) or the same today, the condition scale's colours, with the legend under the map. By today's state: one colour, a gone place grey. Unity: CityMapView's pin style.")});
-rowDemos(function(key){if(key==="D.app.main.minimap.city"||key==="D.app.main.minimap.pins"||/^tx:city_/.test(key))return{wall:true,wait:0,act:function(){if(csOn())cityOpen()},ring:".cs-map|.cs"}});
+/* the Editor: Marker Config › 2.6 › Wall mini-map › Today's city's ▸ opens the screen (the pins' state: 2.4 › Condition, no row here) */
+rowDemos(function(key){if(key==="D.app.main.minimap.city"||/^tx:city_/.test(key))return{wall:true,wait:0,act:function(){if(csOn())cityOpen()},ring:".cs-map|.cs"}});
