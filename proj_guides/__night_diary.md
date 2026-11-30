@@ -317,3 +317,7 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - Committed 9896c49 (+ 84d73fe item 228); published v99.
 - The developer: map pins use the wall's one condition scale (same badges and colours; drop the separate fate grouping); metrics On with consent; Learn more also a block kind; decision sheets on one page with Approve / Change buttons. Item 229.
 - Next: the decision pass (the sheets page), with the pins and the Learn more block folded in.
+
+## The decision pass page (30 Nov, ~13:30)
+- `_4.12_Decision_Sheets.md`: 13 domain sheets + an overview (PT-PT), drafted by a writer agent from `_4.11`, the merge plan and the prints; Feedback added to the Unity order's block 1 by the Architect. Status: Time and the card decided; 10 nearly; several phones with a gap (its frames). 16 open questions, each with a recommendation.
+- The review page: https://claude.ai/artifact/BTStf9wCxVJF2Ln8XSXSjS (private; the developer's verdicts in its db collection `verdicts/<domain id>`: verdict approve|change, note, answers {q0: option index}). Source: scratchpad `sheets/` (index.html, sheets.json, img/); the writer's generator: scratchpad `sheets_tools/` (sheets_data.py → build_sheets.py).
