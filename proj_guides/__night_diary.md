@@ -271,3 +271,9 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - My review: print good, two weak spots for the next step 0 (G1 marks over "The earthquake"; M1 sink frames identical). Rendered 16 lines (2752). test9x, test15b, test14n green alone. Committed 63392d0, d24bf3d; published v87-89.
 - Decided (to confirm), item 217: the loupe's arrow without a game; Expert's How we know for every change.
 - Next: 80 → 100 % · The map and the card's today, with the core tier at its end.
+
+## The developer's messages (30 Nov, early morning)
+- Freesound account + API key given: written to `.secrets/keys.env` as FREESOUND_CLIENT_ID / FREESOUND_API_KEY (git-ignored; never printed); names added to `.secrets/keys.env.example`. The developer will rotate the key later.
+- Fetched CC0 previews (5) into scratch `fs/` with their sources (`fs/picked.json`): dawn chorus near the ocean (518670, jackmichaelking), dawn chorus (269244, squashy555), a hand bell (200318, WebbFilmsUK), accented steps (695945, Jess_Weddle_6121), crickets at night (522298, Defelozedd94). The night watchman is composed: steps + the bell over the night. To wire as S1's beds in the round after the map (the map builder holds src/ now).
+- The developer asked whether Unity models well: answered no (ProBuilder for blockouts only); models are made outside (Blender, free, scriptable; or Meshy/Tripo, paid). Correction to what I said: the gaiola pombalina does not wait for Unity: a Blender $0 draft made by script (a timber lattice with St Andrew's crosses), in a round after the map; the same .glb serves Unity later.
+- The developer returns at 10:00 for a situation report and the decisions.
