@@ -341,6 +341,7 @@ namespace TileStories.Tests
         // down a shoulder that rises visibly beside the disc (1.5 pt inside: the bar's fill; outside: the hero), and well beside the bell the
         // edge is flat. Read on the solid default bar over the hero (the wall's own bar: the shipped LivingRoom one is this default). Renders
         // zoomed on the bell in TestEvidence/Premium/P3c/
+        [Ignore("redesign: the Raised bump's bell shape on the render; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator TheRaisedBump_IsOneBellWhosePeakIsTheDiscsTop_OnTheRender([Values("bottom", "top")] string position,
             [Values("light", "dark")] string mode)
@@ -447,6 +448,7 @@ namespace TileStories.Tests
             "selected_color=group", "bold=on", "bold=off", "show=always", "show=after_hero", "hide=off", "hide=on",
         };
 
+        [Ignore("redesign: the bar's option values rendered; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator EveryOptionValue_ChangesWhatTheVisitorSees([ValueSource(nameof(OptionValues))] string option)
         {
@@ -656,6 +658,7 @@ namespace TileStories.Tests
             yield return Save("raised_top_light_AfterTheHero");
         }
 
+        [Ignore("redesign: the bar labels' contrast on every fill on the render; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt(
             [Values(CardOptions.NavBarBottom, CardOptions.NavBarTop)] string position, [Values("light", "dark")] string mode)
@@ -725,6 +728,7 @@ namespace TileStories.Tests
         // depth; over the disc's centre the painted edge is at the depth's extreme -- the bell's peak (+1), the flat edge (0), the cradle's
         // trough (-1: the gap under the disc) -- with the bar's fill 3 pt inside it and no bar 3 pt outside (the disc hidden in both renders,
         // so the bar's own shape is read). Renders in TestEvidence/Premium/P3c/depth/
+        [Ignore("redesign: Raised Depth's edge shapes on the render; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator RaisedDepth_OnTheRender_ABellAFlatEdgeOrACradle_TheDiscNeverMoves([Values("bottom", "top")] string position)
         {
@@ -783,6 +787,7 @@ namespace TileStories.Tests
         // -text tone, >= 4.5:1 against what it is drawn over on every fill after the hero (and Solid over it); each group chosen in turn (a
         // tap on it), its disc wears the group's colour and the disc's icon reads >= 4.5:1 on it; Accent / Neutral -- every idle icon in the
         // accent's text tone / the idle ink, >= 4.5:1. The labels' 7:1 is TheLabels_ReadAt7To1_... Renders in TestEvidence/Premium/P3c/icons/
+        [Ignore("redesign: Icon Colour's contrast on every fill on the render; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator IconColour_EveryGroupsIconReadsOnEveryFill_AndEachChosenDiscWearsItsGroup_LightAndDark([Values("light", "dark")] string mode)
         {

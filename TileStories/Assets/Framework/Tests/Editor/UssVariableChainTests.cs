@@ -15,7 +15,7 @@ namespace TileStories.Tests
     // Real panel: a utility EditorWindow (public API only), closed in TearDown.
     public class UssVariableChainTests
     {
-        private const string FixtureFolder = "Assets/Framework/Tests/Editor/UssVariableChain/";
+        private const string FixtureFolder = TestPaths.TestsEditor + "/UssVariableChain/";
         private const int MaxFramesToResolve = 120;
 
         // The fixture colours, as written in ChainTokens.uss / ChainConsumers.uss

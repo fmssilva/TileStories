@@ -22,7 +22,7 @@ namespace TileStories.Editor
     // refilled in place, so its GUID -- what the font library and the generated theme stylesheet point at -- never changes.
     public static class FontAtlasBuilder
     {
-        public const string FontsFolder = "Assets/Framework/Runtime/UI/Theme/Fonts";
+        public const string FontsFolder = FrameworkPaths.ThemeFonts;
         // - the P0 spike's sampling (48 pt, ~10 % padding); a 1024 page holds the ~330 glyphs of one face
         public const int SamplingPointSize = 48;
         public const int AtlasPadding = 6;

@@ -109,3 +109,7 @@ InitTestScene*.unity*
 # Test renders: generated evidence PNGs written by the test suites (_3.1 step 11-fix), never authored content
 TestEvidence/
 MarkerGalleryScreenshots/
+
+# A wall's rendered voice packs: regenerable from the words and kept in a backup outside git (_6.0 section 9, Large files)
+/[Aa]ssets/Apps/*/Content/Voice/
+/[Aa]ssets/Apps/*/Content/Voice.meta

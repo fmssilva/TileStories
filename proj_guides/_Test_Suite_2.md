@@ -167,7 +167,8 @@ KEPT CURRENT (`40-testing.md` 4.2 points here). Single-card fixtures run on the 
 without the Live assembly), its row's **selection** -- the fixtures in ONE `test_names` run (full class names: `TileStories.Tests.<X>`,
 the app's `TileStories.LivingRoom.Tests.<X>`), its gallery cases in ONE `group_names` run (a regex over the FULL test name, parameters
 included; proven on quick_facts: `CardGalleryTests\..*\("quick_facts` ran exactly its 5 looks + its compact row, 6 / 6) -- then
-`category_names: ["CardSmoke"]` in a run of its own. Times are the last FULL's (s); a row whose component changes edits its fixtures here.
+`category_names: ["CardSmoke"]` in a run of its own. Times are the last FULL's (s); a row whose component changes edits its fixtures here. The
+look tests in the redesign quarantine (`RedesignQuarantine`, `40-testing.md` 4.2) run as skipped in these selections.
 
 | component | its fixtures (s) | BLOCK selection | est. |
 |---|---|---|---|
@@ -176,7 +177,7 @@ included; proven on quick_facts: `CardGalleryTests\..*\("quick_facts` ran exactl
 | Chrome: X, settings, top band, bottom area | Chrome 13, ChromeMarks 97, CardSettingsGallery 20, Theme 11 | `test_names` PoiCardChromeSceneTests, PoiCardChromeMarksSceneTests, CardSettingsGalleryTests, PoiCardThemeSceneTests | ~2.5 min |
 | Navigation Bar + NavController (+ the Sticky Action option) | NavBar 543, Nav 106 | `test_names` PoiCardNavBarSceneTests, PoiCardNavSceneTests | ~11 min (~6.5 after F5) |
 | Open sections (the default container) | Sections 388, BrightPage 100 | `test_names` PoiCardSectionsSceneTests, PoiCardBrightPageSceneTests | ~8 min (~5.5 after F5) |
-| Cards look (the other container) | SectionSheet 64, CardLight 59, ThemeFrame 30 | `test_names` SectionSheetSceneTests, CardLightSceneTests, ThemeFrameSceneTests | ~2.5 min |
+| Cards look (the other container) | SectionSheet 64, CardLight 59, ThemeFrame 30 | none: the three fixtures are in the redesign quarantine (`RedesignQuarantine`, `40-testing.md` 4.2) | 0 |
 | Locate pin | Locate 310 | `test_names` PoiCardLocateFabSceneTests | ~5 min (~3.5 after F5) |
 | **Story (the next block)** | Story 61, StoryGallery 93, StoryMediaGallery 65, PageChrome 133 | `test_names` PoiCardStorySceneTests, CardStoryGalleryTests, CardStoryMediaGalleryTests, PoiCardPageChromeSceneTests | ~6 min |
 | Pages, full view, layouts | PageChrome 133, FullViewSiblings 30, Pages 55, Layout 16, ShowAfterReading 46 | `test_names` PoiCardPageChromeSceneTests, PoiCardFullViewSiblingsSceneTests, PoiCardPagesSceneTests, PoiCardLayoutSceneTests, PoiCardShowAfterReadingSceneTests | ~4.5 min |

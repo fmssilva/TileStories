@@ -5,6 +5,7 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -61,7 +62,7 @@ namespace TileStories.Editor.Tests
 
         // ---- a card's block keys: never handed out twice, even after the LAST block was deleted (_3.1 5.2) ----
 
-        private const string ShippedConfigPath = "Assets/Apps/LivingRoom/config.json";
+        private const string ShippedConfigPath = TestPaths.WallConfig;
 
         // The Painting of a fresh copy of the shipped config, and the highest N of its blocks' keys
         private static (POIData Painting, int Highest) ShippedPainting()
@@ -306,8 +307,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ShippedConfig_EveryTaxonomyRowHasAUniqueKeyAndAName_AndEveryPoiReferenceResolves()
         {
-            string json = System.IO.File.ReadAllText("Assets/Apps/LivingRoom/config.json");
-            Assert.AreEqual(json, System.IO.File.ReadAllText("Assets/StreamingAssets/LivingRoom/config.json"),
+            string json = System.IO.File.ReadAllText(TestPaths.WallConfig);
+            Assert.AreEqual(json, System.IO.File.ReadAllText(TestPaths.WallStreamingConfig),
                 "the StreamingAssets copy (what Play reads) must equal the authoring config");
             var config = JsonUtility.FromJson<WallConfigData>(json);
 

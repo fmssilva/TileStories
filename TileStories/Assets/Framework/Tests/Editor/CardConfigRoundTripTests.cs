@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -129,7 +130,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheShippedWall_LoadsWithItsCard_AndKeepsEveryPoiIdentityTheSearchTestsRelyOn()
         {
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText("Assets/Apps/LivingRoom/config.json"));
+            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
             Assert.IsNotNull(config.card_settings);
             Assert.IsTrue(config.pois.All(p => p.card != null && p.card.blocks != null), "every POI has a card object");
             var lamp = config.pois.Single(p => p.id == "lamp");
@@ -146,7 +147,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void AnOldConfigNamingRetiredElements_LoadsCleanly_OnTheNavigationBarDefault()
         {
-            var shipped = JsonUtility.FromJson<WallConfigData>(File.ReadAllText("Assets/Apps/LivingRoom/config.json"));
+            var shipped = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
             var nav = shipped.card_settings.navigation;
             nav.top = "text_tabs";
             nav.bottom = "dock";

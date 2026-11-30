@@ -306,7 +306,7 @@ namespace TileStories.Tests
     [Explicit("a measurement: run by name before and after a change that must move no pixel")]
     public class ThemePixelSetGalleryTests
     {
-        private const string ScenePath = "Assets/Dev/CardNavGallery/CardNavGalleryScene.unity";
+        private const string ScenePath = FrameworkPaths.CardNavGalleryScene;
         private CardNavGalleryHarness _harness;
 
         private static readonly string[] BlockEntries =

@@ -494,7 +494,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ShippedWall_IsARoom_SoAutoDrawsTheFloorPlan()
         {
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(Path.Combine(Application.dataPath, "Apps/LivingRoom/config.json")));
+            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
             var positions = config.pois.Where(p => p.position != null).Select(p => p.position.ToVector3()).ToList();
             Assert.IsTrue(MinimapLayout.ResolveFloor(positions, "auto"));
             var layout = MinimapLayout.Compute(positions, config.select_filter_search.minimap);
@@ -550,7 +550,7 @@ namespace TileStories.Editor.Tests
         // plus the demo's own vocabulary (Material field, synonym group)
         private static (List<SearchDemoLayout.Entry> entries, WallConfigData searchConfig) DemoSearchConfig(SearchDemoSettings settings)
         {
-            var wall = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(Path.Combine(Application.dataPath, "Apps/LivingRoom/config.json")));
+            var wall = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
             var entries = SearchDemoLayout.Build(settings, wall);
             var fields = new List<SearchFieldDefinition>(wall.search_fields ?? new List<SearchFieldDefinition>());
             var synonyms = new List<SynonymGroup>(wall.synonym_groups ?? new List<SynonymGroup>());

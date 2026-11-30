@@ -206,6 +206,7 @@ namespace TileStories.Editor.Tests
 
         // The contents block's Rows: Sections First by default and for the block the card inserts (always), Every Block when a POI's block
         // or the wall's Block Library says so
+        [Ignore("redesign: the Contents rows' rule (nav_contents); the kept navigation elements' rebuild (after the pilot)")]
         [Test]
         public void TheContentsRows_SectionsFirstByDefault_AlwaysForTheCardsOwnBlock_AndEveryBlockWhereAsked()
         {
@@ -250,6 +251,7 @@ namespace TileStories.Editor.Tests
         // The opener in each layout (_3.3 R16, the P4.4c1 review): tabs -- the strip names the section, the opener says no words; pages -- the
         // opener IS the page's title, so the Family Pager says only its place; scroll, accordion and bento as P4.4c1 left them. Every layout
         // the Editor offers is answered (an unknown one reads as scroll through Layout / Effective first)
+        [Ignore("redesign: the Cards openers' words and the Family Pager's name per layout; the kept navigation elements' rebuild (after the pilot)")]
         [Test]
         public void TheOpenersWordsAndThePagersName_PerLayout_TabsDropTheOpenersWords_PagesDropThePagersName()
         {

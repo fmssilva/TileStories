@@ -25,7 +25,7 @@ namespace TileStories.Tests
     // A "Layout update is struggling" line from the load to the end of the unload fails the test (LayoutStruggleGuard).
     public abstract class SearchSceneFixture
     {
-        private const string ScenePath = "Assets/Apps/LivingRoom/LivingRoomScene.unity";
+        private const string ScenePath = TestPaths.WallScene;
 
         protected WallSession Session;
         protected SearchUIHost Host;

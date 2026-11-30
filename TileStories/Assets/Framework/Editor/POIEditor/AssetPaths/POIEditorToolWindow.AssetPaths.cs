@@ -77,7 +77,7 @@ namespace TileStories.Editor
         {
             string configDir = Path.GetDirectoryName(_configPath)?.Replace("\\", "/");
             if (string.IsNullOrWhiteSpace(configDir) || !configDir.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase))
-                configDir = "Assets/Apps/LivingRoom";
+                configDir = EditorPaths.DefaultWallFolder;
 
             return configDir + "/MarkerAssets/Resources/MarkerSymbols";
         }

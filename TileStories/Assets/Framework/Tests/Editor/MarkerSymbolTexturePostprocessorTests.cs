@@ -11,6 +11,7 @@ using System.IO;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -18,7 +19,7 @@ namespace TileStories.Editor.Tests
     {
         // A folder whose path contains "/MarkerAssets/" so the postprocessor fires.
         // Lives under the test assembly so it is self-contained and cleans up after itself.
-        private const string TestFolder = "Assets/Framework/Tests/Editor/MarkerAssets";
+        private const string TestFolder = TestPaths.TestsEditor + "/MarkerAssets";
         private const string TestAssetPath = TestFolder + "/postprocessor_test_symbol.png";
 
         // Convert an Assets-relative asset path into an absolute filesystem path.
@@ -88,7 +89,7 @@ namespace TileStories.Editor.Tests
             var tex = new Texture2D(1, 1, TextureFormat.RGBA32, false);
             tex.SetPixel(0, 0, Color.white);
             tex.Apply();
-            string path = "Assets/Framework/Tests/Editor/postprocessor_out_of_scope.png";
+            string path = TestPaths.TestsEditor + "/postprocessor_out_of_scope.png";
             string fsPath = ToFilesystemPath(path);
             Directory.CreateDirectory(Path.GetDirectoryName(fsPath));
             File.WriteAllBytes(fsPath, tex.EncodeToPNG());

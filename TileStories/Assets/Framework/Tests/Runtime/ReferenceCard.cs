@@ -12,7 +12,7 @@ namespace TileStories.Tests
     // "block_N": adding, moving or removing a block edits the config only. ReferenceCardTests keeps the golden card whole.
     public static class ReferenceCard
     {
-        public const string ConfigPath = "Assets/Apps/LivingRoom/config.json";
+        public const string ConfigPath = TestPaths.WallConfig;
         // The golden card (the developer's pick): every single-card test
         public const string Golden = "painting";
         // The second real card: two cards at once (audio switch / queue, compare_points' other side, a marker tap swapping cards)

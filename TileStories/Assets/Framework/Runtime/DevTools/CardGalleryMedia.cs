@@ -18,7 +18,7 @@ namespace TileStories
         // A gallery clip's sample rate: the lowest that keeps a ten-minute clip small (nothing is heard)
         private const int ClipRate = 2000;
         // Where the gallery's generated video files live (CardGalleryVideoGenerator)
-        public const string VideoFolder = "Assets/Framework/Runtime/DevTools/GalleryVideo";
+        public const string VideoFolder = FrameworkPaths.GalleryVideo;
 
         private readonly Dictionary<string, (Object Asset, int Count)> _held = new();
 

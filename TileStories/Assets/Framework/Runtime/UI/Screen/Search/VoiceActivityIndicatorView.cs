@@ -27,6 +27,9 @@ namespace TileStories
 
         private static bool s_unknownStyleLogged;
 
+        // Back to a fresh domain: the next unknown style warns again (StaticState.ResetAll)
+        internal static void ResetStaticState() => s_unknownStyleLogged = false;
+
         private readonly IndicatorStyle _style;
 
         // Parse the wall config string -> enum. Unknown/missing values fall back to MicText,

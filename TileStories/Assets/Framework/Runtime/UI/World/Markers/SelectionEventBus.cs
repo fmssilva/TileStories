@@ -56,5 +56,14 @@ namespace TileStories
 
         // Forget the selection without raising events (a wall session starting or ending)
         public static void ResetState() => CurrentPoiId = null;
+
+        // Back to a fresh domain: no selection and no listeners (StaticState.ResetAll, with no wall scene loaded)
+        internal static void ResetStaticState()
+        {
+            CurrentPoiId = null;
+            OnMarkerSelected = null;
+            OnSelectionCleared = null;
+            OnClusterSelected = null;
+        }
     }
 }

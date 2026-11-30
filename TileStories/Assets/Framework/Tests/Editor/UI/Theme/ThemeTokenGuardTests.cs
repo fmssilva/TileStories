@@ -12,8 +12,8 @@ namespace TileStories.Tests
     // use to one of those places, and every name to ONE of them (a component re-declaring a theme token would shadow every mode).
     public class ThemeTokenGuardTests
     {
-        private const string ThemeFolder = "Assets/Framework/Runtime/UI/Theme/Generated";
-        private const string CardTokens = "Assets/Framework/Runtime/UI/Screen/Cards/CardTokens.uss";
+        private const string ThemeFolder = FrameworkPaths.ThemeGenerated;
+        private const string CardTokens = FrameworkPaths.CardTokensUss;
 
         private static readonly Regex Comment = new(@"/\*.*?\*/", RegexOptions.Singleline);
         private static readonly Regex Use = new(@"var\(\s*(--[a-z0-9-]+)");
@@ -23,11 +23,11 @@ namespace TileStories.Tests
         // sheets, which the card loads after its own), the search UI, the zoom buttons
         private static Dictionary<string, string[]> Components() => new()
         {
-            ["card"] = Directory.GetFiles("Assets/Framework/Runtime/UI/Screen/Cards", "*.uss", SearchOption.AllDirectories)
-                .Concat(Directory.GetFiles("Assets/Framework/Runtime/UI/Blocks", "*.uss", SearchOption.AllDirectories))
-                .Concat(Directory.GetFiles("Assets/Apps", "*.uss", SearchOption.AllDirectories)).ToArray(),
-            ["search"] = Directory.GetFiles("Assets/Framework/Runtime/UI/Screen/Search", "*.uss", SearchOption.AllDirectories),
-            ["zoom"] = Directory.GetFiles("Assets/Framework/Runtime/UI/Screen/Zoom", "*.uss", SearchOption.AllDirectories),
+            ["card"] = Directory.GetFiles(FrameworkPaths.Cards, "*.uss", SearchOption.AllDirectories)
+                .Concat(Directory.GetFiles(FrameworkPaths.UiBlocks, "*.uss", SearchOption.AllDirectories))
+                .Concat(Directory.GetFiles(FrameworkPaths.Apps, "*.uss", SearchOption.AllDirectories)).ToArray(),
+            ["search"] = Directory.GetFiles(FrameworkPaths.Search, "*.uss", SearchOption.AllDirectories),
+            ["zoom"] = Directory.GetFiles(FrameworkPaths.Zoom, "*.uss", SearchOption.AllDirectories),
         };
 
         private static string Text(string path) => Comment.Replace(File.ReadAllText(path), "");
@@ -81,12 +81,12 @@ namespace TileStories.Tests
         [Test]
         public void NoStylesheetOutsideTheGeneratedTheme_SetsAFont()
         {
-            var sheets = new[] { "Assets/Framework", "Assets/Apps" }
+            var sheets = new[] { FrameworkPaths.Framework, FrameworkPaths.Apps }
                 .SelectMany(root => new[] { "*.uss", "*.uxml", "*.tss" }.SelectMany(p => Directory.GetFiles(root, p, SearchOption.AllDirectories)))
                 .Select(p => p.Replace('\\', '/')).Where(p => !p.StartsWith(ThemeFolder + "/")).ToList();
             var screens = Components().Values.SelectMany(f => f).Select(p => p.Replace('\\', '/')).ToList();
             CollectionAssert.IsSubsetOf(screens, sheets, "precondition: every stylesheet a screen is drawn with is scanned");
-            CollectionAssert.Contains(sheets, "Assets/Framework/Runtime/UI/Theme/TileStoriesTheme.tss", "precondition: ...and the panel's theme");
+            CollectionAssert.Contains(sheets, FrameworkPaths.ThemeTss, "precondition: ...and the panel's theme");
             var offenders = sheets.Where(p => FontProperty.IsMatch(Text(p))).ToList();
             Assert.IsEmpty(offenders, "these set a font themselves (the theme's type roles decide every face): " + string.Join(", ", offenders));
             // - not vacuous: the generated theme does set the faces, and the pattern finds it there

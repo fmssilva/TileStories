@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -39,7 +40,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void EveryVisitorText_OfTheShippedLivingRoomCards_IsValid_InBothConfigCopies()
         {
-            foreach (string path in new[] { "Assets/Apps/LivingRoom/config.json", "Assets/StreamingAssets/LivingRoom/config.json" })
+            foreach (string path in new[] { TestPaths.WallConfig, TestPaths.WallStreamingConfig })
             {
                 var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(path));
                 var values = VisitorTextChecks.LocalizedValues(config.card_settings, "card_settings");

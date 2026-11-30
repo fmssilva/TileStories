@@ -19,7 +19,7 @@ namespace TileStories.Tests
     // slice of the next one exactly as wide as the --ts-track-peek token, and the swipe still ends on a whole last card.
     public class CardTrackGalleryTests
     {
-        private const string ScenePath = "Assets/Dev/CardGallery/CardGalleryScene.unity";
+        private const string ScenePath = FrameworkPaths.CardGalleryScene;
         private CardGalleryHarness _harness;
 
         private static int IndexOf(string name) => CardGalleryDefinitions.All.ToList().FindIndex(e => e.Name == name);

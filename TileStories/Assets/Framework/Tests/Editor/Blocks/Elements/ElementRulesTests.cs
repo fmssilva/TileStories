@@ -177,7 +177,7 @@ namespace TileStories.Editor.Tests
         {
             var built = BlockStackBuilder.Build(_s.Painting, _s.Config.card_settings, _s.Blocks, _s.Config.pois);
             var entry = built.Entries.Single(e => e.Instance.key == PaintingStory.StoryBlockKey);
-            var table = AssetDatabase.LoadAssetAtPath<CardStringTable>("Assets/Framework/Runtime/UI/Screen/Cards/CardStrings.asset").Entries();
+            var table = AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkPaths.CardStrings).Entries();
             var row = CompactRowRule.Of(entry, _s.Blocks, "en", "en", new CardStrings(table, null, null, "en", "en").Get);
             Assert.AreEqual(BlockFieldReader.Pick(PaintingStory.TextOf(_s.Header, BlockStackBuilder.HeaderTitleField), "en", "en"), row.Words, "the compact row names the story by its title");
             Assert.IsTrue(row.FromFirstWords);

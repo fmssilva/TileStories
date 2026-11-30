@@ -13,7 +13,7 @@ namespace TileStories.Tests
         // The line as UI Toolkit's layout updater logs it (Editor-prev.log, 2026-10-21, the audit's morning run)
         private const string UnitysLine = LayoutStruggleGuard.Struggling +
             " to process current layout (consider simplifying to avoid recursive layout): PanelRootElement PanelSettings (x:0.00, y:0.00, width:390.00, height:844.00)";
-        private const string Scene = "Assets/Apps/LivingRoom/LivingRoomScene.unity";
+        private const string Scene = TestPaths.WallScene;
 
         private static void LogExpected(string line)
         {

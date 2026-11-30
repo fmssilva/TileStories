@@ -14,8 +14,8 @@ namespace TileStories.Editor.Tests
     // framework's own `story` kind arrives with its view at S2. Expected values are read from the shipped blocks, never typed again.
     internal sealed class PaintingStory
     {
-        public const string ConfigPath = "Assets/Apps/LivingRoom/config.json";
-        public const string StreamingConfigPath = "Assets/StreamingAssets/LivingRoom/config.json";
+        public const string ConfigPath = TestPaths.WallConfig;
+        public const string StreamingConfigPath = TestPaths.WallStreamingConfig;
         public const string PaintingId = ReferenceCard.Golden;
         public const string StoryKindKey = "test_story";
         public const string PageField = "page";

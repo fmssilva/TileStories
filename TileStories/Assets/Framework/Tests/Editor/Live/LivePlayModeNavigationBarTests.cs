@@ -9,6 +9,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -19,7 +20,7 @@ namespace TileStories.Editor.Tests
     public class LivePlayModeNavigationBarTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
-        private const string WallScenePath = "Assets/Apps/LivingRoom/LivingRoomScene.unity";
+        private const string WallScenePath = TestPaths.WallScene;
         private PoiEditorWindowHost _window;
 
         [TearDown]
@@ -67,7 +68,7 @@ namespace TileStories.Editor.Tests
                 Assert.GreaterOrEqual(groups, NavBarRule.MinEntries);
 
                 // - the window the developer edits in: the config the scene runs, Detail Card > Navigation open
-                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(Path.Combine(Application.streamingAssetsPath, "LivingRoom/config.json")));
+                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallStreamingConfig));
                 _window = new PoiEditorWindowHost(config, "_showCardNavigation");
                 var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
                 _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "DetailCard"));
@@ -163,7 +164,7 @@ namespace TileStories.Editor.Tests
                 Assert.Greater(bar.BumpHeight, 0f, "precondition: a bell");
                 var discBefore = bar.Disc.layout;
 
-                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(Path.Combine(Application.streamingAssetsPath, "LivingRoom/config.json")));
+                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallStreamingConfig));
                 _window = new PoiEditorWindowHost(config, "_showCardNavigation");
                 var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
                 _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "DetailCard"));

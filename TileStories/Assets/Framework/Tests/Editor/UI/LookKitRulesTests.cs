@@ -342,12 +342,14 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheLookKit_IsItsOwnAssembly_ReferencingNothingOfTheProject_AndNamesNoCardType()
         {
-            const string folder = "Assets/Framework/Runtime/UI/LookKit";
+            const string folder = FrameworkPaths.LookKit;
             string asmdef = File.ReadAllText(Path.Combine(folder, "TileStories.LookKit.asmdef"));
             StringAssert.Contains("\"references\": []", asmdef, "the kit references no assembly");
             var compiled = typeof(TileRule).Assembly.GetReferencedAssemblies().Select(a => a.Name).ToList();
             Assert.IsFalse(compiled.Any(n => n.StartsWith("TileStories")), "the compiled kit references no TileStories assembly: " + string.Join(", ", compiled));
-            foreach (string file in Directory.GetFiles(folder, "*.cs"))
+            string[] files = Directory.GetFiles(folder, "*.cs");
+            Assert.Greater(files.Length, 0, "not vacuous: the scan read the kit's sources in " + folder);
+            foreach (string file in files)
             {
                 string source = File.ReadAllText(file);
                 StringAssert.Contains("namespace TileStories.LookKit", source, file + ": one namespace");

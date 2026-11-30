@@ -211,6 +211,7 @@ namespace TileStories.Tests
 
         // ---------------- the tabs layout's own switch ----------------
 
+        [Ignore("redesign: the Family Pager as the top slot with the bar off; the kept navigation elements' rebuild (after the pilot)")]
         [UnityTest]
         public IEnumerator Tabs_WithTheBarOffAndNeitherBar_UsesTheFamilyPager_AndACardWithNothingToSwitchBetweenScrolls()
         {

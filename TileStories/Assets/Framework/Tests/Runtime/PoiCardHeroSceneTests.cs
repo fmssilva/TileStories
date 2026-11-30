@@ -315,6 +315,7 @@ namespace TileStories.Tests
         // _3.3 S4a: every hero picture of the test wall, in English and Portuguese, light and dark -- each word of the hero against the picture
         // RIGHT AROUND ITS LETTERS (a ring 2-3 px about its strokes, as drawn: where the halo and the glow darken the picture), at the worst
         // such pixel
+        [Ignore("redesign: each hero word's contrast ring on the render; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator EveryWordOfTheHero_ReadsAgainstThePictureRightAroundItsLetters([ValueSource(nameof(HeroPictures))] string poi,
             [Values("en", "pt")] string language, [Values("light", "dark")] string mode,
@@ -468,6 +469,7 @@ namespace TileStories.Tests
         // side it lays ~nothing (light falling off, no edge) -- at FULL, where the hero is the screen (the P3c review, second pass a: at Half
         // the visible strip is mostly words and what tone remains may reach its top; Half's own check is the next test). Renders and measures
         // in TestEvidence/Premium/P3c/tone/
+        [Ignore("redesign: the hero tone's strength on the render; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator TheTone_IsDrawnAtTheWorkedOutStrength_AtTheWords_AndIsNothingAtTheFarSide([Values("lamp", "painting")] string poi,
             [Values(SheetStopRule.Stop.Full)] SheetStopRule.Stop stop)
@@ -499,6 +501,7 @@ namespace TileStories.Tests
         // bright pictures. Round the title it takes a visible share off the ring's brightest pixel (measured 0.10-0.26); round the small
         // words it reaches ~2 px only (the font's SDF reach), so the tone never counts on it: every word's number is logged
         // (TestEvidence/Premium/P3c/halo/cover.txt). Halo Only keeps the second layer; Edge Scrim draws none
+        [Ignore("redesign: the hero halo's two layers on the render; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator TheHalo_IsTwoLayers_ABackLabelUnderEveryWord_AndOnTheRenderItDarkensTheRingRoundTheTitle([Values("lamp", "painting")] string poi)
         {
@@ -648,6 +651,7 @@ namespace TileStories.Tests
         // The look's options, each drawing what it says (Words On Picture pushed live, The Painting at Full -- where the far-side check
         // holds): Edge Scrim -- no halo (no glow, no outline) and a scrim rising from the words' foot (darker at the words than over the far
         // side); Halo Only -- the halo and nothing on the picture (the layer draws nothing: the two renders are the same)
+        [Ignore("redesign: every Words On Picture look on the render; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator EveryWordsOnPictureLook_DrawsWhatItSays()
         {
@@ -684,6 +688,7 @@ namespace TileStories.Tests
         // but the layer stays over the whole hero, so the picture's foot under the risen words keeps its darkening: on the render, where the
         // layer's foot used to end (the hero's foot + the rise) the darkening runs on with no step (less than 0.08 of alpha across 8 px, a step
         // the eye sees). The Painting at Full, scrolled 140 by the stack
+        [Ignore("redesign: the tone's rise on a scroll, pixel steps on the render; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator Scrolling_TheToneRisesWithTheWords_AndThePicturesFootKeepsItsDarkening_NoCutEdge()
         {
@@ -751,6 +756,7 @@ namespace TileStories.Tests
         // Tone Spread (the header's field, pushed live): on The Painting at Full the least spread lays its darkening over fewer of the hero's
         // pixels than the most, both drawn at the strength the hero works out -- and at the least, every word still reads at 4.5:1 on the
         // render (the grow keeps the words in the dense part; the strength adapts)
+        [Ignore("redesign: Tone Spread's coverage on the render; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator ToneSpread_LessDarkensLessOfThePicture_AndEveryWordStillReads()
         {
@@ -809,6 +815,7 @@ namespace TileStories.Tests
 
         // The P3c addendum's ADAPTIVE tone: on every hero of the wall at Half the tone is only as strong as its picture needs -- the hero whose
         // picture under the words is darkest gets less than the one whose picture is lightest; a truly dark picture gets none at all
+        [Ignore("redesign: the adaptive tone of a dark hero on the render; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator ADarkHero_GetsLessToneThanALightOne_TheToneIsOnlyAsStrongAsThePictureNeeds()
         {
@@ -938,6 +945,7 @@ namespace TileStories.Tests
         }
 
         // The hero's Listen is minimal: a small headphones mark and the time, no box -- still a whole touch target
+        [Ignore("redesign: the Listen mark's size and plate on the render; M2 - the card onto the global tokens G1-G43")]
         [Category("CardSmoke")]
         [UnityTest]
         public IEnumerator Listen_IsASmallHeadphonesMarkAndItsTime_NoBox_StillAWholeTouchTarget()

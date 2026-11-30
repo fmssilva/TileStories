@@ -92,7 +92,7 @@ Acceptance gate: **zero failed tests in both suites**. Never use a fixed pass co
 failures does not.
 
 **Which tests, when (three tiers).** RUN TIMES (replaced after a run when a number moved > ~10 %): BLOCK's EditMode half ~3.0 min (2207 tests, without
-the Live assembly); full EditMode ~4.4 min (2218 tests); CardSmoke ~1.3 min (22 tests); CORE ~12.2 min (PlayMode 175 tests 12.0 min + EditMode 120 tests
+the Live assembly); full EditMode ~3.9 min (2232 tests); CardSmoke ~1.3 min (22 tests); CORE ~12.2 min (PlayMode 175 tests 12.0 min + EditMode 120 tests
 14 s); FULL PlayMode ~76 min (1155 tests); per-fixture times in `TestEvidence/Harness/fixture_times.csv` (`TestRunRecorder` writes it after every run).
 
 - **BLOCK -- every block, after each change:** compile, the EditMode half, then the PlayMode fixtures of the changed code
@@ -118,15 +118,22 @@ the Live assembly); full EditMode ~4.4 min (2218 tests); CardSmoke ~1.3 min (22 
 - **Count by blocks, never by date** (the developer, 2026-11-13): every brief is one block (a 17b or a 17c counts). The
   counts since the last CORE and the last FULL are block numbers, kept in the Architect's handoff and said in every answer; a
   FULL tracked by its date was once missed for 14 blocks.
-- **CORE and FULL run alongside the next block** (the developer, 2026-11-13): once a block is green on its own tier it is
-  merged, the long run starts on a separate copy of the merged code (a `git worktree` of `master`), and the next block starts at
-  the same time. A red found by the long run is fixed in the block then running (its brief gets the item), never by holding the
-  next block back. Where the two cannot share a resource (one Unity Editor runs one job: 4.2.5), the next block does its
-  Unity-free parts first (the brief, the design, pure code, docs) while the long run holds Unity, or the long run uses a second
-  project copy opened in its own Unity Editor when the machine can carry both.
+- **CORE and FULL run on the main project, through the MCP, while the developer is away** (overnight or an announced absence;
+  `_6.0` section 5): once a block is green on its own tier it is merged and the long run starts on the merged tree. One Unity
+  Editor runs one job (4.2.5), so while the long run holds Unity the next block does only its Unity-free parts (the brief, the
+  design, docs, code kept outside `Assets/`: a file saved there compiles under the run and kills it). No `git worktree` and no
+  second project copy for Unity work (`00-process.md` 1): one 16 GB PC froze twice under two heavy jobs, and a long run starts only
+  with more than ~3 GB of memory free. A red found by the long run is fixed in the block then running (its brief gets the item),
+  never by holding the next block back.
+- **The redesign quarantine** (`_6.0` section 9): a test that guards what the plan redesigns -- the card's looks before the global
+  tokens G1-G43, the Cards container look, a navigation element kept only until its rebuild -- carries
+  `[Ignore("redesign: <what it measures>; <the block that revisits it>")]` and is never fixed: that block rewrites or deletes it.
+  The one list and its count: `RedesignQuarantine` (`Framework/Tests/Editor/RedesignQuarantine.cs`, 53 test methods), held to the
+  attributes by `RedesignQuarantineTests`. A test of a stable contract (data, rules, flows, the Editor's save and undo, tracking)
+  never enters it, and no content is edited to make a test pass.
 
 - **SHARED GROUND:** what every fixture stands on -- the test infrastructure (`CardTestInput`, `SearchSceneFixture`, the harnesses,
-  `FixedFrameForTheRun`), `WallSession`, `PanelSettings`, the card tokens, the sheet / stack / host's stops, layout or binding
+  `FixedFrameForTheRun`, the path tables `FrameworkPaths` / `EditorPaths` / `TestPaths`, `StaticState`), `WallSession`, `PanelSettings`, the card tokens, the sheet / stack / host's stops, layout or binding
   lifecycle, a registry or pure rule a whole domain reads (`BlockRegistry`, `BlockStackBuilder`, `CardNavModel`). Not shared ground: a
   view in a slot that exists, Editor-only code, a config field old configs load unchanged, a new kind in its own files, docs.
 - **The Core category** (`[Category("Core")]`) sits on the cheapest test that proves each domain's critical path on the SHIPPED

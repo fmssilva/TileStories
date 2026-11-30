@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -14,7 +15,7 @@ namespace TileStories.Editor.Tests
 
         protected static WallConfigData Shipped(string blockOrder = CardOptions.BlockOrderByFamily)
         {
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText("Assets/Apps/LivingRoom/config.json"));
+            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
             config.card_settings.navigation.block_order = blockOrder;
             return config;
         }

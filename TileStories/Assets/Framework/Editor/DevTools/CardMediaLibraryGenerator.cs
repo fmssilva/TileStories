@@ -14,7 +14,7 @@ namespace TileStories.Editor
     // console or a script; the generated files and the asset are checked in, CC0.
     public static class CardMediaLibraryGenerator
     {
-        public const string RootFolder = "Assets/Framework/Runtime/Resources/TileStories";
+        public const string RootFolder = FrameworkPaths.FrameworkResources;
         public const string PicturesFolder = RootFolder + "/CardMedia/pictures";
         public const string AudioFolder = RootFolder + "/CardMedia/audio";
         public const string VideoFolder = RootFolder + "/CardMedia/video";

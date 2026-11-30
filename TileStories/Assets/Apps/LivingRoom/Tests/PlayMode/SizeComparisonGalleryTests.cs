@@ -20,8 +20,8 @@ namespace TileStories.LivingRoom.Tests
     // the app's service is absent. The app's stylesheet is added to the gallery's frame here: the framework's gallery names no app.
     public class SizeComparisonGalleryTests
     {
-        private const string GalleryScene = "Assets/Dev/CardGallery/CardGalleryScene.unity";
-        private const string StylePath = "Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss";
+        private const string GalleryScene = FrameworkPaths.CardGalleryScene;
+        private const string StylePath = TestPaths.WallFolder + "/Scripts/SizeComparison/SizeComparison.uss";
         private CardGalleryHarness _harness;
         // "Layout update is struggling" fails the test that logged it, from the load to the end of the unload
         private readonly LayoutStruggleGuard _layoutGuard = new();

@@ -1253,7 +1253,7 @@ namespace TileStories.Editor.Tests
             BlockInstanceData Zoom() => _window.Config.pois[0].card.blocks[0];
             Assert.IsNull(Zoom().fields.Find(f => f.key == BuiltInBlocks.ZoomImageImageField), "drawing the picture row writes nothing");
 
-            var inside = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/images/azulejo_detail.jpg");
+            var inside = AssetDatabase.LoadAssetAtPath<Texture2D>(TestPaths.WallCardMedia + "/images/azulejo_detail.jpg");
             Assert.IsNotNull(inside, "precondition: the fixture picture exists");
             yield return DropOnto("Block field image#0", inside);
             Assert.AreEqual("images/azulejo_detail.jpg", POIEditorToolWindow.AssetValue(Zoom(), BuiltInBlocks.ZoomImageImageField),
@@ -1268,7 +1268,7 @@ namespace TileStories.Editor.Tests
             yield return _window.PressRedo();
             Assert.AreEqual("images/azulejo_detail.jpg", POIEditorToolWindow.AssetValue(Zoom(), BuiltInBlocks.ZoomImageImageField), "Ctrl+Y");
 
-            const string outsidePath = "Assets/Framework/Runtime/UI/World/Markers/SymbolCircle.png";
+            const string outsidePath = FrameworkPaths.MarkerSymbolCircle;
             var outside = AssetDatabase.LoadAssetAtPath<Texture2D>(outsidePath);
             Assert.IsNotNull(outside, "precondition: a picture outside the Media Folder");
             yield return DropOnto("Block field image#0", outside);
@@ -1342,7 +1342,7 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(Audio().fields.Find(f => f.key == BuiltInBlocks.AudioGuideClipField), "drawing the rows writes nothing");
             Assert.IsFalse(_window.Unsaved);
 
-            const string audioFolder = "Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/";
+            const string audioFolder = TestPaths.WallCardMedia + "/";
             var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(audioFolder + "audio/lamp_tone.wav");
             var captions = AssetDatabase.LoadAssetAtPath<TextAsset>(audioFolder + "audio/lamp_tone.vtt");
             Assert.IsNotNull(clip, "precondition: the fixture clip imports as an AudioClip");
@@ -1402,7 +1402,7 @@ namespace TileStories.Editor.Tests
             BlockInstanceData Audio() => _window.Config.pois[0].card.blocks[0];
             Assert.IsNull(Audio().fields.Find(f => f.key == BuiltInBlocks.AudioGuideClipField), "drawing the rows writes nothing");
 
-            const string folder = "Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/audio/";
+            const string folder = TestPaths.WallCardMedia + "/audio/";
             var english = AssetDatabase.LoadAssetAtPath<AudioClip>(folder + "guide_castle_en.mp3");
             var portuguese = AssetDatabase.LoadAssetAtPath<AudioClip>(folder + "guide_castle_pt.mp3");
             var portugueseCaptions = AssetDatabase.LoadAssetAtPath<TextAsset>(folder + "guide_castle_pt.vtt");

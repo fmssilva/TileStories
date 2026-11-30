@@ -19,7 +19,7 @@ namespace TileStories.Tests
     // and a render Card_<entry>.png for the vision pass. Plus the sheet's own gestures on the gallery card.
     public partial class CardGalleryTests
     {
-        private const string ScenePath = "Assets/Dev/CardGallery/CardGalleryScene.unity";
+        private const string ScenePath = FrameworkPaths.CardGalleryScene;
         private CardGalleryHarness _harness;
 
         // One case per behaviour (_Test_Suite_1.md section 5); the whole entry matrix stays in the gallery scene for the eye.

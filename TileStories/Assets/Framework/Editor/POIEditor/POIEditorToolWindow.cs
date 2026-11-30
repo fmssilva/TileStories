@@ -24,11 +24,11 @@ namespace TileStories.Editor
 
         private TabSelection _selectedTab = TabSelection.GlobalScene;
 
-        private const string DefaultConfigPath = "Assets/Apps/LivingRoom/config.json";
-        private const string DefaultStreamingConfigPath = "Assets/StreamingAssets/LivingRoom/config.json";
-        private const string DefaultPrefabPath = "Assets/Framework/Runtime/UI/World/Markers/POI_Marker.prefab";
-        private const string DefaultIconLibraryPath = "Assets/Framework/Runtime/UI/World/Markers/IconLibrary.asset";
-        private const string DefaultFontLibraryPath = "Assets/Framework/Runtime/UI/World/Markers/FontLibrary.asset";
+        private const string DefaultConfigPath = EditorPaths.DefaultWallConfig;
+        private const string DefaultStreamingConfigPath = EditorPaths.DefaultWallStreamingConfig;
+        private const string DefaultPrefabPath = FrameworkPaths.MarkerPrefab;
+        private const string DefaultIconLibraryPath = FrameworkPaths.MarkerIconLibrary;
+        private const string DefaultFontLibraryPath = FrameworkPaths.MarkerFontLibrary;
         private const float SyncPositionTolerance = 0.001f;
 
         // EditorPrefs key for the "Don't show again" toggle on un-verifying confirmed positions.

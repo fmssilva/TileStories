@@ -22,7 +22,7 @@ namespace TileStories.LivingRoom.Tests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
         private const string AppAssembly = "TileStories.LivingRoom";
-        private const string AppFolder = "Assets/Apps/LivingRoom";
+        private const string AppFolder = FrameworkPaths.Apps + "/LivingRoom";
         private PoiEditorWindowHost _window;
 
         [TearDown]
@@ -128,7 +128,7 @@ namespace TileStories.LivingRoom.Tests
             string meta = File.ReadAllText(AppFolder + "/Scripts/" + AppAssembly + ".asmdef.meta");
             string guid = Regex.Match(meta, @"guid:\s*([0-9a-f]{32})").Groups[1].Value;
             Assert.AreEqual(32, guid.Length, "precondition: the app asmdef's GUID was read");
-            var asmdefs = Directory.GetFiles("Assets/Framework", "*.asmdef", SearchOption.AllDirectories);
+            var asmdefs = Directory.GetFiles(FrameworkPaths.Framework, "*.asmdef", SearchOption.AllDirectories);
             Assert.GreaterOrEqual(asmdefs.Length, 4, "not vacuous: runtime, Editor and both test assemblies");
             foreach (string path in asmdefs)
             {
@@ -139,7 +139,7 @@ namespace TileStories.LivingRoom.Tests
 
             // - the source of the framework's shipped code (runtime + Editor): no name of the app's code
             int scanned = 0;
-            foreach (string folder in new[] { "Assets/Framework/Runtime", "Assets/Framework/Editor" })
+            foreach (string folder in new[] { FrameworkPaths.Runtime, EditorPaths.Root })
                 foreach (string file in Directory.GetFiles(folder, "*.cs", SearchOption.AllDirectories))
                 {
                     scanned++;
@@ -365,8 +365,8 @@ namespace TileStories.LivingRoom.Tests
             }
             // - the style sheet: every value is a framework token -- the card's own (CardTokens.uss) or the app theme's (generated) -- or a
             //   unitless keyword, no colour or size of its own
-            string tokens = File.ReadAllText("Assets/Framework/Runtime/UI/Screen/Cards/CardTokens.uss") + "\n" +
-                            File.ReadAllText("Assets/Framework/Runtime/UI/Theme/Generated/Theme.default.uss");
+            string tokens = File.ReadAllText(FrameworkPaths.CardTokensUss) + "\n" +
+                            File.ReadAllText(FrameworkPaths.ThemeDefaultUss);
             string uss = Regex.Replace(File.ReadAllText(AppFolder + "/Scripts/SizeComparison/SizeComparison.uss"), @"/\*.*?\*/", "", RegexOptions.Singleline);
             StringAssert.DoesNotMatch(@"\d+(\.\d+)?(px|%|em|deg|s)\b", uss, "no literal size");
             StringAssert.DoesNotMatch(@"#[0-9a-fA-F]{3,8}\b|rgba?\(", uss, "no literal colour");

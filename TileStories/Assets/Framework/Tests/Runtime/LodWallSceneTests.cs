@@ -25,7 +25,7 @@ namespace TileStories.Tests
     [Category("Core")]
     public class LodWallSceneTests
     {
-        private const string ScenePath = "Assets/Apps/LivingRoom/LivingRoomScene.unity";
+        private const string ScenePath = TestPaths.WallScene;
 
         private WallSession _session;
         private LODController _lod;

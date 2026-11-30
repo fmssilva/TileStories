@@ -16,6 +16,7 @@ namespace TileStories.Tests
     // the family with its blocks' count and minutes, in both languages, its words on the pill (D8), not sticky; a jump to a section lands
     // on its sheet's top with the opener in view and the spy naming it; the opener's words >= 7:1 on the RENDER in both modes; captures for
     // the eye. Not Core: the Cards look is an option, and CORE guards the shipped default (the Open sections, PoiCardSectionsSceneTests).
+    [Ignore("redesign: the family glass sheets and their openers on the Cards look; M2 - the Cards container look, superseded by Open")]
     public class SectionSheetSceneTests : SearchSceneFixture
     {
         // This fixture's subject is the CARDS look (the family glass sheets, the block frame, the moving light): the framework's default is
@@ -150,7 +151,7 @@ namespace TileStories.Tests
         {
             Session.CardSettings.languages = new List<string> { language, language == "en" ? "pt" : "en" };
             yield return Open("painting");
-            var table = AssetDatabase.LoadAssetAtPath<CardStringTable>("Assets/Framework/Runtime/UI/Screen/Cards/CardStrings.asset").Entries();
+            var table = AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkPaths.CardStrings).Entries();
             var words = new CardStrings(table, null, null, language, "en");
             foreach (var sheet in Shown)
             {

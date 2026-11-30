@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 using NUnit.Framework;
 using UnityEngine;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -13,7 +14,7 @@ namespace TileStories.Editor.Tests
     public class DemoWallIdentityTests
     {
         private static readonly string[] Mains = { "lamp", "painting", "camera" };
-        private const string StreamingCopy = "Assets/StreamingAssets/LivingRoom/config.json";
+        private const string StreamingCopy = TestPaths.WallStreamingConfig;
 
         private static WallConfigData Wall() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText(ShippedWall.ConfigPath));
 

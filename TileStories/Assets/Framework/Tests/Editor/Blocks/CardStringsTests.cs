@@ -12,7 +12,7 @@ namespace TileStories.Editor.Tests
     // view can never show a raw key.
     public class CardStringsTests
     {
-        private const string AssetPath = "Assets/Framework/Runtime/UI/Screen/Cards/CardStrings.asset";
+        private const string AssetPath = FrameworkPaths.CardStrings;
 
         private static CardStringEntry Entry(string key, params (string Lang, string Value)[] texts) =>
             new() { key = key, text = texts.Select(t => new LocalizedEntry { lang = t.Lang, value = t.Value }).ToList() };
@@ -150,7 +150,7 @@ namespace TileStories.Editor.Tests
         public void EveryKeyTheCardCodeReads_IsInKeysAll()
         {
             // - a view that reads CardStrings.Keys.X for an X missing from All would never be guarded above
-            CardStringTableChecks.AssertEveryKeyReadInSourceIsListed("Assets/Framework/Runtime", "CardStrings.Keys.", typeof(CardStrings.Keys), CardStrings.Keys.All, "framework");
+            CardStringTableChecks.AssertEveryKeyReadInSourceIsListed(FrameworkPaths.Runtime, "CardStrings.Keys.", typeof(CardStrings.Keys), CardStrings.Keys.All, "framework");
         }
     }
 }

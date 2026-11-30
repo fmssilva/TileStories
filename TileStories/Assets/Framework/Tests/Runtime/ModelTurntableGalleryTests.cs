@@ -21,7 +21,7 @@ namespace TileStories.Tests
     // contrast / tap-target / heading / render checks of every entry are CardGalleryTests' own.
     public class ModelTurntableGalleryTests
     {
-        private const string ScenePath = "Assets/Dev/CardGallery/CardGalleryScene.unity";
+        private const string ScenePath = FrameworkPaths.CardGalleryScene;
         private CardGalleryHarness _harness;
 
         private static int IndexOf(string name) => CardGalleryDefinitions.All.ToList().FindIndex(e => e.Name == name);

@@ -14,7 +14,11 @@ namespace TileStories
 
         // What the Editor mic "hears" when nothing set PresetTranscript: the POI Editor's "Try a Query" text
         // (Select, Filter & Search > Test), so the developer picks the phrase a voice search should find
-        public static string EditorPhrase = "cathedral";
+        public const string DefaultEditorPhrase = "cathedral";
+        public static string EditorPhrase = DefaultEditorPhrase;
+
+        // Back to a fresh domain: the default phrase (StaticState.ResetAll)
+        internal static void ResetStaticState() => EditorPhrase = DefaultEditorPhrase;
 
         // The transcript emitted synchronously on StartListening. Set before the
         // controller starts listening so tests can drive a known utterance.

@@ -267,7 +267,7 @@ namespace TileStories.Editor.Tests
                     StringAssert.Contains(label, all, "option '" + label + "' (" + field + ") must be explained");
 
             // every labelled control the LOD / Zoom sections draw is named in their help or guides
-            string source = File.ReadAllText(Path.Combine(Application.dataPath, "Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.LodZoom.cs"));
+            string source = File.ReadAllText(EditorPaths.PoiEditorGlobalScene + "/POIEditorToolWindow.LodZoom.cs");
             source = source.Substring(source.IndexOf("// ---- LOD section ----", System.StringComparison.Ordinal));
             var labels = Regex.Matches(source, @"Draw(?:Toggle|Scalar|Int|Popup|Slider|IntSlider)Field\(""([^""]+)""")
                 .Cast<Match>().Select(m => Regex.Replace(m.Groups[1].Value, @" \(.*\)$", "")).Distinct().ToList();

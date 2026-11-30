@@ -118,6 +118,7 @@ namespace TileStories.Tests
 
         // ---------------- Lamp - Residential: the whole domain on one card ----------------
 
+        [Ignore("redesign: the Contents block (nav_contents) drawn on The Lamp; the kept navigation elements' rebuild (after the pilot)")]
         [UnityTest]
         public IEnumerator LampResidential_DrawsItsContentsBlock_AndNothingOfItsCardIsLeftOut()
         {

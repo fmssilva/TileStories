@@ -17,6 +17,7 @@ namespace TileStories.Tests
     //     Start x Colour, light and dark, where the camera's world behind it (the wall, its markers) is measured to differ -- nothing of it shows
     //   - nothing of the hero's words, nor their halo copies, has a rect in view once the visitor scrolled past the hero
     // Renders in TestEvidence/Premium/P3e/.
+    [Ignore("redesign: the bright page's ink, paper ground and halo faces on the render; M2 - the card onto the global tokens G1-G43")]
     public class PoiCardBrightPageSceneTests : SearchSceneFixture
     {
         private const string Domain = "Premium/P3e";

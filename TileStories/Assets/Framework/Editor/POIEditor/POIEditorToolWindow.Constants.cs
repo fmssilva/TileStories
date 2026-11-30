@@ -311,7 +311,7 @@ namespace TileStories.Editor
         // Info glyph reused for read-only explanation buttons. Unity native
         // icon first, bundled PNG fallback -- mirrors the pencil pattern so it
         // survives domain reloads and never depends on editor skin names.
-        public const string InfoIconAssetPath = "Assets/Framework/Editor/POIEditor/Shared/Icons/info-icon.png";
+        public const string InfoIconAssetPath = EditorPaths.InfoIcon;
 
         private static GUIContent _infoIcon;
         public static GUIContent InfoIcon
@@ -336,7 +336,7 @@ namespace TileStories.Editor
         // (6000.x) "ProjectAssign" is not a registered skin name, and
         // IconContent(name) LOGS "Unable to load the icon" for unknown names on
         // every call before falling back. FindTexture returns null silently.
-        public const string SelectIconAssetPath = "Assets/Framework/Editor/POIEditor/Shared/Icons/select.png";
+        public const string SelectIconAssetPath = EditorPaths.SelectIcon;
 
         private static GUIContent _selectIcon;
         public static GUIContent SelectIcon
@@ -357,7 +357,7 @@ namespace TileStories.Editor
         // Details glyph for the per-row edit-note buttons. Uses the bundled PNG
         // (explicitly requested asset) with a text fallback if it ever goes
         // missing -- unlike Info/Select there is no reliable native "three dots".
-        public const string DetailsIconAssetPath = "Assets/Framework/Editor/POIEditor/Shared/Icons/details.png";
+        public const string DetailsIconAssetPath = EditorPaths.DetailsIcon;
 
         private static GUIContent _detailsIcon;
         public static GUIContent DetailsIcon
@@ -376,14 +376,14 @@ namespace TileStories.Editor
         // Pencil glyph for the per-POI header rename button. Loaded by asset
         // path (not EditorGUIUtility.Load) so it survives domain reloads and
         // never depends on the stray top-level Assets/Editor copy.
-        internal const string EditIconAssetPath = "Assets/Framework/Editor/POIEditor/SpecificMarker/Icons/edit-icon.png";
+        internal const string EditIconAssetPath = EditorPaths.EditIcon;
 
         // Crosshair glyph for the per-POI header focus button (selects + frames the marker).
-        internal const string FocusIconAssetPath = "Assets/Framework/Editor/POIEditor/SpecificMarker/Icons/focus-icon.png";
+        internal const string FocusIconAssetPath = EditorPaths.FocusIcon;
 
         // Green plus glyph for the per-POI header ADD-NEAR button (adds a new POI below
         // this one, using it as the template).
-        internal const string AddIconAssetPath = "Assets/Framework/Editor/POIEditor/SpecificMarker/Icons/add-icon.png";
+        internal const string AddIconAssetPath = EditorPaths.AddIcon;
 
         private static GUIContent _addIcon;
         internal static GUIContent AddIcon

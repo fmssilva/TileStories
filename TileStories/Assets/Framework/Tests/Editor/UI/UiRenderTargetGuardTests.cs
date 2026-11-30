@@ -16,7 +16,7 @@ namespace TileStories.Tests
     // no longer needs fails the test, so the list can only shrink. Comments and string literals are not code and are not scanned.
     public class UiRenderTargetGuardTests
     {
-        private const string UiRoot = "Assets/Framework/Runtime/UI";
+        private const string UiRoot = FrameworkPaths.Ui;
 
         private const string SheetType = "sheet-type";
         private const string ScreenSize = "screen-size";

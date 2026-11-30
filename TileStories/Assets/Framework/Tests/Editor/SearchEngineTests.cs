@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -298,7 +299,7 @@ namespace TileStories.Editor.Tests
         public void ShippedWall_EveryPoiIsFoundByItsOwnName()
         {
             var config = JsonUtility.FromJson<WallConfigData>(
-                File.ReadAllText(Path.Combine(Application.dataPath, "Apps/LivingRoom/config.json")));
+                File.ReadAllText(TestPaths.WallConfig));
             var index = Index(config);
             foreach (var poi in config.pois)
                 Assert.IsTrue(index.Search(poi.name, SelectFilterSearchOptions.ToSearchOptions(config.select_filter_search.search))

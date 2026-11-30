@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEngine;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -151,8 +152,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ShippedLivingRoomConfig_HasSaneEffectValues_AndBothCopiesAgree()
         {
-            string sourcePath = Path.Combine(Application.dataPath, "Apps/LivingRoom/config.json");
-            string streamingPath = Path.Combine(Application.dataPath, "StreamingAssets/LivingRoom/config.json");
+            string sourcePath = TestPaths.WallConfig;
+            string streamingPath = TestPaths.WallStreamingConfig;
             string sourceJson = File.ReadAllText(sourcePath);
             Assert.AreEqual(sourceJson, File.ReadAllText(streamingPath), "Apps and StreamingAssets copies must be identical.");
             StringAssert.DoesNotContain("\"sun_effect\"", sourceJson, "Old effect keys must be gone from the config.");

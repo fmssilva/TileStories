@@ -1,38 +1,34 @@
-# Plan tracker: Lab round · Decision pass, step 1: the sheets' gaps (calls 226, 230)
+# Plan tracker: Unity round · M0, the ground before the restructure
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- Decision pass, step 1". Scratch: `...scratchpad\dp1\` (print
-`dp1\cap\dp1.png`). One heavy run at a time (the `HEAVY_RUNNING` lock, holder `dp1-builder`). No git writes. 8642 stays up. `_4.12` is
-the Architect's (not touched). Only to "decided"; no Unity code, no size work, $0, no network.
+Brief: `proj_guides/__AI_worker.md`, "And now: Unity round -- M0" (`_6.0` §4 M0, §9). Scratch: `...scratchpad\m0\` (baseline lists in
+`m0\baseline\`). One Unity job at a time; the `HEAVY_RUNNING` lock (holder `m0-builder`) around every run; wait on the Editor log's
+`[TestRun] ended`, never poll. No git writes. No behaviour, visual, folder, asmdef or namespace change. EDITOR_INDEX.md and the Lab not touched.
 
 ## Plan (short)
-- **1 Services: one name for the middle length (Normal)** (calls 143, 147 a): the words table already says Normal (`length_classic`);
-  every author-read string still saying Classic follows: 1.7's experiment option (`feedback/feedback.js`), 6.4's beat Length and Plays in
-  (`world/story-editor.js`), 6.1's story route help (`world/story-route.js`), 6.0's At each stop help (`world/route-choices.js`), 6.3's
-  finale help (`world/wall-show.js`), 6.2's helps (`world/wall-hunt.js`, `world/wall-rally.js`, `world/time-games.js`), 7.3's help
-  (`guidance/editor.js`), the reel's limits (`world/story-weave.js`), the console scenes' labels and expects, 6.3's Who and when (no dead
-  audience key). The data key `classic` stays. Tests that read the word follow (call 147 a).
-- **2 The wall: Safe standing spots** (3.1 › Tracking; new `world/standing-spots.js`): data `D.wall.spots[]` {id, name, x, backM,
-  reach {x0, x1}} and `D.wall.tooCloseM`; 3.1 › Tracking › Safe standing spots: the floor plan (top view), the spots as an accordion
-  (Name, Along the wall, From the wall, Its reach), + Add a spot, Remove (one Undo each), Too close; the flow: at a tour's start on the
-  wall the guide's pill names the spot whose reach holds the place (once a spot a visit); nearer than Too close, "A step back" (said once
-  a visit when the guide is quiet). Unity path: the floor plan from the tracking spike (StandingSpot, StandingSpotRule, StepBackHint).
-- **3 The guide: the card's ✦ menu at Half**: the wall's games (hunt, quest, rally, sort) and A story here offered on the wall only
-  (`ui.stop==="closed"`), as the moments are (`wall-show.js`). New check in test9m [half]; 9s, 9h, 9m rerun.
-- **4 Stories and moments: the Editor's beats and stops**: 6.4 a beat's Move earlier / Move later / Remove, + Add a beat, Its place (a
-  picker per beat); 6.3 a journey's + Add a stop / Remove this stop. In place, one Undo step each. A test file for them (test15h).
-- **5 test12j split** by its own sections: test12j ([reach], [matrix], the ▶ walk Premium light) and test12jb (the ▶ walk Playful dark,
-  [ar], [credit], [compares]); same checks, same mutations, each under 300 s.
-- **6 Reds 1-5 touch; docs** (merge plan 231, `_4.11` ticks, README / structure map / tests README), the print, the report.
-- **Tests (each alone):** test15h (new), test9m, test9s, test9h, test12j, test12jb, test10x, test10y, test9x, and the Classic readers
-  touched (test11s, test11u, test9i; test11t if touched).
+- **1 Triage:** 53 test methods that guard a look the global tokens G1-G43 replace, the Cards look, or a kept-for-rebuild navigation
+  element get `[Ignore("redesign: <what>; <block>")]`; the one list is `Framework/Tests/Editor/RedesignQuarantine.cs` (Entries + Count),
+  held to the source by `RedesignQuarantineTests` (reflection: list = attributes, every reason names its block, Count = skipped methods).
+- **2 Baseline:** full EditMode before any edit (TestResults copied, names per assembly); the PlayMode name list from the test tree;
+  CORE after the triage.
+- **3 Paths:** `FrameworkPaths` (runtime, `Runtime/Core`), `EditorPaths` (`Framework/Editor`), `TestPaths` (`Tests/Runtime`, the tests'
+  folders and their wall); 211 literals in 122 files through them (11 pure-rule inputs and planted samples stay data); the 14
+  `Application.dataPath` + relative strings by hand; every source-scanning guard asserts it scanned > 0 files.
+- **4 Static state:** `StaticState` (`Runtime/Core`): 11 owners' resets (22 mutable statics + 4 events found by the scan: 16 + 4 reset,
+  6 allow-listed; plus 2 empty-initialised collections reset, 6 allow-listed caches / buffers); `StaticStateGuardTests` (source scan,
+  allow-list that can only shrink, planted samples) and `StaticStateResetTests` (each owner's state back to fresh, the Editor's state
+  restored after). Scene-once measured once on one fixture.
+- **5 Large files:** root `.gitattributes` prepared (LFS scoped to `TileStories/**`), the voice-pack ignore rule; `git check-attr` + dry run.
+- **6 Docs:** `40-testing.md` long runs + quarantine pointer, `10-structure.md` (FrameworkPaths, StaticState, quarantine).
+- **7 Gates:** EditMode full, CORE, FULL PlayMode (names identical to the baseline, the quarantined skipped).
 
 ## Steps
-- [x] 0 Baseline build at 0
-- [x] 1 Normal everywhere (31 src files; no test read the changed words: test15h [normal] checks them)
-- [x] 2 Standing spots (data, Editor, flow, words; the pill is shown, not said: no new voice line)
-- [x] 3 ✦ menu at Half (guard + test9m [half])
-- [x] 4 6.4 beats, 6.3 stops (+ test15h, green 9/0, 84 s)
-- [x] 5 test12j split: first in two (399 s and 328 s today: over), then in three (test12j; test12jb, test12jc the ▶ walk a profile each)
-- [x] 6 Build at 0 (final); captures light and dark, Editor at a tall viewport; print dp1/cap/dp1.png
-- [x] 7 Tests each alone: test15h 9/0 (84 s; MUTATE red 4 sections), test9m 33/0 (MUTATE: [half], [tips off] red), test12j 7/0 (204 s; MUTATE 5 red), test12jb 2/0 (219 s), test12jc 2/0 (264 s), test10x 40/0, test10y 37/0, test9x 28/0, test9h 40/0, test9s 56 pass and [open] 01 light red once (the known flaky first state; green in the second run, which timed out at 420 s at state 07 with 1.9 GB free)
-- [x] 8 Docs: structure map, tests README, `_4.11` ticks, merge plan 231; final report
+- [x] 0 GATE: UnityMCP connected (TileStories@d41388e4a2b2ebd4, telemetry ok), compile clean (0 error CS)
+- [x] 1 Triage applied (53 methods, 17 files) + RedesignQuarantine list and its 3 tests: 13 passed / 2 skipped (the quarantined)
+- [x] 2a Baseline EditMode (before edits): 2218 = 2217 passed, 1 skipped, 0 failed, 224 s; PlayMode tree: 1153 tests
+- [x] 2b CORE (held while free memory was under 3 GB, then run after steps 3-4): PlayMode Core 179 = 175 passed, 4 skipped (3 quarantined + 1 measurement), 0 failed, 11.2 min, Unity behind; EditMode Core 120/120, 16 s
+- [x] 3 Paths: 3 tables, 211 literals / 122 files by script + 25 relative ones by hand (dataPath / streamingAssetsPath); 8 guards gained a scanned-files assert; compile 0 error CS; EditMode full 2221 = 2218 passed, 3 skipped, 0 failed
+- [x] 4 StaticState (11 owners, 6 new internal resets) + StaticStateGuardTests (red once on 2 misnamed allow-list keys, then green) + StaticStateResetTests: 11/11 green; scene-once measurement: from the CORE run
+- [x] 5 root .gitattributes (TileStories/** scoped, nested one removed, original in m0/), voice-pack ignore in TileStories/.gitignore; check-attr before / after + dry run (m0/lfs/)
+- [x] 6 Docs: 40-testing (long runs, quarantine, shared ground), 10-structure (1.6 + 7 entries), _Test_Suite_2 3.2 (Cards look row)
+- [ ] 7 Gates: EditMode full 2232 = 2229 passed, 3 skipped, 0 failed (232 s; names = baseline + 14 new, none removed); CORE green (2b); FULL PlayMode NOT run: available memory stayed 1.8-2.8 GB for an hour after CORE (the rule: > ~3 GB before a long run). Next: FULL PlayMode (all 1153 tests; 53 quarantined + the gated measurements skip) when the PC has the memory, names diffed against m0/baseline/playmode_before_tree.txt
+- [x] Scene-once measured on PoiCardLiveUpdateTests (16 tests, 73.4 s, fastest 2.62 s: up to ~0.65 min saved); CORE's fixtures: up to 6.6 of 11.2 min

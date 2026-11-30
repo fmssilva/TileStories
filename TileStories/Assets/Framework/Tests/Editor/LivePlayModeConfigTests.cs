@@ -5,6 +5,7 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -14,7 +15,7 @@ namespace TileStories.Editor.Tests
     // is proven in PlayMode (EffectsPreviewSpawnerTests); these tests keep the grid off.
     public class LivePlayModeConfigTests
     {
-        private const string MarkerPrefabPath = "Assets/Framework/Runtime/UI/World/Markers/POI_Marker.prefab";
+        private const string MarkerPrefabPath = FrameworkPaths.MarkerPrefab;
 
         private readonly List<Object> _created = new();
 
@@ -28,7 +29,7 @@ namespace TileStories.Editor.Tests
 
         private static WallConfigData LoadShippedConfig()
         {
-            string path = Path.Combine(Application.streamingAssetsPath, "LivingRoom/config.json");
+            string path = TestPaths.WallStreamingConfig;
             var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(path));
             Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load.");
             config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();
@@ -506,7 +507,7 @@ namespace TileStories.Editor.Tests
             var labelRect = (RectTransform)marker.transform.Find("Label");
             var labelText = labelRect.GetComponent("TextMeshProUGUI");
             var fontProp = labelText.GetType().GetProperty("font");
-            var fontLib = AssetDatabase.LoadAssetAtPath<FontKeyLibrary>("Assets/Framework/Runtime/UI/World/Markers/FontLibrary.asset");
+            var fontLib = AssetDatabase.LoadAssetAtPath<FontKeyLibrary>(FrameworkPaths.MarkerFontLibrary);
             var dispatcher = new LivePlayModeConfigDispatcher(new ILivePlayModeApplier[] { new LivePlayModeMarkerApplier() });
 
             authoring.label_font_key = "roboto_bold";
@@ -540,7 +541,7 @@ namespace TileStories.Editor.Tests
             var labelText = labelRect.GetComponent("TextMeshProUGUI");
             var fontSizeProp = labelText.GetType().GetProperty("fontSize");
             var fontProp = labelText.GetType().GetProperty("font");
-            var fontLib = AssetDatabase.LoadAssetAtPath<FontKeyLibrary>("Assets/Framework/Runtime/UI/World/Markers/FontLibrary.asset");
+            var fontLib = AssetDatabase.LoadAssetAtPath<FontKeyLibrary>(FrameworkPaths.MarkerFontLibrary);
             float symbolDiameter = level.size_cm / 100f;
             float symbolRadius = symbolDiameter * 0.5f;
             float FontSize() => (float)fontSizeProp.GetValue(labelText);

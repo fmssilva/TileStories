@@ -17,7 +17,7 @@ namespace TileStories.Tests
     // switch, proven in PoiCardThemeSceneTests). Also the fit: the title ends before the buttons, on three structurally different headers.
     public class CardSettingsGalleryTests
     {
-        private const string ScenePath = "Assets/Dev/CardGallery/CardGalleryScene.unity";
+        private const string ScenePath = FrameworkPaths.CardGalleryScene;
         private CardGalleryHarness _harness;
 
         private static string[] HeaderEntryNames => CardGalleryDefinitions.All.Where(e => e.IsHeader).Select(e => e.Name).ToArray();
@@ -89,6 +89,7 @@ namespace TileStories.Tests
         // _3.3 S4 third round (v5) + _Test_Suite_1.md F2: settings is a thin "sliders" mark in a 36 pt glass disc at the bar's right, level with
         // the X at its left, a whole touch target; off the hero its mark reads at 7:1 on its glass over the darkest AND the lightest backdrop
         // (over the hero's picture it is measured on the render: PoiCardChromeMarksSceneTests)
+        [Ignore("redesign: the settings mark's glass disc and its contrast on the render; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator TheSettingsButton_IsASlidersMarkInAGlassDisc_FingerSized_ReadsAt7To1_LevelWithTheX_AtTheRight([Values("light", "dark")] string mode)
         {

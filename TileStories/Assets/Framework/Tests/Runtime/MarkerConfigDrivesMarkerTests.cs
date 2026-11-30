@@ -20,7 +20,7 @@ namespace TileStories.Tests
     [Category("Core")]
     public class MarkerConfigDrivesMarkerTests
     {
-        private const string MarkerPrefabPath = "Assets/Framework/Runtime/UI/World/Markers/POI_Marker.prefab";
+        private const string MarkerPrefabPath = FrameworkPaths.MarkerPrefab;
 
         private GameObject _wsGO;
         private GameObject _correctionAnchorGO;

@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -23,7 +24,7 @@ namespace TileStories.Editor.Tests
         }
 
         private static WallConfigData Shipped() =>
-            JsonUtility.FromJson<WallConfigData>(File.ReadAllText("Assets/Apps/LivingRoom/config.json"));
+            JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
 
         private static List<BlockStackBuilder.Entry> Entries(WallConfigData config, string poiId) =>
             BlockStackBuilder.Build(config.pois.Single(p => p.id == poiId), config.card_settings, BlockRegistry.Shared, config.pois).Entries;
@@ -352,7 +353,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("--ts-family-media-ink", NavBarRule.InkOn("--ts-family-media"));
             Assert.AreEqual("--ts-on-accent", NavBarRule.InkOn("--ts-accent"));
 
-            var theme = UnityEditor.AssetDatabase.LoadAssetAtPath<ThemeAsset>("Assets/Framework/Runtime/Resources/TileStories/Themes/Theme.default.asset");
+            var theme = UnityEditor.AssetDatabase.LoadAssetAtPath<ThemeAsset>(FrameworkPaths.ThemeDefaultAsset);
             Assert.IsNotNull(theme, "precondition: the framework theme");
             // - every colour a Bar Groups row can wear: each registered family's and the accent (the Colour popup's choices)
             var colours = BlockRegistry.Shared.Families.Select(f => "--ts-family-" + f.Key).Distinct().Append("--ts-accent").ToList();

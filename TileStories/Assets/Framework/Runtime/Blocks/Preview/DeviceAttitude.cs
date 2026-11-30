@@ -37,6 +37,14 @@ namespace TileStories
             if (_users == 0 && sensor != null && sensor.enabled) InputSystem.DisableDevice(sensor);
         }
 
+        // Back to a fresh domain: nobody follows the sensor, so it is off (StaticState.ResetAll)
+        internal static void ResetStaticState()
+        {
+            var sensor = AttitudeSensor.current;
+            if (_users > 0 && sensor != null && sensor.enabled) InputSystem.DisableDevice(sensor);
+            _users = 0;
+        }
+
         // The sensor's attitude now, false when there is no sensor or it has not delivered a reading yet. A sensor that appeared after Begin (a device plugged in later) is
         // switched on here, while someone is following it
         public static bool TryRead(out Quaternion attitude)

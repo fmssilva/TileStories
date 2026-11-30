@@ -20,7 +20,7 @@ namespace TileStories.Tests
     // tap-target / heading / render checks of every entry are CardGalleryTests' own.
     public class PanoramaGalleryTests
     {
-        private const string ScenePath = "Assets/Dev/CardGallery/CardGalleryScene.unity";
+        private const string ScenePath = FrameworkPaths.CardGalleryScene;
         private CardGalleryHarness _harness;
         private BackgroundSafeInput _input;
         private AttitudeSensor _sensor;

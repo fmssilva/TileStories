@@ -140,8 +140,10 @@ namespace TileStories.Tests
 
             // a WORKING popup (help, note, picker, label style) closes with its title bar's X: no
             // home-made Close / Cancel / OK button. Only a MESSAGE (NoticePopup) has an OK button.
-            string folder = System.IO.Path.Combine(Application.dataPath, "Framework/Editor/POIEditor/Shared/Popups");
-            foreach (string file in System.IO.Directory.GetFiles(folder, "*.cs"))
+            string folder = System.IO.Path.GetFullPath(EditorPaths.PoiEditorPopups);
+            string[] popups = System.IO.Directory.GetFiles(folder, "*.cs");
+            Assert.Greater(popups.Length, 0, "not vacuous: the scan read the shared popups in " + folder);
+            foreach (string file in popups)
             {
                 if (file.EndsWith("NoticePopup.cs")) continue;
                 StringAssert.DoesNotMatch(@"GUILayout\.Button\(\s*(""(Close|Cancel|OK)""|OkLabel)", System.IO.File.ReadAllText(file),

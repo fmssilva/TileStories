@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -23,7 +24,7 @@ namespace TileStories.Editor.Tests
         private const string LampMilitary = "lamp_military";
         private const string LampReligious = "lamp_religious";
 
-        private static WallConfigData Shipped() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText("Assets/Apps/LivingRoom/config.json"));
+        private static WallConfigData Shipped() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
 
         // One card of the shipped wall: its model (every target) and the facts of each target, from the real kinds and fields
         private sealed class Card

@@ -18,8 +18,8 @@ namespace TileStories.Editor.Tests
     {
         public static readonly string[] MarkerFontPaths =
         {
-            "Assets/Framework/Runtime/UI/World/Markers/Fonts/Oswald Bold SDF.asset",
-            "Assets/Framework/Runtime/UI/World/Markers/Fonts/Roboto-Bold SDF.asset",
+            FrameworkPaths.MarkerFontOswaldBold,
+            FrameworkPaths.MarkerFontRobotoBold,
         };
 
         private static Dictionary<char, string> Shipped()
@@ -119,7 +119,7 @@ namespace TileStories.Editor.Tests
                     Assert.AreSame(face == null ? null : FontAtlasBuilder.HaloTwinOf(face), twin, halo.name + ": weight " + (i * 100) + " is its face's twin");
                 }
             }
-            string uss = System.IO.File.ReadAllText("Assets/Framework/Runtime/UI/Theme/Generated/Theme.default.uss");
+            string uss = System.IO.File.ReadAllText(FrameworkPaths.ThemeDefaultUss);
             StringAssert.Contains("--ts-font-body-halo: url(\"/Assets/Framework/Runtime/UI/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK Halo.asset\")", uss);
             StringAssert.Contains("--ts-font-display-halo: url(\"/Assets/Framework/Runtime/UI/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK Halo.asset\")", uss);
         }

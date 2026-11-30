@@ -8,6 +8,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -18,7 +19,7 @@ namespace TileStories.Editor.Tests
     public class LivePlayModeCardLocateTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
-        private const string WallScenePath = "Assets/Apps/LivingRoom/LivingRoomScene.unity";
+        private const string WallScenePath = TestPaths.WallScene;
         private PoiEditorWindowHost _window;
 
         [TearDown]
@@ -67,7 +68,7 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(CardOptions.LocatePinLabel, fab.Style, "precondition: the default Pin + Label");
                 Assert.IsTrue(fab.Moving, "precondition: Float on, its motion running");
 
-                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(Path.Combine(Application.streamingAssetsPath, "LivingRoom/config.json")));
+                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallStreamingConfig));
                 _window = new PoiEditorWindowHost(config, "_showCardLocate");
                 var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
                 _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "DetailCard"));

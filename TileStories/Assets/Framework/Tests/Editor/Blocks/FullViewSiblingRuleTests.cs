@@ -4,6 +4,7 @@ using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -25,7 +26,7 @@ namespace TileStories.Editor.Tests
             public void Unbind() { }
         }
 
-        private static WallConfigData Shipped() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText("Assets/Apps/LivingRoom/config.json"));
+        private static WallConfigData Shipped() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
 
         private static List<BlockStackBuilder.Entry> Stack(WallConfigData config, BlockRegistry registry) =>
             BlockStackBuilder.Build(config.pois.Single(p => p.id == Lamp), config.card_settings, registry, config.pois).Entries;

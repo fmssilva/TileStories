@@ -14,7 +14,9 @@ namespace TileStories.Editor.Tests
         public void NoSourceFile_BuildsAPathToAScreenshotsFolder_InsideAssets()
         {
             var offenders = new System.Collections.Generic.List<string>();
-            foreach (string file in Directory.GetFiles("Assets", "*.cs", SearchOption.AllDirectories))
+            string[] files = Directory.GetFiles("Assets", "*.cs", SearchOption.AllDirectories);
+            Assert.Greater(files.Length, 0, "not vacuous: the scan read the project's sources");
+            foreach (string file in files)
             {
                 // - this file names the old path in its own pattern
                 if (Path.GetFileName(file) == nameof(TestEvidenceRuleTests) + ".cs") continue;

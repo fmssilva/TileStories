@@ -1,6 +1,7 @@
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -9,7 +10,7 @@ namespace TileStories.Editor.Tests
     // (40-testing.md 4.2). These keep a new one from slowing every block and a fast one from leaving the block's run.
     public class PlayModeEntryRuleTests
     {
-        private const string LiveFolder = "Assets/Framework/Tests/Editor/Live";
+        private const string LiveFolder = TestPaths.TestsLive;
         // - split so this file does not match its own pattern
         private static readonly string Entry = "new Enter" + "PlayMode";
 
@@ -17,8 +18,9 @@ namespace TileStories.Editor.Tests
         [Test]
         public void NoTestOutsideTheLiveAssembly_EntersPlayMode()
         {
-            var offenders = Directory.GetFiles("Assets", "*.cs", SearchOption.AllDirectories)
-                .Select(f => f.Replace('\\', '/'))
+            var sources = Directory.GetFiles("Assets", "*.cs", SearchOption.AllDirectories).Select(f => f.Replace('\\', '/')).ToList();
+            Assert.That(sources.Any(f => f.StartsWith(LiveFolder + "/")), "not vacuous: the scan reaches the Live folder " + LiveFolder);
+            var offenders = sources
                 .Where(f => !f.StartsWith(LiveFolder + "/") && File.ReadAllText(f).Contains(Entry))
                 .ToList();
             Assert.IsEmpty(offenders, "a test that enters Play Mode belongs in " + LiveFolder + ":\n" + string.Join("\n", offenders));

@@ -11,7 +11,7 @@ namespace TileStories.Tests
     // 390x844 reference (iPhone 14 Pro base) per 10-structure Shared/ spec.
     public class PanelSettingsTests
     {
-        private const string AssetPath = "Assets/Framework/Runtime/UI/Shared/PanelSettings.asset";
+        private const string AssetPath = FrameworkPaths.PanelSettings;
 
         [Test]
         public void Shared_PanelSettings_uses_scale_with_screen_size_and_390x844_reference()

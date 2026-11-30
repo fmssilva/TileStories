@@ -152,7 +152,7 @@ namespace TileStories.LivingRoom.Tests
         {
 #if UNITY_EDITOR
             var paths = Card.BlockStyles.Select(s => AssetDatabase.GetAssetPath(s)).ToList();
-            int app = paths.IndexOf("Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss");
+            int app = paths.IndexOf(TestPaths.WallFolder + "/Scripts/SizeComparison/SizeComparison.uss");
             Assert.GreaterOrEqual(app, 0, "the wall's card host adds the app's sheet");
             Assert.AreEqual(paths.Count - 1, app, "after every framework sheet: the app can only refine");
 #endif

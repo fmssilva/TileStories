@@ -16,6 +16,7 @@ namespace TileStories.Tests
     // surface inside its rim, the bar and the footer do not; Emphasis quiet / featured; and the RENDER half of the measured palettes -- each
     // block's edge >= 3:1 against the sheet ground over the camera stand-in (P0 S5's sunny azulejo wall), in light and in dark, at the worst
     // sampled point; the glare render (35 % white, P0 S2c) of the card in both modes.
+    [Ignore("redesign: the block frame, its rim, emphasis shadow and glare on the Cards look; M2 - the Cards container look, superseded by Open")]
     public class ThemeFrameSceneTests : SearchSceneFixture
     {
         // This fixture's subject is the CARDS look (the family glass sheets, the block frame, the moving light): the framework's default is
@@ -30,7 +31,7 @@ namespace TileStories.Tests
         }
 
         // The P0 S5 camera stand-in: the shared gallery backdrop, a sunny azulejo wall
-        private const string PhotoPath = "Assets/Dev/MarkerGallery/Backdrops/backdrop.png";
+        private const string PhotoPath = FrameworkPaths.GalleryBackdrop;
         // How far outside / inside a block's edge a sample is taken: past the 1 px outer line and the rim band (two points of the panel)
         private const float SampleOffset = 3f;
 

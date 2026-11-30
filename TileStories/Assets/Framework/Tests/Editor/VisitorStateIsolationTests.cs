@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -17,10 +18,10 @@ namespace TileStories.Editor.Tests
         // Where code may name PlayerPrefs, each with its reason: everything else reads the device through DeviceStateStore
         private static readonly Dictionary<string, string> Allowed = new()
         {
-            ["Assets/Framework/Runtime/Blocks/State/PlayerPrefsCardStateStore.cs"] = "the app's store itself: the one place that touches PlayerPrefs",
-            ["Assets/Framework/Runtime/Blocks/State/DeviceStateStore.cs"] = "builds the app's store (App)",
-            ["Assets/Framework/Tests/Editor/Blocks/CardLocalStateTests.cs"] = "its subject IS the PlayerPrefs store: every key under a fresh Guid wall id, removed after",
-            ["Assets/Framework/Tests/Editor/VisitorStateIsolationTests.cs"] = "this scan's own planted samples (strings, never run)",
+            [FrameworkPaths.BlocksState + "/PlayerPrefsCardStateStore.cs"] = "the app's store itself: the one place that touches PlayerPrefs",
+            [FrameworkPaths.BlocksState + "/DeviceStateStore.cs"] = "builds the app's store (App)",
+            [TestPaths.TestsEditor + "/Blocks/CardLocalStateTests.cs"] = "its subject IS the PlayerPrefs store: every key under a fresh Guid wall id, removed after",
+            [TestPaths.TestsEditor + "/VisitorStateIsolationTests.cs"] = "this scan's own planted samples (strings, never run)",
         };
 
         // A code use of PlayerPrefs (the API, or building the PlayerPrefs store) on a line that is not a comment
@@ -48,7 +49,7 @@ namespace TileStories.Editor.Tests
         private static IEnumerable<(string Path, string Text)> SourceFiles() =>
             Directory.GetFiles(Root, "*.cs", SearchOption.AllDirectories)
                 .Select(p => p.Replace('\\', '/'))
-                .Where(p => p.StartsWith("Assets/Framework/") || p.StartsWith("Assets/Apps/"))
+                .Where(p => p.StartsWith(FrameworkPaths.Framework + "/") || p.StartsWith(FrameworkPaths.Apps + "/"))
                 .Select(p => (p, File.ReadAllText(p)));
 
         [Category("Core")]
@@ -64,7 +65,9 @@ namespace TileStories.Editor.Tests
         public void TheSource_NamesPlayerPrefsOnlyInTheStore_AndInTheStoresOwnTest()
         {
             foreach (string path in Allowed.Keys) FileAssert.Exists(path, "an allow-list line names a file that is gone: remove the line");
-            var violations = Violations(SourceFiles());
+            var sources = SourceFiles().ToList();
+            Assert.That(sources.Any(s => s.Path.StartsWith(FrameworkPaths.Runtime + "/")), "not vacuous: the scan reads the runtime's sources");
+            var violations = Violations(sources);
             CollectionAssert.IsEmpty(violations, "read or write the visitor's saved state through DeviceStateStore.Current, never PlayerPrefs: " +
                 string.Join(", ", violations));
         }

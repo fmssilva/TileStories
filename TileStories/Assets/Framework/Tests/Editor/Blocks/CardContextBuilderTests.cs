@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -12,8 +13,8 @@ namespace TileStories.Editor.Tests
     // real cards (PoiCardSceneTests, PoiCardLanguageSceneTests, CardGalleryTests) prove the context reaches every block.
     public class CardContextBuilderTests
     {
-        private const string ConfigPath = "Assets/Apps/LivingRoom/config.json";
-        private const string FrameworkStringsPath = "Assets/Framework/Runtime/UI/Screen/Cards/CardStrings.asset";
+        private const string ConfigPath = TestPaths.WallConfig;
+        private const string FrameworkStringsPath = FrameworkPaths.CardStrings;
 
         private static WallConfigData Wall() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText(ConfigPath));
 
@@ -120,7 +121,7 @@ namespace TileStories.Editor.Tests
         {
             // - the two hosts once copied the same words / glossary / fallback wiring by hand; one copy drifting is how a block reads
             //   one language on the wall and another in the gallery
-            foreach (string path in new[] { "Assets/Framework/Runtime/UI/Screen/Cards/PoiCardHost.cs", "Assets/Framework/Runtime/DevTools/CardGalleryHarness.cs" })
+            foreach (string path in new[] { FrameworkPaths.Cards + "/PoiCardHost.cs", FrameworkPaths.DevTools + "/CardGalleryHarness.cs" })
             {
                 string code = Regex.Replace(File.ReadAllText(path), @"//.*", "");
                 StringAssert.Contains("CardContextBuilder.Build(", code, path + " builds its context through CardContextBuilder");

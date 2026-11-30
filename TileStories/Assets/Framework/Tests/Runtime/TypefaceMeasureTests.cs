@@ -105,7 +105,7 @@ namespace TileStories.Tests
     // The P4.1 gallery set (block looks, a block under glare, the full view), rendered for the type comparison
     public class TypefaceMeasureGalleryTests
     {
-        private const string ScenePath = "Assets/Dev/CardNavGallery/CardNavGalleryScene.unity";
+        private const string ScenePath = FrameworkPaths.CardNavGalleryScene;
         private CardNavGalleryHarness _harness;
         private string _phase;
 

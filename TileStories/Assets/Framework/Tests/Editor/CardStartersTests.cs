@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -16,7 +17,7 @@ namespace TileStories.Editor.Tests
         private const string EmptyPoint = "camera";
 
         private static WallConfigData ShippedConfig() =>
-            JsonUtility.FromJson<WallConfigData>(File.ReadAllText("Assets/Apps/LivingRoom/config.json"));
+            JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
 
         private static POIData Point(WallConfigData config, string id) => config.pois.Single(p => p.id == id);
 

@@ -6,6 +6,7 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -35,7 +36,7 @@ namespace TileStories.Editor.Tests
         }
 
         private static WallConfigData ShippedConfig() =>
-            JsonUtility.FromJson<WallConfigData>(File.ReadAllText("Assets/Apps/LivingRoom/config.json"));
+            JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
 
         private POIData Point(string id) => _window.Config.pois.Single(p => p.id == id);
         private int IndexOf(string id) => _window.Config.pois.FindIndex(p => p.id == id);

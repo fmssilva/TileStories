@@ -6,6 +6,7 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -20,7 +21,7 @@ namespace TileStories.Editor.Tests
     // below, and ARZoom tests.
     public class LodZoomLiveSyncTests
     {
-        private const string MarkerPrefabPath = "Assets/Framework/Runtime/UI/World/Markers/POI_Marker.prefab";
+        private const string MarkerPrefabPath = FrameworkPaths.MarkerPrefab;
         private readonly List<UnityEngine.Object> _created = new();
 
         // Main cameras of the scene the EditMode run happens in, switched off while a test owns Camera.main
@@ -191,7 +192,7 @@ namespace TileStories.Editor.Tests
 
         private static WallConfigData LoadShippedConfig()
         {
-            string path = Path.Combine(Application.streamingAssetsPath, "LivingRoom/config.json");
+            string path = TestPaths.WallStreamingConfig;
             var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(path));
             Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load.");
             config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();

@@ -108,7 +108,7 @@ namespace TileStories.Tests
         [Test]
         public void PriorityField_IsClampedToOne_InTheEditorSource()
         {
-            string src = System.IO.File.ReadAllText("Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.GlobalScene.cs");
+            string src = System.IO.File.ReadAllText(EditorPaths.PoiEditorGlobalScene + "/POIEditorToolWindow.GlobalScene.cs");
             StringAssert.Contains("Mathf.Max(1, EditorGUI.IntField(priorityFieldRect, entry.priority))", src);
         }
 

@@ -75,7 +75,7 @@ namespace TileStories.Tests
         [Test]
         public void OnTheShippedWall_TheLampsNeighboursAreItsOwnSatellites_OnEitherSide()
         {
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText("Assets/Apps/LivingRoom/config.json"));
+            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
             var pois = config.pois.Where(p => POIPositionResolver.TryResolvePosition(p, out _, logErrors: false)).ToList();
             var positions = pois.Select(p => { POIPositionResolver.TryResolvePosition(p, out var v, false); return v; }).ToList();
             var axis = WallAxisRule.Of(positions);

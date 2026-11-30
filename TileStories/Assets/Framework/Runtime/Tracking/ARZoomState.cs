@@ -26,5 +26,8 @@ namespace TileStories
         {
             SetZoom(1f, min, max);
         }
+
+        // Back to a fresh domain: no zoom (StaticState.ResetAll)
+        internal static void ResetStaticState() => ZoomFactor = 1f;
     }
 }

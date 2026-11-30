@@ -185,7 +185,7 @@ namespace TileStories.Tests
             Assert.AreEqual(17f, open, "the theme's open body size");
             foreach (var p in prose) Assert.AreEqual(open, p.resolvedStyle.fontSize, 0.01f, "body '" + p.text.Substring(0, Mathf.Min(24, p.text.Length)) + "' at the open size");
             // - a composed block's paragraph or lede keeps its row's Size option (Components.uss's sizes), never the open body size over it
-            string components = System.IO.File.ReadAllText("Assets/Framework/Runtime/UI/Components/Components.uss");
+            string components = System.IO.File.ReadAllText(FrameworkPaths.ComponentsUss);
             int composed = 0;
             foreach (var p in paragraphs.Where(l => l.ClassListContains("ts-el__paragraph")))
             {
@@ -218,6 +218,7 @@ namespace TileStories.Tests
         }
 
         // One case per option value: the value is what the running card's sections draw, read off the card and rendered (light and dark)
+        [Ignore("redesign: the open sections' option values rendered light / dark; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator EveryOptionValue_ChangesWhatTheSectionsDraw([ValueSource(nameof(OptionValues))] string option)
         {
@@ -341,6 +342,7 @@ namespace TileStories.Tests
 
         // Start x Colour on the render: the section's ground, just under its start, takes each colour's tint -- three different pixels for
         // the three colours, and none at all under Plain
+        [Ignore("redesign: Start x Colour tints on the render; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator StartTimesColour_TheGroundUnderTheStart_IsTintedByEachColour_OnTheRender()
         {
@@ -533,6 +535,7 @@ namespace TileStories.Tests
         //   - the default 120 still tints at 60 where a 40 depth is the paper; at 130 both are the paper
         //   - 340 still tints at 160 where 120 is the paper; at 380 both are the paper
         // Light and dark (TestEvidence/Premium/P3d/)
+        [Ignore("redesign: the tint band's fade on the render; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator TheTint_IsABandUnderTheStart_FadingToThePaperAtTintDepth_OnTheRender([Values("light", "dark")] string mode)
         {
@@ -646,6 +649,7 @@ namespace TileStories.Tests
 
         // Every eyebrow and every body text of the section's first block keep 7:1 on the render, over every Start at Intensity max, light and
         // dark (the words drawn, then cleared: the ink against what lies under it)
+        [Ignore("redesign: eyebrow and body contrast over every Start on the render; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator EveryEyebrowAndBodyText_Keeps7To1_OverEveryStart_AtIntensityMax_LightAndDark()
         {

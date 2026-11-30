@@ -10,6 +10,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -19,14 +20,14 @@ namespace TileStories.Editor.Tests
     public class LivePlayModeCardTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
-        private const string WallScenePath = "Assets/Apps/LivingRoom/LivingRoomScene.unity";
+        private const string WallScenePath = TestPaths.WallScene;
         private PoiEditorWindowHost _window;
 
         [TearDown]
         public void TearDown() => _window?.Close();
 
         private static WallConfigData ShippedConfig() =>
-            JsonUtility.FromJson<WallConfigData>(File.ReadAllText(Path.Combine(Application.streamingAssetsPath, "LivingRoom/config.json")));
+            JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallStreamingConfig));
 
         // ---------------- the fingerprint ----------------
 

@@ -13,8 +13,8 @@ namespace TileStories.Editor
     // count against the real hero label.
     public static class HeroTitleMeasure
     {
-        public const string ThemePath = "Assets/Framework/Runtime/Resources/TileStories/Themes/Theme.default.asset";
-        public const string PanelSettingsPath = "Assets/Framework/Runtime/UI/Shared/PanelSettings.asset";
+        public const string ThemePath = FrameworkPaths.ThemeDefaultAsset;
+        public const string PanelSettingsPath = FrameworkPaths.PanelSettings;
         public const string SizeToken = "--ts-size-hero-narrow";
         public const string FootPaddingToken = "--ts-space-5";
 

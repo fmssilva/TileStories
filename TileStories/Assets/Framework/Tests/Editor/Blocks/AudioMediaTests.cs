@@ -3,6 +3,7 @@ using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -12,7 +13,7 @@ namespace TileStories.Editor.Tests
     public class AudioMediaTests
     {
         private const string Root = "LivingRoom/CardMedia";
-        private const string ConfigPath = "Assets/Apps/LivingRoom/config.json";
+        private const string ConfigPath = TestPaths.WallConfig;
 
         [Test]
         public void MediaPathRule_AudioTakesMp3WavOgg_CaptionsTakeVtt_EachRefusesTheOthers()
@@ -115,7 +116,7 @@ namespace TileStories.Editor.Tests
         {
             foreach (string name in new[] { "guide_castle_en.mp3", "guide_castle_pt.mp3", "guide_paco_en.mp3", "guide_paco_pt.mp3" })
             {
-                var importer = (AudioImporter)AssetImporter.GetAtPath("Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/audio/" + name);
+                var importer = (AudioImporter)AssetImporter.GetAtPath(TestPaths.WallCardMedia + "/audio/" + name);
                 Assert.IsNotNull(importer, name);
                 Assert.AreEqual(AudioClipLoadType.Streaming, importer.defaultSampleSettings.loadType, name + ": a minutes-long clip streams");
             }

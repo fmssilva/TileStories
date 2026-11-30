@@ -83,7 +83,7 @@ namespace TileStories.Tests
 
     public class ThemeContrastTests
     {
-        private const string AssetPath = "Assets/Framework/Runtime/Resources/TileStories/Themes/Theme.default.asset";
+        private const string AssetPath = FrameworkPaths.ThemeDefaultAsset;
 
         private static ThemeAsset Theme()
         {

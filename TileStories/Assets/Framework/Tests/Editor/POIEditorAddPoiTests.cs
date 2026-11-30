@@ -105,7 +105,7 @@ namespace TileStories.Tests
         [Test]
         public void EditIconAssetPath_PointsInsideFrameworkEditor()
         {
-            StringAssert.StartsWith("Assets/Framework/Editor/",
+            StringAssert.StartsWith(EditorPaths.Root + "/",
                 POIEditorToolWindow.EditIconAssetPath,
                 "Editor-only icons must live under Framework/Editor per 10-structure.");
         }

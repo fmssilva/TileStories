@@ -1,0 +1,56 @@
+using System;
+using System.Collections.Generic;
+
+namespace TileStories
+{
+    // The runtime's mutable statics and the one call that returns them to what a fresh domain holds (_6.0 section 6, the red team's P6).
+    // The project enters Play Mode without a domain reload (Enter Play Mode Options), so a static outlives the Play Mode session -- and
+    // the test -- that set it. Each owner keeps its own reset (it knows its fresh value); this table only lists them, with the members
+    // each one resets, and StaticStateGuardTests fails on a mutable static that is neither listed here nor allow-listed there.
+    // ResetAll drops event subscribers and the wall's configured palettes: call it with no wall scene loaded (before a load), never
+    // under a running wall. Nothing in the app calls it yet: the test fixtures that load the scene once per fixture will.
+    public static class StaticState
+    {
+        // One owner's mutable statics (as its source declares them) and the call that returns them to a fresh start
+        public readonly struct Entry
+        {
+            public readonly Type Owner;
+            public readonly IReadOnlyList<string> Members;
+            public readonly Action Reset;
+
+            public Entry(Type owner, Action reset, params string[] members)
+            {
+                Owner = owner;
+                Reset = reset;
+                Members = members;
+            }
+        }
+
+        // Every owner of visit or session state, with its reset
+        public static readonly IReadOnlyList<Entry> Entries = new[]
+        {
+            // - the wall's marker palettes, configured from the wall's config at load
+            new Entry(typeof(CategoryPalette), CategoryPalette.ClearOverrides, "_colorOverrides", "_iconOverrides", "_declaredCategories"),
+            new Entry(typeof(BadgeCategoryPalette), BadgeCategoryPalette.Clear, "_definitions"),
+            new Entry(typeof(MarkerHierarchyResolver), MarkerHierarchyResolver.ResetToDefaults,
+                "_stylesByKey", "_levelIndexByKey", "_priorityByKey", "_facingModeOverrideByKey"),
+            new Entry(typeof(StatusRamp), StatusRamp.ResetToDefaults, "_activeLevels", "_activeLevelsByKey"),
+            new Entry(typeof(MarkerOverlapResolver), MarkerOverlapResolver.ResetWarnings, "_warnedOnce"),
+            // - what the visitor did: the selection, the zoom, the light / dark pick, a panorama following the sensor
+            new Entry(typeof(SelectionEventBus), SelectionEventBus.ResetStaticState,
+                "CurrentPoiId", "OnMarkerSelected", "OnSelectionCleared", "OnClusterSelected"),
+            new Entry(typeof(ARZoomState), ARZoomState.ResetStaticState, "ZoomFactor"),
+            new Entry(typeof(ThemeController), ThemeController.ResetStaticState, "Mode", "ModeChanged", "Marked"),
+            new Entry(typeof(DeviceAttitude), DeviceAttitude.ResetStaticState, "_users"),
+            // - the Editor's voice stand-in and a warn-once flag
+            new Entry(typeof(DebugTranscriber), DebugTranscriber.ResetStaticState, "EditorPhrase"),
+            new Entry(typeof(VoiceActivityIndicatorView), VoiceActivityIndicatorView.ResetStaticState, "s_unknownStyleLogged"),
+        };
+
+        // Return every listed static to what a fresh domain holds
+        public static void ResetAll()
+        {
+            foreach (var entry in Entries) entry.Reset();
+        }
+    }
+}

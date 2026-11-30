@@ -15,10 +15,10 @@ namespace TileStories.Editor.Tests
     {
         private static readonly string[] ScannedFolders =
         {
-            "Assets/Framework/Runtime/UI/Screen/Cards",
-            "Assets/Framework/Runtime/UI/Blocks",
-            "Assets/Framework/Runtime/Blocks/Preview",
-            "Assets/Framework/Runtime/Blocks/Ar",
+            FrameworkPaths.Cards,
+            FrameworkPaths.UiBlocks,
+            FrameworkPaths.BlocksPreview,
+            FrameworkPaths.BlocksAr,
         };
 
         private static string[] Files() => ScannedFolders.SelectMany(folder => Directory.GetFiles(folder, "*.cs", SearchOption.AllDirectories)).ToArray();

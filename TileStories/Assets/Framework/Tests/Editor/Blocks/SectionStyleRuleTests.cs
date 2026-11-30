@@ -176,7 +176,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void AtIntensityMax_EveryEyebrowAndTheBodyInk_Keep7To1_OverEveryTint_LightAndDark_OverAnyCamera()
         {
-            var theme = UnityEditor.AssetDatabase.LoadAssetAtPath<ThemeAsset>("Assets/Framework/Runtime/Resources/TileStories/Themes/Theme.default.asset");
+            var theme = UnityEditor.AssetDatabase.LoadAssetAtPath<ThemeAsset>(FrameworkPaths.ThemeDefaultAsset);
             Assert.IsNotNull(theme, "precondition: the framework theme");
             string[] families = { "meta", "about", "media", "guides", "stories", "ar", "play", "visit", "community", "navigation" };
             float max = CardSectionSettings.IntensityMax, worst = float.MaxValue;

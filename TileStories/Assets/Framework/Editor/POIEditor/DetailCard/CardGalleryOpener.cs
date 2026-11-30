@@ -11,7 +11,7 @@ namespace TileStories.Editor
     // native dialog (a modal dialog would freeze the Editor and every test run). Developer-only: the scene is excluded from Build Settings.
     public static class CardGalleryOpener
     {
-        public const string ScenePath = "Assets/Dev/CardGallery/CardGalleryScene.unity";
+        public const string ScenePath = FrameworkPaths.CardGalleryScene;
 
         public enum Plan { LoadInPlayMode, OpenInEditor, SaveTheOpenSceneFirst }
 

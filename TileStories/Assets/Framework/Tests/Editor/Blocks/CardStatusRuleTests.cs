@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -12,7 +13,7 @@ namespace TileStories.Editor.Tests
     {
         private static WallConfigData Shipped(string mode)
         {
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText("Assets/Apps/LivingRoom/config.json"));
+            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
             if (mode != null) config.marker_outline_mode = mode;
             return config;
         }

@@ -6,6 +6,7 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -85,7 +86,7 @@ namespace TileStories.Editor.Tests
             var changes = new List<string>();
             foreach (string tab in new[] { "GlobalScene", "SpecificMarker", "DetailCard" })
             {
-                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText("Assets/Apps/LivingRoom/config.json"));
+                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
                 Assert.Greater(config.pois.Count, 10, "precondition: the real wall, every POI opened");
                 Assert.IsTrue(config.pois.Any(p => p.card.blocks.Count > 0), "precondition: authored card blocks are drawn too");
                 yield return DrawEverything(config, tab, changes);
@@ -98,7 +99,7 @@ namespace TileStories.Editor.Tests
         [UnityTest]
         public IEnumerator AStoryWithACustomPreview_ABrokenLink_AndItsOverridesOn_IsNeverChangedByDrawing()
         {
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText("Assets/Apps/LivingRoom/config.json"));
+            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
             var painting = config.pois.Single(p => p.id == "painting");
             var story = painting.card.blocks.Single(b => b.kind == BuiltInBlocks.StoryKind);
             Assert.IsTrue(BlockRegistry.Shared.TryGet(BuiltInBlocks.StoryKind, out var kind));
@@ -123,7 +124,7 @@ namespace TileStories.Editor.Tests
         [UnityTest]
         public IEnumerator TemplatesAndThePreviewsTapAndEntry_WithEverythingOpen_AreNeverChangedByDrawing()
         {
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText("Assets/Apps/LivingRoom/config.json"));
+            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
             var painting = config.pois.Single(p => p.id == "painting");
             var story = painting.card.blocks.Single(b => b.kind == BuiltInBlocks.StoryKind);
             Assert.IsTrue(BlockRegistry.Shared.TryGet(BuiltInBlocks.StoryKind, out var kind));

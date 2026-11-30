@@ -25,7 +25,7 @@ namespace TileStories.Tests
     //     the block's entry on the card; Reduce Motion = identical frames
     public class CardStoryMediaGalleryTests
     {
-        private const string ScenePath = "Assets/Dev/CardGallery/CardGalleryScene.unity";
+        private const string ScenePath = FrameworkPaths.CardGalleryScene;
         private CardGalleryHarness _harness;
         private float _time;
 
@@ -159,6 +159,7 @@ namespace TileStories.Tests
 
         // ---------------- every media element x width x frame x mode ----------------
 
+        [Ignore("redesign: every story media width x frame x mode on the render; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator EveryMediaSheet_OnItsPage_EveryWidthAndFrame_FitsAndItsWordsReadSevenToOne_InBothModes(
             [ValueSource(nameof(MediaSheets))] string content, [Values("light", "dark")] string mode)

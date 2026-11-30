@@ -20,7 +20,7 @@ namespace TileStories.Editor.Tests
         // A plain-number token of the card's own tokens (CardTokens.uss), read from the file the card reads
         private static float CardToken(string name)
         {
-            string uss = System.IO.File.ReadAllText("Assets/Framework/Runtime/UI/Screen/Cards/CardTokens.uss");
+            string uss = System.IO.File.ReadAllText(FrameworkPaths.CardTokensUss);
             var m = Regex.Match(uss, Regex.Escape(name) + @":\s*([0-9.]+)\s*;");
             Assert.IsTrue(m.Success, "precondition: CardTokens.uss defines " + name);
             return float.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
@@ -182,7 +182,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void EveryColoursRim_Reads4Point5To1OnThePaper_AndTheChipsWords7To1_LightAndDark()
         {
-            var theme = UnityEditor.AssetDatabase.LoadAssetAtPath<ThemeAsset>("Assets/Framework/Runtime/Resources/TileStories/Themes/Theme.default.asset");
+            var theme = UnityEditor.AssetDatabase.LoadAssetAtPath<ThemeAsset>(FrameworkPaths.ThemeDefaultAsset);
             Assert.IsNotNull(theme, "precondition: the framework theme");
             foreach (string mode in CardOptions.Modes)
             {

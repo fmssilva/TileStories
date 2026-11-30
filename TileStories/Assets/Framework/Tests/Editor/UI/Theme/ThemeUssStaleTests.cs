@@ -12,7 +12,7 @@ namespace TileStories.Tests
     // committed file to what the generator makes of the committed asset NOW, and prove the check can fail.
     public class ThemeUssStaleTests
     {
-        private const string AssetPath = "Assets/Framework/Runtime/Resources/TileStories/Themes/Theme.default.asset";
+        private const string AssetPath = FrameworkPaths.ThemeDefaultAsset;
 
         private static ThemeAsset Theme()
         {

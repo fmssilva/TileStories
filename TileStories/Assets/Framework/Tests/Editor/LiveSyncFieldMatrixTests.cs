@@ -10,6 +10,7 @@ using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -23,7 +24,7 @@ namespace TileStories.Editor.Tests
     // explicit, reasoned exclusion, so a new config field cannot silently skip the live path.
     public class LiveSyncFieldMatrixTests
     {
-        private const string MarkerPrefabPath = "Assets/Framework/Runtime/UI/World/Markers/POI_Marker.prefab";
+        private const string MarkerPrefabPath = FrameworkPaths.MarkerPrefab;
         private const string DefaultPoi = "lamp";      // shipped: level_1 (label, ripple discs, halo ring, pulse, spin), badge + status
         private const BindingFlags AllInstance = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
 
@@ -366,7 +367,7 @@ namespace TileStories.Editor.Tests
 
         private static WallConfigData LoadShippedConfig()
         {
-            string path = Path.Combine(Application.streamingAssetsPath, "LivingRoom/config.json");
+            string path = TestPaths.WallStreamingConfig;
             var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(path));
             Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load.");
             config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();   // demo grids need Destroy: PlayMode only

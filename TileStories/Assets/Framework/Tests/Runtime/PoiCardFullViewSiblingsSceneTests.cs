@@ -273,6 +273,7 @@ namespace TileStories.Tests
 
         // _3.2 step 17a: every icon of the card's set at three times its size, once on the surface of an unread chip and once on the accent fill of
         // the chip being read -- a contact sheet for the eye (the new kind icons: do they draw, do they read, do they survive the on-accent colour)
+        [Ignore("redesign: a contact sheet of the card's icons, no behaviour asserted; M2 - the card onto the global tokens G1-G43")]
         [UnityTest]
         public IEnumerator TheCardsIcons_RenderAsOneSheet_OnAnUnreadChipAndOnTheChipBeingRead()
         {

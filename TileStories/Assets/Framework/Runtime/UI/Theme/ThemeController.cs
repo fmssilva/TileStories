@@ -84,6 +84,14 @@ namespace TileStories
             }
         }
 
+        // Back to a fresh domain: the theme's own mode, no marked screen, no listener (StaticState.ResetAll, with no screen up)
+        internal static void ResetStaticState()
+        {
+            Mode = "";
+            ModeChanged = null;
+            Marked.Clear();
+        }
+
         // The mode marked roots carry: the one SetMode chose, else the theme's default
         private static string ShownMode(ThemeAsset theme) => Mode.Length > 0 ? Mode : theme.DefaultMode;
 

@@ -22,7 +22,7 @@ namespace TileStories.Editor.Tests
     public class LivePlayModeStoryEditorTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
-        private const string WallScenePath = "Assets/Apps/LivingRoom/LivingRoomScene.unity";
+        private const string WallScenePath = TestPaths.WallScene;
         private const string Poi = ReferenceCard.Golden;
         private static readonly string StoryKey = ReferenceCard.BlockOf(BuiltInBlocks.StoryKind);
         private PoiEditorWindowHost _window;
@@ -95,7 +95,7 @@ namespace TileStories.Editor.Tests
                 string title = TextOf("el_2");
 
                 // - the window the developer edits in: the config the scene runs, the story's title row open with its parts
-                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(Path.Combine(Application.streamingAssetsPath, "LivingRoom/config.json")));
+                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallStreamingConfig));
                 _window = new PoiEditorWindowHost(config, "_showPoiCardContent");
                 var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
                 _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "SpecificMarker"));
@@ -184,7 +184,7 @@ namespace TileStories.Editor.Tests
                 ComposedBlockView Preview() => (ComposedBlockView)_sheet.Stack.ViewOfBlock(StoryKey);
                 Assert.AreEqual(ElementOptions.MotionReveal, Preview().Motion.EffectOf(Preview().Root), "precondition: the story's preview rises in");
 
-                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(Path.Combine(Application.streamingAssetsPath, "LivingRoom/config.json")));
+                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallStreamingConfig));
                 _window = new PoiEditorWindowHost(config, "_showPoiCardContent");
                 var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
                 _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "SpecificMarker"));

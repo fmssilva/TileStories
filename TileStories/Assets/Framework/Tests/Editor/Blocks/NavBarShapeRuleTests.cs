@@ -18,7 +18,7 @@ namespace TileStories.Editor.Tests
 
         private static float Token(string name)
         {
-            string tokens = System.IO.File.ReadAllText("Assets/Framework/Runtime/UI/Screen/Cards/CardTokens.uss");
+            string tokens = System.IO.File.ReadAllText(FrameworkPaths.CardTokensUss);
             var m = System.Text.RegularExpressions.Regex.Match(tokens, "--ts-navbar-" + name + @":\s*([0-9.]+)");
             Assert.IsTrue(m.Success, "the token --ts-navbar-" + name);
             return float.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);

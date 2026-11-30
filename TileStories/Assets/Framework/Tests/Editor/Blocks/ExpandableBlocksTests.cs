@@ -6,6 +6,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -17,7 +18,7 @@ namespace TileStories.Editor.Tests
     // Real taps on the row are Phase A / B's (CardGalleryTests.Expandable, PoiCardExpandableSceneTests): Edit Mode has no panel to tap on.
     public class ExpandableBlocksTests
     {
-        private const string FrameworkStringsPath = "Assets/Framework/Runtime/UI/Screen/Cards/CardStrings.asset";
+        private const string FrameworkStringsPath = FrameworkPaths.CardStrings;
         private const string Lamp = "lamp";
         private const string LampMilitary = "lamp_military";
 
@@ -25,7 +26,7 @@ namespace TileStories.Editor.Tests
         //   the default bottom bar's Automatic leaves out (_3.3 P3d) -- this fixture measures the rows, not the bar
         private static WallConfigData Shipped()
         {
-            var wall = JsonUtility.FromJson<WallConfigData>(File.ReadAllText("Assets/Apps/LivingRoom/config.json"));
+            var wall = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
             wall.card_settings.navigation.bar.sticky_action = CardOptions.NavBarStickyShown;
             return wall;
         }

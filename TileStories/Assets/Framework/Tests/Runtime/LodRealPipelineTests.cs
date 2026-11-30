@@ -20,8 +20,8 @@ namespace TileStories.Tests
     [Category("Core")]
     public class LodRealPipelineTests
     {
-        private const string MarkerPrefabPath = "Assets/Framework/Runtime/UI/World/Markers/POI_Marker.prefab";
-        private const string ClusterPrefabPath = "Assets/Framework/Runtime/UI/World/Markers/POI_Cluster.prefab";
+        private const string MarkerPrefabPath = FrameworkPaths.MarkerPrefab;
+        private const string ClusterPrefabPath = FrameworkPaths.ClusterPrefab;
         private static readonly string[] LampFamily =
             { "lamp", "lamp_religious", "lamp_military", "lamp_residential", "lamp_economic", "lamp_infrastructure" };
 

@@ -108,9 +108,11 @@ namespace TileStories.Tests
         [Test]
         public void TheEditorCode_HasNoDialogOrPopupWindowOutsideTheSharedPopups()
         {
-            string root = Path.Combine(Application.dataPath, "Framework/Editor");
+            string root = Path.GetFullPath(EditorPaths.Root);
             var offenders = new List<string>();
-            foreach (string file in Directory.GetFiles(root, "*.cs", SearchOption.AllDirectories))
+            string[] files = Directory.GetFiles(root, "*.cs", SearchOption.AllDirectories);
+            Assert.Greater(files.Length, 0, "not vacuous: the scan read the Editor's sources in " + root);
+            foreach (string file in files)
             {
                 bool isDecision = file.Replace('\\', '/').EndsWith("Shared/Popups/EditorDecision.cs");
                 string[] lines = File.ReadAllLines(file);

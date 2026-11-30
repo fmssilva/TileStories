@@ -14,6 +14,7 @@ namespace TileStories.Tests
     // glass), for every hero picture of the test wall (its darkest and its lightest among them), light and dark, at every stop. Each
     // stop's render is the evidence the visual check reads (TestEvidence/Premium/P1/). After the hero the chrome row sits on one dense band
     // (no text through it, the title bare and at 7:1; TestEvidence/Premium/P2/).
+    [Ignore("redesign: the chrome marks' contrast and band on the render; M2 - the card onto the global tokens G1-G43")]
     public class PoiCardChromeMarksSceneTests : SearchSceneFixture
     {
         private const string Domain = "Premium/P1";

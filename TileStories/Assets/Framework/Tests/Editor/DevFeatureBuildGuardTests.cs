@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -12,7 +13,7 @@ namespace TileStories.Editor.Tests
     {
         private static WallConfigData ShippedConfig()
         {
-            var path = Path.Combine(Application.streamingAssetsPath, "LivingRoom/config.json");
+            var path = TestPaths.WallStreamingConfig;
             var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(path));
             Assert.IsNotNull(config, "The shipped LivingRoom config must load.");
             return config;

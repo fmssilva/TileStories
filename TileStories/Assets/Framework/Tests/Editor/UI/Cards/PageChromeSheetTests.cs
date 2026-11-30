@@ -5,6 +5,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -14,9 +15,9 @@ namespace TileStories.Editor.Tests
     //   - the wall's two switches hide the breadcrumb / the foot, and a block's own override replaces them for that block's page only
     public class PageChromeSheetTests
     {
-        private const string FrameworkStringsPath = "Assets/Framework/Runtime/UI/Screen/Cards/CardStrings.asset";
+        private const string FrameworkStringsPath = FrameworkPaths.CardStrings;
 
-        private static WallConfigData Shipped() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText("Assets/Apps/LivingRoom/config.json"));
+        private static WallConfigData Shipped() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
 
         // Every sheet a test opened: closed in TearDown, so a page turned onto a gyro panorama gives the device's sensor back (its count is
         // static and the Panorama tests that run after read it)

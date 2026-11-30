@@ -5,6 +5,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -16,11 +17,11 @@ namespace TileStories.Editor.Tests
     //   - a closed card opens nothing, by either door; a section outside the card's map opens no page and says so
     public class CardFullViewOpenerTests
     {
-        private const string FrameworkStringsPath = "Assets/Framework/Runtime/UI/Screen/Cards/CardStrings.asset";
+        private const string FrameworkStringsPath = FrameworkPaths.CardStrings;
         private const string Lamp = "lamp";
         private const string OpenBlock = "block_58";
 
-        private static WallConfigData Shipped() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText("Assets/Apps/LivingRoom/config.json"));
+        private static WallConfigData Shipped() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
 
         private static PoiCardSheetView Sheet() => new(new VisualElement(), BlockRegistry.Shared, Array.Empty<StyleSheet>());
 

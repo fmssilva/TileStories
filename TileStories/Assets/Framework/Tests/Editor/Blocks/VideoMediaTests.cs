@@ -2,6 +2,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Video;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -12,7 +13,7 @@ namespace TileStories.Editor.Tests
     {
         private const string Root = "LivingRoom/CardMedia";
         private const string FixtureClip = "video/lisbon_square_castle_55s.mp4";
-        private const string FixtureAssetPath = "Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/" + FixtureClip;
+        private const string FixtureAssetPath = TestPaths.WallCardMedia + "/" + FixtureClip;
 
         [Test]
         public void MediaPathRule_VideoTakesMp4AndWebm_AndRefusesEveryOtherKind_TheOtherKindsRefuseIt()

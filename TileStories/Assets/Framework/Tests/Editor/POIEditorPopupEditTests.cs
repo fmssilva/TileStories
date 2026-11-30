@@ -158,9 +158,11 @@ namespace TileStories.Editor.Tests
         [Test]
         public void EveryPopupInTheWindow_IsBuiltThroughTheMutationScopedFactories()
         {
-            string root = Path.Combine(Application.dataPath, "Framework/Editor/POIEditor");
+            string root = Path.GetFullPath(EditorPaths.PoiEditor);
             var offenders = new List<string>();
-            foreach (string file in Directory.GetFiles(root, "*.cs", SearchOption.AllDirectories))
+            string[] files = Directory.GetFiles(root, "*.cs", SearchOption.AllDirectories);
+            Assert.Greater(files.Length, 0, "not vacuous: the scan read the POI Editor's sources in " + root);
+            foreach (string file in files)
             {
                 if (file.EndsWith("POIEditorToolWindow.ConfigHistory.cs")) continue;   // the factories themselves
                 string[] lines = File.ReadAllLines(file);

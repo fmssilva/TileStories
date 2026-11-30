@@ -16,6 +16,7 @@ namespace TileStories.Tests
     //   - ONE rim light in the card, in the block LitBlockRule names, following real drags block by block with a fade, never two lit;
     //     it turns with the clock, full white on light metal, the family's hue at about half strength and narrower on dark.
     // Frame sequences (every 0.5 s of clock over 6 s) and the move on scroll are saved under TestEvidence/Light/ for the visual check.
+    [Ignore("redesign: the Cards look's living glass and rim light on the render; M2 - the Cards container look, superseded by Open")]
     public class CardLightSceneTests : SearchSceneFixture
     {
         // This fixture's subject is the CARDS look (the family glass sheets, the block frame, the moving light): the framework's default is

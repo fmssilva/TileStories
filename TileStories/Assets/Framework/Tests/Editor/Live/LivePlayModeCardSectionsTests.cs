@@ -9,6 +9,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -19,7 +20,7 @@ namespace TileStories.Editor.Tests
     public class LivePlayModeCardSectionsTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
-        private const string WallScenePath = "Assets/Apps/LivingRoom/LivingRoomScene.unity";
+        private const string WallScenePath = TestPaths.WallScene;
         private PoiEditorWindowHost _window;
 
         [TearDown]
@@ -69,7 +70,7 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(CardSectionSettings.TintDepthDefault, sections[1].Open.Style.TintDepth, "precondition: the shipped wall's 120");
                 Assert.IsTrue(sheet.Locate.IsShown, "precondition: the Locate Button on the shipped wall's card");
 
-                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(Path.Combine(Application.streamingAssetsPath, "LivingRoom/config.json")));
+                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallStreamingConfig));
                 _window = new PoiEditorWindowHost(config, "_showCardSections");
                 _window.SetWindowField("_showCardNavigation", true);
                 var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);

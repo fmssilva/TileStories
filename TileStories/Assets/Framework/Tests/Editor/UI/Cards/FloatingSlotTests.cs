@@ -12,7 +12,7 @@ namespace TileStories.Editor.Tests
     // FloatingSlotTests's shared ground: its set-up and helpers, so its own tests and its old-navigation ones stand on one fixture
     public abstract class FloatingSlotFixture
     {
-        protected const string FrameworkStringsPath = "Assets/Framework/Runtime/UI/Screen/Cards/CardStrings.asset";
+        protected const string FrameworkStringsPath = FrameworkPaths.CardStrings;
 
         protected const string Lamp = "lamp";
 
@@ -27,7 +27,7 @@ namespace TileStories.Editor.Tests
         // - the Navigation Bar at the framework default (off): these tests measure the elements, never the wall's own bar (40-testing)
         protected static WallConfigData Shipped()
         {
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText("Assets/Apps/LivingRoom/config.json"));
+            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
             config.card_settings.navigation.bar = new CardNavBarSettings();
             // - ...and the placed model's chip at its framework default (the wall may turn it off)
             config.card_settings.navigation.placed_model_control = CardOptions.PlacedModelChip;

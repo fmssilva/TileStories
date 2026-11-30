@@ -9,6 +9,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -239,8 +240,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ShippedConfigs_UseTheBlock_NoOldFlatField_AndBothCopiesAgreeOnIt()
         {
-            string apps = File.ReadAllText(Path.Combine(Application.dataPath, "Apps/LivingRoom/config.json"));
-            string streaming = File.ReadAllText(Path.Combine(Application.streamingAssetsPath, "LivingRoom/config.json"));
+            string apps = File.ReadAllText(TestPaths.WallConfig);
+            string streaming = File.ReadAllText(TestPaths.WallStreamingConfig);
             foreach (string flat in new[] { "\"selection_highlight_enabled\"", "\"minimap_enabled\"", "\"search_filter_select_enabled\"", "\"wall_bounds\"", "\"zoom_on_select_trigger\"" })
             {
                 Assert.IsFalse(apps.Contains(flat), "authoring config still has " + flat);

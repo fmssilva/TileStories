@@ -15,8 +15,8 @@ namespace TileStories.Tests
     // stayed green. Reads the SAVED scene file: opened additively when it is not already open.
     public class LivingRoomSceneWiringTests
     {
-        private const string ScenePath = "Assets/Apps/LivingRoom/LivingRoomScene.unity";
-        private const string ClusterPrefabPath = "Assets/Framework/Runtime/UI/World/Markers/POI_Cluster.prefab";
+        private const string ScenePath = TestPaths.WallScene;
+        private const string ClusterPrefabPath = FrameworkPaths.ClusterPrefab;
 
         private static T Only<T>(Scene scene) where T : Component
         {
@@ -77,9 +77,9 @@ namespace TileStories.Tests
                 var card = Only<PoiCardHost>(scene);
                 Assert.AreEqual("PoiCard", card.gameObject.name);
                 Assert.AreSame(wall, Ref(card, "wallSession"), "the card shows this wall's POIs");
-                Assert.AreEqual("Assets/Framework/Runtime/UI/Screen/Cards/CardTokens.uss", AssetDatabase.GetAssetPath(Ref(card, "tokens")));
-                Assert.AreEqual("Assets/Framework/Runtime/UI/Screen/Cards/PoiCard.uss", AssetDatabase.GetAssetPath(Ref(card, "cardStyle")));
-                Assert.AreEqual("Assets/Framework/Runtime/UI/Screen/Cards/CardStrings.asset", AssetDatabase.GetAssetPath(Ref(card, "strings")),
+                Assert.AreEqual(FrameworkPaths.CardTokensUss, AssetDatabase.GetAssetPath(Ref(card, "tokens")));
+                Assert.AreEqual(FrameworkPaths.PoiCardUss, AssetDatabase.GetAssetPath(Ref(card, "cardStyle")));
+                Assert.AreEqual(FrameworkPaths.CardStrings, AssetDatabase.GetAssetPath(Ref(card, "strings")),
                     "the card's UI texts come from the framework string table (+ the wall's Card Texts)");
 
                 var cardDocument = card.GetComponent<UIDocument>();
@@ -101,10 +101,10 @@ namespace TileStories.Tests
         [Test]
         public void BothCardHosts_AddEveryBlockStylesheet_InTheSameOrder()
         {
-            const string cards = "Assets/Framework/Runtime/UI/Screen/Cards";
-            const string blocks = "Assets/Framework/Runtime/UI/Blocks";
+            const string cards = FrameworkPaths.Cards;
+            const string blocks = FrameworkPaths.UiBlocks;
             // - the components the composed blocks draw with (_3.3 S2a): their sheet is a card sheet like a family's
-            const string components = "Assets/Framework/Runtime/UI/Components";
+            const string components = FrameworkPaths.UiComponents;
             var onDisk = new[] { cards, blocks, components }.SelectMany(folder => System.IO.Directory.GetFiles(folder, "*.uss", System.IO.SearchOption.AllDirectories))
                 .Select(p => p.Replace('\\', '/'))
                 .Where(p => p != cards + "/CardTokens.uss" && p != cards + "/PoiCard.uss")
@@ -113,9 +113,9 @@ namespace TileStories.Tests
 
             foreach (var (path, type) in new[]
             {
-                (ScenePath, typeof(PoiCardHost)), ("Assets/Dev/CardGallery/CardGalleryScene.unity", typeof(CardGalleryHarness)),
+                (ScenePath, typeof(PoiCardHost)), (FrameworkPaths.CardGalleryScene, typeof(CardGalleryHarness)),
                 // - the navigation gallery (_3.2 step 5a) runs the same harness over its own list: the same sheets
-                ("Assets/Dev/CardNavGallery/CardNavGalleryScene.unity", typeof(CardGalleryHarness)),
+                (FrameworkPaths.CardNavGalleryScene, typeof(CardGalleryHarness)),
             })
             {
                 var scene = SceneManager.GetSceneByPath(path);
@@ -128,8 +128,8 @@ namespace TileStories.Tests
                     var wired = Enumerable.Range(0, list.arraySize).Select(i => AssetDatabase.GetAssetPath(list.GetArrayElementAtIndex(i).objectReferenceValue)).ToList();
                     // - a wall's own kinds bring their own stylesheets (_3.1 step 11): the wall scene may add sheets from Assets/Apps, and only there,
                     //   after every framework one; the Phase A gallery is the framework's alone and names no app
-                    var appSheets = wired.Where(w => w.StartsWith("Assets/Apps/")).ToList();
-                    var frameworkSheets = wired.Where(w => !w.StartsWith("Assets/Apps/")).ToList();
+                    var appSheets = wired.Where(w => w.StartsWith(FrameworkPaths.Apps + "/")).ToList();
+                    var frameworkSheets = wired.Where(w => !w.StartsWith(FrameworkPaths.Apps + "/")).ToList();
                     CollectionAssert.AreEquivalent(onDisk, frameworkSheets, path + ": every block stylesheet, nothing missing or extra");
                     Assert.AreEqual(cards + "/CardParts.uss", wired[0], path + ": the shared parts first, the families after");
                     CollectionAssert.AreEqual(frameworkSheets.Concat(appSheets).ToList(), wired, path + ": the app's own sheets come after the framework's");
