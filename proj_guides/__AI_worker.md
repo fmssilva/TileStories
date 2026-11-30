@@ -19,68 +19,95 @@
 So start by reading them all. 
 
 
-## `And now: Unity round -- M0b · The restructure, moves only (proj_guides\_6.0_Unity_Implementation_Plan.md §4 M0b; proj_guides\_6.2_M0b_Move_Map\)`
-GATE: Unity. Branch: `unity/m0b-moves`. The Architect created it from master before this round; work only on it. The Architect merges it at the gate.
+## `And now: Unity round -- M0c · Assemblies, namespaces and the WallSession split (proj_guides\_6.0_Unity_Implementation_Plan.md §2, §4 M0c)`
+GATE: Unity. Branch: `unity/m0c-assemblies` from master (after M0b is merged). The Architect creates the branch and merges it at the gate.
 
 **Where we are:**
-- **M0 laid the ground** (e4145f4, 15f999c):
-  - `FrameworkPaths`, `EditorPaths` and `TestPaths`;
-  - `StaticState` and its guard;
-  - the redesign quarantine (53 tests);
-  - the root `.gitattributes` with LFS.
-- **Its FULL PlayMode baseline is green** (the Architect's run). The names are in `...\scratchpad\m0\baseline\` and `...\scratchpad\m0\full\`.
-- **The move map is ready and dry-run clean:** `proj_guides/_6.2_M0b_Move_Map/`, with `README.md`, `move_map.csv`, `folders.txt`, `checks.md` and `move.py`. Read the README and checks.md first. Its decisions are accepted by the Architect:
-  - the 28 `.asmref` files;
-  - 19 dev files staying in the runtime assembly under `<Domain>/Dev/NamedByRuntime/` until M0c;
-  - `Assets/Dev` retired into each domain's `Dev/`;
-  - the 44 extra path literals of checks.md §2.4;
-  - the Live test asmdef in `Card/Tests/Live`;
-  - the 114 emptied folders retired.
-- **This block changes no behaviour and no look:** no namespace, no type rename, no test rename, only two new asmdefs (Services, DevTools).
+- **M0b moved every file into the domain-first tree** (`Framework/<Domain>/{Runtime,Editor,Tests,Dev}`), with GUIDs, namespaces and test names unchanged, and added two asmdefs (Services, DevTools).
+- **M0c gives the existing domains their compile-time arrows.** It still changes no behaviour and no look.
+- **Read first:**
+  - `_6.0` §1-§2;
+  - `_6.0_Unity_Plan_Inputs/verdict_structure.md` §2.1, §4, §6 (the assembly graph), §8 steps 4-6;
+  - `redteam.md` §3 P3 and §4;
+  - `.clinerules` in full;
+  - the M0b record in `proj_guides/__night_diary.md` ("M0b merged"), and `proj_guides/_6.2_M0b_Move_Map/checks.md` (the relative USS path lesson: USS urls are absolute `/Assets/...`).
 
-**Closing and reopening Unity is part of this round:** the developer is away and asked the work not to stop.
-1. Make sure no test is running, then quit Unity cleanly through the Unity MCP: `execute_code` with `UnityEditor.EditorApplication.Exit(0)`, after saving nothing.
-2. Wait until no `Unity.exe` runs and `TileStories/Temp/UnityLockfile` is gone.
-3. After the moves, relaunch Unity with the same command line it had:
-   `"C:\Program Files\Unity\Hub\Editor\6000.3.19f1\Editor\Unity.exe" -projectPath C:\Users\franc\Desktop\TileStories\TileStories`, detached.
-4. Wait for the MCP to reconnect: the resource `mcpforunity://instances`, then `mcpforunity://editor/state` until `ready_for_tools` and not compiling. The first open reimports about 1,000 assets, so allow a long wait.
-5. If Unity does not reopen or the MCP does not reconnect within 30 min, stop and report. Do not loop.
+### Build
+1. **Runtime asmdefs for the domains that exist today:**
+   - `TileStories.Services.Ui`, `TileStories.Data` (`Wall/Runtime/Data` plus an `.asmref` from every domain's `Runtime/Data`), `TileStories.Wall`, `TileStories.Find`, `TileStories.Card`;
+   - references exactly as `verdict_structure.md` §6's levels;
+   - `TileStories.Editor` and the test assemblies keep their names, fed by `.asmref` from each domain's `Editor/`, `Tests/` and `Dev/`. Test names stay identical.
+2. **Cut the real upward edges:**
+   - about 30 files, listed in `verdict_structure.md` §1 and §8 step 2;
+   - each through a registry or a typed event owned by the lower domain, never a shim;
+   - an edge the block cannot cut cleanly goes on a reasoned allow-list and is reported.
+3. **Namespaces `TileStories.<Domain>` and `TileStories.Data`:**
+   - test namespaces stay;
+   - the Time domain, when born, is `TileStories.WallTime`, never `TileStories.Time`.
+4. **The `WallSession` split** (763 lines):
+   - wall loading stays in Wall;
+   - the search index goes to Find's host;
+   - the card's settings go to Card;
+   - the demo spawners attach through a dev hook on the session's lifecycle events.
+5. **The guards, each with an allow-list that can only shrink:**
+   - `AssemblyLevelTests`: every asmdef against the level table;
+   - `RenderTargetGuardTests`: today's `UiRenderTargetGuardTests` generalised to every domain;
+   - `RulePurityTests`: `*Rule` files touch no `MonoBehaviour`, `GameObject` or `UIElements`;
+   - `DataInertTests`: `Data/` names only `Data/` and Services.
+6. **Line endings:**
+   - Some `.cs` test files were committed with CRLF. They show as modified after every checkout, because the root `.gitattributes` says `*.cs text`.
+   - Find them with `git ls-files --eol TileStories | grep -E "i/(crlf|mixed)"` (5 today: 4 in `Card/Tests/EditMode`, 1 in `PoiEditor/Tests/EditMode`).
+   - Normalise them on the branch with `git add --renormalize <paths>`. Change no content.
+   - List them in the report.
+7. **Docs:**
+   - `10-structure.md` rewritten in place: §1.2, §1.4, §1.5 and §4 with the approved rules (domain-first; views inside the domain by render target; the assemblies);
+   - the `40-testing.md` assembly line.
 
-### Build (the README's steps)
-1. **Phase 1:**
-   - `python move.py --dry-run`, then `python move.py` (Unity closed): the moves with their `.meta`, the folders, the `.asmref` files, the 6 USS paths.
-   - Then reopen Unity, reimport and compile.
-   - Check: 0 `error CS`; no missing-script warning in any scene or prefab (load each scene once through MCP); `Resources.Load` paths unchanged.
-2. **The small path edits of checks.md §2.4,** then compile.
-3. **Phase 2:** close Unity, `python move.py --dry-run --phase asmdefs`, then `python move.py --phase asmdefs` (the Services and DevTools asmdefs), reopen Unity and compile.
-4. **Docs:** `10-structure.md` rewritten in place for the moved tree (a one-line description per folder and file, ASCII). Update `_Test_Suite_*` paths.
-
-### Tests (gates)
-- **EditMode in full:** identical names to M0's final list (2232), no failures beyond M0's.
-- **CORE:** green.
-- **FULL PlayMode:** identical names, minus the quarantined, green. It runs unattended, with memory over 3 GB (check first, wait if under).
-- **The Android build does not run this round:** the device check is Thursday's session.
+### Tests
+- **After each step:** compile clean, then EditMode in full.
+- **Gates:**
+  - EditMode in full with the same names as M0b's, plus the new guards;
+  - CORE green;
+  - FULL PlayMode green with identical names, minus the quarantined. It runs unattended, with memory over 3 GB.
 
 **Out:**
-- namespaces, new asmdefs beyond the two, the `WallSession` split, the guards (M0c);
 - the data split (M1);
-- git writes beyond the moves that `move.py` makes with `git mv` (allowed, on the branch only).
-- No commits: the Architect commits on the branch.
+- new domains;
+- the Editor's part registry (M1);
+- any look or behaviour change;
+- git writes beyond `git add --renormalize` and `git mv` on this branch. No commits: the Architect commits on the branch.
+- **Never `git checkout` another branch or commit while Unity is open.**
+
+**Unity rules:**
+- **Drive Unity only through the Unity MCP** (instance `TileStories@d41388e4a2b2ebd4`).
+- **Running tests:**
+  - Run them with `run_tests`, then wait for `[TestRun] ended` in `%LOCALAPPDATA%\Unity\Editor\Editor.log`.
+  - Do not poll `get_test_job` during a run.
+  - The full results are in `%USERPROFILE%\AppData\LocalLow\DefaultCompany\TileStories\TestResults.xml`. Copy it after each run, because the next run overwrites it.
+  - Never chain `TestRunnerApi` from Editor code.
+- **One heavy run at a time.** Before FULL, check that free memory is over 3 GB, and wait if it is under.
+- **If Unity must restart:**
+  1. Close it with File/Exit through `execute_menu_item`. `execute_code` blocks `EditorApplication.Exit`.
+  2. Relaunch it detached: `"C:\Program Files\Unity\Hub\Editor\6000.3.19f1\Editor\Unity.exe" -projectPath C:\Users\franc\Desktop\TileStories\TileStories`.
+  3. Wait for `mcpforunity://editor/state`. The MCP's auto-start is on.
+- **The M0b reference names** are in `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\m0b\runs\`: `editmode_full_names.txt`, `core_playmode_names.txt` and `full_playmode_names.txt`.
 
 WORKER MODEL: Opus, effort High.
 
 WHAT (acceptance):
-1. **The tree matches `move_map.csv`.**
-2. **The compile is clean.**
-3. **Every scene and prefab loads without a missing script.**
-4. **The test names are identical,** and the gates are green.
-5. **`10-structure.md` is rewritten.**
+1. **The five runtime asmdefs and the Data assembly hold the levels,** and `AssemblyLevelTests` is green.
+2. **The upward edges are cut or allow-listed with reasons.**
+3. **The namespaces are per domain.**
+4. **`WallSession` is split three ways.**
+5. **The four guards are green.**
+6. **The gates are green.**
+7. **The docs are rewritten in place.**
+8. **The CRLF files are renormalised.**
 
 Send ONE final report:
 - what each step changed;
-- the counts;
+- the counts: asmdefs, edges cut, allow-listed edges with reasons, namespaces;
 - the gates with times;
-- anything that did not match the map;
 - the decisions;
 - the questions, each with a recommended option;
 - one commit message.
