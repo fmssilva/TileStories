@@ -58,11 +58,15 @@ function albumItemName(it){return it.kind==="route"?fmt(TXT("stamp_route"),L(it.
 /* a route's, a medal's or a set's stamp (not a place's or a detail's) */
 function albumIsMark(it){return it.kind==="route"||it.kind==="medal"||it.kind==="set"}
 function albumMarkGlyph(it){return it.kind==="route"?"flag":it.kind==="medal"?it.m.icon:"star"}
+/* (round Time, part 3) a medal's own art, by its art key (a medal's home registers it: world/time-loupe.js the Time detective's), drawn
+   once the medal is held; a medal without art shows its glyph. Unity: MedalEntry.Art, a VectorImage */
+var MEDAL_ART={};
+function albumMarkArt(it){return it.kind==="medal"&&it.m.art&&MEDAL_ART[it.m.art]||""}
 /* an item's stamp (components/lists.js Stamp): its tile of the wall once found (a place's shapes, a detail's box), else the empty slot
    with its category's symbol (2.1), or the magnifier for a detail; a route's, a medal's or a set's stamp: its symbol, in the accent once
    held, a silhouette until then */
 function albumStamp(it,size){var got=albumItemGot(it),mark=albumIsMark(it);
-  return compHtml("stamp",{style:got&&!mark?(it.kind==="place"?tapPicture(it.p):tapPicture(null,it.f.home.box)):"",got:got,glyph:mark?albumMarkGlyph(it):"",symbol:it.kind==="place"?wallCat(it.p).symbol:mark?albumMarkGlyph(it):"search",size:size,label:got?albumItemName(it):it.kind==="medal"?L(it.m.hint):TXT("album_not_yet")})}
+  return compHtml("stamp",{style:got&&!mark?(it.kind==="place"?tapPicture(it.p):tapPicture(null,it.f.home.box)):"",got:got,glyph:mark?albumMarkGlyph(it):"",art:albumMarkArt(it),symbol:it.kind==="place"?wallCat(it.p).symbol:mark?albumMarkGlyph(it):"search",size:size,label:got?albumItemName(it):it.kind==="medal"?L(it.m.hint):TXT("album_not_yet")})}
 /* the stamps: each route's (a route walked to its end), each medal's, then each set's section medal */
 function albumStamps(){return D.wall.routes.map(function(r){return{kind:"route",r:r,entry:"route:"+r.id}}).concat((D.wall.medals||[]).map(function(m){return{kind:"medal",m:m,entry:"medal:"+m.id}}),
   albumSets().map(function(x){return{kind:"set",s:x.s,entry:"medal:set:"+x.s.id}}))}

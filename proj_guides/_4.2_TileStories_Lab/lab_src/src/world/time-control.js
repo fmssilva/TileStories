@@ -45,16 +45,21 @@ function tcTickAt(j,n){return tcTrue()?tcFracOf(tcIdx()[j]):j/n}
    under the ruler (ui.tc.era). None for Fun */
 function tcEras(){if(audienceNow()==="fun"||typeof termsOf!=="function")return[];var Y=tcYears(),on=ui.tc&&ui.tc.era;
   return termsOf("era").map(function(e){var lo=Math.max(Y[0],e.from==null?Y[0]:+e.from),hi=Math.min(Y[1],e.to==null?Y[1]:+e.to);if(!(hi>lo))return null;
-    var a=tcFracOf(timeVOf("years",lo)),b=tcFracOf(timeVOf("years",hi)),yrs=Math.round(hi-lo),nm=L(e.name),title=tcEraTitle(e,yrs),sh=eraShort(nm);
-    return{from:a,to:b,label:nm,title:title,yrs:yrs,id:e.id,attrs:' data-tc="era" data-era="'+esc(e.id)+'" data-short="'+esc(sh)+'" data-tiny="'+esc(nm.charAt(0)+".")+'" data-form="full" role="button" tabindex="0" aria-label="'+esc(title)+'" aria-pressed="'+(on===e.id)+'"'}}).filter(Boolean)}
+    var a=tcFracOf(timeVOf("years",lo)),b=tcFracOf(timeVOf("years",hi)),yrs=Math.round(hi-lo),nm=L(e.name),title=tcEraTitle(e,yrs),sh=eraShortOf(e);
+    return{from:a,to:b,label:nm,title:title,yrs:yrs,id:e.id,attrs:' data-tc="era" data-era="'+esc(e.id)+'" data-short="'+esc(sh)+'" data-cut="'+esc(eraShort(nm))+'" data-tiny="'+esc(nm.charAt(0)+".")+'" data-form="full" role="button" tabindex="0" aria-label="'+esc(title)+'" aria-pressed="'+(on===e.id)+'"'}}).filter(Boolean)}
 /* an era's full title: its name, its years ("until 1495" for an open start) and how long it lasted on the ruler */
 function tcEraTitle(e,yrs){return L(e.name)+" · "+(e.from==null?"until ":e.from+"-")+(e.to==null?"":e.to)+" · "+fmt(TXT("tc_era_years"),yrs)}
 /* an era's short form (a fixed rule, the dictionary's way): the name cut after its third or fourth letter, ending on a consonant, and a
    full stop ("Medieval" Med., "Philippine" Phil., "Pombaline" Pomb.); a name of five letters or fewer stays whole */
 function eraShort(nm){nm=String(nm||"");if(nm.length<=5)return nm;var cut=/[aeiouáéíóúâêôãõà]/i.test(nm.charAt(3))?3:4;return nm.slice(0,cut)+"."}
-/* each era's words fitted to its bracket after the draw: the name, else the short form, else the initial (data-form says which) */
+/* an era's short form for the visitor: the author's own Short name (Languages & Terms › eras › Short name, item 214), else the rule's cut */
+function eraShortOf(e){var own=e&&e.short?String(L(e.short)||"").trim():"";return own||eraShort(L(e&&e.name))}
+/* each era's words fitted to its bracket after the draw: the name, else its short form (the author's own, else the rule's cut), else the
+   rule's cut when the author's is longer, else the initial (data-form says which) */
 function tcErasFit(el){el.querySelectorAll('.ts-slider__era[data-era]').forEach(function(r){var m=r.querySelector("em");if(!m)return;var over=function(){return m.scrollWidth>m.clientWidth+0.5};
-  if(over()){m.textContent=r.dataset.short;r.dataset.form="short"}if(over()){m.textContent=r.dataset.tiny;r.dataset.form="tiny"}})}
+  if(over()){m.textContent=r.dataset.short;r.dataset.form="short"}if(over()&&r.dataset.cut!==r.dataset.short){m.textContent=r.dataset.cut;r.dataset.form="cut"}if(over()){m.textContent=r.dataset.tiny;r.dataset.form="tiny"}})}
+/* (round Time, part 3, G1) the cards the timeline sort landed (ui.tc.lands), each a small card on the track at its year, its order */
+function tcLands(T0){return((T0&&T0.lands)||[]).map(function(l){return{at:tcFracOf(timeVOf("years",l.y)),label:l.label,n:l.n}})}
 /* an era tapped: its full title under the ruler (again: it closes) */
 function tcEraTap(id){var T0=ui.tc;if(!T0)return;T0.lastTouch=performance.now();feedback("tap");T0.era=T0.era===id?null:id;emit("tc.era",T0.era);tcDraw();var k=ph.querySelector('.tc [data-era="'+id+'"]');if(k)k.focus()}
 /* the words a tick and the value show: a journey's act its own tick word (P10.9's: c. 1700, 1755, 1758, Today); Fun a stop's own words
@@ -91,7 +96,8 @@ function tcDraw(){var T0=ui.tc;if(!T0)return;var el=ph.querySelector(".tc");if(!
     // true spacing: a tick too close to the last named one keeps its dot (its words in the value when the wall is there)
     if(tcTrue()&&lastAt>=0&&at-lastAt<0.12&&id!==cur)w="";if(w)lastAt=at;return{at:at,label:h0&&tcSameWords(w,h0.label)?"":w,hl:!!h0,icon:fun&&!big&&s&&s.pic?s.pic:""}});
   var eraOn=T0.era&&eras.filter(function(r){return r.id===T0.era})[0];
-  el.innerHTML=compHtml("slider",{v:f,label:"",valueText:word,ticks:ticks,eras:eras,
+  var lands=tcLands(T0);
+  el.innerHTML=compHtml("slider",{v:f,label:"",valueText:word,ticks:ticks,eras:eras,lands:lands,
       bands:hls.map(function(h){return{from:h.from,to:h.to,label:h.label,attrs:' data-tc="hl" data-hl="'+esc(h.id)+'" role="button" tabindex="0" aria-label="'+esc(fmt(TXT("tc_hl_aria"),h.label))+'"'+(Z&&Z.id===h.id?' aria-pressed="true"':' aria-pressed="false"')}}),
       aria:{min:1,max:ids.length,now:Math.round((f*n+1)*100)/100,text:TXT("tc_aria")+", "+word+(at>=0?", "+(at+1)+" / "+ids.length:"")},attrs:' data-tc="v"'+(tcTrue()?' data-spacing="true"':"")}).replace(/(<i class="ts-slider__band"[^>]*><em>[^<]*)(<\/em>)/g,"$1"+tcZoomIn()+"$2")+
     (Z?tcZoomHtml(Z,TS.zoom.v):"")+(eraOn?'<p class="tc__era" role="status">'+esc(eraOn.title)+'</p>':"")+
@@ -183,7 +189,8 @@ function tcZoomRelease(){var Z=timeState().zoom;if(Z&&motionCalm())setZoom(Z.id,
 function tcCrumbDay(cur){return L(cur.day||T("","")).replace(/\s*\d{4}$/,"").replace(/\s+de\s*$/,"")}
 function tcClock(h,v){var hr=zoomHour(h,v);if(hr==null)return"";var a=clockHands(hr),hand=function(cls,deg,len){var r=deg*Math.PI/180;return'<line class="'+cls+'" x1="12" y1="12" x2="'+(12+len*Math.sin(r)).toFixed(2)+'" y2="'+(12-len*Math.cos(r)).toFixed(2)+'"></line>'};
   return'<svg class="tc__clock" viewBox="0 0 24 24" aria-hidden="true" data-hour="'+hr+'"><circle cx="12" cy="12" r="10.5"></circle>'+hand("tc__clock-h",a.h,5.5)+hand("tc__clock-m",a.m,8)+'<circle class="tc__clock-c" cx="12" cy="12" r="1.3"></circle></svg>'}
-function tcMorningStory(h){return h&&h.telling&&audienceNow()!=="fun"&&lengthNow()!=="quick"&&typeof storyOf==="function"&&storyOf("zoom:"+h.id)?"zoom:"+h.id:""}
+/* (round Time, part 3, J3) the zoom's journey the visitor may watch (its audiences and lengths: Classic and Expert at Normal and Deep) */
+function tcMorningStory(h){var m=h&&typeof journeyOfZoom==="function"?journeyOfZoom(h.id,audienceNow(),lengthNow()):null;return m&&storyOf("journey:"+m.id)?"journey:"+m.id:""}
 /* the story's caption (world/story-show.js) while a zoom is open: the clock face and the hour instead of the date (J3) */
 on("st.capTop",function(h,s){var zn=zoomNow();if(!zn||audienceNow()==="fun")return h;var Z=timeState().zoom;return h+'<span class="st-cap__clock">'+tcClock(zn.h,Z.v)+'<b>'+esc(L(zn.stop.at))+'</b></span>'});
 function tcZoomHtml(h,v){var st=h.zoom.stops,n=Math.max(1,st.length-1),za=zoomAt(h,v),cur=st[za.i],fun=audienceNow()==="fun",big=["l","xl"].indexOf(profileNow().text)>=0,

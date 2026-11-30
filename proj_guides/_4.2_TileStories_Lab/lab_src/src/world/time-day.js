@@ -165,7 +165,9 @@ function tdAxisRows(a,b){var H=a.hours||{};return row("Opens",psel(b+".hours.ope
     row(L(x.name)+" · its volume",pslider("D.wall.dateSounds."+i+".vol",0,100,5),"Its loudness (%).",true)}).join("")+
   row("Offer it at the real hour",pseg(b+".realHour",["offer","off"],["Offer","Off"]),"Lit like now: when the visitor's own hour is dusk or night in Lisbon, the guide offers that look once a visit, at a natural pause (never automatic; the Lab clock in the preview bar, The hour, tries any hour). On 1 November (Test › Today is) Expert is offered the earthquake's morning instead, soberly.")}
 function tdStopRows(a,s,sb){var looks=effectNamesOf("time of day"),cur=s.look?dayLookOf(s.look):null;
-  return row("Its look",psel(sb+".look",[["","As painted"]].concat(looks)),"The look the wall takes at this stop (Library › 5.2 › Looks by kind › Time of day looks): a grade on the wall's copy and its painted parts, never a darkened camera. Between two stops the looks blend. "+(cur?"Now: "+cur.name+".":"Now: as painted."))}
+  return row("Its look",psel(sb+".look",[["","As painted"]].concat(looks)),"The look the wall takes at this stop (Library › 5.2 › Looks by kind › Time of day looks): a grade on the wall's copy and its painted parts, never a darkened camera. Between two stops the looks blend. "+(cur?"Now: "+cur.name+".":"Now: as painted."))+
+    // (round Time, part 3, J2) the hour its bells rang: Expert reads it in a show along the day ("Vespers · Dusk")
+    row("Its bell",kWords(s.bell,function(l){return'data-path="'+sb+'.bell.'+l+'" aria-label="'+esc("The bell's hour of "+L(s.name)+" ("+langNameEn(l)+")")+'"'},{kind:"optional"}),"The hour as the churches rang it (Prime, Terce, Vespers, Compline): Expert reads it in the top bar while a show along the day passes this stop (A day in 1700). Empty: the stop's name alone.")}
 /* (80 → 100 %) a time of day look's knob (Library › 5.2 › Looks by kind) shows on the wall at the stop that picks it, the time control open
    on its dial (tdShowLook, editor/looks.js's demo); the look's frame (tdFrame: the painting's reference colours as that look draws them,
    dayPixel) is part of the phone's signature, so the self-test sees each grade's value change the wall (the canvas is not in the DOM) */
@@ -176,4 +178,10 @@ var TD_REF=[[244,240,228],[30,55,130],[190,150,80],[150,180,220],[70,100,150]];
 function tdFrame(){return effectNamesOf("time of day").map(function(n){var d=dayLookOf(n[0]);return n[0]+":"+TD_REF.map(function(p){return dayPixel(p,d,1).join(",")}).join("/")+"|"+[d.glows||0,d.mist||0,d.stars?1:0,d.patch?d.patch.media:""].join(",")}).join(";")}
 /* (Time, part 2) the venue's hours' rows: their demo the real hour's offer with its line (Lit like now) */
 rowDemos(function(key){if(/^D\.wall\.time\.axes\.\d+\.hours\./.test(key))return{wall:true,wait:0,act:function(){if(ui.tc)tcHide();tdOfferShow({kind:"hour",stop:"dusk",line:"tm_offer_dusk"})},ring:".td-offer"}});
+/* (round Time, part 3) the year's sounds' rows (13 June, Christmas: its sound, its volume): their demo the phone on the wall on that date
+   (Test › Today is), the date's bed playing over the wall (its caption with the captions on); the date's loudness (its volume and its
+   record's own gain, world/sound-walk.js) is part of the phone's signature, so the self-test hears a change of sound or volume */
+rowDemos(function(key){var m=/^D\.wall\.dateSounds\.(\d+)\./.exec(key);if(m)return{wall:true,wait:0,act:function(){var x=(D.wall.dateSounds||[])[+m[1]];if(!x)return;if(ui.tc)tcHide();
+  LAB.gdToday=gdTodayISO().slice(0,5)+x.md;goScreen("main",{stop:"closed"});renderPhone(false);if(typeof swTick==="function")swTick()},ring:".sw-cap|.mainc"}});
+on("modelSig.sig",function(h){return sigWant(/D\.wall\.dateSounds\./)?h+"#dates:"+JSON.stringify((D.wall.dateSounds||[]).map(function(x){return[x.md,x.clip&&typeof swRecGain==="function"?Math.round(Math.max(0,Math.min(100,+x.vol||0))*swRecGain(x.clip)):0]})):h});
 on("modelSig.sig",function(h){return sigWant(/D\.effects\.looks|D\.wall\.time\.axes\.\d+\.stops\.\d+\.look/)?h+"#tod:"+tdFrame():h});

@@ -199,7 +199,11 @@ function stFindTick(s,now){var F=s.find;if(!F||F.done||!F.box)return;var t=(now-
 function stFound(s,how){var F=s.find;if(!F||F.done)return;F.done=true;F.how=how;s.find=null;stLog(s,"found",how);s.found=how;feedback("tap");if(F.next)F.next()}
 
 /* ----- the end and Look up ----- */
-function stEnd(s,after,next){var E=s.plan.end;stCap(s,{text:E.line});
+function stEnd(s,after,next){var E=s.plan.end;
+  // (round Time, part 3, J3) the quiet (no words, the wall as the last beat left it), then the line as the wall reaches its stop
+  if(E.kind==="quiet"){stCap(s,{text:""});stLog(s,"quiet",STORY_RULES.quiet_s+" s");clearTimeout(s.quietT);s.quietT=setTimeout(function(){if(G.story!==s)return;if(E.when){var w=storyBeatWhen({when:E.when});if(w)stWhen(s,w)}stLog(s,"after the quiet",E.line);
+    stCap(s,{text:E.line});stSay(s,E.line,after)},STORY_RULES.quiet_s*1000);return}
+  stCap(s,{text:E.line});
   // round P10.11: a callback finds an earlier beat's thing again (S5: Tomé's ship on the river), then Fun tells it back
   if(E.kind==="callback"){var tell=function(){if(G.story!==s)return;if(E.tell){stCap(s,{text:E.tell});stSay(s,E.tell,after)}else after()};
     stSay(s,E.line,function(){if(G.story!==s)return;if(!E.find){tell();return}stFind(s,{id:"end",find:{part:"end",hint:s.sto.end&&s.sto.end.hint},where:E.find},tell,E.line)});return}

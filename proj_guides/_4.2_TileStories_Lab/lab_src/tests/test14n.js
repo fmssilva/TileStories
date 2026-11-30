@@ -36,6 +36,8 @@ load('world/time-plan.js', s => {
   s = mut('when', s, 'function whenFits(tag,TS){', 'function whenFits(tag,TS){return true;', 'every tag fitting');
   return s });
 load('world/geo-osm-lab.js'); load('world/geo-plan.js'); load('world/story-plan.js');
+// round Time, part 3: the morning's journey (J3) lives in world/time-play-plan.js (a stale expectation updated: its home moved)
+load('world/time-play-plan.js');
 const R = src => vm.runInContext(src, cx), J = src => JSON.parse(vm.runInContext('JSON.stringify(' + src + ')', cx));
 R('timeState()');
 
@@ -45,9 +47,11 @@ ok('[zoom] the zoom\'s hours: 09:30, 09:40, 10:20, noon and 09:00 the next day; 
   hours.join() === '9.5,9.667,10.333,12,33' && Math.abs(mid - 9.583) < 0.002 && h1 === 9.667 && hands.h === 290 && Math.abs(hands.m - 240) < 0.2, { hours, mid, h1, hands });
 const zt = J('(function(){var tag={zoom:"hl_quake",stops:["z_morning"]},o=[];o.push(whenFits(tag,{years:4,day:1,zoom:null}));o.push(whenFits(tag,{years:4,day:1,zoom:{id:"hl_quake",v:0}}));o.push(whenFits(tag,{years:4,day:1,zoom:{id:"hl_quake",v:1}}));return o})()');
 ok('[zoom] a zoom tag fits only while its zoom is open at one of its stops (closed no, 09:30 yes, 09:40 no)', zt.join() === 'false,true,false', zt);
-const tell = J('(function(){var s=storyOf("zoom:hl_quake"),p=storyPlan(s,{len:"classic",aud:"expert",lang:"en"});return{home:s&&s.home,kind:s&&s.kind,beats:s?s.beats.map(function(b){return storyBeatWhen(b,s).zoom.stop}):[],n:p.beats.length,quick:storyPlan(s,{len:"quick",aud:"expert",lang:"en"}).beats.length,problems:storyProblems([s]),listed:storyList().some(function(x){return x&&x.id==="zoom:hl_quake"})}})()');
-ok('[zoom] J3: the morning\'s telling is a History story of the zoom, its beats the zoom\'s five hours in order, Quick shorter, no problems, never in the stories\' list (reached from its zoom only)',
-  tell.home === 'zoom' && tell.kind === 'history' && tell.beats.join() === 'z_morning,z_shock,z_wave,z_fire,z_after' && tell.n === 5 && tell.quick < 5 && tell.problems.length === 0 && !tell.listed, tell);
+// round Time, part 3 (item 214's brief, J3): the morning's telling became a 6.3 journey over the zoom ("journey:morning_1755"), its beats
+// the zoom's hours, its end the quiet and the rebuilding line; the highlight keeps no telling (a stale expectation updated)
+const tell = J('(function(){var s=storyOf("journey:morning_1755"),p=storyPlan(s,{len:"classic",aud:"expert",lang:"en"});return{home:s&&s.home,kind:s&&s.kind,beats:s?s.beats.map(function(b){return storyBeatWhen(b,s).zoom.stop}):[],n:p.beats.length,quick:storyPlan(s,{len:"quick",aud:"expert",lang:"en"}).beats.length,problems:storyProblems([s]),listed:storyList().some(function(x){return x&&x.id==="journey:morning_1755"}),old:storyOf("zoom:hl_quake")}})()');
+ok('[zoom] J3: the morning is a History journey of the zoom (6.3), its beats the zoom\'s five hours in order, Quick shorter, no problems, never in the stories\' list (reached from its zoom only); no "zoom:" story left',
+  tell.home === 'journey' && tell.kind === 'history' && tell.beats.join() === 'z_morning,z_shock,z_wave,z_fire,z_after' && tell.n === 5 && tell.quick < 5 && tell.problems.length === 0 && !tell.listed && tell.old === null, tell);
 
 // ---------- [day] ----------
 const day = J('(function(){var A=axisOf("day");return{stops:A.stops.map(function(s){return s.id+":"+(s.look||"")}),home:A.home,b:dayBlend(2.5),m:dayBlend(1)}})()');

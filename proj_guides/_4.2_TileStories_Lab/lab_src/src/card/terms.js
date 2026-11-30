@@ -35,7 +35,7 @@ D.wall.terms=[{id:"t1",words:"Torreão, corner tower, torre de canto",def:T("The
  {id:"st_mannerist",kind:"style",name:T("Mannerist","Maneirista"),words:"Mannerist, maneirista"},
  {id:"st_baroque",kind:"style",name:T("Baroque","Barroco"),words:"baroque, barroco, barroca"},
  {id:"er_medieval",kind:"era",name:T("Medieval","Medieval"),to:1495},
- {id:"er_manueline",kind:"era",name:T("Manueline","Manuelino"),from:1495,to:1580},
+ {id:"er_manueline",kind:"era",name:T("Manueline","Manuelino"),short:T("Manu.","Manu."),from:1495,to:1580},
  {id:"er_philippine",kind:"era",name:T("Philippine","Filipino"),from:1580,to:1640},
  {id:"er_baroque",kind:"era",name:T("Baroque","Barroco"),from:1640,to:1755},
  {id:"er_pombaline",kind:"era",name:T("Pombaline","Pombalino"),from:1755},

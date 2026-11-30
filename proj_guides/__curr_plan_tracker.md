@@ -1,58 +1,60 @@
-# Plan tracker: Lab round 80 → 100 % · Time, part 2 (calls 178, 208, 210, 211; `_4.11` §8.2)
+# Plan tracker: Lab round 80 → 100 % · Time, part 3 (calls 178, 211, 213, 214; `_4.11` §8.2)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- 80 → 100 % · Time, part 2". Scratch: `...scratchpad\t100b\` (print
-`t100b\cap\time100b.png`; outputs `t100b\out\`). One heavy run at a time (the `HEAVY_RUNNING` lock; stop a batch by killing its
-process tree). No git writes. 8642 stays up (8644 not running). Do not touch `__cond.md`, `IPCE/`, `___todo.md`, `__night_diary.md`.
-Media $0 (public domain / CC0 only, 1-2 drafts, the record names source and licence). No size or performance work, no Unity code.
-Order: 0, 1, 2, 3, then the reruns. If long: finish 0 and 1, hand off 2 here.
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- 80 → 100 % · Time, part 3". Scratch: `...scratchpad\t100c\` (print
+`t100c\cap\time100c.png`; outputs `t100c\out\`). One heavy run at a time (the `HEAVY_RUNNING` lock; stop a batch by killing its
+process tree). No git writes. 8642 stays up (stop 8644 by its port's process). Do not touch `__cond.md`, `IPCE/`, `___todo.md`,
+`__night_diary.md`. Media $0 (public domain / CC0 only, 1-2 drafts, the record names source and licence). No size or performance
+work, no Unity code. Order: 0, 1, 2, 3, 4, then the reruns. If long: finish 0 and 1, hand off 2 and 3 here.
 
-## Handoff carried from the previous round (80 → 100 % · The wall and Time)
-- (3) Fun's lever and the Expert's date said aloud as a tour step moves time: the lead-in belongs in the step's voiced line (the
-  tour's words, its read-along and its rendered clip), pinned by the tour's word tests. -> this round's 0c.
-- (4) the zoom and the day -> this round's 1. (5) play through time -> this round's 2.
+## Handoff carried from the previous round (80 → 100 % · Time, part 2)
+- (1c) S1's dawn birds and the night watchman: no CC0 / public-domain recording on Commons; Freesound needs an account (the
+  developer's call). Stays listed.
+- (1e) G1's fly-back as marks, (1f) J3 as a 6.3 journey -> this round's 2.
+- (2a-2d) the loupe, What changed, A day in 1700, M1 -> this round's 1.
+- An era's short name -> decided (item 214): an optional author row -> this round's 0.
 - (Unity) the gaiola at 1758 (its Blender model), the eyewitness quotes (the historian), night's whole wall and the shader floor, the
   massing's parallax, the caption beside its target: as listed in `_4.11` §8.1, §8.2.
 
 ## Steps
-- [x] 0a Expert's eras over the ruler: their own row, tall enough for their words; narrow eras a short form (full title on tap);
-  no highlight label over them; Text L included (print before / after, M and L)
-- [x] 0b no wall label (a model's chip) over an open control: the time panel, the city bar, the loupe, the dial (print before / after)
-- [x] 0c Fun's lever and Expert's date said aloud as a tour step moves time: lead-in lines EN + PT, the tour's word tests
-- [x] 1a the zoom's own pictures (Le Bas, public domain, 1-2 drafts), a use tagged to a zoom hour
-- [x] 1b Lit like now: the sunset's minute (Expert), the museum's opening hours
-- [~] 1c S1's beds (13 June and Christmas done; dawn birds and the night watchman: no CC0 source found, To 100 %): dawn birds, a night watchman; 13 June and Christmas (CC0 library sounds only)
-- [x] 1d Before and After's Two stops: the other stops show the place's tiles
-- [ ] 1e G1's fly-back (handed off: To 100 %): the cards land on the track as marks
-- [ ] 1f J3 as a 6.3 journey (handed off: To 100 %), a rebuilding line after the quiet (eyewitness quotes stay listed)
-- [ ] 2a (handed off) the loupe: Expert's How we know per change, the edge arrow, a fade-in, the glass in a scene or a story
-- [ ] 2b (handed off) What changed: Expert's change list per region, the Time detective stamp's art ($0 draft)
-- [ ] 2c (handed off) A day in 1700: the bells' hour names (Expert), Fun's guide waking the city, its 6.3 row
-- [ ] 2d (handed off) M1: the sink a cut, the rise follows the replay (the gaiola stays listed)
-- [x] 3 anything red that 0-2 touch: test9t's [card words] (the lead-in left out of atCheck) and the recap quoting the lead-in (svWordsOf), fixed
-- [x] new test tests/test15a.js green twice (14 checks), MUTATE=1 red on its 8 named checks; reruns (each alone, under the lock): test14z, 14y, 14x, 14g, 13z, 10x, 10y, 14o, 14k, 12p green; test9t, 11s, 11w, 11z, 12b red only as in tests_baseline.json; test9x red only by the 4 new step lines awaiting render: the touched files' feature tests, test14z, 14y, 14x, 14g, 13z, 10x, 10y, 9x
-- [x] print t100b/cap/time100b.png
-- [x] docs: PROTOTYPE_STRUCTURE, tests/README, EDITOR_INDEX 2.32.0, `_4.11` ticks, merge plan 212
+- [x] plan: read the rules, the maps, the code; build at 0 (t100c/build0.txt)
+- [x] 0 eras' optional Short name row (Languages & Terms › eras), today's rule its fallback; test15a follows ([short], green)
+- [x] 1a the loupe (test15b [loupe]): Expert's How we know per change, the edge arrow, a fade-in, the glass inside a scene or a story
+- [x] 1b What changed (test15b [loupe], [stamp]): Expert's change list per region, the Time detective stamp's art ($0 SVG draft)
+- [x] 1c A day in 1700 (test15b [day]): the bells' hour names (Expert), Fun's guide waking the city, its 6.3 row "Along: the day is data"
+- [x] 1d M1 (test15b [m1]; the sink a reverse rise, Calm a fade, RM a cut): the sink a cut, the rise follows the replay (the gaiola at 1758 stays listed)
+- [x] 2a G1's (test15b [g1]) fly-back: the cards land on the ruler's track as marks
+- [x] 2b J3 (test15b [j3]; test14n's stale expectation updated) as a 6.3 journey, a rebuilding line after the quiet (eyewitness quotes stay listed)
+- [x] 3 the date-sound (test15b [dates]) rows' demos (13 June, Christmas: sound and volume) for the self-test
+- [x] 4 anything red that 0-3 touch: test14n (J3's journey), tm_zoom's story id, test9x [name] (the coverage label "Azu conducts" → "the guide conducts")
+- [x] tests (each alone, under the lock; log t100c/out/reruns.log): test15b, 15a, 14u, 14o, 14z, 14y, 14x, 14g, 13z, 10x, 10y, 10v, 10w, 14n, 14t green; test9x red only by the 8 lines awaiting render (EN+PT); self-test places bad=582 / exp bad=13 (none of this round's rows, all pre-existing), words bad=0; mutations: test15b's nine, test15a's short red. Was: of touched files (each alone), test15a, 14z, 14y, 14x, 14g, 13z, 10x, 10y, 9x
+- [x] print t100c/cap/time100c.png
+- [x] docs: PROTOTYPE_STRUCTURE, tests/README, EDITOR_INDEX 2.33.0, `_4.11` ticks, merge plan 215
 
 ## Notes
-- Build at 0 at the start (t100b/build0.txt) and after each sub-step (t100b/build8.txt).
-- 0a: `tcEras` + `eraShort` + `tcErasFit` + `tcEraTap` (world/time-control.js), the era row's CSS (components/controls.css, world/time-control.css).
-- 0b: `whControlsUnder` (world/wall-hosts.js) in `whLabelSpot` and `modelLabelSpot` (media/model.js); labels re-placed on tc/tl/ml open-close.
-- 0c: `atSteps.out` pipe (guide/autotour.js), `sowLead` / `sowDateSaid` (world/step-onwall.js), words at_time_lever_back/_on, at_time_back/_on, at_time_at.
-- 1a: records lebas_patriarchal_tower / _square (assets/lebas_1757_*.jpg), zoom stops' `pic`, `tcZoomPic`, rows "<hour> · its picture";
-  a use's "At a zoom's moment" (world/time-wall.js twlWhenParts/Part/Put). tcHide fixed (an orphan panel when a zoom was open).
-- 1b: `sunsetMin`, `hhmm`, `venueOpen` (world/time-plan.js), Day axis `hours`, `tdOfferSub` (world/time-day.js), rows Opens / Closes.
-- 1c: `D.wall.dateSounds`, `swDateSound` (world/sound-walk.js), sfx/time/*.mp3 (Commons PD / CC0), rows "<date> · its sound / volume".
-- 1d: `compareNow`, `nowTiles` (media/compare.js).
+- 0: `eraShortOf` (world/time-control.js: the author's `t.short`, else `eraShort`), the fit ladder name → own short → the rule's cut →
+  initial (`tcErasFit`, data-cut); row Languages & Terms › Eras › an era › Short name (editor/words-tab.js, `data-ftshort`, kind inherit,
+  placeholder the rule's cut); the Lab's Manueline "Manu."; the open ruler redraws after a term edit.
+- 1a/1b: `loupeArrow`, `changesOfSection` (world/time-play-plan.js, pure); `tlHow`, `tlLeft`, `tlArrow`, `tlList`, `tlListDraw`
+  (world/time-loupe.js); the glass stays inside a scene / a wall story (closes only for a film); `.tlp--in` fade, `.tlp__arrow`,
+  `.tlp-list` (time-loupe.css); `MEDAL_ART` + `albumMarkArt` (screen/album.js), the stamp's `art` prop (components/lists.js, .css);
+  words tl_list_head, tl_list_stayed, tl_how_gone, tl_how_gone_card, tl_how_built, tl_how_stayed, tl_arrow_aria (screen words).
+- 1c: Day stops' `bell` (world/time-plan.js), `dayKnots` + day1700.day shares (world/time-play-plan.js), `jnBellNow` + ws.topLabel,
+  Fun's wake (`JN.wake`, azMood big, beat `dy_wake`) (world/time-journey.js); rows 3.1 › Time › The day › a stop › Its bell
+  (world/time-day.js), 6.3 › the show › Along, each Day stop's share and Quick's, a part's At (hour), a still's hour (world/wall-show.js).
+- 1d: `MODEL_SINK`, `modelWallSinking` (media/model.js); time-journey places the models as the years cross.
+- 2a: the slider's `lands` prop (components/controls.js, .css `.ts-slider__land`), `tcLands` (world/time-control.js), sort.landed pushes
+  `ui.tc.lands` (world/wall-sort.js).
+- 2b: journey `morning_1755` (world/time-play-plan.js: zoom stops, story, end), `journeyStops`, `journeyOfZoom`; storyOfJourney's zoom
+  beats and end kind "quiet" (world/story-plan.js STORY_RULES.ends + quiet_s, P.end.when; world/story-show.js stEnd); the highlight's
+  telling removed (world/time-plan.js), `storyOfZoom` and the "zoom:" prefix gone; tcMorningStory finds the journey; jnRows zoom-aware;
+  words jn_morning_* (the same texts: their recordings keep) + jn_morning_rebuild (new); time-day-scenes tm_zoom expects the journey.
+- 3: rowDemos + modelSig "#dates" for D.wall.dateSounds (world/time-day.js).
+- tests: tests/test15b.js (new, ALL PASS), test15a [short] (ALL PASS), test14n (stale J3 updated, ALL PASS), test14t ALL PASS.
 
 ## To 100 %
-This round's items left, with why (the other domains' lists: `proj_guides/_4.11_Unity_Plan_Input.md` §8.3-§8.12).
-- (1c) S1's dawn birds and the night watchman: no CC0 / public-domain recording on Wikimedia Commons (searched: dawn chorus, birdsong,
-  night watchman, town crier: CC BY-SA only); the next library is Freesound's CC0 filter (an account's download), then a $0 draft.
-- (1e) G1's fly-back landing on the time control's track as marks, (1f) J3 as a 6.3 journey with a rebuilding line after the quiet:
-  not started (the round's budget went to 0, 1a-1d and the reruns; the brief's order: finish 0 and 1, hand off 2).
-- (2a-2d) the loupe (Expert's How we know per change, the edge arrow, the fade-in, the glass in a scene or a story), What changed's
-  change list per region and the Time detective stamp's art, A day in 1700's bells' hour names, Fun's guide waking the city and its 6.3
-  row, M1's sink as a cut and the rise following the replay: not started (handed off, the brief's rule).
-- An author's own short name for an era (today a fixed rule from the name: Med., Phil., Pomb.): a question in the report.
-- (Unity) the gaiola at 1758 (its Blender model), the eyewitness quotes (the historian), night's whole wall and the shader floor, the
-  massing's parallax, the caption beside its target: as listed in `_4.11` §8.1, §8.2.
+- (1c S1) dawn birds and the night watchman: no CC0 / public-domain recording on Commons; Freesound's CC0 needs an account (the
+  developer's call).
+- (1d M1) the gaiola at 1758 (Unity: its Blender model).
+- (2b J3) the eyewitness quotes as How we know (the historian's pick).
+- (Unity) the clear glass's true perspective (a stencil-masked TimePatch), night's whole wall and the shader floor, the massing's
+  parallax, the caption beside its target: as listed in `_4.11` §8.1, §8.2.

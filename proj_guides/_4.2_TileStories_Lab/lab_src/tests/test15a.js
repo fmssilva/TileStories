@@ -12,11 +12,15 @@
 //          sunset's minute and the hours, Fun's says neither;
 // [date]   the year's sounds: 13 June the fireworks, 25 December the bells, another day none; the walk's tick plays the date's bed;
 // [stops]  Before and After's Two stops: a Now stop with no picture of its own (the 1580s) shows the place's tiles, Today its picture.
-// MUTATE=1 (or a list: eras, label, lead, zpic, stops): no fit pass; no control check; no lead-in; no zoom picture; Now's old fallback.
+// [short]  (round Time, part 3, item 214) an era's own Short name: Manueline's "Manu." at text M, the rule's "Man." at L (the ladder: name,
+//          its own short, the rule's cut, the initial); typed in Languages & Terms › Eras › Medieval › Short name (real keys) the ruler
+//          reads it, emptied the rule's "Med." again.
+// MUTATE=1 (or a list: eras, label, lead, zpic, stops, short): no fit pass; no control check; no lead-in; no zoom picture; Now's old
+// fallback; the author's short name ignored.
 const { chromium, labUrl } = require('./pw');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 1400) : '')); };
-  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['eras', 'label', 'lead', 'zpic', 'stops'] : process.env.MUTATE.split(',')) : [];
+  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['eras', 'label', 'lead', 'zpic', 'stops', 'short'] : process.env.MUTATE.split(',')) : [];
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--autoplay-policy=no-user-gesture-required'] });
   const p = await b.newPage({ viewport: { width: 1500, height: 1000 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -31,6 +35,7 @@ const { chromium, labUrl } = require('./pw');
   if (MUT.includes('lead')) await R('sowLead=function(){return""};""');
   if (MUT.includes('zpic')) await R('tcZoomPic=function(){return""};""');
   if (MUT.includes('stops')) await R('compareNow=function(cfg){return\'<img class="ts-compare__now" alt="" src="\'+mediaSrc(cfg.after||compareStopPic("today"))+\'">\'};""');
+  if (MUT.includes('short')) await R('eraShortOf=function(e){return eraShort(L(e&&e.name))};""');
   MUT.forEach(m => console.log('MUTATION: ' + m));
   const box = 'function bx(e){var r=e.getBoundingClientRect();return{l:r.left,t:r.top,r:r.right,b:r.bottom}}function meet(a,c){return a.l<c.r-0.5&&a.r>c.l+0.5&&a.t<c.b-0.5&&a.b>c.t+0.5}';
 
@@ -48,6 +53,22 @@ const { chromium, labUrl } = require('./pw');
   const t2 = await J('{cap:!!ph.querySelector(".tc__era")}');
   ok('[eras] a real tap on the narrow Philippine era shows its full title (' + t1.cap + '), pressed, the wall\'s time unmoved; a second tap hides it',
     /^Philippine · 1580-1640 · 60 years$/.test(t1.cap) && t1.pressed === 'true' && !t2.cap, { t1, t2 });
+
+  // ---------- [short] (round Time, part 3, item 214: an era's own Short name, the rule its fallback) ----------
+  const eraW = () => J('[].map.call(ph.querySelectorAll(".tc .ts-slider__era"),function(r){var m=r.querySelector("em");return{id:r.dataset.era,w:m.textContent,form:r.dataset.form,cut:m.scrollWidth>m.clientWidth+0.5}})');
+  const pick = (a, id) => a.filter(x => x.id === id)[0] || {};
+  await R(base + ';tcShow({host:"menu"});""'); await W(500); const sm = await eraW();
+  await R(base + ';P.profile.text="l";emit("profileChanged","text");renderPhone(false);tcShow({host:"menu"});""'); await W(500); const sl = await eraW();
+  ok('[short] the Manueline era\'s own Short name "Manu." at text M (' + pick(sm, 'er_manueline').w + '); at text L, where it does not fit, the rule\'s cut "Man." (' + pick(sl, 'er_manueline').w + '), never the initial first',
+    pick(sm, 'er_manueline').w === 'Manu.' && pick(sm, 'er_manueline').form === 'short' && pick(sl, 'er_manueline').w === 'Man.' && pick(sl, 'er_manueline').form === 'cut' && !pick(sl, 'er_manueline').cut, { sm, sl });
+  await R(base + ';ui.tab="words";ui.level=9;ui.op["w2"]=true;ui.op["fterm:er_medieval"]=true;renderAll(false);""'); await W(600);
+  const fMed = p.locator('#ed input[data-ftshort$="|en"][aria-label*="er_medieval"]').first();
+  const ph0 = await fMed.getAttribute('placeholder');
+  await fMed.scrollIntoViewIfNeeded(); await fMed.click(); await fMed.pressSequentially('Mdv.', { delay: 30 }); await W(900); const sTyped = await eraW();
+  await fMed.fill(''); await fMed.dispatchEvent('input'); await W(900); const sClear = await eraW();
+  ok('[short] Languages & Terms › Eras › Medieval › Short name (placeholder "' + ph0 + '"): typed "Mdv." the open ruler reads it (' + pick(sTyped, 'er_medieval').w + '); emptied, the rule\'s "Med." again (' + pick(sClear, 'er_medieval').w + ')',
+    ph0 === 'Med. (by the rule)' && pick(sTyped, 'er_medieval').w === 'Mdv.' && pick(sClear, 'er_medieval').w === 'Med.', { ph0, sTyped, sClear });
+  await R(base); await W(300);
 
   // ---------- [label] ----------
   const lab = async () => J('(function(){' + box + ';var L=ph.querySelector(".ts-model-wall__label .ts-recon,.wh-label .ts-recon");if(!L)return{none:true};var vis=getComputedStyle(L).visibility!=="hidden"&&getComputedStyle(L.parentElement).visibility!=="hidden";' +

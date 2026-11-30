@@ -33,7 +33,7 @@ componentDef("switch",{name:"Switch",family:"controls",cls:"ts-switch",unity:"a 
 /* ----- Slider: a track, its fill and a 28 knob; marks (F8) ----- */
 componentDef("slider",{name:"Slider",family:"controls",cls:"ts-slider",unity:"AudioScrubber lifted into Components/ (the marks: the end words and the pin as children of the track)",
   options:[{key:"value",label:"Its value",values:["shown","hidden"],labels:["Shown","Hidden"],def:"shown",help:"The value in words above the track's end, as it moves."}],
-  props:[["value","0-1"],["marks","the ends' words and a pin (F8)"],["words","what it sets (its label)"],["ticks","named marks along the track (round P10.7d: the time control's Quick, Normal and Deep)"],
+  props:[["value","0-1"],["marks","the ends' words and a pin (F8)"],["lands","round Time, part 3 (_4.8 G1): cards landed on the track, each a small card at its year with its order (the timeline sort's fly-back)"],["words","what it sets (its label)"],["ticks","named marks along the track (round P10.7d: the time control's Quick, Normal and Deep)"],
     ["steps","a slider of whole steps: its screen reader's numbers and the words it says (aria-valuetext)"],
     ["bands","highlights along the track (round B2, call 184 c: the time control's events, in --ts-time-highlight): from, to 0-1, the host's hooks"],
     ["eras","quiet spans above the track, in a row of their own tall enough for their words (80 → 100 %: Expert's eras on the time control): from, to 0-1, label, title, the host's hooks"],
@@ -45,6 +45,7 @@ componentDef("slider",{name:"Slider",family:"controls",cls:"ts-slider",unity:"Au
         '<i class="ts-slider__fill" style="width:'+pc+'"></i>'+(m?'<i class="ts-slider__pin" style="left:'+Math.round(m.pin*100)+'%"><em>'+esc(m.pinLabel)+'</em></i>':"")+
         (p.eras||[]).map(function(r){return'<i class="ts-slider__era" style="left:'+Math.round(r.from*1000)/10+'%;width:'+Math.round((r.to-r.from)*1000)/10+'%"'+(r.title?' title="'+esc(r.title)+'"':"")+(r.attrs||"")+'>'+(r.label?'<em>'+esc(r.label)+'</em>':"")+'</i>'}).join("")+
         (p.bands||[]).map(function(b){return'<i class="ts-slider__band" style="left:'+Math.round(b.from*1000)/10+'%;width:'+Math.round((b.to-b.from)*1000)/10+'%"'+(b.attrs||"")+'>'+(b.label?'<em>'+esc(b.label)+'</em>':"")+'</i>'}).join("")+
+        (p.lands||[]).map(function(l){return'<i class="ts-slider__land" style="left:'+Math.round(l.at*1000)/10+'%" role="img" aria-label="'+esc(l.label)+'" title="'+esc(l.label)+'"><em>'+esc(String(l.n))+'</em></i>'}).join("")+
         (p.ticks||[]).map(function(t){return'<i class="ts-slider__tick'+(t.hl?" ts-slider__tick--hl":"")+(t.at<=0.001?" ts-slider__tick--start":t.at>=0.999?" ts-slider__tick--end":"")+(t.icon?" ts-slider__tick--pic":"")+'" style="left:'+Math.round(t.at*1000)/10+'%"><em>'+(t.icon?uiIcon(t.icon):"")+esc(t.label)+'</em></i>'}).join("")+'<i class="ts-slider__thumb" style="left:'+pc+'"></i></div>'+
       (m?'<div class="ts-slider__ends"><span>'+esc(m.from)+'</span><span>'+esc(m.to)+'</span></div>':"")+'</div>'},
   kit:function(){var v=ui.kit.slide,year=Math.round(1500+v*400);

@@ -75,3 +75,10 @@
 .ts-slider__tick--hl{background:var(--ts-time-highlight)}
 .ts-slider__tick--hl em{color:var(--ts-time-highlight-text)}
 .ts-slider__ends{display:flex;justify-content:space-between;font:400 var(--ts-size-caption)/1 var(--ts-font-body);color:var(--ts-ink-2)}
+/* round Time, part 3 (_4.8 G1): a card landed on the track (the timeline sort's fly-back): a small card standing on the track at its
+   year, its order in the accent. No drop-in of its own: the control redraws through the sweep, and the card's own flight to the wall is
+   the motion */
+.ts-slider__land{position:absolute;bottom:calc(50% + var(--ts-space-1));z-index:1;box-sizing:border-box;display:grid;place-items:center;min-width:calc(var(--ts-space-4) + var(--ts-space-1));
+  height:calc(var(--ts-space-4) + var(--ts-space-2));translate:-50% 0;border-radius:var(--ts-radius-s);background:var(--ts-accent);color:var(--ts-on-accent);
+  box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-surface);pointer-events:none}
+.ts-slider__land em{font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);font-style:normal}

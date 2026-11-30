@@ -143,6 +143,13 @@ function modelWallBoxes(){if(!(worldOn()&&ui.view==="main"&&ui.stop!=="full"))re
   var h=(+((w.u.placement||{}).height_cm)||40)*modelWallCm()*(MODEL_WALLZOOM[w.p.id]||1);return{id:"m3d:"+w.p.id,box:{x:w.p.pos.x-h/2,y:w.p.pos.y-h-lift,w:h,h:h+lift}}})}
 /* the rise, per place: {form, t0, d, how: "rise" | "fade" | "none"} once the wall has shown it this visit */
 var MODEL_RISE={};
+/* (round Time, part 3, M1) the sink, per place: {t0, d, how} while a model steps down with its place (the years swept past its Lost year):
+   its rise played backwards into the tiles (Calm: a fade out; Reduce Motion, or a still model: a cut, no sink at all) */
+var MODEL_SINK={};
+function modelWallSinking(placeId,m){var SK=MODEL_SINK[placeId];if(SK)return(performance.now()-SK.t0)/1000<SK.d?SK:null;
+  // Reduce Motion: a cut (no sink); Calm: a fade out; else the rise's own way backwards
+  var R=MODEL_RISE[placeId],mo=motionNow(),how=!R||mo.reduce?"none":mo.calm?"fade":R.how;if(how==="none"||!ph.querySelector('[data-m3dwall="'+placeId+'"]'))return null;
+  SK=MODEL_SINK[placeId]={t0:performance.now(),d:R.d||+m.w.r.o.rise_s||0,how:how};if(!(SK.d>0)){delete MODEL_SINK[placeId];return null}emit("model.sink",{place:placeId,how:how});return SK}
 function modelWallRise(placeId,m){var R=MODEL_RISE[placeId];if(R)return R;var o=m.w.r.o,form=m.w.r.fx.form,how=form==="still"?"none":o.rise||"none";
   R=MODEL_RISE[placeId]={form:form,how:how,t0:performance.now(),d:how==="none"?0:+o.rise_s||0};emit("model.rise",{place:placeId,how:how,form:form});return R}
 /* each model on the wall: a canvas over the wall at its place (its base on the place's point, its height the use's), drawn; it shows
@@ -152,7 +159,9 @@ function modelWallRise(placeId,m){var R=MODEL_RISE[placeId];if(R)return R;var o=
    content (the AR layer), so the model is under the sheet by draw order */
 function modelWallPlace(){var on=worldOn()&&ui.view==="main"&&ui.stop!=="full",keep={};
   // round B2 (call 184 b): a model follows the wall's time as its place does (before it was built, or once gone, it stands down)
-  if(on)modelWallUses().forEach(function(w){var m=modelWallOf(w.p.id);if(!m||firstAnswer("life.timeWait",{p:w.p,u:w.u}))return;keep[w.p.id]=1;var cv=ph.querySelector('[data-m3dwall="'+w.p.id+'"]');
+  // (round Time, part 3, M1) a model whose place goes sinks into the tiles first (modelWallSinking), then it is gone
+  if(on)modelWallUses().forEach(function(w){var m=modelWallOf(w.p.id);if(!m)return;var gone=!!firstAnswer("life.timeWait",{p:w.p,u:w.u}),sink=gone?modelWallSinking(w.p.id,m):null;
+    if(!gone)delete MODEL_SINK[w.p.id];if(gone&&!sink){delete MODEL_SINK[w.p.id];return}keep[w.p.id]=1;var cv=ph.querySelector('[data-m3dwall="'+w.p.id+'"]');
     if(!cv){cv=document.createElement("canvas");cv.className="ts-model-wall";cv.dataset.m3dwall=w.p.id;cv.setAttribute("aria-hidden","true");ph.insertBefore(cv,scr)}
     cv.dataset.rotate=w.r.o.rotate===false?"off":"on";cv.dataset.zoom=w.r.o.zoom?"on":"off";if(!w.r.o.zoom)delete MODEL_WALLZOOM[w.p.id];
     var s=worldToScreen(w.p.pos.x,w.p.pos.y),g=camGeom(),pl=D.wall.plane,hpx=(+((w.u.placement||{}).height_cm)||40)*modelWallCm()*g.dw/pl.w*(MODEL_WALLZOOM[w.p.id]||1);
@@ -162,7 +171,7 @@ function modelWallPlace(){var on=worldOn()&&ui.view==="main"&&ui.stop!=="full",k
     if(mediaIsRecon(rec)){if(!lb){scr.insertAdjacentHTML("beforebegin",'<div class="ts-model-wall__label" data-m3dlabel="'+w.p.id+'">'+compHtml("recon",{id:rec.id,ai:mediaLabel(rec)==="reconstruction-ai"})+'</div>');lb=ph.querySelector('[data-m3dlabel="'+w.p.id+'"]')}
       var hu=hpx*pl.w/g.dw;modelLabelSpot("m3d:"+w.p.id,lb,{x0:w.p.pos.x-hu/2,y0:w.p.pos.y-hu,x1:w.p.pos.x+hu/2,y1:w.p.pos.y});
       // a model off the screen keeps no label pinned at the screen's edge
-      lb.style.visibility=((WH.labelAt||{})["m3d:"+w.p.id]||{under:[]}).under.length||s.x+hpx/2<0||s.x-hpx/2>ph.offsetWidth||s.y<0||s.y-hpx>ph.offsetHeight?"hidden":""}else if(lb)lb.remove()});
+      lb.style.visibility=sink||((WH.labelAt||{})["m3d:"+w.p.id]||{under:[]}).under.length||s.x+hpx/2<0||s.x-hpx/2>ph.offsetWidth||s.y<0||s.y-hpx>ph.offsetHeight?"hidden":""}else if(lb)lb.remove()});
   ph.querySelectorAll("[data-m3dwall],[data-m3dlabel]").forEach(function(cv){if(!keep[cv.dataset.m3dwall||cv.dataset.m3dlabel])cv.remove()});
   Object.keys(keep).forEach(function(id){modelWallPaint(null,id)})}
 /* the model's Reconstruction label's spot (round P10.0, P9.4's fix): centred over the model's top, in its band, when that covers no
@@ -178,12 +187,15 @@ function modelLabelSpot(id,el,box){var P=worldToScreen((box.x0+box.x1)/2,box.y0)
 /* draw the wall's models (one block's, one place's, or all); the rise runs its frames, then the model stands */
 function modelWallPaint(key,placeId){if(isSelfTest())return;ph.querySelectorAll("[data-m3dwall]").forEach(function(cv){var id=cv.dataset.m3dwall,m=modelWallOf(id);if(!m||placeId&&id!==placeId||key&&m.cfg.key!==key)return;
   var R=modelWallRise(id,m),t=(performance.now()-R.t0)/1000,f=R.how==="rise"?modelRiseAt(t,R.d):1;cv.style.opacity=R.how==="fade"?String(modelRiseAt(t,R.d)):"";R.f=R.how==="fade"?modelRiseAt(t,R.d):f;
-  modelPaint(cv,m.cfg,modelState(m.cfg),{wall:true,rise:R.how==="rise"?f:1}).then(function(){if((R.how==="rise"||R.how==="fade")&&t<R.d)requestAnimationFrame(function(){modelWallPaint(null,id)})}).catch(function(e){MODEL_WHY[m.cfg.key]="the model did not load ("+String(e&&e.message||e)+")"})})}
+  // its sink: the rise backwards (the same curve from its end), then the canvas goes (modelWallPlace)
+  var SK=MODEL_SINK[id],ts=SK?(performance.now()-SK.t0)/1000:0;if(SK){var g=modelRiseAt(Math.max(0,SK.d-ts),SK.d);f=SK.how==="rise"?g:1;cv.style.opacity=SK.how==="fade"?String(g):"";SK.f=g}
+  modelPaint(cv,m.cfg,modelState(m.cfg),{wall:true,rise:(SK?SK.how:R.how)==="rise"?f:1}).then(function(){if(SK){if(ts<SK.d)requestAnimationFrame(function(){modelWallPaint(null,id)});else modelWallPlace();return}
+    if((R.how==="rise"||R.how==="fade")&&t<R.d)requestAnimationFrame(function(){modelWallPaint(null,id)})}).catch(function(e){MODEL_WHY[m.cfg.key]="the model did not load ("+String(e&&e.message||e)+")"})})}
 /* the rise plays again (the Editor's ▶ on its rows; the wall found again) */
 function modelWallReplay(){MODEL_RISE={};modelWallPlace()}
 on("camPaint.after",function(){if(ph.querySelector("[data-m3dwall]"))modelWallPlace()});
 /* the state for the tests and the Editor: each place's model on the wall, its rise and why a host shows its fallback */
-function modelNow(){return{parses:STAGE.parses,renders:STAGE.renders,why:MODEL_WHY,rise:MODEL_RISE,state:MODEL_STATE,wall:modelWallUses().map(function(w){return{place:w.p.id,look:w.u.look,form:w.r.fx.form}})}}
+function modelNow(){return{parses:STAGE.parses,renders:STAGE.renders,why:MODEL_WHY,rise:MODEL_RISE,sink:MODEL_SINK,state:MODEL_STATE,wall:modelWallUses().map(function(w){return{place:w.p.id,look:w.u.look,form:w.r.fx.form}})}}
 
 /* ----- a GLB on a part with its clip (round P9.3, study _4.4 §9.5): the wall slot takes a record and a clip name (the scene's fall
    track: H2's Blender roofline as a GLB), drawn by the stage into the wall's canvas over a box, its clip at t seconds (once, held at its

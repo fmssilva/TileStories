@@ -69,30 +69,17 @@ D.wall.time={axes:[
        {id:"z_wave",at:T("10:20","10:20"),day:T("1 November 1755","1 de novembro de 1755"),name:T("The river draws back, then rises","O rio recua e depois sobe"),fun:T("The river jumps up","O rio salta"),still:"river",act:"quake",h:10.333},
        {id:"z_fire",at:T("Noon","Meio-dia"),day:T("1 November 1755","1 de novembro de 1755"),name:T("Fires spread through the city","Os incêndios espalham-se pela cidade"),fun:T("Fires everywhere","Fogo por todo o lado"),still:"ash",act:"quake",h:12,pic:"media:lebas_patriarchal_tower"},
        {id:"z_after",at:T("2 Nov","2 nov."),day:T("2 November 1755","2 de novembro de 1755"),name:T("The day after","O dia seguinte"),fun:T("The next day","No dia a seguir"),still:"ash",act:"quake",h:33,pic:"media:lebas_patriarchal_square"}]},
-     /* round Time 80 % (J3): the zoom told as a story, "The morning of 1 November" (world/story-plan.js storyOf("zoom:hl_quake")): History,
-        How sure medium (the hours vary between the sources: "about"), Solemn (no music, the scene's quiet at its end, never playful);
-        its beats the zoom's stops; offered in the zoom (Watch the morning) for Expert at Classic and Deep, never Fun, never Quick */
-     telling:{name:T("The morning of 1 November","A manhã de 1 de novembro"),kind:"history",sure:"medium",solemn:true,
-       sources:[{by:"Eyewitness letters of 1755 (the historian's pick)",title:T("The hours are given as about: the sources differ by minutes","As horas são aproximadas: as fontes diferem por minutos"),url:""}],
-       hook:T("One morning in 1755 changed this city for ever. Shall we live it, hour by hour?","Uma manhã de 1755 mudou esta cidade para sempre. Vamos vivê-la, hora a hora?"),
-       beats:[
-        {id:"m1",line:T("All Saints' Day, 1755. About half past nine: the churches are full, and candles burn on every altar.","Dia de Todos os Santos, 1755. Por volta das nove e meia: as igrejas estão cheias e há velas acesas em todos os altares."),
-         when:{stop:"quake",zoom:{id:"hl_quake",stop:"z_morning"}},frame:{place:"twin_tower_church"}},
-        {id:"m2",line:T("About twenty to ten, the ground shakes: three times, for close to ten minutes. The great churches fall on the people inside.","Por volta das dez menos vinte, a terra treme: três vezes, durante quase dez minutos. As grandes igrejas caem sobre quem lá está dentro."),
-         when:{stop:"quake",zoom:{id:"hl_quake",stop:"z_shock"}},frame:{place:"ribeira_palace",part:"palace_front"}},
-        {id:"m3",line:T("Many run to the open quay, away from the falling stone. Then the river draws back, and returns as a wave.","Muitos fogem para o cais aberto, longe da pedra que cai. Depois o rio recua, e volta como uma onda."),
-         when:{stop:"quake",zoom:{id:"hl_quake",stop:"z_wave"}},frame:{place:"ribeira_palace",part:"river"}},
-        {id:"m4",line:T("By noon, the fallen candles have lit the ruins. The fires will burn for five days.","Ao meio-dia, as velas caídas incendeiam as ruínas. O fogo vai arder durante cinco dias."),
-         when:{stop:"quake",zoom:{id:"hl_quake",stop:"z_fire"}},frame:{place:"ribeira_palace",part:"palace_front"},tags:{len:"classic"}},
-        {id:"m5",line:T("The next morning, the palace and its library are ashes. And still, the city began again.","Na manhã seguinte, o paço e a sua biblioteca são cinzas. E mesmo assim, a cidade recomeçou."),
-         when:{stop:"quake",zoom:{id:"hl_quake",stop:"z_after"}},frame:{place:"ribeira_palace",part:"palace_front"}}]}}]},
+     /* (round Time, part 3) the zoom's telling, "The morning of 1 November", is a 6.3 journey over this zoom (world/time-play-plan.js
+        morning_1755: its stops the zoom's hours, the quiet, then the rebuilding line), offered here as Watch the morning */
+     }]},
   {id:"day",kind:"day",name:T("The day","O dia"),home:"morning",stops:[
     /* round Time 80 % (A3, L1): each stop its look (Library › 5.2 › Looks by kind › Time of day looks: Dawn, Dusk, Night); the morning is as painted;
        Fun's words (Wake the city, Put the city to bed); offer: the visitor's real hour may offer it (A4, Lit like now) */
-    {id:"dawn",date:"",name:T("Dawn","Amanhecer"),fun:T("Wake the city","Acordar a cidade"),imp:2,look:"tod_dawn"},
-    {id:"morning",date:"",name:T("Morning","Manhã"),fun:T("Daytime","Dia"),imp:1},
-    {id:"dusk",date:"",name:T("Dusk","Entardecer"),fun:T("Evening","Fim do dia"),imp:1,moment:"dusk",look:"tod_dusk"},
-    {id:"night",date:"",name:T("Night","Noite"),fun:T("Put the city to bed","Pôr a cidade a dormir"),imp:1,look:"tod_night"}],
+    /* round Time, part 3 (_4.8 J2): each stop's bell, the hour the churches rang (Expert: the show's top bar, "Vespers · Dusk") */
+    {id:"dawn",date:"",name:T("Dawn","Amanhecer"),fun:T("Wake the city","Acordar a cidade"),imp:2,look:"tod_dawn",bell:T("Prime","Prima")},
+    {id:"morning",date:"",name:T("Morning","Manhã"),fun:T("Daytime","Dia"),imp:1,bell:T("Terce","Terça")},
+    {id:"dusk",date:"",name:T("Dusk","Entardecer"),fun:T("Evening","Fim do dia"),imp:1,moment:"dusk",look:"tod_dusk",bell:T("Vespers","Vésperas")},
+    {id:"night",date:"",name:T("Night","Noite"),fun:T("Put the city to bed","Pôr a cidade a dormir"),imp:1,look:"tod_night",bell:T("Compline","Completas")}],
    /* the visitor's real hour as an offer (A4, Places › The wall › Time › The day › Offer it at the real hour): on (offered once a visit,
       at the one pace) or off */
    realHour:"offer",

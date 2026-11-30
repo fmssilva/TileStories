@@ -1297,4 +1297,19 @@ What each test file in this folder checks, by the modules it covers. How to run 
   shows it, one Undo (a real click) takes it away; a use tagged to Noon fits only while the zoom shows Noon; [lit] Lisbon's sunset (30
   November about 17:17, 21 June 21:05), the museum open 10:00-18:00, Expert's offer says both, Fun's neither; [date] 13 June the
   fireworks, Christmas the bells, another day none, the walk's tick hears the date; [stops] Two stops: Now on the 1580s the place's
-  tiles, Today its picture (MUTATE: eras, label, lead, zpic, stops).
+  tiles, Today its picture [short] (Time, part 3, item 214) an era's own Short name: Manueline's "Manu." at text M, the rule's "Man." at L
+  (the ladder: name, own short, the rule's cut, initial), typed in Languages & Terms › Eras › Medieval (real keys) the ruler reads it
+  (MUTATE: eras, label, lead, zpic, stops, short).
+- **80 → 100 % · Time, part 3** (calls 178, 211, 213, 214; `_4.11` §8.2): `tests/test15b.js` (about 2.5 min) through the developer's and
+  the visitor's controls: [loupe] the glass fades in, its edge arrow points at the next change and goes when a real drag puts the
+  change inside, held there it is found and ticked in Expert's list (the section's name, each change's How we know: the patch its file's
+  evidence, a lost place what stands in its place today), Fun no list, the glass stays as a scene starts, a film story closes it; [stamp]
+  the Time detective's own art once held; [day] A day in 1700's day is data (its shares give the rule's numbers; a real edit of Morning's
+  share in 6.3 moves the day, one Undo), Expert's bell in the top bar (Prime · Dawn, Vespers · Dusk; Dusk's bell typed in 3.1 reaches
+  it), Fun's guide wakes the city (dy_wake, delighted); [m1] the palace's model sinks into the tiles past 1755 and rises back, Reduce
+  Motion a cut; [g1] the sort's landed cards stay on the time control's track, numbered at their years; [j3] The morning of 1 November
+  is a 6.3 journey over the zoom (five hours, no problems, Classic and Expert at Normal and Deep), Watch the morning (a real tap) plays
+  it, its end the quiet then the rebuilding line at 1758; [dates] the year's sounds' rows have their demo and reach the signature
+  (MUTATE: arrow, list, stamp, day, bell, sink, lands, j3, quiet). Stale expectations updated (naming the change): test14n (J3's telling
+  is the journey `journey:morning_1755`, its home world/time-play-plan.js loaded), `tm_zoom` in `world/time-day-scenes.js` (the story's
+  id).

@@ -154,5 +154,8 @@ rowDemos(function(key){var g=gameOfKey(key);if(g&&g.kind==="sort")return{wall:tr
    years sweep to its year (one date parser, world/time-plan.js), so the visitor sees the order of time on the track too; at the end the
    control closes and the wall goes home. Unity: SortPlan reads TimeRule.ParseDate, the fly-back drives TimeState ----- */
 on("sort.fly",function(){if(axisOf("years")&&!ui.tc)tcShow({host:"menu"});if(ui.tc)ui.tc.by="journey"});
-on("sort.landed",function(place,k){var X=ui.sort,c=X&&X.deck[k],d=c&&parseDate(c.date);if(!d||!ui.tc)return;ui.tc.lastTouch=performance.now();tcGlide(Math.round(timeVOf("years",d.y)*1000)/1000,"journey")});
+/* (round Time, part 3, G1) each card that lands stays on the track as a mark: a small card at its year, its order (its date and words for
+   the screen reader), until the control closes */
+on("sort.landed",function(place,k){var X=ui.sort,c=X&&X.deck[k],d=c&&parseDate(c.date);if(!d||!ui.tc)return;ui.tc.lastTouch=performance.now();
+  ui.tc.lands=(ui.tc.lands||[]).concat([{y:d.y,n:k+1,label:c.date+" · "+(c.text||L((placeById(c.place)||{}).name))}]);tcGlide(Math.round(timeVOf("years",d.y)*1000)/1000,"journey")});
 on("sort.done",function(){if(ui.tc&&!ui.tc.scene){tcHide();timeHome("home")}});

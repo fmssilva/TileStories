@@ -20,7 +20,7 @@
    beat; a find's time to aim and hold, a cameo's hand-over; Calm's longer pause; text L's characters a caption; the reel's characters a
    beat and beats at Classic (code declarations); Calm's zoom; at most one choice, one cameo and one question a story; the kinds whose
    opening line is said (a legend, an imagined story); the frame round a place's marker (wall units) */
-var STORY_RULES={kinds:["history","legend","curiosity","imagined"],sure:["high","medium","low"],ends:["question","myth","tellback","offer","callback","told","none"],asks:["question","myth"],
+var STORY_RULES={kinds:["history","legend","curiosity","imagined"],sure:["high","medium","low"],ends:["question","myth","tellback","offer","callback","told","quiet","none"],quiet_s:3,asks:["question","myth"],
   lens:["quick","classic","deep"],wps:2.5,pad_s:1.2,find_s:5,cameo_s:1.5,calm_pad_s:1.5,text_l_chars:140,reel_chars:280,classic_max:8,
   calm_zoom:1.5,zoom:3,find_hold_s:1.2,max:{choice:1,cameo:1,question:1},kind_said:["legend","imagined"],marker_r:22,spot_r:12,
   quotes:["sourced","as_said"]};
@@ -228,16 +228,13 @@ function storyOfMoment(id){var m=(D.wall.moments||[]).filter(function(x){return 
   return{id:"moment:"+id,home:"moment",moment:id,name:m.name,kind:"imagined",sure:"high",sources:[],hook:null,teller:"guide",end:{kind:"none"},
     beats:m.stills.map(function(x){return{id:"mo_"+x.key,moment:{id:id,part:x.key},line:x.name}})}}
 /* any story by its id: a 6.4 story, "card:<point>", "acts:<scene>", "moment:<id>" (null when there is none) */
-/* round Time 80 % (J3): a highlight's zoom told as a story ("zoom:<highlight>"): its telling lives on the highlight (Places › The wall ›
-   Time › the highlight › Its telling), its beats the zoom's stops; reached only from its zoom (never the ✦ menu's A story here) */
-function storyOfZoom(id){var h=typeof hlOf==="function"?hlOf(id):null;if(!h||!h.telling)return null;return Object.assign({id:"zoom:"+id,home:"zoom",zoom:id,teller:"guide",end:{kind:"none"},sources:[]},h.telling)}
 /* round 80 % Stories (_4.9 §5.1, P6): the album's set story as a one-beat story ("set:<section>"): its words stay on the section (Places ›
    Zones › the section › The set's story), read by reference; its frame the section's band; no kind label of its own beyond History */
 function storyOfSet(id){var z=typeof zoneById==="function"?zoneById(id):null,sec=z&&typeof wallSections==="function"?wallSections().filter(function(x){return x.id===id})[0]:null;if(!z||!sec||!z.story)return null;
   var k=D.wall.plane.pxcm||1,ps=(D.wall.pois||[]).filter(function(p){return p.pos.x>=sec.x0&&p.pos.x<sec.x1}).sort(function(a,b){return a.pos.x-b.pos.x}),pl=ps.filter(function(p){return p.card})[0]||ps[0];
   return{id:"set:"+id,home:"set",zone:id,place:pl?pl.id:"",name:z.name,kind:"history",sure:"medium",sources:[],hook:null,teller:"guide",end:{kind:"none"},
     beats:[{id:"set",line:z.story,frame:{place:pl?pl.id:"",box_cm:{x0:Math.round(sec.x0/k),y0:20,x1:Math.round(sec.x1/k),y1:Math.round(D.wall.plane.h/k)-10}}}]}}
-function storyOf(id){id=String(id||"");var m=/^(card|acts|moment|zoom|set|journey):(.+)$/.exec(id);if(m)return m[1]==="journey"?(typeof storyOfJourney==="function"?storyOfJourney(m[2]):null):m[1]==="card"?storyOfCard(m[2]):m[1]==="acts"?storyOfActs(m[2]):m[1]==="zoom"?storyOfZoom(m[2]):m[1]==="set"?storyOfSet(m[2]):storyOfMoment(m[2]);
+function storyOf(id){id=String(id||"");var m=/^(card|acts|moment|set|journey):(.+)$/.exec(id);if(m)return m[1]==="journey"?(typeof storyOfJourney==="function"?storyOfJourney(m[2]):null):m[1]==="card"?storyOfCard(m[2]):m[1]==="acts"?storyOfActs(m[2]):m[1]==="set"?storyOfSet(m[2]):storyOfMoment(m[2]);
   var st=(D.wall.stories||[]).filter(function(x){return x.id===id})[0];return st?Object.assign({home:"list"},st):null}
 /* every story a visitor can be told: the 6.4 stories, then each card's Story block (Automatic · from the cards) */
 function storyList(){var out=(D.wall.stories||[]).map(function(x){return storyOf(x.id)});
@@ -326,7 +323,7 @@ function storyPlan(story,ctx){ctx=Object.assign({len:"classic",aud:"expert",lang
   // second one's answer instead of asking it (ctx.lastAsk: the visit's last story ended on an ask)
   var held=R.asks.indexOf(ek)>=0&&!!ctx.lastAsk;if(held)ek="told";
   P.end={kind:ek,held:held,line:ek==="none"?"":ek==="told"?storyWord(E.answer,ctx):ek==="tellback"&&E.tell&&E.kind!=="question"?storyWord(E.tell,ctx):storyWord(E.line,ctx),
-    answer:ek==="question"||ek==="myth"?storyWord(E.answer,ctx):"",offer:ek==="offer"?(E.offer||null):null};if(P.end.line)t+=storyLineS(P.end.line,pad);
+    answer:ek==="question"||ek==="myth"?storyWord(E.answer,ctx):"",offer:ek==="offer"?(E.offer||null):null,when:E.when||null};if(P.end.line)t+=storyLineS(P.end.line,pad)+(ek==="quiet"?STORY_RULES.quiet_s:0);
   // myth or fact (F10 a): the claim, the visitor's pick (Myth · Fact), the verdict said; then its find (F11) and Fun's tell it back with the
   // Reader's line for the grown-up
   if(ek==="myth"){P.end.verdict=E.verdict==="fact"?"fact":"myth";t+=R.find_s+storyLineS(P.end.answer,pad);if(E.find&&E.find.part){P.end.find=storyBeatWhere({id:"end",frame:E.find},story);P.end.find_line=storyWord(E.find_line,ctx);t+=R.find_s+storyLineS(P.end.find_line,pad)}}

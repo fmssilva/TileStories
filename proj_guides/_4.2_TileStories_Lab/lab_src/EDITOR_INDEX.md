@@ -1,7 +1,23 @@
-# The TileStories Editor index (version 2.32.0, edit in place, 2026-11-30)
+# The TileStories Editor index (version 2.33.0, edit in place, 2026-11-30)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.33.0** (2026-11-30) records round 80 → 100 % · Time, part 3 (calls 178, 211, 213, 214; `_4.11` §8.2). No node moved; rows
+are added on 8.2, 3.1 and 6.3, and one telling moves from 3.1 to 6.3 (its one home):
+- **8.2 Terms › an Era** gains **Short name** (every language, optional; empty: the rule's cut, its placeholder): the era's own short
+  form on Expert's ruler. Data `D.wall.terms[].short`. Unity `TermEntry.shortName`.
+- **3.1 › The wall's time › The day › a stop** gains **Its bell** (every language, optional: Prime, Terce, Vespers, Compline): Expert
+  reads the hour by its bell in a show along the day. Data `D.wall.time.axes[day].stops[].bell`. Unity `TimeStop.bellName`.
+- **6.3 Moments › a show** gains **Along** (Its own time · The day); along the day: **each Day stop's share of the show** (Normal and
+  Deep; Quick, or "Not reached" passive), **a part's At (hour)** and **a still's hour**. Data `D.wall.moments[].along`, `.day[]`,
+  `.parts[].hour`, `.stills[].hour`. Unity the WallMoment's `TimeState` track keys.
+- **6.3 Moments** gains the journey **The morning of 1 November** (its stops the earthquake zoom's hours, picked from 3.1 › a
+  highlight's zoom; each its seconds and its line; **Its end** passive: the quiet, then **The rebuilding line**; **Its hook**; **Who and
+  when** passive: Classic and Expert, Normal and Deep). The highlight on 3.1 keeps no telling (its Watch the morning plays this journey).
+  Data `D.wall.moments[]` kind journey with `zoom`, `story`, `end`, `auds`, `lens`. Unity `WallMomentDefinition` (Journey, over a zoom).
+- **6.2 › Medals › the Time detective** shows its own art in the album (a medal's `art`, drawn in code; no row: art is code until
+  Unity's VectorImage). The year's sounds' rows on 3.1 › The day gain their demo (the phone on that date).
 
 **Version 2.32.0** (2026-11-30) records round 80 → 100 % · Time, part 2 (calls 178, 208, 210, 211; `_4.11` §8.2). No node moved; rows
 are added on 3.1 › The wall's time and on a use's When:
@@ -1632,7 +1648,7 @@ The wall's languages and shared words. No word's home is here except a term's ow
 | Node | Role | Owns | Never owns (→ owner) | Data | Unity | From |
 |---|---|---|---|---|---|---|
 | 8.1 Languages | [D] | the languages, locales, fallback, another region (Opens in: a reference row to 1.1 The visitor's defaults, its row, v2.3.9); **Ready for visitors** (read only: words, voice coverage, grammar pack, alt text and captions N of M) | the voices (→ 7.1); the visitor's language (→ `P`); media readiness (→ 5.1) | `D.wall.langs` (`B:services/language.js:22`) | `LanguageService`; `card_settings.languages` (`CCD:21`) moves here (DC32) | B `w1` (`B:editor/words-tab.js:38-75`) |
-| 8.2 Terms | [D] | one list: glossary terms and **synonym groups**; each term's words, definition and page in every language; Used by; Try a word Each term's **Kind**: Glossary · Synonyms · Person · Style · Era (a span of years) · Function (a short phrase) · Motif · Interest; a passive "Used by n places". | one POI's keywords (→ 3.3.1); keyword fields (→ 2.6); the glossary popup's and Term page's look (→ 4.6) | `D.wall.terms` (`B:card/terms.js:3`); `glossary` (`CCD:40`) + `synonym_groups` (`WCD:142`) | `CardGlossary.cs`; Synonym Groups (`…SearchFilter.cs:180-185`) | B `w2` (`B:editor/words-tab.js:44-53`); U **P10.7t:** rows have a kind; the interests (kind Interest: the seven) are listed here with "+ Add an interest". |
+| 8.2 Terms | [D] | one list: glossary terms and **synonym groups**; each term's words, definition and page in every language; Used by; Try a word Each term's **Kind**: Glossary · Synonyms · Person · Style · Era (a span of years, an optional Short name) · Function (a short phrase) · Motif · Interest; a passive "Used by n places". | one POI's keywords (→ 3.3.1); keyword fields (→ 2.6); the glossary popup's and Term page's look (→ 4.6) | `D.wall.terms` (`B:card/terms.js:3`); `glossary` (`CCD:40`) + `synonym_groups` (`WCD:142`) | `CardGlossary.cs`; Synonym Groups (`…SearchFilter.cs:180-185`) | B `w2` (`B:editor/words-tab.js:44-53`); U **P10.7t:** rows have a kind; the interests (kind Interest: the seven) are listed here with "+ Add an interest". |
 | 8.3 Texts check | [V] | nothing of its own. Every visitor word (interface; content; **words inside components**: hotspot labels, animation names, link and button labels; quiz questions, jokes, audience words, the hero's title, Open Row words, topic names) with "Lives in" and Go to; filters (Missing a language, Interface, Content, Media, New, Retired, App texts); edits the same value (D16); ↺ to the app's wording, then the framework's; export / import | a word's home; Editor words; LAB tools' words (A1 #5) | computed over `D.words.tx` and every content field | `CardStrings.asset`, `card_settings.strings` (`CCD:37`), every `LocalizedEntry` | B `w3` (`B:editor/words-tab.js:55-60`); U Card Texts as a view |
 
 ---
