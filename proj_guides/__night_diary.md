@@ -332,3 +332,10 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - The index: `_6.1_Editor_Index/EditorIndex.json` is the source (9 tabs, 74 nodes, 515 rows; 99 rows recovered from the log); EDITOR_INDEX.md generated (render_index.py --check passes); the old file archived verbatim; .clinerules/00-process.md and _5.1 point to the JSON. Committed 68920ac.
 - The Architect's index decisions (as recommended): keep the renumbering (3.3.6 Card, 3.3.7 Guide script, 4.8 Test); safe standing spots in 3.1.3; 1.4 sounds designed in Unity M2; V8-V11 as one later view; the Interests emphasis rule retired; test10x [parity] / test10y [outline] retire with the Lab; 8.2 not renamed. To confirm with the developer: Chalk lines as a Style option (Playful draws chalk where Fun used to).
 - Unity M0 is running.
+
+## Unity M0 done (30 Nov, evening)
+- e4145f4: FrameworkPaths / EditorPaths / TestPaths (236 path literals replaced), StaticState.ResetAll + guard + reset tests, the redesign quarantine (53 tests, RedesignQuarantine.cs, each with its block), root .gitattributes scoped to TileStories/**, voice packs git-ignored, 40-testing / 10-structure rewritten in place.
+- Gates: EditMode 2232 (2229 pass, 3 skipped, 0 fail); CORE PlayMode 179 (175 pass, 4 skipped, 0 fail, 11.2 min); compile clean. FULL PlayMode not run (free memory under 3 GB): to run tonight, then diff the 1153 names against scratchpad m0/baseline/playmode_before_tree.txt.
+- 15f999c: git lfs install --local (hooks) + renormalize: 92 Unity binaries (80 MB) now LFS pointers, history kept. The developer's next push uploads them.
+- Scene-once measured: at most ~6.6 of CORE's 11.2 min to save.
+- Next: FULL baseline → M0b (moves only).
