@@ -312,3 +312,8 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 ## The map part 3 reviewed (30 Nov, ~11:15) — the map done in the Lab
 - Committed 3173bcf (code) + f91e451 (voice); published v96-98. test9x green; test15e [nudge] flaky once (handle press tapped the place under it), green twice: Unity backlog.
 - Items 225 (review) and 226 (the developer's decisions today) written. Next round: the developer's notes (Feedback, session roles, the small adds, the postcard story, the clip, the month's challenge) to "decided"; then the decision pass.
+
+## The notes round reviewed and answered (30 Nov, ~12:50)
+- Committed 9896c49 (+ 84d73fe item 228); published v99.
+- The developer: map pins use the wall's one condition scale (same badges and colours; drop the separate fate grouping); metrics On with consent; Learn more also a block kind; decision sheets on one page with Approve / Change buttons. Item 229.
+- Next: the decision pass (the sheets page), with the pins and the Learn more block folded in.
