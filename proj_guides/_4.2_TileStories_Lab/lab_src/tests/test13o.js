@@ -19,6 +19,9 @@
 // [over]     past the target: the minutes past, once a place (information only).
 // Fixture adjusted where M3's content changed (call 145 c): none of the study's numbers. The three Deep blocks added to the stand-in cards
 // (t_deep, q_deep, v_deep) are new content, not in the study's lines: [m3] checks they are Deep only (9); the browser test times them.
+// The blocks added to the stand-in cards since the study (the square's Story block, round Stories S1; the Practical Info rows of Go see
+// it, round 80 → 100 % · The map) are new content too: the stand-ins are read as the study's blocks plus the Deep ones, each card up to
+// the next card's key (80 → 100 % · The map, part 3: a card's own blocks, never the next card's).
 // MUTATE=1 (or a list: m3, fill, notch, order, rank, interest, scene, refill): the heart not picked; the place's rank ignored; the notch
 // rounded down; the kept blocks in the fill's order; the level's row position as its rank; interests compared with the categories; every
 // scene at Quick's length; the refill over every place. Each turns its checks red.
@@ -47,10 +50,12 @@ const run = s => vm.runInContext(s, cx);
 
 // ---------- the Lab's tours as items (the content's own data) ----------
 const CT = fs.readFileSync(path.join(SRC, 'core/content.js'), 'utf8'), TR = fs.readFileSync(path.join(SRC, 'guide/tour.js'), 'utf8');
-const cardOf = key => { const i = CT.indexOf('\n ' + key + ':{'), j = CT.indexOf('\n ', i + 3); const seg = CT.slice(i, CT.indexOf('function pointOpen', i));
+const cardOf = key => { const i = CT.indexOf('\n ' + key + ':{'), nx = CT.slice(i + 3).search(/\n \w+:\{/), end = CT.indexOf('function pointOpen', i), seg = CT.slice(i, nx >= 0 ? Math.min(end, i + 3 + nx) : end);
   const out = []; const re = /pointBlock\("(\w+)","(\w+)"/g; let m; while ((m = re.exec(seg))) { const rest = seg.slice(m.index, seg.indexOf('pointBlock(', m.index + 5) > 0 ? seg.indexOf('pointBlock(', m.index + 5) : seg.length);
     out.push({ id: m[1], kind: m[2], tags: /tags:\{len:"deep"\}/.test(rest) ? { len: 'deep' } : undefined, ans: (rest.match(/\{ans:"(\w+)"\}/) || [])[1] }) } return out };
 const STAND = { arched_gate: cardOf('river'), twin_tower_church: cardOf('square'), domed_church: cardOf('torreao') };
+const STUDY = { arched_gate: /^v_(text|facts|time|gal|quiz|deep)$/, twin_tower_church: /^q_(facts|text|gal|time|quiz|deep)$/, domed_church: /^t_(facts|text|time|gal|quiz|deep)$/ };
+Object.keys(STAND).forEach(k => { STAND[k] = STAND[k].filter(b => STUDY[k].test(b.id)) });
 const itemsOf = blocks => blocks.map(b => ({ id: b.id, cls: run('impClassOf')(b), moves: b.kind === 'model_3d', len: b.tags && b.tags.len || '', ans: b.ans || '', head: false }));
 // the palace's written tour: each step's class from itself and the item it shows (g4's and g7's wall moments, g9 a quiz, g2 / g6 requests)
 const steps = [...TR.matchAll(/\{id:"(g\d+x?)",view:"(\w+)",ref:"([^"]*)",act:"(\w+)"([^\n]*)/g)].map(m => ({ id: m[1], ref: m[3], act: m[4], rest: m[5] }));

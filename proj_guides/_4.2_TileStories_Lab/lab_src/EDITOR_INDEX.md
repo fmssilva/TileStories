@@ -1,7 +1,31 @@
-# The TileStories Editor index (version 2.35.0, edit in place, 2026-11-30)
+# The TileStories Editor index (version 2.36.0, edit in place, 2026-11-30)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.36.0** (2026-11-30) records round 80 → 100 % · The map, part 3 (calls 178, 222, 223; `_4.11` §8.3). No node moved; rows
+are added on 3.1 and 3.3.1, one look and one use on 5.2 and 3.1:
+- **3.1 › Tracking › Georeference › a control point** gains **Pick on the map**: today's map of the section (the static map
+  `map_city_lab`) with the pins (the places' spots today, the other points); a click picks its map spot, snapped to a building's corner
+  or a street's line (Alt: free), the arrows nudge it a metre (Shift: 10 m); one Undo step a pick or a burst. On the Lab's wall a
+  pressed handle is selected and the arrows nudge its mark (Shift: 10 units). Unity `GeoMapPicker`, `GeoSnap`.
+- **3.1 › Tracking › Georeference** gains **Proposals** (a foldout, in place): Wikidata's items by a place's or a point's name (a new
+  point, or a link to a point with no Wikidata id) and the point proposer's (the painting's two ends and its river line every
+  quarter, paired with today's shore), each **Accept · Refuse** in one click; a refused one is kept (`D.wall.geo.refused`). Unity
+  `WikidataProposer`, `PointProposer`. Two passive rows: **The sections** (each section's scale along the river and its eye; the fit is
+  one straight stretch a section, joined: the 22 m panel's piecewise scale) and **The old plans** (each old plan's points, fit and the
+  part of the painting it reaches).
+- **3.3.1 › What it is › Today › Where it stands today** gains **Pick on the map** (beside Pick on the wall): the same picker, its spot
+  the author's.
+- **3.1 › Questions › a Where today question** gains **Its spots** (an accordion: each spot's name in every language and its picker) and
+  **+ Add a spot** (M16: a click on the map adds a spot named after the nearest named place of the open map data).
+- **5.2 Media looks › Map layer looks** gains the look **An old plan, draped** (`ml_oldmap`, form Drape: opacity, a fade; When Today) and
+  **3.1 › On the wall** its use **Tinoco's plan of 1650, draped** (cue Button): Today's city's bar shows **1650 plan** to Expert only
+  (Fun never: a fixed rule, M8's profiles). Its record `tinoco_1650` (Library › All media) holds the plan's own control points. Unity
+  `MapLayerView`'s Drape kind.
+- No row, code: on the wall with Today's city on, a word never sits under the phone's chrome (the city bar, the pointers, the badge, You
+  are here, the guide); a spot's words take one line, then the short form, else wait for focus; the edge arrow's words sit by the arrow
+  and You are here makes room (call 223).
 
 **Version 2.35.0** (2026-11-30) records round 80 → 100 % · The map, part 2 (calls 178, 219, 220; `_4.11` §8.3, §8.2's S1). No node
 moved; rows are added on 3.1 and 5.2, and one place's today changes:

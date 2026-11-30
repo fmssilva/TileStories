@@ -335,6 +335,27 @@ D.media=[
     format:{w:m[3],h:m[4],bbox:m[2]},make:{how:"geo",from:["osm"],tool:"hero/scripts/m13_static_maps.py",cost:{usd:0},when:"2026-11"},inputRights:"open",
     source:{by:"OpenStreetMap contributors",from:"OpenStreetMap, one Overpass API query (world/geo-osm-lab.js), drawn by the project",url:"https://www.openstreetmap.org/copyright"},licence:"ODbL 1.0 (Open Database License)",
     credit:T("© OpenStreetMap contributors","© contribuidores do OpenStreetMap"),evidence:{kind:"data",sure:"medium",how:T("Today's streets, shore and landmarks from OpenStreetMap, drawn as a plain map by the project.","As ruas, a margem e os marcos de hoje, do OpenStreetMap, desenhados como um mapa simples pelo projeto.")}}))})});
+/* (80 → 100 % · The map, part 3, _4.10 M8) Tinoco's 1650 plan of Lisbon, the oldest known, as a drape (world/geo-oldmap.js): the west of
+   the Biblioteca Nacional's public copy of the 1853 lithograph, its paper taken away (hero/scripts/m8_tinoco.py), one draft. Its own control
+   points are its record's (geo: each a feature drawn on the plan, in the scan's pixels, and its spot today; crop and k turn the scan's pixels
+   into the draft's), never the wall's. It reaches only the painting's east end (the Bairro Alto and the Chiado): the plan stops at the city
+   of 1650's west edge. */
+D.media.push(mRec({id:"tinoco_1650",kind:"picture",role:"oldmap",name:"Tinoco's plan of Lisbon, 1650 (the 1853 lithograph, its west part, the ink alone)",file:"assets/tinoco_1650_plan.png",size:536569,home:"_wall",tier:"full",review:"draft",labDraft:true,depicts:"1650",
+  format:{w:900,h:1380},make:{how:"stock",tool:"hero/scripts/m8_tinoco.py (the west part cut, the paper taken away)",takes:1,picked:1,cost:{usd:0},when:"2026-11"},inputRights:"pd",
+  source:{by:"João Nunes Tinoco (1650); lithograph, Imprensa Nacional, Lisbon, 1853",from:"Biblioteca Nacional de Portugal, C.C. 1081 A, its public copy (purl.pt)",url:"https://purl.pt/4503"},
+  licence:"Public domain (by age: the author died in 1689, the lithograph is of 1853; the library's public copy states no other terms)",
+  credit:T("Plan: João Nunes Tinoco, 1650 (copy of 1853), Biblioteca Nacional de Portugal","Planta: João Nunes Tinoco, 1650 (cópia de 1853), Biblioteca Nacional de Portugal"),
+  evidence:{kind:"record",sure:"medium",how:T("The oldest known plan of Lisbon, drawn by the royal architect in 1650 and printed again in 1853: its streets laid on the painting through the wall's georeference and the plan's own nine points. An old plan has its own errors; they add to the panel's.","A planta mais antiga de Lisboa que se conhece, desenhada pelo arquiteto régio em 1650 e impressa de novo em 1853: as suas ruas postas sobre a pintura pela georreferência da parede e pelos nove pontos da própria planta. Uma planta antiga tem os seus erros; somam-se aos do painel.")},
+  geo:{crop:[150,100],k:0.6,lambda:0.002,points:[
+    {id:"tp_saoroque",what:T("The São Roque church","A igreja de São Roque"),px:[680,422],at:{lat:38.7136,lon:-9.14344},from:"osm:way/1350027072",weight:1},
+    {id:"tp_trindade",what:T("The Trindade convent","O convento da Trindade"),px:[772,873],at:{lat:38.71189,lon:-9.14265},from:"wikidata:Q2398829",weight:0.5},
+    {id:"tp_carmo",what:T("The Carmo convent","O convento do Carmo"),px:[1033,982],at:{lat:38.71219,lon:-9.14026},from:"osm:way/96301719",weight:1},
+    {id:"tp_loreto",what:T("The Loreto church","A igreja do Loreto"),px:[515,1153],at:{lat:38.71086,lon:-9.14276},from:"osm:way/96359446",weight:1},
+    {id:"tp_catarina_gate",what:T("The Santa Catarina gate (gone)","A Porta de Santa Catarina (desaparecida)"),px:[535,1195],at:{lat:38.71052,lon:-9.1428},from:"author",weight:0.5},
+    {id:"tp_saofrancisco",what:T("The São Francisco convent","O convento de São Francisco"),px:[800,1852],at:{lat:38.70916,lon:-9.14081},from:"wikidata:Q17117709",weight:1},
+    {id:"tp_saojuliao",what:T("The São Julião church","A igreja de São Julião"),px:[1377,1823],at:{lat:38.70857,lon:-9.13795},from:"author",weight:0.5},
+    {id:"tp_saocristovao",what:T("The São Cristóvão church","A igreja de São Cristóvão"),px:[2072,1205],at:{lat:38.71281,lon:-9.13553},from:"osm:way/102019495",weight:1},
+    {id:"tp_castelo",what:T("The castle's keep","A alcáçova do castelo"),px:[2565,1130],at:{lat:38.71389,lon:-9.13333},from:"wikidata:Q636780",weight:0.5}]}}));
 /* round 80 % · The map (_4.10 M6 a): today's city from the painter's eye, the H8 draft (hero/H8: the massing projected through the wall's
    strip camera, rendered in Blender as a ceramic model; transparent where nothing stands). Its massing is the streets-only fallback until
    the footprints' query is made (hero/H8/README.md) */

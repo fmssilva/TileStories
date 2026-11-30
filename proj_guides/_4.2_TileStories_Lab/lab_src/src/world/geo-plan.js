@@ -7,7 +7,8 @@
      the DGT LiDAR), the control points (a wall point marked twice: on the wall and on today's map, each Confirmed or Off), the strip camera's
      sections, the warp's stiffness, and the fit (passive, written by geoFit);
    - the fit (geoFit), in three stages: (1) along the river: each point's distance along the axis (s) to wall x, one straight line per
-     section, least squares, never running backwards; (2) across, the strip camera: at each s an eye on the river, offshore and high,
+     section joined at the sections' ends (a continuous piecewise line: the 22 m panel's scale changes from stretch to stretch), weighted
+     least squares, never running backwards (geoAlongFit); (2) across, the strip camera: at each s an eye on the river, offshore and high,
      looking inland: y = yh + f · (h − z) / (d + off) for a point d metres inland at height z; its four numbers fitted per section
      (variable projection: yh and f in closed form, h and off by a simplex), blended between sections so the eye glides; (3) what is left,
      a thin-plate spline on the wall (lambda keeps a doubtful point from folding it), and the fold check (the warp's Jacobian changing
@@ -18,7 +19,11 @@
    - the bake (geoBake): today's streets and shore (the OSM fixture, world/geo-osm-lab.js) and each place's spot today projected once
      into the wall's units, into the media records geo_streets, geo_shore, geo_spots (core/media.js) with their sources and credit; a new
      fit bakes again (geoRebake); Google is never an input (geoBakeSource refuses it; the build checks every map record);
-   - distances and bearings from the wall's site (geoDistance, geoBearing, geoWalkMin): a visitor never reads coordinates.
+   - distances and bearings from the wall's site (geoDistance, geoBearing, geoWalkMin): a visitor never reads coordinates;
+   - (80 → 100 % · The map, part 3) the Editor's half-automatic registration, pure: snapping a spot picked on the map to a building's
+     corner or a street's line (geoSnap), Wikidata's proposals by a place's or a point's name (geoWdProposals), and the point proposer
+     (geoPointProposals: the painting's two ends and its river line every quarter, each paired with today's shore). The Editor's tools that
+     use them: world/geo-pick.js.
    The Lab's numbers are demo (call 178 c, Q8): the Lab photo's real section (the riverfront round the Igreja de São Paulo, Santos to the
    Corpo Santo, about 950 m of river on 1.68 m of tiles), 11 control points on real features of that section, marked demo.
    Unity PROPOSED: WallGeoreference (the data, a ScriptableObject beside WallConfigData), GeoWarp (plain C#: Fit, GeoToWall, WallToGeo,
@@ -31,6 +36,10 @@
    wall unit counts at most this many times the river's scale in an error; honest_step: the honesty
    line's rounding (m); walk: a visitor's pace (m/s) and the streets' detour; refuse: a bake never reads these sources (Google's terms,
    _4.10 §3.3); credit: what a layer from each source shows while it shows */
+/* (80 → 100 % · The map, part 3) snap_px: a pick snaps to a corner or a street this many screen pixels away (Alt: none); wd_km: a
+   Wikidata item of the same name counts as this place only this near it; dup_m: a proposal this near an existing point is that point;
+   quarters: the river line's proposals along the wall; dup_wall: a proposed wall spot this near an existing mark is that mark */
+var GEO_PROPOSE={snap_px:12,wd_km:1,dup_m:30,quarters:[0.25,0.5,0.75],dup_wall:25,weight_river:0.5};
 var GEO_RULES={R:6371000,tile_cm:14.1,min_points:4,grid:[40,28],worst_m:250,y_scale_max:6,honest_step:5,walk:{ms:1.3,detour:1.3},refuse:["google"],
   credit:{osm:T("© OpenStreetMap contributors","© contribuidores do OpenStreetMap"),wikidata:T("Wikidata (CC0)","Wikidata (CC0)"),dgt:T("Heights: DGT, CC BY 4.0","Alturas: DGT, CC BY 4.0")}};
 /* the wall's georeference (Places › 3.1 › Tracking › Georeference; Unity WallGeoreference). demo: the Lab's numbers are a demo */
@@ -112,9 +121,30 @@ function geoCamFit(pts){var dmin=Math.min.apply(null,pts.map(function(p){return 
 /* a section's camera at wall x: the sections' own, blended linearly between two sections' middles (the eye glides) */
 function geoCamAt(F,x){var C=F.cams;if(C.length===1)return C[0];if(x<=C[0].mid)return C[0];if(x>=C[C.length-1].mid)return C[C.length-1];
   for(var i=0;i<C.length-1;i++)if(x<=C[i+1].mid){var k=(x-C[i].mid)/(C[i+1].mid-C[i].mid),o={};["yh","f","h","off"].forEach(function(n){o[n]=C[i][n]+(C[i+1][n]-C[i][n])*k});return o}return C[C.length-1]}
-/* stage 1 (along the river): wall x from s, and back */
-function geoAlongX(F,s){return F.along.a+F.along.b*s}
-function geoAlongS(F,x){return(x-F.along.a)/F.along.b}
+/* stage 1 (along the river): wall x from s, and back. (80 → 100 % · The map, part 3) F.along.knots [{s, x}] is the piecewise line (one
+   stretch a section, joined at the sections' ends; past the ends the first and last stretch go on); a and b stay its overall line */
+function geoAlongX(F,s){var K=F.along.knots;if(!K||K.length<2)return F.along.a+F.along.b*s;var i=0;while(i<K.length-2&&s>K[i+1].s)i++;return K[i].x+(K[i+1].x-K[i].x)*(s-K[i].s)/(K[i+1].s-K[i].s)}
+function geoAlongS(F,x){var K=F.along.knots;if(!K||K.length<2)return(x-F.along.a)/F.along.b;var i=0;while(i<K.length-2&&x>K[i+1].x)i++;return K[i].s+(K[i+1].s-K[i].s)*(x-K[i].x)/(K[i+1].x-K[i].x)}
+/* the along-river scale at wall x: wall units a metre of river (its stretch's slope) */
+function geoAlongB(F,x){var K=F.along.knots;if(!K||K.length<2)return F.along.b;var i=0;while(i<K.length-2&&x>K[i+1].x)i++;return(K[i+1].x-K[i].x)/(K[i+1].s-K[i].s)}
+/* stage 1's fit: x = a + b s over all the points, then, with more than one section, a continuous piecewise line in s with a joint at each
+   join between sections (its s read back through the line until it settles, at most ten times), least squares on the wall's x (hinge terms max(0, s - s_k)); a join
+   with fewer than two points on a side is dropped (the stretch borrows its neighbour's slope). -> {a, b, knots [{s, x}], slopes [b per
+   stretch], back (a stretch runs backwards)}. pts [{s, x, w}], joins [wall x] */
+function geoAlongFit(pts,joins){var sw=0,ss=0,sx=0,sss=0,ssx=0;pts.forEach(function(q){sw+=q.w;ss+=q.w*q.s;sx+=q.w*q.x;sss+=q.w*q.s*q.s;ssx+=q.w*q.s*q.x});var det=sw*sss-ss*ss,b=det?(sw*ssx-ss*sx)/det:0,a=(sx-b*ss)/sw;
+  var Sv=pts.map(function(q){return q.s}),s0=Math.min.apply(null,Sv),s1=Math.max.apply(null,Sv),out={a:a,b:b,knots:null,slopes:[b],back:!(b>0)};if(!(b>0)||!joins||!joins.length)return out;
+  var sk=joins.map(function(x){return(x-a)/b});
+  for(var it=0;it<10;it++){
+    // a join keeps its place only with two points on each side of it, between it and its neighbours
+    var keep=sk.filter(function(k,i){var lo=i?sk[i-1]:-Infinity,hi=i<sk.length-1?sk[i+1]:Infinity;return pts.filter(function(q){return q.s>lo&&q.s<=k}).length>=2&&pts.filter(function(q){return q.s>k&&q.s<hi}).length>=2});
+    if(!keep.length)return out;var n=2+keep.length,A=[],r=[];for(var i=0;i<n;i++){A.push(new Array(n).fill(0));r.push(0)}
+    pts.forEach(function(q){var row=[1,q.s].concat(keep.map(function(k){return Math.max(0,q.s-k)}));for(var i2=0;i2<n;i2++){r[i2]+=q.w*row[i2]*q.x;for(var j=0;j<n;j++)A[i2][j]+=q.w*row[i2]*row[j]}});
+    var c=geoSolve(A,r);if(!c)return out;var xs=function(s){var v=c[0]+c[1]*s;keep.forEach(function(k,i3){v+=c[2+i3]*Math.max(0,s-k)});return v};
+    var slopes=[c[1]];keep.forEach(function(k,i4){slopes.push(slopes[slopes.length-1]+c[2+i4])});
+    var bs=[Math.min(s0,keep[0])-1].concat(keep,[Math.max(s1,keep[keep.length-1])+1]);out.knots=bs.map(function(s){return{s:s,x:xs(s)}});out.slopes=slopes;out.back=slopes.some(function(v){return!(v>0)});
+    // the joins' s read back through the new line (a join is a wall x)
+    var sk2=joins.map(function(x){return geoAlongS({along:out},x)}),moved=sk2.reduce(function(m,v,i5){return Math.max(m,Math.abs(v-sk[i5]))},0);sk=sk2;if(moved<1e-6)break}
+  return out}
 /* stages 1 and 2: the smooth model's wall spot of a point s along, d inland, z high */
 function geoModel(F,s,d,z){var x=geoAlongX(F,s),C=geoCamAt(F,x);return{x:x,y:C.yh+C.f*(C.h-z)/(d+C.off)}}
 
@@ -133,9 +163,9 @@ function geoTpsAt(T,x,y){if(!T)return[0,0];var n=T.src.length,u=T.cx[n]+T.cx[n+1
 function geoFit(g,pl){g=g||D.wall.geo;pl=pl||D.wall.plane;var P=(g.points||[]).filter(function(p){return p.state==="confirmed"}),F={n:P.length,points:{},folds:[],problems:[]};
   if(P.length<GEO_RULES.min_points){F.problems.push("needs at least "+GEO_RULES.min_points+" confirmed points ("+P.length+")");return F}
   var pts=P.map(function(p){var sd=geoSD(g,p.at.lat,p.at.lon);return{p:p,s:sd.s,d:sd.d,z:p.at.z_m!=null?+p.at.z_m:geoTerrain(g,sd.d),x:+p.wall.x,y:+p.wall.y,w:+p.weight||1}});
-  // stage 1: x = a + b s, weighted least squares (one line: a section's scale along the river); it never runs backwards
-  var sw=0,ss=0,sx=0,sss=0,ssx=0;pts.forEach(function(q){sw+=q.w;ss+=q.w*q.s;sx+=q.w*q.x;sss+=q.w*q.s*q.s;ssx+=q.w*q.s*q.x});var det=sw*sss-ss*ss,b=det?(sw*ssx-ss*sx)/det:0;
-  F.along={a:(sx-b*ss)/sw,b:b};if(!(b>0))F.problems.push("the order along the river runs backwards: the points' wall spots and their places along the river disagree");
+  // stage 1: x from s, weighted least squares, one stretch a section joined at the sections' ends (geoAlongFit); it never runs backwards
+  var secs=(g.camera.sections||[]).slice().sort(function(p,q){return p.x0-q.x0}),joins=secs.slice(1).map(function(sc){return sc.x0});
+  F.along=geoAlongFit(pts.map(function(q){return{s:q.s,x:q.x,w:q.w}}),joins);var b=F.along.b;if(F.along.back)F.problems.push("the order along the river runs backwards: the points' wall spots and their places along the river disagree");
   // stage 2: a camera a section, on the points inside it (a section with too few borrows its neighbours')
   F.cams=(g.camera.sections||[{x0:0,x1:pl.w}]).map(function(sc){var own=pts.filter(function(q){return q.x>=sc.x0&&q.x<=sc.x1});if(own.length<4)own=pts;var c=geoCamFit(own.map(function(q){return{d:q.d,z:q.z,y:q.y,w:q.w}}));c.mid=(sc.x0+sc.x1)/2;return c});
   // stage 3: the warp takes each point's remaining error (on the wall, in the plane's widths)
@@ -144,7 +174,7 @@ function geoFit(g,pl){g=g||D.wall.geo;pl=pl||D.wall.plane;var P=(g.points||[]).f
   // each point's error: how far its wall spot is from where the smooth eye puts it, on the wall (in tiles) and on the ground (m): along the
   // river by the section's scale, inland by the eye's local scale (capped: near the eye's level a wall unit covers too much ground to
   // read as an error of the drawing)
-  var tile=GEO_RULES.tile_cm*pl.pxcm,mx=1/Math.max(1e-6,b),ms=[];pts.forEach(function(q){var C=geoCamAt(F,q.x),y1=C.yh+C.f*(C.h-q.z)/(q.d+1+C.off),my=Math.min(GEO_RULES.y_scale_max*mx,1/Math.max(1e-6,Math.abs(q.m.y-y1))),
+  var tile=GEO_RULES.tile_cm*pl.pxcm,ms=[];pts.forEach(function(q){var mx=1/Math.max(1e-6,geoAlongB(F,q.x)),C=geoCamAt(F,q.x),y1=C.yh+C.f*(C.h-q.z)/(q.d+1+C.off),my=Math.min(GEO_RULES.y_scale_max*mx,1/Math.max(1e-6,Math.abs(q.m.y-y1))),
       rx=q.x-q.m.x,ry=q.y-q.m.y,m=Math.hypot(rx*mx,ry*my);F.points[q.p.id]={m:Math.round(m),tiles:Math.round(Math.hypot(rx,ry)/tile*100)/100,rx:Math.round(rx*10)/10,ry:Math.round(ry*10)/10,model:{x:Math.round(q.m.x*10)/10,y:Math.round(q.m.y*10)/10}};ms.push({id:q.p.id,m:m})});
   ms.sort(function(a,b){return a.m-b.m});var at=function(k){return ms[Math.min(ms.length-1,Math.floor(k*(ms.length-1)+0.5))].m};F.median_m=Math.round(at(0.5));F.p90_m=Math.round(at(0.9));F.worst={id:ms[ms.length-1].id,m:Math.round(ms[ms.length-1].m)};
   F.folds=geoFolds(F,pts,pl);if(F.folds.length)F.problems.push("a fold between "+F.folds.map(function(f){return f.join(" and ")}).join("; ")+": these points disagree (one is marked in the wrong place)");
@@ -178,6 +208,9 @@ function wallToGeo(x,y,F,g){g=g||D.wall.geo;F=F||geoNow();if(!F||!F.cams)return 
 /* ----- the fit in words (the passive line on 3.1; Expert's honesty line) ----- */
 function geoWords(F,name){F=F||geoNow();if(!F||!F.cams)return"Not fitted: "+(F&&F.problems[0]||"no points");var w=F.worst,nm=name?name(w.id):w.id;
   return"Median "+F.median_m+" m · 90 % under "+F.p90_m+" m · worst: "+nm+", "+w.m+" m"+(F.folds.length?" · a fold: "+F.folds.map(function(f){return f.map(function(id){return name?name(id):id}).join(" and ")}).join("; "):"")}
+/* (80 → 100 % · The map, part 3) the strip camera's sections in words: each its span, its scale along the river (metres a tile) and its eye */
+function geoSectionsWords(F){F=F||geoNow();if(!F||!F.cams)return"not fitted";var pl=D.wall.plane,tile=GEO_RULES.tile_cm*pl.pxcm,SC=(D.wall.geo.camera.sections||[{x0:0,x1:pl.w}]);
+  return SC.length+(SC.length===1?" section":" sections")+": "+SC.map(function(sc,i){var c=F.cams[i]||F.cams[0],mid=(sc.x0+sc.x1)/2;return Math.round(sc.x0)+"-"+Math.round(sc.x1)+", a tile ≈ "+(Math.round(tile/geoAlongB(F,mid)*10)/10)+" m along the river, the eye "+Math.round(c.h)+" m up and "+(Math.round(c.off/100)/10)+" km offshore"}).join("; ")}
 /* a point's error in words: "12 m · a quarter tile" */
 function geoTiles(t){return t<0.2?"a fraction of a tile":t<0.375?"a quarter tile":t<0.75?"half a tile":t<1.5?"about a tile":Math.round(t)+" tiles"}
 /* the honesty line's number: the median, rounded to the step (never under it) */
@@ -233,5 +266,53 @@ function placePaintedSpot(p,F){var y=p.pos.y,sh=((p.world&&p.world.shapes)||[]).
 /* the proposal for its spot today (half-automatic, _4.10 §5.3): the nearest named feature of the open map data (a church, a lookout) to
    its painted spot, within 400 m; -> {id, name, at, wikidata, m} or null */
 function geoProposal(p,src,F){var at=placePaintedSpot(p,F),best=null;if(!at||!src)return null;(src.places||[]).forEach(function(q){if(!q.n)return;var m=geoDistance(at,{lat:q.at[0],lon:q.at[1]});if(m<=400&&(!best||m<best.m))best={id:"osm:"+q.id,name:q.n,at:{lat:q.at[0],lon:q.at[1]},wikidata:q.wd||"",m:Math.round(m)}});return best}
+/* ----- (80 → 100 % · The map, part 3, _4.10 M8) an old plan's own georeference, pure: its control points (the record's geo.points: a
+   feature drawn on the plan, in the scan's pixels, and its spot today) fit an affine map from today's city (the wall's local metres) to the
+   scan's pixels, weighted least squares, and a thin-plate spline takes the rest (the record's lambda). -> {A [a0, a1, a2, b0, b1, b2], T,
+   err {id: m} (each point's affine error on the ground), median_m, n, mpp (metres a scan pixel)}; null under three points ----- */
+function geoOldFit(G0){var g=D.wall.geo,P=(G0&&G0.points||[]).filter(function(p){return p.at&&p.px});if(P.length<3)return null;
+  var Q=P.map(function(p){var v=geoLocal(g,p.at.lat,p.at.lon);return{p:p,e:v[0],n:v[1],w:+p.weight||1}}),solve=function(k){var A=[[0,0,0],[0,0,0],[0,0,0]],r=[0,0,0];
+    Q.forEach(function(q){var row=[1,q.e,q.n];for(var i=0;i<3;i++){r[i]+=q.w*row[i]*q.p.px[k];for(var j=0;j<3;j++)A[i][j]+=q.w*row[i]*row[j]}});return geoSolve(A,r)};
+  var a=solve(0),b=solve(1);if(!a||!b)return null;var A=a.concat(b),mpp=1/Math.sqrt(Math.abs(a[1]*b[2]-a[2]*b[1])),src=[],dst=[],wt=[],err={},ms=[];
+  Q.forEach(function(q){var x=A[0]+A[1]*q.e+A[2]*q.n,y=A[3]+A[4]*q.e+A[5]*q.n,rx=q.p.px[0]-x,ry=q.p.px[1]-y,m=Math.round(Math.hypot(rx,ry)*mpp);err[q.p.id]=m;ms.push(m);src.push([q.e/1000,q.n/1000]);dst.push([rx/1000,ry/1000]);wt.push(q.w)});
+  ms.sort(function(u,v){return u-v});return{A:A,T:geoTpsFit(src,dst,+G0.lambda||0,wt),err:err,median_m:ms[Math.floor(ms.length/2)],n:Q.length,mpp:Math.round(mpp*100)/100}}
+/* a spot of today's city on the old plan's scan, in its pixels -> [x, y] */
+function geoOldPx(OF,lat,lon){var v=geoLocal(D.wall.geo,lat,lon),A=OF.A,t=geoTpsAt(OF.T,v[0]/1000,v[1]/1000);return[A[0]+A[1]*v[0]+A[2]*v[1]+t[0]*1000,A[3]+A[4]*v[0]+A[5]*v[1]+t[1]*1000]}
+
+/* ----- (80 → 100 % · The map, part 3) the Editor's half-automatic registration, pure (Unity GeoSnap, WikidataProposer, PointProposer) ----- */
+/* the corners of the open map data's buildings, decoded once (world/geo-corners-lab.js: "dlat,dlon;..." in 1e-5 degrees) -> [[lat, lon]] */
+var GEO_CORNERS=null;
+function geoCorners(src){if(!src)return[];if(GEO_CORNERS&&GEO_CORNERS.src===src)return GEO_CORNERS.c;var o=src.origin,c=src.c?src.c.split(";").map(function(t){var v=t.split(",");return[o[0]+(+v[0])*src.step,o[1]+(+v[1])*src.step]}):[];GEO_CORNERS={src:src,c:c};return c}
+/* a spot picked on today's map, snapped: to the nearest building's corner within tol metres, else the nearest point of a named street's
+   line within tol; -> {at {lat, lon}, kind "corner" | "street" | "", name (the street's), m (how far it moved)} */
+function geoSnap(at,tol,osm,corners){var g=D.wall.geo,q=geoLocal(g,at.lat,at.lon),best=null;
+  (corners||[]).forEach(function(c){var v=geoLocal(g,c[0],c[1]),m=Math.hypot(v[0]-q[0],v[1]-q[1]);if(m<=tol&&(!best||m<best.m))best={v:v,m:m,kind:"corner",name:""}});
+  if(!best)((osm&&osm.streets)||[]).forEach(function(w){for(var i=0;i<w.p.length-1;i++){var A=geoLocal(g,w.p[i][0],w.p[i][1]),B=geoLocal(g,w.p[i+1][0],w.p[i+1][1]),dx=B[0]-A[0],dy=B[1]-A[1],L2=dx*dx+dy*dy||1e-9,
+      t=Math.max(0,Math.min(1,((q[0]-A[0])*dx+(q[1]-A[1])*dy)/L2)),v=[A[0]+t*dx,A[1]+t*dy],m=Math.hypot(v[0]-q[0],v[1]-q[1]);if(m<=tol&&(!best||m<best.m))best={v:v,m:m,kind:"street",name:w.n||""}}});
+  if(!best)return{at:{lat:at.lat,lon:at.lon},kind:"",name:"",m:0};var ll=geoLatLon(g,best.v[0],best.v[1]);return{at:{lat:Math.round(ll.lat*1e5)/1e5,lon:Math.round(ll.lon*1e5)/1e5},kind:best.kind,name:best.name,m:Math.round(best.m*10)/10}}
+/* a name as Wikidata's search keys it: its article off, before any comma, lower case ("O largo Vitorino Damásio, Santos" -> "largo vitorino damásio") */
+function geoNameKey(n){return String(n||"").split(",")[0].trim().replace(/^(o|a|os|as|the)\s+/i,"").toLowerCase()}
+/* Wikidata's proposals by name (_4.10 §5.5 step 2): each place with no control point gets its item as a new point (its coordinates, its
+   label, its marker's spot on the wall, kind "new"); each control point with no Wikidata id gets its item to link (kind "link"); an item
+   counts only within wd_km of the place's painted spot or the point's map spot (a name returns churches anywhere); one refused or already
+   used is never proposed again; a new point only where the painting shows it (its spot inside the plane through the fit F). wd:
+   GEO_WIKIDATA_LAB; paint(p): a place's painted spot -> [{id, kind, q, label, at, place | point, m, wall}] */
+function geoWdProposals(g,places,wd,paint,F){if(!wd||!wd.names)return[];var keys={},out=[],ref=g.refused||[],used=function(q){return(g.points||[]).some(function(c){return c.wikidata===q})};
+  Object.keys(wd.names).forEach(function(n){keys[geoNameKey(n)]=wd.names[n]});
+  var near=function(name,ref0){var L0=keys[geoNameKey(name)];if(!L0||!ref0)return null;var best=null;L0.forEach(function(it){if(!it.at)return;var m=geoDistance(ref0,{lat:it.at[0],lon:it.at[1]});if(m<=GEO_PROPOSE.wd_km*1000&&(!best||m<best.m))best={it:it,m:m}});return best};
+  (places||[]).forEach(function(p){var T0=p.today||{},nm=(T0.name&&(T0.name.pt||T0.name.en))||"",ps=paint(p);if(!nm||!ps)return;var b=near(nm,ps);if(!b)return;var at={lat:b.it.at[0],lon:b.it.at[1]},id="wd:"+b.it.q+"|"+p.id;
+    var v=F&&F.cams?geoToWall(at.lat,at.lon,null,F,g):null;if(!v||!v.inside||used(b.it.q)||ref.indexOf(id)>=0||(g.points||[]).some(function(c){return geoDistance(c.at,at)<=GEO_PROPOSE.dup_m}))return;
+    out.push({id:id,kind:"new",q:b.it.q,label:b.it.label,at:at,place:p.id,m:Math.round(b.m),wall:{x:p.pos.x,y:p.pos.y}})});
+  (g.points||[]).forEach(function(c){if(c.wikidata)return;var nm=c.what&&(c.what.pt||c.what.en),b=near(nm,c.at);if(!b)return;var id="wd:"+b.it.q+"|"+c.id;if(used(b.it.q)||ref.indexOf(id)>=0)return;
+    out.push({id:id,kind:"link",q:b.it.q,label:b.it.label,at:{lat:b.it.at[0],lon:b.it.at[1]},point:c.id,m:Math.round(b.m)})});
+  return out}
+/* the point proposer (_4.10 §5.5 step 2): the painting's two ends on its river line and the river line every quarter of the wall, each
+   paired with today's shore at the same place along the river (through the fit: the shore's spot at s, its wall spot from the eye);
+   proposed, never confirmed by itself: the author drags the wall mark onto the painted water's edge and confirms (where the shore moved,
+   landfill, it is refused). A proposal on an existing mark is left out. -> [{id, kind "end" | "river", f (share of the width), wall, at}] */
+function geoPointProposals(g,F,pl){if(!F||!F.cams)return[];var ref=g.refused||[],out=[];[0].concat(GEO_PROPOSE.quarters,[1]).forEach(function(f){var x=f*pl.w,s=geoAlongS(F,x),ll=geoFromSD(g,s,0),v=geoToWall(ll.lat,ll.lon,2,F,g),id="pp:"+f;
+    if(!v||ref.indexOf(id)>=0)return;var w={x:Math.round(x*10)/10,y:Math.round(Math.max(0,Math.min(pl.h,v.y))*10)/10};
+    if((g.points||[]).some(function(c){return Math.hypot(c.wall.x-w.x,c.wall.y-w.y)<=GEO_PROPOSE.dup_wall}))return;
+    out.push({id:id,kind:f===0||f===1?"end":"river",f:f,wall:w,at:{lat:Math.round(ll.lat*1e5)/1e5,lon:Math.round(ll.lon*1e5)/1e5}})});return out}
 /* a bearing's compass word (eight points) */
 function geoCompass(b){return["north","north-east","east","south-east","south","south-west","west","north-west"][Math.round(((b%360)+360)%360/45)%8]}

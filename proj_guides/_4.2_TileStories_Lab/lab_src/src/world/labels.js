@@ -18,13 +18,14 @@ function lbClamp(b,B){var x=Math.max(B.x0,Math.min(B.x1-b.w,b.x)),y=Math.max(B.y
 function lbArea(a,b){var w=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),h=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);return w>0&&h>0?w*h:0}
 /* items: [{id, w, h, x, y (the look's place: the box's top left), ax, ay, r (its marker: centre and radius), pri (lower = more important)}],
    obstacles: [{x, y, r, id}] (the markers) or [{box: {x, y, w, h}, id}] (a model standing on the wall: its box, which every label keeps
-   clear of, its own place's too; 2.5, call 62 d), B: {x0, y0, x1, y1} (the screen's safe band), o: D.wall.displacement, u: wall units per px,
+   clear of, its own place's too; 2.5, call 62 d; hard: true, the phone's chrome over the wall: a label it would cover is hidden instead), B: {x0, y0, x1, y1} (the screen's safe band), o: D.wall.displacement, u: wall units per px,
    scr: the whole screen (a place on it but under the search or the action bar hides its label; none: the band).
    Returns per item {x, y, hidden, moved (px)} in the items' order. */
 function labelsPlace(items,obstacles,B,o,u,scr){var SB=scr||B;u=u||1;var g=(o.overlap_threshold_px||0)*u,max=(o.max_displacement_px||0)*u,out=items.map(function(){return null});
   var order=items.map(function(it,i){return i}).sort(function(a,b){var A=items[a],Bb=items[b];return o.displacement_tiebreak==="symmetric"?(A.y-Bb.y)||(A.x-Bb.x):(A.pri-Bb.pri)||(A.y-Bb.y)||(A.x-Bb.x)});
-  var marks=function(it){return obstacles.filter(function(m){return m.box||m.id!==it.id}).map(function(m){return m.box||{x:m.x-m.r,y:m.y-m.r,w:2*m.r,h:2*m.r}})},placed=[];
-  var cost=function(b,it){var c=0;placed.forEach(function(p){if(lbHit(b,p,g))c+=1e6+lbArea(b,p)});marks(it).forEach(function(m){if(lbHit(b,m,0))c+=1e3+lbArea(b,m)});return c};
+  // a hard obstacle (hard: the phone's chrome over the wall, world/map-layers.js) counts as a placed label: a label never sits under it
+  var marks=function(it){return obstacles.filter(function(m){return m.box||m.id!==it.id}).map(function(m){var b=m.box||{x:m.x-m.r,y:m.y-m.r,w:2*m.r,h:2*m.r};return m.hard?{x:b.x,y:b.y,w:b.w,h:b.h,hard:1}:b})},placed=[];
+  var cost=function(b,it){var c=0;placed.forEach(function(p){if(lbHit(b,p,g))c+=1e6+lbArea(b,p)});marks(it).forEach(function(m){if(lbHit(b,m,0))c+=(m.hard?1e6:1e3)+lbArea(b,m)});return c};
   var moved=function(b,it){return Math.hypot(b.x-it.x,b.y-it.y)};
   /* a place off the screen keeps its label where its look puts it (off the screen with it); a place under the chrome (the search, the
      action bar) hides its label; only the places in the band make room */
@@ -44,7 +45,7 @@ function labelsPlace(items,obstacles,B,o,u,scr){var SB=scr||B;u=u||1;var g=(o.ov
       {x:it.ax+d*0.7,y:it.ay-d*0.7-it.h},{x:it.ax+d*0.7,y:it.ay+d*0.7},{x:it.ax-d*0.7-it.w,y:it.ay-d*0.7-it.h},{x:it.ax-d*0.7-it.w,y:it.ay+d*0.7});
     /* beside each model box the label meets: right of it, left of it, over it, under its base (a standing model is never covered: these
        may move it past the largest move, its leader line drawn) */
-    obstacles.forEach(function(m){var b=m.box;if(!b||!lbHit({x:it.x,y:it.y,w:it.w,h:it.h},b,g))return;c.push({x:b.x+b.w+g,y:it.y,box:1},{x:b.x-it.w-g,y:it.y,box:1},{x:it.x,y:b.y-it.h-g,box:1},{x:it.x,y:b.y+b.h+g,box:1})});
+    obstacles.forEach(function(m){var b=m.box;if(!b||m.hard||!lbHit({x:it.x,y:it.y,w:it.w,h:it.h},b,g))return;c.push({x:b.x+b.w+g,y:it.y,box:1},{x:b.x-it.w-g,y:it.y,box:1},{x:it.x,y:b.y-it.h-g,box:1},{x:it.x,y:b.y+b.h+g,box:1})});
     var best=null,bc=Infinity;c.forEach(function(p){var b=lbClamp({x:p.x,y:p.y,w:it.w,h:it.h},B);if(moved(b,it)>max&&p!==c[0]&&!p.box)return;var k=cost(b,it);if(k<bc){bc=k;best=b}});
     var hidden=bc>=1e6;if(!hidden)placed.push(best);out[i]={x:best.x,y:best.y,hidden:hidden,moved:moved(best,it)/u}});
   return out}

@@ -42,7 +42,8 @@ What each test file in this folder checks, by the modules it covers. How to run 
   opens by its loudness, a recorded set without curves from a file falls back to the letters (a mutation: a player that ignores
   the curves turns three checks red).
 - *The world:* Ask about the view (`world/camera-ask`): `tests/test8p.js` checks the pill, the pins, the context, each
-  suggestion, the hunt, moving the phone, the model's tools and a card opened from a pin. The test wall and the guide's
+  suggestion (the route chip fills My list on the Lisbon wall, P10.7e), the hunt, moving the phone, the model's tools (its list_add
+  offers places for My list) and a card opened from a pin. The test wall and the guide's
   button (`world/wall`, `world/guide-button`): `tests/test8s.js` checks the test wall, the pan and zoom, Azu's remarks and
   their taps, the button's rules and the rise to Full. The markers on the picture (`world/markers`): `tests/test8v.js`
   checks the markers at rest, after a real drag and a zoom, the Ribeira wall's points, the Wall button and the markers'
@@ -1069,7 +1070,8 @@ What each test file in this folder checks, by the modules it covers. How to run 
 - *The visit's time: importance, the real times and the Editor* (`world/route-plan` the fill, `core/scope` the importance and M3, `world/places`
   levelRank and interestRollup, `world/visit-time` the Depth, `world/wall-route` the plan, `editor/kit` kImp, round P10.7t, calls 143, 145,
   147): `tests/test13o.js` (Node, 2 s) runs the study's fixtures (`_4.6.1` §5) on the rules as the page runs them: M3 on the Lab's data gives
-  the study's table (the hearts, the guard, Tell me more 7 / 8, the new Deep blocks 9); the wall tour at 2.0 / 4.8 / 6.2 / 7.2 min with Ryan's
+  the study's table (the hearts, the guard, Tell me more 7 / 8, the new Deep blocks 9; each stand-in card read as its own blocks of the
+  study plus the Deep ones: the Story and Practical Info blocks added since are new content); the wall tour at 2.0 / 4.8 / 6.2 / 7.2 min with Ryan's
   word times; 27 notches, Quick at 10, Normal at 20, Deep at 26, the nearest notch, the scene by level; the authors' order; My list 1.2 / 3.7 /
   4.8 / 5.8; Normal without the Domed church 5.1; the 20-place example 13.7 / 57.7 / 76.6 / 90.0 and 30.1 min (routeRefill); a level's Priority
   in the fill and the finder; the interest bonus; the over-time notice (MUTATE: m3, fill, notch, order, rank, interest, scene, refill).
@@ -1206,8 +1208,10 @@ What each test file in this folder checks, by the modules it covers. How to run 
   crossed points fold, named; [streets] a street's baked points on the camera's projection, and back through `wallToGeo` within the fit's
   median; [credit] the map records credited (ODbL); [google] Google refused as a bake source; [when] the layers' When is Today; [api] the
   door of São Paulo, the site's 3.4 km, the today record and its migration; [sweep] each Built year on its own beat in time order, Calm
-  slower, Reduce Motion steps; [zoom] the quake's highlight and its zoom (MUTATE: fit, worst, fold, streets, credit, google, when, sweep,
-  zoom). `tests/test14i.js` (about 2 min) presses the developer's controls: the console's `tm_sweep`, `tm_rings`, `tm_highlight`,
+  slower, Reduce Motion steps; [zoom] the quake's highlight and its zoom; [along] three sections each its own scale along the river, each
+  stretch's slope within 2 %; [panel22] the 22 m panel's ten sections along a 12 km river, every slope within 2 %, the two directions
+  inverse; [blend] the Lab section split in two, the eye gliding with no jump, each section's own camera at its middle (MUTATE: fit,
+  worst, fold, streets, credit, google, when, sweep, zoom, along, blend). `tests/test14i.js` (about 2 min) presses the developer's controls: the console's `tm_sweep`, `tm_rings`, `tm_highlight`,
   `geo_points`, `geo_streets`, `geo_shore`, `geo_spots`, `geo_time`; [forms] Fun, Reduce Motion, text L; [editor] Georeference, Highlights,
   Where it stands today (one Undo step), the painted spot, 5.2's Map layer looks (MUTATE: sweep, rings, highlight, points, streets, shore,
   spots, time). Moved: test14f [visible] and the console's `tm_fun` (Fun's four ticks), `tm_grow`'s and `ct_acts`' waits (the sweep runs),
@@ -1313,6 +1317,20 @@ What each test file in this folder checks, by the modules it covers. How to run 
   (MUTATE: arrow, list, stamp, day, bell, sink, lands, j3, quiet). Stale expectations updated (naming the change): test14n (J3's telling
   is the journey `journey:morning_1755`, its home world/time-play-plan.js loaded), `tm_zoom` in `world/time-day-scenes.js` (the story's
   id).
+- **80 → 100 % · The map, part 3** (calls 178, 222, 223; `_4.11` §8.3): `tests/test15e.js` (about 2 min) through the visitor's and the
+  Editor's own controls: [crowd] Today's city at the painting's east end, Expert and Fun at text M and L: no word under the phone's chrome
+  or off the screen, the edge arrow's words by their arrow and You are here clear of them, no wall name under the chrome, no pointer showing
+  under the badge; [pick] 3.1's map picker by a real click, snapped, one Undo step; Alt free; [nudge] the arrows on the picker (Shift 10 m),
+  a burst one Undo step; a pressed handle on the Lab's wall selected (the place under it never tapped) and nudged; [today] 3.3.1's Pick on
+  the map; [spot] M16's + Add a spot, named from the open map data, an answer the questions can pick, one Undo step; [wikidata] the
+  proposals by name, Accept links, Refuse keeps out, a place's point gone comes back new; [proposer] the painting's ends and river, Accept
+  a softer point; [oldmap] Expert's 1650 plan drapes Tinoco's plan over the east end, its credit, Fun no switch, the record public domain
+  with its nine points. `MUTATE=1` turns each red (crowd, pick, snap, nudge, today, spot, wikidata, proposer, oldmap). test14h gains
+  [along], [panel22] and [blend] (Node). Stale expectations updated: test8p's route chip and the model's list_add (P10.7e: My list, on the
+  Lisbon wall; 33 words), test12h's [stage] (the card's top band: Stories here since round 80 % Stories), test13o's stand-in cards (the
+  study's blocks, each card's own); test11a's [media] green by the fix (the Today Map drawn by the Media frame). With the new look and
+  use: test14h's [when] counts five map uses, test14i's [editor] six Map layer looks; test15d's [rise] taps the painting itself, never the
+  phone's chrome (a pointer now sits under the direction badge).
 - **80 → 100 % · The map, part 2** (calls 178, 219, 220; `_4.11` §8.3, §8.2's S1): `tests/test15d.js` (about 3 min) through the visitor's
   controls: [rise] Fun's cells pop with soft ticks, Expert's real tap names a building's height, the sources line; [name] the palace's today
   one true name (the Praça do Comércio) on the card's Visit, its Today Map, Today's city's list, Go see it and show_today; [edge] its spot

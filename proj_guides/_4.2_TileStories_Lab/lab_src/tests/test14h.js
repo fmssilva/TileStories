@@ -15,14 +15,22 @@
 //            site to São Paulo 3.4 km; each place's today (one reader) and its spot; an older config's Today string migrates to the record;
 // [sweep]    timeSweep: from c. 1700 back to 1147 each Built year on its own beat, newest first (1700, 1590, 1520, 1500, 1300), times rising;
 //            forward the reverse; Calm slower; Reduce Motion steps; no year between: one glide; Reduce Motion with none: a cut;
+// [along]    (80 → 100 % · The map, part 3) a synthetic wall of three sections, each its own scale along the river (0.6, 0.75, 0.68 units a
+//            metre, joined): the fit recovers each stretch's slope within 2 % and every point under a metre; one straight line misses;
+// [panel22]  the 22 m panel's piecewise scale: a synthetic 8360-unit panel of ten sections along a 12 km river, each its own scale (0.45 to
+//            0.9): every stretch's slope within 2 %, never backwards, every point under 2 m, geoAlongS and geoAlongX inverse to 0.01;
+// [blend]    the camera's section blending on the Lab section split in two (0-320, 320-640): the eye glides (no jump at the join, the mix
+//            linear between the two middles, each section's own at its middle), the demo points round-trip within a unit, the median
+//            within 40 % of the one-section fit's;
 // [zoom]     the quake's highlight on the Years axis (its span on the quake's stop), its zoom's five stops each with a still; setZoom
 //            refuses a move with no by; the build's check names a zoom with fewer than two stops; Fun's four ticks (1147 among them).
-// MUTATE=1 (or a list: fit, worst, fold, streets, credit, google, when, sweep, zoom): the camera's height never fitted; the errors zeroed; no
+// MUTATE=1 (or a list: fit, worst, fold, streets, credit, google, when, sweep, zoom, along, blend; along also turns [panel22] red): the camera's height never fitted; the errors zeroed; no
 //   fold check; latitude and longitude swapped in the bake; the credit unchecked; Google accepted; the layers' When ignored; the sweep's
-//   events in the wrong order; the zoom's checks off. Each turns its checks red.
+//   events in the wrong order; the zoom's checks off; the sections' joins ignored (one line); the camera never blended. Each turns its
+//   checks red.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 900) : '')); };
-const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['fit', 'worst', 'fold', 'streets', 'credit', 'google', 'when', 'sweep', 'zoom'] : process.env.MUTATE.split(',')) : [];
+const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['fit', 'worst', 'fold', 'streets', 'credit', 'google', 'when', 'sweep', 'zoom', 'along', 'blend'] : process.env.MUTATE.split(',')) : [];
 const SRC = path.join(__dirname, '..', 'src');
 const mut = (k, s, a, b, why) => { if (!MUT.includes(k)) return s; if (s.indexOf(a) < 0) throw new Error('MUTATE ' + k + ': no ' + a); console.log('MUTATION: ' + why); return s.split(a).join(b) };
 const events = [];
@@ -44,6 +52,8 @@ load('world/geo-plan.js', s => {
   s = mut('streets', s, 'var v=geoToWall(q[0],q[1],null,F);if(v&&v.inside)run.push(', 'var v=geoToWall(q[1],q[0],null,F);if(v&&v.inside)run.push(', 'latitude and longitude swapped in the bake');
   s = mut('credit', s, 'if(!r.credit||!r.credit.en||!r.credit.pt)out.push(', 'if(false)out.push(', 'the credit unchecked');
   s = mut('google', s, 'if(from.indexOf(r)>=0)throw new Error(', 'if(false)throw new Error(', 'Google accepted');
+  s = mut('along', s, 'joins=secs.slice(1).map(function(sc){return sc.x0});', 'joins=[];', 'the sections\' joins ignored: one line');
+  s = mut('blend', s, 'function geoCamAt(F,x){var C=F.cams;if(C.length===1)return C[0];', 'function geoCamAt(F,x){var C=F.cams;return C[0];', 'the camera never blended');
   return s });
 if (MUT.includes('when')) vm.runInContext('effectWhen=function(){return null}', cx);
 MUT.forEach(m => console.log('MUTATION: ' + m));
@@ -95,7 +105,7 @@ ok('[google] Google is refused as a bake source (it throws); the build\'s check 
 // ---------- [when] ----------
 const wh = J(`(function(){var U=D.wall.onWall.filter(function(u){return/^ml_/.test(u.look)}),out={n:U.length,home:U.map(function(u){return whenFits(effectWhen(u))}),looks:D.effects.looks.filter(function(l){return l.kind==="map layer"}).map(function(l){return l.when})};
   setTime("years",stopIndex("years","today"),"map");out.today=U.map(function(u){return whenFits(effectWhen(u))});timeHome("home");return out})()`);
-ok('[when] every Map layer look\'s When is Today: the four uses (round 80 % · The map: the city in 3D) fit at today, none as painted', wh.n === 4 && wh.home.every(v => v === false) && wh.today.every(v => v === true) && wh.looks.every(w => w && w.axis === 'years' && w.stops.join() === 'today'), wh);
+ok('[when] every Map layer look\'s When is Today: the five uses (round 80 % · The map: the city in 3D; 80 → 100 % · The map, part 3: Tinoco\'s plan) fit at today, none as painted', wh.n === 5 && wh.home.every(v => v === false) && wh.today.every(v => v === true) && wh.looks.every(w => w && w.axis === 'years' && w.stops.join() === 'today'), wh);
 
 // ---------- [api] ----------
 const api = J(`(function(){var F=geoNow(),p=D.wall.geo.points.filter(function(q){return q.id==="cp_saopaulo"})[0],w=geoToWall(p.at.lat,p.at.lon,p.at.z_m),b=wallToGeo(p.wall.x,p.wall.y),
@@ -125,6 +135,38 @@ const zm = J(`(function(){var A=axisOf("years"),h=axisHighlights(A)[0],sp=hlSpan
 ok('[zoom] the quake\'s highlight sits on the quake\'s stop; its zoom\'s five stops each a still; setZoom refuses no by; a zoom of one stop is a problem; Fun\'s four ticks',
   zm.id === 'hl_quake' && zm.sp.v0 === zm.quake && zm.sp.v1 === zm.quake && zm.stills.join() === 'before,cracks,river,ash,ash' && zm.t && zm.ok1 && zm.za.a === 'z_shock' && zm.za.b === 'z_wave' &&
   zm.pr.length === 1 && zm.clean === 0 && zm.fun.join() === 'y1147,c1700,quake,today', zm);
+
+// ---------- [along] three sections, three scales ----------
+const al = J(`(function(){var g=JSON.parse(JSON.stringify(D.wall.geo)),cam={yh:180,f:4200,h:75,off:1300},sl=[0.6,0.75,0.68],k0=[730,1030,1300],x0=-6,pts=[];
+  // the true line: x0 at s 730, then each stretch its slope; the joins at the wall's thirds
+  var X=function(s){var x=x0,a=k0[0];for(var i=0;i<3;i++){var e=i<2?k0[i+1]:1e9,t=Math.min(s,e);if(t>a)x+=sl[i]*(t-a);a=e}return x};
+  for(var i=0;i<18;i++){var s=745+i*52,d=[200,700,400,1000,300,850][i%6],ll=geoFromSD(g,s,d),z=geoTerrain(g,d)+[6,20,4,12,10,2][i%6];pts.push({id:"a"+i,what:T("a"+i,"a"+i),wall:{x:X(s),y:cam.yh+cam.f*(cam.h-z)/(d+cam.off)},at:{lat:ll.lat,lon:ll.lon,z_m:z},from:"author",state:"confirmed",weight:1})}
+  g.points=pts;g.warp={kind:"tps",lambda:0};g.camera={sections:[{x0:0,x1:X(k0[1])},{x0:X(k0[1]),x1:X(k0[2])},{x0:X(k0[2]),x1:640}]};var F=geoFit(g,D.wall.plane),sls=F.along.slopes||[];
+  var mid=[860,1150,1500].map(function(s){return Math.abs(geoAlongX(F,s)-X(s))});return{slopes:sls,err:sls.map(function(v,i){return Math.abs(v-sl[i])/sl[i]}),worst:F.worst,mid:mid}})()`);
+ok('[along] three sections with three scales along the river: each stretch\'s slope within 2 %, every point under a metre',
+  al.slopes.length === 3 && al.err.every(e => e < 0.02) && al.worst.m < 1 && al.mid.every(m => m < 0.5), al);
+
+// ---------- [panel22] the 22 m panel's piecewise scale ----------
+const pn = J(`(function(){var keep=D.wall.plane,pl={w:8360,h:2200,pxcm:3.8},g=JSON.parse(JSON.stringify(D.wall.geo));D.wall.plane=pl;
+  // a straight river 12 km west to east, the terrain the Lab's; ten sections, each its own scale
+  g.shore=[[38.70,-9.23],[38.70,-9.092]];var n=10,sl=[0.45,0.6,0.9,0.7,0.5,0.8,0.65,0.55,0.85,0.75],ks=[],x=0,s=0,L=12000/n,pts=[],secs=[];
+  for(var i=0;i<n;i++){ks.push({s:s,x:x});s+=L;x+=sl[i]*L}var tot=x,sc=pl.w/tot;sl=sl.map(function(v){return v*sc});ks=ks.map(function(k){return{s:k.s,x:k.x*sc}});ks.push({s:12000,x:pl.w});
+  var X=function(s){for(var i=0;i<n;i++)if(s<=ks[i+1].s||i===n-1)return ks[i].x+sl[i]*(s-ks[i].s)},cam={yh:900,f:9000,h:120,off:2500};
+  for(var i2=0;i2<n;i2++){secs.push({x0:ks[i2].x,x1:ks[i2+1].x});for(var j=0;j<4;j++){var ss=ks[i2].s+L*(0.12+0.25*j),d=[150,600,350,900][j],ll=geoFromSD(g,ss,d),z=geoTerrain(g,d)+5;
+    pts.push({id:"p"+i2+"_"+j,what:T("p","p"),wall:{x:X(ss),y:cam.yh+cam.f*(cam.h-z)/(d+cam.off)},at:{lat:ll.lat,lon:ll.lon,z_m:z},from:"author",state:"confirmed",weight:1})}}
+  g.points=pts;g.camera={sections:secs};g.warp={kind:"tps",lambda:0};var F=geoFit(g,pl),S=F.along.slopes||[],inv=0;
+  for(var q=0;q<=40;q++){var xx=pl.w*q/40;inv=Math.max(inv,Math.abs(geoAlongX(F,geoAlongS(F,xx))-xx))}D.wall.plane=keep;
+  return{n:S.length,err:S.map(function(v,i){return Math.abs(v-sl[i])/sl[i]}),back:F.along.back,worst:F.worst,inv:inv}})()`);
+ok('[panel22] the 22 m panel: ten sections each its own scale along a 12 km river: every stretch\'s slope within 2 %, never backwards, every point under 2 m, the two directions inverse',
+  pn.n === 10 && pn.err.every(e => e < 0.02) && !pn.back && pn.worst.m < 2 && pn.inv < 0.01, pn);
+
+// ---------- [blend] the camera's section blending, on the Lab section split in two ----------
+const bl = J(`(function(){var g=JSON.parse(JSON.stringify(D.wall.geo)),F1=geoFit(g,D.wall.plane);g.camera={sections:[{x0:0,x1:320},{x0:320,x1:640}]};var F=geoFit(g,D.wall.plane),C=F.cams,
+    y=function(c){return c.yh+c.f*(c.h-20)/(500+c.off)},e=1e-4,jump=Math.abs(y(geoCamAt(F,320-e))-y(geoCamAt(F,320+e))),m0=geoCamAt(F,C[0].mid),m1=geoCamAt(F,C[1].mid),q=geoCamAt(F,(C[0].mid+C[1].mid)/2),
+    lin=Math.abs(q.f-(C[0].f+C[1].f)/2)+Math.abs(q.yh-(C[0].yh+C[1].yh)/2),keep=D.wall.geo;D.wall.geo=g;var rt=0;g.points.forEach(function(p){var v=geoToWall(p.at.lat,p.at.lon,p.at.z_m,F,g);rt=Math.max(rt,Math.hypot(v.x-p.wall.x,v.y-p.wall.y))});D.wall.geo=keep;
+  return{two:C.length,differ:Math.abs(C[0].f-C[1].f)>1,jump:jump,own:m0.f===C[0].f&&m1.f===C[1].f,lin:lin,rt:rt,med1:F1.median_m,med2:F.median_m}})()`);
+ok('[blend] the Lab section split in two: two cameras, the eye glides (no jump at the join, a linear mix between the middles, each its own at its middle), the demo points round-trip within a unit, the median within 40 % of one section\'s',
+  bl.two === 2 && bl.differ && bl.jump < 1e-3 && bl.own && bl.lin < 1e-6 && bl.rt < 1 && Math.abs(bl.med2 - bl.med1) <= 0.4 * bl.med1, bl);
 
 console.log(fails ? 'FAILED ' + fails : 'ALL PASS');
 process.exit(fails ? 1 : 0);

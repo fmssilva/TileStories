@@ -15,13 +15,26 @@
    Unity: MapLayerView (the baked polylines as one ribbon mesh with a soft emissive URP shader, parented to the tracked wall; the labels
    in the marker-label system), the bar a UI Toolkit view; the dim a quad over the wall's art. */
 ["ml_title","ml_menu_line","ml_streets","ml_shore","ml_places","ml_credit","ml_honest","ml_see","ml_km","ml_walk","ml_still","ml_part","ml_gone","ml_inview","ml_more","ml_shore_tag",
- "ml_offer","ml_streets_line","ml_shore_line","ml_spots_line","ml_honest_line"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
+ "ml_offer","ml_streets_line","ml_shore_line","ml_spots_line","ml_honest_line","ml_gone_short","ml_part_short"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 /* the fixed rules: Fun's and text L's names at most; the fade out (s); the reveal's soft edge (the plane's share); text L's list */
 /* spot_gap_px (80 → 100 %, B2's To 100 %): the spots of Today's city closer than this on the phone (the long wall, the camera far) show
    their words for the place in focus only, so they never compete with the markers' names */
-var ML_RULES={labels_small:3,out_s:0.6,edge:0.08,inview:6,spot_gap_px:90};
+var ML_RULES={labels_small:3,out_s:0.6,edge:0.08,inview:6,spot_gap_px:90,chrome_gap_px:4};
+/* (80 → 100 % · The map, part 3, item 222) the phone's chrome over the wall while Today's city shows: the city bar, the pointers to places
+   off the screen, the direction badge, You are here and the guide on the wall. A word of the layers or a wall name never sits under one (a word cut under a chip
+   reads as broken): it takes its short form or waits for its focus. -> [{x0, y0, x1, y1, sel}] in the wall's units (skip: selectors left out) */
+var ML_CHROME=[".ml-bar",".mn-ptr.placed",".gw-dir",".gw-here",".azfab.onwall",".azfab.onwall .azgl"];
+function mlChromeBoxes(e,skip){var cv=e.ctx.canvas.getBoundingClientRect(),q=cv.width/(e.ctx.canvas.offsetWidth||cv.width)||1,g=ML_RULES.chrome_gap_px,out=[],
+    X=function(v){return((v-cv.left)/q-e.g.ox)/e.sc},Y=function(v){return((v-cv.top)/q-e.g.oy)/e.sc};
+  // the page may show the phone scaled (q): its rects come back to the canvas's own pixels first
+  ML_CHROME.forEach(function(sel){if(skip&&skip.indexOf(sel)>=0)return;[].forEach.call(ph.querySelectorAll(sel),function(el){var r=el.getBoundingClientRect();if(!r.width||!r.height)return;
+    out.push({sel:sel,x0:X(r.left)-g/e.sc,y0:Y(r.top)-g/e.sc,x1:X(r.right)+g/e.sc,y1:Y(r.bottom)+g/e.sc})})});return out}
+/* the wall's own names keep off the same chrome while Today's city shows (world/world.js asks; labelsPlace hides a name with no free room) */
+on("world.labelChrome",function(v,e){return mlShown()?v.concat(mlChromeBoxes(e).map(function(b){return{id:"chrome",hard:true,box:{x:b.x0,y:b.y0,w:b.x1-b.x0,h:b.y1-b.y0}}})):v});
+/* a name's short form on the wall: its leading article off (the, o, a, os, as) */
+function mlShortName(n){return String(n||"").replace(/^(the|o|a|os|as)\s+/i,"")}
 /* the visitor's group (runtime): on, which layers, the reveal's start, the lines said this time */
-ui.city={on:false,layers:{streets:true,shore:true,spots:true,city3d:false},t0:0,hideT0:0,shown:false,said:{},offered:false,by:""};
+ui.city={on:false,layers:{streets:true,shore:true,spots:true,city3d:false,oldmap:false},t0:0,hideT0:0,shown:false,said:{},offered:false,by:""};
 /* the wall's map uses (Places › The wall › On the wall, cue Button), each resolved now */
 function mlUses(){return(D.wall.onWall||[]).map(function(u){var r=effectResolve(u);return r&&r.kind==="map layer"?{u:u,r:r,layer:r.o.layer}:null}).filter(Boolean)}
 /* is the time at Today (every map look's When) */
@@ -66,8 +79,8 @@ function mlBar(){var el=ph.querySelector(".ml-bar"),C=ui.city,show=C.on&&C.shown
   el.setAttribute("aria-label",TXT("ml_title"));var big=mlBig(),hm=geoHonestM(),inv=big?mlInView():[];
   el.className="ml-bar"+(big?" ml-bar--big":"");
   el.innerHTML='<div class="ml-bar__head"><b class="ml-bar__title">'+esc(TXT("ml_title"))+'</b>'+compHtml("chip",{label:TXT("tc_home"),icon:"home",kind:"suggestion",attrs:' data-ml="home"'})+'</div>'+
-    '<div class="ml-bar__layers">'+[["streets","ml_streets"],["shore","ml_shore"],["spots","ml_places"]].concat(mlUses().some(function(m){return m.layer==="city3d"})?[["city3d","ml_city3d"]]:[]).map(function(x){return compHtml("chip",{label:TXT(x[1]),kind:"filter",on:!!C.layers[x[0]],attrs:' data-ml="'+x[0]+'" aria-pressed="'+!!C.layers[x[0]]+'"'})}).join("")+'</div>'+
-    '<div class="ml-bar__credit">'+esc(TXT("ml_credit"))+(C.layers.city3d?' · '+esc(TXT("ml_city3d_credit")):"")+(!mlFun()&&hm?' · '+esc(fmt(TXT("ml_honest"),hm)):"")+'</div>'+
+    '<div class="ml-bar__layers">'+[["streets","ml_streets"],["shore","ml_shore"],["spots","ml_places"]].concat(mlUses().some(function(m){return m.layer==="city3d"})?[["city3d","ml_city3d"]]:[]).concat(typeof oldOn==="function"&&oldOn()?[["oldmap","ml_oldmap"]]:[]).map(function(x){return compHtml("chip",{label:TXT(x[1]),kind:"filter",on:!!C.layers[x[0]],attrs:' data-ml="'+x[0]+'" aria-pressed="'+!!C.layers[x[0]]+'"'})}).join("")+'</div>'+
+    '<div class="ml-bar__credit">'+esc(TXT("ml_credit"))+(C.layers.city3d?' · '+esc(TXT("ml_city3d_credit")):"")+(C.layers.oldmap&&typeof oldOn==="function"&&oldOn()?' · '+esc(TXT("ml_oldmap_credit")):"")+(!mlFun()&&hm?' · '+esc(fmt(TXT("ml_honest"),hm)):"")+'</div>'+
     // (80 → 100 % · The map, part 2) Expert's sources line under the city in 3D: where its shapes and heights come from
     (C.layers.city3d&&audienceNow()==="expert"&&typeof GEO_HEIGHTS_LAB!=="undefined"?'<div class="ml-bar__sources">'+esc(fmt(TXT("ml_city3d_sources"),fmtNum(GEO_HEIGHTS_LAB.b.length)))+'</div>':"")+
     (inv.length?'<div class="ml-bar__inview">'+esc(fmt(TXT("ml_inview"),fmtList(inv.slice(0,ML_RULES.inview).concat(inv.length>ML_RULES.inview?[fmt(TXT("ml_more"),inv.length-ML_RULES.inview)]:[]))))+'</div>':"");
@@ -86,22 +99,28 @@ on("world.drawUnder",function(e,now){var U=mlUses();ML.pend=[];if(!U.length||!wo
   // the painting dims (the one look rule's cap), then each layer, revealed along the river from the museum's end (the right)
   x.save();if(dim>0){x.globalAlpha=Math.min(0.3,dim)*env.a;x.fillStyle=themeVar("--ts-map-dim");x.fillRect(-pl.w,-pl.h,pl.w*3,pl.h*3);x.globalAlpha=1}
   var x0=env.sweep<1?pl.w*(1-env.sweep*(1+ML_RULES.edge)):-pl.w;if(env.sweep<1){x.beginPath();x.rect(x0,-pl.h,pl.w*3,pl.h*3);x.clip()}ML.x0=x0;
-  act.forEach(function(m){x.globalAlpha=env.a;if(m.layer==="streets")mlStreets(e,B.streets,m.r,u);else if(m.layer==="shore")mlShore(e,B.shore,m.r,u);else if(m.layer==="spots")mlSpots(e,B.spots,m.r,u);else if(m.layer==="city3d"&&typeof mlCity3d==="function")mlCity3d(e,m.r,env);ML.drawn[m.layer]=Math.round(env.a*100)/100});
+  act.forEach(function(m){x.globalAlpha=env.a;if(m.layer==="streets")mlStreets(e,B.streets,m.r,u);else if(m.layer==="shore")mlShore(e,B.shore,m.r,u);else if(m.layer==="spots")mlSpots(e,B.spots,m.r,u);else if(m.layer==="city3d"&&typeof mlCity3d==="function")mlCity3d(e,m.r,env);else if(m.layer==="oldmap"&&typeof mlOldmap==="function")mlOldmap(e,m.r,env);ML.drawn[m.layer]=Math.round(env.a*100)/100});
   x.restore();ML.env=env;ML.dim=Math.min(0.3,dim)*env.a});
 /* the layers' words over everything, after the places' names are placed (world.drawOver): each kept off the markers, the places' names
-   (WORLD.placed) and each other, the most important first (the shore's, the spots', then the streets'); one that finds no room is left out */
-on("world.drawOver",function(e){var rank={shore:0,spot:1,street:2},P=(ML.pend||[]).slice().sort(function(p,q){return rank[p.kind]-rank[q.kind]});ML.labels=[];if(!P.length)return;var x=e.ctx,u=1/e.sc,env=ML.env||{a:1},taken=[],band=wallLabelBand(e),halo=themeVar("--ts-text-halo"),count={};
+   (WORLD.placed), the phone's chrome (mlChromeBoxes) and each other, the most important first (the edge arrow's, the place in focus, the
+   shore's, the spots', then the streets'); (80 → 100 % · The map, part 3) each tries its forms in turn (a spot: its two lines, its first,
+   its short form), and one that finds no room for any is left out: its full words come with its focus */
+on("world.drawOver",function(e){var rank={edge:-1,old:-0.2,shore:0,spot:1,street:2},fr=function(q){return rank[q.kind]-(q.id&&q.id===WORLD.focus?0.5:0)},P=(ML.pend||[]).slice().sort(function(p,q){return fr(p)-fr(q)});ML.labels=[];ML.forms={};ML.boxes=[];ML.edgeRect=null;if(!P.length)return;var x=e.ctx,u=1/e.sc,env=ML.env||{a:1},taken=[],band=wallLabelBand(e),halo=themeVar("--ts-text-halo"),count={};
   D.wall.pois.forEach(function(p){if(scopeShown(p,scopeNow()))taken.push({x0:p.pos.x-16*u,y0:p.pos.y-16*u,x1:p.pos.x+16*u,y1:p.pos.y+16*u})});
   (WORLD.placed||[]).forEach(function(L0){if(!L0.hidden)taken.push({x0:(L0.x-e.g.ox)/e.sc,y0:(L0.y-e.g.oy)/e.sc,x1:(L0.x+L0.w-e.g.ox)/e.sc,y1:(L0.y+L0.h-e.g.oy)/e.sc})});
-  // (80 → 100 % · The map, part 2) the You are here sticker is taken too: a spot held at the same end of the wall finds another room
-  var cv=x.canvas.getBoundingClientRect();[].forEach.call(ph.querySelectorAll(".gw-here"),function(el){var r=el.getBoundingClientRect();if(r.width)taken.push({x0:(r.left-cv.left-e.g.ox)/e.sc,y0:(r.top-cv.top-e.g.oy)/e.sc,x1:(r.right-cv.left-e.g.ox)/e.sc,y1:(r.bottom-cv.top-e.g.oy)/e.sc})});
-  var hit=function(b){return b.x0<band.x0||b.x1>band.x1||b.y0<band.y0||b.y1>band.y1||b.x0<ML.x0||taken.some(function(t){return b.x0<t.x1&&b.x1>t.x0&&b.y0<t.y1&&b.y1>t.y0})};
-  P.forEach(function(q){if(q.max!=null&&(count[q.kind]||0)>=q.max)return;x.save();x.font=q.font[0];var w=x.measureText(q.lines[0]).width;if(q.lines[1]){x.font=q.font[1];w=Math.max(w,x.measureText(q.lines[1]).width)}x.restore();
-    var h=q.pt*u*(q.lines.length>1?2.3:1.25),spot=null;q.at.some(function(a){var bx=a.anchor==="left"?{x0:a.x,y0:a.y-h/2,x1:a.x+w,y1:a.y+h/2}:a.anchor==="right"?{x0:a.x-w,y0:a.y-h/2,x1:a.x,y1:a.y+h/2}:{x0:a.x-w/2,y0:a.y-h/2,x1:a.x+w/2,y1:a.y+h/2};
-      var ex=Math.abs(Math.sin(a.ang||0))*w/2;bx={x0:bx.x0,y0:bx.y0-ex,x1:bx.x1,y1:bx.y1+ex};if(hit(bx))return false;spot={a:a,bx:bx};return true});
-    if(!spot)return;taken.push(spot.bx);count[q.kind]=(count[q.kind]||0)+1;if(q.kind==="street")ML.labels.push(q.lines[0]);var a=spot.a;
+  // (80 → 100 % · The map, part 3) the phone's chrome is taken; the edge arrow's words alone pass under You are here (it makes room for them)
+  var chrome=mlChromeBoxes(e),under=function(b,t){return b.x0<t.x1&&b.x1>t.x0&&b.y0<t.y1&&b.y1>t.y0};
+  var hit=function(b,q){return b.x0<band.x0||b.x1>band.x1||b.y0<band.y0||b.y1>band.y1||b.x0<ML.x0&&q.kind!=="edge"||taken.some(function(t){return under(b,t)})||chrome.some(function(t){return!(q.kind==="edge"&&t.sel===".gw-here")&&under(b,t)})};
+  P.forEach(function(q){if(q.max!=null&&(count[q.kind]||0)>=q.max)return;var spot=null,lines=null,form=0;
+    (q.alts||[q.lines]).some(function(ls,fi){x.save();var w=0;ls.forEach(function(t,k){x.font=(q.fonts||[q.font])[fi][k];w=Math.max(w,x.measureText(t).width)});x.restore();
+      var h=q.pt*u*(ls.length>1?2.3:1.25);q.at.some(function(a){var bx=a.anchor==="left"?{x0:a.x,y0:a.y-h/2,x1:a.x+w,y1:a.y+h/2}:a.anchor==="right"?{x0:a.x-w,y0:a.y-h/2,x1:a.x,y1:a.y+h/2}:{x0:a.x-w/2,y0:a.y-h/2,x1:a.x+w/2,y1:a.y+h/2};
+        var ex=Math.abs(Math.sin(a.ang||0))*w/2;bx={x0:bx.x0,y0:bx.y0-ex,x1:bx.x1,y1:bx.y1+ex};if(hit(bx,q))return false;spot={a:a,bx:bx};return true});
+      if(spot){lines=ls;form=fi}return!!spot});
+    if(q.id)ML.forms[q.id]=spot?form:-1;if(!spot)return;taken.push(spot.bx);ML.boxes.push({kind:q.kind,id:q.id||"",l:spot.bx.x0*e.sc+e.g.ox,t:spot.bx.y0*e.sc+e.g.oy,r:spot.bx.x1*e.sc+e.g.ox,b:spot.bx.y1*e.sc+e.g.oy});count[q.kind]=(count[q.kind]||0)+1;if(q.kind==="street")ML.labels.push(lines[0]);var a=spot.a,fonts=(q.fonts||[q.font])[form];
+    // the edge arrow and its words, in the phone's px: You are here keeps off them (world/geo-way.js gwHereAt)
+    if(q.kind==="edge"){var A0=q.arrow,b=spot.bx,ux=Math.min(A0.x0,b.x0),uy=Math.min(A0.y0,b.y0),vx=Math.max(A0.x1,b.x1),vy=Math.max(A0.y1,b.y1);ML.edgeRect={l:ux*e.sc+e.g.ox,t:uy*e.sc+e.g.oy,r:vx*e.sc+e.g.ox,b:vy*e.sc+e.g.oy}}
     x.save();x.globalAlpha=env.a;x.translate(a.anchor==="left"?spot.bx.x0:a.anchor==="right"?spot.bx.x1:(spot.bx.x0+spot.bx.x1)/2,(spot.bx.y0+spot.bx.y1)/2);x.rotate(a.ang||0);x.textAlign=a.anchor==="left"?"left":a.anchor==="right"?"right":"center";x.textBaseline="middle";x.lineJoin="round";x.lineWidth=3*u;x.strokeStyle=halo;
-    q.lines.forEach(function(t,k){var dy=q.lines.length>1?(k?0.55:-0.55)*q.pt*u:0;x.font=q.font[k];x.strokeText(t,0,dy);x.fillStyle=q.col;x.fillText(t,0,dy)});x.restore()})});
+    lines.forEach(function(t,k){var dy=lines.length>1?(k?0.55:-0.55)*q.pt*u:0;x.font=fonts[k];x.strokeText(t,0,dy);x.fillStyle=q.col;x.fillText(t,0,dy)});x.restore()})});
 var ML={drawn:{},labels:[],env:null,dim:0,pend:[],x0:0};
 /* a polyline's path (on the screen: the knobs in pt, constant whatever the camera's distance) */
 function mlPath(x,pts){x.beginPath();x.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<pts.length;i++)x.lineTo(pts[i][0],pts[i][1]);x.lineJoin="round";x.lineCap="round"}
@@ -152,7 +171,8 @@ function mlSpots(e,SS,r,u){var x=e.ctx,ink=themeVar("--ts-map-ink"),R=(+r.o.ring
     x.save();x.shadowColor=themeVar("--ts-map-glow");x.shadowBlur=(+r.o.glow_pt||0)*e.dpr;x.lineWidth=2.4*u;x.strokeStyle=ink;x.fillStyle=ink;x.beginPath();x.arc(s.x,s.y,R,0,Math.PI*2);
     if(st==="gone"){x.setLineDash([2*u,2.4*u]);x.stroke()}else if(st==="part"){x.stroke();x.beginPath();x.moveTo(s.x,s.y-R);x.arc(s.x,s.y,R,-Math.PI/2,Math.PI/2);x.closePath();x.fill()}else x.fill();x.restore();
     var nm=L(p.today.name||T("",""))||L(p.name),w1=fun?TXT(st==="gone"?"ml_gone":st==="part"?"ml_part":"ml_still"):nm.charAt(0).toUpperCase()+nm.slice(1),w2=fun?fmt(TXT("ml_walk"),s.walk):fmt(TXT("ml_km"),fmtNum(s.km)),g=R+5*u;
-    if(!focusOnly||WORLD.focus===s.id)ML.pend.push({kind:"spot",lines:[w1,w2],font:[mlFont(700),mlFont(600,0.92)],pt:pt,col:ink,at:[{x:s.x+g,y:s.y,anchor:"left"},{x:s.x-g,y:s.y,anchor:"right"},{x:s.x,y:s.y+g+pt*u*1.2},{x:s.x,y:s.y-g-pt*u*1.2},{x:s.x+g,y:s.y-g-pt*u*1.4,anchor:"left"},{x:s.x-g,y:s.y-g-pt*u*1.4,anchor:"right"},{x:s.x,y:s.y-g-pt*u*3.4}]});
+    var ws=fun?TXT(st==="gone"?"ml_gone_short":st==="part"?"ml_part_short":"ml_still"):mlShortName(w1),f1=mlFont(700),f2=mlFont(600,0.92),foc=WORLD.focus===s.id;
+    if(!focusOnly||foc)ML.pend.push({kind:"spot",id:s.id,lines:[w1,w2],alts:foc?[[w1,w2],[w1]]:[[w1,w2],[w1],[ws]],fonts:foc?[[f1,f2],[f1]]:[[f1,f2],[f1],[f1]],font:[f1,f2],pt:pt,col:ink,at:[{x:s.x+g,y:s.y,anchor:"left"},{x:s.x-g,y:s.y,anchor:"right"},{x:s.x,y:s.y+g+pt*u*1.2},{x:s.x,y:s.y-g-pt*u*1.2},{x:s.x+g,y:s.y-g-pt*u*1.4,anchor:"left"},{x:s.x-g,y:s.y-g-pt*u*1.4,anchor:"right"},{x:s.x,y:s.y-g-pt*u*3.4}]});
     ML.spots.push({id:s.id,state:st,words:[w1,w2],x:s.x,y:s.y})})}
 
 /* (80 → 100 % · The map, part 2, call 220) a spot past the painting: never at a false spot, held at the plane's edge it lies past, as an
@@ -165,7 +185,10 @@ function mlSpotEdge(e,s,p,r,u,R,cas,pt,ink){var x=e.ctx,E=s.edge,a={right:0,left
   x.shadowColor=themeVar("--ts-map-glow");x.shadowBlur=(+r.o.glow_pt||0)*e.dpr;x.fillStyle=ink;x.fill();x.restore();
   var nm=L(p.today.name||T("",""))||L(p.name),st=s.state,w1=fun?TXT(st==="gone"?"ml_gone":st==="part"?"ml_part":"ml_still"):nm.charAt(0).toUpperCase()+nm.slice(1),w2=fmt(TXT("ml_edge"),fmtNum(E.km),TXT("gw_c_"+E.dir.replace("-","_"))),g=k+5*u,
     bx=E.side==="right"?{x:tip[0]-g,y:tip[1],anchor:"right"}:E.side==="left"?{x:tip[0]+g,y:tip[1],anchor:"left"}:{x:tip[0],y:tip[1]+(E.side==="top"?g+pt*u*1.2:-g-pt*u*1.2)};
-  if(ML.spotWords!=="focus"||WORLD.focus===s.id)ML.pend.push({kind:"spot",lines:[w1,w2],font:[mlFont(700),mlFont(600,0.92)],pt:pt,col:ink,at:[bx,{x:bx.x,y:bx.y-pt*u*2.6,anchor:bx.anchor},{x:bx.x,y:bx.y+pt*u*2.6,anchor:bx.anchor}]});
+  // (80 → 100 % · The map, part 3, call 223) its words by the arrow, placed before every other word: beside it, then just over or under it
+  var ws=fun?TXT(st==="gone"?"ml_gone_short":st==="part"?"ml_part_short":"ml_still"):mlShortName(w1),f1=mlFont(700),f2=mlFont(600,0.92);
+  if(ML.spotWords!=="focus"||WORLD.focus===s.id)ML.pend.push({kind:"edge",id:s.id,lines:[w1,w2],alts:[[w1,w2],[ws,w2],[w2]],fonts:[[f1,f2],[f1,f2],[f2]],font:[f1,f2],pt:pt,col:ink,
+    arrow:{x0:Math.min(tip[0],b0[0],b1[0]),y0:Math.min(tip[1],b0[1],b1[1]),x1:Math.max(tip[0],b0[0],b1[0]),y1:Math.max(tip[1],b0[1],b1[1])},at:[bx,{x:bx.x,y:bx.y-pt*u*1.6,anchor:bx.anchor},{x:bx.x,y:bx.y+pt*u*1.6,anchor:bx.anchor}]});
   ML.spots.push({id:s.id,state:st,words:[w1,w2],x:E.x,y:E.y,edge:E.side})}
 
 /* ----- the voice registry: the offer, the streets, the shore, the spots, the honesty line, each audience ----- */

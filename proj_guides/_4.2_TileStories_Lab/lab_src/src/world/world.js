@@ -253,7 +253,7 @@ function worldPlacesUnder(a,m){m=m==null?4:m;var r=Math.max(22,(parseFloat(theme
   (WORLD.placed||[]).forEach(function(L){if(L.hidden)return;if(L.x+L.w>a.l-m&&L.x<a.l+a.w+m&&L.y+L.h>a.t-m&&L.y<a.t+a.h+m&&out.indexOf(L.id)<0)out.push(L.id)});return out}
 function wallLabelsDraw(e){var L0=WORLD.labels;WORLD.labels=[];WORLD.placed=[];if(!L0.length)return;var o=D.wall.displacement,u=1/e.sc,c=e.ctx,C=worldColours();
   var items=L0.map(function(q,i){return{id:q.p?q.p.id:"l"+i,x:q.box.x,y:q.box.y,w:q.box.w,h:q.box.h,ax:q.p?q.p.pos.x:q.box.x,ay:q.p?q.p.pos.y:q.box.y,r:q.P.size_pt/2*q.k,pri:q.p?levelRank(q.p):LEVEL_RANK_NONE}});
-  var obs=items.filter(function(it,i){return L0[i].p&&placePresence(L0[i].p)!=="region"}).map(function(it){return{id:it.id,x:it.ax,y:it.ay,r:it.r}}).concat(modelWallBoxes(),wlAzuBoxes());
+  var obs=items.filter(function(it,i){return L0[i].p&&placePresence(L0[i].p)!=="region"}).map(function(it){return{id:it.id,x:it.ax,y:it.ay,r:it.r}}).concat(modelWallBoxes(),wlAzuBoxes(),pipe("world.labelChrome",[],e));
   var res=labelsPlace(items,obs,wallLabelBand(e),o,u,{x0:-e.g.ox/e.sc,x1:(e.W-e.g.ox)/e.sc,y0:-e.g.oy/e.sc,y1:(e.H-e.g.oy)/e.sc});
   // round P10.6 (call 137 b): a feature reads where the labels landed (the welcome: a label with no free spot beside Azu moves Azu)
   emit("wall.labelsPlaced",items,res,obs);

@@ -1,0 +1,15 @@
+/* The Editor's map picker (world/geo-pick.js, round 80 → 100 % · The map, part 3): today's map of the section in a frame, closer or whole,
+   its pins (the places' spots today, the control points, the spot being picked) and a line of words under it. The Editor's skin (the
+   --u-* colours), never themed. Unity: GeoMapPicker, an IMGUI field drawing the same texture. */
+.gp{display:flex;flex-direction:column;gap:4px;width:100%;min-width:0}
+.gp-view{position:relative;overflow:hidden;width:100%;border:1px solid var(--u-edge);border-radius:4px;background:var(--u-dark);cursor:crosshair}
+.gp-view:focus-visible{border-color:var(--u-help)}
+.gp-in{position:absolute}
+.gp-in img{display:block;width:100%;height:100%;pointer-events:none;user-select:none}
+.gp-pin{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;pointer-events:none;border:1.5px solid var(--u-dark)}
+.gp-pin--place{background:var(--u-warn);width:11px;height:11px;margin:-5.5px 0 0 -5.5px}
+.gp-pin--cp{background:var(--u-text);width:9px;height:9px;margin:-4.5px 0 0 -4.5px}
+.gp-pin--cp.is-off{background:var(--u-dim)}
+.gp-pin--cur{width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--u-sel);border:2.5px solid var(--u-text)}
+.gp-bar{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--u-dim)}
+.gp-words{flex:1;min-width:0}

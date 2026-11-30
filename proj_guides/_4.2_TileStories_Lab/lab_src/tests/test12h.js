@@ -16,7 +16,7 @@
 // [settings] 7.1's "Visitor may change it" under The voice (a real click: No) takes the voice off the phone's Settings › The guide, Yes
 //            puts it back; 1.3's Settings shows it read only, a link to 7.1.
 // [stage]    the wall's 3D (the lost building and its Reconstruction label) is drawn under the card: with the card at Half, no wall 3D
-//            element is the topmost at any point of the hero's top band.
+//            element is the topmost at any point of the card's top band (its first part: Stories here since round 80 % Stories).
 // MUTATE=1 (or a list of the sections): each section's promise broken in the page or the tool; each turns its section red.
 const { chromium, labUrl } = require('./pw');
 const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
@@ -158,10 +158,12 @@ const LAB = path.join(__dirname, '..');
   const btn = await p.$('#ph [data-act="story"], #ph .tapq [data-a="story"], #ph [data-tapbtn="story"]');
   if (btn) await btn.click(); else await R('goScreen("main",{stop:"half"});renderPhone(false);""');
   await W(2600);
-  const stg = await J(`(function(){var h=scr.querySelector(".hero"),m=ph.querySelectorAll("[data-m3dwall],[data-m3dlabel]");if(!h)return{hero:false,n:m.length};var r=h.getBoundingClientRect(),hits=[],tot=0;
+  // (80 → 100 % · The map, part 3) the card's top band, whatever its first part: since round 80 % Stories (P6) the card at Half from a
+  // place's tap shows Stories here above the hero, so the hero is no longer the card's top
+  const stg = await J(`(function(){var h=scr,m=ph.querySelectorAll("[data-m3dwall],[data-m3dlabel]");if(!h)return{hero:false,n:m.length};var r=h.getBoundingClientRect(),hits=[],tot=0;
     for(var y=r.top+2;y<r.top+Math.min(140,r.height);y+=6)for(var x=r.left+4;x<r.right-4;x+=8){tot++;var e=document.elementFromPoint(x,y);if(e&&e.closest&&e.closest("[data-m3dwall],[data-m3dlabel]"))hits.push(Math.round(x)+","+Math.round(y))}
     var over=[].some.call(m,function(e){var b=e.getBoundingClientRect();return b.bottom>r.top&&b.top<r.top+140&&b.right>r.left&&b.left<r.right});return{hero:true,stop:ui.stop,n:m.length,over:over,tot:tot,hits:hits.length,first:hits.slice(0,3)}})()`);
-  ok('[stage] the card at Half on the palace: the wall\'s 3D and its Reconstruction label are on the phone and reach into the hero\'s top band, yet no point of that band is theirs (the card covers them)',
+  ok('[stage] the card at Half on the palace: the wall\'s 3D and its Reconstruction label are on the phone and reach into the card\'s top band, yet no point of that band is theirs (the card covers them)',
     stg.hero && stg.n >= 1 && stg.over && stg.tot > 100 && stg.hits === 0, stg);
   tsec('stage');
 

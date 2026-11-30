@@ -62,7 +62,7 @@ const { chromium, labUrl } = require('./pw');
     clicked && t0.from === 'wikidata:Q999002' && t1.from === 'painted' && t1.u === t0.u + 1 && !!t1.at && t2 === 'wikidata:Q999002' /* call 220: the palace's today from Wikidata */ && /painted \d+ m [a-z-]+ of where it stands today/.test(t0.painted), { t0, t1, t2, clicked });
   await R('ui.tab="library";ui.level=9;Object.keys(ui.op).forEach(function(k){ui.op[k]=false});renderAll(false);""'); await W(600);
   const lk = await J('(function(){var t=ed.textContent;return{kind:/Map layer looks/.test(t),looks:effectLooks("map layer").map(function(l){return l.name})}})()');
-  ok('[editor] Library › 5.2: the Map layer looks (Today\'s streets, Today\'s shore, Where it stands today; round 80 % · The map: the city in 3D and the new grid)', lk.kind && lk.looks.join() === "Today's streets,Today's shore,Where it stands today,Today's city in 3D (Massing),The new grid (an act's part)", lk);
+  ok('[editor] Library › 5.2: the Map layer looks (Today\'s streets, Today\'s shore, Where it stands today; round 80 % · The map: the city in 3D and the new grid; 80 → 100 % · The map, part 3: an old plan, draped)', lk.kind && lk.looks.join() === "Today's streets,Today's shore,Where it stands today,An old plan, draped (Drape),Today's city in 3D (Massing),The new grid (an act's part)", lk);
   } catch (e) { ok('the run finished: ' + e.message, false) }
   ok('no page errors', errs.length === 0, errs.slice(0, 5));
   console.log(fails ? 'FAILED ' + fails : 'ALL PASS');

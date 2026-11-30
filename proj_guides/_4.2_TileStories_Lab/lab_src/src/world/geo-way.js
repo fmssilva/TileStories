@@ -43,10 +43,15 @@ function gwHereOn(){return LAB.wall==="lisbon"&&worldOn()&&ui.view==="main"&&ui.
 function gwWelcomeOn(){return!!(ui.wl&&(ui.wl.phase==="wake"||ui.wl.phase==="doors"))}
 /* You are here's line: on the painting the site's name, else past an end; Expert adds the building the museum stands in (gw_here_expert) */
 function gwHereLine(SP){var b=SP.inside?L(D.wall.geo.site.name):fmt(TXT("gw_here_past"),gwPast(SP.past_m)),x=audienceNow()==="expert"?TXT("gw_here_expert"):"";return x?b+" · "+x:b}
-/* its anchor on the screen: the site on the painting, or the wall's end it lies past (at the river's height), held inside the screen */
-function gwHereAt(){var SP=geoSitePlace(geoNow());if(!SP)return null;var pl=D.wall.plane,B=geoRebake(),sh=(B.shore[B.shore.length-1]||{pts:[]}).pts,y=SP.inside?SP.y:sh.length?sh[sh.length-1][1]:SP.y,
-    s=worldToScreen(SP.inside?SP.x:SP.end==="left"?0:pl.w,y),W=ph.offsetWidth,m=12;return{SP:SP,x:Math.max(m,Math.min(W-m,s.x)),y:Math.max(80,Math.min(ph.offsetHeight-140,s.y)),held:s.x<m||s.x>W-m}}
-function gwHerePaint(){var el=ph.querySelector(".gw-here");if(!gwHereOn()){if(el)el.remove();return}var A=gwHereAt();if(!A){if(el)el.remove();return}
+/* its anchor on the screen: the site on the painting, or the wall's end it lies past (at the river's height), held inside the screen;
+   (80 → 100 % · The map, part 3, call 223) it makes room for the edge arrow and its words (world/map-layers.js ML.edgeRect): over them,
+   else under them. el: the sticker (its size) */
+function gwHereAt(el){var SP=geoSitePlace(geoNow());if(!SP)return null;var pl=D.wall.plane,B=geoRebake(),sh=(B.shore[B.shore.length-1]||{pts:[]}).pts,y=SP.inside?SP.y:sh.length?sh[sh.length-1][1]:SP.y,
+    s=worldToScreen(SP.inside?SP.x:SP.end==="left"?0:pl.w,y),W=ph.offsetWidth,m=12,x=Math.max(m,Math.min(W-m,s.x)),top=80,bot=ph.offsetHeight-140,yy=Math.max(top,Math.min(bot,s.y)),E=typeof ML!=="undefined"&&mlShown()?ML.edgeRect:null;
+  if(E&&el){var w=el.offsetWidth,h=el.offsetHeight,end=SP.inside?"":SP.end,x0=end==="right"?x-w:end==="left"?x:x-w/2,g=8;
+    if(x0<E.r&&x0+w>E.l&&yy-h/2<E.b&&yy+h/2>E.t){var up=E.t-g-h/2,dn=E.b+g+h/2;yy=up>=top?up:dn<=bot?dn:yy}}
+  return{SP:SP,x:x,y:yy,held:s.x<m||s.x>W-m}}
+function gwHerePaint(){var el=ph.querySelector(".gw-here");if(!gwHereOn()){if(el)el.remove();return}var A=gwHereAt(el);if(!A){if(el)el.remove();return}
   var fun=audienceNow()==="fun",SP=A.SP,line=SP.inside?L(D.wall.geo.site.name):fmt(TXT("gw_here_past"),gwPast(SP.past_m)),end=SP.inside?"":SP.end,
     still=motionOf("ambient loop")!=="play";line=gwHereLine(SP);var h=(fun?'<span class="gw-here__guide'+(still?"":" is-waving")+'">'+mascotStill()+'</span>':"")+'<span class="gw-here__t"><b>'+TXH("gw_here")+'</b><small>'+esc(line)+'</small></span>'+(end?'<i class="gw-here__end" aria-hidden="true">'+(end==="right"?"›":"‹")+'</i>':"");
   if(!el){el=document.createElement("div");ph.appendChild(el)}
@@ -72,7 +77,7 @@ function gwHeldTrack(){var id=gwHeldNow(),H=ui.gw.held;if(!id){if(H){ui.gw.held=
 /* a tour step is playing: no hand-off then (the visitor stays with the wall) */
 function gwInStep(){return!!G.on||!!(ui.route&&ui.route.phase==="stop")}
 function gwDirOn(){var id=gwFocusId();return LAB.wall==="lisbon"&&worldOn()&&ui.view==="main"&&ui.stop==="closed"&&!!id&&!G.on&&!!placeTodaySpot(placeById(id))}
-function gwDirPaint(){var el=ph.querySelector(".gw-dir");if(!gwDirOn()){if(el)el.remove();gwRingPaint();return}var p=placeById(gwFocusId()),w=gwWay(p),big=["l","xl"].indexOf(profileNow().text)>=0,
+function gwDirPaint(){var el=ph.querySelector(".gw-dir");if(!gwDirOn()){if(el){el.remove();gwPtrUnder(null)}gwRingPaint();return}var p=placeById(gwFocusId()),w=gwWay(p),big=["l","xl"].indexOf(profileNow().text)>=0,
     fa=el&&el.querySelector(".gw-dir__arrow"),from=fa?+(fa.dataset.angle||0):0,
     h=(w.show?'<span class="gw-dir__arrow" aria-label="'+esc(fmt(TXT("gw_arrow"),gwWords(w)))+'" data-angle="'+w.angle+'">'+gwArrow(from)+'</span>':"")+'<span class="gw-dir__t"><small>'+esc(gwName(p))+'</small><b>'+esc(gwWords(w))+'</b></span>'+
       (gwInStep()?"":compHtml("button",{label:TXT("gw_go"),icon:"map",kind:"soft",size:"s",attrs:' data-gwgo="'+esc(p.id)+'|badge"'}));
@@ -80,7 +85,10 @@ function gwDirPaint(){var el=ph.querySelector(".gw-dir");if(!gwDirOn()){if(el)el
   // the arrow swings from where it pointed (or straight ahead) to its angle; Reduce Motion: no swing (geo-way.css, the resolved class)
   if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h;var ar=el.querySelector(".gw-arrow");if(ar&&w.show)requestAnimationFrame(function(){ar.style.transform="rotate("+w.angle+"deg)"})}var top=ph.querySelector(".ml-bar"),sr=ph.querySelector(".mainc .mn-top");
   el.style.top=(top?top.offsetTop+top.offsetHeight+8:sr&&sr.getClientRects().length?sr.offsetTop+sr.offsetHeight+8:16)+"px";
-  if(w.show&&!ui.gw.saidArrow){ui.gw.saidArrow=true;say(fmt(TXT("gw_arrow_line"),gwWords(w)),function(){},function(){})}gwRingPaint()}
+  if(w.show&&!ui.gw.saidArrow){ui.gw.saidArrow=true;say(fmt(TXT("gw_arrow_line"),gwWords(w)),function(){},function(){})}gwRingPaint();gwPtrUnder(el)}
+/* (80 → 100 % · The map, part 3, item 222) a pointer to a place off the screen that the badge covers waits hidden under it, back when the
+   badge goes (el: the badge, or none) */
+function gwPtrUnder(el){var br=el&&el.getBoundingClientRect();[].forEach.call(ph.querySelectorAll(".mn-ptr"),function(m){var r=m.getBoundingClientRect(),o=!!br&&r.left<br.right&&r.right>br.left&&r.top<br.bottom&&r.bottom>br.top;m.style.visibility=o?"hidden":""})}
 /* (80 → 100 % · The map, M10) the ring: "all of Lisbon around you", the wall's main places at the screen's edge, each where its arrow
    points (straight ahead the top edge, behind the visitor the bottom). With Today's city on the wall and a Verified facing; never at Calm
    nor at text L (the badge's words only), nor with 3.1's ring Off */
@@ -137,10 +145,11 @@ function tmapTodayName(){var p=tmapPlace();return p&&L((p.today||{}).name||T("",
 function tmapMapHtml(){var p=tmapPlace(),rec=p&&gwMapRec("map_today_"+p.id),at=p&&placeTodaySpot(p);if(!rec||!at||!rec.format)return renderEl("map",defStyle("map"),{},0,true);var f=rec.format,b=f.bbox,
     pc=function(q){var v=geoMapPx(b,f.w,f.h,q.lat,q.lon);return{x:v.x/f.w*100,y:v.y/f.h*100,inside:v.inside}},t=pc(at),ps=placePaintedSpot(p),pp=ps?pc(ps):null,s=pc(D.wall.geo.site),
     yx=Math.max(4,Math.min(96,s.x)),yy=Math.max(8,Math.min(92,s.y)),ang=Math.round(Math.atan2(s.y-t.y,s.x-t.x)*180/Math.PI);
-  return'<div class="tmap-real" data-tmap="'+esc(p.id)+'"><img alt="" src="'+mediaSrc("media:"+rec.id+(themeMode()==="dark"?"_dark":""))+'">'+
+  // (80 → 100 % · The map, part 3) the map is a block picture: drawn by the Media frame (its corner, its dim in dark), the pins over it
+  return compHtml("media",{cls:"tmap-real",wide:true,attrs:' data-tmap="'+esc(p.id)+'"',pic:'<img alt="" src="'+mediaSrc("media:"+rec.id+(themeMode()==="dark"?"_dark":""))+'">',over:
     (pp&&pp.inside?'<i class="tmap-real__painted" style="left:'+pp.x.toFixed(1)+'%;top:'+pp.y.toFixed(1)+'%" title="'+TXH("tmap_painted")+'"></i>':"")+
     '<i class="tmap-real__pin" style="left:'+t.x.toFixed(1)+'%;top:'+t.y.toFixed(1)+'%">'+uiIcon("pin")+'</i>'+
-    '<span class="tmap-real__you'+(s.inside?"":" is-edge")+'" style="left:'+yx.toFixed(1)+'%;top:'+yy.toFixed(1)+'%">'+(s.inside?"":'<i style="transform:rotate('+ang+'deg)">›</i>')+'<b>'+TXH("tmap_you")+'</b></span></div>'}
+    '<span class="tmap-real__you'+(s.inside?"":" is-edge")+'" style="left:'+yx.toFixed(1)+'%;top:'+yy.toFixed(1)+'%">'+(s.inside?"":'<i style="transform:rotate('+ang+'deg)">›</i>')+'<b>'+TXH("tmap_you")+'</b></span>'})}
 /* the block's buttons under the map: Show it on the wall (when the block's option is On, with the camera) and Directions (Go see it) */
 function tmapButtons(){var p=tmapPlace();if(!p||!placeTodaySpot(p))return"";var wall=kopt("today_map","wall")!=="off"&&cameraOn();
   return'<div class="tmap-real__btns">'+(wall?compHtml("button",{label:TXT("tmap_onwall"),icon:"frame",kind:"soft",size:"s",attrs:' data-tmapwall="'+esc(p.id)+'"'}):"")+

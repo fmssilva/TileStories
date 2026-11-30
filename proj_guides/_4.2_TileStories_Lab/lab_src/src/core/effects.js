@@ -276,6 +276,9 @@ D.effects={looks:[
   {id:"ml_spots",name:"Where it stands today",kind:"map layer",o:{layer:"spots",width_pt:1.8,casing_pt:2.2,glow_pt:10,band_pt:0,ring_pt:8,dim:0.3,labels:5,reveal:"river",reveal_s:2.4,leaders:true},calm:{glow_pt:0,dim:0.15,reveal:"fade",leaders:false},reduced:{reveal:"fade",reveal_s:"fade"},still:"the spots standing, their leaders drawn",cost:"light",cue:"button",when:{axis:"years",stops:["today"]}},
   /* round 80 % · The map (_4.10 M6 a, M5): the city in 3D (Massing: its picture rises out of the tiles along the tile grid; Calm one slow
      rise, Reduce Motion a cross-fade; Full tier only) and the new grid (an act's part: today's streets drawn over the act's region) */
+  /* (80 → 100 % · The map, part 3, _4.10 M8) an old plan draped: faint ink over the painting, its When Today (a switch of Today's city's
+     group, Expert's: Fun never sees it); Calm and Reduce Motion a fade */
+  {id:"ml_oldmap",name:"An old plan, draped (Drape)",kind:"map layer",o:{layer:"oldmap",width_pt:0,casing_pt:0,glow_pt:0,band_pt:0,ring_pt:0,dim:0.15,labels:1,opacity:0.85,reveal:"fade",reveal_s:1.2,leaders:false},calm:{reveal_s:2,opacity:0.7},reduced:{reveal_s:"fade"},still:"the old plan's ink over the painting",cost:"light",cue:"button",tier:"full",when:{axis:"years",stops:["today"]}},
   {id:"ml_city3d",name:"Today's city in 3D (Massing)",kind:"map layer",o:{layer:"city3d",width_pt:0,casing_pt:0,glow_pt:0,band_pt:0,ring_pt:0,dim:0.3,labels:0,reveal:"grid",reveal_s:4.5,leaders:false},calm:{reveal_s:9,dim:0.15},reduced:{reveal:"fade",reveal_s:"fade"},still:"the city standing over the painting",cost:"heavy",cue:"button",tier:"full",when:{axis:"years",stops:["today"]}},
   /* the time of day (round Time 80 % L1; one look system since 80 → 100 %, q9): Dawn and Dusk lighter (a screen: never darker than
      the painting), Night darker (a multiply over its floor). The grade does not move, so Calm and Reduced keep it; the light changes
@@ -311,7 +314,9 @@ D.wall.onWall=[{id:"ow1",name:"Birds over the roofs",look:"wl_birds",intensity:"
   {id:"ow_shore",name:"Today's shore",look:"ml_shore",intensity:"normal",media:"media:geo_shore",placement:{anchor:"the whole wall"},cue:"button"},
   {id:"ow_spots",name:"Where each place stands today",look:"ml_spots",intensity:"normal",media:"media:geo_spots",placement:{anchor:"each place's spot"},cue:"button"},
   /* round 80 % · The map (M6 a): the city in 3D, its picture the H8 draft, one more switch of the group */
-  {id:"ow_city3d",name:"Today's city in 3D",look:"ml_city3d",intensity:"normal",media:"media:h8_city3d",placement:{anchor:"the whole wall"},cue:"button"}];
+  {id:"ow_city3d",name:"Today's city in 3D",look:"ml_city3d",intensity:"normal",media:"media:h8_city3d",placement:{anchor:"the whole wall"},cue:"button"},
+  /* (80 → 100 % · The map, part 3, M8) Tinoco's 1650 plan draped, one more switch of the group (Expert's) */
+  {id:"ow_oldmap",name:"Tinoco's plan of 1650, draped",look:"ml_oldmap",intensity:"normal",media:"media:tinoco_1650",placement:{anchor:"the whole wall"},cue:"button"}];
 /* 15 (the developer, call 113 d): W's six Wall Life uses (one per template) cost 12, the Ribeira Palace's 3D on the wall (light) 1 and
    its Ships at the quay (medium, played only at a tour step's moment) 2. A scene (world/wall-moments.js) counts its own cost alone, never
    added to the uses': it suspends the rest while it plays (tools/effects_check.js says each scene's cost). 25 (round P9.3; approved by the
