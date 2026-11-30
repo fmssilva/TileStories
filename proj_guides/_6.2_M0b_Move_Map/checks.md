@@ -147,6 +147,7 @@ The tab names `"GlobalScene"` and `"SpecificMarker"` in tests are values of the 
 - `ThemeUssGenerator` writes these same strings from `AssetDatabase.GetAssetPath`, so after the rewrite `ThemeUssStaleTests` sees a sheet
   identical to what the generator would write. Regenerating it from the Theme asset's inspector gives the same file.
 - The relative references need nothing: `ZoomControlView.uxml` -> `ZoomControlView.uss` (same folder), and `TileStoriesTheme.tss` ->
+- **Correction after M0b:** a relative reference that crosses folders breaks when its sheet moves: `Card/Runtime/Blocks/About/About.uss` loaded the five marker rings through `../../World/Markers/Rings/`, which 9 PlayMode tests caught (fixed with absolute `/Assets/...` paths). After any move, search every `.uss` / `.uxml` / `.tss` for `url("../` and read the import logs for "Invalid asset path" before the gates.
   `Generated/Theme.default.uss` (the Theme folder moves whole).
 - `PanelSettings.asset`, the materials, the font assets and `RimSweep` / `SectionGlass.shadergraph` reference their assets by GUID.
 
