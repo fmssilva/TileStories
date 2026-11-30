@@ -438,6 +438,15 @@ the person's own open Editor session sees the same state.
 
 ### 4.4 Phase A/B — Isolated Verification Before Integration
 
+**Four device formats, always.** Every visual test (Phase A galleries, screen and card renders) checks the screen in four formats:
+phone portrait (390 x 844), phone landscape (844 x 390), tablet portrait and tablet landscape (the pilot's Samsung tablet's size).
+One test renders the four frames and owns the check (one owner per check); the four frames go to the evidence.
+- FEATURE tier: the four formats for the screens the round changed.
+- CORE: phone portrait and tablet landscape only (the pilot's likely use).
+- FULL: the four formats for every screen.
+A tablet frame's minimum check: nothing breaks with the phone layout centred at its maximum width (the pilot's form); the full
+tablet layout comes after the pilot.
+
 Any domain with a visual/rendered component (UI, AR markers, effects, animations)
 gets built and verified in two phases. Do not build the full feature and the real
 AR/data-pipeline integration together and debug both at once — this is what turned
