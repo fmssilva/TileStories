@@ -19,93 +19,97 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- Decision pass, step 1: the sheets' gaps (calls 226, 230), proj_guides\_4.12_Decision_Sheets.md`
-GATE: Lab.
+## `And now: Unity round -- M0 · The ground before the restructure (proj_guides\_6.0_Unity_Implementation_Plan.md §4 M0, §9)`
+GATE: Unity.
 
 **Where we are:**
-- **The decision pass has its sheets** (`_4.12_Decision_Sheets.md`), on a review page the developer approves domain by domain.
-- **Step 0 closed the map's, Feedback's and several phones' gaps** (acf12c2, item 230).
-- **Four sheets still list a gap that blocks approval. This round closes them**, only to "decided" (memory "prototype-done-when-decided").
+- **The Lab is closed for Unity's purposes.** Its foundations, its global design tokens (G1-G43) and every domain are decided (`_4.12_Decision_Sheets.md`).
+- **The developer approved the Unity plan:** `proj_guides/_6.0_Unity_Implementation_Plan.md`. Its inputs are in `proj_guides/_6.0_Unity_Plan_Inputs/`; above all, read `redteam.md` §4 (making block 0 safe) and `verdict_structure.md` §8 (block 0).
+- **This round is M0.** It only prepares the ground for the restructure (M0b moves, M0c assemblies) and **changes no behaviour and no design.** The developer's rule: nothing in Unity is built "in exploration mode", and no time is spent fixing tests that guard what will be redesigned.
 - **Read first:**
-  - `_4.12` (the "gaps" lines of Services, The wall, The guide, Stories and moments);
-  - items 226-230 of `_4.2_Lab_Merge_Plan.md`;
-  - `_4.11` §8.5, §8.7;
-  - `EDITOR_INDEX.md` (1.7, 6.1, 6.3, 6.4, 3.1 › Tracking);
-  - `lab_src/README.md` "Levels".
+  - `.clinerules/` in full, above all `10-structure.md`, `00-process.md` and `40-testing.md`;
+  - `_6.0` §1-§9;
+  - `redteam.md` §1.4, §1.6, §2, §3 P3 and P6, §4;
+  - `tests.md` §1-§4;
+  - `verdict_structure.md` §1 and §8.
 
-**Media:** none. **$0. No network calls.** A new spoken line goes on the list for the Architect's render.
+**The Unity rules that bite (from past rounds):**
+- **One Unity job at a time.** Never compile under a running test.
+- **Run tests through the Unity MCP's `run_tests`, never by chaining `TestRunnerApi` from Editor code.** A chained run pops a blocking "save Untitled scene" dialog.
+- **During a run, do not poll `get_test_job`:** it raises Unity to the front. Wait on the Editor log's `[TestRun] ended` line instead.
+- **The full failure list is in `TestResults.xml` under LocalLow.** `get_test_job` caps at 25. Copy the file before the next run overwrites it.
+- **Driving the POI Editor through `execute_code`:** set `EditorNotice.ShowPopups = false` around `LoadConfig`.
+- **The developer keeps Unity open with the MCP connected and does not touch the project during the round.**
 
-**The PC:**
-- One heavy process at a time, under the `...\scratchpad\HEAVY_RUNNING` lock.
-- Before a run: free memory over ~3 GB and CPU under ~40 %.
-- Check for strays before and after.
-- To stop a batch, kill its whole process tree.
-- Never delete a file you did not create.
-- Keep the tracker current.
-
-### Build (each to "decided")
-1. **Services: one name for the middle length.**
-   - The Depth's middle length is Normal (calls 143, 147 a), but rows 1.7 and 6.1 still say Classic.
-   - One name everywhere the visitor or the author reads it. The words table and the rows follow; the data key may stay.
-   - Tests that read the word follow, naming the call.
-2. **The wall: Safe standing spots.**
-   - Today only the leash's distance exists.
-   - Decide the spots' data (a spot on the floor plan in front of the wall, its name, its reach on the painting) and their Editor rows in 3.1 › Tracking.
-   - The visitor flow: where the guide asks you to stand, and the "a step back" hint when too close.
-   - The Unity path: the floor plan from the tracking spike.
-3. **The guide: the card's ✦ menu at Half.**
-   - It still offers the wall's games and "A story here".
-   - These are offered on the wall only, as the moments already are (P10.13's seam). At Half the wall shows above the card, but the menu belongs to the card.
-   - test9s, test9h and test9m follow.
-4. **Stories and moments: the Editor's beats and stops.**
-   - 6.4 gets Add, Move and Remove for a beat, and a place picker per beat.
-   - 6.3 gets Add and Remove for a journey's stop.
-   - Each is edited in place (memory "editor-edit-in-place"), with one Undo step each.
-5. **test12j is over the 300 s rule** (about 6 min): split it by its own sections into two files, the same checks, each under 300 s, so its ▶ walk, [ar], [credit] and [compares] run again.
-6. **Anything red that 1-5 touch;** a stale expectation names the call.
+### Build
+1. **Test triage (`_6.0` §9):**
+   - List the tests that guard what the plan will redesign: above all the card's looks and navigation before the Lab's global tokens (G1-G43), the kept-for-rebuild navigation elements, and any other look the Lab replaced.
+   - Put each in a reasoned quarantine: `[Ignore("redesign: <reason, the plan's block>")]`. Keep the list in one place (a `QuarantineList` in `Framework/Tests` or a section of `40-testing.md`) with the count.
+   - Never fix such a test, and never edit content only to make a test pass.
+   - Tests that guard stable contracts (data, rules, flows, the Editor's save and undo, tracking seams) stay active.
+   - Report the triage as a table: test file, count, reason, block that revisits it.
+2. **The baseline:**
+   - EditMode in full, then CORE, then FULL PlayMode. FULL may run unattended at the round's end.
+   - Record per assembly the counts and the full list of test names (from `TestResults.xml`), into `...\scratchpad\m0\baseline\`.
+   - A red that is not in quarantine is either fixed (if it guards a stable contract and the fix is small) or reported. Never silently ignored.
+3. **The paths table:**
+   - Replace the hard-coded `Assets/Framework/...` and `Assets/Apps/...` path strings (about 149-211 in 90-121 files; count them yourself) with one `FrameworkPaths` table, plus an Editor table if needed. The restructure then changes one file instead of a hundred.
+   - Every source-scanning guard test (`UiRenderTargetGuardTests` and the like) must assert it scanned more than zero files, so a moved folder cannot make it pass by scanning nothing.
+   - Compile clean, then BLOCK and CORE green.
+4. **Static state (`redteam.md` §3 P6):**
+   - Add one `StaticState.ResetAll()` for the runtime's mutable statics and static events (about 22 + 4; count them).
+   - Add an EditMode guard that fails on a new mutable static without a reset entry (a source scan with an allow-list that can only shrink).
+   - Do not yet change how scenes load per fixture: that is the test-ground block. Measure it once on one fixture and report the minutes.
+5. **Large files (`_6.0` §9):**
+   - Prepare the move of `TileStories/TileStories/.gitattributes` to the repo root, with the LFS patterns scoped to the Unity project (`TileStories/**`) only. The Lab, `proj_guides` and `voicebench` must not change.
+   - Add a `.gitignore` rule for Unity's rendered voice packs (`Apps/*/Content/Voice/**`).
+   - **Do not commit and do not renormalize the history.** Check with `git check-attr` and a dry run what a commit would do (which tracked binaries would show as changed), and report it. The Architect commits.
+6. **Docs:**
+   - `40-testing.md`'s contradiction on long runs (`redteam.md` §2): FULL runs at night or "away" on the main project through MCP. Rewrite it in place.
+   - `10-structure.md` gets `FrameworkPaths`, `StaticState` and the quarantine list.
+   - Write no history; rewrite lines in place.
 
 ### Tests
-- **Each touched file rerun alone,** including the two halves of test12j. Also test10x, test10y and test9x.
-- **No core tier.**
-- **The print `dp1\cap\dp1.png`:**
-  - rows 1.7 and 6.1 saying Normal;
-  - the standing spots in 3.1 and on the phone;
-  - the card's ✦ menu at Half, before and after;
-  - 6.4's beat Add, Move and Remove, and the place picker;
-  - 6.3's stop Add and Remove.
+- After each step: compile clean, then the touched files' tests.
+- **The gates:**
+  - EditMode in full, with the same counts as the baseline minus the quarantined;
+  - CORE green;
+  - FULL PlayMode green with identical test names, minus the quarantined. It may run unattended.
 
 **Out:**
-- anything beyond "decided";
-- Unity code;
-- media;
-- size or performance work.
+- moving folders, new asmdefs, namespaces (M0b and M0c);
+- the data split (M1);
+- any feature;
+- any visual change;
+- the Lab;
+- git writes.
 
 **Setup:**
-- Build at 0. **No git writes.**
-- Scratch: `...\scratchpad\dp1\`.
-- 8642 stays up.
-- Tick `_4.11`'s lines.
-- **Do not edit `_4.12`:** the Architect updates the sheets.
-- Send EDITOR_INDEX changes in the report.
+- Scratch: `...\scratchpad\m0\`.
+- **No git writes.**
+- Keep the tracker `proj_guides/__curr_plan_tracker.md` current.
 
-WORKER MODEL: Opus, effort High. Budget: a short round.
+WORKER MODEL: Opus, effort High. Budget: one round. Order: 1, 2 (EditMode + CORE), 3, 4, 5, 6, then FULL.
 
 WHAT (acceptance):
-1. **The four gaps are closed, each decided.**
-2. **test12j runs again,** in two files under 300 s.
-3. **The merge plan has "Decision pass step 1 done"** (the next free number; re-read the file's end; the last is 230), and the tracker is current.
+1. **The quarantine list exists,** each test with its reason and block.
+2. **A recorded baseline:** counts and names per assembly.
+3. **`FrameworkPaths` replaces the hard-coded paths,** and the guards assert they scanned files.
+4. **`StaticState.ResetAll()` exists,** with its guard.
+5. **The `.gitattributes` move is prepared and its effect reported.**
+6. **The docs are rewritten in place.**
+7. **The gates are green.**
 
 Send ONE final report:
-- what each part changed, in 2 lines;
+- what each step changed;
+- the triage table;
+- the baseline numbers;
 - the files changed;
-- the prints (full absolute paths);
-- the counts;
-- the EDITOR_INDEX changes;
+- the gates' results with times;
+- the `.gitattributes` dry run;
 - the decisions;
-- the questions (each one says what the feature does first, with a recommended option);
-- any new lines;
+- the questions (each one says what it is about first, with a recommended option);
 - anything open;
-- the time;
 - one commit message.
 ## `DO THIS IN 2 MAIN STEPS: PLAN AND ACT`
 ## `STEP 1 - PLAN`
