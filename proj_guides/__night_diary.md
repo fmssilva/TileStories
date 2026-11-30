@@ -265,3 +265,9 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - Committed 0ea901f (code + 4 media), b922fd5 (voices); published v84-86.
 - Decided (to confirm), item 214: an era's short name is an optional author row; the museum's hours never gate Lit like now. Next round: Time part 3.
 - For the developer: the 4 new Draft media to approve; a Freesound account if we want dawn birds and the night watchman.
+
+## 80 → 100 % · Time, part 3 reviewed (30 Nov, morning) — Time done in the Lab
+- Builder: era Short name row (Manu.), the loupe's arrow + Expert's How we know list + fade-in + glass in scenes, What changed per section + the detective stamp art, A day in 1700's bells + Fun's waking city + its 6.3 row, M1 sink and rise, G1 marks on the track, J3 as a 6.3 journey with a rebuilding line, the date-sound demos.
+- My review: print good, two weak spots for the next step 0 (G1 marks over "The earthquake"; M1 sink frames identical). Rendered 16 lines (2752). test9x, test15b, test14n green alone. Committed 63392d0, d24bf3d; published v87-89.
+- Decided (to confirm), item 217: the loupe's arrow without a game; Expert's How we know for every change.
+- Next: 80 → 100 % · The map and the card's today, with the core tier at its end.

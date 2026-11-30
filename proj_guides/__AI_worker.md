@@ -19,37 +19,39 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- 80 → 100 % · Time, part 3: play through time and the journeys (calls 178, 211, 213, 214), proj_guides\_4.11_Unity_Plan_Input.md §8.2`
+## `And now: Lab round -- 80 → 100 % · The map and the card's today (calls 178, 216, 217), proj_guides\_4.11_Unity_Plan_Input.md §8.3, §8.4`
 GATE: Lab.
 
 **Where we are:**
-- **Time, part 2 is done and reviewed (items 212, 213).** It brought:
-  - Expert's eras in their own row (a short form, and a tap for the full title);
-  - no wall label over an open control;
-  - the tour saying its time moves aloud (Fun's lever, Expert's date);
-  - Le Bas's engravings under the zoom;
-  - Lit like now's sunset minute and the museum's hours;
-  - the 13 June and Christmas beds;
-  - Before and After's tiles on the Now side.
+- **Time is done to 100 % in the Lab (items 209-217).** It brought:
+  - one look system;
+  - the time state on ids;
+  - the card in time;
+  - the eras readable at text M and L;
+  - the zoom's Le Bas engravings;
+  - Lit like now's minute and hours;
+  - the loupe's arrow and How we know;
+  - A day in 1700's bells and its 6.3 row;
+  - M1's sink and rise;
+  - J3 as a 6.3 journey.
   
-  The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **This round finishes §8.2 Time** with what parts 1 and 2 handed off.
-- **The Architect decided, with the developer out (item 214, to confirm):**
-  - An era's short name is an optional author row, with today's rule as its fallback.
-  - The museum's hours stay information only: they never gate Lit like now.
+  Its remaining items each carry their reason: Unity, the historian, or a free sound we could not find. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **This round is the next domain in `_4.11` §6's order: the map, with the card's time and today** (§6's blocks 3 and 4).
+- **The Architect decided, with the developer out (item 217, to confirm):**
+  - The loupe's arrow shows even without a game: it invites the hunt.
+  - Expert's How we know shows for every change, found or not; Fun never sees the list.
 - **Read first:**
-  - `_4.11` §8.2 (the items not yet ticked);
-  - items 212-214 of `_4.2_Lab_Merge_Plan.md`;
-  - the tracker's handoff;
-  - `_4.8` (the Time study: T4, T5) and `_4.10` (E) where an item names them;
-  - `lab_src/README.md` "Levels" and `tests/README.md`;
-  - `PROTOTYPE_STRUCTURE.md` and `EDITOR_INDEX.md` (3.1 › Time, 6.2, 6.3, Languages & Terms).
+  - `_4.11` §8.3 The map and §8.4 The card;
+  - items 215-217 of `_4.2_Lab_Merge_Plan.md`;
+  - `_4.10` (the map study, M2-M16) where an item names it;
+  - `lab_src/README.md` "Levels" (the core tier) and `tests/README.md`;
+  - `PROTOTYPE_STRUCTURE.md` and `EDITOR_INDEX.md` (3.1 › Tracking › Georeference, 3.3.1 › Today, 2.6 Today's city, 5.2 Map layers).
 
 **Media:**
 - **$0. No paid calls.**
-- Pictures and sounds only from public-domain or CC0 sources. At most 1-2 drafts each, with the source and licence in the media record.
-- The detective stamp's art is a $0 draft, drawn in code or SVG.
-- **Dawn birds and the night watchman stay listed:** Commons has no CC0 or public-domain take, and Freesound needs an account, which is the developer's call.
+- Old plans only from public-domain sources (the 1756-58 Baixa plan, Tinoco's 1650 plan), 1-2 drafts, with the source and licence in the media record.
+- Wikidata's public API is allowed for the registration proposals: no key, no account.
+- Map data stays © OpenStreetMap contributors, credited as today.
 - The Architect renders the Ryan · Duarte voices of any new line.
 - No size or performance work.
 
@@ -62,32 +64,56 @@ GATE: Lab.
 - Keep the tracker current after each sub-step.
 
 ### Build (each item to 100 %, or a line saying why it stays: Unity, the historian's content, a paid asset)
-0. **Item 214's answer:** Languages & Terms › eras gains an optional "Short name" row. Today's rule ("Med.", then the initial) stays as its fallback. Edit it in place; test15a follows.
-1. **Play through time:**
-   - **The loupe:** Expert's How we know for each change, the edge arrow (where the next change is), a fade-in, and the glass inside a scene or a story.
-   - **What changed:** Expert's change list per region, and the Time detective stamp's art.
-   - **A day in 1700:**
-     - the bells' hour names (Expert);
-     - Fun's guide waking the city;
-     - its 6.3 row: "Along: the day is data", edited in place like the other journeys.
-   - **M1:** the model's sink is a cut, and the rise follows the replay. The gaiola at 1758 stays listed (its Blender model).
-2. **The journeys:**
-   - **G1's fly-back:** the cards land on the ruler's track as marks.
-   - **J3 as a 6.3 journey:** today it is a 6.4-shaped telling. Add a rebuilding line after the quiet. The eyewitness quotes stay listed, as they wait for the historian.
-3. **The date-sound rows' demos** (13 June, Christmas: their sound and volume) for the self-test; part 2 left them without one.
-4. **Anything red that 0-3 touch;** a stale expectation names the call that changed it.
+0. **The review's notes (item 216), each with a print before and after:**
+   - **G1's numbered marks on the time control's track cover the highlight's label** (mark 3 over "The earthquake"). The marks and the highlight's label never share a spot.
+   - **M1's sink, in the print:** its three frames were identical (the model already gone in the first). Show that the model really sinks into the tiles, visibly and over its time, and print three frames that differ.
+1. **One source for a place's today:**
+   - The card's Today Map reads `place.today.at`. Today, the Ribeira Palace's spot reads "Praça Dom Luís I" in Today's city's list but "Praça do Comércio" in its Today Map. Make it one source and one name.
+   - **The card (§8.4):** its pictures by the date (the Gallery by Depicts: 5.2 › Gallery looks › Order's row and the year band; `galleryYears` is already built). The square's Story block preview shows the palace's picture (one storyPic).
+2. **You are here and the way:**
+   - You are here on the Wall Locator and in the welcome; Expert's "the Madre de Deus convent, 1509" line.
+   - The badge: a place held in view, the "all of Lisbon around you" ring, and Reduce Motion's no-swing.
+   - Go see it: Expert's walking and transit times, the opening line, the `geo:` URL, and Fun's "Let's go!" to the Reader.
+   - A tour step's today form, Ask's `show_today` tool, and the route's end's offer.
+3. **Today's city:**
+   - Expert's street names, a scale bar, the search's filters on the pins, and Calm's no fly-to.
+   - The route's line, the treasure map's lines, and a dark treasure form.
+   - Fun's chalk lines as a Playful style option.
+   - **The rise:** Fun's pop and soft tick, Expert's heights on tap, and the sources line.
+   - **The old plans:**
+     - the 1756-58 plan's old streets (faint, "Reconstruction"), and the whole Baixa after the plan's georeference;
+     - M8: Tinoco's 1650 plan draped.
+     
+     Expert's street years and the shore's landfill strip wait for the historian: they stay listed, with the 1700 shore.
+   - **M16:** more Where today questions, Expert's drag, the distance off in metres, "Warmer" by distance, and the bank's Add a spot.
+4. **The Editor's georeference:**
+   - Pick on the map (a real map picker in the Editor).
+   - The control points' keyboard nudge and snapping.
+   - Half-automatic registration: Wikidata proposals by name, and the point proposer.
+   - The fit's along-river stage per section, the 22 m panel's piecewise scale, and the camera's section blending tested on one section.
+   - App › 1.2 › Components › Map: build it, or say why it stays proposed.
+5. **This domain's bin (c) reds** (`_4.11` §8.12), and anything red that 0-4 touch. A stale expectation names the call that changed it.
 
 ### Tests
-- **The feature tests of every file touched,** each rerun alone. Also test15a, test14z, test14y (A day in 1700, the acts), test14x (Guess the year), test14g, test13z, test10x, test10y and test9x.
-- **The core tier is not due yet:** this is the third round since the full tier.
-- **The print `t100c\cap\time100c.png`:**
-  - the loupe's How we know and its edge arrow;
-  - What changed's list and the detective stamp;
-  - A day in 1700's bells and Fun's waking city;
-  - M1's sink and rise (a few frames);
-  - G1's marks on the track;
-  - J3's journey with its rebuilding line;
-  - an era's own short name.
+- **The feature tests of every file touched,** each rerun alone. Also:
+  - the map's own files (test14i and the geo_* scenes);
+  - the matrix's "Where is this today?" row (test14x);
+  - test15a, test15b, test10x, test10y and test9x.
+- **The core tier is due** (the fourth round since the full tier): run it alone at the round's end, as ONE background script under the lock (`lab_src/README.md` "Levels"). Sort its reds as P10.13 did:
+  - (a) a seam;
+  - (b) a blocker;
+  - (c) the rest, into `_4.11` §8.12.
+- **The print `m100\cap\map100.png`:**
+  - step 0 before and after;
+  - the card's Today Map and Today's city naming the palace's spot alike;
+  - the Gallery by date;
+  - You are here on the Locator;
+  - Go see it for Expert and Fun;
+  - Today's city with street names and a scale bar;
+  - a dark treasure map;
+  - the rise with Expert's heights;
+  - the old plan's streets;
+  - the map picker in the Editor.
 
 **Out of this round:**
 - the other domains;
@@ -98,24 +124,25 @@ GATE: Lab.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\t100c\`.
+- Scratch folder: `...\scratchpad\m100\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
-- Tick `_4.11` §8.2's items done, with the round's name.
+- Tick `_4.11` §8.3 and §8.4's items done, with the round's name.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one long round. If it runs long, finish 0 and 1 and hand off 2 and 3 in the tracker. Order: 0, 1, 2, 3, 4, then the reruns.
+WORKER MODEL: Opus, effort High. Budget: one long round. If it runs long, finish 0-2 and the core tier, and hand off the rest in the tracker. Order: 0, 1, 2, 3, 4, 5, then the core tier alone, then the reruns.
 
 WHAT (acceptance):
-1. **§8.2's remaining Lab items are each done, or carry a line saying why they stay.** After this round, Time has no Lab item left without a reason.
-2. **The new lines are listed EN and PT for the Architect's render.**
-3. **The merge plan has "80 → 100 % · Time, part 3 done"** (the next free number; re-read the file's end; the last is 214), and the tracker is current.
+1. **§8.3 and §8.4's Lab items are each done, or carry a line saying why they stay.**
+2. **A place's today has one source,** and the card and Today's city name it alike.
+3. **The core tier has run alone, with its reds sorted.**
+4. **The merge plan has "80 → 100 % · The map and the card's today done"** (the next free number; re-read the file's end; the last is 217), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
 - the files changed;
 - the prints (full absolute paths);
-- the counts;
+- the counts (with the core tier's numbers and its time);
 - the EDITOR_INDEX changes;
 - the decisions;
 - the questions (each one says what the feature does first, with a recommended option);
