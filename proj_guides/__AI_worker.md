@@ -19,22 +19,21 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- Decision pass, step 0: the notes round's answers (calls 228, 229)`
+## `And now: Lab round -- Decision pass, step 1: the sheets' gaps (calls 226, 230), proj_guides\_4.12_Decision_Sheets.md`
 GATE: Lab.
 
 **Where we are:**
-- **The developer's notes are built to "decided" (items 227, 228).** The developer answered the round's questions (item 229).
-- **The decision pass begins** (rule: memory "prototype-done-when-decided"; item 226). Each domain gets a one-page sheet that the developer approves on a page.
-  - A separate writer drafts the sheets. **It does not touch `src/`.**
-  - This round is the only one editing `src/`.
-- **This round folds in item 229's answers** and the notes round's two weak frames. It is short: everything is at "decided", nothing further.
+- **The decision pass has its sheets** (`_4.12_Decision_Sheets.md`), on a review page the developer approves domain by domain.
+- **Step 0 closed the map's, Feedback's and several phones' gaps** (acf12c2, item 230).
+- **Four sheets still list a gap that blocks approval. This round closes them**, only to "decided" (memory "prototype-done-when-decided").
 - **Read first:**
-  - items 227-229 of `_4.2_Lab_Merge_Plan.md`;
-  - `_4.11_Unity_Plan_Input.md` §8.13;
-  - `lab_src/README.md` "Levels";
-  - `EDITOR_INDEX.md` (Marker Config › 2.4 › Condition; 2.6 Today's city; 3.3.7; 6.0 Shared play).
+  - `_4.12` (the "gaps" lines of Services, The wall, The guide, Stories and moments);
+  - items 226-230 of `_4.2_Lab_Merge_Plan.md`;
+  - `_4.11` §8.5, §8.7;
+  - `EDITOR_INDEX.md` (1.7, 6.1, 6.3, 6.4, 3.1 › Tracking);
+  - `lab_src/README.md` "Levels".
 
-**Media:** none. **$0. No network calls.** No new spoken line unless one is needed (list it for the Architect's render).
+**Media:** none. **$0. No network calls.** A new spoken line goes on the list for the Architect's render.
 
 **The PC:**
 - One heavy process at a time, under the `...\scratchpad\HEAVY_RUNNING` lock.
@@ -44,30 +43,36 @@ GATE: Lab.
 - Never delete a file you did not create.
 - Keep the tracker current.
 
-### Build
-1. **One look system for a place's state (item 229 (1)):**
-   - Today's city's pins and its list use the wall's one condition scale (Marker Config › 2.4 › Condition, `conditionStep`), with the same badge and the same colour as the wall's markers. The legend is drawn from that scale.
-   - Drop the separate grouping (`placeFateKey`'s gone · changed · same, and the "By today's state" / "By fate" switch) and its rows. If another reader uses `placeFateKey`, move it onto the scale.
-   - test15g and EDITOR_INDEX follow (a removed row is said so).
-2. **Learn more is also a block kind (item 229 (3)):**
-   - A "Learn more" block that the author places anywhere on the card.
-   - It reads the place's `learnMore` list: one home, the same data as the card's foot.
-   - It has its look in the four looks and its Editor row in 3.3.7's + Add block.
-   - The block-kinds lint and the reach test follow (27 → 28 kinds).
-3. **The Lab's frames for several phones:**
-   - "Add a phone"'s second frame renders short (about 150 px): make it the phone's full height.
-   - "Add the big screen"'s display frame showed small and nearly empty: make it read, landscape, with what the Guide shows.
-   - A print of each.
-4. **Anything red that 1-3 touch;** a stale expectation names the call.
+### Build (each to "decided")
+1. **Services: one name for the middle length.**
+   - The Depth's middle length is Normal (calls 143, 147 a), but rows 1.7 and 6.1 still say Classic.
+   - One name everywhere the visitor or the author reads it. The words table and the rows follow; the data key may stay.
+   - Tests that read the word follow, naming the call.
+2. **The wall: Safe standing spots.**
+   - Today only the leash's distance exists.
+   - Decide the spots' data (a spot on the floor plan in front of the wall, its name, its reach on the painting) and their Editor rows in 3.1 › Tracking.
+   - The visitor flow: where the guide asks you to stand, and the "a step back" hint when too close.
+   - The Unity path: the floor plan from the tracking spike.
+3. **The guide: the card's ✦ menu at Half.**
+   - It still offers the wall's games and "A story here".
+   - These are offered on the wall only, as the moments already are (P10.13's seam). At Half the wall shows above the card, but the menu belongs to the card.
+   - test9s, test9h and test9m follow.
+4. **Stories and moments: the Editor's beats and stops.**
+   - 6.4 gets Add, Move and Remove for a beat, and a place picker per beat.
+   - 6.3 gets Add and Remove for a journey's stop.
+   - Each is edited in place (memory "editor-edit-in-place"), with one Undo step each.
+5. **test12j is over the 300 s rule** (about 6 min): split it by its own sections into two files, the same checks, each under 300 s, so its ▶ walk, [ar], [credit] and [compares] run again.
+6. **Anything red that 1-5 touch;** a stale expectation names the call.
 
 ### Tests
-- **Each touched file rerun alone:** test15f, test15g, the block files (test11a and the reach test), test10x, test10y and test9x.
-- **No core tier:** not due.
-- **The print `dp0\cap\dp0.png`:**
-  - the wall's markers and Today's city's pins side by side in the same condition colours, with the legend;
-  - a Learn more block mid-card in two looks;
-  - the second phone's frame at full height;
-  - the big screen's frame.
+- **Each touched file rerun alone,** including the two halves of test12j. Also test10x, test10y and test9x.
+- **No core tier.**
+- **The print `dp1\cap\dp1.png`:**
+  - rows 1.7 and 6.1 saying Normal;
+  - the standing spots in 3.1 and on the phone;
+  - the card's ✦ menu at Half, before and after;
+  - 6.4's beat Add, Move and Remove, and the place picker;
+  - 6.3's stop Add and Remove.
 
 **Out:**
 - anything beyond "decided";
@@ -77,18 +82,18 @@ GATE: Lab.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch: `...\scratchpad\dp0\`.
+- Scratch: `...\scratchpad\dp1\`.
 - 8642 stays up.
-- Tick `_4.11` §8.13's lines.
+- Tick `_4.11`'s lines.
+- **Do not edit `_4.12`:** the Architect updates the sheets.
 - Send EDITOR_INDEX changes in the report.
 
 WORKER MODEL: Opus, effort High. Budget: a short round.
 
 WHAT (acceptance):
-1. **A place's state reads with one scale** on the wall and on the map.
-2. **Learn more is a block kind** reading `place.learnMore`.
-3. **The Lab's phone and big-screen frames read.**
-4. **The merge plan has "Decision pass step 0 done"** (the next free number; re-read the file's end; the last is 229), and the tracker is current.
+1. **The four gaps are closed, each decided.**
+2. **test12j runs again,** in two files under 300 s.
+3. **The merge plan has "Decision pass step 1 done"** (the next free number; re-read the file's end; the last is 230), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
