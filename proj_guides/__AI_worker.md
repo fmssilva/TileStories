@@ -19,39 +19,42 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- 80 → 100 % · The map and the card's today (calls 178, 216, 217), proj_guides\_4.11_Unity_Plan_Input.md §8.3, §8.4`
+## `And now: Lab round -- 80 → 100 % · The map, part 2: today's city, the old plans, the Editor's georeference (calls 178, 219, 220), proj_guides\_4.11_Unity_Plan_Input.md §8.3`
 GATE: Lab.
 
 **Where we are:**
-- **Time is done to 100 % in the Lab (items 209-217).** It brought:
-  - one look system;
-  - the time state on ids;
-  - the card in time;
-  - the eras readable at text M and L;
-  - the zoom's Le Bas engravings;
-  - Lit like now's minute and hours;
-  - the loupe's arrow and How we know;
-  - A day in 1700's bells and its 6.3 row;
-  - M1's sink and rise;
-  - J3 as a 6.3 journey.
+- **The map and the card's today, part 1 is done and reviewed (items 218-220).** It brought:
+  - G1's marks in their own row;
+  - M1's sink over its whole length;
+  - the card's Today Map on `place.today`;
+  - the Gallery by date;
+  - a Story block with its own picture;
+  - You are here on the Locator and in the welcome;
+  - the badge held in view and the ring;
+  - Go see it's times and the phone's map app;
+  - `show_today`;
+  - the route's end offer.
   
-  Its remaining items each carry their reason: Unity, the historian, or a free sound we could not find. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **This round is the next domain in `_4.11` §6's order: the map, with the card's time and today** (§6's blocks 3 and 4).
-- **The Architect decided, with the developer out (item 217, to confirm):**
-  - The loupe's arrow shows even without a game: it invites the hunt.
-  - Expert's How we know shows for every change, found or not; Fun never sees the list.
+  The core tier ran alone: no blocker, and its reds were sorted. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **This round finishes §8.3 The map:** part 1's steps 3, 4 and 5 were handed off, plus the review's step 0.
+- **The Architect decided, with the developer out (item 220, to confirm):**
+  - **The palace's today is the fact: Praça do Comércio,** one name on the whole card, not the demo spot.
+  - "Order: By date" stays As listed by default.
 - **Read first:**
-  - `_4.11` §8.3 The map and §8.4 The card;
-  - items 215-217 of `_4.2_Lab_Merge_Plan.md`;
-  - `_4.10` (the map study, M2-M16) where an item names it;
-  - `lab_src/README.md` "Levels" (the core tier) and `tests/README.md`;
+  - `_4.11` §8.3 (the items not yet ticked);
+  - items 218-220 of `_4.2_Lab_Merge_Plan.md`;
+  - the tracker's handoff (3a-3e, 4a-4d, 5);
+  - `_4.10` (the map study: M2-M16) where an item names it;
+  - `lab_src/README.md` "Levels" and `tests/README.md`;
   - `PROTOTYPE_STRUCTURE.md` and `EDITOR_INDEX.md` (3.1 › Tracking › Georeference, 3.3.1 › Today, 2.6 Today's city, 5.2 Map layers).
 
 **Media:**
 - **$0. No paid calls.**
 - Old plans only from public-domain sources (the 1756-58 Baixa plan, Tinoco's 1650 plan), 1-2 drafts, with the source and licence in the media record.
-- Wikidata's public API is allowed for the registration proposals: no key, no account.
-- Map data stays © OpenStreetMap contributors, credited as today.
+- Keyless public APIs only (Overpass for OpenStreetMap, Wikidata); no personal data sent.
+- **The S1 sounds are already fetched** (step 0c): CC0 previews from Freesound, in `...\scratchpad\fs\`, with their sources in `fs\picked.json`.
+  - Copy them into `_4.2_TileStories_Lab\sfx\time\` and make each one's media record from `picked.json`: Freesound id, author, CC0, url.
+  - Do not call Freesound yourself: the Architect holds the key.
 - The Architect renders the Ryan · Duarte voices of any new line.
 - No size or performance work.
 
@@ -64,85 +67,79 @@ GATE: Lab.
 - Keep the tracker current after each sub-step.
 
 ### Build (each item to 100 %, or a line saying why it stays: Unity, the historian's content, a paid asset)
-0. **The review's notes (item 216), each with a print before and after:**
-   - **G1's numbered marks on the time control's track cover the highlight's label** (mark 3 over "The earthquake"). The marks and the highlight's label never share a spot.
-   - **M1's sink, in the print:** its three frames were identical (the model already gone in the first). Show that the model really sinks into the tiles, visibly and over its time, and print three frames that differ.
-1. **One source for a place's today:**
-   - The card's Today Map reads `place.today.at`. Today, the Ribeira Palace's spot reads "Praça Dom Luís I" in Today's city's list but "Praça do Comércio" in its Today Map. Make it one source and one name.
-   - **The card (§8.4):** its pictures by the date (the Gallery by Depicts: 5.2 › Gallery looks › Order's row and the year band; `galleryYears` is already built). The square's Story block preview shows the palace's picture (one storyPic).
-2. **You are here and the way:**
-   - You are here on the Wall Locator and in the welcome; Expert's "the Madre de Deus convent, 1509" line.
-   - The badge: a place held in view, the "all of Lisbon around you" ring, and Reduce Motion's no-swing.
-   - Go see it: Expert's walking and transit times, the opening line, the `geo:` URL, and Fun's "Let's go!" to the Reader.
-   - A tour step's today form, Ask's `show_today` tool, and the route's end's offer.
-3. **Today's city:**
+0. **The review's notes (item 219), first, each with a print before and after:**
+   - **a. One name for the palace's today: Praça do Comércio (item 220).** The card's Visit says "Where: Praça do Comércio" while its Today Map and Today's city say "The Praça Dom Luís I", a demo spot.
+     - The place's today record (3.3.1 › Today) holds the fact: Praça do Comércio, at its real spot.
+     - Every reader names it alike: the Today Map, Today's city's list, Go see it, `show_today`, Where today.
+     - Where the real spot falls outside the panel's painted span, the wall shows it at the panel's edge with an arrow and its distance ("Praça do Comércio · 1.2 km east"), never at a false spot.
+     - The static map and the OSM data are redrawn where needed: Overpass, keyless.
+     - Say which other places' today spots are demo-only, and list them in `_4.11` §8.3.
+   - **b. An offer never opens over Ask's answer:** Lit like now opened on top of `show_today`'s answer. Ambient offers wait while Ask (or any answer card) is open, and come after it closes or never.
+   - **c. S1's beds (Time's last free item):**
+     - **Dawn birds:** the dawn chorus near the ocean, with the plain dawn chorus as the second take.
+     - **The night watchman,** composed: the steps and the hand bell, now and then, over the crickets at night, under the day's loudness, Calm and the guide's voice, like the other beds.
+     - Their rows sit in 3.1 › The day, each with a demo.
+1. **Today's city (3a-3e):**
    - Expert's street names, a scale bar, the search's filters on the pins, and Calm's no fly-to.
-   - The route's line, the treasure map's lines, and a dark treasure form.
-   - Fun's chalk lines as a Playful style option.
+   - The route's line, the treasure map's lines, a dark treasure form, and Fun's chalk lines as a Playful style option.
    - **The rise:** Fun's pop and soft tick, Expert's heights on tap, and the sources line.
    - **The old plans:**
      - the 1756-58 plan's old streets (faint, "Reconstruction"), and the whole Baixa after the plan's georeference;
      - M8: Tinoco's 1650 plan draped.
-     
-     Expert's street years and the shore's landfill strip wait for the historian: they stay listed, with the 1700 shore.
    - **M16:** more Where today questions, Expert's drag, the distance off in metres, "Warmer" by distance, and the bank's Add a spot.
-4. **The Editor's georeference:**
+2. **The Editor's georeference (4a-4d):**
    - Pick on the map (a real map picker in the Editor).
    - The control points' keyboard nudge and snapping.
    - Half-automatic registration: Wikidata proposals by name, and the point proposer.
    - The fit's along-river stage per section, the 22 m panel's piecewise scale, and the camera's section blending tested on one section.
-   - App › 1.2 › Components › Map: build it, or say why it stays proposed.
-5. **This domain's bin (c) reds** (`_4.11` §8.12), and anything red that 0-4 touch. A stale expectation names the call that changed it.
+3. **This domain's bin (c) reds** (test8p, test11a, test12h, test13o), and anything red that 0-2 touch. A stale expectation names the call that changed it.
 
 ### Tests
 - **The feature tests of every file touched,** each rerun alone. Also:
-  - the map's own files (test14i and the geo_* scenes);
-  - the matrix's "Where is this today?" row (test14x);
+  - test15c, test14i, test14s and the geo_* scenes;
+  - test14x (Where is this today?);
   - test15a, test15b, test10x, test10y and test9x.
-- **The core tier is due** (the fourth round since the full tier): run it alone at the round's end, as ONE background script under the lock (`lab_src/README.md` "Levels"). Sort its reds as P10.13 did:
-  - (a) a seam;
-  - (b) a blocker;
-  - (c) the rest, into `_4.11` §8.12.
-- **The print `m100\cap\map100.png`:**
-  - step 0 before and after;
-  - the card's Today Map and Today's city naming the palace's spot alike;
-  - the Gallery by date;
-  - You are here on the Locator;
-  - Go see it for Expert and Fun;
+- **The core tier is not due:** it ran last round.
+- **The print `m100b\cap\map100b.png`:**
+  - step 0a before and after (the card's Visit, Today Map, Today's city and the wall's edge arrow all saying Praça do Comércio);
+  - step 0b;
   - Today's city with street names and a scale bar;
-  - a dark treasure map;
+  - the dark treasure map;
   - the rise with Expert's heights;
   - the old plan's streets;
-  - the map picker in the Editor.
+  - Tinoco's plan draped;
+  - the Editor's map picker and a Wikidata proposal.
 
 **Out of this round:**
 - the other domains;
 - Unity code;
 - paid media;
 - size or performance work;
-- items tagged Unity, which stay listed.
+- items tagged Unity, which stay listed;
+- the gaiola pombalina's Blender draft (a later round).
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\m100\`.
+- Scratch folder: `...\scratchpad\m100b\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
-- Tick `_4.11` §8.3 and §8.4's items done, with the round's name.
+- Tick `_4.11` §8.3's items done (and §8.2's S1 beds), with the round's name.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one long round. If it runs long, finish 0-2 and the core tier, and hand off the rest in the tracker. Order: 0, 1, 2, 3, 4, 5, then the core tier alone, then the reruns.
+WORKER MODEL: Opus, effort High. Budget: one long round. If it runs long, finish 0 and 1 and hand off 2 and 3 in the tracker. Order: 0, 1, 2, 3, then the reruns.
 
 WHAT (acceptance):
-1. **§8.3 and §8.4's Lab items are each done, or carry a line saying why they stay.**
-2. **A place's today has one source,** and the card and Today's city name it alike.
-3. **The core tier has run alone, with its reds sorted.**
-4. **The merge plan has "80 → 100 % · The map and the card's today done"** (the next free number; re-read the file's end; the last is 217), and the tracker is current.
+1. **The palace's today has one true name everywhere,** and a spot off the panel is shown at its edge, never at a false spot.
+2. **No ambient offer opens over an answer.**
+3. **S1's beds play, with their records' sources.**
+4. **§8.3's remaining Lab items are each done, or carry a line saying why they stay.**
+5. **The merge plan has "80 → 100 % · The map, part 2 done"** (the next free number; re-read the file's end; the last is 220), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
 - the files changed;
 - the prints (full absolute paths);
-- the counts (with the core tier's numbers and its time);
+- the counts;
 - the EDITOR_INDEX changes;
 - the decisions;
 - the questions (each one says what the feature does first, with a recommended option);
