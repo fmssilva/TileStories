@@ -86,8 +86,9 @@ deciding case by case:
 ### Two maps before every plan: the structure and the Editor index
 * **Every round reads both maps in full before planning,** and its plan is checked against them:
   - **the structure:** where every file lives (`10-structure.md` for Unity; the Lab's `PROTOTYPE_STRUCTURE.md` and its folders);
-  - **the Editor index:** where every Editor row lives. `proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md` is the one
-    tree of the POI Editor (its tabs, nodes and owners) for the Lab and Unity alike; `_5.1_Editor_Tab.md` says how Unity draws it.
+  - **the Editor index:** where every Editor row lives. `proj_guides/_6.1_Editor_Index/EditorIndex.json` is the one tree of the
+    POI Editor (its tabs, nodes, rows and owners); `proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md` is generated from it
+    (`render_index.py`; only its cell model and developer switches are hand-written); `_5.1_Editor_Tab.md` says how Unity draws it.
 * **The plan names, for each new or moved piece,** the folder it goes in and the index node its Editor rows sit on.
 * **When the work does not fit the index** (no node fits, a node's owner looks wrong, a clearer place exists), never invent a
   place: write the proposed index change, with why, in the plan and in the final report. The Architect owns the index: it
