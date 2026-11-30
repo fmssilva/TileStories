@@ -357,3 +357,17 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - test14f updated for the 1650 plan's proposal (8c29a8d).
 - M1 brief: the device step runs first, so the Thursday .apk is ready on Wednesday at 20:00; Addressables is added.
 - Part 2 of the M2 kit covers media records and effects: 10 rule types and 27 new tests, so the kit now has 98 tests, all green, with 59 new mutations each turning a test red. Its questions 7-12 are decided as recommended (see the kit's README). M1 regenerates the media and effect schemas from it.
+
+## M0c merged (1 Dec, early)
+- The Data assembly was planned. It is now in place: Services.Ui (L2), Data (L3; its `.asmref` feeds come from Find and Card), Wall (TileStories.asmdef renamed, same GUID), Find (L7), Card (L8), AppShell (L15).
+- 15 upward edges were cut (about 30 files) through `FindHost` / `CardHost` `.Of(session)`, the session's typed events and the dev hooks (`DevTools/DevHooks.cs`). The assembly allow-list is 0.
+- Namespaces: 7 domains, 419 files. The guards AssemblyLevel, RenderTarget, RulePurity and DataInert are green. The 5 mixed-ending test files are renormalised.
+- Gates: EditMode 2244 (2241 pass, 0 fail, 4.6 min); CORE 179 (175 pass, 10.6 min); FULL 1153 names identical, 932 pass, 0 fail, 59.5 min.
+- The builder's questions are decided as recommended:
+  - `MockLocalizationProvider` gets the real tracker at the device block;
+  - the scene labels `m_EditorClassIdentifier` are left for Unity's next normal save;
+  - the verdict's renames (POISearchIndex → SearchIndex and others) go in a small renames block after M1;
+  - `_4.2` stays historical;
+  - `MarkerAssets.meta` belongs to an empty test folder and stays out of git.
+- Incident: my kit commit 2b3ba52 committed the builder's staged index too (52 renames and the 5 renormalised files), so 2b3ba52 alone does not compile; the M0c commit completes it. New rule: while a builder works on the branch, commit only my own paths with `git commit -- <paths>`.
+- Next: M1 on unity/m1-skeleton, device step first (the Thursday .apk by Wednesday 20:00).
