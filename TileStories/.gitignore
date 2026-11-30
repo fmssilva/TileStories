@@ -113,3 +113,6 @@ MarkerGalleryScreenshots/
 # A wall's rendered voice packs: regenerable from the words and kept in a backup outside git (_6.0 section 9, Large files)
 /[Aa]ssets/Apps/*/Content/Voice/
 /[Aa]ssets/Apps/*/Content/Voice.meta
+
+# Raw wall photos and print sources: large, outside Assets (Unity never imports them), backed up outside git
+/SourceMedia/
