@@ -1313,6 +1313,17 @@ What each test file in this folder checks, by the modules it covers. How to run 
   (MUTATE: arrow, list, stamp, day, bell, sink, lands, j3, quiet). Stale expectations updated (naming the change): test14n (J3's telling
   is the journey `journey:morning_1755`, its home world/time-play-plan.js loaded), `tm_zoom` in `world/time-day-scenes.js` (the story's
   id).
+- **80 → 100 % · The map, part 2** (calls 178, 219, 220; `_4.11` §8.3, §8.2's S1): `tests/test15d.js` (about 3 min) through the visitor's
+  controls: [rise] Fun's cells pop with soft ticks, Expert's real tap names a building's height, the sources line; [name] the palace's today
+  one true name (the Praça do Comércio) on the card's Visit, its Today Map, Today's city's list, Go see it and show_today; [edge] its spot
+  past the painting's east end held at that edge with "0.7 km east", never at a false spot; [offer] Lit like now waits while show_today's
+  answer is open and comes once it closes; [beds] the night watchman (bed, caption, steps then bell) and the dawn birds, quieter at Calm,
+  the records CC0 from Freesound; [names] Expert's street names (none over a pin or another) and scale bar, Fun's few big names on the dark
+  treasure map; [filter] the search's filters on the pins and rows; [fly] Show me on the wall flies, Calm cuts; [route] the route's line
+  over its casing, Fun's trail to an X; [chalk] Fun's chalk lines, Expert's glow, the knob Off; [where] three Where today questions, a real
+  tap's Warm or Cold with the metres off, then Colder and Warmer, Expert's pin dragged onto today's spot answering right, Fun no pin.
+  `MUTATE=1` turns each red (name, edge, offer, beds, names, filter, fly, chalk, rise, where). Stale expectations updated by call 220 (the
+  palace's true today): test15c [today] and [ask], the scene `geo_go`'s visit card check.
 - **80 → 100 % · The map and the card's today** (calls 178, 216, 217; `_4.11` §8.3, §8.4): `tests/test15c.js` (about 1 min) through the
   visitor's controls: [today] the card's Today Map and Today's city name the palace's spot alike, one edit reaching both; [gallery] Order By
   date, its year band, a real click opening the viewer on the same picture; [story] the square's Story block its own picture; [here] You are

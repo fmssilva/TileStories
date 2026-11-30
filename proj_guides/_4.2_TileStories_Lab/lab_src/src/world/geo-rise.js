@@ -13,10 +13,14 @@
    Unity: MapLayerView's Massing kind (meshes drawn by StripCameraProjection, a vertex shader, 0-4 cm proud of the plane; the rise a
    per-cell threshold in its Shader Graph), the act's wipe a shader mask on the region quad driven by the time control, the grid a
    MapLayerView limited to the region in the WallScene Timeline. */
-["ml_city3d","ml_city3d_credit","ml_city3d_line","ws_grid_label","ws_grid_line","ws_city_label","ws_city_line"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
-/* the fixed rules: the rise's stagger (a column's start, the share of the rise), the act's wipe (when both: the photo's share first) */
-var RISE_RULES={stagger:0.55,wipe_after:0.4,wipe_share:0.45};
-var RISE={t3d:0,said:{}};
+["ml_city3d","ml_city3d_credit","ml_city3d_line","ws_grid_label","ws_grid_line","ws_city_label","ws_city_line","ml_city3d_sources","rise_h_named","rise_h_bld","rise_h_floors","rise_h_none"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
+/* the fixed rules: the rise's stagger (a column's start, the share of the rise), the act's wipe (when both: the photo's share first);
+   (80 → 100 % · The map, part 2, _4.10 M6's profiles) Fun's pop (a cell overshoots its tile by pop of its size, then settles) and soft
+   tick (every tick_cols-th column as it starts, never closer than tick_ms; a short sine of tick_hz, tick_gain); Expert's heights on tap
+   (the nearest footprint with a height on record within near_m of the tap's spot in today's city; a named place of the open map data
+   within name_m names it; the chip stays chip_s) */
+var RISE_RULES={stagger:0.55,wipe_after:0.4,wipe_share:0.45,pop:0.35,tick_cols:6,tick_ms:90,tick_hz:1500,tick_gain:0.05,near_m:40,name_m:60,chip_s:4};
+var RISE={t3d:0,said:{},cols:0,tickAt:0,ticks:0,h:null};
 /* the city in 3D's use (cue Button) and its picture */
 function riseUse(){return mlUses().filter(function(m){return m.layer==="city3d"})[0]||null}
 function riseRec(){return mediaRec("media:h8_city3d")}
@@ -28,18 +32,47 @@ function riseCells(B){var pl=D.wall.plane,Tg=D.wall.tiles||{cm:14,ox:0,oy:0},g=T
 /* one cell's rise at k (0..1 of the whole): its columns start one after another; inside a column the ground first */
 function riseCellK(c,k){var SG=RISE_RULES.stagger,t=(k*(1+SG)-c.col*SG);return Math.max(0,Math.min(1,(t-c.row*0.5)/0.5))}
 /* the picture drawn over a box: risen cells whole, rising ones sliding up out of their tile; k the rise (1: all standing) */
-function riseDraw(x,I,box,k,alpha){var im=I.im,sx=im.naturalWidth/D.wall.plane.w,sy=im.naturalHeight/D.wall.plane.h;x.save();x.globalAlpha=alpha;
+/* Fun's pop: the out-back ease (past 1, then back), so a cell overshoots up out of its tile and settles */
+function risePop(t){var c=1.70158*(1+RISE_RULES.pop*2),u=t-1;return 1+(c+1)*u*u*u+c*u*u}
+function riseDraw(x,I,box,k,alpha,pop){var im=I.im,sx=im.naturalWidth/D.wall.plane.w,sy=im.naturalHeight/D.wall.plane.h;x.save();x.globalAlpha=alpha;
   if(k>=1){x.beginPath();x.rect(box.x0,box.y0,box.x1-box.x0,box.y1-box.y0);x.clip();x.drawImage(im,0,0,D.wall.plane.w,D.wall.plane.h);x.restore();return}
-  riseCells(box).forEach(function(c){var ck=riseCellK(c,k);if(ck<=0)return;var off=(1-ck)*c.g;x.save();x.beginPath();x.rect(c.x,c.y,c.g,c.g);x.clip();
-    x.drawImage(im,c.x*sx,c.y*sy,c.g*sx,c.g*sy,c.x,c.y+off,c.g,c.g);x.restore()});x.restore()}
+  var cols={};riseCells(box).forEach(function(c){var ck=riseCellK(c,k);if(ck<=0)return;cols[c.x]=1;var off=(1-(pop?risePop(ck):ck))*c.g;if(pop&&off<0){x.save();x.beginPath();x.rect(c.x,c.y-c.g*RISE_RULES.pop,c.g,c.g*(1+RISE_RULES.pop));x.clip();x.drawImage(im,c.x*sx,c.y*sy,c.g*sx,c.g*sy,c.x,c.y+off,c.g,c.g);x.restore();return}x.save();x.beginPath();x.rect(c.x,c.y,c.g,c.g);x.clip();
+    x.drawImage(im,c.x*sx,c.y*sy,c.g*sx,c.g*sy,c.x,c.y+off,c.g,c.g);x.restore()});x.restore();return Object.keys(cols).length}
+/* Fun's soft tick: a short sine (code-made, no file), every tick_cols-th column as it starts. Unity: a tiny AudioClip made the same way */
+function riseTick(){var now=performance.now();if(now-RISE.tickAt<RISE_RULES.tick_ms)return;RISE.tickAt=now;RISE.ticks++;if(typeof actx==="undefined"||!actx)return;
+  try{if(actx.state==="suspended")actx.resume();var o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;o.type="sine";o.frequency.value=RISE_RULES.tick_hz;g.gain.setValueAtTime(RISE_RULES.tick_gain*(wsSndDuck?wsSndDuck():1),t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.06);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+0.07)}catch(e){}}
 
 /* ----- M6 a: Today's city's City in 3D (a map layer drawn by map-layers' loop) ----- */
 function mlCity3d(e,r,env){var I=riseImg();if(!I||!I.ok)return;var o=r.o,now=performance.now()/1000,form=r.fx.form,dur=Math.max(0.01,+o.reveal_s||0),k=Math.min(1,(now-Math.max(RISE.t3d,ui.city.t0||0))/(form==="reduced"?0.6:dur));
   if(k<1)WORLD.busy=true;var pl=D.wall.plane,box={x0:0,y0:0,x1:pl.w,y1:pl.h};
-  if(form==="reduced"||o.reveal==="fade")riseDraw(e.ctx,I,box,1,env.a*k);else riseDraw(e.ctx,I,box,k,env.a);RISE.k=k;RISE.form=form;
+  // Fun: each cell pops and every few columns tick softly (the full form only: Calm one slow rise, Reduce Motion a cross-fade)
+  var pop=mlFun()&&form==="full";if(form==="reduced"||o.reveal==="fade")riseDraw(e.ctx,I,box,1,env.a*k);else{var nc=riseDraw(e.ctx,I,box,k,env.a,pop);if(pop&&k<1&&nc>=RISE.cols+RISE_RULES.tick_cols){RISE.cols=nc;riseTick()}}RISE.k=k;RISE.form=form;RISE.pop=pop;
   if(!RISE.said.city3d&&k>0.05){RISE.said.city3d=1;say(TXT("ml_city3d_line"),function(){},function(){})}}
 /* the layer switched on: its rise starts now */
-on("ml.layer",function(k,on){if(k==="city3d"&&on){RISE.t3d=performance.now()/1000;RISE.said.city3d=0}});
+on("ml.layer",function(k,on){if(k==="city3d"&&on){RISE.t3d=performance.now()/1000;RISE.said.city3d=0;RISE.cols=0;RISE.ticks=0}if(k==="city3d"&&!on)riseHHide()});
+
+/* ----- (80 → 100 % · The map, part 2) Expert's heights on tap: a tap on today's city in 3D names the building's height there ----- */
+/* the height at a wall spot: the tap's spot in today's city (the eye's ray met with the ground), the nearest footprint with a height on
+   record within near_m, a named place of the open map data within name_m -> {m, how ("h" | "l"), name, floors} or {none} */
+function riseHeightAt(w){var g=wallToGeo(w.x,w.y),H=typeof GEO_HEIGHTS_LAB!=="undefined"?GEO_HEIGHTS_LAB.b:[];if(!g)return{none:true};var best=null,nm=null;
+  H.forEach(function(b){var d=geoDistance(g,{lat:b[0],lon:b[1]});if(d<=RISE_RULES.near_m&&(!best||d<best.d))best={d:d,m:b[2],how:b[3]}});
+  ((typeof GEO_OSM_LAB!=="undefined"&&GEO_OSM_LAB.places)||[]).forEach(function(q){if(!q.n)return;var d=geoDistance(g,{lat:q.at[0],lon:q.at[1]});if(d<=RISE_RULES.name_m&&(!nm||d<nm.d))nm={d:d,n:q.n}});
+  return best?{m:Math.round(best.m),how:best.how,name:nm?nm.n:"",floors:best.how==="l"?Math.round(best.m/3.2):0}:{none:true}}
+function riseHOn(){return audienceNow()==="expert"&&ui.view==="main"&&ui.stop==="closed"&&ui.city&&ui.city.on&&ui.city.shown&&!!ui.city.layers.city3d&&!ui.rally&&!G.on}
+function riseHWords(h){if(h.none)return TXT("rise_h_none");var m=fmtNum(h.m);return h.name?fmt(TXT("rise_h_named"),h.name,m):fmt(TXT("rise_h_bld"),m)+(h.floors?" · "+fmt(TXT("rise_h_floors"),fmtNum(h.floors)):"")}
+function riseHHide(){var el=ph.querySelector(".rise-h");if(el)el.remove();RISE.h=null}
+function riseHShow(w,sx,sy){var h=riseHeightAt(w),el=ph.querySelector(".rise-h");if(!el){el=document.createElement("div");el.className="rise-h";el.setAttribute("role","status");ph.appendChild(el)}
+  el.textContent=riseHWords(h);el.style.left=Math.max(12,Math.min(ph.offsetWidth-12,sx))+"px";el.style.top=Math.max(90,sy-14)+"px";RISE.h={w:w,h:h,words:el.textContent};emit("rise.height",h);
+  clearTimeout(RISE.hT);RISE.hT=setTimeout(riseHHide,RISE_RULES.chip_s*1000)}
+// on the document, before the phone's own capture listeners (a place's tap would take a tap anywhere near it first)
+// (the wall's canvas is a layer under the phone's screen, so a tap is the phone's when it falls inside its frame)
+function riseInPhone(e){var r=ph.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom}
+var RISE_DOWN=null;document.addEventListener("pointerdown",function(e){RISE_DOWN=riseHOn()&&riseInPhone(e)?{x:e.clientX,y:e.clientY}:null},true);
+document.addEventListener("click",function(e){if(!riseHOn()||!RISE_DOWN||!riseInPhone(e)||e.target.closest&&e.target.closest("button,a,input,.ml-bar,.mn-bar,.gbtn-wrap,.gdock,.wstrip,.mainc .mn-top,.gw-dir,.gw-here,.gw-ring,.sw-cap"))return;if(Math.hypot(e.clientX-RISE_DOWN.x,e.clientY-RISE_DOWN.y)>8)return;
+  var pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth,sx=(e.clientX-pr.left)/q,sy=(e.clientY-pr.top)/q,w=worldFromScreen(sx,sy);
+  // a place's marker keeps its own tap (its On tap)
+  if((D.wall.pois||[]).some(function(p){var s=worldToScreen(p.pos.x,p.pos.y);return Math.hypot(s.x-sx,s.y-sy)<22}))return;e.stopPropagation();e.preventDefault();feedback("tap");riseHShow(w,sx,sy)},true);
+on("ml.closed",riseHHide);
 
 /* ----- M7 and M5: the earthquake scene's acts (drawn after wall-acts' own patches) ----- */
 function riseAct(s,key){return actOf(s.sc,key)}

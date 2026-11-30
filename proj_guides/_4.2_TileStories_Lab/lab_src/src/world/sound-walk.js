@@ -15,7 +15,7 @@ var SOUND_WALK={fade_m:1.2,fade_max:0.6,tick_ms:150,ramp_s:0.25};
 /* the sounds still to make: each a job card's prompt (study _4.4 §3.6: ambient beds per region) */
 var SW_JOBS={river:{name:"The river and the gulls",prompt:"A calm river lapping at a stone quay with distant seagulls, Lisbon in 1700, wooden boats creaking, no voices, no music, seamless loop"},
   market:{name:"The market",prompt:"A busy eighteenth-century street market, the murmur of a crowd, a cart's wheels on cobbles, a distant vendor's call, no clear words, no music, seamless loop"}};
-var SW={src:{},now:null};
+var SW={src:{},now:null,nowAt:{},lastNow:null};
 /* round Time 80 % (_4.8 S1): the beds follow the wall's time, from the existing beds only. A bed's When on the Day axis (its at: always, by
    day, at night; the market by day); the day's loudness (a fixed rule: the dawn's birds and gulls a little lower, the night quiet), blended
    between two stops; while a highlight's zoom holds the city still (the quake's silence) every bed is silent. Unity: SectionAudio's
@@ -30,6 +30,23 @@ function swFits(sn){var w=SW_AT[sn&&sn.at||"always"];return!w||whenFits(w)}
 D.wall.dateSounds=D.wall.dateSounds||[{md:"06-13",name:T("Saint Anthony's night","Noite de Santo António"),clip:"media:sfx_june13_fireworks",vol:35,cap:T("[distant fireworks]","[fogo de artifício ao longe]")},
   {md:"12-25",name:T("Christmas","Natal"),clip:"media:sfx_christmas_bells",vol:35,cap:T("[Christmas bells]","[sinos de Natal]")}];
 function swDateSound(){var md=(LAB.gdToday||gdTodayISO()).slice(5,10);return(D.wall.dateSounds||[]).filter(function(x){return x.md===md&&x.clip})[0]||null}
+/* (80 → 100 % · The map, part 2, S1) the day's beds: at a stop of the Day axis, a bed over the whole wall under the sections' beds: dawn
+   birds at dawn (the ocean dawn chorus; the plain one its second take, a pick of the row), the night watchman at night, composed: the
+   crickets' loop and, now and then, his steps and then his hand bell (now: the one-shots in order). Each its share of the wall's time of
+   day (as the Day axis blends two stops), under the day's loudness, Calm and the guide's voice as every bed. Library sounds only (CC0).
+   Places › The wall › Time › The day › The day's beds. Unity: SectionAudio's day bed (a TimeTag of kind Day) and its one-shots */
+D.wall.daySounds=D.wall.daySounds||[{stop:"dawn",name:T("Dawn birds","Pássaros da madrugada"),clip:"media:sfx_dawn_chorus_ocean",vol:45,cap:T("[dawn birds by the river]","[pássaros da madrugada junto ao rio]"),now:[]},
+  {stop:"night",name:T("The night watchman","O guarda-noturno"),clip:"media:sfx_night_crickets",vol:40,cap:T("[crickets; a watchman's steps and his bell]","[grilos; os passos do guarda-noturno e a sua sineta]"),now:["media:sfx_watch_steps","media:sfx_hand_bell"]}];
+/* the fixed rule of the now and then: the first after first_s at that stop, then every every_s (a random pick between the two), each
+   one-shot gap_s after the one before it, a little over the bed (over) */
+var SW_NOW={first_s:6,every_s:[40,75],gap_s:3,over:1.4};
+/* a day bed's share of the wall's time of day now (0..1: the stop's own weight between the two stops the dial stands between) */
+function swDayShare(stop){var A=typeof axisOf==="function"?axisOf("day"):null;if(!A||!stop)return 0;var t=timeAt(A,timeState().day);return Math.round(((t.a===stop?1-t.k:0)+(t.b===stop?t.k:0))*1000)/1000}
+/* a one-shot over the bed (not looped), at a gain; its buffer as the beds' (decoded once) */
+function swOneShot(clip,g){var b=wsSndLoad(clip);if(!b)return false;try{var src=actx.createBufferSource(),gn=actx.createGain();src.buffer=b;gn.gain.value=Math.min(1,g);src.connect(gn);gn.connect(actx.destination);src.start();return true}catch(e){return false}}
+/* the now and then of a day bed playing at gain g (SW.nowAt: when the next is due; SW.lastNow: what played, for the scenes and tests) */
+function swNowTick(id,b,g){var now=performance.now(),at=SW.nowAt[id];if(at==null){SW.nowAt[id]=now+SW_NOW.first_s*1000;return}if(now<at)return;var R=SW_NOW.every_s;SW.nowAt[id]=now+(R[0]+Math.random()*(R[1]-R[0]))*1000;
+  (b.now||[]).forEach(function(c,i){setTimeout(function(){if(SW.src[id])swOneShot(c,g*SW_NOW.over)},i*SW_NOW.gap_s*1000)});SW.lastNow={id:id,clips:(b.now||[]).slice(),t:now};emit("sw.now",id)}
 /* the sections and their sounds, with their edges (wall units) */
 function swSections(){return wallSections().map(function(s){return{id:s.id,x0:s.x0,x1:s.x1,z:s.z,snd:s.z.sound||{clip:"",vol:0,cap:T("","")}}})}
 /* the fade's width in the wall's units: fade_m, but never more than SOUND_WALK.fade_max of the narrowest section (each keeps its middle) */
@@ -49,7 +66,12 @@ function swTick(){var why=swSilent(),secs=swSections(),a=visitorAlongWall(),x=a=
   // the date's bed over the whole wall (no share of the walk: it is the city's day)
   var ds=swDateSound(),dg=ds&&!why?Math.max(0,Math.min(100,+ds.vol||0))/100*swRecGain(ds.clip)*(calm?SCENE_CALM_SOUND:1)*duck*swDayGain():0,DS=SW.src.date;now.g.date=Math.round(dg*1000)/1000;now.date=ds?ds.md:"";
   if(dg<=0.001){if(DS)swStop("date")}else{if(!DS||DS.clip!==ds.clip){if(DS)swStop("date");DS=swStart("date",ds.clip)}if(DS){try{DS.gn.gain.setTargetAtTime(dg,actx.currentTime,SOUND_WALK.ramp_s)}catch(e){}now.playing.push("date")}}
-  now.sec=top?top.id:"";var cap=top&&now.playing.indexOf(top.id)>=0&&guideSetting("captions")?L(top.snd.cap):now.playing.indexOf("date")>=0&&guideSetting("captions")?L(ds.cap):"";now.cap=cap;SW.now=now;swCaption(cap)}
+  // (S1) the day's beds over the whole wall, each its share of the time of day; the night's now and then over its loop
+  var dayCap="";(D.wall.daySounds||[]).forEach(function(b,i){var id="day"+i,sh=swDayShare(b.stop),g=b.clip&&!why&&sh>0?sh*Math.max(0,Math.min(100,+b.vol||0))/100*swRecGain(b.clip)*(calm?SCENE_CALM_SOUND:1)*duck*swDayGain():0,BS=SW.src[id];now.g[id]=Math.round(g*1000)/1000;
+    if(g<=0.001){if(BS)swStop(id);SW.nowAt[id]=null;return}if(!BS||BS.clip!==b.clip){if(BS)swStop(id);BS=swStart(id,b.clip)}if(!BS)return;try{BS.gn.gain.setTargetAtTime(g,actx.currentTime,SOUND_WALK.ramp_s)}catch(e){}now.playing.push(id);if(sh>=0.5&&!dayCap)dayCap=L(b.cap);
+    if((b.now||[]).length&&sh>=0.5)swNowTick(id,b,g)});
+  // the caption: the section's (else the date's), with the day's bed after it (the time of day is part of what is heard)
+  now.sec=top?top.id:"";var cap=guideSetting("captions")?[top&&now.playing.indexOf(top.id)>=0?L(top.snd.cap):now.playing.indexOf("date")>=0?L(ds.cap):"",dayCap].filter(Boolean).join(" "):"";now.cap=cap;SW.now=now;swCaption(cap)}
 /* a record's own gain (its format.gain_db: a quiet bed lifted to a bed's level, H6's +20 dB and +12 dB), as a factor */
 function swRecGain(clip){var r=mediaRec(clip),db=r&&r.format?+r.format.gain_db||0:0;return Math.pow(10,db/20)}
 /* a section's loop started (its file decoded once: wall-scene.js wsSndLoad); null while it loads */

@@ -13,3 +13,7 @@
 /* the Editor's Pick on the wall (world/geo-wall.js): a line at the phone's top while the next tap picks a place's spot today */
 .geo-pick{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);top:var(--ts-space-3);z-index:7;padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-m);
   background:var(--ts-time-highlight);color:var(--ts-on-accent);font:700 var(--ts-size-body)/1.3 var(--ts-font-body)}
+/* (80 → 100 % · The map, part 2) Expert's sources line under the city in 3D; the height on tap (world/geo-rise.js), a chip over the tap */
+.ml-bar__sources{font:500 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
+.rise-h{position:absolute;translate:-50% -100%;padding:var(--ts-space-1) var(--ts-space-3);border-radius:var(--ts-pill-radius);background:var(--ts-ink);color:var(--ts-surface);
+  font:700 var(--ts-size-caption)/1.3 var(--ts-font-body);white-space:nowrap;pointer-events:none;box-shadow:var(--ts-elevation-1);z-index:6}

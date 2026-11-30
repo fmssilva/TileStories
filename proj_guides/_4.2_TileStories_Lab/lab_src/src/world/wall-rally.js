@@ -31,7 +31,7 @@ function rallyPool(){var pp=pointPlace("painting"),l=langNow().lang,bank=pipe("r
 /* a question as it plays: its words, its explanation, its right answers, its choices (each named; on the wall: its box) */
 function rallyItem(id){var m=/^pb:(.+)$/.exec(id);if(m){var t=D.tour.tourQ[m[1]];return{id:id,src:"place",q:L(t.q),why:L(t.why),ok:[String(t.ok)],wall:false,
     choices:t.a.map(function(a,i){return{id:String(i),label:L(a)}}),cands:[]}}
-  var q=wqById(id);return{id:id,src:"wall",q:L(q.q),why:L(q.why),ok:q.ok.slice(),wall:true,choices:q.choices.filter(Boolean).map(function(c){return{id:c,label:wqAnsName(c)}}),
+  var q=wqById(id);return{id:id,src:"wall",kind:q.kind||"",q:L(q.q),why:L(q.why),ok:q.ok.slice(),wall:true,choices:q.choices.filter(Boolean).map(function(c){return{id:c,label:wqAnsName(c)}}),
     cands:q.choices.filter(Boolean).map(function(c){return{id:c,box:wqAnsBox(c)}}).filter(function(c){return c.box})}}
 function rallyPick0(o){var g=rallyGame();return rallyPick(rallyPool(),Object.assign({aud:audienceNow(),places:rallyPlaces(g)},o||{}))}
 /* a game's line said, then: once said, or after its time at the voice's speed with a margin when the speech is cut short (another line,
@@ -74,6 +74,7 @@ function rallyCardHtml(){var X=ui.rally,it=X&&X.it;if(!it)return"";var big=["l",
     '<div class="hunt-top"><small class="'+compCls("type",["eyebrow"])+'">'+esc(rallyEye(X))+'</small><span class="rl-tools">'+(!done&&it.wall?compHtml("iconButton",{icon:"spark",size:"s",kind:"plain",aria:TXT("hunt_hint"),attrs:' data-rl="hint"'}):"")+
       compHtml("iconButton",{icon:"close",size:"s",kind:"plain",aria:TXT("pz_stop"),attrs:' data-rl="stop"'})+'</span></div>'+
     '<p class="hunt-q">'+esc(it.q)+'</p>'+(!done&&X.hint?'<p class="hunt-hint" role="status">'+esc(X.hint)+'</p>':"")+
+    (!done&&it.kind==="where_today"&&audienceNow()==="expert"?'<div class="rl-drag">'+compHtml("button",{label:TXT("wq_drag"),icon:"pin",kind:"soft",size:"s",attrs:' data-rldrag="1" style="touch-action:none"'})+'</div>':"")+
     (v?'<p class="rl-verdict '+(v.ok?"ok":"no")+'" aria-live="polite"><b>'+esc(v.line)+'</b> '+esc(it.why)+'</p>':"")+chs+
     (done?'<div class="hunt-acts">'+compHtml("button",{label:TXT(X.k<X.n-1?"rally_next":"rally_go_on"),kind:"main",size:"s",attrs:' data-rl="next"'})+'</div>':"")})}
 function rallyPaint(){ph.querySelectorAll(".rl-card").forEach(function(x){x.remove()});var X=ui.rally;ph.classList.toggle("rl-on",!!X);if(!X||ui.view!=="main"||!X.it||X.phase==="end"||X.phase==="intro")return;
@@ -87,7 +88,9 @@ function rallyJudgeAt(w,r,how){var X=ui.rally,it=X.it;return rallyJudge(w,it.can
 function rallyRing(){var c=gdFindC(),R=gdFindR(),a=worldFromScreen(c.x,c.y),b=worldFromScreen(c.x+R,c.y);return{w:a,r:Math.abs(b.x-a.x)}}
 /* the answer given (res from rallyJudge, or a choice: {how, id}), how ("hold" | "tap" | "photo" | "choice") */
 function rallyAnswer(res,how){var X=ui.rally;if(!X||X.phase!=="ask")return false;var it=X.it,form=rallyFormOf(audienceNow());
-  if(res.how==="none"){stopSpeech();say(TXT("rally_none"),function(){},function(){});emit("rally.none",how);return false}
+  // (M16) a Where today miss: warmer or colder by the distance to today's spot (Expert: the metres off); else "point at a glowing place"
+  if(res.how==="none"){stopSpeech();var wm=it.kind==="where_today"&&X.lastW?wqTodayOffM(it.ok[0],X.lastW):null,wr=wm!=null?wqWarm(wm,X.warmM,audienceNow()):null;if(wr){X.warmM=wm;X.warm=wr;X.hint=wr.words;rallyPaint()}
+    say(wr?wr.words:TXT("rally_none"),function(){},function(){});emit("rally.none",how,wr);return false}
   X.tries++;var step=rallyStep(res.how,X.tries,form);X.log.push({id:it.id,how:res.how,by:how,pick:res.id,tryNo:X.tries,shown:X.shown});emit("rally.answer",res.how,res.id,how);
   if(typeof gdLog==="function")gdLog("event","the rally: "+it.id+" "+res.how+" ("+how+(res.id?", "+res.id:"")+", try "+X.tries+")");
   if(step==="again"){X.tried[res.id]=true;X.hint="";rallyPaint();worldKick();azReact("r-blush",700,"big");stopSpeech();say(TXT("rally_again"),function(){},function(){});return true}
@@ -145,7 +148,17 @@ ph.addEventListener("click",function(e){var X=ui.rally;if(!X)return;var b=e.targ
     if(k==="hint")rallyHint();else if(k==="next")rallyNext();else if(k==="pick"&&X.phase==="ask"){var id=b.dataset.rlid;rallyAnswer({how:X.it.ok.indexOf(id)>=0?"right":"wrong",id:id},"choice")}return}
   if(X.phase!=="ask"||!X.it.wall||huntPaused()||e.target.closest("button,.rl-card,.mn-bar,.gbtn-wrap,.gdock,.wstrip,.mainc .mn-top,.wt-ball,.wt-dock"))return;
   if(RALLY_DOWN&&Math.hypot(e.clientX-RALLY_DOWN.x,e.clientY-RALLY_DOWN.y)>8)return;var pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth,w=worldFromScreen((e.clientX-pr.left)/q,(e.clientY-pr.top)/q);
-  e.stopPropagation();e.preventDefault();rallyAnswer(rallyJudgeAt(w,0,"tap"),huntStill()?"photo":"tap")},true);
+  e.stopPropagation();e.preventDefault();X.lastW=w;rallyAnswer(rallyJudgeAt(w,0,"tap"),huntStill()?"photo":"tap")},true);
+/* (80 → 100 % · The map, part 2, M16) Expert's drag: a Where today question's card holds today's pin; dragged onto the painting and let go,
+   it answers there (as a tap); the pin follows the finger meanwhile */
+var RL_DRAG=null;
+ph.addEventListener("pointerdown",function(e){var b=e.target.closest&&e.target.closest("[data-rldrag]");if(!b||!ui.rally||ui.rally.phase!=="ask")return;e.preventDefault();e.stopPropagation();
+  var g=document.createElement("div");g.className="rl-drag-pin";g.innerHTML=uiIcon("pin");ph.appendChild(g);RL_DRAG={g:g,id:e.pointerId};rlDragMove(e);try{b.setPointerCapture(e.pointerId)}catch(x){}},true);
+function rlDragMove(e){if(!RL_DRAG)return;var pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth;RL_DRAG.x=(e.clientX-pr.left)/q;RL_DRAG.y=(e.clientY-pr.top)/q;RL_DRAG.g.style.left=RL_DRAG.x+"px";RL_DRAG.g.style.top=RL_DRAG.y+"px"}
+ph.addEventListener("pointermove",function(e){if(RL_DRAG)rlDragMove(e)},true);
+ph.addEventListener("pointerup",function(e){if(!RL_DRAG)return;rlDragMove(e);var D0=RL_DRAG,X=ui.rally;RL_DRAG=null;D0.g.remove();RALLY_DOWN=null;if(!X||X.phase!=="ask")return;
+  // let go over the card itself: no answer (the pin goes back)
+  var over=document.elementFromPoint(e.clientX,e.clientY);if(over&&over.closest&&over.closest(".rl-card"))return;var w=worldFromScreen(D0.x,D0.y);X.lastW=w;emit("rally.drag",w);rallyAnswer(rallyJudgeAt(w,0,"tap"),"drag")},true);
 on("cam.panRange",function(){if(ui.rally)return HUNT_LAB_PAN});
 on("wall.picture",function(){return ui.rally?true:undefined});
 /* ----- the wall: the question's choices glow (a place: a soft halo round its point; a section: its band); answered, the right one stays
@@ -192,6 +205,8 @@ on("voice.lines",function(V){var O="world/wall-rally",g=rallyGame();if(!g)return
   ["quick","classic","deep"].forEach(function(len){var n=Math.min(rallyCount(len),rallyPick(rallyPool(),{aud:a,places:rallyPlaces(g)}).length);if(ns.indexOf(n)<0)ns.push(n)});
   if(a==="expert")V.add(O,"The rally · Play's offer"+who,TXT("rally_offer"));ns.forEach(function(n){V.add(O,"The rally · the start, "+n+" questions"+who,fmt(TXT("rally_start"),fmtNum(n)))});
   V.add(O,"The rally · a stop's question"+who,TXT("rally_stop"));V.add(O,"The rally · the finale"+who,TXT("rally_finale"));
+  // (M16) a Where today miss: warm, cold, warmer, colder (Expert's metres off are screen words with the line)
+  if((D.wall.questions||[]).some(function(q){return q.kind==="where_today"&&(q.shown==="all"||q.shown===a)}))["wq_warm","wq_cold","wq_warmer","wq_colder"].forEach(function(k){V.add(O,"The rally · Where today · "+k.slice(3)+who,V.tx(k))});
   (D.wall.questions||[]).forEach(function(q){if(!(q.shown==="all"||q.shown===a)||q.kind==="year")return;V.add(O,"The rally · "+q.id+": the question"+who,L(q.q));V.add(O,"The rally · "+q.id+": the explanation"+who,L(q.why));
     V.add(O,"The rally · "+q.id+": not quite"+who,rtFill(TXT("rally_wrong"),[wqAnsName(q.ok[0])]))});
   [1,2,3].forEach(function(k){V.add(O,"The rally · right "+k+who,TXT("rally_right_"+k))});["near","none"].concat(rallyFormOf(a).tries>1?["again"]:[]).forEach(function(k){V.add(O,"The rally · "+k+who,TXT("rally_"+k))});

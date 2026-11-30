@@ -68,6 +68,8 @@ function mlBar(){var el=ph.querySelector(".ml-bar"),C=ui.city,show=C.on&&C.shown
   el.innerHTML='<div class="ml-bar__head"><b class="ml-bar__title">'+esc(TXT("ml_title"))+'</b>'+compHtml("chip",{label:TXT("tc_home"),icon:"home",kind:"suggestion",attrs:' data-ml="home"'})+'</div>'+
     '<div class="ml-bar__layers">'+[["streets","ml_streets"],["shore","ml_shore"],["spots","ml_places"]].concat(mlUses().some(function(m){return m.layer==="city3d"})?[["city3d","ml_city3d"]]:[]).map(function(x){return compHtml("chip",{label:TXT(x[1]),kind:"filter",on:!!C.layers[x[0]],attrs:' data-ml="'+x[0]+'" aria-pressed="'+!!C.layers[x[0]]+'"'})}).join("")+'</div>'+
     '<div class="ml-bar__credit">'+esc(TXT("ml_credit"))+(C.layers.city3d?' · '+esc(TXT("ml_city3d_credit")):"")+(!mlFun()&&hm?' · '+esc(fmt(TXT("ml_honest"),hm)):"")+'</div>'+
+    // (80 → 100 % · The map, part 2) Expert's sources line under the city in 3D: where its shapes and heights come from
+    (C.layers.city3d&&audienceNow()==="expert"&&typeof GEO_HEIGHTS_LAB!=="undefined"?'<div class="ml-bar__sources">'+esc(fmt(TXT("ml_city3d_sources"),fmtNum(GEO_HEIGHTS_LAB.b.length)))+'</div>':"")+
     (inv.length?'<div class="ml-bar__inview">'+esc(fmt(TXT("ml_inview"),fmtList(inv.slice(0,ML_RULES.inview).concat(inv.length>ML_RULES.inview?[fmt(TXT("ml_more"),inv.length-ML_RULES.inview)]:[]))))+'</div>':"");
   var sr=ph.querySelector(".mainc .mn-top");el.style.top=(sr&&sr.getClientRects().length?sr.offsetTop+sr.offsetHeight+8:wtTopBand()+8)+"px"}
 /* the streets in view (text L's list): every baked street with a stretch on the screen, by class, each name once */
@@ -91,6 +93,8 @@ on("world.drawUnder",function(e,now){var U=mlUses();ML.pend=[];if(!U.length||!wo
 on("world.drawOver",function(e){var rank={shore:0,spot:1,street:2},P=(ML.pend||[]).slice().sort(function(p,q){return rank[p.kind]-rank[q.kind]});ML.labels=[];if(!P.length)return;var x=e.ctx,u=1/e.sc,env=ML.env||{a:1},taken=[],band=wallLabelBand(e),halo=themeVar("--ts-text-halo"),count={};
   D.wall.pois.forEach(function(p){if(scopeShown(p,scopeNow()))taken.push({x0:p.pos.x-16*u,y0:p.pos.y-16*u,x1:p.pos.x+16*u,y1:p.pos.y+16*u})});
   (WORLD.placed||[]).forEach(function(L0){if(!L0.hidden)taken.push({x0:(L0.x-e.g.ox)/e.sc,y0:(L0.y-e.g.oy)/e.sc,x1:(L0.x+L0.w-e.g.ox)/e.sc,y1:(L0.y+L0.h-e.g.oy)/e.sc})});
+  // (80 → 100 % · The map, part 2) the You are here sticker is taken too: a spot held at the same end of the wall finds another room
+  var cv=x.canvas.getBoundingClientRect();[].forEach.call(ph.querySelectorAll(".gw-here"),function(el){var r=el.getBoundingClientRect();if(r.width)taken.push({x0:(r.left-cv.left-e.g.ox)/e.sc,y0:(r.top-cv.top-e.g.oy)/e.sc,x1:(r.right-cv.left-e.g.ox)/e.sc,y1:(r.bottom-cv.top-e.g.oy)/e.sc})});
   var hit=function(b){return b.x0<band.x0||b.x1>band.x1||b.y0<band.y0||b.y1>band.y1||b.x0<ML.x0||taken.some(function(t){return b.x0<t.x1&&b.x1>t.x0&&b.y0<t.y1&&b.y1>t.y0})};
   P.forEach(function(q){if(q.max!=null&&(count[q.kind]||0)>=q.max)return;x.save();x.font=q.font[0];var w=x.measureText(q.lines[0]).width;if(q.lines[1]){x.font=q.font[1];w=Math.max(w,x.measureText(q.lines[1]).width)}x.restore();
     var h=q.pt*u*(q.lines.length>1?2.3:1.25),spot=null;q.at.some(function(a){var bx=a.anchor==="left"?{x0:a.x,y0:a.y-h/2,x1:a.x+w,y1:a.y+h/2}:a.anchor==="right"?{x0:a.x-w,y0:a.y-h/2,x1:a.x,y1:a.y+h/2}:{x0:a.x-w/2,y0:a.y-h/2,x1:a.x+w/2,y1:a.y+h/2};
@@ -104,6 +108,13 @@ function mlPath(x,pts){x.beginPath();x.moveTo(pts[0][0],pts[0][1]);for(var i=1;i
 /* a polyline's dark casing (call 187 b): wider than its line by cas on each side, drawn for every line of a layer before any glow, so a
    crossing never cuts a line already drawn; it keeps the line readable on pale and dark tiles alike */
 function mlCasing(x,pts,w,cas){if(pts.length<2||!(cas>0))return;mlPath(x,pts);x.save();x.strokeStyle=themeVar("--ts-map-casing");x.lineWidth=w+2*cas;x.stroke();x.restore()}
+/* (80 → 100 % · The map, part 2, _4.10 M1's Fun form) chalk lines, the look's knob Chalk lines (Off · For Fun · Always; Today's streets and
+   shore: For Fun, the treasure map's lines): the line drawn as chalk over its dark casing, no glow: a long-dash stroke and a thinner,
+   offset second pass of short dashes, so its edge reads grainy, as chalk on a slate. Unity: MapLayerView's chalk ribbon (a tiling chalk
+   texture on the line mesh, no emissive) */
+function mlChalkOn(r){var c=r&&r.o&&r.o.chalk;return c==="always"||c==="fun"&&mlFun()}
+function mlChalk(x,pts,w,col){if(pts.length<2)return;mlPath(x,pts);x.save();x.lineCap="butt";x.strokeStyle=col;x.lineWidth=w;x.setLineDash([w*2.4,w*0.5]);x.globalAlpha*=0.92;x.stroke();
+  x.translate(w*0.18,-w*0.12);x.lineWidth=w*0.55;x.setLineDash([w*0.9,w*1.3]);x.globalAlpha*=0.55;mlPath(x,pts);x.stroke();x.restore()}
 /* a polyline with its glow over the casing: the glow added light (brighter than the painting under it), then the line itself */
 function mlLine(x,pts,w,glow,col,gcol,dpr){if(pts.length<2)return;mlPath(x,pts);
   if(glow>0){x.save();x.strokeStyle=gcol;x.shadowColor=gcol;x.shadowBlur=glow*dpr;x.lineWidth=w*1.6;x.globalCompositeOperation="lighter";x.globalAlpha*=0.8;x.stroke();x.restore()}x.strokeStyle=col;x.lineWidth=w;x.stroke()}
@@ -114,7 +125,7 @@ function mlFont(w,k){var pt=wallLabelPt({label_pt:13})*(k||1);return w+" "+(pt/(
    (Fun and text L 3) */
 function mlStreets(e,SS,r,u){var x=e.ctx,w=(+r.o.width_pt||2)*u,cas=(+r.o.casing_pt||0)*u,ink=themeVar("--ts-map-ink"),gl=themeVar("--ts-map-glow"),k=[1,1,0.8,0.62],by={},band=wallLabelBand(e),pt=wallLabelPt({label_pt:13});
   SS.forEach(function(s){mlCasing(x,s.pts,w*k[s.c],cas)});
-  SS.forEach(function(s){mlLine(x,s.pts,w*k[s.c],+r.o.glow_pt||0,ink,gl,e.dpr);
+  var chalk=mlChalkOn(r);ML.chalk=chalk;SS.forEach(function(s){if(chalk)mlChalk(x,s.pts,w*k[s.c],ink);else mlLine(x,s.pts,w*k[s.c],+r.o.glow_pt||0,ink,gl,e.dpr);
     for(var i=0;i<s.pts.length-1;i++){var a=s.pts[i],b=s.pts[i+1],L0=Math.hypot(b[0]-a[0],b[1]-a[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(m[0]<band.x0||m[0]>band.x1||m[1]<band.y0||m[1]>band.y1)continue;
       var c=by[s.n]||(by[s.n]={n:s.n,c:s.c,L:0,segs:[]});c.c=Math.min(c.c,s.c);c.L=Math.max(c.L,L0);c.segs.push({a:a,b:b,m:m,L:L0})}});
   var n=mlFun()||mlBig()?Math.min(ML_RULES.labels_small,+r.o.labels||0):+r.o.labels||0;
@@ -125,7 +136,7 @@ function mlStreets(e,SS,r,u){var x=e.ctx,w=(+r.o.width_pt||2)*u,cas=(+r.o.casing
 /* today's shore: a wide water band (call 187 b), its casing, the river's line, and its name over its stretch on the screen (the middle first) */
 function mlShore(e,SS,r,u){var x=e.ctx,col=themeVar("--ts-map-water"),w=(+r.o.width_pt||3)*u,bw=(+r.o.band_pt||0)*u;ML.shorePts=0;
   SS.forEach(function(s){if(bw>0&&s.pts.length>1){mlPath(x,s.pts);x.save();x.strokeStyle=themeVar("--ts-map-water-band");x.lineWidth=bw;x.stroke();x.restore()}mlCasing(x,s.pts,w,(+r.o.casing_pt||0)*u)});
-  SS.forEach(function(s){ML.shorePts+=s.pts.length;mlLine(x,s.pts,w,+r.o.glow_pt||0,col,col,e.dpr)});
+  SS.forEach(function(s){ML.shorePts+=s.pts.length;if(mlChalkOn(r))mlChalk(x,s.pts,w,col);else mlLine(x,s.pts,w,+r.o.glow_pt||0,col,col,e.dpr)});
   var s0=SS[0];if(!s0||!(+r.o.labels>0))return;var band=wallLabelBand(e),in_=s0.pts.filter(function(q){return q[0]>band.x0+30*u&&q[0]<band.x1-30*u});if(!in_.length)return;var pt=wallLabelPt({label_pt:13});
   ML.pend.unshift({kind:"shore",max:1,lines:[TXT("ml_shore_tag")],font:[mlFont(700)],pt:pt,col:col,at:[0.5,0.3,0.7,0.15,0.85].map(function(f){var q=in_[Math.floor(f*(in_.length-1))];return{x:q[0],y:q[1]-pt*u*0.9}})})}
 /* each place's spot today: its dot by its state (standing a solid dot, in part a half, gone a dotted ring), a dashed leader from its
@@ -134,7 +145,7 @@ function mlSpots(e,SS,r,u){var x=e.ctx,ink=themeVar("--ts-map-ink"),R=(+r.o.ring
   // small sizes: the nearest two spots on the phone under spot_gap_px apart: their words for the place in focus only
   var shown=SS.filter(function(s){var p=placeById(s.id);return p&&s.inside&&scopeShown(p,scopeNow())}),gap=1e9;shown.forEach(function(a,i){shown.slice(i+1).forEach(function(b){gap=Math.min(gap,Math.hypot(a.x-b.x,a.y-b.y)*e.sc)})});
   var focusOnly=gap<ML_RULES.spot_gap_px;ML.spotWords=focusOnly?"focus":"all";
-  SS.forEach(function(s){var p=placeById(s.id);if(!p||!s.inside||!scopeShown(p,scopeNow()))return;var st=s.state;
+  SS.forEach(function(s){var p=placeById(s.id);if(p&&!s.inside&&s.edge&&scopeShown(p,scopeNow())){mlSpotEdge(e,s,p,r,u,R,cas,pt,ink);return}if(!p||!s.inside||!scopeShown(p,scopeNow()))return;var st=s.state;
     if(r.o.leaders){x.save();x.setLineDash([3*u,3*u]);x.strokeStyle=ink;x.globalAlpha*=0.8;x.lineWidth=(+r.o.width_pt||1.5)*u;x.beginPath();x.moveTo(p.pos.x,p.pos.y);x.lineTo(s.x,s.y);x.stroke();x.restore()}
     // the ring's dark casing first (a disc a casing wider), then the ring itself with its glow
     if(cas>0){x.save();x.fillStyle=themeVar("--ts-map-casing");x.beginPath();x.arc(s.x,s.y,R+cas+u,0,Math.PI*2);x.fill();x.restore()}
@@ -143,6 +154,19 @@ function mlSpots(e,SS,r,u){var x=e.ctx,ink=themeVar("--ts-map-ink"),R=(+r.o.ring
     var nm=L(p.today.name||T("",""))||L(p.name),w1=fun?TXT(st==="gone"?"ml_gone":st==="part"?"ml_part":"ml_still"):nm.charAt(0).toUpperCase()+nm.slice(1),w2=fun?fmt(TXT("ml_walk"),s.walk):fmt(TXT("ml_km"),fmtNum(s.km)),g=R+5*u;
     if(!focusOnly||WORLD.focus===s.id)ML.pend.push({kind:"spot",lines:[w1,w2],font:[mlFont(700),mlFont(600,0.92)],pt:pt,col:ink,at:[{x:s.x+g,y:s.y,anchor:"left"},{x:s.x-g,y:s.y,anchor:"right"},{x:s.x,y:s.y+g+pt*u*1.2},{x:s.x,y:s.y-g-pt*u*1.2},{x:s.x+g,y:s.y-g-pt*u*1.4,anchor:"left"},{x:s.x-g,y:s.y-g-pt*u*1.4,anchor:"right"},{x:s.x,y:s.y-g-pt*u*3.4}]});
     ML.spots.push({id:s.id,state:st,words:[w1,w2],x:s.x,y:s.y})})}
+
+/* (80 → 100 % · The map, part 2, call 220) a spot past the painting: never at a false spot, held at the plane's edge it lies past, as an
+   arrow pointing on out of the painting (over the casing), with its name today (Fun its stamp) and its distance and way from that edge
+   ("Praça do Comércio · 0.6 km east"); its leader from the place's marker as the others' */
+function mlSpotEdge(e,s,p,r,u,R,cas,pt,ink){var x=e.ctx,E=s.edge,a={right:0,left:Math.PI,top:-Math.PI/2,bottom:Math.PI/2}[E.side],ox=Math.cos(a),oy=Math.sin(a),k=R*1.6,
+    tip=[E.x-ox*R*0.2,E.y-oy*R*0.2],b0=[tip[0]-ox*k-oy*k*0.7,tip[1]-oy*k+ox*k*0.7],b1=[tip[0]-ox*k+oy*k*0.7,tip[1]-oy*k-ox*k*0.7],fun=mlFun();
+  if(r.o.leaders){x.save();x.setLineDash([3*u,3*u]);x.strokeStyle=ink;x.globalAlpha*=0.8;x.lineWidth=(+r.o.width_pt||1.5)*u;x.beginPath();x.moveTo(p.pos.x,p.pos.y);x.lineTo((b0[0]+b1[0])/2,(b0[1]+b1[1])/2);x.stroke();x.restore()}
+  x.save();x.beginPath();x.moveTo(tip[0],tip[1]);x.lineTo(b0[0],b0[1]);x.lineTo(b1[0],b1[1]);x.closePath();x.lineJoin="round";if(cas>0){x.strokeStyle=themeVar("--ts-map-casing");x.lineWidth=2*cas+2*u;x.stroke()}
+  x.shadowColor=themeVar("--ts-map-glow");x.shadowBlur=(+r.o.glow_pt||0)*e.dpr;x.fillStyle=ink;x.fill();x.restore();
+  var nm=L(p.today.name||T("",""))||L(p.name),st=s.state,w1=fun?TXT(st==="gone"?"ml_gone":st==="part"?"ml_part":"ml_still"):nm.charAt(0).toUpperCase()+nm.slice(1),w2=fmt(TXT("ml_edge"),fmtNum(E.km),TXT("gw_c_"+E.dir.replace("-","_"))),g=k+5*u,
+    bx=E.side==="right"?{x:tip[0]-g,y:tip[1],anchor:"right"}:E.side==="left"?{x:tip[0]+g,y:tip[1],anchor:"left"}:{x:tip[0],y:tip[1]+(E.side==="top"?g+pt*u*1.2:-g-pt*u*1.2)};
+  if(ML.spotWords!=="focus"||WORLD.focus===s.id)ML.pend.push({kind:"spot",lines:[w1,w2],font:[mlFont(700),mlFont(600,0.92)],pt:pt,col:ink,at:[bx,{x:bx.x,y:bx.y-pt*u*2.6,anchor:bx.anchor},{x:bx.x,y:bx.y+pt*u*2.6,anchor:bx.anchor}]});
+  ML.spots.push({id:s.id,state:st,words:[w1,w2],x:E.x,y:E.y,edge:E.side})}
 
 /* ----- the voice registry: the offer, the streets, the shore, the spots, the honesty line, each audience ----- */
 on("voice.lines",function(V){V.auds(function(a){var who=" ("+(AUDN[a]||a)+")";[["ml_offer","the offer at Today"],["ml_streets_line","the streets"],["ml_shore_line","the shore"],["ml_spots_line","where it stands today"],["ml_honest_line","the honesty line"]].forEach(function(x){V.add("world/map-layers","Today's city · "+x[1]+who,V.tx(x[0]))})})});

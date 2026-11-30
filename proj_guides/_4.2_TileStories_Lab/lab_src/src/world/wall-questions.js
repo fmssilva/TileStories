@@ -70,7 +70,20 @@ D.wall.questions=[
     q:TAud({fun:T("Where is this today? Today, trains and ferries leave from the Cais do Sodré station. Can you point where it is on the painting?","Onde fica isto hoje? Hoje, os comboios e os barcos partem da estação do Cais do Sodré. Consegues apontar onde fica na pintura?"),
       expert:T("Where is this today? Point at the spot on the painting where the Cais do Sodré station stands now.","Onde fica isto hoje? Aponte o sítio da pintura onde hoje fica a estação do Cais do Sodré.")}),
     why:TAud({fun:T("Right there, by the water! In the painting it's still the river's edge: the land was built out later.","Mesmo ali, junto à água! Na pintura ainda é a beira do rio: o terreno foi ganho mais tarde."),
-      expert:T("The station stands on land won from the Tagus in the 19th century: in the painting this is still the shore.","A estação está em terra ganha ao Tejo no século XIX: na pintura isto ainda é a margem.")})}];
+      expert:T("The station stands on land won from the Tagus in the 19th century: in the painting this is still the shore.","A estação está em terra ganha ao Tejo no século XIX: na pintura isto ainda é a margem.")})},
+  /* (80 → 100 % · The map, part 2, M16) two more: a lookout on the hill and a church rebuilt after 1755; their spots from the open map
+     data (the fixture's places, world/geo-osm-lab.js) */
+  {id:"q_today_lookout",kind:"where_today",shown:"all",ok:["today:catarina_view"],choices:["today:catarina_view","today:sao_paulo","today:cais_sodre"],
+    spots:{catarina_view:{name:T("the Santa Catarina lookout","o Miradouro de Santa Catarina"),at:{lat:38.70945,lon:-9.14772},from:"osm:node/11265825736"}},
+    q:TAud({fun:T("Where is this today? Today people sit on the Santa Catarina lookout to watch the ships. Can you find its hill on the painting?","Onde fica isto hoje? Hoje as pessoas sentam-se no Miradouro de Santa Catarina a ver os barcos. Consegues encontrar a sua colina na pintura?"),
+      expert:T("Where is this today? Point at the spot where the Santa Catarina lookout opens over the river now.","Onde fica isto hoje? Aponte o sítio onde hoje se abre o Miradouro de Santa Catarina sobre o rio.")}),
+    why:TAud({fun:T("Up there, on the slope! From the lookout you can see the whole river, like the painter did.","Ali em cima, na encosta! Do miradouro vê-se o rio todo, como o pintor viu."),
+      expert:T("The lookout sits on the Santa Catarina hill, above the riverfront the painting shows.","O miradouro fica na colina de Santa Catarina, por cima da frente ribeirinha que a pintura mostra.")})},
+  {id:"q_today_church",kind:"where_today",shown:"all",ok:["today:sao_paulo"],choices:["today:sao_paulo","today:catarina_view","today:ribeira_market"],
+    q:TAud({fun:T("Where is this today? The Igreja de São Paulo was built again after the big shake, on its old square. Can you point where?","Onde fica isto hoje? A Igreja de São Paulo foi construída de novo depois do grande abanão, no seu largo antigo. Consegues apontar onde?"),
+      expert:T("Where is this today? Point at the Igreja de São Paulo, rebuilt after 1755 on its old square.","Onde fica isto hoje? Aponte a Igreja de São Paulo, reconstruída depois de 1755 no seu largo antigo.")}),
+    why:TAud({fun:T("Right there, near the river! The church you see today stands where the old one fell.","Mesmo ali, perto do rio! A igreja de hoje está onde a antiga caiu."),
+      expert:T("The church was rebuilt on the same square after the earthquake; the painting shows the one before it.","A igreja foi reconstruída no mesmo largo depois do terramoto; a pintura mostra a que existia antes.")})}];
 /* round 80 % · Play and extras (G2): questions of kind Year, Guess the year's (world/time-games.js; the rally leaves them out): the change
    they show (a place), their answer a date the one parser reads (a year, a decade), Fun's and Expert's words */
 D.wall.questions.push(
@@ -97,6 +110,13 @@ function wqById(id){return(D.wall.questions||[]).filter(function(q){return q.id=
 /* a Where today answer's spot ("today:<key>": the bank's spots), its name and its box on the wall (as wide as the fit's error, in the wall's
    units along the river; at least RALLY_RULES.box) */
 function wqTodaySpot(id){var m=/^today:(.+)$/.exec(id||"");if(!m)return null;var q=(D.wall.questions||[]).filter(function(x){return x.spots&&x.spots[m[1]]})[0];return q?q.spots[m[1]]:null}
+/* (80 → 100 % · The map, part 2, M16) how far a wall spot is from a Where today answer's spot today, in metres (the tap's spot met with the
+   ground: wallToGeo), rounded to the honesty line's step; null without a fit */
+function wqTodayOffM(id,w){var sp=wqTodaySpot(id),g=sp&&w?wallToGeo(w.x,w.y):null;if(!g)return null;var st=GEO_RULES.honest_step*2;return Math.max(st,Math.round(geoDistance(g,sp.at)/st)*st)}
+/* the warmer ladder by distance: the first miss Warm (within warm_m) or Cold, then Warmer or Colder than the last; Expert reads the
+   metres off too. -> {key, m, words} */
+var WQ_RULES={warm_m:250};
+function wqWarm(m,prev,aud){var key=prev==null?(m<=WQ_RULES.warm_m?"wq_warm":"wq_cold"):m<prev?"wq_warmer":"wq_colder";return{key:key,m:m,words:TXT(key)+(aud==="expert"?" "+fmt(TXT("wq_off_m"),fmtNum(m)):"")}}
 function wqTodayBox(sp){var F=geoNow(),v=sp&&geoToWall(sp.at.lat,sp.at.lon,null,F);if(!v)return null;var r=Math.max(RALLY_RULES.box[0]/2,(F.median_m||0)*F.along.b);return{x0:v.x-r,x1:v.x+r,y0:v.y-r,y1:v.y+r}}
 function wqAnsName(id){var ts=wqTodaySpot(id);if(ts)return L(ts.name);var m=/^zone:(.+)$/.exec(id||"");if(m){var z=zoneById(m[1]);return z?L(z.name):m[1]}var p=placeById(id);return p?L(p.name):id}
 function wqAnsBox(id){var ts=wqTodaySpot(id);if(ts)return wqTodayBox(ts);var m=/^zone:(.+)$/.exec(id||""),H=D.wall.plane.h;if(m){var s=wallSections().filter(function(x){return x.id===m[1]})[0];if(s)return{x0:s.x0,x1:s.x1,y0:0,y1:H};var z=zoneById(m[1]);return z&&z.box||null}

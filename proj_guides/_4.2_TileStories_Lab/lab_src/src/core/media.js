@@ -215,6 +215,29 @@ D.media=[
     format:{s:64,loop:true},make:{how:"stock",tool:"Wikimedia Commons (its MP3 transcode)",takes:1,picked:1,cost:{usd:0},when:"2026-11"},inputRights:"pd",
     source:{by:"Mxsmanic",from:"Wikimedia Commons (2011 Christmas bells at Notre-Dame de Paris, an excerpt)",url:"https://commons.wikimedia.org/wiki/File:2011_Christmas_bells_at_Notre-Dame_de_Paris_(excerpt).wav"},licence:"CC0",
     credit:T("Bells: Mxsmanic, CC0, via Wikimedia Commons","Sinos: Mxsmanic, CC0, via Wikimedia Commons")}),
+  /* (80 → 100 % · The map, part 2, S1) the day's beds (world/sound-walk.js daySounds): CC0 recordings from Freesound (its HQ MP3 previews,
+     unedited; fetched by the Architect, the ids and authors below), Drafts. Dawn birds: the ocean dawn chorus, the plain dawn chorus its
+     second take; the night watchman composed: the crickets' loop, his steps and his hand bell now and then */
+  mRec({id:"sfx_dawn_chorus_ocean",kind:"sound",role:"bed",name:"Sound · Dawn chorus near the ocean (89 s)",file:"sfx/time/dawn_chorus_ocean.mp3",size:2038960,home:"_wall",tier:"full",review:"draft",labDraft:true,
+    format:{s:89,loop:true},make:{how:"stock",tool:"Freesound (its HQ MP3 preview)",takes:2,picked:1,cost:{usd:0},when:"2026-11"},inputRights:"pd",
+    source:{by:"jackmichaelking",from:"Freesound, sound 518670 (Dawn chorus distant ocean.WAV)",url:"https://freesound.org/people/jackmichaelking/sounds/518670/"},licence:"CC0",
+    credit:T("Dawn birds: jackmichaelking, CC0, via Freesound","Pássaros da madrugada: jackmichaelking, CC0, via Freesound")}),
+  mRec({id:"sfx_dawn_chorus",kind:"sound",role:"bed",name:"Sound · Dawn chorus (174 s, the second take)",file:"sfx/time/dawn_chorus.mp3",size:4006400,home:"_wall",tier:"full",review:"draft",labDraft:true,
+    format:{s:174,loop:true},make:{how:"stock",tool:"Freesound (its HQ MP3 preview)",takes:2,picked:2,cost:{usd:0},when:"2026-11"},inputRights:"pd",
+    source:{by:"squashy555",from:"Freesound, sound 269244 (dawn chorus.wav)",url:"https://freesound.org/people/squashy555/sounds/269244/"},licence:"CC0",
+    credit:T("Dawn chorus: squashy555, CC0, via Freesound","Coro da madrugada: squashy555, CC0, via Freesound")}),
+  mRec({id:"sfx_night_crickets",kind:"sound",role:"bed",name:"Sound · Crickets at night (169 s)",file:"sfx/time/night_crickets.mp3",size:3947184,home:"_wall",tier:"full",review:"draft",labDraft:true,
+    format:{s:169,loop:true},make:{how:"stock",tool:"Freesound (its HQ MP3 preview)",takes:1,picked:1,cost:{usd:0},when:"2026-11"},inputRights:"pd",
+    source:{by:"Defelozedd94",from:"Freesound, sound 522298 (Crickets At Night - Clean sound)",url:"https://freesound.org/people/Defelozedd94/sounds/522298/"},licence:"CC0",
+    credit:T("Crickets: Defelozedd94, CC0, via Freesound","Grilos: Defelozedd94, CC0, via Freesound")}),
+  mRec({id:"sfx_watch_steps",kind:"sound",role:"effect",name:"Sound · The watchman's steps (14 s)",file:"sfx/time/watch_steps.mp3",size:337920,home:"_wall",tier:"full",review:"draft",labDraft:true,
+    format:{s:14},make:{how:"stock",tool:"Freesound (its HQ MP3 preview)",takes:1,picked:1,cost:{usd:0},when:"2026-11"},inputRights:"pd",
+    source:{by:"Jess_Weddle_6121",from:"Freesound, sound 695945 (accented steps .wav)",url:"https://freesound.org/people/Jess_Weddle_6121/sounds/695945/"},licence:"CC0",
+    credit:T("Steps: Jess_Weddle_6121, CC0, via Freesound","Passos: Jess_Weddle_6121, CC0, via Freesound")}),
+  mRec({id:"sfx_hand_bell",kind:"sound",role:"effect",name:"Sound · The watchman's hand bell (9 s)",file:"sfx/time/hand_bell.mp3",size:206784,home:"_wall",tier:"full",review:"draft",labDraft:true,
+    format:{s:9},make:{how:"stock",tool:"Freesound (its HQ MP3 preview)",takes:1,picked:1,cost:{usd:0},when:"2026-11"},inputRights:"pd",
+    source:{by:"WebbFilmsUK",from:"Freesound, sound 200318 (Hand Bell.wav)",url:"https://freesound.org/people/WebbFilmsUK/sounds/200318/"},licence:"CC0",
+    credit:T("Hand bell: WebbFilmsUK, CC0, via Freesound","Sineta: WebbFilmsUK, CC0, via Freesound")}),
   /* Time, part 2: the zoom's own pictures (the earthquake's zoom ruler: Noon and the day after), two plates of Le Bas's 1757 Recueil
      des plus belles ruines de Lisbonne (BnF, via Wikimedia Commons, public domain), cropped to the plate. Drafts picked for the zoom */
   mRec({id:"lebas_patriarchal_tower",kind:"picture",role:"keyframe",caption:T("The Patriarchal tower in ruins, engraved in 1757","A Torre da Patriarcal em ruínas, gravada em 1757"),name:"The Patriarchal tower in ruins (Le Bas, 1757)",file:"assets/lebas_1757_patriarchal_tower.jpg",size:181002,home:"pois/ribeira_palace",tier:"full",review:"draft",labDraft:true,depicts:"1755",
@@ -299,16 +322,16 @@ D.media=[
     make:{how:"code",tool:"tools/fixtures.js (a fixture)",when:"2026-11",steps:["fixture"]},inputRights:"unknown",source:{by:"",from:"the Lab",url:""},licence:"A fixture: never shipped"})]);
 /* round 80 % · The map (_4.10 M13, M14): the static maps of today's city, drawn by hero/scripts/m13_static_maps.py from the open map data
    (the streets fixture world/geo-osm-lab.js; the footprints of hero/H8/source when present), their credit drawn on each: the section's map
-   (Today's city screen; its dark form and Fun's treasure map) and each place's window round its spot today (the card's Today Map). Each
+   (Today's city screen, with no street names: the page draws them by the audience; its dark form, Fun's treasure map and its dark form) and each place's window round its spot today (the card's Today Map). Each
    its bbox [south, west, north, east] and size (world/geo-way-plan.js geoMapPx places the pins). Unity: the same PNGs as Texture2D in the
    wall's MediaLibrary, or Cesium's 2D view later (M13 Unity). */
-[["map_city_lab","Today's city, the Lab section",[38.7035,-9.157,38.715,-9.1395],1200,1011,["","_dark","_treasure"]],
+[["map_city_lab","Today's city, the Lab section and east to the Praça do Comércio",[38.6995,-9.157,38.715,-9.132],1200,953,["","_dark","_treasure","_treasure_dark"]],
  ["map_today_twin_tower_church","Today's map round the Igreja de São Paulo",[38.706161,-9.149158,38.709759,-9.141782],720,450,["","_dark"]],
  ["map_today_domed_church","Today's map round the São Pedro de Alcântara convent",[38.713211,-9.149058,38.716809,-9.141682],720,450,["","_dark"]],
  ["map_today_arched_gate","Today's map round the Conde Barão square",[38.707001,-9.152908,38.710599,-9.145532],720,450,["","_dark"]],
  ["map_today_castle_hill","Today's map round the Jesus convent",[38.710991,-9.154108,38.714589,-9.146732],720,450,["","_dark"]],
- ["map_today_ribeira_palace","Today's map round the Praça Dom Luís I",[38.705741,-9.150488,38.709339,-9.143112],720,450,["","_dark"]]].forEach(function(m){m[5].forEach(function(v){
-  D.media.push(mRec({id:m[0]+v,kind:"map",role:"",name:m[1]+(v==="_dark"?" (dark)":v==="_treasure"?" (Fun's treasure map)":"")+" (a static map, drawn)",file:"assets/media/"+m[0]+v+".png",home:"_wall",tier:"essential",review:"draft",labDraft:true,
+ ["map_today_ribeira_palace","Today's map round the Praça do Comércio",[38.705701,-9.140078,38.709299,-9.132702],720,450,["","_dark"]]].forEach(function(m){m[5].forEach(function(v){
+  D.media.push(mRec({id:m[0]+v,kind:"map",role:"",name:m[1]+(v==="_dark"?" (dark)":v==="_treasure"?" (Fun's treasure map)":v==="_treasure_dark"?" (Fun's treasure map, dark)":"")+" (a static map, drawn)",file:"assets/media/"+m[0]+v+".png",home:"_wall",tier:"essential",review:"draft",labDraft:true,
     format:{w:m[3],h:m[4],bbox:m[2]},make:{how:"geo",from:["osm"],tool:"hero/scripts/m13_static_maps.py",cost:{usd:0},when:"2026-11"},inputRights:"open",
     source:{by:"OpenStreetMap contributors",from:"OpenStreetMap, one Overpass API query (world/geo-osm-lab.js), drawn by the project",url:"https://www.openstreetmap.org/copyright"},licence:"ODbL 1.0 (Open Database License)",
     credit:T("© OpenStreetMap contributors","© contribuidores do OpenStreetMap"),evidence:{kind:"data",sure:"medium",how:T("Today's streets, shore and landmarks from OpenStreetMap, drawn as a plain map by the project.","As ruas, a margem e os marcos de hoje, do OpenStreetMap, desenhados como um mapa simples pelo projeto.")}}))})});

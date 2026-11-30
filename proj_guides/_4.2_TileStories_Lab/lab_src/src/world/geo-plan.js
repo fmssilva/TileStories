@@ -199,9 +199,13 @@ function geoBakeStreets(src,F){geoBakeSource(src);var out=[];(src.streets||[]).f
 /* the shore: today's coastline on the wall (the fixture's, west to east), clipped to the plane */
 function geoBakeShore(src,F){geoBakeSource(src);var run=[],out=[];(src.shore||[]).forEach(function(q){var v=geoToWall(q[0],q[1],2,F);if(v&&v.x>=-20&&v.x<=D.wall.plane.w+20)run.push([Math.round(v.x*10)/10,Math.round(v.y*10)/10]);else{if(run.length>1)out.push({pts:run});run=[]}});
   if(run.length>1)out.push({pts:run});return out}
-/* each place's spot today on the wall, with its distance and walk from the site and its bearing (the arrow comes with the map round) */
+/* each place's spot today on the wall, with its distance and walk from the site and its bearing (the arrow comes with the map round);
+   (80 → 100 % · The map, part 2, call 220) a spot past the painting is never drawn at a false spot: its edge is the plane's edge it lies
+   past (the spot's own height kept inside), with the distance and the compass way from that edge's own spot in today's city */
+function geoBakeEdge(v,at,F){var pl=D.wall.plane,ex=Math.max(0,Math.min(pl.w,v.x)),ey=Math.max(0,Math.min(pl.h,v.y)),eg=wallToGeo(ex,ey,F);if(!eg)return null;var m=geoDistance(eg,at);
+  return{x:Math.round(ex*10)/10,y:Math.round(ey*10)/10,side:v.x>pl.w?"right":v.x<0?"left":v.y<0?"top":"bottom",km:Math.round(m/100)/10,dir:geoCompass(geoBearing(eg,at))}}
 function geoBakeSpots(places,F){var site=D.wall.geo.site;return(places||[]).map(function(p){var at=placeTodaySpot(p);if(!at)return null;geoBakeSource(p.today);var v=geoToWall(at.lat,at.lon,null,F),m=geoDistance(site,at);if(!v)return null;
-    return{id:p.id,x:Math.round(v.x*10)/10,y:Math.round(v.y*10)/10,inside:v.inside,state:placeToday(p),km:Math.round(m/100)/10,walk:geoWalkMin(m),bearing:Math.round(geoBearing(site,at)),from:p.today.from||"author",demo:!!p.today.demo}}).filter(Boolean)}
+    return{id:p.id,x:Math.round(v.x*10)/10,y:Math.round(v.y*10)/10,inside:v.inside,edge:v.inside?null:geoBakeEdge(v,at,F),state:placeToday(p),km:Math.round(m/100)/10,walk:geoWalkMin(m),bearing:Math.round(geoBearing(site,at)),from:p.today.from||"author",demo:!!p.today.demo}}).filter(Boolean)}
 /* the bake now (a new fit, a moved spot): the three records' baked data, made again when what they read changed; -> {streets, shore, spots, sig} */
 var GEO_BAKE={sig:""};
 function geoRebake(){var F=geoNow(),src=typeof GEO_OSM_LAB!=="undefined"?GEO_OSM_LAB:null,sig=GEO.sig+"|"+JSON.stringify(D.wall.pois.map(function(p){return[p.id,p.today]}))+"|"+(src?src.osm_base:"");

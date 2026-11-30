@@ -76,7 +76,7 @@ function geoTodayRows(p,i){var T0=p.today||{},at=placeTodaySpot(p),F=geoNow(),pr
       (pr&&!(T0.from==="osm:"+pr.id.replace(/^osm:/,"")||T0.from===pr.id)?'<button class="ubtn sm" type="button" data-geotoday="'+i+'|confirm">Confirm '+esc(pr.name)+'</button>':"")+
       '<button class="ubtn sm" type="button" data-geotoday="'+i+'|pick">'+(ui.geoPick===p.id?"Tap the wall…":"Pick on the wall")+'</button><button class="ubtn sm" type="button" data-geotoday="'+i+'|painted">Same as painted</button>',
       "Its spot today: the building, or the site where it stood. Proposed from the open map data near its painted spot ("+(pr?pr.name+", "+pr.m+" m away":"nothing within 400 m")+"); Pick on the wall: tap where it stands today on the painting; Same as painted: the painted spot itself. The map layers draw it (Today's city), the distance comes from it; a visitor never reads coordinates.")+
-    row("Its name today",kWords(T0.name||T("",""),function(){return'data-geotname="'+i+'"'},{kind:"optional"}),"What it is called today, in every language, with its own article (the Praça Dom Luís I).")}
+    row("Its name today",kWords(T0.name||T("",""),function(){return'data-geotname="'+i+'"'},{kind:"optional"}),"What it is called today, in every language, with its own article (the Praça do Comércio).")}
 ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-geotoday]");if(!t)return;e.preventDefault();e.stopPropagation();var q=t.dataset.geotoday.split("|"),p=D.wall.pois[+q[0]];if(!p)return;
   placeTodayMigrate();var F=geoNow();
   if(q[1]==="pick"){ui.geoPick=ui.geoPick===p.id?"":p.id;ui.geoPickBefore=JSON.stringify(D);if(ui.view!=="main"||ui.stop!=="closed")goScreen("main",{stop:"closed"});renderAll(false);geoPickNote();return}

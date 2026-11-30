@@ -148,7 +148,8 @@ function tmapButtons(){var p=tmapPlace();if(!p||!placeTodaySpot(p))return"";var 
 /* Show it on the wall: the card closes, the wall flies to the place, Today's city shows its spot today (the places' layer alone) with the
    leader lit and the place in focus */
 function tmapShowOnWall(id){var p=placeById(id);if(!p)return;gwGoClose();goScreen("main",{stop:"closed"});renderPhone(false);ui.city.layers={streets:false,shore:false,spots:true};if(typeof mlOpen==="function")mlOpen("card");
-  var B=geoRebake(),s=B.spots.filter(function(q){return q.id===id})[0];mainLookAt(((s?s.x:p.pos.x)+p.pos.x)/2/D.wall.plane.w,((s?s.y:p.pos.y)+p.pos.y)/2/D.wall.plane.h);tapOpen(id);emit("tmap.onwall",id)}
+  // the spot past the painting: its edge (call 220), never a false spot
+  var B=geoRebake(),s=B.spots.filter(function(q){return q.id===id})[0],sp=s&&!s.inside&&s.edge?s.edge:s;mainLookAt(((sp?sp.x:p.pos.x)+p.pos.x)/2/D.wall.plane.w,((sp?sp.y:p.pos.y)+p.pos.y)/2/D.wall.plane.h);tapOpen(id);emit("tmap.onwall",id)}
 
 /* ----- What next? (the card tour's end): Go see it, a section of its own (App › 1.3 › What next? › Go see it) ----- */
 on("te.city",function(h,poi){var P0=D.wall.pois||[],p=P0.filter(function(q){return q.point===poi})[0]||P0.filter(function(q){return q.card===poi})[0];if(!p||!placeTodaySpot(p))return h;var w=gwWay(p);
@@ -195,6 +196,6 @@ ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.geo\\.ring|"));
 /* ----- the voice registry: You are here, the arrow, Go see it, Save it for later ----- */
 on("voice.lines",function(V){V.auds(function(a){var who=" ("+(AUDN[a]||a)+")";[["gw_here_line","You are here"],["gw_arrow_line","the arrow's words"],["gw_go_line","Go see it"],["gw_save_line","Save it for later"],["gw_route_end_line","the route's end"]].forEach(function(x){V.add("world/geo-way","From the wall to the city · "+x[1]+who,V.tx(x[0]))});
-  V.add("world/geo-way","Ask · where it is today"+who,fmt(V.tx("ask_today_line"),"the Ribeira Palace","the Praça Dom Luís I","3.5 km"))})});
+  V.add("world/geo-way","Ask · where it is today"+who,fmt(V.tx("ask_today_line"),"the Ribeira Palace","the Praça do Comércio","2.8 km"))})});
 /* the Editor: the words' ▸ (gw_*, tmap_*): the badge on a tapped place, or the card's Today Map */
 rowDemos(function(key){if(/^tx:gw_/.test(key))return{wall:true,wait:0,act:function(){mainLookAt(0.6,0.75);tapOpen("twin_tower_church")},ring:".gw-dir"};if(/^tx:tmap_/.test(key))return{page:"today_map",ring:".tmap-real"}});

@@ -13,7 +13,7 @@ var LOOKS_RANGE={count:[1,20,1],speed_cm_s:[5,60,1],size_cm:[2,20,1],every_min_s
   /* the time of day (80 → 100 %): a grade's strength, the windows' glows, the mist (a nested knob by its path) */
   "grade.k":[0,1,0.02],glows:[0,1,0.05],mist:[0,1,0.05]};
 /* a choice knob's options in the Library (its values in words: core/effects.js EFFECT_VALUES) */
-var LOOKS_CHOICE={"grade.blend":["screen","multiply"]};
+var LOOKS_CHOICE={"grade.blend":["screen","multiply"],chalk:["off","fun","always"]};
 /* a form in words: "same", "still", or the knobs it changes, each by its word label (core/effects.js EFFECT_LABELS) */
 function looksForm(f,at){return f==="same"?"as it is":f==="still"?"still":Object.keys(f).map(function(k){var p=at?at+"."+k:k,v=f[k];
   return v&&typeof v==="object"&&!Array.isArray(v)?looksForm(v,p):effectLabel(p)+" "+effectValueWord(p,v)}).join(", ")}

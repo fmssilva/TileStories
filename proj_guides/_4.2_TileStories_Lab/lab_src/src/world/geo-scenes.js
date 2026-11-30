@@ -59,7 +59,7 @@ AGSCENES.push({id:"geo_spots",where:"wall",label:"Today's city · where each pla
   act:function(){var d={},bad=function(why){return gsgEnd([false,why,d])};
     return gsgOpen().then(function(ok){if(!ok)return bad("Today's city did not open");return gsgOnly("spots")}).then(function(r){if(Array.isArray(r))return r;d.drawn=JSON.stringify(ML.drawn);d.spots=(ML.spots||[]).map(function(s){return s.id+":"+s.state+":"+s.words.join(" / ")});
       var rp=(ML.spots||[]).filter(function(s){return s.id==="ribeira_palace"})[0];
-      if(d.drawn!=='{"spots":1}'||d.spots.length<4||!rp||rp.state!=="gone"||!/km from here/.test(rp.words[1])||(ML.spots||[]).some(function(s){return s.id==="hilltop_convent"}))return bad("the places' spots today are not drawn with their distance ("+JSON.stringify(d)+")");
+      if(d.drawn!=='{"spots":1}'||d.spots.length<4||!rp||rp.state!=="gone"||!/km from here|km east/.test(rp.words[1])||(ML.spots||[]).some(function(s){return s.id==="hilltop_convent"}))return bad("the places' spots today are not drawn with their distance ("+JSON.stringify(d)+")");
       return gsgEnd([true,d.spots.length+" spots: "+d.spots.join("; "),d])})}});
 
 AGSCENES.push({id:"geo_time",where:"wall",label:"Today's city · the time control reaches today: its offer; the chip shows today's city; ⌂ As painted fades it",

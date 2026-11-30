@@ -1,7 +1,22 @@
-# The TileStories Editor index (version 2.34.0, edit in place, 2026-11-30)
+# The TileStories Editor index (version 2.35.0, edit in place, 2026-11-30)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.35.0** (2026-11-30) records round 80 → 100 % · The map, part 2 (calls 178, 219, 220; `_4.11` §8.3, §8.2's S1). No node
+moved; rows are added on 3.1 and 5.2, and one place's today changes:
+- **3.1 › The wall's time › The day** gains **the day's beds**: per Day stop with a bed (Dawn: Dawn birds; Night: The night watchman)
+  **its sound** (None · a sound record of role bed) and **its volume**; the night's now and then (the watchman's steps, then his hand
+  bell, every 40 to 75 s) is a fixed rule, said in the row's help. Data `D.wall.daySounds[]` (stop, name, clip, vol, cap, now). Unity
+  `SectionAudio`'s day bed (a TimeTag of kind Day) and its one-shots.
+- **5.2 Media looks › Map layer looks › a look** gains **Chalk lines** (Off · For Fun · Always; Today's streets and Today's shore: For
+  Fun): the lines drawn as chalk over their casing, no glow. Data `D.effects.looks[].o.chalk`. Unity `MapLayerView`'s chalk ribbon.
+- **3.1 › Questions** (data, the bank): two more questions of the kind Where today (the Santa Catarina lookout; the Igreja de São Paulo);
+  the warmer ladder and Expert's drag are code (fixed rules, no row).
+- No row, data only: **3.3.1 › Today** of the Ribeira Palace is the Praça do Comércio (Wikidata Q999002's spot, past the Lab painting's
+  east end); the wall shows such a spot at the painting's edge with an arrow and its distance (a fixed rule, call 220).
+- Today's city's profiles (Expert's street names and scale bar, Fun's big names, the filters, Calm's cut) are code over 2.6's
+  Today's city row (no new row).
 
 **Version 2.34.0** (2026-11-30) records round 80 → 100 % · The map and the card's today (calls 178, 216, 217; `_4.11` §8.3, §8.4). No
 node moved; rows are added on 5.2, 3.1 and 3.3.8, one tool on 7.5, and one data home is folded into its row:

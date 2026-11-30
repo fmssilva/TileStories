@@ -58,7 +58,7 @@ on("route.ask",function(R,nx){var Sm=sgMem();if(R.state.done.length>=2&&Sm.route
 /* a place held 12 s (the ambient offer's moment): two due at once, the ask first */
 on("ask.pause",function(){var a=asksDue()[0];if(!a||!sgPace("ask").ok)return;return askShow(a)?true:undefined});
 /* a free moment on the wall (nothing playing, said, open or offered): an ask due waits for one, then comes when the pace lets it */
-function askFree(){return LAB.wall==="lisbon"&&ui.view==="main"&&ui.stop==="closed"&&!ui.route&&!G.on&&!ui.wt&&!ui.tap&&!G.utter&&!(G.gd&&(G.gd.cur||G.gd.pages))&&!ph.querySelector(".rt-offer,.onb")&&!(typeof wlOn==="function"&&wlOn())&&!ui.rally&&!ui.hunt&&!ui.quest}
+function askFree(){return LAB.wall==="lisbon"&&ui.view==="main"&&ui.stop==="closed"&&!ui.route&&!G.on&&!ui.wt&&!ui.tap&&!G.utter&&!answerOpen()&&!(G.gd&&(G.gd.cur||G.gd.pages))&&!ph.querySelector(".rt-offer,.onb")&&!(typeof wlOn==="function"&&wlOn())&&!ui.rally&&!ui.hunt&&!ui.quest}
 setInterval(function(){if(!askFree())return;var a=asksDue()[0];if(a&&sgPace("ask").ok)askShow(a)},1000);
 /* the first game's start: exploring together (prompted), then the roles' offer (world/game-family.js) */
 on("game.roles",function(go){var a=askById("together");if(!askMay(a))return;return askShow(a,function(){if(firstAnswer("game.roles",go)!==true)go()})?true:undefined});

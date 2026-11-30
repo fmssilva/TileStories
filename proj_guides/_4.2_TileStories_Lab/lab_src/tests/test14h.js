@@ -8,7 +8,7 @@
 // [fold]     two neighbouring points crossed on the wall make a fold, named by those two;
 // [streets]  on the synthetic wall a street's baked points land on the camera's own projection within half a unit; on the demo wall every
 //            baked street point inside the plane comes back through wallToGeo within the fit's median (the two directions agree);
-// [credit]   the three baked map records and the 13 static maps (round 80 % · The map): kind map, made by geo from open sources, credited in every language, ODbL, the source's url;
+// [credit]   the three baked map records and the 14 static maps (round 80 % · The map): kind map, made by geo from open sources, credited in every language, ODbL, the source's url;
 // [google]   Google is refused as a bake source (geoBakeSource throws), and the build's check names a map record or a point that reads it;
 // [when]     every Map layer look's When is Today: it fits at today and not as painted;
 // [api]      geoToWall / wallToGeo on the demo wall: the door of São Paulo lands on its mark and comes back within the fit's error; the
@@ -83,8 +83,8 @@ ok('[streets] a street\'s baked points land on the camera\'s own projection with
 // ---------- [credit] ----------
 const cr = J(`D.media.filter(function(r){return r.kind==="map"}).map(function(r){return{id:r.id,how:r.make.how,from:r.make.from,cr:r.credit,lic:r.licence,url:r.source.url}})`);
 const crP = J(`(function(){var m=JSON.parse(JSON.stringify(D.media.filter(function(r){return r.kind==="map"})));m[0].credit=T("","");return geoProblems(D.wall.geo,m,[]).filter(function(x){return/credit/.test(x)})})()`);
-ok('[credit] the three baked map records (streets, shore, spots), and the 13 static maps of round 80 % · The map: made by geo from open sources, credited "© OpenStreetMap contributors" in every language, ODbL; a record with no credit is a problem',
-  cr.filter(r => /^geo_/.test(r.id)).map(r => r.id).join() === 'geo_streets,geo_shore,geo_spots' && cr.filter(r => /^map_/.test(r.id)).length === 13 && cr.every(r => r.how === 'geo' && /OpenStreetMap/.test(r.cr.en) && /OpenStreetMap/.test(r.cr.pt) && /ODbL/.test(r.lic) && /openstreetmap\.org/.test(r.url) && r.from.indexOf('google') < 0) && crP.length === 1, { cr, crP });
+ok('[credit] the three baked map records (streets, shore, spots), and the 14 static maps of round 80 % · The map (the dark treasure map since The map, part 2): made by geo from open sources, credited "© OpenStreetMap contributors" in every language, ODbL; a record with no credit is a problem',
+  cr.filter(r => /^geo_/.test(r.id)).map(r => r.id).join() === 'geo_streets,geo_shore,geo_spots' && cr.filter(r => /^map_/.test(r.id)).length === 14 && cr.every(r => r.how === 'geo' && /OpenStreetMap/.test(r.cr.en) && /OpenStreetMap/.test(r.cr.pt) && /ODbL/.test(r.lic) && /openstreetmap\.org/.test(r.url) && r.from.indexOf('google') < 0) && crP.length === 1, { cr, crP });
 
 // ---------- [google] ----------
 const gg = J(`(function(){var t=false;try{geoBakeSource({from:["osm","google"]})}catch(e){t=/never/.test(e.message)}

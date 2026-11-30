@@ -55,9 +55,10 @@ const { chromium, labUrl } = require('./pw');
   const t2 = await J('(function(){var e=ph.querySelector(".tmap__place");return e&&e.textContent})()');
   await R(base + ';cityOpen();""'); await W(500);
   const c2 = await J('[].map.call(ph.querySelectorAll(".cs-list [data-cspin]"),function(e){return e.textContent}).filter(function(t){return/Ribeira Palace/.test(t)})[0]||""');
-  await R('placeById("ribeira_palace").today.name.en="the Praça Dom Luís I";cityBack();""');
+  await R('placeById("ribeira_palace").today.name.en="the Praça do Comércio";cityBack();""');
   ok('[today] one source: the card\'s Today Map reads "' + t1 + '", Today\'s city\'s list "' + c1.slice(0, 60) + '"; one edit of its name today reaches both ("' + t2 + '")',
-    t1 === 'The Praça Dom Luís I' && c1.indexOf(t1) >= 0 && t2 === 'The Largo do Corpo Santo' && c2.indexOf(t2) >= 0, { t1, c1, t2, c2 });
+    // call 220: the palace's today is the fact, the Praça do Comércio (was the Lab's demo spot, the Praça Dom Luís I)
+    t1 === 'The Praça do Comércio' && c1.indexOf(t1) >= 0 && t2 === 'The Largo do Corpo Santo' && c2.indexOf(t2) >= 0, { t1, c1, t2, c2 });
 
   // ---------- [gallery] ----------
   await R(base + ';kstyle("gallery","carousel").o.gorder="date";goScreen("main",{stop:"full"});renderPhone(false);""'); await W(700);
@@ -118,8 +119,8 @@ const { chromium, labUrl } = require('./pw');
   await R(base + ';P.profile.audience="fun";emit("profileChanged","audience");P.prefs.maps="ask";gwGoOpen("ribeira_palace","card");""'); await W(500);
   const gf = await J('{t:(ph.querySelector(".gw-go")||{}).textContent||"",b:[].map.call(ph.querySelectorAll(".gw-go [data-gwopen]"),function(e){return e.textContent+"|"+e.dataset.gwopen})}');
   await R('gwGoClose();""');
-  ok('[go] Expert: the times and the opening line ("' + ge.t.slice(ge.t.indexOf('3.5'), ge.t.indexOf('always') + 6) + '"); Ask: ' + ge.n + ' apps, the phone\'s own a geo: URL with only the destination (' + gu + '); Fun: ' + gf.b.join(', '),
-    /about 60 min on foot, 20 by tram or bus/.test(ge.t) && /Today: An open square, always/.test(ge.t) && ge.n === 3 && gc && gu === 'geo:38.70754,-9.1468?q=38.70754,-9.1468' && gf.b.length === 1 && /^Let's go!\|geo$/.test(gf.b[0]) && /For the grown-up/.test(gf.t), { ge, gu, gf });
+  ok('[go] Expert: the times and the opening line ("' + ge.t.slice(ge.t.indexOf('2.8'), ge.t.indexOf('always') + 6) + '"); Ask: ' + ge.n + ' apps, the phone\'s own a geo: URL with only the destination (' + gu + '); Fun: ' + gf.b.join(', '),
+    /about 45 min on foot, 20 by tram or bus/.test(ge.t) /* call 220: the palace's true today, nearer */ && /Today: An open square, always/.test(ge.t) && ge.n === 3 && gc && gu === 'geo:38.7075,-9.13639?q=38.7075,-9.13639' && gf.b.length === 1 && /^Let's go!\|geo$/.test(gf.b[0]) && /For the grown-up/.test(gf.t), { ge, gu, gf });
 
   // ---------- [step] ----------
   const sp = await J('(function(){var st=D.tour.guideSteps.filter(function(s){return s.ref==="b:b_info"||s.ref==="hero"})[0]||D.tour.guideSteps[0];st.onWall="today";return st.id})()');
@@ -136,7 +137,7 @@ const { chromium, labUrl } = require('./pw');
   await R(base); const aw = await J('askTodayOffline("Where is the Ribeira Palace today?")||""'); await W(600);
   const as = await J('{city:ui.city.on,layers:ui.city.layers,tap:ui.tap&&ui.tap.id}');
   ok('[ask] show_today: the live manifest\'s places (' + (am || []).join(', ') + '); offline "where is the Ribeira Palace today?" shows its spot and says "' + aw + '"',
-    am && am.indexOf('ribeira_palace') >= 0 && /Praça Dom Luís I, 3\.5 km from here/.test(aw) && as.city && as.layers.spots && !as.layers.streets && as.tap === 'ribeira_palace', { am, aw, as });
+    am && am.indexOf('ribeira_palace') >= 0 && /Praça do Comércio, 2\.8 km from here/.test(aw) /* call 220: the palace's true today */ && as.city && as.layers.spots && !as.layers.streets && as.tap === 'ribeira_palace', { am, aw, as });
 
   // ---------- [end] ----------
   await R(base + ';ui.gw.routeEnd=false;var r=D.wall.routes[0];emit("route.ended","end",{id:r.id,stops:[{place:"twin_tower_church"},{place:"ribeira_palace"}],state:{done:["twin_tower_church","ribeira_palace"]},abandon:false});""'); await W(400);

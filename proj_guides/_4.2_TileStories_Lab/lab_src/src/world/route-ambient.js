@@ -15,7 +15,7 @@ ui.amb={w:null,visit:null,seen:{}};
 /* the author's rule (6.0): on, and the seconds a place is held in the middle before the offer (6-30, else the token) */
 function ambRule(){var A=D.wall.routeRules.ambient||{},s=+A.s;return{on:A.on!==false&&A.on!=="false",s:s>=1?s:ROUTE_FLEX.pivot_s}}
 /* the moment allows an offer: nothing playing, nothing over the wall, nothing being said */
-function ambFree(){return!(typeof wlOn==="function"&&wlOn())&&!ui.route&&!G.on&&rtFree()&&!(G.gd&&G.gd.cur)&&!G.utter&&!ph.querySelector(".rt-offer")}
+function ambFree(){return!(typeof wlOn==="function"&&wlOn())&&!answerOpen()&&!ui.route&&!G.on&&rtFree()&&!(G.gd&&G.gd.cur)&&!G.utter&&!ph.querySelector(".rt-offer")}
 /* every quarter second: the place in the middle (a place with a card, not offered this visit) held for 12 s */
 function ambTick(){var A=ui.amb;if(A.visit!==G.svVisit){A.visit=G.svVisit;A.seen={}}var rule=ambRule();if(LAB.wall!=="lisbon"||!rule.on||!ambFree()){A.w=null;return}
   A.w=routeWake(A.w,ambLookedAt(),performance.now(),rule.s);if(!A.w.woke)return;

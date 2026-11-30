@@ -19,6 +19,10 @@ function searchAnswer(q){q=pipe("searchAnswer.q",q);var words=q.toLowerCase().re
   var best=null,bs=0;corpus().forEach(function(c){var t=c.text.toLowerCase(),s=0;words.forEach(function(w){if(t.indexOf(w)>=0)s++});if(s>bs){bs=s;best=c}});
   if(!best)return TXT("guide_not_found");G.askFound=best.text;goTo(best.ref);return best.text.split(/(?<=\.)\s/)[0]}
 var sampleFn=null;(window.claude&&window.claude.use?window.claude.use("sample"):Promise.resolve(null)).then(function(s){sampleFn=s}).catch(function(){});
+/* (80 → 100 % · The map, part 2, item 219) an answer is open: Ask's answer card (G.askOpen, from a question, a tool such as show_today,
+   or the offline reading) or Ask about the view. Every unprompted offer waits while one is open (askFree, ambFree): it comes once the
+   answer closes and its own pause has passed again, or never; it never opens over an answer. Unity: AnswerOpenRule (PROPOSED) */
+function answerOpen(){return!!G.askOpen||typeof overlayOn==="function"&&overlayOn("ask")}
 /* round 18: the point askPrompt.text (guide/game-ask.js adds the game on screen and its rule) */
 function ask(q){if(firstAnswer("ask.answer",q)!==undefined||!q||!q.trim())return;emitLatestFirst("ask.before",q);pauseTour();G.askOpen=true;G.busy=true;G.answer=TXT("guide_thinking");renderGuide();
   /* round 18 (the Architect): every answer passes answer.text before it is shown or said (a paused game's answer never in it, guide/game-ask.js) */

@@ -44,7 +44,7 @@ AGSCENES.push({id:"geo_go",where:"wall",label:"From the wall to the city · Go s
       if(!/^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=/.test(d.url)||/origin|saddr|daddr=Current/i.test(d.url)||d.url.indexOf(String(at.lat))<0)return bad("the URL is not destination-only ("+d.url+")");
       gsTap('.gw-go [data-gwsave]');return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;d.fav=favOn("ribeira_palace");d.later=P.cityLater.slice();if(!d.fav||d.later.indexOf("ribeira_palace")<0)return bad("Save it for later did not reach My list and the visit's list");
       gwGoClose();goScreen("main",{stop:"closed"});renderPhone(false);vcLast={};capDemo("card");return twUntil(function(){return!!vcLast.rows},8000)}).then(function(r){if(Array.isArray(r))return r;d.rows=(vcLast.rows||[]).slice();d.city=vcLast.city;
-      if(d.rows.indexOf("city")<0||!d.city||!/Praça Dom Luís/.test(d.city.names.join()))return bad("the visit card has no To see in the city ("+JSON.stringify(d)+")");if(typeof capClose==="function")capClose();
+      if(d.rows.indexOf("city")<0||!d.city||!/Praça do Comércio/.test(d.city.names.join()))return bad("the visit card has no To see in the city ("+JSON.stringify(d)+")");if(typeof capClose==="function")capClose();
       G.on=true;d.inStep=gwGoOpen("ribeira_palace","card");G.on=false;if(d.inStep)return bad("Go see it opened during a tour step");
       return gwsEnd([true,"Directions → the sheet (Google · Apple); the URL “"+d.url+"”; saved: My list and the visit card's To see in the city ("+d.city.names.join(", ")+"); none in a tour step",d])})}});
 

@@ -46,7 +46,7 @@ const { chromium, labUrl } = require('./pw');
   await R('ctsSetup();P.profile.motion="reduced";emit("profileChanged","motion");""'); const rm0 = await J('(function(){var sw=[];var iv=setInterval(function(){if(ML.env)sw.push(ML.env.sweep)},50);return gsgOpen().then(function(ok){clearInterval(iv);return{ok:ok,partial:sw.filter(function(v){return v>0&&v<1}).length,dim:ML.dim}})})()'); await R(end); await W(400);
   const big = await city('P.profile.text="l";emit("profileChanged","text");'); await R(end); await W(400);
   ok('[forms] Fun: "Where is it now?", the stamps (Still here! · Gone, but…) and the walk in minutes, no honesty line; Reduce Motion: a fade, no sweep; text L: the streets in view in words',
-    fun.ok && fun.title === 'Where is it now?' && fun.spots.some(w => /Still here!/.test(w[0])) && fun.spots.some(w => /^Gone, but/.test(w[0])) && fun.spots.every(w => /minute walk/.test(w[1])) && !/drawn to about/.test(fun.bar) && fun.names.length <= 3 &&
+    fun.ok && fun.title === 'Where is it now?' && fun.spots.some(w => /Still here!/.test(w[0])) && fun.spots.some(w => /^Gone, but/.test(w[0])) && fun.spots.every(w => /minute walk/.test(w[1]) || /^\d+\.\d km [a-z-]+$/.test(w[1])) /* call 220: a spot past the painting reads its distance from the edge */ && !/drawn to about/.test(fun.bar) && fun.names.length <= 3 &&
     rm0.ok && rm0.partial === 0 && big.ok && /Streets in view: /.test(big.bar) && big.names.length <= 3, { fun, rm0, big: { bar: big.bar, names: big.names } });
 
   // ---------- [editor] ----------
@@ -59,7 +59,7 @@ const { chromium, labUrl } = require('./pw');
   const t1 = await J('({from:placeById("ribeira_palace").today.from,u:undoCan().undo,at:placeById("ribeira_palace").today.at})');
   await p.locator('#undo').click(); await W(400); const t2 = await J('placeById("ribeira_palace").today.from');
   ok('[editor] 3.3.1 › Where it stands today: Same as painted (a real click) is one Undo step, its spot "painted", Undo puts the square back; 3.3.2 › its painted spot and drift',
-    clicked && t0.from === 'osm:way/40444534' && t1.from === 'painted' && t1.u === t0.u + 1 && !!t1.at && t2 === 'osm:way/40444534' && /painted \d+ m [a-z-]+ of where it stands today/.test(t0.painted), { t0, t1, t2, clicked });
+    clicked && t0.from === 'wikidata:Q999002' && t1.from === 'painted' && t1.u === t0.u + 1 && !!t1.at && t2 === 'wikidata:Q999002' /* call 220: the palace's today from Wikidata */ && /painted \d+ m [a-z-]+ of where it stands today/.test(t0.painted), { t0, t1, t2, clicked });
   await R('ui.tab="library";ui.level=9;Object.keys(ui.op).forEach(function(k){ui.op[k]=false});renderAll(false);""'); await W(600);
   const lk = await J('(function(){var t=ed.textContent;return{kind:/Map layer looks/.test(t),looks:effectLooks("map layer").map(function(l){return l.name})}})()');
   ok('[editor] Library › 5.2: the Map layer looks (Today\'s streets, Today\'s shore, Where it stands today; round 80 % · The map: the city in 3D and the new grid)', lk.kind && lk.looks.join() === "Today's streets,Today's shore,Where it stands today,Today's city in 3D (Massing),The new grid (an act's part)", lk);

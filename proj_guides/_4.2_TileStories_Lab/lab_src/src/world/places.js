@@ -63,8 +63,10 @@ function placeFate(p){var c=p&&p.status?conditionStep(p.status):null;if(!c)retur
    Explore's filter sheet offers Still standing, the medals and the suggestions read it), its spot today (the building, or the site where
    it stood: the map layers' spots, the distance from the wall's site, later "where is it today?"), where that spot came from (wikidata:Q…,
    osm:way/…, author, painted: the painted spot), its name today (per language, with its own article). One reader each: placeToday(p) the
-   state, placeTodaySpot(p) the spot; an older config's string migrates into the record (placeTodayMigrate, on load). The Lab's spots are
-   demo (call 178 c): a real feature of the section near each stand-in's painted spot. Unity: POIData.today (PROPOSED TodaySpot) */
+   state, placeTodaySpot(p) the spot; an older config's string migrates into the record (placeTodayMigrate, on load). The stand-ins' spots
+   are demo (call 178 c: a real feature of the section near each painted spot, marked demo); the Ribeira Palace's is the fact (call 220:
+   the Praça do Comércio, Wikidata's spot, past the Lab painting's east end: the wall shows it at that edge). Unity: POIData.today
+   (PROPOSED TodaySpot) */
 var PLACE_TODAY=[["standing","Standing"],["part","In part"],["gone","Gone"]];
 function placeToday(p){return p&&p.today&&p.today.state||""}
 function placeTodaySpot(p){var a=p&&p.today&&p.today.at;return a&&isFinite(+a.lat)&&isFinite(+a.lon)?{lat:+a.lat,lon:+a.lon}:null}
@@ -165,7 +167,7 @@ D.wall.pois=(function(K){return[
     world:{presence:"",point:"",region:"",tap:"",shapes:[],onWall:[]}},
   {id:"ribeira_palace",name:T("The Ribeira Palace","O Paço da Ribeira"),summary:T("The king's palace on the river, before 1755.","O palácio do rei junto ao rio, antes de 1755."),keywords:T("king, royal, river, Terreiro do Paço, library, 1755","rei, real, rio, Terreiro do Paço, biblioteca, 1755"),
     category:"category_1",also:["category_5"],level:"level_1",status:"lost",pos:{x:395,y:357},card:"painting",point:"painting",
-    today:{state:"gone",at:{lat:38.70754,lon:-9.1468},from:"osm:way/40444534",wikidata:"",name:T("the Praça Dom Luís I","a Praça Dom Luís I"),demo:true},built:[1500,1580],facts:{people:[{t:"pe_manuel",role:"ordered"},{t:"pe_philip",role:"ordered"},{t:"pe_terzi",role:"built"}],style:["st_manueline","st_mannerist"],fn:["fn_royal","fn_trade"],motif:["mo_ships"]},
+    today:{state:"gone",at:{lat:38.7075,lon:-9.13639},from:"wikidata:Q999002",wikidata:"Q999002",name:T("the Praça do Comércio","a Praça do Comércio")},built:[1500,1580],facts:{people:[{t:"pe_manuel",role:"ordered"},{t:"pe_philip",role:"ordered"},{t:"pe_terzi",role:"built"}],style:["st_manueline","st_mannerist"],fn:["fn_royal","fn_trade"],motif:["mo_ships"]},
     ints:["politics","architecture","sea","quake","art"],links:[],
     /* the lost building rises (merge P5.1): its card's 3D Model block (by its key) stands on the wall here, 24 cm tall, its look the
        showcase's "The lost building rises" (Library › 5.2) */
