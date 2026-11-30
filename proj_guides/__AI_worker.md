@@ -19,63 +19,87 @@
 So start by reading them all. 
 
 
-## `And now: Unity round -- M0c · Assemblies, namespaces and the WallSession split (proj_guides\_6.0_Unity_Implementation_Plan.md §2, §4 M0c)`
-GATE: Unity. Branch: `unity/m0c-assemblies` from master (after M0b is merged). The Architect creates the branch and merges it at the gate.
+## `And now: Unity round -- M1 · The walking skeleton (proj_guides\_6.0_Unity_Implementation_Plan.md §4 M1)`
+GATE: Unity. Branch: `unity/m1-skeleton` from master (after M0c is merged).
 
 **Where we are:**
-- **M0b moved every file into the domain-first tree** (`Framework/<Domain>/{Runtime,Editor,Tests,Dev}`), with GUIDs, namespaces and test names unchanged, and added two asmdefs (Services, DevTools).
-- **M0c gives the existing domains their compile-time arrows.** It still changes no behaviour and no look.
+- **The structure is in place:** M0b (moves) and M0c (assemblies, namespaces, `WallSession` split).
+- **M1 builds ONE thin path end to end, on an Android phone, before any big block.** It de-risks at once:
+  - the data split;
+  - a new domain born in the new layout (`WallTime`);
+  - the Editor's part registry;
+  - Addressables and the voice;
+  - the device pipeline.
+- **The Lab decided every behaviour and look used here.** Nothing is explored.
 - **Read first:**
-  - `_6.0` §1-§2;
-  - `_6.0_Unity_Plan_Inputs/verdict_structure.md` §2.1, §4, §6 (the assembly graph), §8 steps 4-6;
-  - `redteam.md` §3 P3 and §4;
-  - `.clinerules` in full;
-  - the M0b record in `proj_guides/__night_diary.md` ("M0b merged"), and `proj_guides/_6.2_M0b_Move_Map/checks.md` (the relative USS path lesson: USS urls are absolute `/Assets/...`).
+  - `_6.0` §1-§9;
+  - `proj_guides/_6.3_M1_Data_Kit/README.md` and every file it names (the data split's full specification, with golden files);
+  - `proj_guides/_6.1_Editor_Index/README.md` and `EditorIndex.json`;
+  - from the Lab: `src/world/time-plan.js`, `time-control.js`, `time-card.js`, `guide/autotour.js`, and `voicebench/out/voicesets.js` (the voice line keys);
+  - `.clinerules` in full.
 
-### Build
-1. **Runtime asmdefs for the domains that exist today:**
-   - `TileStories.Services.Ui`, `TileStories.Data` (`Wall/Runtime/Data` plus an `.asmref` from every domain's `Runtime/Data`), `TileStories.Wall`, `TileStories.Find`, `TileStories.Card`;
-   - references exactly as `verdict_structure.md` §6's levels;
-   - `TileStories.Editor` and the test assemblies keep their names, fed by `.asmref` from each domain's `Editor/`, `Tests/` and `Dev/`. Test names stay identical.
-2. **Cut the real upward edges:**
-   - about 30 files, listed in `verdict_structure.md` §1 and §8 step 2;
-   - each through a registry or a typed event owned by the lower domain, never a shim;
-   - an edge the block cannot cut cleanly goes on a reasoned allow-list and is reported.
-3. **Namespaces `TileStories.<Domain>` and `TileStories.Data`:**
-   - test namespaces stay;
-   - the Time domain, when born, is `TileStories.WallTime`, never `TileStories.Time`.
-4. **The `WallSession` split** (763 lines):
-   - wall loading stays in Wall;
-   - the search index goes to Find's host;
-   - the card's settings go to Card;
-   - the demo spawners attach through a dev hook on the session's lifecycle events.
-5. **The guards, each with an allow-list that can only shrink:**
-   - `AssemblyLevelTests`: every asmdef against the level table;
-   - `RenderTargetGuardTests`: today's `UiRenderTargetGuardTests` generalised to every domain;
-   - `RulePurityTests`: `*Rule` files touch no `MonoBehaviour`, `GameObject` or `UIElements`;
-   - `DataInertTests`: `Data/` names only `Data/` and Services.
-6. **Line endings:**
-   - Some `.cs` test files were committed with CRLF. They show as modified after every checkout, because the root `.gitattributes` says `*.cs text`.
-   - Find them with `git ls-files --eol TileStories | grep -E "i/(crlf|mixed)"` (5 today: 4 in `Card/Tests/EditMode`, 1 in `PoiEditor/Tests/EditMode`).
-   - Normalise them on the branch with `git add --renormalize <paths>`. Change no content.
-   - List them in the report.
-7. **Docs:**
-   - `10-structure.md` rewritten in place: §1.2, §1.4, §1.5 and §4 with the approved rules (domain-first; views inside the domain by render target; the assemblies);
-   - the `40-testing.md` assembly line.
+### Build, in order
+0. **The device, FIRST (Thursday 3 December's session needs it; ready by Wednesday 2 December, 20:00):**
+   - a development build profile (Android, debug keystore);
+   - crash reporting on, after consent: one consent covers metrics and crash reports; a development build on the developer's device always reports (`_6.8_M2_Services_Kit/README.md`, the decisions);
+   - an on-screen frame-time read-out in development builds;
+   - a batch build script that writes a build log and a size report.
+   - **Ask's key:** a development-only settings field that keeps an Anthropic API key in the device's secure storage. It is never in the build, git or logs, and it is unused until the guide's block.
+   - **The Thursday build is the app as it is on the branch at that moment** (the LivingRoom app, whatever M1 steps are done). Write the `.apk` to `TileStories/Builds/Android/` (git-ignored; add the line if missing), and give the `adb install -r` command.
+   - The SDK is ready: Unity's Android support is installed, and `adb` is at `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb`.
+   - The build is a heavy run. Never build while a test run is going on.
+   - Report the build size and the build time, then go on with step 1.
 
+1. **The wall's documents** (the kit's 10 steps):
+   - the C# round-trip test first (does `JsonUtility` restore dropped fields in lists?);
+   - `Split` / `Assemble` with the LivingRoom split once into `Apps/LivingRoom/Data/`, matching the kit's golden files byte for byte;
+   - per-document undo, Save and live push;
+   - the developer switches leave the data and become Editor state;
+   - the bake to `StreamingAssets/<Wall>/index.json` (git-ignored);
+   - the validator's first rules.
+   - the media and effect schemas regenerated from `proj_guides/_6.8_M2_Services_Kit/` (`MediaRecord`, `MediaDocument`, the effect kinds; README "Decided by the Architect, part 2" item 10). Port no M2 rule here.
+   
+   Delete `config.json`, its committed StreamingAssets copy and `generate_config.py` **only after the round-trip and the gates are green.** The Architect commits the deletion.
+2. **WallTime is born** (`Framework/WallTime/{Runtime,Editor,Tests,Dev}`, asmdef at level L5, namespace `TileStories.WallTime`):
+   - **Start from the kit `proj_guides/_6.6_M1_WallTime_Kit/`.** It holds the Data records, 15 pure rules, `TimeState` and 59 NUnit tests, already green outside Unity. Read its README and PORT_MAP.
+   - The Architect decided its open questions as recommended:
+     - `time.schema.json` is regenerated from the records;
+     - a content's When is a list of `TimeTag`;
+     - the anniversary offer is wall data (`date_offers`);
+     - M1 keeps finding the axes by the ids "years" / "day";
+     - journeys go to Stories, Guess the year and AskTimeParse to Games, the era facet to Find; DayShowRule and GalleryOrderRule stay;
+     - the Today words and the sun phases become data in M2.
+     - the kit's `LangCell` is NOT added: use `ScopeCell` from `proj_guides/_6.8_M2_Services_Kit/Runtime/Records/ScopeCell.cs` (the same JSON), in `TileStories.Services`.
+   - its Data (the axes, stops, highlights);
+   - its Rules ported one to one from `time-plan.js`, with their EditMode tests ported from the Lab's Node tests;
+   - one `TimeState` per wall;
+   - the time control (UI Toolkit, the Lab's approved look and the global tokens);
+   - the card's time chip in Card (it reads `TimeState`).
+3. **One voiced tour step** (Addressables is not installed yet: add `com.unity.addressables` and name its version in the report):
+   - the tour's first step on the LivingRoom's reference place speaks one line from an Addressables voice pack (Ryan · Duarte, the Lab's rendered clip, keyed by its text hash);
+   - the read-along follows it.
+4. **The Editor shell's part registry:**
+   - `PoiEditor/EditorIndex.json` (moved from `proj_guides/_6.1_Editor_Index/`);
+   - one outline renderer per tab;
+   - `[EditorPart(id)]` drawers; today's sections registered as parts as they are;
+   - one new node, 3.1.x The wall's time;
+   - the EditMode test that fails a node without a drawer, or a drawer without a node;
+   - **the 300-place measurement:** ms per repaint with a synthetic wall of 300 places. If over budget, the shell's form is the Architect's decision.
 ### Tests
-- **After each step:** compile clean, then EditMode in full.
+- Each step: the feature tier.
 - **Gates:**
-  - EditMode in full with the same names as M0b's, plus the new guards;
-  - CORE green;
-  - FULL PlayMode green with identical names, minus the quarantined. It runs unattended, with memory over 3 GB.
+  - EditMode in full;
+  - CORE;
+  - FULL PlayMode unattended (memory over 3 GB);
+  - **the device check:** the app opens on the phone, the wall localises in the living room, the time control moves the years, the chip follows, and the tour step speaks. The frame time and the build size are reported.
 
 **Out:**
-- the data split (M1);
-- new domains;
-- the Editor's part registry (M1);
-- any look or behaviour change;
-- git writes beyond `git add --renormalize` and `git mv` on this branch. No commits: the Architect commits on the branch.
+- profiles and the scope bar (M2);
+- every other domain;
+- new looks;
+- paid calls;
+- git writes (the Architect commits on the branch).
+
 - **Never `git checkout` another branch or commit while Unity is open.**
 
 **Unity rules:**
@@ -90,26 +114,23 @@ GATE: Unity. Branch: `unity/m0c-assemblies` from master (after M0b is merged). T
   1. Close it with File/Exit through `execute_menu_item`. `execute_code` blocks `EditorApplication.Exit`.
   2. Relaunch it detached: `"C:\Program Files\Unity\Hub\Editor\6000.3.19f1\Editor\Unity.exe" -projectPath C:\Users\franc\Desktop\TileStories\TileStories`.
   3. Wait for `mcpforunity://editor/state`. The MCP's auto-start is on.
-- **The M0b reference names** are in `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\m0b\runs\`: `editmode_full_names.txt`, `core_playmode_names.txt` and `full_playmode_names.txt`.
+- **The M0c reference names ** are in `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\m0b\runs\`: `editmode_full_names.txt`, `core_playmode_names.txt` and `full_playmode_names.txt`.
+
+**The developer's answers:**
+- **The app:** name "TileStories", bundle id `pt.tilestories.app`.
+- **The pilot device is a Samsung tablet.** The phone layouts must hold on a tablet: the Lab's phone layout centred at its maximum width is the pilot's form, and a full tablet layout comes after the pilot. Name each screen that breaks on a tablet.
+- **The device sessions** (performance, tracking on the printed wall) are on Thursdays, grouped and short. Prepare the build and a checklist the day before, so the session interrupts the developer as little as possible.
 
 WORKER MODEL: Opus, effort High.
 
-WHAT (acceptance):
-1. **The five runtime asmdefs and the Data assembly hold the levels,** and `AssemblyLevelTests` is green.
-2. **The upward edges are cut or allow-listed with reasons.**
-3. **The namespaces are per domain.**
-4. **`WallSession` is split three ways.**
-5. **The four guards are green.**
-6. **The gates are green.**
-7. **The docs are rewritten in place.**
-8. **The CRLF files are renormalised.**
-
 Send ONE final report:
 - what each step changed;
-- the counts: asmdefs, edges cut, allow-listed edges with reasons, namespaces;
+- the device numbers: build size and time;
+- the 300-place measurement;
 - the gates with times;
 - the decisions;
 - the questions, each with a recommended option;
+- the exact list of changed and added paths;
 - one commit message.
 ## `DO THIS IN 2 MAIN STEPS: PLAN AND ACT`
 ## `STEP 1 - PLAN`
