@@ -1772,7 +1772,7 @@
          "status": "decided",
          "owner": "map",
          "part": "ap:city",
-         "help": "Passive, code over this row: Expert's street names and scale bar, Fun's big names, the filters, Calm's cut.",
+         "help": "Passive, code over this row: how much each audience is shown (content): Expert's street names (up to 8) and scale bar, Fun's few names; their type size follows the Style's scale and the visitor's text size, never the audience. The filters; Calm's cut.",
          "addedFromLog": "2.35.0"
         },
         {

@@ -428,7 +428,7 @@ Each screen's options sit inside the element they configure. On tap also defines
 | › Games · the order by audience | later · M2 |  | `ap:explore` | A Games entry; games before tours for Fun. |
 | **Today's city** | decided | `D.app.main.minimap.city` | `ap:city` | The map's second view, a screen of its own: the search's map gains On the wall · Today's city. *Note: Moved from 2.6 › Wall mini-map (P20); its switch is drawn today in `g:10m`.* |
 | › Today's city | decided | `D.app.main.minimap.city` | `ap:city` | A second view · Off. |
-| › The city bar's profiles (read only) | decided |  | `ap:city` | Passive, code over this row: Expert's street names and scale bar, Fun's big names, the filters, Calm's cut. |
+| › The city bar's profiles (read only) | decided |  | `ap:city` | Passive, code over this row: how much each audience is shown (content): Expert's street names (up to 8) and scale bar, Fun's few names; their type size follows the Style's scale and the visitor's text size, never the audience. The filters; Calm's cut. |
 | › The pins and the legend (read only) | decided |  | `ap:city` | Passive: each place's pin carries the wall's condition badge (2.4 › Condition); the legend is drawn from that scale. |
 | › Its layers → 5.2 | decided |  | `ap:city` | Reference to 5.2 › Map layer looks. |
 | › 1650 plan (read only) | decided |  | `ap:city` | Passive: the bar shows Tinoco's 1650 plan to Expert only (a fixed rule). |
