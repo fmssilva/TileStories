@@ -343,3 +343,9 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 ## M0 gate green (30 Nov, 19:32)
 - FULL PlayMode after M0: 1153 tests, 932 passed, 0 failed, 221 skipped (the 53 quarantined methods' ~200 cases + by-name measurements), 47.6 min; names identical to the baseline (1153 = 1153). TestResults copied to scratchpad m0/full/.
 - Next: M0b on branch unity/m0b-moves (the builder closes and reopens Unity itself).
+
+## M0b merged (30 Nov, 21:30)
+- master = 8aef53f (f75d47e the moves + Services/DevTools asmdefs; 8aef53f the WallTime kit, the Thursday checklist, the relative USS path lesson).
+- Gates: EditMode 2232 (2229 pass, 3 skipped, 0 fail, 3.3 min); CORE PlayMode 179 (175 pass, 4 skipped, 9.5 min); FULL PlayMode 1153 names identical to M0's, 923 pass + 9 red, 51 min. The 9 reds: About.uss ring urls were relative and broke when the sheet moved; now absolute `/Assets/Framework/Wall/Runtime/Markers/World/Rings/`; the 9 reran green (plus their fixture, 20 pass, 2 skipped).
+- The merge: `git checkout master` with Unity open restored the old tree and CRLF noise in 5 test files blocked the fast-forward. Fixed with checkout -f to the branch + `git branch -f master`; ___oliv.md kept; Unity compiles clean. New rule (memory + __AI_Architect.md): with Unity open, never checkout another branch; fast-forward with `git push . HEAD:master`.
+- Next: M0c on unity/m0c-assemblies.

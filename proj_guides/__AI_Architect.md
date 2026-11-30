@@ -79,7 +79,8 @@ domain items -> the domain guide's `## TODOs` (tagged with the step that picks t
   stay out). Any doubt (a red or unexplained test, a
   running Worker, stray files) -> do NOT commit; give the exact commands, the message and the reason.
 - **How to commit:** `git add <the block's paths>`, `git commit -m "..."`; check `git log -1`. A Unity block works on its own
-  branch and is merged into master at its gate. Pushing is the developer's (the LFS pre-push hook uploads the binaries).
+  branch; at its gate, fast-forward master from the branch with `git push . HEAD:master` (never `git checkout` another branch
+  while Unity is open: it swaps the tree under the Editor). Pushing is the developer's (the LFS pre-push hook uploads the binaries).
 - **Commit messages:** short and natural, the way a developer writes them: one line, imperative, about 50-72 characters,
   what changed for the project, no step codes or lists ("Add 3D model previews to the POI card", "Fix model framing and
   auto-spin at peek"). In the chat, name the commit by its message, not its hash.
