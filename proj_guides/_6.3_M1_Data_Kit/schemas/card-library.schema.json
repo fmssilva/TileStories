@@ -1,0 +1,218 @@
+{
+  "$defs": {
+    "BlockFieldDefault": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "value": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "BlockFieldDefault"
+    },
+    "BlockFieldValue": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "default": "",
+          "type": "string"
+        },
+        "asset_by_language": {
+          "$ref": "common.schema.json#/$defs/LangWords"
+        },
+        "flag": {
+          "default": false,
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/BlockItemData"
+          },
+          "type": "array"
+        },
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "number": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "text": {
+          "$ref": "common.schema.json#/$defs/Words"
+        },
+        "value": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "BlockFieldValue"
+    },
+    "BlockInstanceData": {
+      "additionalProperties": false,
+      "properties": {
+        "display": {
+          "default": "inline",
+          "type": "string"
+        },
+        "emphasis": {
+          "default": "normal",
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/BlockFieldValue"
+          },
+          "type": "array"
+        },
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "kind": {
+          "default": "",
+          "type": "string"
+        },
+        "variant": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "BlockInstanceData"
+    },
+    "BlockItemData": {
+      "additionalProperties": false,
+      "properties": {
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/BlockItemFieldValue"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object",
+      "x-csharp": "BlockItemData"
+    },
+    "BlockItemFieldValue": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "default": "",
+          "type": "string"
+        },
+        "asset_by_language": {
+          "$ref": "common.schema.json#/$defs/LangWords"
+        },
+        "flag": {
+          "default": false,
+          "type": "boolean"
+        },
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "number": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "text": {
+          "$ref": "common.schema.json#/$defs/Words"
+        },
+        "value": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "BlockItemFieldValue"
+    },
+    "BlockKindSetting": {
+      "additionalProperties": false,
+      "properties": {
+        "default_variant": {
+          "default": "",
+          "type": "string"
+        },
+        "details": {
+          "default": "",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "field_defaults": {
+          "items": {
+            "$ref": "#/$defs/BlockFieldDefault"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "BlockKindSetting"
+    },
+    "BlockTemplateData": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "$ref": "#/$defs/BlockInstanceData"
+        },
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "BlockTemplateData"
+    }
+  },
+  "$id": "card-library.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "card-library"
+    },
+    "version": {
+      "$ref": "common.schema.json#/$defs/Version"
+    },
+    "block_templates": {
+      "items": {
+        "$ref": "#/$defs/BlockTemplateData"
+      },
+      "type": "array",
+      "x-editor-node": "4.5",
+      "x-from": "WallConfigData.card_settings.block_templates"
+    },
+    "kinds": {
+      "items": {
+        "$ref": "#/$defs/BlockKindSetting"
+      },
+      "type": "array",
+      "x-editor-node": "4.3",
+      "x-from": "WallConfigData.card_settings.kinds"
+    }
+  },
+  "required": [
+    "format",
+    "version"
+  ],
+  "title": "Apps/<Wall>/Data/card-library.json",
+  "type": "object",
+  "x-generated": "livingroom_split.py --schemas, from the C# model; do not edit by hand"
+}

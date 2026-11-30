@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "zone.schema.json",
+  "title": "Apps/<Wall>/Data/zones/<id>.json (one zone: a section or a find)",
+  "x-status": "draft from _4.11 §3 and data.md §5; M3 writes the C# record (ZoneData) and regenerates this schema from it",
+  "x-editor-node": "3.2",
+  "x-from": "new (_4.11 §3 Wall.zones; Lab D.wall.zones, src/world/zones.js)",
+  "type": "object",
+  "required": ["format", "version", "id", "kind"],
+  "properties": {
+    "format": { "const": "zone" },
+    "version": { "$ref": "common.schema.json#/$defs/Version" },
+    "id": { "$ref": "common.schema.json#/$defs/Id", "x-equals-file-name": true },
+    "kind": { "enum": ["section", "find"] },
+    "name": { "$ref": "common.schema.json#/$defs/T" },
+    "reader": { "$ref": "common.schema.json#/$defs/T", "description": "the screen reader's words for the zone" },
+    "shape": {
+      "type": "object",
+      "properties": {
+        "type": { "enum": ["polygon", "rect", "spline"] },
+        "knots": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 } }
+      },
+      "additionalProperties": false
+    },
+    "on_wall": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/EffectUse" } },
+    "finds_detail": { "type": "object", "description": "a find's own fields (the hunt's clue, its picture): closed when M9+ builds Play" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,69 @@
+{
+  "$defs": {
+    "GlossaryEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "definition": {
+          "$ref": "common.schema.json#/$defs/Words"
+        },
+        "term": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "GlossaryEntry"
+    },
+    "SynonymGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "synonyms": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "word": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "SynonymGroup"
+    }
+  },
+  "$id": "terms.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "terms"
+    },
+    "version": {
+      "$ref": "common.schema.json#/$defs/Version"
+    },
+    "glossary": {
+      "items": {
+        "$ref": "#/$defs/GlossaryEntry"
+      },
+      "type": "array",
+      "x-editor-node": "8.2",
+      "x-from": "WallConfigData.card_settings.glossary"
+    },
+    "synonym_groups": {
+      "items": {
+        "$ref": "#/$defs/SynonymGroup"
+      },
+      "type": "array",
+      "x-editor-node": "8.2",
+      "x-from": "WallConfigData.synonym_groups"
+    }
+  },
+  "required": [
+    "format",
+    "version"
+  ],
+  "title": "Apps/<Wall>/Data/terms.json",
+  "type": "object",
+  "x-generated": "livingroom_split.py --schemas, from the C# model; do not edit by hand"
+}

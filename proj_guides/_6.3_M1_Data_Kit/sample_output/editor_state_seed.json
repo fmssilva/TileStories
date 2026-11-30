@@ -1,0 +1,33 @@
+{
+  "about": "the developer switches of the old config.json: M1's import writes them into EditorPrefs / SessionState once (EDITOR_INDEX §5.8); never wall data, never committed",
+  "card_settings.demo_card": {
+    "poi_id": "painting"
+  },
+  "demo_field": {
+    "level_counts": [
+      {
+        "count": 4,
+        "level_key": "level_1"
+      },
+      {
+        "count": 4,
+        "level_key": "level_2"
+      },
+      {
+        "count": 4,
+        "level_key": "level_3"
+      },
+      {
+        "count": 4,
+        "level_key": "level_4"
+      },
+      {
+        "count": 4,
+        "level_key": "level_5"
+      }
+    ]
+  },
+  "effect_defaults.preview": {
+    "base_poi_id": "lamp_military"
+  }
+}

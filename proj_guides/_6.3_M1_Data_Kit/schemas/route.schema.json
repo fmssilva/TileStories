@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "route.schema.json",
+  "title": "Apps/<Wall>/Data/routes/<id>.json (one route; a written route holds its stops and pages)",
+  "x-status": "draft from _4.11 §3 (Route) and data.md §5; M4-M7 (routes) writes WallRoute and regenerates this schema. RouteState is the visitor's (the save file), never here",
+  "x-editor-node": "6.1",
+  "x-from": "new (_4.11 §3 Route; Lab D.wall.routes)",
+  "type": "object",
+  "required": ["format", "version", "id"],
+  "properties": {
+    "format": { "const": "route" },
+    "version": { "$ref": "common.schema.json#/$defs/Version" },
+    "id": { "$ref": "common.schema.json#/$defs/Id", "x-equals-file-name": true },
+    "name": { "$ref": "common.schema.json#/$defs/T" },
+    "from": { "enum": ["places", "story", "mine", "topic"] },
+    "story": { "$ref": "common.schema.json#/$defs/Id", "x-ref": "story" },
+    "topics": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/Id", "x-ref": "term" } },
+    "who": { "enum": ["azu", "you"] },
+    "type": { "enum": ["list", "story"] },
+    "roles": {
+      "type": "object",
+      "description": "place id -> its role on the route",
+      "additionalProperties": { "enum": ["opens", "finale", "opens_and_ends"] }
+    },
+    "lengths": { "type": "array", "items": { "enum": ["quick", "classic", "deep"] }, "uniqueItems": true },
+    "icon": { "type": "string" },
+    "stops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["place"],
+        "properties": {
+          "place": { "$ref": "common.schema.json#/$defs/Id", "x-ref": "place" },
+          "line": { "$ref": "common.schema.json#/$defs/TA" },
+          "page": { "type": "array", "items": { "type": "object", "description": "a block, as place.schema.json BlockInstanceData" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "words": {
+      "type": "object",
+      "properties": {
+        "start": { "$ref": "common.schema.json#/$defs/TA" }, "arrive": { "$ref": "common.schema.json#/$defs/TA" },
+        "links": { "$ref": "common.schema.json#/$defs/TA" }, "end": { "$ref": "common.schema.json#/$defs/TA" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

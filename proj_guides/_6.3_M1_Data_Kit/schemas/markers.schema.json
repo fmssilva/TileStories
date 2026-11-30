@@ -1,0 +1,1081 @@
+{
+  "$defs": {
+    "BadgeCategoryEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "color_hex": {
+          "default": "",
+          "type": "string"
+        },
+        "details": {
+          "default": "",
+          "type": "string"
+        },
+        "icon_key": {
+          "default": "",
+          "type": "string"
+        },
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "label": {
+          "default": "",
+          "type": "string"
+        },
+        "search_keywords": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object",
+      "x-csharp": "BadgeCategoryEntry"
+    },
+    "BeaconDefaults": {
+      "additionalProperties": false,
+      "properties": {
+        "base_alpha": {
+          "default": 0.28,
+          "type": "number"
+        },
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "end_scale": {
+          "default": 1.8,
+          "type": "number"
+        },
+        "inner_scale": {
+          "default": 0.8,
+          "type": "number"
+        },
+        "outer_scale": {
+          "default": 0.9,
+          "type": "number"
+        },
+        "period": {
+          "default": 2.0,
+          "type": "number"
+        },
+        "size": {
+          "default": 1.2,
+          "type": "number"
+        },
+        "start_scale": {
+          "default": 1.0,
+          "type": "number"
+        },
+        "tint_color_hex": {
+          "default": "#F2CA71",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "BeaconDefaults"
+    },
+    "CategoryStyleEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "color_hex": {
+          "default": "",
+          "type": "string"
+        },
+        "details": {
+          "default": "",
+          "type": "string"
+        },
+        "icon_key": {
+          "default": "",
+          "type": "string"
+        },
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "label": {
+          "default": "",
+          "type": "string"
+        },
+        "label_by_language": {
+          "$ref": "common.schema.json#/$defs/LangWords"
+        },
+        "search_keywords": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object",
+      "x-csharp": "CategoryStyleEntry"
+    },
+    "DisplacementSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "displace_target": {
+          "default": "label_only",
+          "type": "string"
+        },
+        "displacement_algorithm": {
+          "default": "force_directed",
+          "type": "string"
+        },
+        "displacement_tiebreak": {
+          "default": "symmetric",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "leader_line_min_distance_px": {
+          "default": 15.0,
+          "type": "number"
+        },
+        "leader_line_opacity": {
+          "default": 1.0,
+          "type": "number"
+        },
+        "leader_line_style": {
+          "default": "straight",
+          "type": "string"
+        },
+        "leader_line_width": {
+          "default": 0.01,
+          "type": "number"
+        },
+        "leader_lines_enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "max_displacement_px": {
+          "default": 120.0,
+          "type": "number"
+        },
+        "overlap_threshold_px": {
+          "default": 40.0,
+          "type": "number"
+        }
+      },
+      "type": "object",
+      "x-csharp": "DisplacementSettings"
+    },
+    "EffectDefaults": {
+      "additionalProperties": false,
+      "properties": {
+        "beacon": {
+          "$ref": "#/$defs/BeaconDefaults"
+        },
+        "effects_enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "halo_disc": {
+          "$ref": "#/$defs/HaloDiscDefaults"
+        },
+        "halo_ring": {
+          "$ref": "#/$defs/HaloRingDefaults"
+        },
+        "pulse": {
+          "$ref": "#/$defs/PulseDefaults"
+        },
+        "ripple_discs": {
+          "$ref": "#/$defs/RippleDefaults"
+        },
+        "ripple_rings": {
+          "$ref": "#/$defs/RippleDefaults"
+        }
+      },
+      "type": "object",
+      "x-csharp": "EffectDefaults"
+    },
+    "EffectPreviewSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "base_poi_id": {
+          "default": "",
+          "type": "string"
+        },
+        "enabled": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "type": "object",
+      "x-csharp": "EffectPreviewSettings"
+    },
+    "FilterSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "badge_facet": {
+          "default": true,
+          "type": "boolean"
+        },
+        "category_facet": {
+          "default": true,
+          "type": "boolean"
+        },
+        "dim_alpha": {
+          "default": 0.3,
+          "type": "number"
+        },
+        "hierarchy_facet": {
+          "default": true,
+          "type": "boolean"
+        },
+        "mismatch": {
+          "default": "hide",
+          "type": "string"
+        },
+        "relax_suggestion": {
+          "default": true,
+          "type": "boolean"
+        },
+        "status_facet": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object",
+      "x-csharp": "FilterSettings"
+    },
+    "HaloDiscDefaults": {
+      "additionalProperties": false,
+      "properties": {
+        "base_alpha": {
+          "default": 0.28,
+          "type": "number"
+        },
+        "breathe_amplitude": {
+          "default": 0.15,
+          "type": "number"
+        },
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "period": {
+          "default": 2.0,
+          "type": "number"
+        },
+        "radius_scale": {
+          "default": 0.85,
+          "type": "number"
+        },
+        "size": {
+          "default": 1.2,
+          "type": "number"
+        },
+        "tint_color_hex": {
+          "default": "#F2CA71",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "HaloDiscDefaults"
+    },
+    "HaloRingDefaults": {
+      "additionalProperties": false,
+      "properties": {
+        "base_alpha": {
+          "default": 0.28,
+          "type": "number"
+        },
+        "breathe_amplitude": {
+          "default": 0.15,
+          "type": "number"
+        },
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "inner_scale": {
+          "default": 0.8,
+          "type": "number"
+        },
+        "outer_scale": {
+          "default": 0.9,
+          "type": "number"
+        },
+        "period": {
+          "default": 2.0,
+          "type": "number"
+        },
+        "size": {
+          "default": 1.2,
+          "type": "number"
+        },
+        "tint_color_hex": {
+          "default": "#F2CA71",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "HaloRingDefaults"
+    },
+    "HierarchyLevelEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "default": "",
+          "type": "string"
+        },
+        "facing_mode_override": {
+          "default": "",
+          "type": "string"
+        },
+        "halo_effect": {
+          "default": "none",
+          "type": "string"
+        },
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "label_font_key": {
+          "default": "",
+          "type": "string"
+        },
+        "label_font_size_ratio": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "label_gap_ratio": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "level_name": {
+          "default": "",
+          "type": "string"
+        },
+        "override_label_style": {
+          "default": false,
+          "type": "boolean"
+        },
+        "priority": {
+          "default": 0,
+          "type": "integer"
+        },
+        "pulse": {
+          "default": false,
+          "type": "boolean"
+        },
+        "reveal_delay_s": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "reveal_duration_s": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "ripple_effect": {
+          "default": "none",
+          "type": "string"
+        },
+        "rotate_contour": {
+          "default": false,
+          "type": "boolean"
+        },
+        "search_keywords": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "show_label": {
+          "default": false,
+          "type": "boolean"
+        },
+        "size_cm": {
+          "default": 0.0,
+          "type": "number"
+        }
+      },
+      "type": "object",
+      "x-csharp": "HierarchyLevelEntry"
+    },
+    "LodBandEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "default": "",
+          "type": "string"
+        },
+        "max_distance_m": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "max_visible_count": {
+          "default": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object",
+      "x-csharp": "LodBandEntry"
+    },
+    "LodSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "bands": {
+          "items": {
+            "$ref": "#/$defs/LodBandEntry"
+          },
+          "type": "array"
+        },
+        "cluster_band_hysteresis_enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "cluster_band_source": {
+          "default": "centroid",
+          "type": "string"
+        },
+        "cluster_dissolve_grace_cycles": {
+          "default": 3,
+          "type": "integer"
+        },
+        "cluster_icon_mode": {
+          "default": "pie_and_count",
+          "type": "string"
+        },
+        "cluster_min_count": {
+          "default": 5,
+          "type": "integer"
+        },
+        "cluster_size_ratio": {
+          "default": 1.2,
+          "type": "number"
+        },
+        "density_radius_px": {
+          "default": 40.0,
+          "type": "number"
+        },
+        "density_response_mode": {
+          "default": "hybrid",
+          "type": "string"
+        },
+        "density_safety_escalation_enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "density_safety_escalation_multiplier": {
+          "default": 2.0,
+          "type": "number"
+        },
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "evaluation_interval_s": {
+          "default": 0.2,
+          "type": "number"
+        },
+        "fov_culling_margin_deg": {
+          "default": 10.0,
+          "type": "number"
+        },
+        "frustum_culling_enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "hysteresis_margin_m": {
+          "default": 0.5,
+          "type": "number"
+        },
+        "shrink_min_factor": {
+          "default": 0.4,
+          "type": "number"
+        },
+        "shrink_start_neighbor_count": {
+          "default": 2,
+          "type": "integer"
+        },
+        "transition_fade_duration_s": {
+          "default": 0.3,
+          "type": "number"
+        }
+      },
+      "type": "object",
+      "x-csharp": "LodSettings"
+    },
+    "MinimapSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "bounds_max": {
+          "$ref": "common.schema.json#/$defs/Vector3"
+        },
+        "bounds_min": {
+          "$ref": "common.schema.json#/$defs/Vector3"
+        },
+        "bounds_mode": {
+          "default": "auto",
+          "type": "string"
+        },
+        "dot_size_px": {
+          "default": 20.0,
+          "type": "number"
+        },
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "icon_style": {
+          "default": "category_colored_dots",
+          "type": "string"
+        },
+        "projection": {
+          "default": "auto",
+          "type": "string"
+        },
+        "tap_target_px": {
+          "default": 44.0,
+          "type": "number"
+        },
+        "visibility": {
+          "default": "toggle",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "MinimapSettings"
+    },
+    "OrientationSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "badge_vertical_alignment_mode": {
+          "default": "inherit",
+          "type": "string"
+        },
+        "camera_delta_deg": {
+          "default": 0.5,
+          "type": "number"
+        },
+        "cluster_vertical_alignment_mode": {
+          "default": "inherit",
+          "type": "string"
+        },
+        "custom_up_x": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "custom_up_y": {
+          "default": 1.0,
+          "type": "number"
+        },
+        "custom_up_z": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "facing_basis": {
+          "default": "view_plane",
+          "type": "string"
+        },
+        "facing_mode": {
+          "default": "always_facing_camera",
+          "type": "string"
+        },
+        "label_vertical_alignment_mode": {
+          "default": "inherit",
+          "type": "string"
+        },
+        "up_reference": {
+          "default": "world_gravity",
+          "type": "string"
+        },
+        "update_interval_s": {
+          "default": 0.05,
+          "type": "number"
+        },
+        "update_mode": {
+          "default": "every_frame",
+          "type": "string"
+        },
+        "vertical_alignment_mode": {
+          "default": "world_up",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "OrientationSettings"
+    },
+    "OutlineLevelEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "color_hex": {
+          "default": "",
+          "type": "string"
+        },
+        "details": {
+          "default": "",
+          "type": "string"
+        },
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "label": {
+          "default": "",
+          "type": "string"
+        },
+        "line_style": {
+          "default": "",
+          "type": "string"
+        },
+        "pct": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "search_keywords": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object",
+      "x-csharp": "OutlineLevelEntry"
+    },
+    "PulseDefaults": {
+      "additionalProperties": false,
+      "properties": {
+        "amplitude": {
+          "default": 0.18,
+          "type": "number"
+        },
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "period": {
+          "default": 1.6,
+          "type": "number"
+        }
+      },
+      "type": "object",
+      "x-csharp": "PulseDefaults"
+    },
+    "ResultsSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "default_view": {
+          "default": "list",
+          "type": "string"
+        },
+        "recent_count": {
+          "default": 5,
+          "type": "integer"
+        },
+        "remember_last_view": {
+          "default": false,
+          "type": "boolean"
+        },
+        "suggestion_source": {
+          "default": "category_distribution",
+          "type": "string"
+        },
+        "suggestions_enabled": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object",
+      "x-csharp": "ResultsSettings"
+    },
+    "RippleDefaults": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "inner_alpha": {
+          "default": 0.55,
+          "type": "number"
+        },
+        "middle_alpha": {
+          "default": 0.36,
+          "type": "number"
+        },
+        "outer_alpha": {
+          "default": 0.2,
+          "type": "number"
+        },
+        "period": {
+          "default": 1.8,
+          "type": "number"
+        },
+        "stagger": {
+          "default": 0.12,
+          "type": "number"
+        },
+        "tint_color_hex": {
+          "default": "#F2CA71",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "RippleDefaults"
+    },
+    "SearchFieldDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "default": "",
+          "type": "string"
+        },
+        "filterable": {
+          "default": false,
+          "type": "boolean"
+        },
+        "forced": {
+          "default": false,
+          "type": "boolean"
+        },
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "label": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "SearchFieldDefinition"
+    },
+    "SearchSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "match_mode": {
+          "default": "all",
+          "type": "string"
+        },
+        "mode": {
+          "default": "dynamic",
+          "type": "string"
+        },
+        "no_results_filters_message": {
+          "default": "Nothing matches these filters - try removing one.",
+          "type": "string"
+        },
+        "no_results_message": {
+          "default": "No matches for \"{query}\" - try removing a filter.",
+          "type": "string"
+        },
+        "prefix_matching": {
+          "default": "all_fields",
+          "type": "string"
+        },
+        "typo_tolerance": {
+          "default": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object",
+      "x-csharp": "SearchSettings"
+    },
+    "SelectFilterSearchSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "filter": {
+          "$ref": "#/$defs/FilterSettings"
+        },
+        "minimap": {
+          "$ref": "#/$defs/MinimapSettings"
+        },
+        "results": {
+          "$ref": "#/$defs/ResultsSettings"
+        },
+        "search": {
+          "$ref": "#/$defs/SearchSettings"
+        },
+        "selection": {
+          "$ref": "#/$defs/SelectionSettings"
+        },
+        "voice": {
+          "$ref": "#/$defs/VoiceSettings"
+        }
+      },
+      "type": "object",
+      "x-csharp": "SelectFilterSearchSettings"
+    },
+    "SelectionSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "dim_alpha": {
+          "default": 0.3,
+          "type": "number"
+        },
+        "highlight_enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "zoom": {
+          "$ref": "#/$defs/ZoomOnSelectSettings"
+        }
+      },
+      "type": "object",
+      "x-csharp": "SelectionSettings"
+    },
+    "VoiceSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "type": "boolean"
+        },
+        "indicator_style": {
+          "default": "mic_text",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "VoiceSettings"
+    },
+    "ZoomOnSelectSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "factor": {
+          "default": 2.0,
+          "type": "number"
+        },
+        "min_neighbours": {
+          "default": 2,
+          "type": "integer"
+        },
+        "neighbour_radius_px": {
+          "default": 60.0,
+          "type": "number"
+        },
+        "trigger": {
+          "default": "marker",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "ZoomOnSelectSettings"
+    },
+    "ZoomSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "double_tap_move_tolerance_px": {
+          "default": 50.0,
+          "type": "number"
+        },
+        "double_tap_window_s": {
+          "default": 0.3,
+          "type": "number"
+        },
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "max_factor": {
+          "default": 4.0,
+          "type": "number"
+        },
+        "min_factor": {
+          "default": 1.0,
+          "type": "number"
+        },
+        "show_ui_buttons": {
+          "default": true,
+          "type": "boolean"
+        },
+        "tap_levels": {
+          "default": 2,
+          "type": "integer"
+        },
+        "tap_step": {
+          "default": 1.5,
+          "type": "number"
+        },
+        "transition_duration_s": {
+          "default": 0.25,
+          "type": "number"
+        }
+      },
+      "type": "object",
+      "x-csharp": "ZoomSettings"
+    }
+  },
+  "$id": "markers.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "markers"
+    },
+    "version": {
+      "$ref": "common.schema.json#/$defs/Version"
+    },
+    "badge_categories": {
+      "items": {
+        "$ref": "#/$defs/BadgeCategoryEntry"
+      },
+      "type": "array",
+      "x-editor-node": "2.4",
+      "x-from": "WallConfigData.badge_categories"
+    },
+    "badge_corner": {
+      "type": "string",
+      "x-editor-node": "2.4",
+      "x-from": "WallConfigData.badge_corner"
+    },
+    "badge_shape": {
+      "type": "string",
+      "x-editor-node": "2.4",
+      "x-from": "WallConfigData.badge_shape"
+    },
+    "badge_size_ratio": {
+      "type": "number",
+      "x-editor-node": "2.4",
+      "x-from": "WallConfigData.badge_size_ratio"
+    },
+    "category_styles": {
+      "items": {
+        "$ref": "#/$defs/CategoryStyleEntry"
+      },
+      "type": "array",
+      "x-editor-node": "2.1",
+      "x-from": "WallConfigData.category_styles"
+    },
+    "contour_spin_deg_per_s": {
+      "type": "number",
+      "x-editor-node": "2.4",
+      "x-from": "WallConfigData.contour_spin_deg_per_s"
+    },
+    "displacement_settings": {
+      "$ref": "#/$defs/DisplacementSettings",
+      "x-editor-node": "2.5",
+      "x-from": "WallConfigData.displacement_settings"
+    },
+    "effect_defaults": {
+      "$ref": "#/$defs/EffectDefaults",
+      "x-editor-node": "2.4",
+      "x-from": "WallConfigData.effect_defaults"
+    },
+    "hierarchy_levels": {
+      "items": {
+        "$ref": "#/$defs/HierarchyLevelEntry"
+      },
+      "type": "array",
+      "x-editor-node": "2.2",
+      "x-from": "WallConfigData.hierarchy_levels"
+    },
+    "icon_color_hex": {
+      "type": "string",
+      "x-editor-node": "2.4",
+      "x-from": "WallConfigData.icon_color_hex"
+    },
+    "icon_size_ratio": {
+      "type": "number",
+      "x-editor-node": "2.4",
+      "x-from": "WallConfigData.icon_size_ratio"
+    },
+    "label_font_key": {
+      "type": "string",
+      "x-editor-node": "2.3",
+      "x-from": "WallConfigData.label_font_key"
+    },
+    "label_font_library_resources_path": {
+      "type": "string",
+      "x-editor-node": "2.3",
+      "x-from": "WallConfigData.label_font_library_resources_path"
+    },
+    "label_font_size_ratio": {
+      "type": "number",
+      "x-editor-node": "2.3",
+      "x-from": "WallConfigData.label_font_size_ratio"
+    },
+    "label_gap_ratio": {
+      "type": "number",
+      "x-editor-node": "2.3",
+      "x-from": "WallConfigData.label_gap_ratio"
+    },
+    "lod_settings": {
+      "$ref": "#/$defs/LodSettings",
+      "x-editor-node": "2.5",
+      "x-from": "WallConfigData.lod_settings"
+    },
+    "marker_icon_library_resources_path": {
+      "type": "string",
+      "x-editor-node": "2.4",
+      "x-from": "WallConfigData.marker_icon_library_resources_path"
+    },
+    "marker_outline_mode": {
+      "type": "string",
+      "x-editor-node": "2.4",
+      "x-from": "WallConfigData.marker_outline_mode"
+    },
+    "marker_shape": {
+      "type": "string",
+      "x-editor-node": "2.4",
+      "x-from": "WallConfigData.marker_shape"
+    },
+    "marker_use_badge": {
+      "type": "boolean",
+      "x-editor-node": "2.4",
+      "x-from": "WallConfigData.marker_use_badge"
+    },
+    "orientation_settings": {
+      "$ref": "#/$defs/OrientationSettings",
+      "x-editor-node": "2.5",
+      "x-from": "WallConfigData.orientation_settings"
+    },
+    "outline_levels": {
+      "items": {
+        "$ref": "#/$defs/OutlineLevelEntry"
+      },
+      "type": "array",
+      "x-editor-node": "2.4",
+      "x-from": "WallConfigData.outline_levels"
+    },
+    "outline_uniform_color_hex": {
+      "type": "string",
+      "x-editor-node": "2.4",
+      "x-from": "WallConfigData.outline_uniform_color_hex"
+    },
+    "ring_size_ratio": {
+      "type": "number",
+      "x-editor-node": "2.4",
+      "x-from": "WallConfigData.ring_size_ratio"
+    },
+    "search_fields": {
+      "items": {
+        "$ref": "#/$defs/SearchFieldDefinition"
+      },
+      "type": "array",
+      "x-editor-node": "2.6",
+      "x-from": "WallConfigData.search_fields"
+    },
+    "select_filter_search": {
+      "$ref": "#/$defs/SelectFilterSearchSettings",
+      "x-editor-node": "2.6",
+      "x-from": "WallConfigData.select_filter_search"
+    },
+    "zoom_settings": {
+      "$ref": "#/$defs/ZoomSettings",
+      "x-editor-node": "2.5",
+      "x-from": "WallConfigData.zoom_settings"
+    }
+  },
+  "required": [
+    "format",
+    "version"
+  ],
+  "title": "Apps/<Wall>/Data/markers.json",
+  "type": "object",
+  "x-generated": "livingroom_split.py --schemas, from the C# model; do not edit by hand"
+}

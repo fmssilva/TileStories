@@ -1,0 +1,413 @@
+{
+  "$defs": {
+    "CardComponentSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "open_row_emphasis": {
+          "default": "nudge",
+          "type": "string"
+        },
+        "page_chrome_breadcrumb": {
+          "default": true,
+          "type": "boolean"
+        },
+        "page_chrome_prev_next": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object",
+      "x-csharp": "CardComponentSettings"
+    },
+    "CardContainerSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "audio_android_output_poll": {
+          "default": false,
+          "type": "boolean"
+        },
+        "audio_when_another_starts": {
+          "default": "switch",
+          "type": "string"
+        },
+        "blocks": {
+          "default": "open",
+          "type": "string"
+        },
+        "dismiss_on_tap_outside": {
+          "default": true,
+          "type": "boolean"
+        },
+        "full_height": {
+          "default": "top",
+          "type": "string"
+        },
+        "half_max_ratio": {
+          "default": 0.4,
+          "type": "number"
+        },
+        "keep_audio_on_close": {
+          "default": true,
+          "type": "boolean"
+        },
+        "open_stop": {
+          "default": "peek",
+          "type": "string"
+        },
+        "peek_next_card": {
+          "default": true,
+          "type": "boolean"
+        },
+        "reduce_motion": {
+          "default": false,
+          "type": "boolean"
+        },
+        "top_band": {
+          "default": "fade",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "CardContainerSettings"
+    },
+    "CardFamilySetting": {
+      "additionalProperties": false,
+      "properties": {
+        "at_end": {
+          "default": false,
+          "type": "boolean"
+        },
+        "family": {
+          "default": "",
+          "type": "string"
+        },
+        "order": {
+          "default": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object",
+      "x-csharp": "CardFamilySetting"
+    },
+    "CardLocateSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "colour": {
+          "default": "ar_teal",
+          "type": "string"
+        },
+        "float_motion": {
+          "default": true,
+          "type": "boolean"
+        },
+        "size": {
+          "default": 1.0,
+          "type": "number"
+        },
+        "style": {
+          "default": "pin_label",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "CardLocateSettings"
+    },
+    "CardNavBarItem": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "default": "",
+          "type": "string"
+        },
+        "families": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "icon": {
+          "default": "",
+          "type": "string"
+        },
+        "icon_selected": {
+          "default": "",
+          "type": "string"
+        },
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/Words"
+        },
+        "section_style": {
+          "default": "",
+          "type": "string"
+        },
+        "shown": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object",
+      "x-csharp": "CardNavBarItem"
+    },
+    "CardNavBarSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "bold_selected": {
+          "default": true,
+          "type": "boolean"
+        },
+        "chosen_icon": {
+          "default": "filled",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "fill": {
+          "default": "solid",
+          "type": "string"
+        },
+        "hide_on_scroll": {
+          "default": "never",
+          "type": "string"
+        },
+        "icon_color": {
+          "default": "group",
+          "type": "string"
+        },
+        "indicator": {
+          "default": "raised",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/CardNavBarItem"
+          },
+          "type": "array"
+        },
+        "labels": {
+          "default": "icon_and_text",
+          "type": "string"
+        },
+        "locate_button": {
+          "default": true,
+          "type": "boolean"
+        },
+        "position": {
+          "default": "bottom",
+          "type": "string"
+        },
+        "raised_depth": {
+          "default": 1.0,
+          "type": "number"
+        },
+        "selected_color": {
+          "default": "group",
+          "type": "string"
+        },
+        "shape": {
+          "default": "floating",
+          "type": "string"
+        },
+        "show": {
+          "default": "always",
+          "type": "string"
+        },
+        "sticky_action": {
+          "default": "auto",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "CardNavBarSettings"
+    },
+    "CardNavigationSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "accordion_one_open": {
+          "default": false,
+          "type": "boolean"
+        },
+        "back_button": {
+          "default": "step_down",
+          "type": "string"
+        },
+        "bar": {
+          "$ref": "#/$defs/CardNavBarSettings"
+        },
+        "block_order": {
+          "default": "end_families_last",
+          "type": "string"
+        },
+        "bottom": {
+          "default": "none",
+          "type": "string"
+        },
+        "families": {
+          "items": {
+            "$ref": "#/$defs/CardFamilySetting"
+          },
+          "type": "array"
+        },
+        "follow_scroll": {
+          "default": true,
+          "type": "boolean"
+        },
+        "group_by": {
+          "default": "family",
+          "type": "string"
+        },
+        "hide_on_scroll": {
+          "default": "down",
+          "type": "string"
+        },
+        "jump_motion": {
+          "default": "smooth",
+          "type": "string"
+        },
+        "jump_raises_to": {
+          "default": "full",
+          "type": "string"
+        },
+        "labels": {
+          "default": "icon_and_text",
+          "type": "string"
+        },
+        "layout": {
+          "default": "scroll",
+          "type": "string"
+        },
+        "max_slots": {
+          "default": 5,
+          "type": "integer"
+        },
+        "menu": {
+          "default": "none",
+          "type": "string"
+        },
+        "min_blocks": {
+          "default": 8,
+          "type": "integer"
+        },
+        "placed_model_control": {
+          "default": "chip",
+          "type": "string"
+        },
+        "show_at": {
+          "default": "half_and_full",
+          "type": "string"
+        },
+        "show_counts": {
+          "default": false,
+          "type": "boolean"
+        },
+        "top": {
+          "default": "none",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "CardNavigationSettings"
+    },
+    "CardSectionSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "colour": {
+          "default": "group",
+          "type": "string"
+        },
+        "divider": {
+          "default": "none",
+          "type": "string"
+        },
+        "divider_image": {
+          "default": "",
+          "type": "string"
+        },
+        "intensity": {
+          "default": 0.12,
+          "type": "number"
+        },
+        "motion": {
+          "default": "reveal",
+          "type": "string"
+        },
+        "replay": {
+          "default": "every_pass",
+          "type": "string"
+        },
+        "start": {
+          "default": "tiles",
+          "type": "string"
+        },
+        "tint_depth": {
+          "default": 120.0,
+          "type": "number"
+        },
+        "vary": {
+          "default": "same",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "CardSectionSettings"
+    }
+  },
+  "$id": "card.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "card"
+    },
+    "version": {
+      "$ref": "common.schema.json#/$defs/Version"
+    },
+    "components": {
+      "$ref": "#/$defs/CardComponentSettings",
+      "x-editor-node": "4.6",
+      "x-from": "WallConfigData.card_settings.components"
+    },
+    "container": {
+      "$ref": "#/$defs/CardContainerSettings",
+      "x-editor-node": "4.1",
+      "x-from": "WallConfigData.card_settings.container"
+    },
+    "default_mode": {
+      "type": "string",
+      "x-editor-node": "1.2",
+      "x-from": "WallConfigData.card_settings.default_mode"
+    },
+    "enabled": {
+      "type": "boolean",
+      "x-editor-node": "4.1",
+      "x-from": "WallConfigData.card_settings.enabled"
+    },
+    "locate": {
+      "$ref": "#/$defs/CardLocateSettings",
+      "x-editor-node": "4.6",
+      "x-from": "WallConfigData.card_settings.locate"
+    },
+    "navigation": {
+      "$ref": "#/$defs/CardNavigationSettings",
+      "x-editor-node": "4.2",
+      "x-from": "WallConfigData.card_settings.navigation"
+    },
+    "sections": {
+      "$ref": "#/$defs/CardSectionSettings",
+      "x-editor-node": "4.2",
+      "x-from": "WallConfigData.card_settings.sections"
+    }
+  },
+  "required": [
+    "format",
+    "version"
+  ],
+  "title": "Apps/<Wall>/Data/card.json",
+  "type": "object",
+  "x-generated": "livingroom_split.py --schemas, from the C# model; do not edit by hand"
+}

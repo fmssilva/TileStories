@@ -1,0 +1,186 @@
+{
+  "$defs": {},
+  "$id": "wall.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "wall"
+    },
+    "version": {
+      "$ref": "common.schema.json#/$defs/Version"
+    },
+    "budget": {
+      "type": "object",
+      "x-editor-node": "3.1.5",
+      "x-from": "new (data.md §5 (Lab D.wall.budget))",
+      "x-status": "draft"
+    },
+    "captions": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array",
+      "x-editor-node": "3.1.5",
+      "x-from": "new (_4.11 §3 caption anchors {id, name, at, place, stand})",
+      "x-status": "draft"
+    },
+    "default_media_library_resources_path": {
+      "type": "string",
+      "x-editor-node": "3.1.1",
+      "x-from": "WallConfigData.card_settings.default_media_library_resources_path"
+    },
+    "faces": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array",
+      "x-editor-node": "3.1.2",
+      "x-from": "new (_6.0 §1 the U's faces (M3))",
+      "x-status": "draft"
+    },
+    "immersal_map_id": {
+      "type": "integer",
+      "x-editor-node": "3.1.2",
+      "x-from": "WallConfigData.immersal_map_id"
+    },
+    "label_numbers": {
+      "type": "boolean",
+      "x-editor-node": "2.3",
+      "x-from": "new (_4.11 §3 D.wall.labelNumbers)",
+      "x-status": "draft"
+    },
+    "languages": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "x-editor-node": "8.1",
+      "x-from": "WallConfigData.card_settings.languages"
+    },
+    "media_resources_path": {
+      "type": "string",
+      "x-editor-node": "3.1.1",
+      "x-from": "WallConfigData.card_settings.media_resources_path"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/T",
+      "x-editor-node": "3.1.1",
+      "x-from": "new (_4.11 §3 Wall.name (supersedes wall_name in that block's migration))",
+      "x-status": "draft"
+    },
+    "picture": {
+      "$ref": "common.schema.json#/$defs/Id",
+      "x-editor-node": "3.1.1",
+      "x-from": "new (_4.11 §3 Wall.picture)",
+      "x-ref": "media",
+      "x-status": "draft"
+    },
+    "place_order": {
+      "items": {
+        "$ref": "common.schema.json#/$defs/Id"
+      },
+      "type": "array",
+      "uniqueItems": true,
+      "x-editor-node": "3.3",
+      "x-from": "new (data.md §3.5; _4.11 §3 Wall.pois order)"
+    },
+    "plane": {
+      "additionalProperties": false,
+      "properties": {
+        "cm_per_unit": {
+          "type": "number"
+        },
+        "h": {
+          "type": "number"
+        },
+        "w": {
+          "type": "number"
+        }
+      },
+      "type": "object",
+      "x-editor-node": "3.1.2",
+      "x-from": "new (_4.11 §3 Wall.plane)",
+      "x-status": "draft"
+    },
+    "rights": {
+      "type": "object",
+      "x-editor-node": "3.1.1",
+      "x-from": "new (data.md §5 rights {artwork_licence, scanning_permission})",
+      "x-status": "draft"
+    },
+    "sections_count": {
+      "minimum": 1,
+      "type": "integer",
+      "x-editor-node": "3.1",
+      "x-from": "new (_4.11 §3 Wall.sectionsN)",
+      "x-status": "draft"
+    },
+    "standing_spots": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array",
+      "x-editor-node": "3.1.3",
+      "x-from": "new (data.md §5 (Lab D.wall.spots, standM, leashM, tooCloseM))",
+      "x-status": "draft"
+    },
+    "theme": {
+      "items": {
+        "$ref": "common.schema.json#/$defs/DesignCell"
+      },
+      "type": "array",
+      "x-editor-node": "3.1.1",
+      "x-from": "new (EDITOR_INDEX §1.4 D.wall.theme.* (design cells, M2))",
+      "x-status": "draft"
+    },
+    "topic_rank": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "x-editor-node": "2.6",
+      "x-from": "new (_4.11 §3 D.wall.topicRank)",
+      "x-status": "draft"
+    },
+    "tracking": {
+      "type": "object",
+      "x-editor-node": "3.1.2",
+      "x-from": "new (data.md §5 tracking {immersal_map_ids, reference_photos, gps_unlock_m, qr})",
+      "x-status": "draft"
+    },
+    "under_river": {
+      "type": "object",
+      "x-editor-node": "3.1.5",
+      "x-from": "new (_4.11 §3 D.wall.underRiver)",
+      "x-status": "draft"
+    },
+    "wall_id": {
+      "type": "string",
+      "x-editor-node": "3.1.1",
+      "x-from": "WallConfigData.wall_id"
+    },
+    "wall_name": {
+      "type": "string",
+      "x-editor-node": "3.1.1",
+      "x-from": "WallConfigData.wall_name"
+    },
+    "zone_order": {
+      "items": {
+        "$ref": "common.schema.json#/$defs/Id"
+      },
+      "type": "array",
+      "uniqueItems": true,
+      "x-editor-node": "3.2",
+      "x-from": "new (data.md §3.5)",
+      "x-status": "draft"
+    }
+  },
+  "required": [
+    "format",
+    "version"
+  ],
+  "title": "Apps/<Wall>/Data/wall.json",
+  "type": "object",
+  "x-generated": "livingroom_split.py --schemas, from the C# model; do not edit by hand"
+}

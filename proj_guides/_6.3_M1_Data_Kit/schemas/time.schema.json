@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "time.schema.json",
+  "title": "Apps/<Wall>/Data/time.json (the wall's time: axes, stops, highlights, the loupe, the day)",
+  "x-status": "draft from _4.11 §3 (WallTime, Axis, Stop) and data.md §5; M1 (TimeState) or M4-M7 (time) writes WallTimeDefinition and regenerates this schema. TimeState is runtime only, never here",
+  "x-editor-node": "3.1.4",
+  "x-from": "new (_4.11 §3 WallTime; Lab D.wall.time, src/world/time-plan.js)",
+  "type": "object",
+  "required": ["format", "version"],
+  "properties": {
+    "format": { "const": "time" },
+    "version": { "$ref": "common.schema.json#/$defs/Version" },
+    "axes": { "type": "array", "items": { "$ref": "#/$defs/Axis" } },
+    "loupe": {
+      "type": "object",
+      "properties": { "on": { "type": "boolean" }, "stop": { "type": "string" }, "look": { "type": "string" }, "calm": { "type": "boolean" } },
+      "additionalProperties": false
+    },
+    "day_looks": { "type": "array", "items": { "type": "object" }, "description": "folds into wall-life looks if _4.11 §9 q9 is accepted" },
+    "day_sounds": { "type": "array", "items": { "type": "object" } },
+    "date_sounds": { "type": "array", "items": { "type": "object" } },
+    "time_markers": { "type": "array", "items": { "type": "object" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Axis": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "kind": { "enum": ["years", "day"] },
+        "name": { "$ref": "common.schema.json#/$defs/T" },
+        "home": { "type": "string", "description": "the id of one of this axis's stops" },
+        "scale": { "type": "string" },
+        "stops": { "type": "array", "items": { "$ref": "#/$defs/Stop" } },
+        "highlights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "span": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2 },
+              "name": { "$ref": "common.schema.json#/$defs/T" },
+              "zoom": { "type": "object", "properties": { "stops": { "type": "array", "items": { "type": "string" } }, "hours": { "type": "array", "items": { "type": "number" } } }, "additionalProperties": false }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Stop": {
+      "type": "object",
+      "required": ["id", "date"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "date": { "type": "string", "description": "\"1755\", \"c. 1700\", \"1580s\", \"today\"" },
+        "name": { "$ref": "common.schema.json#/$defs/T" },
+        "fun": { "$ref": "common.schema.json#/$defs/T" },
+        "imp": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "scene": { "$ref": "common.schema.json#/$defs/Id", "x-ref": "wall-life.scenes" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

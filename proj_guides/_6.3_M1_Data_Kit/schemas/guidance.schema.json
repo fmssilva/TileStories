@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "guidance.schema.json",
+  "title": "Apps/<Wall>/Data/guidance.json (the GuidanceCatalog: when the mascot speaks up)",
+  "x-status": "draft from data.md §5 (the Lab's D.guidance, src/guidance/catalog.js); M4-M7 (the guide) writes GuidanceCatalog and closes the items' fields",
+  "x-editor-node": "7.4",
+  "x-from": "new (Lab D.guidance)",
+  "type": "object",
+  "required": ["format", "version"],
+  "properties": {
+    "format": { "const": "guidance" },
+    "version": { "$ref": "common.schema.json#/$defs/Version" },
+    "on": { "type": "boolean" },
+    "pace": {
+      "type": "array",
+      "description": "Talkativeness's pace: cells by Audience x Depth (a row's own list, EDITOR_INDEX §1.4), key \"audience:fun|length:quick\"",
+      "items": { "type": "object", "required": ["key", "value"], "properties": { "key": { "type": "string", "pattern": "^audience:[a-z_]+\\|length:[a-z_]+$" }, "value": { "type": "number" } }, "additionalProperties": false }
+    },
+    "ratio": { "type": "object", "description": "the Mix on arrival and at the end, cells by Audience x Depth" },
+    "kinds": { "type": "array", "items": { "type": "object" }, "description": "each kind's groups; a group's At most a tour is cells by Depth" },
+    "items": {
+      "type": "array",
+      "description": "the Lab's items {id: ...} map, as a list (canonical: lists of records, never maps keyed by id)",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/Id" },
+          "says": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/TA" } },
+          "tags": { "$ref": "common.schema.json#/$defs/ShownTags" }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

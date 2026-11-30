@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "media.schema.json",
+  "title": "Apps/<Wall>/Data/media/<home>.json (the media records of one media home)",
+  "x-status": "draft from _4.11 §3 (MediaRecord) and data.md §5; M2 (media records) writes MediaRecord and regenerates this schema. The files sit in Content/Media/<home>/",
+  "x-editor-node": "5.1",
+  "x-from": "new (_4.11 §3 MediaRecord; Lab D.media, src/core/media.js); replaces card_settings.media_resources_path and the blocks' asset paths",
+  "type": "object",
+  "required": ["format", "version", "home"],
+  "properties": {
+    "format": { "const": "media" },
+    "version": { "$ref": "common.schema.json#/$defs/Version" },
+    "home": {
+      "type": "string",
+      "pattern": "^(_wall|guide|(pois|zones|routes|games)/[a-z0-9][a-z0-9_]*)$",
+      "x-equals-file-name": true,
+      "description": "the media home, equal to the file's path under media/ without .json"
+    },
+    "records": { "type": "array", "items": { "$ref": "#/$defs/MediaRecord" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "MediaRecord": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/Id" },
+        "kind": { "enum": ["picture", "video", "layers", "sprite", "model", "panorama", "voice", "music", "sound", "text", "stand", "scene"] },
+        "name": { "type": "string" },
+        "file": { "type": "string", "description": "relative to Content/Media/<home>/" },
+        "size": { "type": "integer", "minimum": 0 },
+        "role": { "type": "string" },
+        "files": { "type": "object", "description": "per target" },
+        "format": { "type": "string" },
+        "fits": { "type": "object" },
+        "source": { "type": "object", "properties": { "by": { "type": "string" }, "from": { "type": "string" }, "url": { "type": "string" } }, "additionalProperties": false },
+        "licence": { "type": "string" },
+        "credit": { "$ref": "common.schema.json#/$defs/T" },
+        "input_rights": { "type": "string" },
+        "caption": { "$ref": "common.schema.json#/$defs/T" },
+        "evidence": { "type": "object", "properties": { "kind": { "type": "string" }, "sure": { "type": "string" }, "how": { "$ref": "common.schema.json#/$defs/T" } }, "additionalProperties": false },
+        "make": { "type": "object", "x-author-only": "every key but how (prompts, costs, jobs): dropped by the bake" },
+        "lods": { "type": "array", "items": { "type": "object" } },
+        "moves": { "type": "boolean" },
+        "still": { "$ref": "common.schema.json#/$defs/Id", "x-ref": "media" },
+        "fallback": { "type": "string" },
+        "review": { "enum": ["draft", "approved"] },
+        "tier": { "enum": ["essential", "full", "showcase"] },
+        "focus": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "minItems": 2, "maxItems": 2 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

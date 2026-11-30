@@ -1,0 +1,334 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "lamp_military",
+  "badge_category": "partial_damage",
+  "card": {
+    "blocks": [
+      {
+        "fields": [
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Castle Keep"
+              },
+              {
+                "lang": "pt",
+                "value": "Torre de Menagem"
+              }
+            ]
+          },
+          {
+            "asset": "video/lisbon_square_castle_55s.mp4",
+            "key": "loop_clip"
+          },
+          {
+            "asset": "images/castle_photo_1.jpg",
+            "key": "image"
+          }
+        ],
+        "key": "block_1",
+        "kind": "header",
+        "variant": "video_loop"
+      },
+      {
+        "fields": [
+          {
+            "key": "body",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The [[keep]] was the last refuge of the garrison, built to hold even if the town fell.\n\nIts walls are thicker at the base than the height of a man."
+              },
+              {
+                "lang": "pt",
+                "value": "A [[torre de menagem|keep]] era o último refúgio da guarnição, feita para resistir mesmo que a cidade caísse.\n\nAs suas paredes são mais grossas na base do que a altura de um homem."
+              }
+            ]
+          }
+        ],
+        "key": "block_2",
+        "kind": "rich_text",
+        "variant": "plain"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Role"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Função"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Last refuge"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Último refúgio"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Walls"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Paredes"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "3 m thick"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "3 m de espessura"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "facts"
+          }
+        ],
+        "key": "block_3",
+        "kind": "quick_facts",
+        "variant": "grid_hairline"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "In pictures"
+              },
+              {
+                "lang": "pt",
+                "value": "Em imagens"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_1.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The gate from the square"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A porta vista da praça"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Placeholder picture"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Imagem provisória"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_2.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The river front"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A frente ribeirinha"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_3.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The chapel tower"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A torre da capela"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_4.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The walls at dusk"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "As muralhas ao entardecer"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Placeholder picture"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Imagem provisória"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "pictures"
+          }
+        ],
+        "key": "block_4",
+        "kind": "gallery",
+        "variant": "carousel"
+      },
+      {
+        "fields": [
+          {
+            "asset": "audio/lamp_tone.wav",
+            "key": "clip"
+          },
+          {
+            "asset": "audio/lamp_tone.vtt",
+            "key": "captions"
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "A short test tone"
+              },
+              {
+                "lang": "pt",
+                "value": "Um som de teste"
+              }
+            ]
+          }
+        ],
+        "key": "block_5",
+        "kind": "audio_guide",
+        "variant": "hero_chip"
+      },
+      {
+        "fields": [
+          {
+            "asset": "default:azulejo_detail",
+            "key": "image"
+          },
+          {
+            "key": "caption",
+            "text": [
+              {
+                "lang": "en",
+                "value": "A generated tile pattern, from the framework's own default media -- no wall picture authored yet."
+              },
+              {
+                "lang": "pt",
+                "value": "Um padrão de azulejos gerado pela framework, ainda sem imagem própria desta parede."
+              }
+            ]
+          }
+        ],
+        "key": "block_6",
+        "kind": "zoom_image",
+        "variant": "pinch"
+      }
+    ],
+    "last_block_number": 6
+  },
+  "category": "military",
+  "editor_rotation_deg": 335.6124,
+  "editor_rotation_x_deg": 345.4467,
+  "editor_rotation_z_deg": 6.49914,
+  "has_status": true,
+  "hierarchy_level_key": "level_3",
+  "name": "Castle Keep",
+  "position": {
+    "x": -0.99999994,
+    "y": -0.87,
+    "z": -3.88
+  },
+  "position_verified": true,
+  "status_level_key": "partial_damage",
+  "status_pct": 20.0,
+  "summary": "The castle's keep, the last refuge of its garrison"
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "guide.schema.json",
+  "title": "Apps/<Wall>/Data/guide.json (GuideConfig: the mascot, the voice, the ladder, the tour's defaults, Ask)",
+  "x-status": "draft from data.md §5 (the Lab's D.guide + D.agent); M1 (one voiced tour step) needs only voice.set and the tour defaults; M4-M7 (the guide) writes GuideConfig and closes the rest. A place's own guide script is in places/<id>.json (tour), never here",
+  "x-editor-node": "7.1-7.5",
+  "x-from": "new (Lab D.guide, D.agent)",
+  "type": "object",
+  "required": ["format", "version"],
+  "properties": {
+    "format": { "const": "guide" },
+    "version": { "$ref": "common.schema.json#/$defs/Version" },
+    "mascot": { "type": "object", "description": "7.1.1 who and look: the prefab's address, props; the character varies by Audience (a row's own list, EDITOR_INDEX §1.4)" },
+    "voice": {
+      "type": "object",
+      "description": "7.1.2",
+      "properties": {
+        "set": { "type": "string", "description": "the voice set id (Content/Voice/<set>/<lang>/manifest.json)" },
+        "live": { "type": "boolean" }, "device": { "type": "boolean" }, "no_rec": { "type": "string" },
+        "speed": { "type": "number", "minimum": 0.5, "maximum": 2 }, "speeds": { "type": "array", "items": { "type": "number" } },
+        "answers": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "captions": { "type": "object", "description": "7.1.3" },
+    "manner": { "type": "object", "description": "7.1.4" },
+    "gestures": { "type": "array", "items": { "type": "object" }, "description": "7.1.5" },
+    "ladder": { "type": "array", "items": { "type": "object" }, "description": "7.1.6 asking the visitor (varies by Audience)" },
+    "tour": { "type": "object", "description": "7.2 the tour's defaults and its end" },
+    "games_on_tour": { "type": "object", "description": "7.3" },
+    "ask": { "type": "object", "description": "7.5 Ask the mascot (never a key: the key is device storage in a development build, the proxy after the pilot)" }
+  },
+  "additionalProperties": false
+}

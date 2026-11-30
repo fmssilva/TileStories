@@ -1,0 +1,19 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "camera_residential",
+  "badge_category": "partial_damage",
+  "category": "residential",
+  "has_status": true,
+  "hierarchy_level_key": "level_4",
+  "name": "Madragoa",
+  "position": {
+    "x": -1.9300001,
+    "y": 1.02,
+    "z": 2.23
+  },
+  "position_verified": true,
+  "status_level_key": "partial_damage",
+  "status_pct": 20.0,
+  "summary": "A quiet riverside quarter once home to fishwives"
+}

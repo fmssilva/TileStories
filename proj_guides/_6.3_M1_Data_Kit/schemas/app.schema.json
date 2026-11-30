@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "app.schema.json",
+  "title": "Apps/<Wall>/Data/app/<file>.json (the App tab's files, while one app is one wall)",
+  "x-status": "draft from data.md §4-§5; one family with seven files, each selected by its format. M2 (services and the app shell) writes the records and closes each object",
+  "x-editor-node": "1.1-1.8",
+  "type": "object",
+  "required": ["format", "version"],
+  "properties": {
+    "format": { "enum": ["app.profiles", "app.screens", "app.components", "app.sound", "app.policy", "app.every-wall", "app.feedback"] },
+    "version": { "$ref": "common.schema.json#/$defs/Version" }
+  },
+  "oneOf": [
+    {
+      "x-file": "app/profiles.json", "x-editor-node": "1.1",
+      "properties": {
+        "format": { "const": "app.profiles" }, "version": {},
+        "audiences": { "type": "array", "items": { "type": "object", "required": ["id"], "properties": { "id": { "$ref": "common.schema.json#/$defs/Id" } } }, "description": "the Audience dimension's options (expert, fun): their order is the cells' order" },
+        "depths": { "type": "array", "items": { "type": "object", "required": ["id"], "properties": { "id": { "$ref": "common.schema.json#/$defs/Id" } } }, "description": "Quick, Normal (key classic), Deep" },
+        "depth": { "type": "object" }, "default_audience": { "type": "string" }, "default_length": { "type": "string" }, "you": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    {
+      "x-file": "app/screens.json", "x-editor-node": "1.3",
+      "properties": {
+        "format": { "const": "app.screens" }, "version": {},
+        "start": { "type": "object" }, "onboarding": { "type": "object" }, "welcome": { "type": "object" }, "main": { "type": "object" },
+        "explore": { "type": "object" }, "settings": { "type": "object" }, "on_tap": { "type": "object" }, "pointing": { "type": "object" },
+        "capture": { "type": "object" }, "album": { "type": "object" }, "what_next": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    {
+      "x-file": "app/components.json", "x-editor-node": "1.2",
+      "properties": { "format": { "const": "app.components" }, "version": {}, "theme": { "type": "object", "description": "the app's closed choices: design cells (Style x Mode)" }, "components": { "type": "object" }, "motion": { "type": "object" } },
+      "additionalProperties": false
+    },
+    {
+      "x-file": "app/sound.json", "x-editor-node": "1.4",
+      "properties": { "format": { "const": "app.sound" }, "version": {}, "cues": { "type": "object" }, "haptics": { "type": "object" }, "mix": { "type": "object" } },
+      "additionalProperties": false
+    },
+    {
+      "x-file": "app/policy.json", "x-editor-node": "1.5",
+      "properties": { "format": { "const": "app.policy" }, "version": {}, "effect_policy": { "type": "object" }, "comfort": { "type": "object" }, "policy": { "type": "object" }, "pack_budgets": { "type": "object" }, "wifi_rule": { "type": "object" } },
+      "additionalProperties": false
+    },
+    {
+      "x-file": "app/every-wall.json", "x-editor-node": "1.6",
+      "properties": { "format": { "const": "app.every-wall" }, "version": {}, "uses": { "type": "array", "items": { "type": "object" } }, "routes": { "type": "array", "items": { "type": "object" } } },
+      "additionalProperties": false
+    },
+    {
+      "x-file": "app/feedback.json", "x-editor-node": "1.7",
+      "properties": {
+        "format": { "const": "app.feedback" }, "version": {},
+        "endpoint_name": { "type": "string", "description": "the form service's name; its key is in the build settings, never here" },
+        "content": { "type": "boolean" }, "ask": { "enum": ["any", "route", "never"] }, "study": { "type": "boolean" },
+        "sus": { "type": "boolean" }, "ueqs": { "type": "boolean" }, "metrics": { "type": "boolean" },
+        "experiments": { "type": "array", "items": { "type": "object", "required": ["id"], "properties": { "id": { "$ref": "common.schema.json#/$defs/Id" }, "what": { "enum": ["presence", "length", "style"] }, "on": { "type": "boolean" } }, "additionalProperties": false } }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "Shared definitions of every Apps/<Wall>/Data family",
+  "description": "Hand-written. The header, ids, references and the cells (Lab src/core/scope.js; EDITOR_INDEX.md §1.4). Every family schema refers here.",
+  "$defs": {
+    "Version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Each family is versioned on its own. For the families M1 splits out of config.json (wall, markers, card, card-library, terms, words, place): 1 = today's model shapes, regrouped; 2 = their localized lists as cells (Words, LangWords). A family born later starts at 1 in its own shape, with cells from the start. A file newer than the Editor knows is refused; an older one is migrated at load (Editor only, undo_and_io.md §4)."
+    },
+    "Header": {
+      "type": "object",
+      "required": ["format", "version"],
+      "properties": {
+        "format": { "type": "string", "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)?$" },
+        "version": { "$ref": "#/$defs/Version" }
+      }
+    },
+    "Id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_]*$",
+      "description": "A lowercase slug, unique within its kind in the wall, set at creation, never renamed, never reused. An item's id equals its file name (x-equals-file-name): the validator checks it, JSON Schema cannot."
+    },
+    "NestedKey": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*_[0-9]+$",
+      "description": "A generated key unique within its parent (block_N, category_N, group_N), never shown, never reused (TaxonomyRowKeys). Seen from outside it is path-qualified: <place id>/<key>."
+    },
+    "Ref": {
+      "type": "string",
+      "pattern": "^(media|place|zone|story|route|game|moment|term|question|use|scene|stop):[a-z0-9_]+(/[a-z0-9_]+)?$",
+      "description": "A typed reference, for a field that can name several kinds: media:<id>, place:<id>, stop:<axis>/<stop>, ... A field of one kind holds the bare Id and declares its kind in x-ref."
+    },
+    "Lang": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}$",
+      "description": "A language code of the wall (wall.json languages; 8.1 Languages)."
+    },
+    "LocalizedEntry": {
+      "type": "object",
+      "description": "Version 1: one language's text (CardConfigData.cs LocalizedEntry). Defaults dropped, so an empty value has no value key.",
+      "properties": {
+        "lang": { "$ref": "#/$defs/Lang" },
+        "value": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "WordCell": {
+      "type": "object",
+      "description": "Version 2: one cell of a CONTENT word (scope.js SCOPE_KINDS.words = Language x Audience). The key is the options alone, in the fixed dimension order, joined by |: \"en|fun\". An empty cell is absent (it shows nothing: scope.js pv).",
+      "required": ["key", "value"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z]{2,3}\\|[a-z][a-z0-9_]*$" },
+        "value": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "LangCell": {
+      "type": "object",
+      "description": "Version 2: one cell of a Language-only value (scope.js SCOPE_KINDS.ui: interface words; also a per-language asset and a category's label): key \"en\".",
+      "required": ["key", "value"],
+      "properties": {
+        "key": { "$ref": "#/$defs/Lang" },
+        "value": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "DesignCell": {
+      "type": "object",
+      "description": "Not written before M2 (ProfileValues): one cell of a DESIGN field (scope.js SCOPE_KINDS.design = Style x Mode), key \"style:premium|mode:light\". An empty design cell shows the style's own value.",
+      "required": ["key", "value"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^style:[a-z_]+\\|mode:[a-z_]+$" },
+        "value": {}
+      },
+      "additionalProperties": false
+    },
+    "Words": {
+      "description": "A content word (Language x Audience). Version 1: [LocalizedEntry]; version 2: [WordCell].",
+      "x-kind": "words",
+      "anyOf": [
+        { "type": "array", "items": { "$ref": "#/$defs/LocalizedEntry" } },
+        { "type": "array", "items": { "$ref": "#/$defs/WordCell" } }
+      ]
+    },
+    "LangWords": {
+      "description": "A Language-only value. Version 1: [LocalizedEntry]; version 2: [LangCell].",
+      "x-kind": "lang",
+      "anyOf": [
+        { "type": "array", "items": { "$ref": "#/$defs/LocalizedEntry" } },
+        { "type": "array", "items": { "$ref": "#/$defs/LangCell" } }
+      ]
+    },
+    "T": {
+      "description": "A word in every language (the new families' T, _4.11 §3): written as LangWords.",
+      "$ref": "#/$defs/LangWords"
+    },
+    "TA": {
+      "description": "A word per language and audience (the new families' TAud, _4.11 §3): written as Words.",
+      "$ref": "#/$defs/Words"
+    },
+    "ShownTags": {
+      "type": "object",
+      "description": "What shows (EDITOR_INDEX §1.4 'the tags'; scope.js scopeShown): never a cell. No tags = every Depth and every audience. Built with ProfileValues (M2).",
+      "properties": {
+        "imp": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "more": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "len": { "const": "none" },
+        "aud": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "interests": { "type": "array", "items": { "$ref": "#/$defs/Id" }, "uniqueItems": true }
+      },
+      "additionalProperties": false
+    },
+    "Vector3": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "LatLon": {
+      "type": "object",
+      "required": ["lat", "lon"],
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 }
+      },
+      "additionalProperties": false
+    },
+    "EffectUse": {
+      "type": "object",
+      "description": "An On-the-wall use (_4.11 §3 EffectUse): a look applied at a place, a zone or the wall.",
+      "required": ["id"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "name": { "type": "string" },
+        "look": { "$ref": "#/$defs/Id", "x-ref": "wall-life.looks" },
+        "intensity": { "type": "number" },
+        "media": { "$ref": "#/$defs/Id", "x-ref": "media" },
+        "placement": { "type": "object", "properties": { "anchor": { "type": "string" }, "block": { "type": "string" } }, "additionalProperties": false },
+        "cue": { "enum": ["button", "tour_step", "time"] },
+        "when": { "type": "string", "description": "A TimeTag: stop:<axis>/<stop> or a date" },
+        "points": { "type": "array", "items": { "type": "object" } }
+      },
+      "additionalProperties": false
+    }
+  }
+}

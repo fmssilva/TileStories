@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "story.schema.json",
+  "title": "Apps/<Wall>/Data/stories/<id>.json (one story and its beats)",
+  "x-status": "draft from _4.11 §3 (Story, Beat) and data.md §5; M4-M7 (stories) writes StoryDefinition and regenerates this schema",
+  "x-editor-node": "6.4",
+  "x-from": "new (_4.11 §3 Story; Lab D.wall.stories, src/world/story-plan.js)",
+  "type": "object",
+  "required": ["format", "version", "id"],
+  "properties": {
+    "format": { "const": "story" },
+    "version": { "$ref": "common.schema.json#/$defs/Version" },
+    "id": { "$ref": "common.schema.json#/$defs/Id", "x-equals-file-name": true },
+    "name": { "$ref": "common.schema.json#/$defs/T" },
+    "kind": { "enum": ["history", "legend", "curiosity", "imagined"] },
+    "sure": { "enum": ["high", "medium", "low"] },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": { "by": { "type": "string" }, "title": { "$ref": "common.schema.json#/$defs/T" }, "url": { "type": "string" } },
+        "additionalProperties": false
+      }
+    },
+    "hook": { "$ref": "common.schema.json#/$defs/TA" },
+    "teller": { "enum": ["guide", "cameo"] },
+    "beats": { "type": "array", "items": { "$ref": "#/$defs/Beat" } },
+    "end": {
+      "type": "object",
+      "properties": { "kind": { "type": "string" }, "line": { "$ref": "common.schema.json#/$defs/TA" }, "answer": { "type": "string" }, "offer": { "type": "string" } },
+      "additionalProperties": false
+    },
+    "tease": { "$ref": "common.schema.json#/$defs/TA" },
+    "gist": { "$ref": "common.schema.json#/$defs/TA" },
+    "callback": { "$ref": "common.schema.json#/$defs/TA" },
+    "tags": { "$ref": "common.schema.json#/$defs/ShownTags" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Beat": {
+      "type": "object",
+      "required": ["key"],
+      "properties": {
+        "key": { "$ref": "common.schema.json#/$defs/NestedKey" },
+        "line": { "$ref": "common.schema.json#/$defs/TA" },
+        "after_s": { "type": "number", "minimum": 0 },
+        "when": {
+          "type": "object",
+          "properties": { "axis": { "type": "string" }, "stop": { "type": "string" }, "act": { "type": "string" }, "zoom": { "type": "string" } },
+          "additionalProperties": false
+        },
+        "where": {
+          "type": "object",
+          "description": "exactly one of: a part, a frame (cm), a today spot, a use, a region, a place",
+          "properties": {
+            "part": { "type": "string" }, "frame": { "type": "array", "items": { "type": "number" } }, "spot": { "type": "string" },
+            "use": { "type": "string" }, "region": { "type": "string" }, "place": { "$ref": "common.schema.json#/$defs/Id", "x-ref": "place" }
+          },
+          "additionalProperties": false
+        },
+        "what": {
+          "type": "object",
+          "properties": {
+            "media": { "$ref": "common.schema.json#/$defs/Id", "x-ref": "media" },
+            "effect": { "type": "string", "x-ref": "use" },
+            "question": { "$ref": "common.schema.json#/$defs/Id", "x-ref": "question" }
+          },
+          "additionalProperties": false
+        },
+        "act": { "type": "string", "x-ref": "moment" },
+        "disputed": { "type": "boolean" },
+        "find": { "type": "string" },
+        "len": { "type": "number" },
+        "tags": { "$ref": "common.schema.json#/$defs/ShownTags" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1999,7 +1999,7 @@ Each TODO line of the Lab's `tree.js` with the round it named (rounds that will 
 - **One `ProfileValues` service** (plain C#): a cell table per declared field, `Get(field, options)` and `Set(field, value, fill)`.
 - It sits over a **`ScopeDimensions` asset**: the five dimensions, each pointing at its options' owner (the ThemeAsset's styles and modes, the wall's languages, AudienceSettings, TimeSettings).
 - **The field declarations** are an attribute on the config field, by kind (design, words, ui, or a list of dimensions).
-- **Storage:** serialized as `{key, value}` lists. **Words:** Unity Localization's content table keyed by locale and audience. **The tags:** a `ShownTags` struct {Importance, MoreImportance, Never, Audiences, Interests} on `BlockInstanceData`, `StoryRow`, `GuideStep` and the POI, read by `ShownRule.IsShown` and `ImportanceRule`.
+- **Storage:** serialized as `{key, value}` lists. **Words:** content words (cards, stories, tours) stay inline with their owner as Language x Audience cells in the wall's files; only interface words go to Unity Localization's String Tables (`_6.0` section 3). **The tags:** a `ShownTags` struct {Importance, MoreImportance, Never, Audiences, Interests} on `BlockInstanceData`, `StoryRow`, `GuideStep` and the POI, read by `ShownRule.IsShown` and `ImportanceRule`.
 - **The scope bar** is a toolbar on the POI Editor window. Its preferences are in EditorPrefs; the scope itself is in SessionState, never saved with the wall. The tint is a tinted background rect (IMGUI).
 - **Undo** keeps Unity's own mechanism: the JSON-snapshot history (`ConfigHistory`, `DrawConfigMutationScope`), per document, with the live push to Play Mode. The step's label names the field and the options.
 

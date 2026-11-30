@@ -1,0 +1,20 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "lamp_infrastructure",
+  "badge_category": "unknown_damage",
+  "category": "infrastructure",
+  "has_status": true,
+  "hierarchy_level_key": "level_5",
+  "name": "Tram 28",
+  "position": {
+    "x": -0.6999999,
+    "y": -0.87,
+    "z": -4.18
+  },
+  "position_verified": true,
+  "status_level_key": "unknown",
+  "status_pct": 100.0,
+  "status_unknown": true,
+  "summary": "The yellow tram that climbs the castle hill"
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "experiences.schema.json",
+  "title": "Apps/<Wall>/Data/experiences.json (the shared rules, medals, the month's challenge, the experience lists' order)",
+  "x-status": "draft from _4.11 §3 and data.md §5; each rule object is closed by the block that builds it (routes M4-M7, play M9+)",
+  "x-editor-node": "6.0",
+  "x-from": "new (Lab D.wall.routeRules, routeThemes, storyRules, gameRules, suggest, offers, medals, challenge)",
+  "type": "object",
+  "required": ["format", "version"],
+  "properties": {
+    "format": { "const": "experiences" },
+    "version": { "$ref": "common.schema.json#/$defs/Version" },
+    "route_rules": { "type": "object" },
+    "route_themes": { "type": "array", "items": { "type": "object" } },
+    "story_rules": { "type": "object" },
+    "game_rules": { "type": "object" },
+    "suggest": { "type": "object" },
+    "offers": { "type": "array", "items": { "type": "object" }, "description": "moves to guide.json if Azu's offers land in 7.4 (EditorIndex clean-up)" },
+    "medals": { "type": "array", "items": { "type": "object", "required": ["id"], "properties": { "id": { "$ref": "common.schema.json#/$defs/Id" }, "name": { "$ref": "common.schema.json#/$defs/TA" } } } },
+    "challenge": {
+      "type": "object",
+      "properties": {
+        "on": { "type": "boolean" }, "id": { "$ref": "common.schema.json#/$defs/Id" }, "name": { "$ref": "common.schema.json#/$defs/T" },
+        "goal": { "type": "object", "properties": { "kind": { "enum": ["finds", "places"] }, "n": { "type": "integer", "minimum": 1 } }, "additionalProperties": false },
+        "from": { "type": "string" }, "to": { "type": "string" }, "prize": { "$ref": "common.schema.json#/$defs/T" }
+      },
+      "additionalProperties": false
+    },
+    "order": {
+      "type": "object",
+      "description": "the experience lists' order (order is data at the list's owner); a file missing from its list is a validator finding",
+      "properties": {
+        "routes": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/Id" }, "uniqueItems": true },
+        "stories": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/Id" }, "uniqueItems": true },
+        "games": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/Id" }, "uniqueItems": true },
+        "moments": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/Id" }, "uniqueItems": true }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

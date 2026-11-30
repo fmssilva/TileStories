@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "wall-life.schema.json",
+  "title": "Apps/<Wall>/Data/wall-life.json (the media looks, the wall's own On-the-wall uses, the wall scenes)",
+  "x-status": "draft from _4.11 §3 (EffectUse) and data.md §5; M3 (Wall Life) writes EffectDefinition / WallScene and regenerates this schema. Timelines are assets in Content/Scenes",
+  "x-editor-node": "5.2, 3.1.5",
+  "x-from": "new (Lab D.wall.scenes, D.wall.onWall, D.effects.looks; src/world/wall-moments.js, src/core/effects.js)",
+  "type": "object",
+  "required": ["format", "version"],
+  "properties": {
+    "format": { "const": "wall-life" },
+    "version": { "$ref": "common.schema.json#/$defs/Version" },
+    "looks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/Id" }, "kind": { "type": "string" }, "params": { "type": "object" },
+          "calm": { "type": "object" }, "reduced": { "type": "object" }, "still": { "type": "string" }, "cost": { "type": "number", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "uses": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/EffectUse" } },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/Id" }, "name": { "$ref": "common.schema.json#/$defs/T" },
+          "timeline": { "type": "string", "description": "the Content/Scenes asset's path or address" },
+          "stills": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

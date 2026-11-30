@@ -1,0 +1,17 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "painting_religious",
+  "badge_category": "intact",
+  "category": "religious",
+  "has_status": true,
+  "hierarchy_level_key": "level_2",
+  "name": "Igreja da Conceição Velha",
+  "position": {
+    "x": -2.0,
+    "z": -0.3
+  },
+  "position_verified": true,
+  "status_level_key": "intact",
+  "summary": "Rebuilt after 1755; its Manueline doorway survived"
+}

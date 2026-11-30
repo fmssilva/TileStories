@@ -1,0 +1,19 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "dev_disp_eq_eco",
+  "badge_category": "destroyed",
+  "category": "economic",
+  "has_status": true,
+  "hierarchy_level_key": "level_3",
+  "name": "Dev Disp Eq Eco",
+  "position": {
+    "x": 0.5,
+    "y": -0.5,
+    "z": -3.0
+  },
+  "position_verified": true,
+  "status_level_key": "destroyed",
+  "status_pct": 100.0,
+  "summary": "dev_disp_eq_eco"
+}

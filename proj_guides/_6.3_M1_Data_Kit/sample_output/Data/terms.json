@@ -1,0 +1,45 @@
+{
+  "format": "terms",
+  "version": 1,
+  "glossary": [
+    {
+      "definition": [
+        {
+          "lang": "en",
+          "value": "The strongest tower of a castle, its last refuge."
+        },
+        {
+          "lang": "pt",
+          "value": "A torre mais forte de um castelo, o seu último refúgio."
+        }
+      ],
+      "term": "keep"
+    },
+    {
+      "definition": [
+        {
+          "lang": "en",
+          "value": "The wall that joins the towers of a castle."
+        },
+        {
+          "lang": "pt",
+          "value": "A muralha que liga as torres de um castelo."
+        }
+      ],
+      "term": "curtain wall"
+    },
+    {
+      "definition": [
+        {
+          "lang": "en",
+          "value": "A fortified outwork that guards a gate."
+        },
+        {
+          "lang": "pt",
+          "value": "Uma defesa avançada que protege uma porta."
+        }
+      ],
+      "term": "barbican"
+    }
+  ]
+}

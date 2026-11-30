@@ -1,0 +1,19 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "dev_disp_eq_mil",
+  "badge_category": "partial_damage",
+  "category": "military",
+  "has_status": true,
+  "hierarchy_level_key": "level_3",
+  "name": "Dev Disp Eq Mil",
+  "position": {
+    "x": 0.5,
+    "y": -0.5,
+    "z": -3.0
+  },
+  "position_verified": true,
+  "status_level_key": "partial_damage",
+  "status_pct": 20.0,
+  "summary": "dev_disp_eq_mil"
+}

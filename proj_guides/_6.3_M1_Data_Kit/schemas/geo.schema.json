@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "geo.schema.json",
+  "title": "Apps/<Wall>/Data/geo.json (the georeference and the map layers' settings)",
+  "x-status": "draft from _4.11 §3 (Georeference) and data.md §5; M4-M7 (the map) writes WallGeoreference and regenerates this schema. The baked layers are MapLayerAsset files in Content/MapLayers",
+  "x-editor-node": "3.1.2",
+  "x-from": "new (_4.11 §3 Georeference; Lab D.wall.geo)",
+  "type": "object",
+  "required": ["format", "version"],
+  "properties": {
+    "format": { "const": "geo" },
+    "version": { "$ref": "common.schema.json#/$defs/Version" },
+    "map_id": { "type": "integer", "description": "the Immersal map this georeference is fitted to" },
+    "aligned": { "type": "boolean" },
+    "site": {
+      "type": "object",
+      "properties": {
+        "lat": { "type": "number" }, "lon": { "type": "number" }, "facing_deg": { "type": "number", "minimum": 0, "maximum": 360 },
+        "verified": { "type": "boolean" }, "name": { "$ref": "common.schema.json#/$defs/T" }
+      },
+      "additionalProperties": false
+    },
+    "shore": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 } },
+    "terrain": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 } },
+    "points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "wall": { "type": "object", "properties": { "x": { "type": "number" }, "y": { "type": "number" } }, "additionalProperties": false },
+          "map": { "type": "object", "properties": { "lat": { "type": "number" }, "lon": { "type": "number" }, "z": { "type": "number" } }, "additionalProperties": false },
+          "source": { "type": "string" },
+          "state": { "enum": ["confirmed", "off"] },
+          "weight": { "type": "number", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sections": { "type": "array", "items": { "type": "object" }, "description": "the camera's sections (the along-river fit)" },
+    "warp": { "type": "object", "description": "the smooth correction" },
+    "fit": { "type": "object", "description": "derived (passive: median, worst): written by the Editor, read only", "readOnly": true },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": { "id": { "$ref": "common.schema.json#/$defs/Id" }, "kind": { "type": "string" }, "on": { "type": "boolean" }, "source": { "type": "string" }, "style": { "type": "object" } },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

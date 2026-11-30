@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "moment.schema.json",
+  "title": "Apps/<Wall>/Data/moments/<id>.json (one moment: a show or a journey)",
+  "x-status": "draft from _4.11 §3 (Moment) and data.md §5; M4-M7 (stories and moments) writes WallMomentDefinition and regenerates this schema. The acts themselves are Timeline assets in Content/Scenes",
+  "x-editor-node": "6.3",
+  "x-from": "new (_4.11 §3 Moment; Lab D.wall.moments)",
+  "type": "object",
+  "required": ["format", "version", "id", "kind"],
+  "properties": {
+    "format": { "const": "moment" },
+    "version": { "$ref": "common.schema.json#/$defs/Version" },
+    "id": { "$ref": "common.schema.json#/$defs/Id", "x-equals-file-name": true },
+    "kind": { "enum": ["show", "journey"] },
+    "name": { "$ref": "common.schema.json#/$defs/T" },
+    "along": { "enum": ["years", "day"] },
+    "scene": { "$ref": "common.schema.json#/$defs/Id", "x-ref": "wall-life.scenes" },
+    "axis": { "type": "string", "x-ref": "time.axes" },
+    "len": { "type": "object", "properties": { "quick": { "type": "number" }, "classic": { "type": "number" }, "deep": { "type": "number" } }, "additionalProperties": false },
+    "base_s": { "type": "number", "minimum": 0 },
+    "parts": {
+      "type": "array",
+      "items": { "type": "object", "properties": { "use": { "type": "string", "x-ref": "use" }, "at_s": { "type": "number", "minimum": 0 } }, "additionalProperties": false }
+    },
+    "stops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": { "act": { "type": "string" }, "stop": { "type": "string" }, "seconds": { "type": "number" }, "line": { "$ref": "common.schema.json#/$defs/TA" } },
+        "additionalProperties": false
+      }
+    },
+    "stills": {
+      "type": "array",
+      "items": { "type": "object", "properties": { "key": { "type": "string" }, "name": { "$ref": "common.schema.json#/$defs/T" }, "uses": { "type": "array", "items": { "type": "string" } } }, "additionalProperties": false }
+    },
+    "words": { "type": "object", "properties": { "offer": { "$ref": "common.schema.json#/$defs/TA" }, "end": { "$ref": "common.schema.json#/$defs/TA" }, "beat": { "$ref": "common.schema.json#/$defs/TA" } }, "additionalProperties": false },
+    "finale": { "type": "string" },
+    "watch": { "enum": ["wall", "film", "ask"] }
+  },
+  "additionalProperties": false
+}

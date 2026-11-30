@@ -1,0 +1,44 @@
+{
+  "$defs": {
+    "CardStringEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "text": {
+          "$ref": "common.schema.json#/$defs/LangWords"
+        }
+      },
+      "type": "object",
+      "x-csharp": "CardStringEntry"
+    }
+  },
+  "$id": "words.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "words"
+    },
+    "version": {
+      "$ref": "common.schema.json#/$defs/Version"
+    },
+    "strings": {
+      "items": {
+        "$ref": "#/$defs/CardStringEntry"
+      },
+      "type": "array",
+      "x-editor-node": "4.6",
+      "x-from": "WallConfigData.card_settings.strings"
+    }
+  },
+  "required": [
+    "format",
+    "version"
+  ],
+  "title": "Apps/<Wall>/Data/words/card.json",
+  "type": "object",
+  "x-generated": "livingroom_split.py --schemas, from the C# model; do not edit by hand"
+}

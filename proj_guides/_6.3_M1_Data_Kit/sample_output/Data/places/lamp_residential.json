@@ -1,0 +1,223 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "lamp_residential",
+  "badge_category": "partial_damage",
+  "card": {
+    "blocks": [
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The houses on the slope"
+              },
+              {
+                "lang": "pt",
+                "value": "As casas da encosta"
+              }
+            ]
+          },
+          {
+            "key": "body",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Below the walls the town climbs the slope in steps: small houses with tiled roofs, each one a little higher than the last."
+              },
+              {
+                "lang": "pt",
+                "value": "Por baixo das muralhas, a cidade sobe a encosta em degraus: casas pequenas de telhado de telha, cada uma um pouco mais alta do que a anterior."
+              }
+            ]
+          }
+        ],
+        "key": "block_2",
+        "kind": "rich_text",
+        "variant": "plain"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Some of the houses still use the original water cistern in the cellar."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Algumas casas ainda usam a cisterna original da cave."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "facts"
+          }
+        ],
+        "key": "block_3",
+        "kind": "fun_fact",
+        "variant": "flip"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "On film"
+              },
+              {
+                "lang": "pt",
+                "value": "Em vídeo"
+              }
+            ]
+          },
+          {
+            "asset": "video/lisbon_square_castle_55s.mp4",
+            "key": "clip"
+          },
+          {
+            "asset": "images/castle_photo_2.jpg",
+            "key": "poster"
+          },
+          {
+            "asset": "video/lisbon_square_castle_55s.vtt",
+            "asset_by_language": [
+              {
+                "lang": "pt",
+                "value": "video/lisbon_square_castle_55s_pt.vtt"
+              }
+            ],
+            "key": "captions"
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The castle on film"
+              },
+              {
+                "lang": "pt",
+                "value": "O castelo em vídeo"
+              }
+            ]
+          }
+        ],
+        "key": "block_4",
+        "kind": "video",
+        "variant": "inline"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Tiles in motion"
+              },
+              {
+                "lang": "pt",
+                "value": "Azulejos em movimento"
+              }
+            ]
+          },
+          {
+            "asset": "default:tile_pattern",
+            "key": "clip"
+          },
+          {
+            "key": "poster"
+          },
+          {
+            "key": "captions"
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "A tile pattern in motion"
+              },
+              {
+                "lang": "pt",
+                "value": "Um padrão de azulejos em movimento"
+              }
+            ]
+          }
+        ],
+        "key": "block_7",
+        "kind": "video",
+        "variant": "inline"
+      },
+      {
+        "fields": [
+          {
+            "asset": "default:azulejo_arch",
+            "key": "model"
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The stone arch"
+              },
+              {
+                "lang": "pt",
+                "value": "O arco de pedra"
+              }
+            ]
+          }
+        ],
+        "key": "block_5",
+        "kind": "model_3d",
+        "variant": "turntable"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Contents"
+              },
+              {
+                "lang": "pt",
+                "value": "Índice"
+              }
+            ]
+          }
+        ],
+        "key": "block_9",
+        "kind": "nav_contents"
+      }
+    ],
+    "last_block_number": 10
+  },
+  "category": "residential",
+  "has_status": true,
+  "hierarchy_level_key": "level_4",
+  "name": "Alfama",
+  "position": {
+    "x": -0.99999994,
+    "y": -0.57,
+    "z": -4.18
+  },
+  "position_verified": true,
+  "status_level_key": "partial_damage",
+  "status_pct": 20.0,
+  "summary": "Lisbon's oldest quarter, a maze of lanes below the castle"
+}

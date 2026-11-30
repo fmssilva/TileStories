@@ -1,0 +1,491 @@
+{
+  "$defs": {
+    "BlockFieldValue": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "default": "",
+          "type": "string"
+        },
+        "asset_by_language": {
+          "$ref": "common.schema.json#/$defs/LangWords"
+        },
+        "flag": {
+          "default": false,
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/BlockItemData"
+          },
+          "type": "array"
+        },
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "number": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "text": {
+          "$ref": "common.schema.json#/$defs/Words"
+        },
+        "value": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "BlockFieldValue"
+    },
+    "BlockInstanceData": {
+      "additionalProperties": false,
+      "properties": {
+        "display": {
+          "default": "inline",
+          "type": "string"
+        },
+        "emphasis": {
+          "default": "normal",
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/BlockFieldValue"
+          },
+          "type": "array"
+        },
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "kind": {
+          "default": "",
+          "type": "string"
+        },
+        "variant": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "BlockInstanceData"
+    },
+    "BlockItemData": {
+      "additionalProperties": false,
+      "properties": {
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/BlockItemFieldValue"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object",
+      "x-csharp": "BlockItemData"
+    },
+    "BlockItemFieldValue": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "default": "",
+          "type": "string"
+        },
+        "asset_by_language": {
+          "$ref": "common.schema.json#/$defs/LangWords"
+        },
+        "flag": {
+          "default": false,
+          "type": "boolean"
+        },
+        "key": {
+          "default": "",
+          "type": "string"
+        },
+        "number": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "text": {
+          "$ref": "common.schema.json#/$defs/Words"
+        },
+        "value": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "type": "object",
+      "x-csharp": "BlockItemFieldValue"
+    },
+    "POICardData": {
+      "additionalProperties": false,
+      "properties": {
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/BlockInstanceData"
+          },
+          "type": "array"
+        },
+        "last_block_number": {
+          "default": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object",
+      "x-csharp": "POICardData"
+    },
+    "POIData": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "place"
+        },
+        "version": {
+          "$ref": "common.schema.json#/$defs/Version"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/Id",
+          "x-equals-file-name": true
+        },
+        "also": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2,
+          "type": "array",
+          "x-editor-node": "3.3.1",
+          "x-from": "new (_4.11 §3 Place.also (categories <= 2))",
+          "x-status": "draft"
+        },
+        "badge_category": {
+          "default": "",
+          "type": "string",
+          "x-from": "WallConfigData.pois[i].badge_category"
+        },
+        "built": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-editor-node": "3.3.1",
+          "x-from": "new (_4.11 §3 Place.built)",
+          "x-status": "draft"
+        },
+        "buttons_on_tap": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array",
+          "x-editor-node": "3.3.3",
+          "x-from": "new (data.md §5 (on_tap.tap_layout))",
+          "x-status": "draft"
+        },
+        "card": {
+          "$ref": "#/$defs/POICardData",
+          "x-from": "WallConfigData.pois[i].card"
+        },
+        "category": {
+          "default": "",
+          "type": "string",
+          "x-from": "WallConfigData.pois[i].category"
+        },
+        "custom_symbol_key": {
+          "default": "",
+          "type": "string",
+          "x-from": "WallConfigData.pois[i].custom_symbol_key"
+        },
+        "editor_rotation_deg": {
+          "default": 0.0,
+          "type": "number",
+          "x-from": "WallConfigData.pois[i].editor_rotation_deg"
+        },
+        "editor_rotation_x_deg": {
+          "default": 0.0,
+          "type": "number",
+          "x-from": "WallConfigData.pois[i].editor_rotation_x_deg"
+        },
+        "editor_rotation_z_deg": {
+          "default": 0.0,
+          "type": "number",
+          "x-from": "WallConfigData.pois[i].editor_rotation_z_deg"
+        },
+        "facts": {
+          "type": "object",
+          "x-editor-node": "3.3.1",
+          "x-from": "new (_4.11 §3 Place.facts {people[], styles[], functions[], motifs[]} -> terms)",
+          "x-status": "draft"
+        },
+        "has_custom_symbol": {
+          "default": false,
+          "type": "boolean",
+          "x-from": "WallConfigData.pois[i].has_custom_symbol"
+        },
+        "has_status": {
+          "default": false,
+          "type": "boolean",
+          "x-from": "WallConfigData.pois[i].has_status"
+        },
+        "hierarchy_level_key": {
+          "default": "",
+          "type": "string",
+          "x-from": "WallConfigData.pois[i].hierarchy_level_key"
+        },
+        "interests": {
+          "items": {
+            "$ref": "common.schema.json#/$defs/Id"
+          },
+          "type": "array",
+          "x-editor-node": "3.3.1",
+          "x-from": "new (_4.11 §3 Place.ints -> terms (kind interest))",
+          "x-status": "draft"
+        },
+        "learn_more": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array",
+          "x-editor-node": "3.3.6",
+          "x-from": "new (_4.11 §3 LearnMore {kind, title: T, url})",
+          "x-status": "draft"
+        },
+        "links": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array",
+          "x-editor-node": "3.3.1",
+          "x-from": "new (_4.11 §3 Place.links {place, why: TA, state})",
+          "x-status": "draft"
+        },
+        "lost_in": {
+          "type": "string",
+          "x-editor-node": "3.3.1",
+          "x-from": "new (_4.11 §3 Place.lostIn)",
+          "x-status": "draft"
+        },
+        "name": {
+          "default": "",
+          "type": "string",
+          "x-from": "WallConfigData.pois[i].name"
+        },
+        "note": {
+          "type": "string",
+          "x-author-only": true,
+          "x-editor-node": "3.3.1",
+          "x-from": "new (data.md §5 (author-only: dropped by the bake))",
+          "x-status": "draft"
+        },
+        "on_wall": {
+          "items": {
+            "$ref": "common.schema.json#/$defs/EffectUse"
+          },
+          "type": "array",
+          "x-editor-node": "3.3.5",
+          "x-from": "new (_4.11 §3 Place.world.onWall)",
+          "x-status": "draft"
+        },
+        "position": {
+          "$ref": "#/$defs/PositionData",
+          "x-from": "WallConfigData.pois[i].position"
+        },
+        "position_verified": {
+          "default": false,
+          "type": "boolean",
+          "x-from": "WallConfigData.pois[i].position_verified"
+        },
+        "regions": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array",
+          "x-editor-node": "3.3.2",
+          "x-from": "new (_4.11 §3 Place.shapes/regions {key, name, type, look, role, knots})",
+          "x-status": "draft"
+        },
+        "search_keyword_fields": {
+          "items": {
+            "$ref": "#/$defs/POISearchKeywordField"
+          },
+          "type": "array",
+          "x-from": "WallConfigData.pois[i].search_keyword_fields"
+        },
+        "search_keywords": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-from": "WallConfigData.pois[i].search_keywords"
+        },
+        "soon": {
+          "type": "boolean",
+          "x-editor-node": "3.3.1",
+          "x-from": "new (_4.11 §3 Place.soon)",
+          "x-status": "draft"
+        },
+        "status_level_key": {
+          "default": "",
+          "type": "string",
+          "x-from": "WallConfigData.pois[i].status_level_key"
+        },
+        "status_pct": {
+          "default": 0.0,
+          "type": "number",
+          "x-from": "WallConfigData.pois[i].status_pct"
+        },
+        "status_unknown": {
+          "default": false,
+          "type": "boolean",
+          "x-from": "WallConfigData.pois[i].status_unknown"
+        },
+        "summary": {
+          "default": "",
+          "type": "string",
+          "x-from": "WallConfigData.pois[i].summary"
+        },
+        "tags": {
+          "$ref": "common.schema.json#/$defs/ShownTags",
+          "x-editor-node": "3.3.1",
+          "x-from": "new (EDITOR_INDEX §1.4 the tags (M2))",
+          "x-status": "draft"
+        },
+        "today": {
+          "additionalProperties": false,
+          "properties": {
+            "at": {
+              "$ref": "common.schema.json#/$defs/LatLon"
+            },
+            "from": {
+              "type": "string"
+            },
+            "name": {
+              "$ref": "common.schema.json#/$defs/T"
+            },
+            "state": {
+              "enum": [
+                "standing",
+                "altered",
+                "gone",
+                "ruin"
+              ]
+            },
+            "wikidata": {
+              "type": "string"
+            }
+          },
+          "type": "object",
+          "x-editor-node": "3.3.1",
+          "x-from": "new (_4.11 §3 Place.today (the one home of the place's today spot))",
+          "x-status": "draft"
+        },
+        "tour": {
+          "additionalProperties": false,
+          "properties": {
+            "asks": {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "find": {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "guess": {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "jokes": {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "quiz": {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "source": {
+              "enum": [
+                "written",
+                "from_card"
+              ]
+            },
+            "steps": {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "word": {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object",
+          "x-editor-node": "3.3.7",
+          "x-from": "new (data.md §5 the place's guide script (GuideTour; Lab D.tour.*): M1's one voiced tour step is its first user)",
+          "x-status": "draft"
+        }
+      },
+      "required": [
+        "format",
+        "version",
+        "id"
+      ],
+      "type": "object",
+      "x-csharp": "POIData"
+    },
+    "POISearchKeywordField": {
+      "additionalProperties": false,
+      "properties": {
+        "field_key": {
+          "default": "",
+          "type": "string"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object",
+      "x-csharp": "POISearchKeywordField"
+    },
+    "PositionData": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "y": {
+          "default": 0.0,
+          "type": "number"
+        },
+        "z": {
+          "default": 0.0,
+          "type": "number"
+        }
+      },
+      "type": "object",
+      "x-csharp": "PositionData"
+    }
+  },
+  "$id": "place.schema.json",
+  "$ref": "#/$defs/POIData",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Apps/<Wall>/Data/places/<id>.json (one place: identity, position, marker picks, its card)",
+  "x-editor-node": "3.3",
+  "x-from": "WallConfigData.pois[i] (POIData)",
+  "x-generated": "livingroom_split.py --schemas, from the C# model; do not edit by hand"
+}

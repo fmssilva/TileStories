@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "questions.schema.json",
+  "title": "Apps/<Wall>/Data/questions.json (the wall's question bank)",
+  "x-status": "draft from _4.11 §3 (Question); M9+ (play) writes WallQuestion and regenerates this schema",
+  "x-editor-node": "3.1.6",
+  "x-from": "new (_4.11 §3 Question; Lab D.wall.questions, src/world/wall-questions.js)",
+  "type": "object",
+  "required": ["format", "version"],
+  "properties": {
+    "format": { "const": "questions" },
+    "version": { "$ref": "common.schema.json#/$defs/Version" },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/Id" },
+          "kind": { "enum": ["place", "where_today", "year"] },
+          "shown": { "enum": ["all", "fun", "expert", "never"] },
+          "q": { "$ref": "common.schema.json#/$defs/TA" },
+          "ok": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/Ref" }, "description": "place:<id> or zone:<id>" },
+          "ans": { "type": "string", "description": "a date (a Year question)" },
+          "choices": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/Id", "x-ref": "place" } },
+          "why": { "$ref": "common.schema.json#/$defs/TA" },
+          "shows": { "type": "string", "description": "the change a Year question shows" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

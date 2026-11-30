@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "game.schema.json",
+  "title": "Apps/<Wall>/Data/games/<id>.json (one game of the one game list)",
+  "x-status": "draft from _4.11 §3 (Game); M9+ (play) writes WallGame and its kinds' records and regenerates this schema, closing each kind's fields",
+  "x-editor-node": "6.2",
+  "x-from": "new (_4.11 §3 Game; Lab D.wall.games)",
+  "type": "object",
+  "required": ["format", "version", "id", "kind"],
+  "properties": {
+    "format": { "const": "game" },
+    "version": { "$ref": "common.schema.json#/$defs/Version" },
+    "id": { "$ref": "common.schema.json#/$defs/Id", "x-equals-file-name": true },
+    "kind": { "enum": ["hunt", "puzzle", "quest", "rally", "sort", "guess", "pairs"] },
+    "name": { "$ref": "common.schema.json#/$defs/T" },
+    "shown": { "enum": ["all", "fun", "expert", "never"] },
+    "order": { "type": "array", "items": { "type": "string" }, "description": "hunt" },
+    "quick": { "type": "boolean", "description": "hunt" },
+    "forms": { "type": "array", "items": { "type": "string" }, "description": "hunt" },
+    "section": { "$ref": "common.schema.json#/$defs/Id", "x-ref": "zone", "description": "puzzle" },
+    "clues": { "type": "array", "items": { "type": "object" }, "description": "quest" },
+    "n": { "type": "object", "description": "rally: questions per visit length", "additionalProperties": { "type": "integer", "minimum": 0 } },
+    "route": { "$ref": "common.schema.json#/$defs/Id", "x-ref": "route", "description": "rally, sort" },
+    "collections": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}
