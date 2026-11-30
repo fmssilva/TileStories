@@ -290,3 +290,25 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - Decided (to confirm), item 223: no lighter street-names form yet; the edge arrow keeps its words, You are here makes room.
 - Note for the developer: the other places' today spots (Twin-tower church = Igreja de São Paulo, Domed church = São Pedro de Alcântara, Arched gate = Rua da Boavista, Castle Hill = Jesus convent) are demo-only.
 - Next: the map part 3.
+
+## The developer back (30 Nov, ~10:00): answers
+- CONFIRMED in a block: M1, M2, P1, P2 and items 208, 211, 214, 217, 220, 223.
+- The other places' today spots stay demo until Unity.
+- NEW RULE (memory prototype-done-when-decided): a feature is done in the Lab when it is decided (data shape, Editor rows, main flow with its neighbours, an approved look, its Unity path), not at 100 %. Polish goes to the Unity backlog; risks the Lab cannot measure become short Unity spikes. The 80 → 100 % phase ends after the running map part 3; next: a decision pass, domain by domain, one decision sheet each for the developer to sign.
+- The notes' features: the developer asked for a concise presentation (what, advantage, cost) before deciding.
+
+## The developer's decisions on the notes (30 Nov, morning) — for the next Lab round (after the map part 3), all at "decided" level
+- The triage approved. IN:
+  - the small ones: numbers on the wall's POIs; markers ranked by the visit's topic; "Learn more" links + "Suggest a correction"; pins coloured by fate; "See it in Street View"; Fun's "under the river"; caption anchors (the panel's physical captions as tappable anchors that light their place);
+  - the postcard as a story (stickers, text, finger brush);
+  - the clip to share (Lab mock; Unity's recorder);
+  - the month's challenge without a server (the museum writes it in the Editor; prize shown at the desk);
+  - a FEEDBACK domain.
+- OUT of v1: rankings with accounts; the museum big screen as its own mode (it becomes a follower in the session roles).
+- Several phones get ROLES: a Guide (the teacher's tablet leads the years, scenes and route) and followers who choose Follow or Explore, with "Back to the guide"; the museum screen = a follower without camera. Lab: data, flow, one screen; build in Unity.
+- Feedback: forms by Web3Forms (to email), readable (where: place › block › field; current vs proposed); corrections applied BY HAND in the POI Editor (no "Apply suggestion": the developer prefers simple). App opinion at the end; SUS + UEQ-S in study mode.
+- Metrics: Unity Analytics for dashboards + a raw copy of the study-mode events in a Google Sheet via a small Apps Script (one row per visitor, CSV for the thesis; Unity's raw data needs paid Data Access and is kept 13 months). Consent screen, anonymous id. A/B: in study mode the framework picks an option per visitor and logs it.
+
+## The map part 3 reviewed (30 Nov, ~11:15) — the map done in the Lab
+- Committed 3173bcf (code) + f91e451 (voice); published v96-98. test9x green; test15e [nudge] flaky once (handle press tapped the place under it), green twice: Unity backlog.
+- Items 225 (review) and 226 (the developer's decisions today) written. Next round: the developer's notes (Feedback, session roles, the small adds, the postcard story, the clip, the month's challenge) to "decided"; then the decision pass.

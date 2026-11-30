@@ -19,36 +19,32 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- 80 → 100 % · The map, part 3: the Editor's georeference and Tinoco's plan (calls 178, 222, 223), proj_guides\_4.11_Unity_Plan_Input.md §8.3`
+## `And now: Lab round -- The developer's notes: Feedback, session roles and the small adds, to "decided" (calls 225, 226), proj_guides\__night_diary.md (30 Nov, the developer's decisions)`
 GATE: Lab.
 
 **Where we are:**
-- **The map, part 2 is done and reviewed (items 221-223).** It brought:
-  - the palace's one true today (Praça do Comércio), with the wall's edge arrow;
-  - no offer over an answer;
-  - S1's beds (dawn birds, the night watchman: Time is now done);
-  - Expert's street names and scale bar;
-  - Fun's dark treasure map and chalk lines;
-  - the rise with Fun's pop and Expert's heights;
-  - Where today's Warm / Colder with the metres off and Expert's drag.
+- **The map is done in the Lab (items 218-225).** Time was done before it. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **A new rule from the developer (item 226; memory "prototype-done-when-decided"):** a feature is done in the Lab when it is **decided**, not when it is complete. That means five things are settled:
+  1. its data shape (the records and the one home of each field);
+  2. its Editor rows (where the author edits it, and how many clicks);
+  3. its main flow, played through the real controls with the domains it touches;
+  4. its look (one print per look);
+  5. its Unity path, named.
   
-  The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **This round finishes §8.3 The map:** part 2's handoff (2a-2d, Tinoco's plan, M16's Add a spot, the bin (c) reds), plus the review's step 0.
-- **The Architect decided, with the developer out (item 223, to confirm):**
-  - No lighter street-names form until a third audience exists.
-  - The edge arrow's words sit by the arrow, and You are here makes room.
+  Polish, rare cases, final content and tuned values go to the Unity backlog. **This round builds every item below to "decided", never further.**
+- **The developer reviewed a year of notes and approved a triage (item 226).** This round builds it.
 - **Read first:**
-  - `_4.11` §8.3 (the items not yet ticked);
-  - items 221-223 of `_4.2_Lab_Merge_Plan.md`;
-  - the tracker's handoff;
-  - `_4.10` (the map study: M8, M16) and the B2 rounds' notes on the georeference;
-  - `lab_src/README.md` "Levels" and `tests/README.md`;
-  - `PROTOTYPE_STRUCTURE.md` and `EDITOR_INDEX.md` (3.1 › Tracking › Georeference, 3.3.1 › Today, 3.1 › Questions).
+  - `proj_guides/__night_diary.md`: the last two sections, "The developer back" and "The developer's decisions on the notes";
+  - items 224-226 of `_4.2_Lab_Merge_Plan.md`;
+  - `_4.11_Unity_Plan_Input.md`: §1 the domain map, §2 the PROPOSED names, §3 the data shapes, and §6;
+  - `phone/shared-play.js` and `phone/session-plan.js` (several phones, P10.12);
+  - the end's postcard and share (P10.10, `screen/` and `world/` modules), and the album's medals;
+  - `lab_src/README.md` "Levels", `PROTOTYPE_STRUCTURE.md` and `EDITOR_INDEX.md`.
 
-**Media:**
-- **$0. No paid calls.**
-- Tinoco's 1650 plan only as a public-domain scan, one draft, with the source and licence in the media record.
-- Keyless public APIs only (Overpass, Wikidata); no personal data sent.
+**Media and services:**
+- **$0. No paid calls.** No network calls to any form or analytics service from the Lab.
+- **Feedback "sends" in the Lab to a local outbox:** a list on the page, shown in the Editor, exportable as JSON. The real endpoints are Unity's: Web3Forms, Unity Analytics, a Google Apps Script sheet. Name them in the Unity path.
+- Stickers and brushes are drawn in code or SVG (a $0 draft set), never fetched.
 - The Architect renders the Ryan · Duarte voices of any new line.
 - No size or performance work.
 
@@ -60,73 +56,97 @@ GATE: Lab.
 - Never delete a file you did not create.
 - Keep the tracker current after each sub-step.
 
-### Build (each item to 100 %, or a line saying why it stays: Unity, the historian's content, a paid asset)
-0. **The review's notes (item 222), with a print before and after:**
-   - **The wall with Today's city on is crowded:**
-     - The edge arrow's words sit away from their arrow, because You are here takes the same corner. Put the words by the arrow; You are here makes room.
-     - Several today labels clip ("Gone, bu…", "…church -1755"). Make them read: a short form, or the full words on focus only.
-     
-     Check Expert and Fun at 390 px, text M and L.
-1. **The Editor's georeference (2a-2d):**
-   - **Pick on the map:** a real map picker in the Editor, the same static map with the pins. A spot is picked by a click, with Undo.
-   - **M16's Add a spot:** add a spot to the question bank with that picker.
-   - **The control points:** a keyboard nudge (the arrows; Shift for 10×) and snapping (to a street's line or a building's corner).
-   - **Half-automatic registration:**
-     - Wikidata proposals by a place's name (its coordinates and its label, accepted or refused in one click);
-     - the point proposer (the painting's corners and the river's line proposing control points).
-   - **The fit:**
-     - the along-river stage per section;
-     - the 22 m panel's piecewise scale;
-     - the camera's section blending, tested on one section.
-2. **M8: Tinoco's 1650 plan draped over the Lab section** (it covers it):
-   - a public-domain scan;
-   - 8-12 control points marked on it;
-   - the drape as a Map layer look (faint, "1650"), with its record.
-   
-   The 1756-58 plan stays listed: it covers the Baixa, past the Lab painting's east end.
-3. **This domain's bin (c) reds** (`_4.11` §8.12): test8p, test11a, test12h, test13o. Each one fixed, or its stale expectation updated with the call that changed it.
+### Build (each to "decided"; each item's report says its data shape, its Editor rows, its flow, its look, its Unity path)
+1. **A new domain, Feedback** (its own folder of modules, its lowest owner, added to `_4.11` §1 and §2):
+   - **a. Content: correct and add.**
+     - Every card and block gets "Suggest a correction" and "Add something".
+     - A short form sends: where (place › block › field), the current text, the proposed text, the language and the app's version.
+     - The message is readable by a person: the developer applies corrections by hand in the POI Editor, with no import.
+     - **"Learn more" links** per place (Google Arts & Culture, the museum, a book, a documentary), as one block kind or one row family, the author's.
+   - **b. The app: an opinion.**
+     - At the end of the visit: 1-5 stars and a comment, asked once; the author sets when.
+     - **Study mode** (an Editor switch, Off by default) adds the standard questionnaires, SUS and UEQ-S, at the end.
+   - **c. Automatic metrics.**
+     - **One event schema:** an anonymous id, the session, the event (a feature opened or completed, the time spent, an error), the audience, the look, the variant.
+     - A consent screen before any metric (GDPR), with an anonymous id only.
+     - In the Lab, the events go to the outbox and the Editor's live log.
+     - **Unity path:** Unity Analytics for dashboards, plus a raw copy of study-mode events in a Google Sheet via a small Apps Script, one row per visitor, CSV for the thesis.
+   - **d. A/B experiments.**
+     - In study mode, the author marks which of a feature's existing options are compared (for example marker vs outline, Quick vs Calm).
+     - The app picks one per visitor, keeps it for the visit, and logs it on every event.
+   - **The Editor:** an App › Feedback tab section holding the form's endpoint name, when to ask, study mode, the questionnaires, the experiments and the consent text, edited in place.
+2. **Several phones get roles** (phone/session-plan.js, P10.12):
+   - **A Guide:** for example a teacher's tablet. It leads the years, the scenes and shows, and the route.
+   - **Followers** choose Follow or Explore. Explore keeps their own view and time; "Back to the guide" re-joins.
+   - **The museum's big screen is a follower with no camera:** one layout mock, a display of what the guide shows.
+   - Roles are messages and a field on the session. Nothing typed or said leaves a phone, as today.
+   - Played through the real controls (two phone frames, plus a display frame).
+3. **The small adds:**
+   - **Numbers on the wall's places:** a label option. A family or a class says "I'm looking at 23", and the numbers are the same as Today's city's pins.
+   - **Markers ranked by the visit's topic:** a topic route or a filter raises its places' markers a size, and lowers the rest.
+   - **Pins coloured by fate:** lost, survived, the same today. One map layer look, with its legend.
+   - **"See it in Street View"** in Go see it: a link only (Unity opens the app or the browser).
+   - **Fun's "under the river":** pointing the phone down below the river line shows fish, a boat's keel and a diver. A $0 code-drawn draft, Fun only, with Calm and Reduce Motion forms.
+   - **Caption anchors:**
+     - The panel's physical captions become anchors in the Editor (3.1 › On the wall: a spot on the painting linked to its place).
+     - Tapping a caption seen through the camera lights its place, with a line from the caption to it.
+     - The Lab's painting has no physical captions: mark two stand-in anchors and say so.
+4. **The end, to share:**
+   - **The postcard as a story:** stickers (a $0 drawn set: the ship, the ravens, a tile, Azu-free shapes), text and a finger brush (3 brushes, 6 colours from the theme), with Undo. Then share.
+   - **A short clip to share:** in the Lab a mock of its flow (Record 10 s, the preview, Share). The Unity path is the native recorder.
+   - **The month's challenge, without a server:**
+     - The museum writes a challenge in the Editor: its words, its goal ("find the 5 ships"), its dates, its prize line.
+     - The visitor sees it on the welcome and in the album. Completing it shows a "Show this at the desk" screen with a code made from the date and the challenge.
+     - No accounts, no ranking.
+5. **Anything red that 1-4 touch;** a stale expectation names the call that changed it.
 
 ### Tests
-- **The feature tests of every file touched,** each rerun alone. Also:
-  - test15d, test15c, test14i, test14s and the geo_* scenes;
-  - test14x (Where is this today?);
-  - test10x, test10y and test9x.
-- **The core tier is not due:** this is the second round since it ran.
-- **The print `m100c\cap\map100c.png`:**
-  - step 0 before and after (Expert and Fun);
-  - the Editor's map picker with a spot picked;
-  - a Wikidata proposal accepted;
-  - a control point nudged and snapped;
-  - the point proposer's proposals;
-  - Tinoco's plan draped;
-  - M16's Add a spot.
+- **The feature tests of every new or touched file,** each rerun alone (a new test15f, and more if needed). Also test15e, test15d, test14v-y (the matrix: add the roles' column if cheap), test10x, test10y and test9x.
+- **The core tier is not due:** the third round since it ran.
+- **The print `fb\cap\notes.png`:**
+  - the correction form and its readable message;
+  - the end's stars;
+  - study mode's SUS;
+  - the consent screen;
+  - the Editor's App › Feedback with the live log and an experiment;
+  - the Guide and a follower (Follow and Explore) and the display frame;
+  - the numbers on the wall;
+  - the topic ranking;
+  - the fate colours;
+  - under the river;
+  - a caption anchor lit;
+  - the postcard with stickers and a brush stroke;
+  - the clip mock;
+  - the month's challenge and its desk screen.
 
 **Out of this round:**
-- the other domains;
+- network calls to real services;
+- rankings with accounts;
+- the big screen as its own mode (it is a follower);
 - Unity code;
 - paid media;
 - size or performance work;
-- items tagged Unity, which stay listed;
-- the gaiola pombalina's Blender draft (a later round).
+- polish beyond "decided".
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\m100c\`.
+- Scratch folder: `...\scratchpad\fb\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
-- Tick `_4.11` §8.3's items done, with the round's name.
+- Add the Feedback domain and the roles to `_4.11` (§1, §2, §3, and §8 with a "Decided" line per item).
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one long round. If it runs long, finish 0 and 1 and hand off 2 and 3 in the tracker. Order: 0, 1, 2, 3, then the reruns.
+WORKER MODEL: Opus, effort High. Budget: one long round. If it runs long, finish 1 and 2 and hand off 3 and 4 in the tracker. Order: 1, 2, 3, 4, 5, then the reruns.
 
 WHAT (acceptance):
-1. **The wall's today labels read at 390 px**, and the edge arrow keeps its words.
-2. **The Editor's georeference has its map picker, nudge, snapping and proposals.**
-3. **§8.3's remaining Lab items are each done, or carry a line saying why they stay.** After this round, the map has no Lab item left without a reason.
-4. **The merge plan has "80 → 100 % · The map, part 3 done"** (the next free number; re-read the file's end; the last is 223), and the tracker is current.
+1. **The Feedback domain is decided:** the content form, the opinion, study mode, consent, the event schema, the experiments, its Editor rows, and its Unity path.
+2. **Several phones have roles,** played through the real controls.
+3. **The small adds and the end's three items are each decided,** with their data, rows, flow, look and Unity path.
+4. **The merge plan has "The developer's notes: Feedback, roles and adds done"** (the next free number; re-read the file's end; the last is 226), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
+- each item's five "decided" points in one line each;
 - the files changed;
 - the prints (full absolute paths);
 - the counts;
@@ -134,7 +154,7 @@ Send ONE final report:
 - the decisions;
 - the questions (each one says what the feature does first, with a recommended option);
 - any new lines (EN and PT, with their keys);
-- what stays in "To 100 %" and why;
+- what goes to the Unity backlog and why;
 - anything open;
 - the time;
 - one commit message.
