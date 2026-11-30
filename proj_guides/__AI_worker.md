@@ -19,31 +19,37 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- 80 → 100 % · Time, part 2: the zoom, the day, play through time (calls 178, 208, 210, 211), proj_guides\_4.11_Unity_Plan_Input.md §8.2`
+## `And now: Lab round -- 80 → 100 % · Time, part 3: play through time and the journeys (calls 178, 211, 213, 214), proj_guides\_4.11_Unity_Plan_Input.md §8.2`
 GATE: Lab.
 
 **Where we are:**
-- **80 → 100 % · The wall and Time is done and reviewed (items 209, 210).** It brought:
-  - one look system (Dawn, Dusk, Night in Looks by kind; dusk warm at 390 px);
-  - the time state on stop ids, its rules as data;
-  - the card in time (When first, "In 1758: in ruins", Fun's picture ticks, Expert's eras and True spacing);
-  - the wall's short Lost tag;
-  - the matrix's overlap check.
+- **Time, part 2 is done and reviewed (items 212, 213).** It brought:
+  - Expert's eras in their own row (a short form, and a tap for the full title);
+  - no wall label over an open control;
+  - the tour saying its time moves aloud (Fun's lever, Expert's date);
+  - Le Bas's engravings under the zoom;
+  - Lit like now's sunset minute and the museum's hours;
+  - the 13 June and Christmas beds;
+  - Before and After's tiles on the Now side.
   
   The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **This round finishes §8.2 Time:** the previous round's items 4 and 5 were handed off in the tracker, plus the review's step 0.
+- **This round finishes §8.2 Time** with what parts 1 and 2 handed off.
+- **The Architect decided, with the developer out (item 214, to confirm):**
+  - An era's short name is an optional author row, with today's rule as its fallback.
+  - The museum's hours stay information only: they never gate Lit like now.
 - **Read first:**
   - `_4.11` §8.2 (the items not yet ticked);
-  - items 209-211 of `_4.2_Lab_Merge_Plan.md`;
+  - items 212-214 of `_4.2_Lab_Merge_Plan.md`;
   - the tracker's handoff;
-  - `_4.8` (the Time study) where an item names it;
+  - `_4.8` (the Time study: T4, T5) and `_4.10` (E) where an item names them;
   - `lab_src/README.md` "Levels" and `tests/README.md`;
-  - `PROTOTYPE_STRUCTURE.md` and `EDITOR_INDEX.md` (3.1 › Time, 3.3.8, 5.2, 6.3).
+  - `PROTOTYPE_STRUCTURE.md` and `EDITOR_INDEX.md` (3.1 › Time, 6.2, 6.3, Languages & Terms).
 
 **Media:**
 - **$0. No paid calls.**
-- Pictures (Le Bas's engravings) and sounds (dawn birds, a night watchman, bells, 13 June, Christmas) only from public-domain or CC0 sources.
-- At most 1-2 drafts each, picked for wow, with the source and licence in the media record (memory "prototype media: drafts only").
+- Pictures and sounds only from public-domain or CC0 sources. At most 1-2 drafts each, with the source and licence in the media record.
+- The detective stamp's art is a $0 draft, drawn in code or SVG.
+- **Dawn birds and the night watchman stay listed:** Commons has no CC0 or public-domain take, and Freesound needs an account, which is the developer's call.
 - The Architect renders the Ryan · Duarte voices of any new line.
 - No size or performance work.
 
@@ -51,49 +57,37 @@ GATE: Lab.
 - One heavy process at a time, under the `...\scratchpad\HEAVY_RUNNING` lock.
 - Before a run: free memory over ~3 GB and CPU under ~40 %. Check for strays before and after.
 - Long loops go in ONE background script, never under Monitor.
-- **To stop a batch, kill its whole process tree** (or use its STOP file). TaskStop leaves the child runner alive: last round two runs overlapped for 2 minutes.
+- To stop a batch, kill its whole process tree.
 - Never delete a file you did not create.
 - Keep the tracker current after each sub-step.
 
 ### Build (each item to 100 %, or a line saying why it stays: Unity, the historian's content, a paid asset)
-0. **The review's notes (item 210), first, each with a print before and after:**
-   - **Expert's eras over the ruler:**
-     - The names are cut in half: the band is shorter than its own words.
-     - The narrow eras show no name.
-     - The highlight's label ("The earthquake") sits over the bands.
-     
-     Give the eras their own row, tall enough for their words. A highlight's label never covers them. Every era is readable at 390 px: its name, or a short form with its full title on tap. Text L included.
-   - **The wall's "Reconstruction" chip** (a model's label) is drawn over the open time panel at the ruler's left end. A wall label never sits over an open control. Check the other controls too: the city bar, the loupe, the dial.
-   - **Fun's lever and Expert's date said aloud as a tour step moves time:** write the lead-in lines in EN and PT (the Architect renders them). Update the tour's word tests and name the call.
-1. **The zoom and the day:**
-   - **The zoom's own pictures:** Le Bas's engravings (public domain), 1-2 drafts. A use can be tagged to a zoom hour.
-   - **Lit like now:** the sunset's minute (Expert), the museum's opening hours.
-   - **S1's beds:** dawn birds and a night watchman. 13 June and Christmas: CC0 library sounds only.
-   - **Before and After's Two stops:** the other stops show the place's tiles.
-   - **G1's fly-back:** the cards land on the track as marks.
-   - **J3 as a 6.3 journey,** with a rebuilding line after the quiet. The eyewitness quotes stay listed, as they wait for the historian.
-2. **Play through time:**
-   - **The loupe:** Expert's How we know for each change, the edge arrow, a fade-in, and the glass inside a scene or a story.
-   - **What changed:** Expert's change list per region, and the Time detective stamp's art (a $0 draft).
-   - **A day in 1700:** the bells' hour names (Expert), Fun's guide waking the city, and its 6.3 row (Along: the day is data).
+0. **Item 214's answer:** Languages & Terms › eras gains an optional "Short name" row. Today's rule ("Med.", then the initial) stays as its fallback. Edit it in place; test15a follows.
+1. **Play through time:**
+   - **The loupe:** Expert's How we know for each change, the edge arrow (where the next change is), a fade-in, and the glass inside a scene or a story.
+   - **What changed:** Expert's change list per region, and the Time detective stamp's art.
+   - **A day in 1700:**
+     - the bells' hour names (Expert);
+     - Fun's guide waking the city;
+     - its 6.3 row: "Along: the day is data", edited in place like the other journeys.
    - **M1:** the model's sink is a cut, and the rise follows the replay. The gaiola at 1758 stays listed (its Blender model).
-3. **Anything red that 0-2 touch;** a stale expectation names the call that changed it.
+2. **The journeys:**
+   - **G1's fly-back:** the cards land on the ruler's track as marks.
+   - **J3 as a 6.3 journey:** today it is a 6.4-shaped telling. Add a rebuilding line after the quiet. The eyewitness quotes stay listed, as they wait for the historian.
+3. **The date-sound rows' demos** (13 June, Christmas: their sound and volume) for the self-test; part 2 left them without one.
+4. **Anything red that 0-3 touch;** a stale expectation names the call that changed it.
 
 ### Tests
-- **The feature tests of every file touched,** each rerun alone. Also:
-  - test14z;
-  - the matrix's time rows: test14y (the acts, A day in 1700) and test14x (Guess the year);
-  - test14g, test13z, test10x, test10y and test9x.
-- **The core tier is not due yet:** this is the second round since the full tier.
-- **The print `t100b\cap\time100b.png`:**
-  - Expert's eras before and after, at text M and L;
-  - the panel with no wall label over it;
-  - the zoom with its engraving;
-  - Lit like now;
+- **The feature tests of every file touched,** each rerun alone. Also test15a, test14z, test14y (A day in 1700, the acts), test14x (Guess the year), test14g, test13z, test10x, test10y and test9x.
+- **The core tier is not due yet:** this is the third round since the full tier.
+- **The print `t100c\cap\time100c.png`:**
   - the loupe's How we know and its edge arrow;
-  - What changed's list;
-  - A day in 1700's bells;
-  - M1's sink and rise.
+  - What changed's list and the detective stamp;
+  - A day in 1700's bells and Fun's waking city;
+  - M1's sink and rise (a few frames);
+  - G1's marks on the track;
+  - J3's journey with its rebuilding line;
+  - an era's own short name.
 
 **Out of this round:**
 - the other domains;
@@ -104,19 +98,18 @@ GATE: Lab.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\t100b\`.
+- Scratch folder: `...\scratchpad\t100c\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
 - Tick `_4.11` §8.2's items done, with the round's name.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one long round. If it runs long, finish 0 and 1 and hand off 2 in the tracker. Order: 0, 1, 2, 3, then the reruns.
+WORKER MODEL: Opus, effort High. Budget: one long round. If it runs long, finish 0 and 1 and hand off 2 and 3 in the tracker. Order: 0, 1, 2, 3, 4, then the reruns.
 
 WHAT (acceptance):
-1. **The eras read at 390 px** (M and L), no highlight label covers them, and no wall label sits over an open control.
-2. **§8.2's remaining Lab items are each done, or carry a line saying why they stay.**
-3. **The new lines are listed EN and PT for the Architect's render.**
-4. **The merge plan has "80 → 100 % · Time, part 2 done"** (the next free number; re-read the file's end; the last is 211), and the tracker is current.
+1. **§8.2's remaining Lab items are each done, or carry a line saying why they stay.** After this round, Time has no Lab item left without a reason.
+2. **The new lines are listed EN and PT for the Architect's render.**
+3. **The merge plan has "80 → 100 % · Time, part 3 done"** (the next free number; re-read the file's end; the last is 214), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;

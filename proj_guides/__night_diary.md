@@ -258,3 +258,10 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - My review: print weak spots for the next step 0: Expert eras cut/unnamed, highlight label over them; the wall's Reconstruction chip over the open panel.
 - Rendered tm_yawn (2734 lines). test9x and test14z green alone. Committed 7533dd2 (code), decd1f3 (voices); published v82-83.
 - Decided (to confirm), item 211: Home after a pause 30 min + Never; short Lost tag "–1755" for everyone; One control on screen fixed. Next round: Time part 2.
+
+## 80 → 100 % · Time, part 2 reviewed (30 Nov, early morning)
+- Builder did step 0 (eras readable at M and L in their own row; no wall label over an open control; the tour says its time moves), the zoom's Le Bas engravings, Lit like now (sunset minute, museum hours), 13 June fireworks and Christmas bells, Two stops on the tiles. Handed off: dawn birds + night watchman (no free take; Freesound needs an account: the developer's call), G1 fly-back, J3 journey, the loupe, What changed, A day in 1700, M1.
+- My review: print good; media records carry source + licence (public domain / CC0), all Drafts for the developer. Rendered the tour's time lead-ins (2736 lines). test9x and test15a green alone; test9t's 6 reds are the baseline's.
+- Committed 0ea901f (code + 4 media), b922fd5 (voices); published v84-86.
+- Decided (to confirm), item 214: an era's short name is an optional author row; the museum's hours never gate Lit like now. Next round: Time part 3.
+- For the developer: the 4 new Draft media to approve; a Freesound account if we want dawn birds and the night watchman.
