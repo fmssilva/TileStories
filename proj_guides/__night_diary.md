@@ -371,3 +371,7 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
   - `MarkerAssets.meta` belongs to an empty test folder and stays out of git.
 - Incident: my kit commit 2b3ba52 committed the builder's staged index too (52 renames and the 5 renormalised files), so 2b3ba52 alone does not compile; the M0c commit completes it. New rule: while a builder works on the branch, commit only my own paths with `git commit -- <paths>`.
 - Next: M1 on unity/m1-skeleton, device step first (the Thursday .apk by Wednesday 20:00).
+
+## The M3 Wall kit (1 Dec)
+- `_6.9_M3_Wall_Kit/`, made with no Unity. It has 12 rule types: geometry, units, the U's faces, sections and zones, the tiled copy, the AR session, look-away, On tap and Wall Life. 67 tests, all green; 156 mutations, each one red. It reuses the M2 and WallTime kits.
+- Its 11 questions are decided as recommended (see its README). The Thursday checklist gains the 1 s fade check.

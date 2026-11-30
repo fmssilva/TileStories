@@ -1,0 +1,171 @@
+# 6.9 · The Wall kit for M3
+
+The pure rules of M3 "The wall" (_6.0 §4: faces, sections, the tiled wall copy, the AR session's states, On tap, Wall Life, the 22 m
+fixture), ported from the Lab where it decided them and written from the plan where it did not, with their records and their EditMode
+tests, ready for the M3 builder to place in `Assets/Framework/Wall/` and compile. Nothing here has touched the Unity project.
+
+- **What it holds:**
+  - the wall's geometry: a shape's outline, length, offset, slice, window, box, corner smoothing and a tap inside it (`WallShapeRule`);
+  - the wall unit to cm and metres, the photo's length and the verified walking length (`WallUnits`);
+  - the faces, the U: a developed x to its face, to its face's cm, to metres in its chain's frame; the corners (`WallFaceRule`);
+  - the sections and zones: the C5 count, the cut, a section's name, the section a point lies in (gaps allowed), a recut, the finds, the checks the Panorama's data needs (`WallSectionRule`, `WallZoneRule`);
+  - the tiled wall copy: a section's tiles under the texture cap, a point's tile and uv, the tiles a box reads, the On-tap crop (`WallCopyRule`);
+  - the AR session as a state machine: localising, tracking, limited, lost, relocalising, background and the resume, with the Lab's timers (`ArSessionRule`), and look-away and return (`LookAwayRule`);
+  - On tap: the place under the finger, what a tap does, the look's pick, the buttons and their row (`OnTapRule`);
+  - Wall Life: the looks as data read into M2's effect rules, the kind's knobs declared once, M2 decision 11's Calm migration, when and how long a use plays, and the director (When, counts, the policy's slots, the spotlight, a step's moment, Calm's still) (`WallLifeLookRule`, `WallLifeTriggerRule`, `WallLifeDirector`).
+
+  In all: 12 rule types, 42 Wall records, 12 Data records (4 files) and **67 NUnit tests in 10 fixtures**. They port 9 of the 22 Lab Node checks on these sources (the other 13 are the Album's and the Games' rules) and the pure kernels of 12 browser checks, and run on the Panorama's real numbers (`PanoramaFixture`) and the Lab's wall (`LabWallFixture`).
+- **What it is not:**
+  - the runners and views: the session host over ARSession and the tracker, the director's host and the templates (prefabs), OnTapView, the regions' and markers' drawing, the strip;
+  - the Editor rows and drawers (cited in §3 by their EditorIndex ids);
+  - the 22 m fixture's generator (it waits for the museum's measurements of the U; the rules take them as data), a moment's parts playing together (Stories, M4-M7), the album's sets, the hunt and the sound walk (their domains), and the smaller M3 rows (places' numbers, topic rank, caption anchors, the condition scale, under the river): PORT_MAP §10.
+- **The map:** `PORT_MAP.md` lists every Lab function and check, where it went or why it stayed out, the rules with no Lab source, and what each kit type replaces or adapts in Unity (§9).
+- **Reused, never duplicated:** M2's `ScopeCell`, `MotionRule`, `EffectGateRule`, `EffectKinds`, `EffectLookFacts` / `EffectUseFacts`, `EffectBudgetRule` and `WallPlane`; the WallTime kit's `TimeTag` and `TimeTagRule`. The compile check builds against both kits' sources.
+- **Compiled and run:** see §6.
+
+## 1 · Where each file goes
+
+| Kit path | `Assets/Framework/...` | Assembly |
+|---|---|---|
+| `Runtime/Data/WallPlaneData.cs`, `WallShape.cs`, `ZoneData.cs`, `WallLifeDocument.cs` | `Wall/Runtime/Data/` (the folder of `TileStories.Data.asmdef`, beside `WallConfigData.cs`) | `TileStories.Data` (L3) |
+| `Runtime/Records/*.cs` (6 files) | `Wall/Runtime/Records/` (new) | `TileStories.Wall` (L4) |
+| `Runtime/Rules/<Feature>/*.cs` (Geometry, Units, Faces, Sections, Copy, Session, OnTap, WallLife) | `Wall/Runtime/Rules/<Feature>/`, the same subfolders, beside today's flat `Rules/` files | `TileStories.Wall` (L4) |
+| `Tests/EditMode/*.cs` (10 fixtures + `LabWallFixture.cs`, `PanoramaFixture.cs`) | `Wall/Tests/EditMode/` (its `Wall.Tests.EditMode.asmref` already points at `TileStories.Editor.Tests`) | `TileStories.Editor.Tests` |
+| `_compile_check/` | **not copied**: the throwaway check outside Unity | — |
+| `PORT_MAP.md`, `README.md` | stay in `proj_guides/_6.9_M3_Wall_Kit/` | — |
+
+Let Unity make every `.meta`. Namespaces:
+- the Data records: `TileStories.Data` (as `WallConfigData` and `POIData`);
+- the records and rules: `TileStories.Wall`;
+- the tests: `TileStories.Editor.Tests`.
+
+A grep of `Assets/` on 2026-11-30 found none of the kit's type names in use. Two names were chosen to stay apart: `WallPlaneData`
+(M2's `Services.WallPlane` is the media rules' plain input; `WallUnits.MediaPlane` builds it) and `WallTap` (Card has a nested
+`TapOutsideDismissal.TapOutcome`).
+
+**The order:** the M1 data split and the WallTime kit come first (wall.json's records, `TimeTag` in the Data assembly), then the M2
+Services kit (`ScopeCell`, the effect rules). This kit compiles on both.
+
+## 2 · The asmdefs
+
+- **`TileStories.Wall`** (`Wall/Runtime/TileStories.Wall.asmdef`, L4) needs **nothing new**. It already references `TileStories.Data` and `TileStories.Services`; the rules use only those and `System`, `System.Linq`, `System.Globalization`.
+- **`TileStories.Data`** (L3) already references `TileStories.Services` (for `ScopeCell`). `EffectUse.when` holds WallTime's `TimeTag`, which the WallTime kit places in the Data assembly (`WallTime.Runtime.Data.asmref`, M1): nothing to add.
+- **`TileStories.Editor.Tests`** already references `TileStories.Wall`, `TileStories.Data` and `TileStories.Services`. The director's When test also reads `TileStories.WallTime`, which M1 adds to it.
+- **Wall never references WallTime** (L5 is above L4). A use's When reaches the director as a plain bool, `LifeUse.WhenFits` (and its words), which the host fills through a seam Wall owns: a `Func<IReadOnlyList<TimeTag>, bool>` that the WallTime host registers at boot with `TimeTagRule.Fits(time, tags, state)`. M2's `EffectUseFacts.WhenFitsHome` is filled the same way with `TimeTagRule.FitsHome`.
+- **`noEngineReferences`:** the rules and records compiled with no Unity reference at all (§6). If decision 3 of _6.0 splits a `TileStories.Wall.Rules` assembly, `Runtime/Rules/` and `Runtime/Records/` move into it unchanged. `RulePurityTests` should list `WallUnits`, `WallLifeDirector` and the records by name (they are not named `*Rule`).
+
+## 3 · Using it in M3
+
+- **The wall's units:** `var units = new WallUnits(wall.plane)` once per load. Every cm on the wall is `units.ToUnits(cm)`; a shape's outline is `WallShapeRule.Outline(shape, units.UnitsPerCm)`. A distance shown to the visitor is `units.ShownMetres(x0, x1)` (null until 3.1.2's scale is verified: `places.the-wall.tracking.the-wall-s-scale`).
+- **The faces** (`places.the-wall.tracking`, 3.1.2): `var frames = WallFaceRule.Frames(wall.faces)` once per load; a place's world position is `WallFaceRule.Position(faces, frames, units.ToCm(x), units.ToCm(y))` in its face chain's frame (the chain's root is placed by its tracking map, `face.map`). `CornerNear` tells the markers' layout and the strip camera when a point is at a corner. The build check runs `WallFaceRule.Problems(faces, units)`.
+- **Sections and zones** (`places.a-zone`, 3.2: rows `cut-into-n-sections`, `a-section`, `a-find`): `WallSectionRule.Sections(zones)` once per load; a place's section is `SectionOf(x, sections)` (derived, never stored: files.md §7). The list's Cut is `Recut(n, units, places, zones, nameFrom, fallback)`, one Undo step; the passive "for the real wall" count is `ForLength(units.LengthM, 2.8)`. A section's standing spot is a pick of 3.1.3's safe spots (`places.the-wall.standing`). The Editor and the build run `WallZoneRule.Problems(zones, places, units, wall.place_order)`.
+- **The wall copy:** the bake cuts each section with `WallCopyRule.Tiles(section, units, pxPerCm, cap)` (Addressables key `<section>/<index>`); the night floor, a TimePatch, a map drape and the puzzle read `Over(tiles, x0, x1)` and `Uv`; the phone's tier sets the cap and `Density`. The On-tap picture is `CropOf(placeBox, units)`.
+- **The AR session:** a session host keeps an `ArSessionStatus` and calls `ArSessionRule.Step(status, input)` each frame with the unscaled time, the app's focus, AR Foundation's tracking state and the tracker's success. Its answer drives:
+  - the markers and Wall Life (`ContentShown`);
+  - the tour and the placement (`WallSteady`: `IArWall.IsLocalised`, and `LookAwayRule`'s `Tracking`);
+  - the route and the tour's walk-off (`WalkedOff`, once);
+  - WallTime's home after a pause (`TimeRule.PauseHome(TimeSpan.FromSeconds(ResumedAfterS))`);
+  - the main AR screen's hint (`Hint`; row `app.screens.main-ar-screen.hint-when-the-wall-is-out-of-view`).
+
+  The tour's look runs `LookAwayRule.Step` with App policy's Comfort (`app.policy.comfort`: the grace 1 s, the tilt 45 degrees).
+- **On tap** (`app.screens.on-tap`, 1.3: rows `the-app-s-default-layout`, `on-tap-layouts`, `button-groups`, `the-base-button-order-the-auto-rule`, `coming-soon-on-the-wall`): on a tap (the one tap rule, question 5) the host lists the places shown now as `TapCandidate`s and calls `OnTapRule.Hit`, then `Outcome(hit, answered, tourPlaying, lookOpen)`; Open selects the place through `SelectionEventBus` and the view draws its look `LookId(place's, level's, app default)` with `Buttons(place, settings)` wrapping at `BreakAt`; the tag's tap is `TagAction`.
+- **Wall Life** (`places.the-wall.on-the-wall`, 3.1.5: `its-media-here`, `budget`, `everything-on-this-wall`; `places.a-poi.on-the-wall`, 3.3.5: `each-use`, `its-cue-time-and-date`, `points-at-the-content`; `library.media-looks.looks-by-kind`, 5.2; `app.policy.what-plays-at-once`, 1.5):
+  - at load, the looks are `WallLifeLookRule.Facts(look)` (M2's `EffectLookFacts`); the build runs `WallLifeLookRule.Problems(looks)` beside M2's `EffectBudgetRule.Problems(looks, uses, wall.budget)`; the Editor's migration is `DropUnreachableCalm`;
+  - each frame the host builds one `LifeUse` per use with `WallLifeLookRule.LifeUseOf(use, look, EffectGateRule.Gate(look, profile.Motion, reduced), place, placeStart, pathCm, spanCm)`, sets `InView`, `WhenFits` and `TimeWait`, and calls `WallLifeDirector.Step(state, uses, ctx, random)`; a tour step's On the wall calls `Fire`. The policy's `loops` and its `tour` "dim" fill `LifeContext`;
+  - every template plays its `LifeUseState` (`Env`, `Run`, `T`, `Still`); no player reads a look's values itself (M2's `EffectResolver.Resolve` gives them).
+- **The 22 m fixture:** once the museum's measurements are in, the Panorama's `faces[]` become one chain (`joins`, `turn_deg`); `WallFaceRuleTests.TheU_*` is the shape it takes, and every rule here reads it unchanged.
+
+## 4 · Decided while porting (the builder's, to confirm)
+
+1. **One developed x.** Every position stays on the wall's developed x (cm × `cm_per_unit`), y down from the top. A face maps its stretch to its own plane: cm on the face from its top-left corner, metres in its chain's frame with Unity's axes and yaw (+90 turns +x to -z, so the U's inside corners are +90 and every face's front looks into the U).
+2. **A gap is nothing.** A developed x no face shows (the dev wall's unprinted panel) is on no face; one no section covers is in no section. A face and a band hold their right end when a gap follows.
+3. **The data's floats.** Positions are floats (JsonUtility); an edge holds what lies within 0.001 of it, so a print's 1707.7f + 360 still holds 2067.7.
+4. **The AR session's states and timers.** Lost is the device's loss of tracking; its content fades after 1 s (_4.3 F1); the device tracking again is Relocalising (shown, not steady: a wall step waits) until the next lock; the background always resumes into Relocalising; lost, relocalising and the background count as gone, and 120 s gone is one walk-off (_4.5.1 §4.3), the long background's included even when the step back finds the wall. Limited shows and stays steady, with the hint Move slowly.
+5. **Particles cross their span**, the use's box, else its section, not the whole wall: the Lab's birds would take 80 s across the 23.9 m panel.
+6. **The Wall Life knobs** are declared once (key, word, type, range, the templates that read them). `speed_cm_s` starts at 0.5 and `size_cm` at 1 (the Lab's ranges excluded its own ships, carriage, walkers and lanterns); `flicker` and `flicker_hz` are declared; the ranges the Lab lacked are PROPOSED (PORT_MAP §11).
+7. **A knob list is a `ScopeCell` list** (M2 decision 7: "as the cells do"); a form's changes too.
+8. **A moment's parts together** (`LIFE.show`) are the Stories domain's moments; the director here plays a fired moment in the showcase slot, one at a time, as the Lab did before round P10.8.
+9. **What a coming-soon place offers on tap:** no buttons, and its tag opens its card's Coming soon state (the Lab).
+10. **Editor messages name things:** every `Problems` line is English and names the face, zone, place or look ("Torre de Belém: lies in no section", "Ships at the quay: its Calm values never play (Calm stills every loop): its Calm form is still").
+
+## 5 · Open questions, each with a recommendation
+
+1. **The faces' record.** The Panorama kit nests each face's frame (`frame.panel_x0_cm`) and marks `on_the_u` unknown. The options are:
+   - (a) the kit's flat `WallFace {id, name, x0_cm, w_cm, h_cm, section, joins, turn_deg, map}`, the nested frame kept as the kit's documentation, and `joins` / `turn_deg` written once the museum measures the U;
+   - (b) keep the nested frame in wall.json.
+
+   **Recommended: (a).** One flat record per face reads through JsonUtility, and the U is two fields.
+2. **One shape for zones and regions.** zone.schema.json writes a zone's knots as pairs (`[[x, y]]`), which JsonUtility cannot read; place regions use `{x, y}` objects. The options are:
+   - (a) one `WallShape` for both, the Panorama's three zone files rewritten (`{x, y}`) and zone.schema.json regenerated from `ZoneData`;
+   - (b) a second zone shape with a custom reader.
+
+   **Recommended: (a).**
+3. **A section's band.** The Lab and the index row (`places.a-zone.a-section`: "Its right edge") store only the right edge. The Panorama's print zones leave gaps. The options are:
+   - (a) a section's band is its own rect (both edges); a cut lays bands edge to edge; the row edits "Its edges", and moving a shared edge moves both sections in one Undo step;
+   - (b) the right edge only, and the dev wall's gaps become sections of their own.
+
+   **Recommended: (a).** It reads the Panorama's files as they are and keeps the Lab's cut.
+4. **When is the wall lost.** Today `ImmersalWallTracker` calls it lost after 10 failed localisations in a row. The Lab says a visitor turning to read the real label is not lost. The options are:
+   - (a) the device's tracking decides Lost; the tracker's failures only keep Relocalising waiting; the failure count retires;
+   - (b) keep the 10 failures as Lost.
+
+   **Recommended: (a).** AR Foundation keeps the wall's pose while the camera looks away; spike 1 confirms it at the museum.
+5. **One tap rule.** The Lab's wall tap is "a move under 10 px"; the card's is `CardTapRule.IsTap` (2 % of the screen height, 0.35 s), in Card (L8), which Wall (L4) cannot read. The options are:
+   - (a) move `IsTap` and its two constants down to `Wall/Runtime/Rules/` as `TapRule`, the card calling it;
+   - (b) a second tap rule in Wall.
+
+   **Recommended: (a)**, with Unity's measured values (one pattern for every tap).
+6. **What a tap on a place opens.** Today a marker tap opens the card at once (`PoiCardHost` on `OnMarkerSelected`). The Lab decided the place's On-tap look first, the card from Story or the tag. The options are:
+   - (a) a tap selects the place and shows its On-tap look; the card opens from `TagAction` "card" (the LivingRoom's card PlayMode tests then open through Story, changed on purpose);
+   - (b) keep the direct card on walls whose On-tap look is none.
+
+   **Recommended: (a).** It is the decided flow, and (b) would keep two.
+7. **Where App policy's records live.** `EffectPolicy` (1.5) and `OnTapSettings` (1.3) are the App tab's (`app/` files), read by Wall's rules. **Recommended:** the records in `Wall/Runtime/Data` (the Data assembly), the files in `app/`, as the lowest owner that reads them.
+8. **Where look-away lives.** The Lab's `LookAwayRule` is the tour's (Guide), but the AR session feeds it and the route reads its Lost. **Recommended:** `Wall/Runtime/Rules/Session/`, beside `ArSessionRule`; Guide and Routes read it.
+9. **The panel's height.** Measured about 113.6 cm (8 tiles of about 14.2 cm); the prints, the rectification and wall.json use 114. **Recommended:** keep `plane.h` 114 until the museum's measurements (M3's 22 m fixture), then update the plane and the faces together.
+10. **The Panorama's Paço data.** Its `on_wall` writes the ships' cue as `tour_step`, its layers' When as `"years:..1755"` and `points` as a flag where the schema has a list. **Recommended:** at M1's import, `tour_step` → `step` (M2 decision 10's ten cues), the When → `[{axis: "years", to: "1755"}]` (a TimeTag list), and `points` a bool in the regenerated EffectUse schema.
+11. **The values to check on a device.** The tiled copy's 2 px bleed and per-section tiles, a phone tier's cap, the session's Limited (shown and steady) and the Lost fade's 1 s. **Recommended:** keep them as written and measure them at Thursday's device session (the performance spike and the printed sections).
+
+## 6 · What was checked, and what only Unity can check
+
+**Checked here, outside Unity**, the same way as the WallTime and Services kits (no .NET SDK on this PC):
+- `_compile_check/build_and_run.sh`: Unity 6's bundled .NET 6 runtime runs its bundled Roslyn `csc.dll`, first on the M2 and WallTime kits' `Runtime/` (one library, cached in the scratch folder), then on this kit's `Runtime/` + `Tests/` + the 40-line reflection runner;
+- C# 9, against the plain .NET 6 assemblies (no UnityEngine), and Unity's own `nunit.framework.dll` from the project's `Library/PackageCache` (read only);
+- output in the session's scratch folder, never in a kit or the project.
+
+Results:
+- **0 errors, 0 warnings** (`-warn:4`);
+- **67 of 67 tests pass**;
+- **156 mutations** (G geometry, U units, F faces, S sections, Z zones, C the copy, A the session, L look-away, T On tap, W the looks, R the triggers, D the director), **each turning at least one test red, and every one of the 67 tests red under at least one** (`_compile_check/mutate.py` copies the kit to a scratch folder and applies them one at a time; nothing touches the kit). Three mutations were silent on the first run and were fixed: G5 and G13 (a test now checks every arc stays inside its corners; G13 now breaks the even-odd toggle, since a reversed comparison is the same test on a convex shape) and Z6 (it no longer compiles to a scope error). A13 was added so the tracker-failure test turns red. Among them the Lab tests' `MUTATE` twins:
+  - the names ignore the cards first (test13e, S2);
+  - the grace ignored (test12o, L1);
+  - corner smoothing in units (test11w [regress], G12);
+  - the director ignores the policy, and Calm shows the repeating rows (test11w [life], D1, D14);
+  - a step's moment never fires (test12q, D8);
+  - the spotlight pauses nothing outside (test12r, D11);
+  - the empty wall closes nothing (test11w [tap], T8), and the break at any medium (test12b [ontap], T13);
+  - M2 decision 11's unreachable Calm values left unnamed (W5).
+
+Run the check again with `bash _compile_check/build_and_run.sh <scratch folder>` (Git Bash). Run the mutations with
+`python _compile_check/mutate.py <kit folder> <scratch folder> [ids...]` (156 mutations, about 35 minutes, one compile at a time; the
+ids, such as `D1 S2`, run only those; `--check` only checks that each applies once).
+
+**Only Unity can check these:**
+- **JsonUtility on the records:** `List<WallKnot>` and the nested `WallShape` inside `ZoneData` and POIData; `List<TimeTag>` inside `EffectUse`; `List<ScopeCell>` as a look's knobs; `List<float>` as a use's box; the initialisers kept for missing keys (`cm_per_unit` 1, `kind` "section", `loops` 3, the On-tap order).
+- **Unity's API profile:** the compile used .NET 6's libraries; everything used (LINQ, tuples, local functions, `Math.Floor`) is in Unity's .NET Standard 2.1 profile, but only Unity's compile proves it.
+- **The Test Runner** finding the fixtures through the existing asmref, and the names it shows.
+- **The device:** the session's states against AR Foundation's real tracking states and Immersal's relocalisation after a pause; the tiles' seams under bilinear filtering and mipmaps; the U's frames against the museum's measured corners.
+- **The guards:** `RulePurityTests` and `DataInertTests` do not exist yet. By reading: every rule and record is plain C# with no engine type; the Data records name only `System`, Services (`ScopeCell`) and the Data assembly's `TimeTag`.
+
+## Decided by the Architect (2026-12-01, the developer away; to confirm)
+Questions 1-11 are taken as recommended:
+- **Faces:** a flat `WallFace` record with `joins` and `turn_deg`, written once the museum measures the U.
+- **Shapes:** one `WallShape` with `{x, y}` knots. `zone.schema` is regenerated to match.
+- **Sections:** each section is its own rect with both edges, and the Editor row edits both edges.
+- **Lost tracking:** the device's tracking decides when the wall is lost, and `ImmersalWallTracker`'s count of 10 is retired.
+- **Taps:** `CardTapRule.IsTap` moves down into Wall. A tap opens the On-tap look first, then the card from Story or the tag. The LivingRoom card tests change on purpose, and the change is named in M3's report.
+- **Where the code goes:** `EffectPolicy` and `OnTapSettings` go in `Wall/Runtime/Data` (their files in `app/`). `LookAwayRule` goes in `Wall/Rules/Session`.
+- **The panel's height stays 114 cm** until the museum measures it.
+- **The Paço import:** the Panorama's import changes `tour_step` to `step`, writes When as a TimeTag list, and makes `points` a bool.
+- **Device values:** the bleed, the tier caps, Limited and the 1 s fade are checked on the tablet. They are added to the Thursday checklist.
+- The builder's own decisions 1-9 are accepted.
