@@ -321,3 +321,8 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 ## The decision pass page (30 Nov, ~13:30)
 - `_4.12_Decision_Sheets.md`: 13 domain sheets + an overview (PT-PT), drafted by a writer agent from `_4.11`, the merge plan and the prints; Feedback added to the Unity order's block 1 by the Architect. Status: Time and the card decided; 10 nearly; several phones with a gap (its frames). 16 open questions, each with a recommendation.
 - The review page: https://claude.ai/artifact/BTStf9wCxVJF2Ln8XSXSjS (private; the developer's verdicts in its db collection `verdicts/<domain id>`: verdict approve|change, note, answers {q0: option index}). Source: scratchpad `sheets/` (index.html, sheets.json, img/); the writer's generator: scratchpad `sheets_tools/` (sheets_data.py → build_sheets.py).
+
+## The Unity plan decided (30 Nov, afternoon)
+- 6 analyses + adjudicator + red team → `_6.0_Unity_Implementation_Plan.md` (+ `_6.0_Unity_Plan_Inputs/`).
+- The developer: the ambitious MVP (P1 + P2 + stories + routes in full + Ask with real AI via a proxy) for a pilot on 1-2 real sections, questionnaires end of January; full restructure first by the safe path, with test triage (quarantine what will be redesigned, never fix content for tests); a real section printed 1:1 as the dev wall; LFS from now on, voices out of git (Unity), history kept; Android first; data split; FULL at night; index clean-up and the test plan batch as recommended.
+- The decision sheets page is no longer needed for review: its open questions take their recommended options inside each block.
