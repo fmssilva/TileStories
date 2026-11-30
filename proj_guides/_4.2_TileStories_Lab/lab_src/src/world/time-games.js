@@ -89,10 +89,7 @@ function capPostmark(c,L0,text,dark){var r=96,cx=L0.x0+L0.w-r-28,cy=L0.y0+r+28;c
   c.lineWidth=5;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill();c.stroke();c.setLineDash([10,8]);c.lineWidth=3;c.beginPath();c.arc(0,0,r-14,0,Math.PI*2);c.stroke();c.setLineDash([]);
   c.fillStyle=c32(CAP_ART.cobalt,1);var parts=String(text).split(" · ");capText(c,parts[0],0,-4,r*1.6,"700",parts[0].length>12?24:30,"--ts-font-body","center");if(parts[1])capText(c,parts[1],0,38,r*1.6,"700",36,"--ts-font-display","center");c.restore();ui.cap.stamp=text}
 
-/* ----- C5: the Gallery by date (5.2 › Gallery looks › Order) ----- */
-/* the order (As listed, the default; By date): D.app.galleryOrder (5.2 › Gallery looks › Order: the row is the index's, To 100 %) */
-D.app.galleryOrder="listed";
-on("gallery.items",function(items){return D.app.galleryOrder==="date"?galleryByDate(items):items});
+/* ----- C5: the Gallery by date: the carousel look's own Order (Library › 5.2 › Carousel › Order; media/gallery.js galleryOrder) ----- */
 
 /* ----- the voice registry ----- */
 on("voice.lines",function(V){V.auds(function(a){var who=" ("+(AUDN[a]||a)+")";[["tg_right","Guess the year · right"],["tg_close","Guess the year · close"],["tg_far","Guess the year · far"],["tg_end_line","Guess the year · the end"],

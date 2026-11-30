@@ -40,7 +40,7 @@ componentDef("slider",{name:"Slider",family:"controls",cls:"ts-slider",unity:"Au
     ["tick icon","a tick's picture (80 → 100 %: Fun's picture ticks), a UI icon before its words"]],
   // p: {v 0-1, label, marks:{from, to, pin 0-1, pinLabel}, valueText, kit, ticks:[{at 0-1, label}], bands:[{from, to 0-1, label, attrs}], aria:{min, max, now, text}, attrs (the host's data hooks on the track)}
   html:function(p){var pc=p.ticks?Math.round(p.v*1000)/10+"%":Math.round(p.v*100)+"%",m=p.marks,a=p.aria;
-    return'<div class="'+compCls("slider",[m?"marks":"",p.ticks?"ticks":""])+'">'+'<div class="ts-slider__head"><span>'+esc(p.label||"")+'</span><b class="ts-slider__value">'+esc(p.valueText||pc)+'</b></div>'+
+    return'<div class="'+compCls("slider",[m?"marks":"",p.ticks?"ticks":"",p.lands&&p.lands.length?"lands":""])+'">'+'<div class="ts-slider__head"><span>'+esc(p.label||"")+'</span><b class="ts-slider__value">'+esc(p.valueText||pc)+'</b></div>'+
       '<div class="ts-slider__track" role="slider" tabindex="0" aria-label="'+esc(p.label||"")+'" aria-valuemin="'+(a?a.min:0)+'" aria-valuemax="'+(a?a.max:100)+'" aria-valuenow="'+(a?a.now:Math.round(p.v*100))+'"'+(a&&a.text?' aria-valuetext="'+esc(a.text)+'"':"")+(p.kit?' data-kitdrag="'+p.kit+'"':"")+(p.attrs||"")+'>'+
         '<i class="ts-slider__fill" style="width:'+pc+'"></i>'+(m?'<i class="ts-slider__pin" style="left:'+Math.round(m.pin*100)+'%"><em>'+esc(m.pinLabel)+'</em></i>':"")+
         (p.eras||[]).map(function(r){return'<i class="ts-slider__era" style="left:'+Math.round(r.from*1000)/10+'%;width:'+Math.round((r.to-r.from)*1000)/10+'%"'+(r.title?' title="'+esc(r.title)+'"':"")+(r.attrs||"")+'>'+(r.label?'<em>'+esc(r.label)+'</em>':"")+'</i>'}).join("")+

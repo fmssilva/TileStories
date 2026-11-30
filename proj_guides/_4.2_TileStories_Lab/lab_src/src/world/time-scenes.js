@@ -200,7 +200,7 @@ AGSCENES.push({id:"tm_rings",where:"wall",label:"Through time · the rings stay 
   q:T("nothing: opens Through time, taps 1147, c. 1700 and today","nada: abre Através do tempo e toca em 1147, c. 1700 e hoje"),
   expect:T("The damage rings show at c. 1700 and today; at 1147 the palace's 3D model is gone, back at c. 1700; today its region shows today's river front.","Os anéis de dano aparecem em c. 1700 e hoje; em 1147 o modelo 3D do paço desaparece, volta em c. 1700; hoje a sua região mostra a frente ribeirinha de hoje."),
   setup:function(){ctsSetup()},
-  act:function(){var d={},bad=function(why){return tmsEnd([false,why,d])},ids,m3=function(){return!!ph.querySelector('[data-m3dwall="ribeira_palace"]')},ring=function(){var t=twlPlace(placeById("castle_hill"),performance.now()/1000);return t?t.ring:null};
+  act:function(){var d={},bad=function(why){return tmsEnd([false,why,d])},ids,m3=function(){return!!ph.querySelector('[data-m3dwall="ribeira_palace"]')&&!(typeof MODEL_SINK!=="undefined"&&MODEL_SINK.ribeira_palace)},   /* a model sinking away is gone (Time, part 3's M1 sink, call 213: stale since then) */ring=function(){var t=twlPlace(placeById("castle_hill"),performance.now()/1000);return t?t.ring:null};
     return tmsOpen().then(function(ok){if(!ok)return bad("no control from the ✦ menu");ids=tcTicks();return tmsTick(0)}).then(function(r){if(Array.isArray(r))return r;d.y1147={m3:m3(),ring:ring()};
       return tmsTick(ids.indexOf("c1700"))}).then(function(r){if(Array.isArray(r))return r;d.c1700={m3:m3(),ring:ring(),st:(twlPlace(placeById("castle_hill"),performance.now()/1000)||{}).state};
       return tmsTick(ids.length-1)}).then(function(r){if(Array.isArray(r))return r;d.today={m3:m3(),ring:ring(),wa:WA.stop};

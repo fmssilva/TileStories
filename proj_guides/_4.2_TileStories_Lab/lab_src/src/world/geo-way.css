@@ -55,3 +55,23 @@
 .ws-museum--left{translate:0 -50%}
 .ws-bar .ws-museum b{display:none}
 .ws-bar .ws-museum{width:var(--ts-dot-size);height:var(--ts-dot-size);padding:0}
+
+/* (80 → 100 % · The map) the arrow swings to its angle; Reduce Motion: it points at once (no swing) */
+.ts-motion-reduced .gw-arrow{transition:none}
+/* the card's Wall Locator: the museum (You are here: the visitor stands in it) at the wall's end it lies past, over the track's end, its
+   line under its name (the visitor's own mark, under the track, keeps "You are here" while the camera sees the wall) */
+.wloc--more{margin-top:var(--ts-space-5)}
+.wloc__museum{position:absolute;top:calc(var(--ts-space-5) * -1);translate:-50% 0;display:flex;flex-direction:column;align-items:center;max-width:70%;color:var(--ts-ink);text-align:center}
+.wloc__museum b{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body)}
+.wloc__museum small{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:400 var(--ts-size-caption)/1.25 var(--ts-font-body);color:var(--ts-ink-2)}
+.wloc__museum--right{translate:-100% 0;align-items:flex-end;text-align:right}
+.wloc__museum--left{translate:0 0;align-items:flex-start;text-align:left}
+/* the ring: "all of Lisbon around you", each place a small chip at the screen's edge, its arrow where it lies */
+.gw-ring{position:absolute;inset:0;z-index:4;pointer-events:none}
+.gw-ring__p{position:absolute;translate:-50% -50%;display:flex;align-items:center;gap:var(--ts-space-1);max-width:40%;padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-pill-radius);background:var(--ts-glass-ground);color:var(--ts-ink);box-shadow:var(--ts-shadow-raised);font:600 var(--ts-size-eyebrow)/1.2 var(--ts-font-body)}
+.gw-ring__p--right{translate:-100% -50%}.gw-ring__p--left{translate:0 -50%}
+.gw-ring__p b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600}
+.gw-ring__p .gw-arrow{flex:none;width:var(--ts-space-4);height:var(--ts-space-4);color:var(--ts-accent-text);transition:none}
+/* the route's end offer: today's city, or the last stop's Go see it */
+.gw-end{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);bottom:calc(var(--ts-touch-target) * 2 + var(--ts-space-4));z-index:8}
+.gw-end__btns{display:flex;flex-wrap:wrap;gap:var(--ts-space-2);margin-top:var(--ts-space-2)}

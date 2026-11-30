@@ -21,7 +21,7 @@ function sowScene(id){return(D.wall.scenes||[]).filter(function(s){return s.id==
 /* the step's block (its key on the card), "" for a story row or the hero */
 function sowBlockOf(st){return st&&/^b:/.test(st.ref||"")?st.ref.slice(2):""}
 /* the step's pick on its place: {id, at, word, from, use, scene} */
-function sowPick(st,p){var k=stepWorldPick(st,sowUses(p),sowBlockOf(st),stepVersion());k.use=k.id?byId(sowUses(p),k.id):null;k.scene=k.id&&!k.use?sowScene(k.id):null;
+function sowPick(st,p){if(st&&st.onWall==="today")return{id:"today",today:true,at:"start",word:-1,from:"step"};var k=stepWorldPick(st,sowUses(p),sowBlockOf(st),stepVersion());k.use=k.id?byId(sowUses(p),k.id):null;k.scene=k.id&&!k.use?sowScene(k.id):null;
   if(k.id&&!k.use&&!k.scene)k.missing=true;return k}
 /* the use's verdict for the visitor now: worldUsePlays with the gate's form */
 function sowVerdict(u){var r=u&&effectResolve(u);return worldUsePlays(u,{aud:audienceNow(),form:r?r.fx.form:"full"})}
@@ -31,6 +31,8 @@ G.sow=null;
 function sowOn(){return G.on&&typeof wtWall==="function"&&wtWall()&&ui.wt.where==="wall"}
 /* fire the step's pick: a use through the director, a scene's offer (world/wall-scene.js) */
 function sowFire(s,why){if(!s||s.fired)return;s.fired=true;var k=s.pick;
+  // (80 → 100 % · The map) the step's today form: where the place stands today (world/geo-way.js gwStepToday)
+  if(k.today){var ok=typeof gwStepToday==="function"&&gwStepToday(wtPlace());s.log.push({act:ok?"today":"skip",id:"today",why:ok?why:"no spot today"});return}
   if(k.scene){s.log.push({act:"scene",id:k.scene.id,why:why});sceneOffer(k.scene,s.st);return}
   if(!k.use)return;var v=sowVerdict(k.use);s.verdict=v;
   if(!v.play){s.log.push({act:"skip",id:k.use.id,why:v.why});return}
@@ -49,6 +51,7 @@ function sowWords(st){return String(stepText(st)||"").match(/\S+/g)||[]}
 
 /* ----- the passive marks: what the step's pick does for the scope bar's options, with no click ----- */
 function sowMarks(st,p,k){var out=[],who=AUDN[P.profile.audience]||P.profile.audience,m=motionNow();if(!k.id)return out;
+  if(k.today){out.push({k:"today",t:"Today's city shows where the place stands today (the places' layer, its spot lit) as the step starts; it goes with the step."});return out}
   if(k.missing){out.push({k:"not on this place",t:"The step picks a use this place no longer has: nothing plays."});return out}
   if(k.scene){var pl=scenePlan(k.scene,wsCtx());out.push({k:"after its line",t:"A scene plays after the step's line (nothing moves on the wall while words are read), offered first: Show me / Just tell me."});
     if(!pl.offer)out.push({k:"not offered",t:"For "+who+": not offered ("+pl.why+")."});
@@ -63,13 +66,13 @@ function sowMarks(st,p,k){var out=[],who=AUDN[P.profile.audience]||P.profile.aud
 /* ----- Editor: a step's On the wall row (Places › the POI › Guide script, beside the gesture) ----- */
 on("gstep.first",function(h,st,j){var p=typeof wtPlaceOfCard==="function"?wtPlaceOfCard():null;if(!p)return h;var path=expStepPath(j),k=sowPick(st,p),uses=sowUses(p),scs=sowScenes(p),
     def=stepWorldPick({},uses,sowBlockOf(st),""),du=def.id?byId(uses,def.id):null,
-    opts=[["auto","From its block"+(du?" ("+du.name+", at the start)":" (nothing)")],["none","None"]].concat(uses.map(function(u){return[u.id,u.name]})).concat(scs.map(function(s){return[s.id,"Scene · "+s.name]})),
+    opts=[["auto","From its block"+(du?" ("+du.name+", at the start)":" (nothing)")],["none","None"]].concat(p.today&&p.today.at?[["today","Today: where it stands (Today's city)"]]:[]).concat(uses.map(function(u){return[u.id,u.name]})).concat(scs.map(function(s){return[s.id,"Scene · "+s.name]})),
     body=psel(path+".onWall",opts);
   if(k.from==="step"&&k.use)body+=stepMomentHtml(path,st,"onWallAt","onWallWord");
   body+=expMarksHtml((k.from==="step"&&k.use?stepMomentMarks(st,"onWallAt","onWallWord",sowWords(st).length):[]).concat(sowMarks(st,p,k)));
   return h+row("On the wall",body,"What the place does on the wall at this step, in a tour on the wall: one of its world uses (Places › the POI › On the wall, a use cued by a tour step) or a scene told here (Places › The wall › On the wall), and when: at the step's start, at its end, or at a word of its line (tap the word; it is kept for each version of the line, its language and audience: a version with none plays at the step's start). From its block: a use whose placement names the step's block plays at its start. It plays through the director, one moment at a time; the mark says when it will not play and why. A scene always plays after the line, offered first.")});
 on("gstep.line",function(h,st){var p=typeof wtPlaceOfCard==="function"?wtPlaceOfCard():null,k=p?sowPick(st,p):null;if(!k||!k.id||k.from!=="step")return h;
-  var nm=k.use?k.use.name:k.scene?k.scene.name:"?",ws=sowWords(st);return h+' <span class="uses">· on the wall: '+esc(nm)+" "+esc(k.scene?"after its line":k.at==="word"?"at “"+(ws[k.word]||"?")+"”":k.at==="end"?"at the end":"at the start")+'</span>'});
+  var nm=k.today?"Today":k.use?k.use.name:k.scene?k.scene.name:"?",ws=sowWords(st);return h+' <span class="uses">· on the wall: '+esc(nm)+" "+esc(k.scene?"after its line":k.at==="word"?"at “"+(ws[k.word]||"?")+"”":k.at==="end"?"at the end":"at the start")+'</span>'});
 /* the self-test: a pick changes what plays on the wall during a tour (behaviour), not the still phone it compares */
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.tour\\.guideSteps\\.\\d+\\.(onWall|onWallAt)|D\\.wall\\.pois\\.\\d+\\.world\\.onWall\\.\\d+\\.points|"));
 /* each row's demo: the tour on the wall at that step */

@@ -100,8 +100,9 @@ const url = labUrl('#probe');
   ok('Editor: 5 · Ask Azu in three parts (round 14): What the visitor sees, Knowledge, The engine (with the test console), each with its rows', e1[0] && e1[1] && e1[1].length === 0, e1);
   // round P10.7e: make_route is list_add, its chip's word Ask's own (ask_list_offer, owner s7cam): the agent keeps ten words
   // round 80 % · Play and extras (calls 202, 203; stale since then, updated in P10.13): set_time is the tenth tool, its two words (ask_time_line,
-  // ask_time_year) the agent's eleventh and twelfth
-  ok('...the ten tools (guidance round 9: show_how; Play and extras: set_time), each with its policy; its twelve words', e1[2] === 10 && e1[3] === 12, e1);
+  // ask_time_year) the agent's eleventh and twelfth; round 80 → 100 % · The map (call 217's brief, _4.10 §5.4): show_today is the eleventh
+  // tool, its line (ask_today_line) the thirteenth word
+  ok('...the eleven tools (guidance round 9: show_how; Play and extras: set_time; the map: show_today), each with its policy; its thirteen words', e1[2] === 11 && e1[3] === 13, e1);
   ok('...the keys: where they came from, never the key itself', e1[4] && e1[5], e1);
   await R('var s=ed.querySelector(\'select[data-sel="@D.agent.pol.navigate_to"]\');s.value="confirm";s.dispatchEvent(new Event("change",{bubbles:true}))');
   ok('...a policy set in the Editor is the agent\'s', await R('D.agent.pol.navigate_to==="confirm"'));

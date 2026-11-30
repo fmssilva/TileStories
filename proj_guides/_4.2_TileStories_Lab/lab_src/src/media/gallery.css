@@ -15,3 +15,5 @@
 .ts-gallery__turn{display:flex;gap:var(--ts-space-2);margin-top:var(--ts-space-3)}
 /* the picture in view's words and credit under the strip (the Media frame's caption part): two lines held, so the card does not jump as it changes */
 .ts-gallery__cap{min-height:calc(var(--ts-size-caption) * 2.8);margin-bottom:0}
+/* (80 → 100 % · The map) By date's year band: the pictures' years in order, quiet under the strip, on the numerals' figures */
+.ts-gallery__years{margin:var(--ts-space-1) 0 0;text-align:center;font:600 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);font-variant-numeric:tabular-nums;color:var(--ts-ink-2)}

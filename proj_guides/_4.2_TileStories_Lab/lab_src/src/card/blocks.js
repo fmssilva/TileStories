@@ -8,7 +8,7 @@ function blockPreviewHtml(b,i){emitLatestFirst("blockPreviewHtml.before",b,i);va
   if(b.kind==="inline"&&b.c&&b.c.text&&!b.pattern){var iw=kindWords(b);h=(iw.title?'<div class="bt">'+esc(L(iw.title))+'</div>':"")+renderEl("paragraph",defStyle("paragraph"),{text:iw.text},0,true)}
   else if(b.kind==="inline"){var p=patternById(b.pattern),fw=kindWords(b);h=p?p.rows.map(function(r,j){return renderEl(r.kind,styleById(r.style)||defStyle(r.kind),{},j,true).replace('class="el-callout','class="el-callout')}).join(""):"";
     if(p&&p.rows[0].kind==="callout"&&(styleById(p.rows[0].style)||{o:{}}).o.calltap==="flip")h=renderEl("callout",styleById(p.rows[0].style),{text:fw.text,back:fw.back},0,false).replace(/^<div class="mv[^>]*>|<\/div>$/g,"")}
-  if(b.kind==="story")h=storyPic()+'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+esc(L(DEMO.title))+'</h3><p>'+esc(L(DEMO.lede))+'</p>';
+  if(b.kind==="story")h=storyPic(b)+'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+esc(L(DEMO.title))+'</h3><p>'+esc(L(DEMO.lede))+'</p>';
   if(b.kind==="before_after")h=renderEl("before_after",kstyle("before_after","before_after"),b.c||{},0,true);
   if(b.kind==="gallery")h=galleryHtml(kstyle("gallery","carousel"),{imgs:kindWords(b,"gallery").imgs||galleryPics(null)},true);
   if(b.kind==="audio_guide")h=renderEl("audio",defStyle("audio"),{},0,true);
@@ -154,7 +154,8 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.card\\.blockDefs\\.place_in_ar\\.o\\.|D\\.card\\.blockDefs\\.knowledge_check\\.o\\.appears|"));
 /* ----- previews: one per kind, drawn from its options ----- */
 /* the Story's picture: a wide block picture in the Media frame (components/media.js: the app's shape, bleed and dim) */
-function storyPic(){return compHtml("media",{cls:"story-pic",pic:'<img alt="" src="'+mediaSrc("media:paco_gallery_3")+'">',wide:true})}
+/* the Story block's picture: the block's own (its words' pic: the square's story shows the square), else its kind's (the palace front) */
+function storyPic(b){var ref=kindWords(b,"story").pic;return compHtml("media",{cls:"story-pic",pic:'<img alt="" src="'+mediaSrc(ref)+'" style="object-position:'+mediaFocus(ref)+'">',wide:true})}
 /* a small picture filling its tile (a timeline card, a related point, an answer): the frame with no corner of its own (its host clips it) */
 function tilePic(k){return compHtml("media",{pic:'<img alt="" src="'+mediaSrc(k)+'">',fill:true})}
 function hstrip(items){return '<div class="hstrip">'+items.join("")+'</div>'}
@@ -246,7 +247,7 @@ function wallLocatorHtml(look){var w=(D.wall.plane||{}).w||1,ps=(D.wall.pois||[]
     return'<div class="nbrs">'+nb(ps[mi-1],-1)+'<b>'+(me?esc(L(me.name)):"")+'</b>'+nb(mi>=0?ps[mi+1]:null,1)+'</div>'}
   var h=ps.map(function(p){var x=at(p.pos.x/w),mine=p===me,e=end(x);return'<i class="wloc__mark'+(mine?" wloc__mark--this":"")+'" data-wloc="'+esc(p.id)+'" style="left:'+x.toFixed(1)+'%">'+(mine?'<span class="wloc__name'+(e?" wloc__name--"+e:"")+'">'+TXH("wall_locator_this")+'</span>':"")+'</i>'}).join("");
   var you=visitorAlongWall();if(you!=null){var y=at(you),ey=end(y);h+='<span class="wloc__you'+(ey?" wloc__you--"+ey:"")+'" data-wloc="you" style="left:'+y.toFixed(1)+'%">'+uiIcon("user")+'<span class="wloc__name">'+TXH("wall_locator_you")+'</span></span>'}
-  return'<div class="wloc"><span class="wloc__track"></span>'+h+'</div>'}
+  var mk=pipe("wloc.marks",h);return'<div class="wloc'+(mk!==h?" wloc--more":"")+'"><span class="wloc__track"></span>'+mk+'</div>'}
 /* a recording's chapters (merge P6.0, H3; the Audio Guide and the Video's page): List rows (the list component, a row per chapter, its time
    at its end) or Chips on a row that scrolls; a tap starts the player. Unity: the chapters' ListRowView / ChipView */
 function chaptersHtml(look,chs){if(look==="off"||!chs||!chs.length)return"";var rows=look!=="chips";
@@ -305,7 +306,7 @@ var KPREV={
     (world/story-show.js joins story.preview: ▶ Watch · Tell it on the wall) */
  "story":function(b){var custom=(b.preview&&b.preview!=="inherit"?b.preview:kopt("story","preview"))==="custom",cw=b.c||{},ti=typeNoBreak(esc(L(cw.title||DEMO.title)));
    var h=custom?'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+ti+'</h3>'+renderEl("pull_quote",defStyle("pull_quote"),{},0,true):
-     storyPic()+'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+ti+'</h3><p class="capfade">'+esc(L(cw.lede||DEMO.lede))+'</p>';
+     storyPic(b)+'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+ti+'</h3><p class="capfade">'+esc(L(cw.lede||DEMO.lede))+'</p>';
    h=pipe("story.preview",h,b);
    return h+(storyResumes(b)?'<div class="resume">'+compHtml("button",{label:TXT("story_resume")+" · "+fmt(TXT("story_resume_left"),storyMinsLeft(b)),kind:"tonal",icon:"bookOpen",attrs:' data-go="story"',hook:"resume__go"})+'</div>':"")},
  /* the Timeline (P6.3, "the river of time"): Rail of pictures, the default: each event a tall picture (the Media frame) with its date set
@@ -378,7 +379,7 @@ var KPREV={
  /* round 80 % · The map (M14): the map is the place's static map, drawn from the open map data (world/geo-way.js tmapMapHtml), with its
     Show it on the wall and Directions under it */
  "today_map":function(b){var tmapReal=function(){return typeof tmapMapHtml==="function"?tmapMapHtml():renderEl("map",defStyle("map"),{},0,true)},w=kindWords(b,"today_map"),h=kopt("today_map","look")==="thennow"?'<div class="tnmap"><div><small>'+TXH("today_map_then")+'</small>'+tilePic("media:paco_gallery_3")+'</div><div><small>'+TXH("today_map_now")+'</small>'+tmapReal()+'</div></div>':'<div class="tmap__map">'+tmapReal()+'</div>';
-   return h+'<div class="tmap__words">'+compHtml("type",{role:"eyebrow",text:L(w.area||""),hook:"tmap__area"})+'<b class="tmap__place">'+esc(L(w.place||""))+'</b>'+(w.stood?'<p class="tmap__stood">'+esc(L(w.stood))+'</p>':"")+'</div>'+(typeof tmapButtons==="function"?tmapButtons():"")},
+   return h+'<div class="tmap__words">'+compHtml("type",{role:"eyebrow",text:L(w.area||""),hook:"tmap__area"})+'<b class="tmap__place">'+esc(typeof tmapTodayName==="function"?tmapTodayName():"")+'</b>'+(w.stood?'<p class="tmap__stood">'+esc(L(w.stood))+'</p>':"")+'</div>'+(typeof tmapButtons==="function"?tmapButtons():"")},
  /* Related (P6.3, "around it on the wall"): the wall's places (relatedPlaces, by their names in the visitor's language), Picture cards by
     default: each a picture with its category's symbol on a disc at its corner (Marker Config › 2.1), its category as the eyebrow and its
     name on the display face, on a strip that snaps (M1); List: one row a place (the List component); Next along the wall: one large card */

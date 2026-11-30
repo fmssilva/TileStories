@@ -1,60 +1,46 @@
-# Plan tracker: Lab round 80 → 100 % · Time, part 3 (calls 178, 211, 213, 214; `_4.11` §8.2)
+# Plan tracker: Lab round 80 → 100 % · The map and the card's today (calls 178, 216, 217; `_4.11` §8.3, §8.4)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- 80 → 100 % · Time, part 3". Scratch: `...scratchpad\t100c\` (print
-`t100c\cap\time100c.png`; outputs `t100c\out\`). One heavy run at a time (the `HEAVY_RUNNING` lock; stop a batch by killing its
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- 80 → 100 % · The map and the card's today". Scratch: `...scratchpad\m100\`
+(print `m100\cap\map100.png`; outputs `m100\out\`). One heavy run at a time (the `HEAVY_RUNNING` lock; stop a batch by killing its
 process tree). No git writes. 8642 stays up (stop 8644 by its port's process). Do not touch `__cond.md`, `IPCE/`, `___todo.md`,
-`__night_diary.md`. Media $0 (public domain / CC0 only, 1-2 drafts, the record names source and licence). No size or performance
-work, no Unity code. Order: 0, 1, 2, 3, 4, then the reruns. If long: finish 0 and 1, hand off 2 and 3 here.
+`__night_diary.md`. Media $0 (public domain only, 1-2 drafts, the record names source and licence; Wikidata keyless). No size or
+performance work, no Unity code. Order: 0, 1, 2, 3, 4, 5, then the core tier alone, then the reruns. If long: finish 0-2 and the core
+tier, hand off the rest here.
 
-## Handoff carried from the previous round (80 → 100 % · Time, part 2)
-- (1c) S1's dawn birds and the night watchman: no CC0 / public-domain recording on Commons; Freesound needs an account (the
-  developer's call). Stays listed.
-- (1e) G1's fly-back as marks, (1f) J3 as a 6.3 journey -> this round's 2.
-- (2a-2d) the loupe, What changed, A day in 1700, M1 -> this round's 1.
-- An era's short name -> decided (item 214): an optional author row -> this round's 0.
-- (Unity) the gaiola at 1758 (its Blender model), the eyewitness quotes (the historian), night's whole wall and the shader floor, the
-  massing's parallax, the caption beside its target: as listed in `_4.11` §8.1, §8.2.
+## Handoff carried from the previous round (80 → 100 % · Time, part 3)
+- Weak in its print (item 216) -> this round's 0: G1's marks over the highlight's label; M1's three sink frames identical.
+- (Unity / historian / account) as listed in `_4.11` §8.2.
 
 ## Steps
-- [x] plan: read the rules, the maps, the code; build at 0 (t100c/build0.txt)
-- [x] 0 eras' optional Short name row (Languages & Terms › eras), today's rule its fallback; test15a follows ([short], green)
-- [x] 1a the loupe (test15b [loupe]): Expert's How we know per change, the edge arrow, a fade-in, the glass inside a scene or a story
-- [x] 1b What changed (test15b [loupe], [stamp]): Expert's change list per region, the Time detective stamp's art ($0 SVG draft)
-- [x] 1c A day in 1700 (test15b [day]): the bells' hour names (Expert), Fun's guide waking the city, its 6.3 row "Along: the day is data"
-- [x] 1d M1 (test15b [m1]; the sink a reverse rise, Calm a fade, RM a cut): the sink a cut, the rise follows the replay (the gaiola at 1758 stays listed)
-- [x] 2a G1's (test15b [g1]) fly-back: the cards land on the ruler's track as marks
-- [x] 2b J3 (test15b [j3]; test14n's stale expectation updated) as a 6.3 journey, a rebuilding line after the quiet (eyewitness quotes stay listed)
-- [x] 3 the date-sound (test15b [dates]) rows' demos (13 June, Christmas: sound and volume) for the self-test
-- [x] 4 anything red that 0-3 touch: test14n (J3's journey), tm_zoom's story id, test9x [name] (the coverage label "Azu conducts" → "the guide conducts")
-- [x] tests (each alone, under the lock; log t100c/out/reruns.log): test15b, 15a, 14u, 14o, 14z, 14y, 14x, 14g, 13z, 10x, 10y, 10v, 10w, 14n, 14t green; test9x red only by the 8 lines awaiting render (EN+PT); self-test places bad=582 / exp bad=13 (none of this round's rows, all pre-existing), words bad=0; mutations: test15b's nine, test15a's short red. Was: of touched files (each alone), test15a, 14z, 14y, 14x, 14g, 13z, 10x, 10y, 9x
-- [x] print t100c/cap/time100c.png
-- [x] docs: PROTOTYPE_STRUCTURE, tests/README, EDITOR_INDEX 2.33.0, `_4.11` ticks, merge plan 215
+- [x] plan: read the rules, the maps, the code; build at 0 (m100/build0.txt)
+- [x] 0a G1's marks never share a spot with the highlight's label: their own row above the labels (`.ts-slider--lands`), the eras step up (test15b [g1] rects; mutation landrow red)
+- [x] 0b M1's sink visible over its time: `modelSinkAt` an ease-in-out (0.84 / 0.5 / 0.16 at a quarter / half / three quarters); print frames f 0.74 / 0.25 / 0.01 (test15b [m1]; mutation sinkcurve red)
+- [x] 1a one source: the Today Map's name and spot are the place's today (`tmapTodayName`, KWORDS.today_map keeps area and stood only); both read "The Praça Dom Luís I"
+- [x] 1b Library › 5.2 › Carousel › Order (As listed · By date, `gorder`), the year band (`galleryYearsHtml`), the viewer in the same order; one `storyPic(b)` (the block's own pic: the square's story shows the square)
+- [x] 2a You are here on the Wall Locator (`wloc.marks` pipe: the museum at its end) and in the welcome (`gwWelcomeOn`); Expert's line `gw_here_expert` (`gwHereLine`)
+- [x] 2b held in view (`gwHeldTrack`, with Today's city on, 1.5 s), the ring (`geoRing` pure, `gwRingPaint`, 3.1 › Georeference › All of Lisbon around you), the arrow's swing (RM none)
+- [x] 2c Expert's times (`geoTransitMin`, `gw_times`) and opening line (Practical Info's `open` row, `gwOpenLine`); the phone's map app (geo:, Settings and Ask); Fun's one Let's go! for the grown-up
+- [x] 2d the step's On the wall: Today (`gwStepToday`), Ask's `show_today` (tool + offline), the route's end offer (`gwEndPaint`, once a visit); test8t's stale count updated
+- [ ] 3a Today's city: Expert's street names, a scale bar, the search's filters on the pins, Calm's no fly-to
+- [ ] 3b the route's line, the treasure map's lines, a dark treasure form; Fun's chalk lines (Playful style option)
+- [ ] 3c the rise: Fun's pop and soft tick, Expert's heights on tap, the sources line
+- [ ] 3d the old plans: 1756-58 plan's old streets (faint, Reconstruction), the whole Baixa; M8 Tinoco's 1650 plan draped
+- [ ] 3e M16: more Where today questions, Expert's drag, the distance off in metres, Warmer by distance, the bank's Add a spot
+- [ ] 4a the Editor's georeference: Pick on the map (a real map picker)
+- [ ] 4b control points' keyboard nudge and snapping
+- [ ] 4c half-automatic registration: Wikidata proposals by name, the point proposer
+- [ ] 4d the fit's along-river stage per section, the 22 m panel's piecewise scale, section blending tested on one section
+- [x] 4e App › 1.2 › Components › Map stays proposed: the Lab draws static pictures with pins; the component waits for Unity's map engine (Cesium 2D or the static textures), so it is built once (`_4.11` §8.3)
+- [~] 5 anything red 0-2 touch: fixed (test8t, tm_rings, geo_go, test10f's crash); this domain's bin (c) (test8p, test11a, test12h, test13o) handed off
+- [x] core tier alone (m100/core_run.sh, 05:12-06:14 on this tree, port 8642, no worktree: no git writes; out m100/core/): self-test ok=4709 behaviour=5366 bad=997 (19 min; this round's one: 3.1's ring row, now behaviour); run_tests --core 39 files, 812 checks passing, 31 failing in 12 files, 1 crashed (42 min). Sorted: (a) test10f crashed: publish refused on a `:has()` this builder added to geo-way.css mid-run (fixed: a class); test9da 1 and test10n [script]: this round's new voice lines await the render (the Architect); (b) none; (c) the rest, all already in `_4.11` §8.12 (test10h, 10m, 10n, 10p, 10q, 11l, 8n, 8o, 9n, 9t, 9u)
+- [x] reruns, each alone (m100/reruns.sh → m100/rr/summary.txt): test14r 7/0, 14t 16/0, 15c 12/0, 15b 20/0, 15a 16/0, 14x 5/0, 10x 40/0, 10y 37/0, 8t 36/0; test14i 13/0 and 14s 9/0 after the stale tm_rings and geo_go expectations; test10f [list] (c, §8.12), test9n NO DEMO (c, the routes' icon row, §8.12), test9da 1 and test9x 2: the 8 new or registered lines wait for the render
+- [x] print m100/cap/map100.png (steps 0-2; 3-4 not built)
+- [x] docs: PROTOTYPE_STRUCTURE, tests/README, EDITOR_INDEX 2.34.0, `_4.11` ticks, merge plan 218
 
 ## Notes
-- 0: `eraShortOf` (world/time-control.js: the author's `t.short`, else `eraShort`), the fit ladder name → own short → the rule's cut →
-  initial (`tcErasFit`, data-cut); row Languages & Terms › Eras › an era › Short name (editor/words-tab.js, `data-ftshort`, kind inherit,
-  placeholder the rule's cut); the Lab's Manueline "Manu."; the open ruler redraws after a term edit.
-- 1a/1b: `loupeArrow`, `changesOfSection` (world/time-play-plan.js, pure); `tlHow`, `tlLeft`, `tlArrow`, `tlList`, `tlListDraw`
-  (world/time-loupe.js); the glass stays inside a scene / a wall story (closes only for a film); `.tlp--in` fade, `.tlp__arrow`,
-  `.tlp-list` (time-loupe.css); `MEDAL_ART` + `albumMarkArt` (screen/album.js), the stamp's `art` prop (components/lists.js, .css);
-  words tl_list_head, tl_list_stayed, tl_how_gone, tl_how_gone_card, tl_how_built, tl_how_stayed, tl_arrow_aria (screen words).
-- 1c: Day stops' `bell` (world/time-plan.js), `dayKnots` + day1700.day shares (world/time-play-plan.js), `jnBellNow` + ws.topLabel,
-  Fun's wake (`JN.wake`, azMood big, beat `dy_wake`) (world/time-journey.js); rows 3.1 › Time › The day › a stop › Its bell
-  (world/time-day.js), 6.3 › the show › Along, each Day stop's share and Quick's, a part's At (hour), a still's hour (world/wall-show.js).
-- 1d: `MODEL_SINK`, `modelWallSinking` (media/model.js); time-journey places the models as the years cross.
-- 2a: the slider's `lands` prop (components/controls.js, .css `.ts-slider__land`), `tcLands` (world/time-control.js), sort.landed pushes
-  `ui.tc.lands` (world/wall-sort.js).
-- 2b: journey `morning_1755` (world/time-play-plan.js: zoom stops, story, end), `journeyStops`, `journeyOfZoom`; storyOfJourney's zoom
-  beats and end kind "quiet" (world/story-plan.js STORY_RULES.ends + quiet_s, P.end.when; world/story-show.js stEnd); the highlight's
-  telling removed (world/time-plan.js), `storyOfZoom` and the "zoom:" prefix gone; tcMorningStory finds the journey; jnRows zoom-aware;
-  words jn_morning_* (the same texts: their recordings keep) + jn_morning_rebuild (new); time-day-scenes tm_zoom expects the journey.
-- 3: rowDemos + modelSig "#dates" for D.wall.dateSounds (world/time-day.js).
-- tests: tests/test15b.js (new, ALL PASS), test15a [short] (ALL PASS), test14n (stale J3 updated, ALL PASS), test14t ALL PASS.
+- prints: m100/cap/s0_g1_expert.png, s0_sink0-2.png (the print's sink set to 6 s for the slow shots), s1_tmap.png, s1_city.png, s1_gallery.png, s1_square_story.png; before: t100c/cap/p7_lands.png, p5_sink0-2.png
+- test15c (new): 13 PASS alone (m100/out/t15c.txt, 63 s); MUTATE=1: 11 red (m100/out/t15c_mut.txt)
+- test15b: 24 PASS alone (m100/out/t15b.txt), mutations sinkcurve and landrow red
 
 ## To 100 %
-- (1c S1) dawn birds and the night watchman: no CC0 / public-domain recording on Commons; Freesound's CC0 needs an account (the
-  developer's call).
-- (1d M1) the gaiola at 1758 (Unity: its Blender model).
-- (2b J3) the eyewitness quotes as How we know (the historian's pick).
-- (Unity) the clear glass's true perspective (a stencil-masked TimePatch), night's whole wall and the shader floor, the massing's
-  parallax, the caption beside its target: as listed in `_4.11` §8.1, §8.2.
+- HANDED OFF (the next sub-step is 3a): 3 (Today's city's polish, the rise, the old plans, M16) and 4 (the Editor's georeference) and 5 (bin c: test8p, test11a, test12h, test13o) hand off here.

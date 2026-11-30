@@ -31,6 +31,9 @@ function modelTurn(st,dx,dy,yawOnly){var y=((st.yaw+dx*0.5)%360+360)%360,p=yawOn
 function modelZoomBy(st,f){return{yaw:st.yaw,pitch:st.pitch,zoom:Math.max(MODEL_ZOOM[0],Math.min(MODEL_ZOOM[1],st.zoom*f))}}
 /* the rise's clip at time t of d seconds: how much of the model is shown (0-1, eased out); d 0: all of it */
 function modelRiseAt(t,d){if(!(d>0))return 1;var k=Math.max(0,Math.min(1,t/d));return 1-Math.pow(1-k,3)}
+/* (80 → 100 % · The map, step 0) the sink's clip shown at t of d seconds: an ease-in-out from 1 to 0, so the model is seen going down
+   over the whole sink (the rise's ease-out played backwards kept it standing until its last tenths, then dropped it at once) */
+function modelSinkAt(t,d){if(!(d>0))return 0;var k=Math.max(0,Math.min(1,t/d));return 1-k*k*(3-2*k)}
 
 /* ----- the configuration: the card's 3D Model block, by its key ----- */
 /* a point's card (the open point's is D.poi's) */
@@ -144,7 +147,8 @@ function modelWallBoxes(){if(!(worldOn()&&ui.view==="main"&&ui.stop!=="full"))re
 /* the rise, per place: {form, t0, d, how: "rise" | "fade" | "none"} once the wall has shown it this visit */
 var MODEL_RISE={};
 /* (round Time, part 3, M1) the sink, per place: {t0, d, how} while a model steps down with its place (the years swept past its Lost year):
-   its rise played backwards into the tiles (Calm: a fade out; Reduce Motion, or a still model: a cut, no sink at all) */
+   its clip going down into the tiles over the rise's time, an ease-in-out (modelSinkAt) (Calm: a fade out; Reduce Motion, or a still
+   model: a cut, no sink at all) */
 var MODEL_SINK={};
 function modelWallSinking(placeId,m){var SK=MODEL_SINK[placeId];if(SK)return(performance.now()-SK.t0)/1000<SK.d?SK:null;
   // Reduce Motion: a cut (no sink); Calm: a fade out; else the rise's own way backwards
@@ -187,8 +191,8 @@ function modelLabelSpot(id,el,box){var P=worldToScreen((box.x0+box.x1)/2,box.y0)
 /* draw the wall's models (one block's, one place's, or all); the rise runs its frames, then the model stands */
 function modelWallPaint(key,placeId){if(isSelfTest())return;ph.querySelectorAll("[data-m3dwall]").forEach(function(cv){var id=cv.dataset.m3dwall,m=modelWallOf(id);if(!m||placeId&&id!==placeId||key&&m.cfg.key!==key)return;
   var R=modelWallRise(id,m),t=(performance.now()-R.t0)/1000,f=R.how==="rise"?modelRiseAt(t,R.d):1;cv.style.opacity=R.how==="fade"?String(modelRiseAt(t,R.d)):"";R.f=R.how==="fade"?modelRiseAt(t,R.d):f;
-  // its sink: the rise backwards (the same curve from its end), then the canvas goes (modelWallPlace)
-  var SK=MODEL_SINK[id],ts=SK?(performance.now()-SK.t0)/1000:0;if(SK){var g=modelRiseAt(Math.max(0,SK.d-ts),SK.d);f=SK.how==="rise"?g:1;cv.style.opacity=SK.how==="fade"?String(g):"";SK.f=g}
+  // its sink: the clip going down over its whole time (modelSinkAt), then the canvas goes (modelWallPlace)
+  var SK=MODEL_SINK[id],ts=SK?(performance.now()-SK.t0)/1000:0;if(SK){var g=modelSinkAt(ts,SK.d);f=SK.how==="rise"?g:1;cv.style.opacity=SK.how==="fade"?String(g):"";SK.f=g}
   modelPaint(cv,m.cfg,modelState(m.cfg),{wall:true,rise:(SK?SK.how:R.how)==="rise"?f:1}).then(function(){if(SK){if(ts<SK.d)requestAnimationFrame(function(){modelWallPaint(null,id)});else modelWallPlace();return}
     if((R.how==="rise"||R.how==="fade")&&t<R.d)requestAnimationFrame(function(){modelWallPaint(null,id)})}).catch(function(e){MODEL_WHY[m.cfg.key]="the model did not load ("+String(e&&e.message||e)+")"})})}
 /* the rise plays again (the Editor's ▶ on its rows; the wall found again) */

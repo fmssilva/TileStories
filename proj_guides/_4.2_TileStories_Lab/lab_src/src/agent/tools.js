@@ -15,6 +15,8 @@ var AGTOOLS={search_library:{ro:true,label:"Search the library",what:"Searches t
   start_tour:{label:"Start the tour",what:"Plays the point's authored tour, in the mascot's recorded voice."},
   /* round 9 (_3.8 section 3.4): "how do I…?" about the app, answered from the guidance's own App items (their words) with a Show me card */
   set_time:{label:"Set the time",what:"Moves the wall's time to a stop of its Years axis (or a year between them): the markers, the region's pictures and the guide follow."},
+  /* round 80 → 100 % · The map (_4.10 §5.4): where a place stands today, drawn on the wall (world/geo-way.js) */
+  show_today:{label:"Show it today",what:"Shows where a place of the wall stands in today's city: its spot today lit on the wall, and how far it is from the museum."},
   show_how:{ro:true,label:"Show how",what:"Answers a “how do I…” about the app from its own tips (Guide › The mascot speaks up: the feature's words) and adds a Show me card under the answer that plays the gesture. Never for the history."}};
 /* the wall's places a list_add names (its "poi:" ids are the wall's points: a place's point, world/route-lead.js rtPlaceOfPoint), those
    with a story, each once */
@@ -54,6 +56,8 @@ function agTools(where,turn){var tg=agTargets(),ids=tg.map(function(t){return t.
     function(a){var it=how[hf.indexOf(a.feature)],sh=turn.shows||(turn.shows=[]);if(sh.indexOf(it.id)<0)sh.push(it.id);gdTold(it.id,"Ask the mascot, the live agent");return{feature:a.feature,does:gdTryWord(it),says:gdTryHowLine(it),card:"A Show me card is under your answer: say it in one short phrase."}},function(){return""});
   /* round 80 % · Play and extras (G5): set_time, the wall's time moved by the answer (world/time-games.js) */
   if(typeof askTimeTool==="function")askTimeTool(add);
+  /* round 80 → 100 % · The map: show_today, a place's spot today on the wall (world/geo-way.js) */
+  if(typeof askTodayTool==="function")askTodayTool(add);
   return out}
 /* the show_how policy's demo: a scripted "how do I…" answer in the dock's conversation, with its Show me card (no model asked) */
 var GD_HOW_DEMO_Q=T("How do I see the before and after?","Como vejo o antes e depois?");

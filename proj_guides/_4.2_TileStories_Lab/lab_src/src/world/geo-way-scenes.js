@@ -3,7 +3,7 @@
    - geo_here: ✦ › Today's city: You are here at the wall's right end (the museum, 3 km past it); during a tour of the wall, the strip's
      museum mark; a place tapped: its badge without the arrow while the facing is not verified; Places › The wall › Georeference ›
      Facing verified On (a real click): the arrow, turned by the bearing minus the facing;
-   - geo_go: the card's Map today page: Directions opens Go see it (the guide's line); Settings › Maps app Ask offers Google and Apple; the
+   - geo_go: the card's Map today page: Directions opens Go see it (the guide's line); Settings › Maps app Ask offers Google, Apple and the phone's own map app (geo:); the
      URL carries only the destination; Save it for later puts it in My list and on the visit card's To see in the city; never during a tour
      step;
    - geo_city: the search's map › Today's city: the static map, the band, the pins, You at the edge; a pin's summary (the strip shares the
@@ -40,7 +40,7 @@ AGSCENES.push({id:"geo_go",where:"wall",label:"From the wall to the city · Go s
   act:function(){var d={},bad=function(why){return gwsEnd([false,why,d])};pointOpen("painting");pageOpen("today_map");renderPhone(false);
     return twUntil(function(){return!!ph.querySelector('.tmap-real [data-gwgo],[data-gwgo$="|card"]')},5000).then(function(ok){d.map=!!ph.querySelector(".tmap-real img");if(!ok||!d.map)return bad("the card's Map today has no real map with Directions");
       gsTap('[data-gwgo$="|card"]');return twUntil(function(){return!!ph.querySelector(".gw-go")},3000)}).then(function(r){if(Array.isArray(r))return r;d.btns=[].map.call(ph.querySelectorAll(".gw-go [data-gwopen]"),function(x){return x.dataset.gwopen}).join();
-      if(d.btns!=="google,apple")return bad("Ask does not offer Google and Apple ("+d.btns+")");gsTap('.gw-go [data-gwopen="google"]');d.url=ui.gw.url;var at=placeTodaySpot(placeById("ribeira_palace"));
+      if(d.btns!=="google,apple,geo")return bad("Ask does not offer Google, Apple and the phone's own map app ("+d.btns+")");gsTap('.gw-go [data-gwopen="google"]');d.url=ui.gw.url;var at=placeTodaySpot(placeById("ribeira_palace"));
       if(!/^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=/.test(d.url)||/origin|saddr|daddr=Current/i.test(d.url)||d.url.indexOf(String(at.lat))<0)return bad("the URL is not destination-only ("+d.url+")");
       gsTap('.gw-go [data-gwsave]');return gsWait(300)}).then(function(r){if(Array.isArray(r))return r;d.fav=favOn("ribeira_palace");d.later=P.cityLater.slice();if(!d.fav||d.later.indexOf("ribeira_palace")<0)return bad("Save it for later did not reach My list and the visit's list");
       gwGoClose();goScreen("main",{stop:"closed"});renderPhone(false);vcLast={};capDemo("card");return twUntil(function(){return!!vcLast.rows},8000)}).then(function(r){if(Array.isArray(r))return r;d.rows=(vcLast.rows||[]).slice();d.city=vcLast.city;

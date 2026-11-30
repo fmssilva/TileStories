@@ -1313,3 +1313,11 @@ What each test file in this folder checks, by the modules it covers. How to run 
   (MUTATE: arrow, list, stamp, day, bell, sink, lands, j3, quiet). Stale expectations updated (naming the change): test14n (J3's telling
   is the journey `journey:morning_1755`, its home world/time-play-plan.js loaded), `tm_zoom` in `world/time-day-scenes.js` (the story's
   id).
+- **80 → 100 % · The map and the card's today** (calls 178, 216, 217; `_4.11` §8.3, §8.4): `tests/test15c.js` (about 1 min) through the
+  visitor's controls: [today] the card's Today Map and Today's city name the palace's spot alike, one edit reaching both; [gallery] Order By
+  date, its year band, a real click opening the viewer on the same picture; [story] the square's Story block its own picture; [here] You are
+  here on the Wall Locator (Expert's Madre de Deus line) and in the welcome; [held] a place held in view with Today's city on; [ring] the
+  ring inside the phone, no two on one spot, none unverified, Off or at text L; [swing] the arrow's swing, none under Reduce Motion; [go]
+  Expert's times and opening line, the phone's map app's geo: URL by a real click, Fun's one Let's go!; [step] a tour step's today form;
+  [ask] show_today in the live manifest and offline; [end] the route's end offer, a real click opening today's city. `MUTATE=1` turns each
+  red. test15b gains [m1]'s sink curve (`sinkcurve`) and [g1]'s marks off the labels (`landrow`); test8t counts eleven tools.

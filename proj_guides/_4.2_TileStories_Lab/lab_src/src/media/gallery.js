@@ -43,9 +43,14 @@ function galleryDotsFollow(c){if(!c.classList||!c.classList.contains("el-car"))r
   m.querySelectorAll("i").forEach(function(d,i){d.classList.toggle("on",i===best)});
   var cp=c.parentNode.querySelector(":scope > [data-gcap]"),fr=c.children[best];if(cp&&fr&&fr.dataset.mref&&cp.dataset.gcap!==fr.dataset.mref)cp.outerHTML=galleryCapHtml(fr.dataset.mref)}
 document.addEventListener("scroll",function(e){galleryDotsFollow(e.target)},true);
+/* (80 → 100 % · The map) the look's Order (Library › 5.2 › Carousel › Order): As listed, or By date (the pictures in the order of what
+   they depict, Library › 5.1 › Depicts, the undated last: world/time-play-plan.js galleryByDate) */
+function galleryOrder(ci,order){return order==="date"&&typeof galleryByDate==="function"?galleryByDate(ci):ci}
+/* By date's year band under the pictures: each dated picture's year, once ("1662 · 1687 · 1755 · 1757"), today's as the word */
+function galleryYearsHtml(ci){var y=typeof galleryYears==="function"?galleryYears(ci):[];return y.length?'<p class="ts-gallery__years">'+y.map(function(v){return esc(v==="today"?TXT("gallery_years_today"):v)}).join(" · ")+'</p>':""}
 /* the component inline: live (One at a time pages; the others are their still look, the strip scrolling), its caption under it */
-function galleryHtml(st,c,live){var o=st.o||{},ci=c.imgs||D.poi.galleryImgs.slice(0,3);
-  var h='<div class="ts-gallery ts-gallery--'+(o.layout||"peek")+'" data-gallery="'+(c.point||"")+'">'+(live&&o.layout==="one"?galleryOne(st,ci):carouselStill(st,c))+'</div>';
+function galleryHtml(st,c,live){var o=st.o||{},ci=galleryOrder(c.imgs||D.poi.galleryImgs.slice(0,3),o.gorder),c2=Object.assign({},c,{imgs:ci});
+  var h='<div class="ts-gallery ts-gallery--'+(o.layout||"peek")+'" data-gallery="'+(c.point||"")+'"'+(o.gorder==="date"?' data-gorder="date"':"")+'>'+(live&&o.layout==="one"?galleryOne(st,ci):carouselStill(st,c2))+(o.gorder==="date"?galleryYearsHtml(ci):"")+'</div>';
   return h+(c.cap?'<div class="el-pic el-pic--cap"><figcaption>'+esc(L(c.cap))+'</figcaption></div>':"")}
 on("renderEl.answer",function(a){if(a.kind!=="carousel")return;var c=a.c||{},st=a.style||{o:{}};if(!Object.keys(c).length)c=LAB.demoC.carousel||{};
   var h=galleryHtml(st,c,!a.still);return a.still?h:wrapMv(h,entranceOf(st),a.i)});
@@ -54,8 +59,11 @@ ph.addEventListener("pointerdown",function(e){var t=e.target.closest&&e.target.c
   var up=function(ev){document.removeEventListener("pointerup",up,true);var dx=ev.clientX-x0,dy=ev.clientY-y0;if(Math.abs(dx)>=GALLERY_SWIPE&&Math.abs(dx)>Math.abs(dy)){turn(t,dx<0?1:-1);feedback("slide");t.dataset.swiped="1"}};
   document.addEventListener("pointerup",up,true)},true);
 /* ----- the full-screen host: the viewer ----- */
-function galleryOpen(pointId,at,from){ui.gallery={point:pointId||(ui.m&&ui.m.poi)||"painting",from:from||"card"};ui.viewerAt=at||0;goScreen("viewer");renderPhone(false);emit("gallery.opened",ui.gallery)}
-function viewerScreen(){var imgs=galleryPics(ui.gallery&&ui.gallery.point),i=ui.viewerAt%Math.max(1,imgs.length),c=D.card.ctl.viewer.counter;
+function galleryOpen(pointId,at,from,order){ui.gallery={point:pointId||(ui.m&&ui.m.poi)||"painting",from:from||"card",order:order||""};ui.viewerAt=at||0;goScreen("viewer");renderPhone(false);emit("gallery.opened",ui.gallery)}
+/* the viewer's pictures: the point's, in the order of the gallery it was opened from (the Gallery page: the card's Gallery block's look) */
+function galleryViewerPics(){return galleryOrder(galleryPics(ui.gallery&&ui.gallery.point),ui.gallery&&ui.gallery.order)}
+function galleryPageOrder(){return typeof kstyle==="function"?(kstyle("gallery","carousel").o||{}).gorder||"":""}
+function viewerScreen(){var imgs=galleryViewerPics(),i=ui.viewerAt%Math.max(1,imgs.length),c=D.card.ctl.viewer.counter;
   return '<div class="viewer" data-viewer="'+(ui.gallery&&ui.gallery.from||"page")+'"><div class="vtop"><button type="button" data-vback="1" aria-label="'+TXH("page_back")+'">&#8249;</button>'+(c==="chips"?'<div class="vchips">'+imgs.map(function(x,j){return'<button type="button" data-vat="'+j+'" aria-pressed="'+(j===i)+'" aria-label="'+esc(fmt(TXT("viewer_position"),j+1,imgs.length))+'"><i></i></button>'}).join("")+'</div><span class="vcount">'+esc(fmt(TXT("viewer_position"),i+1,imgs.length))+'</span>':c==="count"?'<span class="vcount">'+esc(fmt(TXT("viewer_position"),i+1,imgs.length))+'</span>':"<span></span>")+'</div>'+
    compHtml("media",{cls:"vpic",pic:'<img alt="" src="'+mediaSrc(imgs[i])+'">',fill:true})+'<div class="vcapt">'+galleryViewerWords(imgs[i])+'<em>'+TXH("zoom_hint")+'</em></div></div>'}
 /* the viewer's words: the picture's own caption and credit (its record's) */
@@ -65,17 +73,18 @@ screenDef("viewer",{name:"The picture viewer",draw:viewerScreen,over:"main"});
 document.addEventListener("click",function(e){var t=e.target;if(!ph.contains(t))return;
   /* One at a time: a swipe's own click is swallowed (it turned the frame); a tap opens the viewer at the picture in the frame */
   var tv=t.closest(".ts-gallery .trv");if(tv){e.stopPropagation();e.preventDefault();if(tv.dataset.swiped){delete tv.dataset.swiped;return}galleryOpen(tv.closest("[data-gallery]").dataset.gallery||null,+tv.dataset.i||0,"card");return}
-  var gp=t.closest(".ts-gallery [data-gpic]");if(gp){e.stopPropagation();e.preventDefault();galleryOpen(t.closest("[data-gallery]").dataset.gallery||null,+gp.dataset.gpic,"card");return}
-  var vi=t.closest(".blk .el-pic img, .blk .fr img");if(vi&&ui.view==="gallery"){e.stopPropagation();var all=Array.prototype.slice.call(scr.querySelectorAll(".blk img"));galleryOpen(null,Math.max(0,all.indexOf(vi)),"page");return}
+  var gp=t.closest(".ts-gallery [data-gpic]");if(gp){e.stopPropagation();e.preventDefault();var gh=t.closest("[data-gallery]"),go=gh.dataset.gorder||"";
+    if(go){galleryOpen(gh.dataset.gallery||null,0,"card",go);ui.viewerAt=Math.max(0,galleryViewerPics().indexOf(gp.dataset.mref));renderPhone(false);return}galleryOpen(gh.dataset.gallery||null,+gp.dataset.gpic,"card");return}
+  var vi=t.closest(".blk .el-pic img, .blk .fr img");if(vi&&ui.view==="gallery"){e.stopPropagation();var all=Array.prototype.slice.call(scr.querySelectorAll(".blk img"));galleryOpen(null,Math.max(0,all.indexOf(vi)),"page",galleryPageOrder());return}
   var va=t.closest("[data-vat]");if(va){e.stopPropagation();ui.viewerAt=+va.dataset.vat;renderPhone(false);return}
   if(t.closest("[data-vback]")&&ui.view==="viewer"){e.stopPropagation();var from=ui.gallery&&ui.gallery.from;ui.gallery=null;if(from==="page"){goScreen("gallery");renderPhone(false)}else back();return}
   var vp=t.closest(".viewer img");if(vp&&!ui.viewerSwiped){e.stopPropagation();vp.classList.toggle("z2");return}},true);
 ph.addEventListener("pointerdown",function(e){var v=e.target.closest&&e.target.closest(".viewer .vpic");if(!v)return;var x0=e.clientX,y0=e.clientY;ui.viewerSwiped=false;
-  var up=function(ev){document.removeEventListener("pointerup",up,true);var dx=ev.clientX-x0,dy=ev.clientY-y0,n=galleryPics(ui.gallery&&ui.gallery.point).length;
+  var up=function(ev){document.removeEventListener("pointerup",up,true);var dx=ev.clientX-x0,dy=ev.clientY-y0,n=galleryViewerPics().length;
     if(n&&Math.abs(dx)>=GALLERY_SWIPE&&Math.abs(dx)>Math.abs(dy)){ui.viewerSwiped=true;ui.viewerAt=(ui.viewerAt+(dx<0?1:-1)+n)%n;feedback("slide");renderPhone(false);setTimeout(function(){ui.viewerSwiped=false},0)}};
   document.addEventListener("pointerup",up,true)},true);
 /* ----- the Gallery page and its pictures in the Editor ----- */
-function galleryScreen(){emitLatestFirst("galleryScreen.before");return pipe("galleryScreen.html",topbar(esc(L(secById("media").name))+" &#8250; <b>"+TXH("gallery_name")+"</b>")+'<div class="pg"><div class="blk">'+(D.poi.galleryImgs).map(function(g,i){return renderEl("picture",defStyle("picture"),{img:g,cap:T("Picture "+(i+1),"Imagem "+(i+1))},i)}).join("")+'</div></div>')}
+function galleryScreen(){emitLatestFirst("galleryScreen.before");return pipe("galleryScreen.html",topbar(esc(L(secById("media").name))+" &#8250; <b>"+TXH("gallery_name")+"</b>")+'<div class="pg"><div class="blk">'+galleryOrder(D.poi.galleryImgs,galleryPageOrder()).map(function(g,i){return renderEl("picture",defStyle("picture"),{img:g,cap:T("Picture "+(i+1),"Imagem "+(i+1))},i)}).join("")+'</div></div>')}
 ed.addEventListener("click",function(e){var g=e.target.closest("[data-gal]");if(!g)return;e.stopPropagation();var a=D.poi.galleryImgs,i=a.indexOf(g.dataset.gal);if(i>=0)a.splice(i,1);else a.push(g.dataset.gal);D.poi.galleryImgs=a;renderEditor();goScreen("gallery");renderPhone(false)},true);
 
 screenDef("gallery",{name:"The gallery page",draw:galleryScreen});

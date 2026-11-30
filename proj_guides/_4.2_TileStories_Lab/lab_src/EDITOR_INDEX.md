@@ -1,7 +1,23 @@
-# The TileStories Editor index (version 2.33.0, edit in place, 2026-11-30)
+# The TileStories Editor index (version 2.34.0, edit in place, 2026-11-30)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.34.0** (2026-11-30) records round 80 → 100 % · The map and the card's today (calls 178, 216, 217; `_4.11` §8.3, §8.4). No
+node moved; rows are added on 5.2, 3.1 and 3.3.8, one tool on 7.5, and one data home is folded into its row:
+- **5.2 Media looks › Carousel › a look** gains **Order** (As listed · By date): By date puts the pictures in the order of what each
+  depicts (5.1 › Depicts; the undated last) with a band of their years under them, and the viewer turns in the same order. It replaces
+  the data-only `D.app.galleryOrder` (one home: the look). Data `D.blocks.styles.carousel[].o.gorder`. Unity `CarouselElement.order`.
+- **3.1 › Tracking › Georeference** gains **All of Lisbon around you** (On · Off): with Today's city on the wall and Facing verified On,
+  the wall's main places at the screen's edge, each where its arrow points (never at Calm nor at text L). Data `D.wall.geo.ring`. Unity
+  `WallGeoreference.ring`, drawn by `DirectionBadgeView`.
+- **3.3.8 Guide script › a step › On the wall** gains the pick **Today: where it stands (Today's city)** (offered when the place has a
+  spot today): the step shows the place's spot today, the places' layer alone, and it goes with the step. Unity `StepWorldUse.today`.
+- **7.5 Ask's tools** gains **show_today** (Auto): "where is the palace today?" draws its spot today on the wall and says how far.
+- No row, data only: the card's **Today Map** reads its place's name and spot from **3.3.1 › Today** (its own place and coordinates
+  gone: one source with Today's city); a **Story block**'s picture is its own (`pic`; the square's story shows the square); a
+  **Practical Info** row may be its **opening** row (`open`, Go see it's Expert line). The visitor's **Settings › Maps app** gains Your
+  phone's map app (a geo: link).
 
 **Version 2.33.0** (2026-11-30) records round 80 → 100 % · Time, part 3 (calls 178, 211, 213, 214; `_4.11` §8.2). No node moved; rows
 are added on 8.2, 3.1 and 6.3, and one telling moves from 3.1 to 6.3 (its one home):

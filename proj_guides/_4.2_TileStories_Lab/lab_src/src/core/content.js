@@ -46,6 +46,8 @@ D.poi.card.forEach(function(b){b.grp="inherit";b.enter="inherit";b.tap="inherit"
 /* round 17: each picture's own caption (the gallery's page and the automatic tour's Tell me more: "In the other pictures: …"); Unity: the
    picture's caption field on the Gallery block */
 var KWORDS={
+ /* the Story block's picture (its preview), unless a block names its own */
+ "story":{pic:"media:paco_gallery_3"},
  "quick_facts":{facts:[[UI.home,UI.homev],[UI.lost,UI.lostv]]},
  "inline":{text:T("The palace had its own opera house, opened in March 1755.","O palácio tinha a sua própria ópera, inaugurada em março de 1755."),back:T("It stood for only seven months.","Durou apenas sete meses.")},
  "knowledge_check":{q:T("Which king moved the court to the river?","Que rei mudou a corte para o rio?"),choices:[T("Manuel I","D. Manuel I"),T("Philip I","Filipe I"),T("José I","D. José I")],ok:0,
@@ -53,15 +55,19 @@ var KWORDS={
    more:[{q:T("What stood at the palace's corner, over the water?","O que se erguia no canto do paço, sobre a água?"),choices:[T("The Torreão","O Torreão"),T("The opera house","A ópera"),T("The royal chapel","A capela real")],ok:0,why:T("The Torreão, the corner tower, rose in the 1580s.","O Torreão, a torre do canto, ergueu-se nos anos 1580.")},
      {q:T("In which year was the palace lost?","Em que ano se perdeu o paço?"),choices:["1580","1755","1807"],ok:1,why:T("The earthquake, the fire and the tsunami of 1 November 1755.","O terramoto, o incêndio e o maremoto de 1 de novembro de 1755.")}]},
  /* each row: its label, its value, its UI icon (P6.3: a row leads with its symbol, the values line up in one column) */
- "practical_info":{rows:[[T("Where","Onde"),T("Praça do Comércio","Praça do Comércio"),"compass"],[T("Today","Hoje"),T("An open square, always","Praça aberta, sempre"),"eye"],[T("Metro","Metro"),T("Terreiro do Paço","Terreiro do Paço"),"tour"]]},
+ "practical_info":{rows:[[T("Where","Onde"),T("Praça do Comércio","Praça do Comércio"),"compass"],[T("Today","Hoje"),T("An open square, always","Praça aberta, sempre"),"eye"],[T("Metro","Metro"),T("Terreiro do Paço","Terreiro do Paço"),"tour"]],
+   /* (80 → 100 % · The map) the row that says when it is open (Go see it's opening line, Expert) */
+   open:1},
  "timeline":{events:[["c. 1500",T("The court moves to the river","A corte muda-se para o rio"),"media:paco_gallery_3"],["1580s",T("The Torreão rises","Ergue-se o Torreão"),"media:paco_before_1755"],["1755",T("Earthquake, fire and tsunami","Terramoto, incêndio e maremoto"),"media:paco_gallery_1"]],now:T("The Praça do Comércio","A Praça do Comércio"),nowPic:"media:h7_act4_today"},
  "gallery":{cap:T("The square through three centuries.","A praça ao longo de três séculos."),n:4},
  /* a scene: who speaks the first line (the visitor answers as You), the lines, and the visitor's replies (P6.3) */
  "dialogue":{who:T("The master builder","O mestre de obras"),lines:[T("Your Majesty, the river front is finished.","Majestade, a frente do rio está concluída."),T("And the tower?","E o torreão?")],
    replies:[T("Ask about the opera","Perguntar pela ópera")]},
  /* where the place is today, in words (P6.3: a visitor never reads coordinates; they only build the directions link) */
- "today_map":{place:T("Praça do Comércio","Praça do Comércio"),area:T("Baixa, Lisbon","Baixa, Lisboa"),
-   stood:T("The palace stood on the west side of the square, along the river.","O paço ficava no lado poente da praça, ao longo do rio."),geo:[38.7075,-9.1364]},
+ /* (80 → 100 % · The map) the Today Map's place name and its spot are the place's own today (Places › 3.3.1 › Today: its name today, Where it
+    stands today), one source with Today's city; the block keeps only its own words: the area and where the building stood */
+ "today_map":{area:T("Lisbon","Lisboa"),
+   stood:T("The palace stood on the west side of the square, along the river.","O paço ficava no lado poente da praça, ao longo do rio.")},
  /* the sources as an editorial footnote: author, title, year, how sure (Verified / Draft) and what the card took from each (P6.3) */
  "sources":{n:6,list:[{author:"Ayres de Carvalho",title:"D. João V e a arte do seu tempo",year:"1962",conf:"v",use:T("The palace's rooms and its library.","As salas do paço e a sua biblioteca.")},
    {author:"George Kubler",title:"Portuguese Plain Architecture",year:"1972",conf:"d",use:T("The river front and the Torreão.","A frente ribeirinha e o Torreão.")}]},
@@ -103,7 +109,7 @@ var POINTS={painting:{label:"The Ribeira Palace"},
       beat:{frame:{place:"arcaded_house"},len:"classic"}},
     {id:"s4_5",kind:"paragraph",style:null,tags:{aud:["expert"]},c:{text:T("How we know: the panel was painted around 1700, probably by Gabriel del Barco. Even where it first hung is still debated.","Como sabemos: o painel foi pintado por volta de 1700, provavelmente por Gabriel del Barco. Até o sítio onde esteve primeiro ainda se discute.")},
       beat:{frame:{part:"shape_6"},how:true,len:"deep"}}],
-  card:[pointBlock("q_story","story",{title:T("The empty square","A praça vazia"),lede:T("Something is missing from the painter's great square. Can you spot it?","Falta qualquer coisa na grande praça do pintor. Consegue descobrir o quê?"),
+  card:[pointBlock("q_story","story",{pic:"media:paco_before_1755",title:T("The empty square","A praça vazia"),lede:T("Something is missing from the painter's great square. Can you spot it?","Falta qualquer coisa na grande praça do pintor. Consegue descobrir o quê?"),
      story:{kind:"curiosity",sure:"medium",sources:[{by:"Google Arts & Culture",title:T("The Great Lisbon Panorama's record (to be checked by the historian)","O registo do Grande Panorama de Lisboa (a verificar pelo historiador)"),url:""}],
        hook:TAud({expert:T("Look at the big square in front of the palace. Something's missing. Can you spot what?","Olhe para a grande praça em frente ao paço. Falta lá qualquer coisa. Consegue descobrir o quê?"),fun:T("Look at the big square in front of the palace. Something's missing. Can you spot what?","Olha para a grande praça em frente ao palácio. Falta lá qualquer coisa. Consegues descobrir o quê?")}),
        teller:"guide",end:{kind:"offer",offer:{moment:"alive",part:"square",use:"sq1"},line:TAud({expert:T("Now you know one of the painter's secrets. Shall I fill the square with life?","Agora conhece um dos segredos do pintor. Quer que encha a praça de vida?"),fun:T("Now you know one of the painter's secrets. Shall I fill the square with life?","Agora sabes um dos segredos do pintor. Queres que encha a praça de vida?")}),

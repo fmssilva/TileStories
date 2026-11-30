@@ -15,7 +15,10 @@
 
 /* the fixed rules (code): Fun's walk turns into "or a tram ride" past tram_min minutes; Expert's km to one decimal under ten; the maps
    apps' URL templates (only the destination; the travel mode walking); an arrow's turn rounded to step degrees (no jitter) */
-var GEO_WAY_RULES={tram_min:30,km_dec_under:10,step_deg:5,apps:["ask","google","apple"],
+/* (80 → 100 % · The map) transit: Expert's time by tram or bus, a door-to-door guess (the wait, then the ride's average speed), rounded to 5;
+   hold_s: with Today's city on the wall, a place held in view this long (the nearest the screen's middle, the camera at rest) is in focus
+   as a tapped one; hold_frac: how near the screen's middle (a share of its width); ring_max: the "all of Lisbon around you" ring's places */
+var GEO_WAY_RULES={tram_min:30,km_dec_under:10,step_deg:5,apps:["ask","google","apple","geo"],transit:{wait_min:8,kmh:15},hold_s:1.5,hold_frac:0.35,ring_max:4,
   url:{google:"https://www.google.com/maps/dir/?api=1&destination={lat},{lon}&travelmode=walking",apple:"https://maps.apple.com/?daddr={lat},{lon}&dirflg=w",geo:"geo:{lat},{lon}?q={lat},{lon}"}};
 
 /* ----- You are here (M9) ----- */
@@ -36,6 +39,13 @@ function geoWay(site,at,o){o=o||{};if(!site||!at)return null;var m=geoDistance(s
 /* the distance in a visitor's words, as word keys and their values (the page fills them): Fun a walk (and the tram past a long one),
    never km alone; Expert the km and the compass word. -> {key, args} */
 function geoWayWords(w,aud){if(!w)return null;if(aud==="fun")return w.tram?{key:"gw_walk_tram",args:[w.walk]}:{key:"gw_walk",args:[w.walk]};return{key:"gw_km",args:[w.km,w.compass]}}
+
+/* (80 → 100 % · The map) Expert's time by tram or bus (minutes, rounded to 5): the wait plus the ride at the network's average speed */
+function geoTransitMin(m){var R=GEO_WAY_RULES.transit;return Math.max(5,Math.round((R.wait_min+m/1000/R.kmh*60)/5)*5)}
+/* the ring: the places to point at (each its arrow's angle on the phone), the wall's most important first (its level), then the nearest;
+   never without a Verified facing. places [{id, rank (its level's), at}] -> [{id, angle}] */
+function geoRing(site,places,max){var ok=site&&(site.verified===true||site.verified==="true");if(!ok)return[];
+  return(places||[]).filter(function(p){return p.at}).map(function(p){return{id:p.id,rank:+p.rank||0,m:geoDistance(site,p.at),angle:geoWay(site,p.at).angle}}).sort(function(a,b){return a.rank-b.rank||a.m-b.m}).slice(0,max||GEO_WAY_RULES.ring_max).map(function(x){return{id:x.id,angle:x.angle}})}
 
 /* ----- Go see it (M11) ----- */
 /* the visitor's maps app: Settings' choice (ask, google, apple); Ask leaves the pick to the visitor (the sheet offers both) */

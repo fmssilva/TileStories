@@ -1,7 +1,7 @@
 /* Ask Azu, the live agent: one model adapter (Claude in the published Lab, Gemini or the Claude API with this computer's key, offline), the prompt, link cards, the Editor's panel. */
 D.agent={provider:"auto",gemModel:"gemini-flash-lite-latest",claudeModel:"claude-haiku-5-5",tier:"quick",maxOut:400,steps:3,timeout:12,cap:40,
   photo:false,ctx:true,general:true,links:true,actions:true,
-  pol:{search_library:"auto",find:"auto",show_links:"auto",highlight_points:"auto",open_feature:"suggest",navigate_to:"auto",list_add:"suggest",start_tour:"confirm",show_how:"auto",set_time:"auto"}};
+  pol:{search_library:"auto",find:"auto",show_links:"auto",highlight_points:"auto",open_feature:"suggest",navigate_to:"auto",list_add:"suggest",start_tour:"confirm",show_how:"auto",set_time:"auto",show_today:"auto"}};
 COMP.s7agent=["Guide","Ask the mascot (the live agent)"];
 var AG={claude:null,fn:null,keys:{},log:[],evals:[],count:0,last:null,mock:null,con:{q:"",text:"",calls:[],st:null,busy:false},showCtx:false,sig:""};
 try{var kk=JSON.parse(localStorage.getItem("lab.agentKeys")||"{}");if(kk&&typeof kk==="object")AG.keys=kk}catch(e){}

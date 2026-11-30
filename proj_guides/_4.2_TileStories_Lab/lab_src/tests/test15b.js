@@ -7,18 +7,19 @@
 // [day]    A day in 1700's day is data: its shares give the rule's day (the same numbers), a real edit of Morning's share in 6.3 moves the
 //          day at 30 % of the show; Expert's top bar names the hour by its bell (Prime · Dawn, Vespers · Dusk), a bell typed in 3.1 › Time ›
 //          The day (real keys) reaches it; Fun's guide wakes the city as it begins (its line dy_wake, delighted);
-// [m1]     the palace's model sinks into the tiles as the years pass 1755 (its rise backwards, then gone), rises again on the way back;
-//          Reduce Motion: no sink, a cut;
+// [m1]     the palace's model sinks into the tiles as the years pass 1755 (its clip going down, then gone), rises again on the way back;
+//          Reduce Motion: no sink, a cut; the sink is seen over its whole time (an ease-in-out: a quarter, a half, three quarters);
 // [g1]     the timeline sort's fly-back: each card that lands stays on the time control's track as a small card at its year, numbered;
+//          the marks have a row of their own, never a highlight's or an era's label's spot (their rectangles measured);
 // [j3]     The morning of 1 November is a 6.3 journey over the zoom (its stops the zoom's five hours, no problems), Classic and Expert at
 //          Normal and Deep only; Watch the morning (a real tap) plays it; its end: the quiet, then the rebuilding line as the wall reaches 1758;
 // [dates]  the year's sounds' rows have their demo (the phone on that date, the bed heard) and their volume reaches the phone's signature.
-// MUTATE=1 (or a list: arrow, list, stamp, day, bell, sink, lands, j3, quiet): no arrow; no list; no art; the rule's day; no bell; a cut;
-// no marks; no journey from the zoom; no quiet.
+// MUTATE=1 (or a list: arrow, list, stamp, day, bell, sink, lands, j3, quiet, sinkcurve, landrow): no arrow; no list; no art; the rule's
+// day; no bell; a cut; no marks; no journey from the zoom; no quiet; the rise's curve backwards; the marks back on the labels' row.
 const { chromium, labUrl } = require('./pw');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 1400) : '')); };
-  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['arrow', 'list', 'stamp', 'day', 'bell', 'sink', 'lands', 'j3', 'quiet'] : process.env.MUTATE.split(',')) : [];
+  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['arrow', 'list', 'stamp', 'day', 'bell', 'sink', 'lands', 'j3', 'quiet', 'sinkcurve', 'landrow'] : process.env.MUTATE.split(',')) : [];
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--autoplay-policy=no-user-gesture-required'] });
   const p = await b.newPage({ viewport: { width: 1500, height: 1000 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -35,6 +36,8 @@ const { chromium, labUrl } = require('./pw');
   if (MUT.includes('bell')) await R('jnBellNow=function(){return""};""');
   if (MUT.includes('sink')) await R('modelWallSinking=function(){return null};""');
   if (MUT.includes('lands')) await R('tcLands=function(){return[]};""');
+  if (MUT.includes('sinkcurve')) await R('modelSinkAt=function(t,d){return modelRiseAt(Math.max(0,d-t),d)};""');
+  if (MUT.includes('landrow')) await R('var st=document.createElement("style");st.textContent=".ts-slider--lands .ts-slider__land{bottom:calc(50% + var(--ts-space-1))!important}.ts-slider--lands .ts-slider__era{bottom:calc(100% + var(--ts-space-1))!important}";document.head.appendChild(st);""');
   if (MUT.includes('j3')) await R('journeyOfZoom=function(){return null};""');
   if (MUT.includes('quiet')) await R('STORY_RULES.quiet_s=0;var e0=stEnd;stEnd=function(s,a,n){s.plan.end.kind="told";return e0(s,a,n)};""');
   MUT.forEach(m => console.log('MUTATION: ' + m));
@@ -114,13 +117,20 @@ const { chromium, labUrl } = require('./pw');
   await R('setTime("years",stopIndex("years","rebuild"),"visitor");""'); await W(250); const mr = await J('{cv:!!ph.querySelector("[data-m3dwall=\\"ribeira_palace\\"]"),sink:Object.keys(modelNow().sink)}');
   await R('LAB.phone.reduce=false;emit("profileChanged","motion");""');
   ok('[m1] Reduce Motion: no sink, the model goes at once (a cut)', !mr.cv && mr.sink.length === 0, mr);
+  // (80 → 100 % · The map, step 0) the sink is seen over its whole time: its clip at a quarter, a half and three quarters of it
+  const sc = await J('[0.25,0.5,0.75].map(function(k){return Math.round(modelSinkAt(k*1.6,1.6)*100)/100})');
+  ok('[m1] the sink is seen going down over its whole time (an ease-in-out): its clip at a quarter, half and three quarters ' + sc.join(', ') + ' (over 0.75, 0.4-0.6, under 0.25)',
+    sc[0] > 0.75 && sc[1] > 0.4 && sc[1] < 0.6 && sc[2] < 0.25, sc);
 
   // ---------- [g1] ----------
   await R(base); await W(300);
   await R('sortStart("t15b");""'); await W(900); await R('var X=ui.sort;X.order=X.deck.slice();sortFly();""');
-  let g = null; for (let k = 0; k < 40; k++) { await W(250); g = await J('(function(){var X=ui.sort;if(!X)return{gone:true};return{landed:X.landed,n:X.deck.length,marks:[].map.call(ph.querySelectorAll(".tc .ts-slider__land"),function(e){return{n:e.textContent,left:parseFloat(e.style.left),label:e.getAttribute("aria-label"),op:getComputedStyle(e).opacity}}),want:(ui.tc&&ui.tc.lands||[]).map(function(l){return Math.round(tcFracOf(timeVOf("years",l.y))*1000)/10})}})()'); if (g.gone || g.landed >= 2) break; }
+  let g = null; for (let k = 0; k < 40; k++) { await W(250); g = await J('(function(){var X=ui.sort;if(!X)return{gone:true};return{landed:X.landed,n:X.deck.length,marks:[].map.call(ph.querySelectorAll(".tc .ts-slider__land"),function(e){return{n:e.textContent,left:parseFloat(e.style.left),label:e.getAttribute("aria-label"),op:getComputedStyle(e).opacity}}),want:(ui.tc&&ui.tc.lands||[]).map(function(l){return Math.round(tcFracOf(timeVOf("years",l.y))*1000)/10})}})()'); if (g.gone || g.landed >= 3 && g.marks.length === g.landed) break; }
+  const gh = await J('(function(){var L=[].map.call(ph.querySelectorAll(".tc .ts-slider__land"),function(e){return e.getBoundingClientRect()}),B=[].map.call(ph.querySelectorAll(".tc .ts-slider__band em,.tc .ts-slider__era em"),function(e){return{t:e.textContent,r:e.getBoundingClientRect()}}),hit=[];L.forEach(function(a,i){B.forEach(function(b){var r=b.r;if(r.width&&a.left<r.right&&a.right>r.left&&a.top<r.bottom&&a.bottom>r.top)hit.push((i+1)+" over "+b.t)})});return{marks:L.length,labels:B.length,hit:hit}})()');
   ok('[g1] the fly-back: each card that lands stays on the time control\'s track as a small card at its year, numbered (' + (g.marks || []).map(x => x.n + '@' + x.left + '%').join(' ') + ')',
     !g.gone && g.marks.length >= 2 && g.marks.length === g.landed && g.marks.every((x, k) => x.n === String(k + 1) && Math.abs(x.left - g.want[k]) < 0.11 && /·/.test(x.label) && x.op === '1'), g);
+  ok('[g1] the marks and the labels of the highlights and the eras never share a spot (' + gh.marks + ' marks, ' + gh.labels + ' labels' + (gh.hit.length ? ': ' + gh.hit.join(', ') : '') + ')',
+    gh.marks >= 3 && gh.labels > 0 && gh.hit.length === 0, gh);
   await R('if(ui.sort)sortEnd("t15b",true);""');
 
   // ---------- [j3] ----------

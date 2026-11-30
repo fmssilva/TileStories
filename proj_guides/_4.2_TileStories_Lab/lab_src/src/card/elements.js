@@ -65,11 +65,12 @@ Object.assign(OPTDEF,{
  zoom:{l:"Visitor may zoom",v:["on","off"],vl:["On","Off"],h:"On: the wheel or a pinch brings it closer (1x to 3x). On the wall it never zooms: the visitor walks closer (its wall look)."},
  code:{l:"Show colour code",v:["off","on"],vl:["Off","On"],h:"The #RRGGBB under each name. A swatch's colour is content, so it is not bound by the no-free-colour rule; its words keep 7:1."},
  swlayout:{l:"Layout",v:["row","grid"],vl:["Row","Grid"],h:"Grid: two columns, with each swatch's note."},
+ gorder:{l:"Order",v:["author","date"],vl:["As listed","By date"],h:"By date: the pictures in the order of what they depict (Library › 5.1 › Depicts; a picture with no year after the dated ones), with a band of their years under them (1662 · 1687 · 1755). The viewer turns in the same order."},
  turn:{l:"Turn",v:["scale","fade"],vl:["Turn over","Cross-fade"],h:"Tap to Flip only: how the card shows its other side. Turn over: it narrows to nothing and opens on the back (Unity: a scale X tween). Cross-fade: the back fades in over the front. Under Reduce Motion it always fades.",p:1}});
 OPTS.heading=["tone","size","align","rule"];OPTS.pull_quote=["variant","tone"];OPTS.callout=["tone","size","cshape","calltap","turn"];OPTS.picture=["width","frame","ratio","pictap","noimg"];
-OPTS.picture_pair=["width","frame","pptap"];OPTS.carousel=["layout","marks","width","frame"];OPTS.video=["width","frame","vtap"];OPTS.audio=["alook","speed","acap"];
+OPTS.picture_pair=["width","frame","pptap"];OPTS.carousel=["layout","marks","width","frame","gorder"];OPTS.video=["width","frame","vtap"];OPTS.audio=["alook","speed","acap"];
 OPTS.model_3d=["fit","spin","rotate","zoom"];OPTS.hotspot=["pulse","pinlook"];OPTS.map=[];OPTS.swatches=["swsize","swlayout","code"];
-var ODEF={pinlook:"plate",turn:"scale",tone:"neutral",align:"start",cshape:"box",ratio:"auto",pictap:"viewer",noimg:"hide",frame:"rect",pptap:"viewer",marks:"dots",width:"inset",vtap:"here",speed:"narration",acap:"on",fit:"yaw",rotate:"on",zoom:"on",code:"off",swlayout:"row"};
+var ODEF={gorder:"author",pinlook:"plate",turn:"scale",tone:"neutral",align:"start",cshape:"box",ratio:"auto",pictap:"viewer",noimg:"hide",frame:"rect",pptap:"viewer",marks:"dots",width:"inset",vtap:"here",speed:"narration",acap:"on",fit:"yaw",rotate:"on",zoom:"on",code:"off",swlayout:"row"};
 Object.keys(D.blocks.styles).forEach(function(k){(D.blocks.styles[k]||[]).forEach(function(st){(OPTS[k]||[]).forEach(function(o){if(st.o[o]==null)st.o[o]=ODEF[o]!=null?ODEF[o]:OPTDEF[o].v[0]});if(st.o.pictap==="none"&&k==="picture"&&st.id==="st16")st.o.pictap="viewer"})});
 (D.blocks.styles.carousel||[]).forEach(function(st){st.o.width="bleed"});(D.blocks.styles.pull_quote||[]).forEach(function(st){st.o.tone="family"});
 D.blocks.styles.title[0].o.size="l";D.blocks.styles.lede[0].o.size="l";

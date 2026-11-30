@@ -82,3 +82,8 @@
   height:calc(var(--ts-space-4) + var(--ts-space-2));translate:-50% 0;border-radius:var(--ts-radius-s);background:var(--ts-accent);color:var(--ts-on-accent);
   box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-surface);pointer-events:none}
 .ts-slider__land em{font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);font-style:normal}
+/* (80 → 100 % · The map, step 0) the landed cards have a row of their own, never a highlight's label's spot: they stand above the
+   track (in a row the head's foot makes room for), over the highlights' labels; the eras' brackets step up over them */
+.ts-slider--lands .ts-slider__head{padding-bottom:calc(var(--ts-space-4) + var(--ts-space-2) + var(--ts-space-1))}
+.ts-slider--lands .ts-slider__land{bottom:calc(100% + var(--ts-space-1))}
+.ts-slider--lands .ts-slider__era{bottom:calc(100% + var(--ts-space-4) + var(--ts-space-2) + var(--ts-space-1) * 2)}
