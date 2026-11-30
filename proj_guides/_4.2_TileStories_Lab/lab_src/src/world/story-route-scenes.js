@@ -1,6 +1,6 @@
 /* Ask the guide's console scenes for more routes (round P10.11; study _4.5 T3, T4, T7, §5.4, _4.5.1 §4.3, _4.9 §5.9 S5, F6, F9; Lab only),
    each through the developer's own controls:
-   - rt_story: Explore › Tours › A ship comes in: S5 told on the wall as a route at Classic; each link beat walks the guide along the ledge
+   - rt_story: Explore › Tours › A ship comes in: S5 told on the wall as a route at Normal; each link beat walks the guide along the ledge
      to its stop (its marker pulsing); the captain's cameo with his hat on the guide's head, off for the guide's line after;
    - rt_choice: the dilemma at the square: The market plays its own beat at once, then the paths rejoin; again with The cargo;
    - rt_theme: the wall's welcome offers a topic route (ranked by the visitor's interest), started from its chip, its warm intro;
@@ -11,7 +11,7 @@
    - rt_editor: 6.1 › A ship comes in › Type: Story › Its story; 6.4 › a beat's Link set to none changes 6.1's passive Its stops, Undo
      puts it back; the dilemma's Choice row; 7.1 › Props. */
 var RSSC={};
-/* the setup: a visitor at the wall (the story scenes' setup), no route playing or paused, Classic, Expert */
+/* the setup: a visitor at the wall (the story scenes' setup), no route playing or paused, Normal, Expert */
 function rssSetup(){stsSetup("painting");if(G.story)storyEnd("the scene");rtEndRoute("the scene");ui.routeStack=[];D.wall.routes.forEach(function(r){rtDrop(r.id)});RSSC.k={len:P.profile.length,aud:P.profile.audience,ints:(P.profile.interests||[]).slice(),wl:D.app.welcome.on};
   P.profile.length="classic";P.profile.audience="expert";emit("profileChanged","audience");goScreen("main",{stop:"closed"});renderPhone(false)}
 function rssEnd(r){if(G.story)storyEnd("the scene");if(G.azProp)azPropOff();var rs=ph.querySelector(".rs-ask");if(rs)rs.remove();ui.rsAsk=null;if(ui.wl&&ui.wl.phase)wlClose("the scene");rtEndRoute("the scene");ui.routeStack=[];
@@ -25,7 +25,7 @@ function rssBeat(st,s){return st&&st.i!=null?s.plan.beats[st.i]:null}
 
 AGSCENES.push({id:"rt_story",where:"wall",label:"Routes · Explore › Tours › A ship comes in: the story route, its links walk the ledge, the captain's hat on the guide's head",
   q:T("nothing: opens Explore, taps A ship comes in, then Next at each beat","nada: abre Explorar, toca em Chega um navio e depois em Seguinte a cada momento"),
-  expect:T("S5 is told on the wall at Classic, four stops (the river, the square, the palace, the bells); at each link the guide walks along the ledge to the next stop, its marker pulsing; the captain speaks with his hat on the guide's head, and the guide takes it off for its own line.","A S5 é contada na parede em Clássica, quatro paragens (o rio, a praça, o paço, os sinos); a cada ligação o guia caminha pela borda até à paragem seguinte, o marcador a pulsar; o capitão fala com o chapéu na cabeça do guia, e o guia tira-o para a sua própria frase."),
+  expect:T("S5 is told on the wall at Normal, four stops (the river, the square, the palace, the bells); at each link the guide walks along the ledge to the next stop, its marker pulsing; the captain speaks with his hat on the guide's head, and the guide takes it off for its own line.","A S5 é contada na parede em Normal, quatro paragens (o rio, a praça, o paço, os sinos); a cada ligação o guia caminha pela borda até à paragem seguinte, o marcador a pulsar; o capitão fala com o chapéu na cabeça do guia, e o guia tira-o para a sua própria frase."),
   setup:function(){rssSetup()},
   act:function(){var d={links:[],hat:"",hatOn:"",after:""},bad=function(why){return rssEnd([false,why,d])};
     return rssExploreRow("ship_route").then(function(t){d.row=t;return twUntil(function(){return G.story&&G.story.route==="ship_route"},4000)}).then(function(ok){if(!ok)return bad("Explore's row did not start the story route");var s=G.story;d.by=s.by;d.stops=s.plan.stops.slice();d.way=s.way;
@@ -35,7 +35,7 @@ AGSCENES.push({id:"rt_story",where:"wall",label:"Routes · Explore › Tours ›
         if(b.id==="l1")d.after=G.azProp?"still on":"off"})}).then(function(r){if(Array.isArray(r))return r;
       var A=d.stops.join();if(!r||d.way!=="wall"||A!=="arched_gate,twin_tower_church,ribeira_palace,domed_church"||d.links.length!==3||d.links.some(function(x){return!/:walk(:lit)?$/.test(x)})||d.hat!=="captain_hat"||!d.hatOn||d.after!=="off"||!d.card)
         return bad("the story route did not walk its links or wear the captain's hat ("+JSON.stringify(d)+")");
-      return rssEnd([true,"Classic: "+d.stops.length+" stops ("+A+"); the links "+d.links.join(", ")+"; the captain's hat on the "+d.hatOn+", off at the link",d])})}});
+      return rssEnd([true,"Normal: "+d.stops.length+" stops ("+A+"); the links "+d.links.join(", ")+"; the captain's hat on the "+d.hatOn+", off at the link",d])})}});
 
 AGSCENES.push({id:"rt_choice",where:"wall",label:"Routes · S5's dilemma at the square: a pick plays its own beat at once, then the paths rejoin",
   q:T("nothing: plays A ship comes in, taps The market at the square; again with The cargo","nada: põe Chega um navio a tocar, toca em O mercado na praça; e de novo com A carga"),
@@ -99,7 +99,7 @@ AGSCENES.push({id:"rt_prop",where:"wall",label:"Routes · the cameo's prop: Pomb
 
 AGSCENES.push({id:"rt_editor",where:"editor",label:"Routes · the Editor: 6.1 Type: Story › Its story; 6.4's Link changes 6.1's passive Its stops (Undo back); the Choice row; 7.1's Props",
   q:T("nothing: opens 6.1 › A ship comes in, then 6.4 › S5's bells link set to none, back to 6.1, Undo; then 7.1 › Look","nada: abre 6.1 › Chega um navio, depois 6.4 › a ligação dos sinos da S5 posta a nenhuma, de volta à 6.1, Desfazer; depois 7.1 › Aspeto"),
-  expect:T("6.1 shows the story route with Type: Story and Its story (S5) and its stops from the links; in 6.4 the bells' Link set to none drops the Domed church from Classic's stops; Undo brings it back; S5's dilemma shows its Choice; 7.1 lists the wig and the captain's hat.","A 6.1 mostra a visita da história com Tipo: História e A sua história (S5) e as paragens das ligações; na 6.4 a ligação dos sinos posta a nenhuma tira a Igreja da cúpula das paragens da Clássica; Desfazer devolve-a; o dilema da S5 mostra a sua Escolha; a 7.1 lista a peruca e o chapéu do capitão."),
+  expect:T("6.1 shows the story route with Type: Story and Its story (S5) and its stops from the links; in 6.4 the bells' Link set to none drops the Domed church from Normal's stops; Undo brings it back; S5's dilemma shows its Choice; 7.1 lists the wig and the captain's hat.","A 6.1 mostra a visita da história com Tipo: História e A sua história (S5) e as paragens das ligações; na 6.4 a ligação dos sinos posta a nenhuma tira a Igreja da cúpula das paragens da Normal; Desfazer devolve-a; o dilema da S5 mostra a sua Escolha; a 7.1 lista a peruca e o chapéu do capitão."),
   setup:function(){rssSetup();goScreen("main",{stop:"closed"})},
   act:function(){var d={},bad=function(why){return rssEnd([false,why,d])},open=function(tab,fo,extra){ui.tab=tab;ui.level=9;Object.keys(ui.op).forEach(function(k){ui.op[k]=false});ui.op[fo]=true;(extra||[]).forEach(function(k){ui.op[k]=true});renderAll(false);return gsWait(500)},
       rowTxt=function(lab){var r=[].filter.call(ed.querySelectorAll(".row"),function(x){var l=x.querySelector("label");return l&&l.textContent.trim().indexOf(lab)===0})[0];return r?r.textContent:""},i=D.wall.routes.map(function(r){return r.id}).indexOf("ship_route"),j=D.wall.stories.map(function(s){return s.id}).indexOf("s5_ship");
@@ -110,4 +110,4 @@ AGSCENES.push({id:"rt_editor",where:"editor",label:"Routes · the Editor: 6.1 Ty
       var cls=function(t){return(/Normal: ([^·]*)/.exec(t)||[])[1]||""};
       if(d.story!=="s5_ship"||!/Domed church/.test(cls(d.s0))||/Domed church/.test(cls(d.s1))||d.u1!==d.u0+1||d.s2!==d.s0||!/The cargo/.test(d.choice)||!/Worn by: Bury the dead/.test(d.props)||!/The ship's captain/.test(d.props))
         return bad("the Editor's rows did not edit the story route in place ("+JSON.stringify(d)+")");
-      return rssEnd([true,"6.1 Its story s5_ship; Classic's stops “"+cls(d.s0).trim()+"” → “"+cls(d.s1).trim()+"”, Undo back; the Choice “"+d.choice.slice(0,50)+"”; 7.1 Props: the wig and the captain's hat",d])})}});
+      return rssEnd([true,"6.1 Its story s5_ship; Normal's stops “"+cls(d.s0).trim()+"” → “"+cls(d.s1).trim()+"”, Undo back; the Choice “"+d.choice.slice(0,50)+"”; 7.1 Props: the wig and the captain's hat",d])})}});

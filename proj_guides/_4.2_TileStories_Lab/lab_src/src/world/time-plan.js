@@ -300,7 +300,7 @@ function actStops(sc){var A=axisOf("years");if(!A||!sc||!sc.acts)return[];var ke
 
 /* ----- the build's check (TimeValidator): every axis has stops, its home among them, each stop a date that reads (a years axis), in
    time order, an importance 1-3 and a name; the scene's acts are stops of the Years axis in its order, each with its forms, its still,
-   its tick's word, a time for Classic and Deep (the quake its own) and a region act's record, and Quick's acts 1-3 fit 40 s; a picture
+   its tick's word, a time for Normal and Deep (the quake its own) and a region act's record, and Quick's acts 1-3 fit 40 s; a picture
    labelled Today (a Before and After's After) never depicts a year before TIME_RULES.today_from. o {scenes, qlen (the quake's Quick
    length), cards [{where, blocks}], media}. Returns the problems, one line each ----- */
 function timeProblems(o){o=o||{};var out=[],T0=D.wall.time||{axes:[]},ids={};

@@ -71,7 +71,9 @@ function gbItems(){var wall=ui.stop==="closed",out=[],hw=gdGroupById("howto");if
   if(typeof gdQuizOwed==="function"&&gdQuizOwed())out.splice(1,0,"quiz");out.push("settings");
   /* round 17c: after a tour ended here, What next? comes first until the visitor leaves the point (guide/tour-end.js) */
   if(!G.on&&typeof teOffered==="function"&&teOffered())out.unshift("next");
-  /* round P10.1: a feature adds its own entries (gb.items; a held route's Continue and Start again: world/route-resume.js), each drawn by gb.item and run by gb.go */
+  /* round P10.1: a feature adds its own entries (gb.items; a held route's Continue and Start again: world/route-resume.js), each drawn by gb.item and run by gb.go.
+     A fixed rule (decision pass, step 1): what plays on the wall (its moments, its games, A story here, the time control) is offered on the
+     wall only (ui.stop "closed"); at Half the wall shows above the card, but the ✦ menu is the card's */
   return pipe("gb.items",out)}
 /* P3.4a2: the menu is the List (components/lists.js) as a menu: each entry a row that acts on a tap, its icon in the row's tile, a second
    line where it has one (Continue's stop); the list's Dividers option draws between them; the menu's glass and its place are the ✦'s */

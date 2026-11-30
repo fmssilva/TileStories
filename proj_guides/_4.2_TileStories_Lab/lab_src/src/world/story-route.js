@@ -1,6 +1,6 @@
 /* The story route (round P10.11, _4.9 P3, §5.9 S5; _4.5 T7, T4; Unity PROPOSED: WallRoute with a StoryDefinition reference, told by
    StoryRunner on the wall): a route whose Type is Story and which names its story (6.1 › the route › Type: Story › Its story, a picker
-   into 6.4). It has no words of its own: its stops are its story's beats' links (storyStops, world/story-plan.js), so Quick, Classic and
+   into 6.4). It has no words of its own: its stops are its story's beats' links (storyStops, world/story-plan.js), so Quick, Normal and
    Deep walk the stops their beats reach; its name is its story's.
    - It plays as its story on the wall (world/story-show.js's wall host: each beat lit, the guide on the ledge walking to each link's stop,
      the stop's marker pulsing, the cameo with its prop, the one dilemma); without the camera, like a film.
@@ -40,7 +40,7 @@ on("expRoute.other",function(r){if(r.type!=="story")return;var i=D.wall.routes.i
   return row("Type",pseg(b+".type",["list","story"],["List","Story"]),"Story: the route tells one story across the wall; its stops are the story's links (each beat's Link, in 6.4), in the story's order, never typed here. List: a route of its own stops, the order flexible.")+
     row("Its story",psel(b+".story",[["","None (the route's own stops, kept in order)"]].concat(list)),"The story it tells (Experiences › 6.4): its words, its cameo and its dilemma are the story's; edit them in the story, in place.",true)+
     (sto?refRow("Edit the story",L(sto.name)+" · "+TXT("st_kind_"+sto.kind)+" · "+sto.beats.length+" beats",'data-gonode="6.4|sty:'+esc(sto.id)+'"',"Open in 6.4","Its links are edited in the story (a beat's Link names the stop it walks to)."):"")+
-    rowRo("Its stops",sto?srStopsLine(r):"none: pick its story","Derived from the story's links at each length (Quick within Classic within Deep): a beat's length tag decides whether its link, and so its stop, is walked.")+
+    rowRo("Its stops",sto?srStopsLine(r):"none: pick its story","Derived from the story's links at each length (Quick within Normal within Deep): a beat's length tag decides whether its link, and so its stop, is walked.")+
     rowRo("Plays at",sto?srPlaysAt(r)+" ("+langNameEn(scopeBarAt().lang)+" · "+scopeOptName("audience",scopeBarAt().audience)+")":"—","The story's plan at the guide's pace, for the scope bar's visitor.")+
     pipe("expRoute.rows","",r)+
     row("Try",'<button class="del" type="button" data-rttry="'+esc(r.id)+'">Play it on the wall</button>',"Plays it now on the preview phone (as Explore › Tours starts it).")});

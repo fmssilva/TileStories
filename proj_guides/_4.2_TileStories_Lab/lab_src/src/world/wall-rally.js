@@ -2,7 +2,7 @@
    Unity (PROPOSED): QuizRally (a MonoBehaviour over the Main screen: the card, the ring, the clock) over GuideQuestion assets, with
    RallyPlan and NearMissRule (plain C#, world/game-plan.js's rules); a WallGame asset of kind Rally.
    - Its questions: the wall's bank (Places › The wall › Questions, world/wall-questions.js) first, then the places' own banks (Places ›
-     the POI › Guide script, 3.3.8: read in place, never copied; answered by choosing). Quick asks 3, Classic 5, Deep 8 (6.2's own counts).
+     the POI › Guide script, 3.3.8: read in place, never copied; answered by choosing). Quick asks 3, Normal 5, Deep 8 (6.2's own counts).
    - Answered three ways: the ring held on a place 1.2 s (the hunt's ring and its rule, once the phone has moved), a tap on the place on the
      wall (or on its photo in the rest view), or a choice (the buttons name the places). The choices glow on the wall while it is asked.
    - A near miss counts (the ring or the finger close to the right place, nothing else under it: rallyJudge); the hints climb the mascot's
@@ -195,7 +195,7 @@ ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest
 function rallyRow(){return{lead:{icon:"chat"},title:L(rallyGame().name),line:fmt(TXT("rally_row_line"),fmtNum(rallyCount())),trail:{chev:1},attrs:' data-xpgame="rally" tabindex="0"'}}
 on("explore.games",function(rows){if(!rallyPlayable())return rows;return audienceNow()==="expert"?[rallyRow()].concat(rows):rows.concat([rallyRow()])});
 on("game.go",function(k,why){if(k==="rally")return rallyStart(why)});
-on("gb.items",function(out){if(!rallyPlayable()||ui.rally||G.on)return out;return audienceNow()==="expert"?["rally"].concat(out):out.concat(["rally"])});
+on("gb.items",function(out){if(ui.stop!=="closed"||!rallyPlayable()||ui.rally||G.on)return out;return audienceNow()==="expert"?["rally"].concat(out):out.concat(["rally"])});
 on("gb.item",function(k){if(k==="rally")return{title:L(rallyGame().name),line:fmt(TXT("rally_row_line"),fmtNum(rallyCount())),icon:"chat"}});
 on("gb.go",function(k){if(k==="rally"){rallyStart("the ✦ menu");return true}});
 
@@ -215,7 +215,7 @@ on("voice.lines",function(V){var O="world/wall-rally",g=rallyGame();if(!g)return
 /* ----- the Editor: Experiences › 6.0 Shared rules › Games (the rally's rules, code declarations) ----- */
 on("exp.gamerules",function(h){return h+rowRo("A rally is answered by","the ring held on a place "+RALLY_RULES.hold_s+" s (once the phone has moved), a tap on it ("+RALLY_RULES.box[0]+" x "+RALLY_RULES.box[1]+" units round its point and "+RALLY_RULES.tap_pad+" more), or a choice; a near miss within "+RALLY_RULES.near+" units of the right place counts","G6: the hunt's ring and rule, shared; aiming at a small place is hard, so a near miss counts and the ladder points (Remind, Come closer, I'll show you). A code declaration (RallyRules, PROPOSED).")+
   rowRo("A rally's scoring","Expert: one try, the score kept (its best on the phone); Fun: "+RALLY_RULES.fun.tries+" tries (Try again), a star a right answer, the team's stars exploring together; I'll show you gives none","Expert keeps its score as the tour's quiz does; a wrong answer costs nothing and the explanation follows any answer. A code declaration.")+
-  rowRo("A rally along a route","a question at a stop (never the first), at most "+RALLY_RULES.route_cap.quick+" / "+RALLY_RULES.route_cap.classic+" / "+RALLY_RULES.route_cap.deep+" a route (Quick / Classic / Deep), or one finale","The planner's games rhythm (study §5.1, rule 4). Each rally picks Off, A question at each stop or One finale (6.2).")});
+  rowRo("A rally along a route","a question at a stop (never the first), at most "+RALLY_RULES.route_cap.quick+" / "+RALLY_RULES.route_cap.classic+" / "+RALLY_RULES.route_cap.deep+" a route (Quick / Normal / Deep), or one finale","The planner's games rhythm (study §5.1, rule 4). Each rally picks Off, A question at each stop or One finale (6.2).")});
 
 /* ----- the Editor: Experiences › 6.2 › the quiz rally (its questions read in place, its places, its counts, along a route, Shown, Try) ----- */
 GAME_EDIT.rally={line:function(g){var n=rallyPick(rallyPool(),{aud:audienceNow(),places:rallyPlaces(g)}).length,rt={off:"on its own",stops:"a question at each stop",finale:"a route's finale"}[g.route]||g.route;return{sub:"Places as answers · "+n+" questions · "+rt,count:n+(n===1?" question":" questions")}},rows:function(g){
@@ -224,7 +224,7 @@ GAME_EDIT.rally={line:function(g){var n=rallyPick(rallyPool(),{aud:audienceNow()
     refRow("Its questions",ids.length+" for the scope bar's audience: the wall's bank first (Places › The wall › Questions), then each place's own (Guide script, 3.3.8)",'data-rlgo="bank"',"Edit in Places › The wall › Questions ›","Read in place, never copied: a question about several places lives on the wall, one about one place in that place's bank.")+
     note("Its places: a question is asked only when every place it names is in.");
   D.wall.pois.filter(function(p){return!p.soon}).forEach(function(p){h+=row(esc(L(p.name)),pseg(G0+".places."+p.id,["true","false"],["Asked","Left out"]),"Left out: no question that names this place is asked.")});
-  h+=["quick","classic","deep"].map(function(len){return row("How many · "+esc(TXT("length_"+len)),pslider(G0+".n."+len,1,10,1),"How many questions the rally asks on its own at this visit length (Quick 3, Classic 5, Deep 8 by default), at most as many as it has.")}).join("")+
+  h+=["quick","classic","deep"].map(function(len){return row("How many · "+esc(TXT("length_"+len)),pslider(G0+".n."+len,1,10,1),"How many questions the rally asks on its own at this visit length (Quick 3, Normal 5, Deep 8 by default), at most as many as it has.")}).join("")+
     refRow("Scoring","from Shared rules (6.0 › Games): Expert's score kept, Fun's stars and Try again",'data-rlgo="rules"',"Open 6.0 ›","The rules every rally starts with.")+
     row("Along a route",pseg(G0+".route",["off","stops","finale"],["Off","A question at each stop","One finale"]),"Layered on the tour (study §5.1, The game): a question at a stop after its telling (never the first stop; at most the planner's rhythm), or a few questions at the route's end. The most the visitor may turn on (round P10.7g): the visitor's quiz along the tour is Off until asked (Ask in the tour, below) or turned on in Settings. Off: the rally plays only on its own door.")+pipe("rally.alongRows","",G0)+
     row("Shown",pseg(G0+".shown",["all","fun","expert","never"],["Every visitor","Fun only","Expert only","Never"]),"Who is offered it: Expert's Play on the welcome (first, the hunt beside it), Explore's Games, the ✦ menu. Fun plays its own form (stars, Try again).")+

@@ -2,7 +2,7 @@
    each through the developer's own controls:
    - st_shelf: Explore › Stories (n of m heard, grouped by the wall's sections); a row tells S3; Back to the wall; the row says Heard ✓, the
      count moved, and the palace's card's Stories section shows 3 unheard ones (call 199 (2): heard after unheard, S3 left to More stories);
-   - st_weave: Explore › Tours' A tour of the wall at Classic: the first stop's opening ends on the hook (S1's tease), the link to the
+   - st_weave: Explore › Tours' A tour of the wall at Normal: the first stop's opening ends on the hook (S1's tease), the link to the
      palace teases S3, the palace's opening pays it off, Pombal's cameo once (the wig), the end pays the hook off and calls S3 back;
    - st_offer: the palace held in view 12 s: the guide offers S1 (one owner, the one pace); Not now; the river's gate held 12 s: no second
      offer (the pace); four minutes later (the Lab clock) held again: S2 is offered;
@@ -21,7 +21,7 @@ function sssWalk(k,cb){var n=0;return new Promise(function(res){(function go(){v
   twUntil(function(){return!G.timeGlide},4000).then(function(){return gsWait(300)}).then(function(){if(st.k==="beat"&&cb)cb(s.plan.beats[st.i],s);sssNext(s);return gsWait(250)}).then(go)})()})}
 /* the visitor turns the phone to a box (the Lab's camera stands in for the phone's pose) */
 function sssAim(b){wchFilmPut({cx:(b.x0+b.x1)/2,cy:(b.y0+b.y1)/2,span:D.wall.plane.w*0.2});camPaint();camLayer()}
-/* a route's condition waited for, the stop's choices answered with their default as the visitor taps it (Classic's Next stop) */
+/* a route's condition waited for, the stop's choices answered with their default as the visitor taps it (Normal's Next stop) */
 function sssOn(ok){return function(){var R=ui.route,c=R&&R.choose;if(c){var b=ph.querySelector('[data-rtc="'+RT_CHOOSE_DEF[c.kind]+'"]');if(b&&!b._sss){b._sss=1;gsTouch(b)}}return ok()}}
 /* the route played out from here: each stop let end, its choice's default, turned to the next, until the route ends (d.last: the last stop's exit) */
 function sssPlayOut(d){return new Promise(function(res){var n=0;(function go(){var R=ui.route;if(!R||n++>8){res(true);return}if(R.phase==="stop"&&G.on){if(R.state.order.length<=1)d.last={exit:R.exit};rtsEnd()}
@@ -45,7 +45,7 @@ AGSCENES.push({id:"st_shelf",where:"wall",label:"Stories · Explore › Stories:
       return sssEnd([true,"Explore › Stories: "+d.rows+" stories in "+d.groups+" sections, “"+d.n0+"” → “"+d.n1+"”; S3 told "+d.way+", Heard ✓; the palace's card (call 199 (2): 3, unheard first, S3 heard left to More stories): "+d.card.join(", "),d])})}});
 
 AGSCENES.push({id:"st_weave",where:"wall",label:"Stories · the weave on A tour of the wall: the hook, a teaser paid off at the next stop, the cameo once, the end's payoff and callback",
-  q:T("nothing: taps Explore › Tours' A tour of the wall at Classic, lets each stop end and turns to the next","nada: toca em Explorar › Visitas › Uma volta à parede em Clássica, deixa cada paragem acabar e vira-se para a seguinte"),
+  q:T("nothing: taps Explore › Tours' A tour of the wall at Normal, lets each stop end and turns to the next","nada: toca em Explorar › Visitas › Uma volta à parede em Normal, deixa cada paragem acabar e vira-se para a seguinte"),
   expect:T("The first stop's opening ends on a question (why isn't the palace there anymore?); the link to the palace teases the opera house; the palace's opening pays it off; after the palace Pombal speaks once, the guide wearing the wig; the last line answers the question and recalls the opera house.","A abertura da primeira paragem acaba numa pergunta (porque é que o paço já lá não está?); a passagem para o paço anuncia a casa da ópera; a abertura do paço cumpre a promessa; depois do paço o Pombal fala uma vez, com o guia de peruca; a última fala responde à pergunta e recorda a ópera."),
   setup:function(){sssSetup();P.profile.length="classic";P.profile.audience="expert";emit("profileChanged","length");goScreen("explore",{stop:"closed"});renderPhone(false)},
   act:function(){var d={},R0=null,bad=function(why){return sssEnd([false,why,d])},w=function(k){return storyWord((D.wall.stories.filter(function(x){return x.id===k[0]})[0]||{})[k[1]],stCtx())};

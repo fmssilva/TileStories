@@ -60,7 +60,7 @@ function zoneSetState(set,found,finds){var has=function(x){return(found||[]).ind
    show you) gives none. Returns the found list's new entry, or null */
 function stampOf(ev){if(!ev)return null;if((ev.kind==="card"||ev.kind==="stop")&&ev.place&&!ev.soon)return ev.place;if(ev.kind==="look"&&ev.zone)return"zone:"+ev.zone;return null}
 /* ----- the hunt (G1) ----- */
-/* the hunt's finds for a visit length (Quick plays the first `quick` of them, Fun 6 for Quick; Classic and Deep all), each with its form:
+/* the hunt's finds for a visit length (Quick plays the first `quick` of them, Fun 6 for Quick; Normal and Deep all), each with its form:
    the game's own pick (crop | riddle), else they alternate from a crop; a find whose home zone is a repeated pattern tile is never a crop
    (a crop of it would match many tiles). game {forms, quick}; finds from zoneFinds */
 function huntFinds(game,finds,len){var n=len==="quick"?Math.min(finds.length,+(game&&game.quick)||6):finds.length,F=(game&&game.forms)||{};

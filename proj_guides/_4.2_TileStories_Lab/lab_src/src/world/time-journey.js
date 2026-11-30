@@ -20,7 +20,7 @@
      fade, Reduce Motion a cut; media/model.js modelWallSinking), never a cut for the visitor who sees motion.
    - (round Time, part 3, J3) "The morning of 1 November" is a 6.3 journey over the earthquake's zoom (its stops the zoom's hours, edited
      in place like the others), its quiet and then the rebuilding line as the wall reaches 1758; Watch the morning in the zoom plays it
-     (Classic and Expert, Normal and Deep). Its eyewitness quotes wait for the historian.
+     (Expert, Normal and Deep). Its eyewitness quotes wait for the historian.
    Unity PROPOSED: WallMomentDefinition of kind Journey (its stops: TimeStop references, JourneyTracks generated from them), MomentFilmRunner
    (the reel's film way), a Timeline TimeState track driving the Day axis (a custom PlayableAsset), EffectUse.When on the model's use with
    ModelOnWallView playing its rise and its reverse. */
@@ -72,10 +72,24 @@ on("timeChanged",function(e){if(!e||e.axis!=="years"||typeof modelWallUses!=="fu
 /* ----- the voice registry: the journeys' lines, A day in 1700's offer and end ----- */
 on("voice.lines",function(V){V.auds(function(a){var who=" ("+(AUDN[a]||a)+")";[["jn_lives_1500","The palace's three lives · c. 1500"],["jn_lives_1580","The palace's three lives · the 1580s"],["jn_lives_1755","The palace's three lives · 1755"],
   ["dy_offer","A day in 1700 · the offer"],["dy_end","A day in 1700 · the end line"]].forEach(function(x){V.add("world/time-journey","Journey · "+x[1]+who,fmt(V.tx(x[0]),"75"))});
-  // (round Time, part 3, J3) the morning of 1 November: Classic and Expert only (never Fun)
+  // (round Time, part 3, J3) the morning of 1 November: Expert only (never Fun)
   if(a!=="fun")[["jn_morning_hook","the hook"],["jn_morning_0930","09:30"],["jn_morning_0940","09:40"],["jn_morning_1020","10:20"],["jn_morning_noon","noon"],["jn_morning_after","the day after"],["jn_morning_rebuild","the rebuilding, after the quiet"]].forEach(function(x){
     V.add("world/time-journey","Journey · The morning of 1 November · "+x[1]+who,V.tx(x[0]))})})});
 
+/* (decision pass, step 1) a journey's stops edited in place: + Add a stop (the next stop of its axis, or of its zoom, after the last one,
+   the order the build checks; the last stop's seconds and frame; its own line, a new word to write) and Remove this stop (one stays at
+   least). A journey that holds a scene's acts adds them on the scene (one home). One Undo step each. Unity: WallMomentDefinition's
+   stops (a ReorderableList of TimeStop references) */
+function jnNextStop(m){var ks=journeyStops(m),used=(m.stops||[]).map(function(s){return s.key}),last=used.length?ks.indexOf(used[used.length-1]):-1;
+  for(var i=last+1;i<ks.length;i++)if(used.indexOf(ks[i])<0)return ks[i];return""}
+function jnAddStop(m){var k=jnNextStop(m);if(!k)return null;var ss=m.stops||(m.stops=[]),last=ss[ss.length-1]||{},w="jn_"+m.id+"_"+k.replace(/[^a-z0-9_]/gi,"_");
+  if(!D.words.tx[w]){D.words.tx[w]={en:"",pt:""};TXOWN[w]="exp:moment";TXP[w]=L(m.name)+" · "+jnStopWords(m,k);
+    TXW[w]="A journey's stop's line, added in the Editor (6.3): said as the years reach the stop. A voice line (to render).";TXF[w]="";scopeDeclare("D.words.tx."+w,"words")}
+  var s={key:k,at:Object.assign({quick:8,classic:10,deep:12},last.at||{}),line:w};if(last.frame)s.frame=JSON.parse(JSON.stringify(last.frame));ss.push(s);return s}
+function jnRemoveStop(m,j){if(!m.stops||m.stops.length<2||!m.stops[j])return false;m.stops.splice(j,1);return true}
+ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-jnstop]");if(!t)return;e.preventDefault();e.stopPropagation();var q=t.dataset.jnstop.split("|"),m=D.wall.moments[+q[1]];if(!m||m.kind!=="journey"||m.scene)return;
+  if(q[0]==="add"){var s=jnAddStop(m);if(s){ui.op["jns:"+m.id+":"+(m.stops.length-1)]=true;renderAll(true)}return}
+  if(jnRemoveStop(m,+q[2]))renderAll(true)},true);
 /* ----- the Editor: Experiences › 6.3 Moments › a journey, in place (its stops as an accordion: the collapsed rows are the table) ----- */
 function jnRows(m,b,i,lens,starts,tail){var A=axisOf("years"),sc=m.scene?(D.wall.scenes||[]).filter(function(x){return x.id===m.scene})[0]:null,opts=journeyStops(m).map(function(id){return[id,jnStopWords(m,id)]});
   return rowRo("Kind","A journey"+(sc?" · the scene's acts":m.zoom?" · over the earthquake's zoom":""),"An ordered list of the Years axis's stops (Places › The wall › Time), each its seconds per visit length and its line. "+(sc?"Its stops are the earthquake scene's acts, by reference (one home): on the wall it plays in the scene's frame as built; edit them here or on the scene's foldout.":"It plays as a film in the reel, or on the wall with the guide (the years sweep to each stop, its region framed).")+" Unity: WallMomentDefinition of kind Journey, JourneyTracks.")+
@@ -84,11 +98,14 @@ function jnRows(m,b,i,lens,starts,tail){var A=axisOf("years"),sc=m.scene?(D.wall
       return fo("jns:"+m.id+":"+j,fmtNum(j+1)+" · <b>"+esc(jnStopWords(m,s.key))+'</b> <span class="sub">· '+(s.quake?"the scene's own length":["quick","classic","deep"].map(function(k){return(+(s.at||{})[k]||0)+" s"}).join(" · "))+'</span>',null,function(){
         return(sc?rowRo("The stop",tmStopWords(A,s.key)+" · an act of the scene ("+L(a.name)+")","An act's stop is its key: the scene's acts follow the axis's order (the build checks it)."):row("The stop",psel(sb+".key",opts),m.zoom?"An hour of the highlight's zoom (Places › The wall › Time › its Highlights): the zoom opens on it as the stop plays, its clock in the caption. The hours keep their order (the build checks it).":"A stop of the Years axis, picked from Places › The wall › Time. The stops keep the axis's order (the build checks it)."))+
           (s.quake?"":["quick","classic","deep"].map(function(k){return row("Seconds · "+WM_LEN_NAMES[k],pslider(sb+".at."+k,0,40,1),"Its seconds on a "+k+" visit (0: left out). A Quick journey keeps to "+ACT_RULES.quick_s+" s.")}).join(""))+
-          (s.line&&!sc?row("Its line",mpTx(s.line,true),"Said as the years reach it (Fun's and Expert's versions with the scope bar): warm, a guide's words."):"")},4)}).join("")+
+          (s.line&&!sc?row("Its line",mpTx(s.line,true),"Said as the years reach it (Fun's and Expert's versions with the scope bar): warm, a guide's words."):"")+
+          (sc?"":row("",'<button class="ubtn sm" type="button" data-jnstop="del|'+i+'|'+j+'"'+((m.stops||[]).length<2?" disabled":"")+'>Remove this stop</button>',"Takes the stop out of the journey (a journey keeps one stop at least). One Undo step."))},4)}).join("")+
+    (sc?rowRo("Add a stop","the scene's acts","Its stops are the earthquake scene's acts, by reference: an act is added on the scene's foldout (one home)."):
+      row("",'<button class="ubtn sm" type="button" data-jnstop="add|'+i+'"'+(jnNextStop(m)?"":" disabled")+'>+ Add a stop</button>',jnNextStop(m)?"A new stop at "+jnStopWords(m,jnNextStop(m))+" (the next "+(m.zoom?"hour of the zoom":"stop of the Years axis")+" after the last one), the last stop's seconds and frame, its line to write. One Undo step.":"Every "+(m.zoom?"hour of the zoom":"stop of the axis")+" after the last one is in the journey already."))+
     // (round Time, part 3, J3) a journey's own end: the quiet, then the rebuilding line as the wall reaches its stop
     (m.end?rowRo("Its end","the quiet ("+STORY_RULES.quiet_s+" s), then the rebuilding line at "+tmStopWords(A,m.end.stop),"A fixed rule (the scene's quiet: no words while the last hour sinks in), then the line below as the wall reaches its stop.")+
       row("The rebuilding line",mpTx(m.end.line,true),"Said after the quiet, as the wall reaches "+tmStopWords(A,m.end.stop)+": the city beginning again. Its eyewitness quotes (How we know) wait for the historian."):"")+
     (m.story&&m.story.hook?row("Its hook",mpTx(m.story.hook,true),"Said as it begins (History, How sure: "+m.story.sure+(m.story.solemn?", Solemn: no music, never playful":"")+")."):"")+
-    (m.auds?rowRo("Who and when",m.auds.map(function(a){return AUDN[a]||a}).join(" and ")+" · "+(m.lens||[]).map(function(k){return WM_LEN_NAMES[k]}).join(" and ")+" visits","Reached from its zoom (Watch the morning); never for Fun, never on a Quick visit."):"")+
+    (m.auds?rowRo("Who and when",m.auds.filter(function(a){return!!AUDN[a]}).map(function(a){return AUDN[a]}).join(" and ")+" · "+(m.lens||[]).map(function(k){return WM_LEN_NAMES[k]}).join(" and ")+" visits","Reached from its zoom (Watch the morning); never for Fun, never on a Quick visit."):"")+
     row("How to watch",pseg(b+".watch",["choice","film","wall"],["The visitor's choice","On the phone","On the wall"]),"On the phone: the reel plays it as a film (the rest view frames each stop's region, letterboxed; Reduce Motion cuts). On the wall: "+(sc?"the scene's frame, as built":"the guide on the wall, the years sweeping to each stop")+". Without the camera the film.")+
     lens+starts+tail}

@@ -1052,7 +1052,7 @@ function gdTourGroupFo(g,gp,k){var items=g.items.map(function(id){return D.guida
     '<div class="note gdplan" id="gdplan" role="status">'+esc(gdPlanLine())+'</div>'+
     '<div class="sub2">Its rhythm <span class="sub">· the tour\'s own</span></div>'+
     row("One beat per (s)",pslider(gp+"every",60,120,5),"Seconds of narration for each beat (75): a tour has room for its narration ÷ this, rounded up, the opening and the finale included (a 1:24 tour: 2).")+
-    row("At most a tour",pslider(gp+"perTour",1,8,1),"Beats in one tour of the scope bar's Visit length (Quick 2, Classic 3, Deep 5): each visit length holds its own number, edited with the bar on it.")+
+    row("At most a tour",pslider(gp+"perTour",1,8,1),"Beats in one tour of the scope bar's Visit length (Quick 2, Normal 3, Deep 5): each visit length holds its own number, edited with the bar on it.")+
     '<div class="sub2">Who plays <span class="sub">· The mascot\'s liveliness and the audiences</span></div>'+
     row("Liveliness",pseg(gp+"life",["azu","calm"],["As the mascot (1 · The mascot › Liveliness)","Calm"]),"As the mascot: Lively plays every beat; Calm plays only the items marked Calm too (the quiz, Guess the year). Calm: only the Calm too ones, whatever the mascot's Liveliness.")+
     kTagsRow(g,"gg:"+g.id)+

@@ -24,7 +24,7 @@
 var MOMENT_RULES={show_min_s:45,show_max_s:90,stills:4,sound_s:6,cross_s:1.5,max_hz:3,auto_gap_s:6,run_parts:["agent","particles","guest","flat","hinged"]};
 /* the wall's moments (Experiences › 6.3): the automatic row first, then the show, then Dusk. A part {use, at_s}; a still {key, name, uses}
    (Calm's and Reduce Motion's frames, each its uses' still frames and their sounds); words: the offer ({0} the seconds), the end line
-   (Expert: the painters' workshop), Fun's beat (Azu conducting); finale: offered as Classic's and Deep's finale; visitor: started from
+   (Expert: the painters' workshop), Fun's beat (Azu conducting); finale: offered as Normal's and Deep's finale; visitor: started from
    the ✦ menu and the welcome's Watch the wall */
 D.wall.moments=[
   {id:"auto",kind:"show",auto:"points",name:T("Automatic","Automático"),len:{quick:30,classic:45,deep:60},base_s:45,parts:[],stills:[],words:{offer:"ws_show_offer",end:"ws_show_end",beat:"ws_show_beat"},finale:false,visitor:false},

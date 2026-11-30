@@ -5,7 +5,7 @@
    same P.profile field the scope bar and Settings write (setProfile, src "settings": a pick moves the scope bar's options):
    - the style (Pick a look: Premium · Playful, the page restyles as it is picked), App › 1.3 › Onboarding › Ask the style;
    - who is exploring (Expert · Fun), asked here when App › 1.1's Where to ask is At the app's start;
-   - how long (Quick · Classic · Deep, with their minutes), Ask how long;
+   - how long (Quick · Normal · Deep, with their minutes), Ask how long;
    - interests (the wall's Topics as chips, optional), Ask interests.
    Over them the quick icons (Light or dark, the language, the text size: each one tap, the phone's own setting by default). One page
    (the default) or one question per page (Layout); a page holding only Who's exploring is its own screen (audiences.js onbShow).

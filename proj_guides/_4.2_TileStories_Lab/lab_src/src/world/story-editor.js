@@ -1,7 +1,7 @@
 /* The stories in the Editor (round B3, _4.9 §5.6: each thing at its lowest owner, edited in place, no per-field override button):
    - Places › the POI › 7 Card › the Story block (a story of one place): its story rows in place (Kind, How sure, Hook, Teller, The end and
-     Look up), the passive lines (Plays in … at Quick · … at Classic · … at Deep; Reached from: …; Ready or its problems) and Try (On the
-     wall · Like a film); each row of its page (a beat) gains When, Frame, On the wall, Disputed, Find and its length (from Quick, Classic,
+     Look up), the passive lines (Plays in … at Quick · … at Normal · … at Deep; Reached from: …; Ready or its problems) and Try (On the
+     wall · Like a film); each row of its page (a beat) gains When, Frame, On the wall, Disputed, Find and its length (from Quick, Normal,
      Deep only) beside its Shown.
    - Experiences › 6.4 Stories (a list node, an accordion: the collapsed rows are the list): first "Automatic · from the cards" (every
      card's Story block is a story: each with Edit in its card ›), then the stories across places (S1), each its rows and its beats in place.
@@ -12,17 +12,17 @@
 COMP["exp:stories"]=["Experiences","Stories"];
 ui.storyEd=null;
 var STE_KINDS=[["history","History"],["legend","Legend"],["curiosity","Curiosity"],["imagined","Imagined"]],STE_SURE=[["high","High"],["medium","Medium"],["low","Low"]],
-  STE_LEN=[["","From Quick"],["classic","From Classic"],["deep","Deep only"]];
+  STE_LEN=[["","From Quick"],["classic","From Normal"],["deep","Deep only"]];
 /* a beat's editable records present (an empty When, Frame, Find: nothing set, read as none), so a row's control writes into them */
 function steFields(B){B.when=B.when||{};if(!B.frame)B.frame={};B.find=B.find||{};return B}
 /* the passive lines of a story: its seconds at each length (the scope bar's audience), where it is reached from, whether it is ready */
-function steLens(sto){var c=stCtx();return["quick","classic","deep"].map(function(k){var p=storyPlan(sto,Object.assign({},c,{len:k}));return Math.round(p.len_s)+" s at "+(k==="classic"?"Classic":k.charAt(0).toUpperCase()+k.slice(1))+" ("+p.beats.length+" beats)"}).join(" · ")}
+function steLens(sto){var c=stCtx();return["quick","classic","deep"].map(function(k){var p=storyPlan(sto,Object.assign({},c,{len:k}));return Math.round(p.len_s)+" s at "+(k==="classic"?"Normal":k.charAt(0).toUpperCase()+k.slice(1))+" ("+p.beats.length+" beats)"}).join(" · ")}
 function steReach(sto){return storyReach(sto).map(function(r){var p=r.place&&placeById(r.place);return r.kind==="card"?"the card of "+(p?L(p.name):r.point):r.kind==="list"?(r.auto?"Experiences › 6.4 (Automatic)":"Experiences › 6.4"):
   r.kind==="scene"?"the earthquake's acts ("+r.acts.join(", ")+")":r.kind==="finale"?"the finale's Tell me the story (Expert)":r.kind==="moment"?"the show's part "+r.parts.join(", ")+(r.offer?" (its end offer)":""):
   r.kind==="suggest"?"the ✦ menu's A story here":"the guide's offer at "+(p?L(p.name):r.place)}).join(" · ")}
 function steReady(sto){var pr=storyProblems([sto]);return pr.length?pr.map(function(x){return x.replace(/^Story [^:]*: /,"")}).join(" · "):"Ready: every beat points at the wall, its kind and labels set"}
 /* a story's own rows: b the path of its story fields (the card's c.story, or the 6.4 story itself) */
-function steStoryRows(sto,b){var E=sto.end||{};return rowRo("Plays in",steLens(sto),"The guide's pace (about 2.5 words a second) and its pauses, for the scope bar's audience: Quick within Classic within Deep (each beat's length tag).")+
+function steStoryRows(sto,b){var E=sto.end||{};return rowRo("Plays in",steLens(sto),"The guide's pace (about 2.5 words a second) and its pauses, for the scope bar's audience: Quick within Normal within Deep (each beat's length tag).")+
     row("Kind",pseg(b+".kind",STE_KINDS.map(function(x){return x[0]}),STE_KINDS.map(function(x){return x[1]})),"Its honesty label (H1), on the caption and the reel: History, Legend, Curiosity or Imagined (a made-up person in real places, the show's people). A legend and an imagined story open with the guide's line saying so. The build fails a story with no kind.")+
     row("How sure",pseg(b+".sure",STE_SURE.map(function(x){return x[0]}),STE_SURE.map(function(x){return x[1]})),"How we know (the label's tap): how sure the sources are; with its sources and the beats marked People say.")+
     row("Hook",kWords(pv(b.replace(/^@/,"")+".hook")||T("",""),function(l){return'data-path="'+b.replace(/^@/,"")+'.hook.'+l+'"'}),"The question first (a dramatic question, 10 s): said before the first beat. Fun's and Expert's words with the scope bar.")+
@@ -46,7 +46,7 @@ function steBeatRows(p,B,place,lenPath){var pl=placeById(place),A=axisOf("years"
     row("On the wall",psel(p+".use",[["","Nothing"]].concat(uses)),"A use of its place that plays with the beat (Places › the POI › 3.3.5 On the wall).",true)+
     row("Disputed",pseg(p+".disputed",["true","false"],["People say","No"]),"The sources disagree (H2): the beat carries People say, and the guide says so before the story's first one.",true)+
     row("Find",psel(p+".find.part",[["","None"]].concat(parts)),"Before this beat the visitor finds it: aim and hold 1.2 s (the film: a tap on the picture); the ladder: a hint at 6 s, then the guide shows it at 12 s.",true)+
-    row("Length",psel(lenPath,STE_LEN),"Quick within Classic within Deep: the visit lengths that tell this beat.",true)+steMediaRow(p,B,place)}
+    row("Length",psel(lenPath,STE_LEN),"Quick within Normal within Deep: the visit lengths that tell this beat.",true)+steMediaRow(p,B,place)}
 
 /* ----- Places › the POI › 7 Card › the Story block: its story, in place ----- */
 on("cb.story",function(h,b,i){var c=b.c||{},pt=ui.m&&ui.m.poi||"painting";if(!c.story)return h+row("Its story",'<button class="ubtn sm" type="button" data-stmake="'+i+'">Give it a kind</button>',"Every Story block is a story: its rows are the beats. A kind (and How sure) makes it ready.");
@@ -74,12 +74,41 @@ edPart("exp:story",function(){var cur=steCur();
       return fo("stb:"+cur.id+":"+B.id,fmtNum(j+1)+'. <b>'+esc(B.how?"How we know":B.teller&&B.teller.who?L(B.teller.who):B.branch?"A branch: "+L(B.pick||T("","")):"The guide")+(B.link?" → "+rtName(B.link):"")+'</b> <span class="sub">· '+esc(storyBeatLine(B,stCtx()).slice(0,56))+'…'+(B.act?" · act "+B.act.key:"")+(w?" · "+w.by:"")+'</span>',null,function(){
         return row("Its line",kWords(B.line||T("",""),function(l){return'data-path="'+bp+'.line.'+l+'"'}),"What the guide (or the cameo) says, 15-35 words; Fun's and Expert's with the scope bar.")+steLinkChoice(cur,B,j,bp)+
           (B.act?rowRo("An act","the earthquake's "+B.act.key+" (by reference: the act's own pictures and label, the wall's time at its stop)","A beat points at an act or a show's part by reference (D11): it never copies it."):"")+
-          steBeatRows(bp,B,(B.frame&&B.frame.place)||w&&w.place||"",bp+".tags.len")},4)}).join("")});
+          stePlaceRow(cur,B,j,w)+steBeatRows(bp,B,(B.frame&&B.frame.place)||w&&w.place||"",bp+".tags.len")+steOrderRow(cur,B,j)},4)}).join("")+
+    row("",'<button class="ubtn sm" type="button" data-stbeat="add|'+esc(cur.id)+'">+ Add a beat</button>',"A new beat at the story's end, at the last beat's place: then its line, its place and its When. One Undo step.")});
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.stories\\.|D\\.poi\\.card\\.\\d+\\.c\\.story\\.|D\\.poi\\.story\\.\\d+\\.beat\\.|"));
 /* each row's demo: its story told on the preview phone (the way of its Try: the film) */
 rowDemos(function(key){var m=/^D\.wall\.stories\.(\d+)\./.exec(key),id=m?(D.wall.stories[+m[1]]||{}).id:/^D\.poi\.(card\.\d+\.c\.story|story\.\d+\.beat)\./.test(key)?"card:"+(ui.m&&ui.m.poi||"painting"):/^tx:st_/.test(key)?"s1_pombal":"";
   if(id)return{wall:true,wait:0,act:function(){if(G.on)stopTour();if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);storyPlay(id,{way:"film",by:"the Editor's demo"})},ring:".st-reel|.st-cap"}});
 
+/* ----- (decision pass, step 1) a 6.4 beat in place: its place (a picker), Move earlier / Move later, Remove; + Add a beat. The story's
+   dilemma moves as one (its beat and its two branches); a branch moves and goes with its beat. Each one Undo step (the Editor's one write
+   point). Unity: StoryDefinition's beats list (ReorderableList: add, remove, drag), the place an ObjectField of the wall's places ----- */
+/* the story's beats in units: a beat, or a dilemma's beat with its two branches */
+function steUnits(sto){var bs=sto.beats||[],br={};bs.forEach(function(b){if(b.choice){br[b.choice.a]=1;br[b.choice.b]=1}});var u=[];
+  bs.forEach(function(b){if(br[b.id])return;var g=[b];if(b.choice)bs.forEach(function(x){if(x.id===b.choice.a||x.id===b.choice.b)g.push(x)});u.push(g)});return u}
+function steBranch(sto,B){return(sto.beats||[]).some(function(b){return b.choice&&(b.choice.a===B.id||b.choice.b===B.id)})}
+/* the beat's place: a picker of the wall's places (its marker frames it; Frame then picks one of its parts); a beat placed by an act, a
+   show's part, a use, a spot or a frame in cm says where its place comes from */
+function stePlaceRow(sto,B,j,w){var by=w&&w.by||"";if(by==="act"||by==="moment"||by==="use"||by==="spot"||by==="box")return rowRo("Its place",(w.place?L((placeById(w.place)||{}).name||w.place):"none")+" · from its "+({act:"act",moment:"show's part",use:"use",spot:"today's spot",box:"frame on the wall"})[by],"This beat's place comes from what it points at; pick a place to frame its marker instead.");
+  var cur=B.frame&&B.frame.place||"",opts=[["","None yet (pick one: every beat points at the wall)"]].concat(D.wall.pois.filter(function(p){return!p.soon}).map(function(p){return[p.id,L(p.name)]}));
+  return row("Its place",kSelect('data-stplace="'+esc(sto.id)+'|'+j+'" aria-label="Its place"',opts,cur),"Where on the wall the beat is told: the guide points there, the wall's aim and the reel's crop frame it (Frame picks one of its parts). A new place clears a part of the old one.",true)}
+function steOrderRow(sto,B,j){if(steBranch(sto,B))return rowRo("Order","moves with its dilemma's beat","A branch of the dilemma moves and goes with the beat that asks it.");
+  var us=steUnits(sto),k=us.findIndex(function(g){return g[0]===B}),btn=function(act,lab,dis){return'<button class="ubtn sm" type="button" data-stbeat="'+act+'|'+esc(sto.id)+'|'+esc(B.id)+'"'+(dis?" disabled":"")+'>'+lab+'</button>'};
+  return row("Order",btn("up","&#8593; Move earlier",k<=0)+" "+btn("down","&#8595; Move later",k<0||k>=us.length-1)+" "+btn("del","Remove this beat",false),"Its place in the telling (a dilemma moves as one). Remove takes the beat away"+(B.choice?", with its dilemma's two branches":"")+". One Undo step each.",true)}
+/* the moves themselves (pure on the story's beats) */
+function steMove(sto,id,dir){var us=steUnits(sto),k=us.findIndex(function(g){return g[0].id===id}),t=k+dir;if(k<0||t<0||t>=us.length)return false;var x=us[k];us[k]=us[t];us[t]=x;sto.beats=[].concat.apply([],us);return true}
+function steRemove(sto,id){var B=storyBeatById(sto,id);if(!B||steBranch(sto,B))return false;var gone=[id].concat(B.choice?[B.choice.a,B.choice.b]:[]);sto.beats=sto.beats.filter(function(x){return gone.indexOf(x.id)<0});return true}
+/* a new beat at the end: at the place of the last beat that has one (else the wall's first place), its id the story's own pattern */
+function steLastPlace(sto){var s=storyOf(sto.id),bs=sto.beats||[];for(var i=bs.length-1;i>=0;i--){var w=storyBeatWhere(bs[i],s);if(w&&w.place)return w.place}return(D.wall.pois[0]||{}).id||""}
+function steAdd(sto){var bs=sto.beats||(sto.beats=[]),last=bs[bs.length-1],pre=(/^([a-z]+)\d+$/i.exec(last&&last.id||"")||[0,"b"])[1],n=bs.length+1,place=steLastPlace(sto);
+  while(bs.some(function(x){return x.id===pre+n}))n++;var B={id:pre+n,line:T("",""),frame:{place:place},tags:{}};bs.push(B);return B}
+ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||t.dataset.stplace==null)return;e.stopPropagation();var q=t.dataset.stplace.split("|"),sto=(D.wall.stories||[]).filter(function(x){return x.id===q[0]})[0],B=sto&&sto.beats[+q[1]];if(!B)return;
+  B.frame=B.frame||{};var was=B.frame.place||"";B.frame.place=t.value;if(t.value!==was)delete B.frame.part;if(!t.value)delete B.frame.place;renderAll(true)},true);
+ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-stbeat]");if(!t)return;e.preventDefault();e.stopPropagation();var q=t.dataset.stbeat.split("|"),sto=(D.wall.stories||[]).filter(function(x){return x.id===q[1]})[0];if(!sto)return;
+  if(q[0]==="add"){var B=steAdd(sto);Object.keys(ui.op).forEach(function(k){if(k.indexOf("stb:"+sto.id+":")===0)ui.op[k]=false});ui.op["stb:"+sto.id+":"+B.id]=true;renderAll(true);return}
+  if(q[0]==="up"||q[0]==="down"){if(steMove(sto,q[2],q[0]==="up"?-1:1))renderAll(true);return}
+  if(q[0]==="del"&&steRemove(sto,q[2]))renderAll(true)},true);
 /* round P10.11 (_4.9 §5.1, P3, F9): a 6.4 beat's Link (before a stop: the line said while the guide walks there; a story route's stops are
    its links) and the story's one Choice (a dilemma: two branch beats, each its pick's words, then they rejoin with the join line). Edited in
    place; the passive lines (Plays in, 6.1's Its stops) follow. At most one choice a story: Make it the dilemma moves it here */

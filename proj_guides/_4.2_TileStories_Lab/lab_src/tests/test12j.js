@@ -1,6 +1,8 @@
-// test12j (Playwright + the installed Edge, and the build's check in Node): node tests/test12j.js -> PASS/FAIL per check. Merge round
+// test12j (Playwright + the installed Edge, and the build's check in Node, about 3 min): node tests/test12j.js -> PASS/FAIL per check. Merge round
 // P6.6, closing P6: every kind's parts in the reach table, the whole demo card in the matrix, and call 81's small fixes, by real input on
 // the phone and on the Editor's own controls.
+// One file in three (decision pass, step 1, each under 300 s): this one [reach], [matrix]'s measure, [ar], [credit] and [compares];
+// test12jb and test12jc the ▶ walk (below), one profile each.
 // [reach]    the build's [reach] (tools/block_check.js): the tree's every kind complete (its css, its js, its classes as its drawing has
 //            them: 28 complete, 0 incomplete); a copy of the table with one part missing fails, naming the kind and the part (the Gallery
 //            without galleryCapHtml, the Poll's css pointing at no rule, Sources without .fmt). Its Editor rows: each kind's foldout on
@@ -8,9 +10,8 @@
 // [matrix]   the whole demo card in the four looks (Premium and Playful, light and dark) at text M and L, PT and EN, re-themed in one
 //            page by the profile: every block drawn; no two blocks overlap (each block's content ends above the next block); nothing
 //            crosses the card's edges but what is meant to bleed (a bleed frame reaches them, a strip scrolls inside them); no text
-//            clipped by its own box (a meant cut: the Story's fade, a line clamp, an ellipsis); no text under 13 px. Each ▶ of each
-//            kind's 4.3 rows (a real click on the row's label) reaches its part: the ring found, in view on the phone (Premium light EN
-//            M and Playful dark PT L).
+//            clipped by its own box (a meant cut: the Story's fade, a line clamp, an ellipsis); no text under 13 px. Its ▶ walk (each
+//            ▶ of each kind's 4.3 rows reaches its part) is test12jb's (Premium light EN M) and test12jc's (Playful dark PT L).
 // [ar]       Place In AR's frame shows the still of the model it places (the 3D model's record's still, Library › 5.1: the arch, not the
 //            palace painting), as the 3D Model block's frame does under its canvas; a real pick of another Still on the model's record
 //            (5.1) changes Place In AR's frame: it reads the record, at its owner.
@@ -122,35 +123,6 @@ const LAB = path.join(__dirname, '..');
   ok(`[matrix] the whole demo card (${nBlocks} blocks and the hero) in the four looks at text M and L, PT and EN (16 profiles, one page re-themed): every block drawn, no two blocks overlap, nothing past the card's edges but a bleed, no text clipped by its box, no text under 13 px`,
     Object.keys(mx).length === 16 && Object.values(mx).every(n => n >= nBlocks) && mxBad.length === 0, { bad: mxBad.slice(0, 10), n: mxBad.length, blocks: mx });
   tsec('matrix');
-
-  // each ▶ of each kind's rows on 4.3 (a real click on the row's label): its ring found, in view on the phone
-  const playBad = [], playN = {};
-  // one kind's foldout open at a time (the Editor kept small); its own rows (not a nested foldout's: an element look, a link), each label
-  // marked by its place; motion reduced (the ring, not a motion, is what is read)
-  const mark = k => `(function(){var ls=[].filter.call(ed.querySelectorAll('[data-fo="bd:${k}"] .row > label.rd'),function(l){return l.closest("[data-fo]").dataset.fo==="bd:${k}"});
-    ls.forEach(function(l,i){l.dataset.t12j=i});return JSON.stringify(ls.map(function(l){return l.textContent.trim()}))})()`;
-  for (const [st, md, lang, text] of [['premium', 'light', 'en', 'm'], ['playful', 'dark', 'pt', 'l']]) {
-    await prof(st, md, lang, text); let n = 0;
-    for (const k of Object.keys(KOPT)) {
-      const path = ['s3', 's3b', 'bs:' + SEC[k], 'bd:' + k], tk = Date.now();
-      await openEd('card', path); const keys = JSON.parse(await R(mark(k)));
-      for (let j = 0; j < keys.length; j++) {
-        if (!(await p.locator(`#ed label[data-t12j="${j}"]`).count())) { await openEd('card', path); await R(mark(k)) }
-        const lb = p.locator(`#ed label[data-t12j="${j}"]`).first();
-        if (!(await lb.count())) { playBad.push(`${st}/${md} ${k} › ${keys[j]}: its label gone`); continue } await R('delete document.body.dataset.rowdemo;""');
-        try { await lb.scrollIntoViewIfNeeded({ timeout: 3000 }); await lb.click({ timeout: 3000 }) } catch (e) { playBad.push(`${st}/${md} ${k} › ${keys[j]}: its label not clickable (${String(e.message).slice(0, 80)})`); continue }
-        n++; let r = null;
-        for (let w = 0; w < 8; w++) { await W(200); r = await J(`(function(){var d=(document.body.dataset.rowdemo||"").split("|"),e=ph.querySelector(".pfocus"),P=ph.getBoundingClientRect(),q=e&&e.getBoundingClientRect();
-          return{state:d[1]||"none",sel:d[2]||"",inView:!!q&&q.bottom>P.top&&q.top<P.bottom&&q.right>P.left&&q.left<P.right}})()`); if (r.state !== 'none' && r.inView) break }
-        if (r.state !== 'found' || !r.inView) playBad.push(`${st}/${md} ${k} › ${keys[j]}: ${r.state} ${r.sel} ${r.inView ? '' : '(not in view)'}`);
-      }
-      if (Date.now() - tk > 15000) console.log('SLOW ▶ ' + k + ' ' + keys.length + ' rows ' + (Date.now() - tk) + ' ms');
-    }
-    playN[st + '/' + md] = n; tsec('▶ ' + st + '/' + md);
-  }
-  ok('[matrix] each ▶ of each kind\'s 4.3 rows (a real click on its label) reaches its part: the ring found and in view on the phone (Premium light EN M, Playful dark PT L)',
-    Object.values(playN).every(n => n >= 40) && playBad.length === 0, { playN, bad: playBad.slice(0, 8), n: playBad.length });
-  tsec('matrix ▶');
 
   // ---------- [ar] ----------
   await prof('premium', 'light', 'pt', 'l'); await demo();

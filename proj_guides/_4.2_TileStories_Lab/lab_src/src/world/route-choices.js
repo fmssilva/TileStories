@@ -1,7 +1,7 @@
 /* The moments at a stop's end, and Skip (round P10.2, calls 121 c, e, 123 d; study _4.5 T6, _4.5.1 §4.2 Skip and rule 6, §5; Unity, all
    PROPOSED: GuideTourEnd in route mode, RouteChoices over RouteRunner, the chips a UI Toolkit row in the TourBalloon).
    - At each stop (Experiences › 6.0 Shared rules › Routes, by visit length with the scope bar): Go on by itself (Quick's default: the link
-     starts at once), Ask (the stop's last line asks, "Ready for the next one?": Next along the wall, End here) or Choices (Classic's and
+     starts at once), Ask (the stop's last line asks, "Ready for the next one?": Next along the wall, End here) or Choices (Normal's and
      Deep's: Next along the wall, the default and highlighted; Skip the next place; Expert also another stop first and End here; Fun gets
      two big choices). Without a choice the route goes on after the ladder's Closer time (Guide › The mascot speaks up). Guided, never trapped.
    - Skip: the Mini's Next at a stop's start, or Skip in the choices, asks "Skip the palace?" with two answers: Seen it (done, a filled
@@ -102,7 +102,7 @@ on("route.stop",function(){var R=ui.route;if(R){clearTimeout(R.chooseT);R.choose
 
 /* ----- the Editor: Experiences › 6.0 Shared rules › Routes (the defaults every route starts with; a crowd's row: route-crowd.js) ----- */
 edPart("exp:shared",function(){return fo("exp:shared",'Routes <span class="sub">· the defaults every route starts with</span>',null,function(){
-  return row("At each stop",pseg("D.wall.routeRules.atStop",RT_AT_STOP.map(function(x){return x[0]}),RT_AT_STOP.map(function(x){return x[1]})),"What the visitor sees at each stop's end (T6), by visit length (pick it on the scope bar: Quick's default is Go on by itself, Classic's and Deep's Choices). Go on by itself: the link to the next place starts at once. Ask: Azu asks “Ready for the next one?” with Next along the wall and End here. Choices: Next along the wall (the default, highlighted), Skip the next place (Seen it or Later), another stop first and End here (Fun sees the two big ones). Without a choice the route goes on after the ladder's Closer time. Skip at a stop's start (the Mini's Next) is always offered. Unity: RouteRules (PROPOSED), read by RouteRunner.")+
+  return row("At each stop",pseg("D.wall.routeRules.atStop",RT_AT_STOP.map(function(x){return x[0]}),RT_AT_STOP.map(function(x){return x[1]})),"What the visitor sees at each stop's end (T6), by visit length (pick it on the scope bar: Quick's default is Go on by itself, Normal's and Deep's Choices). Go on by itself: the link to the next place starts at once. Ask: Azu asks “Ready for the next one?” with Next along the wall and End here. Choices: Next along the wall (the default, highlighted), Skip the next place (Seen it or Later), another stop first and End here (Fun sees the two big ones). Without a choice the route goes on after the ladder's Closer time. Skip at a stop's start (the Mini's Next) is always offered. Unity: RouteRules (PROPOSED), read by RouteRunner.")+
     pipe("expShared.rows","")},2)});
 rowDemos({"D.wall.routeRules.atStop":{wall:true,wait:0,act:function(){rtStart("wall_tour",{why:"the Editor's demo",from:"start",pose:true})},ring:".wtour|.gdock"}});
 

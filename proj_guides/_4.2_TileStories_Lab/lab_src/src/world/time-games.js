@@ -113,7 +113,7 @@ GAME_EDIT.guess={line:function(g){var n=tgQuestions().length;return{sub:"On the 
 GAME_EDIT.pairs={line:function(g){return{sub:"On the wall's time · "+PAIR_RULES.rounds+" pairs · "+TG_SHOWN[g.shown],count:PAIR_RULES.rounds+" pairs"}},rows:function(g){var G0="D.wall.games."+D.wall.games.indexOf(g);
   return rowRo("Kind","Which came first? (G4, Fun's quick pair)","Two places' pictures, a tap on the older; each pair from two eras. Unity: SortPlan.PairMode (PROPOSED).")+
     rowRo("Made from","the places' Built years · "+prItems().length+" places · "+PAIR_RULES.rounds+" rounds, "+PAIR_RULES.gap_y+"+ years apart","Automatic: a place with a Built year (Places › the POI › When) joins by itself.")+
-    row("Shown",pseg(G0+".shown",["fun","never"],["Fun only","Never"]),"Fun's only (in Fun's ✦ menu on the wall): Classic and Expert play Guess the year.")+
+    row("Shown",pseg(G0+".shown",["fun","never"],["Fun only","Never"]),"Fun's only (in Fun's ✦ menu on the wall): Expert plays Guess the year.")+
     row("Try",'<button class="del" type="button" data-tgtry="pairs">Play Which came first?</button>',"The game on the phone now (it plays for Fun).")}};
 ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-tgtry]");if(!b)return;e.stopPropagation();e.preventDefault();tgTry(b.dataset.tgtry)},true);
 rowDemos(function(key){var g=gameOfKey(key);if(g&&(g.kind==="guess"||g.kind==="pairs"))return{wall:true,wait:0,act:function(){tgTry(g.kind)},ring:".tg"};

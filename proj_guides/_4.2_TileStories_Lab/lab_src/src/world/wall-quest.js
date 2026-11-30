@@ -119,7 +119,7 @@ ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest
   if(b.dataset.qso==="quest")questStart("the welcome's Play");else huntStart("the welcome's Play")},true);
 on("explore.games",function(rows){if(!questPlayable())return rows;return[{lead:{icon:"sparkle"},title:L(questGame().name),line:fmt(TXT("quest_row_line"),fmtNum(questClues().length)),trail:{chev:1},attrs:' data-xpgame="quest" tabindex="0"'}].concat(rows)});
 on("game.go",function(k,why){if(k==="quest")return questStart(why)});
-on("gb.items",function(out){if(!questPlayable()||ui.quest||G.on)return out;return["quest"].concat(out)});
+on("gb.items",function(out){if(ui.stop!=="closed"||!questPlayable()||ui.quest||G.on)return out;return["quest"].concat(out)});
 on("gb.item",function(k){if(k==="quest")return{title:L(questGame().name),line:fmt(TXT("quest_row_line"),fmtNum(questClues().length)),icon:"sparkle"}});
 on("gb.go",function(k){if(k==="quest"){questStart("the ✦ menu");return true}});
 

@@ -18,7 +18,7 @@
    its content choices only (the mascot's liveliness: the audience changes no design, call 37 a; how much the guide speaks is the
    guidance's Talkativeness, cells by Audience × Visit length, merge P3.5b7c; design varies only
    by Style and Mode, in cells; what each audience is shown is the content's tags, core/scope.js scopeShown, merge P3.5b6),
-   D.app.times.<k> (the visit lengths, in order: an item tagged From Classic shows on Classic and every later one), D.app.onboarding.askAudience.
+   D.app.times.<k> (the visit lengths, in order: an item tagged From Normal shows on Normal and every later one), D.app.onboarding.askAudience.
    profileOptions() resolves the visitor's options (the dimensions core/scope.js keys its cells by) and profileResolve() the whole
    profile, pure (tests/test10i runs them in Node): base -> style -> mode -> knobs -> text step. The
    phone applies it once per profileChanged (core/theme.js swaps one class per dimension on every marked root).

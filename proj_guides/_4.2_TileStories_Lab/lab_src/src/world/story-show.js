@@ -275,7 +275,7 @@ ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
   if(G.story&&G.story.id===q[1])return;storyPlay(q[1],{way:q[0],by:"the card"})},true);
 /* the ✦ menu: a story here (the storied place nearest the middle of the view) */
 function storyHere(){if(!worldOn())return null;var c=worldFromScreen(ph.offsetWidth/2,ph.offsetHeight/2),best=null;storyList().forEach(function(x){storyPlaces(x).forEach(function(id){var p=placeById(id);if(!p)return;var d=Math.hypot(p.pos.x-c.x,p.pos.y-c.y);if(!best||d<best.d)best={d:d,sto:x,place:id}})});return best}
-on("gb.items",function(out){if(G.on||G.scene||G.story||!storyHere())return out;var i=out.indexOf("time");out=out.slice();out.splice(i>=0?i:out.length,0,"story");return out});
+on("gb.items",function(out){if(ui.stop!=="closed"||G.on||G.scene||G.story||!storyHere())return out;var i=out.indexOf("time");out=out.slice();out.splice(i>=0?i:out.length,0,"story");return out});
 on("gb.item",function(k){if(k!=="story")return;var h=storyHere();return h?{title:TXT("st_menu"),line:storyWord(h.sto.name,stCtx())||L(placeById(h.place).name),icon:"bookOpen"}:undefined});
 on("gb.go",function(k){if(k!=="story")return;var h=storyHere();if(h)storyPlay(h.sto.id,{by:"the ✦ menu"});return true});
 /* the finale (Expert, after the quake's acts): Tell me the story, in the time control's acts after the scene */

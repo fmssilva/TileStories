@@ -7,8 +7,9 @@
 // question gets no card; on the wall too); the live agent's tool show_how (its schema and its result, called in the page with no
 // network; a test double calling it puts the card under the answer; Off: no tool, no rule in the prompt); Settings › The guide's link;
 // Fewer like this's toast line on an App group, not on a Content group (the rest as before); the visitor's line in Preview & Test; every
-// new row's demo; the four scenes in Ask Azu's console. MUTATE=1 node test9m.js makes Tips Off hide Things to try too: the checks named
-// [tips off] turn red.
+// new row's demo; the four scenes in Ask Azu's console. [half] (decision pass, step 1): the card's ✦ menu at Half offers the card's rows
+// only, the wall's games and A story here on the wall only. MUTATE=1 node test9m.js makes Tips Off hide Things to try too and offers a
+// wall game at Half: the checks named [tips off] and [half] turn red.
 const { chromium, labUrl } = require('./pw');
 const url = labUrl('#probe');
 (async () => {
@@ -21,6 +22,7 @@ const url = labUrl('#probe');
   const until = async (src, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await R(src)) return true; await W(60); } return false; };
   const lap = n => { if (process.env.TIMING) console.log('TIME ' + n + ' ' + Math.round((Date.now() - t00) / 1000) + ' s'); };
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
+  if (process.env.MUTATE) await R('on("gb.items",function(out){return ui.stop!=="closed"&&huntPlayable()?out.concat(["hunt"]):out});""'); // [half]: the old rule (a wall game at Half)
   if (process.env.MUTATE) { await R('var __gi=gbItems;gbItems=function(){var o=__gi();return gdPrefs().tips==="off"?o.filter(function(k){return k!=="try"}):o};var __to=gdTryOpen;gdTryOpen=function(f,d){if(gdPrefs().tips==="off")return false;return __to(f,d)}'); console.log('MUTATION: Tips Off hides Things to try too'); }
   await R('window.__g0=JSON.stringify(D.guidance)');
   const base = 'if(G.gd.pages)gdPagesEnd("test",false);D.guidance=JSON.parse(window.__g0);D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;LAB.gdSR=false;LAB.gdToday="2026-03-10";D.poi.solemn=false;P.profile.audience="expert";D.app.onboarding.askAudience="card";P.profile.asked=true;D.guide.life="lively";D.guide.gbtn="both";D.guide.mascot=true;D.guide.ask="search";D.guide.voice.answers.spoken=false;D.agent.pol.show_how="auto";G.gd.demo=false;G.gd.camPerm="allowed";gdChip(null);setOverlay("try",false);G.gd.tryShow=null;';
@@ -67,6 +69,17 @@ const url = labUrl('#probe');
   await R('setOverlay("menu",false);fabLayer();setOverlay("settings",true);renderPhone(false)'); await p.locator('#ph .vset .vtry').click(); await W(200);
   const m4 = await R(`[!!ph.querySelector(".gdtry"),!overlayOn("settings"),${rowsNow}.length]`);
   ok('Things to try Hidden: not in the ✦ menu; Settings › The guide › Things to try › still opens it (a real click), Settings closed', String(m3[0]).replace(/,mo:\w+/g, '') === 'tour,ask,view,how,settings' && m4[0] && m4[1] && m4[2] === 8, [m3, m4]);
+  // [half] (decision pass, step 1, _4.11 §8.5): the card's ✦ menu at Half is the card's: the wall's games and A story here (and its
+  // moments, its time) are offered on the wall only, though the wall shows above the card. Fun on the Lisbon wall, where they all play
+  const WALLONLY = ['hunt', 'quest', 'rally', 'sort', 'story', 'time', 'guess', 'pairs', 'loupe', 'city'];
+  await fresh('setWall("lisbon");P.profile.audience="fun";emit("profileChanged","audience");pointOpen("painting");goScreen("main",{stop:"half"});renderPhone(false);fabLayer();'); await W(900);
+  const hb = p.locator('#ph .gbtn').first(); const hTap = (await hb.count()) > 0; if (hTap) { await hb.click(); await W(300) }
+  const h1 = await R(menuItems);
+  await fresh('setWall("lisbon");P.profile.audience="fun";emit("profileChanged","audience");mainLookAt(0.55,0.5);'); await W(400); await p.locator('#ph .gbtn').click(); await W(300);
+  const h2 = await R(menuItems);
+  const k1 = String(h1[0]).split(','), k2 = String(h2[0]).split(',');
+  ok('[half] the card\'s ✦ menu at Half (a real tap, Fun on the Lisbon wall) offers the card\'s rows only: no wall game, no A story here, no moment, no time; on the wall (a real tap) the games and A story here are there',
+    hTap && k1.join() === 'tour,ask,how,try,settings' && !k1.some(k => WALLONLY.indexOf(k) >= 0 || /^mo:/.test(k)) && k2.indexOf('hunt') >= 0 && k2.indexOf('story') >= 0 && k2.some(k => /^mo:/.test(k)), [h1, h2]);
 
   lap('before 3');
   // ---------- 3. the sheet: the rows, the count, the ticks, the all-done line; 44 px, contrast, nothing over its words ----------

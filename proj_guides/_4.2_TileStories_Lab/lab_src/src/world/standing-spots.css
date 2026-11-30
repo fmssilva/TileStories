@@ -1,0 +1,12 @@
+/* Safe standing spots on the phone (world/standing-spots.js, decision pass step 1): the guide's pill under the top band, Stand here at a
+   tour's start on the wall, or A step back while the phone is too close to the wall. The app's glass, the accent's disc for its icon;
+   no slide (it appears as it is). Unity: StandHereHint, StepBackHint (a UI Toolkit row under the top bar). */
+.ss-pill{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);z-index:6;display:flex;align-items:center;gap:var(--ts-space-3);
+  padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-l);background:var(--ts-app-glass);color:var(--ts-ink);box-shadow:var(--ts-glass-shadow);
+  pointer-events:auto}
+.ss-pill[data-ss="back"]{pointer-events:none}
+.ss-ico{flex:none;display:flex;align-items:center;justify-content:center;width:var(--ts-touch-target);height:var(--ts-touch-target);border-radius:var(--ts-radius-round);
+  background:var(--ts-accent);color:var(--ts-on-accent)}
+.ss-ico .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+.ss-w{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0;font:400 var(--ts-size-caption)/1.35 var(--ts-font-body)}
+.ss-w b{font-weight:700}

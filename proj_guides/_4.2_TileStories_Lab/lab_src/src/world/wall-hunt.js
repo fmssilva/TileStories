@@ -2,7 +2,7 @@
    (PROPOSED): WallHunt (a MonoBehaviour over the Main screen: the card, the ring, the clock) with FindRule and HuntPlan (plain C#,
    world/zone-plan.js's rules), a WallGame asset of kind Hunt.
    - The game: D.wall.games[] of kind "hunt", automatic from the finds (the zones tagged "find", Places › Zones): its finds in their order,
-     Quick plays the first 6 (Fun 6 for Quick), Classic and Deep all. Each find shows as a crop of the wall (the wall's picture cut on
+     Quick plays the first 6 (Fun 6 for Quick), Normal and Deep all. Each find shows as a crop of the wall (the wall's picture cut on
      its box: world/on-tap.js tapPicture) or as a riddle ("something that rings"), voiced; Expert hears its own question ("find the coach
      drawn by horses") and, once found, the explanation. Never a crop of a repeated pattern tile (the zone's flag).
    - Found by (HUNT_RULES, code declarations shown on 6.0): aiming the ring and holding the find in the middle for 1.2 s (Find it on the
@@ -138,7 +138,7 @@ on("screenChanged",function(){if(ui.hunt)huntPaint()});
 on("find.hidden",function(){var H=ui.hunt;if(!H||ui.quest)return;return H.list.map(function(it){return it.id})});
 on("find.hint",function(){if(!ui.hunt)return;huntHint();return true});
 /* ----- the ways in: the welcome's Play, the ✦ menu, Explore's Games ----- */
-on("gb.items",function(out){if(!huntPlayable()||ui.hunt||G.on)return out;return out.concat(["hunt"])});
+on("gb.items",function(out){if(ui.stop!=="closed"||!huntPlayable()||ui.hunt||G.on)return out;return out.concat(["hunt"])});
 on("gb.item",function(k){if(k==="hunt")return{title:TXT("hunt_row"),line:fmt(TXT("hunt_row_line"),fmtNum(huntList().length)),icon:"search"}});
 on("gb.go",function(k){if(k==="hunt"){huntStart("the ✦ menu");return true}});
 /* Explore's Games: the hunt's row and each other game's (explore.games, round P10.6: the quest first for Fun, put the tiles back), one section */
@@ -181,7 +181,7 @@ function huntRows(g){var G0="D.wall.games."+D.wall.games.indexOf(g),fs=wallFinds
   var h=rowRo("Kind","A hunt (Find it on the wall)","G1: each find is shown as a crop of the wall or a riddle; the visitor holds it in the ring or taps it. Unity: WallHunt over a WallGame asset (PROPOSED).")+
     rowRo("Made from","the zones tagged find (Places › Zones), in their order: a new find zone joins by itself","Automatic, as the routes' first route is from the places. A find with two zones is one find, found at either.")+
     row("Order",pseg(G0+".order",["open","ordered"],["Open","In order"]),"Open (the default): the card shows one find at a time, but any find held or tapped counts. In order: only the one shown.")+
-    row("Quick plays",pslider(G0+".quick",3,Math.max(3,fs.length),1),"How many finds Quick plays (its first ones; Fun 6 for Quick). Classic and Deep play every find.")+
+    row("Quick plays",pslider(G0+".quick",3,Math.max(3,fs.length),1),"How many finds Quick plays (its first ones; Fun 6 for Quick). Normal and Deep play every find.")+
     note("Its finds, in order (each opened: how it shows, its words in the scope bar's language and audience, where it is).");
   list.forEach(function(it,k){var f=huntFind(it.id),z=f.home,zi=D.wall.zones.indexOf(z);
     h+=fo("hf:"+it.id,fmtNum(k+1)+". "+esc(L(z.name))+' <span class="sub">· '+(it.form==="crop"?"a crop":"a riddle")+(f.zones.length>1?" · "+f.zones.length+" zones":"")+'</span>',null,function(){

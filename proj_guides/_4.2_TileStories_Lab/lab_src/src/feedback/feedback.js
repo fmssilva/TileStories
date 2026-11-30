@@ -9,7 +9,7 @@
    - The metrics: one event schema (fbEvent): a place's card opened, a route or a scene played and ended (its time), a keepsake made, the
      opinion's answers, a page error. Only ids, never the words typed.
    - A/B experiments (study mode only): the author marks which of the framework's own options are compared (how places show: Markers or
-     Outlines; the visit length: Quick or Classic; the style); at consent each visitor gets one option per experiment (fbPick, kept for
+     Outlines; the visit length: Quick or Normal; the style); at consent each visitor gets one option per experiment (fbPick, kept for
      the visit), applied through the profile (style, length) or the world's presence answer, and logged on every event.
    State: D.app.feedback (the author's), P.fb (the visitor's: consent, id, session, variant, asked), ui.fbx (what shows), LAB.outbox (the
    Lab's stand-in for the network). Unity PROPOSED: FeedbackSettings (asset), FeedbackOutbox (Web3Forms, Analytics, the sheet; queued
@@ -19,7 +19,7 @@ D.app.feedback={endpoint:"Web3Forms · tilestories-content",content:true,ask:"an
   experiments:[{id:"x_presence",what:"presence",on:false},{id:"x_length",what:"length",on:false},{id:"x_style",what:"style",on:false}]};
 /* the framework's options an experiment may compare (fixed: each one already a visitor's or an author's option) */
 var FB_EXP_KINDS={presence:{name:"How places show",options:["point","region"],names:["Markers","Outlines"]},
-  length:{name:"The visit length",options:["quick","classic"],names:["Quick","Classic"]},style:{name:"The style",options:["premium","playful"],names:["Premium","Playful"]}};
+  length:{name:"The visit length",options:["quick","classic"],names:["Quick","Normal"]},style:{name:"The style",options:["premium","playful"],names:["Premium","Playful"]}};
 P.fb={consent:null,id:"",session:"",variant:{},asked:{},open:{}};
 ui.fbx={consent:false,form:null,pick:false,op:null,sent:null,dry:false,opened:[]};
 LAB.outbox=[];

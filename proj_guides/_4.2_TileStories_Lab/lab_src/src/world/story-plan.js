@@ -6,7 +6,7 @@
    - A beat is one moment of a story: When (B1: a stop of the wall's Years axis, an act's stop, a highlight's zoom stop), Where (B2: a part
      of a place, a frame in cm on the wall, a place's spot today, else its place's marker) and What (its line; a wall use; an act or a
      show's part by reference; a media record), its honesty (disputed: "people say"; a cameo's quote: sourced, or "as he might have
-     said"), a find (aim and hold) and its length tag (from Quick, from Classic, Deep only: Quick within Classic within Deep).
+     said"), a find (aim and hold) and its length tag (from Quick, from Normal, Deep only: Quick within Normal within Deep).
    - One reader, storyOf(id): a story across places is D.wall.stories[] (Experiences › 6.4); a story of one place is its card's Story block
      ("card:<point>": the block holds the story's fields, its page's rows are the beats, read by reference); the quake's acts and the show
      read as stories too ("acts:<scene>", "moment:<id>"), by reference, never copied (D11).
@@ -18,7 +18,7 @@
 /* ----- the fixed rules (code, not settings: _4.9 §5.8) ----- */
 /* the kinds and their honesty label; how sure; the ends; the lengths in order; the guide's pace (words a second) and the pause after a
    beat; a find's time to aim and hold, a cameo's hand-over; Calm's longer pause; text L's characters a caption; the reel's characters a
-   beat and beats at Classic (code declarations); Calm's zoom; at most one choice, one cameo and one question a story; the kinds whose
+   beat and beats at Normal (code declarations); Calm's zoom; at most one choice, one cameo and one question a story; the kinds whose
    opening line is said (a legend, an imagined story); the frame round a place's marker (wall units) */
 var STORY_RULES={kinds:["history","legend","curiosity","imagined"],sure:["high","medium","low"],ends:["question","myth","tellback","offer","callback","told","quiet","none"],quiet_s:3,asks:["question","myth"],
   lens:["quick","classic","deep"],wps:2.5,pad_s:1.2,find_s:5,cameo_s:1.5,calm_pad_s:1.5,text_l_chars:140,reel_chars:280,classic_max:8,
@@ -119,7 +119,7 @@ D.wall.stories=[
     look:TAud({expert:T("And Tomé's Lisbon? It's still right here, in the tiles.","E a Lisboa do Tomé? Continua aqui mesmo, nos azulejos."),fun:T("And Tomé's Lisbon? It's all still here in the tiles. Look up!","E a Lisboa do Tomé? Está toda aqui nos azulejos. Olha lá para cima!")})}},
  /* round 80 % Stories (_4.9 §5.9 S2, F5, F8, F10 a, F11): S2 "Two ravens and a ship", a Legend (the relics' voyage of 1173 is recorded,
     the ravens are the legend): its kind's line first; its media the painting first (the ship on the river, the living river, the birds
-    over it), then Lisbon's arms (an 1890 print, public domain) and the tile comic's panel (the app's drawing); Classic's sound beat (close
+    over it), then Lisbon's arms (an 1890 print, public domain) and the tile comic's panel (the app's drawing); Normal's sound beat (close
     your eyes: the river's bed); its end myth or fact, then the find "a ship on the river with a bird above it" (Fun then tells it back) */
  {id:"s2_ravens",name:T("Two ravens and a ship","Dois corvos e um navio"),kind:"legend",sure:"low",
   sources:[{by:"Lisbon's heraldry",title:T("The city's arms: a ship with a raven at the bow and the stern, after the relics of Saint Vincent (1173)","As armas da cidade: um navio com um corvo na proa e na popa, das relíquias de São Vicente (1173)"),url:""},

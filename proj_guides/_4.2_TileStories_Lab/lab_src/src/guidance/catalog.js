@@ -16,8 +16,8 @@
    of the wall, its lines the point's own Jokes in Places › Guide script, a point with none says none; Treasure hunt?: Fun
    only, once a visit, after a card, a tap starts Ask about the view's hunt; Seasonal: one of its lines, the one whose window of dates
    holds today, a Solemn day's line (1 November, 1755) is a remembrance and rests every joke that day). */
-/* the shipped cells of one Talkativeness field, one value an Audience × Visit length (their order: Expert Quick, Classic, Deep; Fun
-   Quick, Classic, Deep), keyed as core/scope.js keys a cell */
+/* the shipped cells of one Talkativeness field, one value an Audience × Visit length (their order: Expert Quick, Normal, Deep; Fun
+   Quick, Normal, Deep), keyed as core/scope.js keys a cell */
 function gdCells(eq,ec,ed,fq,fc,fd){return{"audience:expert|length:quick":eq,"audience:expert|length:classic":ec,"audience:expert|length:deep":ed,
   "audience:fun|length:quick":fq,"audience:fun|length:classic":fc,"audience:fun|length:deep":fd}}
 D.guidance={on:true,cueRoom:5,freshTau:120,learnIgnore:true,learnDismiss:true,fewer:true,remember:true,
@@ -32,7 +32,7 @@ D.guidance={on:true,cueRoom:5,freshTau:120,learnIgnore:true,learnDismiss:true,fe
   /* merge P3.5b7c (call 45): Talkativeness, how much Azu speaks, two fields by Audience × Visit length (declared below): the pace (a tip
      at most every N s) and the ratio (each kind's weight at the start and at the end of the visit). The defaults, chosen per visitor:
      Expert calmer and leaning to Content, little Fun; Fun livelier, Fun growing as the visit goes on; Quick the few App tips first, then
-     the essential content, at a pace that does not crowd a short visit; Deep slower, Content dominant late; Classic between */
+     the essential content, at a pace that does not crowd a short visit; Deep slower, Content dominant late; Normal between */
   pace:gdCells(40,50,60,30,35,45),
   ratio:{app:{start:gdCells(60,55,50,60,55,50),end:gdCells(10,10,5,15,10,10)},
     content:{start:gdCells(35,40,45,25,25,30),end:gdCells(85,80,85,50,45,50)},
@@ -59,7 +59,7 @@ D.guidance={on:true,cueRoom:5,freshTau:120,learnIgnore:true,learnDismiss:true,fe
     {id:"fun",name:"Fun",spoken:"bubble",on:true,solemnOff:true,groups:[
       /* round 12: Fun › On the tour (it took Moments' place: the water break and the cookie moved in). Its own rhythm (the tour's, never
          Fun's visit cap): one beat per 75 s of narration (every, 60-120), at most a tour by the visit length (perTour, a cell per visit
-         length: Quick 2, Classic 3, Deep 5; merge P3.5b7), the opening and the finale included; who gets it: its tags (none: everyone).
+         length: Quick 2, Normal 3, Deep 5; merge P3.5b7), the opening and the finale included; who gets it: its tags (none: everyone).
          Liveliness is Azu › Liveliness (Calm: only the items Calm too) */
       {id:"ontour",name:"On the tour",mode:"all",on:true,weight:1,cap:0,gap:0,tour:true,life:"azu",every:75,perTour:{"length:quick":2,"length:classic":3,"length:deep":5},items:["quizpromise","quizfinale","guessyear","dontsay","findwall","water","cookie"]},
       {id:"play",name:"Play",mode:"all",on:true,weight:1,cap:0,gap:0,items:["joke","ptjoke","hunt","season"]}]}],

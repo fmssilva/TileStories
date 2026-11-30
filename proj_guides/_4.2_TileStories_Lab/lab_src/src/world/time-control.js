@@ -185,11 +185,11 @@ function tcZoomRelease(){var Z=timeState().zoom;if(Z&&motionCalm())setZoom(Z.id,
    to the years */
 /* round Time 80 % (A2, J3): the head is a breadcrumb, "‹ 1755 › 1 November" (its year the way back to the years); Expert's clock face
    beside the moment (its hands at the zoom's hour, zoomHour, between two stops by the blend); Watch the morning (J3: the zoom told as a
-   story, Expert at Classic and Deep) */
+   story, Expert at Normal and Deep) */
 function tcCrumbDay(cur){return L(cur.day||T("","")).replace(/\s*\d{4}$/,"").replace(/\s+de\s*$/,"")}
 function tcClock(h,v){var hr=zoomHour(h,v);if(hr==null)return"";var a=clockHands(hr),hand=function(cls,deg,len){var r=deg*Math.PI/180;return'<line class="'+cls+'" x1="12" y1="12" x2="'+(12+len*Math.sin(r)).toFixed(2)+'" y2="'+(12-len*Math.cos(r)).toFixed(2)+'"></line>'};
   return'<svg class="tc__clock" viewBox="0 0 24 24" aria-hidden="true" data-hour="'+hr+'"><circle cx="12" cy="12" r="10.5"></circle>'+hand("tc__clock-h",a.h,5.5)+hand("tc__clock-m",a.m,8)+'<circle class="tc__clock-c" cx="12" cy="12" r="1.3"></circle></svg>'}
-/* (round Time, part 3, J3) the zoom's journey the visitor may watch (its audiences and lengths: Classic and Expert at Normal and Deep) */
+/* (round Time, part 3, J3) the zoom's journey the visitor may watch (its audiences and lengths: Expert at Normal and Deep) */
 function tcMorningStory(h){var m=h&&typeof journeyOfZoom==="function"?journeyOfZoom(h.id,audienceNow(),lengthNow()):null;return m&&storyOf("journey:"+m.id)?"journey:"+m.id:""}
 /* the story's caption (world/story-show.js) while a zoom is open: the clock face and the hour instead of the date (J3) */
 on("st.capTop",function(h,s){var zn=zoomNow();if(!zn||audienceNow()==="fun")return h;var Z=timeState().zoom;return h+'<span class="st-cap__clock">'+tcClock(zn.h,Z.v)+'<b>'+esc(L(zn.stop.at))+'</b></span>'});

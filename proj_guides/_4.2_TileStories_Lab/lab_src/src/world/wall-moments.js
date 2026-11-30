@@ -17,7 +17,7 @@
      palace along the tile grid), the fall (the palace's roofline drops behind its cover patch with a dust cloud; Fun: tiles falling like
      cards), the river (the water draws back from the quay, then rises over it: the wall's River part), the fire (a slow glow over the
      city at 1.5 Hz, Expert only), the quiet (the wall in ash grey, one line in the balloon); then the rebuilding line. Each part is
-     timed per visit length in seconds (Quick 20 s, Classic 40 s, Deep 60 s): a part with no time at a length, or one shorter than its
+     timed per visit length in seconds (Quick 20 s, Normal 40 s, Deep 60 s): a part with no time at a length, or one shorter than its
      shortest (min_s), is dropped, never sped up. Its scope: the whole wall, or the place's region on tier 0-1 phones and for a Quick
      visit, where the water and fire layers are dropped (D2, fixed rule). Fun's gentle version: a smaller shake, tiles falling like
      cards, no river, no fire, Azu steady, the rebuilding at once. Calm: four or five stills cross-faded (before, the cracks and the

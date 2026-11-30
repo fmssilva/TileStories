@@ -128,7 +128,7 @@ function galleryYears(items,rec){var R=rec||function(ref){return typeof mediaRec
     len:{quick:24,classic:30,deep:36},words:{offer:"jn_offer"},watch:"film",slider:false,finale:false,visitor:true});
   /* (round Time, part 3, J3) "The morning of 1 November": a journey over the earthquake's zoom (zoom: its highlight), its stops the zoom's
      hours (09:30 → 09:40 → 10:20 → noon → the day after), each its seconds and its line; then the quiet and the rebuilding line as the
-     wall reaches 1758 (end). History, How sure medium (the hours vary between the sources), Solemn; for Classic and Expert at Normal and
+     wall reaches 1758 (end). History, How sure medium (the hours vary between the sources), Solemn; for Normal and Expert at Normal and
      Deep (auds, lens), never Fun, never Quick; reached from its zoom (Watch the morning), a film. Its eyewitness quotes wait for the
      historian (How we know) */
   D.wall.moments.push({id:"morning_1755",kind:"journey",name:T("The morning of 1 November","A manhã de 1 de novembro"),axis:"years",zoom:"hl_quake",
@@ -163,7 +163,7 @@ function journeyPlan(m,ctx,scenePlanOf){ctx=ctx||{};var form=ctx.reduce?"reduced
   var t=0,Q=lk==="quick"?ACT_RULES.quick_s:Infinity;(m.stops||[]).forEach(function(s){var d=+(s.at||{})[lk];if(!(d>0)){out.dropped.push({key:s.key,why:"no time at a "+lk+" visit"});return}
     if(t+d>Q){out.dropped.push({key:s.key,why:"a Quick visit's "+Q+" s are spent"});return}out.stops.push({key:s.key,t0:Math.round(t*10)/10,t1:Math.round((t+d)*10)/10,line:s.line||""});t+=d});
   out.len_s=Math.round(t*10)/10;if(form!=="full")out.stills=out.stops.map(function(s){return{key:s.key,t0:s.t0,t1:s.t1}});return out}
-/* the build's check of a journey: its stops are stops of its axis, in the axis's order, each with a time for Classic and Deep */
+/* the build's check of a journey: its stops are stops of its axis, in the axis's order, each with a time for Normal and Deep */
 function journeyProblems(moments){var out=[];(moments||[]).filter(function(m){return m.kind==="journey"}).forEach(function(m){var n=(m.name&&m.name.en||m.id)+" (a journey)",A=axisOf(m.axis||"years"),last=-1,ks=journeyStops(m);
   if(!A){out.push(n+": no axis "+m.axis);return}if(m.zoom&&!ks.length){out.push(n+": no zoom "+m.zoom);return}if(!(m.stops||[]).length)out.push(n+": no stops");
   (m.stops||[]).forEach(function(s){var i=ks.indexOf(s.key);if(i<0){out.push(n+" › "+s.key+": not a stop of "+(m.zoom?"the zoom "+m.zoom:A.id));return}if(i<last)out.push(n+" › "+s.key+": out of the axis's order");last=i;

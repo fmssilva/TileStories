@@ -85,7 +85,7 @@ function gdZeroWhy(it,f){if(f.along===0)return"along the visit "+(it.along==="la
   if(f.group===0)return"its group's weight is 0";return"score 0"}
 /* one item: {ok, why, score} or {no: why} */
 /* why its tags leave it out, in the scheduler's words (merge P3.5b7): off, the dimensions core/scope.js's scopeTagsOff names for the
-   context tc ({audience, length}): "only for Fun (the audience is Expert)", "from Classic (this visit is Quick)", "never (its Shown is Never)" */
+   context tc ({audience, length}): "only for Fun (the audience is Expert)", "from Normal (this visit is Quick)", "never (its Shown is Never)" */
 function gdTagsNo(t,off,tc){t=t||{};if(t.len==="none")return"never (its Shown is Never)";var w=[],ls=scopeOptions("length");
   if(off.indexOf("audience")>=0)w.push("only for "+t.aud.map(function(a){return scopeOptName("audience",a)}).join(", ")+" (the audience is "+scopeOptName("audience",tc.audience)+")");
   if(off.indexOf("length")>=0)w.push("importance "+scopeImp({tags:t})+", from "+scopeOptName("length",depthLevelOf(scopeImp({tags:t})))+" (this visit is "+scopeOptName("length",tc.length)+")");

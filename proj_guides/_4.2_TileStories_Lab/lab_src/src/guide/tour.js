@@ -5,7 +5,7 @@ Object.assign(D.guide,{heroButton:true,block:true,music:true,captions:true,highl
    and its speed are the voice service's (services/voice.js) */
 function guideSetting(k){return D.app.settings.guide[k]!==false&&P.guide[k]!=null?P.guide[k]:D.guide[k]}
 /* the written tour of the Ribeira Palace; a step's tags say which visits and audiences hear it (core/scope.js scopeShown, merge P3.5b6):
-   g5 and g8 From Classic (a Quick visit leaves them out), g7x Deep only (what was lost, told on a Deep visit). The steps that ask the
+   g5 and g8 From Normal (a Quick visit leaves them out), g7x Deep only (what was lost, told on a Deep visit). The steps that ask the
    visitor (their Kind, call 100 d): g2 and g6 are Requests (mascot/attention.js: tap the flip card, drag across the before and after; their
    own Remind and Come closer lines), g9 a Quiz (guide/person.js: the visitor's own answer). In a tour on the wall (round P9.1, their
    On the wall rows, world/step-onwall.js): g4's ships sail by the quay at "river" (its 17th word, Expert's line), g7 offers the earthquake's

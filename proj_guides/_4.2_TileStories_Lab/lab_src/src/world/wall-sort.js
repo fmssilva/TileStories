@@ -122,7 +122,7 @@ on("route.afterStop",function(R,nx){var g=sortGame();if(!g||g.route!=="finale"||
 /* ----- the ways in: Explore's Games, the ✦ menu ----- */
 on("explore.games",function(rows){if(!sortPlayable())return rows;return rows.concat([{lead:{icon:"clock"},title:L(sortGame().name),line:fmt(TXT("sort_row_line"),fmtNum(sortDeckOf(sortPlaces()).length)),trail:{chev:1},attrs:' data-xpgame="sort" tabindex="0"'}])});
 on("game.go",function(k,why){if(k==="sort")return sortStart(why)});
-on("gb.items",function(out){if(!sortPlayable()||ui.sort||G.on)return out;return out.concat(["sort"])});
+on("gb.items",function(out){if(ui.stop!=="closed"||!sortPlayable()||ui.sort||G.on)return out;return out.concat(["sort"])});
 on("gb.item",function(k){if(k==="sort")return{title:L(sortGame().name),line:fmt(TXT("sort_row_line"),fmtNum(sortDeckOf(sortPlaces()).length)),icon:"clock"}});
 on("gb.go",function(k){if(k==="sort"){sortStart("the ✦ menu");return true}});
 

@@ -772,17 +772,17 @@ What each test file in this folder checks, by the modules it covers. How to run 
   `row|tip|clips|secret|sit|avatar` turns its section red (the avatar left out and the panel never covering, the word ignored, the tip's gesture dropped, celebrate never asked, every Secret line
   played, the edge on the element's box and no front arm). `MUTATE=1` or one of `edge|sit|hop|editor` turns its section red (the edge never chosen, the sit spot ignoring the words,
   the hop ignoring the block, the ▶ and the marks cut off).
-  `tests/test12j.js` (about 6 min): every kind's parts in the reach table and the whole demo card in the
+  `tests/test12j.js` (about 3 min), `tests/test12jb.js` and `tests/test12jc.js` (about 2-5 min each: the ▶ walk, one profile each), one file in three by its own sections (each under 300 s): every kind's parts in the reach table and the whole demo card in the
   matrix, with Place In AR's still, the credits and Compare Points, by real input on the demo card, the Ribeira's card and the Editor's own controls
   (`tools/block_check.js`, `src/blocks/registry.js`, `core/media.js`, `media/library.js`, `card/blocks.js`, `editor/marker-tab.js`):
   [reach] the build's [reach] on the tree (28 kinds complete) and on copies of the table with one part missing (each fails, named);
   each kind's 4.3 foldout opened by a real click draws its options' rows and its Label; [matrix] the demo card in the four looks at
   text M and L, PT and EN, re-themed in one page: every block drawn, no two blocks overlapping, nothing past the card's edges but a
-  bleed, no text clipped by its own box, none under 13 px; each ▶ of each kind's 4.3 rows (a real click) rings its part in view;
+  bleed, no text clipped by its own box, none under 13 px; each ▶ of each kind's 4.3 rows (a real click) rings its part in view (test12jb: Premium light EN M; test12jc: Playful dark PT L); test12j also:
   [ar] Place In AR's frame and the 3D frame show the model's still (its record's), a real pick of another Still on 5.1 reaches Place
   In AR; [credit] the record's credit in PT and EN under the gallery and Before and After, in How we know (a real tap), 5.1's
   Credit typed reaches the phone; [compares] a Compare Points block added by a real click, its Compares row on 3.3.7 (a real pick)
-  changes the place the phone compares. `MUTATE=1` or one of `reach|matrix|ar|credit|compares` turns its section red.
+  changes the place the phone compares. `MUTATE=1` or one of `reach|matrix|ar|credit|compares` (test12j) turns its section red; the ▶ walk is not mutated.
   `tests/test12i.js` (about 2 min): the Media, Guides and AR blocks on one media frame, by real input on the demo card, the Ribeira's card and the Editor's own controls (`components/media.js`,
   `media/gallery.js`, `media/compare.js`, `media/model.js`, `media/panorama.js`, `card/elements.js`, `card/blocks.js`,
   `editor/marker-tab.js`, `media/library.js`, `components/talk.css`, `guide/tour.js`): [gallery] the shared Full screen on each frame,
@@ -1317,6 +1317,15 @@ What each test file in this folder checks, by the modules it covers. How to run 
   (MUTATE: arrow, list, stamp, day, bell, sink, lands, j3, quiet). Stale expectations updated (naming the change): test14n (J3's telling
   is the journey `journey:morning_1755`, its home world/time-play-plan.js loaded), `tm_zoom` in `world/time-day-scenes.js` (the story's
   id).
+- **Decision pass, step 1: the sheets' gaps** (calls 226, 230): `tests/test15h.js` (about 2 min), by the Editor's and the visitor's own
+  controls: [normal] one name for the middle length (1.7's experiment Quick · Normal, 6.4's From Normal and Plays in, no Classic in four
+  tabs nor the console's scenes, the key `classic` kept); [spots] the standing spots' rules, 3.1 › Tracking › Safe standing spots (the
+  floor plan, + Add a spot and Remove by real clicks, one Undo step each), a tour's start naming the place's spot once a visit, A step
+  back past Too close and its way out, none during the show's good spot; [beats] 6.4's + Add a beat, Move earlier, Its place (the old
+  part cleared) and Remove by real clicks, one Undo step each, the dilemma moving as one; [stops] 6.3's + Add a stop (the axis's next,
+  its line a new word, the journey check clean) and Remove, one Undo step each, none on a scene's journey. `MUTATE=1` turns normal,
+  spots, beats and stops red. `tests/test9m.js` [half]: the card's ✦ menu at Half offers the card's rows only (no wall game, no A story
+  here, no moment), the wall's menu has them (`MUTATE=1` offers a game at Half: red).
 - **The developer's notes: Feedback, roles and the small adds** (calls 225, 226; `_4.11` §8.13): `tests/test15f.js` (about 2 min):
   [plan] the pure rules (the readable message, the event schema dropping any other field, the variant pick, SUS, UEQ-S, the visitor's
   sheet row and CSV, `sessionApplies` and the roster); [correct] the console's fb_correct and Add something by real clicks and keys;

@@ -155,7 +155,7 @@ function scopeTagSet(item,dim,v){var t=item.tags||{},as=scopeOptions("audience")
    item's class, then its number. Pure: scopeImpM3(list) over one place's items in the author's order ----- */
 /* the classes: W a wow item (a wall moment, a scene, a 3D model, a before / after, the flip), G a game (a quiz, a request that is not a W),
    V pictures (a gallery, a timeline, a carousel, a video, a panorama), T words (text, facts, a paragraph). The numbers by the item's old tag:
-   untagged (From Quick), From Classic, Deep only; the heart (the place's first W that moves, else its first W, else its first item) 1; the
+   untagged (From Quick), From Normal, Deep only; the heart (the place's first W that moves, else its first W, else its first item) 1; the
    place's opening words (its first T when the heart is not it) and a game's answer 3; Tell me more 7 for pictures, else 8. 10 is the
    author's. The guard: a game is never more important than the item holding its answer */
 var IMP_M3={heart:1,opening:3,answer:3,W:{"":2,classic:4,deep:7},G:{"":2,classic:4,deep:7},V:{"":4,classic:5,deep:8},T:{"":5,classic:6,deep:9},more:{V:7,T:8}};
@@ -206,7 +206,7 @@ function scopeMoreImp(item){var v=item&&item.tags&&+item.tags.more;return v>=1&&
 /* the migration (the one rule, run first by scopeExpandAll: a shipped default, an older config, a restored list): the stores the tags
    replace become tags, then go. D.app.audiences.<a>.hidden[ref] (a block "b:" or a story row "r:" hidden for that audience, on every point
    that has it) leaves that audience out of the item's aud (hidden for every audience: Never); a step's len, "notquick" (Not on Quick) its
-   From Classic, "deep" its Deep only; a step's skip (Keep / Skip, call 21) its Never; D.app.times.<k>.shortTour / deepDive go (Quick is
+   From Normal, "deep" its Deep only; a step's skip (Keep / Skip, call 21) its Never; D.app.times.<k>.shortTour / deepDive go (Quick is
    the items from Quick; Deep adds the Deep-only items and Tell me more's deep parts). Returns how many it changed */
 function scopeTagsMigrate(){var n=0,A=D.app&&D.app.audiences,TM=D.app&&D.app.times,pts=[D.poi].filter(Boolean);
   /* each store is its domain's: one not loaded (a unit test's D) has nothing to migrate */
@@ -267,7 +267,7 @@ function scopeTagsMigrate(){var n=0,A=D.app&&D.app.audiences,TM=D.app&&D.app.tim
   if(GI&&GI.kinds)GI.kinds.forEach(function(k){if("cap" in k||"gap" in k){delete k.cap;delete k.gap;n++}});
   /* round P10.7t (call 143 e, study _4.6.1 §6.3): the importance. Each place's blocks, story rows and written tour ranked by M3 (once: a
      new item takes its class's number); the items with no duration (a guidance item or group, a card section) keep only their group:
-     From Classic becomes 4, Deep only 7 */
+     From Normal becomes 4, Deep only 7 */
   if(typeof POINTS!=="undefined"&&D.tour&&typeof atIsGen==="function"){var open=ui.m&&ui.m.poi||"painting";Object.keys(POINTS).forEach(function(k){var pt=k===open?D.poi:POINTS[k];if(!pt||!pt.card)return;
     var tw=D.tour.tours&&D.tour.tours[k],own=k===open?(ui.fullSteps||D.tour.guideSteps):null,steps=own&&!atIsGen(own)?own:tw&&tw.src==="written"&&tw.written?tw.written:null;n+=impM3Place(pt,steps)})}
   var lenImp=function(o){var t=o&&o.tags;if(!t||t.len!=="classic"&&t.len!=="deep")return;if(t.imp==null)t.imp=t.len==="deep"?7:4;delete t.len;n++};

@@ -1,7 +1,7 @@
 /* Ask the guide's console scenes for round P10.13 (the whole prototype fits together; calls 115, 137, 178, 205; Lab only): the matrix pass.
    One scene a row (the family mx_*): every route, game and moment, each started through its own control (Explore's Tours, the ✦ menu,
    Explore's Games and the shelf, My list's Go) and played through the matrix's columns:
-   - the four looks (Premium and Playful, light and dark); Fun, Classic (the Normal length, the base) and Expert; Quick, Calm and Reduce
+   - the four looks (Premium and Playful, light and dark); Fun, Normal (the base) and Expert; Quick, Calm and Reduce
      Motion; text L;
    - a detour and its return: a route meets the Butterfly (another route, Switch, its end, Continue: the first route back); a game meets
      Ask about the view (opened from the ✦ menu over it, then closed: the game still on); a moment meets a card (a place tapped, closed);
@@ -23,7 +23,7 @@ var MX_COLS=[
   {id:"playful_light",name:"Playful · light",set:function(){setProfile("style","playful");setProfile("mode","light")}},
   {id:"playful_dark",name:"Playful · dark",set:function(){setProfile("style","playful");setProfile("mode","dark")}},
   {id:"fun",name:"Fun",aud:"fun",set:function(){setProfile("audience","fun")}},
-  {id:"classic",name:"Classic (Normal)",set:function(){setProfile("length","classic")}},
+  {id:"classic",name:"Normal",set:function(){setProfile("length","classic")}},
   {id:"expert",name:"Expert",aud:"expert",set:function(){setProfile("audience","expert")}},
   {id:"quick",name:"Quick",set:function(){setProfile("length","quick")}},
   {id:"calm",name:"Calm",set:function(){twMotion("calm")}},
@@ -32,7 +32,7 @@ var MX_COLS=[
   {id:"detour",name:"A detour and back",detour:true},
   {id:"time",name:"Time moved",time:true},
   {id:"two",name:"Two phones",two:true}];
-/* the base every cell starts from: nothing playing, the wall home, Expert (or the row's audience) at Classic, Premium light, text as the
+/* the base every cell starts from: nothing playing, the wall home, Expert (or the row's audience) at Normal, Premium light, text as the
    phone's, motion as the phone's, Shared play Off */
 function mxIdle(){return!ui.route&&!G.on&&!G.scene&&!G.story&&!ui.hunt&&!ui.rally&&!ui.puzzle&&!ui.quest&&!ui.sort&&!ui.guess&&!ui.pairs&&!ui.tl&&!G.timeGlide}
 function mxStopAll(){try{if(ui.rsAsk){ui.rsAsk=null;rsHide()}if(ui.guess)tgEnd();if(ui.pairs){ui.pairs=null;prDraw()}if(ui.hunt)huntEnd("the scene",true);if(ui.rally)rallyEnd("the scene",true);if(ui.puzzle)puzzleEnd("the scene",true);
@@ -96,7 +96,7 @@ var MX_ROWS=[
     live:function(){return!!(G.scene&&G.scene.sc&&G.scene.sc.id==="quake1755"&&MX.played)},sel:".ws-top|.mainc",send:"event"},
   {id:"mx_day",fam:"moment",name:"A day in 1700",start:function(){return mxMenu("mo:day1700").then(function(ok){if(!ok)wmStart(momentById("day1700"),{why:"the scene"});return mxOnWall()})},
     live:function(){return!!(G.scene&&G.scene.sc&&G.scene.sc.moment==="day1700"&&MX.played==="day1700")},
-    /* item 204: the show drives the day's looks (Classic: the whole day at 8x; each hour's look drawn on the wall, Night with its floor) */
+    /* item 204: the show drives the day's looks (Normal: the whole day at 8x; each hour's look drawn on the wall, Night with its floor) */
     check:function(x){if(G.scene)G.scene.speed=8;var seen={},A=axisOf("day");return twUntil(function(){var d=TD.drawn;if(d){var h=A.stops[timeStop(A,timeState().day)].id,k=Math.max(d.ka||0,d.kb||0);if(!seen[h]||k>seen[h].k)seen[h]={k:Math.round(k*100)/100,look:d.ka>=d.kb?d.a:d.b,floor:!!d.floor}}return!!(seen.night&&seen.night.k>0.9)||!G.scene},40000).then(function(){x.looks=seen;
       var miss=["dawn","dusk","night"].filter(function(h){return!seen[h]||!(seen[h].k>0.3)});return miss.length?"the day's looks did not show at "+miss.join(", ")+" ("+JSON.stringify(seen)+")":seen.night.floor?"":"the night showed without its floor"})},sel:".ws-top|.mainc",send:"event"},
   {id:"mx_reel",fam:"moment",name:"A reel (a story like a film)",start:function(){return Promise.resolve(!!storyPlay((D.wall.stories[0]||{}).id,{way:"film",by:"the scene"}))},live:function(){return!!(G.story&&G.story.way==="film")},sel:""},
@@ -126,7 +126,7 @@ function mxCell(row,col){MX.cur=row.id+"|"+col.id;var e0=MX.errs.length,res=func
 /* the row's scene: every column in turn; ok when no cell breaks */
 function mxRow(row){var out=[],i=0;return new Promise(function(done){(function nx(){if(i>=MX_COLS.length){mxBase(row);P.profile.audience="expert";emit("profileChanged","audience");done(out);return}var col=MX_COLS[i++];
   mxCell(row,col).then(function(c){out.push(col.id+":"+c.v+(c.why?" ("+c.why+")":""));nx()},function(e){(MX.table[row.id]=MX.table[row.id]||{})[col.id]={v:"breaks",why:"threw: "+e.message};out.push(col.id+":breaks (threw "+e.message+")");nx()})})()})}
-MX_ROWS.forEach(function(row){AGSCENES.push({id:row.id,where:"wall",label:"The matrix (P10.13) · "+row.name+": every column (the four looks, Fun, Classic, Expert, Quick, Calm, Reduce Motion, text L, a detour and back, time moved, two phones)",
+MX_ROWS.forEach(function(row){AGSCENES.push({id:row.id,where:"wall",label:"The matrix (P10.13) · "+row.name+": every column (the four looks, Fun, Normal, Expert, Quick, Calm, Reduce Motion, text L, a detour and back, time moved, two phones)",
   q:T("nothing: starts "+row.name+" from its control once for each column of the matrix","nada: começa "+row.name+" pelo seu controlo uma vez por cada coluna da matriz"),
   expect:T("Each cell works (it starts, its part sits inside the phone, it runs and ends leaving nothing behind) or is n/a with its reason.","Cada célula funciona (começa, a sua parte cabe no telemóvel, corre e acaba sem deixar nada para trás) ou é n/a com a razão."),
   setup:function(){ctsSetup();MX.k={aud:P.profile.audience,len:P.profile.length,style:P.profile.style,mode:P.profile.mode,text:P.profile.text,fav:P.favourites.slice(),ints:(P.profile.interests||[]).slice(),sh:D.app.shared.on}},

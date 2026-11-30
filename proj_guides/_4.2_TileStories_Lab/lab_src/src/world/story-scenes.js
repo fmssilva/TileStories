@@ -4,7 +4,7 @@
      the plan's order, Next by Next; Look up offers Another story here · Back to the wall; Back ends it, the wall's time home;
    - st_film: the card's ▶ Watch: the reel (upright, its segments one a beat), a tap moves forward and the frame glides to the next
      detail; Look up gives the wall back (the aim on the last place) with the two chips;
-   - st_pombal: Experiences › 6.4 › S1's Try ▶ On the wall at Classic: its beats set the wall's time by its acts (1755 with the zoom's 09:40,
+   - st_pombal: Experiences › 6.4 › S1's Try ▶ On the wall at Normal: its beats set the wall's time by its acts (1755 with the zoom's 09:40,
      1758, today), "people say" on the disputed beat (and said once), the cameo's card "as he might have said";
    - st_square: S4 on the square's card, Tell it on the wall: the find's ladder (the hint at 6 s), then the visitor aims at the square
      and holds (found); the end's offer Yes plays the show's square part, labelled Added by the app; then Look up;
@@ -46,9 +46,9 @@ AGSCENES.push({id:"st_film",where:"wall",label:"Stories · the card's ▶ Watch:
       if(!r||d.segs!==d.n||d.frames.length!==d.n||moved<Math.min(3,d.n-1)||d.taps<d.n||d.reel||!d.aim||d.chips.indexOf("back")<0)return bad("the reel did not frame each beat, move forward by a tap and end on Look up ("+JSON.stringify(d)+")");
       gsTap('.st-cap [data-st="back"]');return stsEnd([true,"the reel: "+d.segs+" segments, "+d.taps+" taps forward, the frame moved "+moved+" times; Look up: the wall back, the aim on the palace, "+d.chips.join(" · "),d])})}});
 
-AGSCENES.push({id:"st_pombal",where:"wall",label:"Stories · S1 Pombal at Classic (6.4's Try): its acts by reference set the wall's time; people say; the cameo's label",
+AGSCENES.push({id:"st_pombal",where:"wall",label:"Stories · S1 Pombal at Normal (6.4's Try): its acts by reference set the wall's time; people say; the cameo's label",
   q:T("nothing: in Experiences › 6.4 Stories presses S1's Try ▶ On the wall, then Next at each beat","nada: em Experiências › 6.4 Histórias carrega em Experimentar ▶ Na parede da S1 e depois em Seguinte a cada momento"),
-  expect:T("At Classic: the first beat sets the wall at 1755 with the zoom's 09:40 (the cracks); People say shows on the king's beat and is said once; Pombal's card says as he might have said; the arcades' beat sets 1758, the last today.","Em Clássica: o primeiro momento põe a parede em 1755 com as 09:40 do zoom (as fendas); Diz-se aparece no momento do rei e é dito uma vez; o cartão de Pombal diz como talvez tivesse dito; o momento das arcadas põe 1758, o último hoje."),
+  expect:T("At Normal: the first beat sets the wall at 1755 with the zoom's 09:40 (the cracks); People say shows on the king's beat and is said once; Pombal's card says as he might have said; the arcades' beat sets 1758, the last today.","Em Normal: o primeiro momento põe a parede em 1755 com as 09:40 do zoom (as fendas); Diz-se aparece no momento do rei e é dito uma vez; o cartão de Pombal diz como talvez tivesse dito; o momento das arcadas põe 1758, o último hoje."),
   setup:function(){stsSetup("painting");goScreen("main",{stop:"closed"});ui.tab="exp";ui.level=9;ui.storyEd="s1_pombal";ui.op["sty:s1_pombal"]=true;renderAll(false)},
   act:function(){var d={at:{}},bad=function(why){return stsEnd([false,why,d])},yr=function(){return timeYear("years",timeState().years)};
     var b=ed.querySelector('[data-sttry="wall|s1_pombal"]');if(!b)return Promise.resolve(bad("6.4 shows no Try for S1"));b.click();
@@ -56,7 +56,7 @@ AGSCENES.push({id:"st_pombal",where:"wall",label:"Stories · S1 Pombal at Classi
       return stsWalk("look",function(x){var z=timeState().zoom,c=ph.querySelector(".st-cap");d.at[x.id]={y:Math.round(yr()),z:z?z.id+"@"+z.v:"",ps:!!(c&&/People say/.test(c.textContent)),cam:(ph.querySelector(".st-cameo")||{}).textContent||""}})}).then(function(r){if(Array.isArray(r))return r;
       d.said=(G.story?G.story.said:[]).filter(function(t){return t===TXT("st_people_say_line")}).length;var A=d.at,ref=storyOf("s1_pombal").beats[0];d.ref=!!ref.act&&ref.act.key;
       if(!r||d.plan.join()!=="p1,p2,p3,p5,p6,p7,p8"||A.p1.y!==1755||A.p1.z!=="hl_quake@1"||!A.p2.ps||d.said!==1||!/as he might have said/.test(A.p3.cam)||A.p7.y!==1758||A.p8.y<2000||d.ref!=="quake")return bad("S1 did not set the time by its acts with its honesty labels ("+JSON.stringify(d)+")");
-      return stsEnd([true,"Classic: "+d.plan.join(", ")+"; p1 at 1755 (zoom 09:40), p7 at 1758, p8 today; People say on p2 (said once); the cameo “"+A.p3.cam+"”",d])})}});
+      return stsEnd([true,"Normal: "+d.plan.join(", ")+"; p1 at 1755 (zoom 09:40), p7 at 1758, p8 today; People say on p2 (said once); the cameo “"+A.p3.cam+"”",d])})}});
 
 AGSCENES.push({id:"st_square",where:"wall",label:"Stories · S4 The empty square on the wall: the find's ladder, the aim and hold, the end's offer (Added by the app), Look up",
   q:T("nothing: opens the square's card, presses Tell it on the wall, waits for the hint, aims at the square and holds, then Yes to the offer","nada: abre o cartão da praça, carrega em Contar na parede, espera pela pista, aponta para a praça e segura, e depois Sim à oferta"),
@@ -75,7 +75,7 @@ AGSCENES.push({id:"st_square",where:"wall",label:"Stories · S4 The empty square
 
 AGSCENES.push({id:"st_editor",where:"editor",label:"Stories · the Editor: 6.4 Stories (S1 in place) and the card's Story block rows; a beat's Length changes the passive Plays in line; Undo",
   q:T("nothing: opens Experiences › 6.4 Stories › S1, sets the king's beat to Deep only, then Undo; then Places › the palace › 7 Card › its Story block","nada: abre Experiências › 6.4 Histórias › S1, põe o momento do rei em Só Aprofundada e depois Desfazer; depois Locais › o paço › 7 Cartão › o seu bloco História"),
-  expect:T("6.4 lists Automatic · from the cards first, then S1 with its rows and beats; the king's beat at Deep only shortens Classic in the Plays in line; Undo brings it back; the palace's Story block has its story rows in place.","A 6.4 lista primeiro Automático · dos cartões e depois a S1 com as suas linhas e momentos; o momento do rei em Só Aprofundada encurta a Clássica na linha Dura; Desfazer devolve-a; o bloco História do paço tem as suas linhas no lugar."),
+  expect:T("6.4 lists Automatic · from the cards first, then S1 with its rows and beats; the king's beat at Deep only shortens Normal in the Plays in line; Undo brings it back; the palace's Story block has its story rows in place.","A 6.4 lista primeiro Automático · dos cartões e depois a S1 com as suas linhas e momentos; o momento do rei em Só Aprofundada encurta a Normal na linha Dura; Desfazer devolve-a; o bloco História do paço tem as suas linhas no lugar."),
   setup:function(){stsSetup("painting");goScreen("main",{stop:"closed"});ui.tab="exp";ui.level=9;ui.storyEd="s1_pombal";Object.keys(ui.op).forEach(function(k){ui.op[k]=false});ui.op["sty:s1_pombal"]=true;ui.op["stb:s1_pombal:p2"]=true;renderAll(false)},
   act:function(){var d={},bad=function(why){return stsEnd([false,why,d])},line=function(){var r=[].filter.call(ed.querySelectorAll(".row"),function(x){var l=x.querySelector("label");return l&&/^Plays in/.test(l.textContent)})[0];return r?r.textContent:""};
     d.items=[].map.call(ed.querySelectorAll('[data-fo^="sty:"] > summary'),function(x){return x.textContent.slice(0,30)});d.l0=line();d.u0=undoCan().undo;
