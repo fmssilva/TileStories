@@ -251,3 +251,10 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - Committed b249d84; published Lab v81 (page only). No new lines.
 - Decided (to confirm), item 208: accept the 50 unmutated files for the closing full tier; accept the builder's decisions; Q3 Lab To-100 items first; Q9 fold the day's looks into Looks by kind; next round 80 → 100 % · The wall and Time.
 - Open for the developer: _4.11 §9 questions 1, 2, 4-8, 10, 11 (structure A/B/C and the Unity order are the developer's).
+
+## 80 → 100 % · The wall and Time reviewed (night of 29-30 Nov, 01:15-02:00)
+- Builder did items 0-3, 6, 7 (one look system, dusk warm, cyclic dial + Fun's lever, time state on ids, rules as data, card in time, short Lost tag, the matrix overlap check, test10r/11v green); handed off 4-5 (zoom pictures, Lit like now, sounds, loupe, What changed, A day in 1700, M1).
+- Incident: two heavy runs overlapped ~2 min (TaskStop leaves the child runner); no freeze. Noted in the next brief.
+- My review: print weak spots for the next step 0: Expert eras cut/unnamed, highlight label over them; the wall's Reconstruction chip over the open panel.
+- Rendered tm_yawn (2734 lines). test9x and test14z green alone. Committed 7533dd2 (code), decd1f3 (voices); published v82-83.
+- Decided (to confirm), item 211: Home after a pause 30 min + Never; short Lost tag "–1755" for everyone; One control on screen fixed. Next round: Time part 2.
