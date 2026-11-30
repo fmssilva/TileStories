@@ -339,3 +339,7 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - 15f999c: git lfs install --local (hooks) + renormalize: 92 Unity binaries (80 MB) now LFS pointers, history kept. The developer's next push uploads them.
 - Scene-once measured: at most ~6.6 of CORE's 11.2 min to save.
 - Next: FULL baseline → M0b (moves only).
+
+## M0 gate green (30 Nov, 19:32)
+- FULL PlayMode after M0: 1153 tests, 932 passed, 0 failed, 221 skipped (the 53 quarantined methods' ~200 cases + by-name measurements), 47.6 min; names identical to the baseline (1153 = 1153). TestResults copied to scratchpad m0/full/.
+- Next: M0b on branch unity/m0b-moves (the builder closes and reopens Unity itself).

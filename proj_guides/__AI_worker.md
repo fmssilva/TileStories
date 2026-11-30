@@ -19,97 +19,70 @@
 So start by reading them all. 
 
 
-## `And now: Unity round -- M0 · The ground before the restructure (proj_guides\_6.0_Unity_Implementation_Plan.md §4 M0, §9)`
-GATE: Unity.
+## `And now: Unity round -- M0b · The restructure, moves only (proj_guides\_6.0_Unity_Implementation_Plan.md §4 M0b; proj_guides\_6.2_M0b_Move_Map\)`
+GATE: Unity. Branch: `unity/m0b-moves`. The Architect created it from master before this round; work only on it. The Architect merges it at the gate.
 
 **Where we are:**
-- **The Lab is closed for Unity's purposes.** Its foundations, its global design tokens (G1-G43) and every domain are decided (`_4.12_Decision_Sheets.md`).
-- **The developer approved the Unity plan:** `proj_guides/_6.0_Unity_Implementation_Plan.md`. Its inputs are in `proj_guides/_6.0_Unity_Plan_Inputs/`; above all, read `redteam.md` §4 (making block 0 safe) and `verdict_structure.md` §8 (block 0).
-- **This round is M0.** It only prepares the ground for the restructure (M0b moves, M0c assemblies) and **changes no behaviour and no design.** The developer's rule: nothing in Unity is built "in exploration mode", and no time is spent fixing tests that guard what will be redesigned.
-- **Read first:**
-  - `.clinerules/` in full, above all `10-structure.md`, `00-process.md` and `40-testing.md`;
-  - `_6.0` §1-§9;
-  - `redteam.md` §1.4, §1.6, §2, §3 P3 and P6, §4;
-  - `tests.md` §1-§4;
-  - `verdict_structure.md` §1 and §8.
+- **M0 laid the ground** (e4145f4, 15f999c):
+  - `FrameworkPaths`, `EditorPaths` and `TestPaths`;
+  - `StaticState` and its guard;
+  - the redesign quarantine (53 tests);
+  - the root `.gitattributes` with LFS.
+- **Its FULL PlayMode baseline is green** (the Architect's run). The names are in `...\scratchpad\m0\baseline\` and `...\scratchpad\m0\full\`.
+- **The move map is ready and dry-run clean:** `proj_guides/_6.2_M0b_Move_Map/`, with `README.md`, `move_map.csv`, `folders.txt`, `checks.md` and `move.py`. Read the README and checks.md first. Its decisions are accepted by the Architect:
+  - the 28 `.asmref` files;
+  - 19 dev files staying in the runtime assembly under `<Domain>/Dev/NamedByRuntime/` until M0c;
+  - `Assets/Dev` retired into each domain's `Dev/`;
+  - the 44 extra path literals of checks.md §2.4;
+  - the Live test asmdef in `Card/Tests/Live`;
+  - the 114 emptied folders retired.
+- **This block changes no behaviour and no look:** no namespace, no type rename, no test rename, only two new asmdefs (Services, DevTools).
 
-**The Unity rules that bite (from past rounds):**
-- **One Unity job at a time.** Never compile under a running test.
-- **Run tests through the Unity MCP's `run_tests`, never by chaining `TestRunnerApi` from Editor code.** A chained run pops a blocking "save Untitled scene" dialog.
-- **During a run, do not poll `get_test_job`:** it raises Unity to the front. Wait on the Editor log's `[TestRun] ended` line instead.
-- **The full failure list is in `TestResults.xml` under LocalLow.** `get_test_job` caps at 25. Copy the file before the next run overwrites it.
-- **Driving the POI Editor through `execute_code`:** set `EditorNotice.ShowPopups = false` around `LoadConfig`.
-- **The developer keeps Unity open with the MCP connected and does not touch the project during the round.**
+**Closing and reopening Unity is part of this round:** the developer is away and asked the work not to stop.
+1. Make sure no test is running, then quit Unity cleanly through the Unity MCP: `execute_code` with `UnityEditor.EditorApplication.Exit(0)`, after saving nothing.
+2. Wait until no `Unity.exe` runs and `TileStories/Temp/UnityLockfile` is gone.
+3. After the moves, relaunch Unity with the same command line it had:
+   `"C:\Program Files\Unity\Hub\Editor\6000.3.19f1\Editor\Unity.exe" -projectPath C:\Users\franc\Desktop\TileStories\TileStories`, detached.
+4. Wait for the MCP to reconnect: the resource `mcpforunity://instances`, then `mcpforunity://editor/state` until `ready_for_tools` and not compiling. The first open reimports about 1,000 assets, so allow a long wait.
+5. If Unity does not reopen or the MCP does not reconnect within 30 min, stop and report. Do not loop.
 
-### Build
-1. **Test triage (`_6.0` §9):**
-   - List the tests that guard what the plan will redesign: above all the card's looks and navigation before the Lab's global tokens (G1-G43), the kept-for-rebuild navigation elements, and any other look the Lab replaced.
-   - Put each in a reasoned quarantine: `[Ignore("redesign: <reason, the plan's block>")]`. Keep the list in one place (a `QuarantineList` in `Framework/Tests` or a section of `40-testing.md`) with the count.
-   - Never fix such a test, and never edit content only to make a test pass.
-   - Tests that guard stable contracts (data, rules, flows, the Editor's save and undo, tracking seams) stay active.
-   - Report the triage as a table: test file, count, reason, block that revisits it.
-2. **The baseline:**
-   - EditMode in full, then CORE, then FULL PlayMode. FULL may run unattended at the round's end.
-   - Record per assembly the counts and the full list of test names (from `TestResults.xml`), into `...\scratchpad\m0\baseline\`.
-   - A red that is not in quarantine is either fixed (if it guards a stable contract and the fix is small) or reported. Never silently ignored.
-3. **The paths table:**
-   - Replace the hard-coded `Assets/Framework/...` and `Assets/Apps/...` path strings (about 149-211 in 90-121 files; count them yourself) with one `FrameworkPaths` table, plus an Editor table if needed. The restructure then changes one file instead of a hundred.
-   - Every source-scanning guard test (`UiRenderTargetGuardTests` and the like) must assert it scanned more than zero files, so a moved folder cannot make it pass by scanning nothing.
-   - Compile clean, then BLOCK and CORE green.
-4. **Static state (`redteam.md` §3 P6):**
-   - Add one `StaticState.ResetAll()` for the runtime's mutable statics and static events (about 22 + 4; count them).
-   - Add an EditMode guard that fails on a new mutable static without a reset entry (a source scan with an allow-list that can only shrink).
-   - Do not yet change how scenes load per fixture: that is the test-ground block. Measure it once on one fixture and report the minutes.
-5. **Large files (`_6.0` §9):**
-   - Prepare the move of `TileStories/TileStories/.gitattributes` to the repo root, with the LFS patterns scoped to the Unity project (`TileStories/**`) only. The Lab, `proj_guides` and `voicebench` must not change.
-   - Add a `.gitignore` rule for Unity's rendered voice packs (`Apps/*/Content/Voice/**`).
-   - **Do not commit and do not renormalize the history.** Check with `git check-attr` and a dry run what a commit would do (which tracked binaries would show as changed), and report it. The Architect commits.
-6. **Docs:**
-   - `40-testing.md`'s contradiction on long runs (`redteam.md` §2): FULL runs at night or "away" on the main project through MCP. Rewrite it in place.
-   - `10-structure.md` gets `FrameworkPaths`, `StaticState` and the quarantine list.
-   - Write no history; rewrite lines in place.
+### Build (the README's steps)
+1. **Phase 1:**
+   - `python move.py --dry-run`, then `python move.py` (Unity closed): the moves with their `.meta`, the folders, the `.asmref` files, the 6 USS paths.
+   - Then reopen Unity, reimport and compile.
+   - Check: 0 `error CS`; no missing-script warning in any scene or prefab (load each scene once through MCP); `Resources.Load` paths unchanged.
+2. **The small path edits of checks.md §2.4,** then compile.
+3. **Phase 2:** close Unity, `python move.py --dry-run --phase asmdefs`, then `python move.py --phase asmdefs` (the Services and DevTools asmdefs), reopen Unity and compile.
+4. **Docs:** `10-structure.md` rewritten in place for the moved tree (a one-line description per folder and file, ASCII). Update `_Test_Suite_*` paths.
 
-### Tests
-- After each step: compile clean, then the touched files' tests.
-- **The gates:**
-  - EditMode in full, with the same counts as the baseline minus the quarantined;
-  - CORE green;
-  - FULL PlayMode green with identical test names, minus the quarantined. It may run unattended.
+### Tests (gates)
+- **EditMode in full:** identical names to M0's final list (2232), no failures beyond M0's.
+- **CORE:** green.
+- **FULL PlayMode:** identical names, minus the quarantined, green. It runs unattended, with memory over 3 GB (check first, wait if under).
+- **The Android build does not run this round:** the device check is Thursday's session.
 
 **Out:**
-- moving folders, new asmdefs, namespaces (M0b and M0c);
+- namespaces, new asmdefs beyond the two, the `WallSession` split, the guards (M0c);
 - the data split (M1);
-- any feature;
-- any visual change;
-- the Lab;
-- git writes.
+- git writes beyond the moves that `move.py` makes with `git mv` (allowed, on the branch only).
+- No commits: the Architect commits on the branch.
 
-**Setup:**
-- Scratch: `...\scratchpad\m0\`.
-- **No git writes.**
-- Keep the tracker `proj_guides/__curr_plan_tracker.md` current.
-
-WORKER MODEL: Opus, effort High. Budget: one round. Order: 1, 2 (EditMode + CORE), 3, 4, 5, 6, then FULL.
+WORKER MODEL: Opus, effort High.
 
 WHAT (acceptance):
-1. **The quarantine list exists,** each test with its reason and block.
-2. **A recorded baseline:** counts and names per assembly.
-3. **`FrameworkPaths` replaces the hard-coded paths,** and the guards assert they scanned files.
-4. **`StaticState.ResetAll()` exists,** with its guard.
-5. **The `.gitattributes` move is prepared and its effect reported.**
-6. **The docs are rewritten in place.**
-7. **The gates are green.**
+1. **The tree matches `move_map.csv`.**
+2. **The compile is clean.**
+3. **Every scene and prefab loads without a missing script.**
+4. **The test names are identical,** and the gates are green.
+5. **`10-structure.md` is rewritten.**
 
 Send ONE final report:
 - what each step changed;
-- the triage table;
-- the baseline numbers;
-- the files changed;
-- the gates' results with times;
-- the `.gitattributes` dry run;
+- the counts;
+- the gates with times;
+- anything that did not match the map;
 - the decisions;
-- the questions (each one says what it is about first, with a recommended option);
-- anything open;
+- the questions, each with a recommended option;
 - one commit message.
 ## `DO THIS IN 2 MAIN STEPS: PLAN AND ACT`
 ## `STEP 1 - PLAN`
