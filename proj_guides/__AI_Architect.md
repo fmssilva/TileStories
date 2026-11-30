@@ -75,10 +75,11 @@ domain items -> the domain guide's `## TODOs` (tagged with the step that picks t
   block's closing runs are green AS ITS TEST PLAN ASKED (the full EditMode suite always; the full PlayMode run when
   `40-testing.md` 4.2 owes one, else the targeted fixtures the brief named -- and you have judged that list, section 2), no
   Worker session is running right now (two gits writing one index), and nothing unexpected is in the tree. The developer tracks the WHOLE workspace (IPCE/, report/, flutter_prototypes/ included), so
-  stage everything, `git add -A`, except the Oswald font (`git checkout --` it first). Any doubt (a red or unexplained test, a
+  stage the block's own paths explicitly, never `git add -A` (parallel lanes land other work in the tree; IPCE/, `__cond.md` and caches
+  stay out). Any doubt (a red or unexplained test, a
   running Worker, stray files) -> do NOT commit; give the exact commands, the message and the reason.
-- **How to commit:** `git add -A`, `git commit -m "..."`, then `git push` at once (every commit is pushed -- the developer's
-  rule); check `git log -1` and `git status -sb` ("up to date"). If the push fails, say so and why.
+- **How to commit:** `git add <the block's paths>`, `git commit -m "..."`; check `git log -1`. A Unity block works on its own
+  branch and is merged into master at its gate. Pushing is the developer's (the LFS pre-push hook uploads the binaries).
 - **Commit messages:** short and natural, the way a developer writes them: one line, imperative, about 50-72 characters,
   what changed for the project, no step codes or lists ("Add 3D model previews to the POI card", "Fix model framing and
   auto-spin at peek"). In the chat, name the commit by its message, not its hash.
@@ -156,7 +157,8 @@ Architect chat (what is done, what moved to which guide, open risks) and start t
 ## 6. Answer (in this order, short)
 
 1. **Developer's direct questions** -- answered first. A real decision the developer must take (a product / architecture trade-off)
-   goes through `AskUserQuestion` (the alert hook rings at once), after the rest of the answer is written.
+   is written in the chat text with its recommended option; the Architect keeps working on the recommendation meanwhile
+   (continuous mode: no form popups, the developer answers when they read the chat).
 2. **Verdict** -- ready to build on / fix first / rework, with the evidence that decided it.
 3. **Findings** -- by class; what you wrote into which file.
 4. **Where the domain stands** -- done / next / remaining, one line each.
@@ -203,7 +205,7 @@ Commit only if the developer asks.
    new Worker session or not, where Unity must be while it runs (`40-testing.md` 4.2.3: the a / b / c action, word for word, per
    phase of the block), commit status (done by me / you commit with message "..." / nothing to commit), and any decision
    or file waiting on them. Never leave these only inside a table or the brief.
-9. **Close with `AskUserQuestion`** (`60-finishing.md` 6.4): one short question after the answer -- the real pending decision if there
-   is one, else "Ready for the Worker?" -- so the alarm rings at once.
+9. **Close in plain text** (`60-finishing.md` 6.4): what runs now, the decisions taken, and a short "Para quando puderes" list of
+   questions (the next rounds' included, asked early). No `AskUserQuestion` popup.
 
 Principle: the review is only as good as its evidence; the plan is only as good as its smallness.
