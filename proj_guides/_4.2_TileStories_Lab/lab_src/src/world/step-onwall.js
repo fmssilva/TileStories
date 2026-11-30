@@ -90,6 +90,24 @@ on("runStep.before",function(){var st=G.on&&D.tour.guideSteps[G.i];if(!st)return
   if(id){G.stepTime=id;sowTimeGo(stopIndex("years",id));emit("step.time",id);return}
   if(G.stepTime){G.stepTime=null;sowTimeGo(axisHome("years"));emit("step.time","")}});
 on("stopTour.before",function(){if(G.stepTime||timeState().by==="step"&&timeAway()){G.stepTime=null;timeHome("step")}});
+/* (Time, part 2, call 208: Fun's lever and Expert's date said) a step that moves time says so as it begins: a lead-in before its words, in
+   the step's own line (the read-along, the rendered clip and the tour's checks hear one line). Fun the lever (at_time_lever_back /
+   _on), Expert the move and the date (at_time_back / _on, at_time_at: "Let's step back in time. We're in the 1580s.", the date left out
+   when the step's words say its year), back or forward from the time before
+   it (the step before's Go to a time, else home: a step without one sweeps home); a step that stays at the time before says none, and
+   the other audiences none (the control's ruler and the markers show the move). The date as the timeline says it (at_date_*); Today
+   says none (the step's words name it). Unity: GuideTourBuilder adds the lead-in from CardStrings at_time_* */
+function sowDateSaid(date,lang){var W=function(k){return wordIn(D.words.tx[k],lang)},d=String(date||""),m=/^c\.\s*(\d{3,4})$/.exec(d);if(m)return fmt(W("at_date_circa"),m[1]);
+  m=/^(\d{3}0)s$/.exec(d);if(m)return fmt(W("at_date_decade"),langPack("at.decadeYear",lang)?m[1]:d);return/^\d{3,4}$/.test(d)?fmt(W("at_date_year"),d):""}
+function sowLead(id,prevI,aud,lang,body){var A=axisOf("years"),s=A&&stopOf(A,id);if(!s||aud!=="fun"&&aud!=="expert")return"";var back=stopIndex(A,id)<prevI,W=function(k){return wordIn(D.words.tx[k],lang)};
+  if(aud==="fun")return W(back?"at_time_lever_back":"at_time_lever_on");
+  // the date once: a step whose words already say its year ("Around 1500 Manuel I...") hears the move only
+  var ds=sowDateSaid(s.date,lang),y=(/\d{3,4}/.exec(s.date||"")||[""])[0],has=!!y&&String(body||"").indexOf(y)>=0;return W(back?"at_time_back":"at_time_on")+(ds&&!has?" "+fmt(W("at_time_at"),ds):"")}
+on("atSteps.out",function(out,poi){var A=axisOf("years");if(!A)return out;var times=atTour(poi).time,aud=audienceNow(),home=axisHome(A),prevI=home,langs=langCodes();
+  out.forEach(function(s,j){if(s.act==="intro"||s.act==="teaser"||s.act==="end")return;var id=stepTimeOf(s,times,sowStepK(out,j));if(!id){prevI=home;return}var i=stopIndex(A,id);if(i===prevI)return;
+    var lead={},any=false;langs.forEach(function(l){lead[l]=sowLead(id,prevI,aud,l,s.text&&typeof s.text==="object"?s.text[l]:s.text);if(lead[l])any=true});prevI=i;if(!any)return;
+    var t=s.text&&typeof s.text==="object"?s.text:{},nt={};langs.forEach(function(l){nt[l]=lead[l]?lead[l]+" "+String(t[l]||""):String(t[l]||"")});s.text=nt;s.at=Object.assign({},s.at,{timeLead:lead})});
+  return out});
 /* the Editor: 3.3.8 › a step › On the wall › Go to a time, in place */
 on("gstep.first",function(h,st,j){if(!st||!st.ref||st.act==="intro"||st.act==="teaser")return h;var poi=ui.m&&ui.m.poi||"painting",A=axisOf("years");if(!A)return h;var tt=atTour(poi);tt.time=tt.time||{};
   /* (80 → 100 %) each step its own stop picker: the first step on a block keeps its block's (the ref), a later one its own (ref#k), which

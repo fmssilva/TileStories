@@ -28,19 +28,23 @@ function compareCfg(c,pointId){var dc=LAB.demoC.before_after||{};c=c||{};if(c.so
 var COMPARE_STOP_PIC={quake:"media:paco_gallery_2"};
 function compareStopPic(id){var sc=(D.wall.scenes||[]).filter(function(x){return x.id==="quake1755"})[0],a=sc&&typeof actOf==="function"?actOf(sc,id):null;return a&&a.media?a.media:COMPARE_STOP_PIC[id]||""}
 function compareStopWord(id){var s=typeof stopOf==="function"?stopOf("years",id):null;if(!s)return T(id,id);var d=parseDate(s.date);return d&&d.now?s.name:T(s.date+" · "+s.name.en,s.date+" · "+s.name.pt)}
-function compareStopsCfg(c,pointId){var b=c.bstop||"c1700",a=c.astop||"today",bp=compareStopPic(b),ap=compareStopPic(a)||compareStopPic("today");
-  return{source:bp?"pictures":"tiles",before:bp,after:ap,blabel:compareStopWord(b),alabel:compareStopWord(a),point:pointId||(ui.m&&ui.m.poi)||"painting",stops:{b:b,a:a}}}
+/* (Time, part 2) each side its own stop's picture: Now on a stop with no picture of its own (c. 1500, the 1580s) shows the place's tiles,
+   as Then does, never another stop's picture under its label */
+function compareStopsCfg(c,pointId){var b=c.bstop||"c1700",a=c.astop||"today",bp=compareStopPic(b),ap=compareStopPic(a);
+  return{source:bp?"pictures":"tiles",before:bp,after:ap,nowTiles:!ap,blabel:compareStopWord(b),alabel:compareStopWord(a),point:pointId||(ui.m&&ui.m.poi)||"painting",stops:{b:b,a:a}}}
+/* Now: its picture, or the place's tiles (a stop with no picture of its own) */
+function compareNow(cfg){var pl=cfg.nowTiles?comparePlace(cfg.point):null;return pl?'<span class="ts-compare__now ts-compare__tiles" style="'+tapPicture(pl,cfg.box)+'"></span>':'<img class="ts-compare__now" alt="" src="'+mediaSrc(cfg.after)+'">'}
 /* Then: a picture, or the place's tiles cut from the wall's picture (W's: the place's box and a margin, world/on-tap.js tapPicture) */
 function compareThen(cfg){var pl=cfg.source==="tiles"?comparePlace(cfg.point):null;
   return pl?'<span class="ts-compare__tiles" style="'+tapPicture(pl,cfg.box)+'"></span>':'<img alt="" src="'+mediaSrc(cfg.before)+'">'}
 /* the component: cfg (compareCfg), o (the look's options: start 25/50/75, labels on/off, full on/off), host "inline" | "full" */
-function compareHtml(cfg,o,host){o=o||{};var x=(+o.start||50)/100,full=host==="full",lab=function(w,side){var t=L(w)||TXT(side==="then"?(cfg.source==="tiles"?"compare_tiles":"before_label"):"after_label");
+function compareHtml(cfg,o,host){o=o||{};var x=(+o.start||50)/100,full=host==="full",lab=function(w,side){var t=L(w)||TXT(side==="then"?(cfg.source==="tiles"?"compare_tiles":"before_label"):cfg.nowTiles?"compare_tiles":"after_label");
     return'<span class="ts-compare__label ts-compare__label--'+side+'">'+compHtml("badge",{text:t,tag:true})+'</span>'};
   var over='<span class="ts-compare__then" aria-hidden="true"><span class="ts-compare__thenpic">'+compareThen(cfg)+'</span></span>'+
     (o.labels!=="off"?lab(cfg.blabel,"then")+lab(cfg.alabel,"now"):"")+
     '<span class="ts-compare__handle" aria-hidden="true"><span class="ts-compare__knob">'+uiIcon("compare")+'</span></span>';
   var attrs=' data-compare="'+host+'" data-src="'+cfg.source+'" role="slider" tabindex="0" aria-label="'+TXH("compare_name")+'" aria-valuemin="2" aria-valuemax="98" aria-valuenow="'+Math.round(x*100)+'"';
-  return compHtml("media",{cls:"ts-compare ts-compare--"+host+" ts-compare--"+cfg.source,attrs:attrs,style:"--x:"+(x*100)+"%",pic:'<img class="ts-compare__now" alt="" src="'+mediaSrc(cfg.after)+'">',over:over,fill:full,wide:!full,
+  return compHtml("media",{cls:"ts-compare ts-compare--"+host+" ts-compare--"+cfg.source,attrs:attrs,style:"--x:"+(x*100)+"%",pic:compareNow(cfg),over:over,fill:full,wide:!full,
     control:!full&&o.full!=="off"?"expand":"",ctl:{aria:TXT("compare_full"),attrs:' data-cmpfull="1"'},rec:!full&&cfg.source!=="tiles"?cfg.before:""})}
 /* the element kind before_after draws the component (its look the element's style, its content the row's or the block's) */
 on("renderEl.answer",function(a){if(a.kind!=="before_after")return;var c=a.c&&Object.keys(a.c).length?a.c:null,h=compareHtml(compareCfg(c,a.c&&a.c.point),a.style&&a.style.o,"inline");

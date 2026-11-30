@@ -42,8 +42,9 @@ function svOffer(poi){poi=poi||svPoi();var r=G.resumeAt,st;
 function svLabel(of){return fmt(TXT("sv_continue"),of.n,of.of)}
 /* the recap: "Where we were: …", the first sentence of five words or more of the step before (its intro line left out; the teaser's hook
    without the name): words the visitor heard, no new fact */
-function svWordsOf(s,l){var tx=s.text?wordIn(s.text,l):(function(){var r=byId(D.poi.story,String(s.ref||"").slice(2));return r&&r.c?wordIn(r.c.text,l):""})(),lk=s.at&&s.at.links&&s.at.links[l];
-  if(lk&&tx.indexOf(lk)===0)tx=tx.slice(lk.length).trim();if(s.act==="teaser"){tx=atSentences(tx)[0]||"";var c=tx.indexOf(": ");if(c>0&&c<60)tx=tx.slice(c+2)}return tx}
+function svWordsOf(s,l){var tx=s.text?wordIn(s.text,l):(function(){var r=byId(D.poi.story,String(s.ref||"").slice(2));return r&&r.c?wordIn(r.c.text,l):""})(),lk=s.at&&s.at.links&&s.at.links[l],ld=s.at&&s.at.timeLead&&s.at.timeLead[l];
+  // its time lead-in left out too (Time, part 2: "Let's step back in time." is the move, not what the step told)
+  if(ld&&tx.indexOf(ld)===0)tx=tx.slice(ld.length).trim();if(lk&&tx.indexOf(lk)===0)tx=tx.slice(lk.length).trim();if(s.act==="teaser"){tx=atSentences(tx)[0]||"";var c=tx.indexOf(": ");if(c>0&&c<60)tx=tx.slice(c+2)}return tx}
 function svRecapOf(poi,id){var st=svTour(poi),j=st.findIndex(function(s){return s.id===id}),out={};
   langCodes().forEach(function(l){var t="";for(var i=j-1;i>=0&&!t;i--)t=atSentences(svWordsOf(st[i],l)).filter(function(x){return atWords(x)>=5})[0]||"";
     out[l]=t?fmt(wordIn(D.words.tx.sv_recap,l),atLowerFirst(t.replace(/[.!?…]+$/,""),l)):""});return out}

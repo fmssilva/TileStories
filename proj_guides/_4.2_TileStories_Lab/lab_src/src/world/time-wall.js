@@ -81,11 +81,21 @@ ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset
   if(isFinite(v))p.lostIn=v;else delete p.lostIn;clearTimeout(ui.plLostT);ui.plLostT=setTimeout(function(){worldKick()},250)},true);
 
 /* ----- Editor: a use's When (its cue Time and date: Places › the place › On the wall, and The wall › On the wall) ----- */
-on("wrUseRows.after",function(h,b,u){if(u.cue!=="time")return h;var w=u.when||{};
+on("wrUseRows.after",function(h,b,u){if(u.cue!=="time")return h;var w=twlWhenPart(u,"years")||{},z=twlWhenPart(u,"zoom"),zv=z?z.zoom+"|"+(z.stops||[])[0]:"",
+    zo=[["","Any moment (not tied to a zoom)"]];axisHighlights("years").forEach(function(hl){(hl.zoom&&hl.zoom.stops||[]).forEach(function(s){zo.push([hl.id+"|"+s.id,L(hl.name)+" · "+L(s.at)+" · "+L(s.name)])})});
   return h+row("When",'<span class="tm-when">'+kField('data-uwhen="'+esc(b)+'|from" value="'+esc(w.from||"")+'" placeholder="from" aria-label="When: from"')+" to "+kField('data-uwhen="'+esc(b)+'|to" value="'+esc(w.to||"")+'" placeholder="to" aria-label="When: to"')+'</span>',
-    "The years it plays in (the wall's Years axis): it shows while the wall's time is between them and hides outside (empty: no limit that side). "+(w.from||w.to?"Now: "+whenWords({axis:"years",from:w.from,to:w.to})+".":"")+" Try it with the time control (✦ › Through time).")});
+    "The years it plays in (the wall's Years axis): it shows while the wall's time is between them and hides outside (empty: no limit that side). "+(w.from||w.to?"Now: "+whenWords({axis:"years",from:w.from,to:w.to})+".":"")+" Try it with the time control (✦ › Through time).")+
+    // (Time, part 2) a use tagged to a zoom hour: it plays only while that zoom is open at that moment (a use of the morning)
+    row("At a zoom's moment",kSelect('data-uzoom="'+esc(b)+'" aria-label="At a zoom’s moment"',zo,zv),
+      "A moment of a highlight's zoom ruler (an hour of the earthquake's morning): the use plays only while the zoom shows that moment, even in the zoom's quiet. "+(z?"Now: "+whenWords(z)+".":"None: it plays at any moment its years allow."))});
+/* a use's When as its parts (a years span, a zoom's moment): one tag, or a list of them every one of which must fit (whenFits) */
+function twlWhenParts(u){var w=u&&u.when;return!w?[]:Array.isArray(w)?w.slice():[w]}
+function twlWhenPart(u,kind){return twlWhenParts(u).filter(function(t){return kind==="zoom"?!!t.zoom:t.axis===kind})[0]||null}
+function twlWhenPut(u,kind,tag){var ps=twlWhenParts(u).filter(function(t){return kind==="zoom"?!t.zoom:t.axis!==kind});if(tag)ps.push(tag);if(!ps.length)delete u.when;else u.when=ps.length===1?ps[0]:ps}
 ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.uwhen)return;e.stopImmediatePropagation();var q=t.dataset.uwhen.split("|"),u=twlUseAt(q[0]);if(!u)return;
-  u.when=Object.assign({axis:"years"},u.when||{});var v=String(t.value).trim();if(v)u.when[q[1]]=v;else delete u.when[q[1]];clearTimeout(ui.uWhenT);ui.uWhenT=setTimeout(function(){worldKick()},250)},true);
+  var y=Object.assign({axis:"years"},twlWhenPart(u,"years")||{}),v=String(t.value).trim();if(v)y[q[1]]=v;else delete y[q[1]];twlWhenPut(u,"years",y.from||y.to?y:null);clearTimeout(ui.uWhenT);ui.uWhenT=setTimeout(function(){worldKick()},250)},true);
+ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.uzoom)return;e.stopImmediatePropagation();var u=twlUseAt(t.dataset.uzoom);if(!u)return;var q=String(t.value).split("|");
+  twlWhenPut(u,"zoom",q[0]&&q[1]?{zoom:q[0],stops:[q[1]]}:null);worldKick();renderAll(true)},true);
 /* a use by its Editor path (D.wall.pois.<i>.world.onWall.<j> or D.wall.onWall.<j>) */
 function twlUseAt(b){var m=/^D\.wall\.pois\.(\d+)\.world\.onWall\.(\d+)$/.exec(b),w=/^D\.wall\.onWall\.(\d+)$/.exec(b);return m?(D.wall.pois[+m[1]].world.onWall||[])[+m[2]]:w?(D.wall.onWall||[])[+w[1]]:null}
 

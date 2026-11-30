@@ -387,7 +387,8 @@ function atCheck(steps,lang,src){var r=[],ok=function(name,cond,why){r.push({rul
   var skipT=steps.filter(function(s){return s.at&&s.at.block&&want.indexOf(s.at.block)<0});
   ok("blocks",!miss.length&&order&&!skipT.length,(miss.length?"no step for "+miss.map(function(id){return atBlockName(byId(src.card,id))}).join(", "):"")+(order?"":" not in the card's order")+(skipT.length?" a skipped kind told: "+skipT.map(function(s){return blockKindName(s.at.kind)}).join(", "):""));
   var have=" "+atNorm(atCardWords(src.card,src.story,src.hero,lang)+" "+name+" "+atLinkWords(lang))+" ",stray=[];
-  steps.forEach(function(s){atNorm(s.text).split(" ").forEach(function(w){if(w&&!/^\d+$/.test(w)&&have.indexOf(" "+w+" ")<0&&stray.indexOf(w)<0)stray.push(w)})});
+  // a step's time lead-in (world/step-onwall.js: the move and the stop's date, the guide's own words) is not the card's
+  steps.forEach(function(s){var tx=String(s.text||""),ld=s.at&&s.at.timeLead&&s.at.timeLead[lang];if(ld&&tx.indexOf(ld)===0)tx=tx.slice(ld.length);atNorm(tx).split(" ").forEach(function(w){if(w&&!/^\d+$/.test(w)&&have.indexOf(" "+w+" ")<0&&stray.indexOf(w)<0)stray.push(w)})});
   ok("card",!stray.length,"words not on the card: "+stray.slice(0,8).join(", "));
   /* round 16b: no fact twice. Each sentence (a list's facts and events each, split at , and ;) with fact keys must bring one not said
      before (the point's name counts as said by the teaser, for a list's item); a Quick Facts item's keys must not all come again in one
@@ -420,7 +421,8 @@ function atSteps(poi,raw){poi=poi||ui.m&&ui.m.poi||"painting";var p=pointOf(poi)
     /* round Time 80 % (_4.8 J4): a step's Go to a time (3.3.8 › a step › On the wall), kept by its content's ref in the point's tour */
     if(tw)s.onWallTime=tw;
     if(!raw&&D.guide.autoAI&&a&&!a.off&&a.base===atHash(t)&&langs.some(function(l){return a[l]&&a[l]!==t[l]})){s.text={};langs.forEach(function(l){s.text[l]=a[l]||t[l]});s.at.ai=true;if(s.act==="read")s.act="show"}return s});
-  out.skipped=base.skipped;out.said=base.said;return out}
+  /* a module adds to the made steps (atSteps.out: world/step-onwall.js the lead-in of a step that moves time) */
+  out=pipe("atSteps.out",out,poi);out.skipped=base.skipped;out.said=base.said;return out}
 /* the open point's tour as the phone plays it: its written tour, or the one made from its card (made again when no tour plays) */
 function atActivate(){if(G.on||ui.fullSteps||ui.howSaved)return;var poi=ui.m&&ui.m.poi||"painting",t=atTour(poi);
   if(!atIsGen(D.tour.guideSteps))t.written=D.tour.guideSteps;

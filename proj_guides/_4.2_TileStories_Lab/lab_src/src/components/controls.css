@@ -67,8 +67,10 @@
 .ts-slider__tick--pic.ts-slider__tick--end em{align-items:flex-end}
 .ts-slider__tick--pic .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
 /* an era above the track (Expert): a quiet bracket, its name inside it; the track reads through it */
-.ts-slider__era{position:absolute;bottom:calc(100% + var(--ts-space-1));height:var(--ts-space-3);box-sizing:border-box;border:var(--ts-line-width) solid var(--ts-line);border-bottom:0;border-radius:var(--ts-radius-s) var(--ts-radius-s) 0 0;overflow:hidden}
-.ts-slider__era em{display:block;padding:0 var(--ts-space-1);font:600 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);font-style:normal;color:var(--ts-ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* (Time, part 2) its height its words' own at every text size: the bracket never cuts its name */
+.ts-slider__era{position:absolute;bottom:calc(100% + var(--ts-space-1));box-sizing:border-box;border:var(--ts-line-width) solid var(--ts-line);border-bottom:0;border-radius:var(--ts-radius-s) var(--ts-radius-s) 0 0;overflow:hidden}
+.ts-slider__era em{display:block;padding:calc(var(--ts-space-1) / 2) var(--ts-space-1);font:600 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);font-style:normal;color:var(--ts-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ts-slider__era[data-form="tiny"] em{padding-inline:0;text-align:center}
 .ts-slider__tick--end em{left:auto;right:0;translate:0 0}
 .ts-slider__tick--hl{background:var(--ts-time-highlight)}
 .ts-slider__tick--hl em{color:var(--ts-time-highlight-text)}

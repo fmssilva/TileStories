@@ -203,8 +203,19 @@ function whLabelsPlace(){var keep={};Object.keys(WH.labels).forEach(function(id)
    which and what it covers. Unity: the label's anchor rule over the markers' screen rects */
 function whLabelSpot(id,el,box){var P=worldToScreen(box.x0,box.y0),Q=worldToScreen(box.x1,box.y1),mg=parseFloat(themeVar("--ts-space-2"))||8,w=el.offsetWidth||120,h=el.offsetHeight||28,W=ph.offsetWidth,H=ph.offsetHeight,g=mg/2,
     C=[["above-left",P.x,P.y-h-g],["above-right",Q.x-w,P.y-h-g],["inside-top-left",P.x+g,P.y+g],["inside-top-right",Q.x-w-g,P.y+g],["below-left",P.x,Q.y+g],["below-right",Q.x-w,Q.y+g]],best=null;
-  C.forEach(function(c){if(best&&!best.hits.length)return;var x=Math.max(mg,Math.min(W-w-mg,c[1])),y=Math.max(mg,Math.min(H-h-mg,c[2])),hits=worldPlacesUnder({l:x,t:y,w:w,h:h},2);if(!best||hits.length<best.hits.length)best={at:c[0],x:x,y:y,hits:hits}});
-  el.style.left=best.x.toFixed(0)+"px";el.style.top=best.y.toFixed(0)+"px";WH.labelAt=WH.labelAt||{};WH.labelAt[id]={at:best.at,hits:best.hits}}
+  // an open control outweighs any place: the spot clear of the controls first, then the one covering fewest names; pushed off its spots
+  // by an open control onto a place's marker, it waits hidden instead (the control closes, it comes back)
+  var pushed=false;C.forEach(function(c){if(best&&!best.hits.length&&!best.under.length)return;var x=Math.max(mg,Math.min(W-w-mg,c[1])),y=Math.max(mg,Math.min(H-h-mg,c[2])),R={l:x,t:y,w:w,h:h},hits=worldPlacesUnder(R,2),under=whControlsUnder(R);if(under.length)pushed=true;
+    if(!best||under.length<best.under.length||under.length===best.under.length&&hits.length<best.hits.length)best={at:c[0],x:x,y:y,hits:hits,under:under}});
+  var wait=best.under.length?best.under:pushed&&best.hits.length?["pushed"]:[];
+  el.style.left=best.x.toFixed(0)+"px";el.style.top=best.y.toFixed(0)+"px";el.style.visibility=wait.length?"hidden":"";WH.labelAt=WH.labelAt||{};WH.labelAt[id]={at:best.at,hits:best.hits,under:wait}}
+/* a wall label never sits over an open control (80 → 100 % · Time, part 2, the review's note: the model's "Reconstruction" chip read
+   through the time panel's glass at the ruler's left end): the time control (the day's dial inside it), the city bar, the loupe. The
+   controls' boxes on the phone that a label's box {l, t, w, h} meets; a label with no spot clear of them waits hidden until the control
+   closes (the control is the focal point while it is open). Unity: the label's anchor rule over the open panels' rects */
+var WH_CONTROLS=[[".tc","time"],[".ml-bar","city"],[".tlp","loupe"]];
+function whControlsUnder(a){var out=[];WH_CONTROLS.forEach(function(c){var e=ph.querySelector(c[0]);if(!e||!e.offsetWidth)return;var l=e.offsetLeft,t=e.offsetTop;
+  if(l<a.l+a.w&&l+e.offsetWidth>a.l&&t<a.t+a.h&&t+e.offsetHeight>a.t)out.push(c[1])});return out}
 /* what each host plays now and why (the Editor's lines, the tests, the console) */
 function lifeHostNow(){return{rung:WH.rung,video:Object.keys(WH.v).map(function(k){var V=WH.v[k];return{id:k,state:V.state,why:V.why,drawn:V.drawn||0,t:V.t||0,paused:V.el.paused,plays:V.plays}}),playing:WH.playing,
   layers:WH.layers||{},sound:WH.sndNow||{},sheet:WH.sheet||{},cover:WH.cover||{},flowT:WH.flowT,labels:Object.keys(WH.labels),labelAt:WH.labelAt||{},palette:WH.pal,side:WH.side||null}}

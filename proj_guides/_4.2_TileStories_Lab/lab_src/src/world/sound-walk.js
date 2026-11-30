@@ -23,6 +23,13 @@ var SW={src:{},now:null};
 var SW_DAY={dawn:0.7,morning:1,dusk:0.85,night:0.4},SW_AT={always:null,day:{axis:"day",stops:["dawn","morning","dusk"]},night:{axis:"day",stops:["dusk","night"]}};
 function swDayGain(){var A=typeof axisOf==="function"?axisOf("day"):null;if(!A)return 1;var t=timeAt(A,timeState().day),ga=SW_DAY[t.a],gb=SW_DAY[t.b];return Math.round(((ga==null?1:ga)*(1-t.k)+(gb==null?1:gb)*t.k)*1000)/1000}
 function swFits(sn){var w=SW_AT[sn&&sn.at||"always"];return!w||whenFits(w)}
+/* (Time, part 2, S1) the year's sounds: on a date the wall marks (Test › Today is in the Lab, the phone's date in the app) a bed over the
+   whole wall under the sections' beds: Saint Anthony's night (13 June, distant fireworks) and Christmas (bells). Library sounds only
+   (CC0, public domain). Its volume follows the day's loudness, Calm and the guide's voice as the beds do; silent where the walk is.
+   Places › The wall › Time › The day › The year's sounds. Unity: SectionAudio's date bed, a TimeTag of kind Date */
+D.wall.dateSounds=D.wall.dateSounds||[{md:"06-13",name:T("Saint Anthony's night","Noite de Santo António"),clip:"media:sfx_june13_fireworks",vol:35,cap:T("[distant fireworks]","[fogo de artifício ao longe]")},
+  {md:"12-25",name:T("Christmas","Natal"),clip:"media:sfx_christmas_bells",vol:35,cap:T("[Christmas bells]","[sinos de Natal]")}];
+function swDateSound(){var md=(LAB.gdToday||gdTodayISO()).slice(5,10);return(D.wall.dateSounds||[]).filter(function(x){return x.md===md&&x.clip})[0]||null}
 /* the sections and their sounds, with their edges (wall units) */
 function swSections(){return wallSections().map(function(s){return{id:s.id,x0:s.x0,x1:s.x1,z:s.z,snd:s.z.sound||{clip:"",vol:0,cap:T("","")}}})}
 /* the fade's width in the wall's units: fade_m, but never more than SOUND_WALK.fade_max of the narrowest section (each keeps its middle) */
@@ -39,7 +46,10 @@ function swTick(){var why=swSilent(),secs=swSections(),a=visitorAlongWall(),x=a=
     var SN=SW.src[s.id];if(g<=0.001){if(SN)swStop(s.id);return}
     if(!SN||SN.clip!==sn.clip){if(SN)swStop(s.id);SN=swStart(s.id,sn.clip);if(!SN)return}
     try{SN.gn.gain.setTargetAtTime(g,actx.currentTime,SOUND_WALK.ramp_s)}catch(e){}now.playing.push(s.id)});
-  now.sec=top?top.id:"";var cap=top&&now.playing.indexOf(top.id)>=0&&guideSetting("captions")?L(top.snd.cap):"";now.cap=cap;SW.now=now;swCaption(cap)}
+  // the date's bed over the whole wall (no share of the walk: it is the city's day)
+  var ds=swDateSound(),dg=ds&&!why?Math.max(0,Math.min(100,+ds.vol||0))/100*swRecGain(ds.clip)*(calm?SCENE_CALM_SOUND:1)*duck*swDayGain():0,DS=SW.src.date;now.g.date=Math.round(dg*1000)/1000;now.date=ds?ds.md:"";
+  if(dg<=0.001){if(DS)swStop("date")}else{if(!DS||DS.clip!==ds.clip){if(DS)swStop("date");DS=swStart("date",ds.clip)}if(DS){try{DS.gn.gain.setTargetAtTime(dg,actx.currentTime,SOUND_WALK.ramp_s)}catch(e){}now.playing.push("date")}}
+  now.sec=top?top.id:"";var cap=top&&now.playing.indexOf(top.id)>=0&&guideSetting("captions")?L(top.snd.cap):now.playing.indexOf("date")>=0&&guideSetting("captions")?L(ds.cap):"";now.cap=cap;SW.now=now;swCaption(cap)}
 /* a record's own gain (its format.gain_db: a quiet bed lifted to a bed's level, H6's +20 dB and +12 dB), as a factor */
 function swRecGain(clip){var r=mediaRec(clip),db=r&&r.format?+r.format.gain_db||0:0;return Math.pow(10,db/20)}
 /* a section's loop started (its file decoded once: wall-scene.js wsSndLoad); null while it loads */

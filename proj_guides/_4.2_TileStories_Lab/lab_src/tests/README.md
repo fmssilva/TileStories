@@ -1288,3 +1288,13 @@ What each test file in this folder checks, by the modules it covers. How to run 
   pause, one, cond, eras, lever, ends). Stale expectations updated (each naming the change): test11v (its copy of src/ is the whole folder,
   the kinds 19: the map layers since B2 and the time of day since q9), test14o (the day's looks in Looks by kind; its mutation on the
   library's look), test14h (Calm's sweep an era at a time), geo_time in `world/geo-scenes.js` (one control: the city bar's own ⌂).
+- **80 → 100 % · Time, part 2** (calls 178, 208, 210, 211; `_4.11` §8.2): `tests/test15a.js` (about 40 s) through the developer's
+  controls: [eras] Expert's eras at text M and L, each its words whole in its bracket (name, short form or initial), the bracket as tall
+  as its words, none under a highlight's name; a real tap on the narrow Philippine era shows its full title, a second hides it; [label] the
+  model's Reconstruction label never over the open time control, the loupe or the city bar, back when it closes; [lead] a tour step that
+  moves time says it first (Expert the move and the date, left out when the step's words say its year; Fun the lever), EN and PT, call
+  208; [zoom] the day after shows Le Bas's engraving with its caption and credit, the shaking none; a real pick on 09:30's picture row
+  shows it, one Undo (a real click) takes it away; a use tagged to Noon fits only while the zoom shows Noon; [lit] Lisbon's sunset (30
+  November about 17:17, 21 June 21:05), the museum open 10:00-18:00, Expert's offer says both, Fun's neither; [date] 13 June the
+  fireworks, Christmas the bells, another day none, the walk's tick hears the date; [stops] Two stops: Now on the 1580s the place's
+  tiles, Today its picture (MUTATE: eras, label, lead, zpic, stops).

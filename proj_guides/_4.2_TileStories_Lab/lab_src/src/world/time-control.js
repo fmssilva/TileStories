@@ -38,12 +38,25 @@ function tcFracOf(v){var ix=tcIdx(),n=ix.length-1;if(n<1)return 0;if(v<=ix[0])re
   for(var i=0;i<n;i++)if(v<=ix[i+1])return(i+(v-ix[i])/Math.max(0.001,ix[i+1]-ix[i]))/n;return 1}
 /* a tick's place on the track (its share): equal steps, or by its year (True spacing) */
 function tcTickAt(j,n){return tcTrue()?tcFracOf(tcIdx()[j]):j/n}
-/* Expert's eras above the track (80 → 100 %, B1's To 100 %): the wall's eras (Languages & Terms › eras: a span of years each), each where
-   its years fall on the ruler, its name inside when it has room, its years and how long it lasted in its title; none for Fun */
-function tcEras(){if(audienceNow()==="fun"||typeof termsOf!=="function")return[];var Y=tcYears(),big=["l","xl"].indexOf(profileNow().text)>=0,w=(ph.offsetWidth||390)-64;
+/* Expert's eras above the track (80 → 100 %, B1's To 100 %; Time, part 2: their own row): the wall's eras (Languages & Terms › eras: a
+   span of years each), each where its years fall on the ruler, in a row of its own above the highlights' names (a highlight's name never
+   covers an era), tall enough for its words at every text size. Each era reads: its name, or its short form when the name does not fit
+   (tcErasFit, measured after the draw), or its initial; a tap (Enter, Space) shows its full title, its years and how long it lasted,
+   under the ruler (ui.tc.era). None for Fun */
+function tcEras(){if(audienceNow()==="fun"||typeof termsOf!=="function")return[];var Y=tcYears(),on=ui.tc&&ui.tc.era;
   return termsOf("era").map(function(e){var lo=Math.max(Y[0],e.from==null?Y[0]:+e.from),hi=Math.min(Y[1],e.to==null?Y[1]:+e.to);if(!(hi>lo))return null;
-    var a=tcFracOf(timeVOf("years",lo)),b=tcFracOf(timeVOf("years",hi)),yrs=Math.round(hi-lo),nm=L(e.name),room=(b-a)*w;
-    return{from:a,to:b,label:!big&&room>=nm.length*6+8?nm:"",title:nm+" · "+(e.from==null?"until ":e.from+"-")+(e.to==null?"":e.to)+" · "+fmt(TXT("tc_era_years"),yrs),yrs:yrs,id:e.id}}).filter(Boolean)}
+    var a=tcFracOf(timeVOf("years",lo)),b=tcFracOf(timeVOf("years",hi)),yrs=Math.round(hi-lo),nm=L(e.name),title=tcEraTitle(e,yrs),sh=eraShort(nm);
+    return{from:a,to:b,label:nm,title:title,yrs:yrs,id:e.id,attrs:' data-tc="era" data-era="'+esc(e.id)+'" data-short="'+esc(sh)+'" data-tiny="'+esc(nm.charAt(0)+".")+'" data-form="full" role="button" tabindex="0" aria-label="'+esc(title)+'" aria-pressed="'+(on===e.id)+'"'}}).filter(Boolean)}
+/* an era's full title: its name, its years ("until 1495" for an open start) and how long it lasted on the ruler */
+function tcEraTitle(e,yrs){return L(e.name)+" · "+(e.from==null?"until ":e.from+"-")+(e.to==null?"":e.to)+" · "+fmt(TXT("tc_era_years"),yrs)}
+/* an era's short form (a fixed rule, the dictionary's way): the name cut after its third or fourth letter, ending on a consonant, and a
+   full stop ("Medieval" Med., "Philippine" Phil., "Pombaline" Pomb.); a name of five letters or fewer stays whole */
+function eraShort(nm){nm=String(nm||"");if(nm.length<=5)return nm;var cut=/[aeiouáéíóúâêôãõà]/i.test(nm.charAt(3))?3:4;return nm.slice(0,cut)+"."}
+/* each era's words fitted to its bracket after the draw: the name, else the short form, else the initial (data-form says which) */
+function tcErasFit(el){el.querySelectorAll('.ts-slider__era[data-era]').forEach(function(r){var m=r.querySelector("em");if(!m)return;var over=function(){return m.scrollWidth>m.clientWidth+0.5};
+  if(over()){m.textContent=r.dataset.short;r.dataset.form="short"}if(over()){m.textContent=r.dataset.tiny;r.dataset.form="tiny"}})}
+/* an era tapped: its full title under the ruler (again: it closes) */
+function tcEraTap(id){var T0=ui.tc;if(!T0)return;T0.lastTouch=performance.now();feedback("tap");T0.era=T0.era===id?null:id;emit("tc.era",T0.era);tcDraw();var k=ph.querySelector('.tc [data-era="'+id+'"]');if(k)k.focus()}
 /* the words a tick and the value show: a journey's act its own tick word (P10.9's: c. 1700, 1755, 1758, Today); Fun a stop's own words
    (Long ago), else its name; Expert its date (Today for now) */
 function tcStopWord(id,full){var A=axisOf("years"),s=stopOf(A,id),T0=ui.tc;if(!s)return"";if(T0&&T0.scene){var a=actOf(T0.scene.sc,id);if(a)return TXT(a.stop)}
@@ -58,7 +71,9 @@ function tcShow(o){o=o||{};if(timeRules().oneControl&&ui.city&&ui.city.on&&typeo
     if(performance.now()-T0.lastTouch>TC_RULES.idle_s*1000&&!(T0.scene&&T0.scene.saying)){clearInterval(TCI);tcDone("idle")}},500)}
 var TCI=0;
 /* close it with no move of the time (its host decides: a scene's end, ⌂) */
-function tcHide(){var el=ph.querySelector(".tc");if(el)el.remove();if(ui.tc&&ui.tc.glide)timeGlideStop();if(timeState().zoom)setZoom(null,0,"home");clearInterval(TCI);var was=ui.tc;ui.tc=null;if(was)emit("tc.closed",was.host)}
+// (Time, part 2) the state first, then the zoom, then the element: closing a zoom redraws an open control, so a control still marked
+// open while its zoom closed drew a second, orphan panel
+function tcHide(){var was=ui.tc;ui.tc=null;clearInterval(TCI);if(was&&was.glide)timeGlideStop();if(timeState().zoom)setZoom(null,0,"home");ph.querySelectorAll(".tc").forEach(function(el){el.remove()});if(was)emit("tc.closed",was.host)}
 /* Done, or the quiet time: a journey ends its scene (the scene's end takes the wall home); the ✦'s control glides home and closes */
 function tcDone(why){var T0=ui.tc;if(!T0)return;if(T0.scene){if(T0.scene.log)wsLog(T0.scene,why==="idle"?"slider idle":"slider done");sceneEnd("its end");return}
   tcGlide(axisHome("years"),"home",function(){tcHide()})}
@@ -75,14 +90,15 @@ function tcDraw(){var T0=ui.tc;if(!T0)return;var el=ph.querySelector(".tc");if(!
   var lastAt=-1,ticks=ids.map(function(id,j){var w=big?"":tcStopWord(id,false),h0=hls.filter(function(h){return h.ids.indexOf(id)>=0})[0],at=tcTickAt(j,n),s=stopOf(A,id);
     // true spacing: a tick too close to the last named one keeps its dot (its words in the value when the wall is there)
     if(tcTrue()&&lastAt>=0&&at-lastAt<0.12&&id!==cur)w="";if(w)lastAt=at;return{at:at,label:h0&&tcSameWords(w,h0.label)?"":w,hl:!!h0,icon:fun&&!big&&s&&s.pic?s.pic:""}});
+  var eraOn=T0.era&&eras.filter(function(r){return r.id===T0.era})[0];
   el.innerHTML=compHtml("slider",{v:f,label:"",valueText:word,ticks:ticks,eras:eras,
       bands:hls.map(function(h){return{from:h.from,to:h.to,label:h.label,attrs:' data-tc="hl" data-hl="'+esc(h.id)+'" role="button" tabindex="0" aria-label="'+esc(fmt(TXT("tc_hl_aria"),h.label))+'"'+(Z&&Z.id===h.id?' aria-pressed="true"':' aria-pressed="false"')}}),
       aria:{min:1,max:ids.length,now:Math.round((f*n+1)*100)/100,text:TXT("tc_aria")+", "+word+(at>=0?", "+(at+1)+" / "+ids.length:"")},attrs:' data-tc="v"'+(tcTrue()?' data-spacing="true"':"")}).replace(/(<i class="ts-slider__band"[^>]*><em>[^<]*)(<\/em>)/g,"$1"+tcZoomIn()+"$2")+
-    (Z?tcZoomHtml(Z,TS.zoom.v):"")+
+    (Z?tcZoomHtml(Z,TS.zoom.v):"")+(eraOn?'<p class="tc__era" role="status">'+esc(eraOn.title)+'</p>':"")+
     '<div class="tc__acts">'+compHtml("chip",{label:TXT("tc_home"),icon:"home",kind:"suggestion",attrs:' data-tc="home"'+(TS.years===axisHome(A)?' aria-current="true"':"")})+
     (!fun&&!Z&&!big?compHtml("chip",{label:TXT("tc_spacing"),icon:"lines",kind:"filter",attrs:' data-tc="spacing" aria-pressed="'+tcTrue()+'" aria-label="'+esc(TXT("tc_spacing_aria"))+'"'}):"")+
     pipe("tc.acts","",T0)+compHtml("chip",{label:TXT("tc_done"),kind:"suggestion",attrs:' data-tc="done"'})+'</div>';
-  if(Z)tcLens(el,Z.id);
+  if(Z)tcLens(el,Z.id);if(eras.length)tcErasFit(el);
   // Fun: the guide holds the ruler's thumb, a lever it pulls through time (the mascot's still on the thumb; Mascot Off: the thumb alone)
   var th=fun&&!Z&&typeof gbAzu==="function"&&gbAzu()&&typeof mascotStill==="function"?el.querySelector('[data-tc="v"] .ts-slider__thumb'):null;if(th){th.classList.add("tc__lever");th.insertAdjacentHTML("beforeend",'<span class="tc__guide">'+mascotStill()+'</span>')}
   // a journey: under the scene's top bar (clear of the guide's ledge and the dock); the ✦'s: low, above the guide and the action bar
@@ -120,6 +136,7 @@ on("timeChanged",function(c){var TS=timeState(),Z=TS.zoom?hlOf(TS.zoom.id):null;
   if(ui.tc)tcDraw();if(G.scene&&G.scene.phase==="slider")wsTop(true);worldKick()});
 /* the track follows the pointer from its press (Unity: the Slider's PointerMove), its keys; ⌂ and Done */
 ph.addEventListener("pointerdown",function(e){if(!ui.tc||!e.target.closest)return;var hb=e.target.closest('.tc [data-tc="hl"]');if(hb){e.preventDefault();e.stopPropagation();tcHlOpen(hb.dataset.hl);return}
+  var er=e.target.closest('.tc [data-tc="era"]');if(er){e.preventDefault();e.stopPropagation();tcEraTap(er.dataset.era);return}
   var z=e.target.closest('.tc [data-tc="z"]');if(z){e.preventDefault();e.stopPropagation();var zf=function(x){var r=z.getBoundingClientRect();return(x-r.left)/r.width};tcZoomSet(zf(e.clientX));
     var zm=function(ev){tcZoomSet(zf(ev.clientX))},zu=function(){document.removeEventListener("pointermove",zm);document.removeEventListener("pointerup",zu);tcZoomRelease()};document.addEventListener("pointermove",zm);document.addEventListener("pointerup",zu);return}
   var t=e.target.closest('[data-tc="v"]');if(!t)return;e.preventDefault();e.stopPropagation();
@@ -129,6 +146,7 @@ ph.addEventListener("pointerdown",function(e){if(!ui.tc||!e.target.closest)retur
     up=function(ev){document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);if(drag)tcRelease();else tcTap(fr(ev.clientX))};
   document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up)},true);
 ph.addEventListener("keydown",function(e){var hb=e.target.closest&&e.target.closest('.tc [data-tc="hl"]');if(hb&&ui.tc&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();tcHlOpen(hb.dataset.hl);return}
+  var er=e.target.closest&&e.target.closest('.tc [data-tc="era"]');if(er&&ui.tc&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();tcEraTap(er.dataset.era);return}
   var z=e.target.closest&&e.target.closest('.tc [data-tc="z"]');if(z&&ui.tc){var zd={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(zd==null)return;e.preventDefault();e.stopPropagation();var Z0=timeState().zoom,H0=Z0&&hlOf(Z0.id);if(!H0)return;
     // the zoom's arrows step a whole stop (its moments are few)
     setZoom(Z0.id,Math.round(Z0.v)+zd,"visitor");var zk=ph.querySelector('.tc [data-tc="z"]');if(zk)zk.focus();return}
@@ -175,7 +193,12 @@ function tcZoomHtml(h,v){var st=h.zoom.stops,n=Math.max(1,st.length-1),za=zoomAt
       (sto?compHtml("chip",{label:TXT("tc_zoom_watch"),icon:"play",kind:"suggestion",attrs:' data-tc="zwatch" data-story="'+esc(sto)+'"'}):"")+'</div>'+
     (fun?"":'<div class="tc__zclock">'+tcClock(h,v)+'</div>')+
     compHtml("slider",{v:v/n,label:"",valueText:word,ticks:st.map(function(s,j){return{at:j/n,label:big||fun?"":L(s.at)}}),
-      aria:{min:1,max:st.length,now:Math.round((v+1)*100)/100,text:TXT("tc_zoom_aria")+", "+L(cur.day||T("",""))+", "+word+", "+(za.i+1)+" / "+st.length},attrs:' data-tc="z"'})+'</div>'}
+      aria:{min:1,max:st.length,now:Math.round((v+1)*100)/100,text:TXT("tc_zoom_aria")+", "+L(cur.day||T("",""))+", "+word+", "+(za.i+1)+" / "+st.length},attrs:' data-tc="z"'})+tcZoomPic(cur)+'</div>'}
+/* (Time, part 2) the zoom's own picture: a stop may name a picture of its own (a record: Le Bas's 1757 engravings at Noon and the day
+   after), shown under the zoom's ruler as a print with its caption and credit, beside the scene's still on the wall; a stop without one
+   shows none. Unity: TimeZoomStop.picture, a UI Toolkit image in TimeControlView's zoom box */
+function tcZoomPic(s){var r=s&&s.pic?mediaRec(s.pic):null;if(!r)return"";
+  return'<figure class="tc__zpic" data-zpic="'+esc(r.id)+'"><img src="'+esc(mediaUrl(r))+'" alt="'+esc(L(r.caption||T("","")))+'"><figcaption><b>'+esc(L(r.caption||T("","")))+'</b><span>'+esc(mediaCredit(r))+'</span></figcaption></figure>'}
 /* the lens between the highlight's band and the zoom ruler (a mini-map and its zoom): an outline from the band's ends to the zoom's box */
 function tcLens(el,id){var b=el.querySelector('.ts-slider__band[data-hl="'+id+'"]'),z=el.querySelector(".tc__zoom");if(!b||!z)return;var r0=el.getBoundingClientRect(),rb=b.getBoundingClientRect(),rz=z.getBoundingClientRect(),
     X=function(x){return Math.round((x-r0.left)*10)/10},Y=function(y){return Math.round((y-r0.top)*10)/10},pts=[[X(rb.left),Y(rb.bottom)],[X(rb.right),Y(rb.bottom)],[X(rz.right),Y(rz.top)],[X(rz.left),Y(rz.top)]];
@@ -260,7 +283,9 @@ function tmHighlights(a,ai){var b="D.wall.time.axes."+ai+".highlights",H=a.highl
             "The span its zoom ruler shows: a morning hour by hour, one day or several (here the morning of 1 November and the day after).")+
           row("Unit",pseg(hb+".zoom.unit",["hours","days"],["Hours","Days"]),"How its zoom ruler counts: hours (a morning) or days (a siege, a voyage).")+
           rowRo("Its stops",Z.stops.length?Z.stops.map(function(z){return L(z.at)+" "+L(z.name)+" (the still: "+z.still+")"}).join(" · "):"none yet: its band shows, its zoom opens when it has two",
-            "Each a moment of the zoom ruler, the scene's still it shows on the wall (the earthquake's Calm stills: before, cracks, river, ash) and its act. Their own pictures come with the Time round.")},4)}).join("")+
+            "Each a moment of the zoom ruler, the scene's still it shows on the wall (the earthquake's Calm stills: before, cracks, river, ash) and its act.")+
+          Z.stops.map(function(z,zi){return row(L(z.at)+" · its picture",psel(hb+".zoom.stops."+zi+".pic",[["","None (the scene's still only)"]].concat(mediaOpts(["picture"]))),
+            "A picture of this moment of its own, under the zoom's ruler with its caption and credit (an engraving, a document): "+(z.pic&&mediaRec(z.pic)?mediaRec(z.pic).name:"none")+". The wall keeps the scene's still.")}).join("")},4)}).join("")+
       row("Add",'<button class="ubtn sm" type="button" data-tmhadd="'+ai+'">+ Add a highlight</button>',"A new event on this axis at the stop the wall shows now ("+tmStopWords(a,a.stops[timeStop(a,timeState()[a.id])].id)+"): set its span, its name and its zoom above.")},3)}
 ed.addEventListener("input",function(e){var t=e.target.closest&&e.target.closest("[data-tmhword],[data-tmhspan],[data-tmhzoom]");if(!t)return;e.stopImmediatePropagation();
   var q=(t.dataset.tmhword||t.dataset.tmhspan||t.dataset.tmhzoom).split("|"),h=(D.wall.time.axes[+q[0]].highlights||[])[+q[1]];if(!h)return;
@@ -296,5 +321,8 @@ ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset
 /* an Undo that adds or takes away a stop: the wall stays on its stop (G.time holds stop ids, 80 → 100 %); the readers redraw at its new
    index (the control's ticks, the markers) */
 on("undo.applied",function(){if(!G.time)return;if(ui.tc)tcDraw();worldKick()});
-rowDemos(function(key){if(/^D\.wall\.time\.axes\.\d+\.highlights\./.test(key)||/^tx:tc_(zoom|hl)_/.test(key))return{wall:true,wait:0,act:function(){if(!ui.tc)tcShow({host:"menu"});var h=axisHighlights("years")[0];if(h&&!timeState().zoom)tcHlOpen(h.id)},ring:".tc"};
+rowDemos(function(key){var zs=/^D\.wall\.time\.axes\.\d+\.highlights\.(\d+)\.zoom\.stops\.(\d+)\./.exec(key);
+  // a zoom stop's own row: the zoom open at that stop (its picture under the ruler)
+  if(zs)return{wall:true,wait:0,act:function(){if(!ui.tc)tcShow({host:"menu"});var h=axisHighlights("years")[+zs[1]];if(!h)return;setTime("years",hlSpanV("years",h).v0,"editor");setZoom(h.id,+zs[2],"editor")},ring:".tc"};
+  if(/^D\.wall\.time\.axes\.\d+\.highlights\./.test(key)||/^tx:tc_(zoom|hl)_/.test(key))return{wall:true,wait:0,act:function(){if(!ui.tc)tcShow({host:"menu"});var h=axisHighlights("years")[0];if(h&&!timeState().zoom)tcHlOpen(h.id)},ring:".tc"};
   if(/^D\.wall\.time\./.test(key)||/^tx:tc_/.test(key))return{wall:true,wait:0,act:function(){if(!ui.tc)tcShow({host:"menu"})},ring:".tc"}});

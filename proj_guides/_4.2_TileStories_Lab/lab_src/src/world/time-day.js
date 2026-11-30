@@ -18,7 +18,7 @@
    (editor/looks.js: the looks in place, one look system with the wall's other looks) are its Editor.
    Unity PROPOSED: TimeDayDial (UI Toolkit: a VisualElement drawn by Painter2D, a RadialSlider), DayLookVolume (a URP Volume profile on
    the wall copy's material: a Shader Graph tint, a max() floor and an emissive mask), SolarRule, TimeOfferRule. */
-["tc_day_aria","tm_dial_line","tm_yawn","tm_offer_dusk","tm_offer_night","tm_offer_1nov","tm_offer_yes","pbar_hour","pbar_hour_here"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
+["tc_day_aria","tm_dial_line","tm_yawn","tm_offer_dusk","tm_offer_night","tm_offer_1nov","tm_offer_yes","pbar_hour","pbar_hour_here","tm_sunset","tm_open_until","tm_closed_now"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 var TD={said:{},drawn:null,offer:null,freeT0:0,patch:null};
 /* a natural pause before an offer (s of an idle main screen), the dial's size (wall-free units of its SVG) */
 var TD_RULES={pause_s:8,dial:48,ring:17};
@@ -127,8 +127,17 @@ function tdOfferDue(){var A=axisOf("day"),Sm=sgMem(),aud=audienceNow(),md=(LAB.g
 /* a natural pause: the main screen free (nothing playing, nothing open) for TD_RULES.pause_s, then the one pace's ambient slot */
 function tdOfferTick(){var free=typeof askFree==="function"&&askFree()&&!G.scene&&!G.story&&!ui.tc&&!TD.offer&&worldOn();if(!free){TD.freeT0=0;return}var now=performance.now();if(!TD.freeT0){TD.freeT0=now;return}
   if(now-TD.freeT0<TD_RULES.pause_s*1000)return;var o=tdOfferDue();if(!o||!sgPace("ambient").ok)return;tdOfferShow(o)}
+/* (Time, part 2) Lit like now's line under the real hour's offer (on the screen, not said): Expert today's sunset to the minute
+   (sunsetMin, the SolarRule), and the museum's hours (the Day axis's Opening hours): open until its closing time, or closed now and when
+   it opens; Fun none (its offer is the play's) */
+function tdOfferSub(o){if(o.kind!=="hour")return"";var aud=audienceNow();if(aud==="fun")return"";var d=tdNow(),A=axisOf("day")||{},H=A.hours,out=[];
+  if(aud==="expert"){var L0=SUN_RULES.lisbon,m=sunsetMin(d,L0[0],L0[1],tdLisbonOffset(d));if(m!=null)out.push(fmt(TXT("tm_sunset"),hhmm(m)))}
+  if(H&&H.open&&H.close){var now=(tdLisbonMin(d)),op=venueOpen(now,H);out.push(op?fmt(TXT("tm_open_until"),H.close):fmt(TXT("tm_closed_now"),H.open))}
+  return out.join(" · ")}
+/* the minute of the day in Lisbon (0-1439) */
+function tdLisbonMin(d){return((d.getUTCHours()+tdLisbonOffset(d))*60+d.getUTCMinutes()+1440)%1440}
 function tdOfferShow(o){var Sm=sgMem();(Sm.offered=Sm.offered||{})["tod:"+o.kind]=Date.now();sgPaced("ambient","shown");tdOfferHide();var line=TXT(o.line),w=document.createElement("div");TD.offer=o;
-  w.innerHTML=compHtml("message",{form:"toast",stack:true,text:line,role:"dialog",hook:"rt-offer td-offer",attrs:' aria-label="'+esc(line)+'" data-tdkind="'+o.kind+'"',
+  w.innerHTML=compHtml("message",{form:"toast",stack:true,text:line,sub:tdOfferSub(o),role:"dialog",hook:"rt-offer td-offer",attrs:' aria-label="'+esc(line)+'" data-tdkind="'+o.kind+'"',
     actions:[{label:TXT("tm_offer_yes"),kind:"main",size:"s",width:"full",attrs:' data-tdo="yes"'}],quiet:[{label:TXT("ws_not_now"),kind:"soft",size:"s",attrs:' data-tdo="no"'}]});
   var d=w.firstChild;ph.appendChild(d);placeStopUi(d);say(line,function(){},function(){});emit("tod.offered",o.kind,o.stop);
   clearTimeout(TD.offerT);TD.offerT=setTimeout(function(){if(TD.offer===o){tdOfferHide();sgPaced("ambient","ignored")}},OFFER_PACE.fold_s*1000)}
@@ -148,7 +157,13 @@ on("voice.lines",function(V){V.auds(function(a){if(a==="fun")V.add("world/time-d
 
 /* ----- Editor: Places › The wall › Time › The day (world/time-control.js draws the axis: each stop's look here, and Offer it at the real
    hour). The looks themselves are Library › 5.2 › Looks by kind › Time of day looks (editor/looks.js, in place) ----- */
-function tdAxisRows(a,b){return row("Offer it at the real hour",pseg(b+".realHour",["offer","off"],["Offer","Off"]),"Lit like now: when the visitor's own hour is dusk or night in Lisbon, the guide offers that look once a visit, at a natural pause (never automatic; the Lab clock in the preview bar, The hour, tries any hour). On 1 November (Test › Today is) Expert is offered the earthquake's morning instead, soberly.")}
+var TD_HOURS=[];for(var tdh=6;tdh<=23;tdh++)TD_HOURS.push([("0"+tdh).slice(-2)+":00",("0"+tdh).slice(-2)+":00"]);
+function tdAxisRows(a,b){var H=a.hours||{};return row("Opens",psel(b+".hours.open",[["","Not set"]].concat(TD_HOURS)),"The venue's opening hour (Lit like now: the offer's line says when it opens while it is closed). Now: "+(H.open||"not set")+".")+
+  row("Closes",psel(b+".hours.close",[["","Not set"]].concat(TD_HOURS)),"The venue's closing hour (the offer's line: open until then). Not set: the line leaves the hours out. Now: "+(H.close||"not set")+".")+
+  (D.wall.dateSounds||[]).map(function(x,i){return row(L(x.name)+" ("+x.md.split("-").reverse().join("/")+") · its sound",psel("D.wall.dateSounds."+i+".clip",[["","None"]].concat(D.media.filter(function(r){return r.kind==="sound"}).map(function(r){return["media:"+r.id,r.name]}))),
+    "The year's sounds: on this date (Test › Today is in the Lab) a bed over the whole wall under the sections' beds, its loudness the day's, quiet at Calm and under the guide's voice (Library sounds only: CC0 or public domain). Now: "+(mediaRec(x.clip)?mediaRec(x.clip).name:"none")+".")+
+    row(L(x.name)+" · its volume",pslider("D.wall.dateSounds."+i+".vol",0,100,5),"Its loudness (%).",true)}).join("")+
+  row("Offer it at the real hour",pseg(b+".realHour",["offer","off"],["Offer","Off"]),"Lit like now: when the visitor's own hour is dusk or night in Lisbon, the guide offers that look once a visit, at a natural pause (never automatic; the Lab clock in the preview bar, The hour, tries any hour). On 1 November (Test › Today is) Expert is offered the earthquake's morning instead, soberly.")}
 function tdStopRows(a,s,sb){var looks=effectNamesOf("time of day"),cur=s.look?dayLookOf(s.look):null;
   return row("Its look",psel(sb+".look",[["","As painted"]].concat(looks)),"The look the wall takes at this stop (Library › 5.2 › Looks by kind › Time of day looks): a grade on the wall's copy and its painted parts, never a darkened camera. Between two stops the looks blend. "+(cur?"Now: "+cur.name+".":"Now: as painted."))}
 /* (80 → 100 %) a time of day look's knob (Library › 5.2 › Looks by kind) shows on the wall at the stop that picks it, the time control open
@@ -159,4 +174,6 @@ function tdShowLook(id){var A=axisOf("day"),i=A?A.stops.map(function(s){return s
    at full strength, with its parts (glows, mist, stars, patch) */
 var TD_REF=[[244,240,228],[30,55,130],[190,150,80],[150,180,220],[70,100,150]];
 function tdFrame(){return effectNamesOf("time of day").map(function(n){var d=dayLookOf(n[0]);return n[0]+":"+TD_REF.map(function(p){return dayPixel(p,d,1).join(",")}).join("/")+"|"+[d.glows||0,d.mist||0,d.stars?1:0,d.patch?d.patch.media:""].join(",")}).join(";")}
+/* (Time, part 2) the venue's hours' rows: their demo the real hour's offer with its line (Lit like now) */
+rowDemos(function(key){if(/^D\.wall\.time\.axes\.\d+\.hours\./.test(key))return{wall:true,wait:0,act:function(){if(ui.tc)tcHide();tdOfferShow({kind:"hour",stop:"dusk",line:"tm_offer_dusk"})},ring:".td-offer"}});
 on("modelSig.sig",function(h){return sigWant(/D\.effects\.looks|D\.wall\.time\.axes\.\d+\.stops\.\d+\.look/)?h+"#tod:"+tdFrame():h});

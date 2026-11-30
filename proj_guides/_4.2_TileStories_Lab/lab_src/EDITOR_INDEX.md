@@ -1,7 +1,17 @@
-# The TileStories Editor index (version 2.31.0, edit in place, 2026-11-29)
+# The TileStories Editor index (version 2.32.0, edit in place, 2026-11-30)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.32.0** (2026-11-30) records round 80 → 100 % · Time, part 2 (calls 178, 208, 210, 211; `_4.11` §8.2). No node moved; rows
+are added on 3.1 › The wall's time and on a use's When:
+- **3.1 › The wall's time › an axis's Highlights › a highlight** gains, under Its stops, **one row a stop: "<its hour> · its picture"**
+  (None · a picture record): the zoom's own picture under its ruler (Le Bas's engravings at Noon and the day after). Data
+  `D.wall.time.axes[].highlights[].zoom.stops[].pic`. Unity `TimeZoomStop.picture`.
+- **3.1 › The wall's time › The day** gains **Opens** and **Closes** (the venue's hours, whole hours; Lit like now's line under the real
+  hour's offer) and **the year's sounds**: per marked date (13 June, Christmas) **its sound** (None · a sound record) and **its volume**.
+  Data `D.wall.time.axes[day].hours`, `D.wall.dateSounds`. Unity `DayAxis` hours, `SectionAudio`'s date bed.
+- **3.3.5 (and 3.1 On the wall) › a use's cue Time and date** gains **At a zoom's moment** (Any · each highlight's zoom stop) beside When.
 
 **Version 2.31.0** (2026-11-29) records round 80 → 100 % · The wall and Time (calls 178, 207, 208; `_4.11` §9 q9). One foldout moves
 into the list that holds its kind's siblings; rows are added on Marker Config › Markers, 3.1, 3.3.7, 3.3.8 and 5.2; no node moved:
@@ -84,8 +94,9 @@ from the painter's eye, calls 178 and 199). It adds parts on 3.1, 4.3, 1.3, 2.6,
 
 **Version 2.26.0** (2026-11-29) records round 80 % · Time (`_4.8`'s P10.T2 time in the card and P10.T3 the zoom into 1755 and the
 day, calls 178, 184 and 193). It adds parts on 3.1, 3.2, 3.3.7, 3.3.8, 4.3 and 5.2, plus the preview bar; no node moved:
-- **3.1 › The wall's time › The day** (the Day axis): **Offer it at the real hour** (Offer · Off); each stop's **Its look** (As
-  painted · Dawn · Dusk · Night). Unity PROPOSED `DayAxis`, `DayLook`.
+- **3.1 › The wall's time › The day** (the Day axis): **Opens**, **Closes** (the venue's hours), the year's sounds (each marked date's
+  **its sound** and **its volume**), **Offer it at the real hour** (Offer · Off); each stop's **Its look** (As painted · Dawn · Dusk ·
+  Night). Unity PROPOSED `DayAxis`, `DayLook`.
 - **3.1 › The wall's time › a highlight:** its zoom stops gain **an hour** and **a life** (after the first, the city holds still and
   the beds go silent). Its telling (J3, "The morning of 1 November") is reached from the zoom, read only for now.
 - **3.2 › a section › Its sound:** gains **When** (Always · By day · At night).
@@ -137,7 +148,7 @@ with parts added on 3.1, 3.3.1, 3.3.2 and 5.2, and no node moved:
   handle on the wall); the passive fit line ("Median 31 m · 90 % under 48 m · worst: …"). A new fit re-bakes the map layers in one
   Undo step. The 3.1 TODO now reads "Tracking: map, reference photo, QR code, fine-lock photos".
 - **3.1 › Time › an axis's Highlights** (call 184 c): each highlight has its name, Fun's words, its span, its zoom (from, to, Hours ·
-  Days) and its stops; ▶ opens its zoom ruler; + Add a highlight. Drawn in the accent token `--ts-time-highlight`.
+  Days) and its stops, each stop's **its picture**; ▶ opens its zoom ruler; + Add a highlight. Drawn in the accent token `--ts-time-highlight`.
 - **3.1 › On the wall:** three map uses (Today's streets, Today's shore, Where they stand today), cue Button, counted alone as one
   group in the wall's budget.
 - **3.3.1 › Today › Where it stands today** (`poi.today` is a record: `at`, `state` Standing · In part · Gone, `from` wikidata · osm ·
@@ -157,7 +168,7 @@ and When rows added on 3.3.1, 3.3.5, 3.3.7 and 5.1, and no node moved:
 - **2.4 Markers › Through time** (new part `mk:time`, one mode per wall): Before it was built (Hide · Ghost · Always shown); Once it is
   gone (Hollow · Faded).
 - **3.3.1 › Lost in** (beside Built; proposed from the scene's year when Today is Gone), with a read-only presence line.
-- **3.3.5 (and 3.1 On the wall) › a use's cue Time and date › When** (from, to).
+- **3.3.5 (and 3.1 On the wall) › a use's cue Time and date › When** (from, to) and **At a zoom's moment** (a highlight's zoom stop).
 - **3.3.7 › a block's and a story row's When** (beside Shown and Topics; proposed from the years in its words).
 - **5.1 All media › a record › Depicts** (the year or span the picture shows; proposed from its caption, name or credit). The build
   checks that nothing depicting before 1800 is labelled "Today".

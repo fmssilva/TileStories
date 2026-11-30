@@ -27,8 +27,13 @@
 .tc__guide img{width:100%;height:100%;object-fit:contain}
 .tc--fun .ts-slider__track{margin-top:var(--ts-space-5)}
 .tc--fun .ts-slider--ticks .ts-slider__track{margin-bottom:calc(var(--ts-space-6) + var(--ts-space-4))}
-/* Expert's eras above the track: room for them */
-.tc--eras .ts-slider__track{margin-top:var(--ts-space-4)}
+/* Expert's eras above the track (Time, part 2): their own row over the highlights' names (a name never covers an era), the track's
+   top margin the era's height and the gap; a tapped era pressed, its full title under the ruler */
+.tc--eras .ts-slider__era{bottom:calc(100% + var(--ts-space-2));cursor:pointer}
+.tc--eras .ts-slider__track{margin-top:calc(var(--ts-size-eyebrow) * 1.2 + var(--ts-space-1) + var(--ts-space-2) + var(--ts-line-width))}
+.tc .ts-slider__era[aria-pressed="true"]{border-color:var(--ts-ink-2);background:var(--ts-surface)}
+.tc .ts-slider__era[aria-pressed="true"] em{color:var(--ts-ink)}
+.tc__era{margin:0;font:600 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
 /* text L: the stop's name larger and free to wrap, the ticks as dots (no words under them) */
 .tc--big .ts-slider__value{font-size:var(--ts-size-heading);white-space:normal}
 .tc--big .ts-slider--ticks .ts-slider__track{margin-bottom:0}
@@ -44,6 +49,13 @@
 .tc__zday{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);text-transform:uppercase;color:var(--ts-time-highlight-text)}
 .tc__zoom .ts-slider{padding:0 var(--ts-space-2)}
 .tc__zoom .ts-slider__value{font:700 var(--ts-size-body)/1.25 var(--ts-font-display);color:var(--ts-ink)}
+/* (Time, part 2) the zoom's own picture: a print under its ruler, its caption and credit beside it */
+.tc__zpic{display:flex;align-items:center;gap:var(--ts-space-2);margin:0}
+.tc__zpic img{flex:none;width:calc(var(--ts-touch-target) * 2.4);aspect-ratio:3 / 2;object-fit:cover;border-radius:var(--ts-radius-s);box-shadow:0 0 0 var(--ts-line-width) var(--ts-line)}
+.tc__zpic figcaption{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0;font:400 var(--ts-size-caption)/1.25 var(--ts-font-body);color:var(--ts-ink-2)}
+.tc__zpic figcaption b{font-weight:600;color:var(--ts-ink)}
+.tc--big .tc__zpic{flex-direction:column;align-items:stretch}
+.tc--big .tc__zpic img{width:100%}
 .tc--big .tc__zoom .ts-slider__value{font-size:var(--ts-size-lede);white-space:normal}
 /* the lens: the band's ends joined to the zoom's box (a mini-map and its zoom) */
 .tc__lens{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}

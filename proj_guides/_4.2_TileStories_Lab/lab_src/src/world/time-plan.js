@@ -67,8 +67,8 @@ D.wall.time={axes:[
        {id:"z_morning",at:T("09:30","09:30"),day:T("1 November 1755","1 de novembro de 1755"),name:T("All Saints' morning","Manhã de Todos os Santos"),fun:T("A quiet morning","Uma manhã calma"),still:"before",act:"c1700",h:9.5,life:"on"},
        {id:"z_shock",at:T("09:40","09:40"),day:T("1 November 1755","1 de novembro de 1755"),name:T("The ground shakes","A terra treme"),fun:T("The big shake!","O grande abanão!"),still:"cracks",act:"quake",h:9.667},
        {id:"z_wave",at:T("10:20","10:20"),day:T("1 November 1755","1 de novembro de 1755"),name:T("The river draws back, then rises","O rio recua e depois sobe"),fun:T("The river jumps up","O rio salta"),still:"river",act:"quake",h:10.333},
-       {id:"z_fire",at:T("Noon","Meio-dia"),day:T("1 November 1755","1 de novembro de 1755"),name:T("Fires spread through the city","Os incêndios espalham-se pela cidade"),fun:T("Fires everywhere","Fogo por todo o lado"),still:"ash",act:"quake",h:12},
-       {id:"z_after",at:T("2 Nov","2 nov."),day:T("2 November 1755","2 de novembro de 1755"),name:T("The day after","O dia seguinte"),fun:T("The next day","No dia a seguir"),still:"ash",act:"quake",h:33}]},
+       {id:"z_fire",at:T("Noon","Meio-dia"),day:T("1 November 1755","1 de novembro de 1755"),name:T("Fires spread through the city","Os incêndios espalham-se pela cidade"),fun:T("Fires everywhere","Fogo por todo o lado"),still:"ash",act:"quake",h:12,pic:"media:lebas_patriarchal_tower"},
+       {id:"z_after",at:T("2 Nov","2 nov."),day:T("2 November 1755","2 de novembro de 1755"),name:T("The day after","O dia seguinte"),fun:T("The next day","No dia a seguir"),still:"ash",act:"quake",h:33,pic:"media:lebas_patriarchal_square"}]},
      /* round Time 80 % (J3): the zoom told as a story, "The morning of 1 November" (world/story-plan.js storyOf("zoom:hl_quake")): History,
         How sure medium (the hours vary between the sources: "about"), Solemn (no music, the scene's quiet at its end, never playful);
         its beats the zoom's stops; offered in the zoom (Watch the morning) for Expert at Classic and Deep, never Fun, never Quick */
@@ -96,6 +96,9 @@ D.wall.time={axes:[
    /* the visitor's real hour as an offer (A4, Places › The wall › Time › The day › Offer it at the real hour): on (offered once a visit,
       at the one pace) or off */
    realHour:"offer",
+   /* (Time, part 2) the venue's opening hours (the Museu Nacional do Azulejo, Tuesday to Sunday 10:00-18:00): Lit like now's line says
+      open until 18:00, or closed now and when it opens (Places › The wall › Time › The day › Opens, Closes) */
+   hours:{open:"10:00",close:"18:00"},
    /* call 196 (3): the day is a circle: night leads on to dawn (a drag past night carries on, a tap glides forward round the clock) */
    cyclic:true}],
   /* the proposals the author hid (Automatic › Hide), by their id */
@@ -384,6 +387,14 @@ function sunPhase(date,lat,lon){var r=Math.PI/180,d=date.getTime()/864e5-10957.5
     ra=Math.atan2(Math.cos(e)*Math.sin(Lr),Math.cos(Lr))/r,dec=Math.asin(Math.sin(e)*Math.sin(Lr)),gmst=((18.697374558+24.06570982441908*d)%24+24)%24,ha=((gmst*15+lon-ra)%360+540)%360-180,
     el=Math.asin(Math.sin(lat*r)*Math.sin(dec)+Math.cos(lat*r)*Math.cos(dec)*Math.cos(ha*r))/r,R=SUN_RULES;
   return{elev:Math.round(el*10)/10,morning:ha<0,phase:el>=R.day_deg?"day":el<R.night_deg?"night":ha<0?"dawn":"dusk"}}
+/* (Time, part 2, Lit like now) today's sunset in minutes of the local day (the sun's centre 0.833° under the horizon, the almanac's
+   sunset), searched minute by minute from noon; off the local offset from UTC in hours; null when the sun does not set (never here) */
+function sunsetMin(date,lat,lon,off){var base=Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate())-(off||0)*3600000;
+  for(var m=12*60;m<23*60+59;m++){var p=sunPhase(new Date(base+m*60000),lat,lon);if(!p.morning&&p.elev<-0.833)return m}return null}
+/* minutes of the day as 17:23 */
+function hhmm(m){m=((Math.round(m)%1440)+1440)%1440;return("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)}
+/* the venue open at a minute of the day (its Opening hours {open, close}: "10:00", "18:00") */
+function venueOpen(min,H){var t=function(s){var q=/^(\d{1,2}):(\d{2})$/.exec(String(s||""));return q?+q[1]*60+ +q[2]:null},a=t(H&&H.open),b=t(H&&H.close);return a!=null&&b!=null&&min>=a&&min<b}
 /* the Day axis's stop for a phase of the sun */
 function dayStopOfPhase(ph){return{dawn:"dawn",day:"morning",dusk:"dusk",night:"night"}[ph]||"morning"}
 
