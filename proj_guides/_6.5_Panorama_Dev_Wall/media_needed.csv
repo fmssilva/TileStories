@@ -1,0 +1,62 @@
+﻿media_id;kind;used_by;lab_path (under proj_guides/_4.2_TileStories_Lab/);bytes;status
+paco_hero;picture;Header (hero) · story r11 (video poster);lab_src/assets/paco_hero.jpg;48698;copy as is
+paco_gallery_1;picture;Gallery · story r10;lab_src/assets/paco_gallery_1.jpg;52533;copy as is
+paco_gallery_2;picture;Header image_2 · Gallery · story r10;lab_src/assets/paco_gallery_2.jpg;112843;copy as is
+paco_gallery_3;picture;Story block picture · story r1, r10 · Gallery;lab_src/assets/paco_gallery_3.jpg;125714;copy as is
+paco_before_1755;picture;Header then · Before/After · story r6 · Gallery;lab_src/assets/paco_before_1755.jpg;87337;copy as is
+h7_act4_today;picture;Before/After · story r6;hero/H7/act4_today_halun_9656.jpg;626913;copy as is (draft until approved)
+azulejo_arch;model;3D Model block · On the wall rp1;lab_src/assets/media/azulejo_arch.glb;15476;copy as is
+azulejo_arch_still;picture;the 3D model's still;lab_src/assets/azulejo_arch_still.png;30096;copy as is
+tiled_room_360;panorama;360 Panorama block;lab_src/assets/media/tiled_room_360.jpg;289114;copy as is
+h3_palace_layers;layers;On the wall rp4;hero/H3/ (layer_0_sky.png, layer_1_far_city.png, layer_2_palace.png, layer_3_quay.png, grout_overlay.png);4544993;REMAKE on zone 1 (fitted to another stretch of the panel)
+h4_quay_living;video;On the wall rp3;hero/H4/quay_living_draft_stacked.mp4;478271;REMAKE on zone 1 (fitted to another stretch of the panel)
+h4_quay_still;picture;rp3's still;hero/H4/quay_living_draft_first.png;967014;REMAKE on zone 1 (fitted to another stretch of the panel)
+h6_palace_colour;picture;On the wall rp6;hero/H6/takes/colour_take2.jpg;1063362;REMAKE on zone 1 (fitted to another stretch of the panel)
+voice:g0:en|expert;voice;tour step g0;voicebench/out/azure-ryan-duarte/5bd0368a.mp3;;rendered (Ryan / Duarte)
+voice:g0:en|fun;voice;tour step g0;voicebench/out/azure-ryan-duarte/97798edb.mp3;;rendered (Ryan / Duarte)
+voice:g0:pt|expert;voice;tour step g0;voicebench/out/azure-ryan-duarte/f241e56c.mp3;;rendered (Ryan / Duarte)
+voice:g0:pt|fun;voice;tour step g0;voicebench/out/azure-ryan-duarte/aa9c1f4e.mp3;;rendered (Ryan / Duarte)
+voice:g1:en|expert;voice;tour step g1;voicebench/out/azure-ryan-duarte/35125365.mp3;;rendered (Ryan / Duarte)
+voice:g1:en|fun;voice;tour step g1;voicebench/out/azure-ryan-duarte/35125365.mp3;;rendered (Ryan / Duarte)
+voice:g1:pt|expert;voice;tour step g1;voicebench/out/azure-ryan-duarte/f96524d7.mp3;;rendered (Ryan / Duarte)
+voice:g1:pt|fun;voice;tour step g1;voicebench/out/azure-ryan-duarte/f96524d7.mp3;;rendered (Ryan / Duarte)
+voice:g2:en|expert;voice;tour step g2;voicebench/out/azure-ryan-duarte/d0d47e4b.mp3;;rendered (Ryan / Duarte)
+voice:g2:en|fun;voice;tour step g2;voicebench/out/azure-ryan-duarte/d0d47e4b.mp3;;rendered (Ryan / Duarte)
+voice:g2:pt|expert;voice;tour step g2;voicebench/out/azure-ryan-duarte/745b92a1.mp3;;rendered (Ryan / Duarte)
+voice:g2:pt|fun;voice;tour step g2;voicebench/out/azure-ryan-duarte/745b92a1.mp3;;rendered (Ryan / Duarte)
+voice:g3:en|expert;voice;tour step g3;NOT RENDERED;;render
+voice:g3:en|fun;voice;tour step g3;NOT RENDERED;;render
+voice:g3:pt|expert;voice;tour step g3;NOT RENDERED;;render
+voice:g3:pt|fun;voice;tour step g3;NOT RENDERED;;render
+voice:g4:en|expert;voice;tour step g4;voicebench/out/azure-ryan-duarte/196c8c19.mp3;;rendered (Ryan / Duarte)
+voice:g4:en|fun;voice;tour step g4;voicebench/out/azure-ryan-duarte/c653042f.mp3;;rendered (Ryan / Duarte)
+voice:g4:pt|expert;voice;tour step g4;voicebench/out/azure-ryan-duarte/aa12a1c3.mp3;;rendered (Ryan / Duarte)
+voice:g4:pt|fun;voice;tour step g4;voicebench/out/azure-ryan-duarte/2ec6e695.mp3;;rendered (Ryan / Duarte)
+voice:g5:en|expert;voice;tour step g5;voicebench/out/azure-ryan-duarte/65d465c0.mp3;;rendered (Ryan / Duarte)
+voice:g5:en|fun;voice;tour step g5;voicebench/out/azure-ryan-duarte/65d465c0.mp3;;rendered (Ryan / Duarte)
+voice:g5:pt|expert;voice;tour step g5;voicebench/out/azure-ryan-duarte/0de43bf9.mp3;;rendered (Ryan / Duarte)
+voice:g5:pt|fun;voice;tour step g5;voicebench/out/azure-ryan-duarte/0de43bf9.mp3;;rendered (Ryan / Duarte)
+voice:g6:en|expert;voice;tour step g6;voicebench/out/azure-ryan-duarte/a50ac86e.mp3;;rendered (Ryan / Duarte)
+voice:g6:en|fun;voice;tour step g6;voicebench/out/azure-ryan-duarte/a50ac86e.mp3;;rendered (Ryan / Duarte)
+voice:g6:pt|expert;voice;tour step g6;voicebench/out/azure-ryan-duarte/b78b555e.mp3;;rendered (Ryan / Duarte)
+voice:g6:pt|fun;voice;tour step g6;voicebench/out/azure-ryan-duarte/b78b555e.mp3;;rendered (Ryan / Duarte)
+voice:g7:en|expert;voice;tour step g7;voicebench/out/azure-ryan-duarte/3f066bd1.mp3;;rendered (Ryan / Duarte)
+voice:g7:en|fun;voice;tour step g7;voicebench/out/azure-ryan-duarte/3f066bd1.mp3;;rendered (Ryan / Duarte)
+voice:g7:pt|expert;voice;tour step g7;voicebench/out/azure-ryan-duarte/66472e6e.mp3;;rendered (Ryan / Duarte)
+voice:g7:pt|fun;voice;tour step g7;voicebench/out/azure-ryan-duarte/66472e6e.mp3;;rendered (Ryan / Duarte)
+voice:g7x:en|expert;voice;tour step g7x;voicebench/out/azure-ryan-duarte/ebbc0fe8.mp3;;rendered (Ryan / Duarte)
+voice:g7x:en|fun;voice;tour step g7x;voicebench/out/azure-ryan-duarte/ebbc0fe8.mp3;;rendered (Ryan / Duarte)
+voice:g7x:pt|expert;voice;tour step g7x;voicebench/out/azure-ryan-duarte/3081d92e.mp3;;rendered (Ryan / Duarte)
+voice:g7x:pt|fun;voice;tour step g7x;voicebench/out/azure-ryan-duarte/3081d92e.mp3;;rendered (Ryan / Duarte)
+voice:g8:en|expert;voice;tour step g8;voicebench/out/azure-ryan-duarte/46c1d0eb.mp3;;rendered (Ryan / Duarte)
+voice:g8:en|fun;voice;tour step g8;voicebench/out/azure-ryan-duarte/46c1d0eb.mp3;;rendered (Ryan / Duarte)
+voice:g8:pt|expert;voice;tour step g8;voicebench/out/azure-ryan-duarte/51056ff9.mp3;;rendered (Ryan / Duarte)
+voice:g8:pt|fun;voice;tour step g8;voicebench/out/azure-ryan-duarte/51056ff9.mp3;;rendered (Ryan / Duarte)
+voice:g9:en|expert;voice;tour step g9;voicebench/out/azure-ryan-duarte/f3e4b6ce.mp3;;rendered (Ryan / Duarte)
+voice:g9:en|fun;voice;tour step g9;voicebench/out/azure-ryan-duarte/f3e4b6ce.mp3;;rendered (Ryan / Duarte)
+voice:g9:pt|expert;voice;tour step g9;voicebench/out/azure-ryan-duarte/bdc361db.mp3;;rendered (Ryan / Duarte)
+voice:g9:pt|fun;voice;tour step g9;voicebench/out/azure-ryan-duarte/bdc361db.mp3;;rendered (Ryan / Duarte)
+voice:g10:en|expert;voice;tour step g10;voicebench/out/azure-ryan-duarte/20b26c5c.mp3;;rendered (Ryan / Duarte)
+voice:g10:en|fun;voice;tour step g10;voicebench/out/azure-ryan-duarte/20b26c5c.mp3;;rendered (Ryan / Duarte)
+voice:g10:pt|expert;voice;tour step g10;voicebench/out/azure-ryan-duarte/66f79e6f.mp3;;rendered (Ryan / Duarte)
+voice:g10:pt|fun;voice;tour step g10;voicebench/out/azure-ryan-duarte/66f79e6f.mp3;;rendered (Ryan / Duarte)

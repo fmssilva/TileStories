@@ -1,0 +1,44 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "torre_de_belem",
+  "category": "military",
+  "hierarchy_level_key": "level_1",
+  "name": "Torre de S. Vicente (ou de Belém)",
+  "note": "Dev wall · section belem (print zone 2) · source CSV id 112 · section-local cm: centre 137, 82; box x 114.1-159.9, y 65-99",
+  "position": {
+    "x": 349.2,
+    "y": 82.0
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 326.3,
+          "y": 65.0
+        },
+        {
+          "x": 372.1,
+          "y": 65.0
+        },
+        {
+          "x": 372.1,
+          "y": 99.0
+        },
+        {
+          "x": 326.3,
+          "y": 99.0
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "Belém Tower (St Vincent's Tower)"
+  ],
+  "soon": true
+}

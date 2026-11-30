@@ -1,0 +1,44 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "terreiro_do_trigo",
+  "category": "squares_landscape",
+  "hierarchy_level_key": "level_2",
+  "name": "Terreiro do Trigo",
+  "note": "Dev wall · section comercio_castelo_alfama (print zone 1) · source CSV id 127 · section-local cm: centre 306.7, 63.7; box x 293.9-319.6, y 60.4-67",
+  "position": {
+    "x": 2014.4,
+    "y": 63.7
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 2001.6,
+          "y": 60.4
+        },
+        {
+          "x": 2027.3,
+          "y": 60.4
+        },
+        {
+          "x": 2027.3,
+          "y": 67.0
+        },
+        {
+          "x": 2001.6,
+          "y": 67.0
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "Wheat Yard (Terreiro do Trigo)"
+  ],
+  "soon": true
+}

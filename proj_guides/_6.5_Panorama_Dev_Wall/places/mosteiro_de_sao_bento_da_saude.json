@@ -1,0 +1,44 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "mosteiro_de_sao_bento_da_saude",
+  "category": "religious",
+  "hierarchy_level_key": "level_1",
+  "name": "Mosteiro de São Bento da Saúde",
+  "note": "Dev wall · section santos_madragoa_cotovia (print zone 3) · source CSV id 66 · section-local cm: centre 60.8, 54.7; box x 46.1-75.5, y 44.4-65",
+  "position": {
+    "x": 1063.8,
+    "y": 54.7
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1049.1,
+          "y": 44.4
+        },
+        {
+          "x": 1078.5,
+          "y": 44.4
+        },
+        {
+          "x": 1078.5,
+          "y": 65.0
+        },
+        {
+          "x": 1049.1,
+          "y": 65.0
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "São Bento da Saúde Monastery"
+  ],
+  "soon": true
+}

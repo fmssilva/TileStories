@@ -1,0 +1,44 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "mosteiro_dos_jeronimos",
+  "category": "religious",
+  "hierarchy_level_key": "level_1",
+  "name": "Mosteiro de Santa Maria de Belém (Jerónimos)",
+  "note": "Dev wall · section belem (print zone 2) · source CSV id 62 · section-local cm: centre 249.9, 45.2; box x 226.5-273.2, y 38.6-51.9",
+  "position": {
+    "x": 462.1,
+    "y": 45.2
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 438.7,
+          "y": 38.6
+        },
+        {
+          "x": 485.4,
+          "y": 38.6
+        },
+        {
+          "x": 485.4,
+          "y": 51.9
+        },
+        {
+          "x": 438.7,
+          "y": 51.9
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "Jerónimos Monastery (St Mary of Belém)"
+  ],
+  "soon": true
+}

@@ -1,0 +1,191 @@
+{
+  "format": "wall",
+  "version": 1,
+  "faces": [
+    {
+      "frame": {
+        "local_to_panel": "panel_x = panel_x0_cm + x; panel_y = y",
+        "origin": "the print's top-left corner (the panel's top edge)",
+        "panel_x0_cm": 1707.7,
+        "x": "right, cm",
+        "y": "down, cm"
+      },
+      "h_cm": 114.0,
+      "id": "print_zone_1",
+      "name": [
+        {
+          "key": "en",
+          "value": "Praça do Comércio, the Castle and Alfama"
+        },
+        {
+          "key": "pt",
+          "value": "Praça do Comércio, Castelo e Alfama"
+        }
+      ],
+      "on_the_u": {
+        "face_of_u": null,
+        "note": "Where this stretch sits on the museum's 22 m U (which face, its corner distances) is not known yet: measured at the museum (M3's 22 m fixture). On the dev wall it is a flat print.",
+        "status": "unknown"
+      },
+      "print": {
+        "offset_in_crop_cm": 10.0,
+        "pdf": "TileStories_v3_Zona1_A3_36folhas.pdf",
+        "ruler_row": 3,
+        "sheets": "4 rows x 9 columns of 40 x 28.5 cm"
+      },
+      "section": "comercio_castelo_alfama",
+      "source": {
+        "crop": "tilestories_v3_zona1_x1580-2040cm_px36213-46756.png",
+        "crop_strip_px0": 36213,
+        "strip_x_cm": [
+          1589.74,
+          1939.72
+        ]
+      },
+      "w_cm": 360.0
+    },
+    {
+      "frame": {
+        "local_to_panel": "panel_x = panel_x0_cm + x; panel_y = y",
+        "origin": "the print's top-left corner (the panel's top edge)",
+        "panel_x0_cm": 212.2,
+        "x": "right, cm",
+        "y": "down, cm"
+      },
+      "h_cm": 114.0,
+      "id": "print_zone_2",
+      "name": [
+        {
+          "key": "en",
+          "value": "Belém"
+        },
+        {
+          "key": "pt",
+          "value": "Belém"
+        }
+      ],
+      "on_the_u": {
+        "face_of_u": null,
+        "note": "Where this stretch sits on the museum's 22 m U (which face, its corner distances) is not known yet: measured at the museum (M3's 22 m fixture). On the dev wall it is a flat print.",
+        "status": "unknown"
+      },
+      "print": {
+        "offset_in_crop_cm": 20.0,
+        "pdf": "TileStories_v3_Zona2_A3_28folhas.pdf",
+        "ruler_row": 3,
+        "sheets": "4 rows x 7 columns of 40 x 28.5 cm"
+      },
+      "section": "belem",
+      "source": {
+        "crop": "tilestories_v3_zona2_x170-550cm_px3896-12606.png",
+        "crop_strip_px0": 3896,
+        "strip_x_cm": [
+          187.61,
+          440.21
+        ]
+      },
+      "w_cm": 280.0
+    },
+    {
+      "frame": {
+        "local_to_panel": "panel_x = panel_x0_cm + x; panel_y = y",
+        "origin": "the print's top-left corner (the panel's top edge)",
+        "panel_x0_cm": 1003.0,
+        "x": "right, cm",
+        "y": "down, cm"
+      },
+      "h_cm": 114.0,
+      "id": "print_zone_3",
+      "name": [
+        {
+          "key": "en",
+          "value": "Santos, Madragoa and Cotovia"
+        },
+        {
+          "key": "pt",
+          "value": "Santos, Madragoa e Cotovia"
+        }
+      ],
+      "on_the_u": {
+        "face_of_u": null,
+        "note": "Where this stretch sits on the museum's 22 m U (which face, its corner distances) is not known yet: measured at the museum (M3's 22 m fixture). On the dev wall it is a flat print.",
+        "status": "unknown"
+      },
+      "print": {
+        "offset_in_crop_cm": 66.0,
+        "pdf": "TileStories_v3_Zona3_A3_32folhas.pdf",
+        "ruler_row": 3,
+        "sheets": "4 rows x 8 columns of 40 x 28.5 cm"
+      },
+      "section": "santos_madragoa_cotovia",
+      "source": {
+        "crop": "tilestories_v3_zona3_x850-1280cm_px19482-29337.png",
+        "crop_strip_px0": 19482,
+        "strip_x_cm": [
+          912.43,
+          1217.2
+        ]
+      },
+      "w_cm": 320.0
+    }
+  ],
+  "languages": [
+    "en",
+    "pt"
+  ],
+  "name": [
+    {
+      "key": "en",
+      "value": "The Great Panorama of Lisbon"
+    },
+    {
+      "key": "pt",
+      "value": "Grande Panorama de Lisboa"
+    }
+  ],
+  "place_order": [
+    "convento_de_sao_jose_de_ribamar",
+    "ponte_do_ribeiro_de_alges",
+    "torre_de_belem",
+    "quinta_do_duque_de_cadaval",
+    "convento_do_bom_sucesso",
+    "mosteiro_dos_jeronimos",
+    "palacio_dos_duques_de_aveiro",
+    "mosteiro_de_sao_bento_da_saude",
+    "noviciado_da_cotovia",
+    "baluarte_da_porta_do_po",
+    "casas_de_salvador_correia_de_sa",
+    "armazens_da_companhia_geral_do_comercio",
+    "palacio_dos_sousa_calhariz",
+    "paco_da_ribeira",
+    "forte_de_sao_joao",
+    "chafariz_de_apolo",
+    "tribunal_da_vedoria",
+    "castelo_de_sao_jorge",
+    "se_de_lisboa",
+    "terreiro_do_trigo",
+    "alfandega_das_sete_casas"
+  ],
+  "plane": {
+    "cm_per_unit": 1.0,
+    "h": 114.0,
+    "w": 2393.4
+  },
+  "sections_count": 3,
+  "tracking": {
+    "immersal_map_ids": [],
+    "reference_photos": [
+      "zones/zone_1_places.jpg (preview); full size: tools/make_zone_images.py -> zone_1.png",
+      "zones/zone_2_places.jpg (preview); full size: tools/make_zone_images.py -> zone_2.png",
+      "zones/zone_3_places.jpg (preview); full size: tools/make_zone_images.py -> zone_3.png"
+    ],
+    "status": "no maps yet: one map per printed zone recommended (README)"
+  },
+  "wall_id": "panorama",
+  "wall_name": "Grande Panorama de Lisboa",
+  "zone_order": [
+    "belem",
+    "santos_madragoa_cotovia",
+    "comercio_castelo_alfama"
+  ]
+}

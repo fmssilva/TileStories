@@ -1,0 +1,44 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "castelo_de_sao_jorge",
+  "category": "military",
+  "hierarchy_level_key": "level_1",
+  "name": "Castelo de S. Jorge e Paço da Alcáçova",
+  "note": "Dev wall · section comercio_castelo_alfama (print zone 1) · source CSV id 104 · section-local cm: centre 241.1, 6.2; box x 220-262.1, y 0-12.4",
+  "position": {
+    "x": 1948.8,
+    "y": 6.2
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1927.7,
+          "y": 0.0
+        },
+        {
+          "x": 1969.8,
+          "y": 0.0
+        },
+        {
+          "x": 1969.8,
+          "y": 12.4
+        },
+        {
+          "x": 1927.7,
+          "y": 12.4
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "São Jorge Castle and the Alcáçova Palace"
+  ],
+  "soon": true
+}

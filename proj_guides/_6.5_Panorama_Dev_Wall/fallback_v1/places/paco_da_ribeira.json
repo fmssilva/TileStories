@@ -1,0 +1,2734 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "paco_da_ribeira",
+  "also": [
+    "economic"
+  ],
+  "badge_category": "destroyed",
+  "built": [
+    "1500",
+    "1580"
+  ],
+  "card": {
+    "blocks": [
+      {
+        "fields": [
+          {
+            "key": "eyebrow",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Lisbon · c. 1500 to 1755"
+              },
+              {
+                "lang": "pt",
+                "value": "Lisboa · c. 1500 a 1755"
+              }
+            ]
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The Ribeira Palace"
+              },
+              {
+                "lang": "pt",
+                "value": "O Paço da Ribeira"
+              }
+            ]
+          },
+          {
+            "asset": "media:paco_hero",
+            "key": "image"
+          },
+          {
+            "asset": "media:paco_gallery_2",
+            "key": "image_2"
+          },
+          {
+            "asset": "media:paco_before_1755",
+            "key": "image_then"
+          },
+          {
+            "key": "focus_x",
+            "number": 50.0
+          },
+          {
+            "key": "focus_y",
+            "number": 50.0
+          }
+        ],
+        "key": "block_1",
+        "kind": "header",
+        "variant": "image_parallax"
+      },
+      {
+        "fields": [
+          {
+            "key": "show_category",
+            "value": "category"
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Royal home for"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Casa real durante"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "About 250 years"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Cerca de 250 anos"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Lost"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Perdido"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1 November 1755"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1 de novembro de 1755"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "facts"
+          }
+        ],
+        "key": "block_2",
+        "kind": "quick_facts",
+        "variant": "grid_hairline"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "time",
+                    "value": "0:00"
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The river palace"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O palácio do rio"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "time",
+                    "value": "1:20"
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The opera"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A ópera"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "time",
+                    "value": "2:30"
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1755"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1755"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "chapters"
+          }
+        ],
+        "key": "block_3",
+        "kind": "audio_guide",
+        "variant": "player"
+      },
+      {
+        "fields": [
+          {
+            "key": "text",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The palace had its own opera house, opened in March 1755."
+              },
+              {
+                "lang": "pt",
+                "value": "O palácio tinha a sua própria ópera, inaugurada em março de 1755."
+              }
+            ]
+          },
+          {
+            "key": "back",
+            "text": [
+              {
+                "lang": "en",
+                "value": "It stood for only seven months."
+              },
+              {
+                "lang": "pt",
+                "value": "Durou apenas sete meses."
+              }
+            ]
+          }
+        ],
+        "key": "block_4",
+        "kind": "inline",
+        "variant": "pt6"
+      },
+      {
+        "fields": [
+          {
+            "asset": "media:paco_gallery_3",
+            "key": "picture"
+          },
+          {
+            "key": "story_kind",
+            "value": "history"
+          },
+          {
+            "key": "sure",
+            "value": "high"
+          },
+          {
+            "key": "teller",
+            "value": "guide"
+          },
+          {
+            "key": "hook",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Why would a king leave his castle on the hill to live by the docks?"
+              },
+              {
+                "lang": "pt",
+                "value": "Porque deixaria um rei o seu castelo no monte para viver junto às docas?"
+              }
+            ]
+          },
+          {
+            "key": "end_kind",
+            "value": "none"
+          },
+          {
+            "key": "end_look",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Look up: the palace is still there in the tiles, by the river."
+              },
+              {
+                "lang": "pt",
+                "value": "Olhe lá para cima: o paço continua nos azulejos, junto ao rio."
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "by",
+                    "value": "Dirk Stoop"
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Terreiro do Paço, 1662 (the painting the story opens on)"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O Terreiro do Paço, 1662 (a pintura com que a história abre)"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "url"
+                  }
+                ]
+              }
+            ],
+            "key": "sources"
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_1"
+                  },
+                  {
+                    "key": "row",
+                    "value": "r1"
+                  },
+                  {
+                    "key": "element",
+                    "value": "picture"
+                  },
+                  {
+                    "key": "pattern",
+                    "value": "pt1"
+                  },
+                  {
+                    "key": "beat_part",
+                    "value": "palace_front"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Terreiro do Paço in 1662, the palace along the river front."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O Terreiro do Paço em 1662, o palácio ao longo da frente ribeirinha."
+                      }
+                    ]
+                  },
+                  {
+                    "asset": "media:paco_gallery_3",
+                    "key": "media"
+                  },
+                  {
+                    "key": "credit",
+                    "value": "Dirk Stoop"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_2"
+                  },
+                  {
+                    "key": "row",
+                    "value": "r1"
+                  },
+                  {
+                    "key": "element",
+                    "value": "eyebrow"
+                  },
+                  {
+                    "key": "pattern",
+                    "value": "pt1"
+                  },
+                  {
+                    "key": "beat_part",
+                    "value": "palace_front"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Lisbon · c. 1500 to 1755"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Lisboa · c. 1500 a 1755"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_3"
+                  },
+                  {
+                    "key": "row",
+                    "value": "r1"
+                  },
+                  {
+                    "key": "element",
+                    "value": "title"
+                  },
+                  {
+                    "key": "pattern",
+                    "value": "pt1"
+                  },
+                  {
+                    "key": "beat_part",
+                    "value": "palace_front"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Two hundred and fifty years by the river"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Duzentos e cinquenta anos à beira-rio"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_4"
+                  },
+                  {
+                    "key": "row",
+                    "value": "r1"
+                  },
+                  {
+                    "key": "element",
+                    "value": "lede"
+                  },
+                  {
+                    "key": "pattern",
+                    "value": "pt1"
+                  },
+                  {
+                    "key": "beat_part",
+                    "value": "palace_front"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "For about 250 years the kings of Portugal lived by the river, in a palace that opened straight onto the Tagus."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Durante cerca de 250 anos, os reis de Portugal viveram à beira do rio, num palácio aberto diretamente para o Tejo."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_5"
+                  },
+                  {
+                    "key": "row",
+                    "value": "r2"
+                  },
+                  {
+                    "key": "element",
+                    "value": "paragraph"
+                  },
+                  {
+                    "key": "row_kind",
+                    "value": "paragraph"
+                  },
+                  {
+                    "key": "style",
+                    "value": "st9"
+                  },
+                  {
+                    "key": "beat_part",
+                    "value": "quay"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Around 1500 Manuel I moved the court from the castle on the hill down to the river front, beside the docks, and paid for the new palace with the wealth of the India voyages: the crown now lived where its trade arrived."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Por volta de 1500, D. Manuel I mudou a corte do castelo no monte para a frente ribeirinha, junto às docas, e pagou o novo paço com a riqueza das viagens à Índia: a coroa passava a viver onde o seu comércio chegava."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_6"
+                  },
+                  {
+                    "key": "row",
+                    "value": "r3"
+                  },
+                  {
+                    "key": "element",
+                    "value": "heading"
+                  },
+                  {
+                    "key": "row_kind",
+                    "value": "heading"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Two centuries of additions"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Dois séculos de acrescentos"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_7"
+                  },
+                  {
+                    "key": "row",
+                    "value": "r4"
+                  },
+                  {
+                    "key": "element",
+                    "value": "paragraph"
+                  },
+                  {
+                    "key": "row_kind",
+                    "value": "paragraph"
+                  },
+                  {
+                    "key": "beat_part",
+                    "value": "roofline"
+                  },
+                  {
+                    "key": "beat_len",
+                    "value": "classic"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Later kings kept adding to it; under Philip I the river front gained a new wing and its [[corner tower]]."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Os reis seguintes foram-lhe acrescentando partes; com Filipe I, a frente do rio ganhou uma ala nova e o seu [[torreão]]."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_8"
+                  },
+                  {
+                    "key": "row",
+                    "value": "r5"
+                  },
+                  {
+                    "key": "element",
+                    "value": "heading"
+                  },
+                  {
+                    "key": "pattern",
+                    "value": "pt3"
+                  },
+                  {
+                    "key": "beat_part",
+                    "value": "palace"
+                  },
+                  {
+                    "key": "beat_len",
+                    "value": "classic"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "What was inside"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O que havia lá dentro"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_9"
+                  },
+                  {
+                    "key": "row",
+                    "value": "r5"
+                  },
+                  {
+                    "key": "element",
+                    "value": "card"
+                  },
+                  {
+                    "key": "pattern",
+                    "value": "pt3"
+                  },
+                  {
+                    "key": "beat_part",
+                    "value": "palace"
+                  },
+                  {
+                    "key": "beat_len",
+                    "value": "classic"
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A royal city"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma cidade real"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A library of some 70,000 books, paintings and maps, the royal archive, a chapel, offices and workshops and, next door, the new opera house."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma biblioteca com cerca de 70 000 livros, pinturas e mapas, o arquivo real, uma capela, gabinetes e oficinas e, ao lado, a nova ópera."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_10"
+                  },
+                  {
+                    "key": "row",
+                    "value": "r6"
+                  },
+                  {
+                    "key": "element",
+                    "value": "heading"
+                  },
+                  {
+                    "key": "pattern",
+                    "value": "pt7"
+                  },
+                  {
+                    "key": "beat_part",
+                    "value": "palace_front"
+                  },
+                  {
+                    "key": "beat_len",
+                    "value": "classic"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Then and now"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Antes e agora"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_11"
+                  },
+                  {
+                    "key": "row",
+                    "value": "r6"
+                  },
+                  {
+                    "key": "element",
+                    "value": "before_after"
+                  },
+                  {
+                    "key": "pattern",
+                    "value": "pt7"
+                  },
+                  {
+                    "key": "beat_part",
+                    "value": "palace_front"
+                  },
+                  {
+                    "key": "beat_len",
+                    "value": "classic"
+                  },
+                  {
+                    "asset": "media:paco_before_1755",
+                    "key": "before"
+                  },
+                  {
+                    "asset": "media:h7_act4_today",
+                    "key": "after"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_12"
+                  },
+                  {
+                    "key": "row",
+                    "value": "r6"
+                  },
+                  {
+                    "key": "element",
+                    "value": "caption"
+                  },
+                  {
+                    "key": "pattern",
+                    "value": "pt7"
+                  },
+                  {
+                    "key": "beat_part",
+                    "value": "palace_front"
+                  },
+                  {
+                    "key": "beat_len",
+                    "value": "classic"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Drag across: the palace before 1755, and the square that took its place."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Arraste: o palácio antes de 1755 e a praça que ficou no seu lugar."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_13"
+                  },
+                  {
+                    "key": "row",
+                    "value": "r7"
+                  },
+                  {
+                    "key": "element",
+                    "value": "quote"
+                  },
+                  {
+                    "key": "pattern",
+                    "value": "pt2"
+                  },
+                  {
+                    "key": "beat_part",
+                    "value": "tile"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Where the palace had stood, an open square was laid out to the river."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Onde estivera o palácio, abriu-se uma praça para o rio."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "cite",
+                    "value": "The Pombaline plan, 1758"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_14"
+                  },
+                  {
+                    "key": "row",
+                    "value": "r8"
+                  },
+                  {
+                    "key": "element",
+                    "value": "heading"
+                  },
+                  {
+                    "key": "row_kind",
+                    "value": "heading"
+                  },
+                  {
+                    "key": "style",
+                    "value": "st6"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "One morning in November"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma manhã de novembro"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_15"
+                  },
+                  {
+                    "key": "row",
+                    "value": "r9"
+                  },
+                  {
+                    "key": "element",
+                    "value": "paragraph"
+                  },
+                  {
+                    "key": "row_kind",
+                    "value": "paragraph"
+                  },
+                  {
+                    "key": "beat_part",
+                    "value": "river"
+                  },
+                  {
+                    "key": "beat_when",
+                    "value": "stop:quake"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "On the morning of 1 November 1755, All Saints' Day, an earthquake, a fire and a tsunami destroyed the palace, its library and the opera house in a few hours."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Na manhã de 1 de novembro de 1755, Dia de Todos os Santos, um terramoto, um incêndio e um maremoto destruíram em poucas horas o palácio, a biblioteca e a ópera."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_16"
+                  },
+                  {
+                    "key": "row",
+                    "value": "r10"
+                  },
+                  {
+                    "key": "element",
+                    "value": "carousel"
+                  },
+                  {
+                    "key": "row_kind",
+                    "value": "carousel"
+                  },
+                  {
+                    "key": "style",
+                    "value": "st27"
+                  },
+                  {
+                    "key": "beat_len",
+                    "value": "deep"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The square through three centuries."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A praça ao longo de três séculos."
+                      }
+                    ]
+                  },
+                  {
+                    "asset": "media:paco_gallery_1",
+                    "key": "media_1"
+                  },
+                  {
+                    "asset": "media:paco_gallery_2",
+                    "key": "media_2"
+                  },
+                  {
+                    "asset": "media:paco_gallery_3",
+                    "key": "media_3"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_17"
+                  },
+                  {
+                    "key": "row",
+                    "value": "r11"
+                  },
+                  {
+                    "key": "element",
+                    "value": "video"
+                  },
+                  {
+                    "key": "row_kind",
+                    "value": "video"
+                  },
+                  {
+                    "key": "beat_len",
+                    "value": "deep"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "From the square to the castle · 0:55"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Da praça ao castelo · 0:55"
+                      }
+                    ]
+                  },
+                  {
+                    "asset": "media:paco_hero",
+                    "key": "media"
+                  }
+                ]
+              }
+            ],
+            "key": "page"
+          },
+          {
+            "key": "element_last_id",
+            "number": 17.0
+          }
+        ],
+        "key": "block_5",
+        "kind": "story"
+      },
+      {
+        "fields": [
+          {
+            "key": "source",
+            "value": "pictures"
+          },
+          {
+            "asset": "media:paco_before_1755",
+            "key": "before"
+          },
+          {
+            "asset": "media:h7_act4_today",
+            "key": "after"
+          },
+          {
+            "key": "before_label",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Before 1755"
+              },
+              {
+                "lang": "pt",
+                "value": "Antes de 1755"
+              }
+            ]
+          },
+          {
+            "key": "after_label",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Today"
+              },
+              {
+                "lang": "pt",
+                "value": "Hoje"
+              }
+            ]
+          }
+        ],
+        "key": "block_6",
+        "kind": "before_after",
+        "variant": "slider"
+      },
+      {
+        "fields": [
+          {
+            "key": "caption",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The square through three centuries."
+              },
+              {
+                "lang": "pt",
+                "value": "A praça ao longo de três séculos."
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "asset": "media:paco_gallery_1",
+                    "key": "image"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "media:paco_gallery_2",
+                    "key": "image"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "media:paco_gallery_3",
+                    "key": "image"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "media:paco_before_1755",
+                    "key": "image"
+                  }
+                ]
+              }
+            ],
+            "key": "pictures"
+          }
+        ],
+        "key": "block_7",
+        "kind": "gallery",
+        "variant": "carousel"
+      },
+      {
+        "fields": [
+          {
+            "asset": "media:azulejo_arch",
+            "key": "model"
+          },
+          {
+            "key": "start_yaw",
+            "number": 30.0
+          },
+          {
+            "key": "on_wall",
+            "value": "on"
+          }
+        ],
+        "key": "block_8",
+        "kind": "model_3d",
+        "variant": "turntable"
+      },
+      {
+        "fields": [
+          {
+            "asset": "media:tiled_room_360",
+            "key": "panorama"
+          }
+        ],
+        "key": "block_9",
+        "kind": "panorama_360",
+        "variant": "drag"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "question",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Which king moved the court to the river?"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Que rei mudou a corte para o rio?"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "choice_1",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Manuel I"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "D. Manuel I"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "choice_2",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Philip I"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Filipe I"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "choice_3",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "José I"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "D. José I"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "answer",
+                    "number": 1.0
+                  },
+                  {
+                    "key": "why",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Manuel I moved the court to the river around 1500."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "D. Manuel I mudou a corte para o rio por volta de 1500."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "question",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "What stood at the palace's corner, over the water?"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O que se erguia no canto do paço, sobre a água?"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "choice_1",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Torreão"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O Torreão"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "choice_2",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The opera house"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A ópera"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "choice_3",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The royal chapel"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A capela real"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "answer",
+                    "number": 1.0
+                  },
+                  {
+                    "key": "why",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Torreão, the corner tower, rose in the 1580s."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O Torreão, a torre do canto, ergueu-se nos anos 1580."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "question",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "In which year was the palace lost?"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Em que ano se perdeu o paço?"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "choice_1",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1580"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1580"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "choice_2",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1755"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1755"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "choice_3",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1807"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1807"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "answer",
+                    "number": 2.0
+                  },
+                  {
+                    "key": "why",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The earthquake, the fire and the tsunami of 1 November 1755."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O terramoto, o incêndio e o maremoto de 1 de novembro de 1755."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "questions"
+          }
+        ],
+        "key": "block_10",
+        "kind": "knowledge_check",
+        "variant": "multiple_choice"
+      },
+      {
+        "fields": [
+          {
+            "key": "open_row",
+            "number": 2.0
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Where"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Onde"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Praça do Comércio"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Praça do Comércio"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "icon",
+                    "value": "compass"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Today"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Hoje"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "An open square, always"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Praça aberta, sempre"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "icon",
+                    "value": "eye"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Metro"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Metro"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Terreiro do Paço"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Terreiro do Paço"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "icon",
+                    "value": "tour"
+                  }
+                ]
+              }
+            ],
+            "key": "rows"
+          }
+        ],
+        "key": "block_11",
+        "kind": "practical_info",
+        "variant": "rows"
+      }
+    ],
+    "last_block_number": 11
+  },
+  "category": "royal_government",
+  "facts": {
+    "functions": [
+      "fn_royal",
+      "fn_trade"
+    ],
+    "motifs": [
+      "mo_ships"
+    ],
+    "people": [
+      {
+        "role": "ordered",
+        "t": "pe_manuel"
+      },
+      {
+        "role": "ordered",
+        "t": "pe_philip"
+      },
+      {
+        "role": "built",
+        "t": "pe_terzi"
+      }
+    ],
+    "styles": [
+      "st_manueline",
+      "st_mannerist"
+    ]
+  },
+  "has_status": true,
+  "hierarchy_level_key": "level_1",
+  "interests": [
+    "politics",
+    "architecture",
+    "sea",
+    "quake",
+    "art"
+  ],
+  "learn_more": [
+    {
+      "kind": "arts",
+      "title": [
+        {
+          "lang": "en",
+          "value": "The Ribeira Palace on Google Arts & Culture"
+        },
+        {
+          "lang": "pt",
+          "value": "O Paço da Ribeira no Google Arts & Culture"
+        }
+      ],
+      "url": "https://artsandculture.google.com/search?q=Pa%C3%A7o%20da%20Ribeira"
+    },
+    {
+      "kind": "museum",
+      "title": [
+        {
+          "lang": "en",
+          "value": "Museu de Lisboa: the city before 1755"
+        },
+        {
+          "lang": "pt",
+          "value": "Museu de Lisboa: a cidade antes de 1755"
+        }
+      ],
+      "url": "https://museudelisboa.pt"
+    },
+    {
+      "kind": "book",
+      "title": [
+        {
+          "lang": "en",
+          "value": "The Last Day, by Nicholas Shrady (2008)"
+        },
+        {
+          "lang": "pt",
+          "value": "The Last Day, de Nicholas Shrady (2008)"
+        }
+      ],
+      "url": "https://openlibrary.org/search?q=the+last+day+shrady"
+    }
+  ],
+  "lost_in": "1755",
+  "name": "Paço da Ribeira",
+  "note": "Dev wall · section comercio_castelo_alfama (print zone 1) · source CSV id 18 · section-local cm: centre 98.3, 51.6; box x 0-202.3, y 6.5-96.7 · cut by the print's edge (partial) · the one complete place (the Lab's reference card, ported 2026-11-30). Parts re-placed by eye on zone 1 (verified: false). On the wall rp3, rp4, rp6 use Lab media fitted to another stretch of the panel: remake before they play.",
+  "on_wall": [
+    {
+      "cue": "view",
+      "id": "rp1",
+      "look": "m3_rise",
+      "name": "The palace rises",
+      "placement": {
+        "block": "block_8",
+        "height_cm": 24
+      }
+    },
+    {
+      "cue": "tour_step",
+      "id": "rp2",
+      "look": "wl_ships",
+      "name": "Ships at the quay",
+      "placement": {
+        "anchor": "river",
+        "block": "block_2"
+      },
+      "points": true
+    },
+    {
+      "cue": "view",
+      "id": "rp3",
+      "look": "wl_living",
+      "media": "h4_quay_living",
+      "name": "The river, living",
+      "placement": {
+        "anchor": "river"
+      }
+    },
+    {
+      "cue": "time",
+      "id": "rp4",
+      "look": "wl_layers",
+      "media": "h3_palace_layers",
+      "name": "The palace in depth",
+      "placement": {
+        "anchor": "palace_front"
+      },
+      "when": "years:..1755"
+    },
+    {
+      "cue": "moment",
+      "id": "rp5",
+      "look": "wl_golden",
+      "name": "The palace in light",
+      "placement": {
+        "anchor": "palace_front"
+      },
+      "points": true
+    },
+    {
+      "cue": "moment",
+      "id": "rp6",
+      "look": "wl_colour",
+      "media": "h6_palace_colour",
+      "name": "The palace in colour",
+      "placement": {
+        "anchor": "palace_front"
+      }
+    }
+  ],
+  "position": {
+    "x": 1806.0,
+    "y": 51.6
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1707.7,
+          "y": 6.5
+        },
+        {
+          "x": 1910.0,
+          "y": 6.5
+        },
+        {
+          "x": 1910.0,
+          "y": 96.7
+        },
+        {
+          "x": 1707.7,
+          "y": 96.7
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    },
+    {
+      "at": {
+        "x": 1802.7,
+        "y": 58.0
+      },
+      "fact": 0,
+      "key": "palace",
+      "name": [
+        {
+          "lang": "en",
+          "value": "The palace"
+        },
+        {
+          "lang": "pt",
+          "value": "O paço"
+        }
+      ],
+      "type": "point",
+      "verified": false
+    },
+    {
+      "at": {
+        "x": 1807.7,
+        "y": 86.0
+      },
+      "fact": 1,
+      "key": "quay",
+      "name": [
+        {
+          "lang": "en",
+          "value": "The quay"
+        },
+        {
+          "lang": "pt",
+          "value": "O cais"
+        }
+      ],
+      "type": "point",
+      "verified": false
+    },
+    {
+      "at": {
+        "x": 1805.7,
+        "y": 78.0
+      },
+      "key": "tile",
+      "knots": [
+        {
+          "x": 1798.7,
+          "y": 71.0
+        },
+        {
+          "x": 1812.7,
+          "y": 71.0
+        },
+        {
+          "x": 1812.7,
+          "y": 85.0
+        },
+        {
+          "x": 1798.7,
+          "y": 85.0
+        }
+      ],
+      "name": [
+        {
+          "lang": "en",
+          "value": "A tile by the palace"
+        },
+        {
+          "lang": "pt",
+          "value": "Um azulejo junto ao paço"
+        }
+      ],
+      "role": "tile",
+      "type": "polygon",
+      "verified": false
+    },
+    {
+      "at": {
+        "x": 1825.7,
+        "y": 49.0
+      },
+      "key": "roofline",
+      "knots": [
+        {
+          "x": 1767.7,
+          "y": 44.0
+        },
+        {
+          "x": 1882.7,
+          "y": 44.0
+        },
+        {
+          "x": 1882.7,
+          "y": 54.0
+        },
+        {
+          "x": 1767.7,
+          "y": 54.0
+        }
+      ],
+      "name": [
+        {
+          "lang": "en",
+          "value": "The palace's roofline"
+        },
+        {
+          "lang": "pt",
+          "value": "O telhado do paço"
+        }
+      ],
+      "role": "roofline",
+      "type": "polygon",
+      "verified": false
+    },
+    {
+      "at": {
+        "x": 1807.7,
+        "y": 105.0
+      },
+      "key": "river",
+      "knots": [
+        {
+          "x": 1707.7,
+          "y": 95.0
+        },
+        {
+          "x": 1909.7,
+          "y": 95.0
+        },
+        {
+          "x": 1909.7,
+          "y": 114.0
+        },
+        {
+          "x": 1707.7,
+          "y": 114.0
+        }
+      ],
+      "name": [
+        {
+          "lang": "en",
+          "value": "The river"
+        },
+        {
+          "lang": "pt",
+          "value": "O rio"
+        }
+      ],
+      "role": "river",
+      "type": "polygon",
+      "verified": false
+    },
+    {
+      "at": {
+        "x": 1797.7,
+        "y": 55.0
+      },
+      "key": "palace_front",
+      "knots": [
+        {
+          "x": 1707.7,
+          "y": 30.0
+        },
+        {
+          "x": 1882.7,
+          "y": 30.0
+        },
+        {
+          "x": 1882.7,
+          "y": 78.0
+        },
+        {
+          "x": 1707.7,
+          "y": 78.0
+        }
+      ],
+      "name": [
+        {
+          "lang": "en",
+          "value": "The palace front"
+        },
+        {
+          "lang": "pt",
+          "value": "A frente do paço"
+        }
+      ],
+      "type": "polygon",
+      "verified": false
+    },
+    {
+      "at": {
+        "x": 1737.7,
+        "y": 30.0
+      },
+      "key": "torreao",
+      "knots": [
+        {
+          "x": 1712.7,
+          "y": 3.0
+        },
+        {
+          "x": 1767.7,
+          "y": 3.0
+        },
+        {
+          "x": 1767.7,
+          "y": 75.0
+        },
+        {
+          "x": 1712.7,
+          "y": 75.0
+        }
+      ],
+      "name": [
+        {
+          "lang": "en",
+          "value": "The Torreão"
+        },
+        {
+          "lang": "pt",
+          "value": "O Torreão"
+        }
+      ],
+      "type": "polygon",
+      "verified": false
+    }
+  ],
+  "search_keywords": [
+    "The Ribeira Palace",
+    "Ribeira Palace",
+    "king",
+    "royal",
+    "river",
+    "Terreiro do Paço",
+    "library",
+    "1755",
+    "rei",
+    "real",
+    "rio",
+    "biblioteca"
+  ],
+  "status_level_key": "destroyed",
+  "summary": "The king's palace on the river, before 1755.",
+  "today": {
+    "at": {
+      "lat": 38.7075,
+      "lon": -9.13639
+    },
+    "from": "wikidata:Q999002",
+    "name": [
+      {
+        "lang": "en",
+        "value": "the Praça do Comércio"
+      },
+      {
+        "lang": "pt",
+        "value": "a Praça do Comércio"
+      }
+    ],
+    "state": "gone",
+    "wikidata": "Q999002"
+  },
+  "tour": {
+    "asks": [
+      {
+        "text": [
+          {
+            "lang": "en",
+            "value": "What happened in 1755?"
+          },
+          {
+            "lang": "pt",
+            "value": "O que aconteceu em 1755?"
+          }
+        ]
+      },
+      {
+        "text": [
+          {
+            "lang": "en",
+            "value": "Who lived here?"
+          },
+          {
+            "lang": "pt",
+            "value": "Quem viveu aqui?"
+          }
+        ]
+      },
+      {
+        "text": [
+          {
+            "lang": "en",
+            "value": "Show me the palace"
+          },
+          {
+            "lang": "pt",
+            "value": "Mostra-me o palácio"
+          }
+        ]
+      },
+      {
+        "text": [
+          {
+            "lang": "en",
+            "value": "What was inside?"
+          },
+          {
+            "lang": "pt",
+            "value": "O que havia lá dentro?"
+          }
+        ]
+      }
+    ],
+    "find": [
+      {
+        "after": "g3",
+        "part": "torreao",
+        "thing": [
+          {
+            "lang": "en",
+            "value": "the great corner tower"
+          },
+          {
+            "lang": "pt",
+            "value": "o grande torreão"
+          }
+        ]
+      }
+    ],
+    "guess": [
+      {
+        "from": 1400,
+        "n": 1500,
+        "q": [
+          {
+            "lang": "en",
+            "value": "When do you think the king moved the court down to the river?"
+          },
+          {
+            "lang": "pt",
+            "value": "Quando acha que o rei mudou a corte para junto do rio?"
+          }
+        ],
+        "reviewed": [
+          "en",
+          "pt"
+        ],
+        "src": "human",
+        "step": "g4",
+        "to": 1700,
+        "unit": "year"
+      }
+    ],
+    "jokes": [
+      {
+        "text": [
+          {
+            "lang": "en",
+            "value": "A palace by the river: the king went to work by boat."
+          },
+          {
+            "lang": "pt",
+            "value": "Um palácio à beira-rio: o rei ia trabalhar de barco."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "a": [
+          [
+            {
+              "lang": "en",
+              "value": "About 250 years"
+            },
+            {
+              "lang": "pt",
+              "value": "Cerca de 250 anos"
+            }
+          ],
+          [
+            {
+              "lang": "en",
+              "value": "About 50 years"
+            },
+            {
+              "lang": "pt",
+              "value": "Cerca de 50 anos"
+            }
+          ],
+          [
+            {
+              "lang": "en",
+              "value": "About 500 years"
+            },
+            {
+              "lang": "pt",
+              "value": "Cerca de 500 anos"
+            }
+          ]
+        ],
+        "ok": 0,
+        "q": [
+          {
+            "lang": "en",
+            "value": "How long was the palace the royal home?"
+          },
+          {
+            "lang": "pt",
+            "value": "Durante quanto tempo foi o palácio casa real?"
+          }
+        ],
+        "reviewed": [
+          "en",
+          "pt"
+        ],
+        "src": "human",
+        "step": "g1",
+        "why": [
+          {
+            "lang": "en",
+            "value": "Kings lived here about 250 years, until 1755."
+          },
+          {
+            "lang": "pt",
+            "value": "Os reis viveram aqui cerca de 250 anos, até 1755."
+          }
+        ]
+      },
+      {
+        "a": [
+          [
+            {
+              "lang": "en",
+              "value": "The wealth of the India voyages"
+            },
+            {
+              "lang": "pt",
+              "value": "A riqueza das viagens à Índia"
+            }
+          ],
+          [
+            {
+              "lang": "en",
+              "value": "Gold from Brazil"
+            },
+            {
+              "lang": "pt",
+              "value": "Ouro do Brasil"
+            }
+          ],
+          [
+            {
+              "lang": "en",
+              "value": "Spanish silver"
+            },
+            {
+              "lang": "pt",
+              "value": "Prata espanhola"
+            }
+          ]
+        ],
+        "hint": [
+          {
+            "lang": "en",
+            "value": "Think of where the king's ships were sailing home from."
+          },
+          {
+            "lang": "pt",
+            "value": "Pense de onde voltavam os navios do rei."
+          }
+        ],
+        "hint_reviewed": [
+          "en",
+          "pt"
+        ],
+        "ok": 0,
+        "q": [
+          {
+            "lang": "en",
+            "value": "What filled the new palace?"
+          },
+          {
+            "lang": "pt",
+            "value": "O que encheu o novo palácio?"
+          }
+        ],
+        "reviewed": [
+          "en",
+          "pt"
+        ],
+        "src": "human",
+        "step": "g4",
+        "why": [
+          {
+            "lang": "en",
+            "value": "Manuel I filled it with the riches of the India voyages."
+          },
+          {
+            "lang": "pt",
+            "value": "D. Manuel I encheu-o com a riqueza das viagens à Índia."
+          }
+        ]
+      },
+      {
+        "a": [
+          [
+            {
+              "lang": "en",
+              "value": "About 7,000"
+            },
+            {
+              "lang": "pt",
+              "value": "Cerca de 7 000"
+            }
+          ],
+          [
+            {
+              "lang": "en",
+              "value": "About 70,000"
+            },
+            {
+              "lang": "pt",
+              "value": "Cerca de 70 000"
+            }
+          ],
+          [
+            {
+              "lang": "en",
+              "value": "About 700,000"
+            },
+            {
+              "lang": "pt",
+              "value": "Cerca de 700 000"
+            }
+          ]
+        ],
+        "ok": 1,
+        "q": [
+          {
+            "lang": "en",
+            "value": "How many books did the palace library hold?"
+          },
+          {
+            "lang": "pt",
+            "value": "Quantos livros tinha a biblioteca do palácio?"
+          }
+        ],
+        "reviewed": [
+          "en",
+          "pt"
+        ],
+        "src": "human",
+        "step": "g5",
+        "why": [
+          {
+            "lang": "en",
+            "value": "Some seventy thousand books, beside the royal archive."
+          },
+          {
+            "lang": "pt",
+            "value": "Cerca de setenta mil livros, ao lado do arquivo real."
+          }
+        ]
+      },
+      {
+        "a": [
+          [
+            {
+              "lang": "en",
+              "value": "A square"
+            },
+            {
+              "lang": "pt",
+              "value": "Uma praça"
+            }
+          ],
+          [
+            {
+              "lang": "en",
+              "value": "A cathedral"
+            },
+            {
+              "lang": "pt",
+              "value": "Uma catedral"
+            }
+          ],
+          [
+            {
+              "lang": "en",
+              "value": "A harbour"
+            },
+            {
+              "lang": "pt",
+              "value": "Um porto"
+            }
+          ]
+        ],
+        "ok": 0,
+        "q": [
+          {
+            "lang": "en",
+            "value": "What took the palace's place?"
+          },
+          {
+            "lang": "pt",
+            "value": "O que ficou no lugar do palácio?"
+          }
+        ],
+        "reviewed": [],
+        "src": "ai",
+        "step": "g6",
+        "why": [
+          {
+            "lang": "en",
+            "value": "The square, the Terreiro do Paço, took its place."
+          },
+          {
+            "lang": "pt",
+            "value": "A praça, o Terreiro do Paço, ficou no seu lugar."
+          }
+        ]
+      },
+      {
+        "a": [
+          [
+            {
+              "lang": "en",
+              "value": "A war"
+            },
+            {
+              "lang": "pt",
+              "value": "Uma guerra"
+            }
+          ],
+          [
+            {
+              "lang": "en",
+              "value": "An earthquake, a fire and a tsunami"
+            },
+            {
+              "lang": "pt",
+              "value": "Um terramoto, um incêndio e um maremoto"
+            }
+          ],
+          [
+            {
+              "lang": "en",
+              "value": "A great flood"
+            },
+            {
+              "lang": "pt",
+              "value": "Uma grande cheia"
+            }
+          ]
+        ],
+        "ok": 1,
+        "q": [
+          {
+            "lang": "en",
+            "value": "What destroyed the palace in 1755?"
+          },
+          {
+            "lang": "pt",
+            "value": "O que destruiu o palácio em 1755?"
+          }
+        ],
+        "reviewed": [
+          "en",
+          "pt"
+        ],
+        "src": "human",
+        "step": "g7",
+        "why": [
+          {
+            "lang": "en",
+            "value": "All three struck on the morning of 1 November."
+          },
+          {
+            "lang": "pt",
+            "value": "Os três chegaram na manhã de 1 de novembro."
+          }
+        ]
+      },
+      {
+        "a": [
+          [
+            {
+              "lang": "en",
+              "value": "The king's portraits"
+            },
+            {
+              "lang": "pt",
+              "value": "Retratos do rei"
+            }
+          ],
+          [
+            {
+              "lang": "en",
+              "value": "The square through three centuries"
+            },
+            {
+              "lang": "pt",
+              "value": "A praça ao longo de três séculos"
+            }
+          ]
+        ],
+        "ok": 1,
+        "q": [
+          {
+            "lang": "en",
+            "value": "What does the gallery show?"
+          },
+          {
+            "lang": "pt",
+            "value": "O que mostra a galeria?"
+          }
+        ],
+        "reviewed": [
+          "en",
+          "pt"
+        ],
+        "src": "human",
+        "step": "g8",
+        "why": [
+          {
+            "lang": "en",
+            "value": "Three centuries of the square, in pictures."
+          },
+          {
+            "lang": "pt",
+            "value": "Três séculos da praça, em imagens."
+          }
+        ]
+      }
+    ],
+    "source": "written",
+    "steps": [
+      {
+        "act": "teaser",
+        "id": "g0",
+        "ref": "block:block_1",
+        "text": [
+          {
+            "lang": "en",
+            "value": "The Ribeira Palace: the royal residence for about two and a half centuries, until the earthquake of 1755. Let us go through what is known of it."
+          },
+          {
+            "lang": "pt",
+            "value": "O Paço da Ribeira: residência real durante cerca de dois séculos e meio, até ao terramoto de 1755. Vejamos o que se sabe dele."
+          }
+        ],
+        "view": "main"
+      },
+      {
+        "act": "show",
+        "id": "g1",
+        "ref": "block:block_2",
+        "text": [
+          {
+            "lang": "en",
+            "value": "It was the royal home for about two hundred and fifty years, until it was lost on the first of November, 1755."
+          },
+          {
+            "lang": "pt",
+            "value": "Foi casa real durante cerca de duzentos e cinquenta anos, até se perder a um de novembro de 1755."
+          }
+        ],
+        "view": "main"
+      },
+      {
+        "act": "show",
+        "asks": {
+          "closer": [
+            {
+              "lang": "en",
+              "value": "Just one tap on the card, and you'll see what's on the other side."
+            },
+            {
+              "lang": "pt",
+              "value": "Basta um toque no cartão e vê o que está do outro lado."
+            }
+          ],
+          "remind": [
+            {
+              "lang": "en",
+              "value": "Go on, tap the card to flip it."
+            },
+            {
+              "lang": "pt",
+              "value": "Vá, toque no cartão para o virar."
+            }
+          ]
+        },
+        "id": "g2",
+        "kind": "request",
+        "ref": "block:block_4",
+        "request": {
+          "act": "tap",
+          "on": "flip"
+        },
+        "text": [
+          {
+            "lang": "en",
+            "value": "Here is something surprising. Tap the card to flip it."
+          },
+          {
+            "lang": "pt",
+            "value": "Aqui está algo surpreendente. Toque no cartão para o virar."
+          }
+        ],
+        "view": "main"
+      },
+      {
+        "act": "open",
+        "id": "g3",
+        "ref": "row:r1",
+        "text": [
+          {
+            "lang": "en",
+            "value": "Want to see the palace as it really was? Two hundred and fifty years by the river."
+          },
+          {
+            "lang": "pt",
+            "value": "Quer ver o paço como era de verdade? Duzentos e cinquenta anos à beira-rio."
+          }
+        ],
+        "view": "story"
+      },
+      {
+        "act": "read",
+        "id": "g4",
+        "on_wall": "rp2",
+        "on_wall_at": "word",
+        "on_wall_word": [
+          {
+            "key": "en|expert",
+            "value": 16
+          },
+          {
+            "key": "en|fun",
+            "value": 22
+          },
+          {
+            "key": "pt|expert",
+            "value": 17
+          },
+          {
+            "key": "pt|fun",
+            "value": 24
+          }
+        ],
+        "ref": "row:r2",
+        "view": "story"
+      },
+      {
+        "act": "show",
+        "id": "g5",
+        "ref": "row:r5",
+        "tags": {
+          "len": "classic"
+        },
+        "text": [
+          {
+            "lang": "en",
+            "value": "Inside: a library of some seventy thousand books, the royal archive, a chapel, and next door a brand new opera house."
+          },
+          {
+            "lang": "pt",
+            "value": "Lá dentro: uma biblioteca com cerca de setenta mil livros, o arquivo real, uma capela e, ao lado, uma ópera acabada de construir."
+          }
+        ],
+        "view": "story"
+      },
+      {
+        "act": "show",
+        "asks": {
+          "closer": [
+            {
+              "lang": "en",
+              "value": "Slide it all the way across, and see what changed."
+            },
+            {
+              "lang": "pt",
+              "value": "Deslize até ao fim e veja o que mudou."
+            }
+          ],
+          "remind": [
+            {
+              "lang": "en",
+              "value": "Drag the line across the picture."
+            },
+            {
+              "lang": "pt",
+              "value": "Arraste a linha sobre a imagem."
+            }
+          ]
+        },
+        "id": "g6",
+        "kind": "request",
+        "ref": "row:r6",
+        "request": {
+          "act": "drag",
+          "on": "compare"
+        },
+        "text": [
+          {
+            "lang": "en",
+            "value": "Drag across the picture: the palace before 1755, and the square that took its place."
+          },
+          {
+            "lang": "pt",
+            "value": "Arraste sobre a imagem: o palácio antes de 1755 e a praça que ficou no seu lugar."
+          }
+        ],
+        "view": "story"
+      },
+      {
+        "act": "read",
+        "id": "g7",
+        "more": [
+          {
+            "lang": "en",
+            "value": "The king and his family were at Belém that morning, outside the city, and were spared."
+          },
+          {
+            "lang": "pt",
+            "value": "O rei e a família estavam em Belém nessa manhã, fora da cidade, e escaparam."
+          }
+        ],
+        "on_wall": "quake1755",
+        "on_wall_at": "end",
+        "ref": "row:r9",
+        "view": "story"
+      },
+      {
+        "act": "show",
+        "id": "g7x",
+        "ref": "row:r9",
+        "tags": {
+          "len": "deep"
+        },
+        "text": [
+          {
+            "lang": "en",
+            "value": "What was lost with it: the library of some seventy thousand books and the royal archive, burnt in the fire that followed the earthquake."
+          },
+          {
+            "lang": "pt",
+            "value": "O que se perdeu com ele: a biblioteca de cerca de setenta mil livros e o arquivo real, queimados no incêndio que se seguiu ao terramoto."
+          }
+        ],
+        "view": "story"
+      },
+      {
+        "act": "show",
+        "id": "g8",
+        "ref": "block:block_7",
+        "tags": {
+          "len": "classic"
+        },
+        "text": [
+          {
+            "lang": "en",
+            "value": "Back on the card, the gallery shows the square through three centuries."
+          },
+          {
+            "lang": "pt",
+            "value": "De volta ao cartão, a galeria mostra a praça ao longo de três séculos."
+          }
+        ],
+        "view": "main"
+      },
+      {
+        "act": "show",
+        "ans": "g4",
+        "id": "g9",
+        "kind": "quiz",
+        "ref": "block:block_10",
+        "text": [
+          {
+            "lang": "en",
+            "value": "Ready for a question? Which king moved the court to the river? Tap your answer."
+          },
+          {
+            "lang": "pt",
+            "value": "Pronto para uma pergunta? Que rei mudou a corte para o rio? Toque na sua resposta."
+          }
+        ],
+        "view": "main"
+      },
+      {
+        "act": "end",
+        "id": "g10",
+        "ref": "block:block_1",
+        "text": [
+          {
+            "lang": "en",
+            "value": "That was the Ribeira Palace. Ask me anything, or explore on your own."
+          },
+          {
+            "lang": "pt",
+            "value": "Este foi o Paço da Ribeira. Pergunte-me o que quiser, ou explore sozinho."
+          }
+        ],
+        "view": "main"
+      }
+    ],
+    "word": [
+      {
+        "lang": "en",
+        "reviewed": true,
+        "span": [
+          "g3",
+          "g4"
+        ],
+        "src": "suggested",
+        "word": "palace"
+      },
+      {
+        "lang": "pt",
+        "reviewed": true,
+        "span": [
+          "g6",
+          "g7"
+        ],
+        "src": "suggested",
+        "word": "palácio"
+      }
+    ]
+  }
+}

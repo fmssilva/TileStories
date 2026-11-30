@@ -1,0 +1,44 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "convento_do_bom_sucesso",
+  "category": "religious",
+  "hierarchy_level_key": "level_2",
+  "name": "Convento de N. Sra. do Bom Sucesso",
+  "note": "Dev wall · section belem (print zone 2) · source CSV id 63 · section-local cm: centre 199.7, 66.1; box x 188.4-210.9, y 60.1-72",
+  "position": {
+    "x": 411.9,
+    "y": 66.1
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 400.6,
+          "y": 60.1
+        },
+        {
+          "x": 423.1,
+          "y": 60.1
+        },
+        {
+          "x": 423.1,
+          "y": 72.0
+        },
+        {
+          "x": 400.6,
+          "y": 72.0
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "Convent of Our Lady of Bom Sucesso"
+  ],
+  "soon": true
+}

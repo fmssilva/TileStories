@@ -1,0 +1,44 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "quinta_do_duque_de_cadaval",
+  "category": "residential",
+  "hierarchy_level_key": "level_2",
+  "name": "Quinta do Duque de Cadaval (Pedrouços)",
+  "note": "Dev wall · section belem (print zone 2) · source CSV id 42 · section-local cm: centre 142, 52.5; box x 113.4-170.6, y 38.2-66.8",
+  "position": {
+    "x": 354.2,
+    "y": 52.5
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 325.6,
+          "y": 38.2
+        },
+        {
+          "x": 382.8,
+          "y": 38.2
+        },
+        {
+          "x": 382.8,
+          "y": 66.8
+        },
+        {
+          "x": 325.6,
+          "y": 66.8
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "The Duke of Cadaval's Estate (Pedrouços)"
+  ],
+  "soon": true
+}

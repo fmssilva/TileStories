@@ -1,0 +1,44 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "se_de_lisboa",
+  "category": "religious",
+  "hierarchy_level_key": "level_1",
+  "name": "Sé",
+  "note": "Dev wall · section comercio_castelo_alfama (print zone 1) · source CSV id 102 · section-local cm: centre 249.1, 33.4; box x 225.6-272.7, y 23.5-43.3",
+  "position": {
+    "x": 1956.8,
+    "y": 33.4
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1933.3,
+          "y": 23.5
+        },
+        {
+          "x": 1980.4,
+          "y": 23.5
+        },
+        {
+          "x": 1980.4,
+          "y": 43.3
+        },
+        {
+          "x": 1933.3,
+          "y": 43.3
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "Lisbon Cathedral (the Sé)"
+  ],
+  "soon": true
+}

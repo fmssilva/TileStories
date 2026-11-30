@@ -1,0 +1,44 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "ponte_do_ribeiro_de_alges",
+  "category": "infrastructure",
+  "hierarchy_level_key": "level_3",
+  "name": "Ponte do Ribeiro de Algés",
+  "note": "Dev wall · section belem (print zone 2) · source CSV id 134 · section-local cm: centre 112.8, 77.8; box x 102.2-123.3, y 76.1-79.4",
+  "position": {
+    "x": 325.0,
+    "y": 77.8
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 314.4,
+          "y": 76.1
+        },
+        {
+          "x": 335.5,
+          "y": 76.1
+        },
+        {
+          "x": 335.5,
+          "y": 79.4
+        },
+        {
+          "x": 314.4,
+          "y": 79.4
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "Bridge over the Algés Stream"
+  ],
+  "soon": true
+}

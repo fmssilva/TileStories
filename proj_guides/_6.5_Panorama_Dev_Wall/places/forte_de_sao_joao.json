@@ -1,0 +1,44 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "forte_de_sao_joao",
+  "category": "military",
+  "hierarchy_level_key": "level_2",
+  "name": "Forte de S. João (Terreiro do Paço)",
+  "note": "Dev wall · section comercio_castelo_alfama (print zone 1) · source CSV id 109 · section-local cm: centre 155.4, 86.1; box x 123.7-187.1, y 79.4-92.8",
+  "position": {
+    "x": 1863.1,
+    "y": 86.1
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1831.4,
+          "y": 79.4
+        },
+        {
+          "x": 1894.8,
+          "y": 79.4
+        },
+        {
+          "x": 1894.8,
+          "y": 92.8
+        },
+        {
+          "x": 1831.4,
+          "y": 92.8
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "São João Fort (Terreiro do Paço)"
+  ],
+  "soon": true
+}

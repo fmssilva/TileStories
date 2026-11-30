@@ -1,0 +1,44 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "noviciado_da_cotovia",
+  "category": "religious",
+  "hierarchy_level_key": "level_2",
+  "name": "Noviciado da Cotovia",
+  "note": "Dev wall · section santos_madragoa_cotovia (print zone 3) · source CSV id 79 · section-local cm: centre 119.8, 30; box x 112.8-126.8, y 27-33",
+  "position": {
+    "x": 1122.8,
+    "y": 30.0
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1115.8,
+          "y": 27.0
+        },
+        {
+          "x": 1129.8,
+          "y": 27.0
+        },
+        {
+          "x": 1129.8,
+          "y": 33.0
+        },
+        {
+          "x": 1115.8,
+          "y": 33.0
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "The Cotovia Jesuit Novitiate"
+  ],
+  "soon": true
+}

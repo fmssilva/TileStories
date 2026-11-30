@@ -1,0 +1,29 @@
+{
+  "format": "zone",
+  "version": 1,
+  "id": "comercio_castelo_alfama",
+  "kind": "section",
+  "name": [
+    {
+      "key": "en",
+      "value": "Praça do Comércio, the Castle and Alfama"
+    },
+    {
+      "key": "pt",
+      "value": "Praça do Comércio, Castelo e Alfama"
+    }
+  ],
+  "shape": {
+    "knots": [
+      [
+        1707.7,
+        0.0
+      ],
+      [
+        2067.7,
+        114.0
+      ]
+    ],
+    "type": "rect"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "tribunal_da_vedoria",
+  "category": "royal_government",
+  "hierarchy_level_key": "level_3",
+  "name": "Tribunal da Vedoria",
+  "note": "Dev wall · section comercio_castelo_alfama (print zone 1) · source CSV id 197 · section-local cm: centre 209.3, 83.9; box x 187.4-231.2, y 74-93.8",
+  "position": {
+    "x": 1917.0,
+    "y": 83.9
+  },
+  "regions": [
+    {
+      "default_corner": "sharp",
+      "key": "shape_1",
+      "knots": [
+        {
+          "x": 1895.1,
+          "y": 74.0
+        },
+        {
+          "x": 1938.9,
+          "y": 74.0
+        },
+        {
+          "x": 1938.9,
+          "y": 93.8
+        },
+        {
+          "x": 1895.1,
+          "y": 93.8
+        }
+      ],
+      "name": "Outline",
+      "role": "outline",
+      "type": "polygon"
+    }
+  ],
+  "search_keywords": [
+    "The Vedoria Court"
+  ],
+  "soon": true
+}

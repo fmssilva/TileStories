@@ -1,0 +1,526 @@
+{
+  "format": "media",
+  "version": 1,
+  "home": "pois/paco_da_ribeira",
+  "records": [
+    {
+      "caption": [
+        {
+          "key": "en",
+          "value": "The Terreiro do Paço in 1662"
+        },
+        {
+          "key": "pt",
+          "value": "O Terreiro do Paço em 1662"
+        }
+      ],
+      "credit": [
+        {
+          "key": "en",
+          "value": "Dirk Stoop, c. 1662"
+        },
+        {
+          "key": "pt",
+          "value": "Dirk Stoop, c. 1662"
+        }
+      ],
+      "evidence": {
+        "how": [
+          {
+            "key": "en",
+            "value": "A painting made in 1662, while the palace stood: the river front as Dirk Stoop saw it."
+          },
+          {
+            "key": "pt",
+            "value": "Uma pintura de 1662, quando o paço existia: a frente ribeirinha como Dirk Stoop a viu."
+          }
+        ],
+        "kind": "record",
+        "sure": "high"
+      },
+      "file": "paco_hero.jpg",
+      "id": "paco_hero",
+      "input_rights": "pd",
+      "kind": "picture",
+      "licence": "Public domain",
+      "name": "Terreiro do Paço in 1662",
+      "size": 48698,
+      "source": {
+        "by": "Dirk Stoop",
+        "from": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Terreiro_do_Pa%C3%A7o_em_1662.jpg"
+      },
+      "tier": "essential"
+    },
+    {
+      "caption": [
+        {
+          "key": "en",
+          "value": "A painting of the square with the palace and its corner tower by the river"
+        },
+        {
+          "key": "pt",
+          "value": "Uma pintura da praça com o paço e o seu torreão junto ao rio"
+        }
+      ],
+      "credit": [
+        {
+          "key": "en",
+          "value": "Anonymous, 1662"
+        },
+        {
+          "key": "pt",
+          "value": "Anónimo, 1662"
+        }
+      ],
+      "evidence": {
+        "how": [
+          {
+            "key": "en",
+            "value": "A print of the royal procession of 1662 in the square, made at the time."
+          },
+          {
+            "key": "pt",
+            "value": "Uma gravura do cortejo real de 1662 na praça, feita na época."
+          }
+        ],
+        "kind": "record",
+        "sure": "high"
+      },
+      "file": "paco_gallery_1.jpg",
+      "id": "paco_gallery_1",
+      "input_rights": "pd",
+      "kind": "picture",
+      "licence": "Public domain",
+      "name": "Royal procession, 23 April 1662",
+      "size": 52533,
+      "source": {
+        "by": "Unknown",
+        "from": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Cortejo_Real_no_Terreiro_do_Pa%C3%A7o,_23_de_Abril_de_1662.png"
+      },
+      "tier": "essential"
+    },
+    {
+      "caption": [
+        {
+          "key": "en",
+          "value": "An engraving of the ruins the earthquake left"
+        },
+        {
+          "key": "pt",
+          "value": "Uma gravura das ruínas que o terramoto deixou"
+        }
+      ],
+      "credit": [
+        {
+          "key": "en",
+          "value": "Jacques Philippe Le Bas, 1757"
+        },
+        {
+          "key": "pt",
+          "value": "Jacques Philippe Le Bas, 1757"
+        }
+      ],
+      "evidence": {
+        "how": [
+          {
+            "key": "en",
+            "value": "An engraving of the ruins two years after the earthquake."
+          },
+          {
+            "key": "pt",
+            "value": "Uma gravura das ruínas dois anos depois do terramoto."
+          }
+        ],
+        "kind": "record",
+        "sure": "high"
+      },
+      "file": "paco_gallery_2.jpg",
+      "id": "paco_gallery_2",
+      "input_rights": "pd",
+      "kind": "picture",
+      "licence": "Public domain",
+      "name": "Ruins of the Ópera do Tejo, 1757",
+      "size": 112843,
+      "source": {
+        "by": "Jacques Philippe Le Bas",
+        "from": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Ruinas_da_%C3%93pera_do_Tejo_ap%C3%B3s_o_Terramoto_de_1755_-_Jacques_Philippe_Le_Bas,_1757.png"
+      }
+    },
+    {
+      "caption": [
+        {
+          "key": "en",
+          "value": "A drawing of fireworks over a garden laid out on the square"
+        },
+        {
+          "key": "pt",
+          "value": "Um desenho de fogo de artifício sobre um jardim desenhado na praça"
+        }
+      ],
+      "credit": [
+        {
+          "key": "en",
+          "value": "João dos Reis, 1687"
+        },
+        {
+          "key": "pt",
+          "value": "João dos Reis, 1687"
+        }
+      ],
+      "evidence": {
+        "how": [
+          {
+            "key": "en",
+            "value": "A print of fireworks in the palace square, made in 1687."
+          },
+          {
+            "key": "pt",
+            "value": "Uma gravura de fogo de artifício na praça do paço, de 1687."
+          }
+        ],
+        "kind": "record",
+        "sure": "high"
+      },
+      "file": "paco_gallery_3.jpg",
+      "focus": [
+        0.5,
+        0.47
+      ],
+      "id": "paco_gallery_3",
+      "input_rights": "pd",
+      "kind": "picture",
+      "licence": "Public domain",
+      "name": "The palace front and garden, 1687",
+      "size": 125714,
+      "source": {
+        "by": "João dos Reis",
+        "from": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Fogo_artif%C3%ADcio_representado_no_terreno_do_Pa%C3%A7o.jpg"
+      }
+    },
+    {
+      "caption": [
+        {
+          "key": "en",
+          "value": "The palace as it looked before 1755"
+        },
+        {
+          "key": "pt",
+          "value": "O paço tal como era antes de 1755"
+        }
+      ],
+      "credit": [
+        {
+          "key": "en",
+          "value": "Anonymous"
+        },
+        {
+          "key": "pt",
+          "value": "Anónimo"
+        }
+      ],
+      "evidence": {
+        "how": [
+          {
+            "key": "en",
+            "value": "An anonymous view of the square before the earthquake. Its maker and its date are not known, so it is a reconstruction: its palace front agrees with the painting of 1662 and the print of 1687."
+          },
+          {
+            "key": "pt",
+            "value": "Uma vista anónima da praça antes do terramoto. Não se sabe quem a fez nem quando, por isso é uma reconstituição: a frente do paço concorda com a pintura de 1662 e a gravura de 1687."
+          }
+        ],
+        "kind": "reconstruction",
+        "sure": "medium"
+      },
+      "file": "paco_before_1755.jpg",
+      "id": "paco_before_1755",
+      "input_rights": "pd",
+      "kind": "picture",
+      "licence": "Public domain",
+      "name": "The square before the 1755 earthquake",
+      "size": 87337,
+      "source": {
+        "by": "Unknown",
+        "from": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Terreiro_do_Pa%C3%A7o_antes_do_Terramoto_de_1755.png"
+      },
+      "tier": "essential"
+    },
+    {
+      "credit": [
+        {
+          "key": "en",
+          "value": "Photo: Jakub Hałun, CC BY 4.0, via Wikimedia Commons"
+        },
+        {
+          "key": "pt",
+          "value": "Foto: Jakub Hałun, CC BY 4.0, via Wikimedia Commons"
+        }
+      ],
+      "evidence": {
+        "how": [
+          {
+            "key": "en",
+            "value": "A photo from the Tagus, 4 June 2025: the arch, the statue and the east wing."
+          },
+          {
+            "key": "pt",
+            "value": "Uma fotografia tirada do Tejo, a 4 de junho de 2025: o arco, a estátua e a ala nascente."
+          }
+        ],
+        "kind": "photo",
+        "sure": "high"
+      },
+      "file": "act4_today_halun_9656.jpg",
+      "id": "h7_act4_today",
+      "input_rights": "open",
+      "kind": "picture",
+      "licence": "CC BY 4.0",
+      "name": "Today's river front (a photo from the Tagus)",
+      "review": "draft",
+      "role": "keyframe",
+      "size": 626913,
+      "source": {
+        "by": "Jakub Hałun",
+        "from": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:View_of_Pra%C3%A7a_do_Com%C3%A9rcio_from_the_Tagus_River_in_Lisbon,_20250604_2038_9656.jpg"
+      },
+      "tier": "full"
+    },
+    {
+      "credit": [
+        {
+          "key": "en",
+          "value": "TileStories"
+        },
+        {
+          "key": "pt",
+          "value": "TileStories"
+        }
+      ],
+      "evidence": {
+        "how": [
+          {
+            "key": "en",
+            "value": "A stand-in for the lost palace: an arch from the framework's samples, not the palace itself. The heritage model will come from a partner's reconstruction."
+          },
+          {
+            "key": "pt",
+            "value": "Um substituto do paço perdido: um arco das amostras da framework, não o próprio paço. O modelo patrimonial virá da reconstituição de um parceiro."
+          }
+        ],
+        "kind": "reconstruction",
+        "sure": "low"
+      },
+      "file": "azulejo_arch.glb",
+      "id": "azulejo_arch",
+      "kind": "model",
+      "licence": "The project's own",
+      "lods": [
+        {
+          "level": "LOD0",
+          "size": 15476
+        }
+      ],
+      "moves": true,
+      "name": "Azulejo arch (a stand-in)",
+      "review": "approved",
+      "size": 15476,
+      "source": {
+        "by": "Unity's sample (TileStories/CardMedia/models)",
+        "from": "the framework",
+        "url": ""
+      },
+      "still": "azulejo_arch_still",
+      "tier": "showcase"
+    },
+    {
+      "caption": [
+        {
+          "key": "en",
+          "value": "The azulejo arch, the 3D model's still"
+        },
+        {
+          "key": "pt",
+          "value": "O arco de azulejos, a imagem fixa do modelo 3D"
+        }
+      ],
+      "credit": [
+        {
+          "key": "en",
+          "value": "TileStories"
+        },
+        {
+          "key": "pt",
+          "value": "TileStories"
+        }
+      ],
+      "evidence": {
+        "how": [
+          {
+            "key": "en",
+            "value": "A still of the arch the 3D model turns: a stand-in from the framework's samples, not the palace itself."
+          },
+          {
+            "key": "pt",
+            "value": "Uma imagem fixa do arco que o modelo 3D roda: um substituto das amostras da framework, não o próprio paço."
+          }
+        ],
+        "kind": "reconstruction",
+        "sure": "low"
+      },
+      "file": "azulejo_arch_still.png",
+      "id": "azulejo_arch_still",
+      "kind": "picture",
+      "licence": "The project's own",
+      "name": "Azulejo arch · its still",
+      "size": 30096,
+      "source": {
+        "by": "A still of the 3D model (the Lab's stage)",
+        "from": "the framework",
+        "url": ""
+      },
+      "tier": "showcase"
+    },
+    {
+      "credit": [
+        {
+          "key": "en",
+          "value": "TileStories"
+        },
+        {
+          "key": "pt",
+          "value": "TileStories"
+        }
+      ],
+      "evidence": {
+        "how": [
+          {
+            "key": "en",
+            "value": "A sample panorama of a tiled room, not a room of the palace."
+          },
+          {
+            "key": "pt",
+            "value": "Um panorama de amostra de uma sala azulejada, não uma sala do paço."
+          }
+        ],
+        "kind": "record",
+        "sure": "high"
+      },
+      "file": "tiled_room_360.jpg",
+      "id": "tiled_room_360",
+      "kind": "panorama",
+      "licence": "The project's own",
+      "name": "Tiled room (a sample)",
+      "review": "approved",
+      "size": 289114,
+      "source": {
+        "by": "Unity's sample (TileStories/CardMedia)",
+        "from": "the framework",
+        "url": ""
+      },
+      "tier": "full"
+    },
+    {
+      "credit": [
+        {
+          "key": "en",
+          "value": "TileStories · photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons"
+        },
+        {
+          "key": "pt",
+          "value": "TileStories · foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons"
+        }
+      ],
+      "file": "layer_0_sky.png",
+      "id": "h3_palace_layers",
+      "kind": "layers",
+      "name": "The palace front in four depth layers (Lab draft, fitted to another stretch: remake)",
+      "review": "draft",
+      "role": "layer",
+      "size": 4544993,
+      "tier": "full"
+    },
+    {
+      "credit": [
+        {
+          "key": "en",
+          "value": "Animated with Gemini · photo: Vitor Oliveira, CC BY-SA 2.0"
+        },
+        {
+          "key": "pt",
+          "value": "Animado com Gemini · foto: Vitor Oliveira, CC BY-SA 2.0"
+        }
+      ],
+      "fallback": "look:wl_flow_river",
+      "file": "quay_living_draft_stacked.mp4",
+      "id": "h4_quay_living",
+      "kind": "video",
+      "moves": true,
+      "name": "The quay, living (Lab AI draft, fitted to another stretch: remake)",
+      "review": "draft",
+      "role": "living",
+      "size": 478271,
+      "still": "h4_quay_still",
+      "tier": "full"
+    },
+    {
+      "credit": [
+        {
+          "key": "en",
+          "value": "TileStories · photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons"
+        },
+        {
+          "key": "pt",
+          "value": "TileStories · foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons"
+        }
+      ],
+      "file": "quay_living_draft_first.png",
+      "id": "h4_quay_still",
+      "kind": "picture",
+      "name": "The quay at rest (H4's still)",
+      "review": "draft",
+      "size": 967014,
+      "tier": "full"
+    },
+    {
+      "credit": [
+        {
+          "key": "en",
+          "value": "Repainted with Gemini · after Dirk Stoop, c. 1662 · photo: Vitor Oliveira, CC BY-SA 2.0"
+        },
+        {
+          "key": "pt",
+          "value": "Repintado com Gemini · segundo Dirk Stoop, c. 1662 · foto: Vitor Oliveira, CC BY-SA 2.0"
+        }
+      ],
+      "evidence": {
+        "how": [
+          {
+            "key": "en",
+            "value": "A draft: the palace as it may have looked in colour, painted by AI after the 1662 painting by Dirk Stoop. The historian checks it before any final."
+          },
+          {
+            "key": "pt",
+            "value": "Um rascunho: o paço como talvez fosse a cores, pintado por IA a partir da pintura de Dirk Stoop de 1662. O historiador verifica-o antes de qualquer versão final."
+          }
+        ],
+        "kind": "reconstruction",
+        "sure": "low"
+      },
+      "fallback": "look:wl_colour",
+      "file": "colour_take2.jpg",
+      "id": "h6_palace_colour",
+      "kind": "picture",
+      "name": "The palace in colour (Lab AI draft, fitted to another stretch: remake)",
+      "review": "draft",
+      "role": "repaint",
+      "size": 1063362,
+      "tier": "full"
+    }
+  ]
+}
