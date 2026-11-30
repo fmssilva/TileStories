@@ -74,9 +74,9 @@ ok('[place] its own Lost year wins: Lost 1760 keeps the palace struck in 1758 an
 
 // ---------- [proposals] ----------
 const props = J('timeProposals("years",{places:D.wall.pois,media:D.media}).map(function(p){return p.id+"|"+p.from})');
-ok('[proposals] from the places\' Built years and the pictures: 1300 (the convent), 1590 (the Twin-tower church), 1662 (the painting); 1520 is c. 1500\'s, 1687 c. 1700\'s', props.join() === 'p1300|built,p1590|built,p1662|media', props);
+ok('[proposals] from the places\' Built years and the pictures: 1300 (the convent), 1590 (the Twin-tower church), 1650 (the Tinoco plan), 1662 (the painting); 1520 is c. 1500\'s, 1687 c. 1700\'s', props.join() === 'p1300|built,p1590|built,p1650|media,p1662|media', props);
 const hid = J('(function(){D.wall.time.hidden.push("p1590");var r=timeProposals("years",{places:D.wall.pois,media:D.media}).map(function(p){return p.id});D.wall.time.hidden.pop();return r})()');
-ok('[proposals] a hidden proposal stays out', hid.join() === 'p1300,p1662', hid);
+ok('[proposals] a hidden proposal stays out', hid.join() === 'p1300,p1650,p1662', hid);
 const acc = J('(function(){var A=axisOf("years"),k=JSON.stringify(A.stops),p=timeProposals("years",{places:D.wall.pois,media:D.media}).filter(function(x){return x.id==="p1590"})[0];timeAccept(A,p);var ids=A.stops.map(function(s){return s.id}),left=timeProposals("years",{places:D.wall.pois,media:D.media}).map(function(x){return x.id});A.stops=JSON.parse(k);return{ids:ids,left:left}})()');
 ok('[proposals] Accept puts 1590 in time order (after the 1580s, before c. 1700) and it is no longer proposed', acc.ids.join() === 'y1147,y1500,y1580,y1590,c1700,quake,rebuild,today' && acc.left.indexOf('p1590') < 0, acc);
 
