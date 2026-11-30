@@ -10,6 +10,11 @@
 .tc-day__knob{fill:var(--ts-time-highlight);stroke:var(--ts-surface);stroke-width:1.5}
 .tc-day.is-night .tc-day__knob{fill:var(--ts-ink-2)}
 .tc-day__bite{fill:var(--ts-surface)}
+/* Fun's lever (80 → 100 %): the knob on a handle from the middle, the sun's rays by day */
+.tc-day__lever{stroke:var(--ts-ink-2);stroke-width:2.4;stroke-linecap:round}
+.tc-day__hub{fill:var(--ts-ink-2)}
+.tc-day__ray{stroke:var(--ts-time-highlight);stroke-width:1.6;stroke-linecap:round}
+.tc-day--lever .tc-day__word{font-size:var(--ts-size-body)}
 .tc-day__word{font:700 var(--ts-size-caption)/1.1 var(--ts-font-body);color:var(--ts-ink-2);white-space:nowrap}
 /* text L: the dial a step larger, its word wraps */
 .tc--big .tc-day__word{white-space:normal}

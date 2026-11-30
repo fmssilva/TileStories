@@ -109,10 +109,12 @@ ok('[api] the door of São Paulo lands on its mark (under 2 units) and comes bac
 const sw = J(`(function(){var A=axisOf("years"),c=stopIndex(A,"c1700"),b=timeSweep(A,c,0,{places:D.wall.pois}),f=timeSweep(A,0,c,{places:D.wall.pois}),k=timeSweep(A,0,c,{places:D.wall.pois,calm:true}),r=timeSweep(A,c,0,{places:D.wall.pois,reduce:true}),
   n=timeSweep(A,stopIndex(A,"quake"),stopIndex(A,"rebuild"),{places:D.wall.pois}),nr=timeSweep(A,stopIndex(A,"quake"),stopIndex(A,"rebuild"),{places:D.wall.pois,reduce:true}),mono=true,last=c;
   for(var t=0;t<=b.dur_s;t+=0.02){var v=sweepAt(b,t);if(v>last+1e-9)mono=false;last=v}
-  return{back:b.events.map(function(e){return e.y}),bt:b.events.map(function(e){return e.t}),fwd:f.events.map(function(e){return e.y}),dur:b.dur_s,calm:k.dur_s,fdur:f.dur_s,steps:r.steps,rv:[sweepAt(r,0.25),sweepAt(r,0.36)],mono:mono,end:sweepAt(b,b.dur_s+1),
+  return{back:b.events.map(function(e){return e.y}),bt:b.events.map(function(e){return e.t}),fwd:f.events.map(function(e){return e.y}),dur:b.dur_s,calm:k.dur_s,eras:k.events.map(function(e){return e.ys.join("+")}),fdur:f.dur_s,steps:r.steps,rv:[sweepAt(r,0.25),sweepAt(r,0.36)],mono:mono,end:sweepAt(b,b.dur_s+1),
     none:{n:n.events.length,d:n.dur_s,k:n.knots.length},nr:nr.dur_s}})()`);
-ok('[sweep] c. 1700 back to 1147: each Built year on its own beat, newest first (1700, 1590, 1520, 1500, 1300), times rising, the axis never turning back; forward the reverse; Calm slower; Reduce Motion steps; none between: one glide (Reduce Motion: a cut)',
+ok('[sweep] c. 1700 back to 1147: each Built year on its own beat, newest first (1700, 1590, 1520, 1500, 1300), times rising, the axis never turning back; forward the reverse; Calm slower, an era at a time (1300+1500, 1520, 1590+1700); Reduce Motion steps; none between: one glide (Reduce Motion: a cut)',
   sw.back.join() === '1700,1590,1520,1500,1300' && sw.bt.every((t, i) => i === 0 || t > sw.bt[i - 1]) && sw.fwd.join() === '1300,1500,1520,1590,1700' && sw.mono && sw.end === 0 && sw.calm > sw.fdur * 1.4 &&
+  /* Calm: an era at a time (80 → 100 % · The wall and Time, _4.11 §8.2): the places between the same two stops on one beat */
+  sw.eras.join() === '1300+1500,1520,1590+1700' &&
   sw.steps === true && sw.rv[0] === 3 && sw.rv[1] < 3 && sw.none.n === 0 && sw.none.k === 2 && sw.none.d >= 0.6 && sw.nr === 0, sw);
 
 // ---------- [zoom] ----------

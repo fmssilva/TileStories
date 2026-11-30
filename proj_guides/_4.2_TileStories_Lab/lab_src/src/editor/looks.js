@@ -6,10 +6,14 @@
    its Used by from the uses' picks */
 
 /* the Library's own kinds (index 5.2 owns them): edited here */
-var LOOKS_OWN=["wall life","model on wall"];
+var LOOKS_OWN=["wall life","model on wall","time of day"];
 /* a numeric knob's range in the Library (W's ranges where its Editor had them: 22_wall_life_rows.js) */
 var LOOKS_RANGE={count:[1,20,1],speed_cm_s:[5,60,1],size_cm:[2,20,1],every_min_s:[2,60,1],every_max_s:[2,90,1],delay_s:[0,5,0.1],stay_s:[0.5,10,0.5],
-  wipe_s:[0,6,0.1],rise_s:[0,4,0.1],feather_cm:[0,10,0.5],strength:[0,1,0.05],amp_cm:[0,5,0.1],speed:[0.2,3,0.1],angle_deg:[0,120,5],dur_s:[0,3,0.1]};
+  wipe_s:[0,6,0.1],rise_s:[0,4,0.1],feather_cm:[0,10,0.5],strength:[0,1,0.05],amp_cm:[0,5,0.1],speed:[0.2,3,0.1],angle_deg:[0,120,5],dur_s:[0,3,0.1],
+  /* the time of day (80 → 100 %): a grade's strength, the windows' glows, the mist (a nested knob by its path) */
+  "grade.k":[0,1,0.02],glows:[0,1,0.05],mist:[0,1,0.05]};
+/* a choice knob's options in the Library (its values in words: core/effects.js EFFECT_VALUES) */
+var LOOKS_CHOICE={"grade.blend":["screen","multiply"]};
 /* a form in words: "same", "still", or the knobs it changes, each by its word label (core/effects.js EFFECT_LABELS) */
 function looksForm(f,at){return f==="same"?"as it is":f==="still"?"still":Object.keys(f).map(function(k){var p=at?at+"."+k:k,v=f[k];
   return v&&typeof v==="object"&&!Array.isArray(v)?looksForm(v,p):effectLabel(p)+" "+effectValueWord(p,v)}).join(", ")}
@@ -21,7 +25,10 @@ function looksDecl(l){return rowRo("Calm · Reduced · still",looksForm(l.calm)+
 function looksUses(l){var us=effectUsesOf(l.id);return '<div class="note">Used by '+us.length+(us.length?": an edit here reaches every one.":".")+'</div>'+
   us.map(function(u){var n=edNode(u.node);return refRow(u.where,null,'data-gonode="'+esc(u.node)+'"',"Go to "+(n?n.id+" "+n.title:u.node),"Opens the Editor where this use picks the look.")}).join("")}
 /* a knob of an own look, edited in place: a slider (a number), On / Off (a switch), or its value read only */
-function looksKnob(i,n,v){var p="D.effects.looks."+i+".o."+n,r=LOOKS_RANGE[n],k=effectLabel(n);
+/* (80 → 100 %) a knob that holds knobs (a time of day's grade: blend, tint, strength) is drawn knob by knob, each by its path */
+function looksKnob(i,n,v){var p="D.effects.looks."+i+".o."+n,r=LOOKS_RANGE[n]||LOOKS_RANGE[n.split(".").pop()],k=effectLabel(n),ch=LOOKS_CHOICE[n];
+  if(v&&typeof v==="object"&&!Array.isArray(v))return Object.keys(v).map(function(m){return looksKnob(i,n+"."+m,v[m])}).join("");
+  if(ch)return row(k,pseg(p,ch,ch.map(function(x){return effectValueWord(n,x)})),"A knob of this look: every use takes the new value (one Undo step).");
   if(typeof v==="number"&&r)return row(k,pslider(p,r[0],r[1],r[2]),"A knob of this look: every use takes the new value (one Undo step).");
   if(typeof v==="boolean")return row(k,pseg(p,["true","false"],["On","Off"]),"A knob of this look: every use takes the new value (one Undo step).");
   return rowRo(k,Array.isArray(v)?"rgb("+v.join(", ")+")":effectValueWord(n,v),"A knob of this look, fixed in the Lab.")}
@@ -37,6 +44,8 @@ function looksFoldout(){return fo("lk:looks","Looks by kind",null,function(){ret
     return fo("lk:k:"+kind.replace(/ /g,"-"),esc(k.name)+' <span class="sub">· '+n+(n===1?" look":" looks")+(LOOKS_OWN.indexOf(kind)>=0?"":" · lives in "+(home?home.id:k.home))+'</span>',null,function(){return looksKind(kind)},3)}).join("")},2)}
 on("edCard.html",function(h,part){return part==="library"?looksFoldout()+h:h});
 /* each own knob's demo: the wall, where a Wall Life look plays (its drawing comes with the wall, P4) */
-rowDemos(function(key){if(/^D\.effects\.looks\.\d+\.o\./.test(key))return{wall:true,ring:"#wall"}});
+/* (80 → 100 %) a time of day look's knob: the wall at the stop that picks it, the time control open on its dial (world/time-day.js) */
+rowDemos(function(key){var m=/^D\.effects\.looks\.(\d+)\.o\./.exec(key);if(!m)return;var l=D.effects.looks[+m[1]];
+  if(l&&l.kind==="time of day"&&typeof tdShowLook==="function")return{wall:true,wait:0,act:function(){tdShowLook(l.id)},ring:".tc-day|.tc"};return{wall:true,ring:"#wall"}});
 /* the self-test: an own knob changes what its look and the wall's uses resolve to (their drawing comes in P4) */
 on("modelSig.sig",function(h){return sigWant(/D\.effects\./)?h+"#looks:"+JSON.stringify(LOOKS_OWN.map(function(k){return effectLooks(k).map(function(l){return effectResolve({look:l.id}).o})}).concat(D.wall.onWall.map(function(u){return effectResolve(u).o}))):h});

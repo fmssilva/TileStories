@@ -33,7 +33,7 @@ var ST_RULES={glide_s:1.3,drift:0.07,margin:1.7,lift:0.12,find_margin:2,hint_s:6
 var ST={el:{},raf:0,held:{id:"",t0:0},iv:0};
 G.story=null;G.storyLast=null;G.storyHeard=G.storyHeard||[];
 /* the visitor's options for a plan */
-function stCtx(){var p=profileNow();return{len:lengthNow(),aud:audienceNow(),lang:langNow().lang,motion:{reduce:reduceMotion(),calm:motionCalm()},text:p.text}}
+function stCtx(){var p=profileNow();return{len:lengthNow(),aud:audienceNow(),lang:langNow().lang,motion:{reduce:motionOf("transition")!=="play",calm:motionCalm()},text:p.text}}
 /* the default way: no camera, the film; with it, the wall first, unless the visitor picked the film for the show this visit */
 function stWayDefault(){if(!cameraOn())return"film";return sgMem().showWay==="film"?"film":"wall"}
 

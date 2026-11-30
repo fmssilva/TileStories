@@ -9,7 +9,7 @@
 // [pills]  call 193: with the wall tour playing, Explore shows no wall pointer pill over its list;
 // [forms]  Fun: no Watch the morning and no clock, the dial's Fun words; Reduce Motion: the day is a cut; text L: the life line a list;
 //          PT: the breadcrumb in Portuguese;
-// [editor] 3.1 › Time › The day (Its look, Offer it at the real hour), Library › 5.2 › The time of day, 3.3.8's Go to a time, Before
+// [editor] 3.1 › Time › The day (Its look, Offer it at the real hour), Library › 5.2 › Looks by kind › Time of day looks, 3.3.8's Go to a time, Before
 //          and After's Two stops, 4.3 › Quick Facts › Its life line, 3.2 › a section's sound When: each row with its ▸ demo and its ? help;
 //          Its look set to As painted on Night draws no night.
 // MUTATE=1 (or a list: zoom, day, now, card, step, butterfly, pills, forms, editor): no clock; Night without its floor; no offer; no chip;
@@ -29,7 +29,7 @@ const { chromium, labUrl } = require('./pw');
   const base = 'if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t14o")}P.guide.mute=true;P.introSeen=true;P.profile.asked=true;var ob=ph.querySelector(".onb");if(ob)ob.remove();D.app.welcome.on=false;D.wall.routeRules.ambient.on=false;clearInterval(ST.iv);setWall("lisbon");setProfile("lang","en");P.profile.audience="expert";P.profile.motion="phone";P.profile.text="m";P.profile.length="classic";emit("profileChanged","audience");""';
   await R(base); await W(500);
   if (MUT.includes('zoom')) await R('tcClock=function(){return""};""');
-  if (MUT.includes('day')) await R('dayLookOf("tod_night").floor=null;""');
+  if (MUT.includes('day')) await R('D.effects.looks.filter(function(l){return l.id==="tod_night"})[0].o.floor=null;""'); // the look's one home since 80 → 100 % (q9): the library
   if (MUT.includes('now')) await R('realHourOffer=function(){return null};dateOfferOf=function(){return null};""');
   if (MUT.includes('card')) await R('tcdChipHtml=function(){return""};""');
   if (MUT.includes('step')) await R('stepTimeOf=function(){return""};""');
@@ -61,14 +61,14 @@ const { chromium, labUrl } = require('./pw');
   const ed = await J('(function(){var out={},look=function(sel,lab){var rs=[].filter.call(ed.querySelectorAll(sel+" .row"),function(r){var l=r.querySelector("label");return l&&l.textContent.indexOf(lab)===0});if(!rs.length)return null;var r=rs[0],k=rowKey(r);return{key:k,demo:!!(k&&rowDemoOf(k)),help:!!r.querySelector(".help")}};' +
     'ui.tab="places";ui.level=9;ui.op["wall:time"]=true;ui.op["tm:day"]=true;ui.op["tms:day:night"]=true;renderAll(false);out.look=look(\'[data-fo="tms:day:night"]\',"Its look");out.offer=look(\'[data-fo="tm:day"]\',"Offer it at the real hour");' +
     'var u0=undoCan().undo,s=ed.querySelector(\'[data-fo="tms:day:night"] [data-sel$=".look"]\');if(s){s.value="";s.dispatchEvent(new Event("change",{bubbles:true}))}out.none=stopOf("day","night").look;out.drawn=(function(){setTime("day",3,"editor");worldDraw(performance.now()/1000);var d=TD.drawn;setTime("day",1,"home");return d?(d.kb>0?d.b:"")+(d.ka>0?d.a:""):""})();stopOf("day","night").look="tod_night";renderAll(false);' +
-    'ui.tab="library";ui.op["tod:looks"]=true;ui.op["tod:l:tod_night"]=true;renderAll(false);out.strength=look(\'[data-fo="tod:l:tod_night"]\',"Strength");out.glows=look(\'[data-fo="tod:l:tod_night"]\',"The windows");' +
+    'ui.tab="library";ui.op["lk:looks"]=true;ui.op["lk:k:time-of-day"]=true;ui.op["lk:l:tod_night"]=true;renderAll(false);out.strength=look(\'[data-fo="lk:l:tod_night"]\',"Strength");out.glows=look(\'[data-fo="lk:l:tod_night"]\',"The windows");' +
     'ui.tab="places";ui.op={};ui.op["pl:media"]=true;ui.op["pl:cmp"]=true;renderAll(false);var bi=D.poi.card.findIndex(function(b){return b.kind==="before_after"}),src=D.poi.card[bi].c.source;D.poi.card[bi].c.source="stops";renderAll(false);out.stops=look(\'[data-fo="pl:cmp"]\',"Then stop");out.cmp=compareCfg(D.poi.card[bi].c,"painting");D.poi.card[bi].c.source=src;renderAll(false);' +
     'out.life=koptRows("quick_facts").indexOf("Its life line")>=0&&!!rowDemoOf("D.card.blockDefs.quick_facts.o.life");' +
     'out.step=!!rowDemoOf("D.tour.tours.painting.time.r:r4")&&(function(){try{return pipe("gstep.first","",{ref:"r:r4",act:"show",text:{en:""}},0).indexOf("Go to a time")>=0}catch(e){return false}})();' +
     'out.sound=!!rowDemoOf("D.wall.zones.0.sound.at");return out})()');
   ok('[editor] 3.1 › The day: Its look and Offer it at the real hour, each ▸ and ?; Its look set to As painted leaves the night as painted',
     ed && ed.look && ed.look.demo && ed.look.help && ed.offer && ed.offer.demo && ed.offer.help && ed.none === '' && !ed.drawn, ed);
-  ok('[editor] 5.2 › The time of day (Strength, the windows\' glows), Before and After\'s Two stops (Then stop; its labels from the stops), Quick Facts\' Its life line, 3.3.8\'s Go to a time, a section sound\'s When: each its ▸ demo and its ? help',
+  ok('[editor] 5.2 › Looks by kind › Time of day looks (Strength, the windows\' glows), Before and After\'s Two stops (Then stop; its labels from the stops), Quick Facts\' Its life line, 3.3.8\'s Go to a time, a section sound\'s When: each its ▸ demo and its ? help',
     ed && ed.strength && ed.strength.demo && ed.strength.help && ed.glows && ed.glows.demo && ed.stops && ed.stops.demo && ed.stops.help && ed.cmp && ed.cmp.source === 'tiles' && /As painted/.test(JSON.stringify(ed.cmp.blabel)) && /Today/.test(JSON.stringify(ed.cmp.alabel)) && ed.life && ed.step && ed.sound, ed);
   } catch (e) { fails++; console.log('FAIL crashed: ' + e.message) }
   ok('no page errors', errs.length === 0, errs.slice(0, 5));

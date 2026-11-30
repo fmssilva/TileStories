@@ -57,7 +57,10 @@ function worldFrame(){WORLD.raf=0;var c=document.getElementById("world");if(!wor
 function worldReveal(){WORLD.t0=performance.now()/1000;lifeReset();worldKick()}
 
 /* ----- one frame: Wall Life under the places (a repaint, a flat animation), the places (regions, points, labels), Wall Life over them ----- */
-function worldDraw(now){var e=worldEnv(),x=e.ctx;WORLD.env=e;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,e.c.width,e.c.height);x.setTransform.apply(x,e.base);
+/* (80 → 100 % · The wall and Time: the stray "drawImage ... a canvas element with a width or height of 0" at an extreme camera zoom) a
+   frame whose canvas has no size draws nothing: every offscreen copy a hook draws (worldOff: the day's look, the spotlight, the depth
+   layers, a scene's layers) takes the canvas's size, so none of them can be drawn at 0 */
+function worldDraw(now){var e=worldEnv(),x=e.ctx;WORLD.env=e;if(!e.c.width||!e.c.height){WORLD.empty=(WORLD.empty||0)+1;return}x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,e.c.width,e.c.height);x.setTransform.apply(x,e.base);
   /* the told place (round P9.1, call 110 a: a tour on the wall answers world.told, world/world-tour.js): its spotlight dims the rest */
   var told=firstAnswer("world.told")||null;WORLD.told=told;var tp=told&&told.dim?D.wall.pois.filter(function(p){return p.id===told.id})[0]:null;if(told&&told.k<1)WORLD.busy=true;
   lifeDraw(e,now,"under");emit("world.drawUnder",e,now);
@@ -90,7 +93,8 @@ function worldPlace(e,p,now,fp,tp,told){var tm=firstAnswer("world.placeTime",p,n
   var o=pt.o,kk=1/e.sc,lv=placeLevel(p),la=Math.max(0,Math.min(1,(now-start)/0.4))*dim;if(pt.fx.form==="still")la=dim;
   // a prepared place (call 153 d) keeps its quieter marker and no name: the Depth's own places lead
   if(prep||!prefOf("labels")||lv&&lv.layers.label===false||o.label==="off"||o.label==="focus"&&!f)return;
-  var Rm=o.size_pt/2*kk*(small?0.75:1),name=L(p.name)+(tm&&tm.tag?" · "+tm.tag:"");
+  // a lost place's year: its short tag at rest, the whole words in focus (world/time-wall.js twlTag)
+  var tg=tm?(f>0.5&&tm.tagFocus?tm.tagFocus:tm.tag):"",Rm=o.size_pt/2*kk*(small?0.75:1),name=L(p.name)+(tg?(tm.tagShort&&tg===tm.tag?" ":" · ")+tg:"");
   if(showRegion&&pres==="region"){var b=placeBox(p);drawWallLabel(e,name,b.x0,b.y0-(o.label_pt/2+10)*kk,kk,o,la,"left",p)}
   else if(o.label_pos==="below")drawWallLabel(e,name,p.pos.x,p.pos.y+Rm+(wallLabelPt(o)/2+10)*kk,kk,o,la,"center",p);
   else drawWallLabel(e,name,p.pos.x+Rm+6*kk,p.pos.y,kk,o,la,"left",p)}

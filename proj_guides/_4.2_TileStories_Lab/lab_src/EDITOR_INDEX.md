@@ -1,7 +1,21 @@
-# The TileStories Editor index (version 2.30.0, edit in place, 2026-11-29)
+# The TileStories Editor index (version 2.31.0, edit in place, 2026-11-29)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.31.0** (2026-11-29) records round 80 → 100 % · The wall and Time (calls 178, 207, 208; `_4.11` §9 q9). One foldout moves
+into the list that holds its kind's siblings; rows are added on Marker Config › Markers, 3.1, 3.3.7, 3.3.8 and 5.2; no node moved:
+- **Library › 5.2 › Looks by kind** gains the kind **Time of day looks** (Dawn, Dusk, Night: an own kind, edited in place: Grade
+  (Lighter · Darker), Its tint (read only), Strength, Its floor (read only), the windows' glows, Mist on the river, Stars, Its painted part
+  (read only); each with its Calm, Reduced, still, cost and cue, and its uses: the Day axis's stops). The foldout **Library › 5.2 › The
+  time of day** (`tod:looks`) is retired into it (one look system; Unity `EffectDefinition` of kind Time of day, a URP Volume).
+- **3.1 › The wall's time** gains **Rules**: **Home after a pause** (Never · 10 min · 30 min · 1 hour, 30 by default) and **One control
+  on screen** (passive: the fixed rule, the time control and Today's city never open together). Data `D.wall.time.rules`.
+- **3.1 › The wall's time › a Years stop** gains **Fun's picture** (a picture on its tick of Fun's ruler).
+- **Marker Config › Markers › Through time** (`mk:time`) gains **Its year by the name** (Short "–1755" · Full "until 1755" · On focus).
+- **3.3.7 › Header** gains **Then picture** (Split then and now's Then side; the Second picture is its Now side).
+- **3.3.8 › a step › Go to a time** is each step's own: a later step on the same block has its own picker ("As its block's first step"
+  until one is picked).
 
 **Version 2.30.0** (2026-11-29) records round P10.13 (the whole prototype fits together; call 205 (2)). No node moved; two games move
 from a foldout of 3.1 to the games' own list:

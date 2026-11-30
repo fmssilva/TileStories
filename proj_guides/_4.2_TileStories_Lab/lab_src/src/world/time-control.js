@@ -18,7 +18,7 @@
    Places › The wall › Time is its Editor (the axes and their stops in place, the Automatic proposals, each row's ▶).
    Unity: TimeControlView (UI Toolkit: a Slider with tick elements, a Button for As painted), placed low over the AR view, above the
    action bar; TimeState's one writer. */
-["tc_title","tc_home","tc_done","tc_aria","tc_menu_line","tc_offer","tc_home_line","tc_hl_aria","tc_zoom_aria","tc_zoom_back","tc_zoom_line","tc_zoom_watch","tm_crumb_line"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
+["tc_title","tc_home","tc_done","tc_spacing","tc_spacing_aria","tc_era_years","tc_aria","tc_menu_line","tc_offer","tc_home_line","tc_hl_aria","tc_zoom_aria","tc_zoom_back","tc_zoom_line","tc_zoom_watch","tm_crumb_line"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 var TC_RULES={idle_s:25,step:0.1};
 /* is the control open (and on which host) */
 function tcOpen(){return!!ui.tc}
@@ -27,16 +27,30 @@ function tcTicks(){return ui.tc?ui.tc.stops:[]}
 function tcIdx(){var A=axisOf("years");return tcTicks().map(function(id){return stopIndex(A,id)})}
 /* the visitor's stops of an axis (axisStops for the phone's audience and visit length) */
 function tcVisible(){return axisStops("years",{aud:audienceNow(),len:lengthNow()}).map(function(s){return s.id})}
-/* a share of the track (0..1) as the axis's position, and back: the ticks are equal steps, the axis moves evenly between two ticks */
-function tcVOf(f){var ix=tcIdx(),n=ix.length-1;if(n<1)return ix[0]||0;var x=Math.max(0,Math.min(1,f))*n,i=Math.min(n-1,Math.floor(x));return ix[i]+(x-i)*(ix[i+1]-ix[i])}
-function tcFracOf(v){var ix=tcIdx(),n=ix.length-1;if(n<1)return 0;if(v<=ix[0])return 0;if(v>=ix[n])return 1;for(var i=0;i<n;i++)if(v<=ix[i+1])return(i+(v-ix[i])/Math.max(0.001,ix[i+1]-ix[i]))/n;return 1}
+/* a share of the track (0..1) as the axis's position, and back: the ticks are equal steps, the axis moves evenly between two ticks; with
+   Expert's True spacing (80 → 100 %: ui.tc.spacing) the track is the years themselves, first tick to last (1700 and 1758 close, 1147 far) */
+function tcTrue(){return!!(ui.tc&&ui.tc.spacing)}
+function tcYears(){var A=axisOf("years"),ix=tcIdx();return[timeYear(A,ix[0]||0),timeYear(A,ix[ix.length-1]||0)]}
+function tcVOf(f){var ix=tcIdx(),n=ix.length-1;if(n<1)return ix[0]||0;f=Math.max(0,Math.min(1,f));
+  if(tcTrue()){var Y=tcYears();return timeVOf("years",Y[0]+f*(Y[1]-Y[0]))}var x=f*n,i=Math.min(n-1,Math.floor(x));return ix[i]+(x-i)*(ix[i+1]-ix[i])}
+function tcFracOf(v){var ix=tcIdx(),n=ix.length-1;if(n<1)return 0;if(v<=ix[0])return 0;if(v>=ix[n])return 1;
+  if(tcTrue()){var Y=tcYears(),y=timeYear("years",v);return Y[1]>Y[0]?Math.max(0,Math.min(1,(y-Y[0])/(Y[1]-Y[0]))):0}
+  for(var i=0;i<n;i++)if(v<=ix[i+1])return(i+(v-ix[i])/Math.max(0.001,ix[i+1]-ix[i]))/n;return 1}
+/* a tick's place on the track (its share): equal steps, or by its year (True spacing) */
+function tcTickAt(j,n){return tcTrue()?tcFracOf(tcIdx()[j]):j/n}
+/* Expert's eras above the track (80 → 100 %, B1's To 100 %): the wall's eras (Languages & Terms › eras: a span of years each), each where
+   its years fall on the ruler, its name inside when it has room, its years and how long it lasted in its title; none for Fun */
+function tcEras(){if(audienceNow()==="fun"||typeof termsOf!=="function")return[];var Y=tcYears(),big=["l","xl"].indexOf(profileNow().text)>=0,w=(ph.offsetWidth||390)-64;
+  return termsOf("era").map(function(e){var lo=Math.max(Y[0],e.from==null?Y[0]:+e.from),hi=Math.min(Y[1],e.to==null?Y[1]:+e.to);if(!(hi>lo))return null;
+    var a=tcFracOf(timeVOf("years",lo)),b=tcFracOf(timeVOf("years",hi)),yrs=Math.round(hi-lo),nm=L(e.name),room=(b-a)*w;
+    return{from:a,to:b,label:!big&&room>=nm.length*6+8?nm:"",title:nm+" · "+(e.from==null?"until ":e.from+"-")+(e.to==null?"":e.to)+" · "+fmt(TXT("tc_era_years"),yrs),yrs:yrs,id:e.id}}).filter(Boolean)}
 /* the words a tick and the value show: a journey's act its own tick word (P10.9's: c. 1700, 1755, 1758, Today); Fun a stop's own words
    (Long ago), else its name; Expert its date (Today for now) */
 function tcStopWord(id,full){var A=axisOf("years"),s=stopOf(A,id),T0=ui.tc;if(!s)return"";if(T0&&T0.scene){var a=actOf(T0.scene.sc,id);if(a)return TXT(a.stop)}
   var fun=audienceNow()==="fun",d=parseDate(s.date),date=d&&d.now?L(s.name):s.date;if(fun)return L(s.fun||s.name);return full?date+(d&&d.now?"":" · "+L(s.name)):date}
 /* open it: o {host: "menu" (the ✦'s Through time) | "journey" (after a scene's acts), stops (the ticks' ids; a menu: the visitor's), scene
    (the journey's scene, its end on Done), line (said as it opens: the ✦'s offer)} */
-function tcShow(o){o=o||{};var TS=timeState();ui.tc={host:o.host||"menu",stops:o.stops||tcVisible(),scene:o.scene||null,by:o.host==="journey"?"journey":"visitor",lastTouch:performance.now(),
+function tcShow(o){o=o||{};if(timeRules().oneControl&&ui.city&&ui.city.on&&typeof mlClose==="function")mlClose();var TS=timeState();ui.tc={host:o.host||"menu",stops:o.stops||tcVisible(),scene:o.scene||null,by:o.host==="journey"?"journey":"visitor",lastTouch:performance.now(),
     slid:{from:TS.years,stops:[timeStop("years",TS.years)],moves:0},said:[],glide:null};
   if(o.scene)o.scene.slid=ui.tc.slid;tcDraw();emit("tc.opened",ui.tc.host);
   if(o.line){ui.tc.said.push(o.line);say(TXT(o.line),function(){},function(){})}
@@ -53,30 +67,36 @@ function tcDone(why){var T0=ui.tc;if(!T0)return;if(T0.scene){if(T0.scene.log)wsL
 function tcDraw(){var T0=ui.tc;if(!T0)return;var el=ph.querySelector(".tc");if(!el){el=document.createElement("div");el.className="tc";ph.appendChild(el)}
   var TS=timeState(),A=axisOf("years"),big=["l","xl"].indexOf(profileNow().text)>=0,fun=audienceNow()==="fun",ids=T0.stops,n=Math.max(1,ids.length-1),f=tcFracOf(TS.years),cur=A.stops[timeStop(A,TS.years)].id,
     at=ids.indexOf(cur),word=tcStopWord(cur,true);
-  var hls=tcHls(),Z=TS.zoom?hlOf(TS.zoom.id):null;
-  el.className="tc tc--"+T0.host+(big?" tc--big":"")+(fun?" tc--fun":"")+(Z?" tc--zoom":"");el.setAttribute("role","group");el.setAttribute("aria-label",TXT("tc_title"));
+  var hls=tcHls(),Z=TS.zoom?hlOf(TS.zoom.id):null,eras=Z?[]:tcEras();
+  el.className="tc tc--"+T0.host+(big?" tc--big":"")+(fun?" tc--fun":"")+(Z?" tc--zoom":"")+(eras.length?" tc--eras":"");el.setAttribute("role","group");el.setAttribute("aria-label",TXT("tc_title"));
   // the stop now (its date and name: the focal point), the track over the ticks (a highlight its band), the zoom ruler when one is open,
   // then the actions: ⌂ As painted, a host's own (the map's offer at Today), Done
   // a tick inside a highlight whose words are the band's own (Fun's "The big shake") leaves them to the band: the name shows once
-  el.innerHTML=compHtml("slider",{v:f,label:"",valueText:word,ticks:ids.map(function(id,j){var w=big?"":tcStopWord(id,false),h0=hls.filter(function(h){return h.ids.indexOf(id)>=0})[0];return{at:j/n,label:h0&&tcSameWords(w,h0.label)?"":w,hl:!!h0}}),
+  var lastAt=-1,ticks=ids.map(function(id,j){var w=big?"":tcStopWord(id,false),h0=hls.filter(function(h){return h.ids.indexOf(id)>=0})[0],at=tcTickAt(j,n),s=stopOf(A,id);
+    // true spacing: a tick too close to the last named one keeps its dot (its words in the value when the wall is there)
+    if(tcTrue()&&lastAt>=0&&at-lastAt<0.12&&id!==cur)w="";if(w)lastAt=at;return{at:at,label:h0&&tcSameWords(w,h0.label)?"":w,hl:!!h0,icon:fun&&!big&&s&&s.pic?s.pic:""}});
+  el.innerHTML=compHtml("slider",{v:f,label:"",valueText:word,ticks:ticks,eras:eras,
       bands:hls.map(function(h){return{from:h.from,to:h.to,label:h.label,attrs:' data-tc="hl" data-hl="'+esc(h.id)+'" role="button" tabindex="0" aria-label="'+esc(fmt(TXT("tc_hl_aria"),h.label))+'"'+(Z&&Z.id===h.id?' aria-pressed="true"':' aria-pressed="false"')}}),
-      aria:{min:1,max:ids.length,now:Math.round((f*n+1)*100)/100,text:TXT("tc_aria")+", "+word+(at>=0?", "+(at+1)+" / "+ids.length:"")},attrs:' data-tc="v"'}).replace(/(<i class="ts-slider__band"[^>]*><em>[^<]*)(<\/em>)/g,"$1"+tcZoomIn()+"$2")+
+      aria:{min:1,max:ids.length,now:Math.round((f*n+1)*100)/100,text:TXT("tc_aria")+", "+word+(at>=0?", "+(at+1)+" / "+ids.length:"")},attrs:' data-tc="v"'+(tcTrue()?' data-spacing="true"':"")}).replace(/(<i class="ts-slider__band"[^>]*><em>[^<]*)(<\/em>)/g,"$1"+tcZoomIn()+"$2")+
     (Z?tcZoomHtml(Z,TS.zoom.v):"")+
     '<div class="tc__acts">'+compHtml("chip",{label:TXT("tc_home"),icon:"home",kind:"suggestion",attrs:' data-tc="home"'+(TS.years===axisHome(A)?' aria-current="true"':"")})+
+    (!fun&&!Z&&!big?compHtml("chip",{label:TXT("tc_spacing"),icon:"lines",kind:"filter",attrs:' data-tc="spacing" aria-pressed="'+tcTrue()+'" aria-label="'+esc(TXT("tc_spacing_aria"))+'"'}):"")+
     pipe("tc.acts","",T0)+compHtml("chip",{label:TXT("tc_done"),kind:"suggestion",attrs:' data-tc="done"'})+'</div>';
   if(Z)tcLens(el,Z.id);
+  // Fun: the guide holds the ruler's thumb, a lever it pulls through time (the mascot's still on the thumb; Mascot Off: the thumb alone)
+  var th=fun&&!Z&&typeof gbAzu==="function"&&gbAzu()&&typeof mascotStill==="function"?el.querySelector('[data-tc="v"] .ts-slider__thumb'):null;if(th){th.classList.add("tc__lever");th.insertAdjacentHTML("beforeend",'<span class="tc__guide">'+mascotStill()+'</span>')}
   // a journey: under the scene's top bar (clear of the guide's ledge and the dock); the ✦'s: low, above the guide and the action bar
   if(T0.host==="journey"){el.style.bottom="";el.style.top=(wtTopBand()+48)+"px"}else{var lo=[".gbtn-wrap",".mainc .mn-bar"].map(function(q){var x=ph.querySelector(q);return x&&x.getClientRects().length?x.offsetTop:ph.offsetHeight}),b=ph.offsetHeight-Math.min.apply(null,lo)+8;el.style.top="";el.style.bottom=b+"px"}}
 /* the visitor moves it (a drag, a key): the wall's time follows; Reduce Motion snaps to the nearest tick at once */
 function tcSet(f,why){var T0=ui.tc;if(!T0)return;if(T0.glide){timeGlideStop();T0.glide=null}var ix=tcIdx(),n=ix.length-1;
-  if(reduceMotion()&&n>0)f=Math.round(f*n)/n;var v=Math.round(tcVOf(f)*100)/100;T0.lastTouch=performance.now();T0.slid.moves++;
+  if(motionOf("travel")!=="play"&&n>0)f=Math.round(f*n)/n;var v=Math.round(tcVOf(f)*100)/100;T0.lastTouch=performance.now();T0.slid.moves++;
   setTime("years",v,T0.by);var i=timeStop("years",v);if(T0.slid.stops[T0.slid.stops.length-1]!==i)T0.slid.stops.push(i);T0.slid.min=Math.min(T0.slid.min==null?99:T0.slid.min,v)}
 /* let go: Calm settles on the nearest tick (a glide), Reduce Motion is already there */
 function tcRelease(){var T0=ui.tc;if(!T0||!motionCalm())return;var ix=tcIdx(),n=ix.length-1,f=tcFracOf(timeState().years);tcGlide(ix[Math.round(f*n)],T0.by)}
 /* the sweep (call 184 a) of the wall's Years axis to v (by), the one runner every host uses (the control's tap and ⌂, the map's Today's
    city, a tour step later): world/time-plan.js timeSweep paces it (each place's year on its own beat; Calm slower; Reduce Motion holds
    each beat, a cut). then() at its end. G.timeGlide is the sweep running (its plan for the tests and the console) */
-function timeGlide(v,by,then){var TS=timeState(),from=TS.years,sw=timeSweep("years",from,v,{places:D.wall.pois,calm:motionCalm(),reduce:reduceMotion()}),t0=performance.now();
+function timeGlide(v,by,then){var TS=timeState(),from=TS.years,sw=timeSweep("years",from,v,{places:D.wall.pois,calm:motionCalm(),reduce:motionOf("transition")!=="play"}),t0=performance.now();
   timeGlideStop();if(!sw.dur_s){setTime("years",v,by);if(then)then();return}
   var run=G.timeGlide={sw:sw,to:v,by:by,raf:0},step=function(now){if(G.timeGlide!==run)return;var t=(now-t0)/1000;
     if(t<sw.dur_s){setTime("years",Math.round(sweepAt(sw,t)*1000)/1000,by);run.raf=requestAnimationFrame(step)}else{G.timeGlide=null;
@@ -89,7 +109,7 @@ function timeGlideStop(){var g=G.timeGlide;if(g){cancelAnimationFrame(g.raf);G.t
 /* the control's glide: the shared sweep, the control marked busy while it runs */
 function tcGlide(v,by,then){var T0=ui.tc;if(T0)T0.glide=true;timeGlide(v,by,function(){if(ui.tc){ui.tc.glide=null;tcDraw()}if(then)then()})}
 /* a tap on the track (no drag): the sweep to the point tapped (Calm and Reduce Motion: to the nearest tick), the visitor's */
-function tcTap(f){var T0=ui.tc;if(!T0)return;var ix=tcIdx(),n=ix.length-1;f=Math.max(0,Math.min(1,f));if((reduceMotion()||motionCalm())&&n>0)f=Math.round(f*n)/n;var v=Math.round(tcVOf(f)*100)/100;
+function tcTap(f){var T0=ui.tc;if(!T0)return;var ix=tcIdx(),n=ix.length-1;f=Math.max(0,Math.min(1,f));if((motionOf("travel")!=="play"||motionCalm())&&n>0)f=Math.round(f*n)/n;var v=Math.round(tcVOf(f)*100)/100;
   T0.lastTouch=performance.now();T0.slid.moves++;feedback("tap");tcGlide(v,T0.by,function(){var T1=ui.tc;if(!T1)return;var i=timeStop("years",v);if(T1.slid.stops[T1.slid.stops.length-1]!==i)T1.slid.stops.push(i);T1.slid.min=Math.min(T1.slid.min==null?99:T1.slid.min,v)})}
 /* ⌂ As painted: home, and the guide's line */
 function tcHome(){var T0=ui.tc;if(!T0)return;T0.lastTouch=performance.now();feedback("tap");tcGlide(axisHome("years"),"home");if(T0.said.indexOf("tc_home_line")<0||T0.scene){T0.said.push("tc_home_line");say(TXT("tc_home_line"),function(){},function(){})}}
@@ -115,9 +135,9 @@ ph.addEventListener("keydown",function(e){var hb=e.target.closest&&e.target.clos
   var t=e.target.closest&&e.target.closest('[data-tc="v"]');if(!t||!ui.tc)return;var n=Math.max(1,tcIdx().length-1),d={ArrowLeft:-TC_RULES.step,ArrowDown:-TC_RULES.step,ArrowRight:TC_RULES.step,ArrowUp:TC_RULES.step,Home:-9,End:9}[e.key];if(d==null)return;
   e.preventDefault();e.stopPropagation();
   // Reduce Motion snaps to the ticks: its arrows step a whole tick (a tenth would snap back to the same one)
-  tcSet(tcFracOf(timeState().years)+(reduceMotion()&&Math.abs(d)<1?(d<0?-1:1):d)/n,"key");tcRelease();var k=ph.querySelector('.tc [data-tc="v"]');if(k)k.focus()},true);
-ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest('.tc [data-tc="home"],.tc [data-tc="done"],.tc [data-tc="zback"],.tc [data-tc="zwatch"]');if(!t||!ui.tc)return;e.stopPropagation();e.preventDefault();
-  if(t.dataset.tc==="home"){tcHome();return}if(t.dataset.tc==="zwatch"){feedback("tap");var sid=t.dataset.story;storyPlay(sid,{by:"the zoom"});return}if(t.dataset.tc==="zback"){feedback("tap");ui.tc.lastTouch=performance.now();setZoom(null,0,"visitor");if(ui.tc.said.indexOf("tm_crumb_line")<0){ui.tc.said.push("tm_crumb_line");say(TXT("tm_crumb_line"),function(){},function(){})}return}feedback("tap");tcDone("done")},true);
+  tcSet(tcFracOf(timeState().years)+(motionOf("travel")!=="play"&&Math.abs(d)<1?(d<0?-1:1):d)/n,"key");tcRelease();var k=ph.querySelector('.tc [data-tc="v"]');if(k)k.focus()},true);
+ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest('.tc [data-tc="home"],.tc [data-tc="done"],.tc [data-tc="zback"],.tc [data-tc="zwatch"],.tc [data-tc="spacing"]');if(!t||!ui.tc)return;e.stopPropagation();e.preventDefault();
+  if(t.dataset.tc==="home"){tcHome();return}if(t.dataset.tc==="spacing"){feedback("tap");ui.tc.lastTouch=performance.now();ui.tc.spacing=!ui.tc.spacing;emit("tc.spacing",ui.tc.spacing);tcDraw();var sb=ph.querySelector('.tc [data-tc="spacing"]');if(sb)sb.focus();return}if(t.dataset.tc==="zwatch"){feedback("tap");var sid=t.dataset.story;storyPlay(sid,{by:"the zoom"});return}if(t.dataset.tc==="zback"){feedback("tap");ui.tc.lastTouch=performance.now();setZoom(null,0,"visitor");if(ui.tc.said.indexOf("tm_crumb_line")<0){ui.tc.said.push("tm_crumb_line");say(TXT("tm_crumb_line"),function(){},function(){})}return}feedback("tap");tcDone("done")},true);
 
 /* ----- the highlights on the ruler and the zoom ruler (round B2, call 184 c) ----- */
 /* the highlights the open control shows: each its band on the track (its span; a single year a short band round its tick), its label
@@ -134,7 +154,7 @@ function tcSameWords(a,b){var n=function(s){return String(s||"").toLowerCase().r
 function tcHlOpen(id){var T0=ui.tc,h=hlOf(id);if(!T0||!h)return;T0.lastTouch=performance.now();feedback("tap");var TS=timeState();if(TS.zoom&&TS.zoom.id===id){setZoom(null,0,"visitor");return}
   var sp=hlSpanV("years",h),by=T0.by;tcGlide(sp.v0,by,function(){setZoom(id,0,by);if(ui.tc&&ui.tc.said.indexOf("tc_zoom_line")<0&&!(G.scene&&G.scene.saying)){ui.tc.said.push("tc_zoom_line");say(TXT("tc_zoom_line"),function(){},function(){})}emit("tc.zoomed",id)})}
 /* the zoom ruler moved by the visitor (a drag, a tap): Reduce Motion snaps to its stops */
-function tcZoomSet(f){var T0=ui.tc,Z=timeState().zoom,h=Z&&hlOf(Z.id);if(!T0||!h)return;var n=Math.max(1,h.zoom.stops.length-1);f=Math.max(0,Math.min(1,f));if(reduceMotion())f=Math.round(f*n)/n;T0.lastTouch=performance.now();setZoom(Z.id,Math.round(f*n*100)/100,"visitor")}
+function tcZoomSet(f){var T0=ui.tc,Z=timeState().zoom,h=Z&&hlOf(Z.id);if(!T0||!h)return;var n=Math.max(1,h.zoom.stops.length-1);f=Math.max(0,Math.min(1,f));if(motionOf("travel")!=="play")f=Math.round(f*n)/n;T0.lastTouch=performance.now();setZoom(Z.id,Math.round(f*n*100)/100,"visitor")}
 /* let go: Calm settles on the nearest stop */
 function tcZoomRelease(){var Z=timeState().zoom;if(Z&&motionCalm())setZoom(Z.id,Math.round(Z.v),"visitor")}
 /* the zoom ruler: its day and moment (the focal point), its track over its stops (Expert their hours; Fun none: its words above), Back
@@ -169,6 +189,18 @@ on("screenChanged",function(){var card=ui.view==="main"&&ui.stop!=="closed";
   if(ui.tcBack&&ui.view!=="main"){ui.tcBack=false;timeHome("home");return}
   if(ui.tcBack&&!ui.tc&&ui.view==="main"&&ui.stop==="closed"){ui.tcBack=false;if(timeAway())tcShow({host:"menu"})}});
 
+/* ----- home after a pause (D.wall.time.rules.home_min; TimeRule.PauseHome): the phone put away (the page hidden) or left untouched that
+   long; the first touch or look back finds the wall at home (a scene or a story playing keeps its own time) ----- */
+var TM_PAUSE={last:Date.now()};
+function tmPauseCheck(){var now=Date.now(),gap=now-TM_PAUSE.last;TM_PAUSE.last=now;if(!timePauseHome(gap)||G.scene||G.story||!(timeAway()||timeState().zoom))return false;
+  if(ui.tc)tcHide();timeGlideStop();timeHome("home");emit("time.pausedHome",Math.round(gap/60000));return true}
+ph.addEventListener("pointerdown",tmPauseCheck,true);ph.addEventListener("keydown",tmPauseCheck,true);
+document.addEventListener("visibilitychange",function(){if(document.hidden)TM_PAUSE.last=Date.now();else tmPauseCheck()});
+/* the self-test: a stop's Fun's picture changes Fun's ruler (the ticks Fun sees: each its picture and its words), drawn here as Fun's view */
+on("modelSig.sig",function(h){if(!sigWant(/D\.wall\.time\.axes\.\d+\.stops\.\d+\.(pic|fun)$/))return h;return h+"#tcfun:"+axisStops("years",{aud:"fun",len:"classic"}).map(function(s){return(s.pic||"")+":"+L(s.fun||s.name)}).join(",")});
+/* a rule's row changes no picture: what it does is behaviour (the self-test's class) */
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.time\\.rules\\.|"));
+
 /* ----- the ✦ menu: Through time (the wall on the phone, a Years axis with stops, no scene or control already open) ----- */
 function tcOffered(){var A=axisOf("years");return!!A&&A.stops.length>1&&worldOn()&&ui.stop==="closed"&&!G.scene&&!ui.tc}
 on("gb.items",function(out){if(!tcOffered())return out;var i=out.indexOf("view");out=out.slice();out.splice(i>=0?i+1:out.length,0,"time");return out});
@@ -189,6 +221,7 @@ var TM_FROM={built:"from a place's Built year",timeline:"from a Timeline block's
 edPart("wall:time",function(){var T0=D.wall.time,props=tmProposals(),TS=timeState();return fo("wall:time",'The wall\'s time <span class="sub">· the wall\'s axes and their stops: where the wall rests, and what the time control offers</span>',null,function(){
   return rowRo("Through time",T0.axes.map(function(a){return L(a.name)+" ("+a.stops.length+" stops, home "+tmStopWords(a,a.home)+")"}).join(" · "),
       "The wall's one clock: every surface reads it (the scene's acts, the markers through time, the uses' When, the card's Timeline). A wall with no axis shows no time control. Unity: WallTimeDefinition, TimeState.")+
+    tmRulesRows()+
     T0.axes.map(function(a,ai){var b="D.wall.time.axes."+ai,yrs=a.kind==="years",vis=yrs?tcVisible():null;
       return fo("tm:"+a.id,esc(L(a.name))+' <span class="sub">· '+(yrs?"years, from "+esc(a.stops[0].date)+" to "+esc(tmStopWords(a,a.stops[a.stops.length-1].id)):"the day: "+a.stops.map(function(s){return esc(L(s.name))}).join(", "))+'</span>',null,function(){
         return row("Home",psel(b+".home",a.stops.map(function(s){return[s.id,tmStopWords(a,s.id)]})),yrs?"Where the wall rests: As painted, the panel's own date. ⌂ on the time control comes back here; a tour's end and a long pause too.":"The hour the wall rests at (the painting's daylight).")+
@@ -201,9 +234,16 @@ edPart("wall:time",function(){var T0=D.wall.time,props=tmProposals(),TS=timeStat
                 rowRo("It is","year "+(stopYear(s)!=null?Math.round(stopYear(s)):"?")+(s.scene?" · plays the scene "+s.scene:"")+(actOfAny(s.id)?" · an act of the earthquake's scene (its patches: On the wall › the scene's Acts)":"")+(s.from?" · accepted "+s.from:""),"What reads this stop: the markers through time (each place's Built and Lost), the scene's acts, the uses' When."):"")+
                 row("Name",tmWords(ai,si,"name"),"What the time control and the guide call it, in every language.")+
                 (yrs?row("Fun's words",tmWords(ai,si,"fun"),"Fun's own words for it, when they differ (Long ago, The big shake): words before numbers. Empty: its name."):"")+
+                (yrs?row("Fun's picture",psel(sb+".pic",[["","None"]].concat(TM_PICS.map(function(k){return[k,TM_PIC_WORDS[k]]}))),"The picture on its tick of Fun's ruler (a picture before numbers), above its words."):"")+
                 row("Importance",pseg(sb+".imp",["1","2","3"],["1","2","3"]),"Who sees it, as places do: Fun sees importance 1 (four ticks), Expert at a Quick visit 1-2, Expert every stop.")+
                 (!yrs&&typeof tdStopRows==="function"?tdStopRows(a,s,sb):"")},4)}).join("")+
           (yrs?tmHighlights(a,ai):"")},3)}).join("")+pipe("tm.rows","")})});
+/* 3.1 › The wall's time › Rules (80 → 100 %): the rules a wall may set, as data (D.wall.time.rules; Unity WallTimeDefinition's fields):
+   Home after a pause (an option: a museum's visit pauses longer than a street's) and One control on screen (a fixed rule, shown: two
+   controls of the same clock on the AR view at once compete for the visitor's eye and thumb) */
+function tmRulesRows(){var R=timeRules();return fo("tm:rules",'Rules <span class="sub">· home after '+(+R.home_min>0?R.home_min+" min":"never")+' of pause · one control on screen</span>',null,function(){
+  return row("Home after a pause",psel("D.wall.time.rules.home_min",[["0","Never"],["10","10 min"],["30","30 min"],["60","1 hour"]]),"A visit left this long (the phone put away, or nothing touched) comes back to the wall at home, As painted: the visitor who looks up again finds the wall as it is, not a time they had forgotten. Never: the wall stays where they left it.")+
+    rowRo("One control on screen",R.oneControl?"On: the time control and Today's city never open together":"Off","A fixed rule: the one opening takes the other's place (Today's city from the control's offer closes the control; Through time closes Today's city). Two controls of the same clock on the AR view would compete for the visitor's eye and thumb.")},3)}
 /* 3.1 › Time › an axis's Highlights (round B2, call 184 c): each an event of the axis drawn in the accent on the uniform ruler, its span,
    its name, and its zoom ruler (the span it opens, its unit, its stops: each a moment and the scene's still it shows), in place; + Add a
    highlight at the stop the wall shows; each row's ▶ opens its zoom on the phone. Unity: TimeHighlight entries on TimeAxisDefinition */
@@ -231,6 +271,8 @@ ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
   // one Undo step (the Editor's own click step): a new highlight at the stop the wall shows, its zoom with no stops yet
   var A=D.wall.time.axes[+t.dataset.tmhadd],st=A.stops[timeStop(A,timeState()[A.id])],n=(A.highlights||[]).length+1;A.highlights=A.highlights||[];
   A.highlights.push({id:"hl_"+Date.now().toString(36),name:T("Highlight "+n,"Destaque "+n),span:{from:st.date,to:st.date},zoom:{from:"",to:"",unit:"hours",stops:[]}});renderAll(true)},true);
+/* the pictures a stop may show on Fun's ruler (UI icons) and their words */
+var TM_PICS=["tower","crown","church","frame","crack","ruins","grid","ship","camera","landmark"],TM_PIC_WORDS={tower:"A tower",crown:"A crown",church:"A church",frame:"A painting",crack:"A crack",ruins:"Ruins",grid:"A new grid",ship:"A ship",camera:"A camera (today)",landmark:"A landmark"};
 /* the stop's words in the Editor: its date and name */
 function tmStopWords(a,id){var s=stopOf(a,id);return s?(s.date?s.date+" · ":"")+L(s.name):id}
 function tmSpanWords(d){var p=parseDate(d);return!p?"no year":p.now?"this year, now":p.lo===p.hi?String(p.lo):p.lo+" to "+p.hi}
@@ -246,13 +288,13 @@ ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
   if(t.dataset.tmgo){var q=t.dataset.tmgo.split("|");if(ui.view!=="main"||ui.stop!=="closed")goScreen("main",{stop:"closed"});setTime(q[0],+q[1],"editor");renderAll(false);worldKick();return}
   // one Undo step each: the Editor's own click step (editor/shell.js) holds D as it was
   if(t.dataset.tmhide){D.wall.time.hidden.push(t.dataset.tmhide);renderAll(true);return}
-  var p=tmProposals()[+t.dataset.tmacc];if(!p)return;var TS=timeState(),y=parseDate(p.date).y,A=axisOf("years"),i=A.stops.filter(function(s){var d=parseDate(s.date);return d&&d.y<y}).length,id=timeAccept(A,p);
-  // the clock keeps its stop: a stop added before it moves its index on by one
-  if(TS.years>=i)TS.years=Math.round((TS.years+1)*1000)/1000;emit("configChanged");emit("timeChanged",{axis:"years",v:TS.years,by:"editor"});renderAll(true);worldKick()},true);
+  var p=tmProposals()[+t.dataset.tmacc];if(!p)return;timeAccept(axisOf("years"),p);
+  // the clock keeps its stop by itself (G.time holds stop ids, 80 → 100 %): its index reads one on when the new stop comes before it
+  var TS=timeState();emit("configChanged");emit("timeChanged",{axis:"years",v:TS.years,was:TS.years,by:"editor"});renderAll(true);worldKick()},true);
 ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.tmdate)return;e.stopImmediatePropagation();var q=t.dataset.tmdate.split("|"),s=D.wall.time.axes[+q[0]].stops[+q[1]];if(!s)return;
   s.date=String(t.value).trim();clearTimeout(ui.tmDateT);ui.tmDateT=setTimeout(function(){emit("configChanged");renderPhone(true);worldKick()},250)},true);
-/* an Undo that adds or takes away a stop moves the stops' indices: the wall goes home rather than read another stop */
-var TM_N=0;on("undo.applied",function(){var A=axisOf("years"),n=A?A.stops.length:0;if(TM_N&&n!==TM_N&&G.time)timeHome("editor");TM_N=n});
-on("timeChanged",function(){var A=axisOf("years");TM_N=A?A.stops.length:0});
+/* an Undo that adds or takes away a stop: the wall stays on its stop (G.time holds stop ids, 80 → 100 %); the readers redraw at its new
+   index (the control's ticks, the markers) */
+on("undo.applied",function(){if(!G.time)return;if(ui.tc)tcDraw();worldKick()});
 rowDemos(function(key){if(/^D\.wall\.time\.axes\.\d+\.highlights\./.test(key)||/^tx:tc_(zoom|hl)_/.test(key))return{wall:true,wait:0,act:function(){if(!ui.tc)tcShow({host:"menu"});var h=axisHighlights("years")[0];if(h&&!timeState().zoom)tcHlOpen(h.id)},ring:".tc"};
   if(/^D\.wall\.time\./.test(key)||/^tx:tc_/.test(key))return{wall:true,wait:0,act:function(){if(!ui.tc)tcShow({host:"menu"})},ring:".tc"}});

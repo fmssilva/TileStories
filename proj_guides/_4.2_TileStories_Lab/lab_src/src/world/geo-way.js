@@ -42,7 +42,7 @@ function gwHereAt(){var SP=geoSitePlace(geoNow());if(!SP)return null;var pl=D.wa
     s=worldToScreen(SP.inside?SP.x:SP.end==="left"?0:pl.w,y),W=ph.offsetWidth,m=12;return{SP:SP,x:Math.max(m,Math.min(W-m,s.x)),y:Math.max(80,Math.min(ph.offsetHeight-140,s.y)),held:s.x<m||s.x>W-m}}
 function gwHerePaint(){var el=ph.querySelector(".gw-here");if(!gwHereOn()){if(el)el.remove();return}var A=gwHereAt();if(!A){if(el)el.remove();return}
   var fun=audienceNow()==="fun",SP=A.SP,line=SP.inside?L(D.wall.geo.site.name):fmt(TXT("gw_here_past"),gwPast(SP.past_m)),end=SP.inside?"":SP.end,
-    still=motionCalm()||reduceMotion(),h=(fun?'<span class="gw-here__guide'+(still?"":" is-waving")+'">'+mascotStill()+'</span>':"")+'<span class="gw-here__t"><b>'+TXH("gw_here")+'</b><small>'+esc(line)+'</small></span>'+(end?'<i class="gw-here__end" aria-hidden="true">'+(end==="right"?"›":"‹")+'</i>':"");
+    still=motionOf("ambient loop")!=="play",h=(fun?'<span class="gw-here__guide'+(still?"":" is-waving")+'">'+mascotStill()+'</span>':"")+'<span class="gw-here__t"><b>'+TXH("gw_here")+'</b><small>'+esc(line)+'</small></span>'+(end?'<i class="gw-here__end" aria-hidden="true">'+(end==="right"?"›":"‹")+'</i>':"");
   if(!el){el=document.createElement("div");ph.appendChild(el)}
   el.className="gw-here"+(fun?" gw-here--fun":"")+(end?" gw-here--"+end:"")+(A.held?" is-held":"");el.setAttribute("role","note");el.setAttribute("aria-label",TXT("gw_here")+": "+line);
   if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}el.style.left=A.x+"px";el.style.top=A.y+"px"}

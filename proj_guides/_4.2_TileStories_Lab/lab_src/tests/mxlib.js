@@ -1,6 +1,7 @@
 // The matrix pass's runner (round P10.13; world/matrix-scenes.js): opens the Lab page over the local server, runs the console's mx_* scenes
 // named, prints PASS / FAIL per scene and one "MATRIX <row> <cells json>" line each (the table of _4.11 §7 is made from them).
 // MUTATE=1 (the mutation "shown"): every row's part reported outside the phone, so every cell breaks and each scene turns red.
+// MUTATE=rows (80 → 100 %): the ✦ menu's rows may shrink again (item 207's break): the rows started from the ✦ menu break at Fun and text L.
 const { chromium, labUrl } = require('./pw');
 module.exports = async function mxRun(name, ids) {
   let fails = 0; const ok = (n, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + n + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 1500) : '')); };
@@ -15,6 +16,9 @@ module.exports = async function mxRun(name, ids) {
     await R('if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("' + name + '")}P.guide.mute=true;P.introSeen=true;P.profile.asked=true;var ob=ph.querySelector(".onb");if(ob)ob.remove();D.app.welcome.on=false;D.wall.routeRules.ambient.on=false;setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);""');
     await W(500);
     if (MUT.includes('shown')) await R('mxShown=function(){return "mutated: outside"};""');
+    // the mutation "rows" (80 → 100 %): the ✦ menu's rows may shrink again (item 207's fix taken out); the matrix's row check catches it
+    // where the menu is longest (Fun at text L), so the rows started from the ✦ menu turn red
+    if (MUT.includes('rows')) await p.addStyleTag({ content: '.gbmenu .ts-row,.gbmenu>*{flex-shrink:1!important;min-height:0!important;overflow:hidden!important}' });
     MUT.forEach(m => console.log('MUTATION: ' + m));
     for (const id of ids) {
       const s = await Promise.race([J('(function(){var i=AGSCENES.findIndex(function(s){return s.id==="' + id + '"});return agRunScene(i).then(function(r){return{ok:r.ok,note:r.note}})})()'), new Promise(r => setTimeout(() => r('TIMEOUT'), 280000))]);

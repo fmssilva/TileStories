@@ -1271,6 +1271,20 @@ What each test file in this folder checks, by the modules it covers. How to run 
   table of `_4.11` §7). `tests/test14v.js` (about 4 min): the routes (mx_tour, mx_topic, mx_story_route, mx_mine); `tests/test14w.js`
   (about 4 min): mx_hunt, mx_rally, mx_puzzle, mx_quest; `tests/test14x.js` (about 4 min): mx_sort, mx_guess, mx_pairs, mx_today;
   `tests/test14y.js` (about 3 min): mx_acts, mx_day (with item 204's check: the show drives the day's looks, Night with its floor), mx_reel,
-  mx_shelf (MUTATE: shown, every row's part reported outside the phone). Stale expectations updated in the same round (each says the call
+  mx_shelf (MUTATE: shown, every row's part reported outside the phone; rows, the ✦ menu's rows free to shrink again: the rows started from
+  the ✦ menu break at Fun and text L). Every cell's part and the ✦ menu before its tap are read by `mxOverlap`: no row over the next, none
+  squeezed below its words. Stale expectations updated in the same round (each says the call
   that changed it): test8t (set_time), test9da, test9m, test9h (the wall's moments in the ✦ menu), test10g, test10i, test11k (pipe), test12u
   (the routes' record), test13j (6.2's list, call 205), test13u (two mutations on one line), test14g (Time's foldouts).
+- **80 → 100 % · The wall and Time** (calls 178, 207, 208; `_4.11` §8.1, §8.2, §9 q9): `tests/test14z.js` (about 2 min) through the
+  developer's controls: [ids] Accept a stop before the wall's 1758 and Undo it (real clicks): the wall stays at 1758 (G.time holds stop
+  ids); [rules] Home after a pause (a real pick, an 11-minute pause, a real tap: home; Never: it stays) and one control on screen (Today's
+  city from the control's chip closes it; Through time from the ✦ menu closes the city bar); [looks] Library › 5.2 › Looks by kind › Time
+  of day looks (3), Dusk's Strength typed reaches the wall's look through the resolver, one Undo; Dusk warm (a mid grey's red over its blue
+  by 40+), never darker; one Day axis a wall; [dial] Fun's lever and the yawn at night (real arrow keys), Expert none; [ruler] Fun's tick
+  words inside the control and clear of each other (wrapped under their pictures), each its picture, the guide on the thumb; Expert's eras, True spacing (a real click: c. 1700 at 62.9 %); [card]
+  the palace at 1758: In 1758, "In 1758: in ruins", a 1758 block first away from home, the Timeline's Now and the Split's pictures from the
+  data; [wall] the Lost tag Short "–1755", the whole words in focus, Full, On focus; the camera at 0.3 with no page error (MUTATE: ids,
+  pause, one, cond, eras, lever, ends). Stale expectations updated (each naming the change): test11v (its copy of src/ is the whole folder,
+  the kinds 19: the map layers since B2 and the time of day since q9), test14o (the day's looks in Looks by kind; its mutation on the
+  library's look), test14h (Calm's sweep an era at a time), geo_time in `world/geo-scenes.js` (one control: the city bar's own ⌂).

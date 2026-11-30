@@ -182,7 +182,7 @@ var ED_PLAN={
   "4.5":[{part:"tpl:starters"}],
   "4.6":[{all:"s5"}],
   "4.7":[{all:"s8"},{part:"s8topics"}],
-  "5.2":[{fo:"lk:looks",src:"library"},{fo:"tod:looks",src:"library"},{fo:"eg:Media",src:"library"},{fo:"eg:Interactive",src:"library"},{fo:"s5viewer",src:"card"}],
+  "5.2":[{fo:"lk:looks",src:"library"},{fo:"eg:Media",src:"library"},{fo:"eg:Interactive",src:"library"},{fo:"s5viewer",src:"card"}],
   "7.1":[{from:"s7mascot"},{fo:"s7who"},
     {fo:"gt:look",t:"Look",s:"what the mascot is: its character and its 3D model",parts:[{from:"s7mascot"},"Character",{part:"set:guide.mascot"},"Model","Props",
       {fo:"gt:tools",t:"Model tools",s:"the 3D model's clips, Import… and a model from a picture",deep:true,badge:LAB_ONLY,parts:["3D model","Play a clip","Import…","Generate from a picture"]}]},

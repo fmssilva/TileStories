@@ -14,10 +14,11 @@
    - Lit like now (A4) and the year's round (A5): the visitor's real hour (the Lab clock: the preview bar's The hour, else this computer's,
      on Test › Today is's date) at dusk or night offers that look once a visit, at a natural pause and the one pace (OFFER_PACE's
      ambient); on 1 November, Expert only, the anniversary's sober offer opens the earthquake's morning. Never automatic.
-   Places › The wall › Time › The day (its stops' looks, Offer it at the real hour) and Library › 5.2 › The time of day are its Editor.
+   Places › The wall › Time › The day (its stops' looks, Offer it at the real hour) and Library › 5.2 › Looks by kind › Time of day looks
+   (editor/looks.js: the looks in place, one look system with the wall's other looks) are its Editor.
    Unity PROPOSED: TimeDayDial (UI Toolkit: a VisualElement drawn by Painter2D, a RadialSlider), DayLookVolume (a URP Volume profile on
    the wall copy's material: a Shader Graph tint, a max() floor and an emissive mask), SolarRule, TimeOfferRule. */
-["tc_day_aria","tm_dial_line","tm_offer_dusk","tm_offer_night","tm_offer_1nov","tm_offer_yes","pbar_hour","pbar_hour_here"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
+["tc_day_aria","tm_dial_line","tm_yawn","tm_offer_dusk","tm_offer_night","tm_offer_1nov","tm_offer_yes","pbar_hour","pbar_hour_here"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 var TD={said:{},drawn:null,offer:null,freeT0:0,patch:null};
 /* a natural pause before an offer (s of an idle main screen), the dial's size (wall-free units of its SVG) */
 var TD_RULES={pause_s:8,dial:48,ring:17};
@@ -27,18 +28,22 @@ function tdAngle(v){return 270+90*v}
 function tdXY(deg,r){var a=deg*Math.PI/180,c=TD_RULES.dial/2;return[Math.round((c+r*Math.sin(a))*100)/100,Math.round((c-r*Math.cos(a))*100)/100]}
 /* the stop's words: Fun's own, else its name */
 function tdWord(s){return L(audienceNow()==="fun"&&s.fun||s.name)}
-function tdDialHtml(){var A=axisOf("day");if(!A||A.stops.length<2)return"";var v=timeState().day,at=A.stops[timeStop(A,v)],word=tdWord(at),R=TD_RULES.ring,c=TD_RULES.dial/2,k=tdXY(tdAngle(v),R),night=v>2.5||v<0.25;
-  return'<div class="tc-day'+(night?" is-night":"")+'" data-tcday role="slider" tabindex="0" aria-label="'+esc(TXT("tc_day_aria"))+'" aria-valuemin="1" aria-valuemax="'+A.stops.length+'" aria-valuenow="'+(timeStop(A,v)+1)+'" aria-valuetext="'+esc(word)+'">'+
+/* (80 → 100 %) Fun's lever: the knob on a handle from the dial's middle (a big switch a child pulls round: up the day, down the night), the
+   sun on it by day, the moon at night */
+function tdLever(c,k,night){return'<line class="tc-day__lever" x1="'+c+'" y1="'+c+'" x2="'+k[0]+'" y2="'+k[1]+'"></line><circle class="tc-day__hub" cx="'+c+'" cy="'+c+'" r="2.6"></circle>'+
+  (night?"":[0,45,90,135,180,225,270,315].map(function(d){var a=d*Math.PI/180;return'<line class="tc-day__ray" x1="'+(k[0]+7.2*Math.sin(a)).toFixed(2)+'" y1="'+(k[1]-7.2*Math.cos(a)).toFixed(2)+'" x2="'+(k[0]+9.4*Math.sin(a)).toFixed(2)+'" y2="'+(k[1]-9.4*Math.cos(a)).toFixed(2)+'"></line>'}).join(""))}
+function tdDialHtml(){var A=axisOf("day");if(!A||A.stops.length<2)return"";var v=timeState().day,at=A.stops[timeStop(A,v)],word=tdWord(at),R=TD_RULES.ring,c=TD_RULES.dial/2,k=tdXY(tdAngle(v),R),night=v>2.5||v<0.25,fun=audienceNow()==="fun";
+  return'<div class="tc-day'+(night?" is-night":"")+(fun?" tc-day--lever":"")+'" data-tcday role="slider" tabindex="0" aria-label="'+esc(TXT("tc_day_aria"))+'" aria-valuemin="1" aria-valuemax="'+A.stops.length+'" aria-valuenow="'+(timeStop(A,v)+1)+'" aria-valuetext="'+esc(word)+'">'+
     '<svg class="tc-day__dial" viewBox="0 0 '+TD_RULES.dial+' '+TD_RULES.dial+'" aria-hidden="true"><circle class="tc-day__ring" cx="'+c+'" cy="'+c+'" r="'+R+'"></circle>'+
     '<path class="tc-day__horizon" d="M'+(c-R-4)+' '+c+'H'+(c+R+4)+'"></path>'+
     A.stops.map(function(s,i){var p=tdXY(tdAngle(i),R);return'<circle class="tc-day__stop'+(s.id===at.id?" is-at":"")+'" cx="'+p[0]+'" cy="'+p[1]+'" r="2.2"></circle>'}).join("")+
-    '<circle class="tc-day__knob" cx="'+k[0]+'" cy="'+k[1]+'" r="5.6"></circle>'+(night?'<circle class="tc-day__bite" cx="'+(k[0]+2.6)+'" cy="'+(k[1]-1.8)+'" r="4.4"></circle>':"")+'</svg>'+
+    (fun?tdLever(c,k,night):"")+'<circle class="tc-day__knob" cx="'+k[0]+'" cy="'+k[1]+'" r="'+(fun?6.4:5.6)+'"></circle>'+(night?'<circle class="tc-day__bite" cx="'+(k[0]+2.6)+'" cy="'+(k[1]-1.8)+'" r="4.4"></circle>':"")+'</svg>'+
     '<span class="tc-day__word">'+esc(word)+'</span></div>'}
 on("tc.acts",function(h){return h+tdDialHtml()});
 /* the Day axis glides to a position (the dial's tap, an offer): dayGlidePlan's seconds, linear (Reduce Motion: a cut); G.dayGlide its run */
 /* call 196 (3): on the cyclic day a glide goes forward round the clock (night on to dawn, never back through the day); o.raw: straight to it
    (the arrows' one step back) */
-function tdGlide(to,by,then,o){var TS=timeState(),from=TS.day;if(!(o&&o.raw))to=dayForward(from,to,"day");var pl=dayGlidePlan(from,to,{calm:motionCalm(),reduce:reduceMotion()}),t0=performance.now();tdGlideStop();
+function tdGlide(to,by,then,o){var TS=timeState(),from=TS.day;if(!(o&&o.raw))to=dayForward(from,to,"day");var pl=dayGlidePlan(from,to,{calm:motionCalm(),reduce:motionOf("transition")!=="play"}),t0=performance.now();tdGlideStop();
   if(!pl.dur_s){setTime("day",to,by);if(then)then();return pl}var run=G.dayGlide={plan:pl,to:to,by:by,raf:0},step=function(now){if(G.dayGlide!==run)return;var t=(now-t0)/1000;
     if(t<pl.dur_s){setTime("day",Math.round((from+(to-from)*t/pl.dur_s)*1000)/1000,by);run.raf=requestAnimationFrame(step)}else{G.dayGlide=null;setTime("day",to,by);if(then)then()}};
   run.raf=requestAnimationFrame(step);return pl}
@@ -50,11 +55,18 @@ function tdVOfPoint(el,x,y){var r=el.querySelector(".tc-day__dial").getBoundingC
 /* the dial's first turn: the guide's line (once a control's session) */
 function tdTouched(){if(ui.tc)ui.tc.lastTouch=performance.now();if(TD.said.dial)return;TD.said.dial=1;if(!(G.scene&&G.scene.saying))say(TXT("tm_dial_line"),function(){},function(){})}
 on("tc.opened",function(){TD.said={}});
+/* (80 → 100 %) the guide yawns when Fun puts the city to bed: the Day axis settles at night by the visitor's hand (the dial, the lever), once
+   a control's session; the mascot's mouth open wide while it says it (azMood: the open mouth), then back */
+var TD_YAWN={s:2.6};
+on("timeChanged",function(c){if(!c||c.axis!=="day"||c.by!=="visitor"||!ui.tc||audienceNow()!=="fun"||TD.said.yawn)return;var A=axisOf("day"),ni=stopIndex(A,"night");if(ni<0||Math.abs(c.v-ni)>0.001)return;
+  TD.said.yawn=1;ui.yawnT=performance.now()+TD_YAWN.s*1000;if(typeof azApply==="function")azApply();emit("tod.yawned");if(!(G.scene&&G.scene.saying))say(TXT("tm_yawn"),function(){},function(){});
+  setTimeout(function(){ui.yawnT=0;if(typeof azApply==="function")azApply()},TD_YAWN.s*1000)});
+on("azMood.answer",function(){if(ui.yawnT&&performance.now()<ui.yawnT)return"surprised"});
 ph.addEventListener("pointerdown",function(e){var d=e.target.closest&&e.target.closest(".tc [data-tcday]");if(!d||!ui.tc)return;e.preventDefault();e.stopPropagation();tdGlideStop();
   var x0=e.clientX,y0=e.clientY,drag=false,mv=function(ev){if(!drag&&!tapMoved(ev.clientX-x0,ev.clientY-y0))return;drag=true;var el=ph.querySelector(".tc [data-tcday]");if(el)setTime("day",Math.round(tdVOfPoint(el,ev.clientX,ev.clientY)*100)/100,"visitor");tdTouched()},
     up=function(ev){document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);var el=ph.querySelector(".tc [data-tcday]");if(!el)return;feedback("tap");
       // a tap glides to the stop pointed at; a drag let go settles on the nearest stop (Calm, Reduce Motion) or stays
-      var v=drag?timeState().day:tdVOfPoint(el,ev.clientX,ev.clientY),m=axisOf("day").stops.length;if(!drag||motionCalm()||reduceMotion())tdGlide(Math.round(v)%m,"visitor");tdTouched()};
+      var v=drag?timeState().day:tdVOfPoint(el,ev.clientX,ev.clientY),m=axisOf("day").stops.length;if(!drag||motionCalm()||motionOf("travel")!=="play")tdGlide(Math.round(v)%m,"visitor");tdTouched()};
   document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up)},true);
 ph.addEventListener("keydown",function(e){var d=e.target.closest&&e.target.closest(".tc [data-tcday]");if(!d||!ui.tc)return;var st={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(st==null)return;e.preventDefault();e.stopPropagation();
   var A=axisOf("day"),n=A.stops.length-1,v=Math.round(timeState().day)+st,to=A.cyclic?v:Math.max(0,Math.min(n,v));tdGlide(to,"visitor",function(){var k=ph.querySelector(".tc [data-tcday]");if(k)k.focus()},{raw:true});tdTouched()},true);
@@ -63,7 +75,7 @@ on("tc.closed",function(){tdGlideStop()});
 
 /* ----- the looks on the wall ----- */
 /* Night's painted part (the draft), feathered at its edges into the panel, made once (a canvas the picture's size) */
-function tdPatchCanvas(rec){if(TD.patch&&TD.patch.id===rec.id)return TD.patch.ok?TD.patch.c:null;var I=whImg(rec.file);if(!I.ok)return null;var im=I.im,w=im.naturalWidth,h=im.naturalHeight,c=document.createElement("canvas");c.width=w;c.height=h;
+function tdPatchCanvas(rec){if(TD.patch&&TD.patch.id===rec.id)return TD.patch.ok?TD.patch.c:null;var I=whImg(rec.file);if(!I.ok)return null;var im=I.im,w=im.naturalWidth,h=im.naturalHeight,c=document.createElement("canvas");if(!w||!h)return null;c.width=w;c.height=h;
   var x=c.getContext("2d"),f=0.08;x.drawImage(im,0,0);x.globalCompositeOperation="destination-in";[[w,0],[0,h]].forEach(function(d){var g=x.createLinearGradient(0,0,d[0],d[1]);g.addColorStop(0,c32(LIFE_ART.dark,0));g.addColorStop(f,c32(LIFE_ART.dark,1));g.addColorStop(1-f,c32(LIFE_ART.dark,1));g.addColorStop(1,c32(LIFE_ART.dark,0));x.fillStyle=g;x.fillRect(0,0,w,h)});
   TD.patch={id:rec.id,c:c,ok:true};return c}
 /* one look's grade at strength k on a context holding the wall's copy (the plane's units): the tint, then the floor */
@@ -131,23 +143,20 @@ on("screenChanged",function(){if(TD.offer){tdOfferHide()}TD.freeT0=0});
 TD.iv=setInterval(tdOfferTick,1000);
 
 /* ----- the voice registry: the dial and the offers, each audience ----- */
-on("voice.lines",function(V){V.auds(function(a){var who=" ("+(AUDN[a]||a)+")";[["tm_dial_line","the dial"],["tm_offer_dusk","the offer at dusk"],["tm_offer_night","the offer at night"],["tm_offer_1nov","the offer on 1 November"]].forEach(function(x){
+on("voice.lines",function(V){V.auds(function(a){if(a==="fun")V.add("world/time-day","Through time · the yawn at night (Fun)",V.tx("tm_yawn"));var who=" ("+(AUDN[a]||a)+")";[["tm_dial_line","the dial"],["tm_offer_dusk","the offer at dusk"],["tm_offer_night","the offer at night"],["tm_offer_1nov","the offer on 1 November"]].forEach(function(x){
   if(x[0]==="tm_offer_1nov"&&a==="fun")return;V.add("world/time-day","Through time · "+x[1]+who,V.tx(x[0]))})})});
 
 /* ----- Editor: Places › The wall › Time › The day (world/time-control.js draws the axis: each stop's look here, and Offer it at the real
-   hour) and Library › 5.2 › The time of day (Dawn, Dusk, Night: each its grade, floor and painted parts, edited in place) ----- */
+   hour). The looks themselves are Library › 5.2 › Looks by kind › Time of day looks (editor/looks.js, in place) ----- */
 function tdAxisRows(a,b){return row("Offer it at the real hour",pseg(b+".realHour",["offer","off"],["Offer","Off"]),"Lit like now: when the visitor's own hour is dusk or night in Lisbon, the guide offers that look once a visit, at a natural pause (never automatic; the Lab clock in the preview bar, The hour, tries any hour). On 1 November (Test › Today is) Expert is offered the earthquake's morning instead, soberly.")}
-function tdStopRows(a,s,sb){var looks=(D.wall.dayLooks||[]).map(function(l){return[l.id,L(l.name)]});
-  return row("Its look",psel(sb+".look",[["","As painted"]].concat(looks)),"The look the wall takes at this stop (Library › 5.2 › The time of day): a grade on the wall's copy and its painted parts, never a darkened camera. Between two stops the looks blend. "+(s.look?"Now: "+L((dayLookOf(s.look)||{name:T(s.look,s.look)}).name)+".":"Now: as painted."))}
-function tdLooksFoldout(){var Ls=D.wall.dayLooks||[];return fo("tod:looks",'The time of day <span class="sub">· '+Ls.length+' looks on the wall: '+Ls.map(function(l){return esc(L(l.name))}).join(", ")+'</span>',null,function(){
-  return note("Named looks of the wall's Day axis (Places › The wall › Time › The day: each stop picks one). Each is a grade on the wall's copy plus its painted parts; Night never goes below the painting's own darkest blue. Under 3 light changes a second, always.")+
-    Ls.map(function(l,i){var p="D.wall.dayLooks."+i;return fo("tod:l:"+l.id,esc(L(l.name))+' <span class="sub">· '+esc(L(l.words))+'</span>',null,function(){
-      return row("Grade",pseg(p+".grade.blend",["screen","multiply"],["Lighter","Darker"]),"How its tint meets the painting: Lighter (a screen: dawn's pale cool, dusk's warmth, never darker) or Darker (a multiply: the night).")+
-        row("Strength",pslider(p+".grade.k",0,1,0.02),"How strongly its tint grades the wall's copy (0: as painted)."+(l.floor?" Its floor, the painting's own darkest blue ("+l.floor.join(", ")+"): the grade never takes the painting below it, so the night stays a painted night, never a black screen.":"")+
-          (l.patch?" Its painted part: "+(mediaRec(l.patch.media)||{name:l.patch.media}).name+" on the palace's region (Library › All media, a draft); without it the grade alone shows.":""))+
-        (l.glows!=null?row("The windows' glows",pslider(p+".glows",0,1,0.05),"How bright every region with the role Window or door glows at this look (0: none)."):"")+
-        (l.mist!=null?row("Mist on the river",pslider(p+".mist",0,1,0.05),"A soft pale band over the river (Dawn)."):"")+
-""},4)}).join("")},3)}
-on("edCard.html",function(h,part){return part==="library"?h+tdLooksFoldout():h});
-/* each row's demo: the time control open at the look's stop */
-rowDemos(function(key){var m=/^D\.wall\.dayLooks\.(\d+)\./.exec(key);if(m)return{wall:true,wait:0,act:function(){var l=D.wall.dayLooks[+m[1]],A=axisOf("day"),i=A?A.stops.map(function(s){return s.look}).indexOf(l&&l.id):-1;if(!ui.tc)tcShow({host:"menu"});if(i>=0)tdGlide(i,"editor")},ring:".tc-day|.tc"}});
+function tdStopRows(a,s,sb){var looks=effectNamesOf("time of day"),cur=s.look?dayLookOf(s.look):null;
+  return row("Its look",psel(sb+".look",[["","As painted"]].concat(looks)),"The look the wall takes at this stop (Library › 5.2 › Looks by kind › Time of day looks): a grade on the wall's copy and its painted parts, never a darkened camera. Between two stops the looks blend. "+(cur?"Now: "+cur.name+".":"Now: as painted."))}
+/* (80 → 100 %) a time of day look's knob (Library › 5.2 › Looks by kind) shows on the wall at the stop that picks it, the time control open
+   on its dial (tdShowLook, editor/looks.js's demo); the look's frame (tdFrame: the painting's reference colours as that look draws them,
+   dayPixel) is part of the phone's signature, so the self-test sees each grade's value change the wall (the canvas is not in the DOM) */
+function tdShowLook(id){var A=axisOf("day"),i=A?A.stops.map(function(s){return s.look}).indexOf(id):-1;if(!ui.tc)tcShow({host:"menu"});if(i>=0)tdGlide(i,"editor")}
+/* the frame of each look: five of the painting's own colours (the tin white, the cobalt, the ochre, the sky, the river) as the look draws them
+   at full strength, with its parts (glows, mist, stars, patch) */
+var TD_REF=[[244,240,228],[30,55,130],[190,150,80],[150,180,220],[70,100,150]];
+function tdFrame(){return effectNamesOf("time of day").map(function(n){var d=dayLookOf(n[0]);return n[0]+":"+TD_REF.map(function(p){return dayPixel(p,d,1).join(",")}).join("/")+"|"+[d.glows||0,d.mist||0,d.stars?1:0,d.patch?d.patch.media:""].join(",")}).join(";")}
+on("modelSig.sig",function(h){return sigWant(/D\.effects\.looks|D\.wall\.time\.axes\.\d+\.stops\.\d+\.look/)?h+"#tod:"+tdFrame():h});

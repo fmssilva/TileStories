@@ -55,6 +55,12 @@ var EFFECT_KINDS={
      under it (the one look rule: at most 30 %, Calm 15 %), how many names, the reveal along the river and its time, the leaders to a spot */
   "map layer":     {name:"Map layer looks",home:"5.2",surface:"wall",motion:"transition",knobs:["layer","width_pt","casing_pt","glow_pt","band_pt","ring_pt","dim","labels","reveal","reveal_s","leaders"],at:"o",dur:"reveal_s",looks:effectLib("map layer")},
   "wall life":     {name:"Wall Life looks",home:"5.2",surface:"wall",motion:"ambient loop",knobs:["part","sprite","count","speed_cm_s","size_cm","every_min_s","every_max_s","delay_s","edge","stay_s","hide_on_card","look","reveal","wipe_s","feather_cm","strength","subject","color","amp_cm","speed","cover","angle_deg","dur_s","interior","close_on_unfocus","grout","palette_lock","cross_s","field","period_s","flow_cm","vol"],at:"o",strength:["strength","amp_cm","flow_cm"],looks:effectLib("wall life")},
+  /* round 80 → 100 % · The wall and Time (_4.11 §9 q9, call 208 (4)): the day's looks are a kind of the one library: each a grade on the
+     wall's copy (its blend, tint and strength), a floor (Night: the painting's own darkest blue, never below it), and its painted parts
+     (the windows' glows, Dawn's mist, Night's stars and its painted patch). Picked by a stop of the Day axis (Places › The wall's time ›
+     The day › a stop's Its look); edited here in the Library, Unity a URP Volume profile on the wall copy's material (DayLookVolume).
+     Its motion kind: none (a grade never moves; the light changes by the Day axis's glide, dayGlidePlan, Reduce Motion a cut) */
+  "time of day":   {name:"Time of day looks",home:"5.2",surface:"wall",motion:null,knobs:["grade","floor","glows","mist","stars","patch"],at:"o",looks:effectLib("time of day")},
   /* the mascot's gestures (P8.0, _3.9 §4): its looks are the Guide domain's library, D.guide.gestures (mascot/gestures.js), played only
      through the director (mascot/director.js); its motion kind "mascot" (play, play, still) */
   "gesture":       {name:"Mascot gestures",home:"7.1",surface:"mascot",motion:"mascot",knobs:["does","clip","bone","yaw_deg","pitch_deg","lean_deg","ease_s","travel","scale","sound","haptic","dur_s","still_t","weight","root_yaw_deg","tilt_deg","face_deg","in_view","arm","lift_px","crouch","bend_deg","look_s","tap1","tap2","drop"],at:"o",
@@ -63,6 +69,7 @@ var EFFECT_KINDS={
    knob by its path ("line.width_cm"). Unity: the knob's [Tooltip] / display name on EffectDefinition */
 var EFFECT_LABELS={from:"Comes from",dist:"Distance",dur:"Duration",ease:"Easing",stagger:"Stagger",pieces:"Pieces",rot:"Turn",style:"Style",factor:"Factor",source:"Source",
   trigger:"Starts",file:"File",h:"Height",colour:"Colour",spread:"Spread",speed:"Speed",
+  grade:"Grade","grade.blend":"Grade","grade.tint":"Its tint","grade.k":"Strength",floor:"Its floor",glows:"The windows' glows",mist:"Mist on the river",stars:"Stars",patch:"Its painted part","patch.media":"Its painted part","patch.place":"On the place","patch.part":"On its part",
   shape:"Shape",size_pt:"Size (pt)",fill:"Fill",cat:"Category shows as",icon:"Icon",icon_ratio:"Icon size",icon_stroke:"Icon line (px)",rim_pt:"Rim (pt)",rim:"Rim colour",shadow:"Shadow",
   label:"Label",label_style:"Label style",label_pt:"Label size (pt)",label_face:"Label face",label_pos:"Label position",status:"Condition ring",status_gap_pt:"Ring gap (pt)",badge:"Badge",
   badge_ratio:"Badge size",effect:"Effect",effect_strength:"Effect strength",intro:"Appears",
@@ -82,7 +89,7 @@ var EFFECT_LABELS={from:"Comes from",dist:"Distance",dur:"Duration",ease:"Easing
   does:"Does",clip:"Clip",bone:"Bone",yaw_deg:"Turn left or right (°)",pitch_deg:"Turn up or down (°)",lean_deg:"Lean (°)",tilt_deg:"Tips (°)",lift_px:"Lift over (px)",bend_deg:"Bend (°)",weight:"How much of the clip",ease_s:"Eases in (s)",travel:"Travel",scale:"Scale",
   sound:"Sound",haptic:"Haptic"};
 /* a choice knob's values in words, declared with the knobs (call 53 d: Library › 5.2's Wall Life looks read "Particles", never "particles") */
-var EFFECT_VALUES={does:{pose:"A pose from code",clip:"A clip"},bone:{head:"The head",body:"The body"},travel:{none:"None"},part:{repaint:"Repaint",flat:"Flat animation",hinged:"Hinged panel",agent:"A figure passing",particles:"Particles",guest:"Screen guest",video:"Living panel",layers:"Depth layers",flow:"Flow (code)",sound:"A sound on a region"},
+var EFFECT_VALUES={blend:{screen:"Lighter",multiply:"Darker"},does:{pose:"A pose from code",clip:"A clip"},bone:{head:"The head",body:"The body"},travel:{none:"None"},part:{repaint:"Repaint",flat:"Flat animation",hinged:"Hinged panel",agent:"A figure passing",particles:"Particles",guest:"Screen guest",video:"Living panel",layers:"Depth layers",flow:"Flow (code)",sound:"A sound on a region"},
   sprite:{birds:"Birds",tram:"Tram",ship:"Ship",carriage:"Carriage"},field:{clouds:"Clouds drifting",water:"Water flowing"},rise:{none:"Stands there",rise:"Rises from the tiles",fade:"Fades in"},subject:{curtain:"Curtain"},look:{night:"Night"},reveal:{brush:"Brush stroke"},edge:{right:"Right",left:"Left"}};
 /* a knob's word label (its path for a nested one) */
 function effectLabel(path){return EFFECT_LABELS[path]||EFFECT_LABELS[path.split(".").pop()]||path}
@@ -91,6 +98,9 @@ function effectValueWord(path,v){var m=EFFECT_VALUES[path]||EFFECT_VALUES[String
 /* every look of a kind, or of every kind */
 function effectLooks(kind){if(kind)return EFFECT_KINDS[kind].looks();var out=[];Object.keys(EFFECT_KINDS).forEach(function(k){out=out.concat(EFFECT_KINDS[k].looks())});return out}
 /* a look by its id (the library: every kind's looks), or null */
+/* (80 → 100 %) the looks of a kind by id and name only, for a pick list outside the resolver's readers (a world module's Editor row):
+   never their values */
+function effectNamesOf(kind){return EFFECT_KINDS[kind]?EFFECT_KINDS[kind].looks().map(function(l){return[l.id,l.name]}):[]}
 function effectLook(id){var a=effectLooks();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
 /* a look's kind: a card motion's is its type, a card effect's its group, every other look's its own kind */
 function effectKindOf(look){return look.kind||(look.type&&EFFECT_KINDS[look.type]?look.type:look.grp)}
@@ -161,6 +171,8 @@ function effectUsesOf(id){var out=[],add=function(where,node,ref){out.push({wher
     (D.card.sections||[]).forEach(function(s,i){if(startLook(pv("D.card.sections."+i+".start"))===id)add("Detail Card › Sections › "+L(s.name)+" › Start","4.2")})}
   var picks=(D.effects&&D.effects.picks)||{};Object.keys(picks).forEach(function(k){if(picks[k]===id)add("Default pick · "+EFFECT_KINDS[k].name,EFFECT_KINDS[k].home)});
   ((D.wall&&D.wall.onWall)||[]).forEach(function(u){if(u.look===id)add("Places › The wall › On the wall › "+u.name,"3.1")});
+  /* a time of day's uses: the Day axis's stops that pick it (Places › The wall's time › The day › a stop's Its look) */
+  (((D.wall&&D.wall.time)||{}).axes||[]).forEach(function(a){(a.stops||[]).forEach(function(s){if(s.look===id)add("Places › The wall's time › "+L(a.name)+" › "+L(s.name),"3.1","tms:"+a.id+":"+s.id)})});
   ((D.wall&&D.wall.pois)||[]).forEach(function(p){var w=p.world||{},n=L(p.name);((w.onWall)||[]).forEach(function(u){if(u.look===id)add("Places › "+n+" › On the wall › "+u.name,"3.3.5","pl:"+p.id)});
     if(w.point===id)add("Places › "+n+" › Marker look › Point","3.3.3","pl:"+p.id);if(w.region===id)add("Places › "+n+" › Marker look › Region","3.3.3","pl:"+p.id);if(w.tap===id)add("Places › "+n+" › Marker look › On tap","3.3.3","pl:"+p.id);
     (w.shapes||[]).forEach(function(sh){if(sh.look===id)add("Places › "+n+" › Marker look › "+sh.name,"3.3.3","pl:"+p.id)})});
@@ -265,6 +277,16 @@ D.effects={looks:[
   /* round 80 % · The map (_4.10 M6 a, M5): the city in 3D (Massing: its picture rises out of the tiles along the tile grid; Calm one slow
      rise, Reduce Motion a cross-fade; Full tier only) and the new grid (an act's part: today's streets drawn over the act's region) */
   {id:"ml_city3d",name:"Today's city in 3D (Massing)",kind:"map layer",o:{layer:"city3d",width_pt:0,casing_pt:0,glow_pt:0,band_pt:0,ring_pt:0,dim:0.3,labels:0,reveal:"grid",reveal_s:4.5,leaders:false},calm:{reveal_s:9,dim:0.15},reduced:{reveal:"fade",reveal_s:"fade"},still:"the city standing over the painting",cost:"heavy",cue:"button",tier:"full",when:{axis:"years",stops:["today"]}},
+  /* the time of day (round Time 80 % L1; one look system since 80 → 100 %, q9): Dawn and Dusk lighter (a screen: never darker than
+     the painting), Night darker (a multiply over its floor). The grade does not move, so Calm and Reduced keep it; the light changes
+     between two stops by the Day axis's glide (world/time-plan.js dayGlidePlan: Reduce Motion a cut). Dusk's warmth tuned on the phone
+     at 390 px (the P10.13 print read it faintly: a warmer, stronger tint, still a screen) */
+  {id:"tod_dawn",name:"Dawn",kind:"time of day",o:{grade:{blend:"screen",tint:[176,196,236],k:0.46},mist:0.7,glows:0},calm:"same",reduced:"same",still:"the wall graded cool and pale, the mist on the river",cost:"light",cue:"time",
+    words:T("cool and pale, a mist on the river","fresco e pálido, uma névoa no rio")},
+  {id:"tod_dusk",name:"Dusk",kind:"time of day",o:{grade:{blend:"screen",tint:[255,150,72],k:0.62},glows:0.9},calm:"same",reduced:"same",still:"the wall graded warm, the windows lit",cost:"light",cue:"time",
+    words:T("warm, the windows lit one by one (the Dusk moment)","quente, as janelas acesas uma a uma (o momento Entardecer)")},
+  {id:"tod_night",name:"Night",kind:"time of day",o:{grade:{blend:"multiply",tint:[58,78,140],k:0.82},floor:[24,44,104],glows:1,stars:true,patch:{place:"ribeira_palace",part:"palace_front",media:"media:t3_night"}},calm:"same",reduced:"same",still:"the painted night: the palace at night, the windows lit, a few stars",cost:"light",cue:"time",
+    words:T("the painted night: the palace at night, lanterns, the windows lit, a few stars","a noite pintada: o paço à noite, lanternas, as janelas acesas, algumas estrelas")},
   {id:"ml_grid",name:"The new grid (an act's part)",kind:"map layer",o:{layer:"grid",width_pt:2.4,casing_pt:2.2,glow_pt:0,band_pt:0,ring_pt:0,dim:0,labels:0,reveal:"draw",reveal_s:3,leaders:false},calm:"same",reduced:{reveal:"fade",reveal_s:"fade"},still:"the grid drawn over the region",cost:"light",cue:"moment",when:{axis:"years",stops:["today"]}}],
   /* each kind's default look pick (Library › 5.2 for its own kinds; a marker kind's is 2.4's, the On-tap layout's 1.3's) */
   picks:{"point":"pt_glass","region":"rg_soft","marker effect":"mk_pin","on tap":"tap_immersive"}};

@@ -17,7 +17,9 @@
 ["ml_title","ml_menu_line","ml_streets","ml_shore","ml_places","ml_credit","ml_honest","ml_see","ml_km","ml_walk","ml_still","ml_part","ml_gone","ml_inview","ml_more","ml_shore_tag",
  "ml_offer","ml_streets_line","ml_shore_line","ml_spots_line","ml_honest_line"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 /* the fixed rules: Fun's and text L's names at most; the fade out (s); the reveal's soft edge (the plane's share); text L's list */
-var ML_RULES={labels_small:3,out_s:0.6,edge:0.08,inview:6};
+/* spot_gap_px (80 → 100 %, B2's To 100 %): the spots of Today's city closer than this on the phone (the long wall, the camera far) show
+   their words for the place in focus only, so they never compete with the markers' names */
+var ML_RULES={labels_small:3,out_s:0.6,edge:0.08,inview:6,spot_gap_px:90};
 /* the visitor's group (runtime): on, which layers, the reveal's start, the lines said this time */
 ui.city={on:false,layers:{streets:true,shore:true,spots:true,city3d:false},t0:0,hideT0:0,shown:false,said:{},offered:false,by:""};
 /* the wall's map uses (Places › The wall › On the wall, cue Button), each resolved now */
@@ -31,7 +33,8 @@ function mlBig(){return["l","xl"].indexOf(profileNow().text)>=0}
 
 /* ----- the doors ----- */
 /* the group on: from the ✦ menu (the time sweeps to Today first) or the control's offer (already there); the guide's lines once */
-function mlOpen(by){var C=ui.city;C.on=true;C.by=by||"menu";C.said={};var today=stopIndex("years","today");emit("ml.opened",C.by);
+/* (80 → 100 %) one control on screen (D.wall.time.rules.oneControl): the city bar takes the time control's place (the years stay where it left them) */
+function mlOpen(by){var C=ui.city;if(ui.tc&&typeof timeRules==="function"&&timeRules().oneControl)tcHide();C.on=true;C.by=by||"menu";C.said={};var today=stopIndex("years","today");emit("ml.opened",C.by);
   if(timeState().years!==today)timeGlide(today,"map",function(){mlReveal()});else mlReveal()}
 function mlReveal(){var C=ui.city;if(!C.on)return;C.t0=performance.now()/1000;C.shown=true;mlBar();worldKick();
   // the guide: the streets, then the shore (and Expert's honesty), once a time the group opens
@@ -128,6 +131,9 @@ function mlShore(e,SS,r,u){var x=e.ctx,col=themeVar("--ts-map-water"),w=(+r.o.wi
 /* each place's spot today: its dot by its state (standing a solid dot, in part a half, gone a dotted ring), a dashed leader from its
    marker (Calm none), and its words asked for: Fun the stamp, Expert its name today; then its distance from here (Fun a walk) */
 function mlSpots(e,SS,r,u){var x=e.ctx,ink=themeVar("--ts-map-ink"),R=(+r.o.ring_pt||6)*u,cas=(+r.o.casing_pt||0)*u,pt=wallLabelPt({label_pt:13}),fun=mlFun();ML.spots=[];
+  // small sizes: the nearest two spots on the phone under spot_gap_px apart: their words for the place in focus only
+  var shown=SS.filter(function(s){var p=placeById(s.id);return p&&s.inside&&scopeShown(p,scopeNow())}),gap=1e9;shown.forEach(function(a,i){shown.slice(i+1).forEach(function(b){gap=Math.min(gap,Math.hypot(a.x-b.x,a.y-b.y)*e.sc)})});
+  var focusOnly=gap<ML_RULES.spot_gap_px;ML.spotWords=focusOnly?"focus":"all";
   SS.forEach(function(s){var p=placeById(s.id);if(!p||!s.inside||!scopeShown(p,scopeNow()))return;var st=s.state;
     if(r.o.leaders){x.save();x.setLineDash([3*u,3*u]);x.strokeStyle=ink;x.globalAlpha*=0.8;x.lineWidth=(+r.o.width_pt||1.5)*u;x.beginPath();x.moveTo(p.pos.x,p.pos.y);x.lineTo(s.x,s.y);x.stroke();x.restore()}
     // the ring's dark casing first (a disc a casing wider), then the ring itself with its glow
@@ -135,7 +141,7 @@ function mlSpots(e,SS,r,u){var x=e.ctx,ink=themeVar("--ts-map-ink"),R=(+r.o.ring
     x.save();x.shadowColor=themeVar("--ts-map-glow");x.shadowBlur=(+r.o.glow_pt||0)*e.dpr;x.lineWidth=2.4*u;x.strokeStyle=ink;x.fillStyle=ink;x.beginPath();x.arc(s.x,s.y,R,0,Math.PI*2);
     if(st==="gone"){x.setLineDash([2*u,2.4*u]);x.stroke()}else if(st==="part"){x.stroke();x.beginPath();x.moveTo(s.x,s.y-R);x.arc(s.x,s.y,R,-Math.PI/2,Math.PI/2);x.closePath();x.fill()}else x.fill();x.restore();
     var nm=L(p.today.name||T("",""))||L(p.name),w1=fun?TXT(st==="gone"?"ml_gone":st==="part"?"ml_part":"ml_still"):nm.charAt(0).toUpperCase()+nm.slice(1),w2=fun?fmt(TXT("ml_walk"),s.walk):fmt(TXT("ml_km"),fmtNum(s.km)),g=R+5*u;
-    ML.pend.push({kind:"spot",lines:[w1,w2],font:[mlFont(700),mlFont(600,0.92)],pt:pt,col:ink,at:[{x:s.x+g,y:s.y,anchor:"left"},{x:s.x-g,y:s.y,anchor:"right"},{x:s.x,y:s.y+g+pt*u*1.2},{x:s.x,y:s.y-g-pt*u*1.2},{x:s.x+g,y:s.y-g-pt*u*1.4,anchor:"left"},{x:s.x-g,y:s.y-g-pt*u*1.4,anchor:"right"},{x:s.x,y:s.y-g-pt*u*3.4}]});
+    if(!focusOnly||WORLD.focus===s.id)ML.pend.push({kind:"spot",lines:[w1,w2],font:[mlFont(700),mlFont(600,0.92)],pt:pt,col:ink,at:[{x:s.x+g,y:s.y,anchor:"left"},{x:s.x-g,y:s.y,anchor:"right"},{x:s.x,y:s.y+g+pt*u*1.2},{x:s.x,y:s.y-g-pt*u*1.2},{x:s.x+g,y:s.y-g-pt*u*1.4,anchor:"left"},{x:s.x-g,y:s.y-g-pt*u*1.4,anchor:"right"},{x:s.x,y:s.y-g-pt*u*3.4}]});
     ML.spots.push({id:s.id,state:st,words:[w1,w2],x:s.x,y:s.y})})}
 
 /* ----- the voice registry: the offer, the streets, the shore, the spots, the honesty line, each audience ----- */

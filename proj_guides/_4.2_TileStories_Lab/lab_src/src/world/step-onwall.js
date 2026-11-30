@@ -84,15 +84,19 @@ rowDemos(function(key){var m=/^(?:D\.tour\.guideSteps|ui\.fullSteps)\.(\d+)\.(on
 /* the palace's tour: Manuel's row (r2) goes back to c. 1500, the Torreão's row (r4, Deep) to the 1580s */
 (function(){var t=atTour("painting");t.time=t.time||{"r:r2":"y1500","r:r4":"y1580"}})();
 function sowTimeGo(v){if(typeof timeGlide==="function")timeGlide(v,"step");else setTime("years",v,"step")}
-on("runStep.before",function(){var st=G.on&&D.tour.guideSteps[G.i];if(!st)return;var id=stepTimeOf(st,atTour().time);
+/* the step's place among the steps on its block (0 the first): each step its own Go to a time (80 → 100 %) */
+function sowStepK(steps,j){var st=steps[j];if(!st||!st.ref)return 0;var k=0;for(var i=0;i<j;i++){var s=steps[i];if(s&&s.ref===st.ref&&s.act!=="intro"&&s.act!=="teaser")k++}return k}
+on("runStep.before",function(){var st=G.on&&D.tour.guideSteps[G.i];if(!st)return;var id=stepTimeOf(st,atTour().time,sowStepK(D.tour.guideSteps,G.i));
   if(id){G.stepTime=id;sowTimeGo(stopIndex("years",id));emit("step.time",id);return}
   if(G.stepTime){G.stepTime=null;sowTimeGo(axisHome("years"));emit("step.time","")}});
 on("stopTour.before",function(){if(G.stepTime||timeState().by==="step"&&timeAway()){G.stepTime=null;timeHome("step")}});
 /* the Editor: 3.3.8 › a step › On the wall › Go to a time, in place */
 on("gstep.first",function(h,st,j){if(!st||!st.ref||st.act==="intro"||st.act==="teaser")return h;var poi=ui.m&&ui.m.poi||"painting",A=axisOf("years");if(!A)return h;var tt=atTour(poi);tt.time=tt.time||{};
-  /* kept by the step's ref: two steps on one block share it, so only the first draws the row (the others a passive note) */
-  var all=ui.fullSteps||D.tour.guideSteps||[],k0=-1;all.some(function(s,i){if(s&&s.ref===st.ref&&s.act!=="intro"&&s.act!=="teaser"){k0=i;return true}});
-  if(k0>=0&&j!=null&&k0!==j)return h+'<div class="note">Go to a time: as step '+(k0+1)+' (the same block); '+(tt.time[st.ref]?tmStopWords(A,tt.time[st.ref]):"none")+'.</div>';
-  return h+row("Go to a time",psel("D.tour.tours."+poi+".time."+st.ref,[["","None"]].concat(A.stops.map(function(s){return[s.id,(s.date?s.date+" · ":"")+L(s.name)]}))),
-    "The wall's time sweeps to this stop as the step begins (the markers, the region's pictures and the uses follow), and back home at the next step without one; the tour's end always goes home. "+(tt.time[st.ref]?"This step: "+tmStopWords(A,tt.time[st.ref])+".":"None: the wall stays where it is."))});
+  /* (80 → 100 %) each step its own stop picker: the first step on a block keeps its block's (the ref), a later one its own (ref#k), which
+     takes its block's while none is picked */
+  var all=ui.fullSteps||D.tour.guideSteps||[],k=j!=null?sowStepK(all,j):0,key=stepTimeKey(st,k),own=tt.time[key],inh=k>0?tt.time[st.ref]:"";
+  return h+row("Go to a time",psel("D.tour.tours."+poi+".time."+key,[["",k>0?"As its block's first step"+(inh?" ("+tmStopWords(A,inh)+")":" (none)"):"None"]].concat(A.stops.map(function(s){return[s.id,(s.date?s.date+" · ":"")+L(s.name)]}))),
+    "The wall's time sweeps to this stop as the step begins (the markers, the region's pictures and the uses follow), and back home at the next step without one; the tour's end always goes home. "+(own?"This step: "+tmStopWords(A,own)+".":inh?"This step: its block's, "+tmStopWords(A,inh)+".":"None: the wall stays where it is."))});
+/* a step's Go to a time moves the wall when the step plays (a tour's behaviour, its demo the wall at that stop) */
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.tour\\.tours\\.[^.]+\\.time\\.|"));
 rowDemos(function(key){var m=/^D\.tour\.tours\.[^.]+\.time\.(.+)$/.exec(key);if(!m)return;return{wall:true,wait:0,act:function(){var poi=ui.m&&ui.m.poi||"painting",id=(atTour(poi).time||{})[m[1]];if(!ui.tc)tcShow({host:"menu"});tcGlide(id?stopIndex("years",id):axisHome("years"),"editor")},ring:".tc"}});

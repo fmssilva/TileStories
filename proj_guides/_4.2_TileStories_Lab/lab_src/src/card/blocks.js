@@ -313,7 +313,8 @@ var KPREV={
     strip's inset lit (stripFollow: the dot moves as the strip snaps, M1). Unity: NavStrip of TileViews, the rail a line element and dot
     elements, the date's scrim a ramp sprite */
  "timeline":function(b){var tw=kindWords(b,"timeline"),ev=(tw.events||[]).slice(),now=kopt("timeline","now")==="true",pics=kopt("timeline","pics")==="true",lk=kopt("timeline","look");
-   if(now&&tw.now)ev.push([TXT("timeline_now"),tw.now,"media:h7_act4_today"]);
+   // the "Now" event's picture is the block's content (80 → 100 %: was a code literal), as each event's own
+   if(now&&tw.now)ev.push([TXT("timeline_now"),tw.now,tw.nowPic||""]);
    if(lk==="vertical")return '<div class="tl">'+ev.map(function(e,i){return'<div><b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span>'+pipe("timeline.event","",e,i)+'</div>'}).join("")+'</div>';
    if(lk==="strip")return hstrip(ev.map(function(e){return'<div class="tcard">'+(pics?tilePic(e[2]||"media:paco_gallery_1"):"")+'<b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}));
    // round B1: each event's date read by the one date parser (its span on the event); the lit event follows the wall's time while it is
@@ -422,7 +423,8 @@ on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML
     /* P6.2: the eyebrow is the Type roles' eyebrow (its Small labels option), the era's digits on the numerals face */
     var ey=w&&w.querySelector("small");if(ey){ey.className=compCls("type",["eyebrow"],{hook:"hero__eyebrow"});ey.innerHTML=ey.innerHTML.replace(/\d+/g,'<span class="hero__num">$&</span>')}
     if(lk==="text")hero.style.backgroundImage="none";
-    if(lk==="split")hero.insertAdjacentHTML("afterbegin",'<div class="hsplit"><span style="background-image:url('+mediaSrc("media:paco_before_1755")+')">'+compHtml("badge",{text:TXT("header_then"),tag:true,glass:true})+'</span><span style="background-image:url('+mediaSrc("media:paco_gallery_2")+')">'+compHtml("badge",{text:TXT("header_now"),tag:true,glass:true})+'</span></div>');
+    // Split then and now: the Header's own pictures (80 → 100 %: were code literals): Then (D.poi.hero.then) and the Second picture (pic2)
+    if(lk==="split")hero.insertAdjacentHTML("afterbegin",'<div class="hsplit"><span style="background-image:url('+mediaSrc(D.poi.hero.then||D.poi.hero.pic)+')">'+compHtml("badge",{text:TXT("header_then"),tag:true,glass:true})+'</span><span style="background-image:url('+mediaSrc(D.poi.hero.pic2||D.poi.hero.pic)+')">'+compHtml("badge",{text:TXT("header_now"),tag:true,glass:true})+'</span></div>');
     if(lk==="spotlight")hero.style.backgroundSize=(+kopt("header","zoom")*100)+"%";
     if(lk==="video")hero.insertAdjacentHTML("afterbegin",'<span class="hloop">'+compHtml("badge",{text:"\u25B6 loop",tag:true,glass:true})+'</span>');
     if(lk==="model")hero.insertAdjacentHTML("afterbegin",'<span class="hloop">'+compHtml("badge",{text:"3D",tag:true,glass:true})+'</span>');

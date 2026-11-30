@@ -14,7 +14,7 @@
    Unity PROPOSED: TimeLoupeView (a UI Toolkit ring over the AR view, dragged), a stencil-masked TimePatch layer under a screen-space circle
    (Shader Graph: the circle's middle and radius as material properties set by the drag), WallHunt with TimeStop pairs. */
 ["tl_title","tl_title_fun","tl_menu_line","tl_menu_line_fun","tl_same","tl_same_fun","tl_close","tl_stop_aria","tl_open_line","tl_find","tl_stayed","tl_found_line","tl_done_line","tl_stayed_line","tl_count"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
-D.wall.medals.push({id:"time_glass",name:T("Time detective","Detetive do tempo"),icon:"search",of:"time",count:TLOUPE_RULES.finds,hint:T("Find three changes with the magic glass","Encontra três mudanças com a lupa mágica")});
+D.wall.medals.push({id:"tm_detective",name:T("Time detective","Detetive do tempo"),icon:"search",of:"time",count:TLOUPE_RULES.finds,hint:T("Find three changes with the magic glass","Encontra três mudanças com a lupa mágica")});
 var TL={raf:0,last:0,drawn:null};
 
 /* ----- the state: ui.tl {x, y (its middle on the screen, px), stop, game} ----- */
@@ -62,14 +62,14 @@ function tlTick(){var T0=ui.tl,g=T0&&T0.game;if(!g||g.done)return;var now=perfor
   var left=g.finds.filter(function(f){return g.found.indexOf(f.id)<0}),over=loupeOver(left,c);g.hold=loupeHold(g.hold,over,dt);g.over=over?over.id:"";
   if(g.hold.found){g.found.push(g.hold.found);g.hold=null;feedback("tap");var f=g.finds.filter(function(x){return x.id===g.found[g.found.length-1]})[0];
     say(fmt(TXT("tl_found_line"),f?f.name:""),function(){},function(){});emit("tl.found",f&&f.id);
-    if(g.found.length>=Math.min(TLOUPE_RULES.finds,g.finds.length)){g.done=true;var M=(D.wall.medals||[]).filter(function(m){return m.id==="time_glass"})[0];if(M&&g.kind==="changed")albumStampAdd("medal:time_glass",{kind:"medal",m:M,entry:"medal:time_glass"});
+    if(g.found.length>=Math.min(TLOUPE_RULES.finds,g.finds.length)){g.done=true;var M=(D.wall.medals||[]).filter(function(m){return m.id==="tm_detective"})[0];if(M&&g.kind==="changed")albumStampAdd("medal:tm_detective",{kind:"medal",m:M,entry:"medal:tm_detective"});
       setTimeout(function(){say(TXT("tl_done_line"),function(){},function(){})},900);emit("tl.done",g.kind)}
     tlDraw()}}
 
 /* ----- the ring on the screen (DOM over the wall: Unity's UI Toolkit ring) ----- */
 function tlDraw(){var T0=ui.tl;if(!T0)return;var el=ph.querySelector(".tlp");if(!el){el=document.createElement("div");el.className="tlp";el.setAttribute("role","group");ph.appendChild(el)}
   var fun=audienceNow()==="fun",big=["l","xl"].indexOf(profileNow().text)>=0,same=!tlChanges().length,g=T0.game,st=stopOf("years",T0.stop);
-  el.className="tlp"+(fun?" tlp--fun":"")+(big?" tlp--big":"")+(same?" tlp--same":"")+(D.wall.time.loupe.look==="magnify"?" tlp--mag":"")+(reduceMotion()?" tlp--still":"");
+  el.className="tlp"+(fun?" tlp--fun":"")+(big?" tlp--big":"")+(same?" tlp--same":"")+(D.wall.time.loupe.look==="magnify"?" tlp--mag":"")+(motionOf("transition")!=="play"?" tlp--still":"");
   el.style.left=(T0.x-T0.r)+"px";el.style.top=(T0.y-T0.r)+"px";el.style.width=el.style.height=(2*T0.r)+"px";el.setAttribute("aria-label",TXT(fun?"tl_title_fun":"tl_title"));
   var word=st?(fun&&st.fun?L(st.fun):(st.date&&st.date!=="today"?st.date+" · ":"")+L(st.name)):"";
   var h='<div class="tlp__glass" data-tldrag="1"></div><button type="button" class="tlp__stop" data-tlstop="1" aria-label="'+esc(fmt(TXT("tl_stop_aria"),word))+'">'+esc(word)+' <span aria-hidden="true">'+uiIcon("chev")+'</span></button>'+

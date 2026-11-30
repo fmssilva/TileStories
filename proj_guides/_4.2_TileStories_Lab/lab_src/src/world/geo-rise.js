@@ -55,7 +55,7 @@ function riseGrid(e,B,k){var ST=geoRebake().streets,x=e.ctx,u=1/e.sc,ink=themeVa
   L0.sort(function(a,b){return a[0][0]-b[0][0]});var n=L0.length;RISE.gridN=n;x.save();x.beginPath();x.rect(B.x0,B.y0,B.x1-B.x0,B.y1-B.y0);x.clip();x.lineCap="round";x.lineJoin="round";
   L0.forEach(function(run,i){var f=Math.max(0,Math.min(1,k*n-i));if(f<=0)return;var pts=wallSlice(run,0,run.length-1,f);if(pts.length<2)return;
     [[cas,4.6*u],[ink,2.4*u]].forEach(function(c){x.beginPath();x.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(function(q){x.lineTo(q[0],q[1])});x.strokeStyle=c[0];x.lineWidth=c[1];x.stroke()})});x.restore()}
-on("world.drawUnder",function(e){var s=G.scene;if(!s||s.sc.kind||!s.plan||!s.plan.acts||s.phase==="offer"||s.sc.id!=="quake1755")return;var B=waBox(s),t=s.t,I=riseImg(),rd=reduceMotion();
+on("world.drawUnder",function(e){var s=G.scene;if(!s||s.sc.kind||!s.plan||!s.plan.acts||s.phase==="offer"||s.sc.id!=="quake1755")return;var B=waBox(s),t=s.t,I=riseImg(),rd=motionOf("transition")!=="play";
   // act 3's part, the new grid (while the arcades rise and stand)
   var a3=riseAct(s,"rebuild"),k3=s.actK&&s.actK.rebuild!=null?s.actK.rebuild:0,k4=s.actK&&s.actK.today||0;
   if(a3&&a3.grid!==false&&a3.grid!=="false"&&s.phase!=="slider"&&k3>0&&k4<1){var gk=rd?1:Math.min(1,k3*1.4);riseGrid(e,B,gk);riseTag(e,B,TXT("ws_grid_label"),1-k4);RISE.grid=gk;

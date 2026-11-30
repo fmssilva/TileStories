@@ -29,13 +29,12 @@ const LAB = path.join(__dirname, '..');
 
   // ---------- [build] (Node: the build's own check, on the tree and on a copy) ----------
   const check = src => spawnSync('node', [path.join(LAB, 'tools', 'effects_check.js')], { env: Object.assign({}, process.env, src ? { EFFECTS_SRC: src } : {}), encoding: 'utf8' });
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'p40-')), copy = (from, mut) => { fs.mkdirSync(path.join(tmp, from, 'core'), { recursive: true });
+  /* the copy is the whole src/ (80 → 100 % · The wall and Time: the check reads more modules with each round, the media, the content, the
+     moments, the time, the map and the stories since P9.1-B3, so a copy of a few files crashed it: stale since B1), then the two core files
+     with the mutation */
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'p40-')), copy = (from, mut) => { fs.cpSync(path.join(LAB, 'src'), path.join(tmp, from), { recursive: true });
     ['state.js', 'effects.js'].forEach(f => { let s = fs.readFileSync(path.join(LAB, 'src', 'core', f), 'utf8'); if (mut) s = mut(f, s); fs.writeFileSync(path.join(tmp, from, 'core', f), s) });
-    fs.mkdirSync(path.join(tmp, from, 'world'), { recursive: true }); fs.copyFileSync(path.join(LAB, 'src', 'world', 'places.js'), path.join(tmp, from, 'world', 'places.js'));
-    /* P9.1 (0787619, call 111): the check reads the wall's scenes too (world/wall-moments.js: each scene's parts, notice, age and lengths) */
-    fs.copyFileSync(path.join(LAB, 'src', 'world', 'wall-moments.js'), path.join(tmp, from, 'world', 'wall-moments.js'));
-    /* the gesture library is a kind of the effects library (call 92 a): the check reads mascot/gestures.js too */
-    fs.mkdirSync(path.join(tmp, from, 'mascot'), { recursive: true }); fs.copyFileSync(path.join(LAB, 'src', 'mascot', 'gestures.js'), path.join(tmp, from, 'mascot', 'gestures.js')); return path.join(tmp, from) };
+    return path.join(tmp, from) };
   const unmut = (f, s) => MUT.includes('build') && f === 'effects.js' ? s.replace('["calm","reduced"].forEach', '["reduced"].forEach') : s;
   const r0 = check(copy('tree', unmut));
   ok('[build] tools/effects_check.js passes on the tree (every look declares Calm, Reduced, a still and a cost; the wall within its budget)', r0.status === 0 && /0 problems/.test(r0.stdout), r0.stdout.trim());
@@ -90,14 +89,19 @@ const LAB = path.join(__dirname, '..');
 
   // ---------- [library] ----------
   await p.locator('[data-tab="library"]').first().click(); await W(500);
+  // the Editor's outline levels (call 23): a look's foldout sits at level 4, so the walk reads the tab at its deepest level (the reset's
+  // level 1 hid it: the crash of the P10.13 full tier, stale)
+  await R('ui.level=9;renderEditor();""'); await W(400);
   const fold = async id => { const s = p.locator('#ed [data-fo="' + id + '"] > summary').first(); await s.scrollIntoViewIfNeeded(); if (!(await R('!!(ed.querySelector(\'[data-fo="' + id + '"]\')||{}).open'))) { await s.click(); await W(400) } };
   await fold('lk:looks');
   const kinds = await J('[].map.call(ed.querySelectorAll(\'[data-fo^="lk:k:"] > summary\'),function(s){return s.textContent})');
   ok('[library] Looks by kind lists every kind (' + kinds.length + '), each with its looks counted and, when it lives elsewhere, its home',
-    /* seventeen kinds: the mascot's gestures joined the sixteen (call 92 a), at home in 7.1 */
-    kinds.length === 17 && kinds.some(k => /^Mascot gestures · \d+ looks · lives in 7\.1$/.test(k)) && /* Wall Life: the six of P4.0, the ships (P9.1, the quake's river) and the six file hosts of Make media (P9.3, calls 114-115: the carriage,
+    /* nineteen kinds: the mascot's gestures joined the sixteen (call 92 a), at home in 7.1; the map layers (round B2, call 184); the time of
+       day (80 → 100 % · The wall and Time, _4.11 §9 q9, call 208 (4): the day's looks folded into the one library), at home here in 5.2 */
+    kinds.length === 19 && kinds.some(k => /^Time of day looks · 3 looks$/.test(k)) && kinds.some(k => /^Mascot gestures · \d+ looks · lives in 7\.1$/.test(k)) && /* Wall Life: the six of P4.0, the ships (P9.1, the quake's river) and the six file hosts of Make media (P9.3, calls 114-115: the carriage,
        the river's and the sky's flow, the layers, the Living panel, the sound) */
-    kinds.some(k => new RegExp('Wall Life looks · ' + (6 + 1 + 6) + ' looks$').test(k)) && kinds.some(k => /3D on the wall · 2 looks$/.test(k)) && kinds.some(k => /Card motions · Entrance · 8 looks · lives in 4\.4/.test(k)) && kinds.some(k => /Marker effects · 6 looks · lives in 2\.4/.test(k)), kinds);
+    /* + the lanterns (round Time 80 %, W4) and the later rounds' templates (People walking, In golden light, In colour, Window
+       opens: test11w's "the list grew"): seventeen, stale since then */ kinds.some(k => new RegExp('Wall Life looks · ' + (6 + 1 + 6 + 4) + ' looks$').test(k)) && kinds.some(k => /3D on the wall · 2 looks$/.test(k)) && kinds.some(k => /Card motions · Entrance · 8 looks · lives in 4\.4/.test(k)) && kinds.some(k => /Marker effects · 6 looks · lives in 2\.4/.test(k)), kinds);
   await fold('lk:k:wall-life'); await fold('lk:l:wl_birds');
   const bi = await R('D.effects.looks.findIndex(function(l){return l.id==="wl_birds"})'), sel = '#ed input.u[data-num="@D.effects.looks.' + bi + '.o.count"]';
   const used = await R('(ed.querySelector(\'[data-fo="lk:l:wl_birds"] > summary\')||{}).textContent');

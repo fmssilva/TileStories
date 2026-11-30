@@ -14,9 +14,15 @@
    - the When rows: 3.3.1 a place's Lost (beside Built, editor/world-rows.js), a use's When (its cue's row), a block's and a story row's
      When (beside Shown and Topics: the data only, the card reads it later), a record's Depicts (Library › All media).
    Unity: MarkerPresenter's time layer (over the LOD's show and hide) reading PlaceTimeRule; EffectCue Time and date reading TimeTag.Fits. */
-["tm_grow","tm_lost","tm_lost_tag"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
+["tm_grow","tm_lost","tm_lost_tag","tm_lost_short"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 /* Marker Config › Markers: the wall's one mode before a place was built, and the Lost look (a mode for the wall, never per place) */
-D.wall.timeMarkers={mode:"hide",after:"hollow"};
+/* (80 → 100 % · The wall and Time, B1's To 100 %: several long "· until 1755" names crowded the long wall's labels) tag: the year by a lost
+   place's name, Short ("–1755") with the whole words on focus (the default), Full always, or On focus only */
+D.wall.timeMarkers={mode:"hide",after:"hollow",tag:"short"};
+/* the self-test: the tag's form changes the words by a lost place's name on the wall (a canvas label: its words here) */
+on("modelSig.sig",function(h){return sigWant(/D\.wall\.timeMarkers\.tag/)?h+"#tmtag:"+JSON.stringify(twlTag(1755)):h});
+/* a lost place's tag: {tag (at rest), tagFocus (the place in focus)}: Short "–1755" then "until 1755" on focus; Full always; On focus only */
+function twlTag(y){var full=fmt(TXT("tm_lost_tag"),y),t=D.wall.timeMarkers.tag||"short";return{tag:t==="full"?full:t==="short"?fmt(TXT("tm_lost_short"),y):"",tagFocus:full,short:t==="short"}}
 var TWL_RULES={pop_s:0.45,ghost:0.3,faded:0.45};
 /* each place's state at the last frame and when it changed (its pop or fade), the lines said this control session */
 var TWL={st:{},at:{},from:{},said:{},ptr:""};
@@ -30,8 +36,9 @@ function twlPlace(p,now){if(!timeLive())return;var TS=timeState(),y=timeYear("ye
   if(TWL.st[id]!==st){var was=TWL.st[id];TWL.from[id]=was==null?twlAlpha(st):twlAlpha(was);TWL.at[id]=was==null?-1e9:now;TWL.st[id]=st;
     if(ui.tc&&was==="before"&&st!=="before")twlLine("tm_grow");if(ui.tc&&st==="gone"&&was&&was!=="gone")twlLine("tm_lost")}
   var to=twlAlpha(st),k=Math.max(0,Math.min(1,(now-TWL.at[id])/TWL_RULES.pop_s)),e=1-Math.pow(1-k,3),a=TWL.from[id]+(to-TWL.from[id])*e;if(k<1)WORLD.busy=true;
-  var quiet=reduceMotion()||motionCalm(),pop=!quiet&&TWL.from[id]<0.5&&to>=0.5&&k<1?0.4+0.6*(1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2)):1;
-  if(told)a=1;return{a:a,grow:pop,state:st,gone:st==="gone"&&D.wall.timeMarkers.after==="hollow",ring:true,ghost:st==="before"&&a>0,tag:st==="gone"&&pa.lostIn!=null&&audienceNow()!=="fun"?fmt(TXT("tm_lost_tag"),pa.lostIn):""}}
+  var quiet=motionOf("entrance")!=="play"||motionCalm(),pop=!quiet&&TWL.from[id]<0.5&&to>=0.5&&k<1?0.4+0.6*(1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2)):1;
+  var tg=st==="gone"&&pa.lostIn!=null&&audienceNow()!=="fun"?twlTag(pa.lostIn):{tag:"",tagFocus:""};
+  if(told)a=1;return{a:a,grow:pop,state:st,gone:st==="gone"&&D.wall.timeMarkers.after==="hollow",ring:true,ghost:st==="before"&&a>0,tag:tg.tag,tagFocus:tg.tagFocus,tagShort:!!tg.short}}
 on("world.placeTime",function(p,now){return twlPlace(p,now)});
 /* a place's own uses on the wall (its Wall Life) wait while it is not built yet, or once it is gone (world/wall-life.js asks) */
 /* (round Time 80 %, A2: the Solemn frame) while a highlight's zoom is open the city holds still: a use plays only at a zoom stop whose
@@ -60,6 +67,7 @@ on("voice.lines",function(V){V.auds(function(a){var who=" ("+(AUDN[a]||a)+")";[[
 edPart("mk:time",function(){var none=D.wall.pois.filter(function(p){return!(p.built||[]).length}).map(function(p){return L(p.name)});
   return fo("mk:time",'Through time <span class="sub">· how the markers follow the wall\'s time: before a place was built, and once it is lost</span>',null,function(){
     return row("Before it was built",pseg("D.wall.timeMarkers.mode",["hide","ghost","always"],["Hide","Ghost","Always shown"]),"As the visitor drags back through time (the time control), a place's marker before its first Built year: hidden (the city grows as the years pass), a faint ghost, or shown as at home. One mode for the wall. A place the tour is pointing at always shows.")+
+      row("Its year by the name",pseg("D.wall.timeMarkers.tag",["short","full","focus"],["Short","Full","On focus"]),"A lost place's year by its name once it is gone: Short, \"–1755\" (the whole \"until 1755\" when the place is in focus), so several lost names side by side on a long wall stay readable; Full, \"until 1755\" always; On focus, only by the place in focus.")+
       row("Once it is gone",pseg("D.wall.timeMarkers.after",["hollow","faded"],["Hollow","Faded"]),"After its Lost year (Places › the place › What it is): Hollow, an outline with no fill and \"Lost in 1755\" by its name; Faded, the marker at half strength. At the scene's year (1755) a damaged or lost place shows its condition ring.")+
       (none.length?rowRo("No year",none.join(", ")+": shown at every time","A place with no Built year (Places › the place › What it is) stands at every year."):"")})});
 rowDemos(function(key){if(/^D\.wall\.timeMarkers\./.test(key))return{wall:true,wait:0,act:function(){if(!ui.tc)tcShow({host:"menu"});setTime("years",0,"editor")},ring:".tc"}});

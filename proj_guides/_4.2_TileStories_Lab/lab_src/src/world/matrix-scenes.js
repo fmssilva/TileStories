@@ -41,13 +41,34 @@ function mxStopAll(){try{if(ui.rsAsk){ui.rsAsk=null;rsHide()}if(ui.guess)tgEnd()
 function mxBase(row){mxStopAll();MX.played="";D.app.shared.on=false;P.profile.interests=["architecture"];P.profile.audience=row.aud||"expert";P.profile.length="classic";P.profile.style="premium";P.profile.mode="light";P.profile.text="phone";
   twMotion("");emit("profileChanged","audience");goScreen("main",{stop:"closed"});renderPhone(false)}
 /* the ✦ menu's item pressed as a finger does */
-function mxMenu(k){gbMenu(true);return gsWait(250).then(function(){var b=ph.querySelector('[data-gbgo="'+k+'"]');if(!b){gbMenu(false);return false}gsTouch(b);return true})}
+/* (80 → 100 %) the menu itself is a part the visitor reads: its rows are checked before the tap (MX.menuWhy, the cell's break) */
+function mxMenu(k){gbMenu(true);return gsWait(250).then(function(){var m=ph.querySelector(".gbmenu"),ov=m?mxOverlap(m):"";if(ov)MX.menuWhy="the ✦ menu "+ov;var b=ph.querySelector('[data-gbgo="'+k+'"]');if(!b){gbMenu(false);return false}gsTouch(b);return true})}
 /* Explore's row pressed (a route, a game, a story) */
 function mxExplore(sel){goScreen("explore",{stop:"closed"});renderPhone(false);return gsWait(200).then(function(){var r=ph.querySelector(sel);if(!r)return false;r.scrollIntoView({block:"center"});gsTouch(r);return true})}
 /* the row's part on the phone: shown, inside the phone (2 px), its words not overflowing it */
 function mxShown(sel){if(!sel)return"";var el=null;String(sel).split("|").some(function(s){el=ph.querySelector(s);return!!el});if(!el)return"its part ("+sel+") is not on the phone";var r=el.getBoundingClientRect(),p=ph.getBoundingClientRect();
   if(!r.width||!r.height)return"its part ("+sel+") has no size";if(r.left<p.left-2||r.right>p.right+2||r.top<p.top-2||r.bottom>p.bottom+2)return"its part ("+sel+") reaches outside the phone";
-  if(el.scrollWidth>el.clientWidth+2)return"its part ("+sel+") overflows its width ("+el.scrollWidth+" > "+el.clientWidth+")";return""}
+  if(el.scrollWidth>el.clientWidth+2)return"its part ("+sel+") overflows its width ("+el.scrollWidth+" > "+el.clientWidth+")";var ov=mxOverlap(el);return ov?"its part ("+sel+") "+ov:""}
+/* round 80 → 100 % · The wall and Time (item 207's break): no row inside a part overlaps the next. Every flex container in it (the part
+   included) is read along its direction: two visible children in flow (not absolute or fixed, with a size), side by side or one under
+   the other, must not reach into each other by more than a pixel, and a row of a column must not be squeezed below its own words (they
+   spill into the next row, or are cut). A menu whose rows shrank into each other at text L (a flex column given a max-height) is caught
+   here, as test9s [rows] does for the ✦ menu alone. "" when none, else which rows */
+function mxOverlap(el){var all=[el].concat([].slice.call(el.querySelectorAll("*"))),bad="";all.some(function(c){var cs=getComputedStyle(c);if(cs.display.indexOf("flex")<0||cs.flexWrap!=="nowrap")return false;var col=cs.flexDirection.indexOf("column")===0,rev=cs.flexDirection.indexOf("reverse")>0,
+    k=[].filter.call(c.children,function(x){var s=getComputedStyle(x);if(s.position==="absolute"||s.position==="fixed"||s.display==="none"||s.visibility==="hidden")return false;var r=x.getBoundingClientRect();return r.width>0&&r.height>0});
+    for(var i=1;i<k.length;i++){var a=k[i-1].getBoundingClientRect(),b=k[i].getBoundingClientRect(),o=col?(rev?a.top-b.bottom:b.top-a.bottom):(rev!==(cs.direction==="rtl")?a.left-b.right:b.left-a.right);
+      if(o<-1){bad="has row "+(i+1)+" over row "+i+" by "+Math.round(-o)+" px ("+mxName(c)+")";return true}}
+    // a row squeezed below its words (a flex column that shrank it): the bottom of its words' lines past its own box (they spill into the
+    // next row, or are cut); the words, not the box's overflow, so an invisible touch target reaching past a button never counts, nor
+    // a row that clamps its own lines on purpose (a two-line clamp: the tour balloon's words)
+    if(col)for(var j=0;j<k.length;j++){var sj=getComputedStyle(k[j]);if(/auto|scroll/.test(sj.overflowY)||sj.webkitLineClamp&&sj.webkitLineClamp!=="none")continue;var rb=k[j].getBoundingClientRect().bottom,over=Math.round(mxWordsBottom(k[j])-rb);
+      if(over>2){bad="has row "+(j+1)+" squeezed below its words by "+over+" px ("+mxName(c)+")";return true}}return false});return bad}
+/* the lowest line of words inside an element that shows (its text's own boxes, each cut at a part inside it that clips on purpose: a
+   two-line clamp, an ellipsis), -Infinity with none. The element's own clip is not counted: a row that cuts its own words is squeezed */
+function mxWordsBottom(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),t,r=document.createRange(),b=-Infinity;while((t=w.nextNode())){if(!/\S/.test(t.textContent))continue;
+    var clip=Infinity;for(var a=t.parentElement;a&&a!==el;a=a.parentElement){if(getComputedStyle(a).overflowY!=="visible")clip=Math.min(clip,a.getBoundingClientRect().bottom)}
+    r.selectNodeContents(t);[].forEach.call(r.getClientRects(),function(q){if(q.height>0)b=Math.max(b,Math.min(q.bottom,clip))})}return b}
+function mxName(c){return typeof c.className==="string"&&c.className?"."+c.className.split(" ")[0]:c.tagName.toLowerCase()}
 
 /* the rows: start (its control), live (playing), sel (its part), stop, and the session's message it sends (two phones) */
 /* Fun's rally asks first "Play with roles · Just play" (family roles, G9): Just play */
@@ -96,7 +117,7 @@ function mxCell(row,col){MX.cur=row.id+"|"+col.id;var e0=MX.errs.length,res=func
   if(col.two&&!row.send)return Promise.resolve(res("n/a","the session does not carry it at 80 % (P10.12 shares the time, scenes and shows, the loupe's finds and the route's state)"));
   if(col.set)col.set();if(col.time){setTime("years",stopIndex("years","rebuild"),"visitor");var DA=axisOf("day");if(DA)setTime("day",Math.max(0,stopIndex("day","night")),"visitor")}
   if(col.two){D.app.shared.on=true;SP.log=[]}
-  var x={};return Promise.resolve(row.start()).then(function(ok){if(ok===false)return"its control was not there";return twUntil(row.live,12000).then(function(l){return l?"":"it did not start"})}).then(function(why){if(why)return why;
+  var x={};MX.menuWhy="";return Promise.resolve(row.start()).then(function(ok){if(MX.menuWhy)return MX.menuWhy;if(ok===false)return"its control was not there";return twUntil(row.live,12000).then(function(l){return l?"":"it did not start"})}).then(function(why){if(why)return why;
       return gsWait(900).then(function(){var s=mxShown(row.sel);if(s)return s;x.len=lengthNow();x.aud=audienceNow();
         if(col.detour)return mxDetour(row);if(col.two){if(row.twoAct)row.twoAct();return gsWait(row.twoAct?1500:0).then(function(){x.sent=SP.log.map(function(m){return m.out}).join(",");return SP.log.some(function(m){return m.out===row.send})?"":"nothing of kind "+row.send+" went to the other phone ("+x.sent+")"})}
         if(col.time){x.years=timeYear("years",timeState().years);return row.live()?"":"it stopped at a moved time"}if(col.id==="classic"&&row.check)return row.check(x);return row.live()?"":"it stopped on its own within a second"})}).then(function(why){

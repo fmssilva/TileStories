@@ -6,10 +6,11 @@
      visit sees the stops up to its rank, as places do) and what it calls (a scene, a moment). This wall: Years (1147 to today, home
      c. 1700 "as painted"; the four stops of the quake's acts among them) and The day (dawn, morning, dusk, night; home the morning; Dusk
      is the Dusk moment);
-   - the state, G.time (runtime only): a position per axis (a stop's index, fractional between two stops: 4.5 is half way from the 5th
-     stop to the 6th), the zoom (a highlight's zoom ruler open: its id and its position, written only by setZoom) and by (who moved
-     it last). One clock: setTime(axis, v, by) is its only writer, and it refuses
-     a move that does not say who made it; timeChanged tells every reader;
+   - the state, G.time (runtime only): a position per axis kept as stop ids (round 80 → 100 %: G.time.pos[axis] = {id: the stop at or
+     before it, k: the share on to the next stop}, so an edit that adds or removes a stop, or its Undo, never moves the wall), read as a
+     number (TS.years: the index of that stop plus k, fractional between two stops: 4.5 is half way from the 5th stop to the 6th), the
+     zoom (a highlight's zoom ruler open: its id and its position, written only by setZoom) and by (who moved it last). One clock:
+     setTime(axis, v, by) is its only writer, and it refuses a move that does not say who made it; timeChanged tells every reader;
    - the rules every surface reads: timeAt (the two stops either side and the blend), timeYear, axisStops (the stops a visitor sees),
      placeAt (a place before it was built, standing, damaged, lost), whenFits (a When tag against the state), depictsOf (the year a
      picture shows), timeProposals (stops proposed from the places' Built years, the Timeline blocks and the pictures) and timeProblems
@@ -37,24 +38,25 @@
 /* approx: a "c." date's years either side; near: a proposal within these years of a stop is that stop; recent: a date within these
    years of now is the Today stop's (a photo of 2025 is today); today_from: a picture that
    depicts a year before it is never labelled Today; event: the year a damaged place shows its condition (the wall's scene stop's year);
-   home_min: a visit paused this long goes home; glide_s: a glide's shortest and longest seconds (Reduce Motion: a cut); by: who may move
-   the wall's time */
-var TIME_RULES={approx:25,near:5,recent:30,today_from:1800,home_min:30,glide_s:[0.6,2],imp_max:{fun:1,quick:2,all:3},
+   glide_s: a glide's shortest and longest seconds (Reduce Motion: a cut); by: who may move the wall's time. (The rules a wall may
+   change are its data since 80 → 100 %: D.wall.time.rules, home after a pause and one control on screen) */
+var TIME_RULES={approx:25,near:5,recent:30,today_from:1800,glide_s:[0.6,2],imp_max:{fun:1,quick:2,all:3},
   by:["home","visitor","journey","step","card","ask","offer","moment","editor","map","story","session"],
-  /* the sweep (call 184 a): a beat a Built or Lost year (s), Calm's pace (x), the lead in and out, the longest sweep; Reduce Motion
-     steps: each beat a cut */
-  sweep:{beat_s:0.34,calm:1.6,lead_s:0.18,out_s:0.3,max_s:3.4},lost_default:"the wall's scene year (a place whose Today is Gone)"};
+  /* the sweep (call 184 a): a beat a Built or Lost year (s), Calm's pace (x) and its beat an era (s: Calm's places arrive an era at a
+     time, 80 → 100 %), the lead in and out, the longest sweep; Reduce Motion steps: each beat a cut */
+  sweep:{beat_s:0.34,calm:1.6,era_s:0.8,lead_s:0.18,out_s:0.3,max_s:3.4},lost_default:"the wall's scene year (a place whose Today is Gone)"};
 var TIME_NOW_Y=new Date().getFullYear();
 /* the wall's axes (Places › The wall › Time; Unity WallTimeDefinition) */
 D.wall.time={axes:[
   {id:"years",kind:"years",name:T("Through the years","Ao longo dos anos"),home:"c1700",scale:"sequential",stops:[
-    {id:"y1147",date:"1147",name:T("The castle is taken","O castelo é conquistado"),fun:T("Long, long ago","Há muito, muito tempo"),imp:1},
-    {id:"y1500",date:"c. 1500",name:T("The court moves to the river","A corte muda-se para o rio"),imp:2},
-    {id:"y1580",date:"1580s",name:T("The Torreão rises","Ergue-se o Torreão"),imp:2},
-    {id:"c1700",date:"c. 1700",name:T("As painted","Como foi pintada"),fun:T("Long ago","Há muito tempo"),imp:1},
-    {id:"quake",date:"1755",name:T("The earthquake","O terramoto"),fun:T("The big shake","O grande abanão"),imp:1,scene:"quake1755"},
-    {id:"rebuild",date:"1758",name:T("The rebuilding","A reconstrução"),fun:T("Built again","Construída de novo"),imp:2},
-    {id:"today",date:"today",name:T("Today","Hoje"),imp:1}],
+    /* (80 → 100 %) each stop's picture (pic: a UI icon): Fun's ruler shows it on its tick, words and a picture before numbers */
+    {id:"y1147",date:"1147",name:T("The castle is taken","O castelo é conquistado"),fun:T("Long, long ago","Há muito, muito tempo"),imp:1,pic:"tower"},
+    {id:"y1500",date:"c. 1500",name:T("The court moves to the river","A corte muda-se para o rio"),imp:2,pic:"crown"},
+    {id:"y1580",date:"1580s",name:T("The Torreão rises","Ergue-se o Torreão"),imp:2,pic:"tower"},
+    {id:"c1700",date:"c. 1700",name:T("As painted","Como foi pintada"),fun:T("Long ago","Há muito tempo"),imp:1,pic:"frame"},
+    {id:"quake",date:"1755",name:T("The earthquake","O terramoto"),fun:T("The big shake","O grande abanão"),imp:1,scene:"quake1755",pic:"crack"},
+    {id:"rebuild",date:"1758",name:T("The rebuilding","A reconstrução"),fun:T("Built again","Construída de novo"),imp:2,pic:"grid"},
+    {id:"today",date:"today",name:T("Today","Hoje"),imp:1,pic:"camera"}],
    /* the highlights (call 184 c; Places › The wall › Time › the axis's Highlights): an event on the axis (its span, its name) and its zoom
       ruler: the span it opens (from, to: a day and an hour), its unit and its stops, each naming the scene's still it shows (the
       earthquake's Calm stills: before, cracks, river, ash) and the act it belongs to. Round Time 80 % (A2): each stop's hour h (hours
@@ -85,7 +87,7 @@ D.wall.time={axes:[
         {id:"m5",line:T("The next morning, the palace and its library are ashes. And still, the city began again.","Na manhã seguinte, o paço e a sua biblioteca são cinzas. E mesmo assim, a cidade recomeçou."),
          when:{stop:"quake",zoom:{id:"hl_quake",stop:"z_after"}},frame:{place:"ribeira_palace",part:"palace_front"}}]}}]},
   {id:"day",kind:"day",name:T("The day","O dia"),home:"morning",stops:[
-    /* round Time 80 % (A3, L1): each stop its look (Library › 5.2's Dawn, Dusk, Night: D.wall.dayLooks); the morning is as painted;
+    /* round Time 80 % (A3, L1): each stop its look (Library › 5.2 › Looks by kind › Time of day looks: Dawn, Dusk, Night); the morning is as painted;
        Fun's words (Wake the city, Put the city to bed); offer: the visitor's real hour may offer it (A4, Lit like now) */
     {id:"dawn",date:"",name:T("Dawn","Amanhecer"),fun:T("Wake the city","Acordar a cidade"),imp:2,look:"tod_dawn"},
     {id:"morning",date:"",name:T("Morning","Manhã"),fun:T("Daytime","Dia"),imp:1},
@@ -97,7 +99,15 @@ D.wall.time={axes:[
    /* call 196 (3): the day is a circle: night leads on to dawn (a drag past night carries on, a tap glides forward round the clock) */
    cyclic:true}],
   /* the proposals the author hid (Automatic › Hide), by their id */
-  hidden:[]};
+  hidden:[],
+  /* round 80 → 100 % · The wall and Time: the rules, as data with their rows (Places › The wall's time › Rules; Unity WallTimeDefinition's
+     fields): home_min, a visit paused this long (the phone put away, or no touch) comes back to the wall at home (0: never); oneControl,
+     one control on screen: the time control and Today's city bar are never open together (the one opening takes the other's place) */
+  rules:{home_min:30,oneControl:true}};
+/* the rules as the wall has them (an older wall's data without them: the defaults) */
+function timeRules(){return Object.assign({home_min:30,oneControl:true},(D.wall.time||{}).rules||{})}
+/* a pause that sends the wall home (TimeRule.PauseHome): the minutes since the visitor last touched or saw the phone, against the rule */
+function timePauseHome(gapMs,rules){var m=+((rules||timeRules()).home_min)||0;return m>0&&gapMs>=m*60000}
 
 /* ----- one date parser (TimeRule.ParseDate): every reader of a date calls it (the sort, the Timeline block, the stops, the proposals,
    the build's checks). "1755" -> 1755; "1580s" -> 1580-1589; "c. 1500" -> 1475-1525; "1495-1505" a span; "today" -> this year, now;
@@ -140,8 +150,19 @@ function axisHome(axis){var A=typeof axis==="string"?axisOf(axis):axis;return A?
 function timeEventYear(){var A=axisOf("years"),s=A&&A.stops.filter(function(x){return x.scene})[0];return s?stopYear(s):null}
 
 /* ----- the state: one clock (TimeState) ----- */
-/* G.time, made at its first read from the axes' homes */
-function timeState(){if(!G.time){G.time={zoom:null,by:"home",at:0};((D.wall.time||{}).axes||[]).forEach(function(a){G.time[a.id]=axisHome(a)})}return G.time}
+/* a position as stop ids (TimeState's stored value): {id (the stop at or before v), k (0..1 on to the next; on a cyclic axis past its last
+   stop, on to the first), y (its year then: a removed stop's place is found again by it)} */
+function timePos(A,v){var x=timeWrap(A,v),n=A.stops.length-1,i=Math.max(0,Math.min(n,Math.floor(x+0.0005))),k=Math.round((x-i)*1000)/1000;if(k<0.0005)k=0;if(!A.cyclic&&i===n)k=0;
+  return{id:A.stops[i].id,k:k,y:A.kind==="years"?timeYear(A,x):null}}
+/* the number a stored position reads as: its stop's index now plus k. Its stop gone (an edit took it away): the position of its year on the
+   stops left (the years), else the axis's home */
+function timeVOfPos(A,p){if(!A||!p)return 0;var i=stopIndex(A,p.id);if(i<0)return p.y!=null?Math.round(timeVOf(A,p.y)*1000)/1000:axisHome(A);return Math.round((i+p.k)*1000)/1000}
+/* G.time, made at its first read from the axes' homes: each axis id a property read as a number (its stop ids underneath, G.time.pos), so
+   every reader keeps reading TS.years; a new axis gains its property at the next read */
+function timeState(){var axes=(D.wall.time||{}).axes||[];if(!G.time)G.time={zoom:null,by:"home",at:0,pos:{}};var TS=G.time;
+  if(TS._n!==axes.length){axes.forEach(function(a){if(TS.pos[a.id])return;TS.pos[a.id]=timePos(a,axisHome(a));
+    Object.defineProperty(TS,a.id,{enumerable:true,configurable:true,get:function(){return timeVOfPos(axisOf(a.id),TS.pos[a.id])},set:function(v){var A=axisOf(a.id);if(A)TS.pos[a.id]=timePos(A,v)}})});
+    Object.defineProperty(TS,"_n",{value:axes.length,writable:true,configurable:true,enumerable:false})}return TS}
 /* the one writer: an axis's position, and who moved it (TIME_RULES.by). A move with no by is refused (it throws): no surface keeps a
    clock of its own or moves the wall's time unnamed. Returns true when the position changed */
 function setTime(axis,v,by){if(TIME_RULES.by.indexOf(by)<0)throw new Error("setTime: who moves the wall's time? ("+axis+", by "+by+")");var A=axisOf(axis);if(!A)return false;
@@ -177,9 +198,14 @@ function timeSweep(axis,from,to,o){var A=typeof axis==="string"?axisOf(axis):axi
   (o.places||[]).forEach(function(p){var b=(p.built||[]).filter(function(y){return isFinite(+y)}),L=placeLost(p),ys=[];if(b.length)ys.push(Math.min.apply(null,b));if(L)ys.push(L.y);
     ys.forEach(function(y){if(y>lo&&y<=hi){(by[y]=by[y]||[]).push(p.id)}})});
   var ev=Object.keys(by).map(Number).sort(function(a,b){return fwd?a-b:b-a}).map(function(y){return{y:y,ids:by[y]}}),pace=o.calm?R.calm:1;
+  // (80 → 100 %) Calm: an era at a time: the places whose years fall between the same two stops arrive together, on one beat (the last
+  // year of the era in the sweep's direction), so a calm visitor sees the city grow stop by stop, not place by place
+  if(o.calm&&ev.length>1){var seg=function(y){var v=timeVOf(A,y),f=Math.floor(v);return v===f&&f>0&&fwd?f-1:f},g=[];
+    ev.forEach(function(e){var k=seg(e.y),last=g[g.length-1];if(last&&last.seg===k){last.ids=last.ids.concat(e.ids);last.ys.push(e.y);last.y=e.y}else g.push({y:e.y,ids:e.ids.slice(),ys:[e.y],seg:k})});
+    ev=g.map(function(e){return{y:e.y,ids:e.ids,ys:e.ys,era:true}})}
   if(!ev.length){if(o.reduce)return{knots:[[0,to]],dur_s:0,events:[],steps:true};var g=Math.max(G0[0],Math.min(G0[1],d*0.4))*pace;return{knots:[[0,from],[g,to]],dur_s:g,events:[],steps:!!o.reduce}}
   // each event a beat (shorter when many share the longest sweep), the axis just past the event's year at the beat's middle
-  var beat=Math.min(R.beat_s*pace,(R.max_s*pace-R.lead_s-R.out_s)/ev.length),t=R.lead_s,knots=[[0,from]],eps=0.02*(fwd?1:-1);
+  var beat=Math.min((o.calm?R.era_s:R.beat_s)*pace,(R.max_s*pace-R.lead_s-R.out_s)/ev.length),t=R.lead_s,knots=[[0,from]],eps=0.02*(fwd?1:-1);
   ev.forEach(function(e,i){var v=Math.max(0,Math.min(A.stops.length-1,timeVOf(A,e.y)+eps));e.t=Math.round((t+beat*(i+0.5))*1000)/1000;knots.push([e.t,Math.round(v*1000)/1000])});
   var dur=Math.round((t+beat*ev.length+R.out_s)*1000)/1000;knots.push([dur,to]);return{knots:knots,dur_s:dur,events:ev,steps:!!o.reduce}}
 /* the sweep's position at t (s): linear between two knots; steps (Reduce Motion): the last knot reached */
@@ -293,6 +319,8 @@ function timeProblems(o){o=o||{};var out=[],T0=D.wall.time||{axes:[]},ids={};
     var last=-1e9,sid={};A.stops.forEach(function(s){var m=n+" › "+s.id;if(sid[s.id])out.push(m+": two stops with this id");sid[s.id]=1;
       if(!(+s.imp>=1&&+s.imp<=3))out.push(m+": its importance is not 1-3");if(!s.name||!s.name.en||!s.name.pt)out.push(m+": no name in every language");
       if(A.kind==="years"){var d=parseDate(s.date);if(!d){out.push(m+": its date (“"+s.date+"”) has no year");return}if(d.y<last)out.push(m+": out of time order ("+s.date+")");last=d.y}})});
+  // (80 → 100 %) one dial per wall: the day is one axis of kind day (a second would ask for a second dial and a second clock of the light)
+  if(T0.axes.filter(function(A){return A.kind==="day"}).length>1)out.push("The wall's time: more than one Day axis (a wall has one day, one dial)");
   T0.axes.forEach(function(A){(A.highlights||[]).forEach(function(h){var n="The wall's time › "+(A.name&&A.name.en||A.id)+" › the highlight "+h.id,f=parseDate(h.span&&h.span.from),t=parseDate(h.span&&(h.span.to||h.span.from));
     if(!f||!t){out.push(n+": its span has no year");return}var ys=A.stops.map(stopYear).filter(function(y){return y!=null});if(ys.length&&(f.lo<Math.min.apply(null,ys)||t.hi>Math.max.apply(null,ys)))out.push(n+": its span is off the axis");
     if(!h.name||!h.name.en||!h.name.pt)out.push(n+": no name in every language");var Z=h.zoom;if(!Z||!(Z.stops||[]).length)return;if(Z.stops.length<2)out.push(n+": its zoom has fewer than two stops");
@@ -322,22 +350,20 @@ function clockHands(h){var x=((+h%24)+24)%24;return{h:Math.round((x%12)/12*3600)
 /* the zoom stop playing now ({h (the highlight), stop, i}) or null (no zoom open) */
 function zoomNow(TS){TS=TS||timeState();var Z=TS.zoom,H=Z?hlOf(Z.id):null;if(!H)return null;var za=zoomAt(H,Z.v);return{h:H,stop:H.zoom.stops[za.i],i:za.i}}
 
-/* ----- the day's looks (L1; Library › 5.2 › On the wall: Dawn, Dusk, Night; Unity DayLookVolume, a URP Volume profile on the wall
-   copy's material, never the camera feed): each a grade on the wall's copy (blend, its tint (Color32) and strength), a floor (the
-   painting's own darkest blue: the grade never takes the painting below it), its painted parts: the windows' and the lanterns' glows,
-   a mist on the river (Dawn), stars (Night) and a painted region patch (Night's: the palace at night, a draft) ----- */
-D.wall.dayLooks=[
-  {id:"tod_dawn",name:T("Dawn","Amanhecer"),grade:{blend:"screen",tint:[176,196,236],k:0.46},mist:0.7,glows:0,
-    words:T("cool and pale, a mist on the river","fresco e pálido, uma névoa no rio")},
-  {id:"tod_dusk",name:T("Dusk","Entardecer"),grade:{blend:"screen",tint:[247,186,110],k:0.42},glows:0.8,
-    words:T("warm, the windows lit one by one (the Dusk moment)","quente, as janelas acesas uma a uma (o momento Entardecer)")},
-  {id:"tod_night",name:T("Night","Noite"),grade:{blend:"multiply",tint:[58,78,140],k:0.82},floor:[24,44,104],glows:1,stars:true,
-    patch:{place:"ribeira_palace",part:"palace_front",media:"media:t3_night"},
-    words:T("the painted night: the palace at night, lanterns, the windows lit, a few stars","a noite pintada: o paço à noite, lanternas, as janelas acesas, algumas estrelas")}];
+/* ----- the day's looks (L1; one look system since 80 → 100 % · The wall and Time, _4.11 §9 q9): Dawn, Dusk and Night are looks of the
+   effects library's kind "time of day" (core/effects.js D.effects.looks; Library › 5.2 › Looks by kind › Time of day looks), each a grade
+   on the wall's copy (blend, its tint (Color32) and strength), a floor (the painting's own darkest blue: the grade never takes the
+   painting below it) and its painted parts (the windows' and the lanterns' glows, a mist on the river (Dawn), stars (Night) and a painted
+   region patch (Night's: the palace at night, a draft)). Unity DayLookVolume, a URP Volume profile on the wall copy's material, never the
+   camera feed. Read only through the resolver (effectResolve: its form decided by the gate, as every look's) ----- */
+/* the context the pure rules resolve a look in: the page's (the motion as resolved now), else (Node) the full form */
+function dayLookCtx(){return typeof motionNow==="function"&&typeof effectCtxNow==="function"?effectCtxNow():{motion:{},reduced:"fade",fadeMs:0}}
 /* the day's fixed rules: a glide's seconds a stop (at least the shortest; Calm slower; Reduce Motion a cut) keep the light under 3
    changes a second; the light a stop changes at most once (a blend between two looks) */
 var DAY_RULES={stop_s:0.45,min_s:0.6,calm_x:2,max_hz:3};
-function dayLookOf(id){return(D.wall.dayLooks||[]).filter(function(x){return x.id===id})[0]||null}
+/* a time of day look as the wall draws it: its knobs resolved ({id, name, words, grade, floor, glows, mist, stars, patch, fx}), null for
+   an id the library lacks or a look of another kind */
+function dayLookOf(id){var r=id&&typeof effectResolve==="function"?effectResolve({look:id,cue:"time"},dayLookCtx()):null;if(!r||r.kind!=="time of day")return null;return Object.assign({id:r.id,name:r.name,words:r.words,fx:r.fx},r.o)}
 /* the Day axis at v as two looks and a blend: {a, b (the looks, null for the morning: as painted), ka, kb (their strengths), sa, sb} */
 function dayBlend(v){var A=axisOf("day");if(!A)return{a:null,b:null,ka:0,kb:0};var t=timeAt(A,v),sa=stopOf(A,t.a),sb=stopOf(A,t.b);
   return{a:sa&&sa.look?dayLookOf(sa.look):null,b:sb&&sb.look?dayLookOf(sb.look):null,ka:Math.round((1-t.k)*1000)/1000,kb:t.k,sa:t.a,sb:t.b}}
@@ -377,6 +403,8 @@ function timeStopOfDate(date){var d=parseDate(date),A=axisOf("years");if(!d||!A)
 /* the place's life line (C4): built · lost · today, each a dot with its year (Built's first, Lost's own or proposed); today its state */
 function placeLifeLine(p){var b=(p.built||[]).filter(function(y){return isFinite(+y)}),L0=placeLost(p),out=[];if(b.length)out.push({k:"built",y:Math.min.apply(null,b)});
   if(L0)out.push({k:"fall",y:L0.y,proposed:L0.proposed});out.push({k:"today",y:TIME_NOW_Y,state:typeof placeToday==="function"?placeToday(p):""});return out}
-/* a guide step's Go to a time (J4: 3.3.8 › a step › On the wall): its own, else its point's tour's by the step's ref (times); its Years
-   stop's id, "" with none */
-function stepTimeOf(st,times){var t=st&&(st.onWallTime||times&&times[st.ref]);t=t?String(t).replace(/^stop:/,""):"";return t&&stopIndex("years",t)>=0?t:""}
+/* a guide step's Go to a time (J4: 3.3.8 › a step › On the wall): its own, else its point's tour's by the step's ref (times); since
+   80 → 100 % each step its own: the k-th step on one block (k from 0) is kept as ref#k (the first as the ref), and one with none of its
+   own takes its block's; its Years stop's id, "" with none */
+function stepTimeKey(st,k){return st&&st.ref?(k>0?st.ref+"#"+k:st.ref):""}
+function stepTimeOf(st,times,k){var t=st&&(st.onWallTime||times&&(times[stepTimeKey(st,k)]||(k>0?times[st.ref]:null)));t=t?String(t).replace(/^stop:/,""):"";return t&&stopIndex("years",t)>=0?t:""}
