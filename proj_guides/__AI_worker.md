@@ -19,142 +19,86 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- The developer's notes: Feedback, session roles and the small adds, to "decided" (calls 225, 226), proj_guides\__night_diary.md (30 Nov, the developer's decisions)`
+## `And now: Lab round -- Decision pass, step 0: the notes round's answers (calls 228, 229)`
 GATE: Lab.
 
 **Where we are:**
-- **The map is done in the Lab (items 218-225).** Time was done before it. The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **A new rule from the developer (item 226; memory "prototype-done-when-decided"):** a feature is done in the Lab when it is **decided**, not when it is complete. That means five things are settled:
-  1. its data shape (the records and the one home of each field);
-  2. its Editor rows (where the author edits it, and how many clicks);
-  3. its main flow, played through the real controls with the domains it touches;
-  4. its look (one print per look);
-  5. its Unity path, named.
-  
-  Polish, rare cases, final content and tuned values go to the Unity backlog. **This round builds every item below to "decided", never further.**
-- **The developer reviewed a year of notes and approved a triage (item 226).** This round builds it.
+- **The developer's notes are built to "decided" (items 227, 228).** The developer answered the round's questions (item 229).
+- **The decision pass begins** (rule: memory "prototype-done-when-decided"; item 226). Each domain gets a one-page sheet that the developer approves on a page.
+  - A separate writer drafts the sheets. **It does not touch `src/`.**
+  - This round is the only one editing `src/`.
+- **This round folds in item 229's answers** and the notes round's two weak frames. It is short: everything is at "decided", nothing further.
 - **Read first:**
-  - `proj_guides/__night_diary.md`: the last two sections, "The developer back" and "The developer's decisions on the notes";
-  - items 224-226 of `_4.2_Lab_Merge_Plan.md`;
-  - `_4.11_Unity_Plan_Input.md`: §1 the domain map, §2 the PROPOSED names, §3 the data shapes, and §6;
-  - `phone/shared-play.js` and `phone/session-plan.js` (several phones, P10.12);
-  - the end's postcard and share (P10.10, `screen/` and `world/` modules), and the album's medals;
-  - `lab_src/README.md` "Levels", `PROTOTYPE_STRUCTURE.md` and `EDITOR_INDEX.md`.
+  - items 227-229 of `_4.2_Lab_Merge_Plan.md`;
+  - `_4.11_Unity_Plan_Input.md` §8.13;
+  - `lab_src/README.md` "Levels";
+  - `EDITOR_INDEX.md` (Marker Config › 2.4 › Condition; 2.6 Today's city; 3.3.7; 6.0 Shared play).
 
-**Media and services:**
-- **$0. No paid calls.** No network calls to any form or analytics service from the Lab.
-- **Feedback "sends" in the Lab to a local outbox:** a list on the page, shown in the Editor, exportable as JSON. The real endpoints are Unity's: Web3Forms, Unity Analytics, a Google Apps Script sheet. Name them in the Unity path.
-- Stickers and brushes are drawn in code or SVG (a $0 draft set), never fetched.
-- The Architect renders the Ryan · Duarte voices of any new line.
-- No size or performance work.
+**Media:** none. **$0. No network calls.** No new spoken line unless one is needed (list it for the Architect's render).
 
 **The PC:**
 - One heavy process at a time, under the `...\scratchpad\HEAVY_RUNNING` lock.
-- Before a run: free memory over ~3 GB and CPU under ~40 %. Check for strays before and after.
-- Long loops go in ONE background script, never under Monitor.
+- Before a run: free memory over ~3 GB and CPU under ~40 %.
+- Check for strays before and after.
 - To stop a batch, kill its whole process tree.
 - Never delete a file you did not create.
-- Keep the tracker current after each sub-step.
+- Keep the tracker current.
 
-### Build (each to "decided"; each item's report says its data shape, its Editor rows, its flow, its look, its Unity path)
-1. **A new domain, Feedback** (its own folder of modules, its lowest owner, added to `_4.11` §1 and §2):
-   - **a. Content: correct and add.**
-     - Every card and block gets "Suggest a correction" and "Add something".
-     - A short form sends: where (place › block › field), the current text, the proposed text, the language and the app's version.
-     - The message is readable by a person: the developer applies corrections by hand in the POI Editor, with no import.
-     - **"Learn more" links** per place (Google Arts & Culture, the museum, a book, a documentary), as one block kind or one row family, the author's.
-   - **b. The app: an opinion.**
-     - At the end of the visit: 1-5 stars and a comment, asked once; the author sets when.
-     - **Study mode** (an Editor switch, Off by default) adds the standard questionnaires, SUS and UEQ-S, at the end.
-   - **c. Automatic metrics.**
-     - **One event schema:** an anonymous id, the session, the event (a feature opened or completed, the time spent, an error), the audience, the look, the variant.
-     - A consent screen before any metric (GDPR), with an anonymous id only.
-     - In the Lab, the events go to the outbox and the Editor's live log.
-     - **Unity path:** Unity Analytics for dashboards, plus a raw copy of study-mode events in a Google Sheet via a small Apps Script, one row per visitor, CSV for the thesis.
-   - **d. A/B experiments.**
-     - In study mode, the author marks which of a feature's existing options are compared (for example marker vs outline, Quick vs Calm).
-     - The app picks one per visitor, keeps it for the visit, and logs it on every event.
-   - **The Editor:** an App › Feedback tab section holding the form's endpoint name, when to ask, study mode, the questionnaires, the experiments and the consent text, edited in place.
-2. **Several phones get roles** (phone/session-plan.js, P10.12):
-   - **A Guide:** for example a teacher's tablet. It leads the years, the scenes and shows, and the route.
-   - **Followers** choose Follow or Explore. Explore keeps their own view and time; "Back to the guide" re-joins.
-   - **The museum's big screen is a follower with no camera:** one layout mock, a display of what the guide shows.
-   - Roles are messages and a field on the session. Nothing typed or said leaves a phone, as today.
-   - Played through the real controls (two phone frames, plus a display frame).
-3. **The small adds:**
-   - **Numbers on the wall's places:** a label option. A family or a class says "I'm looking at 23", and the numbers are the same as Today's city's pins.
-   - **Markers ranked by the visit's topic:** a topic route or a filter raises its places' markers a size, and lowers the rest.
-   - **Pins coloured by fate:** lost, survived, the same today. One map layer look, with its legend.
-   - **"See it in Street View"** in Go see it: a link only (Unity opens the app or the browser).
-   - **Fun's "under the river":** pointing the phone down below the river line shows fish, a boat's keel and a diver. A $0 code-drawn draft, Fun only, with Calm and Reduce Motion forms.
-   - **Caption anchors:**
-     - The panel's physical captions become anchors in the Editor (3.1 › On the wall: a spot on the painting linked to its place).
-     - Tapping a caption seen through the camera lights its place, with a line from the caption to it.
-     - The Lab's painting has no physical captions: mark two stand-in anchors and say so.
-4. **The end, to share:**
-   - **The postcard as a story:** stickers (a $0 drawn set: the ship, the ravens, a tile, Azu-free shapes), text and a finger brush (3 brushes, 6 colours from the theme), with Undo. Then share.
-   - **A short clip to share:** in the Lab a mock of its flow (Record 10 s, the preview, Share). The Unity path is the native recorder.
-   - **The month's challenge, without a server:**
-     - The museum writes a challenge in the Editor: its words, its goal ("find the 5 ships"), its dates, its prize line.
-     - The visitor sees it on the welcome and in the album. Completing it shows a "Show this at the desk" screen with a code made from the date and the challenge.
-     - No accounts, no ranking.
-5. **Anything red that 1-4 touch;** a stale expectation names the call that changed it.
+### Build
+1. **One look system for a place's state (item 229 (1)):**
+   - Today's city's pins and its list use the wall's one condition scale (Marker Config › 2.4 › Condition, `conditionStep`), with the same badge and the same colour as the wall's markers. The legend is drawn from that scale.
+   - Drop the separate grouping (`placeFateKey`'s gone · changed · same, and the "By today's state" / "By fate" switch) and its rows. If another reader uses `placeFateKey`, move it onto the scale.
+   - test15g and EDITOR_INDEX follow (a removed row is said so).
+2. **Learn more is also a block kind (item 229 (3)):**
+   - A "Learn more" block that the author places anywhere on the card.
+   - It reads the place's `learnMore` list: one home, the same data as the card's foot.
+   - It has its look in the four looks and its Editor row in 3.3.7's + Add block.
+   - The block-kinds lint and the reach test follow (27 → 28 kinds).
+3. **The Lab's frames for several phones:**
+   - "Add a phone"'s second frame renders short (about 150 px): make it the phone's full height.
+   - "Add the big screen"'s display frame showed small and nearly empty: make it read, landscape, with what the Guide shows.
+   - A print of each.
+4. **Anything red that 1-3 touch;** a stale expectation names the call.
 
 ### Tests
-- **The feature tests of every new or touched file,** each rerun alone (a new test15f, and more if needed). Also test15e, test15d, test14v-y (the matrix: add the roles' column if cheap), test10x, test10y and test9x.
-- **The core tier is not due:** the third round since it ran.
-- **The print `fb\cap\notes.png`:**
-  - the correction form and its readable message;
-  - the end's stars;
-  - study mode's SUS;
-  - the consent screen;
-  - the Editor's App › Feedback with the live log and an experiment;
-  - the Guide and a follower (Follow and Explore) and the display frame;
-  - the numbers on the wall;
-  - the topic ranking;
-  - the fate colours;
-  - under the river;
-  - a caption anchor lit;
-  - the postcard with stickers and a brush stroke;
-  - the clip mock;
-  - the month's challenge and its desk screen.
+- **Each touched file rerun alone:** test15f, test15g, the block files (test11a and the reach test), test10x, test10y and test9x.
+- **No core tier:** not due.
+- **The print `dp0\cap\dp0.png`:**
+  - the wall's markers and Today's city's pins side by side in the same condition colours, with the legend;
+  - a Learn more block mid-card in two looks;
+  - the second phone's frame at full height;
+  - the big screen's frame.
 
-**Out of this round:**
-- network calls to real services;
-- rankings with accounts;
-- the big screen as its own mode (it is a follower);
+**Out:**
+- anything beyond "decided";
 - Unity code;
-- paid media;
-- size or performance work;
-- polish beyond "decided".
+- media;
+- size or performance work.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\fb\`.
-- 8642 stays up. Stop 8644 by its port's process.
-- Keep the tracker current.
-- Add the Feedback domain and the roles to `_4.11` (§1, §2, §3, and §8 with a "Decided" line per item).
+- Scratch: `...\scratchpad\dp0\`.
+- 8642 stays up.
+- Tick `_4.11` §8.13's lines.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one long round. If it runs long, finish 1 and 2 and hand off 3 and 4 in the tracker. Order: 1, 2, 3, 4, 5, then the reruns.
+WORKER MODEL: Opus, effort High. Budget: a short round.
 
 WHAT (acceptance):
-1. **The Feedback domain is decided:** the content form, the opinion, study mode, consent, the event schema, the experiments, its Editor rows, and its Unity path.
-2. **Several phones have roles,** played through the real controls.
-3. **The small adds and the end's three items are each decided,** with their data, rows, flow, look and Unity path.
-4. **The merge plan has "The developer's notes: Feedback, roles and adds done"** (the next free number; re-read the file's end; the last is 226), and the tracker is current.
+1. **A place's state reads with one scale** on the wall and on the map.
+2. **Learn more is a block kind** reading `place.learnMore`.
+3. **The Lab's phone and big-screen frames read.**
+4. **The merge plan has "Decision pass step 0 done"** (the next free number; re-read the file's end; the last is 229), and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
-- each item's five "decided" points in one line each;
 - the files changed;
 - the prints (full absolute paths);
 - the counts;
 - the EDITOR_INDEX changes;
 - the decisions;
 - the questions (each one says what the feature does first, with a recommended option);
-- any new lines (EN and PT, with their keys);
-- what goes to the Unity backlog and why;
+- any new lines;
 - anything open;
 - the time;
 - one commit message.
