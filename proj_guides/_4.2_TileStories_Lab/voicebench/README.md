@@ -42,7 +42,7 @@ python render.py gemini --en Kore --pt Kore               # needs: pip install l
   line a module of the guide says, each with where it is said and its owner, for the Ribeira wall's four points with a card, both
   languages, every audience, and every count a game can say (the quiz's score for each number of questions, Don't say it!'s result and
   its callback for each slip count, its false taps 3 to 12). Lines made as the visitor plays or asks (the answers, a year's distance, the
-  points in view) are live and never in it. 2760 lines, 214,223 characters.
+  points in view) are live and never in it. 2792 lines, 216,376 characters.
 - **The sets:** `azure-ryan-duarte` (the guide's default) covers the whole script (every line with the mouth's curves) and is the
   only set rendered and published from 2026-11-27 (the developer: the Lab version's 256 MiB; size work waits for Unity).
   `azure-sonia-raquel` stays on this computer as it was (1773 lines, 2026-11-27), never published (`tools/publish.py` `HOME_ONLY_SETS`). The ElevenLabs set `eleven-hpp4j3vqnfwauoo0d1us-ejartsrf33xovlh9hmuy` (Luis, pt-PT, and
@@ -55,7 +55,7 @@ python render.py gemini --en Kore --pt Kore               # needs: pip install l
   environment, not the Python that runs `render.py`).
 - **The mouth's curves (Azure):** each Azure line keeps `mouth`: Azure's facial blend shapes as open / round / wide, 30
   frames a second, three characters a frame (`MOUTH_ALPHA`). `--mouth` renders again the Azure lines kept without them.
-- **Size:** the whole script is 214,223 characters a voice (both languages, every audience), about 42.8 % of Azure F0's month.
+- **Size:** the whole script is 216,376 characters a voice (both languages, every audience), about 43.3 % of Azure F0's month.
 - **edge** (`python render.py edge ...`): Microsoft Edge's online Read Aloud voices, the same voices as Azure.
   - It is an undocumented service with no licence, so it writes to `out-private/` (ignored by git, never published) for a
     private A/B on this computer only.
