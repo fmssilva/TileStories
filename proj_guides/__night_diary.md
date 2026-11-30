@@ -283,3 +283,10 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - My review: the card names the palace's today twice (Praça do Comércio vs the demo Praça Dom Luís I); an offer opened over Ask's answer. Rendered 8 lines (2760). test9x, test9da, test15c green; test10n's known reds only. Committed 13a910e, ac9a1b9 (+1414328 env example names); published v90-92.
 - Decided (to confirm), item 220: the palace's today = Praça do Comércio everywhere (I overruled the builder's "keep the demo spot": no false fact to a visitor); an off-panel spot shown at the panel's edge. Carousel order As listed by default.
 - Next: the map part 2 (with S1's beds from the Freesound sounds).
+
+## 80 → 100 % · The map, part 2 reviewed (30 Nov, ~09:15)
+- Builder: the palace's today = Praça do Comércio everywhere + the wall's edge arrow; no offer over an answer; S1's beds (dawn birds, the night watchman: Time done); Expert's street names + scale bar; Fun's dark treasure map, chalk lines; the rise (pop, heights, sources); Where today warm/colder + metres + drag. Handed off: the Editor's georeference, Tinoco's plan, M16 Add a spot, bin c.
+- My review: print good; Today's city on the wall is crowded (edge words away from the arrow, clipped labels) -> next step 0. Rendered 32 lines (2792). test9x, test15d green. Committed 8037451, cb1cb58; published v93-95.
+- Decided (to confirm), item 223: no lighter street-names form yet; the edge arrow keeps its words, You are here makes room.
+- Note for the developer: the other places' today spots (Twin-tower church = Igreja de São Paulo, Domed church = São Pedro de Alcântara, Arched gate = Rua da Boavista, Castle Hill = Jesus convent) are demo-only.
+- Next: the map part 3.
