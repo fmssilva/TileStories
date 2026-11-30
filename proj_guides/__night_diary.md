@@ -356,3 +356,4 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - Left out: media and effects (the next kit), the screens, offline.
 - test14f updated for the 1650 plan's proposal (8c29a8d).
 - M1 brief: the device step runs first, so the Thursday .apk is ready on Wednesday at 20:00; Addressables is added.
+- Part 2 of the M2 kit covers media records and effects: 10 rule types and 27 new tests, so the kit now has 98 tests, all green, with 59 new mutations each turning a test red. Its questions 7-12 are decided as recommended (see the kit's README). M1 regenerates the media and effect schemas from it.
