@@ -1,6 +1,7 @@
 using System;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Which navigation element a slot of the card holds (_3.2 sections 3 and 4.2). Pure: the sheet's NavSlots only applies what it says.
     //   - the wall's choice for the slot (Top Bar, Bottom Bar), "none" or blank = nothing; a key no element of that slot is registered under =

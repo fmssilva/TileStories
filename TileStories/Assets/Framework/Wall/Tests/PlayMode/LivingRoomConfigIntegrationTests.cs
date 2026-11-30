@@ -3,6 +3,8 @@ using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {

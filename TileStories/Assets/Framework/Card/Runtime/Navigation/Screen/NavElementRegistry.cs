@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What a navigation element's items choose between (rule 2.5.7): an element is not drawn where that choice has fewer than two
     // options -- one tab is not a choice -- unless it lists kinds or blocks, which is useful on a one-family card too

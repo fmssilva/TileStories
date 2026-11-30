@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Services
 {
     // The one table of the Framework's asset paths (project-relative, as AssetDatabase and File read them from the project root).
     // Every Editor tool, harness and test that names a Framework folder or asset reads it here, so moving a folder is a change to

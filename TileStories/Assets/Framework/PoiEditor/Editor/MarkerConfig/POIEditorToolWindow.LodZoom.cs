@@ -8,6 +8,8 @@ using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {

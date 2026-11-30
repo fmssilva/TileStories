@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // When the Editor draws a block field (_3.1 step 15.1): a small declarative condition over the block's OWN values -- the look it is
     // drawn in, another field's option, or whether another field has words. A field without one is always drawn. Hiding is drawing only:

@@ -2,8 +2,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // One tab of a tab element (text_tabs, icon_tabs): the button (its whole area is the tap target), an optional family icon, its words,
     // an optional block count and the underline that marks the current one. The current tab is marked twice -- underline AND bolder words

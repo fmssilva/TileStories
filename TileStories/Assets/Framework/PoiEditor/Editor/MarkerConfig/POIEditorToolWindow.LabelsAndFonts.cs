@@ -10,6 +10,8 @@
 using TMPro;
 using UnityEditor;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {

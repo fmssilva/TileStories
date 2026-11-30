@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The pages layout's sideways turn (_3.2 section 6.1, step 14). The section shown (CardLayoutView: the others set aside, unbound) is one
     // PAGE that scrolls up and down in the stack; the next page PEEKS at the viewport's right edge as the cue (a panel with its family icon

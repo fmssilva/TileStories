@@ -1,6 +1,8 @@
 using System;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Joins the card's audio owner to the card's comings and goings (_3.1 step 9A), so PoiCardHost stays thin: it tells this a card was
     // shown or closed, and this applies the wall's Keep Audio Playing (MiniPlayerRule.StopsWithCard) and keeps the mini-player drawn as

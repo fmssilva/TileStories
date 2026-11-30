@@ -1,3 +1,6 @@
+using TileStories.Card;
+using TileStories.Data;
+
 namespace TileStories.LivingRoom
 {
     // The living room's own block kind (_3.1 step 11): the point's real size next to a familiar object, both drawn to one scale.

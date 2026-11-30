@@ -1,4 +1,6 @@
-namespace TileStories
+using TileStories.Data;
+
+namespace TileStories.Card
 {
     // What the card's placed-model chip says (_3.2 section 5.4, step 9; the two AR TODOs _3.1 left): while a model placed with place_in_ar
     // stands in the room (the ONE ArPlacementService), a small chip floats above the sheet at every stop, so the visitor knows it is there

@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // The search bar (spec _2.6 sections 5, 12, 13): the query field, a mic button (voice only), a
     // Filters button with the number of active filters, a Map button (minimap "toggle" only), and the

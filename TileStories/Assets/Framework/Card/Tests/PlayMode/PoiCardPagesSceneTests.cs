@@ -6,6 +6,11 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -63,7 +68,7 @@ namespace TileStories.Tests
             _videoOut = new ManualVideoOutput();
             _video = new CardVideoService(_videoOut, () => Card.Media);
             Card.UseVideoService(_video);
-            Card.State = new CardLocalState(new MemoryCardStateStore(), Session.SearchConfig.wall_id);
+            Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             _events = new RecordingCardEvents();
             Card.Events = _events;
             yield break;
@@ -84,7 +89,7 @@ namespace TileStories.Tests
         {
             var copy = ConfigCopy();
             edit(copy.card_settings.navigation);
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
         }
 

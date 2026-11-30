@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // One piece of ink: where it sits (in the space it was collected for), the colour it is drawn in, and whether it is a word (judged for
     // contrast) or a mark (an icon: part of the shape the shade hugs)

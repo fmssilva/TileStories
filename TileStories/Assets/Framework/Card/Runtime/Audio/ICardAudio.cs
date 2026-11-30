@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Where the card's audio stands (ICardAudio.State): nothing loaded, a clip playing, a clip held paused
     public enum CardAudioState

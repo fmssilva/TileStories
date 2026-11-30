@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The ONE way a swipeable part of the card takes a finger (_3.2, the pattern of every swipeable element: the true / false card,
     // the tab strip, later the rails, the pager and the scrubber). It never captures at touch-down: a finger that lands on it is only

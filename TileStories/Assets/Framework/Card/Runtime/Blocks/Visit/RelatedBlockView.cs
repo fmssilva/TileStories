@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The related block (_3.1 Tier 2 group B): other points worth seeing from here, picked by RelatedPoisRule (manual rows,
     // or automatically by category / distance).

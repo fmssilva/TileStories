@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // ITranscriber implementation used in the Editor and for automated tests.
     // Returns a preset/injected transcript instead of touching a microphone,
@@ -18,7 +19,7 @@ namespace TileStories
         public static string EditorPhrase = DefaultEditorPhrase;
 
         // Back to a fresh domain: the default phrase (StaticState.ResetAll)
-        internal static void ResetStaticState() => EditorPhrase = DefaultEditorPhrase;
+        public static void ResetStaticState() => EditorPhrase = DefaultEditorPhrase;
 
         // The transcript emitted synchronously on StartListening. Set before the
         // controller starts listening so tests can drive a known utterance.

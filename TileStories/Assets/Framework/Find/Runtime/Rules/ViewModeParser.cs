@@ -1,4 +1,6 @@
-namespace TileStories
+using TileStories.Data;
+
+namespace TileStories.Find
 {
     // Config string <-> ViewMode (select_filter_search.results.default_view); unknown = List
     public static class ViewModeParser

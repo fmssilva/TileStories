@@ -1,6 +1,8 @@
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Tier-0-pure zoom behavior math for the AR camera zoom feature (spec section 9).
     // One system writes ARZoomState (this controller), all others read it

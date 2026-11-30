@@ -8,6 +8,8 @@ using UnityEditor;
 using UnityEngine;
 using TileStories.Tests;
 using UnityEngine.TestTools;
+using TileStories.Card;
+using TileStories.Data;
 
 namespace TileStories.Editor.Tests
 {

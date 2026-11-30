@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // Runs the search demo's test cases (SearchDemoLayout.TestCases) against a REAL index with the wall's
     // current search settings: for each case, is its POI found, and should it be? The POI Editor's Live

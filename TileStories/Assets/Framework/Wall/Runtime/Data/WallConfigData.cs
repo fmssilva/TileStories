@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Data
 {
     [Serializable]
     public class WallConfigData

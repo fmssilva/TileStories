@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The Locate Button's map pin (_3.3 P3d review b; the study's 48 x 64 drawing), a vector drawn into its own box with Painter2D: a
     // teardrop body in a gradient from its light top to its deep foot, a thin rim in a deeper shade of its colour (>= 4.5:1 on the paper),

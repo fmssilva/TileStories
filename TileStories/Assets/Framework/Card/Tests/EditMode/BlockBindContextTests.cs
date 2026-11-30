@@ -2,6 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {

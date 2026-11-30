@@ -1,7 +1,9 @@
 using System;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.DevTools
 {
     // A stand-in IArWall (_3.1 step 10B.1) for the card gallery and tests: a frame of its own at the world origin, localised or not as the
     // caller says, an optional viewer and a fixed marker size -- the same seat ManualPreviewStage takes for previews. The wall scene uses

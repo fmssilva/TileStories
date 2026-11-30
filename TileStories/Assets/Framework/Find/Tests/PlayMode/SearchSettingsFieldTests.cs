@@ -7,6 +7,10 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -21,14 +25,14 @@ namespace TileStories.Tests
     }
 
     // Every Select, Filter & Search setting, ONE AT A TIME, on the REAL wall scene with the search demo on: each
-    // test changes only its field through WallSession.ApplySearchSettings (the seam the Editor's live push
+    // test changes only its field through FindHost.Of(WallSession).ApplySearchSettings (the seam the Editor's live push
     // calls), asserts what really changed on real markers / the real search UI, and saves a render of that
     // state (TestEvidence/Search/Search_Field_*.png) for the vision checklist (_2.6.1).
     public class SearchSettingsFieldTests : SearchSceneFixture
     {
         private IEnumerator Demo()
         {
-            Session.ApplySearchDemo(new SearchDemoSettings { enabled = true, markers_per_category = 2, test_cases = true, show_labels = true });
+            WallDemoHost.Of(Session).ApplySearchDemo(new SearchDemoSettings { enabled = true, markers_per_category = 2, test_cases = true, show_labels = true });
             yield return Wait(1.2f);
         }
 
@@ -326,7 +330,7 @@ namespace TileStories.Tests
             Press(Host.Root.Q<Button>("search-filters"));
             // - a category AND a level none of that category's demo POIs has: two filters with no POI in common
             string catA = cfg.category_styles[0].key;
-            var emptyPair = Session.SearchPois.Where(p => p.category == catA).Select(p => p.hierarchy_level_key).Distinct().ToList();
+            var emptyPair = FindHost.Of(Session).SearchPois.Where(p => p.category == catA).Select(p => p.hierarchy_level_key).Distinct().ToList();
             string levelNone = cfg.hierarchy_levels.Select(l => l.key).First(k => !emptyPair.Contains(k));
             Press(Host.Tray.Root.Q<Toggle>("facet-Category-" + catA));
             Press(Host.Tray.Root.Q<Toggle>("facet-Hierarchy-" + levelNone));
@@ -347,7 +351,7 @@ namespace TileStories.Tests
             yield return ApplySearch(s => s.search.no_results_filters_message = "No point fits these filters");
             var cfg = ConfigCopy();
             string catA = cfg.category_styles[0].key;
-            var levelsOfA = Session.SearchPois.Where(p => p.category == catA).Select(p => p.hierarchy_level_key).Distinct().ToList();
+            var levelsOfA = FindHost.Of(Session).SearchPois.Where(p => p.category == catA).Select(p => p.hierarchy_level_key).Distinct().ToList();
             string levelNone = cfg.hierarchy_levels.Select(l => l.key).First(k => !levelsOfA.Contains(k));
             Host.Tray.SetFacet(FacetGroup.Category, catA, true);
             Host.Tray.SetFacet(FacetGroup.Hierarchy, levelNone, true);
@@ -457,7 +461,7 @@ namespace TileStories.Tests
         {
             yield return Demo();
             string id = SearchDemoLayout.AccentId;
-            var poi = Session.SearchPois.First(p => p.id == id);
+            var poi = FindHost.Of(Session).SearchPois.First(p => p.id == id);
             yield return ApplySearch(s => { s.minimap.visibility = "always"; s.minimap.icon_style = "dots_only"; });
             Assert.AreEqual(StyleKeyword.Null, Host.Minimap.DotOf(id).style.backgroundColor.keyword, "Plain dots: the stylesheet's colour");
             yield return ApplySearch(s => { s.minimap.visibility = "always"; s.minimap.icon_style = "category_colored_dots"; });
@@ -591,7 +595,7 @@ namespace TileStories.Tests
             {
                 foreach (var f in type.GetFields(BindingFlags.Public | BindingFlags.Instance))
                 {
-                    if (f.FieldType.IsClass && f.FieldType != typeof(string) && f.FieldType.Namespace == typeof(WallConfigData).Namespace)
+                    if (f.FieldType.IsClass && f.FieldType != typeof(string) && f.FieldType.Namespace?.StartsWith("TileStories") == true)
                         Walk(f.FieldType, prefix + f.Name + ".");
                     else paths.Add(prefix + f.Name);
                 }

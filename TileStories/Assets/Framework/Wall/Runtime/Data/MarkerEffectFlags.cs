@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Data
 {
     // The six selectable marker effects. Chosen per hierarchy level (ripple / halo / pulse
     // columns), then filtered by EffectDefaults.FilterEnabled.

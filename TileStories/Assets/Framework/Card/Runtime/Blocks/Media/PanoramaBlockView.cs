@@ -1,6 +1,7 @@
 using UnityEngine;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The panorama_360 block (_3.1 step 10A.4; everything the stage, the teaser and the takeover share is PreviewBlockView). The card's
     // 360 picture is drawn from inside a sphere; the view state (PanoramaViewState) is where it looks. Drag look: a one-finger drag

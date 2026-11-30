@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The header's spotlight_crop look (_3.1 Tier 2), pure: the picture covers its frame (no empty edge), enlarged `zoom`
     // times, moved so the focus point (0..1 across and down the picture) sits as near the frame's centre as the picture's

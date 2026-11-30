@@ -5,6 +5,8 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
+using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -117,7 +119,7 @@ namespace TileStories.Editor.Tests
             // Tier 0: the new Search Keywords table column writes entry.search_keywords,
             // an existing schema field (_2.6_Select_Filter_Search.md section 6). Confirm
             // the data layer itself round-trips correctly, independent of the OnGUI cell.
-            var entry = new global::TileStories.HierarchyLevelEntry
+            var entry = new global::TileStories.Data.HierarchyLevelEntry
             {
                 key = "level_1",
                 level_name = "Hub",
@@ -125,7 +127,7 @@ namespace TileStories.Editor.Tests
             };
 
             string json = JsonUtility.ToJson(entry);
-            var roundTripped = JsonUtility.FromJson<global::TileStories.HierarchyLevelEntry>(json);
+            var roundTripped = JsonUtility.FromJson<global::TileStories.Data.HierarchyLevelEntry>(json);
 
             CollectionAssert.AreEqual(entry.search_keywords, roundTripped.search_keywords);
         }
@@ -139,14 +141,14 @@ namespace TileStories.Editor.Tests
         // LivePlayModeOrientationApplier -- confirmed here so an edit to one domain's column
         // never silently re-triggers a different domain's re-apply.
 
-        private static global::TileStories.WallConfigData MakeConfigWithOneLevel()
+        private static global::TileStories.Data.WallConfigData MakeConfigWithOneLevel()
         {
-            var config = new global::TileStories.WallConfigData
+            var config = new global::TileStories.Data.WallConfigData
             {
-                pois = new List<global::TileStories.POIData>(),
-                hierarchy_levels = new List<global::TileStories.HierarchyLevelEntry>
+                pois = new List<global::TileStories.Data.POIData>(),
+                hierarchy_levels = new List<global::TileStories.Data.HierarchyLevelEntry>
                 {
-                    new global::TileStories.HierarchyLevelEntry
+                    new global::TileStories.Data.HierarchyLevelEntry
                     {
                         key = "level_1", level_name = "Hub", priority = 1, size_cm = 20f, show_label = true,
                         ripple_effect = "none", halo_effect = "none", pulse = false,
@@ -207,11 +209,11 @@ namespace TileStories.Editor.Tests
             // needless effects rebuild either.
             var applier = new LivePlayModeEffectsApplier();
             var baseline = MakeConfigWithOneLevel();
-            baseline.effect_defaults = new global::TileStories.EffectDefaults();
+            baseline.effect_defaults = new global::TileStories.Data.EffectDefaults();
             string baseFp = applier.Fingerprint(baseline);
 
             var sizeEdited = MakeConfigWithOneLevel();
-            sizeEdited.effect_defaults = new global::TileStories.EffectDefaults();
+            sizeEdited.effect_defaults = new global::TileStories.Data.EffectDefaults();
             sizeEdited.hierarchy_levels[0].size_cm = 99f;
             sizeEdited.hierarchy_levels[0].reveal_delay_s = 9f;
             Assert.AreEqual(baseFp, applier.Fingerprint(sizeEdited), "Size/Reveal belong to the marker applier, not effects");
@@ -226,31 +228,31 @@ namespace TileStories.Editor.Tests
             var rippleOptions = (string[])typeof(POIEditorToolWindow).GetField("RippleEffectOptions", Static).GetValue(null);
             var haloOptions = (string[])typeof(POIEditorToolWindow).GetField("HaloEffectOptions", Static).GetValue(null);
 
-            var expectedRipple = new Dictionary<string, global::TileStories.MarkerEffectFlags>
+            var expectedRipple = new Dictionary<string, global::TileStories.Data.MarkerEffectFlags>
             {
-                { "none", global::TileStories.MarkerEffectFlags.None },
-                { "ripple_rings", global::TileStories.MarkerEffectFlags.RippleRings },
-                { "ripple_discs", global::TileStories.MarkerEffectFlags.RippleDiscs },
+                { "none", global::TileStories.Data.MarkerEffectFlags.None },
+                { "ripple_rings", global::TileStories.Data.MarkerEffectFlags.RippleRings },
+                { "ripple_discs", global::TileStories.Data.MarkerEffectFlags.RippleDiscs },
             };
             CollectionAssert.AreEquivalent(expectedRipple.Keys, rippleOptions, "RippleEffectOptions must match every string MarkerHierarchyResolver parses");
             foreach (var option in rippleOptions)
             {
-                var entry = new global::TileStories.HierarchyLevelEntry { ripple_effect = option, halo_effect = "none" };
-                Assert.AreEqual(expectedRipple[option], global::TileStories.MarkerHierarchyResolver.EffectFlagsOf(entry, logWarnings: false), "'" + option + "' must resolve to " + expectedRipple[option]);
+                var entry = new global::TileStories.Data.HierarchyLevelEntry { ripple_effect = option, halo_effect = "none" };
+                Assert.AreEqual(expectedRipple[option], global::TileStories.Wall.MarkerHierarchyResolver.EffectFlagsOf(entry, logWarnings: false), "'" + option + "' must resolve to " + expectedRipple[option]);
             }
 
-            var expectedHalo = new Dictionary<string, global::TileStories.MarkerEffectFlags>
+            var expectedHalo = new Dictionary<string, global::TileStories.Data.MarkerEffectFlags>
             {
-                { "none", global::TileStories.MarkerEffectFlags.None },
-                { "halo_ring", global::TileStories.MarkerEffectFlags.HaloRing },
-                { "halo_disc", global::TileStories.MarkerEffectFlags.HaloDisc },
-                { "beacon", global::TileStories.MarkerEffectFlags.Beacon },
+                { "none", global::TileStories.Data.MarkerEffectFlags.None },
+                { "halo_ring", global::TileStories.Data.MarkerEffectFlags.HaloRing },
+                { "halo_disc", global::TileStories.Data.MarkerEffectFlags.HaloDisc },
+                { "beacon", global::TileStories.Data.MarkerEffectFlags.Beacon },
             };
             CollectionAssert.AreEquivalent(expectedHalo.Keys, haloOptions, "HaloEffectOptions must match every string MarkerHierarchyResolver parses");
             foreach (var option in haloOptions)
             {
-                var entry = new global::TileStories.HierarchyLevelEntry { ripple_effect = "none", halo_effect = option };
-                Assert.AreEqual(expectedHalo[option], global::TileStories.MarkerHierarchyResolver.EffectFlagsOf(entry, logWarnings: false), "'" + option + "' must resolve to " + expectedHalo[option]);
+                var entry = new global::TileStories.Data.HierarchyLevelEntry { ripple_effect = "none", halo_effect = option };
+                Assert.AreEqual(expectedHalo[option], global::TileStories.Wall.MarkerHierarchyResolver.EffectFlagsOf(entry, logWarnings: false), "'" + option + "' must resolve to " + expectedHalo[option]);
             }
         }
 
@@ -263,20 +265,20 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEquivalent(new[] { "", "wall_fixed", "yaw_only", "always_facing_camera" }, options,
                 "FacingModeOverrideOptions must match every value _2.1_Marker_Orientation.md's facing_mode accepts");
 
-            var levels = new List<global::TileStories.HierarchyLevelEntry>();
+            var levels = new List<global::TileStories.Data.HierarchyLevelEntry>();
             foreach (var option in options)
-                levels.Add(new global::TileStories.HierarchyLevelEntry { key = "k_" + (option.Length == 0 ? "inherit" : option), facing_mode_override = option });
+                levels.Add(new global::TileStories.Data.HierarchyLevelEntry { key = "k_" + (option.Length == 0 ? "inherit" : option), facing_mode_override = option });
 
-            global::TileStories.MarkerHierarchyResolver.Configure(levels);
+            global::TileStories.Wall.MarkerHierarchyResolver.Configure(levels);
             try
             {
                 foreach (var level in levels)
-                    Assert.AreEqual(level.facing_mode_override, global::TileStories.MarkerHierarchyResolver.ResolveFacingModeOverride(level.key),
+                    Assert.AreEqual(level.facing_mode_override, global::TileStories.Wall.MarkerHierarchyResolver.ResolveFacingModeOverride(level.key),
                         "'" + level.facing_mode_override + "' must round-trip through the real resolver unchanged");
             }
             finally
             {
-                global::TileStories.MarkerHierarchyResolver.ResetToDefaults();
+                global::TileStories.Wall.MarkerHierarchyResolver.ResetToDefaults();
             }
         }
 
@@ -300,17 +302,17 @@ namespace TileStories.Editor.Tests
                 var window = CreateInstance<POIEditorToolWindow>();
                 try
                 {
-                    var config = new global::TileStories.WallConfigData
+                    var config = new global::TileStories.Data.WallConfigData
                     {
-                        pois = new List<global::TileStories.POIData>(),
+                        pois = new List<global::TileStories.Data.POIData>(),
                         marker_outline_mode = OutlineOn ? "uniform" : "none",
-                        effect_defaults = new global::TileStories.EffectDefaults(),
-                        hierarchy_levels = new List<global::TileStories.HierarchyLevelEntry>()
+                        effect_defaults = new global::TileStories.Data.EffectDefaults(),
+                        hierarchy_levels = new List<global::TileStories.Data.HierarchyLevelEntry>()
                     };
                     config.effect_defaults.effects_enabled = true;
                     config.effect_defaults.pulse.enabled = PulseEffectOn;
                     for (int i = 0; i < LevelCount; i++)
-                        config.hierarchy_levels.Add(new global::TileStories.HierarchyLevelEntry
+                        config.hierarchy_levels.Add(new global::TileStories.Data.HierarchyLevelEntry
                         {
                             key = "level_" + i, level_name = "L" + i, priority = i + 1, size_cm = 10f + i,
                             show_label = i == 0, ripple_effect = "none", halo_effect = "none",

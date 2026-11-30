@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // What the search UI should show for the current query and filters (spec _2.6 sections 5 and 7)
     public sealed class ResultSetState

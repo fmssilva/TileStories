@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The knowledge_check block (_3.1 Tier 3): questions asked one at a time, answered with no score and no penalty.
     //   multiple_choice  -- the options as buttons

@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using TileStories.Data;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // Builds surfaced search suggestions from live wall data (spec _2.6 section 13).
     // Plain C# class -- no MonoBehaviour, so it is directly unit-testable without a

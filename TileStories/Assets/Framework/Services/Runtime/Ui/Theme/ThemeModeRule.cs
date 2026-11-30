@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // Which mode the app shows (_3.3 R1: light by default, a visitor toggle). Pure, so a test calls it with any inputs: the visitor's own
     // pick on this device wins, then the wall's Default Mode, then the theme's own default -- each only when the theme has that mode.

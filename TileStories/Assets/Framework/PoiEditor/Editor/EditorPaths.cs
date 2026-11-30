@@ -1,3 +1,5 @@
+using TileStories.Services;
+
 namespace TileStories.Editor
 {
     // The Editor's table of asset paths, beside the runtime's FrameworkPaths: the Editor's own folders and icons, and the wall the POI

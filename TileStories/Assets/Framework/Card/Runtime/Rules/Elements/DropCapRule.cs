@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Where a drop-cap paragraph breaks (_3.3 R14.2, the prototype's magazine page), pure: UI Toolkit cannot flow text around a floated
     // letter, so the paragraph is cut in two -- the words that fill `lines` lines of `width` beside the raised letter, and the rest, which

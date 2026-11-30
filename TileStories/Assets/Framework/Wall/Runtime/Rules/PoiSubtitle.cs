@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // The one line that places a POI in the wall's taxonomy: "category name - level name" (either part left out
     // when the POI has none). Read by the results list rows and the card header's chip, so both always agree. The

@@ -7,6 +7,7 @@ using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TextCore.LowLevel;
+using TileStories.Services;
 using FontAsset = UnityEngine.TextCore.Text.FontAsset;
 using TextCoreAtlasPopulationMode = UnityEngine.TextCore.Text.AtlasPopulationMode;
 

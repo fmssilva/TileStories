@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Card
 {
     // What a feedback block's vote can be and how it is reported (_3.1 Tier 3), pure so every case is a unit test.
     //   thumbs -- 0 = down, 1 = up

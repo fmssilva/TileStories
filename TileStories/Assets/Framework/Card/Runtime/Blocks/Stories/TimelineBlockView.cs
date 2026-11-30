@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The timeline block (_3.1 Tier 1 group B): dated events in the authored order, each a dot on one line, its date, title
     // and optional text (a CardTextView). vertical: down the card, the line running from dot to dot; horizontal: side by side

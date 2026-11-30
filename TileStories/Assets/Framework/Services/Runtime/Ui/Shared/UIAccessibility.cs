@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // Tier-0.5 accessibility + tap-target helpers for UI Toolkit runtime views
     // (spec _2.6 section 15a / WCAG 2.1 SC 1.4.3 + 2.5.5). Pure static helpers so

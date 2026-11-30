@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Where an element sits in the Editor's "+ Add element" menu (_3.3 R14.2)
     public enum ElementCategory { Text, Media, Structure }

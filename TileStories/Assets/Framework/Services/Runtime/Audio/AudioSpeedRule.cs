@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // The playback speeds an audio_guide offers (_3.1 step 9A), pure. The block's Speeds field names a PRESET; the speed chip cycles
     // through the preset's options. Speed is the AudioSource's pitch: Unity has no time-stretch, so a faster narration is also a

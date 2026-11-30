@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Thin tap target on POI_Cluster.prefab: a tap on a cluster aggregate reports its member POIs
     // through SelectionEventBus.SelectCluster (zoom-on-select zooms in so the cluster breaks apart).

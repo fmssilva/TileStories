@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Data
 {
     // The base silhouette used for the Symbol (and, by default, the Badge). Purely a visual
     // choice, orthogonal to the outline mode and the badge switch: a wall can be gold outline +

@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Video;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The length in seconds of the audio or video clip a block names (ReadingTimeRule.ClipField): what a contents list and the menus' time
     // chips need to give an audio guide or a video its minutes. It loads the clip through the media source it is given -- the caller's own

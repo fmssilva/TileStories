@@ -1,6 +1,7 @@
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Parses the wall config's marker_shape / badge_shape / marker_outline_mode / badge_corner
     // strings into their enums. Kept as strings in JSON (see _2.2.1_Marker_Design.md, design

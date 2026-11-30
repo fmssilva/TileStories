@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The fun_fact block (_3.1 Tier 1): one small card per fact, headed by the fact's own Heading, else "Did you know?" (CardStrings). Two looks --
     // flip: the fact is hidden behind an invitation to tap; a tap on the card reveals it, a tap on its heading hides it

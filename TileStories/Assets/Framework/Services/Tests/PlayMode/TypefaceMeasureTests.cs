@@ -7,6 +7,10 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 #if UNITY_EDITOR
 using UnityEditor.SceneManagement;
 #endif
@@ -188,7 +192,7 @@ namespace TileStories.Tests
         {
             string phase = LookMeasure.RequirePhase(LookMeasure.ActiveLook);
             // - the card opens in the first language of the wall's list
-            Session.CardSettings.languages = new List<string> { language, language == "en" ? "pt" : "en" };
+            CardHost.Of(Session).CardSettings.languages = new List<string> { language, language == "en" ? "pt" : "en" };
             SelectionEventBus.Select(poi);
             yield return CardTestInput.Settle();
             var sheet = Card.Sheet;

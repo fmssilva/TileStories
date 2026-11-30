@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The story_chapters block (_3.1 Tier 1 group B): a story told one chapter at a time. segmented: a bar of one segment per
     // chapter (the ones read so far filled), "Chapter 2 of 3" (CardStrings), the chapter's title and text (a CardTextView),

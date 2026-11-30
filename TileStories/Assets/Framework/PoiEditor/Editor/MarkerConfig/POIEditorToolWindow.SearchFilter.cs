@@ -10,6 +10,9 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEditor;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {
@@ -411,12 +414,12 @@ namespace TileStories.Editor
                 var wall = FindFirstObjectByType<WallSession>();
                 // - the demo's test cases, judged on the running index with the running settings
                 var demo = _config.search_demo;
-                var verdicts = wall != null && wall.SearchDemoRoot != null && demo != null && demo.test_cases
-                    ? SearchDemoCheck.Evaluate(wall.SearchIndex, wall.SelectFilterSearch?.search)
+                var verdicts = wall != null && WallDemoHost.Of(wall).SearchDemoRoot != null && demo != null && demo.test_cases
+                    ? SearchDemoCheck.Evaluate(FindHost.Of(wall).SearchIndex, wall.SelectFilterSearch?.search)
                     : null;
                 text = host == null || wall == null ? "The running scene has no search UI (a Search UI object with a SearchUIHost)."
-                    : SearchLiveReadout(host.Query, host.Tray?.Selection.Count ?? 0, wall.SearchPois.Count,
-                        wall.SearchIndex?.TokenCount ?? 0, host.State, verdicts);
+                    : SearchLiveReadout(host.Query, host.Tray?.Selection.Count ?? 0, FindHost.Of(wall).SearchPois.Count,
+                        FindHost.Of(wall).SearchIndex?.TokenCount ?? 0, host.State, verdicts);
             }
             DrawEditorRow(out float textWidth, out _, IndentLevel1);
             GUILayout.Label(text, EditorStyles.helpBox, GUILayout.Width(textWidth), GUILayout.ExpandWidth(false));

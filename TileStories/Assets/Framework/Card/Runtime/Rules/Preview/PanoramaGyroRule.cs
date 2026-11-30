@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // How the phone's own turning becomes the panorama's view (_3.1 step 10A.4.2, the `gyro` look). Pure, so every case is a unit test;
     // DeviceAttitude only reads the Input System's attitude sensor and hands the quaternion here.

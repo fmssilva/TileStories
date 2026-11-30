@@ -1,6 +1,7 @@
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Leader line of a displaced marker (spec _2.5 section 6): a thin world-space line from where the moved
     // element really belongs to where it is drawn now, in the marker's own category colour, so a visitor can

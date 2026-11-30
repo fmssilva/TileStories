@@ -17,6 +17,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
 using TileStories;
+using TileStories.Data;
 
 namespace TileStories.Tests
 {

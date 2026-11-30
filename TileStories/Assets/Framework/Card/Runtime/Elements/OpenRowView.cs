@@ -1,8 +1,9 @@
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The Open Row (_3.3 R14.8, R17.5): the SHARED last line of a preview that opens a page -- verb + object + reading time + a chevron
     // ("Read the story · 4 min ›"), a whole touch target (--ts-touch-target tall, Components.uss). Its emphasis comes from the block's

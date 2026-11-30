@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Where a 360 viewer (panorama_360, step 10A.4) is looking: yaw wraps all the way around (there is no seam to hit),
     // pitch stops short of straight up/down, and Fov is the field of view a pinch narrows or widens within limits

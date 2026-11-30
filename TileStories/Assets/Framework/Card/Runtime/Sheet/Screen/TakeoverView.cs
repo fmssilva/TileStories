@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
 
     // The full-screen view over the card (_3.1 section 4, "Takeover"; first user: the gallery's lightbox, step 7). It

@@ -1,6 +1,7 @@
 using UnityEngine.UIElements;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The pull_quote block (_3.1 Tier 1): a quotation set apart from the text, with who said it and where. Two looks --
     // serif: large italic text behind an accent bar, the author and the source stacked under it; minimal: body-size italic

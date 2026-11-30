@@ -8,6 +8,11 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -55,7 +60,7 @@ namespace TileStories.Tests
             _video = new CardVideoService(_videoOut, () => Card.Media);
             Card.UseVideoService(_video);
             // - the language chip's pick is remembered in this throwaway state, never in the developer's own PlayerPrefs
-            Card.State = new CardLocalState(new MemoryCardStateStore(), Session.SearchConfig.wall_id);
+            Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             yield break;
         }
 
@@ -78,7 +83,7 @@ namespace TileStories.Tests
         {
             var copy = ConfigCopy();
             edit(copy.card_settings.navigation);
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
         }
 

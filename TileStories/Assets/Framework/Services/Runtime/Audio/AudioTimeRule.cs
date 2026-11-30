@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // How a player writes and places a time (_3.1 step 9A), pure.
     public static class AudioTimeRule

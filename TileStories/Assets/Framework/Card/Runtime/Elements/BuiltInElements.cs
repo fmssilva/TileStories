@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The framework's v1 elements (_3.3 R14.2), registered into ElementRegistry.Shared (and any registry a test builds): Text -- title,
     // eyebrow, heading, lede, paragraph, callout, pull quote, list; Media -- picture, picture pair, carousel, video; Structure -- divider,

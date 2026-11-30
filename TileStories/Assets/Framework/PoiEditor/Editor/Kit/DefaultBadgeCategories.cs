@@ -9,6 +9,7 @@
 // because badge rows and category rows use different entry types.
 
 using System.Collections.Generic;
+using TileStories.Data;
 
 namespace TileStories.Editor
 {

@@ -1,8 +1,10 @@
 using TileStories.LookKit;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's Locate Button ("Show me where it is", _3.3 P3d review b; study _3.3.1_Prototype/Locate Button Study.html): a 3D-looking map
     // pin (LocatePin) floating at the bottom right of the sheet, over the hero and after it -- where and when LocateFabRule says, placed by

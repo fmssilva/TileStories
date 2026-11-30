@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Where the card's FLOATING slot rests (_3.2 section 4.2): a row in the card layer just above the sheet's top-right edge, at
     // every stop -- it costs no reading space, so the chrome floor never applies to it. Pure: the sheet's FloatingSlot only applies it.

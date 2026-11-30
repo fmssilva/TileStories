@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The list element (_3.3 R14.2): one item per line of its text, each behind a marker -- a round bullet (a drawn dot, no glyph) or its
     // number. Tone colours the words and the markers; size and alignment are classes. The rows come from an ElementPool (made once per place).

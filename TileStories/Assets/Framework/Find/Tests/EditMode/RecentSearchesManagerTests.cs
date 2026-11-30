@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using UnityEngine;
+using TileStories.Find;
 
 namespace TileStories.Tests
 {

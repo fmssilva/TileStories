@@ -1,8 +1,9 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Renders the outline ring (marker_outline_mode gold or same_hue). Dash
     // patterns are pre-made sprites swapped by key -- uGUI cannot draw a dashed

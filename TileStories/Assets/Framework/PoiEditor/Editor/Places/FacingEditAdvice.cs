@@ -1,3 +1,5 @@
+using TileStories.Data;
+
 namespace TileStories.Editor
 {
     // Pure "will this facing edit be visible in the Scene view?" advice. With Edit-Mode

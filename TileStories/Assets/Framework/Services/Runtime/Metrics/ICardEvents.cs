@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Services
 {
     // What the card tells the rest of the app about the visitor (_3.1 step 8A): the ONE seam where the telemetry work of the
     // plan's Stage 3 (Type A / B events) will plug in. There is no backend here: a block raises an event through this

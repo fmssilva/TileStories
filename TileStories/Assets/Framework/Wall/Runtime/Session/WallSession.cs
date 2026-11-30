@@ -1,11 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Wall
 {
-    // Orchestrates a wall session: load config, wait for localisation, spawn POI anchors.
+    // Orchestrates a wall session: load config, wait for localisation, spawn POI anchors, and apply live marker edits.
     // No position-deciding logic of its own -- delegates to POIPositionResolver.
+    // The domains above the wall follow it through its typed lifecycle events: Find's host (FindHost) re-indexes on MarkersChanged, the
+    // card's host (CardHost) holds the card settings, and the developer-only demos attach through the dev hook (IWallDemoStages, filled by
+    // TileStories.DevTools) and the Spawned / MarkerLookChanged / EffectLookChanged events. The session names none of them.
     public class WallSession : MonoBehaviour
     {
         [Tooltip("Path inside StreamingAssets, e.g. 'LivingRoom/config.json'")]
@@ -32,31 +37,43 @@ namespace TileStories
         // can enumerate spawned markers without reaching into WallSession internals.
         public IReadOnlyList<MarkerView> SpawnedMarkers { get; private set; } = System.Array.Empty<MarkerView>();
 
-        // Root of the dev-only effects preview grid, or null when it was not spawned.
-        public GameObject EffectsPreviewRoot { get; private set; }
+        // The dev hook (IWallDemoStages): how a session gets its developer-only demo stages. TileStories.DevTools sets it at load (Editor and
+        // development builds only); null in a release build, so the wall runs its own markers and no preview grid.
+        public static System.Func<WallSession, IWallDemoStages> DemoStagesFactory { get; set; }
 
-        // Root of the dev-only outline preview grid, or null when it was not spawned.
-        public GameObject OutlinePreviewRoot { get; private set; }
+        // This session's demo stages (null without the dev hook), made on first use: at Awake, or at the spawn itself when a test spawns a
+        // session whose object never woke
+        public IWallDemoStages DemoStages
+        {
+            get
+            {
+                AttachDemoStages();
+                return _demoStages;
+            }
+        }
+        private IWallDemoStages _demoStages;
 
-        // Root of the dev-only LOD demo field, or null when it was not spawned.
-        public GameObject DemoFieldRoot => _demoField.Root;
+        // The wall's config as loaded (null until it loads). The hosts above the wall (FindHost, CardHost) and the dev demos read it; the
+        // session's own Apply* methods and those hosts' live appliers are the only writers.
+        public WallConfigData Config => _config;
 
-        // The dev-only LOD demo field: where it lives, its markers, the Editor camera's trip to its stage
-        private readonly DemoFieldStage _demoField = new();
+        // The marker prefab the wall spawns its POIs from (the dev demos and preview grids spawn theirs from it too)
+        public GameObject PoiAnchorPrefab => poiAnchorPrefab;
 
-        // Root of the dev-only displacement demo, or null when it was not spawned.
-        public GameObject DisplacementDemoRoot => _displacementDemo.Root;
+        // Lifecycle events (typed, owned here; the domains above the wall and the dev demos subscribe):
+        // - the running markers, or what they carry (names, levels, keywords, taxonomy), changed: Find re-indexes (FindHost)
+        public event System.Action MarkersChanged;
+        // - the wall's markers spawned and the running set was decided: the dev preview grids spawn
+        public event System.Action Spawned;
+        // - a live marker-look edit reached every running marker: the dev preview grids rebuild
+        public event System.Action MarkerLookChanged;
+        // - a live effect edit reached every running marker: the effects preview grid rebuilds
+        public event System.Action EffectLookChanged;
 
-        // The dev-only displacement demo, on its own stage
-        private readonly DemoFieldStage _displacementDemo = new(DemoFieldStage.DisplacementDemoStagePosition);
+        // True once the running marker set was first announced (MarkersChanged): a host attached later builds from it at once
+        public bool HasMarkerSet { get; private set; }
 
-        // Root of the dev-only search & filter demo, or null when it was not spawned.
-        public GameObject SearchDemoRoot => _searchDemo.Root;
-
-        // The dev-only search & filter demo, on its own stage
-        private readonly DemoFieldStage _searchDemo = new(DemoFieldStage.SearchDemoStagePosition);
-
-        // LOD switched off, handed to LODController while the displacement demo pauses LOD. One fixed
+        // LOD switched off, handed to LODController while a demo stage pauses LOD. One fixed
         // object: LODController resets itself whenever the settings object it reads changes.
         private readonly LodSettings _lodPausedForDemo = new LodSettings { enabled = false };
 
@@ -65,11 +82,7 @@ namespace TileStories
 
         // Read-only access to the wall's LOD settings, used by LODController.
         // May be null until config finishes loading in LoadConfigCoroutine.
-        public LodSettings LodSettings =>
-            (_displacementDemo.IsOn && DisplacementDemoSpawner.PausesLod(_config?.displacement_demo))
-            || (_searchDemo.IsOn && SearchDemoSpawner.PausesLod(_config?.search_demo))
-                ? _lodPausedForDemo
-                : _config?.lod_settings;
+        public LodSettings LodSettings => DemoStages != null && DemoStages.PausesLod ? _lodPausedForDemo : _config?.lod_settings;
         // Read-only access to the wall's AR zoom settings (ARZoomController, ARZoomGestureInput).
         public ZoomSettings ZoomSettings => _config?.zoom_settings;
         // Read-only access to the wall's displacement settings (LODController's step 8 reads them every
@@ -89,31 +102,9 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
         // The Select, Filter & Search settings (_2.6), read by the selection responders and the search UI
         public SelectFilterSearchSettings SelectFilterSearch => _config?.select_filter_search;
 
-        // The POI Detail Card's wall settings (_3.1); PoiCardHost reads them on every selection
-        public CardSettings CardSettings => _config?.card_settings;
-
         // The wall's resolved marker look (outline mode, outline levels...): the card's status block draws its
         // colour through the SAME rule as the markers (CardStatusRule -> MarkerVisualResolver)
         public MarkerVisualSettings MarkerLook => _visualSettings;
-
-        // The searchable set: exactly the POIs whose markers run (the wall's own, or a demo's while one
-        // is on), so every search result has a marker to show. Rebuilt with the index.
-        public IReadOnlyList<POIData> SearchPois => _searchPois;
-        private readonly List<POIData> _searchPois = new();
-
-        // The search index over SearchPois (null until the wall has spawned)
-        public POISearchIndex SearchIndex { get; private set; }
-
-        // The config the index was built from: the wall's taxonomy and vocabulary with SearchPois as its
-        // POIs (plus the demo synonym group while the search demo runs). The search UI reads facets here.
-        public WallConfigData SearchConfig { get; private set; }
-
-        // Raised whenever what can be searched changed (spawn, a demo on/off, a live search or marker
-        // edit): the search UI rebuilds its facets, minimap and results
-        public event System.Action SearchDataChanged;
-
-        // Raised when the Detail Card's settings or any POI's card were swapped on the running wall (ApplyCardSettings): the open card rebinds
-        public event System.Action CardSettingsChanged;
 
         // Selection responders (spec _2.6 section 11): the highlight / filter dim and zoom-on-select.
         // Created after spawning, disposed in OnDisable so the static SelectionEventBus keeps no stale
@@ -129,6 +120,7 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
 
         private void Awake()
         {
+            AttachDemoStages();
             _tracker = GetComponent<IWallTracker>();
             if (_tracker == null)
                 Debug.LogError("[WallSession] No IWallTracker component found on this GameObject. Add MockLocalizationProvider or ImmersalWallTracker.");
@@ -205,191 +197,70 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             _didSpawn = true;
         }
 
-        // Build the dev-only effects preview grid from the current config (null when off or not allowed)
-        private void SpawnEffectsPreview()
+        // Make this session's demo stages through the dev hook, once (no hook: none)
+        private void AttachDemoStages()
         {
-            EffectsPreviewRoot = EffectsPreviewSpawner.TrySpawn(_config, poiAnchorPrefab, Camera.main,
-                (view, anchor, style) => view.Initialise(anchor, _visualSettings, MarkerEffectFlags.None, _effectDefaults, style));
+            if (_demoStages != null || DemoStagesFactory == null) return;
+            _demoStages = DemoStagesFactory(this);
         }
 
-        // Build the dev-only outline preview grid from the current config (null when off or not allowed)
-        private void SpawnOutlinePreview()
-        {
-            OutlinePreviewRoot = OutlinePreviewSpawner.TrySpawn(_config, poiAnchorPrefab, Camera.main,
-                (view, anchor, style) => view.Initialise(anchor, _visualSettings, MarkerEffectFlags.None, _effectDefaults, style));
-        }
+        private bool AnyDemoOn => DemoStages != null && DemoStages.AnyOn;
 
-        // Destroy and respawn the effects/hierarchy demo grid, carrying the developer's current
-        // camera pan/zoom across the rebuild (2026-09-22) -- without this, EVERY marker/hierarchy
-        // edit made while Play Mode runs snapped the grid camera back to its auto-fit framing,
-        // since a rebuild gives the grid a brand new DevPreviewCameraDolly at zero. Object.Destroy
-        // only schedules destruction for end-of-frame, so reading the outgoing dolly's offset here
-        // (before the Destroy call) is still safe.
-        private void RebuildEffectsPreview()
+        // Decide which markers the wall runs (LOD, displacement, selection, search): a dev demo's alone while one is on (the stages rebuild
+        // from the config first), the wall's own otherwise. LOD forgets every decision about the markers that are replaced, a new set
+        // clears the selection, and the set is announced (MarkersChanged).
+        public void RebuildRunningMarkers()
         {
-            Vector2 pan = Vector2.zero;
-            float zoom = 0f;
-            if (EffectsPreviewRoot != null)
-            {
-                var outgoing = EffectsPreviewRoot.GetComponent<EffectsPreviewFocus>();
-                if (outgoing != null) { pan = outgoing.Dolly.PanOffsetMetres; zoom = outgoing.Dolly.ZoomOffsetMetres; }
-                Destroy(EffectsPreviewRoot);
-            }
-            EffectsPreviewRoot = null;
-            SpawnEffectsPreview();
-            EffectsPreviewRoot?.GetComponent<EffectsPreviewFocus>()?.Dolly.SetOffsets(pan, zoom);
-        }
-
-        // Same as RebuildEffectsPreview, for the outline demo grid.
-        private void RebuildOutlinePreview()
-        {
-            Vector2 pan = Vector2.zero;
-            float zoom = 0f;
-            if (OutlinePreviewRoot != null)
-            {
-                var outgoing = OutlinePreviewRoot.GetComponent<OutlinePreviewFocus>();
-                if (outgoing != null) { pan = outgoing.Dolly.PanOffsetMetres; zoom = outgoing.Dolly.ZoomOffsetMetres; }
-                Destroy(OutlinePreviewRoot);
-            }
-            OutlinePreviewRoot = null;
-            SpawnOutlinePreview();
-            OutlinePreviewRoot?.GetComponent<OutlinePreviewFocus>()?.Dolly.SetOffsets(pan, zoom);
-        }
-
-        // (Re)build the dev-only demos (the LOD demo field, the displacement demo) and decide which markers
-        // the wall runs (LOD, displacement, selection): a demo's alone while one is on, the wall's own
-        // otherwise. LOD forgets every decision about the markers that are replaced.
-        private void RebuildDemoField()
-        {
+            AttachDemoStages();
             var markersBefore = SpawnedMarkers;
             var lod = FindLodController();
             if (lod != null) { lod.RestoreAllMarkers(); lod.ClearDisplacement(); }
 
-            var cam = Camera.main;
-            bool fieldOn = DemoFieldSpawner.ShouldSpawn(_config, poiAnchorPrefab, cam);
-            bool displacementOn = DisplacementDemoSpawner.ShouldSpawn(_config, poiAnchorPrefab, cam);
-            bool searchOn = SearchDemoSpawner.ShouldSpawn(_config, poiAnchorPrefab, cam);
-            // - a stage that turns off goes first: it gives the camera back before another stage takes it
-            if (!fieldOn) _demoField.Rebuild(false, cam, null);
-            if (!displacementOn) _displacementDemo.Rebuild(false, cam, null);
-            if (!searchOn) _searchDemo.Rebuild(false, cam, null);
-            if (fieldOn) _demoField.Rebuild(true, cam, (pose, markers) =>
-                DemoFieldSpawner.Spawn(_config, poiAnchorPrefab, pose, MarkerSpawnRoot, InitialiseDemoMarker, markers));
-            if (displacementOn) _displacementDemo.Rebuild(true, cam, (pose, markers) =>
-                DisplacementDemoSpawner.Spawn(_config, poiAnchorPrefab, pose, MarkerSpawnRoot, InitialiseDemoMarker, markers));
-            if (searchOn) _searchDemo.Rebuild(true, cam, (pose, markers) =>
-                SearchDemoSpawner.Spawn(_config, poiAnchorPrefab, pose, MarkerSpawnRoot, InitialiseDemoMarker, markers));
-
-            var demo = _demoField.IsOn ? _demoField : _displacementDemo.IsOn ? _displacementDemo : _searchDemo.IsOn ? _searchDemo : null;
+            var demoMarkers = DemoStages?.Rebuild();
             foreach (var go in _spawnedPOIs)
-                if (go != null) go.SetActive(demo == null);
-            SpawnedMarkers = demo != null ? new List<MarkerView>(demo.Markers) : _wallMarkers;
+                if (go != null) go.SetActive(demoMarkers == null);
+            SpawnedMarkers = demoMarkers != null ? new List<MarkerView>(demoMarkers) : _wallMarkers;
             if (lod != null) lod.RestoreAllMarkers();
 
             // - a new marker set is a new search set: nothing stays selected across the swap. The wall's own set staying the wall's own
             //   is no swap: the first live push of a Play run applies every domain once, and it must not close the card being read
             if (!ReferenceEquals(markersBefore, SpawnedMarkers)) SelectionEventBus.Clear();
-            RebuildSearchIndex();
+            RaiseMarkersChanged();
         }
 
-        private bool AnyDemoOn => _demoField.IsOn || _displacementDemo.IsOn || _searchDemo.IsOn;
+        // Announce that the running markers or what they carry changed (Find re-indexes)
+        private void RaiseMarkersChanged()
+        {
+            AttachDemoStages();
+            HasMarkerSet = true;
+            MarkersChanged?.Invoke();
+        }
 
-        // Rebuild the search index over the running markers' POIs, with the wall's taxonomy and keyword
-        // vocabulary, then tell the search UI and the highlight
-        private void RebuildSearchIndex()
+        // Swap in new Select, Filter & Search settings on a running wall (FindHost.ApplySearchSettings calls it after taking the keyword
+        // vocabulary): the selection responders follow the master switch, the highlight refreshes, and the set is announced (re-index).
+        public void ApplySelectFilterSearch(SelectFilterSearchSettings settings)
         {
             if (_config == null) return;
 
-            _searchPois.Clear();
-            foreach (var marker in SpawnedMarkers)
-            {
-                var poi = marker != null ? marker.GetComponentInParent<POIAnchor>()?.Data : null;
-                if (poi != null) _searchPois.Add(poi);
-            }
-
-            var fields = new List<SearchFieldDefinition>(_config.search_fields ?? new List<SearchFieldDefinition>());
-            var synonyms = new List<SynonymGroup>(_config.synonym_groups ?? new List<SynonymGroup>());
-            if (_searchDemo.IsOn)
-                SearchDemoLayout.AddDemoVocabulary(_config.search_demo, fields, synonyms);
-
-            SearchConfig = new WallConfigData
-            {
-                wall_id = _config.wall_id,
-                category_styles = _config.category_styles,
-                badge_categories = _config.badge_categories,
-                outline_levels = _config.outline_levels,
-                hierarchy_levels = _config.hierarchy_levels,
-                search_fields = fields,
-                synonym_groups = synonyms,
-                select_filter_search = _config.select_filter_search,
-                pois = new List<POIData>(_searchPois),
-            };
-            SearchIndex ??= new POISearchIndex();
-            SearchIndex.Build(SearchConfig);
-
-            _selectionHighlight?.SetResultSet(null);
-            SearchDataChanged?.Invoke();
-        }
-
-        // Swap in new Select, Filter & Search settings and keyword vocabulary on a running wall: the index
-        // is rebuilt (each running POI takes its searchable fields -- summary, keywords -- from `source`)
-        // and the search UI rebuilds. `source` is the caller's own copy, never the authoring object.
-        public void ApplySearchSettings(WallConfigData source)
-        {
-            if (_config == null || source == null) return;
-
-            _config.select_filter_search = source.select_filter_search ?? new SelectFilterSearchSettings();
-            _config.search_fields = source.search_fields;
-            _config.synonym_groups = source.synonym_groups;
-            foreach (var poi in _config.pois)
-            {
-                var from = source.pois?.Find(p => p != null && p.id == poi.id);
-                if (from == null) continue;
-                poi.summary = from.summary;
-                poi.search_keywords = from.search_keywords;
-                poi.search_keyword_fields = from.search_keyword_fields;
-            }
-
+            _config.select_filter_search = settings ?? new SelectFilterSearchSettings();
             if (!_config.select_filter_search.enabled)
                 SelectionEventBus.Clear();
             UpdateSelectionResponders();
             _selectionHighlight?.Refresh();
-            RebuildSearchIndex();
+            RaiseMarkersChanged();
         }
 
-        // Swap in new search demo settings on a running wall: the demo is rebuilt (or removed)
-        public void ApplySearchDemo(SearchDemoSettings settings)
+        // How a marker the wall did not spawn from its own POIs is set up (a dev demo's): exactly like a wall POI -- the wall's visual
+        // settings, effect defaults and orientation -- with an optional level look
+        public void InitialiseMarker(MarkerView view, POIAnchor anchor, HierarchyStyle? styleOverride)
         {
-            if (_config == null || settings == null) return;
-            _config.search_demo = settings;
-            RebuildDemoField();
-        }
-
-        // Swap in new Detail Card settings and every POI's own card on a running wall (a live edit in the POI Editor): the wall's card
-        // settings are replaced and each running POI takes its `card` from `source`, then the open card (PoiCardHost) rebinds. `source` is
-        // the caller's own copy, never the authoring object. Nothing else of a POI changes: not its id, name, category, summary or keywords.
-        public void ApplyCardSettings(WallConfigData source)
-        {
-            if (_config == null || source == null) return;
-            _config.card_settings = source.card_settings ?? new CardSettings();
-            foreach (var poi in _config.pois) TakeCardFrom(poi, source);
-            // - the card reads the POIs the markers run (SearchPois): the same objects in a normal wall, but a demo may run its own
-            foreach (var poi in _searchPois) TakeCardFrom(poi, source);
-            CardSettingsChanged?.Invoke();
-        }
-
-        private static void TakeCardFrom(POIData poi, WallConfigData source)
-        {
-            var from = source.pois?.Find(p => p != null && p.id == poi.id);
-            if (from != null) poi.card = from.card ?? new POICardData();
-        }
-
-        // How a demo marker is set up: exactly like a wall POI (same visual settings, orientation)
-        private void InitialiseDemoMarker(MarkerView view, POIAnchor anchor, HierarchyStyle? styleOverride)
-        {
-            view.Initialise(anchor, _visualSettings, MarkerEffectFlags.None, _effectDefaults, styleOverride);
+            InitialiseMarkerLook(view, anchor, styleOverride);
             ConfigureBillboard(view.gameObject, anchor.Data.hierarchy_level_key);
         }
+
+        // The look part alone (a dev preview grid's cell: the grid faces the camera itself)
+        public void InitialiseMarkerLook(MarkerView view, POIAnchor anchor, HierarchyStyle? styleOverride) =>
+            view.Initialise(anchor, _visualSettings, MarkerEffectFlags.None, _effectDefaults, styleOverride);
 
         // The scene's LOD pipeline: on this object in a wall scene, anywhere as a fallback
         private LODController FindLodController()
@@ -420,22 +291,6 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
         {
             if (_config == null || settings == null) return;
             _config.displacement_settings = settings;
-        }
-
-        // Swap in new displacement demo settings on a running wall: the demo is rebuilt (or removed)
-        public void ApplyDisplacementDemo(DisplacementDemoSettings settings)
-        {
-            if (_config == null || settings == null) return;
-            _config.displacement_demo = settings;
-            RebuildDemoField();
-        }
-
-        // Swap in new demo field settings on a running wall: the field is rebuilt (or removed)
-        public void ApplyDemoField(DemoFieldSettings settings)
-        {
-            if (_config == null || settings == null) return;
-            _config.demo_field = settings;
-            RebuildDemoField();
         }
 
         // Orient one marker per the wall's OrientationSettings and its level's facing override
@@ -522,23 +377,15 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
                 marker.ReapplyVisuals(_visualSettings);
             }
 
-            // The outline demo grid reflects the wall's current levels/colours/mode: rebuild it
-            // whenever any of that changes live, same pattern as the effects grid.
-            RebuildOutlinePreview();
-
-            // The effects/hierarchy demo grid's per-level cells are built from a HierarchyStyle
-            // (size_cm, show_label, rotate_contour, reveal delay/duration) that THIS applier owns,
-            // not LivePlayModeEffectsApplier's -- ApplyEffectSettings only rebuilds it on an
-            // effect_defaults or Ripple/Halo/Pulse column edit. Without this, a live Size/Text
-            // Label/Spin Ring/Reveal edit reaches every REAL marker (via SpawnedMarkers above) but
-            // leaves the demo grid showing stale values, which is exactly what "Add Hierarchy demo
-            // grid" exists to preview (_2.3_Marker_Hierarchy.md section 8).
-            RebuildEffectsPreview();
+            // The dev preview grids reflect the wall's current levels/colours/mode and per-level looks (size, label, spin, reveal):
+            // the outline grid, then the effects/hierarchy grid, rebuild on every live marker-look edit (_2.3_Marker_Hierarchy.md section 8)
+            AttachDemoStages();
+            MarkerLookChanged?.Invoke();
 
             // The demo field's markers copy each level's look at spawn: rebuild so they follow too.
-            if (AnyDemoOn) RebuildDemoField();
+            if (AnyDemoOn) RebuildRunningMarkers();
             // Names, taxonomy labels and taxonomy keywords are searchable: re-index
-            else RebuildSearchIndex();
+            else RaiseMarkersChanged();
         }
 
         // Swap in new orientation settings on a running wall: every spawned marker is re-pointed at
@@ -611,7 +458,7 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
                         MarkerHierarchyResolver.ResolveFacingModeOverride(source.hierarchy_level_key));
             }
             // A POI's level is searchable and filterable: re-index
-            RebuildSearchIndex();
+            RaiseMarkersChanged();
         }
 
         // Swap in new effect settings on a running wall: every spawned marker re-applies its effects
@@ -627,12 +474,15 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             foreach (var marker in SpawnedMarkers)
                 if (marker != null) marker.ReapplyEffects(defaults);
 
-            RebuildEffectsPreview();
-            if (AnyDemoOn) RebuildDemoField();
+            // The effects preview grid rebuilds (the dev hook), and a demo's markers follow
+            AttachDemoStages();
+            EffectLookChanged?.Invoke();
+            if (AnyDemoOn) RebuildRunningMarkers();
         }
 
         private void SpawnPOIs()
         {
+            AttachDemoStages();
             var stopwatch = System.Diagnostics.Stopwatch.StartNew();
             _effectDefaults = _config.effect_defaults;
             RefreshVisualSettings();
@@ -711,20 +561,15 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             SelectionEventBus.ResetState();
             UpdateSelectionResponders();
 
-            // Dev-only LOD demo field (demo_field; Editor + development builds only): while it is on,
-            // its markers replace the wall's own in SpawnedMarkers.
-            RebuildDemoField();
+            // The running markers: the wall's own, or a dev demo's while one is on (the dev hook; Editor + development builds only)
+            RebuildRunningMarkers();
 
             stopwatch.Stop();
             Debug.Log($"[WallSession] Ready {_spawnedPOIs.Count}/{_config.pois.Count} POIs in {stopwatch.ElapsedMilliseconds}ms.");
 
-            // Dev-only effects preview grid (effect_defaults.preview; Editor + development builds only).
-            // The spawner decides everything; this only tells it how this wall initialises a MarkerView.
-            SpawnEffectsPreview();
-
-            // Dev-only outline preview grid (outline_preview; Editor + development builds only), same rule.
-            SpawnOutlinePreview();
-
+            // The dev preview grids (effects, then outline; Editor + development builds only) spawn on this event
+            AttachDemoStages();
+            Spawned?.Invoke();
         }
 
         // Create the selection responders while the Select, Filter & Search domain is on, dispose them

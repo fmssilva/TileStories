@@ -1,7 +1,8 @@
 using System.Globalization;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The family_pager navigation element (_3.2 section 6.1, step 14): the section being read, named between two chevrons -- the pages
     // layout's own header (CardLayoutRule.TopElement puts it in the top slot of every pages card) and a Top Bar any layout may pick. It shows

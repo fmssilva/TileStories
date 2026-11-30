@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's stylesheets in the order they apply (_3.1 section 3, "Styles"): the --ts-* tokens, the container, then the blocks' sheets
     // (CardParts.uss, one per family, an app's own last). Both hosts use it -- the wall's PoiCardHost and the Phase A CardGalleryHarness -- so

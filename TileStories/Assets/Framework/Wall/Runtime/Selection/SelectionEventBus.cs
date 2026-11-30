@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // The one selection state of the app and its events (spec _2.6 section 11). Every input surface --
     // a marker tap, a minimap dot, a results-list row, a cluster tap -- goes through here, and every
@@ -58,7 +58,7 @@ namespace TileStories
         public static void ResetState() => CurrentPoiId = null;
 
         // Back to a fresh domain: no selection and no listeners (StaticState.ResetAll, with no wall scene loaded)
-        internal static void ResetStaticState()
+        public static void ResetStaticState()
         {
             CurrentPoiId = null;
             OnMarkerSelected = null;

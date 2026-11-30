@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TileStories.Data;
+using TileStories.DevTools;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Dev-only "Add effects demo grid" (effect_defaults.preview): spawns a labelled grid of REAL markers
     // so a developer sees every effect (and every hierarchy level's exact look) running, without hunting

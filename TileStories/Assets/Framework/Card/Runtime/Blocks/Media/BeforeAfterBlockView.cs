@@ -1,7 +1,9 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The before_after block (_3.1 Tier 2), slider: the After picture fills the frame, the Before picture lies over it cut
     // off at the handle -- Before shows left of the handle, After right of it. A press anywhere on the frame moves the

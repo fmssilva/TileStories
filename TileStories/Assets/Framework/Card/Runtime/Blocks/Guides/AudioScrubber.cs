@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The bar of an audio player (_3.1 step 9A): a thin track with the played part filled and a knob at the position. A press anywhere on
     // the bar (a finger-tall hit area, --ts-touch-target) and a drag along it report the point as a 0..1 fraction; the bar captures the

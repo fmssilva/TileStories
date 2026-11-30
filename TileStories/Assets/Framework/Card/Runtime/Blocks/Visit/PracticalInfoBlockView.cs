@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The practical_info block (_3.1 Tier 1 group B): what a visitor needs to plan a visit. rows: one row per item -- an icon
     // from the card's one USS-drawn set (CardIcons, the same the actions use), the label and the value -- split by hairlines.

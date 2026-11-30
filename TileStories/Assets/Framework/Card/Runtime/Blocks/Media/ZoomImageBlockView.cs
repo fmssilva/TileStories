@@ -1,7 +1,9 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The zoom_image block (_3.1 Tier 2), pinch: one picture in a frame the visitor looks into -- a ZoomPanSurface (two
     // fingers or Ctrl + wheel zoom 1x..4x about the point, one finger moves an enlarged picture; at 1x a one-finger drag

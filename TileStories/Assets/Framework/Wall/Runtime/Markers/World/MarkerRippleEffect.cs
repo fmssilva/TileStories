@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Three staggered waves flowing outward from the symbol, centre first. Two looks
     // (RippleStyle): thin rings or filled discs; each has its own parameter block in

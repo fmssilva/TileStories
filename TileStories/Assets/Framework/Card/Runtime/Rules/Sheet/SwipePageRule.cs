@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // When one finger's drag across a paged view (the lightbox, _3.1 [7B]; the card's pages layout, _3.2 step 14) turns the page, and which
     // page it lands on. Pure, so every case is a unit test:

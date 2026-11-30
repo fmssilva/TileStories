@@ -1,6 +1,7 @@
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // How the Open Row moves (_3.3 R14.8, the prototype's affordance row), pure. Plain: still. Nudge: the chevron steps towards the page twice
     // and rests (the prototype's 2.6 s keyframes: still to 60 %, out 6 pt at 70 %, back at 80 %, out 4 pt at 90 %). Shine: the same nudge,

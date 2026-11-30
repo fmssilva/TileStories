@@ -9,6 +9,7 @@
 
 using NUnit.Framework;
 using UnityEngine;
+using TileStories.Services;
 
 namespace TileStories.Tests
 {

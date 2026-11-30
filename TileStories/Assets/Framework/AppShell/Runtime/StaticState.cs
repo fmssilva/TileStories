@@ -1,7 +1,11 @@
 using System;
 using System.Collections.Generic;
+using TileStories.Card;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.AppShell
 {
     // The runtime's mutable statics and the one call that returns them to what a fresh domain holds (_6.0 section 6, the red team's P6).
     // The project enters Play Mode without a domain reload (Enter Play Mode Options), so a static outlives the Play Mode session -- and

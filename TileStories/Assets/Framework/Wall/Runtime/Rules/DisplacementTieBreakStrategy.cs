@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     /// <summary>
     /// Encapsulates tie-breaking logic for displacement algorithms.

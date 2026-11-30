@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // The wall's main axis: a line on the floor plane through the POIs, pointing "right"
     public readonly struct WallAxis

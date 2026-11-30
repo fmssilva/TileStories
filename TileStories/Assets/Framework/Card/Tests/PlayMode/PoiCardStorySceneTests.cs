@@ -6,6 +6,10 @@ using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -46,7 +50,7 @@ namespace TileStories.Tests
         {
             var copy = ConfigCopy();
             copy.card_settings.languages = language == "en" ? copy.card_settings.languages : new System.Collections.Generic.List<string> { language, "en" };
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
             ThemeController.SetMode(mode);
             if (SelectionEventBus.CurrentPoiId != Painting)
@@ -131,7 +135,7 @@ namespace TileStories.Tests
             Assert.AreEqual(preview.Root.worldBound.xMin - margin, picture.Frame.Root.worldBound.xMin, 1f, "...from its left edge");
             // - the words on the card's text column (C1: open sections, the default, once left them on the bleed's edge, 24 px out of it):
             //   where the block itself starts and its Open Row stands; the cut fades into the open sheet's paper it lies on
-            Assert.IsTrue(SectionStyleRule.IsOpen(Session.CardSettings.container), "precondition: the framework default -- the blocks open");
+            Assert.IsTrue(SectionStyleRule.IsOpen(CardHost.Of(Session).CardSettings.container), "precondition: the framework default -- the blocks open");
             var titleRow = preview.Shown[2].Component.Root;
             Assert.AreEqual(preview.Root.worldBound.xMin, titleRow.worldBound.xMin, 1f, "the title starts on the text's margin");
             Assert.AreEqual(preview.OpenRow.worldBound.xMin, titleRow.worldBound.xMin, 1f, "...the column its Open Row stands on");
@@ -274,7 +278,7 @@ namespace TileStories.Tests
             Assert.AreEqual(ElementOptions.PreviewTapOpenPage, BlockSurfaces.PreviewTap(story), "precondition: the shipped story opens its page on a tap");
             story.fields.Add(new BlockFieldValue { key = BlockSurfaces.PreviewTapField, value = ElementOptions.PreviewTapNone });
             story.fields.Add(new BlockFieldValue { key = BlockSurfaces.PreviewEntryField, value = ElementOptions.PreviewEntryNone });
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
 
             // - Block Entry None, read BEFORE any Finish: nothing bound to move the block, and it stands at rest

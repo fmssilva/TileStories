@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // category + member-count distribution for one fabricated cluster member set.
     // Sum of Count across CategoryPlan == ClusterGalleryEntry.MemberCount.

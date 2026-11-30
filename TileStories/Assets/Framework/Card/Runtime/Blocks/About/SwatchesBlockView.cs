@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The swatches block (_3.1 Tier 1 group B): the colours of the point itself, each a sample, its name, its hex code
     // (only with Show Code: a code is a workshop detail, 6C) and an optional note. grid: two columns. The sample's colour is CONTENT from config.json -- the one colour a card view

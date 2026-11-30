@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Every block kind the card can show, with the view that draws it (_3.1 section 3), and every FAMILY those
     // kinds belong to (_3.2 section 2.2). The extension point: BuiltInBlocks registers the framework's families

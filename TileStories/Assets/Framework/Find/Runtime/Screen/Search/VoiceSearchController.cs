@@ -1,6 +1,7 @@
 using System;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // Voice search wiring (spec _2.6 section 12): asks the transcriber to listen and hands the transcript
     // to the same query path typing uses -- no voice-specific search. The transition rules live in

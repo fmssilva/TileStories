@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The full-screen picture viewer (_3.1 step 7's lightbox, shared since _3.3 S2b): one page per picture, the picture fitted to the screen
     // -- a swipe sideways turns the page, two fingers look closer (ZoomPanSurface, as zoom_image) -- its caption and credit under it. The

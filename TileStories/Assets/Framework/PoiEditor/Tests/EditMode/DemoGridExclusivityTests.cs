@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using UnityEngine;
+using TileStories.Data;
 using DemoView = TileStories.Editor.POIEditorToolWindow.DemoView;
 
 namespace TileStories.Editor.Tests

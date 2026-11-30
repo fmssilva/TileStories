@@ -3,8 +3,9 @@ using System.Collections;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Networking;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     public static class WallConfigLoader
     {

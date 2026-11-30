@@ -2,12 +2,13 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using TileStories.Data;
 #if UNITY_EDITOR
 using System.IO;
 using UnityEditor;
 #endif
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Play Mode only, lives in MarkerGalleryScene.unity (never added to Build
     // Settings). Spawns every MarkerGalleryDefinitions.Entries through the exact

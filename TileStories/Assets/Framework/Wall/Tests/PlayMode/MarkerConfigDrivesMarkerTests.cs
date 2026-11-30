@@ -5,6 +5,9 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.TestTools;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
 #if UNITY_EDITOR
 using UnityEditor;

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Data
 {
     // One synonym group of the wall (WallConfigData.synonym_groups): words that mean the same thing.
     // The word and the synonyms are equal members -- a POI holding ANY member also matches every

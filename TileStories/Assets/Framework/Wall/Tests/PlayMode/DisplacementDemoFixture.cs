@@ -6,6 +6,9 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -16,7 +19,7 @@ namespace TileStories.Tests
     // Shared set-up of the Displacement PlayMode suites (_2.5): the shipped LivingRoom config spawned by a
     // real WallSession through the real POI_Marker prefab, a real LODController running step 8, and a real
     // MainCamera rendering into a fixed 1280 x 720 target (pixel distances are deterministic). Scenarios
-    // come from the real dev-only displacement demo, switched on through WallSession.ApplyDisplacementDemo
+    // come from the real dev-only displacement demo, switched on through WallDemoHost.Of(WallSession).ApplyDisplacementDemo
     // -- the same seam the POI Editor's live push calls -- so every test also exercises the demo.
     public abstract class DisplacementDemoFixture
     {
@@ -100,7 +103,7 @@ namespace TileStories.Tests
         protected IEnumerator Demo(DisplacementDemoSettings demo)
         {
             demo.enabled = true;
-            Session.ApplyDisplacementDemo(demo);
+            WallDemoHost.Of(Session).ApplyDisplacementDemo(demo);
             SkipReveals();
             yield return Settle();
         }
@@ -134,8 +137,8 @@ namespace TileStories.Tests
 
         private void SkipReveals()
         {
-            if (Session.DisplacementDemoRoot == null) return;
-            foreach (var reveal in Session.DisplacementDemoRoot.GetComponentsInChildren<MarkerRevealEffect>())
+            if (WallDemoHost.Of(Session).DisplacementDemoRoot == null) return;
+            foreach (var reveal in WallDemoHost.Of(Session).DisplacementDemoRoot.GetComponentsInChildren<MarkerRevealEffect>())
                 reveal.SkipToEnd();
         }
 
@@ -145,9 +148,9 @@ namespace TileStories.Tests
 
         protected List<MarkerView> LiveMarkers => Session.SpawnedMarkers.ToList();
 
-        protected List<MarkerView> ReferenceMarkers => Session.DisplacementDemoRoot == null
+        protected List<MarkerView> ReferenceMarkers => WallDemoHost.Of(Session).DisplacementDemoRoot == null
             ? new List<MarkerView>()
-            : Session.DisplacementDemoRoot.GetComponentsInChildren<MarkerView>(true).Where(m => m.PoiId.EndsWith("_ref")).ToList();
+            : WallDemoHost.Of(Session).DisplacementDemoRoot.GetComponentsInChildren<MarkerView>(true).Where(m => m.PoiId.EndsWith("_ref")).ToList();
 
         protected MarkerView Live(string id)
         {

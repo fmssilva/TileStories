@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The services a block view may ask of the card it sits on (_3.1 step 11): one small typed lookup, filled once at startup. A
     // service is registered under the type a view will ASK for (usually an interface), and a view asks through

@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The lede and paragraph elements (_3.3 R14.2): long text through the card's CardTextView (paragraphs, glossary words with their
     // definitions). The lede is the larger opening that sums the story up; a paragraph with Drop Cap On raises its first letter in the

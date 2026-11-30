@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The bar_sheet navigation element (_3.2 section 5.2, canvas B3, L1 -> L2): the bottom bar whose slots open one level deeper on a
     // SECOND tap. The first tap on a family jumps to it, like every bar; a second tap on the family that is already current (BarSheetRule)

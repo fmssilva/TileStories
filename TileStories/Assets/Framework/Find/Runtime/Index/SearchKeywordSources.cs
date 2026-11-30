@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // The ONE list of everything a POI can be found by (spec _2.6 section 4): the authoring tree -- its name,
     // its own keywords (Others + each Keyword Field), its summary, the taxonomy rows it belongs to (their

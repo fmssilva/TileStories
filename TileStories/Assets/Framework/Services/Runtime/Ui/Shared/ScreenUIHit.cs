@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // Whether a screen point lands on the screen-space UI (a UI Toolkit panel's pickable element: the POI Detail Card,
     // the search UI, the zoom buttons). World-space markers do not count. The AR zoom gestures leave such touches to the

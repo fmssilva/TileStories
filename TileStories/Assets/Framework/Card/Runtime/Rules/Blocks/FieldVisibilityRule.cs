@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Whether the Editor draws a field (_3.1 step 15.1), pure: a field's FieldShownWhen judged against what the card will really use --
     // the look the block is drawn in (its own, else the Block Library's default) and each Choice's effective option (the block's own,

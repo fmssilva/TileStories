@@ -4,6 +4,11 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -23,7 +28,7 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        private void UseMemoryState() => Card.State = new CardLocalState(new MemoryCardStateStore(), Session.SearchConfig.wall_id);
+        private void UseMemoryState() => Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
 
         private IEnumerator OpenFull(string poiId)
         {
@@ -88,7 +93,7 @@ namespace TileStories.Tests
             Sheet.Overlay.Close();
             SelectionEventBus.Clear();
             yield return CardTestInput.Settle();
-            Session.CardSettings.default_mode = CardOptions.ModeLight;
+            CardHost.Of(Session).CardSettings.default_mode = CardOptions.ModeLight;
             yield return OpenFull("painting");
             AssertEveryScreenIn(CardOptions.ModeDark);
         }
@@ -103,7 +108,7 @@ namespace TileStories.Tests
             {
                 var copy = ConfigCopy();
                 copy.card_settings.default_mode = mode;
-                Session.ApplyCardSettings(copy);
+                CardHost.Of(Session).ApplyCardSettings(copy);
                 yield return CardTestInput.Settle(0.3f);
                 AssertEveryScreenIn(mode);
             }

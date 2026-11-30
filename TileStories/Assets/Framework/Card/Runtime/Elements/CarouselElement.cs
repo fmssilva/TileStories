@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The carousel element (_3.3 R14.2, the P4.4b review's App Store style): a strip of pictures the reader swipes through, each in a frame of
     // the strip's one proportion (ElementMediaRule.CarouselAspect) with its caption and credit under it. Full bleed (its default) the strip runs

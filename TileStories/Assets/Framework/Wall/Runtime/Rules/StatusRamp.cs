@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     public readonly struct StatusLevel
     {

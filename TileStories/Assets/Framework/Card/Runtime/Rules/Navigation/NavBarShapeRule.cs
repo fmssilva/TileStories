@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The Navigation Bar's drawn shape (_3.3 S4 third round, v5's renderVals; P3a review: a FLUID bump), pure: the ONE path the bar's surface
     // paints, and the motion its raised bump slides with.

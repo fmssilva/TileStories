@@ -1,4 +1,6 @@
-namespace TileStories
+using TileStories.Data;
+
+namespace TileStories.Card
 {
     // The wall-wide Block Library (card_settings.kinds, _3.1 section 5.1) as rules shared by the runtime and the
     // Editor table: a kind with no row is enabled with its own default variant, so a new kind needs no config edit.

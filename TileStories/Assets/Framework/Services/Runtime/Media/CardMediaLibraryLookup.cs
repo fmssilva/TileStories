@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // Where the two CardMediaLibrary instances a "default:<key>" value can resolve from come from (_3.1 step 13),
     // same pattern as the marker icon / font libraries: the Framework's own shipped asset at a fixed Resources

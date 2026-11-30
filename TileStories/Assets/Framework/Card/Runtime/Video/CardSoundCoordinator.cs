@@ -1,6 +1,6 @@
 using System;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Joins the card's two owners (_3.1 step 9B): watches the audio and the video owners' Changed and applies CardSoundRule, so neither owner
     // knows the other and no view pauses anything itself. Plain C#; both hosts (the wall's PoiCardHost and the Phase A harness) build one.

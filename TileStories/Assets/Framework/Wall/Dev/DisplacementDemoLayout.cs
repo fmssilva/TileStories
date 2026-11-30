@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Pure placement of the dev-only displacement demo (DisplacementDemoSettings): which generated markers
     // exist, at which hierarchy level and category, and where on the flat demo wall. No scene, no

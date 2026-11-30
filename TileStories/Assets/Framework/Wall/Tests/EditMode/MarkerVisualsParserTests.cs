@@ -1,5 +1,7 @@
 using NUnit.Framework;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {

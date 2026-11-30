@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // The app's card state store: the visitor's answers and votes kept in PlayerPrefs, so they survive closing the app. Every
     // write is flushed at once (Save): a phone that kills the app in the background never loses a chosen answer.

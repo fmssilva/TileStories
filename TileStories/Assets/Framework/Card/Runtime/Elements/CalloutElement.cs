@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The callout element (_3.3 R14.2, the prototype's "What was inside" box): a highlighted box with a bar down its leading edge, an optional
     // short title in small capitals and its text. The TONE is the box's: neutral (a quiet well), family (the bar and title in the block

@@ -2,8 +2,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.Video;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The video block (_3.1 Tier 4, step 9B). It never plays anything itself: the card's ONE video owner (BlockBindContext.Video) does, and the
     // block draws that playback through a VideoPanel. How it sits in the stack is the instance's display (BlockDisplayRule):

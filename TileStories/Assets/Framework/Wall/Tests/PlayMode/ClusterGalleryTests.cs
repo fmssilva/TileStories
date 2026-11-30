@@ -6,6 +6,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.TestTools;
 using TileStories;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {

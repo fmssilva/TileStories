@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     /// <summary>
     /// Editor / dev-device mock. Immediately fires OnWallLocalised so POIs appear

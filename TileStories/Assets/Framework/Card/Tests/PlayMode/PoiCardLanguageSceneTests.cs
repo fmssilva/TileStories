@@ -6,6 +6,11 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -18,7 +23,7 @@ namespace TileStories.Tests
     {
         private PoiCardSheetView Sheet => Card.Sheet;
 
-        private void UseMemoryState() => Card.State = new CardLocalState(new MemoryCardStateStore(), Session.SearchConfig.wall_id);
+        private void UseMemoryState() => Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
 
         private IEnumerator OpenFull(string poiId)
         {
@@ -34,7 +39,7 @@ namespace TileStories.Tests
         {
             var copy = ConfigCopy();
             edit(copy);
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
         }
 
@@ -49,7 +54,7 @@ namespace TileStories.Tests
 
         private string FactsHeading() => Sheet.Stack.HeadingOf(Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().First()).text;
 
-        private BlockInstanceData FactsBlock() => Session.SearchPois.Single(p => p.id == "lamp").card.blocks.First(b => b.kind == "quick_facts");
+        private BlockInstanceData FactsBlock() => FindHost.Of(Session).SearchPois.Single(p => p.id == "lamp").card.blocks.First(b => b.kind == "quick_facts");
 
         private static void SetHeading(BlockInstanceData block, params (string Lang, string Value)[] texts)
         {
@@ -103,7 +108,7 @@ namespace TileStories.Tests
             yield return TapTheChip();
             Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "precondition: Portuguese");
 
-            var other = Session.SearchPois.First(p => p.id != "lamp" && p.card?.blocks != null && p.card.blocks.Count > 0);
+            var other = FindHost.Of(Session).SearchPois.First(p => p.id != "lamp" && p.card?.blocks != null && p.card.blocks.Count > 0);
             SelectionEventBus.Select(other.id);
             yield return CardTestInput.Settle();
             Assert.AreEqual(other.id, Card.ShownPoiId, "another point's card is open");
@@ -179,7 +184,7 @@ namespace TileStories.Tests
         {
             UseMemoryState();
             // - Portuguese first: it is the fallback now, and the chip offers English
-            Session.CardSettings.languages = new List<string> { "pt", "en" };
+            CardHost.Of(Session).CardSettings.languages = new List<string> { "pt", "en" };
             yield return OpenFull("lamp");
             Assert.AreEqual("Fechar", Sheet.CloseButton.tooltip, "precondition: the first language is Portuguese");
             yield return Push(c => SetHeading(Facts(c), ("en", "English only"), ("es", "Solo espanol")));

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Single shared source of runtime-generated circle/ring sprites for every
     // marker layer effect (MarkerRippleEffect, MarkerHaloEffect). Centralising

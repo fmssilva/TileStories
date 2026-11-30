@@ -1,4 +1,8 @@
-namespace TileStories
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
+
+namespace TileStories.Card
 {
     // The visit family: what a visitor needs to plan a visit to the real place, and where the point is on its wall.
     // Part of BuiltInBlocks (BuiltInBlocks.cs registers every kind, in catalog order): each kind's key, variant and

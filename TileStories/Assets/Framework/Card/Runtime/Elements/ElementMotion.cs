@@ -2,8 +2,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The motion of one composed block's rows (_3.3 R17.3, R6, R11 v4): ONE driver per composed view, run on its clock, writing only
     // opacity, translate and scale (never a layout property -- the AR camera runs beside the card). ElementMotionRule decides every number:

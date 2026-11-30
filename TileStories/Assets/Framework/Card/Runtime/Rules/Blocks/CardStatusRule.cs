@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What the card's status block shows for a POI's condition (_3.1 step 5b): the colour and line style of its
     // marker's outline ring, resolved by the MARKERS' OWN RULE (MarkerVisualResolver: outline mode uniform / per type /

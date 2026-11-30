@@ -9,12 +9,16 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using TileStories.Tests;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
     // Phase B of Detail Card > Locate Button (_3.3 P3d review b): while Play Mode runs on the real wall, edits in the REAL POI Editor window
     // reach the OPEN card's pin through the live-sync path every Detail Card row uses (DrawConfigMutationScope -> the card applier ->
-    // WallSession.ApplyCardSettings): Style Glass + Ping (the disc, no words), Colour Cyan (the pin's rim token), a REAL click on Float off (its
+    // CardHost.Of(WallSession).ApplyCardSettings): Style Glass + Ping (the disc, no words), Colour Cyan (the pin's rim token), a REAL click on Float off (its
     // motion stops); Ctrl+Z walks each back on the running card
     public class LivePlayModeCardLocateTests
     {
@@ -51,7 +55,7 @@ namespace TileStories.Editor.Tests
                 if (editorRig != null) UnityEngine.Object.Destroy(editorRig);
                 WallSession session = null;
                 PoiCardHost card = null;
-                for (int i = 0; i < 900 && (session == null || session.SearchPois.Count == 0 || card == null || card.Sheet == null); i++)
+                for (int i = 0; i < 900 && (session == null || FindHost.Of(session).SearchPois.Count == 0 || card == null || card.Sheet == null); i++)
                 {
                     session = UnityEngine.Object.FindFirstObjectByType<WallSession>();
                     card = UnityEngine.Object.FindFirstObjectByType<PoiCardHost>();

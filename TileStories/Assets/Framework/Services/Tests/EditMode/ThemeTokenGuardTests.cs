@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
+using TileStories.Services;
 
 namespace TileStories.Tests
 {

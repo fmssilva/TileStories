@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The developer-only demo card (_3.1 step 12, 20-code-quality.md: developer-only features never reach the real app): decides, from
     // plain data, WHETHER the demo may run at all and WHICH card it asks for. Pure, so a test can call it with any inputs; PoiCardHost

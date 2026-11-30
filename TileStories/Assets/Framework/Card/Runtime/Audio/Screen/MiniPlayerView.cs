@@ -1,8 +1,9 @@
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The mini-player on the wall (_3.1 step 9A, stop button added in 9A-fix): a small bar at the bottom of the screen while audio started
     // in a card plays on after the card closed (Keep Audio Playing). A round play / pause button, -- one tap target -- the audio's title

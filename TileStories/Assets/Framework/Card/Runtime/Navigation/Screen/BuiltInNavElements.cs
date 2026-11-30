@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Card
 {
     // The framework's navigation elements kept for a later rebuild (_3.3 TODOs, [rebuild]), registered into NavElementRegistry.Shared. Their
     // keys are what card_settings.navigation stores; the POI Editor offers none of them until each is rebuilt on the Navigation Bar's

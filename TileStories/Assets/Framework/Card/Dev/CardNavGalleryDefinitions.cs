@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Phase A data list of the card's NAVIGATION ELEMENTS (_3.2 section 9, 40-testing.md 4.4): every element x every fixture case,
     // fabricated -- no AR, no config.json. CardNavGalleryHarness shows it (to look at, Assets/Dev/CardNavGallery); the kept elements'

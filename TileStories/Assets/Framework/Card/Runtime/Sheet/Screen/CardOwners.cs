@@ -1,8 +1,11 @@
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The wall card's owners (_3.1 15.4.2), kept together so PoiCardHost only wires them: the ONE audio owner (with the mini-player that shows
     // it after the card closes, CardAudioCoordinator), the ONE video owner, the coordinator that keeps the two from sounding at once
@@ -36,7 +39,7 @@ namespace TileStories
         public static CardOwners ForWall(GameObject host, WallSession wall, VisualElement layer, Func<IMediaSource> media, Func<float> clock,
             Func<bool> cardOpen, Action<string> openAudiosCard)
         {
-            Func<CardSettings> settings = () => wall != null ? wall.CardSettings : null;
+            Func<CardSettings> settings = () => wall != null ? CardHost.Of(wall).CardSettings : null;
             var audioPlayer = ComponentOn<CardAudioPlayer>(host);
             var videoPlayer = ComponentOn<CardVideoPlayer>(host);
             audioPlayer.PollForOutputLoss = () => settings()?.container.audio_android_output_poll ?? false;

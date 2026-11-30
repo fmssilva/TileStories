@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Wall
 {
     // What one displacement cycle decided (MarkerOverlapResolver.ApplyDisplacement), as plain numbers:
     // the POI Editor's Live Displacement Readout prints it and the tests assert on it, so every

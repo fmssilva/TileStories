@@ -1,7 +1,9 @@
 using System.Globalization;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The today_map block (_3.1 Tier 2 group B): where the place the wall shows is in the city today.
     //   static -- the map picture, the coordinates under it, a Directions button

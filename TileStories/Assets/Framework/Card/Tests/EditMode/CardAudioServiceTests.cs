@@ -2,6 +2,10 @@ using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.DevTools;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {

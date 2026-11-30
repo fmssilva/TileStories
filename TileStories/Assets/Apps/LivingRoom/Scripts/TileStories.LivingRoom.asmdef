@@ -2,7 +2,9 @@
     "name": "TileStories.LivingRoom",
     "rootNamespace": "TileStories.LivingRoom",
     "references": [
-        "TileStories"
+        "TileStories.Card",
+        "TileStories.Data",
+        "TileStories.Services"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

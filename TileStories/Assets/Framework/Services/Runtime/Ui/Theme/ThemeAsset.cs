@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // The app's look as DATA (_3.3 R12.1): the ONE source of every T1 / T2 value (R12.2) a screen draws with -- colours per mode, the type,
     // space and radius scales, motion. Two readers, one source: the Editor generates the theme USS from it (ThemeUssGenerator ->

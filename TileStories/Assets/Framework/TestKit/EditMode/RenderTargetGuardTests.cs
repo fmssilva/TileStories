@@ -3,19 +3,20 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
+using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // The render-target rule of _3.3 R15.2, held by a scan of the source. Each target has its folders: a domain's Runtime/**/World/
-    // (uGUI), Runtime/**/Screen/ (UI Toolkit, the screen panel), the card's Blocks/ and Elements/ (UI Toolkit, ANY panel -- screen or
-    // world). What draws on any panel must not depend on the card's SHEET, so drawing a block on a world panel later is a hosting job,
-    // not a rewrite:
+    // The render-target rule of _3.3 R15.2, held by a scan of the source of EVERY domain. Each target has its folders: a domain's
+    // Runtime/**/World/ (uGUI), Runtime/**/Screen/ (UI Toolkit, the screen panel), a domain's Runtime/Blocks/ and Runtime/Elements/ (UI
+    // Toolkit, ANY panel -- screen or world; the card's today). What draws on any panel must not depend on the card's SHEET, so drawing a
+    // block on a world panel later is a hosting job, not a rewrite:
     //   - Blocks/ and Elements/ never name a sheet / host type, the screen PanelSettings or Screen.width / height
     //   - no UnityEngine.UI / TMPro in a UI Toolkit folder (Screen/, Blocks/, Elements/)
     //   - no UnityEngine.UIElements in World/
     // The views that break the rule TODAY are listed in ONE allow-list below, a reason per line: S2 removes them, and an entry the scan
     // no longer needs fails the test, so the list can only shrink. Comments and string literals are not code and are not scanned.
-    public class UiRenderTargetGuardTests
+    public class RenderTargetGuardTests
     {
         private const string SheetType = "sheet-type";
         private const string ScreenSize = "screen-size";
@@ -47,12 +48,13 @@ namespace TileStories.Tests
             public IEnumerable<string> AnyPanel, Screen, World;
         }
 
-        // The real layout: the card's Blocks/ and Elements/ draw on any panel; every Runtime/**/Screen/ folder of a domain is the screen
-        // panel; every Runtime/**/World/ folder is uGUI in the world. Paths are relative to Framework/.
+        // The real layout, every domain: a domain's Runtime/Blocks/ and Runtime/Elements/ draw on any panel; every Runtime/**/Screen/ folder
+        // is the screen panel; every Runtime/**/World/ folder is uGUI in the world. Paths are relative to Framework/.
         private static Targets Real() => new()
         {
             Root = FrameworkPaths.Framework,
-            AnyPanel = new[] { FrameworkPaths.UiBlocks, FrameworkPaths.UiComponents },
+            AnyPanel = RuntimeFoldersNamed("Blocks").Concat(RuntimeFoldersNamed("Elements"))
+                .Where(d => Regex.IsMatch(d.Substring(FrameworkPaths.Framework.Length), @"^/[^/]+/Runtime/(Blocks|Elements)$")).ToList(),
             Screen = RuntimeFoldersNamed("Screen"),
             World = RuntimeFoldersNamed("World"),
         };
@@ -108,6 +110,8 @@ namespace TileStories.Tests
                 CollectionAssert.Contains(files, FrameworkPaths.Framework + "/" + example, "the scan reaches " + example);
             }
             Assert.IsTrue(Directory.Exists(FrameworkPaths.UiComponents), "the card's Elements/ (the components) exists");
+            CollectionAssert.AreEquivalent(new[] { FrameworkPaths.UiBlocks, FrameworkPaths.UiComponents }, real.AnyPanel,
+                "today the any-panel folders of every domain are the card's Blocks/ and Elements/");
         }
 
         // Every violation the scan finds is in the allow-list with a reason, and every allow-list line is still a violation

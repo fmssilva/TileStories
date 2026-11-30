@@ -1,7 +1,10 @@
 using System;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's AR placement owner (_3.1 step 10B.1): ONE model in the world at a time, a child of the wall's frame (so it moves with the
     // wall when the localisation corrects it), placed where ArPlacementRule says. The card host builds it once over the wall (WallArSurface)

@@ -1,6 +1,7 @@
 using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
+using TileStories.Data;
 
 namespace TileStories.Tests
 {
@@ -10,7 +11,7 @@ namespace TileStories.Tests
     // detector. Pure data validation, no scene or rendering.
     public class DensityThresholdValidationTests
     {
-        private static TileStories.Editor.POIEditorToolWindow CreateWindowWithConfig(TileStories.WallConfigData config)
+        private static TileStories.Editor.POIEditorToolWindow CreateWindowWithConfig(TileStories.Data.WallConfigData config)
         {
             var window = EditorWindow.GetWindow<TileStories.Editor.POIEditorToolWindow>();
             var field = typeof(TileStories.Editor.POIEditorToolWindow).GetField("_config",
@@ -28,10 +29,10 @@ namespace TileStories.Tests
             return (System.Collections.Generic.List<TileStories.Editor.EditorAlertItem>)method.Invoke(window, null);
         }
 
-        private static TileStories.WallConfigData ConfigWithLod(int shrinkStart, int clusterMin)
+        private static TileStories.Data.WallConfigData ConfigWithLod(int shrinkStart, int clusterMin)
         {
-            var config = new TileStories.WallConfigData();
-            config.lod_settings = new TileStories.LodSettings
+            var config = new TileStories.Data.WallConfigData();
+            config.lod_settings = new TileStories.Data.LodSettings
             {
                 shrink_start_neighbor_count = shrinkStart,
                 cluster_min_count = clusterMin
@@ -65,7 +66,7 @@ namespace TileStories.Tests
         [Test]
         public void NullLodSettings_ProducesNoIssues()
         {
-            var config = new TileStories.WallConfigData();
+            var config = new TileStories.Data.WallConfigData();
             config.lod_settings = null; // guard clause must not throw
             var issues = InvokeValidator(CreateWindowWithConfig(config));
             Assert.AreEqual(0, issues.Count);

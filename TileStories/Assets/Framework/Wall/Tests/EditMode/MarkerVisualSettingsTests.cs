@@ -1,5 +1,8 @@
 using NUnit.Framework;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {

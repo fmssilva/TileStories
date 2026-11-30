@@ -5,6 +5,11 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -18,7 +23,7 @@ namespace TileStories.Tests
 
         private IEnumerator OpenFullInPortuguese(string poiId)
         {
-            Session.CardSettings.languages = new List<string> { "pt", "en" };
+            CardHost.Of(Session).CardSettings.languages = new List<string> { "pt", "en" };
             SelectionEventBus.Select(poiId);
             yield return CardTestInput.Settle();
             Sheet.SetStop(SheetStopRule.Stop.Full);
@@ -28,7 +33,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheLampInPortuguese_EveryAccentedLetterItShows_IsDrawnByTheCardsFont()
         {
-            Card.State = new CardLocalState(new MemoryCardStateStore(), Session.SearchConfig.wall_id);
+            Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             yield return OpenFullInPortuguese("lamp");
             var texts = Sheet.Root.Query<TextElement>().ToList().Where(t => !string.IsNullOrEmpty(t.text)).ToList();
             Assert.Greater(texts.Count, 100, "precondition: the whole Lamp card is bound and holds many texts");
@@ -53,7 +58,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheLampInPortuguese_RichTextFeedbackAndPoll_AreCapturedToBeRead()
         {
-            Card.State = new CardLocalState(new MemoryCardStateStore(), Session.SearchConfig.wall_id);
+            Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             yield return OpenFullInPortuguese("lamp");
             foreach (var (view, name) in new (IBlockView, string)[]
             {

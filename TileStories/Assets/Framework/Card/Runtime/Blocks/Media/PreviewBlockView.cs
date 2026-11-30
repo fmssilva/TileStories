@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What model_3d and panorama_360 share (_3.1 step 10A.4; first built as the model's own view in 10A.2b.3 and 10A.3): a stage
     // that draws the card's ONE preview owner (BlockBindContext.Preview) into a RenderTexture, a one-finger drag, a two-finger

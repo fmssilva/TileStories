@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The title, eyebrow and heading elements (_3.3 R14.2): one run of words. Title and heading speak in the display face; the eyebrow is
     // the small tracked capitals above a title (the prototype's "THE PALACE ON THE WATER": the words are written in sentence case and drawn

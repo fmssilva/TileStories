@@ -6,6 +6,9 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -127,7 +130,7 @@ namespace TileStories.Tests
             var ws = Spawn();
             yield return null;
 
-            Assert.IsNull(ws.EffectsPreviewRoot);
+            Assert.IsNull(WallDemoHost.Of(ws).EffectsPreviewRoot);
             Assert.IsNull(GameObject.Find("EffectsPreview"));
             Assert.AreEqual(_config.pois.Count, ws.SpawnedMarkers.Count, "Every real POI still spawned.");
         }
@@ -141,7 +144,7 @@ namespace TileStories.Tests
             var ws = Spawn();
             yield return null;
 
-            var root = ws.EffectsPreviewRoot;
+            var root = WallDemoHost.Of(ws).EffectsPreviewRoot;
             Assert.IsNotNull(root, "The preview grid must be reached from WallSession.SpawnPOIs.");
             var cells = Cells(root);
             int levels = _config.hierarchy_levels.Count;
@@ -210,7 +213,7 @@ namespace TileStories.Tests
             var ws = Spawn();
             yield return null;
 
-            var cell = Cells(ws.EffectsPreviewRoot)[1];
+            var cell = Cells(WallDemoHost.Of(ws).EffectsPreviewRoot)[1];
             var symbol = cell.transform.Find("Symbol").GetComponent<Image>();
             Assert.AreEqual(0.55f, symbol.color.r, 0.01f, "grey");
             Assert.AreEqual(symbol.color.r, symbol.color.g, 0.001f, "neutral: r == g");
@@ -230,7 +233,7 @@ namespace TileStories.Tests
             yield return null;
 
             var level = _config.hierarchy_levels.First(l => l.key == basePoi.hierarchy_level_key);
-            var cells = Cells(ws.EffectsPreviewRoot);
+            var cells = Cells(WallDemoHost.Of(ws).EffectsPreviewRoot);
             // Quick row (3) + combo row (6, one of them a spacer with no POIAnchor).
             foreach (var cell in cells.Take(9).Where(c => c.GetComponent<POIAnchor>() != null))
             {
@@ -257,7 +260,7 @@ namespace TileStories.Tests
             var ws = Spawn();
             yield return null;
 
-            var cells = Cells(ws.EffectsPreviewRoot);
+            var cells = Cells(WallDemoHost.Of(ws).EffectsPreviewRoot);
             var haloRing = cells.First(c => c.name == "Preview_Halo Ring (off)");
             AssertCellRunsExactly(haloRing, "none", "none", false, "Halo Ring switched off");
             var haloDisc = cells.First(c => c.name == "Preview_Halo Disc");
@@ -274,12 +277,12 @@ namespace TileStories.Tests
             yield return null;
 
             // The spacer cell (combo row) has no marker components at all -- skip it here.
-            foreach (var cell in Cells(ws.EffectsPreviewRoot).Where(c => c.GetComponent<POIAnchor>() != null))
+            foreach (var cell in Cells(WallDemoHost.Of(ws).EffectsPreviewRoot).Where(c => c.GetComponent<POIAnchor>() != null))
                 AssertCellRunsExactly(cell, "none", "none", false, cell.name);
 
             // Pulse (quick row) plus every combo-row effect are labelled "(off)"; Spin Ring is not an
             // effect switch and the No effect / level cells are not gated by effects_enabled by name.
-            var gatedEffectCells = Cells(ws.EffectsPreviewRoot)
+            var gatedEffectCells = Cells(WallDemoHost.Of(ws).EffectsPreviewRoot)
                 .Where(c => c.name.Contains("Pulse") || c.name.Contains("Ripple") || c.name.Contains("Halo") || c.name.Contains("Beacon"))
                 .ToList();
             Assert.AreEqual(6, gatedEffectCells.Count, "Pulse + 2 Ripple + 2 Halo + Beacon");
@@ -296,13 +299,13 @@ namespace TileStories.Tests
         {
             var ws = Spawn();
             yield return null;
-            Assert.IsNull(ws.EffectsPreviewRoot, "Precondition: grid off.");
+            Assert.IsNull(WallDemoHost.Of(ws).EffectsPreviewRoot, "Precondition: grid off.");
 
             var on = CopyOf(_config.effect_defaults);
             on.preview.enabled = true;
             ws.ApplyEffectSettings(on, _config.hierarchy_levels);
             yield return null;
-            var firstRoot = ws.EffectsPreviewRoot;
+            var firstRoot = WallDemoHost.Of(ws).EffectsPreviewRoot;
             Assert.IsNotNull(firstRoot, "Turning the switch on must build the grid without a restart.");
             Assert.AreEqual(9 + _config.hierarchy_levels.Count, Cells(firstRoot).Count);
 
@@ -310,7 +313,7 @@ namespace TileStories.Tests
             ws.ApplyEffectSettings(CopyOf(on), _config.hierarchy_levels);
             yield return null;
             Assert.IsTrue(firstRoot == null, "The old grid must be destroyed.");
-            Assert.IsNotNull(ws.EffectsPreviewRoot);
+            Assert.IsNotNull(WallDemoHost.Of(ws).EffectsPreviewRoot);
             Assert.AreEqual(1, Object.FindObjectsByType<EffectsPreviewFocus>(FindObjectsSortMode.None).Length,
                 "Exactly one grid (and grid camera) may exist after a rebuild.");
 
@@ -318,7 +321,7 @@ namespace TileStories.Tests
             off.preview.enabled = false;
             ws.ApplyEffectSettings(off, _config.hierarchy_levels);
             yield return null;
-            Assert.IsNull(ws.EffectsPreviewRoot);
+            Assert.IsNull(WallDemoHost.Of(ws).EffectsPreviewRoot);
             Assert.AreEqual(0, Object.FindObjectsByType<EffectsPreviewFocus>(FindObjectsSortMode.None).Length);
         }
 
@@ -334,7 +337,7 @@ namespace TileStories.Tests
             _config.effect_defaults.preview.enabled = true;
             var ws = Spawn();
             yield return null;
-            var firstRoot = ws.EffectsPreviewRoot;
+            var firstRoot = WallDemoHost.Of(ws).EffectsPreviewRoot;
             Assert.IsNotNull(firstRoot, "Precondition: the grid is on.");
             int levelIndex = 0;
             float originalSizeCm = _config.hierarchy_levels[levelIndex].size_cm;
@@ -345,7 +348,7 @@ namespace TileStories.Tests
             yield return null;
 
             Assert.IsTrue(firstRoot == null, "The old grid must be destroyed, not left stale.");
-            var symbol = (RectTransform)Cells(ws.EffectsPreviewRoot)[9 + levelIndex].transform.Find("Symbol");
+            var symbol = (RectTransform)Cells(WallDemoHost.Of(ws).EffectsPreviewRoot)[9 + levelIndex].transform.Find("Symbol");
             Assert.AreEqual((originalSizeCm + 25f) / 100f, symbol.sizeDelta.x, 1e-4f,
                 "The rebuilt grid's level cell must show the new Size (cm), not the stale one.");
         }
@@ -361,7 +364,7 @@ namespace TileStories.Tests
             var ws = Spawn();
             yield return null;
 
-            var levelCells = Cells(ws.EffectsPreviewRoot).Skip(9).ToList();
+            var levelCells = Cells(WallDemoHost.Of(ws).EffectsPreviewRoot).Skip(9).ToList();
             Assert.AreEqual(_config.hierarchy_levels.Count, levelCells.Count, "Precondition: one cell per level.");
             foreach (var cell in levelCells)
                 Assert.AreEqual(basePoi.name, LabelTextOf(cell), cell.name + " must show the base marker's name");
@@ -394,7 +397,7 @@ namespace TileStories.Tests
             ws.ApplyMarkerSettings(edited);
             yield return null;
 
-            var cell = Cells(ws.EffectsPreviewRoot)[9 + levelIndex];
+            var cell = Cells(WallDemoHost.Of(ws).EffectsPreviewRoot)[9 + levelIndex];
             var labelRect = cell.GetComponentInChildren<MarkerView>().LabelRect;
             var tmp = labelRect.GetComponent("TextMeshProUGUI");
             float fontSize = (float)tmp.GetType().GetProperty("fontSize").GetValue(tmp);
@@ -405,7 +408,7 @@ namespace TileStories.Tests
             level.override_label_style = false;
             ws.ApplyMarkerSettings(JsonUtility.FromJson<WallConfigData>(JsonUtility.ToJson(edited)));
             yield return null;
-            cell = Cells(ws.EffectsPreviewRoot)[9 + levelIndex];
+            cell = Cells(WallDemoHost.Of(ws).EffectsPreviewRoot)[9 + levelIndex];
             tmp = cell.GetComponentInChildren<MarkerView>().LabelRect.GetComponent("TextMeshProUGUI");
             fontSize = (float)tmp.GetType().GetProperty("fontSize").GetValue(tmp);
             Assert.AreEqual(MarkerVisualSettings.ClampLabelFontSizeRatio(edited.label_font_size_ratio) * diameter, fontSize, 1e-4f,
@@ -420,7 +423,7 @@ namespace TileStories.Tests
             _config.effect_defaults.preview.enabled = true;
             var ws = Spawn();
             yield return null;
-            var focus = ws.EffectsPreviewRoot.GetComponent<EffectsPreviewFocus>();
+            var focus = WallDemoHost.Of(ws).EffectsPreviewRoot.GetComponent<EffectsPreviewFocus>();
             float distanceBefore = -focus.ViewCamera.transform.localPosition.z;
 
             focus.Dolly.ApplyScroll(3f);
@@ -439,7 +442,7 @@ namespace TileStories.Tests
             ws.ApplyMarkerSettings(edited);
             yield return null;
 
-            var newFocus = ws.EffectsPreviewRoot.GetComponent<EffectsPreviewFocus>();
+            var newFocus = WallDemoHost.Of(ws).EffectsPreviewRoot.GetComponent<EffectsPreviewFocus>();
             Assert.AreNotSame(focus, newFocus, "Precondition: the grid (and its Focus) was rebuilt.");
             Assert.AreEqual(zoomBefore, newFocus.Dolly.ZoomOffsetMetres, 1e-4f,
                 "a rebuilt grid must carry the developer's zoom across the rebuild, not reset it");
@@ -452,7 +455,7 @@ namespace TileStories.Tests
             _config.effect_defaults.preview.enabled = true;
             var ws = Spawn();
             yield return null;
-            var focus = ws.EffectsPreviewRoot.GetComponent<EffectsPreviewFocus>();
+            var focus = WallDemoHost.Of(ws).EffectsPreviewRoot.GetComponent<EffectsPreviewFocus>();
             focus.Dolly.ApplyPan(new Vector2(0.1f, 0.05f));
             yield return null;
             Vector2 panBefore = focus.Dolly.PanOffsetMetres;
@@ -462,7 +465,7 @@ namespace TileStories.Tests
             ws.ApplyMarkerSettings(edited);
             yield return null;
 
-            var newFocus = ws.EffectsPreviewRoot.GetComponent<EffectsPreviewFocus>();
+            var newFocus = WallDemoHost.Of(ws).EffectsPreviewRoot.GetComponent<EffectsPreviewFocus>();
             Assert.AreNotSame(focus, newFocus, "Precondition: the grid (and its Focus) was rebuilt.");
             Assert.AreEqual(panBefore.x, newFocus.Dolly.PanOffsetMetres.x, 1e-4f, "pan.x must survive a rebuild");
             Assert.AreEqual(panBefore.y, newFocus.Dolly.PanOffsetMetres.y, 1e-4f, "pan.y must survive a rebuild");
@@ -480,7 +483,7 @@ namespace TileStories.Tests
             _config.effect_defaults.preview.enabled = true;
             var ws = Spawn();
             yield return null;
-            var focus = ws.EffectsPreviewRoot.GetComponent<EffectsPreviewFocus>();
+            var focus = WallDemoHost.Of(ws).EffectsPreviewRoot.GetComponent<EffectsPreviewFocus>();
             Vector3 posBefore = focus.ViewCamera.transform.localPosition;
 
             focus.Dolly.ApplyPan(new Vector2(0.2f, 0.1f));

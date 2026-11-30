@@ -34,9 +34,10 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
 
 ### 1.2 Editor code is physically separated from Runtime code
 
-- Each domain folder (`Assets/Framework/<Domain>/`) splits the same way: `Runtime/` is shipped in the build; `Editor/` only runs
-  in the Unity Editor (fed into `TileStories.Editor` by `.asmref`; the POI Editor's own home is `PoiEditor/Editor/`); `Tests/` and
-  `Dev/` never ship (`Dev/` joins `TileStories.DevTools`, compiled only in the Editor and development builds).
+- Each domain folder (`Assets/Framework/<Domain>/`) splits the same way: `Runtime/` is shipped in the build (the domain's own
+  assembly `TileStories.<Domain>`; its `Data/` joins `TileStories.Data`); `Editor/` only runs in the Unity Editor (fed into
+  `TileStories.Editor` by `.asmref`; the POI Editor's own home is `PoiEditor/Editor/`); `Tests/` and `Dev/` never ship (`Tests/`
+  feed the test assemblies by `.asmref`; `Dev/` joins `TileStories.DevTools`, compiled only in the Editor and development builds).
 - Assembly Definition files enforce this split. A folder joins an assembly through the nearest `.asmdef` or `.asmref` above it.
 - Runtime code must never reference Editor code.
 - If runtime code needs editor-only behavior, move that logic into the Editor
@@ -59,8 +60,26 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
   only where an Editor row pushes into Play Mode); `Dev/` (Phase A galleries, demo spawners).
 - Tests live with the domain they test (`<Domain>/Tests/`); fixtures two or more domains share, the test asmdefs and the
   architecture guards live in `Framework/TestKit/`.
-- Dev code that the runtime or the build scene still names sits in its domain's `Dev/NamedByRuntime/` (an `.asmref` back to
-  `TileStories`) until M0c's dev hook cuts the edge.
+- **One runtime assembly per domain, created with the domain's first file:** `TileStories.<Domain>`, namespace `TileStories.<Domain>`
+  (a sub-folder adds no namespace level). The records of every domain's `Runtime/Data/` form ONE assembly and namespace,
+  `TileStories.Data` (the asmdef in `Wall/Runtime/Data/`, the other `Data/` folders join by `.asmref`), so the Editor and a bake see the
+  whole wall's model. The Editor, the dev tools and the tests keep single assemblies and their namespaces (`TileStories.Editor`,
+  `TileStories.DevTools`, `TileStories.Tests`, `TileStories.Editor.Tests`). The Time domain is `WallTime` (`TileStories.Time` would
+  shadow `UnityEngine.Time`).
+- **Arrows point down the levels of section 4.** An assembly references only lower ones; an upward need goes through a registry or a
+  typed C# event owned by the LOWER domain, never a shim: `WallSession`'s lifecycle events (`MarkersChanged`, `Spawned`,
+  `MarkerLookChanged`, `EffectLookChanged`), `BlockRegistry`, `CardServices`, `CardStringSources`. `AssemblyLevelTests` reads every
+  asmdef against the level table and every `.asmref` against its folder kind.
+- **One thin host per domain on the wall session's object,** reached by `<Host>.Of(session)` and attached on first use: `FindHost`
+  (the search index over the running markers, the live search applier), `CardHost` (the card settings and their live applier).
+  `WallSession` loads, localises, spawns and applies marker edits, and names no domain above it.
+- **Runtime code never names dev code.** A developer-only feature attaches through a dev hook its runtime domain owns
+  (`WallSession.DemoStagesFactory` -> `IWallDemoStages`, `PoiCardHost.DemoFactory` -> `ICardDemo`), filled at load by
+  `DevTools/DevHooks.cs`; a release build has no `TileStories.DevTools`, so the hooks stay empty. A component a built scene holds is
+  runtime code (the Editor's mock tracker sits in `Wall/Runtime/Tracking/`).
+- **`Rules/` stay pure, `Data/` stays inert:** a `*Rule`, `*Rules`, `*Resolver` or `*Plan` file touches no `MonoBehaviour`, `GameObject`
+  or `UIElements` (`RulePurityTests`); a record holds plain values, enums and other records, and `TileStories.Data` names only
+  Services (`DataInertTests`). Each guard's allow-list carries a reason per line and can only shrink.
 
 ### 1.5 The UI system boundary is spatial
 
@@ -68,8 +87,9 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
   `Wall/Runtime/Markers/World/` (the markers) and nothing else.
 - Everything screen-space -> UI Toolkit (`UIDocument` + `.uxml` + `.uss`): a feature's `Screen/` folder (`Card/Runtime/Sheet/Screen/`,
   `Find/Runtime/Screen/`, `Wall/Runtime/Zoom/Screen/` ...).
-- UI Toolkit that must draw on ANY panel, screen or world -> `Card/Runtime/Blocks/` (the block families) and
-  `Card/Runtime/Elements/`; they never name the card's sheet or host (`UiRenderTargetGuardTests`).
+- UI Toolkit that must draw on ANY panel, screen or world -> a domain's `Runtime/Blocks/` and `Runtime/Elements/` (today the card's
+  block families and composed elements); they never name the card's sheet or host. `RenderTargetGuardTests` holds the three targets
+  in every domain.
 - `Services/Runtime/Ui/Theme/` and `Services/Runtime/Ui/Shared/` serve both systems.
 
 ### 1.6 Asset paths and static state each have one home
@@ -91,7 +111,7 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
 - The second key boundary is a domain's `Runtime/` versus its `Editor/`, `Tests/` and `Dev/`:
   runtime ships to devices, the others do not.
 - The Framework holds one folder per domain, in rank order (Services, Wall, Find, Card, AppShell), plus `PoiEditor/`,
-  `DevTools/` and `TestKit/`. A domain folder is created when its first file is; the wall folders marked `[EMPTY SCAFFOLD]`
+  `DevTools/` and `TestKit/`; each domain's runtime is its own assembly (section 4). A domain folder is created when its first file is; the wall folders marked `[EMPTY SCAFFOLD]`
   in the tree are kept.
 
 ## 3. Stage-by-stage construction sequence
@@ -114,11 +134,21 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
 - Each domain's `Dev/` is intentional development infrastructure, not garbage. It holds the Phase A isolated gallery scenes
   (`40-testing.md` section 4.4: `Card/Dev/CardGallery`, `Card/Dev/CardNavGallery`, `Wall/Dev/MarkerGallery`, `ClusterGallery`,
   `OrientationGallery`); none is in the build list.
-- Assemblies: `TileStories` (runtime: its asmdef in `Wall/Runtime/`, joined by Find, Card, AppShell, `Services/Runtime/Ui` and
-  `Services/Runtime/Words` through `.asmref`), `TileStories.Services` (references nothing of the project), `TileStories.LookKit` (the
-  Look Kit: references nothing of the project, the runtime references it), `TileStories.DevTools` (`UNITY_EDITOR || DEVELOPMENT_BUILD`
-  only), `TileStories.Editor`, `TileStories.Tests.Runtime` (PlayMode), `TileStories.Editor.Tests` (EditMode),
-  `TileStories.Editor.Tests.Live` (`Card/Tests/Live`).
+- Assemblies, by level (each references only lower levels; `AssemblyLevelTests` holds the table):
+  - L0 `TileStories.LookKit` (`Services/LookKit`: references nothing of the project);
+  - L1 `TileStories.Services` (`Services/Runtime`: words, media, audio, saves, metrics, speech, web, paths; references nothing of the project);
+  - L2 `TileStories.Services.Ui` (`Services/Runtime/Ui`: theme and panel kit) -> Services, LookKit;
+  - L3 `TileStories.Data` (`Wall/Runtime/Data` + `Find/Runtime/Data` and `Card/Runtime/Data` by `.asmref`) -> Services;
+  - L4 `TileStories.Wall` -> Data, Services, Services.Ui (+ Input System, Immersal, TextMesh Pro);
+  - L7 `TileStories.Find` -> Wall, Data, Services, Services.Ui;
+  - L8 `TileStories.Card` -> Find, Wall, Data, Services, Services.Ui, LookKit (+ Input System);
+  - L15 `TileStories.AppShell` -> every runtime assembly;
+  - the domains born later take the levels between (WallTime 5, Geo 6, Guide 9, Stories 10, Routes 11, Games 12, Album 13,
+    Feedback / SharedPlay 14);
+  - above the runtime: `TileStories.DevTools` (`UNITY_EDITOR || DEVELOPMENT_BUILD` only; every `Dev/` by `.asmref`), `TileStories.Editor`
+    (every `Editor/` by `.asmref`), `TileStories.Editor.Tests` (EditMode, every `Tests/EditMode` by `.asmref`), `TileStories.Tests.Runtime`
+    (PlayMode, every `Tests/PlayMode` by `.asmref`), `TileStories.Editor.Tests.Live` (`Card/Tests/Live`);
+  - the walls: `TileStories.LivingRoom` -> Card, Data, Services (referenced by nothing of the Framework).
 - `TileStories/TestEvidence/<domain>/` (next to `Assets/`, never inside it, git-ignored) holds every render the test suites and the
   agent's captures write: generated evidence PNGs, not authored content. Tests get the path from `TileStories.Tests.TestEvidence.PathFor`
   (`Framework/TestKit/PlayMode/TestEvidence.cs`); `TestEvidenceRuleTests` fails if a test builds a path inside Assets/ again.
@@ -138,7 +168,7 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
       - generate_config.py  -- one-off script that seeded the initial POI list
       - generate_card_audio.py  -- Python standard library only (own WAV writer): writes lamp_tone.wav + lamp_tone.vtt into Resources/LivingRoom/CardMedia/audio/; outside Resources so
       - Scripts/  -- The LivingRoom app's own code, assembly TileStories.LivingRoom
-        - TileStories.LivingRoom.asmdef  -- the app assembly: references the framework runtime, never the reverse
+        - TileStories.LivingRoom.asmdef  -- the app assembly: references Card, Data and Services (the assemblies it extends), never the reverse
         - LivingRoomBlocks.cs  -- the app's plug-in: registers size_comparison into BlockRegistry.Shared, FamiliarObjects into CardServices.Shared and
         - LivingRoomCardTexts.cs  -- The app's own visitor words, named not written: AppName ("Living Room"), TableResourcePath, Keys
         - FamiliarObjects.cs  -- the app's card service: IFamiliarObjects (TryGet an object by key) + FamiliarObject (size, its NameKey into the app's card texts, Round -- the coin)
@@ -192,8 +222,8 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
         - TileRow.cs  -- TileRule (v6's azulejo in a 24-unit square as cubic paths: ground 0.16, four corner quarter discs r7 0.55, four petals, the dot r1.7 in the paper; CountFor, Place with the Reveal's squeeze) / TileRowOptions / TileRowPainter (Painter2D, crisp at any scale, Offset for Drift)
         - Tone.cs  -- ToneShape (Radial / Edge) / ToneOptions (anchor, reach, stops, colour, strength) / ToneRule (Distance, StopAlpha, PageAlpha, Drawn = the page's gamma darkening in linear light, NeededAlpha for a ratio, StrengthFor capped at a full peak) / TonePainter (a vertex-tinted grid: an exact soft gradient, no texture)
         - Wave.cs  -- WaveRule (v6's one path, S handles reflected, stretched and risen from the foot) / WaveOptions / WavePainter
-      - Runtime/  -- assembly TileStories.Services (references nothing of the project): the non-visual services; Ui/ and Words/ join TileStories by .asmref
-        - TileStories.Services.asmdef  -- the Services assembly: references nothing of the project; TileStories, the Editor and the tests reference it
+      - Runtime/  -- assembly TileStories.Services (references nothing of the project): the non-visual services and the words; Ui/ is its own assembly
+        - TileStories.Services.asmdef  -- the Services assembly (L1): references nothing of the project; every assembly above references it
         - Audio/  -- the audio seam: the output port and its Unity output, the route watcher, and the pure audio rules (interruption, speed, time, VTT)
           - AudioInterruptionRule.cs  -- pure: what OnApplicationPause and a lost output route (Bluetooth disconnect) do to a playing clip -- pause on interruption, resume only on the
           - AudioSpeedRule.cs  -- pure: OptionsOf(speeds) -- the speed chip's list (default / wide), the next speed a tap cycles to
@@ -236,8 +266,9 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
         - Speech/  -- speech input seams: ITranscriber and the voice search state machine
           - ITranscriber.cs  -- the speech-to-text seam
           - VoiceStateMachine.cs  -- idle/listening/processing states and their transitions
-        - Ui/  -- the UI shared by every domain (joins TileStories by .asmref until its own assembly): the theme and the panel kit
-          - Services.Runtime.Ui.asmref  -- joins this folder to TileStories (by GUID)
+        - Ui/  -- assembly TileStories.Services.Ui (L2, namespace TileStories.Services): the UI shared by every domain, the theme and the panel kit
+          - TileStories.Services.Ui.asmdef  -- the shared UI's assembly: references Services, LookKit and TextMesh Pro
+          - AssemblyInfo.cs  -- InternalsVisibleTo the three test assemblies
           - Shared/  -- the panel kit both UI systems use: PanelSettings, safe area, screen hit test, accessibility helpers, sprite and font key libraries
             - FontKeyLibrary.cs  -- CopyFrom
             - PanelSettings.asset  -- the one runtime panel; 390x844 reference resolution; themeUss = Theme/TileStoriesTheme.tss
@@ -259,14 +290,14 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
               - Theme.default.uss  -- GENERATED by ThemeUssGenerator from Theme.default.asset, committed (never edited by hand; ThemeUssStaleTests): one rule per mode on
         - Web/  -- UrlOpener: the app's URL opener
           - UrlOpener.cs  -- IUrlOpener (Open(url)) + ApplicationUrlOpener (Application.OpenURL); the seam PoiCardSheetView.OpenUrl calls through, so a test can see the call
-        - Words/  -- the framework's card words: CardStrings, its table and sources, the glossary markup (joins TileStories by .asmref: they name CardConfigData records)
-          - Services.Runtime.Words.asmref  -- joins this folder to TileStories (by GUID)
+        - Words/  -- the framework's card words: CardStrings, its table and sources, and the word records every localized field uses
           - CardLanguageRule.cs  -- Pure: which language a card speaks -- Choices (the wall's Languages, blanks and repeats dropped), Fallback (the wall's FIRST language), Shown
           - CardStrings.asset  -- The framework CardStringTable (en + pt): close, fun_fact_label/hint, status_heading/unknown_mark/unknown/percent, sources_heading/verified/draft
           - CardStrings.cs  -- Pure: the card's UI texts
           - CardStringSources.cs  -- The visitor words an APP adds: one CardStringTable per app under the app's name
           - CardStringTable.cs  -- the framework's default wording of every card UI text: one row per key, a text per language and a where-note
-          - GlossaryMarkup.cs  -- pure: splits a card text into paragraphs and [[term]] / [[shown|term]] glossary runs
+          - CardStringEntry.cs  -- the record of one card UI text in every language it is written in, by its framework key (CardSettings.wall_card_strings, CardStringTable)
+          - LocalizedEntry.cs  -- the record of one language's text of a localized field (lang + value): every localized field of the wall's data
       - Editor/  -- Editor tools of the shared services (TileStories.Editor by .asmref): the DevLog menu, fonts, media, theme
         - Services.Editor.asmref  -- joins this folder to TileStories.Editor (by GUID)
         - DevLogMenu.cs  -- sets DevLog.Enabled, remembered in EditorPrefs "TileStories.DetailLogDomains", re-applied after every domain reload ([InitializeOnLoad])
@@ -289,7 +320,6 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - CardMediaLibraryTests.cs  -- CardMediaLibrary in memory
           - CardStringsTests.cs  -- the app layer: wall > app > framework in one language, the visitor's language at every layer before any fallback wording, an app table never hides a
           - DevLogTests.cs  -- a domain that is off writes nothing (other domains on included), a ticked one writes exactly its line with no stack trace, every domain has its own
-          - GlossaryMarkupTests.cs  -- glossary lookup by language
           - LookKitRulesTests.cs  -- Tier 0 of the Look Kit: the Fade ramp, the tile path (v6's parts and petals, inside its square, the squeeze about the centre line), the Wave (S handles), the Mosaic period, the Reveal (progress by the row's place, the tiles in order -- half of them half way --, both ways, Once, the overshoot, Reduce Motion), the Drift loop; the Tone (the prototype's gradient drawn as dark as the page, the grow, NeededAlpha / StrengthFor, Tone Spread's range), LineWords, PictureLuminance; the kit references nothing of the project and names no card type
           - PanelSettingsTests.cs  -- assorted contracts
           - SafeAreaHelperTests.cs  -- assorted contracts
@@ -310,10 +340,11 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - ThemeTypeTests.cs  -- The faces end to end on the REAL LivingRoomScene: every shown text of every UIDocument (card at Full, search, zoom) draws the body face, exactly the display roles the display face, and each hero word's halo copy the halo twin of its word's face (the theme's --ts-font-*-halo)
           - TypefaceMeasureTests.cs  -- Measuring instrument of a TYPE change, gated by TestEvidence/Typeface/MEASURING (its word = the phase, before / after): the P4.1 gallery renders + a
     - Wall/  -- the painted wall in AR: config, session, tracking, markers, selection, the zoom
-      - Runtime/  -- assembly TileStories (the runtime asmdef and its AssemblyInfo live here until M0c splits the domains)
-        - TileStories.asmdef  -- runtime assembly; refs Unity.InputSystem, Immersal.Core, Unity.TextMeshPro
+      - Runtime/  -- assembly TileStories.Wall (L4, namespace TileStories.Wall)
+        - TileStories.Wall.asmdef  -- the wall's assembly: references Data, Services, Services.Ui, Unity.InputSystem, Immersal.Core, Unity.TextMeshPro
         - AssemblyInfo.cs  -- InternalsVisibleTo so test assemblies can reach internals
-        - Data/  -- the wall's config records: WallConfigData (the root) and the marker system's enums and flags
+        - Data/  -- assembly TileStories.Data (L3, namespace TileStories.Data): the wall's config records, WallConfigData (the root) and the marker system's enums and flags; Find's and the card's Data/ join it by .asmref
+          - TileStories.Data.asmdef  -- the records' assembly: references Services only (DataInertTests)
           - MarkerEffectFlags.cs  -- the six selectable effects as bitflags, plus MarkerEffectNames (display names shared by the editor and the preview grid)
           - MarkerOutlineMode.cs  -- enum for whether and how the status contour ring renders (Uniform, SameHue, PerType, None; P5: Gold renamed to Uniform, PerType added)
           - MarkerShape.cs  -- enum of symbol silhouettes (circle, rounded square, hexagon, diamond, star, none)
@@ -372,17 +403,22 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - SelectionEventBus.cs  -- the one selection state: Select (re-selecting clears, decided before any listener), Clear, SelectCluster, CurrentPoiId, ResetState, ResetStaticState (StaticState); events
           - SelectionHighlightController.cs  -- the ONLY writer of the selection alpha channel: selected id (bus) + result set (SetResultSet) through SelectionAlphaRule, settings read live from the
           - ZoomOnSelectController.cs  -- zoom-on-select: counts the visible markers within Crowd Radius of the tapped one at their true places (CountNeighbours, independent of LOD), a
-        - Session/  -- WallSession (loads, localises and spawns a wall) and its config loader
+        - Session/  -- WallSession (loads, localises and spawns a wall, raises its lifecycle events), its dev hook and its config loader
           - WallConfigLoader.cs  -- reads config.json from StreamingAssets and deserializes it
-          - WallSession.cs  -- boots one wall: load config, wait for tracking, spawn markers, expose settings to LOD/zoom
-        - Tracking/  -- localisation (IWallTracker, Immersal), the AR wall surface and the AR zoom (controller, gestures, math, state)
+          - WallSession.cs  -- boots one wall: load config, wait for tracking, spawn markers, apply live marker edits, expose settings to LOD/zoom; raises MarkersChanged / Spawned / MarkerLookChanged / EffectLookChanged; the running markers are the wall's own or a dev demo's (RebuildRunningMarkers)
+          - IWallDemoStages.cs  -- the wall's dev hook: the developer-only demo stages (Rebuild -> the demo's markers or null, AnyOn, PausesLod), filled through WallSession.DemoStagesFactory by DevTools; none in a release build
+        - Tracking/  -- localisation (IWallTracker, Immersal, the Editor's mock tracker), the AR wall surface and the AR zoom (controller, gestures, math, state)
           - ARZoomController.cs  -- applies zoom to the camera FOV; the only writer of zoom state; reads WallSession.ZoomSettings every frame
           - ARZoomGestureInput.cs  -- reads touch input and calls the controller; a finger that STARTED on the screen UI (ScreenUIHit, judged once per touch id) is the UI's: never a
           - ARZoomMath.cs  -- pure pinch, double-tap and step-cycle math; AnimatedZoom eases over exactly Transition (s), frame-rate independent
           - ARZoomState.cs  -- current zoom factor and the effective-distance rule it implies
           - ImmersalWallTracker.cs  -- real implementation wrapping the Immersal Localizer
+          - IArWall.cs  -- the wall an AR placement stands on: localised, its frame, the viewer in it, a marker's size; WallArSurface in the wall scene, ManualArWall in the gallery and tests
           - IWallTracker.cs  -- the tracking seam: OnWallLocalised(Pose)
           - WallArSurface.cs  -- The wall scene's IArWall: WallSession.MarkerSpawnRoot as the frame, the session's IWallTracker for localised / lost, Camera.main as the viewer
+          - MockLocalizationProvider.cs  -- the Editor's IWallTracker in the LivingRoom scene (a built scene holds it, so it is runtime): fires localised immediately, drives Camera.main through DevCameraInput for WASD / mouse look / roll
+          - EditorCameraLook.cs  -- pure yaw/pitch math for the mock camera; no scene needed
+          - DevCameraInput.cs  -- shared free-fly input reader (WASD/RMB-drag/Alt+LMB-drag/arrows/scroll), gated on the mouse being over the Game view; the mock tracker and both demo-grid cameras use it
         - Zoom/  -- the zoom's on-screen controls
           - Screen/  -- the zoom buttons: UI Toolkit view, its .uxml and .uss
             - ZoomControlView.cs  -- zoom in/out/reset buttons routed to ARZoomController; mounts into its UIDocument on Start and shows only while Enable Zoom and Show On-Screen Buttons
@@ -456,7 +492,7 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - OrientationLiveUpdateTests.cs  -- live orientation changes on a RUNNING wall: real rotations of real markers and a real cluster after real frames
           - OrientationWallSessionIntegrationTests.cs  -- real WallSession.SpawnPOIs orientation wiring + hierarchy override + real-marker occlusion check
           - OutlinePreviewRenderTests.cs  -- P5. Real WallSession + real prefab + real shipped config: the outline demo grid's cell count/naming
-      - Dev/  -- the wall's dev code and galleries (TileStories.DevTools by .asmref): marker, cluster and orientation harnesses and scenes
+      - Dev/  -- the wall's dev code and galleries (TileStories.DevTools by .asmref): the demo stages and preview grids (WallDemoHost), marker, cluster and orientation harnesses and scenes
         - Wall.Dev.asmref  -- joins this folder to TileStories.DevTools (by GUID)
         - ClusterGalleryDefinitions.cs  -- data list of cluster member-count and category mixes
         - ClusterGalleryHarness.cs  -- spawns cluster variants
@@ -465,19 +501,16 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
         - MarkerGalleryHarness.cs  -- spawns that list into the gallery scene, no AR or config
         - OrientationGalleryDefinitions.cs  -- data list of the 11 orientation gallery entries
         - OrientationGalleryHarness.cs  -- orbit/pitch/roll camera rig + SpawnEntry (shared by the visual harness and OrientationGalleryTests)
-        - NamedByRuntime/  -- dev code the runtime or the LivingRoom scene names (demo field, displacement demo, previews, the editor mock): joins TileStories by .asmref until M0c's dev hook
-          - Wall.Dev.NamedByRuntime.asmref  -- joins this folder to TileStories (by GUID)
-          - DemoFieldLayout.cs  -- pure placement of the dev-only LOD demo field: which generated markers exist, at which level and category, and where
-          - DemoFieldSpawner.cs  -- spawns the layout as real POI_Marker instances at a given pose in the wall's own space (no separate camera: LOD needs the real one); IsAllowed /
-          - DemoFieldStage.cs  -- Plain C#: where a real-camera demo stands
-          - DisplacementDemoLayout.cs  -- on a flat demo wall, members on a golden-angle spiral, each with an optional faded reference copy (side_by_side / overlay / off)
-          - DisplacementDemoSpawner.cs  -- reference copies do not (never move); IsAllowed / ShouldSpawn (the LOD demo field wins) / PausesLod
-          - EditorCameraLook.cs  -- pure yaw/pitch math for the mock camera; no scene needed
-          - EffectsPreviewFocus.cs  -- lives on the grid root: owns the dedicated grid camera (main camera FOV/target, depth +100, neutral clear), copies the main camera rotation each
-          - EffectsPreviewSpawner.cs  -- dev-only "Add effects demo grid" (effect_defaults.preview): 3 stacked blocks -- quick row (No effect/Pulse/Spin Ring), combo row
-          - MockLocalizationProvider.cs  -- Tier A editor mock: fires localised immediately, drives Camera.main via the shared DevCameraInput reader (DevTools/NamedByRuntime) for WASD/mouse look/roll; held in TileStories because LivingRoomScene holds the component
-          - OutlinePreviewFocus.cs  -- Same shape as EffectsPreviewFocus (dolly zoom/pan included), for the outline grid's own camera
-          - OutlinePreviewSpawner.cs  -- P5. Dev-only "Add outline demo grid" (outline_preview): one no-outline control cell + one cell per outline level
+        - WallDemoHost.cs  -- the wall's dev demos on the session's object: the three demo stages (IWallDemoStages: LOD field, displacement, search) and the two preview grids (on Spawned / MarkerLookChanged / EffectLookChanged), the live demo appliers, the search demo's vocabulary for FindHost
+        - DemoFieldLayout.cs  -- pure placement of the dev-only LOD demo field: which generated markers exist, at which level and category, and where
+        - DemoFieldSpawner.cs  -- spawns the layout as real POI_Marker instances at a given pose in the wall's own space (no separate camera: LOD needs the real one); IsAllowed /
+        - DemoFieldStage.cs  -- Plain C#: where a real-camera demo stands
+        - DisplacementDemoLayout.cs  -- on a flat demo wall, members on a golden-angle spiral, each with an optional faded reference copy (side_by_side / overlay / off)
+        - DisplacementDemoSpawner.cs  -- reference copies do not (never move); IsAllowed / ShouldSpawn (the LOD demo field wins) / PausesLod
+        - EffectsPreviewFocus.cs  -- lives on the grid root: owns the dedicated grid camera (main camera FOV/target, depth +100, neutral clear), copies the main camera rotation each
+        - EffectsPreviewSpawner.cs  -- dev-only "Add effects demo grid" (effect_defaults.preview): 3 stacked blocks -- quick row (No effect/Pulse/Spin Ring), combo row
+        - OutlinePreviewFocus.cs  -- Same shape as EffectsPreviewFocus (dolly zoom/pan included), for the outline grid's own camera
+        - OutlinePreviewSpawner.cs  -- P5. Dev-only "Add outline demo grid" (outline_preview): one no-outline control cell + one cell per outline level
         - ClusterGallery/  -- ClusterGalleryScene.unity: the Phase A cluster gallery
           - ClusterGalleryScene.unity  -- grid of cluster-aggregate variants
         - MarkerGallery/  -- MarkerGalleryScene.unity: the Phase A marker gallery, its backdrop and a reference screenshot
@@ -487,9 +520,12 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
         - OrientationGallery/  -- OrientationGalleryScene.unity: the Phase A orientation gallery
           - OrientationGalleryScene.unity  -- rotatable camera rig (orbit/pitch/roll) for hand-testing every Vertical Alignment / Facing Options combination live; drives
     - Find/  -- the one finder: the search index, query state, filter, results and the minimap
-      - Runtime/  -- Find's runtime (joins TileStories by .asmref until its own assembly)
-        - Find.Runtime.asmref  -- joins this folder to TileStories (by GUID)
-        - Data/  -- the finder's config records: SelectFilterSearchSettings and SynonymGroup
+      - Runtime/  -- assembly TileStories.Find (L7, namespace TileStories.Find)
+        - TileStories.Find.asmdef  -- the finder's assembly: references Wall, Data, Services, Services.Ui
+        - AssemblyInfo.cs  -- InternalsVisibleTo the three test assemblies
+        - Data/  -- the finder's config records (TileStories.Data by .asmref): SelectFilterSearchSettings, the query options and SynonymGroup
+          - Find.Runtime.Data.asmref  -- joins this folder to TileStories.Data (by GUID)
+          - SearchOptions.cs  -- SearchMatchMode (All / Any), SearchPrefixScope and SearchOptions (how one query runs; SelectFilterSearchOptions.ToSearchOptions builds it)
           - SelectFilterSearchSettings.cs  -- SearchSettings, FilterSettings, ResultsSettings, MinimapSettings, VoiceSettings, each field's limits; SelectFilterSearchOptions = every option string
           - SynonymGroup.cs  -- one synonym group (word + synonyms, all equal members; no key: nothing points at a group), stored in WallConfigData.synonym_groups
         - Rules/  -- pure: the tokenizer, text distance, facets, the search panels, view modes and the minimap layout
@@ -502,7 +538,8 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
         - Index/  -- POISearchIndex and its tokenizer: the searchable text of every POI
           - POISearchIndex.cs  -- inverted index token -> (POI, rank, source); Build indexes exactly SearchKeywordSources.Collect per POI
           - SearchKeywordSources.cs  -- each with source, rank and origin; used by POISearchIndex.Build and the Editor's "Found by"
-        - Query/  -- the live search state: recent and suggested searches, and the result set coordinator the wall reads
+        - Query/  -- the live search state: Find's host on the wall, recent and suggested searches, and the result set coordinator
+          - FindHost.cs  -- Find's host on the wall session's object (FindHost.Of): the searchable set and the search index over the running markers, rebuilt on WallSession.MarkersChanged (+ AddingVocabulary), SearchDataChanged, the live ApplySearchSettings
           - RecentSearchesManager.cs  -- persists and replays recent queries, in the device's store (DeviceStateStore), never PlayerPrefs itself
           - ResultSetCoordinator.cs  -- pure: Compute(index, pois, query, facets, settings) -> ResultSetState (active, ranked results, ids, no-results message, relax suggestion) -- the ONE
           - SuggestedSearchesManager.cs  -- derives suggestions from the live POI set so they never go stale
@@ -516,8 +553,9 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - Search/  -- the search overlay, its host and SearchUI.uss, the view mode control, voice search and its indicator
             - SearchOverlayView.cs  -- plain C# view: the search bar (field with placeholder, Mic, Filters (n), Map), suggestions under an empty field, the listen bar; dynamic = scheduler
             - SearchUI.uss  -- replaced the six unused per-view .uxml/.uss files
-            - SearchUIHost.cs  -- builds the six views into its own UIDocument, rebuilds them on WallSession.SearchDataChanged, applies ResultSetCoordinator / SearchPanelsRule, pushes
+            - SearchUIHost.cs  -- builds the six views into its own UIDocument, rebuilds them on FindHost.SearchDataChanged, applies ResultSetCoordinator
             - TranscriberFactory.cs  -- the Editor gets DebugTranscriber, a device none (no fake mic) until a real backend is added
+            - DebugTranscriber.cs  -- the Editor's voice backend (TranscriberFactory picks it in the Editor): fakes transcription without a device; hears EditorPhrase
             - ViewModeControl.cs  -- plain C# view: List | Map | Highlight segments; the start view from default_view or (remember_last_view) PlayerPrefs; Map only with a minimap
             - VoiceActivityIndicatorView.cs  -- the listening indicator bar
             - VoiceSearchController.cs  -- plain C#: listen once, hand the transcript to the typed-query path; IsAvailable needs a backend
@@ -535,18 +573,17 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - SearchDemoTests.cs  -- on the running index and through the UI, each demo control ([CoversField] search_demo.*), filters on the demo (category chip, Material field chip)
           - SearchSceneTests.cs  -- selection x filter, every setting pushed live, minimap, voice, recent -> suggestion, contrast + tap targets
           - SearchSettingsFieldTests.cs  -- CoversFieldAttribute, and CoverageGuard_EveryFieldHasARealTest (reflection: a field no test names fails)
-      - Dev/  -- the finder's dev code (TileStories.DevTools by .asmref): the search demo check
+      - Dev/  -- the finder's dev code (TileStories.DevTools by .asmref): the search demo (layout, spawner) and its check
         - Find.Dev.asmref  -- joins this folder to TileStories.DevTools (by GUID)
         - SearchDemoCheck.cs  -- for the Live Search Readout and the tests
-        - NamedByRuntime/  -- dev code the runtime names (the search demo, DebugTranscriber): joins TileStories by .asmref until M0c's dev hook
-          - Find.Dev.NamedByRuntime.asmref  -- joins this folder to TileStories (by GUID)
-          - DebugTranscriber.cs  -- editor stand-in that fakes transcription without a device; hears EditorPhrase
-          - SearchDemoLayout.cs  -- ); DemoSynonymGroup / DemoMaterialField / AddDemoVocabulary
-          - SearchDemoSpawner.cs  -- IsAllowed / ShouldSpawn (the LOD field and the displacement demo win) / PausesLod
+        - SearchDemoLayout.cs  -- ); DemoSynonymGroup / DemoMaterialField / AddDemoVocabulary
+        - SearchDemoSpawner.cs  -- IsAllowed / ShouldSpawn (the LOD field and the displacement demo win) / PausesLod
     - Card/  -- the card: sheet, blocks, elements, navigation, media viewers, audio, video, preview, AR placement
-      - Runtime/  -- the card's runtime (joins TileStories by .asmref until its own assembly)
-        - Card.Runtime.asmref  -- joins this folder to TileStories (by GUID)
-        - Data/  -- the card's config records: CardConfigData and ElementOptions
+      - Runtime/  -- assembly TileStories.Card (L8, namespace TileStories.Card)
+        - TileStories.Card.asmdef  -- the card's assembly: references Find, Wall, Data, Services, Services.Ui, LookKit, Unity.InputSystem
+        - AssemblyInfo.cs  -- InternalsVisibleTo the three test assemblies
+        - Data/  -- the card's config records (TileStories.Data by .asmref): CardConfigData and ElementOptions
+          - Card.Runtime.Data.asmref  -- joins this folder to TileStories.Data (by GUID)
           - CardConfigData.cs  -- CardSettings (+ components: CardComponentSettings, the shared components' wall defaults -- the Open Row's emphasis, the Page Chrome's breadcrumb and Previous / Next switches; + block_templates: BlockTemplateData, the wall's block templates -- key, name, a content-free block); POICardData.last_block_number (the card's block-key memory); CardSectionSettings (card_settings.sections, v6's Sections), container.blocks (Open / Cards), a Bar Groups row's section_style; CardLocateSettings (card_settings.locate: the Locate Button's Style, Colour, Size, Float)
           - ElementOptions.cs  -- every shared option string + Editor labels: preview modes, preview taps and entries, motions, strengths, taps, ref scopes, components, Open Row emphases; OneOf
         - Rules/  -- pure card rules, one sub-folder per feature
@@ -579,6 +616,7 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
             - WebLinkRule.cs  -- Pure: IsOpenable -- a web link a Directions button may hand to IUrlOpener
             - ZoomPanRule.cs  -- Pure: ZoomPan (scale + offset); fit whole at 1, 1..MaxScale, zoom about a point, pan without empty edges, a fitting side centred
           - Elements/  -- pure element rules of the composed blocks
+            - GlossaryMarkup.cs  -- pure: splits a card text into paragraphs and [[term]] / [[shown|term]] glossary runs
             - DropCapRule.cs  -- Split: the words of N lines beside a drop cap and the rest under it (greedy, by a measure; a glossary mark one word); Words
             - ElementMediaRule.cs  -- a media frame's shape: FrameAspect (the picture's own proportion, 4:5 to 2:1), PairAspect 4:3, CarouselAspect 3:2, ArchRadius (a half circle as wide as the frame)
             - ElementMotionRule.cs  -- the motion maths: EffectOf (Auto = the element's own), ReducedOf (Reduce Motion: every effect still), Entered (the 92 % enter line), StaggerDelay, RevealProgress / EnterPose (reveal, slide in), ParallaxOffset, ZoomScale, PanOffset, Mover (the one row that moves by itself)
@@ -622,6 +660,7 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
             - PanoramaViewRule.cs  -- pure: panorama_360's yaw/pitch/FOV drag (panel y down: the scene follows the finger) and pinch, DegreesPerUnit and VerticalFov
             - TurntableRule.cs  -- pure: model_3d's drag (yaw wraps, pitch clamped) / pinch (zoom clamped) / Idle (auto-spin resumes only after AutoSpinResumeAfter with no touch)
           - Sheet/  -- pure sheet, hero and gesture rules
+            - CardDemoRule.cs  -- Pure: the developer-only demo card -- IsAllowed (Editor or a development build, never release), PoiToOpen, StopOf, Request
             - CardTapRule.cs  -- vs a drag, and when a tap closes the card (on nothing, setting on, card open)
             - HeroActionsRule.cs  -- Pure: Of(entries) -> the hero's Primary (the first footer Actions block) and Listen (the first pinned-top audio guide, else the first audio guide)
             - HeroMotionRule.cs  -- Pure: hero_motion (pan / zoom / none) -- Phase (26 s there and back, eased), PanOffset, Scale, Parallax (0.45), TextRise / TextOpacity (the words whole at rest at every stop; only the scroll fades them, over the way it carries them to the chrome's foot, MinFadeSpan at least); Reduce Motion
@@ -636,7 +675,7 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
             - ChapterRule.cs  -- pure: the chapter rows a view shows (a label, a readable time inside the clip, time order, a repeated time kept once) and the chapter of a time
         - ArPlacement/  -- the card's AR placement owner: ONE model in the world at a time
           - ArPlacementService.cs  -- the ONE ICardArPlacement: plain C#; instantiates the model under the wall's frame, a second placement replaces the first, Remove destroys it and
-          - ICardArPlacement.cs  -- the block-facing contract (CanPlace, IsPlaced(poi, block), Place(ArPlacementRequest), Remove, Changed), ArPlacementRequest, and IArWall
+          - ICardArPlacement.cs  -- the block-facing contract (CanPlace, IsPlaced(poi, block), Place(ArPlacementRequest), Remove, Changed) and ArPlacementRequest; the wall it stands on is the Wall's IArWall
           - Screen/  -- the AR placement's screen controls
             - PlacedModelChipView.cs  -- The placed-model chip in the card's floating slot, mirroring the mini-player: no placement state, draws the ONE ICardArPlacement through
         - Audio/  -- the card audio service and the clip length reader
@@ -803,7 +842,8 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - TileStories/  -- PanoramaUnlit.mat (CardPreviewStage) and the card light's materials
             - PanoramaUnlit.mat  -- The URP Unlit material CardPreviewStage copies per panorama handle (a Resources asset, so the shader is not stripped from a build).
             - Card/  -- SectionGlass.mat, RimSweep.mat: the base materials of the card's moving light
-        - Sheet/  -- the card's sheet: tap-outside dismissal; Screen/ holds the sheet, host and chrome
+        - Sheet/  -- the card's host on the wall and the sheet: tap-outside dismissal; Screen/ holds the sheet, host and chrome
+          - CardHost.cs  -- the card's host on the wall session's object (CardHost.Of): CardSettings, CardSettingsChanged, the live ApplyCardSettings (the wall's card settings and every running POI's card)
           - TapOutsideDismissal.cs  -- or any other tap / selection change cancels it
           - Screen/  -- the sheet, host, chrome, block stack and the card .uss (PoiCard, CardTokens, CardParts)
             - BlockFrame.cs  -- the universal block frame: Build adds the rim band + the outer-only shadow parts to a slot, Apply frames a scroll slot with its emphasis
@@ -829,7 +869,8 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
             - IBlockView.cs  -- IBlockView + BlockBindContext + IBlockHost (FullHeight: what a preview's cap is a share of) + ITakeoverPage (Turn, WhenPageLeaves) + the TakeoverPageDrawer delegate it is handed (a block never names the TakeoverView, R15.2)
             - OpenSectionView.cs  -- One OPEN section's parts over the Look Kit: the Divider (hairline / ornament / azulejo tiles / mosaic or image strip), the Start (a tile row with rounded top corners, a wave), its tinted ground (a Fade of v6's sRGB mix, SectionStyleRule.Tint), the eyebrow (28 x 3 rule + the group's name in its -text colour); Scrolled(progress) turns the Start's tiles in order with the row's place (Replay Every Pass both ways / Once), Drift = the same then the divider sliding (the Start rests), Reduce Motion still and whole; repaints on a mode switch
             - PoiCard.uss  -- The card CONTAINER only (6C split): layer, sheet, grabber, close X, header slot (collapsed look), stack, block slot + heading + gap, footer; written; the Locate Button's clear touch target, its parts (pin, shadow, glass, ping) and its chip (capsule, folded, no-room), its hidden slide; the button's own layer (poi-card-locate, the card layer's whole area) and its Reduce Motion class
-            - PoiCardHost.cs  -- selection bus -> BlockStackBuilder -> the sheet; closes through the bus
+            - PoiCardHost.cs  -- selection bus -> BlockStackBuilder -> the sheet; closes through the bus; reads FindHost / CardHost; the card's dev hook (DemoFactory -> ICardDemo)
+            - ICardDemo.cs  -- the card's dev hook: the developer-only demo card (Forget, Apply), filled through PoiCardHost.DemoFactory by DevTools; none in a release build
             - PoiCardSheetView.cs  -- Plain C#: the card's bottom sheet, a WIRING class: builds the layer, the grabber, the bar with the centred title, the chrome marks (the X at the left, settings at the right: each a touch-target button holding a 36 pt glass disc and a VectorGlyph, AddMark; CloseGlyph / SettingsGlyph), the ChromeBand behind the chrome row after the hero (dense glass, a hairline at its foot), and wires the stack, slots, chrome, overlay and full view; tells the Navigation Bar when it lies on the hero and lifts the hero's words over a bottom bar; the Top Band's Fade (TopFade, the Look Kit's Fade: solid through the chrome row, a short fade under it); the Locate Button (Locate, its layer right after the sheet; PlaceLocate: over the bar or a footer, the pin's halo while it lies on the hero's picture, the chip only clear of the hero words' ink) and the stack's FootInset (a bottom bar's band)
             - SectionOpenerView.cs  -- the Section Opener: the family's FILLED pill (icon, name in the display face, meta "4 blocks - 9 min") + a full-width line in its colour; with no words (tabs) the line alone (LineOnlyClass), painted
             - SectionSheets.cs  -- the card's chapters in the scroll: Cards -- SectionSheetRule's runs of one family, each WRAPPED in one pooled glass sheet with its living-glass layer (CardLight); Open (the default) -- runs of one Navigation Bar GROUP, each sheet drawing its OpenSectionView (SectionStyleRule: the card's Sections, the group's Section Style); OnScrolled: the glass only near the view, each open section's Start row's Reveal progress (from clearing the stack's FootInset -- a bottom bar -- to a third up the view)
@@ -876,6 +917,7 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - CardConfigRoundTripTests.cs  -- every card field survives a JSON round trip (reflection); an old config loads on section 3's defaults; an old config naming the retired navigation elements loads on the Navigation Bar default, its retired keys never written again
           - CardContextBuilderTests.cs  -- CardContextBuilder on the real LivingRoom wall: Languages, NeedsMediaSource, Build
           - CardDemoRuleTests.cs  -- IsAllowed (Editor / development yes, release no), off by default (schema and both shipped configs), PoiToOpen for every missing piece, StopOf
+          - GlossaryMarkupTests.cs  -- glossary lookup by language
           - CardFullViewOpenerTests.cs  -- CardFullViewOpener on a REAL sheet with The Lamp, no panel -- the edges the sheet-level full view tests do not reach: a same-point rebind that
           - CardGlyphAndReadingRulesTests.cs  -- SwipeGrabRule (slop + clearly sideways), every CardIcons vector shape inside the unit square
           - CardLayoutRuleTests.cs  -- Tier 0 on the shipped wall: the layout defaults, tabs only where sections switch (Lamp yes, Military / Religious scroll), the accordion's rows = the
@@ -1032,18 +1074,15 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
         - CardNavGalleryHarness.cs  -- Phase A harness (Card/Dev/CardNavGallery): shows one CardNavGalleryDefinitions entry at Full on the CardGalleryHarness beside it, in its case's language
         - ManualPreviewStage.cs  -- A fake IPreviewStage that never touches the scene: loads (and fails) synchronously, counts loads/failures/alive handles; what CardPreviewServiceTests
         - ManualVideoOutput.cs  -- An IVideoOutput that decodes nothing and whose time moves only when told (Advance): no frame until time first moves after Play (the poster shows), a
-        - NamedByRuntime/  -- dev code PoiCardHost names (the demo card): joins TileStories by .asmref until M0c's dev hook
-          - Card.Dev.NamedByRuntime.asmref  -- joins this folder to TileStories (by GUID)
-          - CardDemoOpener.cs  -- Plain C#: the developer-only demo card (CardDemoRule) -- acts only when the request (point + stop) changes, selects the point through the bus or
-          - CardDemoRule.cs  -- Pure: the developer-only demo card -- IsAllowed (Editor or a development build, never release), PoiToOpen
+        - CardDemoOpener.cs  -- Plain C#: the developer-only demo card (ICardDemo, CardDemoRule) -- acts only when the request (point + stop) changes, selects the point through the bus or shows it again, then sets the stop
         - CardGallery/  -- CardGalleryScene.unity: the Phase A card gallery (CardGalleryTests load it)
           - CardGalleryScene.unity  -- CardGalleryTests load it; the harness carries the same blockStyles list as the wall's PoiCardHost
         - CardNavGallery/  -- CardNavGalleryScene.unity: the Phase A navigation gallery
           - CardNavGalleryScene.unity  -- Phase A of the navigation elements: the card gallery scene's camera + UIDocument + CardGalleryHarness (stepsBlockEntries off, the same blockStyles) +
         - GalleryVideo/  -- gallery_short.mp4 (12 s) and gallery_long.mp4 (95 s): 160x90, 10 fps, silent, written by CardGalleryVideoGenerator
     - AppShell/  -- the composition root: what names every owner
-      - Runtime/  -- StaticState: every mutable runtime static's reset (joins TileStories by .asmref)
-        - AppShell.Runtime.asmref  -- joins this folder to TileStories (by GUID)
+      - Runtime/  -- assembly TileStories.AppShell (L15, namespace TileStories.AppShell): StaticState, every mutable runtime static's reset
+        - TileStories.AppShell.asmdef  -- the composition root's assembly: references every runtime assembly
         - StaticState.cs  -- the runtime's mutable statics: Entries (each owner, the members it resets, its reset) and ResetAll() back to a fresh domain; call with no wall scene loaded (nothing in the app calls it yet)
       - Editor/  -- the app's build checks (TileStories.Editor by .asmref)
         - AppShell.Editor.asmref  -- joins this folder to TileStories.Editor (by GUID)
@@ -1058,7 +1097,7 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - DevFeatureBuildGuardTests.cs  -- the dev-only switch build guard: reported in development builds with the how-to text, ignored in release builds
     - PoiEditor/  -- the POI Editor: the Editor assembly's home
       - Editor/  -- assembly TileStories.Editor (never ships): the POI Editor window, one partial class across many files, and EditorPaths
-        - TileStories.Editor.asmdef  -- editor assembly; refs Unity.TextMeshPro
+        - TileStories.Editor.asmdef  -- editor assembly: references every runtime assembly, DevTools and Unity.TextMeshPro
         - AssemblyInfo.cs  -- InternalsVisibleTo for the editor test assemblies (TileStories.Editor.Tests and its Live one)
         - EditorPaths.cs  -- the Editor's table of asset paths beside FrameworkPaths: the Editor assembly's folders (Root, EditorRoots), the POI Editor's icons, its default wall
         - MarkerSymbolTexturePostprocessor.cs  -- forces correct import settings on marker symbol textures
@@ -1247,19 +1286,19 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - StoryEditorTabTests.cs  -- the story's Editor on the REAL window with real clicks, a real drag and real typing on The Painting's shipped story, each with Ctrl+Z: Page then Preview, P marks and Shows after reorder / delete / drag, Validated, duplicate / delete (ids never reused), the palette and a row born open, Look / Motion / Tap, the Motion table, Custom / linked / copy / broken / Unlink / Remove, both overrides, Reading Time, Card Components' Open Row, the texts' ASCII guard
           - TaxonomyRowIdentityTests.cs  -- NextFree never repeats a key; CountReferences per table; real "+ Add" / trash clicks give unused keys; real typing in the Category, Badge and Keyword
           - TaxonomyTableClickTests.cs  -- a stale per-POI key survives the real OnGUI; a real click at the left edge of a Category/Badge label/Outline label cell starts editing
-    - DevTools/  -- assembly TileStories.DevTools (Editor and development builds only): shared dev doubles; every domain's Dev/ joins it by .asmref
-      - TileStories.DevTools.asmdef  -- the DevTools assembly: define-constrained to UNITY_EDITOR || DEVELOPMENT_BUILD, not auto-referenced; references TileStories, Services, LookKit, Input System, Immersal, TextMeshPro
+    - DevTools/  -- assembly TileStories.DevTools (Editor and development builds only, namespace TileStories.DevTools): the dev hooks' registration and shared dev doubles; every domain's Dev/ joins it by .asmref
+      - TileStories.DevTools.asmdef  -- the DevTools assembly: define-constrained to UNITY_EDITOR || DEVELOPMENT_BUILD, not auto-referenced; references every runtime assembly, Input System, Immersal, TextMesh Pro
       - AssemblyInfo.cs  -- InternalsVisibleTo the three test assemblies (the gallery harnesses' internal seams)
+      - DevHooks.cs  -- fills the runtime's dev hooks at load (BeforeSceneLoad + every Editor script reload): WallSession.DemoStagesFactory -> WallDemoHost, PoiCardHost.DemoFactory -> CardDemoOpener
       - ManualArWall.cs  -- A stand-in IArWall for the gallery and tests: its own frame at the origin, IsLocalised settable (raises LocalisationChanged), an optional viewer, a
       - ManualAudioOutput.cs  -- A silent IAudioOutput whose clip time moves only when told: the Phase A gallery card's device, and what tests hand CardAudioService so audio time is
-      - NamedByRuntime/  -- dev camera and preview grid code the runtime names: joins TileStories by .asmref until M0c's dev hook
-        - DevTools.NamedByRuntime.asmref  -- joins this folder to TileStories (by GUID)
-        - DevCameraInput.cs  -- shared free-fly input reader (WASD/RMB-drag/Alt+LMB-drag/arrows/scroll), gated on the mouse being over the Game view; used by both demo-grid Focus
-        - DevPreviewCameraDolly.cs  -- shared "move closer to a marker" manual zoom/pan offset on top of a demo grid's own auto-fit framing, clamped and reset on rebuild; deliberately
-        - DevPreviewGridLayout.cs  -- Shared pure N-block grid layout maths (GridExtent/FitDistance/ChooseColumns/CellPositions; each block starts its own row) used by both
+      - DevPreviewCameraDolly.cs  -- shared "move closer to a marker" manual zoom/pan offset on top of a demo grid's own auto-fit framing, clamped and reset on rebuild; deliberately
+      - DevPreviewGridLayout.cs  -- Shared pure N-block grid layout maths (GridExtent/FitDistance/ChooseColumns/CellPositions; each block starts its own row) used by both
     - TestKit/  -- the test assemblies' homes: shared fixtures and the architecture guards
       - EditMode/  -- assembly TileStories.Editor.Tests: the shared EditMode fixtures and the source-scanning guards
-        - TileStories.Editor.Tests.asmdef  -- refs Unity.TextMeshPro added
+        - TileStories.Editor.Tests.asmdef  -- the EditMode tests: references every runtime assembly, the Editor, DevTools, the PlayMode tests, TextMesh Pro and Input System
+        - AssemblyLevelTests.cs  -- the assembly graph on the asmdef files: every runtime asmdef against the level table (only lower levels), no Framework asmdef names a wall, the runtime names no dev / Editor / test assembly, every .asmref feeds its folder kind's assembly; allow-list only shrinks
+        - DataInertTests.cs  -- TileStories.Data names only Services (compiled and asmdef), every Runtime/Data folder feeds it, every record holds plain values, enums and records; allow-list only shrinks
         - CardStringTableChecks.cs  -- AssertEveryKeyReadInSourceIsListed (the source scan, for any Keys class), FrameworkEntries / WallWording
         - FixedFrameForTheRunTests.cs  -- FixedFrameForTheRun pins EVERY open Game view, not only the first
         - FixtureTimes.cs  -- Pure: a run's result tree -> one row per fixture (tests, passed, failed, skipped, seconds), slowest first -> the CSV the tiers' RUN TIMES are read from
@@ -1281,10 +1320,11 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
         - TestRunReportTests.cs  -- The report on a recorded-format log (last run only, phases, between, context window, no RunStart = a sentence), the switch gates the file and a line
         - TextChecks.cs  -- PUBLIC helpers: EditorTextChecks.AssertAscii (labels / help / where-notes; proven to fail on an accent) and VisitorTextChecks.AssertValid / Problem
         - TextChecksTests.cs  -- AssertAscii / AssertValid on real and broken strings; EveryVisitorText_OfTheShippedLivingRoomCards_IsValid_InBothConfigCopies walks both config.json
-        - UiRenderTargetGuardTests.cs  -- _3.3 R15.2 on the source: the card's Blocks/ + Elements/ never name the sheet / host types, the screen PanelSettings or Screen.width / height; no UnityEngine.UI / TMPro in any Runtime/**/Screen/, Blocks/ or Elements/; no UIElements in any Runtime/**/World/; ONE allow-list with a reason per line (a stale line fails); planted violations proven red by file and rule
+        - RenderTargetGuardTests.cs  -- _3.3 R15.2 on the source of every domain: Runtime/Blocks + Runtime/Elements never name the sheet / host types, the screen PanelSettings or Screen.width / height; no UnityEngine.UI / TMPro in UI Toolkit folders; no UIElements in World/; allow-list only shrinks
+        - RulePurityTests.cs  -- every *Rule / *Rules / *Resolver / *Plan file of the runtime touches no MonoBehaviour, GameObject or UIElements; allow-list only shrinks
         - VisitorStateIsolationTests.cs  -- the run keeps the visitor's state in its own store; the source names PlayerPrefs only in the store and its own test (a scan proven on planted lines)
       - PlayMode/  -- assembly TileStories.Tests.Runtime: the shared PlayMode fixtures (TestPaths, TestEvidence, FixedFrameForTheRun, ReferenceCard)
-        - TileStories.Tests.asmdef  -- refs TileStories, nunit, UnityEngine.UI
+        - TileStories.Tests.asmdef  -- the PlayMode tests: references every runtime assembly, DevTools, nunit, UnityEngine.UI, Input System
         - BackgroundSafeInput.cs  -- Test helper: a copy of InputSystem.settings that keeps real devices working whichever application has the focus
         - CardTestInput.cs  -- Settle (wait out the sheet transition), blended text contrast, EffectiveBackground (composited), GroundOver (see-through layers over a backdrop in LINEAR light), IsShown, BackgroundPictureName; Wheel (6C); DragFrom; the floating chrome: PastTheHero / ReadPastTheHero, ReachableStack (where a finger lands), IntoReach / TapInReach (the one way to put a finger on the stack: to the reach's middle, still), VisibleStack (the reach below the chrome band: where a block is SEEN bare), UntilStill (wait for the stack's rest, not seconds), HoldSectionsStill (every open section's Drift clock and the Locate Button's float frozen before a render; the Reveal follows the place), UnderTheTopShade
         - FixedFrameForTheRun.cs  -- the SetUpFixture (no namespace) that lays out every test of the assembly in the 390 x 844 frame

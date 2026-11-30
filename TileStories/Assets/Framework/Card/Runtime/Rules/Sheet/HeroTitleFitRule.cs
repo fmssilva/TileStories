@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using FontAsset = UnityEngine.TextCore.Text.FontAsset;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // How many lines a card's title takes in its hero (_3.3 P4.4b part 2, the Architect's review of P4.4a), pure: the words wrapped
     // greedily into `width` by `measure` (the width of a run of words in the hero's own face and size -- the Editor passes the real

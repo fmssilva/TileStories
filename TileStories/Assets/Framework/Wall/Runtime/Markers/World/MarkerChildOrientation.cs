@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // One instance on the Label and one on the Badge (_2.1_Marker_Orientation.md section 9.2).
     // Counter-rotates a child (pure Z) so its up matches its own Vertical Alignment mode

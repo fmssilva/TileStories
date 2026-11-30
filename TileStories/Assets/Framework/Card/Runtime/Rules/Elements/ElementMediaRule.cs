@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The shape of a media element's frame (_3.3 R14.2, the prototype's magazine), pure: the frame follows its picture's own proportion
     // (width / height) so a wide engraving is not cropped to a square and a portrait print is not cut to a strip -- kept between TallestAspect

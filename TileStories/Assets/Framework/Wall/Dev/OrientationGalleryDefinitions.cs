@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // One row in the orientation gallery. Drives BOTH OrientationGalleryHarness (visual)
     // and OrientationGalleryTests (asserts) from a single data list (Phase A recipe, 4.4).

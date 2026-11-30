@@ -6,6 +6,8 @@
 using System;
 using UnityEditor;
 using UnityEngine;
+using TileStories.Card;
+using TileStories.Services;
 
 namespace TileStories.Editor
 {

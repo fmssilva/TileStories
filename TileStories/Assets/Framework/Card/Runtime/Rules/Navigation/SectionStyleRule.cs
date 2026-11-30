@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // How each section of an OPEN card looks (_3.3 fourth round, v6's Sections), pure: the card's choices (card_settings.sections) with the
     // nearest level winning -- the group's Section Style (its Bar Groups row) over Vary over the card's Start. A section is one Navigation

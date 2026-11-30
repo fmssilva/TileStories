@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Wall
 {
     // The one rule for a marker's selection-channel opacity (MarkerView.SetSelectionAlpha), combining
     // the tap selection and the active search / filter result set (spec _2.6 sections 7 and 11). Pure,

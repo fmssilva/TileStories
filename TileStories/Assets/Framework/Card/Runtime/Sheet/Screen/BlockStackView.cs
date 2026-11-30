@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The blocks of the open card (_3.1 section 3): the header in its own slot, pinned at the top of the sheet
     // (the title stays in view while the rest scrolls; peek shows exactly its top part), and every other block

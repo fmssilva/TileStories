@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The map of ONE open card (_3.2 section 4.1): what every navigation element shows and where each of its items jumps.
     // Built from the stack BlockStackBuilder made (the blocks the card really shows, in the order it shows them), so the

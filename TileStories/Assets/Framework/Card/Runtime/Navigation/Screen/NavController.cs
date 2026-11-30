@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The ONE driver of moving inside the open card (_3.2 sections 4.1 and 4.4): every navigation element (tabs, bars, a menu, a
     // block asking through IBlockHost.ScrollToBlock) jumps through it, and every element marks the section it names (the

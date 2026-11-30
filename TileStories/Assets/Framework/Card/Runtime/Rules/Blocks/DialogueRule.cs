@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What a dialogue block says, line by line (_3.1 Tier 3, step 8B), pure so every case is a unit test. A row is one line
     // (a speaker and words); it may offer the visitor up to MaxChoices replies -- one choice level, no nesting, so a row holds them

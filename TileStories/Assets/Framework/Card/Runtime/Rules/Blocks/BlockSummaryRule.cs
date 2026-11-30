@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What a block says about itself in one line (_3.1 step 15.1, moved from the Editor at _3.2 step 12), pure: its Heading, else the first
     // words it holds -- a text field in the kind's order, an Items field's first row included -- read in `language` (then `fallback`, then any

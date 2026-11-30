@@ -1,6 +1,7 @@
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Result of one orientation resolution call (_2.1_Marker_Orientation.md v4 section 8).
     // The resolver is stateless: it takes everything it needs as parameters and returns

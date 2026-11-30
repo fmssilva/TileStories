@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Which POIs a related block lists (_3.1 Tier 2 group B), pure so every case is a unit test:
     //   manual        -- the rows' points, in the order written: a point no longer on the wall, this point itself and a

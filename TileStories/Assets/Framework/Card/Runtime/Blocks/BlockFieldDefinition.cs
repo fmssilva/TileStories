@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // How a block field's value is stored in BlockFieldValue and drawn by the Editor (_3.1 section 5.3)
     public enum BlockFieldType

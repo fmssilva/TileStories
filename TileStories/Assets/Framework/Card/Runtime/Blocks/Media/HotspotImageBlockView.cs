@@ -1,8 +1,10 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The hotspot_image block (_3.1 Tier 2 group B): one picture with spots on it. The picture sits whole in its frame
     // (ZoomPanRule.Whole: fitted, centred) with half a spot's circle of room on every side, so a spot on the picture's very

@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using NUnit.Framework;
+using TileStories.Data;
+using TileStories.Find;
 
 namespace TileStories.Tests
 {

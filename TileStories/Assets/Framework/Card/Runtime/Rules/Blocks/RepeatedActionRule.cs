@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The actions a card offers more than once (_3.1 audit 15.B): every button a SHOWN block draws -- an Actions block's buttons (the sticky
     // look's one pinned button included) and the Show On Wall kind -- counted per action, so "the same action four times on one screen" is a

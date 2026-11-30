@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The handles CardPreviewStage gives back (_3.1 step 10A.4.1): what one slot keeps for as long as it is requested. A handle
     // owns everything its subject made (the root GameObject with the model or sphere, the RenderTexture, the mesh and material of

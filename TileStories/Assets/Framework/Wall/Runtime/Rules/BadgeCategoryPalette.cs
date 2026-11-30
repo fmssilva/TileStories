@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Resolves optional badge taxonomy keys into badge icon/tint settings.
     public static class BadgeCategoryPalette

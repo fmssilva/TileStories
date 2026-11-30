@@ -7,6 +7,11 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -26,7 +31,7 @@ namespace TileStories.Tests
         {
             var config = ConfigCopy();
             config.card_settings.container.blocks = CardOptions.BlocksCards;
-            Session.ApplyCardSettings(config);
+            CardHost.Of(Session).ApplyCardSettings(config);
             yield return CardTestInput.Settle(0.3f);
         }
 
@@ -64,7 +69,7 @@ namespace TileStories.Tests
         {
             var copy = ConfigCopy();
             copy.card_settings.navigation.layout = layout;
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
         }
 
@@ -72,7 +77,7 @@ namespace TileStories.Tests
         protected int MinutesOf(SectionSheets.Sheet sheet)
         {
             int minutes = 0;
-            foreach (var block in Session.SearchPois.First(p => p.id == "painting").card.blocks)
+            foreach (var block in FindHost.Of(Session).SearchPois.First(p => p.id == "painting").card.blocks)
             {
                 var slot = Stack.SlotOfBlock(block.key);
                 if (slot == null || !sheet.Slots.Contains(slot) || slot.resolvedStyle.display != DisplayStyle.Flex) continue;
@@ -149,7 +154,7 @@ namespace TileStories.Tests
         public IEnumerator TheOpener_NamesItsFamily_WithItsBlocksAndMinutes_InBothLanguages_ItsWordsOnTheFilledPill(
             [Values("en", "pt")] string language)
         {
-            Session.CardSettings.languages = new List<string> { language, language == "en" ? "pt" : "en" };
+            CardHost.Of(Session).CardSettings.languages = new List<string> { language, language == "en" ? "pt" : "en" };
             yield return Open("painting");
             var table = AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkPaths.CardStrings).Entries();
             var words = new CardStrings(table, null, null, language, "en");

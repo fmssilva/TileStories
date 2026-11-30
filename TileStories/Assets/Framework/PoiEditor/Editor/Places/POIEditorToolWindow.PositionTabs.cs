@@ -5,6 +5,7 @@
 
 using UnityEditor;
 using UnityEngine;
+using TileStories.Data;
 
 namespace TileStories.Editor
 {

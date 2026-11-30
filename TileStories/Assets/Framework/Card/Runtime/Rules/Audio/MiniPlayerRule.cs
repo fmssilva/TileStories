@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Card
 {
     // When the mini-player on the wall is drawn (_3.1 step 9A, spec section 2 point 5): an audio started in the card keeps playing after
     // the card closes ("Keep Audio Playing", card_settings.container.keep_audio_on_close) and a small player stays on the wall until it

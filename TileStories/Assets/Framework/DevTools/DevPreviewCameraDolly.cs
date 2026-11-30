@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.DevTools
 {
     // Shared "move around and get closer to a marker" control for every Play Mode demo grid
     // (EffectsPreviewFocus, OutlinePreviewFocus): a manual ZOOM (distance) and PAN (local X/Y)

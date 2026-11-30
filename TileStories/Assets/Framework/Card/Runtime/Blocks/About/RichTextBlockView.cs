@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The rich_text block (_3.1 Tier 1): the body's paragraphs with glossary words (CardTextView), in four looks --
     // plain; drop_cap (a raised initial beside the first paragraph); lede (a larger first paragraph); sections (the body

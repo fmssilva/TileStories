@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // A row of navigation items that scrolls sideways under a finger when it is wider than the card (_3.2 step 5a, shared since step 6 by
     // every top element that can overflow: the tabs, the chips, the progress map). Built as a clipped viewport and a row moved by

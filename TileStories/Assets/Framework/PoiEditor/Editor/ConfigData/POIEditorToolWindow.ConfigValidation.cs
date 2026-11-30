@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {
@@ -161,7 +163,7 @@ namespace TileStories.Editor
         // plausible range that usually indicate a unit typo (m vs cm). Warning
         // only -- never blocks editing, never auto-fixes.
         internal static List<EditorAlertItem> ValidateHierarchyLevelSizeRange(
-            IEnumerable<global::TileStories.HierarchyLevelEntry> levels)
+            IEnumerable<global::TileStories.Data.HierarchyLevelEntry> levels)
         {
             var issues = new List<EditorAlertItem>();
             if (levels == null)

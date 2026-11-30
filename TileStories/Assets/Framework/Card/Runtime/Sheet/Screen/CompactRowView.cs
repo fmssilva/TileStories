@@ -1,6 +1,7 @@
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The generic COMPACT ROW (_3.2 section 6.2, step 12): one look for every kind, drawn by the stack for a block whose display is Expandable
     // (BlockDisplayRule.ShowsCompact). One tappable line -- the family icon in its colour, the block's words (CompactRowRule) and under them

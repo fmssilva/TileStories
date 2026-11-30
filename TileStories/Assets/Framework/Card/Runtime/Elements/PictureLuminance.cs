@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // A picture's brightness, read once (_3.3 P3c review: the Local Shade is only as dark as the picture under the words needs): the
     // picture drawn into a small linear RenderTexture and read back -- a card's pictures are not CPU-readable -- into a grid of relative

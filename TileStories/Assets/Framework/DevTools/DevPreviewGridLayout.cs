@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.DevTools
 {
     // Shared pure layout math for a dev preview grid built from N stacked blocks (each block starts
     // its own row -- a forced break at the block boundary -- and wraps internally only if its own

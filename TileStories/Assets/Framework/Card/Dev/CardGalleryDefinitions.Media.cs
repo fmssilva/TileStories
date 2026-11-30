@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     public static partial class CardGalleryDefinitions
     {

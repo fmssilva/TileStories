@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     /// <summary>
     /// Pure-rotation helper for the editor / development camera look controls.

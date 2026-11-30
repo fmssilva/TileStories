@@ -3,6 +3,8 @@ using System.IO;
 using NUnit.Framework;
 using UnityEngine;
 using TileStories.Tests;
+using TileStories.Card;
+using TileStories.Data;
 
 namespace TileStories.Editor.Tests
 {

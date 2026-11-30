@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // One facet group of the tray and its choices (taxonomy key + the label the visitor reads)
     public sealed class FacetGroupOptions

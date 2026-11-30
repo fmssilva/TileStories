@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The collapse rules of the card's navigation (_3.2 section 2.5), pure, in the order they apply to the rendered stack.
     // They keep the three levels (family -> kind -> block) to at most two taps:

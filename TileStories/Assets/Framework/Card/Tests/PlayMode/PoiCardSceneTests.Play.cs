@@ -4,6 +4,11 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -33,7 +38,7 @@ namespace TileStories.Tests
             Assert.AreEqual("The siege of Lisbon lasted about four months and ended in the autumn of 1147.", quiz.Explanation.text);
             Assert.IsTrue(quiz.Choices[1].Button.ClassListContains("card-quiz__choice--correct"), "the right option is marked");
             Assert.AreEqual(0, Card.State.Answer("lamp", "block_43", 0), "remembered under the wall, the POI, the block and the question's row");
-            Assert.IsTrue(_cardStore.TryGet("ts.card." + Session.SearchConfig.wall_id + ".lamp.block_43.answer-0", out string stored), "the scoped key");
+            Assert.IsTrue(_cardStore.TryGet("ts.card." + FindHost.Of(Session).SearchConfig.wall_id + ".lamp.block_43.answer-0", out string stored), "the scoped key");
             Assert.AreEqual("0", stored);
             yield return ScrollTo(quiz);
             yield return Capture("Card_Lamp_KnowledgeCheck_MultipleChoice");
@@ -134,7 +139,7 @@ namespace TileStories.Tests
             Assert.IsFalse(poll.Root.Query<Label>().ToList().Any(l => CardTestInput.IsShown(l, poll.Root) && l.text.Contains("%")), "no percentage anywhere in the block");
             Assert.AreEqual(1, _cardEvents.Raised.Count(e => e.Kind == CardEventKinds.Poll), "one poll event");
             var raised = _cardEvents.Raised.Single(e => e.Kind == CardEventKinds.Poll);
-            Assert.AreEqual(Session.SearchConfig.wall_id, raised.WallId);
+            Assert.AreEqual(FindHost.Of(Session).SearchConfig.wall_id, raised.WallId);
             Assert.AreEqual("lamp", raised.PoiId);
             Assert.AreEqual("block_48", raised.BlockKey);
             Assert.AreEqual("bars", raised.Variant);
@@ -176,13 +181,13 @@ namespace TileStories.Tests
             Assert.AreEqual("Your story", Sheet.Stack.HeadingOf(collect).text, "no heading written: the card's default");
             Assert.AreEqual("Castles and towers", collect.Series.text);
             Assert.AreEqual("Stamp of the castle", collect.ItemName.text);
-            int wall = Session.SearchPois.Sum(p => p.card?.blocks.Count(b => b.kind == BuiltInBlocks.CollectKind) ?? 0);
+            int wall = FindHost.Of(Session).SearchPois.Sum(p => p.card?.blocks.Count(b => b.kind == BuiltInBlocks.CollectKind) ?? 0);
             Assert.Greater(wall, 0, "precondition: the wall's config holds collect blocks");
             Assert.AreEqual(wall, collect.Total, "the wall's config's collect blocks");
             Assert.AreEqual($"0 of {wall} collected", collect.Progress.text);
 
             // - another point of the running wall gets a collect block (in memory): the total is one more
-            var other = Session.SearchPois.First(p => p.id == "lamp_military");
+            var other = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp_military");
             other.card.blocks.Add(new BlockInstanceData { key = "block_99", kind = BuiltInBlocks.CollectKind, variant = BuiltInBlocks.CollectAddToStory });
             try
             {

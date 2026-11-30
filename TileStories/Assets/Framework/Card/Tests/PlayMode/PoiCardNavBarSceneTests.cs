@@ -5,6 +5,10 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -45,7 +49,7 @@ namespace TileStories.Tests
             copy.card_settings.navigation.bar = new CardNavBarSettings();
             look?.Invoke(copy.card_settings.navigation.bar);
             card?.Invoke(copy.card_settings);
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
         }
 
@@ -664,7 +668,7 @@ namespace TileStories.Tests
             [Values(CardOptions.NavBarBottom, CardOptions.NavBarTop)] string position, [Values("light", "dark")] string mode)
         {
             ThemeController.SetMode(mode);
-            Session.CardSettings.container.reduce_motion = true;
+            CardHost.Of(Session).CardSettings.container.reduce_motion = true;
             var report = new List<string>();
             float worst = float.MaxValue;
             string worstWhat = "";
@@ -791,7 +795,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator IconColour_EveryGroupsIconReadsOnEveryFill_AndEachChosenDiscWearsItsGroup_LightAndDark([Values("light", "dark")] string mode)
         {
-            Session.CardSettings.container.reduce_motion = true;
+            CardHost.Of(Session).CardSettings.container.reduce_motion = true;
             var report = new List<string>();
             float worst = float.MaxValue;
             string worstWhat = "";

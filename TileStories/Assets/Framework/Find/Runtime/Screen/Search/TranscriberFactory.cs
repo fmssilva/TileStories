@@ -1,4 +1,6 @@
-namespace TileStories
+using TileStories.Services;
+
+namespace TileStories.Find
 {
     // Which speech-to-text backend voice search uses (spec _2.6 section 12). The Editor gets the
     // DebugTranscriber (a fixed test phrase, no microphone). A device gets none until a real backend is

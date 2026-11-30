@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Typed, language-aware reads of one block's fields (_3.1 section 3). A localized field gives the visitor's
     // language, else the wall's fallback language (card_settings.languages[0]), else the first language that has

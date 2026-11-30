@@ -8,6 +8,11 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 #if UNITY_EDITOR
 using UnityEditor.SceneManagement;
@@ -18,7 +23,7 @@ namespace TileStories.Tests
     // Shared set-up for the Select, Filter & Search PlayMode suites: the REAL wall scene (LivingRoomScene --
     // its WallSession, mock camera, EventSystem, zoom rig and SearchUI object with SearchUIHost + SearchUI.uss,
     // the shipped config) is loaded, the tests act the way a visitor or the live Editor push does (real
-    // raycast taps, real panel events, WallSession.ApplySearchSettings / ApplySearchDemo), and it is unloaded
+    // raycast taps, real panel events, FindHost.Of(WallSession).ApplySearchSettings / ApplySearchDemo), and it is unloaded
     // after. Renders of the real Game view (UI included) are saved as TestEvidence/Search/Search_*.png. Wall settings pinned for every
     // test: LOD off, and the card's navigation and container at the framework default (the wall's own kept in ShippedNavigation /
     // ShippedContainer).
@@ -97,7 +102,7 @@ namespace TileStories.Tests
             // - the card's container too (the demo wall opens at Half since _3.3 S4a; the framework at Peek)
             ShippedContainer = config.card_settings.container;
             config.card_settings.container = new CardContainerSettings();
-            Session.ApplyCardSettings(config);
+            CardHost.Of(Session).ApplyCardSettings(config);
             yield return Wait(0.8f);
             _layoutGuard.Phase("the test");
         }
@@ -145,12 +150,12 @@ namespace TileStories.Tests
             return waiting;
         }
 
-        // Edit the Select, Filter & Search settings and push them live (WallSession.ApplySearchSettings)
+        // Edit the Select, Filter & Search settings and push them live (FindHost.Of(WallSession).ApplySearchSettings)
         protected IEnumerator ApplySearch(System.Action<SelectFilterSearchSettings> edit)
         {
             var copy = ConfigCopy();
             edit(copy.select_filter_search);
-            Session.ApplySearchSettings(copy);
+            FindHost.Of(Session).ApplySearchSettings(copy);
             yield return null;
         }
 

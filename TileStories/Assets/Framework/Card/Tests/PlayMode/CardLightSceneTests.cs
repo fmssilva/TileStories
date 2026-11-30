@@ -5,6 +5,11 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -26,7 +31,7 @@ namespace TileStories.Tests
         {
             var config = ConfigCopy();
             config.card_settings.container.blocks = CardOptions.BlocksCards;
-            Session.ApplyCardSettings(config);
+            CardHost.Of(Session).ApplyCardSettings(config);
             yield return CardTestInput.Settle(0.3f);
         }
 
@@ -43,7 +48,7 @@ namespace TileStories.Tests
 
         private IEnumerator OpenFull(string poi)
         {
-            Card.State = new CardLocalState(new MemoryCardStateStore(), Session.SearchConfig.wall_id);
+            Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             SelectionEventBus.Select(poi);
             yield return CardTestInput.Settle();
             Sheet.SetStop(SheetStopRule.Stop.Full);
@@ -65,7 +70,7 @@ namespace TileStories.Tests
         {
             var copy = ConfigCopy();
             edit(copy);
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
         }
 

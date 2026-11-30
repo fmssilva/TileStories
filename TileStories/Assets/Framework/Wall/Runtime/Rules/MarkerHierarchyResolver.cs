@@ -1,8 +1,9 @@
 ﻿﻿using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Resolved visual style for a single hierarchy level. Readonly struct, like
     // StatusLevel -- value semantics so callers cannot mutate a shared instance.

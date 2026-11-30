@@ -2,6 +2,7 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
+using TileStories.Data;
 
 namespace TileStories.Editor.Tests
 {

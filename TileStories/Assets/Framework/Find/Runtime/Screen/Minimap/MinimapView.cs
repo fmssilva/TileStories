@@ -2,8 +2,11 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // The minimap (spec _2.6 section 8): a flat overview of every POI, one dot per POI placed by
     // MinimapLayout at where its marker really stands -- a UI element, not a second camera. Dots follow the result set (outside it they are

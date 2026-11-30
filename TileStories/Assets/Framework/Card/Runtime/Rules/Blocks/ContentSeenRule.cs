@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // When a visitor has "seen the content" of the open card (_3.1 step 8A, show_after_viewed): the scrolling stack reached
     // its end, or all of it fits in what is visible -- and, in a layout that shows one section at a time, every other section read to its end

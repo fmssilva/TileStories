@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Resolves a wall-defined `category` string into a fill colour and (optionally)
     // an icon key. See _2_2_Marker_Design.md §4-5 for why this stays domain-owned

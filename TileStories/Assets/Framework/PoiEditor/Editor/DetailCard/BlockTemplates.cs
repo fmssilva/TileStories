@@ -8,6 +8,8 @@
 // as a BlockInstanceData with no content, so the story Editor's table and edits work on it unchanged. Pure: no window, no IMGUI.
 
 using System.Collections.Generic;
+using TileStories.Card;
+using TileStories.Data;
 
 namespace TileStories.Editor
 {

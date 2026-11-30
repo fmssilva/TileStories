@@ -1,6 +1,7 @@
 using System.Globalization;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The ONE store of what a visitor did on the cards, on this device (_3.1 step 8A): the answer chosen for a knowledge
     // question, the vote given to a feedback block, that a gated block was revealed ("seen"), that a block was in view

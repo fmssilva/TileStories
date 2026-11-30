@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The audio_guide block (_3.1 Tier 4). It never plays anything itself: every button asks the card's ONE audio owner (ICardAudio,
     // BlockBindContext.Audio) and the block draws whatever that owner says, so a player and a hero chip that name the same clip are

@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // Applies safe-area insets to the root VisualElement of a UI Toolkit panel.
     // UI Toolkit panels are screen-overlay / screen-space; on notched devices the

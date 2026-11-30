@@ -3,11 +3,14 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
     // Phase B of the wall's Full Height (_3.3 S4a) on the REAL LivingRoomScene with The Lamp's card, pushed live the way the POI Editor
-    // pushes a Card Container edit (WallSession.ApplyCardSettings):
+    // pushes a Card Container edit (CardHost.Of(WallSession).ApplyCardSettings):
     //   - To The Top (the default): at Full the sheet's top IS the top of the card layer -- the screen's safe area (SafeAreaHelper keeps the
     //     layer inside it); Leave A Camera Strip: the card's --ts-sheet-top-gap of camera above it; Peek and Half never move
     //   - either way the visitor can still lower it: a real drag down on the grabber (real touch events, the drag's own clock) and the
@@ -35,7 +38,7 @@ namespace TileStories.Tests
         {
             var copy = ConfigCopy();
             copy.card_settings.container.full_height = fullHeight;
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
             if (SelectionEventBus.CurrentPoiId != Lamp)
             {

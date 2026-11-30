@@ -1,8 +1,10 @@
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // The result view switch (spec _2.6 section 10): List | Map | Highlight. "Map" is offered only while
     // the minimap is enabled. The starting view is the wall's default_result_view, or -- when

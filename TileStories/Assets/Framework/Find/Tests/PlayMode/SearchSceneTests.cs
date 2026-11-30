@@ -5,13 +5,17 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
     // Select, Filter & Search in the REAL wall scene (spec _2.6): the search UI a visitor sees, composed by the
     // scene's SearchUIHost over the wall's real markers and shipped config. Every test acts like a visitor
     // (typing, pressing a filter chip, tapping a marker through the EventSystem) or like the Editor's live push
-    // (WallSession.ApplySearchSettings) and checks that the results list, the minimap dots and the markers all
+    // (FindHost.Of(WallSession).ApplySearchSettings) and checks that the results list, the minimap dots and the markers all
     // show the SAME set -- the composition that was never wired before this review (the views existed, green,
     // but no scene contained them).
     public class SearchSceneTests : SearchSceneFixture
@@ -23,8 +27,8 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheWallScene_ComposesTheSearchUi_OverItsRunningMarkers()
         {
-            Assert.AreEqual(Session.SpawnedMarkers.Count, Session.SearchPois.Count, "every running marker is searchable");
-            Assert.AreEqual(Session.SearchPois.Count, Session.SearchIndex.PoiCount, "the index holds exactly those POIs");
+            Assert.AreEqual(Session.SpawnedMarkers.Count, FindHost.Of(Session).SearchPois.Count, "every running marker is searchable");
+            Assert.AreEqual(FindHost.Of(Session).SearchPois.Count, FindHost.Of(Session).SearchIndex.PoiCount, "the index holds exactly those POIs");
             Assert.AreEqual(Session.SpawnedMarkers.Count, Host.Minimap.Positions.Count, "one map dot per running marker");
             Assert.IsNotNull(Session.SelectionHighlight, "the selection highlight runs");
             Assert.IsNotNull(Session.ZoomOnSelect, "zoom-on-select runs (the scene has a zoom rig)");

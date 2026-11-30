@@ -1,4 +1,6 @@
-namespace TileStories
+using TileStories.Data;
+
+namespace TileStories.Card
 {
     // What one system Back press does to the open card (_3.2 section 4.5), pure: PoiCardSheetView only applies the answer. With Back
     // Button = step_down each press undoes the innermost thing, in this order:

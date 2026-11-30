@@ -1,0 +1,16 @@
+{
+    "name": "TileStories.Data",
+    "rootNamespace": "TileStories.Data",
+    "references": [
+        "TileStories.Services"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

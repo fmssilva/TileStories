@@ -1,3 +1,5 @@
+using TileStories.Services;
+
 namespace TileStories.Tests
 {
     // PUBLIC: the tests' table of asset paths, beside FrameworkPaths (the Framework's assets) and EditorPaths (the Editor's): the

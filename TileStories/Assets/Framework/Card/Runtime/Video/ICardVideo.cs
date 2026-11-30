@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Where the card's video stands (ICardVideo.State): nothing loaded, a clip playing, a clip held paused
     public enum CardVideoState

@@ -1,6 +1,7 @@
 using UnityEngine;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The model_3d block (_3.1 step 10A.2b.3, Display Takeover in 10A.3.1; everything the stage, the teaser and the takeover share is
     // PreviewBlockView). Display Inline draws the card's model into a RenderTexture; a one-finger drag rotates it (TurntableRule), two

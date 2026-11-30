@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The stories family: the point's story told in time, people and chapters, and beside another point.
     // Part of BuiltInBlocks (BuiltInBlocks.cs registers every kind, in catalog order): each kind's key, variant and

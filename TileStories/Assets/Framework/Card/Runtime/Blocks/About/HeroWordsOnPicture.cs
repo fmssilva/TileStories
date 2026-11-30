@@ -2,9 +2,10 @@ using System.Collections.Generic;
 using TileStories.LookKit;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Services;
 using FontAsset = UnityEngine.TextCore.Text.FontAsset;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // How the hero's words stand on its picture (_3.3 P3c addendum, Words On Picture; HeroWordsRule). Plain C#, owned by HeaderBlockView:
     //   - the halo, TWO layers (_3.3 P3c review, second pass a: UI Toolkit draws one text-shadow a label): the words' own close 1 px shade + a

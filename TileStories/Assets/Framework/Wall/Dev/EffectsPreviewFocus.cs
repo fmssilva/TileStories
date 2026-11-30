@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.DevTools;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Lives on the effects grid root (EffectsPreviewSpawner). Owns the dedicated grid camera and keeps
     // it consistent with the main camera: same field of view, render target and viewport, drawn on top

@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The audio_guide part of the Phase A gallery list (_3.1 step 9A): both looks x (short, long, no captions, no speed chip, a clip that
     // is not there). The clips are silent and the captions plain text made in memory by CardGalleryMedia from the two lists below.

@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // Marks a screen's root with the app theme (_3.3 R12.1): ts-app + ts-theme-<key> + ts-mode-<mode>, the classes the generated theme
     // rule matches (Generated/Theme.<key>.uss, imported by TileStoriesTheme.tss = PanelSettings.themeUss), so every element under the
@@ -85,7 +85,7 @@ namespace TileStories
         }
 
         // Back to a fresh domain: the theme's own mode, no marked screen, no listener (StaticState.ResetAll, with no screen up)
-        internal static void ResetStaticState()
+        public static void ResetStaticState()
         {
             Mode = "";
             ModeChanged = null;

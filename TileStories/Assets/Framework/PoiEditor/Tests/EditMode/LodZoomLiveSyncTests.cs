@@ -7,6 +7,9 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using TileStories.Tests;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -122,7 +125,7 @@ namespace TileStories.Editor.Tests
             var wallIds = session.SpawnedMarkers.Select(m => m.PoiId).ToList();
             var dispatcher = LivePlayModeConfigPush.CreateDispatcher();
             dispatcher.Push(session, authoring);
-            Assert.IsNull(session.DemoFieldRoot, "precondition: the switch is off in the shipped config");
+            Assert.IsNull(WallDemoHost.Of(session).DemoFieldRoot, "precondition: the switch is off in the shipped config");
 
             var demo = authoring.demo_field;
             demo.enabled = true;
@@ -130,17 +133,17 @@ namespace TileStories.Editor.Tests
             demo.level_counts = authoring.hierarchy_levels.Select(l => new DemoFieldLevelCount { level_key = l.key, count = 2 }).ToList();
             dispatcher.Push(session, authoring);
 
-            Assert.IsNotNull(session.DemoFieldRoot, "the field spawns live");
-            _created.Add(session.DemoFieldRoot);
-            Assert.AreEqual(DemoFieldStage.EditorStagePosition, session.DemoFieldRoot.transform.position, "the field stands on the empty stage");
+            Assert.IsNotNull(WallDemoHost.Of(session).DemoFieldRoot, "the field spawns live");
+            _created.Add(WallDemoHost.Of(session).DemoFieldRoot);
+            Assert.AreEqual(DemoFieldStage.EditorStagePosition, WallDemoHost.Of(session).DemoFieldRoot.transform.position, "the field stands on the empty stage");
             Assert.AreEqual(DemoFieldStage.EditorStagePosition, cam.transform.position, "the camera moved to the stage's start");
 
             // any other edit rebuilds the field in the SAME place, wherever the camera has walked since
             cam.transform.position += new Vector3(0f, 0f, 5f);
             demo.seed++;
             dispatcher.Push(session, authoring);
-            _created.Add(session.DemoFieldRoot);
-            Assert.AreEqual(DemoFieldStage.EditorStagePosition, session.DemoFieldRoot.transform.position, "a rebuild never moves the field");
+            _created.Add(WallDemoHost.Of(session).DemoFieldRoot);
+            Assert.AreEqual(DemoFieldStage.EditorStagePosition, WallDemoHost.Of(session).DemoFieldRoot.transform.position, "a rebuild never moves the field");
             int expected = authoring.hierarchy_levels.Count * 2 + 4;
             Assert.AreEqual(expected, session.SpawnedMarkers.Count, "the wall now runs exactly the demo markers");
             Assert.IsTrue(session.SpawnedMarkers.All(m => m.PoiId.StartsWith("demo_")), "no wall POI is evaluated while hidden");
@@ -149,7 +152,7 @@ namespace TileStories.Editor.Tests
 
             demo.enabled = false;
             dispatcher.Push(session, authoring);
-            Assert.IsNull(session.DemoFieldRoot, "switching it off removes the field");
+            Assert.IsNull(WallDemoHost.Of(session).DemoFieldRoot, "switching it off removes the field");
             Assert.AreEqual(wallPose.position, cam.transform.position, "the camera is back where it was before the stage");
             Assert.Less(Quaternion.Angle(wallPose.rotation, cam.transform.rotation), 0.01f, "facing the same way");
             CollectionAssert.AreEquivalent(wallIds, session.SpawnedMarkers.Select(m => m.PoiId), "the wall's own POIs are back");
@@ -169,7 +172,7 @@ namespace TileStories.Editor.Tests
                 level_counts = new List<DemoFieldLevelCount> { new() { level_key = labelled.key, count = 3 } },
             };
             var session = NewSessionOn(config);
-            _created.Add(session.DemoFieldRoot);
+            _created.Add(WallDemoHost.Of(session).DemoFieldRoot);
 
             Assert.AreEqual(3, session.SpawnedMarkers.Count);
             foreach (var m in session.SpawnedMarkers)

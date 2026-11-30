@@ -4,6 +4,9 @@ using NUnit.Framework;
 using TileStories.Editor;
 using UnityEditor;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {

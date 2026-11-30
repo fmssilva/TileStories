@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Find
 {
     // Which search UI panels are on screen (spec _2.6 sections 7-10, 14), as one pure rule so the whole
     // table is testable. The camera view stays clear until the visitor searches or filters:

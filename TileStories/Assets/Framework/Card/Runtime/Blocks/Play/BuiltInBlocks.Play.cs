@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The play family: what the visitor does on the card rather than reads (_3.1 Tier 3). Part of BuiltInBlocks
     // (BuiltInBlocks.cs registers every kind, in catalog order): each kind's key, variant and field constants first, then the

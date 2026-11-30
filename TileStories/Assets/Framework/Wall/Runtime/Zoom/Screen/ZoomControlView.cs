@@ -1,8 +1,10 @@
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Screen-space zoom affordance for ARZoomController.
     //

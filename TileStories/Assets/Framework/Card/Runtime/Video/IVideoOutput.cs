@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Video;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The video device the card plays through (_3.1 step 9B): the one seam between CardVideoService's decisions and Unity's VideoPlayer.
     // UnityVideoOutput is the app's; DevTools/ManualVideoOutput is the gallery's and the tests' -- a device that decodes nothing, whose

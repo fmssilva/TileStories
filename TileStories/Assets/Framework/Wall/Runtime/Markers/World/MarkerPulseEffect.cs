@@ -1,6 +1,7 @@
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Gentle scale "breathing" -- cheapest, most universally-readable "worth a
     // look" cue. Enabled per hierarchy level (pulse column) -- pulsing every

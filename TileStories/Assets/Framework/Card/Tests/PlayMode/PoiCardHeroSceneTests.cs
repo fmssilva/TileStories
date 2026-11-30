@@ -7,6 +7,12 @@ using TileStories.Tests;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.DevTools;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -40,15 +46,15 @@ namespace TileStories.Tests
         public IEnumerator UseASilentAudioDevice()
         {
             _out = new ManualAudioOutput();
-            _audio = new CardAudioService(_out, () => Card.Media, () => 0f, () => Session.CardSettings.container.audio_when_another_starts);
+            _audio = new CardAudioService(_out, () => Card.Media, () => 0f, () => CardHost.Of(Session).CardSettings.container.audio_when_another_starts);
             Card.UseAudioService(_audio);
-            Card.State = new CardLocalState(new MemoryCardStateStore(), Session.SearchConfig.wall_id);
+            Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             yield break;
         }
 
         protected IEnumerator Open(string poi, string language, SheetStopRule.Stop stop)
         {
-            Session.CardSettings.languages = new List<string> { language, language == "en" ? "pt" : "en" };
+            CardHost.Of(Session).CardSettings.languages = new List<string> { language, language == "en" ? "pt" : "en" };
             CardTestInput.HoldTheWallStill(Sheet);
             SelectionEventBus.Select(poi);
             yield return CardTestInput.Settle();
@@ -71,7 +77,7 @@ namespace TileStories.Tests
         {
             var copy = ConfigCopy();
             edit(copy);
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
         }
 
@@ -159,7 +165,7 @@ namespace TileStories.Tests
             Assert.AreEqual(view.yMin, hero.yMin, OnePixel, "...and the view starts there too");
             Assert.LessOrEqual(Header.Foot.worldBound.yMax, view.yMax + OnePixel, "its words and actions end inside the view: " + Header.Foot.worldBound + " in " + view);
             // - a Navigation Bar floating at the bottom from the start lies over the hero's foot: the words rise clear of it (v5)
-            float barClear = NavBarRule.ClearsHeroFoot(Session.CardSettings.navigation) ? CardTestInput.TokenPx("--ts-navbar-clearance") : 0f;
+            float barClear = NavBarRule.ClearsHeroFoot(CardHost.Of(Session).CardSettings.navigation) ? CardTestInput.TokenPx("--ts-navbar-clearance") : 0f;
             Assert.AreEqual(view.yMax - barClear, Header.Foot.worldBound.yMax, OnePixel, "...at its very foot (HeroRule.WordsBottom), clear of a bottom bar");
             Assert.AreEqual(Sheet.Root.worldBound.width, hero.width, OnePixel, "full width");
             foreach (var label in new[] { Header.Eyebrow, Header.HeroTitle, Header.HeroPart.Q<Label>("card-header-subtitle") })
@@ -897,7 +903,7 @@ namespace TileStories.Tests
         public IEnumerator AtHalfAndFull_TheWordsSitAtTheFootOfWhatTheVisitorSees_AboveTheBar_AtTheWordsRatio(
             [Values("lamp", "painting")] string poi, [Values(SheetStopRule.Stop.Half, SheetStopRule.Stop.Full)] SheetStopRule.Stop stop)
         {
-            Session.CardSettings.container.reduce_motion = true;
+            CardHost.Of(Session).CardSettings.container.reduce_motion = true;
             yield return Open(poi, "en", stop);
             Header.Clock = () => 0f;
             Header.Animate();
@@ -970,7 +976,7 @@ namespace TileStories.Tests
         public IEnumerator AtRest_TheWordsAreWholeAtTheWordsRatio_AtHalfAndFull_AndOnlyTheScrollFadesThem([Values("lamp", "painting")] string poi,
             [Values(SheetStopRule.Stop.Half, SheetStopRule.Stop.Full)] SheetStopRule.Stop stop)
         {
-            Assert.IsFalse(Session.CardSettings.container.reduce_motion, "precondition: the card's motion is on (the default)");
+            Assert.IsFalse(CardHost.Of(Session).CardSettings.container.reduce_motion, "precondition: the card's motion is on (the default)");
             yield return Open(poi, "en", stop);
             Header.Clock = () => 0f;
             Header.Animate();

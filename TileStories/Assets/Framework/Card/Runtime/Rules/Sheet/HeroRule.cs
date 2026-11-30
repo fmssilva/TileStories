@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The header's two parts (_3.3 R10.9, R11 v3-v4, P4.4a), pure: the BAR -- the grab zone and one row holding the card's title beside the
     // round buttons, pinned, never taller than that row -- and the HERO, first in what scrolls: the picture full-width with the title, one

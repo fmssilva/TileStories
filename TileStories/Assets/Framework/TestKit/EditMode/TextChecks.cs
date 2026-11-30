@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Text;
 using NUnit.Framework;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
@@ -72,7 +73,7 @@ namespace TileStories.Editor.Tests
                 for (int i = 0; i < list.Count; i++) Walk(list[i], path + "[" + i + "]", found, depth + 1);
                 return;
             }
-            if (type.Namespace != "TileStories") return;
+            if (type.Namespace == null || !type.Namespace.StartsWith("TileStories")) return;
             foreach (var f in type.GetFields(BindingFlags.Public | BindingFlags.Instance))
                 Walk(f.GetValue(node), path + "." + f.Name, found, depth + 1);
         }

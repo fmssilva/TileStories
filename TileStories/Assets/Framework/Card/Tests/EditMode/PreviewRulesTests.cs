@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using UnityEngine;
+using TileStories.Card;
 
 namespace TileStories.Editor.Tests
 {

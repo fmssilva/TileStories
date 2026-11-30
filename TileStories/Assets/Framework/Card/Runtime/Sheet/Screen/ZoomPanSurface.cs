@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // A picture in a frame the visitor can look into (_3.1 Tier 2): the zoom_image block's frame and the lightbox's page
     // (_3.1 [7B]) are this one surface. Two fingers pinch it (1x..4x, the point between the fingers stays put), Ctrl + wheel

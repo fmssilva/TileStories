@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The divider element (_3.3 R14.2, the prototype's azulejo divider): a pause between two parts of the page -- a thin full-width line, or
     // a small tile ornament (a vector: CardIcons.Shape.Azulejo) in the block family's colour between two hairlines. Nothing to read.

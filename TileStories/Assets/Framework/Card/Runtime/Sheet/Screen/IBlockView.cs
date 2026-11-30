@@ -1,7 +1,10 @@
 using System.Reflection;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What one block view is handed when it is bound: the POI, the wall's taxonomy (names of keys), the
     // resolved variant, the languages to read localized fields in and where to load media from (_3.1 section 3).

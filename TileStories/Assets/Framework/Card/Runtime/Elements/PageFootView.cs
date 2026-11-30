@@ -1,7 +1,7 @@
 using System;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The Page Chrome's foot (_3.3 R17.5, S2c): two cards at the end of a block page, Previous on the left and Next on the right -- the small
     // label ("Previous" / "Next") over the neighbouring page's name, a chevron on the outer side. A card whose neighbour does not exist is

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What the Up next bar (next_up, _3.2 section 5.2, canvas B4) says, pure: given the card's targets in the stack's order and the
     // block being read, which block comes next and what number is it among ALL the targets. The view only draws the answer.

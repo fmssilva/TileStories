@@ -9,6 +9,7 @@
 // typed the numbers. Pure static -- no MonoBehaviour, no runtime dependency.
 
 using UnityEngine;
+using TileStories.Data;
 
 namespace TileStories.Editor
 {

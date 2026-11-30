@@ -1,4 +1,6 @@
-namespace TileStories
+using TileStories.Data;
+
+namespace TileStories.Card
 {
     // How the contents block (nav_contents, _3.2 section 5.6) lists its rows (_3.2 step 13), pure: progressive disclosure (30-ui-content) on
     // exactly the long card it serves -- The Lamp's contents is 56 rows under 8 titles, about 2,700 px.

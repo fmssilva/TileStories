@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Services
 {
     // The Android fallback of the work plan's Stage 2 item 3, as pure logic: Unity's own AudioSettings.OnAudioConfigurationChanged is
     // reported not to fire reliably on Android when Bluetooth earbuds disconnect, so while audio plays a poll asks the platform whether

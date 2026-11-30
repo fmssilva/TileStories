@@ -92,8 +92,8 @@ Acceptance gate: **zero failed tests in both suites**. Never use a fixed pass co
 failures does not.
 
 **Which tests, when (three tiers).** RUN TIMES (replaced after a run when a number moved > ~10 %): BLOCK's EditMode half ~3.0 min (2207 tests, without
-the Live assembly); full EditMode ~3.3 min (2232 tests); CardSmoke ~1.3 min (22 tests); CORE ~9.7 min (PlayMode 179 tests 9.5 min + EditMode 120 tests
-12 s); FULL PlayMode ~51 min (1153 tests); per-fixture times in `TestEvidence/Harness/fixture_times.csv` (`TestRunRecorder` writes it after every run).
+the Live assembly); full EditMode ~4.6 min (2244 tests); CardSmoke ~1.3 min (22 tests); CORE ~10.9 min (PlayMode 179 tests 10.6 min + EditMode 120
+tests 17 s); FULL PlayMode ~60 min (1153 tests); per-fixture times in `TestEvidence/Harness/fixture_times.csv` (`TestRunRecorder` writes it after every run).
 
 - **BLOCK -- every block, after each change:** compile, the EditMode half, then the PlayMode fixtures of the changed code
   (the feature's own + every fixture that greps for the changed type, method or config key), named one by one in `test_names`;
@@ -102,6 +102,10 @@ the Live assembly); full EditMode ~3.3 min (2232 tests); CardSmoke ~1.3 min (22 
     "TileStories.LivingRoom.Editor.Tests"]`. The fixtures that enter Play Mode (10-45 s each: the Editor -> running card push) live in
     `Card/Tests/Live` (`TileStories.Editor.Tests.Live`; `PlayModeEntryRuleTests` keeps them there and only them). A block that touches
     an Editor row's live push or live-sync code runs the full EditMode suite instead.
+  - **The test assemblies stay two (plus Live) whatever the domain:** every domain's `Tests/EditMode` feeds `TileStories.Editor.Tests`
+    and every `Tests/PlayMode` feeds `TileStories.Tests.Runtime` by `.asmref`, so a fixture's name (`TileStories.Tests.X`,
+    `TileStories.Editor.Tests.X`) never depends on its domain's assembly or namespace. The architecture guards run in the EditMode half
+    (`TestKit/EditMode`): `AssemblyLevelTests`, `RenderTargetGuardTests`, `RulePurityTests`, `DataInertTests`, `StaticStateGuardTests`.
   - **In a review phase** (a domain's look reworked block after block) BLOCK's PlayMode half is the changed component's selection
     (`proj_guides/_Test_Suite_2.md` 3.2, kept current there: its fixtures in one `test_names` run, its gallery cases in one
     `group_names` run) + `category_names: ["CardSmoke"]` in a run of its own: one cheapest test per card component, the tripwire for a

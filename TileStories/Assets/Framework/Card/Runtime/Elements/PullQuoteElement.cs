@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The pull quote element (_3.3 R14.2, the prototype's quote): an opening quotation mark drawn as a vector (no glyph a font must hold),
     // the quoted words large in the display face, who said it under them, and a short bar closing it. The TONE colours the mark and the bar

@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;          // Image
 using UnityEditor;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories
 {

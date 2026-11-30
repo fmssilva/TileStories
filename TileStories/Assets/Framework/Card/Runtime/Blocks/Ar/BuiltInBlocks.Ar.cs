@@ -1,4 +1,7 @@
-namespace TileStories
+using TileStories.Data;
+using TileStories.Services;
+
+namespace TileStories.Card
 {
     // The ar family: what ties the card to the wall in front of the visitor (_3.1 Tier 3, step 8B). Part of BuiltInBlocks
     // (BuiltInBlocks.cs registers every kind, in catalog order): each kind's key, variant and field constants first, then the

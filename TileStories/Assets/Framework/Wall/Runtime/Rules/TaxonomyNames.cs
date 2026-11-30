@@ -1,4 +1,6 @@
-namespace TileStories
+using TileStories.Data;
+
+namespace TileStories.Wall
 {
     // What a visitor reads for a taxonomy key a POI stores: the row's name (category / badge / outline label, a
     // hierarchy level's name), or the key itself when the row has no name or no row matches. Every row keeps a

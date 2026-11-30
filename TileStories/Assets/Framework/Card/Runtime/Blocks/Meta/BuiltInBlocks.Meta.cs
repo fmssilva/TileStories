@@ -1,4 +1,7 @@
-namespace TileStories
+using TileStories.Data;
+using TileStories.Services;
+
+namespace TileStories.Card
 {
     // The meta family: about the card itself (where its content comes from); always last in navigation (_3.2).
     // Part of BuiltInBlocks (BuiltInBlocks.cs registers every kind, in catalog order): each kind's key, variant and

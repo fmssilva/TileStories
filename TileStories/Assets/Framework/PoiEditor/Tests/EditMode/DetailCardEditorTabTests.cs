@@ -9,6 +9,9 @@ using TileStories.Tests;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Common contract for opt-in marker effects. MarkerView only ever talks to
     // markers through this interface -- a prefab variant with none of these

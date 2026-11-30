@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Dev-only "Add displacement demo" (DisplacementDemoSettings): spawns the DisplacementDemoLayout markers
     // as REAL POI_Marker instances at the demo's pose (DemoFieldStage decides it). The live markers are

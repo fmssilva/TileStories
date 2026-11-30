@@ -6,6 +6,11 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -34,7 +39,7 @@ namespace TileStories.Tests
         [UnitySetUp]
         public IEnumerator UseAnInMemoryCardStateAndTheWallsOwnNavigation()
         {
-            Card.State = new CardLocalState(new MemoryCardStateStore(), Session.SearchConfig.wall_id);
+            Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             Assert.IsNotNull(ShippedNavigation, "precondition: the wall writes its own navigation (Detail Card > Navigation, a preset applied)");
             yield return Push(null);
         }
@@ -51,7 +56,7 @@ namespace TileStories.Tests
             copy.card_settings.navigation.bar.enabled = false;
             copy.card_settings.languages = language == "en" ? new List<string>(_shippedLanguages) : new List<string> { language, "en" };
             edit?.Invoke(copy);
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
         }
 
@@ -113,7 +118,7 @@ namespace TileStories.Tests
                 SelectionEventBus.Clear();
                 yield return CardTestInput.Settle();
             }
-            Assert.AreEqual(ConfigCopy().pois.Single(p => p.id == Painting).name, Session.SearchPois.Single(p => p.id == Painting).name, "the card never renames the point");
+            Assert.AreEqual(ConfigCopy().pois.Single(p => p.id == Painting).name, FindHost.Of(Session).SearchPois.Single(p => p.id == Painting).name, "the card never renames the point");
         }
 
         // ---------------- Lamp - Residential: the whole domain on one card ----------------

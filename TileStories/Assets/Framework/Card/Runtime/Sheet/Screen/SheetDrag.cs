@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card sheet's vertical drag (_3.1 section 4): the grabber and the header take the finger at touch-down, the top navigation strip
     // only once a move is clearly vertical; the sheet's height follows the finger, and on release it snaps where the drag and its speed

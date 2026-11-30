@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The poll block (_3.1 Tier 3, step 8B): one question, two to six options as tappable rows, one vote.
     // A vote is remembered through the card's CardLocalState (the block opens showing it) under the option's authored row and

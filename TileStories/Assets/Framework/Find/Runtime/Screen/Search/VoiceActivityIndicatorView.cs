@@ -1,6 +1,8 @@
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // Policy + presentation-decisions for the voice-search "listening/processing" indicator
     // (spec _2.6 section 12). Decouples the indicator STYLE (config-driven via
@@ -28,7 +30,7 @@ namespace TileStories
         private static bool s_unknownStyleLogged;
 
         // Back to a fresh domain: the next unknown style warns again (StaticState.ResetAll)
-        internal static void ResetStaticState() => s_unknownStyleLogged = false;
+        public static void ResetStaticState() => s_unknownStyleLogged = false;
 
         private readonly IndicatorStyle _style;
 

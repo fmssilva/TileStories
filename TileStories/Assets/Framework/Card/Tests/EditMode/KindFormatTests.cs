@@ -1,6 +1,9 @@
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {

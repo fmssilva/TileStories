@@ -2,8 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Zoom-on-select (spec _2.6 section 11, Hoang & Thomas' Augmented Viewport): tapping a marker that
     // sits in a crowd -- or tapping a cluster aggregate -- zooms the AR camera in so the crowd separates

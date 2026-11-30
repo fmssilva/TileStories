@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // A plain "key -> Sprite" lookup asset. Used as TWO separate .asset instances
     // in the project: IconLibrary.asset (key = "temple", "crown", ...) and

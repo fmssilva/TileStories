@@ -4,6 +4,9 @@ using System.Text;
 using NUnit.Framework;
 using UnityEngine;
 using TileStories.Tests;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
 
 namespace TileStories.Editor.Tests
 {

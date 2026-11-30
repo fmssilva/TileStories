@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What a composed block says about itself, read from its rows (_3.3 R14.3, R14.6, R14.8), pure:
     //   - Minutes:    the Reading Time set by hand, else Auto -- the Page's words at WordsPerMinute plus each media item's weight

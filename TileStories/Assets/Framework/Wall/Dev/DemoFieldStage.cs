@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Where a dev-only demo that must be seen through the REAL camera lives (the LOD demo field, the
     // displacement demo, the search demo) and how the camera gets there. In the Editor the demo is built on an empty STAGE far from the scene (nothing of the wall's own scene, such as a scanned room

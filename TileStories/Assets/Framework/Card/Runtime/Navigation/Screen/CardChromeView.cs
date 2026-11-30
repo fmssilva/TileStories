@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Shows and hides the card's chrome -- the top navigation strip and the bottom area (the sticky CTA footer and, under it, the bottom
     // navigation slot: one area, PoiCardSheetView.BottomArea) -- as CardChromeRule decides (_3.2 section 4.3). Views only: it measures what the rule needs, keeps the scroll's

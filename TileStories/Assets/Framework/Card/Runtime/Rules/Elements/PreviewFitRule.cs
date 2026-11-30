@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Pure: how a composed block's preview fits its cap without cutting its title (_3.3 S4a). The cap (R10.2) cuts the rows with a fade; when
     // that cut would reach the words that must stay whole -- the title clear of the fade and at least one line of the lede -- the picture

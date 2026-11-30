@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The video part of the Phase A gallery list (_3.1 step 9B). Unlike pictures and audio, a VideoClip cannot be made in memory: the
     // gallery's clips are small generated files (CardGalleryVideoGenerator writes them into CardGalleryMedia.VideoFolder), named here

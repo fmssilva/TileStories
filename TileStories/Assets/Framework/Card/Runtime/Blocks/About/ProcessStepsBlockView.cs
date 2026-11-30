@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The process_steps block (_3.1 Tier 1 group B): how something was made or done, step by step. numbered: each step's
     // number in a circle, the steps joined by a line (a rail under every number but the last), its title and an optional

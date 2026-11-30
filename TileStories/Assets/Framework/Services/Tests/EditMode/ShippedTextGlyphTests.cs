@@ -4,6 +4,8 @@ using NUnit.Framework;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
+using TileStories.Card;
+using TileStories.Services;
 using FontAsset = UnityEngine.TextCore.Text.FontAsset;
 using TextCoreAtlasPopulationMode = UnityEngine.TextCore.Text.AtlasPopulationMode;
 

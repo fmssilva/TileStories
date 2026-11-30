@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Thin tap target on POI_Marker.prefab: a uGUI pointer click (served by the prefab Canvas'
     // GraphicRaycaster, no Physics.Raycast) selects this marker's POI through SelectionEventBus, and

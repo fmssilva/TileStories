@@ -1,6 +1,7 @@
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Where the card sheet rests (_3.1 section 4): peek (the compact header), half (<= Half Height Max of the
     // available height) and full (the available height minus the top gap the wall's Full Height leaves: FullTopGap), and where a

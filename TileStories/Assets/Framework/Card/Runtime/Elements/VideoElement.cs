@@ -1,8 +1,10 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.Video;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The video element (_3.3 R14.2, the prototype's "The square today · 0:55"): a TEASER -- the poster in a clipped frame of the clip's own
     // proportion (inset or full bleed, rectangle or arch), a play button over it and a badge with its caption and length -- then its credit.

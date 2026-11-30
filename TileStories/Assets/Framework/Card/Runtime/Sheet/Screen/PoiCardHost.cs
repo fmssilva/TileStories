@@ -2,8 +2,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The POI Detail Card in a wall scene (_3.1 section 3): the ONE MonoBehaviour of the card, on the scene object
     // "PoiCard" with its own UIDocument (sort order 2, above the search UI). It listens to the selection bus, asks
@@ -53,9 +57,16 @@ namespace TileStories
         public ArPlacementService ArPlacementService => _owners?.ArPlacement;
         public ICardArPlacement ArPlacement => ArPlacementService;
 
-        // The "tap on empty camera space closes the card" path (CardTapOutside) and the developer-only demo card (CardDemoOpener)
+        // The "tap on empty camera space closes the card" path (CardTapOutside)
         private CardTapOutside _tapOutside;
-        private readonly CardDemoOpener _demo = new();
+
+        // The dev hook (ICardDemo): how a card host gets the developer-only demo card. TileStories.DevTools sets it at load (Editor and
+        // development builds only); null in a release build, so no demo card ever opens there.
+        public static System.Func<ICardDemo> DemoFactory { get; set; }
+
+        // This host's demo card (null without the dev hook), made on first use
+        private ICardDemo _demo;
+        private ICardDemo Demo => _demo ??= DemoFactory?.Invoke();
 
         // What the visitor did on this wall's cards (answers, votes, revealed blocks, the language and mode picked): the device's store
         // (DeviceStateStore.Current: PlayerPrefs in the app, a test run's own store in a test), scoped by the wall's id. A test may hand its own
@@ -96,8 +107,8 @@ namespace TileStories
             ApplyMode();
             SelectionEventBus.OnMarkerSelected += Show;
             SelectionEventBus.OnSelectionCleared += Close;
-            wallSession.SearchDataChanged += OnWallDataChanged;
-            wallSession.CardSettingsChanged += OnWallDataChanged;
+            FindHost.Of(wallSession).SearchDataChanged += OnWallDataChanged;
+            CardHost.Of(wallSession).CardSettingsChanged += OnWallDataChanged;
             if (SelectionEventBus.CurrentPoiId != null) Show(SelectionEventBus.CurrentPoiId);
             ApplyDemo();
         }
@@ -110,10 +121,10 @@ namespace TileStories
             SelectionEventBus.OnSelectionCleared -= Close;
             if (wallSession != null)
             {
-                wallSession.SearchDataChanged -= OnWallDataChanged;
-                wallSession.CardSettingsChanged -= OnWallDataChanged;
+                FindHost.Of(wallSession).SearchDataChanged -= OnWallDataChanged;
+                CardHost.Of(wallSession).CardSettingsChanged -= OnWallDataChanged;
             }
-            _demo.Forget();
+            _demo?.Forget();
             Close();
             _owners?.SwitchedOff();
         }
@@ -132,7 +143,7 @@ namespace TileStories
             // - the full card would cover the search bar half-way (neither readable nor tappable): the bar steps aside
             Sheet.StopChanged += stop => { if (searchUI != null) searchUI.SetTopCoveredByCard(SheetStopRule.CoversScreenTop(stop)); };
             Sheet.Layer.RegisterCallback<GeometryChangedEvent>(_ => SafeAreaHelper.ApplyAsOffsets(Sheet.Layer));
-            _tapOutside = new CardTapOutside(() => Clock(), () => wallSession != null ? wallSession.CardSettings : null,
+            _tapOutside = new CardTapOutside(() => Clock(), () => wallSession != null ? CardHost.Of(wallSession).CardSettings : null,
                 () => wallSession != null ? wallSession.ZoomSettings : null, () => Sheet != null && Sheet.IsOpen, () => Sheet.TapOutside());
             _owners = CardOwners.ForWall(gameObject, wallSession, Sheet.Layer, () => Media, () => Clock(), () => Sheet != null && Sheet.IsOpen, OpenAudiosCard);
         }
@@ -168,7 +179,7 @@ namespace TileStories
         // Open (or rebind) the card for this POI
         private void Show(string poiId)
         {
-            var settings = wallSession.CardSettings ?? new CardSettings();
+            var settings = CardHost.Of(wallSession).CardSettings ?? new CardSettings();
             var poi = FindPoi(poiId);
             if (!settings.enabled || poi == null)
             {
@@ -178,7 +189,7 @@ namespace TileStories
 
             _tapOutside?.Cancel();
             _owners.PointChosen(poiId);
-            var stack = BlockStackBuilder.Build(poi, settings, BlockRegistry.Shared, wallSession.SearchPois);
+            var stack = BlockStackBuilder.Build(poi, settings, BlockRegistry.Shared, FindHost.Of(wallSession).SearchPois);
             if (Application.isEditor || Debug.isDebugBuild)
                 foreach (var skipped in stack.Skipped) Debug.LogWarning(CardContextBuilder.SkipWarning(poiId, skipped));
 
@@ -192,7 +203,7 @@ namespace TileStories
                 Media = Media, MarkerLook = wallSession.MarkerLook, State = StateOfThisWall(), Events = Events, Services = Services,
                 Audio = Audio, Video = Video, Preview = Preview, ArPlacement = ArPlacement,
             };
-            var context = CardContextBuilder.Build(hostParts, poi, wallSession.SearchConfig, settings, language,
+            var context = CardContextBuilder.Build(hostParts, poi, FindHost.Of(wallSession).SearchConfig, settings, language,
                 strings != null ? strings.Entries() : null, StringSources.Entries());
             Sheet.Show(stack.Entries, context, SheetStopRule.OpenStop(settings.container.open_stop), settings.container.half_max_ratio);
             ShownPoiId = poiId;
@@ -218,7 +229,7 @@ namespace TileStories
         // The card state of the wall this host shows (rebuilt when the host is bound to a wall with another id)
         private CardLocalState StateOfThisWall()
         {
-            string wallId = wallSession.SearchConfig?.wall_id ?? "";
+            string wallId = FindHost.Of(wallSession).SearchConfig?.wall_id ?? "";
             if (State == null || State.WallId != wallId) State = new CardLocalState(DeviceStateStore.Current, wallId);
             return State;
         }
@@ -246,7 +257,7 @@ namespace TileStories
         {
             var theme = ThemeController.Load(ThemeController.DefaultThemeKey);
             if (theme == null || wallSession == null) return;
-            ThemeController.SetMode(ThemeModeRule.Shown(theme.ModeKeys, StateOfThisWall().Mode(), wallSession.CardSettings?.default_mode, theme.DefaultMode));
+            ThemeController.SetMode(ThemeModeRule.Shown(theme.ModeKeys, StateOfThisWall().Mode(), CardHost.Of(wallSession).CardSettings?.default_mode, theme.DefaultMode));
         }
 
         // Show the open card's POI again with the data as it is now, keeping the sheet's stop and the stack's scroll (a live edit must not throw the
@@ -263,8 +274,8 @@ namespace TileStories
             scroll.schedule.Execute(() => scroll.scrollOffset = offset);
         }
 
-        // The developer-only demo card gets its turn (CardDemoOpener: off by default, never in a release build)
-        private void ApplyDemo() => _demo.Apply(wallSession.CardSettings, wallSession.SearchPois,
+        // The developer-only demo card gets its turn (the dev hook: off by default, never in a release build)
+        private void ApplyDemo() => Demo?.Apply(CardHost.Of(wallSession).CardSettings, FindHost.Of(wallSession).SearchPois,
             CardDemoRule.IsAllowed(Application.isEditor, Debug.isDebugBuild), ShownPoiId, Show, Sheet);
 
         // - every frame the tap-outside path sees the pointer (a press, its release, a waiting close falling due), and system Back reaches
@@ -282,7 +293,7 @@ namespace TileStories
 
         private POIData FindPoi(string id)
         {
-            var pois = wallSession.SearchPois;
+            var pois = FindHost.Of(wallSession).SearchPois;
             for (int i = 0; i < pois.Count; i++)
                 if (pois[i].id == id) return pois[i];
             return null;

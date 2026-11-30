@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     public interface IWallTracker
     {

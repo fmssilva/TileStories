@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The story part of the gallery list (_3.3 S2a, S2b): the composed kind's PREVIEW on the card and its PAGE in the full view. A magazine (the
     // prototype's shape: a picture, eyebrow, title, lede, paragraphs, a drop cap, headings, a callout, a pull quote, a divider -- long enough to

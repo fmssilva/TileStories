@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Pure (_3.3 P4.4c2, R11): the ONE block whose rim catches the moving light -- the block being read. Of the blocks the viewport shows
     // (any part of them), the one whose centre is nearest a line LineFraction down the viewport (the prototype's 45 %); the first of two at

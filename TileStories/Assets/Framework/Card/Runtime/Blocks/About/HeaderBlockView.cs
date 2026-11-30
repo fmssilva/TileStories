@@ -1,7 +1,9 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The header block (_3.1 Tiers 1-2; the bar and the hero since _3.3 P4.4a, HeroRule). Two parts:
     //   - the BAR (Root, pinned in the header slot): the card's title on ONE line beside the round buttons. It never changes size, so no

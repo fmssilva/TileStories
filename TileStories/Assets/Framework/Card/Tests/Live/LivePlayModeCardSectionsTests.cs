@@ -10,12 +10,16 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using TileStories.Tests;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
     // Phase B of P3d's Editor rows (_3.3 P3c review c-d, second pass b, P2 review e): while Play Mode runs on the real wall, edits in the REAL
     // POI Editor window reach the OPEN card through the live-sync path every Detail Card row uses (DrawConfigMutationScope -> the card applier
-    // -> WallSession.ApplyCardSettings): a REAL drag of Sections > Tint Depth deepens every open section's tint, Replay Once reaches its sections,
+    // -> CardHost.Of(WallSession).ApplyCardSettings): a REAL drag of Sections > Tint Depth deepens every open section's tint, Replay Once reaches its sections,
     // Navigation Bar > Locate Button off takes the button away; Ctrl+Z walks each back on the running card
     public class LivePlayModeCardSectionsTests
     {
@@ -52,7 +56,7 @@ namespace TileStories.Editor.Tests
                 if (editorRig != null) UnityEngine.Object.Destroy(editorRig);
                 WallSession session = null;
                 PoiCardHost card = null;
-                for (int i = 0; i < 900 && (session == null || session.SearchPois.Count == 0 || card == null || card.Sheet == null); i++)
+                for (int i = 0; i < 900 && (session == null || FindHost.Of(session).SearchPois.Count == 0 || card == null || card.Sheet == null); i++)
                 {
                     session = UnityEngine.Object.FindFirstObjectByType<WallSession>();
                     card = UnityEngine.Object.FindFirstObjectByType<PoiCardHost>();

@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // A navigation element's view (_3.2 section 4.1): tabs, a bar, a menu... Views only -- the structure is the CardNavModel's and
     // every jump goes through the card's NavController, so an element never computes sections or scrolls the stack itself. Made by

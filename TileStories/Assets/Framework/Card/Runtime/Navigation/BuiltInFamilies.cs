@@ -1,4 +1,6 @@
-namespace TileStories
+using TileStories.Services;
+
+namespace TileStories.Card
 {
     // The framework's own families (_3.2 section 2.2), registered once into a BlockRegistry BEFORE its kinds --
     // Register refuses a kind whose family is not registered yet. The constants are the ONE home for each name:

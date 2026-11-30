@@ -1,8 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.DevTools;
+using TileStories.Services;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Phase A harness of the POI Detail Card (Assets/Dev/CardGallery, excluded from Build Settings): shows one
     // CardGalleryDefinitions entry at a time on the real PoiCardSheetView, inside a phone-width frame (the shared

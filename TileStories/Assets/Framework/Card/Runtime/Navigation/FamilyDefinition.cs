@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Card
 {
     // One family of the card's ontology (_3.2 section 2.2): the visitor's intent behind a group of block kinds
     // ("what do I want?" -- About, Media, Listen...). A family is a REGISTERED DEFINITION, not a string literal:

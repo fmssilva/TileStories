@@ -1,4 +1,5 @@
 using System;
+using TileStories.Services;
 
 namespace TileStories.Tests
 {

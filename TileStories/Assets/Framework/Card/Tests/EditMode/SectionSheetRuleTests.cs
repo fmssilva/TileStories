@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
+using TileStories.Card;
+using TileStories.Services;
 
 namespace TileStories.Tests
 {

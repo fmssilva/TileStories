@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The picture pair element (_3.3 R14.2, the prototype's "Before 1755 / Today"): two pictures side by side in frames of ONE proportion
     // (ElementMediaRule.PairAspect, so the two read as one comparison whatever their files), each with its caption and credit under it;

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine.UIElements;
 using UnityEngine.UIElements.Experimental;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // A card long text (_3.1 section 6): one Label per paragraph (GlossaryMarkup.Paragraphs), glossary words as
     // underlined links, and ONE definition panel that opens under the paragraph whose word was tapped (tap the word

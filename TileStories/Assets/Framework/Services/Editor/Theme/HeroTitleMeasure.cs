@@ -2,6 +2,8 @@ using System;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Services;
 using FontAsset = UnityEngine.TextCore.Text.FontAsset;
 
 namespace TileStories.Editor

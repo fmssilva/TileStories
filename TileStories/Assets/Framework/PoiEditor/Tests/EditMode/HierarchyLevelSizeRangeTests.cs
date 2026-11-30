@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using NUnit.Framework;
+using TileStories.Data;
 
 namespace TileStories.Tests
 {
@@ -10,8 +11,8 @@ namespace TileStories.Tests
         // Builds a HierarchyLevelEntry by key + size. priority is left unset so
         // these tests never exercise positional priority fallback (that belongs
         // to MarkerHierarchyResolverTests).
-        private static global::TileStories.HierarchyLevelEntry Make(string key, float size, string name = null)
-            => new global::TileStories.HierarchyLevelEntry
+        private static global::TileStories.Data.HierarchyLevelEntry Make(string key, float size, string name = null)
+            => new global::TileStories.Data.HierarchyLevelEntry
             {
                 key = key,
                 level_name = name,
@@ -21,7 +22,7 @@ namespace TileStories.Tests
         [Test]
         public void InRange_IncLudingBounds_ReturnsNoIssues()
         {
-            var levels = new List<global::TileStories.HierarchyLevelEntry>
+            var levels = new List<global::TileStories.Data.HierarchyLevelEntry>
             {
                 Make("level_1", 3f),
                 Make("level_2", 50f),
@@ -35,7 +36,7 @@ namespace TileStories.Tests
         [Test]
         public void OutOfRange_ReportsEachBadLevel()
         {
-            var levels = new List<global::TileStories.HierarchyLevelEntry>
+            var levels = new List<global::TileStories.Data.HierarchyLevelEntry>
             {
                 Make("level_1", 0.02f, "Tiny"), // m/cm typo
                 Make("level_2", 5f, "Ok"),
@@ -58,13 +59,13 @@ namespace TileStories.Tests
         [Test]
         public void EmptyList_ReturnsNoIssues()
         {
-            Assert.IsEmpty(global::TileStories.Editor.POIEditorToolWindow.ValidateHierarchyLevelSizeRange(new List<global::TileStories.HierarchyLevelEntry>()));
+            Assert.IsEmpty(global::TileStories.Editor.POIEditorToolWindow.ValidateHierarchyLevelSizeRange(new List<global::TileStories.Data.HierarchyLevelEntry>()));
         }
 
         [Test]
         public void NullEntriesWithinList_AreSkipped()
         {
-            var levels = new List<global::TileStories.HierarchyLevelEntry>
+            var levels = new List<global::TileStories.Data.HierarchyLevelEntry>
             {
                 null,
                 Make("bad", 250f, ""),

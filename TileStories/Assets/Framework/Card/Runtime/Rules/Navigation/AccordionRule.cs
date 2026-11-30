@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // How the card's accordions open and close (_3.2 section 6.1, step 13), pure: the ONE mechanism every accordion of the card shares -- the
     // accordion layout's rows (BlockStackView's compact rows) and the contents list's section titles (nav_contents' Rows = Sections First).

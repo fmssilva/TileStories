@@ -5,6 +5,8 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using TileStories.Data;
+using TileStories.Wall;
 
 #if UNITY_EDITOR
 using UnityEditor.SceneManagement;
@@ -17,7 +19,7 @@ namespace TileStories.Tests
     //
     // The LOD demo field in the REAL wall scene (LivingRoomScene: its scanned room mesh, its mock camera
     // standing about a metre from a wall, its WallSession + LODController + shipped config), switched on
-    // and edited through WallSession.ApplyDemoField -- the runtime seam the POI Editor's live push calls.
+    // and edited through WallDemoHost.Of(WallSession).ApplyDemoField -- the runtime seam the POI Editor's live push calls.
     // Every earlier demo-field test built its own camera at the origin with no room mesh, so none of them
     // could see that the field spawned INSIDE the room mesh (invisible) and that its yaw_only markers were
     // turned edge-on. These tests look through the scene's own camera, render real pixels, and fail on
@@ -77,7 +79,7 @@ namespace TileStories.Tests
             }
             Assert.IsNotNull(_session, "the wall scene has a WallSession");
             Assert.Greater(_session.SpawnedMarkers.Count, 0, "precondition: the wall's POIs spawned");
-            Assert.IsNull(_session.DemoFieldRoot, "precondition: the shipped config has the demo field off");
+            Assert.IsNull(WallDemoHost.Of(_session).DemoFieldRoot, "precondition: the shipped config has the demo field off");
             _lod = Object.FindFirstObjectByType<LODController>();
             _camera = Camera.main;
             Assert.IsNotNull(_lod, "the wall scene runs a LODController");
@@ -146,11 +148,11 @@ namespace TileStories.Tests
             var noLod = new LodSettings { enabled = false };  // every demo marker shown: nothing hides one on purpose
             _session.ApplyLodSettings(noLod);
 
-            _session.ApplyDemoField(Field(perLevel: 3, clump: 0));
+            WallDemoHost.Of(_session).ApplyDemoField(Field(perLevel: 3, clump: 0));
             yield return Wait(2f);
 
             // --- the field is on the stage, the camera with it, the wall paused ---
-            var root = _session.DemoFieldRoot;
+            var root = WallDemoHost.Of(_session).DemoFieldRoot;
             Assert.IsNotNull(root, "the field spawned");
             Assert.AreEqual(DemoFieldStage.EditorStagePosition, root.transform.position);
             Assert.AreEqual(DemoFieldStage.EditorStagePosition, _camera.transform.position, "the camera moved to the stage");
@@ -223,9 +225,9 @@ namespace TileStories.Tests
             // --- off: the camera, the wall's POIs and its markers come back exactly ---
             var off = Field(3, 0);
             off.enabled = false;
-            _session.ApplyDemoField(off);
+            WallDemoHost.Of(_session).ApplyDemoField(off);
             yield return null;
-            Assert.IsNull(_session.DemoFieldRoot);
+            Assert.IsNull(WallDemoHost.Of(_session).DemoFieldRoot);
             Assert.AreEqual(wallCameraPose.position, _camera.transform.position, "the camera is back where it was");
             Assert.Less(Quaternion.Angle(wallCameraPose.rotation, _camera.transform.rotation), 0.01f);
             CollectionAssert.AreEquivalent(wallMarkers, _session.SpawnedMarkers, "LOD runs the wall's own POIs again");
@@ -245,20 +247,20 @@ namespace TileStories.Tests
             _session.ApplyLodSettings(lod);
             var levels = CurrentLevels();
             var field = Field(perLevel: 2, clump: 0);
-            _session.ApplyDemoField(field);
+            WallDemoHost.Of(_session).ApplyDemoField(field);
             yield return Wait(0.5f);
             Assert.AreEqual(levels.Count * 2, DemoMarkers().Count, "precondition");
 
             // Markers per Hierarchy Level: one slider changes only its own level
             string first = levels[0].key;
             field.level_counts.First(r => r.level_key == first).count = 6;
-            _session.ApplyDemoField(field);
+            WallDemoHost.Of(_session).ApplyDemoField(field);
             Assert.AreEqual(6, DemoMarkers().Count(m => m.HierarchyLevelKey == first), "the first level now has 6 markers");
             Assert.AreEqual((levels.Count - 1) * 2, DemoMarkers().Count(m => m.HierarchyLevelKey != first), "the others keep 2");
 
             // Dense Clump: that many extra markers, packed together
             field.dense_clump_count = 9;
-            _session.ApplyDemoField(field);
+            WallDemoHost.Of(_session).ApplyDemoField(field);
             var clump = DemoMarkers().Where(m => m.PoiId.StartsWith("demo_clump_")).ToList();
             Assert.AreEqual(9, clump.Count);
             float spread = clump.Max(a => clump.Max(b => (a.transform.position - b.transform.position).magnitude));
@@ -266,15 +268,15 @@ namespace TileStories.Tests
 
             // Show labels: off hides every demo label
             field.show_labels = false;
-            _session.ApplyDemoField(field);
+            WallDemoHost.Of(_session).ApplyDemoField(field);
             Assert.IsTrue(DemoMarkers().All(m => !m.transform.Find("Label").gameObject.activeSelf), "no demo marker shows a label");
             field.show_labels = true;
 
             // Reshuffle: same markers, new places, the field itself stays on the stage
             var before = DemoMarkers().ToDictionary(m => m.PoiId, m => m.transform.position);
             field.seed++;
-            _session.ApplyDemoField(field);
-            Assert.AreEqual(DemoFieldStage.EditorStagePosition, _session.DemoFieldRoot.transform.position, "the field did not move");
+            WallDemoHost.Of(_session).ApplyDemoField(field);
+            Assert.AreEqual(DemoFieldStage.EditorStagePosition, WallDemoHost.Of(_session).DemoFieldRoot.transform.position, "the field did not move");
             CollectionAssert.AreEquivalent(before.Keys, DemoMarkers().Select(m => m.PoiId), "the same markers");
             Assert.IsTrue(DemoMarkers().Any(m => (m.transform.position - before[m.PoiId]).sqrMagnitude > 1e-4f), "in new places");
 

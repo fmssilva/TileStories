@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The view of every COMPOSED kind (_3.3 R14.3, R17.1; the story first): one view, two surfaces, chosen by where it is bound.
     //   - on the card: the PREVIEW -- ElementPreviewRule's rows (Automatic: the Page's picture, eyebrow + title, first text, every text at its

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // WebVTT captions (_3.1 step 9A), pure: Parse reads the file's text into cues, TextAt says which caption line belongs to a time of
     // the clip. Reads what a captions file of a narration needs: the WEBVTT header, optional cue ids, "hh:mm:ss.mmm --> hh:mm:ss.mmm"

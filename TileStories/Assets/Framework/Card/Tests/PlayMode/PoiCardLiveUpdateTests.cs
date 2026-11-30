@@ -5,11 +5,16 @@ using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
     // The open card follows live edits (_3.1 step 12), on the REAL LivingRoomScene: what LivePlayModeCardApplier hands to the running wall
-    // (WallSession.ApplyCardSettings, the runtime seam a PlayMode test can reach; the applier and the real window are proven in EditMode by
+    // (CardHost.Of(WallSession).ApplyCardSettings, the runtime seam a PlayMode test can reach; the applier and the real window are proven in EditMode by
     // LivePlayModeCardTests) rebinds the open card in place -- new text, a block added or deleted, another look -- with the sheet's stop and
     // the stack's scroll kept, and never touches a POI's name, category, summary or keywords. Then the developer-only demo card: off by
     // default, and when on it opens the chosen POI's card at the chosen stop by itself.
@@ -31,7 +36,7 @@ namespace TileStories.Tests
         {
             var copy = ConfigCopy();
             edit(copy);
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
         }
 
@@ -179,10 +184,10 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator BlockOrder_TheLampsCardRendersInAllThreeOrders_AndTheOptionIsLive()
         {
-            var lamp = Session.SearchPois.Single(p => p.id == "lamp");
+            var lamp = FindHost.Of(Session).SearchPois.Single(p => p.id == "lamp");
             int authoredAt = lamp.card.blocks.FindIndex(b => b.kind == "sources");
             Assert.Less(authoredAt, lamp.card.blocks.Count - 3, "precondition: the fixture writes the sources in the middle of the card");
-            Assert.AreEqual(CardOptions.BlockOrderEndFamiliesLast, Session.CardSettings.navigation.block_order,
+            Assert.AreEqual(CardOptions.BlockOrderEndFamiliesLast, CardHost.Of(Session).CardSettings.navigation.block_order,
                 "precondition: the shipped wall never set it, so it reads the default");
 
             yield return OpenFull("lamp");
@@ -190,7 +195,7 @@ namespace TileStories.Tests
             Assert.AreEqual(2, views.OfType<SourcesBlockView>().Count(), "precondition: both Sources blocks are shown");
             // - _3.3 P4.4a: the hero chip is the hero's Listen, not a stack view; _3.3 P3d: the sticky call to action is left out under the
             //   default bottom bar (Sticky Action Automatic), by that rule, not by the ordering
-            int leftOut = NavBarRule.StickyActionShown(Session.CardSettings.navigation) ? 0
+            int leftOut = NavBarRule.StickyActionShown(CardHost.Of(Session).CardSettings.navigation) ? 0
                 : lamp.card.blocks.Count(b => b.kind == BuiltInBlocks.ActionsKind && b.variant == BuiltInBlocks.ActionsStickyCta);
             Assert.AreEqual(lamp.card.blocks.Count - leftOut, views.Count + Sheet.Stack.HeroActionViews.OfType<AudioGuideBlockView>().Count(), "nothing was dropped by ordering them");
             Assert.Greater(ShownFamilies().Distinct().Count(), 3, "precondition: the Lamp's card really spans several families");
@@ -256,7 +261,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator PeekNextCard_TheLampsCarouselShowsASliceOfTheNextCard_AndTheContainerOptionIsLive()
         {
-            Assert.IsTrue(Session.CardSettings.container.peek_next_card, "precondition: the shipped wall never set it, so it reads the default (on)");
+            Assert.IsTrue(CardHost.Of(Session).CardSettings.container.peek_next_card, "precondition: the shipped wall never set it, so it reads the default (on)");
             yield return OpenFull("lamp");
             var carousel = Sheet.Stack.BoundViews.OfType<RelatedBlockView>().First(r => r.Cards.Count > 0);
             Sheet.Stack.Scroll.ScrollTo(Sheet.Stack.SlotOf(carousel));
@@ -297,7 +302,7 @@ namespace TileStories.Tests
             // - the Today Map has two looks (static, bridge) and its view names the look on its root
             BlockRegistry.Shared.TryGet("today_map", out var definition);
             Assert.GreaterOrEqual(definition.Variants.Count, 2, "precondition: the kind has another look to change to");
-            string current = BlockLibraryRule.DefaultVariant(Session.CardSettings, definition);
+            string current = BlockLibraryRule.DefaultVariant(CardHost.Of(Session).CardSettings, definition);
             string other = definition.Variants.First(v => v != current);
             var view = Sheet.Stack.BoundViews.OfType<TodayMapBlockView>().First();
             Assert.IsTrue(view.Root.ClassListContains("card-today--" + current), "precondition: the Block Library default look");
@@ -345,9 +350,9 @@ namespace TileStories.Tests
             //   set and cleared the selection each time, so the developer's first edit closed the card being read
             yield return OpenFull("lamp");
             var config = ConfigCopy();
-            Session.ApplyDemoField(config.demo_field);
-            Session.ApplyDisplacementDemo(config.displacement_demo);
-            Session.ApplySearchDemo(config.search_demo);
+            WallDemoHost.Of(Session).ApplyDemoField(config.demo_field);
+            WallDemoHost.Of(Session).ApplyDisplacementDemo(config.displacement_demo);
+            WallDemoHost.Of(Session).ApplySearchDemo(config.search_demo);
             yield return CardTestInput.Settle(0.3f);
             Assert.AreEqual("lamp", SelectionEventBus.CurrentPoiId, "no demo is on: the marker set did not change, so nothing is deselected");
             Assert.IsTrue(Sheet.IsOpen, "and the open card stays open");
@@ -356,13 +361,13 @@ namespace TileStories.Tests
             // - a demo really replacing the marker set is still a new search set: the selection goes (the rule this fix kept)
             var on = ConfigCopy().demo_field;
             on.enabled = true;
-            Session.ApplyDemoField(on);
+            WallDemoHost.Of(Session).ApplyDemoField(on);
             yield return CardTestInput.Settle(0.3f);
             Assert.IsNull(SelectionEventBus.CurrentPoiId, "the LOD demo field replaced the markers: nothing stays selected across the swap");
             Assert.IsFalse(Sheet.IsOpen);
             var off = ConfigCopy().demo_field;
             off.enabled = false;
-            Session.ApplyDemoField(off);
+            WallDemoHost.Of(Session).ApplyDemoField(off);
             yield return CardTestInput.Settle(0.3f);
         }
 
@@ -396,8 +401,8 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator ACardPush_NeverTouchesAPointsNameCategorySummaryOrKeywords()
         {
-            var lamp = Session.SearchPois.Single(p => p.id == "lamp");
-            var painting = Session.SearchPois.Single(p => p.id == "painting");
+            var lamp = FindHost.Of(Session).SearchPois.Single(p => p.id == "lamp");
+            var painting = FindHost.Of(Session).SearchPois.Single(p => p.id == "painting");
             string[] before = { lamp.name, lamp.category, lamp.summary, string.Join(",", lamp.search_keywords), lamp.hierarchy_level_key, painting.name, painting.summary };
 
             yield return Push(c =>
@@ -433,7 +438,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheDemoCard_IsOffByDefault_TheShippedWallOpensNoCardByItself()
         {
-            Assert.IsFalse(Session.CardSettings.demo_card.enabled, "the shipped config has it OFF");
+            Assert.IsFalse(CardHost.Of(Session).CardSettings.demo_card.enabled, "the shipped config has it OFF");
             yield return CardTestInput.Settle();
             Assert.IsFalse(Sheet.IsOpen, "no card opens by itself");
             Assert.IsNull(SelectionEventBus.CurrentPoiId);

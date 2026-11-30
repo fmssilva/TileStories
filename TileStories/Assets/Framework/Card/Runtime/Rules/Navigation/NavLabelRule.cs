@@ -1,4 +1,6 @@
-namespace TileStories
+using TileStories.Data;
+
+namespace TileStories.Card
 {
     // What an icon-capable navigation item shows (_3.2 section 3, Labels), pure. Icon And Text (the default) shows both, Icon the
     // icon alone, Text the words alone; an unknown value reads as the default. An item with NO icon (a format section: formats have

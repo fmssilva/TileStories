@@ -1,6 +1,7 @@
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Resolves a POI's 3D position: non-null position is used directly,
     // otherwise falls back to origin. position_verified is never consulted here.

@@ -5,6 +5,10 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -53,7 +57,7 @@ namespace TileStories.Tests
             copy.card_settings.navigation.bar = new CardNavBarSettings();
             copy.card_settings.locate = new CardLocateSettings();
             edit?.Invoke(copy.card_settings);
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
             if (!Sheet.IsOpen || Card.ShownPoiId != poi) SelectionEventBus.Select(poi);
             yield return CardTestInput.Settle();

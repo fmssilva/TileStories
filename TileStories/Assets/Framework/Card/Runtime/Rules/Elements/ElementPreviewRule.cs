@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What a composed block's Preview shows (_3.3 R14.3, R17.1, R17.7), pure and recomputed on every Page edit:
     //   Automatic -- the Page's first picture-like row, first title-like row and first text row (ElementKindDefinition.PreviewRole), in PAGE

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // A video's chapters (_3.1 step 9B), pure: which authored rows become chips and which chip is lit at a time of the clip. A row shows when
     // it has a label and a time TimeCodeRule reads that falls inside the clip; the chips run in time order whatever order they were written in

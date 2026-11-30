@@ -1,7 +1,8 @@
 using System.Globalization;
 using UnityEngine.UIElements;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The person block (_3.1 Tier 1 group B): someone in the point's story -- a name, an optional role and text (a
     // CardTextView), beside a round monogram (the first letter of the name) that holds the place of the photo Tier 2 brings.

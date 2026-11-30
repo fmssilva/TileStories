@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The rim light (_3.3 P4.4c2, R11 v3): ONE layer, the light that sweeps the rim of the block being read (LitBlockRule: the shown framed
     // block whose centre is nearest 45 % down the viewport), lighting the rim's inner band -- never its outer line, the block's measured

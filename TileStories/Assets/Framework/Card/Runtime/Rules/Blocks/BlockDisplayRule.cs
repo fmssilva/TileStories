@@ -1,4 +1,6 @@
-namespace TileStories
+using TileStories.Data;
+
+namespace TileStories.Card
 {
     // How a block is displayed (_3.1 section 3, BlockInstanceData.display; step 9B made it live), pure: the instance's own display when its
     // kind offers it, else the kind's first display mode -- so an old config, a typo or a mode a kind dropped still shows the block.

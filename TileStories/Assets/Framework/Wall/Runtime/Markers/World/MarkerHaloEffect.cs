@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // One extra layer behind the symbol, in three variants that each have their own parameter
     // block in EffectDefaults: Ring (thin ring, breathing), Disc (filled disc, breathing) and

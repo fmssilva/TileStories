@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using TileStories.Editor;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {

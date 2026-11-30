@@ -5,6 +5,8 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Tests;
+using TileStories.Card;
+using TileStories.Data;
 
 namespace TileStories.Editor.Tests
 {

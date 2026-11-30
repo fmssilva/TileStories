@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Data
 {
     // The POI Detail Card's config (_3.1_POI_Card_Blocks.md section 5). Two places in config.json:
     //   card_settings (wall level, WallConfigData.card_settings) -- the card container and the Block Library
@@ -317,14 +318,6 @@ namespace TileStories
         public List<LocalizedEntry> definition = new();
     }
 
-    // One card UI text in every language it is written in, by its framework key (CardStrings.Keys)
-    [Serializable]
-    public class CardStringEntry
-    {
-        public string key;
-        public List<LocalizedEntry> text = new();
-    }
-
     [Serializable]
     public class CardContainerSettings
     {
@@ -449,14 +442,6 @@ namespace TileStories
         public string value = "";
         public string asset = "";
         public List<LocalizedEntry> asset_by_language = new();
-    }
-
-    // One language's text of a localized field
-    [Serializable]
-    public class LocalizedEntry
-    {
-        public string lang;
-        public string value;
     }
 
     // Every option string of the card config, shared by the runtime and the Editor dropdowns

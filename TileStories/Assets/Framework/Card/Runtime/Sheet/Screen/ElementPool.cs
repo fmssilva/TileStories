@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The rows a card view shows for its items (facts, buttons, events, paragraphs...), built once and reused on every bind: work plan
     // rule 2, never instantiate-and-destroy per tap. Row i is always the same object, made the first time a bind needs i rows; Take hands

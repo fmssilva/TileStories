@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.DevTools;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Lives on the outline grid root (OutlinePreviewSpawner). Same shape as EffectsPreviewFocus: owns
     // a dedicated grid camera kept consistent with the main camera (field of view, render target,

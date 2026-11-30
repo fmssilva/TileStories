@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Dev-only "Add LOD demo field" (DemoFieldSettings): spawns the DemoFieldLayout markers as REAL
     // POI_Marker instances at the field's pose (DemoFieldStage decides it), so the real LODController

@@ -4,6 +4,9 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Find;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -35,16 +38,16 @@ namespace TileStories.Tests
             SelectionEventBus.Clear();
             yield return OpenFull("lamp");
             var neighbours = Sheet.Stack.BoundViews.OfType<ShowOnWallBlockView>().Last();
-            var lampPoi = Session.SearchPois.First(p => p.id == "lamp");
+            var lampPoi = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp");
             POIPositionResolver.TryResolvePosition(lampPoi, out var here, logErrors: false);
-            var expected = Session.SearchPois.Where(p => p.id != "lamp")
+            var expected = FindHost.Of(Session).SearchPois.Where(p => p.id != "lamp")
                 .Select(p => (p, ok: POIPositionResolver.TryResolvePosition(p, out var at, logErrors: false), at))
                 .Where(x => x.ok)
                 .OrderBy(x => Vector3.Distance(here, x.at)).ThenBy(x => x.p.id, System.StringComparer.Ordinal)
                 .Take(3).Select(x => x.p.id).ToList();
             CollectionAssert.AreEqual(expected, neighbours.Neighbours.Select(n => n.PoiId).ToList(), "the nearest three, nearest first");
             for (int i = 0; i < 3; i++)
-                Assert.AreEqual(BlockStackBuilder.CardTitleOf(Session.SearchPois.First(p => p.id == expected[i]), "en", "en"), neighbours.Neighbours[i].Title.text, "named by card title");
+                Assert.AreEqual(BlockStackBuilder.CardTitleOf(FindHost.Of(Session).SearchPois.First(p => p.id == expected[i]), "en", "en"), neighbours.Neighbours[i].Title.text, "named by card title");
             yield return ScrollTo(neighbours);
             yield return Capture("Card_Lamp_ShowOnWall_Neighbours");
             yield return ScrollAndTap(neighbours.Neighbours[0].Button);

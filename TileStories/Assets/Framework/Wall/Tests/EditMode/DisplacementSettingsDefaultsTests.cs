@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using TileStories.Data;
 
 namespace TileStories.Tests
 {

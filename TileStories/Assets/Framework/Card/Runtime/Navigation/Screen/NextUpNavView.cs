@@ -1,7 +1,8 @@
 using System.Globalization;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The next_up navigation element (_3.2 section 5.2, canvas B4, linear): a gentle guided path along the card. It names the block AFTER
     // the one being read -- "Up next", that block's heading, and "5 of 13" (its place among ALL the card's blocks a jump can land on) --

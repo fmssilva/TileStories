@@ -1,8 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The wall_locator block (_3.1 Tier 2 group B): where this POI is along its wall, from the wall's POI positions
     // (WallAxisRule: nothing authored). The POIs are the running wall's (BlockBindContext.Taxonomy.pois).

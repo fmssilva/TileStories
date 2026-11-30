@@ -5,6 +5,11 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -30,7 +35,7 @@ namespace TileStories.Tests
         [UnitySetUp]
         public IEnumerator NothingWasReadBefore()
         {
-            Card.State = new CardLocalState(new MemoryCardStateStore(), Session.SearchConfig.wall_id);
+            Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             yield break;
         }
 
@@ -42,7 +47,7 @@ namespace TileStories.Tests
             copy.card_settings.navigation.layout = layout;
             // - the tabs and pages layouts' own switch, the Family Pager, draws only while the Navigation Bar is off
             copy.card_settings.navigation.bar.enabled = false;
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
         }
 

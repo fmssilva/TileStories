@@ -2,8 +2,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Dev-only "Add outline demo grid" (outline_preview): spawns a labelled grid of REAL markers so a
     // developer sees every configured outline level's colour, dash pattern and spin running, without

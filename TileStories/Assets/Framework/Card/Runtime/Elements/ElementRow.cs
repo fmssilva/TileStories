@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // One row of an Elements field (_3.3 R14.1, R17), a typed view over the BlockItemData that stores it. A row is EITHER an element (its
     // kind's key, that kind's sub-fields and style values, an optional media list) OR a reference to another row (ElementRef). Both carry a

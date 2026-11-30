@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The status block (_3.1 Tier 1, step 5b): the POI's condition drawn the way its MARKER draws it -- the same ring
     // picture (the line style of its Outline Types row, from the marker's own Rings) in the same colour, both resolved

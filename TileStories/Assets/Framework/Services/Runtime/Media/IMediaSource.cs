@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Services
 {
     // Where a card block gets its media (images, audio, video...) (_3.1 step 5). A block loads LAZILY when it is
     // bound and releases when it is unbound (work plan performance rule 3): nothing a card might show is held in

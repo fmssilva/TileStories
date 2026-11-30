@@ -1,4 +1,7 @@
-namespace TileStories
+using TileStories.Data;
+using TileStories.Services;
+
+namespace TileStories.Card
 {
     // The media family: the point's pictures -- a gallery, a before / after pair, one picture to zoom into, a picture with
     // spots to tap.

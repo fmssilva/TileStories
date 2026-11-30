@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using NUnit.Framework;
 using TileStories;
+using TileStories.Services;
 
 namespace TileStories.Tests
 {

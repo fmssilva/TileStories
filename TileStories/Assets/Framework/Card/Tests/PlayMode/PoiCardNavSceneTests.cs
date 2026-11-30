@@ -6,6 +6,11 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -37,7 +42,7 @@ namespace TileStories.Tests
         [UnitySetUp]
         public IEnumerator UseAnInMemoryCardStateAndRecordTheEvents()
         {
-            Card.State = new CardLocalState(new MemoryCardStateStore(), Session.SearchConfig.wall_id);
+            Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             _events = new RecordingCardEvents();
             Card.Events = _events;
             yield break;
@@ -80,7 +85,7 @@ namespace TileStories.Tests
         {
             var copy = ConfigCopy();
             edit(copy);
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
         }
 
@@ -133,7 +138,7 @@ namespace TileStories.Tests
             Assert.AreEqual(Element, jump.Variant, "nav_jump: the element that asked");
             Assert.AreEqual(section.Key, jump.Value, "nav_jump: the section");
             Assert.AreEqual(Lamp, jump.PoiId);
-            Assert.AreEqual(Session.SearchConfig.wall_id, jump.WallId);
+            Assert.AreEqual(FindHost.Of(Session).SearchConfig.wall_id, jump.WallId);
         }
 
         [UnityTest]

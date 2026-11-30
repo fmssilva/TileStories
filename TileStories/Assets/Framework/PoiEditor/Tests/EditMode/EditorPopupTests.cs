@@ -7,6 +7,8 @@ using TileStories.Editor;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
+using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Tests
 {

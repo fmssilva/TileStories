@@ -1,7 +1,7 @@
 using System;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's ONE overlay owner (_3.2 sections 4.2 and 5.3, step 8): the `menu` layer of the card, over the sheet and BELOW the full view
     // (TakeoverView), and the one place that decides what is open over the card and when it closes. ONE thing at a time, of two kinds:

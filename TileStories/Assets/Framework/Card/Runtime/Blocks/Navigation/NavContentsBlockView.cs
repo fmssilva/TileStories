@@ -2,8 +2,10 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The nav_contents block (_3.2 section 5.6, D2): the card's contents at L3 -- under each section's name (the family icon in its colour and
     // its words) one row per TARGET block, in the stack's order: a marker, the block's heading (else its kind's words) and its minutes

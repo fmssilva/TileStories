@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // How a row moves (_3.3 R17.3, R6, R11 v4), pure: every answer is a number the motion driver writes as a transform or an opacity, never a
     // layout property (the AR camera runs beside the card). A row stores ONE motion value (effect + strength); Auto plays the element's own

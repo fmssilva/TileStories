@@ -4,6 +4,10 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -28,7 +32,7 @@ namespace TileStories.Tests
             Assert.AreEqual(1, _cardEvents.Raised.Count, "one event for the thumb");
             var first = _cardEvents.Raised[0];
             Assert.AreEqual(CardEventKinds.Feedback, first.Kind);
-            Assert.AreEqual(Session.SearchConfig.wall_id, first.WallId);
+            Assert.AreEqual(FindHost.Of(Session).SearchConfig.wall_id, first.WallId);
             Assert.AreEqual("lamp", first.PoiId);
             Assert.AreEqual("block_46", first.BlockKey);
             Assert.AreEqual("thumbs", first.Variant);

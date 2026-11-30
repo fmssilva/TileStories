@@ -6,6 +6,8 @@
 // formats under Group By = Format) -- read from the REAL model of the busiest card of the wall, not guessed from the family list.
 
 using System.Collections.Generic;
+using TileStories.Card;
+using TileStories.Data;
 
 namespace TileStories.Editor
 {

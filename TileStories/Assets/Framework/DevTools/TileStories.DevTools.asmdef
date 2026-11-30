@@ -3,8 +3,13 @@
     "rootNamespace": "TileStories",
     "references": [
         "GUID:9684a9acb0ad15443a3df046d245f1cb",
+        "TileStories.Card",
+        "TileStories.Find",
+        "TileStories.Data",
+        "TileStories.Services.Ui",
         "TileStories.Services",
         "TileStories.LookKit",
+        "TileStories.AppShell",
         "Unity.InputSystem",
         "Immersal.Core",
         "Unity.TextMeshPro"

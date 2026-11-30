@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // Pure placement of the minimap's dots (spec _2.6 section 8): which two world axes the map shows
     // (projection) and which world rectangle fills it (bounds), then POI position -> 0..1 map position.

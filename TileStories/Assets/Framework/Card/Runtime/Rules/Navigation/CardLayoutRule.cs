@@ -1,4 +1,6 @@
-namespace TileStories
+using TileStories.Data;
+
+namespace TileStories.Card
 {
     // The card's LAYOUT (_3.2 section 6.1, steps 13-14), pure: how the SAME bound slots of the stack are arranged -- never what a block's view
     // draws (a kind's view never learns which layout it is in). CardLayoutView applies what it says; NavController asks it where a jump goes.

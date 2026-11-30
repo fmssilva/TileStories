@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Data
 {
     // Every option string the composed blocks' data shares (_3.3 R14, R17), for the runtime and the Editor dropdowns: the same shape as
     // CardOptions, kept beside the element code. In each list the FIRST value is the default, also read for an unknown stored value.

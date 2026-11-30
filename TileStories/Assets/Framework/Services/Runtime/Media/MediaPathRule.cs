@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Services
 {
     // What media an Asset field holds (_3.1 section 5.3). A kind names it on the field (BlockFieldDefinition.Media), so the
     // Editor filters its object field and the rule below checks the file type. Kinds add values with their tier.

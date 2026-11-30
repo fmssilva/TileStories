@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Core invariant (spec §2): every distance value in this domain is the real
     // 3D Euclidean distance from the camera to that specific marker's world

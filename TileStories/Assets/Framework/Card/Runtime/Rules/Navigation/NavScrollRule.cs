@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Where a navigation jump lands and which section the reader is in (_3.2 section 4.4), pure: NavController only applies it.
     // Everything is measured in the stack's own content (a slot's layout.y, the scroll offset): the nav chrome sits OUTSIDE the

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // IMediaSource over Resources.Load, the same pattern the marker icon and font libraries use: card media lives
     // in a folder inside a Resources folder of the wall (card_settings.media_resources_path). Loads are counted per

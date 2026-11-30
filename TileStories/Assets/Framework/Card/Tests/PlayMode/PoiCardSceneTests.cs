@@ -4,6 +4,11 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -17,7 +22,7 @@ namespace TileStories.Tests
         private HeaderBlockView Header => (HeaderBlockView)Sheet.Stack.BoundViews[0];
 
         // The running wall's own card settings (the host reads them on every selection)
-        private CardSettings LiveSettings => Session.CardSettings;
+        private CardSettings LiveSettings => CardHost.Of(Session).CardSettings;
 
         private IEnumerator Select(string poiId)
         {
@@ -50,7 +55,7 @@ namespace TileStories.Tests
             Assert.LessOrEqual(Header.PeekPart.worldBound.yMax, card.yMax + 1f, "peek shows the whole bar");
             Assert.IsTrue(Header.BarTitleShown, "at Peek the bar carries the title");
             Assert.GreaterOrEqual(Header.HeroPart.Q<Label>("card-header-subtitle").worldBound.yMin, card.yMax - 1f, "...and nothing of the hero below it");
-            Assert.AreEqual(ConfigCopy().pois.Single(p => p.id == "lamp").name, Session.SearchPois.First(p => p.id == "lamp").name, "the card never renames the POI");
+            Assert.AreEqual(ConfigCopy().pois.Single(p => p.id == "lamp").name, FindHost.Of(Session).SearchPois.First(p => p.id == "lamp").name, "the card never renames the POI");
             yield return Capture("Card_Lamp_Peek");
         }
 
@@ -396,8 +401,8 @@ namespace TileStories.Tests
             }, ShownKinds().Where(k => builtIn.TryGet(k, out _) && k != BuiltInBlocks.Model3DKind && k != BuiltInBlocks.Panorama360Kind
                 && k != BuiltInBlocks.PlaceInArKind).ToList(),
                 "one block per kind and variant of Tiers 1 to 4 (the sticky look left out by the default bar), nothing skipped");
-            var lampConfig = Session.SearchPois.First(p => p.id == "lamp");
-            CollectionAssert.IsEmpty(BlockStackBuilder.Build(lampConfig, LiveSettings, BlockRegistry.Shared, Session.SearchPois).Skipped, "no authored block skipped");
+            var lampConfig = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp");
+            CollectionAssert.IsEmpty(BlockStackBuilder.Build(lampConfig, LiveSettings, BlockRegistry.Shared, FindHost.Of(Session).SearchPois).Skipped, "no authored block skipped");
             var variants = Sheet.Stack.BoundViews.Select(v => v.Root.GetClasses().FirstOrDefault(c => c.Contains("--"))).Where(c => c != null).ToList();
             foreach (string look in new[] { "card-timeline--vertical", "card-timeline--horizontal", "card-person--row", "card-person--card" })
                 CollectionAssert.Contains(variants, look, "each variant on the card");
@@ -414,12 +419,12 @@ namespace TileStories.Tests
             yield return OpenFull("lamp");
             // - the question that waits for the reading is revealed the way a visitor does it, so every slot can be measured
             yield return ReadTheWholeCard();
-            var lampConfig = Session.SearchPois.First(p => p.id == "lamp");
+            var lampConfig = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp");
             var strings = new CardStrings(Card.StringTable.Entries(), Card.StringSources.Entries(), LiveSettings.strings, "en", "en");
             var stack = Sheet.Stack;
             var views = stack.BoundViews;
             // - the card's order, not the authored one: the sources close the card (Sources At The End)
-            var built = BlockStackBuilder.Build(lampConfig, LiveSettings, BlockRegistry.Shared, Session.SearchPois).Entries;
+            var built = BlockStackBuilder.Build(lampConfig, LiveSettings, BlockRegistry.Shared, FindHost.Of(Session).SearchPois).Entries;
             Assert.AreEqual(lampConfig.card.blocks.Count, built.Count, "precondition: every authored block is on the card");
             // - _3.3 P4.4a: a pinned-top look (the hero chip) is the hero's Listen, with no slot or heading of its own; the default bar's Sticky
             //   Action (Automatic) leaves the footer look out
@@ -511,7 +516,7 @@ namespace TileStories.Tests
             var rich = Sheet.Stack.BoundViews.OfType<RichTextBlockView>().ToList();
             Assert.AreEqual(1, rich.Count);
             StringAssert.Contains("last refuge of the garrison", rich[0].Body.Paragraphs[0].text);
-            Assert.AreEqual(ConfigCopy().pois.Single(p => p.id == "lamp_military").name, Session.SearchPois.First(p => p.id == "lamp_military").name, "the card never renames the POI");
+            Assert.AreEqual(ConfigCopy().pois.Single(p => p.id == "lamp_military").name, FindHost.Of(Session).SearchPois.First(p => p.id == "lamp_military").name, "the card never renames the POI");
         }
 
         [UnityTest]
@@ -564,7 +569,7 @@ namespace TileStories.Tests
         public IEnumerator UseAnInMemoryCardState()
         {
             _cardStore = new MemoryCardStateStore();
-            Card.State = new CardLocalState(_cardStore, Session.SearchConfig.wall_id);
+            Card.State = new CardLocalState(_cardStore, FindHost.Of(Session).SearchConfig.wall_id);
             _cardEvents = new RecordingCardEvents();
             Card.Events = _cardEvents;
             yield break;
@@ -594,7 +599,7 @@ namespace TileStories.Tests
             Assert.IsInstanceOf<PlayerPrefsCardStateStore>(DeviceStateStore.App, "the app keeps the visitor's state in PlayerPrefs");
             var device = DeviceStateStore.Current as MemoryCardStateStore;
             Assert.IsNotNull(device, "precondition: the run gave the device a store of its own, never the developer's PlayerPrefs");
-            string wall = Session.SearchConfig.wall_id;
+            string wall = FindHost.Of(Session).SearchConfig.wall_id;
             string answerKey = new CardLocalState(device, wall).KeyOf("lamp", "block_43", "answer-0");
             Assert.IsFalse(device.TryGet(answerKey, out _), "precondition: nothing saved under the key");
             Card.State = null; // - the host builds its own on the next selection: the device's
@@ -614,6 +619,6 @@ namespace TileStories.Tests
 
         private T Only<T>() where T : class, IBlockView => Sheet.Stack.BoundViews.OfType<T>().Single();
 
-        private string StoredKey(string poiId, string block, string slot) => "ts.card." + Session.SearchConfig.wall_id + "." + poiId + "." + block + "." + slot;
+        private string StoredKey(string poiId, string block, string slot) => "ts.card." + FindHost.Of(Session).SearchConfig.wall_id + "." + poiId + "." + block + "." + slot;
     }
 }

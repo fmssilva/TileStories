@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // The visitor words an APP adds to the card (_3.1 step 11-fix): one CardStringTable per app, registered under the app's name the
     // same way an app registers its block kinds (BlockRegistry.Shared) and its services (CardServices.Shared), so a kind an app ships

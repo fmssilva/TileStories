@@ -7,6 +7,8 @@ using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEngine;
 using TileStories.Tests;
+using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {

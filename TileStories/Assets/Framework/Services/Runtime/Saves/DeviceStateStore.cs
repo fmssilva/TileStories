@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Services
 {
     // Where this device keeps what its visitor did and picked between launches: the card's answers, votes, revealed blocks, language and
     // light / dark (CardLocalState), the search's recent queries (RecentSearchesManager) and its last result view (ViewModeControl). ONE

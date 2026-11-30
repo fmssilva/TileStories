@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // A fake preview stage that never touches the scene (_3.1 step 10A.2): what Phase A's gallery card previews through,
     // and what tests hand CardPreviewService so "a model loaded" is a fact they can count, never a real glTFast import or

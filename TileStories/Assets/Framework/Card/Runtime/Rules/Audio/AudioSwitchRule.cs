@@ -1,4 +1,6 @@
-namespace TileStories
+using TileStories.Data;
+
+namespace TileStories.Card
 {
     // What happens when the visitor starts an audio while another one is going (_3.1 step 9A; the work plan's Stage 2 item 3: never two
     // clips at once, "either fades out the current clip and plays the new one, or queues it, per a user-facing setting"). The setting is

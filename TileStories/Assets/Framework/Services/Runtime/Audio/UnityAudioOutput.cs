@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // IAudioOutput over the ONE AudioSource of the card's audio (_3.1 step 9A): 2D (a narration is not placed in the room), no loop, no
     // play-on-awake. CardAudioPlayer creates it; nothing else in the app owns an AudioSource for the card.

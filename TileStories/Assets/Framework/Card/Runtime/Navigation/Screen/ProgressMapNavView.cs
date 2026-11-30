@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The progress_map navigation element (_3.2 section 5.1, canvas E2, an L1 map in almost no space): a thin bar split into one segment
     // per section, each as wide as its share of the card's targets (ProgressMapRule) but never narrower than a whole tap target. Each

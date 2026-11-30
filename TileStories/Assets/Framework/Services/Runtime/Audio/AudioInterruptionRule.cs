@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Services
 {
     // What a narration does when the phone interrupts it (_3.1 step 9A; the work plan's Stage 2 item 3 -- two DIFFERENT triggers, two
     // different callbacks). Pure: the service asks it what to do and does it.

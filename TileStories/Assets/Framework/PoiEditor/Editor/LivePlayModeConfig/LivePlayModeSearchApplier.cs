@@ -1,11 +1,14 @@
 using System.Text;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {
     // Live Play Mode updates for the Select, Filter & Search domain (_2.6): its settings block, the keyword
     // vocabulary (custom search fields, synonym groups) and each POI's own searchable text (summary, keywords,
-    // custom-field keywords). WallSession.ApplySearchSettings rebuilds the index and the search UI. A POI's
+    // custom-field keywords). FindHost.Of(WallSession).ApplySearchSettings rebuilds the index and the search UI. A POI's
     // name, its taxonomy rows and their Search Keywords belong to the Marker applier, whose seam re-indexes too.
     public class LivePlayModeSearchApplier : ILivePlayModeApplier
     {
@@ -35,6 +38,6 @@ namespace TileStories.Editor
         }
 
         // Hand the running wall its own copy so it can never mutate the authoring config
-        public void Apply(WallSession session, WallConfigData configCopy) => session.ApplySearchSettings(configCopy);
+        public void Apply(WallSession session, WallConfigData configCopy) => FindHost.Of(session).ApplySearchSettings(configCopy);
     }
 }

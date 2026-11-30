@@ -1,4 +1,7 @@
-namespace TileStories
+using TileStories.Data;
+using TileStories.Services;
+
+namespace TileStories.Card
 {
     // The guides family: what the visitor listens to -- an audio guide, in a full player or as a chip pinned under the header.
     // Part of BuiltInBlocks (BuiltInBlocks.cs registers every kind, in catalog order): each kind's key, variant and

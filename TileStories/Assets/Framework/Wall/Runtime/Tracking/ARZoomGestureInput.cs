@@ -1,8 +1,10 @@
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Services;
 using EnhancedTouch = UnityEngine.InputSystem.EnhancedTouch;
 using InputTouchPhase = UnityEngine.InputSystem.TouchPhase;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Recognizes pinch and double-tap zoom gestures from real touch input and
     // forwards them to ARZoomController.OnPinch / ARZoomController.OnDoubleTap.

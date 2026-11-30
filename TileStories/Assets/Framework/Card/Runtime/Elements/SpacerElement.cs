@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The spacer element (_3.3 R14.2): extra room between two rows, small / medium / large on the spacing scale (Components.uss). Nothing to
     // read, nothing to tap.

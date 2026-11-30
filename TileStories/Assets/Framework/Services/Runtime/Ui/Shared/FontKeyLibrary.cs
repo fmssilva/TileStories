@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using FontAsset = UnityEngine.TextCore.Text.FontAsset;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // A plain "key -> font" lookup asset. Same shape as SpriteKeyLibrary
     // (_2.2.1_Marker_Design.md), kept as its own class rather than a shared generic:

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The wall's glossary (card_settings.glossary) in one card's language: a [[term]] of a card text is looked up here
     // for the definition the visitor taps open. Language -> fallback -> any, like every localized card field.

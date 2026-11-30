@@ -1,12 +1,13 @@
 {
-    "name": "TileStories",
-    "rootNamespace": "TileStories",
+    "name": "TileStories.Wall",
+    "rootNamespace": "TileStories.Wall",
     "references": [
+        "TileStories.Data",
+        "TileStories.Services",
+        "TileStories.Services.Ui",
         "Unity.InputSystem",
         "Immersal.Core",
-        "Unity.TextMeshPro",
-        "TileStories.LookKit",
-        "TileStories.Services"
+        "Unity.TextMeshPro"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

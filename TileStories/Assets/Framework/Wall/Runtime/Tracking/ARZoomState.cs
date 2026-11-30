@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Global, FOV-based AR camera zoom state. One system writes (ARZoomController),
     // all others read (LODController via effective distance) -- no tight coupling.
@@ -28,6 +28,6 @@ namespace TileStories
         }
 
         // Back to a fresh domain: no zoom (StaticState.ResetAll)
-        internal static void ResetStaticState() => ZoomFactor = 1f;
+        public static void ResetStaticState() => ZoomFactor = 1f;
     }
 }

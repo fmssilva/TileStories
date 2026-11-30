@@ -10,11 +10,15 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using TileStories.Tests;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
     // Phase B of the Navigation Bar's Editor component (_3.3 S4 third round): while Play Mode runs, edits in the REAL POI Editor window reach the
-    // OPEN card through the live-sync path every Detail Card row uses (DrawConfigMutationScope -> the card applier -> WallSession.ApplyCardSettings
+    // OPEN card through the live-sync path every Detail Card row uses (DrawConfigMutationScope -> the card applier -> CardHost.Of(WallSession).ApplyCardSettings
     // -> the host's rebind): real typing of a group's name shows as that group's words on the bar, a real click on a group's trash takes it
     // off the bar, an option picked (Indicator: Pill) changes how the chosen group is drawn, and Ctrl+Z walks each back on the running card.
     public class LivePlayModeNavigationBarTests
@@ -49,7 +53,7 @@ namespace TileStories.Editor.Tests
                 if (editorRig != null) UnityEngine.Object.Destroy(editorRig);
                 WallSession session = null;
                 PoiCardHost card = null;
-                for (int i = 0; i < 900 && (session == null || session.SearchPois.Count == 0 || card == null || card.Sheet == null); i++)
+                for (int i = 0; i < 900 && (session == null || FindHost.Of(session).SearchPois.Count == 0 || card == null || card.Sheet == null); i++)
                 {
                     session = UnityEngine.Object.FindFirstObjectByType<WallSession>();
                     card = UnityEngine.Object.FindFirstObjectByType<PoiCardHost>();
@@ -146,7 +150,7 @@ namespace TileStories.Editor.Tests
                 if (editorRig != null) UnityEngine.Object.Destroy(editorRig);
                 WallSession session = null;
                 PoiCardHost card = null;
-                for (int i = 0; i < 900 && (session == null || session.SearchPois.Count == 0 || card == null || card.Sheet == null); i++)
+                for (int i = 0; i < 900 && (session == null || FindHost.Of(session).SearchPois.Count == 0 || card == null || card.Sheet == null); i++)
                 {
                     session = UnityEngine.Object.FindFirstObjectByType<WallSession>();
                     card = UnityEngine.Object.FindFirstObjectByType<PoiCardHost>();

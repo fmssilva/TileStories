@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The dialogue block (_3.1 Tier 3, step 8B; look choices): a conversation told one line at a time, as chat bubbles. The first
     // line shows when the card opens; each tap on Continue shows the next. A line may offer up to three replies (DialogueRule:

@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // One facet group a visitor can filter by (spec _2.6 section 7): the four taxonomy tables, plus one group
     // per Keyword Field the developer ticked "Filter" on (its values = the keywords the POIs hold in it).

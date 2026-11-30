@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // What the last LOD evaluation decided, counted for a developer to read (the POI Editor's live LOD
     // readout): how many markers show, how many each rule hid, the clusters, and each Distance Band's

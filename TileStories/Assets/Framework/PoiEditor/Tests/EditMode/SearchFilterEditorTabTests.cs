@@ -10,6 +10,8 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
 using TileStories.Tests;
+using TileStories.Data;
+using TileStories.Find;
 
 namespace TileStories.Editor.Tests
 {
@@ -144,7 +146,7 @@ namespace TileStories.Editor.Tests
             {
                 foreach (var f in type.GetFields(BindingFlags.Public | BindingFlags.Instance))
                 {
-                    if (f.FieldType.IsClass && f.FieldType != typeof(string) && f.FieldType.Namespace == typeof(WallConfigData).Namespace)
+                    if (f.FieldType.IsClass && f.FieldType != typeof(string) && f.FieldType.Namespace?.StartsWith("TileStories") == true)
                     {
                         var inner = f;
                         Walk(f.FieldType, prefix + f.Name + ".", c => inner.GetValue(owner(c)));

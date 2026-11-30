@@ -1,6 +1,7 @@
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // One picture of a media element (_3.3 R14.2): a clipped frame (a CardImage: the "picture unavailable" words when the file cannot be
     // shown) whose proportion follows its picture (ElementMediaRule.FrameAspect, or a fixed one: the pair's 4:3), a rectangle or an arch (its

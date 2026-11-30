@@ -1,6 +1,6 @@
 using System;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // Abstraction over speech-to-text backends (spec _2.6 section 12).
     // The production backend wraps yasirkula/UnitySpeechToText (deferred -- see

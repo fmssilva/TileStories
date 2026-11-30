@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using NUnit.Framework;
+using TileStories.Card;
+using TileStories.Data;
 
 namespace TileStories.Editor.Tests
 {

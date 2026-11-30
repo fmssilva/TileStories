@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What is wrong with a composed block's rows (_3.3 R14.1, R17.8), pure: every problem names its ROW -- the surface, the row's number and
     // its element's name -- never an id alone, so the Editor can say "Page row 3 (Paragraph): Text is empty" (S3 words it). Checked per row:

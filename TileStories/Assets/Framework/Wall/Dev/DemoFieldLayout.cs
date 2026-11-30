@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Pure placement of the dev-only LOD demo field (DemoFieldSettings): which generated markers
     // exist, at which hierarchy level and category, and where. No scene, no MonoBehaviour: the

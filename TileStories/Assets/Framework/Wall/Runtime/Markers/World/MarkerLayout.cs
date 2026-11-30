@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Proportions, not pixels. Every offset is relative to the Symbol's own size,
     // so resizing the Symbol (Inspector, or later at runtime for LOD) re-derives

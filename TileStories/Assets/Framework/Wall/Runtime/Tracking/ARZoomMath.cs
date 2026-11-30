@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     /// <summary>
     /// Pure math helpers for zoom gestures (pinch and double-tap) and tap-button cycling.

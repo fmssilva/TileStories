@@ -1,6 +1,7 @@
 using System.Globalization;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What the generic COMPACT ROW says about a block (_3.2 section 6.2, step 12), pure: one look for every kind, read only from the stack
     // entry -- never from a loaded file, so a card of collapsed rows holds no media (the point of `expandable`).

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's long-text markup (_3.1 section 6, "inline glossary terms"): a text is split into paragraphs at blank
     // lines, and a glossary word is written [[term]] or [[shown words|term]] (the second form lets a Portuguese text

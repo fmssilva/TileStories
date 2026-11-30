@@ -8,6 +8,9 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 using TileStories;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
 #if UNITY_EDITOR
 using UnityEditor;

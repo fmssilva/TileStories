@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The one fit of the card's horizontal swipe tracks (the timeline's events, the related carousel's cards; _3.1 15.3.4, 15.4.6): every
     // cell gets CardTrackRule's width for the strip, from the cell's own USS (min-width = the cell token, margin-right = the gap) and -- while

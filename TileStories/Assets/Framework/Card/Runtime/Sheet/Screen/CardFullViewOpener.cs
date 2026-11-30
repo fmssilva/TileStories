@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What opens in the full view over the card (_3.2 steps 12, 16): a block among its siblings, a block's own pages (a gallery's
     // lightbox); the breadcrumb's section and the jump its tap makes; and, over a rebind of the SAME point, the block that was open,

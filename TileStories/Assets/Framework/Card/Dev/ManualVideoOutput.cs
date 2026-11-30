@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Video;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // A video device that decodes nothing and whose clip time moves only when a caller says (_3.1 step 9B): what the Phase A gallery card
     // plays through, and what tests hand the card's video service so video time is a number they set, never a real-time wait. It behaves like

@@ -1,4 +1,7 @@
-namespace TileStories
+using TileStories.Data;
+using TileStories.Services;
+
+namespace TileStories.Card
 {
     // The navigation family: blocks IN the card's flow that move the visitor inside it (_3.2 section 5.6). Part of BuiltInBlocks
     // (BuiltInBlocks.cs registers every kind, in catalog order). A nav block is never a navigation target itself (its family has In Nav

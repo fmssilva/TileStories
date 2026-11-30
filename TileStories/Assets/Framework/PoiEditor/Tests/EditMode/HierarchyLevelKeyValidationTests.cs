@@ -2,6 +2,7 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using TileStories.Data;
 
 namespace TileStories.Tests
 {
@@ -11,7 +12,7 @@ namespace TileStories.Tests
     // Pure data validation, no scene or rendering.
     public class HierarchyLevelKeyValidationTests
     {
-        private static TileStories.Editor.POIEditorToolWindow CreateWindowWithConfig(TileStories.WallConfigData config)
+        private static TileStories.Editor.POIEditorToolWindow CreateWindowWithConfig(TileStories.Data.WallConfigData config)
         {
             var window = EditorWindow.GetWindow<TileStories.Editor.POIEditorToolWindow>();
             var field = typeof(TileStories.Editor.POIEditorToolWindow).GetField("_config",
@@ -29,22 +30,22 @@ namespace TileStories.Tests
             return (System.Collections.Generic.List<TileStories.Editor.EditorAlertItem>)method.Invoke(window, null);
         }
 
-        private static TileStories.WallConfigData ConfigWithLevels(params string[] keys)
+        private static TileStories.Data.WallConfigData ConfigWithLevels(params string[] keys)
         {
-            var config = new TileStories.WallConfigData();
+            var config = new TileStories.Data.WallConfigData();
             if (keys != null)
             {
-                config.hierarchy_levels = new System.Collections.Generic.List<TileStories.HierarchyLevelEntry>();
+                config.hierarchy_levels = new System.Collections.Generic.List<TileStories.Data.HierarchyLevelEntry>();
                 foreach (var k in keys)
-                    config.hierarchy_levels.Add(new TileStories.HierarchyLevelEntry { key = k });
+                    config.hierarchy_levels.Add(new TileStories.Data.HierarchyLevelEntry { key = k });
             }
-            config.pois = new System.Collections.Generic.List<TileStories.POIData>();
+            config.pois = new System.Collections.Generic.List<TileStories.Data.POIData>();
             return config;
         }
 
-        private static void AddPoi(TileStories.WallConfigData config, string id, string hierarchyKey)
+        private static void AddPoi(TileStories.Data.WallConfigData config, string id, string hierarchyKey)
         {
-            config.pois.Add(new TileStories.POIData { id = id, hierarchy_level_key = hierarchyKey });
+            config.pois.Add(new TileStories.Data.POIData { id = id, hierarchy_level_key = hierarchyKey });
         }
 
         [Test]

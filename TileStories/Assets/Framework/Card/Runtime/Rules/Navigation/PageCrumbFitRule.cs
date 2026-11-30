@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Pure: how wide each part of the page's one-line breadcrumb (point > section > page) may be (_3.3 S2c). When the line does not fit, the
     // MIDDLE part is cut first (an ellipsis), then the point's, and the page's own name, the bold last part, only when nothing else is left.

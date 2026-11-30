@@ -6,6 +6,8 @@
 // Bar's Locate Button switch: a note says so while it is off. The (i) texts and Test guides live in POIEditorToolWindow.CardLocateHelp.cs.
 
 using UnityEngine;
+using TileStories.Card;
+using TileStories.Data;
 
 namespace TileStories.Editor
 {

@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The drawer_tree navigation element (_3.2 section 5.3, canvas C3, L1 + L2): the card's whole ontology as an OUTLINE in a drawer from
     // the side -- every section (a family, or a format with Group By = format) with its block count, and under each the kinds of block it

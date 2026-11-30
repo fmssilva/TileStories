@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using System.Globalization;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // How the card's scroll reads as CHAPTERS (_3.3 R10.7, R11), pure: the blocks of the scroll, in the stack's order, are cut into RUNS --
     // consecutive blocks of one family -- and each run is one glass sheet (SectionSheets draws it). A family that opens no section

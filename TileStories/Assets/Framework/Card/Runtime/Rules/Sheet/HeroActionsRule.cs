@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's actions at the foot of its hero (_3.3 R11 v3, R10.9, D5), pure: which blocks of the card the hero draws there --
     //   - Primary: the card's sticky call to action (the first Actions block in a footer look, BlockKindDefinition.FooterVariants): the

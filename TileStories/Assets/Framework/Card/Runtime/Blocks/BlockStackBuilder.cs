@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What a POI's card WILL show (_3.1 section 3), as one pure rule so "why is block X missing?" is a unit test,
     // not a debug session. In authored order, each instance is kept or skipped with its reason:

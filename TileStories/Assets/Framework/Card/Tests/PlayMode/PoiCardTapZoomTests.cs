@@ -6,6 +6,11 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 namespace TileStories.Tests
@@ -350,7 +355,7 @@ namespace TileStories.Tests
         public IEnumerator TheLampsTrueFalseStatement_ARealVerticalFingerScrollsTheStack_AndAnswersNothing_ARealSidewaysSwipeAnswers()
         {
             // - the answer goes into a memory store: a test run must never write the developer's saved answers
-            Card.State = new CardLocalState(new MemoryCardStateStore(), Session.SearchConfig.wall_id);
+            Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             yield return OpenLampCard();
             Card.Sheet.SetStop(SheetStopRule.Stop.Full);
             yield return CardTestInput.Settle();
@@ -412,7 +417,7 @@ namespace TileStories.Tests
         {
             var copy = ConfigCopy();
             copy.card_settings.container.full_height = fullHeight;
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
             SelectionEventBus.Select("painting");
             yield return CardTestInput.Settle();

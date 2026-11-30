@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The Page Chrome's top bar (_3.3 R17.5, S2c): a Back chevron in a 44 pt round target and the breadcrumb on ONE line -- "point > section >
     // page", the page's own name last and bold ("Castle > Media > 360"); a page with a big title of its own (a story) leaves its name out, the

@@ -2,8 +2,10 @@ using System.Collections.Generic;
 using TileStories.LookKit;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // One OPEN section's own parts (_3.3 fourth round, v6's Sections; Look Blocks = Open): what stands before it (the Divider), how it begins
     // (the Start: a tile row with rounded top corners, a wave, or nothing but its tint), its ground's tint (a Fade over its height, or a flat

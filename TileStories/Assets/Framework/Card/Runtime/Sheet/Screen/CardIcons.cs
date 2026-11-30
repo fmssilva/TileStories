@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's ONE icon set (_3.1 Tier 1): small line icons drawn by CardParts.uss from four generic parts -- a frame (a
     // ring or a box), two bars and a dot -- inside an 18 px glyph box; each key's class shows and places the parts. No

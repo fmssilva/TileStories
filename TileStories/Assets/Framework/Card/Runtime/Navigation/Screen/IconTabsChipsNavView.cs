@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The icon_tabs_chips navigation element (_3.2 section 5.1, canvas A2, L1 + L2): the icon tabs, and under them a row of chips for
     // the kinds of the CURRENT section that this card holds -- two taps to any block. The row follows the tab the spy marks and has chips

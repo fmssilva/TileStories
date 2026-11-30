@@ -1,6 +1,7 @@
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's "Show me where it is" button (_3.3 P2 review e, P3d), pure -- when it shows and where it rests; LocateFabView applies it:
     //   - a first-class action of every open card while the Navigation Bar and its Locate Button are on, at Half and Full (at Peek the wall

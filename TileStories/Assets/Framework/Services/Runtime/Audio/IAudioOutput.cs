@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // The sound device the card's audio plays through (_3.1 step 9A): the one seam between CardAudioService's decisions and Unity's
     // AudioSource. UnityAudioOutput is the app's; DevTools/ManualAudioOutput is the gallery's and the tests' -- a silent device whose

@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What the facets know about one block (_3.2 section 5.8): the format and the needs of its KIND and its minutes (ReadingTimeRule: the
     // Reading Time field or a clip's own length, 0 = none given). Plain data: the rule judges it, a view fills it

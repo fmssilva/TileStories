@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Which blocks the full view moves between without returning to the card (_3.2 section 5.7, step 16, F4), pure: a block's SIBLINGS are
     // the targets of its own section in the card's map (CardNavModel) whose kind supports the full view (lists the Expandable display, the

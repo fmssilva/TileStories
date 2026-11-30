@@ -5,6 +5,10 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 using FontAsset = UnityEngine.TextCore.Text.FontAsset;
 
 namespace TileStories.Tests
@@ -56,7 +60,7 @@ namespace TileStories.Tests
             var copy = ConfigCopy();
             copy.card_settings.sections = new CardSectionSettings();
             edit?.Invoke(copy.card_settings);
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
             if (!Sheet.IsOpen || Card.ShownPoiId != Painting) SelectionEventBus.Select(Painting);
             yield return CardTestInput.Settle();

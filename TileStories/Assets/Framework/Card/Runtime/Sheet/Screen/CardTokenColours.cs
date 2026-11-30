@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // A card colour token read BY NAME from C# (_3.2 step 6): a family's ColorToken is data ("--ts-family-about"), so a view cannot name
     // it in a stylesheet rule of its own. Every colour is the app THEME's (_3.3 R12.1), so this asks the theme the element sits under

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // The card's own UI texts (_3.1 step 5b, 30-ui-content.md: no visitor string in code). The framework ships a
     // default per key and language (CardStringTable, CardStrings.asset); an APP adds its own rows for the kinds it ships

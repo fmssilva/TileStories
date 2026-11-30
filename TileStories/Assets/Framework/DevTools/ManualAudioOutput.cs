@@ -1,6 +1,7 @@
 using UnityEngine;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.DevTools
 {
     // A silent sound device whose clip time moves only when a caller says (_3.1 step 9A): what the Phase A gallery card plays through,
     // and what tests hand the card's audio service so audio time is a number they set, never a real-time wait. It behaves like

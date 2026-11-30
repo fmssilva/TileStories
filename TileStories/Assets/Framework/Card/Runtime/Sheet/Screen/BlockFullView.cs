@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // "Open in full view" for ANY block (_3.2 section 6.2, step 12): the block is drawn in the card's TakeoverView by a SECOND view of its kind,
     // taken from the card's one BlockViewPool and bound through the takeover's own media scope -- while the card's own view of it (inline, or

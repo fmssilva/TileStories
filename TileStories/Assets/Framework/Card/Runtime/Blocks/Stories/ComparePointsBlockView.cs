@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The compare_points block (_3.1 Tier 1 group B): this point beside another point of the wall, by their condition. rings:
     // under the stack's heading (default: CardStrings compare_heading), two columns -- this point, then the other -- each

@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's chapters in the scroll (_3.3 P4.4c1, R11, R10.7): the stack's scroll blocks, cut by SectionSheetRule into runs of one
     // family, each run WRAPPED in one glass sheet -- its opener (SectionOpenerView), then its blocks' slots -- the sheets one after the other

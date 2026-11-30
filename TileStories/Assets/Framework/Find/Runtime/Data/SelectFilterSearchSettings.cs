@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Data
 {
     // The Select, Filter & Search domain's config block (WallConfigData.select_filter_search,
     // _2.6_Select_Filter_Search.md section 3). One sub-block per job, and one Editor Tab

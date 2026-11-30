@@ -1,7 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The quick_facts block (_3.1 Tier 1): short label + value pairs ("Built" 1147), in three looks -- chips (pills that
     // wrap), grid_hairline (two columns split by thin lines), big_numbers (the value large, the label under it). A row

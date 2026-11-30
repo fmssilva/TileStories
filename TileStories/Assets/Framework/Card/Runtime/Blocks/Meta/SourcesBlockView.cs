@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The sources block (_3.1 Tier 1, family meta): where the card's content comes from, under the stack's heading
     // (default: CardStrings sources_heading).

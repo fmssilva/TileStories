@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The gallery block (_3.1 Tier 2): the POI's pictures in one of four looks, and in every look a tap on a picture opens
     // it full screen (the lightbox: the shared PictureViewer, one page per picture, caption + credit under it).

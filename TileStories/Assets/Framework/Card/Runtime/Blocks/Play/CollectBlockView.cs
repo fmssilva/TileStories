@@ -1,7 +1,9 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The collect block (_3.1 Tier 3, step 8B; look add_to_story): this point's collectable item -- a stamp with the series it
     // belongs to and its name -- and one button, Add to my story. Collecting is remembered through the card's CardLocalState (the

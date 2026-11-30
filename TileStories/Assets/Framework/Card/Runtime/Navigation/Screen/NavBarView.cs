@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The Navigation Bar (_3.3 S4 third round, v5): ONE bar of the card's groups, as card_settings.navigation.bar configures it. NOT a registry
     // element: NavSlots binds it into the bottom host (floating over the screen's foot) or the top host (under the chrome row) while the bar

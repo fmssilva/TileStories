@@ -2,6 +2,7 @@ using System.IO;
 using UnityEditor;
 using UnityEditor.Media;
 using UnityEngine;
+using TileStories.Card;
 
 namespace TileStories.Editor
 {

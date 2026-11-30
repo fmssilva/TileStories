@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // One picture on the card (_3.1 step 7): a frame (Root, clipped), the picture inside it (Picture, a background image)
     // and the "picture unavailable" words shown instead when the file cannot be shown. Every picture of every Tier 2 kind

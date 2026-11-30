@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What a place_in_ar block asks to place (_3.1 step 10B.1): which block of which POI, the model and the block's choices
     public sealed class ArPlacementRequest
@@ -40,18 +41,5 @@ namespace TileStories
 
         // Take the placed model away (nothing placed: nothing happens)
         void Remove();
-    }
-
-    // The wall the placement stands on (_3.1 step 10B.1): whether it is localised, its frame (the POI positions' frame), where the viewer
-    // stands in it and a POI marker's size. The wall scene's is WallArSurface (WallSession + IWallTracker); the gallery and tests hand a
-    // ManualArWall.
-    public interface IArWall
-    {
-        bool IsLocalised { get; }
-        event Action LocalisationChanged;
-        Transform Root { get; }
-        bool TryGetViewer(out Vector3 wallPosition);
-        // The diameter of this POI's marker in the wall frame (its hierarchy level's size)
-        float MarkerDiameterOf(POIData poi);
     }
 }

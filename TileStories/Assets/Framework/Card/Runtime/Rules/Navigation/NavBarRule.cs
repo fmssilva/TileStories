@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The Navigation Bar (_3.3 S4 third round, v5), pure: what NavBarView draws from card_settings.navigation.bar and the card's map.
     //   - Items: the wall's Bar Groups rows, or -- with none -- the framework's six groups (DefaultRows: one per navigable family, in the

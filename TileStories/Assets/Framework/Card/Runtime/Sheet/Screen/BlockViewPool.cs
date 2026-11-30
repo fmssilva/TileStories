@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's block views, pooled per kind (work plan rule 2: never instantiate-and-destroy per tap; _3.1 section 3). Take hands out a
     // free view of a kind -- one made before, else a new one from the registry -- and Return gives it back for the next bind. Since _3.2 step

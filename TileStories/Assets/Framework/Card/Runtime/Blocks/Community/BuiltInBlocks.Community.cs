@@ -1,4 +1,7 @@
-namespace TileStories
+using TileStories.Data;
+using TileStories.Services;
+
+namespace TileStories.Card
 {
     // The community family: what the visitor tells back (_3.1 Tier 3). Part of BuiltInBlocks (BuiltInBlocks.cs registers every
     // kind, in catalog order): each kind's key, variant and field constants first, then the definitions. A vote is remembered by

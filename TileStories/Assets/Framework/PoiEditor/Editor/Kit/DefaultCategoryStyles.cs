@@ -12,6 +12,7 @@
 // not a generic abstraction, since each table uses a different entry type.
 
 using System.Collections.Generic;
+using TileStories.Data;
 
 namespace TileStories.Editor
 {

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // The framework's default wording of every card UI text (CardStrings.Keys), one row per key with its text in
     // each framework language and a note on where the card shows it (the POI Editor's Card Texts (i)). The asset

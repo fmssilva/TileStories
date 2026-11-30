@@ -1,6 +1,7 @@
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What chrome the open card shows now (_3.2 section 4.3), pure: CardChromeView measures and applies. Chrome = what the sheet holds
     // besides the header and the content: the TOP strip (the top navigation slot) and the BOTTOM area -- the sticky CTA footer and, under

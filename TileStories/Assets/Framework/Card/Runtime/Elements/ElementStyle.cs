@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // An element row's closed style options as classes on its component (_3.3 R14.2): ts-el--tone-<tone>, ts-el--size-<size>,
     // ts-el--align-<align>, a media row's ts-el--width-<inset | full-bleed> and ts-el--frame-<rectangle | arch>, and ts-el--preview on a

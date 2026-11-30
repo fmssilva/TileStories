@@ -5,11 +5,14 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
     // The dev-only search demo ("Add search demo", SearchDemoSettings) in the REAL wall scene, driven through
-    // WallSession.ApplySearchDemo -- the seam the Editor's live push calls -- and searched through the real
+    // WallDemoHost.Of(WallSession).ApplySearchDemo -- the seam the Editor's live push calls -- and searched through the real
     // search UI. Each demo control is changed alone and what really changed on the real markers is asserted;
     // every test case is found by its query; zoom-on-select runs on the real clump and a real cluster tap.
     [Category("Core")]
@@ -24,7 +27,7 @@ namespace TileStories.Tests
 
         private IEnumerator TurnOn(SearchDemoSettings settings)
         {
-            Session.ApplySearchDemo(settings);
+            WallDemoHost.Of(Session).ApplySearchDemo(settings);
             yield return Wait(1.2f);   // reveals finish
         }
 
@@ -36,25 +39,25 @@ namespace TileStories.Tests
         public IEnumerator TheDemo_TakesOverTheWall_OnItsOwnStage_ThenGivesItBack()
         {
             var wallCamera = new Pose(Cam.transform.position, Cam.transform.rotation);
-            int wallPois = Session.SearchPois.Count;
+            int wallPois = FindHost.Of(Session).SearchPois.Count;
             yield return TurnOn(Demo());
 
-            Assert.IsNotNull(Session.SearchDemoRoot);
-            Assert.AreEqual(DemoFieldStage.SearchDemoStagePosition, Session.SearchDemoRoot.transform.position, "its own stage");
+            Assert.IsNotNull(WallDemoHost.Of(Session).SearchDemoRoot);
+            Assert.AreEqual(DemoFieldStage.SearchDemoStagePosition, WallDemoHost.Of(Session).SearchDemoRoot.transform.position, "its own stage");
             Assert.AreEqual(DemoFieldStage.SearchDemoStagePosition, Cam.transform.position, "the camera moved there");
             int expected = Categories * 2 + SearchDemoLayout.TestPoiCount + SearchDemoLayout.ClumpCount;
             Assert.AreEqual(expected, DemoMarkers().Count);
             Assert.AreEqual(expected, Session.SpawnedMarkers.Count, "only the demo's markers run");
-            Assert.AreEqual(expected, Session.SearchPois.Count, "the search covers the demo's POIs");
+            Assert.AreEqual(expected, FindHost.Of(Session).SearchPois.Count, "the search covers the demo's POIs");
             Assert.AreEqual(expected, Host.Minimap.Positions.Count, "the map shows the demo");
             Assert.IsFalse(Session.LodSettings.enabled, "Run LOD off: LOD pauses on the demo");
             yield return Capture("Demo_On");
 
-            Session.ApplySearchDemo(new SearchDemoSettings { enabled = false });
+            WallDemoHost.Of(Session).ApplySearchDemo(new SearchDemoSettings { enabled = false });
             yield return Wait(0.5f);
-            Assert.IsNull(Session.SearchDemoRoot);
+            Assert.IsNull(WallDemoHost.Of(Session).SearchDemoRoot);
             Assert.AreEqual(wallCamera.position, Cam.transform.position, "the camera went back");
-            Assert.AreEqual(wallPois, Session.SearchPois.Count, "the wall's own POIs are searched again");
+            Assert.AreEqual(wallPois, FindHost.Of(Session).SearchPois.Count, "the wall's own POIs are searched again");
         }
 
         [UnityTest]
@@ -62,7 +65,7 @@ namespace TileStories.Tests
         {
             yield return TurnOn(Demo());
             var settings = ConfigCopy().select_filter_search.search;
-            var verdicts = SearchDemoCheck.Evaluate(Session.SearchIndex, settings);
+            var verdicts = SearchDemoCheck.Evaluate(FindHost.Of(Session).SearchIndex, settings);
             Assert.AreEqual(SearchDemoLayout.TestCases().Count, verdicts.Count);
             foreach (var v in verdicts)
             {
@@ -83,7 +86,7 @@ namespace TileStories.Tests
             yield return ApplySearch(s => s.search.typo_tolerance = 0);
             Host.SetQuery("lantren");
             Assert.IsEmpty(Host.State.Ids, "Typo Tolerance 0: the typo case finds nothing");
-            var flipped = SearchDemoCheck.Evaluate(Session.SearchIndex, ConfigCopy().select_filter_search.search).Single(v => v.Case.Query == "lantren");
+            var flipped = SearchDemoCheck.Evaluate(FindHost.Of(Session).SearchIndex, ConfigCopy().select_filter_search.search).Single(v => v.Case.Query == "lantren");
             Assert.IsTrue(flipped.Ok && !flipped.Found, "the readout's line flips with the setting: " + SearchDemoCheck.Line(flipped));
         }
 
@@ -96,7 +99,7 @@ namespace TileStories.Tests
             Assert.IsNotNull(chip, "the demo's Material keyword field is a filter group with a 'marble' chip");
             Press(chip);
             yield return null;
-            var marble = Session.SearchPois.Where(p => p.search_keyword_fields.Any(f => f.field_key == SearchDemoLayout.MaterialFieldKey && f.keywords.Contains("marble")))
+            var marble = FindHost.Of(Session).SearchPois.Where(p => p.search_keyword_fields.Any(f => f.field_key == SearchDemoLayout.MaterialFieldKey && f.keywords.Contains("marble")))
                 .Select(p => p.id).ToList();
             Assert.Greater(marble.Count, 0, "precondition: demo POIs hold marble");
             CollectionAssert.AreEquivalent(marble, Host.State.Ids, "only the marble POIs");
@@ -154,7 +157,7 @@ namespace TileStories.Tests
             Press(Host.Root.Q<Button>("search-filters"));
             Press(Host.Tray.Root.Q<Toggle>("facet-Category-" + category));
             yield return null;
-            var expected = Session.SearchPois.Where(p => p.category == category).Select(p => p.id);
+            var expected = FindHost.Of(Session).SearchPois.Where(p => p.category == category).Select(p => p.id);
             CollectionAssert.AreEquivalent(expected, Host.State.Ids, "every demo POI of that category, and nothing else");
             CollectionAssert.AreEquivalent(expected, MarkersAt(1f));
             yield return Capture("Demo_FilterCategory");
@@ -162,7 +165,7 @@ namespace TileStories.Tests
             string level = cfg.hierarchy_levels.OrderBy(l => l.priority).First().key;
             Press(Host.Tray.Root.Q<Toggle>("facet-Hierarchy-" + level));
             yield return null;
-            CollectionAssert.AreEquivalent(Session.SearchPois.Where(p => p.category == category && p.hierarchy_level_key == level).Select(p => p.id),
+            CollectionAssert.AreEquivalent(FindHost.Of(Session).SearchPois.Where(p => p.category == category && p.hierarchy_level_key == level).Select(p => p.id),
                 Host.State.Ids, "category AND level");
         }
 

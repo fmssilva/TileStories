@@ -11,6 +11,10 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 using TileStories.Tests;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -202,7 +206,7 @@ namespace TileStories.Editor.Tests
         // (the wall's card settings and the POI's card as the anchor's data -- what PoiCardHost reads), and ONLY the card domain re-applies.
         // The pixels of the open card are proven in PlayMode (PoiCardLiveUpdateTests) and through the real window (LivePlayModeCardTests).
         private static string CardProbe(WallSession session, MarkerView marker) =>
-            JsonUtility.ToJson(session.CardSettings) + "|" + JsonUtility.ToJson(marker.GetComponentInParent<POIAnchor>().Data.card);
+            JsonUtility.ToJson(CardHost.Of(session).CardSettings) + "|" + JsonUtility.ToJson(marker.GetComponentInParent<POIAnchor>().Data.card);
 
         private static Row CardRow(string field, Action<WallConfigData> edit) =>
             new Row { Field = field, Edit = edit, Probe = CardProbe, Only = "detail card" };
@@ -350,9 +354,9 @@ namespace TileStories.Editor.Tests
                     var ft = f.FieldType;
                     bool isList = ft.IsGenericType && ft.GetGenericTypeDefinition() == typeof(List<>);
                     var element = isList ? ft.GetGenericArguments()[0] : null;
-                    if (isList && element.IsClass && element != typeof(string) && element.Namespace == typeof(WallConfigData).Namespace)
+                    if (isList && element.IsClass && element != typeof(string) && element.Namespace?.StartsWith("TileStories") == true)
                         Walk(element, path + "[].");
-                    else if (!isList && ft.IsClass && ft != typeof(string) && ft.Namespace == typeof(WallConfigData).Namespace)
+                    else if (!isList && ft.IsClass && ft != typeof(string) && ft.Namespace?.StartsWith("TileStories") == true)
                         Walk(ft, path + ".");
                     else
                         Check(path);

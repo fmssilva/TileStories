@@ -11,6 +11,11 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using TileStories.Tests;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -183,14 +188,14 @@ namespace TileStories.Editor.Tests
                 // - the wall spawns its markers, a POI is selected the way a marker tap does, and the card is dragged to full
                 WallSession session = null;
                 PoiCardHost card = null;
-                for (int i = 0; i < 900 && (session == null || session.SearchPois.Count == 0 || card == null || card.Sheet == null); i++)
+                for (int i = 0; i < 900 && (session == null || FindHost.Of(session).SearchPois.Count == 0 || card == null || card.Sheet == null); i++)
                 {
                     session = UnityEngine.Object.FindFirstObjectByType<WallSession>();
                     card = UnityEngine.Object.FindFirstObjectByType<PoiCardHost>();
                     yield return null;
                 }
                 Assert.IsNotNull(session, "the wall scene runs a WallSession");
-                Assert.Greater(session.SearchPois.Count, 0, "the wall spawned its POIs");
+                Assert.Greater(FindHost.Of(session).SearchPois.Count, 0, "the wall spawned its POIs");
                 SelectionEventBus.Select("lamp");
                 yield return Frames(20);
                 var sheet = card.Sheet;
@@ -222,7 +227,7 @@ namespace TileStories.Editor.Tests
                 yield return _window.ClickAway();
                 yield return Frames(10);
                 Assert.AreEqual("Dismiss", CardStringTableChecks.WallWording(_window.Config.card_settings, CardStrings.Keys.Close, "en"), "the window's own config holds the typed wording");
-                Assert.AreEqual("Dismiss", CardStringTableChecks.WallWording(session.CardSettings, CardStrings.Keys.Close, "en"), "the running wall holds it (the push reached WallSession)");
+                Assert.AreEqual("Dismiss", CardStringTableChecks.WallWording(CardHost.Of(session).CardSettings, CardStrings.Keys.Close, "en"), "the running wall holds it (the push reached WallSession)");
                 Assert.AreEqual("Dismiss", sheet.CloseButton.tooltip, "the typed wording reached the open card (" + closeBefore + " -> Dismiss)");
                 Assert.AreEqual(SheetStopRule.Stop.Full, sheet.Stop, "the card kept its stop");
                 Assert.AreEqual(scrolled, sheet.Stack.Scroll.scrollOffset.y, 2f, "and its scroll");

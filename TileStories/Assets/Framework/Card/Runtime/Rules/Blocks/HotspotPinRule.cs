@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What a hotspot_image pin does when tapped (_3.2 section 5.5, step 10): a pin whose Opens Block names a block the card can scroll
     // to JUMPS there (IBlockHost.ScrollToBlock); every other pin -- nothing picked, or a pick that leads nowhere (BlockRefRule: the

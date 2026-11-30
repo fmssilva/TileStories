@@ -1,4 +1,6 @@
-namespace TileStories
+using TileStories.Data;
+
+namespace TileStories.Card
 {
     // Where a reference row points (_3.3 R17.8): a row of THIS block's Page (scope page), of another block of the same POI (scope block,
     // Block = that block's key) or of the POI's shared elements (scope shared). Row is the target row's id (el_N). One level only: the

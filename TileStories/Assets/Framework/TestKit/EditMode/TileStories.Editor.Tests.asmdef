@@ -6,11 +6,16 @@
         "UnityEditor.TestRunner",
         "TileStories.Editor",
         "TileStories.Tests.Runtime",
-        "TileStories",
+        "TileStories.Card",
+        "TileStories.Find",
+        "TileStories.Wall",
+        "TileStories.Data",
+        "TileStories.Services.Ui",
+        "TileStories.Services",
         "TileStories.LookKit",
+        "TileStories.AppShell",
         "Unity.TextMeshPro",
         "Unity.InputSystem",
-        "TileStories.Services",
         "TileStories.DevTools"
     ],
     "includePlatforms": [

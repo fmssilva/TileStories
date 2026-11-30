@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Which buttons an actions block draws, as one pure rule so the view, the Editor's repeated-action warning and the tests read the
     // same answer (_3.1 Tier 1): a row is drawn when its action is one this framework knows (BuiltInBlocks.ActionOptions) -- an Open Block

@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Aggregate cluster marker that replaces a group of individual POI markers when
     // density_response_mode is "cluster" or "hybrid" (spec §6.1). A cluster has no

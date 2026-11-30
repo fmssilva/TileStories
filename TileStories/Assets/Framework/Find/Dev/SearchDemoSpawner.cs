@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // Dev-only "Add search & filter demo" (SearchDemoSettings): spawns the SearchDemoLayout POIs as REAL
     // POI_Marker instances at the demo's pose (DemoFieldStage decides it) and hands them to WallSession,

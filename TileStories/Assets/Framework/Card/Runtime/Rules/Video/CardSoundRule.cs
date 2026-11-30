@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Card
 {
     // What the card's two players do to each other (_3.1 step 9B), pure: the card never plays two sounds at once. Starting a video (with its
     // sound: a header's muted loop does not count) pauses the card's audio; starting the audio pauses the video. Decided from how both stood

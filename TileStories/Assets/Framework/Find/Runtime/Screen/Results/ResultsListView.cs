@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // The results list (spec _2.6 section 9): UI Toolkit's virtualised ListView (only visible rows are
     // built), one row per result -- the POI's name and "category - level" -- in ranked order. Tapping a

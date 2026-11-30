@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // A composed block's two surfaces as data (_3.3 R17.1): the PAGE -- its kind's own Elements field, the content written once -- and the
     // PREVIEW -- Automatic (derived from the Page, ElementPreviewRule) or Custom (its own row list: own rows and references) --, plus its

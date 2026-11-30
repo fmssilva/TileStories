@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // When a finger that went down on a swipeable card (the true / false statement) takes the pointer for the swipe, and when it is
     // left to the stack's ScrollView (_3.1 8A-fix). Pure, so every case is a unit test. Beside SwipePageRule, which judges the

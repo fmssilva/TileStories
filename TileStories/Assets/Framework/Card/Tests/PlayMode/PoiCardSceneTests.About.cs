@@ -4,6 +4,10 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -173,7 +177,7 @@ namespace TileStories.Tests
         public IEnumerator QuickFactsShowTheCategory_Alone_WithItsLevel_OrNotAtAll()
         {
             yield return Select("lamp");
-            var block = Session.SearchPois.First(p => p.id == "lamp").card.blocks.First(b => b.kind == BuiltInBlocks.QuickFactsKind);
+            var block = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp").card.blocks.First(b => b.kind == BuiltInBlocks.QuickFactsKind);
             var choice = block.fields.Find(f => f.key == BuiltInBlocks.QuickFactsCategoryField);
             Assert.AreEqual(BuiltInBlocks.QuickFactsCategoryOnly, choice?.value, "precondition: The Lamp's first facts block shows the category");
             var facts = Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().First();
@@ -228,7 +232,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheLampsHeader_SwitchedLiveToSplitAndSpotlight_ShowsEachLook_WithTheWallsPictures()
         {
-            var header = Session.SearchPois.First(p => p.id == "lamp").card.blocks[0];
+            var header = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp").card.blocks[0];
             header.variant = BuiltInBlocks.HeaderSplitThenNow;
             header.fields.Find(f => f.key == BuiltInBlocks.HeaderImageField).asset = "images/castle_then.jpg";
             header.fields.Add(new BlockFieldValue { key = BuiltInBlocks.HeaderSecondImageField, asset = "images/castle_now.jpg" });

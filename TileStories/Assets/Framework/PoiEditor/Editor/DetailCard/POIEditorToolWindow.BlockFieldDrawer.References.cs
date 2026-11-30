@@ -10,6 +10,8 @@ using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using TileStories.Card;
+using TileStories.Data;
 
 namespace TileStories.Editor
 {

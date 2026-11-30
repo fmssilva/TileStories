@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's FLOATING slot (_3.2 sections 4.2 and 5.4, step 9): a row in the card layer resting just above the sheet's top-right edge at
     // every stop, holding the placed-model chip. It costs no reading space, so the chrome floor never applies to it.

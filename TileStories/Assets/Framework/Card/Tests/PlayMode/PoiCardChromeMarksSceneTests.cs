@@ -5,6 +5,10 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -42,7 +46,7 @@ namespace TileStories.Tests
         {
             ThemeController.SetMode(mode);
             // - the looks that move by themselves are measured still (the video loop on its poster, the turntable at rest)
-            Session.CardSettings.container.reduce_motion = true;
+            CardHost.Of(Session).CardSettings.container.reduce_motion = true;
             CardTestInput.HoldTheWallStill(Sheet);
             SelectionEventBus.Select(poi);
             yield return CardTestInput.Settle();
@@ -119,11 +123,11 @@ namespace TileStories.Tests
         {
             const string P2 = "Premium/P2";
             ThemeController.SetMode(mode);
-            Session.CardSettings.container.reduce_motion = true;
+            CardHost.Of(Session).CardSettings.container.reduce_motion = true;
             var copy = ConfigCopy();
             copy.card_settings.container.reduce_motion = true;
             copy.card_settings.container.top_band = topBand;
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
             // - the push re-applies the wall's Default Mode: the mode measured is set after it, and proven
             ThemeController.SetMode(mode);

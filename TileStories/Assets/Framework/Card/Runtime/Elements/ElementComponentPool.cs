@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // A composed block's element components, pooled per element kind (_3.3 R14.2, the BlockViewPool pattern one level down): Take hands back
     // a component given back earlier, else makes one through the registry; Return keeps it for the next bind. Rows are never made and thrown

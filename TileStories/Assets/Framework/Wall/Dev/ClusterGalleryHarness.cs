@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Services;
 
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Phase A (spec 4.4) isolated cluster gallery. Instantiates every
     // ClusterGalleryDefinitions.Entries through the real POI_Cluster.prefab +

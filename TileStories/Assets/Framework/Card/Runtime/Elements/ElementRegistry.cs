@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Every element kind a composed block's rows may name (_3.3 R14.1): the BlockRegistry pattern one level down. BuiltInElements registers
     // the framework's v1 set into Shared; an app registers its own the same way (ElementRegistry.Shared.Register) with zero Framework edits,

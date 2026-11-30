@@ -5,6 +5,10 @@ using TileStories.Tests;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -93,14 +97,14 @@ namespace TileStories.LivingRoom.Tests
         [UnityTest]
         public IEnumerator AWallsCardTextsWording_RewordsTheAppsObjectName_OnTheRealCard_InThatLanguageOnly()
         {
-            Session.CardSettings.strings.Add(new CardStringEntry
+            CardHost.Of(Session).CardSettings.strings.Add(new CardStringEntry
             {
                 key = LivingRoomCardTexts.Keys.ObjectSmartphone,
                 text = new System.Collections.Generic.List<LocalizedEntry> { new() { lang = "en", value = "Mobile phone" } },
             });
             yield return OpenFull("lamp");
             Assert.AreEqual("Mobile phone", SizeView().ObjectName.text, "the wall's wording beats the app's on the real card");
-            Session.CardSettings.languages = new System.Collections.Generic.List<string> { "pt", "en" };
+            CardHost.Of(Session).CardSettings.languages = new System.Collections.Generic.List<string> { "pt", "en" };
             yield return OpenFull("lamp_military");
             yield return OpenFull("lamp");
             Assert.AreEqual("Telem\u00f3vel", SizeView().ObjectName.text, "the wall reworded English only: Portuguese keeps the app's word");
@@ -109,7 +113,7 @@ namespace TileStories.LivingRoom.Tests
         [UnityTest]
         public IEnumerator InPortuguese_TheHeadingAndTheCaptionFollowTheCardsLanguage()
         {
-            Session.CardSettings.languages = new System.Collections.Generic.List<string> { "pt", "en" };
+            CardHost.Of(Session).CardSettings.languages = new System.Collections.Generic.List<string> { "pt", "en" };
             yield return OpenFull("lamp");
             var size = SizeView();
             yield return ScrollTo(size);

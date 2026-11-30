@@ -1,6 +1,6 @@
 using System;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // State machine for the voice-search flow (spec _2.6 section 12):
     //   idle -> listening -> processing -> result | error

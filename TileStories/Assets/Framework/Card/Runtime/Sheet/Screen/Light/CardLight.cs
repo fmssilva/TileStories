@@ -2,8 +2,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's moving light (_3.3 P4.4c2, R11, R8 S4): the ONE owner of the UI Shader Graph materials that paint it -- each section
     // sheet's living glass (SectionGlass: soft lights of the family's hues drifting inside the glass) and the rim light (RimSweep: the

@@ -9,6 +9,7 @@
 // not a generic abstraction, because outline rows use a different entry type.
 
 using System.Collections.Generic;
+using TileStories.Data;
 
 namespace TileStories.Editor
 {

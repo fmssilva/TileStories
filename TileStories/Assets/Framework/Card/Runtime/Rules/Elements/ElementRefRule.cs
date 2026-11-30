@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Where references resolve (_3.3 R17.8): the holder block's Page, the other blocks of the same POI (each one's Page, found through its
     // kind) and the POI's shared elements. The shared pool is passed in: it has no stored home before phase 2's Editor, so today it is empty.

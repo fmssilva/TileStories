@@ -3,6 +3,8 @@ using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -17,8 +19,8 @@ namespace TileStories.Tests
             Vector3 cameraBefore = Cam.transform.position;
             yield return Demo(new DisplacementDemoSettings());
 
-            Assert.IsNotNull(Session.DisplacementDemoRoot, "the demo exists");
-            Assert.AreEqual(DemoFieldStage.DisplacementDemoStagePosition, Session.DisplacementDemoRoot.transform.position, "on its own stage");
+            Assert.IsNotNull(WallDemoHost.Of(Session).DisplacementDemoRoot, "the demo exists");
+            Assert.AreEqual(DemoFieldStage.DisplacementDemoStagePosition, WallDemoHost.Of(Session).DisplacementDemoRoot.transform.position, "on its own stage");
             Assert.AreEqual(DemoFieldStage.DisplacementDemoStagePosition, Cam.transform.position, "the camera moved to the stage");
             Assert.IsTrue(WallPois.All(p => !p.activeSelf), "the wall's own POIs pause");
             Assert.IsTrue(LiveMarkers.All(m => m.PoiId.StartsWith("ddemo_") && !m.PoiId.EndsWith("_ref")),
@@ -27,9 +29,9 @@ namespace TileStories.Tests
             Assert.IsFalse(Session.LodSettings.enabled, "LOD is paused on the demo by default");
             Assert.Greater(Stats.Groups, 0, "the demo really is crowded");
 
-            Session.ApplyDisplacementDemo(new DisplacementDemoSettings { enabled = false });
+            WallDemoHost.Of(Session).ApplyDisplacementDemo(new DisplacementDemoSettings { enabled = false });
             yield return Settle();
-            Assert.IsNull(Session.DisplacementDemoRoot, "the demo is gone");
+            Assert.IsNull(WallDemoHost.Of(Session).DisplacementDemoRoot, "the demo is gone");
             Assert.AreEqual(cameraBefore, Cam.transform.position, "the camera is back");
             Assert.IsTrue(WallPois.All(p => p.activeSelf), "the wall's POIs are back");
             Assert.AreEqual(WallPois.Length, LiveMarkers.Count, "displacement runs on the wall again");
@@ -139,19 +141,19 @@ namespace TileStories.Tests
         public IEnumerator LodDemoField_On_WinsOverTheDisplacementDemo()
         {
             yield return Demo(new DisplacementDemoSettings());
-            Assert.IsNotNull(Session.DisplacementDemoRoot);
+            Assert.IsNotNull(WallDemoHost.Of(Session).DisplacementDemoRoot);
 
             var field = new DemoFieldSettings { enabled = true, level_counts = new System.Collections.Generic.List<DemoFieldLevelCount>
                 { new DemoFieldLevelCount { level_key = Config.hierarchy_levels[0].key, count = 2 } } };
-            Session.ApplyDemoField(field);
+            WallDemoHost.Of(Session).ApplyDemoField(field);
             yield return Settle();
-            Assert.IsNull(Session.DisplacementDemoRoot, "both demos take over the wall: the LOD demo field wins");
-            Assert.IsNotNull(Session.DemoFieldRoot);
+            Assert.IsNull(WallDemoHost.Of(Session).DisplacementDemoRoot, "both demos take over the wall: the LOD demo field wins");
+            Assert.IsNotNull(WallDemoHost.Of(Session).DemoFieldRoot);
             Assert.AreEqual(DemoFieldStage.EditorStagePosition, Cam.transform.position, "the camera is on the LOD field's stage");
 
-            Session.ApplyDemoField(new DemoFieldSettings());
+            WallDemoHost.Of(Session).ApplyDemoField(new DemoFieldSettings());
             yield return Settle();
-            Assert.IsNotNull(Session.DisplacementDemoRoot, "the displacement demo comes back when the field goes");
+            Assert.IsNotNull(WallDemoHost.Of(Session).DisplacementDemoRoot, "the displacement demo comes back when the field goes");
             Assert.AreEqual(DemoFieldStage.DisplacementDemoStagePosition, Cam.transform.position);
         }
     }

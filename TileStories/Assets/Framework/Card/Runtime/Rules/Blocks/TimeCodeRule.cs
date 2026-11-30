@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // A Time field's value (_3.1 step 9B: a video chapter's start), pure: the config stores it as the developer typed it, one value for every
     // language, and this rule is the ONE reading of it -- plain seconds ("90", "12.5"), minutes:seconds ("1:30") or hours:minutes:seconds

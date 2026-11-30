@@ -3,11 +3,17 @@
     "rootNamespace": "TileStories.LivingRoom.Tests",
     "references": [
         "UnityEngine.TestRunner",
-        "TileStories",
         "TileStories.Editor",
         "TileStories.Editor.Tests",
         "TileStories.LivingRoom",
-        "TileStories.Services"
+        "TileStories.Card",
+        "TileStories.Find",
+        "TileStories.Wall",
+        "TileStories.Data",
+        "TileStories.Services.Ui",
+        "TileStories.Services",
+        "TileStories.LookKit",
+        "TileStories.AppShell"
     ],
     "includePlatforms": [
         "Editor"

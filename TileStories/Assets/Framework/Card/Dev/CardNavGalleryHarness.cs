@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Phase A harness of the card's navigation elements (Assets/Dev/CardNavGallery, excluded from Build Settings): shows one
     // CardNavGalleryDefinitions entry at a time -- an element over a fixture card -- on the card gallery's real sheet, at Full.

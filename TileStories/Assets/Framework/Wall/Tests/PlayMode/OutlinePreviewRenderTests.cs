@@ -6,6 +6,9 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.TestTools;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -97,7 +100,7 @@ namespace TileStories.Tests
         {
             var ws = BuildAndSpawn();
             yield return null;
-            Assert.IsNull(ws.OutlinePreviewRoot, "outline_preview.enabled defaults to false -- nothing must spawn.");
+            Assert.IsNull(WallDemoHost.Of(ws).OutlinePreviewRoot, "outline_preview.enabled defaults to false -- nothing must spawn.");
             Assert.IsNull(GameObject.Find("OutlinePreview"));
         }
 
@@ -108,8 +111,8 @@ namespace TileStories.Tests
             var ws = BuildAndSpawn();
             yield return null;
 
-            Assert.IsNotNull(ws.OutlinePreviewRoot, "The grid must spawn when the switch is on.");
-            var cells = CellsOf(ws.OutlinePreviewRoot);
+            Assert.IsNotNull(WallDemoHost.Of(ws).OutlinePreviewRoot, "The grid must spawn when the switch is on.");
+            var cells = CellsOf(WallDemoHost.Of(ws).OutlinePreviewRoot);
             // The shipped LivingRoom config already authors its own "unknown" row (regression: the
             // spawner used to always append a synthetic one too, duplicating it in the grid).
             Assert.IsTrue(_config.outline_levels.Exists(l => l.key == "unknown"),
@@ -128,7 +131,7 @@ namespace TileStories.Tests
             var ws = BuildAndSpawn();
             yield return null;
 
-            var cells = CellsOf(ws.OutlinePreviewRoot);
+            var cells = CellsOf(WallDemoHost.Of(ws).OutlinePreviewRoot);
             int expected = 1 /* control */ + _config.outline_levels.Count + 1 /* synthetic unknown */;
             Assert.AreEqual(expected, cells.Count);
             Assert.AreEqual("Preview_Unknown", cells[cells.Count - 1].name);
@@ -143,7 +146,7 @@ namespace TileStories.Tests
             var ws = BuildAndSpawn();
             yield return null;
 
-            var cells = CellsOf(ws.OutlinePreviewRoot);
+            var cells = CellsOf(WallDemoHost.Of(ws).OutlinePreviewRoot);
             var controlRing = cells[0].transform.Find("Ring").GetComponent<Image>();
             Assert.IsFalse(controlRing.enabled, "'No outline' must show no ring.");
 
@@ -168,7 +171,7 @@ namespace TileStories.Tests
             var ws = BuildAndSpawn();
             yield return null;
 
-            var cells = CellsOf(ws.OutlinePreviewRoot);
+            var cells = CellsOf(WallDemoHost.Of(ws).OutlinePreviewRoot);
             var firstCell = cells.First(c => c.name == "Preview_" + (string.IsNullOrWhiteSpace(first.label) ? first.key : first.label));
             var secondCell = cells.First(c => c.name == "Preview_" + (string.IsNullOrWhiteSpace(second.label) ? second.key : second.label));
 
@@ -186,7 +189,7 @@ namespace TileStories.Tests
             var ws = BuildAndSpawn();
             yield return null;
 
-            var cells = CellsOf(ws.OutlinePreviewRoot);
+            var cells = CellsOf(WallDemoHost.Of(ws).OutlinePreviewRoot);
             var controlRing = cells[0].transform.Find("Ring");
             var levelRing = cells[1].transform.Find("Ring");
             float controlBefore = controlRing.localRotation.eulerAngles.z;
@@ -206,7 +209,7 @@ namespace TileStories.Tests
             _config.outline_preview.enabled = true;
             var ws = BuildAndSpawn();
             yield return null;
-            var before = ws.OutlinePreviewRoot;
+            var before = WallDemoHost.Of(ws).OutlinePreviewRoot;
             Assert.IsNotNull(before);
             int countBefore = CellsOf(before).Count;
 
@@ -215,8 +218,8 @@ namespace TileStories.Tests
             ws.ApplyMarkerSettings(edited);
             yield return null;
 
-            Assert.AreNotSame(before, ws.OutlinePreviewRoot, "The old grid must be destroyed and a fresh one spawned.");
-            Assert.AreEqual(countBefore + 1, CellsOf(ws.OutlinePreviewRoot).Count, "The rebuilt grid must reflect the new outline level.");
+            Assert.AreNotSame(before, WallDemoHost.Of(ws).OutlinePreviewRoot, "The old grid must be destroyed and a fresh one spawned.");
+            Assert.AreEqual(countBefore + 1, CellsOf(WallDemoHost.Of(ws).OutlinePreviewRoot).Count, "The rebuilt grid must reflect the new outline level.");
         }
     }
 }

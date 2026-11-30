@@ -2,8 +2,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // One video player drawn on the card (_3.1 step 9B), shared by the video block (inline) and its full-screen page, so both draw the ONE
     // playback the same way. It plays nothing itself: every control asks the card's video owner (ICardVideo) and the panel draws what the owner

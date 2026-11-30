@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The navigation slots of the card's sheet (_3.2 section 4.2) and the element each one shows:
     //   - TOP: a strip in the sheet's root between the header (with its pinned top part) and the stack's ScrollView -- outside the scroll,

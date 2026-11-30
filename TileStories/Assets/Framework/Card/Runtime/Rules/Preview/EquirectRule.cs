@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // How an equirect 360 picture maps to directions around the viewer (_3.1 step 10A): the ONE convention the panorama viewer's
     // sphere and the default-library generator both use, so a picture and its viewer never disagree about which way is forward.

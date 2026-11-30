@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The MonoBehaviour side of the card's audio (_3.1 step 9A), thin on purpose: it owns the ONE AudioSource, gives the service its
     // per-frame Tick, and forwards the three things only a MonoBehaviour can hear -- OnApplicationPause, AudioSettings'

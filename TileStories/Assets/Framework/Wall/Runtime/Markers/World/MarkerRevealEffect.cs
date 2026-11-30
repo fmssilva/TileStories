@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Handles the initial reveal animation for a POI marker: waits revealDelaySeconds, then fades
     // alpha 0 -> resting alpha and scales localScale 0 -> resting scale over durationSeconds. The

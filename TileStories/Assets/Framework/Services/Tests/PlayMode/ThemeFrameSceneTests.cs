@@ -6,6 +6,11 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -26,7 +31,7 @@ namespace TileStories.Tests
         {
             var config = ConfigCopy();
             config.card_settings.container.blocks = CardOptions.BlocksCards;
-            Session.ApplyCardSettings(config);
+            CardHost.Of(Session).ApplyCardSettings(config);
             yield return CardTestInput.Settle(0.3f);
         }
 
@@ -131,7 +136,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator Emphasis_QuietIsAHairlineWithNoBandOrShadow_FeaturedDeepensTheShadow_LiveFromTheConfig()
         {
-            var lamp = Session.SearchPois.First(p => p.id == "lamp");
+            var lamp = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp");
             var blocks = lamp.card.blocks;
             var sources = blocks.First(b => b.kind == "sources");
             var story = blocks.First(b => b.kind == "rich_text");

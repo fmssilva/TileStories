@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // "Tap on empty camera space closes the card" (_3.1 section 4) as pure rules. A press-and-release counts as a
     // TAP only when the finger barely moved and did not linger (a drag or a long press looks at the wall, it does

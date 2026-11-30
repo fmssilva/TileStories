@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The kind_chips navigation element (_3.2 section 5.1, canvas A3, L2 flat): every kind the card holds as one chip, in the order the
     // stack shows them, each dotted with its family's colour beside its words. It lists kinds, not sections, so a one-family card still

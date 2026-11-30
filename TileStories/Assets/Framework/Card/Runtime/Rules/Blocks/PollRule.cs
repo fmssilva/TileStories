@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Which options a poll block shows and how its numbers are read (_3.1 Tier 3, step 8B), pure so every case is a unit test.
     //   - the options are the rows with words, in the order written, at most MaxOptions; a poll needs a question and at least

@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's ONE audio owner (_3.1 step 9A): plain C#, no MonoBehaviour. It decides what plays (never two audios at once: a new one
     // switches -- the playing one fades out over half a second -- or queues, by card_settings.container.audio_when_another_starts), loads

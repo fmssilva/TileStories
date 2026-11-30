@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // A row of tabs, one per section of the card, in a strip under the header (_3.2 section 5.1): what text_tabs (A1) and icon_tabs (A2)
     // share -- they differ only in whether a tab wears its family's icon. The section being read is marked twice -- an underline AND bolder

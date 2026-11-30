@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Where a place_in_ar model stands (_3.1 step 10B.1), pure and in the WALL's frame (the POI positions' frame, WallSession.MarkerSpawnRoot):
     //   anchor poi_on_wall -- the POI's position pushed out along the wall's normal by Offset From Wall. The normal is the POI's own

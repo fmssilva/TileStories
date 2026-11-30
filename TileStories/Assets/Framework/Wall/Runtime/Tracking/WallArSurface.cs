@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // The wall scene's IArWall (_3.1 step 10B.1): the wall session's frame (MarkerSpawnRoot, where the POIs stand), its tracker's
     // localisation (IWallTracker on the session's own object: MockLocalizationProvider in the Editor, ImmersalWallTracker on a phone),

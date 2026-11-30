@@ -1,8 +1,10 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // A tap on empty camera space closes the card (_3.1 section 4), kept out of PoiCardHost (15.4.2): it remembers a press -- and whether
     // anything was under it THEN --, judges the release (CardTapRule: short and still, on nothing at either end -- ScreenUIHit), and while

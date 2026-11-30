@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // A section's opener (_3.3 P4.4c1, R11, R10.7; R17.5's shared "Section Opener" component): the family's FILLED pill -- its icon, its
     // name in the display face, one meta line ("4 blocks · 9 min") -- and a full-width line in the same colour. Not sticky, not a button:

@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Orients the marker root per OrientationSettings (_2.1_Marker_Orientation.md).
     // Attached to the POI_Marker root so the whole marker rotates as one rigid block,

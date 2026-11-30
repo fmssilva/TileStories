@@ -1,13 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // The visitor's search, filter and select UI in a wall scene (spec _2.6): the ONE place its views are
     // composed. It builds the search bar, the filter tray, the view switch, the results list and the minimap
     // into its own UIDocument (the POI Detail Card is its own scene object, PoiCardHost), rebuilds them
-    // whenever the wall's searchable data changes (WallSession.SearchDataChanged) and pushes the one result
+    // whenever the wall's searchable data changes (FindHost.Of(WallSession).SearchDataChanged) and pushes the one result
     // set to all of them and to the markers (SelectionHighlightController). Every decision is a pure rule (ResultSetCoordinator,
     // SearchPanelsRule, FilterTrayView.BuildOptions); this class only wires and applies them.
     [RequireComponent(typeof(UIDocument))]
@@ -58,17 +61,17 @@ namespace TileStories
         {
             if (_subscribed || wallSession == null) return;
             _subscribed = true;
-            wallSession.SearchDataChanged += Rebuild;
+            FindHost.Of(wallSession).SearchDataChanged += Rebuild;
             SelectionEventBus.OnMarkerSelected += OnSelectionChanged;
             SelectionEventBus.OnSelectionCleared += OnSelectionCleared;
-            if (wallSession.SearchIndex != null) Rebuild();
+            if (FindHost.Of(wallSession).SearchIndex != null) Rebuild();
         }
 
         private void Unsubscribe()
         {
             if (!_subscribed) return;
             _subscribed = false;
-            if (wallSession != null) wallSession.SearchDataChanged -= Rebuild;
+            if (wallSession != null) FindHost.Of(wallSession).SearchDataChanged -= Rebuild;
             SelectionEventBus.OnMarkerSelected -= OnSelectionChanged;
             SelectionEventBus.OnSelectionCleared -= OnSelectionCleared;
             List?.Dispose();
@@ -96,7 +99,7 @@ namespace TileStories
             _root.style.display = settings.enabled ? DisplayStyle.Flex : DisplayStyle.None;
             if (!settings.enabled) return;
 
-            var config = wallSession.SearchConfig;
+            var config = FindHost.Of(wallSession).SearchConfig;
             Tray.Rebuild(FilterTrayView.BuildOptions(config, settings.filter));
             Minimap.Rebuild(MarkerPoints(), settings.minimap, wallSession.WallIconLibrary);
             ViewModes.Configure(settings.results, settings.minimap.enabled);
@@ -162,7 +165,7 @@ namespace TileStories
         {
             if (_root == null || wallSession == null) return;
             var settings = wallSession.SelectFilterSearch ?? new SelectFilterSearchSettings();
-            State = ResultSetCoordinator.Compute(wallSession.SearchIndex, wallSession.SearchPois, Query, Tray.Selection, settings);
+            State = ResultSetCoordinator.Compute(FindHost.Of(wallSession).SearchIndex, FindHost.Of(wallSession).SearchPois, Query, Tray.Selection, settings);
 
             wallSession.SelectionHighlight?.SetResultSet(State.Active ? State.Ids : null);
             Minimap.SetVisibleIds(State.Active ? State.Ids : null);
@@ -170,13 +173,13 @@ namespace TileStories
 
             var rows = new List<ResultsListView.Row>();
             foreach (var r in State.Results)
-                rows.Add(new ResultsListView.Row { PoiId = r.PoiId, Name = r.Poi.name, Subtitle = PoiSubtitle.Of(r.Poi, wallSession.SearchConfig) });
+                rows.Add(new ResultsListView.Row { PoiId = r.PoiId, Name = r.Poi.name, Subtitle = PoiSubtitle.Of(r.Poi, FindHost.Of(wallSession).SearchConfig) });
             string relaxText = null;
             System.Action relaxAction = null;
             if (State.Relax.HasValue)
             {
                 var s = State.Relax.Value;
-                relaxText = ResultSetCoordinator.RelaxText(s, FilterTrayView.BuildOptions(wallSession.SearchConfig, settings.filter));
+                relaxText = ResultSetCoordinator.RelaxText(s, FilterTrayView.BuildOptions(FindHost.Of(wallSession).SearchConfig, settings.filter));
                 relaxAction = () => Tray.SetFacet(s.Group, s.Key, false);
             }
             List.ShowRows(rows, State.EmptyMessage, relaxText, relaxAction);

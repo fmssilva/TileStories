@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The width of one cell of a horizontal swipe track (the timeline's events, the related carousel's cards). A fixed cell width cuts a
     // card in half at the edge of the screen (a title read as "1755 / The"), which reads as broken, not as "swipe for more". So the cells

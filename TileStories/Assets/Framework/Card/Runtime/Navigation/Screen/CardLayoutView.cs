@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's LAYOUT applied to its stack (_3.2 section 6.1, steps 13-14): sheet-owned beside NavController, which asks it before every
     // jump. CardLayoutRule decides; this class only moves the SAME bound slots -- tabs and pages set the sections not shown aside

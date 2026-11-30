@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // Hands a web link to the device (its browser or maps app). Behind an interface so a test can see exactly what the app
     // would open without leaving Unity (_3.1 step 7B, today_map's Directions).

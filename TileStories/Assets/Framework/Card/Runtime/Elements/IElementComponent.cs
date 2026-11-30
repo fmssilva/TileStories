@@ -1,6 +1,7 @@
 using UnityEngine.UIElements;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Which surface of a composed block a row is drawn on (_3.3 R17.1): the block's own page, or its preview on the card
     public enum ElementSurface { Page, Preview }

@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The real IPreviewStage (_3.1 steps 10A.2b.1 and 10A.4.1): a disabled camera, far from the wall on its own layer, rendering
     // ONE subject at a time on demand into a RenderTexture per handle -- a model (Instantiated from the prefab glTFast's own

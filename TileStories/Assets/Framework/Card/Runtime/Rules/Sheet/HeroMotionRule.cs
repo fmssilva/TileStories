@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // How the hero moves (_3.3 R11 v4, R6 M3, P4.4a, S4a), pure -- transform and opacity only (R8 S6), every answer a number the view writes:
     //   - Pan And Zoom (hero_motion = pan_zoom, the default): the pan and the zoom together -- the picture drifts across and slowly pushes

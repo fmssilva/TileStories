@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Card
 {
     // The framework's own block kinds (_3.1 section 3), registered once into BlockRegistry.Shared (and into any
     // registry a test builds). Kinds are added tier by tier, one at a time (_3.1 section 7). Every help text is

@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The show_on_wall block (_3.1 Tier 3, step 8B): one button that lowers the card to its peek so the visitor sees this point's
     // marker on the wall, through IBlockHost.ShowOnWall -- the same host call the actions block's show_on_wall button makes. The

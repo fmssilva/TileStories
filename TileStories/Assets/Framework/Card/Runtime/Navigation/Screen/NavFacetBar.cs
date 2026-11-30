@@ -2,8 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The facet chips of a card's menu (_3.2 section 5.8, step 18): one row of chips that narrows what drawer_tree already
     // lists -- reading time (Up to 2 / 5 min), what the visitor does without (No headphones / camera / network) and the formats -- and a Clear

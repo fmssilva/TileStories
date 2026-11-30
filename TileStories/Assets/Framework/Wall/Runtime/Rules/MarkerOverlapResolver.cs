@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Screen-space marker/label overlap resolver (spec _2.5). Runs as step 8 of every LODController
     // cycle: markers whose screen positions are closer than overlap_threshold_px form a group
@@ -20,7 +21,7 @@ namespace TileStories
         private const string AlgorithmNotImplementedFmt = "[Displacement] displacement_algorithm '{0}' is not a known algorithm; using fixed_axis.";
 
         private static readonly HashSet<string> _warnedOnce = new HashSet<string>();
-        internal static void ResetWarnings() => _warnedOnce.Clear();
+        public static void ResetWarnings() => _warnedOnce.Clear();
         private static void WarnOnce(string key, string message)
         {
             if (_warnedOnce.Add(key)) Debug.LogWarning(message);

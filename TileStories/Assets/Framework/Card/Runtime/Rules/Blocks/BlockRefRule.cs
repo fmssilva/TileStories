@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Where a BlockRef field can take the visitor (_3.2 sections 3 and 7): a BlockRef holds the key of another block of the SAME
     // POI's card, and a jump to it (IBlockHost.ScrollToBlock) only works for a block that sits shown in the card's SCROLLING stack --

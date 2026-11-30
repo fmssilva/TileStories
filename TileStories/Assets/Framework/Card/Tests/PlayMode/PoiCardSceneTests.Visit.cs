@@ -4,6 +4,11 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -20,8 +25,8 @@ namespace TileStories.Tests
             var locators = Sheet.Stack.BoundViews.OfType<WallLocatorBlockView>().ToList();
             Assert.AreEqual(2, locators.Count, "strip and neighbours");
             var strip = locators[0];
-            var places = WallAxisRule.Places(Session.SearchPois);
-            Assert.AreEqual(Session.SearchPois.Count - 1, strip.Dots.Count, "a dot per other running POI");
+            var places = WallAxisRule.Places(FindHost.Of(Session).SearchPois);
+            Assert.AreEqual(FindHost.Of(Session).SearchPois.Count - 1, strip.Dots.Count, "a dot per other running POI");
             Assert.AreEqual("On this wall", Sheet.Stack.HeadingOf(strip).text, "no heading written: the default");
             float min = places.Along.Min(), max = places.Along.Max();
             Assert.AreEqual((places.Along[places.IndexOf("lamp")] - min) / (max - min), strip.SelfShare, 1e-4f, "The Lamp at its place by the one rule");
@@ -36,7 +41,7 @@ namespace TileStories.Tests
             Assert.AreEqual("Next to it on the wall", Sheet.Stack.HeadingOf(neighbours).text);
             Assert.AreEqual("lamp_military", neighbours.LeftPoiId, "its own satellite on the left along the room's wall");
             Assert.AreEqual("lamp_religious", neighbours.RightPoiId, "...and on the right");
-            var military = Session.SearchPois.First(p => p.id == "lamp_military");
+            var military = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp_military");
             Assert.AreEqual(BlockStackBuilder.CardTitleOf(military, "en", "en"), neighbours.LeftTitle.text, "named by its card title");
             yield return CardTestInput.IntoReach(Sheet, neighbours.Left);
 
@@ -81,7 +86,7 @@ namespace TileStories.Tests
             Assert.AreEqual("Where it is today", Sheet.Stack.HeadingOf(map).text);
             yield return CardTestInput.TapInReach(Sheet, map.Directions);
             yield return null;
-            var authored = Session.SearchPois.First(p => p.id == "lamp").card.blocks.First(b => b.kind == BuiltInBlocks.TodayMapKind)
+            var authored = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp").card.blocks.First(b => b.kind == BuiltInBlocks.TodayMapKind)
                 .fields.First(f => f.key == BuiltInBlocks.TodayMapUrlField).value;
             CollectionAssert.AreEqual(new[] { authored }, opener.Opened, "a real tap handed the authored Maps Link to the device, once");
             Assert.IsTrue(Sheet.IsOpen, "the card stays as it was");
@@ -131,7 +136,7 @@ namespace TileStories.Tests
             Assert.AreEqual("Also worth seeing", Sheet.Stack.HeadingOf(carousel).text, "the heading written for it");
             CollectionAssert.AreEqual(new[] { "lamp_military", "lamp_religious", "lamp_residential" }, carousel.Cards.Select(c => c.PoiId).ToList(),
                 "the Points, in the order written");
-            var military = Session.SearchPois.First(p => p.id == "lamp_military");
+            var military = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp_military");
             Assert.AreEqual(ConfigCopy().pois.Single(p => p.id == "lamp_military").name, military.name, "the point's own name is untouched");
             Assert.AreEqual(BlockStackBuilder.CardTitleOf(military, "en", "en"), carousel.Cards[0].Title.text, "named by its card title");
             foreach (var card in carousel.Cards)
@@ -158,7 +163,7 @@ namespace TileStories.Tests
             yield return OpenFull("lamp");
             var next = Sheet.Stack.BoundViews.OfType<RelatedBlockView>().Last();
             Assert.AreEqual("Related", Sheet.Stack.HeadingOf(next).text, "no heading written: the default");
-            var wall = Session.SearchPois;
+            var wall = FindHost.Of(Session).SearchPois;
             var lamp = wall.First(p => p.id == "lamp");
             var places = WallAxisRule.Places(wall);
             var block = lamp.card.blocks.Last(b => b.kind == BuiltInBlocks.RelatedKind);
@@ -185,7 +190,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator NextAlongWall_AtTheWallsRightEnd_WrapsLeftOnTheRunningWall_ARealTapSelectsThatPoint()
         {
-            var wall = Session.SearchPois;
+            var wall = FindHost.Of(Session).SearchPois;
             var places = WallAxisRule.Places(wall);
             int last = places.Along.IndexOf(places.Along.Max());
             var rightmost = places.Pois[last];

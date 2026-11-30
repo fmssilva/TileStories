@@ -3,6 +3,8 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Video;
 using TileStories.Tests;
+using TileStories.Card;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {

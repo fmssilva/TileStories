@@ -1,6 +1,8 @@
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The place_in_ar block (_3.1 Tier 5, step 10B.2, placed state 15.2.3): ONE button that asks the card's AR placement owner (ICardArPlacement)
     // to place the block's model in the world at this point, then scrolls the card to its top and lowers it to its peek (IBlockHost.ShowHeaderAtPeek)

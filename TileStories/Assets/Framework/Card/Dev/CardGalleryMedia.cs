@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The Phase A card gallery's media (_3.1 steps 7 and 9A): pictures, silent audio clips and captions made in memory, one per name in
     // CardGalleryDefinitions' Pictures / Clips / Captions lists -- no wall folder, no files (Phase A has no config and the Framework

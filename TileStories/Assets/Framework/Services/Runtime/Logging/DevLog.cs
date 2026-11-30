@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // The domains a detail (per-item / per-frame) log line can belong to. One bit each, so several can be on at once.
     // Add a domain here when a new area needs its own detail logs; this enum is the one list of them.

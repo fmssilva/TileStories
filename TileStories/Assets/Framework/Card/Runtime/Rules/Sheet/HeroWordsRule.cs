@@ -1,7 +1,7 @@
 using TileStories.LookKit;
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // How the hero's words stand on its picture (_3.3 P3c addendum, "Words On Picture"; the header's Words On Picture field), pure:
     //   - tone_halo (the default): a HALO on the letters (a close 1 px shade + a soft glow, USS) and a TONE -- a very wide, very soft radial

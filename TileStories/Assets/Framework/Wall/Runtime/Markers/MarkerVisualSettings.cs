@@ -1,6 +1,8 @@
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // The wall-level marker look (_2.2.1 / _2.2.2 / _2.2.3), resolved ONCE from WallConfigData.
     // WallSession, the POI Editor's Scene rig and the live Play Mode applier all build it here,

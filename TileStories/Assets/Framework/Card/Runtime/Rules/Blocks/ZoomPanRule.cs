@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Where a zoomed picture sits in its frame: its scale (1 = the whole picture fitted in the frame) and the offset of its
     // top-left corner from the frame's (panel units, <= 0 on an axis where it is larger than the frame)

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // A theme's values in one mode, for C# (_3.3 R12.1): the card's family colours today (CardTokenColours), the markers' and the
     // materials' colours later. Reads the SAME data the theme stylesheet is generated from, so C# and USS can never disagree -- and

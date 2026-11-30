@@ -1,6 +1,7 @@
 using System;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's 3D/360 preview owner (_3.1 step 10A.2): unlike audio/video (one current, at most one plays) a card can
     // show several previews at once -- one per model_3d / panorama_360 block bound in the stack right now -- so this is a

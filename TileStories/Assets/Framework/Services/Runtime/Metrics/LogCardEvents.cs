@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // The default card events sink while there is no backend: one log line per event, in the Editor and development builds
     // (a release build says nothing). Replaced by the telemetry implementation of ICardEvents when Stage 3 builds it.

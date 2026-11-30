@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // One row in the marker gallery: a single marker variant to render and assert on.
     // Phase 1 starts with one sanity entry; Phase 2 grows Entries one group at a time.

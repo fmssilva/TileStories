@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // One block kind (_3.1 section 3): its key, family, variants, fields and allowed display modes. The ONE
     // description of a kind -- the runtime view, the Editor field drawer and the validator all read it, so a

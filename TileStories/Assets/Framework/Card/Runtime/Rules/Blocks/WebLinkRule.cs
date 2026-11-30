@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Card
 {
     // Which links a card opens (_3.1 Tier 2 group B, today_map's Directions), pure: only a complete web address -- http or
     // https with a host. Anything else (no scheme, "javascript:", "file:", a bare word) is never handed to the device:

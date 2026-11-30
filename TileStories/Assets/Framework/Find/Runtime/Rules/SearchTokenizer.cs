@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // Pure-data-domain utility: tokenizes free-form search input and POI text
     // into a normalized, deduplicated token list. No MonoBehaviour dependency.

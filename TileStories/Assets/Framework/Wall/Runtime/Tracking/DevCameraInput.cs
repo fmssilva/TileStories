@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // One frame's worth of free-fly camera input, read from the Input System. Shared by every
     // Editor/dev-build "fly around and look" camera in this project: MockLocalizationProvider

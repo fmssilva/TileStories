@@ -1,8 +1,9 @@
 using System;
 using UnityEngine;
 using UnityEngine.Video;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's ONE video owner (_3.1 step 9B): plain C#, no MonoBehaviour, beside the audio owner (CardAudioService). One player for the
     // whole card, never one per view: it decides what holds the player -- the visitor's video (a tap; with its sound) or a header's loop

@@ -1,3 +1,6 @@
+using TileStories.Data;
+using TileStories.Wall;
+
 namespace TileStories.Editor
 {
     // One domain's way of re-applying its part of the wall config to a running wall.

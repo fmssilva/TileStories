@@ -1,7 +1,8 @@
 using System;
 using UnityEngine.UIElements;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The universal block frame (_3.3 R13.1, R12.5, P4.4b, S4a): every block of the scroll sits in an opaque surface inside a metal rim. The
     // SLOT itself carries the surface and the rim's outer line -- the dark hairline that is the block's measured edge --, so a block's words

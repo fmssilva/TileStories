@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The picture element (_3.3 R14.2, the prototype's magazine pictures): one picture in a clipped frame that takes the picture's own
     // proportion, a rectangle or an arch, inset in the text's margins or full bleed (edge to edge), then its caption and its credit. On the

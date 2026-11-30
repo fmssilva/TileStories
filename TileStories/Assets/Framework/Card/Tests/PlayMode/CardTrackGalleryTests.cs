@@ -6,6 +6,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Services;
+using TileStories.Wall;
 #if UNITY_EDITOR
 using UnityEditor.SceneManagement;
 #endif

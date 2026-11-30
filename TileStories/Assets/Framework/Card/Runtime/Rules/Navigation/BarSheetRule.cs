@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Card
 {
     // What a tap on a bar_sheet slot does (_3.2 section 5.2, canvas B3), pure: the FIRST tap on a family jumps to it; a SECOND tap on
     // the family the reader is already in opens that family's kinds with their counts (L1 -> L2, two taps to any block). No long-press:

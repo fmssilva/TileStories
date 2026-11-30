@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {

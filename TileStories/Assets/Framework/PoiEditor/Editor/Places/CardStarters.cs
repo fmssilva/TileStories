@@ -8,6 +8,8 @@
 // starter card already has something to show besides its header. The Editor assembly owns it: the card never learns a starter exists.
 
 using System.Collections.Generic;
+using TileStories.Card;
+using TileStories.Data;
 
 namespace TileStories.Editor
 {

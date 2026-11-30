@@ -6,6 +6,10 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using TileStories.Tests;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -40,17 +44,17 @@ namespace TileStories.Editor.Tests
         [Test]
         public void NextFree_NeverRepeatsAnExistingKey()
         {
-            var levels = new List<global::TileStories.HierarchyLevelEntry>
+            var levels = new List<global::TileStories.Data.HierarchyLevelEntry>
             {
-                new global::TileStories.HierarchyLevelEntry { key = "level_1" },
-                new global::TileStories.HierarchyLevelEntry { key = "level_3" },
+                new global::TileStories.Data.HierarchyLevelEntry { key = "level_1" },
+                new global::TileStories.Data.HierarchyLevelEntry { key = "level_3" },
             };
             Assert.AreEqual("level_4", TaxonomyRowKeys.NextFree(levels, e => e.key, "level_"), "level_3 is taken, so the next free one");
 
             levels[1].key = "hub";
             Assert.AreEqual("level_3", TaxonomyRowKeys.NextFree(levels, e => e.key, "level_"));
-            Assert.AreEqual("level_1", TaxonomyRowKeys.NextFree(new List<global::TileStories.HierarchyLevelEntry>(), e => e.key, "level_"));
-            Assert.AreEqual("level_1", TaxonomyRowKeys.NextFree<global::TileStories.HierarchyLevelEntry>(null, e => e.key, "level_"));
+            Assert.AreEqual("level_1", TaxonomyRowKeys.NextFree(new List<global::TileStories.Data.HierarchyLevelEntry>(), e => e.key, "level_"));
+            Assert.AreEqual("level_1", TaxonomyRowKeys.NextFree<global::TileStories.Data.HierarchyLevelEntry>(null, e => e.key, "level_"));
 
             var badges = new List<BadgeCategoryEntry> { new BadgeCategoryEntry { key = "intact" }, null, new BadgeCategoryEntry { key = " badge_4 " } };
             Assert.AreEqual("badge_5", TaxonomyRowKeys.NextFree(badges, e => e.key, "badge_"),

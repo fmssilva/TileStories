@@ -4,6 +4,11 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -23,7 +28,7 @@ namespace TileStories.Tests
         private PoiCardSheetView Sheet => Card.Sheet;
         private ArPlacementService Placement => Card.ArPlacementService;
         private Transform WallFrame => Session.MarkerSpawnRoot;
-        private POIData Lamp => Session.SearchPois.First(p => p.id == "lamp");
+        private POIData Lamp => FindHost.Of(Session).SearchPois.First(p => p.id == "lamp");
         private BlockInstanceData LampBlock => Lamp.card.blocks.First(b => b.key == "block_62");
 
         private IEnumerator OpenFull(string poiId)
@@ -40,7 +45,7 @@ namespace TileStories.Tests
             var view = Sheet.Stack.BoundViews.OfType<PlaceInArBlockView>().FirstOrDefault(v => v.BlockKey == blockKey);
             if (view == null)
             {
-                var skipped = BlockStackBuilder.Build(Lamp, Session.CardSettings, BlockRegistry.Shared, Session.SearchPois).Skipped;
+                var skipped = BlockStackBuilder.Build(Lamp, CardHost.Of(Session).CardSettings, BlockRegistry.Shared, FindHost.Of(Session).SearchPois).Skipped;
                 Assert.Fail("precondition: The Lamp's card shows " + blockKey + "; shown " + Card.ShownPoiId + " with " + Sheet.Stack.BoundViews.Count +
                     " views, place_in_ar views [" + string.Join(",", Sheet.Stack.BoundViews.OfType<PlaceInArBlockView>().Select(v => v.BlockKey)) + "], skipped [" +
                     string.Join(",", skipped.Select(k => k.Instance.key + ":" + k.Reason + ":" + k.FieldKey)) + "]");
@@ -315,8 +320,8 @@ namespace TileStories.Tests
 
         private void SetWallKeepDefault(bool on)
         {
-            var row = Session.CardSettings.kinds.Find(k => k.kind == BuiltInBlocks.PlaceInArKind);
-            if (row == null) Session.CardSettings.kinds.Add(row = new BlockKindSetting { kind = BuiltInBlocks.PlaceInArKind });
+            var row = CardHost.Of(Session).CardSettings.kinds.Find(k => k.kind == BuiltInBlocks.PlaceInArKind);
+            if (row == null) CardHost.Of(Session).CardSettings.kinds.Add(row = new BlockKindSetting { kind = BuiltInBlocks.PlaceInArKind });
             row.field_defaults.RemoveAll(d => d.key == BuiltInBlocks.PlaceInArKeepOnSwitchField);
             row.field_defaults.Add(new BlockFieldDefault { key = BuiltInBlocks.PlaceInArKeepOnSwitchField, value = on ? BlockLibraryRule.FlagTrue : BlockLibraryRule.FlagFalse });
         }
@@ -325,7 +330,7 @@ namespace TileStories.Tests
         public IEnumerator KeepModelOnSwitch_Off_ARealTapOnAnotherPoint_RemovesTheModel_NothingLeaksAndTheFirstStateIsBack()
         {
             var keep = BuiltInBlocks.PlaceInAr.Field(BuiltInBlocks.PlaceInArKeepOnSwitchField);
-            Assert.IsFalse(BlockLibraryRule.Flag(Session.CardSettings, BuiltInBlocks.PlaceInAr, keep, new BlockFieldReader(LampBlock, null, null)),
+            Assert.IsFalse(BlockLibraryRule.Flag(CardHost.Of(Session).CardSettings, BuiltInBlocks.PlaceInAr, keep, new BlockFieldReader(LampBlock, null, null)),
                 "precondition: The Lamp's block and the shipped wall leave it off");
             var scan = AddScanBlock();
             try
@@ -420,9 +425,9 @@ namespace TileStories.Tests
             foreach (string language in new[] { "en", "pt" })
             {
                 SelectionEventBus.Clear();
-                Session.CardSettings.languages = new System.Collections.Generic.List<string> { language, "en" };
+                CardHost.Of(Session).CardSettings.languages = new System.Collections.Generic.List<string> { language, "en" };
                 yield return OpenFull("lamp");
-                var strings = new CardStrings(Card.StringTable.Entries(), Card.StringSources.Entries(), Session.CardSettings.strings, language, language);
+                var strings = new CardStrings(Card.StringTable.Entries(), Card.StringSources.Entries(), CardHost.Of(Session).CardSettings.strings, language, language);
                 string placeWords = strings.Get(CardStrings.Keys.PlaceInArButton), removeWords = strings.Get(CardStrings.Keys.PlaceInArRemove), placedLine = strings.Get(CardStrings.Keys.PlaceInArPlaced);
                 if (language == "en")
                 {

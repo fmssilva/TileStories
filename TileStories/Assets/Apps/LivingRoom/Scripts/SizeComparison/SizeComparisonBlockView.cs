@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
 
 namespace TileStories.LivingRoom
 {

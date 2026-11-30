@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The visitor's settings (_3.3 P4.4b, R16): the small panel the bar's gear button opens over the card -- Language (the wall's
     // languages by their native names, only when it offers two or more: it replaces the language chip of _3.1 15.3) and Appearance (Light / Dark). The marked

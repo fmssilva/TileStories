@@ -2,7 +2,7 @@ using System;
 using Immersal.XR;
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     /// <summary>
     /// Wraps the Immersal Localizer for use with our IWallTracker interface.

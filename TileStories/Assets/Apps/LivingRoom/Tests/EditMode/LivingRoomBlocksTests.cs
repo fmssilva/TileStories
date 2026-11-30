@@ -10,6 +10,9 @@ using TileStories.Editor.Tests;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.LivingRoom.Tests
 {
@@ -111,9 +114,10 @@ namespace TileStories.LivingRoom.Tests
         [Test]
         public void NoFrameworkAssembly_ReferencesTheApp_NotCompiled_NotInAnAsmdef_NotInItsSource()
         {
-            // - compiled: what each loaded framework assembly (runtime, Editor and both test assemblies) was built against
+            // - compiled: what each loaded framework assembly (every runtime domain's, the dev tools, the Editor and both test assemblies) was built against
             var loaded = AppDomain.CurrentDomain.GetAssemblies();
-            foreach (string name in new[] { "TileStories", "TileStories.Editor", "TileStories.Tests.Runtime", "TileStories.Editor.Tests" })
+            foreach (string name in new[] { "TileStories.Services", "TileStories.Services.Ui", "TileStories.Data", "TileStories.Wall", "TileStories.Find",
+                         "TileStories.Card", "TileStories.AppShell", "TileStories.DevTools", "TileStories.Editor", "TileStories.Tests.Runtime", "TileStories.Editor.Tests" })
             {
                 var assembly = loaded.FirstOrDefault(a => a.GetName().Name == name);
                 Assert.IsNotNull(assembly, name + " is loaded");
@@ -122,14 +126,14 @@ namespace TileStories.LivingRoom.Tests
             }
             var app = loaded.FirstOrDefault(a => a.GetName().Name == AppAssembly);
             Assert.IsNotNull(app, "the app's own assembly is loaded");
-            Assert.IsTrue(app.GetReferencedAssemblies().Any(r => r.Name == "TileStories"), "the app references the framework: the one direction");
+            Assert.IsTrue(app.GetReferencedAssemblies().Any(r => r.Name == "TileStories.Card"), "the app references the framework (the card it extends): the one direction");
 
             // - the asmdefs: by name and by GUID
             string meta = File.ReadAllText(AppFolder + "/Scripts/" + AppAssembly + ".asmdef.meta");
             string guid = Regex.Match(meta, @"guid:\s*([0-9a-f]{32})").Groups[1].Value;
             Assert.AreEqual(32, guid.Length, "precondition: the app asmdef's GUID was read");
             var asmdefs = Directory.GetFiles(FrameworkPaths.Framework, "*.asmdef", SearchOption.AllDirectories);
-            Assert.GreaterOrEqual(asmdefs.Length, 4, "not vacuous: runtime, Editor and both test assemblies");
+            Assert.GreaterOrEqual(asmdefs.Length, 10, "not vacuous: every runtime domain's, the dev tools, the Editor and the test assemblies");
             foreach (string path in asmdefs)
             {
                 string text = File.ReadAllText(path);

@@ -4,8 +4,11 @@ using System.Linq;
 using TileStories.LookKit;
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's bottom sheet (_3.1 section 4): a grabber, the close X, the pinned header and the scrolling
     // block stack. It rests at a stop (peek / half / full, SheetStopRule), follows a vertical drag on the

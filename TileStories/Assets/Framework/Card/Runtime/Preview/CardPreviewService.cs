@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The card's ONE preview owner (_3.1 step 10A.2): plain C#, no MonoBehaviour, the same "one owner beside the card"
     // discipline as CardAudioService/CardVideoService, but shaped as a SLOT manager since several previews (a model_3d

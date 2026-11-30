@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The feedback block (_3.1 Tier 3): one question asked of the visitor, answered once.
     //   thumbs -- a thumb up and a thumb down, each with its words under it

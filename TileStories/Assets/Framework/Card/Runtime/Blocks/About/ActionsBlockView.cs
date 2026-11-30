@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The actions block (_3.1 Tier 1): buttons that DO something for the visitor, each an authored label and one of the
     // framework's actions (BuiltInBlocks.ActionOptions: show on the wall, open another block of this card -- _3.2 step 4),

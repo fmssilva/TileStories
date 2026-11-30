@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Pure-static cluster geometry (spec §6.1). No MonoBehaviour, no Camera, no
     // scene: screen positions and world positions are passed in by the caller

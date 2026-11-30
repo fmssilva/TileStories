@@ -1,6 +1,6 @@
 using System;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // Edit distance for search typo tolerance (spec _2.6 section 5): optimal string alignment, the
     // Levenshtein distance plus "two neighbouring letters swapped" counted as ONE edit ("lmap" -> "lamp"),

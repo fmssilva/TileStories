@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // Device-local, recency-ordered history of recent search queries, persisted
     // in the device's store (DeviceStateStore: PlayerPrefs in the app) as a small JSON blob (spec _2.6 section 13). Plain C# class

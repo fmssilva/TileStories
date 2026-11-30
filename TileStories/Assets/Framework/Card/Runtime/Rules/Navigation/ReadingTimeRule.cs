@@ -1,6 +1,7 @@
 using UnityEngine;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // How many minutes a contents list (nav_contents, _3.2 step 11b) shows beside a block, pure: the view loads the clip and draws.
     //   - a kind that reads a clip (BlockKindDefinition.ClipLengthField: audio_guide, video) shows the clip's own length, rounded UP to whole

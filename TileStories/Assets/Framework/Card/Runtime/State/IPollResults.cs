@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Where a poll block would get the OTHER visitors' votes (_3.1 step 8B). There is no backend today, so the only
     // implementation is NoPollResults, which has none: the card then shows the visitor's own choice and a thank-you, and never a

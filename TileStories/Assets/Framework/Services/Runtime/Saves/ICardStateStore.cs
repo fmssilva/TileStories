@@ -1,4 +1,4 @@
-namespace TileStories
+namespace TileStories.Services
 {
     // Where the card's local state lives between visits (_3.1 step 8A): string keys to string values, nothing more, so the
     // rules that decide what is stored (CardLocalState) are plain C# a test builds with `new`. The app keeps them in

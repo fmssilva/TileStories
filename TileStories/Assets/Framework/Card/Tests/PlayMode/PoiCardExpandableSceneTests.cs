@@ -6,6 +6,12 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.DevTools;
+using TileStories.Find;
+using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -28,7 +34,7 @@ namespace TileStories.Tests
 
         private PoiCardSheetView Sheet => Card.Sheet;
         private BlockStackView Stack => Sheet.Stack;
-        private CardSettings Live => Session.CardSettings;
+        private CardSettings Live => CardHost.Of(Session).CardSettings;
         private ManualAudioOutput _audioOut;
         private CardAudioService _audio;
         private ManualVideoOutput _videoOut;
@@ -46,7 +52,7 @@ namespace TileStories.Tests
             _video = new CardVideoService(_videoOut, () => Card.Media);
             Card.UseVideoService(_video);
             // - a language picked on the chip is remembered in this throwaway state, never in the developer's own PlayerPrefs
-            Card.State = new CardLocalState(new MemoryCardStateStore(), Session.SearchConfig.wall_id);
+            Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             yield break;
         }
 
@@ -67,7 +73,7 @@ namespace TileStories.Tests
             var copy = ConfigCopy();
             foreach (var block in copy.pois.Single(p => p.id == Lamp).card.blocks)
                 if (keys.Length == 0 || keys.Contains(block.key)) block.display = CardOptions.DisplayExpandable;
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
         }
 
@@ -75,7 +81,7 @@ namespace TileStories.Tests
         {
             var copy = ConfigCopy();
             edit(copy);
-            Session.ApplyCardSettings(copy);
+            CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
         }
 

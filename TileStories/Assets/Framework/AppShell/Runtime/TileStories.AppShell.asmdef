@@ -1,0 +1,22 @@
+{
+    "name": "TileStories.AppShell",
+    "rootNamespace": "TileStories.AppShell",
+    "references": [
+        "TileStories.Card",
+        "TileStories.Find",
+        "TileStories.Wall",
+        "TileStories.Data",
+        "TileStories.Services.Ui",
+        "TileStories.Services",
+        "TileStories.LookKit"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

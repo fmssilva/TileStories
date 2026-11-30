@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
+using TileStories.Data;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // The only writer of the markers' selection channel (MarkerView.SetSelectionAlpha, spec _2.6
     // sections 7 and 11). It keeps two pieces of state -- the selected POI (from SelectionEventBus) and

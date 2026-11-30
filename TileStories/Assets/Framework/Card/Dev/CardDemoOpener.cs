@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The developer-only demo card (card_settings.demo_card, _3.1 section 8.4), kept out of PoiCardHost (15.4.2): when its switch is ON, this
     // build allows it (CardDemoRule) and its point is on the wall, that point's card opens by itself at the chosen stop -- again only when the
     // request (point + stop) changes, so never over a card the developer closed on purpose. Off by default; nothing happens in a release build.
-    public sealed class CardDemoOpener
+    public sealed class CardDemoOpener : ICardDemo
     {
         private string _lastRequest = "";
 

@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What a collect block counts and names (_3.1 Tier 3, step 8B), pure so every case is a unit test.
     //   - the wall's collectable items are counted FROM THE CONFIG: every collect block on every POI of the wall, unless the wall's

@@ -3,6 +3,8 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
+using TileStories.AppShell;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
@@ -11,7 +13,7 @@ namespace TileStories.Editor.Tests
     // static event, or a static readonly collection created empty (filled later, so it is state). Each one the scan finds is either reset
     // by StaticState (an Entry names it) or in the allow-list below with why it is not visit state. A new mutable static without either
     // fails here; an allow-list line the scan no longer needs fails too, so the list can only shrink. Comments and string literals are
-    // not code and are not scanned (the same blanking as UiRenderTargetGuardTests).
+    // not code and are not scanned (the same blanking as RenderTargetGuardTests).
     public class StaticStateGuardTests
     {
         // - "Type.member": the statics that are not visit or session state, each with its reason
@@ -20,6 +22,8 @@ namespace TileStories.Editor.Tests
             ["BlockRegistry._shared"] = "the shared registry of block kinds: composed at load (the built-ins, then the app's at BeforeSceneLoad); a reset would drop the app's kinds",
             ["ElementRegistry._shared"] = "the shared registry of element kinds: composed at load, as BlockRegistry's",
             ["NavElementRegistry._shared"] = "the shared registry of navigation elements: composed at load, as BlockRegistry's",
+            ["WallSession.DemoStagesFactory"] = "the wall's dev hook: set once at load by TileStories.DevTools (DevHooks), the same for every wall; a reset would drop the dev demos",
+            ["PoiCardHost.DemoFactory"] = "the card's dev hook: set once at load by TileStories.DevTools (DevHooks), as WallSession.DemoStagesFactory",
             ["DeviceStateStore._current"] = "the visitor-state seam: each test assembly's SetUpFixture (IsolatedVisitorState) owns it for the run; a reset would point the run at PlayerPrefs",
             ["DevLog.Enabled"] = "the developer's per-machine switch (TileStories > Detail Logs), not visit state",
             ["MarkerLeaderLine._dashTexture"] = "a cache of one generated 2 x 1 texture, the same for every wall",

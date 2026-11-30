@@ -1,6 +1,8 @@
 using System.Linq;
 using NUnit.Framework;
 using TileStories.Tests;
+using TileStories.Card;
+using TileStories.Data;
 
 namespace TileStories.Editor.Tests
 {

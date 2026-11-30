@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Find
 {
     // Pure placement and content of the dev-only search & filter demo (SearchDemoSettings, spec _2.6
     // section 8): a flat demo wall facing the camera, local +z = away from the camera.

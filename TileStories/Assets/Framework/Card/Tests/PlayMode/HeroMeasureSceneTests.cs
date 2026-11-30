@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -20,7 +23,7 @@ namespace TileStories.Tests
         {
             string phase = LookMeasure.RequirePhase(LookMeasure.Hero);
             // - the card opens in the first language of the wall's list
-            Session.CardSettings.languages = new List<string> { language, language == "en" ? "pt" : "en" };
+            CardHost.Of(Session).CardSettings.languages = new List<string> { language, language == "en" ? "pt" : "en" };
             SelectionEventBus.Select(poi);
             yield return CardTestInput.Settle();
             var sheet = Card.Sheet;

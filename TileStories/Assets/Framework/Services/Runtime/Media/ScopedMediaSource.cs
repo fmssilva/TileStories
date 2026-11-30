@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // One bound block view's window onto the card's media source: it remembers every Load the view made, and
     // ReleaseAll gives each one back. BlockStackView hands every view its own scope and calls ReleaseAll when it

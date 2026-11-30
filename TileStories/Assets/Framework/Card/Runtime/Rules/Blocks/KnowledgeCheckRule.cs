@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Which questions a knowledge_check block can show and how an answer is judged (_3.1 Tier 3), pure so every case is a unit
     // test. A question row holds every variant's fields (rows cannot nest, so the options are flat slots option_1..4 /

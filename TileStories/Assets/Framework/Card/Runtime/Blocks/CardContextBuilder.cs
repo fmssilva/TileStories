@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // What one card is bound with (_3.1 15.4.2): the decisions a host used to make inline before showing a card -- which language the card
     // speaks and which one its missing texts read, whether the wall's media folder changed, the card's words and glossary in that language --

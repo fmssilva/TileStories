@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // A strip of kind chips (_3.2 section 5.1): one chip per kind it is given, its words with its family's colour as a dot BESIDE them,
     // scrolling sideways when wider than the card (NavStrip). The chip of the kind being read is marked (border + bolder words) from the

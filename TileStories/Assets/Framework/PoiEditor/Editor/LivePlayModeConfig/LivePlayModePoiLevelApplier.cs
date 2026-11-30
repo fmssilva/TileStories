@@ -1,4 +1,6 @@
 using System.Text;
+using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {

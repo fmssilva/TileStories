@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The widths of the progress_map's segments (_3.2 section 5.1, canvas E2), pure: one segment per section, sized by its target count,
     // filling the bar -- but never narrower than its own minimum (a whole tap target, or its words when it has no icon). Found by fixing

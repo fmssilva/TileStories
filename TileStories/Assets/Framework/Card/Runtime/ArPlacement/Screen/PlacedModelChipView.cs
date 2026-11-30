@@ -1,7 +1,9 @@
 using System;
 using UnityEngine.UIElements;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The placed-model chip (_3.2 section 5.4, step 9; the two AR TODOs _3.1 left): while a model placed with place_in_ar stands in the room,
     // a small chip floats above the card (in its FloatingSlot) at EVERY stop -- the visitor knows the model is there even at peek, where the

@@ -2,8 +2,10 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using TileStories.Data;
+using TileStories.Services;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Visual representation of a POI marker in AR space (uGUI World Space Canvas prefab).
     // Shows a truncated label and handles basic tap detection.

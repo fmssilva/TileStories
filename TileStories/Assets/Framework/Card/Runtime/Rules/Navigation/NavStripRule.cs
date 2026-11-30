@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // The arithmetic of a strip of items wider than the screen that scrolls sideways (_3.2 step 5a: the text tabs; the chips and
     // segments of step 6 reuse it). Pure: the view only sets the offset it gets. An offset is how far the strip's content is moved

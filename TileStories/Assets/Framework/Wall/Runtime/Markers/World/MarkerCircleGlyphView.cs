@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace TileStories
+namespace TileStories.Wall
 {
     // Renders one "coloured shape + centred icon" element. Reused at two
     // sizes/positions in a marker: the main Symbol (always present) and the

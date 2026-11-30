@@ -1,4 +1,6 @@
-namespace TileStories
+using TileStories.Data;
+
+namespace TileStories.Card
 {
     // What a block page's Page Chrome shows (_3.3 R17.5): the wall's defaults (Detail Card > Card Components) unless the block's own Component
     // Overrides row for the Page Chrome is switched on -- then that row's values, both parts. Pure: no scene, no panel.

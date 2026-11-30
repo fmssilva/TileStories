@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TileStories
+namespace TileStories.Services
 {
     // Which language a card speaks (_3.1 15.3). Pure, so a test calls it with any inputs. The wall's Languages list says what exists: its
     // FIRST entry is the fallback every text falls back to, the rest are choices a visitor may switch to. A text is then picked by

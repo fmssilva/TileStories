@@ -5,14 +5,20 @@
         "TestAssemblies"
     ],
     "references": [
-        "TileStories",
         "TileStories.LivingRoom",
         "TileStories.Tests.Runtime",
         "nunit",
         "UnityEngine.UI",
         "Unity.InputSystem",
+        "TileStories.DevTools",
+        "TileStories.Card",
+        "TileStories.Find",
+        "TileStories.Wall",
+        "TileStories.Data",
+        "TileStories.Services.Ui",
         "TileStories.Services",
-        "TileStories.DevTools"
+        "TileStories.LookKit",
+        "TileStories.AppShell"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -1,6 +1,8 @@
 using UnityEngine;
+using TileStories.Data;
+using TileStories.Wall;
 
-namespace TileStories
+namespace TileStories.Card
 {
     // Tap outside vs double-tap zoom (_3.1 step 5b): ONE rule for a tap on empty camera space while the card is open.
     // A lone tap there closes the card; two quick taps there are the zoom's double tap (ARZoomGestureInput) and
