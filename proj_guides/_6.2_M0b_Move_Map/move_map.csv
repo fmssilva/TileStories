@@ -1,0 +1,1027 @@
+from,to,domain,kind,action,reason
+Assets/Framework/Editor/DevTools/DevLogMenu.cs,Assets/Framework/Services/Editor/DevLogMenu.cs,Services,editor,move,menu over DevLog (Services Logging)
+Assets/Framework/Editor/Fonts/FontAtlasBuilder.cs,Assets/Framework/Services/Editor/Fonts/FontAtlasBuilder.cs,Services,editor,move,
+Assets/Framework/Editor/Fonts/ShippedTextCharacters.cs,Assets/Framework/Services/Editor/Fonts/ShippedTextCharacters.cs,Services,editor,move,
+Assets/Framework/Editor/DevTools/CardMediaLibraryGenerator.cs,Assets/Framework/Services/Editor/Media/CardMediaLibraryGenerator.cs,Services,editor,move,builds the stock media library (Services Media)
+Assets/Framework/Editor/Import/VttTextImporter.cs,Assets/Framework/Services/Editor/Media/VttTextImporter.cs,Services,editor,move,
+Assets/Framework/Editor/Theme/HeroTitleMeasure.cs,Assets/Framework/Services/Editor/Theme/HeroTitleMeasure.cs,Services,editor,move,
+Assets/Framework/Editor/Theme/ThemeAssetEditor.cs,Assets/Framework/Services/Editor/Theme/ThemeAssetEditor.cs,Services,editor,move,
+Assets/Framework/Editor/Theme/ThemeUssGenerator.cs,Assets/Framework/Services/Editor/Theme/ThemeUssGenerator.cs,Services,editor,move,
+Assets/Framework/Runtime/UI/LookKit/Drift.cs,Assets/Framework/Services/LookKit/Drift.cs,Services,runtime,move,moved whole with its asmdef (verdict 5)
+Assets/Framework/Runtime/UI/LookKit/Fade.cs,Assets/Framework/Services/LookKit/Fade.cs,Services,runtime,move,moved whole with its asmdef (verdict 5)
+Assets/Framework/Runtime/UI/LookKit/KitTicker.cs,Assets/Framework/Services/LookKit/KitTicker.cs,Services,runtime,move,moved whole with its asmdef (verdict 5)
+Assets/Framework/Runtime/UI/LookKit/Reveal.cs,Assets/Framework/Services/LookKit/Reveal.cs,Services,runtime,move,moved whole with its asmdef (verdict 5)
+Assets/Framework/Runtime/UI/LookKit/Strip.cs,Assets/Framework/Services/LookKit/Strip.cs,Services,runtime,move,moved whole with its asmdef (verdict 5)
+Assets/Framework/Runtime/UI/LookKit/TileRow.cs,Assets/Framework/Services/LookKit/TileRow.cs,Services,runtime,move,moved whole with its asmdef (verdict 5)
+Assets/Framework/Runtime/UI/LookKit/TileStories.LookKit.asmdef,Assets/Framework/Services/LookKit/TileStories.LookKit.asmdef,Services,runtime,move,moved whole with its asmdef (verdict 5)
+Assets/Framework/Runtime/UI/LookKit/Tone.cs,Assets/Framework/Services/LookKit/Tone.cs,Services,runtime,move,moved whole with its asmdef (verdict 5)
+Assets/Framework/Runtime/UI/LookKit/Wave.cs,Assets/Framework/Services/LookKit/Wave.cs,Services,runtime,move,moved whole with its asmdef (verdict 5)
+Assets/Framework/Runtime/Blocks/Audio/AudioInterruptionRule.cs,Assets/Framework/Services/Runtime/Audio/AudioInterruptionRule.cs,Services,runtime,move,"output seam, captions and the mix: no card type named (verdict 5: Services Audio/)"
+Assets/Framework/Runtime/Blocks/Audio/AudioSpeedRule.cs,Assets/Framework/Services/Runtime/Audio/AudioSpeedRule.cs,Services,runtime,move,"output seam, captions and the mix: no card type named (verdict 5: Services Audio/)"
+Assets/Framework/Runtime/Blocks/Audio/AudioTimeRule.cs,Assets/Framework/Services/Runtime/Audio/AudioTimeRule.cs,Services,runtime,move,"output seam, captions and the mix: no card type named (verdict 5: Services Audio/)"
+Assets/Framework/Runtime/Blocks/Audio/IAudioOutput.cs,Assets/Framework/Services/Runtime/Audio/IAudioOutput.cs,Services,runtime,move,"output seam, captions and the mix: no card type named (verdict 5: Services Audio/)"
+Assets/Framework/Runtime/Blocks/Audio/OutputRouteWatcher.cs,Assets/Framework/Services/Runtime/Audio/OutputRouteWatcher.cs,Services,runtime,move,"output seam, captions and the mix: no card type named (verdict 5: Services Audio/)"
+Assets/Framework/Runtime/Blocks/Audio/UnityAudioOutput.cs,Assets/Framework/Services/Runtime/Audio/UnityAudioOutput.cs,Services,runtime,move,"output seam, captions and the mix: no card type named (verdict 5: Services Audio/)"
+Assets/Framework/Runtime/Blocks/Audio/VttRule.cs,Assets/Framework/Services/Runtime/Audio/VttRule.cs,Services,runtime,move,"output seam, captions and the mix: no card type named (verdict 5: Services Audio/)"
+Assets/Framework/Runtime/Core/DevLog.cs,Assets/Framework/Services/Runtime/Logging/DevLog.cs,Services,runtime,move,
+Assets/Framework/Runtime/Blocks/Media/CardMediaLibrary.cs,Assets/Framework/Services/Runtime/Media/CardMediaLibrary.cs,Services,runtime,move,media records and sources (verdict 5: Services Media/; StockMediaLibrary rename later)
+Assets/Framework/Runtime/Blocks/Media/CardMediaLibraryLookup.cs,Assets/Framework/Services/Runtime/Media/CardMediaLibraryLookup.cs,Services,runtime,move,media records and sources (verdict 5: Services Media/; StockMediaLibrary rename later)
+Assets/Framework/Runtime/Blocks/Media/IMediaSource.cs,Assets/Framework/Services/Runtime/Media/IMediaSource.cs,Services,runtime,move,media records and sources (verdict 5: Services Media/; StockMediaLibrary rename later)
+Assets/Framework/Runtime/Blocks/MediaPathRule.cs,Assets/Framework/Services/Runtime/Media/MediaPathRule.cs,Services,runtime,move,"the media path rule (MediaKind) the media library and sources read: Services Media, not a card rule"
+Assets/Framework/Runtime/Blocks/Media/ResourcesMediaSource.cs,Assets/Framework/Services/Runtime/Media/ResourcesMediaSource.cs,Services,runtime,move,media records and sources (verdict 5: Services Media/; StockMediaLibrary rename later)
+Assets/Framework/Runtime/Blocks/Media/ScopedMediaSource.cs,Assets/Framework/Services/Runtime/Media/ScopedMediaSource.cs,Services,runtime,move,media records and sources (verdict 5: Services Media/; StockMediaLibrary rename later)
+Assets/Framework/Runtime/Blocks/State/ICardEvents.cs,Assets/Framework/Services/Runtime/Metrics/ICardEvents.cs,Services,runtime,move,the metrics port (verdict 4: ICardEvents -> the metrics port; rename later)
+Assets/Framework/Runtime/Blocks/State/LogCardEvents.cs,Assets/Framework/Services/Runtime/Metrics/LogCardEvents.cs,Services,runtime,move,the metrics port (verdict 4: ICardEvents -> the metrics port; rename later)
+Assets/Framework/Runtime/Core/FrameworkPaths.cs,Assets/Framework/Services/Runtime/Paths/FrameworkPaths.cs,Services,runtime,move,"read by the runtime dev code, the Editor and every test assembly: lowest owner every assembly references"
+Assets/Framework/Runtime/Resources/TileStories/CardMedia/README.txt,Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/README.txt,Services,asset,move,Resources: inner path kept (Resources.Load unchanged); stock media + the default theme
+Assets/Framework/Runtime/Resources/TileStories/CardMedia/audio/ambient.vtt,Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/audio/ambient.vtt,Services,asset,move,Resources: inner path kept (Resources.Load unchanged); stock media + the default theme
+Assets/Framework/Runtime/Resources/TileStories/CardMedia/audio/ambient.wav,Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/audio/ambient.wav,Services,asset,move,Resources: inner path kept (Resources.Load unchanged); stock media + the default theme
+Assets/Framework/Runtime/Resources/TileStories/CardMedia/audio/chime.wav,Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/audio/chime.wav,Services,asset,move,Resources: inner path kept (Resources.Load unchanged); stock media + the default theme
+Assets/Framework/Runtime/Resources/TileStories/CardMedia/models/azulejo_arch.glb,Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/models/azulejo_arch.glb,Services,asset,move,Resources: inner path kept (Resources.Load unchanged); stock media + the default theme
+Assets/Framework/Runtime/Resources/TileStories/CardMedia/panoramas/tiled_room_360.jpg,Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/panoramas/tiled_room_360.jpg,Services,asset,move,Resources: inner path kept (Resources.Load unchanged); stock media + the default theme
+Assets/Framework/Runtime/Resources/TileStories/CardMedia/pictures/azulejo_blue.png,Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/pictures/azulejo_blue.png,Services,asset,move,Resources: inner path kept (Resources.Load unchanged); stock media + the default theme
+Assets/Framework/Runtime/Resources/TileStories/CardMedia/pictures/azulejo_detail.png,Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/pictures/azulejo_detail.png,Services,asset,move,Resources: inner path kept (Resources.Load unchanged); stock media + the default theme
+Assets/Framework/Runtime/Resources/TileStories/CardMedia/pictures/azulejo_ochre.png,Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/pictures/azulejo_ochre.png,Services,asset,move,Resources: inner path kept (Resources.Load unchanged); stock media + the default theme
+Assets/Framework/Runtime/Resources/TileStories/CardMedia/pictures/map_plan.png,Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/pictures/map_plan.png,Services,asset,move,Resources: inner path kept (Resources.Load unchanged); stock media + the default theme
+Assets/Framework/Runtime/Resources/TileStories/CardMedia/pictures/panel_plain.png,Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/pictures/panel_plain.png,Services,asset,move,Resources: inner path kept (Resources.Load unchanged); stock media + the default theme
+Assets/Framework/Runtime/Resources/TileStories/CardMedia/pictures/poster_plain.png,Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/pictures/poster_plain.png,Services,asset,move,Resources: inner path kept (Resources.Load unchanged); stock media + the default theme
+Assets/Framework/Runtime/Resources/TileStories/CardMedia/video/tile_pattern.mp4,Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/video/tile_pattern.mp4,Services,asset,move,Resources: inner path kept (Resources.Load unchanged); stock media + the default theme
+Assets/Framework/Runtime/Resources/TileStories/CardMediaLibrary.asset,Assets/Framework/Services/Runtime/Resources/TileStories/CardMediaLibrary.asset,Services,asset,move,Resources: inner path kept (Resources.Load unchanged); stock media + the default theme
+Assets/Framework/Runtime/Resources/TileStories/Themes/Theme.default.asset,Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset,Services,asset,move,Resources: inner path kept (Resources.Load unchanged); stock media + the default theme
+Assets/Framework/Runtime/Blocks/State/DeviceStateStore.cs,Assets/Framework/Services/Runtime/Saves/DeviceStateStore.cs,Services,runtime,move,the visitor's save store (verdict 4: ICardStateStore family -> the save store; rename later)
+Assets/Framework/Runtime/Blocks/State/ICardStateStore.cs,Assets/Framework/Services/Runtime/Saves/ICardStateStore.cs,Services,runtime,move,the visitor's save store (verdict 4: ICardStateStore family -> the save store; rename later)
+Assets/Framework/Runtime/Blocks/State/MemoryCardStateStore.cs,Assets/Framework/Services/Runtime/Saves/MemoryCardStateStore.cs,Services,runtime,move,the visitor's save store (verdict 4: ICardStateStore family -> the save store; rename later)
+Assets/Framework/Runtime/Blocks/State/PlayerPrefsCardStateStore.cs,Assets/Framework/Services/Runtime/Saves/PlayerPrefsCardStateStore.cs,Services,runtime,move,the visitor's save store (verdict 4: ICardStateStore family -> the save store; rename later)
+Assets/Framework/Runtime/UI/Screen/Search/ITranscriber.cs,Assets/Framework/Services/Runtime/Speech/ITranscriber.cs,Services,runtime,move,"the speech seam (verdict 5: Services Speech/, ITranscriber)"
+Assets/Framework/Runtime/UI/Screen/Search/VoiceStateMachine.cs,Assets/Framework/Services/Runtime/Speech/VoiceStateMachine.cs,Services,runtime,move,"the speech seam (verdict 5: Services Speech/, ITranscriber)"
+Assets/Framework/Runtime/UI/World/Markers/FontKeyLibrary.cs,Assets/Framework/Services/Runtime/Ui/Shared/FontKeyLibrary.cs,Services,runtime,move,the key libraries (verdict 8 step 2: they go to Services/Ui/Shared; ThemeAsset names FontKeyLibrary)
+Assets/Framework/Runtime/UI/Shared/PanelSettings.asset,Assets/Framework/Services/Runtime/Ui/Shared/PanelSettings.asset,Services,asset,move,shared UI ground (verdict 5: Ui/Shared)
+Assets/Framework/Runtime/UI/Shared/SafeAreaHelper.cs,Assets/Framework/Services/Runtime/Ui/Shared/SafeAreaHelper.cs,Services,runtime,move,shared UI ground (verdict 5: Ui/Shared)
+Assets/Framework/Runtime/UI/Shared/ScreenUIHit.cs,Assets/Framework/Services/Runtime/Ui/Shared/ScreenUIHit.cs,Services,runtime,move,shared UI ground (verdict 5: Ui/Shared)
+Assets/Framework/Runtime/UI/World/Markers/SpriteKeyLibrary.cs,Assets/Framework/Services/Runtime/Ui/Shared/SpriteKeyLibrary.cs,Services,runtime,move,the key libraries (verdict 8 step 2: they go to Services/Ui/Shared; ThemeAsset names FontKeyLibrary)
+Assets/Framework/Runtime/UI/Shared/UIAccessibility.cs,Assets/Framework/Services/Runtime/Ui/Shared/UIAccessibility.cs,Services,runtime,move,shared UI ground (verdict 5: Ui/Shared)
+Assets/Framework/Runtime/UI/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Bold TMP.asset,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Bold TMP.asset,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Bold UITK Halo.asset,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Bold UITK Halo.asset,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Bold UITK.asset,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Bold UITK.asset,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Bold.ttf,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Bold.ttf,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Medium TMP.asset,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Medium TMP.asset,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Medium UITK Halo.asset,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Medium UITK Halo.asset,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Medium UITK.asset,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Medium UITK.asset,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Medium.ttf,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Medium.ttf,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular TMP.asset,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular TMP.asset,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK Halo.asset,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK Halo.asset,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK.asset,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK.asset,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular.ttf,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular.ttf,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/AtkinsonHyperlegibleNext/OFL.txt,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/OFL.txt,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/Fraunces/Fraunces-SemiBold TMP.asset,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold TMP.asset,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK Halo.asset,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK Halo.asset,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK.asset,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK.asset,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/Fraunces/Fraunces-SemiBold.ttf,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold.ttf,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/Fraunces/OFL.txt,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/OFL.txt,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Fonts/README.txt,Assets/Framework/Services/Runtime/Ui/Theme/Fonts/README.txt,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/Generated/Theme.default.uss,Assets/Framework/Services/Runtime/Ui/Theme/Generated/Theme.default.uss,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/ThemeAsset.cs,Assets/Framework/Services/Runtime/Ui/Theme/ThemeAsset.cs,Services,runtime,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/ThemeController.cs,Assets/Framework/Services/Runtime/Ui/Theme/ThemeController.cs,Services,runtime,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/ThemeModeRule.cs,Assets/Framework/Services/Runtime/Ui/Theme/ThemeModeRule.cs,Services,runtime,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/ThemeResolver.cs,Assets/Framework/Services/Runtime/Ui/Theme/ThemeResolver.cs,Services,runtime,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Theme/TileStoriesTheme.tss,Assets/Framework/Services/Runtime/Ui/Theme/TileStoriesTheme.tss,Services,asset,move,the theme (verdict 5: Ui/Theme)
+Assets/Framework/Runtime/UI/Shared/UrlOpener.cs,Assets/Framework/Services/Runtime/Web/UrlOpener.cs,Services,runtime,move,IUrlOpener (verdict 5: Services Web/)
+Assets/Framework/Runtime/Blocks/CardLanguageRule.cs,Assets/Framework/Services/Runtime/Words/CardLanguageRule.cs,Services,runtime,move,the interface words and the language chain (verdict 5: Services Words/; names kept until decision 4)
+Assets/Framework/Runtime/Blocks/CardStringSources.cs,Assets/Framework/Services/Runtime/Words/CardStringSources.cs,Services,runtime,move,the interface words and the language chain (verdict 5: Services Words/; names kept until decision 4)
+Assets/Framework/Runtime/UI/Screen/Cards/CardStringTable.cs,Assets/Framework/Services/Runtime/Words/CardStringTable.cs,Services,runtime,move,the word table and its framework asset (Words/)
+Assets/Framework/Runtime/UI/Screen/Cards/CardStrings.asset,Assets/Framework/Services/Runtime/Words/CardStrings.asset,Services,asset,move,the word table and its framework asset (Words/)
+Assets/Framework/Runtime/Blocks/CardStrings.cs,Assets/Framework/Services/Runtime/Words/CardStrings.cs,Services,runtime,move,the interface words and the language chain (verdict 5: Services Words/; names kept until decision 4)
+Assets/Framework/Runtime/Blocks/GlossaryMarkup.cs,Assets/Framework/Services/Runtime/Words/GlossaryMarkup.cs,Services,runtime,move,Terms: glossary (+ synonyms later) is Languages & Terms 8.x
+Assets/Framework/Tests/Editor/Blocks/AudioRulesTests.cs,Assets/Framework/Services/Tests/EditMode/AudioRulesTests.cs,Services,test,move,"subject: VttRule, speed, time, interruptions, the output watcher (Services Audio); the mini-player case rides along"
+Assets/Framework/Tests/Editor/Blocks/CardLanguageRuleTests.cs,Assets/Framework/Services/Tests/EditMode/CardLanguageRuleTests.cs,Services,test,move,subject CardLanguageRule
+Assets/Framework/Tests/Editor/Blocks/CardMediaLibraryGeneratorTests.cs,Assets/Framework/Services/Tests/EditMode/CardMediaLibraryGeneratorTests.cs,Services,test,move,subject CardMediaLibraryGenerator
+Assets/Framework/Tests/Editor/Blocks/CardMediaLibraryTests.cs,Assets/Framework/Services/Tests/EditMode/CardMediaLibraryTests.cs,Services,test,move,subject CardMediaLibrary
+Assets/Framework/Tests/Editor/Blocks/CardStringsTests.cs,Assets/Framework/Services/Tests/EditMode/CardStringsTests.cs,Services,test,move,subject CardStrings
+Assets/Framework/Tests/Editor/DevLogTests.cs,Assets/Framework/Services/Tests/EditMode/DevLogTests.cs,Services,test,move,subject DevLog
+Assets/Framework/Tests/Editor/Blocks/GlossaryMarkupTests.cs,Assets/Framework/Services/Tests/EditMode/GlossaryMarkupTests.cs,Services,test,move,subject GlossaryMarkup
+Assets/Framework/Tests/Editor/UI/LookKitRulesTests.cs,Assets/Framework/Services/Tests/EditMode/LookKitRulesTests.cs,Services,test,move,"most named types: Services 14, Card 5"
+Assets/Framework/Tests/Editor/PanelSettingsTests.cs,Assets/Framework/Services/Tests/EditMode/PanelSettingsTests.cs,Services,test,move,subject: the shared PanelSettings
+Assets/Framework/Tests/Editor/SafeAreaHelperTests.cs,Assets/Framework/Services/Tests/EditMode/SafeAreaHelperTests.cs,Services,test,move,subject SafeAreaHelper
+Assets/Framework/Tests/Editor/ShippedTextGlyphTests.cs,Assets/Framework/Services/Tests/EditMode/ShippedTextGlyphTests.cs,Services,test,move,"most named types: Services 3, Card 1"
+Assets/Framework/Tests/Editor/UI/Theme/ThemeContrastTests.cs,Assets/Framework/Services/Tests/EditMode/ThemeContrastTests.cs,Services,test,move,"most named types: Services 5, Card 1"
+Assets/Framework/Tests/Editor/UI/Theme/ThemeModeRuleTests.cs,Assets/Framework/Services/Tests/EditMode/ThemeModeRuleTests.cs,Services,test,move,subject ThemeModeRule
+Assets/Framework/Tests/Editor/UI/Theme/ThemeTokenGuardTests.cs,Assets/Framework/Services/Tests/EditMode/ThemeTokenGuardTests.cs,Services,test,move,most named types: Services 1
+Assets/Framework/Tests/Editor/UI/Theme/ThemeUssStaleTests.cs,Assets/Framework/Services/Tests/EditMode/ThemeUssStaleTests.cs,Services,test,move,"most named types: Services 5, Card 1, Wall 1"
+Assets/Framework/Tests/Editor/UI/Shared/UIAccessibilityTests.cs,Assets/Framework/Services/Tests/EditMode/UIAccessibilityTests.cs,Services,test,move,subject UIAccessibility
+Assets/Framework/Tests/Editor/UssVariableChain/ChainConsumers.uss,Assets/Framework/Services/Tests/EditMode/UssVariableChain/ChainConsumers.uss,Services,test,move,fixture sheets of UssVariableChainTests (the theme)
+Assets/Framework/Tests/Editor/UssVariableChain/ChainTokens.uss,Assets/Framework/Services/Tests/EditMode/UssVariableChain/ChainTokens.uss,Services,test,move,fixture sheets of UssVariableChainTests (the theme)
+Assets/Framework/Tests/Editor/UssVariableChainTests.cs,Assets/Framework/Services/Tests/EditMode/UssVariableChainTests.cs,Services,test,move,subject: the theme's USS variable chain
+Assets/Framework/Tests/Editor/UI/Search/VoiceStateMachineTests.cs,Assets/Framework/Services/Tests/EditMode/VoiceStateMachineTests.cs,Services,test,move,most named types: Services 2
+Assets/Framework/Tests/Runtime/ThemeFrameSceneTests.cs,Assets/Framework/Services/Tests/PlayMode/ThemeFrameSceneTests.cs,Services,test,move,subject: the theme (drawn on a card)
+Assets/Framework/Tests/Runtime/ThemePipelineTests.cs,Assets/Framework/Services/Tests/PlayMode/ThemePipelineTests.cs,Services,test,move,subject: the theme pipeline
+Assets/Framework/Tests/Runtime/ThemePixelSetTests.cs,Assets/Framework/Services/Tests/PlayMode/ThemePixelSetTests.cs,Services,test,move,subject: the theme's pixels
+Assets/Framework/Tests/Runtime/ThemeTypeTests.cs,Assets/Framework/Services/Tests/PlayMode/ThemeTypeTests.cs,Services,test,move,subject ThemeType
+Assets/Framework/Tests/Runtime/TypefaceMeasureTests.cs,Assets/Framework/Services/Tests/PlayMode/TypefaceMeasureTests.cs,Services,test,move,subject: the theme's typefaces
+Assets/Dev/ClusterGallery/ClusterGalleryScene.unity,Assets/Framework/Wall/Dev/ClusterGallery/ClusterGalleryScene.unity,Wall,dev,move,Phase A gallery beside its harness
+Assets/Framework/Runtime/DevTools/ClusterGalleryDefinitions.cs,Assets/Framework/Wall/Dev/ClusterGalleryDefinitions.cs,Wall,dev,move,"the marker, cluster, orientation and displacement galleries and the wall demos"
+Assets/Framework/Runtime/DevTools/ClusterGalleryHarness.cs,Assets/Framework/Wall/Dev/ClusterGalleryHarness.cs,Wall,dev,move,"the marker, cluster, orientation and displacement galleries and the wall demos"
+Assets/Framework/Runtime/DevTools/DisplacementGalleryDefinitions.cs,Assets/Framework/Wall/Dev/DisplacementGalleryDefinitions.cs,Wall,dev,move,"the marker, cluster, orientation and displacement galleries and the wall demos"
+Assets/Dev/MarkerGallery/Backdrops/backdrop.png,Assets/Framework/Wall/Dev/MarkerGallery/Backdrops/backdrop.png,Wall,asset,move,the gallery backdrop (FrameworkPaths.GalleryBackdrop)
+Assets/Dev/MarkerGallery/MarkerGalleryScene.unity,Assets/Framework/Wall/Dev/MarkerGallery/MarkerGalleryScene.unity,Wall,dev,move,Phase A gallery beside its harness
+Assets/Dev/MarkerGallery/Screenshots/marker_gallery_phase3.png,Assets/Framework/Wall/Dev/MarkerGallery/Screenshots/marker_gallery_phase3.png,Wall,asset,move,gallery reference capture
+Assets/Framework/Runtime/DevTools/MarkerGalleryDefinitions.cs,Assets/Framework/Wall/Dev/MarkerGalleryDefinitions.cs,Wall,dev,move,"the marker, cluster, orientation and displacement galleries and the wall demos"
+Assets/Framework/Runtime/DevTools/MarkerGalleryHarness.cs,Assets/Framework/Wall/Dev/MarkerGalleryHarness.cs,Wall,dev,move,"the marker, cluster, orientation and displacement galleries and the wall demos"
+Assets/Framework/Runtime/DevTools/DemoFieldLayout.cs,Assets/Framework/Wall/Dev/NamedByRuntime/DemoFieldLayout.cs,Wall,dev,move,"dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; the marker, cluster, orientation and displacement galleries and the wall demos"
+Assets/Framework/Runtime/DevTools/DemoFieldSpawner.cs,Assets/Framework/Wall/Dev/NamedByRuntime/DemoFieldSpawner.cs,Wall,dev,move,"dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; the marker, cluster, orientation and displacement galleries and the wall demos"
+Assets/Framework/Runtime/DevTools/DemoFieldStage.cs,Assets/Framework/Wall/Dev/NamedByRuntime/DemoFieldStage.cs,Wall,dev,move,"dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; the marker, cluster, orientation and displacement galleries and the wall demos"
+Assets/Framework/Runtime/DevTools/DisplacementDemoLayout.cs,Assets/Framework/Wall/Dev/NamedByRuntime/DisplacementDemoLayout.cs,Wall,dev,move,"dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; the marker, cluster, orientation and displacement galleries and the wall demos"
+Assets/Framework/Runtime/DevTools/DisplacementDemoSpawner.cs,Assets/Framework/Wall/Dev/NamedByRuntime/DisplacementDemoSpawner.cs,Wall,dev,move,"dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; the marker, cluster, orientation and displacement galleries and the wall demos"
+Assets/Framework/Runtime/Tracking/EditorCameraLook.cs,Assets/Framework/Wall/Dev/NamedByRuntime/EditorCameraLook.cs,Wall,dev,move,dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; Tier A editor mock + its camera maths (verdict 8 step 2: the mock goes to Dev)
+Assets/Framework/Runtime/DevTools/EffectsPreviewFocus.cs,Assets/Framework/Wall/Dev/NamedByRuntime/EffectsPreviewFocus.cs,Wall,dev,move,"dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; the marker, cluster, orientation and displacement galleries and the wall demos"
+Assets/Framework/Runtime/DevTools/EffectsPreviewSpawner.cs,Assets/Framework/Wall/Dev/NamedByRuntime/EffectsPreviewSpawner.cs,Wall,dev,move,"dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; the marker, cluster, orientation and displacement galleries and the wall demos"
+Assets/Framework/Runtime/Tracking/MockLocalizationProvider.cs,Assets/Framework/Wall/Dev/NamedByRuntime/MockLocalizationProvider.cs,Wall,dev,move,dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; Tier A editor mock + its camera maths (verdict 8 step 2: the mock goes to Dev)
+Assets/Framework/Runtime/DevTools/OutlinePreviewFocus.cs,Assets/Framework/Wall/Dev/NamedByRuntime/OutlinePreviewFocus.cs,Wall,dev,move,"dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; the marker, cluster, orientation and displacement galleries and the wall demos"
+Assets/Framework/Runtime/DevTools/OutlinePreviewSpawner.cs,Assets/Framework/Wall/Dev/NamedByRuntime/OutlinePreviewSpawner.cs,Wall,dev,move,"dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; the marker, cluster, orientation and displacement galleries and the wall demos"
+Assets/Dev/OrientationGallery/OrientationGalleryScene.unity,Assets/Framework/Wall/Dev/OrientationGallery/OrientationGalleryScene.unity,Wall,dev,move,Phase A gallery beside its harness
+Assets/Framework/Runtime/DevTools/OrientationGalleryDefinitions.cs,Assets/Framework/Wall/Dev/OrientationGalleryDefinitions.cs,Wall,dev,move,"the marker, cluster, orientation and displacement galleries and the wall demos"
+Assets/Framework/Runtime/DevTools/OrientationGalleryHarness.cs,Assets/Framework/Wall/Dev/OrientationGalleryHarness.cs,Wall,dev,move,"the marker, cluster, orientation and displacement galleries and the wall demos"
+Assets/Framework/Editor/DevTools/ClusterPrefabWiring.cs,Assets/Framework/Wall/Editor/ClusterPrefabWiring.cs,Wall,editor,move,wires the cluster prefab (Wall markers)
+Assets/Framework/Runtime/AssemblyInfo.cs,Assets/Framework/Wall/Runtime/AssemblyInfo.cs,Wall,runtime,move,the runtime assembly TileStories (name kept) lives at the lowest domain still inside it; Find/Card/Ui/held folders join it by .asmref; M0c renames it TileStories.Wall (GUID kept)
+Assets/Framework/Runtime/UI/World/Markers/MarkerEffectFlags.cs,Assets/Framework/Wall/Runtime/Data/MarkerEffectFlags.cs,Wall,runtime,move,one of the 7 records WallConfigData holds
+Assets/Framework/Runtime/Core/MarkerOutlineMode.cs,Assets/Framework/Wall/Runtime/Data/MarkerOutlineMode.cs,Wall,runtime,move,enums the marker-system settings in WallConfigData hold
+Assets/Framework/Runtime/Core/MarkerShape.cs,Assets/Framework/Wall/Runtime/Data/MarkerShape.cs,Wall,runtime,move,enums the marker-system settings in WallConfigData hold
+Assets/Framework/Runtime/Core/WallConfigData.cs,Assets/Framework/Wall/Runtime/Data/WallConfigData.cs,Wall,runtime,move,the wall root record (TileStories.Data home in M0c)
+Assets/Framework/Runtime/POI/LODController.cs,Assets/Framework/Wall/Runtime/Markers/LODController.cs,Wall,runtime,move,live marker code (applies settings to the running markers)
+Assets/Framework/Runtime/POI/MarkerVisualSettings.cs,Assets/Framework/Wall/Runtime/Markers/MarkerVisualSettings.cs,Wall,runtime,move,live marker code (applies settings to the running markers)
+Assets/Framework/Runtime/UI/World/Markers/FontLibrary.asset,Assets/Framework/Wall/Runtime/Markers/World/FontLibrary.asset,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Fonts/Oswald Bold SDF.asset,Assets/Framework/Wall/Runtime/Markers/World/Fonts/Oswald Bold SDF.asset,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Fonts/Oswald-Bold - License (OFL).txt,Assets/Framework/Wall/Runtime/Markers/World/Fonts/Oswald-Bold - License (OFL).txt,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Fonts/Oswald-Bold.ttf,Assets/Framework/Wall/Runtime/Markers/World/Fonts/Oswald-Bold.ttf,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Fonts/Roboto-Bold - License (OFL).txt,Assets/Framework/Wall/Runtime/Markers/World/Fonts/Roboto-Bold - License (OFL).txt,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Fonts/Roboto-Bold SDF.asset,Assets/Framework/Wall/Runtime/Markers/World/Fonts/Roboto-Bold SDF.asset,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Fonts/Roboto-Bold.ttf,Assets/Framework/Wall/Runtime/Markers/World/Fonts/Roboto-Bold.ttf,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/IconLibrary.asset,Assets/Framework/Wall/Runtime/Markers/World/IconLibrary.asset,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Icons/IconAnchor.png,Assets/Framework/Wall/Runtime/Markers/World/Icons/IconAnchor.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Icons/IconDestroyed.png,Assets/Framework/Wall/Runtime/Markers/World/Icons/IconDestroyed.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Icons/IconIndustry&Trade.png,Assets/Framework/Wall/Runtime/Markers/World/Icons/IconIndustry&Trade.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Icons/IconInfrastructures.png,Assets/Framework/Wall/Runtime/Markers/World/Icons/IconInfrastructures.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Icons/IconIntact.png,Assets/Framework/Wall/Runtime/Markers/World/Icons/IconIntact.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Icons/IconMilitary.png,Assets/Framework/Wall/Runtime/Markers/World/Icons/IconMilitary.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Icons/IconNobel&PrivateResidence.png,Assets/Framework/Wall/Runtime/Markers/World/Icons/IconNobel&PrivateResidence.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Icons/IconPartialDamage.png,Assets/Framework/Wall/Runtime/Markers/World/Icons/IconPartialDamage.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Icons/IconReligious.png,Assets/Framework/Wall/Runtime/Markers/World/Icons/IconReligious.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Icons/IconRoyal&Government.png,Assets/Framework/Wall/Runtime/Markers/World/Icons/IconRoyal&Government.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Icons/IconScale.png,Assets/Framework/Wall/Runtime/Markers/World/Icons/IconScale.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Icons/IconTemple.png,Assets/Framework/Wall/Runtime/Markers/World/Icons/IconTemple.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Icons/IconUnknown.png,Assets/Framework/Wall/Runtime/Markers/World/Icons/IconUnknown.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Icons/IconUnknownDamage.png,Assets/Framework/Wall/Runtime/Markers/World/Icons/IconUnknownDamage.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/LeaderLine.mat,Assets/Framework/Wall/Runtime/Markers/World/LeaderLine.mat,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/MarkerBillboard.cs,Assets/Framework/Wall/Runtime/Markers/World/MarkerBillboard.cs,Wall,runtime,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/MarkerChildOrientation.cs,Assets/Framework/Wall/Runtime/Markers/World/MarkerChildOrientation.cs,Wall,runtime,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/MarkerCircleGlyphView.cs,Assets/Framework/Wall/Runtime/Markers/World/MarkerCircleGlyphView.cs,Wall,runtime,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/MarkerCircleSpriteFactory.cs,Assets/Framework/Wall/Runtime/Markers/World/MarkerCircleSpriteFactory.cs,Wall,runtime,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/MarkerClusterSelectable.cs,Assets/Framework/Wall/Runtime/Markers/World/MarkerClusterSelectable.cs,Wall,runtime,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/MarkerClusterView.cs,Assets/Framework/Wall/Runtime/Markers/World/MarkerClusterView.cs,Wall,runtime,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/MarkerEffect.cs,Assets/Framework/Wall/Runtime/Markers/World/MarkerEffect.cs,Wall,runtime,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/MarkerHaloEffect.cs,Assets/Framework/Wall/Runtime/Markers/World/MarkerHaloEffect.cs,Wall,runtime,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/MarkerLayout.cs,Assets/Framework/Wall/Runtime/Markers/World/MarkerLayout.cs,Wall,runtime,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/MarkerLeaderLine.cs,Assets/Framework/Wall/Runtime/Markers/World/MarkerLeaderLine.cs,Wall,runtime,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/MarkerPulseEffect.cs,Assets/Framework/Wall/Runtime/Markers/World/MarkerPulseEffect.cs,Wall,runtime,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/MarkerRevealEffect.cs,Assets/Framework/Wall/Runtime/Markers/World/MarkerRevealEffect.cs,Wall,runtime,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/MarkerRingView.cs,Assets/Framework/Wall/Runtime/Markers/World/MarkerRingView.cs,Wall,runtime,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/MarkerRippleEffect.cs,Assets/Framework/Wall/Runtime/Markers/World/MarkerRippleEffect.cs,Wall,runtime,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/MarkerSelectable.cs,Assets/Framework/Wall/Runtime/Markers/World/MarkerSelectable.cs,Wall,runtime,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/MarkerView.cs,Assets/Framework/Wall/Runtime/Markers/World/MarkerView.cs,Wall,runtime,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/POIAnchor.cs,Assets/Framework/Wall/Runtime/Markers/World/POIAnchor.cs,Wall,runtime,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/POI_Cluster.prefab,Assets/Framework/Wall/Runtime/Markers/World/POI_Cluster.prefab,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/POI_Marker.prefab,Assets/Framework/Wall/Runtime/Markers/World/POI_Marker.prefab,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Rings/RingDashLong.png,Assets/Framework/Wall/Runtime/Markers/World/Rings/RingDashLong.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Rings/RingDashMedium.png,Assets/Framework/Wall/Runtime/Markers/World/Rings/RingDashMedium.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Rings/RingDashShort.png,Assets/Framework/Wall/Runtime/Markers/World/Rings/RingDashShort.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Rings/RingDotted.png,Assets/Framework/Wall/Runtime/Markers/World/Rings/RingDotted.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Rings/RingSolid.png,Assets/Framework/Wall/Runtime/Markers/World/Rings/RingSolid.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/ShapeLibrary.asset,Assets/Framework/Wall/Runtime/Markers/World/ShapeLibrary.asset,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Shapes/SymbolDiamond.png,Assets/Framework/Wall/Runtime/Markers/World/Shapes/SymbolDiamond.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Shapes/SymbolHexagon.png,Assets/Framework/Wall/Runtime/Markers/World/Shapes/SymbolHexagon.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Shapes/SymbolRoundedSquare.png,Assets/Framework/Wall/Runtime/Markers/World/Shapes/SymbolRoundedSquare.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/Shapes/SymbolStar.png,Assets/Framework/Wall/Runtime/Markers/World/Shapes/SymbolStar.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/UI/World/Markers/SymbolCircle.png,Assets/Framework/Wall/Runtime/Markers/World/SymbolCircle.png,Wall,asset,move,the markers on the wall (verdict 5: Markers/ World/)
+Assets/Framework/Runtime/POI/BadgeCategoryPalette.cs,Assets/Framework/Wall/Runtime/Rules/BadgeCategoryPalette.cs,Wall,runtime,move,"pure marker maths: palettes, hierarchy, overlap and displacement, clusters, stats (verdict 5: Wall Rules/)"
+Assets/Framework/Runtime/POI/CategoryPalette.cs,Assets/Framework/Wall/Runtime/Rules/CategoryPalette.cs,Wall,runtime,move,"pure marker maths: palettes, hierarchy, overlap and displacement, clusters, stats (verdict 5: Wall Rules/)"
+Assets/Framework/Runtime/POI/ClusterGrouping.cs,Assets/Framework/Wall/Runtime/Rules/ClusterGrouping.cs,Wall,runtime,move,"pure marker maths: palettes, hierarchy, overlap and displacement, clusters, stats (verdict 5: Wall Rules/)"
+Assets/Framework/Runtime/POI/DisplacementStats.cs,Assets/Framework/Wall/Runtime/Rules/DisplacementStats.cs,Wall,runtime,move,"pure marker maths: palettes, hierarchy, overlap and displacement, clusters, stats (verdict 5: Wall Rules/)"
+Assets/Framework/Runtime/POI/DisplacementTieBreakStrategy.cs,Assets/Framework/Wall/Runtime/Rules/DisplacementTieBreakStrategy.cs,Wall,runtime,move,"pure marker maths: palettes, hierarchy, overlap and displacement, clusters, stats (verdict 5: Wall Rules/)"
+Assets/Framework/Runtime/POI/LodStats.cs,Assets/Framework/Wall/Runtime/Rules/LodStats.cs,Wall,runtime,move,"pure marker maths: palettes, hierarchy, overlap and displacement, clusters, stats (verdict 5: Wall Rules/)"
+Assets/Framework/Runtime/POI/MarkerHierarchyResolver.cs,Assets/Framework/Wall/Runtime/Rules/MarkerHierarchyResolver.cs,Wall,runtime,move,"pure marker maths: palettes, hierarchy, overlap and displacement, clusters, stats (verdict 5: Wall Rules/)"
+Assets/Framework/Runtime/UI/World/Markers/MarkerOrientationResolver.cs,Assets/Framework/Wall/Runtime/Rules/MarkerOrientationResolver.cs,Wall,runtime,move,rule by suffix
+Assets/Framework/Runtime/POI/MarkerOverlapResolver.cs,Assets/Framework/Wall/Runtime/Rules/MarkerOverlapResolver.cs,Wall,runtime,move,"pure marker maths: palettes, hierarchy, overlap and displacement, clusters, stats (verdict 5: Wall Rules/)"
+Assets/Framework/Runtime/POI/MarkerVisualResolver.cs,Assets/Framework/Wall/Runtime/Rules/MarkerVisualResolver.cs,Wall,runtime,move,"pure marker maths: palettes, hierarchy, overlap and displacement, clusters, stats (verdict 5: Wall Rules/)"
+Assets/Framework/Runtime/Core/MarkerVisualsParser.cs,Assets/Framework/Wall/Runtime/Rules/MarkerVisualsParser.cs,Wall,runtime,move,"pure lookups / parsing over the wall data (logic, so not Data/)"
+Assets/Framework/Runtime/POI/POIPositionResolver.cs,Assets/Framework/Wall/Runtime/Rules/POIPositionResolver.cs,Wall,runtime,move,"pure marker maths: palettes, hierarchy, overlap and displacement, clusters, stats (verdict 5: Wall Rules/)"
+Assets/Framework/Runtime/Core/PoiSubtitle.cs,Assets/Framework/Wall/Runtime/Rules/PoiSubtitle.cs,Wall,runtime,move,"pure lookups / parsing over the wall data (logic, so not Data/)"
+Assets/Framework/Runtime/UI/World/Markers/SelectionAlphaRule.cs,Assets/Framework/Wall/Runtime/Rules/SelectionAlphaRule.cs,Wall,runtime,move,rule by suffix
+Assets/Framework/Runtime/POI/StatusRamp.cs,Assets/Framework/Wall/Runtime/Rules/StatusRamp.cs,Wall,runtime,move,"pure marker maths: palettes, hierarchy, overlap and displacement, clusters, stats (verdict 5: Wall Rules/)"
+Assets/Framework/Runtime/Core/TaxonomyNames.cs,Assets/Framework/Wall/Runtime/Rules/TaxonomyNames.cs,Wall,runtime,move,"pure lookups / parsing over the wall data (logic, so not Data/)"
+Assets/Framework/Runtime/POI/WallAxisRule.cs,Assets/Framework/Wall/Runtime/Rules/WallAxisRule.cs,Wall,runtime,move,"pure marker maths: palettes, hierarchy, overlap and displacement, clusters, stats (verdict 5: Wall Rules/)"
+Assets/Framework/Runtime/UI/World/Markers/SelectionEventBus.cs,Assets/Framework/Wall/Runtime/Selection/SelectionEventBus.cs,Wall,runtime,move,"selection is the wall's state, not a view (verdict 5: Selection/)"
+Assets/Framework/Runtime/UI/World/Markers/SelectionHighlightController.cs,Assets/Framework/Wall/Runtime/Selection/SelectionHighlightController.cs,Wall,runtime,move,"selection is the wall's state, not a view (verdict 5: Selection/)"
+Assets/Framework/Runtime/UI/World/Markers/ZoomOnSelectController.cs,Assets/Framework/Wall/Runtime/Selection/ZoomOnSelectController.cs,Wall,runtime,move,"selection is the wall's state, not a view (verdict 5: Selection/)"
+Assets/Framework/Runtime/Core/WallConfigLoader.cs,Assets/Framework/Wall/Runtime/Session/WallConfigLoader.cs,Wall,runtime,move,
+Assets/Framework/Runtime/Core/WallSession.cs,Assets/Framework/Wall/Runtime/Session/WallSession.cs,Wall,runtime,move,
+Assets/Framework/Runtime/TileStories.asmdef,Assets/Framework/Wall/Runtime/TileStories.asmdef,Wall,runtime,move,the runtime assembly TileStories (name kept) lives at the lowest domain still inside it; Find/Card/Ui/held folders join it by .asmref; M0c renames it TileStories.Wall (GUID kept)
+Assets/Framework/Runtime/Tracking/ARZoomController.cs,Assets/Framework/Wall/Runtime/Tracking/ARZoomController.cs,Wall,runtime,move,"verdict 5: Tracking/ holds the trackers, WallArSurface and the AR zoom"
+Assets/Framework/Runtime/Tracking/ARZoomGestureInput.cs,Assets/Framework/Wall/Runtime/Tracking/ARZoomGestureInput.cs,Wall,runtime,move,"verdict 5: Tracking/ holds the trackers, WallArSurface and the AR zoom"
+Assets/Framework/Runtime/Tracking/ARZoomMath.cs,Assets/Framework/Wall/Runtime/Tracking/ARZoomMath.cs,Wall,runtime,move,"verdict 5: Tracking/ holds the trackers, WallArSurface and the AR zoom"
+Assets/Framework/Runtime/Tracking/ARZoomState.cs,Assets/Framework/Wall/Runtime/Tracking/ARZoomState.cs,Wall,runtime,move,"verdict 5: Tracking/ holds the trackers, WallArSurface and the AR zoom"
+Assets/Framework/Runtime/Tracking/IWallTracker.cs,Assets/Framework/Wall/Runtime/Tracking/IWallTracker.cs,Wall,runtime,move,"verdict 5: Tracking/ holds the trackers, WallArSurface and the AR zoom"
+Assets/Framework/Runtime/Tracking/ImmersalWallTracker.cs,Assets/Framework/Wall/Runtime/Tracking/ImmersalWallTracker.cs,Wall,runtime,move,"verdict 5: Tracking/ holds the trackers, WallArSurface and the AR zoom"
+Assets/Framework/Runtime/Tracking/WallArSurface.cs,Assets/Framework/Wall/Runtime/Tracking/WallArSurface.cs,Wall,runtime,move,"verdict 5: Tracking/ holds the trackers, WallArSurface and the AR zoom"
+Assets/Framework/Runtime/UI/Screen/Zoom/ZoomControlView.cs,Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.cs,Wall,runtime,move,the zoom buttons (verdict 5: Wall Zoom/ Screen/)
+Assets/Framework/Runtime/UI/Screen/Zoom/ZoomControlView.uss,Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.uss,Wall,asset,move,the zoom buttons (verdict 5: Wall Zoom/ Screen/)
+Assets/Framework/Runtime/UI/Screen/Zoom/ZoomControlView.uxml,Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.uxml,Wall,asset,move,the zoom buttons (verdict 5: Wall Zoom/ Screen/)
+Assets/Framework/Tests/Editor/ARZoomMathTests.cs,Assets/Framework/Wall/Tests/EditMode/ARZoomMathTests.cs,Wall,test,move,subject ARZoomMath
+Assets/Framework/Tests/Editor/ARZoomStateTests.cs,Assets/Framework/Wall/Tests/EditMode/ARZoomStateTests.cs,Wall,test,move,subject ARZoomState
+Assets/Framework/Tests/Editor/CategoryPaletteTests.cs,Assets/Framework/Wall/Tests/EditMode/CategoryPaletteTests.cs,Wall,test,move,subject CategoryPalette
+Assets/Framework/Tests/Editor/ClusterGroupingTests.cs,Assets/Framework/Wall/Tests/EditMode/ClusterGroupingTests.cs,Wall,test,move,subject ClusterGrouping
+Assets/Framework/Tests/Editor/ClusterPrefabTests.cs,Assets/Framework/Wall/Tests/EditMode/ClusterPrefabTests.cs,Wall,test,move,"most named types: Wall 7, Services 2"
+Assets/Framework/Tests/Editor/ClusterReconcileTests.cs,Assets/Framework/Wall/Tests/EditMode/ClusterReconcileTests.cs,Wall,test,move,"most named types: Wall 8, Services 1"
+Assets/Framework/Tests/Editor/DemoFieldLayoutTests.cs,Assets/Framework/Wall/Tests/EditMode/DemoFieldLayoutTests.cs,Wall,test,move,subject DemoFieldLayout
+Assets/Framework/Tests/Editor/DemoWallIdentityTests.cs,Assets/Framework/Wall/Tests/EditMode/DemoWallIdentityTests.cs,Wall,test,move,subject: the demo wall's identity (a tie Card/Wall/Find in the scan)
+Assets/Framework/Tests/Editor/DevCameraInputTests.cs,Assets/Framework/Wall/Tests/EditMode/DevCameraInputTests.cs,Wall,test,move,subject: the dev camera reader the wall's demo grids and mock tracker use (kept out of DevTools/ so FrameworkPaths.RuntimeRoots holds no test)
+Assets/Framework/Tests/Editor/DevPreviewCameraDollyTests.cs,Assets/Framework/Wall/Tests/EditMode/DevPreviewCameraDollyTests.cs,Wall,test,move,subject: the demo grids' dolly (the wall's demos)
+Assets/Framework/Tests/Editor/DisplacementAlgorithmTest.cs,Assets/Framework/Wall/Tests/EditMode/DisplacementAlgorithmTest.cs,Wall,test,move,most named types: Wall 3
+Assets/Framework/Tests/Editor/DisplacementComputeTests.cs,Assets/Framework/Wall/Tests/EditMode/DisplacementComputeTests.cs,Wall,test,move,most named types: Wall 3
+Assets/Framework/Tests/Editor/DisplacementDemoLayoutTests.cs,Assets/Framework/Wall/Tests/EditMode/DisplacementDemoLayoutTests.cs,Wall,test,move,subject DisplacementDemoLayout
+Assets/Framework/Tests/Editor/DisplacementHysteresisTests.cs,Assets/Framework/Wall/Tests/EditMode/DisplacementHysteresisTests.cs,Wall,test,move,most named types: Wall 2
+Assets/Framework/Tests/Editor/DisplacementSettingsDefaultsTests.cs,Assets/Framework/Wall/Tests/EditMode/DisplacementSettingsDefaultsTests.cs,Wall,test,move,most named types: Wall 2
+Assets/Framework/Tests/Editor/DisplacementTieBreakStrategyTests.cs,Assets/Framework/Wall/Tests/EditMode/DisplacementTieBreakStrategyTests.cs,Wall,test,move,subject DisplacementTieBreakStrategy
+Assets/Framework/Tests/Editor/EditorCameraLookTests.cs,Assets/Framework/Wall/Tests/EditMode/EditorCameraLookTests.cs,Wall,test,move,subject EditorCameraLook
+Assets/Framework/Tests/Editor/LODControllerTests.cs,Assets/Framework/Wall/Tests/EditMode/LODControllerTests.cs,Wall,test,move,subject LODController
+Assets/Framework/Tests/Editor/LeaderLineGeometryTests.cs,Assets/Framework/Wall/Tests/EditMode/LeaderLineGeometryTests.cs,Wall,test,move,most named types: Wall 1
+Assets/Framework/Tests/Editor/LivingRoomSceneWiringTests.cs,Assets/Framework/Wall/Tests/EditMode/LivingRoomSceneWiringTests.cs,Wall,test,move,"most named types: Wall 5, Card 2, Services 2"
+Assets/Framework/Tests/Editor/LodStatsTests.cs,Assets/Framework/Wall/Tests/EditMode/LodStatsTests.cs,Wall,test,move,subject LodStats
+Assets/Framework/Tests/Editor/MarkerHierarchyResolverTests.cs,Assets/Framework/Wall/Tests/EditMode/MarkerHierarchyResolverTests.cs,Wall,test,move,subject MarkerHierarchyResolver
+Assets/Framework/Tests/Editor/MarkerLayoutPxConversionTests.cs,Assets/Framework/Wall/Tests/EditMode/MarkerLayoutPxConversionTests.cs,Wall,test,move,most named types: Wall 1
+Assets/Framework/Tests/Editor/MarkerLayoutTests.cs,Assets/Framework/Wall/Tests/EditMode/MarkerLayoutTests.cs,Wall,test,move,subject MarkerLayout
+Assets/Framework/Tests/Editor/MarkerOrientationResolverTests.cs,Assets/Framework/Wall/Tests/EditMode/MarkerOrientationResolverTests.cs,Wall,test,move,subject MarkerOrientationResolver
+Assets/Framework/Tests/Editor/MarkerVisualResolverTests.cs,Assets/Framework/Wall/Tests/EditMode/MarkerVisualResolverTests.cs,Wall,test,move,subject MarkerVisualResolver
+Assets/Framework/Tests/Editor/MarkerVisualSettingsTests.cs,Assets/Framework/Wall/Tests/EditMode/MarkerVisualSettingsTests.cs,Wall,test,move,subject MarkerVisualSettings
+Assets/Framework/Tests/Editor/MarkerVisualsParserTests.cs,Assets/Framework/Wall/Tests/EditMode/MarkerVisualsParserTests.cs,Wall,test,move,subject MarkerVisualsParser
+Assets/Framework/Tests/Editor/POIPositionResolverTests.cs,Assets/Framework/Wall/Tests/EditMode/POIPositionResolverTests.cs,Wall,test,move,subject POIPositionResolver
+Assets/Framework/Tests/Editor/StatusRampTests.cs,Assets/Framework/Wall/Tests/EditMode/StatusRampTests.cs,Wall,test,move,subject StatusRamp
+Assets/Framework/Tests/Editor/WallAxisRuleTests.cs,Assets/Framework/Wall/Tests/EditMode/WallAxisRuleTests.cs,Wall,test,move,subject WallAxisRule
+Assets/Framework/Tests/Editor/ZoomControlViewEditModeTests.cs,Assets/Framework/Wall/Tests/EditMode/ZoomControlViewEditModeTests.cs,Wall,test,move,"most named types: Wall 2, Services 1"
+Assets/Framework/Tests/Runtime/ARZoomCameraFovTests.cs,Assets/Framework/Wall/Tests/PlayMode/ARZoomCameraFovTests.cs,Wall,test,move,most named types: Wall 5
+Assets/Framework/Tests/Runtime/ARZoomRoutingTests.cs,Assets/Framework/Wall/Tests/PlayMode/ARZoomRoutingTests.cs,Wall,test,move,most named types: Wall 6
+Assets/Framework/Tests/Runtime/ClusterGalleryTests.cs,Assets/Framework/Wall/Tests/PlayMode/ClusterGalleryTests.cs,Wall,test,move,"most named types: Wall 10, Services 2"
+Assets/Framework/Tests/Runtime/ClusterPipelineIntegrationTests.cs,Assets/Framework/Wall/Tests/PlayMode/ClusterPipelineIntegrationTests.cs,Wall,test,move,"most named types: Wall 14, Services 1"
+Assets/Framework/Tests/Runtime/ClusterReconcilePlayModeTests.cs,Assets/Framework/Wall/Tests/PlayMode/ClusterReconcilePlayModeTests.cs,Wall,test,move,"most named types: Wall 7, Services 1"
+Assets/Framework/Tests/Runtime/DisplacementDemoFixture.cs,Assets/Framework/Wall/Tests/PlayMode/DisplacementDemoFixture.cs,Wall,test,move,"most named types: Wall 16, Services 1"
+Assets/Framework/Tests/Runtime/DisplacementDemoTests.cs,Assets/Framework/Wall/Tests/PlayMode/DisplacementDemoTests.cs,Wall,test,move,most named types: Wall 7
+Assets/Framework/Tests/Runtime/DisplacementGalleryTests.cs,Assets/Framework/Wall/Tests/PlayMode/DisplacementGalleryTests.cs,Wall,test,move,most named types: Wall 15
+Assets/Framework/Tests/Runtime/DisplacementLabelTests.cs,Assets/Framework/Wall/Tests/PlayMode/DisplacementLabelTests.cs,Wall,test,move,most named types: Wall 11
+Assets/Framework/Tests/Runtime/DisplacementSettingsRealMarkerTests.cs,Assets/Framework/Wall/Tests/PlayMode/DisplacementSettingsRealMarkerTests.cs,Wall,test,move,most named types: Wall 5
+Assets/Framework/Tests/Runtime/EffectsPreviewRenderTests.cs,Assets/Framework/Wall/Tests/PlayMode/EffectsPreviewRenderTests.cs,Wall,test,move,"most named types: Wall 16, Services 1"
+Assets/Framework/Tests/Runtime/EffectsPreviewSpawnerTests.cs,Assets/Framework/Wall/Tests/PlayMode/EffectsPreviewSpawnerTests.cs,Wall,test,move,subject EffectsPreviewSpawner
+Assets/Framework/Tests/Runtime/LODControllerEvaluateTests.cs,Assets/Framework/Wall/Tests/PlayMode/LODControllerEvaluateTests.cs,Wall,test,move,"most named types: Wall 15, Services 1"
+Assets/Framework/Tests/Runtime/LivingRoomConfigIntegrationTests.cs,Assets/Framework/Wall/Tests/PlayMode/LivingRoomConfigIntegrationTests.cs,Wall,test,move,most named types: Wall 3
+Assets/Framework/Tests/Runtime/LodRealPipelineTests.cs,Assets/Framework/Wall/Tests/PlayMode/LodRealPipelineTests.cs,Wall,test,move,"most named types: Wall 16, Services 1"
+Assets/Framework/Tests/Runtime/LodWallSceneTests.cs,Assets/Framework/Wall/Tests/PlayMode/LodWallSceneTests.cs,Wall,test,move,most named types: Wall 18
+Assets/Framework/Tests/Runtime/MarkerConfigDrivesMarkerTests.cs,Assets/Framework/Wall/Tests/PlayMode/MarkerConfigDrivesMarkerTests.cs,Wall,test,move,"most named types: Wall 6, Services 1"
+Assets/Framework/Tests/Runtime/MarkerEffectConfigTests.cs,Assets/Framework/Wall/Tests/PlayMode/MarkerEffectConfigTests.cs,Wall,test,move,most named types: Wall 13
+Assets/Framework/Tests/Runtime/MarkerGalleryTests.cs,Assets/Framework/Wall/Tests/PlayMode/MarkerGalleryTests.cs,Wall,test,move,"most named types: Wall 15, Services 2"
+Assets/Framework/Tests/Runtime/MarkerIconLibraryRuntimeTests.cs,Assets/Framework/Wall/Tests/PlayMode/MarkerIconLibraryRuntimeTests.cs,Wall,test,move,subject: the markers' icon library
+Assets/Framework/Tests/Runtime/MarkerOverlapResolverTests.cs,Assets/Framework/Wall/Tests/PlayMode/MarkerOverlapResolverTests.cs,Wall,test,move,subject MarkerOverlapResolver
+Assets/Framework/Tests/Runtime/MarkerRevealEffectTests.cs,Assets/Framework/Wall/Tests/PlayMode/MarkerRevealEffectTests.cs,Wall,test,move,subject MarkerRevealEffect
+Assets/Framework/Tests/Runtime/MarkerViewRuntimeTests.cs,Assets/Framework/Wall/Tests/PlayMode/MarkerViewRuntimeTests.cs,Wall,test,move,most named types: Wall 11
+Assets/Framework/Tests/Runtime/OrientationClusterIntegrationTests.cs,Assets/Framework/Wall/Tests/PlayMode/OrientationClusterIntegrationTests.cs,Wall,test,move,"most named types: Wall 16, Services 1"
+Assets/Framework/Tests/Runtime/OrientationGalleryTests.cs,Assets/Framework/Wall/Tests/PlayMode/OrientationGalleryTests.cs,Wall,test,move,most named types: Wall 10
+Assets/Framework/Tests/Runtime/OrientationLiveUpdateTests.cs,Assets/Framework/Wall/Tests/PlayMode/OrientationLiveUpdateTests.cs,Wall,test,move,"most named types: Wall 21, Services 1"
+Assets/Framework/Tests/Runtime/OrientationWallSessionIntegrationTests.cs,Assets/Framework/Wall/Tests/PlayMode/OrientationWallSessionIntegrationTests.cs,Wall,test,move,"most named types: Wall 8, Services 1"
+Assets/Framework/Tests/Runtime/OutlinePreviewRenderTests.cs,Assets/Framework/Wall/Tests/PlayMode/OutlinePreviewRenderTests.cs,Wall,test,move,"most named types: Wall 8, Services 1"
+Assets/Framework/Runtime/UI/Screen/Search/DebugTranscriber.cs,Assets/Framework/Find/Dev/NamedByRuntime/DebugTranscriber.cs,Find,dev,move,dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; dev transcriber (verdict 8 step 2: DebugTranscriber goes to Dev)
+Assets/Framework/Runtime/DevTools/SearchDemoLayout.cs,Assets/Framework/Find/Dev/NamedByRuntime/SearchDemoLayout.cs,Find,dev,move,dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; the search demo
+Assets/Framework/Runtime/DevTools/SearchDemoSpawner.cs,Assets/Framework/Find/Dev/NamedByRuntime/SearchDemoSpawner.cs,Find,dev,move,dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; the search demo
+Assets/Framework/Runtime/DevTools/SearchDemoCheck.cs,Assets/Framework/Find/Dev/SearchDemoCheck.cs,Find,dev,move,the search demo
+Assets/Framework/Runtime/Core/SelectFilterSearchSettings.cs,Assets/Framework/Find/Runtime/Data/SelectFilterSearchSettings.cs,Find,runtime,move,
+Assets/Framework/Runtime/POI/SynonymGroup.cs,Assets/Framework/Find/Runtime/Data/SynonymGroup.cs,Find,runtime,move,one of the 7 records WallConfigData holds; Terms merge (decision 4) moves it on later
+Assets/Framework/Runtime/POI/POISearchIndex.cs,Assets/Framework/Find/Runtime/Index/POISearchIndex.cs,Find,runtime,move,
+Assets/Framework/Runtime/POI/SearchKeywordSources.cs,Assets/Framework/Find/Runtime/Index/SearchKeywordSources.cs,Find,runtime,move,
+Assets/Framework/Runtime/UI/Screen/Search/RecentSearchesManager.cs,Assets/Framework/Find/Runtime/Query/RecentSearchesManager.cs,Find,runtime,move,the finder's live query state (verdict 5: Query/)
+Assets/Framework/Runtime/UI/Screen/Search/ResultSetCoordinator.cs,Assets/Framework/Find/Runtime/Query/ResultSetCoordinator.cs,Find,runtime,move,the finder's live query state (verdict 5: Query/)
+Assets/Framework/Runtime/UI/Screen/Search/SuggestedSearchesManager.cs,Assets/Framework/Find/Runtime/Query/SuggestedSearchesManager.cs,Find,runtime,move,the finder's live query state (verdict 5: Query/)
+Assets/Framework/Runtime/UI/Screen/Filter/FilterFacetEvaluator.cs,Assets/Framework/Find/Runtime/Rules/FilterFacetEvaluator.cs,Find,runtime,move,"pure: panels, view-mode parsing, facets, the minimap's placement maths"
+Assets/Framework/Runtime/UI/Screen/Minimap/MinimapLayout.cs,Assets/Framework/Find/Runtime/Rules/MinimapLayout.cs,Find,runtime,move,"pure: panels, view-mode parsing, facets, the minimap's placement maths"
+Assets/Framework/Runtime/UI/Screen/Search/SearchPanelsRule.cs,Assets/Framework/Find/Runtime/Rules/SearchPanelsRule.cs,Find,runtime,move,"pure: panels, view-mode parsing, facets, the minimap's placement maths"
+Assets/Framework/Runtime/POI/SearchTextDistance.cs,Assets/Framework/Find/Runtime/Rules/SearchTextDistance.cs,Find,runtime,move,"verdict 5: Find Rules/ (tokenizer, distance)"
+Assets/Framework/Runtime/POI/SearchTokenizer.cs,Assets/Framework/Find/Runtime/Rules/SearchTokenizer.cs,Find,runtime,move,"verdict 5: Find Rules/ (tokenizer, distance)"
+Assets/Framework/Runtime/UI/Screen/Search/ViewModeParser.cs,Assets/Framework/Find/Runtime/Rules/ViewModeParser.cs,Find,runtime,move,"pure: panels, view-mode parsing, facets, the minimap's placement maths"
+Assets/Framework/Runtime/UI/Screen/Filter/FilterTrayView.cs,Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs,Find,runtime,move,"the finder's screen views (verdict 5: Find ex Search, Filter, Results)"
+Assets/Framework/Runtime/UI/Screen/Minimap/MinimapView.cs,Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs,Find,runtime,move,"the finder's screen views (verdict 5: Find ex Search, Filter, Results)"
+Assets/Framework/Runtime/UI/Screen/Results/ResultsListView.cs,Assets/Framework/Find/Runtime/Screen/Results/ResultsListView.cs,Find,runtime,move,"the finder's screen views (verdict 5: Find ex Search, Filter, Results)"
+Assets/Framework/Runtime/UI/Screen/Search/SearchOverlayView.cs,Assets/Framework/Find/Runtime/Screen/Search/SearchOverlayView.cs,Find,runtime,move,"the finder's screen views (verdict 5: Find ex Search, Filter, Results)"
+Assets/Framework/Runtime/UI/Screen/Search/SearchUI.uss,Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss,Find,asset,move,"the finder's screen views (verdict 5: Find ex Search, Filter, Results)"
+Assets/Framework/Runtime/UI/Screen/Search/SearchUIHost.cs,Assets/Framework/Find/Runtime/Screen/Search/SearchUIHost.cs,Find,runtime,move,"the finder's screen views (verdict 5: Find ex Search, Filter, Results)"
+Assets/Framework/Runtime/UI/Screen/Search/TranscriberFactory.cs,Assets/Framework/Find/Runtime/Screen/Search/TranscriberFactory.cs,Find,runtime,move,"the finder's screen views (verdict 5: Find ex Search, Filter, Results)"
+Assets/Framework/Runtime/UI/Screen/Search/ViewModeControl.cs,Assets/Framework/Find/Runtime/Screen/Search/ViewModeControl.cs,Find,runtime,move,"the finder's screen views (verdict 5: Find ex Search, Filter, Results)"
+Assets/Framework/Runtime/UI/Screen/Search/VoiceActivityIndicatorView.cs,Assets/Framework/Find/Runtime/Screen/Search/VoiceActivityIndicatorView.cs,Find,runtime,move,"the finder's screen views (verdict 5: Find ex Search, Filter, Results)"
+Assets/Framework/Runtime/UI/Screen/Search/VoiceSearchController.cs,Assets/Framework/Find/Runtime/Screen/Search/VoiceSearchController.cs,Find,runtime,move,"the finder's screen views (verdict 5: Find ex Search, Filter, Results)"
+Assets/Framework/Tests/Editor/UI/Search/RecentSearchesManagerTests.cs,Assets/Framework/Find/Tests/EditMode/RecentSearchesManagerTests.cs,Find,test,move,subject RecentSearchesManager
+Assets/Framework/Tests/Editor/SearchEngineTests.cs,Assets/Framework/Find/Tests/EditMode/SearchEngineTests.cs,Find,test,move,"most named types: Find 9, Wall 8, PoiEditor 1"
+Assets/Framework/Tests/Editor/SearchTokenizerTests.cs,Assets/Framework/Find/Tests/EditMode/SearchTokenizerTests.cs,Find,test,move,subject SearchTokenizer
+Assets/Framework/Tests/Editor/UI/Navigation/SearchUiRulesTests.cs,Assets/Framework/Find/Tests/EditMode/SearchUiRulesTests.cs,Find,test,move,"most named types: Find 27, Wall 14, Card 1"
+Assets/Framework/Tests/Editor/UI/Search/SuggestedSearchesManagerTests.cs,Assets/Framework/Find/Tests/EditMode/SuggestedSearchesManagerTests.cs,Find,test,move,subject SuggestedSearchesManager
+Assets/Framework/Tests/Editor/UI/Search/VoiceActivityIndicatorViewTests.cs,Assets/Framework/Find/Tests/EditMode/VoiceActivityIndicatorViewTests.cs,Find,test,move,subject VoiceActivityIndicatorView
+Assets/Framework/Tests/Runtime/SearchDemoTests.cs,Assets/Framework/Find/Tests/PlayMode/SearchDemoTests.cs,Find,test,move,subject: the search demo
+Assets/Framework/Tests/Runtime/SearchSceneTests.cs,Assets/Framework/Find/Tests/PlayMode/SearchSceneTests.cs,Find,test,move,"most named types: Find 3, Wall 2, Services 2"
+Assets/Framework/Tests/Runtime/SearchSettingsFieldTests.cs,Assets/Framework/Find/Tests/PlayMode/SearchSettingsFieldTests.cs,Find,test,move,subject: SelectFilterSearchSettings (a tie Wall/Find)
+Assets/Dev/CardGallery/CardGalleryScene.unity,Assets/Framework/Card/Dev/CardGallery/CardGalleryScene.unity,Card,dev,move,Phase A gallery beside its harness (verdict 5: (retired) Assets/Dev)
+Assets/Framework/Runtime/DevTools/CardGalleryDefinitions.About.cs,Assets/Framework/Card/Dev/CardGalleryDefinitions.About.cs,Card,dev,move,the card galleries and their doubles
+Assets/Framework/Runtime/DevTools/CardGalleryDefinitions.Ar.cs,Assets/Framework/Card/Dev/CardGalleryDefinitions.Ar.cs,Card,dev,move,the card galleries and their doubles
+Assets/Framework/Runtime/DevTools/CardGalleryDefinitions.Audio.cs,Assets/Framework/Card/Dev/CardGalleryDefinitions.Audio.cs,Card,dev,move,the card galleries and their doubles
+Assets/Framework/Runtime/DevTools/CardGalleryDefinitions.Community.cs,Assets/Framework/Card/Dev/CardGalleryDefinitions.Community.cs,Card,dev,move,the card galleries and their doubles
+Assets/Framework/Runtime/DevTools/CardGalleryDefinitions.Media.cs,Assets/Framework/Card/Dev/CardGalleryDefinitions.Media.cs,Card,dev,move,the card galleries and their doubles
+Assets/Framework/Runtime/DevTools/CardGalleryDefinitions.Meta.cs,Assets/Framework/Card/Dev/CardGalleryDefinitions.Meta.cs,Card,dev,move,the card galleries and their doubles
+Assets/Framework/Runtime/DevTools/CardGalleryDefinitions.Play.cs,Assets/Framework/Card/Dev/CardGalleryDefinitions.Play.cs,Card,dev,move,the card galleries and their doubles
+Assets/Framework/Runtime/DevTools/CardGalleryDefinitions.Stories.cs,Assets/Framework/Card/Dev/CardGalleryDefinitions.Stories.cs,Card,dev,move,the card galleries and their doubles
+Assets/Framework/Runtime/DevTools/CardGalleryDefinitions.Story.cs,Assets/Framework/Card/Dev/CardGalleryDefinitions.Story.cs,Card,dev,move,the card galleries and their doubles
+Assets/Framework/Runtime/DevTools/CardGalleryDefinitions.Video.cs,Assets/Framework/Card/Dev/CardGalleryDefinitions.Video.cs,Card,dev,move,the card galleries and their doubles
+Assets/Framework/Runtime/DevTools/CardGalleryDefinitions.Visit.cs,Assets/Framework/Card/Dev/CardGalleryDefinitions.Visit.cs,Card,dev,move,the card galleries and their doubles
+Assets/Framework/Runtime/DevTools/CardGalleryDefinitions.cs,Assets/Framework/Card/Dev/CardGalleryDefinitions.cs,Card,dev,move,the card galleries and their doubles
+Assets/Framework/Runtime/DevTools/CardGalleryHarness.cs,Assets/Framework/Card/Dev/CardGalleryHarness.cs,Card,dev,move,the card galleries and their doubles
+Assets/Framework/Runtime/DevTools/CardGalleryMedia.cs,Assets/Framework/Card/Dev/CardGalleryMedia.cs,Card,dev,move,the card galleries and their doubles
+Assets/Dev/CardNavGallery/CardNavGalleryScene.unity,Assets/Framework/Card/Dev/CardNavGallery/CardNavGalleryScene.unity,Card,dev,move,Phase A gallery beside its harness
+Assets/Framework/Runtime/DevTools/CardNavGalleryDefinitions.cs,Assets/Framework/Card/Dev/CardNavGalleryDefinitions.cs,Card,dev,move,the card galleries and their doubles
+Assets/Framework/Runtime/DevTools/CardNavGalleryHarness.cs,Assets/Framework/Card/Dev/CardNavGalleryHarness.cs,Card,dev,move,the card galleries and their doubles
+Assets/Framework/Runtime/DevTools/GalleryVideo/gallery_long.mp4,Assets/Framework/Card/Dev/GalleryVideo/gallery_long.mp4,Card,dev,move,
+Assets/Framework/Runtime/DevTools/GalleryVideo/gallery_short.mp4,Assets/Framework/Card/Dev/GalleryVideo/gallery_short.mp4,Card,dev,move,
+Assets/Framework/Runtime/DevTools/ManualPreviewStage.cs,Assets/Framework/Card/Dev/ManualPreviewStage.cs,Card,dev,move,the card galleries and their doubles
+Assets/Framework/Runtime/DevTools/ManualVideoOutput.cs,Assets/Framework/Card/Dev/ManualVideoOutput.cs,Card,dev,move,the card galleries and their doubles
+Assets/Framework/Runtime/UI/Screen/Cards/CardDemoOpener.cs,Assets/Framework/Card/Dev/NamedByRuntime/CardDemoOpener.cs,Card,dev,move,dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; developer-only demo card (verdict 8 step 2)
+Assets/Framework/Runtime/Blocks/CardDemoRule.cs,Assets/Framework/Card/Dev/NamedByRuntime/CardDemoRule.cs,Card,dev,move,dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; the developer-only demo card (verdict 8 step 2: the card demo goes to Dev)
+Assets/Framework/Editor/DevTools/CardGalleryVideoGenerator.cs,Assets/Framework/Card/Editor/Dev/CardGalleryVideoGenerator.cs,Card,editor,move,make the card galleries' video and model files
+Assets/Framework/Editor/DevTools/GlbWriter.cs,Assets/Framework/Card/Editor/Dev/GlbWriter.cs,Card,editor,move,make the card galleries' video and model files
+Assets/Framework/Runtime/Blocks/Ar/ArPlacementService.cs,Assets/Framework/Card/Runtime/ArPlacement/ArPlacementService.cs,Card,runtime,move,
+Assets/Framework/Runtime/Blocks/Ar/ICardArPlacement.cs,Assets/Framework/Card/Runtime/ArPlacement/ICardArPlacement.cs,Card,runtime,move,
+Assets/Framework/Runtime/UI/Screen/Cards/PlacedModelChipView.cs,Assets/Framework/Card/Runtime/ArPlacement/Screen/PlacedModelChipView.cs,Card,runtime,move,
+Assets/Framework/Runtime/Blocks/Audio/CardAudioService.cs,Assets/Framework/Card/Runtime/Audio/CardAudioService.cs,Card,runtime,move,
+Assets/Framework/Runtime/UI/Screen/Cards/ClipLengthReader.cs,Assets/Framework/Card/Runtime/Audio/ClipLengthReader.cs,Card,runtime,move,
+Assets/Framework/Runtime/Blocks/Audio/ICardAudio.cs,Assets/Framework/Card/Runtime/Audio/ICardAudio.cs,Card,runtime,move,
+Assets/Framework/Runtime/UI/Screen/Cards/CardAudioCoordinator.cs,Assets/Framework/Card/Runtime/Audio/Screen/CardAudioCoordinator.cs,Card,runtime,move,the card's audio views
+Assets/Framework/Runtime/UI/Screen/Cards/CardAudioPlayer.cs,Assets/Framework/Card/Runtime/Audio/Screen/CardAudioPlayer.cs,Card,runtime,move,the card's audio views
+Assets/Framework/Runtime/UI/Screen/Cards/MiniPlayerView.cs,Assets/Framework/Card/Runtime/Audio/Screen/MiniPlayerView.cs,Card,runtime,move,the card's audio views
+Assets/Framework/Runtime/UI/Blocks/About/About.uss,Assets/Framework/Card/Runtime/Blocks/About/About.uss,Card,asset,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/About/ActionsBlockView.cs,Assets/Framework/Card/Runtime/Blocks/About/ActionsBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/Blocks/BuiltInBlocks.About.cs,Assets/Framework/Card/Runtime/Blocks/About/BuiltInBlocks.About.cs,Card,runtime,move,a family's kinds beside its views and .uss (verdict 5: Blocks/<Family>/)
+Assets/Framework/Runtime/UI/Blocks/About/FunFactBlockView.cs,Assets/Framework/Card/Runtime/Blocks/About/FunFactBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/About/HeaderBlockView.cs,Assets/Framework/Card/Runtime/Blocks/About/HeaderBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/About/HeroWordsOnPicture.cs,Assets/Framework/Card/Runtime/Blocks/About/HeroWordsOnPicture.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/About/ProcessStepsBlockView.cs,Assets/Framework/Card/Runtime/Blocks/About/ProcessStepsBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/About/PullQuoteBlockView.cs,Assets/Framework/Card/Runtime/Blocks/About/PullQuoteBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/About/QuickFactsBlockView.cs,Assets/Framework/Card/Runtime/Blocks/About/QuickFactsBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/About/RichTextBlockView.cs,Assets/Framework/Card/Runtime/Blocks/About/RichTextBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/About/StatusBlockView.cs,Assets/Framework/Card/Runtime/Blocks/About/StatusBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/About/SwatchesBlockView.cs,Assets/Framework/Card/Runtime/Blocks/About/SwatchesBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Ar/Ar.uss,Assets/Framework/Card/Runtime/Blocks/Ar/Ar.uss,Card,asset,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/Blocks/BuiltInBlocks.Ar.cs,Assets/Framework/Card/Runtime/Blocks/Ar/BuiltInBlocks.Ar.cs,Card,runtime,move,a family's kinds beside its views and .uss (verdict 5: Blocks/<Family>/)
+Assets/Framework/Runtime/UI/Blocks/Ar/PlaceInArBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Ar/PlaceInArBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Ar/ShowOnWallBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Ar/ShowOnWallBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/Blocks/BlockFieldDefinition.cs,Assets/Framework/Card/Runtime/Blocks/BlockFieldDefinition.cs,Card,runtime,move,"the block kinds, their registry and the card binding"
+Assets/Framework/Runtime/Blocks/BlockFieldReader.cs,Assets/Framework/Card/Runtime/Blocks/BlockFieldReader.cs,Card,runtime,move,"the block kinds, their registry and the card binding"
+Assets/Framework/Runtime/Blocks/BlockKindDefinition.cs,Assets/Framework/Card/Runtime/Blocks/BlockKindDefinition.cs,Card,runtime,move,"the block kinds, their registry and the card binding"
+Assets/Framework/Runtime/Blocks/BlockRegistry.cs,Assets/Framework/Card/Runtime/Blocks/BlockRegistry.cs,Card,runtime,move,"the block kinds, their registry and the card binding"
+Assets/Framework/Runtime/Blocks/BlockStackBuilder.cs,Assets/Framework/Card/Runtime/Blocks/BlockStackBuilder.cs,Card,runtime,move,"the block kinds, their registry and the card binding"
+Assets/Framework/Runtime/Blocks/BuiltInBlocks.cs,Assets/Framework/Card/Runtime/Blocks/BuiltInBlocks.cs,Card,runtime,move,"the block kinds, their registry and the card binding"
+Assets/Framework/Runtime/Blocks/CardContextBuilder.cs,Assets/Framework/Card/Runtime/Blocks/CardContextBuilder.cs,Card,runtime,move,"the block kinds, their registry and the card binding"
+Assets/Framework/Runtime/Blocks/CardGlossary.cs,Assets/Framework/Card/Runtime/Blocks/CardGlossary.cs,Card,runtime,move,reads blocks (BlockFieldReader) and CardConfigData's GlossaryEntry: stays with the card until the Terms merge (decision 4)
+Assets/Framework/Runtime/Blocks/CardServices.cs,Assets/Framework/Card/Runtime/Blocks/CardServices.cs,Card,runtime,move,"the block kinds, their registry and the card binding"
+Assets/Framework/Runtime/Blocks/BuiltInBlocks.Community.cs,Assets/Framework/Card/Runtime/Blocks/Community/BuiltInBlocks.Community.cs,Card,runtime,move,a family's kinds beside its views and .uss (verdict 5: Blocks/<Family>/)
+Assets/Framework/Runtime/UI/Blocks/Community/Community.uss,Assets/Framework/Card/Runtime/Blocks/Community/Community.uss,Card,asset,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Community/FeedbackBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Community/FeedbackBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/Blocks/FieldShownWhen.cs,Assets/Framework/Card/Runtime/Blocks/FieldShownWhen.cs,Card,runtime,move,"the block kinds, their registry and the card binding"
+Assets/Framework/Runtime/UI/Blocks/Guides/AudioGuideBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Guides/AudioGuideBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Guides/AudioScrubber.cs,Assets/Framework/Card/Runtime/Blocks/Guides/AudioScrubber.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/Blocks/BuiltInBlocks.Guides.cs,Assets/Framework/Card/Runtime/Blocks/Guides/BuiltInBlocks.Guides.cs,Card,runtime,move,a family's kinds beside its views and .uss (verdict 5: Blocks/<Family>/)
+Assets/Framework/Runtime/UI/Blocks/Guides/Guides.uss,Assets/Framework/Card/Runtime/Blocks/Guides/Guides.uss,Card,asset,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Media/BeforeAfterBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Media/BeforeAfterBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/Blocks/BuiltInBlocks.Media.cs,Assets/Framework/Card/Runtime/Blocks/Media/BuiltInBlocks.Media.cs,Card,runtime,move,a family's kinds beside its views and .uss (verdict 5: Blocks/<Family>/)
+Assets/Framework/Runtime/UI/Blocks/Media/GalleryBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Media/GalleryBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Media/HotspotImageBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Media/HotspotImageBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Media/Media.uss,Assets/Framework/Card/Runtime/Blocks/Media/Media.uss,Card,asset,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Media/ModelTurntableBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Media/ModelTurntableBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Media/PanoramaBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Media/PanoramaBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Media/PreviewBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Media/PreviewBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Media/VideoBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Media/VideoBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Media/VideoPanel.cs,Assets/Framework/Card/Runtime/Blocks/Media/VideoPanel.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Media/ZoomImageBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Media/ZoomImageBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Media/hero_scrim.png,Assets/Framework/Card/Runtime/Blocks/Media/hero_scrim.png,Card,asset,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/Blocks/BuiltInBlocks.Meta.cs,Assets/Framework/Card/Runtime/Blocks/Meta/BuiltInBlocks.Meta.cs,Card,runtime,move,a family's kinds beside its views and .uss (verdict 5: Blocks/<Family>/)
+Assets/Framework/Runtime/UI/Blocks/Meta/Meta.uss,Assets/Framework/Card/Runtime/Blocks/Meta/Meta.uss,Card,asset,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Meta/SourcesBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Meta/SourcesBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/Blocks/BuiltInBlocks.Navigation.cs,Assets/Framework/Card/Runtime/Blocks/Navigation/BuiltInBlocks.Navigation.cs,Card,runtime,move,a family's kinds beside its views and .uss (verdict 5: Blocks/<Family>/)
+Assets/Framework/Runtime/UI/Blocks/Navigation/NavContentsBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Navigation/NavContentsBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/Blocks/BuiltInBlocks.Play.cs,Assets/Framework/Card/Runtime/Blocks/Play/BuiltInBlocks.Play.cs,Card,runtime,move,a family's kinds beside its views and .uss (verdict 5: Blocks/<Family>/)
+Assets/Framework/Runtime/UI/Blocks/Play/CollectBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Play/CollectBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Play/KnowledgeCheckBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Play/KnowledgeCheckBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Play/Play.uss,Assets/Framework/Card/Runtime/Blocks/Play/Play.uss,Card,asset,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Play/PollBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Play/PollBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/Blocks/BuiltInBlocks.Stories.cs,Assets/Framework/Card/Runtime/Blocks/Stories/BuiltInBlocks.Stories.cs,Card,runtime,move,a family's kinds beside its views and .uss (verdict 5: Blocks/<Family>/)
+Assets/Framework/Runtime/UI/Blocks/Stories/ComparePointsBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Stories/ComparePointsBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Stories/DialogueBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Stories/DialogueBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Stories/PersonBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Stories/PersonBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Stories/Stories.uss,Assets/Framework/Card/Runtime/Blocks/Stories/Stories.uss,Card,asset,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Stories/StoryChaptersBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Stories/StoryChaptersBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Stories/TimelineBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Stories/TimelineBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/Blocks/BuiltInBlocks.Visit.cs,Assets/Framework/Card/Runtime/Blocks/Visit/BuiltInBlocks.Visit.cs,Card,runtime,move,a family's kinds beside its views and .uss (verdict 5: Blocks/<Family>/)
+Assets/Framework/Runtime/UI/Blocks/Visit/PracticalInfoBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Visit/PracticalInfoBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Visit/RelatedBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Visit/RelatedBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Visit/TodayMapBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Visit/TodayMapBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Visit/Visit.uss,Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss,Card,asset,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/UI/Blocks/Visit/WallLocatorBlockView.cs,Assets/Framework/Card/Runtime/Blocks/Visit/WallLocatorBlockView.cs,Card,runtime,move,a family's views and .uss beside its kinds
+Assets/Framework/Runtime/Core/CardConfigData.cs,Assets/Framework/Card/Runtime/Data/CardConfigData.cs,Card,runtime,move,
+Assets/Framework/Runtime/Blocks/Elements/ElementOptions.cs,Assets/Framework/Card/Runtime/Data/ElementOptions.cs,Card,runtime,move,the option strings the card data stores (one of the 7 records CardConfigData names)
+Assets/Framework/Runtime/Blocks/Elements/BlockSurfaces.cs,Assets/Framework/Card/Runtime/Elements/BlockSurfaces.cs,Card,runtime,move,element kinds beside their views (ex UI/Components)
+Assets/Framework/Runtime/Blocks/Elements/BuiltInElements.cs,Assets/Framework/Card/Runtime/Elements/BuiltInElements.cs,Card,runtime,move,element kinds beside their views (ex UI/Components)
+Assets/Framework/Runtime/UI/Components/CalloutElement.cs,Assets/Framework/Card/Runtime/Elements/CalloutElement.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/CarouselElement.cs,Assets/Framework/Card/Runtime/Elements/CarouselElement.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/Components.uss,Assets/Framework/Card/Runtime/Elements/Components.uss,Card,asset,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Blocks/ComposedBlockView.cs,Assets/Framework/Card/Runtime/Elements/ComposedBlockView.cs,Card,runtime,move,"the composed block drawn from element rows: beside the elements, so Card/Runtime/Blocks/ keeps only families and the kinds' infrastructure"
+Assets/Framework/Runtime/UI/Components/DividerElement.cs,Assets/Framework/Card/Runtime/Elements/DividerElement.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/ElementComponentPool.cs,Assets/Framework/Card/Runtime/Elements/ElementComponentPool.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/Blocks/Elements/ElementKindDefinition.cs,Assets/Framework/Card/Runtime/Elements/ElementKindDefinition.cs,Card,runtime,move,element kinds beside their views (ex UI/Components)
+Assets/Framework/Runtime/UI/Components/ElementMotion.cs,Assets/Framework/Card/Runtime/Elements/ElementMotion.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/Blocks/Elements/ElementRef.cs,Assets/Framework/Card/Runtime/Elements/ElementRef.cs,Card,runtime,move,element kinds beside their views (ex UI/Components)
+Assets/Framework/Runtime/Blocks/Elements/ElementRegistry.cs,Assets/Framework/Card/Runtime/Elements/ElementRegistry.cs,Card,runtime,move,element kinds beside their views (ex UI/Components)
+Assets/Framework/Runtime/Blocks/Elements/ElementRow.cs,Assets/Framework/Card/Runtime/Elements/ElementRow.cs,Card,runtime,move,element kinds beside their views (ex UI/Components)
+Assets/Framework/Runtime/UI/Components/ElementStyle.cs,Assets/Framework/Card/Runtime/Elements/ElementStyle.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/Blocks/Elements/ElementValidation.cs,Assets/Framework/Card/Runtime/Elements/ElementValidation.cs,Card,runtime,move,element kinds beside their views (ex UI/Components)
+Assets/Framework/Runtime/UI/Components/IElementComponent.cs,Assets/Framework/Card/Runtime/Elements/IElementComponent.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/InkRects.cs,Assets/Framework/Card/Runtime/Elements/InkRects.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/LineElement.cs,Assets/Framework/Card/Runtime/Elements/LineElement.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/ListElement.cs,Assets/Framework/Card/Runtime/Elements/ListElement.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/MediaFrame.cs,Assets/Framework/Card/Runtime/Elements/MediaFrame.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/OpenRowView.cs,Assets/Framework/Card/Runtime/Elements/OpenRowView.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/PageFootView.cs,Assets/Framework/Card/Runtime/Elements/PageFootView.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/PageTopBar.cs,Assets/Framework/Card/Runtime/Elements/PageTopBar.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/PictureElement.cs,Assets/Framework/Card/Runtime/Elements/PictureElement.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/PictureLuminance.cs,Assets/Framework/Card/Runtime/Elements/PictureLuminance.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/PicturePairElement.cs,Assets/Framework/Card/Runtime/Elements/PicturePairElement.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/PictureViewer.cs,Assets/Framework/Card/Runtime/Elements/PictureViewer.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/ProseElement.cs,Assets/Framework/Card/Runtime/Elements/ProseElement.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/PullQuoteElement.cs,Assets/Framework/Card/Runtime/Elements/PullQuoteElement.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/README.txt,Assets/Framework/Card/Runtime/Elements/README.txt,Card,asset,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/SpacerElement.cs,Assets/Framework/Card/Runtime/Elements/SpacerElement.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/UI/Components/VideoElement.cs,Assets/Framework/Card/Runtime/Elements/VideoElement.cs,Card,runtime,move,the card's element views (verdict 1 + 8 step 3: UI/Components -> Card/Runtime/Elements)
+Assets/Framework/Runtime/Blocks/Navigation/BuiltInFamilies.cs,Assets/Framework/Card/Runtime/Navigation/BuiltInFamilies.cs,Card,runtime,move,
+Assets/Framework/Runtime/Blocks/Navigation/CardNavModel.cs,Assets/Framework/Card/Runtime/Navigation/CardNavModel.cs,Card,runtime,move,
+Assets/Framework/Runtime/Blocks/Navigation/FamilyDefinition.cs,Assets/Framework/Card/Runtime/Navigation/FamilyDefinition.cs,Card,runtime,move,
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/BarSheetNavView.cs,Assets/Framework/Card/Runtime/Navigation/Screen/BarSheetNavView.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/BottomBarNavView.cs,Assets/Framework/Card/Runtime/Navigation/Screen/BottomBarNavView.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/BuiltInNavElements.cs,Assets/Framework/Card/Runtime/Navigation/Screen/BuiltInNavElements.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/CardChromeView.cs,Assets/Framework/Card/Runtime/Navigation/Screen/CardChromeView.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/CardLayoutView.cs,Assets/Framework/Card/Runtime/Navigation/Screen/CardLayoutView.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/CardMenuOverlay.cs,Assets/Framework/Card/Runtime/Navigation/Screen/CardMenuOverlay.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/CardPagerView.cs,Assets/Framework/Card/Runtime/Navigation/Screen/CardPagerView.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/DrawerTreeNavView.cs,Assets/Framework/Card/Runtime/Navigation/Screen/DrawerTreeNavView.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/FamilyPagerNavView.cs,Assets/Framework/Card/Runtime/Navigation/Screen/FamilyPagerNavView.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/FloatingSlot.cs,Assets/Framework/Card/Runtime/Navigation/Screen/FloatingSlot.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/INavElementView.cs,Assets/Framework/Card/Runtime/Navigation/Screen/INavElementView.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/IconTabsChipsNavView.cs,Assets/Framework/Card/Runtime/Navigation/Screen/IconTabsChipsNavView.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/IconTabsNavView.cs,Assets/Framework/Card/Runtime/Navigation/Screen/IconTabsNavView.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/KindChipsNavView.cs,Assets/Framework/Card/Runtime/Navigation/Screen/KindChipsNavView.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/LocateFabView.cs,Assets/Framework/Card/Runtime/Navigation/Screen/LocateFabView.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/LocatePin.cs,Assets/Framework/Card/Runtime/Navigation/Screen/LocatePin.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/NavBarView.cs,Assets/Framework/Card/Runtime/Navigation/Screen/NavBarView.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/NavChipRow.cs,Assets/Framework/Card/Runtime/Navigation/Screen/NavChipRow.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/NavController.cs,Assets/Framework/Card/Runtime/Navigation/Screen/NavController.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/NavElementRegistry.cs,Assets/Framework/Card/Runtime/Navigation/Screen/NavElementRegistry.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/NavFacetBar.cs,Assets/Framework/Card/Runtime/Navigation/Screen/NavFacetBar.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/NavItems.cs,Assets/Framework/Card/Runtime/Navigation/Screen/NavItems.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/NavSlots.cs,Assets/Framework/Card/Runtime/Navigation/Screen/NavSlots.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/NavStrip.cs,Assets/Framework/Card/Runtime/Navigation/Screen/NavStrip.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/Navigation.uss,Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss,Card,asset,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/NextUpNavView.cs,Assets/Framework/Card/Runtime/Navigation/Screen/NextUpNavView.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/ProgressMapNavView.cs,Assets/Framework/Card/Runtime/Navigation/Screen/ProgressMapNavView.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/UI/Screen/Cards/Navigation/TabsNavView.cs,Assets/Framework/Card/Runtime/Navigation/Screen/TabsNavView.cs,Card,runtime,move,the card's navigation views
+Assets/Framework/Runtime/Blocks/Preview/CardPreviewService.cs,Assets/Framework/Card/Runtime/Preview/CardPreviewService.cs,Card,runtime,move,
+Assets/Framework/Runtime/UI/Screen/Cards/CardPreviewStage.Handles.cs,Assets/Framework/Card/Runtime/Preview/CardPreviewStage.Handles.cs,Card,runtime,move,the 3D preview stage (partial class: both files together)
+Assets/Framework/Runtime/UI/Screen/Cards/CardPreviewStage.cs,Assets/Framework/Card/Runtime/Preview/CardPreviewStage.cs,Card,runtime,move,the 3D preview stage (partial class: both files together)
+Assets/Framework/Runtime/Blocks/Preview/DeviceAttitude.cs,Assets/Framework/Card/Runtime/Preview/DeviceAttitude.cs,Card,runtime,move,
+Assets/Framework/Runtime/Blocks/Preview/ICardPreview.cs,Assets/Framework/Card/Runtime/Preview/ICardPreview.cs,Card,runtime,move,
+Assets/Framework/Runtime/Blocks/Preview/IPreviewStage.cs,Assets/Framework/Card/Runtime/Preview/IPreviewStage.cs,Card,runtime,move,
+Assets/Framework/Runtime/Resources/TileStories/Card/RimSweep.mat,Assets/Framework/Card/Runtime/Resources/TileStories/Card/RimSweep.mat,Card,asset,move,Resources: inner path kept (Resources.Load unchanged); the card's materials
+Assets/Framework/Runtime/Resources/TileStories/Card/SectionGlass.mat,Assets/Framework/Card/Runtime/Resources/TileStories/Card/SectionGlass.mat,Card,asset,move,Resources: inner path kept (Resources.Load unchanged); the card's materials
+Assets/Framework/Runtime/Resources/TileStories/PanoramaUnlit.mat,Assets/Framework/Card/Runtime/Resources/TileStories/PanoramaUnlit.mat,Card,asset,move,Resources: inner path kept (Resources.Load unchanged); the card's materials
+Assets/Framework/Runtime/Blocks/Ar/ArPlacementRule.cs,Assets/Framework/Card/Runtime/Rules/ArPlacement/ArPlacementRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Ar/PlacedModelChipRule.cs,Assets/Framework/Card/Runtime/Rules/ArPlacement/PlacedModelChipRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Audio/AudioSwitchRule.cs,Assets/Framework/Card/Runtime/Rules/Audio/AudioSwitchRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Audio/MiniPlayerRule.cs,Assets/Framework/Card/Runtime/Rules/Audio/MiniPlayerRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/ActionsRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/ActionsRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/BlockDisplayRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/BlockDisplayRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/BlockLibraryRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/BlockLibraryRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/BlockRefRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/BlockRefRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/BlockSummaryRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/BlockSummaryRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/CardStatusRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/CardStatusRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/CardTrackRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/CardTrackRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/CollectRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/CollectRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/ContentSeenRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/ContentSeenRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/DialogueRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/DialogueRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/FeedbackRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/FeedbackRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/FieldVisibilityRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/FieldVisibilityRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/HotspotPinRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/HotspotPinRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/KnowledgeCheckRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/KnowledgeCheckRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/PollRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/PollRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/RelatedPoisRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/RelatedPoisRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/RepeatedActionRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/RepeatedActionRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/SpotlightCropRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/SpotlightCropRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/TimeCodeRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/TimeCodeRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/WebLinkRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/WebLinkRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/ZoomPanRule.cs,Assets/Framework/Card/Runtime/Rules/Blocks/ZoomPanRule.cs,Card,runtime,move,rule by suffix (verdict 8 step 3)
+Assets/Framework/Runtime/Blocks/Elements/DropCapRule.cs,Assets/Framework/Card/Runtime/Rules/Elements/DropCapRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Elements/ElementMediaRule.cs,Assets/Framework/Card/Runtime/Rules/Elements/ElementMediaRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Elements/ElementMotionRule.cs,Assets/Framework/Card/Runtime/Rules/Elements/ElementMotionRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Elements/ElementPreviewRule.cs,Assets/Framework/Card/Runtime/Rules/Elements/ElementPreviewRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Elements/ElementRefRule.cs,Assets/Framework/Card/Runtime/Rules/Elements/ElementRefRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Elements/ElementRules.cs,Assets/Framework/Card/Runtime/Rules/Elements/ElementRules.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Elements/OpenRowMotionRule.cs,Assets/Framework/Card/Runtime/Rules/Elements/OpenRowMotionRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Elements/PageChromeRule.cs,Assets/Framework/Card/Runtime/Rules/Elements/PageChromeRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Elements/PreviewFitRule.cs,Assets/Framework/Card/Runtime/Rules/Elements/PreviewFitRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/AccordionRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/AccordionRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/BarSheetRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/BarSheetRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/CardChromeRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/CardChromeRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/CardLayoutRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/CardLayoutRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/CompactRowRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/CompactRowRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/FloatingSlotRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/FloatingSlotRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/FullViewSiblingRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/FullViewSiblingRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/LitBlockRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/LitBlockRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/LocateFabRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/LocateFabRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/NavBackRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/NavBackRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/NavBarRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/NavBarRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/NavBarShapeRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/NavBarShapeRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/NavContentsRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/NavContentsRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/NavFacetRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/NavFacetRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/NavLabelRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/NavLabelRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/NavOntologyRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/NavOntologyRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/NavScrollRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/NavScrollRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/NavSlotRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/NavSlotRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/NavStripRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/NavStripRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/NextUpRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/NextUpRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/PageCrumbFitRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/PageCrumbFitRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/ProgressMapRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/ProgressMapRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/ReadingTimeRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/ReadingTimeRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/SectionSheetRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/SectionSheetRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Navigation/SectionStyleRule.cs,Assets/Framework/Card/Runtime/Rules/Navigation/SectionStyleRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Preview/EquirectRule.cs,Assets/Framework/Card/Runtime/Rules/Preview/EquirectRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Preview/ModelFitRule.cs,Assets/Framework/Card/Runtime/Rules/Preview/ModelFitRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Preview/PanoramaGyroRule.cs,Assets/Framework/Card/Runtime/Rules/Preview/PanoramaGyroRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Preview/PanoramaSphereRule.cs,Assets/Framework/Card/Runtime/Rules/Preview/PanoramaSphereRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Preview/PanoramaViewRule.cs,Assets/Framework/Card/Runtime/Rules/Preview/PanoramaViewRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Preview/TurntableRule.cs,Assets/Framework/Card/Runtime/Rules/Preview/TurntableRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/CardTapRule.cs,Assets/Framework/Card/Runtime/Rules/Sheet/CardTapRule.cs,Card,runtime,move,"rule by suffix; the sheet, its hero and its gestures"
+Assets/Framework/Runtime/Blocks/HeroActionsRule.cs,Assets/Framework/Card/Runtime/Rules/Sheet/HeroActionsRule.cs,Card,runtime,move,"rule by suffix; the sheet, its hero and its gestures"
+Assets/Framework/Runtime/Blocks/HeroMotionRule.cs,Assets/Framework/Card/Runtime/Rules/Sheet/HeroMotionRule.cs,Card,runtime,move,"rule by suffix; the sheet, its hero and its gestures"
+Assets/Framework/Runtime/Blocks/HeroRule.cs,Assets/Framework/Card/Runtime/Rules/Sheet/HeroRule.cs,Card,runtime,move,"rule by suffix; the sheet, its hero and its gestures"
+Assets/Framework/Runtime/Blocks/HeroTitleFitRule.cs,Assets/Framework/Card/Runtime/Rules/Sheet/HeroTitleFitRule.cs,Card,runtime,move,"rule by suffix; the sheet, its hero and its gestures"
+Assets/Framework/Runtime/Blocks/HeroWordsRule.cs,Assets/Framework/Card/Runtime/Rules/Sheet/HeroWordsRule.cs,Card,runtime,move,"rule by suffix; the sheet, its hero and its gestures"
+Assets/Framework/Runtime/Blocks/SheetStopRule.cs,Assets/Framework/Card/Runtime/Rules/Sheet/SheetStopRule.cs,Card,runtime,move,"rule by suffix; the sheet, its hero and its gestures"
+Assets/Framework/Runtime/Blocks/SwipeGrabRule.cs,Assets/Framework/Card/Runtime/Rules/Sheet/SwipeGrabRule.cs,Card,runtime,move,"rule by suffix; the sheet, its hero and its gestures"
+Assets/Framework/Runtime/Blocks/SwipePageRule.cs,Assets/Framework/Card/Runtime/Rules/Sheet/SwipePageRule.cs,Card,runtime,move,"rule by suffix; the sheet, its hero and its gestures"
+Assets/Framework/Runtime/Blocks/Video/CardSoundRule.cs,Assets/Framework/Card/Runtime/Rules/Video/CardSoundRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/Blocks/Video/ChapterRule.cs,Assets/Framework/Card/Runtime/Rules/Video/ChapterRule.cs,Card,runtime,move,rule by suffix
+Assets/Framework/Runtime/UI/Screen/Cards/BlockFrame.cs,Assets/Framework/Card/Runtime/Sheet/Screen/BlockFrame.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/BlockFullView.cs,Assets/Framework/Card/Runtime/Sheet/Screen/BlockFullView.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/BlockStackView.cs,Assets/Framework/Card/Runtime/Sheet/Screen/BlockStackView.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/BlockViewPool.cs,Assets/Framework/Card/Runtime/Sheet/Screen/BlockViewPool.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/CardFullViewOpener.cs,Assets/Framework/Card/Runtime/Sheet/Screen/CardFullViewOpener.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/CardIcons.cs,Assets/Framework/Card/Runtime/Sheet/Screen/CardIcons.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/CardImage.cs,Assets/Framework/Card/Runtime/Sheet/Screen/CardImage.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/CardOwners.cs,Assets/Framework/Card/Runtime/Sheet/Screen/CardOwners.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/CardParts.uss,Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss,Card,asset,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/CardStyleSheets.cs,Assets/Framework/Card/Runtime/Sheet/Screen/CardStyleSheets.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/CardTapOutside.cs,Assets/Framework/Card/Runtime/Sheet/Screen/CardTapOutside.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/CardTextView.cs,Assets/Framework/Card/Runtime/Sheet/Screen/CardTextView.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/CardTokenColours.cs,Assets/Framework/Card/Runtime/Sheet/Screen/CardTokenColours.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/CardTokens.uss,Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss,Card,asset,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/CardTrackFit.cs,Assets/Framework/Card/Runtime/Sheet/Screen/CardTrackFit.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/CardVisitorSettingsView.cs,Assets/Framework/Card/Runtime/Sheet/Screen/CardVisitorSettingsView.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/CompactRowView.cs,Assets/Framework/Card/Runtime/Sheet/Screen/CompactRowView.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/ElementPool.cs,Assets/Framework/Card/Runtime/Sheet/Screen/ElementPool.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/IBlockView.cs,Assets/Framework/Card/Runtime/Sheet/Screen/IBlockView.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/Light/CardLight.cs,Assets/Framework/Card/Runtime/Sheet/Screen/Light/CardLight.cs,Card,runtime,move,the card's living light (UI shader graphs + their C#)
+Assets/Framework/Runtime/UI/Screen/Cards/Light/RimLightView.cs,Assets/Framework/Card/Runtime/Sheet/Screen/Light/RimLightView.cs,Card,runtime,move,the card's living light (UI shader graphs + their C#)
+Assets/Framework/Runtime/UI/Screen/Cards/Light/RimSweep.shadergraph,Assets/Framework/Card/Runtime/Sheet/Screen/Light/RimSweep.shadergraph,Card,asset,move,the card's living light (UI shader graphs + their C#)
+Assets/Framework/Runtime/UI/Screen/Cards/Light/SectionGlass.shadergraph,Assets/Framework/Card/Runtime/Sheet/Screen/Light/SectionGlass.shadergraph,Card,asset,move,the card's living light (UI shader graphs + their C#)
+Assets/Framework/Runtime/UI/Screen/Cards/OpenSectionView.cs,Assets/Framework/Card/Runtime/Sheet/Screen/OpenSectionView.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/PoiCard.uss,Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss,Card,asset,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/PoiCardHost.cs,Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardHost.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/PoiCardSheetView.cs,Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/SectionOpenerView.cs,Assets/Framework/Card/Runtime/Sheet/Screen/SectionOpenerView.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/SectionSheets.cs,Assets/Framework/Card/Runtime/Sheet/Screen/SectionSheets.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/SheetDrag.cs,Assets/Framework/Card/Runtime/Sheet/Screen/SheetDrag.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/SwipeGrab.cs,Assets/Framework/Card/Runtime/Sheet/Screen/SwipeGrab.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/TakeoverView.cs,Assets/Framework/Card/Runtime/Sheet/Screen/TakeoverView.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/ZoomPanSurface.cs,Assets/Framework/Card/Runtime/Sheet/Screen/ZoomPanSurface.cs,Card,runtime,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/card_block_shadow.png,Assets/Framework/Card/Runtime/Sheet/Screen/card_block_shadow.png,Card,asset,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/card_glass.png,Assets/Framework/Card/Runtime/Sheet/Screen/card_glass.png,Card,asset,move,the card sheet and its screen views
+Assets/Framework/Runtime/UI/Screen/Cards/top_shade.png,Assets/Framework/Card/Runtime/Sheet/Screen/top_shade.png,Card,asset,move,the card sheet and its screen views
+Assets/Framework/Runtime/Blocks/TapOutsideDismissal.cs,Assets/Framework/Card/Runtime/Sheet/TapOutsideDismissal.cs,Card,runtime,move,
+Assets/Framework/Runtime/Blocks/State/CardLocalState.cs,Assets/Framework/Card/Runtime/State/CardLocalState.cs,Card,runtime,move,
+Assets/Framework/Runtime/Blocks/State/IPollResults.cs,Assets/Framework/Card/Runtime/State/IPollResults.cs,Card,runtime,move,
+Assets/Framework/Runtime/Blocks/Video/CardSoundCoordinator.cs,Assets/Framework/Card/Runtime/Video/CardSoundCoordinator.cs,Card,runtime,move,
+Assets/Framework/Runtime/Blocks/Video/CardVideoService.cs,Assets/Framework/Card/Runtime/Video/CardVideoService.cs,Card,runtime,move,
+Assets/Framework/Runtime/Blocks/Video/ICardVideo.cs,Assets/Framework/Card/Runtime/Video/ICardVideo.cs,Card,runtime,move,
+Assets/Framework/Runtime/Blocks/Video/IVideoOutput.cs,Assets/Framework/Card/Runtime/Video/IVideoOutput.cs,Card,runtime,move,
+Assets/Framework/Runtime/UI/Screen/Cards/CardVideoPlayer.cs,Assets/Framework/Card/Runtime/Video/Screen/CardVideoPlayer.cs,Card,runtime,move,
+Assets/Framework/Runtime/Blocks/Video/UnityVideoOutput.cs,Assets/Framework/Card/Runtime/Video/UnityVideoOutput.cs,Card,runtime,move,
+Assets/Framework/Tests/Editor/Blocks/ArPlacementTests.cs,Assets/Framework/Card/Tests/EditMode/ArPlacementTests.cs,Card,test,move,"most named types: Card 3, Services 3, Wall 2"
+Assets/Framework/Tests/Editor/Blocks/AudioMediaTests.cs,Assets/Framework/Card/Tests/EditMode/AudioMediaTests.cs,Card,test,move,"most named types: Card 7, Services 2, Wall 1"
+Assets/Framework/Tests/Editor/Blocks/BlockBindContextTests.cs,Assets/Framework/Card/Tests/EditMode/BlockBindContextTests.cs,Card,test,move,subject BlockBindContext
+Assets/Framework/Tests/Editor/UI/Cards/BlockFullViewTests.cs,Assets/Framework/Card/Tests/EditMode/BlockFullViewTests.cs,Card,test,move,subject BlockFullView
+Assets/Framework/Tests/Editor/BlockKindRoundTripTests.cs,Assets/Framework/Card/Tests/EditMode/BlockKindRoundTripTests.cs,Card,test,move,"most named types: Card 17, Wall 2, PoiEditor 1"
+Assets/Framework/Tests/Editor/Blocks/BlockLibraryDefaultsTests.cs,Assets/Framework/Card/Tests/EditMode/BlockLibraryDefaultsTests.cs,Card,test,move,most named types: Card 15
+Assets/Framework/Tests/Editor/Blocks/BlockRefRuleTests.cs,Assets/Framework/Card/Tests/EditMode/BlockRefRuleTests.cs,Card,test,move,subject BlockRefRule
+Assets/Framework/Tests/Editor/Blocks/BlockRegistryOrderTests.cs,Assets/Framework/Card/Tests/EditMode/BlockRegistryOrderTests.cs,Card,test,move,most named types: Card 8
+Assets/Framework/Tests/Editor/Blocks/BlockStackBuilderTests.cs,Assets/Framework/Card/Tests/EditMode/BlockStackBuilderTests.cs,Card,test,move,subject BlockStackBuilder
+Assets/Framework/Tests/Editor/Blocks/CardAudioServiceTests.cs,Assets/Framework/Card/Tests/EditMode/CardAudioServiceTests.cs,Card,test,move,subject CardAudioService
+Assets/Framework/Tests/Editor/Blocks/CardChromeRuleTests.cs,Assets/Framework/Card/Tests/EditMode/CardChromeRuleTests.cs,Card,test,move,subject CardChromeRule
+Assets/Framework/Tests/Editor/CardConfigRoundTripTests.cs,Assets/Framework/Card/Tests/EditMode/CardConfigRoundTripTests.cs,Card,test,move,"most named types: Card 25, Wall 2"
+Assets/Framework/Tests/Editor/Blocks/CardContextBuilderTests.cs,Assets/Framework/Card/Tests/EditMode/CardContextBuilderTests.cs,Card,test,move,subject CardContextBuilder
+Assets/Framework/Tests/Editor/Blocks/CardDemoRuleTests.cs,Assets/Framework/Card/Tests/EditMode/CardDemoRuleTests.cs,Card,test,move,subject CardDemoRule
+Assets/Framework/Tests/Editor/UI/Cards/CardFullViewOpenerTests.cs,Assets/Framework/Card/Tests/EditMode/CardFullViewOpenerTests.cs,Card,test,move,subject CardFullViewOpener
+Assets/Framework/Tests/Editor/Blocks/CardGlyphAndReadingRulesTests.cs,Assets/Framework/Card/Tests/EditMode/CardGlyphAndReadingRulesTests.cs,Card,test,move,"most named types: Card 9, Services 1, Wall 1"
+Assets/Framework/Tests/Editor/Blocks/CardLayoutRuleTests.cs,Assets/Framework/Card/Tests/EditMode/CardLayoutRuleTests.cs,Card,test,move,subject CardLayoutRule
+Assets/Framework/Tests/Editor/Blocks/CardLocalStateTests.cs,Assets/Framework/Card/Tests/EditMode/CardLocalStateTests.cs,Card,test,move,subject CardLocalState
+Assets/Framework/Tests/Editor/Blocks/CardNavModelTests.cs,Assets/Framework/Card/Tests/EditMode/CardNavModelTests.cs,Card,test,move,subject CardNavModel
+Assets/Framework/Tests/Editor/Blocks/CardPreviewServiceTests.cs,Assets/Framework/Card/Tests/EditMode/CardPreviewServiceTests.cs,Card,test,move,subject CardPreviewService
+Assets/Framework/Tests/Editor/Blocks/CardRulesTests.cs,Assets/Framework/Card/Tests/EditMode/CardRulesTests.cs,Card,test,move,most named types: Card 14
+Assets/Framework/Tests/Editor/Blocks/CardServicesTests.cs,Assets/Framework/Card/Tests/EditMode/CardServicesTests.cs,Card,test,move,subject CardServices
+Assets/Framework/Tests/Editor/Blocks/CardStatusRuleTests.cs,Assets/Framework/Card/Tests/EditMode/CardStatusRuleTests.cs,Card,test,move,subject CardStatusRule
+Assets/Framework/Tests/Editor/Blocks/CardTrackRuleTests.cs,Assets/Framework/Card/Tests/EditMode/CardTrackRuleTests.cs,Card,test,move,subject CardTrackRule
+Assets/Framework/Tests/Editor/Blocks/CardVideoRulesTests.cs,Assets/Framework/Card/Tests/EditMode/CardVideoRulesTests.cs,Card,test,move,most named types: Card 13
+Assets/Framework/Tests/Editor/Blocks/CardViewSourceRulesTests.cs,Assets/Framework/Card/Tests/EditMode/CardViewSourceRulesTests.cs,Card,test,move,guard over the card's views
+Assets/Framework/Tests/Editor/Blocks/CompactRowRuleTests.cs,Assets/Framework/Card/Tests/EditMode/CompactRowRuleTests.cs,Card,test,move,subject CompactRowRule
+Assets/Framework/Tests/Editor/Blocks/Elements/DropCapRuleTests.cs,Assets/Framework/Card/Tests/EditMode/DropCapRuleTests.cs,Card,test,move,subject DropCapRule
+Assets/Framework/Tests/Editor/Blocks/Elements/ElementDataRoundTripTests.cs,Assets/Framework/Card/Tests/EditMode/ElementDataRoundTripTests.cs,Card,test,move,"most named types: Card 19, Wall 1"
+Assets/Framework/Tests/Editor/Blocks/Elements/ElementMotionRuleTests.cs,Assets/Framework/Card/Tests/EditMode/ElementMotionRuleTests.cs,Card,test,move,subject ElementMotionRule
+Assets/Framework/Tests/Editor/UI/Cards/ElementPoolTests.cs,Assets/Framework/Card/Tests/EditMode/ElementPoolTests.cs,Card,test,move,subject ElementPool
+Assets/Framework/Tests/Editor/Blocks/Elements/ElementPreviewRuleTests.cs,Assets/Framework/Card/Tests/EditMode/ElementPreviewRuleTests.cs,Card,test,move,subject ElementPreviewRule
+Assets/Framework/Tests/Editor/Blocks/Elements/ElementRefRuleTests.cs,Assets/Framework/Card/Tests/EditMode/ElementRefRuleTests.cs,Card,test,move,subject ElementRefRule
+Assets/Framework/Tests/Editor/Blocks/Elements/ElementRegistryTests.cs,Assets/Framework/Card/Tests/EditMode/ElementRegistryTests.cs,Card,test,move,subject ElementRegistry
+Assets/Framework/Tests/Editor/Blocks/Elements/ElementRulesTests.cs,Assets/Framework/Card/Tests/EditMode/ElementRulesTests.cs,Card,test,move,subject ElementRules
+Assets/Framework/Tests/Editor/Blocks/Elements/ElementValidationTests.cs,Assets/Framework/Card/Tests/EditMode/ElementValidationTests.cs,Card,test,move,subject ElementValidation
+Assets/Framework/Tests/Editor/Blocks/ExpandableBlocksTests.cs,Assets/Framework/Card/Tests/EditMode/ExpandableBlocksTests.cs,Card,test,move,"most named types: Card 18, Services 6, Wall 1"
+Assets/Framework/Tests/Editor/Blocks/FamilyIconAndWordsTests.cs,Assets/Framework/Card/Tests/EditMode/FamilyIconAndWordsTests.cs,Card,test,move,subject: the block families (a tie Card/Services)
+Assets/Framework/Tests/Editor/Blocks/FamilyRegistryTests.cs,Assets/Framework/Card/Tests/EditMode/FamilyRegistryTests.cs,Card,test,move,"most named types: Card 11, Services 1"
+Assets/Framework/Tests/Editor/Blocks/FieldVisibilityRuleTests.cs,Assets/Framework/Card/Tests/EditMode/FieldVisibilityRuleTests.cs,Card,test,move,subject FieldVisibilityRule
+Assets/Framework/Tests/Editor/UI/Cards/FloatingSlotTests.cs,Assets/Framework/Card/Tests/EditMode/FloatingSlotTests.cs,Card,test,move,subject FloatingSlot
+Assets/Framework/Tests/Editor/Blocks/FullViewSiblingRuleTests.cs,Assets/Framework/Card/Tests/EditMode/FullViewSiblingRuleTests.cs,Card,test,move,subject FullViewSiblingRule
+Assets/Framework/Tests/Editor/UI/Cards/FullViewSiblingsSheetTests.cs,Assets/Framework/Card/Tests/EditMode/FullViewSiblingsSheetTests.cs,Card,test,move,"most named types: Card 13, Services 6, Wall 1"
+Assets/Framework/Tests/Editor/Blocks/GeneratedModelAndPanoramaTests.cs,Assets/Framework/Card/Tests/EditMode/GeneratedModelAndPanoramaTests.cs,Card,test,move,"most named types: Card 2, Services 1"
+Assets/Framework/Tests/Editor/Blocks/HeroRulesTests.cs,Assets/Framework/Card/Tests/EditMode/HeroRulesTests.cs,Card,test,move,most named types: Card 12
+Assets/Framework/Tests/Editor/Blocks/HeroTitleFitRuleTests.cs,Assets/Framework/Card/Tests/EditMode/HeroTitleFitRuleTests.cs,Card,test,move,subject HeroTitleFitRule
+Assets/Framework/Tests/Editor/Blocks/HotspotPinRuleTests.cs,Assets/Framework/Card/Tests/EditMode/HotspotPinRuleTests.cs,Card,test,move,subject HotspotPinRule
+Assets/Framework/Tests/Editor/Blocks/KindFormatTests.cs,Assets/Framework/Card/Tests/EditMode/KindFormatTests.cs,Card,test,move,"most named types: Card 10, Services 1"
+Assets/Framework/Tests/Editor/Blocks/KindIconTests.cs,Assets/Framework/Card/Tests/EditMode/KindIconTests.cs,Card,test,move,most named types: Card 7
+Assets/Framework/Tests/Editor/Blocks/KnowledgeCheckRuleTests.cs,Assets/Framework/Card/Tests/EditMode/KnowledgeCheckRuleTests.cs,Card,test,move,subject KnowledgeCheckRule
+Assets/Framework/Tests/Editor/Blocks/LitBlockRuleTests.cs,Assets/Framework/Card/Tests/EditMode/LitBlockRuleTests.cs,Card,test,move,subject LitBlockRule
+Assets/Framework/Tests/Editor/Blocks/LocateFabRuleTests.cs,Assets/Framework/Card/Tests/EditMode/LocateFabRuleTests.cs,Card,test,move,subject LocateFabRule
+Assets/Framework/Tests/Editor/Blocks/MediaRulesTests.cs,Assets/Framework/Card/Tests/EditMode/MediaRulesTests.cs,Card,test,move,"most named types: Card 22, Services 1, Wall 1"
+Assets/Framework/Tests/Editor/Blocks/MediaSourceTests.cs,Assets/Framework/Card/Tests/EditMode/MediaSourceTests.cs,Card,test,move,"most named types: Card 17, Services 2, Wall 1"
+Assets/Framework/Tests/Editor/Blocks/NavBackRuleTests.cs,Assets/Framework/Card/Tests/EditMode/NavBackRuleTests.cs,Card,test,move,subject NavBackRule
+Assets/Framework/Tests/Editor/Blocks/NavBarRuleTests.cs,Assets/Framework/Card/Tests/EditMode/NavBarRuleTests.cs,Card,test,move,subject NavBarRule
+Assets/Framework/Tests/Editor/Blocks/NavBarShapeRuleTests.cs,Assets/Framework/Card/Tests/EditMode/NavBarShapeRuleTests.cs,Card,test,move,subject NavBarShapeRule
+Assets/Framework/Tests/Editor/UI/Cards/NavElementRegistryTests.cs,Assets/Framework/Card/Tests/EditMode/NavElementRegistryTests.cs,Card,test,move,subject NavElementRegistry
+Assets/Framework/Tests/Editor/Blocks/NavFacetRuleTests.cs,Assets/Framework/Card/Tests/EditMode/NavFacetRuleTests.cs,Card,test,move,subject NavFacetRule
+Assets/Framework/Tests/Editor/Blocks/NavFloatingRulesTests.cs,Assets/Framework/Card/Tests/EditMode/NavFloatingRulesTests.cs,Card,test,move,most named types: Card 4
+Assets/Framework/Tests/Editor/Blocks/NavOntologyRuleTests.cs,Assets/Framework/Card/Tests/EditMode/NavOntologyRuleTests.cs,Card,test,move,subject NavOntologyRule
+Assets/Framework/Tests/Editor/Blocks/NavScrollRuleTests.cs,Assets/Framework/Card/Tests/EditMode/NavScrollRuleTests.cs,Card,test,move,subject NavScrollRule
+Assets/Framework/Tests/Editor/Blocks/NavTopElementRulesTests.cs,Assets/Framework/Card/Tests/EditMode/NavTopElementRulesTests.cs,Card,test,move,"most named types: Card 5, Wall 1"
+Assets/Framework/Tests/Editor/Blocks/Elements/PageChromeRuleTests.cs,Assets/Framework/Card/Tests/EditMode/PageChromeRuleTests.cs,Card,test,move,subject PageChromeRule
+Assets/Framework/Tests/Editor/UI/Cards/PageChromeSheetTests.cs,Assets/Framework/Card/Tests/EditMode/PageChromeSheetTests.cs,Card,test,move,"most named types: Card 13, Services 5, Wall 1"
+Assets/Framework/Tests/Editor/Blocks/PanoramaBlockViewTests.cs,Assets/Framework/Card/Tests/EditMode/PanoramaBlockViewTests.cs,Card,test,move,subject PanoramaBlockView
+Assets/Framework/Tests/Editor/Blocks/Elements/PreviewFitRuleTests.cs,Assets/Framework/Card/Tests/EditMode/PreviewFitRuleTests.cs,Card,test,move,subject PreviewFitRule
+Assets/Framework/Tests/Editor/Blocks/PreviewRulesTests.cs,Assets/Framework/Card/Tests/EditMode/PreviewRulesTests.cs,Card,test,move,most named types: Card 10
+Assets/Framework/Tests/Editor/Blocks/ReadingTimeRuleTests.cs,Assets/Framework/Card/Tests/EditMode/ReadingTimeRuleTests.cs,Card,test,move,subject ReadingTimeRule
+Assets/Framework/Tests/Editor/RelatedPoisRuleTests.cs,Assets/Framework/Card/Tests/EditMode/RelatedPoisRuleTests.cs,Card,test,move,subject RelatedPoisRule
+Assets/Framework/Tests/Editor/Blocks/SectionSheetRuleTests.cs,Assets/Framework/Card/Tests/EditMode/SectionSheetRuleTests.cs,Card,test,move,subject SectionSheetRule
+Assets/Framework/Tests/Editor/Blocks/SectionStyleRuleTests.cs,Assets/Framework/Card/Tests/EditMode/SectionStyleRuleTests.cs,Card,test,move,subject SectionStyleRule
+Assets/Framework/Tests/Editor/Blocks/TapOutsideDismissalTests.cs,Assets/Framework/Card/Tests/EditMode/TapOutsideDismissalTests.cs,Card,test,move,subject TapOutsideDismissal
+Assets/Framework/Tests/Editor/Blocks/Tier3GroupBRulesTests.cs,Assets/Framework/Card/Tests/EditMode/Tier3GroupBRulesTests.cs,Card,test,move,"most named types: Card 21, Services 4, Wall 3"
+Assets/Framework/Tests/Editor/Blocks/VideoMediaTests.cs,Assets/Framework/Card/Tests/EditMode/VideoMediaTests.cs,Card,test,move,"most named types: Card 5, Services 1"
+Assets/Framework/Tests/Editor/Live/LivePlayModeCardLocateTests.cs,Assets/Framework/Card/Tests/Live/LivePlayModeCardLocateTests.cs,Card,test,move,Editor -> running card pushes (subject: the card)
+Assets/Framework/Tests/Editor/Live/LivePlayModeCardSectionsTests.cs,Assets/Framework/Card/Tests/Live/LivePlayModeCardSectionsTests.cs,Card,test,move,Editor -> running card pushes (subject: the card)
+Assets/Framework/Tests/Editor/Live/LivePlayModeCardTests.cs,Assets/Framework/Card/Tests/Live/LivePlayModeCardTests.cs,Card,test,move,Editor -> running card pushes (subject: the card)
+Assets/Framework/Tests/Editor/Live/LivePlayModeNavigationBarTests.cs,Assets/Framework/Card/Tests/Live/LivePlayModeNavigationBarTests.cs,Card,test,move,Editor -> running card pushes (subject: the card)
+Assets/Framework/Tests/Editor/Live/LivePlayModeStoryEditorTests.cs,Assets/Framework/Card/Tests/Live/LivePlayModeStoryEditorTests.cs,Card,test,move,Editor -> running card pushes (subject: the card)
+Assets/Framework/Tests/Editor/Live/TileStories.Editor.Tests.Live.asmdef,Assets/Framework/Card/Tests/Live/TileStories.Editor.Tests.Live.asmdef,Card,test,move,"the Live test assembly (name kept) stays with its only fixtures, so PlayModeEntryRuleTests needs no edit (TestsLive value only); TestKit/Live once a second domain has Live tests"
+Assets/Framework/Tests/Runtime/CardAudioGalleryTests.cs,Assets/Framework/Card/Tests/PlayMode/CardAudioGalleryTests.cs,Card,test,move,"most named types: Card 11, Services 2"
+Assets/Framework/Tests/Runtime/CardGalleryChecks.cs,Assets/Framework/Card/Tests/PlayMode/CardGalleryChecks.cs,Card,test,move,"most named types: Card 8, Services 2"
+Assets/Framework/Tests/Runtime/CardGalleryTests.About.cs,Assets/Framework/Card/Tests/PlayMode/CardGalleryTests.About.cs,Card,test,move,"most named types: Card 16, Services 3, Wall 3"
+Assets/Framework/Tests/Runtime/CardGalleryTests.Ar.cs,Assets/Framework/Card/Tests/PlayMode/CardGalleryTests.Ar.cs,Card,test,move,"most named types: Card 5, Wall 3, Services 1"
+Assets/Framework/Tests/Runtime/CardGalleryTests.Community.cs,Assets/Framework/Card/Tests/PlayMode/CardGalleryTests.Community.cs,Card,test,move,"most named types: Card 4, Services 3"
+Assets/Framework/Tests/Runtime/CardGalleryTests.Expandable.cs,Assets/Framework/Card/Tests/PlayMode/CardGalleryTests.Expandable.cs,Card,test,move,most named types: Card 8
+Assets/Framework/Tests/Runtime/CardGalleryTests.Media.cs,Assets/Framework/Card/Tests/PlayMode/CardGalleryTests.Media.cs,Card,test,move,"most named types: Card 8, Services 2"
+Assets/Framework/Tests/Runtime/CardGalleryTests.Meta.cs,Assets/Framework/Card/Tests/PlayMode/CardGalleryTests.Meta.cs,Card,test,move,"most named types: Card 1, Services 1"
+Assets/Framework/Tests/Runtime/CardGalleryTests.Play.cs,Assets/Framework/Card/Tests/PlayMode/CardGalleryTests.Play.cs,Card,test,move,"most named types: Card 15, Services 2, Wall 1"
+Assets/Framework/Tests/Runtime/CardGalleryTests.Stories.cs,Assets/Framework/Card/Tests/PlayMode/CardGalleryTests.Stories.cs,Card,test,move,"most named types: Card 9, Wall 2, Services 1"
+Assets/Framework/Tests/Runtime/CardGalleryTests.Visit.cs,Assets/Framework/Card/Tests/PlayMode/CardGalleryTests.Visit.cs,Card,test,move,"most named types: Card 7, Services 2, Wall 1"
+Assets/Framework/Tests/Runtime/CardGalleryTests.cs,Assets/Framework/Card/Tests/PlayMode/CardGalleryTests.cs,Card,test,move,"most named types: Card 14, Services 4, Wall 3"
+Assets/Framework/Tests/Runtime/CardLightSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/CardLightSceneTests.cs,Card,test,move,"most named types: Card 12, Services 2, Wall 2"
+Assets/Framework/Tests/Runtime/CardPreviewStageTests.cs,Assets/Framework/Card/Tests/PlayMode/CardPreviewStageTests.cs,Card,test,move,subject CardPreviewStage
+Assets/Framework/Tests/Runtime/CardSettingsGalleryTests.cs,Assets/Framework/Card/Tests/PlayMode/CardSettingsGalleryTests.cs,Card,test,move,subject CardSettings
+Assets/Framework/Tests/Runtime/CardStoryGalleryTests.cs,Assets/Framework/Card/Tests/PlayMode/CardStoryGalleryTests.cs,Card,test,move,"most named types: Card 27, Services 4"
+Assets/Framework/Tests/Runtime/CardStoryMediaGalleryTests.cs,Assets/Framework/Card/Tests/PlayMode/CardStoryMediaGalleryTests.cs,Card,test,move,"most named types: Card 20, Services 5"
+Assets/Framework/Tests/Runtime/CardTrackGalleryTests.cs,Assets/Framework/Card/Tests/PlayMode/CardTrackGalleryTests.cs,Card,test,move,"most named types: Card 5, Wall 3, Services 1"
+Assets/Framework/Tests/Runtime/CardVideoGalleryTests.cs,Assets/Framework/Card/Tests/PlayMode/CardVideoGalleryTests.cs,Card,test,move,"most named types: Card 15, Services 3, Wall 1"
+Assets/Framework/Tests/Runtime/HeroMeasureSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/HeroMeasureSceneTests.cs,Card,test,move,"most named types: Card 2, Wall 1"
+Assets/Framework/Tests/Runtime/ModelTurntableGalleryTests.cs,Assets/Framework/Card/Tests/PlayMode/ModelTurntableGalleryTests.cs,Card,test,move,"most named types: Card 5, Services 2"
+Assets/Framework/Tests/Runtime/PanoramaGalleryTests.cs,Assets/Framework/Card/Tests/PlayMode/PanoramaGalleryTests.cs,Card,test,move,"most named types: Card 7, Services 2"
+Assets/Framework/Tests/Runtime/PoiCardAudioSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardAudioSceneTests.cs,Card,test,move,"most named types: Card 16, Wall 3, Services 2"
+Assets/Framework/Tests/Runtime/PoiCardBrightPageSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardBrightPageSceneTests.cs,Card,test,move,"most named types: Card 9, Services 2, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardChromeMarksSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardChromeMarksSceneTests.cs,Card,test,move,"most named types: Card 7, Services 2, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardChromeSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardChromeSceneTests.cs,Card,test,move,"most named types: Card 3, Wall 2, Services 1"
+Assets/Framework/Tests/Runtime/PoiCardExpandableSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardExpandableSceneTests.cs,Card,test,move,"most named types: Card 21, Wall 3, Services 2"
+Assets/Framework/Tests/Runtime/PoiCardFullHeightSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardFullHeightSceneTests.cs,Card,test,move,"most named types: Card 3, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardFullViewSiblingsSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardFullViewSiblingsSceneTests.cs,Card,test,move,"most named types: Card 14, Services 5, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardHeroSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardHeroSceneTests.cs,Card,test,move,"most named types: Card 23, Services 6, Wall 2"
+Assets/Framework/Tests/Runtime/PoiCardLanguageSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardLanguageSceneTests.cs,Card,test,move,"most named types: Card 11, Wall 2, Services 1"
+Assets/Framework/Tests/Runtime/PoiCardLayoutSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardLayoutSceneTests.cs,Card,test,move,"most named types: Card 13, Services 1, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardLiveUpdateTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardLiveUpdateTests.cs,Card,test,move,"most named types: Card 23, Wall 3, Services 1"
+Assets/Framework/Tests/Runtime/PoiCardLocateFabSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardLocateFabSceneTests.cs,Card,test,move,"most named types: Card 16, Services 2, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardModel3DSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardModel3DSceneTests.cs,Card,test,move,"most named types: Card 7, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardNavBarSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardNavBarSceneTests.cs,Card,test,move,"most named types: Card 19, Wall 1, Services 1"
+Assets/Framework/Tests/Runtime/PoiCardNavSceneTests.Hotspot.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardNavSceneTests.Hotspot.cs,Card,test,move,"most named types: Card 5, Wall 2"
+Assets/Framework/Tests/Runtime/PoiCardNavSceneTests.OpenBlockAndBack.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardNavSceneTests.OpenBlockAndBack.cs,Card,test,move,"most named types: Card 6, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardNavSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardNavSceneTests.cs,Card,test,move,"most named types: Card 9, Services 4, Wall 2"
+Assets/Framework/Tests/Runtime/PoiCardPageChromeSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardPageChromeSceneTests.cs,Card,test,move,"most named types: Card 17, Services 3, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardPagesSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardPagesSceneTests.cs,Card,test,move,"most named types: Card 18, Services 4, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardPaintingSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardPaintingSceneTests.cs,Card,test,move,"most named types: Card 9, Wall 2, Services 1"
+Assets/Framework/Tests/Runtime/PoiCardPanoramaSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardPanoramaSceneTests.cs,Card,test,move,"most named types: Card 5, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardPlaceInArSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardPlaceInArSceneTests.cs,Card,test,move,"most named types: Card 16, Wall 6, Services 1"
+Assets/Framework/Tests/Runtime/PoiCardPortugueseTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardPortugueseTests.cs,Card,test,move,"most named types: Card 8, Services 1, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardPreviewWiringTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardPreviewWiringTests.cs,Card,test,move,"most named types: Card 3, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardRealAudioTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardRealAudioTests.cs,Card,test,move,"most named types: Card 7, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardRealVideoTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardRealVideoTests.cs,Card,test,move,"most named types: Card 7, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardSceneTests.About.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardSceneTests.About.cs,Card,test,move,"most named types: Card 9, Wall 2"
+Assets/Framework/Tests/Runtime/PoiCardSceneTests.Ar.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardSceneTests.Ar.cs,Card,test,move,"most named types: Card 3, Wall 2"
+Assets/Framework/Tests/Runtime/PoiCardSceneTests.Community.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardSceneTests.Community.cs,Card,test,move,"most named types: Card 2, Services 1, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardSceneTests.Media.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardSceneTests.Media.cs,Card,test,move,"most named types: Card 5, Services 1, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardSceneTests.Meta.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardSceneTests.Meta.cs,Card,test,move,most named types: Card 1
+Assets/Framework/Tests/Runtime/PoiCardSceneTests.Play.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardSceneTests.Play.cs,Card,test,move,"most named types: Card 7, Services 1, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardSceneTests.Stories.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardSceneTests.Stories.cs,Card,test,move,"most named types: Card 6, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardSceneTests.Visit.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardSceneTests.Visit.cs,Card,test,move,"most named types: Card 11, Wall 2, Services 1"
+Assets/Framework/Tests/Runtime/PoiCardSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardSceneTests.cs,Card,test,move,"most named types: Card 25, Services 7, Wall 2"
+Assets/Framework/Tests/Runtime/PoiCardSectionsSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardSectionsSceneTests.cs,Card,test,move,"most named types: Card 12, Services 3, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardSheetDragSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardSheetDragSceneTests.cs,Card,test,move,"most named types: Card 2, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardShowAfterReadingSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardShowAfterReadingSceneTests.cs,Card,test,move,"most named types: Card 11, Services 1, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardStorySceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardStorySceneTests.cs,Card,test,move,"most named types: Card 27, Services 5, Wall 2"
+Assets/Framework/Tests/Runtime/PoiCardTapZoomTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardTapZoomTests.cs,Card,test,move,"most named types: Card 10, Wall 3, Services 2"
+Assets/Framework/Tests/Runtime/PoiCardThemeSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardThemeSceneTests.cs,Card,test,move,"most named types: Card 7, Services 2, Wall 1"
+Assets/Framework/Tests/Runtime/PoiCardVideoSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/PoiCardVideoSceneTests.cs,Card,test,move,"most named types: Card 15, Services 1, Wall 1"
+Assets/Framework/Tests/Runtime/PreviewPixels.cs,Assets/Framework/Card/Tests/PlayMode/PreviewPixels.cs,Card,test,move,helper used by the card tests only
+Assets/Framework/Tests/Runtime/SectionSheetSceneTests.cs,Assets/Framework/Card/Tests/PlayMode/SectionSheetSceneTests.cs,Card,test,move,"most named types: Card 9, Services 5, Wall 1"
+Assets/Framework/Editor/DevFeatureBuildCheck.cs,Assets/Framework/AppShell/Editor/Build/DevFeatureBuildCheck.cs,AppShell,editor,move,the build checks (verdict 8 step 3: into AppShell/Editor)
+Assets/Framework/Editor/DevFeatureBuildGuard.cs,Assets/Framework/AppShell/Editor/Build/DevFeatureBuildGuard.cs,AppShell,editor,move,the build checks (verdict 8 step 3: into AppShell/Editor)
+Assets/Framework/Editor/POIEditorRigBuildCheck.cs,Assets/Framework/AppShell/Editor/Build/POIEditorRigBuildCheck.cs,AppShell,editor,move,the build checks (verdict 8 step 3: into AppShell/Editor)
+Assets/Framework/Editor/POIEditorRigSafetyCheck.cs,Assets/Framework/AppShell/Editor/Build/POIEditorRigSafetyCheck.cs,AppShell,editor,move,the build checks (verdict 8 step 3: into AppShell/Editor)
+Assets/Framework/Runtime/Core/StaticState.cs,Assets/Framework/AppShell/Runtime/StaticState.cs,AppShell,runtime,move,"names every owner of a mutable static (Wall, Find, Card, Services, a dev double): the composition root is its lowest owner"
+Assets/Framework/Tests/Editor/DevFeatureBuildGuardTests.cs,Assets/Framework/AppShell/Tests/EditMode/DevFeatureBuildGuardTests.cs,AppShell,test,move,subject DevFeatureBuildGuard
+Assets/Framework/Editor/AssemblyInfo.cs,Assets/Framework/PoiEditor/Editor/AssemblyInfo.cs,PoiEditor,editor,move,the Editor assembly (name kept) lives with the POI Editor shell; every other Editor/ joins it by .asmref
+Assets/Framework/Editor/POIEditor/AssetPaths/POIEditorToolWindow.AssetPaths.cs,Assets/Framework/PoiEditor/Editor/AssetPaths/POIEditorToolWindow.AssetPaths.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/ConfigData/POIEditorToolWindow.ConfigFileIO.cs,Assets/Framework/PoiEditor/Editor/ConfigData/POIEditorToolWindow.ConfigFileIO.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/ConfigData/POIEditorToolWindow.ConfigHistory.cs,Assets/Framework/PoiEditor/Editor/ConfigData/POIEditorToolWindow.ConfigHistory.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/ConfigData/POIEditorToolWindow.ConfigValidation.cs,Assets/Framework/PoiEditor/Editor/ConfigData/POIEditorToolWindow.ConfigValidation.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/BlockTemplates.cs,Assets/Framework/PoiEditor/Editor/DetailCard/BlockTemplates.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/CardGalleryOpener.cs,Assets/Framework/PoiEditor/Editor/DetailCard/CardGalleryOpener.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/NavigationWarningRule.cs,Assets/Framework/PoiEditor/Editor/DetailCard/NavigationWarningRule.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.BlockFieldDrawer.Assets.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.BlockFieldDrawer.Assets.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.BlockFieldDrawer.References.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.BlockFieldDrawer.References.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.BlockFieldDrawer.Values.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.BlockFieldDrawer.Values.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.BlockFieldDrawer.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.BlockFieldDrawer.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.BlockTemplates.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.BlockTemplates.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.CardComponents.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardComponents.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.CardDefaultMedia.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardDefaultMedia.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.CardGlossary.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardGlossary.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.CardLocate.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardLocate.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.CardLocateHelp.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardLocateHelp.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.CardNavigation.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardNavigation.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.CardNavigationBar.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardNavigationBar.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.CardNavigationBarHelp.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardNavigationBarHelp.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.CardNavigationHelp.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardNavigationHelp.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.CardNavigationPreview.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardNavigationPreview.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.CardSections.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardSections.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.CardSectionsHelp.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardSectionsHelp.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.CardTexts.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardTexts.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.DetailCard.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.DetailCard.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/DetailCard/POIEditorToolWindow.DetailCardHelp.cs,Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.DetailCardHelp.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/EditorPaths.cs,Assets/Framework/PoiEditor/Editor/EditorPaths.cs,PoiEditor,editor,move,the Editor assembly (name kept) lives with the POI Editor shell; every other Editor/ joins it by .asmref
+Assets/Framework/Editor/POIEditor/Shared/DefaultBadgeCategories.cs,Assets/Framework/PoiEditor/Editor/Kit/DefaultBadgeCategories.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/DefaultCategoryStyles.cs,Assets/Framework/PoiEditor/Editor/Kit/DefaultCategoryStyles.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/DefaultOutlineLevels.cs,Assets/Framework/PoiEditor/Editor/Kit/DefaultOutlineLevels.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/EditorAlertItem.cs,Assets/Framework/PoiEditor/Editor/Kit/EditorAlertItem.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/EditorNames.cs,Assets/Framework/PoiEditor/Editor/Kit/EditorNames.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/Icons/details.png,Assets/Framework/PoiEditor/Editor/Kit/Icons/details.png,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/Icons/info-icon.png,Assets/Framework/PoiEditor/Editor/Kit/Icons/info-icon.png,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/Icons/select.png,Assets/Framework/PoiEditor/Editor/Kit/Icons/select.png,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/IdentityDeleteGuard.cs,Assets/Framework/PoiEditor/Editor/Kit/IdentityDeleteGuard.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/KeywordListText.cs,Assets/Framework/PoiEditor/Editor/Kit/KeywordListText.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/LodAutoSuggest.cs,Assets/Framework/PoiEditor/Editor/Kit/LodAutoSuggest.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/POIEditorToolWindow.DeleteButton.cs,Assets/Framework/PoiEditor/Editor/Kit/POIEditorToolWindow.DeleteButton.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/POIEditorToolWindow.DomainTest.cs,Assets/Framework/PoiEditor/Editor/Kit/POIEditorToolWindow.DomainTest.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/POIEditorToolWindow.FieldRows.cs,Assets/Framework/PoiEditor/Editor/Kit/POIEditorToolWindow.FieldRows.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/POIEditorToolWindow.IconButton.cs,Assets/Framework/PoiEditor/Editor/Kit/POIEditorToolWindow.IconButton.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/POIEditorToolWindow.RowLayout.cs,Assets/Framework/PoiEditor/Editor/Kit/POIEditorToolWindow.RowLayout.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/POIEditorToolWindow.SymbolTable.cs,Assets/Framework/PoiEditor/Editor/Kit/POIEditorToolWindow.SymbolTable.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/TaxonomyRowKeys.cs,Assets/Framework/PoiEditor/Editor/Kit/TaxonomyRowKeys.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/LivePlayModeConfig/ILivePlayModeApplier.cs,Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/ILivePlayModeApplier.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/LivePlayModeConfig/LivePlayModeCardApplier.cs,Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/LivePlayModeCardApplier.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/LivePlayModeConfig/LivePlayModeConfigDispatcher.cs,Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/LivePlayModeConfigDispatcher.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/LivePlayModeConfig/LivePlayModeConfigPush.cs,Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/LivePlayModeConfigPush.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/LivePlayModeConfig/LivePlayModeDemoFieldApplier.cs,Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/LivePlayModeDemoFieldApplier.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/LivePlayModeConfig/LivePlayModeDisplacementApplier.cs,Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/LivePlayModeDisplacementApplier.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/LivePlayModeConfig/LivePlayModeDisplacementDemoApplier.cs,Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/LivePlayModeDisplacementDemoApplier.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/LivePlayModeConfig/LivePlayModeEffectsApplier.cs,Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/LivePlayModeEffectsApplier.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/LivePlayModeConfig/LivePlayModeLodApplier.cs,Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/LivePlayModeLodApplier.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/LivePlayModeConfig/LivePlayModeMarkerApplier.cs,Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/LivePlayModeMarkerApplier.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/LivePlayModeConfig/LivePlayModeOrientationApplier.cs,Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/LivePlayModeOrientationApplier.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/LivePlayModeConfig/LivePlayModePoiLevelApplier.cs,Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/LivePlayModePoiLevelApplier.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/LivePlayModeConfig/LivePlayModeSearchApplier.cs,Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/LivePlayModeSearchApplier.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/LivePlayModeConfig/LivePlayModeSearchDemoApplier.cs,Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/LivePlayModeSearchDemoApplier.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/LivePlayModeConfig/LivePlayModeZoomApplier.cs,Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/LivePlayModeZoomApplier.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/GlobalScene/EffectUsageSummary.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/EffectUsageSummary.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/LodEditorRules.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/LodEditorRules.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.DemoGridExclusivity.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.DemoGridExclusivity.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.Displacement.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.Displacement.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.DisplacementHelp.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.DisplacementHelp.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.Effects.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.Effects.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.EffectsHelp.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.EffectsHelp.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.EffectsTest.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.EffectsTest.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.GlobalScene.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.GlobalScene.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.HierarchyHelp.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.HierarchyHelp.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.LabelsAndFonts.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.LabelsAndFonts.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.LabelsAndFontsHelp.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.LabelsAndFontsHelp.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.LodZoom.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.LodZoom.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.LodZoomHelp.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.LodZoomHelp.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.MarkerDesign.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.MarkerDesign.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.MarkerDesignHelp.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.MarkerDesignHelp.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.Orientation.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.Orientation.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.SearchFilter.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.SearchFilter.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/GlobalScene/POIEditorToolWindow.SearchFilterHelp.cs,Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.SearchFilterHelp.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/MarkerSymbolTexturePostprocessor.cs,Assets/Framework/PoiEditor/Editor/MarkerSymbolTexturePostprocessor.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/POIEditorToolWindow.Constants.cs,Assets/Framework/PoiEditor/Editor/POIEditorToolWindow.Constants.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/POIEditorToolWindow.cs,Assets/Framework/PoiEditor/Editor/POIEditorToolWindow.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/POIEditor/SpecificMarker/CardStarters.cs,Assets/Framework/PoiEditor/Editor/Places/CardStarters.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/ElementEdits.cs,Assets/Framework/PoiEditor/Editor/Places/ElementEdits.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/FacingEditAdvice.cs,Assets/Framework/PoiEditor/Editor/Places/FacingEditAdvice.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/Icons/add-icon.png,Assets/Framework/PoiEditor/Editor/Places/Icons/add-icon.png,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/Icons/delete-icon.png,Assets/Framework/PoiEditor/Editor/Places/Icons/delete-icon.png,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/Icons/edit-icon.png,Assets/Framework/PoiEditor/Editor/Places/Icons/edit-icon.png,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/Icons/focus-icon.png,Assets/Framework/PoiEditor/Editor/Places/Icons/focus-icon.png,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/MarkerEditDetector.cs,Assets/Framework/PoiEditor/Editor/Places/MarkerEditDetector.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/POIEditorToolWindow.CardContent.cs,Assets/Framework/PoiEditor/Editor/Places/POIEditorToolWindow.CardContent.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/POIEditorToolWindow.CardStarter.cs,Assets/Framework/PoiEditor/Editor/Places/POIEditorToolWindow.CardStarter.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/POIEditorToolWindow.ComposedBlock.cs,Assets/Framework/PoiEditor/Editor/Places/POIEditorToolWindow.ComposedBlock.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/POIEditorToolWindow.ComposedBlockHelp.cs,Assets/Framework/PoiEditor/Editor/Places/POIEditorToolWindow.ComposedBlockHelp.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/POIEditorToolWindow.ElementPreview.cs,Assets/Framework/PoiEditor/Editor/Places/POIEditorToolWindow.ElementPreview.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/POIEditorToolWindow.ElementRowEditor.cs,Assets/Framework/PoiEditor/Editor/Places/POIEditorToolWindow.ElementRowEditor.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/POIEditorToolWindow.MarkerSceneEdit.cs,Assets/Framework/PoiEditor/Editor/Places/POIEditorToolWindow.MarkerSceneEdit.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/POIEditorToolWindow.PositionTabs.cs,Assets/Framework/PoiEditor/Editor/Places/POIEditorToolWindow.PositionTabs.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/POIEditorToolWindow.SpecificMarker.cs,Assets/Framework/PoiEditor/Editor/Places/POIEditorToolWindow.SpecificMarker.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/PoiFocusResolver.cs,Assets/Framework/PoiEditor/Editor/Places/PoiFocusResolver.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/PoiRenameKeys.cs,Assets/Framework/PoiEditor/Editor/Places/PoiRenameKeys.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/PoiRotationResolver.cs,Assets/Framework/PoiEditor/Editor/Places/PoiRotationResolver.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/SpecificMarker/ReferencePopupOptions.cs,Assets/Framework/PoiEditor/Editor/Places/ReferencePopupOptions.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/Popups/CardMediaDefaultPickerPopup.cs,Assets/Framework/PoiEditor/Editor/Popups/CardMediaDefaultPickerPopup.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/Popups/EditorDecision.cs,Assets/Framework/PoiEditor/Editor/Popups/EditorDecision.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/Popups/EditorNotice.cs,Assets/Framework/PoiEditor/Editor/Popups/EditorNotice.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/Popups/EditorPopup.cs,Assets/Framework/PoiEditor/Editor/Popups/EditorPopup.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/Popups/EntryDetailsPopup.cs,Assets/Framework/PoiEditor/Editor/Popups/EntryDetailsPopup.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/Popups/ExistingSymbolPickerPopup.cs,Assets/Framework/PoiEditor/Editor/Popups/ExistingSymbolPickerPopup.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/Popups/HelpInfoPopup.cs,Assets/Framework/PoiEditor/Editor/Popups/HelpInfoPopup.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/Popups/LevelLabelStylePopup.cs,Assets/Framework/PoiEditor/Editor/Popups/LevelLabelStylePopup.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/Popups/NamedOptionPickerPopup.cs,Assets/Framework/PoiEditor/Editor/Popups/NamedOptionPickerPopup.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/Shared/Popups/NoticePopup.cs,Assets/Framework/PoiEditor/Editor/Popups/NoticePopup.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3); tab folder renamed
+Assets/Framework/Editor/POIEditor/RigLifecycle/POIEditorToolWindow.RigLifecycle.cs,Assets/Framework/PoiEditor/Editor/RigLifecycle/POIEditorToolWindow.RigLifecycle.cs,PoiEditor,editor,move,the POI Editor window whole (verdict 8 step 3)
+Assets/Framework/Editor/TileStories.Editor.asmdef,Assets/Framework/PoiEditor/Editor/TileStories.Editor.asmdef,PoiEditor,editor,move,the Editor assembly (name kept) lives with the POI Editor shell; every other Editor/ joins it by .asmref
+Assets/Framework/Tests/Editor/BlockTemplateEditorTabTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/BlockTemplateEditorTabTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/Blocks/Elements/BlockTemplatesTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/BlockTemplatesTests.cs,PoiEditor,test,move,subject BlockTemplates
+Assets/Framework/Tests/Editor/CardLocateEditorTabTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/CardLocateEditorTabTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/CardSectionsEditorTabTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/CardSectionsEditorTabTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/CardStarterEditorTabTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/CardStarterEditorTabTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/CardStartersTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/CardStartersTests.cs,PoiEditor,test,move,subject CardStarters
+Assets/Framework/Tests/Editor/ConfigUndoGroupingTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/ConfigUndoGroupingTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/DefaultBadgeCategoriesTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/DefaultBadgeCategoriesTests.cs,PoiEditor,test,move,subject DefaultBadgeCategories
+Assets/Framework/Tests/Editor/DefaultCategoryStylesTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/DefaultCategoryStylesTests.cs,PoiEditor,test,move,subject DefaultCategoryStyles
+Assets/Framework/Tests/Editor/DefaultOutlineLevelsTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/DefaultOutlineLevelsTests.cs,PoiEditor,test,move,subject DefaultOutlineLevels
+Assets/Framework/Tests/Editor/DemoGridExclusivityTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/DemoGridExclusivityTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/DensityThresholdValidationTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/DensityThresholdValidationTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/DetailCardEditorTabTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/DetailCardEditorTabTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/DisplacementAuthoringRoundTripTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/DisplacementAuthoringRoundTripTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/DisplacementEditorTabTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/DisplacementEditorTabTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/DomainTestFoldoutTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/DomainTestFoldoutTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/DrawingNeverWritesTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/DrawingNeverWritesTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/EditorDecisionTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/EditorDecisionTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/EditorNoticeTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/EditorNoticeTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/EditorPopupTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/EditorPopupTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/EffectsAuthoringTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/EffectsAuthoringTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/EffectsUsageAndPreviewLayoutTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/EffectsUsageAndPreviewLayoutTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/Blocks/Elements/ElementEditsTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/ElementEditsTests.cs,PoiEditor,test,move,subject ElementEdits
+Assets/Framework/Tests/Editor/HierarchyDesignAuthoringTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/HierarchyDesignAuthoringTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/HierarchyLevelKeyValidationTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/HierarchyLevelKeyValidationTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/HierarchyLevelSizeRangeTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/HierarchyLevelSizeRangeTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/HierarchyPriorityAndPickerTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/HierarchyPriorityAndPickerTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/HierarchyTableClickTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/HierarchyTableClickTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/KeywordListFieldTypingTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/KeywordListFieldTypingTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/LabelsAndFontsAuthoringTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/LabelsAndFontsAuthoringTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/LivePlayModeConfigTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/LivePlayModeConfigTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/LiveSyncFieldMatrixTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/LiveSyncFieldMatrixTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/LodAuthoringRoundTripTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/LodAuthoringRoundTripTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/LodAutoSuggestTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/LodAutoSuggestTests.cs,PoiEditor,test,move,subject LodAutoSuggest
+Assets/Framework/Tests/Editor/LodZoomEditorTabTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/LodZoomEditorTabTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/LodZoomLiveSyncTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/LodZoomLiveSyncTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/MarkerDesignAuthoringTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/MarkerDesignAuthoringTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/MarkerDomainsHelpTextTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/MarkerDomainsHelpTextTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/MarkerLabelStyleWindowTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/MarkerLabelStyleWindowTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/MarkerSymbolTexturePostprocessorTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/MarkerSymbolTexturePostprocessorTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/MarkerTaxonomyReferenceValidationTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/MarkerTaxonomyReferenceValidationTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/MessagesNameRowsNotKeysTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/MessagesNameRowsNotKeysTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/NavigationBarEditorTabTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/NavigationBarEditorTabTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/NavigationWarningRuleTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/NavigationWarningRuleTests.cs,PoiEditor,test,move,subject NavigationWarningRule
+Assets/Framework/Tests/Editor/OrientationEditModePreviewTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/OrientationEditModePreviewTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/OrientationEditorRoundTripTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/OrientationEditorRoundTripTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/POIEditorAddButtonRowRenderTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/POIEditorAddButtonRowRenderTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/POIEditorAddPoiTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/POIEditorAddPoiTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/POIEditorColorGroupRenderTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/POIEditorColorGroupRenderTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/POIEditorCoordinateRowRenderTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/POIEditorCoordinateRowRenderTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/POIEditorPopupEditTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/POIEditorPopupEditTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/POIEditorTableLayoutTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/POIEditorTableLayoutTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/POIEditorToolWriteBackTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/POIEditorToolWriteBackTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/POIEditorVisualHierarchyTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/POIEditorVisualHierarchyTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/POIEditorWindowChromeTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/POIEditorWindowChromeTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/PoiFacingLockAndSyncTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/PoiFacingLockAndSyncTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/PoiFacingModesAndLifecycleTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/PoiFacingModesAndLifecycleTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/PoiFocusResolverTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/PoiFocusResolverTests.cs,PoiEditor,test,move,subject PoiFocusResolver
+Assets/Framework/Tests/Editor/PoiReferencePopupTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/PoiReferencePopupTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/PoiRotationResolverTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/PoiRotationResolverTests.cs,PoiEditor,test,move,subject PoiRotationResolver
+Assets/Framework/Tests/Editor/PositionTabsTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/PositionTabsTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/SearchFilterEditorTabTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/SearchFilterEditorTabTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/StoryEditorTabTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/StoryEditorTabTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/TaxonomyRowIdentityTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/TaxonomyRowIdentityTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Tests/Editor/TaxonomyTableClickTests.cs,Assets/Framework/PoiEditor/Tests/EditMode/TaxonomyTableClickTests.cs,PoiEditor,test,move,subject: the POI Editor window
+Assets/Framework/Runtime/DevTools/ManualArWall.cs,Assets/Framework/DevTools/ManualArWall.cs,DevTools,dev,move,shared dev doubles and demo-grid maths used by several domains' Dev/ (verdict 5: DevTools/)
+Assets/Framework/Runtime/DevTools/ManualAudioOutput.cs,Assets/Framework/DevTools/ManualAudioOutput.cs,DevTools,dev,move,shared dev doubles and demo-grid maths used by several domains' Dev/ (verdict 5: DevTools/)
+Assets/Framework/Runtime/DevTools/DevCameraInput.cs,Assets/Framework/DevTools/NamedByRuntime/DevCameraInput.cs,DevTools,dev,move,dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; shared dev doubles and demo-grid maths used by several domains' Dev/ (verdict 5: DevTools/)
+Assets/Framework/Runtime/DevTools/DevPreviewCameraDolly.cs,Assets/Framework/DevTools/NamedByRuntime/DevPreviewCameraDolly.cs,DevTools,dev,move,dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; shared dev doubles and demo-grid maths used by several domains' Dev/ (verdict 5: DevTools/)
+Assets/Framework/Runtime/DevTools/DevPreviewGridLayout.cs,Assets/Framework/DevTools/NamedByRuntime/DevPreviewGridLayout.cs,DevTools,dev,move,dev code the runtime still names (allow-listed edge): stays in the TileStories assembly through NamedByRuntime/'s .asmref until M0c's dev hook; shared dev doubles and demo-grid maths used by several domains' Dev/ (verdict 5: DevTools/)
+Assets/Framework/Tests/Editor/Blocks/CardStringTableChecks.cs,Assets/Framework/TestKit/EditMode/CardStringTableChecks.cs,TestKit,test,move,"shared check: used by Services, Card, Live and LivingRoom tests"
+Assets/Framework/Tests/Editor/FixedFrameForTheRunTests.cs,Assets/Framework/TestKit/EditMode/FixedFrameForTheRunTests.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/FixtureTimes.cs,Assets/Framework/TestKit/EditMode/FixtureTimes.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/FixtureTimesTests.cs,Assets/Framework/TestKit/EditMode/FixtureTimesTests.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/Blocks/Elements/PaintingStory.cs,Assets/Framework/TestKit/EditMode/PaintingStory.cs,TestKit,test,move,shared fixture: used by Card and PoiEditor tests
+Assets/Framework/Tests/Editor/PlayModeEntryRuleTests.cs,Assets/Framework/TestKit/EditMode/PlayModeEntryRuleTests.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/PoiEditorWindowHost.cs,Assets/Framework/TestKit/EditMode/PoiEditorWindowHost.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/PoiEditorWindowHostTests.cs,Assets/Framework/TestKit/EditMode/PoiEditorWindowHostTests.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/RedesignQuarantine.cs,Assets/Framework/TestKit/EditMode/RedesignQuarantine.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/Blocks/ReferenceCardTests.cs,Assets/Framework/TestKit/EditMode/ReferenceCardTests.cs,TestKit,test,move,subject: the ReferenceCard fixture (TestKit)
+Assets/Framework/Tests/Editor/ShippedWall.cs,Assets/Framework/TestKit/EditMode/ShippedWall.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/StaticStateGuardTests.cs,Assets/Framework/TestKit/EditMode/StaticStateGuardTests.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/StaticStateResetTests.cs,Assets/Framework/TestKit/EditMode/StaticStateResetTests.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/TestDialogGuard.cs,Assets/Framework/TestKit/EditMode/TestDialogGuard.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/TestEvidenceRuleTests.cs,Assets/Framework/TestKit/EditMode/TestEvidenceRuleTests.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/TestRunBoundary.cs,Assets/Framework/TestKit/EditMode/TestRunBoundary.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/TestRunRecorderHooks.cs,Assets/Framework/TestKit/EditMode/TestRunRecorderHooks.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/TestRunReport.cs,Assets/Framework/TestKit/EditMode/TestRunReport.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/TestRunReportTests.cs,Assets/Framework/TestKit/EditMode/TestRunReportTests.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/Blocks/TextChecks.cs,Assets/Framework/TestKit/EditMode/TextChecks.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/Blocks/TextChecksTests.cs,Assets/Framework/TestKit/EditMode/TextChecksTests.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/TileStories.Editor.Tests.asmdef,Assets/Framework/TestKit/EditMode/TileStories.Editor.Tests.asmdef,TestKit,test,move,the EditMode test assembly (name kept)
+Assets/Framework/Tests/Editor/UI/UiRenderTargetGuardTests.cs,Assets/Framework/TestKit/EditMode/UiRenderTargetGuardTests.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Editor/VisitorStateIsolationTests.cs,Assets/Framework/TestKit/EditMode/VisitorStateIsolationTests.cs,TestKit,test,move,shared fixture or architecture guard
+Assets/Framework/Tests/Runtime/BackgroundSafeInput.cs,Assets/Framework/TestKit/PlayMode/BackgroundSafeInput.cs,TestKit,test,move,shared fixture
+Assets/Framework/Tests/Runtime/CardTestInput.cs,Assets/Framework/TestKit/PlayMode/CardTestInput.cs,TestKit,test,move,shared fixture
+Assets/Framework/Tests/Runtime/FixedFrameForTheRun.cs,Assets/Framework/TestKit/PlayMode/FixedFrameForTheRun.cs,TestKit,test,move,shared fixture
+Assets/Framework/Tests/Runtime/IsolatedVisitorState.cs,Assets/Framework/TestKit/PlayMode/IsolatedVisitorState.cs,TestKit,test,move,shared fixture
+Assets/Framework/Tests/Runtime/LayoutStruggleGuard.cs,Assets/Framework/TestKit/PlayMode/LayoutStruggleGuard.cs,TestKit,test,move,shared fixture
+Assets/Framework/Tests/Runtime/LayoutStruggleGuardTests.cs,Assets/Framework/TestKit/PlayMode/LayoutStruggleGuardTests.cs,TestKit,test,move,shared fixture
+Assets/Framework/Tests/Runtime/ReferenceCard.cs,Assets/Framework/TestKit/PlayMode/ReferenceCard.cs,TestKit,test,move,shared fixture
+Assets/Framework/Tests/Runtime/SearchSceneFixture.cs,Assets/Framework/TestKit/PlayMode/SearchSceneFixture.cs,TestKit,test,move,shared fixture
+Assets/Framework/Tests/Runtime/TestEvidence.cs,Assets/Framework/TestKit/PlayMode/TestEvidence.cs,TestKit,test,move,shared fixture
+Assets/Framework/Tests/Runtime/TestEvidenceTests.cs,Assets/Framework/TestKit/PlayMode/TestEvidenceTests.cs,TestKit,test,move,shared fixture
+Assets/Framework/Tests/Runtime/TestPaths.cs,Assets/Framework/TestKit/PlayMode/TestPaths.cs,TestKit,test,move,shared fixture
+Assets/Framework/Tests/Runtime/TestRunRecorder.cs,Assets/Framework/TestKit/PlayMode/TestRunRecorder.cs,TestKit,test,move,shared fixture
+Assets/Framework/Tests/Runtime/TileStories.Tests.asmdef,Assets/Framework/TestKit/PlayMode/TileStories.Tests.asmdef,TestKit,test,move,the PlayMode test assembly (name kept)
+Assets/Apps/LivingRoom/LivingRoomScene.unity,,LivingRoom,asset,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/MarkerAssets/Resources/MarkerSymbols/Wall_IconLibrary.asset,,LivingRoom,asset,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/MarkerAssets/Resources/MarkerSymbols/living_room_FontLibrary.asset,,LivingRoom,asset,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/MarkerAssets/Resources/MarkerSymbols/living_room_IconLibrary.asset,,LivingRoom,asset,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/MarkerAssets/Resources/MarkerSymbols/test_wall_IconLibrary.asset,,LivingRoom,asset,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/Resources/LivingRoom/LivingRoomCardStrings.asset,,LivingRoom,asset,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/Scripts/FamiliarObjects.cs,,LivingRoom,runtime,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/Scripts/LivingRoomBlocks.cs,,LivingRoom,runtime,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/Scripts/LivingRoomCardTexts.cs,,LivingRoom,runtime,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss,,LivingRoom,asset,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparisonBlock.cs,,LivingRoom,runtime,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparisonBlockView.cs,,LivingRoom,runtime,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparisonRule.cs,,LivingRoom,runtime,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/Scripts/TileStories.LivingRoom.asmdef,,LivingRoom,runtime,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/Tests/EditMode/LivingRoomBlocksTests.cs,,LivingRoom,test,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/Tests/EditMode/TileStories.LivingRoom.Editor.Tests.asmdef,,LivingRoom,test,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/Tests/PlayMode/LivingRoomCardSceneTests.cs,,LivingRoom,test,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/Tests/PlayMode/LivingRoomFixedFrameForTheRun.cs,,LivingRoom,test,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/Tests/PlayMode/SizeComparisonGalleryTests.cs,,LivingRoom,test,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
+Assets/Apps/LivingRoom/Tests/PlayMode/TileStories.LivingRoom.Tests.asmdef,,LivingRoom,test,stay,stay: the wall plugs in the LivingRoom way (verdict 4)
