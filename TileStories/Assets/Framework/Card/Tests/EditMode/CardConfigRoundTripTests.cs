@@ -7,6 +7,9 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using TileStories.Tests;
+using TileStories.Card;
+using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {

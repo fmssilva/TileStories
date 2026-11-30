@@ -349,3 +349,10 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - Gates: EditMode 2232 (2229 pass, 3 skipped, 0 fail, 3.3 min); CORE PlayMode 179 (175 pass, 4 skipped, 9.5 min); FULL PlayMode 1153 names identical to M0's, 923 pass + 9 red, 51 min. The 9 reds: About.uss ring urls were relative and broke when the sheet moved; now absolute `/Assets/Framework/Wall/Runtime/Markers/World/Rings/`; the 9 reran green (plus their fixture, 20 pass, 2 skipped).
 - The merge: `git checkout master` with Unity open restored the old tree and CRLF noise in 5 test files blocked the fast-forward. Fixed with checkout -f to the branch + `git branch -f master`; ___oliv.md kept; Unity compiles clean. New rule (memory + __AI_Architect.md): with Unity open, never checkout another branch; fast-forward with `git push . HEAD:master`.
 - Next: M0c on unity/m0c-assemblies.
+
+## The M2 Services kit (30 Nov, night)
+- `_6.8_M2_Services_Kit/`, made with no Unity: 12 rule types, 3 Services records, 3 Data files, 71 NUnit tests (97 of 122 Lab Node checks), compiled with Unity's csc, 71/71 green, 81 mutations each red.
+- Its 6 questions are decided as recommended; see its README. In short: ScopeCell replaces LangCell (M1 brief updated); one consent covers metrics and crash reports; `[Scoped(kind)]` on Data fields; MediaRecord in Services; the phone's font scale maps to the nearest step (added to Thursday's checklist); wall.json v3 `langs`.
+- Left out: media and effects (the next kit), the screens, offline.
+- test14f updated for the 1650 plan's proposal (8c29a8d).
+- M1 brief: the device step runs first, so the Thursday .apk is ready on Wednesday at 20:00; Addressables is added.
