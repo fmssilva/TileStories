@@ -92,15 +92,15 @@ Acceptance gate: **zero failed tests in both suites**. Never use a fixed pass co
 failures does not.
 
 **Which tests, when (three tiers).** RUN TIMES (replaced after a run when a number moved > ~10 %): BLOCK's EditMode half ~3.0 min (2207 tests, without
-the Live assembly); full EditMode ~3.9 min (2232 tests); CardSmoke ~1.3 min (22 tests); CORE ~12.2 min (PlayMode 175 tests 12.0 min + EditMode 120 tests
-14 s); FULL PlayMode ~76 min (1155 tests); per-fixture times in `TestEvidence/Harness/fixture_times.csv` (`TestRunRecorder` writes it after every run).
+the Live assembly); full EditMode ~3.3 min (2232 tests); CardSmoke ~1.3 min (22 tests); CORE ~9.7 min (PlayMode 179 tests 9.5 min + EditMode 120 tests
+12 s); FULL PlayMode ~51 min (1153 tests); per-fixture times in `TestEvidence/Harness/fixture_times.csv` (`TestRunRecorder` writes it after every run).
 
 - **BLOCK -- every block, after each change:** compile, the EditMode half, then the PlayMode fixtures of the changed code
   (the feature's own + every fixture that greps for the changed type, method or config key), named one by one in `test_names`;
   a few minutes. A block closes on this tier unless its TEST PLAN says CORE or FULL.
   - **The EditMode half** is the suite without the Live assembly: `assembly_names: ["TileStories.Editor.Tests",
     "TileStories.LivingRoom.Editor.Tests"]`. The fixtures that enter Play Mode (10-45 s each: the Editor -> running card push) live in
-    `Tests/Editor/Live` (`TileStories.Editor.Tests.Live`; `PlayModeEntryRuleTests` keeps them there and only them). A block that touches
+    `Card/Tests/Live` (`TileStories.Editor.Tests.Live`; `PlayModeEntryRuleTests` keeps them there and only them). A block that touches
     an Editor row's live push or live-sync code runs the full EditMode suite instead.
   - **In a review phase** (a domain's look reworked block after block) BLOCK's PlayMode half is the changed component's selection
     (`proj_guides/_Test_Suite_2.md` 3.2, kept current there: its fixtures in one `test_names` run, its gallery cases in one
@@ -128,7 +128,7 @@ the Live assembly); full EditMode ~3.9 min (2232 tests); CardSmoke ~1.3 min (22 
 - **The redesign quarantine** (`_6.0` section 9): a test that guards what the plan redesigns -- the card's looks before the global
   tokens G1-G43, the Cards container look, a navigation element kept only until its rebuild -- carries
   `[Ignore("redesign: <what it measures>; <the block that revisits it>")]` and is never fixed: that block rewrites or deletes it.
-  The one list and its count: `RedesignQuarantine` (`Framework/Tests/Editor/RedesignQuarantine.cs`, 53 test methods), held to the
+  The one list and its count: `RedesignQuarantine` (`Framework/TestKit/EditMode/RedesignQuarantine.cs`, 53 test methods), held to the
   attributes by `RedesignQuarantineTests`. A test of a stable contract (data, rules, flows, the Editor's save and undo, tracking)
   never enters it, and no content is edited to make a test pass.
 
@@ -281,7 +281,7 @@ application is a broken test, not a flaky one.
   In every case the developer never touches Unity itself during a run (no Play, no edits, no saves).
 - **Pixel and layout assertions never depend on the Editor's window sizes.** Every PlayMode run lays out in ONE frame: 390 x 844,
   the PanelSettings reference resolution (a phone in portrait), pinned for the whole run by an assembly-wide NUnit `[SetUpFixture]`
-  (`Tests/Runtime/FixedFrameForTheRun.cs`, and `LivingRoomFixedFrameForTheRun.cs` for the app's PlayMode assembly -- a SetUpFixture
+  (`TestKit/PlayMode/FixedFrameForTheRun.cs`, and `LivingRoomFixedFrameForTheRun.cs` for the app's PlayMode assembly -- a SetUpFixture
   only covers its own assembly, so a new PlayMode test assembly adds its own). Fixtures do not pin it again. The pin selects a
   fixed-resolution Game view size (`CardTestInput.FixedGameViewSize`; a RenderTexture panel would break `PixelAt`, which reads the
   real Game view). A test whose subject is built for the Editor's desktop view (a dev-only demo on its Editor stage) says so and
@@ -318,7 +318,7 @@ Every picture a test or a capture saves (a Game-view render, a gallery entry, a 
 `TileStories/TestEvidence/<domain>/`, next to `Assets/`, git-ignored -- never inside `Assets/`, where Unity would import hundreds of
 generated PNGs and git would track them.
 
-- A test asks `TileStories.Tests.TestEvidence.PathFor(domain, fileName)` (`Framework/Tests/Runtime/TestEvidence.cs`, public: the app's test
+- A test asks `TileStories.Tests.TestEvidence.PathFor(domain, fileName)` (`Framework/TestKit/PlayMode/TestEvidence.cs`, public: the app's test
   assemblies use it too). Never `Path.Combine(Application.dataPath, "Screenshots")` -- `TestEvidenceRuleTests` fails on it.
 - An agent's own captures (the `execute_code` window capture, `manage_camera screenshot`) write to `TestEvidence/<domain>/` as well; the
   domain is the tested area (`Card`, `Search`, `Editor`, `Displacement`, `Lod`, `Effects`, `MarkerGallery`).
@@ -480,7 +480,7 @@ combinatorial variants worth grid-testing. A single-fixed-state element gets one
 manual Play Mode check — building gallery machinery for it is the over-engineering
 `20-code-quality.md` already warns against.
 
-**Shared conventions across all Phase A scenes**: live under `Assets/Dev/<Domain>Gallery/`;
+**Shared conventions across all Phase A scenes**: live under their domain's `Dev/` (`Assets/Framework/<Domain>/Dev/<Name>Gallery/`);
 reuse the same backdrop photo asset across every uGUI gallery scene rather than
 re-supplying one per domain; use the same data-struct-driven entry-list pattern
 (one list of plain data, consumed by both the visual harness and the automated

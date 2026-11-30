@@ -6,7 +6,8 @@
         "TileStories",
         "TileStories.Editor",
         "TileStories.Editor.Tests",
-        "TileStories.LivingRoom"
+        "TileStories.LivingRoom",
+        "TileStories.Services"
     ],
     "includePlatforms": [
         "Editor"

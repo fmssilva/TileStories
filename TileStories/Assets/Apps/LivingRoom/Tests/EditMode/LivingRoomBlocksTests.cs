@@ -139,7 +139,7 @@ namespace TileStories.LivingRoom.Tests
 
             // - the source of the framework's shipped code (runtime + Editor): no name of the app's code
             int scanned = 0;
-            foreach (string folder in new[] { FrameworkPaths.Runtime, EditorPaths.Root })
+            foreach (string folder in FrameworkPaths.RuntimeRoots.Concat(EditorPaths.EditorRoots))
                 foreach (string file in Directory.GetFiles(folder, "*.cs", SearchOption.AllDirectories))
                 {
                     scanned++;

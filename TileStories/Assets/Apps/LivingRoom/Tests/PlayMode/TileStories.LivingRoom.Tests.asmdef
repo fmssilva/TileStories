@@ -10,7 +10,9 @@
         "TileStories.Tests.Runtime",
         "nunit",
         "UnityEngine.UI",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "TileStories.Services",
+        "TileStories.DevTools"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

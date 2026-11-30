@@ -261,7 +261,7 @@ Never dropped: the regression of a real past bug, the contract guards (tokens, f
 - F3: the Ribeira Palace holds every registered kind (37 blocks, block_20..38 new, real content from `PACO_RIBEIRA_text.md`, developer
   accepted; stand-ins named in `_3.3` TODOs) save `nav_contents` (kept for its rebuild; `ReferenceCard.KeptOffTheGoldenCard`); block_15
   Show After Reading; block_6 (fun_fact) moved up so About is one section at the default order. `ReferenceCard`
-  (`Tests/Runtime/ReferenceCard.cs`: Golden, BlockOf(kind[, look]), SecondCard, Edge.*) + `ReferenceCardTests` (6). "Exactly once" holds
+  (`TestKit/PlayMode/ReferenceCard.cs`: Golden, BlockOf(kind[, look]), SecondCard, Edge.*) + `ReferenceCardTests` (6). "Exactly once" holds
   per kind + look, not per kind: block_14 / 15 / 16 are three knowledge_check looks. No test names a Ribeira block key now (the 4 sites:
   StoryKey x3, PaintingStory's header / gallery). The tests that knew a number of the 18-block card read it from the card now (BrightPage's
   spot, Painting's scroll order, Collect's total, Sections' Reveal start and body set, CardNavModel's interleaved About built in its test).

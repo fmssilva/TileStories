@@ -1,0 +1,21 @@
+{
+    "name": "TileStories.Editor",
+    "rootNamespace": "TileStories.Editor",
+    "references": [
+        "GUID:9684a9acb0ad15443a3df046d245f1cb",
+        "Unity.TextMeshPro",
+        "TileStories.Services",
+        "TileStories.DevTools"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

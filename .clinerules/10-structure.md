@@ -34,9 +34,10 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
 
 ### 1.2 Editor code is physically separated from Runtime code
 
-- `Assets/Framework/Runtime/` is shipped in the build.
-- `Assets/Framework/Editor/` only runs in the Unity Editor.
-- Assembly Definition files enforce this split.
+- Each domain folder (`Assets/Framework/<Domain>/`) splits the same way: `Runtime/` is shipped in the build; `Editor/` only runs
+  in the Unity Editor (fed into `TileStories.Editor` by `.asmref`; the POI Editor's own home is `PoiEditor/Editor/`); `Tests/` and
+  `Dev/` never ship (`Dev/` joins `TileStories.DevTools`, compiled only in the Editor and development builds).
+- Assembly Definition files enforce this split. A folder joins an assembly through the nearest `.asmdef` or `.asmref` above it.
 - Runtime code must never reference Editor code.
 - If runtime code needs editor-only behavior, move that logic into the Editor
   assembly instead of adding a runtime dependency.
@@ -53,37 +54,45 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
 
 - Group files by what they do, not by generic technical buckets.
 - Do not create catch-all utility files that accumulate unrelated methods.
-- Test folders live alongside the code they test inside `Framework/Tests/`.
+- Each domain has the same shape (`verdict_structure.md` section 3): `Runtime/` with `Data/` (config records), `Rules/` (pure C#)
+  and one folder per feature, holding its `Screen/` and `World/` views; `Editor/`; `Tests/EditMode`, `Tests/PlayMode` (and `Live/`
+  only where an Editor row pushes into Play Mode); `Dev/` (Phase A galleries, demo spawners).
+- Tests live with the domain they test (`<Domain>/Tests/`); fixtures two or more domains share, the test asmdefs and the
+  architecture guards live in `Framework/TestKit/`.
+- Dev code that the runtime or the build scene still names sits in its domain's `Dev/NamedByRuntime/` (an `.asmref` back to
+  `TileStories`) until M0c's dev hook cuts the edge.
 
 ### 1.5 The UI system boundary is spatial
 
-- World-space, physically anchored to the AR wall -> uGUI World-Space Canvas.
-  In practice this is `Runtime/UI/World/` (the markers) and nothing else.
-- Everything screen-space -> UI Toolkit (`UIDocument` + `.uxml` + `.uss`): `Runtime/UI/Screen/`.
-- UI Toolkit that must draw on ANY panel, screen or world -> `Runtime/UI/Blocks/` (the block views) and `Runtime/UI/Components/`;
-  they never name the card's sheet or host (`UiRenderTargetGuardTests`).
-- `Runtime/UI/Theme/` and `Runtime/UI/Shared/` serve both systems.
+- World-space, physically anchored to the AR wall -> uGUI World-Space Canvas: a feature's `World/` folder. In practice this is
+  `Wall/Runtime/Markers/World/` (the markers) and nothing else.
+- Everything screen-space -> UI Toolkit (`UIDocument` + `.uxml` + `.uss`): a feature's `Screen/` folder (`Card/Runtime/Sheet/Screen/`,
+  `Find/Runtime/Screen/`, `Wall/Runtime/Zoom/Screen/` ...).
+- UI Toolkit that must draw on ANY panel, screen or world -> `Card/Runtime/Blocks/` (the block families) and
+  `Card/Runtime/Elements/`; they never name the card's sheet or host (`UiRenderTargetGuardTests`).
+- `Services/Runtime/Ui/Theme/` and `Services/Runtime/Ui/Shared/` serve both systems.
 
 ### 1.6 Asset paths and static state each have one home
 
 - A tool, harness or test names a project folder or asset only through a path table, so moving a folder changes the table, not
-  its callers: `FrameworkPaths` (`Runtime/Core`: the Framework's folders and assets, the Phase A galleries, the roots of the walls),
-  `EditorPaths` (`Editor/`: the Editor's folders and icons, the POI Editor's default wall), `TestPaths` (`Tests/Runtime`: the tests'
-  folders and the wall they stand on). `Resources.Load` paths are relative to a Resources folder and stay out of the tables; a
+  its callers: `FrameworkPaths` (`Services/Runtime/Paths`: the domains' roots, `RuntimeRoots` (every folder of the runtime's code),
+  the Framework's folders and assets, the Phase A galleries, the roots of the walls), `EditorPaths` (`PoiEditor/Editor`: the Editor
+  assembly's folders (`EditorRoots`) and icons, the POI Editor's default wall), `TestPaths` (`TestKit/PlayMode`: the tests' folders
+  and the wall they stand on). `Resources.Load` paths are relative to a Resources folder and stay out of the tables; a
   pure rule's input that only looks like a path (a planted sample, a made-up file) is data, not a location.
 - A source-scanning guard asserts it scanned more than zero files, so a moved or emptied folder cannot make it pass.
-- Every mutable runtime static is reset by `StaticState.ResetAll()` (`Runtime/Core/StaticState.cs`, each owner's own reset) or
+- Every mutable runtime static is reset by `StaticState.ResetAll()` (`AppShell/Runtime/StaticState.cs`, each owner's own reset) or
   allow-listed with its reason in `StaticStateGuardTests`; the scan fails on a new one with neither.
 
 ## 2. How to read this structure
 
 - The key boundary is `Framework/` versus `Apps/`: Framework never knows about a
   specific wall.
-- The second key boundary is `Framework/Runtime/` versus `Framework/Editor/`:
-  runtime ships to devices, editor code does not.
-- Several folders exist but are still empty: they are deliberate scaffolds for
-  later stages, marked `[EMPTY SCAFFOLD]` in the tree. An empty folder is not a
-  bug and must not be deleted.
+- The second key boundary is a domain's `Runtime/` versus its `Editor/`, `Tests/` and `Dev/`:
+  runtime ships to devices, the others do not.
+- The Framework holds one folder per domain, in rank order (Services, Wall, Find, Card, AppShell), plus `PoiEditor/`,
+  `DevTools/` and `TestKit/`. A domain folder is created when its first file is; the wall folders marked `[EMPTY SCAFFOLD]`
+  in the tree are kept.
 
 ## 3. Stage-by-stage construction sequence
 
@@ -102,13 +111,17 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
 - `Assets/StreamingAssets/LivingRoom/config.json` is the runtime-readable copy of
   `Assets/Apps/LivingRoom/config.json`. The POI Editor writes the first and
   copies to the second.
-- `Assets/Dev/` is intentional development infrastructure, not garbage. It holds
-  the Phase A isolated gallery scenes (`40-testing.md` section 4.4).
-- Assemblies: `TileStories` (runtime), `TileStories.LookKit` (the Look Kit: references nothing of the project, the runtime references it),
-  `TileStories.Editor`, `TileStories.Tests.Runtime` (PlayMode), `TileStories.Editor.Tests` (EditMode).
+- Each domain's `Dev/` is intentional development infrastructure, not garbage. It holds the Phase A isolated gallery scenes
+  (`40-testing.md` section 4.4: `Card/Dev/CardGallery`, `Card/Dev/CardNavGallery`, `Wall/Dev/MarkerGallery`, `ClusterGallery`,
+  `OrientationGallery`); none is in the build list.
+- Assemblies: `TileStories` (runtime: its asmdef in `Wall/Runtime/`, joined by Find, Card, AppShell, `Services/Runtime/Ui` and
+  `Services/Runtime/Words` through `.asmref`), `TileStories.Services` (references nothing of the project), `TileStories.LookKit` (the
+  Look Kit: references nothing of the project, the runtime references it), `TileStories.DevTools` (`UNITY_EDITOR || DEVELOPMENT_BUILD`
+  only), `TileStories.Editor`, `TileStories.Tests.Runtime` (PlayMode), `TileStories.Editor.Tests` (EditMode),
+  `TileStories.Editor.Tests.Live` (`Card/Tests/Live`).
 - `TileStories/TestEvidence/<domain>/` (next to `Assets/`, never inside it, git-ignored) holds every render the test suites and the
   agent's captures write: generated evidence PNGs, not authored content. Tests get the path from `TileStories.Tests.TestEvidence.PathFor`
-  (`Framework/Tests/Runtime/TestEvidence.cs`); `TestEvidenceRuleTests` fails if a test builds a path inside Assets/ again.
+  (`Framework/TestKit/PlayMode/TestEvidence.cs`); `TestEvidenceRuleTests` fails if a test builds a path inside Assets/ again.
 - An aborted test run can leave `Assets/InitTestScene<guid>.unity` files (Unity Test Framework leftovers, git-ignored): delete them;
   `TestEvidenceRuleTests` fails while one sits in Assets/.
 
@@ -167,985 +180,1123 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
     - Mural/  [EMPTY SCAFFOLD]  -- flat outdoor wildlife mural, third test wall
     - Panorama/  [EMPTY SCAFFOLD]  -- U-shaped indoor tile panorama
     - TestWall/  [EMPTY SCAFFOLD]  -- throwaway wall for editor experiments
-  - Dev/  -- Phase A isolated harness scenes; excluded from Build Settings
-    - CardGallery/
-    - CardNavGallery/
-      - CardNavGalleryScene.unity  -- Phase A of the navigation elements: the card gallery scene's camera + UIDocument + CardGalleryHarness (stepsBlockEntries off, the same blockStyles) +
-      - CardGalleryScene.unity  -- CardGalleryTests load it; the harness carries the same blockStyles list as the wall's PoiCardHost
-    - MarkerGallery/
-      - MarkerGalleryScene.unity  -- grid of every marker visual variant, no AR, no config
-      - Backdrops/
-        - backdrop.png  -- the ONE shared backdrop every uGUI gallery scene reuses
-      - Screenshots/
-        - marker_gallery_phase3.png  -- captured Tier 1 vision-pass reference
-    - ClusterGallery/
-      - ClusterGalleryScene.unity  -- grid of cluster-aggregate variants
-    - OrientationGallery/
-      - OrientationGalleryScene.unity  -- rotatable camera rig (orbit/pitch/roll) for hand-testing every Vertical Alignment / Facing Options combination live; drives
-    - PoiEditorLayout/  [EMPTY SCAFFOLD]  -- saved POI Editor window layouts
-  - Framework/
-    - Runtime/  -- ships to device
-      - TileStories.asmdef  -- runtime assembly; refs Unity.InputSystem, Immersal.Core, Unity.TextMeshPro
-      - AssemblyInfo.cs  -- InternalsVisibleTo so test assemblies can reach internals
-      - Core/  -- config model, loading, and the session that boots a wall
-        - WallConfigData.cs  -- the whole config.json object model: WallConfigData, POIData, PositionData, taxonomy entries
-        - SelectFilterSearchSettings.cs  -- SearchSettings, FilterSettings, ResultsSettings, MinimapSettings, VoiceSettings, each field's limits; SelectFilterSearchOptions = every option string
-        - TaxonomyNames.cs  -- ); the one lookup the card, results, filter chips, search sources, suggestions and demos use
-        - CardConfigData.cs  -- CardSettings (+ components: CardComponentSettings, the shared components' wall defaults -- the Open Row's emphasis, the Page Chrome's breadcrumb and Previous / Next switches; + block_templates: BlockTemplateData, the wall's block templates -- key, name, a content-free block); POICardData.last_block_number (the card's block-key memory); CardSectionSettings (card_settings.sections, v6's Sections), container.blocks (Open / Cards), a Bar Groups row's section_style; CardLocateSettings (card_settings.locate: the Locate Button's Style, Colour, Size, Float)
-        - PoiSubtitle.cs  -- Of(poi, taxonomy, withLevel)
-        - WallConfigLoader.cs  -- reads config.json from StreamingAssets and deserializes it
-        - FrameworkPaths.cs  -- the one table of the Framework's asset paths (folders, assets, the Phase A gallery scenes, the walls' roots); every tool, harness and test names a Framework path through it (10-structure 1.6)
-        - StaticState.cs  -- the runtime's mutable statics: Entries (each owner, the members it resets, its reset) and ResetAll() back to a fresh domain; call with no wall scene loaded (nothing in the app calls it yet)
-        - DevLog.cs  -- + DevLog.Detail / IsOn: per-item / per-frame detail lines, off by default, one line each (no stack trace); ticked in TileStories > Detail Logs
-        - WallSession.cs  -- boots one wall: load config, wait for tracking, spawn markers, expose settings to LOD/zoom
-        - MarkerShape.cs  -- enum of symbol silhouettes (circle, rounded square, hexagon, diamond, star, none)
-        - MarkerOutlineMode.cs  -- enum for whether and how the status contour ring renders (Uniform, SameHue, PerType, None; P5: Gold renamed to Uniform, PerType added)
-        - MarkerVisualsParser.cs  -- parses config strings into the enums above with safe fallbacks, plus TryParseBadgeCorner
-      - Tracking/  -- localisation, the editor mock, and AR zoom
-        - IWallTracker.cs  -- the tracking seam: OnWallLocalised(Pose)
-        - ImmersalWallTracker.cs  -- real implementation wrapping the Immersal Localizer
-        - MockLocalizationProvider.cs  -- Tier A editor mock: fires localised immediately, drives Camera.main via the shared DevCameraInput reader (Runtime/DevTools) for WASD/mouse look/roll
-        - WallArSurface.cs  -- The wall scene's IArWall: WallSession.MarkerSpawnRoot as the frame, the session's IWallTracker for localised / lost, Camera.main as the viewer
-        - EditorCameraLook.cs  -- pure yaw/pitch math for the mock camera; no scene needed
-        - ARZoomState.cs  -- current zoom factor and the effective-distance rule it implies
-        - ARZoomMath.cs  -- pure pinch, double-tap and step-cycle math; AnimatedZoom eases over exactly Transition (s), frame-rate independent
-        - ARZoomGestureInput.cs  -- reads touch input and calls the controller; a finger that STARTED on the screen UI (ScreenUIHit, judged once per touch id) is the UI's: never a
-        - ARZoomController.cs  -- applies zoom to the camera FOV; the only writer of zoom state; reads WallSession.ZoomSettings every frame
-      - POI/  -- pure resolvers and the LOD pipeline; mostly plain C# classes
-        - POIPositionResolver.cs  -- POI to local Vector3; a null position resolves to origin
-        - CategoryPalette.cs  -- category string to color + icon key
-        - BadgeCategoryPalette.cs  -- badge key to badge icon + tint
-        - StatusRamp.cs  -- status percentage to ring color and dash style; Configure(entries, mode, uniformColor) is mode-aware
-        - MarkerHierarchyResolver.cs  -- hierarchy level key to size, label visibility, effects, reveal timing, Marker Label Style; StyleOf(entry) is the ONE row-to-HierarchyStyle
-        - MarkerVisualSettings.cs  -- the wall-level marker/badge/outline look, resolved ONCE from WallConfigData (Resolve) and applied to every static palette (ApplyPalettes)
-        - MarkerVisualResolver.cs  -- pure: POIData + MarkerVisualSettings -> MarkerVisualState (background/fill/icon/ring/badge decisions as plain data); MarkerView only draws the
-        - MarkerOverlapResolver.cs  -- displacement: TakesPart (visible individual markers only), union-find grouping (BuildOverlapGroups), the three pure algorithms
-        - DisplacementTieBreakStrategy.cs  -- decides which marker of an overlapping pair moves
-        - ClusterGrouping.cs  -- deterministic grouping of dense markers into cluster aggregates; RepresentativeDistance
-        - LODController.cs  -- the per-cycle pipeline: distance banding, culling, density response, clustering, displacement; ReapplyClusterOrientation re-points on-screen clusters
-        - DisplacementStats.cs  -- for the Live Displacement Readout and the tests
-        - LodStats.cs  -- Pure: counts one LOD evaluation's final units (shown, shrunk, hidden by crowding / Max markers / out of view, clusters, per band) for the POI
-        - POISearchIndex.cs  -- inverted index token -> (POI, rank, source); Build indexes exactly SearchKeywordSources.Collect per POI
-        - SearchKeywordSources.cs  -- each with source, rank and origin; used by POISearchIndex.Build and the Editor's "Found by"
-        - SearchTokenizer.cs  -- shared tokenisation for index build and query time (accent folding, lowercase, split, dedup)
-        - SearchTextDistance.cs  -- for typo tolerance
-        - SynonymGroup.cs  -- one synonym group (word + synonyms, all equal members; no key: nothing points at a group), stored in WallConfigData.synonym_groups
-      - UI/  -- the visitor-facing UI, one folder per render target (_3.3 R15): World-UGUI, Screen-UITK, Any-UITK, Shared
-        - Screen/  [Screen-UITK]  -- UI Toolkit on the screen panel (a UIDocument on the one PanelSettings): what the visitor sees laid over the camera
-          - Cards/  [Screen-UITK]  -- the POI Detail Card, a bottom sheet of content blocks
-            - CardIcons.cs  -- that PoiCard.uss shows and places per key (show_on_wall, time, access, location, info, ticket, light); Create / SetKey / KeyOf; used by the actions; VectorGlyph shapes, the story's Azulejo ornament and QuoteOpen mark among them (a Solid outline is filled, never stroked), the chrome's Close and Sliders marks (ChromeStrokeUnits: 1.5 on a 16 mark)
-            - CardTokenColours.cs  -- TryResolve(from, token): a colour token read BY NAME (a family's ColorToken is data)
-            - CardImage.cs  -- Plain C#: one picture of the card -- a clipped frame, the picture as a background image, the "picture unavailable" words (CardStrings) instead of a
-            - Navigation/  -- moving inside the open card: the controller every nav element drives, and the elements
-              - NavController.cs  -- Plain C#, one per sheet: Bind(CardNavModel, context) / Unbind, JumpTo(section, elementKey), JumpToBlock(blockKey, elementKey), Current /
-              - CardLayoutView.cs  -- Plain C#, sheet-owned: applies CardLayoutRule to the stack -- ParkedAtBind (tabs / pages: the blocks set aside from the first frame), Bind / Unbind, Show, PrepareJump, the spy's section and block
-              - CardPagerView.cs  -- Plain C#, sheet-owned: the pages layout's sideways turn -- a SwipeGrab (leavesToParts) on the stack's viewport, the WHOLE scroll slid by
-              - INavElementView.cs  -- The navigation element view contract: Root, Bind(CardNavModel, NavController, BlockBindContext), Unbind; views only
-              - NavElementRegistry.cs  -- NavElementDefinition (key, slot, Editor label, (i) help, NavChoice Sections / Blocks), NavSlotKeys (Top, Bottom, Menu = Built: the slots the sheet draws) and NavElementRegistry
-              - BuiltInNavElements.cs  -- The navigation elements KEPT for a later rebuild (_3.3 TODOs), registered into Shared: icon_tabs_chips, kind_chips, progress_map, family_pager (top), bar_sheet, next_up (bottom), drawer_tree (menu); none offered in the POI Editor, each drawn only while the Navigation Bar is off
-              - CardChromeView.cs  -- Shows / hides the card's chrome (the top strip, the bottom area = the sticky footer) as CardChromeRule decides, and keeps the stack's end in view when the bottom area comes back at the end (KeepTheEnd): the content GLIDES there with the area, over the area's own transition (CardChromeRule.GlideOffset; at once under Reduce Motion; a finger ends it); every decision ends by placing the Locate Button (PoiCardSheetView.PlaceLocate)
-              - NavSlots.cs  -- The sheet's navigation slots (top strip, bottom area, the menu element) + the Navigation Bar: BindBar, in place of every element while it is on
-              - NavBarView.cs  -- The Navigation Bar (_3.3 S4 third round, v5): ONE configurable bar of the card's groups (NavBarRule.Entries), bound by NavSlots floating at the bottom or under the chrome row at Top; its bar PAINTED as one path (NavBarShapeRule, Painter2D: fill, hairline, a shadow only under Solid; Raised: a bell, a flat edge or a cradle as Raised Depth says, BumpHeight = EdgeRise), a disc carrying the chosen icon (Raised: its centre on the flat edge whatever the depth; Filled: at the icon's place), pill / underline, all following ONE centre that slides with v5's overshoot (Reduce Motion: at once); idle icons in Icon Colour's tone (NavBarRule.IconToken), the disc's icon in the ink made for its colour (InkOn); over the hero a non-solid bar turns white on dark glass (SetOverHero); a tap = NavController.JumpToBlock; only the band and the disc (= the chosen group) take a finger -- the root and its clear host never do; FootClearance (the band's resting top above its host's foot) and HighestAboveFoot (the raised disc's top) for the Reveal's start line and the Locate Button
-              - TabsNavView.cs  -- The tabs IconTabsNavView draws: a NavStrip of NavTabs, one per section, its word (and its family's icon, tinted by NavTint, per Labels)
-              - IconTabsNavView.cs  -- TabsNavView with icons: the tabs icon_tabs_chips draws over its chip row, under that element's key
-              - IconTabsChipsNavView.cs  -- icon_tabs_chips: icon tabs + a NavChipRow of the marked section's kinds
-              - KindChipsNavView.cs  -- kind_chips: one NavChipRow of every kind of the card (NavChoice.Blocks: a one-family card gets it too)
-              - ProgressMapNavView.cs  -- progress_map: a piece per section, widths from ProgressMapRule (minimum = the stylesheet's min-width or a word's width), family icon + tinted bar
-              - FamilyPagerNavView.cs  -- family_pager: the section read named between two chevron Buttons (family icon tinted by NavTint, CardStrings words, nav_pager_position "2 of 8")
-              - BottomBarNavView.cs  -- abstract: the bar bar_sheet is built on -- up to Bar Slots icon tabs (NavTab) sharing the bar equally, the last one More when the sections overflow
-              - BarSheetNavView.cs  -- bar_sheet: the bar whose Tap asks BarSheetRule -- the first tap jumps, a second tap on the current section opens KindsList
-              - NextUpNavView.cs  -- next_up: "Up next", the next block's heading (NavController.HeadingOf, else its kind's words), its place
-              - CardMenuOverlay.cs  -- The card's ONE overlay owner (BlockBindContext.Overlay): a layer in the card layer right before TakeoverView (over the sheet, under the full view)
-              - FloatingSlot.cs  -- The card's FLOATING slot: a layer in the card layer right before the menu layer (InsertUnder) holding the placed-model chip, placed by FloatingSlotRule
-              - LocateFabView.cs  -- The Locate Button ("Show me where it is", _3.3 P3d review b): a LocatePin floating in a clear 44+ pt touch target (LocateFabRule.Touch: the whole float inside it) at the sheet's bottom right, in its OWN layer right after the sheet (Layer: drawn over it, never clipped by it, taking none of its room -- the hero's words and the blocks never move for it), as Detail Card > Locate Button says -- Floating Pin / Pin + Label ("Find it on the wall" on a capsule chip, folded at the visitor's first scroll of a card, shown only where the hero's words' ink leaves it room: SetLabelRoom) / Glass + Ping (a light glass disc, a ring every 3.2 s); Size = the bar's chosen disc times Size (default 1, 0.6..2); a soft painted ellipse shadow on the bar; Float on the Look Kit's KitTicker (injectable Clock; Reduce Motion / Float off = still); a tap = IBlockHost.ShowOnWall; Apply(placed, shown, bottom) -- placed by the sheet (PlaceLocate), slid away with the bar under Hide While Scrolling, hidden with the card
-              - LocatePin.cs  -- The Locate Button's map pin: the study's 48 x 64 teardrop drawn with Painter2D -- a gradient body (FillGradient hi -> lo) with a soft glow of its own colour and a soft black drop (layered faint strokes), a rim in a deeper shade of its colour, a radially lit white disc and its dot; OverPicture (on the hero's picture): a dark halo round the body (--ts-locate-halo: a dense 3 pt core and a soft fall) so its edge reads >= 3:1 on any picture -- every colour a theme token by name (LocateFabRule.Tokens)
-              - DrawerTreeNavView.cs  -- drawer_tree ("Drawer"): a drawer from the left, NavMenuHeader + a vertical ScrollView outline -- a line per section (icon, words, count), its kinds
-              - NavStrip.cs  -- The sideways strip of the tabs and chips: clipped viewport + row moved by NavStripRule, dragged by a SwipeGrab, Show(item) brings an item into view; SnapsToItems (the story's carousel) rests a released drag on the nearest item start (SnapOffset, from the row's own inset), the row wearing SettlingClass meanwhile
-              - NavItems.cs  -- NavTab (button, optional icon, words, count, underline), NavChip (button around a pill: dot, words, count), NavCount, NavTint
-              - NavChipRow.cs  -- A NavStrip of NavChips for given kinds: marks the kind of CurrentBlock, a tap = JumpToBlock(kind's first target)
-              - NavFacetBar.cs  -- The facet chips of drawer_tree: one NavStrip row of 48 px chips (Up to 2 / 5 min, No headphones / camera / network, the formats) +
-              - Navigation.uss  -- The navigation elements' look, --ts-* tokens only (the tabs: touch-token minimums, nowrap words, the underline bar, the bold current label); in every
-            - TakeoverView.cs  -- Plain C#: the full-screen view over the card (the sheet's sibling in the layer, carrying the token classes, no side padding of its own): the Page Chrome's PageTopBar (Back chevron + the one-line breadcrumb card title > section > name; ApplyChrome shows / hides the breadcrumb), a chip per sibling page, the page drawn through ITakeoverPage; GoBack (the button, the system Back) returns to the block page it was opened over (Open's returnTo), Close never does
-            - BlockFullView.cs  -- Plain C#, sheet-owned: "open in full view" for ANY block -- PageFor(entry, context) binds a SECOND view of the kind from the BlockViewPool into the takeover's page, among its siblings; ReturnTo(offset) puts a page the visitor comes back to at the scroll they left it; each page asks PageChromeRule for ITS block's chrome (the takeover's breadcrumb, the PageFootView Previous / Next row at the end of the page's scroll)
-            - ZoomPanSurface.cs  -- Plain C#: the pinch-zoom + pan surface zoom_image already drew, factored out so the gallery lightbox reuses it (ZoomPanRule underneath, unchanged)
-            - IBlockView.cs  -- IBlockView + BlockBindContext + IBlockHost (FullHeight: what a preview's cap is a share of) + ITakeoverPage (Turn, WhenPageLeaves) + the TakeoverPageDrawer delegate it is handed (a block never names the TakeoverView, R15.2)
-            - PoiCardHost.cs  -- selection bus -> BlockStackBuilder -> the sheet; closes through the bus
-            - CardOwners.cs  -- Plain C#: the wall card's owners kept together so PoiCardHost only wires them -- the ONE audio owner + its mini-player (CardAudioCoordinator), the
-            - CardTapOutside.cs  -- Plain C#: a tap on empty camera space closes the card -- remembers a press, judges the release (CardTapRule, ScreenUIHit), waits out the zoom's
-            - CardDemoOpener.cs  -- Plain C#: the developer-only demo card (CardDemoRule) -- acts only when the request (point + stop) changes, selects the point through the bus or
-            - CardStyleSheets.cs  -- The card's stylesheets in the order they apply (tokens, container, the blocks'); both hosts use InOrder
-            - ElementPool.cs  -- Pure, generic: the rows a view draws for its items -- row i made once (create(i)) and reused by every bind, Take() the next in order, ReleaseAll()
-            - SwipeGrab.cs  -- Plain C#: the ONE way a swipeable part of the card takes a finger (the true / false card, the tab strip, the pager) -- never
-            - CardTrackFit.cs  -- The one fit of the swipe tracks (timeline events, related cards): CardTrackRule's width from the cell's USS (min-width, margin-right) and, with Peek
-            - CardVideoPlayer.cs  -- The MonoBehaviour side of the card's video, like CardAudioPlayer: the ONE VideoPlayer (RequireComponent) and its UnityVideoOutput
-            - CardPreviewStage.cs  -- The MonoBehaviour side of the card's 3D preview (IPreviewStage): a disabled camera + 2 directional lights on their own CardPreview Unity layer, far
-            - CardPreviewStage.Handles.cs  -- The partial of CardPreviewStage holding what a handle keeps: HandleBase
-            - CardAudioPlayer.cs  -- The MonoBehaviour side of the card's audio: the ONE AudioSource (RequireComponent), the service's per-frame Tick, forwards OnApplicationPause /
-            - MiniPlayerView.cs  -- The mini-player bar on the wall while a card's audio plays on after the card closed (Keep Audio Playing): play/pause, title + time as one tap target
-            - PlacedModelChipView.cs  -- The placed-model chip in the card's floating slot, mirroring the mini-player: no placement state, draws the ONE ICardArPlacement through
-            - CardAudioCoordinator.cs  -- Joins the audio owner to the card's comings and goings so PoiCardHost stays thin: CardShown / CardClosed apply MiniPlayerRule.StopsWithCard
-            - PoiCardSheetView.cs  -- Plain C#: the card's bottom sheet, a WIRING class: builds the layer, the grabber, the bar with the centred title, the chrome marks (the X at the left, settings at the right: each a touch-target button holding a 36 pt glass disc and a VectorGlyph, AddMark; CloseGlyph / SettingsGlyph), the ChromeBand behind the chrome row after the hero (dense glass, a hairline at its foot), and wires the stack, slots, chrome, overlay and full view; tells the Navigation Bar when it lies on the hero and lifts the hero's words over a bottom bar; the Top Band's Fade (TopFade, the Look Kit's Fade: solid through the chrome row, a short fade under it); the Locate Button (Locate, its layer right after the sheet; PlaceLocate: over the bar or a footer, the pin's halo while it lies on the hero's picture, the chip only clear of the hero words' ink) and the stack's FootInset (a bottom bar's band)
-            - BlockFrame.cs  -- the universal block frame: Build adds the rim band + the outer-only shadow parts to a slot, Apply frames a scroll slot with its emphasis
-            - SectionSheets.cs  -- the card's chapters in the scroll: Cards -- SectionSheetRule's runs of one family, each WRAPPED in one pooled glass sheet with its living-glass layer (CardLight); Open (the default) -- runs of one Navigation Bar GROUP, each sheet drawing its OpenSectionView (SectionStyleRule: the card's Sections, the group's Section Style); OnScrolled: the glass only near the view, each open section's Start row's Reveal progress (from clearing the stack's FootInset -- a bottom bar -- to a third up the view)
-            - Light/  -- the card's moving light: two UI Shader Graphs and their owners
-              - CardLight.cs  -- Plain C#, one per BlockStackView: a material copy per painted element (Glass / Sweep), theme colours by name in linear + repaint on a mode switch, size and the sweep's band (--ts-rim-band from the theme for the mode shown, RimBand), the injectable Clock into _Clock every 33 ms, ReduceMotion = _Animate 0
-              - RimLightView.cs  -- Plain C#: ONE rim light in the block LitBlockRule names, moved on scroll with a fade (out, move, in), behind the block's content
-              - SectionGlass.shadergraph  -- generated JSON (the S4 spike's shape): the prototype's three drifting lights per ~720 pt band of a sheet, _Hue / _Hue2 / _Size / _Clock / _Animate / _Seed
-              - RimSweep.shadergraph  -- generated JSON: a conic highlight (268 / 306 / 330 deg, Arc wide) turning per _Period, drawn only in the rim's band inside the rounded edge (SDF)
-            - OpenSectionView.cs  -- One OPEN section's parts over the Look Kit: the Divider (hairline / ornament / azulejo tiles / mosaic or image strip), the Start (a tile row with rounded top corners, a wave), its tinted ground (a Fade of v6's sRGB mix, SectionStyleRule.Tint), the eyebrow (28 x 3 rule + the group's name in its -text colour); Scrolled(progress) turns the Start's tiles in order with the row's place (Replay Every Pass both ways / Once), Drift = the same then the divider sliding (the Start rests), Reduce Motion still and whole; repaints on a mode switch
-            - SectionOpenerView.cs  -- the Section Opener: the family's FILLED pill (icon, name in the display face, meta "4 blocks - 9 min") + a full-width line in its colour; with no words (tabs) the line alone (LineOnlyClass), painted
-            - CardVisitorSettingsView.cs  -- the card's settings panel the gear opens: Language
-            - card_block_shadow.png  -- 96 x 96 outer-only soft shadow (transparent over the block), 9-sliced at 36 (16 margin + 20 radius), tinted by --ts-elevation-1/2; written by a script
-            - card_glass.png  -- 4 x 256 white alpha ramp (0.45 top -> 1 foot), the stack's glass, tinted by --ts-glass-ground; written by a script
-            - top_shade.png  -- 4 x 128 white alpha fade (dense top -> nothing), the shade behind the floating bars over the hero, tinted by --ts-top-shade; written by a script
-            - SheetDrag.cs  -- Plain C#: the sheet's vertical drag -- the grabber and the header capture the finger at touch-down, the top slot's SwipeGrab only once a move is
-            - CardFullViewOpener.cs  -- Plain C#: what opens in the full view over the card -- OpenFullView among siblings, OpenTakeover (a takeover asked from inside a block's page returns to that page on Back, at its scroll: ReturnToThePageOpenNow), the breadcrumb's section jump, reopening over a rebind
-            - BlockStackView.cs  -- + a pinned Footer for FooterVariants (sticky actions), views pooled per kind, one ScopedMediaSource per bound view released on unbind; (6C) every; FootInset (the sheet's: where a bottom bar's band rests, read on every scroll moment); the sticky footer and the hero's Primary left out when NavBarRule.StickyActionShown says
-            - CompactRowView.cs  -- The generic compact row: one button for the line
-            - ClipLengthReader.cs  -- The length of the audio / video clip a block names, loaded through the caller's media scope, once per path; MinutesOf = ReadingTimeRule over it
-            - BlockViewPool.cs  -- The card's block views pooled per kind (Take / Return / CreatedCount): the stack's and the full view's second view come from the one pool.
-            - CardTextView.cs  -- its paragraphs come from an ElementPool; Leading (a rich-text line-height from a component's own token) and DropCapFlow (DropCapRule: the words of two lines beside a raised letter, the rest full width under it)
-            - CardStringTable.cs  -- 
-            - CardStrings.asset  -- The framework CardStringTable (en + pt): close, fun_fact_label/hint, status_heading/unknown_mark/unknown/percent, sources_heading/verified/draft
-            - PoiCard.uss  -- The card CONTAINER only (6C split): layer, sheet, grabber, close X, header slot (collapsed look), stack, block slot + heading + gap, footer; written; the Locate Button's clear touch target, its parts (pin, shadow, glass, ping) and its chip (capsule, folded, no-room), its hidden slide; the button's own layer (poi-card-locate, the card layer's whole area) and its Reduce Motion class
-            - CardParts.uss  -- The parts several families share: CardTextView's text, the chip, CardIcons' parts, the .card-pill button shape
-            - CardTokens.uss  -- The --ts-* design tokens on .ts-card.ts-theme-default: the default Stone & Gold dark preset; the Locate Button's --ts-fab-gap / -chip-gap / -chip-height / -chip-text
-          - Search/  [Screen-UITK]  -- the search UI host and stylesheet, the search bar, the result-set rules, view switching, voice (UI Toolkit)
-            - SearchOverlayView.cs  -- plain C# view: the search bar (field with placeholder, Mic, Filters (n), Map), suggestions under an empty field, the listen bar; dynamic = scheduler
-            - RecentSearchesManager.cs  -- persists and replays recent queries, in the device's store (DeviceStateStore), never PlayerPrefs itself
-            - SuggestedSearchesManager.cs  -- derives suggestions from the live POI set so they never go stale
-            - ResultSetCoordinator.cs  -- pure: Compute(index, pois, query, facets, settings) -> ResultSetState (active, ranked results, ids, no-results message, relax suggestion) -- the ONE
-            - SearchPanelsRule.cs  -- + the ViewMode enum
-            - SearchUIHost.cs  -- builds the six views into its own UIDocument, rebuilds them on WallSession.SearchDataChanged, applies ResultSetCoordinator / SearchPanelsRule, pushes
-            - SearchUI.uss  -- replaced the six unused per-view .uxml/.uss files
-            - ViewModeControl.cs  -- plain C# view: List | Map | Highlight segments; the start view from default_view or (remember_last_view) PlayerPrefs; Map only with a minimap
-            - ViewModeParser.cs  -- pure config string <-> ViewMode
-            - ITranscriber.cs  -- the speech-to-text seam
-            - TranscriberFactory.cs  -- the Editor gets DebugTranscriber, a device none (no fake mic) until a real backend is added
-            - DebugTranscriber.cs  -- editor stand-in that fakes transcription without a device; hears EditorPhrase
-            - VoiceSearchController.cs  -- plain C#: listen once, hand the transcript to the typed-query path; IsAvailable needs a backend
-            - VoiceStateMachine.cs  -- idle/listening/processing states and their transitions
-            - VoiceActivityIndicatorView.cs  -- the listening indicator bar
-          - Zoom/  [Screen-UITK]  -- on-screen zoom buttons (UI Toolkit)
-            - ZoomControlView.cs  -- zoom in/out/reset buttons routed to ARZoomController; mounts into its UIDocument on Start and shows only while Enable Zoom and Show On-Screen Buttons
-            - ZoomControlView.uxml  -- button layout; links ZoomControlView.uss with a ui:Style element
-            - ZoomControlView.uss  -- button styling, UI Toolkit USS only (no web-CSS gap/border/cursor/calc: UI Toolkit drops them with an import warning)
-          - Filter/  [Screen-UITK]  -- facet filter tray (UI Toolkit)
-            - FilterFacetEvaluator.cs  -- pure: FacetGroup
-            - FilterTrayView.cs  -- plain C# view: the tray (a ScrollView of facet groups, one chip per row by its label), SetFacet, ClearAll, Changed; BuildOptions
-          - Minimap/  [Screen-UITK]  -- wall overview map (UI Toolkit)
-            - MinimapLayout.cs  -- and bounds (auto fit + margin, manual), world -> 0..1 map position
-            - MinimapView.cs  -- plain C# view: one dot per running marker at its true world position (percent placement), three dot styles, result-set filtering, selection
-          - Results/  [Screen-UITK]  -- search results list (UI Toolkit)
-            - ResultsListView.cs  -- plain C# view: virtualised ListView rows (name + "category - level"), a row tap selects through the bus, the no-results message + one relax button
-          - Onboarding/  [Screen-UITK] [EMPTY SCAFFOLD]  -- first-run flow and profile selection
-          - Scanning/  [Screen-UITK] [EMPTY SCAFFOLD]  -- looking-for-the-wall state
-          - Sharing/  [Screen-UITK] [EMPTY SCAFFOLD]  -- screenshot and social sharing
-          - Gamification/  [Screen-UITK] [EMPTY SCAFFOLD]  -- badges, toasts, discovery counter
-          - Circuits/  [Screen-UITK] [EMPTY SCAFFOLD]  -- guided route UI
-        - World/  [World-UGUI]  -- uGUI + TextMeshPro on world-space canvases, physically anchored to the AR wall
-          - Markers/  [World-UGUI]  -- the ONLY uGUI World-Space Canvas domain in the project
-            - POI_Marker.prefab  -- the marker outer container. Root holds Canvas + POIAnchor + MarkerView + MarkerBillboard + MarkerRevealEffect + MarkerSelectable + MarkerLeaderLine
-            - POI_Cluster.prefab  -- LOD aggregate marker; children PieContainer, CountLabel, BackgroundImage, DominantIcon
-            - POIAnchor.cs  -- holds this marker's POIData so other components can read it
-            - MarkerView.cs  -- applies all visual state to the prefab's children; owns label and marker displacement write-back; ReapplyEffects re-applies only the effects; label
-            - MarkerBillboard.cs  -- orientation of the marker root, Vertical Alignment + Facing Options; ReapplySettings swaps settings on a running marker without losing the authored
-            - MarkerOrientationResolver.cs  -- pure, stateless orientation math: ScreenUpWorld, ResolveVerticalUp, ResolveRootRotation, ResolveChildLocalRotation, RootRollDeg, Rotate2D
-            - MarkerChildOrientation.cs  -- per-child (Label/Badge) independent vertical-alignment counter-rotation; baked onto POI_Marker.prefab's Label and Badge children
-            - MarkerLayout.cs  -- symbol/ring/badge/label sizing ratios
-            - FontKeyLibrary.cs  -- CopyFrom
-            - FontLibrary.asset  -- framework default FontKeyLibrary: liberation_sans / roboto_bold / oswald_bold (TMP only, the markers)
-            - Fonts/  -- Both SDF assets STATIC (atlas population mode 0) with the 122 characters the project ships
-            - MarkerCircleGlyphView.cs  -- draws one circular glyph (symbol or badge) from a sprite + tint; SetIconSizeRatio
-            - MarkerCircleSpriteFactory.cs  -- generates circle and ring textures once, shared by every effect
-            - MarkerRingView.cs  -- the status contour ring, including its optional continuous spin
-            - MarkerClusterView.cs  -- builds a cluster's pie chart, count label and dominant icon; world-space size from its largest member x cluster_size_ratio
-            - MarkerLeaderLine.cs  -- the leader line of a displaced label or marker, recomputed every LateUpdate from MarkerView.TryGetLeaderLineEnds; straight / dashed
-            - LeaderLine.mat  -- without it URP drew magenta
-            - MarkerSelectable.cs  -- tap target on POI_Marker: SelectionEventBus.Select(PoiId) (re-tap deselects)
-            - MarkerClusterSelectable.cs  -- a cluster is never the selection
-            - SelectionEventBus.cs  -- the one selection state: Select (re-selecting clears, decided before any listener), Clear, SelectCluster, CurrentPoiId, ResetState, ResetStaticState (StaticState); events
-            - SelectionHighlightController.cs  -- the ONLY writer of the selection alpha channel: selected id (bus) + result set (SetResultSet) through SelectionAlphaRule, settings read live from the
-            - SelectionAlphaRule.cs  -- 
-            - ZoomOnSelectController.cs  -- zoom-on-select: counts the visible markers within Crowd Radius of the tapped one at their true places (CountNeighbours, independent of LOD), a
-            - MarkerEffect.cs  -- base class for optional per-marker animated effects
-            - MarkerEffectFlags.cs  -- the six selectable effects as bitflags, plus MarkerEffectNames (display names shared by the editor and the preview grid)
-            - MarkerPulseEffect.cs  -- gentle scale pulse
-            - MarkerRippleEffect.cs  -- three staggered waves flowing outward, rings or discs, each style with its own parameter block
-            - MarkerHaloEffect.cs  -- one extra layer behind the symbol: halo ring or halo disc (breathing) or beacon (grow and fade), each variant with its own parameter block
-            - MarkerRevealEffect.cs  -- delayed fade and scale-in on spawn toward the marker's current resting look (SetRest, so a reveal never overrides a LOD decision); SkipToEnd for
-            - SpriteKeyLibrary.cs  -- the sprite-key lookup contract shared by icon and shape libraries
-            - IconLibrary.asset  -- framework default category and badge icons
-            - ShapeLibrary.asset  -- framework default symbol silhouettes
-            - SymbolCircle.png  -- the default circular symbol sprite
-            - Icons/  -- 14 default category and damage-state icon PNGs
-            - Rings/  -- 5 contour ring PNGs: solid, long/medium/short dash, dotted
-            - Shapes/  -- 4 non-circle symbol silhouettes: diamond, hexagon, rounded square, star
-          - GuideCharacter/  [World-UGUI] [EMPTY SCAFFOLD]  -- the guide character overlay
-        - Blocks/  [Any-UITK]  -- one view per block kind, grouped by family
-          - ComposedBlockView.cs  -- the view of every composed kind (the story): on the card its Preview (ElementPreviewRule's rows capped at --ts-preview-max of IBlockHost.FullHeight, cut with a fade, the Open Row; a tap opens the page -- only on the Open Row when the block's Tap is Nothing; the clip runs to the frame's edge so full-bleed rows reach it), in the full view its Page (every row); rows drawn by their element components, pooled; each row's motion and the preview's entry (unless its Block Entry is None) through ElementMotion (Motion); a row with no component draws nothing
-          - About/
-            - About.uss  -- The about family's looks (header, status, facts, texts, fun facts, quotes, steps, swatches, actions)
-            - HeaderBlockView.cs  -- the header (Words On Picture fitted only while on a panel: on attach and each new layout): the bar (title on one line) and the hero (eyebrow, title, subtitle, actions); variants compact / text_only and the picture looks (HeroPart); Words On Picture and Tone Spread read from the block, its ToneLayer (HeroWordsOnPicture) over the picture under the words -- the layer stays, its gradient and halo rise with the words (Rise); its words never give way to the floating Locate Button
-            - HeroWordsOnPicture.cs  -- Plain C#, owned by HeaderBlockView: Words On Picture -- the halo's second layer (one pooled back label per shown word, same words / size / box, the box grown by the SDF reach, drawn in its face's halo twin: --ts-font-*-halo), the tone (Look Kit TonePainter) placed by HeroWordsRule round the words at rest, its strength ADAPTIVE (the brightest picture under each word over the pan / zoom sweep -> the least alpha for 4.5:1), Rise (the gradient and the halo follow the words, the layer stays over the hero)
-            - StatusBlockView.cs  -- "?" for unknown; ring / scale (every known outline type, this POI's marked); Paint / NameOf shared with compare_points (6B)
-            - QuickFactsBlockView.cs  -- Show Category: the point's category (with its level on Category And Level) as the first fact.
-            - RichTextBlockView.cs  -- 
-            - FunFactBlockView.cs  -- / postcard (tilted, shown at once)
-            - PullQuoteBlockView.cs  -- / minimal
-            - ActionsBlockView.cs  -- circles / pill_row / sticky_cta (ONE call to action in the footer); a button with no words reads its action's card text (ActionsRule), unknown
-            - ProcessStepsBlockView.cs  -- process_steps: numbered -- the number in a circle, a rail to the next step, title + CardTextView; the card numbers the shown (complete) rows
-            - SwatchesBlockView.cs  -- swatches: grid -- a sample in the config's own colour (content, TryParseColor), name, note; the #RRGGBB code only with Show Code (6C); incomplete or
-          - Stories/  -- The stories family
-            - Stories.uss  -- The stories family's looks (timeline, person, story chapters, compare)
-            - TimelineBlockView.cs  -- timeline: dated events (dot + rail, date, title, text) in the authored order; vertical / horizontal (a horizontal ScrollView swipe track); Highlight
-            - PersonBlockView.cs  -- person: name, role, text beside the name's initial; row / card (own panel, larger name); InitialOf
-            - StoryChaptersBlockView.cs  -- story_chapters: segmented -- a segment bar, Chapter n of m, title, text, Previous / Next buttons in the shared .card-pill (6C); the chapter shown is
-            - DialogueBlockView.cs  -- dialogue (choices): chat bubbles revealed one Continue tap at a time; a line may offer up to three replies
-            - ComparePointsBlockView.cs  -- compare_points: rings -- this POI and the other side by side, each ring through CardStatusRule + StatusBlockView.Paint, named by CardTitleOf
-          - Visit/  -- The visit family
-            - Visit.uss  -- The visit family's looks (practical info rows)
-            - PracticalInfoBlockView.cs  -- practical_info: rows -- a CardIcons icon (practical keys only; none = hidden, words stay in line), label, value, hairlines
-            - WallLocatorBlockView.cs  -- wall_locator: strip -- a dot per wall POI at its WallAxisRule place, this one marked, the visitor's own mark (IBlockHost.TryGetViewer) following
-            - TodayMapBlockView.cs  -- today_map: static -- the map picture, lat/lng (shown only with both), a Directions button (WebLinkRule + IBlockHost.OpenUrl); bridge -- the point as
-            - RelatedBlockView.cs  -- related: carousel -- a strip of RelatedPoisRule.Of's picks, each its header picture (if any) + title, a tap selects it through the bus
-          - Meta/  -- The meta family ("always last")
-            - Meta.uss  -- the sources looks
-            - SourcesBlockView.cs  -- sources: title + author + licence rows under the stack's heading (default: CardStrings sources_heading); list / with_confidence
-          - Media/  -- The media family
-            - Media.uss  -- CardImage, the header hero looks (the words' halo: their own outline + glow, the second layer .card-hero__halo, Edge Scrim's card-hero--no-halo), the gallery looks, TakeoverView, before / after, zoom
-            - hero_scrim.png  -- 4 x 256 white alpha ramp (0 -> 1, smoothstep), the graded scrim above the hero's words, tinted by --ts-scrim-hero; written by a script
-            - GalleryBlockView.cs  -- gallery: carousel (swipe track + dots) / grid (two per row) / filmstrip (large + strip; a small one picks, the old large picture given back at once) / stack; a tap opens the shared PictureViewer
-            - BeforeAfterBlockView.cs  -- before_after: slider -- After under Before cut at the handle, a pointer-captured drag moves it (Position, never scrolls the stack), labels from the
-            - ZoomImageBlockView.cs  -- zoom_image: pinch -- two pointers pinch about their midpoint, Ctrl + wheel zooms at the pointer, one finger pans only while enlarged; ZoomPanRule
-            - VideoPanel.cs  -- One video player drawn on the card (plain class): surface
-            - VideoBlockView.cs  -- video: inline / chapters looks; display inline = the VideoPanel on the card, takeover = a teaser (poster, play, length) whose tap starts the video
-            - ModelTurntableBlockView.cs  -- model_3d, turntable look only (takeover + header model_turntable are 10A.3): draws the card's preview slot (BlockBindContext.Preview) as a
-            - PreviewBlockView.cs  -- Abstract base of model_3d and panorama_360: the stage (Frame / Surface / Fallback / Loading / Hint), one-finger drag, two-finger pinch and Ctrl +
-            - PanoramaBlockView.cs  -- panorama_360 on PreviewBlockView: the PanoramaViewState, the drag look (scene follows the finger, scaled by fov / shorter side), the pinch, the gyro
-            - HotspotImageBlockView.cs  -- a spot with an Opens Block the card can scroll to (HotspotPinRule) calls IBlockHost.ScrollToBlock and wears an open_block arrow badge
-          - Play/  -- The play family
-            - Play.uss  -- the play family's looks
-            - KnowledgeCheckBlockView.cs  -- knowledge_check: one question at a time (KnowledgeCheckRule.Questions for the look), multiple_choice buttons / image_choice pictures /
-            - PollBlockView.cs  -- poll (bars): the question and 2-6 tappable options; the vote goes to CardLocalState (PollVote, by authored row) + ONE poll CardEvent; after it the
-            - CollectBlockView.cs  -- collect (add_to_story): the stamp tile (a ring with an outlined / filled star), the item's series and name, Add to my story, "n of m collected" with
-          - Community/  -- The community family
-            - Community.uss  -- the community family's looks (the vote buttons, the painted thumb / star glyphs' size and colour, the thank-you)
-            - FeedbackBlockView.cs  -- feedback: thumbs (up / down with words) or stars (1..5); a vote is remembered through CardLocalState, raised ONCE as a feedback CardEvent through
-          - Ar/  -- The ar family
-            - Ar.uss  -- the ar family's looks
-            - ShowOnWallBlockView.cs  -- show_on_wall: one button -> IBlockHost.ShowOnWall (the card drops to peek, the selection and its marker stay); with_neighbours adds the three nearest
-            - PlaceInArBlockView.cs  -- place_in_ar: one button -> ICardArPlacement.Place, then IBlockHost.ShowHeaderAtPeek; while THIS block's model stands the same button reads Remove
-          - Navigation/  -- The navigation family: in-flow nav blocks (styles in Screen/Cards/Navigation/Navigation.uss)
-            - NavContentsBlockView.cs  -- nav_contents: under each section's title (family icon in its colour + words) a row per TARGET in the stack's order -- marker, heading
-          - Guides/  -- The guides family
-            - Guides.uss  -- the guides family's looks (the round play/pause button, scrubber, speed chip, captions line, the hero_chip's thin progress line)
-            - AudioGuideBlockView.cs  -- audio_guide: player
-            - AudioScrubber.cs  -- the player look's seek bar: a pointer-captured drag seeks (Position, never scrolls the stack), the fill tracks AudioTimeRule's fraction
-        - Components/  [Any-UITK]  -- UI Toolkit pieces that draw on ANY panel, screen or world (UiRenderTargetGuardTests): the element components (text, structure, media), their motion driver, the picture viewer and the Open Row
-          - README.txt  -- what a component is and the rule it keeps (UiRenderTargetGuardTests)
-          - IElementComponent.cs  -- the element component contract (a VisualElement: Bind(ElementRow, ElementBindContext) / Unbind) + ElementBindContext (block context, element, style row, surface, compact, family token; StyleOf) + ElementSurface + IFramedPictures (the pictures a row's parallax / zoom / pan moves)
-          - ElementComponentPool.cs  -- a composed view's components pooled per element kind (Take / Return / CreatedCount)
-          - ElementStyle.cs  -- a row's closed style options as classes (tone, size, alignment, a media row's width + frame -- full bleed also the frame's bleed class -- preview), SizeOf (compact = small), IsArch, the --ts-el-leading token reader and WithLeading, Capitals
-          - LineElement.cs  -- title, eyebrow (tracked capitals), heading: one run of words, the display face for title / heading
-          - ProseElement.cs  -- lede and paragraph over CardTextView (glossary words), the paragraph's flowing drop cap in the family colour
-          - CalloutElement.cs  -- callout: a box with a leading bar, an optional small-capitals title and its text; the tone is the box's
-          - PullQuoteElement.cs  -- pull quote: a vector quotation mark, the words in the display face, the attribution, a closing bar; the tone colours mark and bar
-          - ListElement.cs  -- list: one item per line, drawn bullets or numbers; ItemsOf
-          - DividerElement.cs  -- divider: a hairline, or the azulejo ornament (a vector) in the family colour between two hairlines
-          - SpacerElement.cs  -- spacer: room on the spacing scale
-          - OpenRowView.cs  -- the shared Open Row: words + minutes + chevron, a whole touch target; emphasis plain / nudge (the chevron steps) / shine (a per-glyph tint sweep, PostProcessTextVertices, to --ts-accent-shine); Clock; Reduce Motion = plain
-          - PageTopBar.cs  -- the Page Chrome's top bar: a 44 pt round Back chevron (tooltip = accessible name) + the breadcrumb on ONE line (point > section > page, the page's name last and bold; ShowName(false) for a page with a big title of its own: point > section; the section a tap target), each part's width from PageCrumbFitRule (middle cut first, then the point's); ShowBreadcrumb(false) = the arrow alone
-          - PageFootView.cs  -- the Page Chrome's foot: two cards, Previous (left) and Next (right), the small label over the neighbouring page's name; a missing neighbour keeps its place undrawn; the host decides what a tap turns to
-          - MediaFrame.cs  -- MediaFrame (one media item's clipped frame: a CardImage in its proportion -- ElementMediaRule.FrameAspect or a fixed one -- rectangle or arch, its Picture what motion moves) + MediaCaption (caption + credit, each hidden when empty)
-          - PictureElement.cs  -- picture: one MediaFrame + its words; inset / full bleed, rectangle / arch; on the page a tap opens the PictureViewer (the row's Tap); an Automatic preview without its words
-          - PicturePairElement.cs  -- picture pair: two frames at ElementMediaRule.PairAspect side by side with their words; on the page a tap opens both in the viewer at the one tapped
-          - CarouselElement.cs  -- carousel: a snapping NavStrip of frames at CarouselAspect with their words (App Store style: full bleed, the first item on the text's margin; sideways = the strip, up / down = the page); a swipe is its only gesture
-          - VideoElement.cs  -- video: a teaser (poster frame of the clip's proportion, play disc, caption + length badge on its own plate, credit); on the page a tap plays through the card's ONE video owner -- in place (VideoPanel, with its full-screen button to the card's player over the same playback) or in the full-screen player (the takeover); leaving pauses what it played
-          - PictureViewer.cs  -- the shared full-screen picture viewer (the gallery's lightbox page): Open(host, name, pictures, start) -- a ZoomPanSurface per page (a swipe turns, two fingers look closer), caption + credit under it
-          - InkRects.cs  -- Ink (rect, colour, word or mark) + InkRects: where the INK of some UI sits (each word of each wrapped line at its letters' band, each icon's box) in another element's space; ShownLabels (the same rule: shown, not under its own solid ground)
-          - PictureLuminance.cs  -- a picture's relative luminance read once into cells (Read), MaxIn(uv rect): the brightest part under a word
-          - ElementMotion.cs  -- one composed view's motion on its own Clock (Tick / Finish / Start for tests): entering rows hidden until past the enter line then revealed one by one, parallax pictures with the scroll, the ONE slow zoom / pan nearest the centre (Mover), the preview's entry; transform / opacity only; Reduce Motion = all still
-          - Components.uss  -- the components' looks, theme tokens + their own --ts-el-* tokens (sizes, leading, gaps, page inset, the media's radius / caption / credit / overscan / carousel cell, --ts-preview-max); every option a class; a moving picture overhangs its frame (ts-el--moves-picture); the rhythm between rows by pair
-        - LookKit/  [Any-UITK]  -- The Look Kit (_3.3 fourth round): reusable effects, each an options record + a pure rule + a small manipulator; its own assembly, namespace TileStories.LookKit, never naming the card
-          - TileStories.LookKit.asmdef  -- the kit's assembly: no references (the compiler keeps it free of the card); the runtime and the test assemblies reference it
-          - Fade.cs  -- FadeStop / FadeOptions (Ramp) / FadeRule (ColourAt between stops, hard edges, Cuts) / FadePainter (vertex-coloured bands: an exact gradient, no texture)
-          - TileRow.cs  -- TileRule (v6's azulejo in a 24-unit square as cubic paths: ground 0.16, four corner quarter discs r7 0.55, four petals, the dot r1.7 in the paper; CountFor, Place with the Reveal's squeeze) / TileRowOptions / TileRowPainter (Painter2D, crisp at any scale, Offset for Drift)
-          - Wave.cs  -- WaveRule (v6's one path, S handles reflected, stretched and risen from the foot) / WaveOptions / WavePainter
-          - Strip.cs  -- StripOptions / Strip.Apply (a tileable texture repeated along x at a height, slid by Offset) / MosaicRule (v6's woven tesserae: AlphaOf, a seamless 14-column period drawn into a texture)
-          - Reveal.cs  -- Easing.CubicBezier / RevealOptions (each piece's window of the travel, its fade share, v6's overshoot ease, the end a third up the view, Reduce Motion) / RevealRule (Progress of a row up the view, EndLine, Held -- Once keeps whole, PieceProgress / Turn / Alpha of the progress: driven by place, never time, so both ways)
-          - Drift.cs  -- DriftOptions (10 pt a second, Reduce Motion) / DriftRule.Offset (a seamless loop per period)
-          - KitTicker.cs  -- an action every frame while running on the element's own panel (made fresh on Start, rescheduled on a re-attach), its time an injectable Clock
-          - Tone.cs  -- ToneShape (Radial / Edge) / ToneOptions (anchor, reach, stops, colour, strength) / ToneRule (Distance, StopAlpha, PageAlpha, Drawn = the page's gamma darkening in linear light, NeededAlpha for a ratio, StrengthFor capped at a full peak) / TonePainter (a vertex-tinted grid: an exact soft gradient, no texture)
-        - Theme/  [Shared]  -- The app theme: ONE source (a ThemeAsset) of every colour and scale the UI Toolkit screens draw with, generated into USS and read by C#
-          - ThemeAsset.cs  -- the ScriptableObject: key, default mode, shared ThemeTokenSet
-          - ThemeResolver.cs  -- plain C#: a theme's values in one mode for C# (TryColour, TryNumber, TryPixels for px lengths; a mode's value wins over a shared one), read from the asset, never from a stylesheet
-          - ThemeModeRule.cs  -- Pure: the mode shown -- the visitor's pick > the wall's Default Mode > the theme's, each only when the theme has it
-          - ThemeController.cs  -- marks a UIDocument root ts-app ts-theme-<key> ts-mode-<mode> (Apply: PoiCardHost, SearchUIHost, ZoomControlView, CardGalleryHarness); Load(key) from
-          - TileStoriesTheme.tss  -- PanelSettings.themeUss: imports unity-theme://default + Generated/Theme.default.uss
-          - Generated/
-            - Theme.default.uss  -- GENERATED by ThemeUssGenerator from Theme.default.asset, committed (never edited by hand; ThemeUssStaleTests): one rule per mode on
-          - Fonts/  -- The app's faces: static instances cut with fontTools from google/fonts' variable fonts, OFL.txt beside each family, README.txt; beside each .ttf its TMP, UITK and UITK Halo assets (FontAtlasBuilder)
-            - Fraunces/  -- Fraunces-SemiBold.ttf (wght 600, opsz 28, SOFT 0, WONK 0): the display face; 325 glyphs
-            - AtkinsonHyperlegibleNext/  -- Regular / Medium / Bold .ttf (wght 400 / 500 / 700): the body face; 290 glyphs each (the face lacks 36 of Latin-1 + Ext-A)
-        - Shared/  [Shared]  -- cross-screen UI Toolkit support
-          - PanelSettings.asset  -- the one runtime panel; 390x844 reference resolution; themeUss = Theme/TileStoriesTheme.tss
-          - SafeAreaHelper.cs  -- notch and home-indicator padding; pure math exposed for testing; ApplyAsOffsets
-          - ScreenUIHit.cs  -- IsOverScreenUI: an EventSystem raycast hit by a PanelRaycaster (a UI Toolkit element takes pointer input there; world-space markers do not count)
-          - UrlOpener.cs  -- IUrlOpener (Open(url)) + ApplicationUrlOpener (Application.OpenURL); the seam PoiCardSheetView.OpenUrl calls through, so a test can see the call
-          - UIAccessibility.cs  -- contrast and tap-target helpers used by the accessibility tests
-      - DevTools/  -- Phase A harnesses and their data lists; one list drives both harness and tests
-        - MarkerGalleryDefinitions.cs  -- data list of every marker visual variant
-        - MarkerGalleryHarness.cs  -- spawns that list into the gallery scene, no AR or config
-        - ClusterGalleryDefinitions.cs  -- data list of cluster member-count and category mixes
-        - ClusterGalleryHarness.cs  -- spawns cluster variants
-        - DisplacementGalleryDefinitions.cs  -- data list of overlap group sizes, angles and algorithms; drives DisplacementGalleryTests
-        - DisplacementDemoLayout.cs  -- on a flat demo wall, members on a golden-angle spiral, each with an optional faded reference copy (side_by_side / overlay / off)
-        - DisplacementDemoSpawner.cs  -- reference copies do not (never move); IsAllowed / ShouldSpawn (the LOD demo field wins) / PausesLod
-        - OrientationGalleryDefinitions.cs  -- data list of the 11 orientation gallery entries
-        - OrientationGalleryHarness.cs  -- orbit/pitch/roll camera rig + SpawnEntry (shared by the visual harness and OrientationGalleryTests)
-        - EffectsPreviewSpawner.cs  -- dev-only "Add effects demo grid" (effect_defaults.preview): 3 stacked blocks -- quick row (No effect/Pulse/Spin Ring), combo row
-        - EffectsPreviewFocus.cs  -- lives on the grid root: owns the dedicated grid camera (main camera FOV/target, depth +100, neutral clear), copies the main camera rotation each
-        - DevPreviewGridLayout.cs  -- Shared pure N-block grid layout maths (GridExtent/FitDistance/ChooseColumns/CellPositions; each block starts its own row) used by both
-        - DevPreviewCameraDolly.cs  -- shared "move closer to a marker" manual zoom/pan offset on top of a demo grid's own auto-fit framing, clamped and reset on rebuild; deliberately
-        - DevCameraInput.cs  -- shared free-fly input reader (WASD/RMB-drag/Alt+LMB-drag/arrows/scroll), gated on the mouse being over the Game view; used by both demo-grid Focus
-        - OutlinePreviewSpawner.cs  -- P5. Dev-only "Add outline demo grid" (outline_preview): one no-outline control cell + one cell per outline level
-        - OutlinePreviewFocus.cs  -- Same shape as EffectsPreviewFocus (dolly zoom/pan included), for the outline grid's own camera
-        - DemoFieldLayout.cs  -- 
-        - DemoFieldSpawner.cs  -- spawns the layout as real POI_Marker instances at a given pose in the wall's own space (no separate camera: LOD needs the real one); IsAllowed /
-        - DemoFieldStage.cs  -- Plain C#: where a real-camera demo stands
-        - SearchDemoLayout.cs  -- ); DemoSynonymGroup / DemoMaterialField / AddDemoVocabulary
-        - SearchDemoCheck.cs  -- for the Live Search Readout and the tests
-        - SearchDemoSpawner.cs  -- IsAllowed / ShouldSpawn (the LOD field and the displacement demo win) / PausesLod
-        - CardGalleryDefinitions.cs  -- Phase A data list of the card gallery: every header variant x short / long / no-subtitle content x stop
-        - CardGalleryDefinitions.About.cs  -- status, rich_text, quick_facts, fun_fact, pull_quote, process_steps, swatches, actions entries (mirrors `BuiltInBlocks.About.cs`'s family)
-        - CardGalleryDefinitions.Stories.cs  -- timeline, person, story_chapters, compare_points, dialogue entries
-        - CardGalleryDefinitions.Visit.cs  -- wall_locator, today_map, related, practical_info entries
-        - CardGalleryDefinitions.Media.cs  -- gallery, before_after, zoom_image, hotspot_image entries (video stays in its own `.Video.cs`, added 9B); (10A.2b.3) model_3d turntable: default
-        - CardGalleryDefinitions.Play.cs  -- knowledge_check, poll, collect entries
-        - CardGalleryDefinitions.Community.cs  -- feedback entries
-        - CardGalleryDefinitions.Ar.cs  -- show_on_wall entries
-        - CardGalleryDefinitions.Meta.cs  -- sources entries
-        - CardGalleryDefinitions.Story.cs  -- the story entries: the magazine (a full-bleed picture first), a short and a tall story, a sheet per element (text, structure AND media: a row per style option, SheetRowsOf; media with captions + credits), the Open Row's three emphases, a Custom preview, the four media rows (video in place / player), a story per motion (reveal, parallax, slow zoom beside a pan)
-        - CardGalleryHarness.cs  -- Shows one gallery entry at a time on the real PoiCardSheetView in a phone-width frame (the PanelSettings reference width); Left/Right step, Space
-        - HotspotPinRule.cs  -- Pure (Runtime/Blocks): JumpTarget(opensBlock, jumpTargets) -- the block a hotspot pin jumps to, "" when it opens its own text
-        - CardNavGalleryDefinitions.cs  -- Phase A data list of the kept navigation elements, nav_contents (authored after the header) and the layouts (Family Pager on top) x the five cases
-        - CardNavGalleryHarness.cs  -- Phase A harness (Dev/CardNavGallery): shows one CardNavGalleryDefinitions entry at Full on the CardGalleryHarness beside it, in its case's language
-        - CardGalleryMedia.cs  -- Dev-only IMediaSource of the Phase A gallery: the Pictures made in memory
-        - CardGalleryDefinitions.Audio.cs  -- The audio_guide part of the gallery list: both looks x short / long / no captions / no speed chip / a missing clip; Clips
-        - CardGalleryDefinitions.Video.cs  -- The video part of the gallery list: Videos (name -> generated file + length), both looks x poster / no poster / no captions / long chapters / a
-        - ManualVideoOutput.cs  -- An IVideoOutput that decodes nothing and whose time moves only when told (Advance): no frame until time first moves after Play (the poster shows), a
-        - GalleryVideo/  -- gallery_short.mp4 (12 s) and gallery_long.mp4 (95 s): 160x90, 10 fps, silent, written by Editor/DevTools/CardGalleryVideoGenerator
-        - ManualAudioOutput.cs  -- A silent IAudioOutput whose clip time moves only when told: the Phase A gallery card's device, and what tests hand CardAudioService so audio time is
-        - ManualArWall.cs  -- A stand-in IArWall for the gallery and tests: its own frame at the origin, IsLocalised settable (raises LocalisationChanged), an optional viewer, a
-        - ManualPreviewStage.cs  -- A fake IPreviewStage that never touches the scene: loads (and fails) synchronously, counts loads/failures/alive handles; what CardPreviewServiceTests
-      - Blocks/  -- the per-POI content block system, pure C#
-        - BlockFieldDefinition.cs  -- BlockFieldType (Elements = typed element rows, _3.1 5.5) + one field's schema
-        - FieldShownWhen.cs  -- When the Editor draws a block field: Looks(variants) / Choice(field, options) / Filled(field) over the block's own values
-        - FieldVisibilityRule.cs  -- Pure: the one judge of ShownWhen -- ResolvedVariant (own, else the Block Library's), Choice via BlockLibraryRule.Choice, IsShown for a block field
-        - BlockKindDefinition.cs  -- ShowsFor + NotShownForPoiNote (a kind with nothing to show for a POI; 6B: ShowsFor(poi, block, wallPois)), FooterVariants; (6C) the common fields; OwnFields, and a composing kind's Preview surface fields (BlockSurfaces) after its own
-        - BlockRegistry.cs  -- Register refuses a broken or duplicate kind (Validate: also a second / nested Elements field, a surface key; ValidateFields shared with ElementRegistry), TryGet, CreateView; (8A) Validate also refuses a show-after-viewed field that is not one of
-        - BuiltInBlocks.cs  -- + the shared long-text help; the definitions and their constants live in one partial per family (6C split)
-        - BuiltInBlocks.About.cs  -- header (+ Show Level; 7A: the picture looks and their fields, HeaderImageVariants, HeaderShowsPicture), status, quick_facts, rich_text, fun_fact; story (the composed kind: its Page field, OpenWordsKey)
-        - BuiltInBlocks.Stories.cs  -- timeline, person, story_chapters, compare_points (OtherPoi, default heading compare_heading)
-        - BuiltInBlocks.Visit.cs  -- practical_info (PracticalInfoIcons); (7B) wall_locator (strip / neighbours, no fields), today_map (static / bridge; map, lat, lng, maps_url), related
-        - BuiltInBlocks.Meta.cs  -- sources (default heading sources_heading)
-        - BuiltInBlocks.Media.cs  -- gallery (carousel / grid / filmstrip / stack), before_after (slider), zoom_image (pinch); (7B) hotspot_image
-        - BuiltInBlocks.Play.cs  -- knowledge_check
-        - BuiltInBlocks.Community.cs  -- feedback (thumbs / stars; one Question field, empty = the card's own for the look)
-        - BuiltInBlocks.Ar.cs  -- show_on_wall (button / with_neighbours; no fields)
-        - BuiltInBlocks.Navigation.cs  -- The navigation family's kind: nav_contents (Contents, kept for a later rebuild: _3.3 TODOs)
-        - BuiltInBlocks.Guides.cs  -- audio_guide
-        - SwipeGrabRule.cs  -- Pure: ClaimsPointer(travel) -- a finger on a swipeable card is taken by the card only once it moved past a slop AND is clearly sideways; else the
-        - PollRule.cs  -- Pure: a poll's options (rows with words, at most six, each keeping its authored row), CanShow (a question + two options), EventValue, Percentages
-        - CollectRule.cs  -- Pure: the wall's collectable items counted from the config (every collect block of every point, Block Library aware), Progress
-        - DialogueRule.cs  -- Pure: a dialogue's lines with their flat choice_1..3 / reply_1..3 slots, Problems
-        - BlockLibraryRule.cs  -- default variant
-        - ActionsRule.cs  -- Pure: which buttons an actions block draws (a known action; the sticky look only the first), the CardStrings key an action with no words of its own
-        - RepeatedActionRule.cs  -- Pure: the actions the SHOWN blocks of a card offer more than once (Actions buttons, the pinned sticky one, Show On Wall blocks), each with every
-        - BlockRefRule.cs  -- Pure: where a BlockRef can take the visitor -- JumpTargets(entries, isRevealed) = the shown blocks of the scrolling stack
-        - BlockStackBuilder.cs  -- required field empty, a required Items field or Elements Page with no complete row (NoCompleteRow), a required picture MediaPathRule refuses (InvalidMedia, 7A)
-        - BlockFieldReader.cs  -- HasContent per type; ItemValue
-        - SheetStopRule.cs  -- / full stop heights, Open At, where a released drag or flick snaps (or closes); CoversScreenTop (6C: only full); RevealsBlocks
-        - HeroRule.cs  -- Pure: the bar and the hero -- Height (max(min, Full): the whole sheet, under the floating bars), WordsBottom (the foot of what the visitor SEES at the stop, VisibleAt: Half's or Full's height, above a floating bottom bar's clearance), BarShowsTitle (Peek, or the hero's title scrolled away), InView / VisiblePart
-        - HeroMotionRule.cs  -- Pure: hero_motion (pan / zoom / none) -- Phase (26 s there and back, eased), PanOffset, Scale, Parallax (0.45), TextRise / TextOpacity (the words whole at rest at every stop; only the scroll fades them, over the way it carries them to the chrome's foot, MinFadeSpan at least); Reduce Motion
-        - HeroWordsRule.cs  -- Pure: Words On Picture -- the looks (tone_halo default / edge_scrim / halo_only, HasHalo / HasLayer), the prototype's stops, Layer (the tone at the words' corner or the scrim up from their foot, its reach times Tone Spread, grown until every word lies in the dense part), Spread (0.4..1.5, default 1)
-        - HeroActionsRule.cs  -- Pure: Of(entries) -> the hero's Primary (the first footer Actions block) and Listen (the first pinned-top audio guide, else the first audio guide)
-        - HeroTitleFitRule.cs  -- Pure: Lines (a title wrapped greedily into a width by a measure), NeedsNotice (3+ lines), AdvanceWidth
-        - MediaPathRule.cs  -- Pure: MediaKind, MediaPathProblem; Check (a path RELATIVE to the wall's media folder with a file type of the field's kind: png / jpg / jpeg)
-        - ZoomPanRule.cs  -- Pure: ZoomPan (scale + offset); fit whole at 1, 1..MaxScale, zoom about a point, pan without empty edges, a fitting side centred
-        - SpotlightCropRule.cs  -- Pure: the spotlight_crop placement -- cover the frame, enlarge zoom times, the focus as near the centre as the edges allow, where the ring goes
-        - CardTapRule.cs  -- vs a drag, and when a tap closes the card (on nothing, setting on, card open)
-        - TapOutsideDismissal.cs  -- or any other tap / selection change cancels it
-        - CardServices.cs  -- The card's ONE typed service lookup: Add<T> (a second T is refused), Get<T> (null when absent), Has<T>, Remove<T>; static Shared, filled by an app at
-        - CardStringSources.cs  -- The visitor words an APP adds: one CardStringTable per app under the app's name
-        - CardLanguageRule.cs  -- Pure: which language a card speaks -- Choices (the wall's Languages, blanks and repeats dropped), Fallback (the wall's FIRST language), Shown
-        - CardContextBuilder.cs  -- Pure: what one card is bound with, for both hosts -- Languages (shown + the wall's first as the fallback), NeedsMediaSource
-        - CardTrackRule.cs  -- Pure: WholeCells / CellWidth of a horizontal swipe track -- the cells are stretched so a whole number fills the strip
-        - CardDemoRule.cs  -- Pure: the developer-only demo card -- IsAllowed (Editor or a development build, never release), PoiToOpen
-        - CardStrings.cs  -- Pure: the card's UI texts
-        - WallAxisRule.cs  -- Pure: a wall's main axis
-        - RelatedPoisRule.cs  -- Pure: which points a related block lists -- Pick
-        - SwipePageRule.cs  -- Pure: Direction(travel, pageWidth) -- +1 next / -1 previous / 0 not a swipe; far enough sideways (MinTravelShare of the page width) and clearly more
-        - WebLinkRule.cs  -- Pure: IsOpenable -- a web link a Directions button may hand to IUrlOpener
-        - ContentSeenRule.cs  -- Pure: HasSeenAll(offset, range, viewport) -- the visitor has seen the card's content when the stack reached its end (within EndTolerance) or all of
-        - Navigation/  -- the card's ontology as data; the nav model, rules and elements join here
-          - FamilyDefinition.cs  -- One family: Key, Order, LabelKey (a CardStrings key, so the visitor's word is data), InNav, AtEnd
-          - BuiltInFamilies.cs  -- The families that have kinds as constants (the ONE home for each name, read by every BlockKindDefinition.Family) + Register(registry), called by; Order = the card's reading order and the bar's: About 10, Stories 20, Media 30, AR 35, Listen 40, Play 60, Community 65, Visit 70
-          - NavOntologyRule.cs  -- Pure: the collapse rules of _3.2 2.5 -- IsTarget
-          - NavScrollRule.cs  -- Pure: _3.2 4.4 -- Range, TargetOffset (slot top clamped to [0, range]), CurrentSection
-          - ReadingTimeRule.cs  -- Pure: Minutes(kind, instance, clipSeconds) -- a clip kind: the clip's length rounded up to whole minutes; a composing kind: ElementRules.Minutes; else the Reading Time field
-          - NavFacetRule.cs  -- Pure: BlockFacts (format, minutes, needs), NavFacets (the visitor's format / time limit / withouts), the ONE rule drawer_tree reads
-          - PageCrumbFitRule.cs  -- Pure: Widths(natural, available, floor) of the page breadcrumb's three parts -- the middle part is cut first, then the point's, the page's name last
-          - CompactRowRule.cs  -- Pure: the compact row's words for a stack entry -- heading, else the kind's default heading, else BlockSummaryRule's first words (FromFirstWords)
-          - SectionSheetRule.cs  -- Pure: the scroll's chapters -- Runs (consecutive blocks of one family; bare for a family that opens no section), Looks; a family's colour names (InkOf, GlassOf, LightOf, Light2Of, SweepOf)
-          - LitBlockRule.cs  -- Pure: Pick -- the shown block whose centre is nearest 45 % down the viewport (the block whose rim catches the moving light)
-          - AccordionRule.cs  -- Pure: the card's ONE accordion mechanism (the stack's rows, nav_contents' titles) -- ClosedByOpening (One At A Time), ClosedByBack
-          - CardLayoutRule.cs  -- Pure: the card's layout (scroll / accordion / tabs / pages; anything else reads as scroll), Effective, ParksSections, TopElement (pages, and tabs with neither bar: the Family Pager), ShowsCompact, OneOpenAtATime, SpySection / SpyBlock
-          - FullViewSiblingRule.cs  -- Pure: which blocks the full view swipes between -- Siblings(model, registry, key) = the key's SECTION's targets whose kind lists Expandable
-          - NavContentsRule.cs  -- Pure: SectionsFirst(entry, settings) -- a synthesized contents block always, an authored one by its Rows field, else the Block Library's, else
-          - NavBackRule.cs  -- Pure: _3.2 4.5 -- Next(settings, fullViewOpen, stop) -> LeaveToApp / CloseFullView / LowerToHalf / LowerToPeek / CloseCard; StepsDown
-          - CardChromeRule.cs  -- Pure: what chrome the card shows -- ScrollState / Next; the end: AtEnd on the range without the bottom area (it never hides within its own height of the end), KeepTheEnd (the stack follows the viewport the area shrinks there), GlideOffset (the content's ease-out glide to it over the area's duration); a bottom bar that floats (BottomNavFloats) takes no room, so the floor never hides it
-          - NavSlotRule.cs  -- Pure: TopElement(nav settings, model, topElement) -- the wall's Top Bar pick, only when the model shows navigation, the key is a registered top
-          - NavStripRule.cs  -- Pure: a sideways strip's offset -- MaxOffset, Clamp, OffsetToShow (the least move that shows a whole item), OffsetToCentre, SnapOffset (the nearest item start a released snapping strip rests on)
-          - SectionStyleRule.cs  -- Pure: an OPEN section's look -- every Sections option read with its default (TintDepth clamped 40..340, Replay), Of (the group's Section Style over Vary over the card's Start; no divider before the first, none before a Tiles / Wave Start: OrnamentStart, one ornament per boundary), TintToken / TextOf, AmountAt / Stops (Bands every other section, the fade over Tint Depth, then the paper; Bands flat), Tint (v6's sRGB mix painted exactly through the panel's linear blend; a dark tint over the light sheet drawn a little more opaque so its hue holds), BlendLinear
-          - NavBarRule.cs  -- Pure: the Navigation Bar -- Items (the wall's Bar Groups rows or the six DefaultRows: AR inside Media, Community inside Play), Entries (a card's groups with targets, the table's order), EntryOf, Words, Shows, every option read with its default (a pre-v5 "under_title" = Top; Chosen Colour and Icon Colour default Group), RaisedDepth (-1..1, default 1), IconToken (a group's -text / the accent's text tone / the idle ink), InkOn (the ink made for a colour), ChosenDisc, OverHero, ClearsHeroFoot; LocateButton, StickyAction / StickyActionShown (Automatic: the old sticky action left out while the bar is at the Bottom)
-          - NavBarShapeRule.cs  -- Pure: the bar's ONE drawn path -- a rounded bar whose top edge rises into one smooth bell at BumpX (the disc's centre): its crest the raised disc's own arc, left at LeaveAngle for a soft shoulder landing flat on the edge, C1 at every join; near a side the shoulder narrows into the top corner; Raised Depth (EdgeRise, CrestRadius): a lower bell, the flat edge at 0, below 0 a cradle = the bell's edge mirrored about the flat edge (concentric with the disc at -1, --ts-navbar-cradle-gap out); Mirror for Top; Radius per shape; Slide (v5's cubic-bezier(.3, 1.4, .5, 1): the overshoot)
-          - NavLabelRule.cs  -- Pure: Labels (icon / text / icon and text) -- ShowsIcon / ShowsWords; an item with no icon (a format) always shows its words
-          - NextUpRule.cs  -- + ShowsPosition(layout): false under pages (the Family Pager's N of M is the one counter)
-          - BarSheetRule.cs  -- Pure: OpensKinds(tappedSection, currentSection, kindCount) -- bar_sheet's tap: a second tap on the CURRENT section with two kinds or more
-          - ProgressMapRule.cs  -- Pure: Widths(counts, minimums, available) -- the progress map's pieces sized by target count, none under its minimum (water-filling), every minimum
-          - FloatingSlotRule.cs  -- Pure: FloatingSlotRule.Bottom (a gap above the sheet's top edge, never past the layer's top; when it cannot rest on or above the sheet -- Full to the top -- a gap under the chrome row, never over the X or settings), Shown
-          - LocateFabRule.cs  -- Pure: the Locate Button -- Shown (the bar and its Locate Button on, Half / Full, not slid away with the bar), Bottom (a gap over the bar's highest point -- the raised disc's top --, a sticky footer or the foot), LabelFits (the chip clear of the words' ink), OverPicture (the pin on the hero's picture: its halo); its look read with defaults (Style, Colour, Size 1 in 0.6..2, Floats, LabelShown, HasGlass, Tokens per Colour); PinHeight, FloatBox / ShadowWidth / ShadowHeight / FloatBottom / Standing, Touch (everything standing at the float's top, never under 44); the motion as functions of time (Rise: 7 pt over 2.6 s eased, ShadowScale / Alpha, Ping)
-          - CardNavModel.cs  -- Pure: the map of one open card every nav element reads -- Build(stack entries, registry, CardSettings, isRevealed) -> GroupBy, Sections (kinds, targets), Targets, Runs, ShowsNavigation, BarSections / MoreSections
-        - KnowledgeCheckRule.cs  -- Pure: which question rows a knowledge_check look can show
-        - FeedbackRule.cs  -- Pure: a feedback vote (thumbs 0 / 1, stars 1..5): IsValid, EventValue ("down" / "up" / "1".."5"), Stored (a vote the look cannot have = no vote)
-        - State/  -- The card's local state and its events seam
+  - Framework/  -- code and defaults that behave the same for every wall; one folder per domain (verdict_structure 3, 5); never names a wall
+    - Services/  -- the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme); names no domain above it
+      - LookKit/  -- assembly TileStories.LookKit: reusable UI Toolkit effects; references nothing of the project, the runtime references it
+        - TileStories.LookKit.asmdef  -- the kit's assembly: no references (the compiler keeps it free of the card); the runtime and the test assemblies reference it
+        - Drift.cs  -- DriftOptions (10 pt a second, Reduce Motion) / DriftRule.Offset (a seamless loop per period)
+        - Fade.cs  -- FadeStop / FadeOptions (Ramp) / FadeRule (ColourAt between stops, hard edges, Cuts) / FadePainter (vertex-coloured bands: an exact gradient, no texture)
+        - KitTicker.cs  -- an action every frame while running on the element's own panel (made fresh on Start, rescheduled on a re-attach), its time an injectable Clock
+        - Reveal.cs  -- Easing.CubicBezier / RevealOptions (each piece's window of the travel, its fade share, v6's overshoot ease, the end a third up the view, Reduce Motion) / RevealRule (Progress of a row up the view, EndLine, Held -- Once keeps whole, PieceProgress / Turn / Alpha of the progress: driven by place, never time, so both ways)
+        - Strip.cs  -- StripOptions / Strip.Apply (a tileable texture repeated along x at a height, slid by Offset) / MosaicRule (v6's woven tesserae: AlphaOf, a seamless 14-column period drawn into a texture)
+        - TileRow.cs  -- TileRule (v6's azulejo in a 24-unit square as cubic paths: ground 0.16, four corner quarter discs r7 0.55, four petals, the dot r1.7 in the paper; CountFor, Place with the Reveal's squeeze) / TileRowOptions / TileRowPainter (Painter2D, crisp at any scale, Offset for Drift)
+        - Tone.cs  -- ToneShape (Radial / Edge) / ToneOptions (anchor, reach, stops, colour, strength) / ToneRule (Distance, StopAlpha, PageAlpha, Drawn = the page's gamma darkening in linear light, NeededAlpha for a ratio, StrengthFor capped at a full peak) / TonePainter (a vertex-tinted grid: an exact soft gradient, no texture)
+        - Wave.cs  -- WaveRule (v6's one path, S handles reflected, stretched and risen from the foot) / WaveOptions / WavePainter
+      - Runtime/  -- assembly TileStories.Services (references nothing of the project): the non-visual services; Ui/ and Words/ join TileStories by .asmref
+        - TileStories.Services.asmdef  -- the Services assembly: references nothing of the project; TileStories, the Editor and the tests reference it
+        - Audio/  -- the audio seam: the output port and its Unity output, the route watcher, and the pure audio rules (interruption, speed, time, VTT)
+          - AudioInterruptionRule.cs  -- pure: what OnApplicationPause and a lost output route (Bluetooth disconnect) do to a playing clip -- pause on interruption, resume only on the
+          - AudioSpeedRule.cs  -- pure: OptionsOf(speeds) -- the speed chip's list (default / wide), the next speed a tap cycles to
+          - AudioTimeRule.cs  -- pure: "m:ss / m:ss" time text, scrubber fraction <-> seconds, clamps a seek to [0, length]
+          - IAudioOutput.cs  -- the sound-device seam: Play / Pause / Seek / Volume / Length / Position / IsPlaying, so the service never touches an AudioSource directly
+          - OutputRouteWatcher.cs  -- pure: judges an Android output-route poll's readings (headphones / Bluetooth / speaker) for a route the app was not told about through a callback
+          - UnityAudioOutput.cs  -- the real IAudioOutput: wraps ONE AudioSource (CardAudioPlayer's)
+          - VttRule.cs  -- pure: parses a .vtt captions file into cues (start / end / text), CueAt(cues, time) -- the caption line of the moment, or none between cues
+        - Logging/  -- DevLog: one-line summaries by default, per-item detail off unless switched on
+          - DevLog.cs  -- + DevLog.Detail / IsOn: per-item / per-frame detail lines, off by default, one line each (no stack trace); ticked in TileStories > Detail Logs
+        - Media/  -- the media seam: IMediaSource, the Resources source, the stock library, scoped loads and the media path rule
+          - CardMediaLibrary.cs  -- ScriptableObject: a plain (key, MediaKind) -> asset lookup with a short Editor note per entry, same shape as SpriteKeyLibrary / FontKeyLibrary
+          - CardMediaLibraryLookup.cs  -- Where the two libraries a "default:<key>" value resolves from come from: Framework (Resources.Load("TileStories/CardMediaLibrary")) and
+          - IMediaSource.cs  -- / Release(path); null for a missing file, never an exception
+          - MediaPathRule.cs  -- Pure: MediaKind, MediaPathProblem; Check (a path RELATIVE to the wall's media folder with a file type of the field's kind: png / jpg / jpeg)
+          - ResourcesMediaSource.cs  -- keyed by (path, Type) so an mp3 and its .vtt sharing a base name are tracked and released independently
+          - ScopedMediaSource.cs  -- one bound view's window onto the media source: remembers every Load and ReleaseAll gives them back (BlockStackView scopes each view)
+        - Metrics/  -- the metrics port: the card events interface and its logging implementation
+          - ICardEvents.cs  -- the telemetry seam: ICardEvents.Raise(CardEvent), CardEvent (kind, wall, POI, block, look, value), CardEventKinds (feedback); no backend
+          - LogCardEvents.cs  -- the default sink: one "[Card] event ..." log line in the Editor and development builds
+        - Paths/  -- FrameworkPaths: the one table of the Framework's asset paths
+          - FrameworkPaths.cs  -- the one table of the Framework's asset paths (the domains' roots, RuntimeRoots, CardViewFolders, folders, assets, the Phase A gallery scenes, the walls' roots); every tool, harness and test names a Framework path through it (10-structure 1.6)
+        - Resources/  -- framework boot-time defaults loaded through Resources (inner paths kept, so no Resources.Load string changes)
+          - TileStories/  -- the Resources root the framework loads from: the stock media library, its media and the default theme
+            - CardMediaLibrary.asset  -- the Framework's own default media library (CardMediaLibraryGenerator), resolved at runtime by CardMediaLibraryLookup.Framework
+            - CardMedia/  -- the generated default media itself, all CC0 (README.txt says so)
+              - README.txt  -- generated by CardMediaLibraryGenerator.cs, CC0
+              - audio/  -- chime.wav (3 s, no captions), ambient.wav (10 s) + ambient.vtt
+              - models/  -- azulejo_arch.glb: the generated default 3D model (GlbWriter)
+              - panoramas/  -- tiled_room_360.jpg: the generated default 360 picture
+              - pictures/  -- azulejo_blue.png, azulejo_ochre.png, azulejo_detail.png, panel_plain.png, poster_plain.png, map_plan.png: the generated default pictures
+              - video/  -- tile_pattern.mp4 (~4 s, MediaEncoder, sliding tile motion, low bitrate)
+            - Themes/  -- Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes/Theme.default)
+              - Theme.default.asset  -- The framework's default ThemeAsset (ThemeController.Load("default")): the light (default) and dark palettes, accents, type roles and scales
+        - Saves/  -- the visitor's save store: ICardStateStore, the PlayerPrefs store, the memory store and DeviceStateStore
+          - DeviceStateStore.cs  -- where this device keeps its visitor's state (the card's answers / votes / language / mode, recent searches, the last view): App (PlayerPrefs) and Current, what every reader uses -- a test run's own store in a test (IsolatedVisitorState)
           - ICardStateStore.cs  -- string keys to string values (TryGet / Set / Remove): what CardLocalState keeps its state in
           - MemoryCardStateStore.cs  -- forgets everything with the app: the Phase A gallery's and the scene tests' store, so a run never touches the developer's saved answers
           - PlayerPrefsCardStateStore.cs  -- the app's store: PlayerPrefs, every write saved at once (DeviceStateStore.App; nothing else names PlayerPrefs: VisitorStateIsolationTests)
-          - DeviceStateStore.cs  -- where this device keeps its visitor's state (the card's answers / votes / language / mode, recent searches, the last view): App (PlayerPrefs) and Current, what every reader uses -- a test run's own store in a test (IsolatedVisitorState)
-          - CardLocalState.cs  -- the ONE store of what a visitor did on the cards on this device: Answer / SetAnswer (per question row), Vote / SetVote, Seen / MarkSeen, Language /
-          - ICardEvents.cs  -- the telemetry seam: ICardEvents.Raise(CardEvent), CardEvent (kind, wall, POI, block, look, value), CardEventKinds (feedback); no backend
-          - IPollResults.cs  -- Where a poll would get other visitors' votes (TryGet by wall + POI + block -> counts per authored row); NoPollResults, the only implementation today
-          - LogCardEvents.cs  -- the default sink: one "[Card] event ..." log line in the Editor and development builds
-        - CardStatusRule.cs  -- token step when the wall draws no ring, the outline row's name; Scale (every known row by damage)
-        - GlossaryMarkup.cs  -- 
-        - CardGlossary.cs  -- 
-        - Media/  -- the media seam
-          - IMediaSource.cs  -- / Release(path); null for a missing file, never an exception
-          - ResourcesMediaSource.cs  -- keyed by (path, Type) so an mp3 and its .vtt sharing a base name are tracked and released independently
-          - ScopedMediaSource.cs  -- 
-          - CardMediaLibrary.cs  -- ScriptableObject: a plain (key, MediaKind) -> asset lookup with a short Editor note per entry, same shape as SpriteKeyLibrary / FontKeyLibrary
-          - CardMediaLibraryLookup.cs  -- Where the two libraries a "default:<key>" value resolves from come from: Framework (Resources.Load("TileStories/CardMediaLibrary")) and
-        - Audio/  -- The card audio service, pure rules first
-          - VttRule.cs  -- pure: parses a .vtt captions file into cues (start / end / text), CueAt(cues, time) -- the caption line of the moment, or none between cues
-          - AudioSpeedRule.cs  -- pure: OptionsOf(speeds) -- the speed chip's list (default / wide), the next speed a tap cycles to
-          - AudioTimeRule.cs  -- pure: "m:ss / m:ss" time text, scrubber fraction <-> seconds, clamps a seek to [0, length]
-          - AudioSwitchRule.cs  -- pure: switch-or-queue when another POI's audio starts (container.audio_when_another_starts), the crossfade this session's audio_when_another_starts /
-          - AudioInterruptionRule.cs  -- pure: what OnApplicationPause and a lost output route (Bluetooth disconnect) do to a playing clip -- pause on interruption, resume only on the
-          - OutputRouteWatcher.cs  -- pure: judges an Android output-route poll's readings (headphones / Bluetooth / speaker) for a route the app was not told about through a callback
-          - MiniPlayerRule.cs  -- pure: StopsWithCard(keepAudio, currentPoiId, cardPoiId) -- whether closing/switching the card stops the audio; IsVisible
-          - IAudioOutput.cs  -- the sound-device seam: Play / Pause / Seek / Volume / Length / Position / IsPlaying, so the service never touches an AudioSource directly
-          - UnityAudioOutput.cs  -- the real IAudioOutput: wraps ONE AudioSource (CardAudioPlayer's)
-          - ICardAudio.cs  -- the card's one audio owner's contract: Play(track) / Pause / Resume / Seek / SetSpeed / Stop, State, Current, Changed event -- a view never owns an
+        - Speech/  -- speech input seams: ITranscriber and the voice search state machine
+          - ITranscriber.cs  -- the speech-to-text seam
+          - VoiceStateMachine.cs  -- idle/listening/processing states and their transitions
+        - Ui/  -- the UI shared by every domain (joins TileStories by .asmref until its own assembly): the theme and the panel kit
+          - Services.Runtime.Ui.asmref  -- joins this folder to TileStories (by GUID)
+          - Shared/  -- the panel kit both UI systems use: PanelSettings, safe area, screen hit test, accessibility helpers, sprite and font key libraries
+            - FontKeyLibrary.cs  -- CopyFrom
+            - PanelSettings.asset  -- the one runtime panel; 390x844 reference resolution; themeUss = Theme/TileStoriesTheme.tss
+            - SafeAreaHelper.cs  -- notch and home-indicator padding; pure math exposed for testing; ApplyAsOffsets
+            - ScreenUIHit.cs  -- IsOverScreenUI: an EventSystem raycast hit by a PanelRaycaster (a UI Toolkit element takes pointer input there; world-space markers do not count)
+            - SpriteKeyLibrary.cs  -- the sprite-key lookup contract shared by icon and shape libraries
+            - UIAccessibility.cs  -- contrast and tap-target helpers used by the accessibility tests
+          - Theme/  -- the theme: ThemeAsset, ThemeController, the generated USS and the .tss every panel loads
+            - ThemeAsset.cs  -- the ScriptableObject: key, default mode, shared ThemeTokenSet
+            - ThemeController.cs  -- marks a UIDocument root ts-app ts-theme-<key> ts-mode-<mode> (Apply: PoiCardHost, SearchUIHost, ZoomControlView, CardGalleryHarness); Load(key) from
+            - ThemeModeRule.cs  -- Pure: the mode shown -- the visitor's pick > the wall's Default Mode > the theme's, each only when the theme has it
+            - ThemeResolver.cs  -- plain C#: a theme's values in one mode for C# (TryColour, TryNumber, TryPixels for px lengths; a mode's value wins over a shared one), read from the asset, never from a stylesheet
+            - TileStoriesTheme.tss  -- PanelSettings.themeUss: imports unity-theme://default + Generated/Theme.default.uss
+            - Fonts/  -- the app's two faces as static TMP + UI Toolkit (+ halo) font assets; README.txt says how they are built
+              - README.txt  -- the two faces, their TMP / UITK / halo assets and how FontAtlasBuilder builds them (static atlases only)
+              - AtkinsonHyperlegibleNext/  -- Regular / Medium / Bold .ttf (wght 400 / 500 / 700): the body face, with its TMP, UITK and UITK Halo assets and OFL.txt
+              - Fraunces/  -- Fraunces-SemiBold.ttf: the display face, with its TMP, UITK and UITK Halo assets and OFL.txt
+            - Generated/  -- Theme.default.uss: GENERATED from the theme asset by ThemeUssGenerator; never edited by hand
+              - Theme.default.uss  -- GENERATED by ThemeUssGenerator from Theme.default.asset, committed (never edited by hand; ThemeUssStaleTests): one rule per mode on
+        - Web/  -- UrlOpener: the app's URL opener
+          - UrlOpener.cs  -- IUrlOpener (Open(url)) + ApplicationUrlOpener (Application.OpenURL); the seam PoiCardSheetView.OpenUrl calls through, so a test can see the call
+        - Words/  -- the framework's card words: CardStrings, its table and sources, the glossary markup (joins TileStories by .asmref: they name CardConfigData records)
+          - Services.Runtime.Words.asmref  -- joins this folder to TileStories (by GUID)
+          - CardLanguageRule.cs  -- Pure: which language a card speaks -- Choices (the wall's Languages, blanks and repeats dropped), Fallback (the wall's FIRST language), Shown
+          - CardStrings.asset  -- The framework CardStringTable (en + pt): close, fun_fact_label/hint, status_heading/unknown_mark/unknown/percent, sources_heading/verified/draft
+          - CardStrings.cs  -- Pure: the card's UI texts
+          - CardStringSources.cs  -- The visitor words an APP adds: one CardStringTable per app under the app's name
+          - CardStringTable.cs  -- the framework's default wording of every card UI text: one row per key, a text per language and a where-note
+          - GlossaryMarkup.cs  -- pure: splits a card text into paragraphs and [[term]] / [[shown|term]] glossary runs
+      - Editor/  -- Editor tools of the shared services (TileStories.Editor by .asmref): the DevLog menu, fonts, media, theme
+        - Services.Editor.asmref  -- joins this folder to TileStories.Editor (by GUID)
+        - DevLogMenu.cs  -- sets DevLog.Enabled, remembered in EditorPrefs "TileStories.DetailLogDomains", re-applied after every domain reload ([InitializeOnLoad])
+        - Fonts/  -- the static font atlases' builder and the shipped characters it builds them from
+          - FontAtlasBuilder.cs  -- TileStories > Fonts > Rebuild Theme Font Atlases: every .ttf under Services/Runtime/Ui/Theme/Fonts -> a static TMP asset (padding 6, 1024 page), a static TextCore asset every UI Toolkit text draws (padding 6, 1024) and its static halo twin "<name> UITK Halo.asset" (HaloAtlasPadding 18 on a 2048 page: only the hero words' halo copies; a glow reaches only as far as the SDF), refilled in place (GUIDs kept); HaloTwinOf; then each theme's weights, the twins' among themselves
+          - ShippedTextCharacters.cs  -- Collect(): every character a visitor can be shown, each with its source
+        - Media/  -- the stock media library generator and the .vtt importer
+          - CardMediaLibraryGenerator.cs  -- Menu "TileStories/Dev/Regenerate Default Media Library": writes 6 pictures + a README (Texture2D.EncodeToPNG), 2 audio clips + one .vtt
+          - VttTextImporter.cs  -- [ScriptedImporter(1, "vtt")]: a .vtt captions file becomes a plain TextAsset (the file's text), so it can sit in a wall's Media Folder and be picked
+        - Theme/  -- the theme stylesheet's generator, the theme asset's inspector and the hero title measure
+          - HeroTitleMeasure.cs  -- the hero's title measured as a phone shows it: the theme's display face at --ts-size-hero-narrow on the PanelSettings width less the foot's
+          - ThemeAssetEditor.cs  -- the ThemeAsset Inspector: the values, whether the generated USS still matches them, and the Regenerate USS button (no menu item)
+          - ThemeUssGenerator.cs  -- Generate(theme, assetPath) -> the theme USS text: the colours per mode, the faces (--ts-font-body / -display) and their halo twins (--ts-font-body-halo / -display-halo)
+      - Tests/  -- the shared services' tests
+        - EditMode/  -- EditMode (TileStories.Editor.Tests by .asmref): words, media, audio, saves, speech, theme and fonts
+          - Services.Tests.EditMode.asmref  -- joins this folder to TileStories.Editor.Tests (by GUID)
+          - AudioRulesTests.cs  -- VttRule (parse + CueAt lookup, cues with gaps), AudioSpeedRule (options + cycling), AudioTimeRule (time text, seek clamp), AudioSwitchRule
+          - CardLanguageRuleTests.cs  -- CardLanguageRule (Choices / Fallback / Shown / Next, the preview gate), the text pick
+          - CardMediaLibraryGeneratorTests.cs  -- The REAL shipped CardMediaLibrary.asset (not a fabricated instance): resolves from Resources like a wall's own would, every promised key
+          - CardMediaLibraryTests.cs  -- CardMediaLibrary in memory
+          - CardStringsTests.cs  -- the app layer: wall > app > framework in one language, the visitor's language at every layer before any fallback wording, an app table never hides a
+          - DevLogTests.cs  -- a domain that is off writes nothing (other domains on included), a ticked one writes exactly its line with no stack trace, every domain has its own
+          - GlossaryMarkupTests.cs  -- glossary lookup by language
+          - LookKitRulesTests.cs  -- Tier 0 of the Look Kit: the Fade ramp, the tile path (v6's parts and petals, inside its square, the squeeze about the centre line), the Wave (S handles), the Mosaic period, the Reveal (progress by the row's place, the tiles in order -- half of them half way --, both ways, Once, the overshoot, Reduce Motion), the Drift loop; the Tone (the prototype's gradient drawn as dark as the page, the grow, NeededAlpha / StrengthFor, Tone Spread's range), LineWords, PictureLuminance; the kit references nothing of the project and names no card type
+          - PanelSettingsTests.cs  -- assorted contracts
+          - SafeAreaHelperTests.cs  -- assorted contracts
+          - ShippedTextGlyphTests.cs  -- Both marker fonts are Static and hold every character of the framework / app string tables and the wall's config.json (walked by reflection) plus the
+          - ThemeContrastTests.cs  -- ThemeContrastAudit: every text >= 7:1 on every ground, marks / family fills >= 4.5:1, ink on fill >= 7:1, body APCA >= 75, per mode and per accent
+          - ThemeModeRuleTests.cs  -- ThemeModeRule's order and unknown modes; the resolver's px lengths (the rim band per mode)
+          - ThemeTokenGuardTests.cs  -- every var() name the card's (framework + app), search's and zoom's sheets use is defined by the theme or by that screen's own sheets
+          - ThemeUssStaleTests.cs  -- the committed Theme.default.uss equals what ThemeUssGenerator makes of the committed asset NOW (first differing line in the message); a changed asset
+          - UIAccessibilityTests.cs  -- the WCAG contrast and tap-target helpers, pure values
+          - UssVariableChainTests.cs  -- Pins the USS variable behaviour the token tiers stand on, on a real EditorWindow panel: --a: var(--b) 2 and 3 deep, var(--x, fallback) only when
+          - VoiceStateMachineTests.cs  -- the voice search state machine's transitions and match-mode resolution
+          - UssVariableChain/  -- ChainTokens.uss (the chain on .chain-root) + ChainConsumers.uss (the other sheet): UssVariableChainTests' fixture sheets
+        - PlayMode/  -- PlayMode (TileStories.Tests.Runtime by .asmref): audio, media and theme on a real panel
+          - Services.Tests.PlayMode.asmref  -- joins this folder to TileStories.Tests.Runtime (by GUID)
+          - ThemeFrameSceneTests.cs  -- the block frame on the REAL card (every scroll slot framed and opaque, the bar / footer not; emphasis quiet / featured live) and the render half of
+          - ThemePipelineTests.cs  -- The theme end to end on the REAL LivingRoomScene: every UIDocument marked ts-app / default / dark on a panel whose theme is TileStoriesTheme; every
+          - ThemePixelSetTests.cs  -- [Explicit] measuring instrument for a change that must move no pixel: 8 gallery renders (CardNavGalleryScene: 6 block looks, the full view, the mini-player) + The Lamp at Half / Full; ThemePixelSet also holds GrabStill, ScreenRectOf, RingContrast (ink against the ring 2-3 px round its strokes, as drawn: the hero's words, the chrome marks) and SeenOverBackdrops (RingContrast of given inks over a black and a white camera behind the card: what a background-colour walk cannot see)
+          - ThemeTypeTests.cs  -- The faces end to end on the REAL LivingRoomScene: every shown text of every UIDocument (card at Full, search, zoom) draws the body face, exactly the display roles the display face, and each hero word's halo copy the halo twin of its word's face (the theme's --ts-font-*-halo)
+          - TypefaceMeasureTests.cs  -- Measuring instrument of a TYPE change, gated by TestEvidence/Typeface/MEASURING (its word = the phase, before / after): the P4.1 gallery renders + a
+    - Wall/  -- the painted wall in AR: config, session, tracking, markers, selection, the zoom
+      - Runtime/  -- assembly TileStories (the runtime asmdef and its AssemblyInfo live here until M0c splits the domains)
+        - TileStories.asmdef  -- runtime assembly; refs Unity.InputSystem, Immersal.Core, Unity.TextMeshPro
+        - AssemblyInfo.cs  -- InternalsVisibleTo so test assemblies can reach internals
+        - Data/  -- the wall's config records: WallConfigData (the root) and the marker system's enums and flags
+          - MarkerEffectFlags.cs  -- the six selectable effects as bitflags, plus MarkerEffectNames (display names shared by the editor and the preview grid)
+          - MarkerOutlineMode.cs  -- enum for whether and how the status contour ring renders (Uniform, SameHue, PerType, None; P5: Gold renamed to Uniform, PerType added)
+          - MarkerShape.cs  -- enum of symbol silhouettes (circle, rounded square, hexagon, diamond, star, none)
+          - WallConfigData.cs  -- the whole config.json object model: WallConfigData, POIData, PositionData, taxonomy entries
+        - Rules/  -- pure: positions, palettes, hierarchy, orientation, overlap and displacement, visuals, clusters, selection alpha, status ramps, taxonomy names
+          - BadgeCategoryPalette.cs  -- badge key to badge icon + tint
+          - CategoryPalette.cs  -- category string to color + icon key
+          - ClusterGrouping.cs  -- deterministic grouping of dense markers into cluster aggregates; RepresentativeDistance
+          - DisplacementStats.cs  -- for the Live Displacement Readout and the tests
+          - DisplacementTieBreakStrategy.cs  -- decides which marker of an overlapping pair moves
+          - LodStats.cs  -- Pure: counts one LOD evaluation's final units (shown, shrunk, hidden by crowding / Max markers / out of view, clusters, per band) for the POI
+          - MarkerHierarchyResolver.cs  -- hierarchy level key to size, label visibility, effects, reveal timing, Marker Label Style; StyleOf(entry) is the ONE row-to-HierarchyStyle
+          - MarkerOrientationResolver.cs  -- pure, stateless orientation math: ScreenUpWorld, ResolveVerticalUp, ResolveRootRotation, ResolveChildLocalRotation, RootRollDeg, Rotate2D
+          - MarkerOverlapResolver.cs  -- displacement: TakesPart (visible individual markers only), union-find grouping (BuildOverlapGroups), the three pure algorithms
+          - MarkerVisualResolver.cs  -- pure: POIData + MarkerVisualSettings -> MarkerVisualState (background/fill/icon/ring/badge decisions as plain data); MarkerView only draws the
+          - MarkerVisualsParser.cs  -- parses config strings into the enums above with safe fallbacks, plus TryParseBadgeCorner
+          - POIPositionResolver.cs  -- POI to local Vector3; a null position resolves to origin
+          - PoiSubtitle.cs  -- Of(poi, taxonomy, withLevel)
+          - SelectionAlphaRule.cs  -- pure: a marker's selection-channel opacity from the tap selection and the search / filter result set
+          - StatusRamp.cs  -- status percentage to ring color and dash style; Configure(entries, mode, uniformColor) is mode-aware
+          - TaxonomyNames.cs  -- ); the one lookup the card, results, filter chips, search sources, suggestions and demos use
+          - WallAxisRule.cs  -- Pure: a wall's main axis
+        - Markers/  -- the marker pipeline: LODController and MarkerVisualSettings; World/ holds the uGUI marker views
+          - LODController.cs  -- the per-cycle pipeline: distance banding, culling, density response, clustering, displacement; ReapplyClusterOrientation re-points on-screen clusters
+          - MarkerVisualSettings.cs  -- the wall-level marker/badge/outline look, resolved ONCE from WallConfigData (Resolve) and applied to every static palette (ApplyPalettes)
+          - World/  -- world-space uGUI markers: views, labels, clusters, leader lines, prefabs, key libraries, fonts and icons
+            - FontLibrary.asset  -- framework default FontKeyLibrary: liberation_sans / roboto_bold / oswald_bold (TMP only, the markers)
+            - IconLibrary.asset  -- framework default category and badge icons
+            - LeaderLine.mat  -- without it URP drew magenta
+            - MarkerBillboard.cs  -- orientation of the marker root, Vertical Alignment + Facing Options; ReapplySettings swaps settings on a running marker without losing the authored
+            - MarkerChildOrientation.cs  -- per-child (Label/Badge) independent vertical-alignment counter-rotation; baked onto POI_Marker.prefab's Label and Badge children
+            - MarkerCircleGlyphView.cs  -- draws one circular glyph (symbol or badge) from a sprite + tint; SetIconSizeRatio
+            - MarkerCircleSpriteFactory.cs  -- generates circle and ring textures once, shared by every effect
+            - MarkerClusterSelectable.cs  -- a cluster is never the selection
+            - MarkerClusterView.cs  -- builds a cluster's pie chart, count label and dominant icon; world-space size from its largest member x cluster_size_ratio
+            - MarkerEffect.cs  -- base class for optional per-marker animated effects
+            - MarkerHaloEffect.cs  -- one extra layer behind the symbol: halo ring or halo disc (breathing) or beacon (grow and fade), each variant with its own parameter block
+            - MarkerLayout.cs  -- symbol/ring/badge/label sizing ratios
+            - MarkerLeaderLine.cs  -- the leader line of a displaced label or marker, recomputed every LateUpdate from MarkerView.TryGetLeaderLineEnds; straight / dashed
+            - MarkerPulseEffect.cs  -- gentle scale pulse
+            - MarkerRevealEffect.cs  -- delayed fade and scale-in on spawn toward the marker's current resting look (SetRest, so a reveal never overrides a LOD decision); SkipToEnd for
+            - MarkerRingView.cs  -- the status contour ring, including its optional continuous spin
+            - MarkerRippleEffect.cs  -- three staggered waves flowing outward, rings or discs, each style with its own parameter block
+            - MarkerSelectable.cs  -- tap target on POI_Marker: SelectionEventBus.Select(PoiId) (re-tap deselects)
+            - MarkerView.cs  -- applies all visual state to the prefab's children; owns label and marker displacement write-back; ReapplyEffects re-applies only the effects; label
+            - POI_Cluster.prefab  -- LOD aggregate marker; children PieContainer, CountLabel, BackgroundImage, DominantIcon
+            - POI_Marker.prefab  -- the marker outer container. Root holds Canvas + POIAnchor + MarkerView + MarkerBillboard + MarkerRevealEffect + MarkerSelectable + MarkerLeaderLine
+            - POIAnchor.cs  -- holds this marker's POIData so other components can read it
+            - ShapeLibrary.asset  -- framework default symbol silhouettes
+            - SymbolCircle.png  -- the default circular symbol sprite
+            - Fonts/  -- Oswald Bold and Roboto Bold .ttf with their TMP SDF assets and OFL licences: the marker label fonts
+            - Icons/  -- 14 default category and damage-state icon PNGs
+            - Rings/  -- 5 contour ring PNGs: solid, long/medium/short dash, dotted
+            - Shapes/  -- 4 non-circle symbol silhouettes: diamond, hexagon, rounded square, star
+        - Selection/  -- the tap selection: the event bus, the highlight controller, zoom on select
+          - SelectionEventBus.cs  -- the one selection state: Select (re-selecting clears, decided before any listener), Clear, SelectCluster, CurrentPoiId, ResetState, ResetStaticState (StaticState); events
+          - SelectionHighlightController.cs  -- the ONLY writer of the selection alpha channel: selected id (bus) + result set (SetResultSet) through SelectionAlphaRule, settings read live from the
+          - ZoomOnSelectController.cs  -- zoom-on-select: counts the visible markers within Crowd Radius of the tapped one at their true places (CountNeighbours, independent of LOD), a
+        - Session/  -- WallSession (loads, localises and spawns a wall) and its config loader
+          - WallConfigLoader.cs  -- reads config.json from StreamingAssets and deserializes it
+          - WallSession.cs  -- boots one wall: load config, wait for tracking, spawn markers, expose settings to LOD/zoom
+        - Tracking/  -- localisation (IWallTracker, Immersal), the AR wall surface and the AR zoom (controller, gestures, math, state)
+          - ARZoomController.cs  -- applies zoom to the camera FOV; the only writer of zoom state; reads WallSession.ZoomSettings every frame
+          - ARZoomGestureInput.cs  -- reads touch input and calls the controller; a finger that STARTED on the screen UI (ScreenUIHit, judged once per touch id) is the UI's: never a
+          - ARZoomMath.cs  -- pure pinch, double-tap and step-cycle math; AnimatedZoom eases over exactly Transition (s), frame-rate independent
+          - ARZoomState.cs  -- current zoom factor and the effective-distance rule it implies
+          - ImmersalWallTracker.cs  -- real implementation wrapping the Immersal Localizer
+          - IWallTracker.cs  -- the tracking seam: OnWallLocalised(Pose)
+          - WallArSurface.cs  -- The wall scene's IArWall: WallSession.MarkerSpawnRoot as the frame, the session's IWallTracker for localised / lost, Camera.main as the viewer
+        - Zoom/  -- the zoom's on-screen controls
+          - Screen/  -- the zoom buttons: UI Toolkit view, its .uxml and .uss
+            - ZoomControlView.cs  -- zoom in/out/reset buttons routed to ARZoomController; mounts into its UIDocument on Start and shows only while Enable Zoom and Show On-Screen Buttons
+            - ZoomControlView.uss  -- button styling, UI Toolkit USS only (no web-CSS gap/border/cursor/calc: UI Toolkit drops them with an import warning)
+            - ZoomControlView.uxml  -- button layout; links ZoomControlView.uss with a ui:Style element
+      - Editor/  -- the wall's Editor tools (TileStories.Editor by .asmref): the cluster prefab wiring
+        - Wall.Editor.asmref  -- joins this folder to TileStories.Editor (by GUID)
+        - ClusterPrefabWiring.cs  -- one-shot re-wiring of POI_Cluster.prefab's dominant icon reference
+      - Tests/  -- the wall's tests
+        - EditMode/  -- EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displacement, zoom math, the LivingRoom scene wiring
+          - Wall.Tests.EditMode.asmref  -- joins this folder to TileStories.Editor.Tests (by GUID)
+          - ARZoomMathTests.cs  -- the pure zoom math of ARZoomMath
+          - ARZoomStateTests.cs  -- the read-only ARZoomState
+          - CategoryPaletteTests.cs  -- taxonomy resolution
+          - ClusterGroupingTests.cs  -- cluster grouping and prefab contract
+          - ClusterPrefabTests.cs  -- cluster grouping and prefab contract
+          - ClusterReconcileTests.cs  -- cluster grouping and prefab contract
+          - DemoFieldLayoutTests.cs  -- Each LOD demo field control one by one on the pure layout: per-level counts + clamp, clump count/radius, Field Distance/Depth/Width/Height bounds
+          - DemoWallIdentityTests.cs  -- The identity RULE of the LivingRoom demo points, read from the shipped config: the 18 points of the three sets have real names (no "X - Category")
+          - DevCameraInputTests.cs  -- DevCameraInput baseline (returns exactly None with nothing pressed); the gated/per-key branches need real OS input, covered live instead
+          - DevPreviewCameraDollyTests.cs  -- pure zoom/pan math: scroll/WASD accumulation, clamp ranges, Reset, SetOffsets absolute-set
+          - DisplacementAlgorithmTest.cs  -- displacement math and defaults
+          - DisplacementComputeTests.cs  -- displacement math and defaults
+          - DisplacementDemoLayoutTests.cs  -- the spawner's allow/pause/LOD-field-wins rules, TakesPart
+          - DisplacementHysteresisTests.cs  -- displacement math and defaults
+          - DisplacementSettingsDefaultsTests.cs  -- displacement math and defaults
+          - DisplacementTieBreakStrategyTests.cs  -- displacement math and defaults
+          - EditorCameraLookTests.cs  -- mock-camera look math including roll
+          - LeaderLineGeometryTests.cs  -- the leader line's pure geometry: where an elbow bends and where the line stops at a label
+          - LivingRoomSceneWiringTests.cs  -- on the WallSession object, and ARZoomController / ARZoomGestureInput / ZoomControlView wired to it
+          - LODControllerTests.cs  -- LOD logic and authoring
+          - LodStatsTests.cs  -- LodStats counts every outcome once (clusters, capped clusters, culled), the readout's wording, DemoFieldStage's pure Editor/device placement rules
+          - MarkerHierarchyResolverTests.cs  -- MarkerHierarchyResolver: each configured level's style, label style resolution and StyleOf clamping
+          - MarkerLayoutPxConversionTests.cs  -- size and layout math
+          - MarkerLayoutTests.cs  -- size and layout math
+          - MarkerOrientationResolverTests.cs  -- Tier-0 tests for the orientation resolver: vertical alignment, facing modes, degenerate/pitch-clamp guards, update gating
+          - MarkerVisualResolverTests.cs  -- pct fallback, fallback-badge colour, same-hue shading, no badge without a status
+          - MarkerVisualSettingsTests.cs  -- MarkerVisualSettings.Resolve: label_gap_ratio/label_font_size_ratio read-through and clamp
+          - MarkerVisualsParserTests.cs  -- taxonomy resolution
+          - POIPositionResolverTests.cs  -- null position falls back to origin
+          - StatusRampTests.cs  -- taxonomy resolution
+          - WallAxisRuleTests.cs  -- Pure: a wall along world x / at an angle / along z all resolve right by the minimap's convention whatever the input order, height never counts
+          - ZoomControlViewEditModeTests.cs  -- assorted contracts
+        - PlayMode/  -- PlayMode (TileStories.Tests.Runtime by .asmref): real markers, LOD, displacement, clusters, selection, tracking
+          - Wall.Tests.PlayMode.asmref  -- joins this folder to TileStories.Tests.Runtime (by GUID)
+          - ARZoomCameraFovTests.cs  -- zoom routing and real FOV change
+          - ARZoomRoutingTests.cs  -- zoom routing and real FOV change
+          - ClusterGalleryTests.cs  -- Phase A gallery assertions, driven by the same definition lists as the harnesses
+          - ClusterPipelineIntegrationTests.cs  -- the real LOD pipeline end to end
+          - ClusterReconcilePlayModeTests.cs  -- the real LOD pipeline end to end
+          - DisplacementDemoFixture.cs  -- the Displacement suites' shared set-up: the shipped LivingRoom config, a real WallSession, LODController and a fixed 1280 x 720 camera
+          - DisplacementDemoTests.cs  -- Markers per Group, Spread, Distance, Show labels, Reference copies (a copy never moves), Run LOD, the LOD demo field wins
+          - DisplacementGalleryTests.cs  -- Phase A gallery assertions, driven by the same definition lists as the harnesses
+          - DisplacementLabelTests.cs  -- label displacement against real transforms
+          - DisplacementSettingsRealMarkerTests.cs  -- hidden markers never take part
+          - EffectsPreviewRenderTests.cs  -- render-level proof of the focus grid: real camera renders to a portrait texture with a wall 50 cm in front of the main camera; every cell drawn, main
+          - EffectsPreviewSpawnerTests.cs  -- the effects preview grid through the real WallSession.SpawnPOIs: off = nothing, quick/combo/level rows with the right effects/size/labels
+          - LivingRoomConfigIntegrationTests.cs  -- editor to StreamingAssets to runtime config contract
+          - LODControllerEvaluateTests.cs  -- the real LOD pipeline end to end
+          - LodRealPipelineTests.cs  -- Band Source decides the band, LOD off live restores everything, selection dim survives a hide; the LOD demo field
+          - LodWallSceneTests.cs  -- Loads the REAL LivingRoomScene
+          - MarkerConfigDrivesMarkerTests.cs  -- real WallSession + real prefab + the real shipped LivingRoom config's 4 dev marker-design fixtures: no status (no ring/badge), no badge category
+          - MarkerEffectConfigTests.cs  -- every effect config value drives a real marker: each effect uses its OWN block (no leaking), parameters vs the spec formula each frame, all 24 ripple
+          - MarkerGalleryTests.cs  -- Phase A gallery assertions, driven by the same definition lists as the harnesses
+          - MarkerIconLibraryRuntimeTests.cs  -- marker visuals at runtime
+          - MarkerOverlapResolverTests.cs  -- the marker billboard rotation contract
+          - MarkerRevealEffectTests.cs  -- marker visuals at runtime
+          - MarkerViewRuntimeTests.cs  -- marker visuals at runtime
+          - OrientationClusterIntegrationTests.cs  -- real LODController cluster spawn path gets MarkerBillboard.Configure; cluster rotation changes when camera rotates
+          - OrientationGalleryTests.cs  -- Phase A gallery assertions, driven by the same definition lists as the harnesses
+          - OrientationLiveUpdateTests.cs  -- live orientation changes on a RUNNING wall: real rotations of real markers and a real cluster after real frames
+          - OrientationWallSessionIntegrationTests.cs  -- real WallSession.SpawnPOIs orientation wiring + hierarchy override + real-marker occlusion check
+          - OutlinePreviewRenderTests.cs  -- P5. Real WallSession + real prefab + real shipped config: the outline demo grid's cell count/naming
+      - Dev/  -- the wall's dev code and galleries (TileStories.DevTools by .asmref): marker, cluster and orientation harnesses and scenes
+        - Wall.Dev.asmref  -- joins this folder to TileStories.DevTools (by GUID)
+        - ClusterGalleryDefinitions.cs  -- data list of cluster member-count and category mixes
+        - ClusterGalleryHarness.cs  -- spawns cluster variants
+        - DisplacementGalleryDefinitions.cs  -- data list of overlap group sizes, angles and algorithms; drives DisplacementGalleryTests
+        - MarkerGalleryDefinitions.cs  -- data list of every marker visual variant
+        - MarkerGalleryHarness.cs  -- spawns that list into the gallery scene, no AR or config
+        - OrientationGalleryDefinitions.cs  -- data list of the 11 orientation gallery entries
+        - OrientationGalleryHarness.cs  -- orbit/pitch/roll camera rig + SpawnEntry (shared by the visual harness and OrientationGalleryTests)
+        - NamedByRuntime/  -- dev code the runtime or the LivingRoom scene names (demo field, displacement demo, previews, the editor mock): joins TileStories by .asmref until M0c's dev hook
+          - Wall.Dev.NamedByRuntime.asmref  -- joins this folder to TileStories (by GUID)
+          - DemoFieldLayout.cs  -- pure placement of the dev-only LOD demo field: which generated markers exist, at which level and category, and where
+          - DemoFieldSpawner.cs  -- spawns the layout as real POI_Marker instances at a given pose in the wall's own space (no separate camera: LOD needs the real one); IsAllowed /
+          - DemoFieldStage.cs  -- Plain C#: where a real-camera demo stands
+          - DisplacementDemoLayout.cs  -- on a flat demo wall, members on a golden-angle spiral, each with an optional faded reference copy (side_by_side / overlay / off)
+          - DisplacementDemoSpawner.cs  -- reference copies do not (never move); IsAllowed / ShouldSpawn (the LOD demo field wins) / PausesLod
+          - EditorCameraLook.cs  -- pure yaw/pitch math for the mock camera; no scene needed
+          - EffectsPreviewFocus.cs  -- lives on the grid root: owns the dedicated grid camera (main camera FOV/target, depth +100, neutral clear), copies the main camera rotation each
+          - EffectsPreviewSpawner.cs  -- dev-only "Add effects demo grid" (effect_defaults.preview): 3 stacked blocks -- quick row (No effect/Pulse/Spin Ring), combo row
+          - MockLocalizationProvider.cs  -- Tier A editor mock: fires localised immediately, drives Camera.main via the shared DevCameraInput reader (DevTools/NamedByRuntime) for WASD/mouse look/roll; held in TileStories because LivingRoomScene holds the component
+          - OutlinePreviewFocus.cs  -- Same shape as EffectsPreviewFocus (dolly zoom/pan included), for the outline grid's own camera
+          - OutlinePreviewSpawner.cs  -- P5. Dev-only "Add outline demo grid" (outline_preview): one no-outline control cell + one cell per outline level
+        - ClusterGallery/  -- ClusterGalleryScene.unity: the Phase A cluster gallery
+          - ClusterGalleryScene.unity  -- grid of cluster-aggregate variants
+        - MarkerGallery/  -- MarkerGalleryScene.unity: the Phase A marker gallery, its backdrop and a reference screenshot
+          - MarkerGalleryScene.unity  -- grid of every marker visual variant, no AR, no config
+          - Backdrops/  -- backdrop.png: the gallery's wall picture (FrameworkPaths.GalleryBackdrop)
+          - Screenshots/  -- marker_gallery_phase3.png: a reference capture of the marker gallery
+        - OrientationGallery/  -- OrientationGalleryScene.unity: the Phase A orientation gallery
+          - OrientationGalleryScene.unity  -- rotatable camera rig (orbit/pitch/roll) for hand-testing every Vertical Alignment / Facing Options combination live; drives
+    - Find/  -- the one finder: the search index, query state, filter, results and the minimap
+      - Runtime/  -- Find's runtime (joins TileStories by .asmref until its own assembly)
+        - Find.Runtime.asmref  -- joins this folder to TileStories (by GUID)
+        - Data/  -- the finder's config records: SelectFilterSearchSettings and SynonymGroup
+          - SelectFilterSearchSettings.cs  -- SearchSettings, FilterSettings, ResultsSettings, MinimapSettings, VoiceSettings, each field's limits; SelectFilterSearchOptions = every option string
+          - SynonymGroup.cs  -- one synonym group (word + synonyms, all equal members; no key: nothing points at a group), stored in WallConfigData.synonym_groups
+        - Rules/  -- pure: the tokenizer, text distance, facets, the search panels, view modes and the minimap layout
+          - FilterFacetEvaluator.cs  -- pure: FacetGroup
+          - MinimapLayout.cs  -- and bounds (auto fit + margin, manual), world -> 0..1 map position
+          - SearchPanelsRule.cs  -- + the ViewMode enum
+          - SearchTextDistance.cs  -- for typo tolerance
+          - SearchTokenizer.cs  -- shared tokenisation for index build and query time (accent folding, lowercase, split, dedup)
+          - ViewModeParser.cs  -- pure config string <-> ViewMode
+        - Index/  -- POISearchIndex and its tokenizer: the searchable text of every POI
+          - POISearchIndex.cs  -- inverted index token -> (POI, rank, source); Build indexes exactly SearchKeywordSources.Collect per POI
+          - SearchKeywordSources.cs  -- each with source, rank and origin; used by POISearchIndex.Build and the Editor's "Found by"
+        - Query/  -- the live search state: recent and suggested searches, and the result set coordinator the wall reads
+          - RecentSearchesManager.cs  -- persists and replays recent queries, in the device's store (DeviceStateStore), never PlayerPrefs itself
+          - ResultSetCoordinator.cs  -- pure: Compute(index, pois, query, facets, settings) -> ResultSetState (active, ranked results, ids, no-results message, relax suggestion) -- the ONE
+          - SuggestedSearchesManager.cs  -- derives suggestions from the live POI set so they never go stale
+        - Screen/  -- Find's UI Toolkit views
+          - Filter/  -- the filter view
+            - FilterTrayView.cs  -- plain C# view: the tray (a ScrollView of facet groups, one chip per row by its label), SetFacet, ClearAll, Changed; BuildOptions
+          - Minimap/  -- the minimap driven by the result set
+            - MinimapView.cs  -- plain C# view: one dot per running marker at its true world position (percent placement), three dot styles, result-set filtering, selection
+          - Results/  -- the results list view
+            - ResultsListView.cs  -- plain C# view: virtualised ListView rows (name + "category - level"), a row tap selects through the bus, the no-results message + one relax button
+          - Search/  -- the search overlay, its host and SearchUI.uss, the view mode control, voice search and its indicator
+            - SearchOverlayView.cs  -- plain C# view: the search bar (field with placeholder, Mic, Filters (n), Map), suggestions under an empty field, the listen bar; dynamic = scheduler
+            - SearchUI.uss  -- replaced the six unused per-view .uxml/.uss files
+            - SearchUIHost.cs  -- builds the six views into its own UIDocument, rebuilds them on WallSession.SearchDataChanged, applies ResultSetCoordinator / SearchPanelsRule, pushes
+            - TranscriberFactory.cs  -- the Editor gets DebugTranscriber, a device none (no fake mic) until a real backend is added
+            - ViewModeControl.cs  -- plain C# view: List | Map | Highlight segments; the start view from default_view or (remember_last_view) PlayerPrefs; Map only with a minimap
+            - VoiceActivityIndicatorView.cs  -- the listening indicator bar
+            - VoiceSearchController.cs  -- plain C#: listen once, hand the transcript to the typed-query path; IsAvailable needs a backend
+      - Tests/  -- the finder's tests
+        - EditMode/  -- EditMode (TileStories.Editor.Tests by .asmref): index, recent and suggested searches, the voice indicator
+          - Find.Tests.EditMode.asmref  -- joins this folder to TileStories.Editor.Tests (by GUID)
+          - RecentSearchesManagerTests.cs  -- recent searches: recency order, count cap, dedup, persistence round-trip, whitespace
+          - SearchEngineTests.cs  -- synonyms both ways and capped, filters by id, the review's regressions, the shipped wall's names
+          - SearchTokenizerTests.cs  -- tokenisation: accent folding, splitting, dedup
+          - SearchUiRulesTests.cs  -- panels, view start, result set + relax, facets + tray (+ Keyword Field filter groups), list, card, bar, voice, minimap layout + view, the demo layout
+          - SuggestedSearchesManagerTests.cs  -- suggested searches: live category distribution, recent first, the top-N cap
+          - VoiceActivityIndicatorViewTests.cs  -- the voice indicator: style parsing, mic label, listen-bar visibility
+        - PlayMode/  -- PlayMode (TileStories.Tests.Runtime by .asmref): the search scene on real markers
+          - Find.Tests.PlayMode.asmref  -- joins this folder to TileStories.Tests.Runtime (by GUID)
+          - SearchDemoTests.cs  -- on the running index and through the UI, each demo control ([CoversField] search_demo.*), filters on the demo (category chip, Material field chip)
+          - SearchSceneTests.cs  -- selection x filter, every setting pushed live, minimap, voice, recent -> suggestion, contrast + tap targets
+          - SearchSettingsFieldTests.cs  -- CoversFieldAttribute, and CoverageGuard_EveryFieldHasARealTest (reflection: a field no test names fails)
+      - Dev/  -- the finder's dev code (TileStories.DevTools by .asmref): the search demo check
+        - Find.Dev.asmref  -- joins this folder to TileStories.DevTools (by GUID)
+        - SearchDemoCheck.cs  -- for the Live Search Readout and the tests
+        - NamedByRuntime/  -- dev code the runtime names (the search demo, DebugTranscriber): joins TileStories by .asmref until M0c's dev hook
+          - Find.Dev.NamedByRuntime.asmref  -- joins this folder to TileStories (by GUID)
+          - DebugTranscriber.cs  -- editor stand-in that fakes transcription without a device; hears EditorPhrase
+          - SearchDemoLayout.cs  -- ); DemoSynonymGroup / DemoMaterialField / AddDemoVocabulary
+          - SearchDemoSpawner.cs  -- IsAllowed / ShouldSpawn (the LOD field and the displacement demo win) / PausesLod
+    - Card/  -- the card: sheet, blocks, elements, navigation, media viewers, audio, video, preview, AR placement
+      - Runtime/  -- the card's runtime (joins TileStories by .asmref until its own assembly)
+        - Card.Runtime.asmref  -- joins this folder to TileStories (by GUID)
+        - Data/  -- the card's config records: CardConfigData and ElementOptions
+          - CardConfigData.cs  -- CardSettings (+ components: CardComponentSettings, the shared components' wall defaults -- the Open Row's emphasis, the Page Chrome's breadcrumb and Previous / Next switches; + block_templates: BlockTemplateData, the wall's block templates -- key, name, a content-free block); POICardData.last_block_number (the card's block-key memory); CardSectionSettings (card_settings.sections, v6's Sections), container.blocks (Open / Cards), a Bar Groups row's section_style; CardLocateSettings (card_settings.locate: the Locate Button's Style, Colour, Size, Float)
+          - ElementOptions.cs  -- every shared option string + Editor labels: preview modes, preview taps and entries, motions, strengths, taps, ref scopes, components, Open Row emphases; OneOf
+        - Rules/  -- pure card rules, one sub-folder per feature
+          - ArPlacement/  -- pure AR placement rules
+            - ArPlacementRule.cs  -- pure, in the WALL frame: poi_on_wall = the POI's position pushed out along the back of its authored facing (flipped to the viewer's side) by Offset
+            - PlacedModelChipRule.cs  -- Pure: what the placed-model chip says -- Hidden (Placed Model Control none, no card, nothing stands) / ThisCard (Remove) / OtherCard (no Remove); an
+          - Audio/  -- pure card audio rules
+            - AudioSwitchRule.cs  -- pure: switch-or-queue when another POI's audio starts (container.audio_when_another_starts), the crossfade this session's audio_when_another_starts /
+            - MiniPlayerRule.cs  -- pure: StopsWithCard(keepAudio, currentPoiId, cardPoiId) -- whether closing/switching the card stops the audio; IsVisible
+          - Blocks/  -- pure block rules: layouts, looks, fields and kinds' rules
+            - ActionsRule.cs  -- Pure: which buttons an actions block draws (a known action; the sticky look only the first), the CardStrings key an action with no words of its own
+            - BlockDisplayRule.cs  -- Pure: an instance's display (inline / takeover) when its kind offers it, else the kind's first mode
+            - BlockLibraryRule.cs  -- default variant
+            - BlockRefRule.cs  -- Pure: where a BlockRef can take the visitor -- JumpTargets(entries, isRevealed) = the shown blocks of the scrolling stack
+            - BlockSummaryRule.cs  -- Pure: FirstWords(block, kind, language, fallback) -- a block in one line (a Page's rows through ElementRules; never a surface field)
+            - CardStatusRule.cs  -- token step when the wall draws no ring, the outline row's name; Scale (every known row by damage)
+            - CardTrackRule.cs  -- Pure: WholeCells / CellWidth of a horizontal swipe track -- the cells are stretched so a whole number fills the strip
+            - CollectRule.cs  -- Pure: the wall's collectable items counted from the config (every collect block of every point, Block Library aware), Progress
+            - ContentSeenRule.cs  -- Pure: HasSeenAll(offset, range, viewport) -- the visitor has seen the card's content when the stack reached its end (within EndTolerance) or all of
+            - DialogueRule.cs  -- Pure: a dialogue's lines with their flat choice_1..3 / reply_1..3 slots, Problems
+            - FeedbackRule.cs  -- Pure: a feedback vote (thumbs 0 / 1, stars 1..5): IsValid, EventValue ("down" / "up" / "1".."5"), Stored (a vote the look cannot have = no vote)
+            - FieldVisibilityRule.cs  -- Pure: the one judge of ShownWhen -- ResolvedVariant (own, else the Block Library's), Choice via BlockLibraryRule.Choice, IsShown for a block field
+            - HotspotPinRule.cs  -- Pure: JumpTarget(opensBlock, jumpTargets) -- the block a hotspot pin jumps to, "" when it opens its own text
+            - KnowledgeCheckRule.cs  -- Pure: which question rows a knowledge_check look can show
+            - PollRule.cs  -- Pure: a poll's options (rows with words, at most six, each keeping its authored row), CanShow (a question + two options), EventValue, Percentages
+            - RelatedPoisRule.cs  -- Pure: which points a related block lists -- Pick
+            - RepeatedActionRule.cs  -- Pure: the actions the SHOWN blocks of a card offer more than once (Actions buttons, the pinned sticky one, Show On Wall blocks), each with every
+            - SpotlightCropRule.cs  -- Pure: the spotlight_crop placement -- cover the frame, enlarge zoom times, the focus as near the centre as the edges allow, where the ring goes
+            - TimeCodeRule.cs  -- Pure: the ONE reading of a Time field ("90", "1:30", "1:02:03"; minutes / seconds after a colon below 60), never an exception
+            - WebLinkRule.cs  -- Pure: IsOpenable -- a web link a Directions button may hand to IUrlOpener
+            - ZoomPanRule.cs  -- Pure: ZoomPan (scale + offset); fit whole at 1, 1..MaxScale, zoom about a point, pan without empty edges, a fitting side centred
+          - Elements/  -- pure element rules of the composed blocks
+            - DropCapRule.cs  -- Split: the words of N lines beside a drop cap and the rest under it (greedy, by a measure; a glossary mark one word); Words
+            - ElementMediaRule.cs  -- a media frame's shape: FrameAspect (the picture's own proportion, 4:5 to 2:1), PairAspect 4:3, CarouselAspect 3:2, ArchRadius (a half circle as wide as the frame)
+            - ElementMotionRule.cs  -- the motion maths: EffectOf (Auto = the element's own), ReducedOf (Reduce Motion: every effect still), Entered (the 92 % enter line), StaggerDelay, RevealProgress / EnterPose (reveal, slide in), ParallaxOffset, ZoomScale, PanOffset, Mover (the one row that moves by itself)
+            - ElementPreviewRule.cs  -- Automatic (first picture + title -- the eyebrow right before it with it, TitleLead -- + text in Page order) / Custom (own, linked, broken); UsedPageRows
+            - ElementRefRule.cs  -- ElementScope (holder, the POI's blocks, the shared pool) + Resolve / ContentOf: one level, Broken with its reason
+            - ElementRules.cs  -- Minutes (200 wpm + media weights, hand-set wins), FirstWords (the first title row, else the first words), HasOwnTitle (the page breadcrumb leaves the name out), SearchWords (not indexed), TapOf
+            - OpenRowMotionRule.cs  -- the Open Row's motion: Effective (Reduce Motion = plain), the nudge's keyframes, the shine band's centre and amount
+            - PageChromeRule.cs  -- PageChromeChoice (breadcrumb, Previous / Next) + Wall(components) / Of(components, block): the wall's defaults unless the block's Page Chrome override is on
+            - PreviewFitRule.cs  -- Pure: the story preview's picture gives way first so the title is never cut by the cap (KeepBottom, PictureHeight; a shortened picture stays shortened within SnapBand, one pixel, so the fit never flips each layout pass)
+          - Navigation/  -- pure navigation rules: the ontology, the nav model's rules, bars and menus
+            - AccordionRule.cs  -- Pure: the card's ONE accordion mechanism (the stack's rows, nav_contents' titles) -- ClosedByOpening (One At A Time), ClosedByBack
+            - BarSheetRule.cs  -- Pure: OpensKinds(tappedSection, currentSection, kindCount) -- bar_sheet's tap: a second tap on the CURRENT section with two kinds or more
+            - CardChromeRule.cs  -- Pure: what chrome the card shows -- ScrollState / Next; the end: AtEnd on the range without the bottom area (it never hides within its own height of the end), KeepTheEnd (the stack follows the viewport the area shrinks there), GlideOffset (the content's ease-out glide to it over the area's duration); a bottom bar that floats (BottomNavFloats) takes no room, so the floor never hides it
+            - CardLayoutRule.cs  -- Pure: the card's layout (scroll / accordion / tabs / pages; anything else reads as scroll), Effective, ParksSections, TopElement (pages, and tabs with neither bar: the Family Pager), ShowsCompact, OneOpenAtATime, SpySection / SpyBlock
+            - CompactRowRule.cs  -- Pure: the compact row's words for a stack entry -- heading, else the kind's default heading, else BlockSummaryRule's first words (FromFirstWords)
+            - FloatingSlotRule.cs  -- Pure: FloatingSlotRule.Bottom (a gap above the sheet's top edge, never past the layer's top; when it cannot rest on or above the sheet -- Full to the top -- a gap under the chrome row, never over the X or settings), Shown
+            - FullViewSiblingRule.cs  -- Pure: which blocks the full view swipes between -- Siblings(model, registry, key) = the key's SECTION's targets whose kind lists Expandable
+            - LitBlockRule.cs  -- Pure: Pick -- the shown block whose centre is nearest 45 % down the viewport (the block whose rim catches the moving light)
+            - LocateFabRule.cs  -- Pure: the Locate Button -- Shown (the bar and its Locate Button on, Half / Full, not slid away with the bar), Bottom (a gap over the bar's highest point -- the raised disc's top --, a sticky footer or the foot), LabelFits (the chip clear of the words' ink), OverPicture (the pin on the hero's picture: its halo); its look read with defaults (Style, Colour, Size 1 in 0.6..2, Floats, LabelShown, HasGlass, Tokens per Colour); PinHeight, FloatBox / ShadowWidth / ShadowHeight / FloatBottom / Standing, Touch (everything standing at the float's top, never under 44); the motion as functions of time (Rise: 7 pt over 2.6 s eased, ShadowScale / Alpha, Ping)
+            - NavBackRule.cs  -- Pure: _3.2 4.5 -- Next(settings, fullViewOpen, stop) -> LeaveToApp / CloseFullView / LowerToHalf / LowerToPeek / CloseCard; StepsDown
+            - NavBarRule.cs  -- Pure: the Navigation Bar -- Items (the wall's Bar Groups rows or the six DefaultRows: AR inside Media, Community inside Play), Entries (a card's groups with targets, the table's order), EntryOf, Words, Shows, every option read with its default (a pre-v5 "under_title" = Top; Chosen Colour and Icon Colour default Group), RaisedDepth (-1..1, default 1), IconToken (a group's -text / the accent's text tone / the idle ink), InkOn (the ink made for a colour), ChosenDisc, OverHero, ClearsHeroFoot; LocateButton, StickyAction / StickyActionShown (Automatic: the old sticky action left out while the bar is at the Bottom)
+            - NavBarShapeRule.cs  -- Pure: the bar's ONE drawn path -- a rounded bar whose top edge rises into one smooth bell at BumpX (the disc's centre): its crest the raised disc's own arc, left at LeaveAngle for a soft shoulder landing flat on the edge, C1 at every join; near a side the shoulder narrows into the top corner; Raised Depth (EdgeRise, CrestRadius): a lower bell, the flat edge at 0, below 0 a cradle = the bell's edge mirrored about the flat edge (concentric with the disc at -1, --ts-navbar-cradle-gap out); Mirror for Top; Radius per shape; Slide (v5's cubic-bezier(.3, 1.4, .5, 1): the overshoot)
+            - NavContentsRule.cs  -- Pure: SectionsFirst(entry, settings) -- a synthesized contents block always, an authored one by its Rows field, else the Block Library's, else
+            - NavFacetRule.cs  -- Pure: BlockFacts (format, minutes, needs), NavFacets (the visitor's format / time limit / withouts), the ONE rule drawer_tree reads
+            - NavLabelRule.cs  -- Pure: Labels (icon / text / icon and text) -- ShowsIcon / ShowsWords; an item with no icon (a format) always shows its words
+            - NavOntologyRule.cs  -- Pure: the collapse rules of _3.2 2.5 -- IsTarget
+            - NavScrollRule.cs  -- Pure: _3.2 4.4 -- Range, TargetOffset (slot top clamped to [0, range]), CurrentSection
+            - NavSlotRule.cs  -- Pure: TopElement(nav settings, model, topElement) -- the wall's Top Bar pick, only when the model shows navigation, the key is a registered top
+            - NavStripRule.cs  -- Pure: a sideways strip's offset -- MaxOffset, Clamp, OffsetToShow (the least move that shows a whole item), OffsetToCentre, SnapOffset (the nearest item start a released snapping strip rests on)
+            - NextUpRule.cs  -- + ShowsPosition(layout): false under pages (the Family Pager's N of M is the one counter)
+            - PageCrumbFitRule.cs  -- Pure: Widths(natural, available, floor) of the page breadcrumb's three parts -- the middle part is cut first, then the point's, the page's name last
+            - ProgressMapRule.cs  -- Pure: Widths(counts, minimums, available) -- the progress map's pieces sized by target count, none under its minimum (water-filling), every minimum
+            - ReadingTimeRule.cs  -- Pure: Minutes(kind, instance, clipSeconds) -- a clip kind: the clip's length rounded up to whole minutes; a composing kind: ElementRules.Minutes; else the Reading Time field
+            - SectionSheetRule.cs  -- Pure: the scroll's chapters -- Runs (consecutive blocks of one family; bare for a family that opens no section), Looks; a family's colour names (InkOf, GlassOf, LightOf, Light2Of, SweepOf)
+            - SectionStyleRule.cs  -- Pure: an OPEN section's look -- every Sections option read with its default (TintDepth clamped 40..340, Replay), Of (the group's Section Style over Vary over the card's Start; no divider before the first, none before a Tiles / Wave Start: OrnamentStart, one ornament per boundary), TintToken / TextOf, AmountAt / Stops (Bands every other section, the fade over Tint Depth, then the paper; Bands flat), Tint (v6's sRGB mix painted exactly through the panel's linear blend; a dark tint over the light sheet drawn a little more opaque so its hue holds), BlendLinear
+          - Preview/  -- pure preview rules
+            - EquirectRule.cs  -- Pure: the ONE yaw/pitch <-> equirect UV convention (u = 0.5 straight ahead, v = 1 up; DirectionOf / UvOf); the panorama sphere and the
+            - ModelFitRule.cs  -- Pure: ModelFitMode (yaw_safe default / sphere / at_rest / visible) and each fit's camera distance: the bounding SPHERE at 80
+            - PanoramaGyroRule.cs  -- Pure: an attitude quaternion -> the camera rotation (Unity's gyro conversion) -> the panorama's yaw / pitch; PanoramaGyroFollower anchors the first
+            - PanoramaSphereRule.cs  -- Pure: the inside-out sphere's vertices (EquirectRule.DirectionOf), uvs and inward-facing triangles; the seam repeats its direction with u = 0 and 1.
+            - PanoramaViewRule.cs  -- pure: panorama_360's yaw/pitch/FOV drag (panel y down: the scene follows the finger) and pinch, DegreesPerUnit and VerticalFov
+            - TurntableRule.cs  -- pure: model_3d's drag (yaw wraps, pitch clamped) / pinch (zoom clamped) / Idle (auto-spin resumes only after AutoSpinResumeAfter with no touch)
+          - Sheet/  -- pure sheet, hero and gesture rules
+            - CardTapRule.cs  -- vs a drag, and when a tap closes the card (on nothing, setting on, card open)
+            - HeroActionsRule.cs  -- Pure: Of(entries) -> the hero's Primary (the first footer Actions block) and Listen (the first pinned-top audio guide, else the first audio guide)
+            - HeroMotionRule.cs  -- Pure: hero_motion (pan / zoom / none) -- Phase (26 s there and back, eased), PanOffset, Scale, Parallax (0.45), TextRise / TextOpacity (the words whole at rest at every stop; only the scroll fades them, over the way it carries them to the chrome's foot, MinFadeSpan at least); Reduce Motion
+            - HeroRule.cs  -- Pure: the bar and the hero -- Height (max(min, Full): the whole sheet, under the floating bars), WordsBottom (the foot of what the visitor SEES at the stop, VisibleAt: Half's or Full's height, above a floating bottom bar's clearance), BarShowsTitle (Peek, or the hero's title scrolled away), InView / VisiblePart
+            - HeroTitleFitRule.cs  -- Pure: Lines (a title wrapped greedily into a width by a measure), NeedsNotice (3+ lines), AdvanceWidth
+            - HeroWordsRule.cs  -- Pure: Words On Picture -- the looks (tone_halo default / edge_scrim / halo_only, HasHalo / HasLayer), the prototype's stops, Layer (the tone at the words' corner or the scrim up from their foot, its reach times Tone Spread, grown until every word lies in the dense part), Spread (0.4..1.5, default 1)
+            - SheetStopRule.cs  -- / full stop heights, Open At, where a released drag or flick snaps (or closes); CoversScreenTop (6C: only full); RevealsBlocks
+            - SwipeGrabRule.cs  -- Pure: ClaimsPointer(travel) -- a finger on a swipeable card is taken by the card only once it moved past a slop AND is clearly sideways; else the
+            - SwipePageRule.cs  -- Pure: Direction(travel, pageWidth) -- +1 next / -1 previous / 0 not a swipe; far enough sideways (MinTravelShare of the page width) and clearly more
+          - Video/  -- pure card video rules
+            - CardSoundRule.cs  -- pure: starting a video (with sound; a muted loop never counts) pauses the card's audio, starting the audio pauses the video; decided from before /
+            - ChapterRule.cs  -- pure: the chapter rows a view shows (a label, a readable time inside the clip, time order, a repeated time kept once) and the chapter of a time
+        - ArPlacement/  -- the card's AR placement owner: ONE model in the world at a time
+          - ArPlacementService.cs  -- the ONE ICardArPlacement: plain C#; instantiates the model under the wall's frame, a second placement replaces the first, Remove destroys it and
+          - ICardArPlacement.cs  -- the block-facing contract (CanPlace, IsPlaced(poi, block), Place(ArPlacementRequest), Remove, Changed), ArPlacementRequest, and IArWall
+          - Screen/  -- the AR placement's screen controls
+            - PlacedModelChipView.cs  -- The placed-model chip in the card's floating slot, mirroring the mini-player: no placement state, draws the ONE ICardArPlacement through
+        - Audio/  -- the card audio service and the clip length reader
           - CardAudioService.cs  -- the ONE ICardAudio: state machine (idle / loading / playing / paused / unavailable), switch-or-queue through AudioSwitchRule, fade, interruption
-        - Video/  -- The card video service beside the audio one, pure rules first
-          - ICardVideo.cs  -- CardVideoState, VideoTrack (point + clip path + title; SameVideo), and the card's one video owner's contract: Toggle / Pause / Resume / Seek / Stop
-          - IVideoOutput.cs  -- the video-device seam: Load / Play / Pause / Stop, Time, Muted, Looping, and the device's own HasFrame (a real player prepares first) and Ended
-          - CardVideoService.cs  -- the ONE ICardVideo: plain C#; the visitor's video (with its sound) or a header's loop
-          - UnityVideoOutput.cs  -- the real IVideoOutput: ONE VideoPlayer rendering into its own RenderTexture (sized to the clip), Direct audio (muted for a loop), a seek before
-          - CardSoundRule.cs  -- pure: starting a video (with sound; a muted loop never counts) pauses the card's audio, starting the audio pauses the video; decided from before /
-          - CardSoundCoordinator.cs  -- watches both owners' Changed and applies CardSoundRule (records the new state BEFORE acting: the pause re-enters it); both hosts build one
-          - ChapterRule.cs  -- pure: the chapter rows a view shows (a label, a readable time inside the clip, time order, a repeated time kept once) and the chapter of a time
-        - Preview/  -- The card's 3D/360 preview owner, a SLOT manager
+          - ClipLengthReader.cs  -- The length of the audio / video clip a block names, loaded through the caller's media scope, once per path; MinutesOf = ReadingTimeRule over it
+          - ICardAudio.cs  -- the card's one audio owner's contract: Play(track) / Pause / Resume / Seek / SetSpeed / Stop, State, Current, Changed event -- a view never owns an
+          - Screen/  -- the card's audio views
+            - CardAudioCoordinator.cs  -- Joins the audio owner to the card's comings and goings so PoiCardHost stays thin: CardShown / CardClosed apply MiniPlayerRule.StopsWithCard
+            - CardAudioPlayer.cs  -- The MonoBehaviour side of the card's audio: the ONE AudioSource (RequireComponent), the service's per-frame Tick, forwards OnApplicationPause /
+            - MiniPlayerView.cs  -- The mini-player bar on the wall while a card's audio plays on after the card closed (Keep Audio Playing): play/pause, title + time as one tap target
+        - Blocks/  -- the block system's infrastructure (registry, stack builder, bind context, field reader); one sub-folder per block family
+          - BlockFieldDefinition.cs  -- BlockFieldType (Elements = typed element rows, _3.1 5.5) + one field's schema
+          - BlockFieldReader.cs  -- HasContent per type; ItemValue
+          - BlockKindDefinition.cs  -- ShowsFor + NotShownForPoiNote (a kind with nothing to show for a POI; 6B: ShowsFor(poi, block, wallPois)), FooterVariants; (6C) the common fields; OwnFields, and a composing kind's Preview surface fields (BlockSurfaces) after its own
+          - BlockRegistry.cs  -- Register refuses a broken or duplicate kind (Validate: also a second / nested Elements field, a surface key; ValidateFields shared with ElementRegistry), TryGet, CreateView; (8A) Validate also refuses a show-after-viewed field that is not one of
+          - BlockStackBuilder.cs  -- required field empty, a required Items field or Elements Page with no complete row (NoCompleteRow), a required picture MediaPathRule refuses (InvalidMedia, 7A)
+          - BuiltInBlocks.cs  -- + the shared long-text help; the definitions and their constants live in one partial per family (6C split)
+          - CardContextBuilder.cs  -- Pure: what one card is bound with, for both hosts -- Languages (shown + the wall's first as the fallback), NeedsMediaSource
+          - CardGlossary.cs  -- the wall's glossary in one card's language: language -> fallback -> any lookup of a [[term]]
+          - CardServices.cs  -- The card's ONE typed service lookup: Add<T> (a second T is refused), Get<T> (null when absent), Has<T>, Remove<T>; static Shared, filled by an app at
+          - FieldShownWhen.cs  -- When the Editor draws a block field: Looks(variants) / Choice(field, options) / Filled(field) over the block's own values
+          - About/  -- the About family: kinds, views and their .uss
+            - About.uss  -- The about family's looks (header, status, facts, texts, fun facts, quotes, steps, swatches, actions)
+            - ActionsBlockView.cs  -- circles / pill_row / sticky_cta (ONE call to action in the footer); a button with no words reads its action's card text (ActionsRule), unknown
+            - BuiltInBlocks.About.cs  -- header (+ Show Level; 7A: the picture looks and their fields, HeaderImageVariants, HeaderShowsPicture), status, quick_facts, rich_text, fun_fact; story (the composed kind: its Page field, OpenWordsKey)
+            - FunFactBlockView.cs  -- / postcard (tilted, shown at once)
+            - HeaderBlockView.cs  -- the header (Words On Picture fitted only while on a panel: on attach and each new layout): the bar (title on one line) and the hero (eyebrow, title, subtitle, actions); variants compact / text_only and the picture looks (HeroPart); Words On Picture and Tone Spread read from the block, its ToneLayer (HeroWordsOnPicture) over the picture under the words -- the layer stays, its gradient and halo rise with the words (Rise); its words never give way to the floating Locate Button
+            - HeroWordsOnPicture.cs  -- Plain C#, owned by HeaderBlockView: Words On Picture -- the halo's second layer (one pooled back label per shown word, same words / size / box, the box grown by the SDF reach, drawn in its face's halo twin: --ts-font-*-halo), the tone (Look Kit TonePainter) placed by HeroWordsRule round the words at rest, its strength ADAPTIVE (the brightest picture under each word over the pan / zoom sweep -> the least alpha for 4.5:1), Rise (the gradient and the halo follow the words, the layer stays over the hero)
+            - ProcessStepsBlockView.cs  -- process_steps: numbered -- the number in a circle, a rail to the next step, title + CardTextView; the card numbers the shown (complete) rows
+            - PullQuoteBlockView.cs  -- / minimal
+            - QuickFactsBlockView.cs  -- Show Category: the point's category (with its level on Category And Level) as the first fact.
+            - RichTextBlockView.cs  -- the rich_text block's view: paragraphs with glossary words in four looks (plain, drop_cap, lede, sections)
+            - StatusBlockView.cs  -- "?" for unknown; ring / scale (every known outline type, this POI's marked); Paint / NameOf shared with compare_points (6B)
+            - SwatchesBlockView.cs  -- swatches: grid -- a sample in the config's own colour (content, TryParseColor), name, note; the #RRGGBB code only with Show Code (6C); incomplete or
+          - Ar/  -- the AR family: kinds, views and their .uss
+            - Ar.uss  -- the ar family's looks
+            - BuiltInBlocks.Ar.cs  -- show_on_wall (button / with_neighbours; no fields)
+            - PlaceInArBlockView.cs  -- place_in_ar: one button -> ICardArPlacement.Place, then IBlockHost.ShowHeaderAtPeek; while THIS block's model stands the same button reads Remove
+            - ShowOnWallBlockView.cs  -- show_on_wall: one button -> IBlockHost.ShowOnWall (the card drops to peek, the selection and its marker stay); with_neighbours adds the three nearest
+          - Community/  -- the Community family: kinds, views and their .uss
+            - BuiltInBlocks.Community.cs  -- feedback (thumbs / stars; one Question field, empty = the card's own for the look)
+            - Community.uss  -- the community family's looks (the vote buttons, the painted thumb / star glyphs' size and colour, the thank-you)
+            - FeedbackBlockView.cs  -- feedback: thumbs (up / down with words) or stars (1..5); a vote is remembered through CardLocalState, raised ONCE as a feedback CardEvent through
+          - Guides/  -- the Guides family: kinds, views and their .uss
+            - AudioGuideBlockView.cs  -- audio_guide: player
+            - AudioScrubber.cs  -- the player look's seek bar: a pointer-captured drag seeks (Position, never scrolls the stack), the fill tracks AudioTimeRule's fraction
+            - BuiltInBlocks.Guides.cs  -- audio_guide
+            - Guides.uss  -- the guides family's looks (the round play/pause button, scrubber, speed chip, captions line, the hero_chip's thin progress line)
+          - Media/  -- the Media family: kinds, views and their .uss
+            - BeforeAfterBlockView.cs  -- before_after: slider -- After under Before cut at the handle, a pointer-captured drag moves it (Position, never scrolls the stack), labels from the
+            - BuiltInBlocks.Media.cs  -- gallery (carousel / grid / filmstrip / stack), before_after (slider), zoom_image (pinch); (7B) hotspot_image
+            - GalleryBlockView.cs  -- gallery: carousel (swipe track + dots) / grid (two per row) / filmstrip (large + strip; a small one picks, the old large picture given back at once) / stack; a tap opens the shared PictureViewer
+            - hero_scrim.png  -- 4 x 256 white alpha ramp (0 -> 1, smoothstep), the graded scrim above the hero's words, tinted by --ts-scrim-hero; written by a script
+            - HotspotImageBlockView.cs  -- a spot with an Opens Block the card can scroll to (HotspotPinRule) calls IBlockHost.ScrollToBlock and wears an open_block arrow badge
+            - Media.uss  -- CardImage, the header hero looks (the words' halo: their own outline + glow, the second layer .card-hero__halo, Edge Scrim's card-hero--no-halo), the gallery looks, TakeoverView, before / after, zoom
+            - ModelTurntableBlockView.cs  -- model_3d, turntable look only (takeover + header model_turntable are 10A.3): draws the card's preview slot (BlockBindContext.Preview) as a
+            - PanoramaBlockView.cs  -- panorama_360 on PreviewBlockView: the PanoramaViewState, the drag look (scene follows the finger, scaled by fov / shorter side), the pinch, the gyro
+            - PreviewBlockView.cs  -- Abstract base of model_3d and panorama_360: the stage (Frame / Surface / Fallback / Loading / Hint), one-finger drag, two-finger pinch and Ctrl +
+            - VideoBlockView.cs  -- video: inline / chapters looks; display inline = the VideoPanel on the card, takeover = a teaser (poster, play, length) whose tap starts the video
+            - VideoPanel.cs  -- One video player drawn on the card (plain class): surface
+            - ZoomImageBlockView.cs  -- zoom_image: pinch -- two pointers pinch about their midpoint, Ctrl + wheel zooms at the pointer, one finger pans only while enlarged; ZoomPanRule
+          - Meta/  -- the Meta family: kinds, views and their .uss
+            - BuiltInBlocks.Meta.cs  -- sources (default heading sources_heading)
+            - Meta.uss  -- the sources looks
+            - SourcesBlockView.cs  -- sources: title + author + licence rows under the stack's heading (default: CardStrings sources_heading); list / with_confidence
+          - Navigation/  -- the Navigation family: kinds and views
+            - BuiltInBlocks.Navigation.cs  -- The navigation family's kind: nav_contents (Contents, kept for a later rebuild: _3.3 TODOs)
+            - NavContentsBlockView.cs  -- nav_contents: under each section's title (family icon in its colour + words) a row per TARGET in the stack's order -- marker, heading
+          - Play/  -- the Play family: kinds, views and their .uss
+            - BuiltInBlocks.Play.cs  -- knowledge_check
+            - CollectBlockView.cs  -- collect (add_to_story): the stamp tile (a ring with an outlined / filled star), the item's series and name, Add to my story, "n of m collected" with
+            - KnowledgeCheckBlockView.cs  -- knowledge_check: one question at a time (KnowledgeCheckRule.Questions for the look), multiple_choice buttons / image_choice pictures /
+            - Play.uss  -- the play family's looks
+            - PollBlockView.cs  -- poll (bars): the question and 2-6 tappable options; the vote goes to CardLocalState (PollVote, by authored row) + ONE poll CardEvent; after it the
+          - Stories/  -- the Stories family: kinds, views and their .uss
+            - BuiltInBlocks.Stories.cs  -- timeline, person, story_chapters, compare_points (OtherPoi, default heading compare_heading)
+            - ComparePointsBlockView.cs  -- compare_points: rings -- this POI and the other side by side, each ring through CardStatusRule + StatusBlockView.Paint, named by CardTitleOf
+            - DialogueBlockView.cs  -- dialogue (choices): chat bubbles revealed one Continue tap at a time; a line may offer up to three replies
+            - PersonBlockView.cs  -- person: name, role, text beside the name's initial; row / card (own panel, larger name); InitialOf
+            - Stories.uss  -- The stories family's looks (timeline, person, story chapters, compare)
+            - StoryChaptersBlockView.cs  -- story_chapters: segmented -- a segment bar, Chapter n of m, title, text, Previous / Next buttons in the shared .card-pill (6C); the chapter shown is
+            - TimelineBlockView.cs  -- timeline: dated events (dot + rail, date, title, text) in the authored order; vertical / horizontal (a horizontal ScrollView swipe track); Highlight
+          - Visit/  -- the Visit family: kinds, views and their .uss
+            - BuiltInBlocks.Visit.cs  -- practical_info (PracticalInfoIcons); (7B) wall_locator (strip / neighbours, no fields), today_map (static / bridge; map, lat, lng, maps_url), related
+            - PracticalInfoBlockView.cs  -- practical_info: rows -- a CardIcons icon (practical keys only; none = hidden, words stay in line), label, value, hairlines
+            - RelatedBlockView.cs  -- related: carousel -- a strip of RelatedPoisRule.Of's picks, each its header picture (if any) + title, a tap selects it through the bus
+            - TodayMapBlockView.cs  -- today_map: static -- the map picture, lat/lng (shown only with both), a Directions button (WebLinkRule + IBlockHost.OpenUrl); bridge -- the point as
+            - Visit.uss  -- The visit family's looks (practical info rows)
+            - WallLocatorBlockView.cs  -- wall_locator: strip -- a dot per wall POI at its WallAxisRule place, this one marked, the visitor's own mark (IBlockHost.TryGetViewer) following
+        - Elements/  -- the composed blocks' elements: UI Toolkit pieces that draw on ANY panel, their element views and Components.uss
+          - BlockSurfaces.cs  -- the Preview surface's common fields (mode, rows, tap, entry, overrides), Page / Preview rows, mode, PreviewTap / PreviewEntry, TemplateOf / SetTemplate (the block's template key), hand-set minutes, OverrideOf (ComponentOverride), RowsToValidate, TakeRowId (never reused)
+          - BuiltInElements.cs  -- the 14 v1 elements (title ... spacer) with their style options and defaults; ComponentOf (every v1 element's component, the media ones included)
+          - CalloutElement.cs  -- callout: a box with a leading bar, an optional small-capitals title and its text; the tone is the box's
+          - CarouselElement.cs  -- carousel: a snapping NavStrip of frames at CarouselAspect with their words (App Store style: full bleed, the first item on the text's margin; sideways = the strip, up / down = the page); a swipe is its only gesture
+          - Components.uss  -- the components' looks, theme tokens + their own --ts-el-* tokens (sizes, leading, gaps, page inset, the media's radius / caption / credit / overscan / carousel cell, --ts-preview-max); every option a class; a moving picture overhangs its frame (ts-el--moves-picture); the rhythm between rows by pair
+          - ComposedBlockView.cs  -- the view of every composed kind (the story): on the card its Preview (ElementPreviewRule's rows capped at --ts-preview-max of IBlockHost.FullHeight, cut with a fade, the Open Row; a tap opens the page -- only on the Open Row when the block's Tap is Nothing; the clip runs to the frame's edge so full-bleed rows reach it), in the full view its Page (every row); rows drawn by their element components, pooled; each row's motion and the preview's entry (unless its Block Entry is None) through ElementMotion (Motion); a row with no component draws nothing
+          - DividerElement.cs  -- divider: a hairline, or the azulejo ornament (a vector) in the family colour between two hairlines
+          - ElementComponentPool.cs  -- a composed view's components pooled per element kind (Take / Return / CreatedCount)
+          - ElementKindDefinition.cs  -- one element kind (key, name, icon, category, sub-fields, closed style lists, media kind + count, motion / tap choices, weight, preview role, search fields)
+          - ElementMotion.cs  -- one composed view's motion on its own Clock (Tick / Finish / Start for tests): entering rows hidden until past the enter line then revealed one by one, parallax pictures with the scroll, the ONE slow zoom / pan nearest the centre (Mover), the preview's entry; transform / opacity only; Reduce Motion = all still
+          - ElementRef.cs  -- a reference {scope page | block | shared, block, row}
+          - ElementRegistry.cs  -- the BlockRegistry pattern for elements: Shared (BuiltInElements), Register(definition, component factory) refuses broken / duplicate, TryGet, HasComponent / CreateComponent, Validate
+          - ElementRow.cs  -- ElementRow (typed view of a BlockItemData row: id, element, motion, strength, tap, validated, ref, media; Create / CreateRef / Duplicate) + ElementMedia
+          - ElementStyle.cs  -- a row's closed style options as classes (tone, size, alignment, a media row's width + frame -- full bleed also the frame's bleed class -- preview), SizeOf (compact = small), IsArch, the --ts-el-leading token reader and WithLeading, Capitals
+          - ElementValidation.cs  -- problems named by surface + row (unknown element, required empty, media, broken ref, blank / repeated id); RowIsComplete
+          - IElementComponent.cs  -- the element component contract (a VisualElement: Bind(ElementRow, ElementBindContext) / Unbind) + ElementBindContext (block context, element, style row, surface, compact, family token; StyleOf) + ElementSurface + IFramedPictures (the pictures a row's parallax / zoom / pan moves)
+          - InkRects.cs  -- Ink (rect, colour, word or mark) + InkRects: where the INK of some UI sits (each word of each wrapped line at its letters' band, each icon's box) in another element's space; ShownLabels (the same rule: shown, not under its own solid ground)
+          - LineElement.cs  -- title, eyebrow (tracked capitals), heading: one run of words, the display face for title / heading
+          - ListElement.cs  -- list: one item per line, drawn bullets or numbers; ItemsOf
+          - MediaFrame.cs  -- MediaFrame (one media item's clipped frame: a CardImage in its proportion -- ElementMediaRule.FrameAspect or a fixed one -- rectangle or arch, its Picture what motion moves) + MediaCaption (caption + credit, each hidden when empty)
+          - OpenRowView.cs  -- the shared Open Row: words + minutes + chevron, a whole touch target; emphasis plain / nudge (the chevron steps) / shine (a per-glyph tint sweep, PostProcessTextVertices, to --ts-accent-shine); Clock; Reduce Motion = plain
+          - PageFootView.cs  -- the Page Chrome's foot: two cards, Previous (left) and Next (right), the small label over the neighbouring page's name; a missing neighbour keeps its place undrawn; the host decides what a tap turns to
+          - PageTopBar.cs  -- the Page Chrome's top bar: a 44 pt round Back chevron (tooltip = accessible name) + the breadcrumb on ONE line (point > section > page, the page's name last and bold; ShowName(false) for a page with a big title of its own: point > section; the section a tap target), each part's width from PageCrumbFitRule (middle cut first, then the point's); ShowBreadcrumb(false) = the arrow alone
+          - PictureElement.cs  -- picture: one MediaFrame + its words; inset / full bleed, rectangle / arch; on the page a tap opens the PictureViewer (the row's Tap); an Automatic preview without its words
+          - PictureLuminance.cs  -- a picture's relative luminance read once into cells (Read), MaxIn(uv rect): the brightest part under a word
+          - PicturePairElement.cs  -- picture pair: two frames at ElementMediaRule.PairAspect side by side with their words; on the page a tap opens both in the viewer at the one tapped
+          - PictureViewer.cs  -- the shared full-screen picture viewer (the gallery's lightbox page): Open(host, name, pictures, start) -- a ZoomPanSurface per page (a swipe turns, two fingers look closer), caption + credit under it
+          - ProseElement.cs  -- lede and paragraph over CardTextView (glossary words), the paragraph's flowing drop cap in the family colour
+          - PullQuoteElement.cs  -- pull quote: a vector quotation mark, the words in the display face, the attribution, a closing bar; the tone colours mark and bar
+          - README.txt  -- what the elements are: UI Toolkit pieces for ANY panel, bound only through BlockBindContext, never the sheet or host
+          - SpacerElement.cs  -- spacer: room on the spacing scale
+          - VideoElement.cs  -- video: a teaser (poster frame of the clip's proportion, play disc, caption + length badge on its own plate, credit); on the page a tap plays through the card's ONE video owner -- in place (VideoPanel, with its full-screen button to the card's player over the same playback) or in the full-screen player (the takeover); leaving pauses what it played
+        - Navigation/  -- the card's ontology: the families and the nav model; Screen/ holds the bars and menus
+          - BuiltInFamilies.cs  -- The families that have kinds as constants (the ONE home for each name, read by every BlockKindDefinition.Family) + Register(registry), called by; Order = the card's reading order and the bar's: About 10, Stories 20, Media 30, AR 35, Listen 40, Play 60, Community 65, Visit 70
+          - CardNavModel.cs  -- Pure: the map of one open card every nav element reads -- Build(stack entries, registry, CardSettings, isRevealed) -> GroupBy, Sections (kinds, targets), Targets, Runs, ShowsNavigation, BarSections / MoreSections
+          - FamilyDefinition.cs  -- One family: Key, Order, LabelKey (a CardStrings key, so the visitor's word is data), InNav, AtEnd
+          - Screen/  -- the navigation bars, menus and their views (Navigation.uss)
+            - BarSheetNavView.cs  -- bar_sheet: the bar whose Tap asks BarSheetRule -- the first tap jumps, a second tap on the current section opens KindsList
+            - BottomBarNavView.cs  -- abstract: the bar bar_sheet is built on -- up to Bar Slots icon tabs (NavTab) sharing the bar equally, the last one More when the sections overflow
+            - BuiltInNavElements.cs  -- The navigation elements KEPT for a later rebuild (_3.3 TODOs), registered into Shared: icon_tabs_chips, kind_chips, progress_map, family_pager (top), bar_sheet, next_up (bottom), drawer_tree (menu); none offered in the POI Editor, each drawn only while the Navigation Bar is off
+            - CardChromeView.cs  -- Shows / hides the card's chrome (the top strip, the bottom area = the sticky footer) as CardChromeRule decides, and keeps the stack's end in view when the bottom area comes back at the end (KeepTheEnd): the content GLIDES there with the area, over the area's own transition (CardChromeRule.GlideOffset; at once under Reduce Motion; a finger ends it); every decision ends by placing the Locate Button (PoiCardSheetView.PlaceLocate)
+            - CardLayoutView.cs  -- Plain C#, sheet-owned: applies CardLayoutRule to the stack -- ParkedAtBind (tabs / pages: the blocks set aside from the first frame), Bind / Unbind, Show, PrepareJump, the spy's section and block
+            - CardMenuOverlay.cs  -- The card's ONE overlay owner (BlockBindContext.Overlay): a layer in the card layer right before TakeoverView (over the sheet, under the full view)
+            - CardPagerView.cs  -- Plain C#, sheet-owned: the pages layout's sideways turn -- a SwipeGrab (leavesToParts) on the stack's viewport, the WHOLE scroll slid by
+            - DrawerTreeNavView.cs  -- drawer_tree ("Drawer"): a drawer from the left, NavMenuHeader + a vertical ScrollView outline -- a line per section (icon, words, count), its kinds
+            - FamilyPagerNavView.cs  -- family_pager: the section read named between two chevron Buttons (family icon tinted by NavTint, CardStrings words, nav_pager_position "2 of 8")
+            - FloatingSlot.cs  -- The card's FLOATING slot: a layer in the card layer right before the menu layer (InsertUnder) holding the placed-model chip, placed by FloatingSlotRule
+            - IconTabsChipsNavView.cs  -- icon_tabs_chips: icon tabs + a NavChipRow of the marked section's kinds
+            - IconTabsNavView.cs  -- TabsNavView with icons: the tabs icon_tabs_chips draws over its chip row, under that element's key
+            - INavElementView.cs  -- The navigation element view contract: Root, Bind(CardNavModel, NavController, BlockBindContext), Unbind; views only
+            - KindChipsNavView.cs  -- kind_chips: one NavChipRow of every kind of the card (NavChoice.Blocks: a one-family card gets it too)
+            - LocateFabView.cs  -- The Locate Button ("Show me where it is", _3.3 P3d review b): a LocatePin floating in a clear 44+ pt touch target (LocateFabRule.Touch: the whole float inside it) at the sheet's bottom right, in its OWN layer right after the sheet (Layer: drawn over it, never clipped by it, taking none of its room -- the hero's words and the blocks never move for it), as Detail Card > Locate Button says -- Floating Pin / Pin + Label ("Find it on the wall" on a capsule chip, folded at the visitor's first scroll of a card, shown only where the hero's words' ink leaves it room: SetLabelRoom) / Glass + Ping (a light glass disc, a ring every 3.2 s); Size = the bar's chosen disc times Size (default 1, 0.6..2); a soft painted ellipse shadow on the bar; Float on the Look Kit's KitTicker (injectable Clock; Reduce Motion / Float off = still); a tap = IBlockHost.ShowOnWall; Apply(placed, shown, bottom) -- placed by the sheet (PlaceLocate), slid away with the bar under Hide While Scrolling, hidden with the card
+            - LocatePin.cs  -- The Locate Button's map pin: the study's 48 x 64 teardrop drawn with Painter2D -- a gradient body (FillGradient hi -> lo) with a soft glow of its own colour and a soft black drop (layered faint strokes), a rim in a deeper shade of its colour, a radially lit white disc and its dot; OverPicture (on the hero's picture): a dark halo round the body (--ts-locate-halo: a dense 3 pt core and a soft fall) so its edge reads >= 3:1 on any picture -- every colour a theme token by name (LocateFabRule.Tokens)
+            - NavBarView.cs  -- The Navigation Bar (_3.3 S4 third round, v5): ONE configurable bar of the card's groups (NavBarRule.Entries), bound by NavSlots floating at the bottom or under the chrome row at Top; its bar PAINTED as one path (NavBarShapeRule, Painter2D: fill, hairline, a shadow only under Solid; Raised: a bell, a flat edge or a cradle as Raised Depth says, BumpHeight = EdgeRise), a disc carrying the chosen icon (Raised: its centre on the flat edge whatever the depth; Filled: at the icon's place), pill / underline, all following ONE centre that slides with v5's overshoot (Reduce Motion: at once); idle icons in Icon Colour's tone (NavBarRule.IconToken), the disc's icon in the ink made for its colour (InkOn); over the hero a non-solid bar turns white on dark glass (SetOverHero); a tap = NavController.JumpToBlock; only the band and the disc (= the chosen group) take a finger -- the root and its clear host never do; FootClearance (the band's resting top above its host's foot) and HighestAboveFoot (the raised disc's top) for the Reveal's start line and the Locate Button
+            - NavChipRow.cs  -- A NavStrip of NavChips for given kinds: marks the kind of CurrentBlock, a tap = JumpToBlock(kind's first target)
+            - NavController.cs  -- Plain C#, one per sheet: Bind(CardNavModel, context) / Unbind, JumpTo(section, elementKey), JumpToBlock(blockKey, elementKey), Current /
+            - NavElementRegistry.cs  -- NavElementDefinition (key, slot, Editor label, (i) help, NavChoice Sections / Blocks), NavSlotKeys (Top, Bottom, Menu = Built: the slots the sheet draws) and NavElementRegistry
+            - NavFacetBar.cs  -- The facet chips of drawer_tree: one NavStrip row of 48 px chips (Up to 2 / 5 min, No headphones / camera / network, the formats) +
+            - Navigation.uss  -- The navigation elements' look, --ts-* tokens only (the tabs: touch-token minimums, nowrap words, the underline bar, the bold current label); in every
+            - NavItems.cs  -- NavTab (button, optional icon, words, count, underline), NavChip (button around a pill: dot, words, count), NavCount, NavTint
+            - NavSlots.cs  -- The sheet's navigation slots (top strip, bottom area, the menu element) + the Navigation Bar: BindBar, in place of every element while it is on
+            - NavStrip.cs  -- The sideways strip of the tabs and chips: clipped viewport + row moved by NavStripRule, dragged by a SwipeGrab, Show(item) brings an item into view; SnapsToItems (the story's carousel) rests a released drag on the nearest item start (SnapOffset, from the row's own inset), the row wearing SettlingClass meanwhile
+            - NextUpNavView.cs  -- next_up: "Up next", the next block's heading (NavController.HeadingOf, else its kind's words), its place
+            - ProgressMapNavView.cs  -- progress_map: a piece per section, widths from ProgressMapRule (minimum = the stylesheet's min-width or a word's width), family icon + tinted bar
+            - TabsNavView.cs  -- The tabs IconTabsNavView draws: a NavStrip of NavTabs, one per section, its word (and its family's icon, tinted by NavTint, per Labels)
+        - Preview/  -- the card's 3D / 360 preview owner, a SLOT manager
+          - CardPreviewService.cs  -- the ONE ICardPreview: plain C#, no MonoBehaviour; loads once per key/kind/path, a changed asset on the same key releases the old slot first, a
+          - CardPreviewStage.cs  -- The MonoBehaviour side of the card's 3D preview (IPreviewStage): a disabled camera + 2 directional lights on their own CardPreview Unity layer, far
+          - CardPreviewStage.Handles.cs  -- The partial of CardPreviewStage holding what a handle keeps: HandleBase
+          - DeviceAttitude.cs  -- The one place that touches the Input System's AttitudeSensor: Available, Begin / End
           - ICardPreview.cs  -- the block-facing contract: Request(key, kind, path) (a slot per block key, unchanged on a rebind with the same kind/path), Release(key), ReleaseAll
           - IPreviewStage.cs  -- the stage-facing seam CardPreviewStage implements for real (mirrors IAudioOutput/IVideoOutput): Load(kind, media, path, onReady, onFailed) ->
-          - CardPreviewService.cs  -- the ONE ICardPreview: plain C#, no MonoBehaviour; loads once per key/kind/path, a changed asset on the same key releases the old slot first, a
-          - EquirectRule.cs  -- Pure: the ONE yaw/pitch <-> equirect UV convention (u = 0.5 straight ahead, v = 1 up; DirectionOf / UvOf); the panorama sphere and the
-          - TurntableRule.cs  -- pure: model_3d's drag (yaw wraps, pitch clamped) / pinch (zoom clamped) / Idle (auto-spin resumes only after AutoSpinResumeAfter with no touch)
-          - PanoramaViewRule.cs  -- pure: panorama_360's yaw/pitch/FOV drag (panel y down: the scene follows the finger) and pinch, DegreesPerUnit and VerticalFov
-          - PanoramaSphereRule.cs  -- Pure: the inside-out sphere's vertices (EquirectRule.DirectionOf), uvs and inward-facing triangles; the seam repeats its direction with u = 0 and 1.
-          - PanoramaGyroRule.cs  -- Pure: an attitude quaternion -> the camera rotation (Unity's gyro conversion) -> the panorama's yaw / pitch; PanoramaGyroFollower anchors the first
-          - ModelFitRule.cs  -- Pure: ModelFitMode (yaw_safe default / sphere / at_rest / visible) and each fit's camera distance: the bounding SPHERE at 80
-          - DeviceAttitude.cs  -- The one place that touches the Input System's AttitudeSensor: Available, Begin / End
-        - Ar/  -- The card's AR placement owner: ONE model in the world at a time (place_in_ar)
-          - ArPlacementRule.cs  -- pure, in the WALL frame: poi_on_wall = the POI's position pushed out along the back of its authored facing (flipped to the viewer's side) by Offset
-          - ICardArPlacement.cs  -- the block-facing contract (CanPlace, IsPlaced(poi, block), Place(ArPlacementRequest), Remove, Changed), ArPlacementRequest, and IArWall
-          - ArPlacementService.cs  -- the ONE ICardArPlacement: plain C#; instantiates the model under the wall's frame, a second placement replaces the first, Remove destroys it and
-          - PlacedModelChipRule.cs  -- Pure: what the placed-model chip says -- Hidden (Placed Model Control none, no card, nothing stands) / ThisCard (Remove) / OtherCard (no Remove); an
-        - TimeCodeRule.cs  -- Pure: the ONE reading of a Time field ("90", "1:30", "1:02:03"; minutes / seconds after a colon below 60), never an exception
-        - BlockDisplayRule.cs  -- Pure: an instance's display (inline / takeover) when its kind offers it, else the kind's first mode
-        - BlockSummaryRule.cs  -- Pure: FirstWords(block, kind, language, fallback) -- a block in one line (a Page's rows through ElementRules; never a surface field)
-        - Elements/  -- composed blocks as data and pure rules (_3.3 R14, R17; _3.1 5.5): element rows under reserved keys, no new serialized member
-          - ElementOptions.cs  -- every shared option string + Editor labels: preview modes, preview taps and entries, motions, strengths, taps, ref scopes, components, Open Row emphases; OneOf
-          - ElementKindDefinition.cs  -- one element kind (key, name, icon, category, sub-fields, closed style lists, media kind + count, motion / tap choices, weight, preview role, search fields)
-          - ElementRegistry.cs  -- the BlockRegistry pattern for elements: Shared (BuiltInElements), Register(definition, component factory) refuses broken / duplicate, TryGet, HasComponent / CreateComponent, Validate
-          - BuiltInElements.cs  -- the 14 v1 elements (title ... spacer) with their style options and defaults; ComponentOf (every v1 element's component, the media ones included)
-          - ElementRow.cs  -- ElementRow (typed view of a BlockItemData row: id, element, motion, strength, tap, validated, ref, media; Create / CreateRef / Duplicate) + ElementMedia
-          - ElementRef.cs  -- a reference {scope page | block | shared, block, row}
-          - BlockSurfaces.cs  -- the Preview surface's common fields (mode, rows, tap, entry, overrides), Page / Preview rows, mode, PreviewTap / PreviewEntry, TemplateOf / SetTemplate (the block's template key), hand-set minutes, OverrideOf (ComponentOverride), RowsToValidate, TakeRowId (never reused)
-          - ElementRefRule.cs  -- ElementScope (holder, the POI's blocks, the shared pool) + Resolve / ContentOf: one level, Broken with its reason
-          - PreviewFitRule.cs  -- Pure: the story preview's picture gives way first so the title is never cut by the cap (KeepBottom, PictureHeight; a shortened picture stays shortened within SnapBand, one pixel, so the fit never flips each layout pass)
-          - ElementPreviewRule.cs  -- Automatic (first picture + title -- the eyebrow right before it with it, TitleLead -- + text in Page order) / Custom (own, linked, broken); UsedPageRows
-          - ElementRules.cs  -- Minutes (200 wpm + media weights, hand-set wins), FirstWords (the first title row, else the first words), HasOwnTitle (the page breadcrumb leaves the name out), SearchWords (not indexed), TapOf
-          - ElementMotionRule.cs  -- the motion maths: EffectOf (Auto = the element's own), ReducedOf (Reduce Motion: every effect still), Entered (the 92 % enter line), StaggerDelay, RevealProgress / EnterPose (reveal, slide in), ParallaxOffset, ZoomScale, PanOffset, Mover (the one row that moves by itself)
-          - ElementMediaRule.cs  -- a media frame's shape: FrameAspect (the picture's own proportion, 4:5 to 2:1), PairAspect 4:3, CarouselAspect 3:2, ArchRadius (a half circle as wide as the frame)
-          - ElementValidation.cs  -- problems named by surface + row (unknown element, required empty, media, broken ref, blank / repeated id); RowIsComplete
-          - DropCapRule.cs  -- Split: the words of N lines beside a drop cap and the rest under it (greedy, by a measure; a glossary mark one word); Words
-          - OpenRowMotionRule.cs  -- the Open Row's motion: Effective (Reduce Motion = plain), the nudge's keyframes, the shine band's centre and amount
-          - PageChromeRule.cs  -- PageChromeChoice (breadcrumb, Previous / Next) + Wall(components) / Of(components, block): the wall's defaults unless the block's Page Chrome override is on
-      - Circuits/  [EMPTY SCAFFOLD]  -- circuit state machine and entry-point resolution
-      - Telemetry/  [EMPTY SCAFFOLD]  -- analytics events and consent
-      - AI/  [EMPTY SCAFFOLD]  -- optional AI features, feature-flagged
-      - Resources/  -- Framework-wide runtime-loadable defaults (must stay under Resources/ for Resources.Load)
-        - TileStories/
-          - CardMediaLibrary.asset  -- the Framework's own default media library (CardMediaLibraryGenerator), resolved at runtime by CardMediaLibraryLookup.Framework
-          - Themes/Theme.default.asset  -- The framework's default ThemeAsset (ThemeController.Load("default")): the light (default) and dark palettes, accents, type roles and scales
-          - Card/  -- SectionGlass.mat, RimSweep.mat: the base materials of the card's moving light (CardLight copies one per painted element)
-          - PanoramaUnlit.mat  -- The URP Unlit material CardPreviewStage copies per panorama handle (a Resources asset, so the shader is not stripped from a build).
-          - CardMedia/  -- the generated default media itself, all CC0 (README.txt says so)
-            - pictures/  -- azulejo_blue.png, azulejo_ochre.png, azulejo_detail.png, panel_plain.png, poster_plain.png, map_plan.png -- plain geometric patterns, app-agnostic
-            - audio/  -- chime.wav (3 s, no captions), ambient.wav (10 s) + ambient.vtt
-            - video/  -- tile_pattern.mp4 (~4 s, MediaEncoder, sliding tile motion, low bitrate)
-            - README.txt  -- generated by CardMediaLibraryGenerator.cs, CC0
-    - Editor/  -- never ships; Editor-only tooling
-      - TileStories.Editor.asmdef  -- editor assembly; refs Unity.TextMeshPro
-      - EditorPaths.cs  -- the Editor's table of asset paths beside FrameworkPaths: the Editor's folders and icons, the POI Editor's default wall
-      - AssemblyInfo.cs  -- InternalsVisibleTo for the editor test assemblies (TileStories.Editor.Tests and its Live one)
-      - Theme/  -- The theme stylesheet's generator
-        - HeroTitleMeasure.cs  -- the hero's title measured as a phone shows it: the theme's display face at --ts-size-hero-narrow on the PanelSettings width less the foot's
-        - ThemeUssGenerator.cs  -- Generate(theme, assetPath) -> the theme USS text: the colours per mode, the faces (--ts-font-body / -display) and their halo twins (--ts-font-body-halo / -display-halo)
-        - ThemeAssetEditor.cs  -- the ThemeAsset Inspector: the values, whether the generated USS still matches them, and the Regenerate USS button (no menu item)
-      - Fonts/  -- The app's static font assets
-        - FontAtlasBuilder.cs  -- TileStories > Fonts > Rebuild Theme Font Atlases: every .ttf under Runtime/UI/Theme/Fonts -> a static TMP asset (padding 6, 1024 page), a static TextCore asset every UI Toolkit text draws (padding 6, 1024) and its static halo twin "<name> UITK Halo.asset" (HaloAtlasPadding 18 on a 2048 page: only the hero words' halo copies; a glow reaches only as far as the SDF), refilled in place (GUIDs kept); HaloTwinOf; then each theme's weights, the twins' among themselves
-        - ShippedTextCharacters.cs  -- Collect(): every character a visitor can be shown, each with its source
-      - Import/  -- ScriptedImporters Unity has no built-in importer for
-        - VttTextImporter.cs  -- [ScriptedImporter(1, "vtt")]: a .vtt captions file becomes a plain TextAsset (the file's text), so it can sit in a wall's Media Folder and be picked
-      - POIEditorRigSafetyCheck.cs  -- warns on scene save or Play Mode if the editor rig still has markers in it
-      - POIEditorRigBuildCheck.cs  -- hard-blocks a build while the rig has children, since a build is visitor-facing
-      - DevFeatureBuildGuard.cs  -- pure: registry of developer-only config switches (name, how to turn off, works in release?) and which are ON and would take effect in a given kind of
-      - DevFeatureBuildCheck.cs  -- IPreprocessBuildWithReport: reads every StreamingAssets config before a build; ConfirmOrStopBuild asks Build anyway / Cancel (EditorDecision) when a
-      - POIEditor/  -- the POI Editor window; one partial class across many files
-        - POIEditorToolWindow.cs  -- shell: fields, menu item, OnGUI orchestration, DrawFramedFoldout, action bar; the Play / Build gate PromptBeforePlayOrBuild + BuildRigSafetyQuestion
-        - POIEditorToolWindow.Constants.cs  -- option and label arrays, section colors, layout constants, help strings; DetailCardTabColor / CardContainerSectionColor / BlockLibrarySectionColor
+        - Resources/  -- the card's boot-time materials loaded through Resources
+          - TileStories/  -- PanoramaUnlit.mat (CardPreviewStage) and the card light's materials
+            - PanoramaUnlit.mat  -- The URP Unlit material CardPreviewStage copies per panorama handle (a Resources asset, so the shader is not stripped from a build).
+            - Card/  -- SectionGlass.mat, RimSweep.mat: the base materials of the card's moving light
+        - Sheet/  -- the card's sheet: tap-outside dismissal; Screen/ holds the sheet, host and chrome
+          - TapOutsideDismissal.cs  -- or any other tap / selection change cancels it
+          - Screen/  -- the sheet, host, chrome, block stack and the card .uss (PoiCard, CardTokens, CardParts)
+            - BlockFrame.cs  -- the universal block frame: Build adds the rim band + the outer-only shadow parts to a slot, Apply frames a scroll slot with its emphasis
+            - BlockFullView.cs  -- Plain C#, sheet-owned: "open in full view" for ANY block -- PageFor(entry, context) binds a SECOND view of the kind from the BlockViewPool into the takeover's page, among its siblings; ReturnTo(offset) puts a page the visitor comes back to at the scroll they left it; each page asks PageChromeRule for ITS block's chrome (the takeover's breadcrumb, the PageFootView Previous / Next row at the end of the page's scroll)
+            - BlockStackView.cs  -- + a pinned Footer for FooterVariants (sticky actions), views pooled per kind, one ScopedMediaSource per bound view released on unbind; (6C) every; FootInset (the sheet's: where a bottom bar's band rests, read on every scroll moment); the sticky footer and the hero's Primary left out when NavBarRule.StickyActionShown says
+            - BlockViewPool.cs  -- The card's block views pooled per kind (Take / Return / CreatedCount): the stack's and the full view's second view come from the one pool.
+            - card_block_shadow.png  -- 96 x 96 outer-only soft shadow (transparent over the block), 9-sliced at 36 (16 margin + 20 radius), tinted by --ts-elevation-1/2; written by a script
+            - card_glass.png  -- 4 x 256 white alpha ramp (0.45 top -> 1 foot), the stack's glass, tinted by --ts-glass-ground; written by a script
+            - CardFullViewOpener.cs  -- Plain C#: what opens in the full view over the card -- OpenFullView among siblings, OpenTakeover (a takeover asked from inside a block's page returns to that page on Back, at its scroll: ReturnToThePageOpenNow), the breadcrumb's section jump, reopening over a rebind
+            - CardIcons.cs  -- that PoiCard.uss shows and places per key (show_on_wall, time, access, location, info, ticket, light); Create / SetKey / KeyOf; used by the actions; VectorGlyph shapes, the story's Azulejo ornament and QuoteOpen mark among them (a Solid outline is filled, never stroked), the chrome's Close and Sliders marks (ChromeStrokeUnits: 1.5 on a 16 mark)
+            - CardImage.cs  -- Plain C#: one picture of the card -- a clipped frame, the picture as a background image, the "picture unavailable" words (CardStrings) instead of a
+            - CardOwners.cs  -- Plain C#: the wall card's owners kept together so PoiCardHost only wires them -- the ONE audio owner + its mini-player (CardAudioCoordinator), the
+            - CardParts.uss  -- The parts several families share: CardTextView's text, the chip, CardIcons' parts, the .card-pill button shape
+            - CardStyleSheets.cs  -- The card's stylesheets in the order they apply (tokens, container, the blocks'); both hosts use InOrder
+            - CardTapOutside.cs  -- Plain C#: a tap on empty camera space closes the card -- remembers a press, judges the release (CardTapRule, ScreenUIHit), waits out the zoom's
+            - CardTextView.cs  -- its paragraphs come from an ElementPool; Leading (a rich-text line-height from a component's own token) and DropCapFlow (DropCapRule: the words of two lines beside a raised letter, the rest full width under it)
+            - CardTokenColours.cs  -- TryResolve(from, token): a colour token read BY NAME (a family's ColorToken is data)
+            - CardTokens.uss  -- The --ts-* design tokens on .ts-card.ts-theme-default: the default Stone & Gold dark preset; the Locate Button's --ts-fab-gap / -chip-gap / -chip-height / -chip-text
+            - CardTrackFit.cs  -- The one fit of the swipe tracks (timeline events, related cards): CardTrackRule's width from the cell's USS (min-width, margin-right) and, with Peek
+            - CardVisitorSettingsView.cs  -- the card's settings panel the gear opens: Language
+            - CompactRowView.cs  -- The generic compact row: one button for the line
+            - ElementPool.cs  -- Pure, generic: the rows a view draws for its items -- row i made once (create(i)) and reused by every bind, Take() the next in order, ReleaseAll()
+            - IBlockView.cs  -- IBlockView + BlockBindContext + IBlockHost (FullHeight: what a preview's cap is a share of) + ITakeoverPage (Turn, WhenPageLeaves) + the TakeoverPageDrawer delegate it is handed (a block never names the TakeoverView, R15.2)
+            - OpenSectionView.cs  -- One OPEN section's parts over the Look Kit: the Divider (hairline / ornament / azulejo tiles / mosaic or image strip), the Start (a tile row with rounded top corners, a wave), its tinted ground (a Fade of v6's sRGB mix, SectionStyleRule.Tint), the eyebrow (28 x 3 rule + the group's name in its -text colour); Scrolled(progress) turns the Start's tiles in order with the row's place (Replay Every Pass both ways / Once), Drift = the same then the divider sliding (the Start rests), Reduce Motion still and whole; repaints on a mode switch
+            - PoiCard.uss  -- The card CONTAINER only (6C split): layer, sheet, grabber, close X, header slot (collapsed look), stack, block slot + heading + gap, footer; written; the Locate Button's clear touch target, its parts (pin, shadow, glass, ping) and its chip (capsule, folded, no-room), its hidden slide; the button's own layer (poi-card-locate, the card layer's whole area) and its Reduce Motion class
+            - PoiCardHost.cs  -- selection bus -> BlockStackBuilder -> the sheet; closes through the bus
+            - PoiCardSheetView.cs  -- Plain C#: the card's bottom sheet, a WIRING class: builds the layer, the grabber, the bar with the centred title, the chrome marks (the X at the left, settings at the right: each a touch-target button holding a 36 pt glass disc and a VectorGlyph, AddMark; CloseGlyph / SettingsGlyph), the ChromeBand behind the chrome row after the hero (dense glass, a hairline at its foot), and wires the stack, slots, chrome, overlay and full view; tells the Navigation Bar when it lies on the hero and lifts the hero's words over a bottom bar; the Top Band's Fade (TopFade, the Look Kit's Fade: solid through the chrome row, a short fade under it); the Locate Button (Locate, its layer right after the sheet; PlaceLocate: over the bar or a footer, the pin's halo while it lies on the hero's picture, the chip only clear of the hero words' ink) and the stack's FootInset (a bottom bar's band)
+            - SectionOpenerView.cs  -- the Section Opener: the family's FILLED pill (icon, name in the display face, meta "4 blocks - 9 min") + a full-width line in its colour; with no words (tabs) the line alone (LineOnlyClass), painted
+            - SectionSheets.cs  -- the card's chapters in the scroll: Cards -- SectionSheetRule's runs of one family, each WRAPPED in one pooled glass sheet with its living-glass layer (CardLight); Open (the default) -- runs of one Navigation Bar GROUP, each sheet drawing its OpenSectionView (SectionStyleRule: the card's Sections, the group's Section Style); OnScrolled: the glass only near the view, each open section's Start row's Reveal progress (from clearing the stack's FootInset -- a bottom bar -- to a third up the view)
+            - SheetDrag.cs  -- Plain C#: the sheet's vertical drag -- the grabber and the header capture the finger at touch-down, the top slot's SwipeGrab only once a move is
+            - SwipeGrab.cs  -- Plain C#: the ONE way a swipeable part of the card takes a finger (the true / false card, the tab strip, the pager) -- never
+            - TakeoverView.cs  -- Plain C#: the full-screen view over the card (the sheet's sibling in the layer, carrying the token classes, no side padding of its own): the Page Chrome's PageTopBar (Back chevron + the one-line breadcrumb card title > section > name; ApplyChrome shows / hides the breadcrumb), a chip per sibling page, the page drawn through ITakeoverPage; GoBack (the button, the system Back) returns to the block page it was opened over (Open's returnTo), Close never does
+            - top_shade.png  -- 4 x 128 white alpha fade (dense top -> nothing), the shade behind the floating bars over the hero, tinted by --ts-top-shade; written by a script
+            - ZoomPanSurface.cs  -- Plain C#: the pinch-zoom + pan surface zoom_image already drew, factored out so the gallery lightbox reuses it (ZoomPanRule underneath, unchanged)
+            - Light/  -- the card's moving light: glass sections and the rim sweep
+              - CardLight.cs  -- Plain C#, one per BlockStackView: a material copy per painted element (Glass / Sweep), theme colours by name in linear + repaint on a mode switch, size and the sweep's band (--ts-rim-band from the theme for the mode shown, RimBand), the injectable Clock into _Clock every 33 ms, ReduceMotion = _Animate 0
+              - RimLightView.cs  -- Plain C#: ONE rim light in the block LitBlockRule names, moved on scroll with a fade (out, move, in), behind the block's content
+              - RimSweep.shadergraph  -- generated JSON: a conic highlight (268 / 306 / 330 deg, Arc wide) turning per _Period, drawn only in the rim's band inside the rounded edge (SDF)
+              - SectionGlass.shadergraph  -- generated JSON (the S4 spike's shape): the prototype's three drifting lights per ~720 pt band of a sheet, _Hue / _Hue2 / _Size / _Clock / _Animate / _Seed
+        - State/  -- the card's local state and the poll results seam
+          - CardLocalState.cs  -- the ONE store of what a visitor did on the cards on this device: Answer / SetAnswer (per question row), Vote / SetVote, Seen / MarkSeen, Language /
+          - IPollResults.cs  -- Where a poll would get other visitors' votes (TryGet by wall + POI + block -> counts per authored row); NoPollResults, the only implementation today
+        - Video/  -- the card video service beside the audio one
+          - CardSoundCoordinator.cs  -- watches both owners' Changed and applies CardSoundRule (records the new state BEFORE acting: the pause re-enters it); both hosts build one
+          - CardVideoService.cs  -- the ONE ICardVideo: plain C#; the visitor's video (with its sound) or a header's loop
+          - ICardVideo.cs  -- CardVideoState, VideoTrack (point + clip path + title; SameVideo), and the card's one video owner's contract: Toggle / Pause / Resume / Seek / Stop
+          - IVideoOutput.cs  -- the video-device seam: Load / Play / Pause / Stop, Time, Muted, Looping, and the device's own HasFrame (a real player prepares first) and Ended
+          - UnityVideoOutput.cs  -- the real IVideoOutput: ONE VideoPlayer rendering into its own RenderTexture (sized to the clip), Direct audio (muted for a loop), a seek before
+          - Screen/  -- the card's video views
+            - CardVideoPlayer.cs  -- The MonoBehaviour side of the card's video, like CardAudioPlayer: the ONE VideoPlayer (RequireComponent) and its UnityVideoOutput
+      - Editor/  -- the card's Editor tools (TileStories.Editor by .asmref)
+        - Card.Editor.asmref  -- joins this folder to TileStories.Editor (by GUID)
+        - Dev/  -- generators of the gallery media: the gallery video and the .glb writer
+          - CardGalleryVideoGenerator.cs  -- GenerateAll writes the Phase A gallery's small video files (UnityEditor.Media.MediaEncoder, no external tool) into Card/Dev/GalleryVideo/
+          - GlbWriter.cs  -- a minimal glTF 2.0 binary writer for the generated default model: one mesh, one material, one node
+      - Tests/  -- the card's tests
+        - EditMode/  -- EditMode (TileStories.Editor.Tests by .asmref): the block contract, elements, navigation, the card's rules and words
+          - Card.Tests.EditMode.asmref  -- joins this folder to TileStories.Editor.Tests (by GUID)
+          - ArPlacementTests.cs  -- ArPlacementRule
+          - AudioMediaTests.cs  -- MediaKind.Audio / .Captions extension matching, MediaPathRule.IsAssetOfKind, ResourcesMediaSource keyed by (path, Type) so an mp3 and its .vtt share
+          - BlockBindContextTests.cs  -- BlockBindContext.ForBlock copies every field (walks them by reflection)
+          - BlockFullViewTests.cs  -- The full view on a real sheet with The Lamp: a second pooled view through its own scope while the card's stays bound, the page-leave order
+          - BlockKindRoundTripTests.cs  -- a BlockRef item sub-field is filled and read back too.
+          - BlockLibraryDefaultsTests.cs  -- A Choice field's default: the block's own value > the Block Library's field_defaults > the field's ChoiceDefault
+          - BlockRefRuleTests.cs  -- On the SHIPPED Lamp through the real builder: the fixture's header / hero chip / sticky footer / Show After Reading question, JumpTargets = every
+          - BlockRegistryOrderTests.cs  -- no built-in display name has a lowercase unit ("3d"), 3D Model / 360 Panorama keep their keys
+          - BlockStackBuilderTests.cs  -- NoCompleteRow (required row fields, an invalid colour), TryParseColor forms, compare_points ShowsFor (either status off, the other deleted, no wall)
+          - CardAudioServiceTests.cs  -- CardAudioService against a ManualAudioOutput: play / pause / seek / speed, state machine, switch-or-queue when a second POI's audio starts, fade
+          - CardChromeRuleTests.cs  -- CardChromeRule: every stop x both Show Navigation At options, no element / no footer, the travel thresholds (23 vs 25 down, 7 vs 9 up), a turn; the resting end at The Lamp's measured numbers (the two viewports, the end zone, a short and a tall last block through NavScrollRule)
+          - CardConfigRoundTripTests.cs  -- every card field survives a JSON round trip (reflection); an old config loads on section 3's defaults; an old config naming the retired navigation elements loads on the Navigation Bar default, its retired keys never written again
+          - CardContextBuilderTests.cs  -- CardContextBuilder on the real LivingRoom wall: Languages, NeedsMediaSource, Build
+          - CardDemoRuleTests.cs  -- IsAllowed (Editor / development yes, release no), off by default (schema and both shipped configs), PoiToOpen for every missing piece, StopOf
+          - CardFullViewOpenerTests.cs  -- CardFullViewOpener on a REAL sheet with The Lamp, no panel -- the edges the sheet-level full view tests do not reach: a same-point rebind that
+          - CardGlyphAndReadingRulesTests.cs  -- SwipeGrabRule (slop + clearly sideways), every CardIcons vector shape inside the unit square
+          - CardLayoutRuleTests.cs  -- Tier 0 on the shipped wall: the layout defaults, tabs only where sections switch (Lamp yes, Military / Religious scroll), the accordion's rows = the
+          - CardLocalStateTests.cs  -- CardLocalState on the memory store and on the REAL PlayerPrefs one (a new instance = the app restarted; cleans up after itself): scoping by wall /
+          - CardNavModelTests.cs  -- On the SHIPPED wall through the real BlockStackBuilder: The Lamp by_family = _3.2 4.4 exactly
+          - CardPreviewServiceTests.cs  -- CardPreviewService's slot bookkeeping over ManualPreviewStage
+          - CardRulesTests.cs  -- SheetStopRule (stops, the 40% cap, snap + flick), CardTapRule; HeaderCollapseRule (6C: collapse, hysteresis, no loop) RevealsBlocks (10A.3-fix.1)
+          - CardServicesTests.cs  -- CardServices: absent = null on the registry and on every context, registered = the very instance under the type added, a second registration and a
+          - CardStatusRuleTests.cs  -- the card's status colour follows the markers' outline rule on the shipped wall's Outline Types
+          - CardTrackRuleTests.cs  -- CardTrackRule: whole cells on the phone's 358 px strip (timeline, related with its gap), never below the minimum, exact fits, a strip narrower than a
+          - CardVideoRulesTests.cs  -- TimeCodeRule, ChapterRule, CardSoundRule, and the REAL CardVideoService + CardAudioService joined by the REAL CardSoundCoordinator over the manual
+          - CardViewSourceRulesTests.cs  -- the card's view sources (FrameworkPaths.CardViewFolders + each block family folder) name no colour and no visitor text; the colour pattern catches UnityEngine.Color / Color32 (proven with a planted literal)
+          - CompactRowRuleTests.cs  -- Tier 0 on the shipped Lamp + the real string table: the one-line summary (moved from DetailCardEditorTabTests), the compact row's words in EN / PT
+          - DropCapRuleTests.cs  -- the cut by lines, a short paragraph whole, a glossary mark one word, a word wider than the line
+          - ElementDataRoundTripTests.cs  -- both shipped configs byte-identical even after every block is read through the element accessors; an old block; the whole story value by value; ids never reused; Duplicate
+          - ElementMotionRuleTests.cs  -- the enter line (+-0.5 px), stagger and its cap, a reveal frame by frame (0.1 s over 1 s), parallax inside its room, zoom / pan there and back, the one Mover, Reduce Motion still; FrameAspect / ArchRadius; NavStripRule.SnapOffset
+          - ElementPoolTests.cs  -- ElementPool: rows made once per place, reused after ReleaseAll, only the shown ones released
+          - ElementPreviewRuleTests.cs  -- Automatic in Page order through reorders, deletes, links, broken rows; Custom own / linked / broken; the mode switch
+          - ElementRefRuleTests.cs  -- page / block / shared scopes, ref-to-ref broken in each, every broken reason
+          - ElementRegistryTests.cs  -- the v1 list, born-filled rows of all 14, one refusal per Validate rule, an app's own element, BlockRegistry's Elements rules (no shipped kind carries a surface field)
+          - ElementRulesTests.cs  -- minutes counted from the source texts, first words, search words, tap, motion + reduce; ReadingTimeRule / BlockSummaryRule / CompactRowRule / BlockStackBuilder on the story
+          - ElementValidationTests.cs  -- each problem named by surface, row, element and field; ids unique across Page and Preview; an id problem never hides content
+          - ExpandableBlocksTests.cs  -- A real BlockStackView over The Lamp with every block Expandable and the wall's real media folder: every kind but the header lists expandable
+          - FamilyIconAndWordsTests.cs  -- Every registered family (an app's too) has an icon the set draws and a token a stylesheet defines, >= 3:1 on --ts-surface; every icon of the set is
+          - FamilyRegistryTests.cs  -- Families as data: a family registers and reads back with its order, label key and flags; a null / blank-key / duplicate family is refused and leaves
+          - FieldVisibilityRuleTests.cs  -- The predicate; on the REAL built-in kinds the fields each look / option draws
+          - FloatingSlotTests.cs  -- The floating slot on a REAL sheet with The Lamp's card: its layer order (sheet, scrim, row, menu layer, full view), the Floating Button per wall pick
+          - FullViewSiblingRuleTests.cs  -- On the shipped wall: The Lamp's Media block has its 14 Media siblings in the stack's order (the same list from any of them), Listen
+          - FullViewSiblingsSheetTests.cs  -- The full view among its siblings on a REAL sheet with The Lamp, no panel: a Media block opens as one page of 14 at its own place
+          - GeneratedModelAndPanoramaTests.cs  -- GlbWriter's bytes read back as a glTF reader would, the SHIPPED azulejo_arch.glb as glTFast imported it, and the SHIPPED tiled_room_360 picture read
+          - HeroRulesTests.cs  -- HeroRule (height, words at the foot of what shows at Half / Full and above a bottom bar, bar title, in view, narrow), HeroMotionRule
+          - HeroTitleFitRuleTests.cs  -- HeroTitleFitRule (greedy wrap, long words, empty, the 3-line notice), HeroTitleMeasure (the theme's display face, the phone's size and line), every
+          - HotspotPinRuleTests.cs  -- Tier 0: a pin jumps only to a block BlockRefRule.JumpTargets holds; The Lamp's two shipped Opens Block picks lead somewhere
+          - KindFormatTests.cs  -- The Format facet: every kind of BlockRegistry.Shared (the app's size_comparison included) declares one of the six, the kinds the guide names carry
+          - KindIconTests.cs  -- Every kind of BlockRegistry.Shared has an icon the set draws, the registry refuses none or an unknown one (named), the kinds of one section never
+          - KnowledgeCheckRuleTests.cs  -- KnowledgeCheckRule per look
+          - LitBlockRuleTests.cs  -- Tier 0 LitBlockRule: the first block at the top, the move at the centres' midpoint, a whole-range sweep lights each block once in order, out of view never lit, a tall block keeps it
+          - LocateFabRuleTests.cs  -- Tier 0 of LocateFabRule at the card's tokens: shown at Half / Full only, with the bar and its button on, not slid away; its bottom over the raised disc / the band / a footer / the foot; the label's room over the words' ink; OverPicture; every option with its default, an unknown value, Size's clamp (0.6..2, default 1); the sizes from the chosen disc, the touch target holding the whole float at every size, never under 44; the float, shadow and ping shapes; every Colour's rim >= 4.5:1 on the paper, the chip's words >= 7:1, light / dark
+          - MediaRulesTests.cs  -- MediaPathRule case by case, StoredPathFor, InvalidMedia for a required picture, a gallery row with a refused picture incomplete, Number defaults +
+          - MediaSourceTests.cs  -- ScopedMediaSource, the stack's load-on-bind / release-on-unbind (shown load-bearing)
+          - NavBackRuleTests.cs  -- Tier 0 of NavBackRule: one stop down per press and the close at Peek, the full view first at every stop, the whole walk in four presses then Back
+          - NavBarRuleTests.cs  -- Tier 0 of NavBarRule: the six default groups, a wall's rows (hidden, merged, blanks), the golden card's groups through the real stack, EntryOf, words, the defaults (v5's and the P3c review's: Chosen Colour and Icon Colour Group, Raised Depth 1) and an unknown value's, a pre-v5 bar loaded (under_title = Top, the dropped keys ignored), Raised Depth's clamp, Icon Colour's tokens with every group's icon and disc ink >= 4.5:1 on the theme's values, both modes, the shipped wall at the defaults, ChosenDisc, OverHero; the Locate Button row (on by default, an old config on with Sticky Action Automatic) and Sticky Action's matrix
+          - NavBarShapeRuleTests.cs  -- Tier 0 of NavBarShapeRule at the card's tokens: the bell's peak = the disc's top (+-0.5) for every group, the crest on the disc's outline and never into it, no corner at any join (every group, a disc at either side, Top), each side monotonic, wide shoulders narrowing into the corner near a side, the flat edge, the corners per shape, the mirror at Top, the slide's overshoot; Raised Depth at -1 / -0.5 / 0 / 0.5 / 1 (the extreme, C1, monotonic, the cradle inside the bar and concentric with the disc at -1)
+          - NavElementRegistryTests.cs  -- NavElementRegistry's refusals (null / blank / "none" / a second key / an unbuilt slot / no factory) and an app's own element registered; NavStripRule's offsets; SwipeGrabRule (no move claimed by both axes)
+          - NavFacetRuleTests.cs  -- Tier 0 on the shipped cards: the Needs flag (audio_guide headphones, place_in_ar / show_on_wall camera, no other kind, no per-block field, Validate)
+          - NavFloatingRulesTests.cs  -- Tier 0 at the run's 390 x 844 frame: FloatingSlotRule (peek / half a gap above, flush in a camera strip at Full, under the chrome row at Full to the top, a sweep of every sheet height never over the chrome row; Shown) and PlacedModelChipRule
+          - NavOntologyRuleTests.cs  -- The collapse rules case by case on the REAL built-in definitions: the header, a pinned-top / footer look vs the same kind's other look, a Show After
+          - NavScrollRuleTests.cs  -- Tier 0 of NavScrollRule on a 3000 / 600 stack: the range, landings and the clamp, the spy line at three offsets, the end of the range, a stack that
+          - NavTopElementRulesTests.cs  -- Tier 0 on the shipped Lamp: each section's icon and colour (none under a format), the kinds' words and colours, every target in its section and kind in every Block Order
+          - PageChromeRuleTests.cs  -- PageCrumbFitRule (fits whole; the middle part cut first, the point's next, the name last; floors; an absent part stays 0) and PageChromeRule (the wall's choice, a block's override on / off with its values kept, another component's override ignored, a config from before it reads both on)
+          - PageChromeSheetTests.cs  -- The Page Chrome on a REAL sheet (The Lamp, The Painting), no panel: the Back arrow's tooltip in EN + PT, the foot's neighbours and its end cards, no foot for a page alone, the wall's two switches, a story's own override for its page only, the story's trail point > section (its name left out) while a neighbour without a title is named
+          - PanoramaBlockViewTests.cs  -- The gyro look with a REAL Input System AttitudeSensor added to the Editor: the first reading anchors at the Start Heading, the view follows the
+          - PreviewFitRuleTests.cs  -- PreviewFitRule at the numbers measured on the Ribeira Palace's preview: shorten by the overrun, the floor, a shortened picture held within the one-pixel band, never taller than natural
+          - PreviewRulesTests.cs  -- The pure preview rules: TurntableRule (yaw wraps, pitch / zoom clamped, auto-spin resumes only after a pause)
+          - ReadingTimeRuleTests.cs  -- Tier 0: field / clip / neither, which registered kinds carry Reading Time (all but header, nav_icon_grid, nav_contents) and which read a clip
+          - RelatedPoisRuleTests.cs  -- Pure: manual keeps written order and leaves out self / a stale id / a duplicate, same_category vs nearest
+          - SectionSheetRuleTests.cs  -- Tier 0: runs by family and interleaved, the bare navigation run, opener / overlap / continues when a layout sets runs aside, the meta line in the
+          - SectionStyleRuleTests.cs  -- Tier 0 of SectionStyleRule: v6's defaults, an old config, unknown values, the three levels, no first divider, Replay and Tint Depth (defaults, clamp, a P3c config), the tint's amounts over every depth, the sRGB mix through the linear blend (a dark tint over the light sheet too, its hue kept), every eyebrow token and the ink at 7:1 at Intensity max over every tint, light / dark, black / white camera (the theme's values)
+          - TapOutsideDismissalTests.cs  -- tap outside vs double-tap zoom: the card closes only after the zoom's double-tap window
+          - Tier3GroupBRulesTests.cs  -- PollRule (options with words, six at most, authored rows kept, percentages only from counts, none without votes), IPollResults default, CollectRule
+          - VideoMediaTests.cs  -- MediaPathRule for video (mp4 / webm), the real castle clip through ResourcesMediaSource (length, size, sound track, counted and unloaded), its
+        - PlayMode/  -- PlayMode (TileStories.Tests.Runtime by .asmref): the card scene, the Phase A gallery, media, navigation, preview
+          - Card.Tests.PlayMode.asmref  -- joins this folder to TileStories.Tests.Runtime (by GUID)
+          - CardAudioGalleryTests.cs  -- Every audio_guide entry (both looks x short / long / no captions / no speed / unavailable) through the generic checks + real taps: play / pause, a
+          - CardGalleryChecks.cs  -- The generic Phase A checks of one block entry as PUBLIC helpers
+          - CardGalleryTests.About.cs  -- partial of CardGalleryTests: the About family's cases
+          - CardGalleryTests.Ar.cs  -- partial of CardGalleryTests: the Ar family's cases
+          - CardGalleryTests.Community.cs  -- partial of CardGalleryTests: the Community family's cases
+          - CardGalleryTests.cs  -- Phase A: the card gallery's shared fixture and its cross-family cases
+          - CardGalleryTests.Expandable.cs  -- Phase A: EVERY framework kind (BuiltInBlocks into a fresh registry, never a hand list) through AssertCompactAndExpanded; a kind with no gallery entry
+          - CardGalleryTests.Media.cs  -- partial of CardGalleryTests: the Media family's cases
+          - CardGalleryTests.Meta.cs  -- partial of CardGalleryTests: the Meta family's cases
+          - CardGalleryTests.Play.cs  -- partial of CardGalleryTests: the Play family's cases
+          - CardGalleryTests.Stories.cs  -- partial of CardGalleryTests: the Stories family's cases
+          - CardGalleryTests.Visit.cs  -- partial of CardGalleryTests: the Visit family's cases
+          - CardLightSceneTests.cs  -- Phase B of the moving light on the REAL scene (injected clock, pixels): glass layers + theme colours + a real tap on Dark, the gating; glass drifts / stands still under Reduce Motion; one rim light following real finger strokes; light vs dark sweep; TestEvidence/Light/ frame sequences
+          - CardPreviewStageTests.cs  -- The REAL CardPreviewStage, standalone (no PoiCardHost wiring yet): the Framework's own default:azulejo_arch loads and renders non-empty pixels, a
+          - CardSettingsGalleryTests.cs  -- Phase A of the visitor's settings: the sliders mark in its 36 pt glass disc at the bar's right, level with the X, finger-sized, >= 7:1 on its glass as seen on the render over a black and a white camera (light / dark); real taps pick a language (2 and 3 languages); the title between the marks
+          - CardStoryGalleryTests.cs  -- Phase A of the story on the gallery card: every text element x every option x light / dark on its page (real tap), fit and >= 7:1 on the render (motion settled first); the preview's cap, fade, Open Row and no slot heading; the three emphases as frame sequences; Custom preview; reuse
+          - CardStoryMediaGalleryTests.cs  -- Phase A of the story's media and motion on the gallery card: every media element x width x frame x mode on its page (proportion, shape, bleed, >= 7:1 words); real taps (picture -> viewer -> Back to the page at its scroll, the pair, video in place / player through the one owner) and swipes (carousel h / v); frame sequences of a reveal, a parallax scroll, a slow zoom, the preview's entry; Reduce Motion = identical frames
+          - CardTrackGalleryTests.cs  -- Phase A of the swipe tracks: the horizontal timeline and the related carousel never show a card cut in half at rest or at the end of the swipe, the
+          - CardVideoGalleryTests.cs  -- Phase A with REAL taps and render pixels: the poster until the first frame then the frames, pause / resume / a bar press, captions, a missing clip
+          - HeroMeasureSceneTests.cs  -- Measuring instrument of the header / hero, gated by TestEvidence/Hero/MEASURING (LookMeasure): The Lamp and The Painting x EN / PT on the default navigation:
+          - ModelTurntableGalleryTests.cs  -- Phase A, the real stage behind the gallery card: the default model renders, a real one-finger drag rotates it
+          - PanoramaGalleryTests.cs  -- Phase A of panorama_360 on the real stage behind the gallery card: a real drag turns the DRAWN view the way the finger pulls, a real Ctrl + wheel
+          - PoiCardAudioSceneTests.cs  -- Phase B on the REAL LivingRoomScene with the silent-device fixture: real taps play / pause the Lamp's audio blocks, the caption line follows the
+          - PoiCardBrightPageSceneTests.cs  -- A bright page on the real scene (the Ribeira Palace at Full): every text at the developer's spot reaches its own ink on the render (body <= 50 in light) and >= 7:1, drawn from the tight atlas; the ground past Tint Depth = the paper (+-2) for every Start x Colour, light / dark, where the world behind differs; past the hero no hero word nor halo copy in view, the copies in their halo twins (TestEvidence/Premium/P3e/)
+          - PoiCardChromeMarksSceneTests.cs  -- Phase B of the premium chrome on the REAL scene: the X and settings marks >= 7:1 on the real render (ThemePixelSet.RingContrast) over every hero picture of the wall, light / dark, at Peek / Half / Full and after the hero (TestEvidence/Premium/P1/); after the hero the chrome row on ONE dense band (Fade: read from its own stops, a short fade under the row) (no block text through it, the title bare and at 7:1; TestEvidence/Premium/P2/)
+          - PoiCardChromeSceneTests.cs  -- Phase B of CardChromeRule on the REAL LivingRoomScene with the default settings and real input: nothing of the bottom area at Peek (after reading past the hero at Full), Reduce Motion leaves no slide on it
+          - PoiCardExpandableSceneTests.cs  -- Phase B on LivingRoomScene with real taps and the real owners: The Lamp all Expandable holds no media until a row opens; audio, video, preview and AR
+          - PoiCardFullHeightSceneTests.cs  -- Phase B: Full Height To The Top vs Leave A Camera Strip on the real sheet (_3.3 S4a)
+          - PoiCardFullViewSiblingsSceneTests.cs  -- Phase B of the sibling swipe on LivingRoomScene with real touches, Escape and the real owners: VIDEO
+          - PoiCardHeroSceneTests.cs  -- Phase B on the REAL scene: the whole hero in view at Half with the card's; at rest at Half and Full (motion on) the words, Listen included, whole and >= 4.5:1 against the picture round their letters on every hero, EN / PT, light / dark; Words On Picture: the tone drawn at the worked-out strength, ~0 at the far side at Full, each look, a dark hero less tone than a light one (the night fixture none), the two-layer halo (a back label under every word; measured round the title on the render), the tone rising with the words on a scroll with no cut edge, Tone Spread (less darkens less, every word still reads); a scroll fades them as HeroMotionRule says (TestEvidence/Premium/P3b/, P3c/)
+          - PoiCardLanguageSceneTests.cs  -- Phase B on the REAL LivingRoomScene: a real tap on the chip shows The Lamp's card in Portuguese in place (stop and scroll kept) and back, the pick
+          - PoiCardLayoutSceneTests.cs  -- Phase B of the layouts on LivingRoomScene with real taps / drags / Escape and the real owners: accordion
+          - PoiCardLiveUpdateTests.cs  -- On the REAL LivingRoomScene, through WallSession.ApplyCardSettings (what LivePlayModeCardApplier hands over): a push refits the golden card's hero words once its view is on the panel, no text measured off one; an edited heading shows on the open
+          - PoiCardLocateFabSceneTests.cs  -- Phase B of the Locate Button on the real scene: the default Pin + Label (the pin 1 x the chosen disc, 12 over the bar's highest point at the bottom right) in its own layer right after the sheet, never on the bar's items (every group chosen); the hero's words of The Lamp and The Painting exactly where they stand with the button off, the chip clear of their ink; a real tap on the pin or the chip at Half / Full = Peek with the point selected, closing the card takes it away; a real drag folds the label, a new point shows it; Float on its clock, still with Float off / Reduce Motion; Size 0.6 / 2 x Pin / Glass, the float inside its target at rest and at its top; every Style x Colour rendered light / dark, the rim >= 4.5:1 on bare paper, the label >= 7:1; on every hero picture (4) light / dark, Half / Full the halo's edge or the disc >= 3:1 on every ray, no halo on the paper; at Top over the foot; Hide While Scrolling with real strokes (TestEvidence/Premium/P3e/)
+          - PoiCardModel3DSceneTests.cs  -- Phase B on the real Lamp: its two real model_3d blocks (default:azulejo_arch and the LivingRoom-only room scan), the takeover, Lamp - Religious's header turntable (a real drag; auto-spin only above Peek; still under Reduce Motion, turning without)
+          - PoiCardNavBarSceneTests.cs  -- Phase B on the real scene (the Ribeira Palace): the default bar (bottom, floating, Solid, Raised, Filled, the disc in its group's colour, over the hero, the hero's words clear of it); a real tap jumps and the bump slides with an overshoot, then follows real touch strokes; one case per option value; Raised at Top hangs down; the labels at 7:1 on the render on every fill, Bottom and Top, over the hero and after it, light and dark; a merged group, the bar off; Sticky Action Shown on the golden card: the sticky action back (hero, one row with Listen, words whole, EN / PT; the pinned footer in the Show On Wall words) and a real tap shows the point on the wall; real strokes to each group in turn after a live re-host; the bar's clear room is the card's; Raised is one bell on the render, Bottom / Top, light / dark; Raised Depth -1 / 0 / +1 on the render (bell, flat edge, cradle; the disc never moves), Bottom / Top; Icon Colour on the render: every icon >= 4.5:1 on every fill, each chosen disc in its group's colour with its icon >= 4.5:1, light / dark (TestEvidence/Premium/P2/, P3/, P3b/, P3c/); the labels' ratios written fresh per case, chosen / unchosen marked (labels_ratios_<position>_<mode>.txt)
+          - PoiCardNavSceneTests.cs  -- Phase B of the NavController on the REAL LivingRoomScene, The Lamp: a jump from peek raises to Full first and lands a late family's first slot top at
+          - PoiCardNavSceneTests.Hotspot.cs  -- Phase B of the hotspot Opens Block: a real tap on a numbered pin and on a loupe jumps (+-1 px, one nav_jump), a pin without one opens its popup, a
+          - PoiCardNavSceneTests.OpenBlockAndBack.cs  -- Phase B, real input: a real Escape with the search field focused changes nothing in the search
+          - PoiCardPageChromeSceneTests.cs  -- Phase A + B of the Page Chrome on the REAL scene: the top bar on one line for a short, a long and a very long title (EN + PT, light + dark: the middle part cut first, the name last and bold, >= 7:1, a 44 pt Back); a real tap on Back returns at the same scroll; real taps on Previous / Next; a full-bleed picture's left and right PIXELS at the phone's edges with the text at its 16 pt gutter; the gallery's page wears the same chrome; The Painting's story video plays in place and its full-screen button opens the card's player on the same playback, Back returns to the page (TestEvidence/Card/PageChrome/)
+          - PoiCardPagesSceneTests.cs  -- Phase B of the pages layout on LivingRoomScene with real touches and the real owners: a vertical drag scrolls and never turns, a sideways one turns
+          - PoiCardPaintingSceneTests.cs  -- Phase B of the demo point under the WALL's own navigation (ShippedNavigation pushed back): The Painting's 11 blocks in the builder's order in EN and
+          - PoiCardPanoramaSceneTests.cs  -- Phase B on the real Lamp: block_60 (drag, inline) and block_61 (gyro, Start Heading 90, takeover) on default:tiled_room_360 -- a real drag turns the
+          - PoiCardPlaceInArSceneTests.cs  -- Phase B on the real LivingRoom wall (MockLocalizationProvider): a real tap places The Lamp's block_62 arch, the world pose equals ArPlacementRule
+          - PoiCardPortugueseTests.cs  -- The Lamp's PT render read item by item: every non-ASCII glyph its PT card content uses (c-cedilla, a / e / i / o / u with accents, A with an accent)
+          - PoiCardPreviewWiringTests.cs  -- PoiCardHost owns one CardPreviewService over the real stage; opening/closing the real Lamp three times leaves no leftover preview GameObjects
+          - PoiCardRealAudioTests.cs  -- The REAL AudioSource + the real ~200s PT clip (castelo_s_jorge_guide_pt.mp3): real taps play / pause / seek / change speed, closing the card with
+          - PoiCardRealVideoTests.cs  -- The REAL VideoPlayer decoding the real castle clip into the card's texture (waits for CONDITIONS frame by frame, never for time): frames drawn, a
+          - PoiCardSceneTests.About.cs  -- partial of PoiCardSceneTests: the About family's cases
+          - PoiCardSceneTests.Ar.cs  -- partial of PoiCardSceneTests: the Ar family's cases
+          - PoiCardSceneTests.Community.cs  -- partial of PoiCardSceneTests: the Community family's cases
+          - PoiCardSceneTests.cs  -- The Lamp opens at peek with its authored header, real drags to half (<= 40%) and full, X / swipe-down / empty-tap close, card and marker taps do not
+          - PoiCardSceneTests.Media.cs  -- partial of PoiCardSceneTests: the Media family's cases
+          - PoiCardSceneTests.Meta.cs  -- partial of PoiCardSceneTests: the Meta family's cases
+          - PoiCardSceneTests.Play.cs  -- partial of PoiCardSceneTests: the Play family's cases
+          - PoiCardSceneTests.Stories.cs  -- partial of PoiCardSceneTests: the Stories family's cases
+          - PoiCardSceneTests.Visit.cs  -- partial of PoiCardSceneTests: the Visit family's cases
+          - PoiCardSectionsSceneTests.cs  -- Phase B of the OPEN sections on the real scene (the Ribeira Palace): one section per bar group with its tiles, eyebrow and open blocks; one case per option value (rendered light / dark, Starts and Dividers at Half too); Start x Colour on the render; the Reveal with REAL strokes (none under the bar, about half the tiles half way, all a third up; back down: out under Every Pass, whole under Once; Reduce Motion whole throughout), Drift; Tint Depth on the render (a band under the Start, the paper at the depth, TestEvidence/Premium/P3d/); a group's Section Style; eyebrow and body text >= 7:1 on the render over every Start at Intensity max (TestEvidence/Premium/P3/); a real tap on each bar group lands its section's Start right under the Top Band's foot, Fade and Glass (TestEvidence/Premium/P3b/)
+          - PoiCardSheetDragSceneTests.cs  -- SheetDrag on the REAL LivingRoomScene with The Lamp, real touch events and the drag's own Clock: the height IS the finger's travel while held
+          - PoiCardShowAfterReadingSceneTests.cs  -- Show After Reading in scroll, tabs and pages on The Lamp (block_44, fresh state): the end of one short section (Listen) is not the card; every
+          - PoiCardStorySceneTests.cs  -- Phase B on the REAL scene: The Painting's story preview (hero picture edge to edge, eyebrow + title + lede, no slot heading) capped with its Open Row in EN / PT, light / dark; a real tap opens the page (17 rows drawn, pictures loaded, captions in the card's language), sibling chips turn, Back returns; Tap Nothing (only the Open Row opens) and Block Entry None (simply there); real carousel swipes; the gated motion cost (TestEvidence/Story/MEASURING)
+          - PoiCardTapZoomTests.cs  -- a real two-finger pinch on empty space still zooms the camera, on the card never (nor a double tap); a real pinch on The Lamp's zoom_image enlarges
+          - PoiCardThemeSceneTests.cs  -- real taps Aa -> Dark: every UIDocument root re-classed, the same views, scroll and stop kept, the pick remembered over Default Mode; Default Mode live
+          - PoiCardVideoSceneTests.cs  -- Phase B on the real Lamp (a stand-in video device): the inline video from the wall's folder with its real poster and captions, the audio guide and
+          - PreviewPixels.cs  -- Test helper: what a preview's RenderTexture really drew (DrawnBounds by alpha, At, Average) and AssertDrawnInsideWithMargin (5 % of the shorter side).
+          - SectionSheetSceneTests.cs  -- Phase B on the real scene: The Lamp's blocks one sheet per run of a family (interleaved: a family that comes back opens a new sheet), the frame's
+        - Live/  -- TileStories.Editor.Tests.Live: the EditMode fixtures that ENTER Play Mode (10-45 s each); PlayModeEntryRuleTests keeps them here and only them
+          - TileStories.Editor.Tests.Live.asmdef  -- refs TileStories.Editor.Tests (PoiEditorWindowHost); internals through the two AssemblyInfo grants
+          - LivePlayModeCardLocateTests.cs  -- Phase B in Play Mode on the real wall: Style Glass + Ping, Colour Cyan and a REAL click on Float off in the real window reach the OPEN card's pin; Ctrl+Z walks each back
+          - LivePlayModeCardSectionsTests.cs  -- Phase B in Play Mode on the real wall: a real drag of Sections > Tint Depth reaches the OPEN card's sections (their tint over it), Replay Once, Navigation Bar > Locate Button off takes the button away; Ctrl+Z walks each back
+          - LivePlayModeCardTests.cs  -- The card applier's fingerprint
+          - LivePlayModeNavigationBarTests.cs  -- Phase B in Play Mode on the real wall: real typing of a group's name, an Indicator pick and a real click on a group's trash in the real window reach the OPEN card's bar; a real drag of Raised Depth to -1 turns its bump into a cradle (the disc unmoved), Icon Colour reaches it; Ctrl+Z walks each back
+          - LivePlayModeStoryEditorTests.cs  -- Phase B: in Play Mode on the real wall with The Painting's story page open, real edits in the real window (words, tone, motion, a reorder, a delete) show on the OPEN page; a block from a template, Tap and Block Entry reach the running card; Ctrl+Z walks them back
+      - Dev/  -- the card's dev code and galleries (TileStories.DevTools by .asmref): the card and nav harnesses, gallery definitions and media
+        - Card.Dev.asmref  -- joins this folder to TileStories.DevTools (by GUID)
+        - CardGalleryDefinitions.About.cs  -- status, rich_text, quick_facts, fun_fact, pull_quote, process_steps, swatches, actions entries (mirrors `BuiltInBlocks.About.cs`'s family)
+        - CardGalleryDefinitions.Ar.cs  -- show_on_wall entries
+        - CardGalleryDefinitions.Audio.cs  -- The audio_guide part of the gallery list: both looks x short / long / no captions / no speed chip / a missing clip; Clips
+        - CardGalleryDefinitions.Community.cs  -- feedback entries
+        - CardGalleryDefinitions.cs  -- Phase A data list of the card gallery: every header variant x short / long / no-subtitle content x stop
+        - CardGalleryDefinitions.Media.cs  -- gallery, before_after, zoom_image, hotspot_image entries (video stays in its own `.Video.cs`, added 9B); (10A.2b.3) model_3d turntable: default
+        - CardGalleryDefinitions.Meta.cs  -- sources entries
+        - CardGalleryDefinitions.Play.cs  -- knowledge_check, poll, collect entries
+        - CardGalleryDefinitions.Stories.cs  -- timeline, person, story_chapters, compare_points, dialogue entries
+        - CardGalleryDefinitions.Story.cs  -- the story entries: the magazine (a full-bleed picture first), a short and a tall story, a sheet per element (text, structure AND media: a row per style option, SheetRowsOf; media with captions + credits), the Open Row's three emphases, a Custom preview, the four media rows (video in place / player), a story per motion (reveal, parallax, slow zoom beside a pan)
+        - CardGalleryDefinitions.Video.cs  -- The video part of the gallery list: Videos (name -> generated file + length), both looks x poster / no poster / no captions / long chapters / a
+        - CardGalleryDefinitions.Visit.cs  -- wall_locator, today_map, related, practical_info entries
+        - CardGalleryHarness.cs  -- Shows one gallery entry at a time on the real PoiCardSheetView in a phone-width frame (the PanelSettings reference width); Left/Right step, Space
+        - CardGalleryMedia.cs  -- Dev-only IMediaSource of the Phase A gallery: the Pictures made in memory
+        - CardNavGalleryDefinitions.cs  -- Phase A data list of the kept navigation elements, nav_contents (authored after the header) and the layouts (Family Pager on top) x the five cases
+        - CardNavGalleryHarness.cs  -- Phase A harness (Card/Dev/CardNavGallery): shows one CardNavGalleryDefinitions entry at Full on the CardGalleryHarness beside it, in its case's language
+        - ManualPreviewStage.cs  -- A fake IPreviewStage that never touches the scene: loads (and fails) synchronously, counts loads/failures/alive handles; what CardPreviewServiceTests
+        - ManualVideoOutput.cs  -- An IVideoOutput that decodes nothing and whose time moves only when told (Advance): no frame until time first moves after Play (the poster shows), a
+        - NamedByRuntime/  -- dev code PoiCardHost names (the demo card): joins TileStories by .asmref until M0c's dev hook
+          - Card.Dev.NamedByRuntime.asmref  -- joins this folder to TileStories (by GUID)
+          - CardDemoOpener.cs  -- Plain C#: the developer-only demo card (CardDemoRule) -- acts only when the request (point + stop) changes, selects the point through the bus or
+          - CardDemoRule.cs  -- Pure: the developer-only demo card -- IsAllowed (Editor or a development build, never release), PoiToOpen
+        - CardGallery/  -- CardGalleryScene.unity: the Phase A card gallery (CardGalleryTests load it)
+          - CardGalleryScene.unity  -- CardGalleryTests load it; the harness carries the same blockStyles list as the wall's PoiCardHost
+        - CardNavGallery/  -- CardNavGalleryScene.unity: the Phase A navigation gallery
+          - CardNavGalleryScene.unity  -- Phase A of the navigation elements: the card gallery scene's camera + UIDocument + CardGalleryHarness (stepsBlockEntries off, the same blockStyles) +
+        - GalleryVideo/  -- gallery_short.mp4 (12 s) and gallery_long.mp4 (95 s): 160x90, 10 fps, silent, written by CardGalleryVideoGenerator
+    - AppShell/  -- the composition root: what names every owner
+      - Runtime/  -- StaticState: every mutable runtime static's reset (joins TileStories by .asmref)
+        - AppShell.Runtime.asmref  -- joins this folder to TileStories (by GUID)
+        - StaticState.cs  -- the runtime's mutable statics: Entries (each owner, the members it resets, its reset) and ResetAll() back to a fresh domain; call with no wall scene loaded (nothing in the app calls it yet)
+      - Editor/  -- the app's build checks (TileStories.Editor by .asmref)
+        - AppShell.Editor.asmref  -- joins this folder to TileStories.Editor (by GUID)
+        - Build/  -- build guards: dev features and the POI Editor rig never ship
+          - DevFeatureBuildCheck.cs  -- IPreprocessBuildWithReport: reads every StreamingAssets config before a build; ConfirmOrStopBuild asks Build anyway / Cancel (EditorDecision) when a
+          - DevFeatureBuildGuard.cs  -- pure: registry of developer-only config switches (name, how to turn off, works in release?) and which are ON and would take effect in a given kind of
+          - POIEditorRigBuildCheck.cs  -- hard-blocks a build while the rig has children, since a build is visitor-facing
+          - POIEditorRigSafetyCheck.cs  -- warns on scene save or Play Mode if the editor rig still has markers in it
+      - Tests/  -- the composition root's tests
+        - EditMode/  -- EditMode (TileStories.Editor.Tests by .asmref): StaticState's resets
+          - AppShell.Tests.EditMode.asmref  -- joins this folder to TileStories.Editor.Tests (by GUID)
+          - DevFeatureBuildGuardTests.cs  -- the dev-only switch build guard: reported in development builds with the how-to text, ignored in release builds
+    - PoiEditor/  -- the POI Editor: the Editor assembly's home
+      - Editor/  -- assembly TileStories.Editor (never ships): the POI Editor window, one partial class across many files, and EditorPaths
+        - TileStories.Editor.asmdef  -- editor assembly; refs Unity.TextMeshPro
+        - AssemblyInfo.cs  -- InternalsVisibleTo for the editor test assemblies (TileStories.Editor.Tests and its Live one)
+        - EditorPaths.cs  -- the Editor's table of asset paths beside FrameworkPaths: the Editor assembly's folders (Root, EditorRoots), the POI Editor's icons, its default wall
         - MarkerSymbolTexturePostprocessor.cs  -- forces correct import settings on marker symbol textures
-        - GlobalScene/  -- wall-wide settings sections
+        - POIEditorToolWindow.Constants.cs  -- option and label arrays, section colors, layout constants, help strings; DetailCardTabColor / CardContainerSectionColor / BlockLibrarySectionColor
+        - POIEditorToolWindow.cs  -- shell: fields, menu item, OnGUI orchestration, DrawFramedFoldout, action bar; the Play / Build gate PromptBeforePlayOrBuild + BuildRigSafetyQuestion
+        - AssetPaths/  -- the window's asset path helpers
+          - POIEditorToolWindow.AssetPaths.cs  -- browse rows, absolute-to-Assets path conversion, Resources path rules
+        - ConfigData/  -- the window's config load, save and history
+          - POIEditorToolWindow.ConfigFileIO.cs  -- load, save and copy-to-StreamingAssets; LoadConfig repairs blank / repeated taxonomy keys once (TaxonomyRowKeys.RepairKeys) and fills unset level
+          - POIEditorToolWindow.ConfigHistory.cs  -- JSON-snapshot undo/redo, separate from Unity's Undo, one step per gesture
+          - POIEditorToolWindow.ConfigValidation.cs  -- non-blocking warnings: hierarchy keys, size ranges, the LOD crowding thresholds and the Distance Bands table
+        - DetailCard/  -- the Detail Card tab: card settings, blocks, words, glossary
+          - BlockTemplates.cs  -- pure: the block templates -- the built-ins as code (Story -- magazine, Story -- short), CopyStructure, SaveAs, Duplicate, Remove, NewBlock (rows copied, fresh ids), Reapply (missing rows by element order, LCS), NextKey (never a key a block names)
+          - CardGalleryOpener.cs  -- Open Gallery: PlanFor(isPlaying, unsaved) -> LoadInPlayMode / OpenInEditor / SaveTheOpenSceneFirst
+          - NavigationWarningRule.cs  -- Pure, Editor-only: BusiestBar (the card with the most Navigation Bar groups) and CardShowsNavigation (Preview Navigation's note)
+          - POIEditorToolWindow.BlockFieldDrawer.Assets.cs  -- the media row: DrawAssetRow, MediaAssetFor, MediaObjectType
+          - POIEditorToolWindow.BlockFieldDrawer.cs  -- the ONE generic block-field drawer, from the kind's definition: one row per wall language for localized fields
+          - POIEditorToolWindow.BlockFieldDrawer.References.cs  -- the reference popups on ReferencePopupOptions, two call sites: PoiRef (the wall's POIs by list title, moved out unchanged) and BlockRef
+          - POIEditorToolWindow.BlockFieldDrawer.Values.cs  -- the single-value rows: Choice (+ BlockChoiceOptions / BlockChoiceDefaultLabel), Color, Url, Time, Toggle, Number
+          - POIEditorToolWindow.BlockTemplates.cs  -- Block Library > Templates: a line per template (open, name -- a text field for the wall's own --, kind and rows, Duplicate, delete with its question), an open wall template's rows in the Page's own table
+          - POIEditorToolWindow.CardComponents.cs  -- Detail Card > Card Components: the wall's defaults of the shared card components (card_settings.components): the Open Row's emphasis (a segment row) first, then the Page Chrome row (Breadcrumb, Previous / Next), with its (i) and Test guides
+          - POIEditorToolWindow.CardDefaultMedia.cs  -- Detail Card > Default Media: the wall's own CardMediaLibrary path and the Framework defaults table
+          - POIEditorToolWindow.CardGlossary.cs  -- Detail Card > Glossary: a Term + its definition per language per word, + Add term
+          - POIEditorToolWindow.CardLocate.cs  -- Detail Card > Locate Button: Style, Colour, Size (a slider), Float (CardLocateRows), each showing what the card reads and writing only a real pick; a note while the Navigation Bar's Locate Button is off
+          - POIEditorToolWindow.CardLocateHelp.cs  -- the Locate Button's (i) texts, its off note and its three Test guides (app-agnostic)
+          - POIEditorToolWindow.CardNavigation.cs  -- Detail Card > Navigation: the Navigation Bar component, then four groups under sub-headings: Shape (Layout, Block Order, the Families table, Group By), When Navigation Shows, How They Look (Open One At A Time, accordion only), What A Jump Does
+          - POIEditorToolWindow.CardNavigationBar.cs  -- Detail Card > Navigation > Navigation Bar (first component): its rows in order (NavigationBarRows: Enabled, Position, Shape, Fill, Indicator, Raised Depth -- a slider, only under Raised --, Chosen Icon, Labels, Icon Colour, Chosen Colour, Bold Chosen Icon, Show, Hide While Scrolling, Locate Button, Sticky Action; drawing never rewrites an old value) and the Bar Groups table (folding rows: shown, order, name per language, icon, chosen icon, colour, families, Section Style; + Add group, delete, Reset To The Families, warnings); texts in ...CardNavigationBarHelp.cs
+          - POIEditorToolWindow.CardNavigationBarHelp.cs  -- The Navigation Bar's (i) texts and its notice (app-agnostic)
+          - POIEditorToolWindow.CardNavigationHelp.cs  -- The (i) texts, the Preview Navigation note and the three Test guides of Detail Card > Navigation outside the Navigation Bar (app-agnostic)
+          - POIEditorToolWindow.CardNavigationPreview.cs  -- Detail Card > Navigation > Test > Preview Navigation (the demo card) and DrawNavigationMessage, the one drawer of the section's notes
+          - POIEditorToolWindow.CardSections.cs  -- Detail Card > Sections: v6's rows in v6's order (CardSectionsRows: Start, Divider -- Divider Image under Image --, Colour, Intensity, Tint Depth (a slider), Motion, Replay (under Reveal / Drift), Vary), each showing what the card reads and writing only a real pick; a Bar Group's Section Style row (DrawBarGroupSectionStyle)
+          - POIEditorToolWindow.CardSectionsHelp.cs  -- the (i) texts, the Cards note and the three Test guides of Sections, the Section Style and Blocks help (app-agnostic)
+          - POIEditorToolWindow.CardTexts.cs  -- Detail Card > Card Texts: one row per framework / app card text (named by its wording), a field per wall language; FrameworkCardStrings
+          - POIEditorToolWindow.DetailCard.cs  -- the tab: Card Container (card_settings rows, Blocks Open / Cards among them), Sections and Block Library
+          - POIEditorToolWindow.DetailCardHelp.cs  -- every (i) text and Test guide of the tab and of Card Content (app-agnostic, Editor Tab controls only), CardOpenStopLabels, CardBlockSkipText
+        - Kit/  -- reusable pieces every section draws through: rows, tables, layout, keyword lists
+          - DefaultBadgeCategories.cs  -- seeds 4 damage levels
+          - DefaultCategoryStyles.cs  -- seeds 6 heritage categories into an empty config
+          - DefaultOutlineLevels.cs  -- seeds the 4-level destruction ramp
+          - EditorAlertItem.cs  -- one config-validation finding (subject = the thing as the window names it, never an id or key) plus the plain-text report builder
+          - EditorNames.cs  -- and a hierarchy level to the developer; every message, notice and dropdown uses it, never an id or a generated key
+          - IdentityDeleteGuard.cs  -- EditorDecision question before deleting a row POIs still reference
+          - KeywordListText.cs  -- pure: the one text form of a keyword list (parse and show "castle, tower, sintra")
+          - LodAutoSuggest.cs  -- computes sensible LOD band values from the current POI set
+          - POIEditorToolWindow.DeleteButton.cs  -- the one shared destructive-delete-button look (Marker Table's trash glyph, IconButtonSize default), used by every delete affordance in the window
+          - POIEditorToolWindow.DomainTest.cs  -- and DrawTestGuideFoldout
+          - POIEditorToolWindow.FieldRows.cs  -- The shared labelled-row drawers every section uses
+          - POIEditorToolWindow.IconButton.cs  -- the one icon-only button look, used by every icon and help button
+          - POIEditorToolWindow.RowLayout.cs  -- DrawEditorRow / EditorRowEnd: the one shared indent + width-capped row; TableRowScope
+          - POIEditorToolWindow.SymbolTable.cs  -- the shared taxonomy table renderer and sprite preview/picker; rows in TableRowScope and a TableCellRectProbe test seam
+          - TaxonomyRowKeys.cs  -- the never-repeating generated key of every taxonomy row; TakeBlockKey / SeedBlockKeyMemory (a card's block keys: one past its high-water mark, never a deleted key again)
+          - Icons/  -- details, info and select button PNGs
+        - LivePlayModeConfig/  -- pushes window edits to the running Play Mode scene, one applier per domain
+          - ILivePlayModeApplier.cs  -- one domain's live re-apply contract: Name, Fingerprint(config), Apply(session, configCopy)
+          - LivePlayModeCardApplier.cs  -- Detail Card: fingerprint = card_settings + every POI's card (never a POI's name, summary or keywords); Apply calls WallSession.ApplyCardSettings, and
+          - LivePlayModeConfigDispatcher.cs  -- plain C#: remembers each domain's last fingerprint per running wall, applies only changed domains, hands each a private config copy
+          - LivePlayModeConfigPush.cs  -- the one entry point the window calls after a change; registers every domain applier; does nothing outside Play Mode; CreateDispatcher is the one
+          - LivePlayModeDemoFieldApplier.cs  -- live push of the dev-only LOD demo field: any change rebuilds the field in front of the camera
+          - LivePlayModeDisplacementApplier.cs  -- live push of the Displacement settings to the running LODController
+          - LivePlayModeDisplacementDemoApplier.cs  -- live push of the dev-only displacement demo: any change rebuilds it on its stage
+          - LivePlayModeEffectsApplier.cs  -- Effects domain applier: fingerprint = effect_defaults + hierarchy levels; Apply calls WallSession.ApplyEffectSettings
+          - LivePlayModeLodApplier.cs  -- live push of the LOD settings: the running LODController re-evaluates from scratch
+          - LivePlayModeMarkerApplier.cs  -- Marker/Badge/Outline domain applier: fingerprint = every wall-level marker field + the taxonomy tables + each POI's own marker/badge/status fields +
+          - LivePlayModeOrientationApplier.cs  -- Orientation domain applier: fingerprint = orientation_settings + each level's facing override; Apply calls WallSession.ApplyOrientationSettings then
+          - LivePlayModePoiLevelApplier.cs  -- live push of a POI's own Hierarchy Level (it drives several domains at once)
+          - LivePlayModeSearchApplier.cs  -- live push of the search settings, the keyword vocabulary and each POI's searchable text (the index is rebuilt)
+          - LivePlayModeSearchDemoApplier.cs  -- live push of the dev-only search & filter demo: any change rebuilds it on its stage
+          - LivePlayModeZoomApplier.cs  -- live push of the zoom settings to the running ARZoomController and buttons
+        - MarkerConfig/  -- the Marker Config tab: wall-wide marker, LOD, displacement, effects and search sections
+          - EffectUsageSummary.cs  -- pure text/list logic of the Effects page: used-by and per-level effects lines, level-table dropdown filtering, preview base-marker options
+          - LodEditorRules.cs  -- and what is wrong with a Distance Bands table
+          - POIEditorToolWindow.DemoGridExclusivity.cs  -- MakeThisTheOnlyActiveDemoView: only one of the effects/hierarchy grid, the outline grid, the LOD demo field, the displacement demo and the search
+          - POIEditorToolWindow.Displacement.cs  -- Displacement section
+          - POIEditorToolWindow.DisplacementHelp.cs  -- text and the three Scene/Playmode/Device Test guides (app-agnostic, Editor Tab controls only)
+          - POIEditorToolWindow.Effects.cs  -- Effects section: master toggle (hides everything when off), one foldout per effect with its own enabled checkbox, used-by line, (i) buttons and
+          - POIEditorToolWindow.EffectsHelp.cs  -- every Effects constant: level-table option arrays, (i) help texts, the three Test guides
+          - POIEditorToolWindow.EffectsTest.cs  -- the Effects part of its Test sub-foldout: _effectsTest state and the "Add effects demo grid" switch + Base marker (DrawEffectsPreviewSwitch); the
           - POIEditorToolWindow.GlobalScene.cs  -- section dispatch plus the Hierarchy Levels table (every row a TableRowScope): Hierarchy Level Name + Priority + Details, Marker Size (cm), Marker
           - POIEditorToolWindow.HierarchyHelp.cs  -- Hierarchy Levels domain: the "Add Hierarchy demo grid" and Search Keywords (i) help, the three Scene/Playmode/Device Test guides
           - POIEditorToolWindow.LabelsAndFonts.cs  -- its own top-level Global Scene section, placed first; wall-default label Gap/Font size fields inside a collapsible "Marker Label" sub-foldout, the
           - POIEditorToolWindow.LabelsAndFontsHelp.cs  -- framework font key options, (i) help texts
-          - POIEditorToolWindow.MarkerDesign.cs  -- Marker
-          - POIEditorToolWindow.MarkerDesignHelp.cs  -- Marker/Badge/Outline option arrays, (i) help texts
-          - POIEditorToolWindow.DemoGridExclusivity.cs  -- MakeThisTheOnlyActiveDemoView: only one of the effects/hierarchy grid, the outline grid, the LOD demo field, the displacement demo and the search
-          - POIEditorToolWindow.Orientation.cs  -- Orientation section, 4 sub-foldouts: Vertical Alignment, Facing Options, Update Cost, Test; its Test is the shared DrawDomainTestSubSection since
-          - POIEditorToolWindow.Effects.cs  -- Effects section: master toggle (hides everything when off), one foldout per effect with its own enabled checkbox, used-by line, (i) buttons and
-          - POIEditorToolWindow.EffectsHelp.cs  -- every Effects constant: level-table option arrays, (i) help texts, the three Test guides
-          - EffectUsageSummary.cs  -- pure text/list logic of the Effects page: used-by and per-level effects lines, level-table dropdown filtering, preview base-marker options
-          - POIEditorToolWindow.EffectsTest.cs  -- the Effects part of its Test sub-foldout: _effectsTest state and the "Add effects demo grid" switch + Base marker (DrawEffectsPreviewSwitch); the
           - POIEditorToolWindow.LodZoom.cs  -- LOD section
           - POIEditorToolWindow.LodZoomHelp.cs  -- help text and the six Scene/Playmode/Device Test guides (app-agnostic, Editor Tab controls only)
-          - LodEditorRules.cs  -- and what is wrong with a Distance Bands table
-          - POIEditorToolWindow.Displacement.cs  -- Displacement section
-          - POIEditorToolWindow.DisplacementHelp.cs  -- text and the three Scene/Playmode/Device Test guides (app-agnostic, Editor Tab controls only)
+          - POIEditorToolWindow.MarkerDesign.cs  -- Marker
+          - POIEditorToolWindow.MarkerDesignHelp.cs  -- Marker/Badge/Outline option arrays, (i) help texts
+          - POIEditorToolWindow.Orientation.cs  -- Orientation section, 4 sub-foldouts: Vertical Alignment, Facing Options, Update Cost, Test; its Test is the shared DrawDomainTestSubSection since
           - POIEditorToolWindow.SearchFilter.cs  -- Select, Filter & Search section
           - POIEditorToolWindow.SearchFilterHelp.cs  -- every (i) text
-        - LivePlayModeConfig/  -- Editor-assembly only, never ships: pushes window edits to the running wall while Play Mode runs
-          - ILivePlayModeApplier.cs  -- one domain's live re-apply contract: Name, Fingerprint(config), Apply(session, configCopy)
-          - LivePlayModeConfigDispatcher.cs  -- plain C#: remembers each domain's last fingerprint per running wall, applies only changed domains, hands each a private config copy
-          - LivePlayModeEffectsApplier.cs  -- Effects domain applier: fingerprint = effect_defaults + hierarchy levels; Apply calls WallSession.ApplyEffectSettings
-          - LivePlayModeOrientationApplier.cs  -- Orientation domain applier: fingerprint = orientation_settings + each level's facing override; Apply calls WallSession.ApplyOrientationSettings then
-          - LivePlayModeMarkerApplier.cs  -- Marker/Badge/Outline domain applier: fingerprint = every wall-level marker field + the taxonomy tables + each POI's own marker/badge/status fields +
-          - LivePlayModePoiLevelApplier.cs  -- 
-          - LivePlayModeLodApplier.cs  -- 
-          - LivePlayModeZoomApplier.cs  -- 
-          - LivePlayModeDemoFieldApplier.cs  -- 
-          - LivePlayModeDisplacementApplier.cs  -- 
-          - LivePlayModeDisplacementDemoApplier.cs  -- 
-          - LivePlayModeSearchApplier.cs  -- 
-          - LivePlayModeSearchDemoApplier.cs  -- 
-          - LivePlayModeCardApplier.cs  -- Detail Card: fingerprint = card_settings + every POI's card (never a POI's name, summary or keywords); Apply calls WallSession.ApplyCardSettings, and
-          - LivePlayModeConfigPush.cs  -- the one entry point the window calls after a change; registers every domain applier; does nothing outside Play Mode; CreateDispatcher is the one
-        - SpecificMarker/  -- per-POI editing
-          - POIEditorToolWindow.SpecificMarker.cs  -- the POI list, header row (focus, rename, reorder, add, help, delete) and per-POI style sections; per-POI Marker Style / Badge Style / Outline rows on
-          - POIEditorToolWindow.PositionTabs.cs  -- the Position foldout: three Facing X/Y/Z sliders (disabled while Verified), XYZ readout, Verified toggle
-          - POIEditorToolWindow.MarkerSceneEdit.cs  -- selected-marker edit handling: facing sync from Scene view/Inspector, Verified lock on facing and position, auto-reveal of the POI's section
-          - MarkerEditDetector.cs  -- pure tracker: did the selected marker's pose change since last seen, plus the gizmo-drag gesture check (drives the auto-reveal)
+        - Places/  -- the Places tab: per-POI editing
+          - CardStarters.cs  -- Editor-only DATA: the Card Starter's sets (Simple point, Rich point, AR point, Start from scratch), each a list of kinds with their looks and preset
+          - ElementEdits.cs  -- pure: every edit the composed block's Editor makes -- add, duplicate, move, remove (rows and media items), the preview's mode (Custom starts as Automatic showed it), use in the preview linked / copied, unlink, the overrides on (seeded from the wall) / off, minutes
           - FacingEditAdvice.cs  -- pure: which facing edits are invisible under Scene-Mode preview for the effective facing mode, and the Scene-view warning text for them
+          - MarkerEditDetector.cs  -- pure tracker: did the selected marker's pose change since last seen, plus the gizmo-drag gesture check (drives the auto-reveal)
+          - POIEditorToolWindow.CardContent.cs  -- open rows through BlockFieldDrawer, the not-shown reason under a row, a warning for [[terms]] the Glossary lacks
+          - POIEditorToolWindow.CardStarter.cs  -- Specific Marker > Card Content > Card Starter: the row (a popup-looking button naming the set the blocks follow, Start from scratch or Custom)
+          - POIEditorToolWindow.ComposedBlock.cs  -- a block that composes its page (the story), Card Content: its Template line (Re-apply, Save as template), its Page -- the element table, also a block TEMPLATE's rows in template mode (grip / drag, open, number, icon or thumbnail, name + first words, the live P, Validated, up / down / duplicate / delete), the inline add palette by category, the Page Chrome override, the Motion table -- then its Preview; the block row's "N to validate"; DrawSegmentRow (wrapping segments, one probe each; more than 4 options = DrawDropdownRow, an in-window list)
+          - POIEditorToolWindow.ComposedBlockHelp.cs  -- every (i) text and tooltip of the composed block's Editor (ASCII, app-agnostic)
+          - POIEditorToolWindow.ElementPreview.cs  -- a composed block's Preview: Automatic with its live Shows line, Custom's table (links, own rows, a broken link as a warning row with Unlink / Remove, + Link a Page row, + Add own row), the Open Row override, Tap and Block Entry, Reading Time Auto / by hand
+          - POIEditorToolWindow.ElementRowEditor.cs  -- an OPEN element row: its content (texts per language, an empty required one marked; media items with file, caption, credit) and its Look / Motion / Tap inline accordions; a Page row's Use in the preview (linked) / Copy to the preview
+          - POIEditorToolWindow.MarkerSceneEdit.cs  -- selected-marker edit handling: facing sync from Scene view/Inspector, Verified lock on facing and position, auto-reveal of the POI's section
+          - POIEditorToolWindow.PositionTabs.cs  -- the Position foldout: three Facing X/Y/Z sliders (disabled while Verified), XYZ readout, Verified toggle
+          - POIEditorToolWindow.SpecificMarker.cs  -- the POI list, header row (focus, rename, reorder, add, help, delete) and per-POI style sections; per-POI Marker Style / Badge Style / Outline rows on
           - PoiFocusResolver.cs  -- pure math for framing a marker in the Scene view
           - PoiRenameKeys.cs  -- Enter/ESC commit handling for the rename field
           - PoiRotationResolver.cs  -- pure Facing X/Y/Z math: angles to quaternion, angle normalisation, IsSameOrientation (compare rotations as orientations, never euler triples)
           - ReferencePopupOptions.cs  -- ", the rows, a stale key kept as "<key> (missing)") and its index <-> key mapping; missingLabel (6B) for a reference whose key the window never shows
-          - POIEditorToolWindow.CardContent.cs  -- open rows through BlockFieldDrawer, the not-shown reason under a row, a warning for [[terms]] the Glossary lacks
-          - POIEditorToolWindow.ComposedBlock.cs  -- a block that composes its page (the story), Card Content: its Template line (Re-apply, Save as template), its Page -- the element table, also a block TEMPLATE's rows in template mode (grip / drag, open, number, icon or thumbnail, name + first words, the live P, Validated, up / down / duplicate / delete), the inline add palette by category, the Page Chrome override, the Motion table -- then its Preview; the block row's "N to validate"; DrawSegmentRow (wrapping segments, one probe each; more than 4 options = DrawDropdownRow, an in-window list)
-          - POIEditorToolWindow.ElementRowEditor.cs  -- an OPEN element row: its content (texts per language, an empty required one marked; media items with file, caption, credit) and its Look / Motion / Tap inline accordions; a Page row's Use in the preview (linked) / Copy to the preview
-          - POIEditorToolWindow.ElementPreview.cs  -- a composed block's Preview: Automatic with its live Shows line, Custom's table (links, own rows, a broken link as a warning row with Unlink / Remove, + Link a Page row, + Add own row), the Open Row override, Tap and Block Entry, Reading Time Auto / by hand
-          - POIEditorToolWindow.ComposedBlockHelp.cs  -- every (i) text and tooltip of the composed block's Editor (ASCII, app-agnostic)
-          - ElementEdits.cs  -- pure: every edit the composed block's Editor makes -- add, duplicate, move, remove (rows and media items), the preview's mode (Custom starts as Automatic showed it), use in the preview linked / copied, unlink, the overrides on (seeded from the wall) / off, minutes
-          - POIEditorToolWindow.CardStarter.cs  -- Specific Marker > Card Content > Card Starter: the row (a popup-looking button naming the set the blocks follow, Start from scratch or Custom)
-          - CardStarters.cs  -- Editor-only DATA: the Card Starter's sets (Simple point, Rich point, AR point, Start from scratch), each a list of kinds with their looks and preset
           - Icons/  -- add, delete, edit and focus button PNGs
-        - DetailCard/  -- 
-          - POIEditorToolWindow.DetailCard.cs  -- the tab: Card Container (card_settings rows, Blocks Open / Cards among them), Sections and Block Library
-          - POIEditorToolWindow.CardSections.cs  -- Detail Card > Sections: v6's rows in v6's order (CardSectionsRows: Start, Divider -- Divider Image under Image --, Colour, Intensity, Tint Depth (a slider), Motion, Replay (under Reveal / Drift), Vary), each showing what the card reads and writing only a real pick; a Bar Group's Section Style row (DrawBarGroupSectionStyle)
-          - POIEditorToolWindow.CardSectionsHelp.cs  -- the (i) texts, the Cards note and the three Test guides of Sections, the Section Style and Blocks help (app-agnostic)
-          - POIEditorToolWindow.CardLocate.cs  -- Detail Card > Locate Button: Style, Colour, Size (a slider), Float (CardLocateRows), each showing what the card reads and writing only a real pick; a note while the Navigation Bar's Locate Button is off
-          - POIEditorToolWindow.CardLocateHelp.cs  -- the Locate Button's (i) texts, its off note and its three Test guides (app-agnostic)
-          - POIEditorToolWindow.BlockTemplates.cs  -- Block Library > Templates: a line per template (open, name -- a text field for the wall's own --, kind and rows, Duplicate, delete with its question), an open wall template's rows in the Page's own table
-          - BlockTemplates.cs  -- pure: the block templates -- the built-ins as code (Story -- magazine, Story -- short), CopyStructure, SaveAs, Duplicate, Remove, NewBlock (rows copied, fresh ids), Reapply (missing rows by element order, LCS), NextKey (never a key a block names)
-          - POIEditorToolWindow.CardNavigation.cs  -- Detail Card > Navigation: the Navigation Bar component, then four groups under sub-headings: Shape (Layout, Block Order, the Families table, Group By), When Navigation Shows, How They Look (Open One At A Time, accordion only), What A Jump Does
-          - POIEditorToolWindow.CardNavigationHelp.cs  -- The (i) texts, the Preview Navigation note and the three Test guides of Detail Card > Navigation outside the Navigation Bar (app-agnostic)
-          - POIEditorToolWindow.CardNavigationPreview.cs  -- Detail Card > Navigation > Test > Preview Navigation (the demo card) and DrawNavigationMessage, the one drawer of the section's notes
-          - NavigationWarningRule.cs  -- Pure, Editor-only: BusiestBar (the card with the most Navigation Bar groups) and CardShowsNavigation (Preview Navigation's note)
-          - POIEditorToolWindow.CardNavigationBar.cs  -- Detail Card > Navigation > Navigation Bar (first component): its rows in order (NavigationBarRows: Enabled, Position, Shape, Fill, Indicator, Raised Depth -- a slider, only under Raised --, Chosen Icon, Labels, Icon Colour, Chosen Colour, Bold Chosen Icon, Show, Hide While Scrolling, Locate Button, Sticky Action; drawing never rewrites an old value) and the Bar Groups table (folding rows: shown, order, name per language, icon, chosen icon, colour, families, Section Style; + Add group, delete, Reset To The Families, warnings); texts in ...CardNavigationBarHelp.cs
-          - POIEditorToolWindow.CardNavigationBarHelp.cs  -- The Navigation Bar's (i) texts and its notice (app-agnostic)
-          - POIEditorToolWindow.CardComponents.cs  -- Detail Card > Card Components: the wall's defaults of the shared card components (card_settings.components): the Open Row's emphasis (a segment row) first, then the Page Chrome row (Breadcrumb, Previous / Next), with its (i) and Test guides
-          - POIEditorToolWindow.CardTexts.cs  -- Detail Card > Card Texts: one row per framework / app card text (named by its wording), a field per wall language; FrameworkCardStrings
-          - POIEditorToolWindow.CardGlossary.cs  -- Detail Card > Glossary: a Term + its definition per language per word, + Add term
-          - POIEditorToolWindow.CardDefaultMedia.cs  -- Detail Card > Default Media: the wall's own CardMediaLibrary path and the Framework defaults table
-          - CardGalleryOpener.cs  -- Open Gallery: PlanFor(isPlaying, unsaved) -> LoadInPlayMode / OpenInEditor / SaveTheOpenSceneFirst
-          - POIEditorToolWindow.DetailCardHelp.cs  -- every (i) text and Test guide of the tab and of Card Content (app-agnostic, Editor Tab controls only), CardOpenStopLabels, CardBlockSkipText
-          - POIEditorToolWindow.BlockFieldDrawer.cs  -- the ONE generic block-field drawer, from the kind's definition: one row per wall language for localized fields
-          - POIEditorToolWindow.BlockFieldDrawer.Values.cs  -- the single-value rows: Choice (+ BlockChoiceOptions / BlockChoiceDefaultLabel), Color, Url, Time, Toggle, Number
-          - POIEditorToolWindow.BlockFieldDrawer.References.cs  -- the reference popups on ReferencePopupOptions, two call sites: PoiRef (the wall's POIs by list title, moved out unchanged) and BlockRef
-          - POIEditorToolWindow.BlockFieldDrawer.Assets.cs  -- the media row: DrawAssetRow, MediaAssetFor, MediaObjectType
-        - RigLifecycle/
+        - Popups/  -- EditorPopup and EditorDecision: the window's only popups and dialogs
+          - CardMediaDefaultPickerPopup.cs  -- Content: curated default-media key picker, filtered to one MediaKind, offering the wall's own default library then the Framework's, de-duplicated
+          - EditorDecision.cs  -- the ONE blocking kind: Ask(title, message, confirm, alternative?, dontAskAgainKey?) -> DecisionAnswer over the native modal dialogs; Resolve
+          - EditorNotice.cs  -- the one queue for short informational messages (locked edit, hidden facing change, nothing to clear, rejected rename, validation report); an
+          - EditorPopup.cs  -- the ONE non-blocking kind: a floating draggable utility window (title bar X, Esc closes, one open per kind, ShowAt next to the clicked rect) +
+          - EntryDetailsPopup.cs  -- content: a developer-editable note persisted into config (built by CreateDetailsPopup); NOT the same as help
+          - ExistingSymbolPickerPopup.cs  -- content: curated sprite picker limited to wall and framework icons (built by CreateSymbolPickerPopup; a pick closes it)
+          - HelpInfoPopup.cs  -- content: read-only framework help text, plus HelpInfoButton.Draw (every (i) button)
+          - LevelLabelStylePopup.cs  -- content: the "Aa" Marker Label Style of one hierarchy level, held by key; its body is the owner's DrawLevelLabelStyleEditor, run in the owner's
+          - NamedOptionPickerPopup.cs  -- Content: a picker of named options, a WORKING popup (X and Esc close it): a row per option (name, the line on what it suits, an In use mark), a thin line before each group (separatorsBefore), a
+          - NoticePopup.cs  -- content: one notice as a message box -- the text, then one bottom row: "Don't show this again" on the left (advisory notices only), the default OK on
+        - RigLifecycle/  -- the POI Editor rig's lifecycle in the scene
           - POIEditorToolWindow.RigLifecycle.cs  -- creates, refreshes, captures from and clears the Edit-Mode marker rig; calls the real Initialise methods; also owns the orientation preview
-        - ConfigData/
-          - POIEditorToolWindow.ConfigFileIO.cs  -- load, save and copy-to-StreamingAssets; LoadConfig repairs blank / repeated taxonomy keys once (TaxonomyRowKeys.RepairKeys) and fills unset level
-          - POIEditorToolWindow.ConfigHistory.cs  -- JSON-snapshot undo/redo, separate from Unity's Undo, one step per gesture
-          - POIEditorToolWindow.ConfigValidation.cs  -- non-blocking warnings: hierarchy keys, size ranges, the LOD crowding thresholds and the Distance Bands table
-        - AssetPaths/
-          - POIEditorToolWindow.AssetPaths.cs  -- browse rows, absolute-to-Assets path conversion, Resources path rules
-        - Shared/  -- reusable pieces every section draws through
-          - POIEditorToolWindow.FieldRows.cs  -- The shared labelled-row drawers every section uses
-          - POIEditorToolWindow.RowLayout.cs  -- DrawEditorRow / EditorRowEnd: the one shared indent + width-capped row; TableRowScope
-          - POIEditorToolWindow.DomainTest.cs  -- and DrawTestGuideFoldout
-          - POIEditorToolWindow.IconButton.cs  -- the one icon-only button look, used by every icon and help button
-          - POIEditorToolWindow.DeleteButton.cs  -- the one shared destructive-delete-button look (Marker Table's trash glyph, IconButtonSize default), used by every delete affordance in the window
-          - POIEditorToolWindow.SymbolTable.cs  -- the shared taxonomy table renderer and sprite preview/picker; rows in TableRowScope and a TableCellRectProbe test seam
-          - EditorAlertItem.cs  -- one config-validation finding (subject = the thing as the window names it, never an id or key) plus the plain-text report builder
-          - EditorNames.cs  -- and a hierarchy level to the developer; every message, notice and dropdown uses it, never an id or a generated key
-          - Popups/  -- 
-            - EditorDecision.cs  -- the ONE blocking kind: Ask(title, message, confirm, alternative?, dontAskAgainKey?) -> DecisionAnswer over the native modal dialogs; Resolve
-            - EditorPopup.cs  -- the ONE non-blocking kind: a floating draggable utility window (title bar X, Esc closes, one open per kind, ShowAt next to the clicked rect) +
-            - HelpInfoPopup.cs  -- content: read-only framework help text, plus HelpInfoButton.Draw (every (i) button)
-            - EntryDetailsPopup.cs  -- content: a developer-editable note persisted into config (built by CreateDetailsPopup); NOT the same as help
-            - ExistingSymbolPickerPopup.cs  -- content: curated sprite picker limited to wall and framework icons (built by CreateSymbolPickerPopup; a pick closes it)
-            - CardMediaDefaultPickerPopup.cs  -- Content: curated default-media key picker, filtered to one MediaKind, offering the wall's own default library then the Framework's, de-duplicated
-            - NamedOptionPickerPopup.cs  -- Content: a picker of named options, a WORKING popup (X and Esc close it): a row per option (name, the line on what it suits, an In use mark), a thin line before each group (separatorsBefore), a
-            - LevelLabelStylePopup.cs  -- content: the "Aa" Marker Label Style of one hierarchy level, held by key; its body is the owner's DrawLevelLabelStyleEditor, run in the owner's
-            - EditorNotice.cs  -- the one queue for short informational messages (locked edit, hidden facing change, nothing to clear, rejected rename, validation report); an
-            - NoticePopup.cs  -- content: one notice as a message box -- the text, then one bottom row: "Don't show this again" on the left (advisory notices only), the default OK on
-          - IdentityDeleteGuard.cs  -- EditorDecision question before deleting a row POIs still reference
-          - TaxonomyRowKeys.cs  -- the never-repeating generated key of every taxonomy row; TakeBlockKey / SeedBlockKeyMemory (a card's block keys: one past its high-water mark, never a deleted key again)
-          - KeywordListText.cs  -- 
-          - DefaultCategoryStyles.cs  -- seeds 6 heritage categories into an empty config
-          - DefaultBadgeCategories.cs  -- seeds 4 damage levels
-          - DefaultOutlineLevels.cs  -- seeds the 4-level destruction ramp
-          - LodAutoSuggest.cs  -- computes sensible LOD band values from the current POI set
-          - Icons/  -- details, info and select button PNGs
-      - DevTools/
-        - ClusterPrefabWiring.cs  -- one-shot re-wiring of POI_Cluster.prefab's dominant icon reference
-        - CardGalleryVideoGenerator.cs  -- GenerateAll writes the Phase A gallery's small video files (UnityEditor.Media.MediaEncoder, no external tool) into Runtime/DevTools/GalleryVideo/
-        - DevLogMenu.cs  -- sets DevLog.Enabled, remembered in EditorPrefs "TileStories.DetailLogDomains", re-applied after every domain reload ([InitializeOnLoad])
-        - CardMediaLibraryGenerator.cs  -- Menu "TileStories/Dev/Regenerate Default Media Library": writes 6 pictures + a README (Texture2D.EncodeToPNG), 2 audio clips + one .vtt
-      - Validation/  [EMPTY SCAFFOLD]  -- Stage 4 config schema validator
-      - Baker/  [EMPTY SCAFFOLD]  -- Stage 4 JSON to ScriptableObject bake step
-      - Wizard/  [EMPTY SCAFFOLD]  -- Stage 5 new-wall onboarding wizard
-      - Dev/  [EMPTY SCAFFOLD]  -- scratch editor utilities
-    - Tests/
-      - Editor/  -- EditMode suite: pure logic, config round-trips, IMGUI layout measurement
+      - Tests/  -- the POI Editor's tests
+        - EditMode/  -- EditMode (TileStories.Editor.Tests by .asmref): the window's rows, tables, popups, undo, save and help texts
+          - PoiEditor.Tests.EditMode.asmref  -- joins this folder to TileStories.Editor.Tests (by GUID)
+          - BlockTemplateEditorTabTests.cs  -- block templates on the REAL window with real clicks and typing, each with Ctrl+Z: the Templates table (Duplicate, rename, edit rows with the Page's table, delete with Cancel / Confirm), Save as template, + From a template, Re-apply, the Card Starter's template rows, the compact dropdown, the Preview's Tap and Block Entry
+          - BlockTemplatesTests.cs  -- BlockTemplates on the shipped wall: the built-in magazine IS the shipped story's structure, no content in a template, NewBlock's copies and fresh ids, Re-apply adds only the missing rows in place (and on reordered rows), keys never reused while a block names them
+          - CardLocateEditorTabTests.cs  -- Detail Card > Locate Button on the real window: its rows in order after Navigation, the defaults, drawing writes nothing (an old config, a Size past the range); Style / Colour picks, a REAL Size drag and a REAL Float click, one undo step each; the texts ASCII
+          - CardSectionsEditorTabTests.cs  -- Detail Card > Sections on the real window: v6's rows in order beside Card Container, drawing writes nothing (an out-of-range Intensity too), a pick writes its row, one Ctrl+Z; Divider Image under Image; a Bar Group's Section Style writes that group only; Tint Depth after Intensity (a real drag one undo step), Replay after Motion only under Reveal / Drift
+          - CardStarterEditorTabTests.cs  -- The real window: the Card Starter row first and drawing it writes nothing; a real click on every set into an empty point asks nothing, writes exactly
+          - CardStartersTests.cs  -- The Card Starter as data on a real empty point (The Camera): kinds, looks and preset choices registered; no content written; every empty required
+          - ConfigUndoGroupingTests.cs  -- the slider drag runs inside one editor tick (PaintNow between its events)
+          - DefaultBadgeCategoriesTests.cs  -- seeding defaults
+          - DefaultCategoryStylesTests.cs  -- seeding defaults
+          - DefaultOutlineLevelsTests.cs  -- seeding defaults
+          - DemoGridExclusivityTests.cs  -- MakeThisTheOnlyActiveDemoView: each of the five demo views turned on leaves only itself on; an unrelated edit touches none
+          - DensityThresholdValidationTests.cs  -- LOD logic and authoring
+          - DetailCardEditorTabTests.cs  -- The Detail Card tab and Card Content on the REAL window
+          - DisplacementAuthoringRoundTripTests.cs  -- every displacement_settings and displacement_demo field survives a JSON round trip (walked by reflection); a config without the blocks gets the
+          - DisplacementEditorTabTests.cs  -- option arrays vs runtime values, undo/redo of every field, live fingerprints (reflection) + registration, real OnGUI in every branch, readout wording
+          - DomainTestFoldoutTests.cs  -- a stale per-POI key survives the real OnGUI; a real click at the left edge of a Category/Badge label/Outline label cell starts editing
+          - DrawingNeverWritesTests.cs  -- opened on the REAL window: the shipped wall (every block and composed row part open), a story with a Custom preview, a broken link and both overrides on, every block template open with wall templates, a deleted one and Tap / Block Entry set, and a file without the optional fields
+          - EditorDecisionTests.cs  -- EditorDecision: the one result mapping (Esc / X / unexpected = Cancel), the responder, don't-ask-again + reset; the gate / reload question builders'
+          - EditorNoticeTests.cs  -- notice queue timing (discrete vs drag), validation report text, hide/reset of notices, converted call sites
+          - EditorPopupTests.cs  -- opens a floating draggable popup, a second (i) retargets it, Esc closes, no Close button on a working popup, real typing in a Details note is
+          - EffectsAuthoringTests.cs  -- Effects authoring: editor dropdown strings vs MarkerHierarchyResolver, JSON round trip and undo/redo of EVERY effect field (walked by reflection)
+          - EffectsUsageAndPreviewLayoutTests.cs  -- pure Effects logic: per-effect switches (FilterEnabled), usage and per-level lines, dropdown filtering, preview cell list and placement
+          - ElementEditsTests.cs  -- ElementEdits on The Painting's shipped story: add with defaults and ids never reused, duplicate, move / remove with the Automatic preview following, Custom seeded from Automatic, linked vs copied, Unlink (a broken link too), overrides seeded from the wall, minutes
+          - HierarchyDesignAuthoringTests.cs  -- Hierarchy Levels: guide-contract (ASCII, app-agnostic, every column group named), a forbidden-terms scan over every hierarchy + labels help/guide
+          - HierarchyLevelKeyValidationTests.cs  -- config validation
+          - HierarchyLevelSizeRangeTests.cs  -- config validation
+          - HierarchyPriorityAndPickerTests.cs  -- a new POI's default level by Priority (HighestPriorityLevelKey, keyed rows counted like the runtime), NextLowestPriority, FillUnsetLevelPriorities
+          - HierarchyTableClickTests.cs  -- proves the IndentedRect fix (TableRowScope) and that a switched-off Pulse stays read-only; a real click on a row's trash while a POI uses the level
+          - KeywordListFieldTypingTests.cs  -- gives two keywords
+          - LabelsAndFontsAuthoringTests.cs  -- and the popups offer it; PrepareRigVisuals resolves the wall font library; the label slider limits are the exact limits the runtime clamps to
+          - LivePlayModeConfigTests.cs  -- live Play Mode config: dispatcher rules (first push, unchanged, one domain, new wall, private copy); the Effects, Orientation and Marker appliers
+          - LiveSyncFieldMatrixTests.cs  -- the card is live: nine card rows (card_settings.* and pois[].card) read the wall's card settings and the POI's card off the running wall through a
+          - LodAuthoringRoundTripTests.cs  -- LOD logic and authoring
+          - LodAutoSuggestTests.cs  -- LOD logic and authoring
+          - LodZoomEditorTabTests.cs  -- Test foldout defaults
+          - LodZoomLiveSyncTests.cs  -- pushed live through the real applier list onto a real WallSession; the demo field switched on/off live, Show labels off
+          - MarkerDesignAuthoringTests.cs  -- Marker/Badge/Outline authoring: every editor-offered option (Outline Color, Background shape) parses at runtime (the free_colors bug regression)
+          - MarkerDomainsHelpTextTests.cs  -- every (i) help, Test guide and notice of the marker domains is ASCII, app-agnostic and names Editor controls
+          - MarkerLabelStyleWindowTests.cs  -- on a real POIEditorToolWindow: fixed title + single instance, override-off rows show/follow the wall default, a real click on the override seeds from
+          - MarkerSymbolTexturePostprocessorTests.cs  -- assorted contracts
+          - MarkerTaxonomyReferenceValidationTests.cs  -- ValidateMarkerTaxonomyReferences: stale category/badge/status-level/custom-symbol references, empty-taxonomy no-op case
+          - MessagesNameRowsNotKeysTests.cs  -- on a config breaking every rule: no POI id or generated key in any finding, POIs by list title, rows by name, a deleted row quoted as its dropdown
+          - NavigationBarEditorTabTests.cs  -- the real window: the Navigation Bar first, ON by default, its rows in order (the old knobs gone), off brings the Elements back (one undo step); an old bar drawn twice writes nothing; each option one undo step (Icon Colour too); Raised Depth a slider under Raised only, a real drag one undo step; the six default groups drawn without writing, the first real click writes them all; real moves, hides, typing a name, deleting a group; the warnings name families by their words; an opened group's Families dropdown lines up with its Icon and Colour dropdowns; Locate Button and Sticky Action after Hide While Scrolling, each pick one undo step
+          - NavigationWarningRuleTests.cs  -- CardShowsNavigation on the shipped wall's real card maps
+          - OrientationEditModePreviewTests.cs  -- Scene-Mode orientation preview: non-destructive guarantee, on/off cycle byte-identical, CapturePositions guard, wall_fixed Edit/Play-Mode agreement
+          - OrientationEditorRoundTripTests.cs  -- OrientationSettings JSON round-trip, no-block defaults, editor foldout field-existence, deleted-field absence checks, test-guide contract
+          - POIEditorAddButtonRowRenderTests.cs  -- real IMGUI geometry measurement
+          - POIEditorAddPoiTests.cs  -- editor data flow
+          - POIEditorColorGroupRenderTests.cs  -- real IMGUI geometry measurement
+          - POIEditorCoordinateRowRenderTests.cs  -- real IMGUI geometry measurement
+          - POIEditorPopupEditTests.cs  -- a stale per-POI key survives the real OnGUI; a real click at the left edge of a Category/Badge label/Outline label cell starts editing
+          - POIEditorTableLayoutTests.cs  -- real IMGUI geometry measurement
+          - POIEditorToolWriteBackTests.cs  -- editor data flow
+          - POIEditorVisualHierarchyTests.cs  -- real IMGUI geometry measurement
+          - POIEditorWindowChromeTests.cs  -- real IMGUI geometry measurement
+          - PoiFacingLockAndSyncTests.cs  -- Facing X/Y/Z: orientation-based scene sync, Verified lock on facing, marker-edit detector, auto-reveal state, real IMGUI slider rows, LivingRoom
+          - PoiFacingModesAndLifecycleTests.cs  -- per-mode/per-axis visibility on a real POI_Marker prefab under preview, preview warnings vs real pipeline, gizmo under preview, verify/unverify
+          - PoiFocusResolverTests.cs  -- per-POI editor math and Position foldout shape
+          - PoiReferencePopupTests.cs  -- a stale per-POI key survives the real OnGUI; a real click at the left edge of a Category/Badge label/Outline label cell starts editing
+          - PoiRotationResolverTests.cs  -- per-POI editor math and Position foldout shape
+          - PositionTabsTests.cs  -- per-POI editor math and Position foldout shape
+          - SearchFilterEditorTabTests.cs  -- shipped configs, validation, build guard, real OnGUI in every branch, drawing never writes
+          - StoryEditorTabTests.cs  -- the story's Editor on the REAL window with real clicks, a real drag and real typing on The Painting's shipped story, each with Ctrl+Z: Page then Preview, P marks and Shows after reorder / delete / drag, Validated, duplicate / delete (ids never reused), the palette and a row born open, Look / Motion / Tap, the Motion table, Custom / linked / copy / broken / Unlink / Remove, both overrides, Reading Time, Card Components' Open Row, the texts' ASCII guard
+          - TaxonomyRowIdentityTests.cs  -- NextFree never repeats a key; CountReferences per table; real "+ Add" / trash clicks give unused keys; real typing in the Category, Badge and Keyword
+          - TaxonomyTableClickTests.cs  -- a stale per-POI key survives the real OnGUI; a real click at the left edge of a Category/Badge label/Outline label cell starts editing
+    - DevTools/  -- assembly TileStories.DevTools (Editor and development builds only): shared dev doubles; every domain's Dev/ joins it by .asmref
+      - TileStories.DevTools.asmdef  -- the DevTools assembly: define-constrained to UNITY_EDITOR || DEVELOPMENT_BUILD, not auto-referenced; references TileStories, Services, LookKit, Input System, Immersal, TextMeshPro
+      - AssemblyInfo.cs  -- InternalsVisibleTo the three test assemblies (the gallery harnesses' internal seams)
+      - ManualArWall.cs  -- A stand-in IArWall for the gallery and tests: its own frame at the origin, IsLocalised settable (raises LocalisationChanged), an optional viewer, a
+      - ManualAudioOutput.cs  -- A silent IAudioOutput whose clip time moves only when told: the Phase A gallery card's device, and what tests hand CardAudioService so audio time is
+      - NamedByRuntime/  -- dev camera and preview grid code the runtime names: joins TileStories by .asmref until M0c's dev hook
+        - DevTools.NamedByRuntime.asmref  -- joins this folder to TileStories (by GUID)
+        - DevCameraInput.cs  -- shared free-fly input reader (WASD/RMB-drag/Alt+LMB-drag/arrows/scroll), gated on the mouse being over the Game view; used by both demo-grid Focus
+        - DevPreviewCameraDolly.cs  -- shared "move closer to a marker" manual zoom/pan offset on top of a demo grid's own auto-fit framing, clamped and reset on rebuild; deliberately
+        - DevPreviewGridLayout.cs  -- Shared pure N-block grid layout maths (GridExtent/FitDistance/ChooseColumns/CellPositions; each block starts its own row) used by both
+    - TestKit/  -- the test assemblies' homes: shared fixtures and the architecture guards
+      - EditMode/  -- assembly TileStories.Editor.Tests: the shared EditMode fixtures and the source-scanning guards
         - TileStories.Editor.Tests.asmdef  -- refs Unity.TextMeshPro added
-        - Live/  -- the EditMode fixtures that ENTER Play Mode (10-45 s each), in their own assembly so a block's EditMode half runs without them (assembly_names; CORE / FULL run all)
-          - TileStories.Editor.Tests.Live.asmdef  -- refs TileStories.Editor.Tests (PoiEditorWindowHost); internals through the two AssemblyInfo grants
-          - LivePlayModeCardTests.cs  -- The card applier's fingerprint
-          - LivePlayModeStoryEditorTests.cs  -- Phase B: in Play Mode on the real wall with The Painting's story page open, real edits in the real window (words, tone, motion, a reorder, a delete) show on the OPEN page; a block from a template, Tap and Block Entry reach the running card; Ctrl+Z walks them back
-          - LivePlayModeNavigationBarTests.cs  -- Phase B in Play Mode on the real wall: real typing of a group's name, an Indicator pick and a real click on a group's trash in the real window reach the OPEN card's bar; a real drag of Raised Depth to -1 turns its bump into a cradle (the disc unmoved), Icon Colour reaches it; Ctrl+Z walks each back
-          - LivePlayModeCardLocateTests.cs  -- Phase B in Play Mode on the real wall: Style Glass + Ping, Colour Cyan and a REAL click on Float off in the real window reach the OPEN card's pin; Ctrl+Z walks each back
-          - LivePlayModeCardSectionsTests.cs  -- Phase B in Play Mode on the real wall: a real drag of Sections > Tint Depth reaches the OPEN card's sections (their tint over it), Replay Once, Navigation Bar > Locate Button off takes the button away; Ctrl+Z walks each back
-        - PlayModeEntryRuleTests.cs  -- no test outside Live/ enters Play Mode, and every fixture in Live/ does (the Live assembly by its name)
-        - DevLogTests.cs  -- a domain that is off writes nothing (other domains on included), a ticked one writes exactly its line with no stack trace, every domain has its own
-        - TestEvidenceRuleTests.cs  -- 
-        - TestRunBoundary.cs  -- The run's ONE assembly-level hook ([assembly: PrebuildSetup / PostBuildCleanup], collected for every run from this assembly, one of each allowed)
-        - TestRunRecorderHooks.cs  -- The Editor half of TestRunRecorder ([InitializeOnLoad]): focusChanged (with the Editor log offset), windowFocusChanged (with the managed caller); after EVERY run (switch or not) writes TestEvidence/Harness/fixture_times.csv through FixtureTimes
+        - CardStringTableChecks.cs  -- AssertEveryKeyReadInSourceIsListed (the source scan, for any Keys class), FrameworkEntries / WallWording
+        - FixedFrameForTheRunTests.cs  -- FixedFrameForTheRun pins EVERY open Game view, not only the first
         - FixtureTimes.cs  -- Pure: a run's result tree -> one row per fixture (tests, passed, failed, skipped, seconds), slowest first -> the CSV the tiers' RUN TIMES are read from
         - FixtureTimesTests.cs  -- FixtureTimes on hand-built result trees: rows per fixture, counts and times, the order, the CSV text
-        - TestRunReport.cs  -- Pure: the recorder's log -> the LAST run's focus gains, each in its test and phase
-        - TestRunReportTests.cs  -- The report on a recorded-format log (last run only, phases, between, context window, no RunStart = a sentence), the switch gates the file and a line
-        - UssVariableChainTests.cs  -- Pins the USS variable behaviour the token tiers stand on, on a real EditorWindow panel: --a: var(--b) 2 and 3 deep, var(--x, fallback) only when
-        - UssVariableChain/  -- ChainTokens.uss (the chain on .chain-root) + ChainConsumers.uss (the other sheet: consumers + a descendant override): UssVariableChainTests'
-        - NavigationWarningRuleTests.cs  -- CardShowsNavigation on the shipped wall's real card maps
-        - NavigationBarEditorTabTests.cs  -- the real window: the Navigation Bar first, ON by default, its rows in order (the old knobs gone), off brings the Elements back (one undo step); an old bar drawn twice writes nothing; each option one undo step (Icon Colour too); Raised Depth a slider under Raised only, a real drag one undo step; the six default groups drawn without writing, the first real click writes them all; real moves, hides, typing a name, deleting a group; the warnings name families by their words; an opened group's Families dropdown lines up with its Icon and Colour dropdowns; Locate Button and Sticky Action after Hide While Scrolling, each pick one undo step
-        - CardSectionsEditorTabTests.cs  -- Detail Card > Sections on the real window: v6's rows in order beside Card Container, drawing writes nothing (an out-of-range Intensity too), a pick writes its row, one Ctrl+Z; Divider Image under Image; a Bar Group's Section Style writes that group only; Tint Depth after Intensity (a real drag one undo step), Replay after Motion only under Reveal / Drift
-        - CardLocateEditorTabTests.cs  -- Detail Card > Locate Button on the real window: its rows in order after Navigation, the defaults, drawing writes nothing (an old config, a Size past the range); Style / Colour picks, a REAL Size drag and a REAL Float click, one undo step each; the texts ASCII
-        - CardStartersTests.cs  -- The Card Starter as data on a real empty point (The Camera): kinds, looks and preset choices registered; no content written; every empty required
-        - CardStarterEditorTabTests.cs  -- The real window: the Card Starter row first and drawing it writes nothing; a real click on every set into an empty point asks nothing, writes exactly
-        - ShippedWall.cs  -- The shipped LivingRoom config with the card's navigation at the framework default, for EditMode tests that measure the framework's navigation rows
-        - CategoryPaletteTests.cs, StatusRampTests.cs, MarkerVisualsParserTests.cs  -- taxonomy resolution
-        - CardConfigRoundTripTests.cs  -- every card field survives a JSON round trip (reflection); an old config loads on section 3's defaults; an old config naming the retired navigation elements loads on the Navigation Bar default, its retired keys never written again
-        - DemoWallIdentityTests.cs  -- The identity RULE of the LivingRoom demo points, read from the shipped config: the 18 points of the three sets have real names (no "X - Category")
-        - BlockKindRoundTripTests.cs  -- a BlockRef item sub-field is filled and read back too.
-        - WallAxisRuleTests.cs  -- Pure: a wall along world x / at an angle / along z all resolve right by the minimap's convention whatever the input order, height never counts
-        - RelatedPoisRuleTests.cs  -- Pure: manual keeps written order and leaves out self / a stale id / a duplicate, same_category vs nearest
-        - DetailCardEditorTabTests.cs  -- The Detail Card tab and Card Content on the REAL window
-        - Blocks/  -- the pure block contract, mirroring Runtime/Blocks
-          - BlockStackBuilderTests.cs  -- NoCompleteRow (required row fields, an invalid colour), TryParseColor forms, compare_points ShowsFor (either status off, the other deleted, no wall)
-          - CardLanguageRuleTests.cs  -- CardLanguageRule (Choices / Fallback / Shown / Next, the preview gate), the text pick
-          - CardTrackRuleTests.cs  -- CardTrackRule: whole cells on the phone's 358 px strip (timeline, related with its gap), never below the minimum, exact fits, a strip narrower than a
-          - CardContextBuilderTests.cs  -- CardContextBuilder on the real LivingRoom wall: Languages, NeedsMediaSource, Build
-          - CardRulesTests.cs  -- SheetStopRule (stops, the 40% cap, snap + flick), CardTapRule; HeaderCollapseRule (6C: collapse, hysteresis, no loop) RevealsBlocks (10A.3-fix.1)
-          - PanoramaBlockViewTests.cs  -- The gyro look with a REAL Input System AttitudeSensor added to the Editor: the first reading anchors at the Start Heading, the view follows the
-          - CardServicesTests.cs  -- CardServices: absent = null on the registry and on every context, registered = the very instance under the type added, a second registration and a
-          - PreviewRulesTests.cs  -- The pure preview rules: TurntableRule (yaw wraps, pitch / zoom clamped, auto-spin resumes only after a pause)
-          - CardPreviewServiceTests.cs  -- CardPreviewService's slot bookkeeping over ManualPreviewStage
-          - GeneratedModelAndPanoramaTests.cs  -- GlbWriter's bytes read back as a glTF reader would, the SHIPPED azulejo_arch.glb as glTFast imported it, and the SHIPPED tiled_room_360 picture read
-          - MediaRulesTests.cs  -- MediaPathRule case by case, StoredPathFor, InvalidMedia for a required picture, a gallery row with a refused picture incomplete, Number defaults +
-          - MediaSourceTests.cs  -- ScopedMediaSource, the stack's load-on-bind / release-on-unbind (shown load-bearing)
-          - CardMediaLibraryTests.cs  -- CardMediaLibrary in memory
-          - CardMediaLibraryGeneratorTests.cs  -- The REAL shipped CardMediaLibrary.asset (not a fabricated instance): resolves from Resources like a wall's own would, every promised key
-          - CardStringsTests.cs  -- the app layer: wall > app > framework in one language, the visitor's language at every layer before any fallback wording, an app table never hides a
-          - CardStringTableChecks.cs  -- AssertEveryKeyReadInSourceIsListed (the source scan, for any Keys class), FrameworkEntries / WallWording
-          - BlockLibraryDefaultsTests.cs  -- A Choice field's default: the block's own value > the Block Library's field_defaults > the field's ChoiceDefault
-          - FieldVisibilityRuleTests.cs  -- The predicate; on the REAL built-in kinds the fields each look / option draws
-          - BlockRegistryOrderTests.cs  -- no built-in display name has a lowercase unit ("3d"), 3D Model / 360 Panorama keep their keys
-          - FamilyRegistryTests.cs  -- Families as data: a family registers and reads back with its order, label key and flags; a null / blank-key / duplicate family is refused and leaves
-          - KindFormatTests.cs  -- The Format facet: every kind of BlockRegistry.Shared (the app's size_comparison included) declares one of the six, the kinds the guide names carry
-          - KindIconTests.cs  -- Every kind of BlockRegistry.Shared has an icon the set draws, the registry refuses none or an unknown one (named), the kinds of one section never
-          - NavOntologyRuleTests.cs  -- The collapse rules case by case on the REAL built-in definitions: the header, a pinned-top / footer look vs the same kind's other look, a Show After
-          - CardChromeRuleTests.cs  -- CardChromeRule: every stop x both Show Navigation At options, no element / no footer, the travel thresholds (23 vs 25 down, 7 vs 9 up), a turn; the resting end at The Lamp's measured numbers (the two viewports, the end zone, a short and a tall last block through NavScrollRule)
-          - HeroRulesTests.cs  -- HeroRule (height, words at the foot of what shows at Half / Full and above a bottom bar, bar title, in view, narrow), HeroMotionRule
-          - HeroTitleFitRuleTests.cs  -- HeroTitleFitRule (greedy wrap, long words, empty, the 3-line notice), HeroTitleMeasure (the theme's display face, the phone's size and line), every
-          - NavScrollRuleTests.cs  -- Tier 0 of NavScrollRule on a 3000 / 600 stack: the range, landings and the clamp, the spy line at three offsets, the end of the range, a stack that
-          - ReadingTimeRuleTests.cs  -- Tier 0: field / clip / neither, which registered kinds carry Reading Time (all but header, nav_icon_grid, nav_contents) and which read a clip
-          - NavFacetRuleTests.cs  -- Tier 0 on the shipped cards: the Needs flag (audio_guide headphones, place_in_ar / show_on_wall camera, no other kind, no per-block field, Validate)
-          - ExpandableBlocksTests.cs  -- A real BlockStackView over The Lamp with every block Expandable and the wall's real media folder: every kind but the header lists expandable
-          - CompactRowRuleTests.cs  -- Tier 0 on the shipped Lamp + the real string table: the one-line summary (moved from DetailCardEditorTabTests), the compact row's words in EN / PT
-          - LitBlockRuleTests.cs  -- Tier 0 LitBlockRule: the first block at the top, the move at the centres' midpoint, a whole-range sweep lights each block once in order, out of view never lit, a tall block keeps it
-          - SectionSheetRuleTests.cs  -- Tier 0: runs by family and interleaved, the bare navigation run, opener / overlap / continues when a layout sets runs aside, the meta line in the
-          - CardLayoutRuleTests.cs  -- Tier 0 on the shipped wall: the layout defaults, tabs only where sections switch (Lamp yes, Military / Religious scroll), the accordion's rows = the
-          - FullViewSiblingRuleTests.cs  -- On the shipped wall: The Lamp's Media block has its 14 Media siblings in the stack's order (the same list from any of them), Listen
-          - NavBarRuleTests.cs  -- Tier 0 of NavBarRule: the six default groups, a wall's rows (hidden, merged, blanks), the golden card's groups through the real stack, EntryOf, words, the defaults (v5's and the P3c review's: Chosen Colour and Icon Colour Group, Raised Depth 1) and an unknown value's, a pre-v5 bar loaded (under_title = Top, the dropped keys ignored), Raised Depth's clamp, Icon Colour's tokens with every group's icon and disc ink >= 4.5:1 on the theme's values, both modes, the shipped wall at the defaults, ChosenDisc, OverHero; the Locate Button row (on by default, an old config on with Sticky Action Automatic) and Sticky Action's matrix
-          - NavBarShapeRuleTests.cs  -- Tier 0 of NavBarShapeRule at the card's tokens: the bell's peak = the disc's top (+-0.5) for every group, the crest on the disc's outline and never into it, no corner at any join (every group, a disc at either side, Top), each side monotonic, wide shoulders narrowing into the corner near a side, the flat edge, the corners per shape, the mirror at Top, the slide's overshoot; Raised Depth at -1 / -0.5 / 0 / 0.5 / 1 (the extreme, C1, monotonic, the cradle inside the bar and concentric with the disc at -1)
-          - SectionStyleRuleTests.cs  -- Tier 0 of SectionStyleRule: v6's defaults, an old config, unknown values, the three levels, no first divider, Replay and Tint Depth (defaults, clamp, a P3c config), the tint's amounts over every depth, the sRGB mix through the linear blend (a dark tint over the light sheet too, its hue kept), every eyebrow token and the ink at 7:1 at Intensity max over every tint, light / dark, black / white camera (the theme's values)
-          - NavTopElementRulesTests.cs  -- Tier 0 on the shipped Lamp: each section's icon and colour (none under a format), the kinds' words and colours, every target in its section and kind in every Block Order
-          - NavFloatingRulesTests.cs  -- Tier 0 at the run's 390 x 844 frame: FloatingSlotRule (peek / half a gap above, flush in a camera strip at Full, under the chrome row at Full to the top, a sweep of every sheet height never over the chrome row; Shown) and PlacedModelChipRule
-          - LocateFabRuleTests.cs  -- Tier 0 of LocateFabRule at the card's tokens: shown at Half / Full only, with the bar and its button on, not slid away; its bottom over the raised disc / the band / a footer / the foot; the label's room over the words' ink; OverPicture; every option with its default, an unknown value, Size's clamp (0.6..2, default 1); the sizes from the chosen disc, the touch target holding the whole float at every size, never under 44; the float, shadow and ping shapes; every Colour's rim >= 4.5:1 on the paper, the chip's words >= 7:1, light / dark
-          - FamilyIconAndWordsTests.cs  -- Every registered family (an app's too) has an icon the set draws and a token a stylesheet defines, >= 3:1 on --ts-surface; every icon of the set is
-          - NavBackRuleTests.cs  -- Tier 0 of NavBackRule: one stop down per press and the close at Peek, the full view first at every stop, the whole walk in four presses then Back
-          - HotspotPinRuleTests.cs  -- Tier 0: a pin jumps only to a block BlockRefRule.JumpTargets holds; The Lamp's two shipped Opens Block picks lead somewhere
-          - BlockRefRuleTests.cs  -- On the SHIPPED Lamp through the real builder: the fixture's header / hero chip / sticky footer / Show After Reading question, JumpTargets = every
-          - ReferenceCardTests.cs  -- The golden card stays whole, on the SHIPPED config through the real registry and builder: every registered kind on the Ribeira Palace save ReferenceCard.KeptOffTheGoldenCard (a stale line fails), no kind + look twice, every block drawn (none skipped); BlockOf per kind, a look among several, a missing kind named; the Show After Reading case; the second and edge cards are what their names say
-          - CardNavModelTests.cs  -- On the SHIPPED wall through the real BlockStackBuilder: The Lamp by_family = _3.2 4.4 exactly
-          - ArPlacementTests.cs  -- ArPlacementRule
-          - CardDemoRuleTests.cs  -- IsAllowed (Editor / development yes, release no), off by default (schema and both shipped configs), PoiToOpen for every missing piece, StopOf
-          - TapOutsideDismissalTests.cs  -- 
-          - CardStatusRuleTests.cs  -- 
-          - GlossaryMarkupTests.cs  -- glossary lookup by language
-          - CardViewSourceRulesTests.cs  -- also scans Runtime/Blocks/Preview and Runtime/Blocks/Ar; the colour pattern catches UnityEngine.Color / Color32 (proven with a planted literal).
-          - CardLocalStateTests.cs  -- CardLocalState on the memory store and on the REAL PlayerPrefs one (a new instance = the app restarted; cleans up after itself): scoping by wall /
-          - KnowledgeCheckRuleTests.cs  -- KnowledgeCheckRule per look
-          - CardGlyphAndReadingRulesTests.cs  -- SwipeGrabRule (slop + clearly sideways), every CardIcons vector shape inside the unit square
-          - Tier3GroupBRulesTests.cs  -- PollRule (options with words, six at most, authored rows kept, percentages only from counts, none without votes), IPollResults default, CollectRule
-          - AudioMediaTests.cs  -- MediaKind.Audio / .Captions extension matching, MediaPathRule.IsAssetOfKind, ResourcesMediaSource keyed by (path, Type) so an mp3 and its .vtt share
-          - AudioRulesTests.cs  -- VttRule (parse + CueAt lookup, cues with gaps), AudioSpeedRule (options + cycling), AudioTimeRule (time text, seek clamp), AudioSwitchRule
-          - VideoMediaTests.cs  -- MediaPathRule for video (mp4 / webm), the real castle clip through ResourcesMediaSource (length, size, sound track, counted and unloaded), its
-          - CardVideoRulesTests.cs  -- TimeCodeRule, ChapterRule, CardSoundRule, and the REAL CardVideoService + CardAudioService joined by the REAL CardSoundCoordinator over the manual
-          - CardAudioServiceTests.cs  -- CardAudioService against a ManualAudioOutput: play / pause / seek / speed, state machine, switch-or-queue when a second POI's audio starts, fade
-          - TextChecks.cs  -- PUBLIC helpers: EditorTextChecks.AssertAscii (labels / help / where-notes; proven to fail on an accent) and VisitorTextChecks.AssertValid / Problem
-          - TextChecksTests.cs  -- AssertAscii / AssertValid on real and broken strings; EveryVisitorText_OfTheShippedLivingRoomCards_IsValid_InBothConfigCopies walks both config.json
-          - Elements/  -- the composed blocks' data and rules on The Painting's own shipped content
-            - PaintingStory.cs  -- fixture: The Painting's story as a composed block (a test kind with an Elements Page in a fresh BlockRegistry), its 7 Page rows from the shipped header / text / gallery + a second composed block
-            - ElementDataRoundTripTests.cs  -- both shipped configs byte-identical even after every block is read through the element accessors; an old block; the whole story value by value; ids never reused; Duplicate
-            - ElementRegistryTests.cs  -- the v1 list, born-filled rows of all 14, one refusal per Validate rule, an app's own element, BlockRegistry's Elements rules (no shipped kind carries a surface field)
-            - ElementRefRuleTests.cs  -- page / block / shared scopes, ref-to-ref broken in each, every broken reason
-            - ElementPreviewRuleTests.cs  -- Automatic in Page order through reorders, deletes, links, broken rows; Custom own / linked / broken; the mode switch
-            - BlockTemplatesTests.cs  -- BlockTemplates on the shipped wall: the built-in magazine IS the shipped story's structure, no content in a template, NewBlock's copies and fresh ids, Re-apply adds only the missing rows in place (and on reordered rows), keys never reused while a block names them
-            - ElementEditsTests.cs  -- ElementEdits on The Painting's shipped story: add with defaults and ids never reused, duplicate, move / remove with the Automatic preview following, Custom seeded from Automatic, linked vs copied, Unlink (a broken link too), overrides seeded from the wall, minutes
-            - ElementRulesTests.cs  -- minutes counted from the source texts, first words, search words, tap, motion + reduce; ReadingTimeRule / BlockSummaryRule / CompactRowRule / BlockStackBuilder on the story
-            - ElementValidationTests.cs  -- each problem named by surface, row, element and field; ids unique across Page and Preview; an id problem never hides content
-            - PageChromeRuleTests.cs  -- PageCrumbFitRule (fits whole; the middle part cut first, the point's next, the name last; floors; an absent part stays 0) and PageChromeRule (the wall's choice, a block's override on / off with its values kept, another component's override ignored, a config from before it reads both on)
-            - PreviewFitRuleTests.cs  -- PreviewFitRule at the numbers measured on the Ribeira Palace's preview: shorten by the overrun, the floor, a shortened picture held within the one-pixel band, never taller than natural
-            - DropCapRuleTests.cs  -- the cut by lines, a short paragraph whole, a glossary mark one word, a word wider than the line
-            - ElementMotionRuleTests.cs  -- the enter line (+-0.5 px), stagger and its cap, a reveal frame by frame (0.1 s over 1 s), parallax inside its room, zoom / pan there and back, the one Mover, Reduce Motion still; FrameAspect / ArchRadius; NavStripRule.SnapOffset
-        - MarkerHierarchyResolverTests.cs (incl. Marker Label Style resolution and StyleOf clamping), MarkerLayoutTests.cs, MarkerLayoutPxConversionTests.cs  -- size and layout math
-        - ClusterGroupingTests.cs, ClusterReconcileTests.cs, ClusterPrefabTests.cs  -- cluster grouping and prefab contract
-        - DisplacementComputeTests.cs, DisplacementAlgorithmTest.cs, DisplacementHysteresisTests.cs, DisplacementTieBreakStrategyTests.cs, DisplacementSettingsDefaultsTests.cs  -- displacement math and defaults
-        - DisplacementAuthoringRoundTripTests.cs  -- every displacement_settings and displacement_demo field survives a JSON round trip (walked by reflection); a config without the blocks gets the
-        - DisplacementEditorTabTests.cs  -- option arrays vs runtime values, undo/redo of every field, live fingerprints (reflection) + registration, real OnGUI in every branch, readout wording
-        - DisplacementDemoLayoutTests.cs  -- the spawner's allow/pause/LOD-field-wins rules, TakesPart
-        - LeaderLineGeometryTests.cs  -- 
-        - LODControllerTests.cs, LodAutoSuggestTests.cs, LodAuthoringRoundTripTests.cs, DensityThresholdValidationTests.cs  -- LOD logic and authoring
-        - LodZoomEditorTabTests.cs  -- Test foldout defaults
-        - DemoFieldLayoutTests.cs  -- Each LOD demo field control one by one on the pure layout: per-level counts + clamp, clump count/radius, Field Distance/Depth/Width/Height bounds
-        - LodStatsTests.cs  -- LodStats counts every outcome once (clusters, capped clusters, culled), the readout's wording, DemoFieldStage's pure Editor/device placement rules
-        - LodZoomLiveSyncTests.cs  -- pushed live through the real applier list onto a real WallSession; the demo field switched on/off live, Show labels off
-        - LivingRoomSceneWiringTests.cs  -- on the WallSession object, and ARZoomController / ARZoomGestureInput / ZoomControlView wired to it
-        - POIPositionResolverTests.cs  -- null position falls back to origin
-        - SearchTokenizerTests.cs  -- tokenisation: accent folding, splitting, dedup
-        - SearchEngineTests.cs  -- synonyms both ways and capped, filters by id, the review's regressions, the shipped wall's names
-        - SearchFilterEditorTabTests.cs  -- shipped configs, validation, build guard, real OnGUI in every branch, drawing never writes
-        - KeywordListFieldTypingTests.cs  -- gives two keywords
-        - MarkerOrientationResolverTests.cs  -- Tier-0 tests for the orientation resolver: vertical alignment, facing modes, degenerate/pitch-clamp guards, update gating
-        - EditorCameraLookTests.cs  -- mock-camera look math including roll
-        - PoiRotationResolverTests.cs, PoiFocusResolverTests.cs, PositionTabsTests.cs  -- per-POI editor math and Position foldout shape
-        - PoiFacingLockAndSyncTests.cs  -- Facing X/Y/Z: orientation-based scene sync, Verified lock on facing, marker-edit detector, auto-reveal state, real IMGUI slider rows, LivingRoom
-        - EditorNoticeTests.cs  -- notice queue timing (discrete vs drag), validation report text, hide/reset of notices, converted call sites
-        - TestDialogGuard.cs  -- SetUpFixture OUTSIDE any namespace (so it covers both test namespaces): EditorDecision answers Cancel and notice popups stay off for the whole run, and the visitor's saved state is the run's own store (IsolatedVisitorState)
-        - PoiFacingModesAndLifecycleTests.cs  -- per-mode/per-axis visibility on a real POI_Marker prefab under preview, preview warnings vs real pipeline, gizmo under preview, verify/unverify
-        - HierarchyLevelKeyValidationTests.cs, HierarchyLevelSizeRangeTests.cs  -- config validation
-        - MessagesNameRowsNotKeysTests.cs  -- on a config breaking every rule: no POI id or generated key in any finding, POIs by list title, rows by name, a deleted row quoted as its dropdown
-        - DrawingNeverWritesTests.cs  -- opened on the REAL window: the shipped wall (every block and composed row part open), a story with a Custom preview, a broken link and both overrides on, every block template open with wall templates, a deleted one and Tap / Block Entry set, and a file without the optional fields
-        - BlockTemplateEditorTabTests.cs  -- block templates on the REAL window with real clicks and typing, each with Ctrl+Z: the Templates table (Duplicate, rename, edit rows with the Page's table, delete with Cancel / Confirm), Save as template, + From a template, Re-apply, the Card Starter's template rows, the compact dropdown, the Preview's Tap and Block Entry
-        - StoryEditorTabTests.cs  -- the story's Editor on the REAL window with real clicks, a real drag and real typing on The Painting's shipped story, each with Ctrl+Z: Page then Preview, P marks and Shows after reorder / delete / drag, Validated, duplicate / delete (ids never reused), the palette and a row born open, Look / Motion / Tap, the Motion table, Custom / linked / copy / broken / Unlink / Remove, both overrides, Reading Time, Card Components' Open Row, the texts' ASCII guard
-        - VisitorStateIsolationTests.cs  -- the run keeps the visitor's state in its own store; the source names PlayerPrefs only in the store and its own test (a scan proven on planted lines)
-        - RedesignQuarantine.cs  -- the redesign quarantine in one place (_6.0 section 9): Entries + Count (53 test methods [Ignore("redesign: ...; <block>")], never fixed) and RedesignQuarantineTests (the list = the attributes, every reason names its block, Count = the skipped methods)
-        - StaticStateGuardTests.cs  -- the source scan of the runtime for mutable statics (fields, auto-property setters, events, empty static collections): each reset by StaticState or allow-listed with why (the list only shrinks); not vacuous; planted samples
-        - StaticStateResetTests.cs  -- StaticState.ResetAll owner by owner (palettes, selection and its listeners, zoom, theme mode / marks / listeners, the attitude sensor's users, the voice phrase, warn-once flags), between a snapshot and a restore of every listed static
-        - TaxonomyRowIdentityTests.cs  -- NextFree never repeats a key; CountReferences per table; real "+ Add" / trash clicks give unused keys; real typing in the Category, Badge and Keyword
-        - ConfigUndoGroupingTests.cs  -- the slider drag runs inside one editor tick (PaintNow between its events)
+        - PaintingStory.cs  -- fixture: The Painting's story as a composed block (a test kind with an Elements Page in a fresh BlockRegistry), its 7 Page rows from the shipped header / text / gallery + a second composed block
+        - PlayModeEntryRuleTests.cs  -- no test outside Live/ enters Play Mode, and every fixture in Live/ does (the Live assembly by its name)
         - PoiEditorWindowHost.cs  -- only THIS host's paint reaches the static rect probes (a leftover host or another POI Editor paints nothing into them); Close fails the test that left a host open; Resize(width) / Width / RootScreen: lay the window out at another width (the OS clamps the host to the screen) ReplaceText types a
         - PoiEditorWindowHostTests.cs  -- The typing harness under a focus theft on a known editor tick
-        - HierarchyDesignAuthoringTests.cs  -- Hierarchy Levels: guide-contract (ASCII, app-agnostic, every column group named), a forbidden-terms scan over every hierarchy + labels help/guide
-        - HierarchyPriorityAndPickerTests.cs  -- a new POI's default level by Priority (HighestPriorityLevelKey, keyed rows counted like the runtime), NextLowestPriority, FillUnsetLevelPriorities
-        - HierarchyTableClickTests.cs  -- proves the IndentedRect fix (TableRowScope) and that a switched-off Pulse stays read-only; a real click on a row's trash while a POI uses the level
-        - MarkerLabelStyleWindowTests.cs  -- on a real POIEditorToolWindow: fixed title + single instance, override-off rows show/follow the wall default, a real click on the override seeds from
-        - OrientationEditorRoundTripTests.cs  -- OrientationSettings JSON round-trip, no-block defaults, editor foldout field-existence, deleted-field absence checks, test-guide contract
-        - EffectsAuthoringTests.cs  -- Effects authoring: editor dropdown strings vs MarkerHierarchyResolver, JSON round trip and undo/redo of EVERY effect field (walked by reflection)
-        - EffectsUsageAndPreviewLayoutTests.cs  -- pure Effects logic: per-effect switches (FilterEnabled), usage and per-level lines, dropdown filtering, preview cell list and placement
-        - MarkerDesignAuthoringTests.cs  -- Marker/Badge/Outline authoring: every editor-offered option (Outline Color, Background shape) parses at runtime (the free_colors bug regression)
-        - MarkerDomainsHelpTextTests.cs  -- 
-        - LiveSyncFieldMatrixTests.cs  -- the card is live: nine card rows (card_settings.* and pois[].card) read the wall's card settings and the POI's card off the running wall through a
-        - MarkerVisualResolverTests.cs  -- pct fallback, fallback-badge colour, same-hue shading, no badge without a status
-        - POIEditorPopupEditTests.cs, PoiReferencePopupTests.cs, TaxonomyTableClickTests.cs, DomainTestFoldoutTests.cs  -- a stale per-POI key survives the real OnGUI; a real click at the left edge of a Category/Badge label/Outline label cell starts editing
-        - MarkerVisualSettingsTests.cs  -- MarkerVisualSettings.Resolve: label_gap_ratio/label_font_size_ratio read-through and clamp
-        - LabelsAndFontsAuthoringTests.cs  -- and the popups offer it; PrepareRigVisuals resolves the wall font library; the label slider limits are the exact limits the runtime clamps to
-        - ShippedTextGlyphTests.cs  -- Both marker fonts are Static and hold every character of the framework / app string tables and the wall's config.json (walked by reflection) plus the
-        - DemoGridExclusivityTests.cs  -- MakeThisTheOnlyActiveDemoView: each of the five demo views turned on leaves only itself on; an unrelated edit touches none
-        - DevPreviewCameraDollyTests.cs  -- pure zoom/pan math: scroll/WASD accumulation, clamp ranges, Reset, SetOffsets absolute-set
-        - DevCameraInputTests.cs  -- DevCameraInput baseline (returns exactly None with nothing pressed); the gated/per-key branches need real OS input, covered live instead
-        - MarkerTaxonomyReferenceValidationTests.cs  -- ValidateMarkerTaxonomyReferences: stale category/badge/status-level/custom-symbol references, empty-taxonomy no-op case
-        - DevFeatureBuildGuardTests.cs  -- the dev-only switch build guard: reported in development builds with the how-to text, ignored in release builds
-        - LivePlayModeConfigTests.cs  -- live Play Mode config: dispatcher rules (first push, unchanged, one domain, new wall, private copy); the Effects, Orientation and Marker appliers
-        - OrientationEditModePreviewTests.cs  -- Scene-Mode orientation preview: non-destructive guarantee, on/off cycle byte-identical, CapturePositions guard, wall_fixed Edit/Play-Mode agreement
-        - DefaultCategoryStylesTests.cs, DefaultBadgeCategoriesTests.cs, DefaultOutlineLevelsTests.cs  -- seeding defaults
-        - POIEditorToolWriteBackTests.cs, POIEditorAddPoiTests.cs  -- editor data flow
-        - EditorDecisionTests.cs  -- EditorDecision: the one result mapping (Esc / X / unexpected = Cancel), the responder, don't-ask-again + reset; the gate / reload question builders'
-        - EditorPopupTests.cs  -- opens a floating draggable popup, a second (i) retargets it, Esc closes, no Close button on a working popup, real typing in a Details note is
-        - POIEditorTableLayoutTests.cs, POIEditorAddButtonRowRenderTests.cs, POIEditorCoordinateRowRenderTests.cs, POIEditorColorGroupRenderTests.cs, POIEditorVisualHierarchyTests.cs, POIEditorWindowChromeTests.cs  -- real IMGUI geometry measurement
-        - MarkerSymbolTexturePostprocessorTests.cs, PanelSettingsTests.cs, SafeAreaHelperTests.cs, ZoomControlViewEditModeTests.cs  -- assorted contracts
-        - UI/  -- UI Toolkit view tests, grouped by the Runtime/UI domain they test
-          - LookKitRulesTests.cs  -- Tier 0 of the Look Kit: the Fade ramp, the tile path (v6's parts and petals, inside its square, the squeeze about the centre line), the Wave (S handles), the Mosaic period, the Reveal (progress by the row's place, the tiles in order -- half of them half way --, both ways, Once, the overshoot, Reduce Motion), the Drift loop; the Tone (the prototype's gradient drawn as dark as the page, the grow, NeededAlpha / StrengthFor, Tone Spread's range), LineWords, PictureLuminance; the kit references nothing of the project and names no card type
-          - UiRenderTargetGuardTests.cs  -- _3.3 R15.2 on the source: Blocks/ + Components/ never name the sheet / host types, the screen PanelSettings or Screen.width / height; no UnityEngine.UI / TMPro in Screen/ Blocks/ Components/; no UIElements in World/; ONE allow-list with a reason per line (the four navigation blocks' NavController; a stale line fails); planted violations proven red by file and rule
-          - Cards/  -- 
-            - ElementPoolTests.cs  -- ElementPool: rows made once per place, reused after ReleaseAll, only the shown ones released
-            - NavElementRegistryTests.cs  -- NavElementRegistry's refusals (null / blank / "none" / a second key / an unbuilt slot / no factory) and an app's own element registered; NavStripRule's offsets; SwipeGrabRule (no move claimed by both axes)
-            - BlockFullViewTests.cs  -- The full view on a real sheet with The Lamp: a second pooled view through its own scope while the card's stays bound, the page-leave order
-            - PageChromeSheetTests.cs  -- The Page Chrome on a REAL sheet (The Lamp, The Painting), no panel: the Back arrow's tooltip in EN + PT, the foot's neighbours and its end cards, no foot for a page alone, the wall's two switches, a story's own override for its page only, the story's trail point > section (its name left out) while a neighbour without a title is named
-            - FullViewSiblingsSheetTests.cs  -- The full view among its siblings on a REAL sheet with The Lamp, no panel: a Media block opens as one page of 14 at its own place
-            - CardFullViewOpenerTests.cs  -- CardFullViewOpener on a REAL sheet with The Lamp, no panel -- the edges the sheet-level full view tests do not reach: a same-point rebind that
-            - FloatingSlotTests.cs  -- The floating slot on a REAL sheet with The Lamp's card: its layer order (sheet, scrim, row, menu layer, full view), the Floating Button per wall pick
-          - Navigation/SearchUiRulesTests.cs  -- panels, view start, result set + relax, facets + tray (+ Keyword Field filter groups), list, card, bar, voice, minimap layout + view, the demo layout
-          - Search/RecentSearchesManagerTests.cs, SuggestedSearchesManagerTests.cs, VoiceStateMachineTests.cs, VoiceActivityIndicatorViewTests.cs
-          - Shared/UIAccessibilityTests.cs
-          - Theme/  -- the theme pipeline's tests: generated USS up to date, every token defined, contrast per mode, mode order
-            - ThemeUssStaleTests.cs  -- the committed Theme.default.uss equals what ThemeUssGenerator makes of the committed asset NOW (first differing line in the message); a changed asset
-            - ThemeTokenGuardTests.cs  -- every var() name the card's (framework + app), search's and zoom's sheets use is defined by the theme or by that screen's own sheets
-            - ThemeContrastTests.cs  -- ThemeContrastAudit: every text >= 7:1 on every ground, marks / family fills >= 4.5:1, ink on fill >= 7:1, body APCA >= 75, per mode and per accent
-            - ThemeModeRuleTests.cs  -- ThemeModeRule's order and unknown modes; the resolver's px lengths (the rim band per mode)
-        - MarkerAssets/  [EMPTY SCAFFOLD]  -- fixtures for marker asset tests
-      - Runtime/  -- PlayMode suite: anything needing a scene, a camera, coroutines or Destroy
+        - RedesignQuarantine.cs  -- the redesign quarantine in one place (_6.0 section 9): Entries + Count (53 test methods [Ignore("redesign: ...; <block>")], never fixed) and RedesignQuarantineTests (the list = the attributes, every reason names its block, Count = the skipped methods)
+        - ReferenceCardTests.cs  -- The golden card stays whole, on the SHIPPED config through the real registry and builder: every registered kind on the Ribeira Palace save ReferenceCard.KeptOffTheGoldenCard (a stale line fails), no kind + look twice, every block drawn (none skipped); BlockOf per kind, a look among several, a missing kind named; the Show After Reading case; the second and edge cards are what their names say
+        - ShippedWall.cs  -- The shipped LivingRoom config with the card's navigation at the framework default, for EditMode tests that measure the framework's navigation rows
+        - StaticStateGuardTests.cs  -- the source scan of the runtime (FrameworkPaths.RuntimeRoots + each wall's Scripts/) for mutable statics (fields, auto-property setters, events, empty static collections): each reset by StaticState or allow-listed with why (the list only shrinks); not vacuous; planted samples
+        - StaticStateResetTests.cs  -- StaticState.ResetAll owner by owner (palettes, selection and its listeners, zoom, theme mode / marks / listeners, the attitude sensor's users, the voice phrase, warn-once flags), between a snapshot and a restore of every listed static
+        - TestDialogGuard.cs  -- SetUpFixture OUTSIDE any namespace (so it covers both test namespaces): EditorDecision answers Cancel and notice popups stay off for the whole run, and the visitor's saved state is the run's own store (IsolatedVisitorState)
+        - TestEvidenceRuleTests.cs  -- test renders never land inside Assets/; the ignore rules stay in place
+        - TestRunBoundary.cs  -- The run's ONE assembly-level hook ([assembly: PrebuildSetup / PostBuildCleanup], collected for every run from this assembly, one of each allowed)
+        - TestRunRecorderHooks.cs  -- The Editor half of TestRunRecorder ([InitializeOnLoad]): focusChanged (with the Editor log offset), windowFocusChanged (with the managed caller); after EVERY run (switch or not) writes TestEvidence/Harness/fixture_times.csv through FixtureTimes
+        - TestRunReport.cs  -- Pure: the recorder's log -> the LAST run's focus gains, each in its test and phase
+        - TestRunReportTests.cs  -- The report on a recorded-format log (last run only, phases, between, context window, no RunStart = a sentence), the switch gates the file and a line
+        - TextChecks.cs  -- PUBLIC helpers: EditorTextChecks.AssertAscii (labels / help / where-notes; proven to fail on an accent) and VisitorTextChecks.AssertValid / Problem
+        - TextChecksTests.cs  -- AssertAscii / AssertValid on real and broken strings; EveryVisitorText_OfTheShippedLivingRoomCards_IsValid_InBothConfigCopies walks both config.json
+        - UiRenderTargetGuardTests.cs  -- _3.3 R15.2 on the source: the card's Blocks/ + Elements/ never name the sheet / host types, the screen PanelSettings or Screen.width / height; no UnityEngine.UI / TMPro in any Runtime/**/Screen/, Blocks/ or Elements/; no UIElements in any Runtime/**/World/; ONE allow-list with a reason per line (a stale line fails); planted violations proven red by file and rule
+        - VisitorStateIsolationTests.cs  -- the run keeps the visitor's state in its own store; the source names PlayerPrefs only in the store and its own test (a scan proven on planted lines)
+      - PlayMode/  -- assembly TileStories.Tests.Runtime: the shared PlayMode fixtures (TestPaths, TestEvidence, FixedFrameForTheRun, ReferenceCard)
         - TileStories.Tests.asmdef  -- refs TileStories, nunit, UnityEngine.UI
-        - MarkerGalleryTests.cs, ClusterGalleryTests.cs, DisplacementGalleryTests.cs, OrientationGalleryTests.cs  -- Phase A gallery assertions, driven by the same definition lists as the harnesses
-        - MarkerOverlapResolverTests.cs  -- the marker billboard rotation contract
-        - MarkerViewRuntimeTests.cs, MarkerRevealEffectTests.cs, MarkerIconLibraryRuntimeTests.cs  -- marker visuals at runtime
-        - MarkerConfigDrivesMarkerTests.cs  -- real WallSession + real prefab + the real shipped LivingRoom config's 4 dev marker-design fixtures: no status (no ring/badge), no badge category
-        - OutlinePreviewRenderTests.cs  -- P5. Real WallSession + real prefab + real shipped config: the outline demo grid's cell count/naming
-        - MarkerEffectConfigTests.cs  -- every effect config value drives a real marker: each effect uses its OWN block (no leaking), parameters vs the spec formula each frame, all 24 ripple
-        - EffectsPreviewSpawnerTests.cs  -- the effects preview grid through the real WallSession.SpawnPOIs: off = nothing, quick/combo/level rows with the right effects/size/labels
-        - EffectsPreviewRenderTests.cs  -- render-level proof of the focus grid: real camera renders to a portrait texture with a wall 50 cm in front of the main camera; every cell drawn, main
-        - LODControllerEvaluateTests.cs, ClusterPipelineIntegrationTests.cs, ClusterReconcilePlayModeTests.cs  -- the real LOD pipeline end to end
-        - LodRealPipelineTests.cs  -- Band Source decides the band, LOD off live restores everything, selection dim survives a hide; the LOD demo field
-        - LodWallSceneTests.cs  -- Loads the REAL LivingRoomScene
-        - DisplacementLabelTests.cs  -- label displacement against real transforms
-        - DisplacementDemoFixture.cs  -- 
-        - DisplacementDemoTests.cs  -- Markers per Group, Spread, Distance, Show labels, Reference copies (a copy never moves), Run LOD, the LOD demo field wins
-        - DisplacementSettingsRealMarkerTests.cs  -- hidden markers never take part
-        - ARZoomRoutingTests.cs, ARZoomCameraFovTests.cs  -- zoom routing and real FOV change
-        - LivingRoomConfigIntegrationTests.cs  -- editor to StreamingAssets to runtime config contract
-        - OrientationWallSessionIntegrationTests.cs  -- real WallSession.SpawnPOIs orientation wiring + hierarchy override + real-marker occlusion check
-        - OrientationLiveUpdateTests.cs  -- live orientation changes on a RUNNING wall: real rotations of real markers and a real cluster after real frames
-        - OrientationClusterIntegrationTests.cs  -- real LODController cluster spawn path gets MarkerBillboard.Configure; cluster rotation changes when camera rotates
-        - SearchSceneFixture.cs  -- Shared set-up: the REAL LivingRoomScene, a fresh visitor-state store per test (IsolatedVisitorState) taken before the load, LOD off and the card's navigation and container at the framework default (the wall's kept in ShippedNavigation / ShippedContainer); BlocksWaitingToBeRead (Show After Reading slots hidden on that fresh state)
+        - BackgroundSafeInput.cs  -- Test helper: a copy of InputSystem.settings that keeps real devices working whichever application has the focus
+        - CardTestInput.cs  -- Settle (wait out the sheet transition), blended text contrast, EffectiveBackground (composited), GroundOver (see-through layers over a backdrop in LINEAR light), IsShown, BackgroundPictureName; Wheel (6C); DragFrom; the floating chrome: PastTheHero / ReadPastTheHero, ReachableStack (where a finger lands), IntoReach / TapInReach (the one way to put a finger on the stack: to the reach's middle, still), VisibleStack (the reach below the chrome band: where a block is SEEN bare), UntilStill (wait for the stack's rest, not seconds), HoldSectionsStill (every open section's Drift clock and the Locate Button's float frozen before a render; the Reveal follows the place), UnderTheTopShade
+        - FixedFrameForTheRun.cs  -- the SetUpFixture (no namespace) that lays out every test of the assembly in the 390 x 844 frame
+        - IsolatedVisitorState.cs  -- PUBLIC: while it lives DeviceStateStore.Current is a memory store of its own (never the developer's PlayerPrefs); each test assembly's SetUpFixture holds one for the run, SearchSceneFixture a fresh one per test
         - LayoutStruggleGuard.cs  -- PUBLIC: turns UI Toolkit's "Layout update is struggling" error into a failure of the test whose scene logged it -- Begin(scene) before the load
         - LayoutStruggleGuardTests.cs  -- The guard alone, no scene, Unity's own line: heard in each phase -> named; other errors, a line that only mentions the words, one after Finish, one
-        - PoiCardSheetDragSceneTests.cs  -- SheetDrag on the REAL LivingRoomScene with The Lamp, real touch events and the drag's own Clock: the height IS the finger's travel while held
-        - SearchSceneTests.cs  -- selection x filter, every setting pushed live, minimap, voice, recent -> suggestion, contrast + tap targets
-        - SearchDemoTests.cs  -- on the running index and through the UI, each demo control ([CoversField] search_demo.*), filters on the demo (category chip, Material field chip)
-        - SearchSettingsFieldTests.cs  -- CoversFieldAttribute, and CoverageGuard_EveryFieldHasARealTest (reflection: a field no test names fails)
-        - CardTestInput.cs  -- Settle (wait out the sheet transition), blended text contrast, EffectiveBackground (composited), GroundOver (see-through layers over a backdrop in LINEAR light), IsShown, BackgroundPictureName; Wheel (6C); DragFrom; the floating chrome: PastTheHero / ReadPastTheHero, ReachableStack (where a finger lands), IntoReach / TapInReach (the one way to put a finger on the stack: to the reach's middle, still), VisibleStack (the reach below the chrome band: where a block is SEEN bare), UntilStill (wait for the stack's rest, not seconds), HoldSectionsStill (every open section's Drift clock and the Locate Button's float frozen before a render; the Reveal follows the place), UnderTheTopShade
-        - CardGalleryChecks.cs  -- The generic Phase A checks of one block entry as PUBLIC helpers
-        - CardGalleryTests.Expandable.cs  -- Phase A: EVERY framework kind (BuiltInBlocks into a fresh registry, never a hand list) through AssertCompactAndExpanded; a kind with no gallery entry
-        - ThemePipelineTests.cs  -- The theme end to end on the REAL LivingRoomScene: every UIDocument marked ts-app / default / dark on a panel whose theme is TileStoriesTheme; every
-        - ThemeFrameSceneTests.cs  -- the block frame on the REAL card (every scroll slot framed and opaque, the bar / footer not; emphasis quiet / featured live) and the render half of
-        - SectionSheetSceneTests.cs  -- Phase B on the real scene: The Lamp's blocks one sheet per run of a family (interleaved: a family that comes back opens a new sheet), the frame's
-        - CardLightSceneTests.cs  -- Phase B of the moving light on the REAL scene (injected clock, pixels): glass layers + theme colours + a real tap on Dark, the gating; glass drifts / stands still under Reduce Motion; one rim light following real finger strokes; light vs dark sweep; TestEvidence/Light/ frame sequences
-        - PoiCardThemeSceneTests.cs  -- real taps Aa -> Dark: every UIDocument root re-classed, the same views, scroll and stop kept, the pick remembered over Default Mode; Default Mode live
-        - ThemeTypeTests.cs  -- The faces end to end on the REAL LivingRoomScene: every shown text of every UIDocument (card at Full, search, zoom) draws the body face, exactly the display roles the display face, and each hero word's halo copy the halo twin of its word's face (the theme's --ts-font-*-halo)
-        - TypefaceMeasureTests.cs  -- Measuring instrument of a TYPE change, gated by TestEvidence/Typeface/MEASURING (its word = the phase, before / after): the P4.1 gallery renders + a
-        - HeroMeasureSceneTests.cs  -- Measuring instrument of the header / hero, gated by TestEvidence/Hero/MEASURING (LookMeasure): The Lamp and The Painting x EN / PT on the default navigation:
-        - PoiCardHeroSceneTests.cs  -- Phase B on the REAL scene: the whole hero in view at Half with the card's; at rest at Half and Full (motion on) the words, Listen included, whole and >= 4.5:1 against the picture round their letters on every hero, EN / PT, light / dark; Words On Picture: the tone drawn at the worked-out strength, ~0 at the far side at Full, each look, a dark hero less tone than a light one (the night fixture none), the two-layer halo (a back label under every word; measured round the title on the render), the tone rising with the words on a scroll with no cut edge, Tone Spread (less darkens less, every word still reads); a scroll fades them as HeroMotionRule says (TestEvidence/Premium/P3b/, P3c/)
-        - PoiCardChromeMarksSceneTests.cs  -- Phase B of the premium chrome on the REAL scene: the X and settings marks >= 7:1 on the real render (ThemePixelSet.RingContrast) over every hero picture of the wall, light / dark, at Peek / Half / Full and after the hero (TestEvidence/Premium/P1/); after the hero the chrome row on ONE dense band (Fade: read from its own stops, a short fade under the row) (no block text through it, the title bare and at 7:1; TestEvidence/Premium/P2/)
-        - PoiCardFullHeightSceneTests.cs  -- Phase B: Full Height To The Top vs Leave A Camera Strip on the real sheet (_3.3 S4a)
-        - PoiCardNavBarSceneTests.cs  -- Phase B on the real scene (the Ribeira Palace): the default bar (bottom, floating, Solid, Raised, Filled, the disc in its group's colour, over the hero, the hero's words clear of it); a real tap jumps and the bump slides with an overshoot, then follows real touch strokes; one case per option value; Raised at Top hangs down; the labels at 7:1 on the render on every fill, Bottom and Top, over the hero and after it, light and dark; a merged group, the bar off; Sticky Action Shown on the golden card: the sticky action back (hero, one row with Listen, words whole, EN / PT; the pinned footer in the Show On Wall words) and a real tap shows the point on the wall; real strokes to each group in turn after a live re-host; the bar's clear room is the card's; Raised is one bell on the render, Bottom / Top, light / dark; Raised Depth -1 / 0 / +1 on the render (bell, flat edge, cradle; the disc never moves), Bottom / Top; Icon Colour on the render: every icon >= 4.5:1 on every fill, each chosen disc in its group's colour with its icon >= 4.5:1, light / dark (TestEvidence/Premium/P2/, P3/, P3b/, P3c/); the labels' ratios written fresh per case, chosen / unchosen marked (labels_ratios_<position>_<mode>.txt)
-        - PoiCardLocateFabSceneTests.cs  -- Phase B of the Locate Button on the real scene: the default Pin + Label (the pin 1 x the chosen disc, 12 over the bar's highest point at the bottom right) in its own layer right after the sheet, never on the bar's items (every group chosen); the hero's words of The Lamp and The Painting exactly where they stand with the button off, the chip clear of their ink; a real tap on the pin or the chip at Half / Full = Peek with the point selected, closing the card takes it away; a real drag folds the label, a new point shows it; Float on its clock, still with Float off / Reduce Motion; Size 0.6 / 2 x Pin / Glass, the float inside its target at rest and at its top; every Style x Colour rendered light / dark, the rim >= 4.5:1 on bare paper, the label >= 7:1; on every hero picture (4) light / dark, Half / Full the halo's edge or the disc >= 3:1 on every ray, no halo on the paper; at Top over the foot; Hide While Scrolling with real strokes (TestEvidence/Premium/P3e/)
-        - PoiCardBrightPageSceneTests.cs  -- A bright page on the real scene (the Ribeira Palace at Full): every text at the developer's spot reaches its own ink on the render (body <= 50 in light) and >= 7:1, drawn from the tight atlas; the ground past Tint Depth = the paper (+-2) for every Start x Colour, light / dark, where the world behind differs; past the hero no hero word nor halo copy in view, the copies in their halo twins (TestEvidence/Premium/P3e/)
-        - PoiCardSectionsSceneTests.cs  -- Phase B of the OPEN sections on the real scene (the Ribeira Palace): one section per bar group with its tiles, eyebrow and open blocks; one case per option value (rendered light / dark, Starts and Dividers at Half too); Start x Colour on the render; the Reveal with REAL strokes (none under the bar, about half the tiles half way, all a third up; back down: out under Every Pass, whole under Once; Reduce Motion whole throughout), Drift; Tint Depth on the render (a band under the Start, the paper at the depth, TestEvidence/Premium/P3d/); a group's Section Style; eyebrow and body text >= 7:1 on the render over every Start at Intensity max (TestEvidence/Premium/P3/); a real tap on each bar group lands its section's Start right under the Top Band's foot, Fade and Glass (TestEvidence/Premium/P3b/)
-        - ThemePixelSetTests.cs  -- [Explicit] measuring instrument for a change that must move no pixel: 8 gallery renders (CardNavGalleryScene: 6 block looks, the full view, the mini-player) + The Lamp at Half / Full; ThemePixelSet also holds GrabStill, ScreenRectOf, RingContrast (ink against the ring 2-3 px round its strokes, as drawn: the hero's words, the chrome marks) and SeenOverBackdrops (RingContrast of given inks over a black and a white camera behind the card: what a background-colour walk cannot see)
         - ReferenceCard.cs  -- PUBLIC: the card fixtures in one place (00-process "Real fixtures, one home"): Golden (the Ribeira Palace: every registered kind at its default look, real content), BlockOf(kind[, look]) read from the shipped config, LookOf, SecondCard (The Lamp), Edge.* (VideoLoopHero, TurntableHero, NoHeader, AudioOnly, NoCard, EmptyPoint), KeptOffTheGoldenCard (each kind with its reason)
+        - SearchSceneFixture.cs  -- Shared set-up: the REAL LivingRoomScene, a fresh visitor-state store per test (IsolatedVisitorState) taken before the load, LOD off and the card's navigation and container at the framework default (the wall's kept in ShippedNavigation / ShippedContainer); BlocksWaitingToBeRead (Show After Reading slots hidden on that fresh state)
         - TestEvidence.cs  -- PUBLIC: Root (TileStories/TestEvidence, next to Assets/) and PathFor(domain, fileName) (creates TestEvidence/<domain>/): the ONE place every test
+        - TestEvidenceTests.cs  -- the evidence-path helper: a domain's render lands in TestEvidence/<domain>/
         - TestPaths.cs  -- PUBLIC: the tests' table of asset paths beside FrameworkPaths: the tests' folders and the wall they stand on (LivingRoom: config, StreamingAssets copy, scene, card media)
-        - IsolatedVisitorState.cs  -- PUBLIC: while it lives DeviceStateStore.Current is a memory store of its own (never the developer's PlayerPrefs); each test assembly's SetUpFixture holds one for the run, SearchSceneFixture a fresh one per test
         - TestRunRecorder.cs  -- DEV tool, OFF by default (EditorPrefs switch, menu TileStories > Dev > Record Test Runs): Write appends one event line (time, kind, detail) to
-        - TestEvidenceTests.cs  -- 
-        - PoiCardLiveUpdateTests.cs  -- On the REAL LivingRoomScene, through WallSession.ApplyCardSettings (what LivePlayModeCardApplier hands over): a push refits the golden card's hero words once its view is on the panel, no text measured off one; an edited heading shows on the open
-        - PoiCardNavSceneTests.cs  -- Phase B of the NavController on the REAL LivingRoomScene, The Lamp: a jump from peek raises to Full first and lands a late family's first slot top at
-        - PoiCardNavSceneTests.OpenBlockAndBack.cs  -- Phase B, real input: a real Escape with the search field focused changes nothing in the search
-        - PoiCardChromeSceneTests.cs  -- Phase B of CardChromeRule on the REAL LivingRoomScene with the default settings and real input: nothing of the bottom area at Peek (after reading past the hero at Full), Reduce Motion leaves no slide on it
-        - PoiCardPaintingSceneTests.cs  -- Phase B of the demo point under the WALL's own navigation (ShippedNavigation pushed back): The Painting's 11 blocks in the builder's order in EN and
-        - PoiCardExpandableSceneTests.cs  -- Phase B on LivingRoomScene with real taps and the real owners: The Lamp all Expandable holds no media until a row opens; audio, video, preview and AR
-        - PoiCardLayoutSceneTests.cs  -- Phase B of the layouts on LivingRoomScene with real taps / drags / Escape and the real owners: accordion
-        - PoiCardFullViewSiblingsSceneTests.cs  -- Phase B of the sibling swipe on LivingRoomScene with real touches, Escape and the real owners: VIDEO
-        - PoiCardPagesSceneTests.cs  -- Phase B of the pages layout on LivingRoomScene with real touches and the real owners: a vertical drag scrolls and never turns, a sideways one turns
-        - PoiCardShowAfterReadingSceneTests.cs  -- Show After Reading in scroll, tabs and pages on The Lamp (block_44, fresh state): the end of one short section (Listen) is not the card; every
-        - PoiCardNavSceneTests.Hotspot.cs  -- Phase B of the hotspot Opens Block: a real tap on a numbered pin and on a loupe jumps (+-1 px, one nav_jump), a pin without one opens its popup, a
-        - CardGalleryTests.cs  -- 
-        - CardStoryGalleryTests.cs  -- Phase A of the story on the gallery card: every text element x every option x light / dark on its page (real tap), fit and >= 7:1 on the render (motion settled first); the preview's cap, fade, Open Row and no slot heading; the three emphases as frame sequences; Custom preview; reuse
-        - CardStoryMediaGalleryTests.cs  -- Phase A of the story's media and motion on the gallery card: every media element x width x frame x mode on its page (proportion, shape, bleed, >= 7:1 words); real taps (picture -> viewer -> Back to the page at its scroll, the pair, video in place / player through the one owner) and swipes (carousel h / v); frame sequences of a reveal, a parallax scroll, a slow zoom, the preview's entry; Reduce Motion = identical frames
-        - CardSettingsGalleryTests.cs  -- Phase A of the visitor's settings: the sliders mark in its 36 pt glass disc at the bar's right, level with the X, finger-sized, >= 7:1 on its glass as seen on the render over a black and a white camera (light / dark); real taps pick a language (2 and 3 languages); the title between the marks
-        - CardTrackGalleryTests.cs  -- Phase A of the swipe tracks: the horizontal timeline and the related carousel never show a card cut in half at rest or at the end of the swipe, the
-        - PoiCardLanguageSceneTests.cs  -- Phase B on the REAL LivingRoomScene: a real tap on the chip shows The Lamp's card in Portuguese in place (stop and scroll kept) and back, the pick
-        - CardAudioGalleryTests.cs  -- Every audio_guide entry (both looks x short / long / no captions / no speed / unavailable) through the generic checks + real taps: play / pause, a
-        - PoiCardTapZoomTests.cs  -- a real two-finger pinch on empty space still zooms the camera, on the card never (nor a double tap); a real pinch on The Lamp's zoom_image enlarges
-        - PoiCardSceneTests.cs  -- The Lamp opens at peek with its authored header, real drags to half (<= 40%) and full, X / swipe-down / empty-tap close, card and marker taps do not
-        - PoiCardAudioSceneTests.cs  -- Phase B on the REAL LivingRoomScene with the silent-device fixture: real taps play / pause the Lamp's audio blocks, the caption line follows the
-        - CardVideoGalleryTests.cs  -- Phase A with REAL taps and render pixels: the poster until the first frame then the frames, pause / resume / a bar press, captions, a missing clip
-        - PoiCardVideoSceneTests.cs  -- Phase B on the real Lamp (a stand-in video device): the inline video from the wall's folder with its real poster and captions, the audio guide and
-        - PoiCardRealVideoTests.cs  -- The REAL VideoPlayer decoding the real castle clip into the card's texture (waits for CONDITIONS frame by frame, never for time): frames drawn, a
-        - CardPreviewStageTests.cs  -- The REAL CardPreviewStage, standalone (no PoiCardHost wiring yet): the Framework's own default:azulejo_arch loads and renders non-empty pixels, a
-        - PoiCardPreviewWiringTests.cs  -- PoiCardHost owns one CardPreviewService over the real stage; opening/closing the real Lamp three times leaves no leftover preview GameObjects
-        - ModelTurntableGalleryTests.cs  -- Phase A, the real stage behind the gallery card: the default model renders, a real one-finger drag rotates it
-        - PoiCardModel3DSceneTests.cs  -- Phase B on the real Lamp: its two real model_3d blocks (default:azulejo_arch and the LivingRoom-only room scan), the takeover, Lamp - Religious's header turntable (a real drag; auto-spin only above Peek; still under Reduce Motion, turning without)
-        - PoiCardPlaceInArSceneTests.cs  -- Phase B on the real LivingRoom wall (MockLocalizationProvider): a real tap places The Lamp's block_62 arch, the world pose equals ArPlacementRule
-        - PanoramaGalleryTests.cs  -- Phase A of panorama_360 on the real stage behind the gallery card: a real drag turns the DRAWN view the way the finger pulls, a real Ctrl + wheel
-        - PoiCardPanoramaSceneTests.cs  -- Phase B on the real Lamp: block_60 (drag, inline) and block_61 (gyro, Start Heading 90, takeover) on default:tiled_room_360 -- a real drag turns the
-        - PreviewPixels.cs  -- Test helper: what a preview's RenderTexture really drew (DrawnBounds by alpha, At, Average) and AssertDrawnInsideWithMargin (5 % of the shorter side).
-        - BackgroundSafeInput.cs  -- Test helper: a copy of InputSystem.settings that keeps real devices working whichever application has the focus
-        - PoiCardRealAudioTests.cs  -- The REAL AudioSource + the real ~200s PT clip (castelo_s_jorge_guide_pt.mp3): real taps play / pause / seek / change speed, closing the card with
-        - PoiCardPortugueseTests.cs  -- The Lamp's PT render read item by item: every non-ASCII glyph its PT card content uses (c-cedilla, a / e / i / o / u with accents, A with an accent)
-        - PoiCardPageChromeSceneTests.cs  -- Phase A + B of the Page Chrome on the REAL scene: the top bar on one line for a short, a long and a very long title (EN + PT, light + dark: the middle part cut first, the name last and bold, >= 7:1, a 44 pt Back); a real tap on Back returns at the same scroll; real taps on Previous / Next; a full-bleed picture's left and right PIXELS at the phone's edges with the text at its 16 pt gutter; the gallery's page wears the same chrome; The Painting's story video plays in place and its full-screen button opens the card's player on the same playback, Back returns to the page (TestEvidence/Card/PageChrome/)
-        - PoiCardStorySceneTests.cs  -- Phase B on the REAL scene: The Painting's story preview (hero picture edge to edge, eyebrow + title + lede, no slot heading) capped with its Open Row in EN / PT, light / dark; a real tap opens the page (17 rows drawn, pictures loaded, captions in the card's language), sibling chips turn, Back returns; Tap Nothing (only the Open Row opens) and Block Entry None (simply there); real carousel swipes; the gated motion cost (TestEvidence/Story/MEASURING)
-      - EditMode/  [EMPTY SCAFFOLD]  -- legacy folder, superseded by Tests/Editor
   - StreamingAssets/
     - LivingRoom/
       - config.json  -- runtime-readable copy; written by the editor's Copy to StreamingAssets

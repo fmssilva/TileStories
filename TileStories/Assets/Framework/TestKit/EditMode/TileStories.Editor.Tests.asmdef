@@ -1,0 +1,26 @@
+{
+    "name": "TileStories.Editor.Tests",
+    "rootNamespace": "TileStories.Editor.Tests",
+    "references": [
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "TileStories.Editor",
+        "TileStories.Tests.Runtime",
+        "TileStories",
+        "TileStories.LookKit",
+        "Unity.TextMeshPro",
+        "Unity.InputSystem",
+        "TileStories.Services",
+        "TileStories.DevTools"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

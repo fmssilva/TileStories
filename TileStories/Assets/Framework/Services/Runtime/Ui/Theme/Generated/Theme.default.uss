@@ -1,0 +1,567 @@
+/* GENERATED from Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset by ThemeUssGenerator -- do not edit by hand: change the asset and
+   press Regenerate USS in its Inspector (ThemeUssStaleTests fails while this file is stale).
+   The theme's T1 / T2 tokens (_3.3 R12.2) on the app root ThemeController marks; every screen inherits them. */
+
+.ts-app.ts-theme-default.ts-mode-light {
+    /* Surfaces (_3.3 P4.4b, measured: ThemeContrastTests) */
+    --ts-bg: rgb(244, 240, 232);
+    /* A block: the opaque surface inside its rim (R12.5) */
+    --ts-surface: rgb(255, 255, 255);
+    /* Buttons, chips and wells on a block */
+    --ts-surface-2: rgb(244, 240, 232);
+    /* The scrim under a menu over the card (_3.2 step 8). The project renders in LINEAR colour, so an alpha blends in linear
+       light: 0.5 left the card's text behind at 181 of 247 (measured), still competing with the menu; 0.7 recedes it to a
+       frame (about 144) */
+    --ts-scrim: rgba(0, 0, 0, 0.7);
+    /* The dark of the hero: the colour of Words On Picture's tone and scrim (their strength is the picture's own, worked out
+       per hero), the ground of a Clear Navigation Bar at Top over the hero, and the ink of the bar's disc there. The alpha is
+       that ground's: the project blends in LINEAR light, so it is chosen against the WORST pixel any picture can have, pure
+       white -- at 0.94 the ground stays at luminance 0.062 and the white words keep 7:1 over any picture (ThemeContrastTests).
+       The same in both modes: the hero is a picture */
+    --ts-scrim-hero: rgba(10, 8, 6, 0.94);
+    /* The hero's title, line and outline button over the scrim */
+    --ts-on-scrim: rgb(255, 255, 255);
+    /* The hero's eyebrow over the scrim (a warm white) */
+    --ts-on-scrim-2: rgb(241, 233, 218);
+    /* The ground of the hero's focal action (its thin outline button): a dark see-through fill over the picture */
+    --ts-hero-glow: rgba(10, 8, 6, 0.72);
+    /* The dark halo hugging every letter of the hero (its text-shadow): the picture right around a word is darkened, so the
+       word reads over a bright sky */
+    --ts-text-halo: rgba(0, 0, 0, 0.85);
+    /* The card's chrome ground: the grabber row, the bar, the top strip, the footer -- opaque, so their words never sit on the
+       glass */
+    --ts-bar: rgb(255, 255, 255);
+    /* The round buttons' ground on a see-through bar (X, settings, menu): a faint disc, no rim -- the solid mark carries the
+       button */
+    --ts-button-glass: rgba(20, 17, 13, 0.07);
+    /* The fade from the sheet top while the floating bars sit on the hero picture (tints top_shade.png): their white marks
+       read on any picture */
+    --ts-top-shade: rgba(0, 0, 0, 0.5);
+    /* The chrome discs after the hero (_3.3 S4 third round, v5): the X and settings on light glass (smoked in dark), the mark
+       in the card's ink */
+    --ts-chrome-glass: rgba(250, 248, 244, 0.72);
+    /* The band behind the chrome row after the hero (_3.3 S4 third round, v5: light glass, the title centred, a hairline at
+       its foot): DENSE, so no block text reads through it (no backdrop blur in UI Toolkit) and the marks and the title keep
+       7:1 over anything scrolling under it (PoiCardChromeMarksSceneTests) */
+    --ts-chrome-band: rgba(250, 248, 244, 0.94);
+    /* The fade band behind the chrome row after the hero (_3.3 S4 third round, v6 Top Band = Fade): the sheet's own colour,
+       opaque (the ramp card_top_fade.png carries the alpha: solid through the row, then fading to nothing, no edge) */
+    --ts-top-fade: rgb(244, 240, 232);
+    /* A Glass Navigation Bar once the hero is read (_3.3 S4 third round): v5's light glass in light mode; in dark, smoked
+       glass dense enough that its light words keep 7:1 over a bright picture scrolling under it -- no backdrop blur in UI
+       Toolkit (PoiCardNavBarSceneTests, measured on the render) */
+    --ts-navbar-glass: rgba(250, 248, 244, 0.72);
+    /* The chrome discs and a Glass Navigation Bar over the hero's picture: DARK glass, the same in both modes. No backdrop
+       blur in UI Toolkit, and the project blends in LINEAR light: a white mark keeps 7:1 over a white sky only on a ground of
+       luminance <= 0.10, measured on the render (PoiCardChromeMarksSceneTests) */
+    --ts-chrome-glass-hero: rgba(10, 8, 6, 0.92);
+    /* The light rim of a chrome disc over the hero (v5): it draws the disc's edge over a dark picture */
+    --ts-chrome-line-hero: rgba(255, 255, 255, 0.32);
+    /* The sheet's ground between the blocks (R11 tinted glass: light clear, dark smoked): tints card_glass.png, a vertical
+       alpha ramp, so the top is clearer; this alpha is the ramp's foot */
+    --ts-glass-ground: rgba(244, 240, 232, 0.62);
+    /* Text: solid ink only (D1: no alpha on text), every role >= 7:1 on every surface it sits on */
+    --ts-ink: rgb(20, 17, 13);
+    --ts-ink-2: rgb(61, 54, 45);
+    --ts-ink-3: rgb(79, 71, 60);
+    --ts-on-accent: rgb(255, 255, 255);
+    /* Accent: the heritage option of the accent knob (light cobalt, dark gold) */
+    --ts-accent: rgb(30, 58, 138);
+    --ts-accent-text: rgb(30, 58, 138);
+    /* The Open Row shine (R14.8): the brightest colour a light sweeping across the words gives them; >= 7:1 on every surface
+       like any text (D1) */
+    --ts-accent-shine: rgb(34, 70, 170);
+    --ts-accent-2: rgb(201, 162, 39);
+    /* Lines: a border that means something (>= 4.5:1 on the surfaces) */
+    --ts-line: rgb(111, 102, 90);
+    /* A decorative hairline inside a block (separators): never the only cue */
+    --ts-hair: rgb(217, 210, 198);
+    /* The block frame (R13.1, R12.5): the rim's outer line, measured against the sheet ground over the sunny-wall photo
+       (ThemeFrameSceneTests). Dark metal in light, light metal in dark: the line or the surface beside it clears 3:1 against
+       ANY ground -- light: the white surface up to ground luminance 0.30, this line (L 0.048) from 0.24; dark: the surface
+       from 0.13, this line (L 0.52) below it */
+    --ts-metal-edge: rgb(67, 60, 50);
+    /* The rim's inner band where the light falls (top, left) */
+    --ts-metal-hi: rgb(255, 255, 255);
+    /* The rim's band in shade (bottom, right): with the hi side a clear bevel the moving light reads on (_3.3 S4a) */
+    --ts-metal-lo: rgb(138, 130, 118);
+    /* The thin groove just inside the rim's band (_3.3 S4a): a second metal line against the surface, the brushed bands */
+    --ts-metal-groove: rgb(176, 168, 155);
+    /* A block's shadow (tints card_block_shadow.png). Light only: a shadow is invisible on a dark ground (R8 S7), dark gets
+       its depth from the surface tone */
+    --ts-elevation-1: rgba(20, 17, 13, 0.2);
+    /* A featured block's shadow */
+    --ts-elevation-2: rgba(20, 17, 13, 0.32);
+    /* Status ramp (the markers' outline levels, intact -> destroyed) */
+    --ts-status-0: rgb(46, 125, 50);
+    --ts-status-1: rgb(122, 98, 0);
+    --ts-status-2: rgb(163, 84, 0);
+    --ts-status-3: rgb(166, 43, 31);
+    --ts-status-4: rgb(107, 107, 107);
+    /* Family colours (_3.2 navigation: FamilyDefinition.ColorToken, read by name through CardTokenColours): the FILL -- each
+       >= 4.5:1 on the surfaces, never shown without the family's icon or words */
+    --ts-family-meta: rgb(94, 87, 76);
+    --ts-family-about: rgb(126, 66, 6);
+    --ts-family-media: rgb(30, 78, 140);
+    --ts-family-guides: rgb(36, 87, 51);
+    --ts-family-stories: rgb(122, 46, 92);
+    --ts-family-ar: rgb(15, 94, 90);
+    --ts-family-play: rgb(154, 47, 31);
+    --ts-family-visit: rgb(90, 74, 138);
+    --ts-family-community: rgb(122, 75, 0);
+    --ts-family-navigation: rgb(74, 90, 18);
+    /* The ink on a family fill (a filled family pill): >= 7:1 on its fill */
+    --ts-family-meta-ink: rgb(255, 255, 255);
+    --ts-family-about-ink: rgb(255, 255, 255);
+    --ts-family-media-ink: rgb(255, 255, 255);
+    --ts-family-guides-ink: rgb(255, 255, 255);
+    --ts-family-stories-ink: rgb(255, 255, 255);
+    --ts-family-ar-ink: rgb(255, 255, 255);
+    --ts-family-play-ink: rgb(255, 255, 255);
+    --ts-family-visit-ink: rgb(255, 255, 255);
+    --ts-family-community-ink: rgb(255, 255, 255);
+    --ts-family-navigation-ink: rgb(255, 255, 255);
+    /* A family's words on an open section (_3.3 P3): the eyebrow -- the family's hue moved to 7:1 over every Start at
+       Intensity max (0.20), over a black and a white camera (ThemeContrastTests) */
+    --ts-family-meta-text: rgb(56, 51, 44);
+    --ts-family-about-text: rgb(83, 41, 2);
+    --ts-family-media-text: rgb(18, 52, 97);
+    --ts-family-guides-text: rgb(22, 59, 33);
+    --ts-family-stories-text: rgb(88, 31, 65);
+    --ts-family-ar-text: rgb(6, 58, 55);
+    --ts-family-play-text: rgb(98, 27, 16);
+    --ts-family-visit-text: rgb(56, 45, 89);
+    --ts-family-community-text: rgb(76, 45, 0);
+    --ts-family-navigation-text: rgb(45, 56, 8);
+    /* The card's ground under OPEN sections (_3.3 P3, Look Blocks = Open): the sheet's own colour, solid paper -- nothing of
+       the camera, the wall or its markers shows through it */
+    --ts-sheet-open: rgb(248, 246, 242);
+    /* The Locate Button's pin (teal): the light top of its body */
+    --ts-locate-teal-hi: rgb(127, 227, 196);
+    /* the deep foot of its body and the dot in its disc */
+    --ts-locate-teal-lo: rgb(14, 154, 124);
+    /* its thin rim: >= 4.5:1 on the paper (a deep rim on the light paper) */
+    --ts-locate-teal-rim: rgb(8, 108, 86);
+    /* The Locate Button's pin (green): the light top of its body */
+    --ts-locate-green-hi: rgb(184, 239, 122);
+    /* the deep foot of its body and the dot in its disc */
+    --ts-locate-green-lo: rgb(63, 158, 44);
+    /* its thin rim: >= 4.5:1 on the paper (a deep rim on the light paper) */
+    --ts-locate-green-rim: rgb(40, 110, 28);
+    /* The Locate Button's pin (cyan): the light top of its body */
+    --ts-locate-cyan-hi: rgb(139, 228, 255);
+    /* the deep foot of its body and the dot in its disc */
+    --ts-locate-cyan-lo: rgb(10, 132, 184);
+    /* its thin rim: >= 4.5:1 on the paper (a deep rim on the light paper) */
+    --ts-locate-cyan-rim: rgb(7, 106, 148);
+    /* The pin's white inner disc (its centre) */
+    --ts-locate-disc: rgb(255, 255, 255);
+    /* the inner disc's soft edge */
+    --ts-locate-disc-edge: rgb(231, 236, 233);
+    /* The pin's shadow on the bar (breathing with Float) */
+    --ts-locate-shadow: rgba(0, 0, 0, 0.28);
+    /* The dark halo round the pin while it lies on a picture: its edge >= 3:1 on any picture (WCAG 1.4.11) */
+    --ts-locate-halo: rgba(0, 0, 0, 0.8);
+    /* The light chip under "Find it on the wall" (light in both modes) */
+    --ts-locate-chip: rgba(255, 255, 255, 0.96);
+    /* the chip's words: >= 7:1 on it */
+    --ts-locate-chip-ink: rgb(18, 59, 50);
+    /* Glass + Ping: the light glass disc holding the pin */
+    --ts-locate-glass: rgba(255, 255, 255, 0.78);
+    /* the glass disc's bright edge */
+    --ts-locate-glass-line: rgba(255, 255, 255, 0.95);
+    /* A section's tint under Sections > Colour = Neutral (v6) */
+    --ts-section-neutral: rgb(107, 99, 89);
+    /* A section's glass sheet (R11, P4.4c1): the mode's glass ground mixed with the family's hue, translucent; blocks stay
+       opaque on it, text never sits on it (D8) */
+    --ts-family-meta-glass: rgba(223, 218, 208, 0.55);
+    --ts-family-about-glass: rgba(240, 218, 192, 0.55);
+    --ts-family-media-glass: rgba(206, 215, 229, 0.55);
+    --ts-family-guides-glass: rgba(206, 224, 203, 0.55);
+    --ts-family-stories-glass: rgba(228, 207, 223, 0.55);
+    --ts-family-ar-glass: rgba(204, 225, 216, 0.55);
+    --ts-family-play-glass: rgba(239, 208, 196, 0.55);
+    --ts-family-visit-glass: rgba(218, 210, 227, 0.55);
+    --ts-family-community-glass: rgba(237, 222, 194, 0.55);
+    --ts-family-navigation-glass: rgba(221, 222, 194, 0.55);
+    /* A section sheet's edge line */
+    --ts-glass-edge: rgba(255, 255, 255, 0.75);
+    /* A section sheet's lit top edge */
+    --ts-glass-hi: rgba(255, 255, 255, 0.9);
+    /* The shadow a section sheet casts UP over the one before it (tints card_block_shadow.png) */
+    --ts-glass-shadow: rgba(20, 17, 13, 0.16);
+    /* The good / bad roles (R12.2 -good / -bad): a right and a wrong answer */
+    --ts-correct: rgb(23, 84, 27);
+    --ts-wrong: rgb(142, 27, 18);
+    /* poll (Play.uss): the tint of a results bar behind an option's words (only drawn when an app supplies results) */
+    --ts-result-fill: rgba(30, 58, 138, 0.14);
+    /* the bars around a playing video whose shape differs from its frame's */
+    --ts-video-letterbox: rgb(0, 0, 0);
+    /* no colour at all: a border kept for layout that shows only when marked (the filmstrip's current picture) */
+    --ts-clear: rgba(0, 0, 0, 0);
+    /* The living glass (R11, P4.4c2): the soft lights drifting inside a section's sheet -- light 1 the family's hue, light 2
+       its second hue (the prototype's H / H2), clearer in light glass, dimmer in smoked dark glass (CardLight paints them into
+       the sheet's material) */
+    --ts-family-about-light: rgba(226, 140, 50, 0.549019635);
+    --ts-family-about-light-2: rgba(240, 200, 110, 0.4509804);
+    /* The light that sweeps the rim of the block being read (R11 v3): white at full strength on light metal, the family's
+       second hue at about half strength on dark metal */
+    --ts-family-about-sweep: rgb(255, 255, 255);
+    --ts-family-stories-light: rgba(170, 90, 190, 0.549019635);
+    --ts-family-stories-light-2: rgba(235, 140, 170, 0.4509804);
+    --ts-family-stories-sweep: rgb(255, 255, 255);
+    --ts-family-media-light: rgba(70, 125, 220, 0.549019635);
+    --ts-family-media-light-2: rgba(110, 200, 230, 0.4509804);
+    --ts-family-media-sweep: rgb(255, 255, 255);
+    --ts-family-guides-light: rgba(70, 165, 100, 0.549019635);
+    --ts-family-guides-light-2: rgba(190, 210, 110, 0.4509804);
+    --ts-family-guides-sweep: rgb(255, 255, 255);
+    --ts-family-play-light: rgba(222, 95, 70, 0.549019635);
+    --ts-family-play-light-2: rgba(240, 170, 90, 0.4509804);
+    --ts-family-play-sweep: rgb(255, 255, 255);
+    --ts-family-visit-light: rgba(125, 105, 210, 0.549019635);
+    --ts-family-visit-light-2: rgba(180, 150, 235, 0.4509804);
+    --ts-family-visit-sweep: rgb(255, 255, 255);
+    --ts-family-community-light: rgba(215, 160, 60, 0.549019635);
+    --ts-family-community-light-2: rgba(240, 205, 120, 0.4509804);
+    --ts-family-community-sweep: rgb(255, 255, 255);
+    --ts-family-ar-light: rgba(50, 170, 160, 0.549019635);
+    --ts-family-ar-light-2: rgba(120, 215, 200, 0.4509804);
+    --ts-family-ar-sweep: rgb(255, 255, 255);
+    --ts-family-meta-light: rgba(160, 145, 120, 0.549019635);
+    --ts-family-meta-light-2: rgba(205, 195, 170, 0.4509804);
+    --ts-family-meta-sweep: rgb(255, 255, 255);
+    --ts-family-navigation-light: rgba(150, 175, 60, 0.549019635);
+    --ts-family-navigation-light-2: rgba(200, 215, 120, 0.4509804);
+    --ts-family-navigation-sweep: rgb(255, 255, 255);
+    /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
+    --ts-rim-band: 3px;
+    /* The rim light's width in degrees of its turn (R11 v3: narrower on dark metal) */
+    --ts-rim-sweep-arc: 62;
+    --ts-line-width: 1px;
+    /* Type */
+    --ts-size-body: 16px;
+    /* The body inside an OPEN section (Look Blocks = Open, v6's 17 pt prose on the open ground) */
+    --ts-size-body-open: 17px;
+    --ts-size-title: 24px;
+    --ts-size-caption: 14px;
+    --ts-size-lede: 19px;
+    --ts-size-heading: 20px;
+    /* The hero's title over its picture (_3.3 R11, P4.4a), the display face */
+    --ts-size-hero: 40px;
+    /* The hero's title on a phone (HeroRule.IsNarrow, under 400 pt wide) */
+    --ts-size-hero-narrow: 34px;
+    --ts-size-dropcap: 48px;
+    --ts-size-quote: 22px;
+    /* Shape */
+    --ts-radius-s: 6px;
+    --ts-radius-m: 12px;
+    --ts-radius-l: 20px;
+    /* A section's glass sheet (R12.2 radius 30) */
+    --ts-radius-xl: 30px;
+    --ts-radius-round: 50%;
+    --ts-space-1: 4px;
+    --ts-space-2: 8px;
+    --ts-space-3: 12px;
+    --ts-space-4: 16px;
+    --ts-space-5: 24px;
+    --ts-space-6: 32px;
+    /* Motion */
+    --ts-duration: 0.22s;
+    --ts-ease: ease-out-cubic;
+}
+
+.ts-app.ts-theme-default.ts-mode-dark {
+    /* Surfaces (_3.3 P4.4b, measured: ThemeContrastTests) */
+    --ts-bg: rgb(16, 15, 13);
+    /* A block: the opaque surface inside its rim (R12.5) */
+    --ts-surface: rgb(28, 26, 23);
+    /* Buttons, chips and wells on a block */
+    --ts-surface-2: rgb(38, 35, 31);
+    /* The scrim under a menu over the card (_3.2 step 8). The project renders in LINEAR colour, so an alpha blends in linear
+       light: 0.5 left the card's text behind at 181 of 247 (measured), still competing with the menu; 0.7 recedes it to a
+       frame (about 144) */
+    --ts-scrim: rgba(0, 0, 0, 0.7);
+    /* The dark of the hero: the colour of Words On Picture's tone and scrim (their strength is the picture's own, worked out
+       per hero), the ground of a Clear Navigation Bar at Top over the hero, and the ink of the bar's disc there. The alpha is
+       that ground's: the project blends in LINEAR light, so it is chosen against the WORST pixel any picture can have, pure
+       white -- at 0.94 the ground stays at luminance 0.062 and the white words keep 7:1 over any picture (ThemeContrastTests).
+       The same in both modes: the hero is a picture */
+    --ts-scrim-hero: rgba(10, 8, 6, 0.94);
+    /* The hero's title, line and outline button over the scrim */
+    --ts-on-scrim: rgb(255, 255, 255);
+    /* The hero's eyebrow over the scrim (a warm white) */
+    --ts-on-scrim-2: rgb(241, 233, 218);
+    /* The ground of the hero's focal action (its thin outline button): a dark see-through fill over the picture */
+    --ts-hero-glow: rgba(10, 8, 6, 0.72);
+    /* The dark halo hugging every letter of the hero (its text-shadow): the picture right around a word is darkened, so the
+       word reads over a bright sky */
+    --ts-text-halo: rgba(0, 0, 0, 0.85);
+    /* The card's chrome ground: the grabber row, the bar, the top strip, the footer -- opaque, so their words never sit on the
+       glass */
+    --ts-bar: rgb(28, 26, 23);
+    /* The round buttons' ground on a see-through bar (X, settings, menu): a faint disc, no rim -- the solid mark carries the
+       button */
+    --ts-button-glass: rgba(255, 255, 255, 0.12);
+    /* The fade from the sheet top while the floating bars sit on the hero picture (tints top_shade.png): their white marks
+       read on any picture */
+    --ts-top-shade: rgba(0, 0, 0, 0.5);
+    /* The chrome discs after the hero (_3.3 S4 third round, v5): the X and settings on light glass (smoked in dark), the mark
+       in the card's ink */
+    --ts-chrome-glass: rgba(26, 27, 30, 0.72);
+    /* The band behind the chrome row after the hero (_3.3 S4 third round, v5: light glass, the title centred, a hairline at
+       its foot): DENSE, so no block text reads through it (no backdrop blur in UI Toolkit) and the marks and the title keep
+       7:1 over anything scrolling under it (PoiCardChromeMarksSceneTests) */
+    --ts-chrome-band: rgba(26, 27, 30, 0.99);
+    /* The fade band behind the chrome row after the hero (_3.3 S4 third round, v6 Top Band = Fade): the sheet's own colour,
+       opaque (the ramp card_top_fade.png carries the alpha: solid through the row, then fading to nothing, no edge) */
+    --ts-top-fade: rgb(16, 15, 13);
+    /* A Glass Navigation Bar once the hero is read (_3.3 S4 third round): v5's light glass in light mode; in dark, smoked
+       glass dense enough that its light words keep 7:1 over a bright picture scrolling under it -- no backdrop blur in UI
+       Toolkit (PoiCardNavBarSceneTests, measured on the render) */
+    --ts-navbar-glass: rgba(26, 27, 30, 0.98);
+    /* The chrome discs and a Glass Navigation Bar over the hero's picture: DARK glass, the same in both modes. No backdrop
+       blur in UI Toolkit, and the project blends in LINEAR light: a white mark keeps 7:1 over a white sky only on a ground of
+       luminance <= 0.10, measured on the render (PoiCardChromeMarksSceneTests) */
+    --ts-chrome-glass-hero: rgba(10, 8, 6, 0.92);
+    /* The light rim of a chrome disc over the hero (v5): it draws the disc's edge over a dark picture */
+    --ts-chrome-line-hero: rgba(255, 255, 255, 0.32);
+    /* The sheet's ground between the blocks (R11 tinted glass: light clear, dark smoked): tints card_glass.png, a vertical
+       alpha ramp, so the top is clearer; this alpha is the ramp's foot */
+    --ts-glass-ground: rgba(16, 15, 13, 0.8);
+    /* Text: solid ink only (D1: no alpha on text), every role >= 7:1 on every surface it sits on */
+    --ts-ink: rgb(246, 241, 232);
+    --ts-ink-2: rgb(217, 209, 195);
+    --ts-ink-3: rgb(194, 185, 168);
+    --ts-on-accent: rgb(26, 18, 6);
+    /* Accent: the heritage option of the accent knob (light cobalt, dark gold) */
+    --ts-accent: rgb(242, 181, 68);
+    --ts-accent-text: rgb(242, 181, 68);
+    /* The Open Row shine (R14.8): the brightest colour a light sweeping across the words gives them; >= 7:1 on every surface
+       like any text (D1) */
+    --ts-accent-shine: rgb(255, 241, 200);
+    --ts-accent-2: rgb(180, 120, 40);
+    /* Lines: a border that means something (>= 4.5:1 on the surfaces) */
+    --ts-line: rgb(154, 145, 129);
+    /* A decorative hairline inside a block (separators): never the only cue */
+    --ts-hair: rgb(58, 54, 47);
+    /* The block frame (R13.1, R12.5): the rim's outer line, measured against the sheet ground over the sunny-wall photo
+       (ThemeFrameSceneTests). Dark metal in light, light metal in dark: the line or the surface beside it clears 3:1 against
+       ANY ground -- light: the white surface up to ground luminance 0.30, this line (L 0.048) from 0.24; dark: the surface
+       from 0.13, this line (L 0.52) below it */
+    --ts-metal-edge: rgb(207, 198, 181);
+    /* The rim's inner band where the light falls (top, left) */
+    --ts-metal-hi: rgb(74, 68, 59);
+    /* The rim's inner band in shade (bottom, right) */
+    --ts-metal-lo: rgb(36, 33, 29);
+    /* No groove on dark metal: the dark frame keeps its quieter look (_3.3 S4a) */
+    --ts-metal-groove: rgba(0, 0, 0, 0);
+    /* A block's shadow (tints card_block_shadow.png). Light only: a shadow is invisible on a dark ground (R8 S7), dark gets
+       its depth from the surface tone */
+    --ts-elevation-1: rgba(0, 0, 0, 0);
+    /* A featured block's shadow */
+    --ts-elevation-2: rgba(0, 0, 0, 0);
+    /* Status ramp (the markers' outline levels, intact -> destroyed) */
+    --ts-status-0: rgb(111, 191, 115);
+    --ts-status-1: rgb(201, 180, 88);
+    --ts-status-2: rgb(224, 145, 58);
+    --ts-status-3: rgb(226, 115, 92);
+    --ts-status-4: rgb(142, 142, 142);
+    /* Family colours (_3.2 navigation: FamilyDefinition.ColorToken, read by name through CardTokenColours): the FILL -- each
+       >= 4.5:1 on the surfaces, never shown without the family's icon or words */
+    --ts-family-meta: rgb(196, 186, 168);
+    --ts-family-about: rgb(232, 168, 90);
+    --ts-family-media: rgb(141, 184, 234);
+    --ts-family-guides: rgb(143, 209, 158);
+    --ts-family-stories: rgb(227, 163, 200);
+    --ts-family-ar: rgb(127, 209, 201);
+    --ts-family-play: rgb(242, 163, 143);
+    --ts-family-visit: rgb(195, 181, 240);
+    --ts-family-community: rgb(232, 194, 124);
+    --ts-family-navigation: rgb(196, 214, 120);
+    /* The ink on a family fill (a filled family pill): >= 7:1 on its fill */
+    --ts-family-meta-ink: rgb(20, 17, 13);
+    --ts-family-about-ink: rgb(20, 17, 13);
+    --ts-family-media-ink: rgb(20, 17, 13);
+    --ts-family-guides-ink: rgb(20, 17, 13);
+    --ts-family-stories-ink: rgb(20, 17, 13);
+    --ts-family-ar-ink: rgb(20, 17, 13);
+    --ts-family-play-ink: rgb(20, 17, 13);
+    --ts-family-visit-ink: rgb(20, 17, 13);
+    --ts-family-community-ink: rgb(20, 17, 13);
+    --ts-family-navigation-ink: rgb(20, 17, 13);
+    /* A family's words on an open section (_3.3 P3): the eyebrow -- the family's hue moved to 7:1 over every Start at
+       Intensity max (0.20), over a black and a white camera (ThemeContrastTests) */
+    --ts-family-meta-text: rgb(219, 214, 204);
+    --ts-family-about-text: rgb(241, 208, 179);
+    --ts-family-media-text: rgb(197, 216, 243);
+    --ts-family-guides-text: rgb(185, 224, 193);
+    --ts-family-stories-text: rgb(238, 205, 223);
+    --ts-family-ar-text: rgb(176, 223, 218);
+    --ts-family-play-text: rgb(247, 205, 196);
+    --ts-family-visit-text: rgb(218, 210, 245);
+    --ts-family-community-text: rgb(238, 210, 167);
+    --ts-family-navigation-text: rgb(206, 221, 150);
+    /* The card's ground under OPEN sections (_3.3 P3, Look Blocks = Open): the sheet's own colour, solid paper -- nothing of
+       the camera, the wall or its markers shows through it */
+    --ts-sheet-open: rgb(15, 16, 18);
+    /* The Locate Button's pin (teal): the light top of its body */
+    --ts-locate-teal-hi: rgb(127, 227, 196);
+    /* the deep foot of its body and the dot in its disc */
+    --ts-locate-teal-lo: rgb(14, 154, 124);
+    /* its thin rim: >= 4.5:1 on the paper (a light rim on the dark paper) */
+    --ts-locate-teal-rim: rgb(127, 227, 196);
+    /* The Locate Button's pin (green): the light top of its body */
+    --ts-locate-green-hi: rgb(184, 239, 122);
+    /* the deep foot of its body and the dot in its disc */
+    --ts-locate-green-lo: rgb(63, 158, 44);
+    /* its thin rim: >= 4.5:1 on the paper (a light rim on the dark paper) */
+    --ts-locate-green-rim: rgb(184, 239, 122);
+    /* The Locate Button's pin (cyan): the light top of its body */
+    --ts-locate-cyan-hi: rgb(139, 228, 255);
+    /* the deep foot of its body and the dot in its disc */
+    --ts-locate-cyan-lo: rgb(10, 132, 184);
+    /* its thin rim: >= 4.5:1 on the paper (a light rim on the dark paper) */
+    --ts-locate-cyan-rim: rgb(139, 228, 255);
+    /* The pin's white inner disc (its centre) */
+    --ts-locate-disc: rgb(255, 255, 255);
+    /* the inner disc's soft edge */
+    --ts-locate-disc-edge: rgb(231, 236, 233);
+    /* The pin's shadow on the bar (breathing with Float) */
+    --ts-locate-shadow: rgba(0, 0, 0, 0.5);
+    /* The dark halo round the pin while it lies on a picture: its edge >= 3:1 on any picture (WCAG 1.4.11) */
+    --ts-locate-halo: rgba(0, 0, 0, 0.8);
+    /* The light chip under "Find it on the wall" (light in both modes) */
+    --ts-locate-chip: rgba(255, 255, 255, 0.96);
+    /* the chip's words: >= 7:1 on it */
+    --ts-locate-chip-ink: rgb(18, 59, 50);
+    /* Glass + Ping: the light glass disc holding the pin */
+    --ts-locate-glass: rgba(255, 255, 255, 0.78);
+    /* the glass disc's bright edge */
+    --ts-locate-glass-line: rgba(255, 255, 255, 0.95);
+    /* A section's tint under Sections > Colour = Neutral (v6) */
+    --ts-section-neutral: rgb(207, 200, 188);
+    /* A section's glass sheet (R11, P4.4c1): the mode's glass ground mixed with the family's hue, translucent; blocks stay
+       opaque on it, text never sits on it (D8) */
+    --ts-family-meta-glass: rgba(40, 38, 33, 0.7);
+    --ts-family-about-glass: rgba(54, 38, 20, 0.7);
+    --ts-family-media-glass: rgba(26, 35, 50, 0.7);
+    --ts-family-guides-glass: rgba(26, 42, 29, 0.7);
+    --ts-family-stories-glass: rgba(44, 28, 45, 0.7);
+    --ts-family-ar-glass: rgba(24, 43, 39, 0.7);
+    --ts-family-play-glass: rgba(53, 29, 23, 0.7);
+    --ts-family-visit-glass: rgba(36, 31, 48, 0.7);
+    --ts-family-community-glass: rgba(51, 41, 21, 0.7);
+    --ts-family-navigation-glass: rgba(38, 41, 21, 0.7);
+    /* A section sheet's edge line */
+    --ts-glass-edge: rgba(255, 255, 255, 0.14);
+    /* A section sheet's lit top edge */
+    --ts-glass-hi: rgba(255, 255, 255, 0.18);
+    /* The shadow a section sheet casts UP over the one before it (tints card_block_shadow.png) */
+    --ts-glass-shadow: rgba(0, 0, 0, 0.35);
+    /* The good / bad roles (R12.2 -good / -bad): a right and a wrong answer */
+    --ts-correct: rgb(143, 209, 158);
+    --ts-wrong: rgb(242, 163, 143);
+    /* poll (Play.uss): the tint of a results bar behind an option's words (only drawn when an app supplies results) */
+    --ts-result-fill: rgba(242, 181, 68, 0.1);
+    /* the bars around a playing video whose shape differs from its frame's */
+    --ts-video-letterbox: rgb(0, 0, 0);
+    /* no colour at all: a border kept for layout that shows only when marked (the filmstrip's current picture) */
+    --ts-clear: rgba(0, 0, 0, 0);
+    /* The living glass (R11, P4.4c2): the soft lights drifting inside a section's sheet -- light 1 the family's hue, light 2
+       its second hue (the prototype's H / H2), clearer in light glass, dimmer in smoked dark glass (CardLight paints them into
+       the sheet's material) */
+    --ts-family-about-light: rgba(226, 140, 50, 0.419607848);
+    --ts-family-about-light-2: rgba(240, 200, 110, 0.298039228);
+    /* The light that sweeps the rim of the block being read (R11 v3): white at full strength on light metal, the family's
+       second hue at about half strength on dark metal */
+    --ts-family-about-sweep: rgba(240, 200, 110, 0.4509804);
+    --ts-family-stories-light: rgba(170, 90, 190, 0.419607848);
+    --ts-family-stories-light-2: rgba(235, 140, 170, 0.298039228);
+    --ts-family-stories-sweep: rgba(235, 140, 170, 0.4509804);
+    --ts-family-media-light: rgba(70, 125, 220, 0.419607848);
+    --ts-family-media-light-2: rgba(110, 200, 230, 0.298039228);
+    --ts-family-media-sweep: rgba(110, 200, 230, 0.4509804);
+    --ts-family-guides-light: rgba(70, 165, 100, 0.419607848);
+    --ts-family-guides-light-2: rgba(190, 210, 110, 0.298039228);
+    --ts-family-guides-sweep: rgba(190, 210, 110, 0.4509804);
+    --ts-family-play-light: rgba(222, 95, 70, 0.419607848);
+    --ts-family-play-light-2: rgba(240, 170, 90, 0.298039228);
+    --ts-family-play-sweep: rgba(240, 170, 90, 0.4509804);
+    --ts-family-visit-light: rgba(125, 105, 210, 0.419607848);
+    --ts-family-visit-light-2: rgba(180, 150, 235, 0.298039228);
+    --ts-family-visit-sweep: rgba(180, 150, 235, 0.4509804);
+    --ts-family-community-light: rgba(215, 160, 60, 0.419607848);
+    --ts-family-community-light-2: rgba(240, 205, 120, 0.298039228);
+    --ts-family-community-sweep: rgba(240, 205, 120, 0.4509804);
+    --ts-family-ar-light: rgba(50, 170, 160, 0.419607848);
+    --ts-family-ar-light-2: rgba(120, 215, 200, 0.298039228);
+    --ts-family-ar-sweep: rgba(120, 215, 200, 0.4509804);
+    --ts-family-meta-light: rgba(160, 145, 120, 0.419607848);
+    --ts-family-meta-light-2: rgba(205, 195, 170, 0.298039228);
+    --ts-family-meta-sweep: rgba(205, 195, 170, 0.4509804);
+    --ts-family-navigation-light: rgba(150, 175, 60, 0.419607848);
+    --ts-family-navigation-light-2: rgba(200, 215, 120, 0.298039228);
+    --ts-family-navigation-sweep: rgba(200, 215, 120, 0.4509804);
+    /* The rim's metal band: a hairline on dark metal (the subtler look) */
+    --ts-rim-band: 1px;
+    /* The rim light's width in degrees of its turn (R11 v3: narrower on dark metal) */
+    --ts-rim-sweep-arc: 40;
+    --ts-line-width: 1px;
+    /* Type */
+    --ts-size-body: 16px;
+    /* The body inside an OPEN section (Look Blocks = Open, v6's 17 pt prose on the open ground) */
+    --ts-size-body-open: 17px;
+    --ts-size-title: 24px;
+    --ts-size-caption: 14px;
+    --ts-size-lede: 19px;
+    --ts-size-heading: 20px;
+    /* The hero's title over its picture (_3.3 R11, P4.4a), the display face */
+    --ts-size-hero: 40px;
+    /* The hero's title on a phone (HeroRule.IsNarrow, under 400 pt wide) */
+    --ts-size-hero-narrow: 34px;
+    --ts-size-dropcap: 48px;
+    --ts-size-quote: 22px;
+    /* Shape */
+    --ts-radius-s: 6px;
+    --ts-radius-m: 12px;
+    --ts-radius-l: 20px;
+    /* A section's glass sheet (R12.2 radius 30) */
+    --ts-radius-xl: 30px;
+    --ts-radius-round: 50%;
+    --ts-space-1: 4px;
+    --ts-space-2: 8px;
+    --ts-space-3: 12px;
+    --ts-space-4: 16px;
+    --ts-space-5: 24px;
+    --ts-space-6: 32px;
+    /* Motion */
+    --ts-duration: 0.22s;
+    --ts-ease: ease-out-cubic;
+}
+
+/* Type: body = atkinson_next_regular (bold: atkinson_next_bold, through its weight table), display = fraunces_semibold */
+.ts-app.ts-theme-default {
+    --ts-font-body: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK.asset");
+    --ts-font-display: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK.asset");
+    --ts-font-body-halo: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK Halo.asset");
+    --ts-font-display-halo: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK Halo.asset");
+    -unity-font-definition: var(--ts-font-body);
+}
+
+.ts-app.ts-theme-default .card-header__title,
+.ts-app.ts-theme-default .card-hero__title,
+.ts-app.ts-theme-default .card-facts__value,
+.ts-app.ts-theme-default .card-timeline__date,
+.ts-app.ts-theme-default .poi-card-mini__title,
+.ts-app.ts-theme-default .card-block-heading,
+.ts-app.ts-theme-default .card-rich__heading,
+.ts-app.ts-theme-default .card-story__title,
+.ts-app.ts-theme-default .card-text__dropcap,
+.ts-app.ts-theme-default .nav-menu__title,
+.ts-app.ts-theme-default .nav-grid__open-title,
+.ts-app.ts-theme-default .nav-rails__title-words,
+.ts-app.ts-theme-default .card-section-opener__name,
+.ts-app.ts-theme-default .ts-el--display {
+    -unity-font-definition: var(--ts-font-display);
+}

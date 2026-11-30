@@ -1,0 +1,23 @@
+{
+    "name": "TileStories.DevTools",
+    "rootNamespace": "TileStories",
+    "references": [
+        "GUID:9684a9acb0ad15443a3df046d245f1cb",
+        "TileStories.Services",
+        "TileStories.LookKit",
+        "Unity.InputSystem",
+        "Immersal.Core",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_EDITOR || DEVELOPMENT_BUILD"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

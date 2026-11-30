@@ -106,7 +106,7 @@
   `[Config] loaded 45 POIs for wall Panorama`. Strip temporary trace logs once a task is
   verified working — don't leave debug noise permanently wired into shipped code.
 - **Detail logs go through `DevLog`, per domain, off by default.** A line that repeats per item (per POI, per marker,
-  per block) or per frame is written with `DevLog.Detail(LogDomain.Wall, "...")` (`Runtime/Core/DevLog.cs`), never a
+  per block) or per frame is written with `DevLog.Detail(LogDomain.Wall, "...")` (`Services/Runtime/Logging/DevLog.cs`), never a
   plain `Debug.Log` and never a component's own `_debug` checkbox. The developer ticks the domain they are working on in
   **TileStories > Detail Logs** (remembered per machine); test runs and device builds keep every domain off. When
   building the message costs work (a `Camera.main`, a string join), wrap it in `if (DevLog.IsOn(LogDomain.X))`.

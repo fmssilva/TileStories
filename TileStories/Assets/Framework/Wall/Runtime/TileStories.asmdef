@@ -1,0 +1,20 @@
+{
+    "name": "TileStories",
+    "rootNamespace": "TileStories",
+    "references": [
+        "Unity.InputSystem",
+        "Immersal.Core",
+        "Unity.TextMeshPro",
+        "TileStories.LookKit",
+        "TileStories.Services"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

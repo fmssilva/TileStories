@@ -8,7 +8,8 @@ Run with Unity CLOSED, from any folder:
     python move.py --phase asmdefs           phase 2: TileStories.Services + TileStories.DevTools (commit it on its own)
 Options: --keep-empty (do not retire the folders the move empties), --force-lock (ignore a stale Temp/UnityLockfile, ONLY when no
 Unity.exe is running). The script stages its changes (git mv / git add / git rm); it never commits. It refuses to run when Unity looks
-open (Temp/UnityLockfile, or a Unity.exe process) or when `git status` shows any change under the Unity project folder.
+open (Temp/UnityLockfile, or a Unity.exe process) or when `git status` shows any change under the Unity project folder (--allow-dirty
+accepts them, for phase 2 run on an uncommitted phase 1).
 A log is written beside this script: move_log_<phase>_<time>.txt.
 """
 import argparse, csv, datetime, hashlib, json, os, re, subprocess, sys
@@ -156,7 +157,7 @@ def abs_(rel):
     return os.path.join(PROJ, rel.replace('/', os.sep))
 
 
-def preflight(dry, force_lock):
+def preflight(dry, force_lock, allow_dirty=False):
     problems = []
     if os.path.exists(os.path.join(PROJ, 'Temp', 'UnityLockfile')) and not force_lock:
         problems.append('Unity looks open: %s exists (close Unity; delete a stale lockfile only if no Unity.exe runs)' % os.path.join(PROJ, 'Temp', 'UnityLockfile'))
@@ -167,7 +168,9 @@ def preflight(dry, force_lock):
     except OSError:
         pass
     st = subprocess.run(['git', 'status', '--porcelain', '--untracked-files=all', '--', '.'], cwd=PROJ, capture_output=True, text=True).stdout.strip()
-    if st:
+    if st and allow_dirty:
+        print('# --allow-dirty: %d changed path(s) under the project accepted (the block\'s own uncommitted phase 1)' % len(st.splitlines()))
+    elif st:
         problems.append('git status is not clean under %s:\n    %s' % (PROJ, '\n    '.join(st.splitlines()[:20])))
     for p in problems:
         print(('WOULD REFUSE: ' if dry else 'REFUSED: ') + p)
@@ -280,8 +283,18 @@ def phase_moves(run, keep_empty):
 
 def retire_empty(run, moved):
     # a folder is retired when no file stays under it (bottom-up, so a child's .meta goes before its parent is judged)
-    tracked = [t for t in subprocess.run(['git', 'ls-files', '--'] + OLD_ROOTS, cwd=PROJ, capture_output=True, text=True).stdout.split('\n') if t]
+    tracked = [t for t in subprocess.run(['git', 'ls-files', '--'] + OLD_ROOTS + [r + '.meta' for r in OLD_ROOTS], cwd=PROJ, capture_output=True, text=True).stdout.split('\n') if t]
     staying = [t for t in tracked if not t.endswith('.meta') and t not in moved]
+    # git mv / git rm delete a folder they empty but leave that folder's .meta beside it: retire those first (repeat, since each
+    # git rm can empty the parent in turn), so the walk below finds only folders that still exist
+    changed = not run.dry
+    while changed:
+        changed = False
+        for t in tracked:
+            if t.endswith('.meta') and os.path.exists(abs_(t)) and not os.path.exists(abs_(t[:-5])):
+                run.git('rm', '-q', '--', t)
+                run.note('retired (git removed the folder) ' + t[:-5])
+                changed = True
     for root in OLD_ROOTS:
         dirs = []
         for d, sub, files in os.walk(abs_(root)):
@@ -310,7 +323,7 @@ def phase_asmdefs(run):
     run.note('# phase 2, the two new asmdefs: TileStories.Services (%s), TileStories.DevTools (%s)' % (GUID['TileStories.Services'], GUID['TileStories.DevTools']))
     for folder in PHASE2_DELETE_ASMREFS:
         rel = folder + '/' + asmref_name(folder)
-        run.git('rm', '-q', '--', rel, rel + '.meta')
+        run.git('rm', '-q', '-f', '--', rel, rel + '.meta')     # -f: phase 1's own .asmref, staged and not yet committed
     for folder, asm in PHASE2_RETARGET_ASMREFS.items():
         run.write(folder + '/' + asmref_name(folder), json.dumps({'reference': 'GUID:' + GUID[asm]}, indent=4) + '\n')
     for rel, body in PHASE2_ASMDEFS.items():
@@ -347,11 +360,12 @@ def main():
     ap.add_argument('--phase', choices=['moves', 'asmdefs'], default='moves')
     ap.add_argument('--keep-empty', action='store_true')
     ap.add_argument('--force-lock', action='store_true')
+    ap.add_argument('--allow-dirty', action='store_true', help='phase 2 on an uncommitted phase 1: accept the block\'s own changes')
     a = ap.parse_args()
     stamp = datetime.datetime.now().strftime('%Y%m%d_%H%M%S')
     run = Runner(a.dry_run, os.path.join(HERE, 'move_log_%s_%s.txt' % (a.phase, stamp)))
     run.note('# M0b move.py %s%s, project %s' % (a.phase, ' (DRY RUN: nothing changes)' if a.dry_run else '', PROJ))
-    problems = preflight(a.dry_run, a.force_lock)
+    problems = preflight(a.dry_run, a.force_lock, a.allow_dirty)
     if a.phase == 'moves':
         phase_moves(run, a.keep_empty)
     else:

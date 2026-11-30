@@ -1,0 +1,23 @@
+{
+    "name": "TileStories.Tests.Runtime",
+    "rootNamespace": "TileStories.Tests",
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "references": [
+        "TileStories",
+        "TileStories.LookKit",
+        "nunit",
+        "UnityEngine.UI",
+        "Unity.InputSystem",
+        "TileStories.Services",
+        "TileStories.DevTools"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
