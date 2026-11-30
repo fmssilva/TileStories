@@ -69,6 +69,9 @@ function placeFate(p){var c=p&&p.status?conditionStep(p.status):null;if(!c)retur
    (PROPOSED TodaySpot) */
 var PLACE_TODAY=[["standing","Standing"],["part","In part"],["gone","Gone"]];
 function placeToday(p){return p&&p.today&&p.today.state||""}
+/* (round The developer's notes) a place's fate in three words for the map's pins: gone (gone or a ruin today), the same today (standing and
+   it survived 1755 intact), changed (it survived, standing or altered, changed since). Unity PROPOSED PlaceFateRule */
+function placeFateKey(p){var t=placeToday(p);if(t==="gone"||t==="ruin")return"gone";return t==="standing"&&placeFate(p)==="fate_survived"?"same":"changed"}
 function placeTodaySpot(p){var a=p&&p.today&&p.today.at;return a&&isFinite(+a.lat)&&isFinite(+a.lon)?{lat:+a.lat,lon:+a.lon}:null}
 /* an older config's Today (a string: "gone") becomes the record, its state kept, no spot yet; -> how many it moved */
 function placeTodayMigrate(){var n=0;(D.wall.pois||[]).forEach(function(p){if(p.today==null||typeof p.today==="string"){p.today={state:p.today||"",at:null,from:"",wikidata:"",name:T("","")};n++}});return n}
@@ -165,7 +168,12 @@ D.wall.pois=(function(K){return[
   {id:"arcaded_house",name:T("The Arcaded house","A Casa com arcadas"),summary:T("A house with arches by the road. Its story is on its way.","Uma casa com arcadas junto à estrada. A sua história vem a caminho."),keywords:T("arches, arcade, home, road","arcos, arcadas, casa, estrada"),category:"category_4",level:"level_3",status:"",soon:true,pos:{x:160,y:361},card:"",
     today:{state:"",at:null,from:"",wikidata:"",name:T("","")},built:[],facts:{people:[],style:[],fn:["fn_home"],motif:[]},ints:["daily"],links:[],
     world:{presence:"",point:"",region:"",tap:"",shapes:[],onWall:[]}},
-  {id:"ribeira_palace",name:T("The Ribeira Palace","O Paço da Ribeira"),summary:T("The king's palace on the river, before 1755.","O palácio do rei junto ao rio, antes de 1755."),keywords:T("king, royal, river, Terreiro do Paço, library, 1755","rei, real, rio, Terreiro do Paço, biblioteca, 1755"),
+  {id:"ribeira_palace",name:T("The Ribeira Palace","O Paço da Ribeira"),
+    /* Learn more (round The developer's notes: one row family, the author's; feedback/feedback-content.js draws it at the card's foot): drafts, the links checked in Unity */
+    learnMore:[{kind:"arts",title:T("The Ribeira Palace on Google Arts & Culture","O Paço da Ribeira no Google Arts & Culture"),url:"https://artsandculture.google.com/search?q=Pa%C3%A7o%20da%20Ribeira"},
+      {kind:"museum",title:T("Museu de Lisboa: the city before 1755","Museu de Lisboa: a cidade antes de 1755"),url:"https://museudelisboa.pt"},
+      {kind:"book",title:T("The Last Day, by Nicholas Shrady (2008)","The Last Day, de Nicholas Shrady (2008)"),url:"https://openlibrary.org/search?q=the+last+day+shrady"}],
+    summary:T("The king's palace on the river, before 1755.","O palácio do rei junto ao rio, antes de 1755."),keywords:T("king, royal, river, Terreiro do Paço, library, 1755","rei, real, rio, Terreiro do Paço, biblioteca, 1755"),
     category:"category_1",also:["category_5"],level:"level_1",status:"lost",pos:{x:395,y:357},card:"painting",point:"painting",
     today:{state:"gone",at:{lat:38.7075,lon:-9.13639},from:"wikidata:Q999002",wikidata:"Q999002",name:T("the Praça do Comércio","a Praça do Comércio")},built:[1500,1580],facts:{people:[{t:"pe_manuel",role:"ordered"},{t:"pe_philip",role:"ordered"},{t:"pe_terzi",role:"built"}],style:["st_manueline","st_mannerist"],fn:["fn_royal","fn_trade"],motif:["mo_ships"]},
     ints:["politics","architecture","sea","quake","art"],links:[],

@@ -1,7 +1,7 @@
 /* LAB ONLY: several phones (phone/shared-play.js, round 80 % · Play and extras): the second phone frame beside the first, the joining
    page showing only its phone, and the late joiner's rest view. Every value a theme token. Unity: the host's QR code and the joiner's
    rest view (UI Toolkit USS from the same tokens). */
-.stagebg .lab-phone2{display:block;width:calc(14 * var(--ts-touch-target));height:calc(19 * var(--ts-touch-target));margin:var(--ts-space-4) auto 0;border:var(--ts-line-width) solid var(--ts-line);border-radius:var(--ts-radius-l);background:var(--ts-surface)}
+iframe.lab-phone2{display:block;width:calc(14 * var(--ts-touch-target));height:calc(19 * var(--ts-touch-target));margin:var(--ts-space-4) auto 0;border:var(--ts-line-width) solid var(--ts-line);border-radius:var(--ts-radius-l);background:var(--ts-surface)}
 .lab-joiner header,.lab-joiner .ed,.lab-joiner .notes,.lab-joiner .vbar,.lab-joiner #ptool,.lab-joiner .lab-phone2{display:none}
 .lab-joiner .grid{display:block}
 .sp-join{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);bottom:calc(2 * var(--ts-touch-target));z-index:7;display:flex;flex-direction:column;gap:var(--ts-space-2);padding:var(--ts-space-3) var(--ts-space-4);
@@ -9,3 +9,13 @@
 .sp-join p{margin:0}
 .sp-join__n{color:var(--ts-ink-2);font-size:var(--ts-size-caption)}
 .sp-join__a{display:flex;gap:var(--ts-space-2)}
+/* the roles (round The developer's notes): the Guide's roster, a follower's Follow or Explore with its button, and the big screen's band
+   (a follower with no camera: the wall's picture landscape, no phone chrome, what the Guide shows). Unity: UI Toolkit from the same tokens */
+.sp-role{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);top:calc(2 * var(--ts-touch-target) + var(--ts-space-3));z-index:7;display:flex;align-items:center;gap:var(--ts-space-2);
+  padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-l);background:var(--ts-app-glass);box-shadow:var(--ts-glass-shadow);color:var(--ts-ink);font:600 var(--ts-size-caption)/1.3 var(--ts-font-body)}
+.sp-role span{flex:1 1 auto}
+.sp-role .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size);flex:0 0 auto}
+.sp-screen{position:absolute;left:var(--ts-space-4);bottom:var(--ts-space-4);z-index:7;display:flex;flex-direction:column;gap:var(--ts-space-1);max-width:60%;
+  padding:var(--ts-space-3) var(--ts-space-4);border-radius:var(--ts-radius-l);background:var(--ts-app-glass);box-shadow:var(--ts-glass-shadow);color:var(--ts-ink)}
+.lab-display .mn-top,.lab-display .mn-bar,.lab-display #navbar,.lab-display .azfab,.lab-display .sp-role{display:none}
+iframe.lab-phone2.lab-screen3{width:calc(20 * var(--ts-touch-target));height:calc(14 * var(--ts-touch-target))}

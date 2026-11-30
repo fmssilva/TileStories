@@ -38,7 +38,7 @@ function csBand(f){var F=geoNow(),g=D.wall.geo;if(!F||!F.cams)return null;var s0
   return{d:"M"+top.join(" L")+" L"+bot.join(" L")+" Z",secs:secs}}
 /* the places with a spot today, numbered as in Explore; the search's filters keep theirs only (all: every one, for the count) */
 function csKept(){if(typeof findFilterOn!=="function"||!findFilterOn())return null;var f=findFilterNow();return findEntriesNow().filter(function(e){return e.kind==="place"&&facetFilter(e,f)}).map(function(e){return e.id})}
-function csPlaces(all){var shown=D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())}),keep=all?null:csKept();return shown.map(function(p,i){return{p:p,n:i+1,at:placeTodaySpot(p)}}).filter(function(x){return x.at&&(!keep||keep.indexOf(x.p.id)>=0)})}
+function csPlaces(all){var shown=D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())}),keep=all?null:csKept();return shown.map(function(p){return{p:p,n:placeNumber(p),at:placeTodaySpot(p)}}).filter(function(x){return x.at&&(!keep||keep.indexOf(x.p.id)>=0)})}
 /* the street names over the map (Expert's, Fun's big ones): each named street of the open map data along its longest stretch inside the
    map, the main classes first, never over another name; -> [{n, x, y (% of the map), ang (deg)}] */
 function csStreets(f,max,big,pins){var src=typeof GEO_OSM_LAB!=="undefined"?GEO_OSM_LAB:null;if(!src||!max)return[];var W=Math.max(280,(ph.offsetWidth||390)-24),H=W*f.h/f.w,best={},out=[],fs=parseFloat(themeVar(big?"--ts-size-heading":"--ts-size-caption"))||(big?20:14),r0=CS_RULES.pin_px,
@@ -71,7 +71,7 @@ function csMapHtml(){var rec=csRec();if(!rec||!rec.format)return"";var f=rec.for
     names.map(function(n){return'<span class="cs-street'+(fun?" cs-street--big":"")+'" style="left:'+n.x.toFixed(1)+'%;top:'+n.y.toFixed(1)+'%;rotate:'+n.ang+'deg">'+esc(n.n)+'</span>'}).join("")+
     // a spot past the map's edge: its pin held at that edge, an arrow pointing on
     P.map(function(x){var q=csPct(f,x.at),si=st.indexOf(x.p),ex=Math.max(3,Math.min(97,q.x)),ey=Math.max(6,Math.min(94,q.y)),out=!q.inside,a=Math.round(Math.atan2(q.y-ey,q.x-ex)*180/Math.PI);
-      return'<button type="button" class="cs-pin cs-pin--'+esc(placeToday(x.p)||"standing")+(ui.cityPick===x.p.id?" is-on":"")+(out?" is-edge":"")+'" data-cspin="'+esc(x.p.id)+'" style="left:'+ex.toFixed(1)+'%;top:'+ey.toFixed(1)+'%" aria-label="'+esc(fmtNum(x.n)+". "+L(x.p.name)+" · "+gwName(x.p))+'">'+esc(fmtNum(si>=0?si+1:x.n))+(out?'<i class="cs-pin__arrow" style="rotate:'+a+'deg" aria-hidden="true">›</i>':"")+'</button>'}).join("")+
+      return'<button type="button" class="cs-pin cs-pin--'+esc(placeToday(x.p)||"standing")+(csFate()?" cs-pin--fate-"+placeFateKey(x.p):"")+(ui.cityPick===x.p.id?" is-on":"")+(out?" is-edge":"")+'" data-cspin="'+esc(x.p.id)+'" style="left:'+ex.toFixed(1)+'%;top:'+ey.toFixed(1)+'%" aria-label="'+esc(fmtNum(x.n)+". "+L(x.p.name)+" · "+gwName(x.p))+'">'+esc(fmtNum(si>=0?si+1:x.n))+(out?'<i class="cs-pin__arrow" style="rotate:'+a+'deg" aria-hidden="true">›</i>':"")+'</button>'}).join("")+
     (sc?'<span class="cs-scale" data-scale="'+sc.m+'" style="width:'+sc.pct.toFixed(1)+'%" aria-label="'+esc(fmt(TXT("city_scale"),sc.words))+'"><i></i><b>'+esc(sc.words)+'</b></span>':"")+
     '<span class="cs-you'+(site.inside?"":" is-edge")+'" style="left:'+sx.toFixed(1)+'%;top:'+sy.toFixed(1)+'%">'+(site.inside?"":'<i style="rotate:'+ang+'deg">›</i>')+'<b>'+TXH("gw_here")+'</b></span>'+
     (B?'<span class="cs-band-tag">'+TXH("city_band")+'</span>':"")+'</div>'}
@@ -85,7 +85,12 @@ function csSwitch(on){return'<div class="cs-switch">'+compHtml("segmented",{labe
 function cityScreen(){var fun=audienceNow()==="fun",big=["l","xl"].indexOf(profileNow().text)>=0,map=csMapHtml(),list='<section class="cs-list"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("city_list")+'</b>'+csListHtml()+'</section>',
     kept=csKept(),flt=kept?'<small class="cs-filtered" role="status">'+esc(fmt(TXT("city_filtered"),fmtNum(csPlaces().length),fmtNum(csPlaces(true).length)))+'</small>':"";
   return'<div class="cs'+(fun?" cs--treasure":"")+(big?" cs--big":"")+'"><div class="cs-h">'+compHtml("iconButton",{icon:"back",aria:TXT("city_wall"),attrs:' data-csback="1"'})+'<b class="'+compCls("type",["display"])+'">'+TXH("city_title")+'</b></div>'+
-    csSwitch("city")+flt+(big?list+map:map)+'<small class="cs-credit">'+TXH("city_credit")+'</small>'+csPickHtml()+(big?"":list)+'</div>'}
+    csSwitch("city")+flt+(big?list+map:map)+csLegend()+'<small class="cs-credit">'+TXH("city_credit")+'</small>'+csPickHtml()+(big?"":list)+'</div>'}
+/* (round The developer's notes) the pins by fate: gone, changed (it survived), the same today, each its colour role of the condition scale,
+   and the legend under the map; 2.6 › Today's city › Pins (By today's state · By fate). Unity: CityMapView's pin style, PlaceFateRule */
+function csFate(){return(D.app.main.minimap.pins||"today")==="fate"}
+function csLegend(){if(!csFate())return"";var n={gone:0,changed:0,same:0};csPlaces().forEach(function(x){n[placeFateKey(x.p)]++});
+  return'<div class="cs-legend" role="list">'+["same","changed","gone"].map(function(k){return'<span role="listitem" class="cs-legend__i cs-legend__i--'+k+'"><i aria-hidden="true"></i>'+esc(TXT("city_fate_"+k))+' · '+esc(fmtNum(n[k]))+'</span>'}).join("")+'</div>'}
 screenDef("city",{name:"Today's city",draw:cityScreen});
 /* the door: the search's map (Main AR) gains the switch On the wall · Today's city */
 on("find.map",function(h){if(!csOn())return h;return csSwitch("wall")+h});
@@ -104,4 +109,7 @@ ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
   var k=t.dataset.csswitch;if(k==="city"&&ui.view!=="city")cityOpen();else if(k==="wall"&&ui.view==="city"){cityBack();mainOpenSearch()}},true);
 on("voice.lines",function(V){V.auds(function(a){V.add("world/city-screen","Today's city · the screen opens ("+(AUDN[a]||a)+")",V.tx("city_line"))})});
 /* the Editor: Marker Config › 2.6 › Wall mini-map › Today's city's ▸ opens the screen */
-rowDemos(function(key){if(key==="D.app.main.minimap.city"||/^tx:city_/.test(key))return{wall:true,wait:0,act:function(){if(csOn())cityOpen()},ring:".cs-map|.cs"}});
+D.app.main.minimap.pins="today";
+/* (round The developer's notes) Marker Config › 2.6 › Today's city · Pins: by today's state, or by fate (the legend under the map) */
+edPart("city:pins",function(){return row("Today's city · Pins",pseg("D.app.main.minimap.pins",["today","fate"],["By today's state","By fate"]),"By fate: each pin coloured lost, survived (changed since) or the same today, the condition scale's colours, with the legend under the map. By today's state: one colour, a gone place grey. Unity: CityMapView's pin style.")});
+rowDemos(function(key){if(key==="D.app.main.minimap.city"||key==="D.app.main.minimap.pins"||/^tx:city_/.test(key))return{wall:true,wait:0,act:function(){if(csOn())cityOpen()},ring:".cs-map|.cs"}});

@@ -1,61 +1,61 @@
-# Plan tracker: Lab round 80 → 100 % · The map, part 3 (calls 178, 222, 223; `_4.11` §8.3)
+# Plan tracker: Lab round · The developer's notes: Feedback, session roles and the small adds, to "decided" (calls 225, 226)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- 80 → 100 % · The map, part 3". Scratch: `...scratchpad\m100c\` (print
-`m100c\cap\map100c.png`; outputs `m100c\out\`). One heavy run at a time (the `HEAVY_RUNNING` lock, holder `m100c-builder`; stop a batch
-by killing its process tree). No git writes. 8642 stays up (stop 8644 by its port's process). Do not touch `__cond.md`, `IPCE/`,
-`___todo.md`, `__night_diary.md`, `.secrets`, `keys.local.js`, `voicebench/.env`, `out-private`, `hero/scripts/__pycache__`. Media $0
-(public domain or CC0 only, 1 draft, the record names source and licence; Overpass, Wikidata and Commons keyless; no Freesound). No size
-or performance work, no Unity code. Order: 0, 1, 2, 3, then the reruns. If long: finish 0 and 1, hand off 2 and 3 here. Core tier not due.
-
-## Handoff carried from the previous round (80 → 100 % · The map, part 2)
-- HANDED OFF (the next sub-step was 2a): 1d (Tinoco's 1650 plan draped on the Lab section; the 1756-58 plan waits for a panel section
-  showing the Baixa), 1e's bank Add a spot (with 2a), 2a-2d (the Editor's map picker, nudge and snapping, Wikidata proposals and the point
-  proposer, the per-section fit, the 22 m panel's piecewise scale, the section blending), 3 (bin c: test8p, test11a, test12h, test13o;
-  their state in m100b/rr). Item 222's review adds step 0 (the wall crowded with Today's city on).
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- The developer's notes". Scratch: `...scratchpad\fb\` (print `fb\cap\notes.png`;
+outputs `fb\out\`). One heavy run at a time (the `HEAVY_RUNNING` lock, holder `fb-builder`; stop a batch by killing its process tree).
+No git writes. 8642 stays up. Do not touch `__cond.md`, `IPCE/`, `___todo.md`, `__night_diary.md` (read only), `.secrets`,
+`keys.local.js`, `voicebench/.env`, `out-private`, `hero/scripts/__pycache__`. $0: no paid or network calls (Web3Forms, Unity Analytics,
+Apps Script named as the Unity path only; the Lab sends to a local outbox). Stickers and brushes drawn in code / SVG. No Unity code,
+no size work. Every item to "decided" only (data shape, Editor rows, main flow through the real controls, one print per look, Unity
+path); polish and rare cases to the Unity backlog. Order: 1, 2, 3, 4, 5, then the reruns. If long: finish 1 and 2, hand off 3 and 4 here.
+Core tier not due.
 
 ## Plan (short)
-- **0 the wall with Today's city** (`world/map-layers.js`, `world/geo-way.js`): the edge arrow's words reserved by the arrow first; You
-  are here moves off them; a today label that does not fit the screen's band takes its short form (Expert: the name's short form, Fun: the
-  stamp's short form), its full words on focus only; never clipped. Prints before/after, Expert and Fun, 390 px, text M and L.
-- **1 the Editor's georeference** (new `world/geo-pick.js`: the map picker, snapping, nudge, proposals; data `world/geo-corners-lab.js`
-  and `world/geo-wikidata-lab.js`, fixtures made once by keyless queries; the fit in `world/geo-plan.js`):
-  - 1a Pick on the map: the static map `map_city_lab` with the pins (places' today spots, control points), a click picks, one Undo step;
-    used by 3.1 › Georeference › a control point (On today's map) and 3.3.1 › Today (Pick on the map).
-  - 1b M16's Add a spot: 3.1 › Questions › a Where today question › its spots (accordion) and + Add a spot (the picker; its name proposed
-    from the nearest named feature).
-  - 1c nudge (arrows, Shift 10x; one Undo step a burst) on the selected wall handle and the picker's spot; snapping on the map picker to a
-    building's corner (OSM footprints) or a street's line (OSM streets), Alt for free.
-  - 1d proposals: Wikidata by a place's name (fixture; Accept · Refuse); the point proposer (the painting's corners on the river's line,
-    and the river's line every quarter: proposed points from the declared river ends).
-  - 1e the fit: along the river per section (continuous piecewise line, knots at section joins, never backwards); the 22 m panel's
-    piecewise scale (Node test on a synthetic many-section panel); the camera's blending tested on the Lab section split in two.
-- **2 M8 Tinoco's 1650 plan** (BNP's 1853 lithograph, purl.pt/4503, public domain by age): one draft cut to the west, 8-12 control
-  points marked by hand on it, the drape (`world/geo-oldmap.js`?) as a Map layer look (faint, "1650"), its record in `core/media.js`.
-- **3 bin (c)**: test8p, test11a, test12h, test13o: fixed or stale expectation updated with the call.
-- **Tests**: new test15e (browser: picker, Undo, Add a spot, nudge, snap, Wikidata, proposer, drape, step 0), test14h gains [along],
-  [panel22], [blend] (Node); reruns alone: 15d, 15c, 14i, 14s, geo_* scenes, 14x, 10x, 10y, 9x; self-test -tabs places.
+- **1 Feedback** (new folder `src/feedback/`; App › 1.7 Feedback, a new index node; `_4.11` §1, §2, §3, §8):
+  - `feedback-plan.js` (pure, Node-testable): the readable message (`fbMessageText`), the one event schema (`fbEvent`, `FB_EVENT_FIELDS`),
+    the anonymous id, the variant pick (`fbPick`: a hash of the id and the experiment, kept for the visit), SUS and UEQ-S scores,
+    the visitor's sheet row (`fbSheetRow`, the Apps Script's one row a visitor).
+  - `feedback.js`: `D.app.feedback` (the form's endpoint name, content form on, when to ask, study mode, SUS, UEQ-S, experiments,
+    metrics, consent words), `P.fb` (consent, anonymous id, variants, asked), the Lab outbox (`LAB.outbox`: a list shown in the
+    Editor, Export JSON), consent sheet (on start.done, non-modal, nothing sent before Yes), metrics from existing events, experiments
+    applied (style, visit length through the profile; Markers vs Outlines through `world.presence`), the Editor part `ap:feedback`.
+  - `feedback-content.js`: the card's foot (Suggest a correction · Add something; Learn more links), the pick-a-block mode, the short
+    form (where: place › block › field, current, proposed, language, version), Learn more as one row family `place.learnMore`
+    (3.3.7's part `pl:learnmore`).
+  - `feedback-opinion.js`: stars + comment once a visit at the author's moment; study mode's SUS then UEQ-S after it.
+  - `feedback-scenes.js` (Lab only): the console's scenes.
+- **2 Roles** (`phone/session-plan.js` pure: role and mode fields, `sessionApplies`; `phone/shared-play.js`: the Guide chip, the
+  follower's Follow · Explore and Back to the guide, the big screen frame `#display`; 6.0 › Shared play › Roles).
+- **3 Small adds**: `world/place-numbers.js` (2.3 Numbers; the same numbers as Today's city), `world/topic-rank.js` (a topic route or a
+  filter raises its places a size; `world.placeRank`), fate colours (city-screen pins + legend; 2.6's row), Street View (Go see it),
+  `world/under-river.js` (Fun; Calm and Reduce Motion still), `world/caption-anchors.js` (3.1 › On the wall › Caption anchors; two
+  stand-ins; tap lights the place with a line).
+- **4 The end**: `screen/postcard-story.js` (stickers, text, finger brush: 3 brushes, 6 theme colours, Undo; Share), `screen/clip.js`
+  (Record 10 s mock, preview, Share), `screen/challenge.js` (6.2 › The month's challenge; welcome + album; the desk screen with its code).
+- **5** reds 1-4 touch, each with the call that changed it.
+- **Tests**: new test15f (feedback + roles), test15g (the adds + the end); reruns alone: 15e, 15d, 14v-y, 10x, 10y, 9x.
 
 ## Steps
-- [x] plan: rules, maps (by grep), code read; build at 0 (m100c/build0.txt); Tinoco scan found (subagent, Sonnet medium: BNP purl.pt/4503, m100c/tinoco/)
-- [x] 0 the wall's crowding: the phone's chrome over the wall is taken (`mlChromeBoxes`: the city bar, the pointers, the badge, You are here, the guide; the wall's names too via `world.labelChrome` + labelsPlace's hard obstacles); a spot's words try two lines, one line, its short form (Fun `ml_gone_short` "Was here!", `ml_part_short`; Expert the name without its article), else wait for focus; the edge arrow's words first, by the arrow (`kind:"edge"`), You are here moves over them (`gwHereAt(el)`, `ML.edgeRect`); pointers under the city bar and the badge (`pointersFit`). Prints m100c/cap/s0_before_sheet.png, s0_after_sheet.png
-- [x] 1e the fit per section (`geoAlongFit`, `geoAlongB`, knots; `geoSectionsWords` on 3.1); test14h [along] [panel22] [blend] + MUTATE along, blend (Node green)
-- [x] 1a-1d `world/geo-pick.js` + `editor/geo-pick.css`: the map picker (3.1 control point, 3.3.1 Today's Pick on the map, 3.1 Questions' spots and + Add a spot), snapping (`geoSnap`, `world/geo-corners-lab.js` 14,265 corners by `hero/scripts/geo_corners.py`), nudge (map 1/10 m, wall 1/10 units, a burst one Undo step), proposals (`geoWdProposals` from `world/geo-wikidata-lab.js`, `geoPointProposals`; Accept · Refuse, `D.wall.geo.refused`); a pick and a proposal are the Editor's own click step
-- [x] 2 M8 Tinoco: `assets/tinoco_1650_plan.png` (hero/scripts/m8_tinoco.py from BNP purl.pt/4503), record `tinoco_1650` with 9 points (median 21 m), `geoOldFit`/`geoOldPx`, `world/geo-oldmap.js` (bake 40x28, the time accent over a halo), look `ml_oldmap` + use `ow_oldmap`, the bar's 1650 plan (Expert), 3.1's The old plans row; it reaches the painting from x 432 to 640
-- [x] 3 bin (c): test13o green (stand-ins read as the study's blocks, each card's own; MUTATE=1 18 red); test8p green (P10.7e's route chip and list_add on Lisbon's wall, 33 words); test11a green (the Today Map drawn by the Media frame); test12h green (the card's top band; MUTATE=stage red)
-- [x] step 0 follow-ups from the print: pointers under the badge wait hidden (`gwPtrUnder`); a handle's press never taps the place under it (`ui.geoPressAt`)
-- [x] new test15e (11 checks + no page errors, 116 s; MUTATE=1: 9 red, MUTATE=oldmap red after the drawn-frame check)
-- [x] print m100c/cap/map100c.png (m100c/pr_print.js + compose.py; before frames from s0.js TAG=before)
-- [x] docs: PROTOTYPE_STRUCTURE (rows), tests/README (test15e, test14h, the four bin c lines), EDITOR_INDEX 2.36.0, `_4.11` §8.3 ticks and §8.12's four rows
-- [x] reruns alone (m100c/rr/summary.txt, 10:12-10:35; then rr/t15d_2, t14i_2): test15e 12/12, 14h 13/13 (MUTATE=1: 13 red), 15d 12/12 (after its tap avoided the chrome), 15c 12/12, 14i 13/13 (after its six looks), 14s 9/9, 14x 5/5, 10x 40/40, 10y 37/37, 13o 22/22, 8p, 11a, 12h green; test9x 26 + 2 (the new line's render: ml_oldmap_line EN, PT); self-test -tabs places bad=742 (none of this round's rows)
-- [x] merge plan 224 · final build at 0 (10:41) · report
+- [x] plan: rules, maps (by grep: EDITOR_INDEX §0, §4.1; PROTOTYPE_STRUCTURE rules and rows), code read; build at 0 (fb/build0.txt)
+- [x] 1a feedback-plan.js (pure) + 35 words (LABSTR, owner ap:feedback)
+- [x] 1b feedback.js: outbox (LAB.outbox), consent (start.done, non-modal), metrics (card, route, scene, keepsake, error), experiments (presence via `world.presence` in world.js; style, length via the profile), App › 1.7 (tree node + index row); look l1 ok (fb/cap/l1_*)
+- [x] 1c feedback-content.js: the card's foot (Learn more: `place.learnMore` on the Ribeira Palace, 3 drafts; Suggest a correction · Add something), pick-a-block, the form (contenteditable: the structure check counts a textarea as an Editor widget), 3.3.7's `pl:learnmore`
+- [x] 1d feedback-opinion.js: What next?'s stars row (te.top, under the keepsakes), the sheet, SUS, UEQ-S (scores: sus 75 for 4/2 alternating, ueq 2/2 for all 6)
+- [x] 2 roles: session-plan `sessionApplies`, `sessionRoster`, role/mode fields; shared-play: spRole, Follow · Explore, Back to the guide, the big screen #display (tablet_l, band), 6.0 › Roles, Add the big screen; look l2: led (years, scene), explore kept its own, back re-joined
+- [x] 3 small adds: `world/place-numbers.js` (2.3 Numbers via `world.labelName`; `placeNumber` the one home, city-screen reads it; 2.6 Markers by the visit's topic via `world.placeRank`: 1.3x / 0.8x), fate pins (`placeFateKey` in places.js: same · changed · gone, the condition scale's colours; 2.6 Today's city · Pins; legend), Street View (`GEO_WAY_RULES.url.streetview`, Go see it's button), `world/under-river.js` (Fun, the gaze point 3/4 down past the river line, Calm/RM still via "ambient loop"; 3.1 row), `world/caption-anchors.js` (`D.wall.captions` two stand-ins, tap lights the place with a line; 3.1 accordion)
+- [x] 4 the end: `screen/postcard-story.js` (+css: stickers ship/ravens/tile/star/heart as paths, 3 brushes, 6 theme colours, words, Undo, Done; `cap.acts` pipe in capture.js; 1.3 part `ap:capstory`), `screen/clip.js` (`cap.chips` pipe; Record 10 s mock, preview frame, Share; 1.3 `ap:clip`), `screen/challenge.js` (+css: `D.wall.challenge`, welcome + `album.top` pipe in album.js, the desk screen, `challengeCode`; 6.2 `exp:challenge`); look l3 ok
+- [x] scenes (feedback/feedback-scenes.js: fb_correct, fb_study, adds_river, end_story, end_challenge); test15f 20/20 (about 3 min)
+- [x] test15g 13/13 (about 70 s); MUTATE=1: test15g 9 red (fate's mutation then csFate off: red), test15f 7 red + roles (spRole "": red)
+- [x] print fb/cap/notes.png (fb/compose.py; roles from fb/look2b.js, three pages of one browser)
+- [x] docs: PROTOTYPE_STRUCTURE (10 rows), tests/README (15f, 15g), EDITOR_INDEX 2.37.0 (1.7 node + rows), `_4.11` §1, §2 (+2.8), §3, §8.13, merge plan 227
+- [x] reruns alone (fb/rr/summary.txt, 12:08-12:32): 15e 12/12, 15d 12/12, 14v 5/5, 14w 5/5, 14x 5/5, 14y 5/5, 10x 40/40, 10y 37/37, 9x 28 + 0 fails
+- [x] final build at 0 (12:32), no strays, report
 
 ## Notes
-- Tinoco's plan reaches the painting from x ~430 to 640 only: the 1650 plan stops at the city's west edge (the Bairro Alto); the brief's "it covers it" holds for the painting's east end.
-- Wikidata's search by name returns items worldwide (a São Paulo church in Malta): the 1 km rule keeps the right one; the Lab's Igreja de São Paulo is not in its first four (its point already has Q30939114).
-- Edits by the Editor's click (a pick, a proposal) are one Undo step through the Editor's own click step (editor/shell.js); a keyboard burst makes its own (`gpBurst`).
+- The structure check counts a `<textarea` anywhere as an Editor widget: the visitor's multi-line fields are contenteditable with role textbox.
+- The Lab's frames (Add a phone) sized only when the iframe carries the theme classes; the print's role frames come from three pages of one browser.
 
-## To 100 %
-- The wall mark's snapping (to a painted corner): the Lab knows no geometry of the painting; the author's eye and the nudge (Unity: the Scene view's vertex snapping on the panel's mesh, if one is modelled).
-- Wikidata live in the Editor (Unity's Editor window); the Lab reads the answers asked once.
-- The 1756-58 plan: waits for the 22 m panel's Baixa section (Unity).
-- The proposer's rings on the Lab's wall sit at the river line, under the action bar at the default zoom: seen in the Editor's list; a zoom-out demo would show them.
+## To the Unity backlog
+- The validated Portuguese SUS (Martins et al. 2015) and the UEQ's official Portuguese; the real Web3Forms key in the build settings; offline queueing of the outbox.
+- Under the river's art (sprites, an Animator), its gaze from the tracked pitch; caption anchors' real spots on the 22 m panel; Street View's coverage check.
+- The clip's real recorder; stickers as a designed set; the challenge's printed monthly code list.
+- Roles over real networking (QR join, the kiosk build of the big screen); the Lab's frame sizing.

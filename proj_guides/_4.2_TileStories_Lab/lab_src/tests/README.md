@@ -1317,6 +1317,19 @@ What each test file in this folder checks, by the modules it covers. How to run 
   (MUTATE: arrow, list, stamp, day, bell, sink, lands, j3, quiet). Stale expectations updated (naming the change): test14n (J3's telling
   is the journey `journey:morning_1755`, its home world/time-play-plan.js loaded), `tm_zoom` in `world/time-day-scenes.js` (the story's
   id).
+- **The developer's notes: Feedback, roles and the small adds** (calls 225, 226; `_4.11` §8.13): `tests/test15f.js` (about 2 min):
+  [plan] the pure rules (the readable message, the event schema dropping any other field, the variant pick, SUS, UEQ-S, the visitor's
+  sheet row and CSV, `sessionApplies` and the roster); [correct] the console's fb_correct and Add something by real clicks and keys;
+  [learn] Learn more's three links, a real click opens one, 3.3.7's + Add a link with one Undo step; [consent] the consent after Start,
+  No thanks sends nothing, Yes an anonymous id and the card's event; [study] the console's fb_study (the variant on every event, SUS 75,
+  UEQ-S 2 / 2, the study's row) and the presence experiment; [editor] App › 1.7's rows, Study mode by a real click and Undo; [roles] the
+  Guide with a follower and the big screen (two frames): they follow the years and the scene, Explore keeps its own, Back to the guide
+  re-joins, the roster counts. `MUTATE=1` turns plan, correct, consent, study and roles red. `tests/test15g.js` (about 70 s): [numbers]
+  2.3's Numbers by a real click, the same as Today's city; [rank] a filter's places 1.3x, the rest 0.8x, Off none; [fate] 2.6's Pins By
+  fate, the legend; [street] Go see it's Street View link; [river] adds_river and Reduce Motion's still water; [caption] a real click on a
+  caption lights its place, 3.1 lists the two stand-ins; [story] end_story and the ship and a stroke by real clicks; [clip] the chip,
+  Record's ten seconds, the preview, Share; [challenge] end_challenge, the welcome's line, 6.2's Today's code the desk's. `MUTATE=1` turns
+  numbers, rank, fate, river, caption, story and challenge red.
 - **80 → 100 % · The map, part 3** (calls 178, 222, 223; `_4.11` §8.3): `tests/test15e.js` (about 2 min) through the visitor's and the
   Editor's own controls: [crowd] Today's city at the painting's east end, Expert and Fun at text M and L: no word under the phone's chrome
   or off the screen, the edge arrow's words by their arrow and You are here clear of them, no wall name under the chrome, no pointer showing

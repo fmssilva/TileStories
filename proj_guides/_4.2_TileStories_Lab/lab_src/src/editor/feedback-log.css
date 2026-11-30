@@ -1,0 +1,7 @@
+/* The Editor's live log of App › 1.7 Feedback (feedback/feedback.js, round The developer's notes): the Lab's outbox, newest first,
+   one line a send. The Editor's skin (the --u-* colours), never themed. Lab only: Unity sends for real and reads the services' own dashboards. */
+.fb-log{display:flex;flex-direction:column;gap:2px;width:100%;max-height:220px;overflow:auto;padding:4px;border:1px solid var(--u-edge);border-radius:4px;background:var(--u-dark)}
+.fb-log__r{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:11px;line-height:1.35}
+.fb-log__r span{opacity:.7}
+.fb-log__r code{flex:1 1 100%;white-space:pre-wrap;word-break:break-word}
+.fb-log__a{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}

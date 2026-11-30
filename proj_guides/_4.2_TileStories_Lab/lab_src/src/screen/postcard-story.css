@@ -1,0 +1,35 @@
+/* The postcard as a story and the clip (screen/postcard-story.js, screen/clip.js, round The developer's notes): the story editor over
+   the sheet (the stage, the tabs, the stickers, the brushes, the colours, the words' field) and the clip's mock (ready, the recording
+   dot and the seconds, the preview with its length). Every value a theme token. Unity: PostcardStoryEditor and the clip's sheet,
+   UI Toolkit from the same tokens. */
+.ps.ts-panel{position:absolute;inset:var(--ts-space-3);z-index:var(--ts-layer-dialog);display:flex;flex-direction:column;gap:var(--ts-space-2);padding:var(--ts-space-3);overflow:hidden}
+.ps-acts{display:flex;gap:var(--ts-space-2)}
+.ps-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+.ps-stage canvas{display:block;border-radius:var(--ts-radius-s);box-shadow:var(--ts-shadow-floating);touch-action:none;cursor:crosshair}
+.ps-tools{display:flex;flex-direction:column;gap:var(--ts-space-2)}
+.ps-row{display:flex;gap:var(--ts-space-2);overflow-x:auto}
+.ps-t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ts-space-1);min-width:var(--ts-touch-target);height:var(--ts-touch-target);padding:var(--ts-space-1);
+  border:var(--ts-line-width) solid var(--ts-line);border-radius:var(--ts-radius-m);background:var(--ts-surface);color:var(--ts-ink);cursor:pointer}
+.ps-t.is-on{border-color:var(--ts-accent);box-shadow:0 0 0 var(--ts-line-width) var(--ts-accent)}
+.ps-t svg{width:calc(0.7 * var(--ts-touch-target));height:calc(0.7 * var(--ts-touch-target))}
+.ps-t small{font:600 var(--ts-size-caption)/1 var(--ts-font-body)}
+.ps-br{display:block;width:calc(0.6 * var(--ts-touch-target));border-radius:var(--ts-radius-round);background:var(--ts-ink)}
+.ps-br--pen{height:calc(0.06 * var(--ts-touch-target))}
+.ps-br--marker{height:calc(0.18 * var(--ts-touch-target));opacity:.78}
+.ps-br--glow{height:calc(0.1 * var(--ts-touch-target));box-shadow:0 0 calc(0.2 * var(--ts-touch-target)) var(--ts-accent) /* unity: sprite (a glow) */}
+.ps-cols{display:flex;gap:var(--ts-space-2)}
+.ps-col{width:calc(0.72 * var(--ts-touch-target));height:calc(0.72 * var(--ts-touch-target));padding:0;border:var(--ts-line-width) solid var(--ts-line);border-radius:var(--ts-radius-round);cursor:pointer}
+.ps-col.is-on{box-shadow:0 0 0 calc(2 * var(--ts-line-width)) var(--ts-ink)}
+.ps-words{flex:1 1 auto;padding:var(--ts-space-2);border:var(--ts-line-width) solid var(--ts-line);border-radius:var(--ts-radius-s);background:var(--ts-surface);color:var(--ts-ink);font:var(--ts-size-body)/1.3 var(--ts-font-body)}
+.ps-hint{color:var(--ts-ink-2)}
+/* the clip */
+.clip.ts-panel{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);bottom:var(--ts-space-3);z-index:var(--ts-layer-dialog);display:flex;flex-direction:column;gap:var(--ts-space-2)}
+.clip--rec.ts-panel{left:auto;right:var(--ts-space-3);top:calc(var(--ts-touch-target) + var(--ts-space-4));bottom:auto}
+.clip-line{margin:0;color:var(--ts-ink)}
+.clip-rec{display:flex;align-items:center;gap:var(--ts-space-2);color:var(--ts-ink);font:700 var(--ts-size-body)/1 var(--ts-font-numerals)}
+.clip-dot{width:var(--ts-dot-size);height:var(--ts-dot-size);border-radius:var(--ts-radius-round);background:var(--ts-status-3)}
+.clip-prev{position:relative;display:flex;justify-content:center}
+.clip-prev img{display:block;max-width:100%;max-height:calc(7 * var(--ts-touch-target));border-radius:var(--ts-radius-s);box-shadow:var(--ts-shadow-floating)}
+.clip-len{position:absolute;left:var(--ts-space-2);bottom:var(--ts-space-2);display:flex;align-items:center;gap:var(--ts-space-1);padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-radius-round);
+  background:var(--ts-scrim);color:var(--ts-on-scrim);font:700 var(--ts-size-caption)/1 var(--ts-font-numerals)}
+.clip-len .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}

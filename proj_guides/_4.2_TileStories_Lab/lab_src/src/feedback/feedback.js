@@ -1,0 +1,95 @@
+/* The Feedback domain in the Lab (round The developer's notes, calls 225-226; the rules: feedback/feedback-plan.js): what the visitor
+   tells the museum, and what the app measures, with the visitor's consent. App › 1.7 Feedback edits it, in place.
+   - Where everything goes: in Unity, a content message and the visit's opinion go to Web3Forms (to the museum's email, readable, the
+     developer applies a correction by hand in the POI Editor), the metrics to Unity Analytics (its dashboards) and, in study mode, a raw
+     copy of the events to a Google Sheet through a small Apps Script (one row a visitor, CSV for the thesis). In the Lab nothing leaves
+     the page: every send lands in the outbox (LAB.outbox), shown in 1.7's live log, exportable as JSON and as the sheet's CSV.
+   - Consent (GDPR): before any metric, once a visit, after Start: Yes (an anonymous id, never the phone's) or No thanks; nothing is
+     measured before Yes, nothing after No. A correction the visitor sends needs no consent (the visitor writes and sends it).
+   - The metrics: one event schema (fbEvent): a place's card opened, a route or a scene played and ended (its time), a keepsake made, the
+     opinion's answers, a page error. Only ids, never the words typed.
+   - A/B experiments (study mode only): the author marks which of the framework's own options are compared (how places show: Markers or
+     Outlines; the visit length: Quick or Classic; the style); at consent each visitor gets one option per experiment (fbPick, kept for
+     the visit), applied through the profile (style, length) or the world's presence answer, and logged on every event.
+   State: D.app.feedback (the author's), P.fb (the visitor's: consent, id, session, variant, asked), ui.fbx (what shows), LAB.outbox (the
+   Lab's stand-in for the network). Unity PROPOSED: FeedbackSettings (asset), FeedbackOutbox (Web3Forms, Analytics, the sheet; queued
+   offline), ConsentView, ExperimentRule, MetricsLogger. */
+COMP["ap:feedback"]=["Feedback","Feedback"];
+D.app.feedback={endpoint:"Web3Forms · tilestories-content",content:true,ask:"any",study:false,sus:true,ueqs:true,metrics:true,
+  experiments:[{id:"x_presence",what:"presence",on:false},{id:"x_length",what:"length",on:false},{id:"x_style",what:"style",on:false}]};
+/* the framework's options an experiment may compare (fixed: each one already a visitor's or an author's option) */
+var FB_EXP_KINDS={presence:{name:"How places show",options:["point","region"],names:["Markers","Outlines"]},
+  length:{name:"The visit length",options:["quick","classic"],names:["Quick","Classic"]},style:{name:"The style",options:["premium","playful"],names:["Premium","Playful"]}};
+P.fb={consent:null,id:"",session:"",variant:{},asked:{},open:{}};
+ui.fbx={consent:false,form:null,pick:false,op:null,sent:null,dry:false,opened:[]};
+LAB.outbox=[];
+function fbCfg(){return D.app.feedback}
+function fbIs(k){var v=fbCfg()[k];return v===true||v==="true"}
+function fbStudyOn(){return fbIs("study")}
+function fbMetricsOn(){return fbIs("metrics")}
+
+/* ----- the outbox: the Lab's stand-in for the network (Unity: Web3Forms, Unity Analytics, the Apps Script sheet) ----- */
+function fbSend(kind,to,body){var r={n:LAB.outbox.length+1,kind:kind,to:to,at:new Date().toISOString(),body:body};LAB.outbox.push(r);emit("fb.sent",r);fbLogPaint();return r}
+function fbOutboxJson(){return JSON.stringify(LAB.outbox,null,2)}
+/* the study sheet: one row a visitor from the events sent */
+function fbSheetCsv(){var by={};LAB.outbox.filter(function(r){return r.kind==="event"}).forEach(function(r){(by[r.body.id]=by[r.body.id]||[]).push(r.body)});return fbCsv(Object.keys(by).map(function(id){return fbSheetRow(by[id])}))}
+
+/* ----- consent: once a visit, after Start, before any metric ----- */
+function fbConsentDue(){return fbMetricsOn()&&P.fb.consent==null}
+on("start.done",function(){if(fbConsentDue())fbConsentShow()});
+function fbConsentShow(){ui.fbx.consent=true;fbConsentDraw()}
+function fbConsentDraw(){var el=ph.querySelector(".fb-consent");if(!ui.fbx.consent){if(el)el.remove();return}if(el)el.remove();var w=document.createElement("div");
+  w.innerHTML=compHtml("panel",{kind:"solid",hook:"fb-consent",attrs:' role="dialog" aria-label="'+TXH("fb_consent_title")+'"',eyebrow:TXT("fb_consent_eye"),title:TXT("fb_consent_title"),
+    body:TXT(fbStudyOn()?"fb_consent_study":"fb_consent_line"),html:'<div class="fb-acts">'+compHtml("button",{label:TXT("fb_consent_yes"),kind:"main",size:"s",attrs:' data-fbconsent="yes"'})+
+      compHtml("button",{label:TXT("fb_consent_no"),kind:"soft",size:"s",attrs:' data-fbconsent="no"'})+'</div>'});ph.appendChild(w.firstChild)}
+/* the answer: Yes starts the visit's anonymous id, its session and its variants; No keeps everything off for the visit */
+function fbConsent(v){P.fb.consent=v;ui.fbx.consent=false;fbConsentDraw();if(v==="yes")fbStart();emit("fb.consent",v)}
+function fbStart(){P.fb.id=P.fb.id||fbAnonId();P.fb.session="s-"+Date.now().toString(36);P.fb.variant={};
+  if(fbStudyOn())(fbCfg().experiments||[]).forEach(function(x){if(!(x.on===true||x.on==="true"))return;var K=FB_EXP_KINDS[x.what];if(!K)return;P.fb.variant[x.id]=fbPick(P.fb.id,{id:x.id,options:K.options})});
+  fbApply();fbLog("consent","app","yes")}
+/* a variant applied: the profile's own options (the style, the visit length) as the visitor's pick; the presence through the world's answer */
+function fbApply(){var V=P.fb.variant;(fbCfg().experiments||[]).forEach(function(x){var v=V[x.id];if(!v)return;if(x.what==="style")setProfile("style",v,"experiment");if(x.what==="length")setProfile("length",v,"experiment")});worldKick()}
+function fbVariantOf(what){var x=(fbCfg().experiments||[]).filter(function(e){return e.what===what})[0];return x?P.fb.variant[x.id]||"":""}
+on("world.presence",function(p){var v=fbVariantOf("presence");if(!v)return;if(v==="region")return p.world.shapes&&p.world.shapes.length?"region":undefined;return"point"});
+
+/* ----- the metrics: one event schema, only after Yes ----- */
+function fbBase(){var pr=profileNow(),V=P.fb.variant;return{id:P.fb.id,session:P.fb.session,aud:audienceNow(),look:pr.style+" · "+themeMode(),len:pr.length,lang:langNow().lang,variant:Object.keys(V).length?V:undefined,study:fbStudyOn()||undefined}}
+function fbLog(ev,feature,what,ms){if(P.fb.consent!=="yes"||!fbMetricsOn())return null;var e=fbEvent(fbBase(),{ev:ev,feature:feature,what:what,ms:ms});if(!e)return null;
+  fbSend("event","Unity Analytics"+(fbStudyOn()?" + the study sheet":""),e);return e}
+function fbOpened(k){P.fb.open[k]=Date.now()}
+function fbSpent(k){var t=P.fb.open[k];delete P.fb.open[k];return t?Date.now()-t:undefined}
+on("card.opened",function(){var p=pointPlace(svPoi());fbLog("open","card",p?p.id:svPoi())});
+on("route.started",function(id){id=String(id||"");fbOpened("route:"+id);fbLog("open","route",id)});
+on("route.ended",function(why,R){var id=R&&R.id||"";fbLog(why==="end"?"complete":"time","route",id,fbSpent("route:"+id))});
+on("scene.play",function(s){var id=s&&s.sc?(s.sc.moment||s.sc.id):"";fbOpened("scene:"+id);fbLog("open","scene",id)});
+on("scene.end",function(s){var id=s&&s.sc?(s.sc.moment||s.sc.id):"";fbLog("complete","scene",id,fbSpent("scene:"+id))});
+on("capture.made",function(k){fbLog("complete","keepsake",k)});
+window.addEventListener("error",function(e){fbLog("error","app",String(e&&e.message||"").slice(0,40))});
+
+/* ----- the Editor: App › 1.7 Feedback (in place) ----- */
+function fbLogHtml(){var L0=LAB.outbox.slice(-8).reverse();return'<div class="fb-log" data-fblog="1">'+(L0.length?L0.map(function(r){var b=r.body||{};
+    return'<div class="fb-log__r"><b>'+esc(r.n+" · "+r.kind)+'</b> <span>'+esc(r.to)+'</span><code>'+esc(r.kind==="event"?b.ev+" · "+(b.feature||"")+" · "+(b.what||"")+(b.variant?" · "+JSON.stringify(b.variant):""):b.subject||JSON.stringify(b).slice(0,90))+'</code></div>'}).join(""):'<i>Nothing sent yet.</i>')+'</div>'}
+function fbLogPaint(){var el=ed&&ed.querySelector("[data-fblog]");if(el)el.outerHTML=fbLogHtml()}
+edPart("ap:feedback",function(){var C="D.app.feedback",F=fbCfg();return fo("ap:feedback",'Feedback <span class="sub">· corrections and additions, the visit\'s opinion, study mode, consent and metrics</span>',null,function(){
+  return note("What the visitor tells the museum and what the app measures. A correction is read by a person and applied by hand in the POI Editor. Metrics only after the visitor's Yes, with an anonymous id. Unity: Web3Forms (messages), Unity Analytics (dashboards), a Google Sheet by Apps Script (study mode's raw events, one row a visitor). The Lab sends nothing: everything lands in the outbox below.")+
+    row("Where messages go",kField('data-path="'+C+'.endpoint" value="'+esc(F.endpoint)+'" aria-label="Where messages go"'),"The form service and its form's name (Unity: Web3Forms' access key is kept in the build settings, never in this file). Corrections, additions and the opinion go there as a readable email.")+
+    row("Suggest a correction · Add something",pseg(C+".content",["true","false"],["On","Off"]),"Every card's foot: Suggest a correction (then tap the part) and Add something. A short form sends where (place › block › field), the text now, the text proposed, the language and the app's version. Each place's Learn more links: Places › its POI › 3.3.7 Card.")+
+    row("Ask for an opinion",pseg(C+".ask",["any","route","never"],["At a tour's or a route's end","At a route's end only","Never"]),"Once a visit, at the end: What next? gains How was your visit? with five stars under the keepsakes (never a pop-up over the end); a star opens the short sheet: the stars, a comment, Send or Not now. Unity: OpinionAskRule (PROPOSED).")+
+    row("Study mode",pseg(C+".study",["false","true"],["Off","On"]),"Off by default: for a study (the thesis). On adds the standard questionnaires after the stars and the experiments below; the consent says it is a study. Unity: the events also go to the study sheet.")+
+    row("SUS",pseg(C+".sus",["true","false"],["On","Off"]),"The System Usability Scale: ten statements, 1-5 (0-100). Its words are the standard's, never edited.",true)+
+    row("UEQ-S",pseg(C+".ueqs",["true","false"],["On","Off"]),"The short User Experience Questionnaire: eight pairs of words, 7 points (pragmatic and hedonic quality).",true)+
+    (F.experiments||[]).map(function(x,i){var K=FB_EXP_KINDS[x.what]||{name:x.what,names:[]},on=x.on===true||x.on==="true";
+      return fo("fbx:"+x.id,esc(K.name)+' <span class="sub">· an experiment · '+esc(K.names.join(" vs "))+" · "+(on?"On":"Off")+'</span>',null,function(){
+        return row("Compared",pseg(C+".experiments."+i+".on",["false","true"],["Off","On"]),"In study mode each visitor gets one of "+K.names.join(" or ")+" (picked from the anonymous id, kept for the visit) and every event says which.")+
+          rowRo("Its options",K.names.join(" · "),"The framework's own options: nothing new to build, the visitor simply gets one.")},3)}).join("")+
+    row("Automatic metrics",pseg(C+".metrics",["true","false"],["On, after consent","Off"]),"On: the consent once a visit (after Start), then the events. Off: no consent asked, nothing measured.")+
+    rowRo("The event's fields",FB_EVENT_FIELDS.join(" · "),"One schema for every event: an anonymous id, the session, the event (open, complete, time, error, answer, consent), the feature, the audience, the look, the variant. Never a name or the words typed.")+
+    ownbar("ap:feedback")+ownPanels("ap:feedback")+
+    row("The live log",fbLogHtml()+'<div class="fb-log__a"><button class="ubtn sm" type="button" data-fbx="json">Export JSON</button> <button class="ubtn sm" type="button" data-fbx="csv">The sheet (CSV)</button> <button class="ubtn sm" type="button" data-fbx="clear">Clear</button> <button class="ubtn sm" type="button" data-fbx="consent">Show the consent</button></div>'+labOnlyTag(),"Lab only: what would have been sent, newest first (Unity: nothing to see here, the services' own dashboards).")},2)});
+ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-fbx]");if(!t)return;e.preventDefault();e.stopPropagation();var k=t.dataset.fbx;
+  if(k==="clear"){LAB.outbox=[];fbLogPaint();return}if(k==="consent"){P.fb.consent=null;fbDemoPhone();fbConsentShow();return}
+  var txt=k==="json"?fbOutboxJson():fbSheetCsv(),u=URL.createObjectURL(new Blob([txt],{type:k==="json"?"application/json":"text/csv"})),a=document.createElement("a");a.href=u;a.download="tilestories-outbox."+(k==="json"?"json":"csv");
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);ui.fbx.exported=k},true);
+function fbDemoPhone(){if(G.on)stopTour();if(LAB.wall!=="lisbon")setWall("lisbon");if(ui.view!=="main"){goScreen("main",{stop:"closed"});renderPhone(false)}}
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.feedback\\.(endpoint|experiments\\.\\d+\\.on)$|"));
+rowDemos(function(key){if(key==="D.app.feedback.metrics"||/^tx:fb_consent/.test(key))return{wall:true,wait:300,act:function(){P.fb.consent=null;fbDemoPhone();fbConsentShow()},ring:".fb-consent"}});

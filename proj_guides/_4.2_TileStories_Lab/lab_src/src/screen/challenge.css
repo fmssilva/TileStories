@@ -1,0 +1,22 @@
+/* The month's challenge (screen/challenge.js, round The developer's notes): its line on the welcome and at the album's top (the goal,
+   a progress bar, Show this at the desk once done) and the desk's screen (the challenge, the prize, the day's code, big). Every value a
+   theme token. Unity: ChallengeLineView, ChallengeDeskView (UI Toolkit). */
+.ch-line{display:flex;align-items:center;gap:var(--ts-space-2);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-m);background:var(--ts-highlight);color:var(--ts-ink)}
+.ch-line--welcome{margin-top:var(--ts-space-2)}
+.ch-line--album{margin:0 0 var(--ts-space-3)}
+.ch-ic{display:grid;place-items:center;flex:0 0 auto;width:var(--ts-icon-button-m);height:var(--ts-icon-button-m);border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent)}
+.ch-ic .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+.ch-w{flex:1 1 auto;display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0;font:var(--ts-size-caption)/1.3 var(--ts-font-body)}
+.ch-w b{font:700 var(--ts-size-body)/1.25 var(--ts-font-body)}
+.ch-w small{color:var(--ts-ink-2)}
+.ch-bar{display:block;height:var(--ts-progress-height);border-radius:var(--ts-radius-round);background:var(--ts-progress-track);overflow:hidden}
+.ch-bar i{display:block;height:100%;border-radius:var(--ts-radius-round);background:var(--ts-accent)}
+.ch-line.is-done .ch-ic{background:var(--ts-status-0)}
+.ch-desk.ts-panel{position:absolute;inset:var(--ts-space-3);z-index:var(--ts-layer-dialog);display:flex;align-items:center;justify-content:center}
+.ch-desk__in{display:flex;flex-direction:column;align-items:center;gap:var(--ts-space-2);text-align:center;color:var(--ts-ink)}
+.ch-desk__in p{margin:0;color:var(--ts-ink-2)}
+.ch-desk__ic{display:grid;place-items:center;width:calc(1.6 * var(--ts-touch-target));height:calc(1.6 * var(--ts-touch-target));border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent)}
+.ch-desk__ic .ts-icon{width:calc(0.8 * var(--ts-touch-target));height:calc(0.8 * var(--ts-touch-target))}
+.ch-code{margin:var(--ts-space-3) 0 0;padding:var(--ts-space-3) var(--ts-space-5);border-radius:var(--ts-radius-l);background:var(--ts-highlight);color:var(--ts-ink);font:700 var(--ts-size-display)/1 var(--ts-font-numerals);letter-spacing:.2em}
+.ch-day{color:var(--ts-ink-2)}
+.ch-desk__line{font-weight:600}

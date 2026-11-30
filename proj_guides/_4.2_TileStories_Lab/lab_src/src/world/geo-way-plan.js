@@ -19,7 +19,9 @@
    hold_s: with Today's city on the wall, a place held in view this long (the nearest the screen's middle, the camera at rest) is in focus
    as a tapped one; hold_frac: how near the screen's middle (a share of its width); ring_max: the "all of Lisbon around you" ring's places */
 var GEO_WAY_RULES={tram_min:30,km_dec_under:10,step_deg:5,apps:["ask","google","apple","geo"],transit:{wait_min:8,kmh:15},hold_s:1.5,hold_frac:0.35,ring_max:4,
-  url:{google:"https://www.google.com/maps/dir/?api=1&destination={lat},{lon}&travelmode=walking",apple:"https://maps.apple.com/?daddr={lat},{lon}&dirflg=w",geo:"geo:{lat},{lon}?q={lat},{lon}"}};
+  url:{google:"https://www.google.com/maps/dir/?api=1&destination={lat},{lon}&travelmode=walking",apple:"https://maps.apple.com/?daddr={lat},{lon}&dirflg=w",geo:"geo:{lat},{lon}?q={lat},{lon}",
+    /* (round The developer's notes) See it in Street View: a link only (Unity: Application.OpenURL; the Google Maps app takes it when installed) */
+    streetview:"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint={lat},{lon}"}};
 
 /* ----- You are here (M9) ----- */
 /* the wall's site on the wall: {x, y, inside, end ("left" | "right" | ""), past_m (metres from that end's shore to the site)}; null

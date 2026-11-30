@@ -1,7 +1,28 @@
-# The TileStories Editor index (version 2.36.0, edit in place, 2026-11-30)
+# The TileStories Editor index (version 2.37.0, edit in place, 2026-11-30)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.37.0** (2026-11-30) records round The developer's notes: Feedback, session roles and the small adds (calls 225, 226;
+`_4.11` §8.13). **One node is added: 1.7 Feedback** (the App tab's first line names it); rows are added on 1.3, 2.3, 2.6, 3.1, 3.3.7,
+6.0 and 6.2:
+- **1.7 Feedback** (new, [D], `D.app.feedback`, its part `ap:feedback`): Where messages go (the form service's name), Suggest a correction ·
+  Add something, Ask for an opinion (At a tour's or a route's end · At a route's end only · Never), Study mode (Off) with SUS and UEQ-S and
+  the experiments (an accordion: How places show, The visit length, The style; each Off · On), Automatic metrics (On, after consent · Off),
+  the event's fields (read only), the consent's words (Aa), the live log (LAB ONLY: the outbox, Export JSON, the sheet's CSV). Unity
+  `FeedbackSettings`, `FeedbackOutbox`, `ConsentView`, `ExperimentRule`, `MetricsLogger`.
+- **3.3.7 Card** gains **Learn more** (`pl:learnmore`: one row family, an accordion of the place's links, each Kind, its words, its
+  address, Remove; + Add a link). Data `place.learnMore[]` {kind, title, url}.
+- **1.3 Screens › Capture and share** gains **The postcard as a story** (`ap:capstory`: On · Off, its stickers and its brushes read only)
+  and **A short clip** (`ap:clip`: On · Off). Data `D.app.capture.story`, `.clip`.
+- **2.3 Labels and tags** gains **Numbers on the places** (Off · On, `D.wall.labelNumbers`). **2.6 Select, Filter & Search** gains
+  **Today's city · Pins** (By today's state · By fate, `D.app.main.minimap.pins`) and **Markers by the visit's topic** (On · Off,
+  `D.wall.topicRank`).
+- **3.1 The wall › On the wall** gains **Caption anchors** (`wall:captions`: an accordion, each caption's place and spot; the Lab's two are
+  stand-ins) and **Under the river (Fun)** (On · Off, `D.wall.underRiver`).
+- **6.0 › Shared play** gains **Roles** (Off · A guide and followers, `D.app.shared.roles`). **6.2 Games** gains **The month's
+  challenge** (`exp:challenge`: On · Off, its words, its goal and how many, From, To, its prize, Today's code at the desk, Try; data
+  `D.wall.challenge`).
 
 **Version 2.36.0** (2026-11-30) records round 80 → 100 % · The map, part 3 (calls 178, 222, 223; `_4.11` §8.3). No node moved; rows
 are added on 3.1 and 3.3.1, one look and one use on 5.2 and 3.1:
@@ -882,6 +903,7 @@ The eight tabs and their order were accepted on 2026-11-17 (D2 + D7, call 19). T
    4. Sound and haptics [D] · UI sounds, haptics, feedback events, the audio mix
    5. Policy [R] · what plays at once, device tier and comfort, the visitor gate (read only), the second reviewer, the pack tier budgets and the Wi-Fi rule (the packs: 5.5, D22)
    6. On every wall [I] · App-level Media here; App media (several walls only); cross-wall routes [V]. (Looks shared by several walls sit in each domain's "On every wall" group, D27.)
+   7. Feedback [D] · what the visitor tells the museum and what the app measures: the form's service, Suggest a correction · Add something, when the opinion is asked, study mode (SUS, UEQ-S, the experiments), automatic metrics and the consent's words; the Lab's live log
 2. **Marker Config** [D] (was "Global Scene") · the wall's marker system: how every marker looks and behaves
    1. Categories (and their interest labels)
    2. Hierarchy Levels (layers, picks, each level's own declared values)
@@ -922,7 +944,7 @@ Each tab opens with one line under its name: what it owns and, where it borders 
 
 | Tab | Its first line |
 |---|---|
-| 1 App | The app around every wall: profiles, the design system, the screens, sound and policy. A wall's own values are in Places › The wall. |
+| 1 App | The app around every wall: profiles, the design system, the screens, sound, policy and feedback. A wall's own values are in Places › The wall. |
 | 2 Marker Config | How every marker on this wall looks and behaves. A POI only picks from here; the wall itself (tracking, media, theme) is in Places › The wall. |
 | 3 Places | The wall, its zones and its POIs, one list each, in order: each place's own content. Their looks come from Marker Config, Detail Card and the Library. |
 | 4 Detail Card | The design every card and page follows. A place's blocks and words are in Places › its POI › Card. |
@@ -1606,6 +1628,7 @@ v1 listed three of these "outside the tabs". Version 2 lists all the audits foun
 | 1.4 Sound and haptics | [D] | haptics, strength, sounds (named **UI sounds**, look assets), volume, **feedback events** (was "the moments table": a named event → haptic + sound; a game, card, screen or On-tap layout picks one; among them "The mascot knocks", the haptic Double knock), **the audio mix**: the app-wide ducking rule (the voice ducks music and the sound of the place) | what plays at once (→ 1.5); the guide's music settings, incl. how far it sits under the voice (→ 7.1); sounds played on the wall (→ their Media here); which sound a card event plays (→ 4.1); which event a marker tap plays (→ 1.3 On tap) | `D.card.fb` (`B:phone/feedback.js:2`) → `D.app.feedback` (guess) | AudioSource one-shots; native haptics | B `s4h` (`B:editor/card-tab.js:111-116`) |
 | 1.5 Policy | [R] | **what plays at once:** showcase moments at once, loops in view, audio overlap (switch or queue), when earbuds disconnect, with the screen locked, the Android earbud check (A1 B11, A3 D7-D8); device tier, battery saver, lower the phone, freeze the frame, the budget rules; the second reviewer (Off; On for institutions); hand tracking used; the visitor gate (read only); the pack tier budgets, "offer before the visit on Wi-Fi", Showcase streaming; social switches for shared moments and visitor content, and its moderation (later; visitor content is never Media). | a wall's budget value and other quieter overrides, such as quiet hours (→ 3.1, E3); a kind's cost (→ code); a wall's marker effects on or off (→ 2.4); the mix (→ 1.4); the packs and the pack meter (→ 5.5, D22); the label rules (→ 5.6) | `D.app.policy` (proposed; M:233) | `EffectDirector`, `EffectGateRule`; `CCD:351, 355` | M (M:921-945); A1 #73-74; A3 D7-D8; A4 #52, #75 **Comfort** (`pol:comfort`, P9.0): the dead zone, the grace before Away (1 s), the tilt for Lowered (45°), the longest phone-up (45 s), Lowering the phone (Rest view, the default / Pause the tour). **During a tour: the rest of the wall** (Dimmed, the default / As is; P9.1, call 110 a): the spotlight on the told place. |
 | 1.6 On every wall | [I] | App-level Media here (uses that play on every wall); **App media**, the home of media shared by several walls (with one wall, it stays in the wall's Media, §1.5); cross-wall routes, a read-only list [V] (F23). | wall-level media (→ 3.1); routes (→ 6.1); looks several walls share (→ the "On every wall" group of each domain's look list, D27) | `app.json` (M:398) | `EffectUse` at App scope | M (M:942-944) |
+| 1.7 Feedback | [D] | **What the visitor tells the museum and what the app measures** (round The developer's notes): **Where messages go** (the form service and its form's name: Unity Web3Forms, to the museum's email); **Suggest a correction · Add something** (On · Off: every card's foot; a correction picks its block, then the field, the text now and the text proposed, the language and the app's version; read by a person, applied by hand in the POI Editor); **Ask for an opinion** (At a tour's or a route's end · At a route's end only · Never: five stars and a comment under What next?'s keepsakes, once a visit); **Study mode** (Off · On) with **SUS** and **UEQ-S** (their words the standard's, never edited) and **the experiments** (an accordion: How places show (Markers · Outlines), The visit length (Quick · Classic), The style (Premium · Playful), each Off · On: one option a visitor, picked from the anonymous id, kept for the visit, logged on every event); **Automatic metrics** (On, after consent · Off) and **the event's fields** (read only: the one schema); the consent's words (Aa); **the live log** (LAB ONLY: the outbox, Export JSON, the sheet's CSV) | a place's Learn more links (→ 3.3.7); the feedback events' haptics and sounds (→ 1.4) | `D.app.feedback` (endpoint, content, ask, study, sus, ueqs, metrics, experiments[]); the visitor's `P.fb` (consent, id, session, variant, asked) | FeedbackSettings (asset), FeedbackOutbox (Web3Forms; Unity Analytics; the study sheet by a Google Apps Script), ConsentView, ExperimentRule, MetricsLogger (PROPOSED) | the developer's notes (call 226) |
 
 ### 4.2 · Marker Config [D]
 

@@ -24,7 +24,7 @@ function c32(c,a){var h=function(v){v=Math.max(0,Math.min(255,Math.round(v)));re
 /* ----- the places' picks ----- */
 function placeLevel(p){return D.wall.levels.filter(function(l){return l.key===p.level})[0]||null}
 /* how a place shows at rest: its own presence, else its level's layers (point, region or both) */
-function placePresence(p){if(p.world.presence)return p.world.presence;var l=placeLevel(p);return!l?"point":l.layers.region&&l.layers.point?"both":l.layers.region?"region":"point"}
+function placePresence(p){var x=firstAnswer("world.presence",p);if(x)return x;if(p.world.presence)return p.world.presence;var l=placeLevel(p);return!l?"point":l.layers.region&&l.layers.point?"both":l.layers.region?"region":"point"}
 /* the look a place picks for a kind (point, region, on tap), a shape's own first for a region */
 function placeLookId(p,kind,sh){var l=placeLevel(p)||{},own=kind==="point"?p.world.point:kind==="region"?(sh&&sh.look)||p.world.region:p.world.tap,lv=kind==="point"?l.point:kind==="region"?l.region:l.tap;
   return own||lv||D.effects.picks[kind]}
@@ -89,12 +89,12 @@ function worldPlace(e,p,now,fp,tp,told){var tm=firstAnswer("world.placeTime",p,n
     drawWallRegion(e,p,q.sh,q.r,{T:T,t:now-WORLD.t0,f:f,alpha:dim,idle:!still})});
   var pt=placeLook(p,"point"),small=pres==="both";
   if(!showRegion||pres==="both"){var a=Math.max(0,Math.min(1,(now-start)/0.4));if(pt.fx.form==="still")a=1;else if(a<1)WORLD.busy=true;
-    drawWallPoint(x,p.pos.x,p.pos.y,1/e.sc*(small?0.75:1)*(prep?DEPTH_PREP.size:1)*(tm?tm.grow:1),p,pt,{a:a,f:showRegion?0:f,t:now,alpha:dim,gone:!!(tm&&tm.gone),ring:tm?tm.ring:true})}
+    drawWallPoint(x,p.pos.x,p.pos.y,(firstAnswer("world.placeRank",p)||1)/e.sc*(small?0.75:1)*(prep?DEPTH_PREP.size:1)*(tm?tm.grow:1),p,pt,{a:a,f:showRegion?0:f,t:now,alpha:dim,gone:!!(tm&&tm.gone),ring:tm?tm.ring:true})}
   var o=pt.o,kk=1/e.sc,lv=placeLevel(p),la=Math.max(0,Math.min(1,(now-start)/0.4))*dim;if(pt.fx.form==="still")la=dim;
   // a prepared place (call 153 d) keeps its quieter marker and no name: the Depth's own places lead
   if(prep||!prefOf("labels")||lv&&lv.layers.label===false||o.label==="off"||o.label==="focus"&&!f)return;
   // a lost place's year: its short tag at rest, the whole words in focus (world/time-wall.js twlTag)
-  var tg=tm?(f>0.5&&tm.tagFocus?tm.tagFocus:tm.tag):"",Rm=o.size_pt/2*kk*(small?0.75:1),name=L(p.name)+(tg?(tm.tagShort&&tg===tm.tag?" ":" · ")+tg:"");
+  var tg=tm?(f>0.5&&tm.tagFocus?tm.tagFocus:tm.tag):"",Rm=o.size_pt/2*kk*(small?0.75:1),name=pipe("world.labelName",L(p.name),p)+(tg?(tm.tagShort&&tg===tm.tag?" ":" · ")+tg:"");
   if(showRegion&&pres==="region"){var b=placeBox(p);drawWallLabel(e,name,b.x0,b.y0-(o.label_pt/2+10)*kk,kk,o,la,"left",p)}
   else if(o.label_pos==="below")drawWallLabel(e,name,p.pos.x,p.pos.y+Rm+(wallLabelPt(o)/2+10)*kk,kk,o,la,"center",p);
   else drawWallLabel(e,name,p.pos.x+Rm+6*kk,p.pos.y,kk,o,la,"left",p)}

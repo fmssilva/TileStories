@@ -178,7 +178,7 @@ function capSheetHtml(){var k=ui.cap.open,pic=ui.cap.pics[k],busy=ui.cap.busy||!
   return'<div class="cap-head"><b class="cap-title '+compCls("type",["title"])+'">'+TXH(CAP_TITLE[k])+'</b>'+compHtml("iconButton",{icon:"close",kind:"plain",hook:"cap-x",aria:TXT("cap_close"),attrs:' data-cap="done"'})+'</div>'+
     '<div class="cap-pic'+(busy?" cap-pic--busy":"")+'">'+(busy?'<i class="cap-wait" aria-hidden="true"></i>':'<img src="'+pic.url+'" alt="'+TXH(CAP_ALT[k])+'" data-cap-pic="'+k+'">')+'</div>'+
     (k==="selfie"?'<p class="cap-honest '+compCls("type",["caption"])+'">'+TXH("cap_selfie_honest")+'</p>':"")+
-    '<div class="cap-acts">'+tb("share","cap_share","main","send")+other+card+'</div>'+(ui.cap.shared?'<p class="cap-status '+compCls("type",["caption"])+'" role="status">'+TXH(ui.cap.shared.how==="share"?"cap_shared":"cap_saved")+'</p>':"")}
+    '<div class="cap-acts">'+tb("share","cap_share","main","send")+pipe("cap.acts","",k)+other+card+'</div>'+(ui.cap.shared?'<p class="cap-status '+compCls("type",["caption"])+'" role="status">'+TXH(ui.cap.shared.how==="share"?"cap_shared":"cap_saved")+'</p>':"")}
 function capDraw(){var e=ph.querySelector(".cap-sheet");if(!ui.cap.open){if(e)e.remove();return}var h=capSheetHtml();if(e&&e._h===h)return;if(e)e.remove();
   var w=document.createElement("div");w.innerHTML=compHtml("panel",{kind:"solid",bare:true,hook:"cap-sheet"+(capTextL()?" cap-sheet--l":""),attrs:' role="dialog" aria-label="'+TXH(CAP_TITLE[ui.cap.open])+'"',html:h});e=w.firstChild;e._h=h;ph.appendChild(e)}
 
@@ -193,7 +193,7 @@ function capShare(){var k=ui.cap.open,pic=k&&ui.cap.pics[k];if(!pic||!pic.canvas
 
 /* ----- What next?'s keepsakes row (the route's end and a tour's end): the offer's line and Not now while it is offered ----- */
 function capRowHtml(){if(!capOn())return"";var ch=function(k,w,ic){return compHtml("chip",{label:TXT(w),icon:ic,attrs:' data-cap="'+k+'"'})},
-    chips=(capIs("postcard")?ch("postcard","cap_postcard","camera"):"")+(capIs("selfie")?ch("selfie","cap_selfie","user"):"")+(capIs("card")?ch("card","cap_card","route"):"");if(!chips)return"";
+    chips=pipe("cap.chips",(capIs("postcard")?ch("postcard","cap_postcard","camera"):"")+(capIs("selfie")?ch("selfie","cap_selfie","user"):"")+(capIs("card")?ch("card","cap_card","route"):""));if(!chips)return"";
   return'<div class="cap-row'+(ui.cap.offer?" cap-row--offer":"")+'" data-cap-row="'+(ui.cap.offer?"offer":"row")+'">'+(ui.cap.offer?'<p class="cap-say '+compCls("type",["body"])+'">'+TXH("cap_offer")+'</p>':'<small class="cap-eye '+compCls("type",["eyebrow"])+'">'+TXH("cap_row")+'</small>')+
     '<div class="cap-chips">'+chips+(ui.cap.offer?compHtml("chip",{label:TXT("cap_not_now"),attrs:' data-cap="notnow"'}):"")+'</div></div>'}
 on("te.top",function(h){return capRowHtml()+h});
