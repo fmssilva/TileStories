@@ -1,0 +1,136 @@
+<title>On Tap Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design decision for one developer, PT-PT
+   IDEA a museum label wall: each concept is a plaque you compare
+   PICTURE the two recommended heroes large, then each concept's contact sheet
+   COLOUR azulejo paper ground, cobalt ink, sun accent for the recommendation
+   TYPE Fraunces 600 + Atkinson Hyperlegible
+   LAYOUT verdict + two heroes side by side; concepts as full-width bands; phone stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ec,#12151c);--card:light-dark(#fff,#1b1f28);--ink:light-dark(#15204a,#e9ecf5);--ink2:light-dark(#4a5375,#aab2c8);--line:light-dark(#dcd6c6,#2d3342);--cobalt:light-dark(#1f3fa8,#8fa8ff);--sun:light-dark(#9a5a00,#f5b544);--chip:light-dark(#ebe6d8,#252a36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0 0 10px}
+h1{font-size:clamp(30px,4.6vw,48px)}
+h2{font-size:clamp(21px,2.8vw,28px)}
+h3{font-size:17px;margin:14px 0 6px}
+p{margin:0 0 10px;max-width:72ch}
+ul{margin:0 0 10px;padding-left:18px}
+li{margin-bottom:4px}
+.band{padding-block:clamp(22px,3.2vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--cobalt);color:light-dark(#fff,#0d1020);border-top:0}
+.top p{color:inherit;opacity:.93;font-size:17px}
+.cta{display:inline-block;margin-top:6px;background:light-dark(#fff,#0d1020);color:var(--cobalt);font-weight:700;border-radius:999px;padding:10px 18px;text-decoration:none}
+.heroes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.shot{display:block;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:zoom-in;padding:0}
+.shot img{display:block;width:100%;height:auto;border-radius:12px}
+.cap{font-size:14px;color:var(--ink2);margin-top:6px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:start}
+.rec{display:inline-block;background:var(--chip);color:var(--sun);font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--ink2)}
+td.n{text-align:center;font-variant-numeric:tabular-nums}
+tr.pick td{font-weight:700}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.q p{margin-bottom:6px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog img{max-width:96vw;max-height:94vh;display:block;border-radius:8px}
+dialog::backdrop{background:rgba(5,8,20,.85)}
+@media(max-width:900px){.heroes{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.qs{grid-template-columns:1fr}}
+</style>
+
+<section class="band top"><div class="wrap">
+<h1>On tap: uma placa premium e um cacho de balões</h1>
+<p>Cinco formas de abrir um lugar, cada uma em Premium e Playful, claro e escuro, vistas de frente e a 45°. A minha recomendação: Premium fica com um painel único, mas como uma placa com profundidade; Playful passa a ser um cacho de balões. As outras ficam como opções no Editor.</p>
+<a class="cta" href="proto.html">Abrir a sandbox interativa ▸</a>
+<p class="cap" style="color:inherit;opacity:.85;margin-top:8px">Na sandbox: rodar a câmara até 60°, dar um passo ao lado, sol, abrir Media, tocar a entrada. Melhor num computador.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Os dois recomendados</h2>
+<div class="heroes">
+<div><button class="shot" data-src="prints/hero_premium_light_panel.png"><img src="prints/hero_premium_light_panel.png" alt="Premium claro: placa de papel" loading="lazy"></button><div class="cap">Premium claro: placa de papel, foto recuada atrás do arco.</div></div>
+<div><button class="shot" data-src="prints/hero_premium_dark_panel.png"><img src="prints/hero_premium_dark_panel.png" alt="Premium escuro: placa em arco" loading="lazy"></button><div class="cap">Premium escuro: placa em arco, foto sob uma faixa escura.</div></div>
+<div><button class="shot" data-src="prints/hero_playful_light_balloon.png"><img src="prints/hero_playful_light_balloon.png" alt="Playful claro: balões" loading="lazy"></button><div class="cap">Playful claro: o balão grande tem foto e título; cada ação é um balão.</div></div>
+<div><button class="shot" data-src="prints/hero_playful_dark_balloon.png"><img src="prints/hero_playful_dark_balloon.png" alt="Playful escuro: balões" loading="lazy"></button><div class="cap">Playful escuro.</div></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+<div>
+<h2>As tuas perguntas, respondidas</h2>
+<ul>
+<li><b>Linha mais visível:</b> 3 pt com halo de 2 pt (lê-se ao sol), anel de 24 pt no marcador, ponto onde toca o painel.</li>
+<li><b>Linha ou mola:</b> linha reta no Premium, fio desenhado no Playful. A mola fica como opção: ao longe e de lado parece ruído.</li>
+<li><b>Atrás do modelo 3D:</b> a linha contorna o modelo por defeito; "a direito, tracejada através do modelo" é opção.</li>
+<li><b>Marcador com modelo ou região:</b> Mostrar · Ponto pequeno · Esconder, no Editor. Padrão: ponto pequeno, para a linha ter um início visível.</li>
+<li><b>Modo claro mais claro:</b> o Premium claro é papel opaco, letra escura, um filete dourado. Já não é um painel escuro.</li>
+<li><b>Premium mais high-end:</b> a foto fica 1,6 cm atrás de uma janela em arco e mexe-se com o telemóvel: profundidade real.</li>
+</ul>
+</div>
+<div>
+<ul>
+<li><b>Rodar a câmara:</b> o painel fica colado ao seu sítio na parede. Até 30° fica plano; depois abre como uma porta para o telemóvel, por isso nunca é visto a mais de 30°. A 60° o texto ainda tem ≥ 13 pt. "Virado para o telemóvel" fica como opção.</li>
+<li><b>Sub-botões (Media):</b> Premium abre por dentro (a fila de botões troca pelos 4 tipos e "‹ Media"); balões: sobem 4 balões pequenos.</li>
+<li><b>Um painel ou vários elementos a flutuar:</b> os elementos soltos (como o teu cartão de visita) são os mais "wow", mas tapam mais parede e num telemóvel de 390 pt ficam apertados. Ficam para tablet e paisagem.</li>
+<li><b>Botões à volta (anel):</b> funcionam, mas cobrem a parede à volta do lugar. Ficam como opção.</li>
+<li><b>Mais divertido:</b> o balão enche-se a partir do nó e balança devagar (parado com Movimento reduzido). Opções: tabuleta de madeira, nota presa com fita.</li>
+<li><b>Contraste ao sol:</b> 148 textos em 20 imagens, o pior é 5,0:1.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Comparação (1 fraco a 5 melhor)</h2>
+<div class="scroll"><table>
+<thead><tr><th>Proposta</th><th>Wow</th><th>Clareza</th><th>Ao sol</th><th>Parede livre</th><th>Desempenho</th><th>Custo</th><th>Diversão</th></tr></thead>
+<tbody>
+<tr class="pick"><td>1 Painel (placa / bolha)</td><td class="n">4</td><td class="n">5</td><td class="n">5</td><td class="n">3</td><td class="n">5</td><td>baixo</td><td class="n">3</td></tr>
+<tr><td>2 Constelação de planos</td><td class="n">5</td><td class="n">2</td><td class="n">3</td><td class="n">2</td><td class="n">3</td><td>alto</td><td class="n">2</td></tr>
+<tr><td>3 Painel + anel de botões</td><td class="n">3</td><td class="n">4</td><td class="n">4</td><td class="n">2</td><td class="n">4</td><td>médio</td><td class="n">4</td></tr>
+<tr><td>4 Leque de cartões</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">3</td><td class="n">4</td><td>médio</td><td class="n">3</td></tr>
+<tr class="pick"><td>5 Objeto: balões / atril</td><td class="n">5 / 3</td><td class="n">4</td><td class="n">4 / 5</td><td class="n">3</td><td class="n">4</td><td>médio</td><td class="n">5</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Cada proposta, de frente e a 45°</h2>
+<div class="heroes" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))">
+<div><button class="shot" data-src="prints/c1_panel_0_45.png"><img src="prints/c1_panel_0_45.png" alt="1 Painel" loading="lazy"></button><div class="cap">1 Painel: placa (Premium), bolha (Playful).</div></div>
+<div><button class="shot" data-src="prints/c2_const_0_45.png"><img src="prints/c2_const_0_45.png" alt="2 Constelação" loading="lazy"></button><div class="cap">2 Constelação: planos soltos a profundidades diferentes.</div></div>
+<div><button class="shot" data-src="prints/c3_ring_0_45.png"><img src="prints/c3_ring_0_45.png" alt="3 Painel e anel" loading="lazy"></button><div class="cap">3 Painel compacto + botões em arco à volta do marcador.</div></div>
+<div><button class="shot" data-src="prints/c4_fan_0_45.png"><img src="prints/c4_fan_0_45.png" alt="4 Leque" loading="lazy"></button><div class="cap">4 Leque: três cartões que se desdobram do marcador.</div></div>
+<div><button class="shot" data-src="prints/c5_object_0_45.png"><img src="prints/c5_object_0_45.png" alt="5 Objeto" loading="lazy"></button><div class="cap">5 Objeto: atril (Premium), balões (Playful).</div></div>
+<div><button class="shot" data-src="prints/camera_turn.png"><img src="prints/camera_turn.png" alt="Rodar a câmara" loading="lazy"></button><div class="cap">Rodar a câmara: 0, 30, 45, 60° e passos ao lado.</div></div>
+<div><button class="shot" data-src="prints/media_open.png"><img src="prints/media_open.png" alt="Media aberto" loading="lazy"></button><div class="cap">Media aberto em cada proposta.</div></div>
+<div><button class="shot" data-src="prints/options.png"><img src="prints/options.png" alt="Opções" loading="lazy"></button><div class="cap">Marcador, linha à volta ou através do modelo, estilos de linha, tabuleta, nota.</div></div>
+<div><button class="shot" data-src="prints/sun_all.png"><img src="prints/sun_all.png" alt="Parede ao sol" loading="lazy"></button><div class="cap">Todas numa parede ao sol.</div></div>
+<div><button class="shot" data-src="prints/entrance_strip.png"><img src="prints/entrance_strip.png" alt="Entrada" loading="lazy"></button><div class="cap">A entrada dos dois recomendados, passo a passo.</div></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Para ti</h2>
+<div class="qs">
+<div class="q"><p><b>1. Playful: balões ou a bolha atual?</b></p><span class="rec">Recomendo: balões por defeito; a bolha fica para públicos mais velhos</span></div>
+<div class="q"><p><b>2. A opção "wow" do Premium: leque ou constelação?</b></p><span class="rec">Recomendo: leque; a constelação só em tablet ou paisagem</span></div>
+<div class="q"><p><b>3. Marcador quando há modelo 3D ou região: ponto pequeno ou esconder?</b></p><span class="rec">Recomendo: ponto pequeno</span></div>
+<div class="q"><p><b>4. Pessoas a passar à frente tapam o painel (oclusão real)? Testar na quinta?</b></p><span class="rec">Recomendo: sim, desligado por defeito; só em telemóveis com sensor de profundidade</span></div>
+</div>
+<p class="cap" style="margin-top:14px">Depois da tua escolha, uma ronda do Lab constrói-a no protótipo (com todas as opções no Editor, 1.3.5), e o Unity faz o On tap no M3.</p>
+</div></section>
+
+<dialog id="lb"><img id="lbimg" alt=""></dialog>
+<script>
+{
+const lb=document.getElementById('lb'),im=document.getElementById('lbimg');
+document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.src;im.alt=b.querySelector('img').alt;try{lb.showModal()}catch(e){lb.setAttribute('open','')}}));
+lb.addEventListener('click',()=>lb.close());
+}
+</script>

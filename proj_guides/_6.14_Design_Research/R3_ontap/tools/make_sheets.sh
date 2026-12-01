@@ -1,0 +1,17 @@
+#!/bin/sh
+# R3 prints from the captured frames: sh tools/make_sheets.sh <framesdir>  (run from R3_ontap/; writes prints/*.png, each <= 700 KB)
+F=$1; O=prints; S="python tools/sheets.py sheet"
+LOOKS="Premium light|Premium dark|Playful light|Playful dark"
+n=1
+for c in panel const ring fan object; do
+  case $c in panel) T="1 Panel (shadow-box plaque / bubble)";; const) T="2 Constellation (planes at depth)";; ring) T="3 Panel + ring";;
+    fan) T="4 Fan-out (layered cards)";; object) T="5 Object (Premium lectern / Playful balloon)";; esac
+  $S $O/c${n}_${c}_0_45.png "$T at 0 and 45 deg" "$LOOKS" "0 deg=$F/${c}_pl_0.png,$F/${c}_pd_0.png,$F/${c}_yl_0.png,$F/${c}_yd_0.png;45 deg=$F/${c}_pl_45.png,$F/${c}_pd_45.png,$F/${c}_yl_45.png,$F/${c}_yd_45.png" 0.62
+  n=$((n+1))
+done
+$S $O/sun_all.png "Sunlit wall (contrast check frames), 0 deg" "$LOOKS" "1=$F/panel_pl_sun.png,$F/panel_pd_sun.png,$F/panel_yl_sun.png,$F/panel_yd_sun.png;2=$F/const_pl_sun.png,$F/const_pd_sun.png,$F/const_yl_sun.png,$F/const_yd_sun.png;3=$F/ring_pl_sun.png,$F/ring_pd_sun.png,$F/ring_yl_sun.png,$F/ring_yd_sun.png;4=$F/fan_pl_sun.png,$F/fan_pd_sun.png,$F/fan_yl_sun.png,$F/fan_yd_sun.png;5=$F/object_pl_sun.png,$F/object_pd_sun.png,$F/object_yl_sun.png,$F/object_yd_sun.png" 0.36
+$S $O/media_open.png "Media's sub-buttons open: inline swap, accordion, ring turn, arc fan, balloons" "1 Panel|2 Constellation|3 Ring|4 Fan|5 Object" "Prem light=$F/media_panel_pl.png,$F/media_const_pl.png,$F/media_ring_pl.png,$F/media_fan_pl.png,$F/media_object_pl.png;Play dark=$F/media_panel_yd.png,$F/media_const_yd.png,$F/media_ring_yd.png,$F/media_fan_yd.png,$F/media_object_yd.png" 0.5
+$S $O/entrance_mid.png "Entrance mid-frame (Premium 0.40 s, Playful 0.45 s)" "1 Panel|2 Constellation|3 Ring|4 Fan|5 Object" "Prem light=$F/mid_panel_pl.png,$F/mid_const_pl.png,$F/mid_ring_pl.png,$F/mid_fan_pl.png,$F/mid_object_pl.png;Play light=$F/mid_panel_yl.png,$F/mid_const_yl.png,$F/mid_ring_yl.png,$F/mid_fan_yl.png,$F/mid_object_yl.png" 0.5
+$S $O/entrance_strip.png "Entrance of the recommended defaults" "0.08 s|0.20 s|0.35 s|0.50 s|end" "Panel PL=$F/ent_panel_pl_0.08.png,$F/ent_panel_pl_0.2.png,$F/ent_panel_pl_0.35.png,$F/ent_panel_pl_0.5.png,$F/ent_panel_pl_9.png;Balloon YL=$F/ent_object_yl_0.08.png,$F/ent_object_yl_0.2.png,$F/ent_object_yl_0.35.png,$F/ent_object_yl_0.5.png,$F/ent_object_yl_9.png" 0.5
+$S $O/camera_turn.png "Camera turn and step: sticky on the wall, hinge past 30 deg" "0 deg|30 deg|45 deg|60 deg|step -30 cm|30 deg + step 30" "Panel PL=$F/turn_panel_pl_0_0.png,$F/turn_panel_pl_30_0.png,$F/turn_panel_pl_45_0.png,$F/turn_panel_pl_60_0.png,$F/turn_panel_pl_0_-30.png,$F/turn_panel_pl_30_30.png;Bubble YD=$F/turn_panel_yd_0_0.png,$F/turn_panel_yd_30_0.png,$F/turn_panel_yd_45_0.png,$F/turn_panel_yd_60_0.png,$F/turn_panel_yd_0_-30.png,$F/turn_panel_yd_30_30.png;Balloon YL=$F/turn_object_yl_0_0.png,$F/turn_object_yl_30_0.png,$F/turn_object_yl_45_0.png,$F/turn_object_yl_60_0.png,$F/turn_object_yl_0_-30.png,$F/turn_object_yl_30_30.png" 0.42
+$S $O/options.png "Options: marker with a model, line route, line style, Playful objects" "a|b|c|d" "Marker=$F/opt_marker_show.png,$F/opt_marker_dot.png,$F/opt_marker_hide.png,;Route=$F/opt_route_auto.png,$F/opt_route_direct.png,,;Line=$F/opt_line_straight.png,$F/opt_line_string.png,$F/opt_line_spring.png,;Object=$F/opt_obj_sign_yl.png,$F/opt_obj_sign_yd.png,$F/opt_obj_note_yl.png,$F/opt_obj_note_yd.png" 0.45
