@@ -149,8 +149,7 @@ namespace TileStories.Editor.Tests
 
         private void OpenTab(string tab)
         {
-            var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
-            _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, tab));
+            _window.SetWindowField("_selectedTab", tab);
         }
 
         // Scroll the window so one drawn control is inside it, the way a person scrolls to it (the shared helper)
@@ -219,7 +218,7 @@ namespace TileStories.Editor.Tests
                 // - the window the developer edits in: the shipped config (what the scene runs), Detail Card > Card Texts open
                 var config = ShippedConfig();
                 _window = new PoiEditorWindowHost(config, "_showCardTexts");
-                OpenTab("DetailCard");
+                OpenTab("words");
                 yield return _window.WaitForRepaint();
 
                 // 1. real typing in Card Texts: the close button's wording changes on the open card
@@ -241,7 +240,7 @@ namespace TileStories.Editor.Tests
                 var blockFoldouts = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_cardBlockFoldouts", Instance).GetValue(_window.Editor);
                 blockFoldouts["lamp/" + lamp.card.blocks[mapIndex].key] = true;
                 _window.SetWindowField("_showPoiCardContent", true);
-                OpenTab("SpecificMarker");
+                OpenTab("places");
                 yield return _window.WaitForRepaint();
                 yield return ScrollWindowTo("Block field heading en#" + mapIndex);
                 yield return _window.ReplaceText("Block field heading en#" + mapIndex, "Live heading");
@@ -318,7 +317,7 @@ namespace TileStories.Editor.Tests
                 Assert.IsNull(UnityEngine.Object.FindFirstObjectByType<CardGalleryHarness>(), "precondition: the wall scene is running, not the gallery");
 
                 _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardContainer");
-                OpenTab("DetailCard");
+                OpenTab("card");
                 yield return _window.WaitForRepaint();
                 yield return ScrollWindowTo("Card gallery open#0");
                 _window.Click("Card gallery open#0");

@@ -77,8 +77,7 @@ namespace TileStories.Editor.Tests
                 var config = TestWall.Load();
                 _window = new PoiEditorWindowHost(config, "_showCardSections");
                 _window.SetWindowField("_showCardNavigation", true);
-                var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
-                _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "DetailCard"));
+                _window.SetWindowField("_selectedTab", "card");
                 yield return _window.WaitForRepaint();
 
                 // - a real drag along Tint Depth's track, inside the track and inside one editor tick (press, moves, release): one undo step

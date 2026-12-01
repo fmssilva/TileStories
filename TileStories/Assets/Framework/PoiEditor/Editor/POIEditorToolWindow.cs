@@ -16,16 +16,6 @@ namespace TileStories.Editor
     // - Config data mutations use a local snapshot history for Ctrl+Z / Ctrl+Y.
     public partial class POIEditorToolWindow : EditorWindow
     {
-
-        private enum TabSelection
-        {
-            GlobalScene,
-            SpecificMarker,
-            DetailCard
-        }
-
-        private TabSelection _selectedTab = TabSelection.GlobalScene;
-
         private const string DefaultWallDataFolder = EditorPaths.DefaultWallData;
         private const string DefaultPrefabPath = FrameworkPaths.MarkerPrefab;
         private const string DefaultIconLibraryPath = FrameworkPaths.MarkerIconLibrary;
@@ -345,12 +335,15 @@ namespace TileStories.Editor
             SceneView.duringSceneGui -= HandleOrientationPreviewSceneGui;
         }
 
+        // The window: tab 0's chrome (the developer's scene configuration and rig, then Save / Undo / Redo), the index's tab bar, then
+        // the selected tab's outline in its scroll view (Shell/POIEditorToolWindow.Outline.cs)
         private void OnGUI()
         {
             EndEditGestureIfFocusMoved();
             HandleUndoShortcuts();
 
-            DrawTopConfigAndActions();
+            DrawPart("tools:chrome");
+            DrawPart("tools:editing");
 
             if (_config == null)
             {
@@ -358,59 +351,11 @@ namespace TileStories.Editor
                 return;
             }
 
-            // Tab buttons with constant base colors (Global Scene = blue, Specific Marker = green, Detail Card = amber)
-            var originalBgColor = GUI.backgroundColor;
-
-            using (new EditorGUILayout.HorizontalScope())
-            {
-                // Global Scene tab button (always blue)
-                var globalTabStyle = new GUIStyle(GUI.skin.button);
-                globalTabStyle.fontStyle = FontStyle.Bold;
-                globalTabStyle.normal.textColor = TabTextColor;
-                globalTabStyle.onNormal.textColor = TabTextColor;
-                GUI.backgroundColor = GlobalSceneTabColor;
-                if (GUILayout.Button("Global Scene", globalTabStyle, GUILayout.Height(26f), GUILayout.ExpandWidth(false)))
-                    _selectedTab = TabSelection.GlobalScene;
-
-                // Specific Marker tab button (always green)
-                var specificTabStyle = new GUIStyle(GUI.skin.button);
-                specificTabStyle.fontStyle = FontStyle.Bold;
-                specificTabStyle.normal.textColor = TabTextColor;
-                specificTabStyle.onNormal.textColor = TabTextColor;
-                GUI.backgroundColor = SpecificMarkerTabColor;
-                if (GUILayout.Button("Specific Marker", specificTabStyle, GUILayout.Height(26f), GUILayout.ExpandWidth(false)))
-                    _selectedTab = TabSelection.SpecificMarker;
-
-                // Detail Card tab button (always amber): the card domains (_3.1 / _3.2 / _3.3)
-                var cardTabStyle = new GUIStyle(GUI.skin.button);
-                cardTabStyle.fontStyle = FontStyle.Bold;
-                cardTabStyle.normal.textColor = TabTextColor;
-                cardTabStyle.onNormal.textColor = TabTextColor;
-                GUI.backgroundColor = DetailCardTabColor;
-                if (GUILayout.Button("Detail Card", cardTabStyle, GUILayout.Height(26f), GUILayout.ExpandWidth(false)))
-                    _selectedTab = TabSelection.DetailCard;
-            }
-
-            GUI.backgroundColor = originalBgColor;
-
-            // Tab buttons are a fixed header above; this scroll wraps only the
-            // active tab's content (each rendered inside DrawTabContentContainer's
-            // colored border) so the tab row never scrolls away. No spacer between.
+            // The tab bar is a fixed header; the scroll wraps only the selected tab's outline (inside DrawTabContentContainer's
+            // coloured border) so the tab row never scrolls away. No spacer between them.
+            DrawPart("tools:nav");
             _scrollPos = EditorGUILayout.BeginScrollView(_scrollPos);
-            switch (_selectedTab)
-            {
-                case TabSelection.GlobalScene:
-                    DrawConfigMutationScope(() => DrawTabContentContainer(DrawGlobalSceneOptions, GlobalSectionColor), refreshRigOnChange: true);
-                    break;
-                case TabSelection.SpecificMarker:
-                    DrawConfigMutationScope(() => DrawTabContentContainer(DrawSpecificMarkerOptions, SpecificMarkerTabColor), refreshRigOnChange: true);
-                    break;
-                case TabSelection.DetailCard:
-                    // - no rig refresh: nothing on this tab changes a marker
-                    DrawConfigMutationScope(() => DrawTabContentContainer(DrawDetailCardOptions, DetailCardTabColor), refreshRigOnChange: false);
-                    break;
-            }
-
+            DrawSelectedTab();
             EditorGUILayout.EndScrollView();
         }
 
@@ -551,7 +496,10 @@ namespace TileStories.Editor
             }
         }
 
-        private void DrawTopConfigAndActions()
+        // Tab 0 > 0.7 Unity's developer chrome: the scene configuration (the wall data folder, the marker prefab, the wall mesh) and
+        // Load & Populate Rig / Clear Rig
+        [EditorPart("tools:chrome")]
+        private void DrawDeveloperChromePart()
         {
             _showTopConfig = EditorGUILayout.Foldout(_showTopConfig, "Scene Configuration", true, CreateFoldoutStyle(SceneConfigSectionColor));
             if (_showTopConfig)
@@ -593,7 +541,12 @@ namespace TileStories.Editor
                 GUI.color = previousColor;
             }
             EditorRowEnd();
+        }
 
+        // Tab 0 > 0.1 Editing: Save All to JSON, Undo and Redo (the per-document history)
+        [EditorPart("tools:editing")]
+        private void DrawEditingPart()
+        {
             // Shared row: transparent indent spacer + width capped to
             // max(MinRowWidth, min(visible panel, MaxRowWidth)). Undo/Redo
             // keep their fixed 85px; Save takes the remaining width.

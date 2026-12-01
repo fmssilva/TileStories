@@ -40,11 +40,12 @@ namespace TileStories.Tests
         private readonly LayoutStruggleGuard _layoutGuard = new();
 
         // The wall scene carries the real AR/tracking SDK, which logs an error every frame it finds no
-        // device camera (expected in the Editor). Only that is tolerated: any other error fails the test.
+        // device camera (expected in the Editor), and now and then Immersal's own start finds no ARCameraManager in the
+        // Editor (seen in CORE and FULL, green alone). Only those are tolerated: any other error fails the test.
         private void CollectUnexpectedErrors(string message, string stack, LogType type)
         {
             if ((type == LogType.Error || type == LogType.Exception || type == LogType.Assert)
-                && !message.StartsWith("[ARFoundationSupport]"))
+                && !message.StartsWith("[ARFoundationSupport]") && !message.Contains("Could not find ARCameraManager"))
                 _unexpectedErrors.Add(type + ": " + message);
         }
 

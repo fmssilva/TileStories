@@ -1326,3 +1326,10 @@ MonoBehaviour:
       value: 'Back to the wall as painted'
     - lang: pt
       value: 'Voltar à parede como foi pintada'
+  - key: mascot_called
+    where: 'The mascot''s name, said in the guide''s lines where they write {name} (the tour''s steps).'
+    text:
+    - lang: en
+      value: 'Azu'
+    - lang: pt
+      value: 'Azu'

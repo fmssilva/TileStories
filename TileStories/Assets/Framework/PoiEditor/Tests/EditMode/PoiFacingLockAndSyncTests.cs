@@ -228,11 +228,11 @@ namespace TileStories.Tests
         public void Reveal_SwitchesToSpecificMarkerTab_ExpandsPoiAndPosition_AndQueuesScroll()
         {
             var poi = MakePoi(0f, 0f, 0f, false);
-            Assert.AreEqual("GlobalScene", GetField<object>(_window, "_selectedTab").ToString(), "Premise: window starts on Global Scene.");
+            Assert.AreEqual("global", GetField<object>(_window, "_selectedTab").ToString(), "Premise: window starts on Marker Config.");
 
             _window.RevealPoiInSpecificMarkerTab(poi);
 
-            Assert.AreEqual("SpecificMarker", GetField<object>(_window, "_selectedTab").ToString());
+            Assert.AreEqual("places", GetField<object>(_window, "_selectedTab").ToString());
             Assert.IsTrue(GetField<Dictionary<string, bool>>(_window, "_poiFoldouts")["poi_a"]);
             Assert.IsTrue(GetField<bool>(_window, "_showPoiPosition"));
             Assert.AreEqual("poi_a", GetField<string>(_window, "_pendingScrollPoiId"));

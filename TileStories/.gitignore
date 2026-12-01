@@ -104,6 +104,9 @@ InitTestScene*.unity*
 # files in platform-specific subfolders, for example:
 # /Assets/AddressableAssetsData/OSX/addressables_content_state.bin
 /[Aa]ssets/AddressableAssetsData/*/*.bin*
+# - and the .meta of those per-platform folders, which hold nothing else
+/[Aa]ssets/AddressableAssetsData/Android.meta
+/[Aa]ssets/AddressableAssetsData/iOS.meta
 
 # Visual Scripting auto-generated files
 /[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Flow/UnitOptions.db
@@ -121,6 +124,8 @@ MarkerGalleryScreenshots/
 # A wall's rendered voice packs: regenerable from the words and kept in a backup outside git (_6.0 section 9, Large files)
 /[Aa]ssets/Apps/*/Content/Voice/
 /[Aa]ssets/Apps/*/Content/Voice.meta
+# - its Content folder's .meta while the voice packs are all it holds (the importer makes the folder on every machine)
+/[Aa]ssets/Apps/*/Content.meta
 
 # Raw wall photos and print sources: large, outside Assets (Unity never imports them), backed up outside git
 /SourceMedia/

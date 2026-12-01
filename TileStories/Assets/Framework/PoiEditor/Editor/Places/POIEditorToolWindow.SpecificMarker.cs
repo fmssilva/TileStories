@@ -10,6 +10,8 @@ namespace TileStories.Editor
 {
     public partial class POIEditorToolWindow
     {
+        // 3.3 A POI: the POIs list, each POI with its sections (the index's 3.3.1-3.3.7), as it is today
+        [EditorPart("places:pois")]
         private void DrawSpecificMarkerOptions()
         {
             if (_config.pois == null || _config.pois.Count == 0)

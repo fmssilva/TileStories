@@ -68,7 +68,7 @@ namespace TileStories.Editor.Tests
                     foreach (string table in new[] { "Story page", "Story preview", "Template page" })
                         composed["dropdown/" + table + " motion effect#" + i] = true;
                 var tabField = type.GetField("_selectedTab", Instance);
-                tabField.SetValue(host.Editor, System.Enum.Parse(tabField.FieldType, tab));
+                tabField.SetValue(host.Editor, tab);
 
                 string[] before = JsonUtility.ToJson(host.Config, true).Split('\n');
                 yield return host.WaitForRepaint();
@@ -87,7 +87,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheShippedWall_WithEverySectionOpen_IsNeverChangedByDrawing()
         {
             var changes = new List<string>();
-            foreach (string tab in new[] { "GlobalScene", "SpecificMarker", "DetailCard" })
+            foreach (string tab in new[] { "app", "global", "places", "card", "library", "exp", "guide", "words" })
             {
                 var config = TestWall.Load();
                 Assert.Greater(config.pois.Count, 10, "precondition: the real wall, every POI opened");
@@ -118,7 +118,7 @@ namespace TileStories.Editor.Tests
                 "precondition: one broken link");
 
             var changes = new List<string>();
-            yield return DrawEverything(config, "SpecificMarker", changes);
+            yield return DrawEverything(config, "places", changes);
             CollectionAssert.IsEmpty(changes, "drawing changed the config:\n" + string.Join("\n", changes));
         }
 
@@ -142,7 +142,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(saved.key, BlockSurfaces.TemplateOf(story), "precondition: the story names a deleted template");
 
             var changes = new List<string>();
-            foreach (string tab in new[] { "SpecificMarker", "DetailCard" })
+            foreach (string tab in new[] { "places", "card" })
                 yield return DrawEverything(JsonUtility.FromJson<WallConfigData>(JsonUtility.ToJson(config)), tab, changes);
             CollectionAssert.IsEmpty(changes, "drawing changed the config:\n" + string.Join("\n", changes));
         }
@@ -209,7 +209,7 @@ namespace TileStories.Editor.Tests
 
             // ...and drawing every section of both tabs changes nothing
             var changes = new List<string>();
-            foreach (string tab in new[] { "GlobalScene", "SpecificMarker", "DetailCard" })
+            foreach (string tab in new[] { "app", "global", "places", "card", "library", "exp", "guide", "words" })
                 yield return DrawEverything(JsonUtility.FromJson<WallConfigData>(JsonUtility.ToJson(loaded)), tab, changes);
             CollectionAssert.IsEmpty(changes, "drawing changed the config:\n" + string.Join("\n", changes));
         }

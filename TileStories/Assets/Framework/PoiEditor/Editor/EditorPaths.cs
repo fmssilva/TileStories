@@ -12,9 +12,11 @@ namespace TileStories.Editor
         public static readonly string[] EditorRoots =
         {
             Root, FrameworkPaths.ServicesRoot + "/Editor", FrameworkPaths.WallRoot + "/Editor", FrameworkPaths.WallTimeRoot + "/Editor", FrameworkPaths.CardRoot + "/Editor",
-            FrameworkPaths.AppShellRoot + "/Editor",
+            FrameworkPaths.GuideRoot + "/Editor", FrameworkPaths.AppShellRoot + "/Editor",
         };
         public const string PoiEditor = Root;
+        // The POI Editor's one tree (tabs, nodes, rows, parts): the outline draws it, render_index.py writes EDITOR_INDEX.md from it
+        public const string EditorIndex = FrameworkPaths.Framework + "/PoiEditor/EditorIndex.json";
         public const string PoiEditorGlobalScene = PoiEditor + "/MarkerConfig";
         public const string PoiEditorPopups = PoiEditor + "/Popups";
 
@@ -34,5 +36,9 @@ namespace TileStories.Editor
 
         // - the device builds' output, next to Assets/ (git-ignored by the project's /[Bb]uilds/ line)
         public const string AndroidBuilds = "Builds/Android";
+
+        // - the Lab's rendered voice lines (voicesets.js and one folder of clips per set), outside the Unity project: the source the
+        //   voice packs are made from (VoicePackImporter)
+        public const string VoicebenchOut = "../proj_guides/_4.2_TileStories_Lab/voicebench/out";
     }
 }

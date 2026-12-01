@@ -58,19 +58,18 @@ namespace TileStories.Editor.Tests
             _asked.Clear();
             EditorDecision.Responder = request => { _asked.Add(request); return answer; };
             _window = new PoiEditorWindowHost(ShippedConfig(), foldout);
-            var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
-            _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, tab));
+            _window.SetWindowField("_selectedTab", tab);
             before?.Invoke();
             yield return _window.WaitForRepaint();
         }
 
         // Detail Card > Block Library, open
-        private IEnumerator OpenTheLibrary(DecisionAnswer answer = DecisionAnswer.Cancel) => Open("DetailCard", "_showCardBlockLibrary", answer);
+        private IEnumerator OpenTheLibrary(DecisionAnswer answer = DecisionAnswer.Cancel) => Open("card", "_showCardBlockLibrary", answer);
 
         // Specific Marker > `poiId` > Card Content, its block `blockKey` open (when given)
         private IEnumerator OpenCardContent(string poiId, string blockKey = null, params string[] composedParts)
         {
-            yield return Open("SpecificMarker", "_showPoiCardContent", DecisionAnswer.Cancel, () =>
+            yield return Open("places", "_showPoiCardContent", DecisionAnswer.Cancel, () =>
             {
                 Field<Dictionary<string, bool>>("_poiFoldouts")[poiId] = true;
                 if (blockKey != null) Field<Dictionary<string, bool>>("_cardBlockFoldouts")[poiId + "/" + blockKey] = true;

@@ -1,0 +1,178 @@
+using System;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+
+namespace TileStories.Editor
+{
+    // The one renderer of the POI Editor's tabs (EDITOR_INDEX 5.8 "How Unity draws the index"; `_6.1_Editor_Index/README.md` step 4):
+    // the tab bar is the index's eight tabs (0 Editor tools is the chrome above it), and a tab is drawn as its outline -- its first line,
+    // then each node's number, name, sub and count, then the node's parts in the index's order. A part with a drawer ([EditorPart(id)])
+    // is drawn by it, collapsed as it always was; a LAB part is skipped; a part drawn inside another drawer says where; a part nobody
+    // has built yet is one dimmed line with its status and block, and a node with nothing built is one dimmed line in all. A list node's items drawer draws the whole list (its sub-nodes are each
+    // item's sections). Only the open foldouts draw their rows, so a closed tab costs its lines.
+    public partial class POIEditorToolWindow
+    {
+        internal const string DefaultTab = "global";
+        private const string PlacesTab = "places";
+        private const float TabBarButtonHeight = 26f;
+        private const float OutlinePartGap = 4f;
+        // The tab bar wraps before the window's right edge
+        private const float TabBarRightMargin = 16f;
+
+        // The selected tab's index id (SessionState-like: kept with the window, never with the wall)
+        [SerializeField] private string _selectedTab = DefaultTab;
+
+        private Dictionary<string, Action> _partActions;
+
+        private static GUIStyle _outlineLineStyle, _outlineNodeStyle, _outlineSubStyle, _outlinePlannedStyle;
+        private static GUIStyle OutlineLineStyle => _outlineLineStyle ??= new GUIStyle(EditorStyles.miniLabel) { wordWrap = true };
+        private static GUIStyle OutlineNodeStyle => _outlineNodeStyle ??= new GUIStyle(EditorStyles.boldLabel);
+        private static GUIStyle OutlineSubStyle => _outlineSubStyle ??= new GUIStyle(EditorStyles.miniLabel) { wordWrap = true };
+        private static GUIStyle OutlinePlannedStyle => _outlinePlannedStyle ??= new GUIStyle(EditorStyles.miniLabel) { fontStyle = FontStyle.Italic };
+
+        // The count line of a list node's items (", 26 POIs"); the lists Unity draws today
+        private int? ItemCountOf(string listItems) => listItems switch
+        {
+            "places:pois" => _config?.pois?.Count ?? 0,
+            _ => (int?)null,
+        };
+
+        // Draw one part by its id, when it has a drawer; false when it has none
+        private bool DrawPart(string partId)
+        {
+            if (_partActions == null)
+            {
+                // - delegates, never MethodInfo.Invoke: Invoke wraps IMGUI's ExitGUIException and every popup would log an error
+                _partActions = new Dictionary<string, Action>();
+                foreach (var drawer in EditorPartRegistry.Drawers)
+                    _partActions[drawer.Key] = (Action)Delegate.CreateDelegate(typeof(Action), this, drawer.Value);
+            }
+            if (!_partActions.TryGetValue(partId, out var draw)) return false;
+            draw();
+            return true;
+        }
+
+        // The index's tabs as one row of buttons (wrapped when the window is narrow); the selected one at full colour
+        [EditorPart("tools:nav")]
+        private void DrawTabBar()
+        {
+            var originalBgColor = GUI.backgroundColor;
+            float rowLeft = EditorGUIUtility.currentViewWidth - TabBarRightMargin, used = 0f;
+            EditorGUILayout.BeginHorizontal();
+            foreach (var tab in EditorIndex.Shared.Tabs)
+            {
+                if (tab.Id == EditorIndex.ToolsTab) continue;
+                var style = TabButtonStyle(tab.Id == _selectedTab);
+                float width = style.CalcSize(new GUIContent(tab.Name)).x + 4f;
+                if (used > 0f && used + width > rowLeft)
+                {
+                    EditorGUILayout.EndHorizontal();
+                    EditorGUILayout.BeginHorizontal();
+                    used = 0f;
+                }
+                used += width;
+                GUI.backgroundColor = tab.Id == _selectedTab ? TabColorOf(tab.Id) : Color.Lerp(TabColorOf(tab.Id), Color.gray, 0.55f);
+                if (GUILayout.Button(tab.Name, style, GUILayout.Height(TabBarButtonHeight), GUILayout.ExpandWidth(false)))
+                    _selectedTab = tab.Id;
+            }
+            EditorGUILayout.EndHorizontal();
+            GUI.backgroundColor = originalBgColor;
+        }
+
+        private static GUIStyle TabButtonStyle(bool selected)
+        {
+            var style = new GUIStyle(GUI.skin.button) { fontStyle = selected ? FontStyle.Bold : FontStyle.Normal };
+            style.normal.textColor = TabTextColor;
+            style.onNormal.textColor = TabTextColor;
+            return style;
+        }
+
+        // Today's three tabs keep their colours; the tabs Unity draws only as planned lines share a neutral one
+        private static Color TabColorOf(string tabId) => tabId switch
+        {
+            "global" => GlobalSceneTabColor,
+            PlacesTab => SpecificMarkerTabColor,
+            "card" => DetailCardTabColor,
+            _ => PlannedTabColor,
+        };
+
+        // The selected tab inside its coloured container; the tabs that move markers refresh the rig after an edit
+        private void DrawSelectedTab()
+        {
+            var tab = EditorIndex.Shared.TabOf(_selectedTab) ?? EditorIndex.Shared.TabOf(DefaultTab);
+            bool movesMarkers = tab.Id == DefaultTab || tab.Id == PlacesTab;
+            DrawConfigMutationScope(() => DrawTabContentContainer(() => DrawTabOutline(tab), TabColorOf(tab.Id)), refreshRigOnChange: movesMarkers);
+        }
+
+        // A tab's outline: its first line, then its nodes
+        private void DrawTabOutline(EditorIndex.Tab tab)
+        {
+            if (!string.IsNullOrEmpty(tab.Line)) EditorGUILayout.LabelField(tab.Line, OutlineLineStyle);
+            foreach (var node in tab.Nodes) DrawNodeOutline(node);
+        }
+
+        private void DrawNodeOutline(EditorIndex.Node node)
+        {
+            // - a node nobody has built yet is one dimmed line: the outline stays short and the built parts stand out
+            if (!IsBuilt(node))
+            {
+                DrawPlannedLine(node.Number + "  " + node.Name + "  --  " + (node.Status == EditorIndex.StatusUnityOnly ? "in Unity" : "planned")
+                    + (string.IsNullOrEmpty(node.Block) ? "" : ", " + node.Block));
+                return;
+            }
+            int? count = ItemCountOf(node.ListItems);
+            string title = node.Number + "  " + node.Name + (count.HasValue ? "  (" + count + " " + (count == 1 ? node.CountOne : node.CountMany) + ")" : "");
+            EditorGUILayout.Space(OutlinePartGap);
+            EditorGUILayout.LabelField(title, OutlineNodeStyle);
+            if (!string.IsNullOrEmpty(node.Sub)) EditorGUILayout.LabelField(node.Sub, OutlineSubStyle);
+
+            // - a list Unity draws today: its drawer draws every item with its sections (the sub-nodes)
+            if (!string.IsNullOrEmpty(node.ListItems) && DrawPart(node.ListItems)) return;
+
+            foreach (var part in node.Parts)
+            {
+                if (part.Flag == EditorIndex.FlagLab) continue;
+                if (DrawPart(part.Id))
+                {
+                    EditorGUILayout.Space(OutlinePartGap);
+                    continue;
+                }
+                if (EditorPartRegistry.CoveredBy.TryGetValue(part.Id, out string host))
+                    DrawPlannedLine(part.Name + "  --  inside " + NameOfPart(host));
+                else
+                    DrawPlannedLine(part.Name + "  --  " + (part.Status == EditorIndex.StatusUnityOnly ? "in Unity" : "planned")
+                        + (string.IsNullOrEmpty(node.Block) ? "" : ", " + node.Block));
+            }
+            foreach (var sub in node.Nodes) DrawNodeOutline(sub);
+        }
+
+        // Whether a node or one of its sub-nodes has something Unity draws (a part's drawer, or its list's)
+        private bool IsBuilt(EditorIndex.Node node)
+        {
+            if (!string.IsNullOrEmpty(node.ListItems) && EditorPartRegistry.Drawers.ContainsKey(node.ListItems)) return true;
+            foreach (var part in node.Parts)
+                if (EditorPartRegistry.Drawers.ContainsKey(part.Id) || EditorPartRegistry.CoveredBy.ContainsKey(part.Id)) return true;
+            foreach (var sub in node.Nodes)
+                if (IsBuilt(sub)) return true;
+            return false;
+        }
+
+        private static void DrawPlannedLine(string text)
+        {
+            var previous = GUI.color;
+            GUI.color = new Color(previous.r, previous.g, previous.b, previous.a * PlannedLineAlpha);
+            EditorGUILayout.LabelField(text, OutlinePlannedStyle);
+            GUI.color = previous;
+        }
+
+        // A part's name in the index (its id when the index lacks it)
+        private static string NameOfPart(string partId)
+        {
+            foreach (var node in EditorIndex.Shared.AllNodes())
+                foreach (var part in node.Parts)
+                    if (part.Id == partId) return part.Name;
+            return partId;
+        }
+    }
+}

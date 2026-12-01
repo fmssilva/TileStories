@@ -34,8 +34,7 @@ namespace TileStories.Editor.Tests
         {
             _window = new PoiEditorWindowHost(config ?? ShippedWall.WithFrameworkNavigation(), "_showCardNavigation");
             _window.SetWindowField("_showCardLocate", true);
-            var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
-            _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "DetailCard"));
+            _window.SetWindowField("_selectedTab", "card");
         }
 
         private IEnumerator Draw()

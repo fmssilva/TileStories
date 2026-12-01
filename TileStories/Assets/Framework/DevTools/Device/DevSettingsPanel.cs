@@ -1,12 +1,14 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using TileStories.Guide;
 using TileStories.Services;
 
 namespace TileStories.DevTools
 {
-    // The development build's developer settings, opened by a tap on the frame-time read-out: today one field, Ask's Anthropic API
-    // key, pasted once and kept in the device's secure storage (DeviceSecrets). The field never shows a stored key and the panel
-    // never logs one; Remove forgets it. Development builds only (TileStories.DevTools); a release build has no such panel.
+    // The development build's developer settings, opened by a tap on the frame-time read-out: Ask's Anthropic API key, pasted once
+    // and kept in the device's secure storage (DeviceSecrets), and Play the tour's first step (the walking skeleton's voiced step,
+    // TourStepVoice, until the hero's tour button is built). The field never shows a stored key and the panel never logs one; Remove
+    // forgets it. Development builds only (TileStories.DevTools); a release build has no such panel.
     public sealed class DevSettingsPanel : VisualElement
     {
         private readonly ISecretStore _secrets;
@@ -18,6 +20,7 @@ namespace TileStories.DevTools
         public Button SaveButton { get; }
         public Button RemoveButton { get; }
         public Button CloseButton { get; }
+        public Button TourStepButton { get; }
 
         public DevSettingsPanel(ISecretStore secrets)
         {
@@ -55,7 +58,25 @@ namespace TileStories.DevTools
             _status.name = "ask-key-status";
             _status.style.marginTop = 10;
             Add(_status);
+
+            var tourTitle = Text("Guide: the tour's first step", 14, FontStyle.Bold, Color.white);
+            tourTitle.style.marginTop = 14;
+            Add(tourTitle);
+            Add(Text("Says the first step of the wall's first written tour from the voice pack, its caption following the voice.", 12,
+                FontStyle.Normal, new Color(1f, 1f, 1f, 0.6f)));
+            TourStepButton = Action("Play the tour's first step", "tour-step-play", PlayTourStep);
+            TourStepButton.style.marginTop = 8;
+            Add(TourStepButton);
             Refresh();
+        }
+
+        // Close the panel and say the tour's first step (the scene's TourStepVoice); a scene without one says so
+        public void PlayTourStep()
+        {
+            var voice = Object.FindAnyObjectByType<TourStepVoice>();
+            if (voice == null) { _status.text = "This scene has no tour step."; return; }
+            style.display = DisplayStyle.None;
+            voice.PlayFirstStep();
         }
 
         // Show whether a key is stored (never the key)

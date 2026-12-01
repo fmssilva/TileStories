@@ -3,6 +3,7 @@
     "rootNamespace": "TileStories.AppShell",
     "references": [
         "TileStories.Card",
+        "TileStories.Guide",
         "TileStories.Find",
         "TileStories.WallTime",
         "TileStories.Wall",

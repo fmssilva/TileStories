@@ -8,7 +8,7 @@ Usage (plain Python 3, no packages, no network):
     python render_index.py                 # rewrite the generated section of EDITOR_INDEX.md in place
     python render_index.py --check         # exit 1 if EDITOR_INDEX.md is not what the JSON renders (for a test or CI)
     python render_index.py --stdout        # print the generated section only
-    python render_index.py --json PATH --md PATH   # other locations (default: this folder's JSON, the Lab's EDITOR_INDEX.md)
+    python render_index.py --json PATH --md PATH   # other locations (default: Unity's PoiEditor/EditorIndex.json, the Lab's EDITOR_INDEX.md)
 """
 import argparse
 import json
@@ -16,9 +16,9 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_JSON = os.path.join(HERE, "EditorIndex.json")
+DEFAULT_JSON = os.path.join(HERE, "..", "..", "TileStories", "Assets", "Framework", "PoiEditor", "EditorIndex.json")
 DEFAULT_MD = os.path.join(HERE, "..", "_4.2_TileStories_Lab", "lab_src", "EDITOR_INDEX.md")
-BEGIN = "<!-- BEGIN GENERATED: render_index.py from _6.1_Editor_Index/EditorIndex.json. Do not edit by hand. -->"
+BEGIN = "<!-- BEGIN GENERATED: render_index.py from PoiEditor/EditorIndex.json. Do not edit by hand. -->"
 END = "<!-- END GENERATED -->"
 
 KIND_MARK = {"view": " [V]", "list": " (list)", "words": " (Aa)", "action": " (button)", "passive": " (read only)"}
@@ -147,7 +147,7 @@ def render(data):
     domains = data["legend"]["owner"]
     c = data["counts"]
     out = [BEGIN, "", "## 4 · The tree", ""]
-    out.append("Generated from `_6.1_Editor_Index/EditorIndex.json` (index version " + data["indexVersion"] + ", " + data["date"] + "): "
+    out.append("Generated from `PoiEditor/EditorIndex.json` (index version " + data["indexVersion"] + ", " + data["date"] + "): "
                + "%d tabs, %d nodes, %d rows (%d decided, %d Unity-only, %d later)." % (c["tabs"], c["nodes"], c["rows"], c["decided"], c["unityOnly"], c["later"]))
     out.append("Status: **decided** = " + data["legend"]["status"]["decided"] + "; **Unity-only** = " + data["legend"]["status"]["Unity-only"]
                + "; **later** = " + data["legend"]["status"]["later"] + ". A row's **Part** is the id of the hand-written part that draws it (§5.8).")

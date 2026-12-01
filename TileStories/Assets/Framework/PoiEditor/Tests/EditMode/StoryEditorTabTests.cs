@@ -31,8 +31,7 @@ namespace TileStories.Editor.Tests
         private IEnumerator OpenTheStory(params string[] openParts)
         {
             _window = new PoiEditorWindowHost(ShippedWall.WithFrameworkNavigation(), "_showPoiCardContent");
-            var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
-            _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "SpecificMarker"));
+            _window.SetWindowField("_selectedTab", "places");
             Field<Dictionary<string, bool>>("_poiFoldouts")[Poi] = true;
             Field<Dictionary<string, bool>>("_cardBlockFoldouts")[Poi + "/" + StoryKey] = true;
             foreach (string part in openParts) Composed[POIEditorToolWindow.ComposedKey(Poi, StoryKey, part)] = true;
@@ -423,8 +422,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator CardComponents_TheWallsOpenRowEmphasis_IsARealClick_TheStoryInheritsIt_AndCtrlZ()
         {
             _window = new PoiEditorWindowHost(ShippedWall.WithFrameworkNavigation(), "_showCardComponents");
-            var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
-            _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "DetailCard"));
+            _window.SetWindowField("_selectedTab", "card");
             yield return _window.WaitForRepaint();
             Assert.Less(_window.RectOf("Card components open row emphasis#0").y, _window.RectOf("Breadcrumb").y, "the Open Row first, then Page Chrome");
             int steps = _window.UndoStepsLeft;

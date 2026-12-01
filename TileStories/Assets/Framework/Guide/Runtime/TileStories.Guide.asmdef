@@ -1,0 +1,21 @@
+{
+    "name": "TileStories.Guide",
+    "rootNamespace": "TileStories.Guide",
+    "references": [
+        "TileStories.Wall",
+        "TileStories.Data",
+        "TileStories.Services",
+        "TileStories.Services.Ui",
+        "Unity.Addressables",
+        "Unity.ResourceManager"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

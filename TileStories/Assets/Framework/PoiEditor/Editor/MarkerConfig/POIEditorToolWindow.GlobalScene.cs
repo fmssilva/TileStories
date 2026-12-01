@@ -8,50 +8,58 @@ namespace TileStories.Editor
 {
     public partial class POIEditorToolWindow
     {
-        private void DrawGlobalSceneOptions()
-        {
-            _showGlobalLabelsAndFonts = DrawFramedFoldout(ref _showGlobalLabelsAndFonts, DrawGlobalLabelsAndFontsSection, "Labels, Text & Fonts", LabelsAndFontsSectionColor);
+        // Tab 2 Marker Config's parts (EditorIndex.json), each today's section as it is, collapsed; the outline places them
 
-            EditorGUILayout.Space(4f);
-
+        // 2.1 Categories: the Category Symbols table
+        [EditorPart("cat:table")]
+        private void DrawMarkerPart() =>
             _showGlobalMarker = DrawFramedFoldout(ref _showGlobalMarker, DrawMarkerGlobalSection, "Marker", MarkerSectionColor);
 
-            EditorGUILayout.Space(4f);
-
-            _showGlobalOrientation = DrawFramedFoldout(ref _showGlobalOrientation, DrawGlobalOrientationSection, "Orientation", OrientationSectionColor);
-
-            EditorGUILayout.Space(4f);
-
-            _showGlobalBadge = DrawFramedFoldout(ref _showGlobalBadge, DrawGlobalBadgeSection, "Badge", BadgeSectionColor);
-
-            EditorGUILayout.Space(4f);
-
-            _showGlobalOutline = DrawFramedFoldout(ref _showGlobalOutline, DrawGlobalOutlineSection, "Outline", OutlineSectionColor);
-
-            EditorGUILayout.Space(4f);
-
-            _showGlobalEffects = DrawFramedFoldout(ref _showGlobalEffects, DrawGlobalEffectsSection, "Effects", EffectsSectionColor);
-
-            EditorGUILayout.Space(4f);
-
+        // 2.2 Hierarchy levels
+        [EditorPart("g:6")]
+        private void DrawHierarchyPart() =>
             _showGlobalHierarchy = DrawFramedFoldout(ref _showGlobalHierarchy, DrawGlobalHierarchySection, "Hierarchy Levels", HierarchySectionColor);
 
-            EditorGUILayout.Space(4f);
+        // 2.3 Labels and tags: the wall's label typography
+        [EditorPart("g:0")]
+        private void DrawLabelsAndFontsPart() =>
+            _showGlobalLabelsAndFonts = DrawFramedFoldout(ref _showGlobalLabelsAndFonts, DrawGlobalLabelsAndFontsSection, "Labels, Text & Fonts", LabelsAndFontsSectionColor);
 
+        // 2.4 Markers > Marker looks: the marker effects
+        [EditorPart("mk:looks")]
+        private void DrawEffectsPart() =>
+            _showGlobalEffects = DrawFramedFoldout(ref _showGlobalEffects, DrawGlobalEffectsSection, "Effects", EffectsSectionColor);
+
+        // 2.4 Markers > Condition: the badge and the outline (one scale in the index)
+        [EditorPart("cond:table")]
+        private void DrawConditionPart()
+        {
+            _showGlobalBadge = DrawFramedFoldout(ref _showGlobalBadge, DrawGlobalBadgeSection, "Badge", BadgeSectionColor);
+            EditorGUILayout.Space(4f);
+            _showGlobalOutline = DrawFramedFoldout(ref _showGlobalOutline, DrawGlobalOutlineSection, "Outline", OutlineSectionColor);
+        }
+
+        // 2.5 Orientation, LOD, zoom, displacement
+        [EditorPart("g:2")]
+        private void DrawOrientationPart() =>
+            _showGlobalOrientation = DrawFramedFoldout(ref _showGlobalOrientation, DrawGlobalOrientationSection, "Orientation", OrientationSectionColor);
+
+        [EditorPart("g:7")]
+        private void DrawLodPart() =>
             _showGlobalLod = DrawFramedFoldout(ref _showGlobalLod, DrawGlobalLodSection, "LOD", LodSectionColor);
 
-            EditorGUILayout.Space(4f);
-
+        [EditorPart("g:8")]
+        private void DrawZoomPart() =>
             _showGlobalZoom = DrawFramedFoldout(ref _showGlobalZoom, DrawGlobalZoomSection, "Zoom", ZoomSectionColor);
 
-            EditorGUILayout.Space(4f);
-
+        [EditorPart("g:9")]
+        private void DrawDisplacementPart() =>
             _showGlobalDisplacement = DrawFramedFoldout(ref _showGlobalDisplacement, DrawGlobalDisplacementSection, "Displacement", DisplacementSectionColor);
 
-            EditorGUILayout.Space(4f);
-
+        // 2.6 Select, filter and search
+        [EditorPart("g:10")]
+        private void DrawSearchFilterPart() =>
             _showGlobalSearchFilter = DrawFramedFoldout(ref _showGlobalSearchFilter, DrawGlobalSearchFilterSection, "Select, Filter & Search", SearchFilterSectionColor);
-        }
 
         private readonly TestGuideState _hierarchyTest = new TestGuideState();
 

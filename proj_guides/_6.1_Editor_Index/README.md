@@ -7,9 +7,9 @@ The developer approved this on 2026-11-30 (`_6.0_Unity_Implementation_Plan.md` �
 
 | File | What it is | Edited by |
 |---|---|---|
-| `EditorIndex.json` | **The source.** 9 tabs (0 · Editor tools and the eight tabs), 74 nodes, 515 rows. Each has its number, name, owner domain, help, data key, part id and status, plus the record of what the clean-up retired, renamed and moved. | hand (Unity owns it from M1) |
+| `TileStories/Assets/Framework/PoiEditor/EditorIndex.json` | **The source**, in the Unity project (moved there by M1). 9 tabs (0 · Editor tools and the eight tabs), 74 nodes, 515 rows. Each has its number, name, owner domain, help, data key, part id and status, plus the record of what the clean-up retired, renamed and moved. | hand (Unity owns it) |
 | `../_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md` | The readable index. Its head, **§1.4 the cell model** and **§5.8 the developer switches** are written by hand. **§4 the tree**, between the two GENERATED markers, is generated. | the head, §1.4 and §5.8 by hand; §4 never |
-| `render_index.py` | Writes §4 from the JSON. `--check` exits 1 when the .md is out of date. | rarely |
+| `render_index.py` | Writes §4 from the JSON (by default Unity's `PoiEditor/EditorIndex.json`). `--check` exits 1 when the .md is out of date. | rarely |
 | `export_from_lab.js` | **The one-time exporter, kept for the record.** It read the Lab's `src/editor/tree.js` (ED_TABS, ED_NODES, ED_PLAN), applied the clean-up and the rows found only in the old version log, checked that nothing was lost, and wrote the JSON. **Never run it again:** it would overwrite Unity's edits, and the Lab is closed. | never |
 | `EDITOR_INDEX_log_archive.md` | The old EDITOR_INDEX.md (version 2.38.0), byte for byte under a short header: the version log, the full ownership rule, E1-E8, the glossary, the decision tree, the views V1-V12, the inventory, the decisions D1-D31 and D-S1-D-S7, and the verification. | never |
 
@@ -50,13 +50,9 @@ A new node, or a move between tabs, is the developer's decision.
 
 M1's plan item is "the Editor's new shell with its part registry and one new node" (`_6.0` plan §4). The steps:
 
-1. **Move the source into the Unity project.** Copy `EditorIndex.json` to the Editor folder, `Framework/Editor/POIEditor/EditorIndex.json` (after M0b's restructure, `PoiEditor/EditorIndex.json`). From then on that copy is the source:
-   - point `render_index.py --json` at it;
-   - leave this folder's copy frozen as the export of 2026-11-30.
-2. **A loader** (Editor-only) reads it into plain C# classes. Nodes and rows nest, and Unity's JsonUtility serializer warns on recursive types, so there are two options:
-   - Newtonsoft (`com.unity.nuget.newtonsoft-json` 3.0.2 is already in `packages-lock.json`, pulled in by a package (inferred); add it to `manifest.json` explicitly if used);
-   - or flat DTOs with explicit child lists.
-3. **A part registry.** Each part is a drawer class marked `[EditorPart("wall:time")]`, found through `TypeCache`. It draws its rows with the window's existing helpers (`DrawEditorRow`, `Draw*Field(label, value, helpText)`, `HelpInfoButton`, `DrawDomainTestSubSection`).
+1. **The source is in the Unity project:** `PoiEditor/EditorIndex.json` (moved from this folder); `render_index.py` reads it by default.
+2. **The loader** (`Shell/EditorIndex.cs`, Editor-only) reads it with the project's own `JsonTree` (the nodes and rows nest, which JsonUtility cannot read) into plain C# classes.
+3. **The part registry** (`Shell/EditorPartRegistry.cs`). Each part is a window method marked `[EditorPart("wall:time")]` (a partial of `POIEditorToolWindow`, in its domain's Editor folder), found through `TypeCache` and called as a delegate. It draws its rows with the window's existing helpers (`DrawEditorRow`, `Draw*Field(label, value, helpText)`, `HelpInfoButton`, `DrawDomainTestSubSection`).
    - The existing panels (Global Scene's sections, Specific Marker's, Detail Card's) become parts with no rewrite: `g:0`, `g:2`, `g:6`, `g:7`-`g:10`, `cat:table`, the card's `s1`-`s5`, and so on (§5.8's mapping table).
 4. **One renderer** draws a tab as the outline, from the JSON:
    - the tab's first line;

@@ -74,8 +74,7 @@ namespace TileStories.Editor.Tests
                 // - the window the developer edits in: the config the scene runs, Detail Card > Navigation open
                 var config = TestWall.Load();
                 _window = new PoiEditorWindowHost(config, "_showCardNavigation");
-                var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
-                _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "DetailCard"));
+                _window.SetWindowField("_selectedTab", "card");
                 var nav = _window.Config.card_settings.navigation;
                 var defaults = NavBarRule.DefaultRows(nav, BlockRegistry.Shared);
                 // - the first group the card shows, and its row in the table
@@ -170,8 +169,7 @@ namespace TileStories.Editor.Tests
 
                 var config = TestWall.Load();
                 _window = new PoiEditorWindowHost(config, "_showCardNavigation");
-                var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
-                _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "DetailCard"));
+                _window.SetWindowField("_selectedTab", "card");
                 yield return _window.WaitForRepaint();
 
                 // - a real drag along the slider's track, far to its left end, inside one editor tick

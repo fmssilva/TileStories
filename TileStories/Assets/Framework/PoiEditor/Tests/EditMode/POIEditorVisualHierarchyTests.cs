@@ -219,20 +219,19 @@ namespace TileStories.Tests
                 "SpecificMarker must wrap per-POI sub-sections in EditorGUI.IndentLevelScope to nest under the POI header");
         }
 
-        // Structural guard: no Space() spacer between the selected-tab color
-        // restore and the tab content switch, so the container sits flush
-        // beneath the tab button row.
+        // Structural guard: no Space() spacer between the tab bar and the selected
+        // tab's container, so the container sits flush beneath the tab button row.
         [Test]
         public void Source_MainFile_NoSpaceBetweenTabsAndTabContentContainer()
         {
             string src = ReadSource(@"Framework\PoiEditor\Editor\POIEditorToolWindow.cs");
-            int startIdx = src.IndexOf("originalBgColor", StringComparison.Ordinal);
-            Assert.IsTrue(startIdx >= 0, "Expected originalBgColor anchor in main file");
-            int endIdx = src.IndexOf("switch (_selectedTab)", startIdx, StringComparison.Ordinal);
-            Assert.IsTrue(endIdx > startIdx, "Expected switch (_selectedTab) after originalBgColor");
+            int startIdx = src.IndexOf("DrawPart(\"tools:nav\")", StringComparison.Ordinal);
+            Assert.IsTrue(startIdx >= 0, "Expected the tab bar (part tools:nav) in the main file's OnGUI");
+            int endIdx = src.IndexOf("DrawSelectedTab()", startIdx, StringComparison.Ordinal);
+            Assert.IsTrue(endIdx > startIdx, "Expected DrawSelectedTab() after the tab bar");
             string slice = src.Substring(startIdx, endIdx - startIdx);
             Assert.IsFalse(slice.Contains("Space("),
-                "No EditorGUILayout.Space(...) should appear between the tab-bg color restore and the tab content switch");
+                "No EditorGUILayout.Space(...) should appear between the tab bar and the selected tab's container");
         }
 
         // Structural guard: POI header foldouts are bold + colored via the shared
@@ -344,14 +343,12 @@ namespace TileStories.Tests
         public void Source_MainFile_TabButtonsAboveScrollView()
         {
             string src = ReadSource(@"Framework\PoiEditor\Editor\POIEditorToolWindow.cs");
-            int labelIdx = src.IndexOf("Specific Marker", StringComparison.Ordinal);
-            Assert.IsTrue(labelIdx >= 0, "Expected the 'Specific Marker' tab button label in source");
+            int labelIdx = src.IndexOf("DrawPart(\"tools:nav\")", StringComparison.Ordinal);
+            Assert.IsTrue(labelIdx >= 0, "Expected the tab bar (part tools:nav) in the main file's OnGUI");
             int scrollIdx = src.IndexOf("BeginScrollView", labelIdx, StringComparison.Ordinal);
             Assert.IsTrue(scrollIdx > labelIdx,
-                "BeginScrollView must open AFTER the Specific Marker tab button (tabs pinned above scroll)");
+                "BeginScrollView must open AFTER the tab bar (tabs pinned above scroll)");
             string between = src.Substring(labelIdx, scrollIdx - labelIdx);
-            Assert.IsFalse(between.Contains("BeginScrollView"),
-                "BeginScrollView must not appear between the tab label and itself (sanity check)");
             Assert.IsFalse(between.Contains("Space("),
                 "No Space() spacer should appear between the tab button row and BeginScrollView");
         }

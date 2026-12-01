@@ -1,0 +1,94 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+
+namespace TileStories.Editor
+{
+    // Every [EditorPart(id)] drawer of the POI Editor, found once through Unity's TypeCache, and the checks that keep the index and the
+    // drawers in step (`_6.1_Editor_Index/README.md` "How Unity reads it" 3 and 5; EDITOR_INDEX 5.8): the Unity twin of the Lab's tree.js
+    // placement checks, run by EditorPartRegistryTests.
+    //   - A part must have a drawer when Unity holds it already (status Unity-only) or its node is built now (block M1), unless it is a
+    //     LAB part (Unity never builds it) or its node's work is a Unity tool (the Scene view, Timeline...: the hand-off is the tool).
+    //   - A drawer's id names a part of the index or a list node's items; a part another drawer covers needs none of its own.
+    //   - A row's `to` names a node by its number.
+    public static class EditorPartRegistry
+    {
+        public const string BuiltNowBlock = "M1";
+
+        private static Dictionary<string, MethodInfo> _drawers;
+        private static Dictionary<string, string> _coveredBy;
+        private static List<string> _problems;
+
+        // Each part id's drawer
+        public static IReadOnlyDictionary<string, MethodInfo> Drawers { get { Build(); return _drawers; } }
+        // Each covered part id and the drawer id that draws it inside itself
+        public static IReadOnlyDictionary<string, string> CoveredBy { get { Build(); return _coveredBy; } }
+        // Drawers that cannot be called (wrong class, parameters, return type) or share an id
+        public static IReadOnlyList<string> Problems { get { Build(); return _problems; } }
+
+        private static void Build()
+        {
+            if (_drawers != null) return;
+            _drawers = new Dictionary<string, MethodInfo>();
+            _coveredBy = new Dictionary<string, string>();
+            _problems = new List<string>();
+            foreach (var method in TypeCache.GetMethodsWithAttribute<EditorPartAttribute>())
+            {
+                var part = method.GetCustomAttribute<EditorPartAttribute>();
+                string where = method.DeclaringType?.Name + "." + method.Name;
+                if (method.DeclaringType != typeof(POIEditorToolWindow) || method.IsStatic || method.GetParameters().Length > 0
+                    || method.ReturnType != typeof(void))
+                {
+                    _problems.Add(where + " (part " + part.Id + "): a drawer is an instance method of POIEditorToolWindow, void, with no parameters");
+                    continue;
+                }
+                if (_drawers.TryGetValue(part.Id, out var other))
+                {
+                    _problems.Add("part " + part.Id + " has two drawers: " + other.Name + " and " + method.Name);
+                    continue;
+                }
+                _drawers[part.Id] = method;
+                foreach (string covered in part.Covers) _coveredBy[covered] = part.Id;
+            }
+        }
+
+        // The parts that must have a drawer now, by the rule above
+        public static IEnumerable<(EditorIndex.Node Node, EditorIndex.Part Part)> Required(EditorIndex index) =>
+            index.AllNodes()
+                .Where(n => string.IsNullOrEmpty(n.UnityTool))
+                .SelectMany(n => n.Parts.Select(p => (n, p)))
+                .Where(x => x.p.Flag != EditorIndex.FlagLab
+                    && (x.p.Status == EditorIndex.StatusUnityOnly || x.n.Block == BuiltNowBlock));
+
+        // "<part> on <node>" for every required part with no drawer of its own and none covering it
+        public static List<string> MissingDrawers(EditorIndex index, ICollection<string> drawerIds, ICollection<string> coveredIds) =>
+            Required(index).Where(x => !drawerIds.Contains(x.Part.Id) && !coveredIds.Contains(x.Part.Id))
+                .Select(x => x.Part.Id + " on " + x.Node.Number + " " + x.Node.Name).ToList();
+
+        // Every drawer or covered id the index does not hold (as a part, or as a list node's items)
+        public static List<string> UnknownIds(EditorIndex index, IEnumerable<string> ids)
+        {
+            var known = new HashSet<string>(index.AllNodes().SelectMany(n => n.Parts.Select(p => p.Id)));
+            known.UnionWith(index.AllNodes().Where(n => !string.IsNullOrEmpty(n.ListItems)).Select(n => n.ListItems));
+            return ids.Where(id => !known.Contains(id)).ToList();
+        }
+
+        // "<row id> -> <to>" for every row whose `to` names no node
+        public static List<string> BrokenLinks(EditorIndex index)
+        {
+            var numbers = new HashSet<string>(index.AllNodes().Select(n => n.Number));
+            var broken = new List<string>();
+            void Check(IEnumerable<EditorIndex.Row> rows)
+            {
+                foreach (var r in rows)
+                {
+                    if (!string.IsNullOrEmpty(r.To) && !numbers.Contains(r.To)) broken.Add(r.Id + " -> " + r.To);
+                    Check(r.Rows);
+                }
+            }
+            foreach (var node in index.AllNodes()) Check(node.Rows);
+            return broken;
+        }
+    }
+}

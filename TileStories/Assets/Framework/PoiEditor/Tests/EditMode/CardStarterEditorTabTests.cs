@@ -49,8 +49,7 @@ namespace TileStories.Editor.Tests
             _asked.Clear();
             EditorDecision.Responder = request => { _asked.Add(request); return answer; };
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showPoiCardContent");
-            var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
-            _window.SetWindowField("_selectedTab", System.Enum.Parse(tabField.FieldType, "SpecificMarker"));
+            _window.SetWindowField("_selectedTab", "places");
             var foldouts = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_poiFoldouts", Instance).GetValue(_window.Editor);
             foldouts[poiId] = true;
             yield return _window.WaitForRepaint();

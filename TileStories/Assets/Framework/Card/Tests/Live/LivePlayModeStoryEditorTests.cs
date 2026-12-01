@@ -101,8 +101,7 @@ namespace TileStories.Editor.Tests
                 // - the window the developer edits in: the config the scene runs, the story's title row open with its parts
                 var config = TestWall.Load();
                 _window = new PoiEditorWindowHost(config, "_showPoiCardContent");
-                var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
-                _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "SpecificMarker"));
+                _window.SetWindowField("_selectedTab", "places");
                 var t = typeof(POIEditorToolWindow);
                 ((Dictionary<string, bool>)t.GetField("_poiFoldouts", Instance).GetValue(_window.Editor))[Poi] = true;
                 ((Dictionary<string, bool>)t.GetField("_cardBlockFoldouts", Instance).GetValue(_window.Editor))[Poi + "/" + StoryKey] = true;
@@ -190,8 +189,7 @@ namespace TileStories.Editor.Tests
 
                 var config = TestWall.Load();
                 _window = new PoiEditorWindowHost(config, "_showPoiCardContent");
-                var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
-                _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "SpecificMarker"));
+                _window.SetWindowField("_selectedTab", "places");
                 var t = typeof(POIEditorToolWindow);
                 ((Dictionary<string, bool>)t.GetField("_poiFoldouts", Instance).GetValue(_window.Editor))[Poi] = true;
                 ((Dictionary<string, bool>)t.GetField("_cardBlockFoldouts", Instance).GetValue(_window.Editor))[Poi + "/" + StoryKey] = true;

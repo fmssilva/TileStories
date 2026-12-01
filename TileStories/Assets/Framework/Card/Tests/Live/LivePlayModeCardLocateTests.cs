@@ -74,8 +74,7 @@ namespace TileStories.Editor.Tests
 
                 var config = TestWall.Load();
                 _window = new PoiEditorWindowHost(config, "_showCardLocate");
-                var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
-                _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "DetailCard"));
+                _window.SetWindowField("_selectedTab", "card");
                 yield return _window.WaitForRepaint();
 
                 Pick(() => _window.Config.card_settings.locate.style = CardOptions.LocateGlassPing);

@@ -4208,5 +4208,32 @@
     "Paço da Ribeira"
   ],
   "status_level_key": "intact",
-  "summary": "Royal palace on the river, lost in 1755"
+  "summary": "Royal palace on the river, lost in 1755",
+  "tour": {
+    "source": "written",
+    "steps": [
+      {
+        "id": "g0",
+        "act": "teaser",
+        "text": [
+          {
+            "key": "en|expert",
+            "value": "The Ribeira Palace: the royal residence for about two and a half centuries, until the earthquake of 1755. Let us go through what is known of it."
+          },
+          {
+            "key": "en|fun",
+            "value": "Hi! I'm {name}. Kings and queens lived right here, by the river, for a very long time. Want to see their palace?"
+          },
+          {
+            "key": "pt|expert",
+            "value": "O Paço da Ribeira: residência real durante cerca de dois séculos e meio, até ao terramoto de 1755. Vejamos o que se sabe dele."
+          },
+          {
+            "key": "pt|fun",
+            "value": "Olá! Sou o {name}. Reis e rainhas viveram aqui, junto ao rio, durante muito tempo. Queres ver o palácio deles?"
+          }
+        ]
+      }
+    ]
+  }
 }

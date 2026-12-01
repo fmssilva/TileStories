@@ -103,7 +103,7 @@ namespace TileStories.Editor.Tests
             var type = typeof(POIEditorToolWindow);
             type.GetField("_config", Instance).SetValue(editor, config);
             var tabField = type.GetField("_selectedTab", Instance);
-            tabField.SetValue(editor, Enum.Parse(tabField.FieldType, "SpecificMarker"));
+            tabField.SetValue(editor, "places");
             ((Dictionary<string, bool>)type.GetField("_poiFoldouts", Instance).GetValue(editor))[poi.id] = true;
             foreach (string foldout in new[] { "_showPoiMarkerStyle", "_showPoiBadgeStyle", "_showPoiOutline" })
                 type.GetField(foldout, Instance).SetValue(editor, true);

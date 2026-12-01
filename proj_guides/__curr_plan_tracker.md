@@ -33,11 +33,23 @@ the media/effect schema shapes and, for step 0's crash reports, ConsentRule only
 - [x] `TimeControlView` + `TimeControl.uss` (looked at in Play Mode), `CardTimeChip` under the hero
 - [x] Tests: `TimeControlRuleTests` (EditMode), `TimeControlSceneTests` (PlayMode, real taps and drags)
 
-## Step 3 - one voiced tour step: NEXT (not started; part 2 stopped at the green B)
-## Step 4 - the Editor shell's part registry and the 300-place measurement: after step 3 (not started)
-
-## Gates
-- [x] EditMode in full: 2327 = 2324 passed, 0 failed, 3 skipped, 202 s (every M0c name present, 83 added)
-- [x] CORE (read from FULL): 179 names, 175 passed, 4 skipped, 0 failed, 639 s summed
-- [x] FULL PlayMode (4.5 GB free at start): 1157 = 936 passed, 0 failed, 221 skipped, 50.2 min (every M0c name present, 4 added)
-- [ ] Device check (Thursday): .apk 258.08 MB, built in 9.7 min; checklist in the Architect's scratchpad thursday/build.md
+## Step 3 - one voiced tour step (part 3, C)
+- [x] com.unity.addressables 5.0.0 (manifest); Addressables settings + groups voice-azure-ryan-duarte-en / -pt, Build with player ON
+- [x] Services/Runtime/Rules/Voice: VoiceLineKey (+ ManifestAddressOf), VoiceLineRecords, ReadAlongRule (Glides waits for M2's MotionRule); VoiceLineTests (8)
+- [x] Guide born: Guide/Runtime/Data (GuideDocument without its own header, GuideScript without tags, VoiceSetManifest); WallConfigData.guide -> guide.json family (absent while default); POIData.tour; painting.json holds the Lab's g0 (4 cells)
+- [x] Guide runtime (L9): TourLineRule, TourStepPlayer, VoicePackLoader, TourStepVoice + TourCaption(.uss) on the LivingRoom scene's TourStep object; the dev panel's Play the tour's first step; mascot_called in CardStrings
+- [x] Guide/Editor: VoicebenchSets + VoicePackImporter (menu + DeviceBuild), pinned GUIDs; Content.meta git-ignored
+- [x] Look: captions in Play Mode (TestEvidence/guide/tour_step_caption_ui2.png): above the time chip after the first capture showed an overlap
+- [x] Tests: TourLineRuleTests (4), VoicePackImporterTests (3), TourStepVoiceSceneTests (3, real clip + read-along; found the first-frame skip, fixed)
+## Step 4 - the Editor shell's part registry (part 3, D)
+- [x] git mv EditorIndex.json -> PoiEditor/EditorIndex.json; render_index.py default path + markers; --check passes
+- [x] PoiEditor/Editor/Shell: EditorIndex (JsonTree), EditorPartAttribute (+Covers), EditorPartRegistry (TypeCache), POIEditorToolWindow.Outline (tab bar = 8 index tabs, one renderer)
+- [x] 22 drawers: tools:chrome/editing/nav, cat:table g:6 g:0 mk:looks cond:table g:2 g:7 g:8 g:9 g:10, places:pois, s1 s2 s3(covers tpl:blocks) s5, lib:stock w2 w3, wall:time
+- [x] WallTime/Editor: [EditorPart("wall:time")] read only (3.1.4)
+- [x] EditorPartRegistryTests (5 checks + the measurement)
+- [x] Window tests moved to the index's tab ids (14 files), the source guards rewritten
+- [x] The 300-place measurement: Places tab 33-46 ms per repaint at 300 places (7-8 ms at 26); Marker Config 7-8 ms: over the ~16 ms budget, options to the Architect
+## Gates (part 3)
+- [x] EditMode in full: 2391 = 2387 passed, 3 skipped, 1 red (EditorDecisionTests BuildGate, a file lock) green alone; 205 s
+- [x] FULL PlayMode (3.02 GB free at start): 1160 = 937 passed, 221 skipped, 2 red (ThemePipelineTests: TourStep's root unthemed, fixed; LodWallSceneTests Immersal log) green alone; 51.4 min; every M0c name present
+- [x] CORE alone: PlayMode 179 (174 passed, 4 skipped, the Immersal log again: tolerated in LodWallSceneTests, green alone) 9.5 min; EditMode 120/120 15 s

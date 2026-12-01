@@ -18,6 +18,7 @@ namespace TileStories.Services
         public const string WallTimeRoot = Framework + "/WallTime";
         public const string FindRoot = Framework + "/Find";
         public const string CardRoot = Framework + "/Card";
+        public const string GuideRoot = Framework + "/Guide";
         public const string AppShellRoot = Framework + "/AppShell";
         public const string DevTools = Framework + "/DevTools";
         public const string WallDev = WallRoot + "/Dev";
@@ -27,7 +28,7 @@ namespace TileStories.Services
         public static readonly string[] RuntimeRoots =
         {
             ServicesRoot + "/LookKit", ServicesRoot + "/Runtime", WallRoot + "/Runtime", WallTimeRoot + "/Runtime", FindRoot + "/Runtime", CardRoot + "/Runtime",
-            AppShellRoot + "/Runtime", DevTools, WallDev, FindRoot + "/Dev", CardDev,
+            GuideRoot + "/Runtime", AppShellRoot + "/Runtime", DevTools, WallDev, FindRoot + "/Dev", CardDev,
         };
 
         // - the runtime's folders

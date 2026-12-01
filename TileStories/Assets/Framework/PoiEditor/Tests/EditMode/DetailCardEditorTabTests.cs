@@ -41,13 +41,12 @@ namespace TileStories.Editor.Tests
 
         protected void OpenTab(string tab)
         {
-            var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
-            _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, tab));
+            _window.SetWindowField("_selectedTab", tab);
         }
 
         protected void OpenPoiCardContent(string poiId)
         {
-            OpenTab("SpecificMarker");
+            OpenTab("places");
             _window.SetWindowField("_showPoiCardContent", true);
             var foldouts = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_poiFoldouts", Instance).GetValue(_window.Editor);
             foldouts[poiId] = true;
@@ -134,6 +133,7 @@ namespace TileStories.Editor.Tests
         // file in DragAndDrop, exactly the events a person dragging from the Project window sends
         protected IEnumerator DropOnto(string probeKey, UnityEngine.Object file)
         {
+            _window.BringIntoView(probeKey);
             var at = _window.Local(_window.RectOf(probeKey).center);
             DragAndDrop.PrepareStartDrag();
             DragAndDrop.objectReferences = new[] { file };
@@ -164,7 +164,7 @@ namespace TileStories.Editor.Tests
         protected IEnumerator NavKindHasABlockLibraryRowAndPlusAddBlock(string kind, bool shownWithNoField = true)
         {
             _window = new PoiEditorWindowHost(TwoPoiConfig(), "_showCardBlockLibrary");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
             var ordered = BlockRegistry.Shared.Ordered.ToList();
             int row = ordered.FindIndex(k => k.Key == kind);
@@ -182,7 +182,7 @@ namespace TileStories.Editor.Tests
             yield return _window.PressUndo();
             CollectionAssert.IsEmpty(_window.Config.card_settings.kinds, "Ctrl+Z takes it back");
 
-            OpenTab("SpecificMarker");
+            OpenTab("places");
             _window.SetWindowField("_showPoiCardContent", true);
             var foldouts = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_poiFoldouts", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(_window.Editor);
             foldouts[_window.Config.pois[0].id] = true;
@@ -229,7 +229,7 @@ namespace TileStories.Editor.Tests
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardContainer");
             _window.SetWindowField("_showCardBlockLibrary", true);
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
             _window.RectOf("Card languages#0");
             _window.RectOf("Tap Outside Closes");
@@ -242,7 +242,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator RealClicks_TapOutsideCloses_AndHalfHeightMax_EditUndoAndRedo()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardContainer");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
 
             _window.Click("Tap Outside Closes");
@@ -388,7 +388,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator CardTexts_ARowPerFrameworkText_RealTypingMakesTheWallsWording_AndCtrlZTakesItBack()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardTexts");
-            OpenTab("DetailCard");
+            OpenTab("words");
             yield return _window.WaitForRepaint();
             foreach (string key in CardStrings.Keys.All)
                 foreach (string lang in new[] { "en", "pt" })
@@ -416,7 +416,7 @@ namespace TileStories.Editor.Tests
         {
             var config = ShippedConfig();
             _window = new PoiEditorWindowHost(config, "_showCardBlockLibrary");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
             CollectionAssert.IsEmpty(_window.Config.card_settings.kinds, "drawing the table creates no row");
 
@@ -568,7 +568,7 @@ namespace TileStories.Editor.Tests
         {
             var config = TwoPoiConfig();
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
             var drawn = new List<(string Title, Rect Rect)>();
             yield return HelpTitlesDrawn(drawn);
@@ -591,7 +591,7 @@ namespace TileStories.Editor.Tests
         {
             var config = TwoPoiConfig();
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
             var drawn = new List<(string Title, Rect Rect)>();
             yield return HelpTitlesDrawn(drawn);
@@ -959,7 +959,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator DefaultMedia_EveryRowsInfoButton_SitsInTheSectionsInfoColumn_At880And620()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardDefaultMedia");
-            OpenTab("DetailCard");
+            OpenTab("library");
             int entries = CardMediaLibraryLookup.Framework.Entries.Count;
             Assert.Greater(entries, 0, "precondition: the Framework's default library is there");
             float rightMargin = (float)typeof(POIEditorToolWindow).GetField("AddButtonRowRightMargin", Static).GetRawConstantValue();
@@ -1214,7 +1214,7 @@ namespace TileStories.Editor.Tests
             POIEditorToolWindow.SetLocalizedValue(block, BuiltInBlocks.RichTextBodyField, "en", "The [[keep]] and the [[moat]].");
             config.pois[0].card.blocks.Add(block);
             _window = new PoiEditorWindowHost(config, "_showCardGlossary");
-            OpenTab("DetailCard");
+            OpenTab("words");
             yield return _window.WaitForRepaint();
             CollectionAssert.AreEqual(new[] { "keep", "moat" },
                 POIEditorToolWindow.MissingGlossaryTerms(block, BuiltInBlocks.RichText, _window.Config.card_settings.glossary), "both words are missing from the empty glossary");
@@ -1468,7 +1468,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheReduceMotionRow_IsDrawnOff_ARealClickTurnsItOn_AndCtrlZTakesItBack()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardContainer");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
             _window.RectOf("Reduce Motion");
             Assert.IsFalse(_window.Unsaved, "drawing the row writes nothing");
@@ -1489,7 +1489,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator ThePageChromeRows_AreDrawnOn_RealClicksTurnEachOff_TheCardsRuleFollows_AndCtrlZ()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardComponents");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
             _window.RectOf("Breadcrumb");
             _window.RectOf("Previous / Next");
@@ -1526,7 +1526,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheBlockOrderRow_IsDrawnOnItsDefault_AndDrawingWritesNothing()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardNavigation");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
             // - no RectOf here: DrawPopupField reports no rect on purpose, because an IMGUI popup opens a NATIVE menu that
             //   no test can click. Its value is driven through the window's history by EveryCardSettingsField_..., like
@@ -1547,7 +1547,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheJumpAndBackRows_AreDrawnOnTheirDefaults_DrawingWritesNothing_AndEachPickIsUndoneByCtrlZ()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardNavigation");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return Redraw();
             Assert.IsFalse(_window.Unsaved, "drawing the three rows writes nothing");
             var nav = _window.Config.card_settings.navigation;
@@ -1598,7 +1598,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheShowNavigationAtAndHideWhileScrollingRows_AreDrawnOnTheirDefaults_AndEachPickIsUndoneByCtrlZ()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardNavigation");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return Redraw();
             Assert.IsFalse(_window.Unsaved, "drawing the two rows writes nothing");
             var nav = _window.Config.card_settings.navigation;
@@ -1705,7 +1705,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheFamiliesTable_HasARowPerRegisteredFamily_InOrder_NamedByItsVisitorLabelAndItsKey()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardNavigation");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
 
             var nav = _window.Config.card_settings.navigation;
@@ -1727,7 +1727,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheFamiliesTable_HasOneInfoButton_OnItsHeaderRow_AndNoneOnItsRows()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardNavigation");
-            OpenTab("DetailCard");
+            OpenTab("card");
             var drawn = new List<(string Title, Rect Rect)>();
             HelpInfoButton.DrawnProbe = (title, rect) => drawn.Add((title, rect));
             try
@@ -1757,7 +1757,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator AFamilysReorderArrow_IsARealClick_SwapsItWithItsNeighbour_AndCtrlZTakesItBack()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardNavigation");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
 
             var nav = _window.Config.card_settings.navigation;
@@ -1788,7 +1788,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator AFamilysAtTheEndToggle_IsARealClick_ReordersTheCard_AndCtrlZTakesItBack()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardNavigation");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
 
             var families = _window.Editor.FamiliesInEffectiveOrder(_window.Config.card_settings.navigation);
@@ -1822,7 +1822,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator ThePeekNextCardRow_IsDrawnOn_ARealClickTurnsItOff_AndCtrlZTakesItBack()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardContainer");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
             _window.RectOf("Peek Next Card");
             Assert.IsFalse(_window.Unsaved, "drawing the row writes nothing");
@@ -1842,7 +1842,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheCardContainerAudioRows_AreDrawn_ARealClickTicksTheAndroidCheck_AndCtrlZ()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardContainer");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
             _window.RectOf("Keep Audio Playing");
             _window.RectOf("Android Earbud Check");
@@ -1876,6 +1876,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0.5f, POIEditorToolWindow.NumberValue(Slider(), start), "the row shows the default");
 
             // - a real click near the left of the slider's track: the value jumps there
+            _window.BringIntoView("Block field start#0");
             Rect row = _window.RectOf("Block field start#0");
             _window.ClickAt(new Vector2(row.x + 6f, row.center.y));
             yield return _window.WaitForRepaint();
@@ -1910,6 +1911,7 @@ namespace TileStories.Editor.Tests
             var rowFields = BuiltInBlocks.HotspotImage.Field(BuiltInBlocks.HotspotItemsField).ItemFields;
             var across = rowFields.Single(f => f.Key == BuiltInBlocks.HotspotXField);
             var down = rowFields.Single(f => f.Key == BuiltInBlocks.HotspotYField);
+            _window.BringIntoView("Block item spots 0 x#0");
             Rect acrossRow = _window.RectOf("Block item spots 0 x#0");
             Rect downRow = _window.RectOf("Block item spots 0 y#0");
             Assert.Greater(downRow.y, acrossRow.y, "Across, then Down, each its own slider row under the spot");
@@ -2090,7 +2092,7 @@ namespace TileStories.Editor.Tests
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardContainer");
             _window.SetWindowField("_showCardBlockLibrary", true);
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
             int at = BlockRegistry.Shared.Ordered.ToList().FindIndex(k => k.Key == BuiltInBlocks.PlaceInArKind);
             string probe = "Block Library default place_in_ar.keep_on_switch#" + at;
@@ -2235,7 +2237,7 @@ namespace TileStories.Editor.Tests
             var config = ShippedConfig();
             config.card_settings.demo_card.poi_id = "";
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
             _window.RectOf("Show demo card");
             Assert.IsFalse(_window.Config.card_settings.demo_card.enabled, "off by default on the shipped wall");
@@ -2280,7 +2282,7 @@ namespace TileStories.Editor.Tests
             {
                 config.card_settings.languages = new List<string> { "en", "pt" };
                 _window = new PoiEditorWindowHost(config, "_showCardContainer");
-                OpenTab("DetailCard");
+                OpenTab("card");
                 yield return _window.WaitForRepaint();
                 // - a popup row reports no rect to probe (its native menu cannot be clicked either): the capture of the real window shows the row
                 _window.RectOf("Card state reset#0");
@@ -2350,7 +2352,7 @@ namespace TileStories.Editor.Tests
                 var config = TwoPoiConfig();
                 config.wall_id = wall;
                 _window = new PoiEditorWindowHost(config, "_showCardContainer");
-                OpenTab("DetailCard");
+                OpenTab("card");
                 yield return _window.WaitForRepaint();
                 Assert.AreEqual(2, mine.Answer("poi_1", "block_1", 0), "precondition: this wall has saved state");
                 Assert.IsFalse(_window.Unsaved, "drawing the row writes nothing");

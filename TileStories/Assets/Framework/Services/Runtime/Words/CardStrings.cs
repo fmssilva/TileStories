@@ -286,6 +286,8 @@ namespace TileStories.Services
             public const string TimeDone = "time_done";
             public const string TimeChip = "time_chip";
             public const string TimeChipBack = "time_chip_back";
+            // - the guide: the mascot's name, said in its lines where they write {name} (Guide, TourLineRule)
+            public const string MascotCalled = "mascot_called";
 
             public static readonly IReadOnlyList<string> All = new[]
             {
@@ -316,7 +318,7 @@ namespace TileStories.Services
                 CompactMeta, CompactOpen, CompactClose, FullViewOpen, SectionOpenerBlock, SectionOpenerBlocks,
                 NavPagerPosition, NavPagerPrevious, NavPagerNext,
                 NavFacetUpTo, NavFacetNoHeadphones, NavFacetNoCamera, NavFacetNoNetwork, NavFacetClear,
-                TimeOpen, TimeHome, TimeDone, TimeChip, TimeChipBack,
+                TimeOpen, TimeHome, TimeDone, TimeChip, TimeChipBack, MascotCalled,
             };
         }
 

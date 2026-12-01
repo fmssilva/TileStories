@@ -55,6 +55,10 @@ namespace TileStories.Editor
             PlayerSettings.Android.useCustomKeystore = false;   // Unity's debug keystore: the developer's own device only
             EditorUserBuildSettings.buildAppBundle = false;
 
+            // - the voice packs are git-ignored: made again from the Lab's rendered lines before every build (Addressables then
+            //   builds them with the player)
+            Debug.Log(VoicePackImporter.ImportAll().ToString());
+
             Directory.CreateDirectory(EditorPaths.AndroidBuilds);
             var options = new BuildPlayerOptions
             {

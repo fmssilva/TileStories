@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: voice-azure-ryan-duarte-pt
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: voice-azure-ryan-duarte-pt
+  m_GUID: ca099c2ca8da5de4398064ca6748d3b1
+  m_SerializeEntries:
+  - m_GUID: 8d5520e6c24d339796bfd277ddbfc9d1
+    m_Address: azure-ryan-duarte/pt/f241e56c
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cbae26be12e99e9910d5c9ff158925e6
+    m_Address: azure-ryan-duarte/pt/manifest
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cfeeb5a99830e7b54c7a2ad320d09ab5
+    m_Address: azure-ryan-duarte/pt/aa9c1f4e
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 9fa61665338f4d04886a84e508cf2c5e, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: a3b72e78b7d492741944841c66e8d83a, type: 2}
+    - {fileID: 11400000, guid: 6b6b01e9fde908e4991abd5bcd63e33f, type: 2}
+    m_SchemaDisplayOrder:
+    - voice-azure-ryan-duarte-pt_BundledAssetGroupSchema
+    - voice-azure-ryan-duarte-pt_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

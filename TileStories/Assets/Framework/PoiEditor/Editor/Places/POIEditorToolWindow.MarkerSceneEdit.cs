@@ -188,7 +188,7 @@ namespace TileStories.Editor
             if (poi == null || string.IsNullOrWhiteSpace(poi.id))
                 return;
 
-            _selectedTab = TabSelection.SpecificMarker;
+            _selectedTab = PlacesTab;
             _poiFoldouts[poi.id] = true;
             _showPoiPosition = true;
             _pendingScrollPoiId = poi.id;

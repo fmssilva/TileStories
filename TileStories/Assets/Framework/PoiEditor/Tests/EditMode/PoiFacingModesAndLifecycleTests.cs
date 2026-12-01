@@ -448,7 +448,7 @@ namespace TileStories.Tests
 
         private void ForgetReveal()
         {
-            SetPrivate("_selectedTab", Enum.Parse(typeof(POIEditorToolWindow).GetNestedType("TabSelection", BindingFlags.NonPublic), "GlobalScene"));
+            SetPrivate("_selectedTab", "global");
             GetPrivate<Dictionary<string, bool>>("_poiFoldouts").Clear();
             SetPrivate("_pendingScrollPoiId", null);
         }
@@ -462,13 +462,13 @@ namespace TileStories.Tests
             SelectMarker();
 
             _window.HandleSelectedMarkerEdit(true, false);            // first sight: baseline only
-            Assert.AreEqual("GlobalScene", SelectedTab(), "Selecting alone must not reveal.");
+            Assert.AreEqual("global", SelectedTab(), "Selecting alone must not reveal.");
 
             _marker.localRotation = Quaternion.Euler(80f, 80f, 80f);         // the blocked rotate
             _window.HandleSelectedMarkerEdit(true, false);
 
             AssertSameRotation(_marker.localRotation, Quaternion.Euler(5f, 15f, 25f), "The edit was blocked (reverted)...");
-            Assert.AreEqual("SpecificMarker", SelectedTab(), "...and the Specific Marker tab still opened.");
+            Assert.AreEqual("places", SelectedTab(), "...and the Specific Marker tab still opened.");
             Assert.IsTrue(GetPrivate<Dictionary<string, bool>>("_poiFoldouts")[PoiId], "The POI section is expanded.");
             Assert.IsTrue(GetPrivate<bool>("_showPoiPosition"), "Its Position foldout is open.");
             Assert.AreEqual(PoiId, GetPrivate<string>("_pendingScrollPoiId"), "A scroll to it is queued.");
@@ -482,10 +482,10 @@ namespace TileStories.Tests
             SelectMarker();
 
             _window.HandleSelectedMarkerEdit(true, false);
-            Assert.AreEqual("GlobalScene", SelectedTab());
+            Assert.AreEqual("global", SelectedTab());
 
             _window.HandleSelectedMarkerEdit(true, true);              // Rotate-handle drag
-            Assert.AreEqual("SpecificMarker", SelectedTab(), "The overridden gizmo drag still reveals the POI.");
+            Assert.AreEqual("places", SelectedTab(), "The overridden gizmo drag still reveals the POI.");
             Assert.AreEqual(PoiId, GetPrivate<string>("_pendingScrollPoiId"));
         }
 
@@ -499,7 +499,7 @@ namespace TileStories.Tests
             _marker.rotation = Quaternion.Euler(0f, 130f, 0f);               // e.g. the preview following a camera orbit
             _window.HandleSelectedMarkerEdit(true, false);
 
-            Assert.AreEqual("GlobalScene", SelectedTab(), "A preview-driven rotation is not a developer edit.");
+            Assert.AreEqual("global", SelectedTab(), "A preview-driven rotation is not a developer edit.");
         }
 
         [Test]
@@ -512,18 +512,18 @@ namespace TileStories.Tests
             // Inspector poll path (revealOnEdit=false) never reveals.
             _marker.localRotation = Quaternion.Euler(10f, 0f, 0f);
             _window.HandleSelectedMarkerEdit(false, false);
-            Assert.AreEqual("GlobalScene", SelectedTab(), "The ~10 Hz poll must not move the window.");
+            Assert.AreEqual("global", SelectedTab(), "The ~10 Hz poll must not move the window.");
 
             // Scene gesture path reveals once...
             _marker.localRotation = Quaternion.Euler(20f, 0f, 0f);
             _window.HandleSelectedMarkerEdit(true, false);
-            Assert.AreEqual("SpecificMarker", SelectedTab());
+            Assert.AreEqual("places", SelectedTab());
 
             // ...and not again for the same marker (the developer may have scrolled away).
             ForgetReveal();
             _marker.localRotation = Quaternion.Euler(30f, 0f, 0f);
             _window.HandleSelectedMarkerEdit(true, false);
-            Assert.AreEqual("GlobalScene", SelectedTab(), "Same marker: no second reveal.");
+            Assert.AreEqual("global", SelectedTab(), "Same marker: no second reveal.");
 
             // Deselect, reselect: fresh again.
             Selection.activeGameObject = null;
@@ -532,7 +532,7 @@ namespace TileStories.Tests
             _window.HandleSelectedMarkerEdit(true, false);
             _marker.localRotation = Quaternion.Euler(40f, 0f, 0f);
             _window.HandleSelectedMarkerEdit(true, false);
-            Assert.AreEqual("SpecificMarker", SelectedTab(), "A new selection can reveal again.");
+            Assert.AreEqual("places", SelectedTab(), "A new selection can reveal again.");
         }
 
         // ---------- the messages actually reach the big overlay ----------
@@ -605,14 +605,14 @@ namespace TileStories.Tests
         {
             Selection.activeGameObject = null;
             _window.HandleSelectedMarkerEdit(true, true);
-            Assert.AreEqual("GlobalScene", SelectedTab());
+            Assert.AreEqual("global", SelectedTab());
 
             var stray = new GameObject("not_in_rig");
             try
             {
                 Selection.activeGameObject = stray;
                 _window.HandleSelectedMarkerEdit(true, true);
-                Assert.AreEqual("GlobalScene", SelectedTab());
+                Assert.AreEqual("global", SelectedTab());
             }
             finally { UnityEngine.Object.DestroyImmediate(stray); }
         }

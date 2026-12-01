@@ -3,7 +3,7 @@
 The map of the POI Editor: every tab, node and row, with one home each. It is M1's specification: Unity builds the Editor from it.
 
 **What is source and what is generated.**
-- **The source is `proj_guides/_6.1_Editor_Index/EditorIndex.json`.** It holds every tab, node and row with its number, name, owner domain, help, data key, part id and status. It was exported once from the Lab's tree (`src/editor/tree.js`) with the index clean-up applied (`_6.0_Unity_Plan_Inputs/editor.md` P1-P24). From Unity M1 on, Unity owns it (`_6.1_Editor_Index/README.md`).
+- **The source is `TileStories/Assets/Framework/PoiEditor/EditorIndex.json`.** It holds every tab, node and row with its number, name, owner domain, help, data key, part id and status. It was exported once from the Lab's tree (`src/editor/tree.js`) with the index clean-up applied (`_6.0_Unity_Plan_Inputs/editor.md` P1-P24). From Unity M1 on, Unity owns it (`_6.1_Editor_Index/README.md`).
 - **§4 is generated** from the JSON by `_6.1_Editor_Index/render_index.py`, between the two GENERATED markers. Never edit it by hand.
 - **Written by hand:** this head, §1.4 (the cell model) and §5.8 (the developer switches, and how Unity reads the index).
 - **The old index** (version 2.38.0: its version log, the ownership rule's full text, E1-E8, the glossary, the decision tree Q0-Q14, the views V1-V12, the inventory, the decisions D1-D31 and D-S1-D-S7) is archived verbatim in `_6.1_Editor_Index/EDITOR_INDEX_log_archive.md`. Read it for history and for the reasons behind a home.
@@ -103,11 +103,11 @@ No tag means every depth and every audience.
 
 ---
 
-<!-- BEGIN GENERATED: render_index.py from _6.1_Editor_Index/EditorIndex.json. Do not edit by hand. -->
+<!-- BEGIN GENERATED: render_index.py from PoiEditor/EditorIndex.json. Do not edit by hand. -->
 
 ## 4 · The tree
 
-Generated from `_6.1_Editor_Index/EditorIndex.json` (index version 0, 2026-11-30): 9 tabs, 74 nodes, 515 rows (411 decided, 28 Unity-only, 76 later).
+Generated from `PoiEditor/EditorIndex.json` (index version 0, 2026-11-30): 9 tabs, 74 nodes, 515 rows (411 decided, 28 Unity-only, 76 later).
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 
 ### 4.0 · The tree at a glance

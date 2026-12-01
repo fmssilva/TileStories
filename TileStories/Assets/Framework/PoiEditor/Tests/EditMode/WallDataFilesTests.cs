@@ -57,7 +57,7 @@ namespace TileStories.Editor.Tests
         {
             var config = Shipped();
             var split = WallDataFiles.Split(config);
-            Assert.AreEqual(4 + 2 + config.pois.Count, split.Files.Count, "six node files and one file per place");
+            Assert.AreEqual(5 + 2 + config.pois.Count, split.Files.Count, "seven node files and one file per place");
             Assert.IsTrue(split.Files.ContainsKey("places/lamp.json"));
             Assert.AreEqual(JsonUtility.ToJson(config), JsonUtility.ToJson(WallDataFiles.Assemble(split.Files, split.DeveloperSwitches)));
 

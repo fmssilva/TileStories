@@ -388,15 +388,14 @@ namespace TileStories.LivingRoom.Tests
 
         private void OpenTab(string tab)
         {
-            var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
-            _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, tab));
+            _window.SetWindowField("_selectedTab", tab);
         }
 
         [UnityTest]
         public IEnumerator TheRealWindow_ListsTheKindInTheBlockLibrary_ARealClickEditsItsRow_AndUndoTakesItBack()
         {
             _window = new PoiEditorWindowHost(TwoPoiConfig(), "_showCardBlockLibrary");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
             // - the table lists kinds by family (Ordered), so the row index is the kind's place there
             int row = BlockRegistry.Shared.Ordered.ToList().FindIndex(k => k.Key == SizeComparisonBlock.Kind);
@@ -421,7 +420,7 @@ namespace TileStories.LivingRoom.Tests
         public IEnumerator TheRealWindow_AddBlockOffersTheKind_ItsRowDrawsTheKindsFields_AndATypedCaptionIsStored()
         {
             _window = new PoiEditorWindowHost(TwoPoiConfig(), "_showCardContainer");
-            OpenTab("SpecificMarker");
+            OpenTab("places");
             _window.SetWindowField("_showPoiCardContent", true);
             var foldouts = (System.Collections.Generic.Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_poiFoldouts", Instance).GetValue(_window.Editor);
             foldouts["poi_1"] = true;
@@ -504,7 +503,7 @@ namespace TileStories.LivingRoom.Tests
         public IEnumerator TheRealWindow_TheBlockLibraryDrawsTheAppsKindInItsFamilyGroup_WithTheOrderTheRegistrySays()
         {
             _window = new PoiEditorWindowHost(TwoPoiConfig(), "_showCardBlockLibrary");
-            OpenTab("DetailCard");
+            OpenTab("card");
             yield return _window.WaitForRepaint();
             var ordered = BlockRegistry.Shared.Ordered;
             int app = ordered.ToList().FindIndex(k => k.Key == SizeComparisonBlock.Kind);
@@ -524,7 +523,7 @@ namespace TileStories.LivingRoom.Tests
         public IEnumerator TheRealWindow_CardTexts_ListTheAppsRows_RealTypingMakesTheWallsWording_AndCtrlZTakesItBack()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardTexts");
-            OpenTab("DetailCard");
+            OpenTab("words");
             yield return _window.WaitForRepaint();
             foreach (string key in LivingRoomCardTexts.Keys.All)
                 foreach (string lang in new[] { "en", "pt" })

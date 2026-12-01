@@ -252,6 +252,9 @@ namespace TileStories.Editor
         private static readonly Color CardGlossarySectionColor = new Color(0.60f, 0.50f, 0.25f);
         private static readonly Color CardDefaultMediaSectionColor = new Color(0.50f, 0.45f, 0.30f);
         private static readonly Color TabTextColor = Color.white;
+        // The tabs whose nodes Unity has not built yet (drawn as planned lines), and how faint a planned line is
+        private static readonly Color PlannedTabColor = new Color(0.45f, 0.47f, 0.52f);
+        private const float PlannedLineAlpha = 0.6f;
         private static readonly Color SceneConfigSectionColor = new Color(0.45f, 0.55f, 0.85f);
         private static readonly Color LabelsAndFontsSectionColor = new Color(0.90f, 0.45f, 0.55f);
         private static readonly Color MarkerSectionColor = new Color(0.30f, 0.80f, 0.40f);

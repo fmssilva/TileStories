@@ -146,6 +146,10 @@ namespace TileStories.Data
         // Each POI's own blocks live on POIData.card.
         public CardSettings card_settings = new();
 
+        // The guide's own settings (guide.json, Editor tab 7): its voice set, the tour's defaults, the offers, Ask (GuideDocument.cs).
+        // A place's own tour is POIData.tour.
+        public GuideDocument guide = new();
+
         // Dev-only "Add search & filter demo" (Editor Play Mode and development builds only):
         // generated POIs on their own stage built to exercise every search / filter / selection
         // setting. See SearchDemoSpawner. Never saved into pois.
@@ -616,6 +620,9 @@ namespace TileStories.Data
         // stay the searchable fields.
         public POICardData card = new();
 
+        // This POI's guide script (Editor node 3.3.7): its written tour's steps, or "card" (the tour made from the card)
+        public GuideScript tour = new();
+
         public void OnBeforeSerialize()
         {
         }
@@ -642,6 +649,8 @@ namespace TileStories.Data
                 search_keyword_fields = new();
             card ??= new POICardData();
             card.blocks ??= new List<BlockInstanceData>();
+            tour ??= new GuideScript();
+            tour.steps ??= new List<GuideStep>();
         }
     }
 

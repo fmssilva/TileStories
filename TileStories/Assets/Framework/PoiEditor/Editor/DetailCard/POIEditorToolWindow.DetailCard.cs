@@ -43,19 +43,66 @@ namespace TileStories.Editor
         private readonly TestGuideState _cardGlossaryTest = new TestGuideState();
         private readonly TestGuideState _cardDefaultMediaTest = new TestGuideState();
 
-        private void DrawDetailCardOptions()
+        // The card's parts (EditorIndex.json), each today's section as it is, collapsed; the outline places them in tabs 4, 5 and 8.
+        // Every card drawer works on card_settings, made here when an old config lacks it.
+        private CardSettings CardSettingsForDrawing() => _config.card_settings ??= new CardSettings();
+
+        // 4.1 Card: the card container
+        [EditorPart("s1")]
+        private void DrawCardContainerPart()
         {
-            if (_config == null) return;
-            _config.card_settings ??= new CardSettings();
+            CardSettingsForDrawing();
             _showCardContainer = DrawFramedFoldout(ref _showCardContainer, DrawCardContainerSection, "Card Container", CardContainerSectionColor);
+        }
+
+        // 4.2 Sections
+        [EditorPart("s2")]
+        private void DrawCardSectionsPart()
+        {
+            CardSettingsForDrawing();
             _showCardSections = DrawFramedFoldout(ref _showCardSections, DrawCardSectionsSection, "Sections", CardSectionsSectionColor);
+        }
+
+        // 4.3 Blocks: the Block Library, with the block templates (4.5) inside it as they are today
+        [EditorPart("s3", Covers = new[] { "tpl:blocks" })]
+        private void DrawBlockLibraryPart()
+        {
+            CardSettingsForDrawing();
+            _showCardBlockLibrary = DrawFramedFoldout(ref _showCardBlockLibrary, DrawBlockLibrarySection, "Block Library", BlockLibrarySectionColor);
+        }
+
+        // 4.6 Card controls: the navigation, the Locate Button and the shared card components
+        [EditorPart("s5")]
+        private void DrawCardControlsPart()
+        {
+            CardSettingsForDrawing();
             _showCardNavigation = DrawFramedFoldout(ref _showCardNavigation, DrawCardNavigationSection, "Navigation", CardNavigationSectionColor);
             _showCardLocate = DrawFramedFoldout(ref _showCardLocate, DrawCardLocateSection, "Locate Button", CardLocateSectionColor);
-            _showCardBlockLibrary = DrawFramedFoldout(ref _showCardBlockLibrary, DrawBlockLibrarySection, "Block Library", BlockLibrarySectionColor);
             _showCardComponents = DrawFramedFoldout(ref _showCardComponents, DrawCardComponentsSection, "Card Components", CardComponentsSectionColor);
-            _showCardTexts = DrawFramedFoldout(ref _showCardTexts, DrawCardTextsSection, "Card Texts", CardTextsSectionColor);
-            _showCardGlossary = DrawFramedFoldout(ref _showCardGlossary, DrawCardGlossarySection, "Glossary", CardGlossarySectionColor);
+        }
+
+        // 5.3 Framework stock: the card's default media
+        [EditorPart("lib:stock")]
+        private void DrawCardDefaultMediaPart()
+        {
+            CardSettingsForDrawing();
             _showCardDefaultMedia = DrawFramedFoldout(ref _showCardDefaultMedia, DrawCardDefaultMediaSection, "Default Media", CardDefaultMediaSectionColor);
+        }
+
+        // 8.2 Terms: the glossary
+        [EditorPart("w2")]
+        private void DrawCardGlossaryPart()
+        {
+            CardSettingsForDrawing();
+            _showCardGlossary = DrawFramedFoldout(ref _showCardGlossary, DrawCardGlossarySection, "Glossary", CardGlossarySectionColor);
+        }
+
+        // 8.3 Texts check: the card's texts in every language
+        [EditorPart("w3")]
+        private void DrawCardTextsPart()
+        {
+            CardSettingsForDrawing();
+            _showCardTexts = DrawFramedFoldout(ref _showCardTexts, DrawCardTextsSection, "Card Texts", CardTextsSectionColor);
         }
 
         // card_settings: whether the card opens, where, how it closes, which languages and where its media lives

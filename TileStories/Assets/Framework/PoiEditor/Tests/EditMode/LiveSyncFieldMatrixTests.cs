@@ -328,6 +328,10 @@ namespace TileStories.Editor.Tests
             // Block templates are Editor presets the card never reads; a block made from one is a pois[].card edit, live like any
             // (LivePlayModeStoryEditorTests.FromATemplate_...)
             { "card_settings.block_templates", "Editor-only presets: no runtime reader (LivePlayModeStoryEditorTests)" },
+            // The guide: read when a tour step plays (TourStepVoice), never pushed into a running scene until the guide's block
+            // builds its Editor rows (TourStepVoiceSceneTests, VoicePackImporterTests)
+            { "pois[].tour", "the guide script: read when the step plays (TourStepVoiceSceneTests)" },
+            { "guide", "the guide's settings: read when a step plays (TourStepVoiceSceneTests)" },
         };
 
         [Test]

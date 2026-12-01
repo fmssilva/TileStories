@@ -178,11 +178,26 @@ namespace TileStories.Editor.Tests
         // Whether the host is the window keys go to now
         private bool HasFocus => EditorWindow.focusedWindow == _host;
 
-        // A real left click at the centre of a probed control (or 4 px inside its left edge, for a text cell)
+        // A real left click at the centre of a probed control (or 4 px inside its left edge, for a text cell), scrolled into the
+        // window first as a person scrolls to it: a control below the visible edge is drawn and probed, but a click there never
+        // reaches it, and how far down a row sits depends on what the tab's outline draws above it
         public void Click(string probeKey, bool leftEdge = false)
         {
+            BringIntoView(probeKey);
             Rect r = RectOf(probeKey);
             ClickAt(leftEdge ? new Vector2(r.x + 4f, r.center.y) : r.center);
+        }
+
+        // Scroll the window (inside this editor tick) so a probed control is where a click can reach it; nothing when it already is.
+        // Click does it itself; a test that clicks or drops at a point it computes from a probed rect calls it first
+        public void BringIntoView(string probeKey)
+        {
+            float y = Local(RectOf(probeKey).center).y;
+            if (y >= 20f && y <= VisibleHeight - 40f) return;
+            var scroll = (Vector2)typeof(POIEditorToolWindow).GetField("_scrollPos", Instance).GetValue(Editor);
+            SetWindowField("_scrollPos", new Vector2(scroll.x, Mathf.Max(0f, scroll.y + y - VisibleHeight * 0.4f)));
+            PaintNow();
+            PaintNow();
         }
 
         public void ClickAt(Vector2 screen)
