@@ -1,0 +1,19 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "camera_military",
+  "badge_category": "partial_damage",
+  "category": "military",
+  "has_status": true,
+  "hierarchy_level_key": "level_3",
+  "name": "Torre de Belém",
+  "position": {
+    "x": -1.9300001,
+    "y": 0.72,
+    "z": 2.53
+  },
+  "position_verified": true,
+  "status_level_key": "partial_damage",
+  "status_pct": 20.0,
+  "summary": "A fortified lookout guarding the river mouth since 1519"
+}

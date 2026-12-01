@@ -2,51 +2,316 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "media.schema.json",
   "title": "Apps/<Wall>/Data/media/<home>.json (the media records of one media home)",
-  "x-status": "draft from _4.11 §3 (MediaRecord) and data.md §5; M2 (media records) writes MediaRecord and regenerates this schema. The files sit in Content/Media/<home>/",
+  "x-status": "generated from the M2 Services kit's records (MediaRecord.cs, MediaDocument.cs, MediaVocabulary.cs); not a draft. Left out until their readers land: files, format, lods, the fits' cover patch and origin. The files sit in Content/Media/<home>/",
   "x-editor-node": "5.1",
   "x-from": "new (_4.11 §3 MediaRecord; Lab D.media, src/core/media.js); replaces card_settings.media_resources_path and the blocks' asset paths",
   "type": "object",
-  "required": ["format", "version", "home"],
+  "required": [
+    "format",
+    "version",
+    "home"
+  ],
   "properties": {
-    "format": { "const": "media" },
-    "version": { "$ref": "common.schema.json#/$defs/Version" },
+    "format": {
+      "const": "media"
+    },
+    "version": {
+      "$ref": "common.schema.json#/$defs/Version"
+    },
     "home": {
       "type": "string",
       "pattern": "^(_wall|guide|(pois|zones|routes|games)/[a-z0-9][a-z0-9_]*)$",
       "x-equals-file-name": true,
       "description": "the media home, equal to the file's path under media/ without .json"
     },
-    "records": { "type": "array", "items": { "$ref": "#/$defs/MediaRecord" } }
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/MediaRecord"
+      },
+      "default": []
+    }
   },
   "additionalProperties": false,
   "$defs": {
     "MediaRecord": {
       "type": "object",
-      "required": ["id", "kind"],
+      "required": [
+        "id",
+        "kind"
+      ],
       "properties": {
-        "id": { "$ref": "common.schema.json#/$defs/Id" },
-        "kind": { "enum": ["picture", "video", "layers", "sprite", "model", "panorama", "voice", "music", "sound", "text", "stand", "scene"] },
-        "name": { "type": "string" },
-        "file": { "type": "string", "description": "relative to Content/Media/<home>/" },
-        "size": { "type": "integer", "minimum": 0 },
-        "role": { "type": "string" },
-        "files": { "type": "object", "description": "per target" },
-        "format": { "type": "string" },
-        "fits": { "type": "object" },
-        "source": { "type": "object", "properties": { "by": { "type": "string" }, "from": { "type": "string" }, "url": { "type": "string" } }, "additionalProperties": false },
-        "licence": { "type": "string" },
-        "credit": { "$ref": "common.schema.json#/$defs/T" },
-        "input_rights": { "type": "string" },
-        "caption": { "$ref": "common.schema.json#/$defs/T" },
-        "evidence": { "type": "object", "properties": { "kind": { "type": "string" }, "sure": { "type": "string" }, "how": { "$ref": "common.schema.json#/$defs/T" } }, "additionalProperties": false },
-        "make": { "type": "object", "x-author-only": "every key but how (prompts, costs, jobs): dropped by the bake" },
-        "lods": { "type": "array", "items": { "type": "object" } },
-        "moves": { "type": "boolean" },
-        "still": { "$ref": "common.schema.json#/$defs/Id", "x-ref": "media" },
-        "fallback": { "type": "string" },
-        "review": { "enum": ["draft", "approved"] },
-        "tier": { "enum": ["essential", "full", "showcase"] },
-        "focus": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "minItems": 2, "maxItems": 2 }
+        "id": {
+          "$ref": "common.schema.json#/$defs/Id",
+          "default": "",
+          "description": "a lowercase slug, unique in the wall"
+        },
+        "kind": {
+          "enum": [
+            "picture",
+            "video",
+            "map",
+            "layers",
+            "sprite",
+            "model",
+            "panorama",
+            "voice",
+            "music",
+            "sound",
+            "text",
+            "stand",
+            "scene"
+          ],
+          "default": "",
+          "description": "what it is (MediaVocabulary.Kinds); map = a baked map layer or static map"
+        },
+        "name": {
+          "type": "string",
+          "default": "",
+          "description": "the Editor's name for it, never the visitor's words"
+        },
+        "file": {
+          "type": "string",
+          "default": "",
+          "description": "relative to Content/Media/<home>/; empty for a record drawn by code"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0,
+          "description": "bytes (the pack meter)"
+        },
+        "role": {
+          "enum": [
+            "",
+            "living",
+            "repaint",
+            "cover",
+            "cutout",
+            "mask",
+            "layer",
+            "bed",
+            "oneshot",
+            "keyframe",
+            "golden",
+            "effect",
+            "panel",
+            "oldmap"
+          ],
+          "default": "",
+          "description": "what it does on the wall (MediaVocabulary.Roles); empty = none"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string",
+              "default": ""
+            },
+            "from": {
+              "type": "string",
+              "default": ""
+            },
+            "url": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          "additionalProperties": false,
+          "description": "where it comes from (MediaProvenance)"
+        },
+        "licence": {
+          "type": "string",
+          "default": "",
+          "description": "its licence as the Editor shows it"
+        },
+        "credit": {
+          "$ref": "common.schema.json#/$defs/T",
+          "description": "the visitor's credit words in every language; empty = no credit line"
+        },
+        "input_rights": {
+          "enum": [
+            "own",
+            "pd",
+            "open",
+            "prototype",
+            "partner",
+            "unknown"
+          ],
+          "default": "unknown",
+          "description": "the rights of its inputs (MediaVocabulary.Rights)"
+        },
+        "caption": {
+          "$ref": "common.schema.json#/$defs/T",
+          "description": "a picture's caption, the visitor's words in every language"
+        },
+        "evidence": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "record",
+                "photo",
+                "data",
+                "reconstruction"
+              ],
+              "default": "record"
+            },
+            "sure": {
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ],
+              "default": "high"
+            },
+            "how": {
+              "$ref": "common.schema.json#/$defs/T",
+              "description": "How we know: the visitor's words in every language"
+            }
+          },
+          "additionalProperties": false,
+          "description": "its evidence and how sure we are (MediaEvidence)"
+        },
+        "make": {
+          "type": "object",
+          "properties": {
+            "how": {
+              "enum": [
+                "upload",
+                "generate",
+                "blender",
+                "code",
+                "capture",
+                "stock",
+                "geo"
+              ],
+              "default": "upload"
+            },
+            "tool": {
+              "type": "string",
+              "default": "",
+              "x-author-only": true
+            },
+            "model": {
+              "type": "string",
+              "default": "",
+              "x-author-only": true
+            },
+            "version": {
+              "type": "string",
+              "default": "",
+              "x-author-only": true
+            },
+            "prompt": {
+              "type": "string",
+              "default": "",
+              "x-author-only": true
+            },
+            "when": {
+              "type": "string",
+              "default": "",
+              "x-author-only": true
+            },
+            "inputs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "description": "the records it was made from (media:<id>)"
+            }
+          },
+          "additionalProperties": false,
+          "description": "how it was made (MediaMake); the bake keeps only how, the rest stays authored for the Editor's AI record"
+        },
+        "fits": {
+          "type": "object",
+          "properties": {
+            "wall": {
+              "type": "string",
+              "default": ""
+            },
+            "box": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "default": [],
+              "description": "x0, y0, x1, y1 in the wall's units; empty = none"
+            },
+            "frame0": {
+              "type": "boolean",
+              "default": false
+            },
+            "feather_cm": {
+              "type": "number",
+              "default": 0
+            },
+            "grout": {
+              "type": "boolean",
+              "default": false
+            },
+            "palette": {
+              "enum": [
+                "",
+                "panel"
+              ],
+              "default": ""
+            }
+          },
+          "additionalProperties": false,
+          "description": "how a wall file fits the wall (MediaFits)"
+        },
+        "moves": {
+          "type": "boolean",
+          "default": false,
+          "description": "it moves by itself"
+        },
+        "still": {
+          "type": "string",
+          "default": "",
+          "description": "its still: a record id or media:<id>"
+        },
+        "fallback": {
+          "type": "string",
+          "default": "",
+          "description": "its code twin: look:<id> or scene:<id>.<part>"
+        },
+        "review": {
+          "enum": [
+            "draft",
+            "review",
+            "approved"
+          ],
+          "default": "draft",
+          "description": "review state; a record with no state is a Draft (never ships)"
+        },
+        "tier": {
+          "enum": [
+            "essential",
+            "full",
+            "showcase",
+            "none"
+          ],
+          "default": "full",
+          "description": "pack tier; none = in no pack"
+        },
+        "focus": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "default": [],
+          "description": "a picture's focus point, 0-1 from the left and top; empty = the centre"
+        },
+        "depicts": {
+          "type": "string",
+          "default": "",
+          "description": "the year or span it shows; empty = proposed from its texts"
+        }
       },
       "additionalProperties": false
     }

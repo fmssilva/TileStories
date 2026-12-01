@@ -1,0 +1,65 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "lamp_economic",
+  "badge_category": "destroyed",
+  "card": {
+    "blocks": [
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Listen"
+              },
+              {
+                "lang": "pt",
+                "value": "Ouça"
+              }
+            ]
+          },
+          {
+            "asset": "audio/guide_paco_en.mp3",
+            "key": "clip"
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Portugal, promotional audio"
+              },
+              {
+                "lang": "pt",
+                "value": "Portugal, áudio promocional (em inglês)"
+              }
+            ]
+          },
+          {
+            "key": "speeds",
+            "value": "wide"
+          }
+        ],
+        "key": "block_1",
+        "kind": "audio_guide",
+        "variant": "player"
+      }
+    ],
+    "last_block_number": 1
+  },
+  "category": "economic",
+  "has_status": true,
+  "hierarchy_level_key": "level_5",
+  "name": "Feira da Ladra",
+  "position": {
+    "x": -0.99999994,
+    "y": -0.87,
+    "z": -4.48
+  },
+  "position_verified": true,
+  "status_level_key": "destroyed",
+  "status_pct": 100.0,
+  "summary": "Lisbon's open-air flea market, on Tuesdays and Saturdays"
+}

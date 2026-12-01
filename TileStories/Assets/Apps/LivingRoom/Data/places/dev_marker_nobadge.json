@@ -1,0 +1,17 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "dev_marker_nobadge",
+  "category": "residential",
+  "has_status": true,
+  "hierarchy_level_key": "level_3",
+  "name": "Dev No Badge Category",
+  "position": {
+    "x": 5.5,
+    "y": 1.0,
+    "z": -5.0
+  },
+  "position_verified": true,
+  "status_level_key": "partial_damage",
+  "status_pct": 40.0
+}

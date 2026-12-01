@@ -1,0 +1,18 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "camera",
+  "badge_category": "intact",
+  "category": "royal_government",
+  "has_status": true,
+  "hierarchy_level_key": "level_1",
+  "name": "The Camera",
+  "position": {
+    "x": -1.9300001,
+    "y": 0.72,
+    "z": 2.23
+  },
+  "position_verified": true,
+  "status_level_key": "intact",
+  "summary": "Viewpoint over the Tagus riverfront"
+}

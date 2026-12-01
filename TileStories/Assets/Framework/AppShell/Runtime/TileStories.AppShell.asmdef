@@ -4,6 +4,7 @@
     "references": [
         "TileStories.Card",
         "TileStories.Find",
+        "TileStories.WallTime",
         "TileStories.Wall",
         "TileStories.Data",
         "TileStories.Services.Ui",

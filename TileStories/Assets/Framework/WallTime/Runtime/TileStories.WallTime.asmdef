@@ -1,0 +1,19 @@
+{
+    "name": "TileStories.WallTime",
+    "rootNamespace": "TileStories.WallTime",
+    "references": [
+        "TileStories.Wall",
+        "TileStories.Data",
+        "TileStories.Services",
+        "TileStories.Services.Ui"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -57,6 +57,9 @@ namespace TileStories.Wall
         // session's own Apply* methods and those hosts' live appliers are the only writers.
         public WallConfigData Config => _config;
 
+        // The wall's folder name ("LivingRoom"): its StreamingAssets folder and its Apps/<Wall> folder, read off the config path
+        public string WallFolder => configPath.Split('/')[0];
+
         // The marker prefab the wall spawns its POIs from (the dev demos and preview grids spawn theirs from it too)
         public GameObject PoiAnchorPrefab => poiAnchorPrefab;
 

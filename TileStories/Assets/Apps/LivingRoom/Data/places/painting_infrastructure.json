@@ -1,0 +1,18 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "painting_infrastructure",
+  "badge_category": "unknown_damage",
+  "category": "infrastructure",
+  "has_status": true,
+  "hierarchy_level_key": "level_5",
+  "name": "Cais das Colunas",
+  "position": {
+    "x": -1.7
+  },
+  "position_verified": true,
+  "status_level_key": "unknown",
+  "status_pct": 100.0,
+  "status_unknown": true,
+  "summary": "The stone quay where the square meets the river, between two columns"
+}

@@ -1,0 +1,13 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "dev_marker_nolevel",
+  "category": "economic",
+  "name": "Dev No Hierarchy Level",
+  "position": {
+    "x": 6.0,
+    "y": 1.0,
+    "z": -5.0
+  },
+  "position_verified": true
+}

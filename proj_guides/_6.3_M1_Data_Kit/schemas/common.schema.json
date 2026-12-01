@@ -138,10 +138,10 @@
         "id": { "$ref": "#/$defs/Id" },
         "name": { "type": "string" },
         "look": { "$ref": "#/$defs/Id", "x-ref": "wall-life.looks" },
-        "intensity": { "type": "number" },
+        "intensity": { "enum": ["soft", "normal", "strong"], "description": "the wall's strength factor (soft 0.6, normal 1, strong 1.4); empty = normal" },
         "media": { "$ref": "#/$defs/Id", "x-ref": "media" },
         "placement": { "type": "object", "properties": { "anchor": { "type": "string" }, "block": { "type": "string" } }, "additionalProperties": false },
-        "cue": { "enum": ["button", "tour_step", "time"] },
+        "cue": { "enum": ["found", "view", "focus", "tap", "card", "step", "line", "time", "button", "moment"], "description": "when it plays; empty = its look's cue" },
         "when": { "type": "string", "description": "A TimeTag: stop:<axis>/<stop> or a date" },
         "points": { "type": "array", "items": { "type": "object" } }
       },

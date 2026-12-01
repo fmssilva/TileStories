@@ -1291,3 +1291,38 @@ MonoBehaviour:
       value: '{0} blocks'
     - lang: pt
       value: '{0} blocos'
+  - key: time_open
+    where: 'The chip over the AR view that opens the time control (and its name for a screen reader).'
+    text:
+    - lang: en
+      value: 'Through time'
+    - lang: pt
+      value: 'Através do tempo'
+  - key: time_home
+    where: 'The time control''s chip that takes the wall home, back to how the panel was painted.'
+    text:
+    - lang: en
+      value: 'As painted'
+    - lang: pt
+      value: 'Como foi pintada'
+  - key: time_done
+    where: 'The chip that closes the time control (the wall goes home).'
+    text:
+    - lang: en
+      value: 'Done'
+    - lang: pt
+      value: 'Pronto'
+  - key: time_chip
+    where: 'The chip under a card''s hero while the wall shows another year ({0}: the year or the stop''s name).'
+    text:
+    - lang: en
+      value: 'In {0}'
+    - lang: pt
+      value: 'Em {0}'
+  - key: time_chip_back
+    where: 'The card chip''s x for a screen reader: it takes the wall home.'
+    text:
+    - lang: en
+      value: 'Back to the wall as painted'
+    - lang: pt
+      value: 'Voltar à parede como foi pintada'

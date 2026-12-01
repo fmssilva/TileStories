@@ -110,7 +110,7 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
   specific wall.
 - The second key boundary is a domain's `Runtime/` versus its `Editor/`, `Tests/` and `Dev/`:
   runtime ships to devices, the others do not.
-- The Framework holds one folder per domain, in rank order (Services, Wall, Find, Card, AppShell), plus `PoiEditor/`,
+- The Framework holds one folder per domain, in rank order (Services, Wall, WallTime, Find, Card, AppShell), plus `PoiEditor/`,
   `DevTools/` and `TestKit/`; each domain's runtime is its own assembly (section 4). A domain folder is created when its first file is; the wall folders marked `[EMPTY SCAFFOLD]`
   in the tree are kept.
 
@@ -140,10 +140,11 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
   - L2 `TileStories.Services.Ui` (`Services/Runtime/Ui`: theme and panel kit) -> Services, LookKit;
   - L3 `TileStories.Data` (`Wall/Runtime/Data` + `Find/Runtime/Data` and `Card/Runtime/Data` by `.asmref`) -> Services;
   - L4 `TileStories.Wall` -> Data, Services, Services.Ui (+ Input System, Immersal, TextMesh Pro);
+  - L5 `TileStories.WallTime` (`WallTime/Runtime`; its `Data/` joins `TileStories.Data`) -> Wall, Data, Services, Services.Ui;
   - L7 `TileStories.Find` -> Wall, Data, Services, Services.Ui;
-  - L8 `TileStories.Card` -> Find, Wall, Data, Services, Services.Ui, LookKit (+ Input System);
+  - L8 `TileStories.Card` -> Find, WallTime, Wall, Data, Services, Services.Ui, LookKit (+ Input System);
   - L15 `TileStories.AppShell` -> every runtime assembly;
-  - the domains born later take the levels between (WallTime 5, Geo 6, Guide 9, Stories 10, Routes 11, Games 12, Album 13,
+  - the domains born later take the levels between (Geo 6, Guide 9, Stories 10, Routes 11, Games 12, Album 13,
     Feedback / SharedPlay 14);
   - above the runtime: `TileStories.DevTools` (`UNITY_EDITOR || DEVELOPMENT_BUILD` only; every `Dev/` by `.asmref`), `TileStories.Editor`
     (every `Editor/` by `.asmref`), `TileStories.Editor.Tests` (EditMode, every `Tests/EditMode` by `.asmref`), `TileStories.Tests.Runtime`
@@ -166,6 +167,13 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
       - 146267-LivingRoom2.bytes  -- Immersal map; filename prefix IS the map id
       - Resources/LivingRoom/CardMedia/models/146267-LivingRoom2-tex.glb  -- The textured room scan: a LivingRoom-only test fixture for model_3d's turntable (The Lamp's second block, block_59), never a Framework default
       - generate_config.py  -- one-off script that seeded the initial POI list
+      - Data/  -- the wall's authored data files (`_6.3_M1_Data_Kit/files.md`), canonical JSON; written by the split (LegacyConfigImport) from config.json, which stays the Editor's and the runtime's source until the per-document Editor lands (WallDataFilesTests keeps both byte-identical)
+        - wall.json  -- the wall's identity, media folders and place_order
+        - markers.json  -- every marker look and behaviour (Marker Config 2.1-2.6)
+        - card.json  -- the card's container, navigation, sections, components, locate, default mode
+        - terms.json  -- the glossary and the synonym groups
+        - places/  -- one file per place (id = file name): identity, position, marker picks, its card
+        - time.json  -- the wall's time (WallTimeDefinition: the Years and Day axes, stops, the 1755 highlight and its zoom), read by WallTimeHost; baked to StreamingAssets/LivingRoom/time.json at build
       - generate_card_audio.py  -- Python standard library only (own WAV writer): writes lamp_tone.wav + lamp_tone.vtt into Resources/LivingRoom/CardMedia/audio/; outside Resources so
       - Scripts/  -- The LivingRoom app's own code, assembly TileStories.LivingRoom
         - TileStories.LivingRoom.asmdef  -- the app assembly: references Card, Data and Services (the assemblies it extends), never the reverse
@@ -232,6 +240,9 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - OutputRouteWatcher.cs  -- pure: judges an Android output-route poll's readings (headphones / Bluetooth / speaker) for a route the app was not told about through a callback
           - UnityAudioOutput.cs  -- the real IAudioOutput: wraps ONE AudioSource (CardAudioPlayer's)
           - VttRule.cs  -- pure: parses a .vtt captions file into cues (start / end / text), CueAt(cues, time) -- the caption line of the moment, or none between cues
+        - Diagnostics/  -- the device's crash reports
+          - CrashReportRule.cs  -- pure: which log lines a crash report keeps (exceptions, errors, asserts), one entry's text, the session file's name, the cap per session, the old sessions to delete
+          - CrashReportRecorder.cs  -- appends this session's exceptions and errors to persistentDataPath/crash_reports/crash_<utc>.log (thread-safe, capped); added by AppDiagnosticsBoot only when ConsentRule allows
         - Logging/  -- DevLog: one-line summaries by default, per-item detail off unless switched on
           - DevLog.cs  -- + DevLog.Detail / IsOn: per-item / per-frame detail lines, off by default, one line each (no stack trace); ticked in TileStories > Detail Logs
         - Media/  -- the media seam: IMediaSource, the Resources source, the stock library, scoped loads and the media path rule
@@ -258,11 +269,17 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
               - video/  -- tile_pattern.mp4 (~4 s, MediaEncoder, sliding tile motion, low bitrate)
             - Themes/  -- Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes/Theme.default)
               - Theme.default.asset  -- The framework's default ThemeAsset (ThemeController.Load("default")): the light (default) and dark palettes, accents, type roles and scales
+        - Records/  -- Services records the Data documents hold
+          - ScopeCell.cs  -- one cell {key, value} of a value that varies by the visitor's options (a word: "en" or "en|fun"); the one cell type (replaces the WallTime kit's LangCell)
+        - Rules/  -- pure Services rules, one sub-folder per feature
+          - Consent/ConsentRule.cs  -- consent gating: Due (once a visit, after Start), MaySend per kind (metrics after Yes; crash reports after Yes or on a development build; what the visitor writes needs none), the anonymous id
         - Saves/  -- the visitor's save store: ICardStateStore, the PlayerPrefs store, the memory store and DeviceStateStore
           - DeviceStateStore.cs  -- where this device keeps its visitor's state (the card's answers / votes / language / mode, recent searches, the last view): App (PlayerPrefs) and Current, what every reader uses -- a test run's own store in a test (IsolatedVisitorState)
           - ICardStateStore.cs  -- string keys to string values (TryGet / Set / Remove): what CardLocalState keeps its state in
           - MemoryCardStateStore.cs  -- forgets everything with the app: the Phase A gallery's and the scene tests' store, so a run never touches the developer's saved answers
           - PlayerPrefsCardStateStore.cs  -- the app's store: PlayerPrefs, every write saved at once (DeviceStateStore.App; nothing else names PlayerPrefs: VisitorStateIsolationTests)
+        - Secrets/  -- the device's secret store
+          - SecretStore.cs  -- SecretNames (AskApiKey), ISecretStore, DeviceSecrets.Open (Android keystore on a phone, memory elsewhere: the Editor never writes a secret), MemorySecretStore, AndroidKeystoreSecretStore (Plugins/Android/SecureKeyStore.java)
         - Speech/  -- speech input seams: ITranscriber and the voice search state machine
           - ITranscriber.cs  -- the speech-to-text seam
           - VoiceStateMachine.cs  -- idle/listening/processing states and their transitions
@@ -315,10 +332,12 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
         - EditMode/  -- EditMode (TileStories.Editor.Tests by .asmref): words, media, audio, saves, speech, theme and fonts
           - Services.Tests.EditMode.asmref  -- joins this folder to TileStories.Editor.Tests (by GUID)
           - AudioRulesTests.cs  -- VttRule (parse + CueAt lookup, cues with gaps), AudioSpeedRule (options + cycling), AudioTimeRule (time text, seek clamp), AudioSwitchRule
+          - CrashReportRuleTests.cs  -- the crash report's kept types, entry text, session file name, cap and old-file pruning
           - CardLanguageRuleTests.cs  -- CardLanguageRule (Choices / Fallback / Shown / Next, the preview gate), the text pick
           - CardMediaLibraryGeneratorTests.cs  -- The REAL shipped CardMediaLibrary.asset (not a fabricated instance): resolves from Resources like a wall's own would, every promised key
           - CardMediaLibraryTests.cs  -- CardMediaLibrary in memory
           - CardStringsTests.cs  -- the app layer: wall > app > framework in one language, the visitor's language at every layer before any fallback wording, an app table never hides a
+          - ServicesConsentTests.cs  -- ConsentRule (the kit's test15f consent kernels): Due, metrics only after Yes, crash reports after Yes or on a development build, the anonymous id
           - DevLogTests.cs  -- a domain that is off writes nothing (other domains on included), a ticked one writes exactly its line with no stack trace, every domain has its own
           - LookKitRulesTests.cs  -- Tier 0 of the Look Kit: the Fade ramp, the tile path (v6's parts and petals, inside its square, the squeeze about the centre line), the Wave (S handles), the Mosaic period, the Reveal (progress by the row's place, the tiles in order -- half of them half way --, both ways, Once, the overshoot, Reduce Motion), the Drift loop; the Tone (the prototype's gradient drawn as dark as the page, the grow, NeededAlpha / StrengthFor, Tone Spread's range), LineWords, PictureLuminance; the kit references nothing of the project and names no card type
           - PanelSettingsTests.cs  -- assorted contracts
@@ -403,9 +422,13 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - SelectionEventBus.cs  -- the one selection state: Select (re-selecting clears, decided before any listener), Clear, SelectCluster, CurrentPoiId, ResetState, ResetStaticState (StaticState); events
           - SelectionHighlightController.cs  -- the ONLY writer of the selection alpha channel: selected id (bus) + result set (SetResultSet) through SelectionAlphaRule, settings read live from the
           - ZoomOnSelectController.cs  -- zoom-on-select: counts the visible markers within Crowd Radius of the tapped one at their true places (CountNeighbours, independent of LOD), a
+        - WallData/  -- the wall's data files in memory (`_6.3_M1_Data_Kit` steps 1-2): pure
+          - JsonTree.cs  -- a small JSON DOM (numbers keep their text): Parse, the compact text, the canonical text of a data file (header first, keys sorted, 2-space indent, LF)
+          - WallDataFileMap.cs  -- the ONE table of the data files: node file -> family -> (file key, WallConfigData path), the places folder, place_order, the developer switches (Editor state, never data)
+          - WallDataFiles.cs  -- Split (WallConfigData -> its files + developer switches) and Assemble (files -> WallConfigData through JsonUtility, which restores every dropped default)
         - Session/  -- WallSession (loads, localises and spawns a wall, raises its lifecycle events), its dev hook and its config loader
-          - WallConfigLoader.cs  -- reads config.json from StreamingAssets and deserializes it
-          - WallSession.cs  -- boots one wall: load config, wait for tracking, spawn markers, apply live marker edits, expose settings to LOD/zoom; raises MarkersChanged / Spawned / MarkerLookChanged / EffectLookChanged; the running markers are the wall's own or a dev demo's (RebuildRunningMarkers)
+          - WallConfigLoader.cs  -- reads a wall's runtime files from StreamingAssets on every platform: LoadText (UnityWebRequest on Android) and LoadFromStreamingAssets (config.json -> WallConfigData)
+          - WallSession.cs  -- boots one wall (WallFolder: its folder name): load config, wait for tracking, spawn markers, apply live marker edits, expose settings to LOD/zoom; raises MarkersChanged / Spawned / MarkerLookChanged / EffectLookChanged; the running markers are the wall's own or a dev demo's (RebuildRunningMarkers)
           - IWallDemoStages.cs  -- the wall's dev hook: the developer-only demo stages (Rebuild -> the demo's markers or null, AnyOn, PausesLod), filled through WallSession.DemoStagesFactory by DevTools; none in a release build
         - Tracking/  -- localisation (IWallTracker, Immersal, the Editor's mock tracker), the AR wall surface and the AR zoom (controller, gestures, math, state)
           - ARZoomController.cs  -- applies zoom to the camera FOV; the only writer of zoom state; reads WallSession.ZoomSettings every frame
@@ -519,6 +542,21 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - Screenshots/  -- marker_gallery_phase3.png: a reference capture of the marker gallery
         - OrientationGallery/  -- OrientationGalleryScene.unity: the Phase A orientation gallery
           - OrientationGalleryScene.unity  -- rotatable camera rig (orbit/pitch/roll) for hand-testing every Vertical Alignment / Facing Options combination live; drives
+    - WallTime/  -- the wall's time (`_6.6_M1_WallTime_Kit`): the axes and stops, the one TimeState, the time control, the card's chip reads it
+      - Runtime/  -- assembly TileStories.WallTime (L5, namespace TileStories.WallTime)
+        - TileStories.WallTime.asmdef  -- references Wall, Data, Services, Services.Ui
+        - Data/  -- time.json's records (TileStories.Data by WallTime.Runtime.Data.asmref): WallTimeDefinition, TimeAxisDefinition, TimeStop, TimeHighlight (+ zoom), TimeTag; word fields are ScopeCell lists
+        - Rules/  -- the kit's 15 pure rules, ported from the Lab's time-plan.js: Axes (TimeRule), Zoom, Sweep, Dates (ParseDate), Places, When (TimeTagRule), Depicts, Proposals, Validation (TimeValidator), Day, Solar, Offers, Loupe, WhatChanged, Gallery, DayShow, Common
+        - State/TimeState.cs  -- the wall's one clock: positions by stop id, SetTime / SetZoom / Home each naming its TimeMover, Changed the one event
+        - State/WallTimeHost.cs  -- the host on the wall session (WallTimeHost.Of): reads Apps/<Wall>/Data/time.json in the Editor, the baked StreamingAssets copy on a device, owns the TimeState
+        - Control/TimeControlRule.cs  -- pure: the control's ticks (equal steps), share <-> axis position, a tick's and the value line's words, the idle close and the glide's length
+        - Control/Screen/TimeControlView.cs  -- the time control (UI Toolkit, the Lab's look): the Through time chip, the value line, the ruler (drag follows, tap sweeps), As painted and Done; Done or 25 s idle close and the wall goes home
+        - Control/Screen/TimeControl.uss  -- its look, only --ts-* tokens (the value line in the theme's display face through ts-el--display)
+      - Editor/  -- WallTime's Editor tools (TileStories.Editor by .asmref)
+        - WallTimeBakeStep.cs  -- before every build (and TileStories > Data > Bake wall time): each wall's Data/time.json -> StreamingAssets/<Wall>/time.json, compact, git-ignored
+      - Tests/  -- WallTime's tests
+        - EditMode/  -- the kit's 17 fixtures + LabWallTimeFixture (the Lab wall's time) + TimeControlRuleTests (TileStories.Editor.Tests by .asmref)
+        - PlayMode/TimeControlSceneTests.cs  -- the REAL LivingRoom scene with real taps and drags: the chip opens the control at home, a drag moves the years, a tap sweeps, As painted glides home, the card's chip and its x, Done closes and the wall goes home
     - Find/  -- the one finder: the search index, query state, filter, results and the minimap
       - Runtime/  -- assembly TileStories.Find (L7, namespace TileStories.Find)
         - TileStories.Find.asmdef  -- the finder's assembly: references Wall, Data, Services, Services.Ui
@@ -842,6 +880,7 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - TileStories/  -- PanoramaUnlit.mat (CardPreviewStage) and the card light's materials
             - PanoramaUnlit.mat  -- The URP Unlit material CardPreviewStage copies per panorama handle (a Resources asset, so the shader is not stripped from a build).
             - Card/  -- SectionGlass.mat, RimSweep.mat: the base materials of the card's moving light
+        - Time/Screen/CardTimeChip.cs  -- the card's time chip under the hero: "In 1755" while the wall is away from home, its x takes the wall home (TimeMover.Card); bound by PoiCardHost after each Show
         - Sheet/  -- the card's host on the wall and the sheet: tap-outside dismissal; Screen/ holds the sheet, host and chrome
           - CardHost.cs  -- the card's host on the wall session's object (CardHost.Of): CardSettings, CardSettingsChanged, the live ApplyCardSettings (the wall's card settings and every running POI's card)
           - TapOutsideDismissal.cs  -- or any other tap / selection change cancels it
@@ -868,7 +907,7 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
             - ElementPool.cs  -- Pure, generic: the rows a view draws for its items -- row i made once (create(i)) and reused by every bind, Take() the next in order, ReleaseAll()
             - IBlockView.cs  -- IBlockView + BlockBindContext + IBlockHost (FullHeight: what a preview's cap is a share of) + ITakeoverPage (Turn, WhenPageLeaves) + the TakeoverPageDrawer delegate it is handed (a block never names the TakeoverView, R15.2)
             - OpenSectionView.cs  -- One OPEN section's parts over the Look Kit: the Divider (hairline / ornament / azulejo tiles / mosaic or image strip), the Start (a tile row with rounded top corners, a wave), its tinted ground (a Fade of v6's sRGB mix, SectionStyleRule.Tint), the eyebrow (28 x 3 rule + the group's name in its -text colour); Scrolled(progress) turns the Start's tiles in order with the row's place (Replay Every Pass both ways / Once), Drift = the same then the divider sliding (the Start rests), Reduce Motion still and whole; repaints on a mode switch
-            - PoiCard.uss  -- The card CONTAINER only (6C split): layer, sheet, grabber, close X, header slot (collapsed look), stack, block slot + heading + gap, footer; written; the Locate Button's clear touch target, its parts (pin, shadow, glass, ping) and its chip (capsule, folded, no-room), its hidden slide; the button's own layer (poi-card-locate, the card layer's whole area) and its Reduce Motion class
+            - PoiCard.uss  -- The card CONTAINER only (6C split): layer, sheet, grabber, close X, header slot (collapsed look), stack, block slot + heading + gap, footer; written; the Locate Button's clear touch target, its parts (pin, shadow, glass, ping) and its chip (capsule, folded, no-room), its hidden slide; the button's own layer (poi-card-locate, the card layer's whole area) and its Reduce Motion class; the time chip (.ts-card-time-chip)
             - PoiCardHost.cs  -- selection bus -> BlockStackBuilder -> the sheet; closes through the bus; reads FindHost / CardHost; the card's dev hook (DemoFactory -> ICardDemo)
             - ICardDemo.cs  -- the card's dev hook: the developer-only demo card (Forget, Apply), filled through PoiCardHost.DemoFactory by DevTools; none in a release build
             - PoiCardSheetView.cs  -- Plain C#: the card's bottom sheet, a WIRING class: builds the layer, the grabber, the bar with the centred title, the chrome marks (the X at the left, settings at the right: each a touch-target button holding a 36 pt glass disc and a VectorGlyph, AddMark; CloseGlyph / SettingsGlyph), the ChromeBand behind the chrome row after the hero (dense glass, a hairline at its foot), and wires the stack, slots, chrome, overlay and full view; tells the Navigation Bar when it lies on the hero and lifts the hero's words over a bottom bar; the Top Band's Fade (TopFade, the Look Kit's Fade: solid through the chrome row, a short fade under it); the Locate Button (Locate, its layer right after the sheet; PlaceLocate: over the bar or a footer, the pin's halo while it lies on the hero's picture, the chip only clear of the hero words' ink) and the stack's FootInset (a bottom bar's band)
@@ -1084,27 +1123,34 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
       - Runtime/  -- assembly TileStories.AppShell (L15, namespace TileStories.AppShell): StaticState, every mutable runtime static's reset
         - TileStories.AppShell.asmdef  -- the composition root's assembly: references every runtime assembly
         - StaticState.cs  -- the runtime's mutable statics: Entries (each owner, the members it resets, its reset) and ResetAll() back to a fresh domain; call with no wall scene loaded (nothing in the app calls it yet)
+        - AppDiagnosticsBoot.cs  -- before the first scene on a device (never the Editor): crash reports when ConsentRule allows (a development build always; the TILESTORIES_NO_CRASH_REPORTS define turns them off), Unity's capture flag and the local CrashReportRecorder
       - Editor/  -- the app's build checks (TileStories.Editor by .asmref)
         - AppShell.Editor.asmref  -- joins this folder to TileStories.Editor (by GUID)
         - Build/  -- build guards: dev features and the POI Editor rig never ship
+          - BuildSizeReport.cs  -- pure: the device build's size report text (the package against the store's 150 MB, packed bytes by folder and by source asset)
           - DevFeatureBuildCheck.cs  -- IPreprocessBuildWithReport: reads every StreamingAssets config before a build; ConfirmOrStopBuild asks Build anyway / Cancel (EditorDecision) when a
           - DevFeatureBuildGuard.cs  -- pure: registry of developer-only config switches (name, how to turn off, works in release?) and which are ON and would take effect in a given kind of
+          - DeviceBuild.cs  -- the development build profile for the developer's Android device (debug keystore, identity TileStories / pt.tilestories.app pinned) and its one way to build (TileStories > Build > Android Development Build, or batch BuildFromCommandLine): Builds/Android/TileStories-dev.apk + .build.log + .size.txt
           - POIEditorRigBuildCheck.cs  -- hard-blocks a build while the rig has children, since a build is visitor-facing
           - POIEditorRigSafetyCheck.cs  -- warns on scene save or Play Mode if the editor rig still has markers in it
       - Tests/  -- the composition root's tests
         - EditMode/  -- EditMode (TileStories.Editor.Tests by .asmref): StaticState's resets
           - AppShell.Tests.EditMode.asmref  -- joins this folder to TileStories.Editor.Tests (by GUID)
           - DevFeatureBuildGuardTests.cs  -- the dev-only switch build guard: reported in development builds with the how-to text, ignored in release builds
+          - DeviceBuildTests.cs  -- the size report, the pinned identity, the frame-time window, the Ask key field over a memory store, the Editor's memory-only secrets
     - PoiEditor/  -- the POI Editor: the Editor assembly's home
       - Editor/  -- assembly TileStories.Editor (never ships): the POI Editor window, one partial class across many files, and EditorPaths
         - TileStories.Editor.asmdef  -- editor assembly: references every runtime assembly, DevTools and Unity.TextMeshPro
         - AssemblyInfo.cs  -- InternalsVisibleTo for the editor test assemblies (TileStories.Editor.Tests and its Live one)
-        - EditorPaths.cs  -- the Editor's table of asset paths beside FrameworkPaths: the Editor assembly's folders (Root, EditorRoots), the POI Editor's icons, its default wall
+        - EditorPaths.cs  -- the Editor's table of asset paths beside FrameworkPaths: the Editor assembly's folders (Root, EditorRoots), the POI Editor's icons, its default wall (config, Data folder), the device builds' folder
         - MarkerSymbolTexturePostprocessor.cs  -- forces correct import settings on marker symbol textures
         - POIEditorToolWindow.Constants.cs  -- option and label arrays, section colors, layout constants, help strings; DetailCardTabColor / CardContainerSectionColor / BlockLibrarySectionColor
         - POIEditorToolWindow.cs  -- shell: fields, menu item, OnGUI orchestration, DrawFramedFoldout, action bar; the Play / Build gate PromptBeforePlayOrBuild + BuildRigSafetyQuestion
         - AssetPaths/  -- the window's asset path helpers
           - POIEditorToolWindow.AssetPaths.cs  -- browse rows, absolute-to-Assets path conversion, Resources path rules
+        - Documents/  -- the wall's data files on disk
+          - CanonicalJsonWriter.cs  -- the canonical text of every data file: defaults dropped (against a fresh record, list elements against a fresh element), shortest float32 floats, header first; RecordText for a whole-record family (time.json); its golden is the kit's sample_output
+          - LegacyConfigImport.cs  -- TileStories > Data > Split config.json: a wall's config.json -> Apps/<Wall>/Data/ (stale .json files removed); run once per wall
         - ConfigData/  -- the window's config load, save and history
           - POIEditorToolWindow.ConfigFileIO.cs  -- load, save and copy-to-StreamingAssets; LoadConfig repairs blank / repeated taxonomy keys once (TaxonomyRowKeys.RepairKeys) and fills unset level
           - POIEditorToolWindow.ConfigHistory.cs  -- JSON-snapshot undo/redo, separate from Unity's Undo, one step per gesture
@@ -1286,6 +1332,7 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - StoryEditorTabTests.cs  -- the story's Editor on the REAL window with real clicks, a real drag and real typing on The Painting's shipped story, each with Ctrl+Z: Page then Preview, P marks and Shows after reorder / delete / drag, Validated, duplicate / delete (ids never reused), the palette and a row born open, Look / Motion / Tap, the Motion table, Custom / linked / copy / broken / Unlink / Remove, both overrides, Reading Time, Card Components' Open Row, the texts' ASCII guard
           - TaxonomyRowIdentityTests.cs  -- NextFree never repeats a key; CountReferences per table; real "+ Add" / trash clicks give unused keys; real typing in the Category, Badge and Keyword
           - TaxonomyTableClickTests.cs  -- a stale per-POI key survives the real OnGUI; a real click at the left edge of a Category/Badge label/Outline label cell starts editing
+          - WallDataFilesTests.cs  -- JsonUtility restores dropped fields in list elements and nested records (kit Q5), Split / Assemble round trip, one home per model path, the canonical split = the committed Data/ tree byte for byte, the float text
     - DevTools/  -- assembly TileStories.DevTools (Editor and development builds only, namespace TileStories.DevTools): the dev hooks' registration and shared dev doubles; every domain's Dev/ joins it by .asmref
       - TileStories.DevTools.asmdef  -- the DevTools assembly: define-constrained to UNITY_EDITOR || DEVELOPMENT_BUILD, not auto-referenced; references every runtime assembly, Input System, Immersal, TextMesh Pro
       - AssemblyInfo.cs  -- InternalsVisibleTo the three test assemblies (the gallery harnesses' internal seams)
@@ -1294,6 +1341,11 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
       - ManualAudioOutput.cs  -- A silent IAudioOutput whose clip time moves only when told: the Phase A gallery card's device, and what tests hand CardAudioService so audio time is
       - DevPreviewCameraDolly.cs  -- shared "move closer to a marker" manual zoom/pan offset on top of a demo grid's own auto-fit framing, clamped and reset on rebuild; deliberately
       - DevPreviewGridLayout.cs  -- Shared pure N-block grid layout maths (GridExtent/FitDistance/ChooseColumns/CellPositions; each block starts its own row) used by both
+      - Device/  -- the development build's device tools (started on a device only)
+        - DeviceDevBoot.cs  -- after the first scene, on a device: the frame-time read-out
+        - FrameTimeWindow.cs  -- plain C#: the last N frame times -> average ms, fps, the worst frame, the read-out's line
+        - FrameTimeReadout.cs  -- the top-corner frame-time line (UI Toolkit, on the scene's own panel, above every document); a tap opens the developer settings
+        - DevSettingsPanel.cs  -- the developer settings: Ask's Anthropic API key (masked field, Save / Remove, a status that never shows the key), kept by DeviceSecrets
     - TestKit/  -- the test assemblies' homes: shared fixtures and the architecture guards
       - EditMode/  -- assembly TileStories.Editor.Tests: the shared EditMode fixtures and the source-scanning guards
         - TileStories.Editor.Tests.asmdef  -- the EditMode tests: references every runtime assembly, the Editor, DevTools, the PlayMode tests, TextMesh Pro and Input System
@@ -1341,9 +1393,11 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
     - LivingRoom/
       - config.json  -- runtime-readable copy; written by the editor's Copy to StreamingAssets
       - config.json.backup  -- safety copy
+      - time.json  -- GENERATED by WallTimeBakeStep at build (git-ignored): the compact copy of Apps/LivingRoom/Data/time.json
   - Plugins/
     - Android/
       - AndroidManifest.xml  -- camera permission and AR feature declarations
+      - SecureKeyStore.java  -- the device's secret store: AES-GCM with a key that never leaves the Android Keystore, ciphertext in the app's private preferences (SecretStore.cs calls it)
   - Settings/  -- URP render pipeline assets and the default scene template (Unity-generated)
   - XR/  -- AR Foundation, ARCore, ARKit, OpenXR and XR Simulation loader/settings assets (Unity-generated)
   - TextMesh Pro/  -- TMP package resources: fonts, materials, shaders, sprite assets (third-party)

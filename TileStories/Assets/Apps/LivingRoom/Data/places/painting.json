@@ -1,0 +1,4212 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "painting",
+  "badge_category": "intact",
+  "card": {
+    "blocks": [
+      {
+        "fields": [
+          {
+            "key": "eyebrow",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Lisbon · c. 1500 to 1755"
+              },
+              {
+                "lang": "pt",
+                "value": "Lisboa · c. 1500 a 1755"
+              }
+            ]
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Ribeira Palace"
+              },
+              {
+                "lang": "pt",
+                "value": "Paço da Ribeira"
+              }
+            ]
+          },
+          {
+            "key": "subtitle",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Royal palace, lost in 1755"
+              },
+              {
+                "lang": "pt",
+                "value": "Palácio real, perdido em 1755"
+              }
+            ]
+          },
+          {
+            "asset": "images/ribeira_palace_hero.jpg",
+            "key": "image"
+          }
+        ],
+        "key": "block_1",
+        "kind": "header",
+        "variant": "image_parallax"
+      },
+      {
+        "fields": [
+          {
+            "key": "show_category",
+            "value": "category"
+          },
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "At a glance"
+              },
+              {
+                "lang": "pt",
+                "value": "Num relance"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Built"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Construção"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "From c. 1500"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Desde c. 1500"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Built for"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Mandado por"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "King Manuel I"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "D. Manuel I"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Remodelled"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Remodelação"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1580s, under Philip I"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Década de 1580, com Filipe I"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Royal home for"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Casa real durante"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "About 250 years"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Cerca de 250 anos"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Lost"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Perdido"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1 November 1755"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1 de novembro de 1755"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Stood where"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Ficava onde"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Today's Praça do Comércio"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Hoje, a Praça do Comércio"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "facts"
+          }
+        ],
+        "key": "block_2",
+        "kind": "quick_facts",
+        "variant": "grid_hairline"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Condition"
+              },
+              {
+                "lang": "pt",
+                "value": "Estado"
+              }
+            ]
+          }
+        ],
+        "key": "block_20",
+        "kind": "status",
+        "variant": "ring"
+      },
+      {
+        "fields": [
+          {
+            "key": "minutes",
+            "number": 1.0
+          },
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Books and an opera house"
+              },
+              {
+                "lang": "pt",
+                "value": "Livros e uma ópera"
+              }
+            ]
+          },
+          {
+            "key": "body",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The royal library was one of the great collections of Europe. Tradition puts it at about 70,000 volumes, kept in the same building as paintings, maps and the royal archive. For a court enriched by the sea trade, it was a collection to match the fleet at the docks.\n\nNext to the palace stood the Ópera do Tejo, the royal opera house. It opened on 2 March 1755 and was counted among the grandest in Europe. Barely eight months later the earthquake brought it down, and its ruins were engraved in 1757. Almost nothing of the library survived that day."
+              },
+              {
+                "lang": "pt",
+                "value": "A biblioteca real era uma das grandes coleções da Europa. A tradição fala em cerca de 70 000 volumes, guardados no mesmo edifício que as pinturas, os mapas e o arquivo real. Para uma corte enriquecida pelo comércio marítimo, era uma coleção à altura da frota nas docas.\n\nJunto ao paço ficava a Ópera do Tejo, o teatro de ópera real. Abriu a 2 de março de 1755 e era tida como uma das mais grandiosas da Europa. Apenas oito meses depois o terramoto deitou-a abaixo, e as suas ruínas foram gravadas em 1757. Quase nada da biblioteca sobreviveu a esse dia."
+              }
+            ]
+          }
+        ],
+        "key": "block_21",
+        "kind": "rich_text",
+        "variant": "plain"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_12"
+                  },
+                  {
+                    "key": "element",
+                    "value": "picture"
+                  },
+                  {
+                    "key": "width",
+                    "value": "full_bleed"
+                  },
+                  {
+                    "key": "frame",
+                    "value": "rectangle"
+                  },
+                  {
+                    "key": "motion",
+                    "value": "auto"
+                  },
+                  {
+                    "key": "strength",
+                    "value": "subtle"
+                  },
+                  {
+                    "key": "tap",
+                    "value": "open_viewer"
+                  },
+                  {
+                    "key": "validated"
+                  },
+                  {
+                    "asset": "images/paco_hero.jpg",
+                    "key": "media",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Terreiro do Paço in 1662, the palace along the river front."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O Terreiro do Paço em 1662, com o paço ao longo do rio."
+                      }
+                    ],
+                    "value": "Dirk Stoop, c. 1662"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_1"
+                  },
+                  {
+                    "key": "element",
+                    "value": "eyebrow"
+                  },
+                  {
+                    "key": "tone",
+                    "value": "family"
+                  },
+                  {
+                    "key": "size",
+                    "value": "s"
+                  },
+                  {
+                    "key": "align",
+                    "value": "start"
+                  },
+                  {
+                    "key": "motion",
+                    "value": "auto"
+                  },
+                  {
+                    "key": "strength",
+                    "value": "subtle"
+                  },
+                  {
+                    "key": "validated"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Lisbon · c. 1500 to 1755"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Lisboa · c. 1500 a 1755"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_2"
+                  },
+                  {
+                    "key": "element",
+                    "value": "title"
+                  },
+                  {
+                    "key": "tone",
+                    "value": "neutral"
+                  },
+                  {
+                    "key": "size",
+                    "value": "l"
+                  },
+                  {
+                    "key": "align",
+                    "value": "start"
+                  },
+                  {
+                    "key": "motion",
+                    "value": "auto"
+                  },
+                  {
+                    "key": "strength",
+                    "value": "subtle"
+                  },
+                  {
+                    "key": "validated"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Two hundred and fifty years by the river"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Duzentos e cinquenta anos junto ao rio"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_3"
+                  },
+                  {
+                    "key": "element",
+                    "value": "lede"
+                  },
+                  {
+                    "key": "tone",
+                    "value": "neutral"
+                  },
+                  {
+                    "key": "size",
+                    "value": "l"
+                  },
+                  {
+                    "key": "align",
+                    "value": "start"
+                  },
+                  {
+                    "key": "motion",
+                    "value": "auto"
+                  },
+                  {
+                    "key": "strength",
+                    "value": "subtle"
+                  },
+                  {
+                    "key": "validated"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "For about 250 years the kings of Portugal lived by the river, in a palace that opened straight onto the Tagus. It is gone now, but the square that took its place still carries its name."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Durante cerca de 250 anos, os reis de Portugal viveram junto ao rio, num palácio que se abria diretamente sobre o Tejo. Já não existe, mas a praça que ficou no seu lugar ainda guarda o seu nome."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_4"
+                  },
+                  {
+                    "key": "element",
+                    "value": "paragraph"
+                  },
+                  {
+                    "key": "tone",
+                    "value": "neutral"
+                  },
+                  {
+                    "key": "size",
+                    "value": "m"
+                  },
+                  {
+                    "key": "align",
+                    "value": "start"
+                  },
+                  {
+                    "key": "drop_cap",
+                    "value": "on"
+                  },
+                  {
+                    "key": "motion",
+                    "value": "auto"
+                  },
+                  {
+                    "key": "strength",
+                    "value": "subtle"
+                  },
+                  {
+                    "key": "validated"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "When King Manuel I found the old castle on the hill too cramped for a court that was growing rich on the sea trade, he moved down to the water's edge. The new palace stood beside the docks where ships from India and Brazil unloaded spices, sugar and gold, so the king could watch the fleet come in from his own windows. Offices, a chapel, workshops and the royal archive grew around it, and the palace became the true centre of the kingdom."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Quando D. Manuel I achou o velho castelo no alto pequeno demais para uma corte que enriquecia com o comércio marítimo, desceu até à beira da água. O novo paço ficava junto das docas onde os navios da Índia e do Brasil descarregavam especiarias, açúcar e ouro, e o rei podia ver a frota chegar das suas próprias janelas. À volta dele cresceram gabinetes, uma capela, oficinas e o arquivo real, e o paço tornou-se o verdadeiro centro do reino."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_13"
+                  },
+                  {
+                    "key": "element",
+                    "value": "picture"
+                  },
+                  {
+                    "key": "width",
+                    "value": "inset"
+                  },
+                  {
+                    "key": "frame",
+                    "value": "rectangle"
+                  },
+                  {
+                    "key": "motion",
+                    "value": "auto"
+                  },
+                  {
+                    "key": "strength",
+                    "value": "subtle"
+                  },
+                  {
+                    "key": "tap",
+                    "value": "open_viewer"
+                  },
+                  {
+                    "key": "validated"
+                  },
+                  {
+                    "asset": "images/paco_gallery_3.jpg",
+                    "key": "media",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The palace front and its garden, drawn for a firework display in 1687."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A fachada do paço e o seu jardim, desenhados para um fogo de artifício em 1687."
+                      }
+                    ],
+                    "value": "João dos Reis, 1687"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_5"
+                  },
+                  {
+                    "key": "element",
+                    "value": "heading"
+                  },
+                  {
+                    "key": "tone",
+                    "value": "neutral"
+                  },
+                  {
+                    "key": "size",
+                    "value": "m"
+                  },
+                  {
+                    "key": "align",
+                    "value": "start"
+                  },
+                  {
+                    "key": "motion",
+                    "value": "auto"
+                  },
+                  {
+                    "key": "strength",
+                    "value": "subtle"
+                  },
+                  {
+                    "key": "validated"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Two centuries of additions"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Dois séculos de acrescentos"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_6"
+                  },
+                  {
+                    "key": "element",
+                    "value": "paragraph"
+                  },
+                  {
+                    "key": "tone",
+                    "value": "neutral"
+                  },
+                  {
+                    "key": "size",
+                    "value": "m"
+                  },
+                  {
+                    "key": "align",
+                    "value": "start"
+                  },
+                  {
+                    "key": "drop_cap",
+                    "value": "off"
+                  },
+                  {
+                    "key": "motion",
+                    "value": "auto"
+                  },
+                  {
+                    "key": "strength",
+                    "value": "subtle"
+                  },
+                  {
+                    "key": "validated"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Later kings kept adding to it. In the 1580s, under Philip I, who ruled Portugal and Spain together, the river front received a new facade and a domed corner tower, the Torreão, that sailors saw long before they saw the city. Inside were a famous library of tens of thousands of books, paintings, maps, and a royal opera house, the Ópera do Tejo, opened only eight months before the end."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Os reis seguintes foram acrescentando obra. Na década de 1580, com Filipe I, que reinava em Portugal e em Espanha, a frente ribeirinha ganhou uma nova fachada e um torreão de cúpula que os marinheiros avistavam muito antes de verem a cidade. Lá dentro havia uma célebre biblioteca com dezenas de milhares de livros, pinturas, mapas e uma ópera real, a Ópera do Tejo, inaugurada apenas oito meses antes do fim."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_7"
+                  },
+                  {
+                    "key": "element",
+                    "value": "callout"
+                  },
+                  {
+                    "key": "tone",
+                    "value": "family"
+                  },
+                  {
+                    "key": "size",
+                    "value": "m"
+                  },
+                  {
+                    "key": "motion",
+                    "value": "auto"
+                  },
+                  {
+                    "key": "strength",
+                    "value": "subtle"
+                  },
+                  {
+                    "key": "validated"
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "What was inside"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O que havia lá dentro"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A library of some 70,000 books, paintings and maps, the royal archive, a chapel, offices and workshops and, next door, the Ópera do Tejo."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma biblioteca com cerca de 70 000 livros, pinturas e mapas, o arquivo real, uma capela, gabinetes e oficinas e, mesmo ao lado, a Ópera do Tejo."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_14"
+                  },
+                  {
+                    "key": "element",
+                    "value": "picture"
+                  },
+                  {
+                    "key": "width",
+                    "value": "full_bleed"
+                  },
+                  {
+                    "key": "frame",
+                    "value": "rectangle"
+                  },
+                  {
+                    "key": "motion",
+                    "value": "auto"
+                  },
+                  {
+                    "key": "strength",
+                    "value": "subtle"
+                  },
+                  {
+                    "key": "tap",
+                    "value": "open_viewer"
+                  },
+                  {
+                    "key": "validated"
+                  },
+                  {
+                    "asset": "images/paco_gallery_2.jpg",
+                    "key": "media",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The ruins of the Ópera do Tejo after the earthquake."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "As ruínas da Ópera do Tejo depois do terramoto."
+                      }
+                    ],
+                    "value": "Jacques-Philippe Le Bas, 1757"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_10"
+                  },
+                  {
+                    "key": "element",
+                    "value": "heading"
+                  },
+                  {
+                    "key": "tone",
+                    "value": "neutral"
+                  },
+                  {
+                    "key": "size",
+                    "value": "m"
+                  },
+                  {
+                    "key": "align",
+                    "value": "start"
+                  },
+                  {
+                    "key": "motion",
+                    "value": "auto"
+                  },
+                  {
+                    "key": "strength",
+                    "value": "subtle"
+                  },
+                  {
+                    "key": "validated"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "One morning in November"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma manhã de novembro"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_11"
+                  },
+                  {
+                    "key": "element",
+                    "value": "paragraph"
+                  },
+                  {
+                    "key": "tone",
+                    "value": "neutral"
+                  },
+                  {
+                    "key": "size",
+                    "value": "m"
+                  },
+                  {
+                    "key": "align",
+                    "value": "start"
+                  },
+                  {
+                    "key": "drop_cap",
+                    "value": "off"
+                  },
+                  {
+                    "key": "motion",
+                    "value": "auto"
+                  },
+                  {
+                    "key": "strength",
+                    "value": "subtle"
+                  },
+                  {
+                    "key": "validated"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "On the morning of 1 November 1755, All Saints' Day, an earthquake shook the palace, a wave came up the river and fire finished what was left. The royal family was away from the building that morning, but the library, the archive and almost everything inside were lost. Lisbon was rebuilt on a strict new plan, and where the palace had stood an open square was laid out, facing the river like a grand front door: the Praça do Comércio."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Na manhã de 1 de novembro de 1755, dia de Todos os Santos, um terramoto abalou o paço, uma vaga subiu o rio e o fogo acabou o que restava. A família real estava fora do edifício nessa manhã, mas a biblioteca, o arquivo e quase tudo o que havia lá dentro perderam-se. Lisboa foi reconstruída segundo um plano rigoroso e, no lugar do paço, traçou-se uma praça aberta ao rio, como uma grande porta de entrada: a Praça do Comércio."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_8"
+                  },
+                  {
+                    "key": "element",
+                    "value": "pull_quote"
+                  },
+                  {
+                    "key": "tone",
+                    "value": "family"
+                  },
+                  {
+                    "key": "size",
+                    "value": "l"
+                  },
+                  {
+                    "key": "align",
+                    "value": "center"
+                  },
+                  {
+                    "key": "motion",
+                    "value": "auto"
+                  },
+                  {
+                    "key": "strength",
+                    "value": "subtle"
+                  },
+                  {
+                    "key": "validated"
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Where the palace had stood, an open square was laid out, facing the river like a grand front door."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "No lugar do paço, traçou-se uma praça aberta ao rio, como uma grande porta de entrada."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_15"
+                  },
+                  {
+                    "key": "element",
+                    "value": "picture_pair"
+                  },
+                  {
+                    "key": "width",
+                    "value": "inset"
+                  },
+                  {
+                    "key": "frame",
+                    "value": "rectangle"
+                  },
+                  {
+                    "key": "motion",
+                    "value": "auto"
+                  },
+                  {
+                    "key": "strength",
+                    "value": "subtle"
+                  },
+                  {
+                    "key": "tap",
+                    "value": "open_viewer"
+                  },
+                  {
+                    "key": "validated"
+                  },
+                  {
+                    "asset": "images/paco_before_1755.jpg",
+                    "key": "media",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Before 1755"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Antes de 1755"
+                      }
+                    ]
+                  },
+                  {
+                    "asset": "images/paco_after_today.jpg",
+                    "key": "media",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Today"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Hoje"
+                      }
+                    ],
+                    "value": "Dguendel, CC BY 4.0"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_9"
+                  },
+                  {
+                    "key": "element",
+                    "value": "divider"
+                  },
+                  {
+                    "key": "ornament",
+                    "value": "azulejo"
+                  },
+                  {
+                    "key": "motion",
+                    "value": "auto"
+                  },
+                  {
+                    "key": "strength",
+                    "value": "subtle"
+                  },
+                  {
+                    "key": "validated"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_16"
+                  },
+                  {
+                    "key": "element",
+                    "value": "carousel"
+                  },
+                  {
+                    "key": "width",
+                    "value": "full_bleed"
+                  },
+                  {
+                    "key": "frame",
+                    "value": "rectangle"
+                  },
+                  {
+                    "key": "motion",
+                    "value": "auto"
+                  },
+                  {
+                    "key": "strength",
+                    "value": "subtle"
+                  },
+                  {
+                    "key": "validated"
+                  },
+                  {
+                    "asset": "images/paco_gallery_1.jpg",
+                    "key": "media",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A royal procession crosses the yard, 23 April 1662."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Um cortejo real atravessa o terreiro, 23 de abril de 1662."
+                      }
+                    ]
+                  },
+                  {
+                    "asset": "images/paco_hero.jpg",
+                    "key": "media",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The palace by the river, c. 1662."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O paço junto ao rio, c. 1662."
+                      }
+                    ],
+                    "value": "Dirk Stoop"
+                  },
+                  {
+                    "asset": "images/paco_gallery_4.jpg",
+                    "key": "media",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Praça do Comércio from the river today."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A Praça do Comércio vista do rio, hoje."
+                      }
+                    ],
+                    "value": "Jakub Hałun, CC BY 4.0"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "id",
+                    "value": "el_17"
+                  },
+                  {
+                    "key": "element",
+                    "value": "video"
+                  },
+                  {
+                    "key": "width",
+                    "value": "inset"
+                  },
+                  {
+                    "key": "frame",
+                    "value": "rectangle"
+                  },
+                  {
+                    "key": "motion",
+                    "value": "auto"
+                  },
+                  {
+                    "key": "strength",
+                    "value": "subtle"
+                  },
+                  {
+                    "key": "tap",
+                    "value": "play_in_place"
+                  },
+                  {
+                    "key": "validated"
+                  },
+                  {
+                    "asset": "video/lisbon_square_castle_55s.mp4",
+                    "key": "media",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The square today"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A praça hoje"
+                      }
+                    ],
+                    "value": "deror_avi, CC BY-SA 3.0"
+                  },
+                  {
+                    "asset": "video/lisbon_square_castle_poster.jpg",
+                    "key": "poster"
+                  }
+                ]
+              }
+            ],
+            "key": "page"
+          },
+          {
+            "key": "element_last_id",
+            "number": 17.0
+          }
+        ],
+        "key": "block_19",
+        "kind": "story"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "A view from the window"
+              },
+              {
+                "lang": "pt",
+                "value": "Uma vista da janela"
+              }
+            ]
+          },
+          {
+            "key": "quote",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The new palace stood beside the docks where ships from India and Brazil unloaded spices, sugar and gold, so the king could watch the fleet come in from his own windows."
+              },
+              {
+                "lang": "pt",
+                "value": "O novo paço ficava junto das docas onde os navios da Índia e do Brasil descarregavam especiarias, açúcar e ouro, e o rei podia ver a frota chegar das suas próprias janelas."
+              }
+            ]
+          },
+          {
+            "key": "author",
+            "text": [
+              {
+                "lang": "en",
+                "value": "From the card's story"
+              },
+              {
+                "lang": "pt",
+                "value": "Da história deste cartão"
+              }
+            ]
+          },
+          {
+            "key": "source",
+            "text": [
+              {
+                "lang": "en"
+              },
+              {
+                "lang": "pt"
+              }
+            ]
+          }
+        ],
+        "key": "block_22",
+        "kind": "pull_quote",
+        "variant": "serif"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "From palace to square"
+              },
+              {
+                "lang": "pt",
+                "value": "Do paço à praça"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The earthquake"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O terramoto"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "On the morning of 1 November 1755, All Saints' Day, the ground shook the palace."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Na manhã de 1 de novembro de 1755, dia de Todos os Santos, o chão abalou o paço."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The wave"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A vaga"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A wave came up the river from the Tagus."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma vaga subiu o rio a partir do Tejo."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The fire"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O fogo"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Fire finished what was left. The library, the archive and almost everything inside were lost."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O fogo acabou o que restava. A biblioteca, o arquivo e quase tudo o que havia lá dentro perderam-se."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A strict new plan"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Um plano rigoroso"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Lisbon was rebuilt on a strict new plan, and an open square was laid out facing the river."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Lisboa foi reconstruída segundo um plano rigoroso e traçou-se uma praça aberta ao rio."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The statue of 1775"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A estátua de 1775"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "In 1775 the statue of Joseph I was unveiled in the new Praça do Comércio."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Em 1775 foi inaugurada a estátua de D. José I na nova Praça do Comércio."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "steps"
+          }
+        ],
+        "key": "block_23",
+        "kind": "process_steps",
+        "variant": "numbered"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Colours of the tile panel"
+              },
+              {
+                "lang": "pt",
+                "value": "As cores do painel de azulejos"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "name",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Deep cobalt"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Cobalto profundo"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "colour",
+                    "value": "#203766"
+                  },
+                  {
+                    "key": "note",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The drawing: the ships and the water"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O desenho: os navios e a água"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "name",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Washed blue"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Azul aguado"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "colour",
+                    "value": "#7789A1"
+                  },
+                  {
+                    "key": "note",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The thin strokes of the sky and the waves"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Os traços finos do céu e das ondas"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "name",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Glaze white"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Branco do vidrado"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "colour",
+                    "value": "#BBB7AD"
+                  },
+                  {
+                    "key": "note",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The tin glaze, aged by three centuries"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O vidrado de estanho, envelhecido por três séculos"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "swatches"
+          }
+        ],
+        "key": "block_24",
+        "kind": "swatches",
+        "variant": "grid"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "label"
+                  },
+                  {
+                    "key": "action",
+                    "value": "show_on_wall"
+                  }
+                ]
+              }
+            ],
+            "key": "actions"
+          }
+        ],
+        "key": "block_25",
+        "kind": "actions",
+        "variant": "sticky_cta"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "How big is it?"
+              },
+              {
+                "lang": "pt",
+                "value": "Qual é o tamanho?"
+              }
+            ]
+          },
+          {
+            "key": "object",
+            "value": "smartphone"
+          },
+          {
+            "key": "width_cm",
+            "number": 60.0
+          },
+          {
+            "key": "height_cm",
+            "number": 45.0
+          },
+          {
+            "key": "poi_label",
+            "text": [
+              {
+                "lang": "en",
+                "value": "This picture"
+              },
+              {
+                "lang": "pt",
+                "value": "Este quadro"
+              }
+            ]
+          },
+          {
+            "key": "caption",
+            "text": [
+              {
+                "lang": "en",
+                "value": "About three phones tall: 45 cm, against roughly 15 cm for a phone."
+              },
+              {
+                "lang": "pt",
+                "value": "Cerca de três telemóveis de altura: 45 cm, contra os cerca de 15 cm de um telemóvel."
+              }
+            ]
+          }
+        ],
+        "key": "block_26",
+        "kind": "size_comparison"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "heading",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Lost in a day"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Perdida num dia"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The royal library is said to have held around 70,000 books, one of the richest collections in Europe. Almost none survived 1 November 1755."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Diz-se que a biblioteca real guardava cerca de 70 000 livros, uma das coleções mais ricas da Europa. Quase nenhum sobreviveu a 1 de novembro de 1755."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "heading",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A name that stayed"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Um nome que ficou"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Many Lisboetas still call the Praça do Comércio by its old name, Terreiro do Paço, which means \"palace yard\"."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Muitos lisboetas ainda chamam à Praça do Comércio pelo nome antigo, Terreiro do Paço, que quer dizer \"pátio do paço\"."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "heading",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Eight months of music"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Oito meses de música"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Ópera do Tejo opened in March 1755 and was said to be one of the grandest opera houses in Europe. It stood for eight months."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A Ópera do Tejo abriu em março de 1755 e dizia-se ser um dos teatros de ópera mais grandiosos da Europa. Durou oito meses."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "facts"
+          }
+        ],
+        "key": "block_6",
+        "kind": "fun_fact",
+        "variant": "flip"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The king who moved"
+              },
+              {
+                "lang": "pt",
+                "value": "O rei que mudou a corte"
+              }
+            ]
+          },
+          {
+            "key": "name",
+            "text": [
+              {
+                "lang": "en",
+                "value": "King Manuel I"
+              },
+              {
+                "lang": "pt",
+                "value": "D. Manuel I"
+              }
+            ]
+          },
+          {
+            "key": "role",
+            "text": [
+              {
+                "lang": "en",
+                "value": "King of Portugal, 1495 to 1521"
+              },
+              {
+                "lang": "pt",
+                "value": "Rei de Portugal, 1495 a 1521"
+              }
+            ]
+          },
+          {
+            "key": "text",
+            "text": [
+              {
+                "lang": "en",
+                "value": "He moved the court to the river around 1500 and filled the new palace with the wealth of the voyages to India."
+              },
+              {
+                "lang": "pt",
+                "value": "Mudou a corte para o rio por volta de 1500 e encheu o novo paço com a riqueza das viagens à Índia."
+              }
+            ]
+          }
+        ],
+        "key": "block_17",
+        "kind": "person",
+        "variant": "card"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Timeline"
+              },
+              {
+                "lang": "pt",
+                "value": "Cronologia"
+              }
+            ]
+          },
+          {
+            "key": "minutes",
+            "number": 1.0
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "date",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "c. 1500"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "c. 1500"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The king moves to the river"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O rei muda-se para o rio"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Manuel I builds a new palace beside the docks, away from the old castle on the hill."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "D. Manuel I constrói um novo paço junto às docas, longe do velho castelo no alto."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "date",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1580s"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Década de 1580"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The domed tower rises"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Ergue-se o torreão"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Philip I, king of Portugal and Spain, gives the palace a new river front and its corner tower, the Torreão."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Filipe I, rei de Portugal e de Espanha, dá ao paço uma nova frente ribeirinha e o torreão de cúpula."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "date",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "23 Apr 1662"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "23 abr. 1662"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A royal procession"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Um cortejo real"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The yard fills for the departure of Catherine of Braganza, who sailed to England to marry Charles II."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O terreiro enche-se para a partida de D. Catarina de Bragança, que seguiu para Inglaterra a fim de casar com Carlos II."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "date",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "2 Mar 1755"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "2 mar. 1755"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The opera opens"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Abre a ópera"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Ópera do Tejo, the royal opera house beside the palace, opens its doors."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A Ópera do Tejo, o teatro de ópera real junto ao paço, abre as portas."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "date",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1 Nov 1755"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1 nov. 1755"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Earthquake, fire and wave"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Terramoto, incêndio e maremoto"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The palace, its library and its collections are lost in one day."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O paço, a biblioteca e as coleções perdem-se num só dia."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "date",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1775"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1775"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A square takes its place"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma praça toma o seu lugar"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The statue of Joseph I is unveiled in the new Praça do Comércio, the heart of the rebuilt city."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "É inaugurada a estátua de D. José I na nova Praça do Comércio, coração da cidade reconstruída."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "events"
+          }
+        ],
+        "key": "block_4",
+        "kind": "timeline",
+        "variant": "vertical"
+      },
+      {
+        "fields": [
+          {
+            "key": "minutes",
+            "number": 5.0
+          },
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Centuries by the river"
+              },
+              {
+                "lang": "pt",
+                "value": "Séculos junto ao rio"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "By the river, c. 1500"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Junto ao rio, c. 1500"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "body",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Manuel I left the old castle on the hill and built a new palace at the water's edge. From its windows the king could see ships arriving at the docks, and offices, a chapel and the royal archive soon grew around it."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "D. Manuel I deixou o velho castelo no alto e construiu um novo paço à beira da água. Das janelas, o rei via chegar os navios às docas, e à volta cresceram depressa gabinetes, uma capela e o arquivo real."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Tower and library, 1580s"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Torre e biblioteca, anos 1580"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "body",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Under Philip I, who ruled Portugal and Spain, the palace gained a new river front and the domed Torreão. Sailors spotted the tower long before they saw the city itself. Inside were a famous library, paintings and maps."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Com Filipe I, que reinava em Portugal e em Espanha, o paço ganhou uma nova frente ribeirinha e o Torreão de cúpula. Os marinheiros avistavam a torre muito antes de verem a própria cidade. Lá dentro estavam uma célebre biblioteca, pinturas e mapas."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1 November 1755"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1 de novembro de 1755"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "body",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "An earthquake struck on All Saints' Day, then a wave rose from the river and fire spread. The royal family was elsewhere, but the library, the archive and nearly all the rest were gone by the end of the day."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Um terramoto abalou a cidade no dia de Todos os Santos, depois veio uma vaga do rio e o fogo alastrou. A família real estava noutro lugar, mas a biblioteca, o arquivo e quase tudo o resto perderam-se num só dia."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The square of 1775"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A praça de 1775"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "body",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The rebuilt city put an open square where the palace had been, facing the river. In 1775 the statue of Joseph I was unveiled there, and it became the heart of the rebuilt city. Many Lisboetas still say Terreiro do Paço, the palace yard."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A cidade reconstruída pôs uma praça aberta ao rio no lugar do paço. Em 1775 foi inaugurada ali a estátua de D. José I, e a praça tornou-se o coração da cidade reconstruída. Muitos lisboetas ainda dizem Terreiro do Paço, o pátio do paço."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "chapters"
+          }
+        ],
+        "key": "block_27",
+        "kind": "story_chapters",
+        "variant": "segmented"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "speaker",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The palace guide"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A guia do paço"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "line",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Welcome to the Terreiro do Paço. Do you know what that name means?"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Boas-vindas ao Terreiro do Paço. Sabe o que quer dizer este nome?"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "choice_1",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "No, tell me"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Não, conte-me"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "reply_1",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Terreiro is an open yard and Paço is the palace: the palace yard."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Terreiro é um pátio aberto e paço é o palácio: o pátio do paço."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "choice_2",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Yes, palace yard"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Sim, pátio do paço"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "reply_2",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Then you already know where you are standing."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Então já sabe onde está."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "speaker",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The palace guide"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A guia do paço"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "line",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A royal palace stood here for about 250 years, with the docks right beside it."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Aqui existiu um paço real durante cerca de 250 anos, com as docas mesmo ao lado."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "speaker",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The palace guide"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A guia do paço"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "line",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "On 1 November 1755 an earthquake, a wave and a fire took it all in one day."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A 1 de novembro de 1755, um terramoto, uma vaga e um incêndio levaram tudo num só dia."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "speaker",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The palace guide"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A guia do paço"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "line",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Look around: the square that replaced it opens to the river like a front door."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Olhe à volta: a praça que o substituiu abre-se ao rio como uma porta de entrada."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "lines"
+          }
+        ],
+        "key": "block_28",
+        "kind": "dialogue",
+        "variant": "choices"
+      },
+      {
+        "fields": [
+          {
+            "key": "other",
+            "value": "lamp"
+          },
+          {
+            "key": "axis",
+            "value": "status"
+          }
+        ],
+        "key": "block_29",
+        "kind": "compare_points",
+        "variant": "rings"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "In pictures"
+              },
+              {
+                "lang": "pt",
+                "value": "Em imagens"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "asset": "images/paco_gallery_1.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A royal procession crosses the Terreiro do Paço, 23 April 1662. Anonymous painter."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Um cortejo real atravessa o Terreiro do Paço, 23 de abril de 1662. Pintor anónimo."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Public domain"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Domínio público"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/paco_gallery_2.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The ruins of the Ópera do Tejo after the earthquake. Engraving by Jacques-Philippe Le Bas, 1757."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "As ruínas da Ópera do Tejo depois do terramoto. Gravura de Jacques-Philippe Le Bas, 1757."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Public domain"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Domínio público"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/paco_gallery_3.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The palace front and its formal garden, drawn for a firework display in 1687. Print by João dos Reis."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A fachada do paço e o seu jardim formal, desenhados para um fogo de artifício em 1687. Gravura de João dos Reis."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Public domain"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Domínio público"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/paco_gallery_4.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Praça do Comércio seen from the river today, with the castle hill behind. Photo, 2025."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A Praça do Comércio vista do rio nos dias de hoje, com a colina do castelo ao fundo. Fotografia, 2025."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Jakub Hałun, CC BY 4.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Jakub Hałun, CC BY 4.0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "pictures"
+          }
+        ],
+        "key": "block_5",
+        "kind": "gallery",
+        "variant": "carousel"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Palace then, square now"
+              },
+              {
+                "lang": "pt",
+                "value": "O paço de então, a praça de hoje"
+              }
+            ]
+          },
+          {
+            "asset": "images/paco_before_1755.jpg",
+            "key": "before"
+          },
+          {
+            "asset": "images/paco_after_today.jpg",
+            "key": "after"
+          },
+          {
+            "key": "before_label",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Before 1755"
+              },
+              {
+                "lang": "pt",
+                "value": "Antes de 1755"
+              }
+            ]
+          },
+          {
+            "key": "after_label",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Today"
+              },
+              {
+                "lang": "pt",
+                "value": "Hoje"
+              }
+            ]
+          }
+        ],
+        "key": "block_12",
+        "kind": "before_after",
+        "variant": "slider"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Explore the painting"
+              },
+              {
+                "lang": "pt",
+                "value": "Explore a pintura"
+              }
+            ]
+          },
+          {
+            "asset": "images/paco_hotspots.jpg",
+            "key": "image"
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "x",
+                    "number": 0.31
+                  },
+                  {
+                    "key": "y",
+                    "number": 0.3
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The domed tower"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O torreão"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Torreão, the corner tower with its dome, was the palace's landmark from the river."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O torreão, a torre de canto com a sua cúpula, era o ex-líbris do paço visto do rio."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "x",
+                    "number": 0.56
+                  },
+                  {
+                    "key": "y",
+                    "number": 0.33
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A slender tower"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma torre esguia"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A slim tower rises behind the long palace front."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma torre esguia ergue-se por trás da longa fachada do paço."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "x",
+                    "number": 0.3
+                  },
+                  {
+                    "key": "y",
+                    "number": 0.68
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The stone quay"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O cais de pedra"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A stone quay reached out into the river, where royal and merchant boats landed. The river steps of the square, the Cais das Colunas, still serve that purpose."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Um cais de pedra avançava pelo rio, onde atracavam barcos reais e de mercadores. Os degraus do rio da praça, o Cais das Colunas, ainda cumprem essa função."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "x",
+                    "number": 0.82
+                  },
+                  {
+                    "key": "y",
+                    "number": 0.68
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Coaches in the yard"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Carruagens no terreiro"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Coaches cross the open yard, where the court showed itself to the city."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Carruagens atravessam o terreiro aberto, onde a corte se mostrava à cidade."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "x",
+                    "number": 0.88
+                  },
+                  {
+                    "key": "y",
+                    "number": 0.22
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The town on the hill"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A cidade na colina"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Behind the palace the old town climbs the hill in towers and roofs."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Por trás do paço, a cidade velha sobe a colina em torres e telhados."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "spots"
+          }
+        ],
+        "key": "block_13",
+        "kind": "hotspot_image",
+        "variant": "numbered"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The tiles, close up"
+              },
+              {
+                "lang": "pt",
+                "value": "Os azulejos de perto"
+              }
+            ]
+          },
+          {
+            "asset": "images/azulejo_detail.jpg",
+            "key": "image"
+          },
+          {
+            "key": "caption",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Ships at the Ribeira das Naus, the royal dockyard beside the palace, on the Great Panorama of Lisbon, a tile panel from about 1700. Photo: RickMorais, CC BY-SA 4.0."
+              },
+              {
+                "lang": "pt",
+                "value": "Navios na Ribeira das Naus, o estaleiro real junto ao paço, no Grande Panorama de Lisboa, um painel de azulejos de cerca de 1700. Fotografia: RickMorais, CC BY-SA 4.0."
+              }
+            ]
+          }
+        ],
+        "key": "block_10",
+        "kind": "zoom_image",
+        "variant": "pinch"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The square today, on film"
+              },
+              {
+                "lang": "pt",
+                "value": "A praça hoje, em vídeo"
+              }
+            ]
+          },
+          {
+            "asset": "video/lisbon_square_castle_55s.mp4",
+            "key": "clip"
+          },
+          {
+            "asset": "video/lisbon_square_castle_poster.jpg",
+            "key": "poster"
+          },
+          {
+            "asset": "video/lisbon_square_castle_55s.vtt",
+            "asset_by_language": [
+              {
+                "lang": "pt",
+                "value": "video/lisbon_square_castle_55s_pt.vtt"
+              }
+            ],
+            "key": "captions"
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Lisbon, the square and the castle"
+              },
+              {
+                "lang": "pt",
+                "value": "Lisboa, a praça e o castelo"
+              }
+            ]
+          }
+        ],
+        "key": "block_30",
+        "kind": "video",
+        "variant": "inline"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "In 3D (stand-in model)"
+              },
+              {
+                "lang": "pt",
+                "value": "Em 3D (modelo provisório)"
+              }
+            ]
+          },
+          {
+            "asset": "default:azulejo_arch",
+            "key": "model"
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "A tiled arch (stand-in model)"
+              },
+              {
+                "lang": "pt",
+                "value": "Um arco de azulejos (modelo provisório)"
+              }
+            ]
+          }
+        ],
+        "key": "block_31",
+        "kind": "model_3d",
+        "variant": "turntable"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "A tiled room (stand-in panorama)"
+              },
+              {
+                "lang": "pt",
+                "value": "Uma sala de azulejos (panorama provisório)"
+              }
+            ]
+          },
+          {
+            "asset": "default:tiled_room_360",
+            "key": "panorama"
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "A tiled room (stand-in panorama)"
+              },
+              {
+                "lang": "pt",
+                "value": "Uma sala de azulejos (panorama provisório)"
+              }
+            ]
+          }
+        ],
+        "key": "block_32",
+        "kind": "panorama_360",
+        "variant": "drag"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Find it on the wall"
+              },
+              {
+                "lang": "pt",
+                "value": "Encontre-o na parede"
+              }
+            ]
+          }
+        ],
+        "key": "block_33",
+        "kind": "show_on_wall",
+        "variant": "button"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "A tiled arch in your room (stand-in model)"
+              },
+              {
+                "lang": "pt",
+                "value": "Um arco de azulejos na sua sala (modelo provisório)"
+              }
+            ]
+          },
+          {
+            "asset": "default:azulejo_arch",
+            "key": "model"
+          }
+        ],
+        "key": "block_34",
+        "kind": "place_in_ar",
+        "variant": "button"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Listen"
+              },
+              {
+                "lang": "pt",
+                "value": "Ouvir"
+              }
+            ]
+          },
+          {
+            "asset": "audio/guide_paco_en.mp3",
+            "asset_by_language": [
+              {
+                "lang": "pt",
+                "value": "audio/guide_paco_pt.mp3"
+              }
+            ],
+            "key": "clip"
+          },
+          {
+            "asset": "audio/guide_paco_en.vtt",
+            "asset_by_language": [
+              {
+                "lang": "pt",
+                "value": "audio/guide_paco_pt.vtt"
+              }
+            ],
+            "key": "captions"
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Guided tour of the Ribeira Palace"
+              },
+              {
+                "lang": "pt",
+                "value": "Visita guiada ao Paço da Ribeira"
+              }
+            ]
+          }
+        ],
+        "key": "block_7",
+        "kind": "audio_guide",
+        "variant": "player"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "question",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Which king moved the royal court from the castle to the river?"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Que rei mudou a corte do castelo para o rio?"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_1",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Afonso Henriques"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "D. Afonso Henriques"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_2",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Manuel I"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "D. Manuel I"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_3",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "João V"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "D. João V"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "correct",
+                    "value": "2"
+                  },
+                  {
+                    "key": "explanation",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Manuel I built his palace by the docks around 1500, where the ships arrived."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "D. Manuel I construiu o seu paço junto às docas por volta de 1500, onde chegavam os navios."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "question",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "What was the royal opera house beside the palace called?"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Como se chamava o teatro de ópera real junto ao paço?"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_1",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Teatro de São Carlos"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Teatro de São Carlos"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_2",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Ópera do Tejo"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Ópera do Tejo"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_3",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Coliseu dos Recreios"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Coliseu dos Recreios"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "correct",
+                    "value": "2"
+                  },
+                  {
+                    "key": "explanation",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Ópera do Tejo opened in March 1755 and was destroyed eight months later."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A Ópera do Tejo abriu em março de 1755 e foi destruída oito meses depois."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "question",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "What stands where the palace used to be?"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O que existe hoje onde ficava o paço?"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_1",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Rossio"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O Rossio"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_2",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Praça do Comércio"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A Praça do Comércio"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_3",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Praça da Figueira"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A Praça da Figueira"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "correct",
+                    "value": "2"
+                  },
+                  {
+                    "key": "explanation",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The open square was laid out facing the river after the earthquake."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A praça aberta ao rio foi traçada depois do terramoto."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "questions"
+          }
+        ],
+        "key": "block_14",
+        "kind": "knowledge_check",
+        "variant": "multiple_choice"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "question",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The palace survived the earthquake of 1755."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O paço sobreviveu ao terramoto de 1755."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "is_true"
+                  },
+                  {
+                    "key": "explanation",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "It was lost the same day, with its library."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Perdeu-se nesse mesmo dia, com a sua biblioteca."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "question",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Terreiro do Paço means 'palace yard'."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Terreiro do Paço quer dizer 'pátio do paço'."
+                      }
+                    ]
+                  },
+                  {
+                    "flag": true,
+                    "key": "is_true"
+                  },
+                  {
+                    "key": "explanation",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Terreiro is an open yard and Paço is the palace."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Terreiro é um pátio aberto e paço é o palácio."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "questions"
+          },
+          {
+            "flag": true,
+            "key": "show_after_viewed"
+          }
+        ],
+        "key": "block_15",
+        "kind": "knowledge_check",
+        "variant": "true_false_swipe"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "question",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Which picture shows the river front BEFORE the earthquake?"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Qual das imagens mostra a frente ribeirinha ANTES do terramoto?"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_1",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The painting"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A pintura"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_2",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The photograph"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A fotografia"
+                      }
+                    ]
+                  },
+                  {
+                    "asset": "images/paco_before_1755.jpg",
+                    "key": "image_1"
+                  },
+                  {
+                    "asset": "images/paco_after_today.jpg",
+                    "key": "image_2"
+                  },
+                  {
+                    "key": "correct",
+                    "value": "1"
+                  },
+                  {
+                    "key": "explanation",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The painting still shows the palace and its domed tower."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A pintura ainda mostra o paço e o seu torreão."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "questions"
+          }
+        ],
+        "key": "block_16",
+        "kind": "knowledge_check",
+        "variant": "image_choice"
+      },
+      {
+        "fields": [
+          {
+            "key": "question",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Which would you most like to have seen?"
+              },
+              {
+                "lang": "pt",
+                "value": "O que gostaria mais de ter visto?"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The royal library"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A biblioteca real"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Ópera do Tejo"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A Ópera do Tejo"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The domed tower (Torreão)"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A torre de cúpula (Torreão)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The fleet arriving at the docks"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A frota a chegar às docas"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "options"
+          }
+        ],
+        "key": "block_35",
+        "kind": "poll",
+        "variant": "bars"
+      },
+      {
+        "fields": [
+          {
+            "key": "item_name",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Stamp of the Ribeira Palace"
+              },
+              {
+                "lang": "pt",
+                "value": "Selo do Paço da Ribeira"
+              }
+            ]
+          },
+          {
+            "key": "series",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Castles and towers"
+              },
+              {
+                "lang": "pt",
+                "value": "Castelos e torres"
+              }
+            ]
+          }
+        ],
+        "key": "block_36",
+        "kind": "collect",
+        "variant": "add_to_story"
+      },
+      {
+        "fields": [
+          {
+            "key": "question",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Did this card bring the palace back to life?"
+              },
+              {
+                "lang": "pt",
+                "value": "Este cartão fez o paço voltar à vida?"
+              }
+            ]
+          }
+        ],
+        "key": "block_37",
+        "kind": "feedback",
+        "variant": "thumbs"
+      },
+      {
+        "fields": [
+          {
+            "asset": "images/paco_map.jpg",
+            "key": "map"
+          },
+          {
+            "key": "lat",
+            "number": 38.7079
+          },
+          {
+            "key": "lng",
+            "number": -9.1362
+          },
+          {
+            "key": "maps_url",
+            "value": "https://www.openstreetmap.org/?mlat=38.70790&mlon=-9.13620#map=17/38.70790/-9.13620"
+          }
+        ],
+        "key": "block_18",
+        "kind": "today_map",
+        "variant": "static"
+      },
+      {
+        "key": "block_11",
+        "kind": "wall_locator",
+        "variant": "strip"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Visit the site"
+              },
+              {
+                "lang": "pt",
+                "value": "Visite o local"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "icon",
+                    "value": "location"
+                  },
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Where"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Onde"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Praça do Comércio, Lisbon"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Praça do Comércio, Lisboa"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "icon",
+                    "value": "time"
+                  },
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Open"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Aberto"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A public square, open every day at all hours"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma praça pública, aberta todos os dias a qualquer hora"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "icon",
+                    "value": "ticket"
+                  },
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Cost"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Preço"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Free"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Gratuito"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "icon",
+                    "value": "info"
+                  },
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Nearby"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Perto"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Cais das Colunas and the Arco da Rua Augusta"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Cais das Colunas e Arco da Rua Augusta"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "rows"
+          }
+        ],
+        "key": "block_38",
+        "kind": "practical_info",
+        "variant": "rows"
+      },
+      {
+        "fields": [
+          {
+            "key": "source",
+            "value": "nearest"
+          },
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Nearby on the panel"
+              },
+              {
+                "lang": "pt",
+                "value": "Perto, no painel"
+              }
+            ]
+          }
+        ],
+        "key": "block_8",
+        "kind": "related",
+        "variant": "carousel"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Terreiro do Paço em 1662 (painting)"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Terreiro do Paço em 1662 (pintura)"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "author",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Dirk Stoop"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Dirk Stoop"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "licence",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Public domain"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Domínio público"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Terreiro do Paço before the earthquake of 1755 (painting)"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Terreiro do Paço antes do terramoto de 1755 (pintura)"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "author",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Unknown, 18th century"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Unknown, 18th century"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "licence",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Public domain"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Domínio público"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Ruins of the Ópera do Tejo, 1757 (engraving)"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Ruínas da Ópera do Tejo, 1757 (gravura)"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "author",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Jacques-Philippe Le Bas"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Jacques-Philippe Le Bas"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "licence",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Public domain"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Domínio público"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Grande Panorama de Lisboa, detail (tile panel, photo)"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Grande Panorama de Lisboa, pormenor (painel de azulejos, fotografia)"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "author",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "RickMorais"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "RickMorais"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "licence",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "CC BY-SA 4.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "CC BY-SA 4.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Praça do Comércio today (photos)"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A Praça do Comércio hoje (fotografias)"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "author",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Dguendel; Jakub Hałun"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Dguendel; Jakub Hałun"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "licence",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "CC BY 4.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "CC BY 4.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Map"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Mapa"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "author",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "OpenStreetMap contributors"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "OpenStreetMap contributors"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "licence",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "ODbL"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "ODbL"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Text"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Texto"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "author",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Written for this wall from general historical knowledge, in the writers' own words"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Texto escrito para esta parede a partir de conhecimento histórico geral, com palavras próprias"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "sources"
+          },
+          {
+            "key": "content_status",
+            "value": "draft"
+          }
+        ],
+        "key": "block_9",
+        "kind": "sources",
+        "variant": "list"
+      }
+    ],
+    "last_block_number": 38
+  },
+  "category": "royal_government",
+  "editor_rotation_deg": 271.0,
+  "has_custom_symbol": true,
+  "has_status": true,
+  "hierarchy_level_key": "level_1",
+  "name": "Ribeira Palace",
+  "position": {
+    "x": -2.0
+  },
+  "search_keywords": [
+    "Paço da Ribeira"
+  ],
+  "status_level_key": "intact",
+  "summary": "Royal palace on the river, lost in 1755"
+}

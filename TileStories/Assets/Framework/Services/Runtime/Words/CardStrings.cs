@@ -280,6 +280,12 @@ namespace TileStories.Services
             public const string NavFacetNoCamera = "nav_facet_no_camera";
             public const string NavFacetNoNetwork = "nav_facet_no_network";
             public const string NavFacetClear = "nav_facet_clear";
+            // - the wall's time: the time control and the card's time chip (WallTime, Card)
+            public const string TimeOpen = "time_open";
+            public const string TimeHome = "time_home";
+            public const string TimeDone = "time_done";
+            public const string TimeChip = "time_chip";
+            public const string TimeChipBack = "time_chip_back";
 
             public static readonly IReadOnlyList<string> All = new[]
             {
@@ -310,6 +316,7 @@ namespace TileStories.Services
                 CompactMeta, CompactOpen, CompactClose, FullViewOpen, SectionOpenerBlock, SectionOpenerBlocks,
                 NavPagerPosition, NavPagerPrevious, NavPagerNext,
                 NavFacetUpTo, NavFacetNoHeadphones, NavFacetNoCamera, NavFacetNoNetwork, NavFacetClear,
+                TimeOpen, TimeHome, TimeDone, TimeChip, TimeChipBack,
             };
         }
 

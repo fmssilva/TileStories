@@ -1,0 +1,14 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "dev_marker_nostatus",
+  "category": "infrastructure",
+  "hierarchy_level_key": "level_3",
+  "name": "Dev No Status",
+  "position": {
+    "x": 5.0,
+    "y": 1.0,
+    "z": -5.0
+  },
+  "position_verified": true
+}

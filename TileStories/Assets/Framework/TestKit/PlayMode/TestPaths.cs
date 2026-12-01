@@ -19,6 +19,7 @@ namespace TileStories.Tests
         public const string Wall = "LivingRoom";
         public const string WallFolder = FrameworkPaths.Apps + "/" + Wall;
         public const string WallConfig = WallFolder + "/config.json";
+        public const string WallData = WallFolder + "/Data";
         public const string WallStreamingConfig = FrameworkPaths.StreamingAssets + "/" + Wall + "/config.json";
         public const string WallScene = WallFolder + "/" + Wall + "Scene.unity";
         public const string WallCardMedia = WallFolder + "/Resources/" + Wall + "/CardMedia";

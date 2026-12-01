@@ -1,0 +1,18 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "camera_religious",
+  "badge_category": "intact",
+  "category": "religious",
+  "has_status": true,
+  "hierarchy_level_key": "level_2",
+  "name": "Jerónimos Monastery",
+  "position": {
+    "x": -1.9300001,
+    "y": 0.72,
+    "z": 1.9300001
+  },
+  "position_verified": true,
+  "status_level_key": "intact",
+  "summary": "A Manueline monastery funded by the spice trade, in Belém"
+}

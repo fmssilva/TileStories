@@ -4,6 +4,7 @@
     "references": [
         "GUID:9684a9acb0ad15443a3df046d245f1cb",
         "TileStories.Card",
+        "TileStories.WallTime",
         "TileStories.Find",
         "TileStories.Data",
         "TileStories.Services.Ui",

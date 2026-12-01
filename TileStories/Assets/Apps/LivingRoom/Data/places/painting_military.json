@@ -1,0 +1,18 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "painting_military",
+  "badge_category": "partial_damage",
+  "category": "military",
+  "has_status": true,
+  "hierarchy_level_key": "level_3",
+  "name": "Ribeira das Naus",
+  "position": {
+    "x": -2.242,
+    "y": 0.1637,
+    "z": 0.275
+  },
+  "status_level_key": "partial_damage",
+  "status_pct": 20.0,
+  "summary": "The royal dockyard that built the ships of the age of discovery"
+}

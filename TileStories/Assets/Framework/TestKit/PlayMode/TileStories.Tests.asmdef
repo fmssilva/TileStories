@@ -6,6 +6,7 @@
     ],
     "references": [
         "TileStories.Card",
+        "TileStories.WallTime",
         "TileStories.Find",
         "TileStories.Wall",
         "TileStories.Data",

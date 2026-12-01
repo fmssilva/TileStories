@@ -1,0 +1,20 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "camera_infrastructure",
+  "badge_category": "unknown_damage",
+  "category": "infrastructure",
+  "has_status": true,
+  "hierarchy_level_key": "level_5",
+  "name": "Ponte 25 de Abril",
+  "position": {
+    "x": -1.6300001,
+    "y": 0.72,
+    "z": 2.23
+  },
+  "position_verified": true,
+  "status_level_key": "unknown",
+  "status_pct": 100.0,
+  "status_unknown": true,
+  "summary": "The suspension bridge over the Tagus, opened in 1966"
+}

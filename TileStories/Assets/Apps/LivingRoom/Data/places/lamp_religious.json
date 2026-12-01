@@ -1,0 +1,52 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "lamp_religious",
+  "badge_category": "intact",
+  "card": {
+    "blocks": [
+      {
+        "fields": [
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Sacred Arch"
+              },
+              {
+                "lang": "pt",
+                "value": "Arco Sagrado"
+              }
+            ]
+          },
+          {
+            "asset": "default:azulejo_arch",
+            "key": "model"
+          },
+          {
+            "asset": "default:azulejo_detail",
+            "key": "image"
+          }
+        ],
+        "key": "block_1",
+        "kind": "header",
+        "variant": "model_turntable"
+      }
+    ],
+    "last_block_number": 1
+  },
+  "category": "religious",
+  "has_status": true,
+  "hierarchy_level_key": "level_2",
+  "name": "Lisbon Cathedral",
+  "position": {
+    "x": -0.99999994,
+    "y": -1.17,
+    "z": -4.18
+  },
+  "position_verified": true,
+  "status_level_key": "unknown",
+  "status_pct": 100.0,
+  "summary": "Romanesque cathedral begun in 1147, below the castle hill"
+}

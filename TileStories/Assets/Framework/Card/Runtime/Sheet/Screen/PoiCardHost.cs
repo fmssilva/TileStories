@@ -6,6 +6,7 @@ using TileStories.Data;
 using TileStories.Find;
 using TileStories.Services;
 using TileStories.Wall;
+using TileStories.WallTime;
 
 namespace TileStories.Card
 {
@@ -20,6 +21,8 @@ namespace TileStories.Card
     {
         [Tooltip("The wall whose POIs this card shows")]
         [SerializeField] private WallSession wallSession;
+        // The card's time chip (made on the first card shown on a wall with a clock)
+        private CardTimeChip _timeChip;
 
         [Tooltip("CardTokens.uss: the card's own --ts-* tokens (its sizes; the colours and scales are the app theme's)")]
         [SerializeField] private StyleSheet tokens;
@@ -206,6 +209,9 @@ namespace TileStories.Card
             var context = CardContextBuilder.Build(hostParts, poi, FindHost.Of(wallSession).SearchConfig, settings, language,
                 strings != null ? strings.Entries() : null, StringSources.Entries());
             Sheet.Show(stack.Entries, context, SheetStopRule.OpenStop(settings.container.open_stop), settings.container.half_max_ratio);
+            // - the wall's time under the hero: the chip shows while the wall is away from its home year
+            var time = WallTimeHost.Of(wallSession);
+            if (time != null && time.IsReady) (_timeChip ??= new CardTimeChip()).Bind(Sheet.Stack, time.State, context.Strings);
             ShownPoiId = poiId;
             _owners.CardShown(poiId, context.Strings);
         }

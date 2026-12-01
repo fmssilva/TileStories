@@ -15,6 +15,7 @@ namespace TileStories.Services
         // - the domains' roots (10-structure 5) and their dev folders
         public const string ServicesRoot = Framework + "/Services";
         public const string WallRoot = Framework + "/Wall";
+        public const string WallTimeRoot = Framework + "/WallTime";
         public const string FindRoot = Framework + "/Find";
         public const string CardRoot = Framework + "/Card";
         public const string AppShellRoot = Framework + "/AppShell";
@@ -25,7 +26,7 @@ namespace TileStories.Services
         // - every folder of the runtime's code, one or more per domain: a scan of "the runtime's sources" reads all of them
         public static readonly string[] RuntimeRoots =
         {
-            ServicesRoot + "/LookKit", ServicesRoot + "/Runtime", WallRoot + "/Runtime", FindRoot + "/Runtime", CardRoot + "/Runtime",
+            ServicesRoot + "/LookKit", ServicesRoot + "/Runtime", WallRoot + "/Runtime", WallTimeRoot + "/Runtime", FindRoot + "/Runtime", CardRoot + "/Runtime",
             AppShellRoot + "/Runtime", DevTools, WallDev, FindRoot + "/Dev", CardDev,
         };
 

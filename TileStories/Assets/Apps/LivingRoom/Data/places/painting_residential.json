@@ -1,0 +1,18 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "painting_residential",
+  "badge_category": "partial_damage",
+  "category": "residential",
+  "has_status": true,
+  "hierarchy_level_key": "level_4",
+  "name": "Casa dos Bicos",
+  "position": {
+    "x": -2.164,
+    "y": 0.204,
+    "z": -0.729
+  },
+  "status_level_key": "partial_damage",
+  "status_pct": 20.0,
+  "summary": "A 16th-century house with a front of diamond points"
+}

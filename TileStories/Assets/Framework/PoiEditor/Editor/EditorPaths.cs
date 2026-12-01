@@ -11,7 +11,7 @@ namespace TileStories.Editor
         public const string Root = FrameworkPaths.Framework + "/PoiEditor/Editor";
         public static readonly string[] EditorRoots =
         {
-            Root, FrameworkPaths.ServicesRoot + "/Editor", FrameworkPaths.WallRoot + "/Editor", FrameworkPaths.CardRoot + "/Editor",
+            Root, FrameworkPaths.ServicesRoot + "/Editor", FrameworkPaths.WallRoot + "/Editor", FrameworkPaths.WallTimeRoot + "/Editor", FrameworkPaths.CardRoot + "/Editor",
             FrameworkPaths.AppShellRoot + "/Editor",
         };
         public const string PoiEditor = Root;
@@ -30,7 +30,11 @@ namespace TileStories.Editor
         public const string DefaultWall = "LivingRoom";
         public const string DefaultWallFolder = FrameworkPaths.Apps + "/" + DefaultWall;
         public const string DefaultWallConfig = DefaultWallFolder + "/config.json";
+        public const string DefaultWallData = DefaultWallFolder + "/Data";
         public const string DefaultWallStreamingConfig = FrameworkPaths.StreamingAssets + "/" + DefaultWall + "/config.json";
         public const string DefaultWallCardStrings = DefaultWallFolder + "/Resources/" + DefaultWall + "/" + DefaultWall + "CardStrings.asset";
+
+        // - the device builds' output, next to Assets/ (git-ignored by the project's /[Bb]uilds/ line)
+        public const string AndroidBuilds = "Builds/Android";
     }
 }
