@@ -17,7 +17,10 @@ description: Adding or changing a TileStories POI Editor row, table, popup, noti
 ## 3. Behaviour
 - **Edit in place:** a list is its accordion (collapsed row = table line). No summary table above. Cross-cutting views read-only, linking back.
 - **Modes, no per-field clicks:** the scope bar decides where edits land; variation declared in code. No "Override"/"Vary by" buttons. Robustness = visibility (tint, marks, counts) + Undo. Count clicks.
-- **Every row:** (i), default, one Undo step, save, live sync, demo (change/press shows its part changing), Test guide.
+- **Every row:** (i), default, one Undo step, save, live sync, Test guide.
+- **Show it, per element (Unity; the developer 2026-12-01):** one ▶ on the element's foldout header (an On-tap recipe, a panel, a sheet), never one per row. It opens that element on the Game view in the state its rows need; live sync then shows every row's change at once.
+  - A row gets its own ▶ only when its effect needs a trigger to be seen: a sound or haptic (Try it), an entrance or exit (Replay), a timed or first-run moment.
+  - The Lab keeps its per-row demos (no rework); Unity ports the per-element ▶ instead.
 - Destructive actions: red delete beside edit/move + confirmation before removing a POI.
 
 ## 4. Words
