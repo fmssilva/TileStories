@@ -63,8 +63,15 @@
 .ts-style-playful .ts-chip--over-media > .ts-frame { display: none; }
 .ts-motion-reduced .ts-chip:active, .ts-motion-reduced .ts-chip.ts--pressed { scale: 1 1; translate: 0 0; }
 
-/* the row: scroll (one line) or wrap */
-.ts-chiprow { flex-direction: row; flex-shrink: 0; }
-.ts-chiprow > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container { flex-direction: row; }
-.ts-chiprow--wrap { flex-wrap: wrap; }
+/* the row (TsChipRow): one scrolling line that fades at its far edge only while it overflows, room at its end; or wrapped */
+.ts-chiprow { --ts-chiprow-fade: var(--ts-bg); flex-shrink: 0; }
+.ts-chiprow__scroll .unity-scroll-view__content-container { flex-direction: row; padding: var(--ts-space-2) 0; }
+.ts-chiprow--over .ts-chiprow__scroll .unity-scroll-view__content-container { padding-right: var(--ts-space-6); }
+.ts-chiprow__wrap { display: none; flex-direction: row; flex-wrap: wrap; padding: var(--ts-space-2) 0; }
+.ts-chiprow--wrap > .ts-chiprow__wrap { display: flex; }
+.ts-chiprow--wrap > .ts-chiprow__scroll { display: none; }
 .ts-chiprow .ts-chip { margin-right: var(--ts-space-2); margin-bottom: var(--ts-space-2); }
+.ts-chiprow__fade { position: absolute; top: 0; right: 0; bottom: 0; width: var(--ts-space-6); display: none; opacity: 1; transition-property: opacity; transition-duration: var(--ts-duration-fade); }
+.ts-chiprow--over > .ts-chiprow__fade { display: flex; }
+.ts-chiprow--end > .ts-chiprow__fade { opacity: 0; }
+.ts-chiprow--fade-off > .ts-chiprow__fade { display: none; }

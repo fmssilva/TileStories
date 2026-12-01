@@ -639,12 +639,12 @@ TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Rules	the theme table's p
 TileStories/Assets/Framework/Services/Runtime/Ui/Components	the component kit: one view per component, one USS per family, tokens only
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Buttons	Button and Icon button, their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Chips	Chip and the chip row, their family USS
-TileStories/Assets/Framework/Services/Runtime/Ui/Components/Controls	the Switch, its family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Controls	the Switch, the Segmented control and the Slider, their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Icons	the UI line icons: their drawings, the path reader, the icon view
-TileStories/Assets/Framework/Services/Runtime/Ui/Components/Lists	the list row, its family USS
-TileStories/Assets/Framework/Services/Runtime/Ui/Components/Messages	system notices, toasts and progress dots, their family USS
-TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces	the Panel, its family USS
-TileStories/Assets/Framework/Services/Runtime/Ui/Components/Talk	the Choice, its family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Lists	the list row, the Tile and the Stamp, their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Messages	notices, toasts, badges, progress (dots, bar, segments, ring), their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces	the Panel, Sheet, Top bar, Dialog and RoughFrame, their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Talk	the Choice and the Bubble, their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Type	the type roles and the tiles loader, their family USS
 TileStories/Assets/Framework/Services/Runtime/Ui/Frames	Playful's 34 hand-drawn 9-slice frames (the Lab's SVGs as PNG, 200 px per unit)
 TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka	Fredoka SemiBold: Playful's display face, its TMP, UITK and halo assets, OFL.txt
@@ -658,3 +658,7 @@ TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Cues	the UI 
 TileStories/Assets/Framework/Services/Editor/Design	the POI Editor's App > 1.2 Design system and 1.3.1 Actions drawers
 TileStories/Assets/Framework/AppShell/Runtime/Haptics	the device's haptics plugin behind IHaptics (Nice Vibrations)
 TileStories/Assets/Plugins/NiceVibrations	Nice Vibrations 4.1.2 (MIT, Lofelt/Meta): scripts, Android and Windows Editor plugins; demos, samples and iOS left out
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Media	the Media frame and TsMaskedImage (its UI Shader Graph), their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Media/TsMaskedImage.shadergraph	UI Shader Graph: a cover-fit picture clipped to the motif, scrim, dim, reveal
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Ui	the kit's runtime materials: TsMaskedImage.mat (TsMaskedImage loads it)
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Ui/TsMaskedImage.mat	the TsMaskedImage base material; each masked picture paints with its own copy

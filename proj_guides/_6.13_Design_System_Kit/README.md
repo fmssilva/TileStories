@@ -58,6 +58,7 @@ Lab where it is decided, else from the plan, with records and EditMode tests, re
 - **The ThemeAsset:** the kinds tints (numbers), shadows (a sprite key + tint: no geometry), gradients (a colour pair); every knob's options (15 knobs, 41 options) and the sun state's three (item 17); a style option's `own` and type (Fredoka); the Reduced option's cut set; `ToTable()`.
 - **ThemeController:** the root classes; `ts-reduce-cut`.
 - **UI Toolkit controls:** the 23 component views + one USS per family, tokens only (`.ts-` classes); the 7 card parts gain the Playful and knob rules; Playful's 34 frames as 9-slice sprites; shadows as tinted 9-slice children; glass = the dense tint.
+  - Status: built (M2.0c) -- segmented, slider, tile, stamp, sheet, top bar, dialog, bubble (TsRoughFrame in Playful), badge, progress bar / segments / ring, media frame, chip row with its edge fade, `TsMaskedImage` (UI Shader Graph, the four motifs); the card parts' Playful rules (block frame, page foot, Next up, nav bar; Locate pin, Open Row and the opener stay on tokens). Not yet: chat-message forms, slider eras / bands / ticks (WallTime's), the stamp's dashed slot (a sprite), Bleed.
 - **UiMotion** (Enter, Exit) over the plans; **MotionService** (M2) for the resolved motion.
 - **`ItemListField`** (PoiEditor, ReorderableList) for `kind: itemList`: §2.
 - **The gallery** `DevTools/ComponentGallery`: 4 roots (Premium/Playful × light/dark) on one panel, every component in its states.

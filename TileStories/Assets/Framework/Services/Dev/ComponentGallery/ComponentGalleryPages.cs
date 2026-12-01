@@ -19,6 +19,11 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.Choose: return Choose();
                 case ComponentGalleryHarness.Page.Consent: return Consent(backdrop);
                 case ComponentGalleryHarness.Page.Settings: return Settings();
+                case ComponentGalleryHarness.Page.Controls: return Controls();
+                case ComponentGalleryHarness.Page.Lists: return Lists(backdrop);
+                case ComponentGalleryHarness.Page.Talk: return Talk(backdrop);
+                case ComponentGalleryHarness.Page.Overlays: return Overlays(backdrop);
+                case ComponentGalleryHarness.Page.Media: return Media(backdrop);
                 default: return Kit();
             }
         }
@@ -118,6 +123,169 @@ namespace TileStories.DevTools
             foreach (var key in UiIcons.All.Keys) icons.Add(new TsIcon(key));
             scroll.Add(Section("Icons", icons));
             return scroll;
+        }
+
+        // A kit page that scrolls (the print grows to its whole height)
+        private static ScrollView Page()
+        {
+            var scroll = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            scroll.AddToClassList("cg-page");
+            return scroll;
+        }
+
+        // A picture area of the page (the backdrop under a part that floats over the camera)
+        private static VisualElement Picture(Texture2D backdrop, string cls = "cg-shot")
+        {
+            var shot = El(cls);
+            var pic = El("cg-pic");
+            if (backdrop != null) pic.style.backgroundImage = backdrop;
+            shot.Add(pic);
+            return shot;
+        }
+
+        // The look's own pick for a selected segment (Premium a raised thumb, Playful the accent fill: the Lab's def per style)
+        private static string SegmentPick(VisualElement under) => under.ClassListContains("ts-style-playful") ? "fill" : "thumb";
+
+        // ----- Controls: the segmented control and the slider -----
+        private static VisualElement Controls()
+        {
+            var page = Page();
+            var three = new TsSegmented(new[] { "Then", "Both", "Now" }, 1);
+            var two = new TsSegmented(new[] { "Light", "Dark" }, 0);
+            var longWords = new TsSegmented(new[] { "Portugu\u00eas (Portugal)", "Phone", "English" }, 0);
+            var list = new TsSegmented(new[] { "Internacionaliza\u00e7\u00e3o", "Phone", "English" }, 0);
+            foreach (var seg in new[] { three, two, longWords, list })
+                seg.RegisterCallback<AttachToPanelEvent>(e => ((TsSegmented)e.target).Selected = SegmentPick(Root((VisualElement)e.target)));
+            var marks = new TsSlider("Your guess", 0.46f, v => "1684");
+            marks.Marks("1500", "1800", 0.64f, "1755");
+            page.Add(Section("Controls",
+                new TsText("Segmented", "title"),
+                new TsText("One of a few \u00b7 tap", "caption"), three,
+                new TsText("Two", "caption"), two,
+                new TsText("Long words: a word wraps at its space", "caption"), longWords,
+                new TsText("A word that does not fit: a list of rows", "caption"), list,
+                new TsText("Slider", "title"),
+                new TsSlider("Then \u21c4 Now", 0.46f),
+                new TsText("With marks (F8)", "caption"), marks,
+                new TsSlider("Its value hidden", 0.3f) { ValueHidden = true }));
+            return page;
+        }
+
+        // The look's root a part sits under (the column ThemeController marked)
+        private static VisualElement Root(VisualElement e)
+        {
+            for (var p = e; p != null; p = p.parent) if (p.ClassListContains(ThemeController.AppClass)) return p;
+            return e;
+        }
+
+        // ----- Lists and messages: tiles, stamps, badges, progress, the chip row -----
+        private static VisualElement Lists(Texture2D backdrop)
+        {
+            var page = Page();
+            var stamps = Row(new TsStamp(true, "church", backdrop, "l"), new TsStamp(false, "church", null, "l"), new TsStamp(true, "tower", backdrop, "s"), new TsStamp(true, "star", null, "s"));
+            var scroll = new TsChipRow();
+            string[] words = { "Story", "Media", "Guides", "Play", "Visit", "History", "Family", "Art", "Who built it?", "Why here?" };
+            for (int i = 0; i < words.Length; i++) scroll.Add(new TsChip(words[i], "filter", i == 0));
+            var fits = new TsChipRow();
+            fits.Add(new TsChip("Story", "filter", true));
+            fits.Add(new TsChip("Media"));
+            var wrap = new TsChipRow(true);
+            foreach (string q in new[] { "Who built it?", "Why here?", "When did it fall?" }) wrap.Add(new TsChip(q, "suggestion"));
+            page.Add(Section("Lists and messages",
+                new TsText("Tile", "title"),
+                new TsTile("Pra\u00e7a do Com\u00e9rcio", "2 min away", backdrop),
+                new TsTile("The twin-tower church", "Lost in 1755", backdrop) { ShowPressed = true },
+                new TsText("Stamp", "title"),
+                new TsText("Collected and not yet; a stamp with no picture shows its glyph", "caption"), stamps,
+                new TsText("Badge and tag", "title"),
+                Row(new TsBadge("Verified"), new TsBadge("3", "dot"), new TsBadge("Draft", "soft"), new TsBadge("Right", "correct"), new TsBadge("Then", "tag"), new TsBadge("3D", "tag") { Glass = true }),
+                new TsText("Progress", "title"),
+                new TsProgress("bar", 0.62f),
+                new TsProgress(2, 4, "2 of 4"),
+                Row(new TsProgress("ring", 0.6f, "tour") { CountWords = "3 of 5" }),
+                new TsText("Chip row", "title"),
+                new TsText("Scrolls: the far edge fades", "caption"), scroll,
+                new TsText("Fits: no fade", "caption"), fits,
+                new TsText("Wraps (F7)", "caption"), wrap));
+            return page;
+        }
+
+        // ----- Talk: the bubble's tails, glass over the camera, the psst bubble, floating -----
+        private static VisualElement Talk(Texture2D backdrop)
+        {
+            var page = Page();
+            var shot = Picture(backdrop);
+            var glass = new TsBubble("Look up: the tower was there.", "down", "glass");
+            glass.Add(new TsChip("Show me", "suggestion"));
+            glass.Add(new TsButton("Fewer like this?", "soft", "s"));
+            glass.AddToClassList("cg-over");
+            shot.Add(glass);
+            var floating = new TsBubble("The palace stood here for 250 years.", "none") { Floating = true };
+            floating.Add(new TsButton("Show me", "main", "s"));
+            page.Add(Section("Talk",
+                new TsText("Bubble", "title"),
+                new TsText("Tails: down, up, left (one size)", "caption"),
+                new TsBubble("Tap a tile to hear its story.", "down"),
+                new TsBubble("The palace stood here for 250 years.", "up"),
+                new TsBubble("Look up: the tower was there.", "left"),
+                new TsText("Glass, over the camera; with actions", "caption"), shot,
+                new TsText("The psst bubble beside a normal one", "caption"),
+                new TsBubble("The palace stood here for 250 years.", "right"),
+                new TsBubble("The king kept his own key to the library.", "right", "solid", "Psst...") { Secret = true },
+                new TsText("Floating, on its own over the page", "caption"), floating));
+            return page;
+        }
+
+        // ----- Overlays: the top bar's three surfaces, the dialog, the sheet -----
+        private static VisualElement Overlays(Texture2D backdrop)
+        {
+            var page = Page();
+            var onPage = El("cg-frame", new TsTopBar("Ribeira Palace"), new TsText("For about 250 years the kings of Portugal lived by the river.", "body"));
+            var band = El("cg-frame", new TsTopBar("Ribeira Palace", "close", "settings", true, "glass"));
+            var overPic = Picture(backdrop, "cg-shot cg-shot--top");
+            overPic.Add(new TsTopBar("", "close", "settings", false, "over-media"));
+            var dialogShot = El("cg-shot cg-shot--tall", new TsText("Behind the dialog", "body"));
+            var dialog = new TsDialog("Stop the tour?", "You can pick it up later from where you left it.");
+            dialog.Action("Stop", "text");
+            dialog.Action("Keep going");
+            dialogShot.Add(dialog);
+            var sheetShot = Picture(backdrop, "cg-shot cg-shot--tall");
+            var sheet = new TsSheet("Ribeira Palace", "Royal \u00b7 lost in 1755");
+            sheet.Add(new TsListRow("Stories", "", "chat") { Trailing = new TsIcon("chev") });
+            sheet.Add(new TsListRow("Tours", "", "tour") { Trailing = new TsIcon("chev") });
+            sheetShot.Add(sheet);
+            page.Add(Section("Overlays",
+                new TsText("Top bar", "title"),
+                new TsText("On a page: large title, back and close", "caption"), onPage,
+                new TsText("A band naming the open point: compact, glass", "caption"), band,
+                new TsText("Over a picture: its buttons only", "caption"), overPic,
+                new TsText("Dialog", "title"), dialogShot,
+                new TsText("Sheet at Half, with its grabber", "caption"), sheetShot));
+            return page;
+        }
+
+        // ----- Media: the media frame and the content motifs -----
+        private static VisualElement Media(Texture2D backdrop)
+        {
+            var page = Page();
+            var arch = new TsMediaFrame(backdrop, "The royal chapel", "arch");
+            arch.AddToClassList("cg-narrow");
+            var motifs = El("cg-motifs");
+            foreach (string m in TsMaskedImage.Motifs)
+                motifs.Add(El("cg-motif", new TsMaskedImage(backdrop, m), new TsText(m, "caption")));
+            var look = new TsMaskedImage(backdrop);
+            look.AddToClassList("cg-motif-look");
+            page.Add(Section("Media",
+                new TsText("Media frame", "title"),
+                new TsText("The app's frame: dim in dark, a caption, a tag", "caption"),
+                new TsMediaFrame(backdrop, "The Ribeira Palace from the river, about 1662. Dirk Stoop") { Tag = "Then" },
+                new TsText("Arch: a use's own shape", "caption"), arch,
+                new TsText("On a medium: its tag and its one control", "caption"),
+                new TsMediaFrame(backdrop) { Tag = "Video \u00b7 0:55", Control = "play" },
+                new TsMediaFrame(backdrop) { Tag = "360\u00b0", Control = "expand" },
+                new TsText("Content motifs (TsMaskedImage): soft, arch, scallop, cartouche", "caption"), motifs,
+                new TsText("The look's own motif, with the hero scrim", "caption"), look));
+            return page;
         }
 
         // ----- Start: the wall's picture under a shade, the app's name, the tiles loader, Start -----

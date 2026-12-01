@@ -16,3 +16,90 @@
 .ts-row__words { font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
 .ts-row__line { font-size: var(--ts-size-caption); color: var(--ts-ink-2); padding: 0; margin: var(--ts-space-1) 0 0 0; white-space: normal; }
 .ts-row__end { margin-left: var(--ts-space-3); flex-shrink: 0; }
+
+/* ----- Tile: a thumb, a name and a line on the surface, the whole tile one button; Playful on the stitched frame ----- */
+.ts-tile {
+    flex-direction: row;
+    align-items: center;
+    margin: 0;
+    padding: var(--ts-space-2);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-hair);
+    border-top-left-radius: var(--ts-radius-l);
+    border-top-right-radius: var(--ts-radius-l);
+    border-bottom-left-radius: var(--ts-radius-l);
+    border-bottom-right-radius: var(--ts-radius-l);
+    background-color: var(--ts-surface);
+    transition-property: scale, translate;
+    transition-duration: var(--ts-duration-fast);
+}
+.ts-tile--glass { background-color: var(--ts-app-glass); border-color: var(--ts-app-glass-edge); }
+.ts-tile__pic {
+    width: var(--ts-thumb-size);
+    height: var(--ts-thumb-size);
+    flex-shrink: 0;
+    margin-right: var(--ts-space-3);
+    border-top-left-radius: var(--ts-radius-m);
+    border-top-right-radius: var(--ts-radius-m);
+    border-bottom-left-radius: var(--ts-radius-m);
+    border-bottom-right-radius: var(--ts-radius-m);
+    background-color: var(--ts-surface-2);
+    -unity-background-scale-mode: scale-and-crop;
+}
+.ts-tile__text { flex-grow: 1; flex-shrink: 1; }
+.ts-tile__name { font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; -unity-text-align: upper-left; }
+.ts-tile__line { font-size: var(--ts-size-caption); color: var(--ts-ink-2); padding: 0; margin: var(--ts-space-1) 0 0 0; white-space: normal; -unity-text-align: upper-left; }
+.ts-tile__line--none { display: none; }
+.ts-tile:active, .ts-tile.ts--pressed { scale: 0.98 0.98; }
+.ts-motion-reduced .ts-tile:active, .ts-motion-reduced .ts-tile.ts--pressed { scale: 1 1; }
+.ts-style-playful .ts-tile { border-width: 0; background-color: var(--ts-clear); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.ts-style-playful .ts-tile > .ts-frame { display: flex; }
+.ts-style-playful.ts-mode-light .ts-tile > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/stitch-up.png#stitch-up"); }
+.ts-style-playful.ts-mode-dark .ts-tile > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/stitch-up-d.png#stitch-up-d"); }
+.ts-style-playful.ts-mode-light .ts-tile:active > .ts-frame, .ts-style-playful.ts-mode-light .ts-tile.ts--pressed > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/stitch.png#stitch"); }
+.ts-style-playful.ts-mode-dark .ts-tile:active > .ts-frame, .ts-style-playful.ts-mode-dark .ts-tile.ts--pressed > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/stitch-d.png#stitch-d"); }
+.ts-style-playful .ts-tile:active, .ts-style-playful .ts-tile.ts--pressed { scale: 1 1; translate: var(--ts-outline-width) var(--ts-outline-width); }
+.ts-style-playful .ts-tile__pic { margin: var(--ts-space-2) var(--ts-space-3) var(--ts-space-2) var(--ts-space-2); }
+
+/* ----- Stamp: a square tile of the wall; collected the accent frame and the seal, not yet the slot and its symbol ----- */
+.ts-stamp {
+    --ts-stamp-tilt: 0;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-width: var(--ts-outline-width);
+    border-color: var(--ts-hair);
+    border-top-left-radius: var(--ts-radius-m);
+    border-top-right-radius: var(--ts-radius-m);
+    border-bottom-left-radius: var(--ts-radius-m);
+    border-bottom-right-radius: var(--ts-radius-m);
+    background-color: var(--ts-surface-2);
+    -unity-background-scale-mode: scale-and-crop;
+}
+.ts-stamp--m { width: 100%; }
+.ts-stamp__glyph { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-ink-3); }
+.ts-stamp--l > .ts-stamp__glyph { width: var(--ts-audio-glyph); height: var(--ts-audio-glyph); }
+.ts-stamp__glyph--hidden { display: none; }
+.ts-stamp--got { border-color: var(--ts-accent); }
+.ts-stamp--got > .ts-stamp__glyph { color: var(--ts-accent); }
+.ts-stamp__seal {
+    display: none;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    translate: 25% 25%;
+    padding: var(--ts-space-1);
+    border-width: var(--ts-outline-width);
+    border-color: var(--ts-sheet-open);
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
+    background-color: var(--ts-accent);
+}
+.ts-stamp__seal > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-on-accent); }
+.ts-stamp--s > .ts-stamp__seal { padding: var(--ts-chosen-border); }
+.ts-stamp--got > .ts-stamp__seal { display: flex; }
+.ts-stamp--seal-frame > .ts-stamp__seal { display: none; }
+.ts-style-playful .ts-stamp--got { --ts-stamp-tilt: var(--ts-tilt-badge); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); }
+.ts-style-premium .ts-stamp--got { border-width: var(--ts-chosen-border); }

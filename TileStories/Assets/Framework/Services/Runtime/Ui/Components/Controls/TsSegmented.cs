@@ -1,0 +1,96 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine.UIElements;
+
+namespace TileStories.Services
+{
+    // The Segmented control: two to five exclusive segments, the chosen one marked.
+    // The Segmented control (the Lab's components/controls.js "segmented"): 2-5 segments in a 40 pt track, the chosen one bold on a
+    // raised thumb (Selected: Raised thumb, Premium's) or on the accent with a check (Accent fill, Playful's own); a group whose words do
+    // not fit is drawn as a list of rows with the check (ts-seg--list, call 25 G22). Plain Buttons, not Unity's ToggleButtonGroup: its
+    // own segment borders would outrank the kit's one-class rules. Controls.uss draws it; Playful's track is the input frame.
+    [UxmlElement]
+    public partial class TsSegmented : VisualElement
+    {
+        public const string Block = "ts-seg";
+        public static readonly string[] Selections = { "thumb", "fill" };
+
+        private readonly List<Button> _items = new();
+        private int _chosen;
+        private string _selected = "thumb";
+
+        // Raised when the visitor picks a segment (its index)
+        public event Action<int> Picked;
+
+        public TsSegmented() : this(new[] { "One", "Two" }) { }
+
+        public TsSegmented(IReadOnlyList<string> words, int chosen = 0, string selected = "thumb")
+        {
+            AddToClassList(Block);
+            TsParts.AddFrameAndRing(this);
+            for (int i = 0; i < words.Count; i++) AddSegment(words[i]);
+            Selected = selected;
+            Choose(chosen);
+            RegisterCallback<GeometryChangedEvent>(_ => Fit());
+        }
+
+        public int Chosen => _chosen;
+        public IReadOnlyList<Button> Items => _items;
+
+        // How the chosen segment shows it: a raised thumb or the accent fill (a look's own pick)
+        [UxmlAttribute]
+        public string Selected
+        {
+            get => _selected;
+            set
+            {
+                _selected = Array.IndexOf(Selections, value) >= 0 ? value : "thumb";
+                TsParts.Option(this, Block, "selected", Selections, _selected);
+            }
+        }
+
+        // Whether the group is drawn as a list of rows (a word did not fit its segment)
+        public bool IsList => ClassListContains(Block + "--list");
+
+        // Mark segment `index` chosen (no event: the host's own set)
+        public void Choose(int index)
+        {
+            if (_items.Count == 0) return;
+            _chosen = Math.Max(0, Math.Min(_items.Count - 1, index));
+            for (int i = 0; i < _items.Count; i++) _items[i].EnableInClassList(Block + "__item--on", i == _chosen);
+        }
+
+        private void AddSegment(string words)
+        {
+            int index = _items.Count;
+            var item = new Button(() => { Choose(index); Picked?.Invoke(index); }) { name = "segment-" + index };
+            item.RemoveFromClassList(Button.ussClassName);
+            item.AddToClassList(Block + "__item");
+            item.Add(new TsIcon("check") { name = "check" });
+            var label = new Label(words) { name = "words", pickingMode = PickingMode.Ignore };
+            label.AddToClassList(Block + "__words");
+            item.Add(label);
+            _items.Add(item);
+            Add(item);
+        }
+
+        // A segment's words wrap only at a space; one word wider than its segment turns the group into a list of rows (measured on the
+        // panel only, 20 S1)
+        private void Fit()
+        {
+            if (panel == null || IsList) return;
+            foreach (var item in _items)
+            {
+                var label = item.Q<Label>("words");
+                if (label == null || label.contentRect.width <= 0f) continue;
+                foreach (string word in label.text.Split(' '))
+                {
+                    float need = label.MeasureTextSize(word, 0, MeasureMode.Undefined, 0, MeasureMode.Undefined).x;
+                    if (need <= label.contentRect.width + 1f) continue;
+                    AddToClassList(Block + "--list");
+                    return;
+                }
+            }
+        }
+    }
+}

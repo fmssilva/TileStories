@@ -1,0 +1,39 @@
+/* Media: the Media frame and the masked picture, on the theme's tokens.
+   Media (the Lab's components/media.css and shapes.js): TsMediaFrame -- the letterbox ground, the picture (TsMaskedImage) on the medium
+   radius or the arch, the dark mode's dim, its tag, its one control, its caption -- and TsMaskedImage's tokens: the look's motif (the
+   root's ts-motif-<option>), the arch's rise, the radius, the scrim and the dim. Playful's frame: the sticker outline on its lip. */
+
+.ts-masked {
+    --ts-masked-motif: 0;
+    --ts-masked-rise: var(--ts-arch-rise);
+    --ts-masked-scrim: var(--ts-clear);
+    --ts-masked-scrim-start: var(--ts-scrim-start);
+    --ts-masked-dim: var(--ts-clear);
+    background-color: var(--ts-video-letterbox);
+}
+.ts-motif-arch .ts-masked { --ts-masked-motif: 1; }
+.ts-motif-scallop .ts-masked { --ts-masked-motif: 2; }
+.ts-motif-cartouche .ts-masked { --ts-masked-motif: 3; }
+.ts-masked--scrim { --ts-masked-scrim: var(--ts-scrim-hero); }
+
+.ts-media { width: 100%; }
+.ts-media__frame {
+    height: var(--ts-media-height);
+    overflow: hidden;
+    border-top-left-radius: var(--ts-radius-m);
+    border-top-right-radius: var(--ts-radius-m);
+    border-bottom-left-radius: var(--ts-radius-m);
+    border-bottom-right-radius: var(--ts-radius-m);
+    background-color: var(--ts-video-letterbox);
+}
+.ts-media--shape-arch > .ts-media__frame { border-top-left-radius: 0; border-top-right-radius: 0; background-color: var(--ts-clear); }
+.ts-media__picture { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --ts-masked-dim: var(--ts-picture-dim); }
+.ts-media--dim-off .ts-media__picture { --ts-masked-dim: var(--ts-clear); }
+.ts-media__tag { position: absolute; left: var(--ts-space-3); top: var(--ts-space-3); }
+.ts-media__ctl { position: absolute; }
+.ts-media__ctl--play { left: 50%; top: 50%; translate: -50% -50%; }
+.ts-media__ctl--expand { right: var(--ts-space-1); bottom: var(--ts-space-1); }
+.ts-media__caption { margin: var(--ts-space-2) 0 0 0; padding: 0; font-size: var(--ts-size-caption); color: var(--ts-ink-2); white-space: normal; }
+.ts-media__caption--none { display: none; }
+/* Playful: the sticker outline over the picture, on its hard shadow */
+.ts-style-playful .ts-media__frame { border-width: var(--ts-outline-width); border-bottom-width: var(--ts-lip-s); border-color: var(--ts-outline); border-bottom-color: var(--ts-shadow-hard); }

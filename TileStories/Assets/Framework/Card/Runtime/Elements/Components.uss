@@ -812,3 +812,8 @@
 .ts-page-foot__column--end .ts-page-foot__name {
     -unity-text-align: middle-right;
 }
+
+/* Playful (M2.0, the Lab's components/card.css): the page foot's cards on the second button frame (btn2-up per mode) */
+.ts-style-playful .ts-page-foot__card { border-width: 0; border-radius: 0; background-color: var(--ts-clear); }
+.ts-style-playful.ts-mode-light .ts-page-foot__card { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/btn2-up.png#btn2-up"); }
+.ts-style-playful.ts-mode-dark .ts-page-foot__card { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/btn2-up-d.png#btn2-up-d"); }

@@ -46,3 +46,92 @@
 }
 .ts-dots__dot--done { background-color: var(--ts-accent); }
 .ts-dots__dot--now { width: var(--ts-space-4); background-color: var(--ts-accent); }
+
+/* ----- Badge and tag: accent, soft, correct (answers only, its check), a count dot, a tag on a picture ----- */
+.ts-badge {
+    flex-direction: row;
+    align-items: center;
+    align-self: flex-start;
+    padding: var(--ts-space-1) var(--ts-space-2);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-accent);
+    border-top-left-radius: var(--ts-chip-radius);
+    border-top-right-radius: var(--ts-chip-radius);
+    border-bottom-left-radius: var(--ts-chip-radius);
+    border-bottom-right-radius: var(--ts-chip-radius);
+    background-color: var(--ts-result-fill);
+}
+.ts-badge__words { font-size: var(--ts-size-eyebrow); -unity-font-style: bold; color: var(--ts-accent-text); padding: 0; margin: 0; white-space: nowrap; }
+.ts-badge__check { display: none; width: var(--ts-space-3); height: var(--ts-space-3); margin-right: var(--ts-space-1); color: var(--ts-correct); }
+.ts-badge--soft { background-color: var(--ts-surface-2); border-width: 0; }
+.ts-badge--soft > .ts-badge__words { color: var(--ts-ink); }
+.ts-badge--correct { background-color: var(--ts-correct-fill); border-color: var(--ts-correct); }
+.ts-badge--correct > .ts-badge__words { color: var(--ts-ink); }
+.ts-badge--correct > .ts-badge__check { display: flex; }
+.ts-badge--dot { justify-content: center; min-width: var(--ts-space-5); height: var(--ts-space-5); padding: 0 var(--ts-space-1); border-width: 0; background-color: var(--ts-notify); }
+.ts-badge--dot > .ts-badge__words { color: var(--ts-on-notify); }
+.ts-badge--tag { border-width: 0; border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); background-color: var(--ts-tag); }
+.ts-badge--tag > .ts-badge__words { color: var(--ts-ink); }
+.ts-badge--tag.ts-badge--glass { background-color: var(--ts-chrome-glass-hero); }
+.ts-badge--tag.ts-badge--glass > .ts-badge__words { color: var(--ts-on-scrim); }
+/* Playful: a badge sits on its hard shadow (a lip: no box-shadow in USS) */
+.ts-style-playful .ts-badge--accent, .ts-style-playful .ts-badge--soft, .ts-style-playful .ts-badge--correct { border-width: var(--ts-line-width); border-bottom-width: var(--ts-lip-s); border-color: var(--ts-outline); border-bottom-color: var(--ts-shadow-hard); }
+
+/* ----- Progress: a bar, segments or a ring round an icon; the count in words ----- */
+.ts-progress { flex-direction: row; align-items: center; width: 100%; }
+.ts-progress--ring { width: auto; }
+.ts-progress__track {
+    flex-grow: 1;
+    height: var(--ts-progress-height);
+    overflow: hidden;
+    border-top-left-radius: var(--ts-radius-s);
+    border-top-right-radius: var(--ts-radius-s);
+    border-bottom-left-radius: var(--ts-radius-s);
+    border-bottom-right-radius: var(--ts-radius-s);
+    background-color: var(--ts-progress-track);
+}
+.ts-progress__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-top-left-radius: var(--ts-radius-s);
+    border-top-right-radius: var(--ts-radius-s);
+    border-bottom-left-radius: var(--ts-radius-s);
+    border-bottom-right-radius: var(--ts-radius-s);
+    background-color: var(--ts-accent);
+    transition-property: width;
+    transition-duration: var(--ts-duration);
+    transition-timing-function: var(--ts-ease);
+}
+.ts-progress__segs { flex-grow: 1; flex-direction: row; }
+.ts-progress__seg {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: var(--ts-segment-height);
+    margin-right: var(--ts-space-1);
+    border-top-left-radius: var(--ts-radius-s);
+    border-top-right-radius: var(--ts-radius-s);
+    border-bottom-left-radius: var(--ts-radius-s);
+    border-bottom-right-radius: var(--ts-radius-s);
+    background-color: var(--ts-hair);
+}
+.ts-progress__seg--read { background-color: var(--ts-accent); }
+.ts-progress__seg--on { background-color: var(--ts-ink-2); }
+.ts-progress__ring {
+    align-items: center;
+    justify-content: center;
+    width: var(--ts-icon-button-l);
+    height: var(--ts-icon-button-l);
+    border-width: var(--ts-segment-height);
+    border-color: var(--ts-hair);
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
+    color: var(--ts-accent);
+}
+.ts-progress__ring > .ts-icon { width: var(--ts-audio-glyph); height: var(--ts-audio-glyph); color: var(--ts-accent-text); }
+.ts-progress__count { flex-shrink: 0; margin-left: var(--ts-space-3); font-size: var(--ts-size-caption); -unity-font-style: bold; color: var(--ts-ink-2); padding: 0; }
+.ts-progress__count--none { display: none; }
+.ts-motion-reduced .ts-progress__fill { transition-duration: 0s; }

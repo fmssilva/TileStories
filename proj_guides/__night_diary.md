@@ -433,3 +433,10 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - Memory: rule now ≥ 1.5 GB available; import workers 1 desired / 0 standby (+2 GB).
 - Decided: 4.1 Default Mode → reference row, field to app/design.json in M2; scope bar in M2; ItemListField on the first list; `--ts-phone-max-width` 560 with the entry frame.
 - Hand-off → M2.0c (`_6.13_Design_System_Kit/ROUND_M2.0c.md`): 12 views, 7 card parts on Playful, families test, TsMaskedImage, Playful weight, prints.
+
+## 2026-12-01 · Unity M2.0c · Sistema de design — últimos componentes
+- Built: TsSegmented, TsSlider, TsTile, TsStamp, TsBadge, TsProgress (bar, segments, ring), TsSheet, TsTopBar, TsDialog, TsBubble (Playful on TsRoughFrame, tail any side), TsMediaFrame, TsChipRow (fade only on overflow); `TsMaskedImage` UI Shader Graph + material (motif IoU vs Lab ≥ 0.996); Playful card parts; three-label-families test (PlayMode); whole-page prints (Choose/Settings landscape no crop); 1.2.5 " · ".
+- Playful weight: Unity stem = Fredoka outline within 2 %, no change; the Lab side → L2c item 10.
+- Tests: worker CardSmoke 20 + 2 quarantined; Architect rerun EditMode 21/21 (DesignSystemEditorTab, LookKitRules, UiKitGuard, ThemeParity), PlayMode ComponentKitViewTests 11/11.
+- Decided: families test stays PlayMode; middle dot allowed in labels (`20` §4); card MediaFrame → kit in the card restyle; block card radius in M3.
+- Next: T1 · Limpeza dos testes; FULL at night.

@@ -281,12 +281,15 @@ namespace TileStories.Editor
         }
 
         // "rise 12 px . 0.36 s . ease out cubic; Calm the same; Reduced a 0.2 s fade (or a cut)"
+        // Between a preset's values: the middle dot (the Editor font has it)
+        internal const string ValueGap = " \u00b7 ";
+
         internal static string PresetLine(EnterExitPreset p, System.Func<string, string> read)
         {
             string move = p.Move == PresetMove.None ? "opacity only"
                 : p.Move == PresetMove.Scale ? "grows from " + p.FromScale.ToString("0.##", CultureInfo.InvariantCulture) + (p.AtAnchor ? " at its anchor" : "")
                 : p.Move.ToString().ToLowerInvariant() + (p.DistanceToken != "" ? " " + read(p.DistanceToken) : "");
-            return move + " . " + read(p.DurationToken) + " s . " + read(p.EaseToken) + (p.StaggerToken != "" ? " . a row staggered by " + read(p.StaggerToken) + " s" : "")
+            return move + ValueGap + read(p.DurationToken) + " s" + ValueGap + read(p.EaseToken) + (p.StaggerToken != "" ? ValueGap + "a row staggered by " + read(p.StaggerToken) + " s" : "")
                 + "; Calm the same; Reduced a " + read(EnterExitPresetRule.FadeDuration) + " s fade (or a cut)";
         }
 

@@ -18,13 +18,19 @@ namespace TileStories.LookKit
         }
     }
 
-    // A Fade's options (the Look Kit's first effect, _3.3 fourth round): its stops, top to bottom. Two stops at one offset make a hard edge
-    // (the colour changes there); above the first stop and below the last the end colours hold
+    // A Fade's options (the Look Kit's first effect, _3.3 fourth round): its stops, top to bottom (Across: left to right, a stop's Offset
+    // then counts from the element's left). Two stops at one offset make a hard edge (the colour changes there); before the first stop and
+    // past the last the end colours hold
     public sealed class FadeOptions
     {
         public readonly IReadOnlyList<FadeStop> Stops;
+        public readonly bool Across;
 
-        public FadeOptions(IReadOnlyList<FadeStop> stops) => Stops = stops ?? new List<FadeStop>();
+        public FadeOptions(IReadOnlyList<FadeStop> stops, bool across = false)
+        {
+            Stops = stops ?? new List<FadeStop>();
+            Across = across;
+        }
 
         // A plain ramp: clear above `start`, `colour` at `start`, fading linearly to clear over `length`
         public static FadeOptions Ramp(Color colour, float start, float length)
@@ -106,7 +112,8 @@ namespace TileStories.LookKit
             var stops = _options?.Stops;
             var box = target.contentRect;
             if (stops == null || stops.Count == 0 || box.width <= 0f || box.height <= 0f) return;
-            var cuts = FadeRule.Cuts(stops, box.height);
+            bool across = _options.Across;
+            var cuts = FadeRule.Cuts(stops, across ? box.width : box.height);
             int bands = cuts.Count - 1;
             if (bands <= 0) return;
             var mesh = mgc.Allocate(bands * 4, bands * 6);
@@ -114,11 +121,21 @@ namespace TileStories.LookKit
             {
                 float top = cuts[i], foot = cuts[i + 1];
                 Color32 upper = FadeRule.ColourAt(stops, top, below: true), lower = FadeRule.ColourAt(stops, foot, below: false);
-                // - clockwise on the panel (y grows down): top-left, top-right, foot-right, foot-left
-                mesh.SetNextVertex(new Vertex { position = new Vector3(box.xMin, box.yMin + top, Vertex.nearZ), tint = upper });
-                mesh.SetNextVertex(new Vertex { position = new Vector3(box.xMax, box.yMin + top, Vertex.nearZ), tint = upper });
-                mesh.SetNextVertex(new Vertex { position = new Vector3(box.xMax, box.yMin + foot, Vertex.nearZ), tint = lower });
-                mesh.SetNextVertex(new Vertex { position = new Vector3(box.xMin, box.yMin + foot, Vertex.nearZ), tint = lower });
+                // - clockwise on the panel (y grows down): top-left, top-right, foot-right, foot-left; across, the band's start is its left
+                if (across)
+                {
+                    mesh.SetNextVertex(new Vertex { position = new Vector3(box.xMin + top, box.yMin, Vertex.nearZ), tint = upper });
+                    mesh.SetNextVertex(new Vertex { position = new Vector3(box.xMin + foot, box.yMin, Vertex.nearZ), tint = lower });
+                    mesh.SetNextVertex(new Vertex { position = new Vector3(box.xMin + foot, box.yMax, Vertex.nearZ), tint = lower });
+                    mesh.SetNextVertex(new Vertex { position = new Vector3(box.xMin + top, box.yMax, Vertex.nearZ), tint = upper });
+                }
+                else
+                {
+                    mesh.SetNextVertex(new Vertex { position = new Vector3(box.xMin, box.yMin + top, Vertex.nearZ), tint = upper });
+                    mesh.SetNextVertex(new Vertex { position = new Vector3(box.xMax, box.yMin + top, Vertex.nearZ), tint = upper });
+                    mesh.SetNextVertex(new Vertex { position = new Vector3(box.xMax, box.yMin + foot, Vertex.nearZ), tint = lower });
+                    mesh.SetNextVertex(new Vertex { position = new Vector3(box.xMin, box.yMin + foot, Vertex.nearZ), tint = lower });
+                }
                 ushort v = (ushort)(i * 4);
                 mesh.SetNextIndex(v);
                 mesh.SetNextIndex((ushort)(v + 1));

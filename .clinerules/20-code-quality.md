@@ -22,7 +22,7 @@ Shared (worker writes by it, Architect reviews by it).
 - Inline: the why, casual, coder to coder. No narration, no history.
 
 ## 4. Text, logs, asserts
-- **ASCII only:** code, comments, logs, Editor labels/help, file names (`[ok]`, `->`). No emoji.
+- **ASCII only:** code, comments, logs, Editor labels/help, file names (`[ok]`, `->`). No emoji. Exception: a label may show " \u00b7 " (middle dot) written as the escape in source.
 - **Visitor text:** real language with accents, UTF-8 data/string tables, never C# literals, never logged verbatim.
 - **Logs:** minimal, one line, system prefix (`[Tracking] localized in 2.3s`). Remove traces once verified.
 - **Per-item / per-frame detail:** `DevLog.Detail(LogDomain.X, ...)`, off by default; never `Debug.Log` or a `_debug` box. Costly message → `if (DevLog.IsOn(...))`. New `LogDomain` only when needed. Stack Trace for Log = None.

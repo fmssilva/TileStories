@@ -7,7 +7,7 @@
 .cg-col { flex-grow: 1; flex-basis: 0; background-color: var(--ts-bg); overflow: hidden; }
 .cg-col--full { flex-basis: auto; }
 .cg-page { flex-grow: 1; }
-.cg-page .unity-scroll-view__content-container { padding: var(--ts-space-4); }
+.cg-page > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container { padding: var(--ts-space-4); }
 .cg-section { margin-bottom: var(--ts-space-5); padding-bottom: var(--ts-space-4); border-bottom-width: var(--ts-line-width); border-bottom-color: var(--ts-hair); }
 .cg-section > * { margin-bottom: var(--ts-space-3); }
 .cg-line { flex-direction: row; flex-wrap: wrap; align-items: flex-end; }
@@ -38,6 +38,19 @@
 .cg-start__in .ts-type { color: var(--ts-on-scrim); }
 .cg-start__in .ts-type--eyebrow, .cg-start__in .ts-type--caption { color: var(--ts-on-scrim-2); }
 .cg-dock { padding: var(--ts-space-3); }
+.cg-shot { height: var(--ts-media-height); overflow: hidden; border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); justify-content: flex-end; padding: var(--ts-space-3); }
+.cg-shot--tall { height: var(--ts-drawer-max-width); justify-content: center; background-color: var(--ts-surface-2); }
+.cg-over { align-self: flex-start; }
+.cg-shot--top { justify-content: flex-start; padding: 0; }
+.cg-frame { background-color: var(--ts-bg); border-width: var(--ts-line-width); border-color: var(--ts-hair); overflow: hidden; padding-bottom: var(--ts-space-3); }
+.cg-frame > .ts-type { padding: 0 var(--ts-space-4); }
+.cg-narrow { width: 60%; }
+.cg-narrow > .ts-media__frame { height: var(--ts-drawer-max-width); }
+.cg-motifs { flex-direction: row; justify-content: space-between; }
+.cg-motif { width: 23%; align-items: center; }
+.cg-motif > .ts-masked { width: 100%; height: var(--ts-media-height); }
+.cg-motif-look { height: var(--ts-media-height); }
+.cg-motif-look { --ts-masked-scrim: var(--ts-scrim-hero); }
 .cg-consent > * { margin-bottom: var(--ts-space-2); }
 .cg-bullet { flex-direction: row; }
 .cg-bullet > .ts-type { flex-shrink: 1; margin-right: var(--ts-space-2); }

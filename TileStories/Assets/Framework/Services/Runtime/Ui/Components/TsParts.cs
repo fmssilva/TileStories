@@ -20,6 +20,12 @@ namespace TileStories.Services
             if (!string.IsNullOrEmpty(value)) root.AddToClassList(block + "--" + value);
         }
 
+        // Set `root`'s one class of a named option (block--option-value, the Lab's compCls for an option: ts-seg--selected-fill)
+        public static void Option(VisualElement root, string block, string option, string[] values, string value)
+        {
+            foreach (string v in values) root.EnableInClassList(block + "--" + option + "-" + v, v == value);
+        }
+
         // Playful's frame and the focus ring: two non-picking children behind the part's content
         public static void AddFrameAndRing(VisualElement root)
         {

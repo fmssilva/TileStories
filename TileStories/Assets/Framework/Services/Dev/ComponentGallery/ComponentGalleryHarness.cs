@@ -10,12 +10,13 @@ namespace TileStories.DevTools
     // The ComponentGallery's harness: a kit page or entry screen in four looks, printed.
     // The ComponentGallery's harness (Phase A, no AR): one page of the component kit or one entry screen, in the four looks side by
     // side (Premium / Playful x light / dark) or in one look full screen. Prints: Capture renders the panel into a texture of each
-    // format (no Game view, no focus) and writes the PNGs under TestEvidence/DesignSystem. Dev only (DevTools), never in a build.
+    // format (no Game view, no focus) and writes the PNGs under TestEvidence/DesignSystem; a page that scrolls is printed whole (the
+    // texture grows to its content at the format's scale), so a landscape phone shows every part. Dev only (DevTools), never a build.
     [ExecuteAlways]
     [RequireComponent(typeof(UIDocument))]
     public sealed class ComponentGalleryHarness : MonoBehaviour
     {
-        public enum Page { Kit, Start, Hello, Choose, Consent, Settings }
+        public enum Page { Kit, Start, Hello, Choose, Consent, Settings, Controls, Lists, Talk, Overlays, Media }
 
         public static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
@@ -100,7 +101,27 @@ namespace TileStories.DevTools
                         Build();
                         for (int f = 0; f < 4; f++) yield return null;
                         string file = Path.Combine(folder, page.ToString().ToLowerInvariant() + "_" + Looks[i].style + "_" + Looks[i].mode + "_" + fname + ".png");
-                        Save(rt, file);
+                        float whole = WholeHeight(doc.rootVisualElement);
+                        if (whole <= doc.rootVisualElement.layout.height + 1f) Save(rt, file);
+                        else
+                        {
+                            // - the page scrolls: print it whole, at the scale the format drew it
+                            float scale = rt.width / doc.rootVisualElement.layout.width;
+                            var tall = new RenderTexture(rt.width, Mathf.CeilToInt(whole * scale), 24, RenderTextureFormat.ARGB32);
+                            var mode = settings.scaleMode;
+                            float was = settings.scale;
+                            settings.scaleMode = PanelScaleMode.ConstantPixelSize;
+                            settings.scale = scale;
+                            settings.targetTexture = tall;
+                            Build();
+                            for (int f = 0; f < 4; f++) yield return null;
+                            Save(tall, file);
+                            settings.scaleMode = mode;
+                            settings.scale = was;
+                            settings.targetTexture = rt;
+                            tall.Release();
+                            Destroy(tall);
+                        }
                         written.Append(Path.GetFileName(file)).Append(' ');
                     }
                     doc.panelSettings = shared;
@@ -116,6 +137,15 @@ namespace TileStories.DevTools
                 Build();
             }
             done?.Invoke(written.ToString());
+        }
+
+        // The height the page needs to show whole: the panel's, grown by what its scroll view hides
+        private static float WholeHeight(VisualElement root)
+        {
+            var scroll = root.Q<ScrollView>();
+            if (scroll == null) return root.layout.height;
+            float hidden = scroll.contentContainer.layout.height - scroll.contentViewport.layout.height;
+            return root.layout.height + Mathf.Max(0f, hidden);
         }
 
         private static void Save(RenderTexture rt, string file)

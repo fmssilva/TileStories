@@ -25,3 +25,80 @@
 .ts-style-playful.ts-mode-dark .ts-panel > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up-d.png#panel-up-d"); }
 .ts-style-playful .ts-panel--nested > .ts-frame { display: none; }
 .ts-style-playful .ts-panel--nested { background-color: var(--ts-surface-2); }
+
+/* ----- Sheet and grabber: the card's ground with the top corners at its host's foot; Peek, Half, Full (the scrim behind) ----- */
+.ts-sheet__layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ts-sheet__dim { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-scrim); display: none; }
+.ts-sheet__dim--on { display: flex; }
+.ts-sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0 var(--ts-space-4) var(--ts-space-4) var(--ts-space-4);
+    border-top-width: var(--ts-line-width);
+    border-color: var(--ts-hair);
+    border-top-left-radius: var(--ts-radius-xl);
+    border-top-right-radius: var(--ts-radius-xl);
+    background-color: var(--ts-sheet-open);
+    overflow: hidden;
+    transition-property: height, top;
+    transition-duration: var(--ts-duration-slow);
+    transition-timing-function: var(--ts-ease);
+}
+.ts-sheet--half { height: 50%; }
+.ts-sheet--full { top: var(--ts-touch-target); }
+.ts-sheet--peek > .ts-sheet__body { display: none; }
+.ts-sheet--grabber-off { padding-top: var(--ts-space-4); }
+.ts-sheet--grabber-off > .ts-sheet__grab { display: none; }
+.ts-sheet__grab { align-self: center; align-items: center; justify-content: center; height: var(--ts-handle-height); width: var(--ts-touch-target); margin: 0; padding: 0; border-width: 0; background-color: var(--ts-clear); }
+.ts-sheet__grab-bar { width: var(--ts-grabber-width); height: var(--ts-grabber-height); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); background-color: var(--ts-line); }
+.ts-sheet__head { flex-direction: row; align-items: center; justify-content: space-between; padding-bottom: var(--ts-space-2); }
+.ts-sheet__words { flex-grow: 1; flex-shrink: 1; }
+.ts-sheet__title { font-size: var(--ts-size-heading); -unity-font-style: bold; color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
+.ts-sheet__line { font-size: var(--ts-size-caption); color: var(--ts-ink-2); padding: 0; margin: var(--ts-space-1) 0 0 0; white-space: normal; }
+.ts-sheet__body { flex-grow: 1; }
+.ts-motion-reduced .ts-sheet { transition-duration: 0s; }
+/* Playful: the sheet's top edge and sides in the frame's line */
+.ts-style-playful .ts-sheet { border-top-width: 0; }
+.ts-style-playful .ts-sheet > .ts-frame { display: flex; }
+.ts-style-playful.ts-mode-light .ts-sheet > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/sheet.png#sheet"); }
+.ts-style-playful.ts-mode-dark .ts-sheet > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/sheet-d.png#sheet-d"); }
+
+/* ----- Top bar: a round button at each end, the title in the bar (compact) or large under it; fade, glass band or over a picture ----- */
+.ts-topbar { --ts-topbar-fade: var(--ts-top-fade); padding: 0 var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); }
+.ts-topbar__fade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ts-topbar--glass { background-color: var(--ts-chrome-band); border-bottom-width: var(--ts-line-width); border-color: var(--ts-hair); }
+.ts-topbar--glass > .ts-topbar__fade, .ts-topbar--over-media > .ts-topbar__fade { display: none; }
+.ts-topbar--over-media { padding: 0; }
+.ts-topbar__bar { flex-direction: row; align-items: center; justify-content: space-between; min-height: var(--ts-touch-target); }
+.ts-topbar__gap { width: var(--ts-touch-target); flex-shrink: 0; }
+.ts-topbar__mid { flex-grow: 1; flex-shrink: 1; -unity-text-align: middle-center; font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-ink); padding: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ts-topbar__title { padding: 0 var(--ts-space-2); margin: 0; }
+.ts-topbar__title--none { display: none; }
+
+/* ----- Dialog: the scrim, then its panel centred: title, words, one or two buttons (side by side, or stacked) ----- */
+.ts-dialog__scrim { position: absolute; left: 0; top: 0; right: 0; bottom: 0; align-items: center; justify-content: center; padding: var(--ts-space-4); background-color: var(--ts-scrim); }
+.ts-dialog {
+    width: 100%;
+    max-width: var(--ts-drawer-max-width);
+    padding: var(--ts-space-5);
+    border-width: var(--ts-outline-width);
+    border-color: var(--ts-outline);
+    border-top-left-radius: var(--ts-radius-xl);
+    border-top-right-radius: var(--ts-radius-xl);
+    border-bottom-left-radius: var(--ts-radius-xl);
+    border-bottom-right-radius: var(--ts-radius-xl);
+    background-color: var(--ts-panel);
+}
+.ts-dialog > * { margin-bottom: var(--ts-space-3); }
+.ts-dialog__title { font-size: var(--ts-size-heading); -unity-font-style: bold; color: var(--ts-ink); padding: 0; white-space: normal; }
+.ts-dialog__body { font-size: var(--ts-size-body); color: var(--ts-ink-2); padding: 0; white-space: normal; }
+.ts-dialog__actions { flex-direction: row; justify-content: flex-end; margin-top: var(--ts-space-2); margin-bottom: 0; }
+.ts-dialog__actions > .ts-btn { margin-left: var(--ts-space-3); }
+.ts-dialog--stacked .ts-dialog__actions { flex-direction: column-reverse; }
+.ts-dialog--stacked .ts-dialog__actions > .ts-btn { margin-left: 0; margin-top: var(--ts-space-3); }
+.ts-style-playful .ts-dialog { border-width: 0; background-color: var(--ts-clear); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.ts-style-playful .ts-dialog > .ts-frame { display: flex; }
+.ts-style-playful.ts-mode-light .ts-dialog > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up.png#panel-up"); }
+.ts-style-playful.ts-mode-dark .ts-dialog > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up-d.png#panel-up-d"); }
