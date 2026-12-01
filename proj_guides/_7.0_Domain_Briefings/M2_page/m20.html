@@ -1,0 +1,209 @@
+<title>M2.0 Design System</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design review for one developer, in PT-PT
+   IDEA a tile panel: each look is one tile row, the flow reads left to right like a wall
+   PICTURE the first flow in 4 looks, the prints themselves, large
+   COLOUR azulejo paper ground, cobalt ink, one sun accent for decisions
+   TYPE Fraunces 600 (the Premium display face) + Atkinson Hyperlegible
+   LAYOUT title + verdict strip, then flow steps as full-width bands; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ec,#12151c);--card:light-dark(#ffffff,#1b1f28);--ink:light-dark(#15204a,#e9ecf5);--ink2:light-dark(#4a5375,#aab2c8);--line:light-dark(#dcd6c6,#2d3342);--cobalt:light-dark(#1f3fa8,#8fa8ff);--sun:light-dark(#b86e00,#f5b544);--ok:light-dark(#1d7a47,#6fd39b);--chip:light-dark(#ebe6d8,#252a36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+h3{font-size:17px;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:72ch}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--cobalt);color:light-dark(#fff,#0d1020)}
+.top p{color:inherit;opacity:.92;font-size:17px}
+.top h1{margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-top:20px}
+.stat{background:light-dark(rgba(255,255,255,.12),rgba(0,0,0,.14));border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:28px;line-height:1.1}
+.stat span{font-size:14px}
+.step{border-top:1px solid var(--line)}
+.step .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start;margin-bottom:14px}
+.step .num{color:var(--sun);font-weight:700;font-size:14px}
+.step ul{margin:0;padding-left:18px}
+.step li{margin-bottom:4px}
+.shot{display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:zoom-in;padding:0}
+.shot img{display:block;width:100%;height:auto;border-radius:10px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cap{font-size:14px;color:var(--ink2);margin-top:6px}
+.decide{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:14px}
+.decide h3{margin-top:0}
+.q{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.q:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.rec{display:inline-block;background:var(--chip);color:var(--sun);font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;margin-right:6px}
+.done li::marker{color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--ink2)}
+.scroll{overflow-x:auto}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog img{max-width:96vw;max-height:94vh;display:block;border-radius:8px}
+dialog::backdrop{background:rgba(5,8,20,.85)}
+@media(max-width:820px){.step .head{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pair,.grid3{grid-template-columns:1fr}}
+</style>
+
+<section class="band top"><div class="wrap">
+<h1>O design da app, decidido no primeiro fluxo</h1>
+<p>Entrada → escolha → etiquetas no AR → On tap → cartão → avisos, nos 4 aspetos (Premium e Playful, claro e escuro). Tudo construído e testado no Lab, tudo configurável no Editor (1.2). Falta o teu OK para passar ao Unity M2.0.</p>
+<div class="stats">
+<div class="stat"><b>12 / 14</b><span>checklist Premium (2 só no telemóvel)</span></div>
+<div class="stat"><b>17 / 18</b><span>checklist Playful (1 frase longa do guia)</span></div>
+<div class="stat"><b>0</b><span>falhas de contraste, incluindo parede ao sol e à sombra</span></div>
+<div class="stat"><b>96 / 96</b><span>testes do kit Unity do design</span></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>As regras que mudaram o aspeto</h2>
+<div class="pair">
+<div>
+<h3>Três famílias que não se confundem</h3>
+<ul>
+<li><b>Controlos da app:</b> vidro, letra simples, formas de pílula, nas bordas do ecrã.</li>
+<li><b>Conteúdo na parede:</b> fundo de papel, serifa (Premium) ou traço desenhado (Playful), topo em arco, ligado ao seu lugar.</li>
+<li><b>Avisos do sistema:</b> placa sólida (escura no modo claro, clara no escuro) com ícone de estado. Nunca vidro, nunca desenhada.</li>
+</ul>
+<p class="cap">Um teste mede que cada par difere em pelo menos 2 de 3 (fundo, letra, forma) em todos os aspetos.</p>
+</div>
+<div>
+<h3>Premium e Playful com personalidade própria</h3>
+<ul>
+<li><b>Premium:</b> foto em arco atrás do painel, título editorial grande, um só botão forte (Story) e 3 botões de vidro. Profundidade: o painel inclina-se para o telemóvel e projeta sombra na parede.</li>
+<li><b>Playful:</b> molduras desenhadas à mão (cada uma diferente da vizinha), uma cor suave por ação (Story azul, Guide sol, Save coral, Media menta), botões com rebordo que afundam ao toque, a linha é uma mola.</li>
+<li><b>Entradas:</b> cada coisa nasce de onde vive. A linha desenha-se, o painel cresce da ponta, a foto revela-se, o texto e os botões entram em sequência. O painel transforma-se no cartão.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band step"><div class="wrap">
+<div class="head"><div><div class="num">1 · Entrada</div><h2>Abrir a app</h2></div>
+<ul><li>Premium: título grande, editorial, alinhado à esquerda; botão branco.</li><li>Playful: título arredondado, um único botão saturado com rebordo.</li></ul></div>
+<button class="shot" data-src="prints/m20/flow_01_start.png"><img src="prints/m20/flow_01_start.png" alt="Ecrã de entrada nos 4 aspetos" loading="lazy"></button>
+</div></section>
+
+<section class="band step"><div class="wrap">
+<div class="head"><div><div class="num">2 · Olá e escolha</div><h2>Quem está a explorar</h2></div>
+<ul><li>Só o botão principal é saturado em cada ecrã.</li><li>Playful: cartões com texto inclinam no máximo 1° (legível para 7-11 anos); entram alternando de lado.</li><li>O escolhido fica em cor pastel.</li></ul></div>
+<div class="pair">
+<div><button class="shot" data-src="prints/m20/flow_02_hello.png"><img src="prints/m20/flow_02_hello.png" alt="Olá nos 4 aspetos" loading="lazy"></button></div>
+<div><button class="shot" data-src="prints/m20/flow_03_choose.png"><img src="prints/m20/flow_03_choose.png" alt="Escolha nos 4 aspetos" loading="lazy"></button></div>
+</div>
+</div></section>
+
+<section class="band step"><div class="wrap">
+<div class="head"><div><div class="num">3 · Consentimento</div><h2>Sim e Não do mesmo tamanho</h2></div>
+<ul><li>Não é contorno, Sim é cheio; mesma largura (sem padrões enganosos).</li><li>Fica simples também em Playful.</li></ul></div>
+<button class="shot" data-src="prints/m20/flow_04_consent.png"><img src="prints/m20/flow_04_consent.png" alt="Consentimento nos 4 aspetos" loading="lazy"></button>
+</div></section>
+
+<section class="band step"><div class="wrap">
+<div class="head"><div><div class="num">4 · Ecrã AR</div><h2>Etiquetas na parede e no máximo 2 setas</h2></div>
+<ul><li>Nomes dos lugares em placa de papel com arco (Premium) ou traço desenhado (Playful), com sombra de contacto.</li><li>Pesquisa e barra de baixo continuam vidro (controlos da app).</li><li>O Azu afasta-se das etiquetas; já não tapa o nome do palácio.</li></ul></div>
+<button class="shot" data-src="prints/m20/flow_05_labels.png"><img src="prints/m20/flow_05_labels.png" alt="Etiquetas no AR nos 4 aspetos" loading="lazy"></button>
+</div></section>
+
+<section class="band step"><div class="wrap">
+<div class="head"><div><div class="num">5 · On tap</div><h2>O painel no mundo, ligado ao seu lugar</h2></div>
+<ul><li>4 botões numa linha: Story, Guide, Save, Media.</li><li>Premium: a foto ocupa o topo do painel, o texto fica sobre uma faixa sólida (contraste garantido).</li><li>Playful: balão desenhado com cauda no mesmo traço; botão principal de 56.</li><li>Telemóvel e tablet; sem espaço livre, o painel desce para o pé do ecrã.</li></ul></div>
+<button class="shot" data-src="prints/m20/flow_06_ontap.png"><img src="prints/m20/flow_06_ontap.png" alt="On tap nos 4 aspetos, telemóvel e tablet" loading="lazy"></button>
+<div class="grid3" style="margin-top:14px">
+<div><button class="shot" data-src="prints/m20/ontap_entrance_mid.png"><img src="prints/m20/ontap_entrance_mid.png" alt="Entrada do On tap a meio" loading="lazy"></button><div class="cap">A entrada a meio: a linha já desenhada, o painel a crescer.</div></div>
+<div><button class="shot" data-src="prints/m20/morph_mid_50.png"><img src="prints/m20/morph_mid_50.png" alt="Transformação em cartão a meio" loading="lazy"></button><div class="cap">Story: foto e título viajam do painel para o cartão (a meio).</div></div>
+<div><button class="shot" data-src="prints/m20/morph_reduced_cross_fade.png"><img src="prints/m20/morph_reduced_cross_fade.png" alt="Versão com menos movimento" loading="lazy"></button><div class="cap">Com "Reduzir movimento": só um esbatido.</div></div>
+</div>
+</div></section>
+
+<section class="band step"><div class="wrap">
+<div class="head"><div><div class="num">6 · Cartão e avisos</div><h2>O cartão e os avisos do sistema</h2></div>
+<ul><li>Cartão: as histórias entram em sequência quando abre.</li><li>Aviso offline: placa sólida com ícone, encostada à pesquisa; as etiquetas da parede começam por baixo dela.</li></ul></div>
+<div class="pair">
+<div><button class="shot" data-src="prints/m20/flow_07_card.png"><img src="prints/m20/flow_07_card.png" alt="Cartão nos 4 aspetos" loading="lazy"></button></div>
+<div><button class="shot" data-src="prints/m20/flow_08_notice.png"><img src="prints/m20/flow_08_notice.png" alt="Aviso offline nos 4 aspetos" loading="lazy"></button></div>
+</div>
+</div></section>
+
+<section class="band step"><div class="wrap">
+<div class="head"><div><div class="num">Contraste</div><h2>Legível ao sol e à sombra</h2></div>
+<ul><li>Cada texto e ícone medido contra os píxeis reais por trás, no pior ponto: texto ≥ 4,5:1, títulos e ícones ≥ 3:1.</li><li>Três paredes: a normal, uma ao sol (quase branca) e uma à sombra. 0 falhas; o pior caso é 7,3:1.</li><li><b>Luz forte (automático):</b> com a câmara muito clara, o vidro fica quase sólido e as etiquetas ganham sombra. No Editor: Auto ou Off, e o limiar (0,8). No Unity usa a leitura de luz da câmara do AR Foundation (a confirmar no Unity 6.3).</li></ul></div>
+<button class="shot" data-src="prints/m20/contrast_sun.png"><img src="prints/m20/contrast_sun.png" alt="Etiquetas, On tap e aviso numa parede ao sol, 4 aspetos" loading="lazy"></button>
+<p class="cap">Parede ao sol: etiquetas, On tap e aviso, nas 4 linhas (Premium claro, escuro, Playful claro, escuro).</p>
+</div></section>
+
+<section class="band step"><div class="wrap">
+<div class="head"><div><div class="num">Kit</div><h2>Os componentes, família a família</h2></div>
+<ul><li>Cada componente tem Variantes, Partes, Estados e Entrada/saída no Editor (1.2.4).</li><li>Clica para ampliar.</li></ul></div>
+<div class="grid3">
+<div><button class="shot" data-src="prints/m20/kit_family_buttons.png"><img src="prints/m20/kit_family_buttons.png" alt="Botões" loading="lazy"></button><div class="cap">Botões</div></div>
+<div><button class="shot" data-src="prints/m20/kit_pressed_states.png"><img src="prints/m20/kit_pressed_states.png" alt="Estados premidos" loading="lazy"></button><div class="cap">Premidos</div></div>
+<div><button class="shot" data-src="prints/m20/kit_family_chips.png"><img src="prints/m20/kit_family_chips.png" alt="Chips" loading="lazy"></button><div class="cap">Chips</div></div>
+<div><button class="shot" data-src="prints/m20/kit_family_messages.png"><img src="prints/m20/kit_family_messages.png" alt="Mensagens" loading="lazy"></button><div class="cap">Mensagens e avisos</div></div>
+<div><button class="shot" data-src="prints/m20/kit_family_bubbles_choices.png"><img src="prints/m20/kit_family_bubbles_choices.png" alt="Balões e escolhas" loading="lazy"></button><div class="cap">Balões e escolhas</div></div>
+<div><button class="shot" data-src="prints/m20/kit_family_controls.png"><img src="prints/m20/kit_family_controls.png" alt="Controlos" loading="lazy"></button><div class="cap">Controlos</div></div>
+<div><button class="shot" data-src="prints/m20/kit_family_lists_tiles.png"><img src="prints/m20/kit_family_lists_tiles.png" alt="Listas e mosaicos" loading="lazy"></button><div class="cap">Listas e mosaicos</div></div>
+<div><button class="shot" data-src="prints/m20/kit_family_card_parts.png"><img src="prints/m20/kit_family_card_parts.png" alt="Partes do cartão" loading="lazy"></button><div class="cap">Partes do cartão</div></div>
+<div><button class="shot" data-src="prints/m20/kit_family_media.png"><img src="prints/m20/kit_family_media.png" alt="Média" loading="lazy"></button><div class="cap">Média</div></div>
+<div><button class="shot" data-src="prints/m20/kit_family_surfaces.png"><img src="prints/m20/kit_family_surfaces.png" alt="Superfícies" loading="lazy"></button><div class="cap">Superfícies</div></div>
+<div><button class="shot" data-src="prints/m20/kit_family_type_states.png"><img src="prints/m20/kit_family_type_states.png" alt="Tipografia e estados" loading="lazy"></button><div class="cap">Tipografia e estados</div></div>
+</div>
+</div></section>
+
+<section class="band step"><div class="wrap">
+<div class="head"><div><div class="num">Editor</div><h2>Tudo configurável, de baixo para cima</h2></div>
+<ul><li>1.2.1 Aspetos: 15 opções por estilo (ex.: Profundidade, Voz do texto, Motivo de forma, Cores dos botões, Traço desenhado, Luz forte).</li><li>1.2.2 Tokens · 1.2.3 Primitivas (tipo, formas, superfícies) · 1.2.4 Componentes · 1.2.5 Movimento e sons · 1.2.6 Ferramentas.</li></ul></div>
+<div class="grid3">
+<div><button class="shot" data-src="prints/m20/editor_dark_1_2_1.png"><img src="prints/m20/editor_dark_1_2_1.png" alt="Editor 1.2.1" loading="lazy"></button><div class="cap">1.2.1 Aspetos</div></div>
+<div><button class="shot" data-src="prints/m20/editor_dark_1_2_2.png"><img src="prints/m20/editor_dark_1_2_2.png" alt="Editor 1.2.2" loading="lazy"></button><div class="cap">1.2.2 Tokens</div></div>
+<div><button class="shot" data-src="prints/m20/editor_dark_1_2_3.png"><img src="prints/m20/editor_dark_1_2_3.png" alt="Editor 1.2.3" loading="lazy"></button><div class="cap">1.2.3 Primitivas</div></div>
+<div><button class="shot" data-src="prints/m20/editor_dark_1_2_4.png"><img src="prints/m20/editor_dark_1_2_4.png" alt="Editor 1.2.4" loading="lazy"></button><div class="cap">1.2.4 Componentes</div></div>
+<div><button class="shot" data-src="prints/m20/editor_dark_1_2_5.png"><img src="prints/m20/editor_dark_1_2_5.png" alt="Editor 1.2.5" loading="lazy"></button><div class="cap">1.2.5 Movimento e sons</div></div>
+<div><button class="shot" data-src="prints/m20/editor_dark_1_2_6.png"><img src="prints/m20/editor_dark_1_2_6.png" alt="Editor 1.2.6" loading="lazy"></button><div class="cap">1.2.6 Ferramentas</div></div>
+</div>
+</div></section>
+
+<section class="band step"><div class="wrap">
+<h2>O que decidi e o que te pergunto</h2>
+<div class="pair">
+<div class="decide">
+<h3>Já decidido (podes mudar)</h3>
+<ul class="done">
+<li>Cartões com texto inclinam no máximo 1°; fotos e autocolantes até 2,6°.</li>
+<li>Nomes dos lugares em Playful continuam em Fredoka, na placa desenhada.</li>
+<li>O painel nasce da ponta da sua linha (a linha desenha-se primeiro).</li>
+<li>6 sons + vibrações (toque, abrir, encontrado, prémio, "hmm", virar página). São rascunhos grátis; os finais no Unity. Vibração precisa de um plugin nativo.</li>
+<li>Celebrações até 1,5 s; sem sequências diárias, cronómetros nem rankings.</li>
+<li>A oferta do guia não deve aparecer ao mesmo tempo que o painel On tap (vi-a sobreposta num print): espera que o painel feche.</li>
+</ul>
+</div>
+<div class="decide">
+<h3>Para ti</h3>
+<div class="q"><p><b>1. A direção geral está boa para passar ao Unity?</b> Premium imersivo e editorial; Playful desenhado à mão e colorido.</p><span class="rec">Recomendo: sim</span></div>
+<div class="q"><p><b>2. Em Playful, o painel On tap ficou maior</b> (botão 56, título 1,6×), por isso perto das bordas da parede desce mais vezes para o pé do ecrã.</p><span class="rec">Recomendo: manter e ver no telemóvel na quinta</span></div>
+<div class="q"><p><b>3. Duas cenas da história do terramoto</b> (reconstrução de 1758, a ribeira hoje) ganharam uma imagem parada capturada da própria cena, marcada como direitos próprios.</p><span class="rec">Recomendo: aprovar</span></div>
+<div class="q"><p><b>4. Luz forte:</b> o limiar 0,8 só se afina com a câmara real.</p><span class="rec">Recomendo: decidir na quinta</span></div>
+</div>
+</div>
+<h3>A seguir</h3>
+<p>Com o teu OK: o Unity M2.0 (os 4 aspetos, o kit de componentes, a galeria, os ecrãs de entrada comparados com estes prints, o shader do arco, as molduras desenhadas em código, as fontes Fraunces e o teste que proíbe valores soltos). No Lab, a próxima ronda faz a barra de navegação partilhada e o Pointer e o Cartão como componentes do kit.</p>
+</div></section>
+
+<dialog id="lb"><img id="lbimg" alt=""></dialog>
+<script>
+{
+const lb=document.getElementById('lb'),im=document.getElementById('lbimg');
+document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.src;im.alt=b.querySelector('img').alt;try{lb.showModal()}catch(e){lb.setAttribute('open','')}}));
+lb.addEventListener('click',()=>lb.close());
+}
+</script>
