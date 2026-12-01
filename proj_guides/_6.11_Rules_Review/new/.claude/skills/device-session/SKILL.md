@@ -1,0 +1,28 @@
+---
+name: device-session
+description: TileStories device work - build the .apk only the evening before a Thursday session, DeviceBuild, size and time report, adb install and logcat, the human-in-the-loop protocol. Must-read for rounds with a device build or session.
+---
+
+# Device session (worker builds; Architect schedules)
+
+## 1. When
+- **Build only the evening before a Thursday session** (`_6.7`). No extra rebuilds, no notes that go stale. Invest in what lasts: build script, size fixes, checklist template.
+- Cheapest tier that answers:
+  - Editor + mock tracker (most work);
+  - XR Simulation: AR session plumbing only, never localisation;
+  - device build: density, permissions, audio, storage, performance (mock tracker on if the wall isn't the question);
+  - real wall + Immersal: localisation, tracking stability; developer present.
+- Thursdays: grouped, short; build + checklist ready the day before.
+
+## 2. Build
+- Heavy run: never during tests; > 3 GB free.
+- `DeviceBuild` (`AppShell/Editor/Build/`) → `.apk` in `TileStories/Builds/Android/`, build log, size report. `DevFeatureBuildGuard` warns on dev switches. In the Editor (not batch) a dev switch on = an `EditorDecision` modal → MCP freezes: switches off first, or report; never trigger it unattended.
+- Report size + time; give `adb install -r <apk>`.
+- No large shipped `Resources/` file (`10` §1.6); no key in the build.
+
+## 3. Session protocol
+1. Add one-line traces (tag `TileStories`); remove stale ones.
+2. The developer's exact physical action, in one message, via the Architect.
+3. After he confirms: `adb logcat -s TileStories > <scratchpad file>`; read the file (never pipe to the terminal).
+4. Wrong → big picture first (tracking config / data / code), ≤ 3 fixes, best one, loop.
+- Wireless adb, the zone's Immersal map, checklist: `_6.7`.

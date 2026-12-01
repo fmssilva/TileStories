@@ -1,0 +1,33 @@
+---
+name: lab-round
+description: A TileStories Lab round (HTML prototype, proj_guides/_4.2_TileStories_Lab/lab_src) - build cycle (shared parts, build, capture matrix, Editor rows with demos, then tests), Lab rules, short test tiers and limits, Unity-buildable effects, drafts-only media. Must-read for every Lab round.
+---
+
+# Lab round (worker)
+- Lab `README.md` + `PROTOTYPE_STRUCTURE.md` replace ctx.py, Unity paths and the compile. No Unity MCP.
+- Name the decision the round settles (data, Editor rows, flow, look, Unity path).
+
+## 1. Per feature, in order
+0. **Shared parts:** base components + global tokens; no literals. Missing token/component → shared layer, never local.
+1. **Build:** `python build.py`, checks at 0.
+2. **Capture matrix:** Premium/Playful × light/dark + text L; phone + tablet, portrait + landscape; every state. Judge: one focal point, nothing covered or clipped at text L, text ≥ 4.5:1 (body 7:1), 48 pt targets. Loop 1-2 (build only).
+3. **Editor:** every option has its row (default + demo) on its node; capture + judge the tab.
+4. **Then tests:** real-page behaviour (taps, gestures, clock), edge cases, measured rules, pure logic. Tag a few critical-path checks "core".
+
+## 2. Rules
+- **Unity-buildable:** each effect names its path: Native · Build (+ mobile cost) · Import · Browser-only (labelled, not judged). Simulating differently is fine if the path is named. UI Toolkit: no backdrop blur, no USS gradients, one text-shadow, no 3D transforms, no z-index; linear colour. Unsure → `unity_reflect`/`unity_docs`.
+- **One home per feature:** state, defaults, drawing, rows, demos, test in one module. Named registries; never wrappers or re-declarations (the build refuses them).
+- **Every feature has a row** (at least On/Off), each row names its demo (view, part, state, action); the self-test fails rows without one.
+- **No silent fallback:** stand-ins (device voice for a missing clip) shown in the Editor.
+- **Tests run in the prototype:** each test state = a scene/button the developer can press (Ask Azu console); automation presses the same; results say where to redo them.
+- Complex sample data on purpose; the developer performs real authoring actions, never faked.
+- **Media = drafts:** 1-2 cheap takes, most striking used as is. Paid generation only as briefed. New guide lines → listed for the Architect.
+- `PROTOTYPE_STRUCTURE.md` updated in the same round.
+
+## 3. Test tiers
+- **Feature (~5-15 min), every round:** own test files + mutation, the touched tab's self-test (`tests/runtest8.ps1 -tabs <tab>`), ≤ 1-2 named files for a changed shared function. Never "every module you change".
+- **Core every 4-5 rounds, full every 12-15 + before Unity hand-off,** only when essential. Shared-code rounds still close on Feature; their core run is pulled forward.
+- Core/full run on a worktree of the merged HEAD beside the next round (Lab only; Unity never); reds → items of the running round.
+- **Limits:** 10-min limit per file; walks `-minutes 10`; check CPU/memory first; one heavy run; reds rerun alone, never a 2nd full. A walk far slower than last time = a leak.
+- Full skips `*_live`. Most long-tier reds = stale checks after renames → next round.
+- Local: `node run_tests.js [--core] [--only=a,b]`; server `tools/serve.py` (port 8642); `python -m pip` (3.13).

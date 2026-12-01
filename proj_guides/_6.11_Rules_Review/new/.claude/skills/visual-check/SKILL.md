@@ -1,0 +1,50 @@
+---
+name: visual-check
+description: TileStories prints before tests - capture methods, the numbered falsifiable checklist with design questions, four device formats, Phase A/B recipes, Edit Mode tooling parity, Unity covered. Must-read at STEP 1 of every Unity block.
+---
+
+# Visual check (worker)
+Rules: `40` §1, §5.
+
+## 1. Design pass (before PlayMode tests)
+- Quick real-scene captures (MCP Game-view screenshot; no fixture): light + dark, its stops, over hero + paper, motion as frames, 4 formats.
+- Judge as a designer: modern, premium, minimal, wow; one focal point; nothing clipped/covered; contrast; living motion.
+- Unity phase: match the Lab's approved print (decision sheet); never invent.
+- Fix, recapture until right; then tests pin it.
+
+## 2. Checklist
+- Numbered falsifiable claims, each answered with what you see:
+  > 1. "religious": filled circle, not a square? [yes/no: shape seen]
+  > 2. Model preview fills most of its frame? [yes/no: fraction]
+- Always the design questions: fills its frame? hierarchy at 390 px? finished product? ("Renders" once passed previews at 1/5 of their stage.)
+- Holistic "looks correct" = not done; redo item by item.
+- One capture per labelled grid, not per item.
+
+## 3. Four formats
+- Phone 390×844 + 844×390; tablet portrait + landscape (pilot Samsung size).
+- Feature: 4 for changed screens · CORE: phone portrait + tablet landscape · FULL: 4 for all. One test owns it.
+- Tablet minimum: phone layout centred at max width doesn't break.
+
+## 4. Capturing
+- Game view: `manage_camera` screenshot → `TestEvidence/<domain>/`.
+- POI Editor: `execute_code` window capture or `ReadScreenPixel` (`_5.1` "Verifying and debugging layout"); `EditorNotice.ShowPopups = false`; close after. **Dark skin** by default.
+- Desktop captures read the screen: open each; another app = private → delete.
+- Unity placement is set by the Architect. Covered → finish pixel-free work, retry once, then record pending + say so.
+- Capture paths go in the report.
+
+## 5. Phase A / B
+- **A:** non-shipping scene `<Domain>/Dev/<Name>Gallery/`, fabricated data, no AR. Simplest case first, then each variant.
+- **B:** real flow. B-only bug → data/integration, not rendering.
+
+| System | Recipe |
+|---|---|
+| uGUI world-space (markers) | 3D grid gallery; one data entry list drives both harness and tests |
+| UI Toolkit screen-space | one `UIDocument` harness with content variants; UI Builder static check |
+| Non-visual (AI, services) | minimal sandbox logging real request/response/errors |
+
+- Shared backdrop asset + data-driven list. Single-state element: no gallery.
+
+## 6. Edit Mode tooling parity (Editor tools that build runtime objects)
+- `Update`/coroutines don't tick in Edit Mode: expected; note it in the guide.
+- Editor objects are often persistent: refresh = reconfigure in place.
+- **Common gap:** the tool never calls the real entry point (`Initialise(...)`) → raw prefab look. Read the tool's code; then check the static Scene composition after a field change.

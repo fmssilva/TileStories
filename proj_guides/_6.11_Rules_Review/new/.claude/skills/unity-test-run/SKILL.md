@@ -1,0 +1,52 @@
+---
+name: unity-test-run
+description: Running TileStories Unity tests through the MCP - parameters, the Editor-log watcher instead of polling get_test_job, TestResults.xml, run times, orphaned jobs, batch fallback, Editor log. Must-read at STEP 1 of every Unity block.
+---
+
+# Unity test run (worker; Architect when rerunning a claim)
+Rules: `40` §3-§4. Paths: worker packet §6.
+
+## 1. Before
+- `mcpforunity://editor/state`: `tests.is_running` + `compilation.is_compiling` false. A job runs → wait; never cancel (loses results).
+- Save all → `refresh_unity` → `read_console` (Error) = zero `error CS`. Any later save → compile again.
+- Close capture/helper windows (they steal focus from real-click tests).
+- CORE/FULL/build: > 3 GB free, else wait.
+
+## 2. Parameters
+- Feature EditMode half: `assembly_names: ["TileStories.Editor.Tests", "TileStories.LivingRoom.Editor.Tests"]` (no `...Tests.Live`; `PlayModeEntryRuleTests` keeps Play Mode fixtures there).
+- PlayMode: `test_names: ["TileStories.Tests.CardVideoGalleryTests", ...]` — JSON array; a comma string = 0 tests.
+- Gallery cases: `group_names: ["CardGalleryTests\\..*\\(\"quick_facts"]` (regex over full name + params).
+- CORE: `category_names: ["Core"]`, PlayMode → EditMode.
+- Card review phase: the component's selection (`_Test_Suite_2.md` §3.2: one `test_names` run + one `group_names` run) + `category_names: ["CardSmoke"]` alone.
+- `[Explicit]` doesn't exclude from unfiltered runs; MCP can't exclude a category.
+- Test assemblies: 2 + Live (`Tests/EditMode` → `TileStories.Editor.Tests`, `Tests/PlayMode` → `TileStories.Tests.Runtime`). Architecture guards run in the EditMode half.
+
+## 3. Wait without polling
+- `get_test_job` raises Unity (server focus nudge after 3 s of no progress; can't disable) and costs a turn.
+1. Before `run_tests`: `stat -c %s "$LOCALAPPDATA/Unity/Editor/Editor.log"`.
+2. Start; one line: what runs + expected time (§5).
+3. One `run_in_background` Bash watcher (never Monitor): wait for `[TestRun] ended` **after that offset**.
+4. On wake: `get_test_job` once. (`editor/state` reads don't nudge.)
+- "Background" only if both `TestRunBoundary` lines say `(Unity behind)`; "(in front)" = green but proves nothing about focus.
+
+## 4. After
+- **Copy `TestResults.xml`** to the scratchpad now (all failures; job shows 25; next run overwrites). Per-fixture times: `TestEvidence/Harness/fixture_times.csv`.
+- Zero failures; new tests present by name; unchanged total = stale build.
+- A red → rerun alone/small group: yours?
+- Update §5 when a time moves > ~10 %.
+
+## 5. Run times
+- EditMode half ~3.0 min (2207). Full EditMode ~4.6 min (2244). CardSmoke ~1.3 min (22).
+- CORE ~10.9 min (PlayMode 179 = 10.6 min; EditMode 120 = 17 s). Cap 15.
+- FULL: PlayMode ~60 min (1153) + full EditMode ≈ 65 → **over the 60 cap**; next `test-suite-review` fixes it.
+
+## 6. When things go wrong
+- No start / 0 tests / "running" with an empty log → console `error CS` first.
+- Edits not picked up → `execute_code`: `AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport)` + `CompilationPipeline.RequestScriptCompilation()`.
+- **Orphaned job** (reload mid-run; later runs refused): Play Mode off, nothing progressing → wait 5 min since its last update → one `refresh_unity` compile=request (`[TestJobManager] Clearing stale job`). Still there → report: Unity restart (packet §6).
+- Aborted run → delete `Assets/InitTestScene*.unity` (open another scene first if active).
+- Stalled call → assume a modal; report; queue nothing.
+- **Editor log** (+ `Editor-prev.log`): read before guessing; rank repeats (strip digits, `sort | uniq -c | sort -rn`). Deleting it fixes nothing.
+- Once per machine: Preferences > Asset Pipeline > Auto Refresh = "Enabled Outside Playmode" (`kAutoRefreshMode`=2). Doesn't guard EditMode runs.
+- **Batch mode** only if MCP is down; here it often exits 1 with no XML → stop, report; never retry; no XML ≠ pass.
+- Mutation checks: one compile, breaks behind a switch file in `Temp/`, MCP runs; never a run chain.

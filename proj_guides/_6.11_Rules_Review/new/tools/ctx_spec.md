@@ -1,0 +1,74 @@
+# `tools/ctx.py` · spec (not implemented)
+Replaces `10-structure.md` §5 (the hand-written tree) and "read `EDITOR_INDEX.md` in full". Python 3 stdlib only, < 5 s, ASCII markdown out.
+
+## Modes
+| Command | Prints |
+|---|---|
+| `ctx.py <Domain> [--focus <folder>...]` | the round context (below) |
+| `ctx.py --find "<words>" [--in code,editor,tokens,guides]` | every match, path + description |
+| `ctx.py --tree [<path>]` | the whole generated map (developer browsing) |
+| `ctx.py --check` | files/folders without a description; descriptions whose file is gone |
+| `ctx.py --budget` | always-read chars per role vs caps |
+| `ctx.py --domains` | `DOMAINS.md` rows |
+
+## Round context (`<Domain>`), in order
+1. **Big picture (always, ≤ 4 k):**
+   - project levels 1-2: `Assets/{Apps,Framework,...}`, each `Framework/<Domain>`, each `Apps/<Wall>`, `tools/`, `proj_guides/` — one line each;
+   - Editor levels 1-2: each tab + its first line, each node (number, name, status) = `EDITOR_INDEX.md` §4.0 + §4.0.1, generated from the JSON.
+2. **The domain in detail:**
+   - path to root: each ancestor with its siblings + descriptions;
+   - the domain's full subtree, a line per file. Big domains (Card, PoiEditor): descriptions for `--focus` folders and folders the round section names; elsewhere file name + public type names;
+   - `Rules/`, `Data/`, `Screen/`, `World/` headers listed first.
+3. **Shared ground, always with descriptions:** Services, `Services/Runtime/Ui` (Theme, Shared), LookKit, TestKit.
+4. **Lower domains it may reference** (from its asmdef references): folders, file names, public type names.
+5. **Assembly levels:** read from every `.asmdef` + the planned slots line of `10` §2.
+6. **Editor:**
+   - index head "Before you add an Editor row" 1-7 + cell model §1.4 (verbatim, from `EDITOR_INDEX.md`'s hand-written head);
+   - the domain's nodes (owners from `DOMAINS.md`) + nodes whose rows name the domain: every row (name, kind, status, part, help, data key, block);
+   - `--node <id>` adds any node.
+7. **Tokens:** every `--ts-*` from `Theme.default.uss` (light block; names repeat per mode) with its role line = first sentence of the preceding comment (≤ 100 chars), grouped by prefix; then each component `*Tokens.uss` name + comment.
+8. **Domain material:** its `DOMAINS.md` row: guide, kit, decision-sheet section (`_4.12` heading), Lab files, token sheets.
+9. **Footer:** chars per section + total; warnings (missing descriptions in the domain, ctx errors).
+- Budget: ≤ 45 k chars total; over → truncate step 2's undescribed files first, say so.
+
+## `--find`
+- Searches names AND descriptions of: files, folders, `notes.tsv`; each code file's whole header block; public/internal type and member names (regex over `(public|internal)( static)? (class|struct|enum|interface|record)` and method signatures); EditorIndex tab/node/row names, help, data keys, part ids; token names + role lines; `proj_guides/` file names + `##`/`###` headings.
+- Case-insensitive, all words (AND), ranked: name hit > description hit; ≤ 60 results, grouped by source.
+- Output: `path:line — description` / `node 3.3.6 › row — help`.
+
+## Description sources (lowest owner, no copy)
+- `.cs`: first line of the comment block before the first type (970 of 999 files have one).
+- `.uss`/`.uxml`/`.py`/`.js`: first comment / docstring line.
+- Folders, scenes, assets, JSON, media folders, `.asmdef`: `tools/structure/notes.tsv` (`path<TAB>line`).
+- Third-party/Unity-generated (TextMesh Pro, XR, Settings, Plugins, UI Toolkit): folder level only, never expanded.
+- `.meta`, `Library/`, `Temp/`, `TestEvidence/` contents: ignored.
+
+## Data it reads (one place each)
+- `proj_guides/DOMAINS.md`: domain → folder, level, Editor owners (`time`, `map`, `play`, `screens`, `phones`… ≠ folder names), guide, kit, sheet section, Lab files, token sheets. Initial rows: Services, Wall, WallTime, Find, Card, AppShell, PoiEditor, DevTools, TestKit, Apps/LivingRoom + planned Geo, Guide, Stories, Routes, Games, Album, Feedback.
+- `EditorIndex.json` path: from `DOMAINS.md` header (moves to `PoiEditor/` in M1 step 4; build ctx.py after that move).
+- `EDITOR_INDEX.md` head (rules 1-7, §1.4).
+
+## `--check`
+- Lists: first-party files/folders without a description; `notes.tsv` rows whose path is gone; `DOMAINS.md` paths missing.
+- **Warns** (exit 0) until the migration block lands, then **fails** (exit 1) via a `STRICT` flag in `DOMAINS.md`.
+- A cheap EditMode guard for `.cs`/`.uss`/`.uxml` headers (shrink-only allow-list) is proposed for the guards block.
+
+## `--budget`
+- Sums each role's always-read set: worker = `CLAUDE.md` + worker packet + `.clinerules/*`; Architect = `CLAUDE.md` + Architect packet + `.clinerules/*` + worker packet §1 + §8.
+- Caps (in `DOMAINS.md` header): worker ~66 k, Architect ~86 k, `CLAUDE.md` ~2 k. **Warns only.**
+
+## Migration (its own small Unity block, after the trial design is agreed)
+1. Script: for every old tree line, write the description into the file header (only where none exists) or `notes.tsv`.
+2. **Lossless check:** every old tree description lands somewhere; the 62 cut-off lines rewritten and listed; the 76 untracked files flagged.
+3. Header edits compile in Unity: one block, its own Feature tier.
+
+## Trial (before deleting the tree)
+- Old `10` §5 moves to `.clinerules/10-structure_tree_archive.md` (not read by default; fallback only).
+- A/B replay of a past STEP 1 plan (M1 part 1 WallTime) on old vs new rules, then the first M2 round on the new.
+- Measure: chars read before the first edit; misplaced files/rows; duplicates (Architect `--find` other words + grep); new literals; skills read vs the must-read table; a subagent quotes `CLAUDE.md` line 1; after a forced `/compact`, never-lose 1-5 still obeyed (in the VS Code extension).
+- Pass: no rise in misplacements, duplicates, literals → delete the archive.
+
+## Robustness
+- `tools/tests/test_ctx.py` (unittest, small fixture tree): each mode, header parsing, token parsing, owner mapping.
+- Any exception → message + exit 2; the worker treats it as a GATE item and falls back (`10` §0).
+- Lab rounds out of scope (Lab README + `PROTOTYPE_STRUCTURE.md`).

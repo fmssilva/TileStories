@@ -1,0 +1,41 @@
+---
+name: domain-planning
+description: Plan a new TileStories domain or prototype - explore, prototype each feature group in the Lab, validate until every feature is decided (data, Editor rows, flow, look, Unity path), then guide + decision sheet. Also the 3 WHERE x 3 HOW options analysis for an undecided new owner, service or pattern (worker uses that part).
+---
+
+# Domain planning (Architect; "Options" also worker)
+- **Trigger:** a new domain, a re-plan, or a needed prototype. Input: domain, `_0_work_plan.md`, `_6.0`, existing guides/studies/Labs/sheets. Missing domain or plan → ask.
+
+## 1. Explore (discuss, don't build)
+- Ground: `.clinerules/`, `ctx.py --tree` + `--find`, the domain's and neighbours' guides. Say what's decided, built, planned. Flag visual parts (Phase A/B) and Editor-time tools (parity).
+- Research: other products, literature, build vs library + trade-offs, fit for any heritage wall. Real citations (thesis); research subagents give a URL per claim.
+- Propose unasked valuable ideas. Each candidate through `00` §2.1; authoring = Unity's own way.
+
+## 2. Prototype (per feature group, in the Lab)
+- List features + options; group by what's configured together. Per group: Editor node + rows, authoring Unity tool, fixed rules + reasons.
+- Spec the group, then a Lab round (`lab-round`).
+- **80 %, foundations first:** main path, design + wow in every look, Unity path named. Shared foundations before features.
+- **Design, not polish:** no repair-only rounds (fold fixes into the next); no size/performance work (Unity's); media = drafts.
+
+## 3. Validate (until decided)
+- **Done = decided,** each approved: data shape (one home per field) · Editor rows (where, clicks) · main flow via real controls, with touched domains · look (one approved print per look) · Unity path. Polish, rare cases, final content → Unity backlog (`_4.11` §8).
+- Unmeasurable in the Lab (real-wall tracking, phone performance, tile contrast, sensors, asset size) → a Unity spike.
+- Prints for every visual decision; questions feature-first + recommendation.
+- **Merge, never either/or:** audit every Unity row and phone element vs the Lab: same / add / merge / drop (+ reason). Propose global-style improvements; never change an approved value silently.
+- **Feed back the same round:** each answer → a rule in the part's spec section; the spec also says what code has today (Built / Partly / Not yet + class).
+- **Consolidate** (all groups done): one data shape; data folders; code layout (App/Framework, Runtime/Editor, rules/views/owners); shared vs isolated mechanisms (one serving many wins); refactors first (no shims); block order. Groups waiting on another domain → TODOs.
+- **One-page decision sheet** (`_4.12`) per domain, signed off: data, Editor, flow, look, Unity path, open questions.
+
+## 4. Guide and hand-over
+- Guide `_x.y_<Domain>.md`: TODOs; status table of round-sized steps (WHAT/HOW/WHERE/WHY); data ontology (field, label, default, (i)); Phase A/B order, tier + pass criterion per step; code only where it removes risk; references. Link specs/Labs, never copy.
+- Patch `_0_work_plan.md`, `_6.0`, `EditorIndex.json`, other guides; say what changed. Add the `DOMAINS.md` row.
+- **Verify twice, fix in file:** (1) vs the discussion: every feature = a field or a named step, nothing vague; (2) vs itself: refs resolve, each behaviour has a mechanism traced through one example. Re-read after fixes.
+- Then `kit-making` + the domain briefing (Architect §8).
+
+## Options (3 WHERE × 3 HOW)
+- For a new owner/service/pattern the brief, kit or an existing domain hasn't decided (else state the pattern).
+1. **Where:** folder, assembly level, scope; 3 structural options + trade-offs (lowest owner, arrows down, one pattern); choose + why.
+2. **How:** 3 implementation choices (event vs call, data vs code, registry vs host); simplest robust one.
+3. Both in the plan; no clear winner → also a question (recommendation taken).
+
+**Result:** guide, Lab links, decision sheet, patched files, citations, questions + recommendations, first brief. Never hand over a guide that failed a pass.
