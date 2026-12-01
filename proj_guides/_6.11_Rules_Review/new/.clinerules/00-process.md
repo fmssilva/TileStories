@@ -37,8 +37,10 @@ Shared (both roles) unless tagged [A] / [W]. Role procedures: the packets. Rule 
 - **Status words aren't evidence.** One compile error → last-good assemblies, frozen counts, clean-looking console. Total unchanged after adding tests = stale build. Confirm: zero `error CS` in the Editor log, a moved `Library/ScriptAssemblies/*.dll` time, or the new type by reflection.
 - Old claims ("X exists / is missing") unverified until seen on disk.
 
-## 5. Guides are version 0
+## 5. Guides are v1 (no history)
 - All guides: `.clinerules/`, `CLAUDE.md`, packets, skills, domain guides, kits. State what's true now.
-- Rewrite in place. No dates, "added at", "was/now", review rounds. History = git. Status = done / partly / not yet.
+- Always v1: rewrite in place. No changelog, no dated notes, no "added at", "was/now", review rounds. History = git. Status = done / partly / not yet.
+- Allowed: "don't do X: it breaks Y" notes.
+- **Concise everywhere:** rules, guides, code comments, reports, chat. Bullets, fewest tokens, no repetition.
 - Lesson → a better rule, shortest form, where it's read at the moment it matters.
 - One home per rule; elsewhere point to it.

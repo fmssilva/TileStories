@@ -74,7 +74,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 
 ## 8. Rule map (one line per home)
 - `CLAUDE.md`: routing + 10 never-lose lines [A edits].
-- `00`: roles, principles, working rules, evidence, version 0.
+- `00`: roles, principles, working rules, evidence, guides v1 (no history), concise everywhere.
 - `10`: structure, ctx.py, levels.
 - `20`: code shape, names, headers, logs.
 - `30`: tokens, words, credits, design, accessibility.

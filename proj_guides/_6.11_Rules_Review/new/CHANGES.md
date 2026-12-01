@@ -158,3 +158,5 @@
 10. **SDF fonts GATE item dropped** on the strength of commit 6db17e5 ("make the marker fonts static"); not re-verified in Unity.
 11. **No hooks written** (`HOOKS.md`): the git guard is optional until the mistake recurs.
 12. `_5.1` untouched: the (i) trap and delete affordance stay in rules/skills rather than moving into `_5.1`.
+
+> After the rules are applied, this file and the `_6.11_Rules_Review/` proposals are deleted (rules are v1, no changelog; history = git).

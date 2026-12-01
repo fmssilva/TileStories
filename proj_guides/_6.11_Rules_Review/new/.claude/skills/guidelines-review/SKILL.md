@@ -6,6 +6,8 @@ description: TileStories rule-system review - SELF mode every 4-5 rounds (wasted
 # Guidelines review (Architect)
 - Scope: `CLAUDE.md`, `.clinerules/`, packets, skills, `_5.1` §0, memory index.
 - Nothing applied before approval; then apply, date in `__Architect_Todo.md`, commit "Tidy the project guidelines".
+- **Who:** worker writes system notes in its report every 4-5 rounds (`round-close`); Architect reviews (SELF/FULL), proposes in chat, applies.
+- **Apply as v1** (`00` §5): edit the rule in place; no changelog, no history lines, no review files left behind (delete the proposal docs once applied).
 
 ## SELF (every 4-5 rounds)
 1. Next round asks for system notes (`round-close` §15).
