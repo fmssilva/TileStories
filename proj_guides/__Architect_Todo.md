@@ -6,7 +6,8 @@ The big tasks across rounds. Re-read at session start and after a compaction. Ti
 - [ ] **M2 validation:** Lab at 100 %, page published (https://claude.ai/artifact/FSkrZmERaSSzvUBPEcYjE6). Waiting for the developer's OK and answers 2-6. Then: mark EditorIndex rows decided (1.2 action bar look, 1.3 Downloads and Sound of the place, 1.3 Games order, 1.4 UI sounds, Cues and mix, 1.5 packs and Wi-Fi, 4.1 Sound, 5.5 offered before the visit, 8.1 alt text and captions); the M2 builder brief on the new rules.
 - [ ] **M2 adds from M1:** Places tab draws only visible POI rows + Find + open-to-level (300 places = 33-46 ms today); Sentry link.
 - [ ] **Rules trial:** applied; a new conversation loads `CLAUDE.md` + skills. Then the description migration (small Unity block), the first M2 round on the new rules, compare; delete `proj_guides/_archive/10-structure_tree_archive.md` after.
-- [ ] **Next Lab round:** test10x/test10y read `PoiEditor/EditorIndex.json`.
+- [ ] **Lab round running** (system notices, 2 pointers, On tap ≤ 5 buttons in the world, test10x/10y): review, commit, M2 page prints updated, the M3 kit (`_6.9`) gets the On-tap decisions.
+- [ ] **Description migration block:** 953 descriptions over 15 words (`ctx.py --check`); line 1 shortened, detail moved to the header's next lines, nothing dropped silently. Then STRICT on.
 - [ ] **Thursday 3 Dec, the device session** (`_6.7`): one DeviceBuild on Wednesday evening (imports the voice packs, builds Addressables); wireless adb; the Immersal map of zone 1.
 
 ## Recurring
