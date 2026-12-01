@@ -26,7 +26,6 @@ namespace TileStories.Tests
     //     view of the block works again
     //   - a language switch, a live edit and Reduce Motion with the full view open: it stays, redrawn; another point closes it
     //   - renders at 390 px in English and Portuguese: the rows, one open, the full view
-    [Category("Core")]
     public class PoiCardExpandableSceneTests : SearchSceneFixture
     {
         private const string Lamp = "lamp";
@@ -190,6 +189,7 @@ namespace TileStories.Tests
 
         // ---------------- the acceptance: count what is bound ----------------
 
+        [Category("Core")]
         [Category("CardSmoke")]
         [UnityTest]
         public IEnumerator TheLamp_AllExpandable_HoldsNoMediaUntilARealTapOpensARow_AndARealTapClosesIt_GivingTheOwnerItsSlotBack()

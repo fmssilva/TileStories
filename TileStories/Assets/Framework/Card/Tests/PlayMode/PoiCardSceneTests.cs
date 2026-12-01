@@ -15,7 +15,7 @@ namespace TileStories.Tests
     // Phase B of the POI Detail Card (_3.1 section 7): the REAL LivingRoomScene with its PoiCard object, the
     // shipped config (fixture: "The Lamp" = the authored image_parallax header with the wall's pictures, "Lamp - Military" = the compact one, every
     // other POI = no card), real selection through the bus and real marker taps, real pointer drags on the sheet,
-    // and the three ways to close: the X, a drag below peek, a tap on empty camera space (EventSystem raycast).
+    // and the X closing it (a drag below peek: PoiCardSheetDragSceneTests; a tap on empty camera space: PoiCardTapZoomTests).
     public partial class PoiCardSceneTests : SearchSceneFixture
     {
         private PoiCardSheetView Sheet => Card.Sheet;
@@ -28,14 +28,6 @@ namespace TileStories.Tests
         {
             SelectionEventBus.Select(poiId);
             yield return CardTestInput.Settle();
-        }
-
-        // The screen point (pixels) at the centre of a card element
-        private static Vector2 ScreenPointOf(VisualElement e)
-        {
-            var panelSize = e.panel.visualTree.layout.size;
-            var c = e.worldBound.center;
-            return new Vector2(c.x * Screen.width / panelSize.x, Screen.height - c.y * Screen.height / panelSize.y);
         }
 
         [UnityTest]
@@ -201,22 +193,11 @@ namespace TileStories.Tests
 
         [Category("Core")]
         [UnityTest]
-        public IEnumerator PullingTheCardDownBelowPeek_ClosesIt()
+        public IEnumerator ATapOnTheCardOrAMarker_OrADragAcrossTheWall_NeverClosesTheCard()
         {
             yield return Select("lamp");
-            yield return CardTestInput.Drag(Sheet.Handle, Sheet.Stops.Peek * 0.8f);
-            yield return null;
-            Assert.IsNull(SelectionEventBus.CurrentPoiId, "a swipe down past peek clears the selection");
-            Assert.IsFalse(Sheet.IsOpen);
-        }
-
-        [Category("Core")]
-        [UnityTest]
-        public IEnumerator ATapOnEmptyCameraSpace_Closes_ButATapOnTheCardOrAMarkerDoesNot()
-        {
-            yield return Select("lamp");
-            Assert.IsTrue(ScreenUIHit.IsOverAnything(ScreenPointOf(Sheet.CloseButton)), "the EventSystem sees the card (UI Toolkit panel raycaster)");
-            Assert.IsFalse(Card.HandleScreenTap(ScreenPointOf(Header.PeekPart), ScreenPointOf(Header.PeekPart), Time.unscaledTime - 0.1f, Time.unscaledTime), "a tap on the card");
+            Assert.IsTrue(ScreenUIHit.IsOverAnything(CardTestInput.ScreenPointOf(Sheet.CloseButton)), "the EventSystem sees the card (UI Toolkit panel raycaster)");
+            Assert.IsFalse(Card.HandleScreenTap(CardTestInput.ScreenPointOf(Header.PeekPart), CardTestInput.ScreenPointOf(Header.PeekPart), Time.unscaledTime - 0.1f, Time.unscaledTime), "a tap on the card");
 
             var marker = Session.SpawnedMarkers.Where(m => m != null && m.IsVisible).Select(m => ScreenPointOf(m)).FirstOrDefault(p => p.HasValue && p.Value.y > Screen.height * 0.5f);
             Assert.IsTrue(marker.HasValue, "precondition: a marker on screen above the card");
@@ -228,18 +209,7 @@ namespace TileStories.Tests
             Assert.IsFalse(Card.HandleScreenTap(empty, empty + new Vector2(0f, Screen.height * 0.1f), now - 0.1f, now), "a drag across the wall is not a tap");
             Assert.IsTrue(Sheet.IsOpen);
             Assert.IsFalse(Card.ClosePending);
-
-            // - zoom is on in the shipped wall: the close waits out its double-tap window (TapOutsideDismissal)
-            float window = Session.ZoomSettings.double_tap_window_s;
-            Assert.IsTrue(Session.ZoomSettings.enabled && window > 0f, "precondition: the shipped wall has double-tap zoom");
-            now = Time.unscaledTime;
-            Assert.IsFalse(Card.HandleScreenTap(empty, empty, now - 0.1f, now), "a tap on nothing does not close at once...");
-            Assert.IsTrue(Card.ClosePending, "...it waits");
-            Assert.IsTrue(Sheet.IsOpen);
-            yield return CardTestInput.Settle(window + 0.1f);
-            Assert.IsNull(SelectionEventBus.CurrentPoiId, "...and closes once the window passed with no second tap");
-            Assert.IsFalse(Sheet.IsOpen);
-            Assert.IsFalse(Card.ClosePending);
+            // - a tap on nothing closing after the double-tap window, under real fingers: PoiCardTapZoomTests.OneRealTap_OnEmptySpace_...
         }
 
         [UnityTest]
@@ -456,7 +426,7 @@ namespace TileStories.Tests
                 if (gap < 0f) gap = slot.resolvedStyle.marginBottom;
                 Assert.AreEqual(gap, slot.resolvedStyle.marginBottom, onePixel + 0.01f, block.kind + " #" + i + ": the one gap");
             }
-            Assert.AreEqual(24f, gap, onePixel + 0.01f, "the gap is --ts-block-gap (CardTokens.uss), snapped to a screen pixel");
+            Assert.AreEqual(CardTestInput.TokenPx("--ts-block-gap"), gap, onePixel + 0.01f, "the gap is --ts-block-gap (the theme), snapped to a screen pixel");
             Assert.GreaterOrEqual(headed, 20, "most blocks carry a heading on the fixture (not vacuous)");
             Assert.AreEqual("How it stands today", stack.HeadingOf(views[1]).text, "the first authored heading, word for word");
             Assert.AreEqual("Side by side", stack.HeadingOf(views.OfType<ComparePointsBlockView>().Single()).text, "compare: no heading written, its default");
@@ -553,25 +523,19 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.2f);
         }
 
-        // What the card told the events sink (a real ICardEvents implementation that keeps the events)
-        private sealed class RecordingCardEvents : ICardEvents
+        // A quiet events sink: the run's card events go nowhere, never into the app's log sink
+        private sealed class QuietCardEvents : ICardEvents
         {
-            public readonly System.Collections.Generic.List<CardEvent> Raised = new();
-            public void Raise(CardEvent cardEvent) => Raised.Add(cardEvent);
+            public void Raise(CardEvent cardEvent) { }
         }
-
-        private MemoryCardStateStore _cardStore;
-        private RecordingCardEvents _cardEvents;
 
         // The card of these tests remembers in memory, so a run never touches the developer's own saved answers (one test below
         // reads the host's own state: the device store, which the run isolates too)
         [UnitySetUp]
         public IEnumerator UseAnInMemoryCardState()
         {
-            _cardStore = new MemoryCardStateStore();
-            Card.State = new CardLocalState(_cardStore, FindHost.Of(Session).SearchConfig.wall_id);
-            _cardEvents = new RecordingCardEvents();
-            Card.Events = _cardEvents;
+            Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
+            Card.Events = new QuietCardEvents();
             yield break;
         }
 
@@ -617,8 +581,6 @@ namespace TileStories.Tests
             Assert.AreEqual(1, Quizzes()[0].Index, "a new bind reads it back from the device store: opens on question 2");
         }
 
-        private T Only<T>() where T : class, IBlockView => Sheet.Stack.BoundViews.OfType<T>().Single();
-
-        private string StoredKey(string poiId, string block, string slot) => "ts.card." + FindHost.Of(Session).SearchConfig.wall_id + "." + poiId + "." + block + "." + slot;
+        private System.Collections.Generic.List<KnowledgeCheckBlockView> Quizzes() => Sheet.Stack.BoundViews.OfType<KnowledgeCheckBlockView>().ToList();
     }
 }

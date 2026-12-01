@@ -17,8 +17,9 @@ namespace TileStories.Tests
     // LivingRoomScene with real wheel scrolls and real taps, a fresh in-memory card state (nothing read before). The Lamp's true / false
     // question (block_44, Show After Reading) waits for the card to be read:
     //   - scroll: the end of the one stack is the end of the card (unchanged): half way it waits, at the end it shows
-    //   - tabs and pages: one section at a time -- the end of a SHORT section (Listen: one block, it fits) is not the card; only once every
-    //     section was read to its end does the question show
+    //   - pages: one section at a time -- the end of a SHORT section (Listen: one block, it fits) is not the card; only once every
+    //     section was read to its end does the question show. Tabs park sections the same way (CardLayoutView.Reading): the rule's case by
+    //     case is CardLocalStateTests.TheCard_IsRead_WhenTheShownPartIsAtItsEnd_AndEverySectionSetAsideWasReadToItsEnd
     public class PoiCardShowAfterReadingSceneTests : SearchSceneFixture
     {
         private const string Lamp = "lamp";
@@ -141,15 +142,6 @@ namespace TileStories.Tests
             yield return ReadToTheEnd("the whole stack");
             yield return null;
             Assert.IsTrue(QuestionShows, "the end of the one stack is the end of the card: the question shows");
-        }
-
-        [UnityTest]
-        public IEnumerator Tabs_OneShortSectionReadIsNotTheCard_EverySectionReadToItsEndIs()
-        {
-            yield return UseLayout(CardOptions.LayoutTabs);
-            yield return OpenFull();
-            Assert.AreEqual(CardOptions.LayoutTabs, Sheet.Layout.Effective, "precondition: The Lamp is drawn in tabs");
-            yield return ReadSectionBySection(TurnTo);
         }
 
         [UnityTest]

@@ -12,7 +12,6 @@ namespace TileStories.Tests
     // The card's chrome (_3.2 step 5b, CardChromeRule + CardChromeView) on the REAL LivingRoomScene, The Lamp's real card, the wall's
     // DEFAULT navigation settings and real input: nothing of the bottom area shows at peek (read past the hero at Full first, then
     // lowered), and Reduce Motion leaves no slide on it.
-    [Category("Core")]
     public class PoiCardChromeSceneTests : SearchSceneFixture
     {
         protected const string Lamp = "lamp";
@@ -103,6 +102,7 @@ namespace TileStories.Tests
         // ---------------- peek ----------------
 
         // (the bottom area holds the footer and the floating Navigation Bar since _3.3 S4 third round; the old strip is the bar's now)
+        [Category("Core")]
         [UnityTest]
         public IEnumerator NothingShowsAtPeek()
         {

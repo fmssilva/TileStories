@@ -289,16 +289,16 @@ namespace TileStories.Tests
         // The P2 review's bug (_3.3 fourth round > P2 review (c)): the bump and the disc follow the chosen group on every scroll, not only the
         // first. The card is pushed live twice before reading (a live push rebinds: the bar is taken off its slot and put back), then real
         // finger strokes walk it down group by group; at each new group, once the slide rests, the bump's peak is where the rule puts it for
-        // that group's centre and the disc sits on the group. Bottom and Top, light and dark
+        // that group's centre and the disc sits on the group. One walk on the default bar (Bottom): the follow rule is one function
+        // (NavBarShapeRule.BumpX, NavBarShapeRuleTests), Top only flips the bump (RaisedAtTop_TheBumpHangsDown) and the mode moves nothing.
+        // Its renders (one per group) only while TestEvidence/NavBar/RENDERS exists
         [UnityTest]
-        public IEnumerator RealDragsToEachGroupInTurn_TheBumpAndTheDiscFollowTheChosenGroup(
-            [Values(CardOptions.NavBarBottom, CardOptions.NavBarTop)] string position, [Values(CardOptions.ModeLight, CardOptions.ModeDark)] string mode)
+        public IEnumerator RealDragsToEachGroupInTurn_TheBumpAndTheDiscFollowTheChosenGroup()
         {
+            const string position = CardOptions.NavBarBottom;
+            bool renders = TestEvidence.IsOn("NavBar", "RENDERS");
             yield return Open(b => b.position = position);
             yield return Push(b => b.position = position);
-            ThemeController.SetMode(mode);
-            yield return CardTestInput.Settle(0.2f);
-            Assert.AreEqual(mode, ThemeController.CurrentMode, "precondition: the card shows " + mode);
             Assert.AreEqual(0, Bar.ChosenIndex, "precondition: at the top of the card the first group is chosen (" + position + ")");
             var visited = new List<int> { 0 };
             var checkedAtRest = new HashSet<int>();
@@ -325,18 +325,18 @@ namespace TileStories.Tests
                 yield return UntilSettled();
                 var button = Bar.Items[Bar.ChosenIndex].Button;
                 float centre = button.worldBound.center.x - Bar.Root.worldBound.xMin;
-                string what = $"{position} {mode} '{Bar.Items[Bar.ChosenIndex].Label.text}'";
+                string what = $"{position} '{Bar.Items[Bar.ChosenIndex].Label.text}'";
                 Assert.AreEqual(centre, Bar.Centre, 0.5f, what + ": the indicators' centre came to the chosen group");
                 Assert.AreEqual(button.worldBound.center.x, Bar.Disc.worldBound.center.x, 1f, what + ": the disc sits on the chosen group");
                 var peak = Peak(position == CardOptions.NavBarBottom);
                 float expected = NavBarShapeRule.BumpX(centre, Bar.Root.layout.width, Bar.RaisedDiscRadius);
                 Assert.AreEqual(expected, peak.x, 0.5f, what + ": the bell's peak is drawn under the chosen group, over its disc");
-                yield return Save($"follows_{position}_{mode}_{Bar.ChosenIndex}", "Premium/P3");
+                if (renders) yield return Save($"follows_{position}_{Bar.ChosenIndex}", "NavBar");
             }
             visited.Sort();
             CollectionAssert.AreEqual(Enumerable.Range(0, Bar.Items.Count).ToList(), visited,
-                $"{position} {mode}: real strokes down the card chose every group in turn");
-            Assert.GreaterOrEqual(checkedAtRest.Count, Bar.Items.Count - 1, $"{position} {mode}: the indicators judged at rest on almost every group (" + checkedAtRest.Count + ")");
+                $"{position}: real strokes down the card chose every group in turn");
+            Assert.GreaterOrEqual(checkedAtRest.Count, Bar.Items.Count - 1, $"{position}: the indicators judged at rest on almost every group (" + checkedAtRest.Count + ")");
         }
 
         // _3.3 P3a / P3b reviews: Raised is ONE fluid fish-eye bell on the render, Bottom and Top, light and dark -- the disc's top IS the

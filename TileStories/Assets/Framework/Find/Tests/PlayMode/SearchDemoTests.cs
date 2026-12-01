@@ -15,7 +15,6 @@ namespace TileStories.Tests
     // WallDemoHost.Of(WallSession).ApplySearchDemo -- the seam the Editor's live push calls -- and searched through the real
     // search UI. Each demo control is changed alone and what really changed on the real markers is asserted;
     // every test case is found by its query; zoom-on-select runs on the real clump and a real cluster tap.
-    [Category("Core")]
     public class SearchDemoTests : SearchSceneFixture
     {
         private SearchDemoSettings Demo(System.Action<SearchDemoSettings> edit = null)
@@ -60,6 +59,7 @@ namespace TileStories.Tests
             Assert.AreEqual(wallPois, FindHost.Of(Session).SearchPois.Count, "the wall's own POIs are searched again");
         }
 
+        [Category("Core")]
         [UnityTest]
         public IEnumerator EveryTestCase_IsFoundByItsQuery_ThroughTheRealSearchUi()
         {

@@ -10,6 +10,7 @@ Rules: `40` §3-§4. Paths: worker packet §6.
 - `mcpforunity://editor/state`: `tests.is_running` + `compilation.is_compiling` false. A job runs → wait; never cancel (loses results).
 - Save all → `refresh_unity` → `read_console` (Error) = zero `error CS`. Any later save → compile again.
 - Close capture/helper windows (they steal focus from real-click tests).
+- A saved scene open (LivingRoom): with an Untitled scene the run waits, unstarted, until Unity is brought to the front.
 - Any run/build: ≥ 1.5 GB available (`(Get-Counter '\Memory\Available MBytes')`), else wait.
 
 ## 2. Parameters
@@ -36,9 +37,9 @@ Rules: `40` §3-§4. Paths: worker packet §6.
 - Update §5 when a time moves > ~10 %.
 
 ## 5. Run times
-- EditMode half ~3.0 min (2207). Full EditMode ~4.6 min (2244). CardSmoke ~1.3 min (22).
-- CORE ~10.9 min (PlayMode 179 = 10.6 min; EditMode 120 = 17 s). Cap 15.
-- FULL: PlayMode ~60 min (1153) + full EditMode ≈ 65 → **over the 60 cap**; next `test-suite-review` fixes it.
+- EditMode half ~3.0 min (2207). Full EditMode ~6.2 min (2522; the Live fixtures that enter Play Mode ~2.4 min of it). CardSmoke ~1.3 min (22).
+- CORE ~9.0 min (PlayMode 86 = 2.8 min, then full EditMode 6.2 min). Cap 15.
+- FULL: last measured 51.1 min (PlayMode 48.1, 1157) before the T1 cuts; the Architect's next FULL re-measures.
 
 ## 6. When things go wrong
 - No start / 0 tests / "running" with an empty log → console `error CS` first.

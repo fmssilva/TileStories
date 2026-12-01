@@ -259,7 +259,6 @@ namespace TileStories.Tests
             Assert.AreNotEqual(target, Nav.Current, "precondition met: the drag really left the section");
         }
 
-        [Category("Core")]
         [UnityTest]
         public IEnumerator ARealFingerDrag_MovesTheSpy_ToTheSectionOnScreen_AtThreeOffsets()
         {

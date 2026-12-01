@@ -12,6 +12,9 @@ namespace TileStories.Tests
         // The folder that holds every domain's evidence: <project>/TestEvidence
         public static string Root => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "TestEvidence"));
 
+        // Whether an evidence switch is on: TestEvidence/<domain>/<switchName> exists (MEASURING runs a measurement, RENDERS saves a walk's renders)
+        public static bool IsOn(string domain, string switchName) => File.Exists(Path.Combine(Root, domain, switchName));
+
         // The full path of a render of `domain` (its folder is created): TestEvidence/<domain>/<fileName>
         public static string PathFor(string domain, string fileName)
         {

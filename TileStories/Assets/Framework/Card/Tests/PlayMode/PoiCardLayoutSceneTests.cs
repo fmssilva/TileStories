@@ -26,7 +26,6 @@ namespace TileStories.Tests
     //   - tabs: one section at a time, the others set aside; with the Navigation Bar off and neither a Top nor a Bottom element the card
     //     uses the Family Pager, whose real taps switch sections; a card with nothing to switch between scrolls; back to Scroll, every block
     //     is whole again
-    [Category("Core")]
     public class PoiCardLayoutSceneTests : SearchSceneFixture
     {
         protected const string Lamp = "lamp";

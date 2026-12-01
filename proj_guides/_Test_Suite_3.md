@@ -207,11 +207,14 @@ never fixed. The block rewrites it on its new view.
 Order: F1 + F4 (cheap, now, beside M2.0, test files only), then F2 + F3, then F5 (M2 step T), then F6. F7 and F8 are briefs and rules.
 
 ## 10. Before → after
-| tier | before | after F1-F4 | after F5 | after F6 |
-|---|---|---|---|---|
-| Feature (EditMode half + NavBar + Locate) | 3.0 + 8.6 min | 3.0 + ~3.5 | 3.0 + ~2.5 | 3.0 + ~2 |
-| CORE | 10.8 min (179 + 120) | **~6 min** (85 + full EditMode 2369) | ~4.5 | ~4 |
-| FULL | 51.1 min | **~41.5** | **~26** | ~21-23 |
+| tier | before | after F1-F4 | measured after F1-F4 (T1) | after F5 | after F6 |
+|---|---|---|---|---|---|
+| Feature (EditMode half + NavBar + Locate) | 3.0 + 8.6 min | 3.0 + ~3.5 | 3.0 + **3.5** (NavBar 131 s, Locate 80 s) | 3.0 + ~2.5 | 3.0 + ~2 |
+| CORE | 10.8 min (179 + 120) | **~6 min** (85 + full EditMode 2369) | **~9.0 min**: PlayMode 86 = 2.8 min + full EditMode 2522 = 6.2 min (the Live fixtures ~2.4 min of it; the suite grew since this audit) | ~4.5 | ~4 |
+| FULL | 51.1 min | **~41.5** | not run (the Architect's night FULL); PlayMode 1199 -> 1145 tests | **~26** | ~21-23 |
+
+Per fixture, measured (s, before -> after): NavBar 418 -> 131, PageChrome 120 -> 38, Story 56 -> 23, Hero 62 -> 40, Sections 77 -> 65,
+Locate 103 -> 80, ShowAfterReading 45 -> 29, Effects 62 -> 51, PoiCardScene 205 -> 182, HeroMeasure 19 -> 0 (skipped before set-up).
 
 ## 11. Not verified here
 - No run. Every "after" number is computed from per-test times in the runs above, not measured.

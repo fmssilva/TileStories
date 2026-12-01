@@ -26,7 +26,6 @@ namespace TileStories.Tests
     //   - the breadcrumb's section pill, tapped for real, closes the full view and moves the card to that section (one nav_jump, "breadcrumb")
     //   - a family of one (Listen) draws no chips, and a real swipe there turns nothing
     //   - renders: the Media full view with the breadcrumb and the chips, EN and PT, and Listen's with none
-    [Category("Core")]
     public class PoiCardFullViewSiblingsSceneTests : SearchSceneFixture
     {
         private const string Lamp = "lamp";
@@ -179,6 +178,7 @@ namespace TileStories.Tests
         // ---------------- tests ----------------
 
         // THE RISK of the step, on the video owner: a block played in the full view, a REAL swipe hands the page to the next video
+        [Category("Core")]
         [UnityTest]
         public IEnumerator Video_PlayedInTheFullView_ARealSwipeToTheNextVideo_PausesTheFirst_AndTheOwnerFollowsTheSecond()
         {

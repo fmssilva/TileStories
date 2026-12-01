@@ -24,7 +24,6 @@ namespace TileStories.Tests
     //   - the video: its tap (play in place) is PoiCardPageChromeSceneTests'; the player look is CardStoryMediaGalleryTests'
     //   - light and dark, English and Portuguese renders (TestEvidence/Card/Story/painting_*), for the eye beside the prototype
     //   - the gated cost of the page's motion (TestEvidence/Story/MEASURING): batches and UI Toolkit's CPU with the rows moving vs still
-    [Category("Core")]
     public class PoiCardStorySceneTests : SearchSceneFixture
     {
         private const string Painting = "painting";
@@ -110,10 +109,10 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // The preview on the real card, in English and in Portuguese, light and dark: the hero picture, eyebrow + title, the lede
+        // The preview on the real card (Portuguese, dark; the page flow below runs English, light): the hero picture, eyebrow + title, the lede
         [UnityTest]
-        public IEnumerator ThePaintingsStoryPreview_ShowsItsPictureEyebrowTitleAndLede_CappedWithItsOpenRow([Values("en", "pt")] string language,
-            [Values("light", "dark")] string mode)
+        [TestCase("pt", "dark", ExpectedResult = null)]
+        public IEnumerator ThePaintingsStoryPreview_ShowsItsPictureEyebrowTitleAndLede_CappedWithItsOpenRow(string language, string mode)
         {
             yield return Open(language, mode);
             ComposedBlockView preview = null;
@@ -167,8 +166,8 @@ namespace TileStories.Tests
         // A real tap opens the page: every row in order and drawn, every picture loaded, every caption in the card's language; Previous / Next
         // by real taps; Back returns to the card unchanged
         [UnityTest]
-        public IEnumerator ARealTap_OpensTheStoryPage_EveryRowDrawnInOrder_NextAndPreviousTurn_BackReturns([Values("en", "pt")] string language,
-            [Values("light", "dark")] string mode)
+        [TestCase("en", "light", Category = "Core", ExpectedResult = null)]
+        public IEnumerator ARealTap_OpensTheStoryPage_EveryRowDrawnInOrder_NextAndPreviousTurn_BackReturns(string language, string mode)
         {
             yield return Open(language, mode);
             ComposedBlockView preview = null, page = null;

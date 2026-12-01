@@ -198,9 +198,10 @@ namespace TileStories.Tests
         // A REAL tap on the pin shows the point on the wall: the card lowers to Peek, the point still selected (its marker stays), at Half and at
         // Full; at Peek the button is gone (the wall is in view). A tap on the chip does the same. Core: the shipped default's "show me where
         // it is" (the old sticky action is off under the default bar)
-        [Category("Core")]
         [UnityTest]
-        public IEnumerator ARealTap_ShowsThePointOnTheWall_AtHalfAndFull([Values("half", "full")] string at, [Values("pin", "chip")] string on)
+        [TestCase("half", "pin", Category = "Core", ExpectedResult = null)]
+        [TestCase("full", "chip", ExpectedResult = null)]
+        public IEnumerator ARealTap_ShowsThePointOnTheWall_AtHalfAndFull(string at, string on)
         {
             yield return Open(stop: at == "half" ? SheetStopRule.Stop.Half : SheetStopRule.Stop.Full);
             Assert.IsTrue(Fab.IsShown && Fab.LabelShown, "precondition: the button and its words");
@@ -282,7 +283,9 @@ namespace TileStories.Tests
         // pt, and everything that floats inside it at rest AND at the top of its float (the pin, or the glass disc holding it, and the shadow);
         // still 12 above the bar
         [UnityTest]
-        public IEnumerator Size_ScalesThePinFromTheChosenDisc_ItsFloatStaysInsideItsTouchTarget([Values(0.6f, 2f)] float size, [Values("pin", "glass_ping")] string style)
+        [TestCase(0.6f, "pin", ExpectedResult = null)]
+        [TestCase(2f, "glass_ping", ExpectedResult = null)]
+        public IEnumerator Size_ScalesThePinFromTheChosenDisc_ItsFloatStaysInsideItsTouchTarget(float size, string style)
         {
             yield return Open(c => { c.locate.size = size; c.locate.style = style; });
             float icon = CardTestInput.TokenPx("--ts-navbar-disc-raised");

@@ -9,7 +9,8 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Phase B of the stories family on the real LivingRoomScene: story_chapters in Portuguese, compare_points, dialogue.
+    // Phase B of the stories family on the real LivingRoomScene: story_chapters in Portuguese, compare_points (the dialogue and the chapters'
+    // fixed Previous / Next are CardGalleryTests').
     public partial class PoiCardSceneTests
     {
         [UnityTest]
@@ -32,39 +33,6 @@ namespace TileStories.Tests
             Assert.AreEqual("D. Manuel I", person.Name.text, "person texts in Portuguese too");
             var info = Sheet.Stack.BoundViews.OfType<PracticalInfoBlockView>().Single();
             Assert.AreEqual("Aberto", info.Rows[0].Label.text);
-        }
-
-        // _3.2 step 14 (the story_chapters TODO): Previous / Next stay where they are as the chapters turn -- a visitor tapping Next again and
-        // again keeps a finger in one place. Measured on The Lamp's real chapters at 390 px, in English and Portuguese, from the block's own
-        // top (the scroll never enters the number); the message lists every chapter's place
-        [UnityTest]
-        public IEnumerator TheStorysPreviousAndNext_StayInOnePlace_AsARealTapTurnsEveryChapter_InEnglishAndPortuguese()
-        {
-            foreach (string language in new[] { "en", "pt" })
-            {
-                SelectionEventBus.Clear();
-                LiveSettings.languages = language == "pt" ? new System.Collections.Generic.List<string> { "pt", "en" } : new System.Collections.Generic.List<string> { "en", "pt" };
-                yield return OpenFull("lamp");
-                var story = Sheet.Stack.BoundViews.OfType<StoryChaptersBlockView>().Single();
-                Assert.GreaterOrEqual(story.Count, 3, "precondition: The Lamp's story has three chapters");
-                Sheet.Stack.Scroll.ScrollTo(story.Root);
-                yield return CardTestInput.Settle(0.3f);
-                var places = new System.Collections.Generic.List<float>();
-                for (int chapter = 0; chapter < story.Count; chapter++)
-                {
-                    if (chapter > 0)
-                    {
-                        yield return CardTestInput.TapInReach(Sheet, story.Next);
-                        yield return CardTestInput.Settle(0.1f);
-                    }
-                    Assert.AreEqual(chapter, story.Index, language + ": a real tap on Next turned to chapter " + (chapter + 1));
-                    places.Add(story.Next.worldBound.yMin - story.Root.worldBound.yMin);
-                }
-                string measured = language + " Next's top from the block's top, chapter by chapter: " + string.Join(", ", places.Select(p => p.ToString("0.0")));
-                Debug.Log("[Card] " + measured);
-                foreach (float place in places)
-                    Assert.AreEqual(places[0], place, 0.5f, measured);
-            }
         }
 
         [UnityTest]
@@ -96,49 +64,6 @@ namespace TileStories.Tests
             yield return OpenFull("lamp");
             Assert.AreEqual(0, Sheet.Stack.BoundViews.OfType<ComparePointsBlockView>().Count(), "Lamp - Military without a status: the compare block is not shown");
             Assert.AreEqual(1, Sheet.Stack.BoundViews.OfType<SwatchesBlockView>().Count(), "the rest of the card still is");
-        }
-
-        // _3.1 step 8B: The Lamp's dialogue: real taps reveal one line at a time, the reply the visitor picks joins the thread, and
-        // where they got to is never stored; a Portuguese card says the lines in Portuguese
-        [UnityTest]
-        public IEnumerator TheLamp_Dialogue_ARealTapRevealsOneLineAtATime_ARepliesJoinTheThread_NothingIsStored_AndInPortugueseTheWordsFollow()
-        {
-            yield return OpenFull("lamp");
-            var dialogue = Only<DialogueBlockView>();
-            Assert.AreEqual(3, dialogue.Count);
-            Assert.AreEqual(1, dialogue.Bubbles.Count);
-            Assert.AreEqual("The stonemason", dialogue.Bubbles[0].Speaker.text);
-            Assert.AreEqual("Welcome to the castle. Do you know why its walls are so thick?", dialogue.Bubbles[0].Text.text);
-            Assert.IsTrue(dialogue.AwaitsChoice, "the first line offers two replies");
-            yield return ScrollAndTap(dialogue.Choices[0].Button);
-            Assert.AreEqual(3, dialogue.Bubbles.Count, "the line, the visitor's reply and the stonemason's answer");
-            Assert.AreEqual("You", dialogue.Bubbles[1].Speaker.text);
-            Assert.AreEqual("No, tell me", dialogue.Bubbles[1].Text.text);
-            Assert.AreEqual("Because it had to hold out against a siege for weeks.", dialogue.Bubbles[2].Text.text);
-            yield return ScrollAndTap(dialogue.Continue);
-            yield return ScrollAndTap(dialogue.Continue);
-            Assert.AreEqual(5, dialogue.Bubbles.Count);
-            Assert.AreEqual(3, dialogue.Reached);
-            Assert.IsTrue(CardTestInput.IsShown(dialogue.Again, dialogue.Root));
-            yield return ScrollTo(dialogue);
-            yield return Capture("Card_Lamp_Dialogue");
-            Assert.IsFalse(_cardStore.Keys.Any(k => k.Contains(".block_50.")), "the reached line and the picked reply are view state: nothing stored");
-            Assert.AreEqual(0, _cardEvents.Raised.Count, "and nothing reported");
-
-            SelectionEventBus.Clear();
-            yield return OpenFull("lamp");
-            Assert.AreEqual(1, Only<DialogueBlockView>().Bubbles.Count, "a new bind starts at the first line");
-
-            SelectionEventBus.Clear();
-            LiveSettings.languages = new System.Collections.Generic.List<string> { "pt", "en" };
-            yield return OpenFull("lamp");
-            dialogue = Only<DialogueBlockView>();
-            Assert.AreEqual("O pedreiro", dialogue.Bubbles[0].Speaker.text);
-            Assert.AreEqual("N\u00e3o, conte-me", dialogue.Choices[0].Label.text);
-            yield return ScrollAndTap(dialogue.Choices[1].Button);
-            Assert.AreEqual("Voc\u00ea", dialogue.Bubbles[1].Speaker.text, "the visitor's own name in Portuguese");
-            Assert.AreEqual("Então tem bom olho.", dialogue.Bubbles[2].Text.text);
-            Assert.AreEqual("Continuar", dialogue.Continue.Q<Label>().text);
         }
     }
 }

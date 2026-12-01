@@ -16,7 +16,6 @@ namespace TileStories.Tests
     // second slot); block_59, the LivingRoom-only `146267-LivingRoom2-tex.glb` test fixture (a real room scan, never
     // a Framework default), stays Display Inline with Fit Visible (a real one-finger drag rotates it right on the card). Closing the
     // card releases every slot (PreviewService.ReleaseAll through PoiCardHost.Close).
-    [Category("Core")]
     public class PoiCardModel3DSceneTests : SearchSceneFixture
     {
         private PoiCardSheetView Sheet => Card.Sheet;
@@ -73,6 +72,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle();
         }
 
+        [Category("Core")]
         [UnityTest]
         public IEnumerator TheLamp_TakeoverTeaser_ARealTapOpensItFullScreen_ARealDragRotatesIt_BackKeepsTheCardsStopAndScroll()
         {
@@ -87,6 +87,8 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.15f);
             var takeover = Sheet.Takeover;
             Assert.IsTrue(takeover.IsOpen, "a real tap opened the model full screen");
+            Assert.IsTrue(TileStories.Services.ScreenUIHit.IsOverAnything(CardTestInput.ScreenPointOf(takeover.Page)), "a tap on the full-screen view is on the UI: never 'empty space'");
+            Assert.AreEqual("lamp", SelectionEventBus.CurrentPoiId, "the selection stays while the full-screen view is open");
             Assert.IsTrue(takeover.CrumbText.EndsWith(" > The stone arch"), "the Lamp's title, then the model's authored one");
             var full = teaser.FullScreenView;
             Assert.IsNotNull(full);
@@ -286,6 +288,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle();
         }
 
+        [Category("Core")]
         [UnityTest]
         public IEnumerator ClosingTheCard_ReleasesBothModelSlots_NoLeftoverGameObjects()
         {

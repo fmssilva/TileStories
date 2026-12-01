@@ -25,6 +25,24 @@ namespace TileStories.Tests
     // (ThemePixelSetTests' entries) and the real card -- The Lamp and The Painting, English and Portuguese, at Peek, Half and Full,
     // cropped to the sheet -- plus one block under the P0 glare layer (35 % white, _3.3 R8 S2c). Numbers: the sheet's three stops and the
     // header's heights, per card and language.
+    // Skips a measuring fixture when its tests are built -- before any scene loads -- unless TestEvidence/<domain>/MEASURING exists
+    [System.AttributeUsage(System.AttributeTargets.Class | System.AttributeTargets.Method)]
+    internal sealed class MeasuringOnlyAttribute : NUnitAttribute, NUnit.Framework.Interfaces.IApplyToTest
+    {
+        private readonly string _domain;
+
+        public MeasuringOnlyAttribute(string domain) { _domain = domain; }
+
+        // Mark the test skipped (no set-up runs) while its switch file is missing
+        public void ApplyToTest(NUnit.Framework.Internal.Test test)
+        {
+            if (test.RunState == NUnit.Framework.Interfaces.RunState.NotRunnable || TestEvidence.IsOn(_domain, "MEASURING")) return;
+            test.RunState = NUnit.Framework.Interfaces.RunState.Ignored;
+            test.Properties.Set(NUnit.Framework.Internal.PropertyNames.SkipReason,
+                "A measurement: write the phase into TestEvidence/" + _domain + "/MEASURING to run it (LookMeasure)");
+        }
+    }
+
     internal static class LookMeasure
     {
         // The type change of P4.3 and the header / hero of P4.4a measure into their own folders

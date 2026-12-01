@@ -11,9 +11,9 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Phase B of the about family on the real LivingRoomScene: The Lamp's rich_text (and its glossary in Portuguese), quick_facts, fun_fact,
-    // pull_quote, status (the marker's own ring), the header chip and picture looks (the sticky action is the Navigation Bar's option: its
-    // fixture's). The fixture, its SetUp and the shared helpers are in PoiCardSceneTests.cs.
+    // Phase B of the about family on the real LivingRoomScene: The Lamp's rich_text (and its glossary in Portuguese), pull_quote, status (the
+    // marker's own ring), Show Category, the header picture looks switched live. Each block's own behaviour (quick_facts' looks, fun_fact's
+    // flip, the parallax) is CardGalleryTests'. The fixture, its SetUp and the shared helpers are in PoiCardSceneTests.cs.
     public partial class PoiCardSceneTests
     {
         [UnityTest]
@@ -55,46 +55,6 @@ namespace TileStories.Tests
             Assert.AreEqual("Torres de menagem", plain.Body.DefinitionTitle.text, "the definition is titled with the words the visitor tapped");
             Assert.AreEqual("A torre mais forte de um castelo, o seu \u00faltimo ref\u00fagio.", plain.Body.DefinitionText.text, "the wall's glossary, in Portuguese");
             yield return Capture("Card_Lamp_Glossary_pt");
-        }
-
-        [UnityTest]
-        public IEnumerator TheLamp_ShowsItsQuickFacts_InEachLook_WithTheAuthoredFacts()
-        {
-            yield return OpenFull("lamp");
-            var facts = Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().ToList();
-            Assert.AreEqual(3, facts.Count, "chips, grid_hairline, big_numbers");
-            // - _3.3 P4.4a: The Lamp's first facts block shows the category first (Show Category)
-            CollectionAssert.AreEqual(new[] { "Category", "Style", "Material", "Access" }, facts[0].Facts.Select(f => f.Label.text));
-            CollectionAssert.AreEqual(new[] { "1147", "11", "c. 1500", "1938 to 1940" }, facts[1].Facts.Select(f => f.Value.text));
-            Assert.AreEqual("800+", facts[2].Facts[1].Value.text);
-            Assert.IsTrue(facts[2].Root.ClassListContains("card-facts--big_numbers"));
-
-            Sheet.Stack.Scroll.ScrollTo(facts[1].Root);
-            yield return CardTestInput.Settle(0.2f);
-            yield return Capture("Card_Lamp_QuickFacts");
-        }
-
-        [UnityTest]
-        public IEnumerator TheLamp_FunFacts_FlipOpensOnARealTap_ThePostcardShowsAtOnce_InTheCardsLanguage()
-        {
-            LiveSettings.languages = new System.Collections.Generic.List<string> { "pt", "en" };
-            yield return OpenFull("lamp");
-            var fun = Sheet.Stack.BoundViews.OfType<FunFactBlockView>().ToList();
-            Assert.AreEqual(2, fun.Count, "flip and postcard");
-            var flip = fun[0].Facts[0];
-            Assert.AreEqual("Pav\u00f5es nos jardins", flip.Heading.text, "the fact's own Portuguese heading (_3.3 P1b), not the card's Sabia que?");
-            Assert.AreEqual("Toque para ver", flip.Hint.text);
-            Assert.IsFalse(flip.Revealed);
-
-            yield return CardTestInput.TapInReach(Sheet, flip.Box);
-            yield return null;
-            Assert.IsTrue(flip.Revealed, "a real tap on the card reveals the fact");
-            StringAssert.Contains("H\u00e1 pav\u00f5es nos jardins do castelo", flip.Text.Paragraphs[0].text);
-            Assert.IsTrue(fun[1].Facts[0].Revealed, "the postcard shows at once");
-            StringAssert.Contains("Martim Moniz", fun[1].Facts[0].Text.Paragraphs[0].text);
-            Assert.AreEqual("O cavaleiro na porta", fun[1].Facts[0].Heading.text, "the postcard's own heading too");
-            yield return CardTestInput.Settle(0.1f);
-            yield return Capture("Card_Lamp_FunFacts");
         }
 
         [UnityTest]
@@ -198,35 +158,6 @@ namespace TileStories.Tests
             Assert.AreEqual(authored, facts.Facts.Count, "No: the authored facts alone");
             Assert.AreEqual("Style", facts.Facts[0].Label.text, "...the first authored one first");
             Assert.IsNull(Header.Root.Q(className: "card-chip"), "and the header never names the category");
-        }
-
-        [UnityTest]
-        public IEnumerator TheLamp_HeaderPicture_LoadsTheWallsFixture_AndARealWheelDrivesItsParallax()
-        {
-            yield return OpenFull("lamp");
-            Assert.IsTrue(Header.HasHero, "The Lamp's header is the Image Parallax look");
-            Assert.IsNotNull(Header.Picture.Texture, "images/castle_hero.jpg loaded from the wall's Media Folder (Resources)");
-            Assert.AreEqual("castle_hero", Header.Picture.Texture.name);
-            // - The Lamp's today_map bridge shows the header's picture as the wall's side of the bridge (its own copy)
-            int bridges = Sheet.Stack.BoundViews.OfType<TodayMapBlockView>().Count(v => v.ThenPicture.Path == "images/castle_hero.jpg");
-            Assert.AreEqual(1, bridges, "precondition: the fixture's bridge holds the header picture too");
-            Assert.AreEqual(1 + bridges, Card.Media.RefCount("images/castle_hero.jpg"), "loaded once by the header, lazily when the card was bound (+ the bridge's copy)");
-            Assert.AreEqual(0, Sheet.Stack.Scroll.contentContainer.IndexOf(Header.HeroPart), "the hero opens what scrolls");
-            yield return Capture("Card_Lamp_Full_Hero");
-
-            float frameTop = Header.HeroPart.worldBound.yMin, pictureTop = Header.Picture.Root.worldBound.yMin;
-            yield return CardTestInput.Wheel(Sheet.Stack.Scroll.contentViewport, 6f, frames: 2);
-            yield return CardTestInput.Settle(0.2f);
-            float scrolled = Sheet.Stack.Scroll.scrollOffset.y;
-            Assert.Greater(scrolled, 20f, "the real wheel scrolled the real card");
-            Assert.AreEqual(scrolled * HeroMotionRule.ParallaxFactor, Header.ParallaxOffset, 0.5f, "the picture lags behind the scroll (0.45 of it)");
-            float frameMoved = frameTop - Header.HeroPart.worldBound.yMin, pictureMoved = pictureTop - Header.Picture.Root.worldBound.yMin;
-            Assert.AreEqual(Header.ParallaxOffset, frameMoved - pictureMoved, 1f, "on screen the picture moved less than its frame, by exactly its slide");
-            Assert.IsFalse(Sheet.Stack.BarShowsTitle, "a small scroll leaves the hero's title in view: the bar shows none (P4.4a)");
-
-            SelectionEventBus.Clear();
-            yield return null;
-            Assert.AreEqual(0, Card.Media.LoadedCount, "the card closed: no picture is held any more (every scope released)");
         }
 
         [UnityTest]

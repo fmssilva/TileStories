@@ -69,9 +69,9 @@ namespace TileStories.Tests
     //   - the SPEED decides, not only the distance: the same 30 units up from Peek stay at Peek slowly and reach Half as a flick
     //   - a drag past the top holds at Full; one pulled below 60 % of the peek closes the card through CloseRequested, as the X does
     //   - the top strip takes nothing at touch-down; once a move is clearly vertical the sheet follows it from where the finger went down
-    [Category("Core")]
     public class PoiCardSheetDragSceneTests : PoiCardSheetDragSceneFixture
     {
+        [Category("Core")]
         [UnityTest]
         public IEnumerator WhileTheFingerIsDown_TheSheetFollowsItExactly_AndASlowReleaseSnapsToTheNearestStop()
         {
@@ -127,6 +127,7 @@ namespace TileStories.Tests
                 fast ? "a flick goes one stop further in its direction" : "a slow short move goes back to where it was");
         }
 
+        [Category("Core")]
         [UnityTest]
         public IEnumerator ADragPastTheTop_HoldsAtFull_AndOnePulledBelowThePeek_ClosesTheCard()
         {
@@ -165,6 +166,7 @@ namespace TileStories.Tests
             finally { Sheet.CloseRequested -= Asked; }
             Assert.IsTrue(closeAsked, "the release asked to close, through the same event as the X");
             Assert.IsFalse(Sheet.IsOpen, "and the card closed");
+            Assert.IsNull(SelectionEventBus.CurrentPoiId, "a swipe down past peek clears the selection");
         }
     }
 }

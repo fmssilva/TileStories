@@ -18,7 +18,6 @@ namespace TileStories.Tests
     // LivePlayModeCardTests) rebinds the open card in place -- new text, a block added or deleted, another look -- with the sheet's stop and
     // the stack's scroll kept, and never touches a POI's name, category, summary or keywords. Then the developer-only demo card: off by
     // default, and when on it opens the chosen POI's card at the chosen stop by itself.
-    [Category("Core")]
     public class PoiCardLiveUpdateTests : SearchSceneFixture
     {
         private PoiCardSheetView Sheet => Card.Sheet;
@@ -92,6 +91,7 @@ namespace TileStories.Tests
             Assert.IsNotNull(header.Words.Painter.Options, "and the tone painted round them again");
         }
 
+        [Category("Core")]
         [UnityTest]
         public IEnumerator AnEditedText_ShowsOnTheOpenCard_TheStopAndTheScrollAndThePointAreKept()
         {
@@ -112,6 +112,7 @@ namespace TileStories.Tests
             Assert.IsTrue(Sheet.IsOpen);
         }
 
+        [Category("Core")]
         [UnityTest]
         public IEnumerator ABlockAddedAndDeleted_ReachesTheOpenCard_InItsPlace()
         {
@@ -343,6 +344,7 @@ namespace TileStories.Tests
             Assert.AreEqual(0, Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().Count(), "the Block Library switched the kind off: its blocks are gone");
         }
 
+        [Category("Core")]
         [UnityTest]
         public IEnumerator TheFirstLivePushOfARun_AppliesEveryDomainOnce_ButTheDemosBeingOffClosesNoCard_AndAMarkerSwapStillClearsTheSelection()
         {

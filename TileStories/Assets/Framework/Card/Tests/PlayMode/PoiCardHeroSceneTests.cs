@@ -148,10 +148,10 @@ namespace TileStories.Tests
 
         // _3.3 S4a review: the hero is the whole sheet at Full (its picture runs up under the floating bars) and its words block -- Listen with
         // it -- sits at its foot, whatever the stop (so Half shows the picture's top; Full the whole hero); on the default bar
-        [Category("Core")]
         [UnityTest]
-        public IEnumerator AtFull_TheWholeHeroIsTheScreen_WithListenAtItsFoot(
-            [Values("lamp", "painting")] string poi, [Values("en", "pt")] string language)
+        [TestCase("lamp", "pt", ExpectedResult = null)]
+        [TestCase("painting", "en", Category = "Core", ExpectedResult = null)]
+        public IEnumerator AtFull_TheWholeHeroIsTheScreen_WithListenAtItsFoot(string poi, string language)
         {
             yield return Open(poi, language, SheetStopRule.Stop.Full);
             Header.Clock = () => 0f;
@@ -900,8 +900,9 @@ namespace TileStories.Tests
         // what the visitor SEES of the hero (not at the hero's own foot, below the half sheet), above the Navigation Bar floating at the bottom,
         // their shade moving with them; the title reads at 4.5:1 on the real render. Renders in TestEvidence/Premium/P2/.
         [UnityTest]
-        public IEnumerator AtHalfAndFull_TheWordsSitAtTheFootOfWhatTheVisitorSees_AboveTheBar_AtTheWordsRatio(
-            [Values("lamp", "painting")] string poi, [Values(SheetStopRule.Stop.Half, SheetStopRule.Stop.Full)] SheetStopRule.Stop stop)
+        [TestCase("lamp", SheetStopRule.Stop.Half, ExpectedResult = null)]
+        [TestCase("painting", SheetStopRule.Stop.Full, ExpectedResult = null)]
+        public IEnumerator AtHalfAndFull_TheWordsSitAtTheFootOfWhatTheVisitorSees_AboveTheBar_AtTheWordsRatio(string poi, SheetStopRule.Stop stop)
         {
             CardHost.Of(Session).CardSettings.container.reduce_motion = true;
             yield return Open(poi, "en", stop);
@@ -973,8 +974,9 @@ namespace TileStories.Tests
         // visitor sees (the words' colour at that opacity over the ring's worst ground pixel) reads >= 4.5:1 on the real render; a scroll then
         // fades them exactly as HeroMotionRule says for that offset, never brighter as they climb. Measurements in TestEvidence/Premium/P3b/
         [UnityTest]
-        public IEnumerator AtRest_TheWordsAreWholeAtTheWordsRatio_AtHalfAndFull_AndOnlyTheScrollFadesThem([Values("lamp", "painting")] string poi,
-            [Values(SheetStopRule.Stop.Half, SheetStopRule.Stop.Full)] SheetStopRule.Stop stop)
+        [TestCase("lamp", SheetStopRule.Stop.Full, ExpectedResult = null)]
+        [TestCase("painting", SheetStopRule.Stop.Half, ExpectedResult = null)]
+        public IEnumerator AtRest_TheWordsAreWholeAtTheWordsRatio_AtHalfAndFull_AndOnlyTheScrollFadesThem(string poi, SheetStopRule.Stop stop)
         {
             Assert.IsFalse(CardHost.Of(Session).CardSettings.container.reduce_motion, "precondition: the card's motion is on (the default)");
             yield return Open(poi, "en", stop);

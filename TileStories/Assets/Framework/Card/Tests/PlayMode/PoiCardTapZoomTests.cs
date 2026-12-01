@@ -138,6 +138,7 @@ namespace TileStories.Tests
             Assert.AreEqual(1f, ARZoomState.ZoomFactor, 1e-4f, "the zoom read the event times too: no double tap, no zoom step");
         }
 
+        [Category("Core")]
         [UnityTest]
         public IEnumerator OneRealTap_OnEmptySpace_ClosesTheCardAfterTheWindow_AndNeverZooms()
         {
@@ -202,14 +203,6 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // The screen point (pixels) at the centre of a card element
-        private static Vector2 ScreenPointOf(UnityEngine.UIElements.VisualElement e)
-        {
-            var panelSize = e.panel.visualTree.layout.size;
-            var c = e.worldBound.center;
-            return new Vector2(c.x * Screen.width / panelSize.x, Screen.height - c.y * Screen.height / panelSize.y);
-        }
-
 
         [UnityTest]
         public IEnumerator ARealPinch_OnEmptyCameraSpace_StillZoomsTheCamera()
@@ -229,7 +222,7 @@ namespace TileStories.Tests
             Card.Sheet.SetStop(SheetStopRule.Stop.Full);
             yield return CardTestInput.Settle();
             var stack = Card.Sheet.Stack.Scroll.contentViewport;
-            var centre = ScreenPointOf(stack);
+            var centre = CardTestInput.ScreenPointOf(stack);
             var a = centre + new Vector2(-40f, 0f);
             var b = centre + new Vector2(40f, 0f);
             Assert.IsTrue(ScreenUIHit.IsOverScreenUI(a) && ScreenUIHit.IsOverScreenUI(b), "precondition: both fingers on the card");
@@ -274,7 +267,7 @@ namespace TileStories.Tests
                 g => g.Shots.Count >= 2);
             yield return CardTestInput.IntoReach(Card.Sheet, gallery.Shots[0].Box);
             BeginTestTime();
-            yield return Tap(ScreenPointOf(gallery.Shots[0].Box));
+            yield return Tap(CardTestInput.ScreenPointOf(gallery.Shots[0].Box));
             yield return CardTestInput.Settle(0.2f);
             var takeover = Card.Sheet.Takeover;
             Assert.IsTrue(takeover.IsOpen, "a real finger tap on the picture opened the lightbox");
@@ -282,7 +275,7 @@ namespace TileStories.Tests
             Assert.Less(start, takeover.PageCount - 1, "precondition: a next picture exists");
 
             var frame = takeover.Page.Q("card-gallery-full");
-            Vector2 centre = ScreenPointOf(frame);
+            Vector2 centre = CardTestInput.ScreenPointOf(frame);
             float travel = frame.worldBound.width * Screen.width / frame.panel.visualTree.layout.width * 0.4f;
             Assert.IsTrue(ScreenUIHit.IsOverScreenUI(centre), "precondition: the finger goes down on the lightbox");
             yield return Swipe(centre, new Vector2(-travel, 0f));
@@ -291,7 +284,7 @@ namespace TileStories.Tests
             Assert.IsTrue(takeover.IsOpen && Card.Sheet.IsOpen, "the lightbox and the card stay open");
 
             frame = takeover.Page.Q("card-gallery-full");
-            centre = ScreenPointOf(frame);
+            centre = CardTestInput.ScreenPointOf(frame);
             yield return Pinch(centre + new Vector2(-30f, 0f), centre + new Vector2(30f, 0f), 200f, frames: 10);
             yield return CardTestInput.Settle(0.2f);
             var picture = takeover.Page.Q(className: "card-zoompan__image");
@@ -320,7 +313,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.2f);
             Assert.AreEqual("azulejo_detail", zoom.Image.Texture.name, "the fixture's detailed picture (1824 x 1824)");
             Assert.AreEqual(1f, zoom.Scale, "precondition: the whole picture");
-            var centre = ScreenPointOf(zoom.Frame);
+            var centre = CardTestInput.ScreenPointOf(zoom.Frame);
             Assert.IsTrue(ScreenUIHit.IsOverScreenUI(centre), "precondition: the fingers go down on the card");
             float scroll = stack.Scroll.scrollOffset.y;
 
@@ -367,7 +360,7 @@ namespace TileStories.Tests
                 q => q.Root.ClassListContains("card-quiz--" + BuiltInBlocks.KnowledgeCheckTrueFalseSwipe));
             yield return CardTestInput.IntoReach(Card.Sheet, quiz.Stage);
             Assert.Greater(stack.Scroll.scrollOffset.y, 100f, "precondition: room to scroll back up");
-            var centre = ScreenPointOf(quiz.Stage);
+            var centre = CardTestInput.ScreenPointOf(quiz.Stage);
             Assert.IsTrue(ScreenUIHit.IsOverScreenUI(centre), "precondition: the finger goes down on the statement card");
             float perPanelUnit = Screen.width / quiz.Stage.panel.visualTree.layout.width;
 
@@ -395,7 +388,7 @@ namespace TileStories.Tests
 
             // - a real sideways swipe from the same place: True (the statement is true), and the stack stays where it is
             yield return CardTestInput.IntoReach(Card.Sheet, quiz.Stage);
-            centre = ScreenPointOf(quiz.Stage);
+            centre = CardTestInput.ScreenPointOf(quiz.Stage);
             before = stack.Scroll.scrollOffset.y;
             yield return Swipe(centre, new Vector2(quiz.Stage.worldBound.width * perPanelUnit * 0.5f, 4f), frames: 10);
             yield return CardTestInput.Settle(0.2f);
@@ -438,7 +431,7 @@ namespace TileStories.Tests
             float window = Session.ZoomSettings.double_tap_window_s;
             BeginTestTime();
 
-            yield return Tap(ScreenPointOf(story.OpenRow));
+            yield return Tap(CardTestInput.ScreenPointOf(story.OpenRow));
             yield return CardTestInput.Settle(0.3f);
             var takeover = sheet.Takeover;
             Assert.IsTrue(takeover.IsOpen, "a real finger on the preview opened the story's page");
@@ -448,7 +441,7 @@ namespace TileStories.Tests
             bool overTheCamera = back.worldBound.center.y < sheet.Root.worldBound.yMin;
             // - the case the bug lived in: with a camera strip the arrow sits over the camera, the sheet below it
             if (fullHeight == CardOptions.FullHeightCameraStrip) Assert.IsTrue(overTheCamera, "precondition: Back sits over the camera strip");
-            yield return Tap(ScreenPointOf(back));
+            yield return Tap(CardTestInput.ScreenPointOf(back));
             // - the zoom's double-tap window passes on the test's clock: a close the release had wrongly set off would fall due here
             yield return Advance(window * 2f);
             yield return CardTestInput.Settle(0.3f);

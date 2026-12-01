@@ -92,38 +92,35 @@ finding id; there is no Quarantine category.
 
 ## 3. The Core list (`[Category("Core")]`)
 
-CORE guards the SHIPPED default's critical paths: one cheap test per path, never an option's matrix or a slow class. 46 attributes,
-26 on classes and 20 on methods. Last run (M2, 2026-10-30, Unity behind both ways), all green:
-- PlayMode: 175 tests, 0 failed, 1 skipped (the story measurement, gated on a file), **12.0 min**.
-- EditMode: 120 tests, 0 failed, **14 s**.
-- CORE total **~12.2 min**. Per-fixture times: `TestEvidence/Harness/core_after_m2.csv`. Slowest: LiveUpdate 70 s, Story 64 s, Model3D 56 s,
-  Audio 55 s, PageChrome 45 s.
+CORE guards the SHIPPED default's critical paths: the cheapest test per path, plus the cross-domain seams. Never an option's matrix or a
+slow class (`40` §3). Card fixtures carry Core on methods, and a `[Values]` matrix is a `[TestCase]` list with Core on one case
+(`[TestCase(..., Category = "Core", ExpectedResult = null)]`: a `[UnityTest]` needs `ExpectedResult = null`). Only cheap Wall fixtures stay
+tagged whole.
 
-Run it with `run_tests` `category_names: ["Core"]`, PlayMode then EditMode. The class-level tags are on these 26 fast fixtures:
-PoiCardSheetDragSceneTests, PoiCardThemeSceneTests, PoiCardAudioSceneTests, PoiCardStorySceneTests, MarkerConfigDrivesMarkerTests,
-ARZoomCameraFovTests, ARZoomRoutingTests, LivingRoomConfigIntegrationTests, ThemePipelineTests, PoiCardLanguageSceneTests,
-PoiCardChromeSceneTests, PoiCardLayoutSceneTests, PoiCardExpandableSceneTests, PoiCardVideoSceneTests, PoiCardModel3DSceneTests,
-PoiCardPanoramaSceneTests, PoiCardFullViewSiblingsSceneTests, PoiCardLiveUpdateTests, LodRealPipelineTests,
-OrientationWallSessionIntegrationTests, DisplacementSettingsRealMarkerTests, PoiCardFullHeightSceneTests, PoiCardPaintingSceneTests,
-LodWallSceneTests, SearchDemoTests, MarkerViewRuntimeTests. The method-level tags are on the slow fixtures, by critical path:
+Run it with `run_tests` `category_names: ["Core"]` PlayMode, then the FULL EditMode suite (every guard and contract, not only the tagged
+ones). Last run (T1, Unity behind): PlayMode 86 tests, 0 failed; EditMode 2522 tests, 0 failed, 3 skipped (named ignores), 6.2 min. PlayMode 2.8 min. CORE ~9.0 min, cap 15.
 
-- open by a real marker tap, and close (X, swipe down, empty tap): PoiCardSceneTests {ARealMarkerTap_OpensTheCard_ForThatPoi,
-  TheX_ClosesTheCard_..., PullingTheCardDownBelowPeek_ClosesIt, ATapOnEmptyCameraSpace_Closes_...}
-- stops and drag: PoiCardSceneTests.DraggingUp_GoesToHalf_AtMost40Percent_ThenFull (+ PoiCardSheetDragSceneTests, class)
-- the hero: PoiCardHeroSceneTests.AtFull_TheWholeHeroIsTheScreen_WithListenAtItsFoot
-- "show me where it is" (the Locate pin, the shipped default's way; the old sticky action is an option of the bar): PoiCardLocateFabSceneTests.ARealTap_ShowsThePointOnTheWall_AtHalfAndFull
-- the block page, Back and Next / Previous: PoiCardPageChromeSceneTests {TheStoryPage_ARealTapOnBack_..., TheFoot_RealTapsOnNextAndPrevious_...}
-- navigation (a jump, the spy follows a real finger): PoiCardNavSceneTests {AJumpFromPeek_..., ARealFingerDrag_MovesTheSpy_...}
-- the Navigation Bar (the default bar; a real tap jumps, real drags the bar follows): PoiCardNavBarSceneTests
-  {TheDefaultBar_FloatsAtTheBottom_..., ARealTap_JumpsToTheGroup_..._AndFollowsRealDrags} -- its option values and renders are its
-  component's BLOCK selection (`_Test_Suite_2.md` 3.2)
-- the Open sections (the default container): PoiCardSectionsSceneTests.TheDefault_IsOpen_OneSectionPerBarGroup_... -- the Cards look
-  (SectionSheetSceneTests) is an option, out of CORE
-- search (a typed query, a marker tap, select and filter): SearchSceneTests {ATypedQuery_..., ARealMarkerTap_Selects_...,
-  SelectingAndFiltering_NeverUndoEachOther}
-- the Editor (EditMode): LiveSyncFieldMatrixTests.LiveEdit_ReachesTheRunningMarker (its rows, 116 cases),
-  CardConfigRoundTripTests.EveryCardField_WalkedByReflection_SurvivesAJsonRoundTrip,
-  VisitorStateIsolationTests.ThisRun_KeepsTheVisitorsStateInAStoreOfItsOwn_NeverTheAppsPlayerPrefs
+- open and close: PoiCardSceneTests {ARealMarkerTap_OpensTheCard_ForThatPoi, TheX_ClosesTheCard_..., ATapOnTheCardOrAMarker_OrADragAcrossTheWall_NeverClosesTheCard},
+  PoiCardSheetDragSceneTests.ADragPastTheTop_..._OnePulledBelowThePeek_ClosesTheCard, PoiCardTapZoomTests.OneRealTap_OnEmptySpace_ClosesTheCardAfterTheWindow_...
+- stops and drag: PoiCardSceneTests.DraggingUp_GoesToHalf_AtMost40Percent_ThenFull, PoiCardSheetDragSceneTests.WhileTheFingerIsDown_..., PoiCardFullHeightSceneTests.AtFull_ToTheTopReachesTheSafeAreasTop_...
+- the hero and chrome: PoiCardHeroSceneTests.AtFull_TheWholeHeroIsTheScreen_... ("painting","en"), PoiCardChromeSceneTests.NothingShowsAtPeek
+- "show me where it is": PoiCardLocateFabSceneTests.ARealTap_ShowsThePointOnTheWall_AtHalfAndFull ("half","pin")
+- the story page (open, Next / Previous, Back): PoiCardStorySceneTests.ARealTap_OpensTheStoryPage_... ("en","light") -- PageChrome's Back and Foot stay in FULL
+- navigation: PoiCardNavSceneTests.AJumpFromPeek_... (also the event's wall id); PoiCardNavBarSceneTests {TheDefaultBar_FloatsAtTheBottom_..., ARealTap_JumpsToTheGroup_..._AndFollowsRealDrags}
+- the Open sections (the default container): PoiCardSectionsSceneTests.TheDefault_IsOpen_OneSectionPerBarGroup_...
+- the golden card and the Painting: PoiCardPaintingSceneTests.ThePaintingsCard_ShowsEveryAuthoredBlock_...
+- media: PoiCardAudioSceneTests {ARealTapOnTheHerosListenAtFull_Plays_..., ClosingTheCard_WithKeepAudioPlayingOn_ShowsTheMiniPlayer_...},
+  PoiCardVideoSceneTests.TheAudioGuidePauses_WhenARealTapStartsTheVideo_..., PoiCardModel3DSceneTests {TheLamp_TakeoverTeaser_..., ClosingTheCard_ReleasesBothModelSlots_...},
+  PoiCardPanoramaSceneTests.TheLamp_GyroTakeover_..., PoiCardFullViewSiblingsSceneTests.Video_PlayedInTheFullView_ARealSwipe..., PoiCardExpandableSceneTests.TheLamp_AllExpandable_...
+- language, mode, live push: PoiCardLanguageSceneTests.ARealTap_ShowsThePortugueseCardInPlace_..., PoiCardThemeSceneTests.TheAppOpensLight_ARealTapOnDark_...,
+  PoiCardLiveUpdateTests {TheFirstLivePushOfARun_AppliesEveryDomainOnce_..., AnEditedText_ShowsOnTheOpenCard_..., ABlockAddedAndDeleted_...}
+- search: SearchSceneTests {ATypedQuery_..., ARealMarkerTap_Selects_..., SelectingAndFiltering_NeverUndoEachOther}, SearchDemoTests.EveryTestCase_IsFoundByItsQuery_...
+- the wall (whole cheap fixtures): ThemePipelineTests, LodWallSceneTests, LodRealPipelineTests, DisplacementSettingsRealMarkerTests, ARZoomCameraFovTests,
+  ARZoomRoutingTests, MarkerConfigDrivesMarkerTests, MarkerViewRuntimeTests, OrientationWallSessionIntegrationTests, LivingRoomConfigIntegrationTests
+- EditMode: tagged CardConfigRoundTripTests, LiveSyncFieldMatrixTests, ThemeParityTests, UiKitGuardTests, VisitorStateIsolationTests -- CORE runs the
+  whole EditMode suite anyway
+- out of CORE (FULL keeps them): PoiCardLayoutSceneTests (Accordion and Tabs, not the default Scroll), PageChrome (Story owns the page flow), the
+  Nav spy walk (NavBar's real drags own "follows a finger")
 
 ## 4. Findings
 

@@ -13,6 +13,14 @@ namespace TileStories.Tests
     // exactly as a finger's events would. A drag is spread over frames so the sheet measures a real speed.
     public static class CardTestInput
     {
+        // The screen point (pixels) at the centre of a card element: where a finger on that element touches the screen
+        public static Vector2 ScreenPointOf(VisualElement e)
+        {
+            var panelSize = e.panel.visualTree.layout.size;
+            var c = e.worldBound.center;
+            return new Vector2(c.x * Screen.width / panelSize.x, Screen.height - c.y * Screen.height / panelSize.y);
+        }
+
         // A slow drag's per-frame time (seconds) when `slowSheet` drives it (Drag below): comfortably under the flick
         // threshold for any pair of stops (a stop distance never exceeds the available height -- SheetStopRule.Compute
         // clamps every stop to it -- so this margin holds regardless of the wall or device), whatever the real frame rate is

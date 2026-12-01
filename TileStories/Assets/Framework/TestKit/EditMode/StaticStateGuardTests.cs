@@ -30,6 +30,7 @@ namespace TileStories.Editor.Tests
             ["DevLog.Enabled"] = "the developer's per-machine switch (TileStories > Detail Logs), not visit state",
             ["MarkerLeaderLine._dashTexture"] = "a cache of one generated 2 x 1 texture, the same for every wall",
             ["ThemeController.Loaded"] = "a cache of the theme assets by key, loaded from Resources: the same for every wall",
+            ["TsMaskedImage._base"] = "a cache of the one masked-image material, loaded from Resources: the same for every wall",
             ["MosaicRule.Cache"] = "a cache of the Look Kit's mosaic texture by pixels per unit: the same for every wall",
             ["MarkerCircleSpriteFactory.s_ringCache"] = "a cache of generated ring sprites by size (the factory clears it at SubsystemRegistration)",
             ["MarkerCircleSpriteFactory.s_filledCache"] = "a cache of generated disc sprites by size (the factory clears it at SubsystemRegistration)",

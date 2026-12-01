@@ -458,14 +458,14 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator EffectsKeepTheirLookRelativeToTheMarker_WhateverTheMarkerSize()
         {
-            // The same effect on a 7 cm, 20 cm and 30 cm marker must reach about the same distance OUTSIDE
+            // The same effect on a 7 cm and a 30 cm marker (the two ends of the size range) must reach about the same distance OUTSIDE
             // the symbol (in symbol radii). Absolute effect sizes would hide the halo behind a big marker
             // and blow it up around a small one. Markers here sit in front of the main camera (no grid).
             AddWall(2.0f);
             var baseline = Capture();
             var defaults = _config.effect_defaults;
             var effects = new[] { MarkerEffectFlags.RippleRings, MarkerEffectFlags.RippleDiscs, MarkerEffectFlags.HaloRing, MarkerEffectFlags.HaloDisc, MarkerEffectFlags.Beacon };
-            var sizes = new[] { 7f, 20f, 30f };
+            var sizes = new[] { 7f, 30f };
 
             var report = new List<string>();
             var failures = new List<string>();
@@ -500,9 +500,9 @@ namespace TileStories.Tests
 
                 float min = ratios.Min(), max = ratios.Max();
                 if (min < 1.06f)
-                    failures.Add($"{effect}: not visible outside the symbol on some size (extents {string.Join(", ", ratios.Select(x => x.ToString("0.00")))} r for 7/20/30 cm)");
+                    failures.Add($"{effect}: not visible outside the symbol on some size (extents {string.Join(", ", ratios.Select(x => x.ToString("0.00")))} r for 7/30 cm)");
                 else if (max / min > 1.35f)
-                    failures.Add($"{effect}: look depends on marker size (extents {string.Join(", ", ratios.Select(x => x.ToString("0.00")))} r for 7/20/30 cm)");
+                    failures.Add($"{effect}: look depends on marker size (extents {string.Join(", ", ratios.Select(x => x.ToString("0.00")))} r for 7/30 cm)");
             }
             Debug.Log("[PreviewRender] size sweep:\n" + string.Join("\n", report));
             CollectionAssert.IsEmpty(failures, string.Join("\n", failures) + "\n--- readings ---\n" + string.Join("\n", report));

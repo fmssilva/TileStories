@@ -408,8 +408,9 @@ namespace TileStories.Tests
         // strokes back down past the bar turn them out again (Replay Every Pass) or leave them whole (Once); Reduce Motion whole throughout.
         // Renders of the half-way row in TestEvidence/Premium/P3d/
         [UnityTest]
-        public IEnumerator RealDrags_TheStartRowsTilesFollowItsPlace_BothWays_EveryPassOrOnce_ReduceMotionWholeThroughout(
-            [Values(CardOptions.SectionReplayEveryPass, CardOptions.SectionReplayOnce, "reduce")] string pass)
+        [TestCase(CardOptions.SectionReplayEveryPass, ExpectedResult = null)]
+        [TestCase("reduce", ExpectedResult = null)]
+        public IEnumerator RealDrags_TheStartRowsTilesFollowItsPlace_BothWays_EveryPassOrOnce_ReduceMotionWholeThroughout(string pass)
         {
             bool reduce = pass == "reduce", once = pass == CardOptions.SectionReplayOnce;
             yield return Open(c =>

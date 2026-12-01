@@ -101,9 +101,10 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheTopBar_IsOneLine_TheMiddlePartGivesWayFirst_TheNameLastAndBold_Readable_ABigTarget(
-            [Values("en", "pt")] string language, [Values("light", "dark")] string mode,
-            [Values(ShortPoint, LongPoint, VeryLongPoint)] string point)
+        [TestCase("en", "light", ShortPoint, ExpectedResult = null)]
+        [TestCase("pt", "dark", LongPoint, ExpectedResult = null)]
+        [TestCase("en", "dark", VeryLongPoint, ExpectedResult = null)]
+        public IEnumerator TheTopBar_IsOneLine_TheMiddlePartGivesWayFirst_TheNameLastAndBold_Readable_ABigTarget(string language, string mode, string point)
         {
             yield return Open(language, mode);
             string section = language == "en" ? "Stories and people from the whole history of the river front" : "Historias e pessoas de toda a historia da frente ribeirinha";
@@ -182,10 +183,9 @@ namespace TileStories.Tests
 
         // ---------------- Phase B: The Painting ----------------
 
-        [Category("Core")]
         [UnityTest]
-        public IEnumerator TheStoryPage_ARealTapOnBack_ReturnsToTheCard_AtTheSameStopAndScroll_TheBarReadsOnOneLine(
-            [Values("en", "pt")] string language, [Values("light", "dark")] string mode)
+        [TestCase("en", "light", ExpectedResult = null)]
+        public IEnumerator TheStoryPage_ARealTapOnBack_ReturnsToTheCard_AtTheSameStopAndScroll_TheBarReadsOnOneLine(string language, string mode)
         {
             yield return Open(language, mode);
             ComposedBlockView preview = null, page = null;
@@ -218,10 +218,9 @@ namespace TileStories.Tests
             Assert.AreSame(preview, Sheet.Stack.ViewOfBlock(block.key), "the preview stayed bound");
         }
 
-        [Category("Core")]
         [UnityTest]
-        public IEnumerator TheFoot_RealTapsOnNextAndPrevious_TurnThePage_AndTheCardsNameTheNeighbours([Values("en", "pt")] string language,
-            [Values("light", "dark")] string mode)
+        [TestCase("pt", "dark", ExpectedResult = null)]
+        public IEnumerator TheFoot_RealTapsOnNextAndPrevious_TurnThePage_AndTheCardsNameTheNeighbours(string language, string mode)
         {
             yield return Open(language, mode);
             ComposedBlockView page = null;
@@ -347,8 +346,8 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator AnotherBlocksPage_TheGallery_WearsTheSameChrome_AndKeepsItsOwnGutter([Values("en", "pt")] string language,
-            [Values("light", "dark")] string mode)
+        [TestCase("pt", "light", ExpectedResult = null)]
+        public IEnumerator AnotherBlocksPage_TheGallery_WearsTheSameChrome_AndKeepsItsOwnGutter(string language, string mode)
         {
             yield return Open(language, mode);
             string gallery = ConfigCopy().pois.Single(p => p.id == Painting).card.blocks.First(b => b.kind == BuiltInBlocks.GalleryKind).key;

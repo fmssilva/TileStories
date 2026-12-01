@@ -21,7 +21,6 @@ namespace TileStories.Tests
     //   - every authored block of The Painting shows, in the order the card's own builder gives, its title in English and Portuguese
     //   - Lamp - Residential draws its contents block and nothing of its card is left out
     //   - renders at 390 px: The Painting in EN and PT at Half and Full, and Lamp - Residential's contents block
-    [Category("Core")]
     public class PoiCardPaintingSceneTests : SearchSceneFixture
     {
         protected const string Painting = "painting";
@@ -81,6 +80,7 @@ namespace TileStories.Tests
 
         // ---------------- The Painting's card ----------------
 
+        [Category("Core")]
         [UnityTest]
         public IEnumerator ThePaintingsCard_ShowsEveryAuthoredBlock_InTheBuildersOrder_InEnglishAndPortuguese()
         {
