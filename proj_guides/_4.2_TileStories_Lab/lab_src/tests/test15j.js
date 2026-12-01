@@ -102,7 +102,8 @@ const { chromium, labUrl } = require('./pw');
   const w3 = await J('[D.app.onTap.placement,pv("D.app.onTap.line")]');
   ok('[world] 1.3 › Placement Facing the phone (a real click, turned 30°): no plane, the float upright, its line on the screen; Line None (a real click): no line; each one Undo step, Undo puts both back',
     w0[0] && fOk && w1.pl === 'phone' && !w1.plane && /^(none|matrix\()/.test(w1.tf) && w1.line && w1.u === w0[1] + 1 && lOk && w2.line === 'none' && !w2.drawn && w2.u === w0[1] + 2 && w3[0] === 'wall' && w3[1] === 'straight', { w0, fOk, w1, lOk, w2, w3 });
-  const cells = await J('(function(){var out={};["premium","playful"].forEach(function(st){P.profile.style=st;emit("profileChanged","style");tapClose();camTurn(0,0,0);renderPhone(false);tapOpen("ribeira_palace");var l=ph.querySelector(".tapc .tap-line");out[st]=[pv("D.app.onTap.line"),l?l.getAttribute("class"):""]});P.profile.style="premium";emit("profileChanged","style");tapClose();return out})()');
+  // round L1c: the palace in the middle of the view (at the wall's default pan Playful's float, its 56 disc and 1.6 x title, docks at the foot)
+  const cells = await J('(function(){var out={};["premium","playful"].forEach(function(st){P.profile.style=st;emit("profileChanged","style");tapClose();camTurn(0,0,0);var _p=placeById("ribeira_palace"),_g=camGeom(),_pl=D.wall.plane;ui.camX=Math.max(0,Math.min(1,(_p.pos.x/_pl.w*_g.dw-_g.W/2)/(_g.dw-_g.W)));renderPhone(false);tapOpen("ribeira_palace");var l=ph.querySelector(".tapc .tap-line");out[st]=[pv("D.app.onTap.line"),l?l.getAttribute("class"):""]});P.profile.style="premium";emit("profileChanged","style");tapClose();return out})()');
   ok('[world] the Line is a design cell each style declares: Premium Straight, Playful Spring, drawn so', cells.premium[0] === 'straight' && /tap-line--straight/.test(cells.premium[1]) && cells.playful[0] === 'spring' && /tap-line--spring/.test(cells.playful[1]), cells);
   tsec('world');
 

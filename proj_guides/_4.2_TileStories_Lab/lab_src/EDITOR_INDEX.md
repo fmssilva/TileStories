@@ -388,6 +388,8 @@ Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Them
 | Styles (list) | decided | `D.theme.knobs` | `ap:look` | Premium · Playful, declared in the ThemeAsset (a style needs its fonts, frames and contrast tests): each style's own knob options, fonts and frames, read only. |
 | Style a visitor starts on | decided | `D.app.theme.style` | `ap:look` | Premium · Playful; a wall's own start is 3.1.1 › Theme. It varies by nothing. |
 | Mode a visitor starts on | decided | `D.app.theme.mode` | `ap:look` | Light · Dark · Follow the phone. It varies by nothing. |
+| Bright light | decided | `D.app.brightLight.mode` | `ap:look` | Auto · Off: outdoors in sun, past its threshold (the camera frame's mean brightness: AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' contact shadow stronger, in every look; tokens only (the sun state). Off: the look's own glass. |
+| Bright light from | decided | `D.app.brightLight.threshold` | `ap:look` | The camera brightness (0-1) at which Bright light turns on; 0.8 by default. |
 | Accent | decided | `D.app.theme.accent` | `ap:look` | Heritage · Azulejo · Terracotta · Garden · Cobalt, each measured 7:1. A design cell (Style · Mode). |
 | Roundness | decided | `D.app.theme.roundness` | `ap:look` | Sharp · Soft · Round: the radius steps. A design cell (Style · Mode). |
 | Block cards | decided | `D.app.theme.cards` | `ap:look` | Medium · Large: the card's corner. A design cell (Style · Mode). |
@@ -399,7 +401,7 @@ Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Them
 | Type voice | decided | `D.app.theme.voice` | `ap:look` | Editorial · Quiet: the entry pages' display line (Display XL 64 / 56 pt, left, tight) or the hero size, centred. A design cell; Premium Editorial, Playful Quiet. |
 | Shape motif | decided | `D.app.theme.motif` | `ap:look` | Arch · Scallop · Cartouche · Soft: the shape of the story's own parts (On tap's picture, a place's name on the wall, entry pictures); never app chrome. A design cell; Premium Arch, Playful Soft. |
 | Button colours | decided | `D.app.theme.buttons` | `ap:look` | Accent · Soft by role · Bold by role: each action its role's face, lip and ink (Story sky, Guide sun, Save coral, Media mint, Play grape), one saturated main per view. A design cell; Premium Accent, Playful Soft by role. |
-| Wobble | decided | `D.app.theme.wobble` | `ap:look` | Neat · Sketchy · Doodle: Playful's hand-drawn frames drawn in code along the whole edge (RoughFrame), three seeds; Sketchy and Doodle rest entry cards tilted 1.6-2.6 degrees. Consent and system notices stay plain. A design cell; Playful Sketchy. |
+| Wobble | decided | `D.app.theme.wobble` | `ap:look` | Neat · Sketchy · Doodle: Playful's hand-drawn frames drawn in code along the whole edge (RoughFrame), three seeds, a bubble's tail in the same outline. At rest a card with words tilts at most 1 degree, a picture 1.6-2.1, a badge or sticker 2.1-2.6 (one token per kind). Consent and system notices stay plain. A design cell; Playful Sketchy. |
 | Glass | decided | `D.app.theme.glass` | `ap:look` | Blur · Solid: the app glass (the dense tint in Unity). A design cell (Style · Mode). |
 | Motion level | decided | `D.app.theme.motion` | `ap:look` | Follow · Calm · Reduced: the motion forms and duration sets. A design cell (Style · Mode). |
 | Formats · the tablet layout | later · M15 |  | `ap:look` | The phone layout centred on the tablet until M15; the full tablet layout then. *Note: Designed in L15.* |
@@ -411,7 +413,7 @@ Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Them
 Developer rows: the token tests pin them; the author changes the look only through the knobs (1.2.1) and the component options (1.2.4). A token the ThemeAsset lacks carries the Addition mark; a family's filter shows only the additions.
 
 - **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** planned
-- **Parts, in order:** `ap:tok` Tokens (Lab: `ap:adds`; DEV)
+- **Parts, in order:** `ap:tok` Tokens (Lab: `ap:tok`, `ap:adds`; DEV)
 - **Unity:** ThemeAsset → generated Theme.default.uss (ThemeUssStaleTests)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -425,8 +427,8 @@ Developer rows: the token tests pin them; the author changes the look only throu
 | Lines and outlines (list) | decided | `D.theme` | `ap:tok` | Hairlines, outlines and the control edge. |
 | Shadows and elevation (list) | decided | `D.theme` | `ap:tok` | Each Shadows option's recipes; --ts-shadow-ring and -text are rows of it. |
 | Glass (list) | decided | `D.theme` | `ap:tok` | The glass tints and borders per cell. |
-| Motion (list) | decided | `D.theme` | `ap:tok` | The four durations and the easing. |
-| Effects alphas (list) | decided | `D.theme` | `ap:tok` | The effects' alphas. |
+| Motion (list) | decided | `D.theme` | `ap:tok` | The durations, the easings and the stagger (the presets of 1.2.5 read them). |
+| Alphas (list) | decided | `D.theme` | `ap:tok` | The effects' alphas. |
 | Sizes (list) | decided | `D.theme` | `ap:tok` | Fixed sizes: targets, icons, the tour balloon's. |
 | Layers (list) **LAB** | decided | `D.theme` | `ap:tok` | The Lab's stacking layers (UI Toolkit has no z-index: order in the tree). |
 
@@ -435,7 +437,7 @@ Developer rows: the token tests pin them; the author changes the look only throu
 *fonts, text steps, type roles, the UI icons, Playful's frames and the surfaces every component stands on*
 
 - **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** planned
-- **Parts, in order:** `ap:fonts` Fonts · `ap:type` Type (new) · `ap:icons` UI icons · `ap:frames` Playful frames (new) · `ap:surf` Surfaces (new)
+- **Parts, in order:** `ap:fonts` Fonts · `ap:type` Type · `ap:icons` UI icons · `ap:frames` Shapes and frames · `ap:surf` Surfaces
 - **Unity:** FontKeyLibrary (Fredoka + Halo), SpriteKeyLibrary (icons), Playful frames as 9-slice sprites
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -446,6 +448,7 @@ Developer rows: the token tests pin them; the author changes the look only throu
 | Type roles | decided | `D.theme` | `ap:type` | The eleven type roles (title, eyebrow, body…): font, size step, weight. |
 | UI icons | decided | `D.theme` | `ap:icons` | The one line set. |
 | Playful's doodles in UI icons | later · M15 |  | `ap:icons` | W's kids kit as Playful's icon set. *Note: Designed in L15.* |
+| Shapes (read only) | decided |  | `ap:frames` | The content motif (Arch · Scallop · Cartouche · Soft: TsMaskedImage) and Playful's drawn frame from three seeds with a bubble's tail in the same outline (RoughFrame), drawn as samples. |
 | Playful frames (read only) | decided |  | `ap:frames` | 9 frames × flat/raised × light/dark = 34 pictures; their 9-slice margins (DEV). |
 | Surfaces | decided | `D.theme` | `ap:surf` | Glass · Solid · Photo · Ink grounds, elevation 1-3, the aurora light. |
 
@@ -462,7 +465,7 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Components (list) | decided | `D.theme` | `ap:comp` | Each shared component with its options (design cells where it declares them), declared properties, words (Aa) and demo: button, icon button, chip (Edge fade), segmented, switch, slider, row and list, tile, panel, sheet, top bar, dialog, messages (Cue surface), badge, progress, loading (Tiles), bubble, choice, the Stamp, the type roles (Question), the Media frame, the Reconstruction label and How we know. Each component › Variants · Parts · States (read only, with demos) · Enter and exit (a 1.2.5 preset). |
+| Components (list) | decided | `D.theme` | `ap:comp` | Each shared component with its options (design cells where it declares them), declared properties, words (Aa) and demo: button, icon button, chip (Edge fade), segmented, switch, slider, row and list, tile, panel, sheet, top bar, dialog, messages (Cue surface), badge, progress, loading (Tiles), bubble, choice, the Stamp, the type roles (Question), the Media frame, the Reconstruction label and How we know. Each component › Variants · Parts · States · Enter and exit (read only, from its declaration; the kit page draws each); a list's rows and a choice's options › Entrance (a design cell: Rise · Alternate sides · Fade · None). |
 | › Toast and banner › App-state notices | decided | `D.app.components.message.notice` | `ap:comp` | Edge strip (recommended) · Icon tile: how a notice about the app itself looks (offline, slow, back online, the flat wall, the wall out of view, the pack offer). |
 | Components › Navigation bar | decided | `D.card.ctl` | `ap:comp` | The bar's look (raised · pill · underline · bold; floating · dock · full): one component, two users, the card (4.6) and the action bar (1.3.4). |
 | Components › Pointer | later · M2.0 | `D.app.pointing` | `ap:comp` | The pointer to a place off the screen (chip, dot, arrow), drawn by the kit. *Note: From world/pointing.js (L1).* |
@@ -472,10 +475,10 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 
 ##### 1.2.5 · Motion [D]
 
-*the shared enter and exit presets, and what Reduce Motion keeps*
+*the shared enter and exit presets, the UI cues, and what Reduce Motion keeps*
 
 - **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** planned
-- **Parts, in order:** `ap:motion` Motion
+- **Parts, in order:** `ap:motion` Motion · `ap:uicues` Cues
 - **Unity:** UiMotion.Enter/Exit(el, preset); MotionService
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -483,6 +486,7 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 |---|---|---|---|---|
 | Enter and exit presets (list) | decided | `D.theme` | `ap:motion` | Rise · Pop · Fade · Grow from its anchor · Reveal · Drop in · Slide from its edge · Alternate sides · Exit fade: what each moves from, its duration and easing tokens (read only); Calm without overshoot, Reduced a 0.2 s fade, Still none. |
 | Under Reduce Motion | decided | `D.app.motion.reduced` | `ap:motion` | What still moves when the visitor asks for less motion: a fade, or nothing. |
+| Cues (list) | decided | `D.card.fb.events` | `ap:uicues` | Tap · Open · Found · Reward · Soft oops · Page turn: each On, its volume, its haptic pattern and its sound (a short file); quiet by default, the phone's silent switch and the visitor's Sounds and Vibration keep them quiet, Reduce Motion keeps them. The other cues stay 1.4's. |
 
 ##### 1.2.6 · Lab tools [D] LAB
 
@@ -913,7 +917,7 @@ The wall's default picks are design cells (Style · Mode).
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Marker looks (list) | decided | `D.effects.looks` | `mk:looks` | Point, region and marker effect looks (pulse, ripples, halo, beacon), intro, idle, how the marker reacts to a tap; each named, based on a framework look, Used by N. *Note: The Lab's look "Classic" is named Pin (P16).* |
+| Marker looks (list) | decided | `D.effects.looks` | `mk:looks` | Point, region and marker effect looks (pulse, ripples, halo, beacon), intro, idle, how the marker reacts to a tap; each named, based on a framework look, Used by N. A point look's label style: Content plate (the default: the story's own words on the wall, a dense paper plate with the display face and the motif's top; Playful's Fredoka on a drawn plate), Glass chip or Words with a halo. *Note: The Lab's look "Classic" is named Pin (P16).* |
 | The wall's default picks | decided | `D.effects.picks` | `mk:looks` | Point, region, label, tag, On-tap layout, marker effects on: design cells (Style · Mode). |
 | Condition (list) | decided | `D.wall.conditions` | `cond:table` | The one scale: each step's words, order, outline (level and line style), badge symbol and colour; read by the marker's ring and badge, the card's Status and Compare Points, and Today's city's pins and legend. |
 | Through time | decided | `D.wall.timeMarkers` | `mk:time` | One mode per wall: Before it was built (Hide · Ghost · Always shown); Once it is gone (Hollow · Faded); Its year by the name (Short "–1755" · Full "until 1755" · On focus). |

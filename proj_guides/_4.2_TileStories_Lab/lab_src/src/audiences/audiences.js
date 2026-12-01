@@ -42,7 +42,7 @@ on("renderPhone.before",function(keep,cx){var a=cx.aud=audienceNow(),A=D.app.aud
 var AUDICON={expert:"expert",fun:"people"};
 /* the one Who's exploring question: the choice's option cards (an icon tile, the name, its line), the current audience picked; its host
    names each card's hook (this screen's data-onb, Choose's data-chs: screen/choose.js), so the question is defined once */
-function audChoice(hook){return compHtml("choice",{items:PROFILE_AUDIENCES.map(function(a){return{text:TXT("aud_"+a),line:TXT("aud_"+a+"_line"),icon:AUDICON[a],attrs:hook(a)}}),sel:PROFILE_AUDIENCES.indexOf(audienceNow())})}
+function audChoice(hook,enter){return compHtml("choice",{enter:!!enter,items:PROFILE_AUDIENCES.map(function(a){return{text:TXT("aud_"+a),line:TXT("aud_"+a+"_line"),icon:AUDICON[a],attrs:hook(a)}}),sel:PROFILE_AUDIENCES.indexOf(audienceNow())})}
 /* host: the first pages' layer (Where to ask = At the app's start, Choose asking only who): the same screen, drawn there (onb-start) */
 function onbShow(host){ph.querySelectorAll(".onb").forEach(function(o){o.remove()});var d=document.createElement("div");d.className="onb"+(host?" onb-start":"");d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label",TXT("aud_title"));
   /* the registry's parts: the title role, the choice's option cards (an icon tile, the name, its line), Skip a text button, the note a caption */

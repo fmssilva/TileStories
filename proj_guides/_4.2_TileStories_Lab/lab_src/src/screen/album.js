@@ -106,7 +106,7 @@ function stickerHtml(it){var set=albumSetOf(function(q){return q.kind===it.kind&
     (set?'<small>'+esc(fmt(TXT("album_in_set"),L(set.s.name),fmtNum(c.got),fmtNum(c.all)))+'</small>':"")+'</span>'})+'</div>'}
 /* a sticker shown, or queued while another shows (a place, then the medals it completes: each its own 2.6 s) */
 ui.stickerQ=[];
-function albumSticker(it){if(ui.sticker&&Date.now()-ui.sticker.at<=2600){ui.stickerQ.push(it);return}ui.sticker={it:it,at:Date.now()};stickerPaint();feedback("done")}
+function albumSticker(it){if(ui.sticker&&Date.now()-ui.sticker.at<=2600){ui.stickerQ.push(it);return}ui.sticker={it:it,at:Date.now()};stickerPaint();feedback("collect")}
 function stickerNext(){ui.sticker=null;var o2=ph.querySelector(".al-cel");if(o2)o2.remove();var nx=ui.stickerQ.shift();if(nx)albumSticker(nx)}
 function stickerPaint(){var o=ph.querySelector(".al-cel");if(o)o.remove();var s=ui.sticker;if(!s||Date.now()-s.at>2600){stickerNext();return}
   ph.insertAdjacentHTML("beforeend",stickerHtml(s.it));var el=ph.querySelector(".al-cel");if(motionOf("transition")==="play"&&el.animate)el.animate([{opacity:0,translate:"0 -12px"},{opacity:1,translate:"0 0"}],{duration:motionMs("fade"),easing:motionEase("out")});

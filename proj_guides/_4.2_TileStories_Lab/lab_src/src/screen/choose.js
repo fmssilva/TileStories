@@ -29,7 +29,7 @@ function chooseQuick(){var pr=P.profile,r=profileNow(),langs=langCodes(),dk=r.mo
 /* one question's section */
 function chooseQ(k){var r=profileNow(),pr=P.profile,sec=function(word,html,opt){return'<section class="chs-q" data-chsq="'+k+'"><b class="'+compCls("type",["eyebrow"])+'">'+TXH(word)+(opt?' <small>'+TXH("onb_optional")+'</small>':"")+'</b>'+html+'</section>'};
   if(k==="style"){var st=themeOptions("style").map(function(o){return o.option});return sec("onb_style",compHtml("choice",{layout:"grid",items:st.map(function(s){return{text:TXT("style_"+s),line:TXT("onb_style_"+s),icon:s==="playful"?"sparkle":"spark",attrs:' data-chs="style|'+s+'"'}}),sel:st.indexOf(r.style)}))}
-  if(k==="aud")return sec("aud_title",audChoice(function(a){return' data-chs="audience|'+a+'"'})+'<small class="chs-note '+compCls("type",["caption"])+'">'+TXH("onb_aud_note")+'</small>'+pipe("aud.extra",""));
+  if(k==="aud")return sec("aud_title",audChoice(function(a){return' data-chs="audience|'+a+'"'},uiEntering("page"))+'<small class="chs-note '+compCls("type",["caption"])+'">'+TXH("onb_aud_note")+'</small>'+pipe("aud.extra",""));
   // round P10.7t (call 147 a): the visit's length is the experience's Depth, each level with its real time (the wall tour's), and Azu's word
   // on the one picked (what it means: the best of each place, more always one tap away)
   if(k==="length"){var mins=vtLevelMins();return sec("onb_length",compHtml("choice",{layout:"grid",items:PROFILE_LENGTHS.map(function(t){return{text:TXT("length_"+t),line:fmt(TXT("length_minutes"),fmtNum(mins[t])),attrs:' data-chs="length|'+t+'"'}}),sel:PROFILE_LENGTHS.indexOf(r.length)})+

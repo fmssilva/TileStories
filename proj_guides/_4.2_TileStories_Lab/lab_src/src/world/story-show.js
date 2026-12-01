@@ -196,7 +196,7 @@ function stFindTick(s,now){var F=s.find;if(!F||F.done||!F.box)return;var t=(now-
     if(mid){if(!F.held)F.held=now;if(now-F.held>=STORY_RULES.find_hold_s*1000){stFound(s,"held");return}}else F.held=0}
   if(F.said<1&&t>=ST_RULES.hint_s){F.said=1;stCap(s,{text:F.hint,hook:true});stSay(s,F.hint)}
   if(F.said<2&&t>=ST_RULES.show_s){F.said=2;stLight(s,F.box,F.b.where.place,true);stCap(s,{text:TXT("st_find_show"),hook:true});stSay(s,TXT("st_find_show"),function(){stFound(s,"shown")})}}
-function stFound(s,how){var F=s.find;if(!F||F.done)return;F.done=true;F.how=how;s.find=null;stLog(s,"found",how);s.found=how;feedback("tap");if(F.next)F.next()}
+function stFound(s,how){var F=s.find;if(!F||F.done)return;F.done=true;F.how=how;s.find=null;stLog(s,"found",how);s.found=how;feedback("found");if(F.next)F.next()}
 
 /* ----- the end and Look up ----- */
 function stEnd(s,after,next){var E=s.plan.end;

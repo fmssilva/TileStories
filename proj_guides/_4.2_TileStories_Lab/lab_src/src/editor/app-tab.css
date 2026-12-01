@@ -18,3 +18,7 @@
 .apface{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}.apface small{flex:1 1 100%;color:var(--u-dim)}.apface code{font-size:11px}
 .apicons{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:6px 0;padding:8px;border-radius:4px;background:var(--ts-surface);color:var(--ts-ink)}
 .apicon{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px}.apicon small{font:11px/1.2 system-ui;color:var(--ts-ink-2)}
+/* round L1c: 1.2.3's samples (the motifs, the drawn frame, the grounds) */
+.apshapes{display:flex;flex-wrap:wrap;gap:8px}.apshapes figure{margin:0;text-align:center}.apshapes figcaption{font-size:11px;color:var(--u-dim)}
+.apshape{width:96px;height:72px;fill:var(--u-panel2,var(--u-dim));stroke:var(--u-text);stroke-width:1.5}
+.apsurf{display:flex;gap:4px;padding:6px;border-radius:4px;background:var(--ts-sheet-open)}.apsurf .ts-panel{padding:6px 8px;min-width:44px}

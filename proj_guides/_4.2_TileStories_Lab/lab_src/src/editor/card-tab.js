@@ -120,7 +120,8 @@ edPart("s4h",function(){var fb=row("Haptics",pseg("D.card.fb.haptics",["true","f
               row("Try",'<button class="ubtn sm" type="button" data-trysnd="'+s.id+'">Play '+esc(s.name)+'</button>',"Plays it even with Sounds Off (the Editor's preview).")},3)}).join("")},3)+
       fo("snd:cues",'Cues <span class="sub">· '+D.card.fb.events.length+' named moments: a haptic plus a sound</span>',null,function(){
         return note("A Cue is a named haptic plus a sound. A card, a game, a screen or the mascot picks one by its name; the card's own events pick theirs in Detail Card › 4.1 › Sound.")+
-          D.card.fb.events.map(function(ev,i){return fo("snd:c:"+ev.id,esc(ev.ev)+' <span class="sub">· '+esc(hapName(ev.hap))+' · '+esc(sndName(ev.snd))+'</span>',null,function(){
+          edRefRow("The design system's six UI cues (Tap, Open, Found, Reward, Soft oops, Page turn)",null,"1.2.5","ap:uicues")+
+          D.card.fb.events.map(function(ev,i){if(UI_CUES.indexOf(ev.id)>=0)return"";return fo("snd:c:"+ev.id,esc(ev.ev)+' <span class="sub">· '+esc(hapName(ev.hap))+' · '+esc(sndName(ev.snd))+'</span>',null,function(){
             return row("Haptic",psel("D.card.fb.events."+i+".hap",HAPS),"How it vibrates (Soft · Medium · Strong above scales it).")+
               row("Sound",psel("D.card.fb.events."+i+".snd",sndOpts()),"One of the UI sounds above, or None.")+
               rowRo("Played by",cuePlayedBy(ev.id),"Who plays this cue now.")+
@@ -132,6 +133,18 @@ edPart("s4h",function(){var fb=row("Haptics",pseg("D.card.fb.haptics",["true","f
           edRefRow("When another sound starts (an audio, a video)","D.card.cardCfg.audioOverlap","1.5","s1c")},3)+
       '<div class="tip">In the browser: sound through Web Audio; a vibration only on Android Chrome (the phone shows a ring where it would buzz). In Unity: '+badge("bld","BUILD")+' haptics need a native call (iOS UIImpactFeedbackGenerator, Android VibrationEffect) or a package (Nice Vibrations: licence unverified); sounds are AudioSource one-shots '+badge("nat","NATIVE")+'.</div>';
   return fo("s4h","Sound and haptics <span class=\"sub\">· the channels, the UI sounds, the Cues and the audio mix</span>",null,fb,2)});
+/* App › 1.2.5 › Cues (round L1c, R2 §3): the design system's six UI cues, each a foldout: On, its volume, its haptic pattern, its sound (a
+   draft file, or the stand-in, said), who plays it, Try. The data is the one cue list (phone/feedback.js D.card.fb.events); 1.4 links here */
+edPart("ap:uicues",function(){return fo("ap:uicues",'Cues <span class="sub">· tap, open, found, reward, soft oops, page turn: a sound and a haptic each</span>',null,function(){
+  return note("Every moment the visitor makes answers in under 100 ms, seen, heard and felt. Quiet by default (Sounds in 1.4 is Off until a wall turns it on); the phone on silent, or the visitor's Sounds and Vibration Off, keeps them quiet; Reduce Motion keeps them. Unity: UiCueService (AudioSource.PlayOneShot, ui_&lt;id&gt;.ogg) and the native haptics plugin (iOS UIImpactFeedbackGenerator, Android VibrationEffect).")+
+    UI_CUES.map(function(id){var i=D.card.fb.events.findIndex(function(e){return e.id===id}),ev=D.card.fb.events[i];if(!ev)return"";var q="D.card.fb.events."+i+".";
+      return fo("cue:"+id,esc(ev.ev.split(":")[0])+' <span class="sub">· '+(ev.on===false?"Off":esc(hapName(ev.hap))+" · "+esc(sndName(ev.snd)))+'</span>',null,function(){
+        return row("On",pseg(q+"on",["true","false"],["On","Off"]),"Off: this moment stays quiet and still (no sound, no haptic).")+
+          row("Volume",pslider(q+"vol",0,1,0.05),"Its own level, under the app's Volume (1.4).",true)+
+          row("Haptic",psel(q+"hap",HAPS),"The vibration, in ms on and off: "+hapPattern(ev.hap)+". The Lab buzzes on Android Chrome and rings the phone where it would.")+
+          row("Sound",psel(q+"snd",sndOpts()),"Now from "+sndFrom(ev.snd)+".")+
+          rowRo("Played by",cuePlayedBy(ev.id),"The events that play it.")+
+          row("Try",'<button class="del" type="button" data-try="'+ev.id+'">Try</button>',"Plays the cue as the visitor gets it (the channels and the visitor's switches apply).")},3)}).join("")},1)});
 /* Detail Card › 4.1 › Sound: the cue each card event plays (one pick each, from 1.4's Cues) */
 edPart("s1snd",function(){return fo("s1snd",'Sound <span class="sub">· the cue each card event plays</span>',null,function(){
   var opts=[["none","None"]].concat(D.card.fb.events.map(function(c){return[c.id,c.ev]}));

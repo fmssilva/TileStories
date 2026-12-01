@@ -1078,6 +1078,28 @@
          "block": "M2.0"
         },
         {
+         "id": "app.design-system.looks.bright-light",
+         "name": "Bright light",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.brightLight.mode",
+         "part": "ap:look",
+         "help": "Auto · Off: outdoors in sun, past its threshold (the camera frame's mean brightness: AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' contact shadow stronger, in every look; tokens only (the sun state). Off: the look's own glass.",
+         "block": "M2.0",
+         "mark": "new (round L1c)"
+        },
+        {
+         "id": "app.design-system.looks.bright-light-from",
+         "name": "Bright light from",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.brightLight.threshold",
+         "part": "ap:look",
+         "help": "The camera brightness (0-1) at which Bright light turns on; 0.8 by default.",
+         "block": "M2.0",
+         "mark": "new (round L1c)"
+        },
+        {
          "id": "app.design-system.looks.accent",
          "name": "Accent",
          "kind": "row",
@@ -1198,7 +1220,7 @@
          "status": "decided",
          "data": "D.app.theme.wobble",
          "part": "ap:look",
-         "help": "Neat · Sketchy · Doodle: Playful's hand-drawn frames drawn in code along the whole edge (RoughFrame), three seeds; Sketchy and Doodle rest entry cards tilted 1.6-2.6 degrees. Consent and system notices stay plain. A design cell; Playful Sketchy.",
+         "help": "Neat · Sketchy · Doodle: Playful's hand-drawn frames drawn in code along the whole edge (RoughFrame), three seeds, a bubble's tail in the same outline. At rest a card with words tilts at most 1 degree, a picture 1.6-2.1, a badge or sticker 2.1-2.6 (one token per kind). Consent and system notices stay plain. A design cell; Playful Sketchy.",
          "block": "M2.0",
          "mark": "new (round L1b)"
         },
@@ -1258,6 +1280,7 @@
          "status": "decided",
          "flag": "DEV",
          "lab": [
+          "ap:tok",
           "ap:adds"
          ]
         }
@@ -1350,12 +1373,12 @@
          "status": "decided",
          "data": "D.theme",
          "part": "ap:tok",
-         "help": "The four durations and the easing.",
+         "help": "The durations, the easings and the stagger (the presets of 1.2.5 read them).",
          "block": "M2.0"
         },
         {
          "id": "app.design-system.tokens.effects-alphas",
-         "name": "Effects alphas",
+         "name": "Alphas",
          "kind": "list",
          "status": "decided",
          "data": "D.theme",
@@ -1414,7 +1437,10 @@
         {
          "id": "ap:type",
          "name": "Type",
-         "status": "decided"
+         "status": "decided",
+         "lab": [
+          "ap:type"
+         ]
         },
         {
          "id": "ap:icons",
@@ -1426,13 +1452,19 @@
         },
         {
          "id": "ap:frames",
-         "name": "Playful frames",
-         "status": "decided"
+         "name": "Shapes and frames",
+         "status": "decided",
+         "lab": [
+          "ap:frames"
+         ]
         },
         {
          "id": "ap:surf",
          "name": "Surfaces",
-         "status": "decided"
+         "status": "decided",
+         "lab": [
+          "ap:surf"
+         ]
         }
        ],
        "rows": [
@@ -1482,6 +1514,16 @@
          "help": "W's kids kit as Playful's icon set.",
          "block": "M15",
          "note": "Designed in L15."
+        },
+        {
+         "id": "app.design-system.primitives.shapes",
+         "name": "Shapes",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:frames",
+         "help": "The content motif (Arch · Scallop · Cartouche · Soft: TsMaskedImage) and Playful's drawn frame from three seeds with a bubble's tail in the same outline (RoughFrame), drawn as samples.",
+         "block": "M2.0",
+         "mark": "new (round L1c)"
         },
         {
          "id": "app.design-system.primitives.playful-frames",
@@ -1538,7 +1580,7 @@
          "status": "decided",
          "data": "D.theme",
          "part": "ap:comp",
-         "help": "Each shared component with its options (design cells where it declares them), declared properties, words (Aa) and demo: button, icon button, chip (Edge fade), segmented, switch, slider, row and list, tile, panel, sheet, top bar, dialog, messages (Cue surface), badge, progress, loading (Tiles), bubble, choice, the Stamp, the type roles (Question), the Media frame, the Reconstruction label and How we know. Each component › Variants · Parts · States (read only, with demos) · Enter and exit (a 1.2.5 preset).",
+         "help": "Each shared component with its options (design cells where it declares them), declared properties, words (Aa) and demo: button, icon button, chip (Edge fade), segmented, switch, slider, row and list, tile, panel, sheet, top bar, dialog, messages (Cue surface), badge, progress, loading (Tiles), bubble, choice, the Stamp, the type roles (Question), the Media frame, the Reconstruction label and How we know. Each component › Variants · Parts · States · Enter and exit (read only, from its declaration; the kit page draws each); a list's rows and a choice's options › Entrance (a design cell: Rise · Alternate sides · Fade · None).",
          "rows": [
           {
            "id": "app.design-system.components.app-state-notices",
@@ -1611,7 +1653,7 @@
        "role": "[D]",
        "owner": "services",
        "status": "decided",
-       "sub": "the shared enter and exit presets, and what Reduce Motion keeps",
+       "sub": "the shared enter and exit presets, the UI cues, and what Reduce Motion keeps",
        "help": "",
        "block": "M2.0",
        "shown": "planned",
@@ -1627,6 +1669,14 @@
          "status": "decided",
          "lab": [
           "ap:motion"
+         ]
+        },
+        {
+         "id": "ap:uicues",
+         "name": "Cues",
+         "status": "decided",
+         "lab": [
+          "ap:uicues"
          ]
         }
        ],
@@ -1650,6 +1700,17 @@
          "part": "ap:motion",
          "help": "What still moves when the visitor asks for less motion: a fade, or nothing.",
          "block": "M2.0"
+        },
+        {
+         "id": "app.design-system.motion.cues",
+         "name": "Cues",
+         "kind": "list",
+         "status": "decided",
+         "data": "D.card.fb.events",
+         "part": "ap:uicues",
+         "help": "Tap · Open · Found · Reward · Soft oops · Page turn: each On, its volume, its haptic pattern and its sound (a short file); quiet by default, the phone's silent switch and the visitor's Sounds and Vibration keep them quiet, Reduce Motion keeps them. The other cues stay 1.4's.",
+         "block": "M2.0",
+         "mark": "new (round L1c)"
         }
        ]
       },
@@ -3881,7 +3942,7 @@
        "status": "decided",
        "data": "D.effects.looks",
        "part": "mk:looks",
-       "help": "Point, region and marker effect looks (pulse, ripples, halo, beacon), intro, idle, how the marker reacts to a tap; each named, based on a framework look, Used by N.",
+       "help": "Point, region and marker effect looks (pulse, ripples, halo, beacon), intro, idle, how the marker reacts to a tap; each named, based on a framework look, Used by N. A point look's label style: Content plate (the default: the story's own words on the wall, a dense paper plate with the display face and the motif's top; Playful's Fredoka on a drawn plate), Glass chip or Words with a halo.",
        "note": "The Lab's look \"Classic\" is named Pin (P16)."
       },
       {

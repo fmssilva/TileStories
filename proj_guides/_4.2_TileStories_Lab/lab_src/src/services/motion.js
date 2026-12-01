@@ -95,4 +95,9 @@ var MOTION_PRESETS=[
 function uiEnter(el,preset,i){if(!el)return el;el.classList.add("ts-enter","ts-enter--"+(preset==="side"&&i%2?"side-r":preset));if(i!=null)el.style.setProperty("--i",i);return el}
 function uiExit(el,done){if(!el)return;var ms=motionMs("exit");if(!ms){if(done)done();return}el.classList.add("ts-exit--fade");setTimeout(function(){if(done)done()},ms)}
 // One preset's classes for a markup string (the same as uiEnter, for parts drawn as html)
-function uiEnterCls(preset,i){return"ts-enter ts-enter--"+(preset==="side"&&i%2?"side-r":preset)}
+function uiEnterCls(preset,i){return!preset||preset==="none"?"":"ts-enter ts-enter--"+(preset==="side"&&i%2?"side-r":preset)}
+/* round L1c: a surface's entrance plays once, when it appears (the card opening, a first page turning), never on a later redraw: the host arms
+   its moment and asks uiEntering while it draws (within --ts-duration-slow of the moment). Unity: UiMotion.Enter on the view's first attach */
+var UI_ARMED={};
+function uiEnterArm(k){UI_ARMED[k]=performance.now()}
+function uiEntering(k){return performance.now()-(UI_ARMED[k]==null?-1e9:UI_ARMED[k])<Math.max(1,themeMs("--ts-duration-slow"))}

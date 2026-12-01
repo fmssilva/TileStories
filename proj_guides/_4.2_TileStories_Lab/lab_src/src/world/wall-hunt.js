@@ -71,7 +71,7 @@ function huntShowFind(k){var H=ui.hunt;H.i=k;H.clock=0;H.tick=performance.now();
   huntPaint();stopSpeech();say(huntPrompt(huntCur()),function(){},function(){emit("hunt.said")});emit("hunt.find",H.list[k].id)}
 
 /* ----- found: by the ring's hold or a tap; how ("hold" | "tap" | "photo"), the zone found ----- */
-function huntGot(it,zoneId,how){var H=ui.hunt;if(!H||H.found[it.id])return false;var other=it!==huntCur();H.found[it.id]=zoneId;haptic();
+function huntGot(it,zoneId,how){var H=ui.hunt;if(!H||H.found[it.id])return false;var other=it!==huntCur();H.found[it.id]=zoneId;feedback("found");
   var z=zoneById(zoneId),m=zoneMid(z),s=worldToScreen(m.x,m.y);huntGlint(s);if(!huntStill()){var r=ph.querySelector(".gdseek");if(r)r.classList.add("got")}
   azCelebrate("the hunt: found");albumLook(zoneId);if(typeof gdLog==="function")gdLog("event","the hunt: "+it.id+" found ("+how+", zone "+zoneId+")");emit("hunt.found",it.id,zoneId,how);
   if(H.host){var cb=H.host.onFound;huntEnd("found for its host",true);cb(it,zoneId,how);return true}

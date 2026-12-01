@@ -151,10 +151,10 @@ def files():
     for f in sorted(os.listdir(mu)):
         if os.path.isfile(os.path.join(mu, f)):
             out.append(('music/' + f, os.path.join(mu, f)))
-    sf = os.path.join(ROOT, 'sfx')   # the scenes' sounds: sounds.js and each scene's MP3s (its sfx.json, the generation log, stays home)
+    sf = os.path.join(ROOT, 'sfx')   # the scenes' sounds: sounds.js, each scene's MP3s and the UI cues' WAVs (sfx/ui/) (its sfx.json, the generation log, stays home)
     for base, _, fs in sorted(os.walk(sf)):
         for f in sorted(fs):
-            if f == 'sounds.js' or f.endswith('.mp3'):
+            if f == 'sounds.js' or f.endswith('.mp3') or f.endswith('.wav'):
                 src = os.path.join(base, f)
                 out.append(('sfx/' + os.path.relpath(src, sf).replace('\\', '/'), src))
     out += hero_files()

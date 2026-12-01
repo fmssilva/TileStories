@@ -63,7 +63,7 @@ function stCardFacts(pt,list){var ids=stCardIds(pt),me=ids[0]?placeById(ids[0]):
 function stCardHtml(pt){if(!stShelfOn())return"";var c=stCtx(),list=stCardStories(pt);if(!list.length)return"";var mem=stMem(),pick=storyCardPick(stCardFacts(pt,list)),by={};list.forEach(function(x){by[x.id]=x});
   var ids=stCardIds(pt),me=ids[0]?placeById(ids[0]):null,sec=me&&typeof findSecOf==="function"?findSecOf(me):"";
   return'<section class="st-shelf" data-stshelf="'+esc(pt)+'"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("st_shelf_here")+'</b>'+
-    compHtml("list",{rows:pick.ids.map(function(id){var x=by[id],f=stShelfFacts(x,c);f.heard=storyIsHeard(mem,x.id);return stShelfRow(f)})})+
+    compHtml("list",{enter:uiEntering("card"),rows:pick.ids.map(function(id){var x=by[id],f=stShelfFacts(x,c);f.heard=storyIsHeard(mem,x.id);return stShelfRow(f)})})+
     (pick.more?compHtml("button",{label:fmt(TXT("st_more"),fmtNum(pick.more)),kind:"text",size:"s",hook:"st-more",attrs:' data-stmore="'+esc(sec)+'"'}):"")+'</section>'}
 /* More stories ›: Explore › Stories, scrolled to the place's section of the shelf */
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-stmore]");if(!t)return;e.preventDefault();e.stopPropagation();feedback("tap");

@@ -42,9 +42,6 @@ var APP_TOKEN_ROWS={"--ts-card-gutter":["Card gutter","The card's side margin: b
   "--ts-balloon-string":["Tour balloon: string","The string from the place to the balloon at rest, 2 pt; stretched toward the leash it thins to under half, slack it sags."],
   "--ts-duration-spring":["Tour balloon: spring","The time the balloon's spring settles in as it follows the phone along the wall: 0.35 s, no wobble (Fun one soft overshoot); under Reduce Motion it fades to its new place."],
   "--ts-on-scrim-3":["Muted words on dark","The always-dark viewer's and player's third step (a credit, a counter): #BDB6AA in both modes, 9.8:1 on the player's black."]};
-// Read-only rows for the theme's fixed values: the value now (the bar's profile), its role
-function appTokenRows(names){var t=themeResolve(themeMode(),themePicks());return names.map(function(n){var r=APP_TOKEN_ROWS[n],v=String(t[n]===undefined?"":t[n]);
-  return rowRo(r[0],n.replace("--ts-","")+": "+(themeRgba(v)?v:v.replace(/var\(--ts-([a-z0-9-]+)\)/g,"$1")),r[1])}).join("")}
 /* the developer-only free colours: the table's own values a developer may try (the mode the phone shows), with the ground each is read on */
 /* [token, label, the other colour of its pair, the bar, true when the token is the ground] */
 var APP_FREE=[["--ts-ink","Ink (body text)","--ts-sheet-open",7],["--ts-ink-2","Secondary ink","--ts-sheet-open",7],["--ts-sheet-open","The card's ground","--ts-ink",7,true],
@@ -154,20 +151,36 @@ function edApp(){var h="";
     /* the style and the mode a new visitor starts on (call 75 d: the theme's own picks, edited here; 1.1's defaults read them) */
     row("Style a visitor starts on",pseg("D.app.theme.style",themeOptions("style").map(function(o){return o.option}),themeOptions("style").map(function(o){return APP_OPT_LABEL[o.option]||o.option})),APP_KNOB_HELP.style+" The visitor's own pick wins over it (Settings, the scope bar). Every audience starts on it: the style has nothing to do with the audience. A wall may start on its own (Places › 3.1 Theme).")+
     row("Mode a visitor starts on",pseg("D.app.theme.mode",["follow","light","dark"],["Phone","Light","Dark"]),"Light or dark until the visitor picks one in Settings (their pick wins on their phone). Phone by default: the phone's own light or dark appearance, as the visitor set it. Light or Dark: always that mode. A wall may start on its own (Places › 3.1 Theme).")+
-    appAccentRow()+appTokenRows(["--ts-on-scrim-3"]),1);
+    appAccentRow()+
+    /* round L1c (the developer: the wall may be outdoors): Bright light, world/bright-light.js */
+    row("Bright light",pseg("D.app.brightLight.mode",["auto","off"],["Auto","Off"]),"Outdoors in sun the camera's picture washes the glass out. Auto (the default): past the threshold below (the camera frame's mean brightness: Unity's AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' shadow stronger, in every look. Off: the look's own glass always.")+
+    row("Bright light from",pslider("D.app.brightLight.threshold",0.5,1,0.05),"The camera frame's mean brightness (0-1) at which Bright light turns on: 0.8 by default, a sunlit wall of pale tiles. Try it with Ask Azu's console › Camera light.",true),1);
   h+=fo("ap:depth",'Depth and motion <span class="sub">· corners, spacing, edges, the focus ring, shadows, tints, glass, motion</span>',["new","NEW"],
-    appKnobRow("roundness","Roundness")+appKnobRow("cards","Block cards")+appKnobRow("density","Density")+appTokenRows(["--ts-card-gutter"])+appKnobRow("edges","Control edges")+appKnobRow("focus","Focus ring")+appKnobRow("shadows","Shadows")+appTokenRows(["--ts-shadow-ring","--ts-shadow-text","--ts-tint-faint","--ts-tint-wash","--ts-tint-ring","--ts-tint-cue"])+
+    appKnobRow("roundness","Roundness")+appKnobRow("cards","Block cards")+appKnobRow("density","Density")+appKnobRow("edges","Control edges")+appKnobRow("focus","Focus ring")+appKnobRow("shadows","Shadows")+
     appKnobRow("depth","World depth")+appKnobRow("voice","Type voice")+appKnobRow("motif","Shape motif")+appKnobRow("buttons","Button colours")+appKnobRow("wobble","Wobble")+
-    appKnobRow("glass","Glass")+appKnobRow("motion","Motion level")+appTokenRows(["--ts-duration-pulse","--ts-duration-drift","--ts-duration-long","--ts-ease-in-out"])+appTokenRows(["--ts-balloon-bead","--ts-balloon-caption","--ts-balloon-panel","--ts-balloon-string","--ts-duration-spring"]),1);
+    appKnobRow("glass","Glass")+appKnobRow("motion","Motion level")+edRefRow("Its tokens (the card gutter, the shadows, the tints, the durations, the balloon's sizes)",null,"1.2.2","ap:tok"),1);
   h+=fo("ap:motion",'Motion <span class="sub">· the shared enter and exit presets, and what Reduce Motion keeps</span>',["new","NEW"],appMotionRows,1);
   h+=fo("ap:fonts",'Fonts <span class="sub">· the faces of the UI and the marker labels: one library (Unity\'s FontKeyLibrary)</span>',["new","NEW"],appFonts,1);
+  h+=fo("ap:type",'Type <span class="sub">· the text steps and the type roles</span>',null,appTypeRows,1);
+  h+=fo("ap:frames",'Shapes and frames <span class="sub">· the content motif, the drawn frame and its tail</span>',null,appShapeRows,1);
+  h+=fo("ap:surf",'Surfaces <span class="sub">· glass, solid, ink and the picture under them, in the four looks</span>',null,appSurfRows,1);
   h+=fo("ap:icons",'UI icons <span class="sub">· the one line set on the 24 grid, drawn by uiIcon()</span>',["new","NEW"],appIcons,1);
   h+=fo("ap:comp",'Components <span class="sub">· App › Design system: the UI parts every screen and the card share</span>',["new","NEW"],appComponents,1);
   h+=fo("ap:set",'Settings shows <span class="sub">· what the visitor may change, each switched in its own element (read only here)</span>',["new","NEW"],appSettingsRows,1);
+  h+=fo("ap:tok",'Tokens <span class="sub">· developer rows: every token by family, its value in the four looks</span>',null,appTokens,1);
   h+=fo("ap:adds",'Additions for the ThemeAsset <span class="sub">· App › Design system: every value Unity does not hold yet, and its approval</span>',["new","NEW"],appAdditions,1);
   h+=fo("ap:free",'Free colours <span class="sub">· the table\'s values in the bar\'s look and mode, with their contrast</span>',LAB_ONLY,appFreeRows,1);
   return h}
 
+/* ----- round L1c: App › 1.2.3 Primitives: the text steps (core/profile.js TEXT_STEPS), the shapes (components/shapes.js: each motif and
+   RoughFrame drawn here at a sample size), the surfaces (the Panel's grounds in the four looks), read only ----- */
+function appTypeRows(){return rowRo("Text steps",Object.keys(TEXT_STEPS).map(function(k){return k.toUpperCase()+" "+TEXT_STEPS[k]}).join(" · ")+" · a "+THEME_TEXT_FLOOR+" pt floor","Every size on a token times the visitor's text step (Settings), never under the floor. Unity: the .ts-text-<step> classes.")+
+  edRefRow("Type roles (title, eyebrow, body…): font, size step, weight",null,"1.2.4","ap:c:type")}
+function appShapeRows(){var w=120,h=84,r=parseFloat(themeVar("--ts-radius-l"))||20,rise=parseFloat(themeVar("--ts-arch-rise"))||0.32,svg=function(d){return'<svg class="apshape" viewBox="-6 -6 '+(w+12)+' '+(h+12)+'" aria-hidden="true"><path d="'+d+'"/></svg>'};
+  return row("Content motif",'<div class="apshapes">'+["arch","scallop","cartouche","soft"].map(function(m){return'<figure>'+svg(shapePath(w,h,m,rise,r))+'<figcaption>'+esc(APP_OPT_LABEL[m]||m)+'</figcaption></figure>'}).join("")+'</div>',"The shape of the story's own parts (1.2.1 Shape motif): Arch, Scallop, Cartouche, Soft. Unity: TsMaskedImage (_Motif, _ArchRise).")+
+    row("Drawn frame",'<div class="apshapes">'+[0,1,2].map(function(k){return'<figure>'+svg(shapeRough(0,0,w,h,24,k,2.5,k===2?{side:"b",pos:w*0.4,depth:12,half:10}:null))+'<figcaption>seed '+(k+1)+(k===2?" · its tail":"")+'</figcaption></figure>'}).join("")+'</div>',"Playful's hand-drawn frame (1.2.1 Wobble), drawn in code along the whole edge from three seeds; a bubble's tail in the same outline. Unity: RoughFrame (Painter2D).")}
+function appSurfRows(){return row("Grounds",'<div class="apface">'+APP_LOOKS4.map(function(l){return'<span class="ts-app ts-theme-'+D.theme.key+' ts-mode-'+l[1]+' ts-style-'+l[0]+' apsurf">'+["glass","solid","ink"].map(function(k){return compHtml("panel",{kind:k,html:'<small>'+k+'</small>'})}).join("")+'</span>'}).join("")+'</div>',
+    "The Panel's grounds in Premium and Playful, light and dark: glass (the app's, denser under Bright light), solid, ink (system notices). A picture lies under the immersive card's scrim (1.3.5). Unity: PanelView's USS classes.")}
 /* ----- The look assets (EDITOR_INDEX 1.2): Fonts and UI icons ----- */
 /* the faces: one library for the UI and the marker labels (core/theme.js's THEME_FONTS; Unity: FontKeyLibrary, _2.0); each face's role and its
    Unity key; the display face is the look's closed choice (Premium: the theme's own type, Playful: its look option's), the body face the
@@ -224,12 +237,23 @@ function appAdditions(){var L=themeAdditions(),n=function(s){return L.filter(fun
    editing the cell of the profile bar's style and mode), then what each use may set (its declared properties, EDITOR_INDEX §1.4) and its Unity home. Each row's demo opens the kit
    page at its part ----- */
 // One component's rows
+/* the shared presets each component's surfaces take (services/motion.css; 1.2.5) */
+var COMP_MOTION={message:"Drop in (a notice), exit Fade",dialog:"Pop, exit Fade",bubble:"Pop from its tail's side, exit Fade",panel:"Rise, exit Fade",sheet:"Slide from its edge (its stops)",
+  iconButton:"Pop, staggered in a row (On tap)",button:"Pop (a page's main), the press: down 70 ms, up 220 ms",badge:"Pop",recon:"Fade",media:"Reveal (the picture through its frame)",navBar:"none: it stays; its chosen disc moves",
+  stamp:"Pop to 1.15 and back (a reward, under 1.5 s)",progress:"its value eases",chip:"Fade (a filter's change)"};
+// One facet of a component's declaration: its declared properties whose name matches, with what each offers
+function compFacet(sp,re){return sp.props.filter(function(p){return re.test(p[0])}).map(function(p){return p[0]+": "+p[1]}).join(" · ")}
 function appCompRows(id,users){var sp=COMPONENTS[id];
   return(sp.options||[]).map(function(op){var path="D.app.components."+id+"."+op.key,
       ctrl=op.values.length>4?psel(path,op.values.map(function(v,i){return[v,op.labels[i]]})):pseg(path,op.values,op.labels);
     return row(op.label,ctrl,op.help+(op.varies?" Varies by style and mode (EDITOR_INDEX §1.4): each keeps its own value; this row edits the profile bar's.":""))}).join("")+compUsedRows(id,users||{})+
     /* a card part has no app-wide option: its uses' settings are the card's (Detail Card), edited there; here, a reference to them */
     (sp.home?edRefRow("Its settings",null,sp.home.node,sp.home.fo):"")+
+    /* round L1c (E §1 L3): Variants · Parts · States · Enter and exit, read from its declaration (the kit page shows each) */
+    rowRo("Variants",compFacet(sp,/^(kind|size|layout|form|variant|width|shape|indicator|surface|tone)$/)||"one form","Its kinds and sizes: what a use picks among (read only; the kit page draws each).")+
+    rowRo("Parts",(sp.parts||[sp.cls]).join(" · "),"Its named parts (Unity: the child elements of its View).")+
+    rowRo("States",compFacet(sp,/^(state|chosen|selected|disabled|on|result|value|stop|stops)$/)||"none (one state)","Its states: pressed, chosen, disabled, done… (read only; Reduce Motion keeps a press's sunk state).")+
+    rowRo("Enter and exit",COMP_MOTION[sp.id]||(compOption(sp.id,"enter")?"its Entrance option above (Rise · Alternate sides · Fade · None), staggered":"none: it shows with its surface"),"The shared preset it takes (1.2.5 Motion): Calm without overshoot, Reduced a 0.2 s fade, Still at once.")+
     rowRo("Each use sets",sp.props.map(function(p){return p[0]+": "+p[1]}).join(" · "),"The declared properties: what a screen, a block or the guide sets on its own use of the part (EDITOR_INDEX §1.4: declared properties only). Every other value is the component's, read from the theme.")+
     rowRo("Unity",sp.unity,"Its home in Unity: Runtime/UI/Components/ (the rule UiRenderTargetGuardTests: a component never names its host).")}
 /* call 65 b: the blocks that draw each component (Used by N blocks), so the developer sees what an edit reaches: every kind's preview on

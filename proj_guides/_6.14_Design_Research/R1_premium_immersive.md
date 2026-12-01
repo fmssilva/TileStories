@@ -253,7 +253,7 @@
 5. In P7 the picture covers ≥ 45 % of the panel area, with no inset border around it.
 6. Title ≥ 1.6 × body on the panel; Display XL ≥ 3.5 × body on Start.
 7. In P9 the panel's angle to the camera is ≤ 20° while the wall is turned 30°. Labels never fall under 13 pt on screen.
-8. In P8 at t = 0.1 the panel's scale centre is within 8 pt of the marker.
+8. In P8 the line draws first, then the panel grows from the end of its line: its scale centre is within 8 pt of the line's end (where the line meets the panel), never the marker.
 9. In P11 there is one hero picture (never two copies) and the title is mid-path.
 10. Calm: no frame has scale > 1.0. Reduced: every frame has scale 1 and translate 0, and the whole change ends in ≤ 0.2 s.
 11. Every radius, size, alpha and duration resolves to a token (`UiKitGuardTests`; Lab: no literal in `components/`).

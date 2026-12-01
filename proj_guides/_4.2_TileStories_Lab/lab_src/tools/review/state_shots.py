@@ -10,12 +10,12 @@ from labpage import PROFILES, DEVICES, open_page, run, base, shot, sheet, main, 
 STATES = {
     'wall': '',
     'explore': 'LAB.noCamera=true;goScreen("explore",{stop:"closed",reset:true});',
-    'card_peek': 'goScreen("card",{stop:"peek"});',
-    'card_half': 'goScreen("card",{stop:"half"});',
-    'card_full': 'goScreen("card",{stop:"full"});',
-    'settings': 'goScreen("card",{stop:"half"});openOverlay("settings");',
-    'dock_tour': 'goScreen("card",{stop:"half"});renderAll(false);startTour();',
-    'onboarding': 'goScreen("card",{stop:"half"});D.app.onboarding.askAudience="card";P.profile.asked=false;',
+    'card_peek': 'goScreen("main",{stop:"peek"});',
+    'card_half': 'goScreen("main",{stop:"half"});',
+    'card_full': 'goScreen("main",{stop:"full"});',
+    'settings': 'goScreen("main",{stop:"half"});openOverlay("settings");',
+    'dock_tour': 'goScreen("main",{stop:"half"});renderAll(false);startTour();',
+    'onboarding': 'goScreen("main",{stop:"half"});D.app.onboarding.askAudience="card";P.profile.asked=false;',
 }
 WAIT = {'dock_tour': 2500}
 

@@ -349,7 +349,7 @@ USS keywords only (USS has no `cubic-bezier`). ease-out-back's overshoot is fixe
 8. Calm: no loop the visitor didn't start; entrances keep, without overshoot.
 9. Reduced: no transform change during any entrance (opacity ≤ .2 s, or a cut); a press still shows its sunk state.
 10. AR: live wall ≥ 75 % of the pixels; ≤ 5 labels; ≤ 1 loop in view.
-11. Wall labels: no hard shadow, no tilt, Atkinson.
+11. Wall labels: no hard shadow, no tilt; Fredoka on a drawn plate.
 12. System notice: no frame, tilt, role colour or Azu; no overshoot.
 13. Consent: no doodle, tilt or Azu; Yes = No in size and weight; nothing pre-ticked.
 14. Targets ≥ 48 pt; main ≥ 56; choice tiles ≥ 120 pt tall.

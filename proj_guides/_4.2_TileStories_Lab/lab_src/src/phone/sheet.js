@@ -27,6 +27,6 @@ ph.addEventListener("click",function(e){var t=e.target;
   /* a tap on the bar: card/contents.js (the jump rule and More) */
   if(t.closest("[data-locate]")||t.closest('[data-act="locate"]')){feedback("locate");sheetTo("peek");renderPhone(false);var m=ph.querySelector('[data-marker="painting"]');if(m)markerFound(m);return}
   var kq=t.closest(".kq [data-kqa]");if(kq&&!kq.closest(".kq").querySelector(".ts-choice__opt--correct"))feedback(kq.dataset.ok?"right":"wrong");
-  if(t.closest(".bprev"))feedback("tap")},true);
+  if(t.closest(".bprev"))feedback("page")},true);
 /* captures: #pshot=<stop>|<scroll px> */
 if(location.hash.indexOf("#pshot=")===0)setTimeout(function(){var p=decodeURIComponent(location.hash.slice(7)).split("|");P.profile.motion="reduced";goScreen("main",{stop:p[0]||"half"});renderAll(false);setTimeout(function(){scr.scrollTop=+(p[1]||0);barAfterHero();topBand()},250)},50);

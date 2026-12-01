@@ -460,7 +460,7 @@ function gdPagePaint(anim){var Pl=G.gd.pages,n=gdPageNow();if(!Pl||!n||noDraw)re
   var off=kind==="camera"&&(Pl.cam==="refused"||Pl.cam==="settings"),t=off?it.offTitle:n.direct?"":it.title,s=off?it.offSays:n.direct?"":it.says;
   var art=kind==="camera"?'<div class="gdpg-cam'+(off?" off":"")+'">'+(off?GD_CAMOFF_SVG:GD_CAM_SVG)+'</div>':gdPgAzu(it);
   var bs=off?[{word:it.offSettings,act:"settings"},{word:it.offRetry,act:"retry"}]:n.direct?[]:(it.buttons||[]).filter(function(b){return b&&b.word&&gdHasWords(b.word)}).slice(0,2);
-  var foot='<div class="gdpg-foot">'+bs.map(function(b,i){return'<button type="button" class="gdpg-b '+(i?"gdpg-sec":"gdpg-pri")+'" data-gdpg="'+b.act+'">'+TXH(b.word)+'</button>'}).join("")+
+  var foot='<div class="gdpg-foot">'+bs.map(function(b,i){/* round L1c: the kit's button (its lip in Playful), the first the main, the second outlined */return compHtml("button",{label:TXT(b.word),kind:i?"outline":"main",width:"full",attrs:' data-gdpg="'+b.act+'"',hook:"gdpg-b "+(i?"gdpg-sec":"gdpg-pri")})}).join("")+
     (off||n.direct?"":'<button type="button" class="gdpg-skip" data-gdpg="skip">'+TXH("gd_pg_skip")+'</button>')+'</div>';
   var mid='<div class="gdpg-mid">'+art+(t&&gdHasWords(t)?'<h2 class="gdpg-t">'+TXH(t)+'</h2>':"")+(s&&gdHasWords(s)?'<p class="gdpg-l">'+TXH(s)+'</p>':"")+'</div>';
   var sys=kind==="camera"&&Pl.cam==="prompt"?gdPgSys(it):kind==="camera"&&Pl.cam==="settings"?gdPgSet():"";
@@ -875,7 +875,7 @@ function gdFindHint(F){var dir=gdFindDir(F.p);F.dir=dir;var B=F.B;gdLog("event",
 /* the point's glint; a point off the screen: at the screen's edge on its side, an arrow towards it (the phone is not moved for the visitor) */
 function gdFindSpot(p){var s=gdFindXY(p),W=ph.offsetWidth,H=ph.offsetHeight,c={x:Math.min(Math.max(s.x,40),W-40),y:Math.min(Math.max(s.y,110),H-300)};c.edge=Math.hypot(c.x-s.x,c.y-s.y)>4?gdFindDir(p):"";return c}
 function gdFindGlint(p){var g=ph.querySelector(".gdfound");if(!g){g=document.createElement("div");g.setAttribute("aria-hidden","true");ph.appendChild(g)}var s=gdFindSpot(p);g.className="gdfound"+(motionOf("feedback")!=="play"?" still":"")+(s.edge?" edge e-"+s.edge:"");g.style.left=(s.x-34)+"px";g.style.top=(s.y-34)+"px";return s}
-function gdFindFound(F){F.state="found";var B=F.B;haptic();gdFindGlint(F.p);var r=ph.querySelector(".gdseek");if(r)r.classList.add("got");azCelebrate("Find it on the wall: found");gdLog("event","Find it on the wall: found (settled in the ring 1.2 s, after "+(F.clock/1000).toFixed(1)+" s)");
+function gdFindFound(F){F.state="found";var B=F.B;feedback("found");gdFindGlint(F.p);var r=ph.querySelector(".gdseek");if(r)r.classList.add("got");azCelebrate("Find it on the wall: found");gdLog("event","Find it on the wall: found (settled in the ring 1.2 s, after "+(F.clock/1000).toFixed(1)+" s)");
   gdBeatBody("","");gdBeatSay(TXT("tour_find_found"),function(){gdBT(B,"stepT",function(){gdFindBack(F,"found","acted")},900)})}
 function gdFindGiveUp(F,why){if(F.state!=="seek")return;F.state="shown";var B=F.B,m=ph.querySelector(".mascot");gdBTClr(B,"notNowT");gdBeatBody("","");var s=gdFindGlint(F.p);
   if(m&&guideSetting("mascot")!==false){m.classList.remove("gd-onbeat");m.classList.add("gd-findto");var mw=m.offsetWidth||56,mh=m.offsetHeight||64,W=ph.offsetWidth,cx=s.x-30;if(cx-mw/2<8)cx=s.x+30;var lx=Math.min(Math.max(cx-mw/2,8),W-8-mw);m.style.right=Math.round(W-lx-mw)+"px";m.style.top=Math.round(s.y-mh-14)+"px"}

@@ -74,15 +74,55 @@ function tapPicture(p,bx){var b=bx||placeBox(p),pl=D.wall.plane,pad=bx?0:0.18,w=
   return"background-image:url("+WALLS.lisbon.img()+");background-size:"+(pl.w/bw*100).toFixed(1)+"% "+(pl.h/bh*100).toFixed(1)+"%;background-position:"+(x0/(pl.w-bw)*100).toFixed(1)+"% "+(y0/(pl.h-bh)*100).toFixed(1)+"%"}
 
 /* open, close, act */
-function tapOpen(id,o){var p=D.wall.pois.filter(function(x){return x.id===id})[0];if(!p)return false;ui.tap={id:id,find:!!(o&&o.find),media:false,side:null,enter:true};WORLD.focus=id;WORLD.focusT0=performance.now()/1000;tapPaint();worldKick();emit("tap.opened",id);
+function tapOpen(id,o){var p=D.wall.pois.filter(function(x){return x.id===id})[0];if(!p)return false;ui.tap={id:id,find:!!(o&&o.find),media:false,side:null,enter:true};WORLD.focus=id;WORLD.focusT0=performance.now()/1000;tapPaint();worldKick();feedback("open");emit("tap.opened",id);
   /* what the opening drew over the wall (Today's city's direction for the place) is an obstacle: the spot again, the entrance from the start */
   if(ui.tap){ui.tap.enter=true;tapPaint()}return true}
 function tapClose(){var was=ui.tap;ui.tap=null;WORLD.focus=null;var l=ph.querySelector(".tapc:not(.tapdet)");if(l)l.remove();worldKick();if(was)emit("tap.closed",was.id)}
 /* a button: its action from the one registry, with the place's card and the place (one that stays keeps On tap open and draws it again);
    the summary card's own ✕ and a Coming soon place's tag aside */
 function tapAct(a){var p=ui.tap&&D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;var sp=ACTION[a];
-  if(sp&&sp.stays){sp.run(p.card,"tap",p.id);tapPaint();return}tapClose();if(a==="close"){renderPhone(false);return}
-  if(a==="soon")soonOpen(p.id);else if(sp)doAction(a,p.card,"tap",p.id)}
+  if(sp&&sp.stays){sp.run(p.card,"tap",p.id);tapPaint();return}var from=a==="card"?tapMorphFrom():null;tapClose();if(a==="close"){renderPhone(false);return}
+  if(a==="soon")soonOpen(p.id);else if(sp){doAction(a,p.card,"tap",p.id);if(from&&ui.view==="main"&&ui.stop!=="closed")tapMorph(from)}}
+/* ----- round L1c (R1 §4, check 9): On tap morphs into the card. The shared elements travel: the float's picture becomes the card's hero
+   and its title the hero's title, while the sheet rises under them (one hero picture in every frame: the card's own hero hidden until
+   they land). A place with several stories opens its Stories here list: the title travels to its row's title and the picture shrinks
+   into that row's tile, fading as it lands. Reduced: a cross-fade (the float fades out where it stood, the hero fades in). Lab: two clones on a layer, CSS transitions
+   on their box and font size; Unity: UiMorph, two VisualElements with USS transitions on left/top/width/height/font-size ----- */
+// A part's box in the phone's own px
+function tapPhRect(el){var r=el.getBoundingClientRect(),pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth||1;return{x:(r.left-pr.left)/q,y:(r.top-pr.top)/q,w:r.width/q,h:r.height/q}}
+// What travels, read from the open float before it closes (null with no float)
+function tapMorphFrom(){var f=ph.querySelector(".tapc:not(.tapdet) .tap-float"),nm=f&&f.querySelector(".tap-name");if(!nm)return null;
+  var pic=f.querySelector(".tap-bleed__pic")||f.querySelector(".tap-pic"),cs=getComputedStyle(nm),tg=f.querySelector(".tap-tagp")||f;
+  return{float:tapPhRect(f),floatHtml:f.outerHTML,pic:pic?{r:tapPhRect(pic),bg:getComputedStyle(pic).backgroundImage}:null,
+    name:{r:tapPhRect(nm),text:nm.textContent,font:cs.fontFamily,weight:cs.fontWeight,size:cs.fontSize,color:cs.color}}}
+// Where the picture and the title land: the card's hero and its title, else the Stories here row naming the place (its tile, its title)
+function tapMorphTo(from){var hero=scr.querySelector(".hero"),h2=hero&&hero.querySelector("h2");
+  /* the hero only when it shows at the sheet's stop (a list above it pushes it out of view); read with the sheet at its stop */
+  if(hero&&h2&&tapPhRect(hero).y+hero.offsetHeight/2<ph.offsetHeight)return{pic:hero,name:h2,hero:true};
+  var same=function(e){return e.textContent.trim()===from.name.text.trim()&&tapPhRect(e).y<ph.offsetHeight},nm=[].filter.call(ph.querySelectorAll(".ts-row__text b"),same)[0]||[].filter.call(scr.querySelectorAll("h2, h3"),same)[0],row=nm&&nm.closest(".ts-row");
+  if(nm)return{pic:row&&row.querySelector(".ts-row__tile")||nm,name:nm,hero:false};
+  /* a list that does not name the place (its stories under other titles): both shrink into the sheet's first heading and fade there */
+  var hd=[].filter.call(scr.querySelectorAll(".ts-type, h2, h3"),function(e){var y=tapPhRect(e).y;return e.offsetWidth&&y>0&&y<ph.offsetHeight})[0];
+  return hd?{pic:hd,name:hd,hero:false,loose:true}:null}
+// Run the morph from the float to the card now open (its sheet rising to its stop)
+function tapMorph(from){
+  /* where the sheet lands, not where it is now (it still rises): its transition held for one read, then it rises from where it was */
+  var cur=getComputedStyle(scr).top,trn=scr.style.transition,fin=scr.style.top;scr.style.transition="none";void scr.offsetHeight;
+  var to=tapMorphTo(from),hr=to&&tapPhRect(to.pic),tr=to&&tapPhRect(to.name);scr.style.top=cur;void scr.offsetHeight;scr.style.transition=trn;scr.style.top=fin;if(!to)return;tapMorphEnd();
+  var hero=to.pic,h2=to.name,end={pic:{x:hr.x,y:hr.y,w:hero.offsetWidth,h:hero.offsetHeight},name:{x:tr.x,y:tr.y,w:tr.w,h:tr.h}},cs=getComputedStyle(h2),
+    lay=document.createElement("div"),box=function(e,r){e.style.left=r.x.toFixed(1)+"px";e.style.top=r.y.toFixed(1)+"px";e.style.width=r.w.toFixed(1)+"px";e.style.height=r.h.toFixed(1)+"px"},
+    red=ph.classList.contains("ts-motion-reduced");
+  lay.className="tap-morph"+(red?" tap-morph--fade":"")+(to.hero?"":" tap-morph--row")+(to.loose?" tap-morph--loose":"");lay.setAttribute("aria-hidden","true");ui.tapMorph={from:from,end:end,red:red,hero:to.hero};
+  if(red){lay.innerHTML='<div class="tapc tap-morph__float">'+from.floatHtml+'</div>';var fc=lay.firstChild.firstChild;fc.style.transform="none";fc.style.left=from.float.x.toFixed(1)+"px";fc.style.top=from.float.y.toFixed(1)+"px";(to.hero?hero:hero.closest(".ts-row")||hero).classList.add("ts-enter","ts-enter--fade")}
+  else{var pc=document.createElement("div"),nm=document.createElement("div");pc.className="tap-morph__pic";nm.className="tap-morph__name";
+    pc.style.backgroundImage=from.pic?from.pic.bg:getComputedStyle(hero).backgroundImage;box(pc,from.pic?from.pic.r:from.float);
+    nm.textContent=from.name.text;box(nm,from.name.r);nm.style.fontFamily=from.name.font;nm.style.fontWeight=from.name.weight;nm.style.fontSize=from.name.size;nm.style.color=from.name.color;
+    lay.appendChild(pc);lay.appendChild(nm);hero.classList.add("tap-morph-wait");h2.classList.add("tap-morph-wait");ph.appendChild(lay);void lay.offsetWidth;
+    box(pc,end.pic);box(nm,end.name);nm.style.fontSize=cs.fontSize;nm.style.color=cs.color;nm.style.fontFamily=cs.fontFamily;pc.classList.add("tap-morph__pic--land")}
+  if(red)ph.appendChild(lay);
+  ui.tapMorphT=setTimeout(tapMorphEnd,themeMs("--ts-duration-slower")+60)}
+// Land: the card's own hero shows, the clones go
+function tapMorphEnd(){clearTimeout(ui.tapMorphT);ph.querySelectorAll(".tap-morph-wait").forEach(function(x){x.classList.remove("tap-morph-wait")});ph.querySelectorAll(".tap-morph").forEach(function(x){x.remove()});ui.tapMorph=null}
 
 /* a look whose tag or buttons sit lifted off the wall (on_wall, depth_cm: W's floating panels): how far those parts move from where they
    were laid out from the front as the phone turns (world/camera.js camLift: the parallax), null when nothing is lifted */
@@ -172,6 +212,17 @@ function tapTailHtml(b,E,s){var e=E.x<=b.x+0.5?"l":E.x>=b.x+b.w-0.5?"r":E.y<=b.y
   // its middle a quarter of its size outside the edge: the tail stands out, its inner corner stays in the padding
   if(e==="l")x=-m/4;if(e==="r")x=W+m/4;if(e==="t")y=-m/4;if(e==="b")y=H+m/4;return'<i class="tap-tail tap-tail--'+e+'" aria-hidden="true" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px"></i>'}
 
+/* round L1c (R2 check 6): a drawn bubble's tail is RoughFrame's (components/shapes.js data-tail): it grows the float by its length on the
+   side facing the marker (the float moved so its body stays where it was solved), its tip where the line now ends; the entrance grows
+   from the tip. b the solved box and E where the line met it (phone px), s the float's scale; returns the line's new end (else E) */
+function tapDrawnTail(f,b,E,s){var tg=f.querySelector(".tap-tagp.ts-drawn");if(!tg||!f.classList.contains("tap-float--drawn"))return E;
+  var W=b.w/s,H=b.h/s,x=(E.x-b.x)/s,y=(E.y-b.y)/s,e=x<=0.5?"l":x>=W-0.5?"r":y<=0.5?"t":"b",tw=tg.offsetWidth,th=tg.offsetHeight;
+  if(e==="b"&&Math.abs(th-H)>1||e==="r"&&Math.abs(tw-W)>1){delete tg.dataset.tail;return E}
+  var T=parseFloat(themeVar("--ts-bubble-tail"))||12,m=(parseFloat(themeVar("--ts-radius-xl"))||30)+T,along=e==="t"||e==="b",
+    pos=Math.max(m,Math.min((along?tw:th)-m,along?x:y));tg.dataset.tail=e+":"+pos.toFixed(1);
+  if(e==="l")f.style.left=(parseFloat(f.style.left)-T*s).toFixed(1)+"px";if(e==="t")f.style.top=(parseFloat(f.style.top)-T*s).toFixed(1)+"px";
+  var ox=along?pos:e==="l"?0:tw+T,oy=along?(e==="t"?0:th+T):pos;f.style.setProperty("--ox",ox.toFixed(1)+"px");f.style.setProperty("--oy",oy.toFixed(1)+"px");
+  return{x:b.x+(ox-(e==="l"?T:0))*s,y:b.y+(oy-(e==="t"?T:0))*s}}
 /* the layer: drawn for the open place at its place on the phone, each part from its component */
 function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet)");if(old)old.remove();if(!ui.tap||!worldOn()||ui.stop!=="closed")return;
   var p=D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;var T=tapLookOf(p),o=T.o,form=T.r.fx.form,enter=ui.tap.enter;ui.tap.enter=false;
@@ -227,10 +278,11 @@ function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet)");if(old)old.re
   f.style.setProperty("--ox",((sp.E.x-sp.b.x)/s).toFixed(1)+"px");f.style.setProperty("--oy",((sp.E.y-sp.b.y)/s).toFixed(1)+"px");
   if(onWall){/* on the wall: the float and its line in a layer laid on the wall's plane (the camera's own transform) */
     var pl=document.createElement("div");pl.className="tap-plane";d.appendChild(pl);var m=camPlace(pl),sh=function(q){return{x:q.x+m.x,y:q.y+m.y}};
-    pl.innerHTML=tapLineSvg(sh(sp.A),sh(sp.E),style);pl.appendChild(f);f.style.left=(sp.b.x+m.x).toFixed(1)+"px";f.style.top=(sp.b.y+m.y).toFixed(1)+"px";tapDepth(pl,f,sp,m,s)}
+    pl.appendChild(f);f.style.left=(sp.b.x+m.x).toFixed(1)+"px";f.style.top=(sp.b.y+m.y).toFixed(1)+"px";var E2=tapDrawnTail(f,sp.b,sp.E,s);ui.tap.spot.tip=E2;
+    pl.insertAdjacentHTML("afterbegin",tapLineSvg(sh(sp.A),sh(E2),style));tapDepth(pl,f,sp,m,s)}
   else{/* facing the phone: its middle where the wall's spot is seen (kept inside the band), the line from the marker on the screen to its nearest edge */
     var c=camProject(sp.b.x+sp.b.w/2,sp.b.y+sp.b.h/2,0),bd=tapBand(),bs={x:Math.max(bd.x0,Math.min(bd.x1-sp.b.w,c.x-sp.b.w/2)),y:Math.max(bd.y0,Math.min(bd.y1-sp.b.h,c.y-sp.b.h/2)),w:sp.b.w,h:sp.b.h},Es=tapNear(bs,sw.x,sw.y);
-    f.style.left=bs.x.toFixed(1)+"px";f.style.top=bs.y.toFixed(1)+"px";var tl=f.querySelector(".tap-tail");if(tl)tl.outerHTML=tapTailHtml(bs,Es,s);
+    f.style.left=bs.x.toFixed(1)+"px";f.style.top=bs.y.toFixed(1)+"px";var tl=f.querySelector(".tap-tail");if(tl)tl.outerHTML=tapTailHtml(bs,Es,s);Es=tapDrawnTail(f,bs,Es,s);
     d.insertAdjacentHTML("afterbegin",tapLineSvg(sw,Es,style))}}
 /* round L1b (R1 §3, 1.2.1 Depth): the float stands off the wall by --ts-depth-panel cm, turns --ts-lean of the way back toward the phone
    (never past --ts-lean-max degrees) and casts a soft contact shadow on the wall under it. Flat: none of it. Lab: a 3D transform on the

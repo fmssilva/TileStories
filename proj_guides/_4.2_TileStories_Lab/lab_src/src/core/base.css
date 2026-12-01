@@ -88,7 +88,10 @@ button:focus-visible:where(:not(.ts-app *)),select:focus-visible:where(:not(.ts-
 h1{font:600 clamp(24px,3.4vw,34px)/1.1 var(--display);margin:0;text-wrap:balance}
 /* the focus ring on the phone (the Lab's own is above): a control reached by the keyboard or switch control, the accent at the focus
    tint (100: the accent itself, in both App › 1.2 Focus ring options). Unity: a 2 pt outline element in FamilyTint(accent, step), USS :focus */
-:where(.ts-app) button:focus-visible,:where(.ts-app) select:focus-visible,:where(.ts-app) input:focus-visible,:where(.ts-app) textarea:focus-visible,:where(.ts-app) summary:focus-visible{outline:var(--ts-chosen-border) solid color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-focus) * 1%),transparent);outline-offset:var(--ts-chosen-border)}
+/* round L1c: every focusable kit part (a button, a field, a row, a slider, a link, a part with its own tabindex) takes the one ring:
+   --ts-focus-width, --ts-focus-gap, the accent at --ts-tint-focus (the Focus ring knob's options lay their halo outside it) */
+:where(.ts-app) button:focus-visible,:where(.ts-app) select:focus-visible,:where(.ts-app) input:focus-visible,:where(.ts-app) textarea:focus-visible,:where(.ts-app) summary:focus-visible,
+:where(.ts-app) a:focus-visible,:where(.ts-app) [tabindex]:not([tabindex="-1"]):focus-visible{outline:var(--ts-focus-width) solid color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-focus) * 1%),transparent);outline-offset:var(--ts-focus-gap)}
 /* the focus ring's halo (Focus ring = Halo, call 29): phone/shell.js lays this box on the ring's outer edge, so its soft shadow lies
    outside the ring (never in the gap): the accent at --ts-tint-focus-halo */
 .ts-focushalo{position:absolute;z-index:var(--ts-layer-dialog);pointer-events:none;box-shadow:0 0 var(--ts-space-2) var(--ts-space-1) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-focus-halo) * 1%),transparent)   /* unity: sprite (a soft ring sprite in FamilyTint(accent, the halo's tint), a second element outside the focus outline) */}

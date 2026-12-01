@@ -24,10 +24,12 @@
 .chs-foot{text-align:center}
 /* round L1b (R1 §2.8, R2 §2.7): the poster line in the look's Type voice (Editorial: Display XL, left-aligned, tight; Quiet: the hero size,
    centred) and, on the picture, the one loud action white (Premium) or the main with its lip (Playful). Choose's cards rest tilted in
-   Playful (the wobble's --ts-tilt, the storytree sequence by place) and enter from alternating sides */
+   Playful (a card with words at most 1 degree: --ts-tilt x the place's factor; its pictogram its own --ts-tilt-picture) and enter from alternating sides */
 .ts-voice-editorial .st-in{align-items:flex-start;text-align:left}
 .ts-voice-editorial .st-line{max-width:none}
 .ts-style-playful .chs .ts-choice__opt:nth-child(4n+1){rotate:calc(-1.05deg * var(--ts-tilt))}
 .ts-style-playful .chs .ts-choice__opt:nth-child(4n+2){rotate:calc(1.24deg * var(--ts-tilt))}
 .ts-style-playful .chs .ts-choice__opt:nth-child(4n+3){rotate:calc(-.76deg * var(--ts-tilt))}
 .ts-style-playful .chs .ts-choice__opt:nth-child(4n+4){rotate:calc(.86deg * var(--ts-tilt))}
+.ts-style-playful .chs .ts-choice__opt:nth-child(odd) .ts-choice__icon{rotate:calc(1deg * var(--ts-tilt-picture))}
+.ts-style-playful .chs .ts-choice__opt:nth-child(even) .ts-choice__icon{rotate:calc(-1deg * var(--ts-tilt-picture))}

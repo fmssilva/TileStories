@@ -253,6 +253,8 @@ function wallPlateDraw(c,b,q,C,e){var k=q.k,r=b.h/2;
 /* the screen's safe band in wall units: inside the phone, between the main screen's search and its action bar when they show */
 function wallLabelBand(e){var M=6,top=M,bot=e.H-M,sr=ph.querySelector(".mainc .mn-top"),br=ph.querySelector(".mainc .mn-bar"),tc=ph.querySelector(".tc--menu");
   if(sr)top=Math.max(top,sr.offsetTop+sr.offsetHeight+M);if(br)bot=Math.min(bot,br.offsetTop-M);
+  /* round L1c: a system notice docked under the search keeps the names below it (none peeks out behind it) */
+  var sd=ph.querySelector(".ts-sysdock--top");if(sd&&sd.offsetHeight){var pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth||1;top=Math.max(top,(sd.getBoundingClientRect().bottom-pr.top)/q+M)}
   // round B1: the time control open low on the screen keeps the names above it
   if(tc)bot=Math.min(bot,tc.offsetTop-M);
   return{x0:(M-e.g.ox)/e.sc,x1:(e.W-M-e.g.ox)/e.sc,y0:(top-e.g.oy)/e.sc,y1:(bot-e.g.oy)/e.sc}}
@@ -270,16 +272,18 @@ function wallLabelsDraw(e){var L0=WORLD.labels;WORLD.labels=[];WORLD.placed=[];i
   var res=labelsPlace(items,obs,wallLabelBand(e),o,u,{x0:-e.g.ox/e.sc,x1:(e.W-e.g.ox)/e.sc,y0:-e.g.oy/e.sc,y1:(e.H-e.g.oy)/e.sc});
   // round P10.6 (call 137 b): a feature reads where the labels landed (the welcome: a label with no free spot beside Azu moves Azu)
   emit("wall.labelsPlaced",items,res,obs);
-  L0.forEach(function(q,i){var r=res[i],P=q.P,k=q.k,b={x:r.x,y:r.y,w:q.box.w,h:q.box.h},y=b.y+b.h/2;WORLD.placed.push({fam:P.label_style==="plate"?{family:"content",ground:"paper",face:P.label_face==="display"?"display":"body",shape:C.drawn&&C.wobble>0?"drawn":C.motif==="soft"?"pill":"arch"}:null,id:items[i].id,text:q.text,x:(b.x*e.sc+e.g.ox),y:(b.y*e.sc+e.g.oy),w:b.w*e.sc,h:b.h*e.sc,hidden:r.hidden,off:!!r.off,moved:r.moved});if(r.hidden)return;
+  L0.forEach(function(q,i){var r=res[i],P=q.P,k=q.k,b={x:r.x,y:r.y,w:q.box.w,h:q.box.h},y=b.y+b.h/2;WORLD.placed.push({fam:P.label_style==="plate"?{family:"content",ground:"paper",face:P.label_face==="display"?"display":"body",shape:C.drawn&&C.wobble>0?"drawn":C.motif==="soft"?"pill":"arch"}:null,id:items[i].id,text:q.text,x:(b.x*e.sc+e.g.ox),y:(b.y*e.sc+e.g.oy),w:b.w*e.sc,h:b.h*e.sc,hidden:r.hidden,off:!!r.off,moved:r.moved,
+      /* round L1c: its ink and its words' size on the phone, for the contrast walk (components/ds-scenes.js) */
+      ink:P.label_style==="plate"||P.label_style==="chip"?C.labelInk:C.mode==="light"?c32(WALL_ART.under,1):c32(WALL_ART.white,1),px:q.pt*k*e.sc});if(r.hidden)return;
     c.save();c.globalAlpha=q.alpha;
     if(o.enabled&&o.leader_lines_enabled&&q.p&&r.moved>o.leader_line_min_distance_px){var tx=Math.max(b.x,Math.min(b.x+b.w,q.p.pos.x)),ty=Math.max(b.y,Math.min(b.y+b.h,q.p.pos.y));
       c.save();c.globalAlpha=q.alpha*o.leader_line_opacity;c.strokeStyle=C.labelInk;c.lineWidth=1.2*k;if(o.leader_line_style==="dashed")c.setLineDash([3*k,3*k]);c.beginPath();c.moveTo(q.p.pos.x,q.p.pos.y);
       if(o.leader_line_style==="elbow")c.lineTo(q.p.pos.x,ty);c.lineTo(tx,ty);c.stroke();c.restore()}
     c.font=wallLabelFont(P,q.pt,k);c.textBaseline="middle";
-    if(P.label_style==="plate"){wallPlateDraw(c,b,q,C,e);c.fillText(q.text,b.x+q.padX,y+0.5*k)}
+    if(P.label_style==="plate"){wallPlateDraw(c,b,q,C,e);if(!LAB.inkHide)c.fillText(q.text,b.x+q.padX,y+0.5*k)}
     else if(P.label_style==="chip"){c.save();c.shadowColor=c32(WALL_ART.black,0.25);c.shadowBlur=6*k*e.sc*e.dpr;c.shadowOffsetY=1.5*k*e.sc*e.dpr;c.fillStyle=C.label;c.beginPath();c.roundRect(b.x,b.y,b.w,b.h,b.h/2);c.fill();c.restore();
-      c.fillStyle=C.labelInk;c.fillText(q.text,b.x+q.padX,y+0.5*k)}
-    else{c.lineJoin="round";c.lineWidth=4*k;c.strokeStyle=C.mode==="light"?c32(WALL_ART.white,0.92):c32(WALL_ART.night,0.85);c.strokeText(q.text,b.x+q.padX*0.3,y);c.fillStyle=C.mode==="light"?c32(WALL_ART.under,1):c32(WALL_ART.white,1);c.fillText(q.text,b.x+q.padX*0.3,y)}
+      c.fillStyle=C.labelInk;if(!LAB.inkHide)c.fillText(q.text,b.x+q.padX,y+0.5*k)}
+    else{c.lineJoin="round";c.lineWidth=4*k;c.strokeStyle=C.mode==="light"?c32(WALL_ART.white,0.92):c32(WALL_ART.night,0.85);c.strokeText(q.text,b.x+q.padX*0.3,y);c.fillStyle=C.mode==="light"?c32(WALL_ART.under,1):c32(WALL_ART.white,1);if(!LAB.inkHide)c.fillText(q.text,b.x+q.padX*0.3,y)}
     c.restore()})}
 
 /* ----- a tap on the wall: the place under the finger (a point within half the touch target, else the smallest region it falls in) ----- */

@@ -420,12 +420,12 @@ function gdPagesStart(run,o){o=o||{};if(!run.length){gdPagesDone({how:false,skip
   if(/:direct$/.test(run[G.gd.pages.i]))G.gd.pages.cam="prompt";
   if(!o.preview)gdLog("event","the first pages: "+run.map(gdPageName).join(" → ")+" → the wall (the scheduler is quiet while they run)");gdPagePaint(true);return G.gd.pages}
 /* an Editor's demo: one page shown, the run going on from it as the visitor would (no memory) */
-function gdPagesPreview(id,o){if(noDraw)return null;o=o||{};if(G.gd.pages)gdPagesEnd("another page shown",false);if(G.gd.cur)gdStop("a page shown");
+function gdPagesPreview(id,o){if(noDraw)return null;uiEnterArm("page");o=o||{};if(G.gd.pages)gdPagesEnd("another page shown",false);if(G.gd.cur)gdStop("a page shown");
   if(G.on)stopTour();setOverlay("settings",false);setOverlay("menu",false);setOverlay("ask",false);goScreen("main",{stop:"closed"});renderPhone(false);
   var run=[];gdPageDefs().forEach(function(x){if(x.page==="wall"||!(x.on||x.id===id))return;if(x.page==="choose")run.push.apply(run,chooseRun(true).length?chooseRun(true):[x.id]);else run.push(x.id)});
   var i=run.map(function(r){return r.split(":")[0]}).indexOf(id.split(":")[0]);if(run.indexOf(id)>=0)i=run.indexOf(id);if(i<0){run=[id];i=0}
   return gdPagesStart(run,{i:i,cam:o.cam,preview:true})}
-function gdPagesNext(how){var Pl=G.gd.pages;if(!Pl)return;if(how)Pl.how=true;var n=gdPageNow();chooseDone(n);
+function gdPagesNext(how){var Pl=G.gd.pages;if(!Pl)return;feedback("page");uiEnterArm("page");if(how)Pl.how=true;var n=gdPageNow();chooseDone(n);
   if(n&&n.it&&!Pl.preview)gdLog("event","the first pages: "+n.it.label+" done"+(how?" (Show me how it works)":""));Pl.i++;Pl.cam=null;
   if(Pl.i>=Pl.run.length){gdPagesEnd("the run ended on the wall",true);return}if(/:direct$/.test(Pl.run[Pl.i]))Pl.cam="prompt";gdPagePaint(true)}
 /* Skip: the rest of the intro (an unanswered Who's exploring is the default audience); the camera's own request still comes when it is not allowed */

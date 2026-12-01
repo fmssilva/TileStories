@@ -65,7 +65,7 @@ overlayDef("howknow",{name:"How we know (a reconstruction's evidence)"});
 overlayDef("credits",{name:"Credits (Settings › About)"});
 /* On tap's actions this Lab has (W's keys, data/ACTIONS): the card at its opening stop (from Explore, without the camera: Full) */
 actionDef("card",{name:"Open the card",icon:"lines",word:"tap_story",run:function(id,why,place){if(id&&!pointOpen(id))return false;
-  goScreen("main",{stop:cameraOn()?D.card.cardCfg.openAt:"full"});feedback("open");renderPhone(false);emit("card.opened",why||"marker",place||null);return true}});
+  goScreen("main",{stop:cameraOn()?D.card.cardCfg.openAt:"full"});feedback("open");uiEnterArm("card");renderPhone(false);emit("card.opened",why||"marker",place||null);return true}});
 /* the tour's stage (call 106 a, G3): On the wall (world/world-tour.js answers tour.stage with the wall's place it can play on, without
    the camera on the rest view of the wall's photo) starts it in the world, the card closed; else in the card, as before */
 actionDef("tour",{name:"Start a tour here",icon:"tour",word:"tap_guide",run:function(id,why,place,from){if(id&&!pointOpen(id))return false;if(place)albumFind(place);

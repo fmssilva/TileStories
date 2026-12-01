@@ -14,11 +14,12 @@ PORT = int(os.environ.get('LAB_PORT') or 8642)
 URL = 'http://localhost:%d/lab_src/tilestories-lab.html#probe' % PORT
 PROFILES = [(au, lk, md, tx) for au in ('family', 'explorer', 'expert') for lk in ('premium', 'playful') for tx in ('m', 'xl') for md in ('light', 'dark')]
 DEVICES = ['phone_p', 'phone_l', 'tablet_p', 'tablet_l']
-# every cell starts here: no tour, no overlay, no tip or hint, the preview bar hidden, the Ribeira Palace's card, the device and
+# every cell starts here: no tour, no overlay, no tip or hint, the preview bar hidden, the demo wall the tests use (Lisbon), the main screen
+# with the card closed (the painting's card loaded), the device and
 # the profile set as the visitor's Settings sets them
 BASE = ('if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("review",false);gdStop("review");closeOverlays();D.guidance.on=false;D.card.hints.on=false;'
-        'LAB.previewBar=false;LAB.noCamera=false;LAB.wall="ribeira";ui.camX=.4;ui.camY=.5;ui.camZoom=1;P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";P.profile.lang="en";pointOpen("painting");'
-        'ui.device="{dev}";D.wall.theme={{}};P.profile.audience="{aud}";P.profile.length="";P.profile.style="{look}";P.profile.mode="{mode}";P.profile.text="{text}";emit("profileChanged","review");goScreen("card",{{stop:"closed",reset:true}});')
+        'LAB.previewBar=false;LAB.noCamera=false;LAB.wall="lisbon";ui.camX=.82;ui.camY=.5;ui.camZoom=1.1;P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";P.profile.lang="en";pointOpen("painting");'
+        'ui.device="{dev}";D.wall.theme={{}};P.profile.audience="{aud}";P.profile.length="";P.profile.style="{look}";P.profile.mode="{mode}";P.profile.text="{text}";emit("profileChanged","review");goScreen("main",{{stop:"closed",reset:true}});')
 
 
 def ensure_server():

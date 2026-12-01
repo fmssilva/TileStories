@@ -81,10 +81,10 @@ ED_NODES.forEach(function(n){var x=ED_INDEX.nodes[n.id];if(!x){n.title=n.id;cons
 var ED_PLAN={
   "1.1":[{all:"ap:prof"}],
   "1.2.1":[{fo:"ap:look"},{fo:"ap:depth"}],
-  "1.2.2":[{fo:"ap:adds"}],
-  "1.2.3":[{fo:"ap:fonts"},{fo:"ap:icons"}],
+  "1.2.2":[{fo:"ap:tok"},{fo:"ap:adds"}],
+  "1.2.3":[{fo:"ap:fonts"},{fo:"ap:type"},{fo:"ap:icons"},{fo:"ap:frames"},{fo:"ap:surf"}],
   "1.2.4":[{fo:"ap:comp"}],
-  "1.2.5":[{fo:"ap:motion"}],
+  "1.2.5":[{fo:"ap:motion"},{part:"ap:uicues"}],
   "1.2.6":[{fo:"ap:free"}],
   "1.3.2":[{part:"ap:start"},{fo:"n:onb",t:"Onboarding",s:"the first run: Choose's questions, who's exploring and where it is asked, the first pages",parts:[{part:"ap:onb"},{part:"s8onb"},{part:"gd:g:pages"}]}],
   "1.3.3":[{fo:"n:setyou",t:"Settings and You",s:"what Settings shows (each switched in its element), its areas and words, and You",parts:[{fo:"ap:set"},{part:"s8set"},{part:"s5settings"},{part:"set:downloads"},{part:"set:ambience"},{part:"ap:you"},{part:"set:help"}]}],
