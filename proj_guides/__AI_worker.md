@@ -3,7 +3,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 
 ## 0. Start
 1. **Read in full:** this packet; `.clinerules/00`-`60`; your must-reads (§1).
-2. **Run** `python tools/ctx.py <Domain> [--focus <folder>]`; read all of it.
+2. **Unity rounds:** run `python tools/ctx.py <Domain> [--focus <folder>]`; read all of it. **Lab rounds:** the Lab `README.md` + `PROTOTYPE_STRUCTURE.md` instead.
 3. **Domain material:** its `DOMAINS.md` row (decision sheet `_4.12`, kit, guide) + what the round names.
 4. **After a compaction:** re-read the round section + `__curr_plan_tracker.md`; rerun ctx.py.
 
@@ -12,7 +12,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 |---|---|
 | every round | `round-close` |
 | Unity block | `unity-test-run`, `unity-playmode-fixture`, `visual-check` |
-| … touching Editor rows, tables, popups, the POI Editor | `editor-rows` → `_5.1` "HOW TO USE" + its subjects |
+| any round touching Editor rows, tables, popups (Lab or POI Editor) | `editor-rows` → `_5.1` "HOW TO USE" + its subjects |
 | … with a device build/session | `device-session` |
 | Lab round | `lab-round` |
 | review rounds | `domain-review` / `code-health-review` / `test-suite-review` |
@@ -42,6 +42,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 - **Scope lock** (`00` §3). Ideas outside it → `__mixed_TODOs.md`.
 - **`___todo.md`** items the brief names: [DONE] only when built, seen, tested (keep CRLF).
 - **Per step:** implement → compile → prints → tests (`40` §1) → learning note (§7).
+- **Addendum mid-round** (SendMessage from the Architect): re-plan its part, keep going, list it in the report.
 - **Keep going.** Stop only for: failed GATE, the round's stop condition, the budget. "Looks big" isn't a reason.
 - **Text-only reply ends your run:** every message carries a tool call until the report.
 - **Budget:** > ~500 k tokens or after a compaction → no new code-writing step. Closing work to ~700 k. Then hand off (done, not done, next step, tree state). Never leave the tree red.

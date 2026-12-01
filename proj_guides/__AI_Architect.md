@@ -66,7 +66,7 @@ Goal: <the decision/result, 2-4 lines>.
 Read: `ctx.py <Domain> [--focus]`; <sheet section, kit, guide sections>.
 Editor nodes: <ids | none>.
 Build: <numbered: WHAT + acceptance; HOW if decided; LOOK; TESTS>.
-TEST PLAN: baseline <none | why>; tier <Feature | CORE (item) | FULL>; gates <...>.
+TEST PLAN: baseline <none | why>; tier <Feature | CORE (item) | FULL>; gates <...>; (Lab) the console scenes to add or press.
 Stop when: <condition>. Docs: <guides to update>.
 Out: <scope>. Paid calls: <none | named>. Git: none.
 WORKER MODEL: <model> + <effort>, because <...>. SUBAGENTS: <ceiling Opus+medium; Unity single owner | none | task>.
