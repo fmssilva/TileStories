@@ -129,3 +129,71 @@ Report extras:
 - index changes;
 - the new guide line's words.
 System notes: yes (4-5 rounds since the last).
+
+## `And now: Unity block M2.0 -- Design system · theme, kit, motion, gallery, entry screens`
+GATE: Unity. Branch: `unity/m2-services` (Unity is open: never switch branches). A Lab round (L2) runs beside you on Lab paths. Commit nothing; stage nothing.
+**Heavy lock (both lanes):** before any test run (Unity run_tests, DeviceBuild, Lab browser tests), take the lock with `mkdir C:/Users/franc/AppData/Local/Temp/ts_heavy.lock` (it fails if held: wait on it with a background check; do not poll get_test_job), write your name into `owner.txt` inside it, and `rm -rf` it right after the run. A lock older than 90 minutes is stale: report it, then take it. Compiles and the Editor itself are not runs.
+Goal: the approved design (L1b f753e6a + L1c 91b99ab, the developer's OK 2026-12-01 on https://claude.ai/artifact/Kg2CsXTb97kVx25obkx9Tt) lives in Unity as data plus one generated sheet, a component kit, motion presets, the entry screens and a gallery, before the rest of M2.
+Read:
+- `ctx.py Services` (the Services.Ui focus);
+- `_6.0` §4 row M2.0 and the design-system notes in §5;
+- the kits `proj_guides/_6.13_Design_System_Kit/` (README, PORT_MAP: what goes where) and `_6.8_M2_Services_Kit/`. The M2.0 parts it reuses: `ScopeCell`, `ScopeField`, `ProfileValues`, `MotionRule`, `TextStepRule`, `EffectForm`. Place them now, as the M2 kit says; never a copy.
+- `_7.0_Domain_Briefings/M2_design_system.md` §5-§6;
+- the prints in `proj_guides/_7.0_Domain_Briefings/M2_page/prints/m20/` (the reference look);
+- the Lab sources the kit names (theme.js, shapes.js, motion.js, components/*).
+Editor nodes: App › 1.2.1-1.2.6 (Looks, Tokens, Primitives, Components, Motion and cues, Tools) and their `EditorIndex.json` parts. Required-drawer rule: block "M2.0" parts get drawers; the rest stay planned.
+Build (each step: compiles, tests, a print vs the Lab print):
+1. **Place the kits:** `_6.13` and the `_6.8` parts it needs, at the README §1 paths and assemblies. All kit EditMode tests green in Unity.
+2. **Theme data and the sheet:**
+   - the ThemeAsset holds the 4 cells, 15 knobs, the `sun` state, text steps, Reduced/Cut sets;
+   - the generator writes ONE USS sheet (root classes style × mode × knob × state);
+   - `ThemeController` swaps root classes;
+   - a Lab → Unity parity test from the kit fixture.
+3. **Assets:**
+   - Fredoka, plus the Fraunces static cuts (144 Light, 144 SemiBold, 72 SemiBold, Italic) as SDF;
+   - the line icon set;
+   - Playful's 34 frames as 9-slice sprites; the button sprites without the 42 % shine.
+   - Licences are warnings until publish.
+4. **Primitives:**
+   - `TsMaskedImage`, a UI Shader Graph with `_Motif`, `_ArchRise`, `_Scrim*`, `_Reveal`;
+   - the RoughFrame spike: Painter2D in `generateVisualContent`, rebuilt on resize, with the tail. Report AA and the frame cost;
+   - glass = the dense tint.
+5. **Components:**
+   - the 23 views + the 7 card parts on the kit (M1's views restyled);
+   - the three label families (≥ 2 of ground / face / shape; a test like the Lab's test15k [families]);
+   - role colours, lips and press (70/220 ms), the focus ring.
+6. **Motion and cues:**
+   - `UiMotion` with the 9 presets: the kit's `exit_fade` maps to the Lab's `exit`; the pivot is an argument. Calm, Reduced and Still per the kit;
+   - `UiCueService` with the 6 cues (PlayOneShot), from the Lab's draft WAVs in `proj_guides/_4.2_TileStories_Lab/sfx/ui/`;
+   - haptics: name the native plugin options and their licences, with a recommendation; do not add a plugin in this block.
+7. **Actions and lists:**
+   - `ActionRegistry` + `ActionDef`/`ItemRef` in Services.Ui;
+   - the `ItemListField` drawer (pick, ↑↓, +/−, ⚠ unknown or over the cap; warns, never locks).
+8. **Bright light:**
+   - `BrightLightRule` (Auto/Off, threshold 0.8) sets `ts-sun-bright`;
+   - verify `ARCameraFrameEventArgs.lightEstimation.averageBrightness` in Unity 6.3 / AR Foundation with `unity_reflect`/`unity_docs`, and name the fallback if it is null.
+9. **ComponentGallery scene:** every component × 4 looks × states. Then the entry screens: Start, Hello › Choose, consent, Settings.
+10. **Guard:** `UiKitGuardTests` goes red on one inserted literal colour or size (the kit's LiteralGuardSpec).
+11. **Editor:** drawers for the M2.0 parts on 1.2.x (the editor-rows skill). Undo and live push.
+LOOK: prints of the gallery and the entry screens × 4 looks × 4 formats, side by side with the Lab's `m20/` prints. Name each difference: fixed, or a Unity limit with its reason.
+TEST PLAN:
+- Baseline: CORE once at the start, under the lock.
+- Tier Feature per step (the new EditMode fixtures, the parity test, the guard, the family test). Then CORE at the end, ≤ 15 min.
+- No FULL in this block; the Architect runs it at night.
+Stop when:
+- 1-11 are built;
+- the prints match or each difference is named;
+- Feature + CORE are green;
+- `ctx.py --check` has no new findings.
+Budget stop: 1-5 + 9 first (the look is the deliverable); hand off the rest.
+Docs: `DOMAINS.md` rows; module headers (≤ 15-word line 1); the kit README "placed" notes.
+Out: On tap and the wall (M3; an On-tap exploration runs separately); publishing; device builds. Paid calls: none. Git: none.
+WORKER MODEL: Opus + high, because it is a new owner across theme, shaders and UI Toolkit, with visual parity.
+SUBAGENTS: none in Unity (single owner); at most one read-only (Sonnet + medium) for the asset inventory.
+Report extras:
+- the parity test result (tokens matched / differing);
+- the Unity limits found;
+- the RoughFrame frame cost;
+- the haptics options;
+- the prints list.
+System notes: no.
