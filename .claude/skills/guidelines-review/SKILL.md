@@ -10,7 +10,7 @@ description: TileStories rule-system review - SELF mode every 4-5 rounds (wasted
 - **Apply as v1** (`00` §5): edit the rule in place; no changelog, no history lines, no review files left behind (delete the proposal docs once applied).
 
 ## SELF (every 4-5 rounds)
-1. Next round asks for system notes (`round-close` §15).
+1. Next round asks for system notes (`round-close` §16).
 2. Read the last 4-5 reports + notes, your reviews, the diary.
 3. Find: wasted calls/tokens (polls, retries, re-reads, waits, oversized briefs) · repeated errors + the preventing rule · rules ignored/misread (fix the rule) · contradictions · lessons only in memory/kits · your chat noise.
 4. Propose in chat: file + section, ADD/MODIFY/REMOVE/MOVE, exact text, evidence. Few strong changes; "none" is valid.

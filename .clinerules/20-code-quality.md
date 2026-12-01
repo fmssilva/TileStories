@@ -17,7 +17,7 @@ Shared (worker writes by it, Architect reviews by it).
 - `PascalCase` types/methods/public props; `camelCase` locals/params; `_camelCase` private serialized fields.
 
 ## 3. Comments
-- **Every code file opens with a header comment;** line 1 = what it is (ctx.py's description).
+- **Every code file opens with a header comment;** line 1 = what it is, ≤ 15 words, no history (ctx.py's description; `--check` lists longer ones). Detail on the next lines (`--find` reads them). Same limit for a `notes.tsv` row.
 - One short infinitive comment per method ("Load and validate this wall's data").
 - Inline: the why, casual, coder to coder. No narration, no history.
 

@@ -440,11 +440,12 @@ class BudgetCapAndTruncation(FixtureCase):
             write(self.root, "TileStories/Assets/Framework/Card/Runtime/Sheet/SheetPart%02d.cs" % i,
                   "namespace TileStories.Card\n{\n    // A sheet part.\n    public class SheetPart%02d { }\n}\n" % i)
         full = self.full_size("Card", ["Runtime/Blocks"])
-        self.set_setting("Caps", "ctx %d; bigpicture 4k" % (full - 1))
+        cap = full + 10  # just over at full detail (the "Built in" line)
+        self.set_setting("Caps", "ctx %d; bigpicture 4k" % cap)
         text, _ = self.run_ctx("Card", "--focus", "Runtime/Blocks")
-        self.assertLessEqual(len(text), full - 1)
-        self.assertRegex(text, r"compression level [12] of \d+: step 4: public type names dropped")
-        self.assertIn("- WallTime/Runtime/State/: TimeState.cs\n", text)  # the lower domain lost its type names
+        self.assertLessEqual(len(text), cap)
+        self.assertRegex(text, r"compression level \d+ of \d+: (\d+ earlier cuts \(Context.LEVELS in ctx.py\), the first: )?step 4: public type names dropped")
+        self.assertNotIn("TimeState.cs (", text)  # the lower domain lost its type names
         self.assertIn("SheetPart29.cs", text)  # the domain's undescribed names stay listed
         self.assertIn("BlockRegistry.cs -- Every block kind the card can show, with the view that draws it.", text)
 
@@ -471,6 +472,14 @@ class BudgetCapAndTruncation(FixtureCase):
         self.assertIn("1. **Lowest owner, one home.** A thing lives at the lowest common owner -> a reference row.", text)
         self.assertIn("**Five dimensions, fixed.** Style, Mode, Language, Audience, Depth.", text)
         self.assertIn("still over the cap: the domain's subtree and the Editor rules are never cut", text)
+
+    def test_any_compression_or_cut_raises_an_alert_at_the_top_never_silent(self):
+        text, _ = self.run_ctx("WallTime")
+        self.assertFalse(text.startswith("> CTX ALERT"))  # under the cap: no alert
+        self.set_setting("Caps", "ctx 3000; bigpicture 4k")
+        text, _ = self.run_ctx("WallTime")
+        self.assertTrue(text.startswith("> CTX ALERT (SEVERE): WallTime over its 3000-char cap"))
+        self.assertIn("copy this alert into your final report", text)
 
     def test_big_picture_stays_under_its_own_cap(self):
         repo, tree, eidx, dom = self.sizes("WallTime")
@@ -558,6 +567,13 @@ class CheckAndTreeModes(FixtureCase):
         text, code = self.run_ctx("--check")
         self.assertEqual(code, 1)
         self.assertIn("Result: FAIL", text)
+
+    def test_check_lists_descriptions_over_the_word_limit(self):
+        write(self.root, "TileStories/Assets/Framework/WallTime/Runtime/Wordy.cs",
+              "// " + " ".join(["word"] * (ctx.DESC_WORDS + 1)) + ".\nnamespace TileStories.WallTime { }\n")
+        text, _ = self.run_ctx("--check")
+        self.assertIn("- TileStories/Assets/Framework/WallTime/Runtime/Wordy.cs (%d words)" % (ctx.DESC_WORDS + 1), text)
+        self.assertNotIn("TimeState.cs (", text)
 
     def test_check_reports_missing_domains_paths(self):
         os.remove(os.path.join(self.root, "proj_guides/_guide_time.md"))

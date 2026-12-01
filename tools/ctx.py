@@ -1201,6 +1201,22 @@ class Context:
         n = len(text) + len("- Total: 00000 chars (cap 00000)\n") + len("- Built in 0.00 s\n")
         return text + "- Total: %d chars (cap %d)\n" % (n, cap)
 
+    def alert(self, text, level, cut_note):
+        """Nothing is lost in silence: any compression or cut puts an alert at the top (and on stderr, see main)."""
+        if not level and not cut_note:
+            return text
+        cap = self.repo.caps.get("ctx", 70000)
+        worst = any(c.startswith("still over") for c in cut_note)
+        what = "%d compression step(s)" % level + (", %d listing(s) cut" % len([c for c in cut_note if c.startswith("section")])
+                                                      if cut_note else "")
+        head = ["> CTX ALERT%s: %s over its %d-char cap at full detail; %s (listed in section 9)." % (
+                    " (SEVERE)" if worst else "", self.dom.name, cap, what),
+                "> Nothing is gone: --find, --node or --tree give every full line. The domain's subtree and the Editor rules"
+                " are never cut.",
+                "> Worker: copy this alert into your final report. Architect: decide (raise `ctx` in DOMAINS.md, --focus,"
+                " or split the domain).", ""]
+        return "\n".join(head) + "\n" + text
+
     def build(self):
         cap = self.repo.caps.get("ctx", 70000)
         head = "# ctx %s%s%s" % (self.dom.name, (" --focus " + " ".join(self.focus)) if self.focus else "",
@@ -1214,10 +1230,13 @@ class Context:
             self.warn = list(start_warn)
             secs = self.sections(level)
             text = self.compose(head, secs, level, [])
+            text = self.alert(text, level, [])
             if len(text) <= room:
                 return text
         # last resort: cut whole listings from their ends, the least needed first. Never step 2 (the domain's subtree),
         # never section 6's head (rules 1-7 and the cell model): only the node rows after it.
+        secs = self.sections(level)
+        room -= len(self.alert("", level, ["still over", "section 3", "section 4", "section 7", "section 6"]))
         cut_note = []
         floor6 = len(ascii_text("\n".join(["## 6 Editor", ""] + self.head6())))
         for key in ("3", "4", "7", "6"):
@@ -1236,7 +1255,7 @@ class Context:
         if len(text) > room:
             cut_note.append("still over the cap: the domain's subtree and the Editor rules are never cut")
             text = self.compose(head, secs, level, cut_note)
-        return text
+        return self.alert(text, level, cut_note)
 
 
 def _lvl(v):
@@ -1506,15 +1525,26 @@ def tree_mode(repo, tree, path):
     return ascii_text("\n".join(lines)) + "\n"
 
 
+DESC_WORDS = 15  # a description (a header's line 1, a notes.tsv row): what it is, at most this many words
+
+
 def check_mode(repo, tree):
-    files, folders = [], []
+    files, folders, long_ = [], [], []
     for n in tree.root.walk():
         if n is tree.root or any(n.rel == c.rel or n.rel.startswith(c.rel + "/") for c in tree.root.children if c.collapsed):
             continue
         if n.is_dir:
             if not n.desc and n.nfiles > 0:  # an empty scaffold folder is tagged [empty] by the tree instead
                 folders.append(n.rel)
-        elif not n.desc and n.src != "folder":
+        if n.desc and n.src in ("header", "notes"):
+            own = n.desc.split(" [note: ")[0].rstrip(".")
+            for d in (own, n.note) if n.src == "header" and n.note else (own,):
+                if len(d.split()) > DESC_WORDS:
+                    long_.append("%s (%d words)" % (n.rel, len(d.split())))
+                    break
+        if n.is_dir:
+            continue
+        if not n.desc and n.src != "folder":
             if is_media(n):
                 if not n.parent.desc:
                     files.append(n.rel + "  (media: its folder has no note either)")
@@ -1549,11 +1579,14 @@ def check_mode(repo, tree):
     out += ["- " + f for f in files]
     out += ["", "## Folders without a description (%d)" % len(folders)]
     out += ["- " + f for f in folders]
+    out += ["", "## Descriptions over %d words (%d): line 1 says what it is; detail goes on the header's next lines"
+            % (DESC_WORDS, len(long_))]
+    out += ["- " + f for f in long_]
     out += ["", "## notes.tsv rows whose path is gone (%d)" % len(gone)]
     out += ["- %s %s" % g for g in gone]
     out += ["", "## DOMAINS.md and source paths missing (%d)" % len(missing)]
     out += ["- " + m for m in missing]
-    n = len(files) + len(folders) + len(gone) + len(missing)
+    n = len(files) + len(folders) + len(long_) + len(gone) + len(missing)
     for w in repo.warnings:
         out.append("- WARNING: " + w)
     if n == 0:
@@ -1696,6 +1729,8 @@ def main(argv=None):
     try:
         text, code = run(sys.argv[1:] if argv is None else argv)
         emit(text)
+        if text.startswith("> CTX ALERT"):
+            sys.stderr.write(text.split("\n", 1)[0] + "\n")
         return code
     except SystemExit:
         raise

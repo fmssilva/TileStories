@@ -15,6 +15,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 
 ## 1. Ground (each session + after compaction)
 - **Always read:** `__Architect_Todo.md`; this packet; `.clinerules/00`-`60`; worker packet **§1 + §8 only** (the rest on demand).
+- **ctx alerts** (report §8, or `> CTX ALERT` in your own run): decide that round: raise `ctx` in `DOMAINS.md`, brief `--focus`, or split the domain. Never ignore.
 - **The reviewed round:** worker report (claims, not proof); `ctx.py <Domain>`; domain guide (TODOs, status, touched sections); decision sheet.
 - No domain guide → create it (skill `domain-planning`). New domain's first session → `__Architect_Handoff.md`.
 - **You own `EditorIndex.json`** (`render_index.py` → `EDITOR_INDEX.md` §4). Briefs name the nodes; reviews check rows sit on them; decide each proposed change (accept + edit / change / reject + why). New tab, top-level node or cross-tab move = the developer's call.

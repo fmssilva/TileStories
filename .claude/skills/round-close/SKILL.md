@@ -14,14 +14,15 @@ description: TileStories worker's final report template - changes, counts, gates
 5. **Looked at:** capture paths, each judged vs its checklist; pending visual items.
 6. **Decisions taken:** once each + reason.
 7. **Questions:** feature in one sentence → decision → options + consequences → recommendation (taken). Include proposed index changes + rule conflicts.
-8. **Not verified:** what and why. Never blur "re-ran" with "a guide said".
-9. **Subagents:** task, model, effort, held up?
-10. **Skills followed.**
-11. **Paths:** exact changed/added/deleted list, one per line (for the pathspec commit).
-12. **Commit message:** one line, imperative, ~50-72 chars, no step codes, no trailer.
-13. **Learning summaries:** packet §7 notes, in order.
-14. **Hand-off** (budget stop only): done, not done, next step, tree state.
-15. **System notes** (only when the round asks, every 4-5 rounds):
+8. **ctx alerts:** every `> CTX ALERT` line `ctx.py` printed, verbatim (none → "none").
+9. **Not verified:** what and why. Never blur "re-ran" with "a guide said".
+10. **Subagents:** task, model, effort, held up?
+11. **Skills followed.**
+12. **Paths:** exact changed/added/deleted list, one per line (for the pathspec commit).
+13. **Commit message:** one line, imperative, ~50-72 chars, no step codes, no trailer.
+14. **Learning summaries:** packet §7 notes, in order.
+15. **Hand-off** (budget stop only): done, not done, next step, tree state.
+16. **System notes** (only when the round asks, every 4-5 rounds):
     - wasted calls/tokens (retries, polls, re-reads, waits) + cause;
     - repeated errors + what would prevent them;
     - rules unclear, contradictory or not followed + why;
