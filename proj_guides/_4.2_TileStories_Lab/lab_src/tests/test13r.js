@@ -78,12 +78,13 @@ const { chromium, labUrl } = require('./pw');
   ok('[depth] at Quick the prepared level\'s places in view (the Arched gate and the Domed church (west), Details) stay on the wall as quieter markers with no name; a copy sits one level below its source (the Twin-tower church\'s copies Landmarks, not prepared) (' + dq.ids.join(', ') + ')',
     dq.gate && dq.prep && dq.domed && !dq.twin && dq.lv === 'level_1,level_2,level_2,level_2,level_3' && dq.ids.indexOf('arched_gate') < 0 && dq.ids.indexOf('domed_church_w') < 0, dq);
   ok('[depth] at Normal it is no longer prepared and keeps its name (' + dn.ids.join(', ') + ')', dn.gate && !dn.prep && dn.ids.indexOf('arched_gate') >= 0, dn);
-  await R('window.__said=[];on("say.after",function(t){window.__said.push(t)});D.app.onboarding.layout="one";gdLaunch("first");var go=ph.querySelector(\'[data-start="go"]\');if(go)gsTouch(go);""'); await W(800);
+  // call 145 a: How long is asked in the tour by default; App › Onboarding › How long · Where to ask at At the start puts the Depth on Choose
+  await R('window.__said=[];on("say.after",function(t){window.__said.push(t)});window.__askLen=D.app.onboarding.askLength;D.app.onboarding.askLength="start";D.app.onboarding.layout="one";gdLaunch("first");var go=ph.querySelector(\'[data-start="go"]\');if(go)gsTouch(go);""'); await W(800);
   for (let i = 0; i < 5; i++) { if (await R('!!ph.querySelector(\'[data-chs="length|deep"]\')')) break; await R('var n=ph.querySelector(\'.gdpages [data-gdpg="next"]\');if(n)gsTouch(n);""'); await W(700) }
   const dp = await p.$('[data-chs="length|deep"]'); if (dp) { await dp.scrollIntoViewIfNeeded(); await dp.click(); await W(500) }
   const sd = await J('[P.profile.length,(window.__said||[]).slice(-1)[0]||"",TXT("depth_pick_deep")]');
   ok('[depth] a real click on Deep at the start sets the Depth and Azu says its line aloud (“' + sd[1] + '”)', !!dp && sd[0] === 'deep' && sd[1] === sd[2], sd);
-  await R('var sk=ph.querySelector(\'[data-gdpg="skip"]\');if(sk)gsTouch(sk);if(G.gd.pages)gdPagesEnd("t13r");P.profile.asked=true;var ob=ph.querySelector(".onb");if(ob)ob.remove();""'); await W(400);
+  await R('var sk=ph.querySelector(\'[data-gdpg="skip"]\');if(sk)gsTouch(sk);if(G.gd.pages)gdPagesEnd("t13r");D.app.onboarding.askLength=window.__askLen;P.profile.asked=true;var ob=ph.querySelector(".onb");if(ob)ob.remove();""'); await W(400);
 
   // ---------- [more] ----------
   // App › 1.1's Prepared beyond at +1 importance (the developer's row): the first tap opens one importance, each further tap one more

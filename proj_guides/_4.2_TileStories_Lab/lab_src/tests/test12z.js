@@ -42,7 +42,7 @@ const { chromium, labUrl } = require('./pw');
     await R('if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t12z")}P.guide.mute=true;P.introSeen=true;setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);""'); await mutate(); };
   await p.goto(labUrl('#probe')); await load();
   MUT.forEach(m => console.log('MUTATION: ' + m));
-  const tap = async sel => { const c = await J(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;var q=e.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()`); if (!c) return false; await p.mouse.click(c[0], c[1]); return true };
+  const tap = async sel => { const c = await J(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;e.scrollIntoView({block:"nearest"});var q=e.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()`); if (!c) return false; await p.mouse.click(c[0], c[1]); return true };
   const clickDoc = async sel => { const c = await J(`(function(){var e=document.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;e.scrollIntoView({block:"nearest"});var q=e.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()`); if (!c) return false; await p.mouse.click(c[0], c[1]); return true };
   const len = async l => R(`P.profile.length="${l}";emit("profileChanged","length");""`);
   const start = async () => { await R('rtEndRoute("t12z");if(G.on)stopTour();goScreen("explore",{stop:"closed"});renderPhone(false);""'); await tap('.xp [data-xproute="wall_tour"]'); return until('ui.route&&G.on&&ui.wt&&ui.route.i>=0', 8000) };
@@ -71,7 +71,7 @@ const { chromium, labUrl } = require('./pw');
   ok('[strip] Settings › Wall mini-map Off (a real click): no strip during a route; Auto: the strip, folded, its beads and You as marks', offC && s0[0] === 'off' && !s0[1] && s1[0] === 'auto' && s1[1] && s1[2] >= 5, { offC, s0, s1 });
   const restB = await tap('.gdock [data-wt="rest"]'); await W(900);
   const r0 = await J('[!!ph.querySelector(".wstrip.is-open.is-rest"),ui.camX]');
-  const band = await J('(function(){var e=ph.querySelector(".wstrip .ws-band");if(!e)return null;var q=e.getBoundingClientRect();return[q.left+q.width*0.95,q.top+q.height*0.85]})()');
+  const band = await J('(function(){var e=ph.querySelector(".wstrip .ws-band");if(!e)return null;e.scrollIntoView({block:"nearest"});var q=e.getBoundingClientRect();return[q.left+q.width*0.95,q.top+q.height*0.85]})()');
   if (band) await p.mouse.click(band[0], band[1]); await W(1600); const r1 = await R('ui.camX');
   ok('[strip] the Mini\'s Rest (a real click): the strip opens by itself; a real click on its band\'s right end glides the photo there', restB && r0[0] && !!band && r1 > r0[1] + 0.05, { restB, r0, r1 });
   await R('if(ui.wt){ui.wt.restBtn=false;LAB.lowered=false;wtRestOff()}renderGuide();""');
@@ -83,8 +83,10 @@ const { chromium, labUrl } = require('./pw');
   await len('classic'); await R('rfsStand("ribeira_palace");""'); await start(); await W(600); await endStop();
   const c1 = await until('ui.route&&ui.route.choose', 20000); await W(300);
   const c2 = await J('(function(){var c=[].map.call(ph.querySelectorAll(".rt-choices .ts-chip"),function(e){return[e.dataset.rtc,e.textContent,e.className.indexOf("on")>=0||e.getAttribute("aria-pressed")==="true"]});return{c:c,said:G.tpText}})()');
-  ok('[choices] Classic (Choices): Next along the wall first and highlighted, then Skip, another first, End here; Azu asked warmly (never "Now")',
-    c1 && c2.c.length === 4 && c2.c[0][0] === 'next' && c2.c[0][2] && c2.c.map(x => x[0]).join() === 'next,skip,jump,end' && !/^Now\b/.test(c2.said), c2);
+  // round P10.7g: a suggestion near the stop may add its own chip second (Add <place>? · about N min, Settings › The guide › Suggestions)
+  const c3 = c2.c.filter(x => x[0] !== 'add'), addAt = c2.c.findIndex(x => x[0] === 'add');
+  ok('[choices] Classic (Choices): Next along the wall first and highlighted, then (a suggestion\'s Add, when one is near) Skip, another first, End here; Azu asked warmly (never "Now")',
+    c1 && c3.length === 4 && c2.c[0][0] === 'next' && c2.c[0][2] && c3.map(x => x[0]).join() === 'next,skip,jump,end' && (addAt < 0 || addAt === 1) && !/^Now\b/.test(c2.said), c2);
   const eh = await tap('.rt-choices [data-rtc="end"]'); const e1 = await until('!ui.route&&ui.wt&&ui.wt.end', 12000);
   const lg1 = await J('G.gd.log.filter(function(l){return l.what==="route"}).map(function(l){return l.why})');
   ok('[choices] a real click on End here: the route ends warmly ("well done"), then What next?', eh && e1 && lg1.some(x => /^route_abandoned · .* · End here at The Ribeira Palace/.test(x)), { eh, e1, last: lg1.slice(-2) });
@@ -124,7 +126,9 @@ const { chromium, labUrl } = require('./pw');
   await R('rtEndRoute("t12z");if(G.on)stopTour();rfsStand("ribeira_palace");""'); await W(300);
   const md2 = await J('(function(){var c=ph.querySelector(\'[data-m3dwall="ribeira_palace"]\');return c?[c.offsetHeight,ph.offsetHeight]:null})()');
   ok('[review] Real length keeps the arch model at its real size against the wall (under a tenth of the phone\'s height)', !!md2 && md2[0] < md2[1] / 10, { md, md2 });
-  await start(); await W(600); await R('rfsMid();""'); await W(300); await R('rfsStand("castle_hill");""'); await W(300); await R('rfsTap("castle_hill");""');
+  await start(); await W(600); await R('rfsMid();""'); await W(300); await R('rfsStand("castle_hill");""'); await W(300);
+  // the Castle Hill sits at the wall's edge, under the route's next-stop pills (wt-frow) on the right: the touch goes to the wall itself there
+  await R('(function(){var p=placeById("castle_hill"),P=worldToScreen(p.pos.x,p.pos.y),r=ph.getBoundingClientRect(),q=r.width/ph.offsetWidth,o={bubbles:true,cancelable:true,composed:true,pointerId:53,pointerType:"touch",isPrimary:true,clientX:r.left+P.x*q,clientY:r.top+P.y*q},el=document.getElementById("camera")||ph;el.dispatchEvent(new PointerEvent("pointerdown",o));el.dispatchEvent(new PointerEvent("pointerup",o));el.dispatchEvent(new MouseEvent("click",o))})();""');
   await until('!!ui.routeHeld&&ui.tap', 3000); await R('tapClose();goScreen("main",{stop:"closed"});renderPhone(false);""'); await until('!!ph.querySelector(".rt-offer")', 5000);
   await R('LAB.rtClock+=9000;rtResumeTick();""'); await W(900);
   const pz = await J('(function(){var nx=routeNext(ui.routeHeld.state),e=ph.querySelector(\'.mn-ptr[data-mainptr="\'+nx+\'"]\'),g=ph.querySelector(".gbtn-wrap");if(!e||!g)return{e:!!e,g:!!g};var a=e.getBoundingClientRect(),c=g.getBoundingClientRect();return{over:a.left<c.right&&a.right>c.left&&a.top<c.bottom&&a.bottom>c.top,a:[a.left,a.top,a.right,a.bottom],c:[c.left,c.top,c.right,c.bottom]}})()');
