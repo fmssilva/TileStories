@@ -1,0 +1,48 @@
+/* Messages and progress: the system notice, the toast and the dots.
+   Messages and progress (the Lab's components/messages.css): TsNotice (the system notice on its inverse plate with a status disc; the
+   toast on the ink glass) and TsDots. */
+
+.ts-message {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--ts-space-3) var(--ts-space-4);
+    border-top-left-radius: var(--ts-radius-m);
+    border-top-right-radius: var(--ts-radius-m);
+    border-bottom-left-radius: var(--ts-radius-m);
+    border-bottom-right-radius: var(--ts-radius-m);
+    border-left-width: var(--ts-system-edge);
+    border-left-color: var(--ts-system-info);
+    background-color: var(--ts-system-bg);
+}
+.ts-message__words { font-size: var(--ts-size-caption); -unity-font-style: bold; color: var(--ts-system-ink); white-space: normal; flex-shrink: 1; padding: 0; margin: 0; }
+.ts-message__status {
+    width: var(--ts-dot-size);
+    height: var(--ts-dot-size);
+    margin-right: var(--ts-space-3);
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
+    background-color: var(--ts-system-info);
+}
+.ts-message--warn { border-left-color: var(--ts-system-warn); }
+.ts-message--warn > .ts-message__status { background-color: var(--ts-system-warn); }
+.ts-message--ok { border-left-color: var(--ts-system-ok); }
+.ts-message--ok > .ts-message__status { background-color: var(--ts-system-ok); }
+.ts-message--toast { border-left-width: 0; background-color: var(--ts-chrome-glass-hero); border-top-left-radius: var(--ts-pill-radius); border-top-right-radius: var(--ts-pill-radius); border-bottom-left-radius: var(--ts-pill-radius); border-bottom-right-radius: var(--ts-pill-radius); }
+.ts-message--toast > .ts-message__words { color: var(--ts-on-scrim); }
+.ts-message--toast > .ts-message__status { display: none; }
+
+.ts-dots { flex-direction: row; align-items: center; }
+.ts-dots__dot {
+    width: var(--ts-dot-size);
+    height: var(--ts-segment-height);
+    margin-right: var(--ts-space-1);
+    border-top-left-radius: var(--ts-radius-s);
+    border-top-right-radius: var(--ts-radius-s);
+    border-bottom-left-radius: var(--ts-radius-s);
+    border-bottom-right-radius: var(--ts-radius-s);
+    background-color: var(--ts-hair);
+}
+.ts-dots__dot--done { background-color: var(--ts-accent); }
+.ts-dots__dot--now { width: var(--ts-space-4); background-color: var(--ts-accent); }

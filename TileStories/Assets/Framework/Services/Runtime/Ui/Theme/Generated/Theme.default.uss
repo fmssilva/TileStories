@@ -1,8 +1,122 @@
 /* GENERATED from Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset by ThemeUssGenerator -- do not edit by hand: change the asset and
    press Regenerate USS in its Inspector (ThemeUssStaleTests fails while this file is stale).
-   The theme's T1 / T2 tokens (_3.3 R12.2) on the app root ThemeController marks; every screen inherits them. */
+   The theme's tokens on the app root ThemeController marks: one sheet, every look a root class; every screen inherits them. */
 
 .ts-app.ts-theme-default.ts-mode-light {
+    --ts-progress-track: var(--ts-hair);
+    --ts-control-edge: var(--ts-line);
+    --ts-line-width: 1px;
+    /* Type */
+    --ts-size-body: 16px;
+    /* The body inside an OPEN section (Look Blocks = Open, v6's 17 pt prose on the open ground) */
+    --ts-size-body-open: 17px;
+    --ts-size-title: 24px;
+    --ts-size-caption: 14px;
+    --ts-size-lede: 19px;
+    --ts-size-heading: 20px;
+    /* The hero's title over its picture (_3.3 R11, P4.4a), the display face */
+    --ts-size-hero: 40px;
+    /* The hero's title on a phone (HeroRule.IsNarrow, under 400 pt wide) */
+    --ts-size-hero-narrow: 34px;
+    --ts-size-dropcap: 48px;
+    --ts-size-quote: 22px;
+    /* Shape */
+    --ts-radius-s: 6px;
+    --ts-radius-m: 12px;
+    --ts-radius-l: 20px;
+    /* A section's glass sheet (R12.2 radius 30) */
+    --ts-radius-xl: 30px;
+    --ts-radius-round: 50%;
+    --ts-space-1: 4px;
+    --ts-space-2: 8px;
+    --ts-space-3: 12px;
+    --ts-space-4: 16px;
+    --ts-space-5: 24px;
+    --ts-space-6: 32px;
+    --ts-touch-target: 48px;
+    --ts-block-gap: 16px;
+    --ts-tap-slop: 10px;
+    --ts-size-display: 28px;
+    --ts-size-panel-title: 26px;
+    --ts-tap-picture: 120px;
+    --ts-icon-button-main: var(--ts-icon-button-m);
+    --ts-size-chip: 15px;
+    --ts-size-eyebrow: 13px;
+    --ts-size-title-large: 32px;
+    --ts-outline-width: 0px;
+    --ts-size-display-xl: 64px;
+    --ts-display-size: var(--ts-size-display-xl);
+    --ts-lip-s: 0px;
+    --ts-lip-m: 0px;
+    --ts-lip-l: 0px;
+    --ts-tab-rise: 8px;
+    --ts-label-min: 13px;
+    --ts-icon-button-m: 44px;
+    --ts-balloon-bead: 48px;
+    --ts-balloon-caption: 260px;
+    --ts-balloon-panel: 60%;
+    --ts-balloon-string: 2px;
+    --ts-icon-button-l: 52px;
+    --ts-switch-width: 52px;
+    --ts-switch-height: 32px;
+    --ts-switch-thumb: 24px;
+    --ts-slider-thumb: 28px;
+    --ts-bubble-tail: 12px;
+    --ts-button-height-s: 40px;
+    --ts-button-height-l: 56px;
+    --ts-row-height: 56px;
+    --ts-row-height-2: 72px;
+    --ts-size-stat: 34px;
+    --ts-size-ornament: 64px;
+    --ts-radius-card: var(--ts-radius-m);
+    --ts-arch-rise: 0.32;
+    --ts-scrim-start: 40;
+    --ts-scrim-alpha: 0.78;
+    --ts-depth-label: 1;
+    --ts-depth-panel: 4;
+    --ts-lean: 0.5;
+    --ts-lean-max: 25;
+    --ts-contact-shadow: 0.28;
+    --ts-wobble: 0;
+    --ts-tilt: 0;
+    --ts-tilt-picture: 0;
+    --ts-tilt-badge: 0;
+    --ts-spring-snappy: 700;
+    --ts-spring-gentle: 300;
+    --ts-spring-damping: 0.9;
+    --ts-alpha-faint: 0.55;
+    /* Motion */
+    --ts-duration: 0.22s;
+    --ts-duration-fast: 0.12s;
+    --ts-duration-slow: 0.36s;
+    --ts-duration-slower: 0.5s;
+    --ts-duration-fade: 0.2s;
+    --ts-duration-pulse: 1.8s;
+    --ts-duration-drift: 26s;
+    --ts-duration-long: 1.1s;
+    --ts-duration-press: 0.07s;
+    --ts-duration-release: 0.22s;
+    --ts-duration-pop: 0.28s;
+    --ts-duration-draw: 0.2s;
+    --ts-duration-reveal: 0.48s;
+    --ts-duration-morph: 0.42s;
+    --ts-duration-exit: 0.17s;
+    --ts-duration-celebrate: 1.2s;
+    --ts-stagger: 0.04s;
+    --ts-duration-spring: 0.35s;
+    --ts-ease: ease-out-cubic;
+    --ts-ease-emphasis: ease-out-back;
+    --ts-ease-emphasis-out: ease-out-circ;
+    --ts-ease-exit: ease-in-cubic;
+    --ts-ease-wobble: ease-out-elastic;
+    --ts-ease-land: ease-out-bounce;
+    --ts-ease-in-out: ease-in-out-cubic;
+    --ts-tint-faint: 7;
+    --ts-tint-wash: 14;
+    --ts-tint-ring: 30;
+    --ts-tint-cue: 60;
+    --ts-tint-focus: 100;
+    --ts-tint-focus-halo: 0;
     /* Surfaces (_3.3 P4.4b, measured: ThemeContrastTests) */
     --ts-bg: rgb(244, 240, 232);
     /* A block: the opaque surface inside its rim (R12.5) */
@@ -23,6 +137,7 @@
     --ts-on-scrim: rgb(255, 255, 255);
     /* The hero's eyebrow over the scrim (a warm white) */
     --ts-on-scrim-2: rgb(241, 233, 218);
+    --ts-on-scrim-3: rgb(189, 182, 170);
     /* The ground of the hero's focal action (its thin outline button): a dark see-through fill over the picture */
     --ts-hero-glow: rgba(10, 8, 6, 0.72);
     /* The dark halo hugging every letter of the hero (its text-shadow): the picture right around a word is darkened, so the
@@ -98,6 +213,16 @@
     --ts-status-2: rgb(163, 84, 0);
     --ts-status-3: rgb(166, 43, 31);
     --ts-status-4: rgb(107, 107, 107);
+    --ts-status-5: rgb(107, 29, 36);
+    --ts-on-status: rgb(255, 255, 255);
+    --ts-time-highlight: rgb(210, 87, 15);
+    --ts-time-highlight-text: rgb(179, 58, 7);
+    --ts-map-ink: rgb(255, 251, 240);
+    --ts-map-glow: rgb(255, 181, 71);
+    --ts-map-water: rgb(155, 235, 255);
+    --ts-map-casing: rgba(20, 12, 4, 0.78);
+    --ts-map-water-band: rgba(63, 184, 232, 0.34);
+    --ts-map-dim: rgb(5, 7, 11);
     /* Family colours (_3.2 navigation: FamilyDefinition.ColorToken, read by name through CardTokenColours): the FILL -- each
        >= 4.5:1 on the surfaces, never shown without the family's icon or words */
     --ts-family-meta: rgb(94, 87, 76);
@@ -234,30 +359,78 @@
     --ts-family-navigation-light: rgba(150, 175, 60, 0.549019635);
     --ts-family-navigation-light-2: rgba(200, 215, 120, 0.4509804);
     --ts-family-navigation-sweep: rgb(255, 255, 255);
+    --ts-app-glass: rgba(251, 250, 247, 0.78);
+    --ts-app-glass-edge: rgba(20, 17, 13, 0.12);
+    --ts-panel: rgb(248, 246, 242);
+    --ts-tonal: rgb(233, 227, 216);
+    --ts-notify: rgb(161, 32, 26);
+    --ts-on-notify: rgb(255, 255, 255);
+    --ts-action-button: rgba(255, 255, 255, 0.94);
+    --ts-tag: rgba(255, 255, 255, 0.94);
+    --ts-wall-label: rgba(250, 248, 244, 0.94);
+    --ts-wall-label-ink: rgb(20, 17, 13);
+    --ts-elevation-3: rgba(20, 17, 13, 0.4);
+    --ts-outline: rgb(20, 17, 13);
+    --ts-shadow-hard: rgba(0, 0, 0, 0);
+    --ts-highlight: rgba(255, 217, 138, 0.62);
+    --ts-aurora-light: rgba(0, 0, 0, 0);
+    --ts-aurora-light-2: rgba(0, 0, 0, 0);
+    --ts-picture-dim: rgba(0, 0, 0, 0);
+    --ts-wall-mark: rgb(242, 181, 68);
+    --ts-correct-fill: rgba(23, 84, 27, 0.1);
+    --ts-wrong-fill: rgba(142, 27, 18, 0.08);
+    --ts-on-media-fill: rgb(255, 255, 255);
+    --ts-on-media-fill-ink: rgb(20, 17, 13);
+    --ts-outline-on-media: rgba(255, 255, 255, 0.7);
+    --ts-rim-on-media: rgba(255, 255, 255, 0.24);
+    --ts-chip-glass-media: rgba(10, 8, 6, 0.55);
+    --ts-scrim-tint: rgb(10, 8, 6);
+    --ts-label-shadow: rgba(20, 17, 13, 0.28);
+    --ts-role-story: rgba(255, 255, 255, 0.94);
+    --ts-role-story-lip: rgba(0, 0, 0, 0);
+    --ts-role-story-ink: rgb(20, 17, 13);
+    --ts-role-guide: rgba(255, 255, 255, 0.94);
+    --ts-role-guide-lip: rgba(0, 0, 0, 0);
+    --ts-role-guide-ink: rgb(20, 17, 13);
+    --ts-role-save: rgba(255, 255, 255, 0.94);
+    --ts-role-save-lip: rgba(0, 0, 0, 0);
+    --ts-role-save-ink: rgb(20, 17, 13);
+    --ts-role-media: rgba(255, 255, 255, 0.94);
+    --ts-role-media-lip: rgba(0, 0, 0, 0);
+    --ts-role-media-ink: rgb(20, 17, 13);
+    --ts-role-play: rgba(255, 255, 255, 0.94);
+    --ts-role-play-lip: rgba(0, 0, 0, 0);
+    --ts-role-play-ink: rgb(20, 17, 13);
+    --ts-system-bg: rgb(20, 17, 13);
+    --ts-system-ink: rgb(246, 241, 232);
+    --ts-system-ink-2: rgb(217, 209, 195);
+    --ts-system-info: rgb(157, 180, 245);
+    --ts-system-warn: rgb(240, 160, 75);
+    --ts-system-ok: rgb(127, 203, 131);
     /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
     --ts-rim-band: 3px;
     /* The rim light's width in degrees of its turn (R11 v3: narrower on dark metal) */
     --ts-rim-sweep-arc: 62;
+    --ts-app-glass-blur: 28;
+}
+
+.ts-app.ts-theme-default.ts-mode-dark {
+    --ts-progress-track: var(--ts-hair);
+    --ts-control-edge: var(--ts-line);
     --ts-line-width: 1px;
-    /* Type */
     --ts-size-body: 16px;
-    /* The body inside an OPEN section (Look Blocks = Open, v6's 17 pt prose on the open ground) */
     --ts-size-body-open: 17px;
     --ts-size-title: 24px;
     --ts-size-caption: 14px;
     --ts-size-lede: 19px;
     --ts-size-heading: 20px;
-    /* The hero's title over its picture (_3.3 R11, P4.4a), the display face */
     --ts-size-hero: 40px;
-    /* The hero's title on a phone (HeroRule.IsNarrow, under 400 pt wide) */
     --ts-size-hero-narrow: 34px;
     --ts-size-dropcap: 48px;
     --ts-size-quote: 22px;
-    /* Shape */
     --ts-radius-s: 6px;
     --ts-radius-m: 12px;
     --ts-radius-l: 20px;
-    /* A section's glass sheet (R12.2 radius 30) */
     --ts-radius-xl: 30px;
     --ts-radius-round: 50%;
     --ts-space-1: 4px;
@@ -266,109 +439,140 @@
     --ts-space-4: 16px;
     --ts-space-5: 24px;
     --ts-space-6: 32px;
-    /* Motion */
+    --ts-touch-target: 48px;
+    --ts-block-gap: 16px;
+    --ts-tap-slop: 10px;
+    --ts-size-display: 28px;
+    --ts-size-panel-title: 26px;
+    --ts-tap-picture: 120px;
+    --ts-icon-button-main: var(--ts-icon-button-m);
+    --ts-size-chip: 15px;
+    --ts-size-eyebrow: 13px;
+    --ts-size-title-large: 32px;
+    --ts-outline-width: 0px;
+    --ts-size-display-xl: 64px;
+    --ts-display-size: var(--ts-size-display-xl);
+    --ts-lip-s: 0px;
+    --ts-lip-m: 0px;
+    --ts-lip-l: 0px;
+    --ts-tab-rise: 8px;
+    --ts-label-min: 13px;
+    --ts-icon-button-m: 44px;
+    --ts-balloon-bead: 48px;
+    --ts-balloon-caption: 260px;
+    --ts-balloon-panel: 60%;
+    --ts-balloon-string: 2px;
+    --ts-icon-button-l: 52px;
+    --ts-switch-width: 52px;
+    --ts-switch-height: 32px;
+    --ts-switch-thumb: 24px;
+    --ts-slider-thumb: 28px;
+    --ts-bubble-tail: 12px;
+    --ts-button-height-s: 40px;
+    --ts-button-height-l: 56px;
+    --ts-row-height: 56px;
+    --ts-row-height-2: 72px;
+    --ts-size-stat: 34px;
+    --ts-size-ornament: 64px;
+    --ts-radius-card: var(--ts-radius-m);
+    --ts-arch-rise: 0.32;
+    --ts-scrim-start: 40;
+    --ts-scrim-alpha: 0.78;
+    --ts-depth-label: 1;
+    --ts-depth-panel: 4;
+    --ts-lean: 0.5;
+    --ts-lean-max: 25;
+    --ts-contact-shadow: 0.28;
+    --ts-wobble: 0;
+    --ts-tilt: 0;
+    --ts-tilt-picture: 0;
+    --ts-tilt-badge: 0;
+    --ts-spring-snappy: 700;
+    --ts-spring-gentle: 300;
+    --ts-spring-damping: 0.9;
+    --ts-alpha-faint: 0.55;
     --ts-duration: 0.22s;
+    --ts-duration-fast: 0.12s;
+    --ts-duration-slow: 0.36s;
+    --ts-duration-slower: 0.5s;
+    --ts-duration-fade: 0.2s;
+    --ts-duration-pulse: 1.8s;
+    --ts-duration-drift: 26s;
+    --ts-duration-long: 1.1s;
+    --ts-duration-press: 0.07s;
+    --ts-duration-release: 0.22s;
+    --ts-duration-pop: 0.28s;
+    --ts-duration-draw: 0.2s;
+    --ts-duration-reveal: 0.48s;
+    --ts-duration-morph: 0.42s;
+    --ts-duration-exit: 0.17s;
+    --ts-duration-celebrate: 1.2s;
+    --ts-stagger: 0.04s;
+    --ts-duration-spring: 0.35s;
     --ts-ease: ease-out-cubic;
-}
-
-.ts-app.ts-theme-default.ts-mode-dark {
-    /* Surfaces (_3.3 P4.4b, measured: ThemeContrastTests) */
+    --ts-ease-emphasis: ease-out-back;
+    --ts-ease-emphasis-out: ease-out-circ;
+    --ts-ease-exit: ease-in-cubic;
+    --ts-ease-wobble: ease-out-elastic;
+    --ts-ease-land: ease-out-bounce;
+    --ts-ease-in-out: ease-in-out-cubic;
+    --ts-tint-faint: 7;
+    --ts-tint-wash: 14;
+    --ts-tint-ring: 30;
+    --ts-tint-cue: 60;
+    --ts-tint-focus: 100;
+    --ts-tint-focus-halo: 0;
     --ts-bg: rgb(16, 15, 13);
-    /* A block: the opaque surface inside its rim (R12.5) */
-    --ts-surface: rgb(28, 26, 23);
-    /* Buttons, chips and wells on a block */
+    --ts-surface: rgb(38, 35, 31);
     --ts-surface-2: rgb(38, 35, 31);
-    /* The scrim under a menu over the card (_3.2 step 8). The project renders in LINEAR colour, so an alpha blends in linear
-       light: 0.5 left the card's text behind at 181 of 247 (measured), still competing with the menu; 0.7 recedes it to a
-       frame (about 144) */
     --ts-scrim: rgba(0, 0, 0, 0.7);
-    /* The dark of the hero: the colour of Words On Picture's tone and scrim (their strength is the picture's own, worked out
-       per hero), the ground of a Clear Navigation Bar at Top over the hero, and the ink of the bar's disc there. The alpha is
-       that ground's: the project blends in LINEAR light, so it is chosen against the WORST pixel any picture can have, pure
-       white -- at 0.94 the ground stays at luminance 0.062 and the white words keep 7:1 over any picture (ThemeContrastTests).
-       The same in both modes: the hero is a picture */
     --ts-scrim-hero: rgba(10, 8, 6, 0.94);
-    /* The hero's title, line and outline button over the scrim */
     --ts-on-scrim: rgb(255, 255, 255);
-    /* The hero's eyebrow over the scrim (a warm white) */
     --ts-on-scrim-2: rgb(241, 233, 218);
-    /* The ground of the hero's focal action (its thin outline button): a dark see-through fill over the picture */
+    --ts-on-scrim-3: rgb(189, 182, 170);
     --ts-hero-glow: rgba(10, 8, 6, 0.72);
-    /* The dark halo hugging every letter of the hero (its text-shadow): the picture right around a word is darkened, so the
-       word reads over a bright sky */
     --ts-text-halo: rgba(0, 0, 0, 0.85);
-    /* The card's chrome ground: the grabber row, the bar, the top strip, the footer -- opaque, so their words never sit on the
-       glass */
     --ts-bar: rgb(28, 26, 23);
-    /* The round buttons' ground on a see-through bar (X, settings, menu): a faint disc, no rim -- the solid mark carries the
-       button */
     --ts-button-glass: rgba(255, 255, 255, 0.12);
-    /* The fade from the sheet top while the floating bars sit on the hero picture (tints top_shade.png): their white marks
-       read on any picture */
     --ts-top-shade: rgba(0, 0, 0, 0.5);
-    /* The chrome discs after the hero (_3.3 S4 third round, v5): the X and settings on light glass (smoked in dark), the mark
-       in the card's ink */
     --ts-chrome-glass: rgba(26, 27, 30, 0.72);
-    /* The band behind the chrome row after the hero (_3.3 S4 third round, v5: light glass, the title centred, a hairline at
-       its foot): DENSE, so no block text reads through it (no backdrop blur in UI Toolkit) and the marks and the title keep
-       7:1 over anything scrolling under it (PoiCardChromeMarksSceneTests) */
     --ts-chrome-band: rgba(26, 27, 30, 0.99);
-    /* The fade band behind the chrome row after the hero (_3.3 S4 third round, v6 Top Band = Fade): the sheet's own colour,
-       opaque (the ramp card_top_fade.png carries the alpha: solid through the row, then fading to nothing, no edge) */
     --ts-top-fade: rgb(16, 15, 13);
-    /* A Glass Navigation Bar once the hero is read (_3.3 S4 third round): v5's light glass in light mode; in dark, smoked
-       glass dense enough that its light words keep 7:1 over a bright picture scrolling under it -- no backdrop blur in UI
-       Toolkit (PoiCardNavBarSceneTests, measured on the render) */
     --ts-navbar-glass: rgba(26, 27, 30, 0.98);
-    /* The chrome discs and a Glass Navigation Bar over the hero's picture: DARK glass, the same in both modes. No backdrop
-       blur in UI Toolkit, and the project blends in LINEAR light: a white mark keeps 7:1 over a white sky only on a ground of
-       luminance <= 0.10, measured on the render (PoiCardChromeMarksSceneTests) */
     --ts-chrome-glass-hero: rgba(10, 8, 6, 0.92);
-    /* The light rim of a chrome disc over the hero (v5): it draws the disc's edge over a dark picture */
     --ts-chrome-line-hero: rgba(255, 255, 255, 0.32);
-    /* The sheet's ground between the blocks (R11 tinted glass: light clear, dark smoked): tints card_glass.png, a vertical
-       alpha ramp, so the top is clearer; this alpha is the ramp's foot */
     --ts-glass-ground: rgba(16, 15, 13, 0.8);
-    /* Text: solid ink only (D1: no alpha on text), every role >= 7:1 on every surface it sits on */
     --ts-ink: rgb(246, 241, 232);
     --ts-ink-2: rgb(217, 209, 195);
     --ts-ink-3: rgb(194, 185, 168);
     --ts-on-accent: rgb(26, 18, 6);
-    /* Accent: the heritage option of the accent knob (light cobalt, dark gold) */
     --ts-accent: rgb(242, 181, 68);
     --ts-accent-text: rgb(242, 181, 68);
-    /* The Open Row shine (R14.8): the brightest colour a light sweeping across the words gives them; >= 7:1 on every surface
-       like any text (D1) */
     --ts-accent-shine: rgb(255, 241, 200);
     --ts-accent-2: rgb(180, 120, 40);
-    /* Lines: a border that means something (>= 4.5:1 on the surfaces) */
     --ts-line: rgb(154, 145, 129);
-    /* A decorative hairline inside a block (separators): never the only cue */
-    --ts-hair: rgb(58, 54, 47);
-    /* The block frame (R13.1, R12.5): the rim's outer line, measured against the sheet ground over the sunny-wall photo
-       (ThemeFrameSceneTests). Dark metal in light, light metal in dark: the line or the surface beside it clears 3:1 against
-       ANY ground -- light: the white surface up to ground luminance 0.30, this line (L 0.048) from 0.24; dark: the surface
-       from 0.13, this line (L 0.52) below it */
+    --ts-hair: rgb(60, 58, 55);
     --ts-metal-edge: rgb(207, 198, 181);
-    /* The rim's inner band where the light falls (top, left) */
     --ts-metal-hi: rgb(74, 68, 59);
-    /* The rim's inner band in shade (bottom, right) */
     --ts-metal-lo: rgb(36, 33, 29);
-    /* No groove on dark metal: the dark frame keeps its quieter look (_3.3 S4a) */
     --ts-metal-groove: rgba(0, 0, 0, 0);
-    /* A block's shadow (tints card_block_shadow.png). Light only: a shadow is invisible on a dark ground (R8 S7), dark gets
-       its depth from the surface tone */
     --ts-elevation-1: rgba(0, 0, 0, 0);
-    /* A featured block's shadow */
     --ts-elevation-2: rgba(0, 0, 0, 0);
-    /* Status ramp (the markers' outline levels, intact -> destroyed) */
     --ts-status-0: rgb(111, 191, 115);
     --ts-status-1: rgb(201, 180, 88);
     --ts-status-2: rgb(224, 145, 58);
     --ts-status-3: rgb(226, 115, 92);
     --ts-status-4: rgb(142, 142, 142);
-    /* Family colours (_3.2 navigation: FamilyDefinition.ColorToken, read by name through CardTokenColours): the FILL -- each
-       >= 4.5:1 on the surfaces, never shown without the family's icon or words */
+    --ts-status-5: rgb(224, 122, 146);
+    --ts-on-status: rgb(20, 17, 13);
+    --ts-time-highlight: rgb(242, 140, 40);
+    --ts-time-highlight-text: rgb(245, 154, 61);
+    --ts-map-ink: rgb(255, 251, 240);
+    --ts-map-glow: rgb(255, 181, 71);
+    --ts-map-water: rgb(155, 235, 255);
+    --ts-map-casing: rgba(20, 12, 4, 0.78);
+    --ts-map-water-band: rgba(63, 184, 232, 0.34);
+    --ts-map-dim: rgb(5, 7, 11);
     --ts-family-meta: rgb(196, 186, 168);
     --ts-family-about: rgb(232, 168, 90);
     --ts-family-media: rgb(141, 184, 234);
@@ -379,7 +583,6 @@
     --ts-family-visit: rgb(195, 181, 240);
     --ts-family-community: rgb(232, 194, 124);
     --ts-family-navigation: rgb(196, 214, 120);
-    /* The ink on a family fill (a filled family pill): >= 7:1 on its fill */
     --ts-family-meta-ink: rgb(20, 17, 13);
     --ts-family-about-ink: rgb(20, 17, 13);
     --ts-family-media-ink: rgb(20, 17, 13);
@@ -390,8 +593,6 @@
     --ts-family-visit-ink: rgb(20, 17, 13);
     --ts-family-community-ink: rgb(20, 17, 13);
     --ts-family-navigation-ink: rgb(20, 17, 13);
-    /* A family's words on an open section (_3.3 P3): the eyebrow -- the family's hue moved to 7:1 over every Start at
-       Intensity max (0.20), over a black and a white camera (ThemeContrastTests) */
     --ts-family-meta-text: rgb(219, 214, 204);
     --ts-family-about-text: rgb(241, 208, 179);
     --ts-family-media-text: rgb(197, 216, 243);
@@ -402,47 +603,25 @@
     --ts-family-visit-text: rgb(218, 210, 245);
     --ts-family-community-text: rgb(238, 210, 167);
     --ts-family-navigation-text: rgb(206, 221, 150);
-    /* The card's ground under OPEN sections (_3.3 P3, Look Blocks = Open): the sheet's own colour, solid paper -- nothing of
-       the camera, the wall or its markers shows through it */
-    --ts-sheet-open: rgb(15, 16, 18);
-    /* The Locate Button's pin (teal): the light top of its body */
+    --ts-sheet-open: rgb(28, 26, 23);
     --ts-locate-teal-hi: rgb(127, 227, 196);
-    /* the deep foot of its body and the dot in its disc */
     --ts-locate-teal-lo: rgb(14, 154, 124);
-    /* its thin rim: >= 4.5:1 on the paper (a light rim on the dark paper) */
     --ts-locate-teal-rim: rgb(127, 227, 196);
-    /* The Locate Button's pin (green): the light top of its body */
     --ts-locate-green-hi: rgb(184, 239, 122);
-    /* the deep foot of its body and the dot in its disc */
     --ts-locate-green-lo: rgb(63, 158, 44);
-    /* its thin rim: >= 4.5:1 on the paper (a light rim on the dark paper) */
     --ts-locate-green-rim: rgb(184, 239, 122);
-    /* The Locate Button's pin (cyan): the light top of its body */
     --ts-locate-cyan-hi: rgb(139, 228, 255);
-    /* the deep foot of its body and the dot in its disc */
     --ts-locate-cyan-lo: rgb(10, 132, 184);
-    /* its thin rim: >= 4.5:1 on the paper (a light rim on the dark paper) */
     --ts-locate-cyan-rim: rgb(139, 228, 255);
-    /* The pin's white inner disc (its centre) */
     --ts-locate-disc: rgb(255, 255, 255);
-    /* the inner disc's soft edge */
     --ts-locate-disc-edge: rgb(231, 236, 233);
-    /* The pin's shadow on the bar (breathing with Float) */
     --ts-locate-shadow: rgba(0, 0, 0, 0.5);
-    /* The dark halo round the pin while it lies on a picture: its edge >= 3:1 on any picture (WCAG 1.4.11) */
     --ts-locate-halo: rgba(0, 0, 0, 0.8);
-    /* The light chip under "Find it on the wall" (light in both modes) */
     --ts-locate-chip: rgba(255, 255, 255, 0.96);
-    /* the chip's words: >= 7:1 on it */
     --ts-locate-chip-ink: rgb(18, 59, 50);
-    /* Glass + Ping: the light glass disc holding the pin */
     --ts-locate-glass: rgba(255, 255, 255, 0.78);
-    /* the glass disc's bright edge */
     --ts-locate-glass-line: rgba(255, 255, 255, 0.95);
-    /* A section's tint under Sections > Colour = Neutral (v6) */
     --ts-section-neutral: rgb(207, 200, 188);
-    /* A section's glass sheet (R11, P4.4c1): the mode's glass ground mixed with the family's hue, translucent; blocks stay
-       opaque on it, text never sits on it (D8) */
     --ts-family-meta-glass: rgba(40, 38, 33, 0.7);
     --ts-family-about-glass: rgba(54, 38, 20, 0.7);
     --ts-family-media-glass: rgba(26, 35, 50, 0.7);
@@ -453,28 +632,16 @@
     --ts-family-visit-glass: rgba(36, 31, 48, 0.7);
     --ts-family-community-glass: rgba(51, 41, 21, 0.7);
     --ts-family-navigation-glass: rgba(38, 41, 21, 0.7);
-    /* A section sheet's edge line */
     --ts-glass-edge: rgba(255, 255, 255, 0.14);
-    /* A section sheet's lit top edge */
     --ts-glass-hi: rgba(255, 255, 255, 0.18);
-    /* The shadow a section sheet casts UP over the one before it (tints card_block_shadow.png) */
     --ts-glass-shadow: rgba(0, 0, 0, 0.35);
-    /* The good / bad roles (R12.2 -good / -bad): a right and a wrong answer */
     --ts-correct: rgb(143, 209, 158);
     --ts-wrong: rgb(242, 163, 143);
-    /* poll (Play.uss): the tint of a results bar behind an option's words (only drawn when an app supplies results) */
     --ts-result-fill: rgba(242, 181, 68, 0.1);
-    /* the bars around a playing video whose shape differs from its frame's */
     --ts-video-letterbox: rgb(0, 0, 0);
-    /* no colour at all: a border kept for layout that shows only when marked (the filmstrip's current picture) */
     --ts-clear: rgba(0, 0, 0, 0);
-    /* The living glass (R11, P4.4c2): the soft lights drifting inside a section's sheet -- light 1 the family's hue, light 2
-       its second hue (the prototype's H / H2), clearer in light glass, dimmer in smoked dark glass (CardLight paints them into
-       the sheet's material) */
     --ts-family-about-light: rgba(226, 140, 50, 0.419607848);
     --ts-family-about-light-2: rgba(240, 200, 110, 0.298039228);
-    /* The light that sweeps the rim of the block being read (R11 v3): white at full strength on light metal, the family's
-       second hue at about half strength on dark metal */
     --ts-family-about-sweep: rgba(240, 200, 110, 0.4509804);
     --ts-family-stories-light: rgba(170, 90, 190, 0.419607848);
     --ts-family-stories-light-2: rgba(235, 140, 170, 0.298039228);
@@ -503,50 +670,622 @@
     --ts-family-navigation-light: rgba(150, 175, 60, 0.419607848);
     --ts-family-navigation-light-2: rgba(200, 215, 120, 0.298039228);
     --ts-family-navigation-sweep: rgba(200, 215, 120, 0.4509804);
-    /* The rim's metal band: a hairline on dark metal (the subtler look) */
+    --ts-app-glass: rgba(26, 27, 30, 0.92);
+    --ts-app-glass-edge: rgba(255, 255, 255, 0.14);
+    --ts-panel: rgb(28, 26, 23);
+    --ts-tonal: rgb(58, 54, 49);
+    --ts-notify: rgb(242, 184, 181);
+    --ts-on-notify: rgb(58, 10, 8);
+    --ts-action-button: rgba(28, 26, 23, 0.94);
+    --ts-tag: rgba(28, 26, 23, 0.96);
+    --ts-wall-label: rgba(10, 8, 6, 0.92);
+    --ts-wall-label-ink: rgb(255, 255, 255);
+    --ts-elevation-3: rgba(0, 0, 0, 0);
+    --ts-outline: rgb(246, 241, 232);
+    --ts-shadow-hard: rgba(0, 0, 0, 0);
+    --ts-highlight: rgba(242, 181, 68, 0.1);
+    --ts-aurora-light: rgba(139, 92, 246, 0.2);
+    --ts-aurora-light-2: rgba(56, 189, 248, 0.09);
+    --ts-picture-dim: rgba(0, 0, 0, 0.08);
+    --ts-wall-mark: rgb(242, 181, 68);
+    --ts-correct-fill: rgba(143, 209, 158, 0.1);
+    --ts-wrong-fill: rgba(242, 163, 143, 0.12);
+    --ts-on-media-fill: rgb(255, 255, 255);
+    --ts-on-media-fill-ink: rgb(20, 17, 13);
+    --ts-outline-on-media: rgba(255, 255, 255, 0.7);
+    --ts-rim-on-media: rgba(255, 255, 255, 0.24);
+    --ts-chip-glass-media: rgba(10, 8, 6, 0.55);
+    --ts-scrim-tint: rgb(10, 8, 6);
+    --ts-label-shadow: rgba(20, 17, 13, 0.28);
+    --ts-role-story: rgba(28, 26, 23, 0.94);
+    --ts-role-story-lip: rgba(0, 0, 0, 0);
+    --ts-role-story-ink: rgb(246, 241, 232);
+    --ts-role-guide: rgba(28, 26, 23, 0.94);
+    --ts-role-guide-lip: rgba(0, 0, 0, 0);
+    --ts-role-guide-ink: rgb(246, 241, 232);
+    --ts-role-save: rgba(28, 26, 23, 0.94);
+    --ts-role-save-lip: rgba(0, 0, 0, 0);
+    --ts-role-save-ink: rgb(246, 241, 232);
+    --ts-role-media: rgba(28, 26, 23, 0.94);
+    --ts-role-media-lip: rgba(0, 0, 0, 0);
+    --ts-role-media-ink: rgb(246, 241, 232);
+    --ts-role-play: rgba(28, 26, 23, 0.94);
+    --ts-role-play-lip: rgba(0, 0, 0, 0);
+    --ts-role-play-ink: rgb(246, 241, 232);
+    --ts-system-bg: rgb(246, 241, 232);
+    --ts-system-ink: rgb(20, 17, 13);
+    --ts-system-ink-2: rgb(61, 54, 45);
+    --ts-system-info: rgb(30, 58, 138);
+    --ts-system-warn: rgb(163, 84, 0);
+    --ts-system-ok: rgb(46, 125, 50);
     --ts-rim-band: 1px;
-    /* The rim light's width in degrees of its turn (R11 v3: narrower on dark metal) */
     --ts-rim-sweep-arc: 40;
-    --ts-line-width: 1px;
-    /* Type */
-    --ts-size-body: 16px;
-    /* The body inside an OPEN section (Look Blocks = Open, v6's 17 pt prose on the open ground) */
-    --ts-size-body-open: 17px;
-    --ts-size-title: 24px;
-    --ts-size-caption: 14px;
-    --ts-size-lede: 19px;
-    --ts-size-heading: 20px;
-    /* The hero's title over its picture (_3.3 R11, P4.4a), the display face */
-    --ts-size-hero: 40px;
-    /* The hero's title on a phone (HeroRule.IsNarrow, under 400 pt wide) */
-    --ts-size-hero-narrow: 34px;
-    --ts-size-dropcap: 48px;
-    --ts-size-quote: 22px;
-    /* Shape */
-    --ts-radius-s: 6px;
-    --ts-radius-m: 12px;
-    --ts-radius-l: 20px;
-    /* A section's glass sheet (R12.2 radius 30) */
-    --ts-radius-xl: 30px;
-    --ts-radius-round: 50%;
-    --ts-space-1: 4px;
-    --ts-space-2: 8px;
-    --ts-space-3: 12px;
-    --ts-space-4: 16px;
-    --ts-space-5: 24px;
-    --ts-space-6: 32px;
-    /* Motion */
-    --ts-duration: 0.22s;
-    --ts-ease: ease-out-cubic;
+    --ts-app-glass-blur: 24;
 }
 
-/* Type: body = atkinson_next_regular (bold: atkinson_next_bold, through its weight table), display = fraunces_semibold */
 .ts-app.ts-theme-default {
+    --ts-pill-radius: 24px;
+    --ts-system-edge: 4px;
+    --ts-chip-radius: 16px;
+    --ts-icon-stroke: 2px;
+    --ts-chrome-disc: 36px;
+    --ts-chip-height: 32px;
+    --ts-pill-min-width: 96px;
+    --ts-chosen-border: 2px;
+    --ts-focus-width: var(--ts-chosen-border);
+    --ts-focus-gap: var(--ts-chosen-border);
+    --ts-choice-border: 2px;
+    --ts-choice-picture: 96px;
+    --ts-icon-size: 18px;
+    --ts-audio-glyph: 24px;
+    --ts-progress-height: 6px;
+    --ts-segment-height: 4px;
+    --ts-dot-size: 8px;
+    --ts-bubble-max-width: 85%;
+    --ts-thumb-size: 64px;
+    --ts-bar-height: 44px;
+    --ts-tab-underline: 3px;
+    --ts-handle-height: 20px;
+    --ts-drawer-max-width: 360px;
+    --ts-card-gutter: 20px;
+    --ts-open-eyebrow-tracking: 1.9px;
+    --ts-media-height: 220px;
+    --ts-grabber-width: 36px;
+    --ts-grabber-height: 5px;
+    --ts-navbar-label: 13px;
+    --ts-navbar-gap: 8px;
+    --ts-hero-eyebrow-size: 13px;
+    --ts-open-eyebrow: 13px;
+    --ts-navbar-height: 64;
+    --ts-navbar-disc-raised: 48;
     --ts-font-body: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK.asset");
-    --ts-font-display: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK.asset");
     --ts-font-body-halo: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Regular UITK Halo.asset");
+    --ts-font-display: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK.asset");
     --ts-font-display-halo: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK Halo.asset");
+    --ts-font-numerals: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces/Fraunces-SemiBold UITK.asset");
     -unity-font-definition: var(--ts-font-body);
+}
+
+.ts-app.ts-theme-default.ts-style-premium {
+    --ts-ease-emphasis: ease-out-circ;
+    --ts-ease-wobble: ease-out-circ;
+    --ts-ease-land: ease-out-circ;
+}
+
+.ts-app.ts-theme-default.ts-style-playful {
+    --ts-size-body: 17px;
+    --ts-size-body-open: 18px;
+    --ts-size-title: 25.5px;
+    --ts-size-caption: 15px;
+    --ts-size-lede: 20px;
+    --ts-size-heading: 21px;
+    --ts-size-hero: 42.5px;
+    --ts-size-hero-narrow: 36px;
+    --ts-size-dropcap: 51px;
+    --ts-size-quote: 23.5px;
+    --ts-size-display: 30px;
+    --ts-size-chip: 16px;
+    --ts-size-eyebrow: 14px;
+    --ts-size-title-large: 34px;
+    --ts-size-stat: 36px;
+    --ts-size-ornament: 68px;
+    --ts-outline-width: 2px;
+    --ts-icon-stroke: 3px;
+    --ts-size-display-xl: 56px;
+    --ts-size-panel-title: 27.5px;
+    --ts-icon-button-main: 56px;
+    --ts-lip-s: 3px;
+    --ts-lip-m: 4px;
+    --ts-lip-l: 6px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-mode-light {
+    --ts-bg: rgb(247, 242, 231);
+    --ts-sheet-open: rgb(255, 248, 236);
+    --ts-panel: rgb(255, 248, 236);
+    --ts-ink: rgb(27, 20, 70);
+    --ts-ink-2: rgb(59, 50, 114);
+    --ts-app-glass: rgba(255, 248, 236, 0.96);
+    --ts-app-glass-edge: rgb(27, 20, 70);
+    --ts-tonal: rgb(255, 253, 248);
+    --ts-outline: rgb(27, 20, 70);
+    --ts-shadow-hard: rgb(14, 36, 102);
+    --ts-wall-label: rgba(255, 255, 255, 0.96);
+    --ts-wall-label-ink: rgb(27, 20, 70);
+    --ts-system-bg: rgb(27, 20, 70);
+    --ts-system-ink: rgb(255, 248, 236);
+    --ts-system-ink-2: rgb(220, 214, 245);
+    --ts-system-info: rgb(175, 192, 255);
+    --ts-system-warn: rgb(255, 180, 92);
+    --ts-system-ok: rgb(143, 217, 154);
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-mode-dark {
+    --ts-bg: rgb(16, 23, 58);
+    --ts-surface: rgb(38, 48, 112);
+    --ts-surface-2: rgb(38, 48, 112);
+    --ts-bar: rgb(38, 48, 112);
+    --ts-sheet-open: rgb(24, 32, 80);
+    --ts-panel: rgb(24, 32, 80);
+    --ts-ink: rgb(255, 248, 236);
+    --ts-ink-2: rgb(220, 214, 245);
+    --ts-app-glass: rgba(24, 32, 80, 0.97);
+    --ts-app-glass-edge: rgb(6, 10, 34);
+    --ts-tonal: rgb(38, 48, 112);
+    --ts-outline: rgb(6, 10, 34);
+    --ts-shadow-hard: rgb(6, 10, 34);
+    --ts-action-button: rgb(38, 48, 112);
+    --ts-tag: rgb(38, 48, 112);
+    --ts-wall-label: rgba(16, 23, 58, 0.94);
+    --ts-wall-label-ink: rgb(255, 255, 255);
+    --ts-system-bg: rgb(255, 248, 236);
+    --ts-system-ink: rgb(27, 20, 70);
+    --ts-system-ink-2: rgb(59, 50, 114);
+    --ts-system-info: rgb(37, 70, 200);
+    --ts-system-warn: rgb(163, 84, 0);
+    --ts-system-ok: rgb(46, 125, 50);
+}
+
+.ts-app.ts-theme-default.ts-style-playful {
+    --ts-font-display: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka/Fredoka-SemiBold UITK.asset");
+    --ts-font-display-halo: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka/Fredoka-SemiBold UITK Halo.asset");
+    --ts-font-numerals: url("/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka/Fredoka-SemiBold UITK.asset");
+}
+
+.ts-app.ts-theme-default.ts-accent-heritage.ts-mode-light {
+    --ts-accent: rgb(30, 58, 138);
+    --ts-accent-text: rgb(30, 58, 138);
+    --ts-on-accent: rgb(255, 255, 255);
+}
+
+.ts-app.ts-theme-default.ts-accent-heritage.ts-mode-dark {
+    --ts-accent: rgb(242, 181, 68);
+    --ts-accent-text: rgb(242, 181, 68);
+    --ts-on-accent: rgb(26, 18, 6);
+}
+
+.ts-app.ts-theme-default.ts-accent-azulejo.ts-mode-light {
+    --ts-accent: rgb(23, 69, 127);
+    --ts-accent-text: rgb(23, 69, 127);
+    --ts-on-accent: rgb(255, 255, 255);
+}
+
+.ts-app.ts-theme-default.ts-accent-azulejo.ts-mode-dark {
+    --ts-accent: rgb(141, 184, 234);
+    --ts-accent-text: rgb(141, 184, 234);
+    --ts-on-accent: rgb(11, 22, 38);
+}
+
+.ts-app.ts-theme-default.ts-accent-terracotta.ts-mode-light {
+    --ts-accent: rgb(142, 47, 20);
+    --ts-accent-text: rgb(142, 47, 20);
+    --ts-on-accent: rgb(255, 255, 255);
+}
+
+.ts-app.ts-theme-default.ts-accent-terracotta.ts-mode-dark {
+    --ts-accent: rgb(240, 164, 135);
+    --ts-accent-text: rgb(240, 164, 135);
+    --ts-on-accent: rgb(42, 14, 5);
+}
+
+.ts-app.ts-theme-default.ts-accent-garden.ts-mode-light {
+    --ts-accent: rgb(23, 79, 51);
+    --ts-accent-text: rgb(23, 79, 51);
+    --ts-on-accent: rgb(255, 255, 255);
+}
+
+.ts-app.ts-theme-default.ts-accent-garden.ts-mode-dark {
+    --ts-accent: rgb(143, 209, 158);
+    --ts-accent-text: rgb(143, 209, 158);
+    --ts-on-accent: rgb(11, 36, 18);
+}
+
+.ts-app.ts-theme-default.ts-accent-cobalt.ts-mode-light {
+    --ts-accent: rgb(38, 56, 184);
+    --ts-accent-text: rgb(38, 56, 184);
+    --ts-on-accent: rgb(255, 255, 255);
+}
+
+.ts-app.ts-theme-default.ts-accent-cobalt.ts-mode-dark {
+    --ts-accent: rgb(255, 200, 61);
+    --ts-accent-text: rgb(255, 200, 61);
+    --ts-on-accent: rgb(27, 20, 70);
+}
+
+.ts-app.ts-theme-default.ts-roundness-sharp {
+    --ts-radius-s: 4px;
+    --ts-radius-m: 8px;
+    --ts-radius-l: 12px;
+    --ts-radius-xl: 16px;
+}
+
+.ts-app.ts-theme-default.ts-roundness-round {
+    --ts-radius-s: 8px;
+    --ts-radius-m: 16px;
+    --ts-radius-l: 24px;
+    --ts-radius-xl: 32px;
+}
+
+.ts-app.ts-theme-default.ts-density-compact {
+    --ts-space-2: 4px;
+    --ts-space-3: 8px;
+    --ts-space-4: 12px;
+    --ts-space-5: 16px;
+    --ts-space-6: 24px;
+    --ts-card-gutter: 16px;
+}
+
+.ts-app.ts-theme-default.ts-glass-solid {
+    --ts-app-glass-blur: 0;
+}
+
+.ts-app.ts-theme-default.ts-motion-calm {
+    --ts-spring-damping: 1;
+    --ts-ease-emphasis: ease-out-cubic;
+    --ts-ease-wobble: ease-out-cubic;
+    --ts-ease-land: ease-out-cubic;
+}
+
+.ts-app.ts-theme-default.ts-motion-reduced {
+    --ts-duration: 0.2s;
+    --ts-duration-fast: 0.2s;
+    --ts-duration-slow: 0.2s;
+    --ts-duration-slower: 0.2s;
+    --ts-duration-fade: 0.2s;
+    --ts-duration-pulse: 0.2s;
+    --ts-duration-drift: 0.2s;
+    --ts-duration-long: 0.2s;
+    --ts-duration-spring: 0.2s;
+    --ts-duration-press: 0.2s;
+    --ts-duration-release: 0.2s;
+    --ts-duration-pop: 0.2s;
+    --ts-duration-draw: 0.2s;
+    --ts-duration-reveal: 0.2s;
+    --ts-duration-morph: 0.2s;
+    --ts-duration-exit: 0.2s;
+    --ts-duration-celebrate: 0.2s;
+    --ts-stagger: 0s;
+}
+
+.ts-app.ts-theme-default.ts-edges-quiet {
+    --ts-control-edge: var(--ts-hair);
+}
+
+.ts-app.ts-theme-default.ts-cards-large {
+    --ts-radius-card: var(--ts-radius-l);
+}
+
+.ts-app.ts-theme-default.ts-focus-halo {
+    --ts-tint-focus-halo: var(--ts-tint-cue);
+}
+
+.ts-app.ts-theme-default.ts-depth-flat {
+    --ts-depth-label: 0;
+    --ts-depth-panel: 0;
+    --ts-lean: 0;
+    --ts-contact-shadow: 0;
+}
+
+.ts-app.ts-theme-default.ts-depth-deep {
+    --ts-depth-label: 2;
+    --ts-depth-panel: 8;
+    --ts-contact-shadow: 0.36;
+}
+
+.ts-app.ts-theme-default.ts-voice-quiet {
+    --ts-display-size: var(--ts-size-hero);
+}
+
+.ts-app.ts-theme-default.ts-motif-scallop {
+    --ts-arch-rise: 0.26;
+}
+
+.ts-app.ts-theme-default.ts-motif-cartouche {
+    --ts-arch-rise: 0;
+}
+
+.ts-app.ts-theme-default.ts-motif-soft {
+    --ts-arch-rise: 0;
+}
+
+.ts-app.ts-theme-default.ts-buttons-soft.ts-mode-light {
+    --ts-role-story: rgb(207, 233, 255);
+    --ts-role-story-lip: rgb(124, 198, 255);
+    --ts-role-story-ink: rgb(27, 20, 70);
+    --ts-role-guide: rgb(255, 231, 163);
+    --ts-role-guide-lip: rgb(255, 200, 61);
+    --ts-role-guide-ink: rgb(27, 20, 70);
+    --ts-role-save: rgb(255, 211, 196);
+    --ts-role-save-lip: rgb(255, 138, 102);
+    --ts-role-save-ink: rgb(27, 20, 70);
+    --ts-role-media: rgb(196, 242, 224);
+    --ts-role-media-lip: rgb(79, 216, 168);
+    --ts-role-media-ink: rgb(27, 20, 70);
+    --ts-role-play: rgb(227, 217, 255);
+    --ts-role-play-lip: rgb(185, 162, 255);
+    --ts-role-play-ink: rgb(27, 20, 70);
+}
+
+.ts-app.ts-theme-default.ts-buttons-soft.ts-mode-dark {
+    --ts-role-story: rgb(207, 233, 255);
+    --ts-role-story-lip: rgb(124, 198, 255);
+    --ts-role-story-ink: rgb(27, 20, 70);
+    --ts-role-guide: rgb(255, 231, 163);
+    --ts-role-guide-lip: rgb(255, 200, 61);
+    --ts-role-guide-ink: rgb(27, 20, 70);
+    --ts-role-save: rgb(255, 211, 196);
+    --ts-role-save-lip: rgb(255, 138, 102);
+    --ts-role-save-ink: rgb(27, 20, 70);
+    --ts-role-media: rgb(196, 242, 224);
+    --ts-role-media-lip: rgb(79, 216, 168);
+    --ts-role-media-ink: rgb(27, 20, 70);
+    --ts-role-play: rgb(227, 217, 255);
+    --ts-role-play-lip: rgb(185, 162, 255);
+    --ts-role-play-ink: rgb(27, 20, 70);
+}
+
+.ts-app.ts-theme-default.ts-buttons-bold.ts-mode-light {
+    --ts-role-story: rgb(124, 198, 255);
+    --ts-role-story-lip: rgb(61, 143, 208);
+    --ts-role-story-ink: rgb(27, 20, 70);
+    --ts-role-guide: rgb(255, 200, 61);
+    --ts-role-guide-lip: rgb(214, 154, 0);
+    --ts-role-guide-ink: rgb(27, 20, 70);
+    --ts-role-save: rgb(255, 138, 102);
+    --ts-role-save-lip: rgb(217, 87, 58);
+    --ts-role-save-ink: rgb(27, 20, 70);
+    --ts-role-media: rgb(79, 216, 168);
+    --ts-role-media-lip: rgb(34, 168, 121);
+    --ts-role-media-ink: rgb(27, 20, 70);
+    --ts-role-play: rgb(185, 162, 255);
+    --ts-role-play-lip: rgb(127, 99, 217);
+    --ts-role-play-ink: rgb(27, 20, 70);
+}
+
+.ts-app.ts-theme-default.ts-buttons-bold.ts-mode-dark {
+    --ts-role-story: rgb(124, 198, 255);
+    --ts-role-story-lip: rgb(61, 143, 208);
+    --ts-role-story-ink: rgb(27, 20, 70);
+    --ts-role-guide: rgb(255, 200, 61);
+    --ts-role-guide-lip: rgb(214, 154, 0);
+    --ts-role-guide-ink: rgb(27, 20, 70);
+    --ts-role-save: rgb(255, 138, 102);
+    --ts-role-save-lip: rgb(217, 87, 58);
+    --ts-role-save-ink: rgb(27, 20, 70);
+    --ts-role-media: rgb(79, 216, 168);
+    --ts-role-media-lip: rgb(34, 168, 121);
+    --ts-role-media-ink: rgb(27, 20, 70);
+    --ts-role-play: rgb(185, 162, 255);
+    --ts-role-play-lip: rgb(127, 99, 217);
+    --ts-role-play-ink: rgb(27, 20, 70);
+}
+
+.ts-app.ts-theme-default.ts-wobble-neat {
+    --ts-wobble: 0.5;
+}
+
+.ts-app.ts-theme-default.ts-wobble-sketchy {
+    --ts-wobble: 2.5;
+    --ts-tilt: 0.8;
+    --ts-tilt-picture: 1.6;
+    --ts-tilt-badge: 2.1;
+}
+
+.ts-app.ts-theme-default.ts-wobble-doodle {
+    --ts-wobble: 4.5;
+    --ts-tilt: 0.8;
+    --ts-tilt-picture: 2.1;
+    --ts-tilt-badge: 2.6;
+}
+
+.ts-app.ts-theme-default.ts-sun-bright {
+    --ts-contact-shadow: 0.5;
+}
+
+.ts-app.ts-theme-default.ts-sun-bright.ts-mode-light {
+    --ts-app-glass: rgba(251, 250, 247, 0.96);
+    --ts-chrome-glass: rgba(250, 248, 244, 0.95);
+    --ts-glass-ground: rgba(244, 240, 232, 0.95);
+    --ts-chip-glass-media: rgba(10, 8, 6, 0.82);
+    --ts-label-shadow: rgba(20, 17, 13, 0.5);
+}
+
+.ts-app.ts-theme-default.ts-sun-bright.ts-mode-dark {
+    --ts-app-glass: rgba(26, 27, 30, 0.97);
+    --ts-chrome-glass: rgba(26, 27, 30, 0.95);
+    --ts-glass-ground: rgba(16, 15, 13, 0.95);
+    --ts-chip-glass-media: rgba(10, 8, 6, 0.82);
+    --ts-label-shadow: rgba(20, 17, 13, 0.5);
+}
+
+.ts-app.ts-theme-default.ts-sun-bright.ts-style-playful {
+    --ts-contact-shadow: 0.5;
+}
+
+.ts-app.ts-theme-default.ts-sun-bright.ts-style-playful.ts-mode-light {
+    --ts-app-glass: rgba(255, 248, 236, 0.99);
+    --ts-chrome-glass: rgba(255, 248, 236, 0.97);
+    --ts-chip-glass-media: rgba(10, 8, 6, 0.82);
+}
+
+.ts-app.ts-theme-default.ts-sun-bright.ts-style-playful.ts-mode-dark {
+    --ts-app-glass: rgba(24, 32, 80, 0.99);
+    --ts-chrome-glass: rgba(24, 32, 80, 0.97);
+    --ts-chip-glass-media: rgba(10, 8, 6, 0.82);
+}
+
+.ts-app.ts-theme-default.ts-motion-reduced.ts-reduce-cut {
+    --ts-duration: 0s;
+    --ts-duration-fast: 0s;
+    --ts-duration-slow: 0s;
+    --ts-duration-slower: 0s;
+    --ts-duration-fade: 0s;
+    --ts-duration-pulse: 0s;
+    --ts-duration-drift: 0s;
+    --ts-duration-long: 0s;
+    --ts-duration-spring: 0s;
+    --ts-duration-press: 0s;
+    --ts-duration-release: 0s;
+    --ts-duration-pop: 0s;
+    --ts-duration-draw: 0s;
+    --ts-duration-reveal: 0s;
+    --ts-duration-morph: 0s;
+    --ts-duration-exit: 0s;
+    --ts-duration-celebrate: 0s;
+    --ts-stagger: 0s;
+}
+
+.ts-app.ts-theme-default.ts-text-s {
+    --ts-text-step: 0.9;
+    --ts-size-body: 14.4px;
+    --ts-size-body-open: 15.3px;
+    --ts-size-title: 21.6px;
+    --ts-size-caption: 13px;
+    --ts-size-lede: 17.1px;
+    --ts-size-heading: 18px;
+    --ts-size-hero: 36px;
+    --ts-size-hero-narrow: 30.6px;
+    --ts-size-dropcap: 43.2px;
+    --ts-size-quote: 19.8px;
+    --ts-size-display: 25.2px;
+    --ts-size-panel-title: 23.4px;
+    --ts-size-chip: 13.5px;
+    --ts-size-eyebrow: 13px;
+    --ts-size-title-large: 28.8px;
+    --ts-size-display-xl: 57.6px;
+    --ts-size-stat: 30.6px;
+    --ts-size-ornament: 57.6px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-text-s {
+    --ts-size-body: 15.3px;
+    --ts-size-body-open: 16.2px;
+    --ts-size-title: 23px;
+    --ts-size-caption: 13.5px;
+    --ts-size-lede: 18px;
+    --ts-size-heading: 18.9px;
+    --ts-size-hero: 38.3px;
+    --ts-size-hero-narrow: 32.4px;
+    --ts-size-dropcap: 45.9px;
+    --ts-size-quote: 21.2px;
+    --ts-size-display: 27px;
+    --ts-size-chip: 14.4px;
+    --ts-size-eyebrow: 13px;
+    --ts-size-title-large: 30.6px;
+    --ts-size-stat: 32.4px;
+    --ts-size-ornament: 61.2px;
+    --ts-size-display-xl: 50.4px;
+    --ts-size-panel-title: 24.8px;
+}
+
+.ts-app.ts-theme-default.ts-text-m {
+    --ts-text-step: 1;
+}
+
+.ts-app.ts-theme-default.ts-text-l {
+    --ts-text-step: 1.2;
+    --ts-size-body: 19.2px;
+    --ts-size-body-open: 20.4px;
+    --ts-size-title: 28.8px;
+    --ts-size-caption: 16.8px;
+    --ts-size-lede: 22.8px;
+    --ts-size-heading: 24px;
+    --ts-size-hero: 48px;
+    --ts-size-hero-narrow: 40.8px;
+    --ts-size-dropcap: 57.6px;
+    --ts-size-quote: 26.4px;
+    --ts-size-display: 33.6px;
+    --ts-size-panel-title: 31.2px;
+    --ts-size-chip: 18px;
+    --ts-size-eyebrow: 15.6px;
+    --ts-size-title-large: 38.4px;
+    --ts-size-display-xl: 76.8px;
+    --ts-size-stat: 40.8px;
+    --ts-size-ornament: 76.8px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-text-l {
+    --ts-size-body: 20.4px;
+    --ts-size-body-open: 21.6px;
+    --ts-size-title: 30.6px;
+    --ts-size-caption: 18px;
+    --ts-size-lede: 24px;
+    --ts-size-heading: 25.2px;
+    --ts-size-hero: 51px;
+    --ts-size-hero-narrow: 43.2px;
+    --ts-size-dropcap: 61.2px;
+    --ts-size-quote: 28.2px;
+    --ts-size-display: 36px;
+    --ts-size-chip: 19.2px;
+    --ts-size-eyebrow: 16.8px;
+    --ts-size-title-large: 40.8px;
+    --ts-size-stat: 43.2px;
+    --ts-size-ornament: 81.6px;
+    --ts-size-display-xl: 67.2px;
+    --ts-size-panel-title: 33px;
+}
+
+.ts-app.ts-theme-default.ts-text-xl {
+    --ts-text-step: 1.36;
+    --ts-size-body: 21.8px;
+    --ts-size-body-open: 23.1px;
+    --ts-size-title: 32.6px;
+    --ts-size-caption: 19px;
+    --ts-size-lede: 25.8px;
+    --ts-size-heading: 27.2px;
+    --ts-size-hero: 54.4px;
+    --ts-size-hero-narrow: 46.2px;
+    --ts-size-dropcap: 65.3px;
+    --ts-size-quote: 29.9px;
+    --ts-size-display: 38.1px;
+    --ts-size-panel-title: 35.4px;
+    --ts-size-chip: 20.4px;
+    --ts-size-eyebrow: 17.7px;
+    --ts-size-title-large: 43.5px;
+    --ts-size-display-xl: 87px;
+    --ts-size-stat: 46.2px;
+    --ts-size-ornament: 87px;
+}
+
+.ts-app.ts-theme-default.ts-style-playful.ts-text-xl {
+    --ts-size-body: 23.1px;
+    --ts-size-body-open: 24.5px;
+    --ts-size-title: 34.7px;
+    --ts-size-caption: 20.4px;
+    --ts-size-lede: 27.2px;
+    --ts-size-heading: 28.6px;
+    --ts-size-hero: 57.8px;
+    --ts-size-hero-narrow: 49px;
+    --ts-size-dropcap: 69.4px;
+    --ts-size-quote: 32px;
+    --ts-size-display: 40.8px;
+    --ts-size-chip: 21.8px;
+    --ts-size-eyebrow: 19px;
+    --ts-size-title-large: 46.2px;
+    --ts-size-stat: 49px;
+    --ts-size-ornament: 92.5px;
+    --ts-size-display-xl: 76.2px;
+    --ts-size-panel-title: 37.4px;
 }
 
 .ts-app.ts-theme-default .card-header__title,
@@ -562,6 +1301,11 @@
 .ts-app.ts-theme-default .nav-grid__open-title,
 .ts-app.ts-theme-default .nav-rails__title-words,
 .ts-app.ts-theme-default .card-section-opener__name,
-.ts-app.ts-theme-default .ts-el--display {
+.ts-app.ts-theme-default .ts-el--display,
+.ts-app.ts-theme-default .ts-type--display-xl,
+.ts-app.ts-theme-default .ts-type--display,
+.ts-app.ts-theme-default .ts-type--title,
+.ts-app.ts-theme-default .ts-type--stat,
+.ts-app.ts-theme-default .ts-type--ornament {
     -unity-font-definition: var(--ts-font-display);
 }

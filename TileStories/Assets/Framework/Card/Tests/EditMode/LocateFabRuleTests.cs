@@ -20,12 +20,12 @@ namespace TileStories.Editor.Tests
             return nav;
         }
 
-        // A plain-number token of the card's own tokens (CardTokens.uss), read from the file the card reads
+        // A plain-number token as its one source defines it (the card's own tokens or the theme), read from the files the card reads
         private static float CardToken(string name)
         {
-            string uss = System.IO.File.ReadAllText(FrameworkPaths.CardTokensUss);
+            string uss = TileStories.Tests.CardTestInput.TokenFiles();
             var m = Regex.Match(uss, Regex.Escape(name) + @":\s*([0-9.]+)\s*;");
-            Assert.IsTrue(m.Success, "precondition: CardTokens.uss defines " + name);
+            Assert.IsTrue(m.Success, "precondition: CardTokens.uss or the theme defines " + name);
             return float.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
         }
 
@@ -49,7 +49,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ItRestsAGapOverTheBarsHighestPoint_OrAFooter_OrTheFoot_AtTheCardsNumbers()
         {
-            float gap = CardToken("--ts-fab-gap"), bar = CardToken("--ts-navbar-height"), under = CardToken("--ts-navbar-gap");
+            float gap = CardToken("--ts-fab-gap"), bar = CardToken("--ts-navbar-height"), under = CardToken("--ts-navbar-float-gap");
             float disc = CardToken("--ts-navbar-disc-raised");
             Assert.AreEqual(12f, gap, "12 pt above (the brief)");
             float raised = under + bar + disc * 0.5f;
@@ -58,10 +58,10 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(56f + gap, LocateFabRule.Bottom(float.NaN, 56f, gap), 1e-4f, "no bottom bar, a sticky footer shown: over the footer");
             Assert.AreEqual(gap, LocateFabRule.Bottom(float.NaN, 0f, gap), 1e-4f, "nothing under it: over the foot");
             Assert.AreEqual(56f + raised + gap, LocateFabRule.Bottom(56f + raised, 56f, gap), 1e-4f, "a bar over a footer: over the bar");
-            // - the default pin (the chosen group's 40 pt disc) in its touch target: its shadow (40 x 0.75 x 0.8 x 0.28 = 6.72), the lift
-            //   (1.2), the pin and its 7 pt float = 54.92
+            // - the default pin (the chosen group's disc) in its touch target: its shadow (disc x 0.75 x 0.8 x 0.28 = disc x 0.168), the lift
+            //   (disc x 0.03), the pin and its 7 pt float
             float touch = LocateFabRule.Touch(LocateFabRule.PinHeight(disc, new CardLocateSettings()), false);
-            Assert.AreEqual(6.72f + 1.2f + disc + LocateFabRule.Bob, touch, 1e-3f, "the default pin's touch target");
+            Assert.AreEqual(disc * 0.168f + disc * 0.03f + disc + LocateFabRule.Bob, touch, 1e-3f, "the default pin's touch target");
         }
 
         // Every option read with its default: an old config (no locate block), an unknown value, Size clamped to 0.6..2; the Editor's words
@@ -126,7 +126,7 @@ namespace TileStories.Editor.Tests
         public void ItsSizes_FollowTheChosenDisc_TheTouchTargetNeverUnder44()
         {
             float icon = CardToken("--ts-navbar-disc-raised");
-            Assert.AreEqual(40f, icon, "precondition: the chosen group's 40 pt disc");
+            Assert.AreEqual(40f, icon, "precondition: the chosen group's 40 pt disc (the card's own, which its C# reads; the Lab's 48 comes with the M2 card restyle)");
             foreach (float s in new[] { CardLocateSettings.SizeMin, 1f, CardLocateSettings.SizeMax })
                 foreach (bool glass in new[] { false, true })
                 {

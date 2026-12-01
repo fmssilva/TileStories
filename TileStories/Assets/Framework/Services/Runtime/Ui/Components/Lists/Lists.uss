@@ -1,0 +1,18 @@
+/* Lists: the list row, its icon, words, trailing part and divider.
+   Lists (the Lab's components/lists.css): TsListRow -- 56 pt (72 with a line), a leading icon, the words, the host's trailing part,
+   an inset divider under it. */
+
+.ts-row {
+    flex-direction: row;
+    align-items: center;
+    min-height: var(--ts-row-height);
+    padding: var(--ts-space-2) 0;
+    border-bottom-width: var(--ts-line-width);
+    border-bottom-color: var(--ts-hair);
+}
+.ts-row--two { min-height: var(--ts-row-height-2); }
+.ts-row__icon { width: var(--ts-audio-glyph); height: var(--ts-audio-glyph); margin-right: var(--ts-space-3); color: var(--ts-accent-text); }
+.ts-row__text { flex-grow: 1; flex-shrink: 1; }
+.ts-row__words { font-size: var(--ts-size-body); -unity-font-style: bold; color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
+.ts-row__line { font-size: var(--ts-size-caption); color: var(--ts-ink-2); padding: 0; margin: var(--ts-space-1) 0 0 0; white-space: normal; }
+.ts-row__end { margin-left: var(--ts-space-3); flex-shrink: 0; }

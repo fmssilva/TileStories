@@ -1,0 +1,37 @@
+/* Controls: the Switch over Unity's Toggle, on the theme's tokens.
+   Controls (the Lab's components/controls.css): TsSwitch over Unity's Toggle -- the track on --ts-switch-width x --ts-switch-height,
+   its knob on --ts-switch-thumb, on = the accent track with the knob at its end. Unity's own checkmark is hidden. */
+
+.ts-switch { margin: 0; flex-direction: row; align-items: center; }
+.ts-switch > .unity-toggle__input {
+    width: var(--ts-switch-width);
+    height: var(--ts-switch-height);
+    padding: 0 var(--ts-space-1);
+    justify-content: center;
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
+    border-width: var(--ts-outline-width);
+    border-color: var(--ts-outline);
+    background-color: var(--ts-hair);
+    transition-property: background-color;
+    transition-duration: var(--ts-duration);
+}
+.ts-switch .unity-toggle__checkmark { display: none; }
+.ts-switch__knob {
+    width: var(--ts-switch-thumb);
+    height: var(--ts-switch-thumb);
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
+    background-color: var(--ts-surface);
+    align-self: flex-start;
+    transition-property: translate;
+    transition-duration: var(--ts-duration-fast);
+    transition-timing-function: var(--ts-ease-emphasis);
+}
+.ts-switch:checked > .unity-toggle__input { background-color: var(--ts-accent); }
+.ts-switch:checked .ts-switch__knob { align-self: flex-end; background-color: var(--ts-on-accent); }
+.ts-motion-reduced .ts-switch__knob { transition-duration: 0s; }

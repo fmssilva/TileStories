@@ -1,0 +1,79 @@
+using System;
+using UnityEngine.UIElements;
+
+namespace TileStories.Services
+{
+    // The Button: main, tonal, glass, outline, text or soft, three sizes.
+    // The Button (the Lab's components/buttons.js "button"): main, tonal, glass, outline, text or soft; S 40 / M 48 / L 56; full width;
+    // over a picture; an action's role colour (story, guide, save, media, play). Premium draws a pill on its tokens; Playful the lip
+    // under the face (Buttons.uss, its press sinking into the lip in --ts-duration-press). Its words never cut: a full-width one wraps.
+    [UxmlElement]
+    public partial class TsButton : Button
+    {
+        public const string Block = "ts-btn";
+        public static readonly string[] Kinds = { "main", "tonal", "glass", "outline", "text", "soft" };
+        public static readonly string[] Sizes = { "s", "m", "l" };
+        public static readonly string[] Roles = { "story", "guide", "save", "media", "play" };
+
+        private readonly Label _words = new() { name = "words", pickingMode = PickingMode.Ignore };
+        private TsIcon _icon;
+        private string _kind = "main", _size = "m", _role = "", _iconKey = "";
+
+        public TsButton() : this("", "main") { }
+
+        public TsButton(string words, string kind = "main", string size = "m", Action clicked = null) : base(clicked)
+        {
+            // - Unity's own button look (its hover, press and disabled grounds) would outrank the kit's one-class rules
+            RemoveFromClassList(ussClassName);
+            AddToClassList(Block);
+            TsParts.AddFrameAndRing(this);
+            _words.AddToClassList(Block + "__words");
+            Add(_words);
+            Words = words;
+            Kind = kind;
+            Size = size;
+        }
+
+        [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
+        [UxmlAttribute] public string Kind { get => _kind; set { _kind = Pick(Kinds, value, "main"); TsParts.Modifier(this, Block, Kinds, _kind); } }
+        [UxmlAttribute] public string Size { get => _size; set { _size = Pick(Sizes, value, "m"); TsParts.Modifier(this, Block, Sizes, _size); } }
+
+        // The action's role colour (the theme's --ts-role-<role>), "" for none
+        [UxmlAttribute]
+        public string Role
+        {
+            get => _role;
+            set
+            {
+                _role = Array.IndexOf(Roles, value) >= 0 ? value : "";
+                foreach (string r in Roles) RemoveFromClassList(Block + "--role-" + r);
+                EnableInClassList(Block + "--role", _role != "");
+                if (_role != "") AddToClassList(Block + "--role-" + _role);
+            }
+        }
+
+        // The icon before the words (a UiIcons key), "" for none
+        [UxmlAttribute]
+        public string Icon
+        {
+            get => _iconKey;
+            set
+            {
+                _iconKey = value ?? "";
+                if (_iconKey == "") { _icon?.RemoveFromHierarchy(); _icon = null; return; }
+                _icon ??= new TsIcon();
+                _icon.Key = _iconKey;
+                Insert(IndexOf(_words), _icon);
+            }
+        }
+
+        [UxmlAttribute] public bool Full { get => ClassListContains(Block + "--full"); set => EnableInClassList(Block + "--full", value); }
+        [UxmlAttribute] public bool OverMedia { get => ClassListContains(Block + "--over-media"); set => EnableInClassList(Block + "--over-media", value); }
+
+        // A gallery's still states: drawn pressed or focused without a finger or a keyboard
+        public bool ShowPressed { get => ClassListContains(TsParts.PressedClass); set => EnableInClassList(TsParts.PressedClass, value); }
+        public bool ShowFocus { get => ClassListContains(TsParts.FocusClass); set => EnableInClassList(TsParts.FocusClass, value); }
+
+        private static string Pick(string[] values, string value, string fallback) => Array.IndexOf(values, value) >= 0 ? value : fallback;
+    }
+}

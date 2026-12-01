@@ -121,15 +121,19 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(rule, 0, "one rule on the theme's root, whatever the mode");
             // - each face's halo twin beside it (only the hero words' back labels draw it, _3.3 P3e)
             string Halo(string ui) => ui.Substring(0, ui.Length - " UITK.asset".Length) + " UITK Halo.asset";
+            // - the root rule holds the card-level metrics first (GeneratedSheetSpec's order), then the faces
+            int font = lines.IndexOf("    --ts-font-body: url(\"/" + body + "\");", rule);
+            Assert.Greater(font, rule, "the faces sit in the root rule");
             CollectionAssert.AreEqual(new[]
             {
                 "    --ts-font-body: url(\"/" + body + "\");",
-                "    --ts-font-display: url(\"/" + display + "\");",
                 "    --ts-font-body-halo: url(\"/" + Halo(body) + "\");",
+                "    --ts-font-display: url(\"/" + display + "\");",
                 "    --ts-font-display-halo: url(\"/" + Halo(display) + "\");",
+                "    --ts-font-numerals: url(\"/" + display + "\");",
                 "    -unity-font-definition: var(--ts-font-body);",
                 "}",
-            }, lines.Skip(rule + 1).Take(6).ToList(), "the root rule: both faces and their halo twins as tokens, the body face as every text's font");
+            }, lines.Skip(font).Take(7).ToList(), "the root rule: both faces and their halo twins as tokens, the body face as every text's font");
 
             var displayed = lines.Where(l => l.StartsWith(root + " .")).Select(l => l.Substring(root.Length + 1).TrimEnd(',', ' ', '{')).ToList();
             CollectionAssert.AreEqual(type.displaySelectors, displayed, "the display rule lists exactly the asset's selectors, in order");

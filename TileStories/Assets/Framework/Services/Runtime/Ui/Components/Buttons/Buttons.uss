@@ -1,0 +1,161 @@
+/* Buttons (the Lab's components/buttons.css): TsButton and TsIconButton on the theme's tokens only. Premium: a pill on its fill, a press
+   scales it; Playful: the lip under the face (border-bottom in --ts-shadow-hard), a press sinks the face into it. Unity limits: no
+   box-shadow (an inset ring = a border; the lip's own outline under it is not drawn), no backdrop blur (glass = the dense tint). */
+
+.ts-btn {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    height: var(--ts-touch-target);
+    min-width: var(--ts-touch-target);
+    margin: 0;
+    padding: 0 var(--ts-space-5);
+    border-width: 0;
+    border-color: var(--ts-clear);
+    border-top-left-radius: var(--ts-pill-radius);
+    border-top-right-radius: var(--ts-pill-radius);
+    border-bottom-left-radius: var(--ts-pill-radius);
+    border-bottom-right-radius: var(--ts-pill-radius);
+    background-color: var(--ts-accent);
+    color: var(--ts-on-accent);
+    font-size: var(--ts-size-body);
+    -unity-font-style: bold;
+    white-space: nowrap;
+    transition-property: scale, translate, background-color, color;
+    transition-duration: var(--ts-duration-fast), var(--ts-duration-fast), var(--ts-duration), var(--ts-duration);
+    transition-timing-function: var(--ts-ease), var(--ts-ease), var(--ts-ease), var(--ts-ease);
+}
+
+.ts-btn__words {
+    color: var(--ts-on-accent);
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    padding: 0;
+    margin: 0;
+}
+
+.ts-btn > .ts-icon {
+    width: var(--ts-icon-size);
+    height: var(--ts-icon-size);
+    margin-right: var(--ts-space-2);
+    color: var(--ts-on-accent);
+}
+
+.ts-btn--tonal { background-color: var(--ts-tonal); }
+.ts-btn--glass { background-color: var(--ts-app-glass); border-width: var(--ts-line-width); border-color: var(--ts-app-glass-edge); }
+.ts-btn--outline { background-color: var(--ts-clear); border-width: var(--ts-choice-border); border-color: var(--ts-ink); }
+.ts-btn--text, .ts-btn--soft { min-width: 0; padding: 0 var(--ts-space-2); background-color: var(--ts-clear); }
+.ts-btn--tonal > .ts-btn__words, .ts-btn--glass > .ts-btn__words, .ts-btn--outline > .ts-btn__words,
+.ts-btn--tonal > .ts-icon, .ts-btn--glass > .ts-icon, .ts-btn--outline > .ts-icon { color: var(--ts-ink); }
+.ts-btn--text > .ts-btn__words, .ts-btn--text > .ts-icon { color: var(--ts-accent-text); }
+.ts-btn--soft > .ts-btn__words, .ts-btn--soft > .ts-icon { color: var(--ts-ink-2); }
+
+.ts-btn--s { height: var(--ts-button-height-s); padding: 0 var(--ts-space-4); }
+.ts-btn--s > .ts-btn__words { font-size: var(--ts-size-caption); }
+.ts-btn--l { height: var(--ts-button-height-l); padding: 0 var(--ts-space-6); }
+.ts-btn--l > .ts-btn__words { font-size: var(--ts-size-body-open); }
+.ts-btn--full { width: 100%; height: auto; min-height: var(--ts-touch-target); white-space: normal; padding-top: var(--ts-space-1); padding-bottom: var(--ts-space-1); }
+.ts-btn--full > .ts-btn__words { white-space: normal; }
+.ts-btn--full.ts-btn--s { min-height: var(--ts-button-height-s); }
+.ts-btn--full.ts-btn--l { min-height: var(--ts-button-height-l); }
+
+.ts-btn:active, .ts-btn.ts--pressed { scale: 0.97 0.97; }
+.ts-btn:disabled { opacity: var(--ts-alpha-faint); scale: 1 1; }
+
+/* over a picture: the hero's dark glass and light words; the one loud action white-filled (the accent fails on a photo's worst pixel) */
+.ts-btn--over-media { background-color: var(--ts-chrome-glass-hero); border-width: var(--ts-line-width); border-color: var(--ts-chrome-line-hero); }
+.ts-btn--over-media > .ts-btn__words, .ts-btn--over-media > .ts-icon { color: var(--ts-on-scrim); }
+.ts-btn--main.ts-btn--over-media { background-color: var(--ts-on-media-fill); border-width: 0; }
+.ts-btn--main.ts-btn--over-media > .ts-btn__words { color: var(--ts-on-media-fill-ink); }
+
+/* colour = role (Button colours: Soft or Bold by role) */
+.ts-buttons-soft .ts-btn--role-story, .ts-buttons-bold .ts-btn--role-story { background-color: var(--ts-role-story); }
+.ts-buttons-soft .ts-btn--role-guide, .ts-buttons-bold .ts-btn--role-guide { background-color: var(--ts-role-guide); }
+.ts-buttons-soft .ts-btn--role-save, .ts-buttons-bold .ts-btn--role-save { background-color: var(--ts-role-save); }
+.ts-buttons-soft .ts-btn--role-media, .ts-buttons-bold .ts-btn--role-media { background-color: var(--ts-role-media); }
+.ts-buttons-soft .ts-btn--role-play, .ts-buttons-bold .ts-btn--role-play { background-color: var(--ts-role-play); }
+.ts-buttons-soft .ts-btn--role-story > .ts-btn__words, .ts-buttons-bold .ts-btn--role-story > .ts-btn__words { color: var(--ts-role-story-ink); }
+.ts-buttons-soft .ts-btn--role-guide > .ts-btn__words, .ts-buttons-bold .ts-btn--role-guide > .ts-btn__words { color: var(--ts-role-guide-ink); }
+.ts-buttons-soft .ts-btn--role-save > .ts-btn__words, .ts-buttons-bold .ts-btn--role-save > .ts-btn__words { color: var(--ts-role-save-ink); }
+.ts-buttons-soft .ts-btn--role-media > .ts-btn__words, .ts-buttons-bold .ts-btn--role-media > .ts-btn__words { color: var(--ts-role-media-ink); }
+.ts-buttons-soft .ts-btn--role-play > .ts-btn__words, .ts-buttons-bold .ts-btn--role-play > .ts-btn__words { color: var(--ts-role-play-ink); }
+
+/* Playful: the ink outline, the asymmetric hand-cut corners and the lip under the face; a press sinks the face into the lip */
+.ts-style-playful .ts-btn {
+    border-width: var(--ts-outline-width);
+    border-bottom-width: var(--ts-lip-m);
+    border-color: var(--ts-outline);
+    border-bottom-color: var(--ts-shadow-hard);
+    border-top-left-radius: var(--ts-radius-l);
+    border-top-right-radius: var(--ts-radius-m);
+    border-bottom-right-radius: var(--ts-radius-l);
+    border-bottom-left-radius: var(--ts-radius-m);
+    background-color: var(--ts-tonal);
+    transition-duration: var(--ts-duration-release), var(--ts-duration-release), var(--ts-duration), var(--ts-duration);
+    transition-timing-function: var(--ts-ease-emphasis), var(--ts-ease-emphasis), var(--ts-ease), var(--ts-ease);
+}
+.ts-style-playful .ts-btn > .ts-btn__words { color: var(--ts-ink); }
+.ts-style-playful .ts-btn--main { background-color: var(--ts-accent); }
+.ts-style-playful .ts-btn--main > .ts-btn__words, .ts-style-playful .ts-btn--main > .ts-icon { color: var(--ts-on-accent); }
+.ts-style-playful .ts-btn--s { border-bottom-width: var(--ts-lip-s); }
+.ts-style-playful .ts-btn--l { border-bottom-width: var(--ts-lip-l); }
+.ts-style-playful .ts-btn--text, .ts-style-playful .ts-btn--soft { border-width: 0; background-color: var(--ts-clear); }
+.ts-style-playful .ts-btn--text > .ts-btn__words { color: var(--ts-accent-text); }
+.ts-style-playful .ts-btn--soft > .ts-btn__words { color: var(--ts-ink-2); }
+.ts-style-playful .ts-btn--over-media { border-width: var(--ts-line-width); border-color: var(--ts-chrome-line-hero); background-color: var(--ts-chrome-glass-hero); }
+.ts-style-playful .ts-btn--over-media > .ts-btn__words { color: var(--ts-on-scrim); }
+.ts-style-playful .ts-btn--main.ts-btn--over-media { border-width: var(--ts-outline-width); border-bottom-width: var(--ts-lip-m); border-color: var(--ts-outline); border-bottom-color: var(--ts-shadow-hard); background-color: var(--ts-accent); }
+.ts-style-playful .ts-btn--main.ts-btn--over-media > .ts-btn__words { color: var(--ts-on-accent); }
+.ts-style-playful .ts-btn:active, .ts-style-playful .ts-btn.ts--pressed {
+    scale: 1 1;
+    translate: 0 var(--ts-lip-m);
+    border-bottom-width: var(--ts-outline-width);
+    transition-duration: var(--ts-duration-press), var(--ts-duration-press), var(--ts-duration), var(--ts-duration);
+}
+
+.ts-motion-reduced .ts-btn { transition-property: background-color, color; transition-duration: var(--ts-duration-fade), var(--ts-duration-fade); transition-timing-function: linear, linear; }
+.ts-motion-reduced .ts-btn:active, .ts-motion-reduced .ts-btn.ts--pressed { scale: 1 1; translate: 0 0; }
+
+/* ----- Icon button: a disc in a 48 pt target ----- */
+.ts-ibtn {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--ts-touch-target);
+    min-height: var(--ts-touch-target);
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: var(--ts-clear);
+}
+.ts-ibtn__disc {
+    align-items: center;
+    justify-content: center;
+    width: var(--ts-icon-button-m);
+    height: var(--ts-icon-button-m);
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-app-glass-edge);
+    background-color: var(--ts-app-glass);
+    transition-property: scale, translate, background-color;
+    transition-duration: var(--ts-duration-fast), var(--ts-duration-fast), var(--ts-duration);
+}
+.ts-ibtn__disc > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-ink); }
+.ts-ibtn__label { font-size: var(--ts-size-eyebrow); -unity-font-style: bold; color: var(--ts-ink); margin-top: var(--ts-space-1); padding: 0; }
+.ts-ibtn--solid > .ts-ibtn__disc { background-color: var(--ts-action-button); }
+.ts-ibtn--s > .ts-ibtn__disc { width: var(--ts-chrome-disc); height: var(--ts-chrome-disc); }
+.ts-ibtn--l > .ts-ibtn__disc { width: var(--ts-icon-button-l); height: var(--ts-icon-button-l); }
+.ts-ibtn--l > .ts-ibtn__disc > .ts-icon { width: var(--ts-audio-glyph); height: var(--ts-audio-glyph); }
+.ts-ibtn--main > .ts-ibtn__disc { width: var(--ts-icon-button-main); height: var(--ts-icon-button-main); background-color: var(--ts-accent); border-width: 0; }
+.ts-ibtn--main > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-accent); }
+.ts-ibtn--over-media > .ts-ibtn__disc { background-color: var(--ts-chrome-glass-hero); border-color: var(--ts-chrome-line-hero); }
+.ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-scrim); }
+.ts-ibtn:active > .ts-ibtn__disc, .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 0.94 0.94; }
+.ts-ibtn:disabled { opacity: var(--ts-alpha-faint); }
+.ts-style-playful .ts-ibtn__disc { border-width: var(--ts-outline-width); border-bottom-width: var(--ts-lip-m); border-color: var(--ts-outline); border-bottom-color: var(--ts-shadow-hard); }
+.ts-style-playful .ts-ibtn:active > .ts-ibtn__disc, .ts-style-playful .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 1 1; translate: 0 var(--ts-lip-m); border-bottom-width: var(--ts-outline-width); }
+.ts-motion-reduced .ts-ibtn:active > .ts-ibtn__disc, .ts-motion-reduced .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 1 1; translate: 0 0; }

@@ -44,7 +44,7 @@ namespace TileStories.AppShell
             new Entry(typeof(SelectionEventBus), SelectionEventBus.ResetStaticState,
                 "CurrentPoiId", "OnMarkerSelected", "OnSelectionCleared", "OnClusterSelected"),
             new Entry(typeof(ARZoomState), ARZoomState.ResetStaticState, "ZoomFactor"),
-            new Entry(typeof(ThemeController), ThemeController.ResetStaticState, "Mode", "ModeChanged", "Marked"),
+            new Entry(typeof(ThemeController), ThemeController.ResetStaticState, "Mode", "Style", "Picks", "Text", "Motion", "ReduceCut", "SunBright", "ModeChanged", "Marked", "Tables"),
             new Entry(typeof(DeviceAttitude), DeviceAttitude.ResetStaticState, "_users"),
             // - the Editor's voice stand-in and a warn-once flag
             new Entry(typeof(DebugTranscriber), DebugTranscriber.ResetStaticState, "EditorPhrase"),

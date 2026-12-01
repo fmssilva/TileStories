@@ -1,15 +1,17 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The app's look as DATA (_3.3 R12.1): the ONE source of every T1 / T2 value (R12.2) a screen draws with -- colours per mode, the type,
-    // space and radius scales, motion. Two readers, one source: the Editor generates the theme USS from it (ThemeUssGenerator ->
+    // The app's look as DATA (_3.3 R12.1, M2.0): the ONE source of every token a screen draws with -- the shared values, the card-level
+    // metrics, each mode's colours, every knob's options (the styles with their own picks and face, the accents, the Reduced cut set, the
+    // sun state). Readers: the Editor generates the ONE theme USS from it (ThemeUssGenerator over ThemeAssetTable.ToTable ->
     // Generated/Theme.<key>.uss, reached by every UI Toolkit panel through TileStoriesTheme.tss), and C# reads it through ThemeResolver
-    // (never from a stylesheet: a custom property is only in the customStyle of the element that declares it, R8 S1). Loaded at runtime by
-    // key from Resources/TileStories/Themes/Theme.<key> (ThemeController.Load).
+    // (never from a stylesheet: a custom property is only in the customStyle of the element that declares it, R8 S1). Loaded at runtime
+    // by key from Resources/TileStories/Themes/Theme.<key> (ThemeController.Load). Values come from the Lab (ThemeTableImport).
     [CreateAssetMenu(fileName = "Theme.default", menuName = "TileStories/Theme")]
     public sealed class ThemeAsset : ScriptableObject
     {
@@ -22,10 +24,13 @@ namespace TileStories.Services
         [Tooltip("The values every mode shares: the type, space and radius scales, motion")]
         [SerializeField] private ThemeTokenSet shared = new();
 
+        [Tooltip("The card-level metrics every component shares (radii, heights, the system edge): on the app root, beside the shared values")]
+        [SerializeField] private ThemeTokenSet card = new();
+
         [Tooltip("One entry per mode (dark, light): that mode's colours")]
         [SerializeField] private List<ThemeMode> modes = new();
 
-        [Tooltip("A wall's closed choices (accent, roundness, motion level, R12.4): each option a set of values laid over the theme's, measured in every mode (ThemeContrastTests). Not generated yet (_3.3 P4.5)")]
+        [Tooltip("Every knob's options (style, accent, roundness, ... wobble) and the light states (sun): each a set of values laid over the theme's under its root class ts-<knob>-<option>")]
         [SerializeField] private List<ThemeKnobOption> knobs = new();
 
         [Tooltip("The two type roles (display, body): font keys of the font library and the selectors that speak in the display face")]
@@ -35,29 +40,57 @@ namespace TileStories.Services
         public string DefaultMode => defaultMode;
         public ThemeType Type => type;
         public ThemeTokenSet Shared => shared;
+        public ThemeTokenSet Card => card;
         public IReadOnlyList<ThemeMode> Modes => modes;
         public IReadOnlyList<ThemeKnobOption> Knobs => knobs;
         // The keys of the theme's modes, in the asset's order (what ThemeModeRule chooses among)
         public IReadOnlyList<string> ModeKeys => modes.ConvertAll(m => m.key);
 
-        // Built once per mode on first use; an edit in the Inspector drops them (OnValidate)
+        // Built once per look on first use; an edit in the Inspector drops them (OnValidate)
         [NonSerialized] private Dictionary<string, ThemeResolver> _resolvers;
 
         // The mode named `modeKey`, or null when the theme has none
         public ThemeMode Mode(string modeKey) => modes.Find(m => m.key == modeKey);
 
-        // The resolver of `modeKey` (a mode this theme has), or null
-        public ThemeResolver ResolverFor(string modeKey)
+        // The resolver of `modeKey` (a mode this theme has) with no knob laid, or null
+        public ThemeResolver ResolverFor(string modeKey) => ResolverFor(modeKey, null);
+
+        // The resolver of `modeKey` with the knob options `picked` names ("accent-cobalt", "style-playful": a root's classes less "ts-")
+        // laid over it in the knobs' order, or null when the theme has no such mode
+        public ThemeResolver ResolverFor(string modeKey, IEnumerable<string> picked)
         {
             if (string.IsNullOrEmpty(modeKey)) return null;
-            _resolvers ??= new Dictionary<string, ThemeResolver>();
-            if (_resolvers.TryGetValue(modeKey, out var resolver)) return resolver;
             var mode = Mode(modeKey);
             if (mode == null) return null;
-            resolver = new ThemeResolver(shared, mode.tokens);
-            _resolvers[modeKey] = resolver;
+            var on = new HashSet<string>(picked ?? Enumerable.Empty<string>());
+            var laid = ThemeTable.KnobOrder.Concat(ThemeTable.StateOrder)
+                .SelectMany(k => knobs.Where(o => o.knob == k && on.Contains(k + "-" + o.option) && (string.IsNullOrEmpty(o.style) || on.Contains("style-" + o.style))))
+                .ToList();
+            string cacheKey = modeKey + "|" + string.Join(",", laid.Select(o => o.knob + "-" + o.option + "." + o.style));
+            _resolvers ??= new Dictionary<string, ThemeResolver>();
+            if (_resolvers.TryGetValue(cacheKey, out var resolver)) return resolver;
+            var sets = new List<ThemeTokenSet> { shared, card, mode.tokens };
+            foreach (var o in laid)
+            {
+                sets.Add(o.shared);
+                sets.Add(o.modes.Find(m => m.key == modeKey)?.tokens);
+            }
+            resolver = new ThemeResolver(sets.ToArray());
+            _resolvers[cacheKey] = resolver;
             return resolver;
         }
+
+#if UNITY_EDITOR
+        // Replace every value at once (ThemeTableImport: the Lab's theme); the key, default mode and type stay
+        public void ReplaceValues(ThemeTokenSet newShared, ThemeTokenSet newCard, List<ThemeMode> newModes, List<ThemeKnobOption> newKnobs)
+        {
+            shared = newShared;
+            card = newCard;
+            modes = newModes;
+            knobs = newKnobs;
+            _resolvers = null;
+        }
+#endif
 
         private void OnValidate() => _resolvers = null;
     }
@@ -74,18 +107,32 @@ namespace TileStories.Services
         // - a closed list (UI Toolkit's own curves): a cubic-bezier() written in USS throws on every style update (_3.3 R8 S6)
         public List<ThemeToken<EasingMode>> easings = new();
         public List<ThemeToken<FontStyle>> fontStyles = new();
+        [Tooltip("Shares (0-1) C# and USS read: a family's faint wash, the ring, the focus halo")]
+        public List<ThemeToken<float>> tints = new();
+        [Tooltip("A shadow's recipe as the Lab writes it (offset, blur, its colour token): Unity draws it as a tinted 9-slice child, never in USS")]
+        public List<ThemeToken<string>> shadows = new();
+        [Tooltip("A gradient's colour pair as the Lab writes it: Unity draws it as a tinted sprite, never in USS")]
+        public List<ThemeToken<string>> gradients = new();
+
+        // How many tokens the set holds, of every kind
+        public int Count => colours.Count + lengths.Count + numbers.Count + durations.Count + easings.Count + fontStyles.Count + tints.Count +
+            shadows.Count + gradients.Count;
     }
 
-    // One token: its USS name (--ts-...), its value, and an optional note the generated stylesheet carries above it
+    // One token: its USS name (--ts-...), its value -- or a role, the name of the token it reads (written var(--x)) -- its standing
+    // against the approved theme, and an optional note the generated stylesheet carries above it
     [Serializable]
     public struct ThemeToken<T>
     {
         public string name;
         public T value;
+        [Tooltip("A role: the token this one reads (--ts-line); empty for a plain value")]
+        public string role;
+        public TokenState state;
         public string note;
     }
 
-    // A size: px, or a share of the element's own size (a radius of 50% = round)
+    // A size: px, a share of the element's own size (a radius of 50% = round), or em (letter spacing: the Lab's tracking)
     [Serializable]
     public struct ThemeLength
     {
@@ -93,7 +140,7 @@ namespace TileStories.Services
         public ThemeLengthUnit unit;
     }
 
-    public enum ThemeLengthUnit { Px, Percent }
+    public enum ThemeLengthUnit { Px, Percent, Em }
 
     // A mode (ts-mode-<key>): the values that change with it
     [Serializable]
@@ -127,13 +174,33 @@ namespace TileStories.Services
         public List<string> displaySelectors = new();
     }
 
-    // One option of a wall knob (R12.4: knob "roundness", option "round"): the values it lays over the theme's, shared and per mode
+    // One option of a knob (knob "roundness", option "round"; knob "style", option "playful"; the state "sun", option "bright"): the
+    // values it lays over the theme's, shared and per mode. A style option also names its own option of every other knob and may lay its
+    // own display face; the motion knob's Reduced option holds the cut set (Under Reduce Motion = Cuts); an option of one style only
+    // (the sun's bright for Playful) names that style
     [Serializable]
     public sealed class ThemeKnobOption
     {
         public string knob;
         public string option;
+        [Tooltip("Laid only under this style (ts-style-<style>); empty for every style")]
+        public string style = "";
+        public TokenState state;
         public ThemeTokenSet shared = new();
         public List<ThemeMode> modes = new();
+        [Tooltip("The motion knob's Reduced option: every duration at 0 s, under .ts-motion-reduced.ts-reduce-cut")]
+        public ThemeTokenSet cut = new();
+        [Tooltip("A style option: its own option of every other knob (what its look starts with, and an empty cell shows)")]
+        public List<ThemeKnobOwn> own = new();
+        [Tooltip("A style option's display face (a font key), laid as --ts-font-display under its class; empty: the theme's")]
+        public string displayFont = "";
+    }
+
+    // One of a style's own picks: a knob and the option the style starts it on
+    [Serializable]
+    public struct ThemeKnobOwn
+    {
+        public string knob;
+        public string option;
     }
 }

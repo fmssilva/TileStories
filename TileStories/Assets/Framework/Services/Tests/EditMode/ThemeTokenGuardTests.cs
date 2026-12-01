@@ -71,7 +71,11 @@ namespace TileStories.Tests
             var theme = ThemeTokens();
             foreach (var (component, files) in Components())
             {
-                var twice = Declared(files).Where(theme.Contains).OrderBy(t => t).ToList();
+                // - the known cases, all the card's, until the M2 card restyle: its Navigation Bar sets --ts-icon-stroke on its own icons
+                //   (v5's thin and bold strokes; the Lab: the theme's, the chosen icon x1.3), and its C# reads the bar's height and disc
+                //   from the card root's own customStyle (R8 S1), so the card declares them itself
+                var cardOwn = new[] { "--ts-icon-stroke", "--ts-navbar-height", "--ts-navbar-disc-raised" };
+                var twice = Declared(files).Where(theme.Contains).Where(t => !(component == "card" && cardOwn.Contains(t))).OrderBy(t => t).ToList();
                 Assert.IsEmpty(twice, component + ": these re-declare a theme token (they would hide every mode and knob of the theme): " + string.Join(", ", twice));
             }
         }

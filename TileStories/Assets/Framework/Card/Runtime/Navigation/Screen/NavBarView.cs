@@ -92,7 +92,7 @@ namespace TileStories.Card
         private static readonly CustomStyleProperty<float> HeightToken = new("--ts-navbar-height");
         private static readonly CustomStyleProperty<float> CompactHeightToken = new("--ts-navbar-height-compact");
         private static readonly CustomStyleProperty<float> InsetToken = new("--ts-navbar-inset");
-        private static readonly CustomStyleProperty<float> GapToken = new("--ts-navbar-gap");
+        private static readonly CustomStyleProperty<float> GapToken = new("--ts-navbar-float-gap");
         private static readonly CustomStyleProperty<float> RoomToken = new("--ts-navbar-room");
         private static readonly CustomStyleProperty<float> BumpHalfToken = new("--ts-navbar-bump-half");
         private static readonly CustomStyleProperty<float> RaisedRadiusToken = new("--ts-navbar-raised-radius");

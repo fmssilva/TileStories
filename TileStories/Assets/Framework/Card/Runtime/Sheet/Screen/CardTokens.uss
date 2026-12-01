@@ -8,12 +8,7 @@
    name they use to a definition. */
 
 .ts-card.ts-theme-default {
-    /* The pill button (CardParts.uss .card-pill): its corner radius is HALF the touch target, so a one-word pill stays a
-       stadium, never an egg (a radius larger than half the height is shrunk unevenly), and it never gets narrower than this */
-    --ts-pill-radius: 24px;
-    --ts-pill-min-width: 96px;
     /* The one gap between two blocks of the stack (BlockStackView's slots, _3.1 step 6C) */
-    --ts-block-gap: 24px;
     /* The block frame's shadow (_3.3 P4.4b): how far the 9-slice reaches outside the slot, and where card_block_shadow.png is sliced
        (its 16 px margin + the 20 px block radius, --ts-radius-l) */
     --ts-frame-shadow-out: -16px;
@@ -35,16 +30,7 @@
     /* Sheet layout: the smallest tap target (WCAG 2.5.5 asks 44), the grabber bar, and the camera strip the full stop
        leaves above the sheet when the wall's Full Height is Leave A Camera Strip (To The Top leaves none, SheetStopRule.FullTopGap).
        --ts-sheet-top-gap is read by PoiCardSheetView as a plain number (panel units). */
-    --ts-touch-target: 48px;
-    --ts-grabber-width: 40px;
-    --ts-grabber-height: 4px;
     --ts-sheet-top-gap: 48;
-    /* Navigation (_3.2): the bar under the section a tab element marks (with the bolder label: never colour alone) */
-    --ts-tab-underline: 3px;
-    /* A navigation chip's pill (kind_chips, icon_tabs_chips: the button around it is the whole --ts-touch-target) and its radius, half
-       its height, so it stays a stadium */
-    --ts-chip-height: 32px;
-    --ts-chip-radius: 16px;
     /* The words the full view's chip of the page being read shows beside its icon (that block's heading), cut with an ellipsis past this
        width: the other chips stay icons, so the one that says what it is never pushes the strip off the screen (_3.2 step 17a) */
     --ts-chip-words-max: 220px;
@@ -52,11 +38,9 @@
     --ts-ahead-opacity: 0.35;
     /* The settings panel's width and the outline of its current choice (_3.3 P4.4b) */
     --ts-settings-width: 240px;
-    --ts-chosen-border: 2px;
     /* The chrome (_3.3 S4 third round, v5): each touch target's inset from the sheet's side, so its disc sits v5's 16 pt in; the disc
        (and its radius, half of it) and the thin mark inside it */
     --ts-chrome-inset: 12px;
-    --ts-chrome-disc: 36px;
     --ts-chrome-disc-radius: 18px;
     --ts-chrome-mark: 16px;
     /* The menu button (_3.2 step 8) sits left of the settings disc (its inset + one touch target); with it the bar keeps both ends clear
@@ -66,12 +50,9 @@
     /* The menus over the card (_3.2 step 8). The drawer takes most of a phone's width and never more than a comfortable reading column
        (so on a tablet it stays a drawer); a kind's line starts under its section's words (row padding + icon + its gap) */
     --ts-drawer-width: 85%;
-    --ts-drawer-max-width: 360px;
     --ts-drawer-kind-indent: 46px;
 
     /* Line icons drawn in USS (the close X): their length and stroke */
-    --ts-icon-size: 18px;
-    --ts-icon-stroke: 2px;
     --ts-icon-dot: 6px;
 
     /* The status block's rings: the main one and each step of the scale */
@@ -100,11 +81,6 @@
     /* A person's monogram (the photo's place until Tier 2 images) */
     --ts-monogram-size: 48px;
 
-    /* The chapter bar of story_chapters: one segment per chapter */
-    --ts-segment-height: 4px;
-
-    /* Tier 2 pictures (Media.uss): a block picture's frame, the gallery's small pictures and prints,
-       the spotlight ring, the before / after handle, the full-screen view's picture area */
     /* The hero (_3.3 P4.4a, S4a): the whole of Full's view under the bar, never shorter than this (HeroRule.Height). A plain number (panel
        units) read by PoiCardSheetView on this card root; the outline of its Listen button on the plate */
     --ts-hero-min-height: 200;
@@ -117,7 +93,6 @@
     --ts-text-halo-wide-width: 1.5px;
     --ts-text-halo-wide-blur: 18px;
     /* the hero's kicker and its one line (the title is the theme's --ts-size-hero / -narrow) */
-    --ts-hero-eyebrow-size: 12px;
     --ts-hero-line-size: 15px;
     /* Listen on the hero: a small headphones mark and time, no box -- the mark and the words small, the target still a finger's */
     --ts-hero-listen-icon: 16px;
@@ -127,9 +102,7 @@
     --ts-hero-words-inset: 4px;
     /* the floating chrome (S4a review): the grab row, the slim bar's top and height, the strip's top (the bar's foot + a gap), the fade
        behind the bars over the hero's picture */
-    --ts-handle-height: 20px;
     --ts-bar-top: 6px;
-    --ts-bar-height: 44px;
     --ts-nav-float-top: 54px;
     --ts-top-shade-height: 150px;
     /* the chrome band after the hero (PoiCard.uss): the grab row and the bar row (--ts-bar-top + --ts-bar-height) and a little under them,
@@ -148,8 +121,6 @@
     --ts-open-section-top-first: 40px;
     --ts-open-section-foot: 56px;
     --ts-open-block-gap: 24px;
-    --ts-open-eyebrow: 12px;
-    --ts-open-eyebrow-tracking: 1.9px;
     --ts-open-rule-width: 28px;
     --ts-open-rule-height: 3px;
     --ts-open-tile: 24px;
@@ -167,7 +138,7 @@
     --ts-navbar-height: 62;
     --ts-navbar-height-compact: 52;
     --ts-navbar-inset: 16;
-    --ts-navbar-gap: 20;
+    --ts-navbar-float-gap: 20;
     --ts-navbar-room: 26;
     --ts-navbar-bump-half: 50;
     --ts-navbar-raised-radius: 18;
@@ -187,7 +158,6 @@
     --ts-navbar-icon: 22px;
     --ts-navbar-disc-icon-raised: 20px;
     --ts-navbar-disc-icon-filled: 18px;
-    --ts-navbar-label: 11px;
     --ts-navbar-label-text: 14px;
     /* The Locate Button ("Show me where it is", _3.3 P3d review b, LocateFabView): its gap above what lies under it (the bar's highest
        point, a footer, the sheet's foot), the chip's gap from the pin and its height -- plain numbers LocateFabRule reads; its side inset is
@@ -199,8 +169,6 @@
     /* minus --ts-space-3 (the gap a shown strip leaves above the first block, PoiCard.uss): the hero's picture starts flush under the strip.
        A USS length cannot be negated, so the pair is checked by PoiCardHeroSceneTests (the hero's top on the strip's bottom) */
     --ts-hero-strip-pull: -12px;
-    --ts-media-height: 220px;
-    --ts-thumb-size: 64px;
     --ts-grid-cell-height: 120px;
     --ts-print-offset: 10px;
     --ts-print-tilt: 3deg;
@@ -208,7 +176,6 @@
     --ts-spotlight-ring-width: 3px;
     --ts-spotlight-ring-radius: 28px;
     --ts-slider-line: 3px;
-    --ts-dot-size: 8px;
     --ts-carousel-page: 300px;
     /* hotspot_image (Media.uss): a spot's numbered circle on the picture (its tap area is --ts-touch-target), the loupes'
        small ring on the picture, a loupe (a round close-up under it) and each one's radius (half its size) */
@@ -236,19 +203,13 @@
        units, no "px": a CustomStyleProperty<float> does not parse a dimension) by CardTrackFit on this card root, like --ts-sheet-top-gap;
        small enough that two whole cards still fit the phone strip beside it */
     --ts-track-peek: 32;
-    --ts-choice-border: 2px;
-    --ts-choice-picture: 96px;
     --ts-vote-size: 64px;
     --ts-vote-glyph: 28px;
     /* collect (Play.uss): the stamp's round badge, and the thin progress bar under the count */
     --ts-stamp-size: 56px;
     --ts-stamp-radius: 28px;
-    --ts-progress-height: 6px;
-    /* dialogue (Stories.uss): the widest a line's bubble grows, as a share of the block */
-    --ts-bubble-max-width: 85%;
     /* audio_guide (Guides.uss): the play / pause glyph inside its round button, the scrubber's thin track and its knob (and the
        knob's radius, half its size), the caption line's minimum height (so switching captions on does not move the block) */
-    --ts-audio-glyph: 24px;
     --ts-audio-track: 4px;
     --ts-audio-knob: 16px;
     --ts-audio-knob-radius: 8px;

@@ -20,7 +20,7 @@ namespace TileStories.Editor.Tests
 
         private static float Token(string name)
         {
-            string tokens = System.IO.File.ReadAllText(FrameworkPaths.CardTokensUss);
+            string tokens = TileStories.Tests.CardTestInput.TokenFiles(); // the card's own tokens or the theme (the bar's height and disc are the theme's)
             var m = System.Text.RegularExpressions.Regex.Match(tokens, "--ts-navbar-" + name + @":\s*([0-9.]+)");
             Assert.IsTrue(m.Success, "the token --ts-navbar-" + name);
             return float.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);

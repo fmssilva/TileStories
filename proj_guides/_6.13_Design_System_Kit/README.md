@@ -37,6 +37,7 @@ Lab where it is decided, else from the plan, with records and EditMode tests, re
 - Let Unity make every `.meta`. A grep of `Assets/` on 2026-12-01 found none of the kit's type names in use.
 - **The asmdefs:** nothing new. `TileStories.Services.Ui` already references `TileStories.Services`; the rules use only `System`, `System.Linq`, `System.Globalization`, `System.Text.RegularExpressions`. Wall (L4), which reads the item list for On tap, already references `TileStories.Services.Ui`. `TileStories.Data` keeps its one reference (Services) because `ItemRef` is in Services.
 - **Order:** M2's Services kit first (`ScopeCell`, `ProfileValues`, `MotionRule`, `TextStepRule`, `EffectForm`), then this kit. The M3 kit (`_6.9`) compiles on this one (On tap's lists).
+- **Placed (M2.0):** every file at its path above; 105 of 105 EditMode runs green in Unity (the kit's 97 + `ServicesMotionRuleTests`). The asset side: `ThemeAsset` holds the table (`ThemeAssetTable.ToTable`, `ThemeTableImport` from `LabThemeFixture`), `ThemeParityTests` holds it to `LabThemeExpected`, `UiKitGuardTests` runs `LiteralGuardSpec`.
 
 ## 2 · Using it in M2.0
 

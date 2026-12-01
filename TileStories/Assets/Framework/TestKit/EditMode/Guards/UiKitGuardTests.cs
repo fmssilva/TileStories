@@ -1,0 +1,86 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+
+namespace TileStories.Editor.Tests
+{
+    // The UI kit's literal guard: no literal colour or px in UI files.
+    // The UI kit's literal guard (M2.0 step 10; _6.0 section 1): no literal colour or px in a UI sheet, no literal colour or style value
+    // in a UI view -- every value a token (LiteralGuardSpec's rules and files). Today's legacy is a ratchet: each file may hold at most
+    // its allowance, and a file that holds fewer asks for the allowance to come down. A new file has none.
+    public class UiKitGuardTests
+    {
+        // The legacy, counted by the first run (2026-12-01): a file's literals; only ever lowered
+        private static readonly Dictionary<string, int> Allowance = new()
+        {
+            ["Assets/Framework/Card/Runtime/Navigation/Screen/CardPagerView.cs"] = 1,
+            ["Assets/Framework/Card/Runtime/Navigation/Screen/LocateFabView.cs"] = 3,
+            ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = 4,
+            ["Assets/Framework/Card/Runtime/Navigation/Screen/NavStrip.cs"] = 1,
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/BlockFullView.cs"] = 1,
+            // - the card's own token sheet: its px are token definitions (the M2 card restyle moves them to the theme)
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = 103,
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = 8,
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/Light/RimLightView.cs"] = 3,
+            ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = 2,
+            ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = 74,
+            ["Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.uss"] = 5,
+            ["Assets/Framework/Services/Runtime/Ui/Shared/SafeAreaHelper.cs"] = 4,
+            ["Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.cs"] = 1,
+            ["Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.uss"] = 17,
+            ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss"] = 21,
+        };
+
+        // Every UI file LiteralGuardSpec reads, with its kind
+        private static List<(string path, GuardFileKind kind)> Files()
+        {
+            var files = new List<(string, GuardFileKind)>();
+            foreach (string root in new[] { "Assets/Framework", "Assets/Apps" })
+                foreach (string f in Directory.GetFiles(root, "*.*", SearchOption.AllDirectories))
+                {
+                    string p = f.Replace('\\', '/');
+                    if ((p.EndsWith(".uss") || p.EndsWith(".cs")) && LiteralGuardSpec.Scanned(p, out var kind)) files.Add((p, kind));
+                }
+            return files;
+        }
+
+        [Test, Category("Core")]
+        public void EveryUiFile_HoldsNoMoreLiteralsThanItsAllowance_AndTheKitNone()
+        {
+            var files = Files();
+            Assert.Greater(files.Count, 100, "precondition: the shared UI and every screen's sheets and views were scanned");
+            Assert.IsTrue(files.Any(f => f.path.Contains("/Runtime/Ui/Components/")), "precondition: the kit's own files are among them");
+            var fail = new List<string>();
+            var lower = new List<string>();
+            foreach (var (path, kind) in files)
+            {
+                var hits = LiteralGuardSpec.Check(File.ReadAllText(path), kind);
+                Allowance.TryGetValue(path, out int allowed);
+                switch (LiteralGuardSpec.Verdict(hits.Count, allowed))
+                {
+                    case RatchetVerdict.Fail: fail.Add(path + " (" + hits.Count + " > " + allowed + "): " + string.Join("; ", hits.Take(6))); break;
+                    case RatchetVerdict.Lower: lower.Add(path + ": " + allowed + " -> " + hits.Count); break;
+                }
+            }
+            Assert.IsEmpty(fail, "literal colours or px in UI files (use a --ts-* token):\n" + string.Join("\n", fail));
+            Assert.IsEmpty(lower, "fewer literals than allowed: lower the allowance:\n" + string.Join("\n", lower));
+        }
+
+        // The mutation proof: one literal colour, or one literal px, inserted into a kit sheet turns its verdict red
+        [Test]
+        public void OneInsertedLiteral_InAKitSheet_TurnsTheGuardRed()
+        {
+            const string sheet = "Assets/Framework/Services/Runtime/Ui/Components/Buttons/Buttons.uss";
+            Assert.IsTrue(LiteralGuardSpec.Scanned(sheet, out var kind), "precondition: the kit's sheets are scanned");
+            string text = File.ReadAllText(sheet);
+            Assert.AreEqual(RatchetVerdict.Pass, LiteralGuardSpec.Verdict(LiteralGuardSpec.Check(text, kind).Count, 0), "the kit holds none");
+            foreach (string literal in new[] { "    color: #FF0000;", "    margin-top: 7px;" })
+            {
+                string broken = text.Replace(".ts-btn {\n", ".ts-btn {\n" + literal + "\n").Replace(".ts-btn {\r\n", ".ts-btn {\r\n" + literal + "\r\n");
+                Assert.AreNotEqual(text, broken, "precondition: the literal went in");
+                Assert.AreEqual(RatchetVerdict.Fail, LiteralGuardSpec.Verdict(LiteralGuardSpec.Check(broken, kind).Count, 0), literal.Trim());
+            }
+        }
+    }
+}

@@ -1,0 +1,32 @@
+/* The kit's shared parts: the icon's size, Playful's frame child, the focus ring.
+   The kit's shared parts (TsParts, TsIcon, TsRing): the icon's size and stroke, Playful's frame child and the focus ring. Every family
+   USS (Buttons, Chips, Controls, Lists, Surfaces, Messages, Talk, Type) is imported after this one by TileStoriesTheme.tss. */
+
+.ts-icon {
+    width: var(--ts-icon-size);
+    height: var(--ts-icon-size);
+    flex-shrink: 0;
+}
+
+/* Playful's 9-slice frame: behind the part's content, the size of the part (a raised frame reaches past it by its baked shadow:
+   the -up sprites carry it, so the part's own box stays the layout's) */
+.ts-frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+}
+
+.ts-ring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+    color: var(--ts-accent);
+}
+
+:focus > .ts-ring, .ts--focus > .ts-ring, :focus > .ts-ibtn__disc > .ts-ring, .ts--focus > .ts-ibtn__disc > .ts-ring { display: flex; }

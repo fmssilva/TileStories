@@ -1,0 +1,52 @@
+/* Type and states: the type roles' sizes and inks, the tiles loader.
+   Type and states (the Lab's components/type.css): TsText's roles on the size tokens (each follows the text step), the display roles'
+   face from the generated sheet (the theme's display selectors), and the tiles loader. Unity limits: no text-transform (TsText
+   upper-cases a caps eyebrow), no em letter-spacing (the Display XL tracking -0.02em is not drawn). The display roles draw their face's
+   own weight (SemiBold cuts): a bold style would synthesize a heavier Fredoka, which has no bold cut. */
+
+.ts-type { color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
+.ts-type--display-xl { font-size: var(--ts-display-size); }
+.ts-type--display { font-size: var(--ts-size-display); }
+.ts-type--title { font-size: var(--ts-size-title); }
+.ts-type--heading { font-size: var(--ts-size-heading); -unity-font-style: bold; }
+.ts-type--body { font-size: var(--ts-size-body); }
+.ts-type--label { font-size: var(--ts-size-body); -unity-font-style: bold; }
+.ts-type--chip { font-size: var(--ts-size-chip); }
+.ts-type--caption { font-size: var(--ts-size-caption); color: var(--ts-ink-2); }
+.ts-type--eyebrow { font-size: var(--ts-size-eyebrow); -unity-font-style: bold; color: var(--ts-ink-2); }
+.ts-type--stat { font-size: var(--ts-size-stat); }
+.ts-type--ornament { font-size: var(--ts-size-ornament); color: var(--ts-accent-text); }
+
+/* the look's eyebrow: Premium caps and tracked, Playful sentence case */
+.ts-style-premium .ts-type--eyebrow { --ts-type-caps: 1; letter-spacing: var(--ts-open-eyebrow-tracking); }
+.ts-style-playful .ts-type--eyebrow { --ts-type-caps: 0; letter-spacing: 0; }
+
+/* the tiles loader: five azulejo tiles breathing in turn (TsTiles tweens their opacity) */
+.ts-tiles { flex-direction: row; }
+.ts-tiles__tile {
+    width: var(--ts-space-5);
+    height: var(--ts-space-5);
+    margin-right: var(--ts-space-2);
+    border-top-left-radius: var(--ts-radius-s);
+    border-top-right-radius: var(--ts-radius-s);
+    border-bottom-left-radius: var(--ts-radius-s);
+    border-bottom-right-radius: var(--ts-radius-s);
+    background-color: var(--ts-result-fill);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-accent);
+}
+.ts-tiles__dot {
+    position: absolute;
+    left: 25%;
+    top: 25%;
+    width: 50%;
+    height: 50%;
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
+    background-color: var(--ts-accent);
+}
+.ts-tiles__tile { transition-property: opacity; transition-duration: var(--ts-duration-slower); transition-timing-function: var(--ts-ease); }
+.ts-tiles__tile--faint { opacity: var(--ts-alpha-faint); }
+.ts-motion-reduced .ts-tiles__tile--faint { opacity: 1; }

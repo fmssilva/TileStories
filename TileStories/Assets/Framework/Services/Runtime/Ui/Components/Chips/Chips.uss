@@ -1,0 +1,70 @@
+/* Chips (the Lab's components/chips.css): TsChip and its row. Premium: a tinted pill, its edge a hairline border (the Lab's inset
+   ring), on = the result tint and an accent border, its check showing; Playful: the hand-drawn frame (chip-up, chip-on-up per mode),
+   a press shows the flat frame and sinks the chip by the outline's width. */
+
+.ts-chip {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    height: var(--ts-chip-height);
+    min-width: var(--ts-touch-target);
+    margin: 0;
+    padding: 0 var(--ts-space-3);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-control-edge);
+    border-top-left-radius: var(--ts-chip-radius);
+    border-top-right-radius: var(--ts-chip-radius);
+    border-bottom-left-radius: var(--ts-chip-radius);
+    border-bottom-right-radius: var(--ts-chip-radius);
+    background-color: var(--ts-surface-2);
+    transition-property: background-color, translate, scale;
+    transition-duration: var(--ts-duration), var(--ts-duration-fast), var(--ts-duration-fast);
+}
+.ts-chip__words { font-size: var(--ts-size-chip); color: var(--ts-ink); padding: 0; margin: 0; white-space: nowrap; }
+.ts-chip > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); margin-right: var(--ts-space-2); color: var(--ts-ink); }
+.ts-chip__check { display: none; }
+.ts-chip__dot {
+    width: var(--ts-dot-size);
+    height: var(--ts-dot-size);
+    margin-right: var(--ts-space-2);
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
+    background-color: var(--ts-accent);
+}
+.ts-chip__dot.ts-dot--stories { background-color: var(--ts-family-stories); }
+.ts-chip__dot.ts-dot--media { background-color: var(--ts-family-media); }
+.ts-chip__dot.ts-dot--play { background-color: var(--ts-family-play); }
+.ts-chip__value { font-size: var(--ts-size-chip); -unity-font-style: bold; color: var(--ts-accent-text); margin-left: var(--ts-space-2); padding: 0; }
+
+.ts-chip--on { background-color: var(--ts-result-fill); border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }
+.ts-chip--on > .ts-chip__words { -unity-font-style: bold; }
+.ts-chip--on > .ts-chip__check { display: flex; margin-right: var(--ts-space-2); color: var(--ts-ink); }
+.ts-chip--suggestion { background-color: var(--ts-surface); }
+.ts-chip--suggestion > .ts-chip__words, .ts-chip--suggestion > .ts-icon { color: var(--ts-accent-text); }
+.ts-chip--suggestion:active, .ts-chip--suggestion.ts--pressed { scale: 0.97 0.97; }
+.ts-chip--over-media { background-color: var(--ts-chrome-glass-hero); border-color: var(--ts-chrome-line-hero); }
+.ts-chip--over-media > .ts-chip__words, .ts-chip--over-media > .ts-icon { color: var(--ts-on-scrim); }
+
+/* Playful: the frame carries the fill; the chip lays no ground and no border */
+.ts-style-playful .ts-chip { border-width: 0; background-color: var(--ts-clear); border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.ts-style-playful .ts-chip > .ts-frame { display: flex; }
+.ts-style-playful.ts-mode-light .ts-chip > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/chip-up.png#chip-up"); }
+.ts-style-playful.ts-mode-dark .ts-chip > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/chip-up-d.png#chip-up-d"); }
+.ts-style-playful.ts-mode-light .ts-chip--on > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/chip-on-up.png#chip-on-up"); }
+.ts-style-playful.ts-mode-dark .ts-chip--on > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/chip-on-up-d.png#chip-on-up-d"); }
+.ts-style-playful.ts-mode-light .ts-chip:active > .ts-frame, .ts-style-playful.ts-mode-light .ts-chip.ts--pressed > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/chip.png#chip"); }
+.ts-style-playful.ts-mode-dark .ts-chip:active > .ts-frame, .ts-style-playful.ts-mode-dark .ts-chip.ts--pressed > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/chip-d.png#chip-d"); }
+.ts-style-playful .ts-chip:active, .ts-style-playful .ts-chip.ts--pressed { translate: var(--ts-outline-width) var(--ts-outline-width); scale: 1 1; }
+.ts-style-playful .ts-chip--on > .ts-chip__words, .ts-style-playful .ts-chip--on > .ts-chip__check { color: var(--ts-on-accent); }
+.ts-style-playful .ts-chip--over-media { border-width: var(--ts-line-width); background-color: var(--ts-chrome-glass-hero); border-top-left-radius: var(--ts-chip-radius); border-top-right-radius: var(--ts-chip-radius); border-bottom-left-radius: var(--ts-chip-radius); border-bottom-right-radius: var(--ts-chip-radius); }
+.ts-style-playful .ts-chip--over-media > .ts-frame { display: none; }
+.ts-motion-reduced .ts-chip:active, .ts-motion-reduced .ts-chip.ts--pressed { scale: 1 1; translate: 0 0; }
+
+/* the row: scroll (one line) or wrap */
+.ts-chiprow { flex-direction: row; flex-shrink: 0; }
+.ts-chiprow > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container { flex-direction: row; }
+.ts-chiprow--wrap { flex-wrap: wrap; }
+.ts-chiprow .ts-chip { margin-right: var(--ts-space-2); margin-bottom: var(--ts-space-2); }

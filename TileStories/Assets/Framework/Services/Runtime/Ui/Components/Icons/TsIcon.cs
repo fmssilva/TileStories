@@ -1,0 +1,88 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace TileStories.Services
+{
+    // One UI line icon, drawn with Painter2D at the look's icon stroke.
+    // One UI icon: the Lab's line icon drawn with Painter2D on the 24-unit grid, in the element's colour at --ts-icon-stroke (Playful's
+    // heavier line comes with its tokens), crisp at any size. Components.uss sizes it; the stroke is read from the look it sits under
+    // (ThemeController.TryResolverFor: a px token cannot be read from customStyle as a number).
+    [UxmlElement]
+    public partial class TsIcon : VisualElement
+    {
+        public const string UssClass = "ts-icon";
+        public const string StrokeToken = "--ts-icon-stroke";
+
+        private string _key = "";
+        private List<IconOp> _ops = new();
+        private float _stroke = 2f;
+        private bool _filled;
+
+        // Which drawing (a UiIcons key); "" draws nothing
+        [UxmlAttribute]
+        public string Key
+        {
+            get => _key;
+            set
+            {
+                _key = value ?? "";
+                _ops = IconPathRule.Parse(UiIcons.Of(_key));
+                MarkDirtyRepaint();
+            }
+        }
+
+        // Filled in its colour as well as stroked (the main icon button's glyph)
+        [UxmlAttribute]
+        public bool Filled
+        {
+            get => _filled;
+            set { _filled = value; MarkDirtyRepaint(); }
+        }
+
+        public TsIcon() : this("") { }
+
+        public TsIcon(string key)
+        {
+            AddToClassList(UssClass);
+            pickingMode = PickingMode.Ignore;
+            Key = key;
+            generateVisualContent += Draw;
+            // - the look's classes changed (a style, a mode): read the stroke again
+            RegisterCallback<CustomStyleResolvedEvent>(_ =>
+            {
+                if (ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(StrokeToken, out float s)) _stroke = s;
+                MarkDirtyRepaint();
+            });
+        }
+
+        // Stroke (and fill) the drawing, scaled from its 24-unit box into the content box, centred
+        private void Draw(MeshGenerationContext mgc)
+        {
+            var r = contentRect;
+            if (_ops.Count == 0 || r.width <= 0f || r.height <= 0f) return;
+            float k = Mathf.Min(r.width, r.height) / 24f;
+            var o = new Vector2(r.x + (r.width - 24f * k) / 2f, r.y + (r.height - 24f * k) / 2f);
+            Vector2 P(float x, float y) => o + new Vector2(x, y) * k;
+            var p = mgc.painter2D;
+            p.lineWidth = _stroke * k;
+            p.lineCap = LineCap.Round;
+            p.lineJoin = LineJoin.Round;
+            p.strokeColor = resolvedStyle.color;
+            p.fillColor = resolvedStyle.color;
+            p.BeginPath();
+            foreach (var op in _ops)
+            {
+                switch (op.Op)
+                {
+                    case IconOp.Kind.Move: p.MoveTo(P(op.X, op.Y)); break;
+                    case IconOp.Kind.Line: p.LineTo(P(op.X, op.Y)); break;
+                    case IconOp.Kind.Cubic: p.BezierCurveTo(P(op.X1, op.Y1), P(op.X2, op.Y2), P(op.X, op.Y)); break;
+                    case IconOp.Kind.Close: p.ClosePath(); break;
+                }
+            }
+            if (_filled) p.Fill();
+            p.Stroke();
+        }
+    }
+}

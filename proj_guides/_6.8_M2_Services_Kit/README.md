@@ -38,6 +38,9 @@ compile. Nothing here has touched the Unity project.
 | `PORT_MAP.md`, `README.md` | stay in `proj_guides/_6.8_M2_Services_Kit/` | — |
 
 Let Unity make every `.meta`. Namespaces:
+
+**Placed by M2.0:** `Rules/Scope/` (ScopeDimension, ScopeField, ProfileValues), `Rules/Motion/MotionRule.cs`, `Rules/Profile/TextStepRule.cs`, `Rules/Effects/EffectKinds.cs`, `ServicesMotionRuleTests` (ScopeCell and ConsentRule were already in). `ServicesProfileValuesTests` and `ServicesScopeDeclarationTests` come with `ProfileRule` in M2: their `LabScopeFixture` needs it.
+
 - the rules, the Services records and the Services Data records: `TileStories.Services`;
 - `FeedbackSettings`: `TileStories.Feedback`;
 - the tests: `TileStories.Editor.Tests`.

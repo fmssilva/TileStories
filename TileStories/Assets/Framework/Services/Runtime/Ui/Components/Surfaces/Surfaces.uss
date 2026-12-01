@@ -1,0 +1,27 @@
+/* Surfaces (the Lab's components/surfaces.css): TsPanel. Premium: rounded on --ts-radius-l, glass = the dense tint (no backdrop blur
+   in UI Toolkit), solid on --ts-panel with a hairline (its soft elevation shadow is not drawn: no box-shadow in USS), ink = the inverse
+   plate. Playful: the hand-drawn panel frame (panel-up per mode). */
+
+.ts-panel {
+    padding: var(--ts-space-4);
+    border-width: var(--ts-line-width);
+    border-color: var(--ts-hair);
+    border-top-left-radius: var(--ts-radius-l);
+    border-top-right-radius: var(--ts-radius-l);
+    border-bottom-left-radius: var(--ts-radius-l);
+    border-bottom-right-radius: var(--ts-radius-l);
+    background-color: var(--ts-panel);
+    color: var(--ts-ink);
+}
+.ts-panel--glass { background-color: var(--ts-app-glass); border-color: var(--ts-app-glass-edge); }
+.ts-panel--ink { background-color: var(--ts-chrome-glass-hero); border-color: var(--ts-chrome-line-hero); color: var(--ts-on-scrim); }
+.ts-panel--ink .ts-type { color: var(--ts-on-scrim); }
+.ts-panel--ink .ts-type--caption, .ts-panel--ink .ts-type--eyebrow { color: var(--ts-on-scrim-2); }
+.ts-panel--nested { background-color: var(--ts-surface-2); border-width: 0; }
+
+.ts-style-playful .ts-panel { border-width: 0; background-color: var(--ts-clear); }
+.ts-style-playful .ts-panel > .ts-frame { display: flex; }
+.ts-style-playful.ts-mode-light .ts-panel > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up.png#panel-up"); }
+.ts-style-playful.ts-mode-dark .ts-panel > .ts-frame { background-image: url("/Assets/Framework/Services/Runtime/Ui/Frames/panel-up-d.png#panel-up-d"); }
+.ts-style-playful .ts-panel--nested > .ts-frame { display: none; }
+.ts-style-playful .ts-panel--nested { background-color: var(--ts-surface-2); }

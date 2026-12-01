@@ -1,0 +1,133 @@
+using System;
+using System.Collections;
+using System.IO;
+using UnityEngine;
+using UnityEngine.UIElements;
+using TileStories.Services;
+
+namespace TileStories.DevTools
+{
+    // The ComponentGallery's harness: a kit page or entry screen in four looks, printed.
+    // The ComponentGallery's harness (Phase A, no AR): one page of the component kit or one entry screen, in the four looks side by
+    // side (Premium / Playful x light / dark) or in one look full screen. Prints: Capture renders the panel into a texture of each
+    // format (no Game view, no focus) and writes the PNGs under TestEvidence/DesignSystem. Dev only (DevTools), never in a build.
+    [ExecuteAlways]
+    [RequireComponent(typeof(UIDocument))]
+    public sealed class ComponentGalleryHarness : MonoBehaviour
+    {
+        public enum Page { Kit, Start, Hello, Choose, Consent, Settings }
+
+        public static readonly (string style, string mode)[] Looks =
+            { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
+
+        // The four formats of every print (pt): phone portrait / landscape, the pilot tablet portrait / landscape
+        public static readonly (string name, int w, int h)[] Formats =
+            { ("phone", 390, 844), ("phone_land", 844, 390), ("tablet", 800, 1280), ("tablet_land", 1280, 800) };
+
+        [SerializeField] private Page page = Page.Kit;
+        [Tooltip("-1: the four looks side by side; 0-3: one look (Premium light, Premium dark, Playful light, Playful dark) full screen")]
+        [SerializeField] private int look = -1;
+        [SerializeField] private StyleSheet galleryStyle;
+        [SerializeField] private Texture2D backdrop;
+
+        public Page Shown => page;
+
+        private void OnEnable() => Build();
+        private void OnValidate() { if (isActiveAndEnabled) Build(); }
+
+        // Show `p` in `lookIndex` (-1 = the four looks)
+        public void Show(Page p, int lookIndex)
+        {
+            page = p;
+            look = lookIndex;
+            Build();
+        }
+
+        // Build the page on the document's root
+        public void Build()
+        {
+            var doc = GetComponent<UIDocument>();
+            var root = doc != null ? doc.rootVisualElement : null;
+            if (root == null) return;
+            root.Clear();
+            if (galleryStyle != null && !root.styleSheets.Contains(galleryStyle)) root.styleSheets.Add(galleryStyle);
+            root.AddToClassList("cg-root");
+            if (look >= 0 && look < Looks.Length)
+            {
+                root.Add(Column(Looks[look].style, Looks[look].mode, true));
+                return;
+            }
+            var row = new VisualElement();
+            row.AddToClassList("cg-row");
+            foreach (var (style, mode) in Looks) row.Add(Column(style, mode, false));
+            root.Add(row);
+        }
+
+        // One look's column: its own app root (ThemeController.ApplyLook), the page inside
+        private VisualElement Column(string style, string mode, bool full)
+        {
+            var col = new VisualElement();
+            col.AddToClassList("cg-col");
+            col.EnableInClassList("cg-col--full", full);
+            ThemeController.ApplyLook(col, style, mode);
+            col.Add(ComponentGalleryPages.Build(page, backdrop));
+            return col;
+        }
+
+        // Render every look of each page in every format into TestEvidence/DesignSystem/<page>_<look>_<format>.png (Play Mode: the
+        // panel draws into its texture on the next frames)
+        public IEnumerator Capture(Page[] pages, Action<string> done)
+        {
+            var doc = GetComponent<UIDocument>();
+            var shared = doc.panelSettings;
+            string folder = Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            Directory.CreateDirectory(folder);
+            var written = new System.Text.StringBuilder();
+            try
+            {
+                foreach (var (fname, w, h) in Formats)
+                {
+                    var settings = Instantiate(shared);
+                    var rt = new RenderTexture(w * 2, h * 2, 24, RenderTextureFormat.ARGB32);
+                    settings.targetTexture = rt;
+                    settings.clearColor = true;
+                    doc.panelSettings = settings;
+                    foreach (var p in pages)
+                    for (int i = 0; i < Looks.Length; i++)
+                    {
+                        page = p;
+                        look = i;
+                        Build();
+                        for (int f = 0; f < 4; f++) yield return null;
+                        string file = Path.Combine(folder, page.ToString().ToLowerInvariant() + "_" + Looks[i].style + "_" + Looks[i].mode + "_" + fname + ".png");
+                        Save(rt, file);
+                        written.Append(Path.GetFileName(file)).Append(' ');
+                    }
+                    doc.panelSettings = shared;
+                    rt.Release();
+                    Destroy(rt);
+                    Destroy(settings);
+                }
+            }
+            finally
+            {
+                doc.panelSettings = shared;
+                look = -1;
+                Build();
+            }
+            done?.Invoke(written.ToString());
+        }
+
+        private static void Save(RenderTexture rt, string file)
+        {
+            var before = RenderTexture.active;
+            RenderTexture.active = rt;
+            var tex = new Texture2D(rt.width, rt.height, TextureFormat.RGBA32, false);
+            tex.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+            tex.Apply();
+            RenderTexture.active = before;
+            File.WriteAllBytes(file, tex.EncodeToPNG());
+            DestroyImmediate(tex);
+        }
+    }
+}

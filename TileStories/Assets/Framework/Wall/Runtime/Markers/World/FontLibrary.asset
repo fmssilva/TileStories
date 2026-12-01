@@ -34,3 +34,18 @@ MonoBehaviour:
   - key: atkinson_next_bold
     font: {fileID: 11400000, guid: 93ef2d334f73b8a4bae84b3644faac36, type: 2}
     uiFont: {fileID: 11400000, guid: 164231b698ae4c045b251252c396a6fc, type: 2}
+  - key: fredoka_semibold
+    font: {fileID: 11400000, guid: 86186427e7d44bc4ba1d9c97cd8479b8, type: 2}
+    uiFont: {fileID: 11400000, guid: 22a1ddcde3f8f1a4f9175fe0b3fa2b08, type: 2}
+  - key: fraunces_144_light
+    font: {fileID: 11400000, guid: bb30ca29d2851fd45acfd792b10734c9, type: 2}
+    uiFont: {fileID: 11400000, guid: d6d7a9de2d0ea6e429d8bce6fd2acf11, type: 2}
+  - key: fraunces_144_semibold
+    font: {fileID: 11400000, guid: ead2b9d54dc8c2a48bbee4a7bbf47a8a, type: 2}
+    uiFont: {fileID: 11400000, guid: b6daacf350bba6d44910748f79d30aa1, type: 2}
+  - key: fraunces_72_semibold
+    font: {fileID: 11400000, guid: 6b097e3f5823c79429fd0f5e2ef7a296, type: 2}
+    uiFont: {fileID: 11400000, guid: 4e634714abc896b4694d2f33e76eac91, type: 2}
+  - key: fraunces_italic
+    font: {fileID: 11400000, guid: 5a72932cf468f9e4982a6366ab9c0fcd, type: 2}
+    uiFont: {fileID: 11400000, guid: 001c3eb4d9e387048bca78a545af4c82, type: 2}

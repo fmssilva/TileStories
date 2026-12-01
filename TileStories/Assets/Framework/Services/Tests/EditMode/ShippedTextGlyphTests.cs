@@ -65,7 +65,7 @@ namespace TileStories.Editor.Tests
             var characters = Shipped();
             string set = FontAtlasBuilder.CharacterSet();
             var sources = FontAtlasBuilder.SourceFonts();
-            Assert.AreEqual(4, sources.Length, "precondition: the theme ships 4 faces (Fraunces SemiBold, Atkinson Next Regular / Medium / Bold)");
+            Assert.AreEqual(9, sources.Length, "precondition: the theme ships 9 faces (Fraunces SemiBold and its 144 Light, 144 SemiBold, 72 SemiBold, 72 SemiBold Italic cuts, Fredoka SemiBold, Atkinson Next Regular / Medium / Bold)");
             foreach (string ttf in sources)
             {
                 var face = AssetDatabase.LoadAssetAtPath<Font>(ttf);
@@ -83,7 +83,8 @@ namespace TileStories.Editor.Tests
                 Assert.IsEmpty(missing, missing.Count + " shipped character(s) missing: " + string.Join(", ", missing.Take(12)));
 
                 var faceHas = set.Where(c => FontAtlasBuilder.FaceHas(face, c)).ToList();
-                Assert.Greater(faceHas.Count, 250, ttf + ": precondition: the face holds most of Latin-1 + Latin Extended-A");
+                // - Fredoka (Playful's titles) holds Latin-1 and few of Latin Extended-A: every shipped character is checked above all the same
+                Assert.Greater(faceHas.Count, ttf.Contains("/Fredoka/") ? 200 : 250, ttf + ": precondition: the face holds most of Latin-1 (+ Latin Extended-A)");
                 foreach (var (name, codes) in new[] { (tmp.name, tmpCodes), (ui.name, uiCodes) })
                 {
                     var notBuilt = faceHas.Where(c => !codes.Contains(c)).Select(c => "U+" + ((int)c).ToString("X4")).ToList();

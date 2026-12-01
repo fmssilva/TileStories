@@ -624,3 +624,28 @@ TileStories/Assets/XR	AR Foundation, ARCore, ARKit, OpenXR and XR Simulation loa
 TileStories/TestEvidence	TileStories/TestEvidence, next to Assets/ and git-ignored
 tools	repo tools (Python standard library only): ctx.py, the generated project map, its migration check, its tests and notes.tsv
 TileStories/Assets/AddressableAssetsData	the Addressables package settings, groups and data builders (Unity-generated; voice packs and media by section x tier)
+TileStories/Assets/Framework/Services/Dev	Services' dev-only galleries (TileStories.DevTools by .asmref); never in a build
+TileStories/Assets/Framework/Services/Dev/Services.Dev.asmref	joins Services/Dev to TileStories.DevTools (by GUID)
+TileStories/Assets/Framework/Services/Dev/ComponentGallery	the kit's families and the entry screens in four looks; prints in four formats
+TileStories/Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryScene.unity	the ComponentGallery scene: one UIDocument and its harness; no camera feed, no AR
+TileStories/Assets/Framework/Services/Dev/ComponentGallery/Backdrop.jpg	the gallery's wall picture (the Lab's lisbon_1755 draft) under Start and the consent panel
+TileStories/Assets/Framework/Services/Runtime/Rules/Scope	pure rules: the scope's cells, dimensions and declared fields (M2 kit)
+TileStories/Assets/Framework/Services/Runtime/Rules/Motion	pure rules: Reduce Motion and Calm, what each motion kind does (M2 kit)
+TileStories/Assets/Framework/Services/Runtime/Rules/Profile	pure rules: the visitor's profile; the text steps (M2 kit)
+TileStories/Assets/Framework/Services/Runtime/Rules/Effects	pure rules: the effects' kinds and forms (M2 kit)
+TileStories/Assets/Framework/Services/Runtime/Ui/Actions	the app's one action registry and the item list every host holds (design system kit)
+TileStories/Assets/Framework/Services/Runtime/Ui/Motion	the shared enter and exit presets on the motion tokens (design system kit)
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Rules	the theme table's pure rules: resolve, design cells, the one generated sheet
+TileStories/Assets/Framework/Services/Runtime/Ui/Components	the component kit: one view per component, one USS per family, tokens only
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Buttons	Button and Icon button, their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Chips	Chip and the chip row, their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Controls	the Switch, its family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Icons	the UI line icons: their drawings, the path reader, the icon view
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Lists	the list row, its family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Messages	system notices, toasts and progress dots, their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces	the Panel, its family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Talk	the Choice, its family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Type	the type roles and the tiles loader, their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Frames	Playful's 34 hand-drawn 9-slice frames (the Lab's SVGs as PNG, 200 px per unit)
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka	Fredoka SemiBold: Playful's display face, its TMP, UITK and halo assets, OFL.txt
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka/OFL.txt	Fredoka's licence (SIL Open Font License 1.1)
