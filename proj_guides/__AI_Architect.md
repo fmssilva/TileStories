@@ -26,6 +26,8 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - **Visuals:** open every capture; check item by item (taps, contrast, colour not alone, clipping at 390 px + 4 formats, rows on nodes).
 - **Tests:** would key asserts fail without the fix? Judge the selection (grep changed types if thin); a red an earlier selection should have caught → tighten the next TEST PLAN. Rerun doubtful claims when no worker runs (skill `unity-test-run`). Lab: rerun the round's own file once; never repeat the builder's runs.
 - **Docs:** status rows, TODOs, index, `_5.1`, `ctx.py --check`, sibling guides. History a worker appended → rewrite (`00` §5).
+- **First open, as the developer:** open the feature at its default (fresh state, the Editor node's first row, the phone's first screen). Is the new thing what shows? An old model beside the new one = BLOCKER.
+- **Worker decisions that narrow the goal** ("only X", "the others stay", "left as is") = a scope cut: accept in writing with the reason, or send back. Never commit past one unread.
 - **Classify:** BLOCKER / MUST / SHOULD / ACCEPTABLE / FUTURE (what, evidence, impact, action). Write MUST/SHOULD/FUTURE into the domain guide TODOs (tagged by step) or `__mixed_TODOs.md`. Stay in the current domain unless another blocks it.
 - Report system notes → self-review (§8). Learning summaries → appended to `proj_guides/__learning_notes.md` + SendUserFile, not chat.
 
@@ -47,6 +49,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - **Smallest useful round:** fixes first; then 1 new owner, or ≤ 2 heavy kinds, or 4-6 light kinds; ~3-8 files; numbered sub-steps. Two owners = two rounds.
 - Decide engineering yourself; ask only product/architecture trade-offs.
 - **Worker model + effort** (tools + vision required):
+  - Fable: foundations other domains copy (services, shared patterns, composition, data shapes), plans and their critics (the developer, 2026-12-01);
   - Opus: new owner, cross-cutting refactor, 3D/AR/math/visual design, after a failure;
   - Sonnet: pattern-following, fixes, Editor rows, fixtures, docs;
   - Haiku: mechanical, well-specified only;
@@ -61,6 +64,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 
 ## 6. Brief and launch
 - Replace only `__AI_worker.md`'s `## And now:` section. Standing rules never go there; a round's own decisions go only there, never in a guide.
+- **Brief critic before launch** (every round with a new owner, a replaced model or shared ground): one fresh subagent (same model as the worker, read-only, ~10 min) gets the brief + the code it touches and answers: what existing thing does this replace or sit beside; what is ambiguous; what will the developer see first; which acceptance is not testable; what is missing. Fix the brief, then launch. Not for fix rounds.
 - Launch: Agent tool, prompt "Follow `proj_guides/__AI_worker.md`", the brief's model + effort. Short follow-up → SendMessage while its context helps.
 - Chat: a 3-6 line summary, not the brief.
 
@@ -68,6 +72,8 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 ## `And now: <Unity block | Lab round> -- <Domain> · <steps>`
 GATE: <Unity | Lab>. Branch: `unity/<block>`.
 Goal: <the decision/result, 2-4 lines>.
+Replaces: <the existing model/rows/code this takes over, and what happens to each: migrated | merged | deleted> | nothing.
+First open: <what the developer sees at the default, fresh state>.
 Read: `ctx.py <Domain> [--focus]`; <sheet section, kit, guide sections>.
 Editor nodes: <ids | none>.
 Build: <numbered: WHAT + acceptance; HOW if decided; LOOK; TESTS>.
