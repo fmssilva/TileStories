@@ -229,3 +229,9 @@ The builder's own decisions are accepted:
 - a record with no review state is a Draft;
 - Hero and Before/After are uses, not roles;
 - the role `oldmap` is added.
+
+## The developer's answer on credits and licences (2026-12-01)
+- A missing credit or licence never blocks a build, a test or play. This applies to every media problem that concerns rights, including the missing-language credit of decision 9, and to Lab drafts in development builds.
+- These problems show as warnings in the Editor and the validator, each naming the record.
+- One **Before publishing** review lists them all. The developer goes through it before the store release.
+- `MediaReadyRule`'s rights problems carry the severity `warning`. Only a store release reads them as blocking, and only through that review.

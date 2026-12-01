@@ -1,0 +1,60 @@
+using System;
+using System.Collections.Generic;
+using TileStories.Services;
+
+namespace TileStories.Data
+{
+    // A place's guide script: places/<id>.json `tour` (Editor node 3.3.7, places.a-poi.guide-script; rows its-source, the-steps,
+    // a-step-s-kind, a-step-s-where-and-on-the-wall, a-step-s-go-to-a-time). Its questions, game words and jokes are their own rows
+    // and records (the bank: GuideQuestion), not here. Lab origin: D.tour.tours[point] {src}, D.tour.guideSteps (src/guide/tour.js),
+    // the written step's fields (kind, request, asks, more, tags, onWall, onWallAt, onWallWord, onWallTime, where).
+    [Serializable]
+    public class GuideScript
+    {
+        // written | card (the tour made from the card, the default of a place with no written tour)
+        public string source = "card";
+        public List<GuideStep> steps = new List<GuideStep>();
+    }
+
+    [Serializable]
+    public class GuideStep
+    {
+        public string id = "";
+
+        // The screen it shows (main | story) and what it points at ("hero", "b:<block>", "r:<story row>")
+        public string view = "main";
+        public string @ref = "hero";
+
+        // teaser | show | open | read | end (Does)
+        public string act = "show";
+
+        // normal | request | quiz (a step's Kind); a Request asks the visitor to tap | drag | turn | swipe on its target
+        public string kind = "normal";
+        public string request_act = "";
+        public string request_on = "";
+
+        // What it says: a content word (Language x Audience cells); empty = its block's or story row's own words
+        public List<ScopeCell> text = new List<ScopeCell>();
+
+        // Tell me more's words (its deep part)
+        public List<ScopeCell> more = new List<ScopeCell>();
+
+        // The line's kind: "" (normal) | "secret" (the Secret line's recipe: whispered EN, soft PT)
+        public string recipe = "";
+
+        // Who hears it (Shown: importance against Depth, the audiences, Never)
+        public ShownTags tags;
+
+        // Where it plays (the stage ladder: around | through | out | wall | balloon | full | card); "" = from its kind
+        public string where = "";
+
+        // On the wall: a use or a scene to fire ("" none), at the start | end | word, the word per version ({key: "en|fun", value:
+        // its index in that version's line})
+        public string on_wall = "";
+        public string on_wall_at = "start";
+        public List<ScopeCell> on_wall_word = new List<ScopeCell>();
+
+        // Go to a time: a Years stop's id ("" = none: its block's, else home)
+        public string on_wall_time = "";
+    }
+}

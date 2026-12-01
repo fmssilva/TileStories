@@ -1,0 +1,151 @@
+using System;
+using System.Collections.Generic;
+using TileStories.Services;
+
+namespace TileStories.Data
+{
+    // guide.json (Editor tab 7, "Guide"; GuideConfig): the guide's own settings, never a value keyed by a place (a place's tour is
+    // places/<id>.json's `tour`, GuideScript). Only the parts the kit's rules read are typed here; the mascot's look, the gestures and
+    // the ladder (7.1.1, 7.1.5, 7.1.6) stay with their own block. Never a key: Ask's key is the device's secure storage
+    // (Services.SecretNames.AskApiKey), pasted once in a development build (_6.0 section 9).
+    // Lab origin: D.guide (src/guide/tour.js, autotour.js, game-ask.js), D.guide.voice (src/services/voice.js), D.agent
+    // (src/agent/agent.js), D.wall.offers.often (src/world/suggest-moments.js), D.wall.routeRules.ambient (src/world/route-ambient.js).
+    // Inert: JsonUtility reads it; the rules are in TileStories.Guide (and Services for the pace).
+    [Serializable]
+    public class GuideDocument
+    {
+        public string format = "guide";
+        public int version = 1;
+
+        public GuideVoiceSettings voice = new GuideVoiceSettings();
+        public TourSettings tour = new TourSettings();
+        public OfferSettings offers = new OfferSettings();
+        public AskSettings ask = new AskSettings();
+        public GameAskSettings game_ask = new GameAskSettings();
+
+        // Azu's intro lines per set (7.2 > Tour from the card > What each block says > Azu's intro lines): the word keys in force, in
+        // order (the words themselves are content words, at_in_<set>_<n>, in the words table)
+        public List<IntroSet> intro_sets = new List<IntroSet>();
+    }
+
+    // 7.1.2 Voice and guide (guide.the-mascot.voice-and-guide). Lab D.guide.voice (VOICE_MAP section 2)
+    [Serializable]
+    public class GuideVoiceSettings
+    {
+        // The voice set id (its Addressables pack per language); "device" = the phone's voice for every line and answer
+        public string set = "azure-ryan-duarte";
+        public LiveVoiceSettings live = new LiveVoiceSettings();
+
+        // The device voice per language ({key: lang, value: the voice's name}; none = the best for the accent)
+        public List<ScopeCell> device = new List<ScopeCell>();
+
+        // A line with no recording (row a-line-with-no-recording): "voice" (live, then the device) | "silent" (the words by time)
+        public string no_rec = "voice";
+
+        // The default speed and the AudioSpeedRule preset (Services.AudioSpeedRule: narration | wide | off)
+        public float speed = 1f;
+        public string speeds = "wide";
+
+        // Spoken answer (row spoken-answer-voice-of-the-answers): Ask's answers are said aloud
+        public bool answers_spoken = true;
+    }
+
+    // The live voice (Lab D.guide.voice.live): "set" derives the provider and voices from the set (the default); "azure" | "eleven"
+    // name a provider with its own ids; "device" never speaks live. No voice id is in code; no key anywhere in data.
+    [Serializable]
+    public class LiveVoiceSettings
+    {
+        public string provider = "set";
+        public List<ScopeCell> ids = new List<ScopeCell>();
+        public string model = "eleven_flash_v2_5";
+    }
+
+    // 7.2 The tour (guide.the-tour; row tour-from-the-card) and 7.2's In the world. Lab D.guide.at* (src/guide/autotour.js)
+    [Serializable]
+    public class TourSettings
+    {
+        // A step's word cap and a first sentence over it: "whole" (said in full, marked "runs long") | "cut" (cut with "…")
+        public int word_cap = 40;
+        public string long_sentence = "whole";
+        public int teaser_cap = 45;
+        public int story_max = 6;
+
+        // The teaser's hook: auto | line | fact | story
+        public string hook = "auto";
+
+        // An intro line's most words (a longer one is never picked)
+        public int intro_cap = 20;
+
+        // What the guide does at each block kind ({key: kind, value: rule}); a kind with no cell takes its first rule
+        public List<ScopeCell> kind_rules = new List<ScopeCell>();
+
+        // The balloon's size per stage (In the world): the wall acts, the guide tells, the step asks
+        public string balloon_wall = "bead";
+        public string balloon_tell = "caption";
+        public string balloon_ask = "panel";
+    }
+
+    // 7.4 Azu's offers (guide.the-mascot-speaks-up.azu-s-offers) and the ambient offer's switch (6.0 Routes > The ambient offer)
+    [Serializable]
+    public class OfferSettings
+    {
+        // How often: rarely | sometimes | off (Services.OfferPaceRule)
+        public string often = "sometimes";
+
+        // The ambient offer: On, and the seconds a place is held in the middle of the view (6-30, else 12)
+        public bool ambient_on = true;
+        public float ambient_s = 12f;
+
+        // Captions > Ask when the sound is off (the in-tour ask "captions")
+        public bool ask_captions = true;
+    }
+
+    // 7.5 Ask the mascot (guide.ask-the-mascot; rows what-the-visitor-sees, knowledge, its-tools, the-engine). Lab D.agent
+    [Serializable]
+    public class AskSettings
+    {
+        // Answers from: "ai" (the model, when the device may reach it) | "search" (the offline reading of the library only)
+        public string answers_from = "ai";
+
+        // The engine (row the-engine): the model, the longest answer (tokens), model steps, timeout, questions a session
+        public string model = "claude-haiku-5-5";
+        public int max_out = 400;
+        public int steps = 3;
+        public int timeout_s = 12;
+        public int cap = 40;
+
+        // Knowledge (row knowledge): App context (what is sent), Photo of the view, General knowledge
+        public bool context = true;
+        public bool photo;
+        public bool general = true;
+
+        // What the visitor sees: link cards; Its tools: actions in the app at all
+        public bool links = true;
+        public bool actions = true;
+
+        // Each tool's policy ({key: tool name, value: auto | suggest | confirm | off}); a tool with no cell takes its default
+        public List<ScopeCell> policies = new List<ScopeCell>();
+    }
+
+    // 7.3 Asking during a game (guide.games-on-the-tour.asking-during-a-game). Lab D.guide.ga* (src/guide/game-ask.js)
+    [Serializable]
+    public class GameAskSettings
+    {
+        public bool on = true;
+        public bool back = true;
+        public float back_s = 4f;
+        public bool hint_where = true;
+        public bool hint_one_out = true;
+        public bool hint_choice = true;
+
+        // How strictly a question counts as about the game: loose | normal | strict
+        public string strict = "normal";
+    }
+
+    [Serializable]
+    public class IntroSet
+    {
+        public string set = "";
+        public List<string> keys = new List<string>();
+    }
+}

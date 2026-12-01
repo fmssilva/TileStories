@@ -8,7 +8,7 @@
    - Keyboard twins of the phone's moves while the pointer is over the phone or the phone has focus: the arrows pan (as a one-finger
      drag), Ctrl+arrows turn (as Alt+drag: yaw, pitch), + and - zoom (as the wheel or a pinch). The wheel over the phone stays the
      wall's zoom. */
-var LABCOL_KEY="tilestories.lab.column",LABCOL_MIN=320;
+var LABCOL_KEY="tilestories.lab.column",LABCOL_MIN=76;
 function labStore(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,String(v))}catch(e){return null}}
 LAB.colW=+labStore(LABCOL_KEY+".w")||0;LAB.ptoolFolded=labStore(LABCOL_KEY+".bar")==="folded";
 /* the column mode: the page wide enough for two columns (under 1000 px the page keeps one column and its own scroll) */
@@ -22,9 +22,9 @@ function labColLayout(){var g=document.querySelector(".grid");if(!g)return;var o
    preview bar under the phone (h, for the reader that wants it); null outside the column mode */
 function labColumnBox(){if(!labColOn())return null;var st=document.querySelector(".grid.lab-col .stagebg");if(!st)return null;var pt=document.getElementById("ptool"),pth=pt&&pt.offsetHeight&&LAB.previewBar?pt.offsetHeight+10:0;
   return{w:st.clientWidth-24,room:st.clientWidth,h:st.clientHeight-20-pth}}
-/* the phone's scale in the column (call 153 b): the column's width over the phone's, never under LABCOL_KMIN; within LABCOL_SNAP of 1 it
+/* the phone's scale in the column (call 153 b): the column's width over the phone's, never under LABCOL_KMIN (the column narrows to about 2 cm on request, 2026-12-01); within LABCOL_SNAP of 1 it
    is 1 when the phone still fits the stage (the default width, its thin scrollbar's gutter taken: crisp hairlines) */
-var LABCOL_SNAP=0.03,LABCOL_KMIN=0.5;
+var LABCOL_SNAP=0.03,LABCOL_KMIN=0.05;
 function labColScale(col,w){var k=Math.max(LABCOL_KMIN,col.w/w);return Math.abs(k-1)<=LABCOL_SNAP&&w<=col.room?1:k}
 /* the handle: a drag on the column's border to the Editor sets its width */
 var labGrip=null;

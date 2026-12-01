@@ -60,10 +60,10 @@ EMBED += [('__FONT_' + k + '__', os.path.join(D, 'media', 'FONT_' + k + '.txt'))
 MASCOT_MODELS = ('azu', 'mouse', 'explorer', 'poet', 'soldier')
 COPY = [(os.path.join(M3, m + '.glb'), os.path.join('assets', 'mascot', m + '.glb')) for m in MASCOT_MODELS]
 COPY += [(os.path.join(M3, 'thumbs', m + '.png'), os.path.join('assets', 'mascot', 'thumbs', m + '.png')) for m in MASCOT_MODELS]
-# the media's stand-ins (merge P5.1): Unity's own samples (Runtime/Resources/TileStories/CardMedia), copied to assets/media/ (not
+# the media's stand-ins (merge P5.1): Unity's own samples (Services/Runtime/Resources/TileStories/CardMedia, since M0b), copied to assets/media/ (not
 # committed), so the Lab and Unity show the same model and panorama; the model also as its .glb.js (media/stage.js loads it as the
 # mascot's: the host serves no .glb). A model over 12 MB could not be published (16 MB a file as base64): the build refuses it
-CARDMEDIA = os.path.join(D, '..', '..', '..', 'TileStories', 'Assets', 'Framework', 'Runtime', 'Resources', 'TileStories', 'CardMedia')
+CARDMEDIA = os.path.join(D, '..', '..', '..', 'TileStories', 'Assets', 'Framework', 'Services', 'Runtime', 'Resources', 'TileStories', 'CardMedia')
 MEDIA_MODELS = ('azulejo_arch',)
 COPY += [(os.path.join(CARDMEDIA, 'models', m + '.glb'), os.path.join('assets', 'media', m + '.glb')) for m in MEDIA_MODELS]
 COPY += [(os.path.join(CARDMEDIA, 'panoramas', 'tiled_room_360.jpg'), os.path.join('assets', 'media', 'tiled_room_360.jpg'))]
