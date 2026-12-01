@@ -10,6 +10,8 @@ namespace TileStories.Editor
     public class LivePlayModeDisplacementDemoApplier : ILivePlayModeApplier
     {
         public string Name => "displacement demo";
+        // The wall documents this domain reads (WallDataFileMap families; "dev" = the developer switches)
+        public System.Collections.Generic.IReadOnlyCollection<string> Families { get; } = new[] { "dev" };
 
         // Every displacement_demo field, nothing else
         public string Fingerprint(WallConfigData config) => JsonUtility.ToJson(config.displacement_demo, false);

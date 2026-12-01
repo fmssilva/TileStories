@@ -5,12 +5,14 @@ using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {
-    // Before a build: reads every wall's StreamingAssets config (the copy the app will ship with) and,
-    // if a developer-only switch is ON and would take effect in this build, asks the developer to
-    // confirm. Cancel (or Esc / closing the dialog) fails the build; nothing is changed in any file.
+    // Before a build, after the wall data bake: reads every wall's baked copy (StreamingAssets/<Wall>/index.json, what the app will
+    // ship with) and, if a developer-only switch is ON and would take effect in this build, asks the developer to confirm. The bake
+    // leaves the switches out (they are Editor state), so this is the last line of defence, not the first. Cancel (or Esc / closing
+    // the dialog) fails the build; nothing is changed in any file.
     public class DevFeatureBuildCheck : IPreprocessBuildWithReport
     {
         public int callbackOrder => 1;
@@ -21,7 +23,9 @@ namespace TileStories.Editor
             bool development = (report.summary.options & BuildOptions.Development) != 0;
             var findings = new List<string>();
 
-            foreach (var configPath in Directory.GetFiles(Application.dataPath + "/StreamingAssets", "config.json", SearchOption.AllDirectories))
+            string streaming = Application.dataPath + "/StreamingAssets";
+            if (!Directory.Exists(streaming)) { ConfirmOrStopBuild(findings, Application.isBatchMode); return; }
+            foreach (var configPath in Directory.GetFiles(streaming, BakedWallDataSource.IndexFile, SearchOption.AllDirectories))
             {
                 var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(configPath));
                 foreach (var message in DevFeatureBuildGuard.ActiveMessages(config, development))

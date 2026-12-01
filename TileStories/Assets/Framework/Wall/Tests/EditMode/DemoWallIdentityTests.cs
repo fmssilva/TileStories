@@ -17,9 +17,7 @@ namespace TileStories.Editor.Tests
     public class DemoWallIdentityTests
     {
         private static readonly string[] Mains = { "lamp", "painting", "camera" };
-        private const string StreamingCopy = TestPaths.WallStreamingConfig;
-
-        private static WallConfigData Wall() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText(ShippedWall.ConfigPath));
+        private static WallConfigData Wall() => TestWall.Load();
 
         // A demo point: a main one or "<main>_<category>"
         private static bool IsDemoPoint(POIData poi) => Mains.Any(m => poi.id == m || poi.id.StartsWith(m + "_"));
@@ -55,8 +53,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheTwoConfigCopies_AreIdentical()
         {
-            Assert.AreEqual(File.ReadAllText(ShippedWall.ConfigPath), File.ReadAllText(StreamingCopy),
-                "the POI Editor's Copy to StreamingAssets keeps the player's copy the same as the Editor's");
+            Assert.AreEqual(JsonUtility.ToJson(BakedWall.AuthoredAsBaked()), JsonUtility.ToJson(BakedWall.Load()),
+                "the bake keeps the player's copy the same as the Editor's");
         }
 
         [Test]

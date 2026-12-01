@@ -32,9 +32,8 @@ namespace TileStories.Editor.Tests
 
         private static WallConfigData LoadShippedConfig()
         {
-            string path = TestPaths.WallStreamingConfig;
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(path));
-            Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load.");
+            var config = TestWall.Load();
+            Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load.");
             config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();
             return config;
         }
@@ -79,6 +78,7 @@ namespace TileStories.Editor.Tests
             public CountingApplier(string name, System.Func<WallConfigData, string> fingerprint)
             { Name = name; _fingerprint = fingerprint; }
             public string Name { get; }
+            public System.Collections.Generic.IReadOnlyCollection<string> Families { get; set; } = new[] { "markers" };
             public string Fingerprint(WallConfigData c) => _fingerprint(c);
             public void Apply(WallSession s, WallConfigData copy) { Calls++; LastCopy = copy; }
         }

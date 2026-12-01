@@ -29,9 +29,7 @@ namespace TileStories.Editor
         // - the wall the POI Editor opens when no other is chosen, and the shipped texts the font atlases are built from
         public const string DefaultWall = "LivingRoom";
         public const string DefaultWallFolder = FrameworkPaths.Apps + "/" + DefaultWall;
-        public const string DefaultWallConfig = DefaultWallFolder + "/config.json";
         public const string DefaultWallData = DefaultWallFolder + "/Data";
-        public const string DefaultWallStreamingConfig = FrameworkPaths.StreamingAssets + "/" + DefaultWall + "/config.json";
         public const string DefaultWallCardStrings = DefaultWallFolder + "/Resources/" + DefaultWall + "/" + DefaultWall + "CardStrings.asset";
 
         // - the device builds' output, next to Assets/ (git-ignored by the project's /[Bb]uilds/ line)

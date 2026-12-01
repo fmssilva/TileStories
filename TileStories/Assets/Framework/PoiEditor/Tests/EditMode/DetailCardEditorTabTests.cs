@@ -767,7 +767,7 @@ namespace TileStories.Editor.Tests
             config.pois[0].card.blocks.Add(ar);
             config.pois[0].card.blocks.Add(quiz);
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
-            _window.SetWindowField("_configPath", Path.Combine(dir, "config.json"));
+            _window.SetWindowField("_wallDataFolder", Path.Combine(dir, "Data"));
             OpenPoiCardContent("poi_1");
             var foldouts = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_cardBlockFoldouts", Instance).GetValue(_window.Editor);
             foldouts["poi_1/block_1"] = true;

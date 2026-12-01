@@ -154,14 +154,13 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ShippedLivingRoomConfig_HasSaneEffectValues_AndBothCopiesAgree()
         {
-            string sourcePath = TestPaths.WallConfig;
-            string streamingPath = TestPaths.WallStreamingConfig;
-            string sourceJson = File.ReadAllText(sourcePath);
-            Assert.AreEqual(sourceJson, File.ReadAllText(streamingPath), "Apps and StreamingAssets copies must be identical.");
+            string sourceJson = File.ReadAllText(Path.Combine(TestPaths.WallData, "markers.json"));
+            Assert.AreEqual(JsonUtility.ToJson(BakedWall.AuthoredAsBaked().effect_defaults), JsonUtility.ToJson(BakedWall.Load().effect_defaults),
+                "the authored data and the baked copy (what a device reads) must carry the same effects.");
             StringAssert.DoesNotContain("\"sun_effect\"", sourceJson, "Old effect keys must be gone from the config.");
             StringAssert.DoesNotContain("\"accent_effect\"", sourceJson, "Old effect keys must be gone from the config.");
 
-            var config = JsonUtility.FromJson<WallConfigData>(sourceJson);
+            var config = TestWall.Load();
             var d = config.effect_defaults;
             Assert.IsNotNull(d, "LivingRoom authors effect_defaults");
             Assert.IsTrue(d.effects_enabled, "LivingRoom ships with effects on");

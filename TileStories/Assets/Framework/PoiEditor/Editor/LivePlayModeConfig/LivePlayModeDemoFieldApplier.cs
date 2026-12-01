@@ -9,6 +9,8 @@ namespace TileStories.Editor
     public class LivePlayModeDemoFieldApplier : ILivePlayModeApplier
     {
         public string Name => "demo field";
+        // The wall documents this domain reads (WallDataFileMap families; "dev" = the developer switches)
+        public System.Collections.Generic.IReadOnlyCollection<string> Families { get; } = new[] { "dev" };
 
         // Every demo_field field, nothing else
         public string Fingerprint(WallConfigData config) => JsonUtility.ToJson(config.demo_field, false);

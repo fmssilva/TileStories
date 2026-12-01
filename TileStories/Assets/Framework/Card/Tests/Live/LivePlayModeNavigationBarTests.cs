@@ -72,7 +72,7 @@ namespace TileStories.Editor.Tests
                 Assert.GreaterOrEqual(groups, NavBarRule.MinEntries);
 
                 // - the window the developer edits in: the config the scene runs, Detail Card > Navigation open
-                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallStreamingConfig));
+                var config = TestWall.Load();
                 _window = new PoiEditorWindowHost(config, "_showCardNavigation");
                 var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
                 _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "DetailCard"));
@@ -168,7 +168,7 @@ namespace TileStories.Editor.Tests
                 Assert.Greater(bar.BumpHeight, 0f, "precondition: a bell");
                 var discBefore = bar.Disc.layout;
 
-                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallStreamingConfig));
+                var config = TestWall.Load();
                 _window = new PoiEditorWindowHost(config, "_showCardNavigation");
                 var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
                 _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "DetailCard"));

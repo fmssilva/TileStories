@@ -55,6 +55,7 @@ namespace TileStories.Data
         // The wall's own block templates (_3.3 R14.4, Detail Card > Block Library > Templates): named compositions of element rows with their
         // looks and no content. A block made from one COPIES its rows (a preset: nothing stays linked); the framework's built-in templates
         // ship as Editor code beside them. Empty = none of the wall's own
+        [AuthorOnly("the Editor's block templates (the add-block picker); the card never reads it")]
         public List<BlockTemplateData> block_templates = new();
         // The card's sections (_3.3 fourth round, v6's Tweaks "Sections"; Detail Card > Sections): how each section of an OPEN card begins,
         // what stands between two of them, their colour, how strong it is and how it moves. Under Look Cards (container.blocks) none of it
@@ -366,6 +367,7 @@ namespace TileStories.Data
         // Empty = the kind's own default variant
         public string default_variant = "";
         // Developer note (the table's Details popup)
+        [AuthorOnly("a row note for the author (the Details popup); no runtime code reads it")]
         public string details = "";
         // The wall's default of a Choice field the kind marks LibraryDefault (e.g. a model's Fit): a block that stores
         // no value of its own reads this one (BlockLibraryRule.Choice). No entry = the field's own ChoiceDefault
@@ -387,6 +389,7 @@ namespace TileStories.Data
         public List<BlockInstanceData> blocks = new();
         // The highest N of a block_N key the Editor ever handed out on this card (TaxonomyRowKeys.TakeBlockKey): a deleted block's key is
         // never given to a new block, so what the visitor's device saved for the old one (an answer, a Contents tick) never lands on it
+        [AuthorOnly("the Editor's block-key memory (TaxonomyRowKeys.TakeBlockKey); the card never reads it")]
         public int last_block_number;
     }
 

@@ -101,7 +101,7 @@ namespace TileStories.Editor
             "Developer-only. Opens the demo card on the point below, at full height, so you can change a row here and watch the card " +
             "follow in Play Mode. It is the same switch as Show demo card in Detail Card > Card Container > Test: the two turn on and " +
             "off together. Off by default; a release build ignores it. To turn it off, untick it here (or there), then Save All to " +
-            "JSON and Copy to StreamingAssets before a normal build.";
+            "JSON before a normal build.";
 
         private const string CardPreviewPointHelp =
             "The point whose card opens (the same choice as Demo Point in Card Container > Test). Pick one with a long card: a card with " +
@@ -118,7 +118,7 @@ namespace TileStories.Editor
 
         private const string CardNavigationPlaymodeTestGuide =
             "SETUP\n" +
-            "- Save All to JSON, then Copy to StreamingAssets (Play reads that copy).\n" +
+            "- Save All to JSON (Play reads the saved data).\n" +
             "- Open the wall scene, press Play. Navigation edits are live: pick another Block Order or move a family here and the open " +
             "card reorders in place, keeping its height and its scroll. Ctrl+Z here brings the old order back. Layout, Open One At A " +
             "Time, Show Navigation From, Show Navigation At, Follow Scroll, Jump Opens Card To, Jump Motion and Back Button are live " +
@@ -169,7 +169,7 @@ namespace TileStories.Editor
             "- Test Runner: EditMode and PlayMode, zero failures.";
 
         private const string CardNavigationDeviceTestGuide =
-            "- Untick any developer-only switch you turned on, then Save All to JSON and Copy to StreamingAssets.\n" +
+            "- Untick any developer-only switch you turned on, then Save All to JSON.\n" +
             "- Connect the phone over USB or Wi-Fi (adb pair <ip>:<port> with the code, then adb connect; or npx adb-qr-connect), " +
             "then Build And Run. There is no mock camera on a device.\n" +
             "- Read the logs from a file, not from a pipe: adb logcat -c, then adb logcat -s Unity > __logcat.txt.\n" +

@@ -41,9 +41,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void EveryVisitorText_OfTheShippedLivingRoomCards_IsValid_InBothConfigCopies()
         {
-            foreach (string path in new[] { TestPaths.WallConfig, TestPaths.WallStreamingConfig })
+            foreach (var (path, config) in new[] { ("the authored data", TestWall.Load()), ("the baked copy", BakedWall.Load()) })
             {
-                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(path));
                 var values = VisitorTextChecks.LocalizedValues(config.card_settings, "card_settings");
                 for (int i = 0; i < config.pois.Count; i++) values.AddRange(VisitorTextChecks.LocalizedValues(config.pois[i].card, "pois[" + i + "].card"));
                 Assert.Greater(values.Count, 300, path + ": the walk found the card content (not vacuous)");

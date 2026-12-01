@@ -10,6 +10,8 @@ namespace TileStories.Editor
     public class LivePlayModeLodApplier : ILivePlayModeApplier
     {
         public string Name => "lod";
+        // The wall documents this domain reads (WallDataFileMap families; "dev" = the developer switches)
+        public System.Collections.Generic.IReadOnlyCollection<string> Families { get; } = new[] { "markers" };
 
         // Every lod_settings field (bands included), nothing else
         public string Fingerprint(WallConfigData config) => JsonUtility.ToJson(config.lod_settings, false);

@@ -30,7 +30,7 @@ namespace TileStories.Editor.Tests
         private const string LampReligious = "lamp_religious";
 
         private static WallConfigData Shipped() =>
-            JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+            TestWall.Load();
 
         private static WallConfigData ShippedByFamily()
         {

@@ -19,7 +19,7 @@ namespace TileStories.Editor.Tests
         private const string EmptyPoint = "camera";
 
         private static WallConfigData ShippedConfig() =>
-            JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+            TestWall.Load();
 
         private static POIData Point(WallConfigData config, string id) => config.pois.Single(p => p.id == id);
 

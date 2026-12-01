@@ -5,6 +5,7 @@ using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {
@@ -18,6 +19,15 @@ namespace TileStories.Editor
                 return;
             }
 
+            // - drawing never writes (DrawingNeverWritesTests): Layout and Repaint cannot change the data, so they are not compared
+            //   (most IMGUI events are these two; each comparison serialises the whole wall)
+            var e = Event.current;
+            if (e != null && (e.type == EventType.Layout || e.type == EventType.Repaint) && !_recordingPopupEdit)
+            {
+                drawContent?.Invoke();
+                return;
+            }
+
             string before = JsonUtility.ToJson(_config, prettyPrint: false);
             drawContent?.Invoke();
             string after = JsonUtility.ToJson(_config, prettyPrint: false);
@@ -25,13 +35,13 @@ namespace TileStories.Editor
             if (before == after)
                 return;
 
-            RecordConfigChange(before, after);
+            var changed = RecordConfigChange(before, after);
             _hasUnsavedChanges = true;
 
             if (refreshRigOnChange)
                 RefreshRigVisuals();
 
-            LivePlayModeConfigPush.PushToRunningWall(_config);
+            LivePlayModeConfigPush.PushToRunningWall(_config, changed);
         }
 
         // A popup (the curated symbol picker, a Details note) writes back from its OWN OnGUI, after
@@ -129,8 +139,6 @@ namespace TileStories.Editor
         }
 
         // ---- Grouped undo: one history step per gesture, not per keystroke / drag frame ----
-        // The gesture the last recorded change came from; null = that change was a one-shot edit.
-        private string _historyGesture;
         private bool _recordingPopupEdit;
 
         // Which control the current edit comes from: the text field being typed in, or the control the mouse
@@ -148,108 +156,87 @@ namespace TileStories.Editor
         // same cell again later is a NEW undo step (IMGUI control ids are stable, so the id alone can't tell)
         private void EndEditGestureIfFocusMoved()
         {
-            if (_historyGesture != null && ActiveEditGesture() != _historyGesture)
-                _historyGesture = null;
+            if (_history.Gesture != null && ActiveEditGesture() != _history.Gesture)
+                _history.EndGesture();
         }
 
-        private void RecordConfigChange(string before, string after)
+        // Record one edit as a step of the per-document history; returns the document keys it changed (null = a whole-wall step)
+        private IReadOnlyList<string> RecordConfigChange(string before, string after)
         {
             if (_isApplyingHistory)
-                return;
+                return null;
 
-            // Still the same gesture and nothing else happened since: widen the last step instead of adding one
-            // (typing "Cracked" = one Ctrl+Z). A gesture that ends where it started removes its step.
-            string gesture = ActiveEditGesture();
-            if (gesture != null && gesture == _historyGesture && _configHistoryIndex > 0
-                && _configHistoryIndex == _configHistory.Count - 1
-                && string.Equals(_configHistory[_configHistoryIndex], before, StringComparison.Ordinal))
-            {
-                if (string.Equals(_configHistory[_configHistoryIndex - 1], after, StringComparison.Ordinal))
-                {
-                    _configHistory.RemoveAt(_configHistoryIndex);
-                    _configHistoryIndex--;
-                    _historyGesture = null;
-                }
-                else
-                    _configHistory[_configHistoryIndex] = after;
-                return;
-            }
-            _historyGesture = gesture;
+            var step = _history.Record(DocumentsOf(before), DocumentsOf(after), ActiveEditGesture());
+            return step == null ? null : KeysOf(step);
+        }
 
-            if (_configHistory.Count == 0)
-            {
-                _configHistory.Add(before);
-                _configHistoryIndex = 0;
-            }
+        // The wall's documents (WallDataFiles.DocumentTexts) for a config text; a config that cannot split (a place id that is not a
+        // file name, two places sharing an id -- a test's hand-made wall, a place half added) is one whole-wall document instead.
+        // The last answer is kept: the next edit's "before" is this edit's "after".
+        private IReadOnlyDictionary<string, string> DocumentsOf(string configJson)
+        {
+            if (configJson == _documentsJson) return _documents;
+            _documents = (IReadOnlyDictionary<string, string>)WallDataFiles.DocumentTexts(configJson)
+                ?? new SortedDictionary<string, string>(StringComparer.Ordinal) { [WholeWallDocument] = configJson };
+            _documentsJson = configJson;
+            return _documents;
+        }
 
-            if (_configHistoryIndex < _configHistory.Count - 1)
-                _configHistory.RemoveRange(_configHistoryIndex + 1, _configHistory.Count - (_configHistoryIndex + 1));
+        // The key a whole-wall step uses (no family: the live push re-checks every domain)
+        private const string WholeWallDocument = "#whole-wall";
+        private string _documentsJson;
+        private IReadOnlyDictionary<string, string> _documents;
 
-            if (!string.Equals(_configHistory[_configHistoryIndex], before, StringComparison.Ordinal))
-            {
-                _configHistory.Add(before);
-                _configHistoryIndex = _configHistory.Count - 1;
-            }
-
-            if (!string.Equals(_configHistory[_configHistoryIndex], after, StringComparison.Ordinal))
-            {
-                _configHistory.Add(after);
-                _configHistoryIndex = _configHistory.Count - 1;
-            }
+        private static IReadOnlyList<string> KeysOf(DocumentHistory.Step step)
+        {
+            var keys = new List<string>(step.Keys);
+            return keys.Contains(WholeWallDocument) ? null : keys;
         }
 
         private void InitializeConfigHistory()
         {
-            _configHistory.Clear();
-            _configHistoryIndex = -1;
-            _historyGesture = null;
-
-            if (_config == null)
-                return;
-
-            _configHistory.Add(JsonUtility.ToJson(_config, prettyPrint: false));
-            _configHistoryIndex = 0;
+            _history.Clear();
+            _documentsJson = null;
+            _documents = null;
         }
 
-        private bool CanUndoConfigChange() => _configHistoryIndex > 0;
-        private bool CanRedoConfigChange() => _configHistoryIndex >= 0 && _configHistoryIndex < _configHistory.Count - 1;
+        private bool CanUndoConfigChange() => _history.CanUndo;
+        private bool CanRedoConfigChange() => _history.CanRedo;
+
+        // How many steps undo can still take (the tests' window host reads it)
+        internal int UndoStepsLeft => _history.UndoStepsLeft;
 
         private void UndoConfigChange()
         {
-            if (!CanUndoConfigChange())
-                return;
-
-            _configHistoryIndex--;
-            _historyGesture = null;
-            ApplyConfigSnapshot(_configHistory[_configHistoryIndex]);
-            _hasUnsavedChanges = true;
-            RefreshRigVisuals();
-            LivePlayModeConfigPush.PushToRunningWall(_config);
+            var step = _history.Undo();
+            if (step != null) ApplyHistoryStep(step, undo: true);
         }
 
         private void RedoConfigChange()
         {
-            if (!CanRedoConfigChange())
-                return;
-
-            _configHistoryIndex++;
-            _historyGesture = null;
-            ApplyConfigSnapshot(_configHistory[_configHistoryIndex]);
-            _hasUnsavedChanges = true;
-            RefreshRigVisuals();
-            LivePlayModeConfigPush.PushToRunningWall(_config);
+            var step = _history.Redo();
+            if (step != null) ApplyHistoryStep(step, undo: false);
         }
 
-        private void ApplyConfigSnapshot(string snapshot)
+        // Put one step's documents back (their before on undo, their after on redo): only those documents change, the wall is
+        // assembled again from them, then the rig and a running wall follow
+        private void ApplyHistoryStep(DocumentHistory.Step step, bool undo)
         {
-            if (string.IsNullOrWhiteSpace(snapshot))
-                return;
+            var current = DocumentsOf(JsonUtility.ToJson(_config, prettyPrint: false));
+            var restored = DocumentHistory.Applied(current, step, undo);
 
             _isApplyingHistory = true;
-            _config = JsonUtility.FromJson<WallConfigData>(snapshot);
+            // - a whole-wall document left after the step means that side of it could not split: it is the wall
+            _config = restored.TryGetValue(WholeWallDocument, out var whole)
+                ? JsonUtility.FromJson<WallConfigData>(whole)
+                : WallDataFiles.AssembleTexts(restored);
             TryResolveWallIconLibraryFromConfig();
             TryResolveWallFontLibraryFromConfig();
             _isApplyingHistory = false;
+
+            _hasUnsavedChanges = true;
+            RefreshRigVisuals();
+            LivePlayModeConfigPush.PushToRunningWall(_config, KeysOf(step));
             Repaint();
         }
 

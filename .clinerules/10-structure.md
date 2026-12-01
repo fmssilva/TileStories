@@ -128,9 +128,9 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
 
 - `LivingRoom` is the only wall with real, working content. `Chafariz/`, `Mural/`,
   `Panorama/` and `TestWall/` are empty scaffolds.
-- `Assets/StreamingAssets/LivingRoom/config.json` is the runtime-readable copy of
-  `Assets/Apps/LivingRoom/config.json`. The POI Editor writes the first and
-  copies to the second.
+- A wall's data is `Assets/Apps/<Wall>/Data/` (one canonical JSON file per document, `_6.3_M1_Data_Kit`): the POI Editor loads and
+  saves it per document and Play Mode reads it directly; every build bakes `StreamingAssets/<Wall>/index.json` (git-ignored) for
+  the device. There is no config.json any more (M1 part 2).
 - Each domain's `Dev/` is intentional development infrastructure, not garbage. It holds the Phase A isolated gallery scenes
   (`40-testing.md` section 4.4: `Card/Dev/CardGallery`, `Card/Dev/CardNavGallery`, `Wall/Dev/MarkerGallery`, `ClusterGallery`,
   `OrientationGallery`); none is in the build list.
@@ -161,13 +161,10 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
 - Assets/
   - Apps/  -- one self-contained folder per wall; no wall references another
     - LivingRoom/  -- the only wall with real content; the dev + test wall
-      - config.json  -- authoring source of truth: wall settings, taxonomies, POI list
-      - config.json.backup  -- manual safety copy of the above
       - LivingRoomScene.unity  -- the playable AR scene for this wall
       - 146267-LivingRoom2.bytes  -- Immersal map; filename prefix IS the map id
-      - Resources/LivingRoom/CardMedia/models/146267-LivingRoom2-tex.glb  -- The textured room scan: a LivingRoom-only test fixture for model_3d's turntable (The Lamp's second block, block_59), never a Framework default
-      - generate_config.py  -- one-off script that seeded the initial POI list
-      - Data/  -- the wall's authored data files (`_6.3_M1_Data_Kit/files.md`), canonical JSON; written by the split (LegacyConfigImport) from config.json, which stays the Editor's and the runtime's source until the per-document Editor lands (WallDataFilesTests keeps both byte-identical)
+      - Tests/Fixtures/Editor/Resources/LivingRoom/CardMedia/models/146267-LivingRoom2-tex.glb  -- The textured room scan: a LivingRoom-only test fixture for model_3d's turntable (The Lamp's second block, block_59), never a Framework default. An Editor folder's Resources: Resources.Load finds it in the Editor and PlayMode by the same key, and Unity strips it from every player build (it packed to 305 MB of the first .apk); a device shows the block's "media unavailable" state
+      - Data/  -- the wall's authored data files (`_6.3_M1_Data_Kit/files.md`), canonical JSON: the source of truth. The POI Editor loads and saves them per document (WallDataStore), Play Mode reads them (AuthoringWallDataSource), every build bakes them (WallDataBakeStep); split once from the old config.json (M1 part 1), which is gone
         - wall.json  -- the wall's identity, media folders and place_order
         - markers.json  -- every marker look and behaviour (Marker Config 2.1-2.6)
         - card.json  -- the card's container, navigation, sections, components, locate, default mode
@@ -188,6 +185,7 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
       - Tests/  -- The app's own tests, in their own assemblies (referencing the app and the framework's public test utilities)
         - EditMode/  -- TileStories.LivingRoom.Editor.Tests.asmdef (Editor only)
           - LivingRoomBlocksTests.cs  -- the kind and the service are registered in Edit Mode; Register is idempotent; the Framework never references the app (compiled, asmdefs, source); the
+          - LivingRoomDeviceBuildTests.cs  -- what ships to a device: the room scan sits in an Editor folder's Resources (stripped from builds) and still loads by its media key in the Editor; no shipped Resources file of the app is over 8 MB
         - PlayMode/  -- TileStories.LivingRoom.Tests.asmdef
           - SizeComparisonGalleryTests.cs  -- Phase A
           - LivingRoomCardSceneTests.cs  -- Phase B on the REAL LivingRoomScene
@@ -213,7 +211,6 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
               - guide_castle_en.mp3 / .vtt, guide_castle_pt.mp3 / .vtt  -- The Lamp's narration, 164.5 s / 129.0 s, 26 cues each (own text, local TTS); PT = the clip field's Per Language file
               - guide_paco_en.mp3 / .vtt, guide_paco_pt.mp3 / .vtt  -- The Painting's narration, 191.4 s / 144.0 s, 30 cues each
               - lamp_tone.wav, lamp_tone.vtt  -- generated PLACEHOLDER tone (20 s, four sections, a soft chime per section so a seek is audible) + its four-cue captions; CC0, made by
-            - models/146267-LivingRoom2-tex.glb  -- see the entry above (the room scan, model_3d's LivingRoom-only fixture)
     - Chafariz/  [EMPTY SCAFFOLD]  -- circular outdoor wall, primary evaluation site
     - Mural/  [EMPTY SCAFFOLD]  -- flat outdoor wildlife mural, third test wall
     - Panorama/  [EMPTY SCAFFOLD]  -- U-shaped indoor tile panorama
@@ -367,7 +364,8 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - MarkerEffectFlags.cs  -- the six selectable effects as bitflags, plus MarkerEffectNames (display names shared by the editor and the preview grid)
           - MarkerOutlineMode.cs  -- enum for whether and how the status contour ring renders (Uniform, SameHue, PerType, None; P5: Gold renamed to Uniform, PerType added)
           - MarkerShape.cs  -- enum of symbol silhouettes (circle, rounded square, hexagon, diamond, star, none)
-          - WallConfigData.cs  -- the whole config.json object model: WallConfigData, POIData, PositionData, taxonomy entries
+          - WallConfigData.cs  -- the wall's object model (Apps/<Wall>/Data assembled): WallConfigData, POIData, PositionData, taxonomy entries; the author-only fields carry [AuthorOnly]
+          - AuthorOnlyAttribute.cs  -- [AuthorOnly(reason)]: a field only the Editor reads; the bake resets it (AuthorOnlyFieldsTests pins the nine)
         - Rules/  -- pure: positions, palettes, hierarchy, orientation, overlap and displacement, visuals, clusters, selection alpha, status ramps, taxonomy names
           - BadgeCategoryPalette.cs  -- badge key to badge icon + tint
           - CategoryPalette.cs  -- category string to color + icon key
@@ -425,7 +423,8 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
         - WallData/  -- the wall's data files in memory (`_6.3_M1_Data_Kit` steps 1-2): pure
           - JsonTree.cs  -- a small JSON DOM (numbers keep their text): Parse, the compact text, the canonical text of a data file (header first, keys sorted, 2-space indent, LF)
           - WallDataFileMap.cs  -- the ONE table of the data files: node file -> family -> (file key, WallConfigData path), the places folder, place_order, the developer switches (Editor state, never data)
-          - WallDataFiles.cs  -- Split (WallConfigData -> its files + developer switches) and Assemble (files -> WallConfigData through JsonUtility, which restores every dropped default)
+          - WallDataFiles.cs  -- Split (WallConfigData -> its files + developer switches), Assemble (files -> WallConfigData; every dropped field filled from its initializer first, since JsonUtility leaves a dropped string with no initializer null), DocumentTexts / AssembleTexts (the undo history's documents)
+          - WallDataSource.cs  -- IWallDataSource: AuthoringWallDataSource (the Editor: Apps/<Wall>/Data, the developer switches through DeveloperSwitchesOf) and BakedWallDataSource (a device: index.header.json, then index.json); WallDataSources.ForThisPlayer
         - Session/  -- WallSession (loads, localises and spawns a wall, raises its lifecycle events), its dev hook and its config loader
           - WallConfigLoader.cs  -- reads a wall's runtime files from StreamingAssets on every platform: LoadText (UnityWebRequest on Android) and LoadFromStreamingAssets (config.json -> WallConfigData)
           - WallSession.cs  -- boots one wall (WallFolder: its folder name): load config, wait for tracking, spawn markers, apply live marker edits, expose settings to LOD/zoom; raises MarkersChanged / Spawned / MarkerLookChanged / EffectLookChanged; the running markers are the wall's own or a dev demo's (RebuildRunningMarkers)
@@ -1128,7 +1127,7 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
         - AppShell.Editor.asmref  -- joins this folder to TileStories.Editor (by GUID)
         - Build/  -- build guards: dev features and the POI Editor rig never ship
           - BuildSizeReport.cs  -- pure: the device build's size report text (the package against the store's 150 MB, packed bytes by folder and by source asset)
-          - DevFeatureBuildCheck.cs  -- IPreprocessBuildWithReport: reads every StreamingAssets config before a build; ConfirmOrStopBuild asks Build anyway / Cancel (EditorDecision) when a
+          - DevFeatureBuildCheck.cs  -- IPreprocessBuildWithReport (after the wall data bake): reads every baked StreamingAssets/<Wall>/index.json; ConfirmOrStopBuild asks Build anyway / Cancel (EditorDecision) when a developer-only switch would ship (the bake leaves them out: the last line of defence)
           - DevFeatureBuildGuard.cs  -- pure: registry of developer-only config switches (name, how to turn off, works in release?) and which are ON and would take effect in a given kind of
           - DeviceBuild.cs  -- the development build profile for the developer's Android device (debug keystore, identity TileStories / pt.tilestories.app pinned) and its one way to build (TileStories > Build > Android Development Build, or batch BuildFromCommandLine): Builds/Android/TileStories-dev.apk + .build.log + .size.txt
           - POIEditorRigBuildCheck.cs  -- hard-blocks a build while the rig has children, since a build is visitor-facing
@@ -1150,11 +1149,21 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - POIEditorToolWindow.AssetPaths.cs  -- browse rows, absolute-to-Assets path conversion, Resources path rules
         - Documents/  -- the wall's data files on disk
           - CanonicalJsonWriter.cs  -- the canonical text of every data file: defaults dropped (against a fresh record, list elements against a fresh element), shortest float32 floats, header first; RecordText for a whole-record family (time.json); its golden is the kit's sample_output
-          - LegacyConfigImport.cs  -- TileStories > Data > Split config.json: a wall's config.json -> Apps/<Wall>/Data/ (stale .json files removed); run once per wall
+          - WallDataStore.cs  -- load (headers checked: a newer file refuses the load, an older one is migrated and marked to save) and Save (only the documents whose canonical text changed, written to .tmp then moved over; a removed place's file and .meta deleted; a no-op Save writes nothing) on Apps/<Wall>/Data; WriteFolder (a whole tree from a config)
+          - DevSwitchStore.cs  -- the developer switches as Editor state per wall: the 'on' switches in SessionState, the rest in EditorPrefs, only non-default values; feeds AuthoringWallDataSource at load
+          - DocumentHistory.cs  -- the per-document undo: a step = the changed documents (key, before, after; null = absent), one step per gesture, a 64 MB cap
+          - Migrations/
+            - WallDataMigrator.cs  -- the version steps over JsonTree (no Newtonsoft); LocalizedListsToCells: v1 -> v2 (Language x Audience cells), built and tested, off until M2 (every family at version 1)
+          - Validation/
+            - WallDataValidator.cs  -- V1-V8 at load, Save (never blocking) and build (errors block): shape, identity, place_order, stray files and switches, languages, and today's checks
+            - WallConfigChecks.cs  -- today's seven POI Editor checks as pure functions over a config (moved out of the window; the window keeps thin wrappers)
+          - Bake/
+            - WallDataBaker.cs  -- Data/ -> StreamingAssets/<Wall>/index.json (whole compact WallConfigData, switches and author-only fields reset) + index.header.json; validator first, deterministic
+            - WallDataBakeStep.cs  -- IPreprocessBuildWithReport, callbackOrder 0: bakes every wall whose scene is in the build; an error throws BuildFailedException; menu TileStories > Data > Bake wall data
         - ConfigData/  -- the window's config load, save and history
-          - POIEditorToolWindow.ConfigFileIO.cs  -- load, save and copy-to-StreamingAssets; LoadConfig repairs blank / repeated taxonomy keys once (TaxonomyRowKeys.RepairKeys) and fills unset level
-          - POIEditorToolWindow.ConfigHistory.cs  -- JSON-snapshot undo/redo, separate from Unity's Undo, one step per gesture
-          - POIEditorToolWindow.ConfigValidation.cs  -- non-blocking warnings: hierarchy keys, size ranges, the LOD crowding thresholds and the Distance Bands table
+          - POIEditorToolWindow.ConfigFileIO.cs  -- load and save through WallDataStore (the wall data folder, _wallDataFolder) and DevSwitchStore; LoadConfig repairs blank / repeated taxonomy keys once (TaxonomyRowKeys.RepairKeys) and fills unset level priorities
+          - POIEditorToolWindow.ConfigHistory.cs  -- the per-document undo/redo (DocumentHistory), separate from Unity's Undo, one step per gesture; the scope compares nothing on Layout / Repaint; a wall that cannot split is one whole-wall document
+          - POIEditorToolWindow.ConfigValidation.cs  -- the alert: WallConfigChecks.All on load and Save (non-blocking), and the old Validate* names as wrappers
         - DetailCard/  -- the Detail Card tab: card settings, blocks, words, glossary
           - BlockTemplates.cs  -- pure: the block templates -- the built-ins as code (Story -- magazine, Story -- short), CopyStructure, SaveAs, Duplicate, Remove, NewBlock (rows copied, fresh ids), Reapply (missing rows by element order, LCS), NextKey (never a key a block names)
           - CardGalleryOpener.cs  -- Open Gallery: PlanFor(isPlaying, unsaved) -> LoadInPlayMode / OpenInEditor / SaveTheOpenSceneFirst
@@ -1199,7 +1208,7 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
         - LivePlayModeConfig/  -- pushes window edits to the running Play Mode scene, one applier per domain
           - ILivePlayModeApplier.cs  -- one domain's live re-apply contract: Name, Fingerprint(config), Apply(session, configCopy)
           - LivePlayModeCardApplier.cs  -- Detail Card: fingerprint = card_settings + every POI's card (never a POI's name, summary or keywords); Apply calls WallSession.ApplyCardSettings, and
-          - LivePlayModeConfigDispatcher.cs  -- plain C#: remembers each domain's last fingerprint per running wall, applies only changed domains, hands each a private config copy
+          - LivePlayModeConfigDispatcher.cs  -- plain C#: remembers each domain's last fingerprint per running wall, applies only changed domains, hands each a private config copy; a push with the edit's document keys skips every domain whose Families it did not touch (an edit on one place reaches the card, marker, poi-level, orientation and search domains only)
           - LivePlayModeConfigPush.cs  -- the one entry point the window calls after a change; registers every domain applier; does nothing outside Play Mode; CreateDispatcher is the one
           - LivePlayModeDemoFieldApplier.cs  -- live push of the dev-only LOD demo field: any change rebuilds the field in front of the camera
           - LivePlayModeDisplacementApplier.cs  -- live push of the Displacement settings to the running LODController
@@ -1332,7 +1341,15 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
           - StoryEditorTabTests.cs  -- the story's Editor on the REAL window with real clicks, a real drag and real typing on The Painting's shipped story, each with Ctrl+Z: Page then Preview, P marks and Shows after reorder / delete / drag, Validated, duplicate / delete (ids never reused), the palette and a row born open, Look / Motion / Tap, the Motion table, Custom / linked / copy / broken / Unlink / Remove, both overrides, Reading Time, Card Components' Open Row, the texts' ASCII guard
           - TaxonomyRowIdentityTests.cs  -- NextFree never repeats a key; CountReferences per table; real "+ Add" / trash clicks give unused keys; real typing in the Category, Badge and Keyword
           - TaxonomyTableClickTests.cs  -- a stale per-POI key survives the real OnGUI; a real click at the left edge of a Category/Badge label/Outline label cell starts editing
-          - WallDataFilesTests.cs  -- JsonUtility restores dropped fields in list elements and nested records (kit Q5), Split / Assemble round trip, one home per model path, the canonical split = the committed Data/ tree byte for byte, the float text
+          - WallDataFilesTests.cs  -- JsonUtility restores dropped fields in list elements and nested records (kit Q5), Split / Assemble round trip, one home per model path, loading Data/ and writing it back gives the same files, a dropped field with no initializer reads back as the whole config held it (not null)
+          - WallDataStoreTests.cs  -- load = the runtime's wall; Save writes only the changed place (a no-op Save nothing); a deleted place takes its file and .meta; a newer or unversioned file refuses the load; a bad id refuses the Save; DevSwitchStore
+          - DocumentHistoryTests.cs  -- an edit on one place is one small entry; an inserted place undoes in one step; gestures; the cap; Layout / Repaint never compared; a wall that cannot split still undoes
+          - WallDataMigratorTests.cs  -- v1 -> v2 = the frozen fixtures byte for byte (Data/Migrations, from the kit)
+          - WallDataValidatorTests.cs  -- the shipped wall has no error; V1-V5, V7, V8 each broken once by hand
+          - WallDataBakeTests.cs  -- baked = authored, deterministic, no switch or author-only value ships, an old version and a dangling place_order refuse; AuthorOnlyFieldsTests
+          - DefaultsPinnedTests.cs  -- every data record's initializers pinned (Data/defaults_pinned.json): changing one needs a migration or a note
+          - LivePushFamiliesTests.cs  -- the domains an edit on one place reaches; families known; the push skips untouched domains
+          - Data/  -- the tests' frozen data: Migrations/ (the kit's v1/v2 pairs), defaults_pinned.json
     - DevTools/  -- assembly TileStories.DevTools (Editor and development builds only, namespace TileStories.DevTools): the dev hooks' registration and shared dev doubles; every domain's Dev/ joins it by .asmref
       - TileStories.DevTools.asmdef  -- the DevTools assembly: define-constrained to UNITY_EDITOR || DEVELOPMENT_BUILD, not auto-referenced; references every runtime assembly, Input System, Immersal, TextMesh Pro
       - AssemblyInfo.cs  -- InternalsVisibleTo the three test assemblies (the gallery harnesses' internal seams)
@@ -1361,7 +1378,8 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
         - PoiEditorWindowHostTests.cs  -- The typing harness under a focus theft on a known editor tick
         - RedesignQuarantine.cs  -- the redesign quarantine in one place (_6.0 section 9): Entries + Count (53 test methods [Ignore("redesign: ...; <block>")], never fixed) and RedesignQuarantineTests (the list = the attributes, every reason names its block, Count = the skipped methods)
         - ReferenceCardTests.cs  -- The golden card stays whole, on the SHIPPED config through the real registry and builder: every registered kind on the Ribeira Palace save ReferenceCard.KeptOffTheGoldenCard (a stale line fails), no kind + look twice, every block drawn (none skipped); BlockOf per kind, a look among several, a missing kind named; the Show After Reading case; the second and edge cards are what their names say
-        - ShippedWall.cs  -- The shipped LivingRoom config with the card's navigation at the framework default, for EditMode tests that measure the framework's navigation rows
+        - ShippedWall.cs  -- The shipped LivingRoom (TestWall.Load) with the card's navigation at the framework default, for EditMode tests that measure the framework's navigation rows
+        - BakedWall.cs  -- the LivingRoom's device copy for EditMode tests: Data/ baked by the real WallDataBaker into Temp/, read back as a device does
         - StaticStateGuardTests.cs  -- the source scan of the runtime (FrameworkPaths.RuntimeRoots + each wall's Scripts/) for mutable statics (fields, auto-property setters, events, empty static collections): each reset by StaticState or allow-listed with why (the list only shrinks); not vacuous; planted samples
         - StaticStateResetTests.cs  -- StaticState.ResetAll owner by owner (palettes, selection and its listeners, zoom, theme mode / marks / listeners, the attitude sensor's users, the voice phrase, warn-once flags), between a snapshot and a restore of every listed static
         - TestDialogGuard.cs  -- SetUpFixture OUTSIDE any namespace (so it covers both test namespaces): EditorDecision answers Cancel and notice popups stay off for the whole run, and the visitor's saved state is the run's own store (IsolatedVisitorState)
@@ -1387,12 +1405,13 @@ project as it is NOW. History lives in git and in each domain guide's "Design hi
         - SearchSceneFixture.cs  -- Shared set-up: the REAL LivingRoomScene, a fresh visitor-state store per test (IsolatedVisitorState) taken before the load, LOD off and the card's navigation and container at the framework default (the wall's kept in ShippedNavigation / ShippedContainer); BlocksWaitingToBeRead (Show After Reading slots hidden on that fresh state)
         - TestEvidence.cs  -- PUBLIC: Root (TileStories/TestEvidence, next to Assets/) and PathFor(domain, fileName) (creates TestEvidence/<domain>/): the ONE place every test
         - TestEvidenceTests.cs  -- the evidence-path helper: a domain's render lands in TestEvidence/<domain>/
-        - TestPaths.cs  -- PUBLIC: the tests' table of asset paths beside FrameworkPaths: the tests' folders and the wall they stand on (LivingRoom: config, StreamingAssets copy, scene, card media)
+        - TestPaths.cs  -- PUBLIC: the tests' table of asset paths beside FrameworkPaths: the tests' folders and the wall they stand on (LivingRoom: its Data folder, scene, card media)
+        - TestWall.cs  -- PUBLIC: TestWall.Load() -- the LivingRoom as Play Mode reads it (Data/ assembled) with its pinned developer switches; LoadWithoutSwitches; LoadAsync for coroutines
+        - LivingRoomDevSwitches.json  -- the pinned developer switches the old config.json carried (the demo card's place, the demo field's counts, the effect preview's base place)
         - TestRunRecorder.cs  -- DEV tool, OFF by default (EditorPrefs switch, menu TileStories > Dev > Record Test Runs): Write appends one event line (time, kind, detail) to
   - StreamingAssets/
     - LivingRoom/
-      - config.json  -- runtime-readable copy; written by the editor's Copy to StreamingAssets
-      - config.json.backup  -- safety copy
+      - index.json, index.header.json  -- GENERATED by WallDataBakeStep at build (git-ignored): the device's copy of Apps/LivingRoom/Data
       - time.json  -- GENERATED by WallTimeBakeStep at build (git-ignored): the compact copy of Apps/LivingRoom/Data/time.json
   - Plugins/
     - Android/

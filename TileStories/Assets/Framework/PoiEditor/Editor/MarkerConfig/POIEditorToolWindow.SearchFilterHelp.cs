@@ -265,7 +265,7 @@ namespace TileStories.Editor
 
         private static readonly string SearchPlaymodeTestGuide =
             "SETUP\n" +
-            "- Enable Select & Search on. Save All to JSON, then Copy to StreamingAssets (Play reads that copy). Open the " +
+            "- Enable Select & Search on. Save All to JSON (Play reads the saved data). Open the " +
             "wall scene and press Play.\n" +
             "- Every row of this section is LIVE in Play Mode: edit it and the running app follows at once.\n" +
             "- Mock camera (Editor only): WASD move, Q/E down/up, right mouse or Alt+left mouse look, Z/C roll. The Game view " +
@@ -334,7 +334,7 @@ namespace TileStories.Editor
         private static readonly string SearchDeviceTestGuide =
             "SETUP\n" +
             "- Untick 'Add search demo' for a normal build (a development build would otherwise show the demo).\n" +
-            "- Save All to JSON, Copy to StreamingAssets, then Build And Run with the device connected (USB, or Wi-Fi: " +
+            "- Save All to JSON, then Build And Run with the device connected (USB, or Wi-Fi: " +
             "adb pair <ip>:<port> with the pairing code, then adb connect <ip>:<port>).\n" +
             "- Logs: adb logcat -c, then adb logcat -s Unity > __logcat.txt, and read the file.\n\n" +
             "SELECTION\n" +

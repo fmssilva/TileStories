@@ -37,8 +37,8 @@ namespace TileStories.Tests
         public IEnumerator SetUp()
         {
             WallConfigData config = null;
-            yield return WallConfigLoader.LoadFromStreamingAssets("LivingRoom/config.json", c => config = c);
-            Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load.");
+            yield return TestWall.LoadAsync( c => config = c);
+            Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load.");
             _config = config;
             _config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings(); // no grid camera in these tests
             // Known start: world-up, always facing the camera, every-frame updates, no level overrides.

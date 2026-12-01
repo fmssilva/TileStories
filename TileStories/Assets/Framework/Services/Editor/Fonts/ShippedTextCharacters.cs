@@ -19,7 +19,7 @@ namespace TileStories.Editor
     {
         public const string FrameworkTablePath = FrameworkPaths.CardStrings;
         public const string AppTablePath = EditorPaths.DefaultWallCardStrings;
-        public const string WallConfigPath = EditorPaths.DefaultWallConfig;
+        public const string WallDataFolder = EditorPaths.DefaultWallData;
 
         // Printable ASCII and the Portuguese letters, upper and lower case: what any marker label of a Latin / Portuguese wall may hold even
         // before a config types it (a POI renamed live in the POI Editor must not need a font rebuild)
@@ -46,9 +46,9 @@ namespace TileStories.Editor
                     if (field.OptionLabels != null)
                         foreach (string label in field.OptionLabels)
                             Add(found, label, "the option labels of " + kind.Key + "." + field.Key);
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(WallConfigPath));
-            if (config == null) throw new InvalidOperationException("[Fonts] the wall's config.json does not parse: " + WallConfigPath);
-            WalkStrings(config, s => Add(found, s, "config.json"));
+            var config = TileStories.Wall.AuthoringWallDataSource.LoadFolder(WallDataFolder);
+            if (config == null) throw new InvalidOperationException("[Fonts] the wall's data does not load: " + WallDataFolder);
+            WalkStrings(config, s => Add(found, s, "the wall's data"));
             return found;
         }
 

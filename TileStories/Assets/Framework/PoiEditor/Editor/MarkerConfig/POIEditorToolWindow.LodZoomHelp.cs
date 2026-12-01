@@ -197,7 +197,7 @@ namespace TileStories.Editor
             "SETUP\n" +
             "- Open the wall scene and press Play, then tick Test > Add LOD demo field and set a few markers per level.\n" +
             "- The camera jumps to the field's empty stage (the wall's POIs pause); untick it to come back to the wall.\n" +
-            "- To start Play with the field already on: Save All to JSON, then Copy to StreamingAssets (Play reads that copy).\n" +
+            "- To start Play with the field already on: Save All to JSON (Play reads the saved data).\n" +
             "- Game view controls: W/A/S/D move, Q/E down/up, right mouse or Alt + left mouse or arrows look around, Z/C roll.\n" +
             "- LIVE: every LOD and demo field edit takes effect while Play Mode runs. Save All to JSON keeps it.\n\n" +
             "DISTANCE BANDS\n" +
@@ -230,7 +230,7 @@ namespace TileStories.Editor
             "- Phone: USB debugging on. Wi-Fi: adb pair <ip>:<port> with the pairing code, then adb connect <ip>:<port> " +
             "(or npx adb-qr-connect).\n" +
             "- For a normal build untick Test > Add LOD demo field; tick it only to test LOD on the phone.\n" +
-            "- Save All to JSON, Copy to StreamingAssets, then File > Build And Run (development build to see logs).\n" +
+            "- Save All to JSON, then File > Build And Run (development build to see logs).\n" +
             "- Logs: adb logcat -c, then adb logcat -s Unity > __logcat.txt, and read the file.\n\n" +
             "DISTANCE BANDS\n" +
             "- Walk slowly toward the wall and away: markers appear and disappear at the band distances, with no blinking " +
@@ -255,7 +255,7 @@ namespace TileStories.Editor
 
         private static readonly string ZoomPlaymodeTestGuide =
             "SETUP\n" +
-            "- Click Save All to JSON, then Copy to StreamingAssets, open the wall scene and press Play.\n" +
+            "- Click Save All to JSON, open the wall scene and press Play.\n" +
             "- LIVE: every Zoom edit takes effect while Play Mode runs. Save All to JSON keeps it.\n" +
             "- The Editor has no touch: pinch and double-tap need a phone. The on-screen buttons work with the mouse.\n\n" +
             "ZOOM RANGE\n" +
@@ -270,7 +270,7 @@ namespace TileStories.Editor
             "SETUP\n" +
             "- Phone: USB debugging on. Wi-Fi: adb pair <ip>:<port> with the pairing code, then adb connect <ip>:<port> " +
             "(or npx adb-qr-connect).\n" +
-            "- Save All to JSON, Copy to StreamingAssets, then File > Build And Run.\n" +
+            "- Save All to JSON, then File > Build And Run.\n" +
             "- Logs: adb logcat -c, then adb logcat -s Unity > __logcat.txt, and read the file.\n\n" +
             "ZOOM RANGE\n" +
             "- Pinch out: the camera image AND the markers zoom together, and stop at Max Zoom. Pinch in: back to Min Zoom.\n" +

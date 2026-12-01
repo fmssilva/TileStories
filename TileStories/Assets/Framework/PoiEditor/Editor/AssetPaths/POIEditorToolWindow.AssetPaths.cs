@@ -33,7 +33,10 @@ namespace TileStories.Editor
 
             if (GUILayout.Button("...", GUILayout.Width(30f)))
             {
-                string abs = EditorUtility.OpenFilePanel("Select " + label, Application.dataPath, extension);
+                // - no extension = a folder (the wall's data folder)
+                string abs = extension == null
+                    ? EditorUtility.OpenFolderPanel("Select " + label, Application.dataPath, "")
+                    : EditorUtility.OpenFilePanel("Select " + label, Application.dataPath, extension);
                 if (!string.IsNullOrWhiteSpace(abs))
                 {
                     string rel = AbsoluteToAssetPath(abs);
@@ -76,7 +79,7 @@ namespace TileStories.Editor
 
         private string GetWallLibraryDirectory()
         {
-            string configDir = Path.GetDirectoryName(_configPath)?.Replace("\\", "/");
+            string configDir = WallFolderOf(_wallDataFolder);
             if (string.IsNullOrWhiteSpace(configDir) || !configDir.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase))
                 configDir = EditorPaths.DefaultWallFolder;
 

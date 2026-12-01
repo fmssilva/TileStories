@@ -15,12 +15,13 @@ namespace TileStories.Editor.Tests
 {
     // The wall's data split (`_6.3_M1_Data_Kit` steps 1-4) on the shipped LivingRoom: JsonUtility restores what the files drop,
     // Split / Assemble round-trip, every model path has one home, and the canonical text of the split IS the committed Data/ tree
-    // (byte for byte), so config.json and Data/ cannot drift apart unseen while both exist.
+    // (byte for byte): loading Data/ and writing it back gives the same files, so the canonical form is stable (config.json, the split's
+    // source, is gone; the kit's sample_output was the golden file when it was split, `_6.3_M1_Data_Kit`).
     public class WallDataFilesTests
     {
         private static WallConfigData Shipped()
         {
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+            var config = TestWall.Load();
             Assert.IsNotNull(config, "the shipped LivingRoom config loads");
             Assert.Greater(config.pois.Count, 0);
             return config;
@@ -106,6 +107,19 @@ namespace TileStories.Editor.Tests
             }
             StringAssert.StartsWith("{\n  \"format\": \"place\",\n  \"version\": 1,\n  \"id\": \"camera\",\n", texts["places/camera.json"]);
             StringAssert.DoesNotContain("demo_card", string.Concat(texts.Values), "no developer switch in any file");
+        }
+
+        // Check a field a file dropped reads back as the whole config held it: JsonUtility alone leaves a dropped string with no
+        // initializer null (an empty text entry's value came back null, M1 part 2); Assemble fills every dropped field first
+        [Test]
+        public void ADroppedFieldWithNoInitializer_ReadsBackAsTheWholeConfigHeldIt_NotNull()
+        {
+            var entry = new TileStories.Services.LocalizedEntry { lang = "en", value = "" };
+            Assert.IsNull(JsonUtility.FromJson<TileStories.Services.LocalizedEntry>("{\"lang\":\"en\"}").value, "precondition: JsonUtility alone gives null");
+            var texts = TestWall.Load().pois.SelectMany(p => p.card.blocks).SelectMany(b => b.fields).SelectMany(f => f.text).ToList();
+            Assert.Greater(texts.Count(t => t.value == ""), 0, "precondition: the LivingRoom holds empty text values (dropped by the files)");
+            Assert.IsFalse(texts.Any(t => t.value == null), "every one reads back as an empty string, as config.json gave it");
+            Assert.AreEqual("", entry.value);
         }
 
         [Test]

@@ -16,7 +16,7 @@ namespace TileStories.Editor.Tests
     {
         private static WallConfigData Shipped(string mode)
         {
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+            var config = TestWall.Load();
             if (mode != null) config.marker_outline_mode = mode;
             return config;
         }

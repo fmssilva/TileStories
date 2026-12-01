@@ -26,8 +26,7 @@ namespace TileStories.Editor
 
         private TabSelection _selectedTab = TabSelection.GlobalScene;
 
-        private const string DefaultConfigPath = EditorPaths.DefaultWallConfig;
-        private const string DefaultStreamingConfigPath = EditorPaths.DefaultWallStreamingConfig;
+        private const string DefaultWallDataFolder = EditorPaths.DefaultWallData;
         private const string DefaultPrefabPath = FrameworkPaths.MarkerPrefab;
         private const string DefaultIconLibraryPath = FrameworkPaths.MarkerIconLibrary;
         private const string DefaultFontLibraryPath = FrameworkPaths.MarkerFontLibrary;
@@ -192,7 +191,7 @@ namespace TileStories.Editor
             {
                 if (movedCount > 0) lines.Add($"- {movedCount} of them were moved since the last save.");
                 if (hasUnsavedEdits) lines.Add("- The config has unsaved edits.");
-                lines.Add($"Save, Clear & {run} saves everything to config.json AND its StreamingAssets copy (the copy {run} reads), then removes the stand-ins.");
+                lines.Add($"Save, Clear & {run} saves everything to the wall's data files (what {run} reads), then removes the stand-ins.");
             }
             else if (canSave)
             {
@@ -214,15 +213,14 @@ namespace TileStories.Editor
             };
         }
 
-        // What the confirm button does: save + copy to StreamingAssets (only when there is something
-        // to save and a window to save it), then remove every stand-in. The developer already
+        // What the confirm button does: save (only when there is something to save and a window to
+        // save it; Play reads the saved Data/ and a build bakes it), then remove every stand-in. The developer already
         // answered, so the rig is cleared directly -- Clear Rig's own question is not asked again.
         private static void ClearRigBeforePlayOrBuild(POIEditorToolWindow saveWith)
         {
             if (saveWith != null)
             {
-                saveWith.SaveAllToJson();          // CapturePositions + SaveConfig
-                saveWith.CopyToStreamingAssets();  // Play and builds read this copy
+                saveWith.SaveAllToJson();          // CapturePositions + SaveConfig: Play reads Data/, a build bakes it
             }
 
             var rig = GameObject.Find("POIEditorRig");
@@ -232,7 +230,7 @@ namespace TileStories.Editor
                     Undo.DestroyObjectImmediate(rig.transform.GetChild(i).gameObject);
             }
             Debug.Log(saveWith != null
-                ? "[POIEditorRigSafety] Saved, copied to StreamingAssets and cleared the rig."
+                ? "[POIEditorRigSafety] Saved and cleared the rig."
                 : "[POIEditorRigSafety] Cleared the rig (nothing saved).");
         }
 
@@ -261,8 +259,8 @@ namespace TileStories.Editor
 
         [SerializeField] private WallConfigData _config;
         [SerializeField] private GameObject _wallMesh;
-        [SerializeField] private string _configPath = DefaultConfigPath;
-        [SerializeField] private string _streamingConfigPath = DefaultStreamingConfigPath;
+        // The wall's data folder (Apps/<Wall>/Data): one file per document, loaded and saved by WallDataStore
+        [SerializeField] private string _wallDataFolder = DefaultWallDataFolder;
         [SerializeField] private string _prefabPath = DefaultPrefabPath;
         [SerializeField] private Vector2 _scrollPos;
 
@@ -315,8 +313,9 @@ namespace TileStories.Editor
         [SerializeField] private bool _hasUnsavedChanges;
 
         private readonly Dictionary<string, bool> _poiFoldouts = new();
-        private readonly List<string> _configHistory = new();
-        private int _configHistoryIndex = -1;
+        // The per-document undo, and the texts of the files as they are on disk (what Save compares against)
+        private readonly DocumentHistory _history = new();
+        private SortedDictionary<string, string> _savedTexts = new(System.StringComparer.Ordinal);
         private bool _isApplyingHistory;
 
         [MenuItem("TileStories/POI Editor #P")]
@@ -559,8 +558,7 @@ namespace TileStories.Editor
             {
                 DrawTabContentContainer(() =>
                 {
-                    DrawPathRow("Config path", ref _configPath, "json", out _, out _, out _);
-                    DrawPathRow("Streaming path", ref _streamingConfigPath, "json", out _, out _, out _);
+                    DrawPathRow("Wall data folder", ref _wallDataFolder, null, out _, out _, out _);
                     DrawPathRow("Marker prefab", ref _prefabPath, "prefab", out _, out _, out _);
 
                     // Shared row: transparent indent spacer + width capped to
@@ -598,11 +596,11 @@ namespace TileStories.Editor
 
             // Shared row: transparent indent spacer + width capped to
             // max(MinRowWidth, min(visible panel, MaxRowWidth)). Undo/Redo
-            // keep their fixed 85px; Save and Copy share the remaining width.
+            // keep their fixed 85px; Save takes the remaining width.
             DrawEditorRow(out float saveRowWidth, out _);
             {
                 float fixedButtons = 85f + 85f + 12f; // Undo + Redo + three ~4px gaps
-                float actionShare = Mathf.Max(0f, (saveRowWidth - fixedButtons) / 2f);
+                float actionShare = Mathf.Max(0f, saveRowWidth - fixedButtons);
                 var previousColor = GUI.color;
                 if (_hasUnsavedChanges)
                     GUI.color = new Color(0.96f, 0.78f, 0.25f);
@@ -611,9 +609,6 @@ namespace TileStories.Editor
                     SaveAllToJson();
 
                 GUI.color = previousColor;
-
-                if (GUILayout.Button("Copy to StreamingAssets", GUILayout.Height(26f), GUILayout.Width(actionShare), GUILayout.ExpandWidth(false)))
-                    CopyToStreamingAssets();
 
                 using (new EditorGUI.DisabledScope(!CanUndoConfigChange()))
                 {

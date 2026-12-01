@@ -14,7 +14,6 @@ namespace TileStories.Tests
     // "block_N": adding, moving or removing a block edits the config only. ReferenceCardTests keeps the golden card whole.
     public static class ReferenceCard
     {
-        public const string ConfigPath = TestPaths.WallConfig;
         // The golden card (the developer's pick): every single-card test
         public const string Golden = "painting";
         // The second real card: two cards at once (audio switch / queue, compare_points' other side, a marker tap swapping cards)
@@ -44,7 +43,7 @@ namespace TileStories.Tests
         };
 
         // A fresh copy of the shipped wall (a test may edit it)
-        public static WallConfigData Config() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText(ConfigPath));
+        public static WallConfigData Config() => TestWall.Load();
 
         // The golden card's point in `config` (a fresh shipped config when none is given)
         public static POIData GoldenPoi(WallConfigData config = null) => (config ?? Config()).pois.Single(p => p.id == Golden);

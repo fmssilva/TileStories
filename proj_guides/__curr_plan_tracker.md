@@ -16,7 +16,16 @@ the media/effect schema shapes and, for step 0's crash reports, ConsentRule only
 - [x] `Wall/Runtime/WallData/JsonTree|WallDataFileMap|WallDataFiles` (Split / Assemble), `PoiEditor/Editor/Documents/CanonicalJsonWriter`
 - [x] `LegacyConfigImport` run once: `Apps/LivingRoom/Data/` byte-identical to the kit's sample_output (diff -r)
 - [x] Media + effect schemas regenerated from the Services kit (proj_guides only)
-- [ ] NEXT SESSION: per-document undo, Save, live push, DevSwitchStore, the validator, the migrator, the index.json bake, re-point the 59 fixture readers, then delete config.json
+- [x] Part 2 (A): the room scan moved to `Apps/LivingRoom/Tests/Fixtures/Editor/Resources/` (stripped from players; packed 404.62 -> 99.78 MB); DeviceBuild deletes the stale Gradle package before building
+- [x] Part 2 (B5): `WallDataStore` (load with version checks / per-document Save), `AuthoringWallDataSource` / `BakedWallDataSource`, WallSession through them (`wallFolder`)
+- [x] Part 2 (B6): `DocumentHistory` (per-document undo, gestures, 64 MB cap, no compare on Layout/Repaint); the live push skips domains by `Families`
+- [x] Part 2: `DevSwitchStore` (SessionState for the on switches, EditorPrefs for the rest, non-defaults only)
+- [x] Part 2 (B7): `WallDataValidator` V1-V8 (today's seven checks moved into `WallConfigChecks`)
+- [x] Part 2 (B8): `WallDataMigrator` + `LocalizedListsToCells` (v1 -> v2 = the kit fixtures byte for byte; every family stays at 1); JsonTree, no Newtonsoft
+- [x] Part 2 (B9): `WallDataBaker` + `WallDataBakeStep` (index.json + index.header.json, git-ignored), `[AuthorOnly]` x9, DevFeatureBuildCheck reads the baked copies
+- [x] Part 2: the fixture readers re-pointed to `TestWall.Load()` / `BakedWall`; the Q5 finding fixed (Assemble fills dropped defaults; the bake ships the whole text)
+- [x] Part 2: config.json, its backup, its StreamingAssets copies, generate_config.py and LegacyConfigImport deleted after the gates (git rm)
+- [x] Part 2 (B10): 10-structure.md updated; EDITOR_INDEX 5.8 already states the plan's storage rule (Q3)
 
 ## Step 2 - WallTime
 - [x] Kit ported (43 files), ScopeCell in Services, asmdef L5, asmrefs, FrameworkPaths/EditorPaths roots
@@ -24,8 +33,8 @@ the media/effect schema shapes and, for step 0's crash reports, ConsentRule only
 - [x] `TimeControlView` + `TimeControl.uss` (looked at in Play Mode), `CardTimeChip` under the hero
 - [x] Tests: `TimeControlRuleTests` (EditMode), `TimeControlSceneTests` (PlayMode, real taps and drags)
 
-## Step 3 - one voiced tour step: not started this session
-## Step 4 - the Editor shell's part registry and the 300-place measurement: not started this session
+## Step 3 - one voiced tour step: NEXT (not started; part 2 stopped at the green B)
+## Step 4 - the Editor shell's part registry and the 300-place measurement: after step 3 (not started)
 
 ## Gates
 - [x] EditMode in full: 2327 = 2324 passed, 0 failed, 3 skipped, 202 s (every M0c name present, 83 added)

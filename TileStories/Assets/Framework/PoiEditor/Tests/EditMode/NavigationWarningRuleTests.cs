@@ -12,7 +12,7 @@ namespace TileStories.Editor.Tests
     public class NavigationWarningRuleTests
     {
         private static WallConfigData Shipped() =>
-            JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+            TestWall.Load();
 
         [Test]
         public void CardShowsNavigation_IsTheCardsOwnAnswer_ForALongCardAndForOneWithNoBlocks()

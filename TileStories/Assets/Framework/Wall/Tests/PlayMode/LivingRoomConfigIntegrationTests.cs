@@ -9,7 +9,7 @@ using TileStories.Wall;
 namespace TileStories.Tests
 {
     // SECTION 14 / 16 L763: end-to-end check that the shipped
-    // StreamingAssets/LivingRoom/config.json loads, deserialises, and every POI's
+    // The LivingRoom's data (TestWall.Load, as Play reads Apps/LivingRoom/Data) loads, deserialises, and every POI's
     // hierarchy_level_key resolves against the baked level table -- i.e. the
     // editor -> StreamingAssets -> runtime contract holds.
     [Category("Core")]
@@ -19,11 +19,11 @@ namespace TileStories.Tests
         public IEnumerator LoadRealLivingRoomConfig_SpawnsAllPoisAndResolvesHierarchy()
         {
             WallConfigData config = null;
-            var loader = WallConfigLoader.LoadFromStreamingAssets("LivingRoom/config.json",
+            var loader = TestWall.LoadAsync(
                 c => config = c);
             yield return loader;
 
-            Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load at runtime.");
+            Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load at runtime.");
             Assert.IsNotNull(config.pois, "config.pois must not be null.");
             Assert.IsNotNull(config.hierarchy_levels, "config.hierarchy_levels must not be null.");
 

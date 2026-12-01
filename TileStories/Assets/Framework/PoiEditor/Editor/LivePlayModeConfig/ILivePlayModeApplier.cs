@@ -10,6 +10,10 @@ namespace TileStories.Editor
         // Short name used in logs and tests
         string Name { get; }
 
+        // The wall documents it reads, by family (WallDataFileMap: "markers", "place", "card"...; "dev" = the developer switches): a
+        // push whose edit touched none of them skips this domain without even taking its fingerprint
+        System.Collections.Generic.IReadOnlyCollection<string> Families { get; }
+
         // Text that changes exactly when this domain's settings change (compared between pushes)
         string Fingerprint(WallConfigData config);
 

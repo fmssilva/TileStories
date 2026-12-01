@@ -195,9 +195,8 @@ namespace TileStories.Editor.Tests
 
         private static WallConfigData LoadShippedConfig()
         {
-            string path = TestPaths.WallStreamingConfig;
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(path));
-            Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load.");
+            var config = TestWall.Load();
+            Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load.");
             config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();
             config.outline_preview = new OutlinePreviewSettings();
             return config;

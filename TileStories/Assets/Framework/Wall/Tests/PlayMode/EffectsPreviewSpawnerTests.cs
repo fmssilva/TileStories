@@ -36,8 +36,8 @@ namespace TileStories.Tests
         public IEnumerator SetUp()
         {
             WallConfigData config = null;
-            yield return WallConfigLoader.LoadFromStreamingAssets("LivingRoom/config.json", c => config = c);
-            Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load.");
+            yield return TestWall.LoadAsync( c => config = c);
+            Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load.");
             _config = config;
 
             // Start from the framework defaults (off, plain circle): the developer's own saved preview

@@ -25,7 +25,7 @@ namespace TileStories.Editor.Tests
         [OneTimeSetUp]
         public void LoadTheShippedWall()
         {
-            _config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+            _config = TestWall.Load();
             _entries = BlockStackBuilder.Build(_config.pois.Single(p => p.id == Lamp), _config.card_settings, BlockRegistry.Shared, _config.pois).Entries;
             _table = AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkPaths.CardStrings).Entries();
             Assert.AreEqual(62, _entries.Count, "precondition: every one of The Lamp's blocks builds");

@@ -16,10 +16,9 @@ namespace TileStories.Editor.Tests
     // real cards (PoiCardSceneTests, PoiCardLanguageSceneTests, CardGalleryTests) prove the context reaches every block.
     public class CardContextBuilderTests
     {
-        private const string ConfigPath = TestPaths.WallConfig;
         private const string FrameworkStringsPath = FrameworkPaths.CardStrings;
 
-        private static WallConfigData Wall() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText(ConfigPath));
+        private static WallConfigData Wall() => TestWall.Load();
 
         private static CardStringTable FrameworkTable() => AssetDatabase.LoadAssetAtPath<CardStringTable>(FrameworkStringsPath);
 

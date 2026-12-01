@@ -89,7 +89,7 @@ namespace TileStories.Editor.Tests
             var changes = new List<string>();
             foreach (string tab in new[] { "GlobalScene", "SpecificMarker", "DetailCard" })
             {
-                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+                var config = TestWall.Load();
                 Assert.Greater(config.pois.Count, 10, "precondition: the real wall, every POI opened");
                 Assert.IsTrue(config.pois.Any(p => p.card.blocks.Count > 0), "precondition: authored card blocks are drawn too");
                 yield return DrawEverything(config, tab, changes);
@@ -102,7 +102,7 @@ namespace TileStories.Editor.Tests
         [UnityTest]
         public IEnumerator AStoryWithACustomPreview_ABrokenLink_AndItsOverridesOn_IsNeverChangedByDrawing()
         {
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+            var config = TestWall.Load();
             var painting = config.pois.Single(p => p.id == "painting");
             var story = painting.card.blocks.Single(b => b.kind == BuiltInBlocks.StoryKind);
             Assert.IsTrue(BlockRegistry.Shared.TryGet(BuiltInBlocks.StoryKind, out var kind));
@@ -127,7 +127,7 @@ namespace TileStories.Editor.Tests
         [UnityTest]
         public IEnumerator TemplatesAndThePreviewsTapAndEntry_WithEverythingOpen_AreNeverChangedByDrawing()
         {
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+            var config = TestWall.Load();
             var painting = config.pois.Single(p => p.id == "painting");
             var story = painting.card.blocks.Single(b => b.kind == BuiltInBlocks.StoryKind);
             Assert.IsTrue(BlockRegistry.Shared.TryGet(BuiltInBlocks.StoryKind, out var kind));
@@ -178,12 +178,12 @@ namespace TileStories.Editor.Tests
             // Load it through the real window
             string dir = Path.GetFullPath("Temp/__DrawingNeverWritesTests");
             Directory.CreateDirectory(dir);
-            File.WriteAllText(Path.Combine(dir, "config.json"), minimalJson);
+            WallDataStore.WriteFolder(Path.Combine(dir, "Data"), JsonUtility.FromJson<WallConfigData>(minimalJson));
             var loader = ScriptableObject.CreateInstance<POIEditorToolWindow>();
             WallConfigData loaded;
             try
             {
-                typeof(POIEditorToolWindow).GetField("_configPath", Instance).SetValue(loader, Path.Combine(dir, "config.json"));
+                typeof(POIEditorToolWindow).GetField("_wallDataFolder", Instance).SetValue(loader, Path.Combine(dir, "Data"));
                 LogAssert.Expect(LogType.Log, new System.Text.RegularExpressions.Regex(@"\[POIEditor\] set 2 hierarchy level Priority"));
                 typeof(POIEditorToolWindow).GetMethod("LoadConfig", Instance).Invoke(loader, null);
                 loaded = (WallConfigData)typeof(POIEditorToolWindow).GetField("_config", Instance).GetValue(loader);

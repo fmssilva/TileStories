@@ -1,0 +1,12 @@
+{
+  "format": "card",
+  "version": 2,
+  "container": {
+    "open_stop": "half"
+  },
+  "navigation": {
+    "block_order": "by_family",
+    "min_blocks": 6,
+    "placed_model_control": "none"
+  }
+}

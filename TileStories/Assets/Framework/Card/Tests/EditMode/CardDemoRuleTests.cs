@@ -31,11 +31,9 @@ namespace TileStories.Editor.Tests
         {
             Assert.IsFalse(new CardDemoSettings().enabled, "the schema default");
             Assert.IsFalse(new CardSettings().demo_card.enabled, "a fresh wall");
-            foreach (string path in new[] { TestPaths.WallConfig, TestPaths.WallStreamingConfig })
-            {
-                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(path));
-                Assert.IsFalse(config.card_settings.demo_card.enabled, path + ": the shipped config has the demo card OFF");
-            }
+            // - the wall as the tests load it (its pinned switches) and as a device gets it (the bake leaves every switch out)
+            foreach (var (name, config) in new[] { ("the authored wall", TestWall.Load()), ("the baked copy", BakedWall.Load()) })
+                Assert.IsFalse(config.card_settings.demo_card.enabled, name + ": the shipped config has the demo card OFF");
         }
 
         [Test]

@@ -23,6 +23,8 @@ namespace TileStories.Editor
     public class LivePlayModeMarkerApplier : ILivePlayModeApplier
     {
         public string Name => "marker";
+        // The wall documents this domain reads (WallDataFileMap families; "dev" = the developer switches)
+        public System.Collections.Generic.IReadOnlyCollection<string> Families { get; } = new[] { "markers", "place", "dev" };
 
         // Every wall-level marker field (including label_gap_ratio/label_font_size_ratio/
         // label_font_key/label_font_library_resources_path, _2.0_Labels_And_Fonts_Design.md) plus, per

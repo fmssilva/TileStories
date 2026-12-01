@@ -31,7 +31,7 @@ namespace TileStories.Editor.Tests
         // - the Navigation Bar at the framework default (off): these tests measure the elements, never the wall's own bar (40-testing)
         protected static WallConfigData Shipped()
         {
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+            var config = TestWall.Load();
             config.card_settings.navigation.bar = new CardNavBarSettings();
             // - ...and the placed model's chip at its framework default (the wall may turn it off)
             config.card_settings.navigation.placed_model_control = CardOptions.PlacedModelChip;

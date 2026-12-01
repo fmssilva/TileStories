@@ -38,7 +38,7 @@ namespace TileStories.Editor.Tests
         }
 
         private static WallConfigData ShippedConfig() =>
-            JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+            TestWall.Load();
 
         private POIData Point(string id) => _window.Config.pois.Single(p => p.id == id);
         private int IndexOf(string id) => _window.Config.pois.FindIndex(p => p.id == id);

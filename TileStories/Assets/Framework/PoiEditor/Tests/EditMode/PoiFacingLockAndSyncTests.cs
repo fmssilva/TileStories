@@ -9,6 +9,7 @@ using UnityEngine.TestTools;
 using TileStories.Editor;
 using TileStories.Tests;
 using TileStories.Data;
+using TileStories.Editor.Tests;
 
 namespace TileStories.Tests
 {
@@ -317,16 +318,11 @@ namespace TileStories.Tests
 
         // ---- real config: all three angles survive Save/Load and reach StreamingAssets ----
 
-        private static WallConfigData LoadConfig(string path)
-        {
-            Assert.IsTrue(File.Exists(path), path);
-            return JsonUtility.FromJson<WallConfigData>(File.ReadAllText(path));
-        }
 
         [Test]
         public void LivingRoomConfig_AllThreeFacingAnglesRoundTripThroughJson_PerPoi()
         {
-            var original = LoadConfig(TestPaths.WallConfig);
+            var original = TestWall.Load();
             Assert.That(original.pois.Count, Is.GreaterThan(10));
 
             var reloaded = JsonUtility.FromJson<WallConfigData>(JsonUtility.ToJson(original, true));
@@ -348,8 +344,9 @@ namespace TileStories.Tests
         [Test]
         public void LivingRoomConfig_StreamingAssetsCopyCarriesSameFacingAnglesAsAuthoringConfig()
         {
-            var authoring = LoadConfig(TestPaths.WallConfig);
-            var streaming = LoadConfig(TestPaths.WallStreamingConfig);
+            // - the baked copy is what a device reads (the old StreamingAssets config.json is gone)
+            var authoring = TestWall.Load();
+            var streaming = BakedWall.Load();
             Assert.AreEqual(authoring.pois.Count, streaming.pois.Count);
             for (int i = 0; i < authoring.pois.Count; i++)
             {

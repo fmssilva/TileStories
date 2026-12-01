@@ -9,6 +9,8 @@ namespace TileStories.Editor
     public class LivePlayModeEffectsApplier : ILivePlayModeApplier
     {
         public string Name => "effects";
+        // The wall documents this domain reads (WallDataFileMap families; "dev" = the developer switches)
+        public System.Collections.Generic.IReadOnlyCollection<string> Families { get; } = new[] { "markers", "dev" };
 
         // effect_defaults plus only the levels' effect columns (their size, reveal or facing edits belong elsewhere)
         public string Fingerprint(WallConfigData config)

@@ -16,7 +16,7 @@ namespace TileStories.Tests
     public class MarkerIconLibraryRuntimeTests
     {
         // Must match marker_icon_library_resources_path in
-        // Assets/Apps/LivingRoom/config.json (== living_room_IconLibrary).
+        // the LivingRoom's markers.json (== living_room_IconLibrary).
         private const string ResourcesKeyPath = "MarkerSymbols/living_room_IconLibrary";
 
         [Test]

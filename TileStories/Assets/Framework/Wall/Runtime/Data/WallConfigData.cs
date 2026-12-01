@@ -401,6 +401,7 @@ namespace TileStories.Data
 
         // Free-text note shown in the authoring tool's details popup. Not read by
         // runtime -- purely authoring metadata for this wall's taxonomy.
+        [AuthorOnly("a row note for the author (the Details popup); no runtime code reads it")]
         public string details;
 
         // Taxonomy-level search keywords: every POI with this category is
@@ -426,6 +427,7 @@ namespace TileStories.Data
 
         // Free-text note shown in the authoring tool's details popup. Not read by
         // runtime -- purely authoring metadata for this wall's taxonomy.
+        [AuthorOnly("a row note for the author (the Details popup); no runtime code reads it")]
         public string details;
 
         // Taxonomy-level search keywords: every POI with this badge type is
@@ -455,6 +457,7 @@ namespace TileStories.Data
 
         // Free-text note shown in the authoring tool's details popup. Not read by
         // runtime -- purely authoring metadata for this wall's taxonomy.
+        [AuthorOnly("a row note for the author (the Details popup); no runtime code reads it")]
         public string details;
 
         // Taxonomy-level search keywords: every POI with this outline level is
@@ -483,6 +486,7 @@ namespace TileStories.Data
         public int priority;
 
         // Free text, developer's own notes (shown in the authoring tool details popup).
+        [AuthorOnly("a row note for the author (the Details popup); no runtime code reads it")]
         public string details;
 
         // Hierarchy-level search keywords: every POI at this level is
@@ -723,6 +727,7 @@ namespace TileStories.Data
         // CategoryStyleEntry / OutlineLevelEntry / BadgeCategoryEntry detail
         // fields. The runtime LODController reads only max_distance_m and
         // max_visible_count, so adding this introduces no runtime behavior.
+        [AuthorOnly("a row note for the author (the Details popup); no runtime code reads it")]
         public string details = string.Empty;
     }
 
@@ -859,6 +864,7 @@ namespace TileStories.Data
 
         // Free-text guidance note surfaced via the Details popup (same pattern
         // as CategoryStyleEntry.details and other taxonomy entries).
+        [AuthorOnly("a row note for the author (the Details popup); no runtime code reads it")]
         public string details;
     }
 

@@ -353,7 +353,7 @@ namespace TileStories.Tests
         public IEnumerator EveryLivingRoomHierarchyLevel_TurnsOnExactlyTheEffectsItAuthors()
         {
             WallConfigData config = null;
-            yield return WallConfigLoader.LoadFromStreamingAssets("LivingRoom/config.json", c => config = c);
+            yield return TestWall.LoadAsync( c => config = c);
             Assert.IsNotNull(config, "LivingRoom config must load.");
             Assert.Greater(config.hierarchy_levels.Count, 0, "Precondition: the wall authors hierarchy levels.");
             MarkerHierarchyResolver.Configure(config.hierarchy_levels);

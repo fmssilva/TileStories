@@ -39,8 +39,8 @@ namespace TileStories.Tests
         public IEnumerator SetUp()
         {
             WallConfigData config = null;
-            yield return WallConfigLoader.LoadFromStreamingAssets("LivingRoom/config.json", c => config = c);
-            Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load for this test.");
+            yield return TestWall.LoadAsync( c => config = c);
+            Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load for this test.");
             Config = config;
             // - every other demo view off: the displacement demo is the only thing on screen
             Config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();

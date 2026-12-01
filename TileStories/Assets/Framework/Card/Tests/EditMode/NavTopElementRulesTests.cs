@@ -17,7 +17,7 @@ namespace TileStories.Editor.Tests
 
         protected static WallConfigData Shipped(string blockOrder = CardOptions.BlockOrderByFamily)
         {
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+            var config = TestWall.Load();
             config.card_settings.navigation.block_order = blockOrder;
             return config;
         }

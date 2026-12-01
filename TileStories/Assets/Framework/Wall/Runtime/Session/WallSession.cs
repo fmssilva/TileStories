@@ -13,8 +13,9 @@ namespace TileStories.Wall
     // TileStories.DevTools) and the Spawned / MarkerLookChanged / EffectLookChanged events. The session names none of them.
     public class WallSession : MonoBehaviour
     {
-        [Tooltip("Path inside StreamingAssets, e.g. 'LivingRoom/config.json'")]
-        [SerializeField] private string configPath = "LivingRoom/config.json";
+        [Tooltip("The wall's folder name, e.g. 'LivingRoom': Apps/<Wall>/Data in the Editor, StreamingAssets/<Wall>/index.json on a device")]
+        [UnityEngine.Serialization.FormerlySerializedAs("configPath")]
+        [SerializeField] private string wallFolder = "LivingRoom";
 
         [Tooltip("Prefab with a POIAnchor component. Required for runtime spawn.")]
         [SerializeField] private GameObject poiAnchorPrefab;
@@ -57,8 +58,8 @@ namespace TileStories.Wall
         // session's own Apply* methods and those hosts' live appliers are the only writers.
         public WallConfigData Config => _config;
 
-        // The wall's folder name ("LivingRoom"): its StreamingAssets folder and its Apps/<Wall> folder, read off the config path
-        public string WallFolder => configPath.Split('/')[0];
+        // The wall's folder name ("LivingRoom"): its Apps/<Wall> folder and its StreamingAssets folder
+        public string WallFolder => wallFolder.Split('/')[0];
 
         // The marker prefab the wall spawns its POIs from (the dev demos and preview grids spawn theirs from it too)
         public GameObject PoiAnchorPrefab => poiAnchorPrefab;
@@ -158,7 +159,7 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
 
         private IEnumerator LoadConfigCoroutine()
         {
-            yield return WallConfigLoader.LoadFromStreamingAssets(configPath, loaded => _config = loaded);
+            yield return WallDataSources.ForThisPlayer().Load(WallFolder, loaded => _config = loaded);
 
             if (_config == null)
                 yield break;

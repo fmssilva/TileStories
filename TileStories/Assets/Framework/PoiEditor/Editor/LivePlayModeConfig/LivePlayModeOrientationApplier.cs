@@ -11,6 +11,8 @@ namespace TileStories.Editor
     public class LivePlayModeOrientationApplier : ILivePlayModeApplier
     {
         public string Name => "orientation";
+        // The wall documents this domain reads (WallDataFileMap families; "dev" = the developer switches)
+        public System.Collections.Generic.IReadOnlyCollection<string> Families { get; } = new[] { "markers", "place", "dev" };
 
         // orientation_settings plus only the levels' facing override (their other columns belong to
         // other domains) plus each POI's three authored facing angles

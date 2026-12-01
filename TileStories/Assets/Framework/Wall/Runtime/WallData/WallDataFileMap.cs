@@ -71,6 +71,20 @@ namespace TileStories.Wall
             "orientation_settings.edit_mode_preview_enabled", "card_settings.demo_card", "card_settings.preview_language",
         };
 
+        // The developer switches' family name (Editor state, never a file)
+        public const string DeveloperSwitchesFamily = "dev";
+
+        // The family of a document key: a node file's, "place" for places/<id>.json, "dev" for the developer switches; null otherwise
+        public static string FamilyOf(string documentKey)
+        {
+            if (documentKey == null) return null;
+            if (documentKey.StartsWith(PlacesFolder + "/", System.StringComparison.Ordinal)) return PlaceFamily;
+            if (documentKey == WallDataFiles.DeveloperSwitchesKey) return DeveloperSwitchesFamily;
+            foreach (var file in NodeFiles)
+                if (file.Path == documentKey) return file.Family;
+            return null;
+        }
+
         // A place's file path from the data folder
         public static string PlaceFile(string placeId) => PlacesFolder + "/" + placeId + ".json";
 

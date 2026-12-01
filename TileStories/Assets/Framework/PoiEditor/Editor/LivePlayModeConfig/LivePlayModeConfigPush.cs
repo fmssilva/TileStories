@@ -28,13 +28,14 @@ namespace TileStories.Editor
             new LivePlayModeCardApplier(),
         });
 
-        // Push the config to the running WallSession, if there is one (does nothing in Edit Mode)
-        public static void PushToRunningWall(WallConfigData authoringConfig)
+        // Push the config to the running WallSession, if there is one (does nothing in Edit Mode); changedDocuments: the document
+        // keys the edit changed (null = unknown, every domain is checked)
+        public static void PushToRunningWall(WallConfigData authoringConfig, System.Collections.Generic.IEnumerable<string> changedDocuments = null)
         {
             if (!Application.isPlaying || authoringConfig == null) return;
 
             var session = Object.FindFirstObjectByType<WallSession>();
-            var applied = Dispatcher.Push(session, authoringConfig);
+            var applied = Dispatcher.Push(session, authoringConfig, changedDocuments);
             if (applied.Count > 0)
                 Debug.Log($"[LivePlayModeConfig] applied: {string.Join(", ", applied)}");
         }

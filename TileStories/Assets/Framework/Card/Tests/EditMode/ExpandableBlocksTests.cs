@@ -29,7 +29,7 @@ namespace TileStories.Editor.Tests
         //   the default bottom bar's Automatic leaves out (_3.3 P3d) -- this fixture measures the rows, not the bar
         private static WallConfigData Shipped()
         {
-            var wall = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+            var wall = TestWall.Load();
             wall.card_settings.navigation.bar.sticky_action = CardOptions.NavBarStickyShown;
             return wall;
         }

@@ -99,7 +99,7 @@ namespace TileStories.Editor.Tests
                 string title = TextOf("el_2");
 
                 // - the window the developer edits in: the config the scene runs, the story's title row open with its parts
-                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallStreamingConfig));
+                var config = TestWall.Load();
                 _window = new PoiEditorWindowHost(config, "_showPoiCardContent");
                 var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
                 _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "SpecificMarker"));
@@ -188,7 +188,7 @@ namespace TileStories.Editor.Tests
                 ComposedBlockView Preview() => (ComposedBlockView)_sheet.Stack.ViewOfBlock(StoryKey);
                 Assert.AreEqual(ElementOptions.MotionReveal, Preview().Motion.EffectOf(Preview().Root), "precondition: the story's preview rises in");
 
-                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallStreamingConfig));
+                var config = TestWall.Load();
                 _window = new PoiEditorWindowHost(config, "_showPoiCardContent");
                 var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
                 _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "SpecificMarker"));

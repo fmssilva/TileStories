@@ -49,7 +49,7 @@ namespace TileStories.Editor
         private const string OutlineTypesHelp =
             "Each row is one outline type a POI can be set to (a framework default suggestion: intact, partial damage, destroyed, unknown). A POI picks its row in Specific Marker > POI > Outline > Status level, and its ring draws that row's Outline Style (and, in Per outline type mode, its Color). Percentages are spaced evenly when a row is added or deleted.\n\nTo add your own line (e.g. a wavy or double ring): import a transparent PNG ring as a Sprite under this wall's MarkerAssets folder, then pick it in the Outline Style column the same way as a marker or badge symbol.";
         private const string OutlinePreviewHelp =
-            "Developer-only: Play Mode and development builds (release builds ignore it). When ticked, pressing Play FOCUSES the screen on a labelled grid of real markers: one 'No outline' cell, then one cell per row of the Outline Types table with its real colour, dash pattern and spin, in the wall's current Outline Color mode. The grid lives far away from the wall on its own camera and neutral background, so no wall or scenery can hide it; your real camera, tracking and markers are untouched. While Play runs, edits to this section redraw it at once.\n\nOnly ONE demo grid can be on screen at a time: ticking this unticks Effects > Test > 'Add effects demo grid' (the same switch as Hierarchy Levels > Test > 'Add Hierarchy demo grid').\n\nPlay reads the SAVED config: after ticking, press Save All to JSON and Copy to StreamingAssets, then Play. Off by default; untick it before a device build.";
+            "Developer-only: Play Mode and development builds (release builds ignore it). When ticked, pressing Play FOCUSES the screen on a labelled grid of real markers: one 'No outline' cell, then one cell per row of the Outline Types table with its real colour, dash pattern and spin, in the wall's current Outline Color mode. The grid lives far away from the wall on its own camera and neutral background, so no wall or scenery can hide it; your real camera, tracking and markers are untouched. While Play runs, edits to this section redraw it at once.\n\nOnly ONE demo grid can be on screen at a time: ticking this unticks Effects > Test > 'Add effects demo grid' (the same switch as Hierarchy Levels > Test > 'Add Hierarchy demo grid').\n\nPlay reads the SAVED config: after ticking, press Save All to JSON, then Play. Off by default; untick it before a device build.";
         private const string OutlinePreviewBaseHelp =
             "Which marker every grid cell copies: a plain grey circle (rings judged against a neutral disc), or one of this wall's POIs (its category colour, icon and badge; needed to judge Same hue as marker).";
 
@@ -96,7 +96,7 @@ namespace TileStories.Editor
 
         private static readonly string MarkerPlaymodeTestGuide =
             "SETUP\n" +
-            "- 'Save All to JSON' then 'Copy to StreamingAssets' (Play reads the copy), open your wall's scene, press Play, click into the Game view.\n" +
+            "- 'Save All to JSON' (Play reads the saved data), open your wall's scene, press Play, click into the Game view.\n" +
             "- Editor mock camera (Editor only): W/A/S/D = move, E = up, Q = down, RMB + mouse or arrow keys = look, Z/C = roll.\n" +
             "- LIVE: while Play runs, every field of this section, the Category table and each POI's Name, Category, Hierarchy Level and custom symbol show on the running markers at once. Nothing is saved by that; press Save All to JSON (then Copy) to keep them.\n\n" +
             "BACKGROUND SHAPE, ICON COLOR, ICON SIZE\n" +
@@ -114,7 +114,7 @@ namespace TileStories.Editor
             "SETUP (Android)\n" +
             "- USB: enable USB debugging, plug in, accept the prompt, 'adb devices' lists it.\n" +
             "- Wi-Fi: Developer options > Wireless debugging > Pair with code; 'adb pair <ip>:<pair-port>' + code, then 'adb connect <ip>:<port>'; or 'npx adb-qr-connect'.\n" +
-            "- 'Save All to JSON' + 'Copy to StreamingAssets', then Build Settings > Android > Build And Run. No mock camera on device.\n\n" +
+            "- 'Save All to JSON' (a build bakes it), then Build Settings > Android > Build And Run. No mock camera on device.\n\n" +
             "LOGS\n" +
             "- 'adb logcat -c', then 'adb logcat -s Unity > __logcat.txt' and read the file (no piping).\n" +
             "- Look for [WallSession] Ready N/N POIs and any marker_shape warning.\n\n" +
@@ -146,7 +146,7 @@ namespace TileStories.Editor
 
         private static readonly string BadgePlaymodeTestGuide =
             "SETUP\n" +
-            "- 'Save All to JSON' then 'Copy to StreamingAssets', open your wall's scene, press Play, click into the Game view. Editor mock camera: W/A/S/D move, E up, Q down, RMB + mouse look.\n" +
+            "- 'Save All to JSON', open your wall's scene, press Play, click into the Game view. Editor mock camera: W/A/S/D move, E up, Q down, RMB + mouse look.\n" +
             "- LIVE: while Play runs, Enable badge, Back shape, Corner, Size, the Badge table and each POI's Badge category apply to the running markers at once. Nothing is saved until Save All to JSON (then Copy).\n\n" +
             "ENABLE BADGE\n" +
             "- Untick while Play runs: all badges vanish except the '?' of unknown-status POIs.\n\n" +
@@ -159,7 +159,7 @@ namespace TileStories.Editor
 
         private static readonly string BadgeDeviceTestGuide =
             "SETUP (Android)\n" +
-            "- Same as the Marker device guide: USB or Wi-Fi debugging, 'Save All to JSON' + 'Copy to StreamingAssets', Build And Run.\n" +
+            "- Same as the Marker device guide: USB or Wi-Fi debugging, 'Save All to JSON' (a build bakes it), Build And Run.\n" +
             "- Logs: 'adb logcat -c', then 'adb logcat -s Unity > __logcat.txt'.\n\n" +
             "WHAT ONLY A DEVICE SHOWS\n" +
             "- Is the badge icon readable at your configured Size on your smallest marker held at arm's length? If not, raise Size or move the badge to the corner with the most free space.\n" +
@@ -188,8 +188,8 @@ namespace TileStories.Editor
 
         private static readonly string OutlinePlaymodeTestGuide =
             "SETUP\n" +
-            "- Fastest: tick 'Add outline demo grid' (above), Save All to JSON, Copy to StreamingAssets, Play: one 'No outline' cell and one cell per outline type, with real colours and spin. Untick it to see the wall again.\n" +
-            "- Real markers: 'Save All to JSON' then 'Copy to StreamingAssets', open your wall's scene, press Play, click into the Game view. Editor mock camera: W/A/S/D move, E up, Q down, RMB + mouse look.\n" +
+            "- Fastest: tick 'Add outline demo grid' (above), Save All to JSON, Play: one 'No outline' cell and one cell per outline type, with real colours and spin. Untick it to see the wall again.\n" +
+            "- Real markers: 'Save All to JSON', open your wall's scene, press Play, click into the Game view. Editor mock camera: W/A/S/D move, E up, Q down, RMB + mouse look.\n" +
             "- LIVE: while Play runs, every field of this section, the Outline Types table and each POI's status apply to the running markers and the grid at once. Nothing is saved until Save All to JSON (then Copy).\n\n" +
             "OUTLINE COLOR AND RING SIZE\n" +
             "- Switch Uniform color / Same hue as marker while watching two POIs of the same category at different status levels: Same hue keeps their category colour at every level; Uniform gives both the same ring colour.\n" +
@@ -206,7 +206,7 @@ namespace TileStories.Editor
 
         private static readonly string OutlineDeviceTestGuide =
             "SETUP (Android)\n" +
-            "- Same as the Marker device guide: USB or Wi-Fi debugging, 'Save All to JSON' + 'Copy to StreamingAssets', Build And Run.\n" +
+            "- Same as the Marker device guide: USB or Wi-Fi debugging, 'Save All to JSON' (a build bakes it), Build And Run.\n" +
             "- Untick 'Add outline demo grid' first: a development build would otherwise show the grid instead of the wall.\n" +
             "- Logs: 'adb logcat -c', then 'adb logcat -s Unity > __logcat.txt'; look for marker_outline_mode warnings.\n\n" +
             "WHAT ONLY A DEVICE SHOWS\n" +

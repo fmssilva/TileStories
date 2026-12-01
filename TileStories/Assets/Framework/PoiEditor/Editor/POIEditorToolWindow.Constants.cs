@@ -182,7 +182,7 @@ namespace TileStories.Editor
 
         private static readonly string OrientationPlaymodeTestGuide =
             "SETUP\n" +
-            "- 'Save All to JSON' then 'Copy to StreamingAssets' (Play reads the copy).\n" +
+            "- 'Save All to JSON' (Play reads the saved data).\n" +
             "- LIVE: once Play is running, change any Orientation value here (a level's Facing Override, or a POI's own Facing X / Y / Z) and the running markers and clusters follow at once, no restart. Nothing is saved by that: stop Play and your edits stay in this window; Save All to JSON (then Copy to StreamingAssets) only to keep them.\n" +
             "- Open your wall's scene, press Play, click into the Game view.\n" +
             "- Editor mock camera (Editor only, not Unity's):\n" +
@@ -214,7 +214,7 @@ namespace TileStories.Editor
             "- Wi-Fi: Developer options > Wireless debugging > Pair with code.\n" +
             "  - 'adb pair <ip>:<pair-port>' + code, then 'adb connect <ip>:<port>'.\n" +
             "  - Or 'npx adb-qr-connect' and scan the QR code.\n" +
-            "- 'Save All to JSON' + 'Copy to StreamingAssets', then Build Settings > Android > Build And Run.\n" +
+            "- 'Save All to JSON' (a build bakes it), then Build Settings > Android > Build And Run.\n" +
             "- No mock camera on device: you move and tilt the phone.\n\n" +
             "LOGS\n" +
             "- 'adb logcat -c', then 'adb logcat -s Unity > __logcat.txt' and read the file.\n" +
@@ -445,7 +445,7 @@ namespace TileStories.Editor
             "turns toward the visitor, so set all three carefully (e.g. glued flat to a wall).\n\n" +
             "Sync: the sliders, Unity's Rotate tool and the Inspector Transform all stay in sync, " +
             "in both directions. Angles live in memory until you click Save, which writes them to " +
-            "config.json.\n\n" +
+            "the wall's data files.\n\n" +
             "Preview warnings: with Scene-Mode Preview ON (Global Scene > Orientation) the Scene view " +
             "shows what the runtime would show, so a notice appears over the Scene view when an axis " +
             "you change is overridden: every axis in Always Facing Camera, only Y in Y Rotation Only, " +

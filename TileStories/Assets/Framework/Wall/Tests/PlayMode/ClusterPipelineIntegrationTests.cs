@@ -62,9 +62,9 @@ namespace TileStories.Tests
         {
             // --- real config load from shipped StreamingAssets ---
             WallConfigData config = null;
-            yield return WallConfigLoader.LoadFromStreamingAssets("LivingRoom/config.json",
+            yield return TestWall.LoadAsync(
                 c => config = c);
-            Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load for this integration test.");
+            Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load for this integration test.");
             _config = config;
 
             // --- real palette + hierarchy configuration from the wall's own taxonomy ---
@@ -90,7 +90,7 @@ namespace TileStories.Tests
             foreach (var (id, category) in LampFamily)
             {
                 var poi = _config.pois.FirstOrDefault(p => p.id == id);
-                Assert.IsNotNull(poi, $"Lamp family POI '{id}' must exist in LivingRoom/config.json.");
+                Assert.IsNotNull(poi, $"Lamp family POI '{id}' must exist in the LivingRoom's data.");
 
                 Assert.IsTrue(
                     POIPositionResolver.TryResolvePosition(poi, out var worldPos),

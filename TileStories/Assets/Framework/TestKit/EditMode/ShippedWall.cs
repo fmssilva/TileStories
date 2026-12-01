@@ -10,12 +10,10 @@ namespace TileStories.Editor.Tests
     // a test of the framework never measures that choice (_3.2 8.2). The PlayMode twin is SearchSceneFixture's pin (ShippedNavigation).
     internal static class ShippedWall
     {
-        public const string ConfigPath = TestPaths.WallConfig;
-
         // The shipped config, its navigation replaced by the framework default
         public static WallConfigData WithFrameworkNavigation()
         {
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(ConfigPath));
+            var config = TestWall.Load();
             config.card_settings.navigation = new CardNavigationSettings();
             return config;
         }

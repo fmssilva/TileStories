@@ -30,6 +30,11 @@ namespace TileStories.Editor
         // The package's path from the project folder
         public static string PackagePath => EditorPaths.AndroidBuilds + "/" + PackageName + ".apk";
 
+        // Gradle's own copy of the last package (Unity's Android build folder). Its incremental packager rewrites that .apk in place, so
+        // removed assets leave dead space: the first build without the room scan stayed 258 MB with 97 MB of entries. Both copies are
+        // deleted before each build, so every package is written fresh
+        public const string GradlePackageFolder = "Library/Bee/Android/Prj/IL2CPP/Gradle/launcher/build/outputs/apk";
+
         [MenuItem("TileStories/Build/Android Development Build")]
         private static void BuildFromMenu() => BuildAndroidDevelopment(crashReports: true);
 
@@ -62,6 +67,7 @@ namespace TileStories.Editor
             };
             Debug.Assert(options.scenes.Length > 0, "[DeviceBuild] no scene is ticked in Build Settings");
 
+            DeleteStalePackages(PackagePath, GradlePackageFolder);
             var clock = Stopwatch.StartNew();
             BuildReport report = BuildPipeline.BuildPlayer(options);
             clock.Stop();
@@ -72,6 +78,18 @@ namespace TileStories.Editor
             Debug.Log("[DeviceBuild] " + report.summary.result + " in " + clock.Elapsed.TotalMinutes.ToString("0.0") + " min, "
                 + BuildSizeReport.Mb(packageBytes) + " -> " + PackagePath);
             return report.summary.result;
+        }
+
+        // Delete each given package file or folder that exists (the last build's outputs); returns how many were there
+        public static int DeleteStalePackages(params string[] paths)
+        {
+            int deleted = 0;
+            foreach (string path in paths)
+            {
+                if (File.Exists(path)) { File.Delete(path); deleted++; }
+                else if (Directory.Exists(path)) { Directory.Delete(path, recursive: true); deleted++; }
+            }
+            return deleted;
         }
 
         // The app's name and bundle id, set once in Player Settings if they differ

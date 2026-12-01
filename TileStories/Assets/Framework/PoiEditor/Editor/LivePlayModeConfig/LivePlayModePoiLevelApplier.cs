@@ -12,6 +12,8 @@ namespace TileStories.Editor
     public class LivePlayModePoiLevelApplier : ILivePlayModeApplier
     {
         public string Name => "poi-level";
+        // The wall documents this domain reads (WallDataFileMap families; "dev" = the developer switches)
+        public System.Collections.Generic.IReadOnlyCollection<string> Families { get; } = new[] { "markers", "place" };
 
         // Only each POI's id=hierarchy_level_key pair
         public string Fingerprint(WallConfigData config)

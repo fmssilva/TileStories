@@ -18,11 +18,11 @@ namespace TileStories.Editor.Tests
     //   - a row id is never handed out twice in a block, even after the row holding it was deleted
     public class ElementDataRoundTripTests
     {
-        [TestCase(PaintingStory.ConfigPath)]
-        [TestCase(PaintingStory.StreamingConfigPath)]
+        [TestCase(PaintingStory.AuthoredCopy)]
+        [TestCase(PaintingStory.BakedCopy)]
         public void ShippedConfig_RoundTripsByteIdentical_EvenAfterReadingEveryBlockThroughTheElementAccessors(string path)
         {
-            string original = File.ReadAllText(path);
+            string original = PaintingStory.CopyText(path);
             var config = JsonUtility.FromJson<WallConfigData>(original);
             Assert.AreEqual(original, JsonUtility.ToJson(config, prettyPrint: true), path + ": the shipped file is what the classes write back");
 

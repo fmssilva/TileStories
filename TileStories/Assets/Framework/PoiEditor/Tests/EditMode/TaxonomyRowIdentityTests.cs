@@ -66,12 +66,11 @@ namespace TileStories.Editor.Tests
 
         // ---- a card's block keys: never handed out twice, even after the LAST block was deleted (_3.1 5.2) ----
 
-        private const string ShippedConfigPath = TestPaths.WallConfig;
 
         // The Painting of a fresh copy of the shipped config, and the highest N of its blocks' keys
         private static (POIData Painting, int Highest) ShippedPainting()
         {
-            var config = JsonUtility.FromJson<WallConfigData>(System.IO.File.ReadAllText(ShippedConfigPath));
+            var config = TestWall.Load();
             var painting = config.pois.Single(p => p.id == "painting");
             int highest = painting.card.blocks.Max(b => TaxonomyRowKeys.BlockNumber(b.key));
             Assert.Greater(highest, 1, "precondition: The Painting's card holds numbered blocks");
@@ -311,10 +310,9 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ShippedConfig_EveryTaxonomyRowHasAUniqueKeyAndAName_AndEveryPoiReferenceResolves()
         {
-            string json = System.IO.File.ReadAllText(TestPaths.WallConfig);
-            Assert.AreEqual(json, System.IO.File.ReadAllText(TestPaths.WallStreamingConfig),
-                "the StreamingAssets copy (what Play reads) must equal the authoring config");
-            var config = JsonUtility.FromJson<WallConfigData>(json);
+            var config = TestWall.Load();
+            Assert.AreEqual(JsonUtility.ToJson(BakedWall.AuthoredAsBaked()), JsonUtility.ToJson(BakedWall.Load()),
+                "the baked copy (what a device reads) must equal the authored data");
 
             void CheckTable<T>(string table, List<T> rows, System.Func<T, string> key, System.Func<T, string> name)
             {
@@ -535,13 +533,14 @@ namespace TileStories.Editor.Tests
         public void LoadConfig_OfAHandEditedFile_RepairsTheKeysBeforeTheUndoBaseline_AndMarksItUnsaved()
         {
             string dir = System.IO.Path.GetFullPath("Temp/__TaxonomyRowIdentityTests");
-            string path = System.IO.Path.Combine(dir, "config.json");
+            string path = System.IO.Path.Combine(dir, "Data");
             System.IO.Directory.CreateDirectory(dir);
-            System.IO.File.WriteAllText(path, JsonUtility.ToJson(HandEditedConfig(), true));
+            WallDataStore.WriteFolder(path, HandEditedConfig());
+            string onDisk = FolderText(path);
             var editor = ScriptableObject.CreateInstance<POIEditorToolWindow>();
             try
             {
-                typeof(POIEditorToolWindow).GetField("_configPath", Instance).SetValue(editor, path);
+                typeof(POIEditorToolWindow).GetField("_wallDataFolder", Instance).SetValue(editor, path);
                 LogAssert.Expect(LogType.Log, new System.Text.RegularExpressions.Regex(@"\[POIEditor\] gave 6 taxonomy row\(s\)"));
                 typeof(POIEditorToolWindow).GetMethod("LoadConfig", Instance).Invoke(editor, null);
 
@@ -558,9 +557,9 @@ namespace TileStories.Editor.Tests
                 }
                 Assert.IsTrue((bool)typeof(POIEditorToolWindow).GetField("_hasUnsavedChanges", Instance).GetValue(editor),
                     "the repair changed the config, so Save All to JSON is lit and writes it");
-                Assert.AreEqual(0, (int)typeof(POIEditorToolWindow).GetField("_configHistoryIndex", Instance).GetValue(editor),
+                Assert.AreEqual(0, editor.UndoStepsLeft,
                     "the repair is part of what was loaded, not an undo step (Ctrl+Z cannot bring a broken key back)");
-                StringAssert.Contains("\"\"", System.IO.File.ReadAllText(path), "loading never writes the file: the developer decides with Save");
+                Assert.AreEqual(onDisk, FolderText(path), "loading never writes the files: the developer decides with Save");
             }
             finally
             {
@@ -618,7 +617,7 @@ namespace TileStories.Editor.Tests
             config.badge_categories.AddRange(DefaultBadgeCategories.Create());
             config.outline_levels.AddRange(DefaultOutlineLevels.Create());
             _window = new PoiEditorWindowHost(config, "_showGlobalMarker");
-            _window.SetWindowField("_configPath", System.IO.Path.Combine(dir, "config.json"));
+            _window.SetWindowField("_wallDataFolder", System.IO.Path.Combine(dir, "Data"));
             yield return _window.WaitForRepaint();
 
             yield return _window.ReplaceText("Category label#1", " military");
@@ -639,10 +638,14 @@ namespace TileStories.Editor.Tests
                 StringAssert.Contains("Marker > Category Symbols, row 3", message);
                 StringAssert.Contains("has no Category label", message);
                 StringAssert.DoesNotContain("category_", message, "never the generated key");
-                Assert.IsTrue(System.IO.File.Exists(System.IO.Path.Combine(dir, "config.json")), "a warning never blocks the save");
+                Assert.IsTrue(System.IO.File.Exists(System.IO.Path.Combine(dir, "Data", "wall.json")), "a warning never blocks the save");
             }
             finally { System.IO.Directory.Delete(dir, true); }
         }
+
+        // Every wall data file of a folder, path and text (what "the files did not change" compares)
+        private static string FolderText(string folder) => string.Join("\n", System.IO.Directory.GetFiles(folder, "*.json", System.IO.SearchOption.AllDirectories)
+            .OrderBy(p => p, System.StringComparer.Ordinal).Select(p => p + "\n" + System.IO.File.ReadAllText(p)));
 
         // The first line two JSON texts differ on, so a failure says WHICH field drawing wrote
         private static string FirstDifference(string a, string b)

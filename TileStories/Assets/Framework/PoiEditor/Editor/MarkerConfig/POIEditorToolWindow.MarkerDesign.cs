@@ -88,7 +88,7 @@ namespace TileStories.Editor
                 e => _config.marker_shape != "none",
                 "+ Add category",
                 "Category label",
-                "Write more information about this category here: what it represents, when to use it, example POIs. Stored per row in config.json.",
+                "Write more information about this category here: what it represents, when to use it, example POIs. Stored per row in the wall's data.",
                 SymbolColumnHelp,
                 true,
                 e => e.search_keywords,
@@ -185,7 +185,7 @@ namespace TileStories.Editor
                 e => _config.badge_shape != "none",
                 "+ Add badge category",
                 "Badge label",
-                "Write more information about this badge here: what it represents, when to use it, example POIs. Stored per row in config.json.",
+                "Write more information about this badge here: what it represents, when to use it, example POIs. Stored per row in the wall's data.",
                 SymbolColumnHelp,
                 true,
                 e => e.search_keywords,
@@ -278,7 +278,7 @@ namespace TileStories.Editor
                 // Sized to match the per-row Details button's own width (26f) directly
                 // below it, same fix as the Marker Table's header (_5.1_Editor_Tab.md).
                 HelpInfoButton.Draw("Outline Notes",
-                    "Write more information about this outline type here: what it represents, when to use it, example POIs. Stored per row in config.json.", 26f);
+                    "Write more information about this outline type here: what it represents, when to use it, example POIs. Stored per row in the wall's data.", 26f);
 
                 GUILayout.Space(TableGapBetweenGroups);
 

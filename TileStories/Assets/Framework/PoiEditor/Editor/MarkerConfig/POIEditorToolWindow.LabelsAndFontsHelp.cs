@@ -61,7 +61,7 @@ namespace TileStories.Editor
 
         private static readonly string LabelsAndFontsPlaymodeTestGuide =
             "SETUP\n" +
-            "- 'Save All to JSON' then 'Copy to StreamingAssets' (Play reads the copy), open the wall's scene, press Play, click into the Game view.\n" +
+            "- 'Save All to JSON' (Play reads the saved data), open the wall's scene, press Play, click into the Game view.\n" +
             "- LIVE: while Play runs, edits to Gap / Font size / Font here reach every real marker at once, and a hierarchy level's Marker Label Style (its 'Aa' button) reaches that level's markers at once too -- drag the Marker Label Style window clear of the Game view to see both side by side.\n" +
             "- Tick 'Add Labels demo grid' below (in this section's Test foldout) to see one real marker per hierarchy level, labelled with the Base marker's name, on its own camera -- useful for tuning Gap/Font size/Font before you have placed a single real POI.\n\n" +
             "CHECK\n" +
@@ -71,7 +71,7 @@ namespace TileStories.Editor
             "SETUP (Android)\n" +
             "- USB: enable USB debugging, plug in, accept the prompt, 'adb devices' lists it.\n" +
             "- Wi-Fi: Developer options > Wireless debugging > Pair with code; 'adb pair <ip>:<pair-port>' + code, then 'adb connect <ip>:<port>'; or 'npx adb-qr-connect'.\n" +
-            "- Untick 'Add Labels demo grid' first if it was left on -- it is Editor and development builds only. 'Save All to JSON' + 'Copy to StreamingAssets', then Build Settings > Android > Build And Run.\n\n" +
+            "- Untick 'Add Labels demo grid' first if it was left on -- it is Editor and development builds only. 'Save All to JSON' (a build bakes it), then Build Settings > Android > Build And Run.\n\n" +
             "CHECK\n" +
             "- Labels read clearly at real device screen density and real viewing distance from the wall -- this is the one thing Scene/Playmode testing on a monitor cannot confirm.";
     }

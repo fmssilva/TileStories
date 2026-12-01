@@ -84,6 +84,13 @@ namespace TileStories.Editor
             return JsonTree.Canonical(doc);
         }
 
+        // A whole record's tree without its default values (the bake's compact copy: JsonUtility restores each dropped field on read)
+        internal static JsonObject WithoutDefaults(object record)
+        {
+            var type = record.GetType();
+            return (JsonObject)Drop(Normalise(JsonTree.Parse(JsonUtility.ToJson(record)), type), type, null, out _);
+        }
+
         // The shortest decimal that reads back to the same float32, positional, ".0" when integral (0 and -0 are "0.0")
         public static string FloatText(float value)
         {
@@ -156,7 +163,7 @@ namespace TileStories.Editor
             DefaultTrees.GetOrAdd(type, t => JsonTree.Parse(JsonUtility.ToJson(Activator.CreateInstance(t))));
 
         // The model type at a dotted path from root
-        private static Type PathType(Type root, string path)
+        internal static Type PathType(Type root, string path)
         {
             var type = root;
             foreach (string part in path.Split('.'))
@@ -165,14 +172,14 @@ namespace TileStories.Editor
         }
 
         // The field JsonUtility writes under name: public or [SerializeField], not static, not [NonSerialized]
-        private static FieldInfo SerializedField(Type type, string name)
+        internal static FieldInfo SerializedField(Type type, string name)
         {
             var field = type.GetField(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
             if (field == null || field.IsNotSerialized) return null;
             return field.IsPublic || field.IsDefined(typeof(SerializeField), true) ? field : null;
         }
 
-        private static Type ElementType(Type type)
+        internal static Type ElementType(Type type)
         {
             if (type.IsArray) return type.GetElementType();
             if (type.IsGenericType && typeof(IList).IsAssignableFrom(type)) return type.GetGenericArguments()[0];

@@ -74,7 +74,7 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(CardSectionSettings.TintDepthDefault, sections[1].Open.Style.TintDepth, "precondition: the shipped wall's 120");
                 Assert.IsTrue(sheet.Locate.IsShown, "precondition: the Locate Button on the shipped wall's card");
 
-                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallStreamingConfig));
+                var config = TestWall.Load();
                 _window = new PoiEditorWindowHost(config, "_showCardSections");
                 _window.SetWindowField("_showCardNavigation", true);
                 var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);

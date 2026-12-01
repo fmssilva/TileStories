@@ -106,7 +106,7 @@ namespace TileStories.Editor
             bool inSync = IsRigInSyncWithConfig(out int outOfSyncCount);
             bool proceed = inSync || EditorDecision.Ask(
                 "Uncaptured or unsynced positions",
-                $"{outOfSyncCount} marker(s) in the rig don't match config.json (never captured, or moved since the last capture). Clearing now will lose that placement work. Clear anyway?",
+                $"{outOfSyncCount} marker(s) in the rig don't match the saved data (never captured, or moved since the last capture). Clearing now will lose that placement work. Clear anyway?",
                 "Clear anyway") == DecisionAnswer.Confirm;
 
             if (!proceed)
@@ -145,7 +145,7 @@ namespace TileStories.Editor
             return rig != null ? rig.childCount : 0;
         }
 
-        // "Load & Populate Rig": reload config.json and rebuild the rig from it. The reload replaces
+        // "Load & Populate Rig": reload the wall's data and rebuild the rig from it. The reload replaces
         // the in-memory config AND every rig marker, so when that would lose work (markers moved
         // since the last save, unsaved config edits) ONE question lists what, and every button does
         // exactly what it says: Save & Reload keeps the work (saved first), Discard & Reload drops
@@ -172,13 +172,13 @@ namespace TileStories.Editor
         // Pure: the Load & Populate question, listing exactly what a reload would drop
         internal static DecisionRequest BuildReloadQuestion(int movedCount, bool hasUnsavedEdits)
         {
-            var lines = new List<string> { "Reloading replaces the config and every rig marker with what config.json holds. It would drop:" };
+            var lines = new List<string> { "Reloading replaces the config and every rig marker with what the saved data holds. It would drop:" };
             if (movedCount > 0) lines.Add($"- {movedCount} rig marker(s) moved since the last save");
             if (hasUnsavedEdits) lines.Add("- unsaved config edits");
             lines.Add("Save & Reload saves them first, so the reload keeps them. Discard & Reload drops them.");
             return new DecisionRequest
             {
-                Title = "Reload config.json?",
+                Title = "Reload the wall's data?",
                 Message = string.Join("\n", lines),
                 ConfirmLabel = "Save & Reload",
                 AlternativeLabel = "Discard & Reload",
@@ -187,9 +187,9 @@ namespace TileStories.Editor
 
         private void PopulateRig()
         {
-            if (!File.Exists(_configPath))
+            if (!Directory.Exists(_wallDataFolder))
             {
-                Debug.LogError($"[POIEditor] Source config not found at {_configPath}");
+                Debug.LogError($"[POIEditor] Wall data folder not found at {_wallDataFolder}");
                 return;
             }
 

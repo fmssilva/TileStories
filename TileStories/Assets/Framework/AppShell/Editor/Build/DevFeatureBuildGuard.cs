@@ -22,49 +22,49 @@ namespace TileStories.Editor
             new DevSwitch
             {
                 Name = "Add effects demo grid",
-                HowToDisable = "POI Editor > Global Scene > Effects > Test > untick 'Add effects demo grid', then Save All to JSON and Copy to StreamingAssets",
+                HowToDisable = "POI Editor > Global Scene > Effects > Test > untick 'Add effects demo grid', then Save All to JSON",
                 ActiveInReleaseBuild = false,
                 IsOn = c => c.effect_defaults != null && c.effect_defaults.preview != null && c.effect_defaults.preview.enabled,
             },
             new DevSwitch
             {
                 Name = "Add outline demo grid",
-                HowToDisable = "POI Editor > Global Scene > Outline > Test > untick 'Add outline demo grid', then Save All to JSON and Copy to StreamingAssets",
+                HowToDisable = "POI Editor > Global Scene > Outline > Test > untick 'Add outline demo grid', then Save All to JSON",
                 ActiveInReleaseBuild = false,
                 IsOn = c => c.outline_preview != null && c.outline_preview.enabled,
             },
             new DevSwitch
             {
                 Name = "Add LOD demo field",
-                HowToDisable = "POI Editor > Global Scene > LOD > Test > untick 'Add LOD demo field', then Save All to JSON and Copy to StreamingAssets",
+                HowToDisable = "POI Editor > Global Scene > LOD > Test > untick 'Add LOD demo field', then Save All to JSON",
                 ActiveInReleaseBuild = false,
                 IsOn = c => c.demo_field != null && c.demo_field.enabled,
             },
             new DevSwitch
             {
                 Name = "Add displacement demo",
-                HowToDisable = "POI Editor > Global Scene > Displacement > Test > untick 'Add displacement demo', then Save All to JSON and Copy to StreamingAssets",
+                HowToDisable = "POI Editor > Global Scene > Displacement > Test > untick 'Add displacement demo', then Save All to JSON",
                 ActiveInReleaseBuild = false,
                 IsOn = c => c.displacement_demo != null && c.displacement_demo.enabled,
             },
             new DevSwitch
             {
                 Name = "Add search demo",
-                HowToDisable = "POI Editor > Global Scene > Select, Filter & Search > Test > untick 'Add search demo', then Save All to JSON and Copy to StreamingAssets",
+                HowToDisable = "POI Editor > Global Scene > Select, Filter & Search > Test > untick 'Add search demo', then Save All to JSON",
                 ActiveInReleaseBuild = false,
                 IsOn = c => c.search_demo != null && c.search_demo.enabled,
             },
             new DevSwitch
             {
                 Name = "Show demo card",
-                HowToDisable = "POI Editor > Detail Card > Card Container > Test > untick 'Show demo card', then Save All to JSON and Copy to StreamingAssets",
+                HowToDisable = "POI Editor > Detail Card > Card Container > Test > untick 'Show demo card', then Save All to JSON",
                 ActiveInReleaseBuild = false,
                 IsOn = c => c.card_settings != null && c.card_settings.demo_card != null && c.card_settings.demo_card.enabled,
             },
             new DevSwitch
             {
                 Name = "Preview Language",
-                HowToDisable = "POI Editor > Detail Card > Card Container > Test > set 'Preview Language' back to the first language, then Save All to JSON and Copy to StreamingAssets",
+                HowToDisable = "POI Editor > Detail Card > Card Container > Test > set 'Preview Language' back to the first language, then Save All to JSON",
                 ActiveInReleaseBuild = false,
                 IsOn = c => c.card_settings != null && !string.IsNullOrEmpty(c.card_settings.preview_language),
             },

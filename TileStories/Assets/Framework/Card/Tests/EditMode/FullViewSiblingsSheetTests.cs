@@ -26,7 +26,7 @@ namespace TileStories.Editor.Tests
         private const string FrameworkStringsPath = FrameworkPaths.CardStrings;
         private const string Lamp = "lamp";
 
-        private static WallConfigData Shipped() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+        private static WallConfigData Shipped() => TestWall.Load();
 
         private static PoiCardSheetView Sheet() => new(new VisualElement(), BlockRegistry.Shared, Array.Empty<StyleSheet>());
 

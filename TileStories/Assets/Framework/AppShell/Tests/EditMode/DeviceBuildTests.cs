@@ -98,6 +98,27 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("No key stored.", panel.Status.text);
         }
 
+        // Check a build starts from no package: the last .apk and Gradle's in-place copy are deleted, so no dead space is carried over
+        [Test]
+        public void StalePackages_TheLastApkAndGradlesCopy_AreDeletedBeforeABuild()
+        {
+            string root = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "ts_stale_" + System.Guid.NewGuid().ToString("N"));
+            string apk = System.IO.Path.Combine(root, "TileStories-dev.apk");
+            string gradle = System.IO.Path.Combine(root, "outputs", "apk");
+            System.IO.Directory.CreateDirectory(System.IO.Path.Combine(gradle, "debug"));
+            System.IO.File.WriteAllText(apk, "old");
+            System.IO.File.WriteAllText(System.IO.Path.Combine(gradle, "debug", "launcher-debug.apk"), "old");
+            try
+            {
+                Assert.AreEqual(2, DeviceBuild.DeleteStalePackages(apk, gradle));
+                Assert.IsFalse(System.IO.File.Exists(apk));
+                Assert.IsFalse(System.IO.Directory.Exists(gradle));
+                Assert.AreEqual(0, DeviceBuild.DeleteStalePackages(apk, gradle), "a first build has nothing to delete");
+                StringAssert.EndsWith("/launcher/build/outputs/apk", DeviceBuild.GradlePackageFolder);
+            }
+            finally { if (System.IO.Directory.Exists(root)) System.IO.Directory.Delete(root, true); }
+        }
+
         [Test]
         public void DeviceSecrets_InTheEditor_AreAMemoryStore_NothingWrittenToDisk()
         {

@@ -16,7 +16,6 @@ namespace TileStories.Editor.Tests
     public class AudioMediaTests
     {
         private const string Root = "LivingRoom/CardMedia";
-        private const string ConfigPath = TestPaths.WallConfig;
 
         [Test]
         public void MediaPathRule_AudioTakesMp3WavOgg_CaptionsTakeVtt_EachRefusesTheOthers()
@@ -128,7 +127,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheShippedAudioBlocks_NameFilesThatExist_AndNoneIsSkipped_TheTwoLampChipsAndPlayerAreOneAudio()
         {
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(ConfigPath));
+            var config = TestWall.Load();
             var settings = config.card_settings;
             var source = new ResourcesMediaSource(settings.media_resources_path);
             int total = 0;

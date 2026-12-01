@@ -16,8 +16,7 @@ namespace TileStories.Editor.Tests
     {
         private static WallConfigData ShippedConfig()
         {
-            var path = TestPaths.WallStreamingConfig;
-            var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(path));
+            var config = TestWall.Load();
             Assert.IsNotNull(config, "The shipped LivingRoom config must load.");
             return config;
         }
@@ -33,7 +32,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1, messages.Count);
             StringAssert.Contains("Add effects demo grid", messages[0]);
             StringAssert.Contains("untick", messages[0]);
-            StringAssert.Contains("Copy to StreamingAssets", messages[0]);
+            StringAssert.Contains("Save All to JSON", messages[0]);
         }
 
         [Test]
@@ -84,7 +83,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1, messages.Count);
             StringAssert.Contains("Add outline demo grid", messages[0]);
             StringAssert.Contains("untick", messages[0]);
-            StringAssert.Contains("Copy to StreamingAssets", messages[0]);
+            StringAssert.Contains("Save All to JSON", messages[0]);
         }
 
         [Test]
@@ -157,7 +156,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1, messages.Count);
             StringAssert.Contains("Show demo card", messages[0]);
             StringAssert.Contains("Detail Card > Card Container > Test", messages[0], "it says where to turn it off");
-            StringAssert.Contains("Copy to StreamingAssets", messages[0]);
+            StringAssert.Contains("Save All to JSON", messages[0]);
             Assert.IsEmpty(DevFeatureBuildGuard.ActiveMessages(config, developmentBuild: false), "release builds ignore the demo card");
             // - a wall saved before the demo card existed has no such block: never a crash, never a report
             config.card_settings.demo_card = null;

@@ -259,6 +259,6 @@ namespace TileStories.Editor.Tests
         }
 
         // Every Ctrl+Z the window can still take (its history index), read without pressing anything
-        public int UndoStepsLeft => (int)typeof(POIEditorToolWindow).GetField("_configHistoryIndex", Instance).GetValue(Editor);
+        public int UndoStepsLeft => Editor.UndoStepsLeft;
     }
 }

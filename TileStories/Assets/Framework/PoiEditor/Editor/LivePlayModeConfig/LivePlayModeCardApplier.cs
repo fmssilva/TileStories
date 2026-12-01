@@ -13,6 +13,8 @@ namespace TileStories.Editor
     public class LivePlayModeCardApplier : ILivePlayModeApplier
     {
         public string Name => "detail card";
+        // The wall documents this domain reads (WallDataFileMap families; "dev" = the developer switches)
+        public System.Collections.Generic.IReadOnlyCollection<string> Families { get; } = new[] { "card", "card-library", "terms", "words", "wall", "place", "dev" };
 
         public string Fingerprint(WallConfigData config)
         {

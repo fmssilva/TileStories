@@ -41,8 +41,8 @@ namespace TileStories.Tests
         public IEnumerator SetUp()
         {
             WallConfigData config = null;
-            yield return WallConfigLoader.LoadFromStreamingAssets("LivingRoom/config.json", c => config = c);
-            Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load for this integration test.");
+            yield return TestWall.LoadAsync( c => config = c);
+            Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load for this integration test.");
             _config = config;
             // The developer's own dev-tool switch ("Add effects demo grid") in the shipped config must never
             // change what an orientation test spawns (it adds a second camera on this test's render texture).

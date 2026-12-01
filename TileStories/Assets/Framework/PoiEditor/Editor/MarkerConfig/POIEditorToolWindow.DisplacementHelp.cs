@@ -171,7 +171,7 @@ namespace TileStories.Editor
             "SETUP\n" +
             "- Connect the phone by USB, or by Wi-Fi: adb pair <ip>:<port> with the pairing code, then adb connect " +
             "<ip>:<port> (or npx adb-qr-connect).\n" +
-            "- Save All to JSON, then Copy to StreamingAssets (the build reads that copy).\n" +
+            "- Save All to JSON (a build bakes the saved data).\n" +
             "- File > Build Settings > Build And Run. There is no mock camera on the device: walk with the phone.\n" +
             "- Logs: adb logcat -c, then adb logcat -s Unity > __logcat.txt, and read the file.\n\n" +
             "WHAT ONLY A DEVICE SHOWS\n" +

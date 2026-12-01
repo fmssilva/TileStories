@@ -158,7 +158,7 @@ namespace TileStories.Editor
             "Developer-only. Opens one point's card by itself in Play Mode, at the stop you pick, so a card can be checked without tapping a " +
             "marker: it opens when Play starts, and again whenever you change Demo Point or Demo Stop while Play runs. Off by default. It works " +
             "in the Editor and in development builds only; a release build ignores it. Before a build you want to see normally: untick it, " +
-            "then Save All to JSON and Copy to StreamingAssets.";
+            "then Save All to JSON.";
 
         private const string CardDemoPoiHelp =
             "The point whose card the demo opens, named as the POI list names it. Empty: the demo opens nothing.";
@@ -177,7 +177,7 @@ namespace TileStories.Editor
 
         private const string CardPlaymodeTestGuide =
             "SETUP\n" +
-            "- Save All to JSON, then Copy to StreamingAssets (Play reads that copy).\n" +
+            "- Save All to JSON (Play reads the saved data).\n" +
             "- Open the wall scene, press Play. Card edits are live: change a text, add a block or pick another variant here and the open " +
             "card changes in place, keeping its height and its scroll. Ctrl+Z here brings the old card back.\n\n" +
             "DEMO CARD\n" +
@@ -257,7 +257,7 @@ namespace TileStories.Editor
         private const string CardDeviceTestGuide =
             "SETUP\n" +
             "- USB or Wi-Fi: adb pair <ip>:<port> + code, then adb connect (or npx adb-qr-connect).\n" +
-            "- Save All to JSON, Copy to StreamingAssets, Build And Run.\n" +
+            "- Save All to JSON, Build And Run.\n" +
             "- Logs: adb logcat -c, then adb logcat -s Unity > __logcat.txt, and read the file.\n\n" +
             "CARD CONTAINER\n" +
             "- Swipe the card up and down with a real finger: it follows the finger, a quick flick goes one stop further.\n" +
@@ -278,7 +278,7 @@ namespace TileStories.Editor
 
         private const string BlockLibraryPlaymodeTestGuide =
             "SETUP\n" +
-            "- Save All to JSON, then Copy to StreamingAssets; open the wall scene, press Play.\n\n" +
+            "- Save All to JSON; open the wall scene, press Play.\n\n" +
             "BLOCK LIBRARY\n" +
             "- Untick Enabled for a kind a point uses (Specific Marker > Card Content): that block is gone from every card.\n" +
             "- Pick another Default Variant: every block of that kind set to Block Library default takes it.\n" +
@@ -304,7 +304,7 @@ namespace TileStories.Editor
 
         private const string CardTextsPlaymodeTestGuide =
             "SETUP\n" +
-            "- Save All to JSON, then Copy to StreamingAssets; open the wall scene, press Play. Card Texts edits are live: the open card " +
+            "- Save All to JSON; open the wall scene, press Play. Card Texts edits are live: the open card " +
             "changes as you type.\n\n" +
             "CARD TEXTS\n" +
             "- Type your own wording for Close in the first language; tap a marker; point at the round close button: its " +
@@ -330,7 +330,7 @@ namespace TileStories.Editor
         private const string CardGlossaryPlaymodeTestGuide =
             "SETUP\n" +
             "- Add a term here, write [[the term]] in a Rich Text block of a point (Specific Marker > Card Content).\n" +
-            "- Save All to JSON, then Copy to StreamingAssets; open the wall scene, press Play.\n\n" +
+            "- Save All to JSON; open the wall scene, press Play.\n\n" +
             "GLOSSARY\n" +
             "- Tap the point's marker, drag the card up to full: the word is underlined.\n" +
             "- Tap the word: its definition opens under the paragraph. Tap the word again (or the definition): it closes.\n" +
@@ -338,7 +338,7 @@ namespace TileStories.Editor
 
         private const string CardGlossaryDeviceTestGuide =
             "SETUP\n" +
-            "- Save All to JSON, Copy to StreamingAssets, Build And Run.\n\n" +
+            "- Save All to JSON, Build And Run.\n\n" +
             "GLOSSARY\n" +
             "- Tap a linked word with a real finger: the definition opens; a slow drag across the text scrolls the card instead.";
 
@@ -369,13 +369,13 @@ namespace TileStories.Editor
             "the Framework's, each row a preview and its key.\n" +
             "- Pick a row: the field shows the key under it ('Default: <key>') and previews the picked asset. 'Clear default' " +
             "removes it.\n" +
-            "- Save All to JSON, Copy to StreamingAssets, open the wall scene, press Play: the block shows the picked default.\n" +
+            "- Save All to JSON, open the wall scene, press Play: the block shows the picked default.\n" +
             "- Rename or remove the entry in the library asset (or type an unknown key by hand in the saved config) and reopen " +
             "the row: a warning names the missing key.";
 
         private const string CardDefaultMediaDeviceTestGuide =
             "SETUP\n" +
-            "- Save All to JSON, Copy to StreamingAssets, Build And Run.\n\n" +
+            "- Save All to JSON, Build And Run.\n\n" +
             "DEFAULT MEDIA\n" +
             "- Open a point whose card uses a default picture, audio clip or video: it shows exactly as it did in Play Mode.";
 

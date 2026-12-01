@@ -68,7 +68,7 @@ namespace TileStories.Editor
 
         private const string CardComponentsPlaymodeTestGuide =
             "SETUP\n" +
-            "- Save All to JSON, then Copy to StreamingAssets; open the wall scene, press Play.\n" +
+            "- Save All to JSON; open the wall scene, press Play.\n" +
             "- Tap a point that has several blocks of one section, drag its card up to full, and tap a block's preview or its open button.\n\n" +
             "OPEN ROW\n" +
             "- At half, the preview of a block that opens a page ends with its Open Row (words, minutes, a chevron).\n" +
@@ -81,7 +81,7 @@ namespace TileStories.Editor
 
         private const string CardComponentsDeviceTestGuide =
             "SETUP\n" +
-            "- Save All to JSON, Copy to StreamingAssets, Build And Run.\n\n" +
+            "- Save All to JSON, Build And Run.\n\n" +
             "PAGE CHROME\n" +
             "- Open a block's page with a real finger: the Back arrow is easy to hit with a thumb, the breadcrumb stays on one line with a long point name, and a full-width picture reaches both edges of the screen.";
     }

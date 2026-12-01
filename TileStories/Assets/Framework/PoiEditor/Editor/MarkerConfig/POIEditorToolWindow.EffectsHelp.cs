@@ -56,7 +56,7 @@ namespace TileStories.Editor
             "Switched off: not offered in the Hierarchy Levels table. Its settings are kept and still saved.";
 
         private const string EffectPreviewHelp =
-            "Play Mode and development builds only (release builds ignore it). When ticked, pressing Play FOCUSES the screen on a labelled grid of real markers: one per effect, plus one per hierarchy level with its real size, effects and reveal timing. The grid lives far away from the wall and is drawn by its own camera on a neutral background, so no wall or scenery can hide it, and your real camera, tracking and markers are untouched. Untick it to see the wall again.\n\nOnly ONE demo grid can be on screen at a time: ticking this automatically unticks Outline > Test > 'Add outline demo grid' if it was on (the two grid cameras would otherwise draw on top of each other).\n\nPlay reads the SAVED config: after ticking, press Save All to JSON and Copy to StreamingAssets, then Play. Off by default.";
+            "Play Mode and development builds only (release builds ignore it). When ticked, pressing Play FOCUSES the screen on a labelled grid of real markers: one per effect, plus one per hierarchy level with its real size, effects and reveal timing. The grid lives far away from the wall and is drawn by its own camera on a neutral background, so no wall or scenery can hide it, and your real camera, tracking and markers are untouched. Untick it to see the wall again.\n\nOnly ONE demo grid can be on screen at a time: ticking this automatically unticks Outline > Test > 'Add outline demo grid' if it was on (the two grid cameras would otherwise draw on top of each other).\n\nPlay reads the SAVED config: after ticking, press Save All to JSON, then Play. Off by default.";
         private const string EffectPreviewBaseHelp =
             "Which marker the preview cells copy: a plain grey circle, or any POI of this wall (its category colour, icon, status and badge). Use a real POI to check that effect tints stay visible against its colour.";
 
@@ -86,9 +86,9 @@ namespace TileStories.Editor
 
         private static readonly string EffectsPlaymodeTestGuide =
             "SETUP\n" +
-            "- Fastest: tick 'Add effects demo grid' (Test, above), Save All to JSON, Copy to StreamingAssets, then Play. The screen shows a labelled grid of markers on a neutral background, effect cells labelled with their effect name, level cells with the Base marker's own name; the wall cannot hide it. The real markers are hidden while it is on. Untick it when done.\n" +
+            "- Fastest: tick 'Add effects demo grid' (Test, above), Save All to JSON, then Play. The screen shows a labelled grid of markers on a neutral background, effect cells labelled with their effect name, level cells with the Base marker's own name; the wall cannot hide it. The real markers are hidden while it is on. Untick it when done.\n" +
             "- LIVE: once Play is running, change any value on this Effects page (or a level's Ripple / Halo / Pulse column) and the running markers and the grid update at once. Nothing is saved by that: stop Play and your edits stay in this window; press Save All to JSON (then Copy to StreamingAssets) only when you want to keep them.\n" +
-            "- Real markers instead: 'Save All to JSON' then 'Copy to StreamingAssets' (Play reads the copy), open your wall's scene, press Play, click into the Game view.\n" +
+            "- Real markers instead: 'Save All to JSON' (Play reads the saved data), open your wall's scene, press Play, click into the Game view.\n" +
             "- Editor mock camera (Editor only): W/A/S/D = move, E = up, Q = down, RMB + mouse or arrow keys = look.\n\n" +
             "MASTER SWITCH\n" +
             "- 'Enable effects' ON: the preview cells pulse, ripple and glow.\n" +
@@ -117,7 +117,7 @@ namespace TileStories.Editor
             "  - 'adb pair <ip>:<pair-port>' + code, then 'adb connect <ip>:<port>'.\n" +
             "  - Or 'npx adb-qr-connect' and scan the QR code.\n" +
             "- Tick 'Add effects demo grid' to get the grid in a DEVELOPMENT build (Build Settings > Development Build). Release builds ignore it.\n" +
-            "- 'Save All to JSON' + 'Copy to StreamingAssets', then Build Settings > Android > Build And Run.\n\n" +
+            "- 'Save All to JSON' (a build bakes it), then Build Settings > Android > Build And Run.\n\n" +
             "LOGS\n" +
             "- 'adb logcat -c', then 'adb logcat -s Unity > __logcat.txt' and read the file.\n" +
             "- Look for [Config] loaded N hierarchy levels and any Exception / Error.\n\n" +

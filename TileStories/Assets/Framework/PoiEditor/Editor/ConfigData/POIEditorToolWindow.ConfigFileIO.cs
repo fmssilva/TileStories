@@ -21,6 +21,8 @@ namespace TileStories.Editor
             SaveConfig();
         }
 
+        // Save the wall's documents: only the files whose canonical text changed are written (WallDataStore), a removed place's file
+        // goes, and the developer switches go to Editor state (DevSwitchStore), never into a file
         private void SaveConfig()
         {
             if (_config == null)
@@ -29,29 +31,44 @@ namespace TileStories.Editor
                 return;
             }
 
-            string json = JsonUtility.ToJson(_config, prettyPrint: true);
-            File.WriteAllText(_configPath, json);
+            WallDataSaveResult result;
+            AssetDatabase.StartAssetEditing();
+            try { result = WallDataStore.Save(_wallDataFolder, _config, _savedTexts, out var switches); if (result.Refusal == null) DevSwitchStore.Save(WallNameOf(_wallDataFolder), switches); }
+            finally { AssetDatabase.StopAssetEditing(); }
+            if (result.Refusal != null)
+            {
+                EditorNotice.Queue("Nothing was saved", result.Refusal + " Give every place its own id made of lower-case letters, digits and _.");
+                return;
+            }
             AssetDatabase.Refresh();
             _hasUnsavedChanges = false;
-            Debug.Log($"[POIEditor] Saved config to {_configPath}");
+            Debug.Log($"[POIEditor] Saved {result.Written.Count} file(s), removed {result.Deleted.Count}, in {_wallDataFolder}");
         }
 
+        // The wall's folder (Apps/<Wall>) from its data folder
+        private static string WallFolderOf(string dataFolder)
+        {
+            string folder = Path.GetDirectoryName((dataFolder ?? "").TrimEnd('/', '\\'))?.Replace("\\", "/");
+            return string.IsNullOrWhiteSpace(folder) || !folder.StartsWith("Assets/", System.StringComparison.OrdinalIgnoreCase) ? EditorPaths.DefaultWallFolder : folder;
+        }
+
+        // The wall's name (its folder's name, "LivingRoom"): the key of its Editor state
+        private static string WallNameOf(string dataFolder) => Path.GetFileName(Path.GetDirectoryName((dataFolder ?? "").TrimEnd('/', '\\')) ?? "");
+
+        // Load the wall's documents (WallDataStore: headers checked, older files migrated, a newer file refuses the load), with its
+        // developer switches from Editor state, then today's repairs
         private void LoadConfig()
         {
-            if (!File.Exists(_configPath))
+            var load = WallDataStore.LoadAuthoring(_wallDataFolder, DevSwitchStore.Load(WallNameOf(_wallDataFolder)));
+            if (load.Refused.Count > 0 || load.Config == null)
             {
-                Debug.LogError($"[POIEditor] Config not found at {_configPath}");
+                Debug.LogError("[POIEditor] The wall's data was not loaded: " + string.Join(" ", load.Refused));
+                EditorNotice.Queue("The wall's data was not loaded", string.Join("\n", load.Refused));
                 return;
             }
-
-            string json = File.ReadAllText(_configPath);
-            _config = JsonUtility.FromJson<WallConfigData>(json);
-
-            if (_config == null)
-            {
-                Debug.LogError("[POIEditor] Failed to parse config.");
-                return;
-            }
+            _config = load.Config;
+            _savedTexts = load.SavedTexts;
+            foreach (string notice in load.Notices) Debug.Log("[POIEditor] " + notice);
 
             if (_config.category_styles == null) _config.category_styles = new List<CategoryStyleEntry>();
             if (_config.badge_categories == null) _config.badge_categories = new List<BadgeCategoryEntry>();
@@ -97,13 +114,13 @@ namespace TileStories.Editor
             TryResolveWallIconLibraryFromConfig();
             TryResolveWallFontLibraryFromConfig();
             InitializeConfigHistory();
-            _hasUnsavedChanges = repairedKeys + filledPriorities > 0;
+            _hasUnsavedChanges = repairedKeys + filledPriorities + load.Migrated.Count > 0;
 
             // Non-blocking validation: warn after load if any POI's
             // hierarchy_level_key does not resolve to a hierarchy_levels entry.
             ValidateAndAlert("after load");
 
-            Debug.Log($"[POIEditor] Loaded {_config.pois.Count} POIs from {_configPath}");
+            Debug.Log($"[POIEditor] Loaded {_config.pois.Count} POIs from {_wallDataFolder}");
             Repaint();
         }
 
@@ -126,23 +143,6 @@ namespace TileStories.Editor
                 keyedRow++;
             }
             return filled;
-        }
-
-        private void CopyToStreamingAssets()
-        {
-            if (!File.Exists(_configPath))
-            {
-                Debug.LogError("[POIEditor] Source config not found.");
-                return;
-            }
-
-            string dir = Path.GetDirectoryName(_streamingConfigPath);
-            if (!Directory.Exists(dir))
-                Directory.CreateDirectory(dir);
-
-                                    File.Copy(_configPath, _streamingConfigPath, overwrite: true);
-            AssetDatabase.Refresh();
-            Debug.Log($"[POIEditor] Copied to StreamingAssets: {_streamingConfigPath}");
         }
     }
 }

@@ -72,7 +72,7 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(CardOptions.LocatePinLabel, fab.Style, "precondition: the default Pin + Label");
                 Assert.IsTrue(fab.Moving, "precondition: Float on, its motion running");
 
-                var config = JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallStreamingConfig));
+                var config = TestWall.Load();
                 _window = new PoiEditorWindowHost(config, "_showCardLocate");
                 var tabField = typeof(POIEditorToolWindow).GetField("_selectedTab", Instance);
                 _window.SetWindowField("_selectedTab", Enum.Parse(tabField.FieldType, "DetailCard"));

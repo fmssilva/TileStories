@@ -32,7 +32,7 @@ namespace TileStories.Editor.Tests
         public void TearDown() => _window?.Close();
 
         private static WallConfigData ShippedConfig() =>
-            JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallStreamingConfig));
+            TestWall.Load();
 
         // ---------------- the fingerprint ----------------
 

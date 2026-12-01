@@ -50,7 +50,7 @@ namespace TileStories.Tests
         public IEnumerator SetUp()
         {
             WallConfigData config = null;
-            yield return WallConfigLoader.LoadFromStreamingAssets("LivingRoom/config.json", c => config = c);
+            yield return TestWall.LoadAsync( c => config = c);
             Assert.IsNotNull(config, "LivingRoom config must load.");
             _config = config;
             _config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();   // framework defaults

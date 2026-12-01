@@ -20,7 +20,7 @@ namespace TileStories.Editor.Tests
     {
         private const string FrameworkStringsPath = FrameworkPaths.CardStrings;
 
-        private static WallConfigData Shipped() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+        private static WallConfigData Shipped() => TestWall.Load();
 
         // Every sheet a test opened: closed in TearDown, so a page turned onto a gyro panorama gives the device's sensor back (its count is
         // static and the Panorama tests that run after read it)

@@ -122,7 +122,7 @@ namespace TileStories.Editor
                         "PRIORITY: sort key for draw order and count-cap survival (lower number = higher priority). " +
                         "A whole number of 1 or more (any range you like, e.g. 10 to 100); " +
                         "values below 1 are raised to 1. A new POI starts on the level with the smallest number. Duplicate values are legal and meaningful (a tie), not an error.\n\n" +
-                        "DETAILS (...): your own free-text notes about this level, saved into config.json.", DetailsW);
+                        "DETAILS (...): your own free-text notes about this level, saved into the wall's data.", DetailsW);
 
                     GUILayout.Space(TableGapBetweenGroups);
 

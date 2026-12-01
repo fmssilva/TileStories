@@ -10,6 +10,7 @@ using UnityEditor;
 using UnityEditor.Build;
 using UnityEngine;
 using TileStories.Data;
+using TileStories.Wall;
 
 namespace TileStories.Tests
 {
@@ -159,10 +160,11 @@ namespace TileStories.Tests
         private void Call(string method, params object[] args) =>
             typeof(POIEditorToolWindow).GetMethod(method, Instance).Invoke(_window, args);
 
-        // Two POIs saved at x = 1 and x = 2 in a real config.json under Temp/; the window reads,
+        // Two POIs saved at x = 1 and x = 2 in a real data folder under Temp/; the window reads,
         // saves and copies ONLY these files (its paths point at them).
-        private string SourcePath => Path.Combine(TempDir, "config.json");
-        private string StreamingPath => Path.Combine(TempDir, "streaming", "config.json");
+        // - the wall's data folder, and where a build bakes it (the old StreamingAssets copy is the bake's now)
+        private string SourcePath => Path.Combine(TempDir, "Data");
+        private string StreamingPath => Path.Combine(TempDir, "streaming");
 
         private POIEditorToolWindow WindowOnTempFiles()
         {
@@ -175,15 +177,29 @@ namespace TileStories.Tests
                     new POIData { id = "poi_b", name = "B", position = new PositionData { x = 2f } },
                 }
             };
-            File.WriteAllText(SourcePath, JsonUtility.ToJson(saved, true));
+            WallDataStore.WriteFolder(SourcePath, saved);
             Window();
-            typeof(POIEditorToolWindow).GetField("_configPath", Instance).SetValue(_window, SourcePath);
-            typeof(POIEditorToolWindow).GetField("_streamingConfigPath", Instance).SetValue(_window, StreamingPath);
+            typeof(POIEditorToolWindow).GetField("_wallDataFolder", Instance).SetValue(_window, SourcePath);
             Call("LoadConfig");
             return _window;
         }
 
-        private static WallConfigData Read(string path) => JsonUtility.FromJson<WallConfigData>(File.ReadAllText(path));
+        private static WallConfigData Read(string dataFolder) => AuthoringWallDataSource.LoadFolder(dataFolder);
+
+        // Every data file of the folder, path and text (what "no file written" compares)
+        private static string FolderText(string folder) => string.Join("\n", Directory.GetFiles(folder, "*.json", SearchOption.AllDirectories)
+            .OrderBy(p => p, StringComparer.Ordinal).Select(p => p + "\n" + File.ReadAllText(p)));
+
+        // The newest write time among the folder's files
+        private static DateTime Written(string folder) => Directory.GetFiles(folder, "*.json", SearchOption.AllDirectories).Max(File.GetLastWriteTimeUtc);
+
+        // The saved folder baked as a build bakes it (what Play on a device and the build read), read back
+        private WallConfigData Baked()
+        {
+            var result = WallDataBaker.Bake(SourcePath, "TempWall", StreamingPath);
+            Assert.IsFalse(result.Refused, string.Join(" | ", WallDataValidator.Errors(result.Findings)));
+            return JsonUtility.FromJson<WallConfigData>(File.ReadAllText(result.IndexPath));
+        }
 
         // Put the rig in step with the saved config, then move poi_a to x = 5 and edit poi_b's name
         // without saving: the two kinds of work a reload or a Play would drop.
@@ -278,8 +294,8 @@ namespace TileStories.Tests
             Assert.AreEqual(1, _asked.Count, "ONE question, not a chain of them");
             Assert.AreEqual("Save & Reload", _asked[0].ConfirmLabel);
             var onDisk = Read(SourcePath);
-            Assert.AreEqual(5f, onDisk.pois[0].position.x, 1e-4f, "Save: the moved marker's place is in config.json");
-            Assert.AreEqual("B edited", onDisk.pois[1].name, "Save: the unsaved edit is in config.json");
+            Assert.AreEqual(5f, onDisk.pois[0].position.x, 1e-4f, "Save: the moved marker's place is in the saved data");
+            Assert.AreEqual("B edited", onDisk.pois[1].name, "Save: the unsaved edit is in the saved data");
             Assert.AreEqual("B edited", Config.pois[1].name, "Reload: the window shows what was saved");
             Assert.IsFalse(Unsaved, "Reload: nothing unsaved any more");
             Assert.AreEqual(5f, rig.Find("poi_a").localPosition.x, 1e-4f, "Reload: the rebuilt marker stands at the saved place");
@@ -290,12 +306,12 @@ namespace TileStories.Tests
         {
             WindowOnTempFiles();
             var rig = RigWithMovedMarkerAndUnsavedEdit();
-            string before = File.ReadAllText(SourcePath);
+            string before = FolderText(SourcePath);
 
             _answer = DecisionAnswer.Alternative;
             Call("LoadAndPopulateRig");
 
-            Assert.AreEqual(before, File.ReadAllText(SourcePath), "Discard: config.json is not written");
+            Assert.AreEqual(before, FolderText(SourcePath), "Discard: no data file is written");
             Assert.AreEqual("B", Config.pois[1].name, "Discard: the unsaved edit is gone");
             Assert.IsFalse(Unsaved);
             Assert.AreEqual(1f, rig.Find("poi_a").localPosition.x, 1e-4f, "Discard: the marker is back at its saved place");
@@ -306,12 +322,12 @@ namespace TileStories.Tests
         {
             WindowOnTempFiles();
             var rig = RigWithMovedMarkerAndUnsavedEdit();
-            string before = File.ReadAllText(SourcePath);
+            string before = FolderText(SourcePath);
             var configBefore = Config;
 
             Call("LoadAndPopulateRig");
 
-            Assert.AreEqual(before, File.ReadAllText(SourcePath), "Cancel: no file written");
+            Assert.AreEqual(before, FolderText(SourcePath), "Cancel: no file written");
             Assert.AreSame(configBefore, Config, "Cancel: nothing reloaded");
             Assert.AreEqual("B edited", Config.pois[1].name, "Cancel: the unsaved edit survives");
             Assert.IsTrue(Unsaved);
@@ -386,7 +402,7 @@ namespace TileStories.Tests
             Assert.AreEqual("Play With Duplicates", moved.AlternativeLabel);
             StringAssert.Contains("26 POI Editor stand-in marker(s)", moved.Message);
             StringAssert.Contains("3 of them were moved since the last save", moved.Message);
-            StringAssert.Contains("StreamingAssets copy", moved.Message, "the message says the save reaches the copy Play reads");
+            StringAssert.Contains("data files (what Play reads)", moved.Message, "the message says the save reaches what Play reads");
             StringAssert.Contains("show twice", moved.Message, "the consequence of Play With Duplicates is stated");
 
             var edits = POIEditorToolWindow.BuildRigSafetyQuestion(26, false, true, 0, hasUnsavedEdits: true);
@@ -419,10 +435,9 @@ namespace TileStories.Tests
             Assert.AreEqual("Save, Clear & Play", _asked[0].ConfirmLabel);
             Assert.IsTrue(play, "Play goes on");
             Assert.AreEqual(0, rig.childCount, "Clear: every stand-in is gone");
-            Assert.AreEqual(5f, Read(SourcePath).pois[0].position.x, 1e-4f, "Save: the moved marker's place is in config.json");
-            Assert.AreEqual("B edited", Read(SourcePath).pois[1].name, "Save: the unsaved edit is in config.json");
-            Assert.IsTrue(File.Exists(StreamingPath), "Save: the StreamingAssets copy (what Play reads) is written too");
-            Assert.AreEqual(File.ReadAllText(SourcePath), File.ReadAllText(StreamingPath), "and it is the same config");
+            Assert.AreEqual(5f, Read(SourcePath).pois[0].position.x, 1e-4f, "Save: the moved marker's place is in the saved data");
+            Assert.AreEqual("B edited", Read(SourcePath).pois[1].name, "Save: the unsaved edit is in the saved data");
+            Assert.AreEqual(5f, Baked().pois[0].position.x, 1e-4f, "Save: the device copy a build bakes holds the saved work too");
         }
 
         [Test]
@@ -432,15 +447,15 @@ namespace TileStories.Tests
             var rig = Rig("poi_a", "poi_b");
             rig.Find("poi_a").localPosition = new Vector3(1f, 0f, 0f);
             rig.Find("poi_b").localPosition = new Vector3(2f, 0f, 0f);
-            DateTime written = File.GetLastWriteTimeUtc(SourcePath);
+            DateTime written = Written(SourcePath);
 
             _answer = DecisionAnswer.Confirm;
             Assert.IsTrue(POIEditorToolWindow.PromptBeforePlayOrBuild(false, _window));
 
             Assert.AreEqual("Clear & Play", _asked[0].ConfirmLabel);
             Assert.AreEqual(0, rig.childCount, "Clear: every stand-in is gone");
-            Assert.AreEqual(written, File.GetLastWriteTimeUtc(SourcePath), "no save promised, none done");
-            Assert.IsFalse(File.Exists(StreamingPath));
+            Assert.AreEqual(written, Written(SourcePath), "no save promised, none done");
+            Assert.IsFalse(Directory.Exists(StreamingPath), "nothing baked or copied");
         }
 
         [Test]
@@ -458,14 +473,14 @@ namespace TileStories.Tests
         {
             WindowOnTempFiles();
             var rig = RigWithMovedMarkerAndUnsavedEdit();
-            string before = File.ReadAllText(SourcePath);
+            string before = FolderText(SourcePath);
 
             _answer = DecisionAnswer.Alternative;
             Assert.IsTrue(POIEditorToolWindow.PromptBeforePlayOrBuild(false, _window), "Play goes on");
 
             Assert.AreEqual("Play With Duplicates", _asked[0].AlternativeLabel);
             Assert.AreEqual(2, rig.childCount, "the stand-ins stay in the scene");
-            Assert.AreEqual(before, File.ReadAllText(SourcePath), "nothing saved");
+            Assert.AreEqual(before, FolderText(SourcePath), "nothing saved");
             Assert.IsTrue(Unsaved, "the unsaved edit is still unsaved");
         }
 
@@ -474,11 +489,11 @@ namespace TileStories.Tests
         {
             WindowOnTempFiles();
             var rig = RigWithMovedMarkerAndUnsavedEdit();
-            string before = File.ReadAllText(SourcePath);
+            string before = FolderText(SourcePath);
 
             Assert.IsFalse(POIEditorToolWindow.PromptBeforePlayOrBuild(false, _window), "Cancel (= Esc) stops Play");
             Assert.AreEqual(2, rig.childCount);
-            Assert.AreEqual(before, File.ReadAllText(SourcePath));
+            Assert.AreEqual(before, FolderText(SourcePath));
         }
 
         [Test]
@@ -492,9 +507,7 @@ namespace TileStories.Tests
 
             Assert.AreEqual("Save, Clear & Build", _asked[0].ConfirmLabel);
             Assert.AreEqual(0, rig.childCount);
-            Assert.AreEqual(File.ReadAllText(SourcePath), File.ReadAllText(StreamingPath),
-                "the build ships the StreamingAssets copy: it holds the saved work");
-            Assert.AreEqual(5f, Read(StreamingPath).pois[0].position.x, 1e-4f);
+            Assert.AreEqual(5f, Baked().pois[0].position.x, 1e-4f, "the build bakes the saved data: it holds the saved work");
         }
 
         [Test]

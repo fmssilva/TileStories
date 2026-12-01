@@ -225,10 +225,10 @@ namespace TileStories.Tests
         {
             // --- real config load from shipped StreamingAssets ---
             WallConfigData config = null;
-            yield return WallConfigLoader.LoadFromStreamingAssets("LivingRoom/config.json",
+            yield return TestWall.LoadAsync(
                 c => config = c);
             Assert.IsNotNull(config,
-                "StreamingAssets/LivingRoom/config.json must load for this Phase B integration test.");
+                "The LivingRoom (TestWall.Load) must load for this Phase B integration test.");
             CategoryPalette.Configure(config.category_styles);
             MarkerHierarchyResolver.Configure(config.hierarchy_levels);
             // (T4) Data-driven settle floor: longest staggered reveal window on this
@@ -372,10 +372,10 @@ namespace TileStories.Tests
         public IEnumerator RealConfig_LowerPriorityOnly_E2E()
         {
             WallConfigData config = null;
-            yield return WallConfigLoader.LoadFromStreamingAssets("LivingRoom/config.json",
+            yield return TestWall.LoadAsync(
                 c => config = c);
             Assert.IsNotNull(config,
-                "StreamingAssets/LivingRoom/config.json must load for this Phase B integration test.");
+                "The LivingRoom (TestWall.Load) must load for this Phase B integration test.");
             CategoryPalette.Configure(config.category_styles);
             MarkerHierarchyResolver.Configure(config.hierarchy_levels);
             float maxRevealS = config.hierarchy_levels.Max(l => l.reveal_delay_s + l.reveal_duration_s);
@@ -475,7 +475,7 @@ namespace TileStories.Tests
 
         private const string MarkerPrefab = FrameworkPaths.MarkerPrefab;
 
-        // Real lamp_* family in LivingRoom/config.json: all position_verified=true,
+        // Real lamp_* family in the LivingRoom's data: all position_verified=true,
         // clustered near the wall origin, 6 distinct heritage categories -> one overlap
         // group that force_directed displacement must resolve into separated labels.
         private static readonly (string id, string category)[] LampFamily =
@@ -516,7 +516,7 @@ namespace TileStories.Tests
             foreach (var (id, category) in LampFamily)
             {
                 var poi = config.pois.FirstOrDefault(p => p.id == id);
-                Assert.IsNotNull(poi, $"lamp family POI '{id}' must exist in LivingRoom/config.json.");
+                Assert.IsNotNull(poi, $"lamp family POI '{id}' must exist in the LivingRoom's data.");
                 Assert.IsTrue(POIPositionResolver.TryResolvePosition(poi, out var worldPos),
                     $"real position resolution must succeed for {id}.");
                 Assert.IsTrue(float.IsFinite(worldPos.x) && float.IsFinite(worldPos.y) && float.IsFinite(worldPos.z),
@@ -655,8 +655,8 @@ namespace TileStories.Tests
             {
                 var poi = config.pois.FirstOrDefault(p => p.id == id);
                 Assert.IsNotNull(poi,
-                    $"family POI '{id}' must exist in LivingRoom/config.json " +
-                    $"(add dev POIs to Assets/Apps/LivingRoom/config.json + sync to StreamingAssets + backup).");
+                    $"family POI '{id}' must exist in the LivingRoom's data " +
+                    $"(add the dev POIs in the POI Editor and Save: Apps/LivingRoom/Data/places/).");
                 Assert.IsTrue(POIPositionResolver.TryResolvePosition(poi, out var worldPos),
                     $"real position resolution must succeed for {id}.");
                 Assert.IsTrue(float.IsFinite(worldPos.x) && float.IsFinite(worldPos.y) && float.IsFinite(worldPos.z),
@@ -766,9 +766,9 @@ namespace TileStories.Tests
         public IEnumerator RealConfig_DisplacementPipeline_BillboardActive()
         {
             WallConfigData config = null;
-            yield return WallConfigLoader.LoadFromStreamingAssets("LivingRoom/config.json",
+            yield return TestWall.LoadAsync(
                 c => config = c);
-            Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load.");
+            Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load.");
 
             var r0 = new DisplacementResult();
             yield return RunThreeCycle(config, LampFamily, LampCentroid, 0f, true, 5f, r0);
@@ -812,9 +812,9 @@ namespace TileStories.Tests
         public IEnumerator RealConfig_DisplacementPipeline_DeterministicAcrossRuns()
         {
             WallConfigData config = null;
-            yield return WallConfigLoader.LoadFromStreamingAssets("LivingRoom/config.json",
+            yield return TestWall.LoadAsync(
                 c => config = c);
-            Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load.");
+            Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load.");
 
             var r1 = new DisplacementResult();
             yield return RunThreeCycle(config, LampFamily, LampCentroid, 0f, true, 5f, r1);
@@ -835,9 +835,9 @@ namespace TileStories.Tests
         public IEnumerator RealConfig_DisplacementPipeline_LogsNoErrors()
         {
             WallConfigData config = null;
-            yield return WallConfigLoader.LoadFromStreamingAssets("LivingRoom/config.json",
+            yield return TestWall.LoadAsync(
                 c => config = c);
-            Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load.");
+            Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load.");
 
             _errorCaptureCount = 0;
             Application.logMessageReceived += OnLogCapture;
@@ -862,9 +862,9 @@ namespace TileStories.Tests
         public IEnumerator RealConfig_DisplacementPipeline_ThreeFamilies()
         {
             WallConfigData config = null;
-            yield return WallConfigLoader.LoadFromStreamingAssets("LivingRoom/config.json",
+            yield return TestWall.LoadAsync(
                 c => config = c);
-            Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load.");
+            Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load.");
 
             var cases = new (string label, (string id, string category)[] family, Vector3 centroid)[]
             {
@@ -890,9 +890,9 @@ namespace TileStories.Tests
         public IEnumerator RealConfig_DisplacementPipeline_EqualPriorityYSep()
         {
             WallConfigData config = null;
-            yield return WallConfigLoader.LoadFromStreamingAssets("LivingRoom/config.json",
+            yield return TestWall.LoadAsync(
                 c => config = c);
-            Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load.");
+            Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load.");
 
             var r = new DisplacementResult();
             yield return RunThreeCycle(config, DevEqFamily, DevEqCentroid, 0f, true, 35f, r);
@@ -907,9 +907,9 @@ namespace TileStories.Tests
         public IEnumerator RealConfig_DisplacementPipeline_SingletonNoDisplace()
         {
             WallConfigData config = null;
-            yield return WallConfigLoader.LoadFromStreamingAssets("LivingRoom/config.json",
+            yield return TestWall.LoadAsync(
                 c => config = c);
-            Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load.");
+            Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load.");
 
             var r = new DisplacementResult();
             yield return RunThreeCycle(config, DevSingleton, DevSingletonPosition, 0f, false, 0f, r);

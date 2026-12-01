@@ -28,7 +28,7 @@ namespace TileStories.Editor.Tests
             public void Unbind() { }
         }
 
-        private static WallConfigData Shipped() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+        private static WallConfigData Shipped() => TestWall.Load();
 
         private static List<BlockStackBuilder.Entry> Stack(WallConfigData config, BlockRegistry registry) =>
             BlockStackBuilder.Build(config.pois.Single(p => p.id == Lamp), config.card_settings, registry, config.pois).Entries;

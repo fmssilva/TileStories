@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using TileStories.Data;
 using TileStories.Wall;
@@ -18,8 +19,9 @@ namespace TileStories.Editor
             _appliers = new List<ILivePlayModeApplier>(appliers);
         }
 
-        // Push the authoring config to a running wall; returns the names of the domains re-applied.
-        public List<string> Push(WallSession session, WallConfigData authoringConfig)
+        // Push the authoring config to a running wall; returns the names of the domains re-applied. changedDocuments: the document
+        // keys the edit changed (one undo step's keys: "markers.json", "places/lamp.json"); null = unknown, every domain is checked.
+        public List<string> Push(WallSession session, WallConfigData authoringConfig, IEnumerable<string> changedDocuments = null)
         {
             var applied = new List<string>();
             if (session == null || authoringConfig == null) return applied;
@@ -31,9 +33,13 @@ namespace TileStories.Editor
                 _lastSession = session;
             }
 
+            var families = FamiliesOf(changedDocuments);
             WallConfigData copy = null;
             foreach (var applier in _appliers)
             {
+                // - a known wall and an edit outside this domain's documents: nothing it reads changed
+                if (families != null && _lastFingerprints.ContainsKey(applier.Name) && !applier.Families.Any(families.Contains))
+                    continue;
                 string fingerprint = applier.Fingerprint(authoringConfig);
                 if (_lastFingerprints.TryGetValue(applier.Name, out var previous) && previous == fingerprint)
                     continue;
@@ -45,6 +51,20 @@ namespace TileStories.Editor
                 applied.Add(applier.Name);
             }
             return applied;
+        }
+
+        // The families of the changed documents; null when unknown (or a key with no family: check everything)
+        public static HashSet<string> FamiliesOf(IEnumerable<string> changedDocuments)
+        {
+            if (changedDocuments == null) return null;
+            var families = new HashSet<string>();
+            foreach (string key in changedDocuments)
+            {
+                string family = WallDataFileMap.FamilyOf(key);
+                if (family == null) return null;
+                families.Add(family);
+            }
+            return families;
         }
     }
 }

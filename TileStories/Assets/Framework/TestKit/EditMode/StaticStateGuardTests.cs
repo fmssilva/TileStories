@@ -23,6 +23,8 @@ namespace TileStories.Editor.Tests
             ["ElementRegistry._shared"] = "the shared registry of element kinds: composed at load, as BlockRegistry's",
             ["NavElementRegistry._shared"] = "the shared registry of navigation elements: composed at load, as BlockRegistry's",
             ["WallSession.DemoStagesFactory"] = "the wall's dev hook: set once at load by TileStories.DevTools (DevHooks), the same for every wall; a reset would drop the dev demos",
+            ["AuthoringWallDataSource.DeveloperSwitchesOf"] = "the Editor's dev hook: set once at load by DevSwitchStore (Editor state, the same for every wall); a reset would drop the developer switches from Play Mode",
+            ["WallDataFiles.DefaultTrees"] = "a cache of each data record's fresh JsonUtility tree by type (its initializers): the same for every wall",
             ["PoiCardHost.DemoFactory"] = "the card's dev hook: set once at load by TileStories.DevTools (DevHooks), as WallSession.DemoStagesFactory",
             ["DeviceStateStore._current"] = "the visitor-state seam: each test assembly's SetUpFixture (IsolatedVisitorState) owns it for the run; a reset would point the run at PlayerPrefs",
             ["DevLog.Enabled"] = "the developer's per-machine switch (TileStories > Detail Logs), not visit state",

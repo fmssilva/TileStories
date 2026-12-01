@@ -24,7 +24,7 @@ namespace TileStories.Editor.Tests
         private const string LampMilitary = "lamp_military";
 
         private static WallConfigData Shipped() =>
-            JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+            TestWall.Load();
 
         private static PoiCardSheetView Sheet() => new(new VisualElement(), BlockRegistry.Shared, Array.Empty<StyleSheet>());
 

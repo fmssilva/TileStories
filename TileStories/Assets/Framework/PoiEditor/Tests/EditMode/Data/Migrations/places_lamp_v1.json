@@ -1,0 +1,5103 @@
+{
+  "format": "place",
+  "version": 1,
+  "id": "lamp",
+  "badge_category": "intact",
+  "card": {
+    "blocks": [
+      {
+        "fields": [
+          {
+            "key": "eyebrow",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Lisbon · 11th century to today"
+              },
+              {
+                "lang": "pt",
+                "value": "Lisboa · do século XI até hoje"
+              }
+            ]
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "St George's Castle"
+              },
+              {
+                "lang": "pt",
+                "value": "Castelo de São Jorge"
+              }
+            ]
+          },
+          {
+            "key": "subtitle",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Medieval castle and royal palace"
+              },
+              {
+                "lang": "pt",
+                "value": "Castelo medieval e paço real"
+              }
+            ]
+          },
+          {
+            "asset": "images/castle_hero.jpg",
+            "key": "image"
+          }
+        ],
+        "key": "block_1",
+        "kind": "header",
+        "variant": "image_parallax"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "How it stands today"
+              },
+              {
+                "lang": "pt",
+                "value": "Como está hoje"
+              }
+            ]
+          }
+        ],
+        "key": "block_13",
+        "kind": "status",
+        "variant": "ring"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Damage scale"
+              },
+              {
+                "lang": "pt",
+                "value": "Escala de danos"
+              }
+            ]
+          }
+        ],
+        "key": "block_14",
+        "kind": "status",
+        "variant": "scale"
+      },
+      {
+        "fields": [
+          {
+            "key": "show_category",
+            "value": "category"
+          },
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "At a glance"
+              },
+              {
+                "lang": "pt",
+                "value": "Num relance"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Style"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Estilo"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Medieval fortress"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Fortaleza medieval"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Material"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Material"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Limestone"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Calcário"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Access"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Acesso"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "On foot, tram 28 nearby"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A pé, elétrico 28 por perto"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "facts"
+          }
+        ],
+        "key": "block_6",
+        "kind": "quick_facts",
+        "variant": "chips"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Key dates"
+              },
+              {
+                "lang": "pt",
+                "value": "Datas-chave"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Taken"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Tomado"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1147"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1147"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Towers"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Torres"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "11"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "11"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Court left"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A corte saiu"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "c. 1500"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "c. 1500"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Rebuilt"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Reconstruído"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1938 to 1940"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1938 a 1940"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "facts"
+          }
+        ],
+        "key": "block_7",
+        "kind": "quick_facts",
+        "variant": "grid_hairline"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "In numbers"
+              },
+              {
+                "lang": "pt",
+                "value": "Em números"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "towers"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "torres"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "11"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "11"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "years under the Portuguese crown"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "anos sob a coroa portuguesa"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "800+"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "800+"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "facts"
+          }
+        ],
+        "key": "block_8",
+        "kind": "quick_facts",
+        "variant": "big_numbers"
+      },
+      {
+        "fields": [
+          {
+            "key": "minutes",
+            "number": 3.0
+          },
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The story"
+              },
+              {
+                "lang": "pt",
+                "value": "A história"
+              }
+            ]
+          },
+          {
+            "key": "body",
+            "text": [
+              {
+                "lang": "en",
+                "value": "[[Keeps|keep]], towers and a long [[curtain wall|curtain wall]] crown the highest hill of Lisbon, with the whole river in view. People lived on this hilltop long before Portugal existed, and the Moors fortified it in the 11th century. The stone walls you see still follow the line of that old citadel.\n\nIn 1147 Afonso Henriques, the first king of Portugal, besieged the town for about four months with the help of crusaders on their way east, and took it. The fortress then became a royal residence, the Alcáçova palace, and the kings lived inside its walls for centuries, until Manuel I moved the court down to the river around 1500.\n\nAfter that the castle served as a barracks and a prison, and the earthquake of 1755 shook much of it down. The walls you walk on today were largely rebuilt in the 1930s and 1940s, and the old palace buildings gave way to gardens and viewpoints."
+              },
+              {
+                "lang": "pt",
+                "value": "[[Torres de menagem|keep]], torres e uma longa [[cortina de muralhas|curtain wall]] coroam a colina mais alta de Lisboa, com todo o rio à vista. Viveu-se neste cume muito antes de Portugal existir, e os mouros fortificaram-no no século XI. As muralhas de pedra que hoje se veem seguem ainda o traçado dessa antiga cidadela.\n\nEm 1147, D. Afonso Henriques, o primeiro rei de Portugal, cercou a cidade durante cerca de quatro meses, com a ajuda de cruzados a caminho do Oriente, e tomou-a. A fortaleza passou então a residência real, o paço da Alcáçova, e os reis viveram dentro das suas muralhas durante séculos, até D. Manuel I mudar a corte para o rio por volta de 1500.\n\nDepois disso o castelo serviu de quartel e de prisão, e o terramoto de 1755 deitou abaixo grande parte dele. As muralhas onde hoje se anda foram em boa parte reconstruídas nas décadas de 1930 e 1940, e os antigos edifícios do paço deram lugar a jardins e miradouros."
+              }
+            ]
+          }
+        ],
+        "key": "block_2",
+        "kind": "rich_text",
+        "variant": "plain"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "From fortress to palace"
+              },
+              {
+                "lang": "pt",
+                "value": "De fortaleza a paço"
+              }
+            ]
+          },
+          {
+            "key": "body",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Built by the Moors and taken in 1147, the castle became the home of the kings of Portugal. Its halls, gardens and courtyards held the court for the best part of four centuries, long before anyone thought of a palace by the river."
+              },
+              {
+                "lang": "pt",
+                "value": "Construído pelos mouros e tomado em 1147, o castelo tornou-se a casa dos reis de Portugal. As suas salas, jardins e pátios albergaram a corte durante quase quatro séculos, muito antes de alguém pensar num palácio junto ao rio."
+              }
+            ]
+          }
+        ],
+        "key": "block_3",
+        "kind": "rich_text",
+        "variant": "drop_cap"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Why it matters"
+              },
+              {
+                "lang": "pt",
+                "value": "Porque importa"
+              }
+            ]
+          },
+          {
+            "key": "body",
+            "text": [
+              {
+                "lang": "en",
+                "value": "A castle that was a palace, a barracks and a prison, and is now a garden above the city.\n\nFrom its walls you read Lisbon in one glance: the river, the bridge, the straight streets of the Baixa laid out after 1755, and the tangled lanes of the Alfama that the earthquake spared."
+              },
+              {
+                "lang": "pt",
+                "value": "Um castelo que foi paço, quartel e prisão, e hoje é um jardim sobre a cidade.\n\nDas suas muralhas lê-se Lisboa de um só olhar: o rio, a ponte, as ruas direitas da Baixa traçadas depois de 1755 e as vielas emaranhadas da Alfama, que o terramoto poupou."
+              }
+            ]
+          }
+        ],
+        "key": "block_4",
+        "kind": "rich_text",
+        "variant": "lede"
+      },
+      {
+        "fields": [
+          {
+            "key": "minutes",
+            "number": 4.0
+          },
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Through the centuries"
+              },
+              {
+                "lang": "pt",
+                "value": "Ao longo dos séculos"
+              }
+            ]
+          },
+          {
+            "key": "body",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Three moments of the castle, as the chronicles tell them."
+              },
+              {
+                "lang": "pt",
+                "value": "Três momentos do castelo, contados pelas crónicas."
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The siege of 1147"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O cerco de 1147"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "body",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The crusaders camped below the walls for four months, and the town on the hill finally gave in."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Os cruzados acamparam sob as muralhas durante quatro meses, e a cidade da colina acabou por se render."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The royal palace"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O paço real"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "body",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Kings lived here until Manuel I built his new palace by the river; the [[barbican]] guarded their gate."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Os reis viveram aqui até D. Manuel I construir o seu novo paço junto ao rio; a [[barbacã|barbican]] guardava a sua porta."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "After the earthquake"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Depois do terramoto"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "body",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The earthquake of 1755 left the keep standing but brought down much of the palace; the walls were rebuilt in the 1900s."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O terramoto de 1755 deixou a torre de menagem de pé, mas deitou abaixo grande parte do paço; as muralhas foram reconstruídas no século XX."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "sections"
+          }
+        ],
+        "key": "block_5",
+        "kind": "rich_text",
+        "variant": "sections"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "heading",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Peacocks in the gardens"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Pavões nos jardins"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Peacocks have lived in the castle gardens for longer than most visitors can remember."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Há pavões nos jardins do castelo desde que a maior parte dos visitantes se lembra."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "heading",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A periscope in a tower"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Um periscópio numa torre"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Ulysses Tower holds a camera obscura: a mirror and a lens that show the city moving on a white dish."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A Torre de Ulisses tem uma câmara escura: um espelho e uma lente que mostram a cidade em movimento num prato branco."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "facts"
+          }
+        ],
+        "key": "block_9",
+        "kind": "fun_fact",
+        "variant": "flip"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "heading",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The knight in the door"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O cavaleiro na porta"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A legend says the knight Martim Moniz died holding a castle gate open for the Christian army in 1147. The small gate still carries his name."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Diz a lenda que o cavaleiro Martim Moniz morreu a segurar uma porta do castelo aberta para o exército cristão em 1147. A pequena porta ainda leva o seu nome."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "facts"
+          }
+        ],
+        "key": "block_10",
+        "kind": "fun_fact",
+        "variant": "postcard"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "In their words"
+              },
+              {
+                "lang": "pt",
+                "value": "Nas palavras deles"
+              }
+            ]
+          },
+          {
+            "key": "quote",
+            "text": [
+              {
+                "lang": "en",
+                "value": "We saw the [[keep]] from the river long before the town, white in the morning."
+              },
+              {
+                "lang": "pt",
+                "value": "Vimos a [[torre de menagem|keep]] do rio muito antes da cidade, branca de manhã."
+              }
+            ]
+          },
+          {
+            "key": "author",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Osbern, a crusader priest"
+              },
+              {
+                "lang": "pt",
+                "value": "Osberno, padre cruzado"
+              }
+            ]
+          },
+          {
+            "key": "source",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Letter on the conquest, 1147"
+              },
+              {
+                "lang": "pt",
+                "value": "Carta sobre a conquista, 1147"
+              }
+            ]
+          }
+        ],
+        "key": "block_11",
+        "kind": "pull_quote",
+        "variant": "serif"
+      },
+      {
+        "fields": [
+          {
+            "key": "quote",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The most noble castle that I have seen in all these lands."
+              },
+              {
+                "lang": "pt",
+                "value": "O mais nobre castelo que vi em todas estas terras."
+              }
+            ]
+          },
+          {
+            "key": "author",
+            "text": [
+              {
+                "lang": "en",
+                "value": "A traveller"
+              },
+              {
+                "lang": "pt",
+                "value": "Um viajante"
+              }
+            ]
+          }
+        ],
+        "key": "block_12",
+        "kind": "pull_quote",
+        "variant": "minimal"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "How the tiles were made"
+              },
+              {
+                "lang": "pt",
+                "value": "Como se faziam os azulejos"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Shape the clay"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Moldar o barro"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Clay from the river banks was pressed into square wooden frames and dried in the shade."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O barro das margens do rio era prensado em formas quadradas de madeira e seco à sombra."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "First firing"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Primeira cozedura"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A day and a night in the kiln turned the clay into hard biscuit."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Um dia e uma noite no forno tornavam o barro em chacota dura."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Glaze and paint"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Vidrar e pintar"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A coat of white tin glaze, then the drawing in cobalt blue with a fine brush."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma camada de vidrado branco de estanho e depois o desenho a azul de cobalto, com um pincel fino."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Second firing"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Segunda cozedura"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The glaze melted into glass and the blue sank into it for good."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O vidrado fundia-se em vidro e o azul ficava nele para sempre."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "steps"
+          }
+        ],
+        "key": "block_20",
+        "kind": "process_steps",
+        "variant": "numbered"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The palette"
+              },
+              {
+                "lang": "pt",
+                "value": "A paleta"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "name",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Cobalt blue"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Azul cobalto"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "colour",
+                    "value": "#1F3F8F"
+                  },
+                  {
+                    "key": "note",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The drawing and its shadows"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O desenho e as sombras"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "name",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Tin white"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Branco estanho"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "colour",
+                    "value": "#F2EEE3"
+                  },
+                  {
+                    "key": "note",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The glaze under the drawing"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O vidrado debaixo do desenho"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "name",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Antimony yellow"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Amarelo antimónio"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "colour",
+                    "value": "#D9A93A"
+                  },
+                  {
+                    "key": "note",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The border and the flags"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A cercadura e as bandeiras"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "name",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Manganese purple"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Roxo manganês"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "colour",
+                    "value": "#4A2F45"
+                  },
+                  {
+                    "key": "note",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Outlines on the oldest panels"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Contornos nos painéis mais antigos"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "swatches"
+          }
+        ],
+        "key": "block_21",
+        "kind": "swatches",
+        "variant": "grid"
+      },
+      {
+        "fields": [
+          {
+            "key": "minutes",
+            "number": 2.0
+          },
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Timeline"
+              },
+              {
+                "lang": "pt",
+                "value": "Cronologia"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "date",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "11th c."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "séc. XI"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Moorish citadel"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A cidadela moura"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Moors fortify the hilltop above the river town."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Os mouros fortificam o cume sobre a cidade ribeirinha."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "date",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1147"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1147"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The siege"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O cerco"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "After about four months the town on the hill is taken by Afonso Henriques and the crusaders."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Ao fim de cerca de quatro meses, a cidade da colina é tomada por D. Afonso Henriques e pelos cruzados."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "date",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "c. 1300"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "c. 1300"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A royal palace"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Um paço real"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The kings make the castle their home; the Alcáçova palace grows inside the walls."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Os reis fazem do castelo a sua casa; o paço da Alcáçova cresce dentro das muralhas."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "date",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "c. 1500"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "c. 1500"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The court leaves"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A corte sai"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Manuel I moves to a new palace by the river and the castle loses its royal role."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "D. Manuel I muda-se para um novo paço junto ao rio e o castelo perde a função real."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "date",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1755"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1755"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The earthquake"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O terramoto"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Much of the old palace falls; the keep and the walls stand."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Grande parte do velho paço cai; a torre de menagem e as muralhas resistem."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "date",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1938 to 1940"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1938 a 1940"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Rebuilt"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Reconstruído"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The walls are rebuilt and the castle opens as a monument."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "As muralhas são reconstruídas e o castelo abre como monumento."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "events"
+          },
+          {
+            "flag": true,
+            "key": "highlight_now"
+          }
+        ],
+        "key": "block_22",
+        "kind": "timeline",
+        "variant": "vertical"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Timeline at a glance"
+              },
+              {
+                "lang": "pt",
+                "value": "Cronologia num relance"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "date",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1147"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1147"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The siege"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O cerco"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "date",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "c. 1500"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "c. 1500"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The court moves to the river"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A corte muda-se para o rio"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "date",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1755"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1755"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The earthquake"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O terramoto"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "date",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1940"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1940"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Rebuilt"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Reconstruído"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "events"
+          }
+        ],
+        "key": "block_23",
+        "kind": "timeline",
+        "variant": "horizontal"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Who took it"
+              },
+              {
+                "lang": "pt",
+                "value": "Quem o tomou"
+              }
+            ]
+          },
+          {
+            "key": "name",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Afonso Henriques"
+              },
+              {
+                "lang": "pt",
+                "value": "D. Afonso Henriques"
+              }
+            ]
+          },
+          {
+            "key": "role",
+            "text": [
+              {
+                "lang": "en",
+                "value": "First king of Portugal"
+              },
+              {
+                "lang": "pt",
+                "value": "Primeiro rei de Portugal"
+              }
+            ]
+          },
+          {
+            "key": "text",
+            "text": [
+              {
+                "lang": "en",
+                "value": "He took the town and its castle in 1147, with the help of crusaders."
+              },
+              {
+                "lang": "pt",
+                "value": "Tomou a cidade e o seu castelo em 1147, com a ajuda dos cruzados."
+              }
+            ]
+          }
+        ],
+        "key": "block_24",
+        "kind": "person",
+        "variant": "row"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The king who moved out"
+              },
+              {
+                "lang": "pt",
+                "value": "O rei que saiu"
+              }
+            ]
+          },
+          {
+            "key": "name",
+            "text": [
+              {
+                "lang": "en",
+                "value": "King Manuel I"
+              },
+              {
+                "lang": "pt",
+                "value": "D. Manuel I"
+              }
+            ]
+          },
+          {
+            "key": "role",
+            "text": [
+              {
+                "lang": "en",
+                "value": "King of Portugal, 1495 to 1521"
+              },
+              {
+                "lang": "pt",
+                "value": "Rei de Portugal, 1495 a 1521"
+              }
+            ]
+          },
+          {
+            "key": "text",
+            "text": [
+              {
+                "lang": "en",
+                "value": "He left the castle to the garrison around 1500 and built his palace where the ships came in."
+              },
+              {
+                "lang": "pt",
+                "value": "Deixou o castelo à guarnição por volta de 1500 e construiu o seu paço onde chegavam os navios."
+              }
+            ]
+          }
+        ],
+        "key": "block_25",
+        "kind": "person",
+        "variant": "card"
+      },
+      {
+        "fields": [
+          {
+            "key": "minutes",
+            "number": 5.0
+          },
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The siege, in chapters"
+              },
+              {
+                "lang": "pt",
+                "value": "O cerco, em capítulos"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The siege"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O cerco"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "body",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Ships of crusaders stopped in the river and joined the king's army outside the walls."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Navios de cruzados pararam no rio e juntaram-se ao exército do rei junto às muralhas."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The palace"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O palácio"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "body",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "For two centuries the kings lived here and filled the rooms with painted tiles."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Durante dois séculos os reis viveram aqui e encheram as salas de azulejos pintados."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The earthquake"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O terramoto"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "body",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "On 1 November 1755 the ground shook and the palace fell."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A 1 de novembro de 1755 a terra tremeu e o palácio caiu."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "chapters"
+          }
+        ],
+        "key": "block_26",
+        "kind": "story_chapters",
+        "variant": "segmented"
+      },
+      {
+        "fields": [
+          {
+            "key": "other",
+            "value": "lamp_military"
+          },
+          {
+            "key": "axis",
+            "value": "status"
+          }
+        ],
+        "key": "block_27",
+        "kind": "compare_points",
+        "variant": "rings"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Plan your visit"
+              },
+              {
+                "lang": "pt",
+                "value": "Planeie a visita"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "icon",
+                    "value": "time"
+                  },
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Open"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Aberto"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Every day, 9:00 to 21:00 (summer); 9:00 to 19:00 (winter)"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Todos os dias, 9:00 às 21:00 (verão); 9:00 às 19:00 (inverno)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "icon",
+                    "value": "ticket"
+                  },
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Tickets"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Bilhetes"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "About 15 EUR for adults (check the current price)"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Cerca de 15 EUR para adultos (confirme o preço atual)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "icon",
+                    "value": "access"
+                  },
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Getting in"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Acesso"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Steep streets; tram 28 stops near the gate"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Ruas íngremes; o elétrico 28 pára perto da porta"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "icon",
+                    "value": "location"
+                  },
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Where"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Onde"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Upper old town"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Alta da cidade velha"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "icon",
+                    "value": "light"
+                  },
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Best light"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Melhor luz"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Late afternoon"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Fim da tarde"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "icon",
+                    "value": "info"
+                  },
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Good to know"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Bom saber"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "value",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Bring a jacket: the walls are windy"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Traga um casaco: as muralhas têm vento"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "rows"
+          }
+        ],
+        "key": "block_28",
+        "kind": "practical_info",
+        "variant": "rows"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "In pictures"
+              },
+              {
+                "lang": "pt",
+                "value": "Em imagens"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_1.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The cobbled approach to the castle, with the walls and a tower ahead. Photo, 2010."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A subida empedrada ao castelo, com as muralhas e uma torre em frente. Fotografia, 2010."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_2.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The river and the 25 de Abril Bridge, seen from the castle walls. Photo, 2014."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O rio e a Ponte 25 de Abril, vistos das muralhas do castelo. Fotografia, 2014."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "jad99, CC BY-SA 2.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "jad99, CC BY-SA 2.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_3.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The baroque Dom Fradique Gate, in the old town below the castle. Photo, 2009."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A Porta de Dom Fradique, barroca, na cidade velha por baixo do castelo. Fotografia, 2009."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "to lobato, CC BY 2.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "to lobato, CC BY 2.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_4.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A tower and the wall walk against an evening sky. Photo, 2009."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma torre e o caminho de ronda contra o céu do fim da tarde. Fotografia, 2009."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Robert Nyman, CC BY 2.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Robert Nyman, CC BY 2.0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "pictures"
+          }
+        ],
+        "key": "block_29",
+        "kind": "gallery",
+        "variant": "carousel"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_1.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The cobbled approach to the castle, with the walls and a tower ahead. Photo, 2010."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A subida empedrada ao castelo, com as muralhas e uma torre em frente. Fotografia, 2010."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_2.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The river and the 25 de Abril Bridge, seen from the castle walls. Photo, 2014."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O rio e a Ponte 25 de Abril, vistos das muralhas do castelo. Fotografia, 2014."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "jad99, CC BY-SA 2.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "jad99, CC BY-SA 2.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_3.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The baroque Dom Fradique Gate, in the old town below the castle. Photo, 2009."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A Porta de Dom Fradique, barroca, na cidade velha por baixo do castelo. Fotografia, 2009."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "to lobato, CC BY 2.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "to lobato, CC BY 2.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_4.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A tower and the wall walk against an evening sky. Photo, 2009."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma torre e o caminho de ronda contra o céu do fim da tarde. Fotografia, 2009."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Robert Nyman, CC BY 2.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Robert Nyman, CC BY 2.0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "pictures"
+          }
+        ],
+        "key": "block_30",
+        "kind": "gallery",
+        "variant": "grid"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_1.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The cobbled approach to the castle, with the walls and a tower ahead. Photo, 2010."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A subida empedrada ao castelo, com as muralhas e uma torre em frente. Fotografia, 2010."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_2.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The river and the 25 de Abril Bridge, seen from the castle walls. Photo, 2014."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O rio e a Ponte 25 de Abril, vistos das muralhas do castelo. Fotografia, 2014."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "jad99, CC BY-SA 2.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "jad99, CC BY-SA 2.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_3.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The baroque Dom Fradique Gate, in the old town below the castle. Photo, 2009."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A Porta de Dom Fradique, barroca, na cidade velha por baixo do castelo. Fotografia, 2009."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "to lobato, CC BY 2.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "to lobato, CC BY 2.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_4.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A tower and the wall walk against an evening sky. Photo, 2009."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma torre e o caminho de ronda contra o céu do fim da tarde. Fotografia, 2009."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Robert Nyman, CC BY 2.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Robert Nyman, CC BY 2.0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "pictures"
+          }
+        ],
+        "key": "block_31",
+        "kind": "gallery",
+        "variant": "filmstrip"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_1.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The cobbled approach to the castle, with the walls and a tower ahead. Photo, 2010."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A subida empedrada ao castelo, com as muralhas e uma torre em frente. Fotografia, 2010."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_2.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The river and the 25 de Abril Bridge, seen from the castle walls. Photo, 2014."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O rio e a Ponte 25 de Abril, vistos das muralhas do castelo. Fotografia, 2014."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "jad99, CC BY-SA 2.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "jad99, CC BY-SA 2.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_3.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The baroque Dom Fradique Gate, in the old town below the castle. Photo, 2009."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A Porta de Dom Fradique, barroca, na cidade velha por baixo do castelo. Fotografia, 2009."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "to lobato, CC BY 2.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "to lobato, CC BY 2.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "asset": "images/castle_gallery_4.jpg",
+                    "key": "image"
+                  },
+                  {
+                    "key": "caption",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A tower and the wall walk against an evening sky. Photo, 2009."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma torre e o caminho de ronda contra o céu do fim da tarde. Fotografia, 2009."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "credit",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Robert Nyman, CC BY 2.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Robert Nyman, CC BY 2.0"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "pictures"
+          }
+        ],
+        "key": "block_32",
+        "kind": "gallery",
+        "variant": "stack"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The river front, then and now"
+              },
+              {
+                "lang": "pt",
+                "value": "A frente ribeirinha, antes e agora"
+              }
+            ]
+          },
+          {
+            "asset": "images/paco_before_1755.jpg",
+            "key": "before"
+          },
+          {
+            "asset": "images/paco_after_today.jpg",
+            "key": "after"
+          },
+          {
+            "key": "before_label",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Before 1755"
+              },
+              {
+                "lang": "pt",
+                "value": "Antes de 1755"
+              }
+            ]
+          },
+          {
+            "key": "after_label",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Today"
+              },
+              {
+                "lang": "pt",
+                "value": "Hoje"
+              }
+            ]
+          }
+        ],
+        "key": "block_33",
+        "kind": "before_after",
+        "variant": "slider"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Look closer"
+              },
+              {
+                "lang": "pt",
+                "value": "Veja de perto"
+              }
+            ]
+          },
+          {
+            "asset": "images/azulejo_detail.jpg",
+            "key": "image"
+          },
+          {
+            "key": "caption",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Ships at the Ribeira das Naus on the Great Panorama of Lisbon, a tile panel from about 1700. Photo: RickMorais, CC BY-SA 4.0."
+              },
+              {
+                "lang": "pt",
+                "value": "Navios na Ribeira das Naus, no Grande Panorama de Lisboa, um painel de azulejos de cerca de 1700. Fotografia: RickMorais, CC BY-SA 4.0."
+              }
+            ]
+          }
+        ],
+        "key": "block_34",
+        "kind": "zoom_image",
+        "variant": "pinch"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Explore the panel"
+              },
+              {
+                "lang": "pt",
+                "value": "Explore o painel"
+              }
+            ]
+          },
+          {
+            "asset": "images/castle_then.jpg",
+            "key": "image"
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "x",
+                    "number": 0.4
+                  },
+                  {
+                    "key": "y",
+                    "number": 0.09
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The castle on its hill"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O castelo na sua colina"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The fortress crowns the hilltop: on the tile panel a cluster of towers and roofs above the town."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A fortaleza coroa o cume: no painel de azulejos, um conjunto de torres e telhados sobre a cidade."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "opens_block",
+                    "value": "block_2"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "x",
+                    "number": 0.73
+                  },
+                  {
+                    "key": "y",
+                    "number": 0.06
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A tall tower"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma torre alta"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A tall tower closes the castle on the right."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma torre alta fecha o castelo à direita."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "x",
+                    "number": 0.1
+                  },
+                  {
+                    "key": "y",
+                    "number": 0.28
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The wall on the slope"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A muralha na encosta"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The curtain wall runs down the hillside and ties the castle to the town below."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A cortina de muralhas desce a encosta e liga o castelo à cidade lá em baixo."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "x",
+                    "number": 0.44
+                  },
+                  {
+                    "key": "y",
+                    "number": 0.66
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The cathedral"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A catedral"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Twin towers that match the Sé, the cathedral of Lisbon, one of the oldest churches in the city."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Duas torres gémeas que correspondem à Sé, a catedral de Lisboa, uma das igrejas mais antigas da cidade."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "x",
+                    "number": 0.88
+                  },
+                  {
+                    "key": "y",
+                    "number": 0.35
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A bell tower"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma torre sineira"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A bell tower rises over the houses of the lower town."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma torre sineira ergue-se sobre as casas da cidade baixa."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "spots"
+          }
+        ],
+        "key": "block_35",
+        "kind": "hotspot_image",
+        "variant": "numbered"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The towers up close"
+              },
+              {
+                "lang": "pt",
+                "value": "As torres de perto"
+              }
+            ]
+          },
+          {
+            "asset": "images/castle_then.jpg",
+            "key": "image"
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "x",
+                    "number": 0.4
+                  },
+                  {
+                    "key": "y",
+                    "number": 0.09
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The castle on its hill"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O castelo na sua colina"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The fortress crowns the hilltop: on the tile panel a cluster of towers and roofs above the town."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A fortaleza coroa o cume: no painel de azulejos, um conjunto de torres e telhados sobre a cidade."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "x",
+                    "number": 0.73
+                  },
+                  {
+                    "key": "y",
+                    "number": 0.06
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A tall tower"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma torre alta"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A tall tower closes the castle on the right."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma torre alta fecha o castelo à direita."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "opens_block",
+                    "value": "block_33"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "x",
+                    "number": 0.1
+                  },
+                  {
+                    "key": "y",
+                    "number": 0.28
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The wall on the slope"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A muralha na encosta"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The curtain wall runs down the hillside and ties the castle to the town below."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A cortina de muralhas desce a encosta e liga o castelo à cidade lá em baixo."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "x",
+                    "number": 0.44
+                  },
+                  {
+                    "key": "y",
+                    "number": 0.66
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The cathedral"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A catedral"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Twin towers that match the Sé, the cathedral of Lisbon, one of the oldest churches in the city."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Duas torres gémeas que correspondem à Sé, a catedral de Lisboa, uma das igrejas mais antigas da cidade."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "x",
+                    "number": 0.88
+                  },
+                  {
+                    "key": "y",
+                    "number": 0.35
+                  },
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A bell tower"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma torre sineira"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A bell tower rises over the houses of the lower town."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma torre sineira ergue-se sobre as casas da cidade baixa."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "spots"
+          }
+        ],
+        "key": "block_36",
+        "kind": "hotspot_image",
+        "variant": "loupes"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "On film"
+              },
+              {
+                "lang": "pt",
+                "value": "Em vídeo"
+              }
+            ]
+          },
+          {
+            "asset": "video/lisbon_square_castle_55s.mp4",
+            "key": "clip"
+          },
+          {
+            "asset": "video/lisbon_square_castle_poster.jpg",
+            "key": "poster"
+          },
+          {
+            "asset": "video/lisbon_square_castle_55s.vtt",
+            "asset_by_language": [
+              {
+                "lang": "pt",
+                "value": "video/lisbon_square_castle_55s_pt.vtt"
+              }
+            ],
+            "key": "captions"
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Lisbon, the square and the castle"
+              },
+              {
+                "lang": "pt",
+                "value": "Lisboa, a praça e o castelo"
+              }
+            ]
+          }
+        ],
+        "key": "block_56",
+        "kind": "video",
+        "variant": "inline"
+      },
+      {
+        "display": "takeover",
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Chapter by chapter"
+              },
+              {
+                "lang": "pt",
+                "value": "Capítulo a capítulo"
+              }
+            ]
+          },
+          {
+            "asset": "video/lisbon_square_castle_55s.mp4",
+            "key": "clip"
+          },
+          {
+            "asset": "images/castle_photo_1.jpg",
+            "key": "poster"
+          },
+          {
+            "asset": "video/lisbon_square_castle_55s.vtt",
+            "asset_by_language": [
+              {
+                "lang": "pt",
+                "value": "video/lisbon_square_castle_55s_pt.vtt"
+              }
+            ],
+            "key": "captions"
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The square and the castle, chapter by chapter"
+              },
+              {
+                "lang": "pt",
+                "value": "A praça e o castelo, capítulo a capítulo"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "t",
+                    "value": "0:00"
+                  },
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The square"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A praça"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "t",
+                    "value": "0:20"
+                  },
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The view"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A vista"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "t",
+                    "value": "0:28"
+                  },
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "In the castle"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "No castelo"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "chapters"
+          }
+        ],
+        "key": "block_57",
+        "kind": "video",
+        "variant": "chapters"
+      },
+      {
+        "key": "block_37",
+        "kind": "wall_locator",
+        "variant": "strip"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Next to it on the wall"
+              },
+              {
+                "lang": "pt",
+                "value": "Ao lado, na parede"
+              }
+            ]
+          }
+        ],
+        "key": "block_38",
+        "kind": "wall_locator",
+        "variant": "neighbours"
+      },
+      {
+        "fields": [
+          {
+            "asset": "images/castle_map.jpg",
+            "key": "map"
+          },
+          {
+            "key": "lat",
+            "number": 38.7139
+          },
+          {
+            "key": "lng",
+            "number": -9.1334
+          },
+          {
+            "key": "maps_url",
+            "value": "https://www.openstreetmap.org/?mlat=38.71390&mlon=-9.13340#map=17/38.71390/-9.13340"
+          }
+        ],
+        "key": "block_39",
+        "kind": "today_map",
+        "variant": "static"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "From the panel to today"
+              },
+              {
+                "lang": "pt",
+                "value": "Do painel a hoje"
+              }
+            ]
+          },
+          {
+            "asset": "images/castle_map.jpg",
+            "key": "map"
+          },
+          {
+            "key": "lat",
+            "number": 38.7139
+          },
+          {
+            "key": "lng",
+            "number": -9.1334
+          },
+          {
+            "key": "maps_url",
+            "value": "https://www.openstreetmap.org/?mlat=38.71390&mlon=-9.13340#map=17/38.71390/-9.13340"
+          }
+        ],
+        "key": "block_40",
+        "kind": "today_map",
+        "variant": "bridge"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Also worth seeing"
+              },
+              {
+                "lang": "pt",
+                "value": "Também vale a pena ver"
+              }
+            ]
+          },
+          {
+            "key": "source",
+            "value": "manual"
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "poi",
+                    "value": "lamp_military"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "poi",
+                    "value": "lamp_religious"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "poi",
+                    "value": "lamp_residential"
+                  }
+                ]
+              }
+            ],
+            "key": "items"
+          }
+        ],
+        "key": "block_41",
+        "kind": "related",
+        "variant": "carousel"
+      },
+      {
+        "fields": [
+          {
+            "key": "source",
+            "value": "nearest"
+          }
+        ],
+        "key": "block_42",
+        "kind": "related",
+        "variant": "next_along_wall"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "question",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "In which year did Afonso Henriques take the castle?"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Em que ano tomou D. Afonso Henriques o castelo?"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_1",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1095"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1095"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_2",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1147"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1147"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_3",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "1255"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "1255"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "correct",
+                    "value": "2"
+                  },
+                  {
+                    "key": "explanation",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The siege of Lisbon lasted about four months and ended in the autumn of 1147."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O cerco de Lisboa durou cerca de quatro meses e terminou no outono de 1147."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "question",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "What is the keep of a castle?"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O que é a torre de menagem de um castelo?"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_1",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The gate tower"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A torre da porta"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_2",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The strongest tower, the last refuge"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A torre mais forte, o último refúgio"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_3",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The tower with the bell"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A torre do sino"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "correct",
+                    "value": "2"
+                  },
+                  {
+                    "key": "explanation",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "When the walls fell, the defenders retreated into the keep."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Quando as muralhas caíam, os defensores recolhiam à torre de menagem."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "question",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Which animals walk freely in the castle gardens?"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Que animais andam à solta nos jardins do castelo?"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_1",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Peacocks"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Pavões"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_2",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Flamingos"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Flamingos"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_3",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Swans"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Cisnes"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "correct",
+                    "value": "1"
+                  },
+                  {
+                    "key": "explanation",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Peacocks have lived in the gardens for a very long time."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Há pavões nos jardins há muito tempo."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "questions"
+          }
+        ],
+        "key": "block_43",
+        "kind": "knowledge_check",
+        "variant": "multiple_choice"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "question",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "A curtain wall joins the towers of a castle."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Uma cortina de muralhas liga as torres de um castelo."
+                      }
+                    ]
+                  },
+                  {
+                    "flag": true,
+                    "key": "is_true"
+                  },
+                  {
+                    "key": "explanation",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "It runs between the towers and closes the ring."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Corre entre as torres e fecha o anel."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "question",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The castle was never used as a prison."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O castelo nunca serviu de prisão."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "is_true"
+                  },
+                  {
+                    "key": "explanation",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "After the court left it served as a barracks and a prison."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Depois de a corte sair, serviu de quartel e de prisão."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "questions"
+          },
+          {
+            "flag": true,
+            "key": "show_after_viewed"
+          }
+        ],
+        "key": "block_44",
+        "kind": "knowledge_check",
+        "variant": "true_false_swipe"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "question",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Which picture shows the river front BEFORE the earthquake?"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Qual das imagens mostra a frente ribeirinha ANTES do terramoto?"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_1",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The painting"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A pintura"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "option_2",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The photograph"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A fotografia"
+                      }
+                    ]
+                  },
+                  {
+                    "asset": "images/paco_before_1755.jpg",
+                    "key": "image_1"
+                  },
+                  {
+                    "asset": "images/paco_after_today.jpg",
+                    "key": "image_2"
+                  },
+                  {
+                    "key": "correct",
+                    "value": "1"
+                  },
+                  {
+                    "key": "explanation",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The painting still shows the palace and its domed tower."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A pintura ainda mostra o paço e o seu torreão."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "questions"
+          }
+        ],
+        "key": "block_45",
+        "kind": "knowledge_check",
+        "variant": "image_choice"
+      },
+      {
+        "fields": [
+          {
+            "key": "question",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Which part of the castle would you visit first?"
+              },
+              {
+                "lang": "pt",
+                "value": "Que parte do castelo visitaria primeiro?"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The keep"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A torre de menagem"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The curtain wall"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A muralha"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "text",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The gatehouse"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A porta principal"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "options"
+          }
+        ],
+        "key": "block_48",
+        "kind": "poll",
+        "variant": "bars"
+      },
+      {
+        "fields": [
+          {
+            "key": "item_name",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Stamp of the castle"
+              },
+              {
+                "lang": "pt",
+                "value": "Selo do castelo"
+              }
+            ]
+          },
+          {
+            "key": "series",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Castles and towers"
+              },
+              {
+                "lang": "pt",
+                "value": "Castelos e torres"
+              }
+            ]
+          }
+        ],
+        "key": "block_49",
+        "kind": "collect",
+        "variant": "add_to_story"
+      },
+      {
+        "fields": [
+          {
+            "key": "question",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Was this description useful?"
+              },
+              {
+                "lang": "pt",
+                "value": "Esta descrição foi útil?"
+              }
+            ]
+          }
+        ],
+        "key": "block_46",
+        "kind": "feedback",
+        "variant": "thumbs"
+      },
+      {
+        "key": "block_47",
+        "kind": "feedback",
+        "variant": "stars"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "speaker",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The stonemason"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O pedreiro"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "line",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Welcome to the castle. Do you know why its walls are so thick?"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Bem-vindo ao castelo. Sabe porque as suas muralhas são tão grossas?"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "choice_1",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "No, tell me"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Não, conte-me"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "reply_1",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Because it had to hold out against a siege for weeks."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Porque tinha de resistir a um cerco durante semanas."
+                      }
+                    ]
+                  },
+                  {
+                    "key": "choice_2",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Yes, for defence"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Sim, para defesa"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "reply_2",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Then you have a good eye."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Então tem bom olho."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "speaker",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The stonemason"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O pedreiro"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "line",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The keep is the last refuge: the tallest tower, with the thickest walls."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "A torre de menagem é o último refúgio: a torre mais alta, com as paredes mais grossas."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "speaker",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The stonemason"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O pedreiro"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "line",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Come back at sunset: the stones turn gold."
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Volte ao entardecer: as pedras ficam douradas."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "lines"
+          }
+        ],
+        "key": "block_50",
+        "kind": "dialogue",
+        "variant": "choices"
+      },
+      {
+        "key": "block_51",
+        "kind": "show_on_wall",
+        "variant": "button"
+      },
+      {
+        "key": "block_52",
+        "kind": "show_on_wall",
+        "variant": "with_neighbours"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "How big is it?"
+              },
+              {
+                "lang": "pt",
+                "value": "Qual é o tamanho?"
+              }
+            ]
+          },
+          {
+            "key": "object",
+            "value": "smartphone"
+          },
+          {
+            "key": "width_cm",
+            "number": 32.0
+          },
+          {
+            "key": "height_cm",
+            "number": 58.0
+          },
+          {
+            "key": "poi_label",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The tile panel"
+              },
+              {
+                "lang": "pt",
+                "value": "O painel de azulejos"
+              }
+            ]
+          },
+          {
+            "key": "caption",
+            "text": [
+              {
+                "lang": "en",
+                "value": "As tall as almost four phones standing on top of each other."
+              },
+              {
+                "lang": "pt",
+                "value": "Tão alto como quase quatro telemóveis empilhados."
+              }
+            ]
+          }
+        ],
+        "key": "block_53",
+        "kind": "size_comparison"
+      },
+      {
+        "fields": [
+          {
+            "asset": "audio/guide_castle_en.mp3",
+            "asset_by_language": [
+              {
+                "lang": "pt",
+                "value": "audio/guide_castle_pt.mp3"
+              }
+            ],
+            "key": "clip"
+          },
+          {
+            "asset": "audio/guide_castle_en.vtt",
+            "asset_by_language": [
+              {
+                "lang": "pt",
+                "value": "audio/guide_castle_pt.vtt"
+              }
+            ],
+            "key": "captions"
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Guided tour of the castle"
+              },
+              {
+                "lang": "pt",
+                "value": "Visita guiada ao castelo"
+              }
+            ]
+          }
+        ],
+        "key": "block_54",
+        "kind": "audio_guide",
+        "variant": "hero_chip"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Listen"
+              },
+              {
+                "lang": "pt",
+                "value": "Ouça"
+              }
+            ]
+          },
+          {
+            "asset": "audio/guide_castle_en.mp3",
+            "asset_by_language": [
+              {
+                "lang": "pt",
+                "value": "audio/guide_castle_pt.mp3"
+              }
+            ],
+            "key": "clip"
+          },
+          {
+            "asset": "audio/guide_castle_en.vtt",
+            "asset_by_language": [
+              {
+                "lang": "pt",
+                "value": "audio/guide_castle_pt.vtt"
+              }
+            ],
+            "key": "captions"
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "Guided tour of the castle"
+              },
+              {
+                "lang": "pt",
+                "value": "Visita guiada ao castelo"
+              }
+            ]
+          }
+        ],
+        "key": "block_55",
+        "kind": "audio_guide",
+        "variant": "player"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Great Panorama of Lisbon, castle detail (tile panel, photo)"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O Grande Panorama de Lisboa, pormenor do castelo (painel de azulejos, fotografia)"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "author",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "RickMorais"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "RickMorais"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "licence",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "CC BY-SA 4.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "CC BY-SA 4.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The castle: photographs"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O castelo: fotografias"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "author",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "deror_avi; Ricardo Tulio Gandelman; jad99; to lobato; Robert Nyman; Dguendel; Aleksandr Zykov; Peter; Massimo Catarinella"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "deror_avi; Ricardo Tulio Gandelman; jad99; to lobato; Robert Nyman; Dguendel; Aleksandr Zykov; Peter; Massimo Catarinella"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "licence",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "CC BY / CC BY-SA (each file in SOURCES.md)"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "CC BY / CC BY-SA (cada ficheiro em SOURCES.md)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Lisbon, the square and the castle (video, three clips joined)"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Lisboa, a praça e o castelo (vídeo, três clips reunidos)"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "author",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "deror_avi"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "deror_avi"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "licence",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "CC BY-SA 3.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "CC BY-SA 3.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Map"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Mapa"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "author",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "OpenStreetMap contributors"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "OpenStreetMap contributors"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "licence",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "ODbL"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "ODbL"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Text"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Texto"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "author",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Written for this wall from general historical knowledge, in the writers' own words"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Texto escrito para esta parede a partir de conhecimento histórico geral, com palavras próprias"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "sources"
+          }
+        ],
+        "key": "block_15",
+        "kind": "sources",
+        "variant": "list"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The Great Panorama of Lisbon, castle detail (tile panel, photo)"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O Grande Panorama de Lisboa, pormenor do castelo (painel de azulejos, fotografia)"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "author",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "RickMorais"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "RickMorais"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "licence",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "CC BY-SA 4.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "CC BY-SA 4.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "The castle: photographs"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "O castelo: fotografias"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "author",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "deror_avi; Ricardo Tulio Gandelman; jad99; to lobato; Robert Nyman; Dguendel; Aleksandr Zykov; Peter; Massimo Catarinella"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "deror_avi; Ricardo Tulio Gandelman; jad99; to lobato; Robert Nyman; Dguendel; Aleksandr Zykov; Peter; Massimo Catarinella"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "licence",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "CC BY / CC BY-SA (each file in SOURCES.md)"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "CC BY / CC BY-SA (cada ficheiro em SOURCES.md)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Lisbon, the square and the castle (video, three clips joined)"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Lisboa, a praça e o castelo (vídeo, três clips reunidos)"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "author",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "deror_avi"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "deror_avi"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "licence",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "CC BY-SA 3.0"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "CC BY-SA 3.0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Map"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Mapa"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "author",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "OpenStreetMap contributors"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "OpenStreetMap contributors"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "licence",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "ODbL"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "ODbL"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "title",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Text"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Texto"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "author",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Written for this wall from general historical knowledge, in the writers' own words"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Texto escrito para esta parede a partir de conhecimento histórico geral, com palavras próprias"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "key": "sources"
+          },
+          {
+            "key": "content_status",
+            "value": "verified"
+          }
+        ],
+        "key": "block_16",
+        "kind": "sources",
+        "variant": "with_confidence"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "On the wall"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Na parede"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "action",
+                    "value": "show_on_wall"
+                  }
+                ]
+              }
+            ],
+            "key": "actions"
+          }
+        ],
+        "key": "block_17",
+        "kind": "actions",
+        "variant": "circles"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "See it on the wall"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Ver na parede"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "action",
+                    "value": "show_on_wall"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "label"
+                  },
+                  {
+                    "key": "action",
+                    "value": "open_block"
+                  },
+                  {
+                    "key": "target",
+                    "value": "block_55"
+                  }
+                ]
+              },
+              {
+                "fields": [
+                  {
+                    "key": "label",
+                    "text": [
+                      {
+                        "lang": "en",
+                        "value": "Read the sources"
+                      },
+                      {
+                        "lang": "pt",
+                        "value": "Ler as fontes"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "action",
+                    "value": "open_block"
+                  },
+                  {
+                    "key": "target",
+                    "value": "block_15"
+                  }
+                ]
+              }
+            ],
+            "key": "actions"
+          }
+        ],
+        "key": "block_18",
+        "kind": "actions",
+        "variant": "pill_row"
+      },
+      {
+        "fields": [
+          {
+            "items": [
+              {
+                "fields": [
+                  {
+                    "key": "label"
+                  },
+                  {
+                    "key": "action",
+                    "value": "show_on_wall"
+                  }
+                ]
+              }
+            ],
+            "key": "actions"
+          }
+        ],
+        "key": "block_19",
+        "kind": "actions",
+        "variant": "sticky_cta"
+      },
+      {
+        "display": "takeover",
+        "fields": [
+          {
+            "asset": "default:azulejo_arch",
+            "key": "model"
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The stone arch"
+              },
+              {
+                "lang": "pt",
+                "value": "O arco de pedra"
+              }
+            ]
+          }
+        ],
+        "key": "block_58",
+        "kind": "model_3d",
+        "variant": "turntable"
+      },
+      {
+        "fields": [
+          {
+            "asset": "models/146267-LivingRoom2-tex.glb",
+            "key": "model"
+          },
+          {
+            "flag": true,
+            "key": "auto_spin"
+          },
+          {
+            "key": "fit",
+            "value": "visible"
+          }
+        ],
+        "key": "block_59",
+        "kind": "model_3d",
+        "variant": "turntable"
+      },
+      {
+        "fields": [
+          {
+            "asset": "default:tiled_room_360",
+            "key": "panorama"
+          }
+        ],
+        "key": "block_60",
+        "kind": "panorama_360",
+        "variant": "drag"
+      },
+      {
+        "display": "takeover",
+        "fields": [
+          {
+            "asset": "default:tiled_room_360",
+            "key": "panorama"
+          },
+          {
+            "key": "start_heading",
+            "number": 90.0
+          },
+          {
+            "key": "title",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The tiled room"
+              },
+              {
+                "lang": "pt",
+                "value": "A sala de azulejos"
+              }
+            ]
+          }
+        ],
+        "key": "block_61",
+        "kind": "panorama_360",
+        "variant": "gyro"
+      },
+      {
+        "fields": [
+          {
+            "key": "heading",
+            "text": [
+              {
+                "lang": "en",
+                "value": "The arch, here in the room"
+              },
+              {
+                "lang": "pt",
+                "value": "O arco, aqui na sala"
+              }
+            ]
+          },
+          {
+            "asset": "default:azulejo_arch",
+            "key": "model"
+          }
+        ],
+        "key": "block_62",
+        "kind": "place_in_ar",
+        "variant": "button"
+      }
+    ],
+    "last_block_number": 62
+  },
+  "category": "royal_government",
+  "editor_rotation_deg": 151.9816,
+  "editor_rotation_x_deg": 342.31494,
+  "editor_rotation_z_deg": 8.911751,
+  "has_status": true,
+  "hierarchy_level_key": "level_1",
+  "name": "St George's Castle",
+  "position": {
+    "x": -0.859,
+    "y": -1.142,
+    "z": -3.857
+  },
+  "search_keywords": [
+    "Castelo de São Jorge"
+  ],
+  "status_level_key": "intact",
+  "summary": "Medieval castle and royal palace above Lisbon"
+}

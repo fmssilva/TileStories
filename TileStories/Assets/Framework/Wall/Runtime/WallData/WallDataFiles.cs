@@ -22,10 +22,20 @@ namespace TileStories.Wall
     {
         private static readonly Regex Slug = new Regex("^[a-z0-9][a-z0-9_]*$");
 
-        // config -> its files and its developer switches. Throws when a place id is not a file-safe slug or a model path has no home.
-        public static WallDataSplit Split(WallConfigData config)
+        // The developer switches' key among the document texts (Editor state, never a file: undo and the live push still see it)
+        public const string DeveloperSwitchesKey = "#developer-switches";
+
+        // True when the id can name a place file
+        public static bool IsSlug(string id) => id != null && Slug.IsMatch(id);
+
+        // config -> its files and its developer switches. Throws when a place id is not a file-safe slug, two places share an id, or
+        // a model path has no home.
+        public static WallDataSplit Split(WallConfigData config) => SplitJson(JsonUtility.ToJson(config));
+
+        // The same split from the config's JsonUtility text (the undo history holds that text already)
+        public static WallDataSplit SplitJson(string configJson)
         {
-            var c = (JsonObject)JsonTree.Parse(JsonUtility.ToJson(config));
+            var c = (JsonObject)JsonTree.Parse(configJson);
             var split = new WallDataSplit();
 
             foreach (string path in WallDataFileMap.DeveloperSwitchPaths)
@@ -56,10 +66,12 @@ namespace TileStories.Wall
                 split.Files[file.Path] = doc;
             }
 
+            var seen = new HashSet<string>(StringComparer.Ordinal);
             foreach (var poi in places)
             {
                 string id = IdOf(poi);
                 if (!Slug.IsMatch(id)) throw new ArgumentException("place id '" + id + "' is not a file-safe slug");
+                if (!seen.Add(id)) throw new ArgumentException("two places share the id '" + id + "'");
                 var body = Header(WallDataFileMap.PlaceFamily, id);
                 foreach (var member in poi.Members)
                     if (member.Key != "id") body.Set(member.Key, member.Value);
@@ -112,7 +124,90 @@ namespace TileStories.Wall
 
             if (developerSwitches != null)
                 foreach (var member in developerSwitches.Members) SetPath(c, member.Key, member.Value);
+            FillDefaults(c, typeof(WallConfigData));
             return JsonUtility.FromJson<WallConfigData>(c.ToCompact());
+        }
+
+        // Every field a file dropped, put back from its type's initializer at any depth (livingroom_split.py's fill). JsonUtility does
+        // not do it for a field with no initializer: a dropped string reads back null and a dropped list null, where the whole config
+        // held "" and [] (found by M1 part 2: a text entry's value came back null). Filled first, the wall reads exactly as before.
+        public static void FillDefaults(JsonNode node, Type type)
+        {
+            if (node is JsonArray array)
+            {
+                var element = ElementType(type);
+                if (element != null && IsRecord(element)) foreach (var item in array.Items) FillDefaults(item, element);
+                return;
+            }
+            if (!(node is JsonObject o) || !IsRecord(type)) return;
+            foreach (var d in DefaultTree(type).Members)
+                if (!o.Has(d.Key)) o.Set(d.Key, JsonTree.Parse(d.Value.ToCompact()));
+            foreach (var member in o.Members.ToList())
+            {
+                var field = SerializedField(type, member.Key);
+                if (field != null) FillDefaults(member.Value, field.FieldType);
+            }
+        }
+
+        // A fresh instance of the type as JsonUtility writes it (its initializers), cached per type
+        public static JsonObject DefaultTree(Type type)
+        {
+            lock (DefaultTrees)
+            {
+                if (!DefaultTrees.TryGetValue(type, out var tree))
+                    DefaultTrees[type] = tree = (JsonObject)JsonTree.Parse(JsonUtility.ToJson(Activator.CreateInstance(type)));
+                return tree;
+            }
+        }
+
+        private static readonly Dictionary<Type, JsonObject> DefaultTrees = new Dictionary<Type, JsonObject>();
+
+        // The field JsonUtility writes under name: public or [SerializeField], not static, not [NonSerialized]
+        public static System.Reflection.FieldInfo SerializedField(Type type, string name)
+        {
+            var field = type.GetField(name, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+            if (field == null || field.IsNotSerialized) return null;
+            return field.IsPublic || field.IsDefined(typeof(SerializeField), true) ? field : null;
+        }
+
+        // A list's or array's element type, or null
+        public static Type ElementType(Type type)
+        {
+            if (type.IsArray) return type.GetElementType();
+            if (type.IsGenericType && typeof(System.Collections.IList).IsAssignableFrom(type)) return type.GetGenericArguments()[0];
+            return null;
+        }
+
+        // A record JsonUtility writes as an object (a [Serializable] class or struct, a Unity vector or colour)
+        public static bool IsRecord(Type type) =>
+            !type.IsPrimitive && !type.IsEnum && type != typeof(string) && type != typeof(decimal) && ElementType(type) == null
+            && !typeof(UnityEngine.Object).IsAssignableFrom(type) && (type.IsValueType || type.GetConstructor(Type.EmptyTypes) != null);
+
+        // Every document's compact text by its path under Data/, and the developer switches under DeveloperSwitchesKey: what one undo
+        // step compares and restores. Null when the config cannot split (a place id that is not a slug, two places sharing an id).
+        public static SortedDictionary<string, string> DocumentTexts(string configJson)
+        {
+            WallDataSplit split;
+            try { split = SplitJson(configJson); }
+            catch (Exception e) when (e is ArgumentException || e is InvalidOperationException) { return null; }
+            var texts = new SortedDictionary<string, string>(StringComparer.Ordinal);
+            foreach (var file in split.Files) texts[file.Key] = file.Value.ToCompact();
+            texts[DeveloperSwitchesKey] = split.DeveloperSwitches.ToCompact();
+            return texts;
+        }
+
+        // DocumentTexts back into one WallConfigData
+        public static WallConfigData AssembleTexts(IReadOnlyDictionary<string, string> texts)
+        {
+            var files = new SortedDictionary<string, JsonObject>(StringComparer.Ordinal);
+            JsonObject switches = null;
+            foreach (var text in texts)
+            {
+                var tree = (JsonObject)JsonTree.Parse(text.Value);
+                if (text.Key == DeveloperSwitchesKey) switches = tree;
+                else files[text.Key] = tree;
+            }
+            return Assemble(files, switches);
         }
 
         // The value at a dotted path, or null

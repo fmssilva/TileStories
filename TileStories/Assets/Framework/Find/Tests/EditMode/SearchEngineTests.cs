@@ -300,8 +300,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ShippedWall_EveryPoiIsFoundByItsOwnName()
         {
-            var config = JsonUtility.FromJson<WallConfigData>(
-                File.ReadAllText(TestPaths.WallConfig));
+            var config = TestWall.Load();
             var index = Index(config);
             foreach (var poi in config.pois)
                 Assert.IsTrue(index.Search(poi.name, SelectFilterSearchOptions.ToSearchOptions(config.select_filter_search.search))

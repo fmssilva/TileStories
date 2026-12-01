@@ -242,15 +242,16 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ShippedConfigs_UseTheBlock_NoOldFlatField_AndBothCopiesAgreeOnIt()
         {
-            string apps = File.ReadAllText(TestPaths.WallConfig);
-            string streaming = File.ReadAllText(TestPaths.WallStreamingConfig);
+            // - the authored markers.json and the baked copy (what a device reads)
+            string apps = File.ReadAllText(Path.Combine(TestPaths.WallData, "markers.json"));
+            string streaming = BakedWall.IndexText();
             foreach (string flat in new[] { "\"selection_highlight_enabled\"", "\"minimap_enabled\"", "\"search_filter_select_enabled\"", "\"wall_bounds\"", "\"zoom_on_select_trigger\"" })
             {
                 Assert.IsFalse(apps.Contains(flat), "authoring config still has " + flat);
                 Assert.IsFalse(streaming.Contains(flat), "StreamingAssets config still has " + flat);
             }
-            var a = JsonUtility.FromJson<WallConfigData>(apps);
-            var s = JsonUtility.FromJson<WallConfigData>(streaming);
+            var a = TestWall.Load();
+            var s = BakedWall.Load();
             Assert.AreEqual(JsonUtility.ToJson(a.select_filter_search), JsonUtility.ToJson(s.select_filter_search), "both copies agree");
             Assert.IsFalse(s.search_demo.enabled, "the shipped copy has the dev-only demo off");
         }

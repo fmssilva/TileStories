@@ -36,8 +36,8 @@ namespace TileStories.Tests
         public IEnumerator SetUp()
         {
             WallConfigData config = null;
-            yield return WallConfigLoader.LoadFromStreamingAssets("LivingRoom/config.json", c => config = c);
-            Assert.IsNotNull(config, "StreamingAssets/LivingRoom/config.json must load for this test.");
+            yield return TestWall.LoadAsync( c => config = c);
+            Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load for this test.");
             _config = config;
             _config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();   // keep the effects grid off
             _config.outline_preview = new OutlinePreviewSettings { enabled = false, base_poi_id = "" };

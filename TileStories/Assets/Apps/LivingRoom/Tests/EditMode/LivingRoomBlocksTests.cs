@@ -65,7 +65,8 @@ namespace TileStories.LivingRoom.Tests
             return config;
         }
 
-        private static WallConfigData ShippedConfig() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText(AppFolder + "/config.json"));
+        // The app's own wall as Play Mode reads it: its Data/ assembled (the developer switches at their defaults)
+        private static WallConfigData ShippedConfig() => TileStories.Wall.AuthoringWallDataSource.LoadFolder(AppFolder + "/Data");
 
         // ---------------- registration ----------------
 

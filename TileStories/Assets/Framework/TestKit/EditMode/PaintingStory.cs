@@ -17,8 +17,9 @@ namespace TileStories.Editor.Tests
     // framework's own `story` kind arrives with its view at S2. Expected values are read from the shipped blocks, never typed again.
     internal sealed class PaintingStory
     {
-        public const string ConfigPath = TestPaths.WallConfig;
-        public const string StreamingConfigPath = TestPaths.WallStreamingConfig;
+        // The two copies of the wall a round trip is checked on: as the Editor authors it, and as a device reads it
+        public const string AuthoredCopy = "authored";
+        public const string BakedCopy = "baked";
         public const string PaintingId = ReferenceCard.Golden;
         public const string StoryKindKey = "test_story";
         public const string PageField = "page";
@@ -62,7 +63,10 @@ namespace TileStories.Editor.Tests
             return registry;
         }
 
-        public static WallConfigData ShippedConfig() => JsonUtility.FromJson<WallConfigData>(File.ReadAllText(ConfigPath));
+        public static WallConfigData ShippedConfig() => TestWall.Load();
+
+        // One copy's JsonUtility text (pretty, as the old config.json was written)
+        public static string CopyText(string copy) => JsonUtility.ToJson(copy == BakedCopy ? BakedWall.Load() : TestWall.Load(), prettyPrint: true);
 
         // The story on The Painting of a fresh shipped config
         public static PaintingStory Build()

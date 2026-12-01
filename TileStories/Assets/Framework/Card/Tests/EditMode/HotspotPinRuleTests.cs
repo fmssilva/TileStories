@@ -21,7 +21,7 @@ namespace TileStories.Editor.Tests
         private const string WaitsForReading = "block_44";
 
         private static WallConfigData Shipped() =>
-            JsonUtility.FromJson<WallConfigData>(File.ReadAllText(TestPaths.WallConfig));
+            TestWall.Load();
 
         private static System.Collections.Generic.HashSet<string> LampTargets(WallConfigData config, bool revealed = false)
         {
