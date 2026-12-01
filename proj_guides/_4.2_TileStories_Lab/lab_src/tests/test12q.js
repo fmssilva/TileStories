@@ -19,7 +19,7 @@
 //          label), the rumble, the cracks, the fall, the river, the fire and the quiet each drawn, each sound played once at its part
 //          from its place, haptic pulses, then the rebuilding line, the tour on; lowered it goes on in the rest view; Skip: the
 //          rebuilding still follows (in Fun's run, muted: every sound silent and why); Fun on a Quick visit (the region, the gentle
-//          version, no river, no fire, its gaiola placeholder); Calm (five stills, no pulses); Reduce Motion on a tier 1 phone (the
+//          version, no river, no fire, its gaiola placeholder); Calm (four stills, one an act, no pulses); Reduce Motion on a tier 1 phone (the
 //          region, four stills, no pulses).
 // [lines]  the line registry lists the look-back lines (left and right for every place a tour plays on: round P10.0, the five with a card), the scene's notice, offer (each visit's length), quiet and rebuilding lines
 //          for each audience, and the tile's ask, EN and PT.

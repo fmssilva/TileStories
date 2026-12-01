@@ -97,6 +97,8 @@ function sgRowHtml(p,e){var to=placeById(linkOther(e,p.id)),st=linkState(e),q=es
       (offs.length?'<br><span class="sub">Left out: </span>'+offs.map(function(f){return'<button class="del" type="button" data-sgdo="'+esc("on|"+p.id+"|"+to.id+"|"+f)+'">'+esc(SG_FACET_NAME[f]||f)+' · Put back</button>'}).join(" "):"")+'</div>';
     var b=function(k,label){return'<button class="ubtn sm" type="button" data-sgdo="'+esc(k+"|"+p.id+"|"+to.id)+'">'+label+'</button>'};
     h+='<div class="btnrow">'+(st==="hidden"?b("show","Show again"):(st==="glance"||st==="proposed"?b("confirm","Confirm"):"")+(e.own?b("unlink","Remove the link"):b("why","Edit the why"))+b("hide","Hide"))+'</div>';return h},3)}
+/* its words' owner by name (Languages & Terms, the scope bar's empty list) */
+COMP["pl:links"]=["Places","the POI › Identity › Linked places"];
 edPart("pl:links",function(){var p=placeEdited();if(!p)return"";var Ls=placeLinks(p),glance=Ls.top.concat(Ls.more).filter(function(e){return linkState(e)==="glance"}).length,n=Ls.top.length+Ls.more.length;
   return fo("pl:links",'Linked places <span class="sub">· Linked: '+n+(glance?' · to glance at: '+glance:"")+'</span>',null,function(){
     var h=note("The places this one links to: the code proposes them from the facts the two share (Its facts, What it is), each with its reason and its strength (the dots); your own links first. Nothing needs a click: a proposal works as it is. <b>Confirm</b> takes away \"to glance at\", <b>Edit the why</b> makes it your own link with your words, <b>Hide</b> keeps the pair from ever being suggested. Read by the Related block (Linked), the tour's end and, later, Azu's suggestions.")+

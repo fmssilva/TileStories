@@ -84,6 +84,8 @@ function ssPlanHtml(cur){var W=D.wall.plane.w,H=140,y0=12,k=(H-y0-14)/SS_RULES.p
     '<text x="'+s.x+'" y="'+(y(s.backM)+4).toFixed(1)+'" text-anchor="middle" font-size="12" font-weight="700" '+sty("fill:var(--u-dark)")+'>'+(i+1)+'</text>'});
   return h+'</svg>'}
 function ssCur(){var id=Object.keys(ui.op).filter(function(k){return k.indexOf("ss:")===0&&ui.op[k]})[0];return id?ssById(id.slice(3)):null}
+/* its words' owner by name (Languages & Terms, the scope bar's empty list) */
+COMP["wall:spots"]=["Places","The wall · Safe standing spots"];
 edPart("wall:spots",function(){var Ls=ssList(),W=Math.round(D.wall.plane.w),miss=ssUnreached(Ls,D.wall.pois.filter(function(p){return p.card&&!p.soon}));
   return fo("wall:spots",'Safe standing spots <span class="sub">· '+Ls.length+(Ls.length===1?" spot":" spots")+' · where a visitor stands, on the floor plan in front of the wall</span>',null,function(){
     return note("Where a visitor stands safely and sees the painting well. At a tour's start on the wall the guide names the spot whose reach holds the place (once a spot a visit); nearer than Too close the phone says A step back. The Lab's three are stand-ins of the museum's room: the real wall's come from the floor plan of the tracking spike (Unity: StandingSpot on the Immersal map's floor, placed with the Scene view's handles).")+

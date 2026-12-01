@@ -11,6 +11,7 @@
 //   tab), on Shown brings one back under each;
 // [empty] the PT word emptied (Ctrl+A, Delete) shows nothing on the phone on PT, a ⚠ on its row ("Empty for PT"), +1 on the bar's
 //   "⚠ n empty", whose list names it and opens its row; EN untouched (its box, no ⚠, the phone on EN shows it); no "missing" mark left;
+//   (fix G, 2026-12-01) every row of the list names its place by names (Screens › On tap › …), never an owner's id (n:ontap, pl:links);
 // [widget] every Editor input, text area and select bound to one language carries data-kw (only kWords writes it: a static scan of src/),
 //   apart from the table that compares the languages on purpose (the Texts check's data-loc) and
 //   one setting per language that is not a word (7.x Voice in this browser, LAB ONLY: a browser voice for the language now).
@@ -92,6 +93,9 @@ const fs = require('fs'), path = require('path');
   const li = await R('JSON.stringify([].map.call(document.querySelectorAll("#pbar .pempties__row"),function(r){return r.textContent}))').then(JSON.parse);
   const at = li.findIndex(x => /Story page › row \d+ › .*Text/.test(x) && /PT · Expert$/.test(x));
   ok('[empty] the list names it (the Story page\'s row, its field, PT · Expert: a content word\'s cell)', at >= 0, li.slice(0, 4));
+  const raw = await R('JSON.stringify([].map.call(document.querySelectorAll("#pbar .pempties__f"),function(r){return r.textContent}).filter(function(t){return/^[a-z0-9]+:[a-z0-9]/i.test(t)}))').then(JSON.parse);
+  const tapName = await R('ownerName("n:ontap")+" | "+ownerName("pl:links")+" | "+ownerName("wall:spots")');
+  ok('[empty] every row of the list names its place by names, never an owner\'s id (On tap\'s Take me there: Screens › On tap › …; fix G)', raw.length === 0 && /^Screens › On tap \| Places › /.test(tapName) && !/pl:links|wall:spots/.test(tapName), { raw: raw.slice(0, 4), tapName });
   if (at >= 0) { await R('ui.tab="app";renderEditor();""'); await tap('#pbar .pempties__row >> nth=' + at); }
   const back = await R('JSON.stringify({tab:ui.tab,box:!!ed.querySelector(\'[data-field="r2.c|text|pt"]\'),lang:scopeBarAt().lang})').then(JSON.parse);
   ok('[empty] its link opens the row: Places, the PT box, the bar on PT', back.tab === 'places' && back.box && back.lang === 'pt', back);

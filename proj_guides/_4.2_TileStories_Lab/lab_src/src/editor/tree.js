@@ -40,8 +40,8 @@ var ED_TABS=[
   {id:"words",label:"Languages & Terms",cls:"w",src:"words",line:"The wall's languages and its shared words. Every other word is edited where it is used.",
     help:"The terms are one list the search and the card both read. The Texts check lists every text of the wall: a text edited there is the same value as at its part."}];
 var ED_NODES=[
-  {id:"1.1",tab:"app",title:"Profiles",sub:"the audiences and the visit lengths a visitor picks, each defined once",fo:"ap:prof",
-    todo:[["What an audience changes (V8): its own values across the wall","P3.5b"],["What a visit length changes (V11)","P3.5b"],["Interests: the emphasis rule (glow and ★ on markers, first among pointers)","P4"]]},
+  {id:"1.1",tab:"app",title:"Profiles",sub:"the audiences and the Depth levels a visitor picks, each defined once",fo:"ap:prof",
+    todo:[["What an audience changes (V8): its own values across the wall","P3.5b"],["What a Depth level changes (V11)","P3.5b"],["Interests: the emphasis rule (glow and ★ on markers, first among pointers)","P4"]]},
   {id:"1.2",tab:"app",title:"Design system",sub:"the theme and mode, depth and motion, the shared UI components, the ThemeAsset's additions",
     todo:[["What a theme changes (V9): Premium's or Playful's own values across the wall","P3.5b"],["Playful's doodles in UI icons (W's kids kit)","P4"],["The action bar's look","P4"]]},
   {id:"1.3",tab:"app",title:"Screens",sub:"the screens around the wall: Onboarding, Settings and You",

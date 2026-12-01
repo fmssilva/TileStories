@@ -96,6 +96,8 @@ const { chromium, labUrl } = require('./pw');
   // ---------- [consent] ----------
   await R(base + 'P.fb={consent:null,id:"",session:"",variant:{},asked:{},open:{}};emit("start.done");""'); await W(500);
   const shown = await J('!!ph.querySelector(".fb-consent")');
+  const cw = await J('["fb_consent_line","fb_consent_study"].map(function(k){var w=D.words.tx[k];return[/crash report/.test(w.en)&&/AI service/.test(w.en),/relatório de erro/.test(w.pt)&&/serviço de IA/.test(w.pt)]}).concat([/crash report/.test((ph.querySelector(".fb-consent")||{}).textContent||"")])');
+  ok('[consent] its words (EN and PT, the line and the study\'s) name the crash reports (one yes for both) and that Ask\'s questions go to an AI service; the panel shows them (fix B)', JSON.stringify(cw) === '[[true,true],[true,true],true]', cw);
   await p.click('[data-fbconsent="no"]'); await W(300);
   const m0 = await J('LAB.outbox.length'); await R('pointOpen("painting");emit("card.opened","t");""'); await W(300); const m1 = await J('LAB.outbox.length');
   ok('[consent] after Start the consent shows; No thanks: a card opened sends nothing', shown && m1 === m0 && await J('P.fb.consent') === 'no', { shown, m0, m1 });

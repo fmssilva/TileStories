@@ -30,6 +30,9 @@ function deviceFrame(){var d=dev(),grid=document.querySelector(".grid"),wide=ui.
      (the column scrolls when it is taller than the window); labColScale keeps the default width at exactly 1 */
   var col=!wide&&typeof labColumnBox==="function"?labColumnBox():null;if(col&&col.w>0)k=labColScale(col,d.w);
   fit.style.transform="scale("+k+")";fit.style.width=(d.w*k)+"px";fit.style.height=(d.h*k)+"px";fit.style.transformOrigin="top left";
+  /* Lab only: the case ring (.ph's 7 px box-shadow) scales with the phone, past the bar's 10 px gap from k 1.43 on; the bar keeps 3 px
+     clear of it so it never covers the phone's foot (2026-12-01, fix E) */
+  if(pt)pt.style.marginTop=k>1?Math.ceil(7*k+3)+"px":"";
   if(grid)grid.style.gridTemplateColumns=wide?"minmax(0,"+Math.ceil(d.w*k+30)+"px) minmax(0,1fr)":"";return k}
 var deviceT=0;window.addEventListener("resize",function(){clearTimeout(deviceT);deviceT=setTimeout(deviceFrame,120)});
 /* W's device buttons, on the preview bar (the Lab's tools on the phone): their icons, pressed for the device's kind, turned in landscape */

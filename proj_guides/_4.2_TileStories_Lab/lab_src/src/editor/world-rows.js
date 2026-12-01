@@ -224,6 +224,8 @@ edPart("pl:onwall",function(){var p=placeEdited();if(!p)return note("This point 
     return fo("pw:"+u.id,esc(u.name)+' <span class="sub">· on '+esc(((p.world.shapes.filter(function(sh){return sh.key===u.placement.anchor})[0])||{name:"the wall"}).name)+'</span>',null,function(){return wrUseRows(b,u)},3)}).join(""):note("No Media here on the wall for this place.")},2)});
 
 /* ----- App › 1.3 Screens › On tap: the default look and each On-tap look ----- */
+/* its words' owner by name (Languages & Terms, the scope bar's empty list): Screens › On tap */
+COMP["n:ontap"]=["Screens","On tap"];
 edPart("tap:looks",function(){return fo("tap:looks",'On tap <span class="sub">· what a tap on a place shows: its look, and the app\'s default</span>',null,function(){
   var tags=Object.keys(TAP_TAGS).map(function(k){return[k,TAP_TAGS[k].name]}).concat([["none","None"]]),acts=Object.keys(TAP_ACTS).map(function(k){return[k,TAP_ACTS[k].name]}).concat([["none","None"]]);
   return edRefRow("Its categories: the tag's symbol and name",null,"2.1","cat:table")+row("On-tap look (default)",psel("D.effects.picks.on tap",wrLookOpts("on tap")),"Every level and place that picks none shows this.")+

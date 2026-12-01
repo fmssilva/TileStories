@@ -1,8 +1,10 @@
 // test15h (Playwright + the installed Edge, about 2 min): node tests/test15h.js -> PASS/FAIL per check. Decision pass, step 1 (calls 226,
 // 230): the sheets' gaps closed to "decided", through the Editor's and the visitor's controls.
-// [normal]  one name for the middle length (calls 143, 147 a): App › 1.7's experiment The visit length reads Quick · Normal; 6.4's beat
+// [normal]  one name for the middle length (calls 143, 147 a): App › 1.7's experiment Depth reads Quick · Normal; 6.4's beat
 //           Length reads From Normal, its Plays in "at Normal"; no "Classic" left in the App, Places, Experiences and Guide tabs (every
-//           foldout open) nor in the console's scene labels; the data key stays classic;
+//           foldout open) nor in the console's scene labels; the data key stays classic; (fix round A, C, 2026-12-01) the dimension is
+//           Depth in 1.1's line ("Now: Expert (...), Normal, Premium", no id), its subtitle, 1.7's experiment and 1.3 › Audience in
+//           Settings (no "visit length"); 1.3 › Settings panel's help lists the text sizes the phone offers, Phone · S · M · L · XL;
 // [spots]   Places › 3.1 › Tracking › Safe standing spots: the floor plan, the three stand-ins, each spot's rows; the rules (the spot whose
 //           reach holds a place, the nearest of them; the places no spot reaches; too close with its way out); + Add a spot (a real
 //           click: one spot more in the widest stretch no spot reaches, one Undo step), Remove this spot (one step); a tour's start on the
@@ -43,9 +45,14 @@ const { chromium, labUrl } = require('./pw');
   await edOpen('exp', { 'n:6.4': true, 'sty:s1_pombal': true, 'stb:s1_pombal:p2': true }, 'ui.storyEd="s1_pombal";'); await W(400);
   const st = await J('(function(){var f=ed.querySelector(\'[data-fo="stb:s1_pombal:p2"]\'),s=ed.querySelector(\'[data-fo="sty:s1_pombal"]\'),o=f?[].map.call(f.querySelectorAll("option"),function(x){return x.textContent}):[];return{len:o.filter(function(t){return/^From |Deep only/.test(t)}),plays:s?((s.textContent.match(/Plays in[^·]*·[^·]*·[^·]*/)||[""])[0]):""}})()');
   const cls = await J('(function(){var out={};["app","places","exp","guide"].forEach(function(t){ui.tab=t;ui.level=9;ui.op={};renderEditor();out[t]=(ed.textContent.match(/\\bClassic\\b/g)||[]).length});ui.level=1;out.scenes=AGSCENES.filter(function(s){return/\\bClassic\\b/.test(String(s.label||"")+JSON.stringify(s.expect||""))}).map(function(s){return s.id});out.key=PROFILE_LENGTHS.indexOf("classic")>=0;return out})()');
-  ok('[normal] 1.7 › The visit length reads Quick · Normal; 6.4\'s beat Length From Quick · From Normal · Deep only, Plays in "at Normal"; no "Classic" in the App, Places, Experiences and Guide tabs (every foldout open) nor in a console scene; the data key stays classic (calls 143, 147 a)',
-    /Quick/.test(fx) && /Normal/.test(fx) && !/Classic/.test(fx) && st.len.join() === 'From Quick,From Normal,Deep only' && /at Normal/.test(st.plays) && cls.app === 0 && cls.places === 0 && cls.exp === 0 && cls.guide === 0 && cls.scenes.length === 0 && cls.key,
+  ok('[normal] 1.7 › Depth reads Quick · Normal; 6.4\'s beat Length From Quick · From Normal · Deep only, Plays in "at Normal"; no "Classic" in the App, Places, Experiences and Guide tabs (every foldout open) nor in a console scene; the data key stays classic (calls 143, 147 a)',
+    /^Depth/.test(fx.trim()) && /Quick/.test(fx) && /Normal/.test(fx) && !/Classic|visit length/i.test(fx) && st.len.join() === 'From Quick,From Normal,Deep only' && /at Normal/.test(st.plays) && cls.app === 0 && cls.places === 0 && cls.exp === 0 && cls.guide === 0 && cls.scenes.length === 0 && cls.key,
     { fx: fx.slice(0, 200), st, cls });
+  // the Editor's words for Depth (fix A) and the Settings panel's help (fix C)
+  await edOpen('app', { 'ap:prof': true, 'n:1.3': true, 'n:setyou': true, 's8set': true, 's5settings': true }); await W(400);
+  const nm = await J('(function(){var n1=ed.querySelector(\'[data-fo="ap:prof"]\'),s8=ed.querySelector(\'[data-comp="s8set"]\')||ed.querySelector(\'[data-fo="s8set"]\'),s5=ed.querySelector(\'[data-comp="s5settings"]\')||ed.querySelector(\'[data-fo="s5settings"]\'),t=function(e){return e?e.textContent.replace(/\\s+/g," "):""};var l=t(n1);return{now:(l.match(/Now: [^.]*\\./)||[""])[0],vl:/visit length/i.test(l),s8:t(s8).slice(0,160),s5:t(s5),key:P.profile.length}})()');
+  ok('[normal] App › 1.1 names Depth, never "visit length", its line "Now: …" the option\'s name (Normal, Premium), never an id; 1.3 › Audience in Settings says the Depth; Settings panel\'s help lists Text size: Phone · S · M · L · XL (fixes A, C)',
+    /Now: .*, Normal, Premium\./.test(nm.now) && !/classic|premium/.test(nm.now) && !nm.vl && /the Depth/.test(nm.s8) && !/visit length/i.test(nm.s8) && nm.s5.indexOf('Text size: Phone · S · M · L · XL') >= 0 && !/Default \/ Large/.test(nm.s5) && nm.key === 'classic', nm);
   tsec('normal');
 
   // ---------- [spots] ----------
