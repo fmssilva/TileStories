@@ -36,8 +36,8 @@
 .gd-tp .tp-now .tw{color:var(--ts-ink-3)}.gd-tp .tp-now .tw.said,.gd-tp .tp-now .tw.on{color:var(--ts-ink)}
 .gd-tp .tw.on,.gm-now .tw.on{background:var(--ts-highlight);color:var(--ts-ink)!important;border-radius:var(--ts-radius-s);padding:0 var(--ts-space-1);margin:0 -2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .gd-tp .tp-empty{visibility:hidden}
-.gd-tp.tp-up{animation:tpup var(--ts-duration-slow) var(--ts-ease)}
-@keyframes tpup{from{transform:translateY(24px);opacity:.35}to{transform:none;opacity:1}}
+.gd-tp.tp-up{animation:tsRise var(--ts-duration-slow) var(--ts-ease)}
+
 .gd-tp.tp-mini .tp-now{font:400 var(--ts-size-chip)/var(--ts-size-heading) var(--ts-font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .gd-tp.tp-mini .tw{color:var(--ts-ink)!important}.gd-tp.tp-mini .tw.on{padding:0 var(--ts-space-1)}
 .gd-tpoff .tp-now{visibility:hidden}
@@ -220,18 +220,18 @@
 .gd-morph.go{transition:left var(--ts-duration-slow) var(--ts-ease),top var(--ts-duration-slow) var(--ts-ease),width var(--ts-duration-slow) var(--ts-ease),height var(--ts-duration-slow) var(--ts-ease),border-radius var(--ts-duration-slow) var(--ts-ease),background-color var(--ts-duration-slow) ease}
 .gd-mstar{display:grid;place-items:center}.gd-mstar svg{width:24px;height:24px;fill:var(--ts-accent)}
 .gd-morph.grow .gd-mstar{animation:mstarout var(--ts-duration-fast) ease-out forwards}
-.gd-morph.shrink .gd-mstar{opacity:0}.gd-morph.shrink.into .gd-mstar{animation:mstarin var(--ts-duration) ease-out var(--ts-duration-fast) forwards}
-@keyframes mstarout{to{opacity:0;transform:scale(.7)}}@keyframes mstarin{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.gd-morph.shrink .gd-mstar{opacity:0}.gd-morph.shrink.into .gd-mstar{animation:tsGrow var(--ts-duration) ease-out var(--ts-duration-fast) forwards}
+@keyframes mstarout{to{opacity:0;transform:scale(.7)}}
 .gdock.gd-in{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
 .gdock>*{transition:opacity var(--ts-duration) ease-out}
 .gdock.gd-in0>*{opacity:0;transition:none}
 .gdock>:nth-child(2){transition-delay:var(--ts-duration-fast)}.gdock>:nth-child(3){transition-delay:var(--ts-duration-fast)}.gdock>:nth-child(4){transition-delay:var(--ts-duration-fast)}.gdock>:nth-child(5){transition-delay:var(--ts-duration-fast)}.gdock>:nth-child(n+6){transition-delay:var(--ts-duration-fast)}
 .gbtn-wrap.gd-arriving{opacity:0}
 /* the bubble: Azu's own words, above the Mini, a tail towards Azu; its words in --ts-ink on --ts-sheet-open, the word said in the accent */
-.gbubble{position:absolute;left:14px;right:78px;z-index:15;background:var(--ts-sheet-open);color:var(--ts-ink);border-radius:var(--ts-radius-l);padding:var(--ts-space-3) var(--ts-space-3);box-shadow:0 8px 24px var(--ts-glass-shadow),0 0 0 1px var(--ts-hair);animation:gbin var(--ts-duration) ease}
+.gbubble{position:absolute;left:14px;right:78px;z-index:15;background:var(--ts-sheet-open);color:var(--ts-ink);border-radius:var(--ts-radius-l);padding:var(--ts-space-3) var(--ts-space-3);box-shadow:0 8px 24px var(--ts-glass-shadow),0 0 0 1px var(--ts-hair);animation:tsRise var(--ts-duration) ease}
 .gbubble::after{content:"";position:absolute;right:-7px;bottom:14px;width:16px;height:16px;background:var(--ts-sheet-open);transform:rotate(45deg);border-radius:var(--ts-radius-s);box-shadow:3px -3px 0 0 transparent}
 .gbubble.tail-up::after{bottom:auto;top:12px}
-@keyframes gbin{from{opacity:0;transform:translateY(6px) scale(.98)}}
+
 .gbubble .gcap{position:static;inset:auto;background:none;box-shadow:none;padding:0;border-radius:0;max-height:none;color:var(--ts-ink);font:500 var(--ts-size-chip)/1.45 var(--ts-font-body)}
 .gbubble .gw.gb-off{display:none}
 .gbubble .gnovoice{color:var(--ts-ink-2)}.gbubble .gcap em{color:var(--ts-accent)}

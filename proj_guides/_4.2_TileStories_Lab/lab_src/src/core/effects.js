@@ -193,7 +193,7 @@ var EFFECT_REGION_BASE={line:{width_cm:0.4,min_px:1.2,max_px:4,color_mode:"accen
 var EFFECT_REGION_REDUCED={motion:{intro:{preset:"fade",duration_s:0.3},idle:{preset:"none"},focus:{duration_s:0}}},EFFECT_REGION_CALM={motion:{idle:{preset:"none"}}};
 function effectRegion(id,name,o,cost){var k=effectMerge(EFFECT_REGION_BASE,o),idle=k.motion.idle.preset!=="none";
   return{id:id,name:name,kind:"region",o:k,calm:idle?EFFECT_REGION_CALM:"same",reduced:EFFECT_REGION_REDUCED,still:"the region drawn at rest, its intro done",cost:cost,cue:"view"}}
-var EFFECT_POINT_BASE={shape:"disc",size_pt:32,fill:"glass",cat:"icon",icon:"line",icon_ratio:0.56,icon_stroke:1.6,rim_pt:1,rim:"light",shadow:0.5,label:"always",label_style:"chip",label_pt:14,label_face:"body",label_pos:"right",status:"ring",status_gap_pt:3,badge:false,badge_ratio:0.36,effect:"none",effect_strength:0.6,intro:"pop"};
+var EFFECT_POINT_BASE={shape:"disc",size_pt:32,fill:"glass",cat:"icon",icon:"line",icon_ratio:0.56,icon_stroke:1.6,rim_pt:1,rim:"light",shadow:0.5,label:"always",label_style:"plate",label_pt:14,label_face:"display",label_pos:"right",status:"ring",status_gap_pt:3,badge:false,badge_ratio:0.36,effect:"none",effect_strength:0.6,intro:"pop"};
 function effectPoint(id,name,o){var k=effectMerge(EFFECT_POINT_BASE,o),loop=k.effect!=="none";
   return{id:id,name:name,kind:"point",o:k,calm:loop?{effect:"none"}:"same",reduced:{intro:"fade",effect:"none"},still:"the marker at rest",cost:loop?"light":"none",cue:"view"}}
 function effectTap(id,name,o){var loop=o.focus==="pulse";

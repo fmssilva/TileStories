@@ -35,3 +35,7 @@
 /* round P10.7c: while Main AR's search is open (its panel and map over the wall) the pointers step back */
 .ph--finding .mn-ptr{visibility:hidden}
 .mn-flat{pointer-events:none}
+/* round L1b (the three families): the search is app chrome, a glass pill at the screen's edge, straight in every style (drawn = the story,
+   straight = the app) */
+.mainc .mn-search .ts-panel.ts-panel,.ts-style-playful .mainc .mn-search .ts-panel.ts-panel{border-image:none;border-radius:var(--ts-pill-radius)}
+.ts-style-playful .mainc .mn-search .ts-panel.ts-panel{border-radius:calc(var(--ts-pill-radius) + var(--ts-outline-width));border:var(--ts-outline-width) solid var(--ts-outline);background:var(--ts-app-glass);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}

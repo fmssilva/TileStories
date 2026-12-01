@@ -39,10 +39,17 @@ button.ts-message--system{cursor:pointer}
 .ts-message--notice-tile.ts-message--system .ts-message__icon{padding:var(--ts-space-1);border-radius:var(--ts-radius-s);background:var(--ts-system-info);color:var(--ts-system-bg)}
 .ts-message--notice-tile.ts-message--tone-warn .ts-message__icon{background:var(--ts-system-warn);color:var(--ts-system-bg)}
 .ts-message--notice-tile.ts-message--tone-ok .ts-message__icon{background:var(--ts-system-ok);color:var(--ts-system-bg)}
-.ts-style-playful .ts-message--system{border-image:none;border-style:solid;border-color:var(--ts-outline);border-width:var(--ts-outline-width);border-left-width:var(--ts-system-edge);border-left-color:var(--ts-system-info);border-radius:var(--ts-radius-s);
-  background:var(--ts-system-bg);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+/* round L1b (the three families): a system notice is the app speaking, never the story: the same solid inverse plate in every style
+   (dark in light mode, light in dark mode), straight, sans, no outline or hard shadow, never drawn, never glass */
+.ts-style-playful .ts-message--system{border-image:none;border-style:solid;border-width:0;border-left:var(--ts-system-edge) solid var(--ts-system-info);background:var(--ts-system-bg);
+  box-shadow:0 var(--ts-space-1) var(--ts-space-3) var(--ts-elevation-2)   /* unity: sprite (the drop shadow) */}
 .ts-style-playful .ts-message--tone-warn.ts-message--system{border-left-color:var(--ts-system-warn)}
 .ts-style-playful .ts-message--tone-ok.ts-message--system{border-left-color:var(--ts-system-ok)}
+/* Status disc (the default, round L1b): no edge; the status icon in a round disc of its tone, the plate's colour inside it */
+.ts-message--system.ts-message--notice-disc,.ts-style-playful .ts-message--system.ts-message--notice-disc{border-left-width:0;border-radius:var(--ts-radius-m);padding-left:var(--ts-space-2)}
+.ts-message--notice-disc.ts-message--system .ts-message__icon{width:var(--ts-chrome-disc);height:var(--ts-chrome-disc);border-radius:var(--ts-radius-round);background:var(--ts-system-info);color:var(--ts-system-bg)}
+.ts-message--notice-disc.ts-message--tone-warn .ts-message__icon{background:var(--ts-system-warn)}
+.ts-message--notice-disc.ts-message--tone-ok .ts-message__icon{background:var(--ts-system-ok)}
 .ts-style-playful .ts-message--notice-tile.ts-message--system{border-left-width:var(--ts-outline-width);border-left-color:var(--ts-outline)}
 /* the docks: under the search, over the bar; a notice keeps its own width, a banner the dock's */
 .ts-sysdock{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);z-index:var(--ts-layer-toast);display:flex;flex-direction:column;align-items:flex-start;gap:var(--ts-space-2);pointer-events:none}
@@ -134,3 +141,5 @@ button.ts-message--system{cursor:pointer}
 .ts-howknow__how,.ts-howknow__sure,.ts-howknow__src{margin:var(--ts-space-2) 0 0;font:400 var(--ts-size-body)/1.45 var(--ts-font-body);color:var(--ts-ink)}
 .ts-howknow__src{color:var(--ts-ink-2)}
 .ts-howknow__panel .ts-btn{margin-top:var(--ts-space-3)}
+/* a notice's own actions on its inverse plate: the plate's words, bold, underlined text (never the accent: it fails on the inverse ground) */
+.ts-message--system .ts-message__acts .ts-btn--text,.ts-message--system .ts-message__acts .ts-btn--soft{color:var(--ts-system-ink);text-decoration:underline;text-underline-offset:var(--ts-space-1)}

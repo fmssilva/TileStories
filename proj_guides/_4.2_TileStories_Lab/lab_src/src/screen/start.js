@@ -15,9 +15,9 @@ function startOn(){return D.app.start.on!==false}
 function startGo(){clearTimeout(startTimer);var n=ui.startNext;ui.startNext=null;goScreen(cameraOn()?"main":"explore",{stop:"closed",reset:true});renderPhone(false);emit("start.done");if(n)n()}
 function startHtml(){var St=D.app.start;
   return'<div class="st"><span class="st-pic" style="background-image:url('+WALLS.lisbon.img()+')"></span><span class="st-shade"></span><div class="st-in">'+
-    '<small class="'+compCls("type",["eyebrow"])+'">'+TXH("start_eyebrow")+'</small><b class="st-t '+compCls("type",["display"])+'">'+TXH("start_title")+'</b><p class="st-line">'+TXH("start_line")+'</p>'+
+    '<small class="'+compCls("type",["eyebrow"])+'">'+TXH("start_eyebrow")+'</small><b class="st-t '+compCls("type",["display-xl"])+'">'+TXH("start_title")+'</b><p class="st-line">'+TXH("start_line")+'</p>'+
     compHtml("states",{form:"loading",look:"tiles"})+(St.lines?'<p class="st-ld '+compCls("type",["caption"])+'">'+TXH("start_loading")+'</p>':"")+
-    (ui.startFirst?'<div class="st-go">'+compHtml("button",{label:TXT("start_go"),kind:"main",width:"full",attrs:' data-start="go"'})+'</div>':"")+'</div></div>'}
+    (ui.startFirst?'<div class="st-go">'+compHtml("button",{label:TXT("start_go"),kind:"main",size:"l",over:true,width:"full",attrs:' data-start="go"'})+'</div>':"")+'</div></div>'}
 screenDef("start",{name:"Start",draw:startHtml});
 /* Settings › Help and about › See the welcome again: the first pages again, as on a first run (the camera allowed stays allowed) */
 function onbAgain(){P.profile.asked=false;gdLog("event","See the welcome again (Settings): the first pages");gdPagesStart(gdPagesRun())}

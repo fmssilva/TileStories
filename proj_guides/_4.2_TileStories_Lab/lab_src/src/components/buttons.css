@@ -80,3 +80,36 @@
 .ts-ibtn--plain.ts-ibtn--over-media .ts-ibtn__disc,.ts-ibtn--outline.ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-clear);color:var(--ts-on-scrim)}
 .ts-ibtn--main.ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-on-scrim);color:var(--ts-chrome-glass-hero);box-shadow:none}
 .ts-style-playful .ts-ibtn--plain .ts-ibtn__disc,.ts-style-playful .ts-ibtn--outline .ts-ibtn__disc{border-color:var(--ts-clear)}
+
+/* ----- round L1b: colour = role (App › 1.2.1 Button colours; R2 §2.1). An action's button takes its role's face, lip and ink (Soft by
+   role, Bold by role); Accent leaves every action on the action ground, the main one the accent. Unity: ButtonView / IconButtonView's
+   role class (ts-btn--role-<role>) over the theme's --ts-role-* ----- */
+.ts-btn--role-story,.ts-ibtn--role-story{--role:var(--ts-role-story);--role-lip:var(--ts-role-story-lip);--role-ink:var(--ts-role-story-ink)}
+.ts-btn--role-guide,.ts-ibtn--role-guide{--role:var(--ts-role-guide);--role-lip:var(--ts-role-guide-lip);--role-ink:var(--ts-role-guide-ink)}
+.ts-btn--role-save,.ts-ibtn--role-save{--role:var(--ts-role-save);--role-lip:var(--ts-role-save-lip);--role-ink:var(--ts-role-save-ink)}
+.ts-btn--role-media,.ts-ibtn--role-media{--role:var(--ts-role-media);--role-lip:var(--ts-role-media-lip);--role-ink:var(--ts-role-media-ink)}
+.ts-btn--role-play,.ts-ibtn--role-play{--role:var(--ts-role-play);--role-lip:var(--ts-role-play-lip);--role-ink:var(--ts-role-play-ink)}
+.ts-buttons-soft .ts-ibtn--role .ts-ibtn__disc,.ts-buttons-bold .ts-ibtn--role .ts-ibtn__disc{background:var(--role);color:var(--role-ink);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ts-buttons-soft .ts-btn--role,.ts-buttons-bold .ts-btn--role{background:var(--role);color:var(--role-ink)}
+/* the lip (Lip: Under): the face over its lip, straight down; a press sinks it in --ts-duration-press, it comes back in --ts-duration-release */
+.ts-style-playful .ts-ibtn--lip-under .ts-ibtn__disc{box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-shadow-hard)),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline);
+  transition:translate var(--ts-duration-release) var(--ts-ease-emphasis),box-shadow var(--ts-duration-release) var(--ts-ease-emphasis)}
+.ts-style-playful .ts-ibtn--lip-under:active .ts-ibtn__disc,.ts-style-playful .ts-ibtn--lip-under.ts-ibtn--pressed .ts-ibtn__disc{translate:0 var(--ts-lip-m);box-shadow:0 0 0 0 var(--role-lip, var(--ts-shadow-hard));transition-duration:var(--ts-duration-press)}
+.ts-style-playful .ts-ibtn--lip-none .ts-ibtn__disc{box-shadow:none}
+.ts-style-playful .ts-btn--lip-under{border-image:none;border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l) var(--ts-radius-m) var(--ts-radius-l) var(--ts-radius-m);
+  background:var(--role, var(--ts-tonal));color:var(--role-ink, var(--ts-ink));box-shadow:0 var(--ts-lip-m) 0 0 var(--role-lip, var(--ts-hair)),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline);
+  margin-bottom:var(--ts-lip-m);transition:translate var(--ts-duration-release) var(--ts-ease-emphasis),box-shadow var(--ts-duration-release) var(--ts-ease-emphasis)}
+.ts-style-playful .ts-btn--lip-under.ts-btn--main{background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline)}
+.ts-style-playful .ts-btn--lip-under.ts-btn--s{box-shadow:0 var(--ts-lip-s) 0 0 var(--role-lip, var(--ts-hair)),0 var(--ts-lip-s) 0 var(--ts-outline-width) var(--ts-outline);margin-bottom:var(--ts-lip-s)}
+.ts-style-playful .ts-btn--lip-under.ts-btn--main.ts-btn--s{box-shadow:0 var(--ts-lip-s) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-s) 0 var(--ts-outline-width) var(--ts-outline)}
+.ts-style-playful .ts-btn--lip-under.ts-btn--l{box-shadow:0 var(--ts-lip-l) 0 0 var(--role-lip, var(--ts-hair)),0 var(--ts-lip-l) 0 var(--ts-outline-width) var(--ts-outline);margin-bottom:var(--ts-lip-l)}
+.ts-style-playful .ts-btn--lip-under.ts-btn--main.ts-btn--l{box-shadow:0 var(--ts-lip-l) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-l) 0 var(--ts-outline-width) var(--ts-outline)}
+.ts-style-playful .ts-btn--lip-under.ts-btn--text,.ts-style-playful .ts-btn--lip-under.ts-btn--soft,.ts-style-playful .ts-btn--lip-under.ts-btn--over-media{border:0;background:var(--ts-clear);box-shadow:none;margin-bottom:0}
+.ts-style-playful .ts-btn--lip-under.ts-btn--over-media{border-radius:var(--ts-pill-radius);background:var(--ts-chrome-glass-hero);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-chrome-line-hero)}
+.ts-style-playful .ts-btn--lip-under:active,.ts-style-playful .ts-btn--lip-under.ts-btn--pressed{translate:0 var(--ts-lip-m);box-shadow:0 0 0 0 var(--ts-outline);border-image:none;transition-duration:var(--ts-duration-press)}
+.ts-motion-reduced .ts-btn--lip-under,.ts-motion-reduced .ts-ibtn--lip-under .ts-ibtn__disc{transition:none}
+/* the one loud action on a picture (R1 §2.3): white filled (the accent fails on a photo's worst pixel); Playful keeps its main with its lip */
+.ts-btn--main.ts-btn--over-media{background:var(--ts-on-media-fill);color:var(--ts-on-media-fill-ink);box-shadow:none}
+.ts-style-playful .ts-btn--lip-under.ts-btn--main.ts-btn--over-media{border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l) var(--ts-radius-m) var(--ts-radius-l) var(--ts-radius-m);background:var(--ts-accent);color:var(--ts-on-accent);
+  box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-m) 0 var(--ts-outline-width) var(--ts-outline);margin-bottom:var(--ts-lip-m)}
+.ts-style-playful .ts-btn--lip-under.ts-btn--main.ts-btn--over-media.ts-btn--l{box-shadow:0 var(--ts-lip-l) 0 0 var(--ts-shadow-hard),0 var(--ts-lip-l) 0 var(--ts-outline-width) var(--ts-outline);margin-bottom:var(--ts-lip-l)}

@@ -44,6 +44,13 @@ D.app.onTap={buttons:[{action:"card",icon:"lines",word:"tap_story"},{action:"gui
 /* the line's style: a design cell each Style declares (Premium Straight, Playful Spring) */
 scopeDeclare("D.app.onTap.line","design",function(c){return c.style==="playful"?"spring":"straight"});
 D.app.onTap.line=scopeFull("D.app.onTap.line",function(c){return c.style==="playful"?"spring":"straight"});
+/* round L1b (R1 §2.10, R2 §2.9): the float's picture (Bleed: the place's picture fills the immersive card under a scrim, its top the
+   wall's motif; None: words on the panel) and the row's first action (Pill: the one loud action, a filled pill with its words; Disc:
+   every action a disc), each a design cell each Style declares (Premium Bleed and Pill, Playful None and Disc) */
+scopeDeclare("D.app.onTap.picture","design",function(c){return c.style==="playful"?"none":"bleed"});
+D.app.onTap.picture=scopeFull("D.app.onTap.picture",function(c){return c.style==="playful"?"none":"bleed"});
+scopeDeclare("D.app.onTap.primary","design",function(c){return c.style==="playful"?"disc":"pill"});
+D.app.onTap.primary=scopeFull("D.app.onTap.primary",function(c){return c.style==="playful"?"disc":"pill"});
 /* the float's size: the tokens' at the default zoom, growing with a closer view up to max (never under the tokens': readable) */
 var TAP_SCALE={min:1,max:1.25};
 /* a list's items the place offers, as buttons {a, icon, word}: each item's action registered (an unknown one is skipped, the Editor
@@ -88,10 +95,11 @@ function tapDockLift(dd){var c=dd.querySelector(".tap-docked");if(!c)return;var 
 /* the summary card docked: a place opened from the search while it is off the screen */
 function tapDocked(p){if(!ui.tap||!ui.tap.find||!p)return false;var s=worldToScreen(p.pos.x,p.pos.y);return!!(s.behind||s.x<0||s.x>ph.offsetWidth||s.y<0||s.y>ph.offsetHeight)}
 /* one round button of the row (its label under it); i: its place in the row (the entrance's stagger) */
-function tapBtn(p,b,lab,i){var sv=b.a==="save",on=sv&&favOn(p.id),w=on?"tap_saved":b.word,md=b.a==="media";
-  return compHtml("iconButton",{icon:b.icon,fill:on,kind:b.a==="card"?"main":"",label:lab?TXT(w):"",aria:TXT(w),attrs:' data-tapact="'+b.a+'"'+(sv?' aria-pressed="'+on+'"':"")+(md?' aria-expanded="'+!!(ui.tap&&ui.tap.media)+'"':"")+(i!=null?' style="--i:'+i+'"':""),hook:"tap-b"+(on?" tap-b--on":"")})}
+function tapBtn(p,b,lab,i,over){var sv=b.a==="save",on=sv&&favOn(p.id),w=on?"tap_saved":b.word,md=b.a==="media",first=i===0&&b.a==="card";
+  if(first&&over&&pv("D.app.onTap.primary")==="pill")return compHtml("button",{label:TXT(w),icon:b.icon,kind:"main",size:"s",over:true,attrs:' data-tapact="'+b.a+'" style="--i:0"',hook:"tap-b tap-b--pill"});
+  return compHtml("iconButton",{icon:b.icon,fill:on,kind:b.a==="card"?"main":"",over:!!over,role:b.a==="card"?"":actionRole(b.a),label:lab?TXT(w):"",aria:TXT(w),attrs:' data-tapact="'+b.a+'"'+(sv?' aria-pressed="'+on+'"':"")+(md?' aria-expanded="'+!!(ui.tap&&ui.tap.media)+'"':"")+(i!=null?' style="--i:'+i+'"':""),hook:"tap-b"+(on?" tap-b--on":"")})}
 /* the row: Story, Guide, Save and the media slot, never wrapping */
-function tapRowHtml(p,btns,lab,cls){return'<div class="tap-row'+(cls?" "+cls:"")+'">'+btns.map(function(b,i){return tapBtn(p,b,lab,i)}).join("")+'</div>'}
+function tapRowHtml(p,btns,lab,cls,over){return'<div class="tap-row'+(cls?" "+cls:"")+'">'+btns.map(function(b,i){return tapBtn(p,b,lab,i,over)}).join("")+'</div>'}
 /* Media's small chooser: the place's media, each its button (Then & now · Gallery · 3D · 360) */
 function tapMediaHtml(p,btns){var m=btns.filter(function(b){return b.a==="media"})[0];if(!m||!ui.tap||!ui.tap.media)return"";
   return'<div class="tap-media" role="group" aria-label="'+esc(TXT("tap_media"))+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"tap-mediap",html:m.media.map(function(x,i){return tapBtn(p,x,true,i)}).join("")})+'</div>'}
@@ -179,11 +187,14 @@ function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet)");if(old)old.re
   if(o.focus==="pulse")h+='<span class="tap-ring tap-ring--pulse" style="left:'+sw.x.toFixed(0)+'px;top:'+sw.y.toFixed(0)+'px"></span>';
   /* the float: the tag (its words and the row inside it when the look says so; beside its place in the world the immersive card and the
      floating panel leave their banner picture to the docked card: the place itself is in view), the capsule under it */
-  var fl="";
-  if(tag)fl+='<div class="tap-tag tap-tag--'+tag.kind+'"'+(p.soon?' data-tapact="soon"':p.card?' data-tapact="card"':"")+' role="group" aria-label="'+esc(name)+'">'+
-    compHtml("panel",{kind:"glass",bare:true,hook:"tap-tagp",html:(tag.kind==="card"?'<span class="tap-pic" style="'+tapPicture(p)+'"></span>':"")+
-      '<span class="tap-words">'+(tag.cat&&cat?'<small class="tap-cat">'+catH+'</small>':"")+'<b class="tap-name">'+esc(name)+'</b>'+soon+(tag.summary&&sum?'<span class="tap-sum">'+esc(sum)+'</span>':"")+'</span>'+
-      (inside&&btns.length?tapRowHtml(p,btns,true):"")})+'</div>';
+  var fl="",bleed=tag&&tag.kind==="immersive"&&pv("D.app.onTap.picture")==="bleed"&&!ui.tap.slim,ent=enter&&form!=="still";
+  /* the tag is the content family (the story's own words on the wall): the display face, the motif's top (Premium) or a drawn bubble
+     (Playful); its entrance grows from the marker (the tail's end), the picture revealed through its frame, the words and buttons after */
+  if(tag)fl+='<div class="tap-tag tap-tag--'+tag.kind+(bleed?" tap-tag--bleed":"")+'" data-family="content"'+(p.soon?' data-tapact="soon"':p.card?' data-tapact="card"':"")+' role="group" aria-label="'+esc(name)+'">'+
+    compHtml("panel",{kind:"glass",bare:true,hook:"tap-tagp"+(bleed?" ts-shape":" ts-drawn"),attrs:' data-seed="1"',html:(tag.kind==="card"?'<span class="tap-pic" style="'+tapPicture(p)+'"></span>':"")+
+      (bleed?'<span class="tap-bleed"><span class="tap-bleed__pic'+(ent?" "+uiEnterCls("reveal"):"")+'" style="'+tapPicture(p)+'"></span></span>':"")+
+      '<span class="tap-words">'+(tag.cat&&cat?'<small class="tap-cat'+(ent?" "+uiEnterCls("rise"):"")+'" style="--i:1">'+catH+'</small>':"")+'<b class="tap-name'+(ent?" "+uiEnterCls("rise"):"")+'" style="--i:2">'+esc(name)+'</b>'+soon+(tag.summary&&sum?'<span class="tap-sum'+(ent?" "+uiEnterCls("rise"):"")+'" style="--i:3">'+esc(sum)+'</span>':"")+'</span>'+
+      (inside&&btns.length?tapRowHtml(p,btns,true,"",bleed):"")})+'</div>';
   if(act&&btns.length&&act.kind==="capsule")fl+='<div class="tap-cap">'+compHtml("panel",{kind:"glass",bare:true,hook:"tap-capp",html:btns.map(function(b,i){return tapBtn(p,b,act.labels,i)}).join("")})+'</div>';
   /* the buttons round the place (Radial), at the foot (Dock), or the screen card's tiles */
   if(act&&btns.length&&act.kind==="radial"){var n=btns.length,R=64+G0,toC=Math.atan2(H*0.45-sw.y,W/2-sw.x),span=Math.min(Math.PI*0.9,Math.PI*0.24*(n-1));
@@ -196,7 +207,7 @@ function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet)");if(old)old.re
   var d=document.createElement("div");d.className="tapc"+fxc;d.dataset.tap=p.id;d.innerHTML=h;ph.insertBefore(d,w0?w0.nextSibling:null);ui.tap.docked=false;
   if(!fl){ui.tap.spot=null;return}
   /* the float measured at its tokens' size, then its spot */
-  var f=document.createElement("div");f.className="tap-float";f.innerHTML=fl;d.appendChild(f);var fw=f.offsetWidth,fh=f.offsetHeight,s=Math.max(TAP_SCALE.min,Math.min(TAP_SCALE.max,ui.camZoom||1)),
+  var f=document.createElement("div");f.className="tap-float"+(!bleed&&parseFloat(themeVar("--ts-wobble"))>0&&ph.classList.contains("ts-style-playful")?" tap-float--drawn":"");f.innerHTML=fl;d.appendChild(f);var fw=f.offsetWidth,fh=f.offsetHeight,s=Math.max(TAP_SCALE.min,Math.min(TAP_SCALE.max,ui.camZoom||1)),
     style=pv("D.app.onTap.line"),onWall=!lift&&D.app.onTap.placement!=="phone";
   if(lift){/* lifted off the wall: laid out from the front beside the place, moved by the parallax, tied by the needle */
     var sp0=tapSpotSolve(p,fw,fh,o,Math.max(W,H),ui.tap.side);if(!sp0){f.remove();d.remove();dock();return}ui.tap.side=sp0.side;var lx=sp0.b.x+lift.x,ly=sp0.b.y+lift.y;
@@ -204,19 +215,35 @@ function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet)");if(old)old.re
     d.insertAdjacentHTML("afterbegin",'<span class="tap-needle" style="left:'+sw.x.toFixed(1)+'px;top:'+sw.y.toFixed(1)+'px;height:'+Math.hypot(lift.x,lift.y).toFixed(1)+'px;transform:rotate('+(Math.atan2(lift.y,lift.x)*180/Math.PI-90).toFixed(1)+'deg)"></span>');
     ui.tap.spot={side:sp0.side,len:0,cm:0,s:1,wall:false};return}
   var sp=tapSpotSolve(p,fw*s,fh*s,o,tapReachPx(),ui.tap.side);
+  /* no free spot for the card with its picture: the same card without it (the words and the row) before docking at the foot */
+  if(!sp&&bleed){f.remove();d.remove();ui.tap.slim=true;ui.tap.enter=enter;tapPaint();return}
   if(!sp){f.remove();d.remove();dock();return}
   /* Media's chooser: over the float's words, just above its row, so the float keeps its size and its spot */
   if(chooser&&!(act&&act.kind==="tiles")){f.insertAdjacentHTML("beforeend",chooser);var mc=f.lastElementChild,rw=f.querySelector(".tap-row,.tap-capp");mc.classList.add("tap-media--pop");
     mc.style.bottom=(rw?fh-rw.offsetTop+(parseFloat(themeVar("--ts-space-1"))||4):fh).toFixed(0)+"px"}
   ui.tap.side=sp.side;ui.tap.spot={side:sp.side,len:sp.len,cm:sp.len/(tapReachPx()/(+D.app.onTap.line_cm||60)),s:s,wall:onWall,x:sp.b.x,y:sp.b.y,w:sp.b.w,h:sp.b.h};
   f.insertAdjacentHTML("beforeend",tapTailHtml(sp.b,sp.E,s));f.style.transform=s!==1?"scale("+s.toFixed(3)+")":"";
+  /* the entrance's pivot: where the line meets the float (it grows from its marker's side) */
+  f.style.setProperty("--ox",((sp.E.x-sp.b.x)/s).toFixed(1)+"px");f.style.setProperty("--oy",((sp.E.y-sp.b.y)/s).toFixed(1)+"px");
   if(onWall){/* on the wall: the float and its line in a layer laid on the wall's plane (the camera's own transform) */
     var pl=document.createElement("div");pl.className="tap-plane";d.appendChild(pl);var m=camPlace(pl),sh=function(q){return{x:q.x+m.x,y:q.y+m.y}};
-    pl.innerHTML=tapLineSvg(sh(sp.A),sh(sp.E),style);pl.appendChild(f);f.style.left=(sp.b.x+m.x).toFixed(1)+"px";f.style.top=(sp.b.y+m.y).toFixed(1)+"px"}
+    pl.innerHTML=tapLineSvg(sh(sp.A),sh(sp.E),style);pl.appendChild(f);f.style.left=(sp.b.x+m.x).toFixed(1)+"px";f.style.top=(sp.b.y+m.y).toFixed(1)+"px";tapDepth(pl,f,sp,m,s)}
   else{/* facing the phone: its middle where the wall's spot is seen (kept inside the band), the line from the marker on the screen to its nearest edge */
     var c=camProject(sp.b.x+sp.b.w/2,sp.b.y+sp.b.h/2,0),bd=tapBand(),bs={x:Math.max(bd.x0,Math.min(bd.x1-sp.b.w,c.x-sp.b.w/2)),y:Math.max(bd.y0,Math.min(bd.y1-sp.b.h,c.y-sp.b.h/2)),w:sp.b.w,h:sp.b.h},Es=tapNear(bs,sw.x,sw.y);
     f.style.left=bs.x.toFixed(1)+"px";f.style.top=bs.y.toFixed(1)+"px";var tl=f.querySelector(".tap-tail");if(tl)tl.outerHTML=tapTailHtml(bs,Es,s);
     d.insertAdjacentHTML("afterbegin",tapLineSvg(sw,Es,style))}}
+/* round L1b (R1 §3, 1.2.1 Depth): the float stands off the wall by --ts-depth-panel cm, turns --ts-lean of the way back toward the phone
+   (never past --ts-lean-max degrees) and casts a soft contact shadow on the wall under it. Flat: none of it. Lab: a 3D transform on the
+   wall's plane (inline: the camera's own perspective); Unity: the panel's z in world space, LeanToCameraRule, a ContactShadow quad at z 0 */
+function tapDepth(pl,f,sp,m,s){var cm=parseFloat(themeVar("--ts-depth-panel"))||0;if(!cm)return;var g=camGeom(),px=cm*modelWallCm()*g.dw/D.wall.plane.w,
+    lean=Math.max(-1,Math.min(1,(parseFloat(themeVar("--ts-lean"))||0)))*ui.camYaw,mx=parseFloat(themeVar("--ts-lean-max"))||25;lean=Math.max(-mx,Math.min(mx,lean));
+  var sh=document.createElement("span");sh.className="tap-shadow";sh.style.left=(sp.b.x+m.x).toFixed(1)+"px";sh.style.top=(sp.b.y+m.y+px*0.5).toFixed(1)+"px";sh.style.width=sp.b.w.toFixed(1)+"px";sh.style.height=sp.b.h.toFixed(1)+"px";
+  pl.insertBefore(sh,pl.firstChild);pl.style.transformStyle="preserve-3d";
+  var flat=f.style.transform;f.style.transform="translateZ("+px.toFixed(1)+"px) rotateY("+(-lean).toFixed(2)+"deg)"+(s!==1?" scale("+s.toFixed(3)+")":"");
+  /* lifted and leaning it must still keep inside the screen's band (clear of the search and the bar): else it lies flat on the wall */
+  var pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth,r=f.getBoundingClientRect(),bd=tapBand(),x=(r.left-pr.left)/q,y=(r.top-pr.top)/q;
+  if(x<bd.x0-1||y<bd.y0-1||x+r.width/q>bd.x1+1||y+r.height/q>bd.y1+1){f.style.transform=flat;sh.remove();return}
+  ui.tap.spot.depth={px:px,lean:-lean}}
 /* a button or the tag: its action (a tap on the layer's empty part closes it, as a tap on the wall does) */
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-tapact]");if(!b||!ui.tap)return;e.stopPropagation();e.preventDefault();feedback("tap");tapAct(b.dataset.tapact)},true);
 /* the layer follows the camera and every paint; it closes when the card opens, a tour starts or the wall is left */

@@ -1,0 +1,32 @@
+/* The shared enter and exit presets (services/motion.js MOTION_PRESETS; App › 1.2.5 Motion › Enter and exit presets): one keyframe each,
+   on the motion tokens, so every surface that enters (a toast, a dialog, a panel, a bubble, a notice, a list) names a preset instead of a
+   local keyframe. uiEnter(el, preset, i) adds ts-enter--<preset> and --i (its place in a staggered list, at most 6). Calm keeps them with
+   no overshoot (the ease tokens under ts-motion-calm); Reduced swaps every preset for a 0.2 s fade; Still (the look's form, fx-still) and
+   Cuts show at once. Unity: UiMotion.Enter(el, preset, index) (EnterExitPresetRule): the start class, then the end class next frame, USS
+   transitions on the same tokens; a stagger sets style.transitionDelay. */
+.ts-enter{animation-duration:var(--ts-duration);animation-timing-function:var(--ts-ease);animation-fill-mode:both;animation-delay:calc(var(--ts-stagger) * min(var(--i, 0), 6))}
+.ts-enter--rise{animation-name:tsRise;animation-duration:var(--ts-duration-slow)}
+.ts-enter--pop{animation-name:tsPop;animation-duration:var(--ts-duration-pop);animation-timing-function:var(--ts-ease-emphasis)}
+.ts-enter--fade{animation-name:tsFade}
+/* from where it lives: the part grows from its anchor (--ox / --oy: the anchor in the part's own box, set by the host) */
+.ts-enter--grow{animation-name:tsGrow;animation-duration:var(--ts-duration-slow);animation-timing-function:var(--ts-ease-emphasis);transform-origin:var(--ox, 50%) var(--oy, 100%)}
+.ts-enter--reveal{animation-name:tsReveal;animation-fill-mode:backwards;animation-duration:var(--ts-duration-reveal);animation-timing-function:var(--ts-ease-emphasis-out)}
+.ts-enter--drop{animation-name:tsDrop;animation-duration:var(--ts-duration-slower);animation-timing-function:var(--ts-ease-land)}
+.ts-enter--slide{animation-name:tsSlide;animation-timing-function:var(--ts-ease)}
+.ts-enter--side{animation-name:tsSide;animation-duration:var(--ts-duration-slow);animation-timing-function:var(--ts-ease-emphasis-out)}
+.ts-enter--side-r{animation-name:tsSideR;animation-duration:var(--ts-duration-slow);animation-timing-function:var(--ts-ease-emphasis-out)}
+.ts-exit--fade{animation:tsOut var(--ts-duration-exit) var(--ts-ease-exit) both}
+/* Reduced: a 0.2 s fade, nothing travels; Still: at once */
+.ts-motion-reduced .ts-enter{animation-name:tsFade;animation-duration:var(--ts-duration-fade);animation-timing-function:linear;animation-delay:0s}
+.fx-reduced .ts-enter,.ts-enter.fx-reduced{animation-name:tsFade;animation-duration:var(--ts-duration-fade);animation-timing-function:linear;animation-delay:0s}
+.fx-still .ts-enter,.ts-enter.fx-still,.fx-still .ts-exit--fade{animation:none}
+@keyframes tsRise{from{opacity:0;translate:0 var(--ts-space-3)}to{opacity:1;translate:0 0}}   /* tween: UiMotion Rise (opacity, translate) */
+@keyframes tsPop{from{opacity:0;scale:.92}to{opacity:1;scale:1}}   /* tween: UiMotion Pop (opacity, scale from 0.92) */
+@keyframes tsFade{from{opacity:0}to{opacity:1}}   /* tween: UiMotion Fade */
+@keyframes tsGrow{from{opacity:0;scale:.6}to{opacity:1;scale:1}}   /* tween: UiMotion Grow-from-anchor (scale from 0.6 at the anchor's pivot) */
+@keyframes tsReveal{from{translate:0 100%}to{translate:0 0}}   /* tween: the picture rises into its frame (its host clips it: overflow hidden); Unity: TsMaskedImage _Reveal 0 -> 1 */
+@keyframes tsDrop{from{opacity:0;translate:0 calc(-1 * var(--ts-space-6))}to{opacity:1;translate:0 0}}   /* tween: UiMotion Drop-in (ease-out-bounce in Playful) */
+@keyframes tsSlide{from{opacity:0;translate:0 calc(-1 * var(--ts-space-3))}to{opacity:1;translate:0 0}}   /* tween: UiMotion Slide from its edge (a notice from the top) */
+@keyframes tsSide{from{opacity:0;translate:calc(-1 * var(--ts-space-6)) 0;rotate:calc(-1deg * var(--ts-tilt))}to{opacity:1;translate:0 0}}   /* tween: UiMotion Alternate sides, from the left */
+@keyframes tsSideR{from{opacity:0;translate:var(--ts-space-6) 0;rotate:calc(1deg * var(--ts-tilt))}to{opacity:1;translate:0 0}}   /* tween: UiMotion Alternate sides, from the right */
+@keyframes tsOut{from{opacity:1}to{opacity:0}}   /* tween: UiMotion.Exit, the exit Fade */

@@ -42,3 +42,7 @@
 .fb-privacy.ts-panel{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);bottom:var(--ts-space-3);max-height:calc(100% - 2 * var(--ts-touch-target));z-index:var(--ts-layer-dialog);overflow:auto}
 .fb-privacy__p{margin:var(--ts-space-2) 0 0;color:var(--ts-ink);font:var(--ts-size-caption)/1.45 var(--ts-font-body)}
 .fb-privacy__yes{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-2);margin-top:var(--ts-space-3);color:var(--ts-ink);font:600 var(--ts-size-body)/1.3 var(--ts-font-body)}
+/* round L1b: the consent never nudges: Yes and No the same size, side by side (No an outline, never a hidden text link); the system's plain
+   look in every style (no drawn frame, no tilt, no mascot) */
+.fb-consent .fb-acts .ts-btn{flex:1 1 0}
+.ts-style-playful .fb-consent.ts-panel{border-image:none;border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-m);background:var(--ts-panel);box-shadow:none}

@@ -28,10 +28,10 @@
 .tlp--big .tlp__stop{top:auto;bottom:0;translate:-50% calc(100% + var(--ts-space-2));font-size:var(--ts-size-body)}
 .tlp--big .tlp__acts{translate:-50% calc(var(--ts-touch-target) + var(--ts-space-4))}
 /* (round Time, part 3) the glass fades in as it opens (Reduce Motion: the fade alone, no growth) */
-.tlp--in{animation:tl-in var(--ts-duration-fade) var(--ts-ease) both}
-@keyframes tl-in{from{opacity:0;scale:0.9}to{opacity:1;scale:1}}   /* tween: TimeLoupeView's opening (opacity 0 -> 1, scale 0.9 -> 1) */
-.tlp--still.tlp--in{animation-name:tl-in-still}
-@keyframes tl-in-still{from{opacity:0}to{opacity:1}}   /* tween: the opening under Reduce Motion (opacity only) */
+.tlp--in{animation:tsPop var(--ts-duration-fade) var(--ts-ease) both}
+
+.tlp--still.tlp--in{animation-name:tsFade}
+
 /* the edge arrow on the rim: where the next change is (none while one is inside the glass); a soft nudge outwards, none under Reduce Motion */
 .tlp__arrow{position:absolute;box-sizing:border-box;width:calc(var(--ts-touch-target) * 0.62);height:calc(var(--ts-touch-target) * 0.62);translate:-50% -50%;display:grid;place-items:center;
   border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:var(--ts-glass-shadow);pointer-events:none}
@@ -41,6 +41,6 @@
 /* Expert's list: the changes of the section under the glass, each found ticked and its How we know, on the screen's other half */
 .tlp-list{position:absolute;z-index:6;left:var(--ts-space-4);right:var(--ts-space-4);box-sizing:border-box;max-height:38%;overflow:auto;padding:var(--ts-space-3) var(--ts-space-3) var(--ts-space-2);
   border-radius:var(--ts-radius-m);background:var(--ts-app-glass);color:var(--ts-ink);box-shadow:var(--ts-glass-shadow);backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));   /* unity: camera-glass */
-  animation:tl-in-still var(--ts-duration-fade) var(--ts-ease) both}
+  animation:tsFade var(--ts-duration-fade) var(--ts-ease) both}
 .tlp-list .ts-type--eyebrow{display:block;margin-bottom:var(--ts-space-1)}
 .tlp-list .ts-row small{white-space:normal}

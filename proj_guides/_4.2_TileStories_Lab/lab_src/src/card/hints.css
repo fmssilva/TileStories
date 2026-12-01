@@ -9,8 +9,8 @@
 .hinttip--out{opacity:0}
 @keyframes hintin{from{opacity:0;translate:-50% var(--ts-space-2)}}
 /* tween: the fade */
-@keyframes hintfade{from{opacity:0}}
-.ts-motion-reduced .hinttip{animation-name:hintfade}
+
+.ts-motion-reduced .hinttip{animation-name:tsFade}
 /* the bar's ring: the accent at the cue tint (call 25 G16: a cue must be seen) growing out once; under Reduced it holds (G17, the
    motion table's cue row): still at full strength while the tip shows, then it fades out */
 .hintring{animation:hintring var(--ts-duration-pulse) var(--ts-ease) 1}

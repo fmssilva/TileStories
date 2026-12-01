@@ -2,7 +2,7 @@
    own fill, light and dark; queued (More coming): the warm fill of Stop's Resume. Unity: a USS class on a Button above the panel */
 .gtmore{position:absolute;left:16px;z-index:var(--ts-layer-cue);display:inline-flex;align-items:center;gap:var(--ts-space-2);min-height:44px;padding:0 var(--ts-space-4) 0 var(--ts-space-2);border-radius:var(--ts-radius-l);
   border:var(--ts-line-width) solid var(--ts-hair);background:var(--ts-panel);color:var(--ts-ink);font:700 var(--ts-size-caption)/1 var(--ts-font-body);cursor:pointer;box-shadow:var(--ts-shadow-raised);
-  animation:gbin var(--ts-duration) ease;-webkit-tap-highlight-color:transparent}
+  animation:tsRise var(--ts-duration) ease;-webkit-tap-highlight-color:transparent}
 .gtmore .tmi{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ts-accent);flex:none}
 .gtmore .tmi svg{width:14px;height:14px;stroke:var(--ts-on-accent)}
 .gtmore.on{background:var(--ts-highlight);border-color:var(--ts-hair)}

@@ -29,7 +29,7 @@ var SCOPE_WORD_KINDS={words:true,ui:true};
    whatever the style). The style's own value (call 37 b), what an empty design cell shows: a function of the cell's options, a value per
    style ({premium, playful}), or one value; none declared = the field's shipped value (scopeExpandAll records it). The components'
    options declare theirs on the option (varies and def, components/registry.js) */
-var SCOPE_KNOB_SLOTS=["accent","roundness","density","glass","motion","edges","cards","shadows","focus"];
+var SCOPE_KNOB_SLOTS=["accent","roundness","density","glass","motion","edges","cards","shadows","focus","depth","voice","motif","buttons","wobble"];
 var SCOPE_FIELDS=[]
   .concat(SCOPE_KNOB_SLOTS.map(function(k){return["D.app.theme."+k,"design",function(c){return themeStyleOwn(c.style,k)}]}))
   .concat(SCOPE_KNOB_SLOTS.map(function(k){return["D.wall.theme."+k,"design",function(c){return themeStyleOwn(c.style,k)}]}))

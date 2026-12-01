@@ -64,7 +64,8 @@ AGSCENES.push({id:"sys_notices",where:"wall",label:"App-state notices · offline
     look=function(name){var ms=[].slice.call(ph.querySelectorAll(".ts-sysdock .ts-message"));if(!ms.length)return name+": none shown";var top=ph.querySelector(".mainc .mn-top"),tb=top?otsBox(top):null,boxes=ms.map(otsBox);
       for(var i=0;i<ms.length;i++){var m=ms[i],cs=getComputedStyle(m),dock=m.closest(".ts-sysdock");d.rows.push(name+": "+cs.backgroundColor+" "+cs.borderLeftWidth);
         if(!m.classList.contains("ts-message--system"))return name+": not the system form";if(/rgba\(.*, 0(\.\d+)?\)$/.test(cs.backgroundColor)&&!/, 1\)$/.test(cs.backgroundColor))return name+": its ground is see-through ("+cs.backgroundColor+")";
-        if((cs.backdropFilter||"none")!=="none")return name+": glass (a blur)";if(Math.abs(parseFloat(cs.borderLeftWidth)-edge)>0.5&&!m.classList.contains("ts-message--notice-tile"))return name+": no status edge";
+        if((cs.backdropFilter||"none")!=="none")return name+": glass (a blur)";if(Math.abs(parseFloat(cs.borderLeftWidth)-edge)>0.5&&!m.classList.contains("ts-message--notice-tile")&&!m.classList.contains("ts-message--notice-disc"))return name+": no status edge";
+        if(m.classList.contains("ts-message--notice-disc")){var ic=m.querySelector(".ts-message__icon");if(!ic||getComputedStyle(ic).borderRadius==="0px")return name+": no status disc"}
         if(!dock||!dock.classList.contains("ts-sysdock--top"))return name+": not in the dock under the search";if(tb&&boxes[i].y<tb.y+tb.h)return name+": over the search";
         for(var j=0;j<i;j++)if(lbHit(boxes[i],boxes[j],0))return name+": on another notice"}return""};
     LAB.phone.net="offline";netFollow();var w=look("offline");if(w)return Promise.resolve(bad(w));gsTap("[data-netok]");

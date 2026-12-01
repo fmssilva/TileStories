@@ -100,3 +100,9 @@
 .ts-style-playful .ts-choice__opt--correct,.ts-style-playful .ts-choice__opt--wrong{border-image:none;border-color:var(--ts-outline);border-radius:var(--ts-radius-m)}
 .ts-style-playful .ts-choice__opt--correct{background:var(--ts-correct-fill);box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-correct)}
 .ts-style-playful .ts-choice__opt--wrong{background:var(--ts-wrong-fill);box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-wrong)}
+/* round L1b: Role pastel (Playful's default): the story role's soft face, its lip and a ✓, the words ink, so the view keeps one saturated
+   fill (its main button). Unity: ChoiceView's selected-pastel class on the --ts-role-story roles */
+.ts-choice--selected-pastel .ts-choice__opt--on,.ts-style-playful .ts-choice--selected-pastel .ts-choice__opt--on{border-image:none;border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-m);
+  background:var(--ts-role-story);color:var(--ts-role-story-ink);box-shadow:0 var(--ts-lip-s) 0 0 var(--ts-role-story-lip),0 var(--ts-lip-s) 0 var(--ts-outline-width) var(--ts-outline)}
+.ts-style-playful .ts-choice--selected-pastel .ts-choice__opt--on .ts-choice__sub{color:var(--ts-role-story-ink)}
+.ts-style-playful .ts-choice--selected-pastel .ts-choice__opt--on .ts-choice__icon{color:var(--ts-role-story-ink);background:color-mix(in srgb,var(--ts-role-story-lip) calc(var(--ts-tint-ring) * 1%),transparent)}

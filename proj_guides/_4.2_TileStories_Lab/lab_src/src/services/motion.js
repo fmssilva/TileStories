@@ -76,3 +76,23 @@ function motionCutSet(){var o=themeOption("motion","reduced");return o&&o.cut&&o
 on("theme.rules",function(css,root){return D.app.motion.reduced==="cut"?css+themeRule(root+".ts-motion-reduced",{durations:motionCutSet()}):css});
 /* the self-test: Under Reduce Motion changes what a Reduced phone gets (its durations), not the Follow phone it draws */
 on("modelSig.sig",function(h){return sigWant(/D\.app\.motion/)?h+"#motion:"+JSON.stringify(D.app.motion.reduced==="cut"?motionCutSet():(themeOption("motion","reduced")||{}).shared):h});
+
+/* ----- the shared enter and exit presets (round L1b; M2 briefing §6.4; App › 1.2.5 Motion › Enter and exit presets): each a keyframe of
+   services/motion.css on the motion tokens, named by every surface that enters instead of a keyframe of its own. Fixed values of the design
+   system (read only rows): what it moves from, its duration and easing tokens, where it is used. Unity: EnterExitPresetRule's Presets
+   (_6.13 kit), UiMotion.Enter / Exit ----- */
+var MOTION_PRESETS=[
+  {key:"rise",name:"Rise",from:"opacity 0, down --ts-space-3",dur:"--ts-duration-slow",ease:"--ts-ease",uses:"a page's blocks, a card's lines"},
+  {key:"pop",name:"Pop",from:"opacity 0, scale 0.92",dur:"--ts-duration-pop",ease:"--ts-ease-emphasis",uses:"a button row (staggered), a badge, Azu's bubble from its tail"},
+  {key:"fade",name:"Fade",from:"opacity 0",dur:"--ts-duration",ease:"--ts-ease",uses:"an overlay's scrim, a caption"},
+  {key:"grow",name:"Grow from its anchor",from:"opacity 0, scale 0.6 at the anchor",dur:"--ts-duration-slow",ease:"--ts-ease-emphasis",uses:"On tap from its marker, a bubble from its tail"},
+  {key:"reveal",name:"Reveal",from:"the picture hidden, revealed upward through its frame",dur:"--ts-duration-reveal",ease:"--ts-ease-emphasis-out",uses:"On tap's picture through its arch, an entry picture"},
+  {key:"drop",name:"Drop in",from:"opacity 0, up --ts-space-6",dur:"--ts-duration-slower",ease:"--ts-ease-land",uses:"Azu stepping out on Hello (a bounce in Playful only)"},
+  {key:"slide",name:"Slide from its edge",from:"opacity 0, from its edge by --ts-space-3",dur:"--ts-duration",ease:"--ts-ease",uses:"a system notice, a toast"},
+  {key:"side",name:"Alternate sides",from:"opacity 0, from the left or the right by --ts-space-6, tilted",dur:"--ts-duration-slow",ease:"--ts-ease-emphasis-out",uses:"Playful's cards in a list (every other one from the right)"},
+  {key:"exit",name:"Exit fade",from:"to opacity 0",dur:"--ts-duration-exit",ease:"--ts-ease-exit",uses:"every exit (about 60 % of its entrance)"}];
+// Start one preset on an element (i: its place in a staggered list); an exit fades it and calls done (Still and Cuts at once)
+function uiEnter(el,preset,i){if(!el)return el;el.classList.add("ts-enter","ts-enter--"+(preset==="side"&&i%2?"side-r":preset));if(i!=null)el.style.setProperty("--i",i);return el}
+function uiExit(el,done){if(!el)return;var ms=motionMs("exit");if(!ms){if(done)done();return}el.classList.add("ts-exit--fade");setTimeout(function(){if(done)done()},ms)}
+// One preset's classes for a markup string (the same as uiEnter, for parts drawn as html)
+function uiEnterCls(preset,i){return"ts-enter ts-enter--"+(preset==="side"&&i%2?"side-r":preset)}

@@ -1,11 +1,11 @@
 /* Ask during a game (guidance round 18, guide/game-ask.js): the quiet "Game paused" chip on the game, the paused game dimmed and still,
    a faded wrong choice, the panel's Back row (the panel's own primary style), Show me's way back, Off's line. Reduced motion: no fade */
 .kq.ga-paused,.poll.ga-paused{position:relative}
-#ph .ga-chip{position:absolute;z-index:3;top:-22px;left:18px;margin:0;box-shadow:var(--ts-shadow-raised);animation:ga-in var(--ts-duration) ease-out}
+#ph .ga-chip{position:absolute;z-index:3;top:-22px;left:18px;margin:0;box-shadow:var(--ts-shadow-raised);animation:tsRise var(--ts-duration) ease-out}
 #ph .ga-chip .ts-icon{fill:currentColor}
 /* the back line on the chip, said as the game goes on */
 #ph .ga-chip.ga-line{height:auto;min-height:44px;max-width:calc(100% - 32px);padding:var(--ts-space-2) var(--ts-space-4);font:600 var(--ts-size-caption)/var(--ts-size-lede) var(--ts-font-body);color:var(--ts-ink);text-align:left}
-@keyframes ga-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
 #ph.ts-motion-reduced .ga-chip,#ph.ts-motion-reduced .ga-note{animation:none}
 /* the game still: its answers wait, its own hints and foot step aside while the panel is up */
 .gdbeat.ga-paused .bt-row,.gdbeat.ga-paused .bt-foot,.gdbeat.ga-paused .bt-chips{display:none}
@@ -31,7 +31,7 @@
 .ga-showback{position:absolute;z-index:var(--ts-layer-cue);left:50%;bottom:24px;translate:-50% 0;min-height:48px;padding:0 var(--ts-space-5);border:0;border-radius:var(--ts-pill-radius);cursor:pointer;
   background:var(--ts-ink);color:var(--ts-sheet-open);font:700 var(--ts-size-chip)/1 var(--ts-font-body);box-shadow:var(--ts-shadow-overlay);white-space:nowrap}
 /* Off: the line on the game, shown (the game's voice goes on) */
-.ga-note{position:absolute;z-index:3;top:-26px;left:var(--ts-space-4);right:var(--ts-space-4);animation:ga-in var(--ts-duration) ease-out}
+.ga-note{position:absolute;z-index:3;top:-26px;left:var(--ts-space-4);right:var(--ts-space-4);animation:tsRise var(--ts-duration) ease-out}
 /* round 21 (G.2): the chip clear of the block's eyebrow: its pause sign alone (44 px), or inside the quiz's top corner */
 #ph .ga-chip.ga-icon{width:44px;padding:0;justify-content:center}#ph .ga-chip.ga-icon>span{display:none}
 #ph .kq>.ga-chip.ga-inside,#ph .poll>.ga-chip.ga-inside{top:8px;bottom:auto;right:8px}

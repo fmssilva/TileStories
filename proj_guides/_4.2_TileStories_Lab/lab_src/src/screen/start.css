@@ -5,7 +5,6 @@
 .st-shade{position:absolute;inset:0;background:linear-gradient(to top,var(--ts-scrim-hero) 0,var(--ts-scrim-hero) 45%,var(--ts-clear) 92%)   /* unity: ramp (a vertical shade sprite) */}
 .st-in{position:absolute;left:var(--ts-space-5);right:var(--ts-space-5);bottom:calc(var(--ts-space-6) * 2);display:flex;flex-direction:column;align-items:center;gap:var(--ts-space-3);text-align:center}
 .st .ts-type--eyebrow,.st .st-t{color:var(--ts-on-scrim)}
-.st-t{font-size:var(--ts-size-hero)}
 .st-line{margin:0;max-width:calc(var(--ts-thumb-size) * 5);font:400 var(--ts-size-lede)/1.4 var(--ts-font-body);color:var(--ts-on-scrim-2)}
 .st .st-ld{margin:0;color:var(--ts-on-scrim)}
 .st .ts-state{color:var(--ts-on-scrim)}
@@ -23,3 +22,12 @@
 .chs-q > b small{font-weight:400;text-transform:none;letter-spacing:0;color:var(--ts-ink-2)}
 .chs-note,.chs-foot{color:var(--ts-ink-2)}
 .chs-foot{text-align:center}
+/* round L1b (R1 §2.8, R2 §2.7): the poster line in the look's Type voice (Editorial: Display XL, left-aligned, tight; Quiet: the hero size,
+   centred) and, on the picture, the one loud action white (Premium) or the main with its lip (Playful). Choose's cards rest tilted in
+   Playful (the wobble's --ts-tilt, the storytree sequence by place) and enter from alternating sides */
+.ts-voice-editorial .st-in{align-items:flex-start;text-align:left}
+.ts-voice-editorial .st-line{max-width:none}
+.ts-style-playful .chs .ts-choice__opt:nth-child(4n+1){rotate:calc(-1.05deg * var(--ts-tilt))}
+.ts-style-playful .chs .ts-choice__opt:nth-child(4n+2){rotate:calc(1.24deg * var(--ts-tilt))}
+.ts-style-playful .chs .ts-choice__opt:nth-child(4n+3){rotate:calc(-.76deg * var(--ts-tilt))}
+.ts-style-playful .chs .ts-choice__opt:nth-child(4n+4){rotate:calc(.86deg * var(--ts-tilt))}

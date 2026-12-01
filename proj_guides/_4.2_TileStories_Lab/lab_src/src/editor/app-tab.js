@@ -5,10 +5,15 @@
    developer-only rows over the table's own values (LAB ONLY: in the app a wall picks options, never a colour), each with its live
    contrast composed in linear light. Every row is one Undo step; its demo shows the part it changes.
    Unity: the POI Editor's App tab; a knob a list of the ThemeAsset's ThemeKnobOptions, the wall's pick a config.json field. */
-var APP_OPT_LABEL={premium:"Premium",playful:"Playful",heritage:"Heritage",azulejo:"Azulejo",terracotta:"Terracotta",garden:"Garden",cobalt:"Cobalt",
+var APP_OPT_LABEL={flat:"Flat",layered:"Layered",deep:"Deep",editorial:"Editorial",arch:"Arch",scallop:"Scallop",cartouche:"Cartouche",bold:"Bold",neat:"Neat",sketchy:"Sketchy",doodle:"Doodle",premium:"Premium",playful:"Playful",heritage:"Heritage",azulejo:"Azulejo",terracotta:"Terracotta",garden:"Garden",cobalt:"Cobalt",
   sharp:"Sharp",soft:"Soft",round:"Round",comfortable:"Comfortable",compact:"Compact",blur:"Blurred camera",solid:"Solid tint",follow:"Phone",calm:"Calm",reduced:"Reduced",
   clear:"Clear",quiet:"Quiet",medium:"Medium",large:"Large",off:"Off",standard:"Standard",strong:"Strong",accent:"Accent",halo:"Halo"};
 var APP_KNOB_HELP={
+  depth:"How far the story's parts stand off the wall (round L1b, R1 §3). Flat: on the wall's plane. Layered: a place's name 1 cm off the wall, On tap's panel 4 cm, each turning half the way back toward the phone (never past 25 degrees) and casting a soft shadow on the wall. Deep: 2 cm and 8 cm. Unity: the world-space panels' z, LeanToCameraRule, a ContactShadow quad.",
+  voice:"The display type of the entry pages (R1 §2.2). Editorial: the poster line at Display XL (64 pt Premium, 56 Playful), left-aligned, tight leading and tracking. Quiet: the hero size (40), centred, no negative tracking.",
+  motif:"The shape of the story's own parts: On tap's picture, a place's name on the wall, the entry pictures (R1 §2.1; the panels' baroque frames). Arch: an arch rising over the top. Scallop: the arch in small lobes. Cartouche: a plate with its corners cut in. Soft: the Roundness set's corners. App chrome never takes it. Unity: the TsMaskedImage material.",
+  buttons:"The colours of the action buttons (R2 §2.1: colour = role). Accent: every action on the action ground, the main one the accent. Soft by role: Story sky, Guide sun, Save coral, Media mint, Play grape, ink 12:1 on each, the main one still the only saturated fill. Bold by role: their mid tones.",
+  wobble:"Playful's hand-drawn frames (R2 §2.2), drawn in code along the whole edge so a long panel wobbles like a short one, three seeds so neighbours differ. Neat: 0.5 px. Sketchy: 2.5 px, and the entry cards rest tilted 1.6-2.6 degrees. Doodle: 4.5 px. Premium draws no frame. Consent and system notices stay plain in every option.",
   style:"The app's style, every screen together. Premium: the theme as Unity has it. Playful: rounder type (Fredoka titles), text one step larger, a fine outline and hard shadows, its own warm colours. Its own Cobalt accent, Round corners and Solid glass are Playful's values of the rows below: with the scope bar on Playful, those rows edit them like any other value. More styles come as options of the same list.",
   roundness:"The corners of blocks, pictures, buttons and sheets: three radius sets (Sharp 4 / 8 / 12 / 16, Soft 6 / 12 / 20 / 30, Round 8 / 16 / 24 / 32).",
   density:"Inner paddings and gaps, and the card's side gutter. Compact moves each space one step down (4 / 8 / 12 / 16 / 24) and the gutter to 16; the touch targets stay 48 pt.",
@@ -152,6 +157,7 @@ function edApp(){var h="";
     appAccentRow()+appTokenRows(["--ts-on-scrim-3"]),1);
   h+=fo("ap:depth",'Depth and motion <span class="sub">· corners, spacing, edges, the focus ring, shadows, tints, glass, motion</span>',["new","NEW"],
     appKnobRow("roundness","Roundness")+appKnobRow("cards","Block cards")+appKnobRow("density","Density")+appTokenRows(["--ts-card-gutter"])+appKnobRow("edges","Control edges")+appKnobRow("focus","Focus ring")+appKnobRow("shadows","Shadows")+appTokenRows(["--ts-shadow-ring","--ts-shadow-text","--ts-tint-faint","--ts-tint-wash","--ts-tint-ring","--ts-tint-cue"])+
+    appKnobRow("depth","World depth")+appKnobRow("voice","Type voice")+appKnobRow("motif","Shape motif")+appKnobRow("buttons","Button colours")+appKnobRow("wobble","Wobble")+
     appKnobRow("glass","Glass")+appKnobRow("motion","Motion level")+appTokenRows(["--ts-duration-pulse","--ts-duration-drift","--ts-duration-long","--ts-ease-in-out"])+appTokenRows(["--ts-balloon-bead","--ts-balloon-caption","--ts-balloon-panel","--ts-balloon-string","--ts-duration-spring"]),1);
   h+=fo("ap:motion",'Motion <span class="sub">· the shared enter and exit presets, and what Reduce Motion keeps</span>',["new","NEW"],appMotionRows,1);
   h+=fo("ap:fonts",'Fonts <span class="sub">· the faces of the UI and the marker labels: one library (Unity\'s FontKeyLibrary)</span>',["new","NEW"],appFonts,1);
@@ -249,7 +255,9 @@ rowDemos(function(key){var m=/^D\.app\.components\.(\w+)\./.exec(key);if(m&&COMP
    visitor's, the phone's, or the level Reduced). Fades: a 0.2 s dissolve (the default: Apple's guidance swaps slides and zooms for
    dissolves); Cuts: at once (Unity's About.uss and CardPagerView today). The theme's duration tokens follow it ----- */
 function appMotionRows(){var m=motionNow();
-  return row("Under Reduce Motion, a transition",pseg("D.app.motion.reduced",["fade","cut"],["Fades","Cuts"]),"What a page opening, a carousel's turn, the dock's morph and an entrance do when Reduce Motion is on (the visitor's, the phone's, or Motion level Reduced). Fades: a 0.2 s dissolve, nothing travels (the default). Cuts: at once, no dissolve. A loop stops and a scroll jumps either way.")+
+  return note("The shared enter and exit presets: every surface that enters names one (On tap, a notice, a bubble, a list), on the motion tokens of 1.2.2; Calm keeps them with no overshoot, Reduced makes each a 0.2 s fade, Still shows at once. Fixed values of the design system: change a token, never a preset's own number.")+
+    MOTION_PRESETS.map(function(x){return rowRo((x.key==="exit"?"Exit · ":"Entrance · ")+x.name.replace(/^Exit /,""),x.from+" · "+x.dur+" · "+x.ease,"Used by: "+x.uses+". Calm: the same with no overshoot; Reduced: a 0.2 s fade; Still: shown at once. Unity: UiMotion."+(x.key==="exit"?"Exit":"Enter")+"(el, "+x.key+") (EnterExitPresetRule).")}).join("")+
+    row("Under Reduce Motion, a transition",pseg("D.app.motion.reduced",["fade","cut"],["Fades","Cuts"]),"What a page opening, a carousel's turn, the dock's morph and an entrance do when Reduce Motion is on (the visitor's, the phone's, or Motion level Reduced). Fades: a 0.2 s dissolve, nothing travels (the default). Cuts: at once, no dissolve. A loop stops and a scroll jumps either way.")+
     note("Now on the phone: "+esc(APP_OPT_LABEL[motionLevelOf(m)])+(m.why?" ("+esc(m.why)+")":"")+". The profile bar's Motion and the preview bar's Phone motion preview the visitor's and the phone's.")}
 /* ----- Settings (W's App › Settings and You; merge plan §5 calls 4 and 12; call 75 d, edit in place): which choices the visitor's Settings
    offers. Each switch sits inside the element it offers (its home: [key, its label there, its help, the Settings group's ring, the node,
@@ -292,6 +300,9 @@ ed.addEventListener("click",function(e){var t=e.target.closest("[data-tsreset]")
 /* a pick: the table's classes swap at once (configChanged, core/theme.js); the motion level Calm stops the loops, Reduced makes every
    visitor's motion still (services/motion.js: resolved, never stored) */
 
+/* On tap on the Ribeira Palace (the flow's place), the camera turned by yaw degrees: the content parts the design knobs reach */
+function appTapDemo(yaw){if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);var p=placeById("ribeira_palace"),g=camGeom(),pl=D.wall.plane;
+  if(p&&g.dw>g.W)ui.camX=Math.max(0,Math.min(1,(p.pos.x/pl.w*g.dw-g.W/2)/(g.dw-g.W)));camTurn(yaw||0,0,0);renderPhone(false);tapOpen("ribeira_palace")}
 /* each row's demo: the part it changes */
 rowDemos({
   "D.app.theme.mode":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},
@@ -304,6 +315,11 @@ rowDemos({
   "D.app.theme.focus":{stop:"half",wait:0,act:function(){var b=ph.querySelector(".ts-navbar button");if(b)b.focus({focusVisible:true})},ring:".ts-navbar"},
   "D.app.theme.density":{view:"explore",stop:"closed",wait:0,ring:".xp-list .ts-list"},
   "D.app.theme.glass":{wall:true,wait:0,ring:".mn-bar"},
+  "D.app.theme.depth":{wait:0,act:function(){appTapDemo(25)},ring:".tapc .tap-tag"},
+  "D.app.theme.voice":{wait:0,act:function(){startShow(null,true)},ring:".st-t"},
+  "D.app.theme.motif":{wait:0,act:function(){appTapDemo(0)},ring:".tapc .tap-tag"},
+  "D.app.theme.buttons":{wait:0,act:function(){appTapDemo(0)},ring:".tapc .tap-row"},
+  "D.app.theme.wobble":{wait:0,act:function(){appTapDemo(0)},ring:".tapc .tap-tag"},
   "D.app.theme.motion":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .ts-opener__strip|"+secSel("stories")},
   "D.app.motion.reduced":{stop:"half",wait:0,act:function(){setProfile("motion","reduced");renderAll(true);var g=scr.querySelector('[data-go="story"]');if(g)g.click()},ring:".hero|.gsec"}});
 /* an audience's row: the phone previews that audience (P.profile, the profile bar shows it); a time's row: Settings, at that time. The

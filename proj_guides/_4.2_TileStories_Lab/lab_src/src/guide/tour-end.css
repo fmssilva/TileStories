@@ -59,21 +59,21 @@
 .te-head-crop{position:absolute;left:50%;top:1px;width:60px;height:69px;margin-left:-30px}.te-head-crop svg,.te-head-crop img{width:100%;height:100%;display:block;object-fit:contain}
 .te-x{border-left:var(--ts-line-width) solid var(--ts-hair)}
 /* a nearby point's invitation, above its card at Half: Azu and its words; a tap starts the tour */
-.teinv{position:absolute;left:12px;right:12px;z-index:var(--ts-layer-cue);display:flex;align-items:flex-end;gap:var(--ts-space-1);pointer-events:none;animation:teFade var(--ts-duration-slow) ease both}
+.teinv{position:absolute;left:12px;right:12px;z-index:var(--ts-layer-cue);display:flex;align-items:flex-end;gap:var(--ts-space-1);pointer-events:none;animation:tsFade var(--ts-duration-slow) ease both}
 .teinv .te-iaz{flex:none;width:50px;height:56px;filter:drop-shadow(0 4px 8px var(--ts-glass-shadow))}.teinv .te-iaz svg,.teinv .te-iaz img{width:100%;height:100%;display:block}
 .teinv button{pointer-events:auto;min-height:48px;max-width:calc(100% - 56px);box-sizing:border-box;padding:var(--ts-space-3) var(--ts-space-4);border:0;border-radius:var(--ts-radius-l) var(--ts-radius-l) var(--ts-radius-l) var(--ts-radius-s);background:var(--ts-sheet-open);color:var(--ts-ink);
   font:600 var(--ts-size-chip)/1.35 var(--ts-font-body);text-align:left;box-shadow:0 10px 26px var(--ts-glass-shadow),0 0 0 1px var(--ts-hair)}
 /* the entrances: the panel rises (240 ms, ease-out), the chips and cards follow 40 ms apart; Reduced motion: a fade only */
 .tepanel.te-in{animation:teRise var(--ts-duration) var(--ts-ease) both}
 .tepanel.te-in .te-card,.tepanel.te-in .te-q{animation:teCard var(--ts-duration-slow) var(--ts-ease) both;animation-delay:calc(var(--ts-duration-fast) + var(--i,0) * var(--ts-duration-fast))}
-.teazu.te-in{animation:teFade var(--ts-duration-slow) ease var(--ts-duration) both}.tebub{animation:teBub var(--ts-duration-slow) var(--ts-ease) var(--ts-duration) backwards}
+.teazu.te-in{animation:tsFade var(--ts-duration-slow) ease var(--ts-duration) both}.tebub{animation:tsRise var(--ts-duration-slow) var(--ts-ease) var(--ts-duration) backwards}
 .tepill.te-in{animation:teRise var(--ts-duration) var(--ts-ease) both}
 @keyframes teRise{from{transform:translateY(100%);opacity:.4}to{transform:none;opacity:1}}
 @keyframes teCard{from{transform:translateX(18px);opacity:0}to{transform:none;opacity:1}}
-@keyframes teBub{from{transform:translateY(6px) scale(.97);opacity:0}to{transform:none;opacity:1}}
-@keyframes teFade{from{opacity:0}to{opacity:1}}
-.ts-motion-reduced .tepanel.te-in,.ts-motion-reduced .tepill.te-in,.ts-motion-reduced .teazu.te-in,.ts-motion-reduced .tebub,.ts-motion-reduced .teinv{animation:teFade var(--ts-duration-fade) ease backwards}
-.ts-motion-reduced .tepanel.te-in .te-card,.ts-motion-reduced .tepanel.te-in .te-q{animation:teFade var(--ts-duration-fade) ease both;animation-delay:calc(0 * var(--ts-duration-fade))}
+
+
+.ts-motion-reduced .tepanel.te-in,.ts-motion-reduced .tepill.te-in,.ts-motion-reduced .teazu.te-in,.ts-motion-reduced .tebub,.ts-motion-reduced .teinv{animation:tsFade var(--ts-duration-fade) ease backwards}
+.ts-motion-reduced .tepanel.te-in .te-card,.ts-motion-reduced .tepanel.te-in .te-q{animation:tsFade var(--ts-duration-fade) ease both;animation-delay:calc(0 * var(--ts-duration-fade))}
 /* the Editor: the parts' ▲▼ beside their On / Off */
 .teord{display:inline-flex;gap:var(--ts-space-1);margin-left:var(--ts-space-2);vertical-align:middle}.teord .del{min-width:26px;padding:0 var(--ts-space-1)}
 .note.tesub{margin:var(--ts-space-1) 0 var(--ts-chosen-border) var(--ts-space-4)}

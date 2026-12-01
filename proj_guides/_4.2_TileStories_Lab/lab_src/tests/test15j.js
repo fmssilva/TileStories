@@ -14,8 +14,8 @@
 // [world]    ot_world: beside its place on the wall's plane, its line from the marker, clear of its place, markers, model, search and bar,
 //            within Line at most; turned 30°; 20 cm: docked. By real clicks on 1.3: Placement Facing the phone (no plane, the float upright),
 //            Line None (no line), each one Undo step; the Line's cell per style (Premium Straight, Playful Spring).
-// [shape]    Premium a plaque (--ts-radius-s, no tail); Playful a bubble (--ts-radius-xl, its outline, a tail at the line's end).
-// [enter]    the entrance: the float rises (tapRise), the buttons pop one after another (their delays grow), the line draws; Calm: the line
+// [shape]    Premium the content motif (round L1b: the immersive card's arch clip, no tail); Playful a drawn bubble (RoughFrame, a seed).
+// [enter]    the entrance: the tag grows from its marker (tsGrow), the buttons pop one after another (their delays grow), the line draws; Calm: the line
 //            still; Reduce Motion: a fade (tapFade); a camera move later never plays it again.
 // [reach]    measured, not judged: the share of the wall's places with a free spot (vs docked) on the short wall and on the 22.5 m wall
 //            (Real length), at Line at most 60 cm, printed as REACH lines for the report.
@@ -107,20 +107,20 @@ const { chromium, labUrl } = require('./pw');
   tsec('world');
 
   // ---------- [shape] ----------
-  const shp = await J('(function(){var out={},px=function(n){return parseFloat(themeVar(n))};["premium","playful"].forEach(function(st){["light","dark"].forEach(function(md){P.profile.style=st;P.profile.mode=md;emit("profileChanged","style");tapClose();renderPhone(false);tapOpen("ribeira_palace");' +
-    'var t=ph.querySelector(".tapc .tap-float .tap-tagp"),tl=ph.querySelector(".tapc .tap-tail"),cs=t&&getComputedStyle(t);out[st+" "+md]={r:cs?parseFloat(cs.borderTopLeftRadius):-1,rs:px("--ts-radius-s"),rx:px("--ts-radius-xl"),bw:cs?parseFloat(cs.borderTopWidth):-1,ow:px("--ts-outline-width"),tail:tl?getComputedStyle(tl).display:"none"}})});' +
+  const shp = await J('(function(){var out={},px=function(n){return parseFloat(themeVar(n))};["premium","playful"].forEach(function(st){["light","dark"].forEach(function(md){P.profile.style=st;P.profile.mode=md;emit("profileChanged","style");tapClose();renderPhone(false);appTapDemo(0);' +
+    'shapesFit(ph);var t=ph.querySelector(".tapc .tap-float .tap-tagp"),tl=ph.querySelector(".tapc .tap-tail");out[st+" "+md]={motif:t?t.dataset.motif||"":"",clip:t?!!t.style.clipPath:false,drawn:t?t.classList.contains("ts-drawn--on"):false,seed:t?t.dataset.seedUsed:"",tail:tl?getComputedStyle(tl).display:"none"}})});' +
     'P.profile.style="premium";P.profile.mode="light";emit("profileChanged","style");tapClose();renderPhone(false);return out})()');
-  ok('[shape] Premium a plaque (--ts-radius-s, no tail), Playful a bubble (--ts-radius-xl, its outline, a tail), light and dark',
-    ['light', 'dark'].every(md => { const a = shp['premium ' + md], c = shp['playful ' + md]; return a && c && Math.abs(a.r - a.rs) < 0.5 && a.tail === 'none' && Math.abs(c.r - c.rx) < 0.5 && Math.abs(c.bw - c.ow) < 0.5 && c.ow > 0 && c.tail === 'block' }), shp);
+  ok('[shape] Premium the content motif (an arch clip on the immersive card, no tail), Playful a drawn bubble (RoughFrame, its seed), light and dark',
+    ['light', 'dark'].every(md => { const a = shp['premium ' + md], c = shp['playful ' + md]; return a && c && a.motif === 'arch' && a.clip && a.tail === 'none' && !a.drawn && c.drawn && c.seed !== undefined && c.seed !== '' }), shp);
   tsec('shape');
 
   // ---------- [enter] ----------
-  const en = await J('(function(){var out={},grab=function(){var f=ph.querySelector(".tapc .tap-float"),bs=[].slice.call(ph.querySelectorAll(".tapc .tap-float .tap-b")),ink=ph.querySelector(".tapc .tap-line__ink");' +
+  const en = await J('(function(){var out={},grab=function(){var f=ph.querySelector(".tapc .tap-float .tap-tag"),bs=[].slice.call(ph.querySelectorAll(".tapc .tap-float .tap-b")),ink=ph.querySelector(".tapc .tap-line__ink");' +
     'return{enter:!!ph.querySelector(".tapc.tapc--enter"),fl:f?getComputedStyle(f).animationName:"",d:bs.map(function(b){return parseFloat(getComputedStyle(b).animationDelay)}),ink:ink?getComputedStyle(ink).animationName:""}};' +
     '[["full",""],["calm","calm"],["reduced","reduced"]].forEach(function(m){twMotion(m[1]);tapClose();renderPhone(false);tapOpen("ribeira_palace");out[m[0]]=grab()});twMotion("");tapClose();tapOpen("ribeira_palace");ui.camX=0.52;camPaint();out.moved=grab();tapClose();ui.camX=0.5;camPaint();return out})()');
   const grows = a => a.length >= 3 && a.every((x, i) => i === 0 || x > a[i - 1]);
-  ok('[enter] the float rises (tapRise), its buttons pop one after another, the line draws; Calm: the line still; Reduce Motion: a fade; a camera move after never plays it again',
-    en.full.enter && en.full.fl === 'tapRise' && grows(en.full.d) && en.full.ink === 'tapDraw' && en.calm.fl === 'tapRise' && en.calm.ink === 'none' && en.reduced.fl === 'tapFade' && en.moved.enter === false && en.moved.fl === 'none', en);
+  ok('[enter] the tag grows from its marker (the Grow preset), its buttons pop one after another, the line draws; Calm: the line still; Reduce Motion: a fade; a camera move after never plays it again',
+    en.full.enter && en.full.fl === 'tsGrow' && grows(en.full.d) && en.full.ink === 'tapDraw' && en.calm.fl === 'tsGrow' && en.calm.ink === 'none' && en.reduced.fl === 'tapFade' && en.moved.enter === false && en.moved.fl === 'none', en);
   tsec('enter');
 
   // ---------- [reach] measured for the report: free spots vs docked, the Lab's long wall and the 22.5 m wall ----------

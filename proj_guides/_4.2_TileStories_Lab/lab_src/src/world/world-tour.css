@@ -41,8 +41,8 @@
 .wtour .wt-end{min-width:0}
 /* the end: What next? takes the phone's width (its chips and the places beside it are a row) */
 .wtour .wt-ball--end{width:calc(100% - 2 * var(--ts-space-4));max-width:none}
-.wtour .wt-fadein{animation:wtFade var(--ts-duration-fade) var(--ts-ease) both}
-@keyframes wtFade{from{opacity:0}to{opacity:1}}   /* tween: TourBalloon, Reduce Motion's fade to its new place (opacity 0 -> 1) */
+.wtour .wt-fadein{animation:tsFade var(--ts-duration-fade) var(--ts-ease) both}
+
 /* away: the Bead docked at the screen's edge, its arrow to the place, smaller as the place nears; the look-back line under it */
 /* call 110 c: a pill, larger than the bead it was: Azu, the place's name and the arrow turned to it ("The Ribeira Palace ←"), on the solid
    panel (Premium paper, Playful its sticker) so its words read on any wall, light and dark */

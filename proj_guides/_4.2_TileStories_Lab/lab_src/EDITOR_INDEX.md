@@ -395,6 +395,11 @@ Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Them
 | Control edges | decided | `D.app.theme.edges` | `ap:look` | Clear · Quiet: the controls' outline. A design cell (Style · Mode). |
 | Focus ring | decided | `D.app.theme.focus` | `ap:look` | Accent · Halo: the ring every focusable part shows. A design cell (Style · Mode). |
 | Shadows | decided | `D.app.theme.shadows` | `ap:look` | Off · Standard · Strong: the shadow recipes. A design cell (Style · Mode). |
+| World depth | decided | `D.app.theme.depth` | `ap:look` | Flat · Layered · Deep: how far the story's parts stand off the wall (label +1 cm, panel +4 cm in Layered), their lean toward the phone (50 %, at most 25 degrees) and their contact shadow. A design cell (Style · Mode); Premium Layered, Playful Flat. |
+| Type voice | decided | `D.app.theme.voice` | `ap:look` | Editorial · Quiet: the entry pages' display line (Display XL 64 / 56 pt, left, tight) or the hero size, centred. A design cell; Premium Editorial, Playful Quiet. |
+| Shape motif | decided | `D.app.theme.motif` | `ap:look` | Arch · Scallop · Cartouche · Soft: the shape of the story's own parts (On tap's picture, a place's name on the wall, entry pictures); never app chrome. A design cell; Premium Arch, Playful Soft. |
+| Button colours | decided | `D.app.theme.buttons` | `ap:look` | Accent · Soft by role · Bold by role: each action its role's face, lip and ink (Story sky, Guide sun, Save coral, Media mint, Play grape), one saturated main per view. A design cell; Premium Accent, Playful Soft by role. |
+| Wobble | decided | `D.app.theme.wobble` | `ap:look` | Neat · Sketchy · Doodle: Playful's hand-drawn frames drawn in code along the whole edge (RoughFrame), three seeds; Sketchy and Doodle rest entry cards tilted 1.6-2.6 degrees. Consent and system notices stay plain. A design cell; Playful Sketchy. |
 | Glass | decided | `D.app.theme.glass` | `ap:look` | Blur · Solid: the app glass (the dense tint in Unity). A design cell (Style · Mode). |
 | Motion level | decided | `D.app.theme.motion` | `ap:look` | Follow · Calm · Reduced: the motion forms and duration sets. A design cell (Style · Mode). |
 | Formats · the tablet layout | later · M15 |  | `ap:look` | The phone layout centred on the tablet until M15; the full tablet layout then. *Note: Designed in L15.* |
@@ -476,7 +481,7 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Enter and exit presets (list) | later · M2.0 | `D.theme` | `ap:motion` | Rise · Pop · Fade · Exit fade: from, distance, duration and easing tokens; their Calm and Reduced forms. *Note: Built in L1.* |
+| Enter and exit presets (list) | decided | `D.theme` | `ap:motion` | Rise · Pop · Fade · Grow from its anchor · Reveal · Drop in · Slide from its edge · Alternate sides · Exit fade: what each moves from, its duration and easing tokens (read only); Calm without overshoot, Reduced a 0.2 s fade, Still none. |
 | Under Reduce Motion | decided | `D.app.motion.reduced` | `ap:motion` | What still moves when the visitor asks for less motion: a fade, or nothing. |
 
 ##### 1.2.6 · Lab tools [D] LAB
@@ -610,6 +615,8 @@ What a tap on a place shows: its looks [D] and the app's default.
 | The app's default layout | decided | `D.effects.picks` | `tap:looks` | A design cell (Style · Mode); a wall's or a level's other pick is 2.4's or 2.2's. *Note: G §3.2 named D.app.onTap.placement; the Lab's default tag-look pick is D.effects.picks ("on tap"); Placement is its own row.* |
 | Placement | decided | `D.app.onTap.placement` | `tap:looks` | On the wall (the default): the tag lies on the wall beside the place, turning with it. Facing the phone: the same spot, always facing the screen. |
 | Line | decided | `D.app.onTap.line` | `tap:looks` | What ties the tag to its marker: Straight · Spring · None; each style declares its own (Premium Straight, Playful Spring). |
+| Picture | decided | `D.app.onTap.picture` | `tap:looks` | Bleed · None: the immersive card's picture under the motif's top and a scrim (Premium), or words on the panel (Playful). A design cell (Style · Mode). |
+| First action | decided | `D.app.onTap.primary` | `tap:looks` | Pill · Disc: the row's first action (the card) as the one loud pill, white on a picture, or a disc. A design cell; Premium Pill, Playful Disc. |
 | Line at most | decided | `D.app.onTap.line_cm` | `tap:looks` | How far from its place the tag may stand, in cm on the real wall (60 by default): the side with the most free wall; none near, it docks. |
 | On-tap layouts (list) | decided | `D.effects.looks` | `tap:looks` | What appears around the marker (ring, pulse, spotlight), the tag look it picks from 2.3 and its placement, actions, distance, the screen card. |
 | Button groups (list) | decided | `D.effects.looks` | `tap:looks` | Radial, capsule, in the tag, dock, tiles; at most; labels under icons. |

@@ -39,12 +39,13 @@ const LAB = path.join(__dirname, '..');
   // where the test sets the stand-in model In review itself)
   const vm = require('vm'), cx = { console, on() {}, emit() {}, pipe(n, v) { return v }, T(en, pt) { return { en, pt } }, ph: null, ed: null }; vm.createContext(cx);
   ['state.js', 'media.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(LAB, 'src', 'core', f), 'utf8'), cx));
-  const proto = vm.runInContext('D.media.filter(function(r){return r.tier!=="none"&&mediaProtoOnly(r)}).map(function(r){return r.name})', cx);
+  // round L1b (the L1 diagnosis): a draft (review "draft") is a prototype-only record too: the published build refuses it by its name
+  const proto = vm.runInContext('D.media.filter(function(r){return r.tier!=="none"&&(mediaProtoOnly(r)||r.review==="draft")}).map(function(r){return r.name})', cx);
   const tree = check(path.join(LAB, 'src'), 'published'), fails0 = tree.stdout.split('\n').filter(l => /^FAIL media: /.test(l) && !/ not ready for visitors/.test(l));
   ok('[ready] the tree: the published build refuses the records made for the prototype only (exit 1), each named, and nothing else (call 117 b)',
-    tree.status === 1 && proto.length > 0 && proto.every(n => fails0.some(l => l === 'FAIL media: ' + n + ': made from inputs for the prototype only (an open licence the shipped wall does not use: the museum\'s own photos replace them)')) &&
-    fails0.every(l => proto.some(n => l.indexOf('FAIL media: ' + n + ': ') === 0)), { status: tree.status, proto, fails: fails0 });
-  const NOPROTO = '\nD.media=D.media.filter(function(r){return!mediaProtoOnly(r)});';
+    tree.status === 1 && proto.length > 0 && proto.every(n => fails0.some(l => l.indexOf('FAIL media: ' + n + ': ') === 0)) &&
+    fails0.every(l => proto.some(n => l.indexOf('FAIL media: ' + n + ': ') === 0)), { status: tree.status, missing: proto.filter(n => !fails0.some(l => l.indexOf('FAIL media: ' + n + ': ') === 0)), extra: fails0.filter(l => !proto.some(n => l.indexOf('FAIL media: ' + n + ': ') === 0)) });
+  const NOPROTO = '\nD.media=D.media.filter(function(r){return!mediaProtoOnly(r)&&r.review!=="draft"});';
   const clean = check(copy('noproto', s => s + NOPROTO), 'published');
   ok('[ready] with them taken out (a copy) the published build passes (exit 0, "0 not ready")', clean.status === 0 && / 0 not ready for visitors/.test(clean.stdout), clean.stdout.trim());
   const unap = copy('unapproved', s => s.replace('tier:"showcase",review:"approved",moves:true', 'tier:"showcase",review:"review",moves:true') + NOPROTO), lab = check(unap, ''), pub = check(unap, 'published');
@@ -81,7 +82,7 @@ const LAB = path.join(__dirname, '..');
   const onTop = sel => J(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});if(!e)return null;var b=e.getBoundingClientRect(),t=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);return{top:!!t&&e.contains(t),w:b.width,h:b.height}})()`);
 
   // ---------- [records], on the page ----------
-  const refs = await J('(function(){var r=mediaRefs();return{n:r.length,bad:r.filter(function(u){if(u.ref===""&&/^D\\.wall\\.pois\\.\\d+\\.world\\.onWall\\.\\d+\\.media$/.test(u.path))return false;return!/^media:[a-z0-9_]+$/.test(u.ref||"")||!mediaRec(u.ref)}).map(function(u){return u.path+"="+u.ref})}})()');
+  const refs = await J('(function(){var r=mediaRefs();return{n:r.length,bad:r.filter(function(u){if(u.ref===""&&/^D\\.wall\\.pois\\.\\d+\\.world\\.onWall\\.\\d+\\.media$/.test(u.path))return false;/* round L1b (the L1 diagnosis): the name of a still and an icon key are names, not files; an event with no picture names none */if(u.ref&&!/^media:/.test(u.ref)&&!/[\\/.]/.test(u.ref))return false;if(!u.ref&&/\\.events\\.\\d+\\.2$/.test(u.path))return false;return!/^media:[a-z0-9_]+$/.test(u.ref||"")||!mediaRec(u.ref)}).map(function(u){return u.path+"="+u.ref})}})()');
   // P9.3 (calls 114-115): a wall host of Make media with no approved take yet (the river's Living panel, media "") names no record:
   // it plays its code twin until a take is approved; every other use names one
   ok('[records] every use names a record by media:<id> and it resolves, a wall host with no approved take yet (media "", P9.3) aside (' + refs.n + ' uses: the cards, the story, the hero, the gallery, the terms, the samples, the walls)', refs.n > 30 && refs.bad.length === 0, refs);

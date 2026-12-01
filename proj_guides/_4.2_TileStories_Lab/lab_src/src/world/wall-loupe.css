@@ -29,7 +29,7 @@
 .fdm-chn.is-on{border-color:var(--ts-accent);background:var(--ts-accent);color:var(--ts-on-accent)}
 /* the loupe: a square of the wall over the strip, its frame the glass's edge, a tail pointing at the finger's point */
 .fdl{position:absolute;z-index:2;box-sizing:border-box;border:var(--ts-chosen-border) solid var(--ts-app-glass-edge);border-radius:var(--ts-radius-l);background:var(--ts-surface-2);
-  box-shadow:0 0 0 var(--ts-line-width) var(--ts-scrim);animation:fdlPop var(--ts-duration) var(--ts-ease) both}
+  box-shadow:0 0 0 var(--ts-line-width) var(--ts-scrim);animation:tsPop var(--ts-duration) var(--ts-ease) both}
 /* its content clipped to the square (the tail, Fun's handle and the controls outside the clip) */
 .fdl-in{position:absolute;inset:0;border-radius:var(--ts-radius-m);overflow:hidden}
 .fdl-pic{position:absolute;inset:0;background-repeat:no-repeat;cursor:grab;touch-action:none}
@@ -77,6 +77,6 @@
 .fdl--fun .fdl-pt--up .fdl-name{top:auto;bottom:calc(50% + var(--ts-touch-target) * .5)}
 .fdl--fun .fdl-x{right:var(--ts-space-5);top:var(--ts-space-3)}
 /* Reduce Motion: a fade in place, no scale-up */
-.ts-motion-reduced .fdl{animation:fdlFade var(--ts-duration-fade) linear both}
-@keyframes fdlPop{from{opacity:0;scale:.92}to{opacity:1;scale:1}}   /* tween: WallLoupeView appearing over the strip (opacity 0 -> 1, scale .92 -> 1) */
-@keyframes fdlFade{from{opacity:0}to{opacity:1}}   /* tween: WallLoupeView, the Reduced form's fade */
+.ts-motion-reduced .fdl{animation:tsFade var(--ts-duration-fade) linear both}
+
+

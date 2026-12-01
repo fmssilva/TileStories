@@ -1148,6 +1148,61 @@
          "block": "M2.0"
         },
         {
+         "id": "app.design-system.looks.world-depth",
+         "name": "World depth",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.depth",
+         "part": "ap:look",
+         "help": "Flat · Layered · Deep: how far the story's parts stand off the wall (label +1 cm, panel +4 cm in Layered), their lean toward the phone (50 %, at most 25 degrees) and their contact shadow. A design cell (Style · Mode); Premium Layered, Playful Flat.",
+         "block": "M2.0",
+         "mark": "new (round L1b)"
+        },
+        {
+         "id": "app.design-system.looks.voice",
+         "name": "Type voice",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.voice",
+         "part": "ap:look",
+         "help": "Editorial · Quiet: the entry pages' display line (Display XL 64 / 56 pt, left, tight) or the hero size, centred. A design cell; Premium Editorial, Playful Quiet.",
+         "block": "M2.0",
+         "mark": "new (round L1b)"
+        },
+        {
+         "id": "app.design-system.looks.motif",
+         "name": "Shape motif",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.motif",
+         "part": "ap:look",
+         "help": "Arch · Scallop · Cartouche · Soft: the shape of the story's own parts (On tap's picture, a place's name on the wall, entry pictures); never app chrome. A design cell; Premium Arch, Playful Soft.",
+         "block": "M2.0",
+         "mark": "new (round L1b)"
+        },
+        {
+         "id": "app.design-system.looks.buttons",
+         "name": "Button colours",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.buttons",
+         "part": "ap:look",
+         "help": "Accent · Soft by role · Bold by role: each action its role's face, lip and ink (Story sky, Guide sun, Save coral, Media mint, Play grape), one saturated main per view. A design cell; Premium Accent, Playful Soft by role.",
+         "block": "M2.0",
+         "mark": "new (round L1b)"
+        },
+        {
+         "id": "app.design-system.looks.wobble",
+         "name": "Wobble",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.wobble",
+         "part": "ap:look",
+         "help": "Neat · Sketchy · Doodle: Playful's hand-drawn frames drawn in code along the whole edge (RoughFrame), three seeds; Sketchy and Doodle rest entry cards tilted 1.6-2.6 degrees. Consent and system notices stay plain. A design cell; Playful Sketchy.",
+         "block": "M2.0",
+         "mark": "new (round L1b)"
+        },
+        {
          "id": "app.design-system.looks.glass",
          "name": "Glass",
          "kind": "row",
@@ -1580,11 +1635,10 @@
          "id": "app.design-system.motion.enter-and-exit-presets",
          "name": "Enter and exit presets",
          "kind": "list",
-         "status": "later",
+         "status": "decided",
          "data": "D.theme",
          "part": "ap:motion",
-         "help": "Rise · Pop · Fade · Exit fade: from, distance, duration and easing tokens; their Calm and Reduced forms.",
-         "note": "Built in L1.",
+         "help": "Rise · Pop · Fade · Grow from its anchor · Reveal · Drop in · Slide from its edge · Alternate sides · Exit fade: what each moves from, its duration and easing tokens (read only); Calm without overshoot, Reduced a 0.2 s fade, Still none.",
          "block": "M2.0"
         },
         {
@@ -2324,6 +2378,28 @@
          "part": "tap:looks",
          "help": "What ties the tag to its marker: Straight · Spring · None; each style declares its own (Premium Straight, Playful Spring).",
          "block": "M3"
+        },
+        {
+         "id": "app.screens.on-tap.picture",
+         "name": "Picture",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.onTap.picture",
+         "part": "tap:looks",
+         "help": "Bleed · None: the immersive card's picture under the motif's top and a scrim (Premium), or words on the panel (Playful). A design cell (Style · Mode).",
+         "block": "M2.0",
+         "mark": "new (round L1b)"
+        },
+        {
+         "id": "app.screens.on-tap.first-action",
+         "name": "First action",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.onTap.primary",
+         "part": "tap:looks",
+         "help": "Pill · Disc: the row's first action (the card) as the one loud pill, white on a picture, or a disc. A design cell; Premium Pill, Playful Disc.",
+         "block": "M2.0",
+         "mark": "new (round L1b)"
         },
         {
          "id": "app.screens.on-tap.line-at-most",

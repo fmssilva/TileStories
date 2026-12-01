@@ -42,22 +42,21 @@
  },
  "src/guide/dock.css": {
   ":has()": 1,
-  "@keyframes untagged": 11,
+  "@keyframes untagged": 8,
   "clip-path": 1,
   "conic-gradient": 1,
   "gradient untagged": 5,
   "inherit": 1,
   "mask": 2,
   "soft box-shadow untagged": 6,
-  "transform: translate (use the translate property)": 6
+  "transform: translate (use the translate property)": 4
  },
  "src/guide/focus.css": {
   "@keyframes untagged": 1,
   "soft box-shadow untagged": 2
  },
  "src/guide/game-ask.css": {
-  "@keyframes untagged": 2,
-  "transform: translate (use the translate property)": 1
+  "@keyframes untagged": 1
  },
  "src/guide/hero-start.css": {
   "@keyframes untagged": 3,
@@ -83,21 +82,21 @@
   "inherit": 1
  },
  "src/guide/teleprompter.css": {
-  "@keyframes untagged": 7,
+  "@keyframes untagged": 5,
   "gradient untagged": 1,
   "mask": 2,
-  "transform: translate (use the translate property)": 8
+  "transform: translate (use the translate property)": 7
  },
  "src/guide/tell-more.css": {
   "outline": 1
  },
  "src/guide/tour-end.css": {
-  "@keyframes untagged": 4,
+  "@keyframes untagged": 2,
   "filter drop-shadow/brightness/saturate": 2,
   "inherit": 2,
   "outline": 1,
   "soft box-shadow untagged": 4,
-  "transform: translate (use the translate property)": 3
+  "transform: translate (use the translate property)": 2
  },
  "src/guide/tour-scroll.css": {
   "@keyframes untagged": 2

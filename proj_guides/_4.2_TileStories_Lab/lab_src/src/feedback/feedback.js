@@ -50,7 +50,7 @@ function fbConsentDraw(){var el=ph.querySelector(".fb-consent");if(!ui.fbx.conse
   w.innerHTML=compHtml("panel",{kind:"solid",hook:"fb-consent",attrs:' role="dialog" aria-label="'+TXH("fb_consent_title")+'"',eyebrow:TXT("fb_consent_eye"),title:TXT("fb_consent_title"),
     html:'<ul class="fb-consent__lines">'+fbConsentLines().map(function(t){return'<li>'+esc(t)+'</li>'}).join("")+'</ul>'+
       '<div class="fb-acts">'+compHtml("button",{label:TXT("fb_consent_yes"),kind:"main",size:"s",attrs:' data-fbconsent="yes"'})+
-      compHtml("button",{label:TXT("fb_consent_no"),kind:"soft",size:"s",attrs:' data-fbconsent="no"'})+'</div>'+
+      compHtml("button",{label:TXT("fb_consent_no"),kind:"outline",size:"s",attrs:' data-fbconsent="no"'})+'</div>'+
       compHtml("button",{label:TXT("fb_consent_more"),kind:"text",size:"s",attrs:' data-fbprivacy="open"'})});ph.appendChild(w.firstChild)}
 /* the privacy sheet (the consent's More, Settings › Help and about › Privacy): the details, where things go, the camera's line and the
    yes as a switch (the visitor changes their answer at any time: Off stops the counting, On starts it with a new anonymous session) */

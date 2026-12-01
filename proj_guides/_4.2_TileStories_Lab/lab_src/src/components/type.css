@@ -4,6 +4,9 @@
 /* ----- Type roles ----- */
 .ts-type{color:var(--ts-ink)}
 .ts-type--display{font:600 var(--ts-size-display)/1.08 var(--ts-font-display)}
+/* round L1b (R1 §2.2): Display XL, the entry pages' poster line in the Type voice's size, leading and tracking (Unity: .ts-type--display-xl) */
+.ts-type--display-xl{font:600 var(--ts-display-size)/.92 var(--ts-font-display);letter-spacing:var(--ts-display-tracking)}
+.ts-voice-quiet .ts-type--display-xl{line-height:1.08}
 .ts-type--title{font:600 var(--ts-size-title)/1.12 var(--ts-font-display)}
 .ts-type--heading{font:700 var(--ts-size-heading)/1.2 var(--ts-font-body)}
 .ts-type--body{font:400 var(--ts-size-body)/1.5 var(--ts-font-body)}

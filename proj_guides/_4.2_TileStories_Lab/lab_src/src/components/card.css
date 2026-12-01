@@ -107,9 +107,9 @@
 /* the tint: a wash of the section's colour from its top, its strength and depth the author's (Sections › Section tint) */
 .ts-opener__tint{position:absolute;left:0;right:0;top:0;height:var(--opener-depth);pointer-events:none;z-index:-1;
   background:linear-gradient(to bottom,color-mix(in srgb,var(--opener-t) var(--opener-tint),var(--ts-clear)) 0,var(--ts-clear))   /* unity: ramp (FadePainter) */}
-.ts-opener--reveal .ts-opener__strip svg>*{animation:tsTileIn var(--ts-duration-slower) var(--ts-ease) both}
+.ts-opener--reveal .ts-opener__strip svg>*{animation:tsRise var(--ts-duration-slower) var(--ts-ease) both}
 /* tween: each tile of the start in turn (OpenSectionView's reveal) */
-@keyframes tsTileIn{from{opacity:0;translate:0 var(--ts-space-2)}}
+
 .ts-motion-reduced .ts-opener--reveal .ts-opener__strip svg>*{animation:none}
 .ts-style-playful .ts-opener__eyebrow{text-transform:none;letter-spacing:0;font-size:var(--ts-size-chip)}
 

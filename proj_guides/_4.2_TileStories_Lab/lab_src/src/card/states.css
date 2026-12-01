@@ -47,10 +47,10 @@
 .st-soon-pic{display:block;align-self:stretch;height:calc(var(--ts-touch-target) * 3);border-radius:var(--ts-radius-l);background-repeat:no-repeat;filter:grayscale(.35)}
 .st-soon .ts-list{align-self:stretch}
 /* the offline banner under the top bar; the done toast, button and bubble over the bar (tween: they drop in, the done state rises in) */
-.st-offline.look-banner{left:0;right:0;padding:var(--ts-space-2) var(--ts-space-3) 0;animation:drop var(--ts-duration-slow) var(--ts-ease)}
-@keyframes drop{from{translate:0 calc(-1 * var(--ts-space-3));opacity:0}}
-.st-done{left:0;right:0;display:flex;justify-content:center;padding:0 var(--ts-space-4);pointer-events:none}.st-done > *{pointer-events:auto;animation:drop var(--ts-duration-slow) var(--ts-ease)}
-.st-morph .ts-btn--done{animation:stin var(--ts-duration-slow) var(--ts-ease)}/* tween: a loop of the state (Unity: MotionService) */ @keyframes stin{from{opacity:0;translate:0 25%}}
+.st-offline.look-banner{left:0;right:0;padding:var(--ts-space-2) var(--ts-space-3) 0;animation:tsSlide var(--ts-duration-slow) var(--ts-ease)}
+
+.st-done{left:0;right:0;display:flex;justify-content:center;padding:0 var(--ts-space-4);pointer-events:none}.st-done > *{pointer-events:auto;animation:tsSlide var(--ts-duration-slow) var(--ts-ease)}
+.st-morph .ts-btn--done{animation:tsRise var(--ts-duration-slow) var(--ts-ease)}/* tween: a loop of the state (Unity: MotionService) */ 
 .st-bubble{display:flex;align-items:center;gap:var(--ts-space-2)}.st-bubble .st-mascot{flex:none;width:var(--ts-icon-button-m);height:var(--ts-icon-button-m)}
 /* Reduce Motion and Calm: still shapes, a static line (every loop here is ambient) */
 .ts-motion-reduced .stv *,.ts-motion-reduced .stv,.ts-motion-calm .stv *,.ts-motion-calm .stv{animation:none!important}

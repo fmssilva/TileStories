@@ -33,6 +33,17 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-size-display",value:"28px",proposed:true},{name:"--ts-size-chip",value:"15px",proposed:true},
     {name:"--ts-size-eyebrow",value:"13px",proposed:true,note:"the 13 pt floor"},{name:"--ts-size-title-large",value:"32px",proposed:true},
     {name:"--ts-outline-width",value:"0px",proposed:true},
+    /* round L1b: the editorial display (R1 §2.2), the Playful lip (R2 §2.1), the content motif (R1 §2.1) and the world depth (R1 §3) */
+    {name:"--ts-size-display-xl",value:"64px",proposed:true,awaiting:true,note:"round L1b (R1/R2, 2026-12-01): Display XL, the entry pages' poster line (Start, Hello); 13 pt floor applies",unity:"ThemeAsset length; .ts-type--display-xl (Fraunces 144 Light static cut proposed; the Lab draws the SemiBold cut)"},
+    {name:"--ts-display-size",value:"--ts-size-display-xl",proposed:true,awaiting:true,note:"a role: Type voice resolves it (Editorial = Display XL, Quiet = --ts-size-hero)",unity:"ThemeAsset length written var(); the Type voice option rule"},
+    {name:"--ts-display-tracking",value:"-0.02em",proposed:true,awaiting:true,note:"letter-spacing of the display lines (Editorial -2 %, Quiet 0)",unity:"USS letter-spacing"},
+    {name:"--ts-title-tracking",value:"-0.005em",proposed:true,awaiting:true,note:"letter-spacing of a title (-0.5 %)",unity:"USS letter-spacing"},
+    {name:"--ts-eyebrow-tracking",value:"0.08em",proposed:true,awaiting:true,note:"an eyebrow's caps (+8 %)",unity:"USS letter-spacing"},
+    {name:"--ts-lip-s",value:"0px",proposed:true,awaiting:true,note:"the lip under a small button (Premium none; Playful 3)",unity:"ButtonView's lip child height"},
+    {name:"--ts-lip-m",value:"0px",proposed:true,awaiting:true,note:"the lip under a medium button (Playful 4)",unity:"ButtonView's lip child height"},
+    {name:"--ts-lip-l",value:"0px",proposed:true,awaiting:true,note:"the lip under a large button (Playful 6)",unity:"ButtonView's lip child height"},
+    {name:"--ts-tab-rise",value:"8px",proposed:true,awaiting:true,note:"the arch tab over a wall label (R1 §2.9)",unity:"WallLabelView's tab sprite height"},
+    {name:"--ts-label-min",value:"13px",proposed:true,awaiting:true,note:"a world label never draws under 13 pt on the screen (constant angular size clamp)",unity:"WorldLabelScaleRule's floor"},
     /* call 15 D2-D9: the component sizes the registry reads (src/components/; COMPONENT_MAP §2.3); D1 is the card's --ts-chrome-disc */
     {name:"--ts-icon-button-m",value:"44px",proposed:true,note:"call 15 D2: the medium round icon button (the dock's controls)"},
     {name:"--ts-balloon-bead",value:"48px",proposed:true,awaiting:true,note:"call 106 (P9.0, study _4.3 A3): the tour balloon's Bead, a disc with the progress ring, its size on the screen whatever the distance",unity:"TourBalloon's Bead size (pt)"},
@@ -86,6 +97,19 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-layer-sheet",value:10,proposed:true,lab:true},{name:"--ts-layer-guide",value:14,proposed:true,lab:true},
     {name:"--ts-layer-cue",value:16,proposed:true,lab:true},{name:"--ts-layer-toast",value:18,proposed:true,lab:true},
     {name:"--ts-layer-dialog",value:20,proposed:true,lab:true},
+    {name:"--ts-arch-rise",value:0.32,proposed:true,awaiting:true,note:"round L1b (R1/R2, 2026-12-01): the content motif's rise as a share of the width (0 = Soft corners)",unity:"TsMaskedImage _ArchRise"},
+    {name:"--ts-scrim-start",value:40,proposed:true,awaiting:true,note:"R1 §2.1: the bleed scrim starts at this % of the height",unity:"TsMaskedImage _ScrimStart; the ramp sprite's offset"},
+    {name:"--ts-scrim-alpha",value:0.78,proposed:true,awaiting:true,note:"R1 §2.1: the scrim at the bottom (words 4.5:1 at the worst pixel)",unity:"TsMaskedImage _ScrimAlpha"},
+    {name:"--ts-depth-label",value:1,proposed:true,awaiting:true,note:"R1 §3: a wall label's lift off the wall, cm (Depth: Flat 0, Layered 1, Deep 2)",unity:"WorldLayerRule z (cm)"},
+    {name:"--ts-depth-panel",value:4,proposed:true,awaiting:true,note:"R1 §3: the On-tap panel's lift, cm (Flat 0, Layered 4, Deep 8)",unity:"WorldLayerRule z (cm)"},
+    {name:"--ts-lean",value:0.5,proposed:true,awaiting:true,note:"R1 §2.9: a world panel turns this share of the way toward the phone",unity:"LeanToCameraRule k"},
+    {name:"--ts-lean-max",value:25,proposed:true,awaiting:true,note:"degrees: the lean never past this",unity:"LeanToCameraRule max"},
+    {name:"--ts-contact-shadow",value:0.28,proposed:true,awaiting:true,note:"the soft shadow a lifted panel casts on the wall (alpha; Flat 0)",unity:"ContactShadow quad tint alpha"},
+    {name:"--ts-wobble",value:0,proposed:true,awaiting:true,note:"R2 §2.2: a drawn frame's wobble, px on a 200 pt edge (Neat 0.5, Sketchy 2.5, Doodle 4.5; Premium 0)",unity:"RoughFrame amplitude (Painter2D)"},
+    {name:"--ts-tilt",value:0,proposed:true,awaiting:true,note:"R2: the resting tilt of an entry-page card, degrees (Playful 1.6-2.6 by seed; never over AR)",unity:"style.rotate on the card"},
+    {name:"--ts-spring-snappy",value:700,proposed:true,awaiting:true,note:"R1 §4: stiffness of the snappy spring (positions, scale)",unity:"UiSpring stiffness"},
+    {name:"--ts-spring-gentle",value:300,proposed:true,awaiting:true,note:"R1 §4: stiffness of the gentle spring (the morph, the sheet)",unity:"UiSpring stiffness"},
+    {name:"--ts-spring-damping",value:0.9,proposed:true,awaiting:true,note:"R1 §4: damping of both springs (1 under Calm)",unity:"UiSpring damping"},
     {name:"--ts-alpha-faint",value:0.55,proposed:true,note:"P6.3 (call 75 b): a faint line, Lost's outline (Faint and broken): the marker's ring and the card's sample of it at this opacity",unity:"ThemeAsset number; the ring sprite's tint alpha"}],
   durations:[
     {name:"--ts-duration",value:"0.22s"},{name:"--ts-duration-fast",value:"0.12s",proposed:true},{name:"--ts-duration-slow",value:"0.36s",proposed:true},
@@ -95,9 +119,22 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-duration-pulse",value:"1.8s",proposed:true,note:"call 24 G7: a pulse, a shine, a draw (a loop: still under Calm and Reduced)",unity:"MotionService tween length"},
     {name:"--ts-duration-drift",value:"26s",proposed:true,note:"call 24 G7: a picture's slow pan or zoom (a loop: still under Calm and Reduced)",unity:"MotionService tween length"},
     {name:"--ts-duration-long",value:"1.1s",proposed:true,note:"call 26: a one-shot that leads the eye to a place (the guide's glint, the mascot's walk to it, the demo finger)",unity:"MotionService constant (a tween length)"},
+    {name:"--ts-duration-press",value:"0.07s",proposed:true,awaiting:true,note:"round L1b (R1/R2, 2026-12-01): a button sinks into its lip",unity:"USS transition on :active"},
+    {name:"--ts-duration-release",value:"0.22s",proposed:true,awaiting:true,note:"and comes back up",unity:"USS transition"},
+    {name:"--ts-duration-pop",value:"0.28s",proposed:true,awaiting:true,note:"Pop, the bubble from its tail",unity:"UiMotion preset length"},
+    {name:"--ts-duration-draw",value:"0.2s",proposed:true,awaiting:true,note:"a line drawn from its marker",unity:"LineRenderer reveal"},
+    {name:"--ts-duration-reveal",value:"0.48s",proposed:true,awaiting:true,note:"a picture revealed through its arch",unity:"TsMaskedImage _Reveal tween"},
+    {name:"--ts-duration-morph",value:"0.42s",proposed:true,awaiting:true,note:"the panel morphing into the card sheet",unity:"UiSpring gentle; ghost element"},
+    {name:"--ts-duration-exit",value:"0.17s",proposed:true,awaiting:true,note:"an exit (about 60 % of its entrance)",unity:"UiMotion.Exit length"},
+    {name:"--ts-duration-celebrate",value:"1.2s",proposed:true,awaiting:true,note:"a celebration, never over 1.5 s",unity:"UiMotion constant"},
+    {name:"--ts-stagger",value:"0.04s",proposed:true,awaiting:true,note:"the delay between a list's items (at most 6)",unity:"style.transitionDelay per child"},
     {name:"--ts-duration-spring",value:"0.35s",proposed:true,awaiting:true,note:"call 106 (P9.0): the tour balloon's spring settles in this time, critically damped (Fun one soft overshoot); under Reduce Motion it fades instead",unity:"BalloonLeashRule's settle time"}],
   easings:[
     {name:"--ts-ease",value:"ease-out-cubic"},{name:"--ts-ease-emphasis",value:"ease-out-back",proposed:true},
+    {name:"--ts-ease-emphasis-out",value:"ease-out-circ",proposed:true,awaiting:true,note:"round L1b (R1/R2, 2026-12-01): the emphasized decelerate (M3), USS ease-out-circ",unity:"USS keyword ease-out-circ"},
+    {name:"--ts-ease-exit",value:"ease-in-cubic",proposed:true,awaiting:true,note:"an exit",unity:"USS keyword ease-in-cubic"},
+    {name:"--ts-ease-wobble",value:"ease-out-elastic",proposed:true,awaiting:true,note:"Playful only: Wobble-in (Premium and Calm: ease-out-circ)",unity:"USS keyword ease-out-elastic"},
+    {name:"--ts-ease-land",value:"ease-out-bounce",proposed:true,awaiting:true,note:"Playful only: Drop-in (Premium and Calm: ease-out-circ)",unity:"USS keyword ease-out-bounce"},
     {name:"--ts-ease-in-out",value:"ease-in-out-cubic",proposed:true,note:"call 24 G7: a turn that starts and ends at rest (the flip card), a loop's swing",unity:"USS keyword ease-in-out-cubic"}]},
  /* CardTokens.uss's card-level metrics the Lab's parts read (Unity: Screen/Cards/CardTokens.uss on the card's roots, .ts-card; merge
     plan §5 call 9: Unity's value wins where no fixed rule asks for W's; tests/test10g pins each to the .uss). Call 15: B6 the pill and
@@ -210,12 +247,34 @@ D.theme={key:"default",defaultMode:"light",
       {name:"--ts-wall-mark",value:"#F2B544",proposed:true,note:"the guide's marks on the wall (the found and near rings, the glint, the pointer): the camera is their ground, so one gold in both modes, with a --ts-chrome-glass-hero halo"},
       {name:"--ts-correct-fill",value:"#17541B@0.1",proposed:true,note:"a right answer's wash (--ts-correct at 10 %): its words stay --ts-ink, 7:1"},
       {name:"--ts-wrong-fill",value:"#8E1B12@0.08",proposed:true,note:"a wrong answer's wash (--ts-wrong at 8 %)"},
-      {name:"--ts-system-bg",value:"#FFFFFF",proposed:true,awaiting:true,note:"round M2 system notices (2026-12-01): an app-state notice's solid ground (offline, back online, the flat wall, the wall out of view, the pack offer): never glass, so it never reads as a place label",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
-      {name:"--ts-system-ink",value:"#14110D",proposed:true,awaiting:true,note:"its words",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
-      {name:"--ts-system-ink-2",value:"#3D362D",proposed:true,awaiting:true,note:"its second line",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
-      {name:"--ts-system-info",value:"#1E3A8A",proposed:true,awaiting:true,note:"the tone of a notice that informs (the flat wall, the wall out of view, the pack offer): its edge and icon, 3:1 on its ground",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
-      {name:"--ts-system-warn",value:"#A35400",proposed:true,awaiting:true,note:"the tone of a notice that warns (offline, slow network)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
-      {name:"--ts-system-ok",value:"#2E7D32",proposed:true,awaiting:true,note:"the tone of a notice that confirms (back online)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"}],
+      {name:"--ts-on-media-fill",value:"#FFFFFF",proposed:true,awaiting:true,note:"R1 §2.3: the one filled pill on a picture is white",unity:"ThemeAsset colour role"},
+      {name:"--ts-on-media-fill-ink",value:"#14110D",proposed:true,awaiting:true,unity:"ThemeAsset colour role"},
+      {name:"--ts-outline-on-media",value:"#FFFFFF@0.7",proposed:true,awaiting:true,note:"a ghost outline on a picture",unity:"ThemeAsset colour role"},
+      {name:"--ts-rim-on-media",value:"#FFFFFF@0.24",proposed:true,awaiting:true,note:"the 1 px light rim of a bleed card",unity:"ThemeAsset colour role"},
+      {name:"--ts-chip-glass-media",value:"#0A0806@0.55",proposed:true,awaiting:true,note:"a glass disc or chip on a picture (dark glass, white glyph)",unity:"ThemeAsset colour role"},
+      {name:"--ts-scrim-tint",value:"#0A0806",proposed:true,awaiting:true,note:"the scrim's colour when the picture's record names none (a record's scrimTint wins)",unity:"TsMaskedImage _ScrimTint; MediaRecord.scrimTint"},
+      {name:"--ts-label-shadow",value:"#14110D@0.28",proposed:true,awaiting:true,note:"the soft contact shadow of a world label or panel on the wall",unity:"ContactShadow sprite tint"},
+      {name:"--ts-role-story",value:"#FFFFFF@0.94",proposed:true,awaiting:true,note:"the story action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
+      {name:"--ts-role-story-lip",value:"#000000@0",proposed:true,awaiting:true,unity:"ButtonView lip tint"},
+      {name:"--ts-role-story-ink",value:"#14110D",proposed:true,awaiting:true,unity:"ButtonView glyph tint"},
+      {name:"--ts-role-guide",value:"#FFFFFF@0.94",proposed:true,awaiting:true,note:"the guide action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
+      {name:"--ts-role-guide-lip",value:"#000000@0",proposed:true,awaiting:true,unity:"ButtonView lip tint"},
+      {name:"--ts-role-guide-ink",value:"#14110D",proposed:true,awaiting:true,unity:"ButtonView glyph tint"},
+      {name:"--ts-role-save",value:"#FFFFFF@0.94",proposed:true,awaiting:true,note:"the save action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
+      {name:"--ts-role-save-lip",value:"#000000@0",proposed:true,awaiting:true,unity:"ButtonView lip tint"},
+      {name:"--ts-role-save-ink",value:"#14110D",proposed:true,awaiting:true,unity:"ButtonView glyph tint"},
+      {name:"--ts-role-media",value:"#FFFFFF@0.94",proposed:true,awaiting:true,note:"the media action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
+      {name:"--ts-role-media-lip",value:"#000000@0",proposed:true,awaiting:true,unity:"ButtonView lip tint"},
+      {name:"--ts-role-media-ink",value:"#14110D",proposed:true,awaiting:true,unity:"ButtonView glyph tint"},
+      {name:"--ts-role-play",value:"#FFFFFF@0.94",proposed:true,awaiting:true,note:"the play action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
+      {name:"--ts-role-play-lip",value:"#000000@0",proposed:true,awaiting:true,unity:"ButtonView lip tint"},
+      {name:"--ts-role-play-ink",value:"#14110D",proposed:true,awaiting:true,unity:"ButtonView glyph tint"},
+      {name:"--ts-system-bg",value:"#14110D",proposed:true,awaiting:true,note:"round M2 system notices (2026-12-01): an app-state notice's solid ground (offline, back online, the flat wall, the wall out of view, the pack offer): never glass, so it never reads as a place label",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-ink",value:"#F6F1E8",proposed:true,awaiting:true,note:"its words",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-ink-2",value:"#D9D1C3",proposed:true,awaiting:true,note:"its second line",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-info",value:"#9DB4F5",proposed:true,awaiting:true,note:"the tone of a notice that informs (the flat wall, the wall out of view, the pack offer): its edge and icon, 3:1 on its ground",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-warn",value:"#F0A04B",proposed:true,awaiting:true,note:"the tone of a notice that warns (offline, slow network)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-ok",value:"#7FCB83",proposed:true,awaiting:true,note:"the tone of a notice that confirms (back online)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"}],
     lengths:[
       {name:"--ts-rim-band",value:"3px"}],
     numbers:[
@@ -296,12 +355,34 @@ D.theme={key:"default",defaultMode:"light",
       {name:"--ts-picture-dim",value:"#000000@0.08",proposed:true,note:"call 17 F27"},
       {name:"--ts-wall-mark",value:"#F2B544",proposed:true},
       {name:"--ts-correct-fill",value:"#8FD19E@0.1",proposed:true,note:"dark at 10 %: at 14 % the ink over a card fell to 6.6:1 (Premium) and 6.3:1 (Playful)"},{name:"--ts-wrong-fill",value:"#F2A38F@0.12",proposed:true},
-      {name:"--ts-system-bg",value:"#2A2621",proposed:true,awaiting:true,note:"an app-state notice's solid ground (offline, back online, the flat wall, the wall out of view, the pack offer)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
-      {name:"--ts-system-ink",value:"#F6F1E8",proposed:true,awaiting:true,note:"its words",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
-      {name:"--ts-system-ink-2",value:"#D9D1C3",proposed:true,awaiting:true,note:"its second line",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
-      {name:"--ts-system-info",value:"#9DB4F5",proposed:true,awaiting:true,note:"the tone of a notice that informs (the flat wall, the wall out of view, the pack offer): its edge and icon, 3:1 on its ground",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
-      {name:"--ts-system-warn",value:"#F0A04B",proposed:true,awaiting:true,note:"the tone of a notice that warns (offline, slow network)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
-      {name:"--ts-system-ok",value:"#7FCB83",proposed:true,awaiting:true,note:"the tone of a notice that confirms (back online)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"}],
+      {name:"--ts-on-media-fill",value:"#FFFFFF",proposed:true,awaiting:true,note:"R1 §2.3: the one filled pill on a picture is white",unity:"ThemeAsset colour role"},
+      {name:"--ts-on-media-fill-ink",value:"#14110D",proposed:true,awaiting:true,unity:"ThemeAsset colour role"},
+      {name:"--ts-outline-on-media",value:"#FFFFFF@0.7",proposed:true,awaiting:true,note:"a ghost outline on a picture",unity:"ThemeAsset colour role"},
+      {name:"--ts-rim-on-media",value:"#FFFFFF@0.24",proposed:true,awaiting:true,note:"the 1 px light rim of a bleed card",unity:"ThemeAsset colour role"},
+      {name:"--ts-chip-glass-media",value:"#0A0806@0.55",proposed:true,awaiting:true,note:"a glass disc or chip on a picture (dark glass, white glyph)",unity:"ThemeAsset colour role"},
+      {name:"--ts-scrim-tint",value:"#0A0806",proposed:true,awaiting:true,note:"the scrim's colour when the picture's record names none (a record's scrimTint wins)",unity:"TsMaskedImage _ScrimTint; MediaRecord.scrimTint"},
+      {name:"--ts-label-shadow",value:"#14110D@0.28",proposed:true,awaiting:true,note:"the soft contact shadow of a world label or panel on the wall",unity:"ContactShadow sprite tint"},
+      {name:"--ts-role-story",value:"#1C1A17@0.94",proposed:true,awaiting:true,note:"the story action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
+      {name:"--ts-role-story-lip",value:"#000000@0",proposed:true,awaiting:true,unity:"ButtonView lip tint"},
+      {name:"--ts-role-story-ink",value:"#F6F1E8",proposed:true,awaiting:true,unity:"ButtonView glyph tint"},
+      {name:"--ts-role-guide",value:"#1C1A17@0.94",proposed:true,awaiting:true,note:"the guide action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
+      {name:"--ts-role-guide-lip",value:"#000000@0",proposed:true,awaiting:true,unity:"ButtonView lip tint"},
+      {name:"--ts-role-guide-ink",value:"#F6F1E8",proposed:true,awaiting:true,unity:"ButtonView glyph tint"},
+      {name:"--ts-role-save",value:"#1C1A17@0.94",proposed:true,awaiting:true,note:"the save action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
+      {name:"--ts-role-save-lip",value:"#000000@0",proposed:true,awaiting:true,unity:"ButtonView lip tint"},
+      {name:"--ts-role-save-ink",value:"#F6F1E8",proposed:true,awaiting:true,unity:"ButtonView glyph tint"},
+      {name:"--ts-role-media",value:"#1C1A17@0.94",proposed:true,awaiting:true,note:"the media action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
+      {name:"--ts-role-media-lip",value:"#000000@0",proposed:true,awaiting:true,unity:"ButtonView lip tint"},
+      {name:"--ts-role-media-ink",value:"#F6F1E8",proposed:true,awaiting:true,unity:"ButtonView glyph tint"},
+      {name:"--ts-role-play",value:"#1C1A17@0.94",proposed:true,awaiting:true,note:"the play action's face (Button colours: Accent = the action button's ground)",unity:"ThemeAsset colour role; ButtonView role class"},
+      {name:"--ts-role-play-lip",value:"#000000@0",proposed:true,awaiting:true,unity:"ButtonView lip tint"},
+      {name:"--ts-role-play-ink",value:"#F6F1E8",proposed:true,awaiting:true,unity:"ButtonView glyph tint"},
+      {name:"--ts-system-bg",value:"#F6F1E8",proposed:true,awaiting:true,note:"an app-state notice's solid ground (offline, back online, the flat wall, the wall out of view, the pack offer)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-ink",value:"#14110D",proposed:true,awaiting:true,note:"its words",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-ink-2",value:"#3D362D",proposed:true,awaiting:true,note:"its second line",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-info",value:"#1E3A8A",proposed:true,awaiting:true,note:"the tone of a notice that informs (the flat wall, the wall out of view, the pack offer): its edge and icon, 3:1 on its ground",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-warn",value:"#A35400",proposed:true,awaiting:true,note:"the tone of a notice that warns (offline, slow network)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-ok",value:"#2E7D32",proposed:true,awaiting:true,note:"the tone of a notice that confirms (back online)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"}],
     lengths:[
       {name:"--ts-rim-band",value:"1px"}],
     numbers:[
@@ -344,8 +425,11 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-accent",value:"#FFC83D"},{name:"--ts-accent-text",value:"#FFC83D"},{name:"--ts-on-accent",value:"#1B1446"}]}}]},
   /* a style's own option of each knob (own): what that style's new cell takes and its empty cell shows, never over a cell (call 37 b) */
   {knob:"style",option:"premium",proposed:true,note:"the base: the theme as Unity has it",
-   own:{accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard",focus:"accent"},
-   shared:{},
+   own:{accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard",focus:"accent",depth:"layered",voice:"editorial",motif:"arch",buttons:"accent",wobble:"neat"},
+   /* round L1b (R1 §4): Premium never overshoots: its emphasis, wobble and landing curves are the emphasized decelerate */
+   shared:{
+     easings:[
+       {name:"--ts-ease-emphasis",value:"ease-out-circ"},{name:"--ts-ease-wobble",value:"ease-out-circ"},{name:"--ts-ease-land",value:"ease-out-circ"}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
   {knob:"style",option:"playful",proposed:true,note:"W's Playful: text x1.0625 (precomputed), a 2 pt outline, hard shadows, rounded titles",
    shared:{
@@ -355,22 +439,23 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-size-hero",value:"42.5px"},{name:"--ts-size-hero-narrow",value:"36px"},{name:"--ts-size-dropcap",value:"51px"},
        {name:"--ts-size-quote",value:"23.5px"},{name:"--ts-size-display",value:"30px"},{name:"--ts-size-chip",value:"16px"},
        {name:"--ts-size-eyebrow",value:"14px"},{name:"--ts-size-title-large",value:"34px"},{name:"--ts-size-stat",value:"36px"},{name:"--ts-size-ornament",value:"68px"},{name:"--ts-outline-width",value:"2px"},
-       {name:"--ts-icon-stroke",value:"3px",proposed:"developer 2026-11-17, call 15",note:"call 15 B8: Playful's heavier line over Unity's 2px"}]},
+       {name:"--ts-icon-stroke",value:"3px",proposed:"developer 2026-11-17, call 15",note:"call 15 B8: Playful's heavier line over Unity's 2px"},
+       {name:"--ts-size-display-xl",value:"56px"},{name:"--ts-lip-s",value:"3px"},{name:"--ts-lip-m",value:"4px"},{name:"--ts-lip-l",value:"6px"}]},
    modes:[{key:"light",tokens:{
      colours:[
        {name:"--ts-bg",value:"#F7F2E7"},{name:"--ts-sheet-open",value:"#FFF8EC"},{name:"--ts-panel",value:"#FFF8EC"},{name:"--ts-ink",value:"#1B1446"},
        {name:"--ts-ink-2",value:"#3B3272"},{name:"--ts-app-glass",value:"#FFF8EC@0.96"},{name:"--ts-app-glass-edge",value:"#1B1446"},
        {name:"--ts-tonal",value:"#FFFDF8"},{name:"--ts-outline",value:"#1B1446"},{name:"--ts-shadow-hard",value:"#0E2466"},
        {name:"--ts-wall-label",value:"#FFFFFF@0.96"},{name:"--ts-wall-label-ink",value:"#1B1446"},
-       {name:"--ts-system-bg",value:"#FFFDF8"},{name:"--ts-system-ink",value:"#1B1446"},{name:"--ts-system-ink-2",value:"#3B3272"},{name:"--ts-system-info",value:"#2546C8"},{name:"--ts-system-warn",value:"#A35400"},{name:"--ts-system-ok",value:"#2E7D32"}]}},{key:"dark",tokens:{
+       {name:"--ts-system-bg",value:"#1B1446"},{name:"--ts-system-ink",value:"#FFF8EC"},{name:"--ts-system-ink-2",value:"#DCD6F5"},{name:"--ts-system-info",value:"#AFC0FF"},{name:"--ts-system-warn",value:"#FFB45C"},{name:"--ts-system-ok",value:"#8FD99A"}]}},{key:"dark",tokens:{
      colours:[
        {name:"--ts-bg",value:"#10173A"},{name:"--ts-surface",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-surface-2",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-bar",value:"#263070",proposed:"developer 2026-11-17, call 10"},
        {name:"--ts-sheet-open",value:"#182050",proposed:"developer 2026-11-17, call 10"},{name:"--ts-panel",value:"#182050",proposed:"developer 2026-11-17, call 10"},{name:"--ts-ink",value:"#FFF8EC"},{name:"--ts-ink-2",value:"#DCD6F5"},
        {name:"--ts-app-glass",value:"#182050@0.97",proposed:"developer 2026-11-17, call 10"},{name:"--ts-app-glass-edge",value:"#060A22",proposed:"developer 2026-11-17, call 10"},{name:"--ts-tonal",value:"#263070"},
        {name:"--ts-outline",value:"#060A22",proposed:"developer 2026-11-17, call 10"},{name:"--ts-shadow-hard",value:"#060A22"},{name:"--ts-action-button",value:"#263070",proposed:"developer 2026-11-17, call 10"},
        {name:"--ts-tag",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label",value:"#10173A@0.94",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label-ink",value:"#FFFFFF"},
-       {name:"--ts-system-bg",value:"#263070"},{name:"--ts-system-ink",value:"#FFF8EC"},{name:"--ts-system-ink-2",value:"#DCD6F5"},{name:"--ts-system-info",value:"#AFC0FF"},{name:"--ts-system-warn",value:"#FFB45C"},{name:"--ts-system-ok",value:"#8FD99A"}]}}],type:{"displayFont": "fredoka_semibold"},
-   own:{accent:"cobalt",roundness:"round",density:"comfortable",glass:"solid",motion:"follow",edges:"clear",cards:"medium",shadows:"standard",focus:"accent"},
+       {name:"--ts-system-bg",value:"#FFF8EC"},{name:"--ts-system-ink",value:"#1B1446"},{name:"--ts-system-ink-2",value:"#3B3272"},{name:"--ts-system-info",value:"#2546C8"},{name:"--ts-system-warn",value:"#A35400"},{name:"--ts-system-ok",value:"#2E7D32"}]}}],type:{"displayFont": "fredoka_semibold"},
+   own:{accent:"cobalt",roundness:"round",density:"comfortable",glass:"solid",motion:"follow",edges:"clear",cards:"medium",shadows:"standard",focus:"accent",depth:"flat",voice:"quiet",motif:"soft",buttons:"soft",wobble:"sketchy"},
    /* (the component options' Playful values are the options' own Playful cells: src/components/, an option's def by style) */
    },
   {knob:"roundness",option:"sharp",proposed:true,
@@ -451,8 +536,12 @@ D.theme={key:"default",defaultMode:"light",
   {knob:"motion",option:"follow",proposed:true,note:"the phone's Reduce Motion decides",
    shared:{},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
-  {knob:"motion",option:"calm",proposed:true,note:"no loop the visitor did not start (a picture's slow zoom, the pulses, the mascot's idle, a video's loop); the transitions stay",
-   shared:{},
+  {knob:"motion",option:"calm",proposed:true,note:"no loop the visitor did not start (a picture's slow zoom, the pulses, the mascot's idle, a video's loop); the transitions stay, with no overshoot",
+   shared:{
+     easings:[
+       {name:"--ts-ease-emphasis",value:"ease-out-cubic"},{name:"--ts-ease-wobble",value:"ease-out-cubic"},{name:"--ts-ease-land",value:"ease-out-cubic"}],
+     numbers:[
+       {name:"--ts-spring-damping",value:1}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
   /* Reduced: nothing travels; a transition becomes a 0.2 s dissolve (every duration the fade's, merge plan call 15 C13); its cut set is
      Under Reduce Motion = Cuts (D.app.motion.reduced, services/motion.js writes it over this option's rule) */
@@ -460,18 +549,64 @@ D.theme={key:"default",defaultMode:"light",
    shared:{
      durations:[
        {name:"--ts-duration",value:"0.2s"},{name:"--ts-duration-fast",value:"0.2s"},{name:"--ts-duration-slow",value:"0.2s"},
-       {name:"--ts-duration-slower",value:"0.2s"},{name:"--ts-duration-fade",value:"0.2s"},{name:"--ts-duration-pulse",value:"0.2s"},{name:"--ts-duration-drift",value:"0.2s"},{name:"--ts-duration-long",value:"0.2s"},{name:"--ts-duration-spring",value:"0.2s"}]},
+       {name:"--ts-duration-slower",value:"0.2s"},{name:"--ts-duration-fade",value:"0.2s"},{name:"--ts-duration-pulse",value:"0.2s"},{name:"--ts-duration-drift",value:"0.2s"},{name:"--ts-duration-long",value:"0.2s"},{name:"--ts-duration-spring",value:"0.2s"},{name:"--ts-duration-press",value:"0.2s"},{name:"--ts-duration-release",value:"0.2s"},{name:"--ts-duration-pop",value:"0.2s"},{name:"--ts-duration-draw",value:"0.2s"},{name:"--ts-duration-reveal",value:"0.2s"},{name:"--ts-duration-morph",value:"0.2s"},{name:"--ts-duration-exit",value:"0.2s"},{name:"--ts-duration-celebrate",value:"0.2s"},{name:"--ts-stagger",value:"0s"}]},
    cut:{
      durations:[
        {name:"--ts-duration",value:"0s"},{name:"--ts-duration-fast",value:"0s"},{name:"--ts-duration-slow",value:"0s"},
-       {name:"--ts-duration-slower",value:"0s"},{name:"--ts-duration-fade",value:"0s"},{name:"--ts-duration-pulse",value:"0s"},{name:"--ts-duration-drift",value:"0s"},{name:"--ts-duration-long",value:"0s"},{name:"--ts-duration-spring",value:"0s"}]},
+       {name:"--ts-duration-slower",value:"0s"},{name:"--ts-duration-fade",value:"0s"},{name:"--ts-duration-pulse",value:"0s"},{name:"--ts-duration-drift",value:"0s"},{name:"--ts-duration-long",value:"0s"},{name:"--ts-duration-spring",value:"0s"},{name:"--ts-duration-press",value:"0s"},{name:"--ts-duration-release",value:"0s"},{name:"--ts-duration-pop",value:"0s"},{name:"--ts-duration-draw",value:"0s"},{name:"--ts-duration-reveal",value:"0s"},{name:"--ts-duration-morph",value:"0s"},{name:"--ts-duration-exit",value:"0s"},{name:"--ts-duration-celebrate",value:"0s"},{name:"--ts-stagger",value:"0s"}]},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  /* round L1b (R1 §5, R2 §6): Depth, Type voice, Shape motif, Button colours and Wobble, each a design cell of 1.2.1 Looks */
+  {knob:"depth",option:"flat",proposed:true,awaiting:true,note:"R1 §3: everything on the wall plane, no lean, no contact shadow",
+   shared:{numbers:[{name:"--ts-depth-label",value:0},{name:"--ts-depth-panel",value:0},{name:"--ts-lean",value:0},{name:"--ts-contact-shadow",value:0}]},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {knob:"depth",option:"layered",proposed:true,awaiting:true,note:"R1 §3 (Premium): label +1 cm, panel +4 cm, a 50 % lean to the phone (at most 25 degrees), a soft contact shadow",
+   shared:{},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {knob:"depth",option:"deep",proposed:true,awaiting:true,note:"R1 §3: label +2 cm, panel +8 cm, the same lean, a deeper shadow",
+   shared:{numbers:[{name:"--ts-depth-label",value:2},{name:"--ts-depth-panel",value:8},{name:"--ts-contact-shadow",value:0.36}]},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {knob:"voice",option:"editorial",proposed:true,awaiting:true,note:"R1 §2.2 (Premium): Display XL on the entry pages, tight leading and tracking",
+   shared:{},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {knob:"voice",option:"quiet",proposed:true,awaiting:true,note:"the display at the hero size (40), no negative tracking",
+   shared:{lengths:[{name:"--ts-display-size",value:"--ts-size-hero"},{name:"--ts-display-tracking",value:"0em"},{name:"--ts-title-tracking",value:"0em"}]},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {knob:"motif",option:"arch",proposed:true,awaiting:true,note:"R1 §2.1 (Premium): wall content and entry pictures rise in an arch (the azulejo panels' baroque frames)",
+   shared:{},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {knob:"motif",option:"scallop",proposed:true,awaiting:true,note:"the arch with a scalloped (cusped) rim",
+   shared:{numbers:[{name:"--ts-arch-rise",value:0.26}]},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {knob:"motif",option:"cartouche",proposed:true,awaiting:true,note:"a cartouche: a plate with its corners cut in quarter circles",
+   shared:{numbers:[{name:"--ts-arch-rise",value:0}]},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {knob:"motif",option:"soft",proposed:true,awaiting:true,note:"no motif: the soft corners of the Roundness set",
+   shared:{numbers:[{name:"--ts-arch-rise",value:0}]},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {knob:"buttons",option:"accent",proposed:true,awaiting:true,note:"Ink + accent: the action buttons on the action ground, the main one the accent (Premium)",
+   shared:{},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {knob:"buttons",option:"soft",proposed:true,awaiting:true,note:"R2 §2.1 (Playful): each action its soft role colour (Story sky, Guide sun, Save coral, Media mint, Play grape), ink 12:1 on each",
+   shared:{},
+   modes:[{key:"light",tokens:{colours:[{name:"--ts-role-story",value:"#CFE9FF"},{name:"--ts-role-story-lip",value:"#7CC6FF"},{name:"--ts-role-story-ink",value:"#1B1446"},{name:"--ts-role-guide",value:"#FFE7A3"},{name:"--ts-role-guide-lip",value:"#FFC83D"},{name:"--ts-role-guide-ink",value:"#1B1446"},{name:"--ts-role-save",value:"#FFD3C4"},{name:"--ts-role-save-lip",value:"#FF8A66"},{name:"--ts-role-save-ink",value:"#1B1446"},{name:"--ts-role-media",value:"#C4F2E0"},{name:"--ts-role-media-lip",value:"#4FD8A8"},{name:"--ts-role-media-ink",value:"#1B1446"},{name:"--ts-role-play",value:"#E3D9FF"},{name:"--ts-role-play-lip",value:"#B9A2FF"},{name:"--ts-role-play-ink",value:"#1B1446"}]}},{key:"dark",tokens:{colours:[{name:"--ts-role-story",value:"#CFE9FF"},{name:"--ts-role-story-lip",value:"#7CC6FF"},{name:"--ts-role-story-ink",value:"#1B1446"},{name:"--ts-role-guide",value:"#FFE7A3"},{name:"--ts-role-guide-lip",value:"#FFC83D"},{name:"--ts-role-guide-ink",value:"#1B1446"},{name:"--ts-role-save",value:"#FFD3C4"},{name:"--ts-role-save-lip",value:"#FF8A66"},{name:"--ts-role-save-ink",value:"#1B1446"},{name:"--ts-role-media",value:"#C4F2E0"},{name:"--ts-role-media-lip",value:"#4FD8A8"},{name:"--ts-role-media-ink",value:"#1B1446"},{name:"--ts-role-play",value:"#E3D9FF"},{name:"--ts-role-play-lip",value:"#B9A2FF"},{name:"--ts-role-play-ink",value:"#1B1446"}]}}]},
+  {knob:"buttons",option:"bold",proposed:true,awaiting:true,note:"each action its role's mid tone, ink 7:1 on each",
+   shared:{},
+   modes:[{key:"light",tokens:{colours:[{name:"--ts-role-story",value:"#7CC6FF"},{name:"--ts-role-story-lip",value:"#3D8FD0"},{name:"--ts-role-story-ink",value:"#1B1446"},{name:"--ts-role-guide",value:"#FFC83D"},{name:"--ts-role-guide-lip",value:"#D69A00"},{name:"--ts-role-guide-ink",value:"#1B1446"},{name:"--ts-role-save",value:"#FF8A66"},{name:"--ts-role-save-lip",value:"#D9573A"},{name:"--ts-role-save-ink",value:"#1B1446"},{name:"--ts-role-media",value:"#4FD8A8"},{name:"--ts-role-media-lip",value:"#22A879"},{name:"--ts-role-media-ink",value:"#1B1446"},{name:"--ts-role-play",value:"#B9A2FF"},{name:"--ts-role-play-lip",value:"#7F63D9"},{name:"--ts-role-play-ink",value:"#1B1446"}]}},{key:"dark",tokens:{colours:[{name:"--ts-role-story",value:"#7CC6FF"},{name:"--ts-role-story-lip",value:"#3D8FD0"},{name:"--ts-role-story-ink",value:"#1B1446"},{name:"--ts-role-guide",value:"#FFC83D"},{name:"--ts-role-guide-lip",value:"#D69A00"},{name:"--ts-role-guide-ink",value:"#1B1446"},{name:"--ts-role-save",value:"#FF8A66"},{name:"--ts-role-save-lip",value:"#D9573A"},{name:"--ts-role-save-ink",value:"#1B1446"},{name:"--ts-role-media",value:"#4FD8A8"},{name:"--ts-role-media-lip",value:"#22A879"},{name:"--ts-role-media-ink",value:"#1B1446"},{name:"--ts-role-play",value:"#B9A2FF"},{name:"--ts-role-play-lip",value:"#7F63D9"},{name:"--ts-role-play-ink",value:"#1B1446"}]}}]},
+  {knob:"wobble",option:"neat",proposed:true,awaiting:true,note:"a drawn frame barely wobbles (0.5 px); no resting tilt",
+   shared:{numbers:[{name:"--ts-wobble",value:0.5}]},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {knob:"wobble",option:"sketchy",proposed:true,awaiting:true,note:"R2 §2.2 (Playful): 2.5 px along the whole edge, drawn in code; entry cards rest tilted 1.6-2.6 degrees",
+   shared:{numbers:[{name:"--ts-wobble",value:2.5},{name:"--ts-tilt",value:2.1}]},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {knob:"wobble",option:"doodle",proposed:true,awaiting:true,note:"4.5 px, for entry pages",
+   shared:{numbers:[{name:"--ts-wobble",value:4.5},{name:"--ts-tilt",value:2.6}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]}],
  type:{"displayFont": "fraunces_semibold", "displayWeight": 600, "bodyFont": "atkinson_next_regular", "bodyMediumFont": "atkinson_next_medium", "bodyBoldFont": "atkinson_next_bold"}};
 /* the theme's picks (EDITOR_INDEX D23): the app's default (D.app.theme, App › 1.2 Design system: what every wall shows and a new wall
    starts with; the Default Mode Phone, "follow": the phone's own light or dark appearance, call 36 a) and the wall's declared override
    (D.wall.theme, Places › 3.1 The wall › Theme: empty until the wall sets one), resolved slot by slot (P3.5b adds the profile slots).
    Unity: the app's config and WallConfigData (guess) */
-var THEME_PICKS=["mode","style","accent","roundness","density","glass","motion","edges","cards","shadows","focus"];
+var THEME_PICKS=["mode","style","accent","roundness","density","glass","motion","edges","cards","shadows","focus","depth","voice","motif","buttons","wobble"];
 /* the style and the Default Mode are plain (no cell); each knob is born in its cells, every style's cells holding that style's own option */
 D.app.theme={mode:"follow",style:"premium"};SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});
 // A style's own option of one knob (the theme's: the style option's own), "" when it declares none
@@ -502,12 +637,18 @@ var THEME_FONTS={fraunces_semibold:{css:'"Fraunces", Georgia, serif',file:"Fraun
   atkinson_next_regular:{css:'"Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif',file:"AtkinsonHyperlegibleNext-Regular"},
   atkinson_next_medium:{css:'"Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif',file:"AtkinsonHyperlegibleNext-Medium"},
   atkinson_next_bold:{css:'"Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif',file:"AtkinsonHyperlegibleNext-Bold"},
-  fredoka_semibold:{css:'"Fredoka", "Fraunces", sans-serif',file:"Fredoka-SemiBold",proposed:true}};
+  fredoka_semibold:{css:'"Fredoka", "Fraunces", sans-serif',file:"Fredoka-SemiBold",proposed:true},
+  /* round L1b (R1 §2.2): the editorial display's static opsz cuts for Unity (TextCore has no variable axes; OFL). The Lab embeds only the
+     SemiBold cut, so it draws these with it: their look is judged on the device */
+  fraunces_144_light:{css:'"Fraunces", Georgia, serif',file:"Fraunces_144pt-Light",proposed:true,awaiting:true},
+  fraunces_144_semibold:{css:'"Fraunces", Georgia, serif',file:"Fraunces_144pt-SemiBold",proposed:true,awaiting:true},
+  fraunces_72_semibold:{css:'"Fraunces", Georgia, serif',file:"Fraunces_72pt-SemiBold",proposed:true,awaiting:true},
+  fraunces_italic:{css:'"Fraunces", Georgia, serif',file:"Fraunces_72pt-SemiBoldItalic",proposed:true,awaiting:true}};
 /* the knobs, in the order their options are laid (base -> look -> the others), and each knob's options in the Editor */
-var THEME_KNOBS=["style","accent","roundness","density","glass","motion","edges","cards","shadows","focus"];
+var THEME_KNOBS=["style","accent","roundness","density","glass","motion","edges","cards","shadows","focus","depth","voice","motif","buttons","wobble"];
 var THEME_KINDS=["colours","lengths","numbers","durations","easings","tints","shadows","gradients"];
 /* UI Toolkit's easing keywords as CSS curves (USS has a closed list; the Lab draws the same curve) */
-var THEME_EASE={"ease-out-cubic":"cubic-bezier(.33,1,.68,1)","ease-in-out-cubic":"cubic-bezier(.65,0,.35,1)","ease-out-back":"cubic-bezier(.34,1.56,.64,1)",linear:"linear",ease:"ease","ease-in":"ease-in","ease-out":"ease-out","ease-in-out":"ease-in-out"};
+var THEME_EASE={"ease-out-cubic":"cubic-bezier(.33,1,.68,1)","ease-in-out-cubic":"cubic-bezier(.65,0,.35,1)","ease-out-back":"cubic-bezier(.34,1.56,.64,1)","ease-out-circ":"cubic-bezier(0,.55,.45,1)","ease-in-cubic":"cubic-bezier(.32,0,.67,0)","ease-out-elastic":"linear(0,.22 6%,.73 13%,1.12 21%,1.18 25%,1.1 31%,.97 39%,.95 44%,1 55%,1.01 65%,1)","ease-out-bounce":"linear(0,.06 4%,.25 9%,.56 14%,1 20%,.81 26%,.75 29%,.81 32%,1 38%,.94 43%,.92 45%,.94 48%,1 53%,.98 60%,1)",linear:"linear",ease:"ease","ease-in":"ease-in","ease-out":"ease-out","ease-in-out":"ease-in-out"};
 
 // The options of one knob, in the table's order
 function themeOptions(knob){return D.theme.knobs.filter(function(o){return o.knob===knob})}
@@ -520,7 +661,7 @@ function themeMode(){return profileNow().mode}
 // The classes of a root that draws the app (ThemeController.Apply): ts-app, the theme, the mode, one per knob, the text step. The
 // motion's class is the resolved level (services/motion.js: the knob's pick, the visitor's Reduced, the phone's), never the pick alone
 function themeClasses(){var r=profileNow();return "ts-app ts-theme-"+D.theme.key+" ts-mode-"+r.mode+THEME_KNOBS.map(function(k){return " ts-"+k+"-"+(k==="motion"?motionLevelOf(r.motion):r.picks[k])}).join("")+" ts-text-"+r.text}
-var THEME_CLASS=/^ts-(app|theme|mode|style|accent|roundness|density|glass|motion|edges|cards|shadows|focus|text)(-|$)/;
+var THEME_CLASS=/^ts-(app|theme|mode|style|accent|roundness|density|glass|motion|edges|cards|shadows|focus|depth|voice|motif|buttons|wobble|text)(-|$)/;
 // Mark one root with the theme's classes (its old ones swapped)
 function themeMark(el){[].slice.call(el.classList).forEach(function(c){if(THEME_CLASS.test(c))el.classList.remove(c)});themeClasses().split(" ").forEach(function(c){el.classList.add(c)})}
 // Swap the classes on every marked root (ThemeController.SetMode): nothing is rebuilt

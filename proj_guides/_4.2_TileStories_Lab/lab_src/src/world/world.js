@@ -186,7 +186,9 @@ function drawWallFill(e,p,F,g,A,idle,t,I,per){var x=e.ctx,px=e.pl.pxcm,pl=e.pl,m
    effect (a marker effect look, resolved: its period and strength; still under Calm and Reduced); k = pt -> the context's units;
    st = {a: reveal 0..1, f: focus 0..1, t: clock, alpha, gone (round B1: the Lost look, hollow: an outline, dashed, no fill), ring
    (false: no condition ring, a place before the scene's year through time)} ----- */
-function worldColours(){var m=themeMode();return{mode:m,glass:themeVar("--ts-app-glass"),surface:themeVar("--ts-surface"),ink:themeVar("--ts-ink"),accent:themeVar("--ts-accent"),label:themeVar("--ts-app-glass"),labelInk:themeVar("--ts-ink")}}
+function worldColours(){var m=themeMode();return{mode:m,glass:themeVar("--ts-app-glass"),surface:themeVar("--ts-surface"),ink:themeVar("--ts-ink"),accent:themeVar("--ts-accent"),label:themeVar("--ts-app-glass"),labelInk:themeVar("--ts-ink"),
+  plate:themeVar("--ts-wall-label"),plateInk:themeVar("--ts-wall-label-ink"),outline:themeVar("--ts-outline"),shadow:themeVar("--ts-label-shadow"),wobble:parseFloat(themeVar("--ts-wobble"))||0,tab:parseFloat(themeVar("--ts-tab-rise"))||0,
+  drawn:ph.classList.contains("ts-style-playful"),motif:(/(?:^|\s)ts-motif-(\w+)/.exec(ph.className)||[])[1]||"soft",lift:parseFloat(themeVar("--ts-depth-label"))||0}}
 function drawWallPoint(c,x,y,k,p,r,st){var P=r.o,C=worldColours(),cat=c32(wallCat(p).color,1),a=st.a==null?1:st.a,f=st.f||0,t=st.t||0,still=r.fx.form==="still";
   var fxl=P.effect!=="none"?effectResolve({look:"mk_"+P.effect}):null,fx=fxl&&fxl.fx.form!=="still"&&!still?fxl.o:null,FX=WALL_ART.fx,ease=function(v){v=Math.max(0,Math.min(1,v));return 1-Math.pow(1-v,3)};
   if(fx)WORLD.busy=true;
@@ -233,10 +235,21 @@ function wallLabelPt(o){var st=parseFloat(themeVar("--ts-text-step"))||1;return 
    the frame and wallLabelsDraw places them all at once (world/labels.js: they make room for each other and stay inside the screen) */
 function drawWallLabel(e,text,x,y,k,P,alpha,anchor,p){if(alpha<=0||!text)return;var c=e.ctx,pt=wallLabelPt(P);
   c.save();c.font=wallLabelFont(P,pt,k);var tw=c.measureText(text).width;c.restore();
-  var padX=10*k,hg=(pt+12)*k,w=P.label_style==="chip"?tw+2*padX:tw+0.6*padX,lx=anchor==="center"?x-w/2:x;
+  var padX=10*k,hg=(pt+12)*k,w=P.label_style==="chip"||P.label_style==="plate"?tw+2*padX:tw+0.6*padX,lx=anchor==="center"?x-w/2:x;
   if(anchor==="center"&&p&&y+hg/2>(e.H-e.g.oy)/e.sc)y=p.pos.y-(y-p.pos.y);
   WORLD.labels.push({text:text,P:P,k:k,alpha:alpha,p:p,pt:pt,padX:padX,box:{x:lx,y:y-hg/2,w:w,h:hg}})}
 function wallLabelFont(P,pt,k){return(P.label_face==="display"?600:700)+" "+(pt*k)+"px "+themeVar(P.label_face==="display"?"--ts-font-display":"--ts-font-body")}
+/* round L1b (the three families): a place's name on the wall is the content family, the story's own words: a paper plate, the display
+   face (serif in Premium, Fredoka in Playful), tied to its place; Premium tops it with the motif's small arch tab, Playful draws its edge
+   by hand (the same RoughFrame as its panels). A lift (Depth: Layered +1 cm) casts a soft contact shadow under it on the wall. Unity:
+   WallLabelView (world-space UI Toolkit): the plate a 9-slice sprite or RoughFrame, the tab a sprite, the shadow a quad at z 0 */
+function wallPlateDraw(c,b,q,C,e){var k=q.k,r=b.h/2;
+  if(C.lift>0){c.save();c.shadowColor=C.shadow;c.shadowBlur=8*k*e.sc*e.dpr;c.shadowOffsetY=C.lift*2*k*e.sc*e.dpr;c.fillStyle=C.shadow;c.beginPath();c.roundRect(b.x+2*k,b.y+2*k,b.w-4*k,b.h-4*k,r);c.fill();c.restore()}
+  c.save();c.fillStyle=C.plate;c.strokeStyle=C.outline;
+  if(C.drawn&&C.wobble>0){var pth=new Path2D(shapeRough(b.x,b.y,b.w,b.h,r,(q.p?q.p.id.length:0),Math.min(C.wobble,2)*k));c.fill(pth);c.lineWidth=1.5*k;c.lineJoin="round";c.stroke(pth)}
+  else{c.beginPath();c.roundRect(b.x,b.y,b.w,b.h,C.motif==="soft"?r:Math.min(r,6*k));c.fill();
+    if(C.motif!=="soft"&&C.tab>0){var tw=Math.min(b.w*0.45,30*k);c.beginPath();c.ellipse(b.x+b.w/2,b.y+0.5,tw/2,C.tab*k,0,Math.PI,0);c.fill()}}
+  c.restore();c.fillStyle=C.plateInk}
 /* the screen's safe band in wall units: inside the phone, between the main screen's search and its action bar when they show */
 function wallLabelBand(e){var M=6,top=M,bot=e.H-M,sr=ph.querySelector(".mainc .mn-top"),br=ph.querySelector(".mainc .mn-bar"),tc=ph.querySelector(".tc--menu");
   if(sr)top=Math.max(top,sr.offsetTop+sr.offsetHeight+M);if(br)bot=Math.min(bot,br.offsetTop-M);
@@ -257,13 +270,14 @@ function wallLabelsDraw(e){var L0=WORLD.labels;WORLD.labels=[];WORLD.placed=[];i
   var res=labelsPlace(items,obs,wallLabelBand(e),o,u,{x0:-e.g.ox/e.sc,x1:(e.W-e.g.ox)/e.sc,y0:-e.g.oy/e.sc,y1:(e.H-e.g.oy)/e.sc});
   // round P10.6 (call 137 b): a feature reads where the labels landed (the welcome: a label with no free spot beside Azu moves Azu)
   emit("wall.labelsPlaced",items,res,obs);
-  L0.forEach(function(q,i){var r=res[i],P=q.P,k=q.k,b={x:r.x,y:r.y,w:q.box.w,h:q.box.h},y=b.y+b.h/2;WORLD.placed.push({id:items[i].id,text:q.text,x:(b.x*e.sc+e.g.ox),y:(b.y*e.sc+e.g.oy),w:b.w*e.sc,h:b.h*e.sc,hidden:r.hidden,off:!!r.off,moved:r.moved});if(r.hidden)return;
+  L0.forEach(function(q,i){var r=res[i],P=q.P,k=q.k,b={x:r.x,y:r.y,w:q.box.w,h:q.box.h},y=b.y+b.h/2;WORLD.placed.push({fam:P.label_style==="plate"?{family:"content",ground:"paper",face:P.label_face==="display"?"display":"body",shape:C.drawn&&C.wobble>0?"drawn":C.motif==="soft"?"pill":"arch"}:null,id:items[i].id,text:q.text,x:(b.x*e.sc+e.g.ox),y:(b.y*e.sc+e.g.oy),w:b.w*e.sc,h:b.h*e.sc,hidden:r.hidden,off:!!r.off,moved:r.moved});if(r.hidden)return;
     c.save();c.globalAlpha=q.alpha;
     if(o.enabled&&o.leader_lines_enabled&&q.p&&r.moved>o.leader_line_min_distance_px){var tx=Math.max(b.x,Math.min(b.x+b.w,q.p.pos.x)),ty=Math.max(b.y,Math.min(b.y+b.h,q.p.pos.y));
       c.save();c.globalAlpha=q.alpha*o.leader_line_opacity;c.strokeStyle=C.labelInk;c.lineWidth=1.2*k;if(o.leader_line_style==="dashed")c.setLineDash([3*k,3*k]);c.beginPath();c.moveTo(q.p.pos.x,q.p.pos.y);
       if(o.leader_line_style==="elbow")c.lineTo(q.p.pos.x,ty);c.lineTo(tx,ty);c.stroke();c.restore()}
     c.font=wallLabelFont(P,q.pt,k);c.textBaseline="middle";
-    if(P.label_style==="chip"){c.save();c.shadowColor=c32(WALL_ART.black,0.25);c.shadowBlur=6*k*e.sc*e.dpr;c.shadowOffsetY=1.5*k*e.sc*e.dpr;c.fillStyle=C.label;c.beginPath();c.roundRect(b.x,b.y,b.w,b.h,b.h/2);c.fill();c.restore();
+    if(P.label_style==="plate"){wallPlateDraw(c,b,q,C,e);c.fillText(q.text,b.x+q.padX,y+0.5*k)}
+    else if(P.label_style==="chip"){c.save();c.shadowColor=c32(WALL_ART.black,0.25);c.shadowBlur=6*k*e.sc*e.dpr;c.shadowOffsetY=1.5*k*e.sc*e.dpr;c.fillStyle=C.label;c.beginPath();c.roundRect(b.x,b.y,b.w,b.h,b.h/2);c.fill();c.restore();
       c.fillStyle=C.labelInk;c.fillText(q.text,b.x+q.padX,y+0.5*k)}
     else{c.lineJoin="round";c.lineWidth=4*k;c.strokeStyle=C.mode==="light"?c32(WALL_ART.white,0.92):c32(WALL_ART.night,0.85);c.strokeText(q.text,b.x+q.padX*0.3,y);c.fillStyle=C.mode==="light"?c32(WALL_ART.under,1):c32(WALL_ART.white,1);c.fillText(q.text,b.x+q.padX*0.3,y)}
     c.restore()})}
