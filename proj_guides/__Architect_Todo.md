@@ -4,7 +4,7 @@ The big tasks across rounds, so nothing is forgotten. Re-read it at each session
 
 ## Now
 - [ ] **M1 part 2** (Unity, `unity/m1-skeleton`): room scan out of device builds; kit steps 5-10 (`config.json` deleted at the end); the voiced tour step; the Editor part registry and the 300-place measurement. Then review, commit, and fast-forward master with `git push . HEAD:master`.
-- [ ] **M2 validation:**
+- [ ] **M2 validation:** the Lab is at 100 % and the page with prints is published (https://claude.ai/artifact/FSkrZmERaSSzvUBPEcYjE6). Waiting for the developer's OK and his answers to questions 2-6. After M1 part 3, mark these EditorIndex rows as decided: 1.2 action bar look, 1.3 Downloads and Sound of the place, 1.3 Games order, 1.4 UI sounds, Cues and mix, 1.5 packs and Wi-Fi, 4.1 Sound, 5.5 offered before the visit, 8.1 alt text and captions.
   - Lab round to 100 %: the offline stand-in; a short, plain consent; the On tap Aa words; the M2 rows that still lack a Lab design.
   - The visual page with prints for the developer.
   - His OK, then the M2 builder brief.
