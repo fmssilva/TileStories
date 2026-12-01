@@ -1,0 +1,195 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace TileStories.Services
+{
+    // One declaration of a generated rule: the token's name, its value as USS writes it, its value as the Lab's CSS writes it (the
+    // parity check), its kind (null: a font key or the text step), and whether the sheet writes it at all
+    public readonly struct SheetDeclaration
+    {
+        public readonly string Name;
+        public readonly string Uss;
+        public readonly string Css;
+        public readonly TokenKind? Kind;
+        public readonly bool InUss;
+
+        public SheetDeclaration(string name, string uss, string css, TokenKind? kind, bool inUss)
+        {
+            Name = name;
+            Uss = uss;
+            Css = css;
+            Kind = kind;
+            InUss = inUss;
+        }
+    }
+
+    // One rule of the generated sheet: its selector (root classes only) and its declarations in order
+    public sealed class SheetRule
+    {
+        public readonly string Selector;
+        public readonly List<SheetDeclaration> Declarations = new List<SheetDeclaration>();
+
+        public SheetRule(string selector) => Selector = selector;
+    }
+
+    // The ONE generated sheet (M2 step 0 #2, decision 1: one sheet, the looks are root classes, so knob combinations never multiply
+    // sheets and no PanelSettings swap rebuilds the UI). Which root classes it writes, in which order, with which tokens: the Lab's
+    // core/theme.js applyTokens, themeTextRules and themeClasses, and services/motion.js's cut rule. ThemeUssGenerator writes these
+    // rules (its value forms, notes and font urls are its own); ThemeController sets RootClasses on every app root. In order:
+    //   1. each mode: .ts-app.ts-theme-<key>.ts-mode-<m> {the shared values}, then the same selector {the mode's values};
+    //   2. .ts-app.ts-theme-<key> {the card-level metrics}, then its font rule (the type's keys);
+    //   3. each knob in ThemeTable.KnobOrder, each option: .ts-<knob>-<option> {its shared values}, .ts-<knob>-<option>.ts-mode-<m>
+    //      {its mode's}, and its font rule when it lays a face (Playful's Fredoka);
+    //   4. the cut set: .ts-motion-reduced.ts-reduce-cut {every duration 0 s} (Unity: always written, the root carries ts-reduce-cut
+    //      when Under Reduce Motion is Cuts; the Lab writes it only then);
+    //   5. each text step: .ts-text-<t> {--ts-text-step}, and when the step is not 1 every --ts-size-* of the shared values times it,
+    //      then .ts-style-<s>.ts-text-<t> {each style's own sizes times it} (USS has no calc(): precomputed).
+    // An empty rule is not written. Lab-only tokens (a shadow's geometry, the layers), the shadows and the gradient are declared
+    // (InUss false) so the parity check sees them, but the sheet never writes them: Unity builds those as tinted sprites and C#.
+    public static class GeneratedSheetSpec
+    {
+        public const string ReduceCutClass = "ts-reduce-cut";
+
+        // UI Toolkit's easing keywords as the Lab's CSS curves (the Lab's THEME_EASE): USS writes the keyword itself
+        public static readonly IReadOnlyDictionary<string, string> EaseCurves = new Dictionary<string, string>
+        {
+            ["ease-out-cubic"] = "cubic-bezier(.33,1,.68,1)",
+            ["ease-in-out-cubic"] = "cubic-bezier(.65,0,.35,1)",
+            ["ease-out-back"] = "cubic-bezier(.34,1.56,.64,1)",
+            ["linear"] = "linear",
+            ["ease"] = "ease",
+            ["ease-in"] = "ease-in",
+            ["ease-out"] = "ease-out",
+            ["ease-in-out"] = "ease-in-out",
+        };
+
+        // The font tokens a font rule writes from a type's keys (body first, then display), each a font key the generator turns into
+        // its asset's url (the halo twins: the outlined atlases)
+        public static readonly string[] BodyFontTokens = { "--ts-font-body", "--ts-font-body-halo" };
+        public static readonly string[] DisplayFontTokens = { "--ts-font-display", "--ts-font-display-halo", "--ts-font-numerals" };
+
+        public static string Root(ThemeTable table) => ".ts-app.ts-theme-" + table.Key;
+
+        // Every rule of the sheet, in order. fontKnown: a font key the font library holds (an unknown key writes no font token)
+        public static List<SheetRule> Rules(ThemeTable table, Func<string, bool> fontKnown = null)
+        {
+            if (table == null) throw new ArgumentNullException(nameof(table));
+            fontKnown = fontKnown ?? (k => !string.IsNullOrEmpty(k));
+            string root = Root(table);
+            var rules = new List<SheetRule>();
+            void Add(SheetRule r)
+            {
+                if (r.Declarations.Count > 0) rules.Add(r);
+            }
+            foreach (var m in table.Modes)
+            {
+                Add(Tokens(root + ".ts-mode-" + m.Key, table.Shared));
+                Add(Tokens(root + ".ts-mode-" + m.Key, m.Tokens));
+            }
+            Add(Tokens(root, table.Card));
+            Add(Font(root, table.Type, fontKnown));
+            foreach (var k in ThemeTable.KnobOrder)
+                foreach (var o in table.Options(k))
+                {
+                    string s = root + ".ts-" + k + "-" + o.Option;
+                    Add(Tokens(s, o.Shared));
+                    foreach (var m in o.Modes) Add(Tokens(s + ".ts-mode-" + m.Key, m.Tokens));
+                    if (o.Type != null) Add(Font(s, o.Type, fontKnown));
+                }
+            var cut = table.Option("motion", "reduced")?.Cut;
+            if (cut != null) Add(Tokens(root + ".ts-motion-reduced." + ReduceCutClass, cut));
+            foreach (var step in TextStepRule.Steps)
+            {
+                string sel = root + ".ts-text-" + step.Key;
+                var r = new SheetRule(sel);
+                string f = ThemeTableRule.Number(step.Value);
+                r.Declarations.Add(new SheetDeclaration("--ts-text-step", f, f, null, true));
+                Add(r);
+                if (step.Value == 1) continue;
+                Add(Sizes(sel, table.Shared, step.Value));
+                foreach (var o in table.Options("style"))
+                    Add(Sizes(root + ".ts-style-" + o.Option + ".ts-text-" + step.Key, o.Shared, step.Value));
+            }
+            return rules;
+        }
+
+        // The classes one app root carries (the Lab's themeClasses; ThemeController.Apply): the app, the theme, the mode, one per
+        // knob (the motion's is the resolved level, never the pick alone), the text step, and ts-reduce-cut when Under Reduce Motion
+        // is Cuts. A mode, knob or step change swaps one class; nothing is rebuilt.
+        public static List<string> RootClasses(ThemeTable table, string mode, IReadOnlyDictionary<string, string> picks, MotionLevel motion,
+            string text, bool reduceCut)
+        {
+            var c = new List<string> { "ts-app", "ts-theme-" + table.Key, "ts-mode-" + mode };
+            foreach (var k in ThemeTable.KnobOrder)
+            {
+                string v = k == "motion" ? LevelName(motion) : picks != null && picks.TryGetValue(k, out var p) ? p : "";
+                c.Add("ts-" + k + "-" + v);
+            }
+            c.Add("ts-text-" + TextStepRule.TextOf(text));
+            if (reduceCut) c.Add(ReduceCutClass);
+            return c;
+        }
+
+        public static string LevelName(MotionLevel level) => level == MotionLevel.Calm ? "calm" : level == MotionLevel.Reduced ? "reduced" : "follow";
+
+        // A value as USS writes it: a role as var(), a colour as rgb() / rgba(), an easing as its keyword, anything else as it is
+        public static string Uss(string value, TokenKind kind)
+        {
+            if (ThemeTableRule.RefOf(value) != null) return "var(" + value + ")";
+            if (kind == TokenKind.Colours) return ColourText(value);
+            return value ?? "";
+        }
+
+        // A value as the Lab's CSS writes it (themeCss): the same, an easing as its curve
+        public static string Css(string value, TokenKind kind)
+        {
+            if (ThemeTableRule.RefOf(value) != null) return "var(" + value + ")";
+            if (kind == TokenKind.Colours) return ColourText(value);
+            if (kind == TokenKind.Easings) return EaseCurves.TryGetValue(value ?? "", out var c) ? c : value ?? "";
+            return value ?? "";
+        }
+
+        // What the sheet writes of a token: the ThemeAsset's kinds and the tints; never a Lab-only token, a shadow or a gradient
+        public static bool InUss(TokenDef t) => !t.LabOnly && t.Kind != TokenKind.Shadows && t.Kind != TokenKind.Gradients;
+
+        private static string ColourText(string value)
+        {
+            var c = ThemeTableRule.Rgba(value);
+            if (c == null) return value ?? "";
+            string rgb = (int)c[0] + ", " + (int)c[1] + ", " + (int)c[2];
+            return c[3] >= 1 ? "rgb(" + rgb + ")" : "rgba(" + rgb + ", " + ThemeTableRule.Number(c[3]) + ")";
+        }
+
+        private static SheetRule Tokens(string selector, TokenSet set)
+        {
+            var r = new SheetRule(selector);
+            if (set == null) return r;
+            foreach (var t in set.InOrder())
+                r.Declarations.Add(new SheetDeclaration(t.Name, Uss(t.Value, t.Kind), Css(t.Value, t.Kind), t.Kind, InUss(t)));
+            return r;
+        }
+
+        private static SheetRule Sizes(string selector, TokenSet set, double step)
+        {
+            var r = new SheetRule(selector);
+            foreach (var t in set.All.Where(t => t.Kind == TokenKind.Lengths && t.Name.StartsWith("--ts-size-")))
+            {
+                string v = ThemeTableRule.Stepped(t.Value, step);
+                r.Declarations.Add(new SheetDeclaration(t.Name, v, v, TokenKind.Lengths, true));
+            }
+            return r;
+        }
+
+        private static SheetRule Font(string selector, ThemeTypeDef type, Func<string, bool> known)
+        {
+            var r = new SheetRule(selector);
+            if (type == null) return r;
+            if (type.BodyFont != "" && known(type.BodyFont))
+                foreach (var n in BodyFontTokens) r.Declarations.Add(new SheetDeclaration(n, type.BodyFont, type.BodyFont, null, true));
+            if (type.DisplayFont != "" && known(type.DisplayFont))
+                foreach (var n in DisplayFontTokens) r.Declarations.Add(new SheetDeclaration(n, type.DisplayFont, type.DisplayFont, null, true));
+            return r;
+        }
+    }
+}

@@ -1,5 +1,5 @@
 """Mutation check for the M3 Wall kit: copy the kit to a scratch folder, apply one mutation at a time, build and run with Unity's
-csc (the kit's own build_and_run.sh, which compiles the M2 and WallTime kits once into the scratch folder), record which tests turn
+csc (the kit's own build_and_run.sh, which compiles the M2, WallTime and Design System kits once into the scratch folder), record which tests turn
 red. Never touches the kit itself.
 Usage: python mutate.py <kit dir> <scratch dir> [ids...]      (python mutate.py <kit dir> <scratch dir> --check: only checks that
 every mutation applies once)"""
@@ -10,6 +10,7 @@ R = 'Runtime/Rules/'
 GEO, UNI, FAC = R + 'Geometry/WallShapeRule.cs', R + 'Units/WallUnits.cs', R + 'Faces/WallFaceRule.cs'
 SEC, ZON, COP = R + 'Sections/WallSectionRule.cs', R + 'Sections/WallZoneRule.cs', R + 'Copy/WallCopyRule.cs'
 ARS, LAW, TAP = R + 'Session/ArSessionRule.cs', R + 'Session/LookAwayRule.cs', R + 'OnTap/OnTapRule.cs'
+SPOT = R + 'OnTap/OnTapSpotRule.cs'
 WLL, WLT, WLD = R + 'WallLife/WallLifeLookRule.cs', R + 'WallLife/WallLifeTriggerRule.cs', R + 'WallLife/WallLifeDirector.cs'
 FREC = 'Runtime/Records/WallFaceRecords.cs'
 M = [
@@ -123,15 +124,41 @@ M = [
     ('T6 a point-only place has regions', TAP, 'if (c == null || c.Presence == TapPresence.Point) continue;', 'if (c == null) continue;'),
     ('T7 a tour before a feature', TAP, 'if (answered) return new WallTap(WallTapKind.Handled, hit);', 'if (answered && !tourPlaying) return new WallTap(WallTapKind.Handled, hit);'),
     ('T8 LAB test11w: the empty wall closes nothing', TAP, 'return new WallTap(lookOpen ? WallTapKind.Close : WallTapKind.Nothing);', 'return new WallTap(WallTapKind.Nothing);'),
-    ('T9 a media button Off still shown', TAP, 'SwitchOf(settings, m.Action) != "off" && Has(p, m.Action)', 'Has(p, m.Action)'),
-    ('T10 a coming-soon place offers buttons', TAP, 'if (p == null || p.Soon || !p.Card) return new List<TapButton>();\n            var order', 'if (p == null || !p.Card) return new List<TapButton>();\n            var order'),
-    ('T11 the app\'s order ignored', TAP, '.OrderBy(x => Rank(x.b))', '.OrderBy(x => 0)'),
-    ('T12 four buttons a row', TAP, '.Take(RowMax)', '.Take(4)'),
-    ('T13 LAB test12b: the break at any medium', TAP, 'if (buttons[k].Media && !buttons[k - 1].Media) return k;', 'if (buttons[k].Media) return k;'),
+    ('T9 one medium shown as Media', TAP, 'if (md.Count == 1) return new TapButton(', 'if (false) return new TapButton('),
+    ('T10 a coming-soon place offers buttons', TAP, 'var row = new OnTapRow();\n            if (p == null || p.Soon || !p.Card) return row;\n            var md', 'var row = new OnTapRow();\n            if (p == null || !p.Card) return row;\n            var md'),
+    ('T11 LAB test15j: the media flattened into the row', TAP, 'var res = ItemListRule.Resolve(settings.buttons, registry, ButtonsSpec, p.Context());', 'var res = ItemListRule.Resolve(settings.buttons.Where(x => x.action != MediaSlotKey).Concat(settings.media).ToList(), registry, ButtonsSpec, p.Context());'),
+    ('T12 eight buttons a row', TAP, 'public const int RowMax = 5;', 'public const int RowMax = 8;'),
+    ('T13 the slot one of its own media', TAP, 'var list = (settings.media ?? new List<ItemRef>()).Where(it => it != null && it.action != MediaSlotKey).ToList();', 'var list = (settings.media ?? new List<ItemRef>()).ToList();'),
     ('T14 the level over the place', TAP, '!string.IsNullOrEmpty(own) ? own : !string.IsNullOrEmpty(level) ? level', '!string.IsNullOrEmpty(level) ? level : !string.IsNullOrEmpty(own) ? own'),
     ('T15 a tag never holds the buttons', TAP, 'acts?.Kind == "in_tag" || (tag != null && tag.Buttons && acts == null)', 'acts?.Kind == "in_tag"'),
     ('T16 docked whenever off the screen', TAP, 'fromSearch && !inView ? TapPlacement.Docked', '!inView ? TapPlacement.Docked'),
     ('T17 a coming-soon tag opens the card', TAP, 'p.Soon ? "soon" : p.Card ? "card" : ""', 'p.Card ? "card" : p.Soon ? "soon" : ""'),
+    ('T18 the hidden buttons dropped', TAP, 'row.Hidden.AddRange(res.Hidden.Select(Slot));', ''),
+    ('T19 the row problems dropped', TAP, 'row.Hidden.AddRange(res.Hidden.Select(Slot));\n            row.Problems.AddRange(res.Problems);', 'row.Hidden.AddRange(res.Hidden.Select(Slot));'),
+    ('T20 the search row is the buttons', TAP, 'ItemListRule.Resolve(settings.found, registry, FoundSpec', 'ItemListRule.Resolve(settings.buttons, registry, FoundSpec'),
+    ('T21 a lifted look on the wall', TAP, 'lifted || placement == "phone"', 'placement == "phone"'),
+    ('T22 the Line ignores its cell', TAP, 'ThemeCellRule.Resolve(LineDef, settings?.line, null, style, mode)', 'ThemeCellRule.Resolve(LineDef, null, null, style, mode)'),
+    ('T23 Calm draws the line', TAP, 'default: return TapLineEntrance.Shown;', 'default: return line == TapLine.Spring ? TapLineEntrance.Settle : TapLineEntrance.Draw;'),
+    ('T24 Reduced shows the line at once', TAP, 'case EffectForm.Reduced: return TapLineEntrance.Fade;', 'case EffectForm.Reduced: return TapLineEntrance.Shown;'),
+    ('T25 the media slot offered without media', TAP, 'MediaSpec, ctx).Shown.Count > 0;', 'MediaSpec, ctx).Shown.Count >= 0;'),
+    ('T26 the Editor misses the buttons', TAP, 'return ItemListRule.Problems(settings.buttons, registry, ButtonsSpec)\n                .Concat(', 'return new List<ItemProblem>()\n                .Concat('),
+    # The free spot (src/world/on-tap.js tapSpotSolve; test15j [world])
+    ('P1 LAB test15j: the solver blind to obstacles', SPOT, 'if (obstacles.Any(r => Hit(b, r, gap))) continue;', ''),
+    ('P2 not sticky', SPOT, '(k == prev ? StickyBonus : 0)', '0'),
+    ('P3 the band ignored', SPOT, 'if (!InBand(b, band, project)) continue;', ''),
+    ('P4 past the line reach', SPOT, 'if (len > maxPx) continue;', ''),
+    ('P5 the line not weighed', SPOT, ' - fit.Length * LineWeight', ''),
+    ('P7 the free wall blind to obstacles', SPOT, 'f = Math.Min(f, Math.Max(dx, dy));', ''),
+    ('P8 no slides', SPOT, 'slides.Add(-z);\n                    slides.Add(z);', ''),
+    ('P9 the tag place ignored', SPOT, 'if (place == TapTagPlace.Above && !k.Contains("t") || place == TapTagPlace.Below && !k.Contains("b")) continue;', ''),
+    ('P10 the last side wins a tie', SPOT, 'if (best == null || sc > best.Score)', 'if (best == null || sc >= best.Score)'),
+    ('P11 the look gap ignored', SPOT, 'double d0 = Math.Max(gap, lookGap);', 'double d0 = gap;'),
+    ('P12 a corner behind the camera accepted', SPOT, 'if (s.Behind || s.X < band.X0', 'if (s.X < band.X0'),
+    ('P13 boxes touch with no gap', SPOT, 'a.X < b.X + b.W + g && b.X < a.X + a.W + g', 'a.X < b.X + b.W && b.X < a.X + a.W'),
+    ('P14 facing the phone not kept in the band', SPOT, 'double x = Math.Max(band.X0, Math.Min(band.X1 - spot.W, seenMiddle.X - spot.W / 2));', 'double x = seenMiddle.X - spot.W / 2;'),
+    ('P15 a corner a full step out', SPOT, 'double q = d * Math.Sqrt(0.5);', 'double q = d;'),
+    ('P16 no Line at most reaches nothing', SPOT, '(lineCm > 0 ? lineCm : 60)', 'lineCm'),
+    ('P17 the scale unbounded', SPOT, 'Math.Max(1, Math.Min(1.25, zoom))', 'Math.Max(1, zoom)'),
     # Wall Life's looks
     ('W1 the knobs not read', WLL, 'if (k != null && !string.IsNullOrEmpty(k.key)) f.Knobs[k.key] = k.value ?? "";', 'if (false) f.Knobs[k.key] = k.value ?? "";'),
     ('W2 same is missing', WLL, 'case LookForms.Same: return EffectFormDecl.Same;', 'case LookForms.Same: return EffectFormDecl.Missing;'),

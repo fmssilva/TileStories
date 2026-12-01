@@ -114,15 +114,34 @@ namespace TileStories.Data
         public string tour = "dim";
     }
 
-    // App > Screens > On tap (Editor node 1.3 app.screens.on-tap; row the-base-button-order-the-auto-rule; the Lab's D.app.onTap):
-    // each media button "auto" (shown when the place's card has the medium) or "off", and the one row's order.
+    // App > Screens > On tap (Editor node 1.3 app.screens.on-tap; the Lab's D.app.onTap, round M2): three item lists over the app's one
+    // action registry (Services' ItemRef: an action, its icon and words over the action's own, On/Off), the float's placement, its Line
+    // (a design cell: each style's own, Premium Straight, Playful Spring) and how far the line reaches on the real wall.
+    //   - buttons: the row a tap shows, left to right (at most OnTapRule.RowMax shown, more a warning); "media" is the media slot;
+    //   - media: what the media slot offers (one medium: its own button; several: Media and its chooser);
+    //   - found: the summary card's row when a place picked in the search is off the screen.
     [Serializable]
     public class OnTapSettings
     {
-        public string then_now = "auto";
-        public string gallery = "auto";
-        public string model_screen = "auto";
-        public string pano = "auto";
-        public List<string> order = new() { "card", "tour", "ask", "save", "then_now", "gallery", "model_screen", "pano" };
+        public List<ItemRef> buttons = new()
+        {
+            new ItemRef("card", "lines", "tap_story"), new ItemRef("guide", "spark", "tap_guide"),
+            new ItemRef("save", "heart", "tap_save"), new ItemRef("media", "image", "tap_media"),
+        };
+        public List<ItemRef> media = new()
+        {
+            new ItemRef("then_now", "compare", "tap_then_now"), new ItemRef("gallery", "gallery", "tap_gallery"),
+            new ItemRef("model_screen", "ar", "tap_3d"), new ItemRef("pano", "compass", "tap_360"),
+        };
+        public List<ItemRef> found = new()
+        {
+            new ItemRef("card", "lines", "tap_story"), new ItemRef("save", "heart", "tap_save"), new ItemRef("take", "route", "tap_take"),
+        };
+        // "wall" (On the wall) | "phone" (Facing the phone)
+        public string placement = "wall";
+        // a design cell per style x mode ("straight" | "spring" | "none"); empty = the style's own
+        public List<ScopeCell> line = new();
+        // Line at most, in cm on the real wall
+        public float line_cm = 60;
     }
 }

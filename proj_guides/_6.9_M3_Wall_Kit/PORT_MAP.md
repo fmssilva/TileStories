@@ -13,17 +13,17 @@ session, the zones' checks): §6 says where each decision comes from.
 | `src/world/zone-plan.js` functions | 8 | 8 (the album's sets and stamps: Album; the hunt: Games; the sound walk: Stories) | 16 |
 | `src/world/zones.js` functions | 4 (`zonePlaces` as `WallPlaceFacts`, `zoneNameFrom`, `zonesCutWall`, `zoneMetres`) | 6 (three one-line readers, the Editor's current zone and sub-line, the sound walk's sound) | 10 |
 | `src/world/look-away.js` functions | 4 (all) | 0 | 4 |
-| `src/world/on-tap.js` functions + `world.js`'s tap | 7 + 3 (`worldHit`, the click, `placeLookId` for On tap) | 12 (views, measured layout, open and close state, the detail card: Find's) | 22 |
+| `src/world/on-tap.js` functions + `world.js`'s tap | 11 + 3 (`worldHit`, the click, `placeLookId` for On tap) | 14 (views, measured layout, open and close state, the obstacles' and band's measuring, the detail card: Find's) | 28 |
 | `src/world/wall-life.js` functions | 8 (`lifeStates` without a moment's parts) + `lifeUses` partly | 16 (the drawing: 11 template functions and 3 avoid boxes; the anchor's shape and in-view test: the host's) | 25 |
 | `src/core/effects.js` data (M2 ported its rules) | the 17 Wall Life looks (fixture), `EFFECT_KINDS["wall life"].knobs` + `EFFECT_LABELS` + `LOOKS_RANGE` as `WallLifeLookRule.Knobs`, `D.app.effectPolicy` as `EffectPolicy`, `D.wall.onWall` and a place's `world.onWall` as `EffectUse` | the other kinds' looks (2.4's marker looks, the card's: their blocks) | |
-| Lab data | `D.wall.plane` (`WallPlaneData`), `D.wall.zones` (`ZoneData`), a shape (`WallShape`), `D.app.onTap` (`OnTapSettings`), `TAP_TAGS`, `TAP_ACTS`, `TAP_BUTTONS`, `TAP_MEDIA`, `TAP_ROW_MAX`, `LOOK_STATES`, `LOWER_HOLD_S`, `ZONE_CUT.names_max`, `LIFE_FIRE_TTL` | `ZONE_FINDS_LAB`, `ZONE_STORIES_LAB`, `ZONE_SOUNDS_LAB`, `ZONE_NAMES_LAB` (the Lab wall's content; its finds are the tests' fixture), `LONG_WALL` (Lab only) | |
+| Lab data | `D.wall.plane` (`WallPlaneData`), `D.wall.zones` (`ZoneData`), a shape (`WallShape`), `D.app.onTap` (`OnTapSettings`: buttons, media, found, placement, line, line_cm), `TAP_TAGS`, `TAP_ACTS`, `TAP_ROW_MAX`, `TAP_SIDES`, `TAP_SCALE`, `LOOK_STATES`, `LOWER_HOLD_S`, `ZONE_CUT.names_max`, `LIFE_FIRE_TTL` | `ZONE_FINDS_LAB`, `ZONE_STORIES_LAB`, `ZONE_SOUNDS_LAB`, `ZONE_NAMES_LAB` (the Lab wall's content; its finds are the tests' fixture), `LONG_WALL` (Lab only) | |
 | Lab **Node** checks (test13e ×20, test12o [look] ×2) | **9** (test13e's [cut] ×5, two of its find-grouping clauses; test12o [look] ×2) | **13** (test13e's sets and stamps ×7: Album; its hunt ×5 and setup: Games) | **22** |
 | Lab **browser** checks with a pure kernel | **12** kernels (test11w [tap] ×4, [life] ×3, [regress] ×1; test12q [onwall]; test12r [spot]; test12b [ontap] ×2) | the real clicks, the drawing, the labels → Phase B scene flows | |
 | New rules with no Lab source | the faces, the tiled copy, the AR session, the zones' checks, the Calm migration (M2 decision 11) | | |
-| NUnit tests in the kit | **67** in 10 fixtures (+ `LabWallFixture`, `PanoramaFixture`) | | |
+| NUnit tests in the kit | **81** in 11 fixtures (+ `LabWallFixture`, `PanoramaFixture`, `LabSpotExpected`; the Design System kit's `LabActionsFixture`) | | |
 
-Rule types: 12 (`WallShapeRule`, `WallUnits`, `WallFaceRule`, `WallSectionRule`, `WallZoneRule`, `WallCopyRule`, `ArSessionRule`,
-`LookAwayRule`, `OnTapRule`, `WallLifeLookRule`, `WallLifeTriggerRule`, `WallLifeDirector`). Wall records (`Runtime/Records`, 6 files,
+Rule types: 13 (`WallShapeRule`, `WallUnits`, `WallFaceRule`, `WallSectionRule`, `WallZoneRule`, `WallCopyRule`, `ArSessionRule`,
+`LookAwayRule`, `OnTapRule`, `OnTapSpotRule`, `WallLifeLookRule`, `WallLifeTriggerRule`, `WallLifeDirector`). Wall records (`Runtime/Records`, 6 files,
 41 types: the rules' inputs, outputs and memories) plus `WallTile` beside its rule. Data records: 4 files, 12 serialisable classes
 (`WallPlaneData`, `WallFace`, `WallKnot`, `WallShape`, `ZoneData`, `WallLifeDocument`, `EffectDefinition`, `LookForm`, `EffectUse`,
 `EffectPlacement`, `EffectPolicy`, `OnTapSettings`) and 2 constant tables (`ZoneKinds`, `LookForms`).
@@ -90,26 +90,43 @@ M2's `WallPlane` (`WallUnits.MediaPlane`); the WallTime kit's `TimeTag` (a use's
 | `stageNeedsWall`, `lookAwayWaits`, `lookAwayTied` | `StageNeedsWall`, `Waits`, `Tied` |
 | `inp.tracking` | `ArSessionStep.WallSteady` (§6: relocalising counts as lost, as _4.3 F1 says) |
 
-## 5 · `src/world/on-tap.js` and `src/world/world.js`'s tap → `Rules/OnTap/OnTapRule.cs`
+## 5 · `src/world/on-tap.js` and `src/world/world.js`'s tap → `Rules/OnTap/OnTapRule.cs`, `OnTapSpotRule.cs` (round M2, 2026-12-01)
 
 | Lab | C# |
 |---|---|
 | `TAP_TAGS`, `TAP_ACTS` | `OnTapRule.Tags` (→ `TapTag`), `Acts` (→ `TapActs`), `TagOf`, `ActsOf` |
-| `TAP_BUTTONS`, `TAP_MEDIA` (without `has`), `TAP_ROW_MAX` | `OnTapRule.Base`, `MediaButtons` (→ `TapButton`), `RowMax`; `has` is `OnTapPlace`'s four flags (the host reads the card's blocks) |
-| `D.app.onTap` | `OnTapSettings` (Data, 1.3) |
-| `tapMedia`, `tapButtons` | `Media`, `Buttons` |
-| `tapRowHtml`'s break | `BreakAt` (the view wraps there when the row does not fit) |
+| `D.app.onTap.buttons`, `.media`, `.found` (`{action, icon, word}` over `actionDef`) | `OnTapSettings.buttons`, `media`, `found` (Services' `ItemRef`, `_6.13`) |
+| `D.app.onTap.placement`, `line_cm`; `scopeDeclare("D.app.onTap.line", "design", ...)` | `OnTapSettings.placement`, `line_cm`, `line` (cells); `OnTapRule.LineDef` (a `KnobDef`) |
+| `TAP_ROW_MAX` | `RowMax` (5), `ButtonsSpec`, `MediaSpec`, `FoundSpec` (`ItemListSpec`) |
+| `tapItems` | `_6.13`'s `ItemListRule.Resolve` (no copy here) |
+| `tapMedia` | `Media(place, settings, registry)` |
+| `tapButtons` (the media slot: one medium's button, else Media and its chooser; `.slice(0, TAP_ROW_MAX)`) | `Buttons(...)` → `OnTapRow` (`Buttons`, `Hidden`, `Problems`), `TapButton.Slot` / `.Media` |
+| `tapDockHtml`'s `tapItems(D.app.onTap.found, p)` | `Found(...)` |
+| `actionDef("media", {offers: tapMedia(p).length > 0, stays})` | `MediaSlot(settings, registry, run)` |
+| an action's `offers(p)` reading the place's card | `OnTapPlace.Facts` → `Context()` (`ActionContext`) |
+| `wrTapList`'s warnings (`editor/world-rows.js`) | `Problems(settings, registry)` |
+| `tapPaint`'s `onWall = !lift && placement !== "phone"` | `FloatPlacementOf(placement, lifted)` → `TapFloatPlacement` |
+| `pv("D.app.onTap.line")` | `LineOf(settings, style, mode)` → `TapLine` (`ThemeCellRule`) |
+| `on-tap.css`'s line entrance (draw, coil, `fx-calm` still, `fx-reduced` fade, `fx-still`) | `LineEntrance(line, form)` → `TapLineEntrance` |
+| `TAP_SIDES`, `tapSpotSolve` | `OnTapSpotRule.Sides`, `Solve` → `TapSpot` |
+| `tapNear`, `lbHit` (`labels.js`), the solver's `free` | `Near`, `Hit`, `Free` |
+| `tapBand` (its numbers) | `SpotBand.Of(screen, touch target, space-4, nav bar height)` |
+| `tapReachPx`, `ui.tap.spot.cm` | `ReachPx(lineCm, pxPerCm)`, `LengthCm` |
+| `TAP_SCALE` | `Scale(zoom)` |
+| `tapPaint`'s Facing the phone (the middle where it is seen, kept in the band, the line to its nearest edge) | `Facing(spot, seenMiddle, band, marker)` |
 | `tapLookOf` → `placeLookId(p, "on tap")` (world.js) | `LookId(own, level, appDefault)`; the look's values are M2's `EffectResolver` |
 | `tapPicture` | `WallCopyRule.CropOf` (§6: the copy is what the crop reads) |
 | `tapDocked` | `PlacementOf(fromSearch, inView)` → `TapPlacement` |
-| `tapAct`'s soon / card routing, the tag's `data-tapact` | `TagAction` |
+| `tapAct`'s soon / card routing, the tag's `data-tapact` | `TagAction`; a button's run is the registry's (`ActionRegistry.Run`), `Stays` keeps On tap open |
 | `worldHit` (world.js) | `Hit(candidates, sx, sy, wx, wy, touchTarget)` (the host passes only places shown now: scope and time) |
 | the click handler (world.js): `world.tap` first, no tap during a tour, open or close | `Outcome` → `WallTap` |
 | `placePresence` (world.js) | `TapPresence` on each `TapCandidate` (the host's: the place's own, else its level's layers) |
 | the 10 px tap (BLOCKS_MAP's rule) | **not ported**: one tap rule for the wall and the card (README question 5) |
-| `tapRowsFit`, `tapLift`, `tapDockLift`, `tapDockHtml`, `tapPaint` | **not ported**: measured layout and the view (OnTapView, UI Toolkit, Phase A) |
+| `tapObstacles`, `tapFlatBox`, `tapFlatOfRect` | **not ported**: the host measures them (the place's box, the markers, `modelWallBoxes`, the UI's rects projected on the plane) and passes `SpotBox`es |
+| `tapLineSvg`, `tapTailHtml`, `tapRowHtml`, `tapBtn`, `tapMediaHtml`, `tapLift`, `tapDockLift`, `tapDockHtml`, `tapPaint` | **not ported**: the view (OnTapView: a World Space panel, the line a LineRenderer, the docked card) |
 | `tapOpen`, `tapClose` | **not ported**: the view's state and events (`SelectionEventBus` stays the one selection, §7) |
-| `tapDetailOpen`, `tapDetailClose`, `tapDetailHtml`, `tapDetailPaint`, `tapDetailShow` | **not ported**: a detail's summary card from the search (Find domain, M5) |
+| `tapDetailOpen`, `tapDetailClose`, `tapDetailHtml`, `tapDetailPaint`, `tapDetailShow` | **not ported**: a detail's summary card from the search (Find domain) |
+| retired with the Lab's change: `TAP_BUTTONS`, `TAP_MEDIA`, `D.app.onTap.order` and the media switches, the row's break | `Base`, `MediaButtons`, `BreakAt`, `OnTapSettings.order` and the four switches removed |
 
 ## 6 · Rules with no Lab source
 
@@ -160,7 +177,11 @@ M2's `WallPlane` (`WallUnits.MediaPlane`); the WallTime kit's `TimeTag` (a use's
 | test11w [life] App policy at 3 and at 1, then a use waits; Calm and Reduced still every loop; Reduced shows the night facade at once (kernels) | `WallLifeDirectorTests.Policy_*`, `Still_*` (mutations D1, D14) |
 | test12r [spot] the loops outside the told place pause (kernel) | `WallLifeDirectorTests.Spotlight_*` |
 | test12q [onwall] the ship at the quay at the word, through the director (kernel) | `WallLifeDirectorTests.AStepsMoment_*` (mutation D8: test12q's MUTATE "a step's moment never fires") |
-| test12b [ontap] 8 buttons wrap, Story, Tour, Ask and Save on top; 5 keep one row (kernels) | `WallOnTapRuleTests.Buttons_*` (the measured fit is the view's) |
+| test12b [ontap] 8 buttons wrap (kernels) | **superseded** by test15j [row] (one row of at most 5; round M2) |
+| test15j [row]: Story · Guide · Save · Media in one line, Media's chooser, a medium from it, one medium's own button; a new action from the registry plays; a 6th button warns, the phone shows 5 (kernels) | `WallOnTapRuleTests.TheRow_*`, `TheMediaSlot_*`, `ANewActionFromTheRegistry_*`, `ASixthButton_*` (T11: its MUTATE row, the media flattened into the row) |
+| test15j [world]: beside its place, its line from the marker, clear of its place, markers, model, search and bar, within Line at most; 20 cm: docked; Placement Facing the phone; Line None; the Line's cell per style (kernels) | `WallOnTapSpotRuleTests.*` (on the Lab's own `tapSpotSolve` answers; P1: its MUTATE world, the solver blind to obstacles), `WallOnTapRuleTests.TheFloat_*`, `TheLine_*` |
+| test15j [enter]: the float rises, the buttons pop one after another, the line draws; Calm: the line still; Reduce Motion: a fade (kernels) | `WallOnTapRuleTests.TheLinesEntrance_*`; the presets: `_6.13`'s `EnterExitPresetRuleTests` |
+| test15j [reach] (measured, printed) | the host's: the share of places with a free spot, from `OnTapSpotRule.Solve` on the Panorama at the device session |
 | test11w [draw], [labels]; test12q's scenes; test13q, test13r (the long wall) | the drawing, the Editor's words, the scenes (M4-M7) and the Lab-only long wall: Phase B scene flows or not at all |
 | M2 test11v [build] (`EffectBudgetRule`) on M3's data | `WallLifeLookRuleTests.TheWallsAndThePalacesUses_WithinTheBudget25_*` |
 
@@ -206,4 +227,4 @@ A grep of `Assets/` (Wall, Find, Card and the rest) found none of the kit's type
 - **The panel's height:** 113.6 cm measured (8 tiles of about 14.2 cm), 114 cm in the prints, the rectification and wall.json. The fixture keeps 114 for the plane (README question 9).
 - **Floats against doubles:** the data's positions are floats (JsonUtility); a face's and a section's edges hold what lies within 0.001 of them (`Slack`), so 1707.7f + 360 still holds 2067.7.
 - **Rounding:** every half-up rounding is JavaScript's (`Math.Floor(x + 0.5)`), not .NET's banker's rounding.
-- **Seen failing once:** 156 mutations in `_compile_check/mutate.py` (G, U, F, S, Z, C, A, L, T, W, R, D), the Lab tests' `MUTATE` twins among them; README §5 has the result.
+- **Seen failing once:** 181 mutations in `_compile_check/mutate.py` since the On tap update (README §7: T and P re-run on the new code); first 156 (G, U, F, S, Z, C, A, L, T, W, R, D), the Lab tests' `MUTATE` twins among them; README §5 has the result.
