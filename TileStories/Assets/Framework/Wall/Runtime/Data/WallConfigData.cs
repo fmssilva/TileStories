@@ -150,6 +150,10 @@ namespace TileStories.Data
         // A place's own tour is POIData.tour.
         public GuideDocument guide = new();
 
+        // The App tab's design picks (app/design.json, Editor 1.2): the start style, the knobs' cells, bright light, Reduce Motion's
+        // transition, the UI cues (AppDesignSettings.cs, Services/Runtime/Data)
+        public AppDesignSettings app_design = new();
+
         // Dev-only "Add search & filter demo" (Editor Play Mode and development builds only):
         // generated POIs on their own stage built to exercise every search / filter / selection
         // setting. See SearchDemoSpawner. Never saved into pois.

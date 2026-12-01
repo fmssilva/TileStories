@@ -14,6 +14,7 @@ namespace TileStories.Services
         private readonly Dictionary<string, float> _numbers = new();
         private readonly Dictionary<string, float> _pixels = new();
         private readonly Dictionary<string, string> _roles = new();
+        private readonly Dictionary<string, string> _easings = new();
 
         public ThemeResolver(params ThemeTokenSet[] sets)
         {
@@ -28,6 +29,8 @@ namespace TileStories.Services
             foreach (var token in set.tints) Lay(token, _numbers, token.value);
             // - a duration reads as its seconds (a view's own tween: the tiles loader's beat)
             foreach (var token in set.durations) Lay(token, _numbers, token.value);
+            // - an easing reads as its EasingMode's name (UiMotion's transitions parse it back): a resolver names no UI type
+            foreach (var token in set.easings) LayName(token.name, token.role, token.value.ToString());
             // - a share of an element's size means nothing without the element: only px lengths are read
             foreach (var token in set.lengths)
             {
@@ -42,6 +45,13 @@ namespace TileStories.Services
             if (string.IsNullOrEmpty(token.name)) return;
             if (!string.IsNullOrEmpty(token.role)) { _roles[token.name] = token.role; into.Remove(token.name); }
             else { into[token.name] = value; _roles.Remove(token.name); }
+        }
+
+        private void LayName(string name, string role, string value)
+        {
+            if (string.IsNullOrEmpty(name)) return;
+            if (!string.IsNullOrEmpty(role)) { _roles[name] = role; _easings.Remove(name); }
+            else { _easings[name] = value; _roles.Remove(name); }
         }
 
         // A role's last target (four hops at most, as ThemeTableRule)
@@ -63,6 +73,13 @@ namespace TileStories.Services
         {
             number = 0f;
             return !string.IsNullOrEmpty(token) && _numbers.TryGetValue(Target(token), out number);
+        }
+
+        // The easing `token` ("--ts-ease") has in this look, as its EasingMode's name ("EaseOutCubic"); false when the theme holds none
+        public bool TryEasing(string token, out string easing)
+        {
+            easing = "";
+            return !string.IsNullOrEmpty(token) && _easings.TryGetValue(Target(token), out easing);
         }
 
         // The colour `token` ("--ts-accent") has in this look; false when the theme holds no such colour

@@ -426,3 +426,10 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - Tests: CORE baseline (not needed, brief error) 11.1 min; CORE final PlayMode 175/179 (4 ignored) 10.2 min, EditMode 122/122. One run started under 3 GB free.
 - USS limits: no em, no box-shadow, no negative offsets; C# reads tokens through `ThemeController.TryResolverFor`.
 - Hand-off → M2.0b: UiMotion, UiCueService + haptics (Nice Vibrations), ActionRegistry boot + ItemListField, 1.2.x drawers, remaining views + card parts + families test, TsMaskedImage + RoughFrame spike, Bright light wiring.
+
+## 2026-12-01 · Unity M2.0b -- motion, cues + haptics, action boot, design drawers
+- Built: `UiMotion` (9 presets, inline from tokens, two-frame start); `UiCueRule` + `UiCueService` (6 cues, Sounds and Vibration apart); `IHaptics` + `NullHaptics` (Services), `NiceVibrationsHaptics` (AppShell, device only; Nice Vibrations 4.1.2 MIT, Android + Windows Editor); `AppActions.Boot` (CardActions only); `ItemListField` drawer (no host yet); 1.2.1-1.2.5 + 1.3.1 drawers on new `app/design.json` (`AppDesignSettings`, undo, Save, live push via `LivePlayModeDesignApplier`); `BrightLightReader` on the AR camera; `TsRoughFrame` spike 0.35 ms / rebuild (Editor).
+- Tests (Architect, after a Unity restart): own fixtures 22/22, UiMotionTests 28/28, CORE PlayMode 175 + 4 ignored 10.6 min, full EditMode 2518 → 4 reds (pinned defaults, live-sync rows, file count 34 = design.json, one file lock) → fixed → 158/158.
+- Memory: rule now ≥ 1.5 GB available; import workers 1 desired / 0 standby (+2 GB).
+- Decided: 4.1 Default Mode → reference row, field to app/design.json in M2; scope bar in M2; ItemListField on the first list; `--ts-phone-max-width` 560 with the entry frame.
+- Hand-off → M2.0c (`_6.13_Design_System_Kit/ROUND_M2.0c.md`): 12 views, 7 card parts on Playful, families test, TsMaskedImage, Playful weight, prints.

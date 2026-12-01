@@ -10,7 +10,9 @@
         "TileStories.Data",
         "TileStories.Services.Ui",
         "TileStories.Services",
-        "TileStories.LookKit"
+        "TileStories.LookKit",
+        "Lofelt.NiceVibrations",
+        "Unity.XR.ARFoundation"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

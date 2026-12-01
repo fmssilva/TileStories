@@ -32,6 +32,8 @@ namespace TileStories.Services
             Words = words;
             Kind = kind;
             Size = size;
+            // - the kit's press: every button answers with the Tap cue (seen, heard, felt)
+            clicked += () => UiCueService.Play(UiCueRule.Tap);
         }
 
         [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }

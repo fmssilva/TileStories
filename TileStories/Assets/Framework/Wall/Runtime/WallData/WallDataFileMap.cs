@@ -42,6 +42,9 @@ namespace TileStories.Wall
         public const string PlacesPath = "pois";
         public const string PlaceOrderKey = "place_order";
         public const string WallFile = "wall.json";
+        // The App tab's design picks (Editor 1.2), while one app is one wall (_6.0 S3 "app/")
+        public const string AppDesignFile = "app/design.json";
+        public const string AppDesignFamily = "app.design";
 
         public static readonly IReadOnlyList<WallDataNodeFile> NodeFiles = new[]
         {
@@ -63,6 +66,7 @@ namespace TileStories.Wall
             new WallDataNodeFile("terms.json", "terms", C("glossary"), K("synonym_groups")),
             new WallDataNodeFile("words/card.json", "words", C("strings")),
             new WallDataNodeFile("guide.json", "guide", G("voice"), G("tour"), G("offers"), G("ask"), G("game_ask"), G("intro_sets")),
+            new WallDataNodeFile(AppDesignFile, AppDesignFamily, A("theme"), A("bright_light"), A("motion_reduced"), A("cues")),
         };
 
         // The developer switches: Editor state (EDITOR_INDEX 5.8), never in a wall's data or a build
@@ -97,5 +101,8 @@ namespace TileStories.Wall
 
         // A guide key under its own name
         private static WallDataKey G(string key) => new WallDataKey(key, "guide." + key);
+
+        // An app design key under its own name
+        private static WallDataKey A(string key) => new WallDataKey(key, "app_design." + key);
     }
 }

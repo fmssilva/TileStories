@@ -46,6 +46,12 @@ namespace TileStories.Services
 
         public static EnterExitPreset Find(string key) => Presets.FirstOrDefault(p => p.Key == key);
 
+        // The Lab's key for the exit Fade ("exit": services/motion.js MOTION_PRESETS); the kit's is exit_fade
+        public const string LabExitKey = "exit";
+
+        // A preset by the Lab's key: "exit" is the kit's exit_fade, every other key is the same in both
+        public static EnterExitPreset FindLab(string labKey) => Find(labKey == LabExitKey ? "exit_fade" : labKey);
+
         // The plan under the resolved motion (the preset's kind through MotionRule); a look's floor (its gate's form) may only quieten it
         public static EnterExitPlan Plan(EnterExitPreset preset, MotionResolved motion, ReducedTransition reduced, Func<string, string> token,
             int index = 0, EffectForm? floor = null)

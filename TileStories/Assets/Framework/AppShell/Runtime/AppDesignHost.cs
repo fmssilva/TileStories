@@ -1,0 +1,109 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.XR.ARFoundation;
+using TileStories.Services;
+using TileStories.Wall;
+
+namespace TileStories.AppShell
+{
+    // Applies the wall's app/design.json to the theme, the motion, the cues and bright light.
+    // Applies the wall's app/design.json (AppDesignSettings) to the running app: the start style and the knobs' cells to ThemeController,
+    // the motion level (the motion knob's option, the phone's Reduce Motion and the visitor's pick through MotionRule) and Reduce
+    // Motion's transition, the UI cues to UiCueService, and bright light to the AR camera's BrightLightReader. It runs when a scene with
+    // a wall loads, and again on each live push from the POI Editor (LivePlayModeDesignApplier).
+    public static class AppDesignHost
+    {
+        public const string Cut = "cut";
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void Hook()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            var session = Object.FindFirstObjectByType<WallSession>();
+            if (session != null && session.Config != null) Apply(session.Config.app_design);
+        }
+
+        // Apply one wall's design picks (null = the defaults)
+        public static void Apply(AppDesignSettings design)
+        {
+            design ??= new AppDesignSettings();
+            ThemeController.SetStyle(design.theme?.style ?? "");
+            ThemeController.SetAppCells(CellsOf(design.theme));
+            var level = MotionRule.LevelOf(MotionRule.For(MotionPick.Phone, MotionRule.ParseLevel(ThemeController.KnobShown("motion")), false));
+            ThemeController.SetMotion(level, design.motion_reduced == Cut);
+            UiCueService.Apply(design.cues);
+            BrightLightReader.Apply(design.bright_light);
+        }
+
+        // The knobs that hold cells, by knob; null when none does (every knob shows its style's own)
+        public static IReadOnlyDictionary<string, List<ScopeCell>> CellsOf(AppThemePicks theme)
+        {
+            var withCells = theme?.knobs?.Where(k => k != null && k.knob != "" && k.cells != null && k.cells.Count > 0).ToList();
+            return withCells == null || withCells.Count == 0 ? null : withCells.ToDictionary(k => k.knob, k => k.cells);
+        }
+    }
+
+    // Bright light on the device: the AR camera's light estimate each frame -> BrightLightRule -> ThemeController.SetSun.
+    // Under Auto it asks the camera for its ambient intensity (ARCore gives a brightness, ARKit lumens) and sets the sun state as the
+    // estimate crosses the threshold; Off asks nothing and keeps the state normal. Without an AR camera (the Editor's mock wall) nothing
+    // estimates, so the state stays normal.
+    public sealed class BrightLightReader : MonoBehaviour
+    {
+        private static BrightLightSettings _settings = new BrightLightSettings();
+
+        // The author's settings applied last (the live-sync matrix reads them)
+        public static BrightLightSettings Settings => _settings;
+        private ARCameraManager _camera;
+
+        // The author's settings; on the scene's AR camera, made once
+        public static void Apply(BrightLightSettings settings)
+        {
+            _settings = settings ?? new BrightLightSettings();
+            // - only a running app reads the camera: an Editor apply never adds a component to an open scene
+            if (!Application.isPlaying) return;
+            var camera = Object.FindFirstObjectByType<ARCameraManager>();
+            if (camera == null)
+            {
+                ThemeController.SetSun(false);
+                return;
+            }
+            var reader = camera.GetComponent<BrightLightReader>();
+            if (reader == null) reader = camera.gameObject.AddComponent<BrightLightReader>();
+            reader.Listen(camera);
+        }
+
+        // Back to a fresh domain (StaticState.ResetAll)
+        public static void ResetStaticState() => _settings = new BrightLightSettings();
+
+        private void Listen(ARCameraManager camera)
+        {
+            _camera = camera;
+            bool auto = _settings.mode == BrightLightRule.Auto;
+            if (auto) camera.requestedLightEstimation |= LightEstimation.AmbientIntensity;
+            camera.frameReceived -= OnFrame;
+            if (auto) camera.frameReceived += OnFrame;
+            else ThemeController.SetSun(false);
+        }
+
+        private void OnDestroy()
+        {
+            if (_camera != null) _camera.frameReceived -= OnFrame;
+        }
+
+        // One camera frame: the estimate's brightness against the threshold
+        private void OnFrame(ARCameraFrameEventArgs args)
+        {
+            var light = args.lightEstimation;
+            bool bright = BrightLightRule.IsBright(_settings.mode, _settings.threshold,
+                BrightLightRule.Brightness(light.averageBrightness, light.averageIntensityInLumens));
+            if (bright != ThemeController.SunBright) ThemeController.SetSun(bright);
+        }
+    }
+}

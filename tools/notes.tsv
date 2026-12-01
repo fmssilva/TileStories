@@ -649,3 +649,12 @@ TileStories/Assets/Framework/Services/Runtime/Ui/Components/Type	the type roles 
 TileStories/Assets/Framework/Services/Runtime/Ui/Frames	Playful's 34 hand-drawn 9-slice frames (the Lab's SVGs as PNG, 200 px per unit)
 TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka	Fredoka SemiBold: Playful's display face, its TMP, UITK and halo assets, OFL.txt
 TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka/OFL.txt	Fredoka's licence (SIL Open Font License 1.1)
+TileStories/Assets/Framework/Services/Runtime/Data	Services' records in TileStories.Data (by .asmref): AppDesignSettings, the wall's app/design.json
+TileStories/Assets/Framework/Services/Runtime/Data/Services.Runtime.Data.asmref	joins Services/Runtime/Data to TileStories.Data (by GUID)
+TileStories/Assets/Framework/Services/Runtime/Haptics	the haptics port: IHaptics, the kinds, the null port of the Editor and tests
+TileStories/Assets/Framework/Services/Runtime/Rules/Cues	pure rules: what a UI cue plays (sound, haptic) under the switches
+TileStories/Assets/Framework/Services/Runtime/Ui/Cues	UiCueService: the six UI cues' sounds and haptics, the visitor's two switches
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Cues	the UI cues' draft sounds (the Lab's sfx/ui wavs), loaded by UiCueService
+TileStories/Assets/Framework/Services/Editor/Design	the POI Editor's App > 1.2 Design system and 1.3.1 Actions drawers
+TileStories/Assets/Framework/AppShell/Runtime/Haptics	the device's haptics plugin behind IHaptics (Nice Vibrations)
+TileStories/Assets/Plugins/NiceVibrations	Nice Vibrations 4.1.2 (MIT, Lofelt/Meta): scripts, Android and Windows Editor plugins; demos, samples and iOS left out

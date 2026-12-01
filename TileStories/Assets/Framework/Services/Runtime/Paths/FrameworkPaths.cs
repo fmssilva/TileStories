@@ -40,6 +40,7 @@ namespace TileStories.Services
         public const string UiBlocks = CardRoot + "/Runtime/Blocks";
         public const string UiComponents = CardRoot + "/Runtime/Elements";
         public const string UiShared = ServicesRoot + "/Runtime/Ui/Shared";
+        public const string UiFrames = ServicesRoot + "/Runtime/Ui/Frames";
         public const string LookKit = ServicesRoot + "/LookKit";
         public const string Theme = ServicesRoot + "/Runtime/Ui/Theme";
         public const string ThemeGenerated = Theme + "/Generated";

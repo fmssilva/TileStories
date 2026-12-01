@@ -43,6 +43,8 @@ namespace TileStories.Editor.Tests
             StatusRamp.ResetToDefaults();
             CategoryPalette.ClearOverrides();
             BadgeCategoryPalette.Clear();
+            // - the design rows move the app's look and cues: back to the defaults
+            TileStories.AppShell.AppDesignHost.Apply(null);
         }
 
         // ---------------- the matrix ----------------
@@ -241,10 +243,31 @@ namespace TileStories.Editor.Tests
             yield return CardRow("pois[].card", c => P(c).card.blocks.Add(new BlockInstanceData { key = "block_live_sync", kind = "show_on_wall" }));
         }
 
+        // App > 1.2 Design system (app/design.json): what the running app shows -- the style, a knob, Reduce Motion's cut, the cues'
+        // settings and bright light's -- read off ThemeController, UiCueService and BrightLightReader
+        private static string DesignProbe(WallSession session, MarkerView marker) =>
+            ThemeController.Style + "|" + ThemeController.KnobShown("accent") + "|" + ThemeController.ReduceCut + "|"
+            + JsonUtility.ToJson(UiCueService.Settings) + "|" + JsonUtility.ToJson(TileStories.AppShell.BrightLightReader.Settings);
+
+        private static Row DesignRow(string field, Action<WallConfigData> edit) =>
+            new Row { Field = field, Edit = edit, Probe = DesignProbe, Only = "design system" };
+
+        private static IEnumerable<Row> DesignRows()
+        {
+            yield return DesignRow("app_design.theme", c =>
+            {
+                c.app_design.theme.style = "playful";
+                c.app_design.theme.knobs.Add(new KnobCells { knob = "accent", cells = new List<ScopeCell> { new ScopeCell("style:playful|mode:light", "terracotta") } });
+            });
+            yield return DesignRow("app_design.bright_light", c => c.app_design.bright_light.threshold = 0.5f);
+            yield return DesignRow("app_design.motion_reduced", c => c.app_design.motion_reduced = TileStories.AppShell.AppDesignHost.Cut);
+            yield return DesignRow("app_design.cues", c => c.app_design.cues.sound = !c.app_design.cues.sound);
+        }
+
         public static IEnumerable<TestCaseData> AllRows()
         {
             foreach (var row in MarkerRows().Concat(BadgeRows()).Concat(OutlineRows()).Concat(EffectRows())
-                         .Concat(LevelRows()).Concat(OrientationRows()).Concat(PoiRows()).Concat(CardRows()))
+                         .Concat(LevelRows()).Concat(OrientationRows()).Concat(PoiRows()).Concat(CardRows()).Concat(DesignRows()))
                 yield return new TestCaseData(row).SetName("LiveSync_" + row.Field);
         }
 

@@ -26,6 +26,7 @@ namespace TileStories.Editor
             new LivePlayModeSearchApplier(),
             new LivePlayModeSearchDemoApplier(),
             new LivePlayModeCardApplier(),
+            new LivePlayModeDesignApplier(),
         });
 
         // Push the config to the running WallSession, if there is one (does nothing in Edit Mode); changedDocuments: the document

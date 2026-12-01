@@ -32,6 +32,8 @@ namespace TileStories.Services
             Icon = icon;
             Kind = kind;
             Size = size;
+            // - the kit's press: every icon button answers with the Tap cue (seen, heard, felt)
+            clicked += () => UiCueService.Play(UiCueRule.Tap);
         }
 
         [UxmlAttribute] public string Icon { get => _icon.Key; set { _icon.Key = value; _icon.Filled = _kind == "main" && value == "play"; } }

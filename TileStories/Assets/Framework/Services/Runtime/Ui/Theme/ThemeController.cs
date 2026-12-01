@@ -21,6 +21,8 @@ namespace TileStories.Services
 
         // The knob picks over the style's own (a wall's or the visitor's), the text step, the motion level, Cuts, bright light
         private static readonly Dictionary<string, string> Picks = new();
+        // The app's knob cells (app/design.json: Style x Mode per knob; null = each style's own), under the picks above
+        private static IReadOnlyDictionary<string, List<ScopeCell>> AppCells;
         public static string Text { get; private set; } = TextStepRule.Medium;
         public static MotionLevel Motion { get; private set; } = MotionLevel.Follow;
         public static bool ReduceCut { get; private set; }
@@ -111,6 +113,13 @@ namespace TileStories.Services
             Remark(theme, true);
         }
 
+        // The app's knob cells (AppDesignHost, a live push): each knob's option for the shown style and mode, an empty cell the style's own
+        public static void SetAppCells(IReadOnlyDictionary<string, List<ScopeCell>> cells)
+        {
+            AppCells = cells;
+            Remark(Load(DefaultThemeKey), true);
+        }
+
         // The text step (s, m, l, xl), the resolved motion level, Under Reduce Motion = Cuts, and bright light: one class each
         public static void SetText(string step) { Text = TextStepRule.TextOf(step); Remark(Load(DefaultThemeKey), false); }
         public static void SetMotion(MotionLevel level, bool reduceCut) { Motion = level; ReduceCut = reduceCut; Remark(Load(DefaultThemeKey), false); }
@@ -137,6 +146,7 @@ namespace TileStories.Services
             Mode = "";
             Style = "";
             Picks.Clear();
+            AppCells = null;
             Text = TextStepRule.Medium;
             Motion = MotionLevel.Follow;
             ReduceCut = false;
@@ -161,12 +171,25 @@ namespace TileStories.Services
             return o != null ? new Dictionary<string, string>(o.Own) : new Dictionary<string, string>();
         }
 
-        private static List<string> ClassesNow(ThemeAsset theme)
+        // The option a knob shows now on every marked screen (its pick, else the app's cell, else the style's own); "" without a theme
+        public static string KnobShown(string knob)
         {
-            string style = ShownStyle(theme);
-            var picks = OwnPicks(theme, style);
+            var theme = Load(DefaultThemeKey);
+            return theme != null && PicksNow(theme).TryGetValue(knob, out var v) ? v : "";
+        }
+
+        private static List<string> ClassesNow(ThemeAsset theme) =>
+            Classes(theme, ShownStyle(theme), ShownMode(theme), PicksNow(theme), Motion, Text, ReduceCut, SunBright);
+
+        // Every knob's option for the shown style and mode: the app's cells (or the style's own), the picks over them
+        private static Dictionary<string, string> PicksNow(ThemeAsset theme)
+        {
+            string style = ShownStyle(theme), mode = ShownMode(theme);
+            var picks = AppCells != null
+                ? new Dictionary<string, string>(ThemeCellRule.KnobsAt(ThemeCellRule.KnobsOf(TableOf(theme)), AppCells, null)(style, mode))
+                : OwnPicks(theme, style);
             foreach (var p in Picks) picks[p.Key] = p.Value;
-            return Classes(theme, style, ShownMode(theme), picks, Motion, Text, ReduceCut, SunBright);
+            return picks;
         }
 
         private static void Remark(ThemeAsset theme, bool coloursMoved)
