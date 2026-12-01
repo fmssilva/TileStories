@@ -224,8 +224,9 @@ edPart("pl:onwall",function(){var p=placeEdited();if(!p)return note("This point 
     return fo("pw:"+u.id,esc(u.name)+' <span class="sub">· on '+esc(((p.world.shapes.filter(function(sh){return sh.key===u.placement.anchor})[0])||{name:"the wall"}).name)+'</span>',null,function(){return wrUseRows(b,u)},3)}).join(""):note("No Media here on the wall for this place.")},2)});
 
 /* ----- App › 1.3 Screens › On tap: the default look and each On-tap look ----- */
-/* its words' owner by name (Languages & Terms, the scope bar's empty list): Screens › On tap */
-COMP["n:ontap"]=["Screens","On tap"];
+/* its words' owner by name (Languages & Terms, the scope bar's empty list): Screens › On tap; its 14 words' Aa bar is the foldout's own
+   (2026-12-01: a word sits on its element; a ⚠ empty row of the scope bar's list opens it here, editor/texts.js goOwner) */
+COMP["tap:looks"]=["Screens","On tap"];
 edPart("tap:looks",function(){return fo("tap:looks",'On tap <span class="sub">· what a tap on a place shows: its look, and the app\'s default</span>',null,function(){
   var tags=Object.keys(TAP_TAGS).map(function(k){return[k,TAP_TAGS[k].name]}).concat([["none","None"]]),acts=Object.keys(TAP_ACTS).map(function(k){return[k,TAP_ACTS[k].name]}).concat([["none","None"]]);
   return edRefRow("Its categories: the tag's symbol and name",null,"2.1","cat:table")+row("On-tap look (default)",psel("D.effects.picks.on tap",wrLookOpts("on tap")),"Every level and place that picks none shows this.")+
@@ -237,7 +238,8 @@ edPart("tap:looks",function(){return fo("tap:looks",'On tap <span class="sub">·
     row("Gallery",pseg("D.app.onTap.gallery",["auto","off"],["When the place has one","Off"]),"Opens the place's pictures in the viewer, full screen (swipe, zoom). A place with no Gallery shows no button.")+
     row("3D",pseg("D.app.onTap.model_screen",["auto","off"],["When the place has one","Off"]),"Opens the place's 3D model full screen (a drag turns it): its card's 3D Model block (Places › its POI › Media). A place with none shows no button.")+
     row("360",pseg("D.app.onTap.pano",["auto","off"],["When the place has one","Off"]),"Opens the place's 360 panorama full screen (a drag looks around): its card's 360 Panorama block (Places › its POI › Media). A place with none shows no button.")+
-    row("Button order",wrTapOrder(),"The order of the one row of buttons a tap on a place shows (Story, Tour, Ask, Save and the media buttons), at most 8; ‹ › moves a button. A button the place does not offer leaves no gap.")},2)});
+    row("Button order",wrTapOrder(),"The order of the one row of buttons a tap on a place shows (Story, Tour, Ask, Save and the media buttons), at most 8; ‹ › moves a button. A button the place does not offer leaves no gap.")+
+    ownbar("tap:looks")+ownPanels("tap:looks")},2)});
 /* the order's control: each button by its name, ‹ › moving it (one Undo step each) */
 var WR_TAP_NAMES={card:"Story",tour:"Tour",ask:"Ask",save:"Save",then_now:"Then & now",gallery:"Gallery",model_screen:"3D",pano:"360"};
 function wrTapOrder(){var o=D.app.onTap.order;return'<div class="btnrow taporder">'+o.map(function(a,i){return'<span class="ro">'+(i+1)+". "+esc(WR_TAP_NAMES[a]||a)+'</span>'+

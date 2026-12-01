@@ -39,10 +39,10 @@ function guideVoiceFor(ctx){var V=ctx.voice,env=ctx.env||{},lang=ctx.lang,answer
   /* the set's own voices when the live provider is the set's (Gemini's voices are not Azure's); else the ids the author gave the
      provider; else Azure's default */
   else{var sv=set&&set.voices&&set.voices[lang],voice=set&&LIVE_OF_SET[set.provider]===prov&&set.provider!=="gemini"&&sv?sv:(L.ids&&L.ids[lang])||(prov==="azure"?LIVE_AZURE_DEFAULT[lang]:"");
-    var keys=env.keys||{},ok=!env.published&&!!keys[prov]&&!!voice;
-    /* rule 7: a source that cannot speak says why */
-    var why=env.published?"no live voice in the published Lab":!keys[prov]?"no "+LIVE_NAME[prov]+" key on this page":!voice?"no "+LIVE_NAME[prov]+" voice for "+lang.toUpperCase():"";
-    lv={src:"live",provider:prov,voice:voice,model:prov==="eleven"?L.model||"":"",ok:ok,why:why,short:env.published?"no live voice in the published Lab":!keys[prov]?"no live key on this page":why}}
+    var keys=env.keys||{},ok=!env.published&&!!keys[prov]&&!!voice&&env.net!==false;
+    /* rule 7: a source that cannot speak says why (no network first: services/network.js, the phone's voice takes over) */
+    var why=env.net===false?"no network on the phone":env.published?"no live voice in the published Lab":!keys[prov]?"no "+LIVE_NAME[prov]+" key on this page":!voice?"no "+LIVE_NAME[prov]+" voice for "+lang.toUpperCase():"";
+    lv={src:"live",provider:prov,voice:voice,model:prov==="eleven"?L.model||"":"",ok:ok,why:why,short:env.net===false?"no network":env.published?"no live voice in the published Lab":!keys[prov]?"no live key on this page":why}}
   /* rule 1: a line: recorded, live, then the device or Silent; an answer: live, recorded, then the device, never Silent */
   var tail=!answer&&V.noRec==="silent"?{src:"silent"}:device;
   return{order:answer?[lv,rec,tail]:[rec,lv,tail],set:set?set.id:"",speed:speed,speeds:speeds,label:set?set.name:"The phone's voice",standIn:standIn,mine:mine}}
@@ -54,7 +54,7 @@ function voiceKeys(){var k=window.LABKEYS||{};return{azure:!!(k.azure&&k.azureRe
 // The voice sets on this page, as the resolver reads them
 function voiceSets(){return window.VOICESETS||[]}
 function voiceSetsInfo(){return voiceSets().map(function(s){return{id:s.id,provider:s.provider,voices:s.voices||{},n:Object.keys(s.files||{}).length,private:!!s.private,name:voiceSetName(s)}})}
-function voiceEnv(){var v=P.guide.voice;return{keys:voiceKeys(),published:!labLocal(),sets:voiceSetsInfo(),deviceVoices:voiceDeviceNames(),
+function voiceEnv(){var v=P.guide.voice;return{keys:voiceKeys(),published:!labLocal(),net:netLive(),sets:voiceSetsInfo(),deviceVoices:voiceDeviceNames(),
   /* the offered list costs the coverage: only asked when the visitor picked a set */
   offered:v&&v!=="device"?voicesOffered():[]}}
 /* the device voices per wall language, by name */

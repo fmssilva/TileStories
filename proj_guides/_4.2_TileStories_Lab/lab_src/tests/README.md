@@ -1326,6 +1326,16 @@ What each test file in this folder checks, by the modules it covers. How to run 
   its line a new word, the journey check clean) and Remove, one Undo step each, none on a scene's journey. `MUTATE=1` turns normal,
   spots, beats and stops red. `tests/test9m.js` [half]: the card's ✦ menu at Half offers the card's rows only (no wall game, no A story
   here, no moment), the wall's menu has them (`MUTATE=1` offers a game at Half: red).
+- **M2 to 100 % (the developer's answers of 2026-12-01: Services and the app shell)**: `tests/test15i.js` (about 2.5 min), by the preview
+  bar's, the visitor's and the Editor's controls: [offline] the Network stand-in (mobile data, slow, offline), the banner, its OK and the
+  Offline mark, a metric waiting in the outbox, Ask's offline reading with Azu's line, a Learn more link that waits, the live voice's no
+  network, Back online sending what waited, 1.5 › Without a network; [slow] Ask waiting the slow seconds, then the slow line; [noar] the
+  No AR stand-in (the flat wall and its mark; Explore when 1.3 says so); [consent] the four short lines, More and the privacy sheet, the yes
+  withdrawn by its switch, Settings › Privacy; [motion] the Reduce motion line and Motion level's help; [ontap] On tap's Aa and the scope
+  bar's ⚠ empty rows opening the App tab (On tap, Settings); [sound] 1.4's UI sounds and Cues as accordions, a cue's Try, 4.1 › Sound's
+  pick, the mix's Quieter; [packs] the offer once after the consent, the Wi-Fi rule (Download waits on mobile data), Remove, the budget's
+  warning on 5.5, Sound of the place silencing the walk; [a11y] 8.1's alt text and captions per language, Go to, the Media frame's label;
+  [bar] the action bar's look as design cells and Explore's games before the tours for Fun. `MUTATE=1` turns each section red.
 - **The developer's notes: Feedback, roles and the small adds** (calls 225, 226; `_4.11` §8.13): `tests/test15f.js` (about 2 min):
   [plan] the pure rules (the readable message, the event schema dropping any other field, the variant pick, SUS, UEQ-S, the visitor's
   sheet row and CSV, `sessionApplies` and the roster); [correct] the console's fb_correct and Add something by real clicks and keys;

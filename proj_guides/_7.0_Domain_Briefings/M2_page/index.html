@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M2 · Validação</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1d1f24;--ink2:#5a5f69;--line:#e2ddd2;--accent:#1f4aa8;--ok:#1e7a46;--new:#9a5b00;--warn:#a33a2b;--chip:#ece7dc}
+@media (prefers-color-scheme:dark){:root{--bg:#15171b;--card:#1e2126;--ink:#eceae4;--ink2:#a7abb3;--line:#30343b;--accent:#8fb0ff;--ok:#6fd39b;--new:#f2b75a;--warn:#ff9a8a;--chip:#2a2e35}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;line-height:1.25;margin:8px 0 4px}
+h2{font-size:1.2rem;margin:0 0 6px;line-height:1.3}
+h3{font-size:1rem;margin:14px 0 4px}
+p{margin:6px 0}
+.lede{color:var(--ink2)}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+nav.toc a{padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;font-size:.86rem}
+section.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 18px}
+.st{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.st.ok{color:var(--ok);border:1px solid var(--ok)}.st.new{color:var(--new);border:1px solid var(--new)}.st.q{color:var(--warn);border:1px solid var(--warn)}
+figure{margin:10px 0}
+figure img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figcaption{font-size:.82rem;color:var(--ink2);margin-top:4px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0 0}
+dt{font-weight:700;color:var(--ink2);font-size:.9rem}
+dd{margin:0}
+ol,ul{margin:6px 0 6px 20px;padding:0}
+li{margin:3px 0}
+code{background:var(--chip);padding:1px 5px;border-radius:5px;font-size:.88em}
+.q{border-left:4px solid var(--accent);padding:4px 0 4px 12px;margin:14px 0}
+.rec{font-weight:700}
+.check li{list-style:none;margin-left:-20px}
+.check li::before{content:"☐ ";color:var(--accent)}
+@media (max-width:600px){dl{grid-template-columns:1fr}dt{margin-top:6px}main{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<h1>M2 · Serviços e a app à volta da parede</h1>
+<p class="lede">Página de validação, 2026-12-01. Cada funcionalidade tem o que o visitante vê, os prints (o telemóvel e o seu sítio no Editor), como a ver no Lab, onde se configura e o estado. No fim estão as perguntas, cada uma com a recomendação, e a lista de 15 minutos.</p>
+<p class="lede"><b>Abrir o Lab:</b> na pasta <code>lab_src</code>, <code>python build.py</code> e <code>python tools/serve.py</code>, depois <code>http://localhost:8642/lab_src/tilestories-lab.html</code>. A barra de pré-visualização (EDITOR) fica por baixo do telemóvel. Os botões novos são <b>Network</b> (rede: deste computador, dados móveis, lenta, sem rede) e <b>AR / No AR</b>.</p>
+<p class="lede"><b>Legenda:</b> <span class="st ok">OK</span> já estava bem · <span class="st new">NOVO</span> feito nesta ronda · <span class="st q">PERGUNTA</span> precisa de ti.</p>
+
+<nav class="toc">
+<a href="#f1">Âmbito</a><a href="#f2">Estilo e modo</a><a href="#f3">Quem explora</a><a href="#f4">Profundidade</a><a href="#f5">Línguas</a><a href="#f6">Arranque</a><a href="#f7">Settings e You</a><a href="#f8">Consentimento</a><a href="#f9">Métricas</a><a href="#f10">Texto</a><a href="#f11">Movimento</a><a href="#f12">Créditos</a><a href="#f13">Offline</a><a href="#f14">Sem RA</a><a href="#f15">Sons</a><a href="#f16">Packs</a><a href="#f17">Alt text</a><a href="#f18">Barra</a><a href="#f19">Jogos</a><a href="#f20">On tap</a><a href="#perguntas">Perguntas</a><a href="#lista">Lista</a>
+</nav>
+
+<section class="f" id="f1">
+<h2>1. A barra de âmbito e o perfil <span class="st ok">OK</span></h2>
+<p>O visitante não a vê: é a ferramenta do autor. Com Playful · Dark · PT · Fun · Deep, o telemóvel mostra o que esse visitante veria, e cada edição fica nessa combinação.</p>
+<figure><img src="prints/01_scope_bar.jpg" alt="O telemóvel em Playful escuro, em português, e a barra de âmbito do Editor" loading="lazy"><figcaption>Playful · Dark · PT · Fun · Deep.</figcaption></figure>
+<dl><dt>Como ver no Lab</dt><dd>Na barra de âmbito: Playful › Dark › PT › Fun › Deep. «⚠ 128 empty» abre a lista das células vazias.</dd>
+<dt>Onde no Editor</dt><dd>0.2 The scope bar; 1.1 Profiles › «The visitor's defaults».</dd>
+<dt>Estado</dt><dd>OK.</dd></dl>
+</section>
+
+<section class="f" id="f2">
+<h2>2. Estilo (Premium · Playful) e modo (claro · escuro) <span class="st ok">OK</span></h2>
+<p>Dois looks, cada um em claro e escuro. O visitante escolhe em «Make the visit yours» e em Settings › «Look and reading».</p>
+<figure><img src="prints/02_style_mode.jpg" alt="Settings em quatro looks e a parte Theme and mode do Editor" loading="lazy"><figcaption>Settings › Look and reading nos quatro looks; 1.2 › Theme and mode.</figcaption></figure>
+<dl><dt>Como ver no Lab</dt><dd>You › Settings › Playful, depois Dark.</dd>
+<dt>Onde no Editor</dt><dd>1.2 Design system › «Theme and mode»; os valores de desenho em «Depth and motion».</dd>
+<dt>Estado</dt><dd>OK. O estilo muda só o desenho.</dd></dl>
+</section>
+
+<section class="f" id="f3">
+<h2>3. Quem explora: Expert · Fun <span class="st ok">OK</span></h2>
+<p>No primeiro cartão aparece «Who's exploring?» com Expert, Fun e Skip. Fun traz textos curtos, jogos e um guia mais brincalhão.</p>
+<figure><img src="prints/03_whos_exploring.jpg" alt="O ecrã Who's exploring e o nó 1.1 Profiles" loading="lazy"></figure>
+<dl><dt>Como ver no Lab</dt><dd>▸ Start the app até à parede, e toca num lugar. Ou a cena <b>gd5_fun</b>.</dd>
+<dt>Onde no Editor</dt><dd>1.1 Profiles › «The audiences»; 1.3 › Onboarding › «Who's exploring · Where to ask».</dd>
+<dt>Estado</dt><dd>OK.</dd></dl>
+</section>
+
+<section class="f" id="f4">
+<h2>4. Profundidade: Quick · Normal · Deep <span class="st ok">OK</span></h2>
+<p>Quanto de cada lugar é contado. Muda-se em Settings › «How long do you have?», com os minutos por baixo.</p>
+<figure><img src="prints/04_depth.jpg" alt="Settings com Deep e o nó 1.1 Profiles" loading="lazy"></figure>
+<dl><dt>Como ver no Lab</dt><dd>You › Settings › Deep: «About 8 min».</dd>
+<dt>Onde no Editor</dt><dd>1.1 Profiles › «Depth»; 1.3 › Onboarding › «How long · Where to ask».</dd>
+<dt>Estado</dt><dd>OK (a correção A dos nomes já estava feita).</dd></dl>
+</section>
+
+<section class="f" id="f5">
+<h2>5. Línguas e palavras <span class="st ok">OK</span></h2>
+<p>A app abre na língua do telemóvel, depois na mesma língua de outra região, depois na de recurso. O visitante muda em Settings › Language ou no EN/PT do «Olá!».</p>
+<figure><img src="prints/05_languages.jpg" alt="O cartão em português e o nó 8.1 Languages" loading="lazy"></figure>
+<dl><dt>Como ver no Lab</dt><dd>Na barra de âmbito, PT. Ou «Phone: this computer's» até pt-PT, com Settings › Language em Phone.</dd>
+<dt>Onde no Editor</dt><dd>8.1 Languages; 8.3 Texts check; cada palavra na caixa Aa do seu elemento.</dd>
+<dt>Estado</dt><dd>OK.</dd></dl>
+</section>
+
+<section class="f" id="f6">
+<h2>6. O primeiro arranque <span class="st ok">OK</span></h2>
+<p>Start, «Olá!» com o Azu e EN/PT, «Make the visit yours», a câmara e a parede. Num arranque seguinte só «Welcome back».</p>
+<figure><img src="prints/06_first_run.jpg" alt="A página Olá nos quatro looks e 1.3 Onboarding" loading="lazy"><figcaption>«Olá!» nos quatro looks.</figcaption></figure>
+<dl><dt>Como ver no Lab</dt><dd>▸ Start the app e Later launch. Cenas <b>gd8_first</b> e <b>gd8_later</b>.</dd>
+<dt>Onde no Editor</dt><dd>1.3 Screens › «Start», «Onboarding», «First pages».</dd>
+<dt>Estado</dt><dd>OK.</dd></dl>
+</section>
+
+<section class="f" id="f7">
+<h2>7. Settings e You <span class="st new">NOVO em parte</span></h2>
+<p>You mostra a visita, My list e Settings. Settings tem agora sete áreas: a nova é <b>Downloads</b> (o pack da visita), e «Sound and motion» ganhou <b>Sound of the place</b>.</p>
+<figure><img src="prints/07_settings_you.jpg" alt="O ecrã You e o elemento Settings and You do Editor" loading="lazy"></figure>
+<dl><dt>Como ver no Lab</dt><dd>Com o cartão fechado: You › Settings, e percorre as áreas.</dd>
+<dt>Onde no Editor</dt><dd>1.3 › «Settings and You»: «Settings shows» (só leitura), e as duas linhas novas «Downloads in Settings» e «Sound of the place in Settings».</dd>
+<dt>Estado</dt><dd>Feito.</dd></dl>
+</section>
+
+<section class="f" id="f8">
+<h2>8. O consentimento, simples, como primeiro passo <span class="st new">NOVO</span></h2>
+<p>Continua por cima do «Olá!», como primeiro passo, mas agora são quatro linhas curtas: com o sim contamos o que abre e termina e recebemos um relatório de erro; sem nome, sem o que escreve ou diz, sem fotos; as perguntas ao Azu vão para um serviço de IA; tudo funciona na mesma. «More» abre a privacidade.</p>
+<p>A folha <b>«Your privacy»</b> tem os detalhes, para onde vão os dados, a frase da câmara e o sim como um interruptor: o visitante muda de ideias quando quiser. Também abre em Settings › Help and about › Privacy. EN e PT.</p>
+<figure><img src="prints/08_consent.jpg" alt="O consentimento curto nos quatro looks e 1.7 Feedback" loading="lazy"><figcaption>O consentimento nos quatro looks.</figcaption></figure>
+<figure><img src="prints/08b_privacy.jpg" alt="A folha Your privacy com o interruptor, e as palavras do consentimento no Editor" loading="lazy"><figcaption>«More» › Your privacy; as palavras na caixa Aa de 1.7.</figcaption></figure>
+<dl><dt>Como ver no Lab</dt><dd>▸ Start the app › Start: o consentimento aparece. Carrega em <b>More</b>, depois Close e «Yes, count it». Depois You › Settings › Privacy, e desliga «Help improve the visit».</dd>
+<dt>Onde no Editor</dt><dd>1.7 Feedback › «Automatic metrics» (a ajuda descreve o passo) e as palavras na caixa Aa (fb_consent_l1 a l4, More, a privacidade).</dd>
+<dt>Estado</dt><dd>Feito (pergunta 3 do briefing, opção a).</dd></dl>
+</section>
+
+<section class="f" id="f9">
+<h2>9. Métricas, erros e opiniões <span class="st new">NOVO em parte</span></h2>
+<p>Três canais separados. As métricas só depois do sim. Sem rede, cada envio espera no telemóvel e segue quando a rede volta: o registo mostra «waiting for the network».</p>
+<figure><img src="prints/09_metrics_log.jpg" alt="O registo ao vivo com um evento à espera de rede" loading="lazy"></figure>
+<dl><dt>Como ver no Lab</dt><dd>«Yes, count it», depois 1.7 › «The live log». Com Network em offline, abre um cartão: o evento fica «waiting»; volta a rede e segue.</dd>
+<dt>Onde no Editor</dt><dd>1.7 Feedback, com a linha nova «Without a network».</dd>
+<dt>Estado</dt><dd>Métricas e opiniões OK; erros só no Unity (pergunta 1).</dd></dl>
+</section>
+
+<section class="f" id="f10">
+<h2>10. Tamanho do texto <span class="st ok">OK</span></h2>
+<p>Phone · S · M · L · XL. Phone segue o tamanho do sistema.</p>
+<figure><img src="prints/10_text_size.jpg" alt="Settings em XL e a barra de âmbito" loading="lazy"></figure>
+<dl><dt>Como ver no Lab</dt><dd>You › Settings › XL.</dd><dt>Onde no Editor</dt><dd>Nada a configurar: está sempre disponível.</dd><dt>Estado</dt><dd>OK.</dd></dl>
+</section>
+
+<section class="f" id="f11">
+<h2>11. Reduce motion e Calm <span class="st new">NOVO</span></h2>
+<p>O Calm continua a ser escolha do autor. O visitante tem sempre o Reduce motion, e por baixo diz agora: «Phone follows your phone's own setting. On: things fade instead of moving.»</p>
+<p>A ajuda de 1.2 › Motion level diz que o Calm é do autor, que o visitante nunca o escolhe, e que o Reduce motion segue por defeito a definição de acessibilidade do telemóvel e só acrescenta quietude.</p>
+<figure><img src="prints/11_reduce_motion.jpg" alt="Settings Sound and motion com a linha do Reduce motion, e o Motion level do Editor" loading="lazy"></figure>
+<dl><dt>Como ver no Lab</dt><dd>You › Settings › Sound and motion. No Editor, o (?) de 1.2 › Depth and motion › Motion level.</dd>
+<dt>Onde no Editor</dt><dd>1.2 › «Depth and motion» › «Motion level» e «Under Reduce Motion, a transition».</dd>
+<dt>Estado</dt><dd>Feito (pergunta 4 do briefing, opção a).</dd></dl>
+</section>
+
+<section class="f" id="f12">
+<h2>12. Créditos e cada registo <span class="st ok">OK</span></h2>
+<p>Settings › About abre os créditos. Cada registo tem agora também o <b>Alt text</b> (ver 17).</p>
+<figure><img src="prints/12_credits_alt.jpg" alt="A página Credits e o registo Terreiro do Paço em 1662 com o Alt text" loading="lazy"></figure>
+<dl><dt>Como ver no Lab</dt><dd>You › Settings › About.</dd><dt>Onde no Editor</dt><dd>5.1 All media › cada registo.</dd><dt>Estado</dt><dd>OK; um crédito em falta é um aviso.</dd></dl>
+</section>
+
+<section class="f" id="f13">
+<h2>13. Offline e rede lenta <span class="st new">NOVO</span></h2>
+<p>O que está no telemóvel funciona igual: a parede, os cartões e as suas imagens, os percursos com as vozes gravadas, os jogos, o álbum, My list. Quando a rede cai, aparece uma faixa curta («You're offline · Everything on your phone still works. What you send goes later.»). O OK dobra-a numa marca «Offline» por baixo da pesquisa, e a marca volta a abri-la.</p>
+<p>O que muda: o Ask responde com a leitura offline e o Azu diz porquê («I'm offline right now, so here's what I know from the wall»); uma voz ao vivo passa para a voz do telemóvel; as mensagens e os eventos esperam; um link Learn more espera. Com rede lenta, o que é ao vivo espera 6 s e depois segue o caminho offline. Quando a rede volta: «Back online · What waited has been sent.» Com um cartão aberto, aparece o estado offline do cartão (4.6).</p>
+<figure><img src="prints/13_offline.jpg" alt="A faixa offline nos quatro looks e 1.5 Without a network" loading="lazy"><figcaption>A faixa nos quatro looks; 1.5 › Without a network com a regra de cada funcionalidade.</figcaption></figure>
+<figure><img src="prints/13b_offline_states.jpg" alt="A marca Offline, o Ask offline na parede e Back online" loading="lazy"><figcaption>A marca; o Ask sem rede; Back online.</figcaption></figure>
+<dl><dt>Como ver no Lab</dt><dd>Barra de pré-visualização › <b>Network</b>: um clique dados móveis, dois lenta, três sem rede (offline). Carrega em OK e depois na marca. Mais um clique: a rede volta.</dd>
+<dt>Onde no Editor</dt><dd>1.5 Policy › <b>Without a network</b>: «Tell the visitor» (Banner, then a mark · A mark only), «A slow network waits» (6 s), a regra de cada funcionalidade (só leitura), as referências a 7.5 (as respostas offline), 4.6 (o aspeto do cartão) e 1.7 (o que espera), e as palavras (Aa).</dd>
+<dt>Estado</dt><dd>Feito (pergunta 2 do briefing, opção a; correção D). Unity: NetworkService, OfflineRule, a fila no FeedbackOutbox.</dd></dl>
+</section>
+
+<section class="f" id="f14">
+<h2>14. Telemóvel sem RA: a parede plana <span class="st new">NOVO</span></h2>
+<p>A ideia do desenho offline serve também quem não tem RA: a parede passa a ser a cópia plana dos azulejos, movida com o dedo, com os mesmos marcadores, cartões, percursos e histórias (está tudo no telemóvel, como offline). Uma marca diz «Flat wall · drag to look around».</p>
+<p>Partes comuns aos dois caminhos: o conteúdo no telemóvel, os cartões, o percurso como filme (a «rest view»), o Ask offline. «No camera» (já existia) abre o Explore; «No AR» abre a parede plana, ou o Explore se o autor o escolher.</p>
+<figure><img src="prints/14_no_ar.jpg" alt="A parede plana com a sua marca e a linha A phone without AR" loading="lazy"></figure>
+<dl><dt>Como ver no Lab</dt><dd>Barra de pré-visualização › <b>AR</b> (passa a «No AR»). Outro clique volta.</dd>
+<dt>Onde no Editor</dt><dd>1.3 › Main AR screen › <b>A phone without AR</b> (The flat wall · Explore).</dd>
+<dt>Estado</dt><dd>Feito no Lab; no Unity é a vista plana do Panorama Dev Wall do M1 (pergunta 5).</dd></dl>
+</section>
+
+<section class="f" id="f15">
+<h2>15. Sons da interface, Cues e a mistura <span class="st new">NOVO</span></h2>
+<p>O visitante sente uma vibração e, se os sons estiverem ligados, ouve um som curto nos momentos certos. Cada momento é uma <b>Cue</b>: uma vibração e um som com nome. Enquanto o guia fala, os sons da interface ficam a metade.</p>
+<figure><img src="prints/15_sound_cues.jpg" alt="1.4 Sound and haptics com as Cues em acordeão" loading="lazy"><figcaption>1.4: os canais, os 8 sons, as 11 Cues (acordeão, já não é tabela) e a mistura.</figcaption></figure>
+<figure><img src="prints/15b_card_sound.jpg" alt="4.1 Card Sound: a Cue de cada evento do cartão" loading="lazy"><figcaption>4.1 › Sound: a Cue de cada evento do cartão.</figcaption></figure>
+<dl><dt>Como ver no Lab</dt><dd>App › 1.4 › Cues › uma Cue › Try (o anel no telemóvel mostra a vibração). Detail Card › 4.1 › Sound: muda «The card opens».</dd>
+<dt>Onde no Editor</dt><dd>1.4 › «UI sounds» (volume de cada som), «Cues» (vibração, som, quem a usa, Try), «The audio mix» (Under the voice em 7.1, «UI sounds while the guide speaks», «When another sound starts» em 1.5); 4.1 › «Sound».</dd>
+<dt>Estado</dt><dd>Feito. Os sons do Lab são desenhados por Web Audio; no Unity, um ficheiro curto cada um.</dd></dl>
+</section>
+
+<section class="f" id="f16">
+<h2>16. Packs, transferências e a regra do Wi-Fi <span class="st new">NOVO</span></h2>
+<p>Uma vez, depois do consentimento e com Wi-Fi, uma faixa pergunta «Take the visit with you?», com o tamanho, Download e Not now. Nunca um segundo modal. Em Settings › Downloads o visitante vê «The visit · 103 MB» e o estado: Download, Waiting for Wi-Fi, Downloading, On your phone, Remove.</p>
+<figure><img src="prints/16_packs_offer.jpg" alt="A oferta do pack sobre o Olá e 5.5 Packs" loading="lazy"><figcaption>A oferta; 5.5 › Offered before the visit.</figcaption></figure>
+<figure><img src="prints/16b_downloads.jpg" alt="Settings Downloads à espera de Wi-Fi e 1.5 Packs and downloads" loading="lazy"><figcaption>Em dados móveis, o pack espera pelo Wi-Fi; 1.5 › Packs and downloads.</figcaption></figure>
+<dl><dt>Como ver no Lab</dt><dd>▸ Start the app › Start › «No thanks»: a oferta aparece. Network em dados móveis › You › Settings › Downloads › Download: «Waiting for Wi-Fi»; volta a rede: «On your phone».</dd>
+<dt>Onde no Editor</dt><dd>1.5 › <b>Packs and downloads</b> (orçamento do Essential e do pack da visita, «The visit pack downloads» On Wi-Fi only · On any network, «Showcase streams»); 5.5 › <b>Offered before the visit</b> e o aviso de orçamento no medidor.</dd>
+<dt>Estado</dt><dd>Feito. Unity: grupos do Addressables por nível.</dd></dl>
+</section>
+
+<section class="f" id="f17">
+<h2>17. Pronto para visitantes: alt text e legendas <span class="st new">NOVO</span></h2>
+<p>Um leitor de ecrã lê o texto alternativo de cada imagem. 8.1 conta, por língua, as imagens com alt text e os sons e vídeos com legenda. «Go to» abre o primeiro que falta. Hoje há 5 de 25 imagens escritas (EN e PT), como exemplo.</p>
+<figure><img src="prints/17_alt_captions.jpg" alt="A linha Ready for visitors de 8.1" loading="lazy"></figure>
+<dl><dt>Como ver no Lab</dt><dd>Languages &amp; Terms › 8.1 › «Ready for visitors» › «Go to the first alt text missing».</dd>
+<dt>Onde no Editor</dt><dd>8.1 (a contagem); 5.1 › cada registo › «Alt text» e «Caption».</dd>
+<dt>Estado</dt><dd>Feito. Faltam escrever 20 alt text e 3 legendas: é conteúdo, não código.</dd></dl>
+</section>
+
+<section class="f" id="f18">
+<h2>18. O aspeto da barra de ações <span class="st new">NOVO</span></h2>
+<p>A barra de baixo (Explore · ✦ · You): fundo de vidro ou sólido, ícone com palavras ou só ícone, flutuante ou de ponta a ponta. Premium começa em vidro, Playful em sólido. Não há separador atual: a barra abre lugares.</p>
+<figure><img src="prints/18_action_bar.jpg" alt="A barra nos quatro looks e as linhas Its look" loading="lazy"></figure>
+<dl><dt>Como ver no Lab</dt><dd>Barra de âmbito em Premium · Light; 1.3 › Main AR screen › Action bar › Fill › Solid.</dd>
+<dt>Onde no Editor</dt><dd>1.3 › Main AR screen › Action bar › «Its look» (uma célula por estilo e modo); 1.2 tem a referência.</dd>
+<dt>Estado</dt><dd>Feito.</dd></dl>
+</section>
+
+<section class="f" id="f19">
+<h2>19. Jogos antes dos percursos, para o Fun <span class="st new">NOVO</span></h2>
+<p>No Explore, o visitante Fun vê primeiro os jogos e os momentos, depois os percursos. O Expert vê os percursos primeiro.</p>
+<figure><img src="prints/19_games_order.jpg" alt="O Explore em Fun com os jogos antes dos percursos" loading="lazy"></figure>
+<dl><dt>Como ver no Lab</dt><dd>Barra de âmbito › Fun › Explore.</dd>
+<dt>Onde no Editor</dt><dd>1.3 › Explore menu › «Games before the tours» (For Fun · For everyone · Never).</dd>
+<dt>Estado</dt><dd>Feito.</dd></dl>
+</section>
+
+<section class="f" id="f20">
+<h2>20. As palavras do On tap no seu elemento <span class="st new">NOVO</span></h2>
+<p>As 14 palavras do toque num lugar (Story, Tour, Ask, My list, Then &amp; now…) têm agora a sua caixa Aa dentro de 1.3 › On tap. Na lista «⚠ empty», um clique numa delas abre esse sítio (antes abria o separador Detail Card). O mesmo vale para as palavras de Settings, do arranque e do consentimento.</p>
+<figure><img src="prints/20_ontap_words.jpg" alt="O toque num lugar e a caixa Aa de 14 palavras" loading="lazy"></figure>
+<dl><dt>Como ver no Lab</dt><dd>«⚠ 128 empty» › uma linha «Screens › On tap › …».</dd>
+<dt>Onde no Editor</dt><dd>1.3 › On tap › «Aa 14 words».</dd>
+<dt>Estado</dt><dd>Feito.</dd></dl>
+</section>
+
+<section class="f" id="perguntas">
+<h2>Perguntas para ti</h2>
+<div class="q"><h3>1. Que serviço recebe os relatórios de erros?</h3>
+<p>Quando a app falha, um serviço recebe o que aconteceu, para corrigirmos antes do piloto. (a) Sentry, plano grátis, dados na UE; (b) Firebase Crashlytics, dados na Google (EUA).</p>
+<p class="rec">Recomendado: (a) Sentry, com os dados na UE, atrás do mesmo sim das métricas.</p></div>
+<div class="q"><h3>2. Os ícones «rabiscados» do Playful</h3>
+<p>O Playful usaria o kit de desenhos infantis como ícones. Ainda não há nenhum desenhado. (a) No piloto, os dois estilos usam o mesmo conjunto de linhas; o conjunto Playful entra depois como uma célula de desenho «Icon set», quando houver cerca de 30 ícones; (b) desenhá-los já.</p>
+<p class="rec">Recomendado: (a). Não bloqueia nada e não custa nada agora.</p></div>
+<div class="q"><h3>3. O lugar do Mini player na parede</h3>
+<p>Quando o cartão fecha com um áudio a tocar, onde fica o mini leitor? (a) No mesmo lugar do Mini do guia, por cima da barra de ações: um só lugar para «o que está a tocar», o mais recente substitui o outro; (b) uma barra fina por baixo da pesquisa.</p>
+<p class="rec">Recomendado: (a). Construído com o leitor do cartão (M4).</p></div>
+<div class="q"><h3>4. As quatro linhas de 5.2 Media looks</h3>
+<p>As opções do leitor de vídeo, os looks da revelação na parede, o look do som do lugar e o look de cada tipo de media por defeito são looks de leitores e efeitos que o M3 (parede) e o M4 (cartão) constroem. (a) Passam para esses blocos; o M2 fica com os registos, as etiquetas, os packs e o alt text; (b) desenhá-las já no M2.</p>
+<p class="rec">Recomendado: (a). Cada look desenha-se com o seu leitor.</p></div>
+<div class="q"><h3>5. Um telemóvel sem RA abre em quê?</h3>
+<p>(a) Na parede plana, movida com o dedo, com tudo o resto igual; (b) no Explore, a lista, como sem câmara.</p>
+<p class="rec">Recomendado: (a), já é o valor por defeito. É o caminho de acessibilidade mais rico e reutiliza a vista plana do M1.</p></div>
+<div class="q"><h3>6. «Sounds» e «Sound of the place» em Settings</h3>
+<p>«Sounds» cala tudo menos o guia (a interface, as cenas e o som do lugar). «Sound of the place» cala só os ambientes de época. (a) Ficam os dois; (b) só «Sounds».</p>
+<p class="rec">Recomendado: (a). Quem quer silêncio de fundo mantém os sons dos jogos.</p></div>
+</section>
+
+<section class="f" id="lista">
+<h2>Lista para validar no Lab (cerca de 15 minutos)</h2>
+<ul class="check">
+<li>▸ Start the app › Start: o consentimento curto aparece por cima do «Olá!». Lê as quatro linhas. Carrega em <b>More</b>, depois Close e «No thanks»: aparece a oferta «Take the visit with you?». Carrega em Not now.</li>
+<li>Network: um clique (dados móveis), outro (lenta), outro (offline): aparece a faixa. OK: fica a marca «Offline». Toca na marca.</li>
+<li>Ainda offline: Guide › 7.5 › Answers from › live agent, e pergunta na parede: o Azu diz que está sem rede e responde. Mais um clique em Network: «Back online».</li>
+<li>App › 1.5 › Without a network e Packs and downloads: as linhas estão onde as procurarias?</li>
+<li>AR → No AR: a parede plana com a sua marca. Volta a AR.</li>
+<li>You › Settings › Sound and motion: lê a linha do Reduce motion. Settings › Downloads › Download com Network em dados móveis: «Waiting for Wi-Fi». Settings › Privacy: desliga e volta a ligar.</li>
+<li>App › 1.2 › Depth and motion › Motion level › (?): lê a ajuda do Calm.</li>
+<li>App › 1.4 › Cues › A right answer › Try. Detail Card › 4.1 › Sound.</li>
+<li>Barra de âmbito em PT, «⚠ empty», uma linha «Screens › On tap»: abre 1.3 › On tap com as palavras.</li>
+<li>Languages &amp; Terms › 8.1 › Ready for visitors › Go to.</li>
+<li>Fun › Explore: os jogos antes dos percursos. 1.3 › Action bar › Fill › Solid.</li>
+<li>Responde às 6 perguntas.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

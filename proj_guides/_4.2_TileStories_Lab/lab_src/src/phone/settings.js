@@ -72,11 +72,11 @@ function settingsPanel(){var langs=(D.wall.langs&&D.wall.langs.list||[]).filter(
    '<section class="vsec" data-varea="sound">'+settingsArea("sound","settings_a_sound","vsound")+
    /* round P10.8: the Sounds switch shows when the app's UI sounds are on, or the wall plays sounds of its own (settings.sounds: the sound walk) */
    (AS.sound!==false&&(D.card.fb.sound||pipe("settings.sounds",false))?settingsSwitch(TXT("settings_sounds"),"vsounds","vis","sounds",P.vis.sounds!==false):"")+
-   (AS.sound!==false&&D.card.fb.haptics?settingsSwitch(TXT("settings_vibration"),"vvibration","vis","vibration",P.vis.vibration!==false):"")+
-   grp(TXT("settings_reduce"),"vreduce","motion","prof",[["phone",phone],["reduced",TXT("reduce_on")]],pr.motion)+'</section>'+
+   (AS.sound!==false&&D.card.fb.haptics?settingsSwitch(TXT("settings_vibration"),"vvibration","vis","vibration",P.vis.vibration!==false):"")+pipe("settings.soundRows","")+
+   grp(TXT("settings_reduce"),"vreduce","motion","prof",[["phone",phone],["reduced",TXT("reduce_on")]],pr.motion)+'<small class="vsub vreduce-line">'+TXH("settings_reduce_line")+'</small>'+'</section>'+
    pipe("settingsSlot.guide","")+
    (AS.help!==false?'<section class="vsec" data-varea="help">'+settingsArea("info","settings_a_help","vhelp")+settingsLink("vwelcome","settings_welcome","settings_welcome_line","welcome")+
-     settingsLink("vprivacy","settings_privacy","settings_privacy_line","")+settingsLink("vabout","settings_about","settings_about_line","credits")+pipe("settingsSlot.help","")+'</section>':pipe("settingsSlot.help",""))+'</div>')}
+     settingsLink("vprivacy","settings_privacy","settings_privacy_line","privacy")+settingsLink("vabout","settings_about","settings_about_line","credits")+pipe("settingsSlot.help","")+'</section>':pipe("settingsSlot.help",""))+'</div>')}
 /* the visitor's own preferences and topics: P, never D (no Undo step); See the welcome again: the first pages again */
 ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest(".vset"))return;
   var pf=t.closest("[data-vpref]");if(pf){e.stopPropagation();var q=pf.dataset.vpref.split("|"),k=q[0];P.prefs[k]=SETTINGS_PREF_WORDS.indexOf(k)>=0?q[1]:q[1]==="true";emit("profileChanged","prefs");renderAll(true);return}

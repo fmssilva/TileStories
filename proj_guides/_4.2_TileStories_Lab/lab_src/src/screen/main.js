@@ -13,7 +13,12 @@
    Lab only: the preview bar's Phone · Scene switch (LAB.screen): Scene is W's Wall view, the wall without the app's chrome, every
    shape outlined. Unity: one UI Toolkit screen over the camera (UI/Screen/Main, new), NavBarView, MinimapView, SearchUIHost. */
 D.app.main={search:{at:"top",voice:"field",filter:true,suggest:true,finds:"all",recent:true,map:true,filters:"both"},minimap:{at:"lost",dots:true,city:"second"},near:"search",
-  buttons:{items:["explore","azu","you","",""]},hints:{tracking:true},zoom:{buttons:false}};
+  buttons:{items:["explore","azu","you","",""]},hints:{tracking:true},zoom:{buttons:false},noAR:"flat"};
+/* the action bar's look (M2, 2026-12-01; EDITOR_INDEX 1.2's "The action bar's look"): design cells (Style · Mode), each style's own value
+   what an empty cell shows; edited in place on 1.3 › Main AR screen › Action bar (a reference row on 1.2). No current tab: the bar opens a
+   place, it is not a tab bar. Unity: NavBarView's classes from the ThemeAsset's cells */
+var MAIN_BAR_LOOK={fill:{premium:"glass",playful:"solid"},labels:{premium:"both",playful:"both"},shape:{premium:"floating",playful:"floating"}};
+D.app.main.bar={};Object.keys(MAIN_BAR_LOOK).forEach(function(k){var p="D.app.main.bar."+k;scopeDeclare(p,"design",MAIN_BAR_LOOK[k]);D.app.main.bar[k]=scopeFull(p,function(c){return MAIN_BAR_LOOK[k][c.style]})});
 /* the action bar's catalogue: what each button is and where it goes (Unity: one ScriptableObject row each); the default bar is W's
    Explore · ✦ · You (call 55 a): Settings lives inside You */
 var MAIN_BAR={explore:{icon:"list",word:"explore_open",go:function(){goScreen("explore");renderPhone(false)}},
@@ -48,10 +53,10 @@ function mainSearch(){var Sr=D.app.main.search;if(Sr.at==="off")return"";var ph1
     pipe("main.searchTools",""),TXT("main_search_ph"))+'</div>'}
 /* the mini-map: one element with the route's wall strip (round P10.2, Q8 a): world/wall-strip.js draws both forms */
 function mainMinimap(){return wstMapHtml()}
-function mainHint(){if(!D.app.main.hints.tracking||!camAway())return"";return'<div class="mn-hint">'+compHtml("panel",{kind:"glass",lead:uiIcon("scan"),title:TXT("main_hint"),body:esc(TXT("main_hint_line")),hook:"mn-hintp"})+'</div>'}
+function mainHint(){if(!arOn())return'<div class="mn-flat" role="status">'+uiIcon("grid")+'<span>'+TXH("main_flat")+'</span></div>';if(!D.app.main.hints.tracking||!camAway())return"";return'<div class="mn-hint">'+compHtml("panel",{kind:"glass",lead:uiIcon("scan"),title:TXT("main_hint"),body:esc(TXT("main_hint_line")),hook:"mn-hintp"})+'</div>'}
 function mainZoom(){if(!D.app.main.zoom.buttons)return"";return'<div class="mn-zoom">'+compHtml("iconButton",{icon:"add",aria:TXT("main_zoom_in"),attrs:' data-main="zin"'})+compHtml("iconButton",{icon:"minus",aria:TXT("main_zoom_out"),attrs:' data-main="zout"'})+'</div>'}
 function mainBar(){var its=mainBarItems();if(its.length<2)return"";
-  return'<div class="mn-bar">'+compHtml("navBar",{fill:"glass",indicator:"none",iconColour:"neutral",labels:"both",items:its.map(function(k){return{id:k,label:TXT(MAIN_BAR[k].word),icon:k==="azu"?"":uiIcon(MAIN_BAR[k].icon),colour:"ink"}})})+'</div>'}
+  return'<div class="mn-bar">'+compHtml("navBar",{fill:pv("D.app.main.bar.fill"),indicator:"none",iconColour:"neutral",labels:pv("D.app.main.bar.labels"),shape:pv("D.app.main.bar.shape"),items:its.map(function(k){return{id:k,label:TXT(MAIN_BAR[k].word),icon:k==="azu"?"":uiIcon(MAIN_BAR[k].icon),colour:"ink"}})})+'</div>'}
 /* the chrome, laid over the wall (one layer, .mainc; Pointing draws its pointers in it) */
 function mainChrome(){return'<div class="mainc" data-items="'+mainBarItems().length+'"><div class="mn-top">'+mainSearch()+'</div>'+mainHint()+mainMinimap()+mainZoom()+pointersHtml()+mainBar()+'</div>'}
 function mainPaint(){var o=ph.querySelector(".mainc");if(o)o.remove();ph.classList.toggle("mainbar",mainBarHasGuide());ph.classList.toggle("on-scene",LAB.screen==="scene"&&ui.view==="main");

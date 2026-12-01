@@ -30,7 +30,7 @@ on("cardRuns.runs",function(runs){return runs.map(function(r){return{sec:r.sec,b
 function fbHost(u){var m=/^https?:\/\/([^\/?#]+)/.exec(u||"");return m?m[1].replace(/^www\./,""):""}
 on("cardScreen.html",function(h){if(typeof inDemoCard!=="undefined"&&inDemoCard)return h;var f=fbFootHtml();if(!f)return h;var i=h.lastIndexOf('<div style="height:60px"></div>');return i<0?h+f:h.slice(0,i)+f+h.slice(i)});
 /* a link opened: the browser (Unity: Application.OpenURL); the Lab's scenes record it instead (dry) */
-function fbOpenLink(i){var p=fbPlaceNow(),l=p&&(p.learnMore||[])[+i];if(!l)return"";ui.fbx.opened.push(l.url);fbLog("open","learn_more",l.kind);if(!ui.fbx.dry){try{window.open(l.url,"_blank","noopener")}catch(e){}}return l.url}
+function fbOpenLink(i){var p=fbPlaceNow(),l=p&&(p.learnMore||[])[+i];if(!l)return"";if(netNow()==="offline"){ui.fbx.waitLink=l.url;netSay(TXT("net_link_wait"));return""}ui.fbx.opened.push(l.url);fbLog("open","learn_more",l.kind);if(!ui.fbx.dry){try{window.open(l.url,"_blank","noopener")}catch(e){}}return l.url}
 
 /* ----- Suggest a correction: pick the part, then the form ----- */
 function fbPickStart(){ui.fbx.pick=true;ph.classList.add("fb-picking");fbPickDraw();feedback("tap")}

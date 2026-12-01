@@ -53,7 +53,7 @@ function swSections(){return wallSections().map(function(s){return{id:s.id,x0:s.
 function swFadeU(secs){var w=rtWall(),f=SOUND_WALK.fade_m/Math.max(0.1,w.lengthM)*D.wall.plane.w,n=Math.min.apply(null,(secs||[]).map(function(s){return s.x1-s.x0}).concat([D.wall.plane.w]));return Math.min(f,n*SOUND_WALK.fade_max)}
 /* why the walk is silent now ("" when it plays) */
 function swSilent(){if(LAB.wall!=="lisbon"||ui.view!=="main")return"not on the wall";var a=visitorAlongWall();if(a==null)return"no camera: the rest view";
-  var w=wsSndSilent();if(w)return w;if(G.scene&&(G.scene.phase==="play"||G.scene.phase==="lines"))return"a scene or a moment plays";
+  var w=wsSndSilent();if(w)return w;if(P.vis.ambience===false)return"the visitor's Sound of the place is Off (Settings › Sound and motion)";if(G.scene&&(G.scene.phase==="play"||G.scene.phase==="lines"))return"a scene or a moment plays";
   var zn=typeof zoomNow==="function"?zoomNow():null;if(zn&&zn.stop.life!=="on")return"the zoom's quiet (the quake's silence)";return""}
 /* every tick: the shares where the visitor stands, each section's source and its gain (ducked under Azu, low at Calm), the caption */
 function swTick(){var why=swSilent(),secs=swSections(),a=visitorAlongWall(),x=a==null?null:a*D.wall.plane.w,W=x==null?{}:walkWeights(secs,x,swFadeU(secs)),

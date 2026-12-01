@@ -1,0 +1,72 @@
+/* The packs on the phone and the downloads (M2, 2026-12-01: designed to 80 %; the records' pack tier is Library › 5.1's, the pack meter
+   5.5's, media/library.js). Three tiers: Essential comes with the app (the wall, the cards' first pictures, the recorded voice of the
+   first tours), Full is the visit pack offered before the visit (every picture, 3D and sound of the wall), Showcase streams.
+   - The budgets and the Wi-Fi rule (App › 1.5 Policy › Packs and downloads, D.app.packs): Essential's and Full's budgets in MB (5.5's meter
+     warns past one, never blocks); the visit pack downloads On Wi-Fi only (the default) or On any network, asking first; Showcase streams
+     on Wi-Fi only or on any network.
+   - What is offered before the visit (Library › 5.5, D.app.packs.offer): once, after the consent (the first step over Hello), on Wi-Fi, a
+     slim banner "Take the visit with you?" with Download and Not now; never a second modal. Never: no offer (Settings › Downloads has it).
+   - Settings › Downloads (the visitor's): the visit pack's size and state (Download, Waiting for Wi-Fi, Downloading, On your phone, Remove),
+     shown while App › 1.3 › Settings and You › Downloads in Settings is Yes; Sound and motion › Sound of the place (P.vis.ambience: the
+     sound walk's beds, world/sound-walk.js, silent when Off).
+   State: D.app.packs (the author's), P.packs (the visitor's: full none / waiting / loading / done, offered), the network from
+   services/network.js. Unity PROPOSED: Addressables' groups by tier (Essential local, Full remote downloaded with
+   Addressables.DownloadDependenciesAsync, Showcase remote streamed), PackBudgetRule and WifiRule (plain C#), DownloadsView in Settings. */
+COMP["pol:packs"]=["Policy","Packs and downloads"];COMP["ml:offer"]=["Packs","Offered before the visit"];
+D.app.packs={essential:60,full:250,wifi:"wifi",stream:"wifi",offer:"wifi"};
+P.packs={full:"none",offered:false};
+/* the Lab's download: a stand-in that takes a moment on a live network (Unity: Addressables' progress) */
+var PACK_LAB_MS=1200;
+// The visit pack's size (the Full tier's records) and Essential's
+function packSize(t){var p=mediaPacks()[t];return p?p.size:0}
+// May the visit pack download now? (the Wi-Fi rule: on Wi-Fi only, or any live network)
+function packMayLoad(){return D.app.packs.wifi==="any"?netLive():netWifi()}
+// Ask for the visit pack: downloads now, or waits for the network the rule asks for
+function packLoad(){if(P.packs.full==="done"||P.packs.full==="loading")return P.packs.full;if(!packMayLoad()){P.packs.full="waiting";packPaint();return"waiting"}
+  P.packs.full="loading";packPaint();clearTimeout(ui.packT);ui.packT=setTimeout(function(){if(P.packs.full!=="loading")return;P.packs.full=packMayLoad()?"done":"waiting";packPaint();emit("pack.done",P.packs.full)},PACK_LAB_MS);return"loading"}
+function packRemove(){P.packs.full="none";packPaint()}
+/* a waiting download starts when the network allows it */
+on("net.changed",function(){if(P.packs.full==="waiting"&&packMayLoad())packLoad();else if(P.packs.full==="loading"&&!packMayLoad()){P.packs.full="waiting";packPaint()}});
+// Over budget: [tier, size, budget] for each tier past its budget (5.5's meter warns)
+function packOver(){var out=[];[["essential",D.app.packs.essential],["full",D.app.packs.full]].forEach(function(x){var s=packSize(x[0]),b=+x[1]*1024*1024;if(b&&s>b)out.push([x[0],s,b])});return out}
+// The visit pack's state in the visitor's words
+function packState(){return TXT({none:"pack_get",waiting:"pack_waiting",loading:"pack_loading",done:"pack_done"}[P.packs.full]||"pack_get")}
+
+/* ----- the offer: once, after the consent, on the network the rule allows; a banner, never a second modal ----- */
+function packOfferDue(){return D.app.packs.offer!=="never"&&!P.packs.offered&&P.packs.full==="none"&&netWifi()&&!ui.fbx.consent}
+function packOfferShow(){if(!packOfferDue())return false;P.packs.offered=true;ui.packOffer=true;packOfferPaint();return true}
+function packOfferPaint(){ph.querySelectorAll(".pk-offer").forEach(function(x){x.remove()});if(!ui.packOffer)return;var w=document.createElement("div");w.className="pk-offer";
+  w.innerHTML=compHtml("message",{form:"banner",icon:"cloud",stack:true,text:TXT("pack_offer_title"),sub:fmt(TXT("pack_offer_line"),mediaMB(packSize("full"))),
+    actions:[{label:TXT("pack_offer_yes"),attrs:' data-pk="load"'},{label:TXT("pack_offer_no"),attrs:' data-pk="later"'}]});ph.appendChild(w)}
+on("fb.consent",function(){setTimeout(packOfferShow,0)});
+on("start.done",function(){if(!fbMetricsOn())setTimeout(packOfferShow,0)});
+ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-pk]");if(!t)return;e.preventDefault();e.stopPropagation();var k=t.dataset.pk;
+  if(k==="load"){ui.packOffer=false;packOfferPaint();packLoad()}else if(k==="later"){ui.packOffer=false;packOfferPaint()}else if(k==="remove")packRemove();else if(k==="get")packLoad()},true);
+// Repaint what shows the pack (Settings' Downloads row, the offer)
+function packPaint(){var r=ph.querySelector(".vdown");if(r)r.outerHTML=packRowHtml();packOfferPaint()}
+
+/* ----- Settings › Downloads (its own area, before Help and about) and Sound and motion › Sound of the place ----- */
+function packRowHtml(){var st=P.packs.full,act=st==="done"?{label:TXT("pack_remove"),kind:"soft",attrs:' data-pk="remove"'}:st==="none"?{label:TXT("pack_get_btn"),kind:"tonal",attrs:' data-pk="get"'}:null;
+  return'<div class="vgrp vdown" data-pkstate="'+st+'"><span><b>'+TXH("pack_visit")+' · '+esc(mediaMB(packSize("full")))+'</b><small>'+esc(packState())+'</small></span>'+(act?compHtml("button",Object.assign({size:"s"},act)):"")+'</div>'}
+on("settingsSlot.guide",function(h){return(D.app.settings.downloads!==false?'<section class="vsec" data-varea="downloads">'+settingsArea("cloud","settings_a_downloads","vdownloads")+packRowHtml()+'<small class="vsub">'+TXH("pack_line")+'</small></section>':"")+h});
+/* Sound of the place: the visitor's switch, shown while the wall has sounds of the place and App › 1.3 offers it */
+P.vis.ambience=true;
+on("settings.soundRows",function(h){return h+(D.app.settings.ambience!==false&&typeof swSections==="function"&&swSections().some(function(s){return!!s.snd.clip})?settingsSwitch(TXT("settings_ambience"),"vambience","vis","ambience",P.vis.ambience!==false):"")});
+
+/* ----- the Editor: App › 1.5 › Packs and downloads; Library › 5.5 › Offered before the visit ----- */
+edPart("pol:packs",function(){var K="D.app.packs";return fo("pol:packs",'Packs and downloads <span class="sub">· each tier\'s budget, the Wi-Fi rule</span>',null,function(){var ov=packOver();
+  return note("Essential comes with the app, Full is the visit pack (offered before the visit, Library › 5.5), Showcase streams. Each record's tier is its own (Library › 5.1); the sizes are 5.5's meter.")+
+    row("Essential's budget (MB)",pslider(K+".essential",20,200,10),"What the app installs with. Now "+mediaMB(packSize("essential"))+". Past it: a warning on 5.5's meter, never a block.")+
+    row("The visit pack's budget (MB)",pslider(K+".full",50,800,25),"The Full pack a visitor downloads. Now "+mediaMB(packSize("full"))+".")+
+    (ov.length?note("Over budget: "+ov.map(function(o){return mediaWord(MEDIA_TIERS,o[0])+" "+mediaMB(o[1])+" of "+mediaMB(o[2])}).join(" · "),"warn"):"")+
+    row("The visit pack downloads",pseg(K+".wifi",["wifi","any"],["On Wi-Fi only","On any network"]),"On Wi-Fi only (the default): on mobile data it waits for Wi-Fi (Settings › Downloads says so). On any network: it downloads on mobile data too, after the visitor's own tap.")+
+    row("Showcase streams",pseg(K+".stream",["wifi","any"],["On Wi-Fi only","On any network"]),"A Showcase record (a large 3D or video) plays from the network. On Wi-Fi only: on mobile data or offline it shows its still.",true)},2)});
+edPart("ml:offer",function(){var K="D.app.packs";return fo("ml:offer",'Offered before the visit <span class="sub">· the visit pack, once, on Wi-Fi</span>',null,function(){
+  return row("Offer the visit pack",pseg(K+".offer",["wifi","never"],["On Wi-Fi, once","Never"]),"Once, after the consent (the first step over Hello), when the phone is on Wi-Fi and the pack is not on it: a slim banner, Take the visit with you?, with its size, Download and Not now. Never a second modal. Never: no offer; Settings › Downloads still has it.")+
+    rowRo("What it holds",mediaMB(packSize("full"))+" · the Full tier's records","Every picture, 3D and sound the visit uses beyond Essential (each record's tier: Library › 5.1).")+
+    edRefRow("The budgets and the Wi-Fi rule",null,"1.5","pol:packs")+ownbar("ml:offer")+ownPanels("ml:offer")},2)});
+/* each row's demo: the offer on the first pages; Settings › Downloads */
+rowDemos(function(key){
+  if(key==="D.app.packs.offer"||/^tx:pack_offer/.test(key))return{wait:200,act:function(){P.packs={full:"none",offered:false};ui.fbx.consent=false;LAB.phone.net=null;goScreen("main",{stop:"closed"});renderPhone(false);packOfferShow()},ring:".pk-offer"};
+  if(/^D\.app\.packs\./.test(key)||/^tx:pack_/.test(key))return{wait:0,act:function(){setOverlay("settings",true);renderPhone(true);var v=ph.querySelector(".vset"),g=v&&v.querySelector(".vdown");if(v&&g)v.scrollTop=Math.max(0,g.offsetTop-80)},ring:".vdown|.vset"}});
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.packs\\.(essential|full|wifi|stream|offer)$|"));

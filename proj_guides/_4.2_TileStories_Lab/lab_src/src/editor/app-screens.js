@@ -29,7 +29,7 @@ edPart("ap:album",function(){var A="D.app.album";return fo("ap:album",'Album <sp
     rowRo("Route stamps",D.wall.routes.map(function(r){return fmt(TXT("stamp_route"),L(r.name))}).join(" · "),"A route walked to its end gives its stamp (Experiences › 6.1, automatic: one a route). Expert sees the stamps as a plain count in You, no stickers.")+
     refRow("Medals",fmtNum((D.wall.medals||[]).length)+" medals, and a medal for each of the album's sets",'data-gonode="6.2|game:medals"',"Edit in Experiences › Games › Medals","The medals are the wall's (round P10.7f): each one rule, a facet, a value and a count, edited in place in Experiences › 6.2 › Medals; the album shows them on its first panel.")+ownbar("ap:album")+ownPanels("ap:album")},2)});
 /* Show Start and the sticker change what happens (at a launch, at a find), not a drawing: behaviour for the self-test; their demos show them */
-BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.start\\.on$|D\\.app\\.album\\.sticker$|"));
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.start\\.on$|D\\.app\\.album\\.sticker$|D\\.app\\.onboarding\\.(layout|askTogether)$|D\\.app\\.depth\\.extra(Levels|Imp)$|"));
 /* each row's demo: the screen it changes */
 function asDemoWall(){if(LAB.wall!=="lisbon")setWall("lisbon");if(ui.tap)tapClose()}
 rowDemos(function(key){

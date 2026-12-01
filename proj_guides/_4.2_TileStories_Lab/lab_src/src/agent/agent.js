@@ -17,7 +17,7 @@ function agModel(p){return p==="gemini"?D.agent.gemModel:p==="anthropic"?D.agent
 function agProvName(p){return{claude:"Claude · the published Lab",gemini:"Gemini · this computer's key",anthropic:"Claude API · this computer's key",mock:"Test double"}[p]||"Offline search"}
 function applyProvider(){var p=agProvider();AG.fn=p?agentSample(p):null;sampleFn=AG.fn||(D.agent.provider==="offline"?null:AG.claude)}
 /* the live agent runs when the adapter is the page's model (a test's own stand-in keeps the earlier layers' paths) */
-function agLive(){if(sampleFn&&sampleFn===AG.claude&&AG.fn)sampleFn=AG.fn;return D.guide.ask==="ai"&&!!sampleFn&&sampleFn===AG.fn}
+function agLive(){if(sampleFn&&sampleFn===AG.claude&&AG.fn)sampleFn=AG.fn;return D.guide.ask==="ai"&&!!sampleFn&&sampleFn===AG.fn&&netLive()}
 (window.claude&&window.claude.use?window.claude.use("sample"):Promise.resolve(null)).then(function(s){AG.claude=s;applyProvider();renderEditorLater()}).catch(function(){});
 /* this computer's keys: keys_local.py writes keys.local.js beside the page (git ignores it; the published Lab has none). The headless checks skip it unless asked (#probe-live) */
 if(labLocal()&&(location.hash.indexOf("#probe")!==0||location.hash.indexOf("live")>0)){var ks=document.createElement("script");ks.src="keys.local.js";ks.onload=function(){applyProvider();renderEditorLater()};ks.onerror=function(){};document.head.appendChild(ks)}

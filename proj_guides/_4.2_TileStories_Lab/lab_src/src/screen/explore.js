@@ -12,8 +12,17 @@
    the preview bar's Camera / No camera switch (LAB.noCamera, Lab-only) stands in for a phone without it. Without the camera the
    wall is never drawn, the card opens at Full and closing it goes back to Explore (screen/router.js's sheetTo). */
 LAB.noCamera=false;
-D.app.explore={places:true,tours:true,search:true};
-function cameraOn(){return!LAB.noCamera}
+D.app.explore={places:true,tours:true,search:true,gamesFirst:"fun"};
+/* Games before tours (M2, 2026-12-01; the index's "Games · the order by audience"): for these audiences the games and moments come before
+   the tours (Fun: play first); a rule on the order, never a cell. Unity: ExploreOrderRule (plain C#) */
+function exploreGamesFirst(){var g=D.app.explore.gamesFirst;return g==="all"||g===audienceNow()}
+function cameraOn(){return!LAB.noCamera&&!(LAB.noAR&&D.app.main.noAR==="explore")}
+/* a phone without AR (the developer's idea, 2026-12-01: the no-network design serves phones without AR support too, an accessibility
+   path): the wall is its flat tiled copy, panned and zoomed by a finger, with every marker, card, tour and story (all on the phone, as
+   offline); App › 1.3 › Main AR screen › A phone without AR: The flat wall (the default) or Explore (as with no camera). LAB.noAR is the
+   preview bar's No AR stand-in (Unity: ARSession.state Unsupported, the M1 Panorama Dev Wall's flat view as the visitor's wall) */
+LAB.noAR=false;
+function arOn(){return cameraOn()&&!LAB.noAR}
 /* the wall's picture is shown: the camera, or without it the rest view of a tour on the wall (round P9.0, call 106 a: world/world-tour.js
    answers wall.picture; the wall's photo at the place's pose stands in for the live camera) */
 function wallPictureOn(){return cameraOn()||firstAnswer("wall.picture")===true}
@@ -41,12 +50,15 @@ function exploreScreen(){var ps=poiList(),B=parseFloat(themeVar("--ts-thumb-size
   return'<div class="xp'+(E.search&&findTyping("explore")&&ui.find.open?" xp--finding":"")+'"><div class="xp-h"><div><b class="'+compCls("type",["display"])+'">'+TXH("explore_title")+'</b><small class="'+compCls("type",["caption"])+'">'+TXH("explore_line")+'</small></div>'+
    (cameraOn()?compHtml("iconButton",{icon:"close",aria:TXT("explore_wall"),attrs:' data-xpwall="1" title="'+TXH("explore_wall")+'"'}):"")+'</div>'+
    (E.search?findFieldHtml("explore",TXT("explore_search"),findFieldTools("explore")):"")+(lis&&E.places?'<div class="xp-chips">'+findChipsHtml("explore")+'</div>':"")+
-   '<div class="xp-list">'+mine+places+pipe("explore.afterPlaces","")+tours+pipe("explore.secs","")+'</div></div>'}
+   '<div class="xp-list">'+mine+places+pipe("explore.afterPlaces","")+(exploreGamesFirst()?pipe("explore.secs","")+tours:tours+pipe("explore.secs",""))+'</div></div>'}
 screenDef("explore",{name:"Explore",draw:exploreScreen});
 /* the wall's way in is the action bar's Explore (screen/main.js) */
 on("renderPhone.after",function(){ph.classList.toggle("on-explore",ui.view==="explore")});
 /* the preview bar's Camera / No camera: without the camera Explore is home; with it, the wall */
 on("ptool.html",function(h){return h+'<button type="button" data-pt="camera" aria-pressed="'+LAB.noCamera+'" title="'+TXH("pbar_tip_camera")+'">'+TXH(LAB.noCamera?"pbar_nocamera":"pbar_camera")+'</button>'});
+on("ptool.html",function(h){return h+'<button type="button" data-pt="noar" aria-pressed="'+LAB.noAR+'" title="'+TXH("pbar_tip_noar")+'">'+TXH(LAB.noAR?"pbar_noar":"pbar_ar")+'</button>'});
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest('[data-pt="noar"]');if(!t)return;e.stopPropagation();e.preventDefault();
+  if(G.on)stopTour();LAB.noAR=!LAB.noAR;closeOverlays();goScreen(cameraOn()?"main":"explore",{stop:"closed",reset:true});renderPhone(false)},true);
 function cameraSet(on){if(G.on)stopTour();LAB.noCamera=!on;closeOverlays();goScreen(on?"main":"explore",{stop:"closed",reset:true});renderPhone(false)}
 document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;
   if(t.closest('[data-pt="camera"]')){e.stopPropagation();e.preventDefault();cameraSet(LAB.noCamera);return}

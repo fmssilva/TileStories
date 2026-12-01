@@ -94,7 +94,7 @@ const fs = require('fs'), path = require('path');
   const at = li.findIndex(x => /Story page › row \d+ › .*Text/.test(x) && /PT · Expert$/.test(x));
   ok('[empty] the list names it (the Story page\'s row, its field, PT · Expert: a content word\'s cell)', at >= 0, li.slice(0, 4));
   const raw = await R('JSON.stringify([].map.call(document.querySelectorAll("#pbar .pempties__f"),function(r){return r.textContent}).filter(function(t){return/^[a-z0-9]+:[a-z0-9]/i.test(t)}))').then(JSON.parse);
-  const tapName = await R('ownerName("n:ontap")+" | "+ownerName("pl:links")+" | "+ownerName("wall:spots")');
+  const tapName = await R('ownerName("tap:looks")+" | "+ownerName("pl:links")+" | "+ownerName("wall:spots")');
   ok('[empty] every row of the list names its place by names, never an owner\'s id (On tap\'s Take me there: Screens › On tap › …; fix G)', raw.length === 0 && /^Screens › On tap \| Places › /.test(tapName) && !/pl:links|wall:spots/.test(tapName), { raw: raw.slice(0, 4), tapName });
   if (at >= 0) { await R('ui.tab="app";renderEditor();""'); await tap('#pbar .pempties__row >> nth=' + at); }
   const back = await R('JSON.stringify({tab:ui.tab,box:!!ed.querySelector(\'[data-field="r2.c|text|pt"]\'),lang:scopeBarAt().lang})').then(JSON.parse);

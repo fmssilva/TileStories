@@ -4,8 +4,12 @@
      developer applies a correction by hand in the POI Editor), the metrics to Unity Analytics (its dashboards) and, in study mode, a raw
      copy of the events to a Google Sheet through a small Apps Script (one row a visitor, CSV for the thesis). In the Lab nothing leaves
      the page: every send lands in the outbox (LAB.outbox), shown in 1.7's live log, exportable as JSON and as the sheet's CSV.
-   - Consent (GDPR): before any metric, once a visit, after Start: Yes (an anonymous id, never the phone's) or No thanks; nothing is
+   - Consent (GDPR): before any metric, once a visit, after Start, the first step over Hello (the developer, 2026-12-01: it stays there,
+     simple and easy to read): a few short lines (one yes covers the metrics and the crash reports; nothing typed or said, no photo; Ask's
+     questions go to an AI service; everything works either way), Yes (an anonymous id, never the phone's) or No thanks, and More: the
+     privacy sheet with the details and the yes as a switch, changed at any time (also Settings › Help and about › Privacy). Nothing is
      measured before Yes, nothing after No. A correction the visitor sends needs no consent (the visitor writes and sends it).
+   - Offline (services/network.js): a send with no network waits in the outbox (state waiting) and goes when the network is back.
    - The metrics: one event schema (fbEvent): a place's card opened, a route or a scene played and ended (its time), a keepsake made, the
      opinion's answers, a page error. Only ids, never the words typed.
    - A/B experiments (study mode only): the author marks which of the framework's own options are compared (how places show: Markers or
@@ -29,7 +33,9 @@ function fbStudyOn(){return fbIs("study")}
 function fbMetricsOn(){return fbIs("metrics")}
 
 /* ----- the outbox: the Lab's stand-in for the network (Unity: Web3Forms, Unity Analytics, the Apps Script sheet) ----- */
-function fbSend(kind,to,body){var r={n:LAB.outbox.length+1,kind:kind,to:to,at:new Date().toISOString(),body:body};LAB.outbox.push(r);emit("fb.sent",r);fbLogPaint();return r}
+function fbSend(kind,to,body){var r={n:LAB.outbox.length+1,kind:kind,to:to,at:new Date().toISOString(),body:body,state:netLive()?"sent":"waiting"};LAB.outbox.push(r);if(r.state==="sent")emit("fb.sent",r);fbLogPaint();return r}
+/* the network is back (services/network.js): what waited goes, oldest first; the count for "Back online" */
+on("net.back",function(){var w=LAB.outbox.filter(function(r){return r.state==="waiting"});w.forEach(function(r){r.state="sent";r.sentAt=new Date().toISOString();emit("fb.sent",r)});fbLogPaint();return w.length});
 function fbOutboxJson(){return JSON.stringify(LAB.outbox,null,2)}
 /* the study sheet: one row a visitor from the events sent */
 function fbSheetCsv(){var by={};LAB.outbox.filter(function(r){return r.kind==="event"}).forEach(function(r){(by[r.body.id]=by[r.body.id]||[]).push(r.body)});return fbCsv(Object.keys(by).map(function(id){return fbSheetRow(by[id])}))}
@@ -38,10 +44,26 @@ function fbSheetCsv(){var by={};LAB.outbox.filter(function(r){return r.kind==="e
 function fbConsentDue(){return fbMetricsOn()&&P.fb.consent==null}
 on("start.done",function(){if(fbConsentDue())fbConsentShow()});
 function fbConsentShow(){ui.fbx.consent=true;fbConsentDraw()}
+/* the consent's lines: a few short ones a visitor reads (the study's first in study mode); the details are the privacy sheet's */
+function fbConsentLines(){return(fbStudyOn()?["fb_consent_study_l0"]:[]).concat(["fb_consent_l1","fb_consent_l2","fb_consent_l3","fb_consent_l4"]).map(function(k){return TXT(k)})}
 function fbConsentDraw(){var el=ph.querySelector(".fb-consent");if(!ui.fbx.consent){if(el)el.remove();return}if(el)el.remove();var w=document.createElement("div");
   w.innerHTML=compHtml("panel",{kind:"solid",hook:"fb-consent",attrs:' role="dialog" aria-label="'+TXH("fb_consent_title")+'"',eyebrow:TXT("fb_consent_eye"),title:TXT("fb_consent_title"),
-    body:TXT(fbStudyOn()?"fb_consent_study":"fb_consent_line"),html:'<div class="fb-acts">'+compHtml("button",{label:TXT("fb_consent_yes"),kind:"main",size:"s",attrs:' data-fbconsent="yes"'})+
-      compHtml("button",{label:TXT("fb_consent_no"),kind:"soft",size:"s",attrs:' data-fbconsent="no"'})+'</div>'});ph.appendChild(w.firstChild)}
+    html:'<ul class="fb-consent__lines">'+fbConsentLines().map(function(t){return'<li>'+esc(t)+'</li>'}).join("")+'</ul>'+
+      '<div class="fb-acts">'+compHtml("button",{label:TXT("fb_consent_yes"),kind:"main",size:"s",attrs:' data-fbconsent="yes"'})+
+      compHtml("button",{label:TXT("fb_consent_no"),kind:"soft",size:"s",attrs:' data-fbconsent="no"'})+'</div>'+
+      compHtml("button",{label:TXT("fb_consent_more"),kind:"text",size:"s",attrs:' data-fbprivacy="open"'})});ph.appendChild(w.firstChild)}
+/* the privacy sheet (the consent's More, Settings › Help and about › Privacy): the details, where things go, the camera's line and the
+   yes as a switch (the visitor changes their answer at any time: Off stops the counting, On starts it with a new anonymous session) */
+function fbPrivacyDraw(){var el=ph.querySelector(".fb-privacy");if(el)el.remove();if(!ui.fbx.privacy)return;var w=document.createElement("div"),on=P.fb.consent==="yes";
+  w.innerHTML=compHtml("panel",{kind:"solid",hook:"fb-privacy",attrs:' role="dialog" aria-label="'+TXH("fb_privacy_title")+'"',title:TXT("fb_privacy_title"),
+    html:'<p class="fb-privacy__p">'+TXH(fbStudyOn()?"fb_consent_study":"fb_consent_line")+'</p><p class="fb-privacy__p">'+TXH("fb_privacy_where")+'</p><p class="fb-privacy__p">'+TXH("settings_privacy_line")+'.</p>'+
+      (fbMetricsOn()?'<div class="vgrp vswitch fb-privacy__yes"><span>'+TXH("fb_privacy_count")+'</span>'+compHtml("switch",{on:on,label:TXT("fb_privacy_count"),attrs:' data-fbprivacy="'+(on?"no":"yes")+'"'})+'</div>':"")+
+      '<div class="fb-acts">'+compHtml("button",{label:TXT("fb_privacy_close"),kind:"tonal",size:"s",attrs:' data-fbprivacy="close"'})+'</div>'});ph.appendChild(w.firstChild)}
+function fbPrivacyOpen(on){ui.fbx.privacy=!!on;fbPrivacyDraw()}
+on("settings.help",function(k){if(k==="privacy")fbPrivacyOpen(true)});
+ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-fbprivacy]");if(!t)return;e.preventDefault();e.stopPropagation();var k=t.dataset.fbprivacy;
+  if(k==="open")fbPrivacyOpen(true);else if(k==="close")fbPrivacyOpen(false);
+  else{var was=P.fb.consent;if(k==="yes"&&was!=="yes"){fbConsent("yes")}else if(k==="no"){P.fb.consent="no";emit("fb.consent","no")}fbPrivacyDraw()}},true);
 /* the answer: Yes starts the visit's anonymous id, its session and its variants; No keeps everything off for the visit */
 function fbConsent(v){P.fb.consent=v;ui.fbx.consent=false;fbConsentDraw();if(v==="yes")fbStart();emit("fb.consent",v)}
 function fbStart(){P.fb.id=P.fb.id||fbAnonId();P.fb.session="s-"+Date.now().toString(36);P.fb.variant={};
@@ -68,7 +90,7 @@ window.addEventListener("error",function(e){fbLog("error","app",String(e&&e.mess
 
 /* ----- the Editor: App › 1.7 Feedback (in place) ----- */
 function fbLogHtml(){var L0=LAB.outbox.slice(-8).reverse();return'<div class="fb-log" data-fblog="1">'+(L0.length?L0.map(function(r){var b=r.body||{};
-    return'<div class="fb-log__r"><b>'+esc(r.n+" · "+r.kind)+'</b> <span>'+esc(r.to)+'</span><code>'+esc(r.kind==="event"?b.ev+" · "+(b.feature||"")+" · "+(b.what||"")+(b.variant?" · "+JSON.stringify(b.variant):""):b.subject||JSON.stringify(b).slice(0,90))+'</code></div>'}).join(""):'<i>Nothing sent yet.</i>')+'</div>'}
+    return'<div class="fb-log__r'+(r.state==="waiting"?" is-waiting":"")+'"><b>'+esc(r.n+" · "+r.kind)+(r.state==="waiting"?" · waiting for the network":"")+'</b> <span>'+esc(r.to)+'</span><code>'+esc(r.kind==="event"?b.ev+" · "+(b.feature||"")+" · "+(b.what||"")+(b.variant?" · "+JSON.stringify(b.variant):""):b.subject||JSON.stringify(b).slice(0,90))+'</code></div>'}).join(""):'<i>Nothing sent yet.</i>')+'</div>'}
 function fbLogPaint(){var el=ed&&ed.querySelector("[data-fblog]");if(el)el.outerHTML=fbLogHtml()}
 edPart("ap:feedback",function(){var C="D.app.feedback",F=fbCfg();return fo("ap:feedback",'Feedback <span class="sub">· corrections and additions, the visit\'s opinion, study mode, consent and metrics</span>',null,function(){
   return note("What the visitor tells the museum and what the app measures. A correction is read by a person and applied by hand in the POI Editor. Metrics only after the visitor's Yes, with an anonymous id. Unity: Web3Forms (messages), Unity Analytics (dashboards), a Google Sheet by Apps Script (study mode's raw events, one row a visitor). The Lab sends nothing: everything lands in the outbox below.")+
@@ -82,7 +104,8 @@ edPart("ap:feedback",function(){var C="D.app.feedback",F=fbCfg();return fo("ap:f
       return fo("fbx:"+x.id,esc(K.name)+' <span class="sub">· an experiment · '+esc(K.names.join(" vs "))+" · "+(on?"On":"Off")+'</span>',null,function(){
         return row("Compared",pseg(C+".experiments."+i+".on",["false","true"],["Off","On"]),"In study mode each visitor gets one of "+K.names.join(" or ")+" (picked from the anonymous id, kept for the visit) and every event says which.")+
           rowRo("Its options",K.names.join(" · "),"The framework's own options: nothing new to build, the visitor simply gets one.")},3)}).join("")+
-    row("Automatic metrics",pseg(C+".metrics",["true","false"],["On, after consent","Off"]),"On: the consent once a visit (after Start), then the events. Off: no consent asked, nothing measured.")+
+    row("Automatic metrics",pseg(C+".metrics",["true","false"],["On, after consent","Off"]),"On: the consent once a visit, the first step after Start, over Hello: a few short lines (one yes covers the metrics and the crash reports; nothing typed or said, no photo; Ask's questions go to an AI service; everything works either way), Yes, No thanks and More (the privacy sheet: the details and the yes as a switch, changed at any time; also Settings › Help and about › Privacy). Off: no consent asked, nothing measured.")+
+    rowRo("Without a network","Messages, the opinion and the events wait on the phone, then go","A send with no network waits in the outbox (the live log says waiting for the network) and goes, oldest first, when the network is back (App › 1.5 › Without a network). Unity: FeedbackOutbox's queue, kept on the phone across a restart.")+
     rowRo("The event's fields",FB_EVENT_FIELDS.join(" · "),"One schema for every event: an anonymous id, the session, the event (open, complete, time, error, answer, consent), the feature, the audience, the look, the variant. Never a name or the words typed.")+
     ownbar("ap:feedback")+ownPanels("ap:feedback")+
     row("The live log",fbLogHtml()+'<div class="fb-log__a"><button class="ubtn sm" type="button" data-fbx="json">Export JSON</button> <button class="ubtn sm" type="button" data-fbx="csv">The sheet (CSV)</button> <button class="ubtn sm" type="button" data-fbx="clear">Clear</button> <button class="ubtn sm" type="button" data-fbx="consent">Show the consent</button></div>'+labOnlyTag(),"Lab only: what would have been sent, newest first (Unity: nothing to see here, the services' own dashboards).")},2)});
@@ -91,5 +114,7 @@ ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
   var txt=k==="json"?fbOutboxJson():fbSheetCsv(),u=URL.createObjectURL(new Blob([txt],{type:k==="json"?"application/json":"text/csv"})),a=document.createElement("a");a.href=u;a.download="tilestories-outbox."+(k==="json"?"json":"csv");
   document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);ui.fbx.exported=k},true);
 function fbDemoPhone(){if(G.on)stopTour();if(LAB.wall!=="lisbon")setWall("lisbon");if(ui.view!=="main"){goScreen("main",{stop:"closed"});renderPhone(false)}}
-BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.feedback\\.(endpoint|experiments\\.\\d+\\.on)$|"));
-rowDemos(function(key){if(key==="D.app.feedback.metrics"||/^tx:fb_consent/.test(key))return{wall:true,wait:300,act:function(){P.fb.consent=null;fbDemoPhone();fbConsentShow()},ring:".fb-consent"}});
+/* what happens at the visit's start and end, not a drawing (M2, 2026-12-01: the self-test's reds): the metrics and the consent, the
+   opinion's moment, study mode and its questionnaires, the experiments */
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.feedback\\.(endpoint|experiments\\.\\d+\\.on|ask|study|sus|ueqs|metrics)$|"));
+rowDemos(function(key){if(key==="D.app.feedback.metrics"||/^D\.app\.feedback\.(study|experiments\.\d+\.on)$/.test(key)||/^tx:fb_consent/.test(key))return{wall:true,wait:300,act:function(){P.fb.consent=null;fbDemoPhone();fbConsentShow()},ring:".fb-consent"}});

@@ -10,6 +10,11 @@ está a **barra de âmbito** (STYLE, MODE, LANGUAGE, AUDIENCE, DEPTH). Por baixo
 com a etiqueta vermelha EDITOR. As cenas do **Ask Azu** estão em: aba **Guide** › **7.5 Ask the mascot** › «The engine» ›
 «Test console». Escolhes a cena na lista e carregas em «Set up and ask». Por baixo aparece ✓ ou ✗.
 
+**Atualizado a 2026-12-01 (tarde), depois das tuas respostas:** o offline entrou no M2, o consentimento ficou como primeiro passo mas
+curto, o Calm ficou do autor, as palavras do On tap ganharam a sua caixa Aa, e as linhas M2 do índice sem desenho receberam o seu
+desenho mínimo. A página de validação, com um print por funcionalidade: `M2_page/index.html` (os prints também em `M2_prints/`).
+Na barra de pré-visualização há dois botões novos: **Network** (deste computador, dados móveis, lenta, sem rede) e **AR / No AR**.
+
 ---
 
 ## 1. O que vamos implementar no Unity neste bloco
@@ -88,31 +93,35 @@ com a etiqueta vermelha EDITOR. As cenas do **Ask Azu** estão em: aba **Guide**
 - **Estado no Lab: OK.** O aspeto está limpo e calmo. A página do look deixa muito espaço vazio em baixo, mas isso é polimento.
 
 ### 2.7 Settings e You
-- **O que o visitante vê:** «You» mostra os números da visita, «My list» e a entrada para Settings. **Settings** tem seis áreas:
+- **O que o visitante vê:** «You» mostra os números da visita, «My list» e a entrada para Settings. **Settings** tem sete áreas:
   - «Your visit»: quem explora, a profundidade, os temas preferidos, «Exploring together?» e a app de mapas;
   - «Look and reading»: estilo, claro ou escuro, tamanho do texto, língua;
   - «On the wall»: o mini-mapa, os nomes, as setas, a vida nos azulejos;
-  - «Sound and motion»: sons, vibração, Reduce motion;
+  - «Sound and motion»: sons, vibração, **Sound of the place** (novo), Reduce motion com a sua linha (novo);
+  - **«Downloads»** (novo): o pack da visita, o tamanho e o estado (2.16);
   - «The guide»: voz, velocidade, legendas, música, dicas;
-  - «Help and about»: ver as boas-vindas de novo, a privacidade e «About» com os créditos.
+  - «Help and about»: ver as boas-vindas de novo, **Privacy** (agora abre a folha da privacidade, 2.8) e «About» com os créditos.
 - **Como ver no Lab:** com o cartão fechado, carrega em **You** › **Settings** e percorre as áreas.
 - **Onde se configura no Editor:**
-  - **1.3 Screens** › «Settings and You» › «Settings shows»: só leitura, cada escolha com o seu «Edit in…» para o sítio onde é ligada;
-  - «Audience in Settings» (as palavras, Aa), «The settings panel» e «You» (Stats, My list);
-  - «Help and about» é a sua própria parte em 1.3.
-- **Estado no Lab: OK.** As opções ficam dentro do elemento que configuram: «Settings shows» só lê e manda para a casa de cada uma. Em XL, a velocidade do guia passa a uma lista vertical de seis linhas, o que está correto mas é comprido.
+  - **1.3 Screens** › «Settings and You» › «Settings shows»: só leitura, cada escolha com o seu «Edit in…»;
+  - «Audience in Settings», «The settings panel», «You», e as linhas novas «Downloads in Settings» e «Sound of the place in Settings».
+- **Estado no Lab: OK.** «Sounds» cala tudo menos o guia; «Sound of the place» cala só os ambientes de época (pergunta 6).
 
 ### 2.8 Consentimento e métricas
-- **O que o visitante vê:** logo a seguir a Start, um painel em baixo: **«Before you start · Help us make this visit better?»**, com «Yes, count it» e «No thanks». Nada é medido antes do Sim. Depois do Sim, a app conta o que é aberto e terminado, com um número ao acaso em vez do nome.
-- **Como ver no Lab:**
-  - ▸ Start the app › **Start**: o painel aparece por cima do «Olá!»;
-  - carrega em **Yes, count it**, depois abre **1.7 Feedback** › «The live log»: os eventos aparecem ali;
-  - o botão **«Show the consent»** (no mesmo sítio) mostra-o de novo;
-  - a cena **fb_study** dá ✓.
-- **Onde se configura no Editor:** **1.7 Feedback**: «Automatic metrics» (On, after consent · Off), «The event's fields» (só leitura), «The consent's words» (Aa), as três experiências (How places show, The visit length, The style), «Study mode», «SUS», «UEQ-S», «The live log» (só no Lab).
-- **Estado no Lab: fraco, em dois pontos.**
-  - O texto do consentimento ainda não fala dos relatórios de erros, nem diz que as perguntas ao Ask vão para o serviço de IA. As duas coisas estão decididas (kit M2, decisão 3; `_6.0` §9). É a correção proposta B.
-  - O painel tapa os botões do «Olá!». Na prática, o visitante tem de responder antes de continuar (pergunta 3).
+- **O que o visitante vê:** logo a seguir a Start, como **primeiro passo** por cima do «Olá!» (a tua resposta de 2026-12-01), um painel
+  curto: «Before you start · Help us make this visit better?», quatro linhas e três botões:
+  - «With your yes, we count what you open and finish, and get a crash report if the app breaks.»
+  - «No name, nothing you type or say, no photos.»
+  - «Questions you ask Azu go to an AI service to be answered.»
+  - «Everything works either way.»
+  - «Yes, count it», «No thanks» e **«More»**, que abre a folha **«Your privacy»**: os detalhes, para onde vão os dados, «The camera
+    picture never leaves your phone», e o sim como interruptor («Help improve the visit»), que o visitante muda quando quiser. A mesma
+    folha abre em Settings › Help and about › Privacy. Em EN e PT (o PT no registo formal das outras palavras da app).
+- **Como ver no Lab:** ▸ Start the app › **Start** › **More** › Close › **Yes, count it**; depois You › Settings › **Privacy** e desliga o
+  interruptor. 1.7 › «The live log» mostra os eventos. A cena **fb_study** dá ✓.
+- **Onde se configura no Editor:** **1.7 Feedback**: «Automatic metrics» (a ajuda descreve o passo), as palavras na caixa Aa
+  (fb_consent_l1 a l4, fb_consent_more, fb_privacy_*), as experiências, «Study mode», «SUS», «UEQ-S», «The live log» (só no Lab).
+- **Estado no Lab: feito.** As correções B e a pergunta 3 (opção a) estão aplicadas.
 
 ### 2.9 Erros, registos e opiniões: três canais separados
 São três coisas diferentes e não se misturam:
@@ -131,6 +140,8 @@ São três coisas diferentes e não se misturam:
   - nas versões para o aparelho, só os resumos de uma linha, os avisos e os erros;
   - os detalhes de cada domínio ficam atrás de um interruptor, desligado por defeito, que se liga no painel de desenvolvimento do aparelho;
   - os cerca de 120 `Debug.Log` soltos vão diminuindo, bloco a bloco.
+- **Sem rede (novo):** cada envio espera no telemóvel e segue quando a rede volta; o registo mostra «waiting for the network», e
+  1.7 tem a linha «Without a network».
 - **Como ver no Lab:**
   - métricas: 1.7 › «The live log», depois do «Yes, count it»;
   - opiniões: as cenas **fb_study** e **fb_correct**;
@@ -146,35 +157,94 @@ São três coisas diferentes e não se misturam:
 
 ### 2.11 Reduce Motion e Calm
 - **O que o visitante vê:**
-  - **Reduce motion** em Settings › «Sound and motion» (Phone · On): as transições passam a um fundido curto ou a um corte, e nada treme;
-  - **Calm** é o nível do autor: os loops que o visitante não pediu ficam parados (cada efeito tem a sua versão parada).
-- **Como ver no Lab:**
-  - You › Settings › Reduce motion › **On**;
-  - ou, na barra de pré-visualização, **«Phone motion: this computer's»** até dizer «Reduce Motion», com o visitante em «Phone»;
-  - para o Calm, a cena **wl_calm** dá ✓ (quatro imagens paradas em fundido; com Reduce Motion, cortes).
-- **Onde se configura no Editor:** **1.2 Design system** › «Depth and motion» › «Motion level» (Follow · Calm · Reduced, por estilo e modo) e «Under Reduce Motion, a transition». **1.5 Policy** › «What plays at once».
-- **Estado no Lab: OK.** A cena **tw_quake_calm** dá ✗, mas o Calm em si está certo: não treme, não vibra e os sons ficam calados. O que falha é a lista de imagens que a cena espera, que ficou antiga depois de o terramoto passar a acabar nas arcadas e na cidade de hoje (correção proposta F).
+  - **Reduce motion** em Settings › «Sound and motion» (Phone · On), com a linha nova: «Phone follows your phone's own setting. On:
+    things fade instead of moving.» Por defeito segue a definição de acessibilidade do próprio telemóvel;
+  - **Calm** é só do autor (a tua resposta de 2026-12-01): os loops que o visitante não pediu ficam parados.
+- **Como ver no Lab:** You › Settings › Reduce motion › **On**; ou «Phone motion: this computer's» até «Reduce Motion»; a cena
+  **wl_calm** dá ✓.
+- **Onde se configura no Editor:** **1.2** › «Depth and motion» › «Motion level» (a ajuda diz agora que é do autor, que o visitante nunca
+  o escolhe e que o Reduce motion do visitante só acrescenta quietude) e «Under Reduce Motion, a transition». **1.5** › «What plays at once».
+- **Estado no Lab: feito.**
 
 ### 2.12 Imagens: crédito, licença e etiqueta
 - **O que o visitante vê:** a etiqueta «Reconstruction» nas imagens reconstruídas, e a etiqueta de IA quando é o caso. Em Settings › Help and about › **About** está a página «Credits», com os autores, as vozes, os sons e a música.
 - **Como ver no Lab:** You › Settings › **About**.
-- **Onde se configura no Editor:** **5.1 All media** › «Each record» (fonte, licença, «Credit» em cada língua, legenda, estado de revisão), «Review queue».
+- **Onde se configura no Editor:** **5.1 All media** › «Each record» (fonte, licença, «Credit» em cada língua, legenda, **Alt text** (novo), estado de revisão), «Review queue».
 - **Estado no Lab: OK.** Algumas linhas dos créditos são só um nome solto («Anonymous», «TileStories»). Pela tua resposta de 2026-12-01, um crédito em falta é um aviso e nunca bloqueia.
 
-### 2.13 Offline
-- **O que o visitante vê (o que está decidido):**
-  - o que vem no aparelho funciona sem rede;
-  - o cartão mostra uma faixa «No connection» (ou o Azu com «Try again»);
-  - o Ask responde com a pesquisa offline;
-  - as mensagens e os eventos esperam numa fila até haver rede.
-- **Como ver no Lab:** só às peças:
-  - **4.6 Card Controls** › «Loading and states» › Offline (Banner · Mascot);
-  - **7.5** › «Answers from» (as respostas offline);
-  - a cena **fs_ask** (a lista de lugares, offline).
-  
-  **Não há** botão «Offline» na barra de pré-visualização, apesar de a linha 0.4 «The phone and network stand-ins» dizer que há.
-- **Onde se configura no Editor:** 4.6 › «Loading and states». 1.5 › «The pack tier budgets and the Wi-Fi rule» e 5.5 › «What is offered before the visit» estão por fazer (TODO).
-- **Estado no Lab: em falta** como funcionalidade da app inteira (pergunta 2, correção proposta D).
+### 2.13 Offline e rede lenta (novo)
+- **O que o visitante vê:**
+  - o que vem no telemóvel funciona igual: a parede, os cartões e as suas imagens, os percursos com as vozes gravadas, os jogos, o
+    álbum, My list, Settings;
+  - quando a rede cai, uma faixa curta por cima da parede: «You're offline · Everything on your phone still works. What you send goes
+    later.» com OK; o OK dobra-a numa marca «Offline» por baixo da pesquisa, e a marca volta a abri-la. Com um cartão aberto, aparece o
+    estado offline do cartão (4.6, Banner ou Mascot);
+  - o **Ask** responde com a leitura offline, e o Azu diz porquê: «I'm offline right now, so here's what I know from the wall: …»
+    (no cartão e na parede);
+  - uma **voz ao vivo** passa para a voz do telemóvel; as **mensagens e os eventos** esperam; um **Learn more** diz «This link opens
+    when you're back online.»;
+  - **rede lenta:** o que é ao vivo espera 6 s e depois segue o caminho offline, com «The network is slow, so here's what I know…»;
+  - quando a rede volta: «Back online · What waited has been sent.»
+- **Como ver no Lab:** barra de pré-visualização › **Network**: um clique dados móveis, dois lenta, três sem rede; OK; a marca; mais um
+  clique: a rede volta.
+- **Onde se configura no Editor:** **1.5 Policy › Without a network**: «Tell the visitor» (Banner, then a mark · A mark only), «A slow
+  network waits» (3 a 15 s), a regra de cada funcionalidade (só leitura), as referências a 7.5 (as respostas offline), 4.6 (o aspeto do
+  cartão) e 1.7 (o que espera), e as palavras (Aa).
+- **Unity:** NetworkService (`Application.internetReachability`, um pedido lento é um `UnityWebRequest` passado do tempo), OfflineRule
+  (C# puro: uma funcionalidade e a rede → a sua forma), a faixa na camada das mensagens, a fila no FeedbackOutbox.
+- **Estado no Lab: feito** (pergunta 2 do briefing, opção a; correção D).
+
+### 2.14 Telemóvel sem RA: a parede plana (novo, ideia tua de 2026-12-01)
+- **O que o visitante vê:** num telemóvel sem RA, a parede é a cópia plana dos azulejos, movida e ampliada com o dedo, com os mesmos
+  marcadores, cartões, percursos e histórias; uma marca diz «Flat wall · drag to look around». Não aparece «Point your phone at the tiles».
+- **As partes que partilha com o offline:** o conteúdo no telemóvel (Essential e Full), os cartões, o percurso como filme (a «rest
+  view»), o Ask offline. «No camera» (já existia) abre o Explore; «No AR» abre a parede plana, ou o Explore se o autor o escolher.
+- **Como ver no Lab:** barra de pré-visualização › **AR** (passa a «No AR»); outro clique volta.
+- **Onde se configura no Editor:** **1.3 › Main AR screen › A phone without AR** (The flat wall · Explore).
+- **Unity:** `ARSession.state` Unsupported abre a vista plana do Panorama Dev Wall do M1. **Estado:** feito no Lab (pergunta 5).
+
+### 2.15 Sons da interface, Cues e a mistura (novo)
+- **O que o visitante vê:** uma vibração e, com os sons ligados, um som curto em cada momento (abrir o cartão, uma resposta certa, um
+  carimbo…). Enquanto o guia fala, os sons da interface ficam a metade.
+- **Onde se configura no Editor:** **1.4 Sound and haptics**: os canais; **UI sounds** (8 sons com nome, cada um com o seu volume e
+  Try); **Cues** (11 momentos, em acordeão: vibração, som, «Played by», Try; a tabela antiga saiu); **The audio mix** («Under the voice»
+  em 7.1, «UI sounds while the guide speaks» Quieter · As usual, «When another sound starts» em 1.5). **4.1 Card › Sound**: a Cue de cada
+  evento do cartão.
+- **Como ver no Lab:** 1.4 › Cues › A right answer › Try; 4.1 › Sound › «The card opens».
+- **Unity:** SoundSettings (sounds, cues, mix), CueRule, um grupo «UI» no AudioMixer. **Estado:** feito.
+
+### 2.16 Packs, transferências e a regra do Wi-Fi (novo)
+- **O que o visitante vê:** uma vez, depois do consentimento e com Wi-Fi, uma faixa «Take the visit with you? · Download it now (103 MB)
+  and it works even without a network.» com Download e Not now (nunca um segundo modal). Settings › **Downloads**: «The visit · 103 MB»
+  e o estado (Download, Waiting for Wi-Fi, Downloading…, On your phone, Remove).
+- **Onde se configura no Editor:** **1.5 › Packs and downloads**: orçamento do Essential e do pack da visita (o medidor de 5.5 avisa
+  quando passa, nunca bloqueia), «The visit pack downloads» (On Wi-Fi only · On any network), «Showcase streams». **5.5 › Offered before
+  the visit**: «Offer the visit pack» (On Wi-Fi, once · Never), «What it holds», as palavras.
+- **Como ver no Lab:** ▸ Start the app › Start › No thanks: a oferta. Network em dados móveis › Settings › Downloads › Download:
+  «Waiting for Wi-Fi»; volta a rede: «On your phone».
+- **Unity:** grupos do Addressables por nível (Essential local, Full descarregado, Showcase em streaming), PackBudgetRule, WifiRule,
+  DownloadsView. **Estado:** feito.
+
+### 2.17 Pronto para visitantes: alt text e legendas (novo)
+- **O que o visitante vê:** um leitor de ecrã lê o texto alternativo de cada imagem (o Media frame tem `role="img"` com o alt text).
+- **Onde se configura no Editor:** **8.1 › Ready for visitors: alt text and captions** (por língua: imagens com alt text, sons e vídeos
+  com legenda; «Go to» abre o primeiro que falta em 5.1); **5.1** › cada registo › «Alt text» (imagens, 360, 3D) e «Caption» (sons, vídeos).
+- **Estado:** feito; 5 de 25 imagens têm alt text em EN e PT, como exemplo; faltam 20 e 3 legendas (conteúdo, não código).
+
+### 2.18 O aspeto da barra de ações (novo)
+- **O que o visitante vê:** a barra de baixo em vidro (Premium) ou sólida (Playful), com ícone e palavras, flutuante.
+- **Onde se configura no Editor:** **1.3 › Main AR screen › Action bar › Its look**: Fill (Glass · Solid), Labels (Icon and words · Icon
+  only), Shape (Floating · Full width), uma célula por estilo e modo; 1.2 tem uma linha de referência. Sem separador atual: a barra abre
+  lugares. **Estado:** feito.
+
+### 2.19 Jogos antes dos percursos (novo)
+- **O que o visitante vê:** no Explore, o Fun vê os jogos e os momentos antes dos percursos; o Expert, os percursos primeiro.
+- **Onde se configura no Editor:** **1.3 › Explore menu › Games before the tours** (For Fun · For everyone · Never). **Estado:** feito.
+
+### 2.20 As palavras do On tap no seu elemento (novo)
+- As 14 palavras do toque num lugar têm a sua caixa Aa em **1.3 › On tap**. Na lista «⚠ empty», um clique numa delas abre esse sítio no
+  separador App (antes abria o Detail Card); o mesmo vale para as palavras de Settings, do arranque, do consentimento e de 1.5.
+- **Como ver no Lab:** barra de âmbito em PT › «⚠ empty» › uma linha «Screens › On tap › …». **Estado:** feito.
 
 ---
 
@@ -186,85 +256,84 @@ São três coisas diferentes e não se misturam:
 - **A revisão «Before publishing»** (os avisos de direitos, todos juntos): só antes de publicar na loja.
 - **O proxy do Ask** (a chave fora do aparelho): fevereiro, depois do piloto. Para o piloto, a chave é colada uma vez numa versão de desenvolvimento.
 - **O segundo revisor, os interruptores sociais, a revisão em massa:** depois do piloto.
-- **Marcadas M2 no índice, mas sem desenho no Lab** (o builder não as faz sem uma ronda curta do Lab):
-  - os desenhos do Playful nos ícones;
-  - o aspeto da barra de ações;
-  - Downloads · Sound of the place;
-  - o lugar do Mini player;
-  - a ordem dos jogos por audiência;
-  - os sons da interface, os Cues e a mistura de áudio;
-  - os orçamentos dos packs e a regra do Wi-Fi;
-  - o que se oferece antes da visita;
-  - «alt text and captions» em 8.1.
-  
-  «Device tier, battery saver» é só do Unity: é medido no aparelho (spike).
+- **Marcadas M2 no índice e desenhadas nesta ronda:** UI sounds, Cues, a mistura (2.15), 4.1 › Sound (2.15), os orçamentos dos packs e
+  a regra do Wi-Fi, o que se oferece antes da visita, Downloads · Sound of the place (2.16, 2.7), alt text e legendas (2.17), o aspeto da
+  barra de ações (2.18), a ordem dos jogos por audiência (2.19). O índice (`EditorIndex.json`, agora em
+  `TileStories/Assets/Framework/PoiEditor/`) deve passar estas linhas de «later» a «decided»: não lhe toquei (está no projeto Unity).
+- **Ainda sem desenho, com pergunta:** os desenhos do Playful nos ícones (pergunta 2), o lugar do Mini player (pergunta 3), as quatro
+  linhas de 5.2 Media looks (pergunta 4). «Device tier, battery saver» é só do Unity (spike).
 
 ---
 
 ## 4. Perguntas para ti
 
-**1. Que serviço recebe os relatórios de erros?**
-Quando a app rebenta ou dá um erro, um serviço recebe o que aconteceu (o aparelho, a versão, a linha do código), para podermos corrigir antes do piloto. Hoje só temos o ficheiro no tablet e o logcat. O Unity Cloud Diagnostics é grátis, mas está marcado como descontinuado. Os candidatos são dois:
-- **(a) Sentry, plano grátis:**
-  - tem um SDK oficial para Unity e apanha os erros de C# e as falhas nativas do Android (IL2CPP);
-  - não precisa do Firebase nem dos serviços Google;
-  - os dados podem ficar na UE (escolhe-se ao criar a conta);
-  - o limite mensal de erros do plano grátis chega para um piloto com poucos aparelhos.
-- **(b) Firebase Crashlytics:**
-  - grátis e sem limite;
-  - mas obriga a um projeto Firebase e aos ficheiros Google na build;
-  - os dados ficam na Google (EUA);
-  - e mostra melhor as falhas do que os erros que não fecham a app.
+**1. Que serviço recebe os relatórios de erros?** (continua aberta)
+Quando a app rebenta ou dá um erro, um serviço recebe o que aconteceu, para corrigirmos antes do piloto.
+- (a) **Sentry, plano grátis:** SDK oficial para Unity, apanha os erros de C# e as falhas nativas do Android; sem Firebase; dados na UE.
+- (b) **Firebase Crashlytics:** grátis, mas com projeto Firebase e os dados na Google (EUA).
 
-**Recomendado: (a) Sentry, plano grátis, com os dados na UE.** É o mais simples de montar no Unity, e os dados na UE facilitam a aprovação de ética e o RGPD do estudo. Fica atrás do mesmo Sim das métricas.
+**Recomendado: (a) Sentry, com os dados na UE**, atrás do mesmo sim das métricas.
 
-**2. O que faz o M2 sobre o offline?**
-O Lab só desenhou peças soltas: a faixa do cartão, as respostas offline do Ask e a fila das mensagens. Não há um «modo offline» para experimentar.
-- (a) O M2 faz só a regra base: tudo o que vem no aparelho funciona sem rede, o Ask e o envio de mensagens dizem que não há rede, e as mensagens e os eventos ficam numa fila até voltar a rede. Antes do builder, uma ronda curta do Lab junta um botão «Offline» à barra de pré-visualização, para veres isto à mão.
-- (b) O builder faz a regra base sem a ronda do Lab.
-- (c) O offline passa todo para depois do piloto.
+**2. Os ícones «rabiscados» do Playful.** O Playful usaria o kit de desenhos infantis como ícones; nenhum está desenhado.
+- (a) No piloto, os dois estilos usam o mesmo conjunto de linhas; o conjunto Playful entra depois como célula de desenho «Icon set».
+- (b) Desenhar já cerca de 30 ícones.
 
-**Recomendado: (a).** No museu, a rede pode falhar, e queres ver o comportamento antes de ele ir para o Unity.
+**Recomendado: (a).** Não bloqueia nada.
 
-**3. O consentimento por cima do «Olá!».**
-O painel «Help us make this visit better?» aparece logo a seguir a Start e tapa os botões do «Olá!». Na prática, o visitante tem de responder antes de continuar.
-- (a) Fica assim, e passamos a chamar-lhe o primeiro passo (deixa de ser «não modal»). Mede-se o arranque inteiro desde o início, o que interessa à tese.
-- (b) Passa para depois das primeiras páginas, já na parede. Assim não tapa nada, mas perde-se a medição das primeiras páginas.
+**3. O lugar do Mini player na parede.** Quando o cartão fecha com um áudio a tocar, onde fica o mini leitor?
+- (a) No lugar do Mini do guia, por cima da barra de ações: um só lugar para «o que está a tocar», o mais recente substitui.
+- (b) Uma barra fina por baixo da pesquisa.
 
-**Recomendado: (a).** A tese precisa do funil desde o primeiro ecrã, e a decisão fica escrita com o nome certo.
+**Recomendado: (a)**, construído com o leitor do cartão (M4).
 
-**4. O visitante pode escolher o Calm?**
-Hoje o visitante só tem «Reduce motion» (Phone · On), que é o mais forte: corta as transições. O Calm (os loops parados, o resto a mexer) é só do autor, por estilo, em 1.2 › «Motion level».
-- (a) Fica assim: o visitante tem Reduce motion, e o autor escolhe o Calm.
-- (b) Settings passa a oferecer Phone · Calm · On.
+**4. As quatro linhas de 5.2 Media looks** (as opções do leitor de vídeo, os looks da revelação na parede, o look do som do lugar, o
+look de cada tipo de media por defeito). São looks de leitores e efeitos que o M3 e o M4 constroem.
+- (a) Passam para esses blocos; o M2 fica com os registos, as etiquetas, os packs e o alt text.
+- (b) Desenhá-las já no M2.
 
-**Recomendado: (a).** Menos uma escolha em Settings, e quem é sensível ao movimento já tem o Reduce motion.
+**Recomendado: (a).**
+
+**5. Um telemóvel sem RA abre em quê?**
+- (a) Na parede plana, movida com o dedo (o valor por defeito no Lab).
+- (b) No Explore, como sem câmara.
+
+**Recomendado: (a).** É o caminho de acessibilidade mais rico e reutiliza a vista plana do M1.
+
+**6. «Sounds» e «Sound of the place» em Settings.** «Sounds» cala tudo menos o guia; «Sound of the place» cala só os ambientes.
+- (a) Ficam os dois. (b) Só «Sounds».
+
+**Recomendado: (a).**
+
+*Respondidas a 2026-12-01:* o offline entra no M2 (feito, 2.13); o consentimento fica por cima do «Olá!» como primeiro passo, simples
+(feito, 2.8); o Calm fica do autor e o visitante tem o Reduce motion (feito, 2.11).
 
 ---
 
 ## 5. Lista para validar no Lab (cerca de 15 minutos)
 
-- [ ] Na barra de âmbito, Playful › Dark › PT › Fun › Deep: o telemóvel muda a cada clique. Volta a Premium · Light · EN · Expert · Normal.
-- [ ] «⚠ 128 empty»: abre a lista, e um clique numa linha leva à linha do Editor.
-- [ ] Barra de pré-visualização › ▸ Start the app › Start: aparece o consentimento por cima do «Olá!» (pergunta 3). Carrega em «Yes, count it».
-- [ ] «Let's go» › a página do look › «Let's go» › a câmara › a parede. Toca num lugar: aparece «Who's exploring?». Escolhe Fun.
-- [ ] 1.7 Feedback › «The live log»: os eventos da visita estão lá. «Show the consent» mostra-o de novo.
-- [ ] You › Settings: percorre as seis áreas. Escolhe Playful e depois Dark, e confirma que a barra de âmbito acompanhou.
-- [ ] Settings › Text size › XL: o texto cresce. Settings › Reduce motion › On. Volta ao normal.
-- [ ] Settings › Deep: a linha diz «About 8 min».
-- [ ] Barra de pré-visualização › «Phone: this computer's» até pt-PT, com Settings › Language em «Phone»: a app abre em PT.
-- [ ] Settings › Help and about › About: a página dos créditos.
-- [ ] Ask Azu (Guide › 7.5 › «The engine» › «Test console»): corre **gd8_first**, **gd5_fun**, **fb_study**, **wl_calm** e **gd13_pt**. Todas dão ✓.
-- [ ] Editor: 1.1 Profiles, 1.3 › Onboarding e Settings and You, 1.7 Feedback, 8.1 Languages. As linhas estão onde as procurarias? Os nomes «visit length» e «classic» na linha de 1.1 e na experiência de 1.7 incomodam-te (correção A)?
-- [ ] Responde às 4 perguntas acima.
+- [ ] ▸ Start the app › Start: o consentimento curto por cima do «Olá!». Lê as quatro linhas, carrega em **More**, Close, «No thanks»:
+  aparece «Take the visit with you?». Not now.
+- [ ] Network: dados móveis, lenta, sem rede: a faixa. OK: a marca «Offline». Toca na marca.
+- [ ] Ainda sem rede: Guide › 7.5 › Answers from › o agente ao vivo; pergunta na parede: o Azu diz que está sem rede e responde.
+  Mais um clique em Network: «Back online».
+- [ ] App › 1.5 › Without a network e Packs and downloads: as linhas estão onde as procurarias?
+- [ ] AR → No AR: a parede plana. Volta a AR.
+- [ ] You › Settings: a linha do Reduce motion; Downloads › Download em dados móveis: «Waiting for Wi-Fi»; Privacy: desliga e liga.
+- [ ] App › 1.2 › Motion level › (?): a ajuda do Calm.
+- [ ] App › 1.4 › Cues › A right answer › Try. Detail Card › 4.1 › Sound.
+- [ ] Barra de âmbito em PT › «⚠ empty» › uma linha «Screens › On tap»: abre 1.3 › On tap com as palavras.
+- [ ] Languages & Terms › 8.1 › Ready for visitors › Go to.
+- [ ] Fun › Explore: os jogos antes dos percursos. 1.3 › Action bar › Fill › Solid.
+- [ ] As funcionalidades 2.1 a 2.6, 2.10 e 2.12 não mudaram: as cenas **gd8_first**, **gd5_fun**, **fb_study**, **wl_calm**, **gd13_pt** dão ✓.
+- [ ] Responde às 6 perguntas.
 
 ---
 
-### Correções propostas ao Lab (uma ronda curta, se as aprovares)
+### Correções propostas ao Lab (A, B, C, E, F, G feitas no 601bfe3; D feita nesta ronda)
 - **A.** Nomes: em 1.1 («the visit lengths», «classic»), na experiência de 1.7 («The visit length») e em «Audience in Settings» («the visit length»), passar a Depth / Normal.
 - **B.** O texto do consentimento (`fb_consent_line`, `fb_consent_study`) deve dizer que inclui os relatórios de erros e que as perguntas ao Ask vão para o serviço de IA.
 - **C.** A linha de ajuda de 1.3 › «Settings panel» ainda descreve o tamanho do texto como «Default / Large / Larger». O telemóvel oferece Phone · S · M · L · XL.
-- **D.** Juntar um botão «Offline» (e rede lenta) à barra de pré-visualização, ou corrigir a linha 0.4 «The phone and network stand-ins», que diz que já existe (pergunta 2).
+- **D.** ~~Juntar um botão «Offline» (e rede lenta) à barra de pré-visualização~~ Feito: o botão **Network** (2.13).
 - **E.** Numa das passagens, um clique em Settings › Playful caiu no botão «Front» da barra de pré-visualização: a barra pode ficar por cima do pé do telemóvel quando a coluna está deslocada. A confirmar.
 - **F.** A cena **tw_quake_calm** (e o test12q, que a usa) espera as imagens before, cracks, river, ash, rebuilt. O terramoto agora mostra before, cracks, arcades, today. Basta atualizar o que a cena verifica (é do domínio do tempo, não do M2).
 - **G.** Na lista «⚠ 128 empty», duas linhas mostram o id em vez do nome («n:ontap › Take me there button»). Devia dizer o caminho com nomes (Screens › On tap › …).

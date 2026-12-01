@@ -101,7 +101,12 @@ function changedTexts(){var o={},z=JSON.parse(TX0);Object.keys(D.words.tx).forEa
 /* ----- events ----- */
 function pathShow(path){if(path.indexOf("termpage:")===0){ui.termOpen=path.split(":")[1];show("term");return}var k=path.split("|")[0].slice(5),st=defStyle(k);show("demo",st?"s:"+st.id:null)}
 function goDemo(id){ui.tab="places";if(id==="guide"){ui.op.m3=true;renderEditor();show("main");return}}
-function goOwner(spec,still){var q=spec.split("|"),o=q[0],pth=ownerPath(o);ui.tab=o.indexOf("g:")===0?"global":guideOwns(o)?"guide":"card";ui.q="";ui.cat="All";pth.forEach(function(id){ui.op[id]=true});if(q[1]==="dm")ui.op["own:dm|"+o]=true;renderEditor();
+function goOwner(spec,still){var q=spec.split("|"),o=q[0],at=edPathOf(o);
+  /* an owner the Editor's tree places on another tab (App's screens and policy, the Library, Places): its node's path, its Aa (or demo) open
+     (2026-12-01: the scope bar's ⚠ empty list opened the Detail Card tab for an App word, a Settings word or On tap's) */
+  if(at&&at.tab!==(o.indexOf("g:")===0?"global":guideOwns(o)?"guide":"card")){ui.tab=at.tab;ui.q="";ui.cat="All";at.path.forEach(function(id){ui.op[id]=true});ui.op["own:"+(q[1]==="dm"?"dm":"tx")+"|"+o]=true;renderEditor();
+    var fa=ed.querySelector('[data-fo="'+cssq(o)+'"]');if(fa){if(!still)fa.scrollIntoView({block:"start"});fa.classList.add("cur")}return}
+  var pth=ownerPath(o);ui.tab=o.indexOf("g:")===0?"global":guideOwns(o)?"guide":"card";ui.q="";ui.cat="All";pth.forEach(function(id){ui.op[id]=true});if(q[1]==="dm")ui.op["own:dm|"+o]=true;renderEditor();
   /* a foldout taken apart (the Guide tab, round 14): its words' place, the path's end */
   var f=ed.querySelector('[data-fo="'+cssq(o)+'"]')||ed.querySelector('[data-fo="'+cssq(pth[pth.length-1])+'"]');if(f){if(!still)f.scrollIntoView({block:"start"});f.classList.add("cur")}if(q[1]==="dm"&&o.indexOf("el:")===0)pathShow("demo:"+o.slice(3))}
 ed.addEventListener("click",function(e){var t=e.target;

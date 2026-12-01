@@ -84,7 +84,7 @@ on("ask.answer",function(q){var m=q?askMinutes(q):null;if(!m||!ui.route||!rtRout
 /* the point the treasure hunt asks for (the Tagus, else the last in view): also named by the guidance's hunt invitation ({thing}) */
 function camHuntPick(Pl){return Pl.filter(function(p){return p.id==="river"})[0]||Pl[Pl.length-1]||null}
 function camAsk(q,kind){if(!kind&&camTimeAsk(q))return;if(firstAnswer("camAsk.answer",q,kind)!==undefined)return;setOverlay("ask",true);G.cam.busy=true;G.cam.lit=[];G.cam.hunt=null;G.cam.offer=null;camLayer();
-  if(!sampleFn||kind){setTimeout(function(){camSay(camOffline(kind||"what"))},350);return}
+  if(!sampleFn||kind||!netLive()){var nt=kind?"":askOfflineNote();setTimeout(function(){camSay(nt+camOffline(kind||"what"))},!kind&&sampleFn&&netNow()==="slow"?netSlowMs():350);return}
   var ctx=camContext(),prompt="You are "+mascotName()+", the guide of a heritage app, talking to a visitor who points the phone at a tiled wall in Lisbon. You do not see the picture: you get the points of the wall now in view, where each sits on the screen, and the one in the middle. Answer only from these and from what you know for sure about them; never invent dates or facts. Answer in "+aiLanguage()+", in at most 3 short spoken sentences, for a "+ctx.audience+" visitor. Use the tools: highlight_points for the points you name; list_add when the visitor wants a route or a walk (the places to add to their list; the app orders them).\n\nVIEW: "+JSON.stringify(ctx)+"\n\nVISITOR: "+q;
   var ids=ctx.in_view.map(function(p){return p.id});if(!ids.length){camSay(TXT("cam_none"));return}
   sampleFn(prompt,{modelTier:"quick",onText:function(u){G.cam.busy=false;G.cam.answer=u.text;var e=ph.querySelector(".ca-ans");if(e)e.textContent=u.text},

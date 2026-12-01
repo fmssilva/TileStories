@@ -36,3 +36,7 @@
 .mn-ptr.is-tg{border-color:var(--ts-accent);box-shadow:0 0 0 var(--ts-line-width) var(--ts-accent)}
 /* round P10.7c: while Main AR's search is open (its panel and map over the wall) the pointers step back */
 .ph--finding .mn-ptr{visibility:hidden}
+/* a phone without AR (screen/explore.js arOn): the flat wall's small mark under the search, in place of the tracking hint */
+.mn-flat{position:absolute;left:var(--ts-space-4);top:calc(var(--ts-touch-target) * 2 + var(--ts-space-4));display:inline-flex;align-items:center;gap:var(--ts-space-1);min-height:var(--ts-touch-target);padding:0 var(--ts-space-3);
+  border:var(--ts-line-width) solid var(--ts-app-glass-edge);border-radius:var(--ts-pill-radius);background:var(--ts-app-glass);color:var(--ts-ink);font:600 var(--ts-size-chip)/1 var(--ts-font-body);pointer-events:none}
+.mn-flat .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size);color:var(--ts-accent-text)}
