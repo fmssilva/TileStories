@@ -59,7 +59,7 @@ Rule types: 7 (`ActionRegistry`, `ItemListRule`, `ThemeCellRule`, `ThemeTableRul
 | `themeStyleOwn`, the style option's `own` | `KnobOptionDef.Own`; `ThemeCellRule.KnobsOf` |
 | `wallThemeAt` + `pv` for a knob (`core/scope.js`) | `ThemeCellRule.Resolve` (over M2's `ProfileValues`), `KnobsAt` (M2's `ProfileRule.Resolve` knobsAt) |
 | `scopeFull(path, themeStyleOwn)` | `ThemeCellRule.Full` |
-| `scopeDeclare("D.app.onTap.line", "design", own)` | a `KnobDef`: M3's `OnTapRule.LineDef` |
+| `scopeDeclare("D.app.onTap.recipe", "design", own)`, `scopeDeclare("D.app.onTap.compose.<part>", "design", "recipe")` (round L2b; `D.app.onTap.line` retired into the Line part) | `KnobDef`s: M3's `OnTapComposeRule.RecipeDef`, `ComposeDef(part)` (`_6.9` PORT_MAP §12) |
 | `themeVar`, `themeMs`, `tapMoved`, `themeMark`, `themeSwap`, `THEME_VARS` | **not ported**: the DOM; Unity's `ThemeController` and `ThemeResolver` |
 | `themeLin`, `themeGamma`, `themeLum`, `themeOver`, `themeContrast` | **not ported**: Unity's `ThemeContrastTests` already composes in linear light |
 | `themeAdditions` | **not ported**: the approval sheet is the L1 round's; `TokenState` holds what it lists |

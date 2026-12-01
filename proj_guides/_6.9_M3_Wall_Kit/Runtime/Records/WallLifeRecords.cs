@@ -110,6 +110,10 @@ namespace TileStories.Wall
         public bool CardOpen;
 
         public int Loops = 3;
+
+        // The loops in view something else takes from the policy's (an open On-tap float's idle: OnTapIdleRule, TapIdle.Loops; the
+        // Lab's effects.loopsTaken)
+        public int LoopsTaken;
     }
 
     // The director's memory of one use (the Lab's LIFE.run[id])

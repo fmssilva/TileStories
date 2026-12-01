@@ -9,7 +9,7 @@ namespace TileStories.Editor.Tests
 {
     // On tap (src/world/on-tap.js, src/world/world.js worldHit and its click): test11w [tap]'s kernels (a click on a point opens its
     // look; a click on the empty wall closes it; a Story click is the card's), test15j [row] (one row over the one registry, the media
-    // slot, a 6th button warns, a new action plays) and [world]'s rules (placement, the Line per style, its entrance)
+    // slot, a 6th button warns, a new action plays) and [world]'s rules (placement, the line's entrance; the parts: WallOnTapComposeRuleTests)
     public class WallOnTapRuleTests
     {
         private static List<WallPoint> Outline(WallShape s) => WallShapeRule.Outline(s, 1).Points;
@@ -146,32 +146,23 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheFloat_OnTheWallByDefault_FacingThePhoneWhenAskedOrLifted()
         {
-            Assert.AreEqual(TapFloatPlacement.Wall, OnTapRule.FloatPlacementOf(new OnTapSettings().placement, false));
-            Assert.AreEqual(TapFloatPlacement.Phone, OnTapRule.FloatPlacementOf("phone", false));
+            Assert.AreEqual(TapFloatPlacement.Wall, OnTapRule.FloatPlacementOf(OnTapComposeRule.Resolve("plaque", null, new TapEnv(390))[OnTapComposeRule.Facing], false));
+            Assert.AreEqual(TapFloatPlacement.Phone, OnTapRule.FloatPlacementOf("phone", false), "the Facing part Phone");
             Assert.AreEqual(TapFloatPlacement.Phone, OnTapRule.FloatPlacementOf("wall", true), "Floating panels always face the phone");
             Assert.AreEqual(60f, new OnTapSettings().line_cm);
         }
 
         [Test]
-        public void TheLine_ADesignCell_PremiumStraight_PlayfulSpring_ACellWins()
+        public void TheLinesEntrance_DrawnFromTheMarker_CoilAndDashesShown_CalmStill_ReducedAFade_StillAtOnce()
         {
-            var s = new OnTapSettings();
-            Assert.AreEqual(TapLine.Straight, OnTapRule.LineOf(s, "premium", "light"), "test15j [world]: the Line's cell per style");
-            Assert.AreEqual(TapLine.Spring, OnTapRule.LineOf(s, "playful", "dark"));
-            s.line.Add(new ScopeCell("style:playful|mode:dark", "none"));
-            Assert.AreEqual(TapLine.None, OnTapRule.LineOf(s, "playful", "dark"), "Line None by the author");
-            Assert.AreEqual(TapLine.Spring, OnTapRule.LineOf(s, "playful", "light"));
-        }
-
-        [Test]
-        public void TheLinesEntrance_DrawOrSettle_CalmStill_ReducedAFade_StillAtOnce()
-        {
-            Assert.AreEqual(TapLineEntrance.Draw, OnTapRule.LineEntrance(TapLine.Straight, EffectForm.Full));
-            Assert.AreEqual(TapLineEntrance.Settle, OnTapRule.LineEntrance(TapLine.Spring, EffectForm.Full));
-            Assert.AreEqual(TapLineEntrance.Shown, OnTapRule.LineEntrance(TapLine.Spring, EffectForm.Calm), "Calm: the line still");
-            Assert.AreEqual(TapLineEntrance.Fade, OnTapRule.LineEntrance(TapLine.Straight, EffectForm.Reduced));
-            Assert.AreEqual(TapLineEntrance.Shown, OnTapRule.LineEntrance(TapLine.Straight, EffectForm.Still));
-            Assert.AreEqual(TapLineEntrance.None, OnTapRule.LineEntrance(TapLine.None, EffectForm.Full));
+            Assert.AreEqual(TapLineEntrance.Draw, OnTapRule.LineEntrance("straight", EffectForm.Full));
+            Assert.AreEqual(TapLineEntrance.Draw, OnTapRule.LineEntrance("post", EffectForm.Full));
+            Assert.AreEqual(TapLineEntrance.Shown, OnTapRule.LineEntrance("spring", EffectForm.Full), "a coil is never drawn on");
+            Assert.AreEqual(TapLineEntrance.Shown, OnTapRule.LineEntrance("pencil", EffectForm.Full), "its dashes are its own dash array");
+            Assert.AreEqual(TapLineEntrance.Shown, OnTapRule.LineEntrance("string", EffectForm.Calm), "Calm: the line still");
+            Assert.AreEqual(TapLineEntrance.Fade, OnTapRule.LineEntrance("straight", EffectForm.Reduced));
+            Assert.AreEqual(TapLineEntrance.Shown, OnTapRule.LineEntrance("straight", EffectForm.Still));
+            Assert.AreEqual(TapLineEntrance.None, OnTapRule.LineEntrance("none", EffectForm.Full));
         }
 
         [Test]

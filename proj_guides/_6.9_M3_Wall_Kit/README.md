@@ -11,16 +11,16 @@ tests, ready for the M3 builder to place in `Assets/Framework/Wall/` and compile
   - the sections and zones: the C5 count, the cut, a section's name, the section a point lies in (gaps allowed), a recut, the finds, the checks the Panorama's data needs (`WallSectionRule`, `WallZoneRule`);
   - the tiled wall copy: a section's tiles under the texture cap, a point's tile and uv, the tiles a box reads, the On-tap crop (`WallCopyRule`);
   - the AR session as a state machine: localising, tracking, limited, lost, relocalising, background and the resume, with the Lab's timers (`ArSessionRule`), and look-away and return (`LookAwayRule`);
-  - On tap: the place under the finger, what a tap does, the look's pick, its three item lists over the app's one action registry (the row, the media slot and its chooser, the search's row), the placement, the Line and its entrance (`OnTapRule`), and where the float stands: the free-spot solver (`OnTapSpotRule`, §7);
-  - Wall Life: the looks as data read into M2's effect rules, the kind's knobs declared once, M2 decision 11's Calm migration, when and how long a use plays, and the director (When, counts, the policy's slots, the spotlight, a step's moment, Calm's still) (`WallLifeLookRule`, `WallLifeTriggerRule`, `WallLifeDirector`).
+  - On tap: the place under the finger, what a tap does, the look's pick, its three item lists over the app's one action registry (the row, the media slot and its chooser, the search's row), the placement and the line's entrance (`OnTapRule`), where the float stands: the free-spot solver (`OnTapSpotRule`, §7), and what it is made of: the composer's 12 parts, 9 recipes and their fallbacks (`OnTapComposeRule`), the line's route (`OnTapRouteRule`), the arc (`OnTapArcRule`), the hinge (`OnTapFacingRule`) and the idle (`OnTapIdleRule`) (§8);
+  - Wall Life: the looks as data read into M2's effect rules, the kind's knobs declared once, M2 decision 11's Calm migration, when and how long a use plays, and the director (When, counts, the policy's slots, the spotlight, a step's moment, Calm's still) (`WallLifeLookRule`, `WallLifeTriggerRule`, `WallLifeDirector`), the frame guard the director applies to every loop (`EffectGuardRule`, §8) and the phone's tier the effects adapt to at run time (`DeviceTierRule`, §8).
 
-  In all: 13 rule types, 52 Wall records, 12 Data records (4 files) and **81 NUnit tests in 11 fixtures**. They port 9 of the 22 Lab Node checks on these sources (the other 13 are the Album's and the Games' rules) and the pure kernels of 12 browser checks, and run on the Panorama's real numbers (`PanoramaFixture`) and the Lab's wall (`LabWallFixture`).
+  In all: 20 rule types, 67 Wall record types (8 files), 16 Data records (4 files) and **101 NUnit tests in 15 fixtures**. They port 9 of the 22 Lab Node checks on these sources (the other 13 are the Album's and the Games' rules) and the pure kernels of 18 browser checks, and run on the Panorama's real numbers (`PanoramaFixture`), the Lab's wall (`LabWallFixture`) and the Lab's own On-tap answers (`LabSpotExpected`, `LabComposeExpected`).
 - **What it is not:**
   - the runners and views: the session host over ARSession and the tracker, the director's host and the templates (prefabs), OnTapView, the regions' and markers' drawing, the strip;
   - the Editor rows and drawers (cited in §3 by their EditorIndex ids);
   - the 22 m fixture's generator (it waits for the museum's measurements of the U; the rules take them as data), a moment's parts playing together (Stories, M4-M7), the album's sets, the hunt and the sound walk (their domains), and the smaller M3 rows (places' numbers, topic rank, caption anchors, the condition scale, under the river): PORT_MAP §10.
 - **The map:** `PORT_MAP.md` lists every Lab function and check, where it went or why it stayed out, the rules with no Lab source, and what each kit type replaces or adapts in Unity (§9).
-- **Reused, never duplicated:** M2's `ScopeCell`, `MotionRule`, `EffectGateRule`, `EffectKinds`, `EffectLookFacts` / `EffectUseFacts`, `EffectBudgetRule` and `WallPlane`; the WallTime kit's `TimeTag` and `TimeTagRule`. The compile check builds against both kits' sources. The M2.0 Design System kit's (`_6.13`) `ItemRef`, `ItemListSpec`, `ItemListRule`, `ActionRegistry` / `ActionDef` / `ActionContext`, `KnobDef` and `ThemeCellRule` (On tap's lists and Line), and its tests' `LabActionsFixture` (the Lab's 11 actions).
+- **Reused, never duplicated:** M2's `ScopeCell`, `MotionRule`, `EffectGateRule`, `EffectKinds`, `EffectLookFacts` / `EffectUseFacts`, `EffectBudgetRule` and `WallPlane`; the WallTime kit's `TimeTag` and `TimeTagRule`. The compile check builds against both kits' sources. The M2.0 Design System kit's (`_6.13`) `ItemRef`, `ItemListSpec`, `ItemListRule`, `ActionRegistry` / `ActionDef` / `ActionContext`, `KnobDef` and `ThemeCellRule` (On tap's lists, its Recipe and Compose cells), and its tests' `LabActionsFixture` (the Lab's 11 actions).
 - **Compiled and run:** see §6.
 
 ## 1 · Where each file goes
@@ -28,9 +28,9 @@ tests, ready for the M3 builder to place in `Assets/Framework/Wall/` and compile
 | Kit path | `Assets/Framework/...` | Assembly |
 |---|---|---|
 | `Runtime/Data/WallPlaneData.cs`, `WallShape.cs`, `ZoneData.cs`, `WallLifeDocument.cs` | `Wall/Runtime/Data/` (the folder of `TileStories.Data.asmdef`, beside `WallConfigData.cs`) | `TileStories.Data` (L3) |
-| `Runtime/Records/*.cs` (6 files) | `Wall/Runtime/Records/` (new) | `TileStories.Wall` (L4) |
+| `Runtime/Records/*.cs` (8 files) | `Wall/Runtime/Records/` (new) | `TileStories.Wall` (L4) |
 | `Runtime/Rules/<Feature>/*.cs` (Geometry, Units, Faces, Sections, Copy, Session, OnTap, WallLife) | `Wall/Runtime/Rules/<Feature>/`, the same subfolders, beside today's flat `Rules/` files | `TileStories.Wall` (L4) |
-| `Tests/EditMode/*.cs` (10 fixtures + `LabWallFixture.cs`, `PanoramaFixture.cs`) | `Wall/Tests/EditMode/` (its `Wall.Tests.EditMode.asmref` already points at `TileStories.Editor.Tests`) | `TileStories.Editor.Tests` |
+| `Tests/EditMode/*.cs` (15 fixtures + `LabWallFixture.cs`, `PanoramaFixture.cs`, `LabSpotExpected.cs`, `LabComposeExpected.cs`) | `Wall/Tests/EditMode/` (its `Wall.Tests.EditMode.asmref` already points at `TileStories.Editor.Tests`) | `TileStories.Editor.Tests` |
 | `_compile_check/` | **not copied**: the throwaway check outside Unity | — |
 | `PORT_MAP.md`, `README.md` | stay in `proj_guides/_6.9_M3_Wall_Kit/` | — |
 
@@ -52,7 +52,7 @@ Services kit (`ScopeCell`, the effect rules). This kit compiles on both.
 - **`TileStories.Data`** (L3) already references `TileStories.Services` (for `ScopeCell`). `EffectUse.when` holds WallTime's `TimeTag`, which the WallTime kit places in the Data assembly (`WallTime.Runtime.Data.asmref`, M1): nothing to add.
 - **`TileStories.Editor.Tests`** already references `TileStories.Wall`, `TileStories.Data` and `TileStories.Services`. The director's When test also reads `TileStories.WallTime`, which M1 adds to it.
 - **Wall never references WallTime** (L5 is above L4). A use's When reaches the director as a plain bool, `LifeUse.WhenFits` (and its words), which the host fills through a seam Wall owns: a `Func<IReadOnlyList<TimeTag>, bool>` that the WallTime host registers at boot with `TimeTagRule.Fits(time, tags, state)`. M2's `EffectUseFacts.WhenFitsHome` is filled the same way with `TimeTagRule.FitsHome`.
-- **`noEngineReferences`:** the rules and records compiled with no Unity reference at all (§6). If decision 3 of _6.0 splits a `TileStories.Wall.Rules` assembly, `Runtime/Rules/` and `Runtime/Records/` move into it unchanged. `RulePurityTests` should list `WallUnits`, `WallLifeDirector` and the records by name (they are not named `*Rule`).
+- **`noEngineReferences`:** the rules and records compiled with no Unity reference at all (§6). If decision 3 of _6.0 splits a `TileStories.Wall.Rules` assembly, `Runtime/Rules/` and `Runtime/Records/` move into it unchanged. `RulePurityTests` should list `WallUnits`, `WallLifeDirector`, `OnTapDecl` and the records by name (they are not named `*Rule`).
 
 ## 3 · Using it in M3
 
@@ -68,12 +68,13 @@ Services kit (`ScopeCell`, the effect rules). This kit compiles on both.
   - the main AR screen's hint (`Hint`; row `app.screens.main-ar-screen.hint-when-the-wall-is-out-of-view`).
 
   The tour's look runs `LookAwayRule.Step` with App policy's Comfort (`app.policy.comfort`: the grace 1 s, the tilt 45 degrees).
-- **On tap** (`app.screens.on-tap`, 1.3: rows `the-app-s-default-layout`, `placement`, `line`, `line-at-most`, `on-tap-layouts`, `button-groups`, `buttons`, `media`, `found` (itemList), `coming-soon-on-the-wall`):
+- **On tap** (`app.screens.on-tap`, 1.3: rows `the-app-s-default-layout`, `recipe`, `compose` and its 12 part rows (`compose.layers` … `compose.idle`), `hinge-and-line-widths` (passive), `line-at-most`, `on-tap-layouts`, `button-groups`, `buttons`, `media`, `found` (itemList), `coming-soon-on-the-wall`; a place's `places.a-poi.marker-look.on-tap-marker`):
   - at boot Wall registers the media slot, `registry.Register(OnTapRule.MediaSlot(() => app.onTap, registry, run))`; the other actions are their domains';
   - on a tap (the one tap rule, question 5) the host lists the places shown now as `TapCandidate`s and calls `OnTapRule.Hit`, then `Outcome(hit, answered, tourPlaying, lookOpen)`; Open selects the place through `SelectionEventBus`;
   - the view draws the look `LookId(place's, level's, app default)` with `Buttons(place, app.onTap, registry)` (one row, at most 5; `Hidden` and `Problems` to DevLog), the media slot's chooser from `TapButton.Media`, and the search's docked card with `Found(...)`; each `OnTapPlace` carries the facts the actions' offers read (its card's media, walkable);
-  - the float: `FloatPlacementOf(app.onTap.placement, lifted)`; its spot `OnTapSpotRule.Solve(marker, size × Scale(zoom), look's place, look's gap, --ts-space-2, ReachPx(line_cm, px per cm), obstacles, SpotBand.Of(...), previous side, camera projection)`, null = the docked card; Facing the phone: `Facing(...)`;
-  - the line: `LineOf(app.onTap, style, mode)` and `LineEntrance(line, the look's gate form)`; the float rises and its buttons pop with the Design System kit's presets (`EnterExitPresetRule`: Rise, Pop with its stagger);
+  - the float's parts: `OnTapComposeRule.PlanFor(app.onTap, style, mode, place's tap_marker, new TapEnv(screen width in pt))` (§8); its Editor ⚠ lines are the plan's `Warnings`;
+  - the float: `FloatPlacementOf(plan[Facing], lifted)`; its spot `OnTapSpotRule.Solve(marker, size × Scale(zoom), look's place, look's gap, --ts-space-2, ReachPx(line_cm, px per cm), obstacles, SpotBand.Of(...), previous side, camera projection)`, null = the docked card; Facing the phone: `Facing(...)`;
+  - the line: `OnTapRouteRule.Points(...)` for `plan[Line]`, `plan[Route]` and `LineEntrance(plan[Line], the look's gate form)`; the float arrives by `EntranceOf(plan[Entrance], form)` on the Design System kit's presets (`EnterExitPresetRule`), its buttons pop with their stagger;
   - the Editor's ⚠ on the three lists: `OnTapRule.Problems(app.onTap, registry)`; the rows are `ItemListField`s.
 
 - **Wall Life** (`places.the-wall.on-the-wall`, 3.1.5: `its-media-here`, `budget`, `everything-on-this-wall`; `places.a-poi.on-the-wall`, 3.3.5: `each-use`, `its-cue-time-and-date`, `points-at-the-content`; `library.media-looks.looks-by-kind`, 5.2; `app.policy.what-plays-at-once`, 1.5):
@@ -142,7 +143,7 @@ Services kit (`ScopeCell`, the effect rules). This kit compiles on both.
 
 Results:
 - **0 errors, 0 warnings** (`-warn:4`);
-- **81 of 81 tests pass** (2026-12-01, after §7's On tap update);
+- **101 of 101 tests pass** (2026-12-01, after §8's composer and device tier);
 - **156 mutations** (on 2026-11-30, before §7; §7 has the On tap update's) (G geometry, U units, F faces, S sections, Z zones, C the copy, A the session, L look-away, T On tap, W the looks, R the triggers, D the director), **each turning at least one test red, and every one of the 67 tests red under at least one** (`_compile_check/mutate.py` copies the kit to a scratch folder and applies them one at a time; nothing touches the kit). Three mutations were silent on the first run and were fixed: G5 and G13 (a test now checks every arc stays inside its corners; G13 now breaks the even-odd toggle, since a reversed comparison is the same test on a convex shape) and Z6 (it no longer compiles to a scope error). A13 was added so the tracker-failure test turns red. Among them the Lab tests' `MUTATE` twins:
   - the names ignore the cards first (test13e, S2);
   - the grace ignored (test12o, L1);
@@ -183,8 +184,8 @@ The Lab changed On tap (`src/world/on-tap.js`, the developer's review of 2026-12
 System kit (`_6.13`).
 
 - **What changed:**
-  - `OnTapSettings` (Data): three `ItemRef` lists, `buttons` (Story · Guide · Save · Media), `media` (Then & now · Gallery · 3D · 360) and `found` (Story · Save · Take me there), `placement` ("wall" | "phone"), `line` (design cells), `line_cm` (60). The four "auto"/"off" media switches and `order` are gone: an item's On/Off and the list's order replace them.
-  - `OnTapRule`: no hard-coded Story, Tour, Ask or Save, no field per medium. `Buttons`, `Media` and `Found` resolve the lists through `ItemListRule` over the registry; the media slot is the one key On tap owns (`MediaSlotKey`, registered by `MediaSlot`). `RowMax` is 5 (one row, never wrapping: `BreakAt` retired). New: `Problems`, `FloatPlacementOf`, `LineDef` / `LineOf`, `LineEntrance`.
+  - `OnTapSettings` (Data): three `ItemRef` lists, `buttons` (Story · Guide · Save · Media), `media` (Then & now · Gallery · 3D · 360) and `found` (Story · Save · Take me there), `line_cm` (60); its `placement` and `line` became the composer's Facing and Line parts in round L2b (§8). The four "auto"/"off" media switches and `order` are gone: an item's On/Off and the list's order replace them.
+  - `OnTapRule`: no hard-coded Story, Tour, Ask or Save, no field per medium. `Buttons`, `Media` and `Found` resolve the lists through `ItemListRule` over the registry; the media slot is the one key On tap owns (`MediaSlotKey`, registered by `MediaSlot`). `RowMax` is 5 (one row, never wrapping: `BreakAt` retired). New: `Problems`, `FloatPlacementOf`, `LineEntrance` (`LineDef` / `LineOf` retired in §8).
   - `OnTapPlace`: `Facts` (the strings the actions' offers read) replace `HasThenNow`, `HasGallery`, `HasModel`, `HasPano`. `TapButton`: `Stays`, `Slot` and the chooser's `Media` replace its `Media` flag. New `OnTapRow`.
   - `OnTapSpotRule` (new): the free-spot solver, 8 sides, 12 px slides, the most free wall within reach less a quarter of the line, +40 for the side shown before; clear of the place's box, the other markers and models and the UI bands; no spot = docked. Its records: `SpotPoint`, `ScreenPoint`, `SpotBox`, `SpotBand`, `TapSpot`, `TapTagPlace`.
 - **Checked against the Lab itself:** `_compile_check/export_lab_spot.js` runs the Lab's own `tapSpotSolve` (with `tapNear`, `TAP_SIDES`, `lbHit`) on 18 scenes and writes `Tests/EditMode/LabSpotExpected.cs`; `WallOnTapSpotRuleTests` matches each side, box, line and score (or docked).
@@ -204,3 +205,84 @@ System kit (`_6.13`).
   13. **One Pop for the buttons.** The Lab's buttons pop from 0.6; the Design System kit's shared Pop starts at 0.92 (its question 4). **Recommended:** the shared Pop, printed in the L1 round.
   14. **The Editor's ⚠ for an unknown action in a shipped list.** **Recommended:** the validator's warning (names the list and the item), never a build block, as every item-list problem.
 - **Counts:** 81 NUnit tests in 11 fixtures (On tap: 12 in `WallOnTapRuleTests`, 7 in `WallOnTapSpotRuleTests`; the other 62 unchanged). Mutations: `_compile_check/mutate.py` now holds **181** (T On tap 26, P the spot 16, the other 139 unchanged). The 42 T and P mutations ran on the new code: **each turns at least one test red, and every new On tap test is red under at least one** (P1 is test15j's MUTATE world, T11 its MUTATE row). P6 (the free wall's 60 px cap) was dropped as equivalent: the place's own box always bounds the free wall far below it; P15 gained the scene `only_a_corner_free`. The other 139 were not re-run: the code they mutate is unchanged since §6's run.
+
+## 8 · On tap's composer (2026-12-01, the Lab's round L2b)
+
+The Lab made On tap a composer (`src/world/on-tap-compose.js`; R3 On tap; the developer: "the R3 defaults, every good option composable").
+The float a tap opens is built from 12 parts, each picked from its own registry, and a Recipe sets every part in one pick. This is the
+contract M3 implements. PORT_MAP §12 maps every Lab name.
+
+- **What it holds:**
+  - `OnTapComposeRule` (`Rules/OnTap/`): the 12 registries (51 options, each with its Unity path, cost, needs and fallback), the 9 recipes, `Resolve`, `PlanFor` over the cells, `MarkerOf`, `EntranceOf`, `ArcLook`. Its constants: `OnTapDecl` (`TAP_DECL`: the hinge, line widths, ring, joint, idle caps).
+  - `OnTapRouteRule`: the line from the ring to the joint (straight, an S-curve, two elbows round a model, the spring's coil, the x-ray runs).
+  - `OnTapArcRule`: the buttons on an arc round the marker (radius 104, span `min(0.95π, 0.72·(n−1))`), its box and the model's box as the solver's obstacles.
+  - `OnTapFacingRule`: the hinge past 30 degrees on the near edge, the lectern's lean.
+  - `OnTapIdleRule`: Bob and Sway as effect looks of kind "idle", capped so every point moves at most 4 pt; Calm half, Reduced still; held while a finger is down and 1 s after.
+  - `EffectGuardRule` (`Rules/WallLife/`): the frame guard (over 33 ms for 2 s: one step; 10 s under: back), round-robin over Wall Life, the marker effects and the idle.
+  - Records `OnTapComposeRecords.cs` (`TapNeed`, `TapPartDef`, `TapPart`, `TapRecipe`, `TapComposeRegistry`, `TapEnv`, `TapComposeWarning`, `TapPlan`, `TapIdle`, `TapFacing`, `TapArc`, `EffectGuardState`).
+  - Data: `OnTapSettings.recipe` (cells) and `compose` (`TapComposeCells {part, cells}`); `EffectPolicy.guard` (`EffectGuardPolicy`).
+  - `LifeContext.LoopsTaken`: the director leaves a slot to an open float's idle.
+- **Changed:** `OnTapSettings.placement` and `line`, `OnTapRule.LineDef`, `LineOf` and `TapLine` are retired. `FloatPlacementOf` reads the plan's Facing. `LineEntrance` reads the plan's Line: a Spring or a Pencil is shown at once, not drawn. `TapLineEntrance.Settle` is gone.
+- **Where it goes:** as §1 (`Records/`, `Rules/OnTap/`, `Rules/WallLife/`, `Data/`, `Tests/EditMode/`); `_compile_check/export_lab_compose.js` stays here.
+- **Using it in M3:**
+  - **Each tap:** `var plan = OnTapComposeRule.PlanFor(app.onTap, style, mode, poi.tap_marker, new TapEnv(Screen.width / scale in pt))`. OnTapView builds the float from `plan[Body]`, `plan[Picture]`, `plan[Place]`, `plan[Look]`, `plan[Layers]` and `plan[Sub]`. Each Def's `UnityPath` names its piece.
+  - **The marker:** `MarkerOf(plan, open, docked, hasModelOrRegion)` is what the marker shows while the float is open.
+  - **The line:** OnTapLine takes `OnTapRouteRule.Points(marker, joint, plan[Line], plan[Route], modelBox, scale, RingRadius(plan[Marker], scale))`, with the widths `WidthPt` and `HaloWidthPt`. The x-ray is its `ZTest Greater` pass.
+  - **Arc round the marker:** `OnTapArcRule.Layout(marker, Items(row, ringTurnOpen).Count, band.Y1)`. The solver takes `OnTapArcRule.Obstacles(obstacles, arc, modelBox)`.
+  - **Facing the wall:** each frame `OnTapFacingRule.Of(yaw, plan[Facing], plan[Body])` gives the hinge about the pivot edge. `Lean` zeroes LeanToCameraRule's lean while hinged.
+  - **The idle:** `OnTapIdleRule.Of(OnTapIdleRule.LookOf(plan[Idle], library), EffectGateRule.Gate(look facts, motion, reduced, EffectGuardRule.FormFor("idle", guard.Steps)).Form, half diagonal)`. While it `Loops`, the director's `LifeContext.LoopsTaken = 1`. Its hit area stays at rest, grown by `MaxMovePt`. `Held` pauses it.
+  - **The frame guard:** EffectDirector calls `EffectGuardRule.Step(state, frameMs, Time.unscaledDeltaTime, app.effectPolicy.guard)` each frame. Every loop's gate takes `FormFor(kind, state.Steps)` as its floor. A change of `Steps` redraws.
+  - **Services' two rows (the builder's, in `Assets/Framework/Services`):** add the effect kind "idle" and the motion kind "idle", with the exact rows in PORT_MAP §12. Until then `EffectGateRule.Gate` throws on an idle look, by design.
+  - **POIData** gains `tap_marker` (string, "" = the wall's; `places.a-poi.marker-look.on-tap-marker`).
+  - **The Editor:**
+    - 1.3.5's Recipe row is a design cell (`RecipeDef`), and each Compose row is one (`ComposeDef(part)`: "recipe" or an option). An overridden row shows its dot: its key in `OverridesOf`.
+    - The ⚠ lines are `PlanFor(...).Warnings`. An unknown cell is named by `ThemeCellRule.Problems`.
+    - The passive row `hinge-and-line-widths` reads `OnTapDecl`. 1.2.5's Frame guard edits `EffectPolicy.guard`.
+- **Checked against the Lab itself:** `_compile_check/export_lab_compose.js` runs the Lab's whole `on-tap-compose.js` and its frame guard in a Node sandbox. It writes `Tests/EditMode/LabComposeExpected.cs`:
+  - the registries and recipes as data;
+  - an FNV-1a digest of all 10 752 resolutions of test15n [compose] (every Body × Buttons place × Line × Sub-buttons × Layers on the Plaque and the Balloon bunch at 390 and 844 pt) and the 18 warnings hit;
+  - the named warnings;
+  - 12 line scenes, 7 arcs and the guard's steps and floors.
+
+  `WallOnTapComposeRuleTests`, `WallOnTapGeometryTests` and `WallEffectGuardTests` match them.
+- **Decided while porting (the builder's, to confirm):**
+  1. **The elbow ends at the joint.** When the joint lies within one elbow of the clearance column, the kit runs straight to the joint. The Lab's second elbow there ends 16 pt past it (PORT_MAP §12; Lab fix recommended).
+  2. **Sway's cap is the exact chord** (`2·asin(4/(2·half))`). Every point moves at most 4 pt exactly; the Lab's cap can overshoot by up to 0.0003 pt.
+  3. **The idle looks are the app library's data** (`OnTapIdleRule.Looks` is their seed). The rule reads the knobs and the Calm change, so the Editor's 1.3 Idle motions edits them like any look.
+  4. **An unknown Compose cell is named by the resolver** (`OverridesOf` passes it on), as the Lab does.
+  5. **The entrance under Calm plays.** Only the line stays still (the Lab's CSS).
+- **Open questions, each with a recommendation:**
+  15. **The screen width the needs read.** The Lab reads the phone frame's width in pt (390 portrait, 844 landscape). The options are:
+      - (a) the safe area's width in points (`Screen.safeArea.width / (Screen.dpi / 160)` or UI Toolkit's panel width), re-resolved when the phone turns;
+      - (b) the raw pixel width.
+
+      **Recommended: (a).** Constellation's 600 pt is a layout width.
+  16. **The x-ray dashes.** **Recommended:** Unity's depth pass, as the Def says. `Xray` stays for a flat preview only (PORT_MAP §12).
+- **Counts (with §8.1):**
+  - **101 NUnit tests in 15 fixtures, all passing** (2026-12-01; 0 errors, 0 warnings):
+    - new: 7 in `WallOnTapComposeRuleTests`, 6 in `WallOnTapGeometryTests`, 4 in `WallEffectGuardTests` and 4 in `WallDeviceTierRuleTests` (§8.1);
+    - `WallOnTapRuleTests` has 11 (`TheLine_*` retired, the entrance test rewritten), and `WallLifeDirectorTests.LoopCap_*` gained the idle's slot.
+  - **Mutations:** `_compile_check/mutate.py` holds **244** (K the composer 17, O the route 11, Q the arc 6, H the hinge 4, I the idle 5, E the guard 6, D25 the idle's slot, V the device tier 13; T21-T24 rewritten). The 67 new and rewritten ones ran on the new code (2026-12-01): **each turns at least one test red, and every new or rewritten test is red under at least one** (K1 is test15n's MUTATE: Line None loses its need). Two would have been silent, so a scene was added for each: O1 (an elbow at scale 1.25) and Q2 (Ring turn with 6 kinds). I4 gained a 6 pt look, and V6 a policy of 2 loops on Mid. The other 177 were not re-run: the code they mutate is unchanged.
+
+### 8.1 · Effects adapt to the phone (the developer's decision, 2026-12-01)
+
+Effects adapt to the phone at run time; there is no per-device developer setting. `DeviceTierRule` (`Rules/WallLife/`, beside
+`EffectGuardRule`; records `DeviceTierRecords.cs`; data `EffectPolicy.tiers` → `DeviceTierPolicy`, `DeviceTierDef`) has no Lab source
+(PORT_MAP §12.1).
+
+- **At launch:** `DeviceTierRule.Start(new DeviceHint(SystemInfo.systemMemorySize, gpu class), app.effectPolicy.tiers)` gives the hint's tier.
+- **After the warm-up:** `warmup_s` (3 s) of frame times (`FrameTimingManager`'s CPU and GPU work time, not the vsync interval) go to `AfterWarmup(hint, frameMs, policy)`. The median picks the tier, and the measure wins over the hint.
+- **Each frame:** EffectDirector calls `state = DeviceTierRule.Step(state, frameMs, Time.unscaledDeltaTime, DeviceTierRule.Warning(thermalPort), app.effectPolicy.tiers, app.effectPolicy.guard)`. This replaces calling `EffectGuardRule.Step` itself. Then:
+  - `LifeContext.Loops = LoopsCap(state, app.effectPolicy.loops, tiers)`;
+  - a showcase use's `Still |= ShowcaseStill(use.Showcase, state.Tier, tiers)`;
+  - every gate's floor is `Floor(kind, state, thermal, tiers)`.
+- **The thermal port:** `IThermalState`, an Adaptive Performance provider on Samsung, null elsewhere.
+- **The defaults** are a record, edited in 1.2.5 beside the Frame guard; the Thursday device sessions tune them. They are: the warm-up 3 s and 30 frames; Low over 25 ms, High under 12 ms; the hint 3072 / 6144 MB or a "low" GPU class; the headroom under 20 ms for 30 s; the tiers Low 1 loop / no showcase / Calm, Mid 3 / yes / Full, High 5 / yes / Full.
+- **Decided while porting (the builder's, to confirm):**
+  1. **The tier's loops cap the policy's own.** `LoopsCap` is `min(policy loops, tier loops)`, and High's headroom adds 1 per 30 s up to the tier's 5. So High starts at the policy's 3, not at 5: the gain is earned.
+  2. **What drops the gain.** Over budget (any guard step) or a thermal warning drops the gain to 0 and restarts the count. A frame at 20 ms or more restarts the count only.
+  3. **"No showcase" on Low** shows a showcase use still (its end at once, through the director's existing Still), never hidden.
+  4. **Imminent counts as a warning**, as well as Throttling.
+  5. **The thermal drop follows the guard's ladder:** Full → Calm → Still.
+- **Open question, with a recommendation:**
+  17. **The GPU class.** SystemInfo has no class. **Recommended:** the host maps `SystemInfo.graphicsDeviceName` through a small table in the Editor-tunable record later, "" (unknown) until then. The measure decides anyway.

@@ -124,7 +124,8 @@ namespace TileStories.Wall
             }
             // the continuous loops leave one slot to the wall's occasional runs (the birds, a guest) while any is in view: always-on hosts
             // would otherwise hold every slot and the occasional ones would never play
-            int loopCap = ctx.Loops - (ctx.Loops > 1 && all.Any(x => x.S.On && !x.S.Still && x.U.Trigger == LifeTrigger.Every) ? 1 : 0);
+            // an open On-tap float's idle takes its slot first (LoopsTaken)
+            int loopCap = ctx.Loops - (ctx.Loops > 1 && all.Any(x => x.S.On && !x.S.Still && x.U.Trigger == LifeTrigger.Every) ? 1 : 0) - ctx.LoopsTaken;
             var due = new List<(LifeUse U, LifeRun R, LifeUseState S)>();
             foreach (var x in all)
             {

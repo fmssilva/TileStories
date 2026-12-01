@@ -97,28 +97,19 @@ namespace TileStories.Wall
         public readonly List<ItemProblem> Problems = new List<ItemProblem>();
     }
 
-    // Where the float stands in the world (App › 1.3 › On tap › Placement): laid on the wall's plane (the default), or at the same spot
-    // facing the phone
+    // Where the float stands in the world (the composer's Facing part, App › 1.3.5 › Compose): laid on the wall's plane (the default),
+    // or at the same spot facing the phone
     public enum TapFloatPlacement
     {
         Wall,
         Phone,
     }
 
-    // What ties the float to its marker (App › 1.3 › On tap › Line, a design cell each style declares)
-    public enum TapLine
-    {
-        Straight,
-        Spring,
-        None,
-    }
-
-    // How the line enters with the float (the look's form, effectGate): Straight draws from the marker, Spring's coil settles with a
-    // small bounce; Calm: shown still; Reduced: a fade; Still: shown at once; no line
+    // How the line enters with the float (the look's form, effectGate): drawn from the marker; shown (Calm, Still, a Spring's coil, a
+    // Pencil's dashes); a fade (Reduced); no line
     public enum TapLineEntrance
     {
         Draw,
-        Settle,
         Shown,
         Fade,
         None,

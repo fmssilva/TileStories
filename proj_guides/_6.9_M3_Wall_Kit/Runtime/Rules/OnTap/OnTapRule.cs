@@ -17,8 +17,8 @@ namespace TileStories.Wall
     //     place offers, at most RowMax in one row that never wraps, more a warning); the media slot ("media") is the place's one
     //     medium's own button, or Media with its chooser when it offers several (OnTapSettings.media); the search's summary card has
     //     its own list (found). A coming-soon place, or one with no card, offers none: its tag opens its card's Coming soon state;
-    //   - in the world: the placement (On the wall, Facing the phone; a lifted look always faces the phone), the Line (a design cell,
-    //     each style's own) and its entrance; where the float stands is OnTapSpotRule's.
+    //   - in the world: the placement (the composer's Facing part: On the wall, Facing the phone; a lifted look always faces the phone)
+    //     and the line's entrance; the float's parts are OnTapComposeRule's plan (round L2b), where it stands OnTapSpotRule's.
     // No action, medium or word is named here but the media slot's own key: each is the registry's.
     // Whether a press is a tap (a drag of the wall never taps a place) is one rule with the card's: README question 5.
     public static class OnTapRule
@@ -32,10 +32,6 @@ namespace TileStories.Wall
         public static readonly ItemListSpec ButtonsSpec = new ItemListSpec("On tap › Buttons", ActionScope.Place, RowMax, "button");
         public static readonly ItemListSpec MediaSpec = new ItemListSpec("On tap › Media", ActionScope.Place, 0, "medium");
         public static readonly ItemListSpec FoundSpec = new ItemListSpec("On tap › From the search", ActionScope.Place, RowMax, "button");
-
-        // On tap's Line: a design field, each style's own (Premium Straight, Playful Spring)
-        public static readonly KnobDef LineDef = new KnobDef("line", "app.onTap.line", "Line", new[] { "straight", "spring", "none" },
-            new Dictionary<string, string> { ["premium"] = "straight", ["playful"] = "spring" });
 
         // The On-tap components the looks pick by key (W's catalogue, the Lab's TAP_TAGS and TAP_ACTS)
         public static readonly IReadOnlyList<TapTag> Tags = new[]
@@ -165,26 +161,19 @@ namespace TileStories.Wall
                 .Concat(ItemListRule.Problems(settings.found, registry, FoundSpec)).ToList();
         }
 
-        // Where the float stands: Facing the phone when the author says so or the look lifts its parts off the wall (Floating panels:
-        // on_wall, depth_cm), else on the wall's plane
-        public static TapFloatPlacement FloatPlacementOf(string placement, bool lifted) =>
-            lifted || placement == "phone" ? TapFloatPlacement.Phone : TapFloatPlacement.Wall;
+        // Where the float stands (tapPaint's onWall): Facing the phone when the plan's Facing part says so or the look lifts its parts
+        // off the wall (Floating panels: on_wall, depth_cm), else on the wall's plane
+        public static TapFloatPlacement FloatPlacementOf(string facing, bool lifted) =>
+            lifted || facing == "phone" ? TapFloatPlacement.Phone : TapFloatPlacement.Wall;
 
-        // The Line for the phone's style and mode (a design cell: the cell, else the style's own)
-        public static TapLine LineOf(OnTapSettings settings, string style, string mode)
+        // How the line enters with the float, by the look's form (on-tap-compose.css): Full draws it from the marker, but a Spring's coil
+        // and a Pencil's dashes show at once; Calm shows it still; Reduced fades it in; Still shows it at once; Line None: no line
+        public static TapLineEntrance LineEntrance(string line, EffectForm form)
         {
-            string v = ThemeCellRule.Resolve(LineDef, settings?.line, null, style, mode).Value;
-            return v == "spring" ? TapLine.Spring : v == "none" ? TapLine.None : TapLine.Straight;
-        }
-
-        // How the line enters with the float, by the look's form (its gate): Straight draws, Spring settles; Calm shows it still;
-        // Reduced fades it in; Still shows it at once
-        public static TapLineEntrance LineEntrance(TapLine line, EffectForm form)
-        {
-            if (line == TapLine.None) return TapLineEntrance.None;
+            if (line == "none") return TapLineEntrance.None;
             switch (form)
             {
-                case EffectForm.Full: return line == TapLine.Spring ? TapLineEntrance.Settle : TapLineEntrance.Draw;
+                case EffectForm.Full: return line == "spring" || line == "pencil" ? TapLineEntrance.Shown : TapLineEntrance.Draw;
                 case EffectForm.Reduced: return TapLineEntrance.Fade;
                 default: return TapLineEntrance.Shown;
             }

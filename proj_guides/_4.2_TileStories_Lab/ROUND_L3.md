@@ -17,12 +17,13 @@ Build (mark each item's Unity path):
 7. **Wall Life parts as templates** (the `LifeTemplateRegistry` shape): each part a record; Editor rows.
 8. **Passive rows:** place vocabularies, `TAP_ROW_MAX`.
 9. **`tree.js` TODO sync** with the index's `labTodos`; the **NO EFFECT** decision recorded (Rec A: Unity backlog; each block declares its own rows' behaviour).
+10. **On tap line fix (from the M3 kit port):** when the joint lies within an elbow of the clearance column, the line ends 16 pt past the joint; run it straight to the joint (as the kit does).
 Contrast: every look change passes test15k [contrast], sunlit wall included.
 TEST PLAN:
 - Baseline: none.
 - Tier Feature: the test files of the items touched + test15k, test15n, test10x, test10y, `runtest8.ps1 -tabs places`; console scenes for each new flow.
 - Heavy lock for every run. ≤ 20 min first runs (reruns of reds reported apart).
-Stop when: 1-9 built, prints saved, rows in the index, feature tests green. Budget stop: 1, 2, 5; hand off the rest.
+Stop when: 1-10 built, prints saved, rows in the index, feature tests green. Budget stop: 1, 2, 5; hand off the rest.
 Docs: `PROTOTYPE_STRUCTURE.md` rows, module headers (≤ 15-word line 1), `EditorIndex.json` rows (`render_index.py --check`).
 Out: Unity; publishing; paid calls. Git: none.
 WORKER MODEL: Opus + high. SUBAGENTS: at most one, for the coverage table (Sonnet + medium).

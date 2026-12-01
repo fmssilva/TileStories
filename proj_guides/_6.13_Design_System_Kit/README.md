@@ -10,7 +10,7 @@ Lab where it is decided, else from the plan, with records and EditMode tests, re
   - the app's one action registry: register, find, resolve an unknown key with its reason, offers, label, pin, stays, run, the Editor's choices and the guard's problems (`ActionRegistry`, `ActionDef`, `ActionContext`);
   - the item list every host holds (`ItemRef`, `ItemListSpec`) and its rule: the author's order, unknown and unoffered items dropped (the unknown named), icon and words, the label, the pin, a cap that warns and returns what it hides (`ItemListRule`);
   - the theme as data (`ThemeTable`, `TokenDef`, `KnobOptionDef`, `KnobDef`, `CellValue`) and its resolve for a look (`ThemeTableRule`: the Lab → Unity parity reference);
-  - a design cell for style × mode with each style's own (`ThemeCellRule`: the fourteen knobs, On tap's Line, any component option);
+  - a design cell for style × mode with each style's own (`ThemeCellRule`: the fourteen knobs, On tap's Recipe, any component option);
   - the one generated sheet: its root classes, their order and their declarations, and the classes a root carries (`GeneratedSheetSpec`);
   - the nine presets (Rise, Pop, Fade, Grow, Reveal, Drop, Slide, Side and the exit Fade) on the motion tokens, gated by M2's `MotionRule` and a look's form (`EnterExitPresetRule`);
   - the literal guard's patterns, files and ratchet (`LiteralGuardSpec`, in the tests).

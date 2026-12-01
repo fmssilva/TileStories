@@ -188,7 +188,7 @@ namespace TileStories.Services
         public IReadOnlyList<string> ModeKeys => Modes.Select(m => m.Key).ToList();
     }
 
-    // A design cell's declaration (a theme knob, a component option, a screen's design field such as On tap's Line): its path, its
+    // A design cell's declaration (a theme knob, a component option, a screen's design field such as On tap's Recipe): its path, its
     // name in the Editor, its closed options, and each style's own option (what that style's new cell starts with and its empty cell
     // shows: Premium Straight, Playful Spring). A design field varies by Style x Mode only (call 37 a).
     public sealed class KnobDef

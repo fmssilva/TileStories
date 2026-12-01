@@ -11,6 +11,9 @@ GEO, UNI, FAC = R + 'Geometry/WallShapeRule.cs', R + 'Units/WallUnits.cs', R + '
 SEC, ZON, COP = R + 'Sections/WallSectionRule.cs', R + 'Sections/WallZoneRule.cs', R + 'Copy/WallCopyRule.cs'
 ARS, LAW, TAP = R + 'Session/ArSessionRule.cs', R + 'Session/LookAwayRule.cs', R + 'OnTap/OnTapRule.cs'
 SPOT = R + 'OnTap/OnTapSpotRule.cs'
+COMP, ROUTE, ARC = R + 'OnTap/OnTapComposeRule.cs', R + 'OnTap/OnTapRouteRule.cs', R + 'OnTap/OnTapArcRule.cs'
+FACE, IDLE, GUARD = R + 'OnTap/OnTapFacingRule.cs', R + 'OnTap/OnTapIdleRule.cs', R + 'WallLife/EffectGuardRule.cs'
+TIER = R + 'WallLife/DeviceTierRule.cs'
 WLL, WLT, WLD = R + 'WallLife/WallLifeLookRule.cs', R + 'WallLife/WallLifeTriggerRule.cs', R + 'WallLife/WallLifeDirector.cs'
 FREC = 'Runtime/Records/WallFaceRecords.cs'
 M = [
@@ -136,9 +139,9 @@ M = [
     ('T18 the hidden buttons dropped', TAP, 'row.Hidden.AddRange(res.Hidden.Select(Slot));', ''),
     ('T19 the row problems dropped', TAP, 'row.Hidden.AddRange(res.Hidden.Select(Slot));\n            row.Problems.AddRange(res.Problems);', 'row.Hidden.AddRange(res.Hidden.Select(Slot));'),
     ('T20 the search row is the buttons', TAP, 'ItemListRule.Resolve(settings.found, registry, FoundSpec', 'ItemListRule.Resolve(settings.buttons, registry, FoundSpec'),
-    ('T21 a lifted look on the wall', TAP, 'lifted || placement == "phone"', 'placement == "phone"'),
-    ('T22 the Line ignores its cell', TAP, 'ThemeCellRule.Resolve(LineDef, settings?.line, null, style, mode)', 'ThemeCellRule.Resolve(LineDef, null, null, style, mode)'),
-    ('T23 Calm draws the line', TAP, 'default: return TapLineEntrance.Shown;', 'default: return line == TapLine.Spring ? TapLineEntrance.Settle : TapLineEntrance.Draw;'),
+    ('T21 a lifted look on the wall', TAP, 'lifted || facing == "phone"', 'facing == "phone"'),
+    ('T22 a coil drawn on', TAP, 'line == "spring" || line == "pencil" ? TapLineEntrance.Shown', 'line == "pencil" ? TapLineEntrance.Shown'),
+    ('T23 Calm draws the line', TAP, 'default: return TapLineEntrance.Shown;', 'default: return TapLineEntrance.Draw;'),
     ('T24 Reduced shows the line at once', TAP, 'case EffectForm.Reduced: return TapLineEntrance.Fade;', 'case EffectForm.Reduced: return TapLineEntrance.Shown;'),
     ('T25 the media slot offered without media', TAP, 'MediaSpec, ctx).Shown.Count > 0;', 'MediaSpec, ctx).Shown.Count >= 0;'),
     ('T26 the Editor misses the buttons', TAP, 'return ItemListRule.Problems(settings.buttons, registry, ButtonsSpec)\n                .Concat(', 'return new List<ItemProblem>()\n                .Concat('),
@@ -159,6 +162,76 @@ M = [
     ('P15 a corner a full step out', SPOT, 'double q = d * Math.Sqrt(0.5);', 'double q = d;'),
     ('P16 no Line at most reaches nothing', SPOT, '(lineCm > 0 ? lineCm : 60)', 'lineCm'),
     ('P17 the scale unbounded', SPOT, 'Math.Max(1, Math.Min(1.25, zoom))', 'Math.Max(1, zoom)'),
+    # The composer (src/world/on-tap-compose.js; test15n [compose], [recipes], [fallback])
+    ('K1 LAB test15n: Line None loses its need', COMP, 'new TapPartDef("none", "None", "no line", "none", "string", TapNeed.PartNot(Place, "On strings needs a line", "strings"))', 'new TapPartDef("none", "None", "no line", "none", "string")'),
+    ('K2 an env need never fails', COMP, 'if (!(env.Get(n.Env) >= n.Min)) return n;', 'if (false) return n;'),
+    ('K3 a not-in need ignored', COMP, 'if (n.Not != null && n.Not.Contains(v) || n.In != null && !n.In.Contains(v)) return n;', 'if (n.In != null && !n.In.Contains(v)) return n;'),
+    ('K4 an in need ignored', COMP, 'if (n.Not != null && n.Not.Contains(v) || n.In != null && !n.In.Contains(v)) return n;', 'if (n.Not != null && n.Not.Contains(v)) return n;'),
+    ('K5 the overrides ignored', COMP, 'over.TryGetValue(part.Key, out var o) && !string.IsNullOrEmpty(o) && o != FromRecipe ? o : own', 'own'),
+    ('K6 "recipe" read as an option', COMP, '&& o != FromRecipe ? o : own', '? o : own'),
+    ('K7 an unknown key taken silently', COMP, 'warns.Add(new TapComposeWarning(part.Key, want, own, part.Name + ": no option " + want + ": using the recipe\'s " + (part.Def(own)?.Name ?? own)));', ''),
+    ('K8 the fallback ignored', COMP, '!string.IsNullOrEmpty(d.Fallback) && !seen.Contains(d.Fallback) ? d.Fallback : ', ''),
+    ('K9 a silent change', COMP, 'if (k != want) warns.Add(', 'if (false) warns.Add('),
+    ('K10 the last failed need named', COMP, 'first = first ?? f;', 'first = f;'),
+    ('K11 the place\'s marker loses', COMP, 'if (!string.IsNullOrEmpty(placeTapMarker)) over[Marker] = placeTapMarker;', ''),
+    ('K12 an unknown cell silent', COMP, 'else if (v.Unknown != "") over[part] = v.Unknown;', ''),
+    ('K13 the Recipe cell ignored', COMP, 'ThemeCellRule.Resolve(RecipeDef, settings?.recipe, null, style, mode).Value', 'ThemeCellRule.Resolve(RecipeDef, null, null, style, mode).Value'),
+    ('K14 Playful\'s default the Plaque', COMP, '["premium"] = "plaque", ["playful"] = "balloon" }', '["premium"] = "plaque", ["playful"] = "plaque" }'),
+    ('K15 the Marker part on any place', COMP, 'open && !docked && hasModelOrRegion && plan != null', 'open && !docked && plan != null'),
+    ('K16 Reduce Motion keeps the entrance', COMP, 'form == EffectForm.Reduced ? "fade" : ', ''),
+    ('K17 a recipe record changed', COMP, '"post", "direct", "dot", "inline", "wall", "swing", "sway")', '"post", "direct", "dot", "inline", "wall", "swing", "none")'),
+    # The line's route (tcpRoute, tcpCoil)
+    ('O1 the elbow not scaled', ROUTE, 'double r = OnTapDecl.ElbowPt * s;', 'double r = OnTapDecl.ElbowPt;'),
+    ('O2 always round the right side', ROUTE, 'int side = e.X >= m.X + m.W / 2 ? 1 : -1;', 'int side = 1;'),
+    ('O3 hugging the model', ROUTE, '? m.X + m.W + ClearPt * s : m.X - ClearPt * s', '? m.X + m.W : m.X'),
+    ('O4 round a model it misses', ROUTE, 'route == "direct" || model == null || !Crosses(a, e, model.Value)', 'route == "direct" || model == null'),
+    ('O5 the coil not eased', ROUTE, 'double env = Math.Min(1, Math.Min(ss / ease, (tot - ss) / ease))', 'double env = 1'),
+    ('O6 the spring not coiled', ROUTE, 'return kind == "spring" ? Coil(basePts, s) : basePts;', 'return basePts;'),
+    ('O7 from the marker, not its ring', ROUTE, 'var basePts = Route(Start(a, e, ringRadius), e,', 'var basePts = Route(a, e,'),
+    ('O8 String straight when direct', ROUTE, 'if (curve)\n                    return Bezier(', 'if (false)\n                    return Bezier('),
+    ('O10 a halo on one side', ROUTE, 'WidthPt(kind, s) + 2 * OnTapDecl.HaloPt * s', 'WidthPt(kind, s) + OnTapDecl.HaloPt * s'),
+    ('O11 one ring for a shown marker', ROUTE, '(marker == "show" ? OnTapDecl.RingShowPt : OnTapDecl.RingPt)', 'OnTapDecl.RingPt'),
+    ('O12 the Lab\'s elbow past the joint', ROUTE, 'if (Math.Abs(e.X - cx) <= r + 1)\n            {', 'if (false)\n            {'),
+    # The arc (tcpArc)
+    ('Q1 always under the marker', ARC, 'bool down = a.Y + r + disc / 2 + lab <= bandY1;', 'bool down = true;'),
+    ('Q2 the span uncapped', ARC, 'Math.Min(Math.PI * 0.95, 0.72 * (n - 1))', '0.72 * (n - 1)'),
+    ('Q3 the labels outside the box', ARC, 'y1 = Math.Max(y1, y + disc / 2 + lab);', 'y1 = Math.Max(y1, y + disc / 2);'),
+    ('Q4 the model not an obstacle', ARC, 'if (model != null) o.Add(model.Value);', ''),
+    ('Q5 the arc not an obstacle', ARC, 'if (arc != null) o.Add(arc.Box);', ''),
+    ('Q6 Ring turn ignored', ARC, 'var media = ringTurnOpen ? row.FirstOrDefault', 'var media = false ? row.FirstOrDefault'),
+    # The hinge (tapDepth; test15n [turn])
+    ('H1 LAB test15n: the hinge the whole yaw', FACE, '(a - hingeDeg) * (yawDeg > 0 ? 1 : -1)', 'a * (yawDeg > 0 ? 1 : -1)'),
+    ('H2 facing the phone hinges', FACE, 'facing == "wall" && a > hingeDeg', 'a > hingeDeg'),
+    ('H3 always the left edge', FACE, 'return new TapFacing(hinge, yawDeg > 0,', 'return new TapFacing(hinge, false,'),
+    ('H4 leaning while hinged', FACE, 'facing.HingeDeg != 0 ? 0 : lean', 'lean'),
+    # The idle (tcpIdle, tcpHeld; test15n [idle])
+    ('I1 Calm not halved', IDLE, 'if (form == EffectForm.Calm && look.calm?.kind == LookForms.Changes)', 'if (false)'),
+    ('I2 Reduce Motion keeps it moving', IDLE, 'if (form == EffectForm.Reduced || form == EffectForm.Still) return', 'if (form == EffectForm.Still) return'),
+    ('I3 a big float\'s corner past 4 pt', IDLE, 'double tilt = Math.Min(Math.Min(OnTapDecl.IdleMaxDeg, Num(look, "tilt_deg", form)), turnCap);', 'double tilt = Math.Min(OnTapDecl.IdleMaxDeg, Num(look, "tilt_deg", form));'),
+    ('I4 the travel uncapped', IDLE, 'double amp = Math.Min(OnTapDecl.IdleMaxPt, Num(look, "amp_pt", form));', 'double amp = Num(look, "amp_pt", form);'),
+    ('I5 not held after the finger lifts', IDLE, 'fingerDown || secondsSinceUp < OnTapDecl.IdleHoldS', 'fingerDown'),
+    # The frame guard (frameGuardStep, effectGuardForm; test15n [guard])
+    ('E1 never back', GUARD, 'if (under >= policy.back_s)', 'if (false)'),
+    ('E2 no cap on the steps', GUARD, 'if (over >= policy.over_s && steps < MaxSteps)', 'if (over >= policy.over_s)'),
+    ('E3 a good frame keeps the over time', GUARD, 'over = 0;\n                under += dt;', 'under += dt;'),
+    ('E4 highest priority first', GUARD, 'new[] { "wall life", "marker effect", "idle" }', 'new[] { "idle", "marker effect", "wall life" }'),
+    ('E5 one step quiets every kind', GUARD, 'int n = Order.Count, d = steps / n + (r < steps % n ? 1 : 0);', 'int n = Order.Count, d = steps;'),
+    ('E6 a step every frame once over', GUARD, 'steps++;\n                    over = 0;', 'steps++;'),
+    ('D25 the open float\'s idle takes no slot', WLD, ' - ctx.LoopsTaken;', ';'),
+    # The device tier (the developer's decision, 2026-12-01)
+    ('V1 the hint wins over the measure', TIER, 'return new DeviceTierState(measured ?? FromHint(hint, p), measured.HasValue);', 'return new DeviceTierState(FromHint(hint, p), measured.HasValue);'),
+    ('V2 the mean, not the median', TIER, 'double m = Median(frameMs);', 'double m = frameMs.Average();'),
+    ('V3 a handful of frames decides', TIER, 'if (frameMs == null || frameMs.Count < Math.Max(1, p.min_samples)) return null;', 'if (frameMs == null || frameMs.Count < 1) return null;'),
+    ('V4 a low GPU class ignored', TIER, 'if (hint.RamMb < p.hint_low_ram_mb || hint.GpuClass == "low") return DeviceTier.Low;', 'if (hint.RamMb < p.hint_low_ram_mb) return DeviceTier.Low;'),
+    ('V5 no headroom gain', TIER, 'bonus = Math.Min(bonus + 1, DefOf(st.Tier, p).loops);', 'bonus = Math.Min(bonus, DefOf(st.Tier, p).loops);'),
+    ('V6 every tier gains', TIER, 'if (st.Tier != DeviceTier.High || frameMs >= p.headroom_ms)', 'if (frameMs >= p.headroom_ms)'),
+    ('V7 a slow frame keeps the count', TIER, 'return new DeviceTierState(st.Tier, st.Measured, 0, st.LoopBonus, g);', 'return new DeviceTierState(st.Tier, st.Measured, st.HeadroomS, st.LoopBonus, g);'),
+    ('V8 the gain kept over budget', TIER, 'if (g.Steps > 0 || thermal != ThermalWarning.None) return new DeviceTierState(st.Tier, st.Measured, 0, 0, g);', 'if (thermal != ThermalWarning.None) return new DeviceTierState(st.Tier, st.Measured, 0, 0, g);'),
+    ('V9 past the tier loops', TIER, 'return Math.Min(max, Math.Min(policyLoops, max) + Math.Max(0, st.LoopBonus));', 'return Math.Min(policyLoops, max) + Math.Max(0, st.LoopBonus);'),
+    ('V10 heat ignored', TIER, 'if (thermal != ThermalWarning.None) f = f == EffectForm.Full ? EffectForm.Calm : EffectForm.Still;', ''),
+    ('V11 the starting form ignored', TIER, 'var f = FormOf(DefOf(st.Tier, p).form);', 'var f = EffectForm.Full;'),
+    ('V12 the guard floor ignored', TIER, 'if (g.HasValue && g.Value > f) f = g.Value;', ''),
+    ('V13 Low plays showcases', TIER, 'showcase && !DefOf(tier, p).showcase', 'false'),
     # Wall Life's looks
     ('W1 the knobs not read', WLL, 'if (k != null && !string.IsNullOrEmpty(k.key)) f.Knobs[k.key] = k.value ?? "";', 'if (false) f.Knobs[k.key] = k.value ?? "";'),
     ('W2 same is missing', WLL, 'case LookForms.Same: return EffectFormDecl.Same;', 'case LookForms.Same: return EffectFormDecl.Missing;'),

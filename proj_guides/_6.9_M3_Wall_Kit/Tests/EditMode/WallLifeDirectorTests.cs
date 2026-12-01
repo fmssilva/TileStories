@@ -68,6 +68,9 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(Of(due, "tram").Waiting, "the slots are full: the tram waits");
             var alone = WallLifeDirector.Step(new LifeDirectorState(), Resting().Where(u => u.Trigger == LifeTrigger.Loop).ToList(), new LifeContext { Now = 0.1, Loops = 3 }, () => 0.5);
             Assert.IsTrue(alone.All(x => x.Env > 0 && !x.Waiting), "with no occasional run in view all three hosts play");
+            var idle = WallLifeDirector.Step(new LifeDirectorState(), Resting().Where(u => u.Trigger == LifeTrigger.Loop).ToList(), new LifeContext { Now = 0.1, Loops = 3, LoopsTaken = 1 }, () => 0.5);
+            Assert.AreEqual(2, idle.Count(x => x.Env > 0), "test15n [idle]: an open float's idle takes one of the 3 loops in view");
+            Assert.AreEqual(1, idle.Count(x => x.Waiting));
         }
 
         [Test]

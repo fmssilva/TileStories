@@ -105,18 +105,75 @@ namespace TileStories.Data
 
     // App policy's "What plays at once" (Editor node 1.5 app.policy.what-plays-at-once; the Lab's D.app.effectPolicy): showcase moments
     // at once, Wall Life loops in view, and the wall during a tour ("dim": the told place in the spotlight; "asis"). A wall may only
-    // be quieter (1.5's help): its own quieter overrides are 3.1.1's, later.
+    // be quieter (1.5's help): its own quieter overrides are 3.1.1's, later. The frame guard (1.2.5): EffectGuardRule.
     [Serializable]
     public class EffectPolicy
     {
         public int showcase = 1;
         public int loops = 3;
         public string tour = "dim";
+        public EffectGuardPolicy guard = new();
+        public DeviceTierPolicy tiers = new();
     }
 
-    // App > Screens > On tap (Editor node 1.3 app.screens.on-tap; the Lab's D.app.onTap, round M2): three item lists over the app's one
-    // action registry (Services' ItemRef: an action, its icon and words over the action's own, On/Off), the float's placement, its Line
-    // (a design cell: each style's own, Premium Straight, Playful Spring) and how far the line reaches on the real wall.
+    // The frame guard's numbers (App > 1.2.5 > Frame guard; the Lab's D.app.effectPolicy.guard, round L2b): over budget_ms for over_s,
+    // the loops drop one form; back_s under it, they all come back. PROPOSED until the Thursday device sessions measure them.
+    [Serializable]
+    public class EffectGuardPolicy
+    {
+        public float budget_ms = 33;
+        public float over_s = 2;
+        public float back_s = 10;
+    }
+
+    // How effects adapt to the phone at run time (the developer, 2026-12-01: never a per-device setting; DeviceTierRule; App > 1.2.5
+    // beside the frame guard): a 3 s warm-up's median frame time picks the tier (the RAM and GPU class only a hint until it is measured),
+    // each tier's loops in view, showcase and starting form, and High's headroom. Defaults: the Thursday device sessions tune them.
+    [Serializable]
+    public class DeviceTierPolicy
+    {
+        public float warmup_s = 3;
+        // fewer frames than this in the warm-up: the hint decides
+        public int min_samples = 30;
+        // the warm-up's median frame time (ms, the frame's work, not the vsync wait): over low_ms Low, under high_ms High, else Mid
+        public float low_ms = 25;
+        public float high_ms = 12;
+        // the hint: under hint_low_ram_mb or a "low" GPU class Low; from hint_high_ram_mb with a GPU class not "low" High; else Mid
+        public int hint_low_ram_mb = 3072;
+        public int hint_high_ram_mb = 6144;
+        // High only: frames under headroom_ms for headroom_s raise the loops in view by 1, up to the tier's loops
+        public float headroom_ms = 20;
+        public float headroom_s = 30;
+        public List<DeviceTierDef> tiers = new()
+        {
+            new DeviceTierDef("low", 1, false, "calm"), new DeviceTierDef("mid", 3, true, "full"), new DeviceTierDef("high", 5, true, "full"),
+        };
+    }
+
+    // One tier: its key ("low" | "mid" | "high"), its most loops in view, whether a showcase plays (else it shows still), its starting
+    // form ("full" | "calm": the floor of every loop)
+    [Serializable]
+    public class DeviceTierDef
+    {
+        public string tier = "";
+        public int loops = 3;
+        public bool showcase = true;
+        public string form = "full";
+
+        public DeviceTierDef() { }
+
+        public DeviceTierDef(string tier, int loops, bool showcase, string form)
+        {
+            this.tier = tier ?? "";
+            this.loops = loops;
+            this.showcase = showcase;
+            this.form = form ?? "full";
+        }
+    }
+
+    // App > Screens > On tap (Editor node 1.3 app.screens.on-tap; the Lab's D.app.onTap, rounds M2 and L2b): three item lists over the
+    // app's one action registry (Services' ItemRef: an action, its icon and words over the action's own, On/Off), how far the line
+    // reaches on the real wall, and the composer's cells (1.3.5: OnTapComposeRule): the Recipe and each part's override.
     //   - buttons: the row a tap shows, left to right (at most OnTapRule.RowMax shown, more a warning); "media" is the media slot;
     //   - media: what the media slot offers (one medium: its own button; several: Media and its chooser);
     //   - found: the summary card's row when a place picked in the search is off the screen.
@@ -137,11 +194,19 @@ namespace TileStories.Data
         {
             new ItemRef("card", "lines", "tap_story"), new ItemRef("save", "heart", "tap_save"), new ItemRef("take", "route", "tap_take"),
         };
-        // "wall" (On the wall) | "phone" (Facing the phone)
-        public string placement = "wall";
-        // a design cell per style x mode ("straight" | "spring" | "none"); empty = the style's own
-        public List<ScopeCell> line = new();
         // Line at most, in cm on the real wall
         public float line_cm = 60;
+        // the Recipe: a design cell per style x mode (a recipe key); empty = the style's own (Premium Plaque, Playful Balloon bunch)
+        public List<ScopeCell> recipe = new();
+        // each part's override: design cells per style x mode, "recipe" or one of the part's options; a part not listed = the recipe's
+        public List<TapComposeCells> compose = new();
+    }
+
+    // One part's override cells (D.app.onTap.compose.<part>; JsonUtility reads no dictionary): the part key (OnTapComposeRule.Order)
+    [Serializable]
+    public class TapComposeCells
+    {
+        public string part = "";
+        public List<ScopeCell> cells = new();
     }
 }

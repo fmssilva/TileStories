@@ -5,8 +5,8 @@ using System.Linq;
 namespace TileStories.Services
 {
     // A design cell's value for one style x mode (the Lab's core/theme.js wallThemeAt + core/scope.js pv for a design field): the
-    // theme's fourteen knobs, and any other design field that declares each style's own option (On tap's Line: Premium Straight, Playful
-    // Spring; a component option). It never decides what an empty cell shows itself: ProfileValues.Get does (a design cell shows the
+    // theme's fourteen knobs, and any other design field that declares each style's own option (On tap's Recipe: Premium Plaque, Playful
+    // Balloon bunch; a component option). It never decides what an empty cell shows itself: ProfileValues.Get does (a design cell shows the
     // style's own, call 37 b), over the KnobDef's ScopeField.
     //   - The wall's slot wins over the app's, slot by slot: a wall that declares the slot reads its own cells, and an empty one shows
     //     the style's own, never the app's (the Lab's wallThemeAt);
