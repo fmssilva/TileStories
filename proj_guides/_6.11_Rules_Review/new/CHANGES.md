@@ -14,7 +14,7 @@
 | Architect | `CLAUDE.md` + Architect packet + `.clinerules/00-60` + worker packet head/§1/§8 | **34.8 k** (budget ~86 k) + `__Architect_Todo.md` 2.4 k |
 | Before | worker: `.clinerules` 320 k + `EDITOR_INDEX.md` 169 k + packet 23 k + skills index 3 k | ≈ 515 k |
 | | Architect: `.clinerules` minus `10` 95 k + packet 19 k + index 3 k + slices of `10`/index | ≈ 118 k + |
-- Per round on top (worker): round section ≤ 5 k; `ctx.py` ≤ 45 k; Unity-block must-reads 12.3 k (+ `editor-rows` 2.9 k).
+- Per round on top (worker): round section ≤ 5 k; `ctx.py` ≤ 70 k; Unity-block must-reads 12.3 k (+ `editor-rows` 2.9 k).
 - Loss audit restorations (22 bullets): `_6.11` `E_loss_audit.md`.
 - Skills load only by the must-read table or a trigger; Architect skills never reach a worker's always-read set.
 

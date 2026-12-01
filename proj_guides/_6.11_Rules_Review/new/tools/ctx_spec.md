@@ -29,7 +29,8 @@ Replaces `10-structure.md` §5 (the hand-written tree) and "read `EDITOR_INDEX.m
 7. **Tokens:** every `--ts-*` from `Theme.default.uss` (light block; names repeat per mode) with its role line = first sentence of the preceding comment (≤ 100 chars), grouped by prefix; then each component `*Tokens.uss` name + comment.
 8. **Domain material:** its `DOMAINS.md` row: guide, kit, decision-sheet section (`_4.12` heading), Lab files, token sheets.
 9. **Footer:** chars per section + total; warnings (missing descriptions in the domain, ctx errors).
-- Budget: ≤ 45 k chars total; over → truncate step 2's undescribed files first, say so.
+- Budget: ≤ 70 k chars total (cap `ctx` in `DOMAINS.md`; the Architect's decision of 2026-12-01). Over it, cut in this order: shared ground (3) and lower domains (4), then token role lines (7), then Editor help texts and node details (6), and only then the domain's own descriptions (2), shortened, never removed.
+- Never truncated: the domain's subtree (step 2) and the Editor rules 1-7 + cell model. If even the cuts above are not enough, the listings 3, 4, 7 and the node rows of 6 are cut from their ends; the footer says what was cut and points to `--find` / `--node` / `--tree` for the rest.
 
 ## `--find`
 - Searches names AND descriptions of: files, folders, `notes.tsv`; each code file's whole header block; public/internal type and member names (regex over `(public|internal)( static)? (class|struct|enum|interface|record)` and method signatures); EditorIndex tab/node/row names, help, data keys, part ids; token names + role lines; `proj_guides/` file names + `##`/`###` headings.

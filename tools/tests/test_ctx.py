@@ -1,0 +1,654 @@
+"""Tests of tools/ctx.py and tools/ctx_migration_check.py on a small fixture repo built in a temp folder.
+
+Run: python -m unittest discover -s tools/tests -v    (Python 3 standard library only)
+"""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, TOOLS)
+import ctx  # noqa: E402
+import ctx_migration_check  # noqa: E402
+
+GUIDS = {"services": "a" * 32, "ui": "b" * 32, "wall": "c" * 32, "data": "d" * 32, "walltime": "e" * 32,
+         "card": "f" * 32, "edtests": "1" * 32, "editor": "2" * 32}
+
+DOMAINS_MD = """# DOMAINS.md (fixture)
+
+## Settings
+- EditorIndex: proj_guides/_6.1_Editor_Index/EditorIndex.json
+- EditorIndexHead: proj_guides/EDITOR_INDEX.md
+- Notes: tools/notes.tsv
+- STRICT: off
+- Caps: ctx 70k; bigpicture 4k; worker 66k; architect 86k; claude 2k
+- Big: Card
+- Collapsed: Plugins
+
+## Domains
+| Domain | Folder | Level | Status | Editor owners | Guide | Kit | Sheet | Lab files | Token sheets |
+|---|---|---|---|---|---|---|---|---|---|
+| Services | Framework/Services | 0-2 | built | services | _guide_services.md | - | 1 | src/core/* | Services/Runtime/Ui/Theme/Generated/Theme.default.uss |
+| Wall | Framework/Wall | 4 | built | wall | - | - | 2 | - | - |
+| WallTime | Framework/WallTime | 5 | built | time; node:2.6 | _guide_time.md | _kit_time | 3 | src/world/time-* | - |
+| Card | Framework/Card | 8 | built | card | - | - | 5 | - | Card/Runtime/Sheet/CardTokens.uss |
+| TestKit | Framework/TestKit | above | built | - | - | - | - | - | - |
+| Geo | Framework/Geo | 6 | planned | map | - | - | 4 | - | - |
+"""
+
+THEME_USS = """/* GENERATED from the theme asset -- do not edit. */
+
+.ts-app.ts-theme-default.ts-mode-light {
+    /* Surfaces (measured). The second sentence is not the role. */
+    --ts-bg: rgb(244, 240, 232);
+    /* A block: the opaque surface inside its rim */
+    --ts-surface: rgb(255, 255, 255);
+    --ts-surface-2: rgb(244, 240, 232);
+    /* The scrim under a menu over the card, chosen against the worst pixel any picture can have, which is pure white, so a long role line is cut */
+    --ts-scrim: rgba(0, 0, 0, 0.7);
+}
+
+.ts-app.ts-theme-default.ts-mode-dark {
+    /* Dark surfaces (a different comment, same names) */
+    --ts-bg: rgb(20, 18, 16);
+    --ts-surface: rgb(30, 28, 26);
+}
+
+.ts-app.ts-theme-default {
+    /* The base spacing step */
+    --ts-space-4: 16px;
+}
+"""
+
+CARD_TOKENS = """/* The card's OWN tokens: its sizes. Colours are the theme's. */
+.ts-card.ts-theme-default {
+    /* The gap between blocks */
+    --ts-block-gap: 24px;
+}
+"""
+
+TIME_STATE = """using System;
+
+namespace TileStories.WallTime
+{
+    // A move of the wall's time, told to every reader
+    public readonly struct TimeMoved
+    {
+        public readonly string Axis;
+    }
+
+    // The one clock of the wall's time (one per wall, runtime only). It is written only through SetTime.
+    public sealed class TimeState
+    {
+        public void SetTime(string axis, double v) { }
+        internal static int Count(int x) => x;
+    }
+}
+"""
+
+INDEX = {
+    "tabs": [
+        {"id": "tools", "number": "0", "name": "Editor tools", "line": "Outside the tabs: Undo and Redo.", "nodes": [
+            {"id": "tools.scope", "number": "0.2", "name": "The scope bar", "owner": "editor", "status": "decided",
+             "sub": "the editing scope", "help": "Five dimensions.", "rows": [
+                 {"id": "tools.scope.style", "name": "Style", "kind": "row", "status": "decided", "part": "tools:scope",
+                  "help": "Premium and Playful."}]}]},
+        {"id": "markers", "number": "2", "name": "Marker Config", "line": "How every marker looks.", "nodes": [
+            {"id": "markers.search", "number": "2.6", "name": "Select, Filter & Search", "owner": "routes",
+             "status": "decided", "rows": [
+                 {"id": "markers.search.bar", "name": "Search bar", "kind": "row", "status": "decided", "part": "g:6",
+                  "help": "The bar."}]}]},
+        {"id": "places", "number": "3", "name": "Places", "line": "The wall, its zones and its POIs.", "nodes": [
+            {"id": "places.wall", "number": "3.1", "name": "The wall", "owner": "wall", "status": "decided", "role": "[I]",
+             "rows": [], "nodes": [
+                 {"id": "places.wall.time", "number": "3.1.4", "name": "The wall's time", "owner": "time",
+                  "status": "decided", "role": "[I]", "block": "M4-M7", "sub": "the axes and their stops",
+                  "help": "One clock per wall.", "data": ["D.wall.time"], "unity": "TimeState",
+                  "parts": [{"id": "wall:time", "name": "The wall's time", "status": "decided"}],
+                  "rows": [
+                      {"id": "places.wall.time.axes", "name": "The axes", "kind": "row", "status": "decided",
+                       "data": "D.wall.time.axes", "part": "wall:time", "help": "Through the years and The day."},
+                      {"id": "places.wall.time.loupe", "name": "The time loupe", "kind": "group", "status": "later",
+                       "block": "M5", "part": "wall:time", "help": "Another age over the tiles.",
+                       "rows": [{"id": "places.wall.time.loupe.on", "name": "On", "kind": "row", "status": "later",
+                                 "part": "wall:time", "help": "Shows the loupe."}]}]}]},
+            {"id": "places.poi", "number": "3.3", "name": "A POI", "owner": "wall", "status": "decided", "rows": [
+                {"id": "places.poi.built", "name": "Built", "kind": "row", "status": "decided", "owner": "time",
+                 "part": "poi:id", "help": "The years it was built."},
+                {"id": "places.poi.name", "name": "Name", "kind": "row", "status": "decided", "part": "poi:id",
+                 "help": "Its name."}]}]},
+    ]
+}
+
+HEAD_MD = """# The Editor index (fixture)
+
+**Before you add an Editor row:**
+1. **Lowest owner, one home.** A thing lives at the lowest common owner → a reference row.
+2. **Define, assign, place.**
+7. **A new row goes into `EditorIndex.json` first.**
+
+**Marks used in S4:** not part of the rules.
+
+---
+
+## 1 . The rules
+
+### 1.4 · The cell model
+
+The rule for every value that varies by the visitor's options.
+
+**Five dimensions, fixed.** Style, Mode, Language, Audience, Depth.
+
+---
+
+<!-- BEGIN GENERATED -->
+## 4 . The tree
+"""
+
+OLD_TREE = """# Structure
+
+## 5. Complete project file structure
+
+- Assets/
+  - Framework/  -- code that behaves the same for every wall
+    - WallTime/  -- the wall's time
+      - Runtime/  -- assembly TileStories.WallTime
+        - State/TimeState.cs  -- the one clock of the wall's time, one per wall
+        - Gone.cs  -- a file that was deleted long ago
+      - Tests/
+        - EditMode/
+          - WallTime.Tests.EditMode.asmref  -- joins this folder to TileStories.Editor.Tests (by GUID)
+  - Plugins/  -- third-party plugins
+    - Android/
+      - SecureKeyStore.java  -- the device's secret store in the Android Keystore
+
+## 6. Notes
+"""
+
+
+def write(root, rel, text):
+    path = os.path.join(root, *rel.split("/"))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
+def asmdef(root, rel, name, refs, guid, defines=None):
+    write(root, rel, json.dumps({"name": name, "references": refs, "defineConstraints": defines or []}, indent=2))
+    write(root, rel + ".meta", "fileFormatVersion: 2\nguid: %s\n" % guid)
+
+
+def build_fixture(root):
+    fw = "TileStories/Assets/Framework/"
+    write(root, "DOMAINS.md", DOMAINS_MD)
+    write(root, "tools/notes.tsv", "\n".join([
+        "# fixture notes",
+        "tools\trepo tools",
+        "proj_guides\tthe design docs",
+        "TileStories/Assets\tthe Unity project's assets",
+        "TileStories/Assets/Framework\tcode that behaves the same for every wall",
+        "TileStories/Assets/Framework/Services\tthe shared ground every domain reads",
+        "TileStories/Assets/Framework/WallTime\tthe wall's time: one clock per wall",
+        "TileStories/Assets/Framework/WallTime/Runtime\tassembly TileStories.WallTime",
+        "TileStories/Assets/Framework/WallTime/Runtime/State\tthe wall's one clock",
+        "TileStories/Assets/Framework/Card/Runtime/Blocks\tthe block system",
+        "TileStories/Assets/Framework/Card/Runtime/Blocks/Media.json\ta media sample (a JSON file)",
+        "TileStories/Assets/Plugins\tthird-party plugins",
+        "TileStories/Assets/Plugins/Android/SecureKeyStore.java\tthe device's secret store in the Android Keystore",
+        "TileStories/Assets/Framework/Gone\ta folder that no longer exists",
+        "TileStories/Assets/Framework/Card/Runtime/Blocks/*.png\tthe block icons",
+    ]) + "\n")
+    # Services
+    asmdef(root, fw + "Services/Runtime/TileStories.Services.asmdef", "TileStories.Services", [], GUIDS["services"])
+    asmdef(root, fw + "Services/Runtime/Ui/TileStories.Services.Ui.asmdef", "TileStories.Services.Ui",
+           ["TileStories.Services"], GUIDS["ui"])
+    write(root, fw + "Services/Runtime/Words/CardStrings.cs",
+          "namespace TileStories.Services\n{\n    // Pure: the card's UI texts, e.g. the close label. Looked up by key.\n"
+          "    public static class CardStrings\n    {\n        public static string Get(string key) => key;\n    }\n}\n")
+    write(root, fw + "Services/Runtime/Ui/Theme/Generated/Theme.default.uss", THEME_USS)
+    # Wall (+ Data)
+    asmdef(root, fw + "Wall/Runtime/TileStories.Wall.asmdef", "TileStories.Wall",
+           ["TileStories.Data", "TileStories.Services", "Unity.InputSystem"], GUIDS["wall"])
+    asmdef(root, fw + "Wall/Runtime/Data/TileStories.Data.asmdef", "TileStories.Data", ["TileStories.Services"], GUIDS["data"])
+    write(root, fw + "Wall/Runtime/Session/WallSession.cs",
+          "namespace TileStories.Wall\n{\n    // Boots one wall: load, spawn, apply edits.\n    public class WallSession { }\n"
+          "    public class WallZoom { }\n}\n")
+    write(root, fw + "Wall/Runtime/Data/WallConfigData.cs",
+          "namespace TileStories.Data\n{\n    // The wall's object model.\n    public class WallConfigData { }\n}\n")
+    # WallTime
+    asmdef(root, fw + "WallTime/Runtime/TileStories.WallTime.asmdef", "TileStories.WallTime",
+           ["TileStories.Wall", "TileStories.Data", "TileStories.Services", "TileStories.Services.Ui"], GUIDS["walltime"])
+    write(root, fw + "WallTime/Runtime/State/TimeState.cs", TIME_STATE)
+    write(root, fw + "WallTime/Runtime/Rules/Axes/TimeRule.cs",
+          "namespace TileStories.WallTime\n{\n    // The rules every surface reads about the wall's axes.\n"
+          "    public static class TimeRule { }\n}\n")
+    write(root, fw + "WallTime/Runtime/Undescribed.cs", "namespace TileStories.WallTime\n{\n    public class Undescribed { }\n}\n")
+    write(root, fw + "WallTime/Tests/EditMode/WallTime.Tests.EditMode.asmref",
+          json.dumps({"reference": "GUID:" + GUIDS["edtests"]}))
+    write(root, fw + "WallTime/Tests/EditMode/WallTimeStateTests.cs",
+          "namespace TileStories.Editor.Tests\n{\n    // The one clock (TimeState).\n    public class WallTimeStateTests { }\n}\n")
+    # Card: a big domain
+    asmdef(root, fw + "Card/Runtime/TileStories.Card.asmdef", "TileStories.Card",
+           ["TileStories.WallTime", "TileStories.Wall", "TileStories.Data", "TileStories.Services"], GUIDS["card"])
+    write(root, fw + "Card/Runtime/Blocks/BlockRegistry.cs",
+          "namespace TileStories.Card\n{\n    // Every block kind the card can show, with the view that draws it.\n"
+          "    public sealed class BlockRegistry { }\n}\n")
+    write(root, fw + "Card/Runtime/Blocks/Media.json", "{}")
+    write(root, fw + "Card/Runtime/Blocks/icon.png", "png")
+    write(root, fw + "Card/Runtime/Sheet/PoiCardHost.cs",
+          "namespace TileStories.Card\n{\n    // Opens the card when a marker is selected.\n    public class PoiCardHost { }\n"
+          "    public class CardDemoHook { }\n}\n")
+    write(root, fw + "Card/Runtime/Sheet/CardTokens.uss", CARD_TOKENS)
+    # TestKit
+    asmdef(root, fw + "TestKit/EditMode/TileStories.Editor.Tests.asmdef", "TileStories.Editor.Tests",
+           ["TileStories.WallTime", "TileStories.Card"], GUIDS["edtests"], ["UNITY_INCLUDE_TESTS"])
+    write(root, fw + "TestKit/EditMode/AssemblyLevelTests.cs",
+          "namespace TileStories.Editor.Tests\n{\n    // The assembly graph: each runtime assembly has a level.\n"
+          "    public class AssemblyLevelTests\n    {\n"
+          "        static readonly System.Collections.Generic.Dictionary<string, int> Levels = new()\n        {\n"
+          '            ["TileStories.LookKit"] = 0, ["TileStories.Services"] = 1, ["TileStories.Services.Ui"] = 2,\n'
+          '            ["TileStories.Data"] = 3, ["TileStories.Wall"] = 4, ["TileStories.WallTime"] = 5,\n'
+          '            ["TileStories.Geo"] = 6, ["TileStories.Card"] = 8,\n        };\n    }\n}\n')
+    # third-party
+    write(root, "TileStories/Assets/Plugins/Android/SecureKeyStore.java", "// secret store\nclass SecureKeyStore {}\n")
+    write(root, "TileStories/Assets/Plugins/Android/AndroidManifest.xml", "<manifest/>")
+    # guides and the Editor index
+    write(root, "proj_guides/_6.1_Editor_Index/EditorIndex.json", json.dumps(INDEX))
+    write(root, "proj_guides/EDITOR_INDEX.md", HEAD_MD)
+    write(root, "proj_guides/_4.12_Decision_Sheets.md",
+          "# Sheets\n\n## 1 · Serviços\n\ntext\n\n## 3 · Tempo\n\n### O caminho Unity\nTimeState\n")
+    write(root, "proj_guides/_guide_time.md", "# The timeline study\n\n## 2. The clock\n\n### 2.1 Tokens of time\n")
+    write(root, "proj_guides/_guide_services.md", "# Services guide\n\n## 1. Words\n")
+    os.makedirs(os.path.join(root, "proj_guides", "_kit_time"), exist_ok=True)
+    write(root, "proj_guides/_4.2_TileStories_Lab/lab_src/src/world/time-plan.js", "// the time plan\n")
+    write(root, "proj_guides/_4.2_TileStories_Lab/lab_src/src/core/state.js", "// state\n")
+    # rules for --budget
+    write(root, "CLAUDE.md", "# TileStories\n" + "x" * 100 + "\n")
+    write(root, ".clinerules/00-process.md", "# 00\n" + "p" * 300 + "\n")
+    write(root, ".clinerules/10-structure.md", "# 10\n## 2. Levels\n- Planned: Geo 6, Guide 9.\n")
+    write(root, "proj_guides/__AI_worker.md", "# Worker\n## 1. Read\n" + "a" * 50 + "\n## 2. Other\n" + "b" * 500 +
+          "\n## 8. Close\n" + "c" * 40 + "\n")
+    write(root, "proj_guides/__AI_Architect.md", "# Architect\n" + "z" * 200 + "\n")
+
+
+class FixtureCase(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix="ctx_fixture_")
+        build_fixture(self.root)
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def run_ctx(self, *argv):
+        return ctx.run(list(argv) + ["--root", self.root])
+
+    def set_setting(self, key, value):
+        p = os.path.join(self.root, "DOMAINS.md")
+        with open(p, encoding="utf-8") as f:
+            text = f.read()
+        lines = [("- %s: %s" % (key, value)) if l.startswith("- %s:" % key) else l for l in text.split("\n")]
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(lines))
+
+
+class HeaderAndTokenParsing(FixtureCase):
+    def test_the_files_own_type_speaks_for_a_cs_file(self):
+        block, line, types, itypes, members = ctx.parse_cs(TIME_STATE, "TimeState")
+        self.assertTrue(block.startswith("The one clock of the wall's time"), block)
+        self.assertEqual(line, 11)
+        self.assertEqual([t[0] for t in types], ["TimeMoved", "TimeState"])
+        self.assertIn("Count", [m[0] for m in members])  # internal members are searchable
+        self.assertIn("SetTime", [m[0] for m in members])
+
+    def test_without_a_matching_type_the_comment_before_the_first_type_is_the_header(self):
+        block, _, _, _, _ = ctx.parse_cs(TIME_STATE, "Other")
+        self.assertTrue(block.startswith("A move of the wall's time"))
+
+    def test_description_is_the_first_sentence_and_abbreviations_do_not_end_it(self):
+        self.assertEqual(ctx.first_sentence("Pure: the card's UI texts, e.g. the close label. Looked up by key."),
+                         "Pure: the card's UI texts, e.g. the close label.")
+        self.assertLessEqual(len(ctx.first_sentence("word " * 100, 160)), 160)
+
+    def test_other_code_files_use_their_first_comment(self):
+        tree = ctx.Tree(ctx.Repo(self.root))
+        uss = tree.find("TileStories/Assets/Framework/Card/Runtime/Sheet/CardTokens.uss")
+        self.assertEqual(uss.desc, "The card's OWN tokens: its sizes.")
+        asmref = tree.find("TileStories/Assets/Framework/WallTime/Tests/EditMode/WallTime.Tests.EditMode.asmref")
+        self.assertIn("TileStories.Editor.Tests", asmref.desc)  # resolved from the asmdef's GUID
+
+    def test_tokens_first_definition_wins_and_role_is_the_first_sentence_capped(self):
+        toks = ctx.parse_tokens(os.path.join(self.root, "TileStories/Assets/Framework/" + ctx.THEME_USS))
+        names = [t[0] for t in toks]
+        self.assertEqual(names, ["--ts-bg", "--ts-surface", "--ts-surface-2", "--ts-scrim", "--ts-space-4"])
+        roles = dict((t[0], t[1]) for t in toks)
+        self.assertEqual(roles["--ts-bg"], "Surfaces (measured).")
+        self.assertEqual(roles["--ts-surface-2"], "A block: the opaque surface inside its rim")  # shares the comment
+        self.assertLessEqual(len(roles["--ts-scrim"]), 100)
+        self.assertEqual(roles["--ts-space-4"], "The base spacing step")
+
+    def test_notes_glob_rows_describe_matching_files(self):
+        tree = ctx.Tree(ctx.Repo(self.root))
+        self.assertEqual(tree.find("TileStories/Assets/Framework/Card/Runtime/Blocks/icon.png").note, "the block icons")
+
+
+class OwnerMapping(FixtureCase):
+    def test_owner_keys_and_explicit_nodes_and_rows_naming_the_domain(self):
+        repo = ctx.Repo(self.root)
+        c = ctx.Context(repo, ctx.Tree(repo), ctx.EditorIndex(repo), repo.domain("WallTime"), [], [])
+        owners, own, named, extra = c.domain_nodes()
+        self.assertEqual([n["number"] for n in own], ["2.6", "3.1.4"])
+        self.assertEqual([(n["number"], [r["name"] for r, _ in rows]) for n, rows in named], [("3.3", ["Built"])])
+        self.assertEqual(owners, ["time", "node:2.6"])
+
+    def test_domain_lookup_by_name_or_folder_any_case(self):
+        repo = ctx.Repo(self.root)
+        self.assertEqual(repo.domain("walltime").name, "WallTime")
+        self.assertEqual(repo.domain("Framework/Card").name, "Card")
+        self.assertIsNone(repo.domain("Nope"))
+
+
+class DomainMode(FixtureCase):
+    def test_every_section_in_order_ascii_and_under_the_cap(self):
+        text, code = self.run_ctx("WallTime")
+        self.assertEqual(code, 0)
+        self.assertTrue(text.isascii())
+        heads = [l for l in text.split("\n") if l.startswith("## ")]
+        self.assertEqual([h.split(" ")[1] for h in heads], ["1", "2", "3", "4", "5", "6", "7", "8", "9"])
+        self.assertLessEqual(len(text), 70000)
+        # 1: big picture, project + Editor
+        self.assertIn("- 3 Places -- The wall, its zones and its POIs.:", text)
+        self.assertIn("3.1 The wall [3.1.1", text.replace("3.1.4 The wall's time", "3.1.1"))
+        # 2: the domain's subtree, every file with its description
+        self.assertIn("TimeState.cs -- The one clock of the wall's time (one per wall, runtime only).", text)
+        self.assertIn("    - Undescribed.cs\n", text)
+        self.assertIn("WARNING: 1 file(s) without a description in WallTime", text)
+        # 3: shared ground with descriptions; 4: lower domains from the asmdef
+        self.assertIn("CardStrings.cs -- Pure: the card's UI texts, e.g. the close label.", text)
+        self.assertIn("### TileStories.Wall", text)
+        self.assertIn("WallSession.cs (WallZoom)", text)
+        self.assertIn("### TileStories.Data", text)
+        # 5: levels from the asmdefs + the level table + the planned line
+        self.assertIn("- L5 WallTime (`Framework/WallTime/Runtime`) -> Wall, Data, Services, Services.Ui", text)
+        self.assertIn("Planned (in the level table, no asmdef yet): LookKit 0, Geo 6", text)
+        self.assertIn("10-structure: Planned: Geo 6, Guide 9.", text)
+        # 6: the head verbatim (ASCII), then the nodes and every row
+        self.assertIn("1. **Lowest owner, one home.** A thing lives at the lowest common owner -> a reference row.", text)
+        self.assertIn("#### 1.4 . The cell model", text)
+        self.assertNotIn("Marks used in S4", text)
+        self.assertIn("- The axes [row, decided, part `wall:time`, data `D.wall.time.axes`] -- Through the years", text)
+        self.assertIn("  - On [row, later, part `wall:time`] -- Shows the loupe.", text)
+        self.assertIn("(1 of 2 rows; --node 3.3 for all)", text)
+        # 7: tokens grouped by prefix with role lines; component sheets
+        self.assertIn("- **surface**:", text)
+        self.assertIn("--ts-surface, --ts-surface-2 -- A block: the opaque surface inside its rim", text)
+        self.assertIn("`Framework/Card/Runtime/Sheet/CardTokens.uss` (1 tokens)", text)
+        # 8: material
+        self.assertIn("`proj_guides/_4.12_Decision_Sheets.md:7` ## 3 . Tempo", text)
+        self.assertIn("src/world/time-*", text)
+        # 9: footer
+        self.assertIn("- Chars per section: 1 ", text)
+        self.assertIn("- Total: ", text)
+
+    def test_big_domain_describes_only_its_focus_folders(self):
+        text, _ = self.run_ctx("Card", "--focus", "Runtime/Blocks")
+        self.assertIn("BlockRegistry.cs -- Every block kind the card can show, with the view that draws it.", text)
+        self.assertIn("      - CardTokens.uss, PoiCardHost.cs (CardDemoHook)", text)  # outside the focus: names + types
+        self.assertNotIn("Opens the card when a marker is selected", text)
+
+    def test_unknown_focus_and_node_are_warnings(self):
+        text, code = self.run_ctx("WallTime", "--focus", "Runtime/Nope", "--node", "9.9")
+        self.assertEqual(code, 0)
+        self.assertIn("WARNING: --focus Runtime/Nope: no such folder", text)
+        self.assertIn("WARNING: --node 9.9: no such node", text)
+
+    def test_node_option_adds_a_node(self):
+        text, _ = self.run_ctx("WallTime", "--node", "0.2")
+        self.assertIn("#### 0.2 The scope bar", text)
+        self.assertIn("- Style [row, decided, part `tools:scope`]", text)
+
+    def test_planned_domain(self):
+        text, code = self.run_ctx("Geo")
+        self.assertEqual(code, 0)
+        self.assertIn("Not born yet: `TileStories/Assets/Framework/Geo/`", text)
+        self.assertIn("No asmdef yet; by level it may reference: Services, Wall, WallTime", text)
+
+
+class BudgetCapAndTruncation(FixtureCase):
+    def sizes(self, domain, *focus):
+        repo = ctx.Repo(self.root)
+        tree, eidx = ctx.Tree(repo), ctx.EditorIndex(repo)
+        return repo, tree, eidx, repo.domain(domain)
+
+    def full_size(self, domain, focus):
+        repo, tree, eidx, dom = self.sizes(domain)
+        c = ctx.Context(repo, tree, eidx, dom, focus, [])
+        c._bp, c._s5, c._s8 = ctx.big_picture(repo, tree, eidx), ctx.assembly_levels(repo, tree), c.step8()
+        return len(c.compose("# ctx %s%s" % (domain, " --focus " + " ".join(focus) if focus else ""), c.sections(0), 0, []))
+
+    def test_the_default_cap_is_70k(self):
+        self.assertEqual(ctx.Repo(self.root).caps["ctx"], 70000)
+        self.set_setting("Caps", "bigpicture 4k")  # no ctx cap written: the default
+        self.assertEqual(ctx.Repo(self.root).caps["ctx"], 70000)
+
+    def test_the_lower_domains_and_shared_ground_are_cut_first_and_the_domain_stays_whole(self):
+        for i in range(30):
+            write(self.root, "TileStories/Assets/Framework/Card/Runtime/Sheet/SheetPart%02d.cs" % i,
+                  "namespace TileStories.Card\n{\n    // A sheet part.\n    public class SheetPart%02d { }\n}\n" % i)
+        full = self.full_size("Card", ["Runtime/Blocks"])
+        self.set_setting("Caps", "ctx %d; bigpicture 4k" % (full - 1))
+        text, _ = self.run_ctx("Card", "--focus", "Runtime/Blocks")
+        self.assertLessEqual(len(text), full - 1)
+        self.assertRegex(text, r"compression level [12] of \d+: step 4: public type names dropped")
+        self.assertIn("- WallTime/Runtime/State/: TimeState.cs\n", text)  # the lower domain lost its type names
+        self.assertIn("SheetPart29.cs", text)  # the domain's undescribed names stay listed
+        self.assertIn("BlockRegistry.cs -- Every block kind the card can show, with the view that draws it.", text)
+
+    def test_token_roles_then_editor_help_then_domain_descriptions_shortened_never_removed(self):
+        order = [lbl for lbl, _ in ctx.Context.LEVELS[1:]]
+        first = lambda prefix: next(i for i, l in enumerate(order) if l.startswith(prefix))
+        last = lambda prefix: max(i for i, l in enumerate(order) if l.startswith(prefix))
+        self.assertLess(max(last("step 3"), last("step 4")), first("step 7"))
+        self.assertLess(last("step 7"), first("step 6"))
+        self.assertLess(last("step 6"), first("step 2"))
+        caps = [p["s2_cap"] for _, p in ctx.Context.LEVELS if "s2_cap" in p]
+        self.assertTrue(caps and min(caps) >= 60)  # shortened, never dropped
+        self.assertFalse(any(p.get("s2_counts") or p.get("s2_tests_names") for _, p in ctx.Context.LEVELS))
+
+    def test_a_tiny_cap_cuts_the_listings_but_never_the_domain_nor_the_editor_rules(self):
+        self.set_setting("Caps", "ctx 3000; bigpicture 4k")
+        text, code = self.run_ctx("WallTime")
+        self.assertEqual(code, 0)
+        order = [l.split("section ")[1].split(" ")[0] for l in text.split("\n") if l.startswith("- Budget: section")]
+        self.assertEqual(order[0], "3")  # the shared ground goes first
+        self.assertNotIn("2", order)
+        self.assertIn("TimeState.cs -- The one clock of the wall's time", text)  # shortened at most to 60 chars
+        self.assertIn("WallTimeStateTests.cs -- The one clock (TimeState).", text)
+        self.assertIn("1. **Lowest owner, one home.** A thing lives at the lowest common owner -> a reference row.", text)
+        self.assertIn("**Five dimensions, fixed.** Style, Mode, Language, Audience, Depth.", text)
+        self.assertIn("still over the cap: the domain's subtree and the Editor rules are never cut", text)
+
+    def test_big_picture_stays_under_its_own_cap(self):
+        repo, tree, eidx, dom = self.sizes("WallTime")
+        self.assertLessEqual(len(ctx.big_picture(repo, tree, eidx)), 4000)
+
+    def test_budget_mode_sums_the_roles_and_only_warns(self):
+        text, code = self.run_ctx("--budget")
+        self.assertEqual(code, 0)
+        size = lambda rel: len(ctx._read(os.path.join(self.root, rel)))
+        rules = size(".clinerules/00-process.md") + size(".clinerules/10-structure.md")
+        claude, worker = size("CLAUDE.md"), size("proj_guides/__AI_worker.md")
+        self.assertIn("| worker = CLAUDE.md + worker packet + .clinerules/* | %d | 66000 | ok |" % (claude + worker + rules), text)
+        self.set_setting("Caps", "worker 10")
+        text, code = self.run_ctx("--budget")
+        self.assertEqual(code, 0)
+        self.assertIn("| 10 | over |", text)
+
+
+class FindMode(FixtureCase):
+    def test_name_hits_rank_above_description_hits_and_all_words_must_match(self):
+        text, _ = self.run_ctx("--find", "time state", "--in", "code")
+        lines = [l for l in text.split("\n") if l.startswith("- ")]
+        self.assertTrue(lines[0].startswith("- TileStories/Assets/Framework/WallTime/Runtime/State/TimeState.cs:11 --"), lines[0])
+        self.assertNotIn("TimeRule.cs", text)  # "state" is not in it: AND
+
+    def test_sources_editor_tokens_guides(self):
+        text, _ = self.run_ctx("--find", "loupe")
+        self.assertIn("## editor", text)
+        self.assertIn("- node 3.1.4 > The time loupe -- Another age over the tiles.", text)
+        text, _ = self.run_ctx("--find", "surface", "--in", "tokens")
+        self.assertIn("Theme.default.uss:7 -- --ts-surface -- A block: the opaque surface inside its rim", text)
+        text, _ = self.run_ctx("--find", "tokens of time", "--in", "guides")
+        self.assertIn("proj_guides/_guide_time.md:5 -- ### 2.1 Tokens of time", text)
+
+    def test_notes_and_collapsed_paths_and_members_are_searched(self):
+        text, _ = self.run_ctx("--find", "keystore")
+        self.assertIn("TileStories/Assets/Plugins/Android/SecureKeyStore.java", text)
+        text, _ = self.run_ctx("--find", "SetTime")
+        self.assertIn("public void SetTime(string axis, double v)", text)
+
+    def test_limit_caps_the_results(self):
+        text, _ = self.run_ctx("--find", "the", "--limit", "3")
+        self.assertEqual(len([l for l in text.split("\n") if l.startswith("- ")]), 3)
+        self.assertIn("the best 3 shown", text)
+
+    def test_unknown_source_is_an_error(self):
+        with self.assertRaises(ctx.CtxError):
+            self.run_ctx("--find", "x", "--in", "nope")
+
+
+class EditorIndexMissing(FixtureCase):
+    def setUp(self):
+        super().setUp()
+        os.remove(os.path.join(self.root, "proj_guides/_6.1_Editor_Index/EditorIndex.json"))
+
+    def test_domain_mode_falls_back_and_says_so(self):
+        text, code = self.run_ctx("WallTime")
+        self.assertEqual(code, 0)
+        self.assertIn("WARNING: EditorIndex.json not found (looked in:", text)
+        self.assertIn("No EditorIndex.json: the domain's nodes and rows are left out", text)
+        self.assertIn("### Before you add an Editor row", text)  # the hand-written head still prints
+        self.assertIn("(no EditorIndex.json: see the footer)", text)
+
+    def test_index_found_in_the_later_poieditor_home(self):
+        write(self.root, "TileStories/Assets/Framework/PoiEditor/EditorIndex.json", json.dumps(INDEX))
+        text, _ = self.run_ctx("WallTime")
+        self.assertIn("source `TileStories/Assets/Framework/PoiEditor/EditorIndex.json`", text)
+
+    def test_find_and_check_report_it(self):
+        text, _ = self.run_ctx("--find", "loupe")
+        self.assertIn("WARNING: EditorIndex.json not found", text)
+        text, code = self.run_ctx("--check")
+        self.assertEqual(code, 0)
+        self.assertIn("- EditorIndex.json (none of:", text)
+
+
+class CheckAndTreeModes(FixtureCase):
+    def test_check_warns_until_strict(self):
+        text, code = self.run_ctx("--check")
+        self.assertEqual(code, 0)
+        self.assertIn("- TileStories/Assets/Framework/WallTime/Runtime/Undescribed.cs", text)
+        self.assertIn("TileStories/Assets/Framework/Gone", text)  # a notes row whose path is gone
+        self.assertIn("Result: WARN", text)
+        self.set_setting("STRICT", "on")
+        text, code = self.run_ctx("--check")
+        self.assertEqual(code, 1)
+        self.assertIn("Result: FAIL", text)
+
+    def test_check_reports_missing_domains_paths(self):
+        os.remove(os.path.join(self.root, "proj_guides/_guide_time.md"))
+        text, _ = self.run_ctx("--check")
+        self.assertIn("- WallTime: proj_guides/_guide_time.md", text)
+
+    def test_tree_whole_and_subtree_and_collapsed_folders(self):
+        text, code = self.run_ctx("--tree")
+        self.assertEqual(code, 0)
+        self.assertIn("- tools/ -- repo tools", text)
+        self.assertIn("- Plugins/ [third-party: folder level only]", text)
+        self.assertIn("  - Android/SecureKeyStore.java -- the device's secret store", text)
+        self.assertNotIn("AndroidManifest", text)  # never expanded
+        text, _ = self.run_ctx("--tree", "WallTime/Runtime/State")
+        self.assertTrue(text.startswith("# ctx --tree TileStories/Assets/Framework/WallTime/Runtime/State"))
+        with self.assertRaises(ctx.CtxError):
+            self.run_ctx("--tree", "Nope/Nothing")
+
+    def test_domains_mode(self):
+        text, code = self.run_ctx("--domains")
+        self.assertEqual(code, 0)
+        self.assertIn("## Geo", text)
+        self.assertIn("- Folder: `TileStories/Assets/Framework/Geo/` (not born yet); level 6; status planned", text)
+
+
+class ExitCodes(FixtureCase):
+    def call(self, *argv):
+        p = subprocess.run([sys.executable, os.path.join(TOOLS, "ctx.py")] + list(argv) + ["--root", self.root],
+                           capture_output=True)
+        return p.returncode, p.stdout.decode("ascii")
+
+    def test_errors_exit_2_with_a_message(self):
+        code, out = self.call("Nope")
+        self.assertEqual(code, 2)
+        self.assertIn("ctx.py ERROR: unknown domain 'Nope'", out)
+
+    def test_an_unreadable_asmdef_is_a_warning(self):
+        broken = os.path.join(self.root, "TileStories/Assets/Framework/WallTime/Runtime/TileStories.WallTime.asmdef")
+        with open(broken, "w") as f:
+            f.write("{ not json")
+        code, out = self.call("--check")
+        self.assertEqual(code, 0)
+        self.assertIn("WARNING: unreadable asmdef: TileStories/Assets/Framework/WallTime/Runtime/TileStories.WallTime.asmdef", out)
+
+    def test_a_crash_is_exit_2_never_a_silent_pass(self):
+        script = ("import sys; sys.path.insert(0, %r); import ctx\n"
+                  "def boom(*a): raise RuntimeError('planted')\n"
+                  "ctx.Tree = boom\n"
+                  "sys.exit(ctx.main(['--check', '--root', %r]))\n" % (TOOLS, self.root))
+        p = subprocess.run([sys.executable, "-c", script], capture_output=True)
+        self.assertEqual(p.returncode, 2)
+        self.assertIn(b"ctx.py ERROR (a GATE item", p.stdout)
+        self.assertIn(b"RuntimeError: planted", p.stdout)
+
+    def test_output_is_lf_and_ascii(self):
+        code, out = self.call("WallTime")
+        self.assertEqual(code, 0)
+        self.assertNotIn("\r", out)
+
+
+class MigrationCheck(FixtureCase):
+    def run_check(self):
+        write(self.root, "old_tree.md", OLD_TREE)
+        import io
+        from contextlib import redirect_stdout
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = ctx_migration_check.main(["--old", os.path.join(self.root, "old_tree.md"), "--root", self.root])
+        return code, buf.getvalue()
+
+    def test_a_loss_is_reported_until_explained(self):
+        code, out = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn("Gone.cs (path not on disk and not in DROPPED)", out)
+        self.assertNotIn("TimeState.cs (", out.split("## UNEXPLAINED")[1].split("## Files on disk")[0])
+        ctx_migration_check.DROPPED["TileStories/Assets/Framework/WallTime/Runtime/Gone.cs"] = "deleted in the fixture"
+        try:
+            code, out = self.run_check()
+        finally:
+            del ctx_migration_check.DROPPED["TileStories/Assets/Framework/WallTime/Runtime/Gone.cs"]
+        self.assertIn("- UNEXPLAINED: 0", out)
+        self.assertEqual(code, 0)
+        self.assertIn("- auto: 1", out)  # the .asmref line
+        self.assertIn("Gone.cs: deleted in the fixture", out)
+
+    def test_names_expand_and_cut_off_lines_are_spotted(self):
+        self.assertEqual(ctx_migration_check.expand_names("a.mp3 / .vtt, b.wav"), ["a.mp3", "a.vtt", "b.wav"])
+        self.assertTrue(ctx_migration_check.is_cut_off("loaded and released by"))
+        self.assertTrue(ctx_migration_check.is_cut_off("/ Release(path); null for a missing file"))
+        self.assertFalse(ctx_migration_check.is_cut_off("the one clock of the wall's time."))
+
+
+if __name__ == "__main__":
+    unittest.main()
