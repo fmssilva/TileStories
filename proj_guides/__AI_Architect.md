@@ -37,7 +37,8 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - Untracked: delete only certain scratch; else ask.
 
 ## 4. Tests across rounds (`40` §3)
-- TEST PLAN names the tier (CORE: which shared-ground item). No baseline unless the tree moved since the last green commit.
+- TEST PLAN names the tier and why (CORE: which shared-ground item). No baseline unless the tree moved since the last green commit; then the cheapest one (the fixtures that read what moved), never CORE by default.
+- Per running worker, know its tier now (the heavy lock's `owner.txt` says it); tell the developer on request.
 - **Caps CORE ≤ 15, FULL ≤ 60 min.** Over → fixed in the same round (put it in the brief). Never again a 3-hour FULL.
 - **FULL after merged blocks,** night/away, main project, nothing else heavy. Reds → items of the running round, rerun alone.
 - Each answer: rounds since CORE, FULL, maintenance, self-review (one line).

@@ -25,6 +25,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 - **ctx.py runs** (fallback `10` §0).
 - (Lab) `python build.py`, checks at 0.
 - **No opening test run** unless the TEST PLAN asks (last commit = green baseline).
+- **Tests = exactly the TEST PLAN.** Never widen on your own: no CORE or FULL it does not name, no extra suites. A reason to widen → write it in the report (the Architect decides). Each run in the report: tier, what, time.
 
 ## 3. STEP 1 · Plan (concise; goes in the report)
 1. **Audit disk** for every file touched; summaries are unverified.
