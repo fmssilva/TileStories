@@ -10,7 +10,7 @@ Rules: `40` §3-§4. Paths: worker packet §6.
 - `mcpforunity://editor/state`: `tests.is_running` + `compilation.is_compiling` false. A job runs → wait; never cancel (loses results).
 - Save all → `refresh_unity` → `read_console` (Error) = zero `error CS`. Any later save → compile again.
 - Close capture/helper windows (they steal focus from real-click tests).
-- CORE/FULL/build: > 3 GB free, else wait.
+- Any run/build: ≥ 1.5 GB available (`(Get-Counter '\Memory\Available MBytes')`), else wait.
 
 ## 2. Parameters
 - Feature EditMode half: `assembly_names: ["TileStories.Editor.Tests", "TileStories.LivingRoom.Editor.Tests"]` (no `...Tests.Live`; `PlayModeEntryRuleTests` keeps Play Mode fixtures there).

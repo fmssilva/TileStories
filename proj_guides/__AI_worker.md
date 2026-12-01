@@ -59,7 +59,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 ## 6. Unity standing rules
 - Unity only via the MCP; one job (`40` §4, `unity-test-run`).
 - Never `git checkout`/`switch` while Unity is open.
-- One heavy run; FULL/build only with > 3 GB free; never build during a test run.
+- One heavy run; FULL/build only with ≥ 1.5 GB available; never build during a test run.
 - **Restart Unity:** File/Exit via `execute_menu_item` (`execute_code` blocks `Exit`) → relaunch detached (path below) → wait for `mcpforunity://editor/state`.
 - **Machine facts:**
   - MCP instance `TileStories@d41388e4a2b2ebd4`;
@@ -199,7 +199,7 @@ System notes: no.
 
 ## `And now: Unity block M2.0b -- Design system · the hand-off: motion, cues, lists, drawers, the rest of the kit`
 GATE: Unity. Branch: `unity/m2-services` (Unity is open: never switch branches). Lab round L2 runs beside you on Lab paths. Commit nothing.
-**Heavy lock:** as in M2.0 (`C:/Users/franc/AppData/Local/Temp/ts_heavy.lock`). `owner.txt` = lane + tier + what + start time. A run needs > 3 GB free; under that, wait.
+**Heavy lock:** as in M2.0 (`C:/Users/franc/AppData/Local/Temp/ts_heavy.lock`). `owner.txt` = lane + tier + what + start time. A run needs ≥ 1.5 GB available (`\Memory\Available MBytes`); under that, wait.
 Goal: finish M2.0 on top of commit 89e4cc9, using that report's hand-off (`proj_guides/__night_diary.md`, last entry).
 Decided (your M2.0 questions):
 1. Dark `--ts-surface-2`: keep Unity's #26231F. The Lab re-checks it in linear light.

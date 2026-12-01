@@ -15,7 +15,7 @@ description: TileStories device work - build the .apk only the evening before a 
 - Thursdays: grouped, short; build + checklist ready the day before.
 
 ## 2. Build
-- Heavy run: never during tests; > 3 GB free.
+- Heavy run: never during tests; ≥ 1.5 GB available.
 - `DeviceBuild` (`AppShell/Editor/Build/`) → `.apk` in `TileStories/Builds/Android/`, build log, size report. `DevFeatureBuildGuard` warns on dev switches. In the Editor (not batch) a dev switch on = an `EditorDecision` modal → MCP freezes: switches off first, or report; never trigger it unattended.
 - Report size + time; give `adb install -r <apk>`.
 - No large shipped `Resources/` file (`10` §1.6); no key in the build.
