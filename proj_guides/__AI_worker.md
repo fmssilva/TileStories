@@ -94,62 +94,74 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 
 ---
 
-## `And now: Lab round L1b -- Design system · the design direction, judged on the first flow`
-GATE: Lab. Branch: `unity/m2-services` (Lab paths + `EditorIndex.json` only).
-Goal:
-- Every look decision of the app is made on one flow: entry pages → AR screen labels → On tap → card. Each of the 4 looks (Premium/Playful × light/dark) gets researched defaults.
-- Every option is configurable bottom-up on 1.2 (Looks · Tokens · Primitives · Components · Motion). Nothing is hard-coded.
-- The developer judges this flow in prints before Unity M2.0.
+## `And now: Lab round L1c -- Design system · the L1b hand-off, the kit finished on the flow`
+GATE: Lab. Branch: `unity/m2-services` (Lab paths + `EditorIndex.json` rows on 1.2.x / 2.4 only).
+Goal: finish the design system in the Lab before Unity M2.0. Every L1b hand-off item and checklist fail is closed, so the flow passes R1 §7 and R2 §8 in 4 looks.
 Read:
-- `proj_guides/_6.14_Design_Research/R1_premium_immersive.md` and `R2_playful_kids.md`: the recipes, gap lists §5/§6, defaults tables, test flows and checklists. Build from them.
+- The L1b report in `proj_guides/__night_diary.md` (2026-12-01, L1b). Build on commit f753e6a.
+- `proj_guides/_6.14_Design_Research/R1_premium_immersive.md` §7 and `R2_playful_kids.md` §8 (the checklists).
 - `proj_guides/_6.12_Plan_Audit/E_config_design_system.md` §2-§4.
-- `_7.0_Domain_Briefings/M2_design_system.md` §6.
-- Lab `README.md`; the L1 report's hand-off below.
-Editor nodes: 1.2.1-1.2.6; 1.3 (On tap, entry pages); the onboarding/Hello/consent nodes; Pointing.
-Decided (build these):
-1. **Three label families,** distinct in ≥ 2 of ground / typeface / shape:
-   - App chrome: glass, sans, pills, screen edges.
-   - Content on the wall: serif (Premium) or drawn (Playful), an arch top, tied to its place.
-   - System notices: a solid plate, dark in light mode and light in dark mode, with a status icon. Never glass, never serif, never drawn. `--ts-system-bg` changes accordingly.
-   - Playful rule: drawn = story, straight = the app. Consent and system notices stay plain.
-   - A check (test) measures the ≥ 2 rule per look.
-2. **Premium:**
-   - Image-bleed panels with a scrim tinted from the picture, words ≥ 4.5:1.
-   - One loud action: On tap = a Story pill + 3 glass icon buttons.
-   - The arch, scallop and cartouche motif for wall content and entry pictures.
-   - Editorial display type: a new 64 pt display size, line-height and letter-spacing tokens. Fraunces static cuts for Unity are noted.
-   - Depth in cm (marker 0 · label +1 · panel +4). Panels lean 50 % toward the phone (≤ 25°), keep a constant screen size (≥ 13 pt) and cast a soft wall shadow.
-3. **Playful:**
-   - storytree's 3-layer frame (hard shadow in the same wobble, the face, a dashed inner line), with 3 shape variants cycled so neighbours differ. The wobble is real along the whole edge, drawn in code for long panels.
-   - Resting tilt ±1.6–2.6°.
-   - A Duolingo lip and press (sink 70 ms, back 220 ms), with soft colours per action: Story sky, Guide sun, Save coral, Media mint, Play grape. Ink ≥ 12:1. Exactly one saturated main button per view.
-   - Remove the 42 % white shine from the button sprites.
-   - Celebrations ≤ 1.5 s. No streaks, timers or leaderboards.
-   - Age 7–11 (`_4.1.10`).
-4. **Entrances from where things live:**
-   - On tap grows from its marker as its line draws, its picture is revealed through the arch, then its words and buttons stagger.
-   - The panel morphs into the card sheet.
-   - Notices slide from their edge. Azu's bubble pops from its tail. Lists stagger 40 ms. Playful cards enter from alternating sides.
-   - Shared presets on motion tokens (Rise, Pop, Fade, exit Fade, Grow-from-anchor, Reveal, Drop-in), replacing the ~31 local keyframes. Keep loops with their reason.
-   - Calm = no overshoot. Reduced = a 0.2 s fade. Still = none.
-   - USS-safe curves only: R1 §4's ease-out-circ mapping; ease-out-back, elastic and bounce are Playful only.
-5. **A Cues family:** 6 cues (tap, open, found, reward, soft oops, page turn), each a sound plus a haptic, in 1.2.5 Motion. Haptics are a Unity native plugin (note it for M2).
-6. **The L1 hand-off:**
-   - Focus-ring token on every focusable kit part. Guide label dark ≥ 4.5:1.
-   - 1.2.1-1.2.4 content: Looks merges `ap:depth`; Tokens as family accordions × cell; Primitives (`ap:type`, `ap:frames`, `ap:surf`); every component's Variants / Parts / States / Enter-and-exit.
-   - The Navigation bar shared. Pointer and Card as kit components.
-   - The approval sheet (the 20 tokens, Fredoka, the new system tokens, Fraunces display).
-   - test12b's 3 reds per the L1 diagnosis: drafts count as prototype-only; icon keys and still names are allowed.
-Build order:
-1. Tokens and knobs: R1 §5 and R2 §6 gaps, with rows on 1.2.x.
-2. Primitives: frames, masks, surfaces.
-3. Components: their recipes and states.
-4. Apply them to the flow: first run → Hello → consent → who's exploring → AR screen labels and pointers → On tap → card.
-5. Prints: the flow × 4 looks, phone portrait + tablet landscape, plus 1 dark Editor print per 1.2.x node. Judge each print against R1 §7's and R2 §8's checklists, every item marked pass or fail.
-6. The rest of the hand-off.
-TEST PLAN: baseline none. Tier Feature: test15j, test10x, test10y, test12b, a new test for the families rule + presets + item lists, `runtest8.ps1 -tabs app`. Console scenes: `ds_flow` (steps the flow in the current look) and `ds_components` (families × looks). ≤ 20 min of tests.
-Stop when: the flow prints in 4 looks pass the checklists, every new knob has its 1.2 row, and the feature tests are green. Budget stop: steps 1-5 first (the flow prints are the deliverable); hand off the rest.
-Docs: `PROTOTYPE_STRUCTURE.md` rows, module headers. Index changes → the report (Architect owns; you may edit `EditorIndex.json` for rows on 1.2.x, and `render_index.py --check` must pass).
-Out: Unity; publishing; Rive (later spike); the mascot's sprite sheet. Paid calls: none. Git: none.
-WORKER MODEL: Opus + high, because it is design judgement across 4 looks with many shared parts. SUBAGENTS: at most one, for mechanical keyframe → preset swaps (Sonnet + medium).
-Report extras: knobs added per node; families-rule scores per look; checklist pass/fail counts; keyframes replaced/kept; the plan changes for `_6.0` M2.0 (TsMaskedImage shader, code-drawn frames spike, Fraunces cuts, haptics plugin). System notes: no.
+- Lab `README.md`.
+Editor nodes: 1.2.1-1.2.6; 1.3.5 On tap; 2.4 labels; the entry pages.
+Decided (Architect, from the L1b questions):
+1. **Tilt:** cards with words rest at most ±1° (R2 legibility, readers aged 7-11). Pictures, badges and stickers keep ±1.6-2.6°. One token per kind.
+2. **Playful wall label face:** Fredoka on a drawn plate (kept).
+3. **On tap anchor:** the tag grows from the end of its line, and the line draws first. Amend R1 §7 check 8 in the R1 file to say so.
+4. **The "Reconstruction" chip** on a 3D model is wall content, so it uses the content family, not an ink pill.
+Build:
+1. **Checklist fails:**
+   - R1 5: the picture takes 45 % of the panel.
+   - R1 6: the title is 1.6 × body.
+   - R1 9: the On-tap panel morphs into the card sheet (shared element: picture and title travel; Reduced = a cross-fade).
+   - R2 6: RoughFrame draws the bubble's tail in the same wobble.
+   - R2 14: Playful's main disc is 56 inside its target.
+   - R2 5 per decision 1.
+   - Judge R1 14 (dark plate shadows) and R2 4, 10, 15 on prints; say pass or fail.
+2. **Cues** (1.2.5 Motion): tap, open, found, reward, soft oops, page turn.
+   - Each is a sound + a haptic pattern + its Editor row (On, volume, the pattern).
+   - Sounds are free drafts: WebAudio synth rendered to short WAVs, or CC0 files already in the repo. No paid calls.
+   - Haptics in the Lab: `navigator.vibrate` plus a visible pulse in the Lab console. Unity path: the native plugin (note it).
+   - Wire them to their events (button press, On tap open, a found place, a reward, a wrong answer, a card page).
+   - Celebrations ≤ 1.5 s.
+3. **Focus ring** token on every focusable kit part. The Guide label's dark contrast ≥ 4.5:1.
+4. **1.2.2-1.2.4 content:**
+   - Tokens as family accordions × cell.
+   - Primitives (`ap:type`, `ap:frames`, `ap:surf`), with the motifs (Arch, Scallop, Cartouche, Soft) printed.
+   - Every component's Variants / Parts / States / Enter-and-exit.
+5. **Kit components:** the Navigation bar shared (card + action bar); Pointer and Card as kit components. Update their index status to built.
+6. **Approval sheet:** one Lab scene listing the 20 tokens, Fredoka, the system tokens, Fraunces display and the L1b tokens, with values. Mark them approved.
+7. **Seen in the L1b prints:**
+   - Azu overlaps the palace's wall label (labels print). Azu keeps clear of wall labels.
+   - Hello's buttons get the lip.
+   - The offline notice: an element peeks out behind its top-right corner. Find and fix it.
+   - Lists stagger and Playful cards enter from alternating sides, both actually used in the flow.
+8. **test12b's 2 reds:** give "The rebuilding, 1758 (act 3)" and "Today's river front (act 4)" a draft still captured from their own scene (prototype-only drafts are allowed).
+9. **`tools/review/labpage.py`:** BASE no longer calls `goScreen("card")`; use the demo wall the tests use.
+10. **Index:** 2.4 "Content plate" help; the new rows on 1.2.x; `render_index.py --check` OK.
+11. **Prints for the M2.0 page.** Save them in `proj_guides/_7.0_Domain_Briefings/M2_page/prints/m20/`, as PNG ≤ 700 KB each:
+    - flow × 4 looks: phone portrait plus tablet landscape;
+    - pressed states;
+    - the morph mid-frame;
+    - each component family × 4 looks;
+    - the Editor 1.2.1-1.2.6 in dark.
+TEST PLAN:
+- Baseline: none.
+- Tier Feature: test15k (extended for the tilt per kind, cues, focus ring, picture ratio, title ratio), test15j, test12b, test10x, test10y, `runtest8.ps1 -tabs app`.
+- Console scenes: `ds_flow`, `ds_components`, plus `ds_cues` (plays each cue).
+- ≤ 20 min of tests.
+Stop when:
+- Every item in R1 §7 and R2 §8 is pass, or not judged with a reason (device-only).
+- Every new knob and option has its 1.2 row.
+- The Feature tests are green and the prints are saved.
+- Budget stop: items 1, 2, 7, 8 and 11 first; hand off the rest.
+Docs: `PROTOTYPE_STRUCTURE.md` rows, module headers (≤ 15-word line 1).
+Out: Unity; publishing; Rive; the mascot's sprite sheet. Paid calls: none. Git: none.
+WORKER MODEL: Opus + high, because it is design judgement across 4 looks.
+SUBAGENTS: at most one, for the mechanical 1.2.2 token-accordion rows (Sonnet + medium).
+Report extras:
+- checklist pass/fail counts, before and after;
+- cues and their events;
+- knobs and rows added per node;
+- the prints list;
+- index changes.
+System notes: no.

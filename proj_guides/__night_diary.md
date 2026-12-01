@@ -410,3 +410,12 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
   - the Lab's test10x/test10y read `EditorIndex.json` (next Lab round);
   - `AddressableAssetsData/` stays committed.
 - Master fast-forwarded: all automatic gates green; Thursday's device findings are fixed in M2.
+
+## 2026-12-01 · Lab round L1b (f753e6a) -- the design direction on the first flow
+- Built: three label families (scores 2-3 in every look); 5 knobs (World depth, Type voice, Shape motif, Button colours, Wobble); `components/shapes.js` (motif clip, code-drawn RoughFrame); role colours (Story sky, Guide sun, Save coral, Media mint, Play grape); lips; Content plate wall labels; image-bleed On tap with an arch; entrances (line draws, tag grows from its end, picture reveals, words rise, buttons pop); `services/motion.*` presets Rise, Pop, Fade, Grow, Reveal, Drop, Slide, Side, exit Fade; 19 keyframes swapped; test15k (11 checks, mutations red).
+- Preset values: Rise space-3 / slow / ease; Pop from 0.92 / 0.28 s / emphasis; stagger 0.04 s capped at 6; Fade duration / ease; exit Fade 0.17 s / in-cubic.
+- Checklists: R1 8 pass · 4 fail (picture 40 % not 45, title 1.5× not 1.6, anchor at the line end, no morph) · 2 not judged; R2 10 pass · 5 fail (tilt, bubble tail, Fredoka labels, main disc 44 not 56, cues) · 3 not judged.
+- Tests: test15k, 15j, 10x, 10y green; runtest8 app bad=0; test12b 2 reds = a real data gap (acts 3 and 4 move without a still).
+- Hand-off (→ L1c): Cues, focus ring, Guide label contrast, 1.2.2-1.2.4 content, Nav bar / Pointer / Card, approval sheet, morph, RoughFrame tail, scallop + cartouche prints; `tools/review/labpage.py` stale.
+- Architect decided: text cards tilt ≤ 1° (pictures and badges ±1.6-2.6°); Playful wall labels keep Fredoka; the tag grows from its line's end (R1 check amended); the Reconstruction chip joins the content family.
+- `_6.0` M2.0 gained: TsMaskedImage shader, RoughFrame spike, Fraunces cuts, World depth (lean + contact shadow), Cues + haptics plugin.
