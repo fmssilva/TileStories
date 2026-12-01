@@ -46,6 +46,11 @@ Decided (the developer: "recommended as defaults, but every GOOD option availabl
    - the contrast walk covers every recipe on the sunlit wall.
    The hinge angle and the line widths are code declarations (passive rows).
 Also in this round (Architect, 2026-12-01):
+- **From the L2 report:**
+  - test13d: dismiss the consent sheet in its first-run path, then re-check the guide's offer wake.
+  - test10g: retire it; Unity's `ThemeParityTests` owns the Lab → Unity token contract now. Keep its non-token checks if it has any, else delete it, saying so.
+  - On tap's tag and docked summary draw through the kit's Card (`components/surfaces.js`).
+  - Contrast: re-check the dark `--ts-surface-2` in linear light (Unity keeps #26231F, which passes its measured audit); align the Lab.
 - **M2 validation answers 2-6, now decided:** the recommendations stand.
   - Mark these `EditorIndex.json` rows decided: 1.2 action bar look; 1.3 Downloads and Sound of the place; 1.3 Games order; 1.4 UI sounds, Cues and mix; 1.5 packs and Wi-Fi; 4.1 Sound; 5.5 offered before the visit; 8.1 alt text and captions.
   - New: a **Vibration** On/Off in Settings › Sound and motion. "Sounds" mutes cues, scenes and the place's sound, but never the guide or the haptics. Vibration mutes the haptics.

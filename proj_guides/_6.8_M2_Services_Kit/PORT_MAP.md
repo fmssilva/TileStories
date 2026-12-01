@@ -339,3 +339,5 @@ A grep of `Assets/` on 2026-11-30 found none of part 2's type names in use (`Med
 - **One motion table.** The gate reads `MotionRule.Of` (part 1); nothing in part 2 decides what "reduced" means.
 - **Rounding.** A scaled strength rounds half up to two places (`Math.Floor(x * 100 + 0.5) / 100`), as JavaScript's `Math.round`, not .NET's banker's rounding.
 - **Seen failing once:** part 2's 59 mutations are listed in `_compile_check/mutate.py` (ML, LB, CR, RD, LD, EG, ER, EB, EK), the Lab tests' `MUTATE` twins among them; each turned at least one test red, and every one of the 27 new tests turned red under at least one (README §5).
+
+- **Lab profile ids (L2, kept in the Lab):** the Lab's `classic` = Unity `normal`, the Lab's `length` = Unity `depth`; `ProfileValues` maps them once on import (`lab_src/STATE_MAP.md`).

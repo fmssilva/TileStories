@@ -19,7 +19,8 @@ description: A TileStories Lab round (HTML prototype, proj_guides/_4.2_TileStori
 - **One home per feature:** state, defaults, drawing, rows, demos, test in one module. Named registries; never wrappers or re-declarations (the build refuses them).
 - **Every feature has a row** (at least On/Off), each row names its demo (view, part, state, action); the self-test fails rows without one.
 - **No silent fallback:** stand-ins (device voice for a missing clip) shown in the Editor.
-- **Edit scripts:** read with `newline=''` (test files are CRLF); never name a JS variable `S` (the structure check counts the old root).
+- **Edit scripts:** Write tool + Python, never shell heredocs; read with `newline=''` (test files are CRLF); assert every anchor (`count == 1`) before replacing; never name a JS variable `S` (the structure check counts the old root).
+- **Heavy lock:** never wrap the lock script in `timeout` (a killed wrapper leaves the lock held); run it in the background. The test cap counts first runs; reruns of reds are reported apart.
 - **Tests run in the prototype:** each test state = a scene/button the developer can press (Ask Azu console); automation presses the same; results say where to redo them.
 - Complex sample data on purpose; the developer performs real authoring actions, never faked.
 - **Media = drafts:** 1-2 cheap takes, most striking used as is. Paid generation only as briefed. New guide lines → listed for the Architect.
