@@ -29,6 +29,10 @@ Shared. Where things live. The map is generated (§0), never hand-written.
 - Shape: `Runtime/{Data/, Rules/, <Feature>/{Screen,World}/}`, `Editor/`, `Tests/{EditMode,PlayMode}` (+ `Live/` only for Editor→Play Mode push), `Dev/` (galleries, demo spawners). Why: `_6.0_Unity_Plan_Inputs/verdict_structure.md` §3.
 - Tests with their domain; shared fixtures, test asmdefs, architecture guards → `Framework/TestKit/`.
 - One runtime asmdef per domain, born with its first file; namespace `TileStories.<Domain>`, sub-folders add none. All `Data/` = one `TileStories.Data` (asmdef in `Wall/Runtime/Data/`). Time = `WallTime` (avoids `UnityEngine.Time`).
+- **Registries, one idiom.** Runtime: an instance, built at boot by AppShell from each domain's `<Domain>Registrations.Register(...)`, reset by `StaticState`. Editor discovery: an attribute + `TypeCache`. `.Shared` only where a wall app already extends it (`BlockRegistry`, `ElementRegistry`, `NavElementRegistry`, `CardServices`, `CardStringSources`); never a new one. Never a hand list another domain must remember.
+- **Levels guard assemblies, not data:** any domain reads any record through `TileStories.Data`.
+- **Editor drawers:** static `Draw(EditorPartContext)` + `[EditorPart(id)]` in `<Domain>/Editor/`; no new `partial class POIEditorToolWindow` (from F0a).
+- **A wall document:** one `WallDocumentFamily`; never a new root field on `WallConfigData`, never an own loader (from F0a).
 - **Arrows point down §2.** Upward need → a registry or typed event the lower domain owns (`WallSession` events, `BlockRegistry`, `CardServices`, `CardStringSources`). `AssemblyLevelTests` holds it.
 - One thin host per domain on the session object: `<Host>.Of(session)` (`FindHost`, `CardHost`). `WallSession` names no domain above it.
 - Runtime never names dev code: dev hooks owned by the runtime domain (`WallSession.DemoStagesFactory`, `PoiCardHost.DemoFactory`), filled by `DevTools/DevHooks.cs`. A component a built scene holds = runtime code (mock tracker in `Wall/Runtime/Tracking/`).
