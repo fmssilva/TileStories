@@ -37,12 +37,13 @@ Shared (worker tests; Architect sets tiers + reviews selections). Procedures = s
 | Tier | When | What | Cap |
 |---|---|---|---|
 | Feature | every round, each change | compile; EditMode half (no Live; full EditMode if the round touches an Editor live push); PlayMode fixtures of the changed code, named (own + every fixture a grep for the changed type/method/key finds) | ≤ 10 min |
-| CORE | every 4-5 rounds; end of a SHARED GROUND round | `category_names: ["Core"]`, PlayMode → EditMode | **≤ 15 min** |
+| CORE | every 4-5 rounds; end of a SHARED GROUND round | `category_names: ["Core"]` PlayMode, then the full EditMode suite (every guard) | **≤ 15 min** |
 | FULL | after merged blocks (night/away); every 12-15 rounds; before close-out, device session, build | everything | **≤ 60 min** |
 
 - **Caps are hard.** Past a cap → fixed in the same round: faster fixtures (scene once per fixture, condition waits), shared scenes, or a check moved to a cheaper tier with one owner. Never by dropping a regression or contract guard.
 - **CORE:** cheapest critical-path test per domain on the shipped default + cross-domain seams; `[Category("Core")]`; never slow classes or option matrices (`_Test_Suite_1.md` §3). New critical path → tag it.
 - **SHARED GROUND:** test infra (`CardTestInput`, `SearchSceneFixture`, harnesses, `FixedFrameForTheRun`, path tables, `StaticState`), `WallSession`, `PanelSettings`, tokens, sheet/stack/host stops, layout/binding lifecycle, domain-wide registries/rules (`BlockRegistry`, `BlockStackBuilder`, `CardNavModel`). Not: a view in an existing slot, Editor-only code, back-compatible data fields, a new kind in own files, docs.
+- **Feature over its cap:** the grep selection would pass 10 min (a shared file selects every fixture) → run the changed component's own fixtures + `CardSmoke`; the wide check is CORE's or FULL's job. Say so in the report.
 - Wider tier confirms, never discovers.
 - Count by rounds, never dates.
 - **Long runs:** main project, MCP, after merge. Meanwhile only Unity-free work outside `Assets/`. Reds → items of the running round, rerun alone (never a 2nd FULL).

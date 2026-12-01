@@ -27,6 +27,6 @@ The big tasks across rounds. Re-read at session start and after a compaction. Ti
 - [ ] M2 Services and the app shell (kit `_6.8`)
 - [ ] M3 the wall (kit `_6.9`)
 - [ ] Time views; the guide (kit `_6.10`); stories; routes and search. Kits still to prepare: Stories, Routes/Find.
-- [ ] Test-suite review (FULL 51 min, near its cap)
+- [ ] **T1 test-suite fix** after M2.0b (`_Test_Suite_3.md`: CORE 10.8 → ~6, FULL 51 → ~26 min). Decided: CORE + full EditMode; NavBar walk bottom-only; Feature cap fallback (rule `40` §3); Cards container: the M2 card restyle follows the Lab (kept → rewrite as gallery cases).
 - [ ] The small renames block (POISearchIndex → SearchIndex and the others from the M0c report)
 - [ ] M8 the pilot (questionnaires at the end of January)
