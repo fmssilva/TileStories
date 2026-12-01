@@ -20,15 +20,15 @@ namespace TileStories.Editor.Tests
                 .Concat(t.Knobs.SelectMany(o => o.Shared.All.Concat(o.Modes.SelectMany(m => m.Tokens.All)).Concat(o.Cut?.All ?? new TokenDef[0])));
 
         [Test]
-        public void TheLabsTable_290Tokens_20Awaiting_10Knobs26Options_FourLooks()
+        public void TheLabsTable_348Tokens_78Awaiting_15Knobs41Options_FourLooks()
         {
             var t = Lab;
-            Assert.AreEqual(290, Every(t).Select(x => x.Name).Distinct().Count());
-            Assert.AreEqual(20, Every(t).Where(x => x.State == TokenState.Awaiting).Select(x => x.Name).Distinct().Count(), "approved at the M2.0 gate");
+            Assert.AreEqual(348, Every(t).Select(x => x.Name).Distinct().Count());
+            Assert.AreEqual(78, Every(t).Where(x => x.State == TokenState.Awaiting).Select(x => x.Name).Distinct().Count(), "approved at the M2.0 gate");
             Assert.AreEqual(11, Every(t).Where(x => x.LabOnly).Select(x => x.Name).Distinct().Count(), "the shadows' geometry and the layers");
-            Assert.AreEqual((81, 32, 177, 177), (t.Shared.All.Count, t.Card.All.Count, t.ModeOrNull("light").All.Count, t.ModeOrNull("dark").All.Count));
-            Assert.AreEqual(26, t.Knobs.Count);
-            Assert.AreEqual(10, t.Knobs.Select(o => o.Knob).Distinct().Count());
+            Assert.AreEqual((117, 32, 199, 199), (t.Shared.All.Count, t.Card.All.Count, t.ModeOrNull("light").All.Count, t.ModeOrNull("dark").All.Count));
+            Assert.AreEqual(41, t.Knobs.Count);
+            Assert.AreEqual(15, t.Knobs.Select(o => o.Knob).Distinct().Count());
             CollectionAssert.AreEquivalent(ThemeTable.KnobOrder, t.Knobs.Select(o => o.Knob).Distinct(), "the table lists accent first; the sheet lays them in KnobOrder");
             CollectionAssert.AreEqual(new[] { "premium", "playful" }, t.Styles);
             CollectionAssert.AreEqual(new[] { "light", "dark" }, t.ModeKeys);

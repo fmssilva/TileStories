@@ -64,8 +64,8 @@ namespace TileStories.Editor.Tests
         public void TheThemesKnobs_ReadFromTheTable_EachStylesOwnFromItsStyleOption()
         {
             var knobs = ThemeCellRule.KnobsOf(LabThemeFixture.Table());
-            CollectionAssert.AreEqual(ThemeTable.KnobOrder.Skip(1), knobs.Select(k => k.Key), "the nine slots");
-            CollectionAssert.AreEqual(ScopeDeclarations.KnobSlots, knobs.Select(k => k.Key), "the M2 kit's scope slots");
+            CollectionAssert.AreEqual(ThemeTable.KnobOrder.Skip(1), knobs.Select(k => k.Key), "the fourteen slots (the Lab's SCOPE_KNOB_SLOTS)");
+            CollectionAssert.AreEqual(ScopeDeclarations.KnobSlots, knobs.Select(k => k.Key).Take(ScopeDeclarations.KnobSlots.Length), "the M2 kit's nine scope slots come first; its list awaits the five L1b knobs");
             var accent = knobs.First(k => k.Key == "accent");
             CollectionAssert.AreEqual(new[] { "heritage", "azulejo", "terracotta", "garden", "cobalt" }, accent.Options);
             Assert.AreEqual(("heritage", "cobalt"), (accent.OwnByStyle["premium"], accent.OwnByStyle["playful"]));
@@ -74,6 +74,22 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(("garden", "soft", "blur"), (premiumDark["accent"], premiumDark["roundness"], premiumDark["glass"]));
             var playful = at("playful", "light");
             Assert.AreEqual(("cobalt", "round", "solid"), (playful["accent"], playful["roundness"], playful["glass"]));
+        }
+
+        [Test]
+        public void TheFiveL1bKnobs_DepthVoiceMotifButtonsWobble_EachStylesOwnDefault()
+        {
+            var knobs = ThemeCellRule.KnobsOf(LabThemeFixture.Table());
+            var at = ThemeCellRule.KnobsAt(knobs, null, null);
+            foreach (var mode in new[] { "light", "dark" })
+            {
+                var p = at("premium", mode);
+                Assert.AreEqual("layered,editorial,arch,accent,neat", string.Join(",", new[] { "depth", "voice", "motif", "buttons", "wobble" }.Select(k => p[k])), "Premium, " + mode);
+                var f = at("playful", mode);
+                Assert.AreEqual("flat,quiet,soft,soft,sketchy", string.Join(",", new[] { "depth", "voice", "motif", "buttons", "wobble" }.Select(k => f[k])), "Playful, " + mode);
+            }
+            CollectionAssert.AreEqual(new[] { "flat", "layered", "deep" }, knobs.First(k => k.Key == "depth").Options);
+            CollectionAssert.AreEqual(new[] { "neat", "sketchy", "doodle" }, knobs.First(k => k.Key == "wobble").Options);
         }
 
         [Test]

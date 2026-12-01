@@ -139,7 +139,7 @@ namespace TileStories.Services
     {
         // The knobs, in the order their options are laid (base -> look -> the others): the Lab's THEME_KNOBS
         public static readonly string[] KnobOrder =
-            { "style", "accent", "roundness", "density", "glass", "motion", "edges", "cards", "shadows", "focus" };
+            { "style", "accent", "roundness", "density", "glass", "motion", "edges", "cards", "shadows", "focus", "depth", "voice", "motif", "buttons", "wobble" };
 
         public readonly string Key;
         public readonly string DefaultMode;

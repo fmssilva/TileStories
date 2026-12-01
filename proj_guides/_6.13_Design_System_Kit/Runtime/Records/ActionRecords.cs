@@ -14,6 +14,34 @@ namespace TileStories.Services
         Card,
     }
 
+    // The button colour family an action wears (the Lab's ACTION_ROLES, components/buttons.js; the theme's --ts-role-<role> tokens):
+    // None = the neutral button
+    public enum ActionRole
+    {
+        None,
+        Story,
+        Guide,
+        Save,
+        Media,
+        Play,
+    }
+
+    // The role of each action key the Lab names (ACTION_ROLES): an ActionDef that declares none takes its key's here
+    public static class ActionRoles
+    {
+        public static readonly IReadOnlyDictionary<string, ActionRole> ByKey = new Dictionary<string, ActionRole>
+        {
+            ["card"] = ActionRole.Story, ["take"] = ActionRole.Story, ["story"] = ActionRole.Story,
+            ["tour"] = ActionRole.Guide, ["guide"] = ActionRole.Guide, ["ask"] = ActionRole.Guide,
+            ["save"] = ActionRole.Save,
+            ["media"] = ActionRole.Media, ["then_now"] = ActionRole.Media, ["gallery"] = ActionRole.Media, ["model_screen"] = ActionRole.Media,
+            ["pano"] = ActionRole.Media,
+            ["quiz"] = ActionRole.Play, ["game"] = ActionRole.Play, ["play"] = ActionRole.Play,
+        };
+
+        public static ActionRole Of(string key) => key != null && ByKey.TryGetValue(key, out var r) ? r : ActionRole.None;
+    }
+
     // A pinned action's place in its list when it is offered: nowhere special, or first (What next? first after a tour)
     public enum ActionPin
     {
@@ -48,6 +76,7 @@ namespace TileStories.Services
     //   - Label(ctx): words that carry state ("Continue: step 5 of 13"); null or "" = its words;
     //   - Pin: First puts it at the head of its list whenever it is offered;
     //   - Stays: running it keeps its host open (On tap's Save and Media);
+    //   - Role: its button colour family; one it does not declare is its key's in ActionRoles (the Lab's actionRole);
     //   - Run(ctx): what it does (the domain's own code; false = it could not).
     // A domain's Host registers its actions at boot (ActionRegistry.Register); a list's host never names a key.
     public sealed class ActionDef
@@ -62,10 +91,11 @@ namespace TileStories.Services
         public readonly ActionPin Pin;
         public readonly bool Stays;
         public readonly Func<ActionContext, bool> Run;
+        public readonly ActionRole Role;
 
         public ActionDef(string key, string name, string icon, string word, Func<ActionContext, bool> run = null,
             Func<ActionContext, bool> offers = null, Func<ActionContext, string> label = null, ActionPin pin = ActionPin.None,
-            bool stays = false, IReadOnlyList<ActionScope> scopes = null)
+            bool stays = false, IReadOnlyList<ActionScope> scopes = null, ActionRole? role = null)
         {
             Key = key ?? "";
             Name = name ?? "";
@@ -77,6 +107,7 @@ namespace TileStories.Services
             Pin = pin;
             Stays = stays;
             Scopes = scopes ?? Array.Empty<ActionScope>();
+            Role = role ?? ActionRoles.Of(key);
         }
 
         public bool Fits(ActionScope scope)

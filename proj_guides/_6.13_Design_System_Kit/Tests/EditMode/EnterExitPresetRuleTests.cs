@@ -11,9 +11,10 @@ namespace TileStories.Editor.Tests
     // pop one after another; Reduced a fade; still shown at once: test15j [enter]'s kernels)
     public class EnterExitPresetRuleTests
     {
-        private static Func<string, string> Tokens(string motion = "follow")
+        // look: 0 Premium light, 2 Playful light (LabThemeExpected.Looks)
+        private static Func<string, string> Tokens(string motion = "follow", int look = 0)
         {
-            var picks = ThemeTableRuleTests.Picks(LabThemeExpected.Looks[0][2]);
+            var picks = ThemeTableRuleTests.Picks(LabThemeExpected.Looks[look][2]);
             picks["motion"] = motion;
             var r = ThemeTableRule.Resolve(LabThemeFixture.Table(), "light", picks);
             return n => r[n];
@@ -24,12 +25,12 @@ namespace TileStories.Editor.Tests
         private static readonly MotionResolved Reduced = MotionRule.For(MotionPick.Reduced, MotionLevel.Follow, false);
 
         [Test]
-        public void FourPresets_RisePopFadeAndExitFade_EveryValueAToken()
+        public void NinePresets_TheLabsList_EveryValueAToken()
         {
-            CollectionAssert.AreEqual(new[] { "rise", "pop", "fade", "exit_fade" }, EnterExitPresetRule.Presets.Select(p => p.Key));
+            CollectionAssert.AreEqual(new[] { "rise", "pop", "fade", "grow", "reveal", "drop", "slide", "side", "exit_fade" }, EnterExitPresetRule.Presets.Select(p => p.Key));
             var t = Tokens();
             foreach (var p in EnterExitPresetRule.Presets)
-                foreach (var n in new[] { p.DistanceToken, p.DurationToken, p.EaseToken, p.StaggerToken }.Where(n => n != ""))
+                foreach (var n in new[] { p.DistanceToken, p.DurationToken, p.EaseToken, p.StaggerToken, p.TiltToken }.Where(n => n != ""))
                     Assert.IsNotNull(t(n), p.Name + ": " + n + " is a token of the theme");
             Assert.AreEqual(("ts-enter-rise", "ts-enter-rise--in"), (EnterExitPresetRule.Find("rise").StartClass, EnterExitPresetRule.Find("rise").EndClass));
             Assert.AreEqual(("ts-exit-exit_fade", "ts-exit-exit_fade--out"), (EnterExitPresetRule.Find("exit_fade").StartClass, EnterExitPresetRule.Find("exit_fade").EndClass));
@@ -54,8 +55,10 @@ namespace TileStories.Editor.Tests
         {
             var pop = EnterExitPresetRule.Find("pop");
             var third = EnterExitPresetRule.Plan(pop, Follow, ReducedTransition.Fade, Tokens(), 2);
-            Assert.AreEqual((0.92, 0d, 0.22, "ease-out-back"), (third.FromScale, third.FromTranslateY, third.DurationS, third.Ease));
-            Assert.AreEqual(0.24, third.DelayS, 1e-9, "the third button: two fast durations later");
+            Assert.AreEqual((0.92, 0d, 0.28, "ease-out-circ"), (third.FromScale, third.FromTranslateY, third.DurationS, third.Ease), "Premium: the emphasis ease never overshoots");
+            Assert.AreEqual(0.08, third.DelayS, 1e-9, "the third button: two staggers (0.04 s) later");
+            Assert.AreEqual(0.24, EnterExitPresetRule.Plan(pop, Follow, ReducedTransition.Fade, Tokens(), 9).DelayS, 1e-9, "the stagger stops at the sixth item");
+            Assert.AreEqual("ease-out-back", EnterExitPresetRule.Plan(pop, Follow, ReducedTransition.Fade, Tokens("follow", 2), 2).Ease, "Playful keeps its overshoot");
             Assert.AreEqual(0, EnterExitPresetRule.Plan(pop, Follow, ReducedTransition.Fade, Tokens(), 0).DelayS);
             Assert.AreEqual(0, EnterExitPresetRule.Plan(EnterExitPresetRule.Find("rise"), Follow, ReducedTransition.Fade, Tokens(), 3).DelayS, "Rise has no stagger");
         }
@@ -98,14 +101,88 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheExitFade_FromAllToNothing_TheFastDuration_NothingTravels()
+        public void TheExitFade_FromAllToNothing_TheExitDuration_NothingTravels()
         {
             var x = EnterExitPresetRule.Find("exit_fade");
             var p = EnterExitPresetRule.Plan(x, Follow, ReducedTransition.Fade, Tokens());
-            Assert.AreEqual((1d, 0d, 0.12, "ease-in-out-cubic", false), (p.FromOpacity, p.ToOpacity, p.DurationS, p.Ease, p.Travels));
+            Assert.AreEqual((1d, 0d, 0.17, "ease-in-cubic", false), (p.FromOpacity, p.ToOpacity, p.DurationS, p.Ease, p.Travels));
             Assert.AreEqual(0.2, EnterExitPresetRule.Plan(x, Reduced, ReducedTransition.Fade, Tokens("reduced")).DurationS);
             var still = EnterExitPresetRule.Plan(x, Follow, ReducedTransition.Fade, Tokens(), 0, EffectForm.Still);
             Assert.AreEqual((0d, 0d, 0d), (still.DurationS, still.FromOpacity, still.ToOpacity), "gone at once");
+        }
+
+        private static EnterExitPlan PlanOf(string key, int index = 0, string motion = "follow", int look = 0) =>
+            EnterExitPresetRule.Plan(EnterExitPresetRule.Find(key), motion == "calm" ? Calm : Follow, ReducedTransition.Fade, Tokens(motion, look), index);
+
+        [Test]
+        public void Grow_From0_6_AtTheAnchor_TheSlowDuration_TheEmphasisEase()
+        {
+            var g = PlanOf("grow", 0, "follow", 2);
+            Assert.AreEqual((PresetForm.Play, 0.6, true, 0.36, "ease-out-back", 0d), (g.Form, g.FromScale, g.AtAnchor, g.DurationS, g.Ease, g.DelayS));
+            Assert.IsFalse(PlanOf("pop").AtAnchor, "Pop grows from its centre");
+        }
+
+        [Test]
+        public void Reveal_ThePictureHidden_RevealedUpward_TheRevealDuration_TheEmphasizedDecelerate()
+        {
+            var r = PlanOf("reveal");
+            Assert.AreEqual((PresetForm.Play, true, 0.48, "ease-out-circ", 1d), (r.Form, r.Reveal, r.DurationS, r.Ease, r.FromScale));
+            Assert.IsTrue(r.Travels);
+        }
+
+        [Test]
+        public void Drop_FromAbove32px_TheSlowerDuration_ABounceInPlayfulOnly()
+        {
+            var playful = PlanOf("drop", 0, "follow", 2);
+            Assert.AreEqual((-32d, 0.5, "ease-out-bounce"), (playful.FromTranslateY, playful.DurationS, playful.Ease));
+            var premium = PlanOf("drop");
+            Assert.AreEqual((-32d, "ease-out-circ"), (premium.FromTranslateY, premium.Ease));
+        }
+
+        [Test]
+        public void Slide_FromItsEdgeBySpace3_TheBaseDuration()
+        {
+            var s = PlanOf("slide");
+            Assert.AreEqual((-12d, 0d, 0.22, "ease-out-cubic"), (s.FromTranslateY, s.FromTranslateX, s.DurationS, s.Ease));
+        }
+
+        [Test]
+        public void Side_EveryOtherOneFromTheRight_TiltedTheWayItComes_PremiumUntilted()
+        {
+            var left = PlanOf("side", 0, "follow", 2);
+            var right = PlanOf("side", 1, "follow", 2);
+            Assert.AreEqual((-32d, -2.1, 0.36, "ts-enter-side"), (left.FromTranslateX, left.FromRotateDeg, left.DurationS, left.StartClass));
+            Assert.AreEqual((32d, 2.1, "ts-enter-side-r", "ts-enter-side-r--in"), (right.FromTranslateX, right.FromRotateDeg, right.StartClass, right.EndClass));
+            Assert.AreEqual(0d, PlanOf("side", 1).FromRotateDeg, "Premium's tilt is 0");
+        }
+
+        [Test]
+        public void Calm_NoOvershoot_EveryPresetOnACircOrCubic_InBothStyles()
+        {
+            foreach (var look in new[] { 0, 2 })
+                foreach (var p in EnterExitPresetRule.Presets)
+                {
+                    var plan = EnterExitPresetRule.Plan(p, Calm, ReducedTransition.Fade, Tokens("calm", look), 1);
+                    Assert.AreEqual(PresetForm.Play, plan.Form, p.Name + ": Calm keeps the transitions");
+                    CollectionAssert.DoesNotContain(new[] { "ease-out-back", "ease-out-elastic", "ease-out-bounce" }, plan.Ease, p.Name + " look " + look);
+                }
+        }
+
+        [Test]
+        public void Premium_NeverOvershoots_EvenAtFollow()
+        {
+            foreach (var p in EnterExitPresetRule.Presets)
+                CollectionAssert.DoesNotContain(new[] { "ease-out-back", "ease-out-elastic", "ease-out-bounce" }, PlanOf(p.Key).Ease, p.Name);
+        }
+
+        [Test]
+        public void Still_EveryPresetShownAtOnce_NothingTravels()
+        {
+            foreach (var p in EnterExitPresetRule.Presets)
+            {
+                var plan = EnterExitPresetRule.Plan(p, Follow, ReducedTransition.Fade, Tokens(), 1, EffectForm.Still);
+                Assert.AreEqual((PresetForm.Still, 0d, false), (plan.Form, plan.DurationS, plan.Travels), p.Name);
+            }
         }
 
         [Test]

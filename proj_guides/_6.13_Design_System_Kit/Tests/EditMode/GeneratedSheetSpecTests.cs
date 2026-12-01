@@ -85,7 +85,8 @@ namespace TileStories.Editor.Tests
             var picks = ThemeTableRuleTests.Picks(LabThemeExpected.Looks[3][2]);
             var c = GeneratedSheetSpec.RootClasses(t, "dark", picks, MotionLevel.Reduced, "phone", false);
             Assert.AreEqual("ts-app ts-theme-default ts-mode-dark ts-style-playful ts-accent-cobalt ts-roundness-round ts-density-comfortable " +
-                "ts-glass-solid ts-motion-reduced ts-edges-clear ts-cards-medium ts-shadows-standard ts-focus-accent ts-text-m", string.Join(" ", c),
+                "ts-glass-solid ts-motion-reduced ts-edges-clear ts-cards-medium ts-shadows-standard ts-focus-accent " +
+                "ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-sketchy ts-text-m", string.Join(" ", c),
                 "the motion's class is the resolved level, not the pick (follow); Phone is M");
             Assert.AreEqual("ts-reduce-cut", GeneratedSheetSpec.RootClasses(t, "dark", picks, MotionLevel.Reduced, "l", true).Last());
             foreach (var k in ThemeTable.KnobOrder.Where(k => k != "motion"))

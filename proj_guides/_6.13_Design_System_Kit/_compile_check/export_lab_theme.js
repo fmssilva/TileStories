@@ -9,7 +9,7 @@ if (!SRC || !KIT) throw new Error('usage: node export_lab_theme.js <lab src> <ki
 const sheet = { textContent: '' };
 const ctx = {
   D: { app: {}, wall: {} }, on() {}, scopeFull() { return {}; }, pipe(n, v) { return v; },
-  SCOPE_KNOB_SLOTS: ['accent', 'roundness', 'density', 'glass', 'motion', 'edges', 'cards', 'shadows', 'focus'],
+  SCOPE_KNOB_SLOTS: eval(/var SCOPE_KNOB_SLOTS=(\[[^\]]*\])/.exec(fs.readFileSync(path.join(SRC, 'core/scope.js'), 'utf8'))[1]),
   TEXT_STEPS: { s: 0.9, m: 1, l: 1.2, xl: 1.36 },
   document: { getElementById() { return sheet; } }, console,
 };

@@ -16,17 +16,22 @@ namespace TileStories.Services
     public static class EnterExitPresetRule
     {
         public const string FadeDuration = "--ts-duration-fade";
+        // A row's stagger stops growing at its sixth item (the Lab's min(--i, 6))
+        public const int StaggerCap = 6;
 
-        // The four presets. Values PROPOSED from the Lab's local keyframes (README question 4): Rise = tapRise / onbin (a space-3
-        // rise, the slow duration, the theme's ease); Pop = gdin / fdlPop (from 0.92, the base duration, the emphasis ease: out-back,
-        // On tap's buttons one after another by the fast duration); Fade = tapFade's shape at the base duration; the exit Fade = the
-        // fast duration, in-out (ts-fade-out's hold is the toast's own timer, not the preset's).
+        // The nine presets, the Lab's MOTION_PRESETS (services/motion.js, round L1b: final). Premium never overshoots: its emphasis,
+        // wobble and landing curves are ease-out-circ; Calm's are ease-out-cubic; Playful keeps out-back (Pop, Grow) and the bounce (Drop).
         public static readonly IReadOnlyList<EnterExitPreset> Presets = new[]
         {
             new EnterExitPreset("rise", "Rise", false, PresetMove.Rise, "--ts-space-3", 1, "--ts-duration-slow", "--ts-ease"),
-            new EnterExitPreset("pop", "Pop", false, PresetMove.Scale, "", 0.92, "--ts-duration", "--ts-ease-emphasis", "--ts-duration-fast"),
+            new EnterExitPreset("pop", "Pop", false, PresetMove.Scale, "", 0.92, "--ts-duration-pop", "--ts-ease-emphasis", "--ts-stagger"),
             new EnterExitPreset("fade", "Fade", false, PresetMove.None, "", 1, "--ts-duration", "--ts-ease"),
-            new EnterExitPreset("exit_fade", "Exit fade", true, PresetMove.None, "", 1, "--ts-duration-fast", "--ts-ease-in-out"),
+            new EnterExitPreset("grow", "Grow from its anchor", false, PresetMove.Scale, "", 0.6, "--ts-duration-slow", "--ts-ease-emphasis", atAnchor: true),
+            new EnterExitPreset("reveal", "Reveal", false, PresetMove.Reveal, "", 1, "--ts-duration-reveal", "--ts-ease-emphasis-out"),
+            new EnterExitPreset("drop", "Drop in", false, PresetMove.Drop, "--ts-space-6", 1, "--ts-duration-slower", "--ts-ease-land"),
+            new EnterExitPreset("slide", "Slide from its edge", false, PresetMove.Slide, "--ts-space-3", 1, "--ts-duration", "--ts-ease"),
+            new EnterExitPreset("side", "Alternate sides", false, PresetMove.Side, "--ts-space-6", 1, "--ts-duration-slow", "--ts-ease-emphasis-out", tiltToken: "--ts-tilt"),
+            new EnterExitPreset("exit_fade", "Exit fade", true, PresetMove.None, "", 1, "--ts-duration-exit", "--ts-ease-exit"),
         };
 
         // The surfaces that had no entrance or exit and take a preset (M2 step 0 #5): toast, dialog, panel, bubble, notice
@@ -70,9 +75,27 @@ namespace TileStories.Services
                 case PresetForm.Play:
                     p.DurationS = Seconds(token(preset.DurationToken));
                     p.Ease = token(preset.EaseToken) ?? "";
-                    p.DelayS = preset.StaggerToken != "" ? Seconds(token(preset.StaggerToken)) * Math.Max(0, index) : 0;
-                    if (preset.Move == PresetMove.Rise) p.FromTranslateY = ThemeTableRule.Leading(token(preset.DistanceToken));
-                    if (preset.Move == PresetMove.Scale) p.FromScale = preset.FromScale;
+                    p.DelayS = preset.StaggerToken != "" ? Seconds(token(preset.StaggerToken)) * Math.Min(StaggerCap, Math.Max(0, index)) : 0;
+                    double distance = preset.DistanceToken != "" ? ThemeTableRule.Leading(token(preset.DistanceToken)) : 0;
+                    switch (preset.Move)
+                    {
+                        case PresetMove.Rise: p.FromTranslateY = distance; break;
+                        case PresetMove.Drop: p.FromTranslateY = -distance; break;
+                        case PresetMove.Slide: p.FromTranslateY = -distance; break;
+                        case PresetMove.Scale: p.FromScale = preset.FromScale; p.AtAnchor = preset.AtAnchor; break;
+                        case PresetMove.Reveal: p.Reveal = true; break;
+                        case PresetMove.Side:
+                            // every other one from the right, tilted the way it comes
+                            double sign = index % 2 == 1 ? 1 : -1;
+                            p.FromTranslateX = sign * distance;
+                            p.FromRotateDeg = sign * (preset.TiltToken != "" ? ThemeTableRule.Leading(token(preset.TiltToken)) : 0);
+                            if (sign > 0)
+                            {
+                                p.StartClass = preset.StartClassRight;
+                                p.EndClass = p.StartClass + "--in";
+                            }
+                            break;
+                    }
                     break;
                 case PresetForm.Fade:
                     p.DurationS = Seconds(token(FadeDuration));
