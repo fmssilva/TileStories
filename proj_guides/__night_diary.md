@@ -419,3 +419,10 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - Hand-off (→ L1c): Cues, focus ring, Guide label contrast, 1.2.2-1.2.4 content, Nav bar / Pointer / Card, approval sheet, morph, RoughFrame tail, scallop + cartouche prints; `tools/review/labpage.py` stale.
 - Architect decided: text cards tilt ≤ 1° (pictures and badges ±1.6-2.6°); Playful wall labels keep Fredoka; the tag grows from its line's end (R1 check amended); the Reconstruction chip joins the content family.
 - `_6.0` M2.0 gained: TsMaskedImage shader, RoughFrame spike, Fraunces cuts, World depth (lean + contact shadow), Cues + haptics plugin.
+
+## 2026-12-01 · Unity M2.0 part 1 (89e4cc9) -- theme data, one sheet, kit, gallery
+- Kits placed (`_6.13` + `_6.8` parts); ThemeAsset ↔ table, `ThemeUssGenerator` (one sheet), `ThemeController` root classes, `ThemeResolver`; Fredoka + 4 Fraunces cuts; 34 Playful frames as 9-slice; 90 line icons via Painter2D; 14 views; `BrightLightRule` (averageBrightness float?, fallback lumens/1000); ComponentGallery with render-to-texture prints (96 PNGs, `TestEvidence/DesignSystem/`); `UiKitGuardTests`.
+- Parity: 2069 values match, 0 differ, 1 kept by Unity (dark surface-2 #26231F, contrast), 60 Lab-only.
+- Tests: CORE baseline (not needed, brief error) 11.1 min; CORE final PlayMode 175/179 (4 ignored) 10.2 min, EditMode 122/122. One run started under 3 GB free.
+- USS limits: no em, no box-shadow, no negative offsets; C# reads tokens through `ThemeController.TryResolverFor`.
+- Hand-off → M2.0b: UiMotion, UiCueService + haptics (Nice Vibrations), ActionRegistry boot + ItemListField, 1.2.x drawers, remaining views + card parts + families test, TsMaskedImage + RoughFrame spike, Bright light wiring.
