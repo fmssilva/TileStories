@@ -188,6 +188,7 @@ function tcZoomRelease(){var Z=timeState().zoom;if(Z&&motionCalm())setZoom(Z.id,
    story, Expert at Normal and Deep) */
 function tcCrumbDay(cur){return L(cur.day||T("","")).replace(/\s*\d{4}$/,"").replace(/\s+de\s*$/,"")}
 function tcClock(h,v){var hr=zoomHour(h,v);if(hr==null)return"";var a=clockHands(hr),hand=function(cls,deg,len){var r=deg*Math.PI/180;return'<line class="'+cls+'" x1="12" y1="12" x2="'+(12+len*Math.sin(r)).toFixed(2)+'" y2="'+(12-len*Math.cos(r)).toFixed(2)+'"></line>'};
+  /* not an icon (the clock face, hands driven by the time): drawn here, Unity Painter2D */
   return'<svg class="tc__clock" viewBox="0 0 24 24" aria-hidden="true" data-hour="'+hr+'"><circle cx="12" cy="12" r="10.5"></circle>'+hand("tc__clock-h",a.h,5.5)+hand("tc__clock-m",a.m,8)+'<circle class="tc__clock-c" cx="12" cy="12" r="1.3"></circle></svg>'}
 /* (round Time, part 3, J3) the zoom's journey the visitor may watch (its audiences and lengths: Expert at Normal and Deep) */
 function tcMorningStory(h){var m=h&&typeof journeyOfZoom==="function"?journeyOfZoom(h.id,audienceNow(),lengthNow()):null;return m&&storyOf("journey:"+m.id)?"journey:"+m.id:""}
@@ -209,6 +210,7 @@ function tcZoomPic(s){var r=s&&s.pic?mediaRec(s.pic):null;if(!r)return"";
 /* the lens between the highlight's band and the zoom ruler (a mini-map and its zoom): an outline from the band's ends to the zoom's box */
 function tcLens(el,id){var b=el.querySelector('.ts-slider__band[data-hl="'+id+'"]'),z=el.querySelector(".tc__zoom");if(!b||!z)return;var r0=el.getBoundingClientRect(),rb=b.getBoundingClientRect(),rz=z.getBoundingClientRect(),
     X=function(x){return Math.round((x-r0.left)*10)/10},Y=function(y){return Math.round((y-r0.top)*10)/10},pts=[[X(rb.left),Y(rb.bottom)],[X(rb.right),Y(rb.bottom)],[X(rz.right),Y(rz.top)],[X(rz.left),Y(rz.top)]];
+  /* not an icon (the loupe lens outline, data-driven): drawn here, Unity Painter2D */
   el.insertAdjacentHTML("afterbegin",'<svg class="tc__lens" aria-hidden="true" width="'+Math.round(r0.width)+'" height="'+Math.round(r0.height)+'"><polygon points="'+pts.map(function(p){return p.join(",")}).join(" ")+'"></polygon>'+
     '<line x1="'+pts[0][0]+'" y1="'+pts[0][1]+'" x2="'+pts[3][0]+'" y2="'+pts[3][1]+'"></line><line x1="'+pts[1][0]+'" y1="'+pts[1][1]+'" x2="'+pts[2][0]+'" y2="'+pts[2][1]+'"></line></svg>')}
 /* the screen changes (a card opens, another screen): the ✦'s control closes and the wall goes home; a journey's is its scene's */

@@ -129,6 +129,7 @@ function gdPresent(c){gdClearEls();var it=c.item,az=gdMascot();
   var b=document.createElement("div");b.className="gdbub"+(az?"":" plain")+(motionOf("travel")!=="play"?"":" gd-in")+(it.form==="remark"?" gd-more":"")+(gdBtnOf(it)?" gd-cta":"")+(gdStays(c)?" gd-stay":"");b.setAttribute("role","status");b.setAttribute("aria-live","polite");
   b.innerHTML=gdBubHtml(c);ph.appendChild(b);
   if(gdFocusNow(it)==="ring")gdRing(it,motionOf("travel")==="play");
+  /* not an icon (the pointer mark on the wall, filled and outlined by CSS): drawn here, Unity a VectorImage */
   if(it.points&&az&&gdGoes(it)){var p=document.createElement("i");p.className="gdpoint";p.setAttribute("aria-hidden","true");p.innerHTML='<svg viewBox="0 0 16 16"><path d="M2.5 2.5 14 8 2.5 13.5Z"/></svg>';ph.appendChild(p)}
   gdPlace(c,true)}
 /* round 21 (21.4; the developer: "the balloon is pointing at the mascot's head, but then the mascot moves away and the balloon stays in the
@@ -361,6 +362,7 @@ function gdSpotBox(M){var B=M.rect?{l:M.rect.l-6,t:M.rect.t-6,r:M.rect.r+6,b:M.r
 function gdSpotTip(it,M){var sp=ph.querySelector(".gspot.gdspot");if(!sp){sp=document.createElement("div");sp.className="gspot gdspot";sp.setAttribute("aria-hidden","true");ph.appendChild(sp)}
   var B=gdSpotBox(M);spotPaint(sp,[Math.round(B.l),Math.round(B.t),Math.round(B.r-B.l),Math.round(B.b-B.t)],"spotlight",Math.max(.2,Math.min(.6,+it.dim||.4)),B.round)}
 /* the ghost finger: its tip at (14, 4) of a 40 x 52 sprite */
+/* not an icon (the guide's hand, a drawing): drawn here, Unity a sprite */
 var GD_FINGER='<svg viewBox="0 0 40 52" aria-hidden="true"><path d="M14 4c2.8 0 4.6 2 4.6 4.8v14.6l1.6-.2c1.4-2.2 4.8-2 5.8.6 1.6-1.6 4.8-.9 5.4 1.6 1.8-1 4.6.2 4.6 3V38c0 7.6-5.8 12.6-13 12.6-5.4 0-8.6-2.6-11.4-7.2L5 33.6c-1.4-2.4.6-5 3.2-4.2l2 1.6V8.8C10.2 6 11.6 4 14 4z"/></svg>',GD_TIP_X=14,GD_TIP_Y=4;
 function gdFingerStop(){ph.querySelectorAll(".gdfinger,.gdripple").forEach(function(x){x.remove()})}
 /* where the finger rests beside a point target: its tip at the ring's edge, pointing in, from the side that covers no words, no part of the
@@ -427,8 +429,8 @@ on("dockThread.html",function(h){var l=(P.gdVisitor.visit.tips||[]).slice(-8);if
    Azu's forming and wave the Rive file's states ("form", "wave"; the 3D model: its Animator's wave clip), Reduce Motion its still state;
    the request the platform's own dialog (no Unity UI); Open Settings a native call (iOS UIApplication.openSettingsURLString, Android the
    app's settings intent) ----- */
-var GD_CAM_SVG='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17.5 10.5h13l3 5h6a3 3 0 0 1 3 3v17.5a3 3 0 0 1-3 3h-31a3 3 0 0 1-3-3V18.5a3 3 0 0 1 3-3h6z"/><circle cx="24" cy="27" r="7.5"/></svg>';
-var GD_CAMOFF_SVG='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17.5 10.5h13l3 5h6a3 3 0 0 1 3 3v17.5a3 3 0 0 1-3 3h-31a3 3 0 0 1-3-3V18.5a3 3 0 0 1 3-3h6z"/><circle cx="24" cy="27" r="7.5"/><path class="cut" d="M7 7l34 34"/></svg>';
+var GD_CAM_SVG=uiIcon("camera");
+var GD_CAMOFF_SVG=uiIcon("cameraOff");
 /* the phone's own words (its request, its Settings): not the app's, so not in Languages & Terms; the Lab's stand-in says them */
 var GD_SYS={title:T("Allow the camera?","Permitir a câmara?"),allow:T("Allow","Permitir"),deny:T("Don't Allow","Não permitir"),standin:T("The phone's own request · a stand-in in the Lab","O pedido do próprio telemóvel · uma simulação no Lab"),
   back:T("Back to the app","Voltar à app"),settings:T("Settings","Definições"),access:T("Allow access to","Permitir acesso a"),camera:T("Camera","Câmara"),setin:T("The phone's Settings · a stand-in in the Lab","As Definições do telemóvel · uma simulação no Lab")};
@@ -795,7 +797,7 @@ ph.addEventListener("click",function(e){var t=e.target.closest("[data-gdtl]");if
    with another voice, the phrase said again), the word lit. Unity: the word card a UXML template on the dock's sheet, the pip a Label
    with a USS scale transition, the clip AudioSource.PlayScheduled from the window's start with a stop after its end, the flinch an
    Animator trigger, the blush a morph or a Rive input ----- */
-var GD_NOSAY='<svg viewBox="0 0 24 24"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-8l-4.5 3.5V16.5H4A1.5 1.5 0 0 1 2.5 15V7A1.5 1.5 0 0 1 4 5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 3.5L19 18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+var GD_NOSAY=uiIcon("chatOff");
 function gdWordAnnounce(B){var it=B.item,w=gdWordOf(langNow().lang);if(!w){gdBeatFinish("no word in this language","");return}var Pl=G.gd.plan,b=B.c&&B.c.beat||gdPlanBeat("dontsay",Pl)||{span:w.span,endAfter:w.span[w.span.length-1]};
   B.eye=mascotName().toUpperCase()+" · "+TXT("tour_word_eye").toUpperCase();B.said=gdLine(it,false,{thing:w.w});gdBeatDraw(B);
   gdBeatBody('<div class="bt-word"><span class="tl-ic" aria-hidden="true">'+GD_NOSAY+'</span><b>'+esc(w.w)+'</b></div>',"");

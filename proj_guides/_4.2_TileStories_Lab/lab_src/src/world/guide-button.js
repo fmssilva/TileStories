@@ -3,6 +3,7 @@ D.guide.gbtn="both";D.guide.gbIcon="star";D.guide.gbSide="left";D.guide.gbFold=t
 G.gb={shown:0,folded:false};
 COMP.s7gbtn=["Guide","Guide button"];
 /* the mascot's face for the ✦ (art: drawn in the theme's roles, not a line icon; Unity: a sprite) */
+/* not an icon (the guide button's face, the mascot): drawn here, Unity a sprite */
 var GBFACE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4.6" style="fill:var(--ts-surface);stroke:var(--ts-accent)" stroke-width="1.8"/><circle cx="9.2" cy="11" r="1.7" style="fill:var(--ts-ink)"/><circle cx="14.8" cy="11" r="1.7" style="fill:var(--ts-ink)"/><path d="M9.3 15q2.7 2.1 5.4 0" style="stroke:var(--ts-ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
 /* the ✦ menu's glyphs (uiIcon(): components/registry.js) */
 var GBICO={again:"again",quiz:"star",tour:"play",ask:"chat",view:"eye",settings:"sliders",how:"help",try:"try",next:"compass"};
@@ -18,6 +19,7 @@ function gbProgress(){var n=D.tour.guideSteps.length||1,w=(G.words||[]).length,k
 var GBC=2*Math.PI*22.5;
 function gbHtml(tour){var c=D.guide,ic=c.gbIcon,word=ic==="word",p=tour?gbProgress():0,fold=!word&&(tour||c.gbFold&&G.gb.folded);
   return'<button type="button" class="gbtn ic-'+ic+(tour?" tour":"")+'" data-gbtn="1" aria-label="'+TXH(tour?"gb_toggle":"gb_name")+'"'+(tour?' aria-pressed="'+(ui.dockH!=="compact")+'"':' aria-haspopup="menu" aria-expanded="'+!!overlayOn("menu")+'"')+'>'+
+    /* not an icon (a progress ring): drawn here, Unity Painter2D */
     (tour&&!word?'<svg class="gb-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22.5" class="tr"/><circle cx="26" cy="26" r="22.5" class="pg" style="stroke-dasharray:'+(GBC*p).toFixed(1)+' '+GBC.toFixed(1)+'"/></svg>':"")+
     (word?"":'<span class="gb-ic">'+(ic==="face"?GBFACE:uiIcon("sparkles","fill"))+'</span>')+'<span class="gb-lab'+(fold?" fold":"")+'">'+TXH("gb_label")+'</span>'+(tour&&word?'<i class="gb-bar" style="width:'+(p*100).toFixed(1)+'%"></i>':"")+'</button>'}
 function gbWrapHtml(tour){var wall=ui.stop==="closed"&&!tour,az=gbAzu()&&!tour?'<button type="button" class="azfab'+(wall?" onwall":"")+'" aria-label="'+TXH("fab_label")+'">'+mascotStill()+'</button>':"",

@@ -314,7 +314,7 @@ on("edGuide.html",function(h){var d=document.createElement("div");d.innerHTML=h;
     gs+=fo("gd:"+k.id,esc(k.name)+' <span class="sub">· '+gdKindSub(k)+'</span>'+(k.solemnOff?' '+badge("gdsolb","Solemn points: off"):""),null,inner,2)});gs+=gdSeqFo();
   /* the plan's parts of 7.4 (its link to the first pages, App › 1.3) stay after the sections */
   var g4=innerOf(d,"gt4");if(g4)g4.innerHTML=fo("gd:overall",'Overall <span class="sub">· on, Talkativeness, the memory, the visitor\'s controls and the learning</span>',null,ov,2)+gs+g4.innerHTML;
-  var gg=innerOf(d,"gd:g:ontour");if(gg){gg.innerHTML=gdGamesHtml();var og=gdGroupById("ontour"),gf=gg.parentElement,gs2=gf&&gf.querySelector(":scope > summary .sp");
+  var gg=innerOf(d,"gd:g:ontour");if(gg){/* the games first; a part the tree placed on 7.3 (A quiz's wait, s7coach) after them */gg.innerHTML=gdGamesHtml()+gg.innerHTML;var og=gdGroupById("ontour"),gf=gg.parentElement,gs2=gf&&gf.querySelector(":scope > summary .sp");
     /* the group's tags: its chip on its header, its foldout dimmed with its reason when the scope bar leaves it out (merge P3.5b7) */
     if(og&&gs2){gs2.insertAdjacentHTML("beforebegin",kTagMarks(og));if(kTagWhy(og))gf.classList.add("tagdim")}}
   return d.innerHTML});
@@ -505,6 +505,7 @@ function gdRatioCurve(ctx){var W=480,H=150,l=46,r=96,t=12,b=26,X=function(s){ret
     [[0,m[0]],[1,m[1]]].forEach(function(p){h+='<circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="3.5" fill="'+c+'"/>'});ends.push({y:Y(m[1]),c:c,t:k[1]+" "+m[1]})});
   ends.sort(function(a,b){return a.y-b.y});for(var i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<12)ends[i].y=ends[i-1].y+12;
   ends.forEach(function(e){h+='<text x="'+(W-r+8)+'" y="'+(e.y+4).toFixed(1)+'" fill="'+e.c+'" class="gdend">'+esc(e.t)+'</text>'});
+  /* not an icon (a chart, the ratio curve): drawn here, Unity Painter2D */
   return'<svg class="gdcurve" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="The ratio: each kind\'s weight from the start of the visit to its end">'+h+'</svg>'}
 /* every path of the ratio (its 6 fields) */
 function gdRatioPaths(){var o=[];GD_RATIO_KINDS.forEach(function(k){GD_RATIO_AT.forEach(function(c){o.push("D.guidance.ratio."+k[0]+"."+c[0])})});return o}
@@ -569,6 +570,7 @@ function gdSimSvg(res,prev,W){var k=G.gd.sim,L=70,R=12,T=22,LH=28,H=T+GD_LANES.l
       h+='<g class="gddot'+(n>1?' many':'')+(tip?'':' cue')+(mv?' moved':'')+(on?' on':'')+'" data-gdsimdot="'+i0+'" data-gdsimn="'+c.dots.map(function(d){return res.dots.indexOf(d)}).join(",")+'" tabindex="0" role="button" aria-label="'+esc(tt.replace(/\n/g,", "))+'"><circle cx="'+cx+'" cy="'+y+'" r="11" class="gdhit"/>'+
         (mv||on?'<circle cx="'+cx+'" cy="'+y+'" r="'+(n>1?11:8.5)+'" class="gdring2'+(on?' sel':'')+'"/>':'')+'<circle cx="'+cx+'" cy="'+y+'" r="'+(n>1?8:tip?5:4)+'" fill="'+GD_KIND_INK[lane]+'" class="gdd"/>'+
         (n>1?'<text x="'+cx+'" y="'+(y+3.5)+'" text-anchor="middle" class="gdn">'+n+'</text>':'')+'<title>'+esc(tt)+'</title></g>'})});
+  /* not an icon (a chart, the visit timeline): drawn here, Unity Painter2D */
   return'<svg class="gdtl" data-gdsimsvg="1" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Simulate a visit: the timeline, 0 to 20 minutes">'+h+'</svg>'}
 /* what the playhead is on: a dot showing then, or nothing and why (the scheduler's own words) */
 function gdSimAt(res,t){var d=res.dots.filter(function(x){return x.t<=t&&(x.end==null||t<x.end)}).pop();if(d)return{dot:d};var q=res.quiet.filter(function(x){return x.from<=t&&t<x.to})[0],sk=null;res.skips.forEach(function(s){if(s.t<=t)sk=s});return{quiet:q,skip:sk}}

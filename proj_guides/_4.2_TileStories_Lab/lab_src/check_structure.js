@@ -105,7 +105,8 @@ const WIDGET = /<select\b|<textarea\b|<details\b|class="(row|seg|badge|prop)[\s"
   for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v.type === 'string') walk(v) }
 })(ast);
 // the Editor's tree: every foldout at the top of a document, and every part drawn alone, placed on a node; no module writes a number
-const TREE = (() => { const src = fs.readFileSync(path.join(D, 'src/editor/tree.js'), 'utf8'); return new Function('LAB_ONLY', src + ';return {ED_TABS, ED_NODES, ED_PLAN, ED_ROOTS}')(['lab', 'LAB ONLY']) })();
+const TREE = (() => { const src = fs.readFileSync(path.join(D, 'src/editor/tree.js'), 'utf8'); return new Function('LAB_ONLY', '__EDINDEX__', 'console', src + ';return {ED_TABS, ED_NODES, ED_PLAN, ED_ROOTS}')(['lab', 'LAB ONLY'], { tabs: {}, nodes: {} }, { warn() {} }) })();
+// (the index is build.py's to embed: the placement check needs only the Lab's own tree)
 const PLACED = new Set(Object.values(TREE.ED_ROOTS)); TREE.ED_NODES.forEach(n => PLACED.add(n.fo || 'n:' + n.id));
 TREE.ED_TABS.forEach(t => (t.head || []).concat(t.tail || []).forEach(q => q.part && PLACED.add(q.part)));
 (function walk(parts) { (parts || []).forEach(q => { if (!q || typeof q !== 'object') return; ['fo', 'all', 'part'].forEach(k => { if (typeof q[k] === 'string') PLACED.add(q[k]) }); walk(q.parts); walk(q.add) }) })([].concat(...Object.values(TREE.ED_PLAN)));

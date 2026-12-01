@@ -79,7 +79,7 @@ var VOCAB_USERS={cats:[["Markers: each point look's icon and category colour","2
     ["The filters: the category chips, the search's results, the pointers' dot","1.3","ap:main"],["Quick Facts: its category fact","4.3","bd:quick_facts"],["Related: Same category","4.3","bd:related"],["The places: each POI's category","3.3",""]],
   conditions:[["Markers: the status ring's line and the badge","2.4","mk:looks"],["Status","4.3","bd:status"],["Compare Points","4.3","bd:compare_points"],["The guide: the Status block's words on the tour","7.2",""],["The places: each POI's condition","3.3",""]]};
 function vocabUsedBy(list){var us=VOCAB_USERS[list];return'<div class="sub2">Used by '+us.length+' <span class="sub">· an edit here reaches every one</span></div>'+us.map(function(u){var n=edNode(u[1]);
-  return refRow(u[0],null,'data-gonode="'+esc(u[1]+(u[2]?"|"+u[2]:""))+'"',"Go to "+(n?n.id+" "+n.title:u[1]),"It reads this list by its keys and keeps no copy of it.")}).join("")}
+  return refRow(u[0],null,'data-gonode="'+esc(u[1]+(u[2]?"|"+u[2]:""))+'"',"Go to "+(n?edNodeNum(n)+" "+n.title:u[1]),"It reads this list by its keys and keeps no copy of it.")}).join("")}
 /* a row's actions: Move earlier / later (the condition's order), Delete (blocked while used) */
 function vocabActs(list,i,n,uses,move){return'<div class="btnrow">'+(move?'<button class="ubtn sm" type="button" data-vocab="move|'+list+'|'+i+'|-1"'+(i?"":" disabled")+'>&#8593; Earlier</button><button class="ubtn sm" type="button" data-vocab="move|'+list+'|'+i+'|1"'+(i<n-1?"":" disabled")+'>&#8595; Later</button>':"")+
   '<button class="ubtn sm" type="button" data-vocab="del|'+list+'|'+i+'"'+(uses?' disabled title="'+esc("Used by "+uses+" place"+(uses===1?"":"s")+": give them another one first")+'"':"")+'>Delete</button>'+(uses?'<span class="uses">used by '+uses+' place'+(uses===1?"":"s")+'</span>':"")+'</div>'}
@@ -237,31 +237,14 @@ edPart("tap:looks",function(){return fo("tap:looks",'On tap <span class="sub">·
     row("Placement",pseg("D.app.onTap.placement",["wall","phone"],["On the wall","Facing the phone"]),"On the wall (the default): the tag and its buttons lie on the wall beside the place, turning with it as the visitor walks round. Facing the phone: they stand at the same spot but always face the screen. A look that lifts its parts off the wall (Floating panels) always faces the phone.")+
     row("Line",pseg("D.app.onTap.line",["straight","spring","none"],["Straight","Spring","None"]),"What ties the tag to its place's marker. Straight: a thin, still line. Spring: a small coil that settles with a bounce as the tag appears. None: no line. Each style declares its own (Premium Straight, Playful Spring); an edit lands in the scope bar's cell. Calm keeps the line still, Reduce Motion fades it in.")+
     row("Line, at most",pslider("D.app.onTap.line_cm",20,150,5),"How far from its place the tag may stand, in cm on the real wall (60 by default). It takes the side with the most free wall, clear of the place's own shapes and model, the other places' markers, the search and the bar. No free spot that near: the tag docks as a card at the foot of the screen.",true)+
-    wrTapList("buttons","Buttons","the row a tap on a place shows, left to right: each button's action, icon and words; at most "+TAP_ROW_MAX+" shown, never wrapping")+
-    wrTapList("media","Media","what the row's media slot offers (action Media): a place with one of them shows its own button, with several Media opens this small chooser")+
-    wrTapList("found","From the search","the summary card's row when a place picked in the search is off the screen")+
+    itemList("D.app.onTap.buttons","place",TAP_ROW_MAX,{id:"tapl:buttons",title:"Buttons",item:"button",help:WR_TAP_ACT,sub:"the row a tap on a place shows, left to right: each button's action, icon and words; at most "+TAP_ROW_MAX+" shown, never wrapping"})+
+    itemList("D.app.onTap.media","place",0,{id:"tapl:media",title:"Media",item:"medium",help:WR_TAP_ACT,exclude:["media"],sub:"what the row's media slot offers (action Media): a place with one of them shows its own button, with several Media opens this small chooser"})+
+    itemList("D.app.onTap.found","place",TAP_ROW_MAX,{id:"tapl:found",title:"From the search",item:"button",help:WR_TAP_ACT,sub:"the summary card's row when a place picked in the search is off the screen"})+
     ownbar("tap:looks")+ownPanels("tap:looks")},2)});
-/* On tap's button lists (D.app.onTap.buttons, .media, .found), edited in place: each item a foldout (its action from the app's one action
-   registry, screen/router.js actionDef, a new action a domain registers listed at once; its icon; its words), moved, removed, added; one
-   Undo step each. More than TAP_ROW_MAX in the row: a warning, never a lock */
-function wrTapList(key,title,sub){var L=D.app.onTap[key]||[],P="D.app.onTap."+key,acts=Object.keys(ACTION).filter(function(k){return key!=="media"||k!=="media"}).map(function(k){return[k,ACTION[k].name||k]}),
-    icons=Object.keys(UI_ICONS).map(function(k){return[k,k]}),words=[];Object.keys(ACTION).forEach(function(k){var w=ACTION[k].word;if(w&&words.indexOf(w)<0)words.push(w)});
-  L.forEach(function(it){if(it.word&&words.indexOf(it.word)<0)words.push(it.word)});var wopts=words.map(function(w){return[w,TXT(w)]}),over=key==="buttons"&&L.length>TAP_ROW_MAX;
-  return fo("tapl:"+key,esc(title)+' <span class="sub">· '+esc(sub)+'</span>',null,function(){
-    return (over?note("⚠ "+L.length+" buttons: the phone shows the first "+TAP_ROW_MAX+" (one row never wraps). Remove one, or move the one to hide last.","warn"):"")+
-      L.map(function(it,i){var sp=ACTION[it.action],nm=(sp?TXT(it.word||sp.word||""):"")||it.action;
-      return fo("tapl:"+key+":"+i,(i+1)+". "+esc(nm)+' <span class="sub">· '+esc(sp?sp.name:it.action+" (missing: no such action)")+'</span>',null,function(){
-        return(sp?"":note("⚠ "+esc(it.action)+" is not an action of the app (none registers it): the phone leaves this button out.","warn"))+
-          row("Action",psel(P+"."+i+".action",acts),"What the button does: one of the app's actions (the card, the guide on this place, Save, the media slot, Take me there, a medium; a new one a feature registers shows here). A place that does not offer it shows no button there.")+
-          row("Icon",psel(P+"."+i+".icon",icons),"Its icon (the app's line set).")+
-          row("Words",psel(P+"."+i+".word",wopts),"Its label under the icon and its name for a screen reader (edited in this section's Aa).")+
-          row("Place",'<div class="btnrow"><button class="del" type="button" data-taplist="'+key+'|'+i+'|up"'+(i?"":" disabled")+'>Move earlier</button><button class="del" type="button" data-taplist="'+key+'|'+i+'|down"'+(i<L.length-1?"":" disabled")+'>Move later</button>'+
-            '<button class="del" type="button" data-taplist="'+key+'|'+i+'|del">Remove</button></div>',"Its place in the row, or out of it.",true)},3)}).join("")+
-      '<div class="btnrow"><button class="del" type="button" data-taplist="'+key+'||add">+ Add a button</button></div>'},2)}
-ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-taplist]");if(!t||t.disabled)return;e.stopPropagation();var q=t.dataset.taplist.split("|"),L=D.app.onTap[q[0]],i=+q[1];if(!L)return;
-  if(q[2]==="add"){var used=L.map(function(x){return x.action}),k=Object.keys(ACTION).filter(function(a){return used.indexOf(a)<0})[0]||"card",sp=ACTION[k];L.push({action:k,icon:sp.icon||"spark",word:sp.word||""});ui.op["tapl:"+q[0]]=true;ui.op["tapl:"+q[0]+":"+(L.length-1)]=true}
-  else if(q[2]==="del")L.splice(i,1);else{var j=i+(q[2]==="up"?-1:1);if(j<0||j>=L.length)return;var x=L[i];L[i]=L[j];L[j]=x}
-  emit("configChanged");renderAll(true);if(ui.tap)tapPaint()},true);
+/* On tap's button lists (D.app.onTap.buttons, .media, .found): the kit's item list (editor/kit.js itemList) over the action registry,
+   scope place; an edit redraws the open tag */
+var WR_TAP_ACT="What the button does: one of the app's actions (the card, the guide on this place, Save, the media slot, Take me there, a medium; a new one a feature registers shows here). A place that does not offer it shows no button there.";
+on("itemList.changed",function(path){if(/^D\.app\.onTap\./.test(path)&&ui.tap)tapPaint()});
 
 /* ----- each row's demo: the Lisbon 1755 wall, the layer ringed; an On-tap row opens On tap on a place that shows it; a place's row on
    that place ----- */

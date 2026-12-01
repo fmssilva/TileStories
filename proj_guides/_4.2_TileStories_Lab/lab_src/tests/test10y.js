@@ -3,11 +3,12 @@
 // [outline] each tab by a real click on its button (fresh: level 1, nothing opened): its first line is EditorIndex.json's (tabs[].line), word for word; every
 //   level-1 node open when it holds a level-2 part or is a list, else one collapsed line; every level-2 part one collapsed line; nothing
 //   deeper open; each level-1 line that holds something has its count.
-// [todo] every planned node, and every partly built node, draws exactly its TODO lines (ED_NODES' todo), each with its round (P3.3, P3.4,
-//   P3.5b, P4, P4.x, P5, P5.x, P6, after P6, the wall-level rounds P10.x and after P10, 80 → 100 % (call 178 d), after the merge, Unity); every planned node has at least one.
+// [todo] every node draws exactly its TODO lines (ED_NODES' todo: its index node's later rows, EditorIndex.json), each with the milestone
+//   that builds it (M1-M15, M2.0); a node the Lab draws no part of is one dimmed line, PLANNED · its milestone (and the console scene
+//   ed_planned shows it).
 // [places] Places by real clicks: the three headings (The wall, Zones, POIs) open, their items collapsed, Zones with its TODO lines; the
 //   POIs in the wall's order (core/content.js's poiList), numbered; the picker gone; opening a POI (a real click on its line) makes it the
-//   phone's current point (its card on the phone) and shows its sections 3.3.1-3.3.8 and 3.3.10, collapsed; Move later (a real click) moves it in the
+//   phone's current point (its card on the phone) and shows its sections 3.3.1-3.3.7 (the index's numbers), collapsed; Move later (a real click) moves it in the
 //   list and in the phone's Explore numbering, one Undo step, and Undo (a real click) puts it back.
 // [name] no Editor label of the eight tabs says "Global Scene" (Marker Config, call 23).
 // MUTATE=1: a level-2 part opens by default (Detail Card › 4.1 › Sheet), the engine drops each node's last TODO line, Move earlier / later
@@ -51,11 +52,11 @@ const INDEX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 
   }
   tsec('outline');
 
-  // ---------- [todo] every planned node and every partly built node draws its TODO lines, each with a round ----------
-  const ROUND = /^(P3\.3|P3\.3b[12]|P3\.4|P3\.5b|P4|P4\.\d|P5|P5\.\d|P6|after P6|P10\.\d+|after P10|80 → 100 %|after the merge|Unity)$/;
-  const data = await R('ED_NODES.filter(function(n){return n.planned||n.todo}).map(function(n){return{id:n.id,tab:n.tab,planned:n.planned||null,todo:(n.todo||[]).map(function(t){return t[0]+"|"+t[1]})}})');
-  ok(`[todo] every planned node has its TODO lines in the registry (${data.filter(d => d.planned).length} planned nodes, ${data.length} nodes with TODO lines), each with a round of the plan`,
-    data.filter(d => d.planned).every(d => d.todo.length > 0) && data.every(d => d.todo.every(x => ROUND.test(x.split('|')[1]) && x.split('|')[0].length > 2)), data.filter(d => d.planned && !d.todo.length || d.todo.some(x => !ROUND.test(x.split('|')[1]))).map(d => d.id));
+  // ---------- [todo] every node draws its TODO lines (its index node's later rows), each with its milestone; a planned node dimmed ----------
+  const ROUND = /^M(1[0-5]|[1-9]|2\.0)$/;
+  const data = await R('ED_NODES.filter(function(n){return n.planned||(n.todo&&n.todo.length)}).map(function(n){return{id:n.id,tab:n.tab,planned:n.planned||null,todo:(n.todo||[]).map(function(t){return t[0]+"|"+t[1]})}})');
+  ok(`[todo] ${data.filter(d => d.planned).length} planned nodes (no part drawn here), each with its milestone; ${data.length} nodes with TODO lines from the index, each with a milestone`,
+    data.filter(d => d.planned).length > 0 && data.filter(d => d.planned).every(d => ROUND.test(d.planned)) && data.every(d => d.todo.every(x => ROUND.test(x.split('|')[1]) && x.split('|')[0].length > 2)), data.filter(d => d.planned && !ROUND.test(d.planned) || d.todo.some(x => !ROUND.test(x.split('|')[1]))).map(d => d.id));
   const drawn = {};
   for (const t of [...new Set(data.map(d => d.tab))]) {
     await p.click(`.utabs [data-tab="${t}"]`); await W(200);
@@ -64,7 +65,14 @@ const INDEX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 
   }
   await R('ui.level=1;ui.op={};renderEditor();""');
   const miss = data.filter(d => JSON.stringify(drawn[d.id] || []) !== JSON.stringify(d.todo)).map(d => d.id + ': ' + (drawn[d.id] || []).length + ' of ' + d.todo.length);
-  ok(`[todo] each of those ${data.length} nodes draws exactly its TODO lines, in order, each line its part and its round (${Object.values(drawn).reduce((a, x) => a + x.length, 0)} lines)`, miss.length === 0, miss);
+  ok(`[todo] each of those ${data.length} nodes draws exactly its TODO lines, in order, each line its row and its milestone (${Object.values(drawn).reduce((a, x) => a + x.length, 0)} lines)`, miss.length === 0, miss);
+  // a planned node by a real click on its tab: one dimmed line (locked), its badge PLANNED · its milestone (Library's 5.4 Wall Kits, M14)
+  await p.click('.utabs [data-tab="library"]'); await W(200);
+  const pn = await R(`ui.level=1;ui.op={};renderEditor();var d=ed.querySelector('[data-node="5.4"]');[!!d&&d.classList.contains("locked"),d?d.querySelector(":scope > summary").textContent:"",d?parseFloat(getComputedStyle(d.querySelector(":scope > summary")).opacity):1]`);
+  ok('[todo] 5.4 Wall Kits (planned: no part drawn in the Lab) is one dimmed line, PLANNED · M14, its TODO lines inside', pn[0] && /PLANNED · M14/.test(pn[1]), pn);
+  // the console scene ed_planned (editor/tree-scenes.js), pressed as the developer presses it
+  const sc = await R('Promise.resolve((function(){var s=AGSCENES.filter(function(x){return x.id==="ed_planned"})[0];s.setup();return s.act()})()).then(function(r){return[r[0],r[1]]})');
+  ok('[todo] the console scene ed_planned: 5.4 dimmed, PLANNED · M14, its TODO lines each with M14', sc[0] === true, sc);
   const quiet = await R(`ui.tab="library";renderEditor();var d=ed.querySelector('[data-node="5.1"]');d.open=true;var t=d.querySelector(".todo"),r=ed.querySelector('[data-node="5.2"] details[data-fo] > summary'),ct=getComputedStyle(t),cr=getComputedStyle(r);
     [parseFloat(ct.fontSize),parseFloat(cr.fontSize),ct.color,cr.color,t.getBoundingClientRect().height]`);
   ok('[todo] a TODO line is quiet: smaller than a part\'s line and dimmer, one line', quiet[0] < quiet[1] && quiet[2] !== quiet[3] && quiet[4] < 24, quiet);
@@ -85,7 +93,7 @@ const INDEX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 
       others=[].filter.call(ed.querySelectorAll('details[data-fo^="poi:"]'),function(d){return d!==it&&(d.open||d.querySelector("[data-node]"))}).length,hero=ph.querySelector(".hero");
     [ui.m.poi,it.open,secs,others,!!hero&&/Torre/.test(hero.textContent),ui.stop]`);
   ok('[places] Opening the Torreão (a real click on its line) makes it the phone\'s current point, its card on the phone (at Half)', op[0] === 'torreao' && op[4] && op[5] === 'half', op);
-  ok('[places] ...its line open on its sections 3.3.1-3.3.8 and 3.3.10, each collapsed; no other POI open or holding sections', op[1] && JSON.stringify(op[2].map(x => x[0])) === JSON.stringify(['3.3.1', '3.3.2', '3.3.3', '3.3.4', '3.3.5', '3.3.6', '3.3.7', '3.3.8', '3.3.10']) && op[2].every(x => !x[1]) && op[3] === 0, op);
+  ok('[places] ...its line open on its sections 3.3.1-3.3.7 (the Lab\'s 3.3.7 and 3.3.8 numbered 3.3.6 and 3.3.7, as the index), each collapsed; no other POI open or holding sections', op[1] && JSON.stringify(op[2].map(x => x[0])) === JSON.stringify(['3.3.1', '3.3.2', '3.3.3', '3.3.4', '3.3.5', '3.3.7', '3.3.8']) && op[2].every(x => !x[1]) && op[3] === 0, op);
   const u0 = await R('undoCan().undo'), ord0 = await R('poiList().map(function(p){return p.id})');
   await p.click('[data-poimove="torreao|1"]'); await W(500);
   const ord1 = await R('poiList().map(function(p){return p.id})'), u1 = await R('undoCan().undo');

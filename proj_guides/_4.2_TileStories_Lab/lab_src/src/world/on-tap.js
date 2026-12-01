@@ -48,7 +48,7 @@ D.app.onTap.line=scopeFull("D.app.onTap.line",function(c){return c.style==="play
 var TAP_SCALE={min:1,max:1.25};
 /* a list's items the place offers, as buttons {a, icon, word}: each item's action registered (an unknown one is skipped, the Editor
    names it) and offered by the place (its spec's offers), its icon and word the item's, else the action's own */
-function tapItems(list,p){if(p.soon||!p.card)return[];return(list||[]).filter(function(it){var sp=ACTION[it.action];return sp&&(!sp.offers||sp.offers(p))})
+function tapItems(list,p){if(p.soon||!p.card)return[];return(list||[]).filter(function(it){var sp=ACTION[it.action];return it.on!==false&&sp&&(!sp.offers||sp.offers(p))})
   .map(function(it){var sp=ACTION[it.action];return{a:it.action,icon:it.icon||sp.icon||"spark",word:it.word||sp.word||""}})}
 /* the media the place offers (the media slot's, App › 1.3 › On tap › Media; the slot itself is never one of them) */
 function tapMedia(p){return tapItems((D.app.onTap.media||[]).filter(function(it){return it.action!=="media"}),p)}
@@ -155,6 +155,7 @@ function tapReachPx(){var g=camGeom();return(+D.app.onTap.line_cm||60)*modelWall
 function tapLineSvg(A,E,style){if(style==="none")return"";var dx=E.x-A.x,dy=E.y-A.y,len=Math.hypot(dx,dy);if(len<2)return"";var an=Math.atan2(dy,dx)*180/Math.PI,d;
   if(style==="spring"){var amp=parseFloat(themeVar("--ts-space-1"))||4,n=Math.max(3,Math.round(len/14)),pts=[];for(var i=0;i<=n*8;i++){var t=i/(n*8),e=Math.min(1,Math.min(t,1-t)*8);pts.push((t*len).toFixed(1)+" "+(Math.sin(t*n*2*Math.PI)*amp*e).toFixed(1))}d="M"+pts.join(" L")}
   else d="M0 0 L"+len.toFixed(1)+" 0";
+  /* not an icon (the tap line, a drawn coil driven by the points): drawn here, Unity Painter2D */
   return'<svg class="tap-line tap-line--'+style+'" aria-hidden="true"><g transform="translate('+A.x.toFixed(1)+' '+A.y.toFixed(1)+') rotate('+an.toFixed(2)+')"><g class="tap-line__coil">'+
     '<path class="tap-line__halo" d="'+d+'"/><path class="tap-line__ink" d="'+d+'" pathLength="1"/></g></g><circle class="tap-line__knot" cx="'+A.x.toFixed(1)+'" cy="'+A.y.toFixed(1)+'" r="3"/></svg>'}
 /* the bubble's tail (Playful): on the float's edge where the line meets it, pointing at the marker (its px inside the float, unscaled) */

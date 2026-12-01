@@ -72,15 +72,15 @@ const { chromium, labUrl } = require('./pw');
   ok('[row] ot_row: ' + rw[1], rw[0] === true, rw);
   await R(base + 'ui.tab="app";ui.level=9;ui.q="";ui.op={"n:1.3":true,"tap:looks":true,"tapl:buttons":true};renderEditor();tapOpen("ribeira_palace");""'); await W(900);
   const e0 = await J('{n:D.app.onTap.buttons.length,u:undoCan().undo,items:[].map.call(ed.querySelectorAll(\'[data-fo^="tapl:buttons:"] > summary\'),function(s){return s.textContent.trim().slice(0,40)})}');
-  const addOk = await click('#ed [data-taplist="buttons||add"]'); const k = e0.n;
+  const addOk = await click('#ed [data-itemlist="D.app.onTap.buttons||add"]'); const k = e0.n;
   await p.locator(`#ed [data-sel="@D.app.onTap.buttons.${k}.action"]`).first().selectOption('ask'); await W(500);
   await R('tapClose();tapOpen("ribeira_palace");""'); await W(900);
   const e1 = await J('{n:D.app.onTap.buttons.length,act:(D.app.onTap.buttons[' + k + ']||{}).action,row:[].map.call(ph.querySelectorAll(".tapc .tap-row [data-tapact]"),function(b){return b.dataset.tapact}),u:undoCan().undo}');
   await click('.tapc .tap-row [data-tapact="ask"]'); const played = await J('(function(){var t0=Date.now();return new Promise(function(r){(function w(){if(overlayOn("ask"))return r(true);if(Date.now()-t0>4000)return r(false);setTimeout(w,100)})()})})()');
   await R('closeOverlays();goScreen("main",{stop:"closed"});renderPhone(false);""'); await W(300);
-  const add2 = await click('#ed [data-taplist="buttons||add"]');
+  const add2 = await click('#ed [data-itemlist="D.app.onTap.buttons||add"]');
   const e2 = await J('{n:D.app.onTap.buttons.length,warn:/the phone shows the first 5/.test((ed.querySelector(\'[data-fo="tapl:buttons"]\')||{}).textContent||""),u:undoCan().undo}');
-  await click(`#ed [data-taplist="buttons|${k + 1}|del"]`); const delOk = await click(`#ed [data-taplist="buttons|${k}|del"]`);
+  await click(`#ed [data-itemlist="D.app.onTap.buttons|${k + 1}|del"]`); const delOk = await click(`#ed [data-itemlist="D.app.onTap.buttons|${k}|del"]`);
   await R('tapClose();tapOpen("ribeira_palace");""'); await W(900);
   const e3 = await J('{n:D.app.onTap.buttons.length,row:[].map.call(ph.querySelectorAll(".tapc .tap-row [data-tapact]"),function(b){return b.dataset.tapact}),u:undoCan().undo}'); await R('tapClose();""');
   ok('[row] 1.3 › On tap › Buttons by real clicks: + Add a button, its Action Ask the guide (a real pick), the new button on the phone opens Ask; a 6th warns (the phone shows 5); Remove takes them off; one Undo step each',

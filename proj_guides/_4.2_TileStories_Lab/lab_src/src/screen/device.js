@@ -36,9 +36,8 @@ function deviceFrame(){var d=dev(),grid=document.querySelector(".grid"),wide=ui.
   if(grid)grid.style.gridTemplateColumns=wide?"minmax(0,"+Math.ceil(d.w*k+30)+"px) minmax(0,1fr)":"";return k}
 var deviceT=0;window.addEventListener("resize",function(){clearTimeout(deviceT);deviceT=setTimeout(deviceFrame,120)});
 /* W's device buttons, on the preview bar (the Lab's tools on the phone): their icons, pressed for the device's kind, turned in landscape */
-var DEV_ICON={phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 5h2"/></svg>',
-  tablet:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="2"/><path d="M11 19h2"/></svg>'};
+/* the device icons are the set's phone and tablet glyphs (uiIcon at use) */
 on("ptool.html",function(h){var d=dev();return h+'<span class="devbtns" role="group" aria-label="Device">'+["phone","tablet"].map(function(kind){var on=d.kind===kind;
-  return'<button type="button" data-dev="'+kind+'" aria-pressed="'+on+'" class="'+(on&&devLand()?"land":"")+'" title="'+TXH("pbar_dev_"+kind)+'" aria-label="'+esc(DEVICES[kind+"_p"].label)+'">'+DEV_ICON[kind]+'</button>'}).join("")+'</span>'});
+  return'<button type="button" data-dev="'+kind+'" aria-pressed="'+on+'" class="'+(on&&devLand()?"land":"")+'" title="'+TXH("pbar_dev_"+kind)+'" aria-label="'+esc(DEVICES[kind+"_p"].label)+'">'+uiIcon(kind)+'</button>'}).join("")+'</span>'});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#ptool [data-dev]");if(!b)return;e.stopPropagation();e.preventDefault();
   var kind=b.dataset.dev;deviceTo(dev().kind===kind?(ui.device.slice(-2)==="_p"?kind+"_l":kind+"_p"):kind+"_p")},true);

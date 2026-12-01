@@ -167,6 +167,7 @@ function wtTopBand(){var top=ph.getBoundingClientRect().top,b=16;[".mainc .mn-to
 function wtFootBand(){var d=ph.querySelector(".gdock");if(!d||!d.getClientRects().length)return 24;return Math.round(ph.getBoundingClientRect().bottom-d.getBoundingClientRect().top)+12}
 
 /* ----- the drawing ----- */
+/* not an icon (the tour string, a route line driven by the walk): drawn here, Unity Painter2D */
 function wtLayer(){var l=ph.querySelector(".wtour");if(!l){l=document.createElement("div");l.className="wtour";l.innerHTML='<svg class="wt-string" aria-hidden="true"><path class="wt-halo"/><path class="wt-line"/><circle class="wt-knot" r="3"/></svg><div class="wt-stage"></div><div class="wt-slot"></div><div class="wt-restchip">'+compHtml("badge",{text:TXT("wt_resting"),tag:true})+'</div>';
   var w=document.getElementById("wall");ph.insertBefore(l,w?w.nextSibling:null)}l.style.display="";return l}
 /* the place's tag look now (its kind; a demo may show another look's Playing state) */
@@ -204,6 +205,7 @@ function wtBallHtml(p,size){var T=wtTag(p),kind=T.tag.kind,st=D.tour.guideSteps[
     card=ui.wt.link?"":compHtml("iconButton",{icon:"expand",size:"s",aria:TXT("wt_card"),attrs:' data-wt="card"',hook:"wt-cardb"}),body="";
   if(ui.wt.end)body='<div class="wt-end">'+tePanelHtml(svPoi())+'</div>';
   else if(size==="bead"){var f=n?(G.i+1)/n:0;body='<span class="wt-bead" data-wt="up">'+uiIcon(wtStepIcon(st))+
+    /* not an icon (a progress ring): drawn here, Unity Painter2D */
     '<svg class="wt-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" class="tr"/><circle cx="26" cy="26" r="23" class="pg" style="stroke-dashoffset:'+(144.5*(1-f)).toFixed(1)+'"/></svg></span>'}
   else if(size==="caption")body=(pic?'<span class="tap-pic wt-pic" style="'+tapPicture(p)+'"></span>':"")+'<span class="wt-words" data-wt="up">'+wtCaptionHtml(st)+'</span>'+card;
   else body='<div class="wt-panelin" data-wtstep="'+(st?st.id:"")+'">'+wtPanelHtml(st)+'</div>'+card;

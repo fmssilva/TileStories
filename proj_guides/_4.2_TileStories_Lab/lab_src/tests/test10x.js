@@ -3,13 +3,13 @@
 // on its button at the self-test's depth (level 9), every row and every editable table cell sits on a node of that tab, no part is left
 // in "Not placed yet" and no "Editor tree:" warning is said, the nodes are drawn in ED_NODES' order and each node's placed parts in
 // ED_PLAN's order; the registry equals the index's source, TileStories/Assets/Framework/PoiEditor/EditorIndex.json (each Lab node a json
-// node by its lab.node in its tab, its name the json's, the order of the nodes the index did not renumber; a Lab node the index retired is
-// named, the tab names the json's: the index parity); no label, title, note, heading or
+// node by its lab.node in its tab, its name and number the json's, every json node of the eight tabs drawn, in the json's order; no Lab
+// node the index retired; the tab names the json's: the index parity); no label, title, note, heading or
 // help text of the eight tabs keeps a retired word (§1.9, with its allow list); a reference row is a link, never a control (Expand Row's
 // Open one at a time opens Card at its foldout by a real click); and D23 by real clicks: the app's default (App › 1.2) reaches the
 // phone, a wall's override (Places › 3.1 › Theme) wins one slot at a time, its Reset falls back to the app's value, one Undo step each;
 // [once] every part ED_PLAN places is drawn exactly once on its node (no silent drop); Find redraws once the typing pauses.
-// MUTATE=1 node test10x.js drops a part from ED_PLAN (Components, from 1.2 Design system) and renames a node (4.6 Card Controls): the checks named
+// MUTATE=1 node test10x.js drops a part from ED_PLAN (Components, from 1.2.4 Components) and renames a node (4.6 Card Controls): the checks named
 // [plan] and [parity] turn red. MUTATE2=1 gives a reference row's target the key fo (the clash that once dropped First pages): [once] turns red.
 const { chromium, labUrl } = require('./pw');
 const fs = require('fs'), path = require('path');
@@ -25,8 +25,8 @@ const INDEX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   if (process.env.MUTATE) {
-    await R('ED_PLAN["1.2"]=ED_PLAN["1.2"].filter(function(x){return x.fo!=="ap:comp"});ED_PLACED=null;ED_PATHS=null;edNode("4.6").title="Navigation"');
-    console.log('MUTATION: Components left out of 1.2 Design system; 4.6 renamed Navigation');
+    await R('ED_PLAN["1.2.4"]=ED_PLAN["1.2.4"].filter(function(x){return x.fo!=="ap:comp"});ED_PLACED=null;ED_PATHS=null;edNode("4.6").title="Navigation"');
+    console.log('MUTATION: Components left out of 1.2.4 Components; 4.6 renamed Navigation');
   }
   if (process.env.MUTATE2) {
     await R('ED_PLAN["1.3"][0].parts[1].fo="gd:g:pages";ED_PLACED=null;ED_PATHS=null');
@@ -103,12 +103,13 @@ const INDEX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 
   const lost = [], badName = [], stillRetired = [];
   reg[0].forEach(([id, title, tab]) => { const j = jsn.find(x => x.lab === id); if (!j) { if (idxRetired.includes(id)) stillRetired.push(id + ' ' + title); else lost.push(id + ' ' + title); return }
     if (j.tab !== tab) lost.push(id + ' in ' + tab + ', the index\'s ' + j.tab); if (j.name.toLowerCase() !== title.toLowerCase()) badName.push(id + ' "' + title + '" vs "' + j.name + '"') });
-  // each json node that names a Lab node is drawn by the Lab (one of ED_NODES, or a POI section the Lab draws inside 3.3)
-  const labIds = reg[0].map(x => x[0]), unmapped = jsn.filter(x => x.lab && !labIds.includes(x.lab) && !/^3\.3\./.test(x.lab)).map(x => x.num + ' ' + x.name + ' -> ' + x.lab);
-  // the order: the Lab's nodes the index kept at their number (lab.node = number) in the json's order
-  const kept = jsn.filter(x => x.lab && x.lab === x.num && labIds.includes(x.lab)).map(x => x.lab), labKept = labIds.filter(id => kept.includes(id));
-  ok(`[parity] every Lab node (${labIds.length}) is a node of EditorIndex.json in its tab with its name, or one the index retired (${stillRetired.join(', ') || 'none'}); every json node that names a Lab node is drawn; the kept numbers in the json's order`,
-    lost.length === 0 && badName.length === 0 && unmapped.length === 0 && JSON.stringify(kept) === JSON.stringify(labKept), { lost, badName, unmapped, order: JSON.stringify(kept) === JSON.stringify(labKept) ? 'same' : [kept.join(' '), labKept.join(' ')] });
+  // every json node of the eight tabs is one Lab node (its lab.node), none left out (round L1: the index holds the final app)
+  const labIds = reg[0].map(x => x[0]), unmapped = jsn.filter(x => !x.lab || !labIds.includes(x.lab)).map(x => x.num + ' ' + x.name + ' -> ' + x.lab);
+  // the order: the Lab's nodes in the json's order (depth first), each showing the json's number
+  const kept = jsn.map(x => x.lab), labKept = labIds.slice(), nums = await R('ED_NODES.map(function(n){return n.id+"|"+edNodeNum(n)})');
+  const badNum = nums.filter(x => { const [id, num] = x.split('|'), j = jsn.find(y => y.lab === id); return !j || j.num !== num });
+  ok(`[parity] every Lab node (${labIds.length}) is a node of EditorIndex.json in its tab with its name and number, none the index retired (${stillRetired.join(', ') || 'none'}); every json node of the eight tabs (${jsn.length}) is drawn; in the json's order`,
+    lost.length === 0 && badName.length === 0 && unmapped.length === 0 && stillRetired.length === 0 && badNum.length === 0 && JSON.stringify(kept) === JSON.stringify(labKept), { lost, badName, unmapped, badNum, order: JSON.stringify(kept) === JSON.stringify(labKept) ? 'same' : [kept.join(' '), labKept.join(' ')] });
   const tabNames = INDEX.tabs.filter(t => t.labTab).map(t => t.name);
   ok('[parity] ED_TABS\' names equal EditorIndex.json\'s tab names, in order', JSON.stringify(tabNames) === JSON.stringify(reg[1]), [tabNames, reg[1]]);
   tsec('parity');

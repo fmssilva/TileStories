@@ -125,6 +125,7 @@ function dockMini(L){var n=D.tour.guideSteps.length,st=D.tour.guideSteps[G.i],la
   if(L==="player")return dkMProg("top")+dkQStar("m-player")+'<div class="gd-mrow gd-main">'+dkOpenB("gd-avb")+'<div class="gd-line" data-dock="playpause"><b class="gd-mt">'+esc(stepTitle(st))+'</b><small class="gd-stop">'+esc(mascotName())+' · '+esc(lab)+' · '+dkTimeHtml("el")+'</small></div>'+ctl+dkStep("next","gd-mnext")+'</div>'+dkHide();
   if(L==="prompter")return(line?'<div class="gd-pline">'+line+'</div>':"")+'<div class="gd-mrow gd-main gd-capsule"><span class="gd-line" data-dock="playpause"><small class="gd-stop vh">'+esc(lab+" · "+stepTitle(st))+'</small>'+dkBars(7)+'</span>'+ctl+dkOpenB(null,true)+dkQStar("m-cap")+'</div>'+dkHide();
   /* Ink glass: Azu inside its progress ring, the voice's bars, Pause, open */
+  /* not an icon (a progress ring): drawn here, Unity Painter2D */
   return'<div class="gd-mrow gd-main"><span class="gd-ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" class="tr"/><circle cx="26" cy="26" r="23" class="pg"/></svg>'+dkAv()+dkQStar("m-ring")+'</span><span class="gd-line" data-dock="playpause"><small class="gd-stop vh">'+esc(lab+" · "+stepTitle(st))+'</small>'+dkBars(7)+'</span>'+ctl+dkOpenB()+'</div>'+dkHide()}
 /* the eyebrow ("Azu · Stop 3 of 10"): where it wraps (a large text size, a wide face), it breaks after "Azu ·", never inside "Stop 3 of
    10" (its spaces non-breaking: a lone "10" on the second line read as a stray number). Unity: the Label's text with U+00A0 in the stop */

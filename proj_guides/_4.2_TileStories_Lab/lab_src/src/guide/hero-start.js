@@ -14,6 +14,7 @@ D.guide.heroGlow="visit";
 function hsGlowOn(){return D.guide.heroGlow!=="off"}
 function hsOn(){return!!D.guide.heroButton&&typeof gbAzu==="function"&&gbAzu()}
 on("cardScreen.html",function(h){if(!hsOn())return h;var d=document.createElement("div");d.innerHTML=h;var a=d.querySelector(".hero .hact"),g=a&&a.querySelector(".gstart");if(!g)return h;
+  /* not an icon (the pointer mark, filled by CSS): drawn here, Unity a VectorImage */
   a.classList.add("hs-row");a.insertAdjacentHTML("afterbegin",'<span class="hsazu" aria-hidden="true"><span class="hsfig">'+mascotStill()+'</span><i class="hspoint"><svg viewBox="0 0 16 16"><path d="M2.5 2.5 14 8 2.5 13.5Z"/></svg></i></span>');
   if(G.hs.glow&&!G.hs.tapped&&hsGlowOn())g.classList.add("hsglow");
   /* the room the Locate Button's label asked for (card/locate.js's locRoom), kept across a redraw while the label shows */

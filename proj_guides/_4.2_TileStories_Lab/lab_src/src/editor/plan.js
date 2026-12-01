@@ -22,10 +22,12 @@ function edList(id,items){ED_LISTS[id]=items}
 function edTab(id){for(var i=0;i<ED_TABS.length;i++)if(ED_TABS[i].id===id)return ED_TABS[i];return null}
 function edNode(id){for(var i=0;i<ED_NODES.length;i++)if(ED_NODES[i].id===id)return ED_NODES[i];return null}
 function edNodeFo(n){return n.fo||"n:"+n.id}
+// A node's number as the index gives it (a Lab id the index renumbered keeps its id: 3.3.7 is the index's 3.3.6)
+function edNodeNum(n){return n.num||n.id}
 // A node's title, written here only: its number, its name and its sub-line
 // (a list node's heading shows its list's name: The wall, Zones, POIs)
-function edNodeTitle(n){return'<span class="acct">'+n.id+' · '+esc(n.list||n.title)+'</span> <span class="sub">· '+esc(n.sub||"")+'</span>'}
-// A node's TODO lines: each part of its index "Owns" cell not built yet, with its round (ED_NODES' todo)
+function edNodeTitle(n){return'<span class="acct">'+edNodeNum(n)+' · '+esc(n.list||n.title)+'</span> <span class="sub">· '+esc(n.sub||"")+'</span>'}
+// A node's TODO lines: each later row of its index node, with the milestone that builds it (ED_NODES' todo, from the index)
 function edTodo(n){return(n.todo||[]).map(function(t){return todoLine(t[0],t[1])}).join("")}
 /* ----- where every part is placed (built once): a foldout id, a row key or a key pattern -> its node ----- */
 var ED_PLACED=null;
@@ -46,7 +48,7 @@ function edOwnWords(cx,o){var box=cx.box[o];if(!box)return"";var b=box.querySele
 // A reference row: the value where it lives, read only, and the way there ("Edit in … ›"); never a second control (EDITOR_INDEX §1.1)
 function edRefRow(label,path,to,foId){var n=edNode(to),t=edTab(n.tab),v=path&&/^@?D\./.test(path)?pv(path.replace(/^@/,"")):undefined;
   /* a value shown as the Editor shows it: a boolean as On / Off (the kit's one boolean widget) */
-  return refRow(label,typeof v==="boolean"?(v?"On":"Off"):v!==undefined&&typeof v!=="object"?String(v):null,'data-gonode="'+esc(to)+(foId?'|'+esc(foId):"")+'"',"Edit in "+t.label+" › "+n.title,"Its one home is "+t.label+" › "+n.id+" "+n.title+": it is edited there, and shown here read only.")}
+  return refRow(label,typeof v==="boolean"?(v?"On":"Off"):v!==undefined&&typeof v!=="object"?String(v):null,'data-gonode="'+esc(to)+(foId?'|'+esc(foId):"")+'"',"Edit in "+t.label+" › "+n.title,"Its one home is "+t.label+" › "+edNodeNum(n)+" "+n.title+": it is edited there, and shown here read only.")}
 function edBody(cx,parts){var h="";(parts||[]).forEach(function(p){
   if(typeof p==="string"){var r=edRowByLabel(cx.from,p);if(r){r.remove();h+=r.outerHTML}return}
   if(p.row){if(!cx.from)return;[].slice.call(cx.from.querySelectorAll(":scope > .row")).forEach(function(r){var k=rowKey(r);if(k&&(p.row instanceof RegExp?p.row.test(k):k===p.row)){r.remove();h+=r.outerHTML}});return}
@@ -71,6 +73,7 @@ function edLeft(cx,where){var h="";cx.srcs.forEach(function(s){var b=cx.box[s];i
 // A part the plan places on another node (one part, one node): it is left out where its module drew it
 function edPlacedElsewhere(x,node){var id=x.dataset&&x.dataset.fo,k=x.classList&&x.classList.contains("row")?rowKey(x):null,at=id?edPlacedFo(id):edPlacedRow(k);return!!at&&at!==node}
 /* ----- a tab ----- */
+/* a node the Lab draws no part of (the index's planned or later node): one dimmed line, its milestone, its TODO lines */
 // The nodes of a tab, in the index's order (a node inside a node after its parent's own parts)
 function edNodesOf(tab,parent){return ED_NODES.filter(function(n){return n.tab===tab&&(n.parent||null)===(parent||null)})}
 // A node's foldout: its parts and its children nodes (a planned node: its TODO lines only), its badges kept from the foldout of today it
@@ -80,7 +83,7 @@ function edNodeHtml(cx,n,body){var kids=edNodesOf(n.tab,n.id).map(function(k){re
   if(n.planned)return plannedNode(edNodeFo(n),edNodeTitle(n),n.planned,edTodo(n),1);
   var inner=(body||"")+kids,cnt="";
   if(n.list){var its=ED_LISTS[n.items]?ED_LISTS[n.items]():[];inner=edItems(its,inner);if(n.counts){var nc=its.filter(function(it){return!it.ro}).length;cnt=edCountTag(nc+" "+n.counts[nc===1?0:1])}}
-  return fo(edNodeFo(n),edNodeTitle(n),null,inner||" ",1).replace("<span class=\"sp\"></span>","<span class=\"sp\"></span>"+cnt+(cx.badge[edNodeFo(n)]||cx.badge[(ED_PLAN[n.id]||[{}])[0].all]||""))}
+  return fo(edNodeFo(n),edNodeTitle(n),null,inner||" ",1).replace("<span class=\"sp\"></span>","<span class=\"sp\"></span>"+cnt+(cx.badge[edNodeFo(n)]||cx.badge[((ED_PLAN[n.id]||[])[0]||{}).all]||""))}
 // A list node's items, each a level-2 line (its title, sub, count and the actions on its line); only the item being edited holds the
 // node's parts (they edit that item: the open point's D.poi, the one wall)
 /* a list node's items, each a level-2 line: the item being edited holds the node's parts; a read-only item (round P10.7d: 6.1's Your own
@@ -103,7 +106,7 @@ function edDrawAt(tab){var T=edTab(tab)||ED_TABS[0];edWasMap();
   if(cx.docs.guide){var g=cx.docs.guide.querySelector('[data-fo="'+ED_ROOTS.guide+'"] > .inner'),ru=g&&g.querySelector(":scope > .row");if(ru&&/Fixed rules/.test(ru.textContent)){ru.remove();cx.rules=ru.outerHTML}}
   /* drawn in T.first's order first (a node that borrows rows from another's parts), then the rest, deepest children first */
   var order=nodes.slice().sort(function(a,b){var fa=(T.first||[]).indexOf(a.id)>=0?0:1,fb=(T.first||[]).indexOf(b.id)>=0?0:1;if(fa!==fb)return fa-fb;return(b.parent?1:0)-(a.parent?1:0)}),body={};
-  order.forEach(function(n){cx.from=null;body[n.id]=edBody(cx,ED_PLAN[n.id]);body[n.id]+=edLeft(cx,{node:n.id,title:n.id+" · "+n.title});if(n.parent)cx.drawn[n.id]=edNodeHtml(cx,n,body[n.id])});
+  order.forEach(function(n){cx.from=null;body[n.id]=edBody(cx,ED_PLAN[n.id]);body[n.id]+=edLeft(cx,{node:n.id,title:edNodeNum(n)+" · "+n.title});if(n.parent)cx.drawn[n.id]=edNodeHtml(cx,n,body[n.id])});
   var own=T.src?cx.docs[T.src]:null,root=own&&(ED_ROOTS[T.src]?own.querySelector('[data-fo="'+ED_ROOTS[T.src]+'"] > .inner'):own),json="",rest="";
   if(root){var j=root.querySelector(":scope > .json");if(j){j.remove();json=j.outerHTML}}
   /* a part no plan places: the end of the tab, said in the console (the structure test fails on it) */

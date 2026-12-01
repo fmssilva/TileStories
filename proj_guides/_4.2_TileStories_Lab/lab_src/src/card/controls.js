@@ -5,8 +5,8 @@ if(D.card.cardCfg.topBand==="clear")D.card.cardCfg.topBand="fade";
 Object.assign(D.card.secCfg,{glass:true,rim:true,motion:"reveal",divSec:"none",nextUp:true});
 Object.assign(D.card.ctl.bar,{shape:"floating",fill:"solid",chosenIcon:"filled",chosenColour:"section",minBlocks:8,showAt:"both",showFrom:"hero",more:6});
 Object.assign(D.card.ctl,{stickySlide:true,contents:{on:true,rows:"sections",ticks:true,chips:true},term:{opens:"popup",underline:"first"},pageChips:true,pageChipDot:"hide",viewer:{counter:"chips"},player:{captions:true}});
-var SLIDERS='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>';
-var DOTS='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
+var SLIDERS=uiIcon("sliders",null,17);
+var DOTS=uiIcon("more","fill",18);
 /* a section on the card: its tags let the visitor's options in (merge P3.5b7: core/scope.js's one reader; Never leaves every card) and
    this point does not hide it (Places › 3.3.7 › Sections on this card); on the bar too unless it is On the card only (onBar false) */
 function shownOnCard(s){return!!s&&scopeShown(s)&&D.poi.poiSec[s.id]!=="hide"}

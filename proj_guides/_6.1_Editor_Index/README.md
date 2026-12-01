@@ -7,7 +7,7 @@ The developer approved this on 2026-11-30 (`_6.0_Unity_Implementation_Plan.md` �
 
 | File | What it is | Edited by |
 |---|---|---|
-| `TileStories/Assets/Framework/PoiEditor/EditorIndex.json` | **The source**, in the Unity project (moved there by M1). 9 tabs (0 · Editor tools and the eight tabs), 74 nodes, 515 rows. Each has its number, name, owner domain, help, data key, part id and status, plus the record of what the clean-up retired, renamed and moved. | hand (Unity owns it) |
+| `TileStories/Assets/Framework/PoiEditor/EditorIndex.json` | **The source**, in the Unity project (moved there by M1). Version 1: the final app, 9 tabs (0 · Editor tools and the eight tabs), 92 nodes, 564 rows, each with its milestone and shown state. Each has its number, name, owner domain, help, data key, part id and status, plus the record of what the clean-up retired, renamed and moved. | hand (Unity owns it) |
 | `../_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md` | The readable index. Its head, **§1.4 the cell model** and **§5.8 the developer switches** are written by hand. **§4 the tree**, between the two GENERATED markers, is generated. | the head, §1.4 and §5.8 by hand; §4 never |
 | `render_index.py` | Writes §4 from the JSON (by default Unity's `PoiEditor/EditorIndex.json`). `--check` exits 1 when the .md is out of date. | rarely |
 | `export_from_lab.js` | **The one-time exporter, kept for the record.** It read the Lab's `src/editor/tree.js` (ED_TABS, ED_NODES, ED_PLAN), applied the clean-up and the rows found only in the old version log, checked that nothing was lost, and wrote the JSON. **Never run it again:** it would overwrite Unity's edits, and the Lab is closed. | never |
@@ -23,11 +23,12 @@ A new node, or a move between tabs, is the developer's decision.
 ## The JSON's shape
 
 ```
-{ format, formatVersion: 1, indexVersion: "0", date, legend{status, role, flag, kind, owner, ...},
-  tabs: [ { id, number, name, labTab, owner, line (the tab's first line), help,
-            nodes: [ { id, number, name, role, owner, status, flag?, was?, sub, help, note?, block, list?, data[], unity, unityTool?, test,
-                       never[], lab{node}, parts: [ {id, name, status, lab[]?, owner?, flag?, was?} ],
-                       rows: [ { id, name, kind, status, flag?, owner?, data?, part, to?, help, note?, block?, addedFromLog?, rows[]? } ],
+{ format, formatVersion: 1, indexVersion: "1", date, legend{status, role, flag, kind, owner, block, shown, pending, data, ...},
+  tabs: [ { id, number, name, labTab, owner, block, shown, line (the tab's first line), help,
+            nodes: [ { id, number, name, role, owner, status, flag?, was?, sub, help, note?, block, shown, list?, data[], unity, unityTool?, test,
+                       never[], lab{node}, parts: [ {id, name, status, owner?, flag?, block?, lab[]?, was?} ],
+                       rows: [ { id, name, kind, status, pending?, flag?, owner?, data?, part, to?, registry?, scope?, max?, help, note?, block?,
+                                 addedFromLog?, rows[]? } ],
                        nodes[]? } ] } ],
   retired[], renamed[], moved[], labTodos[], counts{} }
 ```
@@ -44,6 +45,12 @@ A new node, or a move between tabs, is the developer's decision.
 - **`part`:** the id of the hand-written drawer that draws the row. It is the Lab's edPart or foldout id, so the Lab, this index and Unity share one set of ids. A part that cuts or merges Lab parts lists them in `lab`.
 - **`help`** is the (i) text the author reads. **`note`** is for the developer only (the clean-up's reason, the Lab's own names); it never reaches the author.
 - **`owner`:** one of the 13 domains (plus `editor` and `lab`); a row names it only where it differs from its node's owner.
+- **`block`:** the milestone that builds it (M1 … M15, M2.0 = M2's step 0); `LAB` / `none`. A node over several lists them ("M1 · M12") and its parts carry their own. Unity's registry reads a node's block "M1" as built now.
+- **`shown`:** built (a drawer is registered; built (part): some parts) · planned (decided, waits for its milestone) · later (designed in the Lab round before it) · LAB.
+- **`pending: "OK"`:** built in the Lab, decided once the developer approves its milestone page; `later` until then (the 11 M2 rows).
+- **`kind: "itemList"`:** an ordered list of registry keys; the row names its `registry`, `scope` and `max` (declared in code: over it warns, never locks). Unity draws it with ItemListField; the Lab with `editor/kit.js` `itemList()`.
+- **`data`:** a D/P key whose root the Lab's model lacks fails `render_index.py`.
+- **`moved`, `retired`:** version 1's entries carry `proposal: "G"` (`_6.12_Plan_Audit/G_index_changes.md`); a row keeps its id on a move.
 - **`labTodos`:** every TODO line of the Lab's `tree.js`, with the round it named and what it is now (a row id, or a retired entry).
 
 ## How Unity reads it in M1
@@ -72,19 +79,10 @@ M1's plan item is "the Editor's new shell with its part registry and one new nod
 
 ## The Lab and its tests
 
-**The Lab is closed:** `tree.js` was not changed. The index and the Lab's tree now differ on purpose:
-- 3.1 and 7.1 are split into numbered sub-nodes;
-- 1.8 Together is new;
-- 2.7, 3.3.6 and 3.3.10 are retired;
-- Card and Guide script are now 3.3.6 and 3.3.7; Test is now 4.8;
-- What next?, Today's city, Azu's offers, Shared play, the sections' cut, a quiz's wait and the rest of the wall during a tour have moved.
-
-**Three Lab tests read EDITOR_INDEX.md:**
-- **test10x `[parity]`: diverges.** It reads the old §4's "### 4.N · Tab" headings and "| 1.1 Name |" node rows between "## 4 ·" and "## 5 ·", then compares them with ED_NODES and ED_TABS. The generated §4 has another shape and other ids.
-- **test10y `[outline]`: diverges.** It reads the "### 0.2" first-lines table. That table is now §4.0.1, and the App and Experiences lines changed (1.8 Together; 6.4 Stories). Its other checks read only the Lab.
-- **test11r `[none]`: should still pass (inferred, not run).** It checks only that no "| 3.3.9 " row exists, and none does.
-
-None of the tests was run (the machine is busy with Unity tests). If the Lab is ever reopened, these checks should be pointed at `EditorIndex.json` (its `labTodos` and the parts' `lab` lists map each Lab id), or retired with the Lab.
+**The Lab follows the index:** `build.py` embeds `EditorIndex.json`; `editor/tree.js` takes each tab's name and first line, each node's number, name, sub-line, milestone and TODO lines (its later rows, not those pending the OK) from it, and keeps only the Lab's own order and part placement (`ED_NODES` by `lab.node`, `ED_PLAN`). A node the Lab draws no part of is one dimmed line with its milestone.
+- Lab ids the index renumbered keep their id (links and tests name them): 3.3.7 Card and 3.3.8 Guide script show as 3.3.6 and 3.3.7, 4.0 Test as 4.8.
+- **test10x `[parity]`:** every node of the eight tabs is one Lab node, with the index's name and number, in its order; no retired node left.
+- **test10y `[todo]`:** every node draws exactly its index TODO lines, each with its milestone; a planned node is dimmed with PLANNED · its milestone. `[outline]` reads `tabs[].line`.
 
 ## How the export was made
 

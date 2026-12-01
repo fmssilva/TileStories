@@ -64,6 +64,7 @@ function csMapHtml(){var rec=csRec();if(!rec||!rec.format)return"";var f=rec.for
     ang=Math.round(Math.atan2(site.py-f.h/2,site.px-f.w/2)*180/Math.PI),sx=Math.max(3,Math.min(97,site.x)),sy=Math.max(6,Math.min(94,site.y)),
     names=csStreets(f,aud==="expert"?CS_RULES.names:fun?CS_RULES.names_fun:0,fun,P.map(function(x){var q=csPct(f,x.at);return{x:q.x,y:q.y}}).concat([{x:sx,y:sy},{x:sx-8,y:sy}])),sc=aud==="expert"?csScale(f):null,
     rt=st.length>1?st.map(function(p){var q=csPct(f,placeTodaySpot(p));return q.px.toFixed(1)+","+q.py.toFixed(1)}).join(" "):"",rx=st.length>1?csPct(f,placeTodaySpot(st[st.length-1])):null;
+  /* not an icon (the city map and route line, data-driven): drawn here, Unity Painter2D */
   var svg='<svg class="cs-svg" viewBox="0 0 '+f.w+' '+f.h+'" preserveAspectRatio="none" aria-hidden="true">'+(B?'<path class="cs-band" d="'+B.d+'"/>'+B.secs.map(function(q){return'<g class="cs-sec"><circle cx="'+q.x.toFixed(1)+'" cy="'+q.y.toFixed(1)+'" r="15"/><text x="'+q.x.toFixed(1)+'" y="'+(q.y+5).toFixed(1)+'">'+esc(fmtNum(q.n))+'</text></g>'}).join(""):"")+
     // the route's line: over a casing, the stops in order; Fun's treasure trail (dashed) to an X past the last stop
     (rt?'<polyline class="cs-route-cas" points="'+rt+'"/><polyline class="cs-route'+(fun?" cs-route--trail":"")+'" points="'+rt+'"/>'+(fun?'<path class="cs-route-x" d="M'+(rx.px-14).toFixed(1)+" "+(rx.py+20).toFixed(1)+" l28 28 m0 -28 l-28 28"+'"/>':""):"")+'</svg>';

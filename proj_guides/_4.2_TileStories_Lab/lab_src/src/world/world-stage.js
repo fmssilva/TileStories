@@ -27,6 +27,7 @@ function wsClear(){WS.st=null;WS.stage=null;var l=ph.querySelector(".wtour .wt-s
 function wsFacts(st){var b=st&&/^b:/.test(st.ref)?byId(D.poi.card||[],st.ref.slice(2)):null;if(!b)return[];return(kindWords(b,"quick_facts").facts||[]).map(function(f){return[L(f[0]),L(f[1])]})}
 /* the parts that carry a fact, each with its fact */
 function wsPinned(st,p){var f=wsFacts(st);return(p.world.parts||[]).filter(function(q){return f[q.fact]}).map(function(q){return{part:q,fact:f[q.fact]}})}
+/* not an icon (the fact leader lines, data-driven): drawn here, Unity Painter2D */
 function wsFactsHtml(st,p){return'<svg class="wt-leads" aria-hidden="true"></svg>'+wsPinned(st,p).map(function(x){return'<div class="wt-fact" data-part="'+esc(x.part.key)+'">'+
   compHtml("panel",{kind:"solid",bare:true,hook:"wt-factp",html:'<small class="wt-fl">'+esc(x.fact[0])+'</small><b class="wt-fv">'+esc(x.fact[1])+'</b>'})+'</div>'}).join("")}
 /* the facts no part carries: in the balloon (a Caption's extra rows) */

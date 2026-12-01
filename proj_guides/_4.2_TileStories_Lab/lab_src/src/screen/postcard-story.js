@@ -21,6 +21,7 @@ ui.ps=null;
 function psOn(){var v=D.app.capture.story;return v!==false&&v!=="false"}
 /* a sticker drawn at (x, y), its size s (the box's side) */
 function psSticker(c,id,x,y,s){var P=PS_STICKERS[id];if(!P)return;c.save();c.translate(x-s/2,y-s/2);c.scale(s/100,s/100);P.forEach(function(q){c.fillStyle=c32(PS_ART[q[1]],1);c.fill(new Path2D(q[0]))});c.restore()}
+/* not an icon (a sticker, a picture made of shapes): drawn here, Unity a sprite */
 function psStickerSvg(id){return'<svg viewBox="0 0 100 100" aria-hidden="true">'+PS_STICKERS[id].map(function(q){return'<path d="'+q[0]+'" fill="'+c32(PS_ART[q[1]],1)+'"/>'}).join("")+'</svg>'}
 /* every item onto a canvas at scale k (k = 1: the postcard's own pixels) */
 function psItems(c,items,k){items.forEach(function(it){if(it.kind==="sticker")psSticker(c,it.id,it.x*k,it.y*k,it.s*k);

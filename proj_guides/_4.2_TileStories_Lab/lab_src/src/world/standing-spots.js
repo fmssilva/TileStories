@@ -75,6 +75,7 @@ ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
 /* ----- the Editor: Places › 3.1 The wall › Tracking › Safe standing spots (the floor plan, then each spot in place) ----- */
 /* the floor plan from above: the wall along the top, the places on it, Too close as a band, each spot with its reach (the open one lit) */
 function ssPlanHtml(cur){var W=D.wall.plane.w,H=140,y0=12,k=(H-y0-14)/SS_RULES.plan_m,y=function(m){return y0+Math.min(SS_RULES.plan_m,m)*k},
+    /* not an icon (the floor plan, data-driven): drawn here, Unity Painter2D */
     sty=function(v){return'style="'+v+'"'},h='<svg class="ss-plan" viewBox="-12 0 '+(W+24)+' '+H+'" '+sty("display:block;width:100%;height:auto;background:var(--u-field);border:1px solid var(--u-edge);border-radius:4px")+' role="img" aria-label="The floor plan in front of the wall, from above">';
   h+='<rect x="0" y="'+y0+'" width="'+W+'" height="'+(y(+D.wall.tooCloseM||0)-y0).toFixed(1)+'" '+sty("fill:var(--u-warn);fill-opacity:0.14")+'/>';
   ssList().forEach(function(s){var r=s.reach||{},on=cur&&cur.id===s.id;h+='<polygon points="'+(+r.x0)+','+y0+' '+(+r.x1)+','+y0+' '+s.x+','+y(s.backM).toFixed(1)+'" '+sty("fill:var(--u-sel);fill-opacity:"+(on?0.34:0.14)+";stroke:var(--u-sel);stroke-opacity:0.5")+'/>'});

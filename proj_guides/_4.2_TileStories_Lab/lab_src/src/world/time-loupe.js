@@ -24,6 +24,7 @@ D.wall.medals.push({id:"tm_detective",name:T("Time detective","Detetive do tempo
 var TL={raf:0,last:0,drawn:null};
 /* (round Time, part 3) the Time detective stamp's art (a $0 draft drawn in code, the theme's colours: the ink's line, the accent's handle
    and hands, the surface's glass): the glass held over a clock face, its tile's diamond behind */
+/* not an icon (a medal picture made of strokes): drawn here, Unity a sprite */
 MEDAL_ART.detective='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+
   '<path class="ts-stamp__tile" d="M24 4l20 20-20 20L4 24z" stroke-width="1.4"/><circle class="ts-stamp__lens" cx="21" cy="21" r="11.5"/>'+
   '<path d="M21 12.6v1.6M21 27.8v1.6M12.6 21h1.6M27.8 21h1.6" stroke-width="1.6"/><path class="ts-stamp__hand" d="M21 21v-5.6M21 21l4 2.6"/>'+

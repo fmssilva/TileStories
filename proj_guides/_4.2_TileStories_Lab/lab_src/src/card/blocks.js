@@ -171,10 +171,12 @@ function hstrip(items){return '<div class="hstrip">'+items.join("")+'</div>'}
    marker's own sprites), reused by ComparePointsBlockView */
 function conditionHtml(step,look,line,name){var C=D.wall.conditions,cs=conditionStep(step)||conditionStep(C[0].key),i=cs.i,word=L(cs.row.name),key=cs.row.key,
     ln=line?'<small class="cond__line">'+esc(line)+'</small>':"";
+  /* not an icon (a condition line sample, dash-driven): drawn here, Unity Painter2D */
   if(look==="marker"){var sample='<svg class="cond__lsample'+(cs.line.faint?" cond__lsample--faint":"")+'" viewBox="0 0 48 4" aria-hidden="true"><line x1="2" y1="2" x2="46" y2="2" stroke-dasharray="'+cs.line.dash.join(" ")+'"/></svg>';
     return'<div class="cond cond--marker" data-cond="'+key+'" data-line="'+cs.line.key+'" role="img" aria-label="'+esc((name?name+": ":"")+word+(line?", "+line:""))+'"><span class="cond__badge" data-badge="'+esc(cs.row.badge)+'" data-colour="'+esc(cs.colour)+'" style="--cond:var('+cs.colour+')">'+uiIcon(cs.row.badge)+'</span><span class="cond__words">'+
       (name?'<b class="cond__name">'+esc(name)+'</b><span class="cond__meta">'+sample+'<b class="cond__word">'+esc(word)+'</b></span>':'<b class="cond__word">'+esc(word)+'</b><span class="cond__meta">'+sample+ln+'</span>')+'</span></div>'}
   var nm=name?'<b class="cond__name">'+esc(name)+'</b>':"";
+  /* not an icon (a condition progress ring): drawn here, Unity Painter2D */
   if(look==="ring"){var arcs=C.length-1,left=arcs-i,each=100/arcs;return nm+'<div class="cond cond--ring" data-cond="'+key+'"><svg class="cond__ring" viewBox="0 0 36 36" aria-hidden="true">'+C.slice(1).map(function(s0,a){return'<circle class="cond__arc'+(a<left?" cond__arc--on":"")+'" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="'+(each-4)+" "+(100-each+4)+'" stroke-dashoffset="'+(-each*a-2)+'"/>'}).join("")+'</svg><div class="cond__words"><b class="cond__word">'+esc(word)+'</b>'+ln+'</div></div>'}
   return nm+'<div class="cond cond--scale" data-cond="'+key+'" role="img" aria-label="'+esc(fmt(TXT("status_scale_label"),word,i+1,C.length))+'"><span class="cond__bar">'+C.map(function(s0,j){return'<i class="cond__seg'+(j<=i?" cond__seg--on":"")+'"></i>'}).join("")+'</span><b class="cond__word">'+esc(word)+'</b></div>'+ln}
 /* the condition step of the place the card stands on (its key: Places › the POI, a row of 2.4 › Condition); null when the card's point

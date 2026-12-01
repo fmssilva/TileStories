@@ -34,6 +34,7 @@ function tdLever(c,k,night){return'<line class="tc-day__lever" x1="'+c+'" y1="'+
   (night?"":[0,45,90,135,180,225,270,315].map(function(d){var a=d*Math.PI/180;return'<line class="tc-day__ray" x1="'+(k[0]+7.2*Math.sin(a)).toFixed(2)+'" y1="'+(k[1]-7.2*Math.cos(a)).toFixed(2)+'" x2="'+(k[0]+9.4*Math.sin(a)).toFixed(2)+'" y2="'+(k[1]-9.4*Math.cos(a)).toFixed(2)+'"></line>'}).join(""))}
 function tdDialHtml(){var A=axisOf("day");if(!A||A.stops.length<2)return"";var v=timeState().day,at=A.stops[timeStop(A,v)],word=tdWord(at),R=TD_RULES.ring,c=TD_RULES.dial/2,k=tdXY(tdAngle(v),R),night=v>2.5||v<0.25,fun=audienceNow()==="fun";
   return'<div class="tc-day'+(night?" is-night":"")+(fun?" tc-day--lever":"")+'" data-tcday role="slider" tabindex="0" aria-label="'+esc(TXT("tc_day_aria"))+'" aria-valuemin="1" aria-valuemax="'+A.stops.length+'" aria-valuenow="'+(timeStop(A,v)+1)+'" aria-valuetext="'+esc(word)+'">'+
+    /* not an icon (the day dial, data-driven): drawn here, Unity Painter2D */
     '<svg class="tc-day__dial" viewBox="0 0 '+TD_RULES.dial+' '+TD_RULES.dial+'" aria-hidden="true"><circle class="tc-day__ring" cx="'+c+'" cy="'+c+'" r="'+R+'"></circle>'+
     '<path class="tc-day__horizon" d="M'+(c-R-4)+' '+c+'H'+(c+R+4)+'"></path>'+
     A.stops.map(function(s,i){var p=tdXY(tdAngle(i),R);return'<circle class="tc-day__stop'+(s.id===at.id?" is-at":"")+'" cx="'+p[0]+'" cy="'+p[1]+'" r="2.2"></circle>'}).join("")+

@@ -35,6 +35,12 @@ function capOn(){return capCfg().on!==false&&capCfg().on!=="false"}
 function capIs(k){var v=capCfg()[k];return v!==false&&v!=="false"}
 function capFrame(){return captureFrameOf({frame:pv("D.app.capture.frame"),funStickers:capIs("funStickers")},{aud:audienceNow()})}
 function capDark(){return themeMode()==="dark"}
+/* the self-test's signature: the keepsakes offered, the frame each audience gets and the visit card's model (their pictures are
+   canvases drawn on their own screen, never on the views the signature draws) */
+on("modelSig.sig",function(h){if(!sigWant(/^@D\.app\.capture\./))return h;var c={frame:pv("D.app.capture.frame"),funStickers:capIs("funStickers")};
+  return h+"#cap:"+JSON.stringify({on:capOn(),k:["postcard","selfie","card","story","clip"].map(capIs),frames:[captureFrameOf(c,{aud:"expert"}),captureFrameOf(c,{aud:"fun"})],card:vcModelNow(),full:["expert","fun"].map(capFullCard)})});
+/* the visit card's model for a visit that holds every kind of row (its stories, the city, the stamps, a quiz, the photo): a row turned off leaves it */
+function capFullCard(aud){var v=capVisitNow();return visitCardModel({walked:v.walked,known:capKnown(),aud:aud,stamps:[{entry:"sample"}],quiz:{right:2,n:3},minutes:5,photo:true,rows:capCfg().rows||{},stories:[{id:"sample"}],city:["sample"]})}
 function capTextL(){return/^(l|xl|xxl|large|larger|largest)$/.test(String(profileNow().text||""))}
 
 /* ----- the visit just walked (the visit card reads it): the route's walked log, its time, its quiz ----- */

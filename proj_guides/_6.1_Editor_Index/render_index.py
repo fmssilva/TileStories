@@ -13,15 +13,17 @@ Usage (plain Python 3, no packages, no network):
 import argparse
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_JSON = os.path.join(HERE, "..", "..", "TileStories", "Assets", "Framework", "PoiEditor", "EditorIndex.json")
 DEFAULT_MD = os.path.join(HERE, "..", "_4.2_TileStories_Lab", "lab_src", "EDITOR_INDEX.md")
+LAB_SRC = os.path.join(HERE, "..", "_4.2_TileStories_Lab", "lab_src", "src")
 BEGIN = "<!-- BEGIN GENERATED: render_index.py from PoiEditor/EditorIndex.json. Do not edit by hand. -->"
 END = "<!-- END GENERATED -->"
 
-KIND_MARK = {"view": " [V]", "list": " (list)", "words": " (Aa)", "action": " (button)", "passive": " (read only)"}
+KIND_MARK = {"view": " [V]", "list": " (list)", "words": " (Aa)", "action": " (button)", "passive": " (read only)", "itemList": " (item list)"}
 
 
 def cell(s):
@@ -36,7 +38,9 @@ def code(s):
 def status_of(x):
     st = x.get("status", "decided")
     if st != "decided" and x.get("block"):
-        return st + " · " + x["block"]
+        st += " · " + x["block"]
+    if x.get("pending"):
+        st += " · pending the " + x["pending"]
     return st
 
 
@@ -52,6 +56,14 @@ def row_name(r, depth):
     return ("› " * depth) + name
 
 
+def item_list(r):
+    """An item list's registry, scope and cap, after its help."""
+    if r.get("kind") != "itemList":
+        return ""
+    s = " *Item list: " + r.get("registry", "?") + ", scope " + r.get("scope", "?")
+    return s + (", at most " + str(r["max"]) if r.get("max") else "") + ".*"
+
+
 def render_rows(rows, out, depth=0):
     for r in rows:
         out.append("| " + " | ".join([
@@ -59,7 +71,7 @@ def render_rows(rows, out, depth=0):
             cell(status_of(r)),
             cell(code(r.get("data"))),
             cell(code(r.get("part"))),
-            cell((r.get("help") or "") + (" *Note: " + r["note"] + "*" if r.get("note") else "")),
+            cell((r.get("help") or "") + item_list(r) + (" *Note: " + r["note"] + "*" if r.get("note") else "")),
         ]) + " |")
         render_rows(r.get("rows", []), out, depth + 1)
 
@@ -77,7 +89,8 @@ def render_node(n, domains, out, level):
     if n.get("help"):
         out.append(n["help"])
         out.append("")
-    facts = ["**Owner:** " + domains.get(n["owner"], n["owner"]), "**Status:** " + n["status"], "**Block:** " + n.get("block", "")]
+    facts = ["**Owner:** " + domains.get(n["owner"], n["owner"]), "**Status:** " + n["status"], "**Block:** " + n.get("block", ""),
+             "**Shown:** " + n.get("shown", "")]
     if n.get("was"):
         facts.append("**Was:** " + n["was"])
     if n.get("list"):
@@ -100,6 +113,10 @@ def render_node(n, domains, out, level):
                 extra.append(p["status"])
             if p.get("flag"):
                 extra.append(p["flag"])
+            if p.get("block"):
+                extra.append(p["block"])
+            if p.get("owner"):
+                extra.append(domains.get(p["owner"], p["owner"]))
             if extra:
                 s += " (" + "; ".join(extra) + ")"
             ps.append(s)
@@ -148,17 +165,20 @@ def render(data):
     c = data["counts"]
     out = [BEGIN, "", "## 4 · The tree", ""]
     out.append("Generated from `PoiEditor/EditorIndex.json` (index version " + data["indexVersion"] + ", " + data["date"] + "): "
-               + "%d tabs, %d nodes, %d rows (%d decided, %d Unity-only, %d later)." % (c["tabs"], c["nodes"], c["rows"], c["decided"], c["unityOnly"], c["later"]))
+               + "%d tabs, %d nodes, %d rows (%d decided, %d Unity-only, %d later; %d item lists). " % (c["tabs"], c["nodes"], c["rows"], c["decided"], c["unityOnly"], c["later"], c.get("itemLists", 0))
+               + "Nodes shown: " + ", ".join("%d %s" % (v, k) for k, v in c.get("shown", {}).items()) + ".")
     out.append("Status: **decided** = " + data["legend"]["status"]["decided"] + "; **Unity-only** = " + data["legend"]["status"]["Unity-only"]
                + "; **later** = " + data["legend"]["status"]["later"] + ". A row's **Part** is the id of the hand-written part that draws it (§5.8).")
+    sh = data["legend"].get("shown", {})
+    if sh:
+        out.append("Shown: " + "; ".join("**" + k + "** = " + v for k, v in sh.items() if k != "rule") + ". " + sh.get("rule", "") + ".")
+    out.append("Block: " + data["legend"]["block"] + ".")
     out.append("")
     out.append("### 4.0 · The tree at a glance")
     out.append("")
 
     def glance(n):
-        s = n["number"] + " " + n["name"]
-        if n["status"] != "decided":
-            s += " (" + n["status"] + ")"
+        s = n["number"] + " " + n["name"] + " (" + n.get("block", "") + ", " + n.get("shown", n["status"]) + ")"
         if n.get("nodes"):
             s += " [" + " · ".join(glance(x) for x in n["nodes"]) + "]"
         return s
@@ -176,6 +196,9 @@ def render(data):
     for t in data["tabs"]:
         out.append("### Tab " + t["number"] + " · " + t["name"])
         out.append("")
+        if t.get("block"):
+            out.append("**Block:** " + t["block"] + " · **Shown:** " + t.get("shown", ""))
+            out.append("")
         out.append("> " + t["line"])
         out.append("")
         if t.get("help"):
@@ -183,9 +206,10 @@ def render(data):
             out.append("")
         for n in t["nodes"]:
             render_node(n, domains, out, 4)
-    out.append("### 4.9 · The clean-up's record")
+    out.append("### 4.9 · The clean-ups' record")
     out.append("")
-    out.append("What version 0 retired, renamed and moved from the Lab's tree and the old index (`_6.0_Unity_Plan_Inputs/editor.md`).")
+    out.append("What the clean-ups retired, renamed and moved: version 0 from the Lab's tree and the old index (`_6.0_Unity_Plan_Inputs/editor.md`), "
+               + "version 1 the final app's index (`_6.12_Plan_Audit/G_index_changes.md`, proposal G).")
     out.append("")
     out.append("**Retired**")
     out.append("")
@@ -228,6 +252,46 @@ def render(data):
     return "\n".join(out) + "\n"
 
 
+def lab_roots():
+    """The roots of the Lab's D and P models: every D.<x> and P.<x> its modules name."""
+    roots = set()
+    for dirpath, _, files in os.walk(LAB_SRC):
+        for f in files:
+            if f.endswith(".js"):
+                with open(os.path.join(dirpath, f), encoding="utf-8") as fh:
+                    roots.update(re.findall(r"\b([DP]\.[A-Za-z_]+)", fh.read()))
+    return roots
+
+
+def bad_data_keys(data):
+    """Every data key (a node's or a row's) whose D/P root the Lab's model lacks."""
+    roots, bad = lab_roots(), []
+    if not roots:
+        return ["the Lab's src was not found: " + LAB_SRC]
+
+    def check(where, key):
+        m = re.match(r"^([DP]\.[A-Za-z_]+)", key or "")
+        if m and m.group(1) not in roots:
+            bad.append(where + ": " + key)
+
+    def walk_rows(rows):
+        for r in rows:
+            check(r["id"], r.get("data"))
+            walk_rows(r.get("rows", []))
+
+    def walk_node(n):
+        for k in n.get("data") or []:
+            check(n["id"], k)
+        walk_rows(n.get("rows", []))
+        for c in n.get("nodes", []):
+            walk_node(c)
+
+    for t in data["tabs"]:
+        for n in t["nodes"]:
+            walk_node(n)
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--json", default=DEFAULT_JSON)
@@ -237,6 +301,10 @@ def main():
     a = ap.parse_args()
     with open(a.json, encoding="utf-8") as f:
         data = json.load(f)
+    bad = bad_data_keys(data)
+    if bad:
+        sys.stderr.write("data keys whose root the Lab's D/P model lacks:\n  " + "\n  ".join(bad) + "\n")
+        return 1
     gen = render(data)
     if a.stdout:
         sys.stdout.buffer.write(gen.encode("utf-8"))

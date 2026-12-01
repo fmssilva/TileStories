@@ -23,7 +23,7 @@ function looksDecl(l){return rowRo("Calm · Reduced · still",looksForm(l.calm)+
   rowRo("Cost · cue",l.cost+" ("+EFFECT_COSTS[l.cost]+" pt) · "+looksCue(l.cue),"Its cost class counts against the wall's budget (Places › The wall); its cue is when it plays unless a use picks another.")}
 /* its uses: Used by N, then one line each with a link to it */
 function looksUses(l){var us=effectUsesOf(l.id);return '<div class="note">Used by '+us.length+(us.length?": an edit here reaches every one.":".")+'</div>'+
-  us.map(function(u){var n=edNode(u.node);return refRow(u.where,null,'data-gonode="'+esc(u.node)+'"',"Go to "+(n?n.id+" "+n.title:u.node),"Opens the Editor where this use picks the look.")}).join("")}
+  us.map(function(u){var n=edNode(u.node);return refRow(u.where,null,'data-gonode="'+esc(u.node)+'"',"Go to "+(n?edNodeNum(n)+" "+n.title:u.node),"Opens the Editor where this use picks the look.")}).join("")}
 /* a knob of an own look, edited in place: a slider (a number), On / Off (a switch), or its value read only */
 /* (80 → 100 %) a knob that holds knobs (a time of day's grade: blend, tint, strength) is drawn knob by knob, each by its path */
 function looksKnob(i,n,v){var p="D.effects.looks."+i+".o."+n,r=LOOKS_RANGE[n]||LOOKS_RANGE[n.split(".").pop()],k=effectLabel(n),ch=LOOKS_CHOICE[n];

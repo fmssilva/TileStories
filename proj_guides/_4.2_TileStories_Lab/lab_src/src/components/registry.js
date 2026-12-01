@@ -106,8 +106,12 @@ Object.assign(UI_ICONS,{thumbUp:'<path d="M7.5 10.5v9.5M7.5 10.5l3.6-6.3c.4-.7 1
   thumbDown:'<path d="M16.5 13.5V4M16.5 13.5l-3.6 6.3c-.4.7-1.2 1-1.9.7-1-.4-1.4-1.5-1.1-2.5l.9-3H6.4c-1.3 0-2.2-1.2-1.9-2.4l1.6-6.6c.2-.9 1-1.5 1.9-1.5h8.5M16.5 13.5h3V4h-3"/>'});
 // the app screens' glyphs (merge P4.3: You in the action bar, the album)
 Object.assign(UI_ICONS,{user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/>',grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/>'});
+// the glyphs the hand-drawn inline svgs became (the device buttons, the guide's camera and no-voice marks, the way arrow)
+Object.assign(UI_ICONS,{phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 5h2"/>',tablet:'<rect x="4.5" y="2.5" width="15" height="19" rx="2"/><path d="M11 19h2"/>',
+  cameraOff:'<path d="M8.8 5.2h6.4l1.5 2.5h3a1.5 1.5 0 0 1 1.5 1.5v8.7a1.5 1.5 0 0 1-1.5 1.5H3.8a1.5 1.5 0 0 1-1.5-1.5V9.2a1.5 1.5 0 0 1 1.5-1.5h3z"/><circle cx="12" cy="13.5" r="3.7"/><path d="M3.5 3.5l17 17"/>',
+  chatOff:'<path d="M4 5h16v10H9l-5 4z"/><path d="M5 3.5L19 18.5"/>',navArrow:'<path d="M12 3l6.5 15.5L12 15l-6.5 3.5z"/>'});
 // the glyphs this set added for the card's states and panels (P3.3b2), listed in the ThemeAsset's additions for Unity's CardIcons
-var UI_ICON_NEW=["anchor","bridge","tilde","crack","ruins","gone","list","frame","people","compass","expert","down","pause","stop","prev","next","mute","keyboard","send","all","lines","wave","back10","fwd10","again","chat","eye","help","try","sparkles","user","grid","thumbUp","thumbDown"];
+var UI_ICON_NEW=["anchor","bridge","tilde","crack","ruins","gone","list","frame","people","compass","expert","down","pause","stop","prev","next","mute","keyboard","send","all","lines","wave","back10","fwd10","again","chat","eye","help","try","sparkles","user","grid","thumbUp","thumbDown","phone","tablet","cameraOff","chatOff","navArrow"];
 // One icon (currentColor, the theme's icon line); mod "fill": the glyph filled as well (the dock's transport, the ✦ mark, the quiz star);
 // px: a use's own size (the section icons' 14-48, as their sicon() had it; Unity: the VectorImage element's size)
 function uiIcon(k,mod,px){return'<svg class="ts-icon'+(mod?" ts-icon--"+mod:"")+'" viewBox="0 0 24 24"'+(px?' style="width:'+px+'px;height:'+px+'px"':"")+' aria-hidden="true">'+(UI_ICONS[k]||"")+'</svg>'}

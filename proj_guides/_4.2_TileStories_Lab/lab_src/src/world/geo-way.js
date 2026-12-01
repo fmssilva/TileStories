@@ -34,7 +34,7 @@ function gwName(p){var n=L((p.today||{}).name||T("",""))||L(p.name);return n.cha
 /* the museum's distance past the wall's end, in words ("3 km") */
 function gwPast(m){return fmt(TXT("gw_km_only"),fmtNum(m<10000?Math.round(m/100)/10:Math.round(m/1000)))}
 /* the arrow: a plain chevron rotated (the badge's own colour) */
-function gwArrow(deg){return'<svg class="gw-arrow" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate('+deg+'deg)"><path d="M12 3l6.5 15.5L12 15l-6.5 3.5z" fill="currentColor"/></svg>'}
+function gwArrow(deg){return uiIcon("navArrow","fill").replace('<svg class="ts-icon','<svg class="gw-arrow ts-icon').replace(' aria-hidden',' style="transform:rotate('+deg+'deg)" aria-hidden')}
 
 /* ----- You are here (M9) ----- */
 /* shown: the Lisbon wall on the phone, the main screen clear, while Today's city shows (or the Editor's and the screen's Show me) */
