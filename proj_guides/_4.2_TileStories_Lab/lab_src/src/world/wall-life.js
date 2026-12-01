@@ -82,7 +82,7 @@ function lifeStates(now){var pol=D.app.effectPolicy,loops=0,out=[],due=[],ease=f
     if(!st.on||still||trig!=="every")return;var rl=lifeRunLen(o,r);if(now-R.runStart<=rl){loops++;st.run=Math.max(0,Math.min(1,(now-R.runStart)/rl));st.env=1;st.t=now-R.runStart}});
   /* the continuous loops leave one slot to the wall's occasional runs (the birds, a guest) while any is in view: three always-on hosts
      (a flow, a curtain, a living panel) would otherwise hold every slot and the occasional ones would never play */
-  var loopCap=pol.loops-(pol.loops>1&&out.some(function(x){return x.on&&!x.still&&x.trig==="every"})?1:0);
+  var loopCap=pol.loops-(pol.loops>1&&out.some(function(x){return x.on&&!x.still&&x.trig==="every"})?1:0)-pipe("effects.loopsTaken",0);
   out.forEach(function(st){var o=st.o,r=st.r,R=st.R,show=lifeShowcase(r),start=st.start;if(!st.on||st.trig==="cue"||st.show)return;
     // a use that stands (depth layers, a sound): there while in view, no loop slot
     if(st.trig==="stand"){st.env=1;return}

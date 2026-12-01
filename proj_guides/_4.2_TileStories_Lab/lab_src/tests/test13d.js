@@ -54,11 +54,11 @@ const { chromium, labUrl } = require('./pw');
   const fresh = () => R('rtEndRoute("t13d");if(G.on)stopTour();ambHide();rtLeadHide();wlClose("t13d");D.wall.routes.forEach(function(r){rtDrop(r.id)});ui.rtVisitT0=0;LAB.rtClock=0;D.wall.routes[0].who="azu";D.wall.routes[0].type="list";goScreen("main",{stop:"closed"});renderPhone(false);""');
   // Start the app from the preview bar, as the developer does: Start, then Skip and Allow on the first pages
   const launch = async kind => { await R('LAB.previewBar=true;renderAll(true);""'); await W(200); const c = await clickDoc(`#ptool [data-gdlaunch="${kind}"]`); await W(300);
-    if (await R('!!ph.querySelector(\'[data-start="go"]\')')) await tap('[data-start="go"]'); await W(400);
-    // the metrics consent (since 1717ad8, start.done) opens over the first pages: No, as a visitor would
-    if (await R('!!ph.querySelector(\'[data-fbconsent="no"]\')')) await tap('[data-fbconsent="no"]'); await W(300);
-    if (await R('!!ph.querySelector(\'.gdpages [data-gdpg="skip"]\')')) await tap('.gdpages [data-gdpg="skip"]'); await W(400);
-    if (await R('!!ph.querySelector(\'.gdpages [data-gdpg="sys:allow"]\')')) await tap('.gdpages [data-gdpg="sys:allow"]'); await W(200); return c };
+    // the first run's steps, as a visitor meets them: Start, the first pages (Skip, Allow) and the metrics consent (No), which may open
+    // over the first pages or after them, on the wall (round L2b: dismissed wherever it comes, so the wall's wake is what is checked)
+    const steps = [['[data-start="go"]', 400], ['[data-fbconsent="no"]', 300], ['.gdpages [data-gdpg="skip"]', 400], ['.gdpages [data-gdpg="sys:allow"]', 300]];
+    for (let round = 0; round < 3; round++) for (const [sel, ms] of steps) if (await R('!!ph.querySelector(' + JSON.stringify(sel) + ')')) { await tap(sel); await W(ms) }
+    return c };
   const startAt = async at => { await R(`rtEndRoute("t13d");if(G.on)stopTour();ambHide();rtLeadHide();goScreen("main",{stop:"closed"});renderPhone(false);rfsStand("${at}");goScreen("explore",{stop:"closed"});renderPhone(false);""`); await tap('.xp [data-xproute="wall_tour"]'); };
 
   // ---------- [scene] ----------

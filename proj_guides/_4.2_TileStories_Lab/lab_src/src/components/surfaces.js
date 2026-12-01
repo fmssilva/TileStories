@@ -43,13 +43,13 @@ componentDef("panel",{name:"Panel",family:"surfaces",cls:"ts-panel",unity:"Panel
 componentDef("card",{name:"Card",family:"surfaces",cls:"ts-card",unity:"CardView (Services/Runtime/Ui/Components/Surfaces/, new): on PanelView; its actions an ItemList over ActionRegistry (scope place or app)",
   options:[],
   props:[["layout","tag / summary / tile"],["kind","its panel's: glass / solid (a tile: the Tile's Surface)"],["thumb","its picture"],["eyebrow","a category or a kicker, with its icon"],["title","its name"],["line","one or two lines under it"],
-    ["actions","its buttons: an item list's actions"],["close","a summary's ✕"]],
+    ["actions","its buttons: an item list's actions"],["close","a summary's ✕"],["thumbHtml, wordsHtml","a use's own picture part and words (On tap's composer: its picture in its shape, the place's words)"]],
   // p: {layout, kind, thumb (url), eyebrow, icon (an eyebrow's glyph), title, line, actions (html: the item list's buttons), close (true: its ✕),
   //    attrs, hook; a use with its own part names: thumbHook, wordsHook, lineTag}
-  html:function(p){var lay=p.layout||"tag",th=p.thumb?'<span class="ts-card__thumb'+(p.thumbHook?" "+p.thumbHook:"")+'" style="background-image:url('+p.thumb+')"></span>':"",
-      words='<span class="ts-card__words'+(p.wordsHook?" "+p.wordsHook:"")+'">'+(p.eyebrow?'<small class="ts-card__eyebrow">'+(p.icon?uiIcon(p.icon):"")+esc(p.eyebrow)+'</small>':"")+
+  html:function(p){var lay=p.layout||"tag",th=p.thumbHtml!=null?p.thumbHtml:p.thumb?'<span class="ts-card__thumb'+(p.thumbHook?" "+p.thumbHook:"")+'" style="background-image:url('+p.thumb+')"></span>':"",
+      words=p.wordsHtml!=null?p.wordsHtml:'<span class="ts-card__words'+(p.wordsHook?" "+p.wordsHook:"")+'">'+(p.eyebrow?'<small class="ts-card__eyebrow">'+(p.icon?uiIcon(p.icon):"")+esc(p.eyebrow)+'</small>':"")+
         '<b class="ts-card__title">'+esc(p.title)+'</b>'+(p.line?'<'+(p.lineTag||"span")+' class="ts-card__line">'+esc(p.line)+'</'+(p.lineTag||"span")+'>':"")+'</span>',
-      close=p.close?compHtml("iconButton",{icon:"close",size:"s",kind:"plain",aria:L(KIT_SURF.close),hook:"ts-card__close"}):"",acts=p.actions?'<div class="ts-card__actions">'+p.actions+'</div>':"";
+      close=p.close?compHtml("iconButton",{icon:"close",size:"s",kind:"plain",aria:L(KIT_SURF.close),attrs:p.closeAttrs,hook:"ts-card__close"+(p.closeHook?" "+p.closeHook:"")}):"",acts=p.actions?'<div class="ts-card__actions">'+p.actions+'</div>':"";
     // a tile is a pressable row (its root the Tile's button), never a panel
     if(lay==="tile")return'<button type="button" class="'+compCls("card",["layout-tile"],p)+'"'+(p.attrs||"")+'>'+th+words+'</button>';
     return compHtml("panel",{kind:p.kind||"glass",bare:true,attrs:p.attrs,hook:compCls("card",["layout-"+lay],{hook:p.hook}),

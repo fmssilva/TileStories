@@ -1,27 +1,17 @@
-# Plan tracker: Lab round L2 -- Services and the app shell · the M2 Lab list, plus the L1c hand-off (branch unity/m2-services, Lab paths + EditorIndex.json)
+# Plan tracker: Lab round L2b -- Wall · the On-tap composer (branch unity/m2-services, Lab paths + EditorIndex.json 1.3.5 / 1.2.5 / M2 rows)
 
-Brief: `__AI_worker.md` "And now: Lab round L2" + addenda 1 (heavy lock; On tap left as is) and 2 (page fits, Preview). GATE: build 0 red (29 s).
+Brief: `__AI_worker.md` "And now: Lab round L2b". GATE: build 0 red. Searches: --find "on tap compose" / "recipe", "idle bob sway" / "loop slot", "frame guard" / "frame budget"; grep TAP_|tapPaint|effectPolicy|placement|onTap.line.
+Decisions: the composer draws the Immersive card look's float (the default pick); W's other looks stay; D.app.onTap.line/.picture/.primary/.placement migrate into parts (Line, Picture, Button look, Facing); override = design cell "recipe" | an option.
 
-## 1 - L1c hand-off
-- [x] Navigation bar: family nav (components/nav.js), two users' reference rows on 1.2.4; pixel parity (pointers, bars, tile identical)
-- [x] Pointer kit component; world/pointing.js draws with it
-- [x] Card kit component on Panel; the Tile on it; On tap's tag/summary left as is (addendum 1, R3 exploration)
-## 2 - [x] offer waits while On tap is open (route-ambient)
-## 3 - [x] 1.2.5 "Motion and cues"; 1.4 Cues help
-## A2 - [x] page fits (no info blocks, panels fill, html.lab-fit); self-test on 1.2.6; Preview at the Editor's top (Unity / LAB groups); index 0.4 Preview
-## 4 - L2 list
-- [ ] a Mini player print (hand-off)
-- [x] b system vs content table (SCREENS_MAP §8)
-- [x] c classic/length: mapping documented (STATE_MAP), no rename (question)
-- [x] d ui_words.csv (tools/words_csv.js, build check)
-- [ ] e _4.12 refresh + bulk OK page (hand-off)
-- [x] f index flips: none flippable (all 11 wait on the M2 page OK); counts corrected
-- [x] g wall picker row (toolbar, index decided)
-- [x] h 1.3 split + 1.9: already in index and Lab tree (verified)
-- [ ] i-o hand-off
-## 5 - [x] offer words (rt_ambient EN/PT, Fun/Expert, <= 14)
-## Tests (Feature, under the lock)
-- [x] test15m, test15k, test10x, test10y, test12z green; runtest8 -tabs app bad=0; test13d red (pre-existing: consent over the first pages); test10g path fixed (stale checks reported)
+- [x] 1 world/on-tap-compose.js: 12 part registries (Def: key, name, unity, needs, cost, fallback), 9 recipes, resolver (order, needs, fallback, named warnings), design cells, TAP_DECL (hinge 30, line 3 + 2, ring 24, joint 9)
+- [x] 2 Drawing (on-tap.js|css): bodies, pictures, buttons place + look, layers, lines (route, x-ray, ring, joint), marker mode (world.js hook), sub-buttons, facing + hinge, entrances, idle (effects kind idle, hit area at rest, hold 1 s, loop slot), tokens (core/theme.js)
+- [x] 3 Editor 1.3.5: Recipe row, Compose foldout (12 rows, dot + Back to the recipe, warnings), passive declarations; Places › a place's Marker with a model; frame guard rows on 1.2.5
+- [x] 4 Console: ontap_recipes, ontap_matrix, ontap_turn, ds_frameguard
+- [x] 5 Prints R3_ontap/prints/lab/: recipes x 4 looks at 0/45, sunlit, Media open per sub mode
+- [x] 6 L2 items: test13d consent; test10g retired; tag + docked summary on the kit Card; dark surface-2 linear-light check
+- [x] 7 M2 rows decided + Vibration row (EditorIndex.json); 1.3.5 rows; render_index --check
+- [x] 8 Tests (lock): test15n new + MUTATE; test15j, test15k, test10x, test10y, runtest8 -tabs app
+- [x] 9 Docs: PROTOTYPE_STRUCTURE rows, tests/README, headers
 
 ---
 
@@ -32,13 +22,13 @@ Searches: --find UiMotion / "enter preset play", UiCueService / "ui cue sound", 
 Data home: `Apps/<Wall>/Data/app/design.json` (plan §3 `app/`), record `AppDesignSettings` (Services/Runtime/Data -> TileStories.Data), WallConfigData.app_design: undo, Save, live push for free.
 Budget stop: 1-4 first.
 
-- [ ] 1 UiMotion (9 presets, pivot arg, exit_fade <-> Lab exit) + PlayMode test (ends at opacity 1; Reduced = 0.2 s fade)
-- [ ] 2 UiCueService + UiCueRule + IHaptics (null port Editor/tests; Nice Vibrations adapter in AppShell); 6 wavs under Services; Sounds / Vibration switches
-- [ ] 3 ActionRegistry at boot (AppShell) + ItemListField drawer
-- [ ] 4 Drawers 1.2.1-1.2.5 (+ 1.3.1 view) on app/design.json: undo, live push; dark-skin capture
-- [ ] 5 Remaining views + card parts + families test
-- [ ] 6 TsMaskedImage + RoughFrame spike (frame cost)
-- [ ] 7 Bright light: AR frame -> BrightLightRule -> ThemeController.SetSun
-- [ ] 8 Prints: Choose + Settings phone landscape; gallery x 4 looks for new views
-- [ ] Decided 3 (phone max width), 7 (Playful display weight)
-- [ ] Tests: Feature per step; CORE end (Core PlayMode, then full EditMode)
+- [x] 1 UiMotion (9 presets, pivot arg, exit_fade <-> Lab exit) + PlayMode UiMotionTests
+- [x] 2 UiCueService + UiCueRule + IHaptics (NullHaptics Editor/tests; NiceVibrationsHaptics in AppShell; NV 4.1.2 in Plugins); 6 wavs; Sounds / Vibration switches; kit press = Tap
+- [x] 3 AppActions (boot registry, CardActions) + ItemListField drawer + ItemListEdits
+- [x] 4 Drawers 1.2.1-1.2.5 + 1.3.1 on app/design.json (undo, live push via LivePlayModeDesignApplier); dark-skin captures
+- [ ] 5 Remaining views + card parts + families test (hand-off)
+- [~] 6 RoughFrame spike (TsRoughFrame, 0.35 ms median rebuild); TsMaskedImage Shader Graph handed off
+- [x] 7 Bright light: AR frame -> BrightLightRule -> ThemeController.SetSun (BrightLightReader, Play Mode only)
+- [ ] 8 Prints (hand-off)
+- [~] Decided 3 (560 pt, no frame yet: hand-off), 7 (checked, not fixed: hand-off)
+- [ ] Tests: Feature (waiting > 3 GB free); CORE end

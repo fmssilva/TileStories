@@ -71,7 +71,7 @@ const { chromium, labUrl } = require('./pw');
 
     // ---------- [roles] ----------
     const roles = await J(`(function(){var o={};[["playful","light"],["premium","light"]].forEach(function(l){P.profile.style=l[0];P.profile.mode=l[1];emit("profileChanged","t15k");renderAll(false);appTapDemo(0)});return 1})()`);
-    const rd = async look => { await R(`P.profile.style="${look}";P.profile.mode="light";emit("profileChanged","t15k");renderAll(false);appTapDemo(0);""`); await W(900);
+    const rd = async look => { await R(`P.profile.style="${look}";P.profile.mode="light";emit("profileChanged","t15k");otsCell("D.app.onTap.recipe",P.profile.style==="premium"?"plaque":"bubble");TAP_PART_ORDER.forEach(function(k){otsCell("D.app.onTap.compose."+k,"recipe")});if(P.profile.style==="premium")otsCell("D.app.onTap.compose.picture","bleed");ui.camZoom=1;renderAll(false);appTapDemo(0);""`); await W(900);
       return J(`(function(){var bs=[].slice.call(ph.querySelectorAll(".tapc .tap-row .tap-b"));return bs.map(function(b){var d=b.querySelector(".ts-ibtn__disc")||b,c=getComputedStyle(d),v=themeRgbaCss(c.backgroundColor);
         var mx=Math.max(v[0],v[1],v[2]),mn=Math.min(v[0],v[1],v[2]);return{a:b.dataset.tapact,bg:c.backgroundColor,sat:mx?(mx-mn)/mx:0,light:themeLum(v),pill:b.classList.contains("ts-btn")}})})()`) };
     const pl = await rd('playful'), pm = await rd('premium');
@@ -96,7 +96,8 @@ const { chromium, labUrl } = require('./pw');
     tsec('tilt');
 
     // ---------- [panel] (R1 checks 5, 6; R2 check 14) ----------
-    const tapIn = async (look, mode) => { await R(`P.profile.style="${look}";P.profile.mode="${mode}";P.profile.motion="reduced";emit("profileChanged","t15k");goScreen("main",{stop:"closed"});renderAll(false);appTapDemo(0);""`); await W(1100); };
+    // round L2b: the immersive card's checks on the parts they check (Premium: Plaque with its picture Bleed; Playful: the Bubble recipe)
+    const tapIn = async (look, mode) => { await R(`P.profile.style="${look}";P.profile.mode="${mode}";P.profile.motion="reduced";emit("profileChanged","t15k");otsCell("D.app.onTap.recipe",P.profile.style==="premium"?"plaque":"bubble");TAP_PART_ORDER.forEach(function(k){otsCell("D.app.onTap.compose."+k,"recipe")});if(P.profile.style==="premium")otsCell("D.app.onTap.compose.picture","bleed");ui.camZoom=1;goScreen("main",{stop:"closed"});renderAll(false);appTapDemo(0);""`); await W(1100); };
     const pn = {};
     for (const [look, mode] of [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']]) {
       await tapIn(look, mode);

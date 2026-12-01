@@ -61,6 +61,8 @@
 .tapc .tap-cond{font-weight:700;color:var(--ts-ink)}
 .tapc .tap-dockx{position:absolute;right:var(--ts-space-1);top:var(--ts-space-1)}
 .tapc .tap-dockrow{padding-top:0;justify-content:flex-start}
+/* round L2b: on the kit's Card the docked card's actions hold Media's chooser above the row, never beside it */
+.tapc .tap-docked .ts-card__actions{flex-direction:column;align-items:stretch;gap:var(--ts-space-1)}
 .tapc .tap-dockrow [disabled]{opacity:.45;cursor:default}
 .tapc.fx-reduced .tap-docked{animation:tapFade var(--ts-duration-fade) linear both}
 /* a detail's card (round P10.7e): its words clear of the ✕ */

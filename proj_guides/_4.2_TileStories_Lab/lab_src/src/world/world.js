@@ -87,6 +87,10 @@ function worldPlace(e,p,now,fp,tp,told){var tm=firstAnswer("world.placeTime",p,n
   var f=placeFocus(p,now,regs[0]&&regs[0].r);
   if(showRegion)regs.forEach(function(q,si){var still=q.r.fx.form==="still",T=still?Infinity:now-(start+si*0.25);if(T<0){WORLD.busy=true;return}
     drawWallRegion(e,p,q.sh,q.r,{T:T,t:now-WORLD.t0,f:f,alpha:dim,idle:!still})});
+  /* round L2b: while On tap is open on a place with a model or a region, its marker as the plan says (world/on-tap-compose.js: Show, Small
+     dot inside the line's ring, Hide: only the ring) */
+  var mm=firstAnswer("world.placeMarker",p);if(mm==="hide")return;
+  if(mm==="dot"){x.save();x.beginPath();x.arc(p.pos.x,p.pos.y,(TAP_DECL.ring_pt/2-5)/e.sc,0,Math.PI*2);x.fillStyle=themeVar("--ts-ontap-halo");x.fill();x.lineWidth=2/e.sc;x.strokeStyle=themeVar("--ts-ontap-line");x.stroke();x.restore();return}
   var pt=placeLook(p,"point"),small=pres==="both";
   if(!showRegion||pres==="both"){var a=Math.max(0,Math.min(1,(now-start)/0.4));if(pt.fx.form==="still")a=1;else if(a<1)WORLD.busy=true;
     drawWallPoint(x,p.pos.x,p.pos.y,(firstAnswer("world.placeRank",p)||1)/e.sc*(small?0.75:1)*(prep?DEPTH_PREP.size:1)*(tm?tm.grow:1),p,pt,{a:a,f:showRegion?0:f,t:now,alpha:dim,gone:!!(tm&&tm.gone),ring:tm?tm.ring:true})}

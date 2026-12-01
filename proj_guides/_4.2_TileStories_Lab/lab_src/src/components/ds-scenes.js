@@ -5,6 +5,8 @@
      wall (On tap's tag, a place's name), system notices (offline); each sorted by ground, face and shape from what the phone draws, and every
      two families told apart in at least 2 of the 3 (the families rule).
    - ds_cues (round L1c): plays each UI cue (1.2.5) and lists what it played: its sound, its haptic pattern (the phone's ring).
+   - ds_frameguard (round L2b): the frame guard (1.2.5) by a fake frame time (LAB.frameMs, the console's slider): 50 ms until the loops
+     step down (Wall Life, the markers, On tap's idle), then 16 ms until they all come back.
    - ds_sun (round L1c, the developer's addendum: the wall may be outdoors): the camera light from a shaded wall to a sunlit one (LAB.camLight),
      Bright light turning on past its threshold, and the contrast of every word and icon on the phone measured on what is drawn.
    - ds_approve (round L1c): the approval sheet: every value the developer approved on it (the L1b tokens, knob options and faces: Fredoka,
@@ -15,11 +17,13 @@
    arch, scallop, cartouche, drawn) */
 function dsSigns(el,textEl){if(!el)return null;var cs=getComputedStyle(el),bg=themeRgbaCss(cs.backgroundColor),r=el.getBoundingClientRect(),dark=themeMode()==="dark",
     blur=cs.backdropFilter&&cs.backdropFilter!=="none"&&!/blur\(0px\)/.test(cs.backdropFilter),ground;
+  var gr=cs.getPropertyValue("--tcp-ground").trim(),ball=!!el.querySelector(".tcp-balloon");
   if(el.querySelector(".tap-bleed"))ground="picture";
+  else if(ball&&gr){var Lb=themeLum(themeRgbaCss(gr));ground=(dark?Lb>0.5:Lb<0.12)?"ink":"paper"}
   else if(blur||bg[3]<0.95&&!el.classList.contains("ts-drawn--on"))ground="glass";
   else{var L=themeLum(el.classList.contains("ts-drawn--on")?themeRgbaCss(cs.getPropertyValue("--ts-app-glass")):bg);ground=(dark?L>0.5:L<0.12)?"ink":"paper"}
   var ff=getComputedStyle(textEl||el).fontFamily,face=/Fraunces/.test(ff.split(",")[0])?"serif":/Fredoka/.test(ff.split(",")[0])?"rounded":"sans";
-  var shape=el.classList.contains("ts-drawn--on")?"drawn":el.dataset.motif&&el.dataset.motif!=="soft"&&el.style.clipPath?el.dataset.motif:parseFloat(cs.borderTopLeftRadius)>=r.height/2-1?"pill":"rect";
+  var shape=el.classList.contains("ts-drawn--on")||ball?"drawn":el.querySelector(".tcp-pic--arch")?"arch":el.dataset.motif&&el.dataset.motif!=="soft"&&el.style.clipPath?el.dataset.motif:parseFloat(cs.borderTopLeftRadius)>=r.height/2-1?"pill":"rect";
   return{ground:ground,face:face,shape:shape}}
 // a computed colour (its function form) as [r, g, b, a]
 function themeRgbaCss(s){var m=/\(([^)]+)\)/.exec(s||"");if(!m)return[0,0,0,0];var v=m[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat);return[v[0],v[1],v[2],v.length>3?v[3]:1]}
@@ -135,3 +139,11 @@ AGSCENES.push({id:"ds_approve",where:"wall",label:"Design system · the approval
   setup:function(){},
   act:function(){var r=dsApprovalRows(),ap=r.filter(function(x){return x.state==="approved"}),aw=r.filter(function(x){return x.state==="awaiting"});
     return Promise.resolve([ap.length>0,ap.length+" values approved on the sheet, "+aw.length+" of L1c awaiting",r])}});
+AGSCENES.push({id:"ds_frameguard",where:"wall",label:"Design system · the frame guard (1.2.5): a slow phone faked (frames of 50 ms), the loops step down, least important first; fast again, they come back",
+  q:T("nothing: opens the Balloon bunch (its bob), fakes 50 ms frames until On tap's idle drops to Calm, then 16 ms frames until all come back","nada: abre os balões (a oscilar), finge imagens de 50 ms até a oscilação passar a Calma, e depois 16 ms até tudo voltar"),
+  expect:T("Every 2 s over budget one loop steps down: Wall Life first, then the markers, then On tap's bob (half its travel); 10 s under budget and every loop is back.","A cada 2 s acima do orçamento um ciclo desce: primeiro a vida da parede, depois os marcadores, depois a oscilação do toque (metade); 10 s abaixo e tudo volta."),
+  setup:function(){otsSetup();P.profile.style="playful";emit("profileChanged","style");otsCell("D.app.onTap.recipe","balloon");appTapDemo(0)},
+  act:function(){var d={steps:[]},t0=Date.now();LAB.frameMs=50;effectGuardTick();
+    return twUntil(function(){d.steps.push(EFFECT_GUARD.steps);return EFFECT_GUARD.steps>=3},9000).then(function(r){d.slow=ui.tap&&ui.tap.idle&&ui.tap.idle.form;d.slowS=Math.round((Date.now()-t0)/100)/10;LAB.frameMs=16;t0=Date.now();
+      return twUntil(function(){return EFFECT_GUARD.steps===0},12000)}).then(function(r){d.back=ui.tap&&ui.tap.idle&&ui.tap.idle.form;d.backS=Math.round((Date.now()-t0)/100)/10;LAB.frameMs=null;
+      var ok=d.slow==="calm"&&d.back==="full";P.profile.style="premium";emit("profileChanged","style");return otsEnd([ok,"50 ms frames: 3 steps in "+d.slowS+" s, the bob "+d.slow+"; 16 ms frames: back in "+d.backS+" s, the bob "+d.back,d])})}});

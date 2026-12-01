@@ -1754,6 +1754,18 @@
          "help": "Tap · Open · Found · Reward · Soft oops · Page turn: each On, its volume, its haptic pattern and its sound (a short file); quiet by default, the phone's silent switch and the visitor's Sounds and Vibration keep them quiet, Reduce Motion keeps them. The other cues stay 1.4's.",
          "block": "M2.0",
          "mark": "new (round L1c)"
+        },
+        {
+         "id": "app.design-system.motion.frame-guard",
+         "name": "Frame guard › Frame budget · Over the budget for · Back after",
+         "kind": "group",
+         "status": "decided",
+         "data": "D.app.effectPolicy.guard",
+         "part": "ap:motion",
+         "help": "When the frame time stays over its budget (33 ms) for 2 s, the loops in view drop one form (Full, Calm, still), the least important first (Wall Life, the markers' effects, an opened panel's idle); after 10 s under budget they come back. The device sessions set the real values.",
+         "unity": "EffectDirector (M3): EffectGuardRule, pure",
+         "block": "M3",
+         "mark": "new (round L2b)"
         }
        ]
       },
@@ -2146,7 +2158,7 @@
         {
          "id": "set:downloads",
          "name": "Downloads",
-         "status": "later",
+         "status": "decided",
          "block": "M2",
          "lab": [
           "set:downloads"
@@ -2155,7 +2167,7 @@
         {
          "id": "set:ambience",
          "name": "Sound of the place",
-         "status": "later",
+         "status": "decided",
          "block": "M2",
          "lab": [
           "set:ambience"
@@ -2253,8 +2265,7 @@
          "id": "app.screens.settings-and-you.downloads",
          "name": "Downloads",
          "kind": "row",
-         "status": "later",
-         "pending": "OK",
+         "status": "decided",
          "data": "D.app.settings.downloads",
          "part": "set:downloads",
          "help": "The packs a visitor keeps on the phone, and their size.",
@@ -2264,12 +2275,22 @@
          "id": "app.screens.settings-and-you.sound-of-the-place",
          "name": "Sound of the place",
          "kind": "row",
-         "status": "later",
-         "pending": "OK",
+         "status": "decided",
          "data": "D.app.settings.ambience",
          "part": "set:ambience",
          "help": "The wall's ambient sound: On · Off, its volume.",
          "block": "M2"
+        },
+        {
+         "id": "app.screens.settings-and-you.sounds-and-vibration",
+         "name": "Sound and motion › Sounds · Vibration",
+         "kind": "row",
+         "status": "decided",
+         "data": "P.vis.sounds, P.vis.vibration",
+         "part": "s5settings",
+         "help": "The visitor's two switches: Sounds mutes the cues, the scenes and the place's sound, never the guide or the vibration; Vibration mutes the haptics. Offered when the app plays sounds or haptics (1.4).",
+         "block": "M2",
+         "mark": "new (round L2b: M2 validation answer 2)"
         },
         {
          "id": "app.screens.onboarding.help-and-about",
@@ -2327,7 +2348,7 @@
         {
          "id": "ap:bar",
          "name": "The action bar",
-         "status": "later",
+         "status": "decided",
          "lab": [
           "ap:bar"
          ]
@@ -2372,8 +2393,7 @@
          "id": "app.design-system.the-action-bar-s-look",
          "name": "Action bar › Fill · Labels · Shape",
          "kind": "row",
-         "status": "later",
-         "pending": "OK",
+         "status": "decided",
          "part": "ap:bar",
          "help": "The bar's per-use props of the Navigation bar (1.2.4): fill, labels, shape.",
          "block": "M2",
@@ -2441,11 +2461,13 @@
        "owner": "wall",
        "status": "decided",
        "sub": "what a tap on a place shows: its looks, its buttons, where it stands",
-       "help": "What a tap on a place shows: its looks [D] and the app's default.",
+       "help": "What a tap on a place shows: its looks [D], the app's default, and the Immersive card's float composed from parts (a Recipe per Style, each part overridable).",
        "block": "M3",
        "shown": "planned",
        "data": [
         "D.app.onTap",
+        "D.app.onTap.compose",
+        "D.app.onTap.recipe",
         "D.effects.looks"
        ],
        "unity": "Runtime/UI/Screen (UI Toolkit screens)",
@@ -2475,46 +2497,171 @@
          "note": "G §3.2 named D.app.onTap.placement; the Lab's default tag-look pick is D.effects.picks (\"on tap\"); Placement is its own row."
         },
         {
-         "id": "app.screens.on-tap.placement",
-         "name": "Placement",
+         "id": "app.screens.on-tap.recipe",
+         "name": "Recipe",
          "kind": "row",
          "status": "decided",
-         "data": "D.app.onTap.placement",
+         "data": "D.app.onTap.recipe",
          "part": "tap:looks",
-         "help": "On the wall (the default): the tag lies on the wall beside the place, turning with it. Facing the phone: the same spot, always facing the screen.",
-         "block": "M3"
+         "help": "One pick sets every part of the panel: Plaque · Balloon bunch · Bubble · Fan-out · Panel + ring · Constellation · Signpost · Pinned note · Lectern. A design cell (Style · Mode); Premium Plaque, Playful Balloon bunch. An incompatible part falls back to the nearest valid option and the Editor names why.",
+         "unity": "OnTapComposeRule + OnTapRecipe records (the M3 kit, _6.9)",
+         "block": "M3",
+         "mark": "new (round L2b)"
         },
         {
-         "id": "app.screens.on-tap.line",
-         "name": "Line",
-         "kind": "row",
+         "id": "app.screens.on-tap.compose",
+         "name": "Compose",
+         "kind": "group",
          "status": "decided",
-         "data": "D.app.onTap.line",
+         "data": "D.app.onTap.compose",
          "part": "tap:looks",
-         "help": "What ties the tag to its marker: Straight · Spring · None; each style declares its own (Premium Straight, Playful Spring).",
-         "block": "M3"
+         "help": "One row per part, each its own registry (an option's Unity path in its (i)); \"From the recipe\" first; an overridden part shows a dot and Back to the recipe. Design cells (Style · Mode).",
+         "block": "M3",
+         "mark": "new (round L2b)"
         },
         {
-         "id": "app.screens.on-tap.picture",
-         "name": "Picture",
+         "id": "app.screens.on-tap.compose.layers",
+         "name": "Compose › Layers",
          "kind": "row",
          "status": "decided",
-         "data": "D.app.onTap.picture",
+         "data": "D.app.onTap.compose.layers",
          "part": "tap:looks",
-         "help": "Bleed · None: the immersive card's picture under the motif's top and a scrim (Premium), or words on the panel (Playful). A design cell (Style · Mode).",
-         "block": "M2.0",
-         "mark": "new (round L1b)"
+         "help": "Single · Fan-out · Constellation (600 pt wide only: a phone falls back to Single and says so).",
+         "block": "M3",
+         "mark": "new (round L2b)"
         },
         {
-         "id": "app.screens.on-tap.first-action",
-         "name": "First action",
+         "id": "app.screens.on-tap.compose.body",
+         "name": "Compose › Body",
          "kind": "row",
          "status": "decided",
-         "data": "D.app.onTap.primary",
+         "data": "D.app.onTap.compose.body",
          "part": "tap:looks",
-         "help": "Pill · Disc: the row's first action (the card) as the one loud pill, white on a picture, or a disc. A design cell; Premium Pill, Playful Disc.",
-         "block": "M2.0",
-         "mark": "new (round L1b)"
+         "help": "Plaque (shadow box) · Bubble · Card · Lectern · Balloon · Signpost · Pinned note · None (buttons only).",
+         "block": "M3",
+         "mark": "new (round L2b)"
+        },
+        {
+         "id": "app.screens.on-tap.compose.picture",
+         "name": "Compose › Picture",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.onTap.compose.picture",
+         "part": "tap:looks",
+         "help": "Arch window (recessed) · Bleed with scrim · Round portrait · Top strip · None.",
+         "block": "M3",
+         "mark": "new (round L2b)"
+        },
+        {
+         "id": "app.screens.on-tap.compose.place",
+         "name": "Compose › Buttons place",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.onTap.compose.place",
+         "part": "tap:looks",
+         "help": "In the body (one row) · Arc round the marker · Floating beside the body · On strings (balloons).",
+         "block": "M3",
+         "mark": "new (round L2b)"
+        },
+        {
+         "id": "app.screens.on-tap.compose.look",
+         "name": "Compose › Button look",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.onTap.compose.look",
+         "part": "tap:looks",
+         "help": "Pill + glass discs · Role discs with lips · Mini balloons · Chips.",
+         "block": "M3",
+         "mark": "new (round L2b)"
+        },
+        {
+         "id": "app.screens.on-tap.compose.line",
+         "name": "Compose › Line",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.onTap.compose.line",
+         "part": "tap:looks",
+         "help": "Straight · String · Spring · Rod (brass) · Post (wood) · Pencil · None.",
+         "block": "M3",
+         "mark": "new (round L2b)"
+        },
+        {
+         "id": "app.screens.on-tap.compose.route",
+         "name": "Compose › Line route",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.onTap.compose.route",
+         "part": "tap:looks",
+         "help": "Around the model · Direct (x-ray, dashed behind it).",
+         "block": "M3",
+         "mark": "new (round L2b)"
+        },
+        {
+         "id": "app.screens.on-tap.compose.marker",
+         "name": "Compose › Marker with a model or region",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.onTap.compose.marker",
+         "part": "tap:looks",
+         "help": "Show · Small dot · Hide (the wall's; a place may pick its own, 3.3.3).",
+         "block": "M3",
+         "mark": "new (round L2b)"
+        },
+        {
+         "id": "app.screens.on-tap.compose.sub",
+         "name": "Compose › Sub-buttons open",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.onTap.compose.sub",
+         "part": "tap:looks",
+         "help": "Inline swap · Arc fan · Ring turn · Float up.",
+         "block": "M3",
+         "mark": "new (round L2b)"
+        },
+        {
+         "id": "app.screens.on-tap.compose.facing",
+         "name": "Compose › Facing",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.onTap.compose.facing",
+         "part": "tap:looks",
+         "help": "Wall (sticky, hinge past 30 deg) · Phone.",
+         "block": "M3",
+         "mark": "new (round L2b)"
+        },
+        {
+         "id": "app.screens.on-tap.compose.entrance",
+         "name": "Compose › Entrance",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.onTap.compose.entrance",
+         "part": "tap:looks",
+         "help": "Grow from the line's end · Inflate · Pop · Swing · Slap · Fly from the marker.",
+         "block": "M3",
+         "mark": "new (round L2b)"
+        },
+        {
+         "id": "app.screens.on-tap.compose.idle",
+         "name": "Compose › Idle motion",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.onTap.compose.idle",
+         "part": "tap:looks",
+         "help": "None · Bob · Sway (one of the 3 loops in view; Calm half, Reduce Motion still).",
+         "block": "M3",
+         "mark": "new (round L2b)"
+        },
+        {
+         "id": "app.screens.on-tap.hinge-and-line-widths",
+         "name": "Hinge · line widths",
+         "kind": "passive",
+         "status": "decided",
+         "data": "TAP_DECL (code)",
+         "part": "tap:looks",
+         "help": "Declared in code, shown read only: the hinge at 30 deg; the line 3 pt + 2 pt halo, the ring 24 pt, the joint 9 pt.",
+         "unity": "OnTapFacingRule, OnTapLine constants",
+         "block": "M3",
+         "mark": "new (round L2b)"
         },
         {
          "id": "app.screens.on-tap.line-at-most",
@@ -2716,8 +2863,7 @@
            "id": "app.screens.explore-menu.games-the-order-by-audience",
            "name": "Games · the order by audience",
            "kind": "row",
-           "status": "later",
-           "pending": "OK",
+           "status": "decided",
            "part": "ap:explore",
            "help": "A Games entry; games before tours for Fun.",
            "block": "M2",
@@ -2867,8 +3013,7 @@
        "id": "app.sound-and-haptics.ui-sounds",
        "name": "UI sounds",
        "kind": "row",
-       "status": "later",
-       "pending": "OK",
+       "status": "decided",
        "data": "D.app.sound.sounds",
        "part": "ap:cues",
        "help": "Named sounds, look assets.",
@@ -2878,8 +3023,7 @@
        "id": "app.sound-and-haptics.cues",
        "name": "Cues",
        "kind": "row",
-       "status": "later",
-       "pending": "OK",
+       "status": "decided",
        "data": "D.app.sound",
        "part": "ap:cues",
        "help": "A named Cue: its haptic and its sound (\"The mascot knocks\": the Double knock). The design system's six UI cues (Tap, Open, Found, Reward, Soft oops, Page turn) are on 1.2.5 Motion and cues; the other cues stay here.",
@@ -2889,8 +3033,7 @@
        "id": "app.sound-and-haptics.the-audio-mix",
        "name": "The audio mix",
        "kind": "row",
-       "status": "later",
-       "pending": "OK",
+       "status": "decided",
        "data": "D.app.sound.underVoice",
        "part": "ap:cues",
        "help": "The app-wide ducking rule: the voice ducks the music and the sound of the place.",
@@ -2962,7 +3105,7 @@
       {
        "id": "pol:packs",
        "name": "Packs and Wi-Fi",
-       "status": "later",
+       "status": "decided",
        "lab": [
         "pol:packs"
        ]
@@ -3030,8 +3173,7 @@
        "id": "app.policy.the-pack-tier-budgets-and-the-wi-fi-rule",
        "name": "The pack tier budgets and the Wi-Fi rule",
        "kind": "row",
-       "status": "later",
-       "pending": "OK",
+       "status": "decided",
        "part": "pol:packs",
        "help": "Offer before the visit on Wi-Fi; Showcase streaming.",
        "block": "M2",
@@ -5580,6 +5722,17 @@
          "help": "Default: its level's."
         },
         {
+         "id": "places.a-poi.marker-look.on-tap-marker",
+         "name": "On tap › Marker with a model or region",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.wall.pois[].world.tapMarker",
+         "part": "pl:look",
+         "help": "Show · Small dot · Hide while On tap is open on this place (with a model or a region); empty: the wall's (1.3.5 › Compose).",
+         "block": "M3",
+         "mark": "new (round L2b)"
+        },
+        {
          "id": "places.a-poi.marker-look.label-look",
          "name": "Label look",
          "kind": "row",
@@ -6191,7 +6344,7 @@
       {
        "id": "s1snd",
        "name": "Sound",
-       "status": "later",
+       "status": "decided",
        "block": "M2",
        "lab": [
         "s1snd"
@@ -6248,8 +6401,7 @@
        "id": "card.card.sound",
        "name": "Sound",
        "kind": "row",
-       "status": "later",
-       "pending": "OK",
+       "status": "decided",
        "part": "s1snd",
        "help": "Which Cue (1.4) the card plays on each card event.",
        "block": "M2"
@@ -7300,7 +7452,7 @@
       {
        "id": "ml:offer",
        "name": "What is offered before the visit",
-       "status": "later",
+       "status": "decided",
        "lab": [
         "ml:offer"
        ]
@@ -7320,8 +7472,7 @@
        "id": "library.packs.what-is-offered-before-the-visit",
        "name": "What is offered before the visit",
        "kind": "row",
-       "status": "later",
-       "pending": "OK",
+       "status": "decided",
        "part": "ml:offer",
        "help": "On the museum's Wi-Fi.",
        "block": "M2",
@@ -9655,8 +9806,7 @@
        "id": "words.languages.ready-for-visitors-alt-text-and-captions",
        "name": "Ready for visitors: alt text and captions",
        "kind": "row",
-       "status": "later",
-       "pending": "OK",
+       "status": "decided",
        "part": "w1",
        "help": "N of M.",
        "block": "M2"
@@ -10044,6 +10194,30 @@
    "to": "4.8 Test",
    "note": "Each tab's Test node last.",
    "proposal": "P23"
+  },
+  {
+   "from": "1.3.5 › Placement",
+   "to": "1.3.5 › Compose › Facing",
+   "note": "Round L2b: a part of the On-tap composer (D.app.onTap.compose.facing), set by the Recipe, overridable.",
+   "proposal": "L2b"
+  },
+  {
+   "from": "1.3.5 › Line",
+   "to": "1.3.5 › Compose › Line",
+   "note": "Round L2b: a part of the On-tap composer (D.app.onTap.compose.line), set by the Recipe, overridable.",
+   "proposal": "L2b"
+  },
+  {
+   "from": "1.3.5 › Picture",
+   "to": "1.3.5 › Compose › Picture",
+   "note": "Round L2b: a part of the On-tap composer (D.app.onTap.compose.picture), set by the Recipe, overridable.",
+   "proposal": "L2b"
+  },
+  {
+   "from": "1.3.5 › First action",
+   "to": "1.3.5 › Compose › Button look",
+   "note": "Round L2b: a part of the On-tap composer (D.app.onTap.compose.look), set by the Recipe, overridable.",
+   "proposal": "L2b"
   }
  ],
  "moved": [
@@ -10949,11 +11123,11 @@
  "counts": {
   "tabs": 9,
   "nodes": 92,
-  "rows": 579,
+  "rows": 593,
   "rowsAddedFromLog": 96,
-  "decided": 465,
+  "decided": 490,
   "unityOnly": 29,
-  "later": 85,
+  "later": 74,
   "itemLists": 17,
   "shown": {
    "built": 20,

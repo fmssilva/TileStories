@@ -54,6 +54,8 @@
 .row.rtop{align-items:start}
 #ed .row.rtop > label{align-self:start;padding-top:2px}
 .row label .sct{display:inline-block;margin:2px 0 0 6px;font-size:9.5px;font-weight:600;line-height:1;padding:2px 5px;border-radius:5px;background:rgba(242,194,122,.14);color:#E9C78F;vertical-align:1px;white-space:nowrap}
+/* round L2b: an overridden part of On tap's Compose (1.3.5): a dot after its name; Back to the recipe clears it */
+.row label .tcpdot{display:inline-block;width:8px;height:8px;margin:0 0 1px 6px;border-radius:50%;background:#E9C78F;vertical-align:middle}
 .row label .sct.own{background:rgba(60,154,232,.2);color:#BFE0FF;cursor:pointer}
 .row.scoped{position:relative}
 .row.scoped>label{white-space:normal;overflow:visible;line-height:1.25}   /* the mark under a long label, never cut */

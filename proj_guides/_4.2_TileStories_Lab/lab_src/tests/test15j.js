@@ -92,33 +92,33 @@ const { chromium, labUrl } = require('./pw');
   await R(base + '""'); await W(300);
   const wo = await scene('ot_world');
   ok('[world] ot_world: ' + wo[1], wo[0] === true, wo);
-  await R(base + 'ui.tab="app";ui.level=9;ui.q="";ui.op={"n:1.3":true,"tap:looks":true};renderEditor();camTurn(30,0,0);tapOpen("ribeira_palace");""'); await W(700);
+  await R(base + 'ui.tab="app";ui.level=9;ui.q="";ui.op={"n:1.3":true,"tap:looks":true,"tapc:compose":true};renderEditor();appTapDemo(30);""'); await W(700);
   const w0 = await J('[!!ph.querySelector(".tapc .tap-plane"),undoCan().undo]');
-  const fOk = await click('#ed [data-set="@D.app.onTap.placement"][data-v="phone"]'); await R('if(!ui.tap)tapOpen("ribeira_palace");""'); await W(700);
-  const w1 = await J('(function(){var f=ph.querySelector(".tapc .tap-float");return{pl:D.app.onTap.placement,plane:!!ph.querySelector(".tapc .tap-plane"),tf:f?getComputedStyle(f).transform:"",line:!!ph.querySelector(".tapc > .tap-line"),u:undoCan().undo}})()');
-  const lOk = await click('#ed [data-set="@D.app.onTap.line"][data-v="none"]'); await R('if(!ui.tap)tapOpen("ribeira_palace");""'); await W(500);
-  const w2 = await J('{line:pv("D.app.onTap.line"),drawn:!!ph.querySelector(".tapc .tap-line"),u:undoCan().undo}');
+  const fOk = await p.locator('#ed [data-sel="@D.app.onTap.compose.facing"]').first().selectOption('phone').then(() => true, () => false); await W(400); await R('if(!ui.tap)appTapDemo(30);""'); await W(700);
+  const w1 = await J('(function(){var f=ph.querySelector(".tapc .tap-float");return{pl:pv("D.app.onTap.compose.facing"),plane:!!ph.querySelector(".tapc .tap-plane"),tf:f?getComputedStyle(f).transform:"",line:!!ph.querySelector(".tapc > .tap-line"),u:undoCan().undo}})()');
+  const lOk = await p.locator('#ed [data-sel="@D.app.onTap.compose.line"]').first().selectOption('none').then(() => true, () => false); await W(400); await R('if(!ui.tap)appTapDemo(30);""'); await W(500);
+  const w2 = await J('{line:pv("D.app.onTap.compose.line"),drawn:!!ph.querySelector(".tapc .tap-line"),u:undoCan().undo}');
   await p.keyboard.press('Control+z'); await W(300); await p.keyboard.press('Control+z'); await W(400);
-  const w3 = await J('[D.app.onTap.placement,pv("D.app.onTap.line")]');
-  ok('[world] 1.3 › Placement Facing the phone (a real click, turned 30°): no plane, the float upright, its line on the screen; Line None (a real click): no line; each one Undo step, Undo puts both back',
-    w0[0] && fOk && w1.pl === 'phone' && !w1.plane && /^(none|matrix\()/.test(w1.tf) && w1.line && w1.u === w0[1] + 1 && lOk && w2.line === 'none' && !w2.drawn && w2.u === w0[1] + 2 && w3[0] === 'wall' && w3[1] === 'straight', { w0, fOk, w1, lOk, w2, w3 });
+  const w3 = await J('[pv("D.app.onTap.compose.facing"),pv("D.app.onTap.compose.line")]');
+  ok('[world] 1.3.5 › Compose › Facing Phone (a real pick, turned 30°): no plane, the float upright, its line on the screen; Line None (a real click): no line; each one Undo step, Undo puts both back',
+    w0[0] && fOk && w1.pl === 'phone' && !w1.plane && /^(none|matrix\()/.test(w1.tf) && w1.line && w1.u === w0[1] + 1 && lOk && w2.line === 'none' && !w2.drawn && w2.u === w0[1] + 2 && w3[0] === 'recipe' && w3[1] === 'recipe', { w0, fOk, w1, lOk, w2, w3 });
   // round L1c: the palace in the middle of the view (at the wall's default pan Playful's float, its 56 disc and 1.6 x title, docks at the foot)
-  const cells = await J('(function(){var out={};["premium","playful"].forEach(function(st){P.profile.style=st;emit("profileChanged","style");tapClose();camTurn(0,0,0);var _p=placeById("ribeira_palace"),_g=camGeom(),_pl=D.wall.plane;ui.camX=Math.max(0,Math.min(1,(_p.pos.x/_pl.w*_g.dw-_g.W/2)/(_g.dw-_g.W)));renderPhone(false);tapOpen("ribeira_palace");var l=ph.querySelector(".tapc .tap-line");out[st]=[pv("D.app.onTap.line"),l?l.getAttribute("class"):""]});P.profile.style="premium";emit("profileChanged","style");tapClose();return out})()');
-  ok('[world] the Line is a design cell each style declares: Premium Straight, Playful Spring, drawn so', cells.premium[0] === 'straight' && /tap-line--straight/.test(cells.premium[1]) && cells.playful[0] === 'spring' && /tap-line--spring/.test(cells.playful[1]), cells);
+  const cells = await J('(function(){var out={};["premium","playful"].forEach(function(st){P.profile.style=st;emit("profileChanged","style");tapClose();camTurn(0,0,0);appTapDemo(0);var l=ph.querySelector(".tapc .tap-line");out[st]=[ui.tap&&ui.tap.plan&&ui.tap.plan.line,l?l.getAttribute("class"):""]});P.profile.style="premium";emit("profileChanged","style");tapClose();return out})()');
+  ok('[world] the Line is each Style\'s recipe\'s (round L2b): Premium\'s Plaque Straight, Playful\'s Balloon bunch String, drawn so', cells.premium[0] === 'straight' && /tcp-line--straight/.test(cells.premium[1]) && cells.playful[0] === 'string' && /tcp-line--string/.test(cells.playful[1]), cells);
   tsec('world');
 
   // ---------- [shape] ----------
-  const shp = await J('(function(){var out={},px=function(n){return parseFloat(themeVar(n))};["premium","playful"].forEach(function(st){["light","dark"].forEach(function(md){P.profile.style=st;P.profile.mode=md;emit("profileChanged","style");tapClose();renderPhone(false);appTapDemo(0);' +
-    'shapesFit(ph);var t=ph.querySelector(".tapc .tap-float .tap-tagp"),tl=ph.querySelector(".tapc .tap-tail");out[st+" "+md]={motif:t?t.dataset.motif||"":"",clip:t?!!t.style.clipPath:false,drawn:t?t.classList.contains("ts-drawn--on"):false,seed:t?t.dataset.seedUsed:"",tail:tl?getComputedStyle(tl).display:"none"}})});' +
+  const shp = await J('(function(){var out={},px=function(n){return parseFloat(themeVar(n))};["premium","playful"].forEach(function(st){["light","dark"].forEach(function(md){P.profile.style=st;P.profile.mode=md;emit("profileChanged","style");otsCell("D.app.onTap.recipe",st==="premium"?"plaque":"bubble");tapClose();renderPhone(false);appTapDemo(0);' +
+    'shapesFit(ph);var t=ph.querySelector(".tapc .tap-float .tap-tagp"),tl=ph.querySelector(".tapc .tap-tail");out[st+" "+md]={arch:!!ph.querySelector(".tapc .tcp-pic--arch"),drawn:t?t.classList.contains("ts-drawn--on"):false,seed:t?t.dataset.seedUsed:"",tail:tl?getComputedStyle(tl).display:"none"};otsCell("D.app.onTap.recipe",TAP_STYLE_RECIPE[st])})});' +
     'P.profile.style="premium";P.profile.mode="light";emit("profileChanged","style");tapClose();renderPhone(false);return out})()');
-  ok('[shape] Premium the content motif (an arch clip on the immersive card, no tail), Playful a drawn bubble (RoughFrame, its seed), light and dark',
-    ['light', 'dark'].every(md => { const a = shp['premium ' + md], c = shp['playful ' + md]; return a && c && a.motif === 'arch' && a.clip && a.tail === 'none' && !a.drawn && c.drawn && c.seed !== undefined && c.seed !== '' }), shp);
+  ok('[shape] Premium\'s Plaque: the motif as its arch window, no tail, no drawn frame; Playful\'s Bubble recipe a drawn bubble (RoughFrame, its seed), light and dark',
+    ['light', 'dark'].every(md => { const a = shp['premium ' + md], c = shp['playful ' + md]; return a && c && a.arch && a.tail === 'none' && !a.drawn && c.drawn && c.seed !== undefined && c.seed !== '' }), shp);
   tsec('shape');
 
   // ---------- [enter] ----------
-  const en = await J('(function(){var out={},grab=function(){var f=ph.querySelector(".tapc .tap-float .tap-tag"),bs=[].slice.call(ph.querySelectorAll(".tapc .tap-float .tap-b")),ink=ph.querySelector(".tapc .tap-line__ink");' +
+  const en = await J('(function(){var out={},grab=function(){var f=ph.querySelector(".tapc .tap-float .tcp-in"),bs=[].slice.call(ph.querySelectorAll(".tapc .tap-float .tap-b")),ink=ph.querySelector(".tapc .tap-line__ink");' +
     'return{enter:!!ph.querySelector(".tapc.tapc--enter"),fl:f?getComputedStyle(f).animationName:"",d:bs.map(function(b){return parseFloat(getComputedStyle(b).animationDelay)}),ink:ink?getComputedStyle(ink).animationName:""}};' +
-    '[["full",""],["calm","calm"],["reduced","reduced"]].forEach(function(m){twMotion(m[1]);tapClose();renderPhone(false);tapOpen("ribeira_palace");out[m[0]]=grab()});twMotion("");tapClose();tapOpen("ribeira_palace");ui.camX=0.52;camPaint();out.moved=grab();tapClose();ui.camX=0.5;camPaint();return out})()');
+    '[["full",""],["calm","calm"],["reduced","reduced"]].forEach(function(m){twMotion(m[1]);tapClose();renderPhone(false);appTapDemo(0);out[m[0]]=grab()});twMotion("");tapClose();appTapDemo(0);ui.camX+=0.02;camPaint();out.moved=grab();tapClose();ui.camX=0.5;camPaint();return out})()');
   const grows = a => a.length >= 3 && a.every((x, i) => i === 0 || x > a[i - 1]);
   ok('[enter] the tag grows from its marker (the Grow preset), its buttons pop one after another, the line draws; Calm: the line still; Reduce Motion: a fade; a camera move after never plays it again',
     en.full.enter && en.full.fl === 'tsGrow' && grows(en.full.d) && en.full.ink === 'tapDraw' && en.calm.fl === 'tsGrow' && en.calm.ink === 'none' && en.reduced.fl === 'tapFade' && en.moved.enter === false && en.moved.fl === 'none', en);

@@ -33,7 +33,8 @@ var MOTION_KINDS={
   "cue":              {does:"the card's cues, the guide's focus ring and told bar, the guidance's seek ring: under Reduced a cue holds (call 25 G17: still at full strength for its reading time, then it fades out; never a loop, never a 0.2 s flash; a cue marked Skip is skipped)",level:["play","play","hold"]},
   "feedback":         {does:"a flash that answers the visitor (found, the haptic ring, a glint): a dissolve in place, of the fade's duration",level:["play","play","reduced"]},
   "progress":         {does:"a bar that tells time (the breather, a game's pip): kept, it is not decoration",level:["play","play","play"]},
-  "mascot":           {does:"the mascot's moods, lip shapes, entrance and reactions (a still pose)",level:["play","play","still"]}};
+  "mascot":           {does:"the mascot's moods, lip shapes, entrance and reactions (a still pose)",level:["play","play","still"]},
+  "idle":             {does:"a small loop on what the visitor opened (On tap's Bob and Sway, round L2b): Calm halves it, Reduced keeps it still",level:["play","play","still"]}};
 
 /* ----- the rule: pure, every input an argument (tests/test10r runs it in Node) -----
    pick = the visitor's P.profile.motion (phone | reduced), level = the motion knob's pick (the wall's, or a look's or an audience's:

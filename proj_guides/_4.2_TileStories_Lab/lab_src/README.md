@@ -123,9 +123,9 @@ fix, a family of rows), counted by rounds, never by date; a prototype's tests ne
       point), the local server and the assets beside the page (`tools/serve.py`, `build.py`): every module reads the roots and loads its files.
     - `test10d`, `test10e` and `test10f`: the screen router and the non-AR path (`screen/router`, `screen/explore`), the four devices
       with the card's stops and the guide (`screen/device`), the publish layout (`tools/publish.py`): every screen and frame sits in them.
-    - `test10g` (1 s, Node) and `test10h`: the theme (`core/theme`, `editor/app-tab`): every token Unity's (or an approved value, calls 10
-      and 15), the card-level metrics CardTokens.uss's, the theme gate's items, the contrast in linear light, the one mode and the wall's
-      picks by real clicks, with Undo: every screen draws with them.
+    - `test10g` (1 s, Node) and `test10h`: the theme (`core/theme`, `editor/app-tab`): the contrast in linear light (the Lab -> Unity
+      token contract is Unity's ThemeParityTests'), the knobs' cells, the one mode and the wall's picks by real clicks, with Undo: every
+      screen draws with them.
     - `test10t` (1 s, Node) and `test10u` (about 60 s): the guide on the theme (`guide/*.css`, `guidance/present.css`, `world/*.css`,
       `agent/agent.css`): no palette of its own, no literal outside its `LAB ONLY` regions, every colour it paints a resolved token in Premium and
       Playful x light and dark (real clicks on the scope bar), Glass Solid leaving the colour to the look: the guide runs over every screen.

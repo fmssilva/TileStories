@@ -49,6 +49,8 @@ var EFFECT_KINDS={
   "region":        {name:"Marker looks · Region",home:"2.4",surface:"wall",motion:"entrance",knobs:["line","vertices","fill","motion"],at:"o",looks:effectLib("region")},
   "marker effect": {name:"Marker looks · Marker effects",home:"2.4",surface:"wall",motion:"ambient loop",knobs:["period","strength","count","spread","dur","style"],at:"o",dur:"dur",strength:["strength"],looks:effectLib("marker effect")},
   "on tap":        {name:"On-tap looks",home:"1.3",surface:"screen",motion:"feedback",knobs:["focus","tag","place","actions","sheet","ask","on_wall","depth_cm","gap"],at:"o",looks:effectLib("on tap")},
+  /* round L2b: an opened panel's idle loop (On tap's Idle motion: Bob, Sway), one of the loops in view; Calm halves it (motion kind idle) */
+  "idle":          {name:"Idle motions",home:"1.3",surface:"wall",motion:"idle",knobs:["style","amp_pt","tilt_deg","period_s"],at:"o",strength:["amp_pt","tilt_deg"],looks:effectLib("idle")},
   "model on wall": {name:"3D on the wall",home:"5.2",surface:"wall",motion:"transition",knobs:["rotate","zoom","rise","rise_s"],at:"o",looks:effectLib("model on wall")},
   /* round B2 (_4.10 §5.2): today's city on the painting, drawn from the baked layers (world/map-layers.js; Unity MapLayerView): its kind
      of layer (streets, shore, spots), the line's width and glow on the screen (constant: never the city's true width), the painting's dim
@@ -87,7 +89,7 @@ var EFFECT_LABELS={from:"Comes from",dist:"Distance",dur:"Duration",ease:"Easing
   grout:"Grout re-laid",palette_lock:"Palette lock",cross_s:"Grows from the wall (s)",field:"Flow",period_s:"Flow cycle (s)",flow_cm:"Flow reach (cm)",vol:"Volume (%)",
   rotate:"Visitor may turn it",zoom:"Visitor may zoom",rise:"Appears",rise_s:"Rise (s)",
   does:"Does",clip:"Clip",bone:"Bone",yaw_deg:"Turn left or right (°)",pitch_deg:"Turn up or down (°)",lean_deg:"Lean (°)",tilt_deg:"Tips (°)",lift_px:"Lift over (px)",bend_deg:"Bend (°)",weight:"How much of the clip",ease_s:"Eases in (s)",travel:"Travel",scale:"Scale",
-  sound:"Sound",haptic:"Haptic"};
+  sound:"Sound",haptic:"Haptic",amp_pt:"Travel (pt)",tilt_deg:"Turn (°)",period_s:"Period (s)"};
 /* a choice knob's values in words, declared with the knobs (call 53 d: Library › 5.2's Wall Life looks read "Particles", never "particles") */
 var EFFECT_VALUES={blend:{screen:"Lighter",multiply:"Darker"},does:{pose:"A pose from code",clip:"A clip"},bone:{head:"The head",body:"The body"},travel:{none:"None"},part:{repaint:"Repaint",flat:"Flat animation",hinged:"Hinged panel",agent:"A figure passing",particles:"Particles",guest:"Screen guest",video:"Living panel",layers:"Depth layers",flow:"Flow (code)",sound:"A sound on a region"},
   sprite:{birds:"Birds",tram:"Tram",ship:"Ship",carriage:"Carriage"},field:{clouds:"Clouds drifting",water:"Water flowing"},rise:{none:"Stands there",rise:"Rises from the tiles",fade:"Fades in"},subject:{curtain:"Curtain"},look:{night:"Night"},reveal:{brush:"Brush stroke"},edge:{right:"Right",left:"Left"},chalk:{off:"Off",fun:"For Fun",always:"Always"}};
@@ -115,7 +117,8 @@ function effectMerge(a,b){var o=JSON.parse(JSON.stringify(a||{}));Object.keys(b|
    reduced: a look that keeps playing, a progress bar or a still edge, takes its form of that level), fade / cut / hold -> reduced,
    still / off -> still; a look's form declared "still" is the still; a floor moves it right,
    never left. Returns {form, how: the cell (play, fade, cut, hold, still, off)} ----- */
-function effectGate(look,ctx){var k=EFFECT_KINDS[effectKindOf(look)],mk=look.motion||k.motion,m=ctx.motion||{},
+function effectGate(look,ctx){var kd=effectKindOf(look),k=EFFECT_KINDS[kd],mk=look.motion||k.motion,m=ctx.motion||{},gf=ctx.guard?effectGuardForm(kd,ctx.guard):null;
+  if(gf&&(!ctx.floor||EFFECT_FORMS.indexOf(gf)>EFFECT_FORMS.indexOf(ctx.floor)))ctx=Object.assign({},ctx,{floor:gf});var
     how=mk?motionOfFor(mk,m,ctx.reduced):"play",form=how==="play"?(m.reduce?"reduced":m.calm?"calm":"full"):how==="still"||how==="off"?"still":"reduced";
   if(ctx.floor&&EFFECT_FORMS.indexOf(ctx.floor)>EFFECT_FORMS.indexOf(form)){form=ctx.floor;if(how==="play")how=form==="still"?"still":form==="reduced"?(ctx.reduced==="cut"?"cut":"fade"):"play"}
   if(form!=="full"&&look[form]==="still")form="still";
@@ -133,7 +136,7 @@ function effectResolve(use,ctx){ctx=ctx||effectCtxNow();var look=use&&effectLook
   var out=JSON.parse(JSON.stringify(look));if(k.at)out[k.at]=v;else Object.assign(out,v);
   out.fx={form:g.form,how:g.how,cue:use.cue||look.cue,intensity:inten,placement:use.placement||null};return out}
 /* the page's context: the motion as resolved now (services/motion.js), Under Reduce Motion and its fade */
-function effectCtxNow(){return{motion:motionNow(),reduced:D.app.motion.reduced,fadeMs:function(){return motionMs("fade")}}}
+function effectCtxNow(){return{motion:motionNow(),reduced:D.app.motion.reduced,fadeMs:function(){return motionMs("fade")},guard:EFFECT_GUARD.steps}}
 
 /* ----- the build's checks (tools/effects_check.js runs them in Node; tests/test11v too): pure -----
    every look declares its Calm and Reduced forms, a still and a cost class of EFFECT_COSTS, and a cue of EFFECT_CUES; a wall's uses
@@ -228,6 +231,9 @@ D.effects={looks:[
   effectTap("tap_floating","Floating panels",{focus:"pulse",tag:"tag_comp_5",place:"below",actions:"act_comp_3",sheet:"none",on_wall:{focus:true,tag:true,actions:true},depth_cm:10}),
   effectTap("tap_tiles","Sheet with tiles",{focus:"ring",tag:"tag_comp_1",actions:"act_comp_5",sheet:"peek",ask:"sheet"}),
   effectTap("tap_card","Card only",{focus:"ring",tag:"none",actions:"none",sheet:"half"}),
+  /* round L2b: On tap's idle loops (world/on-tap-compose.js tcpIdle): every point at most 4 pt and 3 deg; Calm half; Reduce Motion still */
+  {id:"idle_bob",name:"Bob",kind:"idle",o:{style:"bob",amp_pt:4,tilt_deg:0,period_s:2.4},calm:{amp_pt:2},reduced:"still",still:"the panel at rest",cost:"light",cue:"view"},
+  {id:"idle_sway",name:"Sway",kind:"idle",o:{style:"sway",amp_pt:0,tilt_deg:3,period_s:3.2},calm:{tilt_deg:1.5},reduced:"still",still:"the panel at rest",cost:"light",cue:"view"},
   /* W's Wall Life: one look per kind of its template (01_data.js KINDS) and its two rows' own timings; Reduce Motion: a repeating row
      and a screen guest hide, a loop freezes, a reveal shows at once, a hinge snaps (08_wall_life.js) */
   {id:"wl_birds",name:"Birds over the roofs",kind:"wall life",o:{part:"particles",sprite:"birds",count:7,speed_cm_s:30,every_min_s:6,every_max_s:11},calm:"still",reduced:"still",still:"hidden (a repeating row always hides)",cost:"medium",cue:"view"},
@@ -295,7 +301,24 @@ D.effects={looks:[
   picks:{"point":"pt_glass","region":"rg_soft","marker effect":"mk_pin","on tap":"tap_immersive"}};
 /* App policy (App › 1.5): one showcase at a time, at most 3 loops in view (EffectDirector applies them at run time, P4); during a tour
    on the wall the rest of the wall dimmed (the told place in the spotlight, its loops alone playing) or as is (round P9.1, call 110 a) */
-D.app.effectPolicy={showcase:1,loops:3,tour:"dim"};
+D.app.effectPolicy={showcase:1,loops:3,tour:"dim",guard:{budget_ms:33,over_s:2,back_s:10}};
+/* ----- the frame guard (round L2b; Unity EffectDirector, M3): the effects' live budget. While the frame time stays over budget_ms for
+   over_s, the loops in view drop one form (Full -> Calm -> still), lowest priority first (EFFECT_GUARD_ORDER: Wall Life, then the markers'
+   effects, then an opened panel's idle); after back_s under budget they all come back. Pure rule + one state; the Lab feeds it the
+   console's fake frame time only (ds_frameguard: the Lab's own frame time is not the phone's); the Thursday device sessions set the real
+   values. App › 1.2.5 › Frame guard ----- */
+var EFFECT_GUARD_ORDER=["wall life","marker effect","idle"];
+var EFFECT_GUARD={steps:0,over:0,under:0};
+// One tick of the rule: st (steps, over, under: seconds), frameMs this frame's time, dt seconds since the last, cfg the policy's guard
+function frameGuardStep(st,frameMs,dt,cfg){var n=EFFECT_GUARD_ORDER.length*2,o={steps:st.steps,over:st.over,under:st.under};
+  if(frameMs>cfg.budget_ms){o.under=0;o.over+=dt;if(o.over>=cfg.over_s&&o.steps<n){o.steps++;o.over=0}}
+  else{o.over=0;o.under+=dt;if(o.under>=cfg.back_s){o.steps=0;o.under=0}}return o}
+// The floor the guard puts on a kind of loop after steps drops (null: none), round-robin from the lowest priority
+function effectGuardForm(kind,steps){var r=EFFECT_GUARD_ORDER.indexOf(kind),n=EFFECT_GUARD_ORDER.length;if(r<0||!steps)return null;var d=Math.floor(steps/n)+(r<steps%n?1:0);return d>=2?"still":d===1?"calm":null}
+// The Lab's ticker: runs only while the console fakes a frame time (LAB.frameMs); a change of steps redraws what loops
+function effectGuardTick(){var last=performance.now();(function t(){if(LAB.frameMs==null){EFFECT_GUARD={steps:0,over:0,under:0};emit("effects.guard",0);return}
+  var now=performance.now(),k=EFFECT_GUARD.steps;EFFECT_GUARD=frameGuardStep(EFFECT_GUARD,LAB.frameMs,(now-last)/1000,D.app.effectPolicy.guard);last=now;
+  if(EFFECT_GUARD.steps!==k)emit("effects.guard",EFFECT_GUARD.steps);requestAnimationFrame(t)})()}
 /* the wall's own Media here on the wall (Places › The wall › On the wall, 3.1): W's two rows (each place's own: world/places.js); the
    wall's budget in cost points (3.1): every use on the wall counts, effectWallUses; a scene its own alone */
 D.wall.onWall=[{id:"ow1",name:"Birds over the roofs",look:"wl_birds",intensity:"normal",placement:{anchor:"the roofs"},cue:"view"},

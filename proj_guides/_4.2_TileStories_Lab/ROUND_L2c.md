@@ -19,12 +19,13 @@ Build (in order; mark each item's Unity path):
 8. **(e) `_4.12` refresh** + one bulk OK page (a row per decided item, PT-PT, prints).
 9. **(o) `render_index.py`** checks that every row's data key exists in `D` (a missing key = a named error).
 10. **Playful weight check (from Unity M2.0c):** measure the Fredoka "l" stem in px on the `ds_approve` sheet at 28/56/112 px (ink across a row). Unity measures 4.17 / 8.27 / 16.55 px. Report both; > 5 % heavier in the Lab = gamma blending, say so.
+11. **test13d (from L2b):** the wake works now; still red: a 5th door (`route:theme:architecture`) vs the test's 4, [continue], [ambient] (the offer never comes since L2), [marks] (needs ambient). Fix the cause or the stale expectation; say which.
 Contrast: every look change passes test15k [contrast], sunlit wall included.
 TEST PLAN:
 - Baseline: none.
 - Tier Feature: the test files of the items touched + test15k, test10x, test10y, test13d, `runtest8.ps1 -tabs app`; console scenes for each new flow.
 - Heavy lock for every run. ≤ 20 min first runs (reruns of reds reported apart).
-Stop when: 1-10 built, rows in the index, feature tests green. Budget stop: 1-5, hand off the rest.
+Stop when: 1-11 built, rows in the index, feature tests green. Budget stop: 1-5, hand off the rest.
 Docs: `PROTOTYPE_STRUCTURE.md` rows, module headers (≤ 15-word line 1), `EditorIndex.json` rows (`render_index.py --check`).
 Out: Unity; publishing; paid calls. Git: none.
 WORKER MODEL: Opus + high. SUBAGENTS: at most one, for mechanical item-list migrations (Sonnet + medium).
