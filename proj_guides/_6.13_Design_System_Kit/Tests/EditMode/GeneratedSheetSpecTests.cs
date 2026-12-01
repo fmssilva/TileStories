@@ -79,6 +79,23 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void TheSunState_NotAKnob_LaidAfterTheKnobs_PlayfulsOwnBrightOverThePremiumOne()
+        {
+            CollectionAssert.AreEqual(LabThemeExpected.States, ThemeTable.StateOrder, "the Lab's THEME_STATES");
+            CollectionAssert.IsEmpty(ThemeTable.KnobOrder.Intersect(ThemeTable.StateOrder), "a state has no cell and no scope slot");
+            var sel = Rules().Select(r => r.Selector).ToList();
+            const string root = ".ts-app.ts-theme-default";
+            foreach (var s in new[] { ".ts-sun-bright.ts-style-playful" })
+                Assert.Contains(root + s, sel);
+            Assert.IsFalse(sel.Contains(root + ".ts-sun-normal"), "Normal lays nothing: an empty rule is not written");
+            Assert.Greater(sel.IndexOf(root + ".ts-sun-bright"), sel.IndexOf(root + ".ts-wobble-doodle"), "after the last knob");
+            Assert.Greater(sel.IndexOf(root + ".ts-sun-bright.ts-style-playful"), sel.IndexOf(root + ".ts-sun-bright"), "the style's own after the shared one");
+            Assert.Less(sel.IndexOf(root + ".ts-sun-bright.ts-style-playful"), sel.IndexOf(root + ".ts-text-s"), "before the text steps");
+            var glass = Rules().First(r => r.Selector == root + ".ts-sun-bright.ts-style-playful.ts-mode-light").Declarations.First(d => d.Name == "--ts-app-glass");
+            Assert.AreEqual("rgba(255, 248, 236, 0.99)", glass.Uss);
+        }
+
+        [Test]
         public void TheRootClasses_TheModeEachKnobTheResolvedMotionTheStep_AndCutWhenAsked()
         {
             var t = LabThemeFixture.Table();
@@ -86,8 +103,9 @@ namespace TileStories.Editor.Tests
             var c = GeneratedSheetSpec.RootClasses(t, "dark", picks, MotionLevel.Reduced, "phone", false);
             Assert.AreEqual("ts-app ts-theme-default ts-mode-dark ts-style-playful ts-accent-cobalt ts-roundness-round ts-density-comfortable " +
                 "ts-glass-solid ts-motion-reduced ts-edges-clear ts-cards-medium ts-shadows-standard ts-focus-accent " +
-                "ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-sketchy ts-text-m", string.Join(" ", c),
-                "the motion's class is the resolved level, not the pick (follow); Phone is M");
+                "ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-sketchy ts-sun-normal ts-text-m", string.Join(" ", c),
+                "the motion's class is the resolved level, not the pick (follow); Phone is M; the light state is Normal unless told");
+            StringAssert.Contains(" ts-sun-bright ts-text-l", " " + string.Join(" ", GeneratedSheetSpec.RootClasses(t, "dark", picks, MotionLevel.Reduced, "l", false, "bright")), "Bright light: one class, before the step");
             Assert.AreEqual("ts-reduce-cut", GeneratedSheetSpec.RootClasses(t, "dark", picks, MotionLevel.Reduced, "l", true).Last());
             foreach (var k in ThemeTable.KnobOrder.Where(k => k != "motion"))
                 Assert.IsNotNull(t.Option(k, picks[k]), "each knob's class names an option of the table: " + k);

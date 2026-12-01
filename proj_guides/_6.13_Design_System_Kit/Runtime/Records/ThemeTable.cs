@@ -107,6 +107,8 @@ namespace TileStories.Services
     {
         public readonly string Knob;
         public readonly string Option;
+        // a style's own set of an option ("" for the option's own): the Lab's sun "bright" for Playful; the sheet writes it under .ts-style-<s>
+        public readonly string Style;
         public readonly TokenState State;
         public readonly TokenSet Shared = new TokenSet();
         public readonly List<ThemeModeSet> Modes = new List<ThemeModeSet>();
@@ -114,10 +116,11 @@ namespace TileStories.Services
         public readonly Dictionary<string, string> Own = new Dictionary<string, string>();
         public ThemeTypeDef Type;
 
-        public KnobOptionDef(string knob, string option, TokenState state = TokenState.Unity)
+        public KnobOptionDef(string knob, string option, TokenState state = TokenState.Unity, string style = "")
         {
             Knob = knob ?? "";
             Option = option ?? "";
+            Style = style ?? "";
             State = state;
         }
 
@@ -141,6 +144,10 @@ namespace TileStories.Services
         public static readonly string[] KnobOrder =
             { "style", "accent", "roundness", "density", "glass", "motion", "edges", "cards", "shadows", "focus", "depth", "voice", "motif", "buttons", "wobble" };
 
+        // The light states: not knobs (no cell, no scope slot), set on the root from what the camera sees (round L1c: "sun", class
+        // ts-sun-normal or ts-sun-bright, from BrightLightRule); laid after the knobs: the Lab's THEME_STATES
+        public static readonly string[] StateOrder = { "sun" };
+
         public readonly string Key;
         public readonly string DefaultMode;
         public readonly TokenSet Shared = new TokenSet();
@@ -162,9 +169,9 @@ namespace TileStories.Services
             return m.Tokens;
         }
 
-        public KnobOptionDef AddOption(string knob, string option, string flags = "")
+        public KnobOptionDef AddOption(string knob, string option, string flags = "", string style = "")
         {
-            var o = new KnobOptionDef(knob, option, (flags ?? "").Contains("a") ? TokenState.Approved : TokenState.Unity);
+            var o = new KnobOptionDef(knob, option, (flags ?? "").Contains("a") ? TokenState.Approved : TokenState.Unity, style);
             Knobs.Add(o);
             return o;
         }
@@ -174,7 +181,7 @@ namespace TileStories.Services
         // One knob's options, in the table's order
         public IReadOnlyList<KnobOptionDef> Options(string knob) => Knobs.Where(o => o.Knob == knob).ToList();
 
-        public KnobOptionDef Option(string knob, string option) => Knobs.FirstOrDefault(o => o.Knob == knob && o.Option == option);
+        public KnobOptionDef Option(string knob, string option) => Knobs.FirstOrDefault(o => o.Knob == knob && o.Option == option && o.Style == "");
 
         // The style options (the scope's Style dimension) and the modes (its Mode dimension), each read from here, never copied
         public IReadOnlyList<string> Styles => Options("style").Select(o => o.Option).ToList();

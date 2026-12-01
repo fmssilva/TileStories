@@ -72,9 +72,10 @@ namespace TileStories.Services
     // declaration clears what was remembered.
     public sealed class ScopeDeclarations
     {
-        // The theme's nine design knobs, the slots a style's look sets (the Lab's SCOPE_KNOB_SLOTS; app and wall theme fields)
+        // The theme's 14 design knobs, the slots a style's look sets (the Lab's SCOPE_KNOB_SLOTS; app and wall theme fields)
         public static readonly string[] KnobSlots =
-            { "accent", "roundness", "density", "glass", "motion", "edges", "cards", "shadows", "focus" };
+            { "accent", "roundness", "density", "glass", "motion", "edges", "cards", "shadows", "focus",
+              "depth", "voice", "motif", "buttons", "wobble" };
 
         private readonly List<ScopeField> fields = new List<ScopeField>();
         private readonly Dictionary<string, ScopeField> remembered = new Dictionary<string, ScopeField>();

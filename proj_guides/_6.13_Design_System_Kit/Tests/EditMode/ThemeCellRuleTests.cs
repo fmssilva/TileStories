@@ -65,7 +65,7 @@ namespace TileStories.Editor.Tests
         {
             var knobs = ThemeCellRule.KnobsOf(LabThemeFixture.Table());
             CollectionAssert.AreEqual(ThemeTable.KnobOrder.Skip(1), knobs.Select(k => k.Key), "the fourteen slots (the Lab's SCOPE_KNOB_SLOTS)");
-            CollectionAssert.AreEqual(ScopeDeclarations.KnobSlots, knobs.Select(k => k.Key).Take(ScopeDeclarations.KnobSlots.Length), "the M2 kit's nine scope slots come first; its list awaits the five L1b knobs");
+            CollectionAssert.AreEqual(ScopeDeclarations.KnobSlots, knobs.Select(k => k.Key), "the table's knobs are exactly the M2 kit's scope slots");
             var accent = knobs.First(k => k.Key == "accent");
             CollectionAssert.AreEqual(new[] { "heritage", "azulejo", "terracotta", "garden", "cobalt" }, accent.Options);
             Assert.AreEqual(("heritage", "cobalt"), (accent.OwnByStyle["premium"], accent.OwnByStyle["playful"]));

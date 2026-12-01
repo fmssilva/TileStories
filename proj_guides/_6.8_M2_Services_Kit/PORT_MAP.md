@@ -171,7 +171,7 @@ and `EffectUseFacts` are their inputs). Services records: 4 (`ScopeCell`, `Shown
 | test10r [tokens] the Reduced option, the cut set, the fade token | **not ported**: the theme's tokens |
 | test10r [tokens] profileResolve carries the motion; motionEase | `ServicesProfileRuleTests.Order_ReduceMotion_*` (Calm with the phone asking), `ServicesMotionRuleTests.Ease_*` |
 | test11k [declare] ×4 (kind, own dims, star, undeclared) | `ServicesScopeDeclarationTests.Declare_*` |
-| test11k [declare] the shipped declarations | partly: `Declare_TheNineKnobSlots` (the Lab's paths: §1) |
+| test11k [declare] the shipped declarations | partly: `Declare_TheFourteenKnobSlots` (the Lab's paths: §1) |
 | test11k [declare] an unknown kind | **moot**: `ScopeKind` is an enum |
 | test11k [key] ×5 | `Key_*` |
 | test11k [read] ×6 | `ServicesProfileValuesTests.Read_*` |

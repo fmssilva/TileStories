@@ -12,7 +12,7 @@ Lab paths: under `proj_guides/_4.2_TileStories_Lab/lab_src/src/`. C# paths: unde
 | `editor/world-rows.js` `wrTapList` | 3 (the add, the over-cap warning, the unknown warning) | the drawing and the clicks: `ItemListField` | |
 | `services/motion.js` | 0 new (M2 kit's `MotionRule`, reused) | | |
 | Lab keyframes (enter and exit) | 7 as 4 presets (`tapRise`, `onbin`, `gdin`, `fdlPop`, `tapPop`, `tapFade`, `ts-fade-out`'s fade) | the other ~24 local ones: L1 round | ~31 |
-| Lab checks | test10g's per-cell check (6 looks, 348 names), applyTokens' sheet (55 rules), test15j [row] and [enter] kernels | test10g's ThemeAsset / `Theme.default.uss` comparison: Unity's own `ThemeUssStaleTests` | |
+| Lab checks | test10g's per-cell check (6 looks, 355 names), applyTokens' sheet (61 rules), test15j [row] and [enter] kernels | test10g's ThemeAsset / `Theme.default.uss` comparison: Unity's own `ThemeUssStaleTests` | |
 
 Rule types: 7 (`ActionRegistry`, `ItemListRule`, `ThemeCellRule`, `ThemeTableRule`, `GeneratedSheetSpec`, `EnterExitPresetRule`, and `LiteralGuardSpec` in the tests). Records: 4 files, 25 types (+ `ResolvedTheme`, `SheetRule`, `SheetDeclaration` beside their rules).
 
@@ -86,7 +86,7 @@ No Lab source. It comes from `_6.0` §1 (`UiKitGuardTests`), M2 step 0 #8 (the r
 
 | Lab check | Kit test |
 |---|---|
-| test10g: every token per cell (the Lab against Unity's sheet) | `ThemeTableRuleTests.EveryLook_EveryNameAndValue_AsTheLabResolvesIt` (6 looks × 348 names, from the Lab's own `themeResolve`); the Unity side is `ThemeUssStaleTests` + the parity test the builder adds |
+| test10g: every token per cell (the Lab against Unity's sheet) | `ThemeTableRuleTests.EveryLook_EveryNameAndValue_AsTheLabResolvesIt` (6 looks × 355 names, from the Lab's own `themeResolve`); the Unity side is `ThemeUssStaleTests` + the parity test the builder adds |
 | applyTokens' text (no Node check) | `GeneratedSheetSpecTests.TheSheet_TheLabsRules_InItsOrder_WithItsDeclarations` (55 rules) |
 | test15j [row]: Story · Guide · Save · Media; a 6th warns, 5 shown; a new action picked from the registry plays | `ItemListRuleTests.*` (here) and M3's `WallOnTapRuleTests` |
 | test15j [enter]: the float rises, the buttons pop one after another; Calm; Reduce Motion a fade | `EnterExitPresetRuleTests.*` |

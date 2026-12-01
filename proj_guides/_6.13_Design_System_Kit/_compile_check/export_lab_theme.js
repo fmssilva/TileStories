@@ -43,7 +43,7 @@ T.modes.forEach(m => { L.push('            var m_' + m.key + ' = t.AddMode(' + q
 L.push('            t.Type = new ThemeTypeDef(' + [T.type.displayFont, T.type.displayWeight, T.type.bodyFont, T.type.bodyMediumFont, T.type.bodyBoldFont].map(x => typeof x === 'number' ? x : q(x)).join(', ') + ');');
 T.knobs.forEach((o, i) => {
   const v = 'o' + i;
-  L.push('            var ' + v + ' = t.AddOption(' + q(o.knob) + ', ' + q(o.option) + ', ' + q(flags(o)) + ');');
+  L.push('            var ' + v + ' = t.AddOption(' + q(o.knob) + ', ' + q(o.option) + ', ' + q(flags(o)) + (o.style ? ', ' + q(o.style) : '') + ');');
   L.push(...set(v + '.Shared', o.shared, '            '));
   (o.modes || []).forEach(m => { const s = set(v + '.ModeSet(' + q(m.key) + ')', m.tokens, '            '); if (s.length) L.push(...s); else L.push('            ' + v + '.ModeSet(' + q(m.key) + ');'); });
   if (o.cut) { L.push('            ' + v + '.Cut = new TokenSet();'); L.push(...set(v + '.Cut', o.cut, '            ')); }
@@ -91,6 +91,8 @@ while ((m = re.exec(sheet.textContent))) {
 E.push('        };', '');
 const cut = ctx.themeOption('motion', 'reduced').cut.durations.map(t => t.name + ':' + t.value);
 E.push('        // the motion knob\'s Reduced option\'s cut set (services/motion.js writes it under .ts-motion-reduced when Under Reduce Motion = Cuts)');
+E.push('        // the light states (the Lab THEME_STATES): the sheet lays each after the knobs, a root carries one class per state');
+E.push('        public static readonly string[] States = { ' + ctx.THEME_STATES.map(q).join(', ') + ' };');
 E.push('        public static readonly string[] CutSet = { ' + cut.map(q).join(', ') + ' };');
 E.push('    }', '}', '');
 fs.writeFileSync(path.join(KIT, 'Tests/EditMode/LabThemeExpected.cs'), E.join('\n'));

@@ -39,8 +39,8 @@ namespace TileStories.Services
     // rules (its value forms, notes and font urls are its own); ThemeController sets RootClasses on every app root. In order:
     //   1. each mode: .ts-app.ts-theme-<key>.ts-mode-<m> {the shared values}, then the same selector {the mode's values};
     //   2. .ts-app.ts-theme-<key> {the card-level metrics}, then its font rule (the type's keys);
-    //   3. each knob in ThemeTable.KnobOrder, each option: .ts-<knob>-<option> {its shared values}, .ts-<knob>-<option>.ts-mode-<m>
-    //      {its mode's}, and its font rule when it lays a face (Playful's Fredoka);
+    //   3. each knob in ThemeTable.KnobOrder, then each light state (StateOrder: sun), each option: .ts-<knob>-<option> {its shared values}, .ts-<knob>-<option>.ts-mode-<m>
+    //      {its mode's}, and its font rule when it lays a face (Playful's Fredoka); an option of one style adds .ts-style-<s>;
     //   4. the cut set: .ts-motion-reduced.ts-reduce-cut {every duration 0 s} (Unity: always written, the root carries ts-reduce-cut
     //      when Under Reduce Motion is Cuts; the Lab writes it only then);
     //   5. each text step: .ts-text-<t> {--ts-text-step}, and when the step is not 1 every --ts-size-* of the shared values times it,
@@ -93,10 +93,10 @@ namespace TileStories.Services
             }
             Add(Tokens(root, table.Card));
             Add(Font(root, table.Type, fontKnown));
-            foreach (var k in ThemeTable.KnobOrder)
+            foreach (var k in ThemeTable.KnobOrder.Concat(ThemeTable.StateOrder))
                 foreach (var o in table.Options(k))
                 {
-                    string s = root + ".ts-" + k + "-" + o.Option;
+                    string s = root + ".ts-" + k + "-" + o.Option + (o.Style != "" ? ".ts-style-" + o.Style : "");
                     Add(Tokens(s, o.Shared));
                     foreach (var m in o.Modes) Add(Tokens(s + ".ts-mode-" + m.Key, m.Tokens));
                     if (o.Type != null) Add(Font(s, o.Type, fontKnown));
@@ -119,10 +119,10 @@ namespace TileStories.Services
         }
 
         // The classes one app root carries (the Lab's themeClasses; ThemeController.Apply): the app, the theme, the mode, one per
-        // knob (the motion's is the resolved level, never the pick alone), the text step, and ts-reduce-cut when Under Reduce Motion
+        // knob (the motion's is the resolved level, never the pick alone), the light state (sun: normal or bright), the text step, and ts-reduce-cut when Under Reduce Motion
         // is Cuts. A mode, knob or step change swaps one class; nothing is rebuilt.
         public static List<string> RootClasses(ThemeTable table, string mode, IReadOnlyDictionary<string, string> picks, MotionLevel motion,
-            string text, bool reduceCut)
+            string text, bool reduceCut, string sun = "normal")
         {
             var c = new List<string> { "ts-app", "ts-theme-" + table.Key, "ts-mode-" + mode };
             foreach (var k in ThemeTable.KnobOrder)
@@ -130,6 +130,7 @@ namespace TileStories.Services
                 string v = k == "motion" ? LevelName(motion) : picks != null && picks.TryGetValue(k, out var p) ? p : "";
                 c.Add("ts-" + k + "-" + v);
             }
+            foreach (var s in ThemeTable.StateOrder) c.Add("ts-" + s + "-" + (sun == "bright" ? "bright" : "normal"));
             c.Add("ts-text-" + TextStepRule.TextOf(text));
             if (reduceCut) c.Add(ReduceCutClass);
             return c;

@@ -11,7 +11,7 @@ M = [
     ('S2 a star never matches', R + 'Scope/ScopeField.cs', 'if (a[i] != "*" && a[i] != b[i]) return false;', 'if (a[i] != b[i]) return false;'),
     ('S3 a template wins over the full path', R + 'Scope/ScopeField.cs', 'fields.FirstOrDefault(f => f.Path == path) ?? fields.FirstOrDefault(f => Matches(f.Path, path))', 'fields.FirstOrDefault(f => Matches(f.Path, path))'),
     ('S4 a new declaration not seen', R + 'Scope/ScopeField.cs', 'fields.Add(field);\n            remembered.Clear();', 'fields.Add(field);'),
-    ('S5 eight knob slots', R + 'Scope/ScopeField.cs', '"shadows", "focus" };', '"shadows" };'),
+    ('S5 thirteen knob slots', R + 'Scope/ScopeField.cs', '"buttons", "wobble" };', '"buttons" };'),
     ('S6 a word key names its dimensions', R + 'Scope/ProfileValues.cs', 'parts.Add(field.IsWord ? v : Name(d) + ":" + v);', 'parts.Add(Name(d) + ":" + v);'),
     ('S7 a key with an empty option', R + 'Scope/ProfileValues.cs', 'if (string.IsNullOrEmpty(v)) return null;\n                parts', 'if (v == null) return null;\n                parts'),
     ('S8 a key read back with its colon', R + 'Scope/ProfileValues.cs', 'result = result.With(d, parts[i].Substring(colon + 1));', 'result = result.With(d, parts[i].Substring(colon));'),

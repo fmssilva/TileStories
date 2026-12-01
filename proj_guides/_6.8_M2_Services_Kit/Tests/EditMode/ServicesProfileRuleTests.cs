@@ -75,7 +75,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(string.Join(";", py.Picks.Select(p => p.Key + "=" + p.Value)), string.Join(";", pyx.Picks.Select(p => p.Key + "=" + p.Value)));
             Assert.AreEqual("sharp", R(LabScopeFixture.Profile(style: "playful"), playfulRoundness: "sharp").Picks["roundness"], "a Playful cell written Sharp shows Sharp (call 33 h)");
             Assert.AreEqual("playful", py.Picks["style"]);
-            Assert.AreEqual(9 + 1, py.Picks.Count, "the nine knobs and the style");
+            Assert.AreEqual(14 + 1, py.Picks.Count, "the 14 knobs and the style");
         }
 
         [Test]

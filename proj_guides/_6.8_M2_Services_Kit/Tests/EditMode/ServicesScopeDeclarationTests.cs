@@ -56,9 +56,9 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void Declare_TheNineKnobSlots()
+        public void Declare_TheFourteenKnobSlots()
         {
-            Assert.AreEqual("accent,roundness,density,glass,motion,edges,cards,shadows,focus", string.Join(",", ScopeDeclarations.KnobSlots));
+            Assert.AreEqual("accent,roundness,density,glass,motion,edges,cards,shadows,focus,depth,voice,motif,buttons,wobble", string.Join(",", ScopeDeclarations.KnobSlots));
         }
 
         [Test]

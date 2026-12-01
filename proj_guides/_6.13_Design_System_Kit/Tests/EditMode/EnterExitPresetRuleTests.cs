@@ -151,8 +151,8 @@ namespace TileStories.Editor.Tests
         {
             var left = PlanOf("side", 0, "follow", 2);
             var right = PlanOf("side", 1, "follow", 2);
-            Assert.AreEqual((-32d, -2.1, 0.36, "ts-enter-side"), (left.FromTranslateX, left.FromRotateDeg, left.DurationS, left.StartClass));
-            Assert.AreEqual((32d, 2.1, "ts-enter-side-r", "ts-enter-side-r--in"), (right.FromTranslateX, right.FromRotateDeg, right.StartClass, right.EndClass));
+            Assert.AreEqual((-32d, -0.8, 0.36, "ts-enter-side"), (left.FromTranslateX, left.FromRotateDeg, left.DurationS, left.StartClass));
+            Assert.AreEqual((32d, 0.8, "ts-enter-side-r", "ts-enter-side-r--in"), (right.FromTranslateX, right.FromRotateDeg, right.StartClass, right.EndClass));
             Assert.AreEqual(0d, PlanOf("side", 1).FromRotateDeg, "Premium's tilt is 0");
         }
 
