@@ -3,7 +3,7 @@
 The big tasks across rounds. Re-read at session start and after a compaction. Tick only when done and verified. The diary records what happened; this file what is still to do.
 
 ## Now
-- [ ] **M2 validation:** Lab at 100 %, page published (https://claude.ai/artifact/FSkrZmERaSSzvUBPEcYjE6). Waiting for the developer's OK and answers 2-6. Then: mark EditorIndex rows decided (1.2 action bar look, 1.3 Downloads and Sound of the place, 1.3 Games order, 1.4 UI sounds, Cues and mix, 1.5 packs and Wi-Fi, 4.1 Sound, 5.5 offered before the visit, 8.1 alt text and captions); the M2 builder brief on the new rules.
+- [x] **M2 validation:** developer 2026-12-01: answers 2-6 = the recommendations; added a Vibration toggle. Index rows marked decided in L2b. Decision sheets page lost: replaced by one decision page with prints per block (M2 FSkrZmERaSSzvUBPEcYjE6, M2.0 Kg2CsXTb97kVx25obkx9Tt, On tap LSQ6XtYYSf7xeyv6tqkW8q).
 - [x] **Plan audit `_6.12`** applied: `_6.0` rewritten (M2.0-M15, whole app, wow first), `DOMAINS.md` milestones.
 - [ ] **Next Lab round (L1, before M2.0):** apply `G_index_changes.md` to `EditorIndex.json` + `tree.js`; `_6.0` §5 L1 list; then the M2.0 briefing page (design system, prints × 4 looks) for the developer.
 - [x] **M2.0 page** https://claude.ai/artifact/Kg2CsXTb97kVx25obkx9Tt: developer OK 2026-12-01 ("the overall design system looks good"); questions 2-4 take the recommendations.

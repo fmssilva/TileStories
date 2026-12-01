@@ -45,6 +45,21 @@ Decided (the developer: "recommended as defaults, but every GOOD option availabl
    - Premium-light discs get a 1.5 pt ink rim;
    - the contrast walk covers every recipe on the sunlit wall.
    The hinge angle and the line widths are code declarations (passive rows).
+Also in this round (Architect, 2026-12-01):
+- **M2 validation answers 2-6, now decided:** the recommendations stand.
+  - Mark these `EditorIndex.json` rows decided: 1.2 action bar look; 1.3 Downloads and Sound of the place; 1.3 Games order; 1.4 UI sounds, Cues and mix; 1.5 packs and Wi-Fi; 4.1 Sound; 5.5 offered before the visit; 8.1 alt text and captions.
+  - New: a **Vibration** On/Off in Settings › Sound and motion. "Sounds" mutes cues, scenes and the place's sound, but never the guide or the haptics. Vibration mutes the haptics.
+- **Idle motion goes through the effects system.** Never a loop of its own: Bob and Sway are effect looks in `core/effects.js` (kind idle, cost light, Calm = half amplitude, Reduced and Still = still), counted in `D.app.effectPolicy`'s "at most 3 loops in view".
+  - **Easy to tap while moving:** the hit area stays at the rest position, grown by the amplitude.
+  - The visual moves ≤ 4 pt and ≤ 3°.
+  - The motion pauses while a finger is down, and for 1 s after.
+  - Test it in test15m: a tap at the rest centre, at every phase, opens the right action.
+- **Frame guard** (the effects' live budget; the rule + its 1.2.5 rows; Unity `EffectDirector` in M3):
+  - when the frame time stays over its budget (33 ms) for 2 s, loops drop one form (Full → Calm → still), lowest priority first;
+  - they come back after 10 s under budget;
+  - a Lab console slider fakes the frame time (`ds_frameguard`).
+  - The Thursday device sessions set the real values.
+
 Build:
 1. Registries + resolver (`world/on-tap-compose.js`): Defs, recipes, needs, fallback, warnings. The existing On-tap placement solver (free side, ≤ 60 cm, clear of region and model) works on the resolved plan's footprint.
 2. Each part drawn on the kit (`shapes.js` RoughFrame for the Playful bodies, the motif clip, motion presets).
