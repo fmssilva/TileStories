@@ -865,3 +865,7 @@ analysis and the target tree: `_4.1.1_World_Design_Research.md` section 4.9. One
 The search overlay's words are hard-coded English (`SearchOverlayView`: "Search", "Filters", "Show filters", "Filters (n)"). Give them
 keys and a field per language on their parts (the search box, the Filters button), the rule in `_3.3` "Texts, demo content, the demo
 card and terms". Same check for Results, Minimap, Onboarding and the other `UI/Screen` parts.
+
+One spot rule for things tied to a place on the wall: the tour balloon (`world/world-tour.js` wtHomeSolve) and On tap's float
+(`world/on-tap.js` tapSpotSolve) each solve "beside the place, clear of markers, inside the band" with their own candidates and costs.
+Merge into one WallSpotRule (Unity: one plain C# rule) once both are approved.

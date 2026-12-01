@@ -15,12 +15,12 @@
 //          CC BY-SA photos' records, each named), and with them taken out (a copy) it passes; the copies that prove a rule start from
 //          that clean copy, so each fails for its own reason only.
 // [still]  a moving record (the model) without a still fails the published build and shows on the Ready line.
-// [ontap]  On tap on the Ribeira Palace (8 buttons): the row wraps, Story, Tour, Ask and Save on top, the four media buttons below, every
-//          button inside the phone and 44 px or more, no sideways scroll; a place with fewer buttons keeps one row.
+// [ontap]  On tap on the Ribeira Palace (round M2): one row of 4 (Story, Guide, Save, Media), never wrapping, every button inside the
+//          phone and 44 px or more, no sideways scroll; Media's chooser (its 4 media) the same.
 // [focus]  a real click on a picture on Places › 3.3.7 › the Gallery's foldout (its pictures, since P6.5) sets its focus point (the record's); One at a time crops the picture with
 //          that point in view (the portrait print in a landscape frame: the point's place in the frame measured).
 // MUTATE=1 (or a list: records, label, ready, still, ontap, focus, spot): a block names a file; the label pass never runs; the check
-//   ignores the review state; the check ignores the still; the rows never wrap; the crop ignores the focus point; the model's label is
+//   ignores the review state; the check ignores the still; the media flattened into the row; the crop ignores the focus point; the model's label is
 //   centred over its top again. Each turns its section red.
 const { chromium, labUrl } = require('./pw');
 const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
@@ -71,7 +71,7 @@ const LAB = path.join(__dirname, '..');
   if (MUT.includes('label')) { await R('mediaLabelPass=function(){};""'); console.log('MUTATION: the label pass never runs') }
   if (MUT.includes('ready')) { await R('var _mp=mediaProblems;mediaProblems=function(r){return _mp(r).filter(function(x){return x.what!=="approval"})};""'); console.log('MUTATION: the check ignores the review state') }
   if (MUT.includes('still')) { await R('var _ms=mediaProblems;mediaProblems=function(r){return _ms(r).filter(function(x){return x.what!=="still"})};""'); console.log('MUTATION: the check ignores the still') }
-  if (MUT.includes('ontap')) { await R('tapRowsFit=function(){};""'); console.log('MUTATION: the rows never wrap') }
+  if (MUT.includes('ontap')) { await R('tapButtons=function(p){return tapItems(D.app.onTap.buttons.filter(function(x){return x.action!==\"media\"}).concat(D.app.onTap.media),p)};""'); console.log('MUTATION: the media flattened into the row') }
   if (MUT.includes('focus')) { await R('mediaFocus=function(){return"50% 50%"};""'); console.log('MUTATION: the crop ignores the focus point') }
   await R('P.gdVisitor&&(P.gdVisitor.prefs.tips="off");if(typeof gdStop==="function")gdStop("test");D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;LAB.previewBar=false;D.guide.mascot=false;ui.device="phone_p";""');
   const look = async (style, mode) => { await R(`setProfile("style","${style}","test");setProfile("mode","${mode}","test");renderAll(false);""`); await W(500) };
@@ -155,15 +155,15 @@ const LAB = path.join(__dirname, '..');
   ok('[ready] 5.5\'s pack meter sums each tier\'s records (Essential, Full, Showcase), its bars in proportion', packs[1].length === 3 && sum(packs[0]) > 0 && packs[1].every(x => Math.abs(x[1] - Math.round(packs[0][x[0]].size / sum(packs[0]) * 100)) <= 1) && packs[0].showcase.n === 2, packs);
 
   // ---------- [ontap] ----------
-  await R('ui.tab="card";renderEditor();goScreen("main",{stop:"closed"});if(LAB.wall!=="lisbon")setWall("lisbon");sheetTo("closed");ui.camZoom=1;ui.camX=0.5;ui.camY=0.5;renderPhone(false);tapOpen("ribeira_palace");""'); await W(900);
-  const rows = await J('(function(){var P=ph.getBoundingClientRect(),c=ph.querySelector(".tapc button[data-tapact=\\"card\\"]").parentElement;return{wrap:c.classList.contains("tap-wrap"),sw:c.scrollWidth,cw:c.clientWidth,b:[].map.call(c.querySelectorAll("[data-tapact]"),function(b){var r=b.getBoundingClientRect(),i=b.querySelector(".ts-ibtn__icon,.ts-ibtn__disc")||b;var ri=b.getBoundingClientRect();return[b.dataset.tapact,Math.round(r.top),Math.round(r.width),Math.round(r.height),r.left>=P.left&&r.right<=P.right&&r.top>=P.top&&r.bottom<=P.bottom]})}})()');
-  const top = rows.b.filter(x => ['card', 'tour', 'ask', 'save'].includes(x[0])), med = rows.b.filter(x => !['card', 'tour', 'ask', 'save'].includes(x[0]));
-  ok('[ontap] 8 buttons: the row wraps, Story, Tour, Ask and Save on top, the media buttons below, every button inside the phone and 44 px or more, no sideways scroll',
-    rows.b.length === 8 && rows.wrap && top.length === 4 && med.length === 4 && top.every(x => x[1] === top[0][1]) && med.every(x => x[1] === med[0][1]) && med[0][1] > top[0][1] + 30 && rows.b.every(x => x[4] && x[2] >= 44 && x[3] >= 44) && rows.sw <= rows.cw + 1, rows);
-  await R('tapClose();D.app.onTap.then_now="off";D.app.onTap.gallery="off";D.app.onTap.model_screen="off";tapOpen("ribeira_palace");""'); await W(700);
-  const one = await J('(function(){var c=ph.querySelector(".tapc button[data-tapact=\\"card\\"]").parentElement;return[c.classList.contains("tap-wrap"),c.querySelectorAll("[data-tapact]").length,c.scrollWidth<=c.clientWidth+1]})()');
-  await R('tapClose();D.app.onTap.then_now="auto";D.app.onTap.gallery="auto";D.app.onTap.model_screen="auto";""');
-  ok('[ontap] a place with fewer buttons (5) keeps one row', one[0] === false && one[1] === 5 && one[2], one);
+  await R('ui.tab="card";renderEditor();goScreen("main",{stop:"closed"});if(LAB.wall!=="lisbon")setWall("lisbon");sheetTo("closed");ui.camZoom=1;ui.camX=0.5;ui.camY=0.5;renderPhone(false);tapOpen("ribeira_palace");""'); await W(1200);
+  const tapRow = sel => J('(function(){var P=ph.getBoundingClientRect(),c=ph.querySelector("' + sel + '");if(!c)return null;return{sw:c.scrollWidth,cw:c.clientWidth,b:[].map.call(c.querySelectorAll("[data-tapact]"),function(b){var r=b.getBoundingClientRect();return[b.dataset.tapact,Math.round(r.top),Math.round(r.width),Math.round(r.height),r.left>=P.left&&r.right<=P.right&&r.top>=P.top&&r.bottom<=P.bottom]})}})()');
+  const whole = r => !!r && r.b.every(x => x[4] && x[2] >= 44 && x[3] >= 44 && x[1] === r.b[0][1]) && r.sw <= r.cw + 1;
+  // the settled layout: the entrance's animations run to their end first (a phone scrolled off the window may hold them at their start)
+  await R('document.getAnimations().forEach(function(a){if(a.effect&&a.effect.getComputedTiming().endTime!==Infinity)a.finish()});""'); await W(100);
+  const rows = await tapRow('.tapc .tap-row');
+  await R('tapAct("media");""'); await W(900); const ch = await tapRow('.tapc .tap-mediap'); await R('tapClose();""');
+  ok('[ontap] one row of 4 (Story, Guide, Save, Media), never wrapping, every button inside the phone and 44 px or more, no sideways scroll; Media\'s chooser (4 media) the same',
+    rows && rows.b.map(x => x[0]).join() === 'card,guide,save,media' && whole(rows) && ch && ch.b.length === 4 && whole(ch), { rows, ch });
 
   // ---------- [focus] ----------
   await R('(D.blocks.styles.carousel||[]).forEach(function(s){if(s.o)s.o.layout="one"});D.poi.galleryImgs=["media:paco_gallery_3","media:paco_gallery_1"];ui.tab="places";ui.level=1;ui.m.poi="painting";ui.op={"n:3.3":true,"poi:painting":true,"n:3.3.7":true,"mcard":true,"cb:b_gal":true,"pl:gal":true};renderEditor();""'); await W(700);

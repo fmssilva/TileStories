@@ -19,6 +19,9 @@ var SCREEN={},OVERLAY={},ACTION={};
 ui.stop="closed";ui.history=[];ui.overlays=[];
 function screenDef(id,spec){SCREEN[id]=spec}
 function overlayDef(id,spec){OVERLAY[id]=spec}
+/* the app's one action registry (Unity PROPOSED: ActionRegistry, domains register into it): spec {name, run(id, why, place, from), and for a
+   button that offers it (On tap's rows, App › 1.3): icon, word (its default look and words), offers(p) (the place offers it), stays (On tap
+   stays open)} */
 function actionDef(key,spec){ACTION[key]=spec}
 function screenHtml(){return SCREEN[ui.view].draw()}
 function screenChanged(d){emit("screenChanged",d)}
@@ -61,11 +64,13 @@ overlayDef("try",{name:"Things to try"});
 overlayDef("howknow",{name:"How we know (a reconstruction's evidence)"});
 overlayDef("credits",{name:"Credits (Settings › About)"});
 /* On tap's actions this Lab has (W's keys, data/ACTIONS): the card at its opening stop (from Explore, without the camera: Full) */
-actionDef("card",{name:"Open the card",run:function(id,why,place){if(id&&!pointOpen(id))return false;
+actionDef("card",{name:"Open the card",icon:"lines",word:"tap_story",run:function(id,why,place){if(id&&!pointOpen(id))return false;
   goScreen("main",{stop:cameraOn()?D.card.cardCfg.openAt:"full"});feedback("open");renderPhone(false);emit("card.opened",why||"marker",place||null);return true}});
 /* the tour's stage (call 106 a, G3): On the wall (world/world-tour.js answers tour.stage with the wall's place it can play on, without
    the camera on the rest view of the wall's photo) starts it in the world, the card closed; else in the card, as before */
-actionDef("tour",{name:"Start a tour here",run:function(id,why,place,from){if(id&&!pointOpen(id))return false;if(place)albumFind(place);
+actionDef("tour",{name:"Start a tour here",icon:"tour",word:"tap_guide",run:function(id,why,place,from){if(id&&!pointOpen(id))return false;if(place)albumFind(place);
   var wp=firstAnswer("tour.stage",place,id);if(wp){emit("tour.toWall",wp);if(ui.view!=="main"||ui.stop!=="closed")goScreen("main",{stop:"closed"});renderPhone(false);startTour(from);return true}
   if(ui.view!=="main"||ui.stop==="closed")goScreen("main",{stop:cameraOn()?"half":"full"});renderPhone(false);startTour(from);return true}});
-actionDef("ask",{name:"Ask the guide",run:function(id,why){if(ui.view!=="main")goScreen("main",{stop:"closed"});openOverlay("ask");renderPhone(true);emit("view.opened",why||"an action");return true}});
+/* the guide on a place (On tap's Guide, round M2: Tour and Ask in one): its tour when it has a card, else Ask about the view */
+actionDef("guide",{name:"The guide on this place (its tour, else Ask)",icon:"spark",word:"tap_guide",run:function(id,why,place,from){return doAction(id?"tour":"ask",id,why,place,from)}});
+actionDef("ask",{name:"Ask the guide",icon:"chat",word:"tap_guide",run:function(id,why){if(ui.view!=="main")goScreen("main",{stop:"closed"});openOverlay("ask");renderPhone(true);emit("view.opened",why||"an action");return true}});

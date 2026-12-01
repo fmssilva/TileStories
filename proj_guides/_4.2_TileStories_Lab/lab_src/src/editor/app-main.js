@@ -21,7 +21,7 @@ edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR scre
         row("Shape",pseg(M+".bar.shape",["floating","full"],["Floating","Full width"]),"Floating: a rounded bar with a margin, over the wall. Full width: edge to edge on the screen's foot. No current tab either way: the bar opens a place, it is not a tab bar.")},3)+
     fo("ap:point",'Pointing <span class="sub">· pointers to the places off the screen</span>',null,function(){var P="D.app.pointing";
       return row("Point to",pseg(P+".others",["off","top","all"],["Off","The best few","All"]),"Which places off the screen get a pointer at its edge. The best: the higher level first, then the nearer turn.")+
-        row("How many",pslider(P+".max",1,8,1),"With The best few: at most this many.",true)+
+        row("How many",pslider(P+".max",1,8,1),"With The best few: at most this many pointers on the screen (2 by default), counting the target first (the route's next, the place picked in the search) and every other edge pointer (the tour's docked bead).",true)+
         row("Pointer",pseg(P+".look",["chip","dot","arrow"],["Chip with the name","Dot","Arrow"]),"How a pointer looks.")+
         row("How far",pseg(P+".how_far",["off","deg"],["Off","Degrees to turn"]),"On a chip: how far to turn the phone.")},3)+
     /* round P10.4: a part of the main screen another module owns adds its foldout here (world/wall-welcome.js: The wall's welcome) */

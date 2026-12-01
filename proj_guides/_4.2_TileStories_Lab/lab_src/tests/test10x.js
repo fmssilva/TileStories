@@ -2,7 +2,9 @@
 // editor/tree.js + editor/plan.js): the eight tab buttons in the index's order, from the one registry; on each tab, opened by a real click
 // on its button at the self-test's depth (level 9), every row and every editable table cell sits on a node of that tab, no part is left
 // in "Not placed yet" and no "Editor tree:" warning is said, the nodes are drawn in ED_NODES' order and each node's placed parts in
-// ED_PLAN's order; the registry equals EDITOR_INDEX.md §4 (ids, names and order: the index parity); no label, title, note, heading or
+// ED_PLAN's order; the registry equals the index's source, TileStories/Assets/Framework/PoiEditor/EditorIndex.json (each Lab node a json
+// node by its lab.node in its tab, its name the json's, the order of the nodes the index did not renumber; a Lab node the index retired is
+// named, the tab names the json's: the index parity); no label, title, note, heading or
 // help text of the eight tabs keeps a retired word (§1.9, with its allow list); a reference row is a link, never a control (Expand Row's
 // Open one at a time opens Card at its foldout by a real click); and D23 by real clicks: the app's default (App › 1.2) reaches the
 // phone, a wall's override (Places › 3.1 › Theme) wins one slot at a time, its Reset falls back to the app's value, one Undo step each;
@@ -12,7 +14,8 @@
 const { chromium, labUrl } = require('./pw');
 const fs = require('fs'), path = require('path');
 const url = labUrl('#probe');
-const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'utf8');
+// the index's source (EDITOR_INDEX.md's tree is rendered from it, render_index.py)
+const INDEX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', '..', 'TileStories', 'Assets', 'Framework', 'PoiEditor', 'EditorIndex.json'), 'utf8'));
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
   const p = await b.newPage({ viewport: { width: 1600, height: 1000 } });
@@ -90,16 +93,24 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
   ok('[plan] No "Editor tree:" warning while the eight tabs were drawn', warns.length === 0, warns.slice(0, 5));
   tsec('tabs');
 
-  // ---------- 3. the index parity: ED_NODES and ED_TABS equal EDITOR_INDEX.md §4 ----------
-  const idx = []; let tabNames = [];
-  const SEC4 = INDEX.slice(INDEX.indexOf('\n## 4 ·'), INDEX.indexOf('\n## 5 ·'));
-  SEC4.split(/\r?\n/).forEach(l => { const h = /^### 4\.[1-8] · (.+?)(?: \[[A-Z]\])?$/.exec(l); if (h) tabNames.push(h[1]); const m = /^\| (\d+(?:\.\d+)+) ([^|]+?) \|/.exec(l); if (m && /^### 4|^\| (\d)/.test(l)) idx.push([m[1], m[2].replace(/\s*\(.*$/, '').trim()]) });
-  const idx4 = idx.filter(x => /^[1-8]\./.test(x[0]));
-  const reg = await R('[ED_NODES.filter(function(n){return n.id!=="3.3"}).map(function(n){return[n.id,n.title]}),ED_TABS.map(function(t){return t.label})]');
-  const idsI = idx4.map(x => x[0]).join(' '), idsR = reg[0].map(x => x[0]).join(' ');
-  const names = reg[0].filter((x, i) => !idx4[i] || idx4[i][1].toLowerCase().indexOf(x[1].toLowerCase()) < 0).map(x => x.join(' '));
-  ok(`[parity] ED_NODES' ids and order equal EDITOR_INDEX.md §4's node rows (${idx4.length}), and each name is the index's`, idsI === idsR && names.length === 0, { index: idsI === idsR ? 'same ids' : idsI, names });
-  ok('[parity] ED_TABS\' names equal §4\'s tab headings, in order', JSON.stringify(tabNames) === JSON.stringify(reg[1]), tabNames);
+  // ---------- 3. the index parity: ED_NODES and ED_TABS equal EditorIndex.json (the index's source) ----------
+  // the json's nodes of the eight tabs, in its order, each with the Lab node it maps to (lab.node), its number and name; its retired list
+  const jsn = [], walk = (ns, tab) => ns.forEach(n => { jsn.push({ num: n.number, name: n.name, lab: (n.lab || {}).node || null, tab }); walk(n.nodes || [], tab) });
+  INDEX.tabs.filter(t => t.labTab).forEach(t => walk(t.nodes, t.labTab));
+  const idxRetired = INDEX.retired.map(r => String(r.was || ''));
+  const reg = await R('[ED_NODES.map(function(n){return[n.id,n.title,n.tab]}),ED_TABS.map(function(t){return t.label})]');
+  // each Lab node is a json node of its tab (by lab.node), with the json's name, or one the index retired (named: the Lab's own clean-up)
+  const lost = [], badName = [], stillRetired = [];
+  reg[0].forEach(([id, title, tab]) => { const j = jsn.find(x => x.lab === id); if (!j) { if (idxRetired.includes(id)) stillRetired.push(id + ' ' + title); else lost.push(id + ' ' + title); return }
+    if (j.tab !== tab) lost.push(id + ' in ' + tab + ', the index\'s ' + j.tab); if (j.name.toLowerCase() !== title.toLowerCase()) badName.push(id + ' "' + title + '" vs "' + j.name + '"') });
+  // each json node that names a Lab node is drawn by the Lab (one of ED_NODES, or a POI section the Lab draws inside 3.3)
+  const labIds = reg[0].map(x => x[0]), unmapped = jsn.filter(x => x.lab && !labIds.includes(x.lab) && !/^3\.3\./.test(x.lab)).map(x => x.num + ' ' + x.name + ' -> ' + x.lab);
+  // the order: the Lab's nodes the index kept at their number (lab.node = number) in the json's order
+  const kept = jsn.filter(x => x.lab && x.lab === x.num && labIds.includes(x.lab)).map(x => x.lab), labKept = labIds.filter(id => kept.includes(id));
+  ok(`[parity] every Lab node (${labIds.length}) is a node of EditorIndex.json in its tab with its name, or one the index retired (${stillRetired.join(', ') || 'none'}); every json node that names a Lab node is drawn; the kept numbers in the json's order`,
+    lost.length === 0 && badName.length === 0 && unmapped.length === 0 && JSON.stringify(kept) === JSON.stringify(labKept), { lost, badName, unmapped, order: JSON.stringify(kept) === JSON.stringify(labKept) ? 'same' : [kept.join(' '), labKept.join(' ')] });
+  const tabNames = INDEX.tabs.filter(t => t.labTab).map(t => t.name);
+  ok('[parity] ED_TABS\' names equal EditorIndex.json\'s tab names, in order', JSON.stringify(tabNames) === JSON.stringify(reg[1]), [tabNames, reg[1]]);
   tsec('parity');
 
   // ---------- 4. a reference row is a link: Expand Row's Open one at a time, by a real click ----------

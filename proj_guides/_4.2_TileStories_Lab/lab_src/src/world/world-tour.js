@@ -197,6 +197,8 @@ function wtDraw(force){var w=ui.wt,p=wtPlace();if(!w||!p)return;var l=wtLayer(),
   else{path.style.display="none";l.querySelector(".wt-string .wt-halo").style.display="none";l.querySelector(".wt-string .wt-knot").style.display="none";wtDockPlace(l.querySelector(".wt-dock"),P,W,H)}
   l.dataset.state=st;l.dataset.size=size;
   wsPlace(p,l);wtAzu(p,P,st)}
+/* the docked Bead is an edge pointer: it counts in App › Screens › Main AR screen › Pointing's How many (world/pointing.js, round M2) */
+on("pointers.others",function(){var w=ui.wt;return wtWall()&&w.look&&!(lookAwayTied(w.look.state)||w.look.state==="lowered")?1:0});
 /* the balloon's markup per size: the tag's panel in its Playing state */
 function wtBallHtml(p,size){var T=wtTag(p),kind=T.tag.kind,st=D.tour.guideSteps[G.i],n=D.tour.guideSteps.length,pic=(D.app.tagPlaying[T.key]||{}).pic!=="off"&&firstAnswer("wt.pic")!==false,
     card=ui.wt.link?"":compHtml("iconButton",{icon:"expand",size:"s",aria:TXT("wt_card"),attrs:' data-wt="card"',hook:"wt-cardb"}),body="";

@@ -1,11 +1,13 @@
 /* Pointing (merge P4.2, from the frozen World Lab's 24_tab_app.js pointers, howFar, edgePoint, clearPointers, stackPointers): on the
    main screen, a pointer at the screen's edge for a place off the screen, in the direction to turn the phone; a tap turns the camera to
-   it. App › Screens › Main AR screen › Pointing (D.app.pointing): which places (off, the best N, all), how many, the pointer's look (a
+   it. App › Screens › Main AR screen › Pointing (D.app.pointing): which places (off, the best N, all), how many (2: every edge pointer counted, round M2), the pointer's look (a
    chip with the name, a dot, an arrow; the arrow on the edge's side) and how far (off, or degrees to turn). The ranking: the higher level first, then the nearer
    turn; the search's filter leaves the others out (world/find.js findCatOk); one target first and always kept (pointers.target: the
    route's next, else the place picked in the search, its distance said). The pointers stay inside the screen, clear of the search and the action bar, and
    never on one another (they slide along their edge). Unity: the pointer layer on the main screen (UI/Screen/Main). */
-D.app.pointing={others:"top",max:3,look:"chip",how_far:"off"};
+/* round M2 (the developer's review of 2026-12-01: too many pointers on screen): at most 2 by default, the target counted inside them, and
+   every other edge pointer on the screen (the tour's docked bead: pointers.others) counts too */
+D.app.pointing={others:"top",max:2,look:"chip",how_far:"off"};
 /* the places off the screen, ranked, each with its screen point (px; behind the phone: far off in its direction); a feature may take
    one out (pointers.list: a route's link names its next place on the tour's own edge pointer, world/wall-route.js) */
 function pointersList(){var P=D.app.pointing,W=ph.offsetWidth,H=ph.offsetHeight;if(P.others==="off"||LAB.wall!=="lisbon")return[];
@@ -14,11 +16,13 @@ function pointersList(){var P=D.app.pointing,W=ph.offsetWidth,H=ph.offsetHeight;
     .filter(function(o){return o.s.behind||o.s.x<0||o.s.x>W||o.s.y<0||o.s.y>H});
   out.sort(function(a,b){return lv(a.p)-lv(b.p)||a.d-b.d});
   /* the one target (round P10.7c, study _4.6 §5.1 rule 4: the route's next, else the place picked in the search; pointers.target, the
-     latest answer first): first, kept past the cap, shown even when the filter dims it, with its distance. Unity (PROPOSED): WayTargetRule */
+     latest answer first): first, inside the cap and always kept, shown even when the filter dims it, with its distance. Unity (PROPOSED): WayTargetRule */
   var tg=firstAnswer("pointers.target");if(tg&&tg.id){var o=out.filter(function(q){return q.p.id===tg.id})[0];
     if(!o){var tp=placeById(tg.id);if(tp&&scopeShown(tp,scopeNow())){var ts=worldToScreen(tp.pos.x,tp.pos.y);if(ts.behind||ts.x<0||ts.x>W||ts.y<0||ts.y>H)o={p:tp,s:ts,d:Math.hypot(ts.x-W/2,ts.y-H/2)}}}
     if(o){o.far=wallFar(tg.id);o.tg=true;if(tg.rt)o.rt=true;out=[o].concat(out.filter(function(q){return q!==o}))}}
-  out=pipe("pointers.list",out);return P.others==="top"?out.slice(0,Math.max(1,+P.max||1)):out}
+  out=pipe("pointers.list",out);if(P.others!=="top")return out;
+  // the cap holds every edge pointer: the other features' own (the tour's bead) are taken from it first, the target always kept
+  var n=Math.max(1,+P.max||1)-emit0("pointers.others");return out.slice(0,Math.max(out.length&&out[0].tg?1:0,n))}
 /* how far to turn the phone: the angle from the screen's centre (W's degrees) */
 function pointerFar(o){var W=ph.offsetWidth,H=ph.offsetHeight;return fmtNum(Math.round(Math.atan(o.d/camFocal())*180/Math.PI))+"°"}
 /* where a ray from the screen's centre to an off-screen point leaves the screen (a margin inside it), and its angle */

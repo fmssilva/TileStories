@@ -25,7 +25,7 @@
      {ref:path,to:node,label,at} a reference row: the value read only, and "Edit in … ›" to the node that owns it (at: the foldout it opens)
      {words:o}, {cls:c}, {drop:c}, {h,s,lab}, {rules:1}   an owner's Aa bar, a node by its class, nodes left out, a heading, the tour's fixed rules */
 var ED_TABS=[
-  {id:"app",label:"App",cls:"ap",src:"app",line:"The app around every wall: profiles, the design system, the screens, sound, policy and feedback. A wall's own values are in Places › The wall.",
+  {id:"app",label:"App",cls:"ap",src:"app",line:"The app around every wall: profiles, the design system, the screens, sound, policy, feedback and phones together. A wall's own values are in Places › The wall.",
     help:"The theme Unity holds (Theme.default) and the profiles a visitor picks: every screen, the card and the guide read them."},
   {id:"global",label:"Marker Config",cls:"g",src:"global",line:"How every marker on this wall looks and behaves. A POI only picks from here; the wall itself (tracking, media, theme) is in Places › The wall.",
     help:"It also holds how a visitor finds the markers: search, filters and the minimap (2.6 Select, Filter & Search). Its sections are Unity's existing ones; the Lab draws them locked until P4 ports them."},
@@ -34,7 +34,7 @@ var ED_TABS=[
   {id:"card",label:"Detail Card",cls:"c",src:"card",line:"The design every card and page follows. A place's blocks and words are in Places › its POI › Card.",
     help:"Setting up a card, in order: 4.3 Blocks (elements and their named styles, the block layouts made of them, then each block's own options, preview and page); 4.1 Card and 4.2 Sections (how the card opens and looks, and its chapters); 4.4 Motion and card effects and 4.6 Card Controls (movement and the parts around the content); then Places › 3.3.7 Card (a place's blocks and their pages' content). Opening any part shows it on the phone."},
   {id:"library",label:"Library",cls:"lib",src:null,line:"All the wall's media, one record each, the media looks, and the packs, credits and authoring rules. A record is edited here; its uses name it."},
-  {id:"exp",label:"Experiences",cls:"exp",src:null,line:"Routes, games and moments across places, in an order or with a goal. The places themselves are in Places."},
+  {id:"exp",label:"Experiences",cls:"exp",src:null,line:"Routes, games, moments and stories across places, in an order or with a goal. The places themselves are in Places."},
   {id:"guide",label:"Guide",cls:"gd",src:"guide",line:"The mascot and everything it says or does on its own. What it says about one place is in Places › that POI › Guide script.",
     first:["7.6"],after:"edGuide.html",tail:[{part:"guide:json"}]},
   {id:"words",label:"Languages & Terms",cls:"w",src:"words",line:"The wall's languages and its shared words. Every other word is edited where it is used.",

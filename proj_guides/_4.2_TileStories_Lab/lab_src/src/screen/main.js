@@ -53,16 +53,20 @@ function mainSearch(){var Sr=D.app.main.search;if(Sr.at==="off")return"";var ph1
     pipe("main.searchTools",""),TXT("main_search_ph"))+'</div>'}
 /* the mini-map: one element with the route's wall strip (round P10.2, Q8 a): world/wall-strip.js draws both forms */
 function mainMinimap(){return wstMapHtml()}
-function mainHint(){if(!arOn())return'<div class="mn-flat" role="status">'+uiIcon("grid")+'<span>'+TXH("main_flat")+'</span></div>';if(!D.app.main.hints.tracking||!camAway())return"";return'<div class="mn-hint">'+compHtml("panel",{kind:"glass",lead:uiIcon("scan"),title:TXT("main_hint"),body:esc(TXT("main_hint_line")),hook:"mn-hintp"})+'</div>'}
+/* the main screen's app-state notice (round M2: the system form, in the dock under the search, components/messages.js sysNotice): a phone
+   without AR, the Flat wall mark; the phone pointing away from the wall (the hint), else none */
+function mainHintHtml(){if(!mainOn())return["",""];if(!arOn())return[compHtml("message",{form:"system",tone:"info",icon:"grid",compact:true,text:TXT("main_flat")}),"mn-flat"];
+  if(!D.app.main.hints.tracking||!camAway())return["",""];return[compHtml("message",{form:"system",tone:"info",icon:"scan",text:TXT("main_hint"),sub:TXT("main_hint_line"),hook:"mn-hintp"}),"mn-hint ts-sysdock__item--wide"]}
+function mainHint(){var h=mainHintHtml();return sysNotice("main","top",h[0],h[1])}
 function mainZoom(){if(!D.app.main.zoom.buttons)return"";return'<div class="mn-zoom">'+compHtml("iconButton",{icon:"add",aria:TXT("main_zoom_in"),attrs:' data-main="zin"'})+compHtml("iconButton",{icon:"minus",aria:TXT("main_zoom_out"),attrs:' data-main="zout"'})+'</div>'}
 function mainBar(){var its=mainBarItems();if(its.length<2)return"";
   return'<div class="mn-bar">'+compHtml("navBar",{fill:pv("D.app.main.bar.fill"),indicator:"none",iconColour:"neutral",labels:pv("D.app.main.bar.labels"),shape:pv("D.app.main.bar.shape"),items:its.map(function(k){return{id:k,label:TXT(MAIN_BAR[k].word),icon:k==="azu"?"":uiIcon(MAIN_BAR[k].icon),colour:"ink"}})})+'</div>'}
 /* the chrome, laid over the wall (one layer, .mainc; Pointing draws its pointers in it) */
-function mainChrome(){return'<div class="mainc" data-items="'+mainBarItems().length+'"><div class="mn-top">'+mainSearch()+'</div>'+mainHint()+mainMinimap()+mainZoom()+pointersHtml()+mainBar()+'</div>'}
+function mainChrome(){return'<div class="mainc" data-items="'+mainBarItems().length+'"><div class="mn-top">'+mainSearch()+'</div>'+mainMinimap()+mainZoom()+pointersHtml()+mainBar()+'</div>'}
 function mainPaint(){var o=ph.querySelector(".mainc");if(o)o.remove();ph.classList.toggle("mainbar",mainBarHasGuide());ph.classList.toggle("on-scene",LAB.screen==="scene"&&ui.view==="main");
   /* a tour on the wall keeps only the pointers (call 113 c: dimmed like the markers, under the balloon; world/world-tour.js answers) */
   /* (the Time round: the pointers belong to the main screen; another screen over the wall, Explore, You, never shows them) */
-  var only=ui.view==="main"&&!mainOn()&&firstAnswer("main.pointersOnly")===true;if(!mainOn()&&!only)return;
+  mainHint();var only=ui.view==="main"&&!mainOn()&&firstAnswer("main.pointersOnly")===true;if(!mainOn()&&!only)return;
   var d=document.createElement("div");d.innerHTML=only?'<div class="mainc mainc--ptr">'+pointersHtml()+'</div>':mainChrome();var el=d.firstChild,w=document.getElementById("wall");ph.insertBefore(el,w?w.nextSibling:null);pointersFit(el);
   /* the search open while the chrome is drawn again: its field keeps the focus, the caret at its end */
   var q=ui.find.open&&ui.find.host==="main"&&el.querySelector(".fd-q");if(q&&document.activeElement!==q){q.focus({preventScroll:true});q.setSelectionRange(q.value.length,q.value.length)}}
@@ -97,6 +101,6 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 /* the self-test's signature: the chrome as drawn for the bar's options (its words, its parts, the bar's items) */
 /* (the search's own parts, its chips and its map, sign through world/find.js's signature) */
 on("modelSig.before",function(cx){if(!sigWant(/^@D\.app\.(main|pointing)/))return;var un=viewAs("main"),st=ui.stop,keep=[ui.camYaw];ui.stop="closed";
-  try{cx.main=mainChrome()+"#bar:"+mainBarItems().join(",")+"#near:"+mainSearchPh({name:"…"});ui.camYaw=70;cx.main+="#away:"+mainHint()+mainMinimap()}finally{ui.stop=st;ui.camYaw=keep[0];un()}});
+  try{cx.main=mainHintHtml().join("")+mainChrome()+"#bar:"+mainBarItems().join(",")+"#near:"+mainSearchPh({name:"…"});ui.camYaw=70;cx.main+="#away:"+mainHintHtml().join("")+mainMinimap()}finally{ui.stop=st;ui.camYaw=keep[0];un()}});
 on("modelSig.sig",function(s,cx){return s+(cx.main||"")});
 COMP["ap:main"]=["Screens","Main AR screen"];

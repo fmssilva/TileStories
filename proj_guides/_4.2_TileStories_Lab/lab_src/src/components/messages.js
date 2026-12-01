@@ -1,5 +1,6 @@
 /* Messages, badges, progress (merge P3.2; COMPONENT_MAP §2.1 rows 14-16; W's toast, .ds-banner, dsBadge, .ds-dot, .ds-prog). A toast
    confirms (one at a time, at the bottom or the top: F17); a banner guides, with one or two text actions (F16: Continue and Start again);
+   an app-state notice (form system, round M2) is solid with its status colour on its edge, docked under the search (sysNotice);
    a badge counts or names a state (accent, soft, and correct for answers only: F18; Draft is the soft one, F19 dropped); a tag names a
    picture (over-media: the plate by default, the dark glass on the hero's shade: F20); progress is a bar, dots (F21), segments (F22),
    a ring (F23: progress only, never Status' condition rings), a countdown (F24) or words (F28). Unity: Components/ToastView (new, its own
@@ -15,20 +16,34 @@ function kitOf(n,m,w){return L(w||KIT_MSG.of).replace("{n}",fmtNum(n)).replace("
 /* ----- Toast and banner ----- */
 componentDef("message",{name:"Toast and banner",family:"messages",cls:"ts-message",unity:"ToastView (new) on its own layer, over the sheet and under the dialogs",
   options:[{key:"cue",label:"Cue surface",values:["ink","glass"],labels:["Ink","Glass"],def:"ink",help:"A card cue told by a message (the Navigation Bar's tip, every cue that uses one): Ink, the inverse surface (dark in light mode, light in dark mode), so a cue stands out from a status message (call 25 G18). Glass: the toast's own light glass. Status toasts are always glass."},
-    {key:"place",label:"Toasts appear",values:["bottom","top"],labels:["At the bottom","At the top"],def:"bottom",help:"Where a toast shows: at the bottom, above the bar (W), or at the top, for screens whose bottom the dock or a sheet holds (F17)."}],
-  props:[["form","toast (it confirms; it goes by itself) / banner (it guides; it stays)"],["icon","an icon before the words"],["actions","a banner's one or two text buttons (F16); a toast's offer (Continue, Undo), with a quieter line under it"],["cue","a card cue's message: it takes the Cue surface (G18)"]],
+    {key:"place",label:"Toasts appear",values:["bottom","top"],labels:["At the bottom","At the top"],def:"bottom",help:"Where a toast shows: at the bottom, above the bar (W), or at the top, for screens whose bottom the dock or a sheet holds (F17)."},
+    {key:"notice",label:"App-state notices",values:["edge","tile"],labels:["Edge strip","Icon tile"],def:"edge",help:"How a notice about the app itself looks (offline, slow network, back online, the flat wall, the wall out of view, the pack offer): solid, never glass, small corners, docked under the search or over the bar, so it never reads as a place's label. Edge strip (the default): its status colour as a strip down its left edge and on its icon. Icon tile: the icon in a small square of its status colour. Their colours: the theme's --ts-system-* roles."}],
+  props:[["form","toast (it confirms; it goes by itself) / banner (it guides; it stays) / system (an app-state notice: solid, its status colour on its edge, docked by sysNotice)"],["tone","system: info / warn / ok (its status colour)"],["compact","system: one line, a small mark (a button when it opens more)"],["icon","an icon before the words"],["actions","a banner's one or two text buttons (F16); a toast's offer (Continue, Undo), with a quieter line under it"],["cue","a card cue's message: it takes the Cue surface (G18)"]],
   // p: {form, icon, text, sub (a smaller line under the words), actions:[label | {label, kind, attrs, hook}], quiet:[the same, a quieter line under
   //    them], cue (a card cue: the Cue surface), stack (its offer a full row under the words), role (the host's: status / alertdialog), attrs, hook}
-  html:function(p){var b=p.form==="banner";
+  html:function(p){var b=p.form==="banner",sy=p.form==="system",tag=sy&&p.button?"button":"div";
     var act=function(a){return compHtml("button",typeof a==="string"?{label:a,kind:"text"}:Object.assign({kind:"text"},a))};
-    return'<div class="'+compCls("message",[b?"banner":"toast",p.cue?"cue":"",p.actions&&!b?"acts":"",p.stack?"stack":""],p)+'" role="'+(p.role||(b?"status":"alert"))+'"'+(p.attrs||"")+'>'+(p.icon?'<span class="ts-message__icon">'+uiIcon(p.icon)+'</span>':"")+
+    return'<'+tag+(tag==="button"?' type="button"':"")+' class="'+compCls("message",sy?["system","tone-"+(p.tone||"info"),p.compact?"compact":"",p.stack?"stack":""]:[b?"banner":"toast",p.cue?"cue":"",p.actions&&!b?"acts":"",p.stack?"stack":""],p)+'"'+(tag==="button"?"":' role="'+(p.role||(b||sy?"status":"alert"))+'"')+(p.attrs||"")+'>'+(p.icon?'<span class="ts-message__icon">'+uiIcon(p.icon)+'</span>':"")+
       '<span class="ts-message__text">'+esc(p.text)+(p.sub?'<small class="ts-message__sub">'+esc(p.sub)+'</small>':"")+'</span>'+
-      (p.actions?'<span class="ts-message__acts">'+p.actions.map(act).join("")+'</span>':"")+(p.quiet?'<span class="ts-message__quiet">'+p.quiet.map(act).join('<i class="ts-message__dot" aria-hidden="true"></i>')+'</span>':"")+'</div>'},
+      (p.actions?'<span class="ts-message__acts">'+p.actions.map(act).join("")+'</span>':"")+(p.quiet?'<span class="ts-message__quiet">'+p.quiet.map(act).join('<i class="ts-message__dot" aria-hidden="true"></i>')+'</span>':"")+'</'+tag+'>'},
   kit:function(){return kitRow("A toast · tap",'<div class="ts-kit__screen">'+compHtml("button",{label:L(KIT_MSG.showT),kind:"tonal",kit:"toast"})+
       (ui.kit.toast?'<div class="ts-message__place ts-message__place--'+compOpt("message","place")+'">'+compHtml("message",{form:"toast",icon:"check",text:L(KIT_MSG.saved)})+'</div>':"")+'</div>',"col")+
     kitRow("A card cue (G18: the Cue surface)",compHtml("message",{form:"toast",cue:true,text:L(KIT_MSG.cueTip)}),"col")+
+    kitRow("App-state notices: warn, ok, info, a mark",compHtml("message",{form:"system",tone:"warn",icon:"cloud",text:L(KIT_MSG.offline),actions:[L(KIT_MSG.retry)]})+compHtml("message",{form:"system",tone:"ok",icon:"check",text:L(KIT_MSG.verified)})+
+      compHtml("message",{form:"system",tone:"info",icon:"grid",compact:true,text:L(KIT_MSG.ready)}),"col")+
     kitRow("Banners: one action, two (F16)",compHtml("message",{form:"banner",icon:"cloud",text:L(KIT_MSG.offline),actions:[L(KIT_MSG.retry)]})+compHtml("message",{form:"banner",text:L(KIT_MSG.paused),actions:[L(KIT_MSG.again),L(KIT_MSG.cont)]}),"col")}});
 on("kit.button",function(arg){if(arg==="toast"){ui.kit.toast=!ui.kit.toast;return["message"]}});
+/* the app-state notices' docks (round M2, the developer's review of 2026-12-01: they looked like place labels): one per screen edge, under
+   the search (top) or over the bar (bottom), the notices stacked in SYS_ORDER; a host only hands its notice in (by its owner), never draws
+   its own place. Unity (PROPOSED): SystemNoticeDock, a column at the top and one at the foot of the screen layer, each notice a ToastView
+   with the system class */
+var SYS_ORDER=["net","net-say","main","pack"];
+// Put one owner's notice in a dock (html "" takes it out); cls: the host's own hook on its item; returns the item
+function sysNotice(owner,where,html,cls){ph.querySelectorAll('.ts-sysdock > [data-sysown="'+owner+'"]').forEach(function(x){x.remove()});var w=null;
+  if(html){var d=ph.querySelector(".ts-sysdock--"+where);if(!d){d=document.createElement("div");d.className="ts-sysdock ts-sysdock--"+where;ph.appendChild(d)}
+    w=document.createElement("div");w.dataset.sysown=owner;w.className="ts-sysdock__item"+(cls?" "+cls:"");w.innerHTML=html;var i=SYS_ORDER.indexOf(owner);
+    d.insertBefore(w,[].filter.call(d.children,function(c){return SYS_ORDER.indexOf(c.dataset.sysown)>i})[0]||null)}
+  ph.querySelectorAll(".ts-sysdock").forEach(function(d){if(!d.children.length)d.remove()});return w}
 
 /* ----- Badge and tag ----- */
 componentDef("badge",{name:"Badge and tag",family:"messages",cls:"ts-badge",unity:"BadgeView (new): ts-el-video__badge, nav-item__count, card-sources__chip--verified / --draft folded in",

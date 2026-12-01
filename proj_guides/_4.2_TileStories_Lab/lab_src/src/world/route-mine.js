@@ -128,6 +128,8 @@ ph.addEventListener("pointerdown",function(e){var g=e.target.closest&&e.target.c
 
 /* ----- Take me there: the summary card's button ----- */
 on("tap.take",function(id){if(!mineWalkable(id))return false;mineGo({one:id});return true});
+/* Take me there as an action (the one registry: the summary card's row, App › 1.3): a route of one place */
+actionDef("take",{name:"Take me there (a route of one place)",icon:"route",word:"tap_take",offers:function(p){return mineWalkable(p.id)},run:function(id,why,place){return firstAnswer("tap.take",place)}});
 
 /* ----- Make it mine (§5.5): a route's stops copied into My list ----- */
 function mineMakeIt(id){var r=rtRoute(id);if(!r||r.type==="story"||/^(mine|take)$/.test(id))return 0;var cp=routeCopyStops(r,rtStops(r)),n=0;

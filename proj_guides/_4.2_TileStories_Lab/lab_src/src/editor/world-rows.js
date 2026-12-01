@@ -233,20 +233,35 @@ edPart("tap:looks",function(){return fo("tap:looks",'On tap <span class="sub">·
     effectLooks("on tap").map(function(l){var i=D.effects.looks.indexOf(l),b="D.effects.looks."+i+".o";return fo("wl:l:"+l.id,esc(l.name)+' <span class="sub">· used by '+effectUsesOf(l.id).length+'</span>',null,function(){
       return row(effectLabel("focus"),psel(b+".focus",WR_OPTS.focus),WR_HELP)+row(effectLabel("tag"),psel(b+".tag",tags),WR_HELP)+row(effectLabel("place"),psel(b+".place",WR_OPTS.place),WR_HELP)+
         row(effectLabel("actions"),psel(b+".actions",acts),WR_HELP)+row(effectLabel("sheet"),psel(b+".sheet",WR_OPTS.sheet),WR_HELP)+row(effectLabel("gap"),pslider(b+".gap",0,20,1),WR_HELP)+looksDecl(l)+looksUses(l)},3)}).join("")+
-    '<div class="sub2 gth">Media buttons <span class="sub">· round buttons in the look\'s one row, each shown when the place\'s card has its medium</span></div>'+
-    row("Then & now",pseg("D.app.onTap.then_now",["auto","off"],["When the place has one","Off"]),"Opens the place's Compare full screen: its Before and After block (Places › its POI › Media). A place with none shows no button.")+
-    row("Gallery",pseg("D.app.onTap.gallery",["auto","off"],["When the place has one","Off"]),"Opens the place's pictures in the viewer, full screen (swipe, zoom). A place with no Gallery shows no button.")+
-    row("3D",pseg("D.app.onTap.model_screen",["auto","off"],["When the place has one","Off"]),"Opens the place's 3D model full screen (a drag turns it): its card's 3D Model block (Places › its POI › Media). A place with none shows no button.")+
-    row("360",pseg("D.app.onTap.pano",["auto","off"],["When the place has one","Off"]),"Opens the place's 360 panorama full screen (a drag looks around): its card's 360 Panorama block (Places › its POI › Media). A place with none shows no button.")+
-    row("Button order",wrTapOrder(),"The order of the one row of buttons a tap on a place shows (Story, Tour, Ask, Save and the media buttons), at most 8; ‹ › moves a button. A button the place does not offer leaves no gap.")+
+    '<div class="sub2 gth">In the world <span class="sub">· where the tag and its buttons stand, and what ties them to the place</span></div>'+
+    row("Placement",pseg("D.app.onTap.placement",["wall","phone"],["On the wall","Facing the phone"]),"On the wall (the default): the tag and its buttons lie on the wall beside the place, turning with it as the visitor walks round. Facing the phone: they stand at the same spot but always face the screen. A look that lifts its parts off the wall (Floating panels) always faces the phone.")+
+    row("Line",pseg("D.app.onTap.line",["straight","spring","none"],["Straight","Spring","None"]),"What ties the tag to its place's marker. Straight: a thin, still line. Spring: a small coil that settles with a bounce as the tag appears. None: no line. Each style declares its own (Premium Straight, Playful Spring); an edit lands in the scope bar's cell. Calm keeps the line still, Reduce Motion fades it in.")+
+    row("Line, at most",pslider("D.app.onTap.line_cm",20,150,5),"How far from its place the tag may stand, in cm on the real wall (60 by default). It takes the side with the most free wall, clear of the place's own shapes and model, the other places' markers, the search and the bar. No free spot that near: the tag docks as a card at the foot of the screen.",true)+
+    wrTapList("buttons","Buttons","the row a tap on a place shows, left to right: each button's action, icon and words; at most "+TAP_ROW_MAX+" shown, never wrapping")+
+    wrTapList("media","Media","what the row's media slot offers (action Media): a place with one of them shows its own button, with several Media opens this small chooser")+
+    wrTapList("found","From the search","the summary card's row when a place picked in the search is off the screen")+
     ownbar("tap:looks")+ownPanels("tap:looks")},2)});
-/* the order's control: each button by its name, ‹ › moving it (one Undo step each) */
-var WR_TAP_NAMES={card:"Story",tour:"Tour",ask:"Ask",save:"Save",then_now:"Then & now",gallery:"Gallery",model_screen:"3D",pano:"360"};
-function wrTapOrder(){var o=D.app.onTap.order;return'<div class="btnrow taporder">'+o.map(function(a,i){return'<span class="ro">'+(i+1)+". "+esc(WR_TAP_NAMES[a]||a)+'</span>'+
-  '<button class="ubtn sm" type="button" data-taporder="'+i+'|-1" aria-label="'+esc("Move "+(WR_TAP_NAMES[a]||a)+" earlier")+'"'+(i?"":" disabled")+'>&#8249;</button>'+
-  '<button class="ubtn sm" type="button" data-taporder="'+i+'|1" aria-label="'+esc("Move "+(WR_TAP_NAMES[a]||a)+" later")+'"'+(i<o.length-1?"":" disabled")+'>&#8250;</button>'}).join("")+'</div>'}
-ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-taporder]");if(!t)return;e.stopPropagation();var q=t.dataset.taporder.split("|"),i=+q[0],j=i+(+q[1]),o=D.app.onTap.order;
-  if(j<0||j>=o.length)return;var x=o[i];o[i]=o[j];o[j]=x;emit("configChanged");renderEditor();if(ui.tap)tapPaint()},true);
+/* On tap's button lists (D.app.onTap.buttons, .media, .found), edited in place: each item a foldout (its action from the app's one action
+   registry, screen/router.js actionDef, a new action a domain registers listed at once; its icon; its words), moved, removed, added; one
+   Undo step each. More than TAP_ROW_MAX in the row: a warning, never a lock */
+function wrTapList(key,title,sub){var L=D.app.onTap[key]||[],P="D.app.onTap."+key,acts=Object.keys(ACTION).filter(function(k){return key!=="media"||k!=="media"}).map(function(k){return[k,ACTION[k].name||k]}),
+    icons=Object.keys(UI_ICONS).map(function(k){return[k,k]}),words=[];Object.keys(ACTION).forEach(function(k){var w=ACTION[k].word;if(w&&words.indexOf(w)<0)words.push(w)});
+  L.forEach(function(it){if(it.word&&words.indexOf(it.word)<0)words.push(it.word)});var wopts=words.map(function(w){return[w,TXT(w)]}),over=key==="buttons"&&L.length>TAP_ROW_MAX;
+  return fo("tapl:"+key,esc(title)+' <span class="sub">· '+esc(sub)+'</span>',null,function(){
+    return (over?note("⚠ "+L.length+" buttons: the phone shows the first "+TAP_ROW_MAX+" (one row never wraps). Remove one, or move the one to hide last.","warn"):"")+
+      L.map(function(it,i){var sp=ACTION[it.action],nm=(sp?TXT(it.word||sp.word||""):"")||it.action;
+      return fo("tapl:"+key+":"+i,(i+1)+". "+esc(nm)+' <span class="sub">· '+esc(sp?sp.name:it.action+" (missing: no such action)")+'</span>',null,function(){
+        return(sp?"":note("⚠ "+esc(it.action)+" is not an action of the app (none registers it): the phone leaves this button out.","warn"))+
+          row("Action",psel(P+"."+i+".action",acts),"What the button does: one of the app's actions (the card, the guide on this place, Save, the media slot, Take me there, a medium; a new one a feature registers shows here). A place that does not offer it shows no button there.")+
+          row("Icon",psel(P+"."+i+".icon",icons),"Its icon (the app's line set).")+
+          row("Words",psel(P+"."+i+".word",wopts),"Its label under the icon and its name for a screen reader (edited in this section's Aa).")+
+          row("Place",'<div class="btnrow"><button class="del" type="button" data-taplist="'+key+'|'+i+'|up"'+(i?"":" disabled")+'>Move earlier</button><button class="del" type="button" data-taplist="'+key+'|'+i+'|down"'+(i<L.length-1?"":" disabled")+'>Move later</button>'+
+            '<button class="del" type="button" data-taplist="'+key+'|'+i+'|del">Remove</button></div>',"Its place in the row, or out of it.",true)},3)}).join("")+
+      '<div class="btnrow"><button class="del" type="button" data-taplist="'+key+'||add">+ Add a button</button></div>'},2)}
+ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-taplist]");if(!t||t.disabled)return;e.stopPropagation();var q=t.dataset.taplist.split("|"),L=D.app.onTap[q[0]],i=+q[1];if(!L)return;
+  if(q[2]==="add"){var used=L.map(function(x){return x.action}),k=Object.keys(ACTION).filter(function(a){return used.indexOf(a)<0})[0]||"card",sp=ACTION[k];L.push({action:k,icon:sp.icon||"spark",word:sp.word||""});ui.op["tapl:"+q[0]]=true;ui.op["tapl:"+q[0]+":"+(L.length-1)]=true}
+  else if(q[2]==="del")L.splice(i,1);else{var j=i+(q[2]==="up"?-1:1);if(j<0||j>=L.length)return;var x=L[i];L[i]=L[j];L[j]=x}
+  emit("configChanged");renderAll(true);if(ui.tap)tapPaint()},true);
 
 /* ----- each row's demo: the Lisbon 1755 wall, the layer ringed; an On-tap row opens On tap on a place that shows it; a place's row on
    that place ----- */
@@ -268,7 +283,7 @@ on("modelSig.sig",function(h){return sigWant(/^@D\.(wall\.(pois|levels|onWall)|e
    draw every category: its symbol and words; the card's condition part draws a step: its badge, line and words) */
 on("modelSig.sig",function(h){return sigWant(/^@D\.wall\.(cats|conditions)/)?h+"#vocab:"+JSON.stringify(D.wall.pois.map(function(p){var c=wallCat(p),s=conditionStep(p.status);return[c.color,c.symbol,c.name,s&&[s.line.key,s.row.badge,s.row.name,s.i]]}))+
   D.wall.cats.map(function(c){var r=wallCat({category:c.key});return compHtml("chip",{label:L(r.name),icon:r.symbol})+c32(r.color,1)}).join("")+D.wall.conditions.map(function(c){return conditionHtml(c.key,"marker")}).join(""):h});
-on("modelSig.sig",function(h){return sigWant(/^@D\.app\.onTap/)?h+"#tapbtns:"+JSON.stringify(D.wall.pois.map(function(p){return tapButtons(p).map(function(m){return m.a})})):h});
+on("modelSig.sig",function(h){return sigWant(/^@D\.app\.onTap/)?h+"#tapbtns:"+JSON.stringify(D.wall.pois.map(function(p){return[tapButtons(p),tapMedia(p),tapItems(D.app.onTap.found,p)]}))+"#tapworld:"+JSON.stringify([D.app.onTap.placement,pv("D.app.onTap.line"),Math.round(tapReachPx())]):h});
 /* App policy: the director's slots on the wall (how many showcases and loops it lets play at once) */
 on("modelSig.sig",function(h){return sigWant(/^@D\.app\.effectPolicy/)?h+"#policy:"+D.app.effectPolicy.showcase+"/"+D.app.effectPolicy.loops:h});
 /* the self-test's texts walk (Lab only) runs on timers under the headless page's virtual time, which a frame loop that never sleeps keeps

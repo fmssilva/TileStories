@@ -1,11 +1,4 @@
-/* The network's notice (services/network.js): the banner over the wall, the small mark under the search, Back online. Every value a
-   theme token. Unity: a UI Toolkit banner on the toast layer (NetworkNoticeView, PROPOSED). */
-.net-note{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);top:calc(var(--ts-touch-target) * 2 + var(--ts-space-4));z-index:var(--ts-layer-toast);display:flex;justify-content:center;pointer-events:none}
-.net-note > *{pointer-events:auto}
-.net-note--banner .ts-message{width:100%}
-.net-note--mark{justify-content:flex-start}
-.net-note--back{top:auto;bottom:calc(var(--ts-navbar-height) * 1px + var(--ts-space-5))}
-.net-mark{display:inline-flex;align-items:center;gap:var(--ts-space-1);min-height:var(--ts-touch-target);padding:0 var(--ts-space-3);border:var(--ts-line-width) solid var(--ts-app-glass-edge);border-radius:var(--ts-pill-radius);
-  background:var(--ts-app-glass);color:var(--ts-ink);font:600 var(--ts-size-chip)/1 var(--ts-font-body);cursor:pointer;appearance:none}
-.net-mark .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size);color:var(--ts-accent-text)}
-.net-note .ts-message__sub{display:block;margin-top:var(--ts-space-1)}
+/* The network's notice (services/network.js): the banner, the Offline mark and Back online under the search, each the
+   message component's app-state form in its dock (components/messages.css: .ts-message--system, .ts-sysdock). Nothing placed here.
+   Unity: SystemNoticeView (PROPOSED) in the SystemNoticeDock. */
+.net-mark .ts-message__text{font-weight:600}

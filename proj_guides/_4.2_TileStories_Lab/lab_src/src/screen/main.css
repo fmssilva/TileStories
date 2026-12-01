@@ -12,9 +12,7 @@
 .mn-view{position:absolute;box-sizing:border-box;border:var(--ts-line-width) solid var(--ts-on-scrim);border-radius:var(--ts-radius-s);background:var(--ts-highlight)}
 .mn-dot{position:absolute;width:var(--ts-space-2);height:var(--ts-space-2);margin:calc(var(--ts-space-1) * -1) 0 0 calc(var(--ts-space-1) * -1);border-radius:50%;background:var(--ts-on-scrim)}
 .mn-dot.dim{opacity:.3}
-/* Help: the hint while the phone points away from the wall */
-.mn-hint{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);top:42%}
-.mn-hint .ts-icon{width:var(--ts-touch-target);height:var(--ts-touch-target)}
+/* the hint (the wall out of view) and the Flat wall mark: the app-state notices in the dock under the search (components/messages.css) */
 /* the zoom buttons, at the screen's trailing edge */
 .mn-zoom{position:absolute;right:var(--ts-space-4);top:44%;display:flex;flex-direction:column;gap:var(--ts-space-2)}
 /* the action bar: the navigation bar component; the guide's slot left empty, the ✦ stands in it (world/guide-button.css) */
@@ -36,7 +34,4 @@
 .mn-ptr.is-tg{border-color:var(--ts-accent);box-shadow:0 0 0 var(--ts-line-width) var(--ts-accent)}
 /* round P10.7c: while Main AR's search is open (its panel and map over the wall) the pointers step back */
 .ph--finding .mn-ptr{visibility:hidden}
-/* a phone without AR (screen/explore.js arOn): the flat wall's small mark under the search, in place of the tracking hint */
-.mn-flat{position:absolute;left:var(--ts-space-4);top:calc(var(--ts-touch-target) * 2 + var(--ts-space-4));display:inline-flex;align-items:center;gap:var(--ts-space-1);min-height:var(--ts-touch-target);padding:0 var(--ts-space-3);
-  border:var(--ts-line-width) solid var(--ts-app-glass-edge);border-radius:var(--ts-pill-radius);background:var(--ts-app-glass);color:var(--ts-ink);font:600 var(--ts-size-chip)/1 var(--ts-font-body);pointer-events:none}
-.mn-flat .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size);color:var(--ts-accent-text)}
+.mn-flat{pointer-events:none}

@@ -21,6 +21,40 @@
 .ts-style-playful .ts-message{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-b-up)}
 .ts-style-playful .ts-message--cue-ink.ts-message--cue{border-image:none;border-color:var(--ts-outline);border-radius:var(--ts-pill-radius);background:var(--ts-ink);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
 
+/* ----- an app-state notice (form system, round M2): solid, never glass, small corners, its status colour on its edge (Edge strip) or
+   its icon's tile (Icon tile); docked by sysNotice. Unity: the ToastView's system class (ts-message--system) ----- */
+.ts-message--system{box-sizing:border-box;border:0;border-left:var(--ts-system-edge) solid var(--ts-system-info);border-radius:var(--ts-radius-s);background:var(--ts-system-bg);color:var(--ts-system-ink);
+  padding:var(--ts-space-2) var(--ts-space-2) var(--ts-space-2) var(--ts-space-3);box-shadow:0 var(--ts-space-1) var(--ts-space-3) var(--ts-elevation-2);font:500 var(--ts-size-chip)/1.3 var(--ts-font-body);text-align:start   /* unity: sprite (the drop shadow) */}
+.ts-message--system .ts-message__icon{color:var(--ts-system-info)}
+.ts-message--system .ts-message__sub{display:block;margin-top:var(--ts-space-1);color:var(--ts-system-ink-2);font-weight:400}
+.ts-message--system .ts-message__text{font-weight:600}
+.ts-message--tone-warn.ts-message--system{border-left-color:var(--ts-system-warn)}
+.ts-message--tone-warn.ts-message--system .ts-message__icon{color:var(--ts-system-warn)}
+.ts-message--tone-ok.ts-message--system{border-left-color:var(--ts-system-ok)}
+.ts-message--tone-ok.ts-message--system .ts-message__icon{color:var(--ts-system-ok)}
+.ts-message--system.ts-message--compact{min-height:var(--ts-touch-target);padding-top:0;padding-bottom:0;font-size:var(--ts-size-caption);cursor:default;appearance:none}
+button.ts-message--system{cursor:pointer}
+/* Icon tile: no strip; the icon in a small square of its status colour, its glyph the notice's ground */
+.ts-message--notice-tile.ts-message--system{border-left-width:0;padding-left:var(--ts-space-2)}
+.ts-message--notice-tile.ts-message--system .ts-message__icon{padding:var(--ts-space-1);border-radius:var(--ts-radius-s);background:var(--ts-system-info);color:var(--ts-system-bg)}
+.ts-message--notice-tile.ts-message--tone-warn .ts-message__icon{background:var(--ts-system-warn);color:var(--ts-system-bg)}
+.ts-message--notice-tile.ts-message--tone-ok .ts-message__icon{background:var(--ts-system-ok);color:var(--ts-system-bg)}
+.ts-style-playful .ts-message--system{border-image:none;border-style:solid;border-color:var(--ts-outline);border-width:var(--ts-outline-width);border-left-width:var(--ts-system-edge);border-left-color:var(--ts-system-info);border-radius:var(--ts-radius-s);
+  background:var(--ts-system-bg);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-style-playful .ts-message--tone-warn.ts-message--system{border-left-color:var(--ts-system-warn)}
+.ts-style-playful .ts-message--tone-ok.ts-message--system{border-left-color:var(--ts-system-ok)}
+.ts-style-playful .ts-message--notice-tile.ts-message--system{border-left-width:var(--ts-outline-width);border-left-color:var(--ts-outline)}
+/* the docks: under the search, over the bar; a notice keeps its own width, a banner the dock's */
+.ts-sysdock{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);z-index:var(--ts-layer-toast);display:flex;flex-direction:column;align-items:flex-start;gap:var(--ts-space-2);pointer-events:none}
+.ts-sysdock--top{top:calc(var(--ts-touch-target) * 2 + var(--ts-space-4))}
+.ts-sysdock--bottom{bottom:calc(var(--ts-navbar-height) * 1px + var(--ts-space-5));align-items:center}
+.ts-sysdock__item{max-width:100%;pointer-events:auto}
+.ts-sysdock__item--wide{align-self:stretch}
+.ts-sysdock__item--wide .ts-message{width:100%}
+.ts-message--system.ts-message--stack{border-radius:var(--ts-radius-s)}
+.ts-message--system.ts-message--stack .ts-message__acts{justify-content:flex-end}
+.ts-message--system.ts-message--stack .ts-message__acts .ts-btn{flex:0 0 auto}
+
 /* ----- Badge and tag ----- */
 .ts-badge{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--ts-space-1);padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-chip-radius);
   border:var(--ts-outline-width) solid var(--ts-outline);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);white-space:nowrap}

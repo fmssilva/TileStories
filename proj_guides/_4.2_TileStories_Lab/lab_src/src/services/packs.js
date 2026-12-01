@@ -35,9 +35,8 @@ function packState(){return TXT({none:"pack_get",waiting:"pack_waiting",loading:
 /* ----- the offer: once, after the consent, on the network the rule allows; a banner, never a second modal ----- */
 function packOfferDue(){return D.app.packs.offer!=="never"&&!P.packs.offered&&P.packs.full==="none"&&netWifi()&&!ui.fbx.consent}
 function packOfferShow(){if(!packOfferDue())return false;P.packs.offered=true;ui.packOffer=true;packOfferPaint();return true}
-function packOfferPaint(){ph.querySelectorAll(".pk-offer").forEach(function(x){x.remove()});if(!ui.packOffer)return;var w=document.createElement("div");w.className="pk-offer";
-  w.innerHTML=compHtml("message",{form:"banner",icon:"cloud",stack:true,text:TXT("pack_offer_title"),sub:fmt(TXT("pack_offer_line"),mediaMB(packSize("full"))),
-    actions:[{label:TXT("pack_offer_yes"),attrs:' data-pk="load"'},{label:TXT("pack_offer_no"),attrs:' data-pk="later"'}]});ph.appendChild(w)}
+function packOfferPaint(){sysNotice("pack","top",ui.packOffer?compHtml("message",{form:"system",tone:"info",icon:"cloud",stack:true,text:TXT("pack_offer_title"),sub:fmt(TXT("pack_offer_line"),mediaMB(packSize("full"))),
+    actions:[{label:TXT("pack_offer_yes"),attrs:' data-pk="load"'},{label:TXT("pack_offer_no"),attrs:' data-pk="later"'}]}):"","pk-offer ts-sysdock__item--wide")}
 on("fb.consent",function(){setTimeout(packOfferShow,0)});
 on("start.done",function(){if(!fbMetricsOn())setTimeout(packOfferShow,0)});
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-pk]");if(!t)return;e.preventDefault();e.stopPropagation();var k=t.dataset.pk;

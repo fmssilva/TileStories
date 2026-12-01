@@ -1,6 +1,6 @@
 // test10y (Playwright + the installed Edge): node test10y.js -> PASS/FAIL per check. Merge P3.5a2, the Editor as an outline (EDITOR_INDEX
 // v2.3 §0.1, §0.2, §4.3; editor/tree.js, editor/plan.js, editor/accordion.js, editor/marker-tab.js, core/content.js's poiList, screen/explore.js).
-// [outline] each tab by a real click on its button (fresh: level 1, nothing opened): its first line is §0.2's, word for word; every
+// [outline] each tab by a real click on its button (fresh: level 1, nothing opened): its first line is EditorIndex.json's (tabs[].line), word for word; every
 //   level-1 node open when it holds a level-2 part or is a list, else one collapsed line; every level-2 part one collapsed line; nothing
 //   deeper open; each level-1 line that holds something has its count.
 // [todo] every planned node, and every partly built node, draws exactly its TODO lines (ED_NODES' todo), each with its round (P3.3, P3.4,
@@ -15,7 +15,8 @@
 const { chromium, labUrl } = require('./pw');
 const fs = require('fs'), path = require('path');
 const url = labUrl('#probe');
-const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'utf8');
+// the index's source, EditorIndex.json: each tab's first line (tabs[].line; EDITOR_INDEX.md's §0.2 is rendered from it)
+const INDEX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', '..', 'TileStories', 'Assets', 'Framework', 'PoiEditor', 'EditorIndex.json'), 'utf8'));
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
   const p = await b.newPage({ viewport: { width: 1600, height: 1000 } });
@@ -32,7 +33,7 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
   await R('LAB.rowDemo=false;D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;ui.view="main";ui.stop="closed";ui.level=1;ui.op={};renderPhone(false);""');
 
   // ---------- [outline] each tab at first open, by a real click on its button ----------
-  const FIRST = {}; INDEX.slice(INDEX.indexOf('### 0.2'), INDEX.indexOf('\n---', INDEX.indexOf('### 0.2'))).split(/\r?\n/).forEach(l => { const m = /^\| (\d) (.+?) \| (.+) \|$/.exec(l); if (m) FIRST[m[1]] = [m[2], m[3]] });
+  const FIRST = {}; INDEX.tabs.filter(t => t.labTab).forEach(t => { FIRST[t.number] = [t.name, t.line] });
   const tabs = await R('ED_TABS.map(function(t){return[t.id,t.label]})');
   for (const [i, [t, label]] of tabs.entries()) {
     await p.click(`.utabs [data-tab="${t}"]`); await W(250);
@@ -43,7 +44,7 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
       var f=ed.querySelector(":scope > .edfirst .edfirst__t");[lv1,lv2,deep,f?f.textContent:null,ui.tab]`);
     const bad1 = r[0].filter(n => n.open !== n.want).map(n => n.id + (n.open ? ' open' : ' shut'));
     const want = FIRST[i + 1] || [];
-    ok(`[outline] ${label} (a real click on its tab): its first line is EDITOR_INDEX §0.2's (${want[0]}), word for word`, r[4] === t && r[3] === want[1], [r[3], want[1]]);
+    ok(`[outline] ${label} (a real click on its tab): its first line is EditorIndex.json's (${want[0]}), word for word`, r[4] === t && r[3] === want[1], [r[3], want[1]]);
     ok(`[outline] ${label}: ${r[0].length} level-1 nodes, open when they hold a level-2 part or a list (${r[0].filter(n => n.open).length} open), the rest one collapsed line; every level-2 part collapsed; nothing deeper open`,
       r[0].length > 0 && bad1.length === 0 && r[1].length === 0 && r[2].length === 0, { bad1, lv2: r[1], deep: r[2] });
     ok(`[outline] ${label}: every level-1 line that holds something says its count`, r[0].every(n => !n.body || /^\d+ /.test(n.count)), r[0].map(n => n.id + ':' + n.count));

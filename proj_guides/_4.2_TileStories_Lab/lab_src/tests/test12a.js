@@ -9,8 +9,8 @@
 // [rise]   the showcase place's look (The lost building rises) plays its clip (the model's drawn pixels grow over the rise), a place whose
 //          use picks Stands shows it at once (no clip), and the gate lowers it: Calm a fade, Reduce Motion the model at once.
 // [360]    a real drag turns the panorama, inline (across: the yaw and the pixels change, the pitch holds) and full screen (both ways).
-// [ontap]  On tap on the Ribeira Palace's place: 3D and 360 are round buttons in the one row with Story, Tour, Ask and Save; a real click
-//          on each opens its full-screen host, the close goes back to the wall; App › 1.3 › On tap › 3D Off hides that button.
+// [ontap]  On tap on the Ribeira Palace's place (round M2): 3D and 360 are round buttons in Media's chooser (a real click on Media);
+//          a real click on each opens its full-screen host, the close goes back to the wall; App › 1.3 › On tap › Media without 3D leaves it out.
 // [locate] the Locate pin shows on the card at Half and hides under every full-screen medium (Compare, the viewer, 3D, 360), back on
 //          their close.
 // MUTATE=1 (or a list: 3d, rise, 360, ontap, locate): the wall keeps its own start yaw; the rise ignores the gate; a drag never turns
@@ -28,7 +28,7 @@ const { chromium, labUrl } = require('./pw');
   if (MUT.includes('3d')) { await R('var _mw=modelWallOf;modelWallOf=function(id){var m=_mw(id);if(m)m.cfg=Object.assign({},m.cfg,{key:"wallcopy",start_yaw:0});return m};""'); console.log('MUTATION: the wall keeps its own copy of the configuration') }
   if (MUT.includes('rise')) { await R('effectGate=function(){return{form:"full",how:"play"}};""'); console.log('MUTATION: the rise ignores the gate') }
   if (MUT.includes('360')) { await R('panoView=function(st){return{yaw:st.yaw,pitch:st.pitch,fov:st.fov}};""'); console.log('MUTATION: a drag never turns the panorama') }
-  if (MUT.includes('ontap')) { await R('TAP_MEDIA=TAP_MEDIA.filter(function(m){return m.a!=="model_screen"&&m.a!=="pano"});""'); console.log('MUTATION: On tap without 3D and 360') }
+  if (MUT.includes('ontap')) { await R('D.app.onTap.media=D.app.onTap.media.filter(function(m){return m.action!=="model_screen"&&m.action!=="pano"});""'); console.log('MUTATION: On tap without 3D and 360') }
   if (MUT.includes('locate')) { await R('var _ms=document.createElement("style");_ms.textContent="#ph .ts-locate{display:flex!important}";document.head.appendChild(_ms);""'); console.log('MUTATION: the pin shown over the full screen') }
   await R('P.gdVisitor&&(P.gdVisitor.prefs.tips="off");if(typeof gdStop==="function")gdStop("test");D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;LAB.previewBar=false;D.guide.mascot=false;ui.device="phone_p";""');
   // a canvas's drawn pixels: their count (alpha over 0) and a hash of their colours
@@ -105,19 +105,17 @@ const { chromium, labUrl } = require('./pw');
   await click('[data-mvclose]'); await W(300);
   ok('[360] a real drag turns the panorama: inline across (the yaw and the pixels change, the pitch holds), full screen both ways', pOk && pfOk && q1[0] !== q0[0] && q1[1] === q0[1] && pa && pb && pa.h !== pb.h && q2[0] !== q1[0] && q2[1] !== q1[1], { pOk, pfOk, q0, q1, q2 });
 
-  // ---------- [ontap] the 3D and 360 buttons ----------
-  const tapRib = async () => { await wall(); await R('tapOpen("ribeira_palace");""'); await W(700) };
+  // ---------- [ontap] the 3D and 360 buttons, in Media's chooser ----------
+  const tapRib = async () => { await wall(); await R('tapOpen("ribeira_palace");""'); await W(900); await click('.tapc [data-tapact="media"]'); await W(500) };
   await tapRib();
-  const acts = await J('[].map.call(ph.querySelectorAll(".tapc [data-tapact]:not(.tap-tag)"),function(b){return[b.dataset.tapact,b.classList.contains("ts-ibtn"),b.parentElement===ph.querySelector(".tapc button[data-tapact=\\"card\\"]").parentElement]})');
-  ok('[ontap] On tap on the Ribeira Palace: 3D and 360 are round buttons in the one row with Story, Tour, Ask and Save', ['model_screen', 'pano', 'card', 'tour', 'ask', 'save'].every(k => acts.some(a => a[0] === k && a[1] && a[2])), acts);
-  /* the row scrolls sideways past 6 buttons (call 60 a's 8 in one row): the visitor swipes it to the button, then taps */
-  const inRow = a => R(`var b=ph.querySelector('.tapc button[data-tapact="${a}"]');if(b)b.scrollIntoView({block:"nearest",inline:"nearest"});""`);
-  await inRow('model_screen'); await W(300); await click('.tapc [data-tapact="model_screen"]'); const o1 = await until('ui.view==="model"&&!!ph.querySelector(\'[data-m3d="full"].ts-model--ready\')', 15000); const o1b = await J('[ui.model&&ui.model.from,ui.model&&ui.model.key]');
+  const acts = await J('[].map.call(ph.querySelectorAll(".tapc .tap-media [data-tapact]"),function(b){return[b.dataset.tapact,b.classList.contains("ts-ibtn")]})');
+  ok('[ontap] On tap on the Ribeira Palace: Media (a real click) opens its chooser, 3D and 360 round buttons in it', ['model_screen', 'pano'].every(k => acts.some(a => a[0] === k && a[1])), acts);
+  await click('.tapc .tap-media [data-tapact="model_screen"]'); const o1 = await until('ui.view==="model"&&!!ph.querySelector(\'[data-m3d="full"].ts-model--ready\')', 15000); const o1b = await J('[ui.model&&ui.model.from,ui.model&&ui.model.key]');
   await click('[data-mvclose]'); await W(400); const o2 = await J('[ui.view,ui.stop]');
-  await tapRib(); await inRow('pano'); await W(300); await click('.tapc [data-tapact="pano"]'); const o3 = await until('ui.view==="pano"&&!!ph.querySelector(\'[data-pano="full"].ts-pano--ready\')', 15000);
+  await tapRib(); await click('.tapc .tap-media [data-tapact="pano"]'); const o3 = await until('ui.view==="pano"&&!!ph.querySelector(\'[data-pano="full"].ts-pano--ready\')', 15000);
   await click('[data-mvclose]'); await W(400); const o4 = await J('[ui.view,ui.stop]');
-  await R('D.app.onTap.model_screen="off";""'); await tapRib(); const o5 = await J('[].map.call(ph.querySelectorAll(".tapc [data-tapact]"),function(b){return b.dataset.tapact})'); await R('D.app.onTap.model_screen="auto";tapClose();""');
-  ok('[ontap] a real click on 3D and on 360 opens its full-screen host (the place\'s block by its key), the close goes back to the wall; 3D Off hides that button', o1 && o1b[0] === 'tap' && o1b[1] === 'b_3d' && o2[0] === 'main' && o2[1] === 'closed' && o3 && o4[0] === 'main' && o5.indexOf('model_screen') < 0 && o5.indexOf('pano') >= 0, { o1, o1b, o2, o3, o4, o5 });
+  await R('window._md=D.app.onTap.media.slice();D.app.onTap.media=D.app.onTap.media.filter(function(m){return m.action!=="model_screen"});""'); await tapRib(); const o5 = await J('[].map.call(ph.querySelectorAll(".tapc [data-tapact]"),function(b){return b.dataset.tapact})'); await R('D.app.onTap.media=_md;tapClose();""');
+  ok('[ontap] a real click on 3D and on 360 in the chooser opens its full-screen host (the place\'s block by its key), the close goes back to the wall; Media without 3D leaves it out', o1 && o1b[0] === 'tap' && o1b[1] === 'b_3d' && o2[0] === 'main' && o2[1] === 'closed' && o3 && o4[0] === 'main' && o5.indexOf('model_screen') < 0 && o5.indexOf('pano') >= 0, { o1, o1b, o2, o3, o4, o5 });
 
   // ---------- [locate] the pin under a full-screen medium ----------
   const pinShown = () => R('(function(){var l=ph.querySelector(".ts-locate");if(!l)return false;var r=l.getBoundingClientRect();return getComputedStyle(l).display!=="none"&&r.width>0})()');

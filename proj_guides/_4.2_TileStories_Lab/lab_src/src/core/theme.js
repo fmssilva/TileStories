@@ -105,7 +105,7 @@ D.theme={key:"default",defaultMode:"light",
     3px over it), D1 the small icon button (close, back) */
  card:{
   lengths:[
-    {name:"--ts-pill-radius",value:"24px"},{name:"--ts-chip-radius",value:"16px"},{name:"--ts-icon-stroke",value:"2px"},
+    {name:"--ts-pill-radius",value:"24px"},{name:"--ts-system-edge",value:"4px",proposed:true,awaiting:true,note:"round M2 system notices (2026-12-01): the tinted edge of an app-state notice (its status colour)",unity:"ThemeAsset length; SystemNoticeView (PROPOSED)"},{name:"--ts-chip-radius",value:"16px"},{name:"--ts-icon-stroke",value:"2px"},
     {name:"--ts-chrome-disc",value:"36px"},
     /* the registry's parts (src/components/, merge P3.2) read these card-level metrics as Unity has them */
     {name:"--ts-chip-height",value:"32px"},{name:"--ts-pill-min-width",value:"96px"},{name:"--ts-chosen-border",value:"2px"},
@@ -209,7 +209,13 @@ D.theme={key:"default",defaultMode:"light",
       {name:"--ts-picture-dim",value:"#000000@0",proposed:true,note:"call 17 F27: none in light; black at 8 % over block pictures in dark"},
       {name:"--ts-wall-mark",value:"#F2B544",proposed:true,note:"the guide's marks on the wall (the found and near rings, the glint, the pointer): the camera is their ground, so one gold in both modes, with a --ts-chrome-glass-hero halo"},
       {name:"--ts-correct-fill",value:"#17541B@0.1",proposed:true,note:"a right answer's wash (--ts-correct at 10 %): its words stay --ts-ink, 7:1"},
-      {name:"--ts-wrong-fill",value:"#8E1B12@0.08",proposed:true,note:"a wrong answer's wash (--ts-wrong at 8 %)"}],
+      {name:"--ts-wrong-fill",value:"#8E1B12@0.08",proposed:true,note:"a wrong answer's wash (--ts-wrong at 8 %)"},
+      {name:"--ts-system-bg",value:"#FFFFFF",proposed:true,awaiting:true,note:"round M2 system notices (2026-12-01): an app-state notice's solid ground (offline, back online, the flat wall, the wall out of view, the pack offer): never glass, so it never reads as a place label",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-ink",value:"#14110D",proposed:true,awaiting:true,note:"its words",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-ink-2",value:"#3D362D",proposed:true,awaiting:true,note:"its second line",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-info",value:"#1E3A8A",proposed:true,awaiting:true,note:"the tone of a notice that informs (the flat wall, the wall out of view, the pack offer): its edge and icon, 3:1 on its ground",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-warn",value:"#A35400",proposed:true,awaiting:true,note:"the tone of a notice that warns (offline, slow network)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-ok",value:"#2E7D32",proposed:true,awaiting:true,note:"the tone of a notice that confirms (back online)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"}],
     lengths:[
       {name:"--ts-rim-band",value:"3px"}],
     numbers:[
@@ -289,7 +295,13 @@ D.theme={key:"default",defaultMode:"light",
       {name:"--ts-aurora-light-2",value:"#38BDF8@0.09",proposed:"developer 2026-11-17, call 15",note:"call 15 B28: capped at 9 %"},
       {name:"--ts-picture-dim",value:"#000000@0.08",proposed:true,note:"call 17 F27"},
       {name:"--ts-wall-mark",value:"#F2B544",proposed:true},
-      {name:"--ts-correct-fill",value:"#8FD19E@0.1",proposed:true,note:"dark at 10 %: at 14 % the ink over a card fell to 6.6:1 (Premium) and 6.3:1 (Playful)"},{name:"--ts-wrong-fill",value:"#F2A38F@0.12",proposed:true}],
+      {name:"--ts-correct-fill",value:"#8FD19E@0.1",proposed:true,note:"dark at 10 %: at 14 % the ink over a card fell to 6.6:1 (Premium) and 6.3:1 (Playful)"},{name:"--ts-wrong-fill",value:"#F2A38F@0.12",proposed:true},
+      {name:"--ts-system-bg",value:"#2A2621",proposed:true,awaiting:true,note:"an app-state notice's solid ground (offline, back online, the flat wall, the wall out of view, the pack offer)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-ink",value:"#F6F1E8",proposed:true,awaiting:true,note:"its words",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-ink-2",value:"#D9D1C3",proposed:true,awaiting:true,note:"its second line",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-info",value:"#9DB4F5",proposed:true,awaiting:true,note:"the tone of a notice that informs (the flat wall, the wall out of view, the pack offer): its edge and icon, 3:1 on its ground",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-warn",value:"#F0A04B",proposed:true,awaiting:true,note:"the tone of a notice that warns (offline, slow network)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"},
+      {name:"--ts-system-ok",value:"#7FCB83",proposed:true,awaiting:true,note:"the tone of a notice that confirms (back online)",unity:"ThemeAsset colour role; SystemNoticeView (PROPOSED)"}],
     lengths:[
       {name:"--ts-rim-band",value:"1px"}],
     numbers:[
@@ -349,13 +361,15 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-bg",value:"#F7F2E7"},{name:"--ts-sheet-open",value:"#FFF8EC"},{name:"--ts-panel",value:"#FFF8EC"},{name:"--ts-ink",value:"#1B1446"},
        {name:"--ts-ink-2",value:"#3B3272"},{name:"--ts-app-glass",value:"#FFF8EC@0.96"},{name:"--ts-app-glass-edge",value:"#1B1446"},
        {name:"--ts-tonal",value:"#FFFDF8"},{name:"--ts-outline",value:"#1B1446"},{name:"--ts-shadow-hard",value:"#0E2466"},
-       {name:"--ts-wall-label",value:"#FFFFFF@0.96"},{name:"--ts-wall-label-ink",value:"#1B1446"}]}},{key:"dark",tokens:{
+       {name:"--ts-wall-label",value:"#FFFFFF@0.96"},{name:"--ts-wall-label-ink",value:"#1B1446"},
+       {name:"--ts-system-bg",value:"#FFFDF8"},{name:"--ts-system-ink",value:"#1B1446"},{name:"--ts-system-ink-2",value:"#3B3272"},{name:"--ts-system-info",value:"#2546C8"},{name:"--ts-system-warn",value:"#A35400"},{name:"--ts-system-ok",value:"#2E7D32"}]}},{key:"dark",tokens:{
      colours:[
        {name:"--ts-bg",value:"#10173A"},{name:"--ts-surface",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-surface-2",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-bar",value:"#263070",proposed:"developer 2026-11-17, call 10"},
        {name:"--ts-sheet-open",value:"#182050",proposed:"developer 2026-11-17, call 10"},{name:"--ts-panel",value:"#182050",proposed:"developer 2026-11-17, call 10"},{name:"--ts-ink",value:"#FFF8EC"},{name:"--ts-ink-2",value:"#DCD6F5"},
        {name:"--ts-app-glass",value:"#182050@0.97",proposed:"developer 2026-11-17, call 10"},{name:"--ts-app-glass-edge",value:"#060A22",proposed:"developer 2026-11-17, call 10"},{name:"--ts-tonal",value:"#263070"},
        {name:"--ts-outline",value:"#060A22",proposed:"developer 2026-11-17, call 10"},{name:"--ts-shadow-hard",value:"#060A22"},{name:"--ts-action-button",value:"#263070",proposed:"developer 2026-11-17, call 10"},
-       {name:"--ts-tag",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label",value:"#10173A@0.94",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label-ink",value:"#FFFFFF"}]}}],type:{"displayFont": "fredoka_semibold"},
+       {name:"--ts-tag",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label",value:"#10173A@0.94",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label-ink",value:"#FFFFFF"},
+       {name:"--ts-system-bg",value:"#263070"},{name:"--ts-system-ink",value:"#FFF8EC"},{name:"--ts-system-ink-2",value:"#DCD6F5"},{name:"--ts-system-info",value:"#AFC0FF"},{name:"--ts-system-warn",value:"#FFB45C"},{name:"--ts-system-ok",value:"#8FD99A"}]}}],type:{"displayFont": "fredoka_semibold"},
    own:{accent:"cobalt",roundness:"round",density:"comfortable",glass:"solid",motion:"follow",edges:"clear",cards:"medium",shadows:"standard",focus:"accent"},
    /* (the component options' Playful values are the options' own Playful cells: src/components/, an option's def by style) */
    },

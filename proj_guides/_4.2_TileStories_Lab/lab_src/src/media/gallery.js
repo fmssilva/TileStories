@@ -59,6 +59,8 @@ ph.addEventListener("pointerdown",function(e){var t=e.target.closest&&e.target.c
   var up=function(ev){document.removeEventListener("pointerup",up,true);var dx=ev.clientX-x0,dy=ev.clientY-y0;if(Math.abs(dx)>=GALLERY_SWIPE&&Math.abs(dx)>Math.abs(dy)){turn(t,dx<0?1:-1);feedback("slide");t.dataset.swiped="1"}};
   document.addEventListener("pointerup",up,true)},true);
 /* ----- the full-screen host: the viewer ----- */
+/* the place's pictures in the viewer as an action (the one registry: On tap's media) */
+actionDef("gallery",{name:"Gallery",icon:"gallery",word:"tap_gallery",offers:function(p){return galleryPics(p.card).length>0},run:function(id,why){galleryOpen(id,0,why||"tap");return true}});
 function galleryOpen(pointId,at,from,order){ui.gallery={point:pointId||(ui.m&&ui.m.poi)||"painting",from:from||"card",order:order||""};ui.viewerAt=at||0;goScreen("viewer");renderPhone(false);emit("gallery.opened",ui.gallery)}
 /* the viewer's pictures: the point's, in the order of the gallery it was opened from (the Gallery page: the card's Gallery block's look) */
 function galleryViewerPics(){return galleryOrder(galleryPics(ui.gallery&&ui.gallery.point),ui.gallery&&ui.gallery.order)}

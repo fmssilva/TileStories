@@ -8,9 +8,9 @@
    - messages and metrics wait on the phone and go when the network is back (feedback/feedback.js's outbox: waiting, then sent);
    - a Learn more link waits (net_link_wait); the visit pack's download waits for Wi-Fi (services/packs.js);
    - a slow network: anything live waits at most App › 1.5 › Without a network › A slow network waits (6 s), then takes its offline form.
-   The visitor sees one notice when the network drops: a slim banner over the wall, then a small mark until it is back (Tell the
-   visitor: Banner, then a mark · A mark only); a card open at the time shows its own offline state instead (Detail Card › 4.6 ›
-   Loading and states › Offline). When the network comes back: "Back online", and what waited is sent.
+   The visitor sees one notice when the network drops: a banner under the search, then a small mark until it is back (Tell the
+   visitor: Banner, then a mark · A mark only), each the message component's app-state form in the dock (components/messages.js sysNotice); a card open at the time shows its own offline state instead (Detail Card › 4.6 ›
+   Loading and states › Offline). When the network comes back: "Back online" in the mark's place, and what waited is sent.
    State: D.app.offline (the author's), LAB.phone.net (the preview bar's stand-in for the phone's network, phone/preview-bar.js:
    null = this computer's, "mobile", "slow", "offline"), ui.net (what the notice shows now).
    Unity PROPOSED: NetworkService (Application.internetReachability: NotReachable, ReachableViaCarrierDataNetwork,
@@ -54,15 +54,14 @@ function netFollow(){var n=netNow(),was=ui.net.state;if(n===was)return;ui.net.st
 // Every joiner of a point returns a count: their sum (what waited and was sent)
 function emit0(n){var l=extPoint(n),s=0;for(var i=0;i<l.length;i++)s+=+l[i]()||0;return s}
 // Draw the notice over the phone (the wall's chrome; any screen but the first pages)
-function netPaint(){ph.querySelectorAll(".net-note").forEach(function(x){x.remove()});var s=ui.net.shown,n=netNow();if(!s)return;
-  var slow=n==="slow",w=document.createElement("div");w.className="net-note net-note--"+s;
-  if(s==="banner")w.innerHTML=compHtml("message",{form:"banner",icon:"cloud",text:TXT(slow?"net_slow_title":"state_offline_title"),sub:TXT(slow?"net_slow_line":"net_off_line"),actions:[{label:TXT("net_ok"),attrs:' data-netok="1"'}]});
-  else if(s==="mark")w.innerHTML='<button type="button" class="net-mark" data-netmark="1" aria-label="'+TXH(slow?"net_slow_title":"state_offline_title")+'">'+uiIcon("cloud")+'<span>'+TXH(slow?"net_mark_slow":"net_mark")+'</span></button>';
-  else w.innerHTML=compHtml("message",{form:"toast",icon:"check",text:TXT("net_back"),sub:ui.net.sent?TXT("net_back_sent"):""});
-  ph.appendChild(w)}
+function netPaint(){var s=ui.net.shown,n=netNow(),slow=n==="slow",h="";
+  if(s==="banner")h=compHtml("message",{form:"system",tone:"warn",icon:"cloud",text:TXT(slow?"net_slow_title":"state_offline_title"),sub:TXT(slow?"net_slow_line":"net_off_line"),actions:[{label:TXT("net_ok"),attrs:' data-netok="1"'}]});
+  else if(s==="mark")h=compHtml("message",{form:"system",tone:"warn",icon:"cloud",compact:true,button:true,text:TXT(slow?"net_mark_slow":"net_mark"),hook:"net-mark",attrs:' data-netmark="1" aria-label="'+TXH(slow?"net_slow_title":"state_offline_title")+'"'});
+  else if(s)h=compHtml("message",{form:"system",tone:"ok",icon:"check",text:TXT("net_back"),sub:ui.net.sent?TXT("net_back_sent"):""});
+  /* the system notices' docks (components/messages.js sysNotice): the banner, the mark and Back online under the search: the mark turns into Back online in its place */
+  sysNotice("net","top",h,"net-note net-note--"+s+(s==="banner"?" ts-sysdock__item--wide":""))}
 // A short line over the phone for a moment (a Learn more link that waits): the toast on its layer
-function netSay(text){ph.querySelectorAll(".net-say").forEach(function(x){x.remove()});var w=document.createElement("div");w.className="net-say ts-message__place";
-  w.innerHTML=compHtml("message",{form:"toast",icon:"cloud",text:text});ph.appendChild(w);clearTimeout(ui.net.sayT);ui.net.sayT=setTimeout(function(){w.remove()},netSlowMs()/2)}
+function netSay(text){sysNotice("net-say","top",compHtml("message",{form:"system",tone:"warn",icon:"cloud",text:text}),"net-say");clearTimeout(ui.net.sayT);ui.net.sayT=setTimeout(function(){sysNotice("net-say","top","")},netSlowMs()/2)}
 /* OK folds the banner to the mark; the mark opens the banner again */
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-netok],[data-netmark]");if(!t)return;e.stopPropagation();e.preventDefault();
   ui.net.shown=t.dataset.netok?"mark":"banner";netPaint()},true);
