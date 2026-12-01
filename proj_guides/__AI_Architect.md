@@ -54,6 +54,10 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
   - Yours: Opus Medium (reviews); Opus High (domain plans, hard calls).
 - **Subagents** for research/audits (skill `subagents`); never verdicts, commits, guide edits.
 - **Parallel:** keep the heavy lane (1 Unity, 1 heavy run) busy; beside it only light work (maps, kits, briefs, pages, publishing). Prepare the next brief, kit, questions while a round runs.
+- **Lab ahead of Unity** (the developer, 2026-12-01): Unity never waits on the Lab.
+  - Lab round Ln (`_6.0` §5) done + decided + Mn brief written before Unity starts Mn; target 2 Lab rounds ahead.
+  - Next Lab brief written while the current Lab round runs; launch it the moment the last one is committed.
+  - Unity about to idle → a Unity-only round (test-suite, kit port, health, spike), never a half-ready block.
 
 ## 6. Brief and launch
 - Replace only `__AI_worker.md`'s `## And now:` section. Standing rules never go there; a round's own decisions go only there, never in a guide.
