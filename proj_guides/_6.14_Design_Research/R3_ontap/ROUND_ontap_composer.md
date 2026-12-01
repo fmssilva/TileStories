@@ -58,7 +58,7 @@ Also in this round (Architect, 2026-12-01):
   - **Easy to tap while moving:** the hit area stays at the rest position, grown by the amplitude.
   - The visual moves ≤ 4 pt and ≤ 3°.
   - The motion pauses while a finger is down, and for 1 s after.
-  - Test it in test15m: a tap at the rest centre, at every phase, opens the right action.
+  - Test it in test15n: a tap at the rest centre, at every phase, opens the right action.
 - **Frame guard** (the effects' live budget; the rule + its 1.2.5 rows; Unity `EffectDirector` in M3):
   - when the frame time stays over its budget (33 ms) for 2 s, loops drop one form (Full → Calm → still), lowest priority first;
   - they come back after 10 s under budget;
@@ -83,14 +83,14 @@ Build:
    - Media open per sub-button mode.
 TEST PLAN:
 - Baseline: none.
-- Tier Feature: new `test15m` [compose] with:
+- Tier Feature: new `test15n` [compose] with:
   - every combination of Body × Buttons place × Line × Sub-buttons × Layers on both Styles, resolved: no exception; the plan inside the screen band; buttons ≥ 44 pt; 0 px of words overlapping; contrast ≥ 4.5:1;
   - the fallback warnings named;
   - recipes round-trip;
   - `MUTATE=1` drops a `needs` check and goes red.
 - Also test15j, test15k, test10x, test10y, `runtest8 -tabs app`.
 - Heavy lock for every run. ≤ 20 min.
-Stop when: the composer, the 9 recipes, the 1.3.5 rows and the prints are done, and test15m and the Feature tier are green.
+Stop when: the composer, the 9 recipes, the 1.3.5 rows and the prints are done, and test15n and the Feature tier are green.
 Docs: `PROTOTYPE_STRUCTURE.md` rows, module headers, `EditorIndex.json` 1.3.5 rows (`render_index.py --check`).
 Out: Unity; publishing. Paid calls: none. Git: none.
 WORKER MODEL: Opus + high (geometry, many looks). SUBAGENTS: at most one, for the Def records (Sonnet + medium).
