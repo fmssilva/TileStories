@@ -6,7 +6,8 @@
 <title>M2 · Validação</title>
 <style>
 :root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1d1f24;--ink2:#5a5f69;--line:#e2ddd2;--accent:#1f4aa8;--ok:#1e7a46;--new:#9a5b00;--warn:#a33a2b;--chip:#ece7dc}
-@media (prefers-color-scheme:dark){:root{--bg:#15171b;--card:#1e2126;--ink:#eceae4;--ink2:#a7abb3;--line:#30343b;--accent:#8fb0ff;--ok:#6fd39b;--new:#f2b75a;--warn:#ff9a8a;--chip:#2a2e35}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--card:#1e2126;--ink:#eceae4;--ink2:#a7abb3;--line:#30343b;--accent:#8fb0ff;--ok:#6fd39b;--new:#f2b75a;--warn:#ff9a8a;--chip:#2a2e35}}
+:root[data-theme="dark"]{--bg:#15171b;--card:#1e2126;--ink:#eceae4;--ink2:#a7abb3;--line:#30343b;--accent:#8fb0ff;--ok:#6fd39b;--new:#f2b75a;--warn:#ff9a8a;--chip:#2a2e35}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:980px;margin:0 auto;padding:16px}
@@ -40,7 +41,7 @@ code{background:var(--chip);padding:1px 5px;border-radius:5px;font-size:.88em}
 <main>
 <h1>M2 · Serviços e a app à volta da parede</h1>
 <p class="lede">Página de validação, 2026-12-01. Cada funcionalidade tem o que o visitante vê, os prints (o telemóvel e o seu sítio no Editor), como a ver no Lab, onde se configura e o estado. No fim estão as perguntas, cada uma com a recomendação, e a lista de 15 minutos.</p>
-<p class="lede"><b>Abrir o Lab:</b> na pasta <code>lab_src</code>, <code>python build.py</code> e <code>python tools/serve.py</code>, depois <code>http://localhost:8642/lab_src/tilestories-lab.html</code>. A barra de pré-visualização (EDITOR) fica por baixo do telemóvel. Os botões novos são <b>Network</b> (rede: deste computador, dados móveis, lenta, sem rede) e <b>AR / No AR</b>.</p>
+<p class="lede"><b>Abrir o Lab:</b> <a href="https://claude.ai/artifact/7JRP5QuZwQNg3592A59ATc">o Lab publicado</a> (ou localmente: <code>python build.py</code> e <code>python tools/serve.py</code>). A barra de pré-visualização (EDITOR) fica por baixo do telemóvel. Os botões novos são <b>Network</b> (rede: deste computador, dados móveis, lenta, sem rede) e <b>AR / No AR</b>.</p>
 <p class="lede"><b>Legenda:</b> <span class="st ok">OK</span> já estava bem · <span class="st new">NOVO</span> feito nesta ronda · <span class="st q">PERGUNTA</span> precisa de ti.</p>
 
 <nav class="toc">
@@ -235,7 +236,7 @@ code{background:var(--chip);padding:1px 5px;border-radius:5px;font-size:.88em}
 <h2>Perguntas para ti</h2>
 <div class="q"><h3>1. Que serviço recebe os relatórios de erros?</h3>
 <p>Quando a app falha, um serviço recebe o que aconteceu, para corrigirmos antes do piloto. (a) Sentry, plano grátis, dados na UE; (b) Firebase Crashlytics, dados na Google (EUA).</p>
-<p class="rec">Recomendado: (a) Sentry, com os dados na UE, atrás do mesmo sim das métricas.</p></div>
+<p class="rec">Decidido por ti: (a) Sentry, com os dados na UE, atrás do mesmo sim das métricas.</p></div>
 <div class="q"><h3>2. Os ícones «rabiscados» do Playful</h3>
 <p>O Playful usaria o kit de desenhos infantis como ícones. Ainda não há nenhum desenhado. (a) No piloto, os dois estilos usam o mesmo conjunto de linhas; o conjunto Playful entra depois como uma célula de desenho «Icon set», quando houver cerca de 30 ícones; (b) desenhá-los já.</p>
 <p class="rec">Recomendado: (a). Não bloqueia nada e não custa nada agora.</p></div>
