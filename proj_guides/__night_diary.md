@@ -375,3 +375,15 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 ## The M3 Wall kit (1 Dec)
 - `_6.9_M3_Wall_Kit/`, made with no Unity. It has 12 rule types: geometry, units, the U's faces, sections and zones, the tiled copy, the AR session, look-away, On tap and Wall Life. 67 tests, all green; 156 mutations, each one red. It reuses the M2 and WallTime kits.
 - Its 11 questions are decided as recommended (see its README). The Thursday checklist gains the 1 s fade check.
+
+## M1 part 1 (1 Dec)
+- Committed on unity/m1-skeleton. It covers step 0 (DeviceBuild, crash reports to a local file after consent, the frame-time line, the Ask key field in the Android Keystore), step 1's kit steps 1-4 (Split / Assemble; `Apps/LivingRoom/Data/` byte-identical to the kit) and step 2 (WallTime at L5, TimeControlView, CardTimeChip).
+- Gates: EditMode 2327 (0 fail); FULL 1157 (936 pass, 0 fail, 50.2 min); CORE read from FULL (0 fail).
+- The .apk is 258 MB. 305 MB of the packed assets is the room scan in Resources.
+- The builder's questions, decided:
+  - the room scan leaves device builds before the Thursday rebuild;
+  - ConsentRule is kept;
+  - the next order is kit steps 5-10, then the tour step, then the Editor shell;
+  - the time control gets a centred maximum width in the tablet pass;
+  - linking Unity Cloud Diagnostics needs the developer's account (asked).
+- Not merged into master yet: M1's gate needs steps 3-4 and the device check.
