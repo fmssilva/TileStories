@@ -197,39 +197,31 @@ Report extras:
 - the port notes for `_6.9` (the M3 kit: `OnTapComposeRule` + registries + the exhaustive test).
 System notes: no.
 
-## `And now: Unity block M2.0b -- Design system · the hand-off: motion, cues, lists, drawers, the rest of the kit`
-GATE: Unity. Branch: `unity/m2-services` (Unity is open: never switch branches). Lab round L2 runs beside you on Lab paths. Commit nothing.
-**Heavy lock:** as in M2.0 (`C:/Users/franc/AppData/Local/Temp/ts_heavy.lock`). `owner.txt` = lane + tier + what + start time. A run needs ≥ 1.5 GB available (`\Memory\Available MBytes`); under that, wait.
-Goal: finish M2.0 on top of commit 89e4cc9, using that report's hand-off (`proj_guides/__night_diary.md`, last entry).
-Decided (your M2.0 questions):
-1. Dark `--ts-surface-2`: keep Unity's #26231F. The Lab re-checks it in linear light.
-2. Card nav 62/40 stays in CardTokens.uss until the M2 card restyle.
-3. `--ts-phone-max-width` for the AppShell frame: use the Lab's phone frame width if `core/theme.js` or `phone/*.css` has one; else 560 pt, flagged in the report.
-4. The ThemeTokenGuard exemptions are removed in the M2 card restyle.
-5. Haptics: Nice Vibrations (MIT). Add it in this block behind a `IHaptics` port (a null port in the Editor and in tests); its licence is a warning until publish.
-6. Over-long kit headers go to the description migration block; not now.
-7. The Playful display title ("Make the visit yours") looks heavier than the Lab's Fredoka SemiBold. Check the weight and the atlas, and fix it.
+## `And now: Unity block M2.0c -- Design system · the rest of the kit: views, masked image, prints`
+GATE: Unity. Branch: `unity/m2-services` (Unity open: never switch branches). Lab L2b/L2c run beside you on Lab paths. Commit nothing.
+**Heavy lock:** `C:/Users/franc/AppData/Local/Temp/ts_heavy.lock`; `owner.txt` = lane + tier + what + start time. A run needs ≥ 1.5 GB available (`\Memory\Available MBytes`); under that, wait. Import workers are set to 1 desired / 0 standby: leave them.
+Goal: close M2.0 on top of the M2.0b commit, from its hand-off (`proj_guides/__night_diary.md`, last entry).
+Decided (M2.0b questions):
+1. 4.1 Default Mode becomes a reference row "Edit in 1.2.1 ›"; the field moves to `app/design.json` in M2 (with a tested migration), not now.
+2. Knob cells: the scope bar comes in M2; not now.
+3. `ItemListField` is wired on the first real item list (M2 action bar); not now.
+4. `--ts-phone-max-width` 560 pt comes with the entry-screen frame (M2); not now.
+5. Playful display weight: measure the "l" stem in px in the Lab (`ds_approve` sheet) and in the Unity gallery at the same size; fix the SDF atlas (padding / point size) or the size token; before/after prints.
 Build:
-1. `UiMotion`: the 9 presets on `EnterExitPresetRule`; the pivot is an argument; the kit's `exit_fade` maps to the Lab's `exit`. A PlayMode test: "ends at opacity 1" and "Reduced = 0.2 s fade".
-2. `UiCueService`: the 6 cues (PlayOneShot from `proj_guides/_4.2_TileStories_Lab/sfx/ui/`, imported under Services), the haptic per cue through `IHaptics`, and Sounds and Vibration as separate switches.
-3. `ActionRegistry` at boot, plus the `ItemListField` drawer (pick, ↑↓, +/−, ⚠ unknown or over the cap; warns, never locks).
-4. The 1.2.1-1.2.5 drawers (the editor-rows skill), with undo and live push. Capture the POI Editor in the dark skin.
-5. The remaining views: segmented, slider, tile, stamp, sheet, top bar, dialog, bubble, badge, progress bar/ring, media frame, chip-row fade. The 7 card parts on Playful and the knob rules. The three-label-families test.
-6. `TsMaskedImage` UI Shader Graph (`_Motif`, `_ArchRise`, `_Scrim*`, `_Reveal`), plus the RoughFrame spike: Painter2D, rebuilt on resize, with the tail. Report its frame cost in the Editor and name the device check.
-7. Wire Bright light: the AR camera frame → `BrightLightRule` → `ThemeController.SetSun`.
-8. The two missing prints (Choose and Settings, phone landscape), plus the gallery × 4 looks for every new view.
+1. **Views:** segmented, slider, tile, stamp, sheet, top bar, dialog, bubble (on `TsRoughFrame` for Playful), badge, progress bar/ring, media frame, chip-row fade. Each on tokens only (UiKitGuard), each in the ComponentGallery × 4 looks.
+2. **The 7 card parts on Playful** + the knob rules that change them.
+3. **Three label families test:** app chrome, wall content, system notices differ in ≥ 2 of ground, face, shape (EditMode, on resolved styles).
+4. **`TsMaskedImage`** UI Shader Graph (`_Motif`, `_ArchRise`, `_Scrim*`, `_Reveal`) + the view; motif clips match the Lab's `shapes.js` (print side by side).
+5. **The (5) weight fix** above.
+6. **Prints:** gallery × 4 looks for every new view; Choose + Settings phone landscape (they need the screen to scroll: fix the cropping); compare with the Lab's `M2_page/prints/m20/`.
+7. Small: preset lines on 1.2.5 use "·" not "." between values (the font has the middle dot, else ", ").
 TEST PLAN:
-- Baseline: none (89e4cc9 is green on CORE).
-- Tier Feature per step: the new fixtures, plus the PlayMode fixtures a grep for each changed type or token finds, named. ≤ 10 min per run.
-- CORE once at the end (M2.0 is shared ground), ≤ 15 min. No FULL: the Architect runs it at night.
-- Never widen a tier on your own.
-Stop when: 1-8 are built, the prints are compared with the Lab's `m20/` prints, Feature + CORE are green, and `ctx.py --check` has no new findings. Budget stop: 1-4 first; hand off the rest.
+- Baseline: none (M2.0b commit green: CORE + full EditMode).
+- Tier Feature per step: the new fixtures + `UiKitGuard`, `ThemeParityTests`, `DrawingNeverWritesTests`, and `category_names: ["CardSmoke"]` once after step 2. ≤ 10 min per run.
+- No CORE, no FULL (the Architect runs them). Never widen on your own.
+Stop when: 1-7 built, prints compared, Feature green, `ctx.py --check` no new findings. Budget stop: 1-3 first; hand off the rest.
 Docs: `DOMAINS.md` rows; module headers (≤ 15-word line 1).
-Out: On tap (M3); publishing; device builds. Paid calls: none. Git: none.
+Out: On tap (M3); app shell (M2); publishing; device builds. Paid calls: none. Git: none.
 WORKER MODEL: Opus + high. SUBAGENTS: none in Unity.
-Report extras:
-- the views done;
-- the RoughFrame cost;
-- the haptics wiring;
-- each run with its tier and time.
+Report extras: views done; the stem widths (Lab vs Unity, before/after); each run with tier and time.
 System notes: no.
