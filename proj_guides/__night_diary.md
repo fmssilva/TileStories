@@ -387,3 +387,12 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
   - the time control gets a centred maximum width in the tablet pass;
   - linking Unity Cloud Diagnostics needs the developer's account (asked).
 - Not merged into master yet: M1's gate needs steps 3-4 and the device check.
+
+## M1 part 2 (1 Dec)
+- d67651f, on unity/m1-skeleton:
+  - the room scan moved to an Editor-only Resources folder, so device builds drop it (packed assets 405 → 100 MB; DeviceBuild now deletes the old .apk, and the expected .apk is about 97 MB);
+  - kit steps 5-10: WallDataStore, DevSwitchStore, per-document undo, live-push families, the validator, the migrator and the bake;
+  - `config.json` and `generate_config.py` deleted.
+- Gates: EditMode 2369 (0 fail); FULL 1157 (0 fail, 48.1 min); CORE alone 179 with 1 flaky red (LodWallSceneTests, an Immersal ARCameraManager log; green alone 4/4 and in FULL).
+- The builder's questions are decided as recommended: keep the whole-config deep copy until the 300-place measurement; tolerate that Immersal log after a second occurrence; the next order is C (Addressables voice step, clip 97798edb), then D.
+- The builder's lesson: never edit scripts during a test run (the aborted run leaves an Untitled scene that blocks the next run).
