@@ -28,7 +28,7 @@ Shared (both roles) unless tagged [A] / [W]. Role procedures: the packets. Rule 
 - **Scope lock.** No unasked refactor, formatting, extras.
 - **Secrets.** Never print, paste, log, commit a key (`.secrets/`, `keys.local.js`, `.env`, keystores). Never in builds.
 - **Paid calls** only when the brief names them.
-- **One heavy process** (test run, build, Lab walk), ≥ 1.5 GB **available** (Task Manager's Available = free + standby; 16 GB RAM + 15 GB page file, so less only slows, never crashes; the old freezes were two heavy runs at once). Unity: one driver (a subagent only while its caller waits); no worktree / second copy.
+- **One heavy process** (test run, build, Lab walk), ≥ 1.5 GB **available** (Task Manager's Available = free + standby; 16 GB RAM + 15 GB page file, so less only slows, never crashes; the old freezes were two heavy runs at once). Unity: one driver (a subagent only while its caller waits); no worktree / second copy. While another lane holds the lock for a Unity run: no `refresh_unity`, no saves under `Assets/` (a recompile aborts the run). Check memory inside the run step, not before.
 - **Subagent report = input, not proof.** Skill `subagents`.
 - **After a compaction:** re-read the round part (A: `__Architect_Todo.md`) + `__curr_plan_tracker.md`; rerun `ctx.py`.
 

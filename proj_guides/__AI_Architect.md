@@ -49,10 +49,13 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - **Smallest useful round:** fixes first; then 1 new owner, or ≤ 2 heavy kinds, or 4-6 light kinds; ~3-8 files; numbered sub-steps. Two owners = two rounds.
 - Decide engineering yourself; ask only product/architecture trade-offs.
 - **Worker model + effort** (tools + vision required):
-  - Fable: foundations other domains copy (services, shared patterns, composition, data shapes), plans and their critics (the developer, 2026-12-01);
-  - Opus: new owner, cross-cutting refactor, 3D/AR/math/visual design, after a failure;
-  - Sonnet: pattern-following, fixes, Editor rows, fixtures, docs;
-  - Haiku: mechanical, well-specified only;
+  - Pick per task, the lightest that does it well; in doubt, one rung up. Write the reason in the brief.
+  - Three questions: is there a pattern in the repo to copy (yes → lighter)? will others copy this result (yes → heavier)? is the acceptance fully testable (yes → lighter)?
+  - Fable: foundations others copy, undecided design, plans, reviews, critics;
+  - Opus: a new owner on a settled pattern, cross-cutting refactor, 3D/AR/math/visual design;
+  - Sonnet: pattern-following, fixes, Editor rows on a family drawer, fixtures, docs;
+  - Haiku: mechanical, fully specified;
+  - Feedback loop: a round that needed a fix pass for a thinking error → next similar round one rung up; two clean rounds → try one rung down.
   - effort Low mechanical · Medium default · High multi-fixture reds, layout/timing, visual tuning · Max after a failed High.
   - Yours: Opus Medium (reviews); Opus High (domain plans, hard calls).
 - **Subagents** for research/audits (skill `subagents`); never verdicts, commits, guide edits.
@@ -64,7 +67,8 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 
 ## 6. Brief and launch
 - Replace only `__AI_worker.md`'s `## And now:` section. Standing rules never go there; a round's own decisions go only there, never in a guide.
-- **Brief critic before launch** (every round with a new owner, a replaced model or shared ground): one fresh subagent (same model as the worker, read-only, ~10 min) gets the brief + the code it touches and answers: what existing thing does this replace or sit beside; what is ambiguous; what will the developer see first; which acceptance is not testable; what is missing. Fix the brief, then launch. Not for fix rounds.
+- **Plan gate (default, every round but fixes):** the worker itself is the brief's critic. It does STEP 1, hands back the plan + the five answers (`__AI_worker.md` §3.5) and waits. Fix the brief's gaps, answer by SendMessage (its context and cache stay), it builds. Answer within the turn; never leave a worker waiting.
+- **Separate critic too** only for foundations and shared ground (F-rounds, a new pattern others copy): one fresh read-only subagent, before launch, same five questions. Its value = a third view; the worker's plan gate still runs.
 - Launch: Agent tool, prompt "Follow `proj_guides/__AI_worker.md`", the brief's model + effort. Short follow-up → SendMessage while its context helps.
 - Chat: a 3-6 line summary, not the brief.
 

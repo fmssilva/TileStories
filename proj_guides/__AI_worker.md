@@ -36,7 +36,8 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
    - HOW: the pattern followed. New owner/service/pattern not decided by brief or kit → skill `domain-planning` "Options";
    - LOOK: prints + what good means;
    - TESTS: the layers needed (`40` §2); real fixtures, real input.
-4. **Decisions:** (a) taken (clear winner); (b) real trade-offs → take the recommendation, log the question (§5). Start ACT.
+4. **Decisions:** (a) taken (clear winner); (b) real trade-offs → take the recommendation, log the question (§5).
+5. **Plan gate** (every round but fix rounds): hand the plan back and wait for the Architect's go. With it, five answers: what existing model/rows/code does this replace or sit beside, and what happens to each (migrated | merged | deleted); what in the brief is ambiguous; what the developer sees first at the default, fresh state; which acceptance is not testable; what is missing. On the go: ACT.
 
 ## 4. STEP 2 · Act
 - **Tracker:** plan → `__curr_plan_tracker.md` (replace the last); tick as you go.
