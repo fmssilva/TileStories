@@ -56,7 +56,7 @@ Shared. Where things live. The map is generated (§0), never hand-written.
 - L7 `Find` → Wall, Data, Services, Services.Ui.
 - L8 `Card` → Find, WallTime, Wall, Data, Services, Services.Ui, LookKit (+ Input System).
 - L15 `AppShell` → every runtime assembly.
-- Planned: Geo 6, Guide 9, Stories 10, Routes 11, Games 12, Album 13, Feedback/SharedPlay 14.
+- Planned: Geo 6 (M9), Stories 10 (M6), Routes 11 (M10), Games 12 (M7), Album 13 (M11), Feedback 14 (M13), SharedPlay 14 (M8). Milestones: `DOMAINS.md`.
 - Above runtime: `DevTools` (every `Dev/`), `Editor` (every `Editor/`), `Editor.Tests` (`Tests/EditMode`), `Tests.Runtime` (`Tests/PlayMode`), `Editor.Tests.Live` (`Card/Tests/Live`).
 - `TileStories.LivingRoom` → Card, Data, Services; Framework never references it.
 
