@@ -94,43 +94,61 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 
 ---
 
-## `And now: Lab round -- Services · Find · Wall · system notices, 2 pointers, On tap in the world`
-GATE: Lab. Branch: `unity/m2-services` (Lab paths only).
-Goal: the developer's review of the M2 prints (2026-12-01):
-- app-state notices look like place labels → give them their own look;
-- too many pointers on screen → 2;
-- the On-tap panel has 8 buttons in two rows and covers its building → ≤ 5 buttons in one row, laid in the world on the wall, tied to its place by a line, clear of the place's region and 3D model.
-Read: `ctx.py Services`, `ctx.py Wall --focus On tap` (or `--find "on tap"`); Lab `README.md`; `src/world/on-tap.js`, `src/world/pointing.js`, `src/services/network.js|css`, `src/world/camera.js` (camLift, worldToScreen), `placeBox`; prints in `proj_guides/_7.0_Domain_Briefings/M2_page/prints/` 13, 13b, 14, 20.
-Editor nodes: App › 1.3 On tap; App › Screens › Main AR screen (its Pointing); App › 1.5 Without a network.
-Build:
-1. **System notices, one look of their own.**
-   - Which: every app-state notice: offline banner + mark, back online, slow network, the no-AR "Flat wall · drag to look around" chip, "wall out of view" hint, tracking lost, the pack offer. Find them all (`grep compHtml("message"`, `.net-`, the no-AR chip).
-   - Today they reuse the glass pills of the place labels. The new family: solid (not glass), small radius, status icon on a tinted edge, docked to a screen edge (under the search or above the bar), never over the wall's places.
-   - Tokens `--ts-system-*` in the theme (one home); Premium/Playful × light/dark.
-   - Show 2 variants side by side in one print, take the recommended, say why.
-   - One shared component (`message` gains `form: system`, or a new one); no notice draws its own.
-2. **Pointers: at most 2 on screen.** Default `D.app.pointing.max` = 2, with the target counted inside the 2 (target first). Any other edge pointer (route link, search) counts too. The Editor row keeps its range; default 2.
-3. **On tap: ≤ 5 buttons, one row, clear jobs.**
-   - Story (main), Tour, Ask, Save + one media button. One medium → that medium's button. Several → "Media", which opens a small chooser of Then & now · Gallery · 3D · 360.
-   - `TAP_ROW_MAX` 5; the row never wraps; drop the break element and the two-row code. Labels: Story, Tour, Ask, Save (not "My list").
-   - Editor 1.3: Button order = the 4 + the media slot; the media switches stay.
-4. **On tap in the world.**
-   - The tag/panel is laid on the wall plane by default. Editor row "Placement": On the wall (default) · Facing the phone.
-   - A thin line ties it to its place's marker.
-   - Its spot: the side with the most free wall within a max distance (Editor row "Line, at most" in cm on the real wall; default 60 cm; check it on the 22.5 m wall). It keeps clear of the place's region (`placeBox`), its 3D model's projected bounds (the reconstructions), other places' markers, the search and the bar.
-   - No free spot within the max → the docked card at the foot (exists).
-   - Size: world-anchored position, readable screen size (clamped min/max).
-   - Prints: front, turned 30° (line visible), place near an edge, a place with a 3D model.
-   - Name each piece's Unity path (World Space UI Toolkit panel or a world canvas; the line a LineRenderer). Verify the API exists in Unity 6.3 (`unity_docs` or the docs).
-5. **test10x / test10y** read `TileStories/Assets/Framework/PoiEditor/EditorIndex.json` (the source) instead of `EDITOR_INDEX.md` §4 rows; both green.
-TEST PLAN: baseline none. Tier Feature: the new test file(s) for 1-4; the existing on-tap, pointing and network test files that change; test10x, test10y; `runtest8.ps1 -tabs` for App. ≤ 15 min of tests.
-6. **Developer's follow-up (2026-12-01), overrides 3-4 where they differ:**
-   - **Guide, not Tour + Ask:** Tour and Ask are both the guide → one "Guide" button with the mascot's simple symbol. It starts the guide on this place (its tour if it has one, else it offers to ask); Ask is a chip inside the guide. Row: Story (opens the card) · Guide · Save · Media = 4.
-   - **The line has a style:** a knob "Line": Straight · Spring · None. Each Style declares its own default: Premium Straight (thin, still), Playful Spring (a coil that settles with a small bounce).
-   - **The panel's shape per Style:** Premium a plaque (small radius, thin line). Playful a bubble (large radius, its tail toward the line, 2 pt outline, hard shadow). Both from the theme's knobs and tokens, no hard-coded values.
-   - **Entrance:** the panel and its buttons enter with the existing motion tokens (`--ts-duration-*`, `--ts-ease-*`, spring), buttons staggered. Through `effectResolve`/`effectGate`: Calm = still line, Reduced = fade, Still = none. Declare its cost class. Parallax only through `camLift`. No new blur.
-   - Prints: Premium vs Playful side by side, front + turned 30°, Reduce Motion.
-Stop when: 1-6 built, prints judged, feature tests green. Docs: Lab `PROTOTYPE_STRUCTURE.md` rows, the module headers. `EditorIndex.json` changes → proposed in the report (Architect owns it).
-Out: Unity; the M2 builder; publishing. Paid calls: none. Git: none.
-WORKER MODEL: Opus + high, because world placement and avoidance are design + geometry. SUBAGENTS: none.
-Report extras: buttons per place before/after; pointer count before/after; free-spot hits vs docked over the wall's places. System notes: yes (first round on the new rules: what was missing, what was too much).
+## `And now: Lab round L1 -- PoiEditor index + Design system · the whole Editor, the kit finished`
+GATE: Lab. Branch: `unity/m2-services` (Lab paths + `EditorIndex.json` only).
+Goal:
+- The Editor index holds the FINAL app: every tab, node and part. Each has a milestone and a shown status (built · planned · later · LAB). The Lab draws a planned node dimmed with its milestone.
+- The design system is finished in the Lab before M2.0: every component is configurable from its own node, and every list is an item list over the one action registry.
+Read: `proj_guides/_6.12_Plan_Audit/G_index_changes.md` (the spec, apply it all); `E_config_design_system.md` §2-§4; `_6.0` §5 row L1; `proj_guides/_7.0_Domain_Briefings/M2_design_system.md` §5-§6; Lab `README.md`, `PROTOTYPE_STRUCTURE.md`; `src/editor/tree.js`, `plan.js`, `kit.js`, `world-rows.js` (`wrTapList`), `src/components/*`, `src/core/theme.js`, `src/screen/router.js` (`actionDef`).
+Editor nodes: all (index); 1.2 split; 1.3 On tap.
+Build, in order:
+1. **The index, from G.** Apply G §0-§6 to `TileStories/Assets/Framework/PoiEditor/EditorIndex.json`:
+   - global legend, `itemList` kind, shown status;
+   - all tabs and nodes;
+   - the 1.2, 1.3 and 1.9 moves;
+   - data keys;
+   - the 6 M2 parts;
+   - "Without a network";
+   - the remap.
+
+   Also add:
+   - the last round's proposals: On tap's 3 lists + Placement, Line, Line at most; App-state notices under Toast and banner; Pointing default 2;
+   - retire 2.7, 3.3.6 and 3.3.10 in the Lab.
+
+   **Unity guard:**
+   - keep every part id a Unity drawer registers (`grep -r "EditorPart(" TileStories/Assets`); keep M1 parts' block "M1";
+   - a part a drawer covers that moves node keeps its id;
+   - list in the report every id whose node changed.
+
+   `python proj_guides/_6.1_Editor_Index/render_index.py` then `--check` OK. Settle G §4's 5 "confirm" keys by reading the code.
+2. **The Lab tree follows the index.**
+   - `tree.js` (ED_TABS, ED_NODES, ED_PLAN, TODO lines) matches the JSON. test10x / test10y green.
+   - Every planned / later node is drawn as one dimmed line with its milestone. No node is missing.
+3. **`itemList(path, scope, max)`**, one Editor helper generalising `wrTapList`:
+   - add, remove, move; Action pick from `actionDef`; Icon; Words; a cap that warns and never locks.
+   - On tap uses it.
+   - The other lists in E §3 move onto it only where they are M2.0 (the rest are L2+). No list hand-rolls its own controls.
+4. **Design system finish (`_6.0` L1):**
+   - **Presets:** shared enter/exit presets Rise, Pop, Fade + exit Fade on motion tokens. Replace the ~31 local keyframes, or mark each kept one with why.
+   - **Tokens:** a focus-ring token, applied to every focusable kit part. The Guide label's dark contrast ≥ 4.5:1.
+   - **1.2 split:** Looks, Tokens (DEV: family accordions × cell), Primitives, Components, Motion, Lab tools.
+   - **Each component's foldout:** Variants, Parts, States, Enter and exit.
+   - **Kit additions:** the Navigation bar shared (card + action bar); Pointer and Card as kit components.
+   - **Icons:** the 45 inline `<svg>` → the icon set (`uiIcon`).
+   - **Approval sheet:** one Lab scene/page listing the 20 awaiting tokens + Fredoka + the new system tokens, with the values (they are approved; mark them approved).
+5. **Prints:**
+   - every kit component × 4 looks (Premium/Playful × light/dark) × its states, as one contact sheet per family;
+   - the Editor's 1.2 and 1.3 and a dimmed planned node.
+
+   These feed the M2.0 briefing page.
+6. **Triage the two reds the last round left:**
+   - test12b [ready]×2 + [records];
+   - the App self-test's 25 "NO EFFECT" rows (`@D.app.capture.*`, `@D.app.comfort.*`, `@D.app.effectPolicy.tour`).
+
+   For each: fix it, or mark the row planned with its milestone (no row that does nothing shown as built).
+TEST PLAN: baseline none. Tier Feature: test10x, test10y, test15j, the files the presets/icons touch (≤ 4 named in the report), `runtest8.ps1 -tabs app`. Add console scenes `ds_components` (cycles families × looks) and `ed_planned` (opens a dimmed node). ≤ 20 min tests.
+Stop when: 1-6 built, `render_index.py --check` OK, prints judged, feature tests green. Budget stop: 1-3 first (the index is the priority), hand off the rest.
+Docs: `_6.1_Editor_Index/README.md`, `PROTOTYPE_STRUCTURE.md` rows, module headers (≤ 15-word line 1).
+Out: Unity code; publishing. Paid calls: none. Git: none.
+WORKER MODEL: Opus + high, because the index spans 92 nodes and must stay consistent with Unity's registry. SUBAGENTS: at most one, for the 45 SVG → icon swaps (mechanical), Sonnet + medium.
+Report extras: nodes by status before/after; part ids moved; keyframes replaced/kept; SVGs replaced; reds fixed vs marked planned. System notes: no.
