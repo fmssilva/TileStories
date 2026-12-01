@@ -133,10 +133,9 @@ Target: `Services/Runtime/Ui/Components/<Family>/XxxView` (`[UxmlElement]`) + on
 | 7 | **Entry screens from the kit only:** Start (first run), Hello › Choose, consent, Settings. Lab sources: `screen/start.js`, `choose.js`, `you.js`, `feedback/` | prints against the Lab in 4 looks × 4 formats (CORE: phone portrait, tablet landscape) | L |
 | 8 | **Guard** `UiKitGuardTests`: no literal colour or px in `Ui/` and screen USS (only 0 and the 1 px hairline); no literal `style.*` in C#; screens built from kit views and `.ts-` classes only. A ratchet allowlist for today's legacy: 16 literal colours (SearchUI 9, ZoomControl 6, TourCaption 1), about 166 px lines in 8 view USS, about 148 `Color(...)` calls | a mutation (insert one literal) turns it red | S |
 
-## 6 · Questions for the developer
-
-1. **Generated sheets.** One sheet with style × mode × knob classes, or 4 sheets? **Recommended: one sheet.** The looks are root classes, and every knob combination stays possible.
-2. **Playful's shape.** Port the 34 hand-drawn 9-slice sprites in step 0, or ship Playful as outline + hard shadow + Round only for the pilot? **Recommended: port them.** They are Playful's shape.
-3. **Glass.** The dense tint for M2, with the camera blur as a Thursday tablet spike? **Recommended: yes.** Blur draws as the tint until the spike passes.
-4. **Entrance and exit presets.** Shared Rise, Pop and Fade plus an exit Fade, on the tokens, for toast, dialog, panel, bubble and notice, replacing about 31 local keyframes? **Recommended: yes,** with the values of the card's Rise, Pop and Fade.
-5. **Awaiting tokens.** Approve the 20 awaiting tokens (system ×7, map ×6, time ×2, balloon ×4, spring) and Fredoka at the step 0 gate? **Recommended: yes.** The values are measured, and Fredoka is OFL.
+## 6 · Decided (the developer delegated, 2026-12-01: "decide tu as melhores opções")
+1. **One generated sheet** with style × mode × knob root classes.
+2. **Playful's 34 frames ported** in step 0 as 9-slice sprites.
+3. **Glass = the dense tint in M2.** The camera blur stays a tablet spike (Thursday frame-time check).
+4. **Shared entrance/exit presets** Rise, Pop, Fade + exit Fade, on motion tokens (the card's values), for toast, dialog, panel, bubble, notice. They replace the ~31 local keyframes.
+5. **The 20 awaiting tokens and Fredoka approved** at the step 0 gate.
