@@ -94,74 +94,38 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 
 ---
 
-## `And now: Lab round L1c -- Design system · the L1b hand-off, the kit finished on the flow`
-GATE: Lab. Branch: `unity/m2-services` (Lab paths + `EditorIndex.json` rows on 1.2.x / 2.4 only).
-Goal: finish the design system in the Lab before Unity M2.0. Every L1b hand-off item and checklist fail is closed, so the flow passes R1 §7 and R2 §8 in 4 looks.
+## `And now: Lab round L2 -- Services and the app shell · the M2 Lab list, plus the L1c hand-off`
+GATE: Lab. Branch: `unity/m2-services` (Lab paths + `EditorIndex.json`).
+Goal: every M2 item is decided in the Lab before Unity M2, on the design system L1b/L1c built.
 Read:
-- The L1b report in `proj_guides/__night_diary.md` (2026-12-01, L1b). Build on commit f753e6a.
-- `proj_guides/_6.14_Design_Research/R1_premium_immersive.md` §7 and `R2_playful_kids.md` §8 (the checklists).
-- `proj_guides/_6.12_Plan_Audit/E_config_design_system.md` §2-§4.
+- `_6.0` §5, row L2 (the list) and §4 row M2;
+- `proj_guides/_6.12_Plan_Audit/E_config_design_system.md` §3 (item lists);
+- `F_config_domains.md` (the M2 domains);
+- the last two entries of `proj_guides/__night_diary.md`;
 - Lab `README.md`.
-Editor nodes: 1.2.1-1.2.6; 1.3.5 On tap; 2.4 labels; the entry pages.
-Decided (Architect, from the L1b questions):
-1. **Tilt:** cards with words rest at most ±1° (R2 legibility, readers aged 7-11). Pictures, badges and stickers keep ±1.6-2.6°. One token per kind.
-2. **Playful wall label face:** Fredoka on a drawn plate (kept).
-3. **On tap anchor:** the tag grows from the end of its line, and the line draws first. Amend R1 §7 check 8 in the R1 file to say so.
-4. **The "Reconstruction" chip** on a 3D model is wall content, so it uses the content family, not an ink pill.
 Build:
-1. **Checklist fails:**
-   - R1 5: the picture takes 45 % of the panel.
-   - R1 6: the title is 1.6 × body.
-   - R1 9: the On-tap panel morphs into the card sheet (shared element: picture and title travel; Reduced = a cross-fade).
-   - R2 6: RoughFrame draws the bubble's tail in the same wobble.
-   - R2 14: Playful's main disc is 56 inside its target.
-   - R2 5 per decision 1.
-   - Judge R1 14 (dark plate shadows) and R2 4, 10, 15 on prints; say pass or fail.
-2. **Cues** (1.2.5 Motion): tap, open, found, reward, soft oops, page turn.
-   - Each is a sound + a haptic pattern + its Editor row (On, volume, the pattern).
-   - Sounds are free drafts: WebAudio synth rendered to short WAVs, or CC0 files already in the repo. No paid calls.
-   - Haptics in the Lab: `navigator.vibrate` plus a visible pulse in the Lab console. Unity path: the native plugin (note it).
-   - Wire them to their events (button press, On tap open, a found place, a reward, a wrong answer, a card page).
-   - Celebrations ≤ 1.5 s.
-3. **Focus ring** token on every focusable kit part. The Guide label's dark contrast ≥ 4.5:1.
-4. **1.2.2-1.2.4 content:**
-   - Tokens as family accordions × cell.
-   - Primitives (`ap:type`, `ap:frames`, `ap:surf`), with the motifs (Arch, Scallop, Cartouche, Soft) printed.
-   - Every component's Variants / Parts / States / Enter-and-exit.
-5. **Kit components:** the Navigation bar shared (card + action bar); Pointer and Card as kit components. Update their index status to built.
-6. **Approval sheet:** one Lab scene listing the 20 tokens, Fredoka, the system tokens, Fraunces display and the L1b tokens, with values. Mark them approved.
-7. **Seen in the L1b prints:**
-   - Azu overlaps the palace's wall label (labels print). Azu keeps clear of wall labels.
-   - Hello's buttons get the lip.
-   - The offline notice: an element peeks out behind its top-right corner. Find and fix it.
-   - Lists stagger and Playful cards enter from alternating sides, both actually used in the flow.
-8. **test12b's 2 reds:** give "The rebuilding, 1758 (act 3)" and "Today's river front (act 4)" a draft still captured from their own scene (prototype-only drafts are allowed).
-9. **`tools/review/labpage.py`:** BASE no longer calls `goScreen("card")`; use the demo wall the tests use.
-10. **Index:** 2.4 "Content plate" help; the new rows on 1.2.x; `render_index.py --check` OK.
-11. **Prints for the M2.0 page.** Save them in `proj_guides/_7.0_Domain_Briefings/M2_page/prints/m20/`, as PNG ≤ 700 KB each:
-    - flow × 4 looks: phone portrait plus tablet landscape;
-    - pressed states;
-    - the morph mid-frame;
-    - each component family × 4 looks;
-    - the Editor 1.2.1-1.2.6 in dark.
+1. **The L1c hand-off:**
+   - the Navigation bar as one shared component (card + action bar; its family and options on 1.2.4);
+   - `pointer` and `card` as kit components (`world/pointing.js`; On tap, Tile and the summary card on Panel). Their index status becomes built.
+2. **Seen in the L1c prints:** the guide's offer never shows while the On-tap panel is open. It waits until the panel closes, or until the card opens and takes its place.
+3. **Index:**
+   - rename 1.2.5 "Motion and cues";
+   - 1.4's Cues row says the six UI cues are on 1.2.5.
+4. **The `_6.0` §5 L2 list**, in its order. Mark the Unity path of each item.
+5. **The guide offer's words:** at most 14 words. Write the new line; do not render it (the Architect renders voice lines).
+Contrast: every look change passes test15k [contrast], including the sunlit wall.
 TEST PLAN:
 - Baseline: none.
-- Tier Feature: test15k (extended for the tilt per kind, cues, focus ring, picture ratio, title ratio), test15j, test12b, test10x, test10y, `runtest8.ps1 -tabs app`.
-- Console scenes: `ds_flow`, `ds_components`, plus `ds_cues` (plays each cue).
+- Tier Feature: the test files of the items you touch, plus test15k, test10x, test10y and `runtest8.ps1 -tabs app`.
+- Console scenes for each new flow.
 - ≤ 20 min of tests.
-Stop when:
-- Every item in R1 §7 and R2 §8 is pass, or not judged with a reason (device-only).
-- Every new knob and option has its 1.2 row.
-- The Feature tests are green and the prints are saved.
-- Budget stop: items 1, 2, 7, 8 and 11 first; hand off the rest.
+- test10g is broken (a stale `Theme.default.uss` path since M0b): fix its path, or report it.
+Stop when: 1-5 are built and the feature tests are green. Budget stop: 1-3 plus the first half of 4; hand off the rest.
 Docs: `PROTOTYPE_STRUCTURE.md` rows, module headers (≤ 15-word line 1).
-Out: Unity; publishing; Rive; the mascot's sprite sheet. Paid calls: none. Git: none.
-WORKER MODEL: Opus + high, because it is design judgement across 4 looks.
-SUBAGENTS: at most one, for the mechanical 1.2.2 token-accordion rows (Sonnet + medium).
+Out: Unity; publishing; paid calls (voice lines included). Git: none.
+WORKER MODEL: Opus + high. SUBAGENTS: at most one, for mechanical item-list migrations (Sonnet + medium).
 Report extras:
-- checklist pass/fail counts, before and after;
-- cues and their events;
-- knobs and rows added per node;
-- the prints list;
-- index changes.
-System notes: no.
+- items done vs handed off;
+- index changes;
+- the new guide line's words.
+System notes: yes (4-5 rounds since the last).
