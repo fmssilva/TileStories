@@ -123,7 +123,13 @@ Build:
    - Name each piece's Unity path (World Space UI Toolkit panel or a world canvas; the line a LineRenderer). Verify the API exists in Unity 6.3 (`unity_docs` or the docs).
 5. **test10x / test10y** read `TileStories/Assets/Framework/PoiEditor/EditorIndex.json` (the source) instead of `EDITOR_INDEX.md` §4 rows; both green.
 TEST PLAN: baseline none. Tier Feature: the new test file(s) for 1-4; the existing on-tap, pointing and network test files that change; test10x, test10y; `runtest8.ps1 -tabs` for App. ≤ 15 min of tests.
-Stop when: 1-5 built, prints judged, feature tests green. Docs: Lab `PROTOTYPE_STRUCTURE.md` rows, the module headers. `EditorIndex.json` changes → proposed in the report (Architect owns it).
+6. **Developer's follow-up (2026-12-01), overrides 3-4 where they differ:**
+   - **Guide, not Tour + Ask:** Tour and Ask are both the guide → one "Guide" button with the mascot's simple symbol. It starts the guide on this place (its tour if it has one, else it offers to ask); Ask is a chip inside the guide. Row: Story (opens the card) · Guide · Save · Media = 4.
+   - **The line has a style:** a knob "Line": Straight · Spring · None. Each Style declares its own default: Premium Straight (thin, still), Playful Spring (a coil that settles with a small bounce).
+   - **The panel's shape per Style:** Premium a plaque (small radius, thin line). Playful a bubble (large radius, its tail toward the line, 2 pt outline, hard shadow). Both from the theme's knobs and tokens, no hard-coded values.
+   - **Entrance:** the panel and its buttons enter with the existing motion tokens (`--ts-duration-*`, `--ts-ease-*`, spring), buttons staggered. Through `effectResolve`/`effectGate`: Calm = still line, Reduced = fade, Still = none. Declare its cost class. Parallax only through `camLift`. No new blur.
+   - Prints: Premium vs Playful side by side, front + turned 30°, Reduce Motion.
+Stop when: 1-6 built, prints judged, feature tests green. Docs: Lab `PROTOTYPE_STRUCTURE.md` rows, the module headers. `EditorIndex.json` changes → proposed in the report (Architect owns it).
 Out: Unity; the M2 builder; publishing. Paid calls: none. Git: none.
 WORKER MODEL: Opus + high, because world placement and avoidance are design + geometry. SUBAGENTS: none.
 Report extras: buttons per place before/after; pointer count before/after; free-spot hits vs docked over the wall's places. System notes: yes (first round on the new rules: what was missing, what was too much).
