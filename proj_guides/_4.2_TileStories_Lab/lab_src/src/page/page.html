@@ -14,41 +14,18 @@
 
 <div class="grid">
   <section class="view" aria-label="Game view">
-    <div class="vbar"><span class="vtab">Game</span><button class="ubtn" type="button" id="replay" title="Replay the motion from the top">&#9654; Replay</button><span class="sp"></span><span style="opacity:.7">Preview controls sit under the phone</span></div>
-    <div class="stagebg"><div class="fit" id="fit"><div class="ph cv" id="ph"><div class="camera" id="camera"></div><div class="hint" id="hint"><span>The card</span></div><div class="scr" id="scr"></div><div class="ts-navbar" id="navbar"></div></div></div><div class="ptool" id="ptool"></div></div>
+    <div class="vbar"><span class="vtab">Game</span><button class="ubtn" type="button" id="replay" title="Replay the motion from the top">&#9654; Replay</button><span class="sp"></span></div>
+    <div class="stagebg"><div class="fit" id="fit"><div class="ph cv" id="ph"><div class="camera" id="camera"></div><div class="hint" id="hint"><span>The card</span></div><div class="scr" id="scr"></div><div class="ts-navbar" id="navbar"></div></div></div></div>
   </section>
 
   <section class="ed" aria-label="POI Editor (mock)">
     <div class="edtitle">&#9881; <b>POI Editor</b> <span>· Lab mock of the Unity window</span></div>
-    <div class="edtool"><button class="ubtn" type="button" id="undo" disabled title="Undo the last Editor change (Ctrl+Z)">&#8630; Undo</button><button class="ubtn" type="button" id="redo" disabled title="Redo the change undone (Ctrl+Y)">&#8631; Redo</button><span class="edsep" aria-hidden="true"></span><button class="ubtn" disabled>Load &amp; Populate Rig</button><button class="ubtn clear" disabled>Clear Rig</button><button class="ubtn save" disabled>Save All to JSON</button><button class="ubtn" disabled>Copy to StreamingAssets</button></div>
+    <div class="edtool"><button class="ubtn" type="button" id="undo" disabled title="Undo the last Editor change (Ctrl+Z)">&#8630; Undo</button><button class="ubtn" type="button" id="redo" disabled title="Redo the change undone (Ctrl+Y)">&#8631; Redo</button><span class="edsep" aria-hidden="true"></span><label class="edwall">Wall <select id="edwall" title="Which wall the Editor and the phone open (0.1 The wall picker)"></select></label><span class="edsep" aria-hidden="true"></span><button class="ubtn" disabled>Load &amp; Populate Rig</button><button class="ubtn clear" disabled>Clear Rig</button><button class="ubtn save" disabled>Save All to JSON</button><button class="ubtn" disabled>Copy to StreamingAssets</button></div>
+    <div class="lab-pv" id="labpv"><button type="button" class="lab-pv__head" id="labpvhead" aria-expanded="false" aria-controls="ptool"><b>Preview</b> <span class="sub">· the phone's simulated settings (Lab and Unity)</span></button><div class="ptool" id="ptool"></div></div>
     <div class="utabs" role="tablist"></div>
     <div class="edbody" id="ed"></div>
   </section>
 </div>
 
-<div class="notes"><div class="card2"><h2>Does every option work?</h2><p>The self-test tries every value of every Editor control on every tab, every text field, every demo field and every term, and checks that the phone shows something different (or marks it as behaviour: sound, taps, timing; or as a part the Lab does not draw).</p><button id="runtest" type="button">Run the self-test</button><div id="selftest"></div></div>
-  <div class="card2">
-    <h2>In Unity</h2>
-    <table>
-      <tr><td>Elements, styles</td><td><span class="badge nat">NATIVE</span> the components exist; a style is a named set of their classes. <span class="badge bld">BUILD</span> the style tables, previews rendered off-screen into a texture.</td></tr>
-      <tr><td>Entrances, scroll, emphasis</td><td><span class="badge nat">NATIVE</span> translate / scale / rotate / opacity per frame; words and letters by per-glyph offsets (as the Open Row's Shine).</td></tr>
-      <tr><td>Cube, Flip, Tap to Flip</td><td><span class="badge bld">BUILD</span> UI Toolkit has no 3D: the page is drawn into a render texture sized from the panel at the device's scale (recreated on rotation and resize), shown on a perspective-warped strip mesh. Works on any screen; cost grows with resolution, so the texture is capped (e.g. 1.5x).</td></tr>
-      <tr><td>Imported animation</td><td><span class="badge bro">IMPORT</span> Rive: official Unity runtime, draws to a texture. Lottie: third-party runtimes only (unverified). Video with alpha: VideoPlayer (VP8 alpha / HEVC alpha, per platform: unverified). Unity Animation: an animated prefab on a camera into a texture: <span class="badge nat">NATIVE</span>.</td></tr>
-      <tr><td>Interaction</td><td>Flip, hold, drag to compare, swipe deck, hotspots, choice: <span class="badge nat">NATIVE</span> pointer manipulators. Scroll Scrub (pinned): <span class="badge bld">BUILD</span> a pinned slot in the stack. Tilt to Look: gyro (Input System attitude) <span class="badge nat">NATIVE</span>.</td></tr>
-      <tr><td>Screens</td><td>One card, three widths: phone portrait (the sheet), phone landscape (a side sheet over the camera), tablet (a centred reading column; patterns go two-up). Fixed rules per pattern, no per-screen settings.</td></tr>
-    </table>
-  </div>
-  <div class="card2">
-    <h2>What to judge</h2>
-    <ol>
-      <li>The layers in order: Motion, Interaction, Card effects, Elements, Block layouts, then Block Library. Easy to find things with the filters?</li>
-      <li>Imported animation as a motion type (Rive, Lottie, video with alpha, Unity Animation) with a trigger: on view, loop, tap, scrub with the scroll.</li>
-      <li>The interaction set: flip, hold, compare, swipe deck, scroll scrub, tilt, choice, hotspots. Missing one?</li>
-      <li>Edges and line dividers as effects, and the Divider element picking one. Enough shapes?</li>
-      <li>Places › a place's Card in two parts: the blocks (previews, what a tap does) and the pages (content fields). Right split?</li>
-      <li>The phone's floating bar (theme, motion, language, focus, screen) and the Editor's foldout options at the top.</li>
-    </ol>
-    <p style="color:var(--muted)">Values in this Lab are experiments, not defaults: defaults are chosen in Unity on the real card.</p>
-  </div>
-</div>
+<div class="lab-selftest" id="selftest" role="region" aria-label="The self-test's results"></div>
 </div>

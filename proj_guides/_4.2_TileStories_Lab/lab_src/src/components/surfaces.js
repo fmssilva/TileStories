@@ -12,7 +12,7 @@ var KIT_SURF={relig:T("Religious · lost in 1755","Religioso · perdido em 1755"
   para:T("The walls were lined with azulejos from Seville.","As paredes eram forradas de azulejos de Sevilha."),term:T("Azulejo: a painted, glazed tile.","Azulejo: um ladrilho pintado e vidrado."),
   sheetT:T("The Ribeira Palace","O Paço da Ribeira"),sheetL:T("Tap the grabber: Peek, Half, Full","Toque na pega: Espreitar, Metade, Total"),stories:T("Stories","Histórias"),
   palace:T("The Ribeira Palace","O Paço da Ribeira"),crumb:T("Stories","Histórias"),showD:T("Show a dialog","Mostrar um diálogo"),dT:T("Stop the tour?","Parar a visita?"),
-  dL:T("You can start again from this stop later.","Pode recomeçar desta paragem mais tarde."),stop:T("Stop","Parar"),keep:T("Keep going","Continuar"),close:T("Close","Fechar"),back:T("Back","Voltar"),settings:T("Settings","Definições")};
+  dL:T("You can start again from this stop later.","Pode recomeçar desta paragem mais tarde."),stop:T("Stop","Parar"),keep:T("Keep going","Continuar"),close:T("Close","Fechar"),back:T("Back","Voltar"),settings:T("Settings","Definições"),close:T("Close","Fechar"),story:T("Story","História"),save:T("Save","Guardar")};
 
 /* ----- Panel ----- */
 componentDef("panel",{name:"Panel",family:"surfaces",cls:"ts-panel",unity:"PanelView (new): glass is the dense tint until the camera-blur shader exists (_4.1.7 §3.2)",
@@ -35,6 +35,30 @@ componentDef("panel",{name:"Panel",family:"surfaces",cls:"ts-panel",unity:"Panel
       kitRow("Inside a card (call 24 G10)",'<div class="ts-kit__page">'+P({kind:"solid",nested:true,title:L(KIT_SURF.solidT),body:L(KIT_SURF.solidL)})+'</div>',"col")+
       kitRow("Anchored to a part (F15)",'<p class="ts-kit__para">'+esc(L(KIT_SURF.para))+'</p>'+P({kind:"solid",anchor:true,body:L(KIT_SURF.term)}),"col")}});
 
+
+/* ----- Card (round L2, E Q4: the L1c hand-off): one thing summed up, on Panel: its thumb, eyebrow, title, line and its actions (an
+   item list's buttons, ActionRegistry). Layouts: tag (the words, its picture over them), summary (the thumb beside the words, its ✕ and
+   its actions under them), tile (a pressable row: the Tile, components/lists.js). On tap's tag and its docked summary card take it with
+   the On-tap look the developer picks (_6.14 R3); today they draw the same parts with their own hooks (world/on-tap.js) ----- */
+componentDef("card",{name:"Card",family:"surfaces",cls:"ts-card",unity:"CardView (Services/Runtime/Ui/Components/Surfaces/, new): on PanelView; its actions an ItemList over ActionRegistry (scope place or app)",
+  options:[],
+  props:[["layout","tag / summary / tile"],["kind","its panel's: glass / solid (a tile: the Tile's Surface)"],["thumb","its picture"],["eyebrow","a category or a kicker, with its icon"],["title","its name"],["line","one or two lines under it"],
+    ["actions","its buttons: an item list's actions"],["close","a summary's ✕"]],
+  // p: {layout, kind, thumb (url), eyebrow, icon (an eyebrow's glyph), title, line, actions (html: the item list's buttons), close (true: its ✕),
+  //    attrs, hook; a use with its own part names: thumbHook, wordsHook, lineTag}
+  html:function(p){var lay=p.layout||"tag",th=p.thumb?'<span class="ts-card__thumb'+(p.thumbHook?" "+p.thumbHook:"")+'" style="background-image:url('+p.thumb+')"></span>':"",
+      words='<span class="ts-card__words'+(p.wordsHook?" "+p.wordsHook:"")+'">'+(p.eyebrow?'<small class="ts-card__eyebrow">'+(p.icon?uiIcon(p.icon):"")+esc(p.eyebrow)+'</small>':"")+
+        '<b class="ts-card__title">'+esc(p.title)+'</b>'+(p.line?'<'+(p.lineTag||"span")+' class="ts-card__line">'+esc(p.line)+'</'+(p.lineTag||"span")+'>':"")+'</span>',
+      close=p.close?compHtml("iconButton",{icon:"close",size:"s",kind:"plain",aria:L(KIT_SURF.close),hook:"ts-card__close"}):"",acts=p.actions?'<div class="ts-card__actions">'+p.actions+'</div>':"";
+    // a tile is a pressable row (its root the Tile's button), never a panel
+    if(lay==="tile")return'<button type="button" class="'+compCls("card",["layout-tile"],p)+'"'+(p.attrs||"")+'>'+th+words+'</button>';
+    return compHtml("panel",{kind:p.kind||"glass",bare:true,attrs:p.attrs,hook:compCls("card",["layout-"+lay],{hook:p.hook}),
+      html:(lay==="summary"?'<div class="ts-card__head">'+th+words+'</div>':th+words)+close+acts})},
+  kit:function(){var acts=compHtml("iconButton",{icon:"lines",kind:"main",label:L(KIT_SURF.story),aria:L(KIT_SURF.story)})+compHtml("iconButton",{icon:"heart",label:L(KIT_SURF.save),aria:L(KIT_SURF.save)}),
+      C=function(p){return compHtml("card",Object.assign({thumb:mediaSrc("media:paco_gallery_2"),eyebrow:L(KIT_SURF.relig),icon:"church",title:L(KIT_SURF.church),line:L(KIT_SURF.tap),actions:acts},p))};
+    return kitRow("Tag: its picture, its words, its actions (On tap)",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_3")+')">'+C({layout:"tag"})+'</div>',"col")+
+      kitRow("Summary: the thumb beside the words, its ✕ (the docked card)",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_3")+')">'+C({layout:"summary",close:true})+'</div>',"col")+
+      kitRow("Tile: a pressable row (the Tile's Surface)",C({layout:"tile",hook:compCls("tile"),actions:"",eyebrow:""}),"col")}});
 /* ----- Sheet and grabber ----- */
 var SHEET_STOPS=["peek","half","full"];
 componentDef("sheet",{name:"Sheet and grabber",family:"surfaces",cls:"ts-sheet",unity:"SheetView (host-free, in Components/; PoiCardSheetView uses it); SheetStopRule's stops",

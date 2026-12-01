@@ -1,26 +1,44 @@
-# Plan tracker: Lab round L1c -- Design system · the L1b hand-off, the kit finished on the flow (branch unity/m2-services, Lab paths + EditorIndex.json 1.2.x / 2.4)
+# Plan tracker: Lab round L2 -- Services and the app shell · the M2 Lab list, plus the L1c hand-off (branch unity/m2-services, Lab paths + EditorIndex.json)
 
-Brief: `__AI_worker.md` "And now: Lab round L1c". GATE: build 0 checks red (26 s). Searches: grep `feedback(|vibrate|AudioContext|--ts-tilt|choice-picture|size-title|tap-tail|ts-drawn|ds-scenes|goScreen("card"|Content plate|ap:tok|ap:adds`.
-Priority on budget: items 1, 2, 7, 8, 11 first.
+Brief: `__AI_worker.md` "And now: Lab round L2" + addenda 1 (heavy lock; On tap left as is) and 2 (page fits, Preview). GATE: build 0 red (29 s).
 
-## 1 - Checklist fails
-- [x] R1 5 picture >= 45 % (full bleed under the scrim, picture height token)
-- [x] R1 6 title 1.6 x body (--ts-size-panel-title 26 / Playful 27.5)
-- [x] R1 9 morph On tap -> card (shared element: picture + title travel; Reduced cross-fade)
-- [x] R2 6 RoughFrame tail in the same wobble (shapes.js data-tail, tip at the line's end)
-- [x] R2 14 Playful main disc 56
-- [x] R2 5 tilt per kind (--ts-tilt-card <= 1, --ts-tilt-picture, --ts-tilt-badge)
-- [x] judged: R1 14 pass, R2 4 pass, R2 10 pass, R2 15 fail (the guide offer: 16 words, content; hand-off)
-## 2 - Cues (1.2.5)
-- [x] six UI cues in the one cue list (phone/feedback.js): tap, open, found, reward, oops, page; On, volume, pattern; WAV drafts (sfx/ui); vibrate + pulse; wired; ds_cues
-## 3 - [x] Focus ring (tokens, every focusable part) · [x] contrast walk (addendum A-F: test15l, Bright light, ds_sun)
-## 4 - [x] 1.2.2 tokens (subagent file app-tokens.js) · 1.2.3 primitives (type, frames, surfaces, motifs) · 1.2.4 Variants/Parts/States/Enter-exit
-## 5 - [ ] (hand-off) Nav bar shared · Pointer · Card kit components; index status built
-## 6 - [x] Approval sheet scene (ds_approve; L1b values approved)
-## 7 - [x] Azu clear of wall labels · Hello lip · offline notice peek · list stagger + alternating sides in the flow
-## 8 - [x] test12b stills (acts 3, 4)
-## 9 - [x] labpage.py BASE on the demo wall
-## 10 - [x] Index: 2.4 Content plate help; 1.2.x rows; render_index --check
-## 11 - [x] Prints -> _7.0_Domain_Briefings/M2_page/prints/m20/ (29 PNG <= 700 KB)
-## Tests (Feature)
-- [x] test15k (+MUTATE), test15l (+MUTATE), test15j, test12b, test10x, test10y, runtest8 -tabs app bad=0
+## 1 - L1c hand-off
+- [x] Navigation bar: family nav (components/nav.js), two users' reference rows on 1.2.4; pixel parity (pointers, bars, tile identical)
+- [x] Pointer kit component; world/pointing.js draws with it
+- [x] Card kit component on Panel; the Tile on it; On tap's tag/summary left as is (addendum 1, R3 exploration)
+## 2 - [x] offer waits while On tap is open (route-ambient)
+## 3 - [x] 1.2.5 "Motion and cues"; 1.4 Cues help
+## A2 - [x] page fits (no info blocks, panels fill, html.lab-fit); self-test on 1.2.6; Preview at the Editor's top (Unity / LAB groups); index 0.4 Preview
+## 4 - L2 list
+- [ ] a Mini player print (hand-off)
+- [x] b system vs content table (SCREENS_MAP §8)
+- [x] c classic/length: mapping documented (STATE_MAP), no rename (question)
+- [x] d ui_words.csv (tools/words_csv.js, build check)
+- [ ] e _4.12 refresh + bulk OK page (hand-off)
+- [x] f index flips: none flippable (all 11 wait on the M2 page OK); counts corrected
+- [x] g wall picker row (toolbar, index decided)
+- [x] h 1.3 split + 1.9: already in index and Lab tree (verified)
+- [ ] i-o hand-off
+## 5 - [x] offer words (rt_ambient EN/PT, Fun/Expert, <= 14)
+## Tests (Feature, under the lock)
+- [x] test15m, test15k, test10x, test10y, test12z green; runtest8 -tabs app bad=0; test13d red (pre-existing: consent over the first pages); test10g path fixed (stale checks reported)
+
+---
+
+# Plan tracker: Unity block M2.0b -- Design system, the hand-off (beside L2; branch unity/m2-services; nothing staged)
+
+Brief: `__AI_worker.md` "And now: Unity block M2.0b" + addendum (test-suite audit 3: Feature cap, CORE = Core PlayMode + full EditMode, CardGallery stays default look). GATE: MCP ok (6000.3.19f1, dark skin), compile clean, ctx.py ok.
+Searches: --find UiMotion / "enter preset play", UiCueService / "ui cue sound", IHaptics / "haptic vibration", ItemListField / "item list drawer", RoughFrame / "rough frame wobble", TsMaskedImage / "masked image shader", BrightLightRule / SetSun, MotionService, PlayOneShot; grep ActionRegistry|Haptic|frameReceived|TransitionEndEvent (kit files only).
+Data home: `Apps/<Wall>/Data/app/design.json` (plan §3 `app/`), record `AppDesignSettings` (Services/Runtime/Data -> TileStories.Data), WallConfigData.app_design: undo, Save, live push for free.
+Budget stop: 1-4 first.
+
+- [ ] 1 UiMotion (9 presets, pivot arg, exit_fade <-> Lab exit) + PlayMode test (ends at opacity 1; Reduced = 0.2 s fade)
+- [ ] 2 UiCueService + UiCueRule + IHaptics (null port Editor/tests; Nice Vibrations adapter in AppShell); 6 wavs under Services; Sounds / Vibration switches
+- [ ] 3 ActionRegistry at boot (AppShell) + ItemListField drawer
+- [ ] 4 Drawers 1.2.1-1.2.5 (+ 1.3.1 view) on app/design.json: undo, live push; dark-skin capture
+- [ ] 5 Remaining views + card parts + families test
+- [ ] 6 TsMaskedImage + RoughFrame spike (frame cost)
+- [ ] 7 Bright light: AR frame -> BrightLightRule -> ThemeController.SetSun
+- [ ] 8 Prints: Choose + Settings phone landscape; gallery x 4 looks for new views
+- [ ] Decided 3 (phone max width), 7 (Playful display weight)
+- [ ] Tests: Feature per step; CORE end (Core PlayMode, then full EditMode)

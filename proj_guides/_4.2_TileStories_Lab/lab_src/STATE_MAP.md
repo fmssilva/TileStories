@@ -9,7 +9,9 @@ This is the code of this prototype, not the Unity project. The Lab's state lives
   `D.wall` (`WallConfigData`), `D.words` (`CardStrings.asset`), `D.app` (the wall's `config.json` app settings: the audiences, the
   times, the onboarding, `core/profile.js`; what the visitor may change, `D.app.settings`).
 - **`P`: the visitor's profile and choices.** `P.profile` is the one profile model (`core/profile.js`: who is visiting, the visit length
-  (`length`), the style (`style`), the mode, the text size, motion: call 33's names; the ONE profile: the Editor's scope bar shows it and
+  (`length`), the style (`style`), the mode, the text size, motion: call 33's names; **Unity's names** (round L2): the Lab's ids stay,
+  Unity ports `length` as `depth` and its option `classic` as `normal` (the words already say Normal; one mapping, here and in the M2 kit's
+  PORT_MAP), so a scope cell key `classic` reads `normal` in `ProfileValues`; the ONE profile: the Editor's scope bar shows it and
   a pick in the phone's Settings moves it, merge P3.5b2a; a new visitor's is `profileDefaults()`, the visitor's defaults, App › 1.1). The
   five dimensions are independent (call 36 c): each resolves from the visitor's pick, else its own visitor default; an audience never sets
   the style nor the visit length, and nothing is locked. The scope bar, Settings and Who's exploring write its same fields (`setProfile`, one

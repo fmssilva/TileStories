@@ -15,8 +15,9 @@
 // [review]  Real length keeps the arch model at its real size against the wall (under a tenth of the phone's height); the held route's
 //           pointer pill keeps off Azu over the bar's ✦;
 // [shell]   at 1366x768 and 1920x1080 the phone takes its column's width (call 153 b, which retired "the phone fits whole": the column
-//           scrolls when the phone is taller, the column inside the window); the preview bar is under the phone and folds to one chip (kept
-//           across a reload); a real drag of the column's handle resizes it (kept); the arrows, Ctrl+arrows and + over the phone move it.
+//           scrolls when the phone is taller, the column inside the window); the page never scrolls outside its panels (its scrollHeight
+//           equals its clientHeight, round L2); the Preview sits at the Editor's top, above the tabs, and folds (a real click, kept across a
+//           reload); a real drag of the column's handle resizes it (kept); the arrows, Ctrl+arrows and + over the phone move it.
 // MUTATE=1 (or a list: strip, rest, choices, log, pace, model, shell, keys): no strip; no glide in the rest view; Choices never
 //   shown; no log; no measured walk; the model at the plane's scale; the column not fitted; no keys. Each turns its checks red.
 const { chromium, labUrl } = require('./pw');
@@ -140,18 +141,20 @@ const { chromium, labUrl } = require('./pw');
   for (const [w, h] of [[1366, 768], [1920, 1080]]) {
     await p.setViewportSize({ width: w, height: h }); await W(700); await R('renderPhone(false);""'); await W(300);
     // the column scrolled to its end: the bar under the phone comes into view (the column scrolls)
-    shell.push(await J('(function(){var se=document.querySelector(".grid .stagebg"),a=ph.getBoundingClientRect(),s=se.getBoundingClientRect(),t=document.getElementById("ptool").getBoundingClientRect(),o={ph:[a.left,a.top,a.right,a.bottom],st:[s.left,s.top,s.right,s.bottom],pt:[t.top,t.bottom],H:innerHeight,page:document.scrollingElement.scrollHeight,sh:se.scrollHeight,ch:se.clientHeight};se.scrollTop=se.scrollHeight;var t2=document.getElementById("ptool").getBoundingClientRect();o.pt2=[t2.top,t2.bottom];se.scrollTop=0;return o})()'));
+    shell.push(await J('(function(){var se=document.querySelector(".grid .stagebg"),a=ph.getBoundingClientRect(),s=se.getBoundingClientRect(),pv=document.getElementById("labpv"),tb=document.querySelector(".ed .utabs"),o={ph:[a.left,a.top,a.right,a.bottom],st:[s.left,s.top,s.right,s.bottom],H:innerHeight,page:Math.max(document.documentElement.scrollHeight,document.body.scrollHeight),pagec:innerHeight,sh:se.scrollHeight,ch:se.clientHeight,pvInEd:!!(pv&&pv.closest(".ed")),pvAbove:!!(pv&&tb&&pv.getBoundingClientRect().bottom<=tb.getBoundingClientRect().top+1)};return o})()'));
   }
   // the column's width (the default 416 px: the 390 px phone at exactly scale 1, inside the stage), the bar under it; a phone taller than
   // the column scrolls in it: the column itself stays inside the window (it is the column that scrolls, not a phone hung below the
   // window), and scrolled to its end the bar shows inside the column
-  const fitOk = s => s.ph[0] >= s.st[0] - 1 && s.ph[2] <= s.st[2] + 1 && Math.abs((s.ph[2] - s.ph[0]) - 390) <= 0.5 && s.ph[1] >= s.st[1] - 1 && s.pt[0] >= s.ph[3] && s.st[3] <= s.H + 1 &&
-    (s.ph[3] <= s.st[3] + 1 && s.pt[1] <= s.st[3] + 1 || s.sh > s.ch && s.pt2[1] <= s.st[3] + 1 && s.pt2[0] >= s.st[1] - 1);
-  ok('[shell] at 1366x768 and 1920x1080 the phone takes its column\'s width (390 px at the default, scale 1), the preview bar under it; where it is taller than the window its column (inside the window) scrolls to the bar (call 153 b)', shell.every(fitOk) && shell[0].sh > shell[0].ch, shell);
-  const fold = await clickDoc('#ptool [data-pt="fold"]'); await W(400); const f1 = await J('[document.getElementById("ptool").textContent,LAB.ptoolFolded]');
-  await p.reload(); await load(); const f2 = await J('[document.getElementById("ptool").textContent,LAB.ptoolFolded]');
-  await clickDoc('#ptool [data-pt="unfold"]'); await W(300); const f3 = await R('LAB.ptoolFolded');
-  ok('[shell] the bar folds to one chip, "EDITOR ▸" (a real click), kept across a reload; a click opens it again', fold && /^EDITOR ▸$/.test(f1[0].trim()) && f1[1] && f2[1] && /^EDITOR ▸$/.test(f2[0].trim()) && f3 === false, { fold, f1, f2, f3 });
+  const fitOk = s => s.ph[0] >= s.st[0] - 1 && s.ph[2] <= s.st[2] + 1 && Math.abs((s.ph[2] - s.ph[0]) - 390) <= 0.5 && s.ph[1] >= s.st[1] - 1 && s.st[3] <= s.H + 1 &&
+    s.page <= s.pagec && s.pvInEd && s.pvAbove;
+  ok('[shell] at 1366x768 and 1920x1080 the phone takes its column\'s width (390 px at the default, scale 1); the page never scrolls outside its panels (scrollHeight = clientHeight); the Preview at the Editor\'s top, above the tabs; where the phone is taller than the window its column (inside the window) scrolls (call 153 b)', shell.every(fitOk) && shell[0].sh > shell[0].ch, shell);
+  // the Preview opens under #probe (the tests' handle); a real click folds it, kept across a reload; a click opens it again
+  const pvOpen = () => J('[document.getElementById("labpv").classList.contains("open"),getComputedStyle(document.getElementById("ptool")).display]');
+  const f0 = await pvOpen(); const fold = await clickDoc('#labpvhead'); await W(300); const f1 = await pvOpen();
+  await p.reload(); await load(); const f2 = await pvOpen();
+  await clickDoc('#labpvhead'); await W(300); const f3 = await pvOpen();
+  ok('[shell] the Preview folds by a real click on its head, kept across a reload; a click opens it again', f0[0] && fold && !f1[0] && f1[1] === 'none' && !f2[0] && f3[0] && f3[1] !== 'none', { f0, fold, f1, f2, f3 });
   await R('window.scrollTo(0,0);""'); await W(200);
   const g0 = await J('(function(){var v=document.querySelector(".grid .view").getBoundingClientRect(),g=document.querySelector(".lab-colgrip").getBoundingClientRect();return[v.width,g.left+g.width/2,g.top+80]})()');
   await p.mouse.move(g0[1], g0[2]); await p.mouse.down(); await p.mouse.move(g0[1] + 100, g0[2], { steps: 5 }); await p.mouse.up(); await W(400);

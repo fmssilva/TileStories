@@ -19,10 +19,6 @@
 }
 /* LAB ONLY { */
 .stagebg{flex-direction:column;align-items:center}
-.ptool{position:relative;z-index:8;display:flex;align-self:center;margin:0 auto 10px;width:max-content;gap:4px;background:rgba(20,22,26,.86);padding:5px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
-.ptool button{appearance:none;border:0;background:transparent;color:#EDEDED;font:600 calc(11px*var(--ts-text-step,1))/1 system-ui,sans-serif;padding:6px 8px;border-radius:999px;cursor:pointer}
-.ptool button[aria-pressed="true"]{background:#3C78B5;color:#fff}
-.ptool .lbl{font:600 calc(9px*var(--ts-text-step,1))/1 var(--mono);color:#9A9A9A;align-self:center;padding:0 4px 0 6px;letter-spacing:.08em}
 /* } LAB ONLY */
 /* card sections */
 .gsec{position:relative;padding:var(--ts-space-5) var(--ts-card-gutter) var(--ts-space-2)}

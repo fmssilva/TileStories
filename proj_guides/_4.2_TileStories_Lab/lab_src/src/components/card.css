@@ -1,58 +1,5 @@
-/* Card parts (components/card.js): every colour, size, radius, shadow and duration a token; the nav bar's numbers are CardTokens.uss's
-   unitless ones (NavBarView reads them in C#), turned into lengths here. Playful lays its frames. Unity: NavBarView, LocatePin,
+/* Card parts (components/card.js): every colour, size, radius, shadow and duration a token; Playful lays its frames. Unity: LocatePin,
    OpenRowView, SectionOpenerView, BlockFrame, PageFootView. */
-
-/* ----- Navigation bar ----- */
-.ts-navbar{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);bottom:var(--ts-space-3);z-index:var(--ts-layer-sheet);box-sizing:border-box;display:flex;justify-content:space-around;align-items:center;column-gap:var(--ts-navbar-gap);
-  height:calc(var(--ts-navbar-height) * 1px);padding:0 var(--ts-space-2);border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l);background:var(--ts-bar);color:var(--ts-ink-2);
-  box-shadow:0 var(--ts-space-1) var(--ts-space-5) var(--ts-elevation-2)   /* unity: sprite (card_block_shadow, tinted --ts-elevation-2) */}
-.ts-navbar--pos-top{top:calc(var(--ts-touch-target) + var(--ts-space-2));bottom:auto}
-.ts-navbar--shape-full{left:0;right:0;bottom:0;border-radius:0;border-width:var(--ts-outline-width) 0 0}
-.ts-navbar--fill-glass{background:var(--ts-navbar-glass);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-app-glass-edge);
-  -webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}
-.ts-navbar--fill-clear{background:var(--ts-clear);box-shadow:none;border-color:var(--ts-clear)}
-.ts-navbar__item{--navbar-c:var(--ts-ink-2);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ts-space-1);min-width:var(--ts-touch-target);
-  min-height:var(--ts-touch-target);color:var(--ts-ink-2);cursor:pointer}
-.ts-navbar__item--c-about{--navbar-c:var(--ts-family-about)}.ts-navbar__item--c-stories{--navbar-c:var(--ts-family-stories)}.ts-navbar__item--c-media{--navbar-c:var(--ts-family-media)}
-.ts-navbar__item--c-guides{--navbar-c:var(--ts-family-guides)}.ts-navbar__item--c-play{--navbar-c:var(--ts-family-play)}.ts-navbar__item--c-visit{--navbar-c:var(--ts-family-visit)}
-.ts-navbar__item--c-ar{--navbar-c:var(--ts-family-ar)}.ts-navbar__item--c-community{--navbar-c:var(--ts-family-community)}.ts-navbar__item--c-meta{--navbar-c:var(--ts-family-meta)}
-.ts-navbar__item--c-navigation{--navbar-c:var(--ts-family-navigation)}.ts-navbar__item--c-accent{--navbar-c:var(--ts-accent)}.ts-navbar__item--c-ink{--navbar-c:var(--ts-ink)}
-/* the icons' colour: each section's own, the accent, or neutral */
-.ts-navbar--ic-section .ts-navbar__item{color:var(--navbar-c)}
-.ts-navbar--ic-accent .ts-navbar__item{color:var(--ts-accent-text)}
-/* the chosen item's colour: its section's, the accent or the ink; always bold too (a fixed rule: never colour alone) */
-.ts-navbar__item--on{--navbar-on:var(--navbar-c);color:var(--navbar-on)}
-.ts-navbar--cc-accent .ts-navbar__item--on{--navbar-on:var(--ts-accent)}
-.ts-navbar--cc-ink .ts-navbar__item--on{--navbar-on:var(--ts-ink)}
-.ts-navbar__icon{display:grid;place-items:center;font-style:normal;transition:margin var(--ts-duration) var(--ts-ease),background-color var(--ts-duration) var(--ts-ease)}
-.ts-navbar__icon svg{width:var(--ts-icon-size);height:var(--ts-icon-size);stroke-width:var(--ts-icon-stroke)}
-.ts-navbar__item--on .ts-navbar__icon svg{stroke-width:calc(var(--ts-icon-stroke) * 1.3)}
-/* the labels Medium (500) in every profile (_4.1.7, call 91 a); the chosen one bolder (800, drawn by the 700 face: the heaviest the app
-   embeds), never colour alone */
-.ts-navbar__label{font:500 var(--ts-size-eyebrow)/1 var(--ts-font-body);white-space:nowrap}
-.ts-navbar__item--on .ts-navbar__label{font-weight:800}
-/* tight (components/card.js fit): two labels would come closer than --ts-navbar-gap: they draw at the 13 pt floor, the bar's sides narrower */
-.ts-navbar--tight{padding:0 var(--ts-space-1)}.ts-navbar--tight .ts-navbar__label{font-size:var(--ts-navbar-label)}
-.ts-navbar--labels-icon .ts-navbar__label,.ts-navbar--labels-chosen .ts-navbar__item:not(.ts-navbar__item--on) .ts-navbar__label,.ts-navbar--labels-text .ts-navbar__icon{display:none}
-/* the indicator: raised (the chosen icon lifted in its 48 pt disc), pill, underline, none */
-.ts-navbar--ind-raised.ts-navbar--chosen-filled .ts-navbar__item--on .ts-navbar__icon{width:calc(var(--ts-navbar-disc-raised) * 1px);height:calc(var(--ts-navbar-disc-raised) * 1px);border-radius:var(--ts-radius-round);
-  background:var(--navbar-on);color:var(--ts-on-accent);box-shadow:0 var(--ts-space-1) var(--ts-space-3) var(--ts-elevation-2)}
-.ts-navbar--ind-raised.ts-navbar--depth-lift .ts-navbar__item--on .ts-navbar__icon{margin-top:calc(-1 * var(--ts-space-2))}
-.ts-navbar--ind-raised.ts-navbar--depth-bell .ts-navbar__item--on .ts-navbar__icon{margin-top:calc(-1 * var(--ts-space-5))}
-.ts-navbar--ind-raised.ts-navbar--depth-cradle .ts-navbar__item--on .ts-navbar__icon{margin-top:var(--ts-space-1)}
-.ts-navbar--ind-raised.ts-navbar--chosen-filled .ts-navbar__item--on .ts-navbar__label{display:none}
-.ts-navbar--ind-pill .ts-navbar__item--on{padding:0 var(--ts-space-2);border-radius:var(--ts-pill-radius);background:var(--ts-result-fill)}
-.ts-navbar--ind-pill.ts-navbar--chosen-filled .ts-navbar__item--on .ts-navbar__icon,.ts-navbar--ind-underline.ts-navbar--chosen-filled .ts-navbar__item--on .ts-navbar__icon{width:var(--ts-chrome-disc);height:var(--ts-chrome-disc);
-  border-radius:var(--ts-radius-round);background:var(--navbar-on);color:var(--ts-on-accent)}
-.ts-navbar--ind-pill .ts-navbar__item--on .ts-navbar__label,.ts-navbar--ind-underline .ts-navbar__item--on .ts-navbar__label{display:none}
-.ts-navbar--ind-underline .ts-navbar__item--on::after{content:"";position:absolute;left:var(--ts-space-2);right:var(--ts-space-2);bottom:0;height:var(--ts-tab-underline);border-radius:var(--ts-radius-s);background:var(--navbar-on)}
-.ts-navbar__item:focus-visible{box-shadow:0 0 0 var(--ts-focus-width) var(--ts-accent);border-radius:var(--ts-radius-m);outline:none}
-.ts-motion-reduced .ts-navbar__icon{transition:none}
-/* Playful: the bar on the paper frame; the raised disc's ink outline */
-.ts-style-playful .ts-navbar{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up)}
-.ts-style-playful .ts-navbar--shape-full,.ts-style-playful .ts-navbar--fill-clear{border-image:none;border-width:var(--ts-outline-width) 0 0;border-color:var(--ts-outline);background:var(--ts-bar)}
-.ts-style-playful .ts-navbar--fill-glass{border-image:var(--kb-panel-up);background:var(--ts-clear)}
-.ts-style-playful .ts-navbar--ind-raised .ts-navbar__item--on .ts-navbar__icon{border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
 
 /* ----- Locate pin: its colours are the fixed locate tokens (a pin on any picture, both modes) ----- */
 .ts-locate{position:absolute;right:var(--ts-space-4);bottom:var(--ts-space-5);z-index:var(--ts-layer-sheet);display:flex;align-items:center;gap:var(--ts-space-2);cursor:pointer;

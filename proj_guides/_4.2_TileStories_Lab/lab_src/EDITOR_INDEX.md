@@ -107,15 +107,15 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 9 tabs, 92 nodes, 564 rows (446 decided, 29 Unity-only, 89 later; 17 item lists). Nodes shown: 20 built, 62 planned, 6 later, 4 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 9 tabs, 92 nodes, 579 rows (465 decided, 29 Unity-only, 85 later; 17 item lists). Nodes shown: 20 built, 63 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = its drawer is registered in Unity (built (part): some of its parts are); **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
 
 ### 4.0 · The tree at a glance
 
-- **0 · Editor tools**: 0.1 Editing (M1, built) · 0.2 The scope bar (M2, planned) · 0.3 Profile differences (M14, later) · 0.4 The preview bar (none, LAB) · 0.5 The Scene view (M1, built) · 0.6 Editor navigation (M1, built) · 0.7 Unity's developer chrome (M1, built) · 0.8 The assistant's panel (M14, later) · 0.9 Readiness and publishing (M3 · M14, planned)
-- **1 · App**: 1.1 Profiles (M2, planned) · 1.2 Design system (M2.0, planned) [1.2.1 Looks (M2.0, planned) · 1.2.2 Tokens (M2.0, planned) · 1.2.3 Primitives (M2.0, planned) · 1.2.4 Components (M2.0, planned) · 1.2.5 Motion (M2.0, planned) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, planned) [1.3.1 Actions (M2.0, planned) · 1.3.2 Start and first run (M2.0, planned) · 1.3.3 Settings and You (M2.0 · M2, planned) · 1.3.4 Main AR screen (M2, planned) · 1.3.5 On tap (M3, planned) · 1.3.6 Explore and Today's city (M2 · M9, planned)] · 1.4 Sound and haptics (M2, planned) · 1.5 Policy (M2, planned) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, planned) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
+- **0 · Editor tools**: 0.1 Editing (M1, built) · 0.2 The scope bar (M2, planned) · 0.3 Profile differences (M14, later) · 0.4 Preview (M2, planned) · 0.5 The Scene view (M1, built) · 0.6 Editor navigation (M1, built) · 0.7 Unity's developer chrome (M1, built) · 0.8 The assistant's panel (M14, later) · 0.9 Readiness and publishing (M3 · M14, planned)
+- **1 · App**: 1.1 Profiles (M2, planned) · 1.2 Design system (M2.0, planned) [1.2.1 Looks (M2.0, planned) · 1.2.2 Tokens (M2.0, planned) · 1.2.3 Primitives (M2.0, planned) · 1.2.4 Components (M2.0, planned) · 1.2.5 Motion and cues (M2.0, planned) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, planned) [1.3.1 Actions (M2.0, planned) · 1.3.2 Start and first run (M2.0, planned) · 1.3.3 Settings and You (M2.0 · M2, planned) · 1.3.4 Main AR screen (M2, planned) · 1.3.5 On tap (M3, planned) · 1.3.6 Explore and Today's city (M2 · M9, planned)] · 1.4 Sound and haptics (M2, planned) · 1.5 Policy (M2, planned) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, planned) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
 - **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 Orientation · LOD · Zoom · Displacement (M3, built) · 2.6 Select, Filter & Search (M10, built (part))
 - **3 · Places**: 3.1 The wall (M3, planned) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, planned) · 3.1.3 Standing (M3, planned) · 3.1.4 The wall's time (M4, built (part)) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, planned) · 3.1.7 Georeference (M9, planned)] · 3.2 A zone (M3, planned) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, planned) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, planned) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
 - **4 · Detail Card**: 4.1 Card (M1 · M12, built) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.8 Test (none, LAB)
@@ -161,7 +161,7 @@ How an edit is kept and undone, and which wall is open.
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Undo / Redo | decided | `history` | `tools:editing` | One Undo step per field edit, its label naming the field and the scope bar's options ("Card edge → Doodle (Playful · Light)"). Undo is the only way back: there is no ↺ per field. |
-| The wall picker | later · M2 | `ui` | `tools:editing` | Which wall and which config file the Editor opens. Unity has none today (DefaultConfigPath is the LivingRoom's). *Note: Later until L2's row.* |
+| The wall picker | decided | `ui` | `tools:editing` | A dropdown in the toolbar beside Undo and Redo: which wall the Editor and the preview open, the open one named. With unsaved edits it asks first (Save and switch · Switch without saving · Cancel). *Note: Built in the Lab (L2: editor/shell.js edWallBar, the Lab's walls). Unity: the toolbar's picker over the Apps/<Wall>/Data folders (FrameworkPaths); the question an EditorDecision; replaces DefaultConfigPath.* |
 | Save | Unity-only · M1 |  | `tools:editing` | Save writes each changed document; the build bakes the runtime copy. |
 
 #### 0.2 · The scope bar [R]
@@ -207,30 +207,34 @@ One view over the cells of the whole wall. It stores nothing: each line links to
 |---|---|---|---|---|
 | Differences by option [V] | later · M14 |  | `tools:diff` | Every field whose cells differ, grouped by home, filtered by Style, Mode, Language, Audience or Depth; Go to opens the row on those options. |
 
-#### 0.4 · The preview bar [R] LAB
+#### 0.4 · Preview [R]
 
-*the Lab's stand-ins for a real phone, never in the app*
+*the phone's simulated settings: Also in Unity (a toolbar strip) and Lab only*
 
-Under the phone, folded to "EDITOR ▸". Unity replaces it with Play Mode, the Device Simulator and each section's Test sub-foldout.
+One strip at the top of the Editor, folded by default (its state remembered): Also in Unity (each control names Unity's equivalent) and a Lab-only sub-fold.
 
-- **Owner:** Lab only (never built in Unity) · **Status:** decided · **Block:** none · **Shown:** LAB
+- **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M2 · **Shown:** planned
 - **Data:** `LAB.phone`, `LAB`
-- **Parts, in order:** `tools:preview` The preview bar (Lab: `phone/preview-bar.js`; LAB)
-- **Unity:** DevTools' dev panel and scenario runner (M2)
-- **Test:** the Lab's own (never in Unity)
+- **Parts, in order:** `tools:preview` Preview · Also in Unity (Lab: `phone/preview-bar.js`; M2) · `tools:preview-lab` Preview · Lab only (Lab: `phone/preview-bar.js`; LAB)
+- **Unity:** PreviewStrip: an EditorWindow toolbar strip in PoiEditor (First run, Network, Reduce Motion, Clock, No AR, Wall, Follow my edits); DevTools simulate the phone in Play Mode
+- **Test:** its Test sub-foldout (DomainTest); the Lab's controls by real clicks
+- **Note (for the developer):** The developer's addendum to round L2 (2026-12-01): it left the phone's panel for the Editor's top. Unity: an EditorWindow toolbar strip (First run, Network, Reduce Motion, Clock, No AR, Wall, Follow my edits); the Device Simulator and the Localization package's Game-view locale menu are Unity's own.
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Follow my edits **LAB** | decided | `LAB` | `tools:preview` | The phone shows the part being edited. |
-| Start the app · A later launch **LAB** | decided | `LAB` | `tools:preview` | Plays Start as on a first or a later launch. |
-| Device · Camera **LAB** | decided | `LAB` | `tools:preview` | The phone's frame and the camera stand-in. |
-| Lab wall · Long wall **LAB** | decided | `LAB` | `tools:preview` | Ribeira or Belém; the long wall (six copies of the picture, 12 places; `?wall=short` for the older tests). |
-| Today is · The hour **LAB** | decided | `LAB` | `tools:preview` | The Lab clock: the date for the year's sounds and the hour for the real hour's offers. |
-| The phone and network stand-ins **LAB** | decided | `LAB` | `tools:preview` | Device tier, battery saver, offline, slow network. |
-| Add a phone · Add the big screen **LAB** | decided | `LAB` | `tools:preview` | Several phones in one page: a second phone and the museum's big screen (a follower with no camera). |
-| Crowd in front **LAB** | decided | `LAB` | `tools:preview` | Developer-only: the next stop blocked. |
-| The moves' help (read only) **LAB** | decided | `LAB` | `tools:preview` | "?": drag pans, wheel or pinch zooms, Alt+drag turns, Shift+wheel tilts, arrows pan, Ctrl+arrows turn. |
-| The phone's language and Reduce Motion (read only) **LAB** | decided | `LAB` | `tools:preview` | Shown read only: the scope bar sets them. |
+| Follow my edits | decided | `LAB` | `tools:preview` | The phone shows the part being edited. Unity: the POI Editor's live push and its focus. |
+| Start the app · A later launch | decided | `LAB` | `tools:preview` | Start the app (a first run: the visitor reset) and Open again (a later launch). Unity: Play mode with a First run toggle (the visitor reset). |
+| Device · Camera | decided | `LAB` | `tools:preview` | The device (phone or tablet, turned) and AR / No AR, Camera / No camera. Unity: the Device Simulator (native); No AR and No camera: our simulation, AR Foundation's XR Simulation in the Editor. |
+| Wall | decided | `LAB` | `tools:preview` | Which wall the phone stands at (the Lab's walls). Unity: the demo-wall pick and an XR Simulation environment. |
+| Long wall · Real length **LAB** | decided |  | `tools:preview-lab` | The long wall (six copies of the picture, 12 places) and the wall at its real length. |
+| Today is · The hour | decided | `LAB` | `tools:preview` | The hour the phone takes as now, and +2 min on a route's clock. Unity: our clock override. |
+| The phone and network stand-ins | decided | `LAB` | `tools:preview` | The network: normal, mobile data, slow, offline. Unity: our simulated network. |
+| Add a phone · Add the big screen **LAB** | decided | `LAB` | `tools:preview-lab` | Several phones in one page: a second phone and the museum's big screen (a follower with no camera). |
+| Crowd in front **LAB** | decided | `LAB` | `tools:preview-lab` | Developer-only: the next stop blocked. |
+| The moves' help (read only) **LAB** | decided | `LAB` | `tools:preview-lab` | "?": drag pans, wheel or pinch zooms, Alt+drag turns, Shift+wheel tilts, arrows pan, Ctrl+arrows turn. |
+| The phone's language and Reduce Motion (read only) | decided | `LAB` | `tools:preview` | The phone's own language and Reduce Motion (this computer's, Off, On). Unity: the Localization package's Game-view locale menu; Reduce Motion: our simulated setting. |
+| Phone · Scene · the poses **LAB** | decided |  | `tools:preview-lab` | Phone or Scene (the wall without the app's chrome), and the poses: Front, Side, Phone up, Phone down. Unity has the Scene and Game views, and XR Simulation moves the camera. |
+| Sound on · Replay · the stand-ins **LAB** | decided |  | `tools:preview-lab` | The phone's sound at 0, the motion replayed from the top, and the keyboard's and the microphone's stand-ins on the phone. |
 
 #### 0.5 · The Scene view [R]
 
@@ -467,13 +471,13 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 |---|---|---|---|---|
 | Components (list) | decided | `D.theme` | `ap:comp` | Each shared component with its options (design cells where it declares them), declared properties, words (Aa) and demo: button, icon button, chip (Edge fade), segmented, switch, slider, row and list, tile, panel, sheet, top bar, dialog, messages (Cue surface), badge, progress, loading (Tiles), bubble, choice, the Stamp, the type roles (Question), the Media frame, the Reconstruction label and How we know. Each component › Variants · Parts · States · Enter and exit (read only, from its declaration; the kit page draws each); a list's rows and a choice's options › Entrance (a design cell: Rise · Alternate sides · Fade · None). |
 | › Toast and banner › App-state notices | decided | `D.app.components.message.notice` | `ap:comp` | Edge strip (recommended) · Icon tile: how a notice about the app itself looks (offline, slow, back online, the flat wall, the wall out of view, the pack offer). |
-| Components › Navigation bar | decided | `D.card.ctl` | `ap:comp` | The bar's look (raised · pill · underline · bold; floating · dock · full): one component, two users, the card (4.6) and the action bar (1.3.4). |
-| Components › Pointer | later · M2.0 | `D.app.pointing` | `ap:comp` | The pointer to a place off the screen (chip, dot, arrow), drawn by the kit. *Note: From world/pointing.js (L1).* |
-| Components › Card | later · M2.0 |  | `ap:comp` | Thumb, eyebrow, title, line and its actions (an item list), built on Panel: On tap, the Tile and the summary card use it. *Note: E Q4 (L1).* |
+| Components › Navigation bar | decided | `D.card.ctl` | `ap:comp` | One shared component in the Navigation family, two users: the card's bar of sections (4.6) and the action bar (1.3.4). Each sets its own look (indicator, fill, labels, shape); here a reference row to each, with its Variants, Parts, States and Enter and exit. *Note: Built in the Lab (L2): components/nav.js, family nav. Unity: NavBarView in Services/Runtime/Ui/Components/Navigation/.* |
+| Components › Pointer | decided | `D.app.pointing` | `ap:comp` | The pointer to a place off the screen (chip, dot, arrow; the target ringed, its distance), drawn by the kit; its look is Pointing's (1.3.4). *Note: Built in the Lab (L2): components/nav.js, world/pointing.js draws with it. Unity: PointerView.* |
+| Components › Card | decided |  | `ap:comp` | Thumb, eyebrow, title, line and its actions (an item list), built on Panel; layouts tag, summary and tile: the Tile uses it; On tap's tag and its summary card take it with the On-tap look picked for M3. *Note: Built in the Lab (L2): components/surfaces.js; the Tile on it; On tap left as is while its look is explored (_6.14 R3). Unity: CardView.* |
 | The card-only parts → 4.6 | decided |  | `ap:comp` | Navigation bar, Locate pin, Open Row, section opener, block frame, page foot, Next up: reference rows to 4.1, 4.2 and 4.6. |
 | Components › Map | later · M9 |  | `ap:comp` | A shared map component (moved up from 4.3's element look); waits on Unity's map engine. |
 
-##### 1.2.5 · Motion [D]
+##### 1.2.5 · Motion and cues [D]
 
 *the shared enter and exit presets, the UI cues, and what Reduce Motion keeps*
 
@@ -500,6 +504,7 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 |---|---|---|---|---|
 | Free colours · the kit page background **LAB** | decided |  | `ap:free` | Lab-only colour tools. |
 | The kit page (button) **LAB** | decided |  | `ap:free` | Opens the kit page: every component in the four looks. |
+| Run the self-test (button) **LAB** | decided |  | `ap:free` | Tries every value of every Editor control on every tab; its results open over the page. |
 
 #### 1.3 · Screens [I]
 
@@ -675,7 +680,7 @@ A Cue is a named haptic plus a sound that a game, a card, a screen or an On-tap 
 | Haptics | decided | `D.card.fb.haptics` | `s4h` | On · Off: small vibrations on taps and moments; the visitor can turn them off in Settings. *Note: Its record moves to D.app.haptics in L2 (out of D.card).* |
 | Haptics' strength | decided | `D.card.fb` | `s4h` | How strong. *Note: Its record moves to D.app.haptics in L2 (out of D.card).* |
 | UI sounds | later · M2 · pending the OK | `D.app.sound.sounds` | `ap:cues` | Named sounds, look assets. |
-| Cues | later · M2 · pending the OK | `D.app.sound` | `ap:cues` | A named Cue: its haptic and its sound ("The mascot knocks": the Double knock). |
+| Cues | later · M2 · pending the OK | `D.app.sound` | `ap:cues` | A named Cue: its haptic and its sound ("The mascot knocks": the Double knock). The design system's six UI cues (Tap, Open, Found, Reward, Soft oops, Page turn) are on 1.2.5 Motion and cues; the other cues stay here. |
 | The audio mix | later · M2 · pending the OK | `D.app.sound.underVoice` | `ap:cues` | The app-wide ducking rule: the voice ducks the music and the sound of the place. |
 
 #### 1.5 · Policy [R]

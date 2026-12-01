@@ -13,7 +13,7 @@ MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', '
            'src/editor/json.js', 'src/editor/card-tab.js', 'src/editor/demo.js', 'src/editor/global-tab.js', 'src/editor/looks.js',
            'src/editor/selftest-texts.js', 'src/phone/shell.js', 'src/screen/device.js', 'src/screen/choose.js',
            'src/components/registry.js', 'src/components/buttons.js', 'src/components/chips.js', 'src/components/controls.js', 'src/components/lists.js',
-           'src/components/surfaces.js', 'src/components/messages.js', 'src/components/talk.js', 'src/components/type.js', 'src/components/media.js', 'src/components/card.js', 'src/components/shapes.js', 'src/card/motion.js', 'src/card/interactions.js',
+           'src/components/surfaces.js', 'src/components/messages.js', 'src/components/talk.js', 'src/components/type.js', 'src/components/media.js', 'src/components/nav.js', 'src/components/card.js', 'src/components/shapes.js', 'src/card/motion.js', 'src/card/interactions.js',
            'src/card/sections.js', 'src/phone/sheet.js', 'src/phone/feedback.js', 'src/editor/selftest.js',
            'src/editor/words-tab.js', 'src/editor/focus.js', 'src/editor/accordion.js', 'src/editor/guide-tab.js', 'src/editor/app-tab.js', 'src/editor/app-tokens.js',
            'src/card/chrome.js',
@@ -41,7 +41,7 @@ STYLES = ['src/core/fonts.css', 'src/core/base.css', 'src/services/motion.css', 
           'src/mascot/azu3d.css', 'src/mascot/props.css', 'src/mascot/models.css', 'src/mascot/size.css', 'src/editor/demo.css',
           'src/guidance/present.css', 'src/guidance/editor.css', 'src/guide/autotour.css', 'src/guide/tell-more.css',
           'src/guide/saved-place.css', 'src/guide/tour-end.css', 'src/guide/game-ask.css', 'src/guide/mascot-profile.css', 'src/guide/hero-start.css', 'src/guide/highlight.css', 'src/guide/teleprompter.css', 'src/guide/panel-look.css', 'src/card/page-open.css', 'src/guide/demo-hand.css', 'src/guide/tour-scroll.css', 'src/screen/screen.css', 'src/screen/main.css', 'src/world/find.css', 'src/world/wall-loupe.css', 'src/world/route-mine.css', 'src/world/time-panel.css', 'src/screen/start.css', 'src/screen/you.css', 'src/components/frames.css', 'src/components/shapes.css', 'src/components/kit.css', 'src/components/buttons.css', 'src/components/chips.css', 'src/components/controls.css',
-          'src/components/lists.css', 'src/components/surfaces.css', 'src/components/messages.css', 'src/components/talk.css', 'src/components/type.css', 'src/components/media.css', 'src/media/compare.css', 'src/media/gallery.css', 'src/media/media.css', 'src/components/card.css', 'src/screen/capture.css', 'src/editor/app-tab.css', 'src/editor/kit.css', 'src/world/standing-spots.css']
+          'src/components/lists.css', 'src/components/surfaces.css', 'src/components/messages.css', 'src/components/talk.css', 'src/components/type.css', 'src/components/media.css', 'src/media/compare.css', 'src/media/gallery.css', 'src/media/media.css', 'src/components/nav.css', 'src/components/card.css', 'src/screen/capture.css', 'src/editor/app-tab.css', 'src/editor/kit.css', 'src/world/standing-spots.css']
 
 
 def rd(*p):
@@ -180,7 +180,8 @@ CHECKS = [('the JavaScript syntax check', js_syntax),
           ("the lists' check", ['node', os.path.join(D, 'tools', 'vocab_check.js')]),
           ("the Editor's in-place check", ['node', os.path.join(D, 'tools', 'inplace_check.js')]),
           ('the Unity lint', [sys.executable, os.path.join(D, 'tools', 'unity_lint.py')]),
-          ('the theme ratchet', [sys.executable, os.path.join(D, 'tools', 'theme_ratchet.py')])]
+          ('the theme ratchet', [sys.executable, os.path.join(D, 'tools', 'theme_ratchet.py')]),
+          ("the UI words' string table (ui_words.csv, written)", ['node', os.path.join(D, 'tools', 'words_csv.js')])]
 
 
 def run_checks():

@@ -21,18 +21,12 @@ function deviceFrame(){var d=dev(),grid=document.querySelector(".grid"),wide=ui.
   /* a new device takes its size at once (no transition: what is drawn next measures the new screen) */
   if(ph.style.width!==d.w+"px"||ph.style.height!==d.h+"px"){ph.style.transition="none";ph.style.width=d.w+"px";ph.style.height=d.h+"px";void ph.offsetWidth;ph.style.transition=""}
   ph.classList.toggle("land",devLand());ph.classList.toggle("tablet",d.kind==="tablet");
-  /* the preview bar docked above the phone (call 55 d) takes its height from the window's: shown or hidden first (Preview bar Shown), so
-     the phone is never scaled for a bar that is gone */
-  var pt=document.getElementById("ptool");if(pt)pt.style.display=LAB.previewBar?"":"none";var pth=pt&&pt.offsetHeight?pt.offsetHeight+10:0;
   /* (Lab only) the big screen's page (#display, phone/shared-play.js) has no Editor beside it: its device takes the page's whole width */
-  var gw=grid?grid.getBoundingClientRect().width:1380,k=Math.min(1,(window.innerHeight-48-pth)/d.h,wide?Math.max(390,gw*(LAB.display?1:.62)-(LAB.display?30:0))/d.w:1);
+  var gw=grid?grid.getBoundingClientRect().width:1380,k=Math.min(1,(window.innerHeight-48)/d.h,wide?Math.max(390,gw*(LAB.display?1:.62)-(LAB.display?30:0))/d.w:1);
   /* Lab only (call 153 b): in the phone's column (phone/lab-column.js) the phone portrait takes the column's width, as far as it goes
      (the column scrolls when it is taller than the window); labColScale keeps the default width at exactly 1 */
   var col=!wide&&typeof labColumnBox==="function"?labColumnBox():null;if(col&&col.w>0)k=labColScale(col,d.w);
   fit.style.transform="scale("+k+")";fit.style.width=(d.w*k)+"px";fit.style.height=(d.h*k)+"px";fit.style.transformOrigin="top left";
-  /* Lab only: the case ring (.ph's 7 px box-shadow) scales with the phone, past the bar's 10 px gap from k 1.43 on; the bar keeps 3 px
-     clear of it so it never covers the phone's foot (2026-12-01, fix E) */
-  if(pt)pt.style.marginTop=k>1?Math.ceil(7*k+3)+"px":"";
   if(grid)grid.style.gridTemplateColumns=wide?"minmax(0,"+Math.ceil(d.w*k+30)+"px) minmax(0,1fr)":"";return k}
 var deviceT=0;window.addEventListener("resize",function(){clearTimeout(deviceT);deviceT=setTimeout(deviceFrame,120)});
 /* W's device buttons, on the preview bar (the Lab's tools on the phone): their icons, pressed for the device's kind, turned in landscape */

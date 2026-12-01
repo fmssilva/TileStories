@@ -31,7 +31,7 @@ domains and their owners, the build's checks, "Where a change goes"). Every Edit
 
 **Words:** `src/core/realstrings.json` (the framework's real words, with their owner part; `python strings.py` re-imports them from
 Unity's `CardStrings.asset`); the Lab's own words are `src/core/words.js`'s `LABSTR`. **Lab only:** what exists only to build, show
-and test the Lab (the scenes, the self-test, the hash routes, the preview bar, the local server, the keys) is listed in
+and test the Lab (the scenes, the self-test, the hash routes, the Preview (the Editor panel's top strip), the local server, the keys) is listed in
 `PROTOTYPE_STRUCTURE.md`, "Lab-only", and carries the LAB ONLY badge in the Editor.
 
 ## Build

@@ -1,0 +1,52 @@
+/* Navigation components: the Navigation bar and the Pointer to a place off the screen.
+   The bar serves the card's sections and the action bar.
+   Family "nav" (round L2, the L1c hand-off: the bar shared by its two users, the pointer drawn by the kit). Each use sets its declared
+   properties from its own settings; App › 1.2.4 shows each user's settings as a reference row. Unity: Services/Runtime/Ui/Components/
+   Navigation/ (NavBarView, PointerView). */
+var KIT_NAV={place:T("The Ribeira Palace","O Paço da Ribeira"),chip:T("Chip","Etiqueta"),dot:T("Dot","Ponto"),arrow:T("Arrow","Seta"),target:T("The target","O destino"),
+  far:T("120 m","120 m"),turn:T("How far to turn","Quanto rodar")};
+
+/* ----- Navigation bar: one item per destination; W's 64 pt bar, its raised disc 48, its labels 13 (call 9). Two users, each its own
+   settings (declared properties): the card's bar of sections (Detail Card › 4.6, D.card.ctl.bar) and the main screen's action bar
+   (App › 1.3.4, D.app.main.bar's cells), so App › 1.2.4 lists both as reference rows ----- */
+componentDef("navBar",{name:"Navigation bar",family:"nav",cls:"ts-navbar",home:[{node:"4.6",fo:"s5bar",label:"The card's bar of sections"},{node:"1.3.4",fo:"ap:bar",label:"The action bar"}],
+  unity:"NavBarView (Services/Runtime/Ui/Components/Navigation/: one Painter2D path; the card's bar and the action bar set its properties)",
+  options:[],
+  props:[["items","its sections: name, icon, family colour, the chosen one"],["indicator","raised / pill / underline / none"],["chosenIcon","filled (in a disc) / plain"],["chosenColour","section / accent / ink"],
+    ["iconColour","section / accent / neutral"],["labels","icon and text / icon / text / text on the chosen"],["shape","floating / full width"],["fill","solid / glass / clear"],["position","bottom / top"],["depth","the raised disc's lift: -1 a cradle, 0 flat, +1 a bell"],["more","the last item opens Contents"]],
+  // the bar's classes for one use (the host's element keeps its id); p: {indicator, chosenIcon, chosenColour, iconColour, labels, shape, fill, position, depth}
+  barCls:function(p){var d=+p.depth||0;return compCls("navBar",["ind-"+(p.indicator||"raised"),"chosen-"+(p.chosenIcon||"filled"),"cc-"+(p.chosenColour||"section"),"ic-"+(p.iconColour||"section"),
+    "labels-"+(p.labels||"both"),"shape-"+(p.shape||"floating"),"fill-"+(p.fill||"solid"),"pos-"+(p.position||"bottom"),"depth-"+(d>0.5?"bell":d<-0.25?"cradle":d>0.05?"lift":"flat")])},
+  // the labels never touch (call 91 a): the bar keeps --ts-navbar-gap between two items; when two labels at the visitor's text size come
+  // closer than it (measured where the bar shows), they draw at the 13 pt floor (--ts-navbar-label) and the bar's sides narrow to
+  // --ts-space-1 (ts-navbar--tight): PT at text L in both styles, PT at M in Playful. Unity: NavBarView
+  // measures its labels (TextElement.MeasureTextSize) the same way
+  gapOf:function(nb){var L=[].filter.call(nb.querySelectorAll(".ts-navbar__label"),function(e){return e.getClientRects().length}),m=1e9;
+    for(var i=1;i<L.length;i++)m=Math.min(m,L[i].getBoundingClientRect().left-L[i-1].getBoundingClientRect().right);return m},
+  fit:function(nb){if(!nb||!nb.getClientRects().length)return;nb.classList.remove("ts-navbar--tight");
+    if(this.gapOf(nb)<(parseFloat(getComputedStyle(nb).columnGap)||0)-0.5)nb.classList.add("ts-navbar--tight")},
+  // p: {part:"items", items:[{id, label, icon (svg html), colour, on}], more:{label, icon}} | the whole bar: {...barCls props, items, more}
+  html:function(p){var items=(p.items||[]).map(function(it){return'<span class="ts-navbar__item ts-navbar__item--c-'+cardFam(it.colour)+(it.on?" ts-navbar__item--on":"")+'" data-navsec="'+esc(it.id)+'" role="button" tabindex="0" aria-label="'+esc(it.label)+'"'+(it.on?' aria-current="true"':"")+'>'+
+      '<em class="ts-navbar__icon">'+it.icon+'</em><b class="ts-navbar__label">'+esc(it.label)+'</b></span>'}).join("")+
+      (p.more?'<span class="ts-navbar__item ts-navbar__item--more" data-navmore="1" role="button" tabindex="0" aria-label="'+esc(p.more.label)+'"><em class="ts-navbar__icon">'+p.more.icon+'</em><b class="ts-navbar__label">'+esc(p.more.label)+'</b></span>':"");
+    return p.part==="items"?items:'<nav class="'+COMPONENTS.navBar.barCls(p)+'">'+items+'</nav>'},
+  kit:function(){var it=function(on){return[["about","info","about"],["stories","bookOpen","stories"],["media","camera","media"],["listen","music","listen"],["play","question","play"]].map(function(x,i){return{id:x[0],label:L(KIT_CARD[x[0]]),icon:sicon(x[1],18),colour:x[2],on:i===on}})};
+    return kitRow("Raised, filled, the section's colour",'<div class="ts-kit__bar">'+compHtml("navBar",{items:it(1),more:{label:L(KIT_CARD.more),icon:DOTS}})+'</div>',"col")+
+      kitRow("Pill, the accent, glass",'<div class="ts-kit__bar ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_2")+')">'+compHtml("navBar",{items:it(0),indicator:"pill",chosenColour:"accent",fill:"glass"})+'</div>',"col")+
+      kitRow("Underline, full width, labels on the chosen",'<div class="ts-kit__bar">'+compHtml("navBar",{items:it(2),indicator:"underline",shape:"full",labels:"chosen",chosenIcon:"plain"})+'</div>',"col")}});
+
+/* ----- Pointer (round L2, from world/pointing.js): a place off the screen, at the screen's edge in the direction to turn the phone;
+   a tap turns the camera to it. Its look is a use's property (Pointing's Pointer, App › 1.3.4, D.app.pointing.look); where it stands
+   is the host's (pointing.js places and slides it) ----- */
+componentDef("pointer",{name:"Pointer",family:"nav",cls:"ts-pointer",home:{node:"1.3.4",fo:"ap:point",label:"Pointing"},
+  unity:"PointerView (Services/Runtime/Ui/Components/Navigation/): a Button with its dot, name, distance and the arrow (its rotate); the pointer layer of the main screen places it",
+  options:[],
+  props:[["look","chip with the name / dot / arrow"],["angle","the arrow's turn (degrees, toward the place)"],["side","left / right / middle: the arrow on the edge's side"],["colour","its category's dot"],["name","the place's name"],["far","how far: a distance (the target) or degrees to turn"],["target","the one target (the route's next, the search's pick): ringed in the accent"]],
+  // p: {look, angle, side ("l" | "r" | ""), colour (css), name, far, deg, target, label (its screen-reader words), attrs, hook}
+  html:function(p){var lk=p.look||"chip",arrow='<span class="ts-pointer__arrow mn-chev" style="transform:rotate('+(+p.angle||0).toFixed(0)+'deg)">'+uiIcon("chev")+'</span>',
+      dot='<i class="ts-pointer__dot mn-cd" style="background:'+p.colour+'"></i>',r=p.side==="r";
+    return'<button type="button" class="'+compCls("pointer",["look-"+lk,p.side?"at-"+p.side:"",p.target?"target":""],p)+'"'+(p.attrs||"")+' aria-label="'+esc(p.label||p.name||"")+'">'+
+      (lk==="dot"?dot:lk==="arrow"?arrow:(r?"":arrow)+dot+'<span class="ts-pointer__name mn-pn">'+esc(p.name)+'</span>'+(p.far?'<small class="ts-pointer__far mn-far">'+esc(p.far)+'</small>':p.deg?'<small class="ts-pointer__deg">'+esc(p.deg)+'</small>':"")+(r?arrow:""))+'</button>'},
+  kit:function(){var P=function(p,n){return kitState(compHtml("pointer",Object.assign({colour:"var(--ts-family-stories)",name:L(KIT_NAV.place),angle:180},p)),n)};
+    return kitRow("Chip, dot, arrow",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_1")+')">'+P({},L(KIT_NAV.chip))+P({look:"dot"},L(KIT_NAV.dot))+P({look:"arrow"},L(KIT_NAV.arrow))+'</div>')+
+      kitRow("The target, with its distance; how far to turn",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_1")+')">'+P({target:true,far:L(KIT_NAV.far),side:"r",angle:0},L(KIT_NAV.target))+P({deg:"40°",side:"l"},L(KIT_NAV.turn))+'</div>')}});

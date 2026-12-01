@@ -27,9 +27,9 @@
 //   card-level metric the registry reads equals CardTokens.uss but the call-9 winners (E1-E6); [resolve] Playful's component picks.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const LAB = path.join(__dirname, '..'), FW = path.join(LAB, '..', '..', '..', 'TileStories', 'Assets', 'Framework');
-const USS = fs.readFileSync(path.join(FW, 'Runtime', 'UI', 'Theme', 'Generated', 'Theme.default.uss'), 'utf8');
-const CARD_USS = fs.readFileSync(path.join(FW, 'Runtime', 'UI', 'Screen', 'Cards', 'CardTokens.uss'), 'utf8');
-const ASSET = fs.readFileSync(path.join(FW, 'Runtime', 'Resources', 'TileStories', 'Themes', 'Theme.default.asset'), 'utf8');
+const USS = fs.readFileSync(path.join(FW, 'Services', 'Runtime', 'Ui', 'Theme', 'Generated', 'Theme.default.uss'), 'utf8');
+const CARD_USS = fs.readFileSync(path.join(FW, 'Card', 'Runtime', 'Sheet', 'Screen', 'CardTokens.uss'), 'utf8');
+const ASSET = fs.readFileSync(path.join(FW, 'Services', 'Runtime', 'Resources', 'TileStories', 'Themes', 'Theme.default.asset'), 'utf8');
 let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
 const T0 = Date.now();
 

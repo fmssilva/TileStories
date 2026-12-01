@@ -1,8 +1,8 @@
 /* Card parts (merge P3.3a; COMPONENT_MAP §2.1 row 19 and §2.2, "B kept, redrawn on the tokens"): the parts only a card uses, W having no
-   part for their role (the nav bar is W's dsNavBar with B's options merged). Each is a component like the others (its CSS on the tokens,
+   part for their role (the nav bar moved to components/nav.js, round L2: the action bar uses it too). Each is a component like the others (its CSS on the tokens,
    its Playful frame, its kit section), but it has no app-wide option: its variants are declared properties its use sets from the card's
    own settings (Detail Card › 4.1 / 4.2 / 4.6, D.card.*: Unity's CardConfigData), so one switch lives in one place (`home`: the 4.6
-   foldout that edits them; App › Design system › Components shows a reference row to it). Unity: NavBarView, LocatePin / LocateFabView,
+   foldout that edits them; App › Design system › Components shows a reference row to it). Unity: LocatePin / LocateFabView,
    OpenRowView, SectionOpenerView, BlockFrame, PageFootView, the Next up row (Components/, never naming the card's sheet or host). */
 var KIT_CARD={about:T("About","Sobre"),stories:T("Stories","Histórias"),media:T("Media","Média"),listen:T("Listen","Ouvir"),play:T("Play","Jogar"),visit:T("Visit","Visitar"),
   more:T("More","Mais"),find:T("Find it on the wall","Encontrar na parede"),read:T("Read the story ›","Ler a história ›"),open:T("Open the timeline","Abrir a cronologia"),
@@ -12,32 +12,6 @@ var KIT_CARD={about:T("About","Sobre"),stories:T("Stories","Histórias"),media:T
 /* a section's colour key -> its family class (the bar's items, the opener): Unity's ten families, the accent and the ink */
 var CARD_FAMS=["about","stories","media","guides","play","visit","ar","community","meta","navigation"];
 function cardFam(c){return c==="listen"?"guides":c==="teal"?"ar":c==="accent2"||c==="accent"?"accent":CARD_FAMS.indexOf(c)>=0?c:"ink"}
-
-/* ----- Navigation bar: one item per section; W's 64 pt bar, its raised disc 48, its labels 13 (call 9) ----- */
-componentDef("navBar",{name:"Navigation bar",family:"card",cls:"ts-navbar",home:{node:"4.6",fo:"s5bar"},unity:"NavBarView (Screen/Cards/Navigation/: one Painter2D path; moves to Components/ when the app's tabs use it, P4)",
-  options:[],
-  props:[["items","its sections: name, icon, family colour, the chosen one"],["indicator","raised / pill / underline / none"],["chosenIcon","filled (in a disc) / plain"],["chosenColour","section / accent / ink"],
-    ["iconColour","section / accent / neutral"],["labels","icon and text / icon / text / text on the chosen"],["shape","floating / full width"],["fill","solid / glass / clear"],["position","bottom / top"],["depth","the raised disc's lift: -1 a cradle, 0 flat, +1 a bell"],["more","the last item opens Contents"]],
-  // the bar's classes for one use (the host's element keeps its id); p: {indicator, chosenIcon, chosenColour, iconColour, labels, shape, fill, position, depth}
-  barCls:function(p){var d=+p.depth||0;return compCls("navBar",["ind-"+(p.indicator||"raised"),"chosen-"+(p.chosenIcon||"filled"),"cc-"+(p.chosenColour||"section"),"ic-"+(p.iconColour||"section"),
-    "labels-"+(p.labels||"both"),"shape-"+(p.shape||"floating"),"fill-"+(p.fill||"solid"),"pos-"+(p.position||"bottom"),"depth-"+(d>0.5?"bell":d<-0.25?"cradle":d>0.05?"lift":"flat")])},
-  // the labels never touch (call 91 a): the bar keeps --ts-navbar-gap between two items; when two labels at the visitor's text size come
-  // closer than it (measured where the bar shows), they draw at the 13 pt floor (--ts-navbar-label) and the bar's sides narrow to
-  // --ts-space-1 (ts-navbar--tight): PT at text L in both styles, PT at M in Playful. Unity: NavBarView
-  // measures its labels (TextElement.MeasureTextSize) the same way
-  gapOf:function(nb){var L=[].filter.call(nb.querySelectorAll(".ts-navbar__label"),function(e){return e.getClientRects().length}),m=1e9;
-    for(var i=1;i<L.length;i++)m=Math.min(m,L[i].getBoundingClientRect().left-L[i-1].getBoundingClientRect().right);return m},
-  fit:function(nb){if(!nb||!nb.getClientRects().length)return;nb.classList.remove("ts-navbar--tight");
-    if(this.gapOf(nb)<(parseFloat(getComputedStyle(nb).columnGap)||0)-0.5)nb.classList.add("ts-navbar--tight")},
-  // p: {part:"items", items:[{id, label, icon (svg html), colour, on}], more:{label, icon}} | the whole bar: {...barCls props, items, more}
-  html:function(p){var items=(p.items||[]).map(function(it){return'<span class="ts-navbar__item ts-navbar__item--c-'+cardFam(it.colour)+(it.on?" ts-navbar__item--on":"")+'" data-navsec="'+esc(it.id)+'" role="button" tabindex="0" aria-label="'+esc(it.label)+'"'+(it.on?' aria-current="true"':"")+'>'+
-      '<em class="ts-navbar__icon">'+it.icon+'</em><b class="ts-navbar__label">'+esc(it.label)+'</b></span>'}).join("")+
-      (p.more?'<span class="ts-navbar__item ts-navbar__item--more" data-navmore="1" role="button" tabindex="0" aria-label="'+esc(p.more.label)+'"><em class="ts-navbar__icon">'+p.more.icon+'</em><b class="ts-navbar__label">'+esc(p.more.label)+'</b></span>':"");
-    return p.part==="items"?items:'<nav class="'+COMPONENTS.navBar.barCls(p)+'">'+items+'</nav>'},
-  kit:function(){var it=function(on){return[["about","info","about"],["stories","bookOpen","stories"],["media","camera","media"],["listen","music","listen"],["play","question","play"]].map(function(x,i){return{id:x[0],label:L(KIT_CARD[x[0]]),icon:sicon(x[1],18),colour:x[2],on:i===on}})};
-    return kitRow("Raised, filled, the section's colour",'<div class="ts-kit__bar">'+compHtml("navBar",{items:it(1),more:{label:L(KIT_CARD.more),icon:DOTS}})+'</div>',"col")+
-      kitRow("Pill, the accent, glass",'<div class="ts-kit__bar ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_2")+')">'+compHtml("navBar",{items:it(0),indicator:"pill",chosenColour:"accent",fill:"glass"})+'</div>',"col")+
-      kitRow("Underline, full width, labels on the chosen",'<div class="ts-kit__bar">'+compHtml("navBar",{items:it(2),indicator:"underline",shape:"full",labels:"chosen",chosenIcon:"plain"})+'</div>',"col")}});
 
 /* ----- Locate pin: the pin that lowers the card and shows the point on the wall; its label folds once seen (card/locate.js) ----- */
 /* the pin's gradient is named by its colour: the same drawing gives the same markup (the self-test compares the phone's signature) */

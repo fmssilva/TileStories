@@ -90,7 +90,8 @@ function appBadge(f,v){var t=themeResolve(themeMode(),themePicks()),me=themeRgba
   return contrastBadge('data-tsbadge="'+f[0]+'"',r,f[3])}
 // The free colours' rows (developer-only)
 function appFreeRows(){var sc=appFreeScope(),t=themeResolve(sc.mode,themePicks()),where=(APP_OPT_LABEL[sc.look]||sc.look)+" · "+sc.mode;
-  return note("Developer-only: the table's own values in "+esc(where)+" (the profile bar's look and mode), to try a colour. The app never offers a free colour (a wall picks the accent from its list), and the token test fails on any value that is not Unity's (or the developer's approved deviations).")+
+  return note("The self-test (Lab only): every value of every Editor control on every tab, every text, demo field and term, each must change the phone or be classed behaviour; its results open over the page.")+
+    '<div class="edtools"><button class="ubtn" type="button" data-runtest="1">Run the self-test</button></div>'+note("Developer-only: the table's own values in "+esc(where)+" (the profile bar's look and mode), to try a colour. The app never offers a free colour (a wall picks the accent from its list), and the token test fails on any value that is not Unity's (or the developer's approved deviations).")+
     APP_FREE.map(function(f){var c=themeRgba(t[f[0]]),hex="#"+c.slice(0,3).map(function(n){return("0"+n.toString(16)).slice(-2)}).join("").toUpperCase();
       return row(f[1],'<div class="tscol">'+kColour('data-tscol="'+f[0]+'"',hex,f[1])+' '+appBadge(f)+'</div>',
         (f[4]?"Under "+f[2].replace("--ts-",""):"On "+f[2].replace("--ts-",""))+", in "+sc.mode+" mode: "+f[3]+":1 or more, measured in linear light as Unity renders.",false,
@@ -247,8 +248,9 @@ function appCompRows(id,users){var sp=COMPONENTS[id];
   return(sp.options||[]).map(function(op){var path="D.app.components."+id+"."+op.key,
       ctrl=op.values.length>4?psel(path,op.values.map(function(v,i){return[v,op.labels[i]]})):pseg(path,op.values,op.labels);
     return row(op.label,ctrl,op.help+(op.varies?" Varies by style and mode (EDITOR_INDEX §1.4): each keeps its own value; this row edits the profile bar's.":""))}).join("")+compUsedRows(id,users||{})+
-    /* a card part has no app-wide option: its uses' settings are the card's (Detail Card), edited there; here, a reference to them */
-    (sp.home?edRefRow("Its settings",null,sp.home.node,sp.home.fo):"")+
+    /* a part with no app-wide option: its uses' settings are edited where they are used (the card's on Detail Card, the action bar's on
+       1.3.4); here, a reference row to each (round L2: home may list several users) */
+    (sp.home?[].concat(sp.home).map(function(h){return edRefRow(h.label||"Its settings",null,h.node,h.fo)}).join(""):"")+
     /* round L1c (E §1 L3): Variants · Parts · States · Enter and exit, read from its declaration (the kit page shows each) */
     rowRo("Variants",compFacet(sp,/^(kind|size|layout|form|variant|width|shape|indicator|surface|tone)$/)||"one form","Its kinds and sizes: what a use picks among (read only; the kit page draws each).")+
     rowRo("Parts",(sp.parts||[sp.cls]).join(" · "),"Its named parts (Unity: the child elements of its View).")+

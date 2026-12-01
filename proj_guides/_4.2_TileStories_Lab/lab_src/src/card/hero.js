@@ -14,7 +14,7 @@ function heroLineHtml(){var own=D.poi.hero.line;if(own)return esc(L(own));var p=
 function heroH(){var H=devH();if(devLand())return 300;return Math.max(220,H-stopTop(ui.stop==="peek"||ui.stop==="closed"?"half":ui.stop))}
 function barAfterHero(){var nb=document.getElementById("navbar"),c=D.card.ctl.bar;if(!nb||ui.view!=="main"||!c.on||c.showFrom!=="hero"||ui.stop==="peek"||ui.stop==="closed")return;
   var hero=scr.querySelector(".hero"),past=hero?scr.scrollTop>hero.offsetHeight-140:true;if(!past)nb.style.display="none";else if(D.poi.card.length>=c.minBlocks&&D.card.sections.filter(shownOnBar).length>=2&&nb.style.display){nb.style.display="";COMPONENTS.navBar.fit(nb)}}
-on("renderPhone.after",function(keep){fitHero();heroPaint();barAfterHero();heroDepth();editorTools()});
+on("renderPhone.after",function(keep){fitHero();heroPaint();barAfterHero();heroDepth()});
 /* ----- guidance round 16b: a point's own picture, a crop of the wall painting around that point (the developer: the Torreão, the Terreiro
    do Paço and the Tagus showed the Ribeira's hero). D.poi.hero.crop = {wall, at (the wall's point), h (the crop's height, a fraction of the
    picture's, at most), w (the crop's width, a fraction of the picture's, at most: 0.4, so a short hero at Half still shows its point and

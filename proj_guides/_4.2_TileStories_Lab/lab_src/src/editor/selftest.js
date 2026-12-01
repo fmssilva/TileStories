@@ -80,11 +80,12 @@ function stErr(err){var at=String(err&&err.stack||"").split("\n").filter(functio
 function cssq(s){return String(s).replace(/"/g,'\\"')}
 function labelOf(el){emit("labelOf.before",el);var r=el.closest(".row");return r?(r.querySelector("label")||{}).textContent||"":""}
 function showSelfTest(res){var works={};res.forEach(function(r){if(r.result==="changes the phone")works[r.tab+"|"+r.key]=1});res.forEach(function(r){if(/NO EFFECT/.test(r.result)&&works[r.tab+"|"+r.key])r.result="same look as now (other values of this row change the phone)"});var bad=res.filter(function(r){return /NO EFFECT|NOT WIRED|ERROR|NO DEMO/.test(r.result)}),ok=res.filter(function(r){return r.result==="changes the phone"}).length,beh=res.filter(function(r){return/behaviour/.test(r.result)}).length;
-  var box=document.getElementById("selftest");box.innerHTML='<h2>Self-test</h2><p><b>'+ok+'</b> option values change the phone · <b>'+beh+'</b> are behaviour (sound, taps, timing) · <b style="color:#C0392B">'+bad.length+'</b> do nothing or were not found.</p>'+
+  var box=document.getElementById("selftest");box.innerHTML='<button type="button" class="lab-selftest__x" data-stclose="1" aria-label="Close the results">&#10005;</button><h2>Self-test</h2><p><b>'+ok+'</b> option values change the phone · <b>'+beh+'</b> are behaviour (sound, taps, timing) · <b style="color:#C0392B">'+bad.length+'</b> do nothing or were not found.</p>'+
    (bad.length?'<table><tr><th>Tab</th><th>Row</th><th>Key</th><th>Value</th><th>Result</th></tr>'+bad.map(function(r){return'<tr><td>'+r.tab+'</td><td>'+esc(r.label)+'</td><td><code>'+esc(r.key)+'</code></td><td>'+esc(r.v)+'</td><td>'+r.result+'</td></tr>'}).join("")+'</table>':"<p>Every option shows on the phone.</p>");
   box.dataset.json=JSON.stringify({ok:ok,behaviour:beh,bad:bad,tabs:G.stStats||{}});emit("showSelfTest.after",res)}
-document.getElementById("runtest").addEventListener("click",function(){var b=this;b.disabled=true;b.textContent="Running…";setTimeout(function(){var snap=stateJson();selfTest(null,function(r){showSelfTest(r);b.disabled=false;b.textContent="Run the self-test again";
-  stateRestore(snap);ui.tab="card";goScreen("main");renderAll(false)})},30)});
+/* Run the self-test (App › 1.2.6 Lab tools, round L2) */
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-runtest]");if(!b)return;e.stopPropagation();b.disabled=true;b.textContent="Running…";setTimeout(function(){var snap=stateJson();selfTest(null,function(r){showSelfTest(r);b.disabled=false;b.textContent="Run the self-test again";
+  stateRestore(snap);ui.tab="card";goScreen("main");renderAll(false)})},30)},true);
 on("modelSig.before",function(cx){var keep=ui.view;viewAs("term");var x=termScreen()+"#"+demoCardScreen()+"#"+(LAB.previewBar?ptool():"");viewAs(keep);cx.term=x});on("modelSig.sig",function(s,cx){return s+cx.term});
 /* ----- the self-test: what draws outside the card's HTML, and what is behaviour ----- */
 /* the option the self-test is trying: extra views are drawn only for the options that can change them */
@@ -93,3 +94,6 @@ on("labelOf.before",function(el){LAB._stKey=el&&el.dataset?(el.dataset.set||el.d
 on("selfTestWords.before",function(){LAB._stKey=null});
 /* the probe (#probe): the headless checks' handle on the page, the Lab's own root (window.LAB) with run, code run in the page's scope */
 if(location.hash.indexOf("#probe")===0){LAB.run=function(src){return eval(src)};window.LAB=LAB}
+
+/* the results' close (the overlay; its JSON stays for the walk) */
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-stclose]");if(!b)return;var box=document.getElementById("selftest");if(box)box.innerHTML=""},true);

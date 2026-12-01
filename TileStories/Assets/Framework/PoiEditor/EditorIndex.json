@@ -126,12 +126,13 @@
        "id": "tools.editing.the-wall-picker",
        "name": "The wall picker",
        "kind": "row",
-       "status": "later",
+       "status": "decided",
        "data": "ui",
        "part": "tools:editing",
-       "help": "Which wall and which config file the Editor opens. Unity has none today (DefaultConfigPath is the LivingRoom's).",
+       "help": "A dropdown in the toolbar beside Undo and Redo: which wall the Editor and the preview open, the open one named. With unsaved edits it asks first (Save and switch · Switch without saving · Cancel).",
        "block": "M2",
-       "note": "Later until L2's row."
+       "note": "Built in the Lab (L2: editor/shell.js edWallBar, the Lab's walls). Unity: the toolbar's picker over the Apps/<Wall>/Data folders (FrameworkPaths); the question an EditorDecision; replaces DefaultConfigPath.",
+       "mark": "new (round L2)"
       },
       {
        "id": "tools.editing.save",
@@ -320,28 +321,36 @@
     {
      "id": "tools.the-preview-bar",
      "number": "0.4",
-     "name": "The preview bar",
+     "name": "Preview",
      "role": "[R]",
-     "owner": "lab",
+     "owner": "editor",
      "status": "decided",
-     "flag": "LAB",
-     "sub": "the Lab's stand-ins for a real phone, never in the app",
-     "help": "Under the phone, folded to \"EDITOR ▸\". Unity replaces it with Play Mode, the Device Simulator and each section's Test sub-foldout.",
-     "block": "none",
-     "shown": "LAB",
+     "sub": "the phone's simulated settings: Also in Unity (a toolbar strip) and Lab only",
+     "help": "One strip at the top of the Editor, folded by default (its state remembered): Also in Unity (each control names Unity's equivalent) and a Lab-only sub-fold.",
+     "block": "M2",
+     "shown": "planned",
      "data": [
       "LAB.phone",
       "LAB"
      ],
-     "unity": "DevTools' dev panel and scenario runner (M2)",
-     "test": "the Lab's own (never in Unity)",
+     "unity": "PreviewStrip: an EditorWindow toolbar strip in PoiEditor (First run, Network, Reduce Motion, Clock, No AR, Wall, Follow my edits); DevTools simulate the phone in Play Mode",
+     "test": "its Test sub-foldout (DomainTest); the Lab's controls by real clicks",
      "lab": {
       "node": "0.4"
      },
      "parts": [
       {
        "id": "tools:preview",
-       "name": "The preview bar",
+       "name": "Preview · Also in Unity",
+       "status": "decided",
+       "block": "M2",
+       "lab": [
+        "phone/preview-bar.js"
+       ]
+      },
+      {
+       "id": "tools:preview-lab",
+       "name": "Preview · Lab only",
        "status": "decided",
        "flag": "LAB",
        "lab": [
@@ -355,61 +364,71 @@
        "name": "Follow my edits",
        "kind": "row",
        "status": "decided",
-       "flag": "LAB",
        "data": "LAB",
        "part": "tools:preview",
-       "help": "The phone shows the part being edited."
+       "help": "The phone shows the part being edited. Unity: the POI Editor's live push and its focus.",
+       "block": "M2"
       },
       {
        "id": "tools.the-preview-bar.start-the-app-a-later-launch",
        "name": "Start the app · A later launch",
        "kind": "row",
        "status": "decided",
-       "flag": "LAB",
        "data": "LAB",
        "part": "tools:preview",
-       "help": "Plays Start as on a first or a later launch."
+       "help": "Start the app (a first run: the visitor reset) and Open again (a later launch). Unity: Play mode with a First run toggle (the visitor reset).",
+       "block": "M2"
       },
       {
        "id": "tools.the-preview-bar.device-camera",
        "name": "Device · Camera",
        "kind": "row",
        "status": "decided",
-       "flag": "LAB",
        "data": "LAB",
        "part": "tools:preview",
-       "help": "The phone's frame and the camera stand-in."
+       "help": "The device (phone or tablet, turned) and AR / No AR, Camera / No camera. Unity: the Device Simulator (native); No AR and No camera: our simulation, AR Foundation's XR Simulation in the Editor.",
+       "block": "M2"
       },
       {
        "id": "tools.the-preview-bar.lab-wall-long-wall",
-       "name": "Lab wall · Long wall",
+       "name": "Wall",
+       "kind": "row",
+       "status": "decided",
+       "data": "LAB",
+       "part": "tools:preview",
+       "help": "Which wall the phone stands at (the Lab's walls). Unity: the demo-wall pick and an XR Simulation environment.",
+       "block": "M2"
+      },
+      {
+       "id": "tools.the-preview-bar.long-wall-real-length",
+       "name": "Long wall · Real length",
        "kind": "row",
        "status": "decided",
        "flag": "LAB",
-       "data": "LAB",
-       "part": "tools:preview",
-       "help": "Ribeira or Belém; the long wall (six copies of the picture, 12 places; `?wall=short` for the older tests)."
+       "part": "tools:preview-lab",
+       "help": "The long wall (six copies of the picture, 12 places) and the wall at its real length.",
+       "mark": "new (round L2)"
       },
       {
        "id": "tools.the-preview-bar.today-is-the-hour",
        "name": "Today is · The hour",
        "kind": "row",
        "status": "decided",
-       "flag": "LAB",
        "data": "LAB",
        "part": "tools:preview",
-       "help": "The Lab clock: the date for the year's sounds and the hour for the real hour's offers.",
-       "addedFromLog": "2.26.0"
+       "help": "The hour the phone takes as now, and +2 min on a route's clock. Unity: our clock override.",
+       "addedFromLog": "2.26.0",
+       "block": "M2"
       },
       {
        "id": "tools.the-preview-bar.the-phone-and-network-stand-ins",
        "name": "The phone and network stand-ins",
        "kind": "row",
        "status": "decided",
-       "flag": "LAB",
        "data": "LAB",
        "part": "tools:preview",
-       "help": "Device tier, battery saver, offline, slow network."
+       "help": "The network: normal, mobile data, slow, offline. Unity: our simulated network.",
+       "block": "M2"
       },
       {
        "id": "tools.the-preview-bar.add-a-phone-add-the-big-screen",
@@ -418,7 +437,7 @@
        "status": "decided",
        "flag": "LAB",
        "data": "LAB",
-       "part": "tools:preview",
+       "part": "tools:preview-lab",
        "help": "Several phones in one page: a second phone and the museum's big screen (a follower with no camera).",
        "addedFromLog": "2.29.0"
       },
@@ -429,7 +448,7 @@
        "status": "decided",
        "flag": "LAB",
        "data": "LAB",
-       "part": "tools:preview",
+       "part": "tools:preview-lab",
        "help": "Developer-only: the next stop blocked."
       },
       {
@@ -439,7 +458,7 @@
        "status": "decided",
        "flag": "LAB",
        "data": "LAB",
-       "part": "tools:preview",
+       "part": "tools:preview-lab",
        "help": "\"?\": drag pans, wheel or pinch zooms, Alt+drag turns, Shift+wheel tilts, arrows pan, Ctrl+arrows turn."
       },
       {
@@ -447,12 +466,33 @@
        "name": "The phone's language and Reduce Motion",
        "kind": "passive",
        "status": "decided",
-       "flag": "LAB",
        "data": "LAB",
        "part": "tools:preview",
-       "help": "Shown read only: the scope bar sets them."
+       "help": "The phone's own language and Reduce Motion (this computer's, Off, On). Unity: the Localization package's Game-view locale menu; Reduce Motion: our simulated setting.",
+       "block": "M2"
+      },
+      {
+       "id": "tools.the-preview-bar.poses-and-scene",
+       "name": "Phone · Scene · the poses",
+       "kind": "row",
+       "status": "decided",
+       "flag": "LAB",
+       "part": "tools:preview-lab",
+       "help": "Phone or Scene (the wall without the app's chrome), and the poses: Front, Side, Phone up, Phone down. Unity has the Scene and Game views, and XR Simulation moves the camera.",
+       "mark": "new (round L2)"
+      },
+      {
+       "id": "tools.the-preview-bar.sound-replay-stand-ins",
+       "name": "Sound on · Replay · the stand-ins",
+       "kind": "row",
+       "status": "decided",
+       "flag": "LAB",
+       "part": "tools:preview-lab",
+       "help": "The phone's sound at 0, the motion replayed from the top, and the keyboard's and the microphone's stand-ins on the phone.",
+       "mark": "new (round L2)"
       }
-     ]
+     ],
+     "note": "The developer's addendum to round L2 (2026-12-01): it left the phone's panel for the Editor's top. Unity: an EditorWindow toolbar strip (First run, Network, Reduce Motion, Clock, No AR, Wall, Follow my edits); the Device Simulator and the Localization package's Game-view locale menu are Unity's own."
     },
     {
      "id": "tools.the-scene-view",
@@ -1601,28 +1641,31 @@
          "status": "decided",
          "data": "D.card.ctl",
          "part": "ap:comp",
-         "help": "The bar's look (raised · pill · underline · bold; floating · dock · full): one component, two users, the card (4.6) and the action bar (1.3.4).",
+         "help": "One shared component in the Navigation family, two users: the card's bar of sections (4.6) and the action bar (1.3.4). Each sets its own look (indicator, fill, labels, shape); here a reference row to each, with its Variants, Parts, States and Enter and exit.",
+         "note": "Built in the Lab (L2): components/nav.js, family nav. Unity: NavBarView in Services/Runtime/Ui/Components/Navigation/.",
          "block": "M2.0"
         },
         {
          "id": "app.design-system.ui-components.components-pointer",
          "name": "Components › Pointer",
          "kind": "row",
-         "status": "later",
+         "status": "decided",
          "data": "D.app.pointing",
          "part": "ap:comp",
-         "help": "The pointer to a place off the screen (chip, dot, arrow), drawn by the kit.",
-         "note": "From world/pointing.js (L1).",
+         "help": "The pointer to a place off the screen (chip, dot, arrow; the target ringed, its distance), drawn by the kit; its look is Pointing's (1.3.4).",
+         "note": "Built in the Lab (L2): components/nav.js, world/pointing.js draws with it. Unity: PointerView.",
+         "mark": "new (round L2)",
          "block": "M2.0"
         },
         {
          "id": "app.design-system.ui-components.components-card",
          "name": "Components › Card",
          "kind": "row",
-         "status": "later",
+         "status": "decided",
          "part": "ap:comp",
-         "help": "Thumb, eyebrow, title, line and its actions (an item list), built on Panel: On tap, the Tile and the summary card use it.",
-         "note": "E Q4 (L1).",
+         "help": "Thumb, eyebrow, title, line and its actions (an item list), built on Panel; layouts tag, summary and tile: the Tile uses it; On tap's tag and its summary card take it with the On-tap look picked for M3.",
+         "note": "Built in the Lab (L2): components/surfaces.js; the Tile on it; On tap left as is while its look is explored (_6.14 R3). Unity: CardView.",
+         "mark": "new (round L2)",
          "block": "M2.0"
         },
         {
@@ -1649,7 +1692,7 @@
       {
        "id": "app.design-system.motion",
        "number": "1.2.5",
-       "name": "Motion",
+       "name": "Motion and cues",
        "role": "[D]",
        "owner": "services",
        "status": "decided",
@@ -1761,6 +1804,17 @@
          "part": "ap:free",
          "help": "Opens the kit page: every component in the four looks.",
          "block": "none"
+        },
+        {
+         "id": "app.design-system.lab-tools.the-self-test",
+         "name": "Run the self-test",
+         "kind": "action",
+         "status": "decided",
+         "flag": "LAB",
+         "part": "ap:free",
+         "help": "Tries every value of every Editor control on every tab; its results open over the page.",
+         "block": "none",
+         "mark": "new (round L2)"
         }
        ]
       }
@@ -2828,7 +2882,7 @@
        "pending": "OK",
        "data": "D.app.sound",
        "part": "ap:cues",
-       "help": "A named Cue: its haptic and its sound (\"The mascot knocks\": the Double knock).",
+       "help": "A named Cue: its haptic and its sound (\"The mascot knocks\": the Double knock). The design system's six UI cues (Tap, Open, Found, Reward, Soft oops, Page turn) are on 1.2.5 Motion and cues; the other cues stay here.",
        "block": "M2"
       },
       {
@@ -10895,17 +10949,17 @@
  "counts": {
   "tabs": 9,
   "nodes": 92,
-  "rows": 564,
+  "rows": 579,
   "rowsAddedFromLog": 96,
-  "decided": 446,
+  "decided": 465,
   "unityOnly": 29,
-  "later": 89,
+  "later": 85,
   "itemLists": 17,
   "shown": {
    "built": 20,
-   "planned": 62,
+   "planned": 63,
    "later": 6,
-   "LAB": 4
+   "LAB": 3
   },
   "retired": 27,
   "labTodos": 100,

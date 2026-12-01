@@ -55,6 +55,8 @@ const { chromium, labUrl } = require('./pw');
   // Start the app from the preview bar, as the developer does: Start, then Skip and Allow on the first pages
   const launch = async kind => { await R('LAB.previewBar=true;renderAll(true);""'); await W(200); const c = await clickDoc(`#ptool [data-gdlaunch="${kind}"]`); await W(300);
     if (await R('!!ph.querySelector(\'[data-start="go"]\')')) await tap('[data-start="go"]'); await W(400);
+    // the metrics consent (since 1717ad8, start.done) opens over the first pages: No, as a visitor would
+    if (await R('!!ph.querySelector(\'[data-fbconsent="no"]\')')) await tap('[data-fbconsent="no"]'); await W(300);
     if (await R('!!ph.querySelector(\'.gdpages [data-gdpg="skip"]\')')) await tap('.gdpages [data-gdpg="skip"]'); await W(400);
     if (await R('!!ph.querySelector(\'.gdpages [data-gdpg="sys:allow"]\')')) await tap('.gdpages [data-gdpg="sys:allow"]'); await W(200); return c };
   const startAt = async at => { await R(`rtEndRoute("t13d");if(G.on)stopTour();ambHide();rtLeadHide();goScreen("main",{stop:"closed"});renderPhone(false);rfsStand("${at}");goScreen("explore",{stop:"closed"});renderPhone(false);""`); await tap('.xp [data-xproute="wall_tour"]'); };

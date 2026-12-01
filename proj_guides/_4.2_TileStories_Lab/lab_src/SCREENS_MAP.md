@@ -551,3 +551,26 @@ Each is a default for an Editor option, with a recommendation; the other options
   and call 10's dark come first.
 - **The developer's decisions** 1 (the wall) and 4 (the rename) before P4.1 and P4.3; the others can be settled in their round's brief.
 - Nothing else found. The router, the devices, the capture tools and the Unity lint are in place (P0, P1a.2).
+
+## 8 · System vs content: every app-state surface (round L2)
+
+**The rule:** what the app or the phone says about itself (the network, the downloads, AR and the wall's tracking, a missing sensor) is
+the **system** family: a notice in the system dock under the search (or over the bar), one solid look, never glass, no Azu, no tilt, no
+role colour (`components/messages.js` `sysNotice`, form `system`; the order `SYS_ORDER`). What the guide offers or says is **content**
+(Azu's toast or bubble). The phone's own permission and share dialogs stay **native**: the app shows its reason before the first one
+(the permission texts, M2). One surface, one family; never both.
+
+| Surface | Family · form | Lab home | Unity path |
+|---|---|---|---|
+| Offline (banner, then the mark) · slow network · back online (and what was sent) | system · notice (warn, ok) | `services/network.js` | `SystemNoticeDock` + a `ToastView` with the system class (Services.Ui, M2); `Application.internetReachability` (Native) |
+| A feature that needs the network said offline (Ask, the live voice, a link) | system · notice (warn) | `services/network.js` `netSay`, the offline forms (`NET_FEATURES`) | the same dock; `OfflineFormRegistry` (Services, M2) |
+| The visit pack offer (download before the visit) | system · notice (info, its buttons) | `services/packs.js` | the same dock; Addressables download (M2) |
+| A phone without AR: the flat wall's mark | system · mark (info, compact) | `screen/main.js` `mainHintHtml` | the same dock; `ARSession.state` Unsupported (Native, M2/M3) |
+| The wall out of view (point your phone at the tiles) | system · notice (info) | `screen/main.js` | the same dock; the tracking states (M3: localising, limited, lost, relocalising) |
+| AR tracking states | system · notice (planned) | none yet (M3) | the same dock (M3) |
+| The microphone or the camera cannot be used | chrome · the field's own line (`find_mic_none`, `guide_no_mic`) | `world/find.js`, `guide/ask.js` | the field's help label (Services.Ui) |
+| Permission to use the camera, the microphone, the location | native · the phone's dialog, after the app's reason | the Lab's browser prompts | `Permission.RequestUserPermission` (Android), the reason text in the string table (M2) |
+| Share a keepsake | native · the share sheet | `screen/capture.js` | Android share intent (Native plugin, M11) |
+| Consent to the metrics | system · its own plain sheet (Yes = No, nothing ticked, no Azu) | `feedback/feedback.js` `fbConsentShow` | the consent screen (AppShell, M2) |
+| The guide's offers (the welcome's doors, the ambient offer, Play, a story here, a route's offer) | content · Azu's toast (the Stop toast's Message) | `world/wall-welcome.js`, `world/route-ambient.js`, `world/wall-quest.js`, `world/story-show.js` | the guide's toast by the mascot (Guide, M5) |
+| Downloads' state in Settings | chrome · a Settings row | `phone/settings.js`, `services/packs.js` | Settings view (AppShell, M2) |

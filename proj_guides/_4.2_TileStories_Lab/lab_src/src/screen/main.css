@@ -20,18 +20,11 @@
 .mn-bar .ts-navbar__item[data-navsec="azu"]{visibility:hidden}
 .ph.mainbar .gbtn-wrap.onwall{left:50%;right:auto;bottom:calc(var(--ts-space-3) + (var(--ts-navbar-height) * 1px - var(--ts-touch-target)) / 2 + var(--ts-space-2));translate:-50% 0;flex-direction:column-reverse;align-items:center}
 .ph.mainbar .gbtn-wrap.onwall .gb-lab{display:none}
-/* Pointing: a pointer at the edge, a chip with the place's category dot, its name, how far, and the arrow; a dot; an arrow */
-.mn-ptr{position:absolute;display:flex;align-items:center;gap:var(--ts-space-1);min-height:var(--ts-touch-target);min-width:var(--ts-touch-target);box-sizing:border-box;padding:0 var(--ts-space-2);border:var(--ts-line-width) solid var(--ts-app-glass-edge);border-radius:var(--ts-pill-radius);
-  background:var(--ts-app-glass);color:var(--ts-ink);font:600 var(--ts-size-chip)/1 var(--ts-font-body);cursor:pointer;appearance:none;translate:-50% -50%;white-space:nowrap}
+/* Pointing: where a pointer stands (the Pointer component's look is components/nav.css): its middle on its point until placed */
+.mn-ptr{position:absolute;translate:-50% -50%}
 .mn-ptr.placed{translate:none}
-.mn-ptr small{color:var(--ts-ink-2);font-size:var(--ts-size-caption)}
-.mn-cd{width:var(--ts-space-3);height:var(--ts-space-3);border-radius:50%;flex:none}
-.mn-chev{display:grid;place-items:center}.mn-chev .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
-.mn-ptr--dot,.mn-ptr--arrow{justify-content:center;padding:0}
 /* the Lab's Scene view: the wall without the app's chrome (world/world.js outlines every shape) */
 .ph.on-scene .gbtn-wrap{display:none}
-/* round P10.7c: the one target's pointer (the route's next, the place picked in the search): ringed in the accent */
-.mn-ptr.is-tg{border-color:var(--ts-accent);box-shadow:0 0 0 var(--ts-line-width) var(--ts-accent)}
 /* round P10.7c: while Main AR's search is open (its panel and map over the wall) the pointers step back */
 .ph--finding .mn-ptr{visibility:hidden}
 .mn-flat{pointer-events:none}

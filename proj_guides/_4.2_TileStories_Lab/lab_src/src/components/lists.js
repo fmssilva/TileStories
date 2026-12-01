@@ -41,7 +41,8 @@ componentDef("tile",{name:"Tile",family:"lists",cls:"ts-tile",unity:"TileView (n
   options:[{key:"surface",label:"Surface",values:["solid","glass"],labels:["Solid","Glass"],def:"solid",help:"Solid: the card's surface. Glass: the app glass, for tiles over the camera."}],
   props:[["thumb","its picture"],["name","its title"],["line","one line under it"]],
   // p: {pic, name, line}
-  html:function(p){return'<button type="button" class="'+compCls("tile")+'"><span class="ts-tile__pic" style="background-image:url('+p.pic+')"></span><span class="ts-tile__text"><b>'+esc(p.name)+'</b><small>'+esc(p.line)+'</small></span></button>'},
+  // the Card's tile layout (components/surfaces.js, round L2): its thumb, title and line under the Tile's own part names
+  html:function(p){return compHtml("card",{layout:"tile",hook:compCls("tile"),thumb:p.pic,thumbHook:"ts-tile__pic",wordsHook:"ts-tile__text",title:p.name,line:p.line,lineTag:"small"})},
   kit:function(){return kitRow("Nearby",compHtml("tile",{pic:mediaSrc("media:paco_gallery_2"),name:L(KIT_LIST.square),line:L(KIT_LIST.away)})+compHtml("tile",{pic:mediaSrc("media:paco_gallery_3"),name:L(KIT_LIST.tower),line:L(KIT_LIST.tower2)}),"col")}});
 /* ----- Stamp (merge P6.4, M2: the album's stamp, the wall's tile): one place of the visitor's collection as a square tile of the wall
    itself (the place's own crop of the wall's picture, world/on-tap.js tapPicture), drawn by every part that shows a collected place: the

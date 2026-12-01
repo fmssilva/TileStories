@@ -215,6 +215,13 @@ W components with no B variant (the search, the action bar, the mini-map, the co
 look and time, the action views): ported with their screens in P4, from the same registry. The dialog and the switch are built in P3
 because the registry is the plan's (`_4.2_Lab_Merge_Plan.md` §2 "Components").
 
+### 2.1b · The L1c hand-off (round L2)
+- **Navigation bar** (`components/nav.js`, family Navigation): one component, two users (the card's bar of sections, 4.6; the action bar,
+  1.3.4), each setting its own properties; 1.2.4 shows both as reference rows. Unity: `NavBarView` in `Components/Navigation/`.
+- **Pointer** (`components/nav.js`): chip, dot, arrow; the target ringed; `world/pointing.js` places it. Unity: `PointerView`.
+- **Card** (`components/surfaces.js`, on Panel): thumb, eyebrow, title, line, actions (an item list), ✕; layouts tag, summary, tile. The
+  Tile draws on it; On tap's tag and summary card take it with the On-tap look picked for M3 (`_6.14` R3). Unity: `CardView`.
+
 ### 2.2 · B kept, redrawn on the tokens (W has no part for the role)
 Each keeps its options; its colours, sizes, radii, shadows and durations become tokens; its parts use the components above.
 

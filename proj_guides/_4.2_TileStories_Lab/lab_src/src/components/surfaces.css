@@ -107,3 +107,20 @@
 .ts-dialog__actions{display:flex;justify-content:flex-end;gap:var(--ts-space-3);margin-top:var(--ts-space-2)}
 .ts-dialog--actions-stacked .ts-dialog__actions{flex-direction:column-reverse}
 .ts-style-playful .ts-dialog{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up)}
+
+/* ----- Card (components/surfaces.js, round L2): its parts on the tokens; a use with its own part names (the Tile) keeps its own rules ----- */
+.ts-card__words{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
+.ts-card--layout-tag .ts-card__words,.ts-card--layout-summary .ts-card__head{padding:var(--ts-space-3)}
+.ts-card__eyebrow{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink-2);text-transform:uppercase;letter-spacing:.06em}
+.ts-card__eyebrow .ts-icon{width:var(--ts-size-chip);height:var(--ts-size-chip);vertical-align:text-bottom;margin-inline-end:var(--ts-space-1)}
+.ts-card--layout-tag .ts-card__title,.ts-card--layout-summary .ts-card__title{font:700 var(--ts-size-panel-title)/1.08 var(--ts-font-display);color:var(--ts-ink)}
+.ts-card--layout-summary .ts-card__title{font-size:var(--ts-size-body)}
+.ts-card--layout-tag .ts-card__line,.ts-card--layout-summary .ts-card__line{font:400 var(--ts-size-body)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
+.ts-card__thumb{display:block;flex:none;width:var(--ts-thumb-size);height:var(--ts-thumb-size);border-radius:var(--ts-radius-m);background-size:cover;background-position:center}
+.ts-card--layout-tag .ts-card__thumb{width:100%;height:calc(var(--ts-thumb-size) * 2);border-radius:0}
+.ts-card--layout-summary .ts-card__head{display:flex;gap:var(--ts-space-3);align-items:center}
+/* the summary's words keep clear of its ✕ */
+.ts-card--layout-summary .ts-card__head{padding-right:calc(var(--ts-touch-target) + var(--ts-space-2))}
+.ts-card__close{position:absolute;top:var(--ts-space-2);right:var(--ts-space-2)}
+.ts-card__actions{display:flex;gap:var(--ts-space-3);padding:0 var(--ts-space-3) var(--ts-space-3)}
+.ts-card--layout-tag,.ts-card--layout-summary{position:relative;overflow:hidden;max-width:calc(var(--ts-thumb-size) * 6)}

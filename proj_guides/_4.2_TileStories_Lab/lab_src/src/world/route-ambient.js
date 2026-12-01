@@ -14,8 +14,9 @@ D.wall.routeRules.ambient={on:true,s:ROUTE_FLEX.pivot_s};
 ui.amb={w:null,visit:null,seen:{}};
 /* the author's rule (6.0): on, and the seconds a place is held in the middle before the offer (6-30, else the token) */
 function ambRule(){var A=D.wall.routeRules.ambient||{},s=+A.s;return{on:A.on!==false&&A.on!=="false",s:s>=1?s:ROUTE_FLEX.pivot_s}}
-/* the moment allows an offer: nothing playing, nothing over the wall, nothing being said */
-function ambFree(){return!(typeof wlOn==="function"&&wlOn())&&!answerOpen()&&!ui.route&&!G.on&&rtFree()&&!(G.gd&&G.gd.cur)&&!G.utter&&!ph.querySelector(".rt-offer")}
+/* the moment allows an offer: nothing playing, nothing over the wall, nothing being said; On tap's panel open holds it (round L2: the
+   look starts again when it closes; the card that opens from it takes its place) */
+function ambFree(){return!(typeof wlOn==="function"&&wlOn())&&!answerOpen()&&!ui.route&&!G.on&&!ui.tap&&rtFree()&&!(G.gd&&G.gd.cur)&&!G.utter&&!ph.querySelector(".rt-offer")}
 /* every quarter second: the place in the middle (a place with a card, not offered this visit) held for 12 s */
 function ambTick(){var A=ui.amb;if(A.visit!==G.svVisit){A.visit=G.svVisit;A.seen={}}var rule=ambRule();if(LAB.wall!=="lisbon"||!rule.on||!ambFree()){A.w=null;return}
   A.w=routeWake(A.w,ambLookedAt(),performance.now(),rule.s);if(!A.w.woke)return;
@@ -34,7 +35,7 @@ function ambOffer(id){var A=ui.amb,p=placeById(id);A.seen[id]=true;A.w=null;var 
   var d=w.firstChild;ph.appendChild(d);placeStopUi(d);stopSpeech();say(line,function(){},function(){});clearTimeout(A.t);A.t=setTimeout(ambHide,ROUTE_FLEX.offer_s*1000);
   if(typeof gdLog==="function")gdLog("route","ambient offer · "+rtName(id));emit("route.ambient",id)}
 function ambHide(){clearTimeout(ui.amb.t);ph.querySelectorAll(".rt-amb").forEach(function(x){x.remove()})}
-on("route.started",ambHide);on("screenChanged",ambHide);
+on("route.started",ambHide);on("screenChanged",ambHide);on("tap.opened",ambHide);
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-amb]");if(!b)return;e.stopPropagation();e.preventDefault();feedback("tap");
   var t=b.closest("[data-ambid]"),id=t&&t.dataset.ambid,p=id&&placeById(id);ambHide();stopSpeech();if(b.dataset.amb!=="go"||!p)return;
   // its tour on the wall, as On tap's Tour starts it
