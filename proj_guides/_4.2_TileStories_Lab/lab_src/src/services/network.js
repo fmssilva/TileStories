@@ -52,9 +52,9 @@ function netPaint(){var s=ui.net.shown,n=netNow(),slow=n==="slow",h="";
   else if(s==="mark")h=compHtml("message",{form:"system",tone:"warn",icon:"cloud",compact:true,button:true,text:TXT(slow?"net_mark_slow":"net_mark"),hook:"net-mark",attrs:' data-netmark="1" aria-label="'+TXH(slow?"net_slow_title":"state_offline_title")+'"'});
   else if(s)h=compHtml("message",{form:"system",tone:"ok",icon:"check",text:TXT("net_back"),sub:ui.net.sent?TXT("net_back_sent"):""});
   /* the system notices' docks (components/messages.js sysNotice): the banner, the mark and Back online under the search: the mark turns into Back online in its place */
-  sysNotice("net","top",h,"net-note net-note--"+s+(s==="banner"?" ts-sysdock__item--wide":""))}
+  sysNotice("net.notice","top",h,"net-note net-note--"+s+(s==="banner"?" ts-sysdock__item--wide":""))}
 // A short line over the phone for a moment (a Learn more link that waits): the toast on its layer
-function netSay(text){sysNotice("net-say","top",compHtml("message",{form:"system",tone:"warn",icon:"cloud",text:text}),"net-say");clearTimeout(ui.net.sayT);ui.net.sayT=setTimeout(function(){sysNotice("net-say","top","")},netSlowMs()/2)}
+function netSay(text){sysNotice("net.say","top",compHtml("message",{form:"system",tone:"warn",icon:"cloud",text:text}),"net-say");clearTimeout(ui.net.sayT);ui.net.sayT=setTimeout(function(){sysNotice("net.say","top","")},netSlowMs()/2)}
 /* OK folds the banner to the mark; the mark opens the banner again */
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-netok],[data-netmark]");if(!t)return;e.stopPropagation();e.preventDefault();
   ui.net.shown=t.dataset.netok?"mark":"banner";netPaint()},true);
@@ -80,3 +80,6 @@ rowDemos(function(key){if(/^D\.app\.offline\./.test(key)||/^tx:net_/.test(key))r
 /* the services' rows that change what happens, not a drawing (behaviour for the self-test): the notice's form and the slow wait (when the
    network drops), the UI sounds' levels, the mix, a cue's haptic and sound and the card's picks (what plays: phone/feedback.js) */
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.offline\\.(notice|slowWait)$|D\\.app\\.sound\\.|D\\.card\\.sound\\.|"));
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("net.notice",{cls:"notice",priority:30,pace:"state",name:"Network: the banner, then a mark; Back online and what was sent",node:"1.5",unity:"NetworkNoticeView"});
+unpromptedDef("net.say",{cls:"notice",priority:25,pace:"own",name:"The guide's line when a feature goes offline or slow (once per feature)",node:"1.5",unity:"NetworkNoticeView"});

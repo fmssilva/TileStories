@@ -77,3 +77,5 @@ on("voicePause.live",function(){if(LV.wait){LV.held=true;return true}});
 on("voiceResume.live",function(){if(LV.wait){LV.held=false;return true}});
 on("voiceSeek.live",function(k){if(LV.wait){G.seekOnPlay=k;return true}});
 on("voiceMute.live",function(){if(LV.wait)return true});
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("voice.failed",{cls:"notice",priority:15,pace:"own",name:"The live voice failed and was handed on",node:"7.1",unity:"VoiceService"});

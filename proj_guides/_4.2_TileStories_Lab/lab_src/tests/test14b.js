@@ -36,7 +36,7 @@ load('world/time-plan.js', s => {
   s = mut('stills', s, 'if(p.form!=="full"){var L=p.len_s;', 'if(false){var L=p.len_s;', 'Calm keeps the quake\'s own stills');
   s = mut('slider', s, 'k:Math.round((x-i)*1000)/1000}', 'k:Math.round(x-i)}', 'the slider snapping to its stops');
   return s });
-load('world/suggest-plan.js', s => mut('notnow', s, 'if((+st.shows||0)>=P.show_max)', 'if(false)', 'a show offered twice a visit'));
+load('services/unprompted-plan.js', s => mut('notnow', s, 'if((+st.shows||0)>=P.show_max)', 'if(false)', 'a show offered twice a visit'));
 load('world/route-plan.js', s => mut('end', s, 'if(ctx.spot!=null&&!fin&&mid.length>1)', 'if(false)', 'the soft rule gone'));
 const run = src => vm.runInContext(src, cx);
 

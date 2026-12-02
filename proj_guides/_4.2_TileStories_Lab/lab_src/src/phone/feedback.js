@@ -8,8 +8,10 @@
    - Cues (D.app.cues.cues): a named haptic plus a sound that a card, a game, a screen or the mascot
      plays; feedback(id) plays one. The card's events pick theirs in Detail Card › 4.1 › Sound (D.card.sound: open, tap, jump, slide,
      locate), so feedback("open") plays the cue the card picked.
-   - The audio mix: one ducking rule, the guide's Under the voice (Guide › 7.1, D.guide.musicDuck) for the music, a scene's sounds and the
-     sound of the place; UI sounds under the voice (D.app.sound.underVoice: As usual or Quieter); another sound starting (1.5's s1c).
+   - The audio mix (round L2e): one table, MIX_LAYERS (the voice first, then a scene's sounds, the music bed, the sound of the place, UI
+     sounds), and one ducking rule, mixGain: while the guide speaks every layer under it plays at Under the voice (Guide › 7.1,
+     D.guide.musicDuck); another sound starting is 1.5's s1c. Every code-made sound is a cue: the talk button's earcons (listen,
+     listen_end) and the city's rise tick (rise) included.
    - The UI cues (round L1c, App › 1.4 Cues; R2 §3): the design system's six, each On, its volume and its haptic pattern (UI_CUES):
      Tap (a button), Open (On tap, a sheet), Found (a pin or a find), Reward (a stamp or sticker earned), Soft oops (a wrong answer: a
      "hmm", never a buzzer, no haptic), Page turn (an entry page, a card page). Their sounds are draft files (sfx/ui/<id>.wav, made by
@@ -23,13 +25,20 @@ D.app.cues={haptics:true,hapticsStrength:"medium",sound:false,volume:0.5,cues:[
  {id:"slide",ev:"A slider or scrub moves",hap:"selection",snd:"none"},{id:"right",ev:"A right answer",hap:"success",snd:"chime"},{id:"wrong",ev:"Soft oops: a wrong answer",hap:"none",snd:"hmm",on:true,vol:0.8},
  {id:"collect",ev:"Reward: a stamp or sticker earned",hap:"reward",snd:"reward",on:true,vol:1},{id:"locate",ev:"Show me where it is",hap:"medium",snd:"ping"},
  {id:"knock",ev:"The mascot knocks on the glass (a Request's knock, Fun)",hap:"double",snd:"knock"},
- {id:"rumble",ev:"A scene's rumble on the wall (a pulse a beat of the shake)",hap:"rumble",snd:"rumble"},{id:"done",ev:"Done: something saved or sent",hap:"success",snd:"chime"}]};
+ {id:"rumble",ev:"A scene's rumble on the wall (a pulse a beat of the shake)",hap:"rumble",snd:"rumble"},{id:"done",ev:"Done: something saved or sent",hap:"success",snd:"chime"},
+ {id:"listen",ev:"The mic opens (the talk button's earcon)",hap:"selection",snd:"listen_up",on:true,vol:0.8},{id:"listen_end",ev:"The mic closes (the talk button's earcon)",hap:"none",snd:"listen_down",on:true,vol:0.8},
+ {id:"rise",ev:"The city rises (Fun's soft tick, every few columns)",hap:"none",snd:"rise_tick",on:true,vol:0.5}]};
 var HAPS=[["none","None"],["selection","Selection tick"],["light","Light"],["medium","Medium"],["heavy","Heavy"],["success","Success"],["reward","Reward (success twice)"],["warning","Warning"],["double","Double knock"],["rumble","Rumble"]];
 /* the design system's UI cues (1.2.5), in the order the Editor lists them; the other cues stay 1.4's */
 var UI_CUES=["tap","open","found","collect","wrong","page"];
-D.app.sound={underVoice:"quiet",sounds:[{id:"tick",name:"Tick",vol:1,file:"ui/tick.wav"},{id:"open",name:"Open",vol:1,file:"ui/open.wav"},{id:"found",name:"Found",vol:1,file:"ui/found.wav"},
+D.app.sound={sounds:[{id:"tick",name:"Tick",vol:1,file:"ui/tick.wav"},{id:"open",name:"Open",vol:1,file:"ui/open.wav"},{id:"found",name:"Found",vol:1,file:"ui/found.wav"},
   {id:"reward",name:"Reward chime",vol:1,file:"ui/reward.wav"},{id:"hmm",name:"Hmm (soft oops)",vol:1,file:"ui/hmm.wav"},{id:"page",name:"Page turn",vol:1,file:"ui/page.wav"},{id:"whoosh",name:"Whoosh",vol:1},{id:"chime",name:"Chime",vol:1},{id:"buzz",name:"Soft buzz",vol:1},
-  {id:"stamp",name:"Stamp",vol:1},{id:"ping",name:"Ping",vol:1},{id:"knock",name:"Knock on the glass",vol:1},{id:"rumble",name:"Low rumble",vol:1}]};
+  {id:"stamp",name:"Stamp",vol:1},{id:"ping",name:"Ping",vol:1},{id:"knock",name:"Knock on the glass",vol:1},{id:"rumble",name:"Low rumble",vol:1},
+  {id:"listen_up",name:"Mic opens (a rising note)",vol:1},{id:"listen_down",name:"Mic closes (a falling note)",vol:1},{id:"rise_tick",name:"Rise tick",vol:1}]};
+/* the mix: its layers in order (the voice first; every other layer ducks under it) */
+var MIX_LAYERS=[["voice","The guide's voice: never ducked"],["scene","A scene's sounds"],["music","The music bed"],["place","The sound of the place"],["ui","UI sounds (the cues)"]];
+// A layer's gain now: 1, or Under the voice (7.1) while the guide speaks (the one ducking rule; Unity: the AudioMixer's voice snapshot)
+function mixGain(layer){return layer==="voice"||!(G.utter||G.scene&&G.scene.saying)?1:Math.max(0,Math.min(100,+D.guide.musicDuck))/100}
 D.card.sound={open:"open",tap:"tap",jump:"jump",slide:"slide",locate:"locate"};
 // The named sounds as the pickers offer them
 function sndOpts(){return[["none","None"]].concat(D.app.sound.sounds.map(function(s){return[s.id,s.name]}))}
@@ -44,8 +53,8 @@ function cuePlayedBy(id){var by=CARD_SOUND_EVENTS.filter(function(e){return D.ca
 var actx=null;
 var SND_GAIN=1;
 function tone(f,t0,d,type,g){var o=actx.createOscillator(),v=actx.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,actx.currentTime+t0);v.gain.setValueAtTime(0,actx.currentTime+t0);v.gain.linearRampToValueAtTime(g*D.app.cues.volume*SND_GAIN,actx.currentTime+t0+0.01);v.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+t0+d);o.connect(v);v.connect(actx.destination);o.start(actx.currentTime+t0);o.stop(actx.currentTime+t0+d+0.02)}
-/* a sound's gain: its own volume, and Quieter (half) while the guide speaks when the mix says so */
-function sndGain(k){var s=byId(D.app.sound.sounds,k);return(s?+s.vol:1)*(D.app.sound.underVoice==="quiet"&&G.utter?0.5:1)}
+/* a sound's gain: its own volume, under the mix's one ducking rule */
+function sndGain(k){var s=byId(D.app.sound.sounds,k);return(s?+s.vol:1)*mixGain("ui")}
 /* a UI sound's draft file (sfx/ui/, beside the page: world/wall-scene.js's SFXBASE), decoded once; null until it is, false when it failed */
 var SND_BUF={};
 function sndBuf(k){var s=byId(D.app.sound.sounds,k);if(!s||!s.file)return false;if(SND_BUF[k]!==undefined)return SND_BUF[k];SND_BUF[k]=null;
@@ -57,6 +66,7 @@ function playSound(k,force,vol){if(!force&&(!D.app.cues.sound||P.vis.sounds===fa
   if(k==="open"||k==="found"){tone(660,0,.12,"sine",.2);tone(k==="found"?1320:880,.08,.16,"sine",.2)}if(k==="reward"){tone(1047,0,.3,"sine",.2);tone(1319,.08,.35,"sine",.2);tone(1568,.16,.45,"sine",.22)}
   if(k==="hmm"){tone(330,0,.14,"sine",.2);tone(262,.1,.16,"sine",.18)}if(k==="page")tone(1800,0,.05,"triangle",.05);
   if(k==="knock"){tone(220,0,.06,"triangle",.4);tone(220,.16,.06,"triangle",.4)}if(k==="rumble"){tone(55,0,.6,"sawtooth",.18);tone(41,.05,.7,"sine",.3)}
+  if(k==="listen_up"){tone(620,0,.07,"sine",.12);tone(880,.06,.1,"sine",.12)}if(k==="listen_down"){tone(880,0,.07,"sine",.12);tone(560,.06,.1,"sine",.12)}if(k==="rise_tick")tone(1320,0,.06,"sine",.06);
   if(k==="tick")tone(1800,0,.04,"square",.08);if(k==="chime"){tone(880,0,.5,"sine",.25);tone(1318,.09,.6,"sine",.2)}if(k==="ping")tone(1568,0,.7,"sine",.25);
   if(k==="buzz")tone(140,0,.18,"sawtooth",.12);if(k==="stamp"){tone(90,0,.18,"sine",.45);tone(180,0,.08,"square",.08)}
   if(k==="whoosh"){var n=actx.createBufferSource(),b=actx.createBuffer(1,actx.sampleRate*.35,actx.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length);n.buffer=b;var fl=actx.createBiquadFilter();fl.type="bandpass";fl.frequency.value=900;var g=actx.createGain();g.gain.value=.25*D.app.cues.volume;n.connect(fl);fl.connect(g);g.connect(actx.destination);n.start()}}catch(e){}return true}
@@ -79,5 +89,4 @@ ed.addEventListener("click",function(e){var tr=e.target.closest("[data-try]");if
 /* each sound row's demo: it plays (the ring where the phone would buzz, the sound through Web Audio) */
 rowDemos(function(key){var m=/^D\.app\.cues\.cues\.(\d+)\./.exec(key);if(m)return{wait:0,act:function(){var e=D.app.cues.cues[+m[1]];if(e)feedback(e.id)},ring:".hapring|#ph"};
   m=/^D\.app\.sound\.sounds\.(\d+)\./.exec(key);if(m)return{wait:0,act:function(){var s=D.app.sound.sounds[+m[1]];if(s)playSound(s.id,true)},ring:"#ph"};
-  if(key==="D.app.sound.underVoice")return{wait:0,act:function(){feedback("right")},ring:".hapring|#ph"};
   m=/^D\.card\.sound\.(\w+)$/.exec(key);if(m)return{wait:0,act:function(){feedback(m[1])},ring:".hapring|#ph"}});

@@ -16,10 +16,10 @@
 ["ml_city3d","ml_city3d_credit","ml_city3d_line","ws_grid_label","ws_grid_line","ws_city_label","ws_city_line","ml_city3d_sources","rise_h_named","rise_h_bld","rise_h_floors","rise_h_none"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 /* the fixed rules: the rise's stagger (a column's start, the share of the rise), the act's wipe (when both: the photo's share first);
    (80 → 100 % · The map, part 2, _4.10 M6's profiles) Fun's pop (a cell overshoots its tile by pop of its size, then settles) and soft
-   tick (every tick_cols-th column as it starts, never closer than tick_ms; a short sine of tick_hz, tick_gain); Expert's heights on tap
+   tick (every tick_cols-th column as it starts, never closer than tick_ms; the cue rise, App > 1.4); Expert's heights on tap
    (the nearest footprint with a height on record within near_m of the tap's spot in today's city; a named place of the open map data
    within name_m names it; the chip stays chip_s) */
-var RISE_RULES={stagger:0.55,wipe_after:0.4,wipe_share:0.45,pop:0.35,tick_cols:6,tick_ms:90,tick_hz:1500,tick_gain:0.05,near_m:40,name_m:60,chip_s:4};
+var RISE_RULES={stagger:0.55,wipe_after:0.4,wipe_share:0.45,pop:0.35,tick_cols:6,tick_ms:90,near_m:40,name_m:60,chip_s:4};
 var RISE={t3d:0,said:{},cols:0,tickAt:0,ticks:0,h:null};
 /* the city in 3D's use (cue Button) and its picture */
 function riseUse(){return mlUses().filter(function(m){return m.layer==="city3d"})[0]||null}
@@ -38,9 +38,9 @@ function riseDraw(x,I,box,k,alpha,pop){var im=I.im,sx=im.naturalWidth/D.wall.pla
   if(k>=1){x.beginPath();x.rect(box.x0,box.y0,box.x1-box.x0,box.y1-box.y0);x.clip();x.drawImage(im,0,0,D.wall.plane.w,D.wall.plane.h);x.restore();return}
   var cols={};riseCells(box).forEach(function(c){var ck=riseCellK(c,k);if(ck<=0)return;cols[c.x]=1;var off=(1-(pop?risePop(ck):ck))*c.g;if(pop&&off<0){x.save();x.beginPath();x.rect(c.x,c.y-c.g*RISE_RULES.pop,c.g,c.g*(1+RISE_RULES.pop));x.clip();x.drawImage(im,c.x*sx,c.y*sy,c.g*sx,c.g*sy,c.x,c.y+off,c.g,c.g);x.restore();return}x.save();x.beginPath();x.rect(c.x,c.y,c.g,c.g);x.clip();
     x.drawImage(im,c.x*sx,c.y*sy,c.g*sx,c.g*sy,c.x,c.y+off,c.g,c.g);x.restore()});x.restore();return Object.keys(cols).length}
-/* Fun's soft tick: a short sine (code-made, no file), every tick_cols-th column as it starts. Unity: a tiny AudioClip made the same way */
-function riseTick(){var now=performance.now();if(now-RISE.tickAt<RISE_RULES.tick_ms)return;RISE.tickAt=now;RISE.ticks++;if(typeof actx==="undefined"||!actx)return;
-  try{if(actx.state==="suspended")actx.resume();var o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;o.type="sine";o.frequency.value=RISE_RULES.tick_hz;g.gain.setValueAtTime(RISE_RULES.tick_gain*(wsSndDuck?wsSndDuck():1),t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.06);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+0.07)}catch(e){}}
+/* Fun's soft tick, every tick_cols-th column as it starts: the cue "rise" (round L2e: App > 1.4; its sound rise_tick, under the mix's
+   one ducking rule). It plays with the scene's sound, so a scene's own Sounds hold it, never the UI's switch. Unity: CueRule, a tiny clip */
+function riseTick(){var now=performance.now();if(now-RISE.tickAt<RISE_RULES.tick_ms)return;RISE.tickAt=now;RISE.ticks++;var c=cueOf("rise");if(c&&c.on!==false)playSound(c.snd,true,c.vol)}
 
 /* ----- M6 a: Today's city's City in 3D (a map layer drawn by map-layers' loop) ----- */
 function mlCity3d(e,r,env){var I=riseImg();if(!I||!I.ok)return;var o=r.o,now=performance.now()/1000,form=r.fx.form,dur=Math.max(0.01,+o.reveal_s||0),k=Math.min(1,(now-Math.max(RISE.t3d,ui.city.t0||0))/(form==="reduced"?0.6:dur));

@@ -13,7 +13,8 @@ edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR scre
     row("Zoom buttons",pseg(M+".zoom.buttons",["true","false"],["On","Off"]),"+ and − at the screen's edge, beside two fingers' zoom (Unity: the wall's zoom settings, Show On-Screen Buttons).")+appSetRow("wall")+
     fo("ap:bar",'Action bar <span class="sub">· '+esc(mainBarItems().map(function(it){return TXT(it.word||ACTION[it.action].word)}).join(" · "))+'</span>',null,function(){
       return note("The bar at the bottom of the main screen: 2 to "+MAIN_BAR_MAX+" of the app's actions, left to right. The guide's ✦ stands in its slot, raised. Fewer than 2 on: the bar does not show.")+
-        itemList(M+".buttons.items","app",MAIN_BAR_MAX,{id:"il:bar",title:"Buttons",item:"button",sub:"left to right, each an action of the app",
+        itemList(M+".buttons.items","app",MAIN_BAR_MAX,{id:"il:bar",title:"Buttons",item:"button",sub:"left to right, each an action of the app",words:"inline",
+          nest:{action:"menu",html:function(){return edRefRow("The \u2726 and its menu (what is inside this button)",null,"7.2","s7gbtn")}},
           help:"What this button opens: one of the app's actions (App › 1.3.1; a new one a feature registers shows here at once). The default is Explore · ✦ · You: Settings and My list live inside You."})+
         '<div class="sub2 gth">Its look <span class="sub">· one cell per style and mode, as the scope bar is set; an empty cell shows the style\'s own</span></div>'+
         row("Fill",pseg(M+".bar.fill",["glass","solid"],["Glass","Solid"]),"Glass: the camera blurred behind a light tint (Premium's). Solid: the panel's colour, no blur (Playful's; cheaper on older phones).")+
@@ -28,7 +29,7 @@ edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR scre
     pipe("apMain.parts","")},2)});
 edPart("ap:explore",function(){var E="D.app.explore";return fo("ap:explore",'Explore menu <span class="sub">· the places, the stories, the tours and the search</span>',null,function(){
   return edRefRow("Its categories: each place's line",null,"2.1","cat:table")+note("Explore lists what there is to see, and without the camera it is the app's home. Games and Moments join it when they open something (Experiences); a wall-only feature is hidden without the camera.")+
-    itemList(E+".sections","explore",0,{id:"il:xp",registry:"section",title:"Sections",item:"section",sub:"Explore's sections, in order: one order per audience (the scope bar), the switches shared"})+
+    itemList(E+".sections","explore",0,{id:"il:xp",registry:"section",title:"Sections",item:"section",words:"inline",sub:"Explore's sections, in order: one order per audience (the scope bar), the switches shared"})+
     row("Search",pseg(E+".search",["true","false"],["On","Off"]),"One field: it filters the places and tours; with the camera, a question no place answers goes to Ask about the view.")+
     rowRo("The shelf now",typeof stShelfLine==="function"?stShelfLine():"","Passive: what the shelf lists (the stories across places of 6.4, every card's Story block, the album's set stories) and how many this visit has heard.")},2)});
 /* each row's demo: the main screen on the Lisbon 1755 wall, the part ringed (the wall turned away for the mini-map and the hint) */

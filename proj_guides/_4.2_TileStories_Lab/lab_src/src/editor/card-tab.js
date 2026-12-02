@@ -123,7 +123,7 @@ edPart("s4h",function(){var fb=fo("snd:sounds",'UI sounds <span class="sub">· '
       fo("snd:mix",'The audio mix <span class="sub">· the voice first: what ducks under it</span>',null,function(){
         return note("One rule for the whole app: while the guide speaks, everything else steps back. Unity: one AudioMixer, the guide's snapshot.")+
           edRefRow("Under the voice: the music, a scene's sounds, the sound of the place","D.guide.musicDuck","7.1","gt:voice")+
-          row("UI sounds while the guide speaks",pseg("D.app.sound.underVoice",["play","quiet"],["As usual","Quieter"]),"Quieter (the default): a tap's sound at half while the guide speaks, so it never covers a word. As usual: the same level.")+
+          rowRo("The layers, in order",MIX_LAYERS.map(function(l){return l[1]}).join(" > "),"The mix as one table (round L2e): the voice first; while it speaks, every other layer, UI sounds included, plays at Under the voice. Unity: one AudioMixer group a layer, the voice's snapshot.")+
           edRefRow("When another sound starts (an audio, a video)","D.app.audio.overlap","1.5","s1c")},3)+
       '<div class="tip">In the browser: sound through Web Audio; a vibration only on Android Chrome (the phone shows a ring where it would buzz). In Unity: '+badge("bld","BUILD")+' haptics need a native call (iOS UIImpactFeedbackGenerator, Android VibrationEffect) or a package (Nice Vibrations: licence unverified); sounds are AudioSource one-shots '+badge("nat","NATIVE")+'.</div>';
   return fo("s4h","UI sounds and the mix <span class=\"sub\">· the named sounds the cues pick, and what ducks under the voice</span>",null,fb,2)});

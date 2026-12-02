@@ -16,8 +16,17 @@ STATES = {
     'settings': 'goScreen("main",{stop:"half"});openOverlay("settings");',
     'dock_tour': 'goScreen("main",{stop:"half"});renderAll(false);startTour();',
     'onboarding': 'goScreen("main",{stop:"half"});D.app.onboarding.askAudience="card";P.profile.asked=false;',
+    # round L2e: the shell in the four formats
+    'start': 'startShow(null,true);',
+    'pages': 'gdPagesPreview("pg_hello");',
+    'pages_camera': 'gdPagesPreview("pg_camera");',
+    'you': 'goScreen("you",{stop:"closed"});',
+    'help': 'goScreen("main",{stop:"closed"});openOverlay("settings");renderPhone(true);var v=ph.querySelector(".vset"),h=v&&v.querySelector("[data-varea=help]");if(v&&h)v.scrollTop=h.offsetTop-12;',
+    'consent': 'P.fb.consent=null;fbConsentShow();',
+    'notice': 'netDemo();LAB.phone.net="offline";netFollow();netPaint();',
+    'mini': 'miniDemo();',
 }
-WAIT = {'dock_tour': 2500}
+WAIT = {'dock_tour': 2500, 'pages': 1500, 'pages_camera': 1500, 'start': 1500, 'mini': 1500}
 
 async def shots(p):
     a = sys.argv
@@ -32,7 +41,7 @@ async def shots(p):
         for prof in profs:
             row = []
             for dv in devs:
-                await run(pg, base(dv, prof) + STATES[st] + 'renderAll(false);""')
+                await run(pg, base(dv, prof) + 'ui.fbx.consent=false;fbConsentDraw();' + STATES[st] + 'renderAll(false);""')
                 await pg.wait_for_timeout(WAIT.get(st, 900))
                 row.append(await shot(pg, '%s/raw/%s__%s__%s.png' % (outdir, st, '_'.join(prof), dv)))
             rows.append((' '.join(prof), row))

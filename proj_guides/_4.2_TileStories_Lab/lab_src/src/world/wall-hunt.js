@@ -201,3 +201,5 @@ ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest
 /* a game row's kind (round P10.6: each kind's module answers for its own rows) */
 function gameOfKey(key){var m=/^D\.wall\.games\.(\d+)\./.exec(key);return m?D.wall.games[+m[1]]||null:null}
 rowDemos(function(key){var g=gameOfKey(key);if(g&&g.kind==="hunt")return{wall:true,wait:0,act:function(){if(ui.hunt)huntEnd("demo");huntStart("the Editor's demo")},ring:".hunt-card"}});
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("hunt.hints",{cls:"remark",priority:20,pace:"own",name:"A hunt's hint ladder",node:"6.5",unity:"HuntHintRule"});

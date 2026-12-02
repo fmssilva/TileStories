@@ -9,7 +9,7 @@
      it · Not now and ⋯ Not this kind · Not interested; Fun one chip and Maybe later!), paced with the ambient offer and the asks;
    - W4, What next? (guide/tour-end.js te.top): For you at its top (Expert up to 3, Fun one big card);
    - W5, the search's empty field (world/find.js find.forYou): For you before Highlights once the visit has signals.
-   Every suggestion says its reason (H5). The pace (F1) is OFFER_PACE's; the in-tour asks are world/tour-asks.js. The author's switches:
+   Every suggestion says its reason (H5). The pace (F1) is the one unprompted manager's offer pace (services/unprompted-plan.js)'s; the in-tour asks are world/tour-asks.js. The author's switches:
    Experiences › 6.0 › Suggestions (D.wall.suggest) and › Azu's offers (D.wall.offers); the visitor's: Settings › The guide › Suggestions
    (P.prefs.suggest: From this visit · From what I look at only · Off). Unity (PROPOSED): SuggestionMomentRule over SuggestionRanker and
    SessionTasteProfile; RouteChoices and RoutePlanner.Insert; AmbientPivotRule's Suggest branch. */
@@ -64,22 +64,21 @@ function sgAddToRoute(R,add){var p=placeById(add.id),r=rtRoute(R.id);if(!p||!r)r
   var o=R.state.order,i=o.indexOf(add.id),line=i<=0?fmt(TXT("sg_add_said"),fmtNum(add.min)):rtFill(TXT("sg_add_after"),[rtName(o[i-1])],{1:fmtNum(add.min)});
   if(typeof gdLog==="function")gdLog("route","suggestion added · "+rtName(add.id)+" · about "+add.min+" min");return line}
 /* ----- W3: a look at a place already heard; the ambient offer and the asks share the pace ----- */
-/* the pace's state now (offerPace's st): the author's How often, the visit's start, the last offer, a Solemn scene and its end */
-function sgPaceState(){var Sm=sgMem();return Object.assign({},Sm.pace,{often:D.wall.offers.often||"sometimes",t0:Sm.t0,solemn:firstAnswer("solemn.now")===true,solemnEnd:Sm.solemnEnd||0})}
-function sgPace(kind){return offerPace(sgPaceState(),rtNow(),kind)}
-function sgPaced(kind,outcome){var Sm=sgMem();Sm.pace=paceAfter(Sm.pace,kind,outcome,rtNow())}
+/* the pace is the one unprompted manager's (services/unprompted.js, round L2e); the visit's memory answers its visit: the start and a
+   Solemn scene's end */
+on("unprompted.visit",function(){var Sm=sgMem();return{t0:Sm.t0,solemnEnd:Sm.solemnEnd||0}});
 /* a place held 12 s (world/route-ambient.js): an ask due goes first; a place already heard offers its best linked place; else the ambient
    offer, if the pace lets it speak. true: handled here (shown or held back) */
 on("amb.woke",function(id){var Sm=sgMem(),heard=Sm.heard.indexOf(id)>=0,kind=heard?"look":"ambient";sgSignal({id:id,kind:"look",w:SUGGEST_W.look});
-  if(firstAnswer("ask.pause","look")===true)return true;if(!sgPace(kind).ok)return true;if(!heard)return;
+  if(firstAnswer("ask.pause","look")===true)return true;if(!unpromptedMayNow(heard?"suggest.look":"route.ambient").ok)return true;if(!heard)return;
   var c=suggestFor("look",id,{k:1})[0];if(!c)return true;sgLook(id,c);return true});
-on("route.ambient",function(){sgPaced("ambient","shown")});
-function sgLook(anchor,c){var fun=sgAud()==="fun",line=nameIn(TXT("sg_look"),"{0}",L(placeById(anchor).name))+" "+sgLineFor(c,anchor),Sm=sgMem();Sm.offered[c.id]=rtNow();sgPaced("look","shown");ambHide();sgLookHide();
+on("route.ambient",function(){unpromptedAfter("route.ambient","shown")});
+function sgLook(anchor,c){var fun=sgAud()==="fun",line=nameIn(TXT("sg_look"),"{0}",L(placeById(anchor).name))+" "+sgLineFor(c,anchor),Sm=sgMem();Sm.offered[c.id]=rtNow();unpromptedAfter("suggest.look","shown");ambHide();sgLookHide();
   var acts=[{label:TXT("sg_go"),kind:"main",size:"s",width:"full",attrs:' data-sglook="go"'}];if(!fun)acts.push({label:TXT("sg_keep"),kind:"soft",size:"s",attrs:' data-sglook="keep"'});
   var quiet=fun?[{label:TXT("sg_later_fun"),kind:"soft",size:"s",attrs:' data-sglook="notnow"'}]:[{label:TXT("rt_not_now"),kind:"soft",size:"s",attrs:' data-sglook="notnow"'},{label:"⋯",kind:"soft",size:"s",attrs:' data-sglook="more" aria-label="'+TXH("sg_more")+'"'}];
   var w=document.createElement("div");w.innerHTML=compHtml("message",{form:"toast",stack:true,text:line,sub:fun?"":sgReasonWords(c,anchor),role:"status",hook:"rt-offer sg-look",attrs:' data-sgid="'+esc(c.id)+'" data-sgfrom="'+esc(anchor)+'" data-sgwhy="'+esc(suggestWhy(c).f)+'"',actions:acts,quiet:quiet});
   var d=w.firstChild;ph.appendChild(d);placeStopUi(d);stopSpeech();say(line,function(){},function(){},{owner:"world/suggest-moments"});clearTimeout(Sm.lookT);
-  Sm.lookT=setTimeout(function(){if(ph.querySelector(".sg-look")){sgPaced("look","ignored");sgLookHide()}},OFFER_PACE.fold_s*1000);if(typeof gdLog==="function")gdLog("route","look suggestion · "+rtName(anchor)+" → "+rtName(c.id));emit("suggest.offered","look",c.id)}
+  Sm.lookT=setTimeout(function(){if(ph.querySelector(".sg-look")){unpromptedAfter("suggest.look","ignored");sgLookHide()}},UNPROMPTED_PACE.offer.fold_s*1000);if(typeof gdLog==="function")gdLog("route","look suggestion · "+rtName(anchor)+" → "+rtName(c.id));emit("suggest.offered","look",c.id)}
 function sgLookHide(){ph.querySelectorAll(".sg-look").forEach(function(x){x.remove()})}
 on("route.started",sgLookHide);on("screenChanged",sgLookHide);
 /* the look's answers (A1-A3): Take me there (the camera to it and its On tap), Keep it (♥), Not now (10 min), Not this kind (its reason's
@@ -88,10 +87,10 @@ function sgTakeMeThere(id){var p=placeById(id);if(!p)return;if(ui.wt&&ui.wt.end)
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-sglook]");if(!b)return;e.stopPropagation();e.preventDefault();feedback("tap");var t=b.closest("[data-sgid]"),id=t.dataset.sgid,k=b.dataset.sglook,Sm=sgMem();
   if(k==="more"){var q=t.querySelector(".ts-message__quiet");if(q)q.innerHTML=[["notkind","sg_not_kind"],["notint","sg_not_int"]].map(function(x){return compHtml("button",{label:TXT(x[1]),kind:"soft",size:"s",attrs:' data-sglook="'+x[0]+'"'})}).join('<i class="ts-message__dot" aria-hidden="true"></i>');return}
   clearTimeout(Sm.lookT);sgLookHide();stopSpeech();
-  if(k==="go"){sgPaced("look","taken");sgTakeMeThere(id)}else if(k==="keep"){sgPaced("look","taken");if(!favOn(id))favToggle(id)}
-  else if(k==="notnow"){sgPaced("look","notnow");Sm.notNow[id]=rtNow()+SUGGEST_RANK.notnow_min*60000}
-  else if(k==="notkind"){sgPaced("look","notnow");if(t.dataset.sgwhy)Sm.dismissed.facets[t.dataset.sgwhy]=true}
-  else if(k==="notint"){sgPaced("look","notnow");if(Sm.dismissed.places.indexOf(id)<0)Sm.dismissed.places.push(id)}
+  if(k==="go"){unpromptedAfter("suggest.look","taken");sgTakeMeThere(id)}else if(k==="keep"){unpromptedAfter("suggest.look","taken");if(!favOn(id))favToggle(id)}
+  else if(k==="notnow"){unpromptedAfter("suggest.look","notnow");Sm.notNow[id]=rtNow()+SUGGEST_RANK.notnow_min*60000}
+  else if(k==="notkind"){unpromptedAfter("suggest.look","notnow");if(t.dataset.sgwhy)Sm.dismissed.facets[t.dataset.sgwhy]=true}
+  else if(k==="notint"){unpromptedAfter("suggest.look","notnow");if(Sm.dismissed.places.indexOf(id)<0)Sm.dismissed.places.push(id)}
   emit("suggest.answered",k,id)},true);
 /* ----- W4: What next?'s For you (the route's end and a tour's end) ----- */
 on("te.top",function(h,poi){var anchor=sgAnchorNow(poi),list=anchor?suggestFor("end",anchor):[];if(!list.length)return h;var fun=sgAud()==="fun";
@@ -128,9 +127,9 @@ edPart("exp:suggest",function(){return fo("exp:suggest",'Suggestions <span class
     rowRo("Never suggested","the place in front, a place heard this visit, a stop still ahead, My list, Coming soon, a hidden pair, Not interested, Not now for "+SUGGEST_RANK.notnow_min+" min, a place offered in the last "+SUGGEST_RANK.notnow_min+" min","The gates (study §4.9), before any score.")+
     rowRo("The moments","a stop's end: another stop first and Add a place (Choices, 6.0 › Routes) · a look at a place already heard (the ambient offer's 12 s) · What next?'s For you · the search's For you","Each moment stays its domain's; Fun sees one suggestion, Expert up to two (three at What next?).")+ownbar("exp:suggest")+ownPanels("exp:suggest")},2)});
 edPart("exp:offers",function(){return fo("exp:offers",'Azu\'s offers <span class="sub">· one pace for everything Azu offers unasked</span>',null,function(){var asks=(typeof TOUR_ASKS!=="undefined"?TOUR_ASKS:[]);
-  return row("How often",pseg("D.wall.offers.often",SG_OFTEN.map(function(x){return x[0]}),SG_OFTEN.map(function(x){return x[1]})),"One pace for every unprompted offer: the ambient offer, a look suggestion and the in-tour asks (study F1). At most one every 4 minutes (Rarely: 8); an ask or a look not before the visit's 3rd minute; two ignored in a row double the gap; three Not nows end the suggestions; never two at once (an ask first, then the ambient offer, then a look); nothing during a Solemn scene or for "+OFFER_PACE.solemn_min+" minutes after it. Off: Azu offers nothing unasked. Unity: OfferPace (PROPOSED).")+
-    rowRo("The in-tour asks",asks.map(function(a){return a.name+": "+a.when}).join(" · ")||"none","Each ask is declared beside its setting (TOUR_ASKS); at most "+OFFER_PACE.asks_max+" unprompted asks a visit, each once; silence keeps the default; Settings has every one.")+
-    rowRo("The pace","every "+OFFER_PACE.gap_min.sometimes+" min (Rarely "+OFFER_PACE.gap_min.rarely+") · the first ask or look after "+OFFER_PACE.first_min+" min · an offer folds after "+OFFER_PACE.fold_s+" s · "+OFFER_PACE.asks_max+" asks a visit · "+OFFER_PACE.notnow_max+" Not nows end the suggestions","Code declarations (OFFER_PACE).")+ownbar("exp:offers")+ownPanels("exp:offers")},2)});
+  return row("How often",pseg("D.wall.offers.often",SG_OFTEN.map(function(x){return x[0]}),SG_OFTEN.map(function(x){return x[1]})),"One pace for every unprompted offer: the ambient offer, a look suggestion and the in-tour asks (study F1). At most one every 4 minutes (Rarely: 8); an ask or a look not before the visit's 3rd minute; two ignored in a row double the gap; three Not nows end the suggestions; never two at once (an ask first, then the ambient offer, then a look); nothing during a Solemn scene or for "+UNPROMPTED_PACE.offer.solemn_min+" minutes after it. Off: Azu offers nothing unasked. Unity: OfferPace (PROPOSED).")+
+    rowRo("The in-tour asks",asks.map(function(a){return a.name+": "+a.when}).join(" · ")||"none","Each ask is declared beside its setting (TOUR_ASKS); at most "+UNPROMPTED_PACE.offer.asks_max+" unprompted asks a visit, each once; silence keeps the default; Settings has every one.")+
+    rowRo("The pace","every "+UNPROMPTED_PACE.offer.gap_min.sometimes+" min (Rarely "+UNPROMPTED_PACE.offer.gap_min.rarely+") · the first ask or look after "+UNPROMPTED_PACE.offer.first_min+" min · an offer folds after "+UNPROMPTED_PACE.offer.fold_s+" s · "+UNPROMPTED_PACE.offer.asks_max+" asks a visit · "+UNPROMPTED_PACE.offer.notnow_max+" Not nows end the suggestions","Code declarations (the one unprompted manager's offer pace (services/unprompted-plan.js)).")+ownbar("exp:offers")+ownPanels("exp:offers")},2)});
 rowDemos({"D.wall.suggest.on":{wall:true,wait:0,act:function(){ambDemo()},ring:".rt-amb|.sg-look|.mainc"},"D.wall.suggest.learn":{wall:true,wait:0,act:function(){ambDemo()},ring:".rt-amb|.sg-look|.mainc"},
   "D.wall.offers.often":{wall:true,wait:0,act:function(){ambDemo()},ring:".rt-amb|.mainc"}});
 /* ----- the voice registry: the moments' own lines (Add's honest minutes; the look's opener per place; Fun's For you) ----- */
@@ -139,3 +138,6 @@ on("voice.lines",function(V){var O="world/suggest-moments";V.auds(function(a){va
   // the look (W3): its opener and the line of each of the place's Linked places with a card
   cards.forEach(function(p){placeLinks(p,a).top.forEach(function(e){var o=placeById(linkOther(e,p.id));if(!o||o.soon||!o.card)return;
     V.add(O,"Suggestions · the look at "+wordIn(p.name,"en")+": "+wordIn(o.name,"en")+who,nameIn(TXT("sg_look"),"{0}",L(p.name))+" "+suggestLine(e,p.id,a,V.lang))})})})});
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("suggest.look",{cls:"offer",kind:"look",priority:20,pace:"offer",el:".sg-look",name:"A look suggestion: Take me there, Keep it, Not now, Not this kind",node:"7.4",unity:"SuggestionRule"});
+unpromptedDef("route.addstop",{cls:"offer",priority:15,pace:"own",name:"Add a place? About N min (at a stop's end)",node:"6.1",unity:"SuggestionRule"});

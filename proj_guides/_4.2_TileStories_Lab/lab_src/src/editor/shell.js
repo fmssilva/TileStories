@@ -75,7 +75,8 @@ document.getElementById("redo").addEventListener("click",function(){redo()});
    The Lab's walls switch the phone (setWall, world/markers.js). Unity: the toolbar's picker over the Apps/<Wall>/Data folders
    (FrameworkPaths), unsaved edits first asked about (EditorDecision: Save and switch · Switch without saving · Cancel) */
 function edWallBar(){var s=document.getElementById("edwall");if(!s||typeof WALL_CYCLE==="undefined")return;
-  var h=WALL_CYCLE.map(function(w){return'<option value="'+w+'"'+(LAB.wall===w?" selected":"")+'>'+TXH("pbar_wall_"+w)+'</option>'}).join("");if(s.innerHTML!==h)s.innerHTML=h}
+  var h=WALL_CYCLE.map(function(w){return'<option value="'+w+'"'+(LAB.wall===w?" selected":"")+'>'+TXH("pbar_wall_"+w)+'</option>'}).join("")+
+    (LAB.newWalls||[]).map(function(w){return'<option value="" disabled data-newwall="'+esc(w.name)+'">'+esc(w.name)+' (new: Unity creates its folder)</option>'}).join("");if(s.innerHTML!==h)s.innerHTML=h}
 on("renderPhone.after",edWallBar);
 document.getElementById("edwall").addEventListener("change",function(e){e.stopPropagation();if(e.target.value!==LAB.wall)setWall(e.target.value)});
 document.addEventListener("keydown",function(e){if(!(e.ctrlKey||e.metaKey)||e.altKey)return;var t=e.target,k=String(e.key||"").toLowerCase();

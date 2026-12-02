@@ -426,7 +426,7 @@ on("dockThread.html",function(h){var l=(P.gdVisitor.visit.tips||[]).slice(-8);if
    (the first filled, the second outlined, 54 px) and Skip (the rest of the intro, 44 px). Who's exploring is the audiences' own screen in
    the layer (onbShow, no copy). The camera's request is the phone's own (a stand-in: a dim and the system's alert, Allow / Don't allow);
    refused: Open Settings shows the phone's Settings (a stand-in: the Camera switch, Back to the app) and Try again asks again; the
-   refused screen has no Skip (the app never goes on to the wall without the camera). A page comes in with a short rise and fade (0.32 s).
+   refused screen has no Skip; its way on is Explore without the camera (round L2e: every core feature works without it, screen/explore.js). A page comes in with a short rise and fade (0.32 s).
    Unity: each page a UI Toolkit screen (UXML) in the onboarding's UIDocument above the AR view (sort order), the progress and the chip
    VisualElements, the buttons Buttons (USS: 54 px, the accent, a 1.5 px border); the entrance a USS transition on translate and opacity;
    Azu's forming and wave the Rive file's states ("form", "wave"; the 3D model: its Animator's wave clip), Reduce Motion its still state;
@@ -464,7 +464,7 @@ function gdPagePaint(anim){var Pl=G.gd.pages,n=gdPageNow();if(!Pl||!n||noDraw)re
   var art=kind==="camera"?'<div class="gdpg-cam'+(off?" off":"")+'">'+(off?GD_CAMOFF_SVG:GD_CAM_SVG)+'</div>':gdPgAzu(it);
   var bs=off?[{word:it.offSettings,act:"settings"},{word:it.offRetry,act:"retry"}]:n.direct?[]:(it.buttons||[]).filter(function(b){return b&&b.word&&gdHasWords(b.word)}).slice(0,2);
   var foot='<div class="gdpg-foot">'+bs.map(function(b,i){/* round L1c: the kit's button (its lip in Playful), the first the main, the second outlined */return compHtml("button",{label:TXT(b.word),kind:i?"outline":"main",width:"full",attrs:' data-gdpg="'+b.act+'"',hook:"gdpg-b "+(i?"gdpg-sec":"gdpg-pri")})}).join("")+
-    (off||n.direct?"":'<button type="button" class="gdpg-skip" data-gdpg="skip">'+TXH("gd_pg_skip")+'</button>')+'</div>';
+    (off?'<button type="button" class="gdpg-skip gdpg-explore" data-gdpg="explore">'+TXH("gd_pg_explore")+'</button>':n.direct?"":'<button type="button" class="gdpg-skip" data-gdpg="skip">'+TXH("gd_pg_skip")+'</button>')+'</div>';
   var mid='<div class="gdpg-mid">'+art+(t&&gdHasWords(t)?'<h2 class="gdpg-t">'+TXH(t)+'</h2>':"")+(s&&gdHasWords(s)?'<p class="gdpg-l">'+TXH(s)+'</p>':"")+'</div>';
   var sys=kind==="camera"&&Pl.cam==="prompt"?gdPgSys(it):kind==="camera"&&Pl.cam==="settings"?gdPgSet():"";
   /* a redraw that changes nothing keeps the page as it is (an entrance or Azu's forming goes on) */
@@ -486,7 +486,7 @@ function gdPgForm(Lr,anim){var art=Lr.querySelector(".gdpg-art");if(!art)return;
 ph.addEventListener("click",function(e){var b=e.target.closest("[data-gdpg]");if(!b||!G.gd.pages)return;e.stopPropagation();var a=b.dataset.gdpg;
   if(a.indexOf("lang:")===0){var l=a.slice(5);if(langNow().lang!==l){setProfile("lang",l);gdLog("event","the language: "+l.toUpperCase()+" (the app's, on Hello's chip)");renderAll(true)}return}
   if(a==="next")gdPagesNext();else if(a==="how")gdPagesNext(true);else if(a==="skip")gdPagesSkip();else if(a==="camera")gdCamAsk();
-  else if(a==="sys:allow")gdCamAnswer(true);else if(a==="sys:deny")gdCamAnswer(false);else if(a==="settings")gdCamSettings();else if(a==="retry")gdCamRetry();
+  else if(a==="sys:allow")gdCamAnswer(true);else if(a==="sys:deny")gdCamAnswer(false);else if(a==="settings")gdCamSettings();else if(a==="retry")gdCamRetry();else if(a==="explore")gdCamExplore();
   else if(a==="switch")gdCamSwitch();else if(a==="back")gdCamBack()},true);
 /* the wall under the pages never takes a touch, a drag or the wheel meant for a page */
 ["pointerdown","pointermove","wheel"].forEach(function(t){window.addEventListener(t,function(e){if(G.gd.pages&&e.target&&e.target.closest&&e.target.closest(".gdpages"))e.stopPropagation()},{capture:true,passive:true})});

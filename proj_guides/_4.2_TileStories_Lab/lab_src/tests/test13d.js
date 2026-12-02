@@ -41,6 +41,8 @@ const { chromium, labUrl } = require('./pw');
     if (MUT.includes('told')) await R('ptrToldBoxes=function(){return[]};""');
     if (MUT.includes('offer')) await R('lifeOfferBoxes=function(){return[]};""'); };
   await p.goto(labUrl('#probe')); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await W(1200);
+  // test-owned time (round L2e): the day's real-hour offer (dusk, night) never comes by this computer's clock during the run
+  await p.evaluate(() => LAB.run('var A=axisOf("day");if(A)A.realHour="off";""'));
   await R('if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t13d")}P.guide.mute=true;P.introSeen=true;setWall("lisbon");P.profile.length="classic";emit("profileChanged","length");goScreen("main",{stop:"closed"});renderPhone(false);""'); await mutate();
   // P10.5 (call 118, G1): the hunt plays from Play (test13f, the console's wt_hunt); this file checks Play's gentle soon on a wall with no game
   // to play: every game's Shown set to Never (Experiences › 6.2; round P10.7: the rally and the sort are games too)
@@ -141,7 +143,7 @@ const { chromium, labUrl } = require('./pw');
   await R('P.suggest=sgMemNew();ui.amb.seen={};ambHide();stopSpeech();rfsStand("domed_church");""'); await W(300); await R('rfsStand("ribeira_palace");""'); const at0 = Date.now();
   const came = await until('!!ph.querySelector(".rt-amb")', 11000); const secs = (Date.now() - at0) / 1000;
   ok('[ambient] 6.0 The ambient offer Off: none in 13 s; On with Look for 6 s typed: the offer after about 6 s (' + secs.toFixed(1) + ' s)',
-    aOff && none && sv[0] === true && +sv[1] === 6 && came && secs >= 5 && secs < 9.5, { aOff, none, sv, came, secs });
+    aOff && none && sv[0] === true && +sv[1] === 6 && came && secs >= 5 && secs < 9.5, { aOff, none, sv, came, secs, why: came ? null : await J('({slot:unpromptedSlot(),free:ambFree(),rt:rtFree(),route:!!ui.route,on:G.on,offer:!!ph.querySelector(".rt-offer")})') });
   await R('ambHide();""');
 
   // ---------- [marks] the offer is an avoid box for Wall Life ----------

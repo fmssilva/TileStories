@@ -97,3 +97,5 @@ on("profileChanged",function(k){if(k!=="forget")return;D.wall.routes.forEach(fun
    P10.7d, world/time-panel.js) can be tried */
 on("ptool.html",function(h){return ui.route||ui.routeHeld||ui.rtVisitT0?h+'<button type="button" data-pt="rtclock" title="'+TXH("pbar_tip_rtclock")+'">'+TXH("pbar_rtclock")+'</button>':h});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-pt="rtclock"]');if(!b)return;e.stopPropagation();e.preventDefault();LAB.rtClock=(+LAB.rtClock||0)+120000;rtResumeTick()},true);
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("route.resume",{cls:"offer",priority:28,pace:"own",name:"Resume a held route (8 s)",node:"6.1",unity:"RouteResumeRule"});

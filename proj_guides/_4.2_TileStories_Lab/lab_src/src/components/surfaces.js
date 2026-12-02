@@ -40,7 +40,7 @@ componentDef("panel",{name:"Panel",family:"surfaces",cls:"ts-panel",unity:"Panel
    item list's buttons, ActionRegistry). Layouts: tag (the words, its picture over them), summary (the thumb beside the words, its ✕ and
    its actions under them), tile (a pressable row: the Tile, components/lists.js). On tap's tag and its docked summary card take it with
    the On-tap look the developer picks (_6.14 R3); today they draw the same parts with their own hooks (world/on-tap.js) ----- */
-componentDef("card",{name:"Card",family:"surfaces",cls:"ts-card",unity:"CardView (Services/Runtime/Ui/Components/Surfaces/, new): on PanelView; its actions an ItemList over ActionRegistry (scope place or app)",
+componentDef("card",{name:"Card",family:"surfaces",cls:"ts-card",home:{node:"2.7",fo:"tap:looks"},unity:"CardView (Services/Runtime/Ui/Components/Surfaces/, new): on PanelView; its actions an ItemList over ActionRegistry (scope place or app)",
   options:[],
   props:[["layout","tag / summary / tile"],["kind","its panel's: glass / solid (a tile: the Tile's Surface)"],["thumb","its picture"],["eyebrow","a category or a kicker, with its icon"],["title","its name"],["line","one or two lines under it"],
     ["actions","its buttons: an item list's actions"],["close","a summary's ✕"],["thumbHtml, wordsHtml","a use's own picture part and words (On tap's composer: its picture in its shape, the place's words)"]],

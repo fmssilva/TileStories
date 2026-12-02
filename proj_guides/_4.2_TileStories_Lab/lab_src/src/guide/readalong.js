@@ -29,3 +29,5 @@ on("stopTour.before",function(){if(G.hl&&G.hl.target){hlClear(G.hl.target);G.hl.
 on("renderGuide.after",function(text){var cap=ph.querySelector(".gcap");if(!cap)return;
   cap.insertAdjacentHTML("afterbegin",'<small class="gnovoice"'+(G.noVoice?"":" hidden")+'>'+TXH("guide_novoice")+'</small>');if(G.hl)hlGlide(cap,cap.closest(".gbubble")?"bubble":"captions",G.hl.p,G.hl.ended)});
 
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("voice.none",{cls:"notice",priority:15,pace:"own",name:"No voice: captions only (after 1.5 s)",node:"7.1",unity:"ReadAlongView"});

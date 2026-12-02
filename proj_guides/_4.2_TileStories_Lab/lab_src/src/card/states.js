@@ -61,3 +61,5 @@ FOCUS.s5states=["main",".hero","half"];
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.card\\.ctl\\.jump\\.","D\\.card\\.ctl\\.jump\\.|D\\.card\\.states\\."));
 /* Loader shows after's demo: the card loading, nothing for that long, then the loader (ringed) */
 rowDemos({"D.card.states.after":{stop:"half",wait:0,act:function(){stateHide();var my=G.demoSeq;setTimeout(function(){if(G.demoSeq===my)stateShow("loading")},Math.round(parseFloat(D.card.states.after)*1000))},ringAfter:620,ring:".stv"}});
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("card.state",{cls:"notice",priority:18,pace:"state",name:"The card's states: loading, wall not found, nothing here, offline",node:"4.1",unity:"StateView"});

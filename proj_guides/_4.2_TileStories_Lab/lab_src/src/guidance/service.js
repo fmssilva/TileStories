@@ -89,7 +89,7 @@ function gdContext(){var t=-Infinity,mv=G.gd.movedAt,wa=G.gd.wallAt,st=ph.queryS
   var speaking=!!(G.utter||G.timer||G.recAudio);
   var onCard=gdOnCard(),mo=G.gd.moment||null;
   return Object.assign(gdCtxBase(),{scrollAt:G.gd.scrollAt,onCard:onCard,cues:onCard?cueTargets(mo==="open"):{},moment:mo,
-    demo:!!G.gd.demo,showing:G.gd.cur?G.gd.cur.item.label:gdTryPlaying()?"Show me ("+gdTryWord(gdTryItem(G.gd.tryShow.id)||{teaches:""})+")":null,
+    demo:!!G.gd.demo,showing:G.gd.cur?G.gd.cur.item.label:gdTryPlaying()?"Show me ("+gdTryWord(gdTryItem(G.gd.tryShow.id)||{teaches:""})+")":unpromptedHolds("guidance.tip"),
     remark:ph.querySelector(".azbub")?"The mascot's bubble":null,route:typeof rtLeading==="function"&&rtLeading()?"a route the visitor leads (as a tour)":typeof wlOn==="function"&&wlOn()?"the wall's welcome":null,
     pokes:P.gdVisitor.visit.pokes||0,idleSince:Math.max(G.gd.actAt==null?t:G.gd.actAt,mv==null?t:mv,P.gdVisitor.visit.at||0),
     speaking:speaking,state:sk?GD_STATES[sk]||sk:null,
@@ -387,7 +387,7 @@ function gdTipsUndo(){if(!G.gd.tipsUndo)return false;P.gdVisitor=JSON.parse(G.gd
    scheduler quiet (a gate); the wall ends the run: the Opening message says Straight to the wall's short line, then Tap a marker as The
    start's. Skip skips the rest of the intro (Who's exploring unanswered is the default audience; the camera's own request still comes). The camera:
    Allow the camera, then the phone's request (G.gd.camPerm: ask / allowed / denied, the phone's permission); refused, how to allow it with
-   Open Settings (the phone's Settings, a stand-in) and Try again: the run never goes on to the wall without the camera. Show me how it
+   Open Settings (the phone's Settings, a stand-in), Try again, or Explore without the camera (round L2e: the no-camera home). Show me how it
    works: How to use the card's bubble on the wall after the pages (it says the visit's first words). Later launches: no pages, the Opening
    message's Welcome back. The memory: P.gdVisitor.pages (seen at which visit, skipped, Show me how) and the visit's pages (the short
    line). A newer Editor demo closes the pages. Unity: an OnboardingController (UI Toolkit screens from GuidanceCatalog's First pages),
@@ -442,6 +442,8 @@ function gdCamAnswer(ok){var Pl=G.gd.pages;if(!Pl)return;G.gd.camPerm=ok?"allowe
 function gdCamSettings(){var Pl=G.gd.pages;if(!Pl)return;Pl.cam="settings";gdPagePaint(true)}
 function gdCamSwitch(){var Pl=G.gd.pages;if(!Pl)return;G.gd.camPerm=G.gd.camPerm==="allowed"?"denied":"allowed";gdPagePaint(false)}
 function gdCamBack(){var Pl=G.gd.pages;if(!Pl)return;if(G.gd.camPerm==="allowed"){if(!Pl.preview)gdLog("event","the camera allowed in Settings: back to the app");gdPagesNext();return}Pl.cam="refused";gdPagePaint(true)}
+/* Explore without the camera (round L2e): the pages end and the app opens Explore, the no-camera home (cameraOn() is false while refused) */
+function gdCamExplore(){var Pl=G.gd.pages;if(!Pl)return;if(!Pl.preview)gdLog("event","the camera refused: Explore without the camera");gdPagesEnd("Explore without the camera",!Pl.preview);goScreen("explore",{stop:"closed",reset:true});renderPhone(false)}
 /* Try again: the phone's request once more (Android asks again; iOS answers at once with what Settings says: the stand-in asks again) */
 function gdCamRetry(){var Pl=G.gd.pages;if(!Pl)return;Pl.cam="prompt";gdPagePaint(false)}
 /* the run ends: on the wall (done), or closed by a new launch, a new visit or a newer Editor demo (nothing remembered) */
@@ -622,3 +624,5 @@ function gdWordEnd(){var d=G.gd.ds;if(!d)return;
 /* ----- round 13, Find it on the wall's clock and the phone settling (research 4.7): the point in the seek ring and the phone still 1.2 s
    (today's settle); a hint after Hint after (10 s), Azu shows it after Give up after (20 s); the clock stops while the tour is paused ----- */
 on("phone.moved",function(){if(G.gd.find)G.gd.find.movedAt=performance.now()});
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("guidance.tip",{cls:"tip",priority:0,pace:"tips",name:"Guidance: tips, card cues, seasonal lines, Fun moments (the scheduler, by Talkativeness)",node:"7.4",unity:"GuidanceScheduler"});

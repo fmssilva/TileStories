@@ -15,8 +15,9 @@
 var SAVE_SLICES=[
   {id:"profile",owner:"Services",module:"core/profile.js",keys:["P.profile"],forget:"clear",reset:function(){profileForget()}},
   {id:"prefs",owner:"Services",module:"phone/settings.js",keys:["P.prefs","P.vis","P.gdVisitor.prefs"],forget:"clear",reset:function(){P.prefs=prefsDefaults();P.vis=visDefaults()}},
-  {id:"consent",owner:"Services",module:"feedback/feedback.js",keys:["P.fb"],forget:"clear",reset:function(){P.fb={consent:null,id:fbAnonId(),session:"",variant:{},asked:{},open:{}}}},
+  {id:"consent",owner:"Services",module:"feedback/feedback.js",keys:["P.fb"],forget:"clear",reset:function(){P.fb={consent:null,who:"",id:fbAnonId(),session:"",variant:{},asked:{},open:{}}}},
   {id:"packs",owner:"Services",module:"services/packs.js",keys:["P.packs"],forget:"keep"},
+  {id:"study",owner:"Services",module:"services/study.js",keys:[],stores:["tilestories.session."],forget:"keep",why:"the study's session files: they leave with Export sessions and are erased by id on request (M13), never by New visitor"},
   {id:"card",owner:"Card",module:"card/blocks.js",keys:["P.storyRead","P.lens"],session:["ui.kq","ui.chosen"],forget:"clear",reset:function(){P.storyRead={};P.lens="";ui.kq={};ui.chosen={}}},
   {id:"guide",owner:"Guide",module:"guide/saved-place.js",keys:["P.guide","P.introSeen","P.asksDone"],stores:["tilestories.tourPlace."],forget:"clear",
     reset:function(){P.guide={};P.introSeen=false;P.asksDone={};sliceDropStore("tilestories.tourPlace.",function(k){return k.indexOf("route:")!==0})}},
@@ -38,7 +39,7 @@ function sliceDropStore(prefix,memTest){Object.keys(G.svMem||{}).forEach(functio
   try{var ks=[];for(var i=0;i<s.length;i++){var k=s.key(i);if(k&&k.indexOf(prefix)===0)ks.push(k)}ks.forEach(function(k){s.removeItem(k)})}catch(e){}}
 function sliceOf(id){return SAVE_SLICES.filter(function(s){return s.id===id})[0]||null}
 /* New visitor: every slice but the kept ones, the visit's memory, a new id and consent asked again; one event, then the phone redrawn */
-function forgetVisitor(){var done=[];SAVE_SLICES.forEach(function(s){if(s.forget==="clear"){s.reset();done.push(s.id)}});SESSION_STATE.forEach(function(x){x.reset()});
+function forgetVisitor(){var done=[];studyEnd("new visitor");SAVE_SLICES.forEach(function(s){if(s.forget==="clear"){s.reset();done.push(s.id)}});SESSION_STATE.forEach(function(x){x.reset()});
   emit("visitor.forgotten",done);renderAll(true);return done}
 /* one named partial clear of a slice (guidance's tips) */
 function forgetPart(id,part){var s=sliceOf(id),f=s&&s.parts&&s.parts[part];if(!f)return false;f();return true}

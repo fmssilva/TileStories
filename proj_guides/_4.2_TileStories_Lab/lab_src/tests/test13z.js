@@ -1,5 +1,5 @@
 // test13z (Node, about 1 s): node tests/test13z.js -> PASS/FAIL per check. Round P10.8 (calls 115, 170; study _4.5 E2, E4 b, E5, §5.1):
-// the moments' pure rules (world/moment-plan.js), the show's pace (world/suggest-plan.js offerPace "show") and the sound walk's shares
+// the moments' pure rules (world/moment-plan.js), the show's pace (services/unprompted-plan.js offerPace "show", round L2e) and the sound walk's shares
 // (world/zone-plan.js walkWeights), run as the page runs them, on the Lab wall's real moments and uses.
 // [order]   a moment's parts play in time order, whatever order they are written in; the build check names parts out of order;
 // [auto]    6.3's Automatic row: every use that points at the content, left to right, one every 6 s;
@@ -29,7 +29,7 @@ load('world/moment-plan.js', s => {
   s = mut('quick', s, 'var t0=Math.round(p.at_s*k*10)/10;', 'var t0=p.at_s;', 'Quick at the authored seconds');
   s = mut('budget', s, 'return n+(+(costs||{})[by[p.use].cost]||0)},0)}', 'return n},0)}', 'the cost counted as nothing');
   return s });
-load('world/suggest-plan.js', s => mut('pace', s, 'function offerPace(st,now,kind){st=st||{};', 'function offerPace(st,now,kind){if(kind==="show")return{ok:true,why:""};st=st||{};', 'the pace always lets a show speak'));
+load('services/unprompted-plan.js', s => mut('pace', s, 'function offerPace(st,now,kind){st=st||{};', 'function offerPace(st,now,kind){if(kind==="show")return{ok:true,why:""};st=st||{};', 'the pace always lets a show speak'));
 load('world/zone-plan.js', s => mut('walk', s, 'var o=Math.max(0,Math.min(b,s.x1)-Math.max(a,s.x0))/f;', 'var o=x>=s.x0&&x<s.x1?1:0;', 'the shares a hard switch'));
 MUT.forEach(m => console.log('MUTATION: ' + m));
 const J = v => JSON.parse(JSON.stringify(v));

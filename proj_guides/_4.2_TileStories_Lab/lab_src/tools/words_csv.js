@@ -4,7 +4,7 @@
 // Portuguese(pt). A word with an audience's own text adds a row "<key>.expert" (the row's text is Fun's and every other audience's).
 // Keys are the words' own ids (lower snake case, never renamed: the Lab, the Editor's Aa bars and Unity's StringTable share them).
 // --check: fails (exit 1) on a duplicate key, a key that is not lower snake case, an empty English text, or a CSV out of date.
-// Unity (M2 kit part 3): Localization's CSV extension imports it into the UiWords table (column mapping in the kit's README).
+// Unity (M2 kit part 3): the words importer splits it into each domain's own word file by the owner part (no Localization package).
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'ui_words.csv');
 const src = fs.readFileSync(path.join(ROOT, 'src', 'core', 'words.js'), 'utf8');

@@ -766,6 +766,21 @@ var THEME_FONTS={fraunces_semibold:{css:'"Fraunces", Georgia, serif',file:"Fraun
 var THEME_KNOBS=["style","accent","roundness","density","glass","motion","edges","cards","shadows","focus","depth","voice","motif","buttons","wobble"];
 /* the states the app draws in besides the knobs (not the author's picks: computed, world/bright-light.js) */
 var THEME_STATES=["sun"];
+/* the formats (round L2e; Unity: ThemeAsset.formats, FormatRule (pure: the screen's size -> a format) and the root's ts-fmt-* classes,
+   set on GeometryChangedEvent): the device's size picks one, never the visitor or the author. One layout rule set: each format's tokens
+   lay the shell out for it (screen/formats.css reads them), no per-screen hack. The rule: shortest side >= tabletMinShort is a tablet,
+   else a phone; wider than tall is landscape. land / wide are the two classes a rule shared by two formats keys on. */
+D.theme.formatRule={tabletMinShort:600};
+D.theme.formats=[
+  {format:"phone-p",name:"Phone, portrait",land:false,wide:false,tokens:{lengths:[{name:"--ts-fmt-column",value:"100%"},{name:"--ts-fmt-side-sheet",value:"100%"},{name:"--ts-fmt-bar-max",value:"100%"},{name:"--ts-fmt-col",value:"100%"},{name:"--ts-fmt-search",value:"100%"}]}},
+  {format:"phone-l",name:"Phone, landscape",land:true,wide:false,tokens:{lengths:[{name:"--ts-fmt-column",value:"560px"},{name:"--ts-fmt-side-sheet",value:"360px"},{name:"--ts-fmt-bar-max",value:"100%"},{name:"--ts-fmt-col",value:"50%"},{name:"--ts-fmt-search",value:"360px"}]}},
+  {format:"tablet-p",name:"Tablet, portrait",land:false,wide:true,tokens:{lengths:[{name:"--ts-fmt-column",value:"640px"},{name:"--ts-fmt-side-sheet",value:"100%"},{name:"--ts-fmt-bar-max",value:"560px"},{name:"--ts-fmt-col",value:"50%"},{name:"--ts-fmt-search",value:"480px"}]}},
+  {format:"tablet-l",name:"Tablet, landscape",land:true,wide:true,tokens:{lengths:[{name:"--ts-fmt-column",value:"880px"},{name:"--ts-fmt-side-sheet",value:"440px"},{name:"--ts-fmt-bar-max",value:"560px"},{name:"--ts-fmt-col",value:"33.333%"},{name:"--ts-fmt-search",value:"480px"}]}}];
+D.theme.formats.forEach(function(f){["lengths","numbers"].forEach(function(k){(f.tokens[k]||[]).forEach(function(t){t.proposed=true;t.awaiting=true;t.note="L2e formats: "+f.name})})});
+// The format of a screen w x h (pure; Unity: FormatRule.Of(width, height))
+function formatOf(w,h){var R=D.theme.formatRule,id=(Math.min(w,h)>=R.tabletMinShort?"tablet":"phone")+"-"+(w>h?"l":"p");return D.theme.formats.filter(function(f){return f.format===id})[0]}
+// The format the phone shows now (the device's size: screen/device.js)
+function formatNow(){return typeof devW==="function"?formatOf(devW(),devH()):D.theme.formats[0]}
 var THEME_KINDS=["colours","lengths","numbers","durations","easings","tints","shadows","gradients"];
 /* UI Toolkit's easing keywords as CSS curves (USS has a closed list; the Lab draws the same curve) */
 var THEME_EASE={"ease-out-cubic":"cubic-bezier(.33,1,.68,1)","ease-in-out-cubic":"cubic-bezier(.65,0,.35,1)","ease-out-back":"cubic-bezier(.34,1.56,.64,1)","ease-out-circ":"cubic-bezier(0,.55,.45,1)","ease-in-cubic":"cubic-bezier(.32,0,.67,0)","ease-out-elastic":"linear(0,.22 6%,.73 13%,1.12 21%,1.18 25%,1.1 31%,.97 39%,.95 44%,1 55%,1.01 65%,1)","ease-out-bounce":"linear(0,.06 4%,.25 9%,.56 14%,1 20%,.81 26%,.75 29%,.81 32%,1 38%,.94 43%,.92 45%,.94 48%,1 53%,.98 60%,1)",linear:"linear",ease:"ease","ease-in":"ease-in","ease-out":"ease-out","ease-in-out":"ease-in-out"};
@@ -780,8 +795,10 @@ function themePicks(){return profileNow().picks}
 function themeMode(){return profileNow().mode}
 // The classes of a root that draws the app (ThemeController.Apply): ts-app, the theme, the mode, one per knob, the text step. The
 // motion's class is the resolved level (services/motion.js: the knob's pick, the visitor's Reduced, the phone's), never the pick alone
-function themeClasses(){var r=profileNow();return "ts-app ts-theme-"+D.theme.key+" ts-mode-"+r.mode+THEME_KNOBS.map(function(k){return " ts-"+k+"-"+(k==="motion"?motionLevelOf(r.motion):r.picks[k])}).join("")+" ts-sun-"+(typeof sunNow==="function"?sunNow():"normal")+" ts-text-"+r.text}
-var THEME_CLASS=/^ts-(app|theme|mode|style|accent|roundness|density|glass|motion|edges|cards|shadows|focus|depth|voice|motif|buttons|wobble|sun|text)(-|$)/;
+function themeClasses(){var r=profileNow();return "ts-app ts-theme-"+D.theme.key+" ts-mode-"+r.mode+THEME_KNOBS.map(function(k){return " ts-"+k+"-"+(k==="motion"?motionLevelOf(r.motion):r.picks[k])}).join("")+" ts-sun-"+(typeof sunNow==="function"?sunNow():"normal")+" ts-text-"+r.text+formatClasses()}
+// The format's classes (ts-fmt-<id>, and ts-fmt-land / ts-fmt-wide for a rule two formats share)
+function formatClasses(){var f=formatNow();return" ts-fmt-"+f.format+(f.land?" ts-fmt-land":"")+(f.wide?" ts-fmt-wide":"")}
+var THEME_CLASS=/^ts-(app|theme|mode|fmt|style|accent|roundness|density|glass|motion|edges|cards|shadows|focus|depth|voice|motif|buttons|wobble|sun|text)(-|$)/;
 // Mark one root with the theme's classes (its old ones swapped)
 function themeMark(el){[].slice.call(el.classList).forEach(function(c){if(THEME_CLASS.test(c))el.classList.remove(c)});themeClasses().split(" ").forEach(function(c){el.classList.add(c)})}
 // Swap the classes on every marked root (ThemeController.SetMode): nothing is rebuilt
@@ -802,6 +819,7 @@ function themeFontRule(sel,type){var d=THEME_FONTS[type.displayFont],b=THEME_FON
 function applyTokens(){var root=".ts-app.ts-theme-"+D.theme.key,css="";
   D.theme.modes.forEach(function(m){css+=themeRule(root+".ts-mode-"+m.key,D.theme.shared)+themeRule(root+".ts-mode-"+m.key,m.tokens)});
   css+=themeRule(root,D.theme.card)+themeFontRule(root,D.theme.type);
+  D.theme.formats.forEach(function(f){css+=themeRule(root+".ts-fmt-"+f.format,f.tokens)});
   THEME_KNOBS.concat(THEME_STATES).forEach(function(k){themeOptions(k).forEach(function(o){var s=root+".ts-"+k+"-"+o.option+(o.style?".ts-style-"+o.style:"");css+=themeRule(s,o.shared);
     (o.modes||[]).forEach(function(m){css+=themeRule(s+".ts-mode-"+m.key,m.tokens)});if(o.type)css+=themeFontRule(s,o.type)})});
   /* the services' rules over the knobs' (services/motion.js: Under Reduce Motion = Cuts) */
@@ -832,6 +850,7 @@ function themeAdditions(){var out=[],seen={},tok=function(set,name){return set&&
     var notes=[l&&l.note,d&&typeof d.proposed==="string"?d.proposed+(d.note&&d.note!==(l&&l.note)?": "+d.note:""):d&&d!==l&&d.note].filter(Boolean);
     out.push({kind:"token",name:name+(extra||""),light:l?String(l.value):"",dark:d?String(d.value):"",state:st,note:notes.join("; "),unity:(l&&l.unity)||(d&&d.unity)||""})};
   THEME_KINDS.forEach(function(k){(D.theme.shared[k]||[]).forEach(function(t){if(t.proposed&&!t.lab){seen[t.name]=1;row(t.name,t,t)}})});
+  D.theme.formats.forEach(function(f){THEME_KINDS.forEach(function(k){(f.tokens[k]||[]).forEach(function(t){row(t.name,t,t," ("+f.name+")")})})});
   /* the Lab-only recipes (call 24 G6: the shadows' geometry): never a ThemeAsset value, but Unity builds each one, so its path is listed */
   (D.theme.shared.shadows||[]).forEach(function(t){if(t.lab&&t.unity)out.push({kind:"recipe",name:t.name+" (Lab geometry)",light:String(t.value),dark:"",state:"approved",note:t.note||"",unity:t.unity})});
   /* the card-level metrics a call changed over CardTokens.uss (decision 1, call 15 E1-E6): CardTokens changes */

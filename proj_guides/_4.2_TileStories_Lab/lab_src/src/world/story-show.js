@@ -13,7 +13,7 @@
    - A find (aim and hold 1.2 s; the film: a tap on the picture) with its ladder (a hint, then "I'll show you"); the end (a question, Fun's
      tell it back, an offer: the show's square part, labelled "Added by the app"); How we know from the kind label.
    - The ways in (_4.9 §5.4, derived): the card's Story block (▶ Watch · Tell it on the wall), the ✦ menu's "A story here", the guide's
-     offer at a place held in view (the one pace, OFFER_PACE's ambient), the finale's "Tell me the story" (Expert, after the quake's acts).
+     offer at a place held in view (the one pace, the one unprompted manager's offer pace (services/unprompted-plan.js)'s ambient), the finale's "Tell me the story" (Expert, after the quake's acts).
    Unity PROPOSED: StoryRunner (a WallMoment-like Timeline per plan, EffectUse cues, TimeState moves), ReelView (UI Toolkit over RestView,
    a Cinemachine camera per beat), HonestyLabelView, StoryOfferRule. */
 ["st_kind_history","st_kind_legend","st_kind_curiosity","st_kind_imagined","st_kind_legend_line","st_kind_imagined_line","st_people_say","st_people_say_line","st_as_said",
@@ -285,11 +285,11 @@ on("tc.acts",function(h){var sto=stFinaleStory();return sto?h+compHtml("chip",{l
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-stfinale]");if(!t)return;e.preventDefault();e.stopPropagation();feedback("tap");storyPlay(t.dataset.stfinale,{by:"the finale"})},true);
 /* the guide's offer (P7): a story's first place held in the middle of the view (route-ambient.js's look, 12 s), asked through the one owner of
    the unprompted offers (amb.woke: world/story-shelf.js, after the one pace) once a visit a story; Tell me · Not now, folding by itself */
-function stOfferAsk(h){sgPaced("ambient","shown");var line=fmt(TXT("st_offer"),storyWord(h.sto.name,stCtx())),id=h.sto.id;
+function stOfferAsk(h){unpromptedAfter("story.offer","shown");var line=fmt(TXT("st_offer"),storyWord(h.sto.name,stCtx())),id=h.sto.id;
   var e=stDraw("ask","st-ask",'<p>'+esc(line)+'</p><div class="st-ask__acts">'+compHtml("chip",{label:TXT("st_offer_yes"),icon:"play",kind:"suggestion",attrs:' data-stask="yes"'})+compHtml("chip",{label:TXT("ws_not_now"),kind:"suggestion",attrs:' data-stask="no"'})+'</div>');stPlaceCap(e);
-  e.dataset.story=id;say(line,function(){},function(){});ST.askT=setTimeout(function(){if(ST.el.ask){stDraw("ask",null,null);sgPaced("ambient","ignored")}},OFFER_PACE.fold_s*1000)}
+  e.dataset.story=id;say(line,function(){},function(){});ST.askT=setTimeout(function(){if(ST.el.ask){stDraw("ask",null,null);unpromptedAfter("story.offer","ignored")}},UNPROMPTED_PACE.offer.fold_s*1000)}
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-stask]");if(!t)return;e.preventDefault();e.stopPropagation();feedback("tap");var a=ST.el.ask,id=a&&a.dataset.story;clearTimeout(ST.askT);stDraw("ask",null,null);
-  if(t.dataset.stask==="yes"){sgPaced("ambient","taken");if(id)storyPlay(id,{by:"the guide's offer"})}else sgPaced("ambient","notnow")},true);
+  if(t.dataset.stask==="yes"){unpromptedAfter("story.offer","taken");if(id)storyPlay(id,{by:"the guide's offer"})}else unpromptedAfter("story.offer","notnow")},true);
 ST.iv=0;
 on("screenChanged",function(){if(G.story&&(ui.view!=="main"||ui.stop!=="closed"))storyEnd("another screen")});
 
@@ -307,3 +307,5 @@ on("voice.lines",function(V){var O="world/story-show";V.auds(function(a){var who
     var E=sto.end||{};add("its end",E.line);add("its end, the hint",E.hint);if(a==="fun")add("its end, tell it back",E.tell);add("Look up",E.look);
     // round 80 % Stories: myth or fact's verdict, its find's line; the weave's tease, gist and callback (world/story-weave.js says them)
     if(E.kind==="myth")add("its end, the verdict",E.answer);add("its end, the find",E.find_line);add("the weave: its tease",sto.tease);add("the weave: its payoff",sto.gist);add("the weave: its callback",sto.callback)})})});
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("story.offer",{cls:"offer",kind:"ambient",priority:25,pace:"offer",el:".st-ask",name:"A story offer at a place held in view",node:"6.2",unity:"StoryOfferRule"});

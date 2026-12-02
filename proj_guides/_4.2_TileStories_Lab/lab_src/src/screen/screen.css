@@ -22,9 +22,7 @@
 .xp-zone__t{margin:0 var(--ts-space-1);color:var(--ts-ink-2)}
 .xp-chips{margin:var(--ts-space-2) 0 var(--ts-space-4)}
 .xp--finding .xp-chips{display:none}
-/* Explore is a screen of its own, the whole screen in landscape too (the card's side sheet is the card's) */
+/* Explore is a screen of its own, the whole screen in every format (screen/formats.css) */
 .ph.on-explore,.ph.on-explore .scr{background:var(--ts-bg)}
-.ph.land.on-explore .scr{left:0;width:auto;border-radius:0}
-.ph.land.on-explore .xp{padding-top:var(--ts-space-5)}
 /* the phone's screen never scrolls the Lab's page behind it (a real phone has none): a scroll that reaches its end stays in it */
 .ph .scr{overscroll-behavior:contain}

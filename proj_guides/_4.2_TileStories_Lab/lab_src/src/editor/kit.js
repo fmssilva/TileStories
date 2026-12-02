@@ -75,6 +75,23 @@ function isOpen(id,depth){if(ui.op.hasOwnProperty(id))return ui.op[id];var a=fir
 // A foldout: its body drawn only when open when it is a function (W's lazy body); actions = the header's own buttons (HTML)
 function fo(id,title,badgeOf,body,depth,cur,actions){var open=isOpen(id,depth),b=typeof body==="function"?(open?body():" "):body;
   return '<details class="fo'+(cur?" cur":"")+'" data-fo="'+id+'" data-depth="'+depth+'"'+(open?" open":"")+'><summary>'+title+'<span class="sp"></span>'+(actions?'<span class="foact">'+actions+'</span>':"")+(badgeOf?badge(badgeOf[0],badgeOf[1]):"")+'</summary>'+(b?'<div class="inner">'+b+'</div>':"")+'</details>'}
+/* the Editor's one non-modal popup (round L2e; Unity: EditorPopup, the only modal is EditorDecision): o {id, title (the situation), message
+   (what is at stake), fields() (its rows, drawn again by kPopupDraw), buttons [{label (the verb), act, kind ("main"), def (Enter), ok()
+   (enabled now)}], on(act) -> false keeps it open}; Esc and its X are Cancel, Enter its default when enabled. One at a time. */
+var KPOP=null;
+function kPopup(o){KPOP=o;kPopupDraw()}
+// Draw it again (its fields too)
+function kPopupDraw(){var el=document.getElementById("kpop");if(!KPOP){if(el)el.remove();return}if(!el){el=document.createElement("div");el.id="kpop";el.className="kpop";el.setAttribute("role","dialog");ed.appendChild(el)}
+  el.setAttribute("aria-label",KPOP.title);el.dataset.pop=KPOP.id;
+  el.innerHTML='<div class="kpop__head"><b>'+esc(KPOP.title)+'</b><button type="button" class="kpop__x" data-kpop="cancel" aria-label="Close (Cancel)">\u00d7</button></div><p class="kpop__msg">'+esc(KPOP.message||"")+'</p>'+
+    '<div class="kpop__body">'+(KPOP.fields?KPOP.fields():"")+'</div><div class="kpop__acts">'+KPOP.buttons.map(function(b){return'<button type="button" class="ubtn'+(b.kind==="main"?" save":"")+'" data-kpop="'+b.act+'"'+(b.ok&&!b.ok()?" disabled":"")+'>'+esc(b.label)+'</button>'}).join("")+'</div>';kPopupSync()}
+// Its buttons' enabled states again (a field typed in keeps its focus)
+function kPopupSync(){var el=document.getElementById("kpop");if(!el||!KPOP)return;KPOP.buttons.forEach(function(b){var x=el.querySelector('[data-kpop="'+b.act+'"]');if(x)x.disabled=!!(b.ok&&!b.ok())})}
+// Press one of its buttons (Cancel closes; another closes unless its on() says no)
+function kPopupPress(act){if(!KPOP)return;var b=KPOP.buttons.filter(function(x){return x.act===act})[0];if(act!=="cancel"&&b&&b.ok&&!b.ok())return;var keep=KPOP.on&&KPOP.on(act)===false;if(keep){kPopupDraw();return}KPOP=null;kPopupDraw()}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-kpop]");if(!b)return;e.preventDefault();e.stopPropagation();kPopupPress(b.dataset.kpop)},true);
+document.addEventListener("keydown",function(e){if(!KPOP||!e.target.closest||!e.target.closest("#kpop"))return;if(e.key==="Escape"){e.preventDefault();kPopupPress("cancel")}
+  else if(e.key==="Enter"&&e.target.tagName!=="SELECT"&&e.target.tagName!=="BUTTON"){var d=KPOP.buttons.filter(function(b){return b.def})[0];if(d){e.preventDefault();kPopupPress(d.act)}}},true);
 // A planned part (W's planned, B's locked): its title, what it will do, and its badge (EXISTING when it is Unity's already)
 function planned(title,purpose,badgeOf){return '<details class="fo locked"><summary>'+esc(title)+'<span class="sp"></span>'+badge((badgeOf||["","EXISTING"])[0],(badgeOf||["","EXISTING"])[1])+'</summary>'+(purpose?'<div class="inner">'+note(esc(purpose))+'</div>':"")+'</details>'}
 function locked(t){return planned(t)}

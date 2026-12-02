@@ -16,7 +16,8 @@ ui.amb={w:null,visit:null,seen:{}};
 function ambRule(){var A=D.wall.routeRules.ambient||{},s=+A.s;return{on:A.on!==false&&A.on!=="false",s:s>=1?s:ROUTE_FLEX.pivot_s}}
 /* the moment allows an offer: nothing playing, nothing over the wall, nothing being said; On tap's panel open holds it (round L2: the
    look starts again when it closes; the card that opens from it takes its place) */
-function ambFree(){return!(typeof wlOn==="function"&&wlOn())&&!answerOpen()&&!ui.route&&!G.on&&!ui.tap&&rtFree()&&!(G.gd&&G.gd.cur)&&!G.utter&&!ph.querySelector(".rt-offer")}
+/* the routes' own conditions over the one manager's free slot (services/unprompted.js unpromptedFree) */
+function ambFree(){return!ui.route&&!G.on&&rtFree()&&!ph.querySelector(".rt-offer")&&unpromptedFree()}
 /* every quarter second: the place in the middle (a place with a card, not offered this visit) held for 12 s */
 function ambTick(){var A=ui.amb;if(A.visit!==G.svVisit){A.visit=G.svVisit;A.seen={}}var rule=ambRule();if(LAB.wall!=="lisbon"||!rule.on||!ambFree()){A.w=null;return}
   A.w=routeWake(A.w,ambLookedAt(),performance.now(),rule.s);if(!A.w.woke)return;
@@ -48,3 +49,5 @@ on("expShared.rows",function(h){return h+row("The ambient offer",pseg("D.wall.ro
 /* each row's demo: the Lisbon wall with no route, the palace in the middle (the offer comes after Look for's seconds when On) */
 function ambDemo(){if(ui.route)rtEndRoute("the Editor's demo");if(G.on)stopTour();if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);ambHide();ui.amb.seen={};rfsStand("ribeira_palace")}
 rowDemos({"D.wall.routeRules.ambient.on":{wall:true,wait:0,act:ambDemo,ring:".rt-amb|.mainc"},"D.wall.routeRules.ambient.s":{wall:true,wait:0,act:ambDemo,ring:".rt-amb|.mainc"}});
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("route.ambient",{cls:"offer",kind:"ambient",priority:30,pace:"offer",el:".rt-amb",name:"The ambient offer (a place held 12 s)",node:"7.4",unity:"AmbientOfferRule"});

@@ -4,13 +4,11 @@
 .ph{transition:width .3s,height .3s}
 .stagebg{min-height:770px;align-items:flex-start}
 .fit{transform-origin:top center}
-.ph.land{background:#000}
+.ph.ts-fmt-land{background:#000}
 /* } LAB ONLY */
-.ph.land .camera{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.8) brightness(.8)}
-/* landscape: the card's sheet as a side sheet (its corners and elevation turned to its side; the drawer's width) */
-.ph.land .scr{left:auto;width:var(--ts-drawer-max-width);border-radius:var(--ts-radius-xl) 0 0 var(--ts-radius-xl);box-shadow:calc(-1 * var(--ts-space-2)) 0 var(--ts-space-5) var(--ts-elevation-3)   /* unity: sprite */}
+.ph.ts-fmt-land .camera{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.8) brightness(.8)}
+/* landscape: the card's side sheet is screen/formats.css's (round L2e) */
 .scr{container-type:inline-size;container-name:card;background:var(--ts-sheet-open)}
-.ph.land #navbar{left:auto;right:var(--ts-space-3);width:calc(var(--ts-drawer-max-width) - var(--ts-space-5))}
 @container card (min-width:560px){
   .pg .blk,.sec{max-width:560px;margin-left:auto;margin-right:auto}
   .wide2{display:grid;grid-template-columns:1fr 1fr;gap:var(--ts-card-gutter);align-items:center}

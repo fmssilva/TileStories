@@ -116,3 +116,5 @@ function twlDepictsRow(r,i){if(r.kind!=="picture"&&r.kind!=="video")return"";var
   return row("Depicts",kField('data-mldepicts="'+i+'" value="'+esc(r.depicts||"")+'" placeholder="'+esc(pr?d.date:"")+'" aria-label="Depicts: the year it shows"'),
     "The year or the span the picture shows (not when it was made: an engraving of 1757 may show 1755). "+(pr?"Proposed from "+d.from+": "+d.date+".":d?"":"None yet.")+" The build checks the labels: a picture of a year before "+TIME_RULES.today_from+" is never labelled Today.")}
 ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.mldepicts)return;e.stopImmediatePropagation();var r=D.media[+t.dataset.mldepicts];if(!r)return;var v=String(t.value).trim();if(v)r.depicts=v;else delete r.depicts},true);
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("time.grows",{cls:"remark",priority:10,pace:"once",once:true,name:"The city grows; the first lost place (once)",node:"6.4",unity:"TimeWallRule"});

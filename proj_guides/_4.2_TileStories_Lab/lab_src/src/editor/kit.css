@@ -200,4 +200,10 @@ html.lab-fit body{padding-bottom:0}
 /* ----- the self-test's results (editor/selftest.js), over the page; closed when empty ----- */
 .lab-selftest{position:fixed;inset:6vh 6vw;z-index:200;overflow:auto;background:#fff;color:#222;border:1px solid #111;border-radius:8px;padding:16px 20px}
 .lab-selftest:empty{display:none}
+/* the Editor's popup (kPopup): over the Editor panel, never over the phone */
+.kpop{position:fixed;right:24px;top:72px;z-index:210;width:420px;max-width:calc(100vw - 48px);background:#2B2B2B;color:#DDD;border:1px solid #111;border-radius:6px;padding:12px 14px}
+.kpop__head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.kpop__x{appearance:none;border:0;background:none;color:#CCC;font-size:18px;min-width:28px;min-height:28px;cursor:pointer}
+.kpop__msg{margin:0 0 8px;color:#AAA}
+.kpop__acts{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
 .lab-selftest__x{position:sticky;top:0;float:right;appearance:none;border:1px solid #ccc;background:#fff;border-radius:50%;width:28px;height:28px;cursor:pointer}

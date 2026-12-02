@@ -13,7 +13,7 @@ LAB.phone={lang:null,reduce:null,net:null};
 var PV_UNITY={gdlaunch:"Play mode with a First run toggle (the visitor reset)",focusOn:"the POI Editor's live push and its focus",devbtns:"Unity's Device Simulator (native)",
   phoneLang:"the Localization package's Game-view locale menu",phoneReduce:"our simulated Reduce Motion (the Preview strip)",phoneNet:"our simulated network (the Preview strip)",
   hour:"our clock override (the Preview strip)",rtclock:"our clock override (the Preview strip)",noar:"our No AR simulation; AR Foundation's XR Simulation in the Editor",
-  camera:"our No AR simulation; AR Foundation's XR Simulation in the Editor",wall:"the demo-wall pick and an XR Simulation environment"};
+  camera:"our No AR simulation; AR Foundation's XR Simulation in the Editor",wall:"the demo-wall pick and an XR Simulation environment",researcher:"the dev panel's researcher tools (developer builds only, behind a gesture)",phoneSaver:"our simulated battery saver (the dev panel)",phoneCall:"our simulated call (the dev panel)"};
 // one control's key: its data-pt, the start buttons, the device group, the replay
 function pvKey(el){return el.dataset&&el.dataset.pt||(el.classList.contains("gdlaunch")?"gdlaunch":el.classList.contains("devbtns")?"devbtns":el.dataset&&el.dataset.ereplay?"ereplay":"")}
 function ptool(){

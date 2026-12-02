@@ -634,6 +634,28 @@
        "part": "tools:preview-lab",
        "help": "The phone's sound at 0, the motion replayed from the top, and the keyboard's and the microphone's stand-ins on the phone.",
        "mark": "new (round L2)"
+      },
+      {
+       "id": "tools.the-preview-bar.researcher",
+       "name": "Researcher tools",
+       "kind": "row",
+       "status": "decided",
+       "data": "LAB",
+       "part": "tools:preview",
+       "block": "M2b",
+       "flag": "DEV",
+       "help": "The session, Adaptive On / Off (Off: one fixed profile for all, recorded at the session's start), the condition, Mark, Lock, Export sessions. Unity: the dev panel behind a gesture, developer builds only."
+      },
+      {
+       "id": "tools.the-preview-bar.saver-call",
+       "name": "Battery saver · A call",
+       "kind": "row",
+       "status": "decided",
+       "data": "LAB",
+       "part": "tools:preview",
+       "block": "M2",
+       "flag": "DEV",
+       "help": "Stand-ins for the phone's battery saver (lighter effects, said once) and a call interrupting the audio (the guide pauses; one tap goes on). Unity: the dev panel's simulated states."
       }
      ],
      "note": "The developer's addendum to round L2 (2026-12-01): it left the phone's panel for the Editor's top. Unity: an EditorWindow toolbar strip (First run, Network, Reduce Motion, Clock, No AR, Wall, Follow my edits); the Device Simulator and the Localization package's Game-view locale menu are Unity's own."
@@ -1888,12 +1910,13 @@
         {
          "id": "app.design-system.looks.formats-the-tablet-layout",
          "name": "Formats · the tablet layout",
-         "kind": "row",
-         "status": "later",
+         "kind": "passive",
+         "status": "decided",
+         "source": "FormatRule",
          "part": "ap:look",
-         "help": "The phone layout centred on the tablet until M15; the full tablet layout then.",
-         "note": "Designed in L15.",
-         "block": "M15"
+         "block": "M2b",
+         "help": "Read only: phone or tablet, portrait or landscape, from the screen's size (shortest side 600 or more: a tablet; wider than tall: landscape); each format's tokens (the reading column, the side sheet, the bar's width, the columns, the search's width) lay the shell out for it; the safe area through SafeAreaHelper.",
+         "note": "Lab: D.theme.formats + screen/formats.css (round L2e); the four formats printed in design_review/l2e/."
         }
        ]
       },
@@ -4131,24 +4154,13 @@
       {
        "id": "app.sound-and-haptics.the-audio-mix",
        "name": "The audio mix",
-       "kind": "row",
+       "kind": "passive",
        "status": "decided",
-       "data": "D.app.sound.underVoice",
+       "source": "MixLayers",
        "part": "s4h",
-       "help": "The app-wide ducking rule: the voice ducks the music and the sound of the place.",
        "block": "M2",
-       "options": [
-        {
-         "key": "play",
-         "name": "As usual"
-        },
-        {
-         "key": "quiet",
-         "name": "Quieter"
-        }
-       ],
-       "cell": "none",
-       "default": "quiet"
+       "help": "Read only: one table, the voice first, then a scene's sounds, the music bed, the sound of the place, UI sounds; one ducking rule: while the guide speaks every other layer plays at Under the voice (Guide 7.1).",
+       "note": "Lab: phone/feedback.js MIX_LAYERS + mixGain (round L2e); D.app.sound.underVoice retired, merged into Under the voice (D.guide.musicDuck)."
       }
      ]
     },
@@ -4348,6 +4360,17 @@
          },
          "cell": "none",
          "default": 10
+        },
+        {
+         "id": "app.policy.what-plays-at-once.unprompted",
+         "name": "Unprompted things",
+         "kind": "passive",
+         "status": "decided",
+         "source": "UnpromptedRegistry",
+         "part": "pol:fx",
+         "block": "M2",
+         "help": "Read only: every notice and offer the app shows unasked, in the one manager's order (safety, system notices, then one at a time: the visitor's answer, asks, offers, remarks, tips), each with its class, its pacing and its owner's node, where it is edited.",
+         "note": "Lab: services/unprompted.js (round L2e); 36 records."
         }
        ]
       },
@@ -4877,6 +4900,89 @@
        "part": "ap:feedback",
        "help": "The outbox, Export JSON, the sheet's CSV.",
        "block": "M13"
+      },
+      {
+       "id": "app.feedback.ages",
+       "name": "Who may say yes alone",
+       "kind": "group",
+       "status": "decided",
+       "part": "ap:feedback",
+       "block": "M2",
+       "owner": "services",
+       "help": "The age from which a visitor consents alone (study mode: the study's; else the metrics'); younger: the guardian's consent, then the child's assent.",
+       "rows": [
+        {
+         "id": "app.feedback.ages.study",
+         "name": "In study mode",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.feedback.ages.study",
+         "part": "ap:feedback",
+         "block": "M2",
+         "range": {
+          "min": 13,
+          "max": 21,
+          "step": 1
+         },
+         "cell": "none",
+         "default": 18,
+         "help": "18 (the research norm); the ethics approval may change it."
+        },
+        {
+         "id": "app.feedback.ages.metrics",
+         "name": "For the metrics",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.feedback.ages.metrics",
+         "part": "ap:feedback",
+         "block": "M2",
+         "range": {
+          "min": 13,
+          "max": 18,
+          "step": 1
+         },
+         "cell": "none",
+         "default": 13,
+         "help": "13 (Portugal's digital consent age, Lei 58/2019)."
+        }
+       ]
+      },
+      {
+       "id": "app.feedback.event-list",
+       "name": "The event list v1",
+       "kind": "passive",
+       "status": "decided",
+       "source": "EventListV1",
+       "part": "ap:feedback",
+       "block": "M2",
+       "owner": "services",
+       "flag": "DEV",
+       "help": "Read only: each event a feature and an ev, with the session id, the version and build; a block adds its own when it is built."
+      },
+      {
+       "id": "app.feedback.session-file",
+       "name": "The session's file",
+       "kind": "passive",
+       "status": "decided",
+       "source": "SessionFileSink",
+       "part": "ap:feedback",
+       "block": "M2",
+       "owner": "services",
+       "flag": "DEV",
+       "help": "Read only: one JSON line an event, one file a session on the tablet; nothing without consent; Export sessions shares it (no cable)."
+      },
+      {
+       "id": "app.feedback.guardian-assent-words",
+       "name": "The guardian's consent and the child's assent",
+       "kind": "words",
+       "status": "decided",
+       "data": "D.words.tx",
+       "part": "ap:feedback",
+       "block": "M2",
+       "owner": "services",
+       "help": "Their words, in every language (the child's in a child's words).",
+       "note": "Interface words: cell = language only.",
+       "cell": "language"
       }
      ]
     },
@@ -14545,11 +14651,11 @@
  "counts": {
   "tabs": 10,
   "nodes": 98,
-  "rows": 696,
+  "rows": 705,
   "rowsAddedFromLog": 96,
-  "decided": 593,
+  "decided": 603,
   "unityOnly": 33,
-  "later": 70,
+  "later": 69,
   "itemLists": 16,
   "shown": {
    "built": 19,

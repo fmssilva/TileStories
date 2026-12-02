@@ -175,3 +175,5 @@ ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest
   else D.wall.medals.splice(+b.dataset.mddel,1);renderAll(true)},true);
 /* each row's demo: the album, its first panel */
 rowDemos(function(key){if(/^D\.wall\.medals\./.test(key))return{view:"album",ring:'[data-alset="stamps"]'}});
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("album.stamp",{cls:"remark",priority:8,pace:"own",name:"A new stamp named aloud (Fun, once the mascot is quiet)",node:"1.9.2",unity:"AlbumStampRule"});

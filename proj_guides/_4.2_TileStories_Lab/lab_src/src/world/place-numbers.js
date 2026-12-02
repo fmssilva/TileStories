@@ -11,6 +11,9 @@ var TOPIC_RANK={up:1.3,down:0.8};
 /* a place's number: its place among the places shown, in the wall's order (1-based); 0 when it is not shown */
 function placeNumber(p){var n=0,at=0;D.wall.pois.forEach(function(q){if(!scopeShown(q,scopeNow()))return;n++;if(q===p)at=n});return at}
 on("world.labelName",function(name,p){return D.wall.labelNumbers==="on"&&placeNumber(p)?fmtNum(placeNumber(p))+" · "+name:name});
+/* the self-test's signature (round L2e, L2d's NO EFFECT): the names the wall draws on its canvas, which the page's DOM never shows */
+on("modelSig.before",function(cx){if(!sigWant(/^@D\.wall\.labelNumbers$/))return;cx.lbnames=D.wall.pois.map(function(p){return pipe("world.labelName",L(p.name),p)}).join("|")});
+on("modelSig.sig",function(s,cx){return s+(cx.lbnames||"")});
 
 /* the visit's topic now: the places of the topic route playing, else the search filter's (null when neither) */
 function topicPlaces(){var R=ui.route,rec=R&&typeof rtRoute==="function"?rtRoute(R.id):null;

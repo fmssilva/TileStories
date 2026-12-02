@@ -57,7 +57,7 @@ function mainMinimap(){return wstMapHtml()}
    without AR, the Flat wall mark; the phone pointing away from the wall (the hint), else none */
 function mainHintHtml(){if(!mainOn())return["",""];if(!arOn())return[compHtml("message",{form:"system",tone:"info",icon:"grid",compact:true,text:TXT("main_flat")}),"mn-flat"];
   if(!D.app.main.hints.tracking||!camAway())return["",""];return[compHtml("message",{form:"system",tone:"info",icon:"scan",text:TXT("main_hint"),sub:TXT("main_hint_line"),hook:"mn-hintp"}),"mn-hint ts-sysdock__item--wide"]}
-function mainHint(){var h=mainHintHtml();return sysNotice("main","top",h[0],h[1])}
+function mainHint(){var h=mainHintHtml();return sysNotice("main.hint","top",h[0],h[1])}
 function mainZoom(){if(!D.app.main.zoom.buttons)return"";return'<div class="mn-zoom">'+compHtml("iconButton",{icon:"add",aria:TXT("main_zoom_in"),attrs:' data-main="zin"'})+compHtml("iconButton",{icon:"minus",aria:TXT("main_zoom_out"),attrs:' data-main="zout"'})+'</div>'}
 function mainBar(){var its=mainBarItems();if(its.length<2)return"";
   return'<div class="mn-bar">'+compHtml("navBar",{fill:pv("D.app.main.bar.fill"),indicator:"none",iconColour:"neutral",labels:pv("D.app.main.bar.labels"),shape:pv("D.app.main.bar.shape"),items:its.map(function(it){var a=ACTION[it.action];return{id:it.action,label:TXT(it.word||a.word),icon:it.action==="menu"?"":uiIcon(it.icon||a.icon),colour:"ink"}})})+'</div>'}
@@ -104,3 +104,6 @@ on("modelSig.before",function(cx){if(!sigWant(/^@D\.app\.(main|pointing)/))retur
   try{cx.main=mainHintHtml().join("")+mainChrome()+"#bar:"+mainBarKeys().join(",")+"#near:"+mainSearchPh({name:"…"});ui.camYaw=70;cx.main+="#away:"+mainHintHtml().join("")+mainMinimap()}finally{ui.stop=st;ui.camYaw=keep[0];un()}});
 on("modelSig.sig",function(s,cx){return s+(cx.main||"")});
 COMP["ap:main"]=["Screens","Main AR screen"];
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("main.hint",{cls:"notice",priority:20,pace:"state",name:"Point your phone at the tiles (the wall out of view); the flat wall's mark",node:"1.3.4",unity:"MainHintView"});
+unpromptedDef("ar.state",{cls:"notice",priority:22,pace:"state",planned:"L3 (M3)",name:"The AR session's seven states",node:"2.5",unity:"ArStateNoticeView"});

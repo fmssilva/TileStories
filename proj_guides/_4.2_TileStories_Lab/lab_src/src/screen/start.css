@@ -11,8 +11,6 @@
 .st-go{align-self:stretch;margin-top:var(--ts-space-4)}
 .ph.on-start,.ph.on-start .scr{background:var(--ts-scrim)}
 .ph.on-start .scr{overflow:hidden}
-.ph.land.on-start .scr,.ph.land.on-you .scr,.ph.land.on-album .scr{left:0;width:auto;border-radius:0}
-.ph.land .st-in{left:25%;right:25%;bottom:var(--ts-space-6)}
 /* Choose: the welcome, the quick icons, each question a section; Let's go and Skip in the pages' foot (guidance/present.css) */
 .gdpg-chs{overflow-y:auto;justify-content:flex-start}
 .chs{display:flex;flex-direction:column;gap:var(--ts-space-5);width:100%;padding:var(--ts-space-2) 0 var(--ts-space-4);text-align:left}

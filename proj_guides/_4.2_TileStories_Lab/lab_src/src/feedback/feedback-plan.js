@@ -10,10 +10,10 @@
    - the standard questionnaires' scores: SUS (Brooke 1996, 0-100) and UEQ-S (Schrepp et al. 2017, pragmatic, hedonic, overall, -3..3);
    - the visitor's one row (fbSheetRow) and its CSV (fbCsv): what the Apps Script writes for the thesis, one row a visitor.
    Unity PROPOSED: FeedbackMessageRule, MetricsEventRule, ExperimentRule, QuestionnaireScoreRule, StudySheetRow (plain C#, EditMode-tested). */
-var FB_RULES={schema:1,app:"Lab 0.98",stars:5,id_len:10};
+var FB_RULES={schema:1,stars:5,id_len:10};
 /* the event's fields, in order: everything else is dropped */
-var FB_EVENT_FIELDS=["v","id","session","t","ev","feature","what","ms","aud","look","len","lang","variant","study","app"];
-var FB_EVENT_KINDS=["consent","open","complete","time","error","answer"];
+var FB_EVENT_FIELDS=["v","id","session","t","ev","feature","what","ms","n","aud","look","len","lang","adapt","cond","variant","study","app","build"];
+/* the evs are the declared event list v1's (services/study-plan.js STUDY_EVENTS, round L2e): a pair it does not declare is dropped */
 /* the standard instruments' words: fixed (a study compares to the published norms, so an author never edits them). The Portuguese is a
    draft until the validated versions are put in (SUS-PT, Martins et al. 2015; the UEQ's official Portuguese): the Unity backlog */
 var FB_SUS=[T("I think that I would like to use this app frequently.","Acho que gostaria de usar esta app com frequência."),
@@ -34,11 +34,11 @@ var FB_UEQS=[[T("obstructive","obstrutiva"),T("supportive","condutora")],[T("com
 function fbMessageText(m){var add=m.kind==="addition",where=[m.place,m.block,m.field].filter(Boolean).join(" › ");
   var lines=[(add?"Add something":"Suggest a correction")+" · "+(where||"the app"),"",
     "Where: "+(where||"(not given)"),add?null:"Now: "+(m.now?"“"+m.now+"”":"(empty)"),(add?"To add: ":"Proposed: ")+"“"+(m.proposed||"")+"”",
-    m.source?"Source: "+m.source:null,"Language: "+(m.lang||"")+" · App: "+(m.app||FB_RULES.app),m.at?"Sent: "+m.at:null,"","Apply it by hand in the POI Editor: "+(where||"the app")+"."];
+    m.source?"Source: "+m.source:null,"Language: "+(m.lang||"")+" · App: "+(m.app||studyVersion()),m.at?"Sent: "+m.at:null,"","Apply it by hand in the POI Editor: "+(where||"the app")+"."];
   return{subject:"TileStories · "+(add?"an addition":"a correction")+" · "+(m.place||"the app"),body:lines.filter(function(x){return x!==null}).join("\n")}}
 
 /* one event, cleaned to the schema. base: the visit's {id, session, aud, look, len, lang, variant, study}; e: {ev, feature, what, ms} */
-function fbEvent(base,e){var out={};if(FB_EVENT_KINDS.indexOf(e&&e.ev)<0)return null;var src=Object.assign({v:FB_RULES.schema,app:FB_RULES.app},base||{},e||{});
+function fbEvent(base,e){var out={};if(!e||!studyEventOk(e.feature,e.ev))return null;var src=Object.assign({v:FB_RULES.schema,app:APP_VERSION.version,build:APP_VERSION.build},base||{},e||{});
   FB_EVENT_FIELDS.forEach(function(k){if(src[k]!==undefined&&src[k]!==null&&src[k]!=="")out[k]=src[k]});if(out.what!=null)out.what=String(out.what).slice(0,40);
   if(out.variant)out.variant=Object.assign({},out.variant);if(out.ms!=null)out.ms=Math.max(0,Math.round(+out.ms||0));return out}
 

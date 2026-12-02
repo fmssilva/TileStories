@@ -27,3 +27,5 @@ rowDemos({"LAB.camLight":{wall:true,wait:0,act:function(){camLightPaint()},ring:
   "D.app.brightLight.threshold":{wall:true,wait:0,act:function(){LAB.camLight=0.95;camLightPaint()},ring:"#ph"}});
 /* the rows change what happens (the state past the threshold), not a drawing at the camera's usual light: behaviour for the self-test */
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.brightLight\\.|"));
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("bright.light",{cls:"notice",priority:5,pace:"state",silent:true,name:"Bright light (a silent state: the look changes, nothing is said)",node:"1.2.1",unity:"BrightLightRule"});

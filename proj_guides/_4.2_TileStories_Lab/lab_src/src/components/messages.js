@@ -34,15 +34,18 @@ componentDef("message",{name:"Toast and banner",family:"messages",cls:"ts-messag
     kitRow("Banners: one action, two (F16)",compHtml("message",{form:"banner",icon:"cloud",text:L(KIT_MSG.offline),actions:[L(KIT_MSG.retry)]})+compHtml("message",{form:"banner",text:L(KIT_MSG.paused),actions:[L(KIT_MSG.again),L(KIT_MSG.cont)]}),"col")}});
 on("kit.button",function(arg){if(arg==="toast"){ui.kit.toast=!ui.kit.toast;return["message"]}});
 /* the app-state notices' docks (round M2, the developer's review of 2026-12-01: they looked like place labels): one per screen edge, under
-   the search (top) or over the bar (bottom), the notices stacked in SYS_ORDER; a host only hands its notice in (by its owner), never draws
-   its own place. Unity (PROPOSED): SystemNoticeDock, a column at the top and one at the foot of the screen layer, each notice a ToastView
-   with the system class */
-var SYS_ORDER=["net","net-say","main","pack"];
-// Put one owner's notice in a dock (html "" takes it out); cls: the host's own hook on its item; returns the item
+   the search (top) or over the bar (bottom); a host only hands its notice in (by its id in the one unprompted manager, services/unprompted.js),
+   never draws its own place. The manager orders the dock (its class, then its priority: unpromptedDockOrder) and knows what shows: a
+   system notice (a compact one a mark, never holding the offers back), or an offer the dock carries (the pack offer) in the one slot.
+   Unity (PROPOSED): SystemNoticeDock, a column at the top and one at the foot of the screen layer, each notice a ToastView with the
+   system class, fed by UnpromptedRegistry */
+// Put one record's notice in a dock (html "" takes it out); cls: the host's own hook on its item; returns the item
 function sysNotice(owner,where,html,cls){ph.querySelectorAll('.ts-sysdock > [data-sysown="'+owner+'"]').forEach(function(x){x.remove()});var w=null;
   if(html){var d=ph.querySelector(".ts-sysdock--"+where);if(!d){d=document.createElement("div");d.className="ts-sysdock ts-sysdock--"+where;ph.appendChild(d)}
-    w=document.createElement("div");w.dataset.sysown=owner;w.className="ts-sysdock__item"+(cls?" "+cls:"");w.innerHTML=html;var i=SYS_ORDER.indexOf(owner);
-    d.insertBefore(w,[].filter.call(d.children,function(c){return SYS_ORDER.indexOf(c.dataset.sysown)>i})[0]||null)}
+    w=document.createElement("div");w.dataset.sysown=owner;w.className="ts-sysdock__item"+(cls?" "+cls:"");w.innerHTML=html;
+    d.insertBefore(w,[].filter.call(d.children,function(c){return unpromptedDockOrder(c.dataset.sysown,owner)>0})[0]||null)}
+  var rec=UNPROMPTED[owner];if(!rec)throw new Error("No unprompted record "+owner+" (unpromptedDef)");
+  if(unpromptedSystem(rec))unpromptedNotice(owner,!!html,/ts-message--compact/.test(html||""));else if(!!html!==(ui.unp.showing===owner))unpromptedAfter(owner,html?"shown":"ended");
   ph.querySelectorAll(".ts-sysdock").forEach(function(d){if(!d.children.length)d.remove()});return w}
 
 /* ----- Badge and tag ----- */

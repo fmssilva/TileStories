@@ -197,3 +197,5 @@ on("voice.lines",function(V){V.auds(function(a){var who=" ("+(AUDN[a]||a)+")";[[
 /* ----- the Editor: each map row's ▶ shows its layer on the wall (Library › 5.2's looks, 3.1's uses, Georeference) ----- */
 rowDemos(function(key){var w=/^D\.wall\.onWall\.(\d+)/.exec(key),use=w?(D.wall.onWall||[])[+w[1]]:null,lay=use&&/^ml_/.test(use.look)?use.look.slice(3):"";
   if(lay||/^D\.effects\.looks\.\d+\./.test(key)&&/ml_/.test(JSON.stringify(getPath(key.split(".").slice(0,4).join("."))||""))||/^tx:ml_/.test(key)||/^D\.wall\.geo\./.test(key))return{wall:true,wait:0,act:function(){if(lay){ui.city.layers={streets:false,shore:false,spots:false};ui.city.layers[lay]=true}else ui.city.layers={streets:true,shore:true,spots:true};mlOpen("editor")},ring:".ml-bar"}});
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("geo.today",{cls:"offer",priority:10,pace:"state",name:"Show me today! and Go see it at a route's end",node:"6.6",unity:"GeoTodayRule"});

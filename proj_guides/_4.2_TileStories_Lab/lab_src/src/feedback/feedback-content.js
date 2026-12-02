@@ -52,14 +52,14 @@ function fbFormDraw(){var f=ui.fbx.form,el=ph.querySelector(".fb-form");if(!f){i
   var body=chips+(!add&&cur?'<p class="fb-now"><small class="'+compCls("type",["eyebrow"])+'">'+TXH("fb_form_now")+'</small><q>'+esc(cur.now)+'</q></p>':"")+
     '<label class="fb-lab"><small class="'+compCls("type",["eyebrow"])+'">'+TXH(add?"fb_form_add":"fb_form_new")+'</small><div class="fb-text fb-text--area" contenteditable="true" role="textbox" aria-multiline="true" data-visitor data-fbtext="text">'+esc(f.text)+'</div></label>'+
     '<label class="fb-lab"><small class="'+compCls("type",["eyebrow"])+'">'+TXH("fb_form_src")+'</small><input class="fb-text" data-visitor data-fbtext="src" value="'+esc(f.src)+'"></label>'+
-    '<small class="fb-meta '+compCls("type",["caption"])+'">'+esc(fmt(TXT("fb_form_meta"),langName(),FB_RULES.app))+'</small>'+
+    '<small class="fb-meta '+compCls("type",["caption"])+'">'+esc(fmt(TXT("fb_form_meta"),langName(),studyVersion()))+'</small>'+
     '<div class="fb-acts">'+compHtml("button",{label:TXT("fb_send"),icon:"send",kind:"main",size:"s",attrs:' data-fbform="send"'})+compHtml("button",{label:TXT("fb_cancel"),kind:"soft",size:"s",attrs:' data-fbform="cancel"'})+'</div>'+
     (ui.fbx.sent?'<p class="fb-status '+compCls("type",["caption"])+'" role="status">'+TXH("fb_thanks")+'</p>':"");
   if(el)el.remove();var w=document.createElement("div");w.innerHTML=compHtml("panel",{kind:"solid",hook:"fb-form",attrs:' role="dialog" aria-label="'+TXH(add?"fb_add":"fb_correct")+'"',eyebrow:TXT(add?"fb_add":"fb_correct"),
     title:[W.place,W.block].filter(Boolean).join(" › "),html:body});ph.appendChild(w.firstChild)}
 /* Send: the readable message in the outbox (Unity: Web3Forms), the thanks, the form closes */
 function fbFormSend(){var f=ui.fbx.form;if(!f||!String(f.text).trim())return null;var W=fbWhere(),cur=f.fields.filter(function(x){return x.key===f.field})[0],
-    m={kind:f.kind,place:W.place,block:W.block,field:W.field,now:cur?cur.now:"",proposed:String(f.text).trim(),source:String(f.src||"").trim(),lang:langNow().lang,app:FB_RULES.app,at:new Date().toISOString()},
+    m={kind:f.kind,place:W.place,block:W.block,field:W.field,now:cur?cur.now:"",proposed:String(f.text).trim(),source:String(f.src||"").trim(),lang:langNow().lang,app:studyVersion(),at:new Date().toISOString()},
     msg=fbMessageText(m),r=fbSend("message",fbCfg().endpoint,{subject:msg.subject,body:msg.body,fields:m});ui.fbx.sent=r;fbFormDraw();feedback("done");emit("fb.message",r);
   setTimeout(function(){if(ui.fbx.sent===r)fbFormClose()},themeMs("--ts-duration-slower")*3||2400);return r}
 ph.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.fbtext||!ui.fbx.form)return;ui.fbx.form[t.dataset.fbtext]=t.isContentEditable?t.textContent:t.value},true);

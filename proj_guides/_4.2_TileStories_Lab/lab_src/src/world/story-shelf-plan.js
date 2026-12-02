@@ -9,7 +9,7 @@
      route (Fun one, Quick none), each said on a link and paid off at the very next stop, the callback at the end (the first teaser's story),
      and once a tour a cameo (the first stop with a story's cameo).
    - The ambient story offer (P7): a story is offered when its first place is held in view; never one heard or already offered; at most one
-     unprompted story offer every 4 minutes (on top of the one pace, OFFER_PACE, which the caller asks first).
+     unprompted story offer every 4 minutes (on top of the one pace, the one unprompted manager's offer pace (services/unprompted-plan.js), which the caller asks first).
    Unity PROPOSED: StoryMemory (the visit's, plain C#), StoryShelfRule, RouteSpineRule, StoryOfferRule, StoryEndRule (EditMode-tested). */
 
 /* the rules (code, not settings): the teasers a route (Fun one, Expert two, Quick none), the minutes between two unprompted story offers,

@@ -1,14 +1,16 @@
 /* The device the app is seen on (the World Lab's four, W's js/12_device.js): a phone or a tablet, portrait or landscape. ui.device
    is the device now (Unity: Screen.width / height and Screen.orientation at run time; a Device Simulator profile in the Editor).
    Every size is the device's logical size in px; the Lab's frame is scaled to fit the window (deviceFrame), never resized, so a
-   layout is judged at the device's own size. Landscape draws the card as a full-height side sheet over the camera (.ph.land,
-   card/card-base.css), a layout not designed yet; the tablet's portrait is the phone's layout, wider (not designed yet either).
+   layout is judged at the device's own size. Its format (core/theme.js formatOf: phone or tablet, portrait or landscape) puts the
+   root's ts-fmt-* classes and tokens on, and screen/formats.css lays the shell out for each (round L2e). Each device names its safe
+   area (safe: the insets the system keeps, px; Unity: Screen.safeArea through SafeAreaHelper), written on the phone as --ts-safe-*:
+   the top's status bar and notch, a landscape phone's cut-out side; bottom 0 (an Android window ends above the navigation bar).
    The device buttons (W's): a click picks the phone or the tablet, a second click on the same one turns it. */
 var DEVICES={
-  phone_p:{label:"Phone",w:390,h:844,kind:"phone"},
-  phone_l:{label:"Phone, landscape",w:844,h:390,kind:"phone"},
-  tablet_p:{label:"Tablet",w:820,h:1180,kind:"tablet"},
-  tablet_l:{label:"Tablet, landscape",w:1180,h:820,kind:"tablet"}};
+  phone_p:{label:"Phone",w:390,h:844,kind:"phone",safe:{top:47,right:0,bottom:0,left:0}},
+  phone_l:{label:"Phone, landscape",w:844,h:390,kind:"phone",safe:{top:0,right:0,bottom:0,left:47}},
+  tablet_p:{label:"Tablet",w:820,h:1180,kind:"tablet",safe:{top:24,right:0,bottom:0,left:0}},
+  tablet_l:{label:"Tablet, landscape",w:1180,h:820,kind:"tablet",safe:{top:24,right:0,bottom:0,left:0}}};
 ui.device="phone_p";
 function dev(){return DEVICES[ui.device]}
 function devW(){return dev().w}
@@ -20,7 +22,7 @@ function deviceTo(id){if(!DEVICES[id])throw new Error("No device "+id);if(id===u
 function deviceFrame(){var d=dev(),grid=document.querySelector(".grid"),wide=ui.device!=="phone_p";
   /* a new device takes its size at once (no transition: what is drawn next measures the new screen) */
   if(ph.style.width!==d.w+"px"||ph.style.height!==d.h+"px"){ph.style.transition="none";ph.style.width=d.w+"px";ph.style.height=d.h+"px";void ph.offsetWidth;ph.style.transition=""}
-  ph.classList.toggle("land",devLand());ph.classList.toggle("tablet",d.kind==="tablet");
+  ["top","right","bottom","left"].forEach(function(k){ph.style.setProperty("--ts-safe-"+k,d.safe[k]+"px")});
   /* (Lab only) the big screen's page (#display, phone/shared-play.js) has no Editor beside it: its device takes the page's whole width */
   var gw=grid?grid.getBoundingClientRect().width:1380,k=Math.min(1,(window.innerHeight-48)/d.h,wide?Math.max(390,gw*(LAB.display?1:.62)-(LAB.display?30:0))/d.w:1);
   /* Lab only (call 153 b): in the phone's column (phone/lab-column.js) the phone portrait takes the column's width, as far as it goes

@@ -575,3 +575,25 @@ role colour (`components/messages.js` `sysNotice`, form `system`; the order `SYS
 | The guide's offers (the welcome's doors, the ambient offer, Play, a story here, a route's offer) | content · Azu's toast (the Stop toast's Message) | `world/wall-welcome.js`, `world/route-ambient.js`, `world/wall-quest.js`, `world/story-show.js` | the guide's toast by the mascot (Guide, M5) |
 | Downloads' state in Settings | chrome · a Settings row | `phone/settings.js`, `services/packs.js` | Settings view (AppShell, M2) |
 | New visitor in Settings (Help and about's end) | chrome · a Settings row, then one confirm in place (Start again · Cancel), then a done line | `services/slices.js` | Settings view (AppShell, M2a: New visitor / Forget over SaveSliceRegistry) |
+
+## 9 · The four formats (round L2e)
+
+One layout rule set on tokens: the screen's size picks the format (`core/theme.js` `formatOf`: a shortest side of 600 or more is a tablet;
+wider than tall is landscape); the root carries `ts-fmt-phone-p | phone-l | tablet-p | tablet-l` (and `ts-fmt-land`, `ts-fmt-wide`);
+`screen/formats.css` lays the shell out on the format's tokens (`--ts-fmt-column`, `-side-sheet`, `-bar-max`, `-col`, `-search`) and the
+device's safe area (`--ts-safe-*`). Unity: `FormatRule` sets the same classes on the root (USS has no media query), `SafeAreaHelper` pads.
+
+| Screen | Phone portrait | Phone landscape | Tablet portrait | Tablet landscape |
+|---|---|---|---|---|
+| Start | base | designed: the words in the reading column | designed: the reading column | designed: the reading column |
+| The first pages, Who's exploring | base | designed: split, the picture then the words | designed: the reading column | designed: split |
+| The camera ask and its refusal | base | designed (the pages' split) | designed | designed |
+| The consent, the guardian, the assent | base | designed: centred, scrolls | designed: centred at the search's width | designed |
+| The wall: search, notices, mini-map, zoom | base | designed: the search compact at the leading edge, the dock under it | designed: the search and the dock at 480 | designed |
+| The action bar and the ✦ | base | designed: a rail on the trailing edge, the ✦ in its middle | designed: centred at 560 | designed: centred at 560 |
+| The card | base: a bottom sheet | designed: the side sheet (360) | designed: a centred sheet in the column (640) | designed: the side sheet (440) |
+| Explore | base | designed: sections in 2 columns | designed: 2 columns | designed: 3 columns |
+| You | base | designed: 2 columns | designed: 2 columns | designed: 3 columns |
+| Settings, Help and about | base | designed: a centred sheet (560) | designed: a centred sheet at the controls' width (560), one column | designed: the same |
+| The notices dock | base | designed: under the search, its width | designed | designed |
+| The Mini player | base | designed: the leading corner (the rail is the trailing edge) | designed: centred at the search's width | designed |

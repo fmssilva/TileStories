@@ -37,7 +37,7 @@ function wmVisitor(){return(D.wall.moments||[]).filter(function(m){return(m.visi
 function wmStart(m,o){o=o||{};if(!m||!worldOn())return false;if(m.kind==="journey")return jnStart(m,o);var plan=wmPlan(m),sc=wmScene(m);
   // round P10.9: a visitor's start that must ask the way first (world/show-watch.js): offered with the choice's line, never paced
   if(o.ask){if(G.scene)sceneEnd("aborted");return sceneOffer(sc,null,{plan:plan,why:o.why,line:TXT("sw_ask")})}
-  if(o.offer){if(!sceneOffer(sc,o.st,{plan:plan,then:o.then,why:o.why}))return false;sgPaced("show","shown");if(typeof gdLog==="function")gdLog("event","a moment offered · "+sc.name+" · "+(o.why||""));return true}
+  if(o.offer){if(!sceneOffer(sc,o.st,{plan:plan,then:o.then,why:o.why}))return false;unpromptedAfter("show.finale","shown");if(typeof gdLog==="function")gdLog("event","a moment offered · "+sc.name+" · "+(o.why||""));return true}
   sceneShow(sc,plan,{then:o.then,why:o.why||"the visitor's start"});if(typeof gdLog==="function")gdLog("event","a moment · "+sc.name+" · "+(o.why||""));return true}
 function wmNow(){var s=G.scene;return s&&s.sc.kind?s:null}
 
@@ -54,9 +54,9 @@ on("scene.frame",function(s,t){if(!s.sc.kind||s.phase!=="play")return;var p=s.pl
   // Calm and Reduce Motion: each still's uses in their still frames for its stretch, their sounds with them
   var St=momentStillAt(p,Math.min(t,p.len_s-0.001));if(!St)return;var cur=p.stills[St.i];if(s.still!==cur.key){s.still=cur.key;s.fired.push({use:"still:"+cur.key,t:Math.round(t*10)/10});
     cur.uses.forEach(function(id){lifeFire(id,"the moment’s still “"+cur.key+"”",{len:Math.max(0.5,cur.t1-t),still:true})})}});
-on("scene.end",function(s,why){if(s.sc.kind){if(s.sc.kind==="show")LIFE.show=null;if(s.choice==="show"&&why!=="aborted")sgPaced(s.sc.kind==="show"?"show":"scene","played");worldKick();return}
+on("scene.end",function(s,why){if(s.sc.kind){if(s.sc.kind==="show")LIFE.show=null;if(s.choice==="show"&&why!=="aborted")unpromptedAfter("show.finale","played",s.sc.kind==="show"?"show":"scene");worldKick();return}
   // the earthquake (a scene) played: the 10 minutes before a show may be offered start now
-  if(s.choice==="show"&&why!=="aborted")sgPaced("scene","played")});
+  if(s.choice==="show"&&why!=="aborted")unpromptedAfter("show.finale","played","scene")});
 
 /* ----- the drawing (on the wall's canvas, under the places): the stills' warm light, Dusk's grade and glows ----- */
 /* the box round some uses (their boxes, else a box round their places) */
@@ -81,7 +81,7 @@ on("world.drawUnder",function(e,now){var s=wmNow();if(!s||s.phase==="offer")retu
    played there (the rally's One finale, the timeline sort: they hold the end first) is the finale instead */
 on("route.finale",function(R){if(R.showAsked||R.rlFinale||R.srtDone||!G.on)return;var m=wmFinale();if(!m)return;
   // round P10.9 (call 174 b): Quick's finale too, in its 45 s form (Normal 75 s, Deep 90 s)
-  R.showAsked=true;var pc=sgPace("show");if(!pc.ok){R.showWhy="the pace: "+pc.why;return}
+  R.showAsked=true;var pc=unpromptedMayNow("show.finale");if(!pc.ok){R.showWhy="the pace: "+pc.why;return}
   return wmStart(m,{offer:true,st:D.tour.guideSteps[G.i]||null,why:"the route's finale",then:function(){if(ui.route===R&&!rtAfterStop(R))rtTourEnd()}})?true:undefined});
 /* a finale offered or playing goes with its route: the route ended any other way (End, a new route, the scene's clean-up) ends it */
 on("route.ended",function(){var s=wmNow();if(s&&s.then)sceneEnd("aborted")});
@@ -166,3 +166,5 @@ sectionDef("explore","moments",{name:"Moments",line:"each moment a visitor may s
   if(!rows.length)return h;return h+'<section class="xp-sec" data-xpsec="moments"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("explore_moments")+'</b>'+compHtml("list",{rows:rows})+'</section>'}});
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-xpmoment]");if(!t)return;e.stopPropagation();e.preventDefault();feedback("tap");findReset();var m=momentById(t.dataset.xpmoment);
   if(G.on)stopTour();goScreen("main",{stop:"closed"});renderPhone(false);if(m)wmStart(m,{why:"Explore"})},true);
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("show.finale",{cls:"offer",kind:"show",priority:35,pace:"offer",el:".ws-chips",name:"The show as a tour's finale",node:"6.3",unity:"ShowOfferRule"});

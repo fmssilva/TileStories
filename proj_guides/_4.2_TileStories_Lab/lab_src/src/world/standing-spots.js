@@ -114,3 +114,6 @@ function ssDemo(id,close){if(G.on)stopTour();if(LAB.wall!=="lisbon")setWall("lis
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.spots\\.|D\\.wall\\.tooCloseM$|"));
 rowDemos(function(key){var m=/^D\.wall\.spots\.(\d+)\./.exec(key);if(m)return{wall:true,wait:300,act:function(){var s=ssList()[+m[1]];ssDemo(s&&s.id)},ring:".ss-pill"};
   if(key==="D.wall.tooCloseM")return{wall:true,wait:300,act:function(){ssDemo(null,true)},ring:".ss-pill"}});
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("spot.back",{cls:"safety",priority:50,pace:"state",name:"A step back (too close to the wall)",node:"3.1.3",unity:"StandingSpotRule"});
+unpromptedDef("spot.stand",{cls:"notice",priority:10,pace:"own",name:"Stand by the bench (once a spot a visit)",node:"3.1.3",unity:"StandingSpotRule"});

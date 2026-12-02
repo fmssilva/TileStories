@@ -9,12 +9,16 @@
    - Settings › Downloads (the visitor's): the visit pack's size and state (Download, Waiting for Wi-Fi, Downloading, On your phone, Remove),
      shown while App › 1.3 › Settings and You › Downloads in Settings is Yes; Sound and motion › Sound of the place (P.vis.ambience: the
      sound walk's beds, world/sound-walk.js, silent when Off).
-   State: D.app.packs (the author's), P.packs (the visitor's: full none / waiting / loading / done, offered), the network from
+   - Round L2e: storage full (the phone's free space under the pack's size: Not enough space, with Try again) and resume (a download the
+     network cut pauses at its share and goes on from there, never from 0; Unity: Addressables' download with its cached bundles, or a
+     UnityWebRequest with a Range header).
+   State: D.app.packs (the author's), P.packs (the visitor's: full none / waiting / loading / paused / storage / done, got: the share
+     downloaded, offered), LAB.phone.freeMB (the Lab's stand-in for the free space; null: plenty), the network from
    services/network.js. Unity PROPOSED: Addressables' groups by tier (Essential local, Full remote downloaded with
    Addressables.DownloadDependenciesAsync, Showcase remote streamed), PackBudgetRule and WifiRule (plain C#), DownloadsView in Settings. */
 COMP["pol:packs"]=["Policy","Packs and downloads"];COMP["ml:offer"]=["Packs","Offered before the visit"];
 D.app.packs={essential:60,full:250,wifi:"wifi",stream:"wifi",offer:"wifi"};
-P.packs={full:"none",offered:false};
+P.packs={full:"none",got:0,offered:false};LAB.phone.freeMB=null;
 /* the Lab's download: a stand-in that takes a moment on a live network (Unity: Addressables' progress) */
 var PACK_LAB_MS=1200;
 // The visit pack's size (the Full tier's records) and Essential's
@@ -22,20 +26,26 @@ function packSize(t){var p=mediaPacks()[t];return p?p.size:0}
 // May the visit pack download now? (the Wi-Fi rule: on Wi-Fi only, or any live network)
 function packMayLoad(){return D.app.packs.wifi==="any"?netLive():netWifi()}
 // Ask for the visit pack: downloads now, or waits for the network the rule asks for
-function packLoad(){if(P.packs.full==="done"||P.packs.full==="loading")return P.packs.full;if(!packMayLoad()){P.packs.full="waiting";packPaint();return"waiting"}
-  P.packs.full="loading";packPaint();clearTimeout(ui.packT);ui.packT=setTimeout(function(){if(P.packs.full!=="loading")return;P.packs.full=packMayLoad()?"done":"waiting";packPaint();emit("pack.done",P.packs.full)},PACK_LAB_MS);return"loading"}
-function packRemove(){P.packs.full="none";packPaint()}
+function packLoad(){if(P.packs.full==="done"||P.packs.full==="loading")return P.packs.full;
+  if(LAB.phone.freeMB!=null&&LAB.phone.freeMB*1024*1024<packSize("full")*(1-(+P.packs.got||0))){P.packs.full="storage";packPaint();return"storage"}
+  if(!packMayLoad()){P.packs.full=P.packs.got>0?"paused":"waiting";packPaint();return P.packs.full}
+  P.packs.full="loading";packPaint();packStep();return"loading"}
+/* the Lab's download: a stand-in in ten steps (Unity: Addressables' progress); the network lost pauses it at its share */
+function packStep(){clearTimeout(ui.packT);ui.packT=setTimeout(function(){if(P.packs.full!=="loading")return;if(!packMayLoad()){P.packs.full="paused";packPaint();return}
+  P.packs.got=Math.min(1,Math.round(((+P.packs.got||0)+0.1)*10)/10);if(P.packs.got>=1){P.packs.full="done";packPaint();emit("pack.done","done");return}packPaint();packStep()},PACK_LAB_MS/10)}
+function packRemove(){P.packs.full="none";P.packs.got=0;packPaint()}
 /* a waiting download starts when the network allows it */
-on("net.changed",function(){if(P.packs.full==="waiting"&&packMayLoad())packLoad();else if(P.packs.full==="loading"&&!packMayLoad()){P.packs.full="waiting";packPaint()}});
+on("net.changed",function(){if((P.packs.full==="waiting"||P.packs.full==="paused")&&packMayLoad())packLoad();else if(P.packs.full==="loading"&&!packMayLoad()){P.packs.full="paused";packPaint()}});
 // Over budget: [tier, size, budget] for each tier past its budget (5.5's meter warns)
 function packOver(){var out=[];[["essential",D.app.packs.essential],["full",D.app.packs.full]].forEach(function(x){var s=packSize(x[0]),b=+x[1]*1024*1024;if(b&&s>b)out.push([x[0],s,b])});return out}
 // The visit pack's state in the visitor's words
-function packState(){return TXT({none:"pack_get",waiting:"pack_waiting",loading:"pack_loading",done:"pack_done"}[P.packs.full]||"pack_get")}
+function packState(){var st=P.packs.full,pc=fmtNum(Math.round((+P.packs.got||0)*100));if(st==="paused")return fmt(TXT("pack_paused"),pc);
+  if(st==="storage")return fmt(TXT("pack_storage"),mediaMB(packSize("full")*(1-(+P.packs.got||0))),fmtNum(LAB.phone.freeMB||0)+" MB");return TXT({none:"pack_get",waiting:"pack_waiting",loading:"pack_loading",done:"pack_done"}[st]||"pack_get")}
 
 /* ----- the offer: once, after the consent, on the network the rule allows; a banner, never a second modal ----- */
 function packOfferDue(){return D.app.packs.offer!=="never"&&!P.packs.offered&&P.packs.full==="none"&&netWifi()&&!ui.fbx.consent}
-function packOfferShow(){if(!packOfferDue())return false;P.packs.offered=true;ui.packOffer=true;packOfferPaint();return true}
-function packOfferPaint(){sysNotice("pack","top",ui.packOffer?compHtml("message",{form:"system",tone:"info",icon:"cloud",stack:true,text:TXT("pack_offer_title"),sub:fmt(TXT("pack_offer_line"),mediaMB(packSize("full"))),
+function packOfferShow(){if(!packOfferDue()||!unpromptedMayNow("pack.offer").ok)return false;P.packs.offered=true;ui.packOffer=true;packOfferPaint();return true}
+function packOfferPaint(){sysNotice("pack.offer","top",ui.packOffer?compHtml("message",{form:"system",tone:"info",icon:"cloud",stack:true,text:TXT("pack_offer_title"),sub:fmt(TXT("pack_offer_line"),mediaMB(packSize("full"))),
     actions:[{label:TXT("pack_offer_yes"),attrs:' data-pk="load"'},{label:TXT("pack_offer_no"),attrs:' data-pk="later"'}]}):"","pk-offer ts-sysdock__item--wide")}
 on("fb.consent",function(){setTimeout(packOfferShow,0)});
 on("start.done",function(){if(!fbMetricsOn())setTimeout(packOfferShow,0)});
@@ -46,6 +56,7 @@ function packPaint(){var r=ph.querySelector(".vdown");if(r)r.outerHTML=packRowHt
 
 /* ----- Settings › Downloads (its own area, before Help and about) and Sound and motion › Sound of the place ----- */
 function packRowHtml(){var st=P.packs.full,act=st==="done"?{label:TXT("pack_remove"),kind:"soft",attrs:' data-pk="remove"'}:st==="none"?{label:TXT("pack_get_btn"),kind:"tonal",attrs:' data-pk="get"'}:null;
+  if(st==="storage")act={label:TXT("pack_retry"),kind:"tonal",attrs:' data-pk="get"'};
   return'<div class="vgrp vdown" data-pkstate="'+st+'"><span><b>'+TXH("pack_visit")+' · '+esc(mediaMB(packSize("full")))+'</b><small>'+esc(packState())+'</small></span>'+(act?compHtml("button",Object.assign({size:"s"},act)):"")+'</div>'}
 sectionDef("settings","downloads",{name:"Downloads",line:"the visit pack's size and state",on:"D.app.settings.downloads",at:["Downloads in Settings","D.app.settings.downloads","1.3.3","n:setyou"],
   draw:function(){return'<section class="vsec" data-varea="downloads">'+settingsArea("cloud","settings_a_downloads","vdownloads")+packRowHtml()+'<small class="vsub">'+TXH("pack_line")+'</small></section>'}});
@@ -72,3 +83,5 @@ rowDemos(function(key){
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.packs\\.(essential|full|wifi|stream|offer)$|"));
 /* without a network (services/offline.js, round L2c): the visit pack's download follows the Wi-Fi rule */
 offlineFormDef("pack",{name:"The visit pack's download (Full)",owner:"services/packs.js",screens:["settings","start"],forms:{offline:"Waits for Wi-Fi",slow:"Waits for Wi-Fi",mobile:"Follows the Wi-Fi rule (1.5 › Packs and downloads)"}});
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("pack.offer",{cls:"offer",priority:30,pace:"once",once:true,el:".pk-offer",name:"Take the visit with you? (once, after the consent, on Wi-Fi)",node:"5.5",unity:"PackOfferView"});

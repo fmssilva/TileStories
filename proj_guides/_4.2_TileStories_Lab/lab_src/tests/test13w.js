@@ -48,9 +48,13 @@ load('world/suggest-plan.js', s => {
   s = mut('prior', s, 'prior:0.1,', 'prior:0,', 'the rank\'s prior dropped');
   s = mut('mmr', s, 'm:0.6,lambda:0.7,', 'm:0.6,lambda:1,', 'MMR off (lambda 1)');
   s = mut('memory', s, 'var M=ctx.learn===false?', 'var M=true?', 'the visit\'s memory ignored');
+  s = mut('silence', s, 'if(pick==null)return{set:false,outcome:"ignored"}', 'if(pick==null)pick=(ask.answers[0]||[])[0]', 'silence taken as a yes');
+  return s;
+});
+/* the offer pace is the one unprompted manager's (round L2e: services/unprompted-plan.js) */
+load('services/unprompted-plan.js', s => {
   s = mut('order', s, 'order:["ask","ambient","look"]', 'order:["ambient","ask","look"]', 'the ambient offer before the ask');
   s = mut('asks', s, 'if(kind==="ask"&&(+st.asks||0)>=P.asks_max)', 'if(false)', 'the asks never capped');
-  s = mut('silence', s, 'if(pick==null)return{set:false,outcome:"ignored"}', 'if(pick==null)pick=(ask.answers[0]||[])[0]', 'silence taken as a yes');
   s = mut('solemn', s, 'if(st.solemnEnd&&now-st.solemnEnd<P.solemn_min*60000)', 'if(false)', 'a Solemn scene not waited for');
   return s });
 load('world/game-plan.js', s => mut('medal', s, 'return p.need>0&&p.have>=p.need', 'return p.need>0&&p.have>=1', 'a medal\'s count ignored'));

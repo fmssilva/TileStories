@@ -231,7 +231,8 @@ on("ask.after",function(t,turn){if(!t)return;G.thread.push(turn?{who:"azu",text:
 on("say.before",function(text){if(G.askOpen&&G.answer&&text===G.answer)renderGuide(text)});
 on("startTour.before",function(){ui.dockH=D.guide.dockStart;G.thread=[];G.talk="idle";G.askOpen=false;G.answer="";G.micNote=""});
 /* ----- the talk button: a tap listens until the visitor stops; a long press is hold-to-talk; speaking, a tap interrupts and listens ----- */
-function earcon(up){if(!D.guide.earcons)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;o.type="sine";o.frequency.setValueAtTime(up?620:880,t);o.frequency.exponentialRampToValueAtTime(up?880:560,t+.12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.08,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.18)}catch(e){}}
+/* the talk button's earcons are cues (round L2e: App > 1.4, listen and listen_end); they play even with UI sounds Off: the mic's state must be heard */
+function earcon(up){if(!D.guide.earcons)return;var c=cueOf(up?"listen":"listen_end");if(c&&c.on!==false)playSound(c.snd,true,c.vol)}
 function micBlockedNote(){return TXT(window.top!==window?"dock_mic_framed":"dock_mic_none")}
 function listen(hold){var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(G.on&&!G.paused&&(G.utter||G.timer)){pauseTour();G.talk="interrupted";earcon(false);haptic()}
   if(!R){heard(null,"none");return}var rec;try{rec=new R()}catch(e){heard(null,"none");return}

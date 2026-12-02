@@ -2,7 +2,6 @@
    components (panel, chip row, progress, list, states, badge). Unity: UI/Screen/Gamification, the Settings view's area headings. */
 .you{min-height:100%;box-sizing:border-box;padding:calc(var(--ts-touch-target) + var(--ts-space-2)) var(--ts-space-4) var(--ts-space-6);background:var(--ts-bg);color:var(--ts-ink)}
 .ph.on-you,.ph.on-you .scr,.ph.on-album,.ph.on-album .scr{background:var(--ts-bg)}
-.ph.land .you{padding-top:var(--ts-space-5)}
 .you-head{margin-bottom:var(--ts-space-5)}
 .you-head .ts-panel__in,.you-head > .ts-panel{display:flex;flex-direction:column;gap:var(--ts-space-3)}
 .you-top{display:flex;align-items:center;gap:var(--ts-space-3)}

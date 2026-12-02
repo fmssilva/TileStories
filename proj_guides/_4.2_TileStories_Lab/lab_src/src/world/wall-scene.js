@@ -150,7 +150,8 @@ function wsSndSilent(){return P.guide.mute?"the tour is muted":P.vis.sounds===fa
 function wsSndPan(s,from){if(from==="wall")return 0;var p=placeById(s.sc.place);if(!p)return 0;var q=(p.world.parts||[]).filter(function(x){return x.key===from||x.role===from})[0],at=q?q.at:p.pos,P=worldToScreen(at.x,at.y),W=ph.offsetWidth;
   return Math.max(-1,Math.min(1,(P.x-W/2)/(W/2)*0.8))}
 /* the share it plays at now: ducked under Azu's words */
-function wsSndDuck(){return G.utter||G.scene&&G.scene.saying?Math.max(0,Math.min(100,+D.guide.musicDuck))/100:1}
+/* a scene's sounds under the voice: the mix's one ducking rule (phone/feedback.js mixGain) */
+function wsSndDuck(){return mixGain("scene")}
 function wsSndPlay(s,q){var why=wsSndSilent(),rec={key:q.key,clip:q.clip,t:Math.round(s.t*10)/10,vol:q.vol,played:false,why:why};s.snd.push(rec);if(why)return rec;
   var b=wsSndLoad(q.clip);if(!b){rec.why=b===false?"its file did not load ("+mediaSrc(q.clip)+")":"its file is still loading";return rec}
   try{if(actx.state==="suspended")actx.resume();var src=actx.createBufferSource(),pn=actx.createStereoPanner(),gn=actx.createGain();src.buffer=b;pn.pan.value=wsSndPan(s,q.from);gn.gain.value=q.vol*wsSndDuck();
@@ -364,3 +365,5 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.scenes\\.|"
 /* each row's demo: the tour on the wall at the 1755 step, the offer shown */
 function wsDemo(){var st=D.tour.guideSteps.filter(function(x){return x.onWall&&sowScene(x.onWall)})[0];if(st)wtDemoTour(st.id)}
 rowDemos(function(key){if(/^D\.wall\.scenes\./.test(key)||/^tx:ws_quake_/.test(key))return{wall:true,wait:0,act:wsDemo,ring:".wt-ball|.wtour"}});
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("scene.quake",{cls:"offer",priority:35,pace:"own",name:"A scene offered by its step: Show me, Just tell me (counts in the show's 10 minutes)",node:"6.3",unity:"SceneOfferRule"});

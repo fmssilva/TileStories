@@ -22,7 +22,8 @@ D.app.explore.sections=scopeFull("D.app.explore.sections",function(c){return(XP_
 /* Explore as actions (the action bar's items): the list, and the list at its tours */
 actionDef("explore",{name:"Open Explore",icon:"list",word:"explore_open",scopes:["app"],run:function(){goScreen("explore");renderPhone(false);return true}});
 actionDef("tours",{name:"Explore's tours",icon:"tour",word:"main_bar_tours",scopes:["app"],run:function(){goScreen("explore");renderPhone(false);return true}});
-function cameraOn(){return!LAB.noCamera&&!(LAB.noAR&&D.app.main.noAR==="explore")}
+/* the camera: the Lab's stand-in (LAB.noCamera), a phone without AR that opens Explore, or the camera refused at the first pages (round L2e) */
+function cameraOn(){return!LAB.noCamera&&!(LAB.noAR&&D.app.main.noAR==="explore")&&!(G.gd&&G.gd.camPerm==="denied")}
 /* a phone without AR (the developer's idea, 2026-12-01: the no-network design serves phones without AR support too, an accessibility
    path): the wall is its flat tiled copy, panned and zoomed by a finger, with every marker, card, tour and story (all on the phone, as
    offline); App › 1.3 › Main AR screen › A phone without AR: The flat wall (the default) or Explore (as with no camera). LAB.noAR is the

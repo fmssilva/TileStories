@@ -53,27 +53,28 @@ on("tour.ending",function(){if(askMay(askById("interests")))sgMem().due.interest
 on("route.started",function(){sgMem().routeN++});
 on("say.after",function(){if(LAB.soundOff&&askMay(askById("captions")))sgMem().due.captions=true});
 /* a route's stop has ended: before any choice, an ask due (the quiz from the second stop of the visit's first route) */
-on("route.ask",function(R,nx){var Sm=sgMem();if(R.state.done.length>=2&&Sm.routeN<=1&&askMay(askById("quiz")))Sm.due.quiz=true;var a=asksDue()[0];if(!a||!sgPace("ask").ok)return;
+on("route.ask",function(R,nx){var Sm=sgMem();if(R.state.done.length>=2&&Sm.routeN<=1&&askMay(askById("quiz")))Sm.due.quiz=true;var a=asksDue()[0];if(!a||!unpromptedMayNow("guide.ask").ok)return;
   return askShow(a,function(){if(ui.route===R&&!rtAfterStop(R))rtTourEnd()})?true:undefined});
 /* a place held 12 s (the ambient offer's moment): two due at once, the ask first */
-on("ask.pause",function(){var a=asksDue()[0];if(!a||!sgPace("ask").ok)return;return askShow(a)?true:undefined});
+on("ask.pause",function(){var a=asksDue()[0];if(!a||!unpromptedMayNow("guide.ask").ok)return;return askShow(a)?true:undefined});
 /* a free moment on the wall (nothing playing, said, open or offered): an ask due waits for one, then comes when the pace lets it */
-function askFree(){return LAB.wall==="lisbon"&&ui.view==="main"&&ui.stop==="closed"&&!ui.route&&!G.on&&!ui.wt&&!ui.tap&&!G.utter&&!answerOpen()&&!(G.gd&&(G.gd.cur||G.gd.pages))&&!ph.querySelector(".rt-offer,.onb")&&!(typeof wlOn==="function"&&wlOn())&&!ui.rally&&!ui.hunt&&!ui.quest}
-setInterval(function(){if(!askFree())return;var a=asksDue()[0];if(a&&sgPace("ask").ok)askShow(a)},1000);
+/* the wall's own conditions over the one manager's free slot (services/unprompted.js unpromptedFree: no notice, nothing showing, no answer open, no sentence, no first pages, no welcome, no On tap) */
+function askFree(){return LAB.wall==="lisbon"&&ui.view==="main"&&ui.stop==="closed"&&!ui.route&&!G.on&&!ui.wt&&!ph.querySelector(".rt-offer,.onb")&&!ui.rally&&!ui.hunt&&!ui.quest&&unpromptedFree()}
+setInterval(function(){if(!askFree())return;var a=asksDue()[0];if(a&&unpromptedMayNow("guide.ask").ok)askShow(a)},1000);
 /* the first game's start: exploring together (prompted), then the roles' offer (world/game-family.js) */
 on("game.roles",function(go){var a=askById("together");if(!askMay(a))return;return askShow(a,function(){if(firstAnswer("game.roles",go)!==true)go()})?true:undefined});
 /* ----- the ask: Azu's line and its answers on a toast (Fun its words, Expert its own); 8 s of silence keep the default ----- */
-function askShow(a,then){var Sm=sgMem(),fun=audienceNow()==="fun";Sm.asked[a.id]=rtNow();delete Sm.due[a.id];if(!a.prompted)sgPaced("ask","shown");askHide();
+function askShow(a,then){var Sm=sgMem(),fun=audienceNow()==="fun";Sm.asked[a.id]=rtNow();delete Sm.due[a.id];if(!a.prompted)unpromptedAfter("guide.ask","shown");askHide();
   var line=TXT(a.line),ans=a.answers().map(function(x,i){return{label:x[2]||TXT(x[1]),kind:i?"soft":"main",size:"s",attrs:' data-ask="'+esc(String(x[0]))+'"'}});
   var w=document.createElement("div");w.innerHTML=compHtml("message",{form:"toast",stack:true,text:line,role:"dialog",hook:"rt-offer ta-ask"+(fun?" ta-ask--fun":""),attrs:' data-taid="'+a.id+'" aria-label="'+esc(line)+'"',actions:ans,
     quiet:a.id==="interests"?null:[{label:TXT("rt_not_now"),kind:"soft",size:"s",attrs:' data-ask="notnow"'}]});
   var d=w.firstChild;ph.appendChild(d);placeStopUi(d);stopSpeech();say(line,function(){},function(){},{owner:"world/tour-asks"});ui.ask={id:a.id,then:then||null};clearTimeout(ui.askT);
-  ui.askT=setTimeout(function(){if(ui.ask&&ui.ask.id===a.id)askAnswer(a,null)},OFFER_PACE.fold_s*1000+(rtSecs(line)*1000));
+  ui.askT=setTimeout(function(){if(ui.ask&&ui.ask.id===a.id)askAnswer(a,null)},UNPROMPTED_PACE.offer.fold_s*1000+(rtSecs(line)*1000));
   if(typeof gdLog==="function")gdLog("guide","in-tour ask · "+a.name);emit("ask.shown",a.id);return true}
 function askHide(){clearTimeout(ui.askT);ph.querySelectorAll(".ta-ask").forEach(function(x){x.remove()})}
 /* an answer (or silence: pick null): the setting written, the ask never again; the pace told; then the moment goes on */
 function askAnswer(a,pick){var r=askOutcome({answers:a.answers()},pick),then=ui.ask&&ui.ask.then;ui.ask=null;askHide();stopSpeech();
-  if(r.set){a.set(r.value);P.asksDone[a.id]=true}if(!a.prompted)sgPaced("ask",r.outcome);if(typeof gdLog==="function")gdLog("guide","in-tour ask · "+a.name+" · "+(r.set?r.value:r.outcome));
+  if(r.set){a.set(r.value);P.asksDone[a.id]=true}if(!a.prompted)unpromptedAfter("guide.ask",r.outcome);if(typeof gdLog==="function")gdLog("guide","in-tour ask · "+a.name+" · "+(r.set?r.value:r.outcome));
   emit("ask.answered",a.id,r.set?r.value:null);renderAll(true);if(then)then()}
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ask]");if(!b)return;e.stopPropagation();e.preventDefault();feedback("tap");var t=b.closest("[data-taid]"),a=t&&askById(t.dataset.taid);if(a)askAnswer(a,b.dataset.ask)},true);
 on("screenChanged",function(){if(ui.ask&&!ui.ask.then){ui.ask=null;askHide()}});
@@ -101,3 +102,5 @@ on("ptool.html",function(h){return h+'<button type="button" data-pt="soundoff" a
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-pt="soundoff"]');if(!b)return;e.stopPropagation();e.preventDefault();LAB.soundOff=!LAB.soundOff;b.setAttribute("aria-pressed",LAB.soundOff);b.textContent=LAB.soundOff?"Sound off":"Sound on"},true);
 /* ----- the voice registry: each ask's line and its spoken answers' words are not said (the answers are chips) ----- */
 on("voice.lines",function(V){var O="world/tour-asks";V.auds(function(a){var who=" ("+(AUDN[a]||a)+")";TOUR_ASKS.forEach(function(k){V.add(O,"In-tour asks · "+k.name+who,TXT(k.line))})})});
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("guide.ask",{cls:"ask",kind:"ask",priority:40,pace:"offer",el:".ta-ask",name:"In-tour asks: interests, quiz, together, captions",node:"7.4",unity:"TourAskRule"});

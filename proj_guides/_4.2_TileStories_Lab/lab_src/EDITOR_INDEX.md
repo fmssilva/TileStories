@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 98 nodes, 696 rows (593 decided, 33 Unity-only, 70 later; 16 item lists). Nodes shown: 19 built, 12 built (part), 58 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 98 nodes, 705 rows (603 decided, 33 Unity-only, 69 later; 16 item lists). Nodes shown: 19 built, 12 built (part), 58 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -223,6 +223,8 @@ One strip at the top of the Editor, folded by default (its state remembered): Al
 | The phone's language and Reduce Motion (read only) | decided | `LAB` | `tools:preview` | The phone's own language and Reduce Motion (this computer's, Off, On). Unity: the Localization package's Game-view locale menu; Reduce Motion: our simulated setting. |
 | Phone · Scene · the poses **LAB** | decided |  | `tools:preview-lab` | Phone or Scene (the wall without the app's chrome), and the poses: Front, Side, Phone up, Phone down. Unity has the Scene and Game views, and XR Simulation moves the camera. |
 | Sound on · Replay · the stand-ins **LAB** | decided |  | `tools:preview-lab` | The phone's sound at 0, the motion replayed from the top, and the keyboard's and the microphone's stand-ins on the phone. |
+| Researcher tools **DEV** | decided | `LAB` | `tools:preview` | The session, Adaptive On / Off (Off: one fixed profile for all, recorded at the session's start), the condition, Mark, Lock, Export sessions. Unity: the dev panel behind a gesture, developer builds only. |
+| Battery saver · A call **DEV** | decided | `LAB` | `tools:preview` | Stand-ins for the phone's battery saver (lighter effects, said once) and a call interrupting the audio (the guide pauses; one tap goes on). Unity: the dev panel's simulated states. |
 
 #### 0.6 · Editor navigation [R]
 
@@ -415,7 +417,7 @@ Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Them
 | Wobble | decided | `D.app.theme.wobble` | `ap:look` | Neat · Sketchy · Doodle: Playful's hand-drawn frames drawn in code along the whole edge (RoughFrame), three seeds, a bubble's tail in the same outline. At rest a card with words tilts at most 1 degree, a picture 1.6-2.1, a badge or sticker 2.1-2.6 (one token per kind). Consent and system notices stay plain. A design cell; Playful Sketchy. *source ThemeTable.Knob; cell style-mode.* |
 | Glass | decided | `D.app.theme.glass` | `ap:look` | Blur · Solid: the app glass (the dense tint in Unity). A design cell (Style · Mode). *source ThemeTable.Knob; cell style-mode.* |
 | Motion level | decided | `D.app.theme.motion` | `ap:look` | Follow · Calm · Reduced: the motion forms and duration sets. A design cell (Style · Mode). *source ThemeTable.Knob; cell style-mode.* |
-| Formats · the tablet layout | later · M15 |  | `ap:look` | The phone layout centred on the tablet until M15; the full tablet layout then. *Note: Designed in L15.* |
+| Formats · the tablet layout (read only) | decided |  | `ap:look` | Read only: phone or tablet, portrait or landscape, from the screen's size (shortest side 600 or more: a tablet; wider than tall: landscape); each format's tokens (the reading column, the side sheet, the bar's width, the columns, the search's width) lay the shell out for it; the safe area through SafeAreaHelper. *source FormatRule.* *Note: Lab: D.theme.formats + screen/formats.css (round L2e); the four formats printed in design_review/l2e/.* |
 
 ##### 1.2.2 · Tokens [D] DEV
 
@@ -702,7 +704,7 @@ A Cue is a named haptic plus a sound that a game, a card, a screen or an On-tap 
 | › Played by (read only) | decided |  | `ap:uicues` | Read only: the events that play it. *source CueRegistry.* |
 | › Try (button) | decided |  | `ap:uicues` | Plays the cue as the visitor gets it. |
 | UI sounds | decided | `D.app.sound.sounds[].vol` | `s4h` | Named sounds, look assets. *range 0-1; default 1.* *Note: Row's old data D.app.sound.sounds is the registry (13 sounds); its only editable key is each sound's own volume.* |
-| The audio mix | decided | `D.app.sound.underVoice` | `s4h` | The app-wide ducking rule: the voice ducks the music and the sound of the place. *options As usual · Quieter; default "quiet".* |
+| The audio mix (read only) | decided |  | `s4h` | Read only: one table, the voice first, then a scene's sounds, the music bed, the sound of the place, UI sounds; one ducking rule: while the guide speaks every other layer plays at Under the voice (Guide 7.1). *source MixLayers.* *Note: Lab: phone/feedback.js MIX_LAYERS + mixGain (round L2e); D.app.sound.underVoice retired, merged into Under the voice (D.guide.musicDuck).* |
 
 #### 1.5 · Policy [R]
 
@@ -726,6 +728,7 @@ No lower owner on purpose: a wall may only be quieter, never louder (its quieter
 | › Frame budget | decided | `D.app.effectPolicy.guard.budget_ms` | `pol:fx` | The longest a frame may take before loops step down. *range 16-50 ms; default 33.* |
 | › Over the budget for | decided | `D.app.effectPolicy.guard.over_s` | `pol:fx` | How long frames stay over budget before a loop steps down. *range 1-5 s; default 2.* |
 | › Back after | decided | `D.app.effectPolicy.guard.back_s` | `pol:fx` | How long frames stay under budget before every loop comes back. *range 5-20 s; default 10.* |
+| › Unprompted things (read only) | decided |  | `pol:fx` | Read only: every notice and offer the app shows unasked, in the one manager's order (safety, system notices, then one at a time: the visitor's answer, asks, offers, remarks, tips), each with its class, its pacing and its owner's node, where it is edited. *source UnpromptedRegistry.* *Note: Lab: services/unprompted.js (round L2e); 36 records.* |
 | **Comfort** | decided |  | `pol:comfort` | A tour on the wall: Dead zone, Grace before Away (1 s), Tilt for Lowered (45°), Longest phone-up (45 s), Lowering the phone (Rest view · Pause the tour). |
 | › Dead zone | decided | `D.app.comfort.dead` | `pol:comfort` | The middle share of the screen inside which the tour balloon stays put. *range 40-80 %; default 60.* |
 | › Grace before Away | decided | `D.app.comfort.grace` | `pol:comfort` | How long the place may be off the screen before the balloon lets go. *range 0.5-3 s; default 1.* |
@@ -791,6 +794,12 @@ One event schema (id, session, event, feature, audience, look, depth, language, 
 | The event's fields (read only) **DEV** | decided |  | `ap:feedback` | Read only: the one schema. |
 | The consent's words (Aa) | decided | `D.words.tx` | `ap:feedback` | Aa. *cell language; default null.* |
 | The live log **LAB** | decided | `LAB` | `ap:feedback` | The outbox, Export JSON, the sheet's CSV. |
+| **Who may say yes alone** | decided |  | `ap:feedback` | The age from which a visitor consents alone (study mode: the study's; else the metrics'); younger: the guardian's consent, then the child's assent. |
+| › In study mode | decided | `D.app.feedback.ages.study` | `ap:feedback` | 18 (the research norm); the ethics approval may change it. *range 13-21; default 18.* |
+| › For the metrics | decided | `D.app.feedback.ages.metrics` | `ap:feedback` | 13 (Portugal's digital consent age, Lei 58/2019). *range 13-18; default 13.* |
+| The event list v1 (read only) **DEV** | decided |  | `ap:feedback` | Read only: each event a feature and an ev, with the session id, the version and build; a block adds its own when it is built. *source EventListV1.* |
+| The session's file (read only) **DEV** | decided |  | `ap:feedback` | Read only: one JSON line an event, one file a session on the tablet; nothing without consent; Export sessions shares it (no cable). *source SessionFileSink.* |
+| The guardian's consent and the child's assent (Aa) | decided | `D.words.tx` | `ap:feedback` | Their words, in every language (the child's in a child's words). *cell language.* *Note: Interface words: cell = language only.* |
 
 #### 1.8 · Together [R]
 

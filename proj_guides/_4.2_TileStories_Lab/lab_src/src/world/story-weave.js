@@ -63,3 +63,5 @@ edPart("exp:storyrules",function(){return fo("exp:storyrules",'Stories <span cla
 COMP["exp:storyrules"]=["Experiences","Shared rules › Stories"];
 /* each row's demo: A tour of the wall on the preview phone (its first stop's opening ends on the hook) */
 rowDemos({"D.wall.storyRules.thread":{wall:true,wait:0,act:function(){if(G.story)storyEnd("the Editor's demo");if(G.on)stopTour();if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);rtPoseAt("arched_gate");rtStart("wall_tour",{why:"the Editor's demo"})},ring:".wt-ball|.mainc"}});
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("story.teaser",{cls:"offer",priority:12,pace:"own",name:"Story weave teasers (up to 2) and their callback",node:"6.2",unity:"StoryWeaveRule"});

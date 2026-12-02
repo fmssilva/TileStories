@@ -116,7 +116,7 @@ namespace TileStories.Editor.Tests
                 var d = drawn.Single(x => x.Id == row.Id);
                 Assert.AreEqual((row.Name, row.Help, "choice"), (d.Label, d.Help, d.Family), row.Id + ": the index's name and (i)");
             }
-            Assert.AreEqual(("planned", rows[18].Name + "  --  planned, M15"), (drawn[17].Family, drawn[17].Label), "the Formats line comes from its row");
+            Assert.AreEqual(("planned", rows[18].Name + "  --  planned, " + rows[18].Block), (drawn[17].Family, drawn[17].Label), "the Formats line comes from its row");
             Assert.IsFalse(drawn.Any(d => d.Family == "number"), "1.2.1 draws no slider");
 
             var perf = _drawn.Where(d => Node("1.5").RowsOf("pol:perf").SelectMany(g => g.Rows).Any(r => r.Id == d.Id)).ToList();

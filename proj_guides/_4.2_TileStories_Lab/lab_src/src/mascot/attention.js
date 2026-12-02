@@ -188,3 +188,5 @@ function attnScene(aud){var keep={};return{
   q:T("nothing: plays the flip card's step as a Request, the ladder at a third of its times, and waits","nada: toca o passo do cartão como um Pedido, a escada a um terço dos tempos, e espera"),
   expect:a[0]==="fun"?T("Ask, Remind, Come closer, Knock (a ripple on the glass), then “I'll show you” and the hand flips the card.","Pedir, Lembrar, Aproximar-se, Bater no vidro (uma onda no vidro), depois “eu mostro” e a mão vira o cartão."):
     T("Ask, Remind, then “Let me show you” and the hand flips the card: no Come closer, no knock.","Pedir, Lembrar, depois “deixe-me mostrar” e a mão vira o cartão: sem aproximar-se, sem bater."),setup:s.setup,act:s.act})});
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("mascot.request",{cls:"remark",priority:15,pace:"own",name:"A Request step's insistence ladder (remind, closer, knock)",node:"7.1",unity:"AttentionLadderRule"});

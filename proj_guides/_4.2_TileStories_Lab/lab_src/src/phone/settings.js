@@ -59,7 +59,8 @@ function settingsPanel(){return'<div class="'+compCls("sheet",["sized","full"])+
    compHtml("sheet",{part:"head",title:TXT("settings_title"),trail:compHtml("iconButton",{icon:"close",size:"s",aria:TXT("close"),attrs:' data-vset-close="1"'})})+
    sectionsHtml("settings",D.app.settings.areas,{})+'</div>'}
 /* each segment names its field: the profile's (data-prof: the same field the scope bar writes), the visitor's own (data-vis) or a preference (data-vpref) */
-function settingsGrp(title,cls,key,attr,items,cur){return settingsSeg(title,cls,attr,key,items,cur)}
+/* a profile field the study holds (services/study.js studyHeld: the lock, Adaptive Off) is drawn disabled */
+function settingsGrp(title,cls,key,attr,items,cur){return settingsSeg(title,cls,attr,key,items,cur,attr==="prof"&&studyHeld(key))}
 sectionDef("settings","visit",{name:"Your visit",line:"who is exploring, how long, the topics",draw:function(){var r=profileNow(),pr=P.profile,ints=pr.interests||[];
   var topics=wallInterests().length?settingsGroup(TXT("onb_interests"),"vint",compHtml("chipRow",{layout:"wrap",chips:wallInterests().map(function(l){return compHtml("chip",{label:L(l.name),on:ints.indexOf(l.id)>=0,attrs:' data-vint="'+l.id+'"'})})}))+'<small class="vsub">'+TXH("settings_int_line")+'</small>':"";
   return'<section class="vsec" data-varea="visit">'+settingsArea("pin","settings_a_visit","vvisit")+

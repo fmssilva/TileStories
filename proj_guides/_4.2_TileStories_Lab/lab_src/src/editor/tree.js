@@ -77,10 +77,12 @@ var ED_NODES=[
   {id:"7.6",tab:"guide",fo:"gt0"},
   {id:"8.1",tab:"words",fo:"w1"},{id:"8.2",tab:"words",fo:"w2"},{id:"8.3",tab:"words",fo:"w3"},
   {id:"9.1",tab:"publish"},{id:"9.2",tab:"publish"},{id:"9.3",tab:"publish"},{id:"9.4",tab:"publish"},{id:"9.5",tab:"publish"},{id:"9.6",tab:"publish"},{id:"9.7",tab:"publish"}];
+/* the nodes the Lab draws as read-only views although the index places no part on them (tab 9 Publish: editor/publish-tab.js) */
+var ED_LAB_VIEWS=["9.1","9.2","9.3","9.4","9.5","9.6","9.7"];
 /* each tab's name and first line, each node's number, name, sub-line, milestone and TODO lines, from the index (a node it lacks: said) */
 ED_TABS.forEach(function(t){var x=ED_INDEX.tabs[t.id];t.label=x?x.name:t.id;t.line=x?x.line:""});
 ED_NODES.forEach(function(n){var x=ED_INDEX.nodes[n.id];if(!x){n.title=n.id;console.warn("Editor tree: the node "+n.id+" is not in EditorIndex.json (lab.node)");return}
-  n.num=x.n;n.title=x.name;n.sub=x.sub;n.block=x.block;n.shown=x.shown;n.todo=x.todo;n.scope=x.scope;if(!x.drawn)n.planned=x.block});
+  n.num=x.n;n.title=x.name;n.sub=x.sub;n.block=x.block;n.shown=x.shown;n.todo=x.todo;n.scope=x.scope;if(!x.drawn&&ED_LAB_VIEWS.indexOf(n.id)<0)n.planned=x.block});
 var ED_PLAN={
   "1.1":[{all:"ap:prof"}],
   "1.2.1":[{fo:"ap:look"},{fo:"ap:depth"}],
@@ -106,7 +108,8 @@ var ED_PLAN={
   "1.4":[{part:"ap:uicues"},{part:"s4h"}],
   "7.4":[{ref:"D.guidance.kinds",to:"1.3.2",label:"First pages",at:"gd:g:pages"},{part:"exp:offers"}],
   /* Performance (round L2d): the frame guard (drawn in 1.2.5's motion foldout) and Bright light's threshold (1.2.1's looks) borrowed by key */
-  "1.5":[{part:"pol:fx"},{part:"pol:comfort"},{part:"s1c"},{part:"pol:net"},{part:"pol:packs"},
+  "9.1":[{part:"pub:9.1"}],"9.2":[{part:"pub:9.2"}],"9.3":[{part:"pub:9.3"}],"9.4":[{part:"pub:9.4"}],"9.5":[{part:"pub:9.5"}],"9.6":[{part:"pub:9.6"}],"9.7":[{part:"pub:9.7"}],
+  "1.5":[{part:"pol:fx"},{part:"pol:unprompted"},{part:"pol:comfort"},{part:"s1c"},{part:"pol:net"},{part:"pol:packs"},
     {fo:"pol:perf",t:"Performance",s:"the phone's tier, the frame guard, Bright light's threshold",parts:[{from:"ap:motion",borrow:true},{row:/^D\.app\.effectPolicy\.guard\./},
       {from:"ap:look",borrow:true},{row:"D.app.brightLight.threshold"}]}],
   "1.7":[{part:"ap:feedback"}],

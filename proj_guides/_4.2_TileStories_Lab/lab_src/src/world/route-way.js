@@ -91,3 +91,5 @@ on("expShared.rows",function(h){return h+row("The line",pseg("D.wall.routeRules.
   (rtLineRule()==="path"?rowRo("Its path zone","No path zone on this wall yet (zones come with Places › 3.2): the line runs along the foot","No silent fallback: the route draws along the foot until a line zone is declared for it."):"")});
 rowDemos({"D.wall.routeRules.line":{wall:true,wait:0,act:function(){rtStart("wall_tour",{why:"the Editor's demo"})},ring:".wtour|.rt-lead|.gdock"}});
 rowDemos({"D.wall.scaleOk":{wall:true,wait:0,act:function(){rtStart("wall_tour",{why:"the Editor's demo"})},ring:".wt-dock|.wtour|.gdock"}});
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("route.late",{cls:"remark",priority:10,pace:"own",name:"Past your time (once a place)",node:"6.1",unity:"RoutePlanner"});

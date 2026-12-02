@@ -28,7 +28,7 @@ const { chromium, labUrl } = require('./pw');
   // ---------- [slices] ----------
   const sl = await J('({ids:SAVE_SLICES.map(function(s){return s.id+":"+s.forget}),session:SESSION_STATE.map(function(x){return x.key})})');
   ok('[slices] the table: twelve slices in _6.0 §3\'s order, packs kept, the rest cleared; P.suggest session only',
-    sl.ids.join() === 'profile:clear,prefs:clear,consent:clear,packs:keep,card:clear,guide:clear,guidance:clear,stories:clear,geo:clear,routes:clear,find:clear,album:clear' && sl.session.join() === 'P.suggest', sl);
+    sl.ids.join() === 'profile:clear,prefs:clear,consent:clear,packs:keep,study:keep,card:clear,guide:clear,guidance:clear,stories:clear,geo:clear,routes:clear,find:clear,album:clear' && sl.session.join() === 'P.suggest', sl);
   tsec('slices');
 
   // ---------- [forget] ----------

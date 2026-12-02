@@ -239,4 +239,6 @@ function voiceNowText(){var n=VO.now;if(!n)return"Nothing at the moment.";var w=
   return"The phone's voice"+(why?" ("+why+")":" (the voice chosen is the phone's)")+(G.noVoice?" · it has no voice for "+langNow().lang.toUpperCase()+" here: captions only":"")}
 on("stopTour.after",function(){VO.line=null;VO.now=null;VO.held=null;emit("voiceNow",null)});
 /* without a network (services/offline.js, round L2c): a live voice gives way to the phone's */
-offlineFormDef("voice",{name:"A live voice (an answer spoken)",owner:"services/voice.js",screens:["ask","card"],forms:{offline:"The phone's voice",slow:"The phone's voice"}});
+/* round L2e: the decided forms (the app never uses the device's voice, _6.0 section 9): offline the words shown, silent; on a slow network the
+   words at once, the voice when it comes (words voice_offline, voice_weak). The Lab's live-voice path still falls back to the phone's voice until L5 builds the clip cache */
+offlineFormDef("voice",{name:"A live voice (an answer spoken)",owner:"services/voice.js",screens:["ask","card"],forms:{offline:"The words shown, silent (a recorded clip still plays)",slow:"The words at once, the voice when it comes"}});

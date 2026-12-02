@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2e · OK à app</title>
+<style>
+/* Uma coluna de leitura: cada ponto da ronda L2e é um cartão com o que mudou, as impressões (4 formatos), o caminho Unity e o OK. */
+:root{--bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;--ok:#1D6331;--ok-bg:#E2F0E5;--code:#EDEAE4;
+  --f-body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--f-display:Georgia,"Times New Roman",serif;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;--ok:#8FD19E;--ok-bg:#1B3122;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;--ok:#8FD19E;--ok-bg:#1B3122;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 56px}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);margin:0 0 8px}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.item h2{font-size:18px;margin:0 0 6px}.item p,.item li{margin:6px 0}
+.u{color:var(--muted);font-size:13px}
+.prints{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.prints img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.prints figure{margin:0}.prints figcaption{font-size:12px;color:var(--muted);margin-top:2px}
+label.ok{display:inline-flex;gap:8px;align-items:center;margin-top:10px;padding:6px 10px;border-radius:8px;background:var(--ok-bg);color:var(--ok);font-weight:600;cursor:pointer}
+a{color:var(--link)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>L2e · A app pronta para o M2</h1>
+<p class="lede">Consentimento, instrumentos do estudo, um só gestor para tudo o que aparece sem pedires, estados e os quatro formatos (telemóvel e tablet, ao alto e deitado). Cada folha: colunas = telemóvel ao alto, telemóvel deitado, tablet ao alto, tablet deitado; linhas = Premium claro, Playful claro, Premium escuro. Marca OK em cada ponto ou escreve o que mudar.</p>
+
+<section class="item" id="formatos">
+<h2>1 · Os quatro formatos</h2>
+<p>O tamanho do ecrã escolhe o formato (lado menor de 600 ou mais = tablet; mais largo que alto = deitado). Cada formato tem os seus tokens: coluna de leitura, folha lateral, largura da barra, colunas, largura da pesquisa. No telemóvel deitado a barra passa a ser um carril vertical à direita, com o ✦ ao meio. O cartão é folha lateral nos dois formatos deitados e folha centrada no tablet ao alto. Explorar e Tu em 2 colunas (3 no tablet deitado); as Definições numa folha centrada com a largura dos controlos.</p>
+<div class="prints">
+<figure><img src="l2e/wall.jpg" alt="A parede com a pesquisa, a barra e os avisos nos quatro formatos"><figcaption>A parede: pesquisa, avisos, barra / carril</figcaption></figure>
+<figure><img src="l2e/card_half.jpg" alt="O cartão a meio nos quatro formatos"><figcaption>O cartão: folha em baixo, lateral, centrada</figcaption></figure>
+<figure><img src="l2e/explore.jpg" alt="Explorar nos quatro formatos"><figcaption>Explorar: 1, 2, 2, 3 colunas</figcaption></figure>
+<figure><img src="l2e/you.jpg" alt="Tu nos quatro formatos"><figcaption>Tu</figcaption></figure>
+<figure><img src="l2e/settings.jpg" alt="Definições nos quatro formatos"><figcaption>Definições</figcaption></figure>
+<figure><img src="l2e/start.jpg" alt="O início nos quatro formatos"><figcaption>Início</figcaption></figure>
+<figure><img src="l2e/pages.jpg" alt="As primeiras páginas nos quatro formatos"><figcaption>As primeiras páginas: divididas ao meio quando deitado</figcaption></figure>
+<figure><img src="l2e/mini.jpg" alt="O Mini leitor nos quatro formatos"><figcaption>O Mini leitor</figcaption></figure>
+</div>
+<p class="u">Unity: a mesma regra (FormatRule) põe as classes no root; o USS de cada vista lê-as; a área segura via SafeAreaHelper.</p>
+<label class="ok"><input type="checkbox"> OK aos formatos</label>
+</section>
+
+<section class="item" id="gestor">
+<h2>2 · Um só gestor para o que aparece sem pedires</h2>
+<p>36 coisas registadas (avisos do sistema, perguntas, ofertas, observações, dicas), cada uma com classe, prioridade e ritmo. Os avisos do sistema aparecem logo; tudo o resto espera a sua vez, uma de cada vez, nunca por cima de um aviso nem da tua resposta aberta. Substitui os três ritmos antigos. Na App › 1.5 há a lista só de leitura e o botão "Disparar várias de uma vez".</p>
+<div class="prints"><figure><img src="l2e/notice.jpg" alt="Um aviso de rede nos quatro formatos"><figcaption>Um aviso do sistema: as ofertas esperam</figcaption></figure></div>
+<p class="u">Unity: Services UnpromptedRule + UnpromptedRegistry; cada domínio regista as suas.</p>
+<label class="ok"><input type="checkbox"> OK ao gestor</label>
+</section>
+
+<section class="item" id="estudo">
+<h2>3 · Os instrumentos do estudo e o consentimento</h2>
+<ul>
+<li>Código de sessão legível (ex.: <code>K7M-3PQ</code>) e versão em Definições › Ajuda e sobre, na barra de pré-visualização e em cada evento.</li>
+<li>A lista de eventos v1: sessão, consentimento, mudança de perfil, cartão aberto / fechado com tempo e blocos, visita, tempo, pesquisa, estado da RA e tempo de frame (substitutos no Lab), marca do investigador, coisas sem pedir, erro.</li>
+<li>Um ficheiro por sessão (uma linha JSON por evento); sem consentimento nada é escrito e tudo funciona.</li>
+<li>Consentimento em PT com "tu": um adulto diz sim; "Uma criança, com um adulto" leva ao consentimento do responsável e depois ao assentimento da criança.</li>
+<li>Ferramentas do investigador: Adaptativa ligada / desligada (registada no início da sessão), condição, marcar, bloquear, exportar sessões.</li>
+</ul>
+<div class="prints"><figure><img src="l2e/consent.jpg" alt="O consentimento nos quatro formatos"><figcaption>O consentimento</figcaption></figure>
+<figure><img src="l2e/help.jpg" alt="Ajuda e sobre com a sessão e a versão"><figcaption>Ajuda e sobre: sessão e versão</figcaption></figure></div>
+<label class="ok"><input type="checkbox"> OK aos instrumentos e ao texto do consentimento (para a ética)</label>
+</section>
+
+<section class="item" id="resto">
+<h2>4-8 · Câmara, estados, sons, Publicar, números</h2>
+<ul>
+<li>Câmara recusada: "Explorar sem a câmara" leva ao Explorar; a frase da câmara diz o que uma foto, um vídeo e uma pergunta sobre a vista fazem.</li>
+<li>Downloads: sem espaço (com Tentar de novo) e em pausa que continua daí. Poupança de bateria, uma chamada e rede fraca na voz: uma frase cada.</li>
+<li>Os earcons e o tique da cidade a nascer são sons da lista (1.4); a mistura é uma tabela com uma só regra de abaixar sob a voz.</li>
+<li>Separador 9 Publicar: só leitura, gerado das linhas com <code>check</code>; o popup "+ Nova parede" com um teste por botão.</li>
+<li>Números nos lugares: o efeito é agora provado.</li>
+</ul>
+<label class="ok"><input type="checkbox"> OK aos pontos 4-8</label>
+</section>
+</div>
+</body>
+</html>

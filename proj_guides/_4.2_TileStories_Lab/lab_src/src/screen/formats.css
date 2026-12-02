@@ -1,0 +1,76 @@
+/* The shell in the four formats (round L2e): one layout rule set on the format's tokens (core/theme.js D.theme.formats: --ts-fmt-column
+   the reading column, --ts-fmt-side-sheet, --ts-fmt-bar-max, --ts-fmt-col one column's width, --ts-fmt-search) and the device's safe area
+   (--ts-safe-*, screen/device.js). Phone portrait is the base every screen's own sheet draws; these rules key on the root's format
+   classes only (ts-fmt-phone-l, -tablet-p, -tablet-l; ts-fmt-land and ts-fmt-wide where two share one). Columns are flex-wrap with a
+   column width, never a grid. Unity: each view's USS keys the same classes, which FormatRule sets on the root (no media queries in USS);
+   the safe area pads through SafeAreaHelper. */
+
+/* ----- the card: a side sheet in both landscapes, a centred sheet on the tablet's portrait ----- */
+.ph.ts-fmt-land .scr{left:auto;right:var(--ts-safe-right);width:var(--ts-fmt-side-sheet);border-radius:var(--ts-radius-xl) 0 0 var(--ts-radius-xl);box-shadow:calc(-1 * var(--ts-space-2)) 0 var(--ts-space-5) var(--ts-elevation-3)   /* unity: sprite */}
+.ph.ts-fmt-land #navbar{left:auto;right:calc(var(--ts-space-3) + var(--ts-safe-right));width:calc(var(--ts-fmt-side-sheet) - var(--ts-space-5))}
+.ph.ts-fmt-tablet-p .scr{left:50%;right:auto;width:var(--ts-fmt-column);translate:-50% 0;border-radius:var(--ts-radius-xl) var(--ts-radius-xl) 0 0}
+.ph.ts-fmt-tablet-p #navbar{left:50%;right:auto;width:calc(var(--ts-fmt-column) - var(--ts-space-5));translate:-50% 0}
+
+/* ----- the app's own screens fill the screen in every format (Start, Explore, You, the album) ----- */
+.ph.ts-fmt-land.on-start .scr,.ph.ts-fmt-land.on-you .scr,.ph.ts-fmt-land.on-album .scr,.ph.ts-fmt-land.on-explore .scr,
+.ph.ts-fmt-wide.on-start .scr,.ph.ts-fmt-wide.on-you .scr,.ph.ts-fmt-wide.on-album .scr,.ph.ts-fmt-wide.on-explore .scr{left:0;right:0;width:auto;translate:none;border-radius:0;box-shadow:none}
+
+/* Start: its words in the reading column, centred */
+.ph.ts-fmt-land .st-in,.ph.ts-fmt-wide .st-in{left:50%;right:auto;width:var(--ts-fmt-column);max-width:calc(100% - var(--ts-space-5) * 2);translate:-50% 0}
+.ph.ts-fmt-land .st-in{bottom:var(--ts-space-6)}
+
+/* Explore and You: the safe sides, the head under the safe top; their sections in columns of --ts-fmt-col */
+.ph.ts-fmt-land .xp,.ph.ts-fmt-land .you,.ph.ts-fmt-wide .xp,.ph.ts-fmt-wide .you{padding-left:calc(var(--ts-space-5) + var(--ts-safe-left));padding-right:calc(var(--ts-space-5) + var(--ts-safe-right))}
+.ph.ts-fmt-land .xp,.ph.ts-fmt-land .you{padding-top:calc(var(--ts-space-5) + var(--ts-safe-top))}
+.ph.ts-fmt-wide .xp,.ph.ts-fmt-wide .you{padding-top:calc(var(--ts-touch-target) + var(--ts-safe-top))}
+.ph.ts-fmt-land .xp-list,.ph.ts-fmt-wide .xp-list,.ph.ts-fmt-land .you,.ph.ts-fmt-wide .you{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-start}
+.ph.ts-fmt-land .you > *,.ph.ts-fmt-wide .you > *{width:100%;box-sizing:border-box}
+.ph.ts-fmt-land .xp-sec,.ph.ts-fmt-wide .xp-sec,.ph.ts-fmt-land .you > .you-sec,.ph.ts-fmt-wide .you > .you-sec{width:var(--ts-fmt-col);box-sizing:border-box;padding-right:var(--ts-space-5)}
+
+/* ----- Settings: a centred sheet, one column of areas at the controls' width (the bar's: 560 on a tablet), so a segmented control never stretches ----- */
+.ph.ts-fmt-land .vset.ts-sheet--sized{left:50%;right:auto;width:var(--ts-fmt-column);translate:-50% 0}
+.ph.ts-fmt-wide .vset.ts-sheet--sized{left:50%;right:auto;width:var(--ts-fmt-bar-max);translate:-50% 0}
+.ph.ts-fmt-land .vset.ts-sheet--sized{height:calc(100% - var(--ts-space-3) - var(--ts-safe-top))}
+
+/* ----- the main screen's chrome ----- */
+/* the search at the leading edge, its width the format's; the safe sides kept */
+.ph.ts-fmt-land .mn-top,.ph.ts-fmt-wide .mn-top{left:calc(var(--ts-space-4) + var(--ts-safe-left));right:auto;width:var(--ts-fmt-search)}
+.ph.ts-fmt-land .mn-top{top:calc(var(--ts-space-3) + var(--ts-safe-top))}
+.ph.ts-fmt-wide .mn-top{top:calc(var(--ts-space-4) + var(--ts-safe-top))}
+/* the app-state notices under the search, its width */
+.ph.ts-fmt-land .ts-sysdock--top,.ph.ts-fmt-wide .ts-sysdock--top{left:calc(var(--ts-space-4) + var(--ts-safe-left));right:auto;width:var(--ts-fmt-search)}
+.ph.ts-fmt-land .ts-sysdock--top{top:calc(var(--ts-touch-target) + var(--ts-space-5) + var(--ts-safe-top))}
+.ph.ts-fmt-wide .ts-sysdock--top{top:calc(var(--ts-touch-target) * 2 + var(--ts-space-4) + var(--ts-safe-top))}
+/* the action bar: centred at the bar's width on the tablet */
+.ph.ts-fmt-wide .mn-bar .ts-navbar{left:50%;right:auto;width:var(--ts-fmt-bar-max);translate:-50% 0}
+/* a landscape phone: the bar is a rail at the trailing edge (the height is the scarce side), the guide's ✦ in its middle slot; the
+   mini-map, the zoom buttons and the Mini player step away from it */
+.ph.ts-fmt-phone-l .mn-bar{left:auto;right:var(--ts-safe-right);top:0;bottom:0;width:calc(var(--ts-navbar-height) * 1px + var(--ts-space-3) * 2);height:auto}
+.ph.ts-fmt-phone-l .mn-bar .ts-navbar{left:var(--ts-space-3);right:var(--ts-space-3);top:var(--ts-space-3);bottom:var(--ts-space-3);height:auto;flex-direction:column;padding:var(--ts-space-2) 0}
+.ph.ts-fmt-phone-l.mainbar .gbtn-wrap.onwall{left:auto;right:calc(var(--ts-safe-right) + var(--ts-space-3) + (var(--ts-navbar-height) * 1px - var(--ts-touch-target)) / 2);bottom:50%;translate:0 50%}
+.ph.ts-fmt-phone-l .mn-map{right:auto;left:calc(var(--ts-space-4) + var(--ts-safe-left));bottom:var(--ts-space-4)}
+.ph.ts-fmt-phone-l .mn-zoom{right:calc(var(--ts-navbar-height) * 1px + var(--ts-space-3) * 2 + var(--ts-space-3) + var(--ts-safe-right))}
+.ph.ts-fmt-phone-l.mainbar .cmini--guide{bottom:var(--ts-space-4);left:calc(var(--ts-space-4) + var(--ts-safe-left));right:auto;width:var(--ts-fmt-search);translate:none}
+/* the guide's offers on the wall (an ask, a look, the ambient and the time offers: .rt-offer) at the search's width, centred */
+.ph.ts-fmt-land .rt-offer,.ph.ts-fmt-wide .rt-offer{left:50%;right:auto;width:var(--ts-fmt-search);translate:-50% 0}
+/* the tablet's Mini player: centred over the bar at the search's width */
+.ph.ts-fmt-wide .cmini--guide{left:50%;right:auto;width:var(--ts-fmt-search);translate:-50% 0}
+
+/* the guide's button (the ✦ beside the bar, or on the wall in a tour) keeps clear of a landscape phone's cut-out side */
+.ph.ts-fmt-land .gbtn-wrap{left:calc(var(--ts-space-3) + var(--ts-safe-left))}
+.ph.ts-fmt-land .gbtn-wrap.side-right{left:auto;right:calc(var(--ts-space-3) + var(--ts-safe-right))}
+
+/* ----- the first pages and Who's exploring: the reading column (portrait), split in two (landscape: the picture, then the words) ----- */
+.ph.ts-fmt-land .gdpg-top,.ph.ts-fmt-wide .gdpg-top{margin-top:calc(var(--ts-space-3) + var(--ts-safe-top));margin-left:calc(var(--ts-space-5) + var(--ts-safe-left));margin-right:calc(var(--ts-space-5) + var(--ts-safe-right))}
+.ph.ts-fmt-tablet-p .gdpg-body{align-self:center;width:var(--ts-fmt-column)}
+.ph.ts-fmt-land .gdpg-body{flex-direction:row;align-items:center;gap:var(--ts-space-6);padding-left:calc(var(--ts-space-5) + var(--ts-safe-left));padding-right:calc(var(--ts-space-5) + var(--ts-safe-right));padding-bottom:var(--ts-space-4)}
+.ph.ts-fmt-land .gdpg-mid{flex:1 1 0;padding-bottom:0;overflow-y:auto}
+.ph.ts-fmt-land .gdpg-foot{flex:0 0 var(--ts-fmt-col)}
+.ph.ts-fmt-phone-l .gdpg-art{width:calc(var(--ts-thumb-size) * 1.5);height:calc(var(--ts-thumb-size) * 1.5);margin-bottom:var(--ts-space-3)}
+.ph.ts-fmt-land .onb-in,.ph.ts-fmt-wide .onb-in{width:var(--ts-fmt-search);max-height:100%;overflow-y:auto}
+
+/* ----- the consent and its sheets: the search's width, centred, over the bottom; scrolls when the height is short (a landscape phone:
+   the reading column, so its lines wrap less) ----- */
+.ph.ts-fmt-land .fb-consent.ts-panel,.ph.ts-fmt-wide .fb-consent.ts-panel,.ph.ts-fmt-land .fb-privacy.ts-panel,.ph.ts-fmt-wide .fb-privacy.ts-panel,
+.ph.ts-fmt-land .fb-form.ts-panel,.ph.ts-fmt-wide .fb-form.ts-panel,.ph.ts-fmt-land .fb-op.ts-panel,.ph.ts-fmt-wide .fb-op.ts-panel{left:50%;right:auto;width:var(--ts-fmt-search);translate:-50% 0;max-height:calc(100% - var(--ts-space-3) * 2 - var(--ts-safe-top));overflow-y:auto}
+.ph.ts-fmt-phone-l .fb-consent.ts-panel,.ph.ts-fmt-phone-l .fb-privacy.ts-panel{width:var(--ts-fmt-column)}

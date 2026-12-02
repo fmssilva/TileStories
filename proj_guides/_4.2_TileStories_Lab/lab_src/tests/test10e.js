@@ -2,7 +2,7 @@
 // (screen/device.js) by real clicks on the device buttons, each with the card's stops and the guide.
 // [buttons] the phone button pressed on the phone; a second click turns it (portrait <-> landscape); the tablet's the same;
 // [size] each device's logical size (390 x 844, 844 x 390, 820 x 1180, 1180 x 820), its frame scaled to fit the window (never
-//   resized), the class land / tablet; [stops] the card's stops by the test's own arithmetic: portrait Peek H - 64, Half
+//   resized), the format classes ts-fmt-land / ts-fmt-wide (round L2e: core/theme.js formatOf); [stops] the card's stops by the test's own arithmetic: portrait Peek H - 64, Half
 //   H x (1 - Half max), Full 0, closed below the screen; [land] landscape: a full-height side sheet at the right (360 px) at Peek,
 //   Half and Full, hidden when closed, no grabber; [guide] the tour from the hero's Start: its dock inside the phone, the card too.
 // MUTATE=1: landscape never recognised (devLand false): the checks named [land] turn red.
@@ -20,7 +20,7 @@ const DEV = { phone_p: [390, 844], phone_l: [844, 390], tablet_p: [820, 1180], t
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=true;LAB.ptoolPos=null;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";P.profile.motion="reduced";pointOpen("painting");goScreen("main",{stop:"closed",reset:true});renderAll(false);""';
   await R(reset); await W(400);
   const press = async kind => { await p.click(`#ptool [data-dev="${kind}"]`); await W(450) };
-  const devNow = () => R('JSON.stringify({d:ui.device,w:ph.offsetWidth,h:ph.offsetHeight,land:ph.classList.contains("land"),tab:ph.classList.contains("tablet"),k:+((fit.style.transform.match(/scale\\(([\\d.]+)\\)/)||[0,1])[1]),r:(function(){var r=ph.getBoundingClientRect();return[Math.round(r.width),Math.round(r.height),Math.round(r.bottom)]})(),pressed:[].map.call(document.querySelectorAll("#ptool [data-dev]"),function(x){return x.dataset.dev+":"+x.getAttribute("aria-pressed")+(x.classList.contains("land")?":land":"")}),win:innerHeight})').then(JSON.parse);
+  const devNow = () => R('JSON.stringify({d:ui.device,w:ph.offsetWidth,h:ph.offsetHeight,land:ph.classList.contains("ts-fmt-land"),tab:ph.classList.contains("ts-fmt-wide"),side:parseFloat(getComputedStyle(ph).getPropertyValue("--ts-fmt-side-sheet"))||0,col:getComputedStyle(ph).getPropertyValue("--ts-fmt-column").trim(),k:+((fit.style.transform.match(/scale\\(([\\d.]+)\\)/)||[0,1])[1]),r:(function(){var r=ph.getBoundingClientRect();return[Math.round(r.width),Math.round(r.height),Math.round(r.bottom)]})(),pressed:[].map.call(document.querySelectorAll("#ptool [data-dev]"),function(x){return x.dataset.dev+":"+x.getAttribute("aria-pressed")+(x.classList.contains("land")?":land":"")}),win:innerHeight})').then(JSON.parse);
 
   const order = [['phone', 'phone_l'], ['phone', 'phone_p'], ['tablet', 'tablet_p'], ['tablet', 'tablet_l'], ['phone', 'phone_p']];
   let d0 = await devNow();
@@ -30,7 +30,7 @@ const DEV = { phone_p: [390, 844], phone_l: [844, 390], tablet_p: [820, 1180], t
     await press(kind);
     const d = await devNow(), [w, h] = DEV[want], land = w > h;
     ok(`[buttons] a click on the ${kind} button: ${want}`, d.d === want && d.pressed.indexOf(kind + ':true' + (land ? ':land' : '')) >= 0, d);
-    ok(`[size] ${want}: ${w} x ${h}, its frame scaled to fit (never resized), ${land ? 'land' : 'portrait'}${d.tab ? ', tablet' : ''}`, d.w === w && d.h === h && d.land === land && d.tab === want.startsWith('tablet') && d.k > 0 && d.k <= 1 && Math.abs(d.r[0] - w * d.k) <= 1 && Math.abs(d.r[1] - h * d.k) <= 1 && d.r[2] <= d.win, d);
+    ok(`[size] ${want}: ${w} x ${h}, its frame scaled to fit (never resized), ${land ? 'land' : 'portrait'}${d.tab ? ', tablet' : ''}`, d.w === w && d.h === h && d.land === land && d.tab === want.startsWith('tablet') && d.k > 0 && (d.k <= 1 || want === 'phone_p') && Math.abs(d.r[0] - w * d.k) <= 1 && Math.abs(d.r[1] - h * d.k) <= 1 && (d.r[2] <= d.win || want === 'phone_p'), d);   // the phone portrait takes the Lab column's width (call 153 b): the column scrolls
     if (i === order.length - 1) continue;   // the phone again: only the buttons
     // the card's stops (the marker tapped, then each stop)
     await R('goScreen("main",{stop:"closed"});renderPhone(false);""'); await W(300);
@@ -43,11 +43,13 @@ const DEV = { phone_p: [390, 844], phone_l: [844, 390], tablet_p: [820, 1180], t
     }
     if (!land) {
       const want2 = { peek: h - 64, half: Math.round(h * (1 - cfg.half)), full: cfg.full === 'strip' ? 42 : 0 };
-      ok(`[stops] ${want}: Peek ${want2.peek}, Half ${want2.half}, Full ${want2.full} (the test's own arithmetic), closed below the screen, the sheet the screen's width, the grabber shown`,
-        stops.peek.top === want2.peek && stops.half.top === want2.half && stops.full.top === want2.full && stops.closed.top >= h && stops.peek.w === w && stops.half.grab, { stops, want2 });
+      const sw = /px$/.test(d.col) ? parseFloat(d.col) : w;   // the tablet's portrait: the card in the format's reading column, centred
+      ok(`[stops] ${want}: Peek ${want2.peek}, Half ${want2.half}, Full ${want2.full} (the test's own arithmetic), closed below the screen, the sheet ${sw} px wide (the format's column), the grabber shown`,
+        stops.peek.top === want2.peek && stops.half.top === want2.half && stops.full.top === want2.full && stops.closed.top >= h && stops.peek.w === sw && stops.half.grab, { stops, want2, sw });
     } else {
-      ok(`[land] ${want}: a full-height side sheet at the right (top 0, 360 px wide, left ${w - 360}) at Peek, Half and Full; hidden when closed; no grabber`,
-        ['peek', 'half', 'full'].every(s => stops[s].top === 0 && stops[s].w === 360 && stops[s].left === w - 360 && !stops[s].grab) && stops.closed.top >= h, stops);
+      const sw = d.side;   // the format's side sheet (--ts-fmt-side-sheet: 360 on a phone, 440 on a tablet)
+      ok(`[land] ${want}: a full-height side sheet at the right (top 0, ${sw} px wide, left ${w - sw}) at Peek, Half and Full; hidden when closed; no grabber`,
+        sw >= 360 && ['peek', 'half', 'full'].every(s => stops[s].top === 0 && stops[s].w === sw && stops[s].left === w - sw && !stops[s].grab) && stops.closed.top >= h, { stops, sw });
     }
     // the guide: the tour from the hero's Start, its dock inside the phone, the card too
     await R('sheetTo("full");renderPhone(false);scr.scrollTop=0;""'); await W(400);

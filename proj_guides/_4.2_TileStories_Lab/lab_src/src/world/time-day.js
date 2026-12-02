@@ -12,7 +12,7 @@
    - W4: the lanterns on the ships (a use cued Time and date: before 1755, at dusk and night) and the carriage (before 1755) follow by
      their When (world/wall-life.js);
    - Lit like now (A4) and the year's round (A5): the visitor's real hour (the Lab clock: the preview bar's The hour, else this computer's,
-     on Test › Today is's date) at dusk or night offers that look once a visit, at a natural pause and the one pace (OFFER_PACE's
+     on Test › Today is's date) at dusk or night offers that look once a visit, at a natural pause and the one pace (the one unprompted manager's offer pace (services/unprompted-plan.js)'s
      ambient); on 1 November, Expert only, the anniversary's sober offer opens the earthquake's morning. Never automatic.
    Places › The wall › Time › The day (its stops' looks, Offer it at the real hour) and Library › 5.2 › Looks by kind › Time of day looks
    (editor/looks.js: the looks in place, one look system with the wall's other looks) are its Editor.
@@ -127,7 +127,7 @@ function tdOfferDue(){var A=axisOf("day"),Sm=sgMem(),aud=audienceNow(),md=(LAB.g
   if(!A||A.realHour==="off")return null;var ph0=tdPhaseNow().phase,st=realHourOffer(ph0,timeState().day,!!(Sm.offered||{})["tod:hour"]);return st?{kind:"hour",stop:st,line:st==="night"?"tm_offer_night":"tm_offer_dusk"}:null}
 /* a natural pause: the main screen free (nothing playing, nothing open) for TD_RULES.pause_s, then the one pace's ambient slot */
 function tdOfferTick(){var free=typeof askFree==="function"&&askFree()&&!G.scene&&!G.story&&!ui.tc&&!TD.offer&&worldOn();if(!free){TD.freeT0=0;return}var now=performance.now();if(!TD.freeT0){TD.freeT0=now;return}
-  if(now-TD.freeT0<TD_RULES.pause_s*1000)return;var o=tdOfferDue();if(!o||!sgPace("ambient").ok)return;tdOfferShow(o)}
+  if(now-TD.freeT0<TD_RULES.pause_s*1000)return;var o=tdOfferDue();if(!o||!unpromptedMayNow("time.offer").ok)return;tdOfferShow(o)}
 /* (Time, part 2) Lit like now's line under the real hour's offer (on the screen, not said): Expert today's sunset to the minute
    (sunsetMin, the SolarRule), and the museum's hours (the Day axis's Opening hours): open until its closing time, or closed now and when
    it opens; Fun none (its offer is the play's) */
@@ -137,16 +137,16 @@ function tdOfferSub(o){if(o.kind!=="hour")return"";var aud=audienceNow();if(aud=
   return out.join(" · ")}
 /* the minute of the day in Lisbon (0-1439) */
 function tdLisbonMin(d){return((d.getUTCHours()+tdLisbonOffset(d))*60+d.getUTCMinutes()+1440)%1440}
-function tdOfferShow(o){var Sm=sgMem();(Sm.offered=Sm.offered||{})["tod:"+o.kind]=Date.now();sgPaced("ambient","shown");tdOfferHide();var line=TXT(o.line),w=document.createElement("div");TD.offer=o;
+function tdOfferShow(o){var Sm=sgMem();(Sm.offered=Sm.offered||{})["tod:"+o.kind]=Date.now();unpromptedAfter("time.offer","shown");tdOfferHide();var line=TXT(o.line),w=document.createElement("div");TD.offer=o;
   w.innerHTML=compHtml("message",{form:"toast",stack:true,text:line,sub:tdOfferSub(o),role:"dialog",hook:"rt-offer td-offer",attrs:' aria-label="'+esc(line)+'" data-tdkind="'+o.kind+'"',
     actions:[{label:TXT("tm_offer_yes"),kind:"main",size:"s",width:"full",attrs:' data-tdo="yes"'}],quiet:[{label:TXT("ws_not_now"),kind:"soft",size:"s",attrs:' data-tdo="no"'}]});
   var d=w.firstChild;ph.appendChild(d);placeStopUi(d);say(line,function(){},function(){});emit("tod.offered",o.kind,o.stop);
-  clearTimeout(TD.offerT);TD.offerT=setTimeout(function(){if(TD.offer===o){tdOfferHide();sgPaced("ambient","ignored")}},OFFER_PACE.fold_s*1000)}
+  clearTimeout(TD.offerT);TD.offerT=setTimeout(function(){if(TD.offer===o){tdOfferHide();unpromptedAfter("time.offer","ignored")}},UNPROMPTED_PACE.offer.fold_s*1000)}
 function tdOfferHide(){ph.querySelectorAll(".td-offer").forEach(function(x){x.remove()});TD.offer=null}
 /* Show me: the control opens and the wall goes there (the hour: the Day axis glides to its stop; 1 November: the years to 1755 and the
    earthquake's morning opens); Not now: the pace counts it */
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-tdo]");if(!b)return;e.preventDefault();e.stopPropagation();feedback("tap");var o=TD.offer;clearTimeout(TD.offerT);tdOfferHide();stopSpeech();if(!o)return;
-  if(b.dataset.tdo!=="yes"){sgPaced("ambient","notnow");return}sgPaced("ambient","taken");if(!ui.tc)tcShow({host:"menu"});
+  if(b.dataset.tdo!=="yes"){unpromptedAfter("time.offer","notnow");return}unpromptedAfter("time.offer","taken");if(!ui.tc)tcShow({host:"menu"});
   if(o.kind==="date"){var h=axisHighlights("years").filter(function(x){return x.span&&parseDate(x.span.from).y===stopYear(stopOf("years",o.stop))})[0];if(h)tcHlOpen(h.id);else tcGlide(stopIndex("years",o.stop),"offer");return}
   tdGlide(stopIndex("day",o.stop),"offer")},true);
 on("screenChanged",function(){if(TD.offer){tdOfferHide()}TD.freeT0=0});
@@ -195,3 +195,5 @@ rowDemos(function(key){var m=/^D\.wall\.daySounds\.(\d+)\./.exec(key);if(m)retur
 on("modelSig.sig",function(h){return sigWant(/D\.wall\.daySounds\./)?h+"#daybeds:"+JSON.stringify((D.wall.daySounds||[]).map(function(x){return[x.stop,x.clip&&typeof swRecGain==="function"?Math.round(Math.max(0,Math.min(100,+x.vol||0))*swRecGain(x.clip)):0]})):h});
 on("modelSig.sig",function(h){return sigWant(/D\.wall\.dateSounds\./)?h+"#dates:"+JSON.stringify((D.wall.dateSounds||[]).map(function(x){return[x.md,x.clip&&typeof swRecGain==="function"?Math.round(Math.max(0,Math.min(100,+x.vol||0))*swRecGain(x.clip)):0]})):h});
 on("modelSig.sig",function(h){return sigWant(/D\.effects\.looks|D\.wall\.time\.axes\.\d+\.stops\.\d+\.look/)?h+"#tod:"+tdFrame():h});
+/* the one unprompted manager's record(s) of this module (services/unprompted.js, round L2e) */
+unpromptedDef("time.offer",{cls:"offer",kind:"ambient",priority:20,pace:"offer",el:".td-offer",name:"A time of day or date offer (dusk, 1 November)",node:"6.4",unity:"TimeOfferRule"});

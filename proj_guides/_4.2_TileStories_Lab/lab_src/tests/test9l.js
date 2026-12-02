@@ -67,8 +67,8 @@ const url = labUrl('#probe');
   ok('Let\'s go (a real click): Who\'s exploring, the first card\'s own screen in the pages (one home: two choices and Skip), step 2 of 3', a1 && r2[0] && r2[1] === 3 && r2[2] === "Who's exploring?" && r2[3] === 1 && r2[4] === 1, r2);
   await p.locator('#ph .gdpages .onb [data-onb="fun"]').click(); const a2 = await at('camera');
   const r3 = await R('[P.profile.audience,P.profile.asked,gdCtxBase().pace,gdPace({audience:"fun",length:lengthNow()}),(ph.querySelector(".gdpages .gdpg-t")||{}).textContent,(ph.querySelector(".gdpages .gdpg-l")||{}).textContent,(ph.querySelector(".gdpages .gdpg-pri")||{}).textContent]');
-  ok('Fun (a real click) sets the audience, and with it Fun\'s own Talkativeness in force (its pace for this visit length); then the camera: its title, “I need the camera to see the tiles. Nothing is recorded.”, Allow the camera',
-    a2 && r3[0] === 'fun' && r3[1] === true && r3[2] === r3[3] && r3[2] > 0 && r3[4] === 'Let me see the tiles' && r3[5] === 'I need the camera to see the tiles. Nothing is recorded.' && r3[6] === 'Allow the camera', r3);
+  ok('Fun (a real click) sets the audience, and with it Fun\'s own Talkativeness in force (its pace for this visit length); then the camera: its title, its line (what the camera sees is never recorded; a photo, a clip, a question about the view: round L2e), Allow the camera',
+    a2 && r3[0] === 'fun' && r3[1] === true && r3[2] === r3[3] && r3[2] > 0 && r3[4] === 'Let me see the tiles' && /^I need the camera to see the tiles\. What it sees is never recorded/.test(r3[5]) && r3[6] === 'Allow the camera', r3);
   await tap('[data-gdpg="camera"]'); const a3 = await at('camera:prompt');
   const r4 = await R('[!!ph.querySelector(".gdpages .gdpg-alert"),(ph.querySelector(".gdpages .gdpg-alert p")||{}).textContent,(ph.querySelector(".gdpages .gdpg-standin")||{}).textContent,G.gd.camPerm]');
   ok('Allow the camera (a real click): the phone\'s own request (a stand-in, said so), with the app\'s line', a3 && r4[0] && r4[1] === 'To see the tiles you point at. Nothing is recorded.' && /stand-in/.test(r4[2]) && r4[3] === 'ask', r4);
@@ -115,7 +115,7 @@ const url = labUrl('#probe');
   await fresh(); await launch('first'); await tap('[data-gdpg="next"]'); await at('camera'); await tap('[data-gdpg="camera"]'); await at('camera:prompt');
   await tap('[data-gdpg="sys:deny"]'); const c1 = await at('camera:refused');
   const cr = await R('[G.gd.camPerm,(ph.querySelector(".gdpages .gdpg-t")||{}).textContent,(ph.querySelector(".gdpages .gdpg-l")||{}).textContent,[].map.call(ph.querySelectorAll(".gdpages .gdpg-foot button"),function(b){return b.dataset.gdpg}).join(",")]');
-  ok('[camera] Don\'t Allow (a real click): “The camera is off”, how to allow it, Open Settings and Try again, no Skip', c1 && cr[0] === 'denied' && cr[1] === 'The camera is off' && /Settings › Camera/.test(cr[2]) && cr[3] === 'settings,retry', cr);
+  ok('[camera] Don\'t Allow (a real click): “The camera is off”, how to allow it, Open Settings and Try again, no Skip: Explore without the camera instead (round L2e)', c1 && cr[0] === 'denied' && cr[1] === 'The camera is off' && /Settings › Camera/.test(cr[2]) && cr[3] === 'settings,retry,explore', cr);
   await R('gdAdvance(30000)');
   ok('[camera] Never the wall without the camera: 30 s later still the camera\'s page, no tip, no Opening message', await R('!!ph.querySelector(".gdpages:not(.gd-out)")&&!G.gd.cur&&!P.gdVisitor.visit.pages&&gdVisitOf(P.gdVisitor,"opening").shown===0'));
   await tap('[data-gdpg="retry"]'); const c2 = await at('camera:prompt'); await tap('[data-gdpg="sys:deny"]'); const c3 = await at('camera:refused');

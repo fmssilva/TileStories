@@ -46,35 +46,8 @@ function suggestRank(anchor,memory,pool,ctx){ctx=ctx||{};var G=ctx.graph||[],now
 /* a suggestion's reason as Azu's line reads it: the facet and its value, and the place it comes from when the visit's memory gave it
    ("because you kept the Twin-tower church"); "" when it has none */
 function suggestWhy(c){var w=c&&c.why||{};return{f:w.f||"",v:w.v==null?"":w.v,from:w.from||""}}
-/* ----- the one pace of every unprompted offer (§5 F1, §6.7 rules 4-5) ----- */
-/* gap_min: How often (Experiences › 6.0 › Azu's offers: Rarely every 8 min, Sometimes every 4, Off never); first_min: an ask or a look not
-   before the visit's 3rd minute (the ambient offer answers the visitor's own lingering, so it may come at once); solemn_min: nothing for 2
-   minutes after a Solemn scene; asks_max: at most three unprompted asks a visit; notnow_max: three Not nows end the suggestions (an ask
-   still comes once); ignored: two ignored in a row double the gap; fold_s: an offer folds after 8 s (silence); order: when two are due at
-   once, the ask first (it improves what follows), then the ambient offer, then a look. Round P10.8 (_4.5 §5.1, E2): a show (a moment of
-   Experiences › 6.3, the route's finale) is offered once a visit (show_max), never within show_gap_min of another show or a scene
-   (lastBig), and never two shows in a row (lastBigKind); How often and the first minutes do not hold it (the finale is the route's) */
-var OFFER_PACE={gap_min:{rarely:8,sometimes:4},first_min:3,solemn_min:2,asks_max:3,notnow_max:3,ignored:2,fold_s:8,order:["ask","ambient","look"],show_max:1,show_gap_min:10};
-/* may an offer of this kind ("ask", "ambient", "look", "show") speak now? st: {often, t0 (the visit's start), last (the last unprompted
-   offer), ignored, notNow, asks, solemn (a Solemn scene now), solemnEnd, busy (a game, a sentence, a card, a panel, the welcome, another
-   offer), shows (the shows offered or played this visit), lastBig (when the last show or scene played), lastBigKind ("show" | "scene")}.
-   Returns {ok, why, at (when it may, if known)} */
-function offerPace(st,now,kind){st=st||{};var P=OFFER_PACE,gap=P.gap_min[st.often||"sometimes"];
-  if(gap==null&&kind!=="show")return{ok:false,why:"off"};if(st.busy)return{ok:false,why:"busy"};if(st.solemn)return{ok:false,why:"solemn"};
-  if(st.solemnEnd&&now-st.solemnEnd<P.solemn_min*60000)return{ok:false,why:"after a solemn scene",at:st.solemnEnd+P.solemn_min*60000};
-  if(kind==="show"){if((+st.shows||0)>=P.show_max)return{ok:false,why:"one show a visit"};if(st.lastBigKind==="show")return{ok:false,why:"never two shows in a row"};
-    if(st.lastBig!=null&&now-st.lastBig<P.show_gap_min*60000)return{ok:false,why:"a show or a scene less than "+P.show_gap_min+" min ago",at:st.lastBig+P.show_gap_min*60000};return{ok:true,why:""}}
-  if(kind==="ask"&&(+st.asks||0)>=P.asks_max)return{ok:false,why:"three asks"};
-  if(kind!=="ask"&&(+st.notNow||0)>=P.notnow_max)return{ok:false,why:"three not nows"};
-  if(kind!=="ambient"&&st.t0!=null&&now-st.t0<P.first_min*60000)return{ok:false,why:"the visit's first minutes",at:st.t0+P.first_min*60000};
-  var g=gap*60000*((+st.ignored||0)>=P.ignored?2:1);if(st.last!=null&&now-st.last<g)return{ok:false,why:"the gap",at:st.last+g};return{ok:true,why:""}}
-/* the pace's state after an offer: shown (it counts: the gap, an ask), taken (answered), ignored (it folded unanswered), notnow; a show
-   or a scene that played (outcome "played": a show counts once a visit, and both start the 10 minutes) */
-function paceAfter(st,kind,outcome,now){var s=Object.assign({},st||{});if(kind==="show"||kind==="scene"){if(outcome==="played"||outcome==="shown"){if(kind==="show"&&outcome==="shown")s.shows=(+s.shows||0)+1;if(outcome==="played"){s.lastBig=now;s.lastBigKind=kind}}return s}
-  if(outcome==="shown"){s.last=now;if(kind==="ask")s.asks=(+s.asks||0)+1}
-  else if(outcome==="ignored")s.ignored=(+s.ignored||0)+1;else if(outcome==="notnow"){s.notNow=(+s.notNow||0)+1;s.ignored=0}else if(outcome==="taken")s.ignored=0;return s}
-/* of the kinds due at the same moment, the one that speaks first */
-function offerFirst(kinds){var o=OFFER_PACE.order;return(kinds||[]).slice().sort(function(a,b){return o.indexOf(a)-o.indexOf(b)})[0]||null}
+/* the one pace of every unprompted offer (OFFER_PACE, offerPace, paceAfter, offerFirst) moved to the one manager's rules:
+   services/unprompted-plan.js (round L2e) */
 /* an in-tour ask answered: the setting it writes, or none (Not now, or silence: the default stays, §6.7 rule 5). ask: {answers: [[value,
    word]]}; pick: an answer's value, "notnow", or null (folded unanswered) */
 function askOutcome(ask,pick){if(pick==null)return{set:false,outcome:"ignored"};if(pick==="notnow")return{set:false,outcome:"notnow"};
