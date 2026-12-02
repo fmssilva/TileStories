@@ -151,29 +151,86 @@ WORKER MODEL: Opus + high (layout design in 4 formats, a new shared manager on s
 Report extras: the formats table (screen × format: designed / stretched); the manager's registry; the event list; each item's Unity path.
 System notes: no.
 
-## `And now: Unity block T1b -- Limpeza dos testes · the scene once per fixture, waits on conditions, a Feature handle per domain`
-GATE: Unity. Branch: `unity/m2-services` (Unity open: never switch branches). Lab rounds run beside you on Lab paths. Commit nothing. Current commit: 4eb2c30 (CORE green; F0a, F0a2, F0a3 in).
-**Heavy lock:** `C:/Users/franc/AppData/Local/Temp/ts_heavy.lock`; `owner.txt` = lane + tier + what + start time; never under `timeout`. A run needs ≥ 1.5 GB available, checked in the run step. Before every run: `EditorAutomation.Preflight()` (skill `unity-test-run` §1).
-Goal: `_Test_Suite_3.md` §9 F5 + F6, as designed in the T1 hand-off (`proj_guides/__night_diary.md` is not the source; the design is in `_Test_Suite_3.md` §9 and below). Test files and test helpers only; no runtime code. Every guarantee kept.
-Replaces: per-test scene load in `SearchSceneFixture` and the gallery fixtures (migrated to once per fixture + a per-test reset, behind a per-fixture opt-in until each fixture has run green; the old path deleted when the last fixture has moved); fixed sleeps `Wait(0.8f)` / `Settle(x)` (migrated to until-still / until-settled with a cap; the fixed forms deleted where replaced).
-First open: nothing visible changes; the same tests, the same names, shorter runs.
-Read: `_Test_Suite_3.md` (all), skills `test-suite-review`, `unity-test-run`, `unity-playmode-fixture`; `.clinerules/40-testing.md` §3; `TestKit/PlayMode/*` (`SearchSceneFixture`, `CardTestInput`, `TestWall`, `IsolatedVisitorState`); `StaticState.cs`; `DOMAIN_TEMPLATE.md`.
-Build:
-1. **F5 measure first:** one fixture's set-up and tear-down cost (PoiCardSceneTests: fastest test 2.18 s ≈ 2.1 s of scene), written in the report before any change.
-2. **F5 scene once per fixture:** `[UnityOneTimeSetUp]` scene load + a per-test reset: `SelectionEventBus.ResetState`, the config snapshot restored through the live-push entry, a new `IsolatedVisitorState` and a rebuilt `Card.State` / `Card.Events`, `ThemeController` mode, the mock camera's pose and FOV, `ARZoomState`, `StatusRamp` / `MarkerHierarchyResolver` (through `StaticState` where it owns them), objects a test added destroyed. Reuse `StaticState` and the F0a2 guards; no second list of statics.
-3. **The leak guard:** a state digest before and after each test (selection, card stop, theme, camera, visitor state keys, scene object count); a difference fails that test by name. Planted case: a test that leaves a selection is reported.
-4. **Roll-out per fixture, opt-in:** PoiCardScene first, then the other wall-scene fixtures, then the gallery fixtures; each fixture runs green alone before the next; a fixture that cannot share its scene (it changes scene-level state it cannot reset) stays per-test with the reason in a comment.
-5. **F6 condition waits:** `SearchSceneFixture`'s set-up `Wait(0.8f)` → until the wall is ready (capped); `CardTestInput.Settle(x)` (572 call sites) → `UntilStill` / `UntilSettled` with a cap = the old fixed time (never slower than today, never flakier: on timeout fail with what was still moving); the `Open` helpers; Search / LOD `Wait()`. Measure NavBar + PoiCardScene before and after.
-6. **A Feature handle per domain:** `[Category("<Domain>")]` on fixtures (Card, Wall, WallTime, Find, Guide, Services, PoiEditor, AppShell), so a Feature run is `category_names: ["<Domain>"]`; `40` §3 + `unity-test-run` name it (proposed lines in the report).
-7. **Quarantine entries name their block:** each `[Ignore]` reason ends with its block (the card's 27 → M2b "the card onto the global tokens"; the 4 "after the pilot" → M12a; the rest named); a guard: an `[Ignore]` without a block name fails.
+## `And now: Unity block F0b1 -- Editor rows from the index · a row is data, one binding rule, four generic drawers, proven on 1.2.1 · 1.2.5 · 1.5`
+**Architect decisions (2026-12-02, they win over the text below):**
+- The "before launch" index edits are YOUR step 0 (rows only, under the heavy lock, `render_index.py --check` at 0 before releasing it; no node, tab or part moved): the two 1.2.4 rows and node 1.3.2's four parts retagged to M2a; the four 1.2.3 rows retyped `passive`.
+- Binding rule accepted: `field` in the index, or one discovered `[EditorRow("<row id>")]` drawer; exactly one per row.
+- `source` accepted as the alternative to `options` for lists owned by code.
+- Words rows: M2a builds `WordsRow` on the word files' family (words per domain, each label on its element); not in F0b.
+- "(style's own)": today's mark stays; clearing a cell and Varies come with M2a's scope bar.
+- 1.5 showing one live row (Bright light from) before its block: accepted.
+**Split (2026-12-02): F0b = F0b1 + F0b2.** Two owners: F0b1 = the row model every domain copies (binding, dispatch, the drawers; Fable); F0b2 = the rest of 1.2 on it + the index's generated facts (`scope` chip, `shown`; pattern-following + script). One round would pass ~500 k.
+**Architect, before launch (index edits, then `render_index.py --check` at 0; the worker edits none of these):**
+- M2.0 rows with no Unity storage today get the block of the round that builds them: 1.2.4 `app.design-system.components.app-state-notices`, `…ui-components.components-card`; node 1.3.2 (its four parts `ap:start`, `ap:onb`, `s8onb`, `gd:g:pages` have no drawer) → M2a. Until then `M2.0` cannot be a built block.
+- 1.2.3's read-only lines typed `kind: row` + `data: D.theme` (`app.design-system.fonts`, `…primitives.type-roles`, `…ui-icons`, `…primitives.surfaces`) → `passive` (they store nothing: `DesignSystem.cs:185-225`).
+- Words rows: M2 holds 6 (`kind: words`, `cell: language`); `_5.2` §5 says `WordsRow` = M3. Decide: M2a builds it (with the word files' family) or the 6 move to M3.
+- "(style's own)": today a mark on the style's own option (`DesignSystem.cs:108`), no way back to an empty cell. `_5.2` §5 says "first". This round keeps today's; the empty-cell choice + Varies mark = M2a with the scope bar. Say if otherwise.
+**Facts the old text missed (they win over older lines):**
+- The index holds `kind`, `scope`, `check`, `until`, `when`, `effect`, and `data` / `options` / `range` / `cell` / `default` on **M2's** rows only (`render_index.py:59` `FIELD_BLOCKS = {"M2"}`). 1.2's rows (block M2.0) carry none: step 1 fills them.
+- `data` is a Lab path (`D.app.theme.accent`); Unity stores a knob in `theme.knobs[knob].cells` (`AppDesignSettings.cs:25-38`), Mode in `card_settings.default_mode` (`DesignSystem.cs:70,84-86`). No reflection path fits a knob: step 3's `[EditorRow]`.
+- `app.design` is a config-node family (`WallRegistrations.cs:16-18`, the record = `WallConfigData.app_design`); `ctx.Record<T>` takes only a typed record family (`EditorPartContext.cs:51`): a static drawer cannot reach it today. Step 2.
+- `ctx.Scope` is per part and holds only a language (`EditorPartContext.cs:37,58-61`): no Style · Mode, and M2's bar would set one context per part. Step 2.
+- "Bright light from" left 1.2.1 (index `moved`, L2d): its row is 1.5 `app.policy.performance.bright-light-from` (block M2, `range`, part `pol:perf`). The slider at `DesignSystem.cs:90-92` moves there, generic (the real `range` proof).
+- Edits made while a part draws are already one undo step + unsaved mark + live push (the window compares the documents around every part: `Outline.cs:146`, `EditorPartContext.cs:27-29`); `ctx.Edit` is for popups only. Generic rows add no second path.
+- Step 0, before step 1: `EditorPartRegistryTests` + `PoiEditorWindowHostTests` on the tree as it is; a red is fixed first, listed.
+GATE: Unity. Branch: `unity/m2-services` (Unity open: never switch branches). Starts after F0a + F0a2 + F0a3 + T1b are merged and the index edits above are committed; you are the only writer of `EditorIndex.json`. Heavy lock `%TEMP%/ts_heavy.lock` for every run; a run needs ≥ 1.5 GB available; every run starts through `EditorAutomation.Preflight()`. Commit nothing. Plan gate: `__AI_worker.md` §3.5.
+Goal: a decided row is drawn from its index entry (name, help, kind, options or range, cell, default) + **one** binding to its C# storage, so a plain M2 row costs one index line and no drawer code. Proof on real rows; no visitor-facing change; `app/design.json` byte-identical after open + Save.
+Replaces (none survives beside the new one):
+- `KnobNames` (`Services/Editor/Design/POIEditorToolWindow.DesignSystem.cs:31-37`), every typed row name and help string of `ap:look` and `ap:motion` (`:79-92`, `:108-109`, `:263-264`): **deleted**, read from the index;
+- `DrawLooksPart` / `DrawLooksSection` (`:56-120`), `DrawMotionPart` / `DrawMotionSection` (`:248-265`), `_showLooks`, `_showMotion`: **migrated** to generic parts (no `[EditorPart]`); their two views (Styles `:72-76`, presets `:254-260`) → `[EditorRow]` row drawers in `Services/Editor/Design/`;
+- the slider `:90-92`: **migrated** to 1.5's row; the ad-hoc `ScopeDimensions` + start look (`:69-70`, `:97-98`): **merged** into the host's scope;
+- hand-typed planned lines of later rows (`:119`; `:208`, `:241-243` go in F0b2): **deleted**, the dispatch prints them from the row's status + block;
+- `EditorPartContext._scope` (per part): **migrated** to the host;
+- `EditorPartRegistry.BuiltBlocks` literal (`EditorPartRegistry.cs:22`): **migrated** to the index's `builtBlocks`.
+- Stay hand parts this round: `ap:tok`, `ap:fonts`, `ap:type`*, `ap:icons`, `ap:frames`*, `ap:surf`, `ap:comp` (F0b2; * = step 5 here), `ap:uicues`, `ap:acts`, every other legacy partial.
+First open: Editor › 1 App › 1.2.1 Looks, fresh window: a foldout "Looks" with the index's rows in the index's order (Styles, Style, Mode, Bright light, the 14 knobs, the dimmed Formats line), names and (i) = the index's; the knobs edit the start look's cell as today. 1.2.5 the same. New: 1.5 shows one live row, "Bright light from", its other rows dimmed with their block. Nothing else moves.
+Read: `ctx.py PoiEditor`, `ctx.py Services --focus Editor`; `proj_guides/_6.1_Editor_Index/README.md` (shape, schema); `_5.2_Editor_Hierarchy.md` §5; skill `editor-rows`; `_5.1` "HOW TO USE"; `C_editor.md` §1 M1, M2, M7, §7; `PoiEditor/Editor/Shell/*`, `Kit/POIEditorToolWindow.FieldRows.cs`; `Services/Runtime/Rules/Scope/*`, `ThemeCellRule.cs`; `WallTime/Editor/WallTimeEditorPart.cs` (the static form).
+Editor nodes: 1.2.1, 1.2.5, 1.2.3 (`ap:type`, `ap:frames`), 1.5 (one row): row fields added. No row added, renamed, moved or re-scoped.
+Build (in order):
+1. **The row's fields in the index + `builtBlocks`.**
+   - `field` = `<family id>:<the file's key path>` (`app.design:motion_reduced`, `app.design:bright_light.mode`, `card:default_mode`), only on rows whose `data` root is `D.*` and whose storage is one plain field or one `List<ScopeCell>`. `data` stays the Lab's.
+   - `options` [{key, name}] typed in the index, **or** `source` naming the C# owner of a list that is never copied (the theme's styles, modes, a knob's options); never both. `range`, `cell`, `default` as M2's rows.
+   - Filled for the decided, editable, non-LAB value rows of 1.2.1 and 1.2.5 (knobs: `cell: style-mode`, `source`, no `field`); 1.5's row gains `field` only.
+   - Top level `builtBlocks: ["M1", "M2.0"]`; `render_index.py` reads it: a decided, editable, unflagged value row with a `D.*` root, of a built block (the row's own `block` wins over its node's), needs `cell` + (`options` | `range` | `source`); else a named error. `ROW_FIELDS` gains `field`.
+   - Acceptance: `render_index.py --check` 0 errors; one field removed from a 1.2.1 row → the named error (shown once); the Lab's `python build.py` still 0.
+2. **Unity reads them; the context gains what a generic row needs.**
+   - `EditorIndex.Row` gains only what this round's drawers and tests use: `Help`, `Kind`, `Block`, `Data`, `Field`, `Options`, `Range`, `Cell`, `Default`, `Source`, `Shows`; `EditorIndex.BuiltBlocks`; `EditorPartRegistry.BuiltBlocks` reads it. (`check`, `until`, `when`, `effect`, `defaultBy`, `perItem`, `keys`: read by the block that uses them.)
+   - **One scope per window, on the host:** `IEditorPartHost.Scope` (get / set) + `Dimensions`; default = the start look (the style and mode of `DesignSystem.cs:69-70`, one function) + the wall's first language. `ctx.Scope` forwards. M2's bar will write this one value.
+   - **Any family's document from the context,** config-node families included (`app.design`, `card`): through `WallDataFileMap`'s key → config path, never a new field on `WallConfigData`. Shape = Options table in the plan gate.
+   - Acceptance (`EditorPartRegistryTests` + a context fixture): the real index parses with `Options` / `Range` of 1.5's row equal to the JSON; `BuiltBlocks` = the index's; scope set on the host is what two different parts' contexts read; the context returns the live `app_design` object for `app.design` (same reference as the window's config).
+3. **The binding rule + its guard** (shell; names no part or row id: `TheShell_HoldsNoPartIdOutsideAnEditorPartAttribute` stays green).
+   - A row is bound by exactly one of: (a) `field`, resolved by reflection on the family's document: `string` / `bool` / `int` / `float` = a scalar, `List<ScopeCell>` = cells; (b) `[EditorRow("<row id>")] static void Draw(EditorPartContext ctx, EditorIndex.Row row)` in `<Domain>/Editor/` (found by `TypeCache`, the `TileStories.Editor` assembly only), for storage that is no plain field (the knobs' keyed cells), a view, or an Editor-state row (`ui`, `P`, `LAB` roots). It draws with the kit's family drawers, handing its own get / set / options.
+   - A row drawer takes a **target** (the document, or the item a list hands in) so a nested or per-item row resolves against its item; no list drawer here.
+   - Guard (`EditorRowBindingTests`, a pure function over a given index + types, one call on the real tree): every decided, editable, unflagged value row of a built block has (a) or (b), never both; every `field` resolves and its type fits `kind` + `cell` (`cell` ≠ `none` ⇔ `List<ScopeCell>`); every `[EditorRow]` id is a row of the index; a typed `default` is one of the `options` and equals the value of a fresh record at `field`; no `help` of a bound row names the Lab. Handed in, each red once: a wrong path, a `cell` on a scalar, both bindings, an unknown id, an unknown option, a default ≠ the record's.
+4. **Four family drawers + the dispatch, proven on 1.2.1 and 1.5.**
+   - Static, in `PoiEditor/Editor/Kit/` (a class, not a window partial), drawing through the existing `Draw*Field` rows (`FieldRows.cs:29-147`): **Choice · switch · number** (control from the field's type + `options` | `range`), **Cell** (reads and writes the host's scope cell through `ProfileValues` / `ThemeCellRule`; the style's own option marked as today; its `Problems` as warnings), **Reference** (`shows` value + "Edit in <node name> ›", selects the node's tab), **Passive** (name + (i); a value only from an `[EditorRow]`).
+   - Dispatch: a part with an `[EditorPart]` drawer → it, whole, as today. A part without one → a framed foldout (the part's name, state by part id) with its rows in the index's order: LAB skipped; `[EditorRow]` → it; a bound value row, `ref`, `passive` → its family drawer; anything else (status `later`, an unbound row, a family not built) → one dimmed line "name -- planned, block". A `group` = a plain foldout over its nested rows, same dispatch. A node is built when a part has a drawer or ≥ 1 drawn row (`Outline.cs:193-201`).
+   - Not built now (no real row; first user named): a greyed option with its reason → M2a's first dependent row; the bool control and nested groups are proven on a planted index + test host only (first real: M2a).
+   - Acceptance, real window (`PoiEditorWindowHost`):
+     - 1.2.1: each of the 14 knob rows, in each of the 4 Style × Mode cells (scope set on the host), shows that cell's resolved value and a pick changes only that cell of `app/design.json` (the other 3 + every other knob's text equal);
+     - Style, Mode, Bright light written through the choice drawer to `theme.style`, `card_settings.default_mode`, `bright_light.mode`; "Bright light from" at 1.5 writes `bright_light.threshold` within the index's `range`; 1.2.1 draws no slider;
+     - one Undo after each edit restores the file's text; the unsaved mark is set; `LivePlayModeDesignApplier`'s fingerprint changes;
+     - every row label and (i) drawn in 1.2.1 = the index's `name` / `help` (asserted per row, in index order); the Formats line comes from its row;
+     - a fresh LivingRoom: open + Save leaves `app/design.json` and `card.json` byte-identical;
+     - a planted index (3 rows: bool, nested group, unbound) draws a toggle, a foldout with its row, a dimmed line;
+     - `DesignSystemEditorTabTests`, `AppDesignHostTests` green, tightened or unchanged, never loosened.
+   - LOOK: captures of 1.2.1 and 1.5 before / after, dark skin, default width + 620 pt, compared row by row (order, control, (i) column, widths).
+5. **1.2.5 Motion and 1.2.3's passives.** `ap:motion`: presets view = an `[EditorRow]`; Under Reduce Motion = `field`; "Sound and haptics" = the reference drawer (its `to` resolves, the jump selects tab 1 at 1.4). `ap:type`, `ap:frames`: Text steps, Shapes, Playful frames = passive rows with their value from `[EditorRow]`s; their hand parts deleted.
+   - Acceptance: Under Reduce Motion writes `motion_reduced`, Undo restores; the reference row's click selects 1.4's tab; the three passive rows show today's values (asserted against `TextStepRule`, the motif options, the frames folder); `DesignSystem.cs` holds no name or help literal of a migrated row (grep in the report) and no `KnobNames`.
 TEST PLAN:
-- Baseline: none (4eb2c30 green).
-- Tier Feature per fixture moved (named), ≤ 10 min per run. After F5: one CORE. After F6: one CORE. Shared ground.
-- No FULL: the Architect runs it at night and compares with 41.9 min (PlayMode 920 pass, 225 ignored).
-- Never widen on your own.
-Stop when: 1-7 done, per-fixture times before/after in the report, both COREs green, `_Test_Suite_3.md` §10 "measured" filled. Budget stop: 1-4, then 5 on NavBar + PoiCardScene only; hand off the rest.
-Docs: `_Test_Suite_3.md` §10; `unity-test-run` §5 times (proposed lines, the Architect applies); `DOMAIN_TEMPLATE.md` if a test step changes.
-Out: runtime code; Lab; device builds. Paid calls: none. Git: none.
-WORKER MODEL: Opus + high (shared test ground on a written design). SUBAGENTS: none in Unity.
-Report extras: the fixtures moved / kept per-test with reasons; times before → after per fixture, CORE and the FULL estimate; flakes seen.
-System notes: yes.
+- Baseline: step 0's two fixtures (the index moved since the last CORE: 7e70069).
+- Feature, per step (EditMode): 1 `render_index.py --check`, Lab `python build.py` · 2 `EditorPartRegistryTests`, the context fixture · 3 `EditorRowBindingTests` · 4 the family-drawer fixture, `DesignSystemEditorTabTests`, `AppDesignHostTests`, `PoiEditorWindowHostTests`, `WallDataStoreTests`, the Live push fixtures (`Card/Tests/Live`) · 5 the same drawer fixture + `EditorPartRegistryTests`.
+- End: **one CORE** (`Core` PlayMode + full EditMode, ~9 min; shared ground: the Editor shell and registry, the host's scope, `app/design.json`'s write path).
+- Gates: zero failures; new tests by name; captures opened and judged; times per run.
+Stop when: 0-5 built, every acceptance shown, CORE green. **Budget stop order:** 1 → 2 → 3 → 4 → 5; past ~450 k tokens hand off 5 to F0b2. Never a half-moved part: `ap:look` wholly generic or wholly as before.
+Docs: `_6.1_Editor_Index/README.md` (`field`, `source`, `builtBlocks`, how Unity reads a row); `DOMAIN_TEMPLATE.md` steps 20 + 24 (a plain row = an index line; `[EditorRow]`; `builtBlocks` in the index); proposed lines for `_5.1`, skill `editor-rows` and `10` §1.4 → the report (the Architect applies); file headers; `ctx.py --check`.
+Out (waits, with its owner):
+- **F0b2:** 1.2.2-1.2.4's remaining parts, the scope chip, generated `shown`.
+- **M2a:** the scope bar's UI (0.2), the empty-cell choice + Varies, greyed options with their reason, `PickRow`, `MediaRow`, `ItemListField`'s first callers + per-item rows, the list accordion's first use, Mode's own row in `app/design.json`, the `effect` rows' behaviour, Words (if decided above). **M2b:** `CueRow`. **M2c:** `ElementFoldout`'s one ▶ (`show`), `ActionRow`, tab 9 from `check`, `until` marks.
+- **M3:** `ListAccordion` in full, `PresetCompose`, `SpecificMarker` on per-part drawers.
+- Never Unity's: rows flagged LAB (skipped by the dispatch).
+- Making `app.design` a typed record family, any data file's shape, `.clinerules/`, skills. Paid calls: none. Git: none.
+WORKER MODEL: Fable + high, because every later Editor row copies this binding, dispatch and the drawers; the acceptance is testable but the shape is new. SUBAGENTS: Unity single owner; one read-only for the 1.2.1 / 1.2.5 rows' `options` / `default` from the theme data and the record's initializers (Sonnet + medium), checked by `render_index.py` + step 3's guard.
+Report extras: the Options tables (document access, `[EditorRow]` form for the 14 knobs); rows per family drawn now; of all decided rows by `kind` + `cell`, how many the dispatch covers with (a) alone; lines removed from `DesignSystem.cs`; each guard's planted case; helps that named the Lab. System notes: yes (the 4th-5th round since the last).
+
+---
