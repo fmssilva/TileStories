@@ -114,203 +114,48 @@ Stop when: the walk table is complete with every verdict good or named open with
 Out: On tap (2.7; its own round next), new features, Unity files. Paid calls: none.
 Report: round-close template + the walk table (action or row | variant | format | print | verdict | fixed or open); a PT-PT OK page with the best prints per screen; exact paths; commit message.
 
-## `And now: Unity block M2a1 -- Services · Instrumentos do estudo: sessão, ficheiro local, Novo visitante, exportar`
-**Architect decisions (2026-12-02; they win over the text below):**
-- L2e is committed (62beb22): its index rows are in. `EditorRowDrawersTests.cs:119` is already unpinned (reads the row's block).
-- Your step 0, under the heavy lock, before any C#: `M2a_brief.md` "Architect, before launch" items 2 and 3 (sub-block ids in `render_index.py`; the M2a1 / M2a6 / M2b retag listed there), `render_index.py` then `--check` at 0. No node, tab or part moved.
-- D1: New visitor keeps the adaptation switch and the recorded session files (the `study` slice) and the packs. D2: a kill mid-visit continues the same session and file. D3: `place tap` stays in event list v1. D4: the development build's local crash file stays; no code change.
-- Item 12: AppShell registers Services-owned app files (`AppShellRegistrations.Register(families)`, guarded; descriptor owner "Services").
-- Item 8: the kit's central `SaveSlices.V1` / `EventListV1` are the frozen reference only; owners register their own.
-- Event names: take the Lab's (`lab_src/src/services/study-plan.js` `STUDY_EVENTS`, committed) + `place tap`; a kit worker (K3) re-syncs the kit beside you: read the kit files at STEP 1, not from this text.
-- Also in this round (small, first): a lone row named like its part draws flat, without the doubled title (Fonts, UI icons, Surfaces, Components), in `EditorRowDispatch`.
-- Flow per step (new rule): implement → compile → visual walk (skill `visual-check` §1: every button pressed, every state, every Editor row changed and its effect seen; prints judged; table in the report) → automatic tests.
-- A Lab worker (L2f) and a kit worker share the heavy lock; the Lab worker may write `EditorIndex.json` rows of 1.3.x: re-read under the lock before each index write.
-GATE: Unity. Branch: `unity/m2-services` (Unity open: never switch branches). Starts after F0b2 (01630a6) and after L2e's index edits plus the Architect's retag are committed (§1-3 above). You write only `builtBlocks` + `indexParts` (step 9). Heavy lock `%TEMP%/ts_heavy.lock` for every run; a run needs ≥ 1.5 GB available; every run through `EditorAutomation.Preflight()`. Commit nothing. Plan gate: `__AI_worker.md` §3.5.
-Goal: every study session leaves one readable file on the tablet. The file starts only after a Yes, is closed by New visitor, and is shared without a cable. Each event carries the session id and the app's version + build, and the adaptation switch is recorded at the session's start. Every piece of visitor state belongs to a slice its owner registers, and New visitor clears all but `packs` and `study`. No visitor-facing screen this round (consent view: M2a6; Help and about: M2b). The researcher drives it from the device's dev panel.
-Replaces (none survives beside the new one):
-- `DeviceStateStore.App = new PlayerPrefsCardStateStore()` (`Services/Runtime/Saves/DeviceStateStore.cs:11`): **migrated** to the slice file store (one file per slice in `persistentDataPath/saves/`).
-  - `PlayerPrefsCardStateStore.cs`: **deleted**. No import of old PlayerPrefs values (a dev tablet's test state; say so).
-  - Its pins, **rewritten** on the new store: `PoiCardSceneTests.cs:563` and `VisitorStateIsolationTests.cs:61` (`IsInstanceOf<PlayerPrefsCardStateStore>`); `CardLocalStateTests.cs:143-160, :183` (PlayerPrefs itself).
-  - The PlayerPrefs allow-list line `VisitorStateIsolationTests.cs:24`: **deleted** (shrink-only: zero lines left).
-- The undeclared visitor keys: **stay as they are, now declared by their owner's slice**:
-  - `CardLocalState.KeyPrefix` "ts.card." (`Card/Runtime/State/CardLocalState.cs:20`, language + mode keys included until M2a2 moves them to `profile`);
-  - `UiCueService.SoundsKey` / `VibrationKey` (`Services/Runtime/Ui/Cues/UiCueService.cs:16-17`) → `prefs`;
-  - `RecentSearchesManager.PREFS_KEY` (`Find/Runtime/Query/RecentSearchesManager.cs:14`) and `ViewModeControl.LastViewPrefsKey` (`Find/Runtime/Screen/Search/ViewModeControl.cs:15`) → `find`. It is registered now, ahead of M10, because New visitor must clear a participant's searches.
-- `AppDiagnosticsBoot.cs:26` `ConsentAnswer.Unasked` (a constant): **migrated** to the stored answer. A Yes given later starts the recorder then (the boot runs once, :21).
-- `FrameTimeWindow` (`DevTools/Device/FrameTimeWindow.cs:8`, dev builds only): **migrated** to Services, so the frame event runs in every build. `FrameTimeReadout` (`DevTools/Device/FrameTimeReadout.cs:12`) **stays** as the dev read-out over it.
-- `DevSettingsPanel` (`DevTools/Device/DevSettingsPanel.cs:12-71`): **merged**. It gains the Study section; the Ask key and the tour step stay.
-- `ICardEvents` / `LogCardEvents` (`Services/Runtime/Metrics/ICardEvents.cs:6`, `LogCardEvents.cs:59`; set at `Card/Runtime/Sheet/Screen/PoiCardHost.cs:79`): **stay**. The card's block events (feedback, poll, collect, nav_jump) are not in v1 (M13 declares answers).
-- Shell polish from F0b:
-  - `EditorRowDrawersTests.cs:119, :305` block literals: **migrated** to the index's block;
-  - a lone row named like its part, drawn twice (Fonts / Fonts, UI icons / UI icons, Surfaces / Surfaces, Components / Components; `EditorRowDispatch.cs:68` flattens only a group): **merged** into the flat form.
-First open:
-- Tablet, fresh install of the dev build: the app looks and behaves as before (no consent asked: M2a6).
-- Tap the frame-time read-out. Developer settings shows a **Study** section:
-  - session "no session";
-  - version "1.0.0 (N)";
-  - Adaptive: On;
-  - Consent: Not asked, with Yes and No buttons;
-  - New visitor;
-  - Export sessions (0 files).
-- Yes → a readable id (`K7M-3PQ`) shows. A place tapped, a card opened and closed, a search: Export sessions opens Android's share sheet with `tilestories-session-K7M-3PQ.jsonl`.
-- POI Editor:
-  - 1 App › 1.7 Feedback shows three DEV lines live (the event's fields, the event list v1, the session's file); its other rows are dimmed with their block;
-  - 1.3.3 › Help and about shows "What the app remembers", one line per registered slice.
-Read: `ctx.py Services --focus Runtime/Saves`, `ctx.py Services --focus Runtime/Metrics`, `ctx.py AppShell`, `ctx.py DevTools`; `_6.8` README §7 (all), PORT_MAP §16, §17, §21; `_6.0` §3 (slice table + "One Forget"), §4.6, §9 Privacy; `DOMAIN_TEMPLATE.md` steps 10, 17, 19, 24 + "Hand edits left"; `Plugins/Android/SecureKeyStore.java` + `Services/Runtime/Secrets/SecretStore.cs` (the native bridge to copy); `TestKit/EditMode/Guards/CompositionRootGuardTests.cs` (the guard form); `Services/Runtime/Diagnostics/CrashReportRecorder.cs` (the append-and-flush form); skills `unity-playmode-fixture`, `unity-test-run`, `visual-check` (STEP 1), `editor-rows`.
-Editor nodes: 1.7 (`ap:feedback`: `app.feedback.the-event-s-fields`, `app.feedback.event-list`, `app.feedback.session-file`); 1.3.3 (`set:help`: `app.screens.settings-and-you.what-the-app-remembers`). No row added, renamed or moved. You write `builtBlocks` += `M2a1` and `indexParts` += `ap:feedback`, `set:help` (step 9 only).
-Guards, every one in this round: a pure function over a given list + one call on the real tree; a planted case handed in, never left in a scanned assembly; precondition > 0 scanned.
-Build (in order):
-0. **Fixes first + baseline.**
-   - Run `EditorPartRegistryTests`, `EditorRowBindingTests`, `EditorRowDrawersTests`, `PoiEditorWindowHostTests` and `VisitorStateIsolationTests` on the tree as it is (L2e's index moved). List any red and fix it first.
-   - (a) `EditorRowDrawersTests.cs:119, :305`: the planned line's block comes from `node.BlockOf(row)`, never a literal.
-   - (b) A part whose only row bears the part's name draws flat: the foldout's title stands for the row, which draws its value and (i) without its name again.
-   - Acceptance: the drawer fixture is green on the working index. Captures of 1.2.3 and 1.2.4 (dark skin) show no doubled title.
-1. **Place the kit's instruments** (no edit beyond namespaces):
-   - Kit `Runtime/Rules/Study/{SessionIdRule,MetricEventList,SessionLineRule}.cs` → `Services/Runtime/Rules/Study/`;
-   - `Rules/Saves/SaveSliceRegistry.cs` → `Services/Runtime/Rules/Saves/`;
-   - `Rules/Consent/MetricsEventRule.cs` → `Services/Runtime/Rules/Consent/`;
-   - tests `ServicesStudyTests`, `ServicesSaveSliceTests`, `LabDeviceStateFixture` → `Services/Tests/EditMode/`;
-   - the kit's `ServicesConsentTests` replaces Unity's (5 → 7 tests).
-   - Keep Unity's `EffectKinds.cs`. Nothing else from parts 2-5.
-   - Acceptance: compiles; the 15 tests (4 + 4 + 7) are green in Unity; `RulePurityTests` is green over the new folders; a re-run grep finds that no placed type name existed before (list it).
-2. **Save slices: one owner registers each; the slice file store.**
-   - **Composition** (as `AppDocumentFamilies.Build`, `AppShell/Runtime/AppDocumentFamilies.cs:13-19`): `AppSaveSlices.Build()` composes from:
-     - `ServicesRegistrations.Register(SaveSliceRegistry)`: `profile` (empty until M2a2), `prefs`, `consent`, `packs` (Keep), `study` (Keep);
-     - `CardRegistrations.Register(…)`: `card`;
-     - `FindRegistrations.Register(…)`: `find`.
-     Each declaration names Unity's own keys. `SaveSlices.V1` stays the reference table: a test compares ids, owners and forget kinds.
-   - **Callers:** the composition is called by boot (`AppBoot.cs:10-15`), by the Editor at load (the POI Editor clears card state through the store: `PoiEditor/Editor/DetailCard/POIEditorToolWindow.DetailCard.cs:194, :216`) and by tests. No lazy self-filled static.
-   - **The store:** `SliceFileStore : ICardStateStore`, one file per slice under `<root>/saves/` (`SaveFileRule.FileName`, format "slice", the declaration's version).
-     - At load, `SaveFileRule.Action` gives Fresh / Current / Migrate / Reset, each with its log line.
-     - A key no slice declares is refused: an error in the Editor and dev builds, never saved.
-     - `ICardStateStore` gains `Keys` (the memory store has it: `MemoryCardStateStore.cs:14`). `DeviceStateStore.App` = the store at `persistentDataPath`.
-     - **Reserved v1 fields** (`_6.0` §3 "Reserved fields"): `consent` holds `who` ("" until M2a6); `study` holds `condition` ("" until M2b).
-   - **Guards:**
-     - `EveryDomainsSaveSlices_AreInAppSaveSlicesBuild` (reuse `CompositionRootGuardTests.NotComposed<T>`, :34; planted case handed in);
-     - each key constant above resolves to its slice through `OwnerOf`; a planted undeclared key is refused.
-   - Acceptance (EditMode, a temp root):
-     - write, then a new store on the same root reads it back;
-     - a newer-version file resets (logged) and is rewritten at the next save; a corrupt file resets;
-     - the composed ids are `profile, prefs, consent, packs, study, card, find`;
-     - the guard's planted case is red once;
-     - never a half-moved store: PlayerPrefs and the slice store are never both live.
-3. **New visitor / Forget, one act.**
-   - `VisitorReset.NewVisitor()` (Services): the one call for the dev panel now and for M2b's Settings › Help and about › New visitor. It:
-     1. runs `registry.Forget()`'s plan on `DeviceStateStore.Current`;
-     2. ends the session (`session end`, ms = the session's length; the file closed);
-     3. makes a new anonymous id (`ConsentRule.NewAnonymousId`) and sets consent back to Not asked;
-     4. raises one typed event, `VisitorReset.Done` (StaticState entry). Hosts that cache visitor state listen: the card closes (`SelectionEventBus.Clear`); Find reloads Recent; cues re-read their switches.
-   - Never `StaticState.ResetAll` (it drops the wall's palettes: `AppShell/Runtime/StaticState.cs:14-15`).
-   - Acceptance (PlayMode, LivingRoom, isolated state):
-     - set up: a quiz answered, "lamp" searched, sounds off, consent Yes;
-     - after New visitor: the answer is gone, Recent is empty, sounds are on, consent is Not asked, the anonymous id is new, and the old file ends with `session end`;
-     - a `packs` entry and the adaptation switch survive.
-4. **Consent state, the session, the local sink, the metrics port.**
-   - `StudySession` (Services, composed at boot, reset by StaticState). `Answer(yes | no)` is called from the dev panel now and from M2a6's consent view later.
-     - **On Yes:** `SessionIdRule.New`, then `session start` (`what = EventListV1.StartWhat(adaptation)`, plus today's profile fields: lang = the card's shown language, look = `ThemeController` style · mode; aud / len empty until M2a2), then `app consent` with what = yes.
-     - **On No:** no file, no line.
-     - **A relaunch with Yes stored** continues the same session (same id, same file, no second start; developer decision D2). Only New visitor ends a session.
-   - `SessionFileSink` (Services):
-     - each event goes through `MetricsEventRule.CleanDeclared(visit, list, …)`, then `SessionLineRule.Line` + "\n" is appended to `<root>/sessions/` + `SessionLineRule.FileName(id)`, only while `SessionLineRule.MayWrite(answer)`;
-     - every line is flushed at once (the form of `CrashReportRecorder.cs:38-48`); an IO failure is one warning, never a throw.
-   - **The port:** `AppMetrics.Log(feature, ev, what = null, ms = null, n = null)` (Services, StaticState entry), the one call every domain makes. An undeclared pair writes nothing and gives one dev warning.
-   - **The event list:** composed like the slices (`AppMetricEvents.Build()`) from each owner's `Register(MetricEventList)`:
-     - Services: `session`, `app`, `frame`;
-     - Card: `card`;
-     - Wall: `place` (`WallRegistrations` gains the overload);
-     - Find: `search`;
-     - `study mark` is M2b's.
-     Guard: `NotComposed` again. Parity: the composed list = `EventListV1.M2a` without `study` (the v1 freeze; L2e's names re-synced in M2a6 unless K3 lands first).
-   - `AppDiagnosticsBoot.cs:26` reads the stored answer.
-   - **Isolation:** `IsolatedVisitorState` (`TestKit/PlayMode/IsolatedVisitorState.cs:11-26`) also sends the sink and slice roots to a temp folder. A full test run leaves `persistentDataPath/saves` and `/sessions` unchanged (listing before = after, in the report).
-   - Acceptance (EditMode, temp root):
-     - No → no file;
-     - Yes → one file named by the readable id, first line `session start` with `adapt=on`, every line with `v`, `id`, `session`, `app` = "<version> (<build>)";
-     - a relaunch appends to the same file;
-     - New visitor writes `session end` with ms, and the next Yes opens a new file with a new id;
-     - a broken last line is skipped by `SessionLineRule.Events` (the kill case);
-     - an undeclared pair writes nothing.
-5. **Version + build; the adaptation switch.**
-   - `AppVersion` (Services): `Application.version` + the build number: on Android the package's versionCode through `AndroidJavaObject` (as `SecretStore.cs:49-61`); in the Editor 0. `SessionIdRule.AppStamp(version, build)`.
-   - `DeviceBuild.BuildAndroidDevelopment` (`AppShell/Editor/Build/DeviceBuild.cs:50`) sets `AndroidBundleVersionCode` to a rising number for the build and puts the old value back after, so `ProjectSettings.asset` stays unchanged in git. Recommended source: `git rev-list --count HEAD`; the Options table may say otherwise. The `.build.log` "Identity" line (:126-127) prints it.
-   - The adaptation switch: the `study` slice's `adaptation` (on by default). It is set from the dev panel, kept by New visitor (D1), and read at each session start. Its effect (off = one fixed profile for all) lands with the ProfileService in M2a2: recorded only until then.
-   - Acceptance:
-     - EditMode: the Editor's stamp is "1.0.0 (0)"; a planted build number reaches every event's `app`; switch off → the next start line holds `adapt=off`, and New visitor keeps it;
-     - the version-code choice is a pure function, tested; the build log names it (from a DeviceBuild only if one is due: never a build for this check).
-6. **Export sessions, no cable.**
-   - Android:
-     - one Java class `pt.tilestories.share.SessionShare` plus a minimal `ContentProvider` of our own;
-     - no androidx: the last build's gradle has none (`TileStories/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build.gradle:5-13`), while `gradle.properties:24` sets `useAndroidX`;
-     - the provider is declared in `Plugins/Android/AndroidManifest.xml`: authority `pt.tilestories.app.sessions`, read grant only, the sessions folder only;
-     - the share is `ACTION_SEND_MULTIPLE` with every session file, newest first, `text/plain`.
-   - The Services port `ISessionExport`: the Android implementation, plus an Editor / desktop one that logs the folder path (no window opens). The pure part: `SessionExportRule.Files(listing)` returns the session files only, newest first, never a slice or crash file.
-   - Acceptance:
-     - EditMode: the rule (a planted crash file and a slice file are excluded);
-     - PlayMode: the panel's Export button calls a fake port with exactly the session files;
-     - device (Thu 17 Dec, skill `device-session`): the share sheet opens and Quick Share or Drive receives the file. Report it as "device check pending", never as done.
-7. **The v1 events from their owners** (one `AppMetrics.Log` line each; call sites listed in the plan gate):
-   - `place tap` where the visitor taps a marker. The selection is `SelectionEventBus.Select` → `OnMarkerSelected` (`Wall/Runtime/Selection/SelectionEventBus.cs:14`); a search result's select is not a tap (find the marker's tap site).
-   - `card open` in `PoiCardHost.Show` (`Card/Runtime/Sheet/Screen/PoiCardHost.cs:183`, after `ShownPoiId` is set) and `card close` in `Close` (:243). Close carries ms = the dwell and n = the blocks that came into view while open (`NavController.TargetViewed`, `Card/Runtime/Navigation/Screen/NavController.cs:90`, or what the plan gate finds).
-   - `search use`: what = `text` at the submit (`Find/Runtime/Screen/Search/SearchUIHost.cs:151`, `:217`); what = `filter` at the filter tray's apply. Never the words typed.
-   - `frame perf`, once a minute while a session is open: ms = p95 of the minute's frames (a pure function under `Rules/`); what = "" until M2a4's thermal port. The sampler sits on an app object AppShell creates at boot.
-   - `app error`: errors and exceptions from `Application.logMessageReceived`, what = the first 40 characters (`MetricsEventRule.WhatMax`). At most 20 a session; never re-entrant (an error inside the sink logs no event).
-   - Acceptance (PlayMode, LivingRoom, consent Yes, temp root, injectable minute):
-     - steps: tap a place, open and close its card, a text search, a filter, one minute of frames, one planted `LogError`;
-     - read back with `SessionLineRule.Events`: exactly one of each v1 kind, in order (session start, app consent, place tap, card open, card close with ms ≥ 0 and n, search use ×2, frame perf, app error).
-8. **The researcher's controls** (`DevTools/Device/DevSettingsPanel.cs`, developer English, no visitor words). A Study section:
-   - the session id (or "no session") and the version stamp;
-   - Consent Not asked · Yes · No;
-   - Adaptive On · Off;
-   - New visitor (one confirm: Start again · Cancel);
-   - Export sessions (n files).
-   - The gesture that opens it, Mark, Lock and the condition: M2b.
-   - Acceptance:
-     - PlayMode (panel built over a temp-root store + fake export): one real test per button. Yes → id + file; No → no file; Off → stored; New visitor → confirm → reset; Cancel → nothing; Export → the port with the files;
-     - LOOK: captures at phone portrait (390 pt) and tablet landscape, judged (nothing clipped, 44 pt targets).
-9. **The rows from the index.**
-   - Add `M2a1` to `builtBlocks` and `ap:feedback`, `set:help` to `indexParts`, under the heavy lock; `render_index.py --check` 0; `shown` regenerated.
-   - The four rows draw live as passives with a value from an `[EditorRow]` (F0b1's form, `Services/Editor/Design/DesignRows.cs`):
-     - the event list v1: the composed list, its features and pairs;
-     - the event's fields: `MetricsEventRule.Fields`;
-     - the session's file: the name pattern and the device folder;
-     - what the app remembers: the composed slices, one line each, Cleared or Kept.
-   - Other rows of the two parts stay dimmed with their block from the index.
-   - Acceptance:
-     - real window (`PoiEditorWindowHost`): each row's name and (i) = the index's; each value = its composed registry (asserted); the dimmed lines carry the index's block;
-     - `EditorRowBindingTests`, `EditorPartRegistryTests`, `EditorShownRuleTests` and the Lab's `python build.py` are green;
-     - LOOK: captures of 1.7 and 1.3.3, dark skin, default width + 620 pt.
-TEST PLAN:
-- Baseline: step 0's five fixtures (the index moved since the last CORE: L2e).
-- Feature (`[Category("Services")]` + the touched fixtures), per step:
-  - 1: the three kit fixtures, `RulePurityTests`;
-  - 2: the store fixture, `CompositionRootGuardTests`, `VisitorStateIsolationTests`, `StaticStateGuardTests`, `CardLocalStateTests`, `RecentSearchesManagerTests`, `UiCueTests`, `DetailCardEditorTabTests` (its store cases: `:2281`, `:2341`, `:2389`);
-  - 3: the New visitor flow (PlayMode);
-  - 4: the sink fixture, `ServicesConsentTests`, the diagnostics verdict;
-  - 5: the version fixture, `DeviceBuildTests`;
-  - 6: the export rule, the panel's Export;
-  - 7: the read-back flow, `PoiCardSceneTests` (its store case), Find's search scene fixture;
-  - 8: the panel fixture;
-  - 9: `EditorRowDrawersTests`, `EditorRowBindingTests`, `EditorPartRegistryTests`, `PoiEditorWindowHostTests`, `render_index.py --check`.
-- End: **one CORE** (`Core` PlayMode + full EditMode, ~9 min). Shared ground: `DeviceStateStore` (every domain reads it), boot's composition, every assembly's isolation.
-- Gates: zero failures; new tests present by name, each seen red once; `persistentDataPath` untouched by the run; captures opened and judged; times per run. FULL = the Architect's night run after the merge.
-Stop when: 0-9 built, every acceptance shown, CORE green. **Budget stop order:** 0 → 1 → 2 → 3 → 4 → 5 → 6 → 8 → 7 → 9. Past ~450 k tokens, hand off the rest in that order (7 and 9 become M2a2's first steps). Step 2 is finished or reverted, never half.
-Docs:
-- `DOMAIN_TEMPLATE.md`:
-  - step 17: visitor state = a slice in `<D>Registrations.Register(SaveSliceRegistry)`; the store routes keys by slice;
-  - a new step after 18: a domain's events = `Register(MetricEventList)` + `AppMetrics.Log`;
-  - "Hand edits left" gains `AppSaveSlices.Build` and `AppMetricEvents.Build`, guarded by `CompositionRootGuardTests`.
-- File headers; `tools/structure/notes.tsv` for `Rules/Study`, `Rules/Saves`, `Runtime/Study`; `ctx.py --check`.
-- Proposed lines → the report (the Architect edits): `_6.0` §3 slice table (`find` registered at M2a1, the `study` row, Keep); `_6.8` README §7.4 (what landed).
-Out:
-- **M2a2:** the profile fields aud / len, the switch's effect, `profile change`.
-- **M2a4:** the thermal state, outbox, log discipline.
-- **M2a6:** consent view, guardian + assent, `app/feedback.json` and its rows (metrics, ages, words), the unprompted manager.
-- **M2b:** Help and about's id + version lines, Settings' New visitor action, the panel's gesture, Mark / Lock / condition.
-- **M13:** card answers as events.
-- **PUB:** remote senders.
-- Renaming the card-named `ICardStateStore` (FUTURE); `.clinerules/`; skills.
-- Paid calls: none. Git: none.
-WORKER MODEL: Fable + high. Every later block copies these patterns (`_6.0` §4.4 recipe 4e: its slice, its events): the slice and event registrations, the visitor-reset event and the session's lifecycle. The store swap is shared ground every domain reads. SUBAGENTS: Unity single owner; one read-only (the call sites of `DeviceStateStore`, `SelectionEventBus.Select`, the search submit / filter, the blocks-in-view signal), Sonnet + medium.
-Report extras: the composed slice and event tables; Options tables (store layout, build-number source, the share provider); the `persistentDataPath` listing before / after the run; a sample session file (the PlayMode flow's lines); each guard's planted case; tests by fixture. System notes: no.
-
----
+## `And now: Unity block M2a2 -- Services · Perfil e barra de âmbito: perfis, a barra de âmbito do Editor, a primeira lista com linhas por item`
+**Architect facts (2026-12-02 night; they win over the outline below):**
+- This section is an outline, not a full brief: your STEP 1 plan IS the brief. Write it in the M2a1 brief's shape (`_6.15_Foundation_Review/M2a_brief.md`, section M2a1: Replaces with file:line, First open, steps with acceptance, TEST PLAN, stop order) and hand it back at the plan gate.
+- M2a1 is merged (8066be0): `SaveSliceRegistry` + `SliceFileStore`, `AppSaveSlices.Build()`, `StudySession`, `AppMetrics`, `VisitorReset.NewVisitor` / `AppStudy.NewVisitor()`, the dev panel's Study section, `builtBlocks` has M2a1. Read its files before planning; copy its registration idiom.
+- Carried over from M2a1, do them first (small): (1) the POI Editor's Forget (4.8) calls `AppStudy.NewVisitor()`; its three tests rewritten to the new contract (one model for "new visitor"); (2) index: hoist the three `set:help` rows of 1.3.3 to node level (rows only, under the lock, `render_index.py` + `--check` 0) so "What the app remembers" draws; print it; (3) tests that exercise `search use` (text + filter chip) through real input; (4) register the `profile` event (`profile change`) with this round's ProfileService.
+- Kit: re-read `proj_guides/_6.8_M2_Services_Kit/` at STEP 1 (K3 changed it tonight: `ProfilesDefinition.default_length` = `normal`; `Rules/Unprompted/UnpromptedRule.cs` and `Rules/Pacing/OfferPaceRule.cs` in Unity are stale snapshots: leave them, M2a6 replaces them).
+- Index before your first C#: retag this round's rows to `M2a2` as `M2a_brief.md` "Architect, before launch" item 4 lists (0.2 and 1.1, minus the words rows → `M2a3`), under the lock.
+- App documents: AppShell registers Services-owned app files (`AppShellRegistrations.Register(families)`, guarded; descriptor owner "Services"); `app/profiles.json` is its first.
+- Editor principles (the developer's): the scope bar is a mode, never a per-field button; a pick never changes another row by side effect (an impossible option is greyed with its reason); inner things nested in their parent; a list is its accordion directly; each label edited on its element; names not ids; help text app-agnostic.
+- Flow per step: implement → compile → visual walk (skill `visual-check` §1: every control of the scope bar pressed, every row changed and its effect seen, dark skin, 880 + 620 pt, table in the report) → automatic tests. The Lab's scope bar and 1.1 Profiles are the approved look: open the Lab build's Editor (`lab_src`, tab App › 1.1 and the bar on top) and match it.
+- Lanes sharing the heavy lock tonight: a Lab worker (it may write `EditorIndex.json` rows of 1.3.x / 2.7: re-read under the lock before each index write) and a kit worker.
+- No developer tonight: questions take your recommendation; never wait beyond the plan gate.
+**Outline (from the M2a brief):**
+- **Goal:** the visitor's profile is resolved once per change from data (audiences, depths, traits, defaults, style, mode, motion, text step), and every look and shown-rule reads it. The Editor's scope bar (0.2) sets the window's one scope; 1.1 Profiles is drawn from rows.
+- **Replaces:**
+  - `ThemeModeRule.Shown` (`Services/Runtime/Ui/Theme/ThemeModeRule.cs`): **merged** into `ProfileRule.Mode`.
+  - The card's per-wall language + mode picks (`CardLocalState.cs:96-122`, keys `ts.card.<wall>.language` / `.mode`): **migrated** to the `profile` slice (the Lab's `P.profile`). The card reads the ProfileService.
+  - `POIEditorToolWindow.Outline.cs:149` `Dimensions(…, null, null)`: **migrated** (audiences and depths from `app/profiles.json`).
+  - The per-part "Design cells edit …" line (`EditorRowDispatch.cs:53-56`, "until the scope bar shows it"): **deleted**.
+  - `card_settings.default_mode` → Mode's own field in `app/design.json`: **migrated**, with its migration. 4.1's row becomes a reference in M2c.
+- **Steps:**
+  1. Place the part 1 rest (+ `LabScopeFixture`). Fix kit gap 6 first.
+  2. The `app/profiles.json` family (App scope; registered per Architect 12).
+  3. ProfileService + MotionService runners. Each fills `ProfileContext` from data and the device and resolves once per change; `ProfileChanged` event.
+  4. The adaptation switch's effect: off → `ProfileRule.Defaults` for every visitor, the picks ignored, recorded. `profile change` if K3 landed. The session start's aud / len filled.
+  5. `[Scoped(kind)]` on Data fields, read once into `ScopeDeclarations` (kit decision 2).
+  6. 0.2 scope bar: Style · Mode · Language (the first `PickRow`, registry = 8.1's list) · Audience · Depth, writing `IEditorPartHost.Scope` (`EditorPartContext.cs:26`). It also holds:
+     - ⚠ n empty (`ProfileValues.EmptyAll`);
+     - Filling an empty field (`fill`);
+     - the empty-cell choice ("(style's own)" first, back to empty) and the Varies mark;
+     - Text size and Reduce motion passives.
+  7. 1.1:
+     - defaults: two choice rows; two refs, Language with its `shows` once Architect 5 is settled;
+     - The audiences: the first list drawer + per-item rows (an `[EditorRow]` form that takes the item); traits nested;
+     - Depth groups;
+     - the 3 words rows dimmed until M2a3.
+- **Acceptance:**
+  - the kit's ~40 profile / scope / shown tests are green in Unity;
+  - a Fun visitor sees Fun's cells and Expert's hidden blocks stay hidden (PlayMode, LivingRoom);
+  - adaptation off: two different picks give the same resolved profile;
+  - the bar sets one scope that every cell row reads (real window, four Style × Mode × two languages);
+  - Varies shows when cells differ;
+  - `app/design.json` and `card.json` are byte-identical after open + Save, except the migrated field (fixture pair);
+  - the list drawer adds, removes and moves an audience with one Undo each.
+- **Waits on:** M2a1 (slices, the switch). Kit gap 6. Architect 12, 13.

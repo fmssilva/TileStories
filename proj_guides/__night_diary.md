@@ -440,3 +440,8 @@ keeps this diary, so nothing is lost if the context is compacted. In the morning
 - Tests: worker CardSmoke 20 + 2 quarantined; Architect rerun EditMode 21/21 (DesignSystemEditorTab, LookKitRules, UiKitGuard, ThemeParity), PlayMode ComponentKitViewTests 11/11.
 - Decided: families test stays PlayMode; middle dot allowed in labels (`20` §4); card MediaFrame → kit in the card restyle; block card radius in M3.
 - Next: T1 · Limpeza dos testes; FULL at night.
+
+## Night 2026-12-02 → 03
+- 23:xx Start. Running: Lab L2f (entry + formats visual walk), Unity M2a1 (study instruments), K3 kit (unprompted, consent). Developer: I decide the entry flow design/motion (loading → AR) and On tap finals; Lab first, then Unity.
+- Plan: L2f → commit + publish Lab → L3c On tap finals (Fan-out Premium, Balloon bunch Playful) → M2a1 commit → M2a2 → kit part 4 (AppShell) for M2b.
+- M2a1 committed (CORE green by the worker; my reruns StudyScene 3/3, 42 EditMode). Open: Android share sheet Java (device build), POI Editor Forget → NewVisitor, 1.3.3 rows nested (hoist), search-use tests.
