@@ -15,7 +15,7 @@ namespace TileStories.Editor
     //     POIEditorToolWindow with no parameters. Only the TileStories.Editor assembly is read.
     //   - A drawer's id names a part of the index or a list node's items; a part another drawer covers needs none of its own.
     //   - A list drawer's item count is its own (EditorPartAttribute.Count, a method on the drawer's type): the shell names no part.
-    //   - A row's `to` names a node by its number.
+    //   - A row's `to` names a node (its number or id) or a row (its id); a moved node's old id resolves through `moved`.
     public static class EditorPartRegistry
     {
         // The blocks whose parts must have a drawer: each block's gate adds its id
@@ -130,10 +130,18 @@ namespace TileStories.Editor
             return ids.Where(id => !known.Contains(id)).ToList();
         }
 
-        // "<row id> -> <to>" for every row whose `to` names no node
+        // "<row id> -> <to>" for every row whose `to` names no node, no row and no moved node that still exists
         public static List<string> BrokenLinks(EditorIndex index)
         {
             var numbers = new HashSet<string>(index.AllNodes().Select(n => n.Number));
+            numbers.UnionWith(index.AllNodes().Select(n => n.Id));
+            void AddRows(IEnumerable<EditorIndex.Row> rows)
+            {
+                foreach (var r in rows) { numbers.Add(r.Id); AddRows(r.Rows); }
+            }
+            foreach (var node in index.AllNodes()) AddRows(node.Rows);
+            foreach (var (fromId, id) in index.Moved)
+                if (numbers.Contains(id)) numbers.Add(fromId);
             var broken = new List<string>();
             void Check(IEnumerable<EditorIndex.Row> rows)
             {

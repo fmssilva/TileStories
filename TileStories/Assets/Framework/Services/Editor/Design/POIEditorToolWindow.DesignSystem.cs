@@ -9,9 +9,9 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // The POI Editor's App > 1.2 Design system and 1.3.1 Actions drawers.
-    // App > 1.2 Design system and 1.3.1 Actions (EditorIndex parts ap:look, ap:tok, ap:fonts, ap:type, ap:icons, ap:frames, ap:surf,
-    // ap:comp, ap:motion, ap:uicues, ap:acts): the Services domain's own POI Editor drawers.
+    // The POI Editor's App > 1.2 Design system, 1.3.1 Actions and 1.4 cues drawers.
+    // App > 1.2 Design system, 1.3.1 Actions and 1.4 Sound and haptics' cues (EditorIndex parts ap:look, ap:tok, ap:fonts, ap:type,
+    // ap:icons, ap:frames, ap:surf, ap:comp, ap:motion, ap:acts, ap:uicues): the Services domain's own POI Editor drawers.
     // Editable rows write the wall's app/design.json (WallConfigData.app_design) inside the window's mutation scope, so each edit is
     // one Undo step, saved with the wall and pushed live to Play Mode (LivePlayModeDesignApplier). The Mode a visitor starts on stays
     // CardSettings.default_mode until M2 moves it. Tokens, primitives, components, presets and actions are read from their one owner
@@ -243,7 +243,7 @@ namespace TileStories.Editor
             DrawPlannedLine("Map  --  planned, M9");
         }, "Components", FoldoutDefaultColor);
 
-        // ---- 1.2.5 Motion and cues ----
+        // ---- 1.2.5 Motion ----
 
         [EditorPart("ap:motion")]
         private void DrawMotionPart() => _showMotion = DrawFramedFoldout(ref _showMotion, DrawMotionSection, "Motion", FoldoutDefaultColor);
@@ -301,7 +301,7 @@ namespace TileStories.Editor
             if (_config == null) return;
             var settings = Design.cues ??= new UiCueSettings();
             EditorGUILayout.LabelField("Quiet by default: the phone's silent switch and the visitor's Sounds and Vibration keep them quiet; Reduce Motion keeps them. "
-                + "Haptics, their strength and Sounds: 1.4 Sound and haptics (M2). Sounds now: " + (settings.sound ? "on" : "off") + ", haptics " + (settings.haptics ? "on" : "off") + ".",
+                + "Sounds now: " + (settings.sound ? "on" : "off") + ", haptics " + (settings.haptics ? "on" : "off") + ".",
                 EditorStyles.wordWrappedMiniLabel);
             var haps = UiCueRule.HapticNames;
             var sounds = new[] { UiCueRule.NoSound }.Concat(UiCueRule.Ids.Select(id => UiCue.Defaults().First(c => c.id == id).snd)).Distinct().ToArray();

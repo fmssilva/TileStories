@@ -226,7 +226,7 @@ namespace TileStories.Editor
             "word ranks below the point's name and own keywords).";
 
         private static readonly string PoiKeywordFieldHelp =
-            "This point's keywords for one of your Keyword Fields (Global Scene > Select, Filter & Search > Keywords & " +
+            "This point's keywords for one of your Keyword Fields (App > Find > Keywords & " +
             "Synonyms), comma-separated. With that field's Filter ticked, each keyword is also a filter value visitors " +
             "can tick.";
 

@@ -15,7 +15,7 @@ using TileStories.Find;
 
 namespace TileStories.Editor.Tests
 {
-    // Global Scene > Select, Filter & Search in the real POIEditorToolWindow (_2.6): the help and guide contract
+    // App > Find (1.3.7) in the real POIEditorToolWindow (_2.6): the help and guide contract
     // (ASCII, app-agnostic, Editor Tab controls only, every drawn row and option explained, labels that fit),
     // every field of select_filter_search and search_demo -- walked by reflection so a new field cannot be
     // forgotten -- through undo / redo, the JSON round trip and the live Play Mode fingerprints, the shipped
@@ -367,7 +367,7 @@ namespace TileStories.Editor.Tests
             var on = new WallConfigData { search_demo = new SearchDemoSettings { enabled = true } };
             Assert.IsTrue(sw.IsOn(on));
             Assert.IsFalse(sw.IsOn(new WallConfigData()));
-            StringAssert.Contains("Select, Filter & Search > Test", sw.HowToDisable);
+            StringAssert.Contains("App > Find > Test", sw.HowToDisable);
         }
 
         [Test]

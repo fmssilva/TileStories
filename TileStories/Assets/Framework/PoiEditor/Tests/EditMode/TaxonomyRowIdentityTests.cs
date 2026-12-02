@@ -246,6 +246,7 @@ namespace TileStories.Editor.Tests
             config.pois.Add(new POIData { id = "poi_1", name = "North tower",
                 search_keyword_fields = new List<POISearchKeywordField> { new() { field_key = "field_1", keywords = new List<string> { "granite" } } } });
             _window = new PoiEditorWindowHost(config, "_showGlobalSearchFilter");
+            _window.SetWindowField("_selectedTab", "app");   // App > 1.3.7 Find
             // - collapse the sub-foldouts above the table so it is drawn on screen (an off-screen control takes no click)
             foreach (var f in new[] { "_showSearchSelection", "_showSearchSearch", "_showSearchFilters", "_showSearchResults", "_showSearchMinimap", "_showSearchVoice" })
                 _window.SetWindowField(f, false);

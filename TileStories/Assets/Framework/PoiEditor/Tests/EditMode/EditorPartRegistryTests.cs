@@ -22,10 +22,10 @@ namespace TileStories.Editor.Tests
         private static EditorIndex Index => EditorIndex.Shared;
 
         [Test]
-        public void TheIndex_IsTheProjectsCopy_WithItsEightTabsAndEditorTools()
+        public void TheIndex_IsTheProjectsCopy_WithItsNineTabsAndEditorTools()
         {
             Assert.IsTrue(File.Exists(EditorPaths.EditorIndex), "PoiEditor/EditorIndex.json is the source");
-            CollectionAssert.AreEqual(new[] { "tools", "app", "global", "places", "card", "library", "exp", "guide", "words" }, Index.Tabs.Select(t => t.Id));
+            CollectionAssert.AreEqual(new[] { "tools", "app", "global", "places", "card", "library", "exp", "guide", "words", "publish" }, Index.Tabs.Select(t => t.Id));
             Assert.Greater(Index.AllNodes().Count(), 70);
             var time = Index.AllNodes().Single(n => n.Id == "places.the-wall.the-wall-s-time");
             Assert.AreEqual(("3.1.4", "wall:time"), (time.Number, time.Parts.Single().Id));
@@ -165,12 +165,16 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void EveryRowsLink_NamesANode()
+        public void EveryRowsLink_NamesANodeOrARow()
         {
             CollectionAssert.IsEmpty(EditorPartRegistry.BrokenLinks(Index));
-            var made = EditorIndex.Parse("{\"tabs\":[{\"id\":\"t\",\"nodes\":[{\"id\":\"n\",\"number\":\"1.1\",\"parts\":[],"
-                + "\"rows\":[{\"id\":\"n.r\",\"to\":\"9.9\",\"rows\":[{\"id\":\"n.r.s\",\"to\":\"1.1\"}]}]}]}]}");
-            CollectionAssert.AreEqual(new[] { "n.r -> 9.9" }, EditorPartRegistry.BrokenLinks(made));
+            var made = EditorIndex.Parse("{\"tabs\":[{\"id\":\"t\",\"nodes\":[{\"id\":\"t.n\",\"number\":\"1.1\",\"parts\":[],"
+                + "\"rows\":[{\"id\":\"t.n.r\",\"to\":\"t.gone\",\"rows\":[{\"id\":\"t.n.s\",\"to\":\"1.1\"},"
+                + "{\"id\":\"t.n.u\",\"to\":\"t.n\"},{\"id\":\"t.n.v\",\"to\":\"t.n.s\"},{\"id\":\"t.n.w\",\"to\":\"t.old\"},"
+                + "{\"id\":\"t.n.x\",\"to\":\"t.lost\"}]}]}]}],"
+                + "\"moved\":[{\"fromId\":\"t.old\",\"id\":\"t.n\"},{\"fromId\":\"t.lost\",\"id\":\"t.nowhere\"}]}");
+            CollectionAssert.AreEqual(new[] { "t.n.r -> t.gone", "t.n.x -> t.lost" }, EditorPartRegistry.BrokenLinks(made),
+                "a number, a node id, a row id and a moved node's old id resolve; an unknown id, or an old id whose new one is gone, does not");
         }
 
         // The repaint cost the shell's form is decided on (redteam: a budget of about 16 ms, inferred): the Places tab of a wall with 300

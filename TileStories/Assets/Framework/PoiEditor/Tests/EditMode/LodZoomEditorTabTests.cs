@@ -77,9 +77,24 @@ namespace TileStories.Editor.Tests
             Assert.Greater(Host.Repaints, before, "the host window must have repainted");
         }
 
+        // Scroll the window so the cell sits where a click reaches it: the host is only as tall as the screen allows, and how far
+        // down a row sits depends on what the tab's outline draws above it (a control below the visible edge is probed but takes no click)
+        private IEnumerator ScrollIntoView(string cell)
+        {
+            Assert.IsTrue(_cells.TryGetValue(cell, out Rect screen), "precondition: '" + cell + "' was drawn");
+            float y = screen.center.y - Host.RootScreen.y, visible = _host.position.height;
+            if (y >= 20f && y <= visible - 40f) yield break;
+            var scrollField = typeof(POIEditorToolWindow).GetField("_scrollPos", Instance);
+            var scroll = (Vector2)scrollField.GetValue(_editor);
+            scrollField.SetValue(_editor, new Vector2(scroll.x, Mathf.Max(0f, scroll.y + y - visible * 0.4f)));
+            yield return WaitForRepaint();
+        }
+
         private void Click(string cell)
         {
             Assert.IsTrue(_cells.TryGetValue(cell, out Rect screen), "precondition: '" + cell + "' was drawn");
+            Assert.IsTrue(_host.position.Contains(screen.center), "precondition: '" + cell + "' is inside the window (an off-screen control "
+                + "takes no click): cell " + screen + ", window " + _host.position);
             Vector2 local = screen.center - Host.RootScreen;
             _host.SendEvent(new Event { type = EventType.MouseDown, button = 0, clickCount = 1, mousePosition = local });
             _host.SendEvent(new Event { type = EventType.MouseUp, button = 0, clickCount = 1, mousePosition = local });
@@ -98,6 +113,7 @@ namespace TileStories.Editor.Tests
             var config = HostWindowOn(ConfigWithThreeBands());
             yield return WaitForRepaint();
 
+            yield return ScrollIntoView("delete#1");
             Click("delete#1"); // the 7 m row
             CollectionAssert.AreEqual(new[] { 2f, 9999f }, config.lod_settings.bands.Select(b => b.max_distance_m).ToArray(),
                 "the clicked row, and only it, is removed");

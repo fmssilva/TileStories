@@ -141,7 +141,8 @@ namespace TileStories.Editor
             if (config == null)
                 return issues;
 
-            void Check<T>(string table, string nameColumn, List<T> rows, Func<T, string> nameOf) where T : class
+            // - tab: the Editor tab the table is on ("Global Scene" unless given)
+            void Check<T>(string table, string nameColumn, List<T> rows, Func<T, string> nameOf, string tab = "Global Scene") where T : class
             {
                 if (rows == null) return;
                 var firstRowOfName = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
@@ -153,13 +154,13 @@ namespace TileStories.Editor
                     {
                         issues.Add(new EditorAlertItem(table + ", row " + (i + 1), "<empty>",
                             $"This row has no {nameColumn}, so visitors and the POI dropdowns see an internal id instead of a name.",
-                            $"Global Scene > {table}: type a {nameColumn} in row {i + 1}."));
+                            $"{tab} > {table}: type a {nameColumn} in row {i + 1}."));
                         continue;
                     }
                     if (firstRowOfName.TryGetValue(name, out int first))
                         issues.Add(new EditorAlertItem(table + ", rows " + (first + 1) + " and " + (i + 1), "'" + name + "'",
                             $"Two rows share one {nameColumn}, so visitors see two identical filter choices and the POI dropdowns list it twice.",
-                            $"Global Scene > {table}: give row {i + 1} a different {nameColumn}."));
+                            $"{tab} > {table}: give row {i + 1} a different {nameColumn}."));
                     else
                         firstRowOfName[name] = i;
                 }
@@ -169,7 +170,7 @@ namespace TileStories.Editor
             Check("Badge > Badge Categories", "Badge label", config.badge_categories, e => e.label);
             Check("Outline > Outline Types", "Outline label", config.outline_levels, e => e.label);
             Check("Hierarchy Levels", "Hierarchy Level Name", config.hierarchy_levels, e => e.level_name);
-            Check("Select, Filter & Search > Keywords & Synonyms > Keyword Fields", "Label", config.search_fields, e => e.label);
+            Check("Find > Keywords & Synonyms > Keyword Fields", "Label", config.search_fields, e => e.label, "App");
             return issues;
         }
 
@@ -220,10 +221,10 @@ namespace TileStories.Editor
             {
                 if (!string.IsNullOrEmpty(value) && System.Array.IndexOf(known, value) >= 0) return;
                 issues.Add(new EditorAlertItem(
-                    subject: "Select, Filter & Search",
+                    subject: "Find",
                     value: value ?? "(empty)",
-                    problem: $"Select, Filter & Search > {field} has a value the app does not know.",
-                    fixHint: $"Pick one of the options in Global Scene > Select, Filter & Search > {field}."));
+                    problem: $"Find > {field} has a value the app does not know.",
+                    fixHint: $"Pick one of the options in App > Find > {field}."));
             }
 
             Check("Zoom Trigger", s.selection?.zoom?.trigger, SelectFilterSearchOptions.Triggers);

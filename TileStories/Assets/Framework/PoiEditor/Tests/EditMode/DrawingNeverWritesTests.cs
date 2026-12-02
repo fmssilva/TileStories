@@ -87,7 +87,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheShippedWall_WithEverySectionOpen_IsNeverChangedByDrawing()
         {
             var changes = new List<string>();
-            foreach (string tab in new[] { "app", "global", "places", "card", "library", "exp", "guide", "words" })
+            foreach (string tab in new[] { "app", "global", "places", "card", "library", "exp", "guide", "words", "publish" })
             {
                 var config = TestWall.Load();
                 Assert.Greater(config.pois.Count, 10, "precondition: the real wall, every POI opened");
@@ -209,7 +209,7 @@ namespace TileStories.Editor.Tests
 
             // ...and drawing every section of both tabs changes nothing
             var changes = new List<string>();
-            foreach (string tab in new[] { "app", "global", "places", "card", "library", "exp", "guide", "words" })
+            foreach (string tab in new[] { "app", "global", "places", "card", "library", "exp", "guide", "words", "publish" })
                 yield return DrawEverything(JsonUtility.FromJson<WallConfigData>(JsonUtility.ToJson(loaded)), tab, changes);
             CollectionAssert.IsEmpty(changes, "drawing changed the config:\n" + string.Join("\n", changes));
         }

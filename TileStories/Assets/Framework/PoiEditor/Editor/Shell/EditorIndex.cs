@@ -46,6 +46,8 @@ namespace TileStories.Editor
         }
 
         public readonly List<Tab> Tabs = new List<Tab>();
+        // Each moved node's old id and its id now (the index's `moved` entries that carry both)
+        public readonly List<(string FromId, string Id)> Moved = new List<(string, string)>();
         public string IndexVersion = "";
 
         private static EditorIndex _shared;
@@ -65,6 +67,8 @@ namespace TileStories.Editor
                 tab.Nodes.AddRange(Items(t, "nodes").Select(ReadNode));
                 index.Tabs.Add(tab);
             }
+            foreach (var m in Items(root, "moved"))
+                if (Str(m, "fromId") != "" && Str(m, "id") != "") index.Moved.Add((Str(m, "fromId"), Str(m, "id")));
             return index;
         }
 

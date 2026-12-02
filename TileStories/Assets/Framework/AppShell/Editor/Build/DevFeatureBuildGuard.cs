@@ -50,7 +50,7 @@ namespace TileStories.Editor
             new DevSwitch
             {
                 Name = "Add search demo",
-                HowToDisable = "POI Editor > Global Scene > Select, Filter & Search > Test > untick 'Add search demo', then Save All to JSON",
+                HowToDisable = "POI Editor > App > Find > Test > untick 'Add search demo', then Save All to JSON",
                 ActiveInReleaseBuild = false,
                 IsOn = c => c.search_demo != null && c.search_demo.enabled,
             },
