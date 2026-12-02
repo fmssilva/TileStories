@@ -130,30 +130,75 @@ WORKER MODEL: Opus + high. SUBAGENTS: at most one, for mechanical item-list migr
 Report extras: items done vs handed off; each item's Unity path; index changes; the M2 brief's open points (should be none).
 System notes: no.
 
-## `And now: Unity block T1 -- Limpeza dos testes · CORE ~6 min, FULL ~26 min, every guarantee kept`
-GATE: Unity. Branch: `unity/m2-services` (Unity open: never switch branches). Lab L2b/L2c run beside you on Lab paths. Commit nothing.
-**Heavy lock:** `C:/Users/franc/AppData/Local/Temp/ts_heavy.lock`; `owner.txt` = lane + tier + what + start time. A run needs ≥ 1.5 GB available (`\Memory\Available MBytes`); under that, wait. Import workers 1 desired / 0 standby: leave them.
-Goal: the audit `proj_guides/_Test_Suite_3.md` §9 chunks F1-F6, in its order. Test files only, plus the test helpers; no runtime code.
-Read: `_Test_Suite_3.md` (all), skill `test-suite-review`, `unity-test-run`, `unity-playmode-fixture`; `.clinerules/40-testing.md` §3.
-Decided (developer 2026-12-01: "os testes antigos já foram bem limpos... CORE com o que é realmente necessário"):
-- CORE = `category_names: ["Core"]` PlayMode (the critical path only, method / TestCase tags) + the full EditMode suite (every guard).
-- NavBar walk: bottom bar only, one case; screenshots behind `TestEvidence/NavBar/RENDERS`.
-- Cards container: kept → gallery cases (the M2 card restyle follows the Lab).
-- Every removal names the test that keeps its guarantee (proof per removal), or says "obsolete because ...".
-Build (order from §9):
-1. **F1 CORE re-aim:** the 15 class-level `Core` tags → method / TestCase level per §7; `_Test_Suite_1.md` §3 + `unity-test-run` §5 times updated.
-2. **F4 duplicates + obsolete:** §6 table; fold scene-only asserts into the seam tests first; HeroMeasure flag + gate before set-up.
-3. **F2 NavBar walk** + **F3 matrices → one case per behaviour** (PageChrome, Story, Hero, Sections, Locate, ShowAfterReading, Effects).
-4. **F5 scene once per fixture:** measure one fixture's set-up first; `[UnityOneTimeSetUp]` load + per-test reset + a guard that state does not leak; wall + gallery fixtures.
-5. **F6 condition waits:** `Settle(x)` → until-still with a cap; the `Open` helpers; set-up `Wait(0.8f)`; measure NavBar + PoiCardScene before/after.
+## `And now: Unity block F0a -- Wall data path + Editor shell · one document pattern, static drawers on a context`
+**Architect decisions (2026-12-02, they win over the text below):**
+- `TimeValidator` on the real LivingRoom `time.json`: list its findings in the plan gate. Zero findings → wire it now. Any finding → the wiring waits for M4; the seam is built and tested on a test wall only.
+- Packed folder-family bake: decide the shape in the Options table and write it in the report; build it in M3 with its first real family. No code without a user.
+- Line numbers below predate the T1 merge (d273c58): find by name.
+- Do not save anything under `Assets/` before the Architect's go on your plan gate: the night FULL runs first.
+GATE: Unity. Branch: `unity/m2-services` (Unity open: never switch branches). Lab rounds run beside you on Lab paths. Heavy lock `%TEMP%/ts_heavy.lock` for every run; a run needs ≥ 1.5 GB available. Commit nothing. Plan gate: `__AI_worker.md` §3.5.
+Goal: a new domain adds a wall document and an Editor drawer **without an unguarded central list**, and a guard fails when it forgets. No visitor-facing change, no data change.
+Replaces (every old path; none survives beside the new one):
+- `WallTimeHost.Load` (`WallTime/Runtime/State/WallTimeHost.cs:54-71`, own `File` / `LoadText`): **migrated** to the session's documents;
+- `WallTimeBakeStep` + menu `TileStories/Data/Bake wall time`: **deleted**, the shared bake writes the same file;
+- the three name skips (`WallDataSource.cs:59`, `WallDataStore.cs:55`, `WallDataValidator.OtherOwnersFiles` `:42,58`): **deleted**;
+- `WallDataFileMap.CurrentVersion` (`:39`), `FamilyOf` (`:83-91`), `LivePlayModeConfigDispatcher.FamiliesOf` (`:57-68`): **migrated**, they read the registry (the map's table itself untouched);
+- validator V5 (`WallDataValidator.cs:60-63`): **merged**, the one "no family" check (G5 calls it; no second scan);
+- `CanonicalJsonWriter.RecordText` (`:75`, no caller today, stamps the global version): **migrated** (the family path's writer, the family's version) or **deleted**;
+- the window's config-only edit path (`ConfigHistory.cs:14-45` mutation scope, `:223-241` `ApplyHistoryStep`; `ConfigFileIO.cs:36,62-70` Save / Load; `_savedTexts`): **merged** into one document set;
+- "a drawer is an instance method of `POIEditorToolWindow`" (`EditorPartRegistry.cs:40`): **merged** (both forms accepted; legacy partials stay, the list only shrinks);
+- `WallTime/Editor/POIEditorToolWindow.WallTime.cs` (its 5 window fields `:18-22`, its own file read `:55-68`): **migrated** to a static drawer reading the family's record; the partial **deleted**;
+- `BuiltNowBlock = "M1"` (`EditorPartRegistry.cs:17,62`): **deleted**, `BuiltBlocks` set.
+- Stay outside the registry, as today: the `dev` pseudo-family (developer switches) and the `#whole-wall` history key.
+First open: nothing new. The POI Editor and LivingRoom in Play look and behave as before: same outline, same 3.1.4 Time rows (read-only), same "(26 POIs)" line, foldouts keep their state across a compile, LivingRoom shows no new error or warning at load, Save or bake, `Data/` unchanged on disk.
+Read: `ctx.py PoiEditor`, `ctx.py Wall --focus Runtime/WallData`, `ctx.py WallTime`; `B_structure.md` (all); `_6.0` §1-§3; `_6.3_M1_Data_Kit` README + `undo_and_io.md` + `runtime_bake.md`; skill `editor-rows` (drawer rules only).
+Editor nodes: none (no row added, moved or renamed; `EditorIndex.json` untouched).
+Guards, every one in this round:
+- a pure function over a given list + one call on the real tree; a planted case is handed to the function, never left as a type or method in a scanned assembly;
+- Editor discovery reads only the `TileStories.Editor` assembly;
+- real-file precondition (> 0 scanned), shrink-only allow-list with a reason per line.
+Build (in order):
+1. **`BuiltBlocks` as a set (G2).** `EditorPartRegistry.BuiltBlocks = { "M1" }`; `Required` reads it. A node is required when its `block` equals a built block exactly; compound blocks (`M1 · M12`) are not required, as today. F0b adds `M2.0`.
+   - Acceptance (`EditorPartRegistryTests`): `MissingDrawers(real index)` is empty; with a set of two blocks handed in, a planted part of the second block without a drawer is reported.
+2. **`WallDocumentFamily`, `time.json` first (G5).**
+   - Runtime descriptor in `Wall/Runtime/WallData/`: family id (= the file's `format`; `time.json` → `time`), file or item-folder pattern, record type, current version, owner.
+   - Composition: a pure function in AppShell (as `AppActions.Build()`), from each domain's `<Domain>Registrations.Register(...)`; called by boot, the Editor, the bake and tests. No lazy self-filled static. A holder in Wall is reset by `StaticState` or allow-listed with its reason. `AuthoringWallDataSource.LoadFolder` (callers: `WallDataBaker.cs:42`, `ShippedTextCharacters.cs:49`, `TestKit/PlayMode/TestWall.cs:18`) works with no boot.
+   - Legacy families: today's `NodeFiles` + `places/` through an adapter over `WallDataFileMap` (`WallConfigData` gains nothing).
+   - Editor-side per family (validator rules, migrations), in the owner's `Editor/` or its `Runtime/Rules`, found by family id. A family's validator receives the whole document set; its findings join `WallDataValidator.Run` as `WallDataFinding`; warnings stay warnings. `TimeValidator` findings on the real LivingRoom file: listed in the report before they are wired.
+   - Runtime read: a host reads its record through one call on the session's documents (named in the report). `WallTimeHost` keeps no `File` / `LoadText`; `IsReady` / `Ready` timing and `Use()` for tests unchanged.
+   - Device layout unchanged: `index.json` + `index.header.json` as today, one compact file per record family at `StreamingAssets/<Wall>/<file>`. Which walls bake: the config's filter (`WallDataBakeStep.cs:20-24`).
+   - Folder families (M3's zones, stories): baked to one packed file per folder (Android cannot list StreamingAssets). Shape decided and unit-tested on a test family; no real one.
+   - The window: one document set (the config + one record per record family). Dirty check, `Record`, Undo / Redo, Save and the push read the set; no second history, no second Save. Save and `WriteFolder` never delete a family's file they did not write (today's delete loops: `WallDataStore.cs:115-122`, `:135`).
+   - Live push: `ILivePlayModeApplier` unchanged; time has no applier (M4); only `FamiliesOf` resolves through the registry. The interface for record families: decided in the Options table, built in M4.
+   - `time.json`'s rows stay read-only (editing = M4).
+   - Canonical text of a record ≠ the wall's `time.json`: **stop**, the diff in the report as a question; never rewrite the wall's file in this round.
+   - HOW still open (descriptor shape, the session's documents call, the holder): skill `domain-planning` "Options", recommendation taken, tables in the report.
+   - Acceptance:
+     - the string `time.json` appears in code only in WallTime's family registration (comments and help text excepted); `OtherOwnersFiles`, both skips and `WallTimeBakeStep` gone (grep in the report);
+     - a LivingRoom copy: open + Save and `WriteFolder` leave every file present and byte-identical, `time.json` included (`WallDataStoreTests`; its `:44` assertion rewritten);
+     - bake to a temp folder before and after (`WallDataBaker.Bake(data, wall, tmp)` + the time bake): SHA-256 of `index.json`, `index.header.json`, `time.json` equal (in the report);
+     - a store edit of a `time.json` field: one Undo restores the file's text, Redo the edit, Save writes only `time.json` (EditMode, real `WallDataStore` + `DocumentHistory`);
+     - `WallDocumentFamilyTests`: a planted file under `Data/` with no family fails, two families claiming one file fail, every real file of `Apps/*/Data/` has exactly one family (> 0 files read);
+     - LivingRoom: findings at load, Save and build moment = the list before the round.
+3. **Static drawers on an `EditorPartContext` (G9).**
+   - `EditorPartRegistry` also accepts `static void Draw(EditorPartContext ctx)` on a class of the `TileStories.Editor` assembly. `Drawers` holds both forms; the outline builds an `Action` (instance) or `Action<EditorPartContext>` (static), never `MethodInfo.Invoke` (`Outline.cs:46-49`).
+   - Context, the minimum: the record by family + read access to the config (the wall's languages), the wall's data folder, the undo + live-push scope, the kit rows and the framed foldout (delegating to the window's `FieldRows` / `RowLayout` / `DrawFramedFoldout`; no kit rewrite), repaint, the current scope cell (the start look until M2's scope bar; settable by tests).
+   - Foldout state: by part id, in `SessionState` (survives a compile, as `[SerializeField]` does today); default collapsed; no field on the window.
+   - Proof: WallTime's part → a static drawer class in `WallTime/Editor/`.
+   - Ratchet: the files declaring `partial class POIEditorToolWindow`; the test takes the list (today's count in the report, one less after the proof); a new one fails; the list only shrinks.
+   - Acceptance: on the real window (`PoiEditorWindowHost`) 3.1.4 draws the same axis titles and stop lines as before (test) + capture before / after, dark skin; `Problems` empty on the tree; handed to the function: a static drawer with a wrong signature is reported, a new partial file is reported; a foldout opened, then a fresh context: still open.
 TEST PLAN:
-- Baseline: none (0dab6ad is green: CORE PlayMode + full EditMode at M2.0b, M2.0c Feature).
-- Tier Feature per chunk: the fixtures that chunk edits (named), ≤ 10 min per run.
-- F1 ends with one CORE (to measure it). F5/F6 are shared ground: one CORE at the end. No FULL: the Architect runs it at night and compares totals.
-- Never widen on your own.
-Stop when: F1-F6 done, CORE ≤ 6 min measured, the removals table with proofs, Feature + CORE green. Budget stop: F1 + F4 + F2, hand off the rest.
-Docs: `_Test_Suite_3.md` §10 "measured" column; `40` §3 times if they move.
-Out: runtime code; Lab; device builds. Paid calls: none. Git: none.
-WORKER MODEL: Opus + high. SUBAGENTS: none in Unity.
-Report extras: the removals table (test → kept by / obsolete because); CORE and per-fixture times before/after; skipped count before/after.
-System notes: yes.
+- Baseline: none (last green = `d273c58`). Tree moved since → EditMode `TestKit` guards only.
+- Feature, per step (EditMode unless said):
+  - 1: `EditorPartRegistryTests`;
+  - 2: `WallDataFilesTests`, `WallDataStoreTests`, `WallDataValidatorTests`, `WallDataBakeTests`, `WallDataMigratorTests`, `DrawingNeverWritesTests`, `LivePushFamiliesTests`, WallTime's EditMode fixtures, `WallDocumentFamilyTests`; PlayMode: `TimeControlSceneTests` + WallTime's other fixtures + `CardSmoke`;
+  - 3: `EditorPartRegistryTests`, `PoiEditorWindowHostTests`, `DesignSystemEditorTabTests`.
+- End: **one CORE** (`Core` PlayMode + full EditMode, ~9 min; shared ground: `WallDataSource`, the session's documents, the Editor registry). FULL = the Architect's night run after the merge.
+- Gates: zero failures; new tests present by name; times per run.
+Stop when: 1-3 built, every acceptance shown, CORE green. **Budget stop order:** 1 → 2 → 3; past ~500 k tokens hand off 3. Never a half-moved `time.json`: step 2 finished or reverted.
+Docs: file headers; `tools/structure/notes.tsv` for new folders; `ctx.py --check`; the WallTime guide's data section (its file now a family); `_6.3_M1_Data_Kit` `runtime_bake.md` (the packed folder file).
+Out: steps of F0a2 (central lists, G3 / G4 / G6, `DOMAIN_TEMPLATE.md`); any row, tab or index change; moving Wall / Card / Find drawers out of `PoiEditor/`; splitting `WallConfigData` or `SpecificMarker` (M3's first step); a live-push applier for time; renaming card-named ports in Services; hosts' attach order; `.clinerules/`. Paid calls: none. Git: none.
+WORKER MODEL: Fable + high, because these are the patterns 14 domains copy (data shape, composition, the shared Editor seam). SUBAGENTS: Unity single owner; at most one read-only (the partial-file list, the window's `_config` edit paths), ceiling Opus + medium.
+Report extras: the Options tables of step 2; hashes before / after (Data, bake); each guard's planted case; the ratchet count; `TimeValidator`'s findings on the real file; the context's members. System notes: no.
+
+---
