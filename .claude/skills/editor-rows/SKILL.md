@@ -12,7 +12,9 @@ description: Adding or changing a TileStories POI Editor row, table, popup, noti
 ## 2. Where
 - On its `EditorIndex.json` node, at the lowest owner; elsewhere a reference row ("Edit in … ›"), never a copy.
 - No fitting node / wrong owner → proposed index change + why (plan + report). Tabs, top-level nodes, cross-tab moves = the developer's.
-- **One foldout per phone UI element,** named as people say it (Back button, Locate Button). Its options + **Aa** (its words, one field per language) + demo button. Words never in broad sections or shared lists. Inventory elements → attach words → audit word → key → element.
+- **One foldout per phone UI element,** named as people say it (Back button, Locate Button). Its options + its own words (one field per language) + demo. Words never in broad sections, shared lists, or an "Aa N words" bar on a parent: each button and sub-button holds its label in its own item, beside its action and icon. Inventory elements → attach words → audit word → key → element.
+- **Locality (the developer, 2026-12-02):** what is inner sits inside its parent, collapsible (a Media button's sub-buttons inside the Media item), never as a sibling list after it.
+- **A pick never changes another row by a side effect.** An option that cannot work with the current parent choice is greyed with its reason; only changing the parent (body, recipe) may change its dependents, and it names them.
 
 ## 3. Behaviour
 - **Edit in place:** a list is its accordion (collapsed row = table line). No summary table above. Cross-cutting views read-only, linking back.

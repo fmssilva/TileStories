@@ -60,6 +60,8 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
   - Yours: Opus Medium (reviews); Opus High (domain plans, hard calls).
 - **Subagents** for research/audits (skill `subagents`); never verdicts, commits, guide edits.
 - **Parallel:** keep the heavy lane (1 Unity, 1 heavy run) busy; beside it only light work (maps, kits, briefs, pages, publishing). Prepare the next brief, kit, questions while a round runs.
+- **Unity only implements** (the developer, 2026-12-02): before Unity reaches a block, its Lab round is committed and decided, its kit holds the C# records + pure rules with tests green outside Unity, and its brief is written and has passed the plan gate's questions. Unity = port, wire, verify. Parallelise everything else: Lab round, kit, brief, critic.
+- **No asking what is in the user tests:** priority order + time decide; the calendar is re-read every two weeks (next: 2026-12-16).
 - **Lab ahead of Unity** (the developer, 2026-12-01): Unity never waits on the Lab.
   - Lab round Ln (`_6.0` §5) done + decided + Mn brief written before Unity starts Mn; target 2 Lab rounds ahead.
   - Next Lab brief written while the current Lab round runs; launch it the moment the last one is committed.
