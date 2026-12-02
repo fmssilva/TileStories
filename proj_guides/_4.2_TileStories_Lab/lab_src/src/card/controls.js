@@ -1,6 +1,9 @@
 /* Card, Sections and Card Controls as in Unity, merged with the Lab's: the accents, the corners, the strips, the section starts, the bar's shape and fill, the term popups. */
 /* ----- state: the merged options and their defaults ----- */
-Object.assign(D.card.cardCfg,{fullHeight:"top",backBtn:"step",strips:"edge",openOne:false,earbuds:"pause",lockScreen:"pause",resume:true});
+Object.assign(D.card.cardCfg,{fullHeight:"top",backBtn:"step",strips:"edge",openOne:false,resume:true});
+/* App › 1.5 › Sound (round L2d: the app's audio policy, out of the card's config): another sound starting, earbuds, the locked screen.
+   Unity: the policy record (app/policy.json), AudioSwitchRule and AudioInterruptionRule */
+D.app.audio={overlap:"fade",earbuds:"pause",lockScreen:"pause"};
 if(D.card.cardCfg.topBand==="clear")D.card.cardCfg.topBand="fade";
 Object.assign(D.card.secCfg,{glass:true,rim:true,motion:"reveal",divSec:"none",nextUp:true});
 Object.assign(D.card.ctl.bar,{shape:"floating",fill:"solid",chosenIcon:"filled",chosenColour:"section",minBlocks:8,showAt:"both",showFrom:"hero",more:6});
@@ -25,7 +28,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   setRow(d,"s1b","Top band",row("Top band",pseg("D.card.cardCfg.topBand",["fade","glass"],["Fade","Glass"]),"What sits under the title row after the hero. Fade: the sheet's own colour, solid under the row, then nothing. Glass: frosted. (Clear is gone: the title would sit on scrolling text.)"));
   addRows(d,"s1b",row("Swipe strips",pseg("D.card.cardCfg.strips",["edge","whole"],["Show the next item's edge","Whole items only"]),"Every horizontal strip (a peek Carousel, the Timeline strip, Related): a slice of the next item shows at the edge, and a swipe ends on a whole item."));
   addRows(d,"s1mini",prow("Resume where the visitor left",pseg("D.card.cardCfg.resume",["true","false"],["On","Off"]),"Within one visit, an audio or a story opens where the visitor stopped."));
-  addRows(d,"s0card",row("Saved answers",'<button class="ubtn sm" type="button" data-forget="1">Forget saved answers</button>',"Forgets on this computer everything this wall's cards saved: answers, votes, revealed questions, Contents ticks and the picked language."));
+  addRows(d,"s0card",row("Saved answers",'<button class="ubtn sm" type="button" data-forget="1">Forget saved answers</button>',"The visitor's New visitor (App › 1.3.3 › Help and about): every saved slice but the downloads is cleared on this computer: answers, votes, the profile, My list, the guide's memory; a new anonymous id."));
   /* ----- Sections ----- */
   addRows(d,"s2cfg",row("Glass light",pseg("D.card.secCfg.glass",["true","false"],["On","Off"]),"Cards style only: slow coloured light moving behind each section's glass sheet. Still under Reduce Motion.",true)+
     row("Rim light",pseg("D.card.secCfg.rim",["true","false"],["On","Off"]),"Cards style only: one rim light rides the block nearest the middle; never two. It is the card's one glow (D5).",true),"Block order");
@@ -98,9 +101,9 @@ var CARD_PART_COMPS=[["s1a","sheet"],["s1peek","chip"],["s2start","sectionOpener
 /* ----- parts drawn alone (editor/plan.js's edPart): the card's sound policy (App › 1.5 Policy) and the visitor's Settings panel (App ›
    1.3 Screens › Settings and You); their data stays D.card.cardCfg until P4's D.app.policy (STATE_MAP) ----- */
 edPart("s1c",function(){return comp("s1c","what plays at once: another sound, earbuds, the locked screen",
-  row("When another sound starts",pseg("D.card.cardCfg.audioOverlap",["fade","duck","queue"],["Fade out and switch","Lower the other","Queue the new one"]),"What the playing sound does when the visitor starts another (an audio or a video). Fade out and switch: it fades in 0.5 s and waits on its play button. Lower the other: it goes on quietly under the new one. Queue: a new audio waits for the playing one (a video still fades the audio out). Never two voices at full volume.")+
-  prow("When earbuds disconnect",pseg("D.card.cardCfg.earbuds",["pause","speaker"],["Pause","Keep playing on the speaker"]),"Pause is the phones' own convention: a narration never bursts from the speaker in a quiet room.")+
-  prow("With the screen locked",pseg("D.card.cardCfg.lockScreen",["pause","play"],["Pause","Keep playing"]),"Keep playing lets a walking visitor listen with the phone in a pocket."))});
+  row("When another sound starts",pseg("D.app.audio.overlap",["fade","duck","queue"],["Fade out and switch","Lower the other","Queue the new one"]),"What the playing sound does when the visitor starts another (an audio or a video). Fade out and switch: it fades in 0.5 s and waits on its play button. Lower the other: it goes on quietly under the new one. Queue: a new audio waits for the playing one (a video still fades the audio out). Never two voices at full volume.")+
+  prow("When earbuds disconnect",pseg("D.app.audio.earbuds",["pause","speaker"],["Pause","Keep playing on the speaker"]),"Pause is the phones' own convention: a narration never bursts from the speaker in a quiet room.")+
+  prow("With the screen locked",pseg("D.app.audio.lockScreen",["pause","play"],["Pause","Keep playing"]),"Keep playing lets a walking visitor listen with the phone in a pocket."))});
 /* the panel's areas as phone/settings.js draws them; the text sizes read from PROFILE_TEXTS and their words, never written twice */
 edPart("s5settings",function(){return comp("s5settings","opened by the Top Bar's settings button and from You: every area of the visitor's Settings",'<div class="note">The panel offers, in this order: Your visit (Who\'s exploring?, How long do you have?, the wall\'s topics), Look and reading (Style, Light or dark, Text size: '+esc(PROFILE_TEXTS.map(function(t){return scopeWord("text_"+t)}).join(" · "))+', Language: only with 2+ languages, by their own names), On the wall, Sound and motion (Sounds and Vibration while the app uses them, Reduce motion), the guide\'s own area, and Help and about. A visitor\'s reading needs are never the wall\'s to switch off. Tap the settings mark on the phone to try it.</div>'+ownbar("s5settings")+ownPanels("s5settings"))});
 /* ----- writes that need more than the state ----- */
@@ -168,7 +171,7 @@ ph.addEventListener("click",function(e){var g=e.target.closest(".gterm");if(!g||
 on("modelSig.before",function(cx){var keep=ui.view;viewAs("main");var x=(sigWant(/langs|vis/)?settingsPanel():"")+(sigWant(/D\.card\.ctl\.contents|mins/)?contentsSheet():"");viewAs(keep);cx.panels=x});
 on("modelSig.sig",function(s,cx){return s+cx.panels+JSON.stringify({navbar:navBarCls(),full:stopTop("full"),peek:stopTop("peek"),theme:themeClasses(),strips:D.card.cardCfg.strips,
     bar:[D.card.ctl.bar.shape,D.card.ctl.bar.fill,D.card.ctl.bar.minBlocks<=D.poi.card.length,D.card.ctl.bar.showAt,D.card.ctl.bar.showFrom,D.card.ctl.bar.pos]})});
-BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.card\\.cardCfg\\.(backBtn|openOne|earbuds|lockScreen|resume|audioOverlap)|D\\.card\\.ctl\\.(stickySlide|term\\.opens)|"));
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.card\\.cardCfg\\.(backBtn|openOne|resume)|D\\.app\\.audio\\.|D\\.card\\.ctl\\.(stickySlide|term\\.opens)|"));
 delete D.card.cardCfg.peekNext;
 /* ----- the demos of the rows made (or remade) here: the card at the stop and the part each row changes, ringed ----- */
 function secSel(id){return'[data-ref="sec:'+id+'"]'}

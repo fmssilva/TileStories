@@ -19,7 +19,7 @@
    Unity (M3, _6.9): OnTapComposeRule + the registries (plain C#, EditMode-tested exhaustively), OnTapView (World Space UI Toolkit),
    OnTapLine (LineRenderer: halo, core, the x-ray pass), OnTapArcRule, OnTapFacingRule (the hinge), the idle through EffectDirector. */
 
-/* ----- the code declarations (R3 §2-§3; passive rows on 1.3.5): pt on the phone at the default zoom ----- */
+/* ----- the code declarations (R3 §2-§3; passive rows on 2.7): pt on the phone at the default zoom ----- */
 var TAP_DECL={hinge_deg:30,line_pt:{straight:3,string:3,spring:2.5,rod:4,post:11,pencil:3},halo_pt:2,ring_pt:24,ring_show_pt:54,ring_dot_pt:6,joint_pt:9,
   xray_dash_pt:5,xray_alpha:0.75,elbow_pt:16,idle_max_pt:4,idle_max_deg:3,idle_hold_s:1};
 

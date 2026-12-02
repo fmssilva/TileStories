@@ -1,13 +1,13 @@
 /* The main screen's Editor rows (merge P4.2, EDITOR_INDEX §4.1, App › Screens): Main AR screen (Help, the zoom buttons, On the wall in
-   Settings), its Action bar and Pointing, and the Explore menu; the finding parts (their switches, places and words) are 2.6's
+   Settings), its Action bar and Pointing, and the Explore menu; the finding parts (their switches, places and words) are 1.3.7 Find's
    (editor/global-tab.js findRows). Every row is the kit's (editor/kit.js), one Undo step an
    edit; each row's demo is the main screen on the Lisbon 1755 wall with its part ringed (Explore's: Explore). The finding parts' own
    options and words are Marker Config › Select, Filter & Search's; the coach mark is the guidance's (Guide › The mascot speaks up).
    Unity: the Main screen's settings (UI/Screen/Main, new), NavBarView's items, the Explore screen's sections. */
 edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR screen <span class="sub">· what the visitor sees over the wall: where am I, help, the bar</span>',null,function(){
-  return note("The finding parts (the search box, the filters, the mini-map) are Marker Config › 2.6 Select, Filter & Search's: each with its switch, its place and its words. The coach mark is the guide's (Guide › The mascot speaks up).")+
+  return note("The finding parts (the search box, the filters, the mini-map) are App › 1.3.7 Find's: each with its switch, its place and its words. The coach mark is the guide's (Guide › The mascot speaks up).")+
     edRefRow("Its categories: the chips, the results' lines, the pointers' dot",null,"2.1","cat:table")+
-    edRefRow("The finding parts: the search box, the filters, the mini-map",null,"2.6","g:10")+
+    edRefRow("The finding parts: the search box, the filters, the mini-map",null,"1.3.7","g:10")+
     row("Hint when the wall is out of view",pseg(M+".hints.tracking",["true","false"],["On","Off"]),"While the phone points away from the wall: “Point your phone at the tiles”.")+
     row("A phone without AR",pseg(M+".noAR",["flat","explore"],["The flat wall","Explore"]),"A phone that cannot run AR (or a visitor who prefers not to): The flat wall (the default) shows the wall's flat tiled copy, panned and zoomed by a finger, with every marker, card, tour and story, as offline (all of it is on the phone); a small mark says so. Explore: the list, as with no camera. Try it: the preview bar's No AR. Unity: ARSession.state Unsupported opens the flat wall (the M1 Panorama Dev Wall's view).")+
     row("Zoom buttons",pseg(M+".zoom.buttons",["true","false"],["On","Off"]),"+ and − at the screen's edge, beside two fingers' zoom (Unity: the wall's zoom settings, Show On-Screen Buttons).")+appSetRow("wall")+

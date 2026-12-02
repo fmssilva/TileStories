@@ -6,13 +6,13 @@
 // [hint]   the hunt on, "boat" typed by the keyboard: no boatman, the hint row; its click climbs one rung, nothing found;
 // [detail] the hunt over, "boat" typed: the detail's row (a click) opens its card (no ♥, its Reader line), Show me (a click) glints it;
 // [mic]    Main AR's microphone (a click) with no recogniser: the Lab's stand-in; "the palace" (a click) fills the field word by word and
-//          the palace's row shows; 2.6 › Voice: Opens Ask puts back Ask's microphone, Off none;
+//          the palace's row shows; 1.3.7 › Voice: Opens Ask puts back Ask's microphone, Off none;
 // [ask]    Ask about the view's route chip (a click): Add N places to my list? (its 20 minutes filled with the nearest places' Normal times,
 //          at most 5: round P10.7f) (a click) fills My list, Go (a click) starts Your route;
 // [sheet]  no camera: Explore's Filters (a click), Lost (a click) counts and keeps the lost places, the wall's reader agrees (findCatOk);
 // [pill]   Main AR's list pill: the heart in its disc, the count beside it;
 // [editor] 6.1 › Your own route's Make it a route (a real click) adds a written route of My list in the planner's order; Undo takes it
-//          back; 2.6 › Voice offers Fills the field / Opens Ask / Off;
+//          back; 1.3.7 › Voice offers Fills the field / Opens Ask / Off;
 // [lines]  the new lines registered in EN and PT, Fun and Expert: the hint row, Show me, Ask's places, added, the time left (live).
 // MUTATE=1 (or a list: hint, show, mic, list, facet): the hint row climbs nothing; Show me does nothing; the stand-in's words never reach
 // the field; Add to my list adds nothing; the filter lets every place through. Each turns its checks red.
@@ -72,7 +72,7 @@ const { chromium, labUrl } = require('./pw');
   await fresh();
   await R('D.app.main.search.voice="ask";renderAll(true);""'); await W(300); const va = await J('[!!ph.querySelector(\'.mn-search [data-main="voice"]\'),!!ph.querySelector(".mn-search [data-fdmic]")]');
   await R('D.app.main.search.voice="off";renderAll(true);""'); await W(300); const vo = await J('[!!ph.querySelector(\'.mn-search [data-main="voice"]\'),!!ph.querySelector(".mn-search [data-fdmic]")]');
-  ok('[mic] 2.6 › Voice: Opens Ask shows Ask\'s microphone instead, Off shows none', va[0] && !va[1] && !vo[0] && !vo[1], { va, vo });
+  ok('[mic] 1.3.7 › Voice: Opens Ask shows Ask\'s microphone instead, Off shows none', va[0] && !va[1] && !vo[0] && !vo[1], { va, vo });
   await fresh();
 
   // ---------- [ask] ----------
@@ -114,9 +114,9 @@ const { chromium, labUrl } = require('./pw');
   await R('undo();renderAll(true);""'); await W(300); const e2 = await J('D.wall.routes.length');
   ok('[editor] 6.1 › Your own route › Make it a route (a real click): a written route of My list in the planner\'s order (' + e0[1].join(', ') + '), one Undo step takes it back',
     e1[0] === e0[0] + 1 && e1[1] === 'stops' && e1[2].join() === e0[1].join() && e1[3] && e2 === e0[0], { e0, e1, e2 });
-  await R('ui.tab="global";ui.level=1;ui.op=Object.assign(ui.op||{},{"g:10s":true});renderAll(true);""'); await W(400);
+  await R('ui.tab="app";ui.level=1;ui.op=Object.assign(ui.op||{},{"n:1.3":true,"g:10":true,"g:10s":true});renderAll(true);""'); await W(400);
   const vr = await J('(function(){var r=[].filter.call(ed.querySelectorAll(".row"),function(x){return/^Voice/.test((x.querySelector("label")||{}).textContent||"")})[0];return r?r.textContent:""})()');
-  ok('[editor] 2.6 › Search box › Voice offers Fills the field / Opens Ask / Off', /Fills the field/.test(vr) && /Opens Ask/.test(vr) && /Off/.test(vr), vr.slice(0, 200));
+  ok('[editor] 1.3.7 › Search box › Voice offers Fills the field / Opens Ask / Off', /Fills the field/.test(vr) && /Opens Ask/.test(vr) && /Off/.test(vr), vr.slice(0, 200));
   await fresh();
 
   // ---------- [lines] ----------

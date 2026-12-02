@@ -1,25 +1,18 @@
-# Plan tracker: Lab round L2c -- Services and the app shell, L2's hand-off (branch unity/m2-services, Lab paths + EditorIndex.json 1.1 / 1.2.5 / 1.3.x / 1.4 / 1.5 rows)
+# Plan tracker: Lab round L2d -- Editor index made true before F0b (branch unity/m2-services; Lab paths + EditorIndex.json; no git)
 
-Brief: `__AI_worker.md` "And now: Lab round L2c". GATE: build 0 red (41 s). Heavy lock shared with Unity T1.
-Searches: grep actionDef|ACTION\[|itemList|MAIN_BAR|GD_BUTTONS|GD_BTN_WORD|NET_FEATURES|netForm|D.card.fb|audienceNow()===|lengthNow()===|render_index.
-Decisions: one ACTION registry with scopes on every action; itemList gains a registry option (actions | sections); SECTION registry (host = scope: onboarding, settings, explore); Explore sections a cell per Audience; guidance button = action key + its words (btnWord); offline forms registry services/offline.js (early); D.card.fb -> D.app.cues (Unity UiCueSettings shape, camelCase); traits on D.app.audiences.* / D.app.times.*; render_index data keys checked by a static scan (node + acorn) of D/P paths.
+Brief: `__AI_worker.md` "And now: Lab round L2d" + the Architect's GO (order: 7, 1, 2, 3, 5, 8, 9, 4-without-to-ids; HOLD `to` as ids + tab 9 in the index until "Unity CORE done"). GATE: render_index --check 0, build 0 (46 s). Heavy lock for every index write and test run.
+Answers: Q1 -tabs publish; Q2 ids (held); Q3 scope check skips view/passive/action, P on app, ui/LAB/history editor; Q4 no walk after 2, test10x+10y instead; Q5 20 rows; Q6 every decided editable M2 row, 0.4 LAB rows exempt; Q7 M2a/M2c in legend; Q8 rows + dimmed lines now; Q9 battery saver later; Q10 index `effect` = the one exemption list. PT words: tu.
 
-- [x] 0 Addendum: the Plano tab (editor/plan-tab.js, build.py parses _6.0 §4.2 + §5)
-- [x] A2 Addendum 2: On tap one model (12 recipes, W's looks merged, levels/places pick recipes)
-- [x] A3 Addendum 3: the old On-tap rows retired/migrated in the index
-- [x] 1 (i) Action bar: 7 app actions registered by their owners; D.app.main.buttons.items = ItemRefs; itemList on 1.3.4 (max 5, < 2 hides)
-- [x] 2 (k) SECTION registry + itemList(registry) on Onboarding questions, Quick icons, Settings areas, Explore sections (per Audience)
-- [x] 3 (j) Guidance buttons: show, hunt actions; GD_BUTTONS/GD_BTN_WORD gone; pick from registry (scope guide)
-- [x] 4 (a) Mini player in the dock's Mini slot x 4 Looks; 1.3.4 row; prints
-- [x] 5 (l) Offline forms registry + Without a network rows per form; screens; console scene
-- [x] 6 (m) D.card.fb -> D.app.cues; 1.4 refers to 1.2.5; Settings Sounds / Vibration
-- [x] 7 (n) Audience + depth traits on 1.1; readers; sample branches moved
-- [x] 8 (e) _4.12 refresh + bulk OK page (PT-PT, prints)
-- [x] 9 (o) render_index.py: every data key in D/P
-- [x] 10 Fredoka l stem at 28/56/112 on ds_approve
-- [~] 11 test13d: [wake]/[doors] stale (topic route door) fixed; [continue], [ambient], [marks] still red (hand-off)
-- [x] Index rows, PROTOTYPE_STRUCTURE, tests/README, headers
-- [ ] Tests (lock): new test15o + MUTATE; test15k, test10x, test10y, test13d, test11x, test11y, test9ja, test15i, runtest8 -tabs app
+- [x] 7 Save slices (core/slices.js) + forgetVisitor + Settings New visitor + build check + scene forget + test15p; index rows on 1.3.3 (lock)
+- [x] 1 Schema: node scope, row kinds/fields, moved ids, retiredNumbers; render_index checks; README; planted faults
+- [x] 2 Moves (lock): 1.3.5->2.7, 2.6->1.3.7, tab 0 order, Stories words, Tokens DEV row, 3.1.1 Languages; Lab tree + sweep; test15n, test10x, test10y
+- [x] 3 Cues -> 1.4, Performance -> 1.5 (lock); Lab 1.4/1.2.5/1.5; test15o [cues]
+- [x] 5 The 22 keys + root -> file table
+- [x] 8 M2 rows' fields (subagent draft, verified)
+- [x] 9 The two one-record shapes
+- [x] 4 Refs, leaks, marks, names, blocks, effect marks (to-as-ids HELD); self-test reads effect; runtest8 -tabs app,global
+- [x] HELD (after "Unity CORE done"): to-as-ids script; step 6 tab 9 + New wall in the index; -tabs publish
+- [x] Docs: _6.1 README, EDITOR_INDEX.md, PROTOTYPE_STRUCTURE, SCREENS_MAP, STATE_MAP, tests/README, headers
 
 ---
 

@@ -7,8 +7,14 @@ the generated section by hand: change the JSON (Unity owns it from M1) and run t
 Usage (plain Python 3, no packages, no network):
     python render_index.py                 # rewrite the generated section of EDITOR_INDEX.md in place
     python render_index.py --check         # exit 1 if EDITOR_INDEX.md is not what the JSON renders (for a test or CI)
-Every run first checks each data key (a node's and a row's) against the Lab's model: a D./P. path no Lab module defines (an assignment, an
-object literal's key; a path under a value the code makes is open) is a named error, and nothing is written.
+Every run first checks the index, and writes nothing when a check fails (each a named error):
+  - the data keys (a node's and a row's) against the Lab's model: a D./P. path no Lab module defines (an assignment, an object literal's
+    key; a path under a value the code makes is open);
+  - the schema (`_6.1_Editor_Index/README.md`, "The JSON's shape"): a field or a row kind outside it; a node without its `scope`; a `check`
+    outside 9.1-9.7 / warn · blocks-build; a `to` or `until` that names no node or row (an old id resolves through `moved`); a retired
+    number used again; `counts` that disagree with the tree;
+  - the scope: a row whose data root disagrees with its node's scope (root -> scope: SCOPE_ROOTS; a ref, view, passive or action stores
+    nothing and is not checked; P, the visitor's, sits on app nodes; the Editor's own state, ui and LAB, on any node) is an error in blocks M2.0 and M2, a printed list elsewhere.
     python render_index.py --stdout        # print the generated section only
     python render_index.py --json PATH --md PATH   # other locations (default: Unity's PoiEditor/EditorIndex.json, the Lab's EDITOR_INDEX.md)
 """
@@ -25,7 +31,35 @@ LAB_SRC = os.path.join(HERE, "..", "_4.2_TileStories_Lab", "lab_src", "src")
 BEGIN = "<!-- BEGIN GENERATED: render_index.py from PoiEditor/EditorIndex.json. Do not edit by hand. -->"
 END = "<!-- END GENERATED -->"
 
-KIND_MARK = {"view": " [V]", "list": " (list)", "words": " (Aa)", "action": " (button)", "passive": " (read only)", "itemList": " (item list)"}
+KIND_MARK = {"view": " [V]", "list": " (list)", "words": " (Aa)", "action": " (button)", "passive": " (read only)", "itemList": " (item list)",
+             "pick": " (pick)", "preset": " (preset)", "cue": " (cue)", "media": " (media)"}
+SCOPE_NAME = {"app": "App", "wall": "Wall", "editor": "Editor"}
+
+# the schema (_5.2 §5, _6.1 README): the row families and every field a tab, a node, a part or a row may carry
+KINDS = {"row", "pick", "ref", "passive", "itemList", "list", "preset", "words", "cue", "media", "action", "group", "view"}
+TAB_FIELDS = {"id", "number", "name", "labTab", "owner", "block", "shown", "line", "help", "nodes"}
+NODE_FIELDS = {"id", "number", "name", "role", "owner", "status", "sub", "help", "block", "shown", "data", "unity", "test", "lab", "parts", "rows",
+               "note", "unityTool", "flag", "never", "nodes", "list", "was", "scope"}
+PART_FIELDS = {"id", "name", "status", "lab", "block", "flag", "owner", "was"}
+ROW_FIELDS = {"id", "name", "kind", "status", "data", "part", "help", "block", "note", "mark", "flag", "addedFromLog", "rows", "to", "owner", "unity",
+              "registry", "scope", "max", "pending", "check", "until", "when", "effect", "options", "range", "cell", "default", "source", "shows",
+              "reads", "does", "asks", "element", "keys", "show", "item", "usedBy", "deleteAsks", "presets", "parts", "link", "cascade",
+              "mediaKind", "addInPlace", "defaultBy", "perItem"}
+SCOPES = {"app", "wall", "editor"}
+CELLS = {"none", "style-mode", "audience", "depth", "audience-depth", "language", "language-audience"}
+CHECK_GROUPS = {"9.1", "9.2", "9.3", "9.4", "9.5", "9.6", "9.7"}
+CHECK_SEVERITY = {"warn", "blocks-build"}
+# a data root's scope (the longest prefix wins); P is the visitor's (allowed on app nodes); other roots (Unity's field names) are not checked
+SCOPE_ROOTS = [("D.effects.looks", "app"), ("D.effects.picks", "wall"), ("D.words.tx", "app"), ("D.app", "app"), ("D.theme", "app"),
+               ("D.card", "app"), ("D.blocks", "app"), ("D.guide", "app"), ("D.agent", "app"), ("D.guidance", "app"), ("D.authoring", "app"),
+               ("D.wall", "wall"), ("D.poi", "wall"), ("D.tour", "wall"), ("D.media", "wall"), ("P", "visitor"), ("ui", "editor"),
+               ("LAB", "editor"), ("history", "editor")]
+STRICT_BLOCKS = {"M2.0", "M2", "M2a", "M2b", "M2c"}
+# the blocks whose decided editable rows must carry their family's fields (F0b reads them): M2 now, the next block's at its Lab round
+FIELD_BLOCKS = {"M2"}
+VALUE_KINDS = {"row", "pick", "cue", "media"}
+LIST_KINDS = {"list", "itemList", "words", "preset"}
+STORES_NOTHING = {"ref", "view", "passive", "action"}
 
 
 def cell(s):
@@ -66,6 +100,33 @@ def item_list(r):
     return s + (", at most " + str(r["max"]) if r.get("max") else "") + ".*"
 
 
+def row_marks(r):
+    """A row's schema marks after its help: what replaces it, when it applies, an unproven effect, its Publish line, its source, its fields."""
+    m = []
+    if r.get("until"):
+        m.append("until " + r["until"])
+    if r.get("when"):
+        m.append("when " + r["when"])
+    if r.get("effect"):
+        m.append("effect: " + r["effect"])
+    if r.get("check"):
+        m.append("Publish " + r["check"].get("group", "?") + " (" + r["check"].get("severity", "?") + ")")
+    if r.get("source"):
+        m.append("source " + r["source"])
+    if r.get("reads"):
+        m.append("reads " + ", ".join(r["reads"]))
+    if r.get("cell") and r["cell"] != "none":
+        m.append("cell " + r["cell"])
+    if r.get("options"):
+        m.append("options " + " · ".join(o.get("name", o.get("key", "")) for o in r["options"]))
+    if r.get("range"):
+        g = r["range"]
+        m.append("range %s-%s%s" % (g.get("min"), g.get("max"), (" " + g["unit"]) if g.get("unit") else ""))
+    if "default" in r:
+        m.append("default " + json.dumps(r["default"], ensure_ascii=False))
+    return (" *" + "; ".join(m) + ".*") if m else ""
+
+
 def render_rows(rows, out, depth=0):
     for r in rows:
         out.append("| " + " | ".join([
@@ -73,7 +134,7 @@ def render_rows(rows, out, depth=0):
             cell(status_of(r)),
             cell(code(r.get("data"))),
             cell(code(r.get("part"))),
-            cell((r.get("help") or "") + item_list(r) + (" *Note: " + r["note"] + "*" if r.get("note") else "")),
+            cell((r.get("help") or "") + item_list(r) + row_marks(r) + (" *Note: " + r["note"] + "*" if r.get("note") else "")),
         ]) + " |")
         render_rows(r.get("rows", []), out, depth + 1)
 
@@ -91,8 +152,8 @@ def render_node(n, domains, out, level):
     if n.get("help"):
         out.append(n["help"])
         out.append("")
-    facts = ["**Owner:** " + domains.get(n["owner"], n["owner"]), "**Status:** " + n["status"], "**Block:** " + n.get("block", ""),
-             "**Shown:** " + n.get("shown", "")]
+    facts = ["**Scope:** " + SCOPE_NAME.get(n.get("scope"), "?"), "**Owner:** " + domains.get(n["owner"], n["owner"]), "**Status:** " + n["status"],
+             "**Block:** " + n.get("block", ""), "**Shown:** " + n.get("shown", "")]
     if n.get("was"):
         facts.append("**Was:** " + n["was"])
     if n.get("list"):
@@ -233,6 +294,15 @@ def render(data):
     out.append("|---|---|---|---|")
     for r in data["moved"]:
         out.append("| " + " | ".join(cell(x) for x in [r["what"], r["from"], r["to"], r.get("proposal")]) + " |")
+    out.append("")
+    out.append("### 4.9.1 · Lab keys with no row yet")
+    out.append("")
+    out.append("Keys the Lab's code defines that no row names yet, each with the Lab round that gives it its row.")
+    out.append("")
+    out.append("| Keys | Its round |")
+    out.append("|---|---|")
+    for k in data.get("keysWithoutRow", []):
+        out.append("| " + cell(code(k["key"])) + " | " + cell(k["round"]) + " |")
     out.append("")
     out.append("### 4.10 · The Lab's TODO lines, retagged")
     out.append("")
@@ -408,6 +478,150 @@ def bad_data_keys(data):
     return bad
 
 
+def walk_index(data):
+    """Every node (depth first) with its tab, and every row with its node and its parent row."""
+    nodes, rows = [], []
+
+    def walk_rows(rs, n, parent):
+        for r in rs:
+            rows.append((n, r, parent))
+            walk_rows(r.get("rows", []), n, r)
+
+    def walk_node(n, t):
+        nodes.append((t, n))
+        walk_rows(n.get("rows", []), n, None)
+        for c in n.get("nodes", []):
+            walk_node(c, t)
+
+    for t in data["tabs"]:
+        for n in t["nodes"]:
+            walk_node(n, t)
+    return nodes, rows
+
+
+def root_scope(key):
+    """The scope of a data key's root (SCOPE_ROOTS, the longest prefix), or None (a Unity field name: not checked)."""
+    key = (key or "").strip()
+    best = None
+    for pre, sc in SCOPE_ROOTS:
+        if (key == pre or key.startswith(pre + ".") or key.startswith(pre + "[")) and (best is None or len(pre) > len(best[0])):
+            best = (pre, sc)
+    return best[1] if best else None
+
+
+def row_block(n, r):
+    return r.get("block") or n.get("block") or ""
+
+
+def schema_problems(data):
+    """The schema's named errors, and the scope list for the blocks outside STRICT_BLOCKS (printed, never an error)."""
+    bad, loose = [], []
+    nodes, rows = walk_index(data)
+    for t in data["tabs"]:
+        for k in t:
+            if k not in TAB_FIELDS:
+                bad.append("tab %s: unknown field %s" % (t.get("id"), k))
+    ids = {}
+    for t, n in nodes:
+        for k in n:
+            if k not in NODE_FIELDS:
+                bad.append("node %s: unknown field %s" % (n["number"], k))
+        if n.get("scope") not in SCOPES:
+            bad.append("node %s: scope %r is not app, wall or editor" % (n["number"], n.get("scope")))
+        for p in n.get("parts", []):
+            for k in p:
+                if k not in PART_FIELDS:
+                    bad.append("part %s: unknown field %s" % (p["id"], k))
+        ids[n["id"]] = n
+        ids[n["number"]] = n
+    for n, r, _ in rows:
+        ids[r["id"]] = r
+    moved = {m["fromId"]: m["id"] for m in data.get("moved", []) if m.get("fromId")}
+    retired_nums = set(data.get("retiredNumbers", []))
+    for t, n in nodes:
+        if n["number"] in retired_nums:
+            bad.append("node %s: a retired number used again" % n["number"])
+
+    def resolves(x):
+        """A node or row id, a node number, or an old id: through `moved` (a node's old id carries its rows' ids with it)."""
+        seen = 0
+        while x not in ids and seen < 9:
+            old = next((o for o in moved if x == o or x.startswith(o + ".")), None)
+            if old is None:
+                break
+            x, seen = moved[old] + x[len(old):], seen + 1
+        return x in ids
+
+    for m in data.get("moved", []):
+        if m.get("fromId") and not resolves(m["id"]):
+            bad.append("moved %s -> %s: the new id is no node or row" % (m["fromId"], m["id"]))
+    for n, r, parent in rows:
+        for k in r:
+            if k not in ROW_FIELDS:
+                bad.append("row %s: unknown field %s" % (r["id"], k))
+        if r.get("kind") not in KINDS:
+            bad.append("row %s: unknown kind %r" % (r["id"], r.get("kind")))
+        for k in ("to", "until"):
+            if r.get(k) and not resolves(r[k]):
+                bad.append("row %s: %s %s names no node or row" % (r["id"], k, r[k]))
+        c = r.get("check")
+        if c is not None and (not isinstance(c, dict) or c.get("group") not in CHECK_GROUPS or c.get("severity") not in CHECK_SEVERITY):
+            bad.append("row %s: check %r needs a group 9.1-9.7 and a severity warn or blocks-build" % (r["id"], c))
+        if r.get("cell") is not None and r["cell"] not in CELLS:
+            bad.append("row %s: unknown cell %r" % (r["id"], r["cell"]))
+        if r.get("kind") in STORES_NOTHING or r.get("flag") == "LAB" or not r.get("data"):
+            continue
+        for key in re.split(r",\s*", r["data"]):
+            sc = root_scope(key)
+            if sc is None or sc == n.get("scope") or sc == "editor" or (sc == "visitor" and n.get("scope") in ("app", "editor")):
+                continue
+            line = "row %s (%s, block %s): data %s is %s, its node %s is %s" % (r["id"], r["name"], row_block(n, r), key, sc, n["number"], n.get("scope"))
+            (bad if row_block(n, r) in STRICT_BLOCKS else loose).append(line)
+    # the family's fields: a decided, editable, shipped row of a FIELD_BLOCKS block names its exact key (unique), its options or range, its
+    # cell and its default (one of its options); a list its key and cell. The Lab's and the Editor's own (a flag, a LAB or ui root) are not shipped; a words row is named by its keys
+    seen = {}
+    for n, r, parent in rows:
+        if r["status"] != "decided" or r.get("flag") or row_block(n, r) not in FIELD_BLOCKS or r.get("kind") not in VALUE_KINDS | LIST_KINDS:
+            continue
+        key = r.get("data") or ""
+        if key.split(".")[0] in ("LAB", "ui"):
+            continue
+        miss = [k for k in ("data", "cell") if not r.get(k)]
+        if r["kind"] in VALUE_KINDS:
+            if r["kind"] == "row" and not r.get("options") and not r.get("range"):
+                miss.append("options or range")
+            if "default" not in r:
+                miss.append("default")
+            elif r.get("options") and r["default"] not in [o.get("key") for o in r["options"]]:
+                bad.append("row %s: its default %r is none of its options" % (r["id"], r["default"]))
+        if "," in key:
+            bad.append("row %s: one key per row (%s)" % (r["id"], key))
+        if miss:
+            bad.append("row %s (%s, block %s): missing %s" % (r["id"], r["name"], row_block(n, r), ", ".join(miss)))
+        if key and key in seen and r["kind"] != "words":
+            bad.append("row %s: its key %s is also %s's" % (r["id"], key, seen[key]))
+        seen[key] = r["id"]
+    # tab 9 Publish stores nothing: each line a home row whose check names its node
+    for t, n in nodes:
+        if t.get("number") != "9":
+            continue
+        for r, _p in [(r, p) for nn, r, p in rows if nn is n]:
+            if r.get("data") or r.get("kind") not in STORES_NOTHING:
+                bad.append("row %s: tab 9 stores nothing (a view, a passive line or an action, no data)" % r["id"])
+            for x in r.get("reads", []):
+                home = ids.get(x)
+                if not home or not isinstance(home.get("check"), dict) or home["check"].get("group") != n["number"]:
+                    bad.append("row %s: its line %s is no home row whose check names %s" % (r["id"], x, n["number"]))
+    c = data.get("counts", {})
+    real = {"tabs": len(data["tabs"]), "nodes": len(nodes), "rows": len(rows), "decided": sum(1 for _, r, _ in rows if r["status"] == "decided"),
+            "unityOnly": sum(1 for _, r, _ in rows if r["status"] == "Unity-only"), "later": sum(1 for _, r, _ in rows if r["status"] == "later"),
+            "itemLists": sum(1 for _, r, _ in rows if r.get("kind") == "itemList")}
+    for k, v in real.items():
+        if c.get(k) != v:
+            bad.append("counts.%s is %r, the tree holds %d" % (k, c.get(k), v))
+    return bad, loose
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--json", default=DEFAULT_JSON)
@@ -421,6 +635,15 @@ def main():
     if bad:
         sys.stderr.write("data keys the Lab's D/P model lacks (%d; a row's key must name a path a Lab module defines):\n  " % len(bad) + "\n  ".join(bad) + "\n")
         return 1
+    bad, loose = schema_problems(data)
+    if bad:
+        sys.stderr.write("the index breaks its schema (%d; _6.1_Editor_Index/README.md, \"The JSON's shape\"):\n  " % len(bad) + "\n  ".join(bad) + "\n")
+        return 1
+    print("keys with no row yet: %d lines, each with its round (EDITOR_INDEX.md 4.9.1)" % len(data.get("keysWithoutRow", [])))
+    if loose:
+        print("scope: %d rows outside blocks M2.0 / M2 whose data root disagrees with their node's scope (their blocks move them):" % len(loose))
+        for x in loose:
+            print("  " + x)
     gen = render(data)
     if a.stdout:
         sys.stdout.buffer.write(gen.encode("utf-8"))

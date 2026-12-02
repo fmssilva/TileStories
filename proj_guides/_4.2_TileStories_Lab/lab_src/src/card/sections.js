@@ -3,7 +3,7 @@
    icons itself (the Navigation Bar: --ts-icon-size, no inline style); an unknown key draws info */
 function sicon(k,sz){return uiIcon(SECTION_ICONS.indexOf(k)>=0?k:"info",null,sz)}
 var SCOLOURS=[["about","Terracotta"],["stories","Wine"],["media","Azulejo Blue"],["listen","River Green"],["play","Brick Red"],["visit","Indigo"],["accent2","Accent"]];
-D.card.cardCfg={enabled:true,openAt:"half",halfMax:0.40,peekNext:false,tapOutside:true,layout:"scroll",topBand:"fade",audioOverlap:"fade",keepAudio:true};
+D.card.cardCfg={enabled:true,openAt:"half",halfMax:0.40,peekNext:false,tapOutside:true,layout:"scroll",topBand:"fade",keepAudio:true};
 D.card.secCfg={look:"open",start:"tiles",divider:"none",colour:"section",intensity:0.12,tint:120,order:"sections"};
 D.card.sections=[
  {id:"about",name:T("About","Sobre"),icon:"info",colour:"about",onBar:true,start:"inherit",kinds:["header","quick_facts","status","inline","actions"]},

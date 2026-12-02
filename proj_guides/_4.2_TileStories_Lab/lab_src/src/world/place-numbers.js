@@ -2,7 +2,7 @@
    - Numbers (Marker Config › 2.3 Labels and tags › Numbers on the places: Off · On): each place's name on the wall starts with its
      number, the same number as Today's city's pins and its list (placeNumber: the place's place among the places shown, in the wall's
      order), so a family or a class can say "I'm looking at 23". Unity: the marker label's prefix (MarkerLabelView), PlaceNumberRule.
-   - The topic (Marker Config › 2.6 › Markers by the visit's topic: On · Off): while a topic route plays or a search filter is on, its
+   - The topic (Marker Config › 2.4 › Markers by the visit's topic: On · Off): while a topic route plays or a search filter is on, its
      places' markers are a size bigger and the others a size smaller (TOPIC_RANK; the filter already dims the others). Unity:
      MarkerPresenter's scale by TopicRankRule. */
 D.wall.labelNumbers="off";D.wall.topicRank="on";

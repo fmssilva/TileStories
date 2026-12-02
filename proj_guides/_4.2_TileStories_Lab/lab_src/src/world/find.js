@@ -1,6 +1,6 @@
 /* Search (round P10.7b, call 141 a; study _4.6 S1, S10, §5.2): the one search field of the app, on Main AR (screen/main.js, floating
    over the wall) and in Explore (screen/explore.js, its suggestions in the list's place), suggesting as the visitor types.
-   - The rows: the finder's (world/find-plan.js findQuery over the wall's places, sections and, when 2.6 says so, details), at most 5 (4 at
+   - The rows: the finder's (world/find-plan.js findQuery over the wall's places, sections and, when 1.3.7 says so, details), at most 5 (4 at
      text L), each the one place row (world/places.js placeRow: its picture, the name with the typed letters in bold, its category, the
      distance once the wall's scale is verified, the ♥ of My list; Coming soon's badge and no ♥), then "Ask Azu: …" last (with the camera:
      a question no place answers goes to Ask about the view). Nothing exact: Azu's no-result line, one "Did you mean …" (the typo rule),
@@ -10,7 +10,7 @@
      Left comes back, Enter picks the place (or presses the ♥), Escape closes the rows and keeps the focus in the field (a second Escape
      clears it). The popup is never in the Tab order. A polite live region, present from the start, says "4 places. 1 already in the
      list." 300 ms after the typing pauses.
-   - S10: the field focused and empty shows Recent (Expert only, as 2.6 says: the last searches and places, each with its ✕; empty: its
+   - S10: the field focused and empty shows Recent (Expert only, as 1.3.7 says: the last searches and places, each with its ✕; empty: its
      line) and Near you (with the camera: your section first, then the metres; without it: Highlights, the most important places).
      Recent stays on the phone (P.findRecent, at most 6 kept, 3 shown); Settings' Forget clears it.
    - Azu's lines (the no-result line, the Ask row's line, Recent's empty line; My list's empty line is You's): Azu says each one the first
@@ -22,21 +22,21 @@
      clearing them; a section is a filter too (a tap on a chapter of the map, world/wall-strip.js; its chip with ✕). The filter lasts after
      the search closes: a pill in the field names it ("Religious ✕") and the wall's markers, the pointers and the mini-map keep dimming the
      other places (findCatOk, their one reader). A chip with no place for the words greys out in its place; a filter leaving no place says
-     Azu's line. 2.6 › Search box › Filters: Categories and sections / Categories / Sections / Off.
+     Azu's line. 1.3.7 › Search box › Filters: Categories and sections / Categories / Sections / Off.
    - The map (round P10.7c, study _4.6.1 B5): on Main AR the popup ends with the strip (world/wall-strip.js wstFindHtml) and its loupe
-     (world/wall-loupe.js); a new letter or the field cleared closes the loupe. 2.6 › Search box › The map: On / Off.
+     (world/wall-loupe.js); a new letter or the field cleared closes the loupe. 1.3.7 › Search box › The map: On / Off.
    State: ui.find (the field now: its host, the words, open, the active row and cell, the loupe), ui.findFilter (cats, sec: lasting while the
-   visit's page lives), P.findRecent; the switches are 2.6's (D.app.main.search: suggest, finds, recent, map, filters). Unity (PROPOSED): SearchFieldView (a TextField), SuggestionListView (a ListView of PlaceRowView, rich-text <b>),
+   visit's page lives), P.findRecent; the switches are 1.3.7's (D.app.main.search: suggest, finds, recent, map, filters). Unity (PROPOSED): SearchFieldView (a TextField), SuggestionListView (a ListView of PlaceRowView, rich-text <b>),
    RecentSearches in VisitorProfile, the screen reader through Unity's accessibility hierarchy. */
 ui.find={host:"",q:"",open:false,act:-1,cell:0,items:[],live:"",loupe:null};ui.findSaid={};P.findRecent=[];ui.findFilter={cats:[],ints:[],fates:[],today:[],eras:[],sec:""};ui.findSheet=false;
 ["find_none","find_recent_empty","main_ask_line","you_empty","find_mean","find_none_filter","find_loupe_hint","find_hint","find_mic","find_mic_listen","find_mic_none","find_det_eye","find_det_show","find_det_shown",
  "find_filters","find_sheet_cats","find_sheet_ints","find_sheet_fates","find_fate_lost","find_fate_damaged","find_fate_survived","find_sheet_today","find_today_standing","find_sheet_show","find_sheet_clear"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 /* ----- what the field finds ----- */
-/* the kinds 2.6 › Search box › What it finds asks for (without the camera: places only, a section or a detail has no view to turn to) */
+/* the kinds 1.3.7 › Search box › What it finds asks for (without the camera: places only, a section or a detail has no view to turn to) */
 function findKinds(){var w=D.app.main.search.finds;if(!cameraOn())return["place"];return w==="places"?["place"]:w==="all"?["place","section","detail"]:["place","section"]}
 /* the rows at most (4 at text L) */
 function findRowsMax(){return["l","xl"].indexOf(profileNow().text)>=0?FIND_RULES.rowsL:FIND_RULES.rows}
-/* Recent is offered: 2.6's switch, and never for Fun */
+/* Recent is offered: 1.3.7's switch, and never for Fun */
 function findRecentOn(){return D.app.main.search.recent!==false&&audienceNow()!=="fun"}
 /* the entries the field searches now: the authored wall's places (as the visitor's options show them), its sections and finds, the Terms'
    synonym groups; a Lab wall's points by their names */
@@ -56,12 +56,12 @@ function findTyping(host){return ui.find.host===host&&ui.find.q.trim()!==""}
 /* the field back to rest (a pick, a screen's row) */
 function findReset(){var F=ui.find;F.q="";F.open=false;F.act=-1;F.cell=0;F.items=[];F.live="";F.loupe=null;if(typeof ph!=="undefined"&&ph)ph.classList.remove("ph--finding")}
 /* ----- the filters (round P10.7c) ----- */
-/* the lists 2.6 › Search box › Filters offers */
+/* the lists 1.3.7 › Search box › Filters offers */
 function findFilterLists(){var f=D.app.main.search.filters||"both";return{cats:f==="both"||f==="cats",sec:f==="both"||f==="sections"}}
-/* the filter now: only the lists offered count (the sheet's interests and fates with the categories; 2.6's Off turns every one off) */
+/* the filter now: only the lists offered count (the sheet's interests and fates with the categories; 1.3.7's Off turns every one off) */
 function findFilterNow(){var o=findFilterLists(),f=ui.findFilter,off=(D.app.main.search.filters||"both")==="off";
   return{cats:o.cats?(f.cats||[]).slice():[],ints:off?[]:(f.ints||[]).slice(),fates:off?[]:(f.fates||[]).slice(),today:off?[]:(f.today||[]).slice(),eras:off||!findErasOn()?[]:(f.eras||[]).slice(),sec:o.sec?f.sec||"":""}}
-/* round 80 % · Play and extras (L2): the era row, Expert's (Fun hides it: words like "Manueline" mean nothing at 8), 2.6 › Filters › Era */
+/* round 80 % · Play and extras (L2): the era row, Expert's (Fun hides it: words like "Manueline" mean nothing at 8), 1.3.7 › Filters › Era */
 function findErasOn(){var o=D.app.main.search.eras;return(o===undefined||o===true||o==="true")&&audienceNow()!=="fun"}
 function findFilterOn(){var f=findFilterNow();return f.cats.length>0||f.ints.length>0||f.fates.length>0||f.today.length>0||f.eras.length>0||!!f.sec}
 /* a place's section on the wall (the last one past its end) */
@@ -226,7 +226,7 @@ ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest
   var x=t.closest("[data-fdpill]");if(x){e.stopPropagation();e.preventDefault();feedback("tap");findFilterClear()}},true);
 
 /* ----- the microphone (round P10.7e, study _4.6 S9): the field's mic fills the field as typed text, and the finder runs on it ----- */
-/* what the field's voice does (2.6 › Search box › Voice): "field" (it fills the field), "ask" (it opens Ask about the view), "off" */
+/* what the field's voice does (1.3.7 › Search box › Voice): "field" (it fills the field), "ask" (it opens Ask about the view), "off" */
 function findVoice(){var v=D.app.main.search.voice;return v===true?"field":v===false?"off":v||"field"}
 /* the host's buttons in the field: its microphone (when it fills the field), and in Explore the Filters button (pressed while a filter
    is on); Main AR adds its own (screen/main.js) */
@@ -279,7 +279,7 @@ on("voice.lines",function(V){var O="world/find";V.auds(function(a){var who=" ("+
   /* round P10.7e: a game's hint row, a detail's Show me */
   V.add(O,"Search · a game's hint row"+who,TXT("find_hint"));V.add("world/on-tap","Search · a detail's Show me"+who,TXT("find_det_shown"))})});
 
-/* ----- the Editor: Marker Config › 2.6 › Search box (its switches beside the field's own, editor/global-tab.js FIND_ROWS) and Places ›
+/* ----- the Editor: App › 1.3.7 › Search box (its switches beside the field's own, editor/global-tab.js FIND_ROWS) and Places ›
    3.3.1 Identity › Keywords (the place's own, in every language, in place) ----- */
 function findEditRows(){var M="D.app.main",E=LAB.wall==="lisbon"?findEntriesNow():[],ps=E.filter(function(e){return e.kind==="place"}),
     miss=D.wall.pois.filter(function(p){return!L(p.summary)}),lost=D.wall.pois.filter(function(p){return!ps.some(function(e){return e.id===p.id})&&scopeShown(p,scopeNow())});
@@ -292,7 +292,7 @@ function findEditRows(){var M="D.app.main",E=LAB.wall==="lisbon"?findEntriesNow(
     row("Filters",psel(M+".search.filters",[["both","Categories and sections"],["cats","Categories"],["sections","Sections"],["off","Off"]]),"Chips under the field: the wall's categories (Marker Config › 2.1), each with how many places the typed words find in it; several at once (a place shows if it is in any, its main category or an Also: Places › the POI › Identity), All clears them. Sections: a tap on a chapter of the map filters to that section (Places › Zones names them). The filter lasts after the search closes, as a pill in the field with its ✕, and the wall's markers, the pointers and the mini-map dim the other places.")+
     row("The map",pseg(M+".search.map",["true","false"],["On","Off"]),"While the visitor searches, the whole wall at the panel's foot (on the phone, just above the keyboard): the places found lit, the ♥ of My list, where the visitor stands. It never picks a place: a touch opens the loupe, a square that shows that part of the wall enlarged and follows the finger; on release it stays, its places open their summary card.")+
     findMapRows()}
-/* 2.6 › Search box › The map: the strip's and the loupe's code declarations (WallGeometry PROPOSED), read on this wall, and the check that
+/* 1.3.7 › Search box › The map: the strip's and the loupe's code declarations (WallGeometry PROPOSED), read on this wall, and the check that
    every place in the loupe is a whole fingertip from the next */
 function findMapRows(){var G=lpGeom(),R=LOUPE_RULES,v=loupeView(G.size,G.ppm0,G.wall,G.map),n1=function(x){return fmtNum(Math.round(x*10)/10)},pts=G.places,best=null;
   for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){var d=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y);if(!best||d<best.d)best={d:d,a:pts[i].p,b:pts[j].p}}
@@ -301,10 +301,10 @@ function findMapRows(){var G=lpGeom(),R=LOUPE_RULES,v=loupeView(G.size,G.ppm0,G.
 on("find.editRows",function(h){return h+findEditRows()});
 edPart("pl:keywords",function(){var p=placeEdited();if(!p)return note("This point does not stand on the wall's panorama yet: its keywords come with it.");p.keywords=p.keywords||T("","");
   var box=kWords(p.keywords,function(l){return'data-fdkw="'+esc(p.id)+'|'+l+'" aria-label="'+esc("Keywords of "+wordIn(p.name,"en")+" ("+langNameEn(l)+")")+'"'},{kind:"optional"});
-  return row("Keywords",box+kWordMarks(box),"Other words a visitor may type for this place, comma-separated, in each language (the search finds it by them: Marker Config › 2.6). A word several places share, or one with its translations, belongs in Languages & Terms › Terms (a synonym group).")});
+  return row("Keywords",box+kWordMarks(box),"Other words a visitor may type for this place, comma-separated, in each language (the search finds it by them: App › 1.3.7). A word several places share, or one with its translations, belongs in Languages & Terms › Terms (a synonym group).")});
 ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.fdkw)return;e.stopImmediatePropagation();var q=t.dataset.fdkw.split("|"),p=placeById(q[0]);if(!p)return;p.keywords=p.keywords||T("","");kWordSet(p.keywords,q[1],t.value);
   clearTimeout(ui.fdkwT);ui.fdkwT=setTimeout(function(){if(ui.find.open)findRepaint()},250)},true);
-/* the self-test's signature for the Search box's switches (2.6): the popup as Main AR draws it open, the field empty and with one letter
+/* the self-test's signature for the Search box's switches (1.3.7): the popup as Main AR draws it open, the field empty and with one letter
    (its chips, rows and map); the field's own state put back */
 on("modelSig.before",function(cx){if(!sigWant(/^@D\.app\.main\.search/)||LAB.wall!=="lisbon")return;var F=ui.find,keep={host:F.host,q:F.q,open:F.open,act:F.act,cell:F.cell,items:F.items,live:F.live,loupe:F.loupe,res:F.res};
   try{F.host="main";F.open=true;F.act=-1;F.loupe=null;F.q="";var a=findPopAll("main");F.q="r";cx.find="#find:"+a+"#r:"+findPopAll("main")}finally{Object.keys(keep).forEach(function(k){F[k]=keep[k]})}});

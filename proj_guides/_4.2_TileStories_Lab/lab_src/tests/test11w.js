@@ -111,7 +111,7 @@ const { chromium, labUrl } = require('./pw');
 
   // ---------- [labels] ----------
   const PARTS = [['2.4|mk:looks', ['mk:looks', 'mk:pt', 'wl:l:pt_tiledisc', 'mk:rg', 'wl:l:rg_route', 'mk:fx', 'wl:l:mk_ripple']], ['2.2|lv:looks', ['lv:looks', 'lv:level_1']], ['3.1|wall:onwall', ['wall:onwall', 'ow:ow1']],
-    ['3.3.3', ['poi:twin_tower_church', 'pl:look', 'n:3.3.5', 'pl:onwall', 'pw:tw1']], ['1.3|tap:looks', ['tap:looks', 'tapc:compose']], ['5.2|lk:looks', ['lk:looks', 'lk:k:wall-life', 'lk:l:wl_birds', 'lk:l:wl_night']]];
+    ['3.3.3', ['poi:twin_tower_church', 'pl:look', 'n:3.3.5', 'pl:onwall', 'pw:tw1']], ['2.7|tap:looks', ['tap:looks', 'tapc:compose']], ['5.2|lk:looks', ['lk:looks', 'lk:k:wall-life', 'lk:l:wl_birds', 'lk:l:wl_night']]];
   const codes = await J('Object.keys(EFFECT_LABELS)');
   let bad = [], nrows = 0, forms = '';
   for (const [node, ops] of PARTS) {

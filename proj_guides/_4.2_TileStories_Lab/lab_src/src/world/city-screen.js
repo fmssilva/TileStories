@@ -1,5 +1,5 @@
 /* Today's city, the map's second view (round 80 % · The map, calls 178, 199; study _4.10 M13; the rules: world/geo-way-plan.js geoMapPx):
-   the search's map (Main AR) gains a switch, On the wall · Today's city (Marker Config › 2.6 › Wall mini-map › Today's city: A second view ·
+   the search's map (Main AR) gains a switch, On the wall · Today's city (App › 1.3.7 › Wall mini-map › Today's city: A second view ·
    Off). Today's city is the screen "city": a static map of the wall's section (drawn from the open map data, its credit on it; dark mode
    its dark form; Fun the treasure map) with:
    - the painting's stretch of river as a band along the shore (the fit's along-river line: the wall's ends), its sections numbered as
@@ -114,5 +114,5 @@ ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
   if(t.dataset.cspin){cityPick(t.dataset.cspin);return}if(t.dataset.csshow){cityShow(t.dataset.csshow);return}if(t.dataset.csback){cityBack();return}
   var k=t.dataset.csswitch;if(k==="city"&&ui.view!=="city")cityOpen();else if(k==="wall"&&ui.view==="city"){cityBack();mainOpenSearch()}},true);
 on("voice.lines",function(V){V.auds(function(a){V.add("world/city-screen","Today's city · the screen opens ("+(AUDN[a]||a)+")",V.tx("city_line"))})});
-/* the Editor: Marker Config › 2.6 › Wall mini-map › Today's city's ▸ opens the screen (the pins' state: 2.4 › Condition, no row here) */
+/* the Editor: App › 1.3.7 › Wall mini-map › Today's city's ▸ opens the screen (the pins' state: 2.4 › Condition, no row here) */
 rowDemos(function(key){if(key==="D.app.main.minimap.city"||/^tx:city_/.test(key))return{wall:true,wait:0,act:function(){if(csOn())cityOpen()},ring:".cs-map|.cs"}});

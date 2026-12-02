@@ -14,7 +14,7 @@
 // [list]     On tap's ♥ and every ♥ write the one list (in the order added; You › My list shows the planner's order since P10.7d,
 //            call 141 a), and a ♥ in My list takes it out;
 // [agent]    the agent's find runs the finder (a typo, accents);
-// [editor]   2.6 › Search box: Suggestions Off leaves no rows; What it finds Everything finds the boatman (a detail), and a game's hidden id
+// [editor]   1.3.7 › Search box: Suggestions Off leaves no rows; What it finds Everything finds the boatman (a detail), and a game's hidden id
 //            leaves it out; Recent searches Off hides Recent; 3.3.1 › Keywords typed in place find the place; the passive lines;
 // [voice]    Azu says the no-result line the first time it shows, never twice in a visit; the voice registry holds the 22 search lines
 //            (P10.7b's 14, P10.7e's hint row and Show me).
@@ -111,7 +111,7 @@ const { chromium, labUrl } = require('./pw');
   ok('[agent] the agent\'s find runs the finder: "palce" (a typo) and "PALÁCE" (accents, case) find targets', /target_id/.test(ag[0]) && /target_id/.test(ag[1]), ag.map(x => String(x).slice(0, 200)));
 
   // ---------- [editor] ----------
-  await fresh(); await R('ui.tab="global";ui.level=1;ui.op={"n:2.6":true,"g:10":true,"g:10s":true};renderEditor();""'); await W(400);
+  await fresh(); await R('ui.tab="app";ui.level=1;ui.op={"n:1.3":true,"g:10":true,"g:10s":true};renderEditor();""'); await W(400);
   const e26 = await J('(document.querySelector(\'[data-fo="g:10s"]\')||{}).textContent||""');
   await R('D.app.main.search.suggest=false;renderPhone(false);""'); await typeIn('.mn-search .fd-q', 'church'); const eOff = await J('ph.querySelectorAll(".fd-pop .fd-row").length'); await p.keyboard.press('Escape');
   await R('D.app.main.search.suggest=true;D.app.main.search.finds="all";findReset();renderPhone(false);""'); await typeIn('.mn-search .fd-q', 'boatman'); const eAll = await items();
@@ -121,7 +121,7 @@ const { chromium, labUrl } = require('./pw');
   const kw0 = await J('(document.querySelector("[data-fdkw]")||{}).value');
   await click('[data-fdkw]', 'document'); await p.keyboard.press('End'); await p.keyboard.type(', fountain', { delay: 20 }); await W(400); await R('findReset();goScreen("main",{stop:"closed"});renderPhone(false);""'); await W(200);
   await typeIn('.mn-search .fd-q', 'fount'); const kw1 = await items(); await p.keyboard.press('Escape');
-  ok('[editor] 2.6 › Search box: its rows and passive lines; Suggestions Off: no rows; Everything: the boatman (a detail); a game hiding "boatman": none; Recent Off: no Recent; 3.3.1 › Keywords typed in place: "fount" finds the palace',
+  ok('[editor] 1.3.7 › Search box: its rows and passive lines; Suggestions Off: no rows; Everything: the boatman (a detail); a game hiding "boatman": none; Recent Off: no Recent; 3.3.1 › Keywords typed in place: "fount" finds the palace',
     /Suggestions/.test(e26) && /What it finds/.test(e26) && /Recent searches/.test(e26) && /The rows/.test(e26) && /Every place can be found/.test(e26) && eOff === 0 && eAll[0] === 'detail:zf_boatman' && eHid.indexOf('detail:zf_boatman') < 0 && !eRec &&
     /king, royal/.test(kw0) && kw1[0] === 'place:ribeira_palace', { e26: e26.slice(0, 200), eOff, eAll, eHid, eRec, kw0, kw1 });
 

@@ -7,9 +7,9 @@ The developer approved this on 2026-11-30 (`_6.0_Unity_Implementation_Plan.md` �
 
 | File | What it is | Edited by |
 |---|---|---|
-| `TileStories/Assets/Framework/PoiEditor/EditorIndex.json` | **The source**, in the Unity project (moved there by M1). Version 1: the final app, 9 tabs (0 · Editor tools and the eight tabs), 92 nodes, 564 rows, each with its milestone and shown state. Each has its number, name, owner domain, help, data key, part id and status, plus the record of what the clean-up retired, renamed and moved. | hand (Unity owns it) |
+| `TileStories/Assets/Framework/PoiEditor/EditorIndex.json` | **The source**, in the Unity project (moved there by M1). Version 1: the final app, 10 tabs (0 · Editor tools, the eight tabs, 9 · Publish), each node with its scope, each row with its family (`kind`), its milestone and its shown state (the counts: the JSON's `counts`). Each has its number, name, owner domain, help, data key, part id and status, plus the record of what the clean-up retired, renamed and moved. | hand (Unity owns it) |
 | `../_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md` | The readable index. Its head, **§1.4 the cell model** and **§5.8 the developer switches** are written by hand. **§4 the tree**, between the two GENERATED markers, is generated. | the head, §1.4 and §5.8 by hand; §4 never |
-| `render_index.py` | Writes §4 from the JSON (by default Unity's `PoiEditor/EditorIndex.json`). `--check` exits 1 when the .md is out of date. | rarely |
+| `render_index.py` | Checks the JSON (data keys against the Lab, the schema below, the scope, tab 9, M2's fields), then writes §4 from it (by default Unity's `PoiEditor/EditorIndex.json`). `--check` exits 1 when a check fails or the .md is out of date. | rarely |
 | `export_from_lab.js` | **The one-time exporter, kept for the record.** It read the Lab's `src/editor/tree.js` (ED_TABS, ED_NODES, ED_PLAN), applied the clean-up and the rows found only in the old version log, checked that nothing was lost, and wrote the JSON. **Never run it again:** it would overwrite Unity's edits, and the Lab is closed. | never |
 | `EDITOR_INDEX_log_archive.md` | The old EDITOR_INDEX.md (version 2.38.0), byte for byte under a short header: the version log, the full ownership rule, E1-E8, the glossary, the decision tree, the views V1-V12, the inventory, the decisions D1-D31 and D-S1-D-S7, and the verification. | never |
 
@@ -23,15 +23,51 @@ A new node, or a move between tabs, is the developer's decision.
 ## The JSON's shape
 
 ```
-{ format, formatVersion: 1, indexVersion: "1", date, legend{status, role, flag, kind, owner, block, shown, pending, data, ...},
+{ format, formatVersion: 1, indexVersion: "1", date, legend{status, role, flag, kind, owner, block, shown, scope, check, until, when, effect, moved, ...},
   tabs: [ { id, number, name, labTab, owner, block, shown, line (the tab's first line), help,
-            nodes: [ { id, number, name, role, owner, status, flag?, was?, sub, help, note?, block, shown, list?, data[], unity, unityTool?, test,
+            nodes: [ { id, number, name, scope, role, owner, status, flag?, was?, sub, help, note?, block, shown, list?, data[], unity, unityTool?, test,
                        never[], lab{node}, parts: [ {id, name, status, owner?, flag?, block?, lab[]?, was?} ],
-                       rows: [ { id, name, kind, status, pending?, flag?, owner?, data?, part, to?, registry?, scope?, max?, help, note?, block?,
-                                 addedFromLog?, rows[]? } ],
+                       rows: [ { id, name, kind, status, block?, flag?, owner?, help, note?, part,
+                                 data?, options?, range?, cell?, default?, defaultBy?, perItem?,        (a value: row, pick, cue, media)
+                                 to?, shows?, source?, reads?, does?, asks?, registry?, scope?, max?,  (ref, passive, view, action, item list)
+                                 check?{group, severity}, until?, when?, effect?, pending?, addedFromLog?, rows[]? } ],
                        nodes[]? } ] } ],
-  retired[], renamed[], moved[], labTodos[], counts{} }
+  retired[], retiredNumbers[], renamed[], moved[], keysWithoutRow[], labTodos[], counts{} }
 ```
+
+**The schema** (`_5.2_Editor_Hierarchy.md` §5 has the families; `render_index.py` holds the lists, an unknown field or kind is a named error):
+- **Node `scope`:** `app` (the app around every wall: `D.app`, `D.theme`, `D.card`, `D.blocks`, `D.guide`, `D.agent`, `D.guidance`, `D.words.tx`, `D.effects.looks`) · `wall` (this wall's own: `D.wall`, `D.poi`, `D.tour`, `D.media`, `D.effects.picks`) · `editor` (the Editor's own state: `ui`, `LAB`, `history`). `D.card` / `D.blocks` and `D.guide` are `app`: one card design and one mascot for every wall (Unity's `card_settings` in the wall model is legacy, split at M3); a wall's own value is a pick in 3.1.1 › Theme or its place's script (`D.tour`). The visitor's `P` sits on app and editor nodes. Shown as a chip (App · Wall · Editor).
+  - **Not the item list's `scope`:** a row of kind `itemList` keeps its own `scope` field, its host (`onboarding`, `settings`, `place`, `guide`...). Two fields, two meanings: read the node's from the node.
+  - **The scope check:** a row whose data root disagrees with its node's scope is an error in blocks M2.0 and M2 (M2a-M2c), a printed list elsewhere; a `ref`, `view`, `passive` or `action` stores nothing and is not checked; the Editor's own state may sit on any node.
+- **Row `kind`:** one of the 13 families: `row` (a choice, switch or number), `pick`, `ref`, `passive`, `itemList`, `list`, `preset`, `words`, `cue`, `media`, `action`, `group`, `view`.
+- **A value's fields** (`row`, `pick`, `cue`, `media`): `data` (the exact path, one key, unique), `options` [{key, name}] or `range` {min, max, step, unit}, `cell` (`none`, `style-mode`, `audience`, `depth`, `audience-depth`, `language`), `default` (one of the options; `defaultBy` when it differs per item, `perItem` for an item's own field). A list's: `data`, `cell`. Required on every decided, editable, shipped row of the blocks in `FIELD_BLOCKS` (M2 now); a later block's at its Lab round.
+- **`check`** {group 9.1-9.7, severity `warn` · `blocks-build`}: the row's state is a line of tab 9 Publish. Tab 9 stores nothing: each line names a home row whose `check` names its node (checked).
+- **`until`:** the row that replaces this one once built (both stand, marked). **`when`:** the state the row applies in. **`effect`:** `"unproven in the Lab"`: the data shape is decided, the behaviour is its block's; the Lab's self-test lists a NO EFFECT on that row's exact key apart (the index's mark is the one list).
+- **`to`** (a `ref`) and `until` name a node or a row by its **id**; an old id resolves through `moved` (a node's old id carries its rows' ids). Numbers are for display: a vacated number goes to `retiredNumbers` and is never used again.
+- **`moved`:** {what, from (number), to (number), `fromId` (the old id), `id` (the id now)}.
+- **`keysWithoutRow`:** Lab keys no row names yet, each with the Lab round that gives it its row (printed by `render_index.py`, EDITOR_INDEX.md §4.9.1).
+
+**Where each root is authored** (`_6.0` §3; the Lab's roots → Unity's files):
+
+| Lab root | Authored file |
+|---|---|
+| `D.app.*`, `D.theme` | `app/` (one file per owner: `design.json`, `profiles.json`, `screens.json`, `policy.json`, `feedback.json`...) |
+| every cue (`D.app.cues`, `D.app.sound`) | `app/sound.json` |
+| `D.authoring` | `app/authoring.json` |
+| `D.effects.looks` | `app/` (the looks: definitions) |
+| `D.effects.picks` | the wall's files (`markers.json`, `wall-life.json`: its picks) |
+| `D.wall` (plane, ids, order), `D.wall.langs` | `wall.json` |
+| `D.wall.scenes` | `scenes/` (one scene per file) |
+| `D.wall.tags`, `D.wall.facts` | the place's file (`places/<id>.json`) and `terms.json` |
+| `D.wall.terms`, `D.wall.questions` | `terms.json`, `questions.json` |
+| the shared rules of routes, stories, games, the album | `routes.json`, `stories.json`, `games.json`, `album.json` (never one `experiences.json`) |
+| Find's keys (`D.app.main.search`, the mini-map) | `find.json` |
+| `D.card`, `D.blocks` | `card.json`, `card-library.json` |
+| `D.poi`, `D.tour` | `places/<id>.json` |
+| `D.guide`, `D.guidance`; `D.agent` | `guide.json` (Ask under `ask`), `guidance.json` |
+| `D.media` | `media/<home>.json` |
+| `D.words.tx` | the domains' word files (`<Domain>.words.json`) |
+| `P.*` (the visitor's) | save slices (`services/slices.js`; `_6.0` §3's table), never authored |
 
 **What the fields mean:**
 - **`id`:** stable dotted ids, e.g. `places.the-wall.the-wall-s-time.highlights`. Code refers to the id, never the number: numbers may change, ids do not.
@@ -50,7 +86,7 @@ A new node, or a move between tabs, is the developer's decision.
 - **`pending: "OK"`:** built in the Lab, decided once the developer approves its milestone page; `later` until then (the 11 M2 rows).
 - **`kind: "itemList"`:** an ordered list of registry keys; the row names its `registry`, `scope` and `max` (declared in code: over it warns, never locks). Unity draws it with ItemListField; the Lab with `editor/kit.js` `itemList()`.
 - **`data`:** a D/P key whose root the Lab's model lacks fails `render_index.py`.
-- **`moved`, `retired`:** version 1's entries carry `proposal: "G"` (`_6.12_Plan_Audit/G_index_changes.md`); a row keeps its id on a move.
+- **`moved`, `retired`:** each entry names the round or proposal that made it (`proposal`: "G", "L2c", "L2d"...); a moved node takes a new id under its new place and its rows' ids follow (the old prefix in `fromId`).
 - **`labTodos`:** every TODO line of the Lab's `tree.js`, with the round it named and what it is now (a row id, or a retired entry).
 
 ## How Unity reads it in M1

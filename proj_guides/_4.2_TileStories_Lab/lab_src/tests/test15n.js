@@ -1,6 +1,6 @@
 // test15n (Playwright + the installed Edge, about 4 min): node tests/test15n.js -> PASS/FAIL per check. On tap's composer (round L2b,
 // world/on-tap-compose.js; R3 On tap): the parts, the recipes, the fallbacks, the idle and the hinge, through the console's scenes
-// (world/ontap-scenes.js: ontap_recipes, ontap_matrix, ontap_turn) and real clicks on App › 1.3.5.
+// (world/ontap-scenes.js: ontap_recipes, ontap_matrix, ontap_turn) and real clicks on Marker Config › 2.7.
 // [compose]  every Body x Buttons place x Line x Sub-buttons x Layers (8 x 4 x 7 x 4 x 3) in Premium and in Playful, drawn on the Ribeira
 //            Palace closed and with Media's kinds open: no exception, the float (and its arc) inside the screen band, every button at
 //            least 44 pt, no two words' boxes overlapping (more than 1 px2), every word 4.5:1 on its own ground; a combination may dock
@@ -8,7 +8,7 @@
 // [looks]    ontap_recipes: the 9 recipes in the 4 looks, the same measures; ontap_matrix: every part's options one at a time, each applied
 //            or named in a warning.
 // [fallback] the named warnings (On strings without a line, Hide with the arc, Constellation on a phone, buttons alone in the body); by
-//            real clicks on 1.3.5's Compose: Buttons place Arc, Marker Hide -> the Editor names "Arc round the marker needs a marker:
+//            real clicks on 2.7's Compose: Buttons place Arc, Marker Hide -> the Editor names "Arc round the marker needs a marker:
 //            using Small dot", the phone's plan a Small dot, the dot on the overridden rows, Back to the recipe clears one, one Undo step each.
 // [recipes]  each recipe resolves to its own parts on a tablet (round trip); the Recipe row by one real pick (Signpost) sets every part.
 // [idle]     the Balloon bunch's bob: a tap at each button's rest centre hits that button at 8 phases (the browser's own hit test), every
@@ -75,7 +75,7 @@ const { chromium, labUrl } = require('./pw');
   const fb = await J('(function(){var t=function(r,o,w){return tapComposeResolve(r,o,{width:w||390}).warns.map(function(x){return x.text})};return{strings:t("balloon",{line:"none"}),hide:t("plaque",{place:"arc",marker:"hide"}),cons:t("constellation",{}),none:t("plaque",{body:"none"}),tablet:t("constellation",{},820)}})()');
   ok('[fallback] named: "On strings needs a line: using String", "Arc round the marker needs a marker: using Small dot", Constellation on a phone "...: using Single" (none on a tablet), buttons alone "...: using Arc round the marker"',
     fb.strings.includes('On strings needs a line: using String') && fb.hide.includes('Arc round the marker needs a marker: using Small dot') && fb.cons.includes('Constellation needs a tablet or a turned phone (600 pt wide): using Single') && fb.tablet.length === 0 && fb.none.includes('Buttons alone have no body to sit in: using Arc round the marker'), fb);
-  await R(base + look('premium', 'light') + reset + 'ui.tab="app";ui.level=9;ui.q="";ui.op={"n:1.3":true,"tap:looks":true,"tapc:compose":true};renderEditor();appTapDemo(0);""'); await W(700);
+  await R(base + look('premium', 'light') + reset + 'ui.tab="global";ui.level=9;ui.q="";ui.op={"n:2.7":true,"tap:looks":true,"tapc:compose":true};renderEditor();appTapDemo(0);""'); await W(700);
   const u0 = await undoN();
   await p.locator('#ed [data-sel="@D.app.onTap.compose.place"]').first().selectOption('arc'); await W(400);
   await p.locator('#ed [data-sel="@D.app.onTap.compose.marker"]').first().selectOption('hide'); await W(500);
@@ -85,7 +85,7 @@ const { chromium, labUrl } = require('./pw');
   const ed2 = await J('{marker:pv("D.app.onTap.compose.marker"),u:undoCan().undo}');
   await p.keyboard.press('Control+z'); await W(300);
   const ed3 = await J('pv("D.app.onTap.compose.marker")');
-  ok('[fallback] 1.3.5 › Compose by real picks: Buttons place Arc, Marker Hide: the Editor names "Arc round the marker needs a marker: using Small dot", the phone a Small dot and its arc, a dot on both rows; Back to the recipe clears it; one Undo step each',
+  ok('[fallback] 2.7 › Compose by real picks: Buttons place Arc, Marker Hide: the Editor names "Arc round the marker needs a marker: using Small dot", the phone a Small dot and its arc, a dot on both rows; Back to the recipe clears it; one Undo step each',
     ed1.warn && ed1.plan === 'dot' && ed1.arc >= 3 && ed1.dots.length === 2 && ed1.u === u0 + 2 && backOk && ed2.marker === 'recipe' && ed2.u === u0 + 3 && ed3 === 'hide', { u0, ed1, backOk, ed2, ed3 });
   tsec('fallback');
 
@@ -93,7 +93,7 @@ const { chromium, labUrl } = require('./pw');
   await R(base + look('premium', 'light') + reset + '""');
   const rt = await J('TAP_RECIPES.map(function(r){var x=tapComposeResolve(r.key,{},{width:820});return[r.key,TAP_PART_ORDER.every(function(k){return x.plan[k]===r.parts[k]})&&!x.warns.length]})');
   ok('[recipes] each of the 12 recipes resolves to its own parts on a tablet, no warning', rt.length === 12 && rt.every(r => r[1]), rt);
-  await R(base + look('premium', 'light') + reset + 'ui.tab="app";ui.level=9;ui.q="";ui.op={"n:1.3":true,"tap:looks":true};renderEditor();appTapDemo(0);""'); await W(600);
+  await R(base + look('premium', 'light') + reset + 'ui.tab="global";ui.level=9;ui.q="";ui.op={"n:2.7":true,"tap:looks":true};renderEditor();appTapDemo(0);""'); await W(600);
   const v0 = await undoN();
   await p.locator('#ed [data-sel="@D.app.onTap.recipe"]').first().selectOption('signpost'); await W(500);
   const pk = await J('(function(){if(!ui.tap)appTapDemo(0);var r=tapRecipe("signpost");return{rc:pv("D.app.onTap.recipe"),same:TAP_PART_ORDER.every(function(k){return ui.tap.plan[k]===r.parts[k]}),body:!!ph.querySelector(".tapc .tcp--b-signpost"),post:!!ph.querySelector(".tapc .tcp-line--post"),u:undoCan().undo}})()');

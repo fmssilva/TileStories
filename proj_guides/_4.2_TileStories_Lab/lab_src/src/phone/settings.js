@@ -15,9 +15,8 @@
    settings); an area's own switch stays in its element (On the wall: Main AR; Help and about: 1.3.3); Look and reading and Sound and
    motion are never off (the text size and Reduce motion are accessibility).
    The profile is P.profile (core/profile.js: the ONE profile the Editor's scope bar shows too; setProfile with src "settings"), each
-   group one dimension on its own (call 36 c); a follow pick reads Phone / Telemóvel. Forget (Detail Card › Saved answers) clears the
-   visitor's memory: the profile back on the defaults (the language with it), P.vis, P.prefs, Saved, the album's finds, the answers,
-   the guide's choices (voice, speed, captions, music, the mascot, mute); never D. */
+   group one dimension on its own (call 36 c); a follow pick reads Phone / Telemóvel. New visitor (Help and about's end, and the Editor's
+   Forget) is services/slices.js's forgetVisitor: every save slice but the downloads; never D. */
 /* Settings as an action (the action bar's items): the overlay over the screen */
 actionDef("settings",{name:"Open Settings",icon:"gear",word:"main_bar_settings",scopes:["app"],run:function(){openOverlay("settings");renderPhone(true);return true}});
 function visDefaults(){return{sounds:true,vibration:true}}
@@ -30,7 +29,6 @@ P.prefs=prefsDefaults();
 /* a visitor preference, read by its feature (Pointing, the world, Wall Life, the mini-map) */
 function prefOf(k){return P.prefs[k]}
 ed.addEventListener("click",function(e){var t=e.target;
-  if(t.closest("[data-forget]")){e.stopPropagation();P.vis=visDefaults();P.prefs=prefsDefaults();P.suggest=sgMemNew();P.asksDone={};P.favourites=[];P.findRecent=[];P.found=[];P.kqDone={};P.guide={};profileForget();renderAll(true);t.textContent="Forgotten";setTimeout(function(){renderEditor()},900);return}
   if(t.closest("[data-secreset]")){e.stopPropagation();D.card.sections=JSON.parse(SECTIONS0);scopeExpandAll();renderAll(true);show("main");return}
   if(t.closest("[data-contents-try]")){e.stopPropagation();goScreen("main",{stop:"full"});setOverlay("contents",true);renderPhone(false);return}},true);
 /* the sheet at Full (as the Contents sheet) whose body scrolls; each group its label in the Label caps role (call 25 G23: it follows the

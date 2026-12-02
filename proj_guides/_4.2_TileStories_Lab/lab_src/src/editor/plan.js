@@ -24,9 +24,11 @@ function edNode(id){for(var i=0;i<ED_NODES.length;i++)if(ED_NODES[i].id===id)ret
 function edNodeFo(n){return n.fo||"n:"+n.id}
 // A node's number as the index gives it (a Lab id the index renumbered keeps its id: 3.3.7 is the index's 3.3.6)
 function edNodeNum(n){return n.num||n.id}
-// A node's title, written here only: its number, its name and its sub-line
-// (a list node's heading shows its list's name: The wall, Zones, POIs)
-function edNodeTitle(n){return'<span class="acct">'+edNodeNum(n)+' · '+esc(n.list||n.title)+'</span> <span class="sub">· '+esc(n.sub||"")+'</span>'}
+// A node's title, written here only: its number, its name, its sub-line and its scope's chip (App · Wall · Editor: the index's scope,
+// round L2d; Unity's outline draws the same chip, F0b) (a list node's heading shows its list's name: The wall, Zones, POIs)
+var ED_SCOPE_CHIP={app:"App",wall:"Wall",editor:"Editor"};
+function edNodeTitle(n){return'<span class="acct">'+edNodeNum(n)+' · '+esc(n.list||n.title)+'</span> <span class="sub">· '+esc(n.sub||"")+'</span>'+
+  (ED_SCOPE_CHIP[n.scope]?' <span class="edscope edscope--'+n.scope+'" title="Scope: '+ED_SCOPE_CHIP[n.scope]+'">'+ED_SCOPE_CHIP[n.scope]+'</span>':"")}
 // A node's TODO lines: each later row of its index node, with the milestone that builds it (ED_NODES' todo, from the index)
 function edTodo(n){return(n.todo||[]).map(function(t){return todoLine(t[0],t[1])}).join("")}
 /* ----- where every part is placed (built once): a foldout id, a row key or a key pattern -> its node ----- */

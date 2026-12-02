@@ -574,3 +574,4 @@ role colour (`components/messages.js` `sysNotice`, form `system`; the order `SYS
 | Consent to the metrics | system · its own plain sheet (Yes = No, nothing ticked, no Azu) | `feedback/feedback.js` `fbConsentShow` | the consent screen (AppShell, M2) |
 | The guide's offers (the welcome's doors, the ambient offer, Play, a story here, a route's offer) | content · Azu's toast (the Stop toast's Message) | `world/wall-welcome.js`, `world/route-ambient.js`, `world/wall-quest.js`, `world/story-show.js` | the guide's toast by the mascot (Guide, M5) |
 | Downloads' state in Settings | chrome · a Settings row | `phone/settings.js`, `services/packs.js` | Settings view (AppShell, M2) |
+| New visitor in Settings (Help and about's end) | chrome · a Settings row, then one confirm in place (Start again · Cancel), then a done line | `services/slices.js` | Settings view (AppShell, M2a: New visitor / Forget over SaveSliceRegistry) |

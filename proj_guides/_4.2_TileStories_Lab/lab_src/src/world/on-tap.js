@@ -1,5 +1,5 @@
 /* On tap (merge P4.1, from the frozen World Lab's 30_tap.js; round M2, the developer's review of 2026-12-01): a tap on a place shows its
-   recipe (world/on-tap-compose.js, App › 1.3.5; a place's pick › its level's › the app's cell), resolved: its focus on the
+   recipe (world/on-tap-compose.js, Marker Config › 2.7; a place's pick › its level's › the app's cell), resolved: its focus on the
    place (ring, pulse, spotlight), its tag (label, chip, compact card, immersive card, floating panel), its buttons (radial, capsule, in the
    tag, dock, tiles) and its screen card (none, peek, half). The parts are the shared components (panel, iconButton, button).
    - The buttons are data (D.app.onTap.buttons, App › 1.3 › On tap › Buttons: add, remove, reorder): each {action, icon, word}, its

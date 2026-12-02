@@ -10,7 +10,7 @@
      locate), so feedback("open") plays the cue the card picked.
    - The audio mix: one ducking rule, the guide's Under the voice (Guide › 7.1, D.guide.musicDuck) for the music, a scene's sounds and the
      sound of the place; UI sounds under the voice (D.app.sound.underVoice: As usual or Quieter); another sound starting (1.5's s1c).
-   - The UI cues (round L1c, App › 1.2.5 Cues; R2 §3): the design system's six, each On, its volume and its haptic pattern (UI_CUES):
+   - The UI cues (round L1c, App › 1.4 Cues; R2 §3): the design system's six, each On, its volume and its haptic pattern (UI_CUES):
      Tap (a button), Open (On tap, a sheet), Found (a pin or a find), Reward (a stamp or sticker earned), Soft oops (a wrong answer: a
      "hmm", never a buzzer, no haptic), Page turn (an entry page, a card page). Their sounds are draft files (sfx/ui/<id>.wav, made by
      tools/cue_wavs.py); a sound whose file has not loaded plays its Web Audio stand-in, and the Editor says so. Reduce Motion keeps them.

@@ -70,7 +70,7 @@ const { chromium, labUrl } = require('./pw');
   await R(base + '""'); await W(300);
   const rw = await scene('ot_row');
   ok('[row] ot_row: ' + rw[1], rw[0] === true, rw);
-  await R(base + 'ui.tab="app";ui.level=9;ui.q="";ui.op={"n:1.3":true,"tap:looks":true,"tapl:buttons":true};renderEditor();tapOpen("ribeira_palace");""'); await W(900);
+  await R(base + 'ui.tab="global";ui.level=9;ui.q="";ui.op={"n:2.7":true,"tap:looks":true,"tapl:buttons":true};renderEditor();tapOpen("ribeira_palace");""'); await W(900);
   const e0 = await J('{n:D.app.onTap.buttons.length,u:undoCan().undo,items:[].map.call(ed.querySelectorAll(\'[data-fo^="tapl:buttons:"] > summary\'),function(s){return s.textContent.trim().slice(0,40)})}');
   const addOk = await click('#ed [data-itemlist="D.app.onTap.buttons||add"]'); const k = e0.n;
   await p.locator(`#ed [data-sel="@D.app.onTap.buttons.${k}.action"]`).first().selectOption('ask'); await W(500);
@@ -92,7 +92,7 @@ const { chromium, labUrl } = require('./pw');
   await R(base + '""'); await W(300);
   const wo = await scene('ot_world');
   ok('[world] ot_world: ' + wo[1], wo[0] === true, wo);
-  await R(base + 'ui.tab="app";ui.level=9;ui.q="";ui.op={"n:1.3":true,"tap:looks":true,"tapc:compose":true};renderEditor();appTapDemo(30);""'); await W(700);
+  await R(base + 'ui.tab="global";ui.level=9;ui.q="";ui.op={"n:2.7":true,"tap:looks":true,"tapc:compose":true};renderEditor();appTapDemo(30);""'); await W(700);
   const w0 = await J('[!!ph.querySelector(".tapc .tap-plane"),undoCan().undo]');
   const fOk = await p.locator('#ed [data-sel="@D.app.onTap.compose.facing"]').first().selectOption('phone').then(() => true, () => false); await W(400); await R('if(!ui.tap)appTapDemo(30);""'); await W(700);
   const w1 = await J('(function(){var f=ph.querySelector(".tapc .tap-float");return{pl:pv("D.app.onTap.compose.facing"),plane:!!ph.querySelector(".tapc .tap-plane"),tf:f?getComputedStyle(f).transform:"",line:!!ph.querySelector(".tapc > .tap-line"),u:undoCan().undo}})()');
@@ -100,7 +100,7 @@ const { chromium, labUrl } = require('./pw');
   const w2 = await J('{line:pv("D.app.onTap.compose.line"),drawn:!!ph.querySelector(".tapc .tap-line"),u:undoCan().undo}');
   await p.keyboard.press('Control+z'); await W(300); await p.keyboard.press('Control+z'); await W(400);
   const w3 = await J('[pv("D.app.onTap.compose.facing"),pv("D.app.onTap.compose.line")]');
-  ok('[world] 1.3.5 › Compose › Facing Phone (a real pick, turned 30°): no plane, the float upright, its line on the screen; Line None (a real click): no line; each one Undo step, Undo puts both back',
+  ok('[world] 2.7 › Compose › Facing Phone (a real pick, turned 30°): no plane, the float upright, its line on the screen; Line None (a real click): no line; each one Undo step, Undo puts both back',
     w0[0] && fOk && w1.pl === 'phone' && !w1.plane && /^(none|matrix\()/.test(w1.tf) && w1.line && w1.u === w0[1] + 1 && lOk && w2.line === 'none' && !w2.drawn && w2.u === w0[1] + 2 && w3[0] === 'recipe' && w3[1] === 'recipe', { w0, fOk, w1, lOk, w2, w3 });
   // round L1c: the palace in the middle of the view (at the wall's default pan Playful's float, its 56 disc and 1.6 x title, docks at the foot)
   const cells = await J('(function(){var out={};["premium","playful"].forEach(function(st){P.profile.style=st;emit("profileChanged","style");tapClose();camTurn(0,0,0);appTapDemo(0);var l=ph.querySelector(".tapc .tap-line");out[st]=[ui.tap&&ui.tap.plan&&ui.tap.plan.line,l?l.getAttribute("class"):""]});P.profile.style="premium";emit("profileChanged","style");tapClose();return out})()');

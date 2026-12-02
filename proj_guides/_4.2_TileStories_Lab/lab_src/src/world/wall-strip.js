@@ -1,7 +1,7 @@
 /* The wall strip, Settings' Wall mini-map (round P10.2, call 121 e, Q8 a: one element; study _4.5 C2, _4.5.1 §5; Unity: one UI Toolkit
    WallStripView, the wall texture's uvRect, over the main screen and the rest view; the beads and You from RouteState and the camera).
    - One element, two forms. Outside a route it is the mini-map of Main AR (the wall's picture, the camera's window, the places' dots; a
-     tap turns there), placed by Marker Config › 2.6 (only when the wall is out of view by default). During a route (playing, or held and
+     tap turns there), placed by App › 1.3.7 (only when the wall is out of view by default). During a route (playing, or held and
      still dimmed) it is the strip: the whole wall as a thin band at the top, with the route's beads in the plan's order (filled done,
      hollow partial, skipped for later or kept for next time, ringed ahead, the next one lit) and You (where the visitor stands).
    - Folded by default to a thin bar (the beads and You as marks on a line) until tapped; open, the band of the wall's picture with the
@@ -9,7 +9,7 @@
      and offers Go there (a jump).
    - In the rest view (the phone lowered, the Mini's Rest, no camera) it opens by itself and is the rest view's mover: a tap on the band
      glides the photo there, a tap on a bead goes to that stop.
-   - Settings › On the wall › Wall mini-map: Auto (the default: the strip during a route, the mini-map where 2.6 places it), Always (the
+   - Settings › On the wall › Wall mini-map: Auto (the default: the strip during a route, the mini-map where 1.3.7 places it), Always (the
      mini-map always too), Off (neither). */
 ui.wstOpen=false;ui.wstPick=null;
 /* the route the strip shows: playing, or held and still dimmed after its offer (world/route-way.js rtWayState) */

@@ -6,7 +6,10 @@
    - shell_mini: the card's audio playing, the card closed: the Mini player in the guide's Mini slot in each of the four Looks, then
      Under the search; Stop sends it away;
    - net_forms: each screen without a network (Main AR, Explore, the card, You, Ask): the notice or the card's offline state, and the
-     forms the offline registry lists for it. Each scene puts back what it changed. */
+     forms the offline registry lists for it;
+   - forget (round L2d, tests/test15p): one value in every key of every save slice (services/slices.js), both saved-place stores, the visit's
+     memory; Settings › Help and about › New visitor pressed and confirmed: only the downloads are left, a new id, consent unasked.
+   Each scene puts back what it changed. */
 var SHSC={};
 function shSetup(){SHSC.k={D:JSON.stringify({main:D.app.main,onb:D.app.onboarding,set:D.app.settings.areas,xp:D.app.explore.sections}),aud:P.profile.audience,look:D.guide.look};
   if(LAB.wall!=="lisbon")setWall("lisbon");if(G.on)stopTour();if(ui.tap)tapClose();closeOverlays();goScreen("main",{stop:"closed"});renderPhone(false)}
@@ -52,3 +55,32 @@ AGSCENES.push({id:"net_forms",where:"wall",label:"Without a network · each scre
     goScreen("you");renderPhone(false);d.you=seen("you");goScreen("main",{stop:"closed"});renderPhone(false);openOverlay("ask");renderPhone(true);d.ask=seen("ask");d.ask.note2=netForm("ask");closeOverlay("ask");
     var ok=d.main.note&&d.main.forms.length>0&&d.explore.forms.length>0&&d.ask.forms.indexOf("ask")>=0&&/offline reading/.test(d.ask.note2);
     return Promise.resolve(shEnd([ok,ok?"offline: Main AR and Explore with the notice, Ask's offline reading; forms per screen listed":"offline: "+JSON.stringify(d),d]))}});
+/* the forget scene's one value per declared key (a slice without its filler here fails the scene: a new key is filled too) */
+var FORGET_FILL={"P.profile":function(){P.profile.audience="fun";P.profile.interests=["architecture"];P.profile.asked=true},"P.prefs":function(){P.prefs.labels=false},
+  "P.vis":function(){P.vis.sounds=false},"P.gdVisitor.prefs":function(){P.gdVisitor.prefs.tips="off"},"P.fb":function(){P.fb={consent:true,id:"v-filled",session:"s-filled",variant:{},asked:{},open:{}}},
+  "P.packs":function(){P.packs={full:"showcase",offered:true}},"P.storyRead":function(){P.storyRead={ribeira_palace:0.5}},"P.lens":function(){P.lens="architecture"},
+  "ui.kq":function(){ui.kq={filled:{i:1,sel:0,right:1}}},"ui.chosen":function(){ui.chosen={filled:1}},"P.guide":function(){P.guide={voice:"device"}},"P.introSeen":function(){P.introSeen=true},
+  "P.asksDone":function(){P.asksDone={filled:true}},"P.gdVisitor":function(){P.gdVisitor.visits=3},"P.stories":function(){P.stories={filled:1}},"P.cityLater":function(){P.cityLater=["ribeira_palace"]},
+  "P.favourites":function(){P.favourites=["ribeira_palace"]},"P.myRoute":function(){P.myRoute={order:"mine",ids:["ribeira_palace"],roles:{}}},"P.routeTime":function(){P.routeTime={wall_tour:{target:600}}},
+  "P.findRecent":function(){P.findRecent=[{q:"filled"}]},"P.found":function(){P.found=["castle_hill"]},"P.suggest":function(){P.suggest=sgMemNew();P.suggest.heard=["ribeira_palace"]}};
+/* a key's value now (a path into P or ui), as JSON */
+function fgGet(k){var o=k.split(".")[0]==="ui"?ui:P;return JSON.stringify(k.split(".").slice(1).reduce(function(v,x){return v==null?v:v[x]},o))}
+/* the browser stores' keys under the slices' prefixes */
+function fgStored(){var s=svStore(),out=[];SAVE_SLICES.forEach(function(sl){(sl.stores||[]).forEach(function(px){if(s){for(var i=0;i<s.length;i++){var k=s.key(i);if(k&&k.indexOf(px)===0)out.push(k)}}})});
+  return out.concat(Object.keys(G.svMem||{}).map(function(k){return"mem:"+k}))}
+AGSCENES.push({id:"forget",where:"wall",label:"New visitor · every save slice filled, then Settings › Help and about › New visitor: only the downloads stay, a new id, consent asked again",
+  q:T("nothing: fills every key the app remembers, then starts again as a new visitor","nada: preenche tudo o que a app guarda e começa de novo como novo visitante"),
+  expect:T("What is left: the downloads only; a new anonymous id; consent not yet given; no saved place.","Fica só o que foi descarregado; um novo id anónimo; o consentimento por dar; nenhum lugar guardado."),
+  setup:function(){shSetup();var keys=[];SAVE_SLICES.forEach(function(s){keys=keys.concat(s.keys,s.session||[])});SESSION_STATE.forEach(function(x){keys.push(x.key)});
+    SHSC.fg={keys:keys,keep:keys.map(fgGet),mem:JSON.stringify(G.svMem||{})}},
+  act:function(){var F=SHSC.fg,d={missing:[],left:[],kept:[]};F.keys.forEach(function(k){if(FORGET_FILL[k])FORGET_FILL[k]();else d.missing.push(k)});
+    svWrite("ribeira_palace",{v:1,poi:"ribeira_palace",t:Date.now(),visit:"an earlier visit"});var s=svStore();if(s)s.setItem(RT_KEY+"wall_tour",JSON.stringify({v:1,id:"wall_tour",t:Date.now()}));else G.svMem["route:wall_tour"]="{}";
+    var filled={};F.keys.forEach(function(k){filled[k]=fgGet(k)});d.stored0=fgStored().length;
+    goScreen("you");openOverlay("settings");renderPhone(true);var a=ph.querySelector('.vset [data-vnew="ask"]');if(a)a.click();d.asked=!!ph.querySelector('.vset [data-vnew="yes"]');
+    var y=ph.querySelector('.vset [data-vnew="yes"]');if(y)y.click();d.done=!!ph.querySelector(".vset .vnv-done");
+    F.keys.forEach(function(k){if(fgGet(k)===filled[k])d.left.push(k)});d.id=P.fb.id;d.consent=P.fb.consent;d.stored=fgStored();
+    var ok=!d.missing.length&&d.asked&&d.done&&d.left.join()==="P.packs"&&/^v-/.test(d.id)&&d.id!=="v-filled"&&d.consent==null&&d.stored0>=2&&!d.stored.length;
+    fgRestore();return Promise.resolve(shEnd([ok,ok?"New visitor: left only "+d.left.join()+"; a new id "+d.id+"; consent unasked; "+d.stored0+" saved places dropped":"forget: "+JSON.stringify(d),d]))}});
+/* the visitor's state put back as the scene found it */
+function fgRestore(){var F=SHSC.fg;if(!F)return;F.keys.forEach(function(k,i){var path=k.split("."),o=path[0]==="ui"?ui:P,v=F.keep[i]===undefined?undefined:JSON.parse(F.keep[i]);if(o==null)return;
+    for(var j=1;j<path.length-1;j++)o=o[path[j]];o[path[path.length-1]]=v});G.svMem=JSON.parse(F.mem);var s=svStore();if(s){s.removeItem(SV_KEY+"ribeira_palace");s.removeItem(RT_KEY+"wall_tour")}SHSC.fg=null}

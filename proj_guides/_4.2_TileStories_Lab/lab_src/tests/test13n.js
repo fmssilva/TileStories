@@ -17,7 +17,7 @@
 //           chapter of the map adds its section's chip; closed, the field shows the pill, whose ✕ clears the filter;
 // [sr]      the strip is one adjustable slider (its value text names the section and its places); Right moves the loupe one section,
 //           Enter opens it at the focused row's place;
-// [editor]  2.6 › Search box › Filters Off: no chips, no filter button; Categories: no chapter buttons; The map Off: no strip; the passive
+// [editor]  1.3.7 › Search box › Filters Off: no chips, no filter button; Categories: no chapter buttons; The map Off: no strip; the passive
 //           rows; 3.3.1 › Category › Also by a real click is one Undo step and joins the search's chips;
 // [voice]   the filter's empty line shows (and is said once); the voice registry holds the 8 new lines.
 // MUTATE=1 (or a list: follow, stay, gap, dock, target, filter, also, focus): the loupe does not follow; it closes on release; it sits on
@@ -130,7 +130,7 @@ const { chromium, labUrl } = require('./pw');
   await fresh(); await R('D.app.main.search.filters="off";renderPhone(false);""'); await typeIn(''); const e1 = await J('[!!ph.querySelector(".fd-chips"),!!ph.querySelector(\'[data-main="filter"]\'),!!ph.querySelector(".fdm-chn")]');
   await fresh(); await R('D.app.main.search.filters="cats";renderPhone(false);""'); await typeIn(''); const e2 = await J('[!!ph.querySelector(".fd-chips"),!!ph.querySelector(".fdm-chn")]');
   await fresh(); await R('D.app.main.search.map=false;renderPhone(false);""'); await typeIn('pa'); const e3 = await J('!!ph.querySelector(".fdmap")');
-  await fresh(); await R('ui.tab="global";ui.level=1;ui.op={"n:2.6":true,"g:10":true,"g:10s":true};renderEditor();""'); await W(400);
+  await fresh(); await R('ui.tab="app";ui.level=1;ui.op={"n:1.3":true,"g:10":true,"g:10s":true};renderEditor();""'); await W(400);
   const e4 = await J('(document.querySelector(\'[data-fo="g:10s"]\')||{}).textContent||""');
   await R('ui.tab="places";ui.m=ui.m||{};ui.m.place="castle_hill";ui.op={"n:3.3":true,"poi:castle_hill":true,"n:3.3.1":true};renderEditor();""'); await W(500);
   const u0 = await R('undoCan().undo');

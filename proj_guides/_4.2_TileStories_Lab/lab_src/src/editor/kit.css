@@ -54,7 +54,7 @@
 .row.rtop{align-items:start}
 #ed .row.rtop > label{align-self:start;padding-top:2px}
 .row label .sct{display:inline-block;margin:2px 0 0 6px;font-size:9.5px;font-weight:600;line-height:1;padding:2px 5px;border-radius:5px;background:rgba(242,194,122,.14);color:#E9C78F;vertical-align:1px;white-space:nowrap}
-/* round L2b: an overridden part of On tap's Compose (1.3.5): a dot after its name; Back to the recipe clears it */
+/* round L2b: an overridden part of On tap's Compose (2.7): a dot after its name; Back to the recipe clears it */
 .row label .tcpdot{display:inline-block;width:8px;height:8px;margin:0 0 1px 6px;border-radius:50%;background:#E9C78F;vertical-align:middle}
 .row label .sct.own{background:rgba(60,154,232,.2);color:#BFE0FF;cursor:pointer}
 .row.scoped{position:relative}
@@ -83,6 +83,12 @@ details.fo.locked[data-node]>summary>*,details.fo.locked[data-node]>summary::bef
 /* the tabs the tree adds (editor/tree.js): Library and Experiences, in the tab colour family */
 .utab.lib{background:#3E4A6B}
 .utab.exp{background:#6B3E4E}   /* exp, not xp: the Explore screen's root is .xp (screen/screen.css) */
+.utab.pub{background:#4A5E3E}   /* tab 9 Publish (round L2d) */
+/* a node's scope chip (round L2d): App · Wall · Editor, quiet, after the sub-line */
+.edscope{flex:none;margin-left:6px;padding:0 5px;border-radius:3px;border:1px solid var(--u-line);font:600 9.5px/15px system-ui,"Segoe UI",sans-serif;letter-spacing:.03em;color:var(--u-dim)}
+.edscope--app{color:#9CC3F0;border-color:#4B6A8E}
+.edscope--wall{color:#E8C27A;border-color:#8A6E3A}
+.edscope--editor{color:#B9B9B9}
 /* a word (kWords): one box in the scope bar's language; under it, read only and muted, the same word in the other language */
 .kwords{display:flex;flex-direction:column;gap:3px;min-width:0;width:100%}
 .kwords > .u{width:100%;box-sizing:border-box}

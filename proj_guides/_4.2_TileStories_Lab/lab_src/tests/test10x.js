@@ -36,8 +36,8 @@ const INDEX = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 
 
   // ---------- 1. the tab buttons: the registry's, in the index's order ----------
   const tabs = await R('[[].map.call(document.querySelectorAll(".utabs .utab"),function(b){return b.dataset.tab+"|"+b.textContent}),ED_TABS.map(function(t){return t.id+"|"+t.label})]');
-  ok('The eight tab buttons, from ED_TABS, in the index\'s order: App · Marker Config · Places · Detail Card · Library · Experiences · Guide · Languages & Terms',
-    JSON.stringify(tabs[0]) === JSON.stringify(tabs[1]) && tabs[0].map(x => x.split('|')[1]).join(' · ') === 'App · Marker Config · Places · Detail Card · Library · Experiences · Guide · Languages & Terms', tabs[0]);
+  ok('The nine tab buttons, from ED_TABS, in the index\'s order: App · Marker Config · Places · Detail Card · Library · Experiences · Guide · Languages & Terms · Publish',
+    JSON.stringify(tabs[0]) === JSON.stringify(tabs[1]) && tabs[0].map(x => x.split('|')[1]).join(' · ') === 'App · Marker Config · Places · Detail Card · Library · Experiences · Guide · Languages & Terms · Publish', tabs[0]);
 
   // ---------- 2. each tab by a real click: every row on a node of the tab, nothing left over, the plan's order ----------
   const RETIRED = [

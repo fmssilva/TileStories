@@ -46,7 +46,7 @@ function mainOpenSearch(){var q=ph.querySelector(".mn-search .fd-q");if(q)q.focu
 function mainSearchPh(np){return D.app.main.near==="search"&&np?nameIn(TXT("main_near"),"{0}",np.name):TXT("main_search_ph")}
 /* the search field: search's own (world/find.js findFieldHtml: its suggestions, keys and live region), with the voice and filter buttons */
 function mainSearch(){var Sr=D.app.main.search;if(Sr.at==="off")return"";var ph1=mainSearchPh(mainNear());
-  /* the voice (2.6 › Search box › Voice, round P10.7e): its microphone fills the field (search's own, world/find.js), or opens Ask */
+  /* the voice (1.3.7 › Search box › Voice, round P10.7e): its microphone fills the field (search's own, world/find.js), or opens Ask */
   return'<div class="mn-search">'+findFieldHtml("main",ph1,(findVoice()==="ask"?compHtml("iconButton",{icon:"mic",size:"s",aria:TXT("main_voice"),attrs:' data-main="voice"'}):findFieldTools("main"))+
     (Sr.filter&&D.app.main.search.filters!=="off"?compHtml("iconButton",{icon:"sliders",size:"s",aria:TXT("main_filter"),attrs:' data-main="filter" aria-pressed="'+findFilterOn()+'"'}):"")+
     /* round P10.7d: the field's other tools (My list's pill, world/route-mine.js) */

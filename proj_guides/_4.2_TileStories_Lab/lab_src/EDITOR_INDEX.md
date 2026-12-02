@@ -11,7 +11,7 @@ The map of the POI Editor: every tab, node and row, with one home each. It is M1
 
 **Before you add an Editor row:**
 1. **Lowest owner, one home.** A thing lives at the lowest common owner of the places that use it (block → POI → zone → wall → app → framework), in the tab of the system that draws it. Every other place shows it as a reference row ("Edit in … ›"), never a copy. Readers (routes, games, the guide) never move a home.
-2. **Define, assign, place.** Looks are defined in their domain's tab (2.x, 4.x, 5.2, 1.2, 1.3 On tap). The wall's default picks and a level's picks assign them. A place only picks. A change no look declares is a new named look.
+2. **Define, assign, place.** Looks are defined in their domain's tab (2.x with 2.7 On tap, 4.x, 5.2, 1.2). The wall's default picks and a level's picks assign them. A place only picks. A change no look declares is a new named look.
 3. **Modes, never a per-field override.** The scope bar decides which cell an edit lands in (§1.4). What a field varies by is declared in code, never by the author. No row adds its own profile switch, column per audience or "override" button.
 4. **Edit in place.** A list is its accordion (the collapsed rows are the table). Every option, word and demo sits inside the element it configures. A view stores nothing and links back.
 5. **Every row states:** its node, its data key, its part, its (i) help, its demo, its one Undo step, its Unity counterpart, what it varies by, and DEV or LAB if it is a tool.
@@ -107,36 +107,38 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 9 tabs, 92 nodes, 590 rows (493 decided, 29 Unity-only, 68 later; 16 item lists). Nodes shown: 21 built, 62 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 98 nodes, 692 rows (589 decided, 33 Unity-only, 70 later; 16 item lists). Nodes shown: 15 built, 6 built (part), 68 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = its drawer is registered in Unity (built (part): some of its parts are); **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
-Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
+Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
 
 ### 4.0 · The tree at a glance
 
-- **0 · Editor tools**: 0.1 Editing (M1, built) · 0.2 The scope bar (M2, planned) · 0.3 Profile differences (M14, later) · 0.4 Preview (M2, planned) · 0.5 The Scene view (M1, built) · 0.6 Editor navigation (M1, built) · 0.7 Unity's developer chrome (M1, built) · 0.8 The assistant's panel (M14, later) · 0.9 Readiness and publishing (M3 · M14, planned)
-- **1 · App**: 1.1 Profiles (M2, planned) · 1.2 Design system (M2.0, planned) [1.2.1 Looks (M2.0, planned) · 1.2.2 Tokens (M2.0, planned) · 1.2.3 Primitives (M2.0, planned) · 1.2.4 Components (M2.0, planned) · 1.2.5 Motion and cues (M2.0, planned) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, planned) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2.0, planned) · 1.3.3 Settings and You (M2.0 · M2, planned) · 1.3.4 Main AR screen (M2, planned) · 1.3.5 On tap (M3, planned) · 1.3.6 Explore and Today's city (M2 · M9, planned)] · 1.4 Sound and haptics (M2, planned) · 1.5 Policy (M2, planned) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, planned) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
-- **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 Orientation · LOD · Zoom · Displacement (M3, built) · 2.6 Select, Filter & Search (M10, built (part))
+- **0 · Editor tools**: 0.1 Editing (M1, built) · 0.2 The scope bar (M2, planned) · 0.4 Preview (M2, planned) · 0.6 Editor navigation (M1, built) · 0.3 Profile differences (M14, later) · 0.5 The Scene view (M1, built) · 0.7 Unity's developer chrome (M1, built) · 0.8 The assistant's panel (M14, later)
+- **1 · App**: 1.1 Profiles (M2, planned) · 1.2 Design system (M2.0, planned) [1.2.1 Looks (M2.0, planned) · 1.2.2 Tokens (M2.0, planned) · 1.2.3 Primitives (M2.0, planned) · 1.2.4 Components (M2.0, planned) · 1.2.5 Motion (M2.0, planned) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, planned) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2.0, planned) · 1.3.3 Settings and You (M2.0 · M2, planned) · 1.3.4 Main AR screen (M2, planned) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, planned) · 1.5 Policy (M2, planned) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, planned) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
+- **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 Orientation · LOD · Zoom · Displacement (M3, built) · 2.7 On tap (M3, planned)
 - **3 · Places**: 3.1 The wall (M3, planned) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, planned) · 3.1.3 Standing (M3, planned) · 3.1.4 The wall's time (M4, built (part)) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, planned) · 3.1.7 Georeference (M9, planned)] · 3.2 A zone (M3, planned) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, planned) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, planned) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
 - **4 · Detail Card**: 4.1 Card (M1 · M12, built) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.8 Test (none, LAB)
 - **5 · Library**: 5.1 All media (M2, planned) · 5.2 Media looks (M2, planned) · 5.3 Framework stock (M2, built) · 5.4 Wall Kits (M14, later) · 5.5 Packs (M2, planned) · 5.6 Labels, credits and partners (M14, later) · 5.7 Authoring (M14, planned)
 - **6 · Experiences**: 6.0 Shared rules (M6 · M7 · M10, planned) · 6.1 Routes (M10, planned) · 6.2 Games (M7, planned) · 6.3 Moments (M6, planned) · 6.4 Stories (M6, planned)
 - **7 · Guide**: 7.0 Media (M14, later) · 7.1 The mascot (M5, planned) [7.1.1 Who and look (M5, planned) · 7.1.2 Voice and guide (M5, planned) · 7.1.3 Speech on screen and captions (M5, planned) · 7.1.4 Manner and moments (M5, planned) · 7.1.5 Gestures (M5, planned) · 7.1.6 Asking the visitor (M5, planned)] · 7.2 The tour (M5, planned) · 7.3 Games on the tour (M7, planned) · 7.4 The mascot speaks up (M5, planned) · 7.5 Ask the mascot (M5 · M15, planned) · 7.6 Test (none, LAB)
 - **8 · Languages & Terms**: 8.1 Languages (M2, planned) · 8.2 Terms (M2, built) · 8.3 Texts check (M2, built)
+- **9 · Publish**: 9.1 Setup (M2c, planned) · 9.2 Content (M3, planned) · 9.3 Words (M2, planned) · 9.4 Media and rights (M2 · M14, planned) · 9.5 Size and budget (M2 · M3, planned) · 9.6 Data checks (M2c, planned) · 9.7 Before a build (M2c, planned)
 
 ### 4.0.1 · Each tab's first line
 
 | Tab | Its first line |
 |---|---|
 | 0 Editor tools | Outside the tabs: Undo and Redo, the wall picker and Save, the scope bar, the preview, the Scene view and the outline's own tools. |
-| 1 App | The app around every wall: profiles, the design system, the screens, sound, policy, feedback and phones together. A wall's own values are in Places › The wall. |
-| 2 Marker Config | How every marker on this wall looks and behaves. A POI only picks from here; the wall itself (tracking, media, theme) is in Places › The wall. |
+| 1 App | The app around every wall: profiles, the design system, the screens and Find, sound, policy, feedback and phones together. A wall's own values are in Places › The wall. |
+| 2 Marker Config | How markers look and behave: the looks every wall shares (On tap, App) and this wall's taxonomies and picks (Wall). A POI only picks from here; the wall itself (tracking, media, theme) is in Places › The wall. |
 | 3 Places | The wall, its zones and its POIs, one list each, in order: each place's own content. Their looks come from Marker Config, Detail Card and the Library. |
 | 4 Detail Card | The design every card and page follows. A place's blocks and words are in Places › its POI › Card. |
 | 5 Library | All the wall's media, one record each, the media looks, and the packs, credits and authoring rules. A record is edited here; its uses name it. |
 | 6 Experiences | Routes, games, moments and stories across places, in an order or with a goal. The places themselves are in Places. |
 | 7 Guide | The mascot and everything it says or does on its own. What it says about one place is in Places › that POI › Guide script. |
 | 8 Languages & Terms | The wall's languages and its shared words. Every other word is edited where it is used. |
+| 9 Publish | Is this wall ready, and what stops a build: every line a state, a count and Go to › its home. Warnings never block; only 9.6's errors and 9.7 stop a build. |
 
 ### Tab 0 · Editor tools
 
@@ -152,7 +154,7 @@ A tab gets a Test node only when it has a whole-tab tool (Detail Card 4.8, Guide
 
 How an edit is kept and undone, and which wall is open.
 
-- **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M1 · **Shown:** built
+- **Scope:** Editor · **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M1 · **Shown:** built
 - **Data:** `ui`, `history`
 - **Parts, in order:** `tools:editing` Editing (Lab: `editor/shell.js`)
 - **Unity:** POIEditorToolWindow toolbar; DrawConfigMutationScope (JSON-snapshot ConfigHistory, live push to Play Mode)
@@ -161,7 +163,9 @@ How an edit is kept and undone, and which wall is open.
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Undo / Redo | decided | `history` | `tools:editing` | One Undo step per field edit, its label naming the field and the scope bar's options ("Card edge → Doodle (Playful · Light)"). Undo is the only way back: there is no ↺ per field. |
-| The wall picker | decided | `ui` | `tools:editing` | A dropdown in the toolbar beside Undo and Redo: which wall the Editor and the preview open, the open one named. With unsaved edits it asks first (Save and switch · Switch without saving · Cancel). *Note: Built in the Lab (L2: editor/shell.js edWallBar, the Lab's walls). Unity: the toolbar's picker over the Apps/<Wall>/Data folders (FrameworkPaths); the question an EditorDecision; replaces DefaultConfigPath.* |
+| **The wall picker** | decided |  | `tools:editing` | A dropdown in the toolbar beside Undo and Redo: which wall the Editor and the preview open, the open one named. With unsaved edits it asks first (Save and switch · Switch without saving · Cancel). *Note: Built in the Lab (L2: editor/shell.js edWallBar, the Lab's walls). Unity: the toolbar's picker over the Apps/<Wall>/Data folders (FrameworkPaths); the question an EditorDecision; replaces DefaultConfigPath.* |
+| › Wall | decided | `LAB.wall` | `tools:editing` | Which wall the Editor and the preview open. *options Lisbon 1755 wall · Ribeira wall · Belem wall; default "lisbon".* *Note: LAB.wall is undefined at start; the picker and phone treat it as lisbon. Unity: Apps/<Wall>/Data folders, not a fixed list.* |
+| + New wall (button) | decided |  | `tools:editing` | A new wall: its name, its languages, and what it starts from (empty, a copy of a wall; a kit later). It opens on the wall's identity. |
 | Save | Unity-only · M1 |  | `tools:editing` | Save writes each changed document; the build bakes the runtime copy. |
 
 #### 0.2 · The scope bar [R]
@@ -170,7 +174,7 @@ How an edit is kept and undone, and which wall is open.
 
 Five dimensions, fixed, in this order; every Editor edit lands in the cell of the bar's options (§1.4). The bar is Editor state, never saved with the wall; it opens on the visitor's defaults.
 
-- **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Scope:** Editor · **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M2 · **Shown:** planned
 - **Data:** `ui.scopeSettings`, `ui.scopeFill`, `ui.wordOther`, `ui.scopeHold`, `P.profile`
 - **Parts, in order:** `tools:scope` The scope bar (Lab: `editor/kit.js`)
 - **Unity:** a toolbar on the POI Editor window; its preferences in EditorPrefs; ScopeDimensions asset; ProfileValues service
@@ -178,34 +182,18 @@ Five dimensions, fixed, in this order; every Editor edit lands in the cell of th
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Style | decided |  | `tools:scope` | Premium · Playful: the theme's look options. The visitor's default marked with a dot (its home: 1.1 The visitor's defaults). |
-| Mode | decided |  | `tools:scope` | Light · Dark. |
-| Language | decided |  | `tools:scope` | The wall's languages (8.1). A follow pick in Settings (Phone) shows the option it resolves to, tagged "· Phone". |
-| Audience | decided |  | `tools:scope` | Expert · Fun. Independent of every other dimension: no audience sets the style or the depth. |
-| Depth | decided |  | `tools:scope` | Quick · Normal · Deep. *Note: Was "Visit length"; the Lab's data key for Normal is `classic` (P16).* |
-| ⚠ n empty [V] | decided | `ui` | `tools:scope` | Shown only while a declared cell is empty: the list of every empty cell by its row's name and options, each a link that puts the bar on those options and opens the row. It also counts the wall's words empty in the bar's language. |
+| Style | decided | `P.profile.style` | `tools:scope` | Premium · Playful: the theme's look options. The visitor's default marked with a dot (its home: 1.1 The visitor's defaults). *options Premium · Playful; default "premium".* *Note: Dimension of the scope bar; options come from the theme's style knob. Default = D.app.theme.style (wall may override).* |
+| Mode | decided | `P.profile.mode` | `tools:scope` | Light · Dark. *options The phone's own · Light · Dark; default "phone".* *Note: Stored value starts 'phone' (D.app.theme.mode=follow): neither tab is on and the bar shows '. Phone'. 'phone' is not a bar option, so default is not in options.* |
+| Language (pick) | decided | `P.profile.lang` | `tools:scope` | The wall's languages (8.1). A follow pick in Settings (Phone) shows the option it resolves to, tagged "· Phone". *default "phone".* *Note: Options are the wall's languages (8.1); default 'phone' (follow) unless Opens in names a language.* |
+| Audience | decided | `P.profile.audience` | `tools:scope` | Expert · Fun. Independent of every other dimension: no audience sets the style or the depth. *options Expert · Fun; default "expert".* |
+| Depth | decided | `P.profile.length` | `tools:scope` | Quick · Normal · Deep. *options Quick · Normal · Deep; default "classic".* *Note: Was "Visit length"; the Lab's data key for Normal is `classic` (P16). Stored key is 'length' (the row's old ui.scope.length).* |
+| ⚠ n empty [V] | decided | `ui` | `tools:scope` | Shown only while a declared cell is empty: the list of every empty cell by its row's name and options, each a link that puts the bar on those options and opens the row. It also counts the wall's words empty in the bar's language. *Publish 9.2 (warn).* |
 | Varies (read only) | decided |  | `tools:scope` | A mark on a row whose field varies by a dimension the bar is on ("varies by Style"); a row that does not vary carries no mark on Language and Mode (the Editing line says it once). |
-| Filling an empty field | decided | `ui.scopeFill` | `tools:scope` | For everyone (the default: a value written for one option also goes into every other option's empty cell; a cell that has a value is never touched; a clear is never copied) · Only this option. |
-| A pick in the phone's Settings | decided | `ui.scopeHold` | `tools:scope` | Moves the bar (the default) · Only previews (the bar keeps its options; a line says so, with Back to the bar). |
-| The other language under a word | decided | `ui.wordOther` | `tools:scope` | Shown (the default: under each word's box, the same word in the other language, muted and read only) · Hidden. |
+| Filling an empty field | decided | `ui.scopeFill` | `tools:scope` | For everyone (the default: a value written for one option also goes into every other option's empty cell; a cell that has a value is never touched; a clear is never copied) · Only this option. *options For everyone · Only this option; default "everyone".* |
+| A pick in the phone's Settings | decided | `ui.scopeSettings` | `tools:scope` | Moves the bar (the default) · Only previews (the bar keeps its options; a line says so, with Back to the bar). *options Moves the bar · Only previews; default "move".* *Note: Row listed ui.scopeHold, but that is the derived hold (profile copy or null); the stored choice is ui.scopeSettings.* |
+| The other language under a word | decided | `ui.wordOther` | `tools:scope` | Shown (the default: under each word's box, the same word in the other language, muted and read only) · Hidden. *options Shown · Hidden; default "shown".* |
 | Text size (read only) | decided |  | `tools:scope` | Preview only, never an edit target: Phone · S · M · L · XL. |
 | Reduce motion (read only) | decided |  | `tools:scope` | Preview only: Phone · On. |
-
-#### 0.3 · Profile differences [V]
-
-*every cell of the wall that differs between options, with a filter by option*
-
-One view over the cells of the whole wall. It stores nothing: each line links to its row.
-
-- **Owner:** The Editor (POI Editor) · **Status:** later · **Block:** M14 · **Shown:** later
-- **Parts, in order:** `tools:diff` Profile differences (new; later)
-- **Unity:** PoiEditor/Editor/ProfileDiff
-- **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
-- **Note (for the developer):** It replaces the old views V8 What an audience changes, V9 What a theme changes, V10 Profile differences and V11 What a visit length changes (editor.md §8 #10).
-
-| Row | Status | Data | Part | What it is |
-|---|---|---|---|---|
-| Differences by option [V] | later · M14 |  | `tools:diff` | Every field whose cells differ, grouped by home, filtered by Style, Mode, Language, Audience or Depth; Go to opens the row on those options. |
 
 #### 0.4 · Preview [R]
 
@@ -213,7 +201,7 @@ One view over the cells of the whole wall. It stores nothing: each line links to
 
 One strip at the top of the Editor, folded by default (its state remembered): Also in Unity (each control names Unity's equivalent) and a Lab-only sub-fold.
 
-- **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Scope:** Editor · **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M2 · **Shown:** planned
 - **Data:** `LAB.phone`, `LAB`
 - **Parts, in order:** `tools:preview` Preview · Also in Unity (Lab: `phone/preview-bar.js`; M2) · `tools:preview-lab` Preview · Lab only (Lab: `phone/preview-bar.js`; LAB)
 - **Unity:** PreviewStrip: an EditorWindow toolbar strip in PoiEditor (First run, Network, Reduce Motion, Clock, No AR, Wall, Follow my edits); DevTools simulate the phone in Play Mode
@@ -236,13 +224,53 @@ One strip at the top of the Editor, folded by default (its state remembered): Al
 | Phone · Scene · the poses **LAB** | decided |  | `tools:preview-lab` | Phone or Scene (the wall without the app's chrome), and the poses: Front, Side, Phone up, Phone down. Unity has the Scene and Game views, and XR Simulation moves the camera. |
 | Sound on · Replay · the stand-ins **LAB** | decided |  | `tools:preview-lab` | The phone's sound at 0, the motion replayed from the top, and the keyboard's and the microphone's stand-ins on the phone. |
 
+#### 0.6 · Editor navigation [R]
+
+*the outline, the accordion bar, Open to level, Find, the demos*
+
+A tab opens as an outline: its level-1 nodes open, each level-2 part one collapsed line with its count; nothing deeper. The Editor remembers what was opened. Planned nodes are dimmed with their status.
+
+- **Scope:** Editor · **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M1 · **Shown:** built
+- **Data:** `ui`
+- **Parts, in order:** `tools:nav` Editor navigation (Lab: `editor/plan.js`)
+- **Unity:** the tree-driven outline (§5.8): one renderer, the parts registered by id
+- **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| The outline | decided | `ui` | `tools:nav` | Each tab's first line, its nodes in this index's order, counts ("12 POIs", "7 parts"), planned nodes and their later rows. |
+| The accordion bar | decided | `ui` | `tools:nav` | Collapse all · One open at a time. |
+| **Open to level · Find** | decided |  | `tools:nav` | Find a row by its name; a match opens its path. |
+| › Open to level | decided | `ui.level` | `tools:nav` | How deep the foldouts open by default. *options Closed · 1 · 2 · 3; default 1.* *Note: Control gives strings '0'..'3'; shell.js:136 stores +v (a number).* |
+| › Find | decided | `ui.q` | `tools:nav` | Find a row by its name; a match opens its path. *default "".* *Note: Free text, no options.* |
+| Only the visible rows draw (read only) | decided |  | `tools:nav` | The Places outline draws only the rows on screen: at most 16 ms per repaint at 300 places with one POI open. |
+| Show each row's demo | decided | `LAB.rowDemo` | `tools:nav` | A ▶ beside a row plays its demo on the phone. Unity: each section's Test sub-foldout and its demo hook. |
+| Each tab's json box (read only) **DEV** | decided |  | `tools:nav` | Read only: what the tab stores. |
+| The file:// notice (read only) **LAB** | decided | `LAB` | `tools:nav` | The Lab page opened from disk. |
+
+#### 0.3 · Profile differences [V]
+
+*every cell of the wall that differs between options, with a filter by option*
+
+One view over the cells of the whole wall. It stores nothing: each line links to its row.
+
+- **Scope:** Editor · **Owner:** The Editor (POI Editor) · **Status:** later · **Block:** M14 · **Shown:** later
+- **Parts, in order:** `tools:diff` Profile differences (new; later)
+- **Unity:** PoiEditor/Editor/ProfileDiff
+- **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
+- **Note (for the developer):** It replaces the old views V8 What an audience changes, V9 What a theme changes, V10 Profile differences and V11 What a visit length changes (editor.md §8 #10).
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| Differences by option [V] | later · M14 |  | `tools:diff` | Every field whose cells differ, grouped by home, filtered by Style, Mode, Language, Audience or Depth; Go to opens the row on those options. |
+
 #### 0.5 · The Scene view [R]
 
 *where shapes, anchors, corners and offsets are drawn*
 
 Every value it writes belongs to Places or Marker Config; the Scene view only draws handles for them.
 
-- **Owner:** The Editor (POI Editor) · **Status:** Unity-only · **Block:** M1 · **Shown:** built
+- **Scope:** Editor · **Owner:** The Editor (POI Editor) · **Status:** Unity-only · **Block:** M1 · **Shown:** built
 - **Parts, in order:** `tools:scene` The Scene view (Lab: `world/geometry.js`; Unity-only)
 - **Unity:** Unity's own Scene view: move and rotate markers, the Verified lock (MarkerSceneEdit), Focus in Scene
 - **Unity tool:** Scene view
@@ -255,35 +283,13 @@ Every value it writes belongs to Places or Marker Config; the Scene view only dr
 | Handles | Unity-only · M1 |  | `tools:scene` | A model's offset, Compare's corners, Wall Life anchors, a zone's shape, the georeference's control points. |
 | ✦ Add effect (button) | Unity-only · M1 |  | `tools:scene` | Adds a Media here use on the wall at the pointed spot (its home: the place's On the wall). |
 
-#### 0.6 · Editor navigation [R]
-
-*the outline, the accordion bar, Open to level, Find, the demos*
-
-A tab opens as an outline: its level-1 nodes open, each level-2 part one collapsed line with its count; nothing deeper. The Editor remembers what was opened. Planned nodes are dimmed with their status.
-
-- **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M1 · **Shown:** built
-- **Data:** `ui`
-- **Parts, in order:** `tools:nav` Editor navigation (Lab: `editor/plan.js`)
-- **Unity:** the tree-driven outline (§5.8): one renderer, the parts registered by id
-- **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
-
-| Row | Status | Data | Part | What it is |
-|---|---|---|---|---|
-| The outline | decided | `ui` | `tools:nav` | Each tab's first line, its nodes in this index's order, counts ("12 POIs", "7 parts"), planned nodes and their later rows. |
-| The accordion bar | decided | `ui` | `tools:nav` | Collapse all · One open at a time. |
-| Open to level · Find | decided | `ui` | `tools:nav` | Find a row by its name; a match opens its path. |
-| Only the visible rows draw (read only) | decided |  | `tools:nav` | The Places outline draws only the rows on screen: at most 16 ms per repaint at 300 places with one POI open. |
-| Show each row's demo | decided | `LAB.rowDemo` | `tools:nav` | A ▶ beside a row plays its demo on the phone. Unity: each section's Test sub-foldout and its demo hook. |
-| Each tab's json box (read only) **DEV** | decided |  | `tools:nav` | Read only: what the tab stores. |
-| The file:// notice (read only) **LAB** | decided | `LAB` | `tools:nav` | The Lab page opened from disk. |
-
 #### 0.7 · Unity's developer chrome [R] DEV
 
 *project-wide machinery that never ships to visitors*
 
 What these import or build belongs to its home (captions to their record, fonts to 1.2, the theme's USS to 1.2).
 
-- **Owner:** The Editor (POI Editor) · **Status:** Unity-only · **Block:** M1 · **Shown:** built
+- **Scope:** Editor · **Owner:** The Editor (POI Editor) · **Status:** Unity-only · **Block:** M1 · **Shown:** built
 - **Parts, in order:** `tools:chrome` Developer chrome (new; Unity-only; DEV)
 - **Unity:** POIEditorToolWindow.cs; DevFeatureBuildCheck.cs; Editor/DevTools, Editor/Fonts, Editor/Theme/ThemeUssGenerator.cs; Shared/…DomainTest.cs
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -296,6 +302,11 @@ What these import or build belongs to its home (captions to their record, fonts 
 | Reset Hidden Messages (button) **DEV** | Unity-only · M1 |  | `tools:chrome` | Shows the dismissed notices again. |
 | The Dev, Fonts and Log menus **DEV** | Unity-only · M1 |  | `tools:chrome` | Regenerate USS, Regenerate Default Media, Rebuild Font Atlases, the .vtt importer, the generators. |
 | Each section's Test sub-foldout **DEV** | Unity-only · M1 |  | `tools:chrome` | At the end of every section, with its three guides (DomainTest). Every new node gets one. |
+| The validator's findings (read only) **DEV** | Unity-only · M2c |  | `tools:chrome` | Read only: the data checks by name, errors then warnings; ids that refuse a save; a document that did not load. Errors stop a build. *Publish 9.6 (blocks-build); source WallDataValidator.* |
+| The config checks (read only) **DEV** | Unity-only · M2c |  | `tools:chrome` | Read only: levels, thresholds, LOD bands, search fields. Errors stop a build. *Publish 9.6 (blocks-build); source WallConfigChecks.All.* |
+| Stand-in markers in the scene (read only) **DEV** | Unity-only · M2c |  | `tools:chrome` | Read only: stand-in markers in the scene n, m moved, unsaved edits; Save and clear. *Publish 9.7 (blocks-build); source EditorAutomation.Preflight.* |
+| Developer-only switches on (read only) **DEV** | Unity-only · M2c |  | `tools:chrome` | Read only: the developer-only switches left on, each with Go to. *Publish 9.7 (blocks-build); source DevFeatureBuildGuard.* |
+| The open scene · the last bake (read only) **DEV** | Unity-only · M2c |  | `tools:chrome` | Read only: the open scene (saved · unsaved · Untitled) and the last bake's result. *Publish 9.7 (blocks-build); source EditorAutomation.Preflight.* |
 
 #### 0.8 · The assistant's panel [R] LAB
 
@@ -303,7 +314,7 @@ What these import or build belongs to its home (captions to their record, fonts 
 
 Its jobs, providers and spend are 5.7 Authoring's; its outputs land as drafts in their home's Media.
 
-- **Owner:** The Editor (POI Editor) · **Status:** later · **Block:** M14 · **Shown:** later
+- **Scope:** Editor · **Owner:** The Editor (POI Editor) · **Status:** later · **Block:** M14 · **Shown:** later
 - **Parts, in order:** `tools:assistant` The assistant's panel (new; later; LAB)
 - **Unity:** PoiEditor/Editor/Assistant
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -312,27 +323,11 @@ Its jobs, providers and spend are 5.7 Authoring's; its outputs land as drafts in
 |---|---|---|---|---|
 | The assistant's panel **LAB** | later · M14 |  | `tools:assistant` | The panel where the assistant works. |
 
-#### 0.9 · Readiness and publishing [V]
-
-*what the wall still lacks before visitors see it: warnings only*
-
-Per section: places with a card, a guide script, alt text and credits, and the content counts. It warns; it never blocks a build, a test or Play.
-
-- **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M3 · M14 · **Shown:** planned
-- **Parts, in order:** `tools:ready` Readiness and publishing (new)
-- **Unity:** PoiEditor/Editor/Readiness
-- **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
-
-| Row | Status | Data | Part | What it is |
-|---|---|---|---|---|
-| The readiness report [V] | decided |  | `tools:ready` | Per section: places with a card, a guide script, alt text, credits; the content counts. Warns only. |
-| Before publishing [V] | later · M14 |  | `tools:ready` | Missing credits, rights and licences listed. Warns; never blocks the build, tests or Play. |
-
 ### Tab 1 · App
 
 **Block:** M2.0 · **Shown:** planned
 
-> The app around every wall: profiles, the design system, the screens, sound, policy, feedback and phones together. A wall's own values are in Places › The wall.
+> The app around every wall: profiles, the design system, the screens and Find, sound, policy, feedback and phones together. A wall's own values are in Places › The wall.
 
 The theme Unity holds (Theme.default) and the profiles a visitor picks: every screen, the card and the guide read them.
 
@@ -342,7 +337,7 @@ The theme Unity holds (Theme.default) and the profiles a visitor picks: every sc
 
 Definition rows, never scoped by the bar ("Defines every audience"). What an audience or a depth changes elsewhere is that field's own cells, at its home (§1.4).
 
-- **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
 - **Data:** `D.app.audiences`, `D.app.times`, `D.app.depth`, `D.app.defaultAudience`, `D.app.defaultLength`
 - **Parts, in order:** `ap:prof` Profiles · `ap:defaults` The visitor's defaults · `s8look` Audience · `ap:time` Depth
 - **Unity:** AudienceSettings, TimeSettings (ScopeDimensions' owners), each option's Traits record; config.json app settings
@@ -352,18 +347,30 @@ Definition rows, never scoped by the bar ("Defines every audience"). What an aud
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | **The visitor's defaults** | decided |  | `ap:defaults` | Each dimension's option the phone starts on, marked on the scope bar; a change moves the preview onto it. |
-| › Style · Mode → 1.2 | decided | `D.app.theme.style` | `ap:defaults` | References to 1.2 › Theme and mode, their home. |
-| › Language | decided | `D.wall.langs.opensIn` | `ap:defaults` | Phone · the fallback; shown in 8.1 as a reference. |
-| › Audience | decided | `D.app.defaultAudience` | `ap:defaults` | Expert (the default) · Fun. |
-| › Depth | decided | `D.app.defaultLength` | `ap:defaults` | Quick · Normal · Deep. |
-| The audiences (list) | decided | `D.app.audiences` | `s8look` | Expert (12+, the default) and Fun (7-11): each one's name, Shown as (every language) and age band. An audience changes only content, never the design, never the style or the depth. |
-| › Audience traits | decided | `D.app.audiences.*.traits` | `s8look` | Each audience's traits, content only: Play first, Time in plain words, Distances (metres · steps), Rewards (a score · stamps). Behaviour reads a trait (audTrait), never the audience's name, so a third audience needs no code. |
+| › Style · Mode → app.design-system | decided | `D.app.theme.style` | `ap:defaults` | References to 1.2 › Theme and mode, their home. |
+| › Language → words.languages | decided |  | `ap:defaults` | Reference: the language a visitor opens in is the wall's own (8.1 Languages › Opens in), its home. |
+| › Audience | decided | `D.app.defaultAudience` | `ap:defaults` | Expert (the default) · Fun. *options Expert · Fun; default "expert".* |
+| › Depth | decided | `D.app.defaultLength` | `ap:defaults` | Quick · Normal · Deep. *options Quick · Normal · Deep; default "classic".* |
+| The audiences (list) | decided | `D.app.audiences` | `s8look` | Expert (12+, the default) and Fun (7-11): each one's name, Shown as (every language) and age band. An audience changes only content, never the design, never the style or the depth. *default null.* *Note: Object keyed by audience id (expert, fun): mascotLife, traits. Name and Shown-as words are D.words.tx.aud_<id> (language cell).* |
+| › **Audience traits** | decided |  | `s8look` | Each audience's traits, content only: Play first, Time in plain words, Distances (metres · steps), Rewards (a score · stamps). Behaviour reads a trait (audTrait), never the audience's name, so a third audience needs no code. |
+| › › Play first | decided | `D.app.audiences.*.traits.playFirst` | `s8look` | Trait of each audience, content only. *options Yes · No; default false.* |
+| › › Time in plain words | decided | `D.app.audiences.*.traits.plainTime` | `s8look` | Trait of each audience, content only. *options Yes · No; default false.* |
+| › › Distances | decided | `D.app.audiences.*.traits.distance` | `s8look` | Trait of each audience, content only. *options Metres · Steps; default "metres".* |
+| › › Rewards | decided | `D.app.audiences.*.traits.rewards` | `s8look` | Trait of each audience, content only. *options A score · Stamps; default "score".* |
 | **Depth** | decided | `D.app.depth` | `ap:time` | Quick · Normal · Deep (PT Rápida · Normal · Aprofundada): how much of each place is told. *Note: The Lab's data key for Normal is `classic`; Unity's enum is Normal (P16).* |
-| › Shown as | decided | `D.app.times` | `ap:time` | Each depth's visitor name, every language. |
+| › **Shown as** | decided |  | `ap:time` | Each depth's visitor name, every language. |
+| › › Quick, shown as (Aa) | decided | `D.words.tx.length_quick` | `ap:time` | The visitor's name for the Quick depth, every language. *cell language; default null.* *Note: Lab has no Editor row named Shown as; names live in the word table. Cell: language.* |
+| › › Normal, shown as (Aa) | decided | `D.words.tx.length_classic` | `ap:time` | The visitor's name for the Normal depth, every language. *cell language; default null.* |
+| › › Deep, shown as (Aa) | decided | `D.words.tx.length_deep` | `ap:time` | The visitor's name for the Deep depth, every language. *cell language; default null.* |
 | › Tells (read only) | decided |  | `ap:time` | Passive: Quick tells importance 1-3, Normal 1-6, Deep all (the importance tags, §1.4). |
-| › Places | decided | `D.app.depth` | `ap:time` | A hierarchy rank per level: which places show at each depth. |
-| › Prepared beyond | decided | `D.app.depth` | `ap:time` | +1 level and +2 importances by default: prepared places show as quieter markers with no name; each further tap on the card's More opens as many importances more. |
-| › Traits | decided | `D.app.times.*.traits` |  | Each Depth level's traits, content only: Asides (a story's callback and its end's question: Quick tells none) and A wall scene plays on (the whole wall · its place's region: Quick's). Behaviour reads a trait (depthTrait), never the level's name. |
+| › **Places** | decided |  | `ap:time` | A hierarchy rank per level: which places show at each depth. |
+| › › Places | decided | `D.app.times.*.places` | `ap:time` | The highest hierarchy rank whose places show at each depth (0 = every level). *range 0-10; default 0.* |
+| › **Prepared beyond** | decided |  | `ap:time` | +1 level and +2 importances by default: prepared places show as quieter markers with no name; each further tap on the card's More opens as many importances more. |
+| › › Prepared beyond, levels | decided | `D.app.depth.extraLevels` | `ap:time` | How many more hierarchy levels of places than the depth asks for show as quieter markers. *range 0-3; default 1.* |
+| › › Prepared beyond, importance | decided | `D.app.depth.extraImp` | `ap:time` | How many more importances than the depth tells stay one tap away on a card. *range 0-4; default 2.* |
+| › **Traits** | decided |  |  | Each Depth level's traits, content only: Asides (a story's callback and its end's question: Quick tells none) and A wall scene plays on (the whole wall · its place's region: Quick's). Behaviour reads a trait (depthTrait), never the level's name. |
+| › › Asides | decided | `D.app.times.*.traits.asides` |  | Whether a story tells its callback and the end's question at this depth. *options Told · None; default true.* |
+| › › A wall scene plays on | decided | `D.app.times.*.traits.scenes` |  | Where a wall scene plays at this depth. *options The whole wall · Its place's region; default "wall".* |
 
 #### 1.2 · Design system [D]
 
@@ -371,11 +378,11 @@ Definition rows, never scoped by the bar ("Defines every audience"). What an aud
 
 The app's default for every closed choice is here; a wall's own pick is 3.1.1 › Theme, one cell at a time. The closed choices are design cells (Style · Mode); an empty cell shows the style's own value.
 
-- **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** planned
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** planned
 - **Data:** `D.theme`, `D.app.theme`, `D.app.motion`
 - **Unity:** ThemeAsset, Theme.default.uss, CardTokens.uss, Runtime/UI/Components, FontKeyLibrary
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
-- **Never owns:** a part used on one screen (→ 1.3); card-only parts (→ 4.3, 4.6); the guide's own UI (→ 7.1, 7.2); finding parts (→ 2.6); media looks (→ 5.2); marker symbols (→ 2.4); a wall's own theme pick (→ 3.1.1 Theme)
+- **Never owns:** a part used on one screen (→ 1.3); card-only parts (→ 4.3, 4.6); the guide's own UI (→ 7.1, 7.2); finding parts (→ 1.3.7); media looks (→ 5.2); marker symbols (→ 2.4); a wall's own theme pick (→ 3.1.1 Theme)
 
 ##### 1.2.1 · Looks [D]
 
@@ -383,7 +390,7 @@ The app's default for every closed choice is here; a wall's own pick is 3.1.1 �
 
 Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Theme, one cell at a time.
 
-- **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** planned
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** planned
 - **Parts, in order:** `ap:look` Looks (Lab: `ap:look`, `ap:depth`)
 - **Unity:** ThemeAsset (styles, knobs, options); ThemeController sets the root classes
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -394,7 +401,6 @@ Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Them
 | Style a visitor starts on | decided | `D.app.theme.style` | `ap:look` | Premium · Playful; a wall's own start is 3.1.1 › Theme. It varies by nothing. |
 | Mode a visitor starts on | decided | `D.app.theme.mode` | `ap:look` | Light · Dark · Follow the phone. It varies by nothing. |
 | Bright light | decided | `D.app.brightLight.mode` | `ap:look` | Auto · Off: outdoors in sun, past its threshold (the camera frame's mean brightness: AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' contact shadow stronger, in every look; tokens only (the sun state). Off: the look's own glass. |
-| Bright light from | decided | `D.app.brightLight.threshold` | `ap:look` | The camera brightness (0-1) at which Bright light turns on; 0.8 by default. |
 | Accent | decided | `D.app.theme.accent` | `ap:look` | Heritage · Azulejo · Terracotta · Garden · Cobalt, each measured 7:1. A design cell (Style · Mode). |
 | Roundness | decided | `D.app.theme.roundness` | `ap:look` | Sharp · Soft · Round: the radius steps. A design cell (Style · Mode). |
 | Block cards | decided | `D.app.theme.cards` | `ap:look` | Medium · Large: the card's corner. A design cell (Style · Mode). |
@@ -417,31 +423,20 @@ Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Them
 
 Developer rows: the token tests pin them; the author changes the look only through the knobs (1.2.1) and the component options (1.2.4). A token the ThemeAsset lacks carries the Addition mark; a family's filter shows only the additions.
 
-- **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** planned
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** planned
 - **Parts, in order:** `ap:tok` Tokens (Lab: `ap:tok`, `ap:adds`; DEV)
 - **Unity:** ThemeAsset → generated Theme.default.uss (ThemeUssStaleTests)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Colour roles (list) | decided | `D.theme` | `ap:tok` | Each role × cell with its contrast badge; the free colours and --ts-on-scrim-3 are rows of it. |
-| Tints · Gradient (list) | decided | `D.theme` | `ap:tok` | The tints and the one gradient (the four tint rows of Depth and motion). |
-| Type sizes (list) | decided | `D.theme` | `ap:tok` | The type scale, per text step. |
-| Space (list) | decided | `D.theme` | `ap:tok` | The spacing scale; the card gutter (Density) is a row of it. |
-| Radius (list) | decided | `D.theme` | `ap:tok` | The radius steps, read only per Roundness option. |
-| Lines and outlines (list) | decided | `D.theme` | `ap:tok` | Hairlines, outlines and the control edge. |
-| Shadows and elevation (list) | decided | `D.theme` | `ap:tok` | Each Shadows option's recipes; --ts-shadow-ring and -text are rows of it. |
-| Glass (list) | decided | `D.theme` | `ap:tok` | The glass tints and borders per cell. |
-| Motion (list) | decided | `D.theme` | `ap:tok` | The durations, the easings and the stagger (the presets of 1.2.5 read them). |
-| Alphas (list) | decided | `D.theme` | `ap:tok` | The effects' alphas. |
-| Sizes (list) | decided | `D.theme` | `ap:tok` | Fixed sizes: targets, icons, the tour balloon's. |
-| Layers (list) **LAB** | decided | `D.theme` | `ap:tok` | The Lab's stacking layers (UI Toolkit has no z-index: order in the tree). |
+| Tokens (11 families) [V] **DEV** | decided | `D.theme` | `ap:tok` | Read only: every token by family (colour roles, tints and gradient, type sizes, space, radius, lines, shadows, glass, motion, alphas, sizes), its value in each Style · Mode cell, its contrast and its Addition mark. The layers (Lab only) beside them. *reads app.design-system.tokens.* |
 
 ##### 1.2.3 · Primitives [D]
 
 *fonts, text steps, type roles, the UI icons, Playful's frames and the surfaces every component stands on*
 
-- **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** planned
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** planned
 - **Parts, in order:** `ap:fonts` Fonts · `ap:type` Type · `ap:icons` UI icons · `ap:frames` Shapes and frames · `ap:surf` Surfaces
 - **Unity:** FontKeyLibrary (Fredoka + Halo), SpriteKeyLibrary (icons), Playful frames as 9-slice sprites
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -463,7 +458,7 @@ Developer rows: the token tests pin them; the author changes the look only throu
 
 A part one screen alone uses stays on that screen's node (1.3); the card's own parts are 4.6's.
 
-- **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** planned
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** planned
 - **Parts, in order:** `ap:comp` Components
 - **Unity:** Services/Runtime/Ui/Components/<Family>/XxxView ([UxmlElement]), one USS per family; AppComponents (scope cells)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -472,18 +467,19 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 |---|---|---|---|---|
 | Components (list) | decided | `D.theme` | `ap:comp` | Each shared component with its options (design cells where it declares them), declared properties, words (Aa) and demo: button, icon button, chip (Edge fade), segmented, switch, slider, row and list, tile, panel, sheet, top bar, dialog, messages (Cue surface), badge, progress, loading (Tiles), bubble, choice, the Stamp, the type roles (Question), the Media frame, the Reconstruction label and How we know. Each component › Variants · Parts · States · Enter and exit (read only, from its declaration; the kit page draws each); a list's rows and a choice's options › Entrance (a design cell: Rise · Alternate sides · Fade · None). |
 | › Toast and banner › App-state notices | decided | `D.app.components.message.notice` | `ap:comp` | Edge strip (recommended) · Icon tile: how a notice about the app itself looks (offline, slow, back online, the flat wall, the wall out of view, the pack offer). |
-| Components › Navigation bar | decided | `D.card.ctl` | `ap:comp` | One shared component in the Navigation family, two users: the card's bar of sections (4.6) and the action bar (1.3.4). Each sets its own look (indicator, fill, labels, shape); here a reference row to each, with its Variants, Parts, States and Enter and exit. *Note: Built in the Lab (L2): components/nav.js, family nav. Unity: NavBarView in Services/Runtime/Ui/Components/Navigation/.* |
-| Components › Pointer | decided | `D.app.pointing` | `ap:comp` | The pointer to a place off the screen (chip, dot, arrow; the target ringed, its distance), drawn by the kit; its look is Pointing's (1.3.4). *Note: Built in the Lab (L2): components/nav.js, world/pointing.js draws with it. Unity: PointerView.* |
-| Components › Card | decided |  | `ap:comp` | Thumb, eyebrow, title, line and its actions (an item list), built on Panel; layouts tag, summary and tile: the Tile uses it; On tap's tag and its summary card take it with the On-tap look picked for M3. *Note: Built in the Lab (L2): components/surfaces.js; the Tile on it; On tap left as is while its look is explored (_6.14 R3). Unity: CardView.* |
-| The card-only parts → 4.6 | decided |  | `ap:comp` | Navigation bar, Locate pin, Open Row, section opener, block frame, page foot, Next up: reference rows to 4.1, 4.2 and 4.6. |
+| Components › Navigation bar → card.card-controls | decided |  | `ap:comp` | Reference: the Navigation bar is one shared component; its two users set its look: the card's bar of sections (4.6) and the action bar (1.3.4). *Note: Built in the Lab (L2): components/nav.js, family nav. Unity: NavBarView in Services/Runtime/Ui/Components/Navigation/.* |
+| Components › Pointer → app.screens.main-ar-screen | decided |  | `ap:comp` | Reference: the Pointer's options are the main screen's (1.3.4 › Pointing), its one user. *Note: Built in the Lab (L2): components/nav.js, world/pointing.js draws with it. Unity: PointerView.* |
+| Components › Card | decided | `D.app.components.card` | `ap:comp` | Thumb, eyebrow, title, line and its actions (an item list), built on Panel; layouts tag, summary and tile: the Tile uses it; On tap's tag and its summary card take it with the On-tap look picked for M3. *Note: Built in the Lab (L2): components/surfaces.js; the Tile on it; On tap left as is while its look is explored (_6.14 R3). Unity: CardView. Each component's options: D.app.components.<id>.<key> (components/registry.js).* |
+| The card-only parts → card.card-controls | decided |  | `ap:comp` | Navigation bar, Locate pin, Open Row, section opener, block frame, page foot, Next up: reference rows to 4.1, 4.2 and 4.6. |
 | Components › Map | later · M9 |  | `ap:comp` | A shared map component (moved up from 4.3's element look); waits on Unity's map engine. |
+| **Components › Mini player** | later · M5 |  | `ap:comp` | One element for the card's audio and the guide's Mini: its look, resume, keep the audio; its place on the main screen is 1.3.4's. *Note: Its rows are designed in L5 (the card's 4.1 Mini player and the guide's Mini merge here).* |
 
-##### 1.2.5 · Motion and cues [D]
+##### 1.2.5 · Motion [D]
 
-*the shared enter and exit presets, the UI cues, and what Reduce Motion keeps*
+*the shared enter and exit presets and what Reduce Motion keeps*
 
-- **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** planned
-- **Parts, in order:** `ap:motion` Motion · `ap:uicues` Cues
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** planned
+- **Parts, in order:** `ap:motion` Motion
 - **Unity:** UiMotion.Enter/Exit(el, preset); MotionService; UiCueService + IHaptics over app/design.json cues (UiCueSettings)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -491,15 +487,13 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 |---|---|---|---|---|
 | Enter and exit presets (list) | decided | `D.theme` | `ap:motion` | Rise · Pop · Fade · Grow from its anchor · Reveal · Drop in · Slide from its edge · Alternate sides · Exit fade: what each moves from, its duration and easing tokens (read only); Calm without overshoot, Reduced a 0.2 s fade, Still none. |
 | Under Reduce Motion | decided | `D.app.motion.reduced` | `ap:motion` | What still moves when the visitor asks for less motion: a fade, or nothing. |
-| Cues › Haptics · Strength · Sounds · Volume | decided | `D.app.cues` |  | The cues' channels (app/design.json cues: haptics, haptics_strength, sound, volume): Haptics On (the visitor's Vibration can turn them off), its strength, Sounds Off by default (the visitor's Sounds mutes the cues, the scenes and the sound of the place, never the guide), the volume under each cue's own. |
-| Cues (list) | decided | `D.app.cues.cues` | `ap:uicues` | Tap · Open · Found · Reward · Soft oops · Page turn: each On, its volume, its haptic pattern and its sound (a short file); quiet by default, the phone's silent switch and the visitor's Sounds and Vibration keep them quiet, Reduce Motion keeps them. The other cues stay 1.4's. |
-| **Frame guard › Frame budget · Over the budget for · Back after** | decided | `D.app.effectPolicy.guard` | `ap:motion` | When the frame time stays over its budget (33 ms) for 2 s, the loops in view drop one form (Full, Calm, still), the least important first (Wall Life, the markers' effects, an opened panel's idle); after 10 s under budget they come back. The device sessions set the real values. |
+| Sound and haptics → app.sound-and-haptics | decided |  | `ap:motion` | Reference: every cue (its sound, its haptic) and their channels are 1.4 Sound and haptics'. |
 
 ##### 1.2.6 · Lab tools [D] LAB
 
 *the Lab's own colour tools and the kit page*
 
-- **Owner:** Lab only (never built in Unity) · **Status:** decided · **Block:** none · **Shown:** LAB
+- **Scope:** App · **Owner:** Lab only (never built in Unity) · **Status:** decided · **Block:** none · **Shown:** LAB
 - **Parts, in order:** `ap:free` Free colours (LAB)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -515,10 +509,10 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 
 Each screen's options sit inside the element they configure. On tap also defines its looks [D].
 
-- **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · **Shown:** planned
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · **Shown:** planned
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
-- **Never owns:** the first run's options (→ 1.1, 8.2, 8.1); the mascot's look and tips (→ 7.1, 7.4); tag looks (→ 2.3); the finding parts (→ 2.6); the Mini player itself (→ 4.1); the medals (→ 6.2); what an entry opens (→ Experiences, Places)
+- **Never owns:** the first run's options (→ 1.1, 8.2, 8.1); the mascot's look and tips (→ 7.1, 7.4); tag looks (→ 2.3); the finding parts (→ 1.3.7); the Mini player itself (→ 4.1); the medals (→ 6.2); what an entry opens (→ Experiences, Places)
 
 ##### 1.3.1 · Actions [V]
 
@@ -526,7 +520,7 @@ Each screen's options sit inside the element they configure. On tap also defines
 
 One registry: a domain registers its actions; every item list picks from it by scope.
 
-- **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built
 - **Parts, in order:** `ap:acts` Actions
 - **Unity:** Services.Ui/Router/ActionRegistry
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -539,7 +533,7 @@ One registry: a domain registers its actions; every item list picks from it by s
 
 *Start, and the first run: Choose's questions, who's exploring and where it is asked, the first pages*
 
-- **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · **Shown:** planned
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · **Shown:** planned
 - **Data:** `D.app.start`, `D.app.onboarding`
 - **Parts, in order:** `ap:start` Start · `ap:onb` Choose (Lab: `ap:onb`, `n:onb`) · `s8onb` Who's exploring · `gd:g:pages` First pages
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
@@ -552,21 +546,21 @@ One registry: a domain registers its actions; every item list picks from it by s
 | › A later launch holds | decided | `D.app.start` | `ap:start` | How long Start stays on a later launch. |
 | › Loading lines | decided | `D.app.start` | `ap:start` | Its words (Aa) and its own picture. |
 | **Onboarding** | decided | `D.app.onboarding` | `ap:onb` | The whole first run: its pages, their order, the questions and where each is asked. |
-| › Ask the style | decided | `D.app.onboarding` | `ap:onb` | Inside Questions › Pick a look: its On (asked on the first pages or not). |
-| › How long · Where to ask | decided | `D.app.onboarding` | `ap:onb` | Inside Questions › How long: At the start · In the tour (the default) · Never. In the tour, How long is the first route's panel. |
-| › Interests · Where to ask | decided | `D.app.onboarding` | `ap:onb` | Inside Questions › Interests: At the start · In the tour (the default) · Never. |
-| › Exploring together · Where to ask | decided | `D.app.onboarding.askTogether` | `ap:onb` | At the start · In the tour · Never: "Exploring together? Yes, together / Just me". |
 | › Layout | decided | `D.app.onboarding` | `ap:onb` | The first pages' layout: one page (the default) or one question per page (the quick icons are their own item list). |
-| › Who's exploring · Where to ask | decided | `D.app.onboarding.askAudience` | `s8onb` | At the app's start · On the first card · Never: Expert or Fun; Skip = the default. |
 | › First pages | decided | `D.guidance.kinds` | `gd:g:pages` | The first pages' items, each with its words (the mascot's line on a page is that page's words). |
 | › Onboarding › Questions (item list) | decided | `D.app.onboarding.questions` | `ap:onb` | Choose's questions, in order: each a section of the onboarding screen (Pick a look, Who's exploring, How long, Interests; a domain registers its own), with its own options inside it: Pick a look's On, How long's and Interests' Where to ask; Who's exploring's Where to ask stays the audiences' own (a reference). Choose asks only those its Where to ask puts At the start. *Item list: SectionRegistry, scope onboarding.* |
+| › › Ask the style | decided | `D.app.onboarding` | `ap:onb` | Pick a look: its On (asked on the first pages or not). |
+| › › How long · Where to ask | decided | `D.app.onboarding` | `ap:onb` | How long: At the start · In the tour (the default) · Never. In the tour, How long is the first route's panel. |
+| › › Interests · Where to ask | decided | `D.app.onboarding` | `ap:onb` | Interests: At the start · In the tour (the default) · Never. |
+| › › Exploring together · Where to ask | decided | `D.app.onboarding.askTogether` | `ap:onb` | At the start · In the tour · Never: "Exploring together? Yes, together / Just me". |
+| › › Who's exploring · Where to ask | decided | `D.app.onboarding.askAudience` | `s8onb` | At the app's start · On the first card · Never: Expert or Fun; Skip = the default. |
 | › Onboarding › Quick icons (item list) | decided | `D.app.onboarding.quickIcons` | `ap:onb` | The quick icons' actions, in order: Light or dark, the language, the text size (each an action of the app, its words its state now: Light, EN, Text M); none on: no chips. *Item list: ActionRegistry, scope app.* |
 
 ##### 1.3.3 · Settings and You [D]
 
 *what Settings shows (each switched in its element), its areas and words, and You*
 
-- **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · M2 · **Shown:** planned
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · M2 · **Shown:** planned
 - **Data:** `D.app.settings`, `D.app.you`
 - **Parts, in order:** `ap:set` Settings shows (Lab: `ap:set`, `n:setyou`) · `s8set` Audience in Settings · `s5settings` Settings panel · `set:help` Help and about · `ap:you` You (M2) · `set:downloads` Downloads (M2) · `set:ambience` Sound of the place (M2)
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
@@ -575,25 +569,37 @@ One registry: a domain registers its actions; every item list picks from it by s
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Settings shows [V] | decided | `D.app.settings` | `ap:set` | Read only: each choice the visitor may change, each switched in its element (the guide's in 7.1, Haptics in 1.4, the language in 8.1, On the wall in Main AR, Help here). |
-| Audience in Settings (Aa) | decided | `D.words.tx` | `s8set` | Who's exploring, the depth, the theme, light or dark, the text size, motion: their words. |
-| The settings panel | decided | `D.app.settings` | `s5settings` | The card's top bar's settings: language and light or dark. |
-| Your visit › Exploring together | decided | `P.profile.together` | `ap:set` | The visitor's own switch. |
-| The guide › Quiz along the tour → 6.2 | decided | `P.prefs.rallyAlong` | `ap:set` | Off · At stops; shown while 6.2's quiz rally allows Along a route. |
-| The guide › Suggestions | decided | `P.suggest` | `ap:set` | From this visit · What I look at · Off. |
-| Show me tips and questions again (button) | decided | `P` | `ap:set` | Resets what the guide has already asked. |
-| Maps app | decided | `P.prefs.maps` | `ap:set` | Ask each time · Google · Apple · Your phone's map app (a geo: link). |
-| You | decided | `D.app.you` | `ap:you` | The action bar's You: Stats (Expert: Places seen n of m; Stamps n of m) and My list (the one list every ♥ writes; its rows in the route's order with Go). |
-| Downloads | decided | `D.app.settings.downloads` | `set:downloads` | The packs a visitor keeps on the phone, and their size. |
-| Sound of the place | decided | `D.app.settings.ambience` | `set:ambience` | The wall's ambient sound: On · Off, its volume. |
-| Sound and motion › Sounds · Vibration | decided | `P.vis.sounds, P.vis.vibration` | `s5settings` | The visitor's two switches: Sounds mutes the cues, the scenes and the place's sound, never the guide or the vibration; Vibration mutes the haptics. Offered when the app plays sounds or haptics (1.4). |
-| Help and about | decided | `D.app.settings` | `set:help` | Visitor may change it: Settings offers the first pages again. |
+| Audience in Settings (Aa) | decided | `D.words.tx` | `s8set` | Who's exploring, the depth, the theme, light or dark, the text size, motion: their words. *cell language; default null.* *Note: Interface words: cell = language only.* |
+| **The settings panel** | decided |  | `s5settings` | The card's top bar's settings: language and light or dark. |
+| › Settings button on the card's top bar | decided | `D.card.ctl.top.settings` | `s5settings` | The top bar's button that opens language and light or dark. *options Shown · Hidden; default true.* *Note: Row's data D.app.settings is the visitor-area switches (see the other split rows); the language and light/dark button is this key. Language area switch is D.app.settings.language (below).* |
+| › Visitor may change the language | decided | `D.app.settings.language` | `s5settings` | Settings offers one button per language of the wall. *options Yes · No; default true.* |
+| **You** | decided |  | `ap:you` | The action bar's You: Stats (Expert: Places seen n of m; Stamps n of m) and My list (the one list every ♥ writes; its rows in the route's order with Go). |
+| › Stats | decided | `D.app.you.stats` | `ap:you` | Three numbers in You's head and the progress over the wall's places. *options On · Off; default true.* |
+| › My list | decided | `D.app.you.saved` | `ap:you` | The one list every heart writes to. *options On · Off; default true.* |
 | Settings › Areas (item list) | decided | `D.app.settings.areas` | `ap:set` | Settings' areas, in order: Your visit, Look and reading, On the wall, Sound and motion, Downloads, The guide, Help and about (a domain registers its own). An area switched in another element shows that switch as a reference (On the wall: Main AR; Downloads, Help and about: here); Look and reading and Sound and motion are never off (the text size and Reduce motion are accessibility). *Item list: SectionRegistry, scope settings.* |
+| › Your visit › Exploring together | decided | `P.profile.together` | `ap:set` | The visitor's own switch. *options Yes, together · Just me; default false.* *Note: Not set in profileDefaults (undefined); read as === true, so false is the default.* |
+| › The guide › Quiz along the tour → exp.games | decided | `P.prefs.rallyAlong` | `ap:set` | Off · At stops; shown while 6.2's quiz rally allows Along a route. |
+| › The guide › Suggestions | decided | `P.prefs.suggest` | `ap:set` | From this visit · What I look at · Off. *options From this visit · What I look at · Off; default "visit".* |
+| › Show me tips and questions again (button) | decided |  | `ap:set` | Resets what the guide has already asked. |
+| › Maps app | decided | `P.prefs.maps` | `ap:set` | Ask each time · Google · Apple · Your phone's map app (a geo: link). |
+| › Downloads | decided | `D.app.settings.downloads` | `set:downloads` | The packs a visitor keeps on the phone, and their size. *options Yes · No; default true.* |
+| › Sound of the place | decided | `D.app.settings.ambience` | `set:ambience` | The wall's ambient sound: On · Off, its volume. *options Yes · No; default true.* *Note: The visitor's own On/Off is P.vis.ambience (default true); the Lab has no author volume key for it.* |
+| › **Sound and motion › Sounds · Vibration** | decided |  | `s5settings` | The visitor's two switches: Sounds mutes the cues, the scenes and the place's sound, never the guide or the vibration; Vibration mutes the haptics. Offered when the app plays sounds or haptics (1.4). |
+| › › Sounds | decided | `P.vis.sounds` | `s5settings` | The visitor's switch: mutes the cues, the scenes and the place's sound. *options On · Off; default true.* |
+| › › Vibration | decided | `P.vis.vibration` | `s5settings` | The visitor's switch: mutes the haptics. *options On · Off; default true.* |
+| › Help and about | decided | `D.app.settings.help` | `set:help` | Visitor may change it: Settings offers the first pages again. *options Yes · No; default true.* |
+| › On the wall › Wall mini-map | decided | `P.prefs.minimap` | `ap:set` | The visitor's mini-map: Auto (the strip during a route, the mini-map where Find places it) · Always · Off. *options Auto · Always · Off; default "auto".* |
+| › On the wall › Names on the wall | decided | `P.prefs.labels` | `ap:set` | The visitor's names on the places: On · Off. *options On · Off; default true.* |
+| › On the wall › Arrows to places off the screen | decided | `P.prefs.pointers` | `ap:set` | The visitor's arrows: On · Off. *options On · Off; default true.* |
+| › On the wall › Life on the tiles | decided | `P.prefs.life` | `ap:set` | The visitor's Wall Life: On · Off. *options On · Off; default true.* |
+| › Help and about › New visitor (button) | decided |  | `set:help` | The visitor starts again: one confirm, then every saved slice but the downloads is cleared, with a new anonymous id and consent asked again. The researcher's Forget does the same. |
+| › What the app remembers (read only) | decided |  | `set:help` | Read only, one line a slice: profile, prefs, consent, packs (kept by New visitor), card, guide, guidance, stories, geo, routes, find, album; the visit's own memory is never saved. *source SaveSliceRegistry.* |
 
 ##### 1.3.4 · Main AR screen [D]
 
 *the wall in the camera: the action bar, pointers, the hint, the strip, the zoom*
 
-- **Owner:** Screens and the phone · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2 · **Shown:** planned
 - **Data:** `D.app.main`, `D.app.pointing`
 - **Parts, in order:** `ap:main` Main AR screen · `ap:bar` The action bar
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
@@ -602,56 +608,23 @@ One registry: a domain registers its actions; every item list picks from it by s
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Hint when the wall is out of view | decided | `D.app.main` | `ap:main` | The tracking hint. |
-| Zoom buttons | decided | `D.app.main` | `ap:main` | Stored per wall in Unity (zoom_settings.show_ui_buttons). |
-| Action bar › Buttons (item list) | decided | `D.app.main.buttons.items` | `ap:main` | The bar's buttons, left to right: each an action from the registry, its icon and words, On/Off (it replaces the five Button n picks). *Item list: ActionRegistry, scope app, at most 5.* |
-| Action bar › Fill · Labels · Shape | decided | `D.app.main.bar` | `ap:bar` | The bar's per-use props of the Navigation bar (1.2.4): fill, labels, shape. |
+| Zoom buttons → global.orientation-lod-zoom-displacement | decided |  | `ap:main` | Reference: whether the zoom buttons show is the wall's (2.5 › Zoom). *Note: The Lab keeps it in D.app.main; Unity stores it per wall (zoom_settings.show_ui_buttons).* |
+| Action bar › Buttons (item list) | decided | `D.app.main.buttons.items` | `ap:main` | The bar's buttons, left to right: each an action from the registry, its icon and words, On/Off (it replaces the five Button n picks). *Item list: actions (ACTION registry), scope app, at most 5.* *default null.* *Note: Default items: explore, menu, you.* |
+| **Action bar › Fill · Labels · Shape** | decided |  | `ap:bar` | The bar's per-use props of the Navigation bar (1.2.4): fill, labels, shape. |
+| › Fill | decided | `D.app.main.bar.fill` | `ap:bar` | The bar's background: blurred glass or the panel's colour. *cell style-mode; options Glass · Solid; default "glass".* |
+| › Labels | decided | `D.app.main.bar.labels` | `ap:bar` | Words under each icon, or icons only. *cell style-mode; options Icon and words · Icon only; default "both".* |
+| › Shape | decided | `D.app.main.bar.shape` | `ap:bar` | A rounded floating bar or edge to edge. *cell style-mode; options Floating · Full width; default "floating".* |
 | Pointing | decided | `D.app.pointing` | `ap:main` | Pointers to the places off the screen: Point to, How many (the one cap, 2 by default; the tour's docked bead counts), Pointer, How far. |
-| The finding parts → 2.6 | decided |  | `ap:main` | One reference row: each finding part's switch, place and words are 2.6's. |
+| The finding parts → app.screens.find | decided |  | `ap:main` | One reference row: each finding part's switch, place and words are 1.3.7 Find's. |
 | Where am I · the wall strip | decided | `D.app.main` | `ap:main` | The mini-map and the route's wall strip are one element: folded to a bar, open on a tap. |
-| The wall's welcome | decided | `D.app.welcome` | `ap:main` | The welcome (On · Off), The wake (The wall wakes · None), Play (On · Off), Watch the wall (On · Off), Try; its words (Aa). |
-| The Mini player's place | decided | `D.app.main.miniPlayer` | `ap:main` | Where the card's audio plays on after the card closes (4.1 › Mini player › Shown): The guide's Mini slot (the default: in the guide panel's Look, above the action bar; a tour takes the slot) · Under the search (a slim bar at the top, whatever the Look). |
-
-##### 1.3.5 · On tap [D]
-
-*what a tap on a place shows: its looks, its buttons, where it stands*
-
-What a tap on a place shows: its looks [D], the app's default, and the Immersive card's float composed from parts (a Recipe per Style, each part overridable).
-
-- **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
-- **Data:** `D.app.onTap`, `D.app.onTap.compose`, `D.app.onTap.recipe`
-- **Parts, in order:** `tap:looks` On tap
-- **Unity:** Runtime/UI/Screen (UI Toolkit screens)
-- **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
-
-| Row | Status | Data | Part | What it is |
-|---|---|---|---|---|
-| Recipe | decided | `D.app.onTap.recipe` | `tap:looks` | The first row: one pick sets every part of the panel a tap opens: Plaque · Balloon bunch · Bubble · Fan-out (Floating panels) · Panel + ring (Radial) · Constellation · Signpost · Pinned note · Lectern · Minimal · Sheet with tiles · Card only. A design cell per Style x Mode: Premium's Plaque, Playful's Balloon bunch (both modes). A level or a place may pick its own (2.2, 3.3.3). W's six On-tap looks merged in: Minimal, Sheet with tiles and Card only are recipes (Body gains Sheet and Card only), Radial is Panel + ring, Floating panels is Fan-out, the Immersive card is the composer itself. |
-| Its categories → 2.1 | decided |  |  | Reference: the panel's symbol and category name are 2.1 Categories'. |
-| **Compose** | decided | `D.app.onTap.compose` | `tap:looks` | One row per part, each its own registry (an option's Unity path in its (i)); "From the recipe" first; an overridden part shows a dot and Back to the recipe. Design cells (Style · Mode). |
-| Compose › Layers | decided | `D.app.onTap.compose.layers` | `tap:looks` | Single · Fan-out · Constellation (600 pt wide only: a phone falls back to Single and says so). |
-| Compose › Body | decided | `D.app.onTap.compose.body` | `tap:looks` | Plaque (shadow box) · Bubble · Card · Lectern · Balloon · Signpost · Pinned note · None (buttons only) · Sheet with tiles · Card only (W's, merged). |
-| Compose › Picture | decided | `D.app.onTap.compose.picture` | `tap:looks` | Arch window (recessed) · Bleed with scrim · Round portrait · Top strip · None. |
-| Compose › Buttons place | decided | `D.app.onTap.compose.place` | `tap:looks` | In the body (one row) · Arc round the marker · Floating beside the body · On strings (balloons). |
-| Compose › Button look | decided | `D.app.onTap.compose.look` | `tap:looks` | Pill + glass discs · Role discs with lips · Mini balloons · Chips. |
-| Compose › Line | decided | `D.app.onTap.compose.line` | `tap:looks` | Straight · String · Spring · Rod (brass) · Post (wood) · Pencil · None. |
-| Compose › Line route | decided | `D.app.onTap.compose.route` | `tap:looks` | Around the model · Direct (x-ray, dashed behind it). |
-| Compose › Marker with a model or region | decided | `D.app.onTap.compose.marker` | `tap:looks` | Show · Small dot · Hide (the wall's; a place may pick its own, 3.3.3). |
-| Compose › Sub-buttons open | decided | `D.app.onTap.compose.sub` | `tap:looks` | Inline swap · Arc fan · Ring turn · Float up. |
-| Compose › Facing | decided | `D.app.onTap.compose.facing` | `tap:looks` | Wall (sticky, hinge past 30 deg) · Phone. |
-| Compose › Entrance | decided | `D.app.onTap.compose.entrance` | `tap:looks` | Grow from the line's end · Inflate · Pop · Swing · Slap · Fly from the marker. |
-| Compose › Idle motion | decided | `D.app.onTap.compose.idle` | `tap:looks` | None · Bob · Sway (one of the 3 loops in view; Calm half, Reduce Motion still). |
-| Hinge · line widths (read only) | decided | `TAP_DECL (code)` | `tap:looks` | Declared in code, shown read only: the hinge at 30 deg; the line 3 pt + 2 pt halo, the ring 24 pt, the joint 9 pt. |
-| Line at most | decided | `D.app.onTap.line_cm` | `tap:looks` | How far from its place the tag may stand, in cm on the real wall (60 by default): the side with the most free wall; none near, it docks. |
-| Buttons (item list) | decided | `D.app.onTap.buttons` | `tap:looks` | The row a tap on a place shows, left to right: each button's action, icon and words; at most 4 shown, never wrapping. *Item list: ActionRegistry, scope place, at most 5.* |
-| Media (item list) | decided | `D.app.onTap.media` | `tap:looks` | What the row's media slot offers: one medium shows its own button; several, a small chooser. *Item list: ActionRegistry, scope place, at most 5.* |
-| From the search (item list) | decided | `D.app.onTap.found` | `tap:looks` | The summary card's row when a place picked in the search is off the screen. *Item list: ActionRegistry, scope place, at most 5.* |
-| Coming soon on the wall | decided | `D.words.tx.tap_soon` | `tap:looks` | Its badge and its line. |
+| The wall's welcome → exp.routes | decided |  | `ap:main` | Reference: the wall's welcome (On · Off, the wake, Play, Watch the wall, its words) is the routes' (6.1); this screen only shows it. *Note: Lab: D.app.welcome, drawn in ap:main; its key moves with its block (M10, owner routes).* |
+| The Mini player's place | decided | `D.app.main.miniPlayer` | `ap:main` | Where the card's audio plays on after the card closes (4.1 › Mini player › Shown): The guide's Mini slot (the default: in the guide panel's Look, above the action bar; a tour takes the slot) · Under the search (a slim bar at the top, whatever the Look). *options The guide's Mini slot · Under the search; default "guide".* |
 
 ##### 1.3.6 · Explore and Today's city [D]
 
 *the non-AR path: its sections in order, and the city map*
 
-- **Owner:** Screens and the phone · **Status:** decided · **Block:** M2 · M9 · **Shown:** planned
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2 · M9 · **Shown:** planned
 - **Data:** `D.app.explore`, `D.app.main.minimap.city`
 - **Parts, in order:** `ap:explore` Explore menu (M2) · `ap:city` Today's city (Lab: `g:10m`; M9; The map)
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
@@ -660,63 +633,121 @@ What a tap on a place shows: its looks [D], the app's default, and the Immersive
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | **Explore menu** | decided | `D.app.explore` | `ap:explore` | The places, the stories, the tours, the moments and the search. |
-| › Places · Tours · Search | decided | `D.app.explore` | `ap:explore` | Places and Tours: each its section's own switch, inside Sections; Search its own row. An entry's word defaults to its target's name. |
-| › Stories | decided | `D.app.explore` | `ap:explore` | On · Off, inside Sections › Stories: one switch for the shelf and the card's Stories section. |
-| › Explore › Sections (item list) | decided | `D.app.explore.sections` | `ap:explore` | Explore's sections, in order: My list, Places, Stories, Tours, Games, Moments (a domain registers its own). One order per Audience (a cell: Fun's games and moments before the tours); the switches (Places, Tours, Stories) are each section's own, shared, inside its item. *Item list: SectionRegistry, scope explore.* |
+| › Explore › Sections (item list) | decided | `D.app.explore.sections` | `ap:explore` | Explore's sections, in order: My list, Places, Stories, Tours, Games, Moments (a domain registers its own). One order per Audience (a cell: Fun's games and moments before the tours); the switches (Places, Tours, Stories) are each section's own, shared, inside its item. *Item list: section (SECTION registry, scope explore), scope explore.* *cell audience; default null.* *Note: One order per audience via scopeDeclare(['audience']).* |
+| › › **Places · Tours · Search** | decided |  | `ap:explore` | Places and Tours: each its section's own switch, inside Sections; Search its own row. An entry's word defaults to its target's name. |
+| › › › Places | decided | `D.app.explore.places` | `ap:explore` | Whether Explore lists the places. *options On · Off; default true.* *Note: Lab draws it as the section's switch inside Sections (no own row).* |
+| › › › Tours | decided | `D.app.explore.tours` | `ap:explore` | Whether Explore lists the tours. *options On · Off; default true.* *Note: Same: inside Sections.* |
+| › › › Search | decided | `D.app.explore.search` | `ap:explore` | One field that filters the places and tours. *options On · Off; default true.* |
+| › › Stories | decided | `D.app.explore` | `ap:explore` | On · Off, inside Sections › Stories: one switch for the shelf and the card's Stories section. |
+| › › Moments → exp.moments | decided |  | `ap:explore` | Reference: the moments Explore lists are 6.3 Moments', the wall's own. *Note: Settled from the code: Explore's Moments lists the wall's moments a visitor may start (D.wall.moments, wmVisitor); D.app.explore.stories is the Stories shelf's switch.* |
 | › The shelf now (read only) | decided |  | `ap:explore` | Passive: its stories, kinds and the heard count. |
-| › Moments | decided | `D.wall.moments` | `ap:explore` | A section listing the wall's moments (owner 6.3). *Note: Settled from the code: Explore's Moments lists the wall's moments a visitor may start (D.wall.moments, wmVisitor); D.app.explore.stories is the Stories shelf's switch.* |
-| **Today's city** | decided | `D.app.main.minimap.city` | `ap:city` | The map's second view, a screen of its own: the search's map gains On the wall · Today's city. *Note: Moved from 2.6 › Wall mini-map (P20); its switch is drawn today in `g:10m`.* |
-| › Today's city | decided | `D.app.main.minimap.city` | `ap:city` | A second view · Off. |
+| **Today's city** | decided | `D.app.main.minimap.city` | `ap:city` | The map's second view, a screen of its own: the search's map gains On the wall · Today's city. *Note: Its switch is drawn today with Find's mini-map (`g:10m`, 1.3.7).* |
+| › Today's city | decided | `D.app.main.minimap.city` | `ap:city` | A second view · Off. *effect: unproven in the Lab.* |
 | › The city bar's profiles (read only) | decided |  | `ap:city` | Passive, code over this row: how much each audience is shown (content): Expert's street names (up to 8) and scale bar, Fun's few names; their type size follows the Style's scale and the visitor's text size, never the audience. The filters; Calm's cut. |
 | › The pins and the legend (read only) | decided |  | `ap:city` | Passive: each place's pin carries the wall's condition badge (2.4 › Condition); the legend is drawn from that scale. |
-| › Its layers → 5.2 | decided |  | `ap:city` | Reference to 5.2 › Map layer looks. |
-| › 1650 plan (read only) | decided |  | `ap:city` | Passive: the bar shows Tinoco's 1650 plan to Expert only (a fixed rule). |
+| › Its layers → library.media-looks | decided |  | `ap:city` | Reference to 5.2 › Map layer looks. |
+| › The oldest plan (read only) | decided |  | `ap:city` | Passive: the city bar shows the wall's oldest plan to Expert only (a fixed rule). *Note: This wall's example: Tinoco's 1650 plan.* |
+
+##### 1.3.7 · Find [D]
+
+*selection, search, filters, results, minimap, voice, keyword fields*
+
+How a visitor finds the places: the search box, its filters and results, the wall mini-map and the voice (the main screen's finding parts, D.app.main). Today's city is 1.3.6's.
+
+- **Scope:** App · **Owner:** Search and filters · **Status:** decided · **Block:** M10 · **Shown:** built (part)
+- **Data:** `D.app.main`, `select_filter_search`, `search_fields`
+- **Parts, in order:** `g:10` Select, Filter & Search (Unity-only) · `g:10s` Search box · `g:10f` Filters button · `g:10m` Wall mini-map
+- **Unity:** SearchFilter.cs; TileStories.Find (WallLoupe, LoupePlan, FacetFilterRule)
+- **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
+- **Note (for the developer):** P24, P20.
+- **Never owns:** the main screen's other parts (→ 1.3.4 Main AR); synonym groups (→ 8.2); a POI's keywords (→ 3.3.1); the answers to questions (→ 7.5); Today's city (→ 1.3.6); markers by the visit's interest (→ 2.4)
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| Unity's Select, Filter & Search section | Unity-only · M10 | `select_filter_search` | `g:10` | Selection, matching, typo tolerance, facets and dimming, results and views, keyword fields; Synonym Groups → 8.2. *Note: Becomes these rows, never drawn beside them (the field map: its block's kit).* |
+| Search box | decided | `D.app.main` | `g:10s` | Search (at the top · off), Near …; Suggestions (On · Off); What it finds (Places · Places and sections · Everything, the default: a running game hides its answers and offers its hint row); Recent searches (On · Off); Filters (Categories and sections · Categories · Sections · Off); The map (On · Off); Voice (Fills the field, the default · Opens Ask · Off); its words (Aa). |
+| › What it finds | decided | `D.app.main.search.finds` | `g:10s` | Places · Places and sections · Everything (the default): what a search lists; a running game hides its answers. *effect: unproven in the Lab.* |
+| The search box's declarations (read only) | decided |  | `g:10s` | Passive: at most 5 results (4 at text L), Ask last, one typo from 5 letters, near you first; the strip and the loupe (160 pt, 200 at text L); every place can be found and tapped in the loupe. |
+| Filters button | decided | `D.app.main` | `g:10f` | Filter button (it opens the search on its chips); the facets: categories, sections, interests, the places' fate. *Note: This wall's example: the 1755 fate.* |
+| Era filter | later · M10 |  | `g:10f` | Expert: filter by era (proposed, data only). *Note: Designed in L10.* |
+| Wall mini-map | decided | `D.app.main.minimap` | `g:10m` | When and where; Places on the map. |
+| Minimap: size, projection, bounds | later · M10 |  | `g:10m` | The mini-map's geometry. *Note: Designed in L10.* |
+| Voice indicator | later · M10 |  | `g:10s` | The listening indicator. *Note: Designed in L10.* |
 
 #### 1.4 · Sound and haptics [D]
 
-*haptics, UI sounds, the Cues and the audio mix*
+*every cue and its channels, the UI sounds and the audio mix*
 
 A Cue is a named haptic plus a sound that a game, a card, a screen or an On-tap layout picks.
 
-- **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
 - **Data:** `D.app.cues`, `D.app.sound`
-- **Parts, in order:** `s4h` Haptics · `ap:cues` UI sounds, Cues and the mix (new; later)
+- **Parts, in order:** `ap:uicues` Cues · `s4h` UI sounds and the mix · `ap:cues` UI sounds, Cues and the mix (new; later)
 - **Unity:** AudioSource one-shots; native haptics
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
-- **Note (for the developer):** Was "feedback events" (P7). The cues' channels (Haptics, Strength, Sounds, Volume) and the six UI cues are 1.2.5's (app/design.json cues, round L2c); here a reference, the UI sounds, the other cues and the mix.
+- **Note (for the developer):** Every cue is here (D.app.cues: app/sound.json): the design system's six and the others in one list; 1.2.5 Motion refers here.
 - **Never owns:** what plays at once (→ 1.5); the guide's music (→ 7.1.2); sounds on the wall (→ their Media here); which sound a card event plays (→ 4.1); messages to the museum (→ 1.7 Feedback)
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| The cues' channels → 1.2.5 | decided | `D.app.cues.haptics` | `s4h` | Reference: Haptics, its strength, Sounds and the volume are 1.2.5 › Cues' (app/design.json cues). |
-| UI sounds | decided | `D.app.sound.sounds` | `ap:cues` | Named sounds, look assets. |
-| Cues | decided | `D.app.sound` | `ap:cues` | A named Cue: its haptic and its sound ("The mascot knocks": the Double knock). The design system's six UI cues (Tap, Open, Found, Reward, Soft oops, Page turn) are on 1.2.5 Motion and cues; the other cues stay here. |
-| The audio mix | decided | `D.app.sound.underVoice` | `ap:cues` | The app-wide ducking rule: the voice ducks the music and the sound of the place. |
+| Haptics | decided | `D.app.cues.haptics` | `ap:uicues` | Small vibrations on taps and moments; the visitor can turn them off in Settings › Sound and motion › Vibration (shown while this is On). *options On · Off; default true.* |
+| Strength | decided | `D.app.cues.hapticsStrength` | `ap:uicues` | How strong every haptic is: Soft · Medium · Strong. *options Soft · Medium · Strong; default "medium".* |
+| Sounds | decided | `D.app.cues.sound` | `ap:uicues` | Short UI sounds, Off by default (a museum visitor may have the sound on); never with the phone on silent; the visitor can turn them off in Settings › Sound and motion › Sounds. *options On · Off; default false.* |
+| Volume | decided | `D.app.cues.volume` | `ap:uicues` | The cues' level, under which each cue's own volume sits. *range 0-1; default 0.5.* |
+| The cues (list) | decided | `D.app.cues.cues` | `ap:uicues` | Every named moment, a sound and a haptic: Tap, Open, Found, Reward, Soft oops, Page turn and the others a card, a game, a screen or the mascot picks by its name; quiet by default, the phone's silent mode and the visitor's switches keep them quiet. *default null.* *Note: 13 named cues; none is empty at start.* |
+| › On | decided | `D.app.cues.cues[].on` | `ap:uicues` | Off: this moment stays quiet and still (no sound, no haptic). *options On · Off; default true.* *Note: Per cue item; on:true set on 7 cues, absent on the rest, and the engine treats only false as off.* |
+| › Volume | decided | `D.app.cues.cues[].vol` | `ap:uicues` | Its own level, under the app's Volume. *range 0-1; default 1.* |
+| › Haptic | decided | `D.app.cues.cues[].hap` | `ap:uicues` | Its vibration pattern (Soft · Medium · Strong above scales it). *options None · Selection tick · Light · Medium · Heavy · Success · Reward (success twice) · Warning · Double knock · Rumble; default "selection".* *Note: Per cue default differs (light, selection, success, medium...); 'selection' is the most common.* |
+| › Sound (pick) | decided | `D.app.cues.cues[].snd` | `ap:uicues` | One of the UI sounds below, or None. *default "none".* *Note: Options are the UI sounds registry, names never ids; per-cue defaults differ.* |
+| › Played by (read only) | decided |  | `ap:uicues` | Read only: the events that play it. *source CueRegistry.* |
+| › Try (button) | decided |  | `ap:uicues` | Plays the cue as the visitor gets it. |
+| UI sounds | decided | `D.app.sound.sounds[].vol` | `s4h` | Named sounds, look assets. *range 0-1; default 1.* *Note: Row's old data D.app.sound.sounds is the registry (13 sounds); its only editable key is each sound's own volume.* |
+| The audio mix | decided | `D.app.sound.underVoice` | `s4h` | The app-wide ducking rule: the voice ducks the music and the sound of the place. *options As usual · Quieter; default "quiet".* |
 
 #### 1.5 · Policy [R]
 
-*what plays at once, comfort on the wall, sound overlap, earbuds and the locked screen*
+*what plays at once, comfort on the wall, sound overlap, earbuds and the locked screen; performance*
 
 No lower owner on purpose: a wall may only be quieter, never louder (its quieter overrides are 3.1.1's).
 
-- **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
 - **Data:** `D.app.effectPolicy`, `D.app.offline`, `D.app.packs`
-- **Parts, in order:** `pol:fx` What plays at once · `pol:comfort` Comfort · `s1c` Sound · `pol:net` Without a network · `pol:packs` Packs and Wi-Fi
+- **Parts, in order:** `pol:fx` What plays at once · `pol:comfort` Comfort · `s1c` Sound · `pol:net` Without a network · `pol:packs` Packs and Wi-Fi · `pol:perf` Performance
 - **Unity:** EffectDirector, EffectGateRule
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Never owns:** a wall's budget and quieter overrides (→ 3.1.1, 3.1.5); the mix (→ 1.4); the packs (→ 5.5); a tour's look of the rest of the wall (→ 7.2 In the world)
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| What plays at once | decided | `D.app.effectPolicy` | `pol:fx` | Showcase moments at once, loops in view, the visitor gate (read only). |
-| Comfort | decided | `D.app.comfort` | `pol:comfort` | A tour on the wall: Dead zone, Grace before Away (1 s), Tilt for Lowered (45°), Longest phone-up (45 s), Lowering the phone (Rest view · Pause the tour). |
-| Sound | decided | `D.card.cardCfg` | `s1c` | Audio overlap (switch or queue), when earbuds disconnect, with the screen locked, the Android earbud check. |
+| **What plays at once** | decided |  | `pol:fx` | Showcase moments at once, loops in view, the visitor gate (read only). |
+| › Showcase moments at once | decided | `D.app.effectPolicy.showcase` | `pol:fx` | How many showcase moments play at the same time on a wall. *range 1-3; default 1.* |
+| › Loops in view | decided | `D.app.effectPolicy.loops` | `pol:fx` | At most this many Wall Life loops play at once. *range 1-6; default 3.* |
+| › During a tour: the rest of the wall | decided | `D.app.effectPolicy.tour` | `pol:fx` | Whether the wall outside the place told dims during a tour. *options Dimmed · As is; default "dim".* |
+| › Frame budget | decided | `D.app.effectPolicy.guard.budget_ms` | `pol:fx` | The longest a frame may take before loops step down. *range 16-50 ms; default 33.* |
+| › Over the budget for | decided | `D.app.effectPolicy.guard.over_s` | `pol:fx` | How long frames stay over budget before a loop steps down. *range 1-5 s; default 2.* |
+| › Back after | decided | `D.app.effectPolicy.guard.back_s` | `pol:fx` | How long frames stay under budget before every loop comes back. *range 5-20 s; default 10.* |
+| **Comfort** | decided |  | `pol:comfort` | A tour on the wall: Dead zone, Grace before Away (1 s), Tilt for Lowered (45°), Longest phone-up (45 s), Lowering the phone (Rest view · Pause the tour). |
+| › Dead zone | decided | `D.app.comfort.dead` | `pol:comfort` | The middle share of the screen inside which the tour balloon stays put. *range 40-80 %; default 60.* |
+| › Grace before Away | decided | `D.app.comfort.grace` | `pol:comfort` | How long the place may be off the screen before the balloon lets go. *range 0.5-3 s; default 1.* |
+| › Tilt for Lowered | decided | `D.app.comfort.tilt` | `pol:comfort` | How far under the horizon the phone tilts to count as lowered. *range 30-60 degrees; default 45.* |
+| › Longest phone-up | decided | `D.app.comfort.phoneUp` | `pol:comfort` | How long the phone is held up before a tip says it may come down. *range 20-90 s; default 45.* |
+| › Lowering the phone | decided | `D.app.comfort.lower` | `pol:comfort` | What lowering the phone does to a tour. *options Rest view · Pause the tour; default "rest".* |
+| **Sound** | decided | `D.app.audio` | `s1c` | What plays at once: another sound starting, earbuds disconnecting, the locked screen. Unity: AudioSwitchRule, AudioInterruptionRule. |
+| › When another sound starts | decided | `D.app.audio.overlap` | `s1c` | What the playing sound does when another one starts (an audio, a video): fade out and switch, lower the other, or queue the new one. *options Fade out and switch · Lower the other · Queue the new one; default "fade".* |
+| › When earbuds disconnect | decided | `D.app.audio.earbuds` | `s1c` | Pause (the phones' own convention) or keep playing on the speaker. *options Pause · Keep playing on the speaker; default "pause".* |
+| › With the screen locked | decided | `D.app.audio.lockScreen` | `s1c` | Pause, or keep playing so a walking visitor listens with the phone in a pocket. *options Pause · Keep playing; default "pause".* |
 | **Without a network** | decided | `D.app.offline` | `pol:net` | The notice (Tell the visitor: Banner, then a mark · A mark only) and A slow network waits (D.app.offline.notice, .slowWait), then one read-only row per feature's form. |
 | › Each feature without a network (read only) | decided |  |  | One row per form, from OfflineFormRegistry (each domain registers its own: the wall, the tours, You, Ask, a live voice, what is sent, links, the pack): its form on Mobile data, Slow and Offline, and the screens it shows on. |
-| Device tier, battery saver, the budget rules | Unity-only · M2 |  | `pol:fx` | Lower the phone, freeze the frame; measured on the phone (spike). |
 | The second reviewer | later · M14 |  | `pol:fx` | Off; On for institutions. |
-| The pack tier budgets and the Wi-Fi rule | decided | `D.app.packs` | `pol:packs` | Offer before the visit on Wi-Fi; Showcase streaming. |
+| The pack tier budgets and the Wi-Fi rule → library.packs | decided |  | `pol:packs` | Reference: the packs' tiers, budgets and the Wi-Fi rule are 5.5 Packs'. |
 | Social switches and moderation | later · M14 |  | `pol:fx` | For shared moments and visitor content (visitor content is never Media). |
+| **Performance** | decided | `D.app.effectPolicy.guard` | `pol:perf` | How the app keeps its frame rate: the phone's tier (one scale for media, packs and effects), the frame guard, battery saver, and when Bright light turns on. |
+| › The phone's tier (read only) | decided |  | `pol:perf` | Read only: the tier measured on the phone (one scale: media, packs, effects); the Lab's stand-in is the preview's device tier. *source DeviceTierRule.* *Note: Lab: LAB.deviceTier (a preview stand-in).* |
+| › Frame budget (ms) | decided | `D.app.effectPolicy.guard.budget_ms` | `pol:perf` | The longest a frame may take (33 ms: 30 frames a second); over it for the time below, the loops in view drop one form, the least important first. |
+| › Over the budget for (s) | decided | `D.app.effectPolicy.guard.over_s` | `pol:perf` | How long the frames stay over the budget before a loop steps down (2 s). |
+| › Back after (s) | decided | `D.app.effectPolicy.guard.back_s` | `pol:perf` | How long the frames stay under the budget before every loop comes back (10 s). |
+| › Battery saver | later · M2a |  | `pol:perf` | When the phone saves its battery, the loops in view step down as under the frame guard. *Note: No Lab behaviour: designed with M2a's device state (its key is born there).* |
+| › Bright light from | decided | `D.app.brightLight.threshold` | `pol:perf` | The camera's brightness (0-1) at which Bright light turns on (0.8 by default: a sunlit wall of pale tiles); the look Bright light gives is 1.2.1's. *range 0.5-1; default 0.8.* |
 
 #### 1.6 · On every wall [I]
 
@@ -724,7 +755,7 @@ No lower owner on purpose: a wall may only be quieter, never louder (its quieter
 
 With one wall, everything stays in the wall's Media; this node opens when a second wall arrives.
 
-- **Owner:** Services · **Status:** later · **Block:** M14 · **Shown:** later
+- **Scope:** App · **Owner:** Services · **Status:** later · **Block:** M14 · **Shown:** later
 - **Data:** `app.json`
 - **Parts, in order:** `ap:everywall` On every wall (new; later)
 - **Unity:** EffectUse at App scope
@@ -742,7 +773,7 @@ With one wall, everything stays in the wall's Media; this node opens when a seco
 
 One event schema (id, session, event, feature, audience, look, depth, language, variant, study, app). Nothing is measured before the visitor's Yes.
 
-- **Owner:** Feedback · **Status:** decided · **Block:** M2 · M13 · **Shown:** planned
+- **Scope:** App · **Owner:** Feedback · **Status:** decided · **Block:** M2 · M13 · **Shown:** planned
 - **Data:** `D.app.feedback`, `P.fb`
 - **Parts, in order:** `ap:feedback` Feedback
 - **Unity:** FeedbackSettings, FeedbackOutbox (Web3Forms; Unity Analytics; the study sheet by Apps Script), ConsentView, ExperimentRule, MetricsLogger
@@ -756,9 +787,9 @@ One event schema (id, session, event, feature, audience, look, depth, language, 
 | Ask for an opinion | decided | `D.app.feedback.ask` | `ap:feedback` | At a tour's or a route's end · At a route's end only · Never: five stars and a comment under What next?'s keepsakes, once a visit. |
 | Study mode | decided | `D.app.feedback.study` | `ap:feedback` | Off · On, with SUS and UEQ-S after the stars (their words the standard's, never edited). |
 | Compared (the experiments) | decided | `D.app.feedback.experiments` | `ap:feedback` | An accordion: How places show (Markers · Outlines), Depth (Quick · Normal), The style (Premium · Playful); each Off · On; one option a visitor, from the anonymous id, kept for the visit, logged on every event. It picks any declared scope field. |
-| Automatic metrics | decided | `D.app.feedback.metrics` | `ap:feedback` | On, after consent (the default) · Off (a wall with no analytics account). |
+| Automatic metrics | decided | `D.app.feedback.metrics` | `ap:feedback` | On, after consent (the default) · Off (a wall with no analytics account). *options On, after consent · Off; default true.* |
 | The event's fields (read only) **DEV** | decided |  | `ap:feedback` | Read only: the one schema. |
-| The consent's words (Aa) | decided | `D.words.tx` | `ap:feedback` | Aa. |
+| The consent's words (Aa) | decided | `D.words.tx` | `ap:feedback` | Aa. *cell language; default null.* |
 | The live log **LAB** | decided | `LAB` | `ap:feedback` | The outbox, Export JSON, the sheet's CSV. |
 
 #### 1.8 · Together [R]
@@ -767,7 +798,7 @@ One event schema (id, session, event, feature, audience, look, depth, language, 
 
 Several phones on one wall: one leads, the others follow or explore.
 
-- **Owner:** Several phones · **Status:** decided · **Block:** M8 · **Shown:** planned
+- **Scope:** App · **Owner:** Several phones · **Status:** decided · **Block:** M8 · **Shown:** planned
 - **Data:** `D.app.shared`
 - **Parts, in order:** `exp:sharedplay` Shared play (was on 6.0)
 - **Unity:** SharedSession (real networking), roles as a field on the messages
@@ -788,7 +819,7 @@ Several phones on one wall: one leads, the others follow or explore.
 
 The tour's end and what a visitor keeps.
 
-- **Owner:** The album and the end · **Status:** decided · **Block:** M11 · **Shown:** planned
+- **Scope:** App · **Owner:** The album and the end · **Status:** decided · **Block:** M11 · **Shown:** planned
 - **Unity:** Album/Runtime
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -796,7 +827,7 @@ The tour's end and what a visitor keeps.
 
 *the tour's end: its sections, its small actions, the keepsakes and the opinion*
 
-- **Owner:** The album and the end · **Status:** decided · **Block:** M11 · **Shown:** planned
+- **Scope:** App · **Owner:** The album and the end · **Status:** decided · **Block:** M11 · **Shown:** planned
 - **Parts, in order:** `ap:whatnext` What next? (Lab: `s7end`; The album and the end)
 - **Unity:** Album/Runtime (What next?, keepsakes, the album)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -804,19 +835,19 @@ The tour's end and what a visitor keeps.
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Sections (item list) | decided | `D.guide.teSec` | `ap:whatnext` | What next?'s sections, in order, On/Off: each section's options inside its item. *Item list: SectionRegistry, scope guide.* |
-| Suggested questions | decided | `D.guide.teSec.qs` | `ap:whatnext` | On · Off, its place in the panel. |
-| Ask right away | decided | `D.guide.teSec.ask` | `ap:whatnext` | On · Off, its place. |
-| Explore nearby | decided | `D.guide.teSec.near` | `ap:whatnext` | On · Off, its place. |
-| Go see it | decided | `D.guide.teSec.city` | `ap:whatnext` | On · Off, its place: the place's spot today, Directions, See it in Street View (a link). |
+| › Suggested questions | decided | `D.guide.teSec.qs` | `ap:whatnext` | On · Off, its place in the panel. |
+| › Ask right away | decided | `D.guide.teSec.ask` | `ap:whatnext` | On · Off, its place. |
+| › Explore nearby | decided | `D.guide.teSec.near` | `ap:whatnext` | On · Off, its place. |
+| › Go see it | decided | `D.guide.teSec.city` | `ap:whatnext` | On · Off, its place: the place's spot today, Directions, See it in Street View (a link). |
 | Small actions (item list) | later · M11 | `D.guide.teSec.act` | `ap:whatnext` | On · Off, its place. *Item list: ActionRegistry, scope guide.* *Note: Designed in L11.* |
-| The keepsakes → 1.9.2 | decided |  | `ap:whatnext` | Reference to Capture and share. |
-| The opinion → 1.7 | decided |  | `ap:whatnext` | Reference to 1.7 › Ask for an opinion (five stars and a comment under the keepsakes). |
+| The keepsakes → app.after-the-visit.capture-and-share | decided |  | `ap:whatnext` | Reference to Capture and share. |
+| The opinion → app.feedback | decided |  | `ap:whatnext` | Reference to 1.7 › Ask for an opinion (five stars and a comment under the keepsakes). |
 
 ##### 1.9.2 · Capture and share [D]
 
 *the keepsakes: the postcard, the selfie, the visit card, the story and the clip*
 
-- **Owner:** The album and the end · **Status:** decided · **Block:** M11 · **Shown:** planned
+- **Scope:** App · **Owner:** The album and the end · **Status:** decided · **Block:** M11 · **Shown:** planned
 - **Parts, in order:** `ap:capture` Capture and share (The album and the end) · `ap:capstory` The postcard as a story (The album and the end) · `ap:clip` A short clip (The album and the end)
 - **Unity:** Album/Runtime (What next?, keepsakes, the album)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -825,7 +856,7 @@ The tour's end and what a visitor keeps.
 |---|---|---|---|---|
 | Capture and share | decided | `D.app.capture.on` | `ap:capture` | On · Off. |
 | Where it is offered | decided | `D.app.capture` | `ap:capture` | At the route's end · Only in What next?. |
-| The postcard · The selfie composite | decided | `D.app.capture` | `ap:capture` | Each On · Off. |
+| The postcard · The selfie composite | decided | `D.app.capture` | `ap:capture` | Each On · Off. *until app.after-the-visit.capture-and-share.buttons.* |
 | The frame | decided | `D.app.capture` | `ap:capture` | A clean tile frame · the sticker frame (a design cell: Style · Mode). |
 | Fun's stickers and find count | decided | `D.app.capture` | `ap:capture` | On · Off. |
 | The credit line (read only) | decided |  | `ap:capture` | Read only, fixed; its words in Aa. |
@@ -840,7 +871,7 @@ The tour's end and what a visitor keeps.
 
 *stickers, sets, stamps and medals*
 
-- **Owner:** The album and the end · **Status:** decided · **Block:** M11 · **Shown:** planned
+- **Scope:** App · **Owner:** The album and the end · **Status:** decided · **Block:** M11 · **Shown:** planned
 - **Parts, in order:** `ap:album` Album (The album and the end)
 - **Unity:** Album/Runtime (What next?, keepsakes, the album)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -851,15 +882,15 @@ The tour's end and what a visitor keeps.
 | Sticker when a place is found | decided | `D.app.album` | `ap:album` | Fun only; Expert has no stickers. |
 | Sets (read only) | decided |  | `ap:album` | Passive, from the wall's sections (3.2): a set's places and finds; a set complete offers Hear the set's story. |
 | Stamps · Route stamps (read only) | decided |  | `ap:album` | Passive: a place's stamp, one automatic stamp per route. |
-| Medals → 6.2 | decided |  | `ap:album` | Reference to 6.2 › Medals. |
+| Medals → exp.games | decided |  | `ap:album` | Reference to 6.2 › Medals. |
 
 ### Tab 2 · Marker Config
 
 **Block:** M3 · **Shown:** built (part)
 
-> How every marker on this wall looks and behaves. A POI only picks from here; the wall itself (tracking, media, theme) is in Places › The wall.
+> How markers look and behave: the looks every wall shares (On tap, App) and this wall's taxonomies and picks (Wall). A POI only picks from here; the wall itself (tracking, media, theme) is in Places › The wall.
 
-It also holds how a visitor finds the markers: search, filters and the minimap (2.6). Unity's existing Global Scene sections become these nodes' rows, never drawn beside them.
+A mixed tab: 2.7 On tap is the app's, the rest this wall's. Unity's existing Global Scene sections become these nodes' rows, never drawn beside them.
 
 #### 2.1 · Categories [D]
 
@@ -867,7 +898,7 @@ It also holds how a visitor finds the markers: search, filters and the minimap (
 
 Categories are what a place is; the interests are 8.2's (kind Interest).
 
-- **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built
 - **Data:** `D.wall.cats`, `category_styles`
 - **Parts, in order:** `cat:table` The categories (Lab: `cat:table`, `g:1`)
 - **Unity:** Marker › Category Symbols (MarkerDesign.cs), DefaultCategoryStyles
@@ -886,7 +917,7 @@ Categories are what a place is; the interests are 8.2's (kind Interest).
 
 Each level's picks override the wall's defaults (2.4); a POI's override the level's. Which places show at each depth is 1.1 › Depth › Places.
 
-- **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built
 - **Data:** `D.wall.levels`, `hierarchy_levels`
 - **Parts, in order:** `g:6` Hierarchy Levels (Unity-only) · `lv:looks` The wall's levels
 - **Unity:** Hierarchy Levels (GlobalScene.cs); its Aa button → Label style
@@ -894,8 +925,8 @@ Each level's picks override the wall's defaults (2.4); a POI's override the leve
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Unity's Hierarchy Levels section | Unity-only · M3 | `hierarchy_levels` | `g:6` | Layers, picks and each level's own declared values: size, show label, label style, marker effect picks, spin ring, reveal delay and duration, facing, keywords. |
-| Each level (list) | decided | `D.wall.levels` | `lv:looks` | Its Name (every language), Priority (Hub 1, Landmark 2, Detail 3), its layers and picks (point, region, model); its On tap: a recipe of 1.3.5 (the app's by default; the Detail level ships Minimal); a passive Used for line. |
+| Unity's Hierarchy Levels section | Unity-only · M3 | `hierarchy_levels` | `g:6` | Layers, picks and each level's own declared values: size, show label, label style, marker effect picks, spin ring, reveal delay and duration, facing, keywords. *Note: Becomes these rows, never drawn beside them (the field map: its block's kit).* |
+| Each level (list) | decided | `D.wall.levels` | `lv:looks` | Its Name (every language), Priority (Hub 1, Landmark 2, Detail 3), its layers and picks (point, region, model); its On tap: a recipe of 2.7 (the app's by default; the Detail level ships Minimal); a passive Used for line. |
 | + Add a level · Remove (button) | decided | `D.wall.levels` | `lv:looks` | A new level goes last with the next Priority; a removed level's places fall back to the last level; one Undo step each. |
 
 #### 2.3 · Labels and tags [D]
@@ -904,7 +935,7 @@ Each level's picks override the wall's defaults (2.4); a POI's override the leve
 
 Who picks a label look: a point look names one, a level's Label style overrides it, a POI's pick overrides the level's.
 
-- **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part)
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part)
 - **Data:** `label_*`, `D.wall.labelNumbers`
 - **Parts, in order:** `g:0` Labels, Text & Fonts (Unity-only) · `tag:playing` Playing · `lb:numbers` Numbers on the places
 - **Unity:** LabelsAndFonts.cs; tag looks new
@@ -912,8 +943,8 @@ Who picks a label look: a point look names one, a level's Label style overrides 
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| The marker label looks | Unity-only · M3 | `label_*` | `g:0` | Shown (always, on tap, off), chip or halo, gap, size, face (a pick from 1.2's Fonts), position. |
-| Playing | decided | `D.app.tagPlaying` | `tag:playing` | Each tag kind the tour on the wall plays a place in (its picture or words only). |
+| The marker label looks | Unity-only · M3 | `label_*` | `g:0` | Shown (always, on tap, off), chip or halo, gap, size, face (a pick from 1.2's Fonts), position. *Note: Becomes these rows, never drawn beside them (the field map: its block's kit).* |
+| Playing | decided | `D.app.tagPlaying.*.pic` | `tag:playing` | Each tag kind the tour on the wall plays a place in (its picture or words only). *effect: unproven in the Lab.* |
 | Numbers on the places | decided | `D.wall.labelNumbers` | `lb:numbers` | Off · On: each place's name on the wall starts with its number, the same as Today's city's pins. |
 
 #### 2.4 · Markers [D]
@@ -922,23 +953,24 @@ Who picks a label look: a point look names one, a level's Label style overrides 
 
 The wall's default picks are design cells (Style · Mode).
 
-- **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part)
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part)
 - **Data:** `D.effects.looks`, `D.effects.picks`, `D.wall.conditions`, `effect_defaults`, `badge_categories`, `outline_levels`
-- **Parts, in order:** `mk:looks` Marker looks (Lab: `mk:looks`, `g:5`) · `cond:table` Condition (Lab: `cond:table`, `g:3`, `g:4`) · `mk:time` Through time (Time)
+- **Parts, in order:** `mk:looks` Marker looks (Lab: `mk:looks`, `g:5`) · `cond:table` Condition (Lab: `cond:table`, `g:3`, `g:4`) · `mk:time` Through time (Time) · `mk:rank` Markers by the visit's interest
 - **Unity:** MarkerDesign.cs, Effects.cs; SpriteKeyLibrary (IconLibrary.asset); MarkerSymbolTexturePostprocessor.cs
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Note (for the developer):** Unity's Badge and Outline sections become the Condition scale's rows; its Marker effects section becomes the marker effect looks (P14).
-- **Never owns:** a POI's pick (→ 3.3.3); a level's pick (→ 2.2); label looks (→ 2.3); what appears around a tapped marker (→ 1.3 On tap); media looks on the wall (→ 5.2)
+- **Never owns:** a POI's pick (→ 3.3.3); a level's pick (→ 2.2); label looks (→ 2.3); what appears around a tapped marker (→ 2.7 On tap); media looks on the wall (→ 5.2)
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Marker looks (list) | decided | `D.effects.looks` | `mk:looks` | Point, region and marker effect looks (pulse, ripples, halo, beacon), intro, idle, how the marker reacts to a tap; each named, based on a framework look, Used by N. A point look's label style: Content plate (the default: the story's own words on the wall, a dense paper plate with the display face and the motif's top; Playful's Fredoka on a drawn plate), Glass chip or Words with a halo. *Note: The Lab's look "Classic" is named Pin (P16).* |
-| The wall's default picks | decided | `D.effects.picks` | `mk:looks` | Point, region and marker effect: design cells (Style · Mode). On tap's default is 1.3.5 › Recipe (one cascade: the app's, a level's, a place's). |
+| The wall's default picks | decided | `D.effects.picks` | `mk:looks` | Point, region and marker effect: design cells (Style · Mode). On tap's default is 2.7 › Recipe (one cascade: the app's, a level's, a place's). |
 | Condition (list) | decided | `D.wall.conditions` | `cond:table` | The one scale: each step's words, order, outline (level and line style), badge symbol and colour; read by the marker's ring and badge, the card's Status and Compare Points, and Today's city's pins and legend. |
-| Through time | decided | `D.wall.timeMarkers` | `mk:time` | One mode per wall: Before it was built (Hide · Ghost · Always shown); Once it is gone (Hollow · Faded); Its year by the name (Short "–1755" · Full "until 1755" · On focus). |
+| Through time | decided | `D.wall.timeMarkers` | `mk:time` | One mode per wall: Before it was built (Hide · Ghost · Always shown); Once it is gone (Hollow · Faded); Its year by the name (Short "–year" · Full "until 1755" · On focus). *Note: This wall's example: until 1755.* |
 | A region look's media fill | later · M3 |  | `mk:looks` | Fit, opacity, plays. *Note: Designed in L3.* |
-| The wall's default label pick | decided |  | `mk:looks` | Beside the marker picks; the tag on tap is 1.3.5's Recipe. |
+| The wall's default label pick | decided | `markers.json › default_label_look` | `mk:looks` | Beside the marker picks; the tag on tap is 2.7's Recipe. *effect: unproven in the Lab.* *Note: No Lab key (the Lab never drew it): the Unity field its block names.* |
 | Symbols | Unity-only · M3 |  | `mk:looks` | The wall's symbol set and the outline ring sprites (MarkerAssets/), a one-POI symbol (Used by 1), the framework's symbols read only. |
+| Markers by the visit's interest | decided | `D.wall.topicRank` | `mk:rank` | On · Off: while an interest route plays or a search filter is on, its places' markers grow (1.3x) and the rest shrink (0.8x). *Note: The Lab's label says "topic" (P6).* |
 
 #### 2.5 · Orientation · LOD · Zoom · Displacement [D]
 
@@ -946,7 +978,7 @@ The wall's default picks are design cells (Style · Mode).
 
 Unity's existing sections, kept as they are (the Lab draws them locked).
 
-- **Owner:** The wall · **Status:** Unity-only · **Block:** M3 · **Shown:** built
+- **Scope:** Wall · **Owner:** The wall · **Status:** Unity-only · **Block:** M3 · **Shown:** built
 - **Data:** `orientation_settings`, `lod_settings`, `zoom_settings`, `displacement_settings`
 - **Parts, in order:** `g:2` Orientation (Unity-only) · `g:7` LOD (Unity-only) · `g:8` Zoom (Unity-only) · `g:9` Displacement (Unity-only)
 - **Unity:** Orientation.cs, LodZoom.cs, Displacement.cs
@@ -957,34 +989,43 @@ Unity's existing sections, kept as they are (the Lab draws them locked).
 | Orientation | Unity-only · M3 | `orientation_settings` | `g:2` | How markers, labels and badges face the camera. |
 | LOD | Unity-only · M3 | `lod_settings` | `g:7` | How much detail shows with the distance. |
 | Zoom | Unity-only · M3 | `zoom_settings` | `g:8` | Range and gestures; the markers follow the zoom. |
-| Displacement | Unity-only · M3 | `displacement_settings` | `g:9` | How labels make room for each other: algorithm, who gives way, overlap, max move, leader lines. |
+| Displacement | Unity-only · M3 | `D.wall.displacement` | `g:9` | How labels make room for each other: algorithm, who gives way, overlap, max move, leader lines. |
 
-#### 2.6 · Select, Filter & Search [D]
+#### 2.7 · On tap [D]
 
-*selection, search, filters, results, minimap, voice, keyword fields*
+*what a tap on a place shows: its looks, its buttons, where it stands*
 
-Its finding parts write the app's main screen (D.app.main): they are drawn here because they find this wall's markers. Today's city is a screen of its own (1.3).
+What a tap on a place shows: its looks [D], the app's default, and the Immersive card's float composed from parts (a Recipe per Style, each part overridable).
 
-- **Owner:** Search and filters · **Status:** decided · **Block:** M10 · **Shown:** built (part)
-- **Data:** `D.app.main`, `select_filter_search`, `search_fields`, `D.wall.topicRank`
-- **Parts, in order:** `g:10` Select, Filter & Search (Unity-only) · `g:10s` Search box · `g:10f` Filters button · `g:10m` Wall mini-map · `mk:rank` Markers by the visit's interest
-- **Unity:** SearchFilter.cs; TileStories.Find (WallLoupe, LoupePlan, FacetFilterRule)
+- **Scope:** App · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
+- **Data:** `D.app.onTap`, `D.app.onTap.compose`, `D.app.onTap.recipe`
+- **Parts, in order:** `tap:looks` On tap
+- **Unity:** Runtime/UI/Screen (UI Toolkit screens)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
-- **Note (for the developer):** P24, P20.
-- **Never owns:** the main screen's other parts (→ 1.3 Main AR); synonym groups (→ 8.2); a POI's keywords (→ 3.3.1); the answers to questions (→ 7.5); Today's city (→ 1.3)
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Unity's Select, Filter & Search section | Unity-only · M10 | `select_filter_search` | `g:10` | Selection, matching, typo tolerance, facets and dimming, results and views, keyword fields; Synonym Groups → 8.2. |
-| Search box | decided | `D.app.main` | `g:10s` | Search (at the top · off), Near …; Suggestions (On · Off); What it finds (Places · Places and sections · Everything, the default: a running game hides its answers and offers its hint row); Recent searches (On · Off); Filters (Categories and sections · Categories · Sections · Off); The map (On · Off); Voice (Fills the field, the default · Opens Ask · Off); its words (Aa). |
-| The search box's declarations (read only) | decided |  | `g:10s` | Passive: at most 5 results (4 at text L), Ask last, one typo from 5 letters, near you first; the strip and the loupe (160 pt, 200 at text L); every place can be found and tapped in the loupe. |
-| Filters button | decided | `D.app.main` | `g:10f` | Filter button (it opens the search on its chips); the facets: categories, sections, interests, the 1755 fate. |
-| Era filter | later · M10 |  | `g:10f` | Expert: filter by era (proposed, data only). *Note: Designed in L10.* |
-| Wall mini-map | decided | `D.app.main.minimap` | `g:10m` | When and where; Places on the map. |
-| Minimap: size, projection, bounds | later · M10 |  | `g:10m` | The mini-map's geometry. *Note: Designed in L10.* |
-| Today's city → 1.3.6 | decided |  | `g:10m` | Reference to 1.3 › Today's city (its switch lives there). |
-| Voice indicator | later · M10 |  | `g:10s` | The listening indicator. *Note: Designed in L10.* |
-| Markers by the visit's interest | decided | `D.wall.topicRank` | `mk:rank` | On · Off: while an interest route plays or a search filter is on, its places' markers grow (1.3x) and the rest shrink (0.8x). *Note: The Lab's label says "topic" (P6).* |
+| Recipe | decided | `D.app.onTap.recipe` | `tap:looks` | The first row: one pick sets every part of the panel a tap opens: Plaque · Balloon bunch · Bubble · Fan-out (Floating panels) · Panel + ring (Radial) · Constellation · Signpost · Pinned note · Lectern · Minimal · Sheet with tiles · Card only. A design cell per Style x Mode: Premium's Plaque, Playful's Balloon bunch (both modes). A level or a place may pick its own (2.2, 3.3.3). W's six On-tap looks merged in: Minimal, Sheet with tiles and Card only are recipes (Body gains Sheet and Card only), Radial is Panel + ring, Floating panels is Fan-out, the Immersive card is the composer itself. |
+| Its categories → global.categories | decided |  |  | Reference: the panel's symbol and category name are 2.1 Categories'. |
+| **Compose** | decided | `D.app.onTap.compose` | `tap:looks` | One row per part, each its own registry (an option's Unity path in its (i)); "From the recipe" first; an overridden part shows a dot and Back to the recipe. Design cells (Style · Mode). |
+| Compose › Layers | decided | `D.app.onTap.compose.layers` | `tap:looks` | Single · Fan-out · Constellation (600 pt wide only: a phone falls back to Single and says so). |
+| Compose › Body | decided | `D.app.onTap.compose.body` | `tap:looks` | Plaque (shadow box) · Bubble · Card · Lectern · Balloon · Signpost · Pinned note · None (buttons only) · Sheet with tiles · Card only (W's, merged). |
+| Compose › Picture | decided | `D.app.onTap.compose.picture` | `tap:looks` | Arch window (recessed) · Bleed with scrim · Round portrait · Top strip · None. |
+| Compose › Buttons place | decided | `D.app.onTap.compose.place` | `tap:looks` | In the body (one row) · Arc round the marker · Floating beside the body · On strings (balloons). |
+| Compose › Button look | decided | `D.app.onTap.compose.look` | `tap:looks` | Pill + glass discs · Role discs with lips · Mini balloons · Chips. |
+| Compose › Line | decided | `D.app.onTap.compose.line` | `tap:looks` | Straight · String · Spring · Rod (brass) · Post (wood) · Pencil · None. |
+| Compose › Line route | decided | `D.app.onTap.compose.route` | `tap:looks` | Around the model · Direct (x-ray, dashed behind it). |
+| Compose › Marker with a model or region | decided | `D.app.onTap.compose.marker` | `tap:looks` | Show · Small dot · Hide (the wall's; a place may pick its own, 3.3.3). |
+| Compose › Sub-buttons open | decided | `D.app.onTap.compose.sub` | `tap:looks` | Inline swap · Arc fan · Ring turn · Float up. |
+| Compose › Facing | decided | `D.app.onTap.compose.facing` | `tap:looks` | Wall (sticky, hinge past 30 deg) · Phone. |
+| Compose › Entrance | decided | `D.app.onTap.compose.entrance` | `tap:looks` | Grow from the line's end · Inflate · Pop · Swing · Slap · Fly from the marker. |
+| Compose › Idle motion | decided | `D.app.onTap.compose.idle` | `tap:looks` | None · Bob · Sway (one of the 3 loops in view; Calm half, Reduce Motion still). |
+| Hinge · line widths (read only) | decided |  | `tap:looks` | Read only, from the code: the hinge at 30 deg; the line 3 pt with a 2 pt halo, the ring 24 pt, the joint 9 pt. *source OnTapFacingRule, OnTapLine.* |
+| Line at most | decided | `D.app.onTap.line_cm` | `tap:looks` | How far from its place the tag may stand, in cm on the real wall (60 by default): the side with the most free wall; none near, it docks. |
+| Buttons (item list) | decided | `D.app.onTap.buttons` | `tap:looks` | The row a tap on a place shows, left to right: each button's action, icon and words; at most 4 shown, never wrapping. *Item list: ActionRegistry, scope place, at most 5.* |
+| Media (item list) | decided | `D.app.onTap.media` | `tap:looks` | What the row's media slot offers: one medium shows its own button; several, a small chooser. *Item list: ActionRegistry, scope place, at most 5.* |
+| From the search (item list) | decided | `D.app.onTap.found` | `tap:looks` | The summary card's row when a place picked in the search is off the screen. *Item list: ActionRegistry, scope place, at most 5.* |
+| Coming soon on the wall | decided | `D.words.tx.tap_soon` | `tap:looks` | Its badge and its line. |
 
 ### Tab 3 · Places
 
@@ -1000,7 +1041,7 @@ Open a POI to edit it: it becomes the POI the phone shows. Move earlier / Move l
 
 The wall's item opens on its sections 3.1.1-3.1.6, collapsed.
 
-- **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned · **A list:** The wall (wall, walls)
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned · **A list:** The wall (wall, walls)
 - **Data:** `D.wall`
 - **Unity:** WallConfigData, ImmersalWallTracker
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -1012,7 +1053,7 @@ The wall's item opens on its sections 3.1.1-3.1.6, collapsed.
 
 The wall's own theme: the app's default, or this wall's own pick, one cell at a time.
 
-- **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
 - **Data:** `D.wall`, `D.wall.theme`
 - **Parts, in order:** `s1m` Media · `wall:theme` Theme
 - **Unity:** WallConfigData (wall_name, immersal_map_id have no Editor row today)
@@ -1021,10 +1062,11 @@ The wall's own theme: the app's default, or this wall's own pick, one cell at a 
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
+| Languages → words.languages | decided |  |  | Reference: the wall's languages and the one it opens in (8.1 Languages, their home). A new wall picks them first: every text has a box per language. |
 | Name and config | decided | `D.wall` | `s1m` | The wall's name (every language) and its config file. |
 | Media | decided | `D.wall` | `s1m` | Where the wall's media files live (`media/_wall/`, the wall's own stock). |
 | Theme | decided | `D.wall.theme` | `wall:theme` | This wall uses the app's default, or its own pick of each closed choice (style, mode, accent, roundness, Block cards, density, Control edges, Shadows, glass, motion level): the wall's cells; a cell the wall has not set follows the app. |
-| Quiet hours (quieter than 1.5) | decided |  | `s1m` | Quiet hours: a wall may only be quieter than 1.5. |
+| Quiet hours | decided | `wall.json › quiet_hours` | `s1m` | Quiet hours: a wall may only be quieter than 1.5. *effect: unproven in the Lab.* *Note: No Lab key (the Lab never drew it): the Unity field its block names.* |
 | Rights and permissions | later · M14 |  | `s1m` | Artwork licence, scanning permission. |
 | Sources | later · M14 |  | `s1m` | The wall's general bibliography (each record's sources are its own). |
 | Start from a kit | later · M14 |  | `s1m` | Applies a Wall Kit (5.4); Compare with the kit. |
@@ -1035,7 +1077,7 @@ The wall's own theme: the app's default, or this wall's own pick, one cell at a 
 
 The georeference is one record per wall, derived when the Immersal map is geo-aligned. A new fit re-bakes the map layers in one Undo step.
 
-- **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
 - **Data:** `D.wall.plane`
 - **Parts, in order:** `wall:scale` The wall's scale
 - **Unity:** WallGeoreference, GeoWarp, GeoMapPicker, GeoSnap, WikidataProposer, PointProposer
@@ -1044,7 +1086,7 @@ The georeference is one record per wall, derived when the Immersal map is geo-al
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| The wall's scale | decided | `D.wall.plane` | `wall:scale` | Not verified · Verified, and its length in metres (passive); the routes' walks and the pointer's distance read it. |
+| The wall's scale | decided | `D.wall.plane, D.wall.scaleOk` | `wall:scale` | Not verified · Verified, and its length in metres (passive); the routes' walks and the pointer's distance read it. *Publish 9.1 (warn).* *Note: Split in L3: one key per row.* |
 | The Immersal map, reference photo, QR code, fine-lock photos | Unity-only · M3 | `immersal_map_id` | `wall:scale` | Per panel, with light and review date; never shown to visitors. |
 | The measured alignment error and field-test results | Unity-only · M3 |  | `wall:scale` | Read only, from the tracking spike. |
 
@@ -1054,7 +1096,7 @@ The georeference is one record per wall, derived when the Immersal map is geo-al
 
 The safe standing spots are defined here; a section (3.2) and a show (6.3) refer to them. The guide says where to stand as a lead-in before the tour's first words (the pill is its caption).
 
-- **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
 - **Data:** `D.wall.spots`, `D.wall.tooCloseM`, `D.wall.showSpot`, `D.wall.leashM`, `D.wall.standM`
 - **Parts, in order:** `wall:spots` Safe standing spots · `wall:leash` The leash
 - **Unity:** StandingSpot on the floor plan (from the tracking spike), StandingSpotRule, StandHereHint, StepBackHint
@@ -1064,9 +1106,9 @@ The safe standing spots are defined here; a section (3.2) and a show (6.3) refer
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Safe standing spots | decided | `D.wall.spots` | `wall:spots` | The floor plan from above (the wall, its places, each spot's reach as a wedge, Too close as a band); Every place reached (passive); each spot in place: Its name, Along the wall, From the wall, Its reach (from, to); + Add a spot (the widest stretch no spot reaches) and Remove, one Undo step each. |
+| Safe standing spots | decided | `D.wall.spots` | `wall:spots` | The floor plan from above (the wall, its places, each spot's reach as a wedge, Too close as a band); Every place reached (passive); each spot in place: Its name, Along the wall, From the wall, Its reach (from, to); + Add a spot (the widest stretch no spot reaches) and Remove, one Undo step each. *Publish 9.1 (warn).* |
 | Too close | decided | `D.wall.tooCloseM` | `wall:spots` | 1 m: nearer, the pill says A step back until the visitor is 0.2 m past it (never during the show's good spot). |
-| Standing spot | decided | `D.wall.standM` | `wall:leash` | The tour's standing distance. |
+| Standing spot | decided | `D.wall.standM` | `wall:leash` | The tour's standing distance. *until places.the-wall.standing.safe-standing-spots.* *Note: Becomes a spot's default reach (L3, then M3's wall 2 -> 3).* |
 | A spot to watch the show | decided | `D.wall.showSpot` | `wall:leash` | Along the wall and from the wall: while the finale is a show, a tour ends there and the good-spot guide starts from it. |
 | The leash | decided | `D.wall.leashM` | `wall:leash` | How far the tour balloon follows the phone, shown as "1.2 m ≈ 25°". |
 
@@ -1076,7 +1118,7 @@ The safe standing spots are defined here; a section (3.2) and a show (6.3) refer
 
 One clock per wall, written only through one setter; every surface reads it. The time control offers the stops.
 
-- **Owner:** Time · **Status:** decided · **Block:** M4 · **Shown:** built (part)
+- **Scope:** Wall · **Owner:** Time · **Status:** decided · **Block:** M4 · **Shown:** built (part)
 - **Data:** `D.wall.time`, `D.wall.dateSounds`, `D.wall.daySounds`
 - **Parts, in order:** `wall:time` The wall's time
 - **Unity:** WallTimeDefinition, TimeAxisDefinition, TimeStop, TimeState, DayAxis, DayLook, TimeLoupe, SectionAudio
@@ -1089,14 +1131,14 @@ One clock per wall, written only through one setter; every surface reads it. The
 | The stops | decided | `D.wall.time.axes` | `wall:time` | An accordion: Date, It is, Name, Fun's words, Importance; ▶ moves the wall's time; a Years stop's Fun's picture. |
 | Highlights | decided | `D.wall.time.axes` | `wall:time` | Each: name, Fun's words, span, its zoom (from, to, Hours · Days), its stops (each its hour, "its picture", its life); ▶ opens its zoom ruler; + Add a highlight. Its telling is 6.3's journey. |
 | The day | decided | `D.wall.time.axes` | `wall:time` | Opens and Closes (whole hours), Offer it at the real hour (Offer · Off), each stop's Its look (As painted · Dawn · Dusk · Night) and Its bell (every language, optional). |
-| The year's sounds | decided | `D.wall.dateSounds` | `wall:time` | Per marked date (13 June, Christmas): its sound (None · a sound record) and its volume; ▶ the phone on that date. |
-| The day's beds | decided | `D.wall.daySounds` | `wall:time` | Per Day stop with a bed (Dawn: dawn birds; Night: the night watchman): its sound and its volume; the watchman's now-and-then is a fixed rule. |
+| The year's sounds | decided | `D.wall.dateSounds` | `wall:time` | Per marked date (a feast day, Christmas): its sound (None · a sound record) and its volume; ▶ the phone on that date. *Note: This wall's example: 13 June.* |
+| The day's beds | decided | `D.wall.daySounds` | `wall:time` | Per Day stop with a bed (Dawn: dawn birds; Night: a night figure): its sound and its volume; a figure's now-and-then is a fixed rule. *Note: This wall's example: the night watchman.* |
 | Rules | decided | `D.wall.time.rules` | `wall:time` | Home after a pause (Never · 10 min · 30 min, the default · 1 hour); One control on screen (passive: the time control and Today's city never open together). |
 | The time loupe | decided | `D.wall.time.loupe` | `wall:time` | On · Off, Opens on (a stop), Look (Clear glass · Magnifier), At Calm (Off by default), What changed (passive). |
 | Games through time (read only) | decided |  | `wall:time` | Passive: Guess the year and Which came first? and who they are shown to (Edit in 6.2 ›), Ask through time (Ask's set_time), the postcard's stamp. |
 | The day › Date offers | later · M4 | `D.wall.time` | `wall:time` | The dates a wall offers (a feast, an anniversary) and what each one changes. *Note: Replaces TIME_OFFERS; kit _6.6 names date_offers; the Lab key is set in L4.* |
 | Quick acts (item list) | later · M4 | `D.wall.time` | `wall:time` | The wall's quick acts, in order: each from the wall's acts. *Item list: the wall's acts, scope place.* *Note: Replaces ACT_RULES.quick_acts; designed in L4.* |
-| Sun → 3.1.7 | later · M4 |  | `wall:time` | The sun reads the site (3.1.7 › The site). *Note: Replaces SUN_RULES; D.wall.geo.site.* |
+| Sun → places.the-wall.georeference | later · M4 |  | `wall:time` | The sun reads the site (3.1.7 › The site). *Note: Replaces SUN_RULES; D.wall.geo.site.* |
 
 ##### 3.1.5 · On the wall [I]
 
@@ -1104,7 +1146,7 @@ One clock per wall, written only through one setter; every surface reads it. The
 
 Every use is edited on its target. The budget counts the wall's uses (25, approved for the demo wall; a scene counted alone; the map uses as one group).
 
-- **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
 - **Data:** `D.wall.onWall`, `D.wall.budget`, `D.wall.captions`, `D.wall.underRiver`
 - **Parts, in order:** `wall:onwall` On the wall · `wall:captions` Caption anchors · `wall:underriver` Under the river (Fun) · `wall:all` Everything on this wall
 - **Unity:** EffectUse; WallMoment (Timeline) for a scene's acts
@@ -1114,12 +1156,12 @@ Every use is edited on its target. The budget counts the wall's uses (25, approv
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Its Media here (list) | decided | `D.wall.onWall` | `wall:onwall` | Each use: its look, intensity, placement, cue (Time and date: When, At a zoom's moment), links, Points at the content. |
-| A scene | decided | `D.wall.onWall` | `wall:onwall` | Told at, Scope (Wall · Region), Length per depth, Sensitive notice, Minimum age, Haptics under Reduce Motion, The offer, The quiet line, The rebuilding line, Mood (read only), Its record, each Part with its forms; For this visit (read only); six Sound rows; The fall plays · Plays now; The cracks play · Cracks now. |
+| A scene | decided | `D.wall.scenes` | `wall:onwall` | Told at, Scope (Wall · Region), Length per depth, Sensitive notice, Minimum age, Haptics under Reduce Motion, The offer, The quiet line, The rebuilding line, Mood (read only), Its record, each Part with its forms; For this visit (read only); six Sound rows; The fall plays · Plays now; The cracks play · Cracks now. *Note: Split in L6: one key per row.* |
 | The scene's acts | decided | `D.wall.onWall` | `wall:onwall` | Each act: its length per depth, its line (Fun · Expert), Calm's still, its media record (Edit ›); Act 3 · the new grid (On · Off); Act 4 · Today shows (photo · today's city · both); then The time slider (its four stops). |
-| The map uses | decided | `D.wall.onWall` | `wall:onwall` | Today's streets, Today's shore, Where they stand today, the Baixa from the painter's eye, Tinoco's plan of 1650 draped (cue Button; Expert only): counted as one group in the budget. Their look picks are design cells: Playful picks the chalk looks (5.2). |
+| The map uses | decided | `D.wall.onWall` | `wall:onwall` | Today's streets, Today's shore, Where they stand today, the Baixa from the painter's eye, an old plan draped (cue Button; Expert only): counted as one group in the budget. Their look picks are design cells: Playful picks the chalk looks (5.2). *Note: This wall's example: Tinoco's plan of 1650.* |
 | Caption anchors | decided | `D.wall.captions` | `wall:captions` | An accordion: each printed caption's place and spot (the Lab's two are stand-ins). |
-| Under the river (Fun) | decided | `D.wall.underRiver` | `wall:underriver` | On · Off: pointing the phone down past the river line opens the water. |
-| Budget | decided | `D.wall.budget` | `wall:onwall` | The value and its meter. |
+| Below the picture's edge (Fun) | decided | `D.wall.underRiver` | `wall:underriver` | On · Off: pointing the phone down past the river line opens the water. *Note: This wall's example: Under the river.* |
+| Budget | decided | `D.wall.budget` | `wall:onwall` | The value and its meter. *Publish 9.5 (warn).* |
 | Everything on this wall [V] | decided |  | `wall:all` | A view: every use, its cost against the budget. |
 
 ##### 3.1.6 · Questions [I]
@@ -1128,7 +1170,7 @@ Every use is edited on its target. The budget counts the wall's uses (25, approv
 
 Read by the quiz rally, Guess the year and Knowledge Check blocks. One question record with its Kind (one WallQuestion), the place's own questions included (3.3.7).
 
-- **Owner:** Play · **Status:** decided · **Block:** M7 · **Shown:** planned
+- **Scope:** Wall · **Owner:** Play · **Status:** decided · **Block:** M7 · **Shown:** planned
 - **Data:** `D.wall.questions`
 - **Parts, in order:** `wall:questions` Questions
 - **Unity:** WallQuestion (one record, its Kind)
@@ -1140,13 +1182,13 @@ Read by the quiz rally, Guess the year and Knowledge Check blocks. One question 
 | Kind Where today | decided | `D.wall.questions` | `wall:questions` | Its answers are today's spots: Its spots (each spot's name in every language and its picker) and + Add a spot (named after the nearest named place). |
 | Kind Year | decided | `D.wall.questions` | `wall:questions` | The question, It shows, The explanation, Shown: Guess the year asks it. |
 
-##### 3.1.7 · Georeference [D]
+##### 3.1.7 · Georeference [I]
 
 *where the wall is in the city: the site, the control points, the fit, the old plans*
 
 The control points tie the wall to the city map; the old plans and the ring of Lisbon read it.
 
-- **Owner:** The map · **Status:** decided · **Block:** M9 · **Shown:** planned
+- **Scope:** Wall · **Owner:** The map · **Status:** decided · **Block:** M9 · **Shown:** planned
 - **Data:** `D.wall.geo`
 - **Parts, in order:** `wall:geo` Georeference (The map)
 - **Unity:** Geo/Editor (the control points on the map)
@@ -1160,8 +1202,8 @@ The control points tie the wall to the city map; the old plans and the ring of L
 | Proposals | decided | `D.wall.geo.refused` | `wall:geo` | Wikidata's items by a place's name and the point proposer's (the painting's ends and its river line each quarter, with today's shore), each Accept · Refuse; a refused one is kept. |
 | The sections · The old plans (read only) | decided |  | `wall:geo` | Passive: each section's scale and eye; each old plan's points, fit and reach. |
 | You are here · The way to the places (read only) | decided |  | `wall:geo` | Passive: the museum's spot from the wall's site, never GPS; "Facing not verified: directions hidden". |
-| All of Lisbon around you | decided | `D.wall.geo.ring` | `wall:geo` | On · Off: with Today's city on the wall and Facing verified, the main places at the screen's edge where their arrows point (never at Calm nor at text L). |
-| The tile size | later · M9 | `D.wall.geo` | `wall:geo` | One tile's size in cm: the scale the plans and the map read. *Note: Replaces GEO_RULES.tile_cm; designed in L9.* |
+| The city around you | decided | `D.wall.geo.ring` | `wall:geo` | On · Off: with Today's city on the wall and Facing verified, the main places at the screen's edge where their arrows point (never at Calm nor at text L). *Note: This wall's example: All of Lisbon around you.* |
+| The tile size → places.the-wall.tracking | later · M9 |  | `wall:geo` | Reference: the tile size is the wall's one scale (3.1.2 › The wall's scale). *Note: Replaces GEO_RULES.tile_cm; designed in L9. Two copies of 14.1 today (D.wall.tiles and GEO_RULES.tile_cm): the reference leaves one (L9).* |
 
 #### 3.2 · A zone [I]
 
@@ -1169,7 +1211,7 @@ The control points tie the wall to the city map; the old plans and the ring of L
 
 Opening a zone makes it current; while 3.2 is open the phone's wall draws the sections. The list's action Cut into N sections sits on the Zones heading.
 
-- **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned · **A list:** Zones (zone, zones)
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned · **A list:** Zones (zone, zones)
 - **Data:** `D.wall.zones`
 - **Parts, in order:** `wall:sections` The wall's sections (was on 3.1) · `pl:zones` A zone
 - **Unity:** WallZone, WallSection
@@ -1179,11 +1221,11 @@ Opening a zone makes it current; while 3.2 is open the phone's wall draws the se
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Cut into N sections (button) | decided | `D.wall.zones` | `wall:sections` | The list's action: one Undo step; each section's story kept by its number; the real wall's count shown passively. |
-| **A section** | decided | `D.wall.zones` | `pl:zones` | Name, Its right edge, Its standing spot (a pick of 3.1.3's safe spots), The set's story, its set (passive). |
+| Cut into N sections (button) | decided | `D.wall.zones, D.wall.sectionsN` | `wall:sections` | The list's action: one Undo step; each section's story kept by its number; the real wall's count shown passively. *Note: Split in L3: one key per row.* |
+| **A section** | decided | `D.wall.zones` | `pl:zones` | Name, Its right edge, Its standing spot (a pick of 3.1.3's safe spots), The set's story, its set (passive). *Publish 9.1 (warn).* |
 | › Its sound | decided | `D.wall.zones` | `pl:zones` | A sound record and When (Always · By day · At night). |
 | A find | decided | `D.wall.zones` | `pl:zones` | Name, shape (a box for now), the find tag, Motif (8.2), A repeated pattern, Reader line ("For the grown-up"). Its words are 6.2's, stored on its first zone. |
-| Other shapes | decided |  | `pl:zones` | A line or a point, drawn with handles on the wall. |
+| Other shapes | decided | `zones/<id>.json › shapes` | `pl:zones` | A line or a point, drawn with handles on the wall. *effect: unproven in the Lab.* *Note: No Lab key (the Lab never drew it): the Unity field its block names.* |
 | Its Media · On the wall | later · M14 |  | `pl:zones` | A zone's own media and its Media here. |
 
 #### 3.3 · A POI [I]
@@ -1192,7 +1234,7 @@ Opening a zone makes it current; while 3.2 is open the phone's wall draws the se
 
 The POIs list holds only points with a card; a point with no card is a zone. A POI opens on its sections 3.3.1-3.3.7, collapsed.
 
-- **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part) · **A list:** POIs (POI, POIs)
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built (part) · **A list:** POIs (POI, POIs)
 - **Data:** `D.wall.pois`, `pois[]`
 - **Unity:** Wall/Editor/Places
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -1203,7 +1245,7 @@ The POIs list holds only points with a card; a point with no card is a zone. A P
 
 Its Interests row holds the roll-up from its blocks plus its own picks.
 
-- **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
 - **Data:** `D.wall.pois`, `D.poi.solemn`
 - **Parts, in order:** `m3:solemn` Solemn point (Lab: `m3`) · `pl:cats` What it is · `pl:keywords` Keywords · `tags:place` Shown · `pl:facts` Its facts (Lab: `pl:facts`, `m5`) · `pl:links` Linked places
 - **Unity:** Marker Style › Category, Hierarchy Level; Outline › status; Summary & Keywords
@@ -1224,7 +1266,7 @@ Its Interests row holds the roll-up from its blocks plus its own picks.
 | Interests | decided | `D.wall.pois.facts` | `pl:facts` | The roll-up of its blocks' interests plus its own picks (8.2, kind Interest). |
 | Linked places | decided | `D.wall.pois.links` | `pl:links` | The author's links and the code's top 3 proposals, each with its reason and strength: Confirm · Edit the why · Hide; n more, weaker; + Link a place. |
 | Readiness | later · M3 |  | `pl:cats` | Ready · Coming soon. *Note: Designed in L3.* |
-| Takes part | decided |  | `pl:cats` | In search, the minimap and pointers. |
+| Takes part | decided | `places/<id>.json › takes_part` | `pl:cats` | In search, the minimap and pointers. *effect: unproven in the Lab.* *Note: No Lab key (the Lab never drew it): the Unity field its block names.* |
 
 ##### 3.3.2 · Position and shape [I]
 
@@ -1232,7 +1274,7 @@ Its Interests row holds the roll-up from its blocks plus its own picks.
 
 Drawn with handles in the Scene view.
 
-- **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
 - **Data:** `poi.position`, `poi.world.shapes`
 - **Parts, in order:** `pl:shapes` Shapes · `pl:geo` Its painted spot (M9; The map)
 - **Unity:** Position (PositionTabs.cs), MarkerSceneEdit.cs
@@ -1252,7 +1294,7 @@ Drawn with handles in the Scene view.
 
 Picks only, plus declared properties; values stay at 2.3 and 2.4.
 
-- **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
 - **Data:** `poi.world.point_style`, `D.wall.pois[].world.tap`, `badge_category`, `has_custom_symbol`
 - **Parts, in order:** `pl:look` Marker look
 - **Unity:** Marker Style › Use Custom Symbol; Badge Style
@@ -1261,8 +1303,8 @@ Picks only, plus declared properties; values stay at 2.3 and 2.4.
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Layers · point look · region look per shape | decided | `poi.world` | `pl:look` | Over its level's. |
-| On tap | decided | `D.wall.pois[].world.tap` | `pl:look` | The recipe a tap on this place opens (1.3.5's recipes): its level's by default. |
-| On tap › Marker with a model or region | decided | `D.wall.pois[].world.tapMarker` | `pl:look` | Show · Small dot · Hide while On tap is open on this place (with a model or a region); empty: the wall's (1.3.5 › Compose). |
+| On tap (pick) | decided | `D.wall.pois[].world.tap` | `pl:look` | The recipe a tap on this place opens (2.7's recipes): its level's by default. |
+| On tap › Marker with a model or region | decided | `D.wall.pois[].world.tapMarker` | `pl:look` | Show · Small dot · Hide while On tap is open on this place (with a model or a region); empty: the wall's (2.7 › Compose). |
 | Label look | later · M3 |  | `pl:look` | A pick of 2.3's label looks. *Note: Designed in L3.* |
 | Badge category and custom symbol | Unity-only · M3 | `badge_category` | `pl:look` | A pick from 2.4's symbols. |
 
@@ -1272,7 +1314,7 @@ Picks only, plus declared properties; values stay at 2.3 and 2.4.
 
 A view: it edits nothing of its own. Each record's home is 5.1; each block's media is edited in its block (3.3.6). Make in 5.1 ›
 
-- **Owner:** The card · **Status:** decided · **Block:** M3 · **Shown:** planned
+- **Scope:** Wall · **Owner:** The card · **Status:** decided · **Block:** M3 · **Shown:** planned
 - **Data:** `D.media`, `D.poi.card`, `D.authoring.jobs`
 - **Parts, in order:** `pl:mediarefs` The place's media · `pl:make` + Make media (Services)
 - **Unity:** the Media Library window
@@ -1281,7 +1323,7 @@ A view: it edits nothing of its own. Each record's home is 5.1; each block's med
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| The place's media [V] | decided |  | `pl:mediarefs` | Each media block a link to its foldout on 3.3.6. |
+| The place's media → places.a-poi.card | decided |  | `pl:mediarefs` | Reference: each media block of this place is edited in its card (3.3.6), a link each. |
 | + Make media (button) | decided |  | `pl:make` | The flow in one foldout: kind, source and generator (Code look · Stock · Upload · Blender · Capture · Generate), the quote line, Generate → a job card, Add the files → Draft takes. |
 | Add · Move up | later · M14 |  | `pl:mediarefs` | Move a component up to the wall when a second place uses it (one Undo step, offered, never automatic). |
 
@@ -1291,7 +1333,7 @@ A view: it edits nothing of its own. Each record's home is 5.1; each block's med
 
 Each use's placement is drawn in the Scene view.
 
-- **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** planned
 - **Data:** `D.wall.onWall`
 - **Parts, in order:** `pl:onwall` On the wall
 - **Unity:** EffectUse
@@ -1311,7 +1353,7 @@ Each use's placement is drawn in the Scene view.
 
 One foldout per block, its content in place. Each block's and row's words are cells (Language · Audience); what shows is its tags (importance, Never, audiences), never a cell.
 
-- **Owner:** The card · **Status:** decided · **Block:** M3 · M6 · M12 · **Shown:** planned · **Was:** 3.3.7
+- **Scope:** Wall · **Owner:** The card · **Status:** decided · **Block:** M3 · M6 · M12 · **Shown:** planned · **Was:** 3.3.7
 - **Data:** `D.poi.card`, `D.poi.story`, `D.poi.hero`, `place.learnMore`, `pois[].card`, `BlockInstanceData`
 - **Parts, in order:** `m0` Sections and starter (M3) · `mcard` The blocks (M3) · `pl:stories` Its Stories section (M6; Stories and moments) · `pl:learnmore` Learn more (M12; Feedback)
 - **Unity:** Card Content, CardStarter.cs, ComposedBlock.cs, ElementPreview.cs, ElementRowEditor.cs; LearnMoreBlockView
@@ -1320,23 +1362,23 @@ One foldout per block, its content in place. Each block's and row's words are ce
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Sections hidden on this card · Card starter | decided | `D.poi.card` | `m0` | Apply a starter (4.5); copied, then its own. |
+| Sections hidden on this card · Card starter | decided | `D.poi.poiSec` | `m0` | Apply a starter (4.5); copied, then its own. *Note: Split in L12: one key per row.* |
 | The blocks (list) | decided | `D.poi.card` | `mcard` | In order, each a foldout: its content first, its picks and declared properties (variant, display, emphasis, Component Overrides, Row options, row motion and tap). A place picks a named look, never a per-place override. |
 | + Add block (button) | decided | `D.poi.card` | `mcard` | Offers every kind but the Header. |
 | A block's importance | decided | `D.poi.card.tags` | `mcard` | On each block's collapsed row: 1-10 in the three groups' colours, Never after them; a block's Tell me more importance in its foldout. |
-| A block's audiences · Interests · Facts | decided | `D.poi.card.tags` | `mcard` | Its audiences; the wall's interests it is about; the people and styles its words name (a draft accepted in place). |
+| A block's audiences · Interests · Facts | decided | `D.wall.tags, D.wall.facts` | `mcard` | Its audiences; the wall's interests it is about; the people and styles its words name (a draft accepted in place). *Note: Split in L12: one key per row.* |
 | A block's and a story row's When | decided | `D.poi.card` | `mcard` | Beside Shown and Interests; proposed from the years in its words. |
 | Media here cells | later · M3 | `D.poi.card` | `mcard` | Each media cell and its links (Show it on the wall, On by default). |
 | Header | decided | `D.poi.hero` | `mcard` | Its own title (default: the POI's name); Then picture (Split then and now's Then side). |
 | Before and After › Two stops | decided | `D.poi.card` | `mcard` | Then stop and Now stop. |
 | Compare Points › Compares | decided | `D.poi.card` | `mcard` | The place this block compares with (the places still to come left out). |
 | A media block's media | decided | `D.poi.card` | `mcard` | In its foldout: the Gallery's pictures and focus points, Before and After's pictures, the 3D model, the 360 picture, the Audio Guide's cover and chapters. |
-| Story block › Its story | decided | `D.poi.story` | `mcard` | Kind, How sure, Hook, Teller, The end, Look up, the passive lines and Try ▶; each page row's beat (When, Frame, On the wall, Disputed, Find, Length); the block's picture its own. |
-| Its Stories section [V] | decided |  | `pl:stories` | A view: every story touching the place, each with Edit in its home ›. |
+| Story block › Its story | decided | `D.poi.story` | `mcard` | Kind, How sure, Hook, Teller, The end, Look up, the passive lines and Try ▶; each page row's beat (When, Frame, On the wall, Disputed, Find, Length); the block's picture its own. *until exp.stories.each-story.* *Note: One record (pair 7): a place's story is a story of the wall's list (D.wall.stories, 6.4) with one place, edited in place from here. Its fields: id, name (words), kind, sure, sources, hook, teller, places [this place], beats [{place, order, words, media}], end. The place's v1 reserves the reference (story:<id>); merged at L6.* |
+| Its Stories section → exp.stories | decided |  | `pl:stories` | Reference: every story touching the place is 6.4 Stories' (one record), each edited there. |
 | Learn more | decided | `place.learnMore` | `pl:learnmore` | An accordion of the place's links: each Kind, its words, its address, Remove; + Add a link. Read by the card's foot and the Learn more block. |
 | A Knowledge Check's picks | later · M12 |  | `mcard` | From its place's bank or the wall's (3.3.7, 3.1.6). |
 | The Sources block | later · M12 |  | `mcard` | The place's sources on the card. |
-| The card's warnings (read only) | decided |  | `mcard` | Passive: what is missing on this card. |
+| The card's warnings (read only) | decided |  | `mcard` | Passive: what is missing on this card. *Publish 9.4 (warn).* |
 
 ##### 3.3.7 · Guide script [I]
 
@@ -1344,7 +1386,7 @@ One foldout per block, its content in place. Each block's and row's words are ce
 
 Any value keyed by a place is here, never in the Guide tab. Each step's words are cells (Language · Audience).
 
-- **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned · **Was:** 3.3.8
+- **Scope:** Wall · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned · **Was:** 3.3.8
 - **Data:** `D.tour.guideSteps`, `D.tour.tours`, `D.tour.tourQ`, `D.tour.tourGuess`, `D.tour.tourWord`, `D.tour.tourFind`, `D.tour.ptJokes`, `D.guide.teBlock`
 - **Parts, in order:** `m3` Guide script · `s7end:here` The tour's end here (Lab: `s7end`)
 - **Unity:** GuideTour; StepWorldUse
@@ -1359,9 +1401,9 @@ Any value keyed by a place is here, never in the Guide tab. Each step's words ar
 | A step's Kind | decided | `D.tour.guideSteps` | `m3` | Normal · Request · Quiz: a Request's Asks the visitor to (Tap · Drag · Turn · Swipe), On, and the rung lines. |
 | A step's Where and On the wall | decided | `D.tour.guideSteps` | `m3` | Where (passive: "On the wall · from its kind"); On the wall: From its block · None · a use · Scene · Today (where it stands, with Today's city's layer), at the start, at the end or at a word. |
 | A step's Go to a time | decided | `D.tour.guideSteps` | `m3` | A Years stop picker, each step its own; the wall goes home at the next step and at the tour's end. |
-| Questions | decided | `D.tour.tourQ` | `m3` | The place's one bank: quiz and Year questions, each its answers, hints and explanation. *Note: The tour's guess (`tourGuess`) joins the question record as kind Year (P11).* |
+| Questions | decided | `D.tour.tourQ` | `m3` | The place's one bank: quiz and Year questions, each its answers, hints and explanation. *until places.the-wall.questions.each-question.* *Note: The tour's guess (`tourGuess`) joins the question record as kind Year (P11). One record (pair 8): a place's question is a question of the wall's bank (D.wall.questions, 3.1.6) with an optional place. Its fields: id, kind (Choice, Year, Where today...), text (words), answers (words), right, hint (words), place (optional), when. Merged at L7.* |
 | Game words | decided | `D.tour.tourWord` | `m3` | Don't say it!'s word and span; Find it's point, step and name. |
-| Jokes · remarks · Suggested questions | decided | `D.tour.ptJokes` | `m3` | About this place. |
+| Jokes · remarks · Suggested questions | decided | `D.tour.ptJokes, D.tour.guideAsks` | `m3` | About this place. *Note: Split in L5: one key per row.* |
 | The tour's end here | decided | `D.guide.teBlock` | `s7end:here` | Its end block; its picks are the place's Linked places (3.3.1). |
 | The tour's end's own questions | later · M5 |  | `s7end:here` | For this place. *Note: Designed in L5.* |
 
@@ -1379,7 +1421,7 @@ Setting up a card, in order: 4.3 Blocks (elements and their named styles, the bl
 
 The card's default-look picks (the sheet and top band) are design cells (Style · Mode).
 
-- **Owner:** The card · **Status:** decided · **Block:** M1 · M12 · **Shown:** built
+- **Scope:** App · **Owner:** The card · **Status:** decided · **Block:** M1 · M12 · **Shown:** built
 - **Data:** `D.card.cardCfg`, `container`, `navigation.layout`, `accordion_one_open`
 - **Parts, in order:** `s1` Card (M1) · `s1snd` Sound (M2)
 - **Unity:** Card Container; Navigation › Shape › Layout
@@ -1390,15 +1432,21 @@ The card's default-look picks (the sheet and top band) are design cells (Style �
 | Sheet | decided | `D.card.cardCfg` | `s1` | Enable, opens at, half max, full, tap outside, the phone's Back. |
 | Card layout | decided | `D.card.cardCfg` | `s1` | Scroll · Accordion, Open one at a time, top band, swipe strips. |
 | Next card peek | decided | `D.card.cardCfg` | `s1` | At Peek a chip names the next place in the wall's order; a tap opens its card at Half. |
-| Mini player | decided | `D.card.cardCfg` | `s1` | Its look, resume, keep audio. |
+| Mini player → app.design-system.ui-components | decided |  | `s1` | Reference: the Mini player is one shared component (1.2.4 › Mini player): its look, resume and keeping the audio; its place on the main screen is 1.3.4's. |
 | Look | decided | `D.card.cardCfg` | `s1` | The sheet and top band picks. |
-| Sound | decided |  | `s1snd` | Which Cue (1.4) the card plays on each card event. |
+| Mode a visitor starts on → app.design-system.looks | decided |  | `s1` | Reference: light or dark until the visitor picks is 1.2.1 Looks' (its one row). |
+| **Sound** | decided |  | `s1snd` | The cue each card event plays (one pick each from 1.4's cues, with its own Try). |
+| › The card opens (cue) | decided | `D.card.sound.open` | `s1snd` | The cue this card event plays, or None. *default "open".* *Note: Options: None + each cue of 1.4; default open/tap/jump/slide/locate (each equals its own id).* |
+| › A tap on a block (cue) | decided | `D.card.sound.tap` | `s1snd` | The cue this card event plays, or None. *default "tap".* *Note: Options: None + each cue of 1.4; default open/tap/jump/slide/locate (each equals its own id).* |
+| › A jump to a section (cue) | decided | `D.card.sound.jump` | `s1snd` | The cue this card event plays, or None. *default "jump".* *Note: Options: None + each cue of 1.4; default open/tap/jump/slide/locate (each equals its own id).* |
+| › A slider or a swipe (cue) | decided | `D.card.sound.slide` | `s1snd` | The cue this card event plays, or None. *default "slide".* *Note: Options: None + each cue of 1.4; default open/tap/jump/slide/locate (each equals its own id).* |
+| › Show me where it is (cue) | decided | `D.card.sound.locate` | `s1snd` | The cue this card event plays, or None. *default "locate".* *Note: Options: None + each cue of 1.4; default open/tap/jump/slide/locate (each equals its own id).* |
 
 #### 4.2 · Sections [D]
 
 *the card's chapters, one per Navigation Bar item*
 
-- **Owner:** The card · **Status:** decided · **Block:** M1 · M12 · **Shown:** built
+- **Scope:** App · **Owner:** The card · **Status:** decided · **Block:** M1 · M12 · **Shown:** built
 - **Data:** `D.card.secCfg`, `D.card.sections`, `sections`, `navigation.bar.items`, `families`, `block_order`, `group_by`
 - **Parts, in order:** `s2` Sections (M1)
 - **Unity:** Sections; Navigation › Bar Groups, Block Order, Families
@@ -1417,7 +1465,7 @@ The card's default-look picks (the sheet and top band) are design cells (Style �
 
 A kind's option may be a design cell (Style · Mode) or a content cell (Audience: Knowledge Check's Try again for Fun).
 
-- **Owner:** The card · **Status:** decided · **Block:** M1 · M12 · **Shown:** built
+- **Scope:** App · **Owner:** The card · **Status:** decided · **Block:** M1 · M12 · **Shown:** built
 - **Data:** `D.card.blockDefs`, `D.blocks.styles`, `D.blocks.patterns`, `kinds`, `field_defaults`
 - **Parts, in order:** `s3` Blocks (M1) · `n:guideon` The guide on a card (Lab: `s7hero`, `s7block`; M5; The guide)
 - **Unity:** Block Library (DetailCard.cs); BlockKindDefinition
@@ -1429,7 +1477,7 @@ A kind's option may be a design cell (Style · Mode) or a content cell (Audience
 | Element looks (list) | decided | `D.blocks.styles` | `s3` | Title, eyebrow, heading, lede, paragraph, callout, pull quote, list, map, timeline, swatch row, divider, spacer: with Aa and demo content; a picture element's own Frame and Width. |
 | Block layouts (list) | decided | `D.blocks.patterns` | `s3` | Linked: a layout owns its rows' styles; a place only fills its content. |
 | Each block kind (list) | decided | `D.card.blockDefs` | `s3` | Offered, default variant, its options and declared properties, default words (Aa), its preview, its full page, its demo; every option a row with its ▶. |
-| In the world | decided | `D.card.blockDefs` | `s3` | Each kind's default stage and the allowed ones (Inline: Out of the wall, the default · In the balloon), with its ▶ on the wall. |
+| In the world | decided | `D.card.blockDefs` | `s3` | Each kind's default stage and the allowed ones (Inline: Out of the wall, the default · In the balloon), with its ▶ on the wall. *effect: unproven in the Lab.* |
 | Quick Facts › Its life line | decided | `D.card.blockDefs` | `s3` | Shown · Hidden. |
 | Today Map › Show it on the wall | decided | `D.card.blockDefs` | `s3` | On · Off; the map reads its place's name and spot from 3.3.1 › Today; Directions hands off to Go see it. |
 | Related › Points from | decided | `D.card.blockDefs` | `s3` | Linked (the place's Linked places) · Nearest. |
@@ -1444,7 +1492,7 @@ A kind's option may be a design cell (Style · Mode) or a content cell (Audience
 
 The default card-effect picks (the card's edge and its light) are design cells (Style · Mode): Playful's Doodle is Playful's cell.
 
-- **Owner:** The card · **Status:** decided · **Block:** M12 · **Shown:** planned
+- **Scope:** App · **Owner:** The card · **Status:** decided · **Block:** M12 · **Shown:** planned
 - **Data:** `D.blocks.motions`, `D.blocks.inter`, `D.blocks.effects`
 - **Parts, in order:** `s4` Motion and card effects
 - **Unity:** new (looks); the Animation window for imported motions
@@ -1465,7 +1513,7 @@ The default card-effect picks (the card's edge and its light) are design cells (
 
 Copied, never linked; each shows Picked in.
 
-- **Owner:** The card · **Status:** decided · **Block:** M1 · M12 · **Shown:** built (part)
+- **Scope:** App · **Owner:** The card · **Status:** decided · **Block:** M1 · M12 · **Shown:** built (part)
 - **Data:** `block_templates`
 - **Parts, in order:** `tpl:starters` Card starters (M12) · `tpl:blocks` Block templates (new; Unity-only; M1) · `tpl:pages` Page templates (new; later; M12)
 - **Unity:** BlockTemplates.cs, CardStarters.cs
@@ -1473,7 +1521,7 @@ Copied, never linked; each shows Picked in.
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Card starters (list) | decided | `STARTERS (code)` | `tpl:starters` | Copied onto a place's card, then its own. |
+| Card starters (read only) | decided |  | `tpl:starters` | Read only: the card starters the code declares; one is copied onto a place's card, then it is the place's own. *source CardStarters.* |
 | Block templates | Unity-only · M1 | `block_templates` | `tpl:blocks` | Unity has them (drawn inside the Block Library). |
 | Page templates | later · M12 |  | `tpl:pages` | For experience pages. *Note: Designed in L12.* |
 
@@ -1483,7 +1531,7 @@ Copied, never linked; each shows Picked in.
 
 Each card-only part as one foldout: options, declared properties, Aa, demo.
 
-- **Owner:** The card · **Status:** decided · **Block:** M1 · M2.0 · M12 · **Shown:** built
+- **Scope:** App · **Owner:** The card · **Status:** decided · **Block:** M1 · M2.0 · M12 · **Shown:** built
 - **Data:** `D.card.ctl`, `D.card.states`, `navigation`, `CardComponentSettings`, `strings`
 - **Parts, in order:** `s5` Card Controls (M1)
 - **Unity:** Navigation Bar, Locate Button, Card Components; Card Texts dissolves into each part's Aa
@@ -1492,8 +1540,8 @@ Each card-only part as one foldout: options, declared properties, Aa, demo.
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Navigation bar · Section pager · Open Row · Expand Row | decided | `D.card.ctl` | `s5` | Expand Row shows 4.1's Open one at a time. The bar's look is the Navigation bar component's (1.2.4); the pager and the rows stay here. |
-| Back · Breadcrumb · Top bar · Page chrome | decided | `D.card.ctl` | `s5` | Page chrome's Section dot; Hide on page chips by default. |
-| Locate button · Sticky action | decided | `D.card.ctl` | `s5` | Locate's Style is a closed option. |
+| Back · Breadcrumb · Top bar · Page chrome | decided | `D.card.ctl` | `s5` | Page chrome's Section dot; Hide on page chips by default. *until card.card-controls.top-bar-buttons.* |
+| Locate button · the foot's action | decided | `D.card.ctl` | `s5` | Locate's Style is a closed option. *until card.card-controls.sticky-action.* |
 | Glossary popup · Term page · Contents sheet | decided | `D.card.ctl` | `s5` | Their words and look (a term's content is 8.2's). |
 | Placed model chip · jump motion · Page foot · section opener · block frame | decided | `D.card.ctl` | `s5` | One part each. |
 | Loading and states | decided | `D.card.states` | `s5` | The soon state and its page text, the mascot and AR scan states (the skeleton, tiles and spinner are 1.2's). |
@@ -1508,7 +1556,7 @@ Each card-only part as one foldout: options, declared properties, Aa, demo.
 
 The lens settings; the list is 8.2's kind Interest; the chips offer only the interests the card's blocks carry.
 
-- **Owner:** The card · **Status:** decided · **Block:** M12 · **Shown:** planned
+- **Scope:** App · **Owner:** The card · **Status:** decided · **Block:** M12 · **Shown:** planned
 - **Data:** `D.card.lensCfg`
 - **Parts, in order:** `s8` See it as · `s8topics` The wall's interests
 - **Unity:** Card/Editor/SeeItAs
@@ -1518,7 +1566,7 @@ The lens settings; the list is 8.2's kind Interest; the chips offer only the int
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Lenses | decided | `D.card.lensCfg` | `s8` | On · Off, the minimum interests, on the story page too, shown from. |
-| The wall's interests → 8.2 | decided |  | `s8topics` | Passive: read from 8.2 (kind Interest). |
+| The wall's interests → words.terms | decided |  | `s8topics` | Passive: read from 8.2 (kind Interest). |
 
 #### 4.8 · Test [R] LAB
 
@@ -1526,7 +1574,7 @@ The lens settings; the list is 8.2's kind Interest; the chips offer only the int
 
 Editor tools, never in the app.
 
-- **Owner:** Lab only (never built in Unity) · **Status:** decided · **Block:** none · **Shown:** LAB · **Was:** 4.0
+- **Scope:** App · **Owner:** Lab only (never built in Unity) · **Status:** decided · **Block:** none · **Shown:** LAB · **Was:** 4.0
 - **Data:** `LAB.test`, `LAB.rowDemo`
 - **Parts, in order:** `s0` Test (LAB)
 - **Unity:** Card Container › Test (DetailCard.cs) and each section's Test
@@ -1536,7 +1584,7 @@ Editor tools, never in the app.
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | The demo card **LAB** | decided | `LAB.test` | `s0` | Tile on every card, Demo components. |
-| Saved answers · Forget **LAB** | decided | `LAB.test` | `s0` | The visitor's saved card state. |
+| Saved answers · Forget → app.screens.settings-and-you.new-visitor **LAB** | decided |  | `s0` | Reference: the Editor's Forget is the visitor's New visitor (1.3.3 › Help and about). |
 
 ### Tab 5 · Library
 
@@ -1550,7 +1598,7 @@ Help, not a section: the Kinds and cues reference (what each kind can be and do)
 
 *every record, the one home of each, with its audits*
 
-- **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Scope:** Wall · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
 - **Data:** `D.media`
 - **Parts, in order:** `ml:all` All media · `mk:queue` Review queue
 - **Unity:** MediaRecord, MediaLibrary; the Media Library window
@@ -1558,11 +1606,11 @@ Help, not a section: the Kinds and cues reference (what each kind can be and do)
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Each record (list) | decided | `D.media` | `ml:all` | Source, licence, Credit (every language), Caption, AI record (derived), evidence and certainty (How we know), LODs, still, disclosure label (a fixed rule), review state, pack tier, a picture's focus point, Made by, Input rights, On the wall, Code twin. |
-| Depicts | decided | `D.media` | `ml:all` | The year or span the picture shows (proposed from its caption, name or credit); nothing depicting before 1800 is labelled Today. |
-| Its role | decided | `D.media` | `ml:all` | Including A story's panel (labelled "Drawn for you by the app · AI"). |
+| Each record (list) | decided | `D.media` | `ml:all` | Source, licence, Credit (every language), Caption, AI record (derived), evidence and certainty (How we know), LODs, still, disclosure label (a fixed rule), review state, pack tier, a picture's focus point, Made by, Input rights, On the wall, Code twin. *effect: unproven in the Lab; default null.* *Note: Array of records (mRec).* |
+| Depicts | decided | `D.media[].depicts` | `ml:all` | The year or span the picture shows (proposed from its caption, name or credit); nothing depicting before 1800 is labelled Today. *range 1000-2100 year; default "".* *Note: Free text (a year or span), absent until set; no options/range.* |
+| Its role | decided | `D.media[].role` | `ml:all` | Including A story's panel (labelled "Drawn for you by the app · AI"). *options (none) · Living panel · Repaint · Cover patch · Cut-out · Mask · Depth layers · Sound bed · One-shot · Keyframe · Golden frame · A scene's effect clip · A story's panel (the tile comic); default "".* *Note: Shown read only in library.js:98; the Lab has no pick control for it.* |
 | Used in N places (read only) | decided |  | `ml:all` | A Go to each use. |
-| Review queue | decided | `D.media` | `mk:queue` | Takes on the wall beside the code twin, check chips, Approve; the label derived on approval. |
+| Review queue | decided | `D.media[].review` | `mk:queue` | Takes on the wall beside the code twin, check chips, Approve; the label derived on approval. *Publish 9.4 (warn); options Draft · In review · Approved; default "approved".* *Note: Edited through the Approve button only (draft -> approved).* |
 | Group by home · chips · search | later · M14 |  | `ml:all` | Type, review, Unused, AI-made, licence. |
 | Bulk review and licence | later · M14 |  | `ml:all` | Many records at once. |
 
@@ -1572,7 +1620,7 @@ Help, not a section: the Kinds and cues reference (what each kind can be and do)
 
 Values inside a look never vary by any option; a style changes the default-look picks (design cells). Each look has its Calm, Reduced, still, cost and cue.
 
-- **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
 - **Data:** `D.effects.looks`, `D.effects.picks`, `D.blocks.styles`
 - **Parts, in order:** `lk:looks` Looks by kind · `eg:Media` Media elements · `eg:Interactive` Interactive elements · `s5viewer` Picture viewer
 - **Unity:** EffectDefinition, EffectLibrary; MapLayerView; CarouselElement
@@ -1580,14 +1628,42 @@ Values inside a look never vary by any option; a style changes the default-look 
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Looks by kind (list) | decided | `D.effects.looks` | `lk:looks` | Wall effects (the Wall Life looks, portals, art styles), a model's look on the wall, 3D on the wall. |
-| Time of day looks | decided | `D.effects.looks` | `lk:looks` | Dawn, Dusk, Night, each in place: Grade (Lighter · Darker), Its tint (read only), Strength, Its floor (read only), the windows' glows, Mist on the river, Stars, Its painted part (read only); used by the Day axis's stops. |
-| Map layer looks | decided | `D.effects.looks` | `lk:looks` | Today's streets, today's shore, the spots, the city 3D, the grid, An old plan, draped (opacity, a fade); the casing, the glow's strength, the water band. |
-| Chalk lines | decided | `D.effects.looks` | `lk:looks` | Off · On inside a look; Playful's map uses pick the chalk looks (a Style option), never an audience value. *Note: Was Off · For Fun · Always (P22, editor.md §8 #9: a look value never varies by audience).* |
-| The presentation | decided | `D.blocks.styles` | `eg:Media` | Shown controls, defaults, gallery layouts, the viewer's and player's options, captions on, the counter (Progress dots with "2 of 4"). |
-| Carousel › Order | decided | `D.blocks.styles` | `eg:Media` | As listed (the default) · By date (the order of what each depicts, a band of years under them). |
-| Interactive elements | decided | `D.blocks.styles` | `eg:Interactive` | Their looks. |
-| Picture viewer | decided | `D.card.ctl` | `s5viewer` | Its look values. |
+| Looks by kind (list) | decided | `D.effects.looks` | `lk:looks` | Wall effects (the Wall Life looks, portals, art styles), a model's look on the wall, 3D on the wall. *default null.* |
+| **Time of day looks** | decided |  | `lk:looks` | Dawn, Dusk, Night, each in place: Grade (Lighter · Darker), Its tint (read only), Strength, Its floor (read only), the windows' glows, Mist on the river, Stars, Its painted part (read only); used by the Day axis's stops. |
+| › Grade | decided | `D.effects.looks.*.o.grade.blend` | `lk:looks` | Whether the look lightens or darkens the wall. *options Lighter · Darker; default "screen".* |
+| › Strength | decided | `D.effects.looks.*.o.grade.k` | `lk:looks` | How strongly the grade tints the wall. *range 0-1; default 0.46.* |
+| › Window glow | decided | `D.effects.looks.*.o.glows` | `lk:looks` | How much the windows glow. *range 0-1; default 0.* |
+| › Mist | decided | `D.effects.looks.*.o.mist` | `lk:looks` | How much mist lies on the river (Dawn only). *range 0-1; default 0.7.* *Note: Only tod_dawn has it (0.7).* |
+| **Map layer looks** | decided |  | `lk:looks` | Today's streets, today's shore, the spots, the city 3D, the grid, An old plan, draped (opacity, a fade); the casing, the glow's strength, the water band. |
+| › Line width | decided | `D.effects.looks.*.o.width_pt` | `lk:looks` | The map line's width. *range 0-8 pt; default 3.4.* *Note: Not in editor/looks.js's own kinds (LOOKS_OWN): the Lab draws no control for it; range is from LOOKS_RANGE or a proposal.* |
+| › Dark casing | decided | `D.effects.looks.*.o.casing_pt` | `lk:looks` | A dark edge under the line. *range 0-6 pt; default 2.2.* *Note: Not in editor/looks.js's own kinds (LOOKS_OWN): the Lab draws no control for it; range is from LOOKS_RANGE or a proposal.* |
+| › Glow | decided | `D.effects.looks.*.o.glow_pt` | `lk:looks` | The glow around the line. *range 0-24 pt; default 12.* *Note: Not in editor/looks.js's own kinds (LOOKS_OWN): the Lab draws no control for it; range is from LOOKS_RANGE or a proposal.* |
+| › Water band | decided | `D.effects.looks.*.o.band_pt` | `lk:looks` | A band along the shore. *range 0-32 pt; default 0.* *Note: Not in editor/looks.js's own kinds (LOOKS_OWN): the Lab draws no control for it; range is from LOOKS_RANGE or a proposal.* |
+| › Spot ring | decided | `D.effects.looks.*.o.ring_pt` | `lk:looks` | A ring around each spot. *range 0-16 pt; default 0.* *Note: Not in editor/looks.js's own kinds (LOOKS_OWN): the Lab draws no control for it; range is from LOOKS_RANGE or a proposal.* |
+| › Dims the painting | decided | `D.effects.looks.*.o.dim` | `lk:looks` | How much the painting dims under the map. *range 0-1; default 0.3.* *Note: Not in editor/looks.js's own kinds (LOOKS_OWN): the Lab draws no control for it; range is from LOOKS_RANGE or a proposal.* |
+| › Names at most | decided | `D.effects.looks.*.o.labels` | `lk:looks` | The most names shown. *range 0-8; default 5.* *Note: Not in editor/looks.js's own kinds (LOOKS_OWN): the Lab draws no control for it; range is from LOOKS_RANGE or a proposal.* |
+| › Reveal | decided | `D.effects.looks.*.o.reveal_s` | `lk:looks` | How long the layer takes to appear. *range 0-10 s; default 2.4.* *Note: Not in editor/looks.js's own kinds (LOOKS_OWN): the Lab draws no control for it; range is from LOOKS_RANGE or a proposal.* |
+| › Leaders to the spot | decided | `D.effects.looks.*.o.leaders` | `lk:looks` | A dashed line from each spot to its place. *options On · Off; default false.* |
+| **Chalk lines** | decided |  | `lk:looks` | Off · On inside a look; Playful's map uses pick the chalk looks (a Style option), never an audience value. *Note: Was Off · For Fun · Always (P22, editor.md §8 #9: a look value never varies by audience).* |
+| › Chalk lines | decided | `D.effects.looks.*.o.chalk` | `lk:looks` | Whether the look draws chalk lines. *options Off · Fun · Always; default "fun".* *Note: Default 'fun' in ml_streets and ml_shore; other map looks have no chalk key. LOOKS_CHOICE offers off/fun/always; the row text says Off or On, so uncertain.* |
+| **The presentation** | decided |  | `eg:Media` | Shown controls, defaults, gallery layouts, the viewer's and player's options, captions on, the counter (Progress dots with "2 of 4"). |
+| › Position marks | decided | `D.blocks.styles.carousel.*.o.marks` | `eg:Media` | Under the strip: dots, a counter, or nothing. *options Dots · Counter · None; default "dots".* *Note: Grid style: none; Filmstrip: count.* |
+| › Gallery layout | decided | `D.blocks.styles.carousel.*.o.layout` | `eg:Media` | The gallery's layout. *options Peek Strip · One at a time; default "peek".* *Note: Styles Grid ('grid') and Filmstrip ('film') use values outside this list (card/elements.js:80).* |
+| › Picture tap | decided | `D.blocks.styles.picture.*.o.pictap` | `eg:Media` | What a tap on a picture does. *options Open the viewer · None; default "viewer".* |
+| › Pair tap | decided | `D.blocks.styles.picture_pair.*.o.pptap` | `eg:Media` | What a tap on a pair picture does. *options Open the viewer · None; default "viewer".* |
+| › Video tap | decided | `D.blocks.styles.video.*.o.vtap` | `eg:Media` | How a video plays when tapped. *options Play here · Open the player; default "here".* |
+| › Speed button | decided | `D.blocks.styles.audio.*.o.speed` | `eg:Media` | The speeds the visitor steps through. *options Narration · Wide · Off; default "narration".* |
+| › Captions | decided | `D.blocks.styles.audio.*.o.acap` | `eg:Media` | Whether captions start on. *options On at start · Off at start; default "on".* |
+| **Carousel › Order** | decided |  | `eg:Media` | As listed (the default) · By date (the order of what each depicts, a band of years under them). |
+| › Order | decided | `D.blocks.styles.carousel.*.o.gorder` | `eg:Media` | The pictures as listed, or by the year each depicts. *options As listed · By date; default "author".* |
+| **Interactive elements** | decided |  | `eg:Interactive` | Their looks. |
+| › Player look | decided | `D.blocks.styles.audio.*.o.alook` | `eg:Interactive` | A full player bar or a small chip. *options Player Bar · Chip; default "bar".* |
+| › Pins | decided | `D.blocks.styles.hotspot.*.o.pulse` | `eg:Interactive` | Pulsing pins invite a tap. *options Pulse · Still; default "pulse".* |
+| › Pin look | decided | `D.blocks.styles.hotspot.*.o.pinlook` | `eg:Interactive` | How a pin is drawn. *options Plate · Section colour; default "plate".* |
+| › Callout tap | decided | `D.blocks.styles.callout.*.o.calltap` | `eg:Interactive` | Whether a tap flips the callout. *options None · Tap to Flip; default "none".* |
+| › Visitor may turn it | decided | `D.blocks.styles.model_3d.*.o.rotate` | `eg:Interactive` | Whether a drag turns the model. *options On · Off; default "on".* |
+| › Visitor may zoom | decided | `D.blocks.styles.model_3d.*.o.zoom` | `eg:Interactive` | Whether a pinch zooms the model. *options On · Off; default "on".* |
+| Picture viewer → card.card-controls | decided |  | `s5viewer` | Reference: the picture viewer's words and Shown are 4.6's; its look values sit with it. |
 | The video player's options | later · M6 |  | `eg:Media` | Its look values. *Note: Designed in L6.* |
 | The wall reveal's looks · the sound of the place's look | later · M3 |  | `lk:looks` | Two look families. *Note: Designed in L3.* |
 | Each media kind's default look pick | later · M3 |  | `lk:looks` | In a card and On the wall: design cells (Style · Mode). *Note: Designed in L3.* |
@@ -1599,7 +1675,7 @@ Values inside a look never vary by any option; a style changes the default-look 
 
 Unity has it (CardDefaultMedia); the Lab only planned it.
 
-- **Owner:** Services · **Status:** Unity-only · **Block:** M2 · **Shown:** built
+- **Scope:** App · **Owner:** Services · **Status:** Unity-only · **Block:** M2 · **Shown:** built
 - **Data:** `CardMediaLibrary`
 - **Parts, in order:** `lib:stock` Framework stock (new; Unity-only)
 - **Unity:** CardDefaultMedia.cs
@@ -1613,7 +1689,7 @@ Unity has it (CardDefaultMedia); the Lab only planned it.
 
 *sets of looks and uses copied onto a wall*
 
-- **Owner:** Services · **Status:** later · **Block:** M14 · **Shown:** later
+- **Scope:** App · **Owner:** Services · **Status:** later · **Block:** M14 · **Shown:** later
 - **Parts, in order:** `lib:kits` Wall Kits (new; later)
 - **Unity:** WallKit
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -1627,7 +1703,7 @@ Unity has it (CardDefaultMedia); the Lab only planned it.
 
 *what each pack holds and the pack meter*
 
-- **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
 - **Data:** `D.app.packs`
 - **Parts, in order:** `ml:packs` Packs · `ml:offer` What is offered before the visit
 - **Unity:** Services/Editor/Packs
@@ -1635,8 +1711,8 @@ Unity has it (CardDefaultMedia); the Lab only planned it.
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| The packs (list) | decided | `D.app.packs` | `ml:packs` | Essential, Showcase…: what each holds (by each asset's pack tier) and its size. |
-| What is offered before the visit | decided | `D.app.packs.offer` | `ml:offer` | On the museum's Wi-Fi. |
+| The packs (list) | decided | `D.app.packs` | `ml:packs` | Essential, Showcase…: what each holds (by each asset's pack tier) and its size. *Publish 9.5 (warn); default null.* *Note: Object: essential 60, full 250 (MB budgets), plus wifi, stream, offer.* |
+| What is offered before the visit | decided | `D.app.packs.offer` | `ml:offer` | On the museum's Wi-Fi. *options On Wi-Fi, once · Never; default "wifi".* |
 
 #### 5.6 · Labels, credits and partners [R]
 
@@ -1644,7 +1720,7 @@ Unity has it (CardDefaultMedia); the Lab only planned it.
 
 The rule is fixed today: a reconstruction's label, the AI mark.
 
-- **Owner:** Services · **Status:** later · **Block:** M14 · **Shown:** later
+- **Scope:** App · **Owner:** Services · **Status:** later · **Block:** M14 · **Shown:** later
 - **Parts, in order:** `lib:credits` Labels, credits and partners (new; later)
 - **Unity:** Services/Editor/Credits
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -1653,7 +1729,7 @@ The rule is fixed today: a reconstruction's label, the AI mark.
 |---|---|---|---|---|
 | The label rules | later · M14 |  | `lib:credits` | When the Reconstruction label and the AI disclosure show. |
 | The partners | later · M14 |  | `lib:credits` | Name, logo, reuse terms. |
-| The credits page's contents | later · M14 |  | `lib:credits` | Computed from the records and the partners. |
+| The credits page's contents | later · M14 |  | `lib:credits` | Computed from the records and the partners. *Publish 9.4 (warn).* |
 
 #### 5.7 · Authoring [R]
 
@@ -1661,7 +1737,7 @@ The rule is fixed today: a reconstruction's label, the AI mark.
 
 Providers, caps and spend are account-wide. Keys are never in the Editor.
 
-- **Owner:** Services · **Status:** decided · **Block:** M14 · **Shown:** planned
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M14 · **Shown:** planned
 - **Data:** `D.authoring`
 - **Parts, in order:** `mk:providers` Providers (DEV) · `mk:kinds` Each kind · `mk:caps` Caps and spend (DEV) · `mk:style` The style guide · `mk:templates` Prompt templates · `mk:jobs` Jobs
 - **Unity:** Services/Editor/Authoring
@@ -1691,9 +1767,9 @@ Providers, caps and spend are account-wide. Keys are never in the Editor.
 
 The defaults every route, game and story starts with.
 
-- **Owner:** Routes and suggestions · **Status:** decided · **Block:** M6 · M7 · M10 · **Shown:** planned
+- **Scope:** Wall · **Owner:** Routes and suggestions · **Status:** decided · **Block:** M6 · M7 · M10 · **Shown:** planned
 - **Data:** `D.wall.routeRules`, `D.wall.gameRules`, `D.wall.suggest`, `D.wall.storyRules`
-- **Parts, in order:** `exp:shared` Routes (M10) · `exp:gamerules` Games (M7; Play) · `exp:suggest` Suggestions (M10) · `exp:storyrules` Stories (M6; Stories and moments)
+- **Parts, in order:** `exp:shared` Routes (M10) · `exp:gamerules` Games (M7; Play) · `exp:suggest` Suggestions (M10) · `exp:storyrules` Stories (M6; Stories and moments) · `gt:stories` Stories (Stories and moments)
 - **Unity:** RouteRules, CrowdRule, AmbientPivotRule, SnapRule, FamilyRoles, StoryShelf, StoryWeave
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Note (for the developer):** Azu's offers moved to 7.4 (P9) and Shared play to 1.8 (P8).
@@ -1702,13 +1778,14 @@ The defaults every route, game and story starts with.
 |---|---|---|---|---|
 | **Routes** | decided | `D.wall.routeRules` | `exp:shared` | At each stop, by depth (Go on by itself · Ask · Choices); When a stop is blocked (Another first · On the picture · Wait); The line (Along the foot · On the path zone · Off); The ambient offer (On · Off, Look for 6-30 s). |
 | › The visitor's time (read only) | decided |  | `exp:shared` | Passive: the visitor sets the time and may take places out; past their time the guide says it once a place. |
-| Games | decided | `D.wall.gameRules` | `exp:gamerules` | The hunt (found by, the hints' pace, the reward); Put it back (pieces and snap, comfort); With a family (Roles · Off); the rally's answer rule, scoring and route rhythm; the sort's tries and cards; code declarations passive. |
+| Games | decided | `D.wall.gameRules` | `exp:gamerules` | The hunt (found by, the hints' pace, the reward); Put it back (pieces and snap, comfort); With a family (Roles · Off); the rally's answer rule, scoring and route rhythm; the sort's tries and cards; code declarations passive. *effect: unproven in the Lab.* |
 | › Search during a game (read only) | decided |  | `exp:gamerules` | Passive: it hides the answers and offers a hint. |
 | Suggestions | decided | `D.wall.suggest` | `exp:suggest` | On · Off, Learn from this visit; the ranker's and the gates' declarations and the moments (passive); their words (Aa). |
 | Stories | decided | `D.wall.storyRules` | `exp:storyrules` | The reel's limits, The thread (On · Off), The thread now, The end's pace and The story offer (passive). |
 | Route flexibility (read only) | decided |  | `exp:shared` | How far a route bends to the visitor (ROUTE_FLEX), read only. |
 | The shelf (read only) | decided |  | `exp:storyrules` | The shelf's teasers as Audience × Depth cells (SHELF_RULES), read only. |
 | Each game kind's rules (read only) | decided |  | `exp:gamerules` | PUZZLE_FORMS, RALLY_RULES, SORT_RULES, HUNT_RULES, YEAR_RULES, PAIR_RULES, WQ_RULES, read only. |
+| Stories' words (Aa) | decided | `D.words.tx` | `gt:stories` | The story words: the kinds, People say, Look up, Another story here, the offer (Aa). |
 
 #### 6.1 · Routes [I]
 
@@ -1716,7 +1793,7 @@ The defaults every route, game and story starts with.
 
 The items are the routes, the automatic "A tour of the wall" first; the visitor's own route is a read-only item after them.
 
-- **Owner:** Routes and suggestions · **Status:** decided · **Block:** M10 · **Shown:** planned · **A list:** Routes (route, routes)
+- **Scope:** Wall · **Owner:** Routes and suggestions · **Status:** decided · **Block:** M10 · **Shown:** planned · **A list:** Routes (route, routes)
 - **Data:** `D.wall.routes`
 - **Parts, in order:** `exp:route` A route
 - **Unity:** WallRoute, RouteStop, RouteRunner, WallRouteBuilder, VisitPlanner, RouteStory, RouteStack, TopicRouteRule
@@ -1730,7 +1807,7 @@ The items are the routes, the automatic "A tour of the wall" first; the visitor'
 | Each stop | decided | `D.wall.routes` | `exp:route` | Its Role (— · Opens · Finale · Opens and ends); its seconds and blocks per level (passive). |
 | Plays at · From here (read only) | decided |  | `exp:route` | Passive: the three depths' real times, the fitted plan, From here at the preview's position. |
 | The route's words · Try · Try from here | decided | `D.wall.routes` | `exp:route` | Start, arrival, links by direction, end, Next along the wall, Explore's line. |
-| Interests · Icon | decided | `D.wall.routes` | `exp:route` | Its interests (8.2) and its icon (a design cell by Style). *Note: Was Topics (P6).* |
+| Interests · Icon | decided | `D.wall.routes` | `exp:route` | Its interests (8.2) and its icon (a design cell by Style). *effect: unproven in the Lab.* *Note: Was Topics (P6).* |
 | A story route | decided | `D.wall.routes` | `exp:route` | Its story (a picker into 6.4), Its stops (passive, from the story's Link beats), Plays at; Try ▶. |
 | The interest routes | decided | `D.wall.routeThemes` | `exp:route` | "Automatic · interest" (an interest with at least 3 places with a card): Made from, Shown, Plays at, Hide · Make it mine. *Note: Settled from the code: the interest routes are made from the places' interests (route-themes.js); the author's record is D.wall.routeThemes (hidden), a route made mine is copied into D.wall.routes.* |
 | The welcome (read only) | decided |  | `exp:route` | Passive: what the wall's welcome would offer now to the scope bar's visitor. |
@@ -1746,7 +1823,7 @@ The items are the routes, the automatic "A tour of the wall" first; the visitor'
 
 One list of several kinds; each game's switch is its Shown. Guess the year is one game with two modes.
 
-- **Owner:** Play · **Status:** decided · **Block:** M7 · **Shown:** planned · **A list:** Games (game, games)
+- **Scope:** Wall · **Owner:** Play · **Status:** decided · **Block:** M7 · **Shown:** planned · **A list:** Games (game, games)
 - **Data:** `D.wall.games`, `D.wall.medals`, `D.wall.challenge`
 - **Parts, in order:** `exp:games` Games (Lab: `exp:game`) · `exp:game` A game · `exp:challenge` The month's challenge
 - **Unity:** WallGame, WallHunt, FindRule, WallPuzzle, PuzzlePlan, WallQuest, QuestClue, QuizRally, SortPlan, YearScoreRule, GuessYearView, MedalRule
@@ -1756,10 +1833,10 @@ One list of several kinds; each game's switch is its Shown. Guess the year is on
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Games (item list) | decided | `D.wall.games` | `exp:games` | The wall's games, in order: each a kind from the registry with its rules, its page and icon. The default list: Find it on the wall, Put the tiles back, Azu's lost tiles, Quiz rally, Timeline sort, Guess the year, Which came first?. *Item list: GameKindRegistry, scope place.* |
+| Games (item list) | decided | `D.wall.games` | `exp:games` | The wall's games, in order: each a kind from the registry with its rules, its page and icon. The default list: Find it on the wall, Put the tiles back, Azu's lost tiles, Quiz rally, Timeline sort, Guess the year, Which came first?. *Item list: GameKindRegistry, scope place.* *effect: unproven in the Lab.* |
 | Medals | decided | `D.wall.medals` | `exp:game` | An accordion in place: name, icon, Counts, Facet, Value, How many, the locked hint, + Add, the passive checks; a medal's art is code. |
 | The month's challenge | decided | `D.wall.challenge` | `exp:challenge` | On · Off, its words, its goal and how many, From, To, its prize, Today's code at the desk, Try. |
-| Expert's quest | later · M7 |  | `exp:game` | "The merchant's lost letter" (optional). *Note: Designed in L7.* |
+| Expert's quest | later · M7 |  | `exp:game` | An optional written quest for Expert. *Note: This wall's example: The merchant's lost letter. Designed in L7.* |
 | Written hunts | later · M7 |  | `exp:game` | Beside the automatic one; places as finds. *Note: Designed in L7.* |
 | Each game's page and icon | later · M7 |  | `exp:game` | Its page of blocks. *Note: Designed in L7.* |
 | Its Media | later · M14 |  | `exp:game` | `media/games/<game>/`. |
@@ -1770,7 +1847,7 @@ One list of several kinds; each game's switch is its Shown. Guess the year is on
 
 Acts and a scene's parts are read by reference, never copied. A journey's stops are picked from 3.1.4.
 
-- **Owner:** Stories and moments · **Status:** decided · **Block:** M6 · **Shown:** planned · **A list:** Moments (moment, moments)
+- **Scope:** Wall · **Owner:** Stories and moments · **Status:** decided · **Block:** M6 · **Shown:** planned · **A list:** Moments (moment, moments)
 - **Data:** `D.wall.moments`
 - **Parts, in order:** `exp:moment` A moment
 - **Unity:** WallMomentDefinition (Show, Journey), its TimeState track
@@ -1781,11 +1858,11 @@ Acts and a scene's parts are read by reference, never copied. A journey's stops 
 |---|---|---|---|---|
 | **A show** | decided | `D.wall.moments` | `exp:moment` | Its Media here in order. |
 | › How to watch | decided | `D.wall.moments` | `exp:moment` | Asked once a visit: On your phone, like a film · On the wall · Not now; On the phone (the whole wall, then the glide to each part); On the wall (the aim target and its edge arrow). |
-| › The good spot · The tour's end → 3.1.3 | decided |  | `exp:moment` | The move-back guide's share of the wall in view; the tour ends by 3.1.3's A spot to watch the show. |
+| › The good spot · The tour's end → places.the-wall.standing | decided |  | `exp:moment` | The move-back guide's share of the wall in view; the tour ends by 3.1.3's A spot to watch the show. |
 | › Along | decided | `D.wall.moments` | `exp:moment` | Its own time · The day; along the day: each Day stop's share (Normal and Deep; Quick: Not reached), a part's At (hour), a still's hour. |
 | A journey | decided | `D.wall.moments` | `exp:moment` | Its scene (a link), its stops (each an act or a stop from 3.1.4, its seconds per depth, its line; Remove this stop; + Add a stop, the next stop of its axis or zoom), How to watch, Its end (passive: the quiet, then The rebuilding line), Its hook, Who and when (passive). |
-| The morning of 1 November | decided | `D.wall.moments` | `exp:moment` | The journey over the earthquake zoom's hours. |
-| A day in 1700 | later · M6 | `D.wall.moments` | `exp:moment` | A show along The day (its Along data only so far). *Note: Designed in L6.* |
+| A journey over a zoom's hours | decided | `D.wall.moments` | `exp:moment` | The journey over the earthquake zoom's hours. *Note: This wall's example: The morning of 1 November.* |
+| A show along the day | later · M6 | `D.wall.moments` | `exp:moment` | A show along The day (its Along data only so far). *Note: Designed in L6. This wall's example: A day in 1700.* |
 | How one starts: a date | later · M6 |  | `exp:moment` | A moment that starts on its date. *Note: Designed in L6.* |
 
 #### 6.4 · Stories [I]
@@ -1794,7 +1871,7 @@ Acts and a scene's parts are read by reference, never copied. A journey's stops 
 
 One Story record on beats (When + Where + What), read by one function. The first row lists every card's story, read only.
 
-- **Owner:** Stories and moments · **Status:** decided · **Block:** M6 · **Shown:** planned · **A list:** Stories (story, stories)
+- **Scope:** Wall · **Owner:** Stories and moments · **Status:** decided · **Block:** M6 · **Shown:** planned · **A list:** Stories (story, stories)
 - **Data:** `D.wall.stories`
 - **Parts, in order:** `exp:story` A story
 - **Unity:** StoryDefinition, StoryBeat, StoryRule, StoryRunner, HonestyLabelView
@@ -1824,7 +1901,7 @@ Any value keyed by a place is not the Guide's: it lives in Places › the POI �
 
 Their records are Library › 5.1's today.
 
-- **Owner:** The guide · **Status:** later · **Block:** M14 · **Shown:** later
+- **Scope:** App · **Owner:** The guide · **Status:** later · **Block:** M14 · **Shown:** later
 - **Data:** `media/guide/`
 - **Parts, in order:** `gd:media` Media (new; later)
 - **Unity:** Guide/Editor/Media
@@ -1842,7 +1919,7 @@ Their records are Library › 5.1's today.
 
 The mascot's character and liveliness vary by Audience (cells); its default look pick by Style.
 
-- **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
 - **Data:** `D.guide`
 - **Unity:** GuideConfig, GuideVoiceSettings
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -1852,7 +1929,7 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 
 *who it is, its character, its 3D model and props*
 
-- **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
 - **Data:** `D.guide.azuModel`
 - **Parts, in order:** `s7mascot` The mascot's words · `s7who` Who · `gt:look` Look (Lab: `gt:look`, `set:guide.mascot`) · `gt:tools` Model tools (LAB)
 - **Unity:** MascotProp (on the head bone)
@@ -1861,9 +1938,9 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Who | decided | `D.guide` | `s7who` | Its name and who it is. |
+| Who | decided | `D.guide` | `s7who` | Its name and who it is. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 | Character | decided | `D.guide.azuModel` | `gt:look` | The character per audience (a cell by Audience): its 3D model, its still picture, preview; Visitor may change it. |
-| Model | decided | `D.guide` | `gt:look` | The 3D model. |
+| Model | decided | `D.guide` | `gt:look` | The 3D model. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 | Props | decided | `D.guide.props` | `gt:look` | A look-asset list (the powdered wig, the captain's hat): each with Worn by (its cameo beats) and Try ▶. |
 | Model tools **LAB** | decided | `LAB` | `gt:tools` | The model's clips, Import…, a model from a picture. |
 | The mascot's words (Aa) | decided | `D.words.tx` | `s7mascot` | Aa. |
@@ -1874,7 +1951,7 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 
 *its voice and who may hear which, its speed, the answers, the music under it*
 
-- **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
 - **Data:** `D.guide.voice`
 - **Parts, in order:** `gt:voice` Voice and guide (Lab: `gt:voice`, `s7vg`, `s7voice`, `set:guide.voice`, `set:guide.speed`, `set:guide.music`)
 - **Unity:** GuideVoiceService, GuideVoiceSettings
@@ -1887,15 +1964,15 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 | A line with no recording | decided | `D.guide.voice` | `gt:voice` | What plays when a line has no render. |
 | The cameo voice (read only) | decided |  | `gt:voice` | Passive: a man's cameo is the set's voice lowered (pitch −10 %, rate −8 %); a woman's is the set's other voice. |
 | Spoken answer · Voice of the answers | decided | `D.guide.voice` | `gt:voice` | How Ask's answers sound. |
-| ElevenLabs model **DEV** | decided | `D.guide.voice` | `gt:voice` | The render engine's model. |
+| Voice render model **DEV** | decided | `D.guide.voice` | `gt:voice` | The render engine's model. *Note: This wall's example: ElevenLabs.* |
 | Voice in this browser **LAB** | decided | `LAB` | `gt:voice` | The browser's own voice. |
-| Music | decided | `D.guide` | `gt:voice` | Music bed (Visitor may change it), Music volume, Under the voice, Track (a pick from 7.0; its credit is the file's record), Playing now. |
+| Music | decided | `D.guide` | `gt:voice` | Music bed (Visitor may change it), Music volume, Under the voice, Track (a pick from 7.0; its credit is the file's record), Playing now. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 
 ##### 7.1.3 · Speech on screen and captions [D]
 
 *how its words show while it speaks, and the captions*
 
-- **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
 - **Data:** `D.guide`
 - **Parts, in order:** `gt:speech` Speech on screen · `s7cap` Captions (Lab: `s7cap`, `set:guide.captions`)
 - **Unity:** Guide/Editor/Captions
@@ -1903,17 +1980,18 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Highlight what is read | decided | `D.guide` | `gt:speech` | Highlight style, Trail, Glide. |
-| Where the words show | decided | `D.guide` | `gt:speech` | Words during a tour (In the balloon, the default; at text L and in the card the teleprompter), Its height, A tip's bubble. |
-| The panels | decided | `D.guide` | `gt:speech` | The Mini, the open panel and the teleprompter; the panels in dark mode; Try. |
-| Captions | decided | `D.guide` | `s7cap` | On (Visitor may change it) and their look. |
-| Ask when the sound is off | decided | `D.guide` | `s7cap` | On · Off: the in-tour ask. |
+| Highlight what is read | decided | `D.guide` | `gt:speech` | Highlight style, Trail, Glide. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
+| Where the words show | decided | `D.guide` | `gt:speech` | Words during a tour (In the balloon, the default; at text L and in the card the teleprompter), Its height, A tip's bubble. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
+| The panels | decided | `D.app.components.panel.light` | `gt:speech` | The Mini, the open panel and the teleprompter; the panels in dark mode; Try. |
+| The Mini player → app.design-system.ui-components | decided |  | `gt:speech` | Reference: the Mini is the shared Mini player (1.2.4). |
+| Captions | decided | `D.guide` | `s7cap` | On (Visitor may change it) and their look. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
+| Ask when the sound is off | decided | `D.guide` | `s7cap` | On · Off: the in-tour ask. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 
 ##### 7.1.4 · Manner and moments [D]
 
 *how big, how lively, how it speaks and moves; its introduction and its walk*
 
-- **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
 - **Data:** `D.guide`
 - **Parts, in order:** `gt:manner` Manner · `gt:moments` The mascot's moments
 - **Unity:** AzuDirector
@@ -1921,16 +1999,16 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Size · Liveliness · Mouth · How it moves · Moods | decided | `D.guide` | `gt:manner` | Liveliness is a cell by Audience. |
-| Where the mascot waits while the words scroll | decided | `D.guide` | `gt:manner` | Beside the words (the default) · By the ✦. |
-| Tap on the mascot · Try | decided | `D.guide` | `gt:manner` | What a tap does. |
-| Introduction · Walks to the wall · Try | decided | `D.guide` | `gt:moments` | When it introduces itself, and its walk to the wall. |
+| Size · Liveliness · Mouth · How it moves · Moods | decided | `D.guide` | `gt:manner` | Liveliness is a cell by Audience. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
+| Where the mascot waits while the words scroll | decided | `D.guide` | `gt:manner` | Beside the words (the default) · By the ✦. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
+| Tap on the mascot · Try | decided | `D.guide` | `gt:manner` | What a tap does. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
+| Introduction · Walks to the wall · Try | decided | `D.guide` | `gt:moments` | When it introduces itself, and its walk to the wall. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 
 ##### 7.1.5 · Gestures [D]
 
 *the gesture library: placement, expression, attention, idle*
 
-- **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
 - **Data:** `D.guide.gestures`, `D.guide.gestureGain`, `D.guide.gestureGrow`, `D.guide.idleOn`
 - **Parts, in order:** `gt:gestures` Gestures
 - **Unity:** AzuGesture, GestureLibrary, AzuDirector
@@ -1948,7 +2026,7 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 
 *the insistence ladder, one per audience*
 
-- **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
 - **Data:** `D.guide.ladder`
 - **Parts, in order:** `gt:ladder` Asking the visitor
 - **Unity:** AzuLadder, RequestRunner
@@ -1963,9 +2041,9 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 
 *the story told: from the card, focus, the panel, the ways in, in the world and its end*
 
-- **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
 - **Data:** `D.guide`, `D.tour.tours`, `D.app.effectPolicy.tour`
-- **Parts, in order:** `gt1:rules` The tour's fixed rules (Lab: `gt1`) · `s7auto` Tour from the card · `s7more` Tell me more · `s7focus` Focus · `s7move` The tour's movement · `s7dock` Guide panel (Lab: `s7dock`, `s7tour`) · `gt:ways` Ways in (Lab: `gt:ways`, `s7gbtn`, `s7hero`, `s7resume`) · `gt:world` In the world · `s7end` The tour's end · `gt:stories` Stories (Stories and moments)
+- **Parts, in order:** `gt1:rules` The tour's fixed rules (Lab: `gt1`) · `s7auto` Tour from the card · `s7more` Tell me more · `s7focus` Focus · `s7move` The tour's movement · `s7dock` Guide panel (Lab: `s7dock`, `s7tour`) · `gt:ways` Ways in (Lab: `gt:ways`, `s7gbtn`, `s7hero`, `s7resume`) · `gt:world` In the world · `s7end` The tour's end
 - **Unity:** GuideConfig, WorldTourController, TourStageResolver
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Never owns:** a place's script and end picks (→ 3.3.7); captions and music (→ 7.1.2, 7.1.3); the Header's Start and the Guide block (→ 4.3); What next? (→ 1.3); a quiz's wait (→ 7.3)
@@ -1973,20 +2051,20 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Fixed rules (read only) | decided |  | `gt1:rules` | Passive: the tour's rules. |
-| Tour from the card | decided | `D.guide` | `s7auto` | With AI, words a step, teaser words, the mascot's intro lines per block kind. |
-| Tell me more | decided | `D.guide` | `s7more` | A block's deeper parts, told by importance. |
-| Focus · the spotlight, the demo hand and the beat card | decided | `D.guide` | `s7focus` | How the told place is shown. |
-| The tour's movement | decided | `D.guide` | `s7move` | How the guide moves between stops. |
-| Guide panel | decided | `D.guide` | `s7dock` | Look, words, voice moving, speed button, starts at, controls at Mini, the talk button, sounds, suggested questions shown; Tour controls' words (Aa). |
-| Ways in | decided | `D.guide` | `gt:ways` | The Guide button (icon, side, label folds), the ✦ menu and its entries (Things to try, How to use the card, What next?, Today's city), Start the guide glows, Continue the tour; the ✦ menu at Half shows the card's own items only (a fixed rule). |
-| The ✦ menu (item list) | later · M5 | `D.guide` | `gt:ways` | The ✦ menu's actions, grouped Play ›, Through time ›, Watch ›; today's order the default. Pins and conditions live in each action (pin, offers). *Item list: ActionRegistry, scope guide.* *Note: Designed in L5; the key is set then.* |
-| In the world | decided | `D.guide` | `gt:world` | Where the tour plays (On the wall, the default with the camera · In the card) and the balloon's size per stage. |
+| Tour from the card | decided | `D.guide` | `s7auto` | With AI, words a step, teaser words, the mascot's intro lines per block kind. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
+| Tell me more | decided | `D.guide` | `s7more` | A block's deeper parts, told by importance. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
+| Focus · the spotlight, the demo hand and the beat card | decided | `D.guide` | `s7focus` | How the told place is shown. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
+| The tour's movement | decided | `D.guide` | `s7move` | How the guide moves between stops. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
+| Guide panel | decided | `D.guide` | `s7dock` | Look, words, voice moving, speed button, starts at, controls at Mini, the talk button, sounds, suggested questions shown; Tour controls' words (Aa). *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
+| The Mini player → app.design-system.ui-components | decided |  | `s7dock` | Reference: the guide panel's Mini is the shared Mini player (1.2.4). |
+| Ways in | decided | `D.guide` | `gt:ways` | The Guide button (icon, side, label folds), the ✦ menu and its entries (Things to try, How to use the card, What next?, Today's city), Start the guide glows, Continue the tour; the ✦ menu at Half shows the card's own items only (a fixed rule). *until guide.the-tour.the-star-menu.* *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
+| The ✦ menu (item list) | later · M5 | `D.guide` | `gt:ways` | The ✦ menu's actions, grouped Play ›, Through time ›, Watch ›; today's order the default. Pins and conditions live in each action (pin, offers). *Item list: ActionRegistry, scope guide.* *Note: Designed in L5; the key is set then. Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
+| In the world | decided | `D.guide` | `gt:world` | Where the tour plays (On the wall, the default with the camera · In the card) and the balloon's size per stage. *effect: unproven in the Lab.* *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 | During a tour: the rest of the wall | decided | `D.app.effectPolicy.tour` | `gt:world` | Dimmed (the default: the told place in the spotlight) · As is. *Note: Moved from 1.5 Policy (P12); its data key stays.* |
-| Where to stand → 3.1.3 | decided |  | `gt:world` | Passive: as a tour starts on the wall, the pill names the safe standing spot whose reach holds the place (3.1.3), once a spot a visit. |
+| Where to stand → places.the-wall.standing | decided |  | `gt:world` | Passive: as a tour starts on the wall, the pill names the safe standing spot whose reach holds the place (3.1.3), once a spot a visit. |
 | The tour balloon's sizes (read only) | decided |  | `gt:world` | Read only: the Bead, Caption and Panel sizes, the string, the spring. |
-| The tour's end | decided | `D.guide` | `s7end` | The end line and the scroll to the showcase; its rules and templates' words. |
-| What next? → 1.9.1 | decided |  | `s7end` | Reference to 1.3 › What next?, where its sections live. *Note: P10.* |
-| Stories (Aa) | decided | `D.words.tx` | `gt:stories` | The story words: the kinds, People say, Look up, Another story here, the offer (Aa). |
+| The tour's end | decided | `D.guide` | `s7end` | The end line and the scroll to the showcase; its rules and templates' words. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
+| What next? → app.after-the-visit.what-next | decided |  | `s7end` | Reference: What next? is 1.9.1's (the element's one home). *Note: P10.* |
 
 #### 7.3 · Games on the tour [D]
 
@@ -1994,7 +2072,7 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 
 The tour's pacing of its games. Guess the year is 6.2's game with an On the tour mode; the quiz rally's Along a route is 6.2's. These rows vary by Audience, and At most a tour by Depth (cells).
 
-- **Owner:** The guide · **Status:** decided · **Block:** M7 · **Shown:** planned
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M7 · **Shown:** planned
 - **Data:** `D.guidance`
 - **Parts, in order:** `gd:g:ontour` Games on the tour · `s7coach` A quiz's wait (was on 7.2)
 - **Unity:** GuidanceCatalog (group ontour)
@@ -2006,10 +2084,10 @@ The tour's pacing of its games. Guess the year is 6.2's game with an On the tour
 | On · one beat per · At most a tour | decided | `D.guidance.kinds` | `gd:g:ontour` | At most a tour is a cell by Depth (Quick 2, Normal 3, Deep 5); its Shown (the tags). |
 | The games' Liveliness | decided | `D.guidance.kinds` | `gd:g:ontour` | As the mascot · Calm: which games play (not the mascot's liveliness). |
 | The quiz | decided | `D.guidance.kinds` | `gd:g:ontour` | The tour's finale, from the place's questions (3.3.7). |
-| Guess the year on the tour → 6.2 | decided |  | `gd:g:ontour` | Reference to 6.2 › Guess the year's On the tour mode. |
+| Guess the year on the tour → exp.games | decided |  | `gd:g:ontour` | Reference to 6.2 › Guess the year's On the tour mode. |
 | Don't say it! · Find it on the wall · the breather | decided | `D.guidance.kinds` | `gd:g:ontour` | Each game's rules and its Shown (Don't say it!'s tap window and false taps; Find it's give up and hint after). |
-| Asking during a game | decided | `D.guidance.kinds` | `gd:g:ontour` | What the guide may ask while a game runs. |
-| A quiz's wait | decided | `D.guide` | `s7coach` | Quiz hint, Insists, Waits and its words. *Note: Moved from 7.2 (P12).* |
+| Asking during a game | decided | `D.guide.gaOn, D.guide.gaBack, D.guide.gaBackS, D.guide.gaH1, D.guide.gaH2, D.guide.gaH3, D.guide.gaStrict` | `gd:g:ontour` | What the guide may ask while a game runs. *Note: Split in L7: one key per row.* |
+| A quiz's wait | decided | `D.guide` | `s7coach` | Quiz hint, Insists, Waits and its words. *Note: Moved from 7.2 (P12). Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 
 #### 7.4 · The mascot speaks up [D]
 
@@ -2017,7 +2095,7 @@ The tour's pacing of its games. Guess the year is 6.2's game with an On the tour
 
 How often the mascot speaks unprompted: Talkativeness and Azu's offers sit together.
 
-- **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · **Shown:** planned
 - **Data:** `D.guidance`, `D.wall.offers`
 - **Parts, in order:** `gt4` Guidance · `exp:offers` Azu's offers (was on 6.0)
 - **Unity:** GuidanceCatalog asset
@@ -2029,11 +2107,11 @@ How often the mascot speaks unprompted: Talkativeness and Azu's offers sit toget
 | Talkativeness | decided | `D.guidance.pace` | `gt4` | The pace (a tip at most every N s) and the ratio (each kind's weight at the start and at the end of the visit): cells by Audience × Depth. |
 | Overall | decided | `D.guidance` | `gt4` | Remember across visits, Show less, the cue room, freshness, the learning. |
 | The groups and their items (list) | decided | `D.guidance.items` | `gt4` | Each item with its words (content cells), its Shown (in Only if) and its gesture (in Show, with its mark). Each item's Button is a pick from the app's actions (ActionRegistry, scope guide; show and hunt are actions). |
-| Azu the mascot | decided | `D.guidance` | `gt4` | Whether the mascot joins the coach mark and the tips (a cell by Audience). |
+| The mascot joins | decided | `D.guidance` | `gt4` | Whether the mascot joins the coach mark and the tips (a cell by Audience). *Note: This wall's example: Azu the mascot.* |
 | What's in view · Fun · sequences | decided | `D.guidance` | `gt4` | The one What's in view switch; joke picks and seasonal lines; How to use the card. |
 | Lines no single place owns · the suggested next place | decided | `D.guidance` | `gt4` | Wall-wide or zone remarks; the mascot's suggestion (What next? opens it). |
-| Azu's offers | decided | `D.wall.offers` | `exp:offers` | How often (Rarely · Sometimes · Off) for every unprompted offer (the ambient offer's moment, a look suggestion, the in-tour asks); the asks with their moments (passive); their words (Aa). |
-| First pages → 1.3 | decided | `D.guidance.kinds` | `gt4` | Reference to 1.3 › Onboarding (Edit in App ›). |
+| The mascot's offers | decided | `D.wall.offers` | `exp:offers` | How often (Rarely · Sometimes · Off) for every unprompted offer (the ambient offer's moment, a look suggestion, the in-tour asks); the asks with their moments (passive); their words (Aa). *Note: This wall's example: Azu's offers.* |
+| First pages → app.screens | decided | `D.guidance.kinds` | `gt4` | Reference to 1.3 › Onboarding (Edit in App ›). |
 | The coach mark | later · M5 |  | `gt4` | The coach mark's look and moments. *Note: Designed in L5.* |
 
 #### 7.5 · Ask the mascot [D]
@@ -2042,7 +2120,7 @@ How often the mascot speaks unprompted: Talkativeness and Azu's offers sit toget
 
 For the pilot, Ask runs with real AI on the developer's own device: the key is pasted once in a development-build-only field and kept in the device's secure storage; never in the build or in git.
 
-- **Owner:** The guide · **Status:** decided · **Block:** M5 · M15 · **Shown:** planned
+- **Scope:** App · **Owner:** The guide · **Status:** decided · **Block:** M5 · M15 · **Shown:** planned
 - **Data:** `D.agent`
 - **Parts, in order:** `s7ask` What the visitor sees (Lab: `gt3`, `s7ask`) · `s7cam` Ask about the view · `gt:know` Knowledge · `s7agent` The engine (DEV)
 - **Unity:** GuideConfig (Ask); Runtime/AI (Ask, agent tools)
@@ -2051,7 +2129,7 @@ For the pilot, Ask runs with real AI on the developer's own device: the key is p
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | What the visitor sees | decided | `D.agent` | `s7ask` | Answers from, link cards, the trace under each answer, the answers' voice; the panel's and the answers' words (Aa). |
-| Ask about the view | decided | `D.agent` | `s7cam` | Shows What's in view's state (Edit › to 7.4); the Make me a route chip. |
+| Ask about the view | decided | `D.wall.camCfg` | `s7cam` | Shows What's in view's state (Edit › to 7.4); the Make me a route chip. *Note: Split in L5: one key per row.* |
 | Knowledge | decided | `D.agent` | `gt:know` | App context, What is sent, Photo of the view, What it reads, General knowledge. |
 | Its tools | decided | `D.agent` | `gt:know` | Targets and Actions in the app: list_add (Add to my list), set_time (Auto: moves the wall's time), show_today (Auto: draws a place's spot today and says how far). |
 | The engine **DEV** | decided | `D.agent` | `s7agent` | Guide mode, the model, its limits (longest answer, cost, model steps, timeout, questions a session), inputs (text and voice). |
@@ -2066,7 +2144,7 @@ For the pilot, Ask runs with real AI on the developer's own device: the key is p
 
 Last in the tab. Start the app and the clock are the preview bar's (0.4).
 
-- **Owner:** Lab only (never built in Unity) · **Status:** decided · **Block:** none · **Shown:** LAB
+- **Scope:** App · **Owner:** Lab only (never built in Unity) · **Status:** decided · **Block:** none · **Shown:** LAB
 - **Data:** `LAB`, `ui`
 - **Parts, in order:** `gt0` Test (LAB) · `s7vtest` Voice test (LAB) · `guide:json` The guide's json box (LAB)
 - **Unity:** none: each section's Test sub-foldout
@@ -2091,7 +2169,7 @@ The terms are one list the search and the card both read. The Texts check lists 
 
 *the wall's languages, for every text*
 
-- **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Scope:** Wall · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
 - **Data:** `D.wall.langs`
 - **Parts, in order:** `w1` Languages
 - **Unity:** LanguageService; card_settings.languages; Unity Localization
@@ -2099,9 +2177,9 @@ The terms are one list the search and the card both read. The Texts check lists 
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| The languages (list) | decided | `D.wall.langs` | `w1` | Locales, fallback, another region; Opens in (a reference to 1.1 The visitor's defaults). |
-| Ready for visitors (read only) | decided |  | `w1` | Read only: words, voice coverage, grammar pack. |
-| Ready for visitors: alt text and captions | decided |  | `w1` | N of M. |
+| The languages (list) | decided | `D.wall.langs.list` | `w1` | Locales, fallback, another region, and Opens in (its home: 1.1 and 3.1.1 refer here). *Publish 9.1 (warn); default null.* *Note: Array {code,name,locale}; fallback, opensIn and near are siblings (D.wall.langs.*).* |
+| Ready for visitors (read only) | decided |  | `w1` | Read only: words, voice coverage, grammar pack. *Publish 9.3 (warn).* |
+| Ready for visitors: alt text and captions (read only) | decided |  | `w1` | N of M. *Publish 9.3 (warn); source WordCoverageRule.* |
 
 #### 8.2 · Terms [D]
 
@@ -2109,7 +2187,7 @@ The terms are one list the search and the card both read. The Texts check lists 
 
 Each term has a Kind; the interests (kind Interest) are the wall's interests, read by 3.3.1, 4.7, 6.1 and 2.6.
 
-- **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** built
+- **Scope:** Wall · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** built
 - **Data:** `D.wall.terms`, `glossary`, `synonym_groups`
 - **Parts, in order:** `w2` Terms
 - **Unity:** CardGlossary.cs; Synonym Groups (SearchFilter.cs); TermEntry
@@ -2117,9 +2195,9 @@ Each term has a Kind; the interests (kind Interest) are the wall's interests, re
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Each term (list) | decided | `D.wall.terms` | `w2` | Its words, definition and page in every language; Used by; Try a word. |
-| Kind | decided | `D.wall.terms` | `w2` | Glossary · Synonyms · Person · Style · Era (a span of years) · Function (a short phrase) · Motif · Interest; a passive Used by n places. |
-| An Era's Short name | decided | `D.wall.terms` | `w2` | Every language, optional: the era's short form on Expert's ruler. |
+| Each term (list) | decided | `D.wall.terms` | `w2` | Its words, definition and page in every language; Used by; Try a word. *default null.* *Note: Array; each term's words are cells by language (name, def, page: scope.js D.wall.terms.*.def/name).* |
+| Kind | decided | `D.wall.terms[].kind` | `w2` | Glossary · Synonyms · Person · Style · Era (a span of years) · Function (a short phrase) · Motif · Interest; a passive Used by n places. *options Glossary · Person · Style · Era · Function · Motif · Interest; default "".* *Note: Kinds as stored. No Editor control for it in the Lab, and Synonyms has no stored kind (a glossary-less row with no definition, terms t4-t7, is search-only): row name lists Synonyms but it is derived.* |
+| An Era's Short name (Aa) | decided | `D.wall.terms.*.short` | `w2` | Every language, optional: the era's short form on Expert's ruler. *cell language; default null.* *Note: Era terms only; a bilingual T() word, not declared in SCOPE_FIELDS (no scope cell today); no Editor control found.* |
 | + Add an interest (button) | decided | `D.wall.terms` | `w2` | A new term of kind Interest. |
 
 #### 8.3 · Texts check [V]
@@ -2128,7 +2206,7 @@ Each term has a Kind; the interests (kind Interest) are the wall's interests, re
 
 Nothing of its own: each word with Lives in and Go to; it edits the same value as at its home.
 
-- **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** built
+- **Scope:** Wall · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** built
 - **Data:** `D.words.tx`
 - **Parts, in order:** `w3` Texts check
 - **Unity:** CardStrings.asset; Unity Localization tables
@@ -2136,9 +2214,127 @@ Nothing of its own: each word with Lives in and Go to; it edits the same value a
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Every visitor word [V] | decided | `D.words.tx` | `w3` | Interface, content, words inside components, questions, jokes, audience words, the hero's title, Open Row words, interest names: with Lives in and Go to. |
-| Filters | decided | `ui` | `w3` | Missing a language, Empty, Interface, Content, Media, New, Retired, App texts. |
+| Every visitor word [V] | decided | `D.words.tx` | `w3` | Interface, content, words inside components, questions, jokes, audience words, the hero's title, Open Row words, interest names: with Lives in and Go to. *Publish 9.3 (warn).* |
+| **Filters** | decided |  | `w3` | Missing a language, Empty, Interface, Content, Media, New, Retired, App texts. |
+| › Filter | decided | `ui.txf` | `w3` | Which texts the check lists. *options All · Interface · Content · Empty · New · Retired · App texts; default "all".* *Note: The row text also lists Media and Missing-a-language; the Lab has no such chip (Empty = 'missing').* |
+| › Find a text | decided | `ui.txq` | `w3` | Find a text by its words. *default "".* *Note: Free text.* |
 | Export · import (button) **DEV** | decided |  | `w3` | For translators. |
+
+### Tab 9 · Publish
+
+**Block:** M2c · **Shown:** planned
+
+> Is this wall ready, and what stops a build: every line a state, a count and Go to › its home. Warnings never block; only 9.6's errors and 9.7 stop a build.
+
+Generated from the rows' check (group 9.1-9.7, severity warn · blocks-build); it stores nothing.
+
+#### 9.1 · Setup [V]
+
+*the journey, one line a step: wall, languages, tracking, standing, places*
+
+Stores nothing: each line is a state, a count and Go to › its home (the home row's check).
+
+- **Scope:** Wall · **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M2c · **Shown:** planned
+- **Parts, in order:** `pub:setup` Setup (new; M2c)
+- **Unity:** PoiEditor/Editor/Publish (generated from the rows' check)
+- **Test:** its lines resolve to their homes (render_index.py)
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| Its lines [V] | decided |  | `pub:setup` | One line per home row whose check names 9.1: its state, its count, Go to ›. *reads words.languages.the-languages, places.the-wall.tracking.the-wall-s-scale, places.the-wall.standing.safe-standing-spots, places.a-zone.a-section.* |
+
+#### 9.2 · Content [V]
+
+*per section: places with a card, a guide script, alt text; empty cells*
+
+Stores nothing: each line is a state, a count and Go to › its home (the home row's check).
+
+- **Scope:** Wall · **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M3 · **Shown:** planned
+- **Parts, in order:** `pub:content` Content (new; M3) · `tools:ready` Readiness and publishing (new)
+- **Unity:** PoiEditor/Editor/Publish (generated from the rows' check)
+- **Test:** its lines resolve to their homes (render_index.py)
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| Its lines [V] | decided |  | `pub:content` | One line per home row whose check names 9.2: its state, its count, Go to ›. *reads tools.the-scope-bar.n-empty.* |
+| The readiness report [V] | decided |  | `tools:ready` | Per section: places with a card, a guide script, alt text, credits; the content counts. Warns only. |
+
+#### 9.3 · Words [V]
+
+*missing a language, empty, new; voice coverage, grammar pack, alt text and captions*
+
+Stores nothing: each line is a state, a count and Go to › its home (the home row's check).
+
+- **Scope:** Wall · **Owner:** Services · **Status:** decided · **Block:** M2 · **Shown:** planned
+- **Parts, in order:** `pub:words` Words (new; M2)
+- **Unity:** PoiEditor/Editor/Publish (generated from the rows' check)
+- **Test:** its lines resolve to their homes (render_index.py)
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| Its lines [V] | decided |  | `pub:words` | One line per home row whose check names 9.3: its state, its count, Go to ›. *reads words.texts-check.every-visitor-word, words.languages.ready-for-visitors, words.languages.ready-for-visitors-alt-text-and-captions.* |
+
+#### 9.4 · Media and rights [V]
+
+*the review queue, each card's warnings, credits, rights and licences*
+
+Stores nothing: each line is a state, a count and Go to › its home (the home row's check).
+
+- **Scope:** Wall · **Owner:** Services · **Status:** decided · **Block:** M2 · M14 · **Shown:** planned
+- **Parts, in order:** `pub:media-and-rights` Media and rights (new; M2)
+- **Unity:** PoiEditor/Editor/Publish (generated from the rows' check)
+- **Test:** its lines resolve to their homes (render_index.py)
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| Its lines [V] | decided |  | `pub:media-and-rights` | One line per home row whose check names 9.4: its state, its count, Go to ›. *reads library.all-media.review-queue, places.a-poi.card.the-card-s-warnings, library.labels-credits-and-partners.the-credits-page-s-contents.* |
+| Before publishing [V] | later · M14 |  | `tools:ready` | Missing credits, rights and licences listed. Warns; never blocks the build, tests or Play. |
+
+#### 9.5 · Size and budget [V]
+
+*the wall's budget, the packs' sizes, the base size against its cap*
+
+Stores nothing: each line is a state, a count and Go to › its home (the home row's check).
+
+- **Scope:** Wall · **Owner:** Services · **Status:** decided · **Block:** M2 · M3 · **Shown:** planned
+- **Parts, in order:** `pub:size-and-budget` Size and budget (new; M2)
+- **Unity:** PoiEditor/Editor/Publish (generated from the rows' check)
+- **Test:** its lines resolve to their homes (render_index.py)
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| Its lines [V] | decided |  | `pub:size-and-budget` | One line per home row whose check names 9.5: its state, its count, Go to ›. *reads places.the-wall.on-the-wall.budget, library.packs.the-packs.* |
+
+#### 9.6 · Data checks [V]
+
+*the validator's findings by name, errors then warnings; the config checks*
+
+Stores nothing: each line is a state, a count and Go to › its home (the home row's check).
+
+- **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M2c · **Shown:** planned
+- **Parts, in order:** `pub:data-checks` Data checks (new; M2c)
+- **Unity:** PoiEditor/Editor/Publish (generated from the rows' check)
+- **Test:** its lines resolve to their homes (render_index.py)
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| Its lines [V] | decided |  | `pub:data-checks` | One line per home row whose check names 9.6: its state, its count, Go to ›. *reads tools.unity-s-developer-chrome.validator-findings, tools.unity-s-developer-chrome.config-checks.* |
+
+#### 9.7 · Before a build [V]
+
+*stand-in markers, developer switches, the open scene, the last bake, Build*
+
+Stores nothing: each line is a state, a count and Go to › its home (the home row's check).
+
+- **Scope:** Editor · **Owner:** The Editor (POI Editor) · **Status:** decided · **Block:** M2c · **Shown:** planned
+- **Parts, in order:** `pub:before-a-build` Before a build (new; M2c) · `pub:build` Build (new; DEV; M2c)
+- **Unity:** PoiEditor/Editor/Publish (generated from the rows' check)
+- **Test:** its lines resolve to their homes (render_index.py)
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| Its lines [V] | decided |  | `pub:before-a-build` | One line per home row whose check names 9.7: its state, its count, Go to ›. *reads tools.unity-s-developer-chrome.stand-in-markers, tools.unity-s-developer-chrome.dev-switches-on, tools.unity-s-developer-chrome.open-scene-and-bake.* |
+| Build (button) **DEV** | decided |  | `pub:build` | Builds the app; refused while a 9.6 error or a 9.7 line stands. |
 
 ### 4.9 · The clean-ups' record
 
@@ -2182,6 +2378,24 @@ What the clean-ups retired, renamed and moved: version 0 from the Lab's tree and
 | Button groups | 1.3.5 | W's button groups (Radial ring, Capsule, Links in the tag, Dock, Tiles): the composer's Buttons place and Button look parts. | L2c |
 | Button labels · when the phone moves · Ask field | 1.3.5 | Merged: each button's words are its item's (Buttons, Media, From the search: Words, Aa); how the panel follows the phone is Compose › Facing. | L2c |
 | The tag looks | 2.3 | Merged into On tap's composer: the tag's family (label, chip, card, immersive, panel) is Compose › Body and the recipes (1.3.5); a level's label at rest is 2.3 › The marker label looks. | L2c |
+| 2.6 › Today's city (a reference) | 2.6 | Find and Today's city sit on one tab now (1.3.7, 1.3.6): the switch is 1.3.6's own row. | L2d |
+| 1.2.2 › Colour roles | 1.2.2 | Merged into one developer row, Tokens (11 families): the tokens are read only, pinned by tests; authors change the look through 1.2.1's knobs and 1.2.4's options. | L2d |
+| 1.2.2 › Tints · Gradient | 1.2.2 | Merged into one developer row, Tokens (11 families): the tokens are read only, pinned by tests; authors change the look through 1.2.1's knobs and 1.2.4's options. | L2d |
+| 1.2.2 › Type sizes | 1.2.2 | Merged into one developer row, Tokens (11 families): the tokens are read only, pinned by tests; authors change the look through 1.2.1's knobs and 1.2.4's options. | L2d |
+| 1.2.2 › Space | 1.2.2 | Merged into one developer row, Tokens (11 families): the tokens are read only, pinned by tests; authors change the look through 1.2.1's knobs and 1.2.4's options. | L2d |
+| 1.2.2 › Radius | 1.2.2 | Merged into one developer row, Tokens (11 families): the tokens are read only, pinned by tests; authors change the look through 1.2.1's knobs and 1.2.4's options. | L2d |
+| 1.2.2 › Lines and outlines | 1.2.2 | Merged into one developer row, Tokens (11 families): the tokens are read only, pinned by tests; authors change the look through 1.2.1's knobs and 1.2.4's options. | L2d |
+| 1.2.2 › Shadows and elevation | 1.2.2 | Merged into one developer row, Tokens (11 families): the tokens are read only, pinned by tests; authors change the look through 1.2.1's knobs and 1.2.4's options. | L2d |
+| 1.2.2 › Glass | 1.2.2 | Merged into one developer row, Tokens (11 families): the tokens are read only, pinned by tests; authors change the look through 1.2.1's knobs and 1.2.4's options. | L2d |
+| 1.2.2 › Motion | 1.2.2 | Merged into one developer row, Tokens (11 families): the tokens are read only, pinned by tests; authors change the look through 1.2.1's knobs and 1.2.4's options. | L2d |
+| 1.2.2 › Alphas | 1.2.2 | Merged into one developer row, Tokens (11 families): the tokens are read only, pinned by tests; authors change the look through 1.2.1's knobs and 1.2.4's options. | L2d |
+| 1.2.2 › Sizes | 1.2.2 | Merged into one developer row, Tokens (11 families): the tokens are read only, pinned by tests; authors change the look through 1.2.1's knobs and 1.2.4's options. | L2d |
+| 1.2.2 › Layers | 1.2.2 | Merged into one developer row, Tokens (11 families): the tokens are read only, pinned by tests; authors change the look through 1.2.1's knobs and 1.2.4's options. | L2d |
+| 1.2.5 › Cues › Haptics · Strength · Sounds · Volume | 1.2.5 | Merged into 1.4's channel rows (Haptics, Strength, Sounds, Volume): one owner for the cue list and its channels. | L2d |
+| 1.4 › The cues' channels (a reference to 1.2.5) | 1.4 | The channels are 1.4's own rows now (the cue list's one owner). | L2d |
+| 1.4 › Cues (D.app.sound) | 1.4 | Merged into 1.4 › The cues: one list, D.app.cues.cues (its key was wrong). | L2d |
+| 1.5 › Device tier, battery saver, the budget rules | 1.5 | Merged into 1.5 › Performance: the device tier (a read-only line), the frame guard, battery saver, Bright light's threshold. | L2d |
+| 1.2.5 › Frame guard (one bundled row) | 1.2.5 | Moved to 1.5 › Performance as its three rows (budget, over the budget for, back after): a policy number, not a look. | L2d |
 
 **Renamed**
 
@@ -2249,6 +2463,30 @@ What the clean-ups retired, renamed and moved: version 0 from the Lab's tree and
 | You are here · The way to the places | 3.1.2 | 3.1.7 | G |
 | All of Lisbon around you | 3.1.2 | 3.1.7 | G |
 | The tour balloon's sizes | 1.2 | 7.2 | G |
+| On tap (the node, its 20 rows; part tap:looks kept) | 1.3.5 | 2.7 | L2d |
+| Markers by the visit's interest (mk:rank, D.wall.topicRank): a marker look of this wall | 2.6 | 2.4 | L2d |
+| Select, Filter & Search, now Find (its rows; parts g:10, g:10s, g:10f, g:10m kept) | 2.6 | 1.3.7 | L2d |
+| The story words (gt:stories): the Stories domain's words, out of the Guide's tour | 7.2 | 6.0 | L2d |
+| The cues (part ap:uicues): the whole list, its one owner | 1.2.5 | 1.4 | L2d |
+| Bright light from (D.app.brightLight.threshold): a policy number, out of the looks | 1.2.1 | 1.5 | L2d |
+| Readiness and publishing (part tools:ready): tab 9 Publish, its report in 9.2, Before publishing in 9.4 | 0.9 | 9.2 | L2d |
+| Before publishing | 0.9 | 9.4 | L2d |
+
+### 4.9.1 · Lab keys with no row yet
+
+Keys the Lab's code defines that no row names yet, each with the Lab round that gives it its row.
+
+| Keys | Its round |
+|---|---|
+| `D.app.main.noAR` | L3 |
+| `P.guide.*` | L5 |
+| `D.guide.teOn, D.guide.teStart, D.guide.svForget, D.guide.onScroll` | L5 |
+| `D.blocks.family, D.blocks.replay` | L12 |
+| `D.poi.galleryImgs, D.poi.previewRows` | L12 |
+| `D.wall.pois[].world.parts` | L3 |
+| `D.wall.geo.warp, D.wall.geo.terrain, D.wall.geo.shore` | L9 |
+| `D.app.capture.rows.*` | L11 |
+| `D.app.feedback.sus, D.app.feedback.ueqs` | L13 |
 
 ### 4.10 · The Lab's TODO lines, retagged
 
@@ -2267,9 +2505,9 @@ Each TODO line of the Lab's `tree.js` with the round it named (rounds that will 
 | 1.3 | Album: the Collection games (6.2) | after P6 | retired: Collections (6.2), Album: the Collection games (1.3), a Collection's reward (6.0) |
 | 1.3 | Settings and You: Downloads, Detail level, Sound of the place, hand gestures | after P6 | 1.3.3 › Downloads (decided) |
 | 1.4 | UI sounds, the look assets | P4 | 1.4 › UI sounds (decided) |
-| 1.4 | Feedback events: a named event, its haptic and sound | P4 | 1.4 › Cues (decided) |
+| 1.4 | Feedback events: a named event, its haptic and sound | P4 | app.sound-and-haptics.cues |
 | 1.4 | The audio mix: the voice ducks music and the sound of the place | P4 | 1.4 › The audio mix (decided) |
-| 1.5 | Device tier, battery saver, the budget rules | Unity | 1.5 › Device tier, battery saver, the budget rules (Unity-only · M2) |
+| 1.5 | Device tier, battery saver, the budget rules | Unity | app.policy.device-tier-battery-saver-the-budget-rules |
 | 1.5 | The second reviewer | after the merge | 1.5 › The second reviewer (later · M14) |
 | 1.5 | The pack tier budgets and the Wi-Fi rule | after the merge | 1.5 › The pack tier budgets and the Wi-Fi rule (decided) |
 | 1.5 | Hand tracking used | P5 | retired: Settings: Detail level · hand gestures; Policy: Hand tracking used |
@@ -2284,14 +2522,14 @@ Each TODO line of the Lab's `tree.js` with the round it named (rounds that will 
 | 2.4 | A region look's media fill: fit, opacity, plays | P5 | 2.4 › A region look's media fill (later · M3) |
 | 2.4 | The wall's default label and tag picks | P4 | 2.4 › The wall's default label pick (decided) |
 | 2.4 | Symbols: the wall's set and the outline ring sprites | P4 | 2.4 › Symbols (Unity-only · M3) |
-| 2.6 | Voice indicator | P4 | 2.6 › Voice indicator (later · M10) |
-| 2.6 | Minimap: size, projection, bounds | P4 | 2.6 › Minimap: size, projection, bounds (later · M10) |
+| 1.3.7 | Voice indicator | P4 | 1.3.7 › Voice indicator (later · M10) |
+| 1.3.7 | Minimap: size, projection, bounds | P4 | 1.3.7 › Minimap: size, projection, bounds (later · M10) |
 | 2.7 | The simulated alignment error | P4 | retired: 2.7 Test |
 | 2.7 | Notes on the Style and Precision views | P4 | retired: 2.7 Test |
 | 3.1 | Name and config | P4 | 3.1.1 › Name and config (decided) |
 | 3.1 | Tracking: map, reference photo, QR code, fine-lock photos | Unity | 3.1.2 › The Immersal map, reference photo, QR code, fine-lock photos (Unity-only · M3) |
 | 3.1 | The measured alignment error and field-test results | Unity | 3.1.2 › The measured alignment error and field-test results (Unity-only · M3) |
-| 3.1 | Quieter overrides (quiet hours) | Unity | 3.1.1 › Quiet hours (quieter than 1.5) (decided) |
+| 3.1 | Quieter overrides (quiet hours) | Unity | 3.1.1 › Quiet hours (decided) |
 | 3.1 | Rights and permissions | after the merge | 3.1.1 › Rights and permissions (later · M14) |
 | 3.1 | Sources: the wall's bibliography | after the merge | 3.1.1 › Sources (later · M14) |
 | 3.1 | Start from a kit | after P6 | 3.1.1 › Start from a kit (later · M14) |

@@ -163,12 +163,12 @@ const LAB = path.join(__dirname, '..');
   const backL = p.locator('#ed [data-fo="bd:status"] [data-gonode="2.4|cond:table"]').first(); const hasBack = await backL.count(); if (hasBack) { await backL.scrollIntoViewIfNeeded(); await backL.click(); await W(500) }
   const atTable = await J(`[ui.tab,!!ed.querySelector('[data-fo="cond:table"][open]')]`);
   await openEd('global', ['n:2.1', 'cat:table']); const catUsers = await J(`[].map.call(ed.querySelectorAll('[data-fo="cat:table"] [data-gonode]'),function(b){return b.dataset.gonode})`);
-  const backs = await J(`(function(){var out={};[["card",["n:4.3","s3","s3b","bd:quick_facts","bd:related","bd:compare_points"]],["app",["n:1.3","tap:looks","ap:explore","ap:main"]],["global",["n:2.4","mk:looks"]]].forEach(function(t){ui.tab=t[0];ui.level=1;ui.op={};t[1].forEach(function(k){ui.op[k]=true});renderEditor();
+  const backs = await J(`(function(){var out={};[["card",["n:4.3","s3","s3b","bd:quick_facts","bd:related","bd:compare_points"]],["app",["n:1.3","ap:explore","ap:main"]],["global",["n:2.4","mk:looks","n:2.7","tap:looks"]]].forEach(function(t){ui.tab=t[0];ui.level=1;ui.op={};t[1].forEach(function(k){ui.op[k]=true});renderEditor();
     t[1].forEach(function(k){var f=ed.querySelector('[data-fo="'+k+'"]');if(f&&k.indexOf(":")>0)out[k]=[].map.call(f.querySelectorAll(':scope > .body [data-gonode], [data-gonode]'),function(b){return b.dataset.gonode}).filter(function(g){return/^2\\.(1|2|4)\\|/.test(g)})})});return out})()`);
   ok('[one] Used by: 2.4 › Condition links to the marker looks, Status, Compare, the guide and the places; a real click on Go to Status opens it, and its "Its steps" link brings the table back',
     ['2.4|mk:looks', '4.3|bd:status', '4.3|bd:compare_points', '7.2', '3.3'].every(u => users.indexOf(u) >= 0) && atStatus[0] === 'card' && atStatus[1] && hasBack && atTable[0] === 'global' && atTable[1], { users, atStatus, hasBack, atTable });
   ok('[one] 2.1\'s Used by links to the markers, On tap, Explore, the filters, Quick Facts and Related; each of them (and Compare, the marker looks) links back to its list',
-    ['2.4|mk:looks', '1.3|tap:looks', '1.3|ap:explore', '1.3|ap:main', '4.3|bd:quick_facts', '4.3|bd:related'].every(u => catUsers.indexOf(u) >= 0) &&
+    ['2.4|mk:looks', '2.7|tap:looks', '1.3|ap:explore', '1.3|ap:main', '4.3|bd:quick_facts', '4.3|bd:related'].every(u => catUsers.indexOf(u) >= 0) &&
     (backs['bd:quick_facts'] || []).indexOf('2.1|cat:table') >= 0 && (backs['bd:quick_facts'] || []).indexOf('2.2|lv:looks') >= 0 && (backs['bd:related'] || []).indexOf('2.1|cat:table') >= 0 && (backs['bd:compare_points'] || []).indexOf('2.4|cond:table') >= 0 &&
     ['tap:looks', 'ap:explore', 'ap:main'].every(k => (backs[k] || []).indexOf('2.1|cat:table') >= 0) && (backs['mk:looks'] || []).indexOf('2.1|cat:table') >= 0 && (backs['mk:looks'] || []).indexOf('2.4|cond:table') >= 0, { catUsers, backs });
   tsec('one');

@@ -2,11 +2,11 @@
 // (calls 225, 226; _4.11 §8): the small adds and the end's three, through the visitor's and the Editor's controls.
 // [numbers]  2.3 › Numbers on the places On (a real click): each name on the wall starts with its number, the same as Today's city's
 //            pins and list;
-// [rank]     a search filter on: its places' markers one size up (1.3), the others one size down (0.8); 2.6 › Markers by the visit's
+// [rank]     a search filter on: its places' markers one size up (1.3), the others one size down (0.8); 2.4 › Markers by the visit's
 //            topic Off: no ranking;
 // [state]    (decision pass, call 229 (1)) Today's city open: each pin carries the wall marker's
 //            condition badge (Marker Config › 2.4 › Condition: the step's symbol, its colour role as the wall's canvas reads it), each
-//            list row leads with it, the legend is drawn from the scale (its order, each step's word and count); 2.6 has no pins switch;
+//            list row leads with it, the legend is drawn from the scale (its order, each step's word and count); 1.3.7 has no pins switch;
 // [street]   Go see it gains See it in Street View; a real click opens Google's Street View at the place's spot today (recorded);
 // [river]    the console's adds_river (Fun opens the water, Expert never); Reduce Motion: the water open, its picture still;
 // [caption]  a real click on a caption's spot through the camera lights its place (focus) and draws the line; 3.1 › Caption anchors
@@ -56,7 +56,7 @@ const { chromium, labUrl } = require('./pw');
 
   // ---------- [state] ----------
   await R(base() + '""');
-  const sw = await edRow('2.6', '[data-set="@D.app.main.minimap.pins"]');
+  const sw = await edRow('1.3.7', '[data-set="@D.app.main.minimap.pins"]');
   await R(base() + 'cityOpen();""'); await W(1200);
   const sa = await J('(function(){var pins=[].map.call(ph.querySelectorAll(".cs-pin[data-cspin]"),function(b){var g=b.querySelector(".cs-badge");return{id:b.dataset.cspin,cond:b.dataset.cond||"",badge:g?g.dataset.badge:"",bg:g?getComputedStyle(g).backgroundColor:""}}),rows={};[].forEach.call(ph.querySelectorAll(".cs-list .ts-row[data-cspin]"),function(r){var t=r.querySelector(".ts-row__tile");rows[r.dataset.cspin]=t?getComputedStyle(t).backgroundColor:""});var leg=[].map.call(ph.querySelectorAll(".cs-legend__i"),function(i){return[i.dataset.cond,i.textContent]});return{view:ui.view,pins:pins,rows:rows,leg:leg,want:pins.map(function(x){var cs=conditionStep(placeById(x.id).status);return cs?{cond:cs.row.key,badge:cs.row.badge,bg:themeVar(cs.colour),word:L(cs.row.name)}:null}),scale:D.wall.conditions.map(function(c){return c.key})}})()');
   const legOk = sa.leg.length > 1 && sa.leg.every((x, i) => i === 0 || sa.scale.indexOf(x[0]) > sa.scale.indexOf(sa.leg[i - 1][0])) && sa.leg.reduce((n, x) => n + (+(/ · (\d+)$/.exec(x[1]) || [0, 0])[1]), 0) === sa.want.filter(Boolean).length;

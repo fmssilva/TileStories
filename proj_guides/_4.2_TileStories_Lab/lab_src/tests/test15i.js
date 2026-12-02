@@ -130,21 +130,21 @@ const { chromium, labUrl } = require('./pw');
   const st = await J('({tab:ui.tab,cur:[].map.call(ed.querySelectorAll(".cur"),function(x){return x.dataset.fo})})');
   await R('D.words.tx.settings_privacy.pt="Privacidade";setProfile("lang","en");ui.scopeEmptyOpen=false;renderAll(true);""');
   ok('[ontap] 1.3 › On tap has its Aa (14 words); the ⚠ empty row of an On tap word (a real click) opens the App tab at On tap with its words open; a Settings word\'s row opens Settings on the App tab',
-    ti >= 0 && ot.tab === 'app' && ot.open && /14 words/.test(ot.aa) && ot.box && si >= 0 && st.tab === 'app' && st.cur.indexOf('s5settings') >= 0, { ti, ot, si, st });
+    ti >= 0 && ot.tab === 'global' && ot.open && /14 words/.test(ot.aa) && ot.box && si >= 0 && st.tab === 'app' && st.cur.indexOf('s5settings') >= 0, { ti, ot, si, st });
   tsec('ontap');
 
   // ---------- [sound] ----------
-  await R(base + '""'); await edOpen('app', { 'n:1.4': true, s4h: true, 'snd:sounds': true, 'snd:cues': true, 'snd:mix': true });
-  const s4 = await J('(function(){var f=ed.querySelector(\'[data-fo="s4h"]\');return f?{tables:f.querySelectorAll("table").length,sounds:f.querySelectorAll(\'details[data-fo^="snd:s:"]\').length,cues:f.querySelectorAll(\'details[data-fo^="snd:c:"]\').length,mix:!!f.querySelector(\'[data-set="@D.app.sound.underVoice"]\')}:null})()');
-  await R('D.app.cues.haptics=true;ui.fbLast=null;""'); await edOpen('app', { 'n:1.4': true, s4h: true, 'snd:cues': true, 'snd:c:right': true });
-  await click('[data-fo="snd:c:right"] [data-try="right"]', '#ed '); const tr = await J('ui.fbLast');
+  await R(base + '""'); await edOpen('app', { 'n:1.4': true, s4h: true, 'ap:uicues': true, 'snd:sounds': true, 'snd:mix': true });
+  const s4 = await J('(function(){var f=ed.querySelector(\'[data-fo="s4h"]\');return f?{tables:f.querySelectorAll("table").length,sounds:f.querySelectorAll(\'details[data-fo^="snd:s:"]\').length,cues:ed.querySelectorAll(\'[data-fo="ap:uicues"] details[data-fo^="cue:"]\').length,mix:!!f.querySelector(\'[data-set="@D.app.sound.underVoice"]\')}:null})()');
+  await R('D.app.cues.haptics=true;ui.fbLast=null;""'); await edOpen('app', { 'n:1.4': true, 'ap:uicues': true, 'cue:right': true });
+  await click('[data-fo="cue:right"] [data-try="right"]', '#ed '); const tr = await J('ui.fbLast');
   await edOpen('card', { s1: true, s1snd: true }); await W(300);
   const sel = '#ed [data-fo="s1snd"] select[data-sel="@D.card.sound.open"]'; let picked = false;
   if (await p.locator(sel).count()) { await p.locator(sel).scrollIntoViewIfNeeded(); await p.selectOption(sel, 'collect'); await W(400); picked = true }
   await R('feedback("open");""'); const fo1 = await J('ui.fbLast');
   await R('D.card.sound.open="open";G.utter={};""'); const qg = await J('sndGain("chime")'); await R('G.utter=null;""');
-  ok('[sound] 1.4: UI sounds (13) and the other Cues (7: the six UI cues are 1.2.5\'s) as accordions, no table, the mix\'s UI sounds row; a cue\'s Try (a real click) plays it (Success); 4.1 › Sound (a real pick: A stamp collected) makes the card\'s open play that cue; UI sounds under the voice at half',
-    s4 && s4.tables === 0 && s4.sounds === 13 && s4.cues === 7 && s4.mix && tr && tr.cue === 'right' && tr.hap === 'success' && picked && fo1 && fo1.cue === 'collect' && qg === 0.5, { s4, tr, picked, fo1, qg });
+  ok('[sound] 1.4: UI sounds (13) and every Cue (13, round L2d: the six UI cues with the others) as accordions, no table, the mix\'s UI sounds row; a cue\'s Try (a real click) plays it (Success); 4.1 › Sound (a real pick: A stamp collected) makes the card\'s open play that cue; UI sounds under the voice at half',
+    s4 && s4.tables === 0 && s4.sounds === 13 && s4.cues === 13 && s4.mix && tr && tr.cue === 'right' && tr.hap === 'success' && picked && fo1 && fo1.cue === 'collect' && qg === 0.5, { s4, tr, picked, fo1, qg });
   tsec('sound');
 
   // ---------- [packs] ----------

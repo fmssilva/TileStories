@@ -28,14 +28,16 @@
      {words:o}, {cls:c}, {drop:c}, {h,s,lab}, {rules:1}   an owner's Aa bar, a node by its class, nodes left out, a heading, the tour's fixed rules */
 var ED_INDEX=__EDINDEX__;
 var ED_TABS=[
-  {id:"app",cls:"ap",src:"app",help:"The theme Unity holds (Theme.default) and the profiles a visitor picks: every screen, the card and the guide read them."},
-  {id:"global",cls:"g",src:"global",help:"It also holds how a visitor finds the markers: search, filters and the minimap (2.6 Select, Filter & Search). Its sections are Unity's existing ones; the Lab draws them locked until P4 ports them."},
+  {id:"app",cls:"ap",src:"app",first:["1.5"],help:"The theme Unity holds (Theme.default) and the profiles a visitor picks: every screen, the card and the guide read them."},
+  {id:"global",cls:"g",src:"global",help:"A mixed tab: 2.7 On tap is the app's (every wall), the rest this wall's. Its sections are Unity's existing ones; the Lab draws them locked until P4 ports them."},
   {id:"places",cls:"s",src:"marker",help:"Open a POI to edit it: it becomes the POI the phone shows. Move earlier / Move later on a POI's line change the POIs' order (one Undo step each), which the phone's numbering follows."},
   {id:"card",cls:"c",src:"card",help:"Setting up a card, in order: 4.3 Blocks (elements and their named styles, the block layouts made of them, then each block's own options, preview and page); 4.1 Card and 4.2 Sections (how the card opens and looks, and its chapters); 4.4 Motion and card effects and 4.6 Card Controls (movement and the parts around the content); then Places › 3.3.6 Card (a place's blocks and their pages' content). Opening any part shows it on the phone."},
   {id:"library",cls:"lib",src:null},
   {id:"exp",cls:"exp",src:null},
   {id:"guide",cls:"gd",src:"guide",first:["7.6"],after:"edGuide.html",tail:[{part:"guide:json"}]},
-  {id:"words",cls:"w",src:"words",help:"The terms are one list the search and the card both read. The Texts check lists every text of the wall: a text edited there is the same value as at its part."}];
+  {id:"words",cls:"w",src:"words",help:"The terms are one list the search and the card both read. The Texts check lists every text of the wall: a text edited there is the same value as at its part."},
+  /* tab 9 Publish (round L2d): its nodes are dimmed lines until L2e draws its view (generated from the rows' check) */
+  {id:"publish",cls:"pub",src:null}];
 var ED_NODES=[
   {id:"1.1",tab:"app",fo:"ap:prof"},
   {id:"1.2",tab:"app"},
@@ -43,11 +45,11 @@ var ED_NODES=[
   {id:"1.2.4",tab:"app",parent:"1.2"},{id:"1.2.5",tab:"app",parent:"1.2"},{id:"1.2.6",tab:"app",parent:"1.2"},
   {id:"1.3",tab:"app"},
   {id:"1.3.1",tab:"app",parent:"1.3"},{id:"1.3.2",tab:"app",parent:"1.3"},{id:"1.3.3",tab:"app",parent:"1.3"},
-  {id:"1.3.4",tab:"app",parent:"1.3"},{id:"1.3.5",tab:"app",parent:"1.3"},{id:"1.3.6",tab:"app",parent:"1.3"},
+  {id:"1.3.4",tab:"app",parent:"1.3"},{id:"1.3.6",tab:"app",parent:"1.3"},{id:"1.3.7",tab:"app",parent:"1.3",fo:"g:10"},
   {id:"1.4",tab:"app"},{id:"1.5",tab:"app"},{id:"1.6",tab:"app"},{id:"1.7",tab:"app"},{id:"1.8",tab:"app"},
   {id:"1.9",tab:"app"},{id:"1.9.1",tab:"app",parent:"1.9"},{id:"1.9.2",tab:"app",parent:"1.9"},{id:"1.9.3",tab:"app",parent:"1.9"},
   {id:"2.1",tab:"global"},{id:"2.2",tab:"global",fo:"g:6"},{id:"2.3",tab:"global",fo:"g:0"},{id:"2.4",tab:"global"},{id:"2.5",tab:"global"},
-  {id:"2.6",tab:"global",fo:"g:10"},
+  {id:"2.7",tab:"global"},
   {id:"3.1",tab:"places",list:"The wall",items:"places:wall",counts:["wall","walls"]},
   {id:"3.1.1",tab:"places",parent:"3.1"},{id:"3.1.2",tab:"places",parent:"3.1"},{id:"3.1.3",tab:"places",parent:"3.1"},{id:"3.1.4",tab:"places",parent:"3.1"},
   {id:"3.1.5",tab:"places",parent:"3.1"},{id:"3.1.6",tab:"places",parent:"3.1"},{id:"3.1.7",tab:"places",parent:"3.1"},
@@ -73,42 +75,48 @@ var ED_NODES=[
   {id:"7.1.4",tab:"guide",parent:"7.1"},{id:"7.1.5",tab:"guide",parent:"7.1"},{id:"7.1.6",tab:"guide",parent:"7.1"},
   {id:"7.2",tab:"guide",fo:"gt1"},{id:"7.3",tab:"guide",fo:"gd:g:ontour"},{id:"7.4",tab:"guide",fo:"gt4"},{id:"7.5",tab:"guide",fo:"gt3"},
   {id:"7.6",tab:"guide",fo:"gt0"},
-  {id:"8.1",tab:"words",fo:"w1"},{id:"8.2",tab:"words",fo:"w2"},{id:"8.3",tab:"words",fo:"w3"}];
+  {id:"8.1",tab:"words",fo:"w1"},{id:"8.2",tab:"words",fo:"w2"},{id:"8.3",tab:"words",fo:"w3"},
+  {id:"9.1",tab:"publish"},{id:"9.2",tab:"publish"},{id:"9.3",tab:"publish"},{id:"9.4",tab:"publish"},{id:"9.5",tab:"publish"},{id:"9.6",tab:"publish"},{id:"9.7",tab:"publish"}];
 /* each tab's name and first line, each node's number, name, sub-line, milestone and TODO lines, from the index (a node it lacks: said) */
 ED_TABS.forEach(function(t){var x=ED_INDEX.tabs[t.id];t.label=x?x.name:t.id;t.line=x?x.line:""});
 ED_NODES.forEach(function(n){var x=ED_INDEX.nodes[n.id];if(!x){n.title=n.id;console.warn("Editor tree: the node "+n.id+" is not in EditorIndex.json (lab.node)");return}
-  n.num=x.n;n.title=x.name;n.sub=x.sub;n.block=x.block;n.shown=x.shown;n.todo=x.todo;if(!x.drawn)n.planned=x.block});
+  n.num=x.n;n.title=x.name;n.sub=x.sub;n.block=x.block;n.shown=x.shown;n.todo=x.todo;n.scope=x.scope;if(!x.drawn)n.planned=x.block});
 var ED_PLAN={
   "1.1":[{all:"ap:prof"}],
   "1.2.1":[{fo:"ap:look"},{fo:"ap:depth"}],
   "1.2.2":[{fo:"ap:tok"},{fo:"ap:adds"}],
   "1.2.3":[{fo:"ap:fonts"},{fo:"ap:type"},{fo:"ap:icons"},{fo:"ap:frames"},{fo:"ap:surf"}],
   "1.2.4":[{fo:"ap:comp"}],
-  "1.2.5":[{fo:"ap:motion"},{part:"ap:uicues"}],
+  "1.2.5":[{fo:"ap:motion"},{ref:"D.app.cues.haptics",to:"1.4",label:"The cues: every one, its sound, its haptic and their channels",at:"ap:uicues"}],
   "1.2.6":[{fo:"ap:free"}],
   "1.3.1":[{part:"ap:acts"}],
   "1.3.2":[{part:"ap:start"},{fo:"n:onb",t:"Onboarding",s:"the first run: Choose's questions, who's exploring and where it is asked, the first pages",parts:[{part:"ap:onb"},{part:"s8onb"},{part:"gd:g:pages"}]}],
   "1.3.3":[{fo:"n:setyou",t:"Settings and You",s:"what Settings shows (each switched in its element), its areas and words, and You",parts:[{fo:"ap:set"},{part:"s8set"},{part:"s5settings"},{part:"set:downloads"},{part:"set:ambience"},{part:"ap:you"},{part:"set:help"}]}],
   "1.3.4":[{part:"ap:main"}],
-  "1.3.5":[{part:"tap:looks"}],
-  /* Today's city's switch is drawn with the mini-map (2.6 › Wall mini-map) until its own part (M9) */
-  "1.3.6":[{part:"ap:explore"},{ref:"D.app.main.minimap.city",to:"2.6",label:"Today's city",at:"g:10m"}],
+  /* Today's city's switch is drawn with the mini-map (1.3.7 › Wall mini-map) until its own part (M9) */
+  "1.3.6":[{part:"ap:explore"},{ref:"D.app.main.minimap.city",to:"1.3.7",label:"Today's city",at:"g:10m"}],
+  /* Find: the global document's Select, Filter & Search foldout, whole (its parts keep their ids) */
+  "1.3.7":[{from:"g:10",src:"global",borrow:true},{all:"g:10"}],
+  "2.7":[{part:"tap:looks"}],
   "1.8":[{part:"exp:sharedplay"}],
   /* What next?'s sections are drawn with the tour's end (7.2 › The tour's end) until L11 moves them */
   "1.9.1":[{ref:"D.guide.teSec",to:"7.2",label:"What next?'s sections",at:"s7end"}],
   "1.9.2":[{part:"ap:capture"},{part:"ap:capstory"},{part:"ap:clip"}],
   "1.9.3":[{part:"ap:album"}],
-  "1.4":[{part:"s4h"}],
+  "1.4":[{part:"ap:uicues"},{part:"s4h"}],
   "7.4":[{ref:"D.guidance.kinds",to:"1.3.2",label:"First pages",at:"gd:g:pages"},{part:"exp:offers"}],
-  "1.5":[{part:"pol:fx"},{part:"pol:comfort"},{part:"s1c"},{part:"pol:net"},{part:"pol:packs"}],
+  /* Performance (round L2d): the frame guard (drawn in 1.2.5's motion foldout) and Bright light's threshold (1.2.1's looks) borrowed by key */
+  "1.5":[{part:"pol:fx"},{part:"pol:comfort"},{part:"s1c"},{part:"pol:net"},{part:"pol:packs"},
+    {fo:"pol:perf",t:"Performance",s:"the phone's tier, the frame guard, Bright light's threshold",parts:[{from:"ap:motion",borrow:true},{row:/^D\.app\.effectPolicy\.guard\./},
+      {from:"ap:look",borrow:true},{row:"D.app.brightLight.threshold"}]}],
   "1.7":[{part:"ap:feedback"}],
   "2.1":[{part:"cat:table"}],
   "2.2":[{all:"g:6"},{part:"lv:looks"}],
   "2.3":[{all:"g:0"},{part:"tag:playing"},{part:"lb:numbers"}],
-  "2.4":[{part:"mk:looks"},{part:"cond:table"},{part:"mk:time"},{fo:"g:1"},{fo:"g:3"},{fo:"g:4"},{fo:"g:5"}],
+  "2.4":[{part:"mk:looks"},{part:"cond:table"},{part:"mk:time"},{part:"mk:rank"},{fo:"g:1"},{fo:"g:3"},{fo:"g:4"},{fo:"g:5"}],
   "2.5":[{fo:"g:2"},{fo:"g:7"},{fo:"g:8"},{fo:"g:9"}],
-  "2.6":[{all:"g:10"},{part:"mk:rank"}],
-  "6.0":[{part:"exp:shared"},{part:"exp:gamerules"},{part:"exp:suggest"},{part:"exp:storyrules"}],
+  "6.0":[{part:"exp:shared"},{part:"exp:gamerules"},{part:"exp:suggest"},{part:"exp:storyrules"},
+    {fo:"gt:stories",t:"Stories' words",s:"the story words: the kinds, people say, Look up, Another story here, the offer",parts:[{words:"gt:stories"}]}],
   "6.2":[{part:"exp:game"},{part:"exp:challenge"}],
   "6.1":[{part:"exp:route"}],
   "6.3":[{part:"exp:moment"}],
@@ -160,8 +168,7 @@ var ED_PLAN={
   "7.3":[{fo:"s7coach"}],
   "7.2":[{rules:1},{fo:"s7auto"},{fo:"s7more"},{fo:"s7focus"},{fo:"s7move"},
     {fo:"s7dock",add:[{h:"Tour controls",s:"previous, pause, next, sound, captions, Ask and stop: their words"},{words:"s7tour"}]},
-    {fo:"gt:ways",t:"Ways in",s:"how a visitor starts the tour, or picks it up again",parts:[{fo:"s7gbtn"},{fo:"s7hero"},{fo:"s7resume"}]},{part:"gt:world"},{fo:"s7end"},
-    {fo:"gt:stories",t:"Stories",s:"the story words: the kinds, people say, Look up, Another story here, the offer",parts:[{words:"gt:stories"}]}],
+    {fo:"gt:ways",t:"Ways in",s:"how a visitor starts the tour, or picks it up again",parts:[{fo:"s7gbtn"},{fo:"s7hero"},{fo:"s7resume"}]},{part:"gt:world"},{fo:"s7end"}],
   "7.5":[{fo:"s7ask",t:"What the visitor sees",s:"the question box, Ask about the view, the answers and how they sound",parts:[{from:"s7ask"},"Answers from",{fo:"s7cam"},{from:"s7agent"},
       "The answers' voice","Link cards","Trace under each answer",{h:"The panel's words",s:"the question box, the mic, Ask's title"},{words:"s7ask"},{h:"The answers' words",s:"under an answer, its chips, its notes"},{words:"s7agent"}]},
     {fo:"gt:know",t:"Knowledge",s:"what the mascot answers from, and what it may do in the app",parts:[{from:"s7agent"},"App context","What is sent",{cls:"agpre"},"Photo of the view","What it reads","General knowledge",

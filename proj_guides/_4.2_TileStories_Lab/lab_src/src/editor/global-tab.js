@@ -1,5 +1,5 @@
 /* The Marker Config tab's document: the wall's markers and how a visitor finds them (edGlobal, GSECS: Unity's sections, placed on the
-   nodes 2.2-2.6 by the tree, editor/tree.js; the tab's first line and its help are the tree's). */
+   nodes 2.2-2.5 and App › 1.3.7 Find by the tree, editor/tree.js; the tab's first line and its help are the tree's). */
 function edGlobal(){var h="";
   var gc=function(id,sub){return fo(id,esc(COMP[id][1])+' <span class="sub">· '+sub+'</span>',null,(FIND_ROWS[id]?FIND_ROWS[id]():"")+ownbar(id)+' '+ownPanels(id),2)};
   GSECS.forEach(function(g,i){var srch=i===GSECS.length-1,body=srch?row("Synonym Groups",'<button class="ubtn sm" type="button" data-goloc="term:t3">Languages &amp; Terms › Terms &#8250;</button>',"One list with the card\'s glossary. Keyword Fields stay here: only the search reads them.")+gc("g:10s","where the visitor types a search")+gc("g:10f","opens the filters, with how many are on")+gc("g:10m","the whole wall as a thumbnail, the camera's window on it"):i===9?dispRows():' ';

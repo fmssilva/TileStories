@@ -30,6 +30,9 @@
 //              routeStopTrim, routeFit, routeLate, ROUTE_PACE, rt_drop (its word), make_route (the agent's tool, now list_add); round
 //              P10.7f's migrations: D.guide.tePicks (tePicks) and KWORDS.related.hand (now the places' Linked places), D.wall.badges and
 //              badgesEarned (now D.wall.medals, medalsEarned); and one filter reader: facetFilter declared once, in world/find-plan.js
+//   unsliced - round L2d (_6.0 §3, services/slices.js): a visitor key or a browser store no save slice declares: a P.<key> (the root P, never
+//              a function's own variable P) whose path no slice, SESSION_STATE or LAB entry names, or a localStorage key (getItem, setItem,
+//              removeItem: a literal, a constant, a prefix + id, a wrapper's argument) that no slice's stores nor LAB_STORES starts it
 // and one rule: no module or style is named after a version (v3.js, v8b.css...), so the layers cannot come back.
 //   lookReads - a look's values read outside the effects foundation (merge P4.0): motionById / effectById called, or D.blocks.motions /
 //              D.blocks.effects read, in a module other than core/effects.js (the resolver), core/catalogues.js and core/state.js (where
@@ -180,6 +183,59 @@ const REMOVED = ['mainLenses', 'xpMatch', 'routeStopTrim', 'routeFit', 'routeLat
   for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v.type === 'string') walk(v) }
 })(ast);
 { const d = (fn.facetFilter || { def: [] }).def; if (d.length !== 1 || d[0] !== 'src/world/find-plan.js') removed.push('facetFilter declared in ' + (d.join(', ') || 'no module') + ' (its home: src/world/find-plan.js)') }
+// the save slices: the declared keys and stores (read from services/slices.js's code), then every root P.<key> and storage key
+const unsliced = [];
+{
+  const SLICES = 'src/services/slices.js', declared = new Set(), stores = [], labStores = [];
+  const strs = (n, out) => { if (n && n.type === 'ArrayExpression') n.elements.forEach(e => e && e.type === 'Literal' && typeof e.value === 'string' && out.push(e.value)) };
+  const prop = (o, k) => (o.properties || []).find(q => q.key && (q.key.name === k || q.key.value === k));
+  (function walk(n) {
+    if (!n || typeof n.type !== 'string') return;
+    if (n.type === 'VariableDeclarator' && n.id.name && owner(n.start) === SLICES && n.init && n.init.type === 'ArrayExpression') {
+      n.init.elements.forEach(e => { if (!e || e.type !== 'ObjectExpression') return; const kk = [];
+        if (n.id.name === 'SAVE_SLICES') { const a = prop(e, 'keys'), b = prop(e, 'stores'), c = prop(e, 'session'); a && strs(a.value, kk); c && strs(c.value, kk); b && strs(b.value, stores) }
+        const k = prop(e, 'key'); if (k && k.value.type === 'Literal') { if (n.id.name === 'SESSION_STATE') kk.push(k.value.value); if (n.id.name === 'LAB_STORES') labStores.push(k.value.value) }
+        kk.forEach(x => declared.add(x)) });
+    }
+    for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v.type === 'string') walk(v) }
+  })(ast);
+  if (!declared.size) unsliced.push('no SAVE_SLICES table read from ' + SLICES);
+  const okKey = p => declared.has(p) || [...declared].some(d => d.indexOf(p + '.') === 0 || p.indexOf(d + '.') === 0);
+  // the names a function declares (its params, its var / let / const, its inner function declarations; not its nested functions')
+  const isFnNode = x => x && /^(FunctionDeclaration|FunctionExpression|ArrowFunctionExpression)$/.test(x.type);
+  const declares = f => { const names = new Map(); const pat = (q, init) => { if (!q) return; if (q.type === 'Identifier') names.set(q.name, init === undefined ? null : init); else if (q.type === 'AssignmentPattern') pat(q.left); else if (q.type === 'ObjectPattern') q.properties.forEach(x => pat(x.value || x.argument)); else if (q.type === 'ArrayPattern') q.elements.forEach(x => pat(x)); else if (q.type === 'RestElement') pat(q.argument) };
+    f.params.forEach(q => pat(q)); const params = new Set(names.keys());
+    (function walk(n) { if (!n || typeof n.type !== 'string') return; if (n !== f.body && isFnNode(n)) { if (n.type === 'FunctionDeclaration' && n.id) names.set(n.id.name, null); return }
+      if (n.type === 'VariableDeclarator') pat(n.id, n.init || null);
+      for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v.type === 'string') walk(v) } })(f.body);
+    return { names, params, fn: f.id ? f.id.name : null } };
+  // the top scope (the modules' one shared function): its names are the roots (P among them); its functions' params, for a wrapper's calls
+  const top = iife ? declares(iife.expression.callee) : { names: new Map(), params: new Set() }, topFns = {}, calls = {};
+  (function walk(n) { if (!n || typeof n.type !== 'string') return; if (n.type === 'FunctionDeclaration' && n.id) topFns[n.id.name] = n;
+    if (n.type === 'CallExpression' && n.callee.type === 'Identifier') (calls[n.callee.name] = calls[n.callee.name] || []).push(n);
+    for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v.type === 'string') walk(v) } })(ast);
+  // a storage key: a literal, a constant, a prefix + id (its prefix), or a wrapper's parameter (each call's argument); null when unknown
+  const keyOf = (n, stack, depth) => { if (!n || depth > 6) return [null];
+    if (n.type === 'Literal' && typeof n.value === 'string') return [n.value];
+    if (n.type === 'BinaryExpression' && n.operator === '+') return keyOf(n.left, stack, depth + 1);
+    if (n.type === 'Identifier') { for (let i = stack.length - 1; i >= 0; i--) { const sc = stack[i]; if (!sc.names.has(n.name)) continue;
+        if (sc.params.has(n.name) && sc.fn && topFns[sc.fn]) { const ix = topFns[sc.fn].params.findIndex(q => q.type === 'Identifier' && q.name === n.name);
+          return [].concat(...(calls[sc.fn] || []).map(c => c.arguments[ix] ? keyOf(c.arguments[ix], [top], depth + 1) : [null])) }
+        const init = sc.names.get(n.name); return init ? keyOf(init, stack.slice(0, i + 1), depth + 1) : [null] }
+      const g = top.names.get(n.name); return g ? keyOf(g, [top], depth + 1) : [null] }
+    return [null] };
+  const okStore = k => k !== null && (stores.concat(labStores)).some(d => k.indexOf(d) === 0 || d.indexOf(k) === 0);
+  (function walk(n, stack) {
+    if (!n || typeof n.type !== 'string') return;
+    if (isFnNode(n) && !(iife && n === iife.expression.callee)) stack = stack.concat([declares(n)]);
+    const shadowed = name => stack.some(sc => sc.names.has(name));
+    if (n.type === 'MemberExpression' && n.object.type === 'Identifier' && n.object.name === 'P' && !n.computed && !shadowed('P')) {
+      const p = 'P.' + n.property.name; if (!okKey(p)) unsliced.push(owner(n.start) + ': ' + p) }
+    if (n.type === 'CallExpression' && n.callee.type === 'MemberExpression' && !n.callee.computed && /^(getItem|setItem|removeItem)$/.test(n.callee.property.name) && owner(n.start) !== SLICES)
+      keyOf(n.arguments[0], stack, 0).forEach(k => { if (!okStore(k)) unsliced.push(owner(n.start) + ': storage key ' + (k === null ? '(unknown)' : k)) });
+    for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(x => walk(x, stack)); else if (v && typeof v.type === 'string') walk(v, stack) }
+  })(ast, []);
+}
 const now = {
   wraps: list(f => f.wrap.length).reduce((a, n) => a + fn[n].wrap.length, 0),
   replaces: list(f => f.replace.length).reduce((a, n) => a + fn[n].replace.length, 0),
@@ -197,9 +253,10 @@ const now = {
   effectGates: effectGates.length,
   oldFinders: oldFinders.length,
   removed: removed.length,
+  unsliced: unsliced.length,
 };
 if (process.argv.includes('--write-baseline')) { fs.writeFileSync(BASE, JSON.stringify(now, null, 1) + '\n'); console.log('baseline written', JSON.stringify(now)); process.exit(0) }
-const base = Object.assign({ wraps: 0, replaces: 0, redeclared: 0, defaults: 0, sRefs: 0, langRefs: 0, langCompares: 0, screenWrites: 0, widgets: 0, reduceClass: 0, unplaced: 0, sectionNumbers: 0, lookReads: 0, effectGates: 0, oldFinders: 0, removed: 0 }, fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, 'utf8')) : {});
+const base = Object.assign({ wraps: 0, replaces: 0, redeclared: 0, defaults: 0, sRefs: 0, langRefs: 0, langCompares: 0, screenWrites: 0, widgets: 0, reduceClass: 0, unplaced: 0, sectionNumbers: 0, lookReads: 0, effectGates: 0, oldFinders: 0, removed: 0, unsliced: 0 }, fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, 'utf8')) : {});
 let bad = 0;
 console.log((versioned.length ? 'FAIL ' : 'ok   ') + 'named after a version: ' + (versioned.join(' ') || 'none')); if (versioned.length) bad++;
 const NAME = { sRefs: 'references to S.', langRefs: 'references to P.lang', langCompares: 'language compared to a literal', screenWrites: 'screen writes outside the router', widgets: 'Editor widgets outside the kit', reduceClass: 'the old .reduce class', unplaced: 'foldouts the Editor tree does not place', sectionNumbers: 'section numbers written in a module', lookReads: 'look values read outside the resolver', effectGates: 'old Reduce Motion gates on an effect', oldFinders: 'matchers and place rows besides the one finder and the one row', removed: 'names the merge removed (the Ask route, the old lenses and matcher, the time cuts, make_route) and the one facetFilter' };
@@ -219,6 +276,7 @@ if (process.argv.includes('--list')) {
   effectGates.forEach(c => console.log('  an old Reduce Motion gate on an effect: ' + c));
   oldFinders.forEach(c => console.log('  a second matcher or row: ' + c));
   removed.forEach(c => console.log('  a name the merge removed: ' + c));
+  [...new Set(unsliced)].forEach(c => console.log('  no save slice declares: ' + c));
 }
 if (bad) console.log('The structure got worse: a wrapper, a re-assignment, a second declaration, a default set twice, a reference to the old root S or to P.lang, a language compared to a literal, a screen write outside the router, an Editor widget outside editor/kit.js, the old .reduce class, a look read outside the resolver or an old Reduce Motion gate on an effect was added, or a file is named after a version. See PROTOTYPE_STRUCTURE.md, "Rules", and STATE_MAP.md.');
 process.exit(bad ? 1 : 0);

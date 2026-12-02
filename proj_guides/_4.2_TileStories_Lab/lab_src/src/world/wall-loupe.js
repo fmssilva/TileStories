@@ -21,7 +21,7 @@
    PointerManipulator on the strip: down, move, up) and LoupePanManipulator (inside the loupe: one finger pans, two pinch), WallGeometry
    (world/loupe-plan.js) shared by the strip's frame and the loupe's crop; the screen reader through Unity's accessibility hierarchy. */
 var LP={drag:null,ptrs:{},pinch:null,moved:false};
-/* the map shows: Main AR's field open, Marker Config › 2.6 › Search box › The map On, the authored wall */
+/* the map shows: Main AR's field open, App › 1.3.7 › Search box › The map On, the authored wall */
 function lpOn(){var F=ui.find;return F.host==="main"&&F.open&&D.app.main.search.map!==false&&LAB.wall==="lisbon"}
 /* the wall in metres (its scale's length, the picture's proportions) and the places a visitor may see on it, in metres */
 function lpWall(){var w=rtWall(),pl=D.wall.plane;return{w:w.lengthM,h:w.lengthM*pl.h/pl.w}}

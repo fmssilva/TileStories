@@ -35,7 +35,7 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.start\\.on$|
 COMP["ap:acts"]=["Screens","Actions"];
 /* the item lists over the registry (their homes), and the guidance items' Buttons: where an action is used */
 var ACT_USERS=[["D.app.main.buttons.items","the action bar","1.3.4","il:bar"],["D.app.onboarding.quickIcons","the quick icons","1.3.2","il:onbquick"],
-  ["D.app.onTap.buttons","On tap's buttons","1.3.5","tapl:buttons"],["D.app.onTap.media","On tap's media","1.3.5","tapl:media"],["D.app.onTap.found","On tap from the search","1.3.5","tapl:found"]];
+  ["D.app.onTap.buttons","On tap's buttons","2.7","tapl:buttons"],["D.app.onTap.media","On tap's media","2.7","tapl:media"],["D.app.onTap.found","On tap from the search","2.7","tapl:found"]];
 function actUsedIn(k){var out=ACT_USERS.filter(function(u){return(getPath(u[0])||[]).some(function(it){return it&&it.action===k})});
   var gd=Object.keys(D.guidance.items||{}).filter(function(id){return D.guidance.items[id].button===k}).length;return{lists:out,gd:gd}}
 edPart("ap:acts",function(){return fo("ap:acts",'Actions <span class="sub">· '+Object.keys(ACTION).length+' actions: every button a list can offer, and where each is used</span>',null,function(){

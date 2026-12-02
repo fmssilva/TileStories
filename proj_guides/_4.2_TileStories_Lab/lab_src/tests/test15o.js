@@ -9,7 +9,8 @@
 // [mini]    shell_mini: the Mini player in the guide's Mini slot in the 4 Looks, Under the search, Stop; a real close of a card whose audio
 //           plays brings it; 1.3.4's row.
 // [offline] net_forms; 1.5's Without a network: one row per registered form.
-// [cues]    the cues' record D.app.cues (Unity's UiCueSettings shape); D.card.fb gone; 1.2.5 holds the channels, 1.4 a reference row.
+// [cues]    the cues' record D.app.cues (Unity's UiCueSettings shape); D.card.fb gone; round L2d: 1.4 holds the channels and every cue (13),
+//           each Try (a real click) plays its cue; 1.2.5 Motion holds no cue row, one reference to 1.4.
 // [traits]  1.1's traits rows; Distances Steps for Expert turns the far line into steps (a trait, never the audience's name).
 // MUTATE=1 (or a list: bar, mini, plano): the bar ignores the registry's order; the Mini player never shows; the Plano tab drops a block.
 const { chromium, labUrl } = require('./pw');
@@ -89,10 +90,23 @@ const { chromium, labUrl } = require('./pw');
 
   // ---------- [cues] ----------
   const cu = await J('({keys:Object.keys(D.app.cues).sort().join(),six:UI_CUES.every(function(k){return!!cueOf(k)}),fb:D.card.fb===undefined})');
-  await edOpen('app', { 's4h': true, 'ap:uicues': true, 'n:1.2': true });
-  const cr = await J('({ch:!!ed.querySelector("[data-fo=\\"ap:uicues\\"] [data-set=\\"@D.app.cues.haptics\\"]"),ref:/The cues\' channels/.test((ed.querySelector("[data-fo=\\"s4h\\"]")||{}).textContent||""),own:!!ed.querySelector("[data-fo=\\"s4h\\"] > .inner > .row [data-set=\\"@D.app.cues.haptics\\"]")})');
-  ok('[cues] the cues\' record D.app.cues (haptics, hapticsStrength, sound, volume, cues), the six UI cues in it, D.card.fb gone; 1.2.5 holds the channels, 1.4 a reference row to them',
-    cu.keys === 'cues,haptics,hapticsStrength,sound,volume' && cu.six && cu.fb && cr.ch && cr.ref && !cr.own, { cu, cr });
+  const allCues = await J('D.app.cues.cues.map(function(c){return c.id})'), opn = { 'n:1.4': true, 'ap:uicues': true, 's4h': true, 'n:1.2': true, 'n:1.2.5': true, 'ap:motion': true };
+  allCues.forEach(id => { opn['cue:' + id] = true });
+  await edOpen('app', opn);
+  const cr = await J('(function(){var n14=ed.querySelector(\'[data-node="1.4"]\'),n125=ed.querySelector(\'[data-node="1.2.5"]\');return{ch:!!(n14&&n14.querySelector("[data-fo=\\"ap:uicues\\"] [data-set=\\"@D.app.cues.haptics\\"]")),cues:n14?n14.querySelectorAll(\'details[data-fo^="cue:"]\').length:0,'+
+    'motionCue:n125?n125.querySelectorAll(\'details[data-fo^="cue:"],[data-fo="ap:uicues"],[data-set^="@D.app.cues"]\').length:-1,ref:!!(n125&&/every one, its sound/.test(n125.textContent)),title:n125?n125.querySelector(":scope > summary").textContent:""}})()');
+  await R('D.app.cues.haptics=true;D.app.cues.sound=true;P.vis.sounds=true;P.vis.vibration=true;""');
+  const played = [];
+  for (const id of allCues) {
+    await R('ui.fbLast=null;ui.fbLastAt=0;""');
+    const b = p.locator('#ed [data-fo="cue:' + id + '"] [data-try="' + id + '"]').first();
+    if (await b.count()) { await b.scrollIntoViewIfNeeded(); await b.click(); await W(120) }
+    const f = await J('ui.fbLast&&ui.fbLast.id');
+    if (f === id) played.push(id);
+  }
+  await R('D.app.cues.sound=false;""');
+  ok('[cues] the cues\' record D.app.cues (haptics, hapticsStrength, sound, volume, cues), the six UI cues in it, D.card.fb gone; 1.4 holds the channels and all ' + allCues.length + ' cues, each Try (a real click) plays its cue; 1.2.5 "Motion" holds no cue row, one reference to 1.4',
+    cu.keys === 'cues,haptics,hapticsStrength,sound,volume' && cu.six && cu.fb && cr.ch && allCues.length === 13 && cr.cues === 13 && played.length === 13 && cr.motionCue === 0 && cr.ref && /^1\.2\.5 · Motion/.test(cr.title), { cu, cr, played });
   tsec('cues');
 
   // ---------- [traits] ----------
