@@ -129,7 +129,7 @@ namespace TileStories.Editor
         }
 
         // A read-only row: the label column, then a value that wraps (a code declaration, a count, a derived state)
-        internal static void DrawReadOnlyField(string label, string value, string helpText = "", float extraIndentPixels = 0f)
+        internal static void DrawReadOnlyField(string label, string value, string helpText = "", float extraIndentPixels = 0f, bool hideLabel = false)
         {
             DrawEditorRow(out float rowWidth, out _, extraIndentPixels);
             using (new FieldLabelWidthCompensationScope(extraIndentPixels))
@@ -138,7 +138,8 @@ namespace TileStories.Editor
                 //   (two controls side by side add a layout gap of their own, which pushed the (i) right)
                 using (new EditorGUILayout.HorizontalScope(GUILayout.Width(FieldWidth(rowWidth, helpText))))
                 {
-                    EditorGUILayout.PrefixLabel(label);
+                    // - a row under a title that already names it: the value takes the label's room too
+                    if (!hideLabel) EditorGUILayout.PrefixLabel(label);
                     GUILayout.Label(value, EditorStyles.wordWrappedMiniLabel);
                 }
             }
@@ -147,7 +148,7 @@ namespace TileStories.Editor
         }
 
         // A link row: the label column, then a link that reads as one ("Edit in 1.4 Sound and haptics >"); true when clicked
-        internal static bool DrawLinkField(string label, string link, string helpText = "", float extraIndentPixels = 0f)
+        internal static bool DrawLinkField(string label, string link, string helpText = "", float extraIndentPixels = 0f, bool hideLabel = false)
         {
             DrawEditorRow(out float rowWidth, out _, extraIndentPixels);
             bool clicked;
@@ -156,7 +157,7 @@ namespace TileStories.Editor
                 // - one group as wide as a popup row, so its (i) sits in the same column as a popup row's (see DrawReadOnlyField)
                 using (new EditorGUILayout.HorizontalScope(GUILayout.Width(FieldWidth(rowWidth, helpText))))
                 {
-                    EditorGUILayout.PrefixLabel(label);
+                    if (!hideLabel) EditorGUILayout.PrefixLabel(label);
                     clicked = GUILayout.Button(link, EditorStyles.linkLabel);
                     if (FieldRowRectProbe != null && Event.current.type == EventType.Repaint)
                         FieldRowRectProbe(label, GUILayoutUtility.GetLastRect());

@@ -4,7 +4,9 @@ using TileStories.Services;
 namespace TileStories.AppShell
 {
     // The app's composition at start, before the first scene: the haptics port (Nice Vibrations on a device, the null port in the
-    // Editor, so no Play Mode session or test buzzes) and the app's one action registry (AppActions.Boot).
+    // Editor, so no Play Mode session or test buzzes), the app's one action registry (AppActions.Boot) and the visitor's store
+    // (AppSaveSlices.ComposeStore: the slice files of every domain's registered slices), then the study's session (AppStudy.Compose),
+    // its sampler on the app's own object (frame perf, app error) and the crash reports, which read the stored consent.
     public static class AppBoot
     {
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -12,6 +14,12 @@ namespace TileStories.AppShell
         {
             UiCueService.Haptics = Application.isEditor ? new NullHaptics() : (IHaptics)new NiceVibrationsHaptics();
             AppActions.Boot();
+            AppSaveSlices.ComposeStore();
+            AppStudy.Compose();
+            var study = new GameObject("AppStudy");
+            Object.DontDestroyOnLoad(study);
+            study.AddComponent<StudySampler>();
+            AppDiagnosticsBoot.Start(AppMetrics.Session);
         }
     }
 }

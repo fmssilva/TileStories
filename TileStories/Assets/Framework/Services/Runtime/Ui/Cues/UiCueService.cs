@@ -13,8 +13,8 @@ namespace TileStories.Services
         // Clips load from Resources/TileStories/Cues/<sound id>
         public const string ResourcesFolder = "TileStories/Cues/";
         // The visitor's switches in DeviceStateStore ("off" = off; anything else on)
-        public const string SoundsKey = "visitor.sounds";
-        public const string VibrationKey = "visitor.vibration";
+        public const string SoundsKey = ServicesSaveKeys.Sounds;
+        public const string VibrationKey = ServicesSaveKeys.Vibration;
         private const string Off = "off";
         // One press is one moment: the same cue again inside this window is the same moment (the Lab's 40 ms)
         public const float SameMomentS = 0.04f;

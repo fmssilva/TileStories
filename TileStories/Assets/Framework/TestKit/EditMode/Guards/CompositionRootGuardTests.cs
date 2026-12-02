@@ -9,7 +9,7 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // The composition root's two hand lists, guarded: AppActions.Build and AppDocumentFamilies.Build.
+    // The composition root's hand lists, guarded: AppActions.Build, AppDocumentFamilies.Build, AppSaveSlices.Build, AppMetricEvents.Build.
     // AppShell is the one place that names each domain's registration (10-structure 1.4), so a domain that writes its
     // `<Domain>Actions.Register(ActionRegistry)` or `<Domain>Registrations.Register(WallDocumentFamilyRegistry)` must also add its line
     // there. Found by reflection over the shipping runtime assemblies (SourceRoots.RuntimeAssemblies): each such Register is run on an
@@ -67,6 +67,56 @@ namespace TileStories.Editor.Tests
                 "precondition: Wall's and WallTime's registrations were found");
             var missing = NotComposed(registers, () => new WallDocumentFamilyRegistry(), FamilyIds, FamilyIds(AppDocumentFamilies.Build()));
             CollectionAssert.IsEmpty(missing, "a domain registers document families AppDocumentFamilies.Build never calls: add its line there");
+        }
+
+        private static IEnumerable<string> SliceIds(SaveSliceRegistry r) => r.All.Select(s => s.Id);
+
+        [Test]
+        public void EveryDomainsSaveSlices_AreInAppSaveSlicesBuild()
+        {
+            var registers = Registers<SaveSliceRegistry>(SourceRoots.RuntimeAssemblies(), "Registrations");
+            CollectionAssert.IsSubsetOf(new[] { "ServicesRegistrations", "CardRegistrations", "FindRegistrations" }, registers.Select(r => r.Owner).ToList(),
+                "precondition: the three owners' registrations were found");
+            var missing = NotComposed(registers, () => new SaveSliceRegistry(), SliceIds, SliceIds(AppSaveSlices.Build()));
+            CollectionAssert.IsEmpty(missing, "a domain registers a save slice AppSaveSlices.Build never calls: add its Register line there");
+        }
+
+        private static IEnumerable<string> EventFeatures(MetricEventList l) => l.All.Select(f => f.Feature);
+
+        [Test]
+        public void EveryDomainsMetricEvents_AreInAppMetricEventsBuild()
+        {
+            var registers = Registers<MetricEventList>(SourceRoots.RuntimeAssemblies(), "Registrations");
+            CollectionAssert.IsSubsetOf(new[] { "ServicesRegistrations", "WallRegistrations", "CardRegistrations", "FindRegistrations" },
+                registers.Select(r => r.Owner).ToList(), "precondition: the four owners' registrations were found");
+            var missing = NotComposed(registers, () => new MetricEventList(), EventFeatures, EventFeatures(AppMetricEvents.Build()));
+            CollectionAssert.IsEmpty(missing, "a domain registers metric events AppMetricEvents.Build never calls: add its Register line there");
+        }
+
+        // A handed-in feature nobody composes is named
+        [Test]
+        public void APlantedMetricEventNobodyComposes_Fails()
+        {
+            var planted = new List<(string, Action<MetricEventList>)>
+            {
+                ("CardRegistrations", l => TileStories.Card.CardRegistrations.Register(l)),
+                ("GeoRegistrations", l => l.Register(new MetricEventDecl("geo", new[] { "open" }, "M9", "planted", "Geo"))),
+            };
+            CollectionAssert.AreEqual(new[] { "GeoRegistrations: geo" },
+                NotComposed(planted, () => new MetricEventList(), EventFeatures, EventFeatures(AppMetricEvents.Build())));
+        }
+
+        // A handed-in slice nobody composes is named; the card's own is composed
+        [Test]
+        public void APlantedSaveSliceNobodyComposes_Fails()
+        {
+            var planted = new List<(string, Action<SaveSliceRegistry>)>
+            {
+                ("CardRegistrations", r => TileStories.Card.CardRegistrations.Register(r)),
+                ("GeoRegistrations", r => r.Register(new SaveSliceDecl("geo", "Geo", new[] { "ts.geo." }))),
+            };
+            CollectionAssert.AreEqual(new[] { "GeoRegistrations: geo" },
+                NotComposed(planted, () => new SaveSliceRegistry(), SliceIds, SliceIds(AppSaveSlices.Build())));
         }
 
         // The check catches what it is for, on handed-in registrations: an uncomposed action fails; no registration passes

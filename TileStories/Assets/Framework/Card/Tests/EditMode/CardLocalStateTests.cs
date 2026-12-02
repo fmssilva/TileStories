@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using NUnit.Framework;
 using UnityEngine;
 using TileStories.Card;
@@ -7,7 +8,7 @@ using TileStories.Services;
 namespace TileStories.Editor.Tests
 {
     // The card's one local state store (_3.1 step 8A): CardLocalState's scoping, its reading of a damaged store, its reset, on
-    // the in-memory store AND on the real PlayerPrefs one (a new instance = the app restarted), plus the pure "content seen" rule.
+    // the in-memory store AND on the app's slice file store (a new store = the app restarted), plus the pure "content seen" rule.
     [Category("Card")]
     public class CardLocalStateTests
     {
@@ -126,61 +127,81 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1, state.ResetAll(), "one thing to forget");
         }
 
-        // ---------------- the real PlayerPrefs store ----------------
+        // ---------------- the app's real store: the slice files ----------------
+
+        // The app's store over a folder of this test's own, with the card's slice as the card registers it
+        private static SliceFileStore CardStore(string root)
+        {
+            var slices = new SaveSliceRegistry();
+            CardRegistrations.Register(slices);
+            return new SliceFileStore(root, slices);
+        }
+
+        private static string TempRoot() => Path.Combine(Path.GetTempPath(), "ts_card_state_" + Guid.NewGuid().ToString("N"));
 
         [Test]
-        public void OnPlayerPrefs_TheStateSurvivesANewInstance_AndResetLeavesNoTrace()
+        public void OnTheSliceFiles_TheStateSurvivesANewStore_AndResetLeavesNoTrace()
         {
-            string wall = "test_wall_" + Guid.NewGuid().ToString("N");
-            var first = new CardLocalState(new PlayerPrefsCardStateStore(), wall);
-            string answerKey = first.KeyOf("lamp", "block_1", "answer-0");
-            string voteKey = first.KeyOf("lamp", "block_2", "vote");
+            string root = TempRoot();
+            const string wall = "test_wall";
             try
             {
+                var first = new CardLocalState(CardStore(root), wall);
+                string answerKey = first.KeyOf("lamp", "block_1", "answer-0");
+                string voteKey = first.KeyOf("lamp", "block_2", "vote");
                 first.SetAnswer("lamp", "block_1", 0, 2);
                 first.SetVote("lamp", "block_2", 5);
                 first.MarkSeen("lamp", "block_1");
-                Assert.IsTrue(PlayerPrefs.HasKey(answerKey), "written to PlayerPrefs itself, under the scoped key");
+                string file = Path.Combine(root, SliceFileStore.FolderName, SaveFileRule.FileName("card"));
+                FileAssert.Exists(file, "the card's slice has its own file");
+                StringAssert.Contains(answerKey, File.ReadAllText(file), "written to the file itself, under the scoped key");
 
-                var restarted = new CardLocalState(new PlayerPrefsCardStateStore(), wall);
-                Assert.AreEqual(2, restarted.Answer("lamp", "block_1", 0), "a new instance (the app restarted) reads the answer");
+                var store = CardStore(root);
+                var restarted = new CardLocalState(store, wall);
+                Assert.AreEqual(2, restarted.Answer("lamp", "block_1", 0), "a new store on the same folder (the app restarted) reads the answer");
                 Assert.AreEqual(5, restarted.Vote("lamp", "block_2"));
                 Assert.IsTrue(restarted.Seen("lamp", "block_1"));
 
                 Assert.AreEqual(3, restarted.ResetAll(), "a reset by the new instance finds what the first wrote (the index is in the store)");
-                Assert.IsFalse(PlayerPrefs.HasKey(answerKey));
-                Assert.IsFalse(PlayerPrefs.HasKey(voteKey));
-                Assert.IsFalse(PlayerPrefs.HasKey(restarted.KeyOf("lamp", "block_1", "seen")));
-                Assert.AreEqual(-1, first.Answer("lamp", "block_1", 0));
+                Assert.IsFalse(store.TryGet(answerKey, out _));
+                Assert.IsFalse(store.TryGet(voteKey, out _));
+                Assert.IsFalse(store.TryGet(restarted.KeyOf("lamp", "block_1", "seen"), out _));
+                StringAssert.DoesNotContain(answerKey, File.ReadAllText(file), "nor in the file");
+                Assert.AreEqual(-1, new CardLocalState(CardStore(root), wall).Answer("lamp", "block_1", 0), "and a third store finds nothing");
             }
             finally
             {
-                first.ResetAll();
-                PlayerPrefs.DeleteKey(answerKey);
-                PlayerPrefs.DeleteKey(voteKey);
+                if (Directory.Exists(root)) Directory.Delete(root, true);
             }
         }
 
         [Test]
-        public void ThePlayerPrefsStore_ReportsAMissingKey_AndRemovingOneIsHarmless()
+        public void TheSliceFileStore_ReportsAMissingKey_AndRemovingOneIsHarmless()
         {
-            var store = new PlayerPrefsCardStateStore();
-            string key = CardLocalState.KeyPrefix + "test_" + Guid.NewGuid().ToString("N");
+            string root = TempRoot();
             try
             {
+                var store = CardStore(root);
+                string key = CardLocalState.KeyPrefix + "test_key";
                 Assert.IsFalse(store.TryGet(key, out string none));
                 Assert.AreEqual("", none);
                 store.Remove(key);
+                Assert.IsFalse(Directory.Exists(Path.Combine(root, SliceFileStore.FolderName)), "removing nothing writes nothing");
                 store.Set(key, "");
                 Assert.IsTrue(store.TryGet(key, out string empty), "an empty value is stored, not 'missing'");
                 Assert.AreEqual("", empty);
                 store.Set(key, "7");
                 Assert.IsTrue(store.TryGet(key, out string seven));
                 Assert.AreEqual("7", seven);
+                CollectionAssert.AreEqual(new[] { key }, store.Keys);
                 store.Remove(key);
                 Assert.IsFalse(store.TryGet(key, out _));
+                Assert.IsFalse(CardStore(root).TryGet(key, out _), "the removal is saved");
             }
-            finally { PlayerPrefs.DeleteKey(key); }
+            finally
+            {
+                if (Directory.Exists(root)) Directory.Delete(root, true);
+            }
         }
 
         // ---------------- viewed (the contents list's tick, _3.2 step 11b) ----------------

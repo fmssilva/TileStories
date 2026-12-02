@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace TileStories.Services
 {
     // A card state store that forgets everything when the app does: the Phase A gallery's, and the store a test hands the
-    // card so a run never touches the developer's own saved answers (PlayerPrefsCardStateStore is the app's).
+    // card so a run never touches the developer's own saved answers (SliceFileStore is the app's).
     public sealed class MemoryCardStateStore : ICardStateStore
     {
         private readonly Dictionary<string, string> _values = new();

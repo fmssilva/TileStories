@@ -22,6 +22,11 @@ namespace TileStories.Editor
         internal static Func<EditorIndex.Row, string, string> PickForTest;
         // A test's probe: each row drawn, on Repaint: (row id, family, label, help, the value shown)
         internal static Action<string, string, string, string, string> DrawnProbe;
+        // The row drawn under a part's title that already names it (EditorRowDispatch sets it around that row): its name is not drawn again
+        internal static string FlatRowId;
+
+        // Whether a row stands under its part's own title: a read-only line, a reference and a list then draw no second name
+        public static bool IsFlat(EditorIndex.Row row) => row != null && row.Id == FlatRowId;
 
         // "soft_by_role" -> "Soft By Role": an option's key as a name, when its owner gives none
         public static string NameOf(string key) =>
@@ -135,16 +140,17 @@ namespace TileStories.Editor
         {
             var (_, node) = EditorIndex.Shared.Find(row.To);
             string where = node != null ? node.Number + " " + node.Name : row.To;
-            bool go = POIEditorToolWindow.DrawLinkField(row.Name, (string.IsNullOrEmpty(value) ? "" : value + "   ") + "Edit in " + where + " >", row.Help);
+            bool go = POIEditorToolWindow.DrawLinkField(row.Name, (string.IsNullOrEmpty(value) ? "" : value + "   ") + "Edit in " + where + " >", row.Help,
+                hideLabel: IsFlat(row));
             if (TestPick(row, where) != null) go = true;
             Drawn(row, "ref", where);
             if (go) ctx.SelectNode(row.To);
         }
 
-        // A read-only line: the row's name, its (i), and a value when its [EditorRow] drawer hands one
+        // A read-only line: the row's name (none under a title that says it), its (i), and a value when its [EditorRow] drawer hands one
         public static void Passive(EditorIndex.Row row, string value = null)
         {
-            POIEditorToolWindow.DrawReadOnlyField(row.Name, value ?? "", row.Help);
+            POIEditorToolWindow.DrawReadOnlyField(row.Name, value ?? "", row.Help, hideLabel: IsFlat(row));
             Drawn(row, "passive", value ?? "");
         }
 
@@ -176,7 +182,8 @@ namespace TileStories.Editor
 
         private static void Drawn(EditorIndex.Row row, string family, string value)
         {
-            if (DrawnProbe != null && Event.current != null && Event.current.type == EventType.Repaint) DrawnProbe(row.Id, family, row.Name, row.Help, value);
+            if (DrawnProbe != null && Event.current != null && Event.current.type == EventType.Repaint)
+                DrawnProbe(row.Id, family, IsFlat(row) && (family == "passive" || family == "ref") ? "" : row.Name, row.Help, value);
         }
 
         // A dimmed line of a row not drawn live yet, reported to the probe as family "planned"

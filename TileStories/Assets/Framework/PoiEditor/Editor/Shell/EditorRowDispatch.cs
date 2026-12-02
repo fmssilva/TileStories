@@ -7,7 +7,7 @@ namespace TileStories.Editor
     // Draws a part with no hand drawer from its rows in the index.
     //   - A LAB row is skipped. An [EditorRow] drawer draws its row. A row bound by `field`, a reference and a passive line go to
     //     their family drawer (EditorRowDrawers). A group is a plain foldout over its nested rows; one named like its part is
-    //     drawn flat.
+    //     drawn flat. A row named like its part stands under the part's title: its name is not drawn again.
     //   - A row is live when it is bound, or it is a reference or a passive line whose block is built. Any other row (status later,
     //     not bound yet, a family not built) is one dimmed line with its block.
     //   - A part with a cell row says once which cell its edits land in, until the scope bar shows it.
@@ -75,6 +75,15 @@ namespace TileStories.Editor
                     foreach (var inner in row.Rows) DrawRow(ctx, index, node, part, inner);
                 return;
             }
+            // - the part's title already names this row
+            string flatBefore = EditorRowDrawers.FlatRowId;
+            EditorRowDrawers.FlatRowId = row.Name == part.Name ? row.Id : null;
+            try { DrawLiveRow(ctx, row); }
+            finally { EditorRowDrawers.FlatRowId = flatBefore; }
+        }
+
+        private static void DrawLiveRow(EditorPartContext ctx, EditorIndex.Row row)
+        {
             if (EditorRowRegistry.Drawers.TryGetValue(row.Id, out var draw))
             {
                 draw(ctx, row);

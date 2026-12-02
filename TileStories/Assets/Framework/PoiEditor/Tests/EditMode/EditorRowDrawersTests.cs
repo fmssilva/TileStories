@@ -265,9 +265,49 @@ namespace TileStories.Editor.Tests
                 .SelectMany(r => r.Kind == EditorIndex.KindList ? r.Rows : new List<EditorIndex.Row> { r });
 
         [UnityTest]
+        public IEnumerator TheStudysRows_DrawTheirComposedRegistries_AndTheRestOfTheirPartIsDimmedWithItsBlock()
+        {
+            EditorPartContext.SetOpen("ap:feedback", null, true);
+            yield return OpenApp(TestWall.Load());
+            var live = new Dictionary<string, string>
+            {
+                ["app.feedback.the-event-s-fields"] = StudyRows.EventFieldsLine(),
+                ["app.feedback.event-list"] = StudyRows.EventListLine(),
+                ["app.feedback.session-file"] = StudyRows.SessionFileLine(),
+            };
+            int dimmed = 0;
+            foreach (var (number, part) in new[] { ("1.7", "ap:feedback") })
+            {
+                var node = Node(number);
+                Assert.AreEqual(node.Parts.Single(p => p.Id == part).Name, _foldouts[part], part + ": drawn from its rows, its foldout named by the index");
+                foreach (var row in node.RowsOf(part).Where(r => r.Flag != EditorIndex.FlagLab))
+                {
+                    var d = _drawn.Single(x => x.Id == row.Id);
+                    if (live.TryGetValue(row.Id, out string value))
+                        Assert.AreEqual((row.Name, row.Help, "passive", value), (d.Label, d.Help, d.Family, d.Value), row.Id + ": the index's name and (i), its registry's value");
+                    else
+                    {
+                        Assert.AreEqual(("planned", EditorRowDispatch.PlannedLine(node, row)), (d.Family, d.Label), row.Id + ": dimmed with its block");
+                        StringAssert.EndsWith(node.BlockOf(row), d.Label);
+                        dimmed++;
+                    }
+                }
+            }
+            Assert.AreEqual(3, live.Keys.Count(id => _drawn.Any(d => d.Id == id)), "the three rows are drawn");
+            // - 1.3.3's row has its drawer and its value; in the index it sits inside another part's item list, so its part draws no row yet
+            Assert.IsTrue(EditorRowRegistry.Drawers.ContainsKey("app.screens.settings-and-you.what-the-app-remembers"));
+            Assert.Greater(dimmed, 5, "precondition: the parts' other rows were checked");
+            StringAssert.Contains("card open / close", live["app.feedback.event-list"]);
+            StringAssert.Contains("build", live["app.feedback.the-event-s-fields"]);
+            CollectionAssert.Contains(StudyRows.RemembersLines(), ("study", "Services . kept by New visitor"));
+            CollectionAssert.Contains(StudyRows.RemembersLines(), ("find", "Find . cleared by New visitor"));
+            Assert.AreEqual(TileStories.AppShell.AppSaveSlices.Build().All.Count, StudyRows.RemembersLines().Length, "one line per registered slice");
+            EditorPartContext.SetOpen("ap:feedback", null, false);
+        }
+
+        [UnityTest]
         public IEnumerator PrimitivesAndComponents_DrawTheIndexsRows_InOrder_WithTheirOwnersValues_AndTheRefsJump()
         {
-            EditorPartContext.SetOpen("ap:comp", "app.design-system.components", true);
             yield return OpenApp(TestWall.Load());
             foreach (string part in new[] { "ap:fonts", "ap:icons", "ap:surf", "ap:comp" })
                 Assert.IsFalse(EditorPartRegistry.Drawers.ContainsKey(part), part + ": no hand drawer, drawn from its rows");
@@ -284,10 +324,16 @@ namespace TileStories.Editor.Tests
                     if (d.Family == "planned")
                         Assert.AreEqual(EditorRowDispatch.PlannedLine(node, row), d.Label, row.Id + ": a dimmed line with its block");
                     else
-                        Assert.AreEqual((row.Name, row.Help), (d.Label, d.Help), row.Id + ": the index's name and (i)");
+                    {
+                        // - a row named like its part stands under the part's title: no second name
+                        bool flat = node.Parts.Any(p => p.Id == row.Part && p.Name == row.Name);
+                        Assert.AreEqual((flat ? "" : row.Name, row.Help), (d.Label, d.Help), row.Id + ": the index's name and (i)");
+                    }
                 }
             }
-            Assert.AreEqual("Components (" + DesignRows.ComponentLines().Count + ")", _foldouts["ap:comp/app.design-system.components"], "the list is a foldout over the kit's families");
+            CollectionAssert.AreEquivalent(new[] { "app.design-system.fonts", "app.design-system.ui-icons", "app.design-system.primitives.surfaces" },
+                _drawn.Where(d => d.Label == "" && d.Family == "passive").Select(d => d.Id).ToList(), "Fonts, UI icons and Surfaces draw no second title");
+            Assert.IsFalse(_foldouts.ContainsKey("ap:comp/app.design-system.components"), "the Components list stands under its part's title, no second foldout");
             Assert.AreEqual("Fonts", _foldouts["ap:fonts"], "the part's foldout is named by the index");
 
             string Value(string id) => _drawn.Single(d => d.Id == id).Value;
@@ -302,7 +348,7 @@ namespace TileStories.Editor.Tests
             foreach (string icon in UiIcons.All.Keys) StringAssert.Contains(icon, Value("app.design-system.ui-icons"));
             foreach (string kind in TsPanel.Kinds) StringAssert.Contains(EditorRowDrawers.NameOf(kind), Value("app.design-system.primitives.surfaces"));
             foreach (string doodles in new[] { "app.design-system.playful-s-doodles-in-ui-icons" })
-                StringAssert.EndsWith("planned, M15", _drawn.Single(d => d.Id == doodles).Label);
+                StringAssert.EndsWith("planned, " + Node("1.2.3").BlockOf(EditorIndex.AllRows(Node("1.2.3").Rows).Single(r => r.Id == doodles)), _drawn.Single(d => d.Id == doodles).Label);
 
             var lines = DesignRows.ComponentLines().ToDictionary(l => l.Family, l => l.Variants);
             void Has(string family, IEnumerable<string> variants) { foreach (string v in variants) StringAssert.Contains(EditorRowDrawers.NameOf(v), lines[family], family + " lists " + v); }
@@ -374,7 +420,9 @@ namespace TileStories.Editor.Tests
                 + "{\"id\":\"r.more\",\"name\":\"More\",\"kind\":\"group\",\"status\":\"decided\",\"part\":\"p:x\",\"rows\":["
                 + "{\"id\":\"r.more.count\",\"name\":\"How many\",\"kind\":\"row\",\"status\":\"decided\",\"help\":\"A count.\",\"field\":\"doc:inner.count\",\"cell\":\"none\","
                 + "\"range\":{\"min\":0,\"max\":5,\"step\":1}}]},"
-                + "{\"id\":\"r.later\",\"name\":\"Not yet\",\"kind\":\"row\",\"status\":\"decided\",\"part\":\"p:x\",\"data\":\"D.app.later\",\"block\":\"T9\"}]}]}]}");
+                + "{\"id\":\"r.later\",\"name\":\"Not yet\",\"kind\":\"row\",\"status\":\"decided\",\"part\":\"p:x\",\"data\":\"D.app.later\",\"block\":\"T9\"},"
+                + "{\"id\":\"r.part\",\"name\":\"Part\",\"kind\":\"passive\",\"status\":\"decided\",\"part\":\"p:x\",\"help\":\"Named like its part.\"},"
+                + "{\"id\":\"r.other\",\"name\":\"Other\",\"kind\":\"passive\",\"status\":\"decided\",\"part\":\"p:x\",\"help\":\"Its own name.\"}]}]}]}");
             var node = index.AllNodes().Single();
             Assert.AreEqual("p:x", node.Rows[1].Rows[0].Part, "a nested row with no part is its parent's");
             var host = new PlantedHost();
@@ -386,8 +434,10 @@ namespace TileStories.Editor.Tests
             window.position = new Rect(60f, 60f, 500f, 300f);
             PoiEditorWindowHost.PaintNow(window);
 
-            CollectionAssert.AreEqual(new[] { ("r.on", "switch", "Shown", "true"), ("r.more.count", "number", "How many", "2"), ("r.later", "planned", "Not yet  --  planned, T9", "") },
-                _drawn.Select(d => (d.Id, d.Family, d.Label, d.Value)), "a toggle, the group's row, a dimmed line with its block");
+            CollectionAssert.AreEqual(new[] { ("r.on", "switch", "Shown", "true"), ("r.more.count", "number", "How many", "2"), ("r.later", "planned", "Not yet  --  planned, T9", ""),
+                    ("r.part", "passive", "", ""), ("r.other", "passive", "Other", "") },
+                _drawn.Select(d => (d.Id, d.Family, d.Label, d.Value)), "a toggle, the group's row, a dimmed line with its block, a line named like its part with no second name, a line with its own");
+            Assert.IsNull(EditorRowDrawers.FlatRowId, "the flat mark never outlives its row");
             Assert.AreEqual("More", _foldouts["p:x/r.more"], "a group is a plain foldout");
             Assert.AreEqual((true, 2), (host.Record0.on, host.Record0.inner.count), "drawing never writes");
 

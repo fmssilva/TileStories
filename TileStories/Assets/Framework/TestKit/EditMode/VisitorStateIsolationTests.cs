@@ -20,14 +20,11 @@ namespace TileStories.Editor.Tests
         // Where code may name PlayerPrefs, each with its reason: everything else reads the device through DeviceStateStore
         private static readonly Dictionary<string, string> Allowed = new()
         {
-            [FrameworkPaths.BlocksState + "/PlayerPrefsCardStateStore.cs"] = "the app's store itself: the one place that touches PlayerPrefs",
-            [FrameworkPaths.BlocksState + "/DeviceStateStore.cs"] = "builds the app's store (App)",
-            [TestPaths.CardTestsEditMode + "/CardLocalStateTests.cs"] = "its subject IS the PlayerPrefs store: every key under a fresh Guid wall id, removed after",
             [TestPaths.TestKitEditMode + "/VisitorStateIsolationTests.cs"] = "this scan's own planted samples (strings, never run)",
         };
 
         // A code use of PlayerPrefs (the API, or building the PlayerPrefs store) on a line that is not a comment
-        private static readonly Regex Use = new(@"\bPlayerPrefs\s*\.|new\s+PlayerPrefsCardStateStore\s*\(");
+        private static readonly Regex Use = new(@"\bPlayerPrefs\s*\.");
 
         // Every non-comment line of `files` (path -> text) that uses PlayerPrefs outside the allow-list, as "path:line"
         private static List<string> Violations(IEnumerable<(string Path, string Text)> files)
@@ -58,7 +55,7 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ThisRun_KeepsTheVisitorsStateInAStoreOfItsOwn_NeverTheAppsPlayerPrefs()
         {
-            Assert.IsInstanceOf<PlayerPrefsCardStateStore>(DeviceStateStore.App, "the app keeps it in PlayerPrefs");
+            Assert.IsInstanceOf<SliceFileStore>(DeviceStateStore.App, "the app keeps it in its slice files, never PlayerPrefs");
             Assert.AreNotSame(DeviceStateStore.App, DeviceStateStore.Current, "the run's SetUpFixture handed the device a store of its own");
             Assert.IsInstanceOf<MemoryCardStateStore>(DeviceStateStore.Current);
         }
@@ -81,7 +78,7 @@ namespace TileStories.Editor.Tests
             var planted = new[]
             {
                 ("Assets/Framework/Tests/Runtime/Planted.cs", "class A {\n    void B() { PlayerPrefs.DeleteKey(\"x\"); }\n}"),
-                ("Assets/Framework/Runtime/Planted2.cs", "var s = new PlayerPrefsCardStateStore();"),
+                ("Assets/Framework/Runtime/Planted2.cs", "var s = PlayerPrefs.GetString(\"k\");"),
                 ("Assets/Framework/Runtime/Planted3.cs", "// PlayerPrefs.GetString is mentioned in a comment only"),
             };
             CollectionAssert.AreEqual(new[] { "Assets/Framework/Tests/Runtime/Planted.cs:2", "Assets/Framework/Runtime/Planted2.cs:1" }, Violations(planted));

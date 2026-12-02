@@ -1,9 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
+using TileStories.Services;
 
 namespace TileStories.Wall
 {
-    // Wall's document families: the config's node files and its places folder, from WallDataFileMap.
+    // Wall's document families (the config's node files and its places folder, from WallDataFileMap) and its metric events.
     // WallConfigData keeps these families and gains none: a new document is a record family of its own domain. Their owner is
     // Wall while the config is one record; each moves to its domain when WallConfigData is split.
     public static class WallRegistrations
@@ -24,6 +25,10 @@ namespace TileStories.Wall
         {
             foreach (var family in ConfigFamilies) families.Add(family);
         }
+
+        // place tap: the visitor tapped a place's marker (MarkerSelectable)
+        public static void Register(MetricEventList events) =>
+            events.Register(new MetricEventDecl("place", new[] { "tap" }, "M2a", "what = the place's id", Owner));
 
         // The config family that owns a document key, or null (a record family's file, or no family's)
         public static WallDocumentFamily FamilyOf(string key) => ConfigFamilies.FirstOrDefault(f => f.Owns(key));

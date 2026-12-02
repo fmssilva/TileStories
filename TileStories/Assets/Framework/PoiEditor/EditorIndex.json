@@ -88,7 +88,8 @@
  },
  "builtBlocks": [
   "M1",
-  "M2.0"
+  "M2.0",
+  "M2a1"
  ],
  "indexParts": [
   "ap:look",
@@ -98,7 +99,9 @@
   "ap:fonts",
   "ap:icons",
   "ap:surf",
-  "ap:comp"
+  "ap:comp",
+  "ap:feedback",
+  "set:help"
  ],
  "tabs": [
   {
@@ -2683,7 +2686,8 @@
          "status": "decided",
          "lab": [
           "set:help"
-         ]
+         ],
+         "block": "M2a1"
         },
         {
          "id": "ap:you",
@@ -3060,7 +3064,7 @@
            "data": "D.app.settings.help",
            "part": "set:help",
            "help": "Visitor may change it: Settings offers the first pages again.",
-           "block": "M2",
+           "block": "M2b",
            "options": [
             {
              "key": true,
@@ -3172,7 +3176,7 @@
            "kind": "action",
            "status": "decided",
            "part": "set:help",
-           "block": "M2",
+           "block": "M2b",
            "does": "clears every save slice but the downloads: a new anonymous id, consent asked again",
            "asks": "one confirm on the phone (Start again · Cancel)",
            "help": "The visitor starts again: one confirm, then every saved slice but the downloads is cleared, with a new anonymous id and consent asked again. The researcher's Forget does the same."
@@ -3184,8 +3188,8 @@
            "status": "decided",
            "source": "SaveSliceRegistry",
            "part": "set:help",
-           "block": "M2",
-           "help": "Read only, one line a slice: profile, prefs, consent, packs (kept by New visitor), card, guide, guidance, stories, geo, routes, find, album; the visit's own memory is never saved."
+           "block": "M2a1",
+           "help": "Read only, one line a slice of the visitor's saved state: its owner and whether New visitor clears or keeps it; the visit's own memory is never saved."
           }
          ]
         }
@@ -4759,7 +4763,7 @@
      "sub": "what the visitor tells the museum and what the app measures: corrections, the opinion, study mode, consent, metrics, experiments",
      "help": "One event schema (id, session, event, feature, audience, look, depth, language, variant, study, app). Nothing is measured before the visitor's Yes.",
      "block": "M2 · M13",
-     "shown": "planned",
+     "shown": "built",
      "data": [
       "D.app.feedback",
       "P.fb"
@@ -4780,7 +4784,8 @@
        "status": "decided",
        "lab": [
         "ap:feedback"
-       ]
+       ],
+       "block": "M2a1"
       }
      ],
      "rows": [
@@ -4842,7 +4847,7 @@
        "data": "D.app.feedback.metrics",
        "part": "ap:feedback",
        "help": "On, after consent (the default) · Off (a wall with no analytics account).",
-       "block": "M2",
+       "block": "M2a6",
        "owner": "services",
        "options": [
         {
@@ -4865,7 +4870,7 @@
        "flag": "DEV",
        "part": "ap:feedback",
        "help": "Read only: the one schema.",
-       "block": "M2",
+       "block": "M2a1",
        "owner": "services"
       },
       {
@@ -4876,7 +4881,7 @@
        "data": "D.words.tx",
        "part": "ap:feedback",
        "help": "Aa.",
-       "block": "M2",
+       "block": "M2a6",
        "owner": "services",
        "cell": "language",
        "default": null,
@@ -4907,7 +4912,7 @@
        "kind": "group",
        "status": "decided",
        "part": "ap:feedback",
-       "block": "M2",
+       "block": "M2a6",
        "owner": "services",
        "help": "The age from which a visitor consents alone (study mode: the study's; else the metrics'); younger: the guardian's consent, then the child's assent.",
        "rows": [
@@ -4918,7 +4923,7 @@
          "status": "decided",
          "data": "D.app.feedback.ages.study",
          "part": "ap:feedback",
-         "block": "M2",
+         "block": "M2a6",
          "range": {
           "min": 13,
           "max": 21,
@@ -4935,7 +4940,7 @@
          "status": "decided",
          "data": "D.app.feedback.ages.metrics",
          "part": "ap:feedback",
-         "block": "M2",
+         "block": "M2a6",
          "range": {
           "min": 13,
           "max": 18,
@@ -4954,7 +4959,7 @@
        "status": "decided",
        "source": "EventListV1",
        "part": "ap:feedback",
-       "block": "M2",
+       "block": "M2a1",
        "owner": "services",
        "flag": "DEV",
        "help": "Read only: each event a feature and an ev, with the session id, the version and build; a block adds its own when it is built."
@@ -4966,7 +4971,7 @@
        "status": "decided",
        "source": "SessionFileSink",
        "part": "ap:feedback",
-       "block": "M2",
+       "block": "M2a1",
        "owner": "services",
        "flag": "DEV",
        "help": "Read only: one JSON line an event, one file a session on the tablet; nothing without consent; Export sessions shares it (no cable)."
@@ -4978,7 +4983,7 @@
        "status": "decided",
        "data": "D.words.tx",
        "part": "ap:feedback",
-       "block": "M2",
+       "block": "M2a6",
        "owner": "services",
        "help": "Their words, in every language (the child's in a child's words).",
        "note": "Interface words: cell = language only.",
@@ -14658,9 +14663,9 @@
   "later": 69,
   "itemLists": 16,
   "shown": {
-   "built": 19,
+   "built": 20,
    "built (part)": 12,
-   "planned": 58,
+   "planned": 57,
    "later": 6,
    "LAB": 3
   },

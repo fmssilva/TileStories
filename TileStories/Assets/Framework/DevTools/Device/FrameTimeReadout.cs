@@ -21,6 +21,8 @@ namespace TileStories.DevTools
 
         // The store the settings write the Ask key to (DeviceSecrets unless a test sets its own before Mount)
         public ISecretStore Secrets { get; set; }
+        // Where Export sessions hands the session files (the device's export unless a test sets its own before Mount)
+        public ISessionExport Export { get; set; }
         public Label Label { get; private set; }
         public DevSettingsPanel Settings { get; private set; }
         public bool IsMounted => _document != null;
@@ -74,7 +76,7 @@ namespace TileStories.DevTools
             Label.RegisterCallback<ClickEvent>(_ => ToggleSettings());
             root.Add(Label);
 
-            Settings = new DevSettingsPanel(Secrets ?? DeviceSecrets.Open());
+            Settings = new DevSettingsPanel(Secrets ?? DeviceSecrets.Open(), Export);
             Settings.style.display = DisplayStyle.None;
             root.Add(Settings);
 

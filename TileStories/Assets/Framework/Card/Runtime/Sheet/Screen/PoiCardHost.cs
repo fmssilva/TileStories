@@ -110,6 +110,7 @@ namespace TileStories.Card
             ApplyMode();
             SelectionEventBus.OnMarkerSelected += Show;
             SelectionEventBus.OnSelectionCleared += Close;
+            VisitorReset.Done += OnNewVisitor;
             FindHost.Of(wallSession).SearchDataChanged += OnWallDataChanged;
             CardHost.Of(wallSession).CardSettingsChanged += OnWallDataChanged;
             if (SelectionEventBus.CurrentPoiId != null) Show(SelectionEventBus.CurrentPoiId);
@@ -122,6 +123,7 @@ namespace TileStories.Card
             _subscribed = false;
             SelectionEventBus.OnMarkerSelected -= Show;
             SelectionEventBus.OnSelectionCleared -= Close;
+            VisitorReset.Done -= OnNewVisitor;
             if (wallSession != null)
             {
                 FindHost.Of(wallSession).SearchDataChanged -= OnWallDataChanged;
@@ -140,6 +142,7 @@ namespace TileStories.Card
             ThemeController.Apply(root);
             Sheet = new PoiCardSheetView(root, BlockRegistry.Shared, CardStyleSheets.InOrder(tokens, cardStyle, blockStyles));
             Sheet.CloseRequested += SelectionEventBus.Clear;
+            Sheet.Nav.TargetViewed += block => _blocksSeen.Add(block);
             Sheet.LanguageRequested += SwitchLanguage;
             Sheet.ModeRequested += SwitchMode;
             Sheet.Viewer = ViewerOnTheWall;
@@ -212,6 +215,15 @@ namespace TileStories.Card
             // - the wall's time under the hero: the chip shows while the wall is away from its home year
             var time = WallTimeHost.Of(wallSession);
             if (time != null && time.IsReady) (_timeChip ??= new CardTimeChip()).Bind(Sheet.Stack, time.State, context.Strings);
+            if (AppMetrics.Session != null) AppMetrics.Session.Lang = language;
+            // - a rebind of the open card is not an opening; another place closes the one shown first
+            if (ShownPoiId != poiId)
+            {
+                LogClose();
+                _openedAt = Clock();
+                _blocksSeen.Clear();
+                AppMetrics.Log("card", "open", poiId);
+            }
             ShownPoiId = poiId;
             _owners.CardShown(poiId, context.Strings);
         }
@@ -244,8 +256,26 @@ namespace TileStories.Card
         {
             _tapOutside?.Cancel();
             Sheet?.Hide();
+            LogClose();
             ShownPoiId = null;
             _owners?.CardClosed();
+        }
+
+        // The study's `card close` of the card shown: how long it was open and how many of its blocks the visitor had in view
+        private void LogClose()
+        {
+            if (ShownPoiId == null) return;
+            AppMetrics.Log("card", "close", ShownPoiId, (Clock() - _openedAt) * 1000.0, _blocksSeen.Count);
+        }
+        private float _openedAt;
+        private readonly HashSet<string> _blocksSeen = new HashSet<string>();
+
+        // New visitor: the open card closes, and the state kept for the last visitor (answers, the language and mode picked) is let go
+        private void OnNewVisitor()
+        {
+            SelectionEventBus.Clear();
+            State = null;
+            ApplyMode();
         }
 
         // The wall's POI set or the card's own settings changed (a live edit, a demo switched on): the open card shows the new data, and the

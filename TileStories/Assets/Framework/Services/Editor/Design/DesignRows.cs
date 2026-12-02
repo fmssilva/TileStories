@@ -176,13 +176,15 @@ namespace TileStories.Editor
             ("Also", "Switch . List row . Text . Tiles loader . Dots . Icon: each in the component gallery in the four looks"),
         };
 
-        // The list: its foldout over the kit's family lines, then its own nested rows (dimmed until their block is built)
+        // The list: the kit's family lines, then its own nested rows (dimmed until their block is built); under its part's own title
+        // they stand directly, else inside its foldout
         [EditorRow("app.design-system.components")]
         private static void DrawComponents(EditorPartContext ctx, EditorIndex.Row row)
         {
             var lines = ComponentLines();
-            if (!ctx.Foldout(row.Id, row.Name + " (" + lines.Count + ")")) return;
-            using (new EditorGUI.IndentLevelScope())
+            bool flat = EditorRowDrawers.IsFlat(row);
+            if (!flat && !ctx.Foldout(row.Id, row.Name + " (" + lines.Count + ")")) return;
+            using (new EditorGUI.IndentLevelScope(flat ? 0 : 1))
             {
                 foreach (var (family, variants) in lines)
                     EditorGUILayout.LabelField(family, variants, EditorStyles.wordWrappedMiniLabel);

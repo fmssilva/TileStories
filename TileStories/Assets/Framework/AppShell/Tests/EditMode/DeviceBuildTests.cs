@@ -99,6 +99,16 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("No key stored.", panel.Status.text);
         }
 
+        [Test]
+        public void TheBuildNumber_IsTheCommitCount_NeverBelowTheStoredOne_AndTheStoredOneWithoutGit()
+        {
+            Assert.AreEqual(412, BuildNumberRule.Choose("412\n", 1), "git's count, as it prints it");
+            Assert.AreEqual(500, BuildNumberRule.Choose("412", 500), "never below the stored number");
+            Assert.AreEqual(7, BuildNumberRule.Choose(null, 7), "no git: the stored number");
+            Assert.AreEqual(7, BuildNumberRule.Choose("fatal: not a git repository", 7));
+            Assert.AreEqual(1, BuildNumberRule.Choose("", 0), "a build number is at least 1");
+        }
+
         // Check a build starts from no package: the last .apk and Gradle's in-place copy are deleted, so no dead space is carried over
         [Test]
         public void StalePackages_TheLastApkAndGradlesCopy_AreDeletedBeforeABuild()

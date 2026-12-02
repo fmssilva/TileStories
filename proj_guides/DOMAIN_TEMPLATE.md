@@ -18,8 +18,9 @@ How a new `Framework/<D>` domain is added. Paths under `TileStories/Assets/Frame
 14. **Screens:** UI Toolkit under `Screen/`, `ThemeController.Apply(root)`, kit components, tokens only. → `Services/Runtime/Ui/Components/`
 15. **World views:** uGUI under `World/`. Cues `UiCueService.Play`; motion `UiMotion` presets.
 16. **Words:** no visitor string in code. Visitor text in data = `List<ScopeCell>` + `[VisitorText]` (word cells). → `WallTime/Runtime/Data/TimeStop.cs`
-17. **Visitor state:** `DeviceStateStore.Current` only, never `PlayerPrefs`.
+17. **Visitor state:** one save slice in `Runtime/<D>Registrations.cs` `Register(SaveSliceRegistry)` (its id, its keys, Clear or Keep by New visitor) + its line in `AppShell/Runtime/AppSaveSlices.cs` `Build`; read and write through `DeviceStateStore.Current` only (the store routes each key to its slice's file and refuses an undeclared key), never `PlayerPrefs`; a host that caches visitor state listens to `VisitorReset.Done`. → `Find/Runtime/FindRegistrations.cs`
 18. **Actions:** `Runtime/<D>Actions.cs` `Register(ActionRegistry)` + its line in `AppShell/Runtime/AppActions.cs` `Build`. → `Card/Runtime/Sheet/CardActions.cs`
+18b. **Metric events:** the domain's features and evs in `Runtime/<D>Registrations.cs` `Register(MetricEventList)` + its line in `AppShell/Runtime/AppMetricEvents.cs` `Build`; one `AppMetrics.Log(feature, ev, what, ms, n)` where it happens (ids and numbers only, never a name nor typed words; an undeclared pair writes nothing). → `Card/Runtime/CardRegistrations.cs`, `PoiCardHost.LogClose`
 19. **Mutable static:** avoid; else `ResetStaticState()` + an entry in `AppShell/Runtime/StaticState.cs`. → `AppActions.ResetStaticState`
 20. **Editor rows:** node + parts in `EditorIndex.json` first (Architect); drawer = `[EditorPart("<id>")] static void Draw(EditorPartContext ctx)` in `<D>/Editor/`; a list node's count = `[EditorPart("<id>", Count = nameof(X))]`, `static int X(EditorPartContext)`. Never a new `partial class POIEditorToolWindow`. → `WallTime/Editor/WallTimeEditorPart.cs`. **A plain row = an index line:** the part in the index's `indexParts`, the row with `field` (`<family id>:<key path>`), `cell`, `options` | `range` | `source`, `default`: drawn with no C# (`_6.1_Editor_Index/README.md` "How Unity reads it" 6). Storage that is no plain field, a view or a passive value: `[EditorRow("<row id>")] static void X(EditorPartContext, EditorIndex.Row)`; a list owned by code: `[EditorRowOptions("<source>")]`. → `Services/Editor/Design/DesignRows.cs`
 21. **Live push:** one `ILivePlayModeApplier` class in the Editor assembly (top-level, parameterless constructor, a free `Order`): discovered, no list to edit. → `PoiEditor/Editor/LivePlayModeConfig/LivePlayModeDesignApplier.cs`
@@ -35,6 +36,8 @@ How a new `Framework/<D>` domain is added. Paths under `TileStories/Assets/Frame
 | the 5 consumer asmdef references + each folder's `.asmref` | `DomainShapeTests` |
 | `AppActions.Build` line | `CompositionRootGuardTests` (actions) |
 | `AppDocumentFamilies.Build` line | `CompositionRootGuardTests` (families) + `WallDocumentFamilyTests` (every file has a family) |
+| `AppSaveSlices.Build` line | `CompositionRootGuardTests` (save slices) |
+| `AppMetricEvents.Build` line | `CompositionRootGuardTests` (metric events) |
 | `StaticState.Entries` entry | `StaticStateGuardTests` |
 - Everything else is computed or discovered: source roots (`SourceRoots`), live-push appliers (`LivePlayModeConfigPush`), Editor drawers and list counts (`EditorPartRegistry`).
 - Also held: rules pure + stateless (`RulePurityTests`), no option-name literal (`NoProfileLiteralsTests`), no new `Resources/` (`NoNewResourcesFolderTests`), visitor text = word cells (`WordCellsGuardTests`).

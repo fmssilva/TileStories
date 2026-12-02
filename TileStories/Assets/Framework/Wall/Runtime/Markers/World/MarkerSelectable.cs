@@ -24,8 +24,10 @@ namespace TileStories.Wall
         {
             // - lazy resolve: in EditMode AddComponent tests Awake may not have run
             var mv = _markerView != null ? _markerView : GetComponent<MarkerView>();
-            if (mv != null)
-                SelectionEventBus.Select(mv.PoiId);
+            if (mv == null) return;
+            // - the study's `place tap`: a tap on the place's marker (a result row or a minimap dot is not one)
+            TileStories.Services.AppMetrics.Log("place", "tap", mv.PoiId);
+            SelectionEventBus.Select(mv.PoiId);
         }
     }
 }

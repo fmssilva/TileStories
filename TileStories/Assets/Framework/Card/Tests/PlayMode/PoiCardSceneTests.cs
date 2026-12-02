@@ -560,7 +560,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheCardsOwnState_IsTheDeviceStoreScopedByTheWall_ARealAnswerReachesIt()
         {
-            Assert.IsInstanceOf<PlayerPrefsCardStateStore>(DeviceStateStore.App, "the app keeps the visitor's state in PlayerPrefs");
+            Assert.IsInstanceOf<SliceFileStore>(DeviceStateStore.App, "the app keeps the visitor's state in its slice files");
             var device = DeviceStateStore.Current as MemoryCardStateStore;
             Assert.IsNotNull(device, "precondition: the run gave the device a store of its own, never the developer's PlayerPrefs");
             string wall = FindHost.Of(Session).SearchConfig.wall_id;

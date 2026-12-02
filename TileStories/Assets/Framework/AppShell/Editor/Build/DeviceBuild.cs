@@ -49,6 +49,38 @@ namespace TileStories.Editor
         // Make the development build, then write its log and size report next to it
         public static BuildResult BuildAndroidDevelopment(bool crashReports)
         {
+            // - the build number (every event of the study names it): set for this build only, then the stored one is put back, so
+            //   ProjectSettings.asset stays as it is in git
+            int stored = PlayerSettings.Android.bundleVersionCode;
+            PlayerSettings.Android.bundleVersionCode = BuildNumberRule.Choose(GitCommitCount(), stored);
+            try { return BuildWithItsNumber(crashReports); }
+            finally { PlayerSettings.Android.bundleVersionCode = stored; }
+        }
+
+        // `git rev-list --count HEAD` as git prints it; null when git is not there or fails
+        private static string GitCommitCount()
+        {
+            try
+            {
+                var info = new ProcessStartInfo("git", "rev-list --count HEAD")
+                {
+                    WorkingDirectory = Directory.GetCurrentDirectory(), RedirectStandardOutput = true, UseShellExecute = false, CreateNoWindow = true,
+                };
+                using (var git = Process.Start(info))
+                {
+                    string output = git.StandardOutput.ReadToEnd();
+                    git.WaitForExit(5000);
+                    return git.ExitCode == 0 ? output : null;
+                }
+            }
+            catch (Exception e) when (e is System.ComponentModel.Win32Exception || e is InvalidOperationException)
+            {
+                return null;
+            }
+        }
+
+        private static BuildResult BuildWithItsNumber(bool crashReports)
+        {
             if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
                 EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
             PinIdentity();
@@ -124,7 +156,7 @@ namespace TileStories.Editor
             sb.AppendLine("Build time: " + elapsed.TotalMinutes.ToString("0.0") + " min");
             sb.AppendLine("Package: " + options.locationPathName + ", " + BuildSizeReport.Mb(packageBytes));
             sb.AppendLine("Identity: " + PlayerSettings.productName + " / " + PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android)
-                + " " + PlayerSettings.bundleVersion);
+                + " " + PlayerSettings.bundleVersion + " (" + PlayerSettings.Android.bundleVersionCode + ")");
             sb.AppendLine("Profile: Android development build, debug keystore, "
                 + PlayerSettings.GetScriptingBackend(NamedBuildTarget.Android) + " " + PlayerSettings.Android.targetArchitectures
                 + ", crash reports " + (crashReports ? "on" : "off"));

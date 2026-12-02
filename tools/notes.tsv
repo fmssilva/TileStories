@@ -423,8 +423,13 @@ TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/CardMediaLib
 TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes	Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes/Theme.default)
 TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset	The framework's default ThemeAsset (ThemeController.Load("default")): the light (default) and dark palettes, accents, type roles and scales
 TileStories/Assets/Framework/Services/Runtime/Rules	pure Services rules, one sub-folder per feature
-TileStories/Assets/Framework/Services/Runtime/Saves	the visitor's save store: ICardStateStore, the PlayerPrefs store, the memory store and DeviceStateStore
-TileStories/Assets/Framework/Services/Runtime/Saves/PlayerPrefsCardStateStore.cs	the app's store: PlayerPrefs, every write saved at once (DeviceStateStore.App; nothing else names PlayerPrefs: VisitorStateIsolationTests)
+TileStories/Assets/Framework/Services/Runtime/Saves	the visitor's save store: the slice file store, the memory store, DeviceStateStore, New visitor
+TileStories/Assets/Framework/Services/Runtime/Study	the study's session, its file sink, the metrics port, the sampler, the version, the export port
+TileStories/Assets/Framework/Services/Runtime/Rules/Study	pure rules: the session id, the declared event list, the session file's line, what Export shares
+TileStories/Assets/Framework/Services/Runtime/Rules/Saves	pure rules: the save slices' registry, New visitor's plan, a slice file's version
+TileStories/Assets/Framework/Services/Runtime/Rules/Unprompted	pure rules: the one manager of everything unprompted (wired with its block)
+TileStories/Assets/Framework/Services/Runtime/Rules/Pacing	pure rules: the offers' pace (wired with the unprompted manager)
+TileStories/Assets/Framework/Services/Editor/Study	the study's read-only Editor rows (App > 1.7, 1.3.3)
 TileStories/Assets/Framework/Services/Runtime/Secrets	the device's secret store
 TileStories/Assets/Framework/Services/Runtime/Speech	speech input seams: ITranscriber and the voice search state machine
 TileStories/Assets/Framework/Services/Runtime/Ui	assembly TileStories.Services.Ui (L2, namespace TileStories.Services): the UI shared by every domain, the theme and the panel kit

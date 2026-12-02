@@ -64,6 +64,7 @@ namespace TileStories.Find
             FindHost.Of(wallSession).SearchDataChanged += Rebuild;
             SelectionEventBus.OnMarkerSelected += OnSelectionChanged;
             SelectionEventBus.OnSelectionCleared += OnSelectionCleared;
+            VisitorReset.Done += OnNewVisitor;
             if (FindHost.Of(wallSession).SearchIndex != null) Rebuild();
         }
 
@@ -74,6 +75,7 @@ namespace TileStories.Find
             if (wallSession != null) FindHost.Of(wallSession).SearchDataChanged -= Rebuild;
             SelectionEventBus.OnMarkerSelected -= OnSelectionChanged;
             SelectionEventBus.OnSelectionCleared -= OnSelectionCleared;
+            VisitorReset.Done -= OnNewVisitor;
             List?.Dispose();
             Minimap?.Dispose();
             Voice?.Dispose();
@@ -148,11 +150,11 @@ namespace TileStories.Find
             List = new ResultsListView(bottom);
 
             SearchBar.QueryChanged += q => { Query = q; Refresh(); };
-            SearchBar.Submitted += q => _recent?.Add(q);
+            SearchBar.Submitted += q => { _recent?.Add(q); LogTextSearch(q); };
             SearchBar.FiltersPressed += () => Tray.SetOpen(!Tray.IsOpen);
             SearchBar.MapPressed += () => { MinimapToggledOpen = !MinimapToggledOpen; ApplyPanels(); };
             SearchBar.MicPressed += () => Voice?.StartVoiceSearch();
-            Tray.Changed += Refresh;
+            Tray.Changed += () => { AppMetrics.Log("search", "use", "filter"); Refresh(); };
             ViewModes.Changed += _ => ApplyPanels();
 
             ThemeController.Apply(_document.rootVisualElement);
@@ -214,8 +216,28 @@ namespace TileStories.Find
         private void OnSelectionChanged(string poiId)
         {
             // - picking a result while searching is the moment a query proved useful: remember it
-            if (!string.IsNullOrEmpty(Query)) _recent?.Add(Query);
+            if (!string.IsNullOrEmpty(Query))
+            {
+                _recent?.Add(Query);
+                LogTextSearch(Query);
+            }
             ApplyPanels();
+        }
+
+        // The study's `search use` for a text search: once per query (compared here, never written)
+        private void LogTextSearch(string query)
+        {
+            if (!StudyEventRule.SearchTextDue(query, _loggedQuery)) return;
+            _loggedQuery = query;
+            AppMetrics.Log("search", "use", "text");
+        }
+        private string _loggedQuery;
+
+        // New visitor: the recent searches and the last view are read again from the visitor's store (now empty)
+        private void OnNewVisitor()
+        {
+            _loggedQuery = null;
+            if (wallSession != null && FindHost.Of(wallSession).SearchIndex != null) Rebuild();
         }
 
         private void OnSelectionCleared() => ApplyPanels();

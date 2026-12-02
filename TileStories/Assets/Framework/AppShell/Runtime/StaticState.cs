@@ -50,6 +50,9 @@ namespace TileStories.AppShell
             new Entry(typeof(UiCueService), UiCueService.ResetStaticState, "Settings", "Haptics", "Last", "_lastAt", "_source", "Clips"),
             new Entry(typeof(AppActions), AppActions.ResetStaticState, "Current"),
             new Entry(typeof(BrightLightReader), BrightLightReader.ResetStaticState, "_settings"),
+            // - the study's session (composed at boot) and New visitor's listeners
+            new Entry(typeof(AppMetrics), AppMetrics.ResetStaticState, "Session"),
+            new Entry(typeof(VisitorReset), VisitorReset.ResetStaticState, "Done"),
             // - the Editor's voice stand-in and a warn-once flag
             new Entry(typeof(DebugTranscriber), DebugTranscriber.ResetStaticState, "EditorPhrase"),
             new Entry(typeof(VoiceActivityIndicatorView), VoiceActivityIndicatorView.ResetStaticState, "s_unknownStyleLogged"),

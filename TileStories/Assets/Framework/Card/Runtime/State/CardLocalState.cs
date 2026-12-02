@@ -6,7 +6,7 @@ namespace TileStories.Card
     // The ONE store of what a visitor did on the cards, on this device (_3.1 step 8A): the answer chosen for a knowledge
     // question, the vote given to a feedback block, that a gated block was revealed ("seen"), that a block was in view
     // ("viewed": a contents list's tick, _3.2 step 11b). Plain C# over an
-    // ICardStateStore, so every rule is a test with `new`; the app's store is PlayerPrefsCardStateStore.
+    // ICardStateStore, so every rule is a test with `new`; the app's store is SliceFileStore.
     //
     // A key names its place: wall + POI + block key + what it is, e.g. ts.card.living_room.lamp.block_44.answer-0 -- so two
     // walls, two POIs or two blocks never share an answer, and a block key that is never reused (TaxonomyRowKeys) never
