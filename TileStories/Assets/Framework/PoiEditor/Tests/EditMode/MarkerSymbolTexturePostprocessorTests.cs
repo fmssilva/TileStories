@@ -39,6 +39,11 @@ namespace TileStories.Editor.Tests
             // Belt-and-suspenders cleanup so the test never leaves cruft behind.
             if (File.Exists(ToFilesystemPath(TestAssetPath)))
                 AssetDatabase.DeleteAsset(TestAssetPath);
+
+            // The folder the test made goes too, with its .meta, once empty (no stray folder in the tree).
+            string folder = ToFilesystemPath(TestFolder);
+            if (Directory.Exists(folder) && Directory.GetFileSystemEntries(folder).Length == 0)
+                AssetDatabase.DeleteAsset(TestFolder);
         }
 
         [Test]

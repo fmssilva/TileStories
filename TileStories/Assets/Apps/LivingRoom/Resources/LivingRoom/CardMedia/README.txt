@@ -37,7 +37,7 @@ guide_castle_pt.mp3 + .vtt  -- 129.0 s, 26 cues: its Portuguese file (the clip f
 guide_paco_en.mp3 + .vtt    -- 191.4 s, 30 cues: The Painting's guide, English (and Lamp - Economic's player, without captions)
 guide_paco_pt.mp3 + .vtt    -- 144.0 s, 30 cues: its Portuguese file
 lamp_tone.wav, lamp_tone.vtt -- generated PLACEHOLDER tone (20 s, four sections, a chime per section so a seek is audible) + its four
-                               cues; CC0, made by Assets/Apps/LivingRoom/generate_card_audio.py (Lamp - Military's chip: the seek fixture)
+                               cues; CC0, made by tools/generate_card_audio.py (Lamp - Military's chip: the seek fixture)
 
 video/ (_3.3 P1b)
 lisbon_square_castle_55s.mp4 -- 54.9 s, 854x480, ambient sound: three own-work clips by deror_avi joined (CC BY-SA 3.0): the square, the

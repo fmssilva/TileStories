@@ -8,7 +8,6 @@ proj_guides	domain design docs (_0_work_plan.md, _2.1 through _2.6, _2.2.4 effec
 report	thesis report sources
 TileStories/Assets	the Unity project's assets: Framework/ (the same for every wall), Apps/ (one folder per wall), StreamingAssets/ (generated device copies) and the third-party / Unity-generated folders
 TileStories/Assets/Apps	one self-contained folder per wall; no wall references another
-TileStories/Assets/Apps/Chafariz	circular outdoor wall, primary evaluation site
 TileStories/Assets/Apps/LivingRoom	the only wall with real content; the dev + test wall
 TileStories/Assets/Apps/LivingRoom/146267-LivingRoom2.bytes	Immersal map; filename prefix IS the map id
 TileStories/Assets/Apps/LivingRoom/Data	the wall's authored data files (`_6.3_M1_Data_Kit/files.md`), canonical JSON: the source of truth. The POI Editor loads and saves them per document (WallDataStore), Play Mode reads them (AuthoringWallDataSource), every build bakes them (WallDataBakeStep); split once from the old config.json (M1 part 1), which is gone
@@ -25,18 +24,13 @@ TileStories/Assets/Apps/LivingRoom/MarkerAssets/Resources	a Resources root, so r
 TileStories/Assets/Apps/LivingRoom/MarkerAssets/Resources/MarkerSymbols	must stay under Resources/ so runtime Resources.Load finds it
 TileStories/Assets/Apps/LivingRoom/MarkerAssets/Resources/MarkerSymbols/living_room_FontLibrary.asset	the living-room wall's own font-key library (FontKeyLibrary) for marker labels
 TileStories/Assets/Apps/LivingRoom/MarkerAssets/Resources/MarkerSymbols/living_room_IconLibrary.asset	same, for the living-room POI set
-TileStories/Assets/Apps/LivingRoom/MarkerAssets/Resources/MarkerSymbols/test_wall_IconLibrary.asset	same, for the test wall
-TileStories/Assets/Apps/LivingRoom/MarkerAssets/Resources/MarkerSymbols/Wall_IconLibrary.asset	per-wall sprite-key to sprite lookup
-TileStories/Assets/Apps/LivingRoom/MediaAssets	the developer's raw, un-imported source media for POI content; triaged pieces are copied/renamed INTO Resources/LivingRoom/CardMedia below
-TileStories/Assets/Apps/LivingRoom/MediaAssets/Images	the developer's raw source pictures (the Ribeira Palace, with and without its background), not imported into the card
-TileStories/Assets/Apps/LivingRoom/MediaAssets/Videos	castelo_s_jorge_video.mp4, PT_Tourism_video.mp4: the developer's raw source videos
 TileStories/Assets/Apps/LivingRoom/Resources	the wall's runtime-loadable assets (Resources.Load): its card texts and its card media
 TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom	the wall's Resources root by name: LivingRoomCardStrings.asset and CardMedia/
 TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia	the wall's POI Detail Card media, loaded through Resources (card_settings.media_resources_path = LivingRoom/CardMedia); real-shaped content
 TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/audio	the audio_guide media
 TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/audio/guide_castle_en.mp3	The Lamp's narration, 164.5 s / 129.0 s, 26 cues each (own text, local TTS); PT = the clip field's Per Language file
 TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/audio/guide_paco_en.mp3	The Painting's narration, 191.4 s / 144.0 s, 30 cues each
-TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/audio/lamp_tone.wav	generated PLACEHOLDER tone (20 s, four sections, a soft chime per section so a seek is audible) + its four-cue captions lamp_tone.vtt; CC0, made by generate_card_audio.py in the LivingRoom folder
+TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/audio/lamp_tone.wav	generated PLACEHOLDER tone (20 s, four sections, a soft chime per section so a seek is audible) + its four-cue captions lamp_tone.vtt; CC0, made by tools/generate_card_audio.py
 TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/images	the 20 pictures: paco_hero, paco_gallery_1..4 (#3 portrait), paco_before_1755 / paco_after_today (before_after, image_choice), paco_hotspots; night_hero.png -- a dark night-blue test fixture (the hero test pushes it as The Lamp's picture: a dark picture gets no tone)
 TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/placeholder_hero.png	the media seam's fixture file (MediaSourceTests, PoiCardSceneTests)
 TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/README.txt	what each file is, which block uses it, import settings
@@ -59,9 +53,7 @@ TileStories/Assets/Apps/LivingRoom/Tests/Fixtures/Editor/Resources/LivingRoom/Ca
 TileStories/Assets/Apps/LivingRoom/Tests/Fixtures/Editor/Resources/LivingRoom/CardMedia/models	146267-LivingRoom2-tex.glb: the textured room scan, model_3d's turntable fixture
 TileStories/Assets/Apps/LivingRoom/Tests/Fixtures/Editor/Resources/LivingRoom/CardMedia/models/146267-LivingRoom2-tex.glb	The textured room scan: a LivingRoom-only test fixture for model_3d's turntable (The Lamp's second block, block_59), never a Framework default. An Editor folder's Resources: Resources.Load finds it in the Editor and PlayMode by the same key, and Unity strips it from every player build (it packed to 305 MB of the first .apk); a device shows the block's "media unavailable" state
 TileStories/Assets/Apps/LivingRoom/Tests/PlayMode	TileStories.LivingRoom.Tests.asmdef
-TileStories/Assets/Apps/Mural	flat outdoor wildlife mural, third test wall
 TileStories/Assets/Apps/Panorama	U-shaped indoor tile panorama
-TileStories/Assets/Apps/TestWall	throwaway wall for editor experiments
 TileStories/Assets/DefaultVolumeProfile.asset	URP post-processing defaults
 TileStories/Assets/Framework	code and defaults that behave the same for every wall; one folder per domain (verdict_structure 3, 5); never names a wall
 TileStories/Assets/Framework/AppShell	the composition root: what names every owner
@@ -613,7 +605,6 @@ TileStories/Assets/Framework/WallTime/Tests	WallTime's tests
 TileStories/Assets/Framework/WallTime/Tests/EditMode	the kit's 17 fixtures + LabWallTimeFixture (the Lab wall's time) + TimeControlRuleTests (TileStories.Editor.Tests by .asmref)
 TileStories/Assets/Plugins/Android/AndroidManifest.xml	camera permission and AR feature declarations
 TileStories/Assets/Plugins/Android/SecureKeyStore.java	the device's secret store: AES-GCM with a key that never leaves the Android Keystore, ciphertext in the app's private preferences (SecretStore.cs calls it)
-TileStories/Assets/Resources	project-wide runtime-loadable assets
 TileStories/Assets/Settings	URP render pipeline assets and the default scene template (Unity-generated)
 TileStories/Assets/StreamingAssets	GENERATED device copies of each wall's data, written at build (git-ignored); one folder per wall
 TileStories/Assets/StreamingAssets/LivingRoom	the LivingRoom's baked copies: index.json + index.header.json (WallDataBakeStep) and time.json (WallTimeBakeStep)

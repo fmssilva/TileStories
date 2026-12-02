@@ -1,11 +1,11 @@
 """Generate the LivingRoom card's PLACEHOLDER audio fixtures (Python standard library only, ASCII source).
 
-Writes into Resources/LivingRoom/CardMedia/audio/:
+Writes into TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/audio/:
   lamp_tone.wav  -- 20 s, mono, 16-bit, 11.025 kHz: four 5-second sections, each a soft two-note chime on a different pitch,
                     so a seek is audible and the clip length is exactly known. No voice, no music: a placeholder tone.
   lamp_tone.vtt  -- four cues, one per section (placeholder wording: it describes the section, it is not a transcript)
 (The real narrations and their exact captions came with the real content, _3.3 P1b: see CardMedia/README.txt.)
-Run from the LivingRoom folder:  python generate_card_audio.py
+Run from anywhere:  python tools/generate_card_audio.py
 Placeholders are released CC0 (the tone and the captions were made by this script).
 """
 import math
@@ -13,7 +13,8 @@ import os
 import struct
 import wave
 
-OUT = os.path.join("Resources", "LivingRoom", "CardMedia", "audio")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "TileStories", "Assets", "Apps", "LivingRoom", "Resources", "LivingRoom", "CardMedia", "audio")
 RATE = 11025
 SECTION_SECONDS = 5
 PITCHES = (262.0, 330.0, 392.0, 523.0)
