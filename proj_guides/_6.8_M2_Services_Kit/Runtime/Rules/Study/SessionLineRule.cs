@@ -9,13 +9,17 @@ namespace TileStories.Services
     // The local sink (_6.0 §4.6, M2a): one JSON-lines file per session on the device, every event of the session one line, pulled
     // wirelessly (the dev panel's Export sessions -> Android's share sheet). The line is the event's schema (MetricsEventRule.Pairs:
     // its fields in order, an empty one dropped), whole: the profile's fields stay in this local study file (_6.0 §9 Privacy).
-    //   - Consent declined: no file is written (nor before the answer). A child's session runs on the guardian's consent and the child's
-    //     assent: that rule waits for the Lab's round L2e (README part 5, hand-off); until then MayWrite reads the one answer.
+    //   - Consent declined: no file is written (nor before the answer). A child's session runs on the guardian's consent AND the child's
+    //     assent (ConsentFlowRule, round L2e): a yes names who said it; a yes with no who (a guardian's consent alone, never stored by the
+    //     flow) writes nothing. M2a1's dev panel, before the consent view, may read the one answer (MayWrite(answer)).
     //   - Each line is written as it happens (an app kill loses at most the line being written: Events skips a broken last line).
     // Pure: the host's SessionFileSink appends Line(e) + "\n" to FileName(session) in persistentDataPath.
     public static class SessionLineRule
     {
         public static bool MayWrite(ConsentAnswer answer) => answer == ConsentAnswer.Yes;
+
+        // From M2a6 (the consent view): a yes and who said it, an adult or a child with the guardian's consent and assent
+        public static bool MayWrite(ConsentAnswer answer, ConsentWho who) => answer == ConsentAnswer.Yes && who != ConsentWho.None;
 
         public static string FileName(string sessionId) => "tilestories-session-" + (sessionId ?? "") + ".jsonl";
 

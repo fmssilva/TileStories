@@ -1,3 +1,6 @@
+// MIRROR, NEVER COPY INTO UNITY: Unity's Services/Runtime/Rules/Effects/EffectKinds.cs (placed by M2.0) is the original. This mirror
+// only lets the kits compile outside Unity; build_and_run.sh fails when it differs from Unity's (below this header).
+// The older part 2 copy (on tap at "1.3", app.screens) is retired (K3, kit gap 10).
 using System.Collections.Generic;
 
 namespace TileStories.Services
@@ -76,7 +79,7 @@ namespace TileStories.Services
             new EffectKind("point", "Marker looks · Point", "2.4", "global.markers", EffectSurface.Wall, "entrance", null, "effect_strength"),
             new EffectKind("region", "Marker looks · Region", "2.4", "global.markers", EffectSurface.Wall, "entrance"),
             new EffectKind("marker effect", "Marker looks · Marker effects", "2.4", "global.markers", EffectSurface.Wall, "ambient loop", "dur", "strength"),
-            new EffectKind("on tap", "On-tap looks", "1.3", "app.screens", EffectSurface.Screen, "feedback"),
+            new EffectKind("on tap", "On-tap looks", "2.7", "global.on-tap", EffectSurface.Screen, "feedback"),
             new EffectKind("model on wall", "3D on the wall", Looks, LooksId, EffectSurface.Wall, "transition"),
             new EffectKind(MapLayer, "Map layer looks", Looks, LooksId, EffectSurface.Wall, "transition", "reveal_s"),
             new EffectKind("wall life", "Wall Life looks", Looks, LooksId, EffectSurface.Wall, "ambient loop", null, "strength", "amp_cm", "flow_cm"),

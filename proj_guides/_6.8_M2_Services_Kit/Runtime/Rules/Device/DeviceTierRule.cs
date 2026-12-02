@@ -102,3 +102,83 @@ namespace TileStories.Services
             form == "calm" ? EffectForm.Calm : form == "reduced" ? EffectForm.Reduced : form == "still" ? EffectForm.Still : EffectForm.Full;
     }
 }
+
+namespace TileStories.Services
+{
+    // Battery saver (the Lab's services/device-state.js devSaver, round L2e; Unity: Android's PowerManager.isPowerSaveMode through a small
+    // plugin, read on start and on resume): lighter effects while it is on, said once in the dock ("power.saver", a system notice): "Battery
+    // saver is on: lighter effects, same visit" (power_saver), for ShowMs. Off puts the measured tier back.
+    //   - The Lab's code sets the tier to Low while saving; its header says "one step down, every effect's Calm form" and the index row
+    //     (app.policy.performance.battery-saver) "the loops in view step down as under the frame guard". The kit ports what the Lab
+    //     does (Low) and leaves the choice open (README question 19).
+    // Pure: the host keeps the measured tier (DeviceTierRule) and whether the line was said this run.
+    public static class PowerSaveRule
+    {
+        public const string NoticeId = "power.saver";
+        public const string Word = "power_saver";
+        public const int ShowMs = 6000;
+
+        // The tier the effects read: Low while saving, the measured one otherwise
+        public static DeviceTier Tier(DeviceTier measured, bool saverOn) => saverOn ? DeviceTier.Low : measured;
+
+        // Battery saver turned on or off: whether the line shows now and whether it has been said (once a run: never twice, off hides it)
+        public static (bool Show, bool Said) Turned(bool on, bool saidBefore) => on && !saidBefore ? (true, true) : (false, saidBefore);
+    }
+
+    // A call interrupting the audio (the Lab's services/device-state.js devCall, round L2e; Unity: AudioSettings' focus and
+    // OnApplicationPause): the guide's voice, the music and the Mini player pause; after the call, "A call paused the guide. Tap to go on."
+    // (audio_call, the system notice "audio.call", shown while its state holds) when the call paused a playing tour; one tap resumes it,
+    // nothing resumes by itself. Pure: the host owns the players and applies the actions.
+    public static class AudioInterruptionRule
+    {
+        public const string NoticeId = "audio.call";
+        public const string Word = "audio_call";
+
+        public readonly struct CallState
+        {
+            public readonly bool CallOn;
+            // The call paused a playing tour (the line after it offers to go on)
+            public readonly bool PausedByCall;
+
+            public CallState(bool callOn, bool pausedByCall)
+            {
+                CallOn = callOn;
+                PausedByCall = pausedByCall;
+            }
+        }
+
+        // What the host does at a call's start or end
+        public readonly struct CallActions
+        {
+            public readonly bool PauseTour;
+            public readonly bool DuckMusic;
+            public readonly bool UnduckMusic;
+            public readonly bool PauseMini;
+            public readonly bool ResumeTour;
+
+            public CallActions(bool pauseTour, bool duckMusic, bool unduckMusic, bool pauseMini, bool resumeTour)
+            {
+                PauseTour = pauseTour;
+                DuckMusic = duckMusic;
+                UnduckMusic = unduckMusic;
+                PauseMini = pauseMini;
+                ResumeTour = resumeTour;
+            }
+        }
+
+        // A call starts: a playing tour pauses (and remembers it), the music ducks, a playing Mini player pauses
+        public static (CallState State, CallActions Do) Starts(bool tourPlaying, bool musicOn, bool miniPlaying) =>
+            (new CallState(true, tourPlaying), new CallActions(tourPlaying, musicOn, false, miniPlaying, false));
+
+        // The call ends: the music comes back; nothing else resumes by itself
+        public static (CallState State, CallActions Do) Ends(CallState s, bool musicOn) =>
+            (new CallState(false, s.PausedByCall), new CallActions(false, false, musicOn, false, false));
+
+        // The line after the call shows while the call is over and it paused the tour
+        public static bool NoticeShows(CallState s) => !s.CallOn && s.PausedByCall;
+
+        // The line's tap: the tour goes on (if it is still paused), the line leaves
+        public static (CallState State, CallActions Do) Tap(CallState s, bool tourPaused) =>
+            (new CallState(s.CallOn, false), new CallActions(false, false, false, false, tourPaused));
+    }
+}

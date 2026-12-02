@@ -1,9 +1,9 @@
 # 6.8 · The Services kit for M2
 
 The Lab's pure profile, scope, words, motion and consent rules (part 1), its media records and effects (part 2), the words importer
-(part 3) and the device state (part 5), ported to C#, with their records and their EditMode tests, ready for the M2 builders to place
-in `Assets/Framework/Services/` (and two Data folders, one Editor folder) and compile. Nothing here has touched the Unity project.
-Part 4 (AppShell) is not in this kit yet.
+(part 3), the device state (part 5) and round L2e's study, consent, unprompted manager and phone states (K3, §8), ported to C#, with
+their records and their EditMode tests, ready for the M2 builders to place in `Assets/Framework/Services/` (and two Data folders, one
+Editor folder) and compile. Nothing here has touched the Unity project. Part 4 (AppShell) is not in this kit yet.
 
 - **What it holds (part 1):**
   - the scope bar's cells (`ProfileValues`: which cell a value is, what an empty cell shows, how a write fills);
@@ -22,16 +22,21 @@ Part 4 (AppShell) is not in this kit yet.
   from `_6.9`), the network and its notice, the offline forms, packs and the Wi-Fi rule, the media source beside `Resources` and the
   move test's pure part.
 
-  In all: 37 rule types, 7 Services record files, 5 Data files, 2 Editor files and **128 NUnit tests in 22 fixtures** (71 in part 1, 27 in
-  part 2, 30 in parts 3 + 5). The tests port 97 of the Lab's 122 Node checks on part 1's sources and 17 of 22 on part 2's, and the pure kernels of 12 browser checks.
+- **What it holds (K3, §8, round L2e):** the event list as the Lab's (the frozen reference; each owner registers its own) and what each
+  event carries (`StudyEventRule`), the `study` slice and New visitor ending the session first, the consent's child path and the ages
+  (`ConsentFlowRule`), the one manager of everything unprompted (`UnpromptedRule`, `UnpromptedRegistry`, over the one offer pace
+  `OfferPaceRule` moved here), packs' pause and Not enough space, battery saver and a call (`PowerSaveRule`, `AudioInterruptionRule`).
+
+  In all: 42 rule types, 7 Services record files, 5 Data files, 2 Editor files and **146 NUnit tests in 24 fixtures** (71 in part 1, 27 in
+  part 2, 30 in parts 3 + 5, 18 in K3). The tests port 97 of the Lab's 122 Node checks on part 1's sources and 17 of 22 on part 2's, and the pure kernels of 12 browser checks (K3: test15q's [unprompted] and [instruments] kernels).
 - **What it is not:**
   - the runners: the ProfileService, LanguageService, MotionService, the metrics port, the EffectDirector (state and events), the theme's tokens;
   - the views: the scope bar, Settings, Who's exploring, the consent panel, the screens, the media players and the Reconstruction label;
   - the Editor rows and drawers (part 2's rows are cited in PORT_MAP §12);
   - the effects' looks as data (M3's wall-life.json), Authoring and Make media (PORT_MAP §8 and §13 say why each waits);
-  - part 4 (AppShell), and the unprompted manager and the consent and assent rule, which wait for the Lab's round L2e (§7.6).
+  - part 4 (AppShell); the views of K3's rules (ConsentView, the dock, the dev panel's study tools: §8.4).
 - **The map from the Lab:** `PORT_MAP.md` lists every Lab function and check, where it went or why it stayed out, and what it replaces in the Unity project (§7, §13).
-- **Compiled and run:** all 128 tests pass outside Unity (2026-12-02; parts 1-2's 98 unchanged). Every mutation turns at least one test red, and every one of the 98 tests turns red under at least one of them (§5).
+- **Compiled and run:** all 146 tests pass outside Unity (2026-12-02, K3). Every mutation turns at least one test red (§5, §8.2).
 
 ## 1 · Where each file goes
 
@@ -47,7 +52,7 @@ Part 4 (AppShell) is not in this kit yet.
 
 Let Unity make every `.meta`. Namespaces:
 
-**Placed by M2.0:** `Rules/Scope/` (ScopeDimension, ScopeField, ProfileValues), `Rules/Motion/MotionRule.cs`, `Rules/Profile/TextStepRule.cs`, `Rules/Effects/EffectKinds.cs`, `ServicesMotionRuleTests` (ScopeCell and ConsentRule were already in). `ServicesProfileValuesTests` and `ServicesScopeDeclarationTests` come with `ProfileRule` in M2: their `LabScopeFixture` needs it.
+**Placed by M2.0:** `Rules/Scope/` (ScopeDimension, ScopeField, ProfileValues), `Rules/Motion/MotionRule.cs`, `Rules/Profile/TextStepRule.cs`, `Rules/Effects/EffectKinds.cs`, `ServicesMotionRuleTests` (ScopeCell and ConsentRule were already in). **The kit's `Rules/Effects/EffectKinds.cs` is now a MIRROR of Unity's (K3, gap 10): never copy it**; the compile check fails when it differs from Unity's. `ServicesProfileValuesTests` and `ServicesScopeDeclarationTests` come with `ProfileRule` in M2: their `LabScopeFixture` needs it.
 
 - the rules, the Services records and the Services Data records: `TileStories.Services`;
 - `FeedbackSettings`: `TileStories.Feedback`;
@@ -88,7 +93,7 @@ A grep of `Assets/` on 2026-11-30 found none of the kit's type names in use (par
 - **Motion:** `ResolvedProfile.Motion`. A view asks `MotionRule.Of(kind, motion, reducedTransition)` and never decides "reduced" itself.
 - **Text size:** `ResolvedProfile.Options.Step`. The theme precomputes each `--ts-size-*` token with `TextStepRule.Size` per step.
 - **Consent:** `ConsentRule.Due(settings.metrics, answer)` shows the consent after Start.
-  - The metrics port sends only when `MaySend(Metrics, ...)` is true, through `MetricsEventRule.Clean` and `Pairs`.
+  - The metrics port sends only when `MaySend(Metrics, ...)` is true, through `MetricsEventRule.CleanDeclared` and `Pairs` (K3: `Clean` retired).
   - The crash reporter starts only when `MaySend(CrashReport, ...)` is true.
   - At Yes, `NewAnonymousId(random)`.
 - **Media (part 2):** the host reads every `media/<home>.json` once per load and keeps one list of records: the library (a still or an input may live in another home).
@@ -239,7 +244,7 @@ consent, the unprompted manager, packs and slices in the working tree at the tim
   - the media source beside `Resources`: `MediaSourceRule.Pick` (Addressables by the media id, Resources for a legacy path, the default stock) and the move test's pure part `MediaMoveRule` (`Compare`: every field the same bytes before and after; `IdOf` / `Ids`: the legacy files' ids).
 
 ### 7.2 · Counts and checks
-- **128 NUnit tests in 22 fixtures, all passing** outside Unity (2026-12-02; 0 errors, 0 warnings; 17-26 s for the compile and the run). New: **30 tests in 6 fixtures** (`ServicesWordImportTests` 9, `ServicesSaveSliceTests` 4, `ServicesStudyTests` 4, `ServicesNetworkTests` 5, `ServicesPackMediaSourceTests` 4, `ServicesDeviceTierRuleTests` 4); part 1's `ServicesConsentTests` unchanged and green with the schema's `n`.
+- **128 NUnit tests in 22 fixtures, all passing** at K2's end (K3: 146 in 24, §8.2) outside Unity (2026-12-02; 0 errors, 0 warnings; 17-26 s for the compile and the run). New: **30 tests in 6 fixtures** (`ServicesWordImportTests` 9, `ServicesSaveSliceTests` 4, `ServicesStudyTests` 4, `ServicesNetworkTests` 5, `ServicesPackMediaSourceTests` 4, `ServicesDeviceTierRuleTests` 4); part 1's `ServicesConsentTests` unchanged and green with the schema's `n`.
 - **Rule types: 37** (part 1: 12, part 2: 10, parts 3 + 5: 15: `WordCsvRule`, `WordOwnerMap`, `WordImportRule`, `WordFileJson`, `SaveSliceRegistry` with `SaveSlices` and `SaveFileRule`, `SessionIdRule`, `MetricEventList` with `EventListV1`, `SessionLineRule`, `OutboxRule`, `VisitClockRule`, `DeviceTierRule`, `NetworkRule`, `OfflineFormRegistry` with `OfflineRule`, `PackRule`, `MediaSourceRule` with `MediaMoveRule`). Services record files: 7 (+ `WordFile.cs`, `DeviceTierRecords.cs`, `DeviceStateRecords.cs`). Data: 5 files (+ `ServicesPolicy.cs`). Editor: 2 files.
 - **Lab fixtures** (`_compile_check/export_lab_services.js` on the committed Lab): `LabWordsFixture` (12 CSV words as `words_csv.js` writes them and the Lab's own `D.words.tx` cells), `LabDeviceStateFixture` (`SAVE_SLICES`, `SESSION_STATE`, the 8 `offlineFormDef` records).
 - **The first real split** (`_compile_check/split_words.sh`, `WORDS_SPLIT_REPORT.md`): 2065 rows, **1754 words in 15 domain files**, 4128 cells, 311 audience words, 0 unowned, 0 CSV problems; **7016 reads compared with the Lab's own `D.words.tx`: 0 differ**.
@@ -253,7 +258,7 @@ consent, the unprompted manager, packs and slices in the working tree at the tim
 | `Runtime/Rules/{Words,Saves,Study,Outbox,Visit,Device,Network,Packs}/*.cs`, `Runtime/Rules/Media/MediaSourceRule.cs`, `Runtime/Rules/Consent/MetricsEventRule.cs` (updated) | `Services/Runtime/Rules/`, the same subfolders | `TileStories.Services` (L1) |
 | `Runtime/Records/WordFile.cs`, `DeviceTierRecords.cs`, `DeviceStateRecords.cs` | `Services/Runtime/Records/` | `TileStories.Services` |
 | `Runtime/Data/ServicesPolicy.cs` | `Services/Runtime/Data/` (its asmref from part 1) | `TileStories.Data` (L3) |
-| `Editor/Words/WordOwners.cs`, `WordImportShell.cs` | `Services/Editor/Words/` + a new `Services.Editor.asmref` → `TileStories.Editor` | `TileStories.Editor` |
+| `Editor/Words/WordOwners.cs`, `WordImportShell.cs` | `Services/Editor/Words/` (its asmref exists: `Services/Editor/Services.Editor.asmref` → `TileStories.Editor`) | `TileStories.Editor` |
 | `Tests/EditMode/` (6 new fixtures + `LabWordsFixture.cs`, `LabDeviceStateFixture.cs`) | `Services/Tests/EditMode/` | `TileStories.Editor.Tests` |
 | the word files the importer writes | `<Domain>/Runtime/Words/<Domain>.words.json` (15 domains today) | data, read by Services' word service |
 | `WORDS_SPLIT_REPORT.md`, `_compile_check/` (`split_words.sh`, `SplitRunner.cs`, `export_lab_services.js`) | stay in the kit | — |
@@ -263,7 +268,7 @@ A grep of `Assets/` on 2026-12-02 found none of the new type names in use (`Devi
 ### 7.4 · Using it in M2a (what the builder still writes)
 - **Instruments first:**
   - `SessionFileSink` (Services): at the consent's Yes and at every Forget, `SessionIdRule.New`; each event through `MetricsEventRule.CleanDeclared(visit, eventList, ...)`, then `SessionLineRule.Line` appended to `FileName(session)` in `persistentDataPath`, only while `MayWrite`; a remote sender (with PUB) gets `ForRemote(e)`;
-  - the metrics port's list: `EventListV1.Registry()` plus each block's own at boot; the session start's `what` is `EventListV1.StartWhat(adaptation switch)`; the frame event's `what` is `DeviceTierRule.Warning(port)` as a word;
+  - the metrics port's list: each owner's own at boot, checked against `EventListV1.Reference` (K3, §8.4); the session start's `what` is the profile (`StudyEventRule.StartWhat`), the switch each event's `adapt`; the frame event's `what` is `DeviceTierRule.Warning(port)` as a word;
   - Help and about and the dev panel show `SessionIdRule.AppStamp(Application.version, build)` and the session id; Export sessions shares the files (Android's share sheet).
 - **Saves:** `SaveSliceRegistry` composed by AppShell from each domain's Registrations (`SaveSlices.V1`'s Services rows + Card's `card` registered over `CardLocalState`); the store reads and writes one file per slice with `SaveFileRule`; New visitor / Forget runs `Forget()`'s plan (and resets the visit's memory, closes the session file, starts a new id); a guard runs `Undeclared` over every key a domain saves.
 - **Words:** the menu item over `WordImportShell.Run` (JsonUtility as `readFile`), run at each block's start; Services' word service reads each domain's file (chain wall → app → framework, same language) through `WordCellRule.For`; the card's `CardStrings` / `CardStringTable` retire into `Card.words.json` (§7.5's migration list).
@@ -274,7 +279,7 @@ A grep of `Assets/` on 2026-12-02 found none of the new type names in use (`Devi
 ### 7.5 · Decided while porting (the builder's, to confirm) and questions with recommendations
 **Decided while porting:**
 - **The session id is the plan's, not the committed Lab's:** six of `ABCDEFGHJKMNPQRSTUVWXYZ23456789`, `K7M-3PQ` (L2e's draft has the same shape).
-- **The event list's new pairs** (session start/end, place tap, card close, search use, frame perf, study mark) take L2e's draft names; the committed six kinds stay for part 1's `Clean`.
+- **The event list's new pairs** (session start/end, place tap, card close, search use, frame perf, study mark) take L2e's draft names (K3: L2e's committed names, the six kinds and `Clean` retired, §8.1).
 - **A card's close carries `n`** (the blocks reached): one optional field after `ms`, inside schema v1 (frozen before 17 Dec).
 - **Interface words with an audience's own text** are cells for every audience (`en|expert`, `en|fun`, ...), as the Lab's `TAud`: a new audience gets empty cells, never Fun's text.
 - **An empty CSV text writes no cell**; the report counts it per language (the missing-translations list's input).
@@ -289,13 +294,13 @@ A grep of `Assets/` on 2026-12-02 found none of the new type names in use (`Devi
     - (c) the index gives every part id one owner (L2d's schema).
 
     **Recommended: (b)** in the next Lab round, with (a) until then: the first split already places all 1754 words (DevTools holds the Preview strip's 69).
-14. **The voice offline.** The Lab's voice form says "The phone's voice" offline and slow; _6.0 §9 says never the device's voice. **Recommended:** "The words shown, silent" (offline) and "The words at once, the voice when it comes" (slow), in Unity's record and in the Lab's next round.
+14. **The voice offline.** ~~The Lab's voice form says "The phone's voice"~~ **Closed by L2e:** "The words shown, silent (a recorded clip still plays)" offline, "The words at once, the voice when it comes" slow (`ServicesDeviceStateTests.TheVoice_*`).
 15. **The 35 Unity words the CSV lacks.** Unity's `CardStrings.asset` holds 30 words the Lab retired (`family_*`, `format_*`, `kind_*`, `nav_more`, the language names, `visitor_settings`, `settings_appearance`) and 5 it never had (`time_open`, `time_home`, `time_done`, `time_chip`, `time_chip_back`, M1's). LivingRoom's `LivingRoomCardStrings.asset` holds 5 wall words (`living_room_object_*`, `living_room_kind_size_comparison`). **Recommended:** M2a's migration writes Unity's 179 into `Card.words.json` first and runs the importer over them: the 30 retired show as orphans for the builder to delete with their uses; the 5 `time_*` go to `WallTime.words.json` by hand (and to the Lab's CSV in its next round); LivingRoom's 5 become `Apps/LivingRoom/Data/words/card.json`.
 16. **The Lab's `TXT` shows a word's key when its text is empty** (`L(o)||k`), against call 37 b. **Recommended:** the Lab shows "" for a known key with an empty cell (the key only for a missing key), as `WordCellRule.For`.
 
-### 7.6 · Waiting for the Lab: the hand-off
+### 7.6 · Waiting for the Lab: the hand-off (done by K3, §8)
 `git log --oneline -8 -- proj_guides/_4.2_TileStories_Lab/lab_src/src` on 2026-12-02 (end of K2): the newest commit is still 80130bf, so
-L2e's work is uncommitted and **not ported**. Port each piece from the committed files when L2e lands (`_compile_check/export_lab_services.js`
+L2e's work was uncommitted; **K3 ported items 1-3 from 62beb22 (§8); item 4 (net.say) is fixed in the Lab.** Port each piece from the committed files when L2e lands (`_compile_check/export_lab_services.js`
 re-exports the fixtures; a re-run of `split_words.sh` refreshes the words):
 1. **`UnpromptedRule` + `UnpromptedRegistry`** (the one manager for everything unprompted, _6.0 §2 and §9): L2e's `services/unprompted-plan.js` and `unprompted.js` (the class order safety > notice > answer > ask > offer > remark > tip; the paces offer, tips, state, own, once; `unpromptedMay`, `unpromptedNext`, `unpromptedRank`), the offer pace moved out of `world/suggest-plan.js`, guidance's gates (`guidance/service.js`, `present.js`) and the system notices' priorities (`components/messages.js` `sysNotice`; every module's `unpromptedDef` record, network's and packs' among them). Then `PackRule.OfferDue` and the network notice go through it.
 2. **The consent and assent rule:** the guardian's consent + the child's assent (`feedback/feedback.js`, the consent's `who`: adult, or guardian + assent; the path without consent). Then `ConsentRule` gains `who`, `SessionLineRule.MayWrite` gains the child's path, and the `app consent` event's `what` carries it.
@@ -308,6 +313,120 @@ re-exports the fixtures; a re-run of `split_words.sh` refreshes the words):
 - `Application.internetReachability` on the tablet in airplane mode and on a weak Wi-Fi (17 Dec);
 - Addressables' catalog lookup by the media id, and the video spike;
 - System.Text.Json is used only by `_compile_check/SplitRunner.cs` (never copied).
+
+## 8 · K3: round L2e's study, consent, unprompted manager and phone states (2026-12-02)
+
+Ported from the **committed** Lab (62beb22, `git archive` into a scratch folder). Every rule is compared with the Lab's own answers,
+exported by `_compile_check/export_lab_services.js` (new: `LabStudyFixture`, `LabUnpromptedFixture`, `LabPacksFixture`; re-exported:
+`LabDeviceStateFixture` (13 slices, the voice's new forms), `LabWordsFixture` (1790 keys)).
+
+### 8.1 · What changed, by item
+1. **The event list and the session, as the Lab's** (`Rules/Study/MetricEventList.cs`, `Rules/Consent/MetricsEventRule.cs`):
+   - `EventListV1.Reference` = the Lab's `STUDY_EVENTS` (20 features: the Lab's 19 + `place tap`, D3), each with its block and the
+     **owner that registers it**; `V1` = the 17 Dec freeze (M2a + M2b's mark: session, app, profile, place, card, search, frame, study,
+     unprompted). **Frozen reference only:** boot composes from each owner's `Register(list)`; `EventListV1.Differences(composed,
+     reference, builtBlocks)` is the parity guard (a gap, another owner, other events, a feature of a built block nobody registered).
+   - The line is the Lab's `FB_EVENT_FIELDS`: `v id session t ev feature what ms n aud look len lang adapt cond variant study app build`.
+     **`app` = the version only, `build` its own number, `adapt` ("on" | "off") and `cond` own fields of every event** (the coordinator's
+     decision, 2026-12-02); a remote copy outside study mode drops `aud look len lang adapt cond`. Compared line by line with the Lab's
+     `studyLine(fbEvent(...))` (11 events, byte for byte).
+   - `MetricsEventRule.Clean` and its six `Kinds` are **retired** (L2e dropped `FB_EVENT_KINDS`): `CleanDeclared` is the one cleaner.
+   - `StudyEventRule`: what each event carries. At the Yes, **`app consent` first** (what = "yes · adult" | "yes · guardian + assent"),
+     **then `session start`** (what = "audience/depth/style/language"); `profile change` (what = "field=value (where from)", none for a
+     change the study or an experiment makes); `card close` n = `BlocksReached`; `frame perf` ms = `FrameP95`; `search use` text once it
+     rests (`SearchTextDue`), filter **one per chip toggle** (decided); `unprompted <outcome>` (`UnpromptedEv`); `session end` only by
+     New visitor (`MayEnd`, `EndMs`): **a kill or quit continues the session** (decided; the Lab's pagehide line is not ported).
+   - Slices: the **`study` slice (Keep)** after packs (the session files; erased by id with M13); **`SaveSlices.V1` is the frozen
+     reference** (owners register; `SaveSlices.Differences` is the parity guard: ids, owners, Forget; the keys are each owner's own);
+     `ForgetPlan.EndSessionFirst` + `EndWhy` = "new visitor": New visitor ends the session before it clears (the Lab's order, compared).
+   - `ConsentWho` (None, Adult, GuardianAssent; stored "adult" | "guardian + assent" | "").
+2. **Kit gaps:** 6 `ProfilesDefinition.default_length` = `"normal"`, and with it `ShownRule.DepthLevels` (a "normal" Depth was unknown
+   there: it told everything) and the one Lab mapping `ProfileValues.FromLab("classic") = "normal"`; 7 `FeedbackSettings.ages` (study 18,
+   metrics 13); 10 the kit's `EffectKinds.cs` is a **mirror of Unity's** (newer: "2.7", `global.on-tap`) under a NEVER COPY header, and
+   `build_and_run.sh` fails if it differs (the other kits compile this kit's `Runtime/`, so it stays); 11 §7.3's asmref line fixed.
+3. **The one manager of everything unprompted** (`Rules/Unprompted/UnpromptedRule.cs`: its records, `UnpromptedRegistry`,
+   `UnpromptedRule`): the class order safety > notice > answer > ask > offer > remark > tip; system notices never wait (the dock by class
+   and priority, a mark holds nothing); one slot for the rest (notices, the visitor's answer, one at a time, busy, once a visit, then the
+   offer pace); `After` (the outcomes, the pace told, the study's event), `Notice`, `Showing` (drawn, or 8 s without a view), `Slot`,
+   `Free`, `Holds` (guidance's gate line), `Busy`, `PaceNow` (a Solemn end of 0 is none, as the Lab's falsy 0), `ForVisit`, `Forgotten`,
+   and the Editor's row. **The pace moved from `suggest-plan.js`:** the end of `UnpromptedRule.cs` holds the Guide kit's
+   `OfferPaceRule.cs` + `OfferPaceRecords.cs`, unchanged (Services-owned; the Guide kit's copy retires: the Architect points its README §1 here).
+   Compared with the Lab: its 36 records, `unpromptedMay` for each over 7 slots x 5 pace states (1260 answers), `unpromptedNext`, the
+   dock, the burst, `unpromptedAfter` / `unpromptedNotice` through 11 calls; test15q's pure kernels by name.
+4. **Consent with a child's path** (`ConsentFlowRule` in `Rules/Consent/ConsentRule.cs`): `AloneAge(studyOn, ages)` (study's, else the
+   metrics', none 18); `Tap(step, tap)`: adult Yes; A child → the guardian's consent → the child's assent = a yes "guardian + assent";
+   a no at any step is a no (nothing written, no session); the steps' lines and words (keys). Compared with the Lab's `fbConsent` on 7
+   tap sequences. `SessionLineRule.MayWrite(answer, who)` (from M2a6): a yes with no who writes nothing; `MayWrite(answer)` stays for
+   M2a1's dev panel.
+5. **Packs and the phone's states:** `PackState.Paused` (the network cut it: it goes on from `PacksSlice.got`, never from 0) and `Storage`
+   (not enough space for what is left; Try again), `Ask(s, mayLoad, got, freeBytes, fullBytes)`, `NetChanged` (pauses; asks again with
+   the space checked), `Progress`, `Percent`, `NeedBytes`, `ButtonWord`: compared with the Lab's `packLoad` and its `net.changed` joiner
+   over 72 cases. `PowerSaveRule` (Low while saving, said once, 6 s) and `AudioInterruptionRule` (a call pauses a playing tour, ducks the
+   music, pauses the Mini player; after it one tap goes on, nothing by itself) in `Rules/Device/DeviceTierRule.cs`. The voice's offline
+   and slow forms are §9's (the fixture).
+
+### 8.2 · Counts and checks
+- **146 tests in 24 fixtures, all passing** (17-26 s). New: `ServicesUnpromptedTests` 7, `ServicesDeviceStateTests` 3; grown:
+  `ServicesStudyTests` 4 → 7, `ServicesSaveSliceTests` 4 → 5, `ServicesConsentTests` 7 → 10, `ServicesPackMediaSourceTests` 4 → 5.
+- **Rule types 42** (+ `StudyEventRule`, `UnpromptedRegistry`, `UnpromptedRule`, `OfferPaceRule` (moved), `ConsentFlowRule`,
+  `PowerSaveRule`, `AudioInterruptionRule`; `EffectKinds` is Unity's). **No new file:** the other kits (_6.9, _6.10) pass this kit's
+  `Runtime/` on one command line at Windows' limit (one more file broke them), so K3's types live in their family's file.
+- **Mutations** (`mutate.py` now holds 300: C7 retired with `Clean`; PV1, PK2, PK3 retargeted; 76 new: EL5-14, PV4, SE1-9, SS10-14,
+  SL5, WH1, CF1-7, G6, G6b, G6c, G7, UN1-26, PK7-12, DS1-6), run 2026-12-02 under the heavy lock (81, 21 min) then UN25 and WH1 alone:
+  **all 76 new, the 3 retargeted and EK1-3 (now on the EffectKinds mirror) turn at least one test red**. UN25 was silent at first and
+  met a sharper assertion (a client in the slot: not free). Every new test is red under at least one, but `TheVoice_*` (a data check
+  of the Lab's fixture: no rule to mutate). Parts 1-5's other mutations were not re-run: their target code is unchanged; their
+  tests changed only by added assertions and the depth id "normal".
+
+### 8.3 · Where the new pieces go
+| Kit path | `Assets/Framework/...` | Block |
+|---|---|---|
+| `Rules/Study/MetricEventList.cs` (+ `StudyEventRule`), `Rules/Consent/MetricsEventRule.cs`, `Rules/Saves/SaveSliceRegistry.cs`, `Rules/Study/SessionLineRule.cs` | `Services/Runtime/Rules/` (same folders) | M2a1 (updated: re-copy) |
+| `Rules/Unprompted/UnpromptedRule.cs` (its records, the registry, the rule, and at its end the one offer pace: `OfferPaceRule`, `OfferPaceState`, `OfferKind`, `OfferOutcome`, `PaceAnswer`) | `Services/Runtime/Rules/Unprompted/` (the builder may split it into files there; Unity has no command-line limit) | M2a6 |
+| `Rules/Consent/ConsentRule.cs` (+ `ConsentWho`, `ConsentFlowRule`), `Runtime/Data/FeedbackSettings.cs` (+ `ages`) | as §1 | M2a6 (`ConsentWho` with M2a1's `consent.who`) |
+| `Rules/Packs/PackRule.cs`, `Records/DeviceStateRecords.cs` (`PacksSlice.got`) | as §7.3 | M2a4 |
+| `Rules/Device/DeviceTierRule.cs` (+ `PowerSaveRule`, `AudioInterruptionRule`) | `Services/Runtime/Rules/Device/` | M2a4 (tier) / M2a6 (saver, call) |
+| `Rules/Profile/ShownRule.cs`, `Rules/Scope/ProfileValues.cs`, `Runtime/Data/ProfilesDefinition.cs` (gap 6) | as §1 | M2a2 |
+| `Tests/EditMode/` (+ 2 fixtures, 3 Lab fixtures) | `Services/Tests/EditMode/` | with their rules |
+
+### 8.4 · What the builders still write
+- **M2a1 (changed by K3: re-copy the five study files and their three test files):** `StudySession` writes `app consent` then
+  `session start` with `StudyEventRule.StartWhat(aud, depth, style, lang)` (the old `EventListV1.StartWhat(adapt)` is gone: the switch is
+  each event's `adapt` = `StudyEventRule.Adapt(on)`); `MetricsVisit.App` = `Application.version`, `.Build` = the build number,
+  `.Adapt`, `.Cond` ("" until M2b); the composed lists checked by `EventListV1.Differences(AppMetricEvents.Build(), null, built)` and
+  `SaveSlices.Differences(AppSaveSlices.Build(), null, built)` (both empty); `VisitorReset.NewVisitor` follows `ForgetPlan` (end, then
+  clear; `packs` and `study` kept); no `session end` at quit; the dev panel's Yes stores `who` = "adult".
+- **M2a6:** `AppUnprompted.Build` from each owner's `Register(UnpromptedRegistry)` (the 36 records' owners: `LabUnpromptedFixture`);
+  the slot host (AppShell) keeping one `UnpromptedState`, asking `May` / `Next` with `Slot(...)` and `PaceNow(...)`, telling `After` and
+  `Notice`, logging `unprompted <ev>`; the dock (SystemNoticeDock) ordered by `Dock`; `GuidanceScheduler` asks `May("guidance.tip")`
+  first (finding F2); ConsentView over `ConsentFlowRule` (its words: 1.7's rows); `PackRule.OfferDue` then `May("pack.offer")`; the
+  PowerManager plugin and the audio focus hooks feeding `PowerSaveRule` / `AudioInterruptionRule`; the dev panel's simulated states.
+- **M2a4:** the download over Addressables' progress (`Progress`, `PacksSlice.got`), the free space (Android's `StatFs`), Try again.
+
+### 8.5 · Findings in the Lab (recommendation each)
+- **F1 Battery saver: three answers.** The code sets the tier to "low" (a string where `LAB.deviceTier` is 0-2 elsewhere); its header
+  says "one step down, every effect's Calm form"; the index row says "the loops in view step down as under the frame guard". The kit
+  ports the code (Low). **Recommended:** one tier step down plus the Calm floor (header and index agree on a step), in the Lab's next round.
+- **F2 Guidance's tips ignore the manager.** `guidance.tip` is registered and its status line reads `unpromptedHolds`, but the
+  scheduler never asks `unpromptedMayNow`: a tip can show over a system notice. **Recommended:** the scheduler asks first (Unity: M2a6).
+- **F3 The pack offer's answers are not told:** Download / Not now never call `unpromptedAfter("pack.offer", "taken" | "notnow")`, so the
+  study has no `unprompted taken` for it. **Recommended:** tell both.
+- **F4 The Lab writes `session end` at pagehide** ("the app left"), against the decision (only New visitor). **Recommended:** drop it.
+- **F5 The privacy sheet's On re-consents as "adult"** (`fbConsent("yes")`), even after a child's yes. **Recommended:** On re-runs the
+  child's steps when the last yes was "guardian + assent".
+- **F6 Two fields for once:** `pace: "once"` and `once: true` (power.saver has the first without the second). **Recommended:** one field
+  (pace once means once a visit).
+- **F7 A call's line only for the tour:** a Mini player paused by a call gets no "Tap to go on", and a second call during the pause loses
+  the line. **Recommended:** the line when anything was paused; the tap resumes what the call paused.
+- **F8 The brief vs the Lab on the Yes order:** the Lab writes `app consent` before `session start` (test15q); the M2a1 brief said the
+  reverse. The kit follows the Lab.
+
+### 8.6 · Not ported (and why)
+- The views and the Lab's tools: the consent panel's drawing, the dock's DOM, `unpromptedBurst` (the console's button), the Preview
+  strip's researcher tools (Mark, Lock, the condition's cycle, Adaptive Off's held profile `studyHeld`: M2a2 / M2b), `studyExport` (Unity's
+  share sheet), the 10-step download stand-in, the Editor's demos.
+- The later blocks' emitters: `tour` (M5a), `time change`'s 800 ms rest (M4), `ar state` (M3): declared in the reference, theirs to port.
+- `WORDS_SPLIT_REPORT.md` is not refreshed (L2e added 36 words: 1754 → 1790; re-run `split_words.sh` at M2a3's start).
 
 ## Decided by the Architect (2026-11-30, the developer away; to confirm)
 The kit's six questions, each taken as recommended:

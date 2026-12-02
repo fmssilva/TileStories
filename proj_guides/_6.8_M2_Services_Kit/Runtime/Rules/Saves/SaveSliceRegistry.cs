@@ -8,12 +8,13 @@ namespace TileStories.Services
     public enum ForgetKind
     {
         Clear,
-        // packs: a download is never deleted
+        // packs: a download is never deleted; study: the session files leave with Export sessions and are erased by id on request (M13)
         Keep,
     }
 
     // One save slice: one file in persistentDataPath (_6.0 §3), its owner domain, its version, the keys its domain declares, what New
-    // visitor does to it, the block that builds it, its named partial clears (guidance's "tips": Show me tips and questions again)
+    // visitor does to it, the block that builds it, its named partial clears (guidance's "tips": Show me tips and questions again), why
+    // it is kept (the Editor's "What the app remembers" line)
     public sealed class SaveSliceDecl
     {
         public readonly string Id;
@@ -23,9 +24,10 @@ namespace TileStories.Services
         public readonly ForgetKind Forget;
         public readonly string Block;
         public readonly IReadOnlyList<string> Parts;
+        public readonly string Why;
 
         public SaveSliceDecl(string id, string owner, IReadOnlyList<string> keys, ForgetKind forget = ForgetKind.Clear, string block = "",
-            IReadOnlyList<string> parts = null, int version = 1)
+            IReadOnlyList<string> parts = null, int version = 1, string why = "")
         {
             Id = id ?? "";
             Owner = owner ?? "";
@@ -34,13 +36,18 @@ namespace TileStories.Services
             Block = block ?? "";
             Parts = parts ?? Array.Empty<string>();
             Version = version;
+            Why = why ?? "";
         }
     }
 
-    // What one Forget does (the Lab's forgetVisitor): the slices it clears and keeps, the visit's memory reset, the session file closed,
-    // a new session id; consent is asked again because the consent slice is cleared (a new anonymous id at the next Yes)
+    // What one Forget does (the Lab's forgetVisitor, round L2e), in this order: the open session ends first (`session end`, what =
+    // EndWhy, while the Yes still holds: StudyEventRule.MayEnd), then the slices it clears (the kept ones stay: packs, study), the visit's
+    // memory reset, the session file closed; consent is asked again because the consent slice is cleared (a new anonymous id now, a new
+    // session id at the next Yes)
     public sealed class ForgetPlan
     {
+        public bool EndSessionFirst = true;
+        public string EndWhy = StudyEventRule.EndNewVisitor;
         public IReadOnlyList<string> Clear = Array.Empty<string>();
         public IReadOnlyList<string> Keep = Array.Empty<string>();
         public bool ResetVisitMemory = true;
@@ -98,7 +105,7 @@ namespace TileStories.Services
             return (keys ?? Array.Empty<string>()).Where(k => !session.Contains(k) && OwnerOf(k) == null).Distinct().ToList();
         }
 
-        // New visitor / Forget: every slice but the kept ones (packs), in registration order
+        // New visitor / Forget: every slice but the kept ones (packs, study), in registration order
         public ForgetPlan Forget()
         {
             var clear = slices.Where(s => s.Forget == ForgetKind.Clear).Select(s => s.Id).ToList();
@@ -121,12 +128,14 @@ namespace TileStories.Services
         }
     }
 
-    // _6.0 §3's table, v1: the slices, their owners, the Lab keys each holds (the migration map; each Unity domain declares its own field
-    // names when it registers), what New visitor does, the block that builds each. P.suggest (the visit's memory) is session only: never
-    // saved, reset by Forget.
+    // THE FROZEN REFERENCE of _6.0 §3's table (the Lab's services/slices.js SAVE_SLICES, round L2e): the slices, their owners, the Lab keys
+    // each holds (the migration map), what New visitor does, the block that builds each. Never composed at boot: each owner registers its
+    // own slice with its own Unity keys in its Registrations (AppSaveSlices.Build; _6.0 §5: no static list of another domain's keys), and a
+    // test compares the composed registry with this table (Differences). P.suggest (the visit's memory) is session only: never saved,
+    // reset by Forget.
     public static class SaveSlices
     {
-        public const string Profile = "profile", Prefs = "prefs", Consent = "consent", Packs = "packs";
+        public const string Profile = "profile", Prefs = "prefs", Consent = "consent", Packs = "packs", Study = "study";
 
         public static readonly IReadOnlyList<string> SessionOnly = new[] { "P.suggest" };
 
@@ -136,6 +145,8 @@ namespace TileStories.Services
             new SaveSliceDecl(Prefs, "Services", new[] { "P.prefs", "P.vis", "P.gdVisitor.prefs" }, block: "M2a"),
             new SaveSliceDecl(Consent, "Services", new[] { "P.fb" }, block: "M2a"),
             new SaveSliceDecl(Packs, "Services", new[] { "P.packs" }, ForgetKind.Keep, "M2a"),
+            new SaveSliceDecl(Study, "Services", new[] { "tilestories.session." }, ForgetKind.Keep, "M2a",
+                why: "the study's session files: they leave with Export sessions and are erased by id on request (M13), never by New visitor"),
             new SaveSliceDecl("card", "Card", new[] { "P.storyRead", "P.lens", "ui.kq", "ui.chosen" }, block: "M2a"),
             new SaveSliceDecl("guide", "Guide", new[] { "P.guide", "P.introSeen", "P.asksDone", "tilestories.tourPlace." }, block: "M5a"),
             new SaveSliceDecl("guidance", "Guide", new[] { "P.gdVisitor" }, block: "M5c", parts: new[] { "tips" }),
@@ -151,6 +162,27 @@ namespace TileStories.Services
         {
             var r = new SaveSliceRegistry();
             foreach (var s in slices ?? V1) r.Register(s);
+            return r;
+        }
+
+        // The composed registry against the reference (ids, owners, what New visitor does; the keys are each owner's own): a composed
+        // slice the reference lacks or names otherwise, and a slice of a built block that nobody registered. Empty: the parity guard holds
+        public static List<string> Differences(SaveSliceRegistry composed, IEnumerable<SaveSliceDecl> reference, IEnumerable<string> builtBlocks)
+        {
+            var r = new List<string>();
+            var refs = (reference ?? V1).ToList();
+            var built = new HashSet<string>(builtBlocks ?? Array.Empty<string>());
+            foreach (var c in composed?.All ?? Array.Empty<SaveSliceDecl>())
+            {
+                var d = refs.FirstOrDefault(x => x.Id == c.Id);
+                if (d == null) r.Add(c.Id + ": not in the reference");
+                else
+                {
+                    if (c.Owner != d.Owner) r.Add(c.Id + ": owner " + c.Owner + ", the reference " + d.Owner);
+                    if (c.Forget != d.Forget) r.Add(c.Id + ": " + c.Forget + " by New visitor, the reference " + d.Forget);
+                }
+            }
+            foreach (var d in refs.Where(x => built.Contains(x.Block) && composed?.Of(x.Id) == null)) r.Add(d.Id + ": not registered (" + d.Owner + ", " + d.Block + ")");
             return r;
         }
     }

@@ -11,7 +11,7 @@ namespace TileStories.Services
     //   mode      light | dark | phone (the phone's own)   (design)
     //   lang      a wall language's code | phone | ""     ("" = no pick: the wall's Opens in decides)
     //   audience  expert | fun                            (content)
-    //   length    quick | classic | deep (the Depth; classic is Normal's key)   (content)
+    //   length    quick | normal | deep (the Depth; the Lab keys Normal as classic)   (content)
     //   text      phone | s | m | l | xl                  (phone = the phone's own size)
     //   motion    phone | reduced
     // SERVICES-OWNED: ProfileRule reads it.

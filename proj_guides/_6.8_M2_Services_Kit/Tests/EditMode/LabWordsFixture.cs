@@ -25,7 +25,7 @@ namespace TileStories.Editor.Tests
             { "knowledge_swipe_hint", new Dictionary<string, string> { { "en", "Swipe right for true, left for false" }, { "pt", "Deslize para a direita se for verdadeiro, para a esquerda se for falso" } } },
         };
 
-        public const int Keys = 1754;
+        public const int Keys = 1790;
         public const int AudienceWords = 311;
     }
 }

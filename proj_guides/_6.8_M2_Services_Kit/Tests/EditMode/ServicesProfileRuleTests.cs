@@ -14,8 +14,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void Expert_TakesTheVisitorsDepth_NeverLocked()
         {
-            var lengths = new[] { "quick", "classic", "deep" }.Select(t => R(LabScopeFixture.Profile("expert", t)).Options.Length);
-            Assert.AreEqual("quick,classic,deep", string.Join(",", lengths), "call 36 c");
+            var lengths = new[] { "quick", "normal", "deep" }.Select(t => R(LabScopeFixture.Profile("expert", t)).Options.Length);
+            Assert.AreEqual("quick,normal,deep", string.Join(",", lengths), "call 36 c");
             Assert.AreEqual("quick", R(LabScopeFixture.Profile("fun", "quick")).Options.Length);
             Assert.AreEqual("deep", R(LabScopeFixture.Profile("fun", "deep")).Options.Length);
         }
@@ -24,7 +24,7 @@ namespace TileStories.Editor.Tests
         public void Expert_NoPick_TheDepthsOwnDefault_ForEveryAudience()
         {
             foreach (var a in new[] { "expert", "fun" })
-                Assert.AreEqual("classic", R(LabScopeFixture.Profile(a, "")).Options.Length);
+                Assert.AreEqual("normal", R(LabScopeFixture.Profile(a, "")).Options.Length);
         }
 
         [Test]
@@ -115,7 +115,7 @@ namespace TileStories.Editor.Tests
         {
             var c = LabScopeFixture.Context();
             var d = ProfileRule.Defaults(c, OpensIn.Phone, "en");
-            Assert.AreEqual("premium|light|phone|expert|classic|phone|phone|False|0",
+            Assert.AreEqual("premium|light|phone|expert|normal|phone|phone|False|0",
                 string.Join("|", d.style, d.mode, d.lang, d.audience, d.length, d.text, d.motion, d.asked, d.interests.Count));
             var follow = ProfileRule.Defaults(LabScopeFixture.Context(wallStyle: "playful", wallMode: "follow"), OpensIn.Fallback, "en");
             Assert.AreEqual("playful|phone|en", follow.style + "|" + follow.mode + "|" + follow.lang, "a follow mode is the phone's; Opens in the fallback");
@@ -127,7 +127,7 @@ namespace TileStories.Editor.Tests
             var c = LabScopeFixture.Context();
             var p = ProfileRule.Defaults(c, OpensIn.Phone, "en");
             var before = ProfileRule.Options(p, c);
-            Assert.AreEqual("premium classic", before.Style + " " + before.Length);
+            Assert.AreEqual("premium normal", before.Style + " " + before.Length);
             var fun = p.Copy();
             fun.audience = "fun";
             var after = ProfileRule.Options(fun, c);

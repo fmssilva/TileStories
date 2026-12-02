@@ -13,13 +13,13 @@ namespace TileStories.Services
         public int version = 1;
         // The Audience dimension's options, in the cells' order (Expert, then Fun)
         public List<AudienceDefinition> audiences = new List<AudienceDefinition>();
-        // The Depth dimension's options, the shortest first (Quick, Normal = classic, Deep)
+        // The Depth dimension's options, the shortest first (quick, normal, deep; the Lab keys Normal as classic: ProfileValues.FromLab)
         public List<DepthDefinition> depths = new List<DepthDefinition>();
         // What every Depth prepares beyond what it shows (call 147 a)
         public DepthPrepared depth = new DepthPrepared();
         // The visitor's defaults (the style and the mode are the theme's, the language the wall's Opens in)
         public string default_audience = "expert";
-        public string default_length = "classic";
+        public string default_length = "normal";
     }
 
     // One audience: content only (call 37 a: never a design value, never a style or a Depth). Its visitor name is the word table's

@@ -12,11 +12,11 @@ namespace TileStories.Editor.Tests
             var audiences = new List<string> { "expert", "fun" };
             audiences.AddRange(extraAudiences);
             return new ScopeDimensions(new[] { "premium", "playful" }, new[] { "light", "dark" }, new[] { "en", "pt" }, audiences,
-                new[] { "quick", "classic", "deep" });
+                new[] { "quick", "normal", "deep" });
         }
 
         public static ScopeOptions Now(string style = "premium", string mode = "light", string lang = "en", string audience = "expert",
-            string length = "classic") => new ScopeOptions(style, mode, lang, audience, length);
+            string length = "normal") => new ScopeOptions(style, mode, lang, audience, length);
 
         public static ProfileContext Context(string wallStyle = "premium", string wallMode = "light", string phoneMode = "light",
             bool phoneReduce = false)
@@ -24,9 +24,9 @@ namespace TileStories.Editor.Tests
             return new ProfileContext
             {
                 Audiences = new[] { "expert", "fun" },
-                Lengths = new[] { "quick", "classic", "deep" },
+                Lengths = new[] { "quick", "normal", "deep" },
                 DefaultAudience = "expert",
-                DefaultLength = "classic",
+                DefaultLength = "normal",
                 AgeBands = new Dictionary<string, string> { { "expert", "12+" }, { "fun", "7-11" } },
                 Styles = new[] { "premium", "playful" },
                 Modes = new[] { "light", "dark" },
@@ -38,7 +38,7 @@ namespace TileStories.Editor.Tests
             };
         }
 
-        public static VisitorProfile Profile(string audience = "expert", string length = "classic", string style = "premium",
+        public static VisitorProfile Profile(string audience = "expert", string length = "normal", string style = "premium",
             string mode = "phone", string text = "phone", string motion = "phone")
         {
             return new VisitorProfile { audience = audience, length = length, style = style, mode = mode, text = text, motion = motion };

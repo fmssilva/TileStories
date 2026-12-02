@@ -4,20 +4,27 @@ using System.Linq;
 
 namespace TileStories.Services
 {
-    // The visit's side of every event (the Lab's fbBase): the anonymous id, the session, the profile's options, the experiment's
-    // variant, study mode and the app's version
+    // The visit's side of every event (the Lab's feedback.js fbBase): the anonymous id, the session, the profile's options, the
+    // adaptation switch and the condition (the study's own record), the experiment's variant, study mode, the app's version and build
     public sealed class MetricsVisit
     {
         public string Id = "";
         public string Session = "";
         public string Audience = "";
-        // The style and the mode, "playful . dark"
+        // The style and the mode, "playful · dark"
         public string Look = "";
         public string Length = "";
         public string Lang = "";
+        // The adaptation switch: "on" | "off" (StudyEventRule.Adapt); "" none
+        public string Adapt = "";
+        // The study's condition ("", "A", "B"); "" none
+        public string Cond = "";
         public IReadOnlyDictionary<string, string> Variant;
         public bool Study;
+        // Application.version ("1.0.0"); the Lab's APP_VERSION.version
         public string App = "";
+        // The build number (Android's versionCode; 0 in the Editor); null: none
+        public int? Build;
     }
 
     // One event, in the one schema: only ids and numbers, never a name nor the words typed
@@ -31,15 +38,18 @@ namespace TileStories.Services
         public string Feature = "";
         public string What = "";
         public int? Ms;
-        // A count (part 5: a card's close carries the blocks reached, _6.0 §4.6)
+        // A count (a card's close carries the blocks reached, _6.0 §4.6)
         public int? N;
         public string Aud = "";
         public string Look = "";
         public string Len = "";
         public string Lang = "";
+        public string Adapt = "";
+        public string Cond = "";
         public Dictionary<string, string> Variant;
         public bool? Study;
         public string App = "";
+        public int? Build;
 
         // A copy (its variant too)
         public MetricsEvent Copy()
@@ -50,53 +60,29 @@ namespace TileStories.Services
         }
     }
 
-    // The one event schema (the Lab's feedback/feedback-plan.js FB_EVENT_FIELDS, FB_EVENT_KINDS, fbEvent): a place's card opened, a
-    // route or a scene played and ended (its time), a keepsake made, the opinion's answers, an error. The metrics port cleans every
-    // event here, after ConsentRule.MaySend(Metrics).
+    // The one event schema (the Lab's feedback/feedback-plan.js FB_EVENT_FIELDS and fbEvent, round L2e): a pair the declared event
+    // list (MetricEventList, the Lab's services/study-plan.js STUDY_EVENTS) does not declare is dropped; every field outside the schema
+    // too. The metrics port cleans every event here, after ConsentRule.MaySend(Metrics). The committed Lab before L2e kept six event kinds
+    // (FB_EVENT_KINDS, part 1's Clean): L2e retired them for the declared list, and so does the kit.
     public static class MetricsEventRule
     {
         public const int Schema = 1;
         public const int WhatMax = 40;
 
-        // The event's fields, in order: what a sender writes, nothing else
+        // The event's fields, in order: what a sender writes, nothing else (the Lab's FB_EVENT_FIELDS)
         public static readonly string[] Fields =
-            { "v", "id", "session", "t", "ev", "feature", "what", "ms", "n", "aud", "look", "len", "lang", "variant", "study", "app" };
+            { "v", "id", "session", "t", "ev", "feature", "what", "ms", "n", "aud", "look", "len", "lang", "adapt", "cond", "variant", "study", "app", "build" };
 
-        // The profile's fields: written only to the local study file under the study's consent; never sent to a remote service outside
-        // study mode (_6.0 §9 Privacy)
-        public static readonly string[] ProfileFields = { "aud", "look", "len", "lang" };
+        // The study's own fields: written to the local study file under the study's consent; never sent to a remote service outside
+        // study mode (_6.0 §9 Privacy; the Lab's fbLog drops these six from the remote copy)
+        public static readonly string[] ProfileFields = { "aud", "look", "len", "lang", "adapt", "cond" };
 
-        public static readonly string[] Kinds = { "consent", "open", "complete", "time", "error", "answer" };
-
-        // One event cleaned to the schema; null for an event kind outside it. what: an id or a score, at most 40 characters; ms: a
-        // whole number of milliseconds, never negative; t: the time stamp the port adds
-        public static MetricsEvent Clean(MetricsVisit visit, string ev, string feature, string what = null, double? ms = null, string t = "")
-        {
-            if (!Kinds.Contains(ev)) return null;
-            return Build(visit, ev, feature, what, ms, null, t);
-        }
-
-        // Part 5: one event of the declared list (EventListV1 and each block's own), null for a pair the list does not declare; n: a
-        // count, whole and never negative
+        // One event of the declared list (EventListV1 and each block's own), null for a pair the list does not declare. what: an id or
+        // a score, at most 40 characters; ms: whole milliseconds, never negative; n: a count, never negative; t: the port's time stamp
         public static MetricsEvent CleanDeclared(MetricsVisit visit, MetricEventList list, string feature, string ev, string what = null,
             double? ms = null, int? n = null, string t = "")
         {
             if (list == null || !list.IsDeclared(feature, ev)) return null;
-            return Build(visit, ev, feature, what, ms, n, t);
-        }
-
-        // What a remote sender may carry (_6.0 §9 Privacy): outside study mode the profile's fields are dropped; the local study file
-        // keeps the event whole (SessionLineRule)
-        public static MetricsEvent ForRemote(MetricsEvent e)
-        {
-            if (e == null) return null;
-            var r = e.Copy();
-            if (e.Study != true) r.Aud = r.Look = r.Len = r.Lang = "";
-            return r;
-        }
-
-        private static MetricsEvent Build(MetricsVisit visit, string ev, string feature, string what, double? ms, int? n, string t)
-        {
             visit = visit ?? new MetricsVisit();
             var e = new MetricsEvent
             {
@@ -111,13 +97,26 @@ namespace TileStories.Services
                 Look = visit.Look ?? "",
                 Len = visit.Length ?? "",
                 Lang = visit.Lang ?? "",
+                Adapt = visit.Adapt ?? "",
+                Cond = visit.Cond ?? "",
                 Variant = visit.Variant != null && visit.Variant.Count > 0 ? new Dictionary<string, string>(visit.Variant.ToDictionary(p => p.Key, p => p.Value)) : null,
                 Study = visit.Study ? true : (bool?)null,
                 App = visit.App ?? "",
+                Build = visit.Build,
             };
             if (ms.HasValue) e.Ms = Math.Max(0, (int)Math.Floor((double.IsNaN(ms.Value) ? 0 : ms.Value) + 0.5));
             if (n.HasValue) e.N = Math.Max(0, n.Value);
             return e;
+        }
+
+        // What a remote sender may carry (_6.0 §9 Privacy): outside study mode the study's own fields are dropped; the local study file
+        // keeps the event whole (SessionLineRule)
+        public static MetricsEvent ForRemote(MetricsEvent e)
+        {
+            if (e == null) return null;
+            var r = e.Copy();
+            if (e.Study != true) r.Aud = r.Look = r.Len = r.Lang = r.Adapt = r.Cond = "";
+            return r;
         }
 
         // The event's fields that hold a value, in the schema's order: what the sender writes (an empty field is dropped)
@@ -143,9 +142,12 @@ namespace TileStories.Services
             Add("look", e.Look);
             Add("len", e.Len);
             Add("lang", e.Lang);
+            Add("adapt", e.Adapt);
+            Add("cond", e.Cond);
             Add("variant", e.Variant);
             Add("study", e.Study);
             Add("app", e.App);
+            Add("build", e.Build);
             return result;
         }
     }

@@ -30,11 +30,11 @@ namespace TileStories.Services
     {
         public const string Never = "none";
 
-        // The Depth levels' thresholds, the shortest first (code tokens; classic is Normal's key)
+        // The Depth levels' thresholds, the shortest first (Unity ids; the Lab keys Normal as classic: ProfileValues.FromLab)
         public static readonly IReadOnlyList<KeyValuePair<string, int>> DepthLevels = new[]
         {
             new KeyValuePair<string, int>("quick", 3),
-            new KeyValuePair<string, int>("classic", 6),
+            new KeyValuePair<string, int>("normal", 6),
             new KeyValuePair<string, int>("deep", 10),
         };
 

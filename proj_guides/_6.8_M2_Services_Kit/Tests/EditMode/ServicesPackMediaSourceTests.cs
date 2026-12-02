@@ -23,15 +23,38 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(PackState.Waiting, s, "test15i [packs]: on mobile data Download waits for Wi-Fi");
             s = PackRule.NetChanged(s, PackRule.MayLoad(any, NetState.Wifi));
             Assert.AreEqual(PackState.Loading, s, "Wi-Fi again: it loads");
-            Assert.AreEqual(PackState.Waiting, PackRule.NetChanged(s, false), "the network lost while loading: it waits");
+            Assert.AreEqual(PackState.Paused, PackRule.NetChanged(s, false), "the network lost while loading: it pauses at its share (L2e)");
             Assert.AreEqual(PackState.Done, PackRule.Finished(s, true));
-            Assert.AreEqual(PackState.Waiting, PackRule.Finished(s, false));
+            Assert.AreEqual(PackState.Paused, PackRule.Finished(s, false));
             Assert.AreEqual(PackState.Done, PackRule.Ask(PackState.Done, false), "on the phone stays");
             Assert.AreEqual(PackState.None, PackRule.Remove(PackState.Done));
             Assert.AreEqual(PackState.None, PackRule.NetChanged(PackState.None, true), "nothing asked: nothing starts");
-            Assert.AreEqual("pack_get pack_waiting pack_loading pack_done", string.Join(" ", new[] { PackState.None, PackState.Waiting, PackState.Loading, PackState.Done }.Select(PackRule.StateWord)));
-            Assert.AreEqual((PackState.Loading, "done"), (PackRule.Parse("loading"), PackRule.Name(PackState.Done)));
+            Assert.AreEqual("pack_get pack_waiting pack_loading pack_done pack_paused pack_storage",
+                string.Join(" ", new[] { PackState.None, PackState.Waiting, PackState.Loading, PackState.Done, PackState.Paused, PackState.Storage }.Select(PackRule.StateWord)));
+            foreach (var st in new[] { PackState.None, PackState.Waiting, PackState.Loading, PackState.Done, PackState.Paused, PackState.Storage })
+                Assert.AreEqual(st, PackRule.Parse(PackRule.Name(st)));
             Assert.IsFalse(PackRule.ShowcasePlays(false, NetState.Mobile), "Showcase on mobile data: its still");
+        }
+
+        [Test]
+        public void Packs_PausedAtItsShare_NotEnoughSpace_AsTheLabsPackLoadAndItsJoiner()
+        {
+            foreach (var c in LabPacksFixture.Load)
+            {
+                var s = PackRule.Parse(c.Full);
+                long? free = c.FreeMb < 0 ? (long?)null : (long)(c.FreeMb * 1024 * 1024);
+                string at = c.Full + " got " + c.Got + " free " + c.FreeMb + " may " + c.MayLoad;
+                Assert.AreEqual(c.Load, PackRule.Name(PackRule.Ask(s, c.MayLoad, c.Got, free, LabPacksFixture.FullBytes)), "packLoad: " + at);
+                Assert.AreEqual(c.NetChanged == "asked" ? c.Load : c.NetChanged, PackRule.Name(PackRule.NetChanged(s, c.MayLoad, c.Got, free, LabPacksFixture.FullBytes)), "net.changed: " + at);
+            }
+            Assert.AreEqual(PackState.Paused, PackRule.Progress(PackState.Loading, 0.4, false), "the network cut it: paused at 40 %");
+            Assert.AreEqual(PackState.Done, PackRule.Progress(PackState.Loading, 1, true));
+            Assert.AreEqual(PackState.Loading, PackRule.Progress(PackState.Loading, 0.6, true));
+            Assert.AreEqual(PackState.Storage, PackRule.Progress(PackState.Storage, 1, true), "only a running download moves");
+            Assert.AreEqual((40, 180.0 * 1024 * 1024), (PackRule.Percent(0.4), PackRule.NeedBytes(300L * 1024 * 1024, 0.4)), "pack_paused's percent; pack_storage's need");
+            Assert.AreEqual("pack_get_btn pack_remove pack_retry  ", string.Join(" ", new[] { PackState.None, PackState.Done, PackState.Storage, PackState.Paused, PackState.Loading }.Select(PackRule.ButtonWord)),
+                "Settings' button: Download, Remove, Try again, none while it pauses or loads");
+            Assert.AreEqual(0, new PacksSlice().got);
         }
 
         [Test]

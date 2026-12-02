@@ -9,7 +9,7 @@ namespace TileStories.Services
     // (app/profiles.json, the theme, the wall's theme) and the device.
     public sealed class ProfileContext
     {
-        // App > 1.1: the audiences (expert, fun) and the depths (quick, classic, deep), in order
+        // App > 1.1: the audiences (expert, fun) and the depths (quick, normal, deep), in order
         public IReadOnlyList<string> Audiences = new string[0];
         public IReadOnlyList<string> Lengths = new string[0];
         // App > 1.1 The visitor's defaults

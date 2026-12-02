@@ -5,6 +5,8 @@ namespace TileStories.Services
     public class PacksSlice
     {
         public string full = "none";
+        // The share downloaded, 0..1 (round L2e: a download the network cut goes on from here; Remove sets it back to 0)
+        public double got;
         public bool offered;
     }
 

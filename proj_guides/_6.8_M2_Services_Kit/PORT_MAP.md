@@ -33,7 +33,7 @@ The M2 parts the kit still leaves out (the screens, the offline rules) are liste
 | **Parts 3 + 5:** feedback's outbox and session (`fbSend`, the `net.back` joiner, `fbStart`'s session) | 3 | 2 (`fbOutboxJson`, `fbSheetCsv`: the Lab's views) | 5 |
 | **Parts 3 + 5:** `visitClock` (route-plan.js), `GD_VISIT_GAP` (guidance) | 2 | `routeOverNotice` (Routes, M10) | 3 |
 | **Parts 3 + 5:** Lab checks | `words_csv.js --check`; test15p [slices], [forget], [tips] kernels; check_structure.js unsliced; test13c [clock] ×3; test15i [offline], [slow], [packs] kernels | the real clicks (Phase B) | |
-| NUnit tests in the kit | **128** in 22 fixtures (71 in part 1, 27 in part 2, 30 in parts 3 + 5) | | |
+| NUnit tests in the kit | **146** in 24 fixtures (71 in part 1, 27 in part 2, 30 in parts 3 + 5, 18 in K3) | | |
 
 Rule types: 37. Parts 3 + 5: 15 (§15-§19: `WordCsvRule`, `WordOwnerMap`, `WordImportRule`, `WordFileJson`, `SaveSliceRegistry`,
 `SessionIdRule`, `MetricEventList`, `SessionLineRule`, `OutboxRule`, `VisitClockRule`, `DeviceTierRule`, `NetworkRule`,
@@ -153,7 +153,7 @@ and `EffectUseFacts` are their inputs). Services records: 4 (`ScopeCell`, `Shown
 | `fbStudyEnd`'s id (`P.fb.id` or "answers only") | `ConsentRule.OpinionId` |
 | `fbAnonId` (and `FB_RULES.id_len`) | `ConsentRule.NewAnonymousId`, `IdAlphabet`, `IdLength` |
 | `FB_EVENT_FIELDS`, `FB_EVENT_KINDS`, `FB_RULES.schema` | `MetricsEventRule.Fields`, `Kinds`, `Schema` |
-| `fbEvent` | `MetricsEventRule.Clean` → `MetricsEvent`; `Pairs` (what a sender writes) |
+| `fbEvent` | `MetricsEventRule.CleanDeclared` → `MetricsEvent` (K3: `Clean` retired with L2e's `FB_EVENT_KINDS`, §22.1); `Pairs` (what a sender writes) |
 | `fbBase` | `MetricsVisit` (the host fills it from the profile and the consent's state) |
 | `D.app.feedback` | `Runtime/Data/FeedbackSettings.cs` (namespace `TileStories.Feedback`) |
 | `fbMessageText`, `fbHash`, `fbPick`, `susScore`, `ueqsScore`, `fbSheetRow`, `fbCsv`, `FB_SUS`, `FB_UEQS` | **not ported**: the Feedback domain's block (FeedbackMessageRule, ExperimentRule, QuestionnaireScoreRule, StudySheetRow) |
@@ -212,7 +212,7 @@ and `EffectUseFacts` are their inputs). Services records: 4 (`ScopeCell`, `Shown
 | `BlockBindContext.ReduceMotion` (set from `reduce_motion` in `CardContextBuilder`) | from `MotionRule`: until the block views ask `Of(kind)`, `LevelOf(resolved) != Follow` |
 | `LocalizedEntry` (`lang`, `value`) and the WallTime kit's `LangCell` | `ScopeCell` (`key`, `value`): README question 1 |
 | `Services/Runtime/Words/CardStrings`, `CardStringTable` (the interface words) | each domain's own word file (`<Domain>.words.json`, _6.0 §3; part 3's importer, §15), no fallback across languages (call 37 b); the content words stay inline as cells |
-| `Services/Runtime/Metrics/ICardEvents`, `LogCardEvents` | stay: the metrics port passes every event through `ConsentRule.MaySend` and `MetricsEventRule.Clean` (a block's thumbs, stars or poll become `ev: "answer"`) |
+| `Services/Runtime/Metrics/ICardEvents`, `LogCardEvents` | stay: the metrics port passes every event through `ConsentRule.MaySend` and `MetricsEventRule.CleanDeclared` (a block's thumbs, stars or poll become `ev: "answer"`) |
 | `Services/Runtime/Ui/Shared/UIAccessibility` (contrast, tap targets) | stays; the text size is `TextStepRule` |
 
 A grep of `Assets/` on 2026-11-30 found none of the kit's type names in use.
@@ -273,7 +273,7 @@ A grep of `Assets/` on 2026-11-30 found none of the kit's type names in use.
 |---|---|
 | `EFFECT_FORMS` | `EffectForm` (Full, Calm, Reduced, Still: the gate only moves right) |
 | `EFFECT_CUES`, `EFFECT_COSTS`, `EFFECT_INTENSITY` | `EffectKinds.Cues`, `CostPoints`, `Intensity` (PROPOSED values, as the Lab's) |
-| `EFFECT_KINDS` | `EffectKinds.All` → `EffectKind` (name, title, home node with its EditorIndex id, surface, motion kind, duration knob, strength knobs). The knob lists stay with each kind's Editor rows |
+| `EFFECT_KINDS` | (K3: the kit's `EffectKinds.cs` is a mirror of Unity's newer one, never copied) `EffectKinds.All` → `EffectKind` (name, title, home node with its EditorIndex id, surface, motion kind, duration knob, strength knobs). The knob lists stay with each kind's Editor rows |
 | a look (`EffectDefinition`) | `EffectLookFacts` with `EffectFormDecl` (Missing, Same, Still, Changes): what the rules read; the host fills it from M3's look record. Knobs: a flat map, a nested knob by its dotted path |
 | a use (`EffectUse`, "Media here") | `EffectUseFacts` (look, intensity, cue, placement, `WhenFitsHome` from WallTime's `whenFitsHome`) |
 | `effectGate` | `EffectGateRule.Gate` → `EffectGate` (`Form`, `How` as `MotionForm`, from `MotionRule.Of`: no second motion table); `DeclOf` |
@@ -395,7 +395,7 @@ Ported from the **committed** Lab (HEAD 80130bf; `git archive` into a scratch fo
 | Lab | C# |
 |---|---|
 | `fbStart`'s session (`"s-" + Date.now().toString(36)`) | `SessionIdRule.New` (six of a look-alike-free alphabet, `K7M-3PQ`: the plan's "short, readable"), `IsValid`, `Normalize`, `AppStamp` ("0.99 (212)") |
-| `FB_EVENT_KINDS` + the `fbLog` calls | kept as part 1's `MetricsEventRule.Clean`; part 5 adds `MetricEventList` (a registry) + `EventListV1.M2a` and `MetricsEventRule.CleanDeclared` (a declared feature + ev only) |
+| `FB_EVENT_KINDS` + the `fbLog` calls | (K3: retired by L2e, §22.1) kept as part 1's `MetricsEventRule.Clean`; part 5 adds `MetricEventList` (a registry) + `EventListV1.M2a` and `MetricsEventRule.CleanDeclared` (a declared feature + ev only) |
 | `FB_EVENT_FIELDS` | `MetricsEventRule.Fields` + `n` (a card's close carries the blocks reached, _6.0 §4.6) |
 | (§9 Privacy) | `MetricsEventRule.ProfileFields`, `ForRemote` (the profile dropped outside study mode); `MetricsEvent.Copy` |
 | `fbSend` / the outbox (state, oldest first on `net.back`) | `OutboxRule.Enqueue`, `Back`, `Waiting`, `Persisted`; `OutboxEntry` (Services record) |
@@ -463,9 +463,107 @@ Ported from the **committed** Lab (HEAD 80130bf; `git archive` into a scratch fo
 ## 21 · Waiting for the Lab: the hand-off
 
 `git log --oneline -8 -- proj_guides/_4.2_TileStories_Lab/lab_src/src` on 2026-12-02 (end of K2): the newest commit is still 80130bf, so
-L2e's work is uncommitted and **not ported**. Port each piece from the committed files when L2e lands (`_compile_check/export_lab_services.js`
+L2e's work was uncommitted then; **K3 ported items 1-3 from 62beb22 (§22); item 4 is fixed in the Lab.** Port each piece from the committed files when L2e lands (`_compile_check/export_lab_services.js`
 re-exports the fixtures; a re-run of `split_words.sh` refreshes the words):
 1. **`UnpromptedRule` + `UnpromptedRegistry`** (the one manager for everything unprompted, _6.0 §2 and §9): L2e's `services/unprompted-plan.js` and `unprompted.js` (the class order safety > notice > answer > ask > offer > remark > tip; the paces offer, tips, state, own, once; `unpromptedMay`, `unpromptedNext`, `unpromptedRank`), the offer pace moved out of `world/suggest-plan.js`, guidance's gates (`guidance/service.js`, `present.js`) and the system notices' priorities (`components/messages.js` `sysNotice`; every module's `unpromptedDef` record, network's and packs' among them). Then `PackRule.OfferDue` and the network notice go through it.
 2. **The consent and assent rule:** the guardian's consent + the child's assent (`feedback/feedback.js`, the consent's `who`: adult, or guardian + assent; the path without consent). Then `ConsentRule` gains `who`, `SessionLineRule.MayWrite` gains the child's path, and the `app consent` event's `what` carries it.
 3. **L2e's other uncommitted changes to re-sync:** packs' pause and resume (`got`, the share downloaded) and Not enough space (`storage`, the phone's free space) → `PackState` + `PacksSlice.got`; the `study` slice (the session files, **kept** by New visitor, erased by id with M13) and `forgetVisitor` ending the session first (`studyEnd("new visitor")`) → `SaveSlices.V1` + `ForgetPlan`; `study-plan.js` (`APP_VERSION`, `STUDY_EVENTS` with `profile change`, `unprompted shown/taken/notnow/ignored`, the condition and the lock) → `EventListV1` (its names were aligned to the draft) and the session start's `what`; `device-state.js` (battery saver: the device tier one step down and every effect's Calm; a call pausing the audio) → `PowerSaveRule`, `AudioInterruptionRule` in Services beside `DeviceTierRule`.
 4. **A slip in L2e's working tree to tell its worker:** `services/network.js` `netSay` now shows the notice `net.say` but its timer still clears `net-say`, so the line would never clear.
+
+# K3 · Round L2e: the study, the consent, the unprompted manager, the phone's states (2026-12-02)
+
+Ported from the **committed** Lab (62beb22; `git archive` into a scratch folder). §21's hand-off: items 1-3 done here, item 4 (net.say)
+fixed in the Lab. README §8 has the decisions, findings and what the builders still write.
+
+## 22 · K3's map
+
+### 22.1 · The study (`services/study-plan.js`, `study.js`, `feedback/feedback-plan.js` `fbEvent`, `feedback.js` `fbBase` / `fbLog` / `fbStart`)
+
+| Lab | C# |
+|---|---|
+| `STUDY_EVENTS` (feature, evs, fields, block) | `EventListV1.Reference` (+ the owner, + `place tap`: D3); `V1` (M2a + M2b); `Differences` (the parity guard); `LabStudyFixture.Events` |
+| `studyEventOk` | `MetricEventList.IsDeclared` |
+| `FB_EVENT_FIELDS` (+ n, adapt, cond, build) | `MetricsEventRule.Fields`, `Pairs`; `MetricsVisit.Adapt`, `Cond`, `Build`; `MetricsEvent` the same |
+| `fbEvent` (a declared pair only; `FB_EVENT_KINDS` retired) | `CleanDeclared`; part 1's `Clean` + `Kinds` **removed** |
+| `fbLog`'s remote copy (drops aud look len lang adapt cond) | `ForRemote`, `ProfileFields` |
+| `APP_VERSION`, `studyVersion` | `MetricsVisit.App` (version) + `Build`; `SessionIdRule.AppStamp` (Help and about) |
+| `STUDY_RULES`, `studySessionId`, `studyIdOk`, `studyLine` | `SessionIdRule.New`, `IsValid`; `SessionLineRule.Line` (compared on the Lab's randoms and 11 lines) |
+| `fbStart`'s order (consent, then `studyStartLog`) | `StudyEventRule.AtYes`, `ConsentWhat`, `StartWhat` |
+| `profileChanged` handler | `StudyEventRule.ProfileChangeWhat` (5 Lab answers) |
+| `studyBlocksReached`, `studyFrameFlush`, `find.painted`'s rest | `BlocksReached`, `FrameP95` (3 Lab answers), `SearchTextDue`, `SearchRestMs` |
+| `on("unprompted")` | `StudyEventRule.UnpromptedEv` |
+| `studyEnd` | `MayEnd`, `EndMs`, `EndNewVisitor`; its pagehide call **not ported** (decided: a kill or quit continues the session) |
+| `studyFile`, `studyWrite`, `studyEvents`, `studyExport` | the host's `SessionFileSink` over `SessionLineRule` (M2a1); the export: Android's share sheet |
+| `studyAdapt`, `studyHeld`, `LAB.study` (Mark, Lock, condition), the Preview strip | **not ported**: M2a2 (the switch's effect), M2b (Mark, Lock, condition), the dev panel |
+| the AR state, the tour, the time's emitters | **not ported**: M3, M5a, M4 (declared in the reference) |
+
+### 22.2 · Slices (`services/slices.js`)
+
+| Lab | C# |
+|---|---|
+| the `study` slice (keys none, store `tilestories.session.`, keep, why) | `SaveSlices.Study` in `V1`, `SaveSliceDecl.Why` |
+| `forgetVisitor`'s `studyEnd("new visitor")` first | `ForgetPlan.EndSessionFirst`, `EndWhy` (the order compared: `LabStudyFixture.ForgetOrder`) |
+| the consent slice's `who` | `ConsentWho`, `ConsentRule.WhoWord`, `ParseWho` |
+| (_6.0 §5: owners register) | `SaveSlices.V1` = the frozen reference; `SaveSlices.Differences` |
+
+### 22.3 · The consent (`feedback/feedback.js`, round L2e)
+
+| Lab | C# |
+|---|---|
+| `D.app.feedback.ages` | `FeedbackSettings.ages` (`FeedbackAges`: study 18, metrics 13) |
+| `fbConsentAge` | `ConsentFlowRule.AloneAge` |
+| `fbConsentShow` (step adult, the manager's shown) | `ConsentFlowRule.First`; the host tells `UnpromptedRule.After("consent", Shown)` |
+| `fbConsent` (child, guardian, assent, yes, no) | `ConsentFlowRule.Tap` → `ConsentTapResult` (7 tap sequences compared) |
+| `fbConsentLines`, `fbConsentChildHtml`'s words | `ConsentFlowRule.Lines`, `Words` (keys) |
+| `fbLog`'s gate on the child's path | `SessionLineRule.MayWrite(answer, who)` |
+| the panels, the privacy sheet | **not ported**: ConsentView (M2a6) |
+
+### 22.4 · The unprompted manager (`services/unprompted-plan.js`, `unprompted.js`, `components/messages.js` `sysNotice`)
+
+| Lab | C# |
+|---|---|
+| `UNPROMPTED_CLASSES`, `UNPROMPTED_PACES` | `UnpromptedClass`, `UnpromptedPace` |
+| `UNPROMPTED_PACE.offer`, `offerPace`, `paceAfter`, `offerFirst` (moved from `world/suggest-plan.js`) | `OfferPaceRule` (the end of `Rules/Unprompted/UnpromptedRule.cs`: the Guide kit's, unchanged; its `GuidePacingTests` port test13w / 13z / 14b's pace checks) |
+| `unpromptedDef`, `UNPROMPTED`, `unpromptedList` | `UnpromptedRegistry.Register`, `Of`, `InOrder`; `UnpromptedDecl` (36 records: `LabUnpromptedFixture`) |
+| `unpromptedSystem`, `unpromptedRank`, `unpromptedMay`, `unpromptedNext` | `UnpromptedRule.IsSystem`, `Rank`, `May` (1260 Lab answers), `Next` |
+| `unpromptedDockOrder`, `sysNotice`'s insert | `DockOrder`, `Dock` |
+| `unpromptedState` (the visit; How often, t0, Solemn from their owners) | `ForVisit`, `PaceNow` |
+| `unpromptedAfter`, `unpromptedNotice` | `After`, `Notice` (11 calls compared) |
+| `unpromptedShowing`, `unpromptedSlot`, `unpromptedBusy`, `unpromptedFree`, `unpromptedHolds` | `Showing`, `Slot`, `Busy`, `Free`, `Holds` |
+| `visitor.forgotten` | `Forgotten` |
+| `edPart("pol:unprompted")` | `ClassName`, `PaceName`, `Row` (the passive row's lines; the drawer is M2a6's) |
+| `unpromptedBurst`, the dock's DOM, each owner's own client | **not ported**: the Lab's button; SystemNoticeDock; each owner registers its record in Unity |
+
+### 22.5 · Packs and the phone's states (`services/packs.js`, `device-state.js`, `voice.js`)
+
+| Lab | C# |
+|---|---|
+| `P.packs.got`, paused, storage | `PacksSlice.got`, `PackState.Paused`, `Storage` |
+| `packLoad` (the space, the share) | `PackRule.Ask(s, mayLoad, got, freeBytes, fullBytes)`, `NeedBytes` (72 Lab cases) |
+| the `net.changed` joiner | `NetChanged(...)` (72 Lab cases) |
+| `packStep` (the stand-in's ten steps) | `Progress` (Addressables' progress); the stand-in **not ported** |
+| `packState`, `packRowHtml`'s button | `StateWord`, `Percent`, `ButtonWord` |
+| `devSaver`, the power.saver line | `PowerSaveRule.Tier`, `Turned`, `ShowMs` |
+| `devCall`, `devStatePaint`'s audio.call, its tap | `AudioInterruptionRule.Starts`, `Ends`, `NoticeShows`, `Tap` |
+| the voice's `offlineFormDef` | `LabDeviceStateFixture.OfflineForms` (L2e's words: README question 14 closed) |
+
+### 22.6 · Lab checks → NUnit
+
+| Lab check | NUnit |
+|---|---|
+| test15q [unprompted] the registry | `ServicesUnpromptedTests.Registry_*` |
+| test15q [unprompted] the rules (pure), the burst, the dock | `TheRules_test15q_*`, `May_*`, `Next_*` |
+| test15q [unprompted] one pacer | `Registry_*` (the pace's constants are `OfferPaceRule`'s) |
+| test15q [unprompted] on the phone, net.say | kernels: `TheManagersState_*`, `TheSlot_*`; the views: M2a6's PlayMode |
+| test15q [instruments] without consent, the child's path | `ServicesConsentTests.ChildsPath_*`, `ServicesStudyTests.Sink_*` |
+| test15q [instruments] the start (consent, then the profile, Adaptive Off) | `Events_*` (`AtYes`), `Lines_*` |
+| test15q [instruments] one of each M2a kind, a card's close | `Lines_*`, `Events_*`; the read-back flow: M2a1's PlayMode |
+| test15q [instruments] the remote copy | `Privacy_*` |
+| test15q MUTATE (the manager ignores the notices; no line written) | UN1; SL1 / EL1 |
+| test15p [forget] with the study slice | `ServicesSaveSliceTests.Forget_*` (SS10, SS11) |
+| test13w / 13z / 14b [pace] | the Guide kit's `GuidePacingTests` (the moved rule) |
+
+### 22.7 · Seen failing once
+K3's 76 new mutations (EL5-14, PV4, SE1-9, SS10-14, SL5, WH1, CF1-7, G6, G6b, G6c, G7, UN1-26, PK7-12, DS1-6) and the retargeted PV1, PK2,
+PK3 are in `_compile_check/mutate.py` (+ WH1: who written swapped); C7 left with `Clean`. Run on 2026-12-02: every one red (UN25 after a
+sharper assertion); README §8.2.
