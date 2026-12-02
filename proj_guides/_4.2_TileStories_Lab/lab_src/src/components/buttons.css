@@ -64,6 +64,13 @@
 /* round L1c (R2 check 14): the main action's disc (Playful 56, Premium the medium disc) */
 .ts-ibtn--main:not(.ts-ibtn--s):not(.ts-ibtn--l) .ts-ibtn__disc{width:var(--ts-icon-button-main);height:var(--ts-icon-button-main)}
 .ts-ibtn:active .ts-ibtn__disc,.ts-ibtn--pressed .ts-ibtn__disc{scale:.94}
+/* open (round L3b): its group shown or the current choice: a ring in the accent (on the accent: its own ink), its words bolder; kept
+   while the group is open. Unity: ButtonView / IconButtonView :checked class (a border on the disc, the label's weight) */
+.ts-btn--open{font-weight:800;box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-accent)}
+.ts-btn--main.ts-btn--open{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-on-accent)}
+.ts-ibtn--open .ts-ibtn__disc{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent)}
+.ts-ibtn--open.ts-ibtn--main .ts-ibtn__disc{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-on-accent)}
+.ts-ibtn--open .ts-ibtn__label{font-weight:800}
 .ts-ibtn--selected .ts-ibtn__disc{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard);color:var(--ts-accent-text)}
 .ts-ibtn__mark{position:absolute;top:0;right:0;display:grid;place-items:center;width:var(--ts-space-4);height:var(--ts-space-4);border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent)}
 .ts-ibtn__mark .ts-icon{width:var(--ts-space-3);height:var(--ts-space-3)}

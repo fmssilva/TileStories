@@ -1,15 +1,16 @@
 // test15n (Playwright + the installed Edge, about 4 min): node tests/test15n.js -> PASS/FAIL per check. On tap's composer (round L2b,
-// world/on-tap-compose.js; R3 On tap): the parts, the recipes, the fallbacks, the idle and the hinge, through the console's scenes
-// (world/ontap-scenes.js: ontap_recipes, ontap_matrix, ontap_turn) and real clicks on Marker Config › 2.7.
-// [compose]  every Body x Buttons place x Line x Sub-buttons x Layers (8 x 4 x 7 x 4 x 3) in Premium and in Playful, drawn on the Ribeira
-//            Palace closed and with Media's kinds open: no exception, the float (and its arc) inside the screen band, every button at
-//            least 44 pt, no two words' boxes overlapping (more than 1 px2), every word 4.5:1 on its own ground; a combination may dock
-//            (no free spot), counted; COMPOSE lines report the counts and the warnings hit.
+// world/on-tap-compose.js; R3 On tap): the parts, the recipes, what yields, the idle and the hinge, through the console's scenes
+// (world/ontap-scenes.js: ontap_recipes, ontap_matrix, ontap_turn) and real clicks on Marker Config › 2.7. Round L3b's review (the body
+// never changes, greyed options, the turn, the bunch, the pictures, the lines, the selected states, off the wall): tests/test15nb.
+// [compose]  every Body x Buttons place x Line x Sub-buttons x Layers (9 x 4 x 7 x 4 x 3) in Premium and in Playful, the ones that can
+//            be picked (a greyed option counted apart) drawn on the Ribeira Palace closed and with Media's kinds open: no exception, the
+//            float (and its arc) inside the screen band, every button at least 44 pt, no two words' boxes overlapping (more than 1 px2),
+//            every word 4.5:1 on its own ground; COMPOSE lines report the counts and the warnings hit.
 // [looks]    ontap_recipes: the 9 recipes in the 4 looks, the same measures; ontap_matrix: every part's options one at a time, each applied
 //            or named in a warning.
-// [fallback] the named warnings (On strings without a line, Hide with the arc, Constellation on a phone, buttons alone in the body); by
-//            real clicks on 2.7's Compose: Buttons place Arc, Marker Hide -> the Editor names "Arc round the marker needs a marker:
-//            using Small dot", the phone's plan a Small dot, the dot on the overridden rows, Back to the recipe clears one, one Undo step each.
+// [yield]    data from outside a pick yields in the dependent part, named (Line None forced under the strings, a place's Hide with the
+//            arc, Constellation on a phone; none on a tablet); the body never; by real clicks on 2.7's Compose: an override shows its dot
+//            and Back to the recipe clears it, one Undo step each.
 // [recipes]  each recipe resolves to its own parts on a tablet (round trip); the Recipe row by one real pick (Signpost) sets every part.
 // [idle]     the Balloon bunch's bob: a tap at each button's rest centre hits that button at 8 phases (the browser's own hit test), every
 //            point moves at most 4 pt; a real press holds it (paused) and 1 s after; Calm halves it, Reduce Motion stills it; it takes one of
@@ -17,7 +18,7 @@
 // [turn]     ontap_turn, and at 45 deg the plaque hinges 15 deg on its near edge: seen at 30, as wide on the screen as at 30.
 // [guard]    the frame guard's rule (2 s over 33 ms: one step; 10 s under: back), its order (Wall Life, the markers, the idle) and the idle
 //            taking its Calm form under 3 steps.
-// MUTATE=1 drops a needs check (Line None's "On strings needs a line"): [fallback] turns red.
+// MUTATE=1 drops a needs check (Line None's "the buttons on strings tie onto the line"): [yield] turns red.
 const { chromium, labUrl } = require('./pw');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 1600) : '')); };
@@ -35,25 +36,25 @@ const { chromium, labUrl } = require('./pw');
   const scene = id => J(`Promise.resolve((function(){var s=AGSCENES.filter(function(x){return x.id==="${id}"})[0];s.setup();return s.act()})()).then(function(r){return[r[0],r[1],r[2]]})`);
   const click = async sel => { const l = p.locator(sel).first(); if (!(await l.count())) return false; await l.scrollIntoViewIfNeeded(); await l.click(); await W(350); return true };
   const undoN = () => J('undoCan().undo');
-  if (MUT.includes('needs')) { await R('TAP_PARTS.line.opts.filter(function(o){return o.key==="none"})[0].needs=[];""'); console.log('MUTATION: Line None loses its needs check (On strings needs a line)') }
+  if (MUT.includes('needs')) { await R('TAP_PARTS.line.opts.filter(function(o){return o.key==="none"})[0].needs=[];""'); console.log('MUTATION: Line None loses its needs check (the buttons on strings tie onto the line)') }
 
   // ---------- [compose] every combination, both Styles ----------
   // round L2c: the merged recipes and the first run's default per Style, read on a fresh page before any reset (a hub place's tap)
   const fresh = await J('(function(){var out={};["premium","playful"].forEach(function(st){P.profile.style=st;emit("profileChanged","style");setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);appTapDemo(0);out[st]={recipe:tapRecipeOf(D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0]),body:ui.tap.plan.body};tapClose()});P.profile.style="premium";emit("profileChanged","style");return{fresh:out,keys:TAP_RECIPES.map(function(r){return r.key})}})()');
-  ok('[recipes] a fresh first run: Premium opens Plaque, Playful the Balloon bunch; the recipes include W\'s merged Minimal, Sheet with tiles, Card only (12)',
-    fresh.fresh.premium.recipe === 'plaque' && fresh.fresh.premium.body === 'plaque' && fresh.fresh.playful.recipe === 'balloon' && fresh.fresh.playful.body === 'balloon' && fresh.keys.length === 12 && ['minimal', 'sheet', 'cardonly'].every(k => fresh.keys.includes(k)) && !fresh.keys.includes('radial'), fresh);
+  ok('[recipes] a fresh first run: Premium opens Fan-out (round L3b), Playful the Balloon bunch; the recipes include W\'s merged Minimal, Sheet with tiles, Card only (12)',
+    fresh.fresh.premium.recipe === 'fan' && fresh.fresh.premium.body === 'card' && fresh.fresh.playful.recipe === 'balloon' && fresh.fresh.playful.body === 'balloon' && fresh.keys.length === 12 && ['minimal', 'sheet', 'cardonly'].every(k => fresh.keys.includes(k)) && !fresh.keys.includes('radial'), fresh);
   // Card only opens the card (no float to measure): the sweep takes every other body
   const P_ = await J('({body:TAP_PARTS.body.opts.map(function(o){return o.key}).filter(function(k){return k!=="cardonly"}),place:TAP_PARTS.place.opts.map(function(o){return o.key}),line:TAP_PARTS.line.opts.map(function(o){return o.key}),sub:TAP_PARTS.sub.opts.map(function(o){return o.key}),layers:TAP_PARTS.layers.opts.map(function(o){return o.key})})');
   for (const st of ['premium', 'playful']) {
     await R(base + look(st, 'light') + reset + 'appTapDemo(0);""'); await W(400);
-    const tot = { n: 0, bad: [], docked: 0, opened: 0, warns: {} };
+    const tot = { n: 0, greyed: 0, bad: [], docked: 0, opened: 0, warns: {} };
     for (const body of P_.body) for (const layers of P_.layers) {
       const list = []; for (const place of P_.place) for (const line of P_.line) for (const sub of P_.sub) list.push({ body, place, line, sub, layers });
       const r = await J(`otsComposeSweep(${JSON.stringify(list)})`);
-      tot.n += r.n; tot.docked += r.docked; tot.opened += r.opened; tot.bad.push(...r.bad); Object.keys(r.warns).forEach(k => tot.warns[k] = (tot.warns[k] || 0) + r.warns[k]);
+      tot.n += r.n; tot.greyed += r.greyed; tot.docked += r.docked; tot.opened += r.opened; tot.bad.push(...r.bad); Object.keys(r.warns).forEach(k => tot.warns[k] = (tot.warns[k] || 0) + r.warns[k]);
     }
-    console.log('COMPOSE ' + st + ': ' + tot.n + ' combinations, ' + tot.docked + ' paints docked, ' + tot.opened + ' with Media\'s kinds open; warnings hit: ' + Object.keys(tot.warns).map(k => tot.warns[k] + ' x ' + k).join(' | '));
-    ok(`[compose] ${st}: every Body x Buttons place x Line x Sub-buttons x Layers (${tot.n}) closed and open: no exception, inside the band, buttons >= 44 pt, no words on words, 4.5:1`, tot.n === 9 * 4 * 7 * 4 * 3 && tot.bad.length === 0, tot.bad.slice(0, 12));
+    console.log('COMPOSE ' + st + ': ' + tot.n + ' combinations (' + tot.greyed + ' with a greyed option), ' + tot.docked + ' paints docked, ' + tot.opened + ' with Media\'s kinds open; warnings hit: ' + Object.keys(tot.warns).map(k => tot.warns[k] + ' x ' + k).join(' | '));
+    ok(`[compose] ${st}: every Body x Buttons place x Line x Sub-buttons x Layers that can be picked (${tot.n}, ${tot.greyed} greyed) closed and open: no exception, inside the band, buttons >= 44 pt, no words on words, 4.5:1`, tot.n + tot.greyed === 9 * 4 * 7 * 4 * 3 && tot.n > 400 && tot.bad.length === 0, tot.bad.slice(0, 12));
     tsec('compose ' + st);
   }
   await R(base + look('premium', 'light') + reset + '""');
@@ -70,24 +71,24 @@ const { chromium, labUrl } = require('./pw');
   ok('[looks] ontap_matrix (Playful): ' + mx2[1], mx2[0] === true, mx2);
   tsec('looks');
 
-  // ---------- [fallback] the warnings named, in the resolver and by real clicks in the Editor ----------
+  // ---------- [yield] outside data yields in the dependent part, named; an override's dot and Back to the recipe by real clicks ----------
   await R(base + look('premium', 'light') + reset + '""');
-  const fb = await J('(function(){var t=function(r,o,w){return tapComposeResolve(r,o,{width:w||390}).warns.map(function(x){return x.text})};return{strings:t("balloon",{line:"none"}),hide:t("plaque",{place:"arc",marker:"hide"}),cons:t("constellation",{}),none:t("plaque",{body:"none"}),tablet:t("constellation",{},820)}})()');
-  ok('[fallback] named: "On strings needs a line: using String", "Arc round the marker needs a marker: using Small dot", Constellation on a phone "...: using Single" (none on a tablet), buttons alone "...: using Arc round the marker"',
-    fb.strings.includes('On strings needs a line: using String') && fb.hide.includes('Arc round the marker needs a marker: using Small dot') && fb.cons.includes('Constellation needs a tablet or a turned phone (600 pt wide): using Single') && fb.tablet.length === 0 && fb.none.includes('Buttons alone have no body to sit in: using Arc round the marker'), fb);
+  const fb = await J('(function(){var t=function(r,o,w){var x=tapComposeResolve(r,o,{width:w||390});return{w:x.warns.map(function(y){return y.text}),body:x.plan.body}};return{strings:t("balloon",{line:"none"}),hide:t("plaque",{place:"arc",marker:"hide"}),cons:t("constellation",{}),tablet:t("constellation",{},820)}})()');
+  ok('[yield] named, the dependent yields, never the body: "None (the buttons on strings tie onto the line): using String", "Hide (the arc stands round the marker): using Show", Constellation on a phone "...: using Single" (none on a tablet)',
+    fb.strings.w.includes('None (the buttons on strings tie onto the line): using String') && fb.strings.body === 'balloon' && fb.hide.w.includes('Hide (the arc stands round the marker): using Show') && fb.hide.body === 'plaque' &&
+    fb.cons.w.includes('Constellation (needs a tablet or a turned phone, 600 pt wide): using Single') && fb.cons.body === 'card' && fb.tablet.w.length === 0, fb);
   await R(base + look('premium', 'light') + reset + 'ui.tab="global";ui.level=9;ui.q="";ui.op={"n:2.7":true,"tap:looks":true,"tapc:compose":true};renderEditor();appTapDemo(0);""'); await W(700);
   const u0 = await undoN();
-  await p.locator('#ed [data-sel="@D.app.onTap.compose.place"]').first().selectOption('arc'); await W(400);
-  await p.locator('#ed [data-sel="@D.app.onTap.compose.marker"]').first().selectOption('hide'); await W(500);
-  const ed1 = await J('(function(){var f=ed.querySelector(\'[data-fo="tap:looks"]\'),dots=[].map.call(ed.querySelectorAll(\'[data-fo="tapc:compose"] .row\'),function(r){return r.querySelector(".tcpdot")?r.querySelector("label").textContent.trim():null}).filter(Boolean);if(!ui.tap)appTapDemo(0);' +
-    'return{warn:/Arc round the marker needs a marker: using Small dot/.test(f?f.textContent:""),plan:ui.tap&&ui.tap.plan&&ui.tap.plan.marker,dots:dots,u:undoCan().undo,arc:ph.querySelectorAll(".tapc .tcp-arcb").length}})()');
-  const backOk = await click('#ed [data-set="@D.app.onTap.compose.marker"][data-v="recipe"]');
-  const ed2 = await J('{marker:pv("D.app.onTap.compose.marker"),u:undoCan().undo}');
+  await p.locator('#ed [data-sel="@D.app.onTap.compose.place"]').first().selectOption('arc'); await W(500);
+  const ed1 = await J('(function(){var dots=[].map.call(ed.querySelectorAll(\'[data-fo="tapc:compose"] .row\'),function(r){return r.querySelector(".tcpdot")?r.querySelector("label").textContent.trim():null}).filter(Boolean);if(!ui.tap)appTapDemo(0);' +
+    'return{plan:ui.tap&&ui.tap.plan&&ui.tap.plan.place,dots:dots,u:undoCan().undo,arc:ph.querySelectorAll(".tapc .tcp-arcb").length}})()');
+  const backOk = await click('#ed [data-set="@D.app.onTap.compose.place"][data-v="recipe"]');
+  const ed2 = await J('{place:pv("D.app.onTap.compose.place"),u:undoCan().undo}');
   await p.keyboard.press('Control+z'); await W(300);
-  const ed3 = await J('pv("D.app.onTap.compose.marker")');
-  ok('[fallback] 2.7 › Compose by real picks: Buttons place Arc, Marker Hide: the Editor names "Arc round the marker needs a marker: using Small dot", the phone a Small dot and its arc, a dot on both rows; Back to the recipe clears it; one Undo step each',
-    ed1.warn && ed1.plan === 'dot' && ed1.arc >= 3 && ed1.dots.length === 2 && ed1.u === u0 + 2 && backOk && ed2.marker === 'recipe' && ed2.u === u0 + 3 && ed3 === 'hide', { u0, ed1, backOk, ed2, ed3 });
-  tsec('fallback');
+  const ed3 = await J('pv("D.app.onTap.compose.place")');
+  ok('[yield] 2.7 › Compose by real picks: Buttons place Arc: the phone draws the arc, a dot on its row; Back to the recipe clears it; one Undo step each',
+    ed1.plan === 'arc' && ed1.arc >= 3 && ed1.dots.length === 1 && ed1.u === u0 + 1 && backOk && ed2.place === 'recipe' && ed2.u === u0 + 2 && ed3 === 'arc', { u0, ed1, backOk, ed2, ed3 });
+  tsec('yield');
 
   // ---------- [recipes] round trip; one real pick ----------
   await R(base + look('premium', 'light') + reset + '""');
@@ -128,9 +129,10 @@ const { chromium, labUrl } = require('./pw');
   tsec('idle');
 
   // ---------- [turn] the hinge ----------
-  await R(base + look('premium', 'light') + reset + '""');
+  await R(base + look('premium', 'light') + reset + 'otsCell("D.app.onTap.recipe","plaque");""');
   const tn = await scene('ontap_turn');
   ok('[turn] ontap_turn: ' + tn[1], tn[0] === true, tn);
+  await R(base + look('premium', 'light') + reset + 'otsCell("D.app.onTap.recipe","plaque");""');
   const hw = await J('(function(){var w=function(y){camTurn(y,0,0);tapClose();appTapDemo(y);ui.tap.enter=false;tapPaint();var f=ph.querySelector(".tapc .tap-float");return{w:f?f.getBoundingClientRect().width:0,s:ui.tap.spot&&{wall:ui.tap.spot.wall,hinge:ui.tap.spot.hinge,seen:ui.tap.spot.seen}}};var c=w(45),k=TAP_DECL.hinge_deg;TAP_DECL.hinge_deg=90;var n=w(45);TAP_DECL.hinge_deg=k;camTurn(0,0,0);tapClose();return{c:c,n:n}})()');
   ok('[turn] at 45 deg the plaque on the wall hinges 15 deg toward the phone: seen at 30, wider on the screen than the same panel left flat on the wall',
     hw.c.s && hw.c.s.wall && Math.abs(hw.c.s.hinge - 15) < 0.5 && Math.abs(hw.c.s.seen - 30) < 0.5 && hw.n.s && hw.n.s.hinge === 0 && hw.c.w > hw.n.w * 1.03, hw);

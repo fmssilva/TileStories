@@ -123,8 +123,9 @@
 .tapc .tap-tag--bleed .tap-words{position:relative;margin-top:var(--ts-tap-picture)}
 .tapc .tap-tag--bleed .tap-row{position:relative}
 .tapc .tap-bleed__pic{position:absolute;inset:0;background-color:var(--ts-scrim-tint)}
-/* the scrim: clear to --ts-scrim-start, full (--ts-scrim-alpha) where the words begin, flat under them (4.5:1 at the worst pixel) */
-.tapc .tap-bleed::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,var(--ts-clear) calc(var(--ts-scrim-start) * 1%),color-mix(in srgb,var(--ts-scrim-tint) calc(var(--ts-scrim-alpha) * 100%),transparent) var(--ts-tap-picture),color-mix(in srgb,var(--ts-scrim-tint) calc(var(--ts-scrim-alpha) * 100%),transparent))   /* unity: ramp (TsMaskedImage's scrim ramp) */}
+/* the scrim: clear to --ts-scrim-start, full (--ts-scrim-alpha; a composed float's own, --tcp-scrim-a, from its picture's pixels) where the
+   words begin, flat under them (4.5:1 at the worst pixel) */
+.tapc .tap-bleed::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,var(--ts-clear) calc(var(--ts-scrim-start) * 1%),color-mix(in srgb,var(--ts-scrim-tint) calc(var(--tcp-scrim-a, var(--ts-scrim-alpha)) * 100%),transparent) var(--ts-tap-picture),color-mix(in srgb,var(--ts-scrim-tint) calc(var(--tcp-scrim-a, var(--ts-scrim-alpha)) * 100%),transparent))   /* unity: ramp (TsMaskedImage's scrim ramp) */}
 .tapc .tap-tag--bleed .tap-words{padding-top:var(--ts-space-1)}
 .tapc .tap-tag--bleed .tap-cat{color:var(--ts-on-scrim-2);letter-spacing:var(--ts-eyebrow-tracking)}
 .tapc .tap-tag--bleed .tap-name{color:var(--ts-on-scrim);font-size:var(--ts-size-panel-title);letter-spacing:var(--ts-title-tracking);line-height:1.08}

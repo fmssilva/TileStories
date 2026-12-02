@@ -1,18 +1,25 @@
-# Plan tracker: Lab round L2d -- Editor index made true before F0b (branch unity/m2-services; Lab paths + EditorIndex.json; no git)
+# Plan tracker: Lab round L3b -- On tap, the developer's review (branch unity/m2-services; Lab paths + EditorIndex.json node 2.7 rows; no git)
 
-Brief: `__AI_worker.md` "And now: Lab round L2d" + the Architect's GO (order: 7, 1, 2, 3, 5, 8, 9, 4-without-to-ids; HOLD `to` as ids + tab 9 in the index until "Unity CORE done"). GATE: render_index --check 0, build 0 (46 s). Heavy lock for every index write and test run.
-Answers: Q1 -tabs publish; Q2 ids (held); Q3 scope check skips view/passive/action, P on app, ui/LAB/history editor; Q4 no walk after 2, test10x+10y instead; Q5 20 rows; Q6 every decided editable M2 row, 0.4 LAB rows exempt; Q7 M2a/M2c in legend; Q8 rows + dimmed lines now; Q9 battery saver later; Q10 index `effect` = the one exemption list. PT words: tu.
+Brief: `__AI_worker.md` "And now: Lab round L3b" + the Architect's GO. GATE: build 0 (49 s). Heavy lock (shared with a Unity worker) for every test run and index write.
+Answers: Q1 Body colour part (look's + 5 roles; greyed where roles look alike); Q2 only Sheet docks + search summary card + "no room at all" (named); Q3 wide pan while On tap open + Preview "Aim off the wall" Lab toggle (off by default, labStore); Q4 delete --ts-depth-panel; Q5 + test15l [contrast] (overrun accepted); Q6 kit `open` state + test10v once; Q7 itemList o.words:"inline" + o.nest general, 2.7 first user.
+Extra: impossible = greyed with reason; possible-but-poor stays pickable. Float slide eased (motion preset duration), line re-routes instantly.
 
-- [x] 7 Save slices (core/slices.js) + forgetVisitor + Settings New visitor + build check + scene forget + test15p; index rows on 1.3.3 (lock)
-- [x] 1 Schema: node scope, row kinds/fields, moved ids, retiredNumbers; render_index checks; README; planted faults
-- [x] 2 Moves (lock): 1.3.5->2.7, 2.6->1.3.7, tab 0 order, Stories words, Tokens DEV row, 3.1.1 Languages; Lab tree + sweep; test15n, test10x, test10y
-- [x] 3 Cues -> 1.4, Performance -> 1.5 (lock); Lab 1.4/1.2.5/1.5; test15o [cues]
-- [x] 5 The 22 keys + root -> file table
-- [x] 8 M2 rows' fields (subagent draft, verified)
-- [x] 9 The two one-record shapes
-- [x] 4 Refs, leaks, marks, names, blocks, effect marks (to-as-ids HELD); self-test reads effect; runtest8 -tabs app,global
-- [x] HELD (after "Unity CORE done"): to-as-ids script; step 6 tab 9 + New wall in the index; -tabs publish
-- [x] Docs: _6.1 README, EDITOR_INDEX.md, PROTOTYPE_STRUCTURE, SCREENS_MAP, STATE_MAP, tests/README, headers
+- [x] 1 Body first; needs on dependents; uses; greyed options; Body/Recipe cascade named; selftest skips disabled
+- [x] 2 Turn: persistent spot, clamp into band, eased slide; no slim, dock only Sheet/find/no room
+- [x] 3 Bunch: main string to the balloon's tie, ties on it, compact seeded minis
+- [x] 5 Picture cover fit + Picture piece
+- [x] 6 Marker show by default + selected state
+- [x] 10 Premium = Fan-out redone (bleed soft scrim from pixels, discs fit the plate, pencil, around)
+- [x] 11 Editor 2.7: no Aa bar; inline labels; Media sub-list inside the Media item; index rows (lock)
+- [x] 4 Body colour part; minis role colours
+- [x] 7 Every Line x body draws or greyed
+- [x] 8 Kit `open` state (button, iconButton, chip) + On tap minis
+- [x] 9 Lift part (flat, lifted, layered) + screen-space line; delete --ts-depth-panel
+- [x] 12 Off-wall pan (On tap open + Preview toggle), pointer, Preview hint
+- [x] 13 Idle/entrance re-check
+- [x] Prints lab2/ + design_review/l3b_ok.html (PT-PT)
+- [x] Tests: test15n(+2) incl. MUTATE twins, test15k, test15l, test15j, test11x, test10x, test10y, test10v, runtest8 -tabs global
+- [x] Docs: PROTOTYPE_STRUCTURE, headers, tests/README, 2.7 rows + render_index --check, _6.9 PORT_MAP
 
 ---
 

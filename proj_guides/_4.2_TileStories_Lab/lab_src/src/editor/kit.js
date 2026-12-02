@@ -440,12 +440,18 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
    then Move earlier / later and Remove; + Add takes the first key not used yet. A key no module registers, or more items on than `max`
    (the phone shows the first max): a warning, never a lock. A list that varies by Audience (a declared field: Explore's sections) edits
    the cell of the scope bar's audience. One Undo step an edit; "itemList.changed" tells the list's owner.
-   o: {id (its foldout, "il:<path>" by default), title, sub, help (the Action row's (i)), item (its noun: "button"), exclude (keys), registry} ----- */
+   o: {id (its foldout, "il:<path>" by default), title, sub, help (the Action row's (i)), item (its noun: "button"), exclude (keys), registry,
+   depth (its foldout's, 2 by default), words: "inline" (round L3b, locality: each item edits its own label in place, one field per
+   language, beside its action and icon; no Words pick, no Aa bar on the parent), labels ({action: [[row label, word key]]}: an item's
+   other words, its Saved state), nest ({action, html()}: what is inner to an item drawn inside it, collapsible: Media's sub-buttons in the
+   Media item), extra (HTML at the list's end: the list's own words, the summary card's Close)} ----- */
 function itemListReg(o){return o&&o.registry==="section"?{reg:SECTION[o.scope]||{},field:"section"}:{reg:ACTION,field:"action"}}
 function itemListActs(scope,o){var R=itemListReg({registry:o&&o.registry,scope:scope});return Object.keys(R.reg).filter(function(k){var sc=R.reg[k].scopes;return(R.field==="section"||!sc||sc.indexOf(scope)>=0)&&((o&&o.exclude)||[]).indexOf(k)<0})}
 /* the path an item list edits: its own, or for a list that varies (a declared field) the cell of the scope bar's options */
 function itemListAt(path){var d=scopeDims(path);return d?path+"."+scopeKey(path,scopeBarAt()):path}
-function itemList(path,scope,max,o){o=o||{};var at=itemListAt(path),L=getPath(at)||[],sec=o.registry==="section",R=itemListReg({registry:o.registry,scope:scope}),F=R.field,id=o.id||"il:"+path,item=o.item||"item",
+// One word's label edited in place (the words table D.words.tx, one field per language: editor/kit.js kWords, texts.js writes it)
+function itemLabelRow(label,k,h){if(!k||!D.words.tx[k])return rowRo(label,"(no words: its action names none)",h);return row(label,kWords(D.words.tx[k],function(l){return'data-tx="'+k+'|'+l+'" aria-label="'+esc(label+" ("+langNameEn(l)+")")+'"'}),h)}
+function itemList(path,scope,max,o){o=o||{};var at=itemListAt(path),L=getPath(at)||[],sec=o.registry==="section",R=itemListReg({registry:o.registry,scope:scope}),F=R.field,id=o.id||"il:"+path,item=o.item||"item",dep=o.depth||2,
     acts=itemListActs(scope,o).map(function(k){return[k,R.reg[k].name||k]}),icons=Object.keys(UI_ICONS).map(function(k){return[k,k]}),words=[];
   Object.keys(ACTION).forEach(function(k){var w=ACTION[k].word;if(w&&words.indexOf(w)<0)words.push(w)});L.forEach(function(it){if(it.word&&words.indexOf(it.word)<0)words.push(it.word)});
   var wopts=words.map(function(w){return[w,TXT(w)]}),on=L.filter(function(it){return it.on!==false}).length,over=max&&on>max,free=acts.filter(function(a){return!L.some(function(it){return it[F]===a[0]})}).length;
@@ -460,11 +466,14 @@ function itemList(path,scope,max,o){o=o||{};var at=itemListAt(path),L=getPath(at
             (sec?(sp&&sp.rows?sp.rows():""):
               row("Action",psel(q+".action",acts),o.help||"What it does: one of the app's actions (a new one a feature registers shows here at once). Where it is not offered, it shows nothing.")+
               (sp&&sp.face?rowRo("Icon",sp.face,"This action draws its own face, never a line icon."):row("Icon",psel(q+".icon",icons),"Its icon (the app's line set: App › 1.2.3 › UI icons)."))+
-              row("Words",psel(q+".word",wopts),"Its label and its name for a screen reader (edited in this section's Aa)."))+onRow+
+              (o.words==="inline"?itemLabelRow("Label",it.word||(sp&&sp.word)||"","Its words on the phone and its name for a screen reader, in every language of the wall (the scope bar's language, the other under it).")+
+                ((o.labels&&o.labels[k])||[]).map(function(x){return itemLabelRow(x[0],x[1],"Its words in that state, in every language of the wall.")}).join(""):
+                row("Words",psel(q+".word",wopts),"Its label and its name for a screen reader (edited in this section's Aa).")))+onRow+
+            (o.nest&&o.nest.action===k?o.nest.html():"")+
             row("Place",'<div class="btnrow"><button class="del" type="button" data-itemlist="'+b+'up"'+(i?"":" disabled")+'>Move earlier</button><button class="del" type="button" data-itemlist="'+b+'down"'+(i<L.length-1?"":" disabled")+'>Move later</button>'+
-              (sp&&sp.fixed?"":'<button class="del" type="button" data-itemlist="'+b+'del">Remove</button>')+'</div>',"Its place in the list, or out of it.",true)},3)}).join("")+
+              (sp&&sp.fixed?"":'<button class="del" type="button" data-itemlist="'+b+'del">Remove</button>')+'</div>',"Its place in the list, or out of it.",true)},dep+1)}).join("")+
       (max?rowRo("At most",max+" on","Declared in code: more may be on; the phone shows the first "+max+"."):"")+
-      (sec&&!free?"":'<div class="btnrow"><button class="del" type="button" data-itemlist="'+esc(at)+'||add" data-ilscope="'+esc(scope)+'" data-ilreg="'+(sec?"section":"")+'">+ Add '+(/^[aeiou]/.test(item)?"an ":"a ")+esc(item)+'</button></div>')},2)}
+      (sec&&!free?"":'<div class="btnrow"><button class="del" type="button" data-itemlist="'+esc(at)+'||add" data-ilscope="'+esc(scope)+'" data-ilreg="'+(sec?"section":"")+'">+ Add '+(/^[aeiou]/.test(item)?"an ":"a ")+esc(item)+'</button></div>')+(o.extra||"")},dep)}
 /* its buttons: add (the first key of the list's registry and scope not used yet), move, remove; the foldout of a new item opens */
 document.getElementById("ed").addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-itemlist]");if(!t||t.disabled)return;e.stopPropagation();
   var q=t.dataset.itemlist.split("|"),L=getPath(q[0]),i=+q[1];if(!Array.isArray(L))return;

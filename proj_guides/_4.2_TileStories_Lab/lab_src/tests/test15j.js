@@ -104,7 +104,7 @@ const { chromium, labUrl } = require('./pw');
     w0[0] && fOk && w1.pl === 'phone' && !w1.plane && /^(none|matrix\()/.test(w1.tf) && w1.line && w1.u === w0[1] + 1 && lOk && w2.line === 'none' && !w2.drawn && w2.u === w0[1] + 2 && w3[0] === 'recipe' && w3[1] === 'recipe', { w0, fOk, w1, lOk, w2, w3 });
   // round L1c: the palace in the middle of the view (at the wall's default pan Playful's float, its 56 disc and 1.6 x title, docks at the foot)
   const cells = await J('(function(){var out={};["premium","playful"].forEach(function(st){P.profile.style=st;emit("profileChanged","style");tapClose();camTurn(0,0,0);appTapDemo(0);var l=ph.querySelector(".tapc .tap-line");out[st]=[ui.tap&&ui.tap.plan&&ui.tap.plan.line,l?l.getAttribute("class"):""]});P.profile.style="premium";emit("profileChanged","style");tapClose();return out})()');
-  ok('[world] the Line is each Style\'s recipe\'s (round L2b): Premium\'s Plaque Straight, Playful\'s Balloon bunch String, drawn so', cells.premium[0] === 'straight' && /tcp-line--straight/.test(cells.premium[1]) && cells.playful[0] === 'string' && /tcp-line--string/.test(cells.playful[1]), cells);
+  ok('[world] the Line is each Style\'s recipe\'s (round L3b): Premium\'s Fan-out Pencil, Playful\'s Balloon bunch String, drawn so', cells.premium[0] === 'pencil' && /tcp-line--pencil/.test(cells.premium[1]) && cells.playful[0] === 'string' && /tcp-line--string/.test(cells.playful[1]), cells);
   tsec('world');
 
   // ---------- [shape] ----------
@@ -118,7 +118,7 @@ const { chromium, labUrl } = require('./pw');
   // ---------- [enter] ----------
   const en = await J('(function(){var out={},grab=function(){var f=ph.querySelector(".tapc .tap-float .tcp-in"),bs=[].slice.call(ph.querySelectorAll(".tapc .tap-float .tap-b")),ink=ph.querySelector(".tapc .tap-line__ink");' +
     'return{enter:!!ph.querySelector(".tapc.tapc--enter"),fl:f?getComputedStyle(f).animationName:"",d:bs.map(function(b){return parseFloat(getComputedStyle(b).animationDelay)}),ink:ink?getComputedStyle(ink).animationName:""}};' +
-    '[["full",""],["calm","calm"],["reduced","reduced"]].forEach(function(m){twMotion(m[1]);tapClose();renderPhone(false);appTapDemo(0);out[m[0]]=grab()});twMotion("");tapClose();appTapDemo(0);ui.camX+=0.02;camPaint();out.moved=grab();tapClose();ui.camX=0.5;camPaint();return out})()');
+    'otsCell("D.app.onTap.recipe","plaque");[["full",""],["calm","calm"],["reduced","reduced"]].forEach(function(m){twMotion(m[1]);tapClose();renderPhone(false);appTapDemo(0);out[m[0]]=grab()});twMotion("");tapClose();appTapDemo(0);ui.camX+=0.02;camPaint();out.moved=grab();tapClose();ui.camX=0.5;camPaint();otsReset();return out})()');
   const grows = a => a.length >= 3 && a.every((x, i) => i === 0 || x > a[i - 1]);
   ok('[enter] the tag grows from its marker (the Grow preset), its buttons pop one after another, the line draws; Calm: the line still; Reduce Motion: a fade; a camera move after never plays it again',
     en.full.enter && en.full.fl === 'tsGrow' && grows(en.full.d) && en.full.ink === 'tapDraw' && en.calm.fl === 'tsGrow' && en.calm.ink === 'none' && en.reduced.fl === 'tapFade' && en.moved.enter === false && en.moved.fl === 'none', en);

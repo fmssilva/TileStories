@@ -11,6 +11,8 @@
 /* selected: always bold; Tint = the accent's wash and a ring, Fill = the accent */
 .ts-chip--on{font-weight:700;background:var(--ts-result-fill);box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent)}
 .ts-chip--selected-fill.ts-chip--on{background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:none}
+/* open (round L3b): its group shown or the current choice: bold and the accent's ring, as selected (a suggestion too) */
+.ts-chip--open{font-weight:700;box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent)}
 /* a suggestion acts on a tap: the card's surface and the accent's words, no selected state */
 .ts-chip--suggestion{background:var(--ts-surface);color:var(--ts-accent-text)}
 .ts-chip--suggestion:active{scale:.97}

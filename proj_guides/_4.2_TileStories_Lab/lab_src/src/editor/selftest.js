@@ -31,7 +31,7 @@ function selfTestTabs(){var m=location.hash.match(/^#selftest=(.+)$/);return m?d
 var ST_TABS=ED_TABS.map(function(t){return t.id}),stWalk=null;
 /* a tab the self-test walks this run (every tab when none was named) */
 function stWalks(tab){return!stWalk||stWalk.indexOf(tab)>=0}
-/* the walk, tab by tab: each tab drawn at level 9 once, its controls listed (every button, every select's options, each slider's ends),
+/* the walk, tab by tab: each tab drawn at level 9 once, its controls listed (every button, every select's options but a greyed one, each slider's ends),
    then each control worked from the tab's own starting state and the phone's signature compared (stControl). It runs in slices, like the
    texts' walk (editor/selftest-texts.js): ST_SLICE controls a task, then a MessageChannel message, so what each control leaves behind (the
    joiners' parsed documents, the signatures' strings) is freed between tasks; in one long task it was never freed, and a walk swelled one
@@ -39,7 +39,7 @@ function stWalks(tab){return!stWalk||stWalk.indexOf(tab)>=0}
 var ST_SLICE=10;
 function stTabStart(tab){ui.tab=tab;renderEditor();var base=stateJson();noDraw=true;
   var ctrls=[];ed.querySelectorAll("[data-set]").forEach(function(b){ctrls.push({el:b,kind:"set",key:b.dataset.set,v:b.dataset.v})});
-  ed.querySelectorAll("select[data-sel]").forEach(function(x){Array.prototype.forEach.call(x.options,function(o){ctrls.push({el:x,kind:"sel",key:x.dataset.sel,v:o.value})})});
+  ed.querySelectorAll("select[data-sel]").forEach(function(x){Array.prototype.forEach.call(x.options,function(o){if(!o.disabled)ctrls.push({el:x,kind:"sel",key:x.dataset.sel,v:o.value})})});
   ed.querySelectorAll('input[type=range][data-num]').forEach(function(r){ctrls.push({el:r,kind:"num",key:r.dataset.num,v:r.min});ctrls.push({el:r,kind:"num",key:r.dataset.num,v:r.max})});
   var dom=ed.getElementsByTagName("*").length;stHideEd(true);return{tab:tab,base:base,ctrls:ctrls,t0:performance.now(),dom:dom}}
 /* while a tab's controls (or texts) are worked, the Editor is out of the page's layout (display none): its thousands of rows at level 9

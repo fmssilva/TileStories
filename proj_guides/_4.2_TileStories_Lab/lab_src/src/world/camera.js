@@ -40,5 +40,13 @@ ph.addEventListener("pointerdown",function(e){if(!e.altKey||ui.view!=="main"||ui
 ph.addEventListener("pointermove",function(e){if(!camOrbit)return;camTurn(camOrbit.yaw+(e.clientX-camOrbit.x)*0.3,camOrbit.pitch-(e.clientY-camOrbit.y)*0.3,ui.camRoll);e.stopPropagation()},true);
 ["pointerup","pointercancel"].forEach(function(t){ph.addEventListener(t,function(){camOrbit=null},true)});
 ph.addEventListener("wheel",function(e){if(!e.shiftKey||ui.view!=="main"||ui.stop!=="closed")return;e.preventDefault();e.stopImmediatePropagation();camTurn(ui.camYaw,ui.camPitch,ui.camRoll+(e.deltaY||e.deltaX)*0.04)},{capture:true,passive:false});
-on("ptool.html",function(h){return h+'<button type="button" data-pt="side" aria-pressed="'+(!camFlat())+'" title="'+TXH("pbar_tip_side")+'">'+TXH(camFlat()?"pbar_front":"pbar_side")+'</button>'});
+on("ptool.html",function(h){return h+'<button type="button" data-pt="side" aria-pressed="'+(!camFlat())+'" title="'+TXH("pbar_tip_side")+'">'+TXH(camFlat()?"pbar_front":"pbar_side")+'</button>'+
+  '<button type="button" data-pt="offwall" aria-pressed="'+!!LAB.offWall+'" title="'+TXH("pbar_tip_offwall")+'">'+TXH("pbar_offwall")+'</button><span class="pv-note pv-camhint">'+TXH("pbar_camhint")+'</span>'});
+/* round L3b, Lab only: Aim off the wall (the Preview strip, off by default, remembered on this computer: services/slices.js LAB_STORES'
+   tilestories.lab.): a drag may move the view past the picture's edges anywhere in the Lab, so the edge cases can be tried (On tap open
+   always may: world/on-tap.js). Unity: none (the phone simply points away) */
+var CAM_OFFWALL_KEY="tilestories.lab.offwall",CAM_OFFWALL_PAN=[-0.6,1.6];LAB.offWall=labStore(CAM_OFFWALL_KEY)==="on";
+on("cam.panRange",function(){if(LAB.offWall)return CAM_OFFWALL_PAN});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-pt="offwall"]');if(!b)return;e.stopPropagation();e.preventDefault();LAB.offWall=!LAB.offWall;labStore(CAM_OFFWALL_KEY,LAB.offWall?"on":null);
+  if(!LAB.offWall){ui.camX=camPanClamp(ui.camX);ui.camY=camPanClamp(ui.camY);camPaint()}renderAll(false)},true);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-pt="side"]');if(!b)return;e.stopPropagation();e.preventDefault();if(camFlat())camTurn(35,0,0);else camTurn(0,0,0);renderPhone(false)},true);

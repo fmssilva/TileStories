@@ -228,31 +228,53 @@ edPart("pl:onwall",function(){var p=placeEdited();if(!p)return note("This point 
 
 /* ----- Marker Config › 2.7 On tap: the Recipe first (round L2c, addendum 2: one model; W's looks merged into the composer), Compose,
    the line, the buttons ----- */
-/* its words' owner by name (Languages & Terms, the scope bar's empty list): Screens › On tap; its 14 words' Aa bar is the foldout's own
-   (2026-12-01: a word sits on its element; a ⚠ empty row of the scope bar's list opens it here, editor/texts.js goOwner) */
+/* its words' owner by name (Languages & Terms, the scope bar's empty list): Marker Config › On tap; each word sits in its element (round
+   L3b, locality): a button's and a sub-button's label in its item, Saved in Save's, the summary card's Close in From the search, Coming
+   soon under Compose › Body; no Aa bar on the parent (a ⚠ empty row of the scope bar's list opens this foldout, editor/texts.js goOwner) */
 COMP["tap:looks"]=["Marker Config","On tap"];
 edPart("tap:looks",function(){return fo("tap:looks",'On tap <span class="sub">· what a tap on a place opens: its recipe, its parts, its buttons</span>',null,function(){
   return tapComposeRows()+edRefRow("Its categories: the tag's symbol and name",null,"2.1","cat:table")+
     '<div class="sub2 gth">In the world <span class="sub">· where the panel and its buttons stand, and what ties them to the place</span></div>'+
     row("Line, at most",pslider("D.app.onTap.line_cm",20,150,5),"How far from its place the tag may stand, in cm on the real wall (60 by default). It takes the side with the most free wall, clear of the place's own shapes and model, the other places' markers, the search and the bar. No free spot that near: the tag docks as a card at the foot of the screen.",true)+
-    itemList("D.app.onTap.buttons","place",TAP_ROW_MAX,{id:"tapl:buttons",title:"Buttons",item:"button",help:WR_TAP_ACT,sub:"the row a tap on a place shows, left to right: each button's action, icon and words; at most "+TAP_ROW_MAX+" shown, never wrapping"})+
-    itemList("D.app.onTap.media","place",0,{id:"tapl:media",title:"Media",item:"medium",help:WR_TAP_ACT,exclude:["media"],sub:"what the row's media slot offers (action Media): a place with one of them shows its own button, with several Media opens this small chooser"})+
-    itemList("D.app.onTap.found","place",TAP_ROW_MAX,{id:"tapl:found",title:"From the search",item:"button",help:WR_TAP_ACT,sub:"the summary card's row when a place picked in the search is off the screen"})+
-    ownbar("tap:looks")+ownPanels("tap:looks")},2)});
-/* round L2b: the composer (world/on-tap-compose.js) in place: the Recipe (one pick sets every part), its warnings named, then Compose,
-   one row per part (its options, "From the recipe" first; an overridden part shows a dot and Back to the recipe), and the code
-   declarations as passive rows. Every value a design cell: the scope bar's Style x Mode decides where an edit lands */
-function tapComposeRows(){var at=scopeBarAt(),rc=pv("D.app.onTap.recipe",at),R=tapRecipe(rc)||TAP_RECIPES[0],over={};
-  TAP_PART_ORDER.forEach(function(k){var v=pv("D.app.onTap.compose."+k,at);if(v&&v!=="recipe")over[k]=v});
-  var res=tapComposeResolve(rc,over,{width:ph.offsetWidth}),n=Object.keys(over).length;
-  return row("Recipe",psel("D.app.onTap.recipe",TAP_RECIPES.map(function(r){return[r.key,r.name]})),"One pick sets every part of the panel a tap opens (Compose, below, overrides a part). Premium's default is Plaque (a shadow-box plaque, a straight line), Playful's the Balloon bunch (the buttons on strings, a string to the marker). W's looks are recipes here too: Minimal, Sheet with tiles, Card only; Radial is Panel + ring, Floating panels is Fan-out. A level or a place may pick its own (Marker Config › 2.2, Places). A design cell: the scope bar's Style and Mode decide where it lands.")+
+    itemList("D.app.onTap.buttons","place",TAP_ROW_MAX,{id:"tapl:buttons",title:"Buttons",item:"button",help:WR_TAP_ACT,words:"inline",labels:{save:[["Label when saved","tap_saved"]]},
+      nest:{action:"media",html:function(){return itemList("D.app.onTap.media","place",0,{id:"tapl:media",title:"Its sub-buttons",item:"medium",help:WR_TAP_ACT,exclude:["media"],words:"inline",depth:4,sub:"what Media offers: a place with one of them shows that medium's own button, with several Media opens them (Compose › Sub-buttons open)"})}},
+      sub:"the row a tap on a place shows, left to right: each button's action, icon and label; at most "+TAP_ROW_MAX+" shown, never wrapping; Media holds its sub-buttons"})+
+    itemList("D.app.onTap.found","place",TAP_ROW_MAX,{id:"tapl:found",title:"From the search",item:"button",help:WR_TAP_ACT,words:"inline",extra:itemLabelRow("Close (✕)","tap_close","The summary card's ✕ (its name for a screen reader), in every language of the wall."),sub:"the summary card's row when a place picked in the search is off the screen"})},2)});
+/* round L2b: the composer (world/on-tap-compose.js) in place: the Recipe (one pick sets every part), then Compose, Body first, one row
+   per part (its options, "From the recipe" first; an overridden part shows a dot and Back to the recipe), and the code declarations as
+   passive rows. Round L3b: an option that cannot work with the parts above it is greyed with its reason and cannot be picked; a part the
+   body does not draw is a read-only line; a Body or Recipe pick puts back the overrides that no longer work, in the same Undo step, and
+   names them (TAP_CASCADE_NOTE). Every value a design cell: the scope bar's Style x Mode decides where an edit lands */
+var TAP_CASCADE_NOTE=null;
+function tapOverAt(at){var over={};TAP_PART_ORDER.forEach(function(k){var v=pv("D.app.onTap.compose."+k,at);if(v&&v!=="recipe")over[k]=v});return over}
+function tapComposeRows(){var at=scopeBarAt(),rc=pv("D.app.onTap.recipe",at),R=tapRecipe(rc)||TAP_RECIPES[0],over=tapOverAt(at);
+  var env=tapEnv(),res=tapComposeResolve(rc,over,env),n=Object.keys(over).length,body=tapDef("body",res.plan.body);
+  return row("Recipe",psel("D.app.onTap.recipe",TAP_RECIPES.map(function(r){return[r.key,r.name]})),"One pick sets every part of the panel a tap opens (Compose, below, overrides a part). Premium's default is Fan-out (three floating plates, the picture bleeding under the words), Playful's the Balloon bunch (the buttons as small balloons tied onto the string to the marker). Plaque, W's Minimal, Sheet with tiles and Card only are recipes too; Radial is Panel + ring. A level or a place may pick its own (Marker Config › 2.2, Places). A design cell: the scope bar's Style and Mode decide where it lands.")+
+    (TAP_CASCADE_NOTE?note(esc(TAP_CASCADE_NOTE)):"")+
     (res.warns.length?note("On this phone ("+ph.offsetWidth+" pt wide): "+res.warns.map(function(w){return esc(w.text)}).join(" · "),"warn"):"")+
     fo("tapc:compose",'Compose <span class="sub">· '+esc(R.name)+(n?": "+n+" part"+(n>1?"s":"")+" overridden":": every part from the recipe")+'</span>',null,function(){
-      return TAP_PART_ORDER.map(function(k){var P=TAP_PARTS[k],path="D.app.onTap.compose."+k,v=pvBar(path),own=v&&v!=="recipe";
-        return row(P.name,psel(path,[["recipe","From the recipe: "+tapDef(k,R.parts[k]).name]].concat(P.opts.map(function(o){return[o.key,o.name]})))+(own?segOf([{attrs:'data-set="@'+path+'" data-v="recipe"',label:"Back to the recipe"}],"sm"):""),
-          P.help+" Each option's Unity path: "+P.opts.map(function(o){return o.name+": "+o.unity}).join("; ")+".",false,own?'<span class="tcpdot" title="Overridden: not the recipe\'s"></span>':"")}).join("")+
+      return TAP_PART_ORDER.map(function(k){var P=TAP_PARTS[k],path="D.app.onTap.compose."+k,v=pvBar(path),own=v&&v!=="recipe",mark=own?'<span class="tcpdot" title="Overridden: not the recipe\'s"></span>':"";
+        if(res.unused.indexOf(k)>=0&&k!=="body"){var why=body&&body.unused&&!tapUses(res.plan,k)?body.name+": "+body.unused:"no option works with the parts above";
+          return rowRo(P.name,"Not used ("+why+")",P.help+" "+(body&&!tapUses(res.plan,k)?"The body "+body.name+" does not draw this part.":"Every option needs a part above that is not picked.")+" Each option's Unity path: "+P.opts.map(function(o){return o.name+": "+o.unity}).join("; ")+".")}
+        /* one option alone can be picked here (the rest greyed) and none is overridden: a read-only line naming it and why */
+        var live=k==="body"?P.opts:P.opts.filter(function(o){return!tapOptionWhy(k,o.key,res.plan,env)});
+        if(live.length===1&&!own){var why1=P.opts.filter(function(o){return o!==live[0]}).map(function(o){return tapOptionWhy(k,o.key,res.plan,env)})[0]||"";
+          return rowRo(P.name,live[0].name+" (the only one here: the others "+why1.replace(/^needs /,"need ")+")",P.help+" Each option's Unity path: "+P.opts.map(function(o){return o.name+": "+o.unity}).join("; ")+".")}
+        var rk=R.parts[k],rWhy=k==="body"?"":tapOptionWhy(k,rk,res.plan,env),
+          opts=[["recipe","From the recipe: "+tapDef(k,rk).name+(rWhy?" · "+rWhy:""),!!rWhy&&!own]].concat(P.opts.map(function(o){var w=k==="body"?"":tapOptionWhy(k,o.key,res.plan,env);return[o.key,o.name+(w?" · "+w:""),!!w]}));
+        return row(P.name,psel(path,opts)+(own?segOf([{attrs:'data-set="@'+path+'" data-v="recipe"',label:"Back to the recipe"}],"sm"):""),
+          P.help+(k==="body"?" Picking another body may put back the parts that cannot go with it; the Editor names them.":" An option that cannot go with the parts above shows why and cannot be picked.")+" Each option's Unity path: "+P.opts.map(function(o){return o.name+": "+o.unity}).join("; ")+".",false,mark)+
+          (k==="body"?itemLabelRow("Coming soon badge","tap_soon","On a place whose story is not written yet: the badge on the body, in every language of the wall.")+itemLabelRow("Coming soon line","tap_soon_line","The line under a Coming soon place's name, in every language of the wall."):"")}).join("")+
         rowRo("Hinge",TAP_DECL.hinge_deg+"° (a code declaration)","Facing Wall: past this angle the panel hinges on its near edge toward the phone, so it is never seen at more than it (R3 §2.2). Declared in code (world/on-tap-compose.js TAP_DECL; Unity OnTapFacingRule), not an option.")+
-        rowRo("Line widths",TAP_DECL.line_pt.straight+" pt core + "+TAP_DECL.halo_pt+" pt halo · ring "+TAP_DECL.ring_pt+" pt · joint "+TAP_DECL.joint_pt+" pt","The line's core and halo (one of the two tones always holds on the wall), the anchor ring at the marker, the dot where it meets the panel (R3 §2.1). Declared in code (TAP_DECL; Unity OnTapLine), not an option.")},3)}
+        rowRo("Line widths",TAP_DECL.line_pt.straight+" pt core + "+TAP_DECL.halo_pt+" pt halo · ring "+TAP_DECL.ring_pt+" pt · joint "+TAP_DECL.joint_pt+" pt","The line's core and halo (one of the two tones always holds on the wall), the anchor ring at the marker, the dot where it meets the panel (R3 §2.1). Declared in code (TAP_DECL; Unity OnTapLine), not an option.")+
+        rowRo("Bunch",TAP_DECL.bunch.gap_pt+" pt off the body · sizes "+TAP_DECL.bunch.sizes.join(" / ")+" of a small balloon · ties "+Math.min.apply(null,TAP_DECL.bunch.tie_pt)+"-"+Math.max.apply(null,TAP_DECL.bunch.tie_pt)+" pt along the string","On strings: the small balloons close round the body (this gap), each its own seeded size (stable), each tied onto the one main string this far from the body; the main string keeps its shape. Declared in code (TAP_DECL.bunch; Unity OnTapBunchRule), not an option.")+
+        rowRo("Lift",TAP_DECL.lift_cm+" cm (at most "+TAP_DECL.lift_max_cm+") · layered: picture "+TAP_DECL.layer_k.pic+", words "+TAP_DECL.layer_k.words+", buttons "+TAP_DECL.layer_k.btns,"Lift › Lifted stands the panel this far off the wall; Layered puts each piece at its share of it. Lowered when it would leave the screen. Declared in code (TAP_DECL; Unity OnTapDecl), not an option.")},3)}
+/* a Body or Recipe pick: its cell, then the overrides of the same cell that no longer work put back (the same Undo step: the select's
+   change opens one), each named in the note under the Recipe; any other part's pick writes only its own cell */
+on("setOpt.answer",function(key,v){var m=/^@D\.app\.onTap\.(recipe|compose\.body)$/.exec(key);if(!m)return;var at=scopeBarAt(),path=key.slice(1);scopeSet(path,v,{at:at});
+  var res=tapCascade(pv("D.app.onTap.recipe",at),tapOverAt(at),{roles:tapEnv().roles});res.changes.forEach(function(c){scopeSet("D.app.onTap.compose."+c.part,res.over[c.part]||"recipe",{at:at})});
+  TAP_CASCADE_NOTE=res.changes.length?(m[1]==="recipe"?"Recipe ":"Body ")+(m[1]==="recipe"?(tapRecipe(v)||{}).name:(tapDef("body",v)||{name:"from the recipe"}).name)+": "+res.changes.map(function(c){return TAP_PARTS[c.part].name+" became "+tapDef(c.part,c.to).name+" (was "+tapDef(c.part,c.from).name+")"}).join(", "):null;
+  emit("configChanged");if(ui.tap)tapPaint();renderAll(true);show("main");return true});
 /* On tap's button lists (D.app.onTap.buttons, .media, .found): the kit's item list (editor/kit.js itemList) over the action registry,
    scope place; an edit redraws the open tag */
 var WR_TAP_ACT="What the button does: one of the app's actions (the card, the guide on this place, Save, the media slot, Take me there, a medium; a new one a feature registers shows here). A place that does not offer it shows no button there.";

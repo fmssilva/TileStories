@@ -32,7 +32,7 @@ var SESSION_STATE=[{key:"P.suggest",module:"world/suggest-moments.js",why:"the v
 var LAB_STORES=[
   {key:"lab.agentKeys",why:"this computer's provider keys for Ask (the Lab's engine panel); never the visitor's"},
   {key:"tsVoiceRatings",why:"the voice bench's ratings (Guide › Test), the developer's own"},
-  {key:"tilestories.lab.",why:"the Lab column's width and the preview bar's fold (phone/lab-column.js labStore, phone/preview-bar.js)"}];
+  {key:"tilestories.lab.",why:"the Lab column's width, the preview bar's fold (phone/lab-column.js labStore, phone/preview-bar.js) and Aim off the wall (world/camera.js)"}];
 /* one browser store's keys dropped by prefix, and its in-memory twin (G.svMem: the storage blocked) by the test given */
 function sliceDropStore(prefix,memTest){Object.keys(G.svMem||{}).forEach(function(k){if(memTest(k))delete G.svMem[k]});var s=typeof svStore==="function"?svStore():null;if(!s)return;
   try{var ks=[];for(var i=0;i<s.length;i++){var k=s.key(i);if(k&&k.indexOf(prefix)===0)ks.push(k)}ks.forEach(function(k){s.removeItem(k)})}catch(e){}}

@@ -90,10 +90,11 @@ function worldPlace(e,p,now,fp,tp,told){var tm=firstAnswer("world.placeTime",p,n
   /* round L2b: while On tap is open on a place with a model or a region, its marker as the plan says (world/on-tap-compose.js: Show, Small
      dot inside the line's ring, Hide: only the ring) */
   var mm=firstAnswer("world.placeMarker",p);if(mm==="hide")return;
-  if(mm==="dot"){x.save();x.beginPath();x.arc(p.pos.x,p.pos.y,(TAP_DECL.ring_pt/2-5)/e.sc,0,Math.PI*2);x.fillStyle=themeVar("--ts-ontap-halo");x.fill();x.lineWidth=2/e.sc;x.strokeStyle=themeVar("--ts-ontap-line");x.stroke();x.restore();return}
+  /* the Small dot, selected: filled in the line's ink inside its halo */
+  if(mm==="dot"){x.save();x.beginPath();x.arc(p.pos.x,p.pos.y,(TAP_DECL.ring_pt/2-5)/e.sc,0,Math.PI*2);x.fillStyle=themeVar("--ts-ontap-line");x.fill();x.lineWidth=2/e.sc;x.strokeStyle=themeVar("--ts-ontap-halo");x.stroke();x.restore();return}
   var pt=placeLook(p,"point"),small=pres==="both";
   if(!showRegion||pres==="both"){var a=Math.max(0,Math.min(1,(now-start)/0.4));if(pt.fx.form==="still")a=1;else if(a<1)WORLD.busy=true;
-    drawWallPoint(x,p.pos.x,p.pos.y,(firstAnswer("world.placeRank",p)||1)/e.sc*(small?0.75:1)*(prep?DEPTH_PREP.size:1)*(tm?tm.grow:1),p,pt,{a:a,f:showRegion?0:f,t:now,alpha:dim,gone:!!(tm&&tm.gone),ring:tm?tm.ring:true})}
+    drawWallPoint(x,p.pos.x,p.pos.y,(firstAnswer("world.placeRank",p)||1)/e.sc*(small?0.75:1)*(prep?DEPTH_PREP.size:1)*(tm?tm.grow:1),p,pt,{a:a,f:showRegion?0:f,t:now,alpha:dim,gone:!!(tm&&tm.gone),ring:tm?tm.ring:true,sel:!!firstAnswer("world.placeSelected",p)})}
   var o=pt.o,kk=1/e.sc,lv=placeLevel(p),la=Math.max(0,Math.min(1,(now-start)/0.4))*dim;if(pt.fx.form==="still")la=dim;
   // a prepared place (call 153 d) keeps its quieter marker and no name: the Depth's own places lead
   if(prep||!prefOf("labels")||lv&&lv.layers.label===false||o.label==="off"||o.label==="focus"&&!f)return;
@@ -193,7 +194,11 @@ function drawWallFill(e,p,F,g,A,idle,t,I,per){var x=e.ctx,px=e.pl.pxcm,pl=e.pl,m
 function worldColours(){var m=themeMode();return{mode:m,glass:themeVar("--ts-app-glass"),surface:themeVar("--ts-surface"),ink:themeVar("--ts-ink"),accent:themeVar("--ts-accent"),label:themeVar("--ts-app-glass"),labelInk:themeVar("--ts-ink"),
   plate:themeVar("--ts-wall-label"),plateInk:themeVar("--ts-wall-label-ink"),outline:themeVar("--ts-outline"),shadow:themeVar("--ts-label-shadow"),wobble:parseFloat(themeVar("--ts-wobble"))||0,tab:parseFloat(themeVar("--ts-tab-rise"))||0,
   drawn:ph.classList.contains("ts-style-playful"),motif:(/(?:^|\s)ts-motif-(\w+)/.exec(ph.className)||[])[1]||"soft",lift:parseFloat(themeVar("--ts-depth-label"))||0}}
-function drawWallPoint(c,x,y,k,p,r,st){var P=r.o,C=worldColours(),cat=c32(wallCat(p).color,1),a=st.a==null?1:st.a,f=st.f||0,t=st.t||0,still=r.fx.form==="still";
+/* round L3b: the marker's selected state (its On tap open): painted (the disc in its category's colour, its symbol light), a ring in the
+   line's ink over its halo round it (the same two tones the line ties to it), both styles, every recipe. Unity: MarkerView's selected
+   state (its material's fill and ring, the line's tokens) */
+function markerSelectedLook(P){return Object.assign({},P,{shape:P.shape==="none"?"dot":P.shape,fill:"category",cat:P.cat==="icon"?"fill":P.cat,icon:P.icon==="none"?"symbol":P.icon})}
+function drawWallPoint(c,x,y,k,p,r,st){var P=st.sel?markerSelectedLook(r.o):r.o,C=worldColours(),cat=c32(wallCat(p).color,1),a=st.a==null?1:st.a,f=st.f||0,t=st.t||0,still=r.fx.form==="still";
   var fxl=P.effect!=="none"?effectResolve({look:"mk_"+P.effect}):null,fx=fxl&&fxl.fx.form!=="still"&&!still?fxl.o:null,FX=WALL_ART.fx,ease=function(v){v=Math.max(0,Math.min(1,v));return 1-Math.pow(1-v,3)};
   if(fx)WORLD.busy=true;
   var grow=P.intro==="pop"&&!still?0.6+0.4*ease(a):1,R=P.size_pt/2*k*grow*(1+0.14*f),es=fx?P.effect_strength*(fx.strength||1)/(fxl.o.strength||1):0;
@@ -220,6 +225,8 @@ function drawWallPoint(c,x,y,k,p,r,st){var P=r.o,C=worldColours(),cat=c32(wallCa
       if(P.shape==="dot"){c.beginPath();c.arc(0,0,R+P.rim_pt*k/2+0.5*k,0,7);c.lineWidth=k;c.strokeStyle=c32(WALL_ART.under,0.6);c.stroke()}}}
   if(P.icon==="line"||P.icon==="symbol"){var s=2*R*P.icon_ratio/24,base=P.fill==="tin"?c32(WALL_ART.cobalt,1):P.fill==="glass"||P.fill==="surface"?C.ink:c32(WALL_ART.white,1);
     c.save();c.translate(-12*s,-12*s);c.scale(s,s);c.lineWidth=P.icon_stroke*(24/(2*R*P.icon_ratio))*k*1.1;c.lineCap="round";c.lineJoin="round";c.strokeStyle=P.cat==="icon"?(C.mode==="light"?c32(wallCat(p).color.map(function(v){return v*0.65}),1):cat):base;c.stroke(uiIconPath(wallCat(p).symbol));c.restore()}
+  if(st.sel){var rs=R+(P.rim_pt>0?P.rim_pt*k:0)+TAP_DECL.halo_pt*1.5*k,ringS=function(){c.beginPath();if(P.shape==="tile")c.roundRect(-rs,-rs,2*rs,2*rs,rs*0.34);else c.arc(0,0,rs,0,7)};
+    ringS();c.lineWidth=(2.5+2*TAP_DECL.halo_pt)*k;c.strokeStyle=themeVar("--ts-ontap-halo");c.stroke();ringS();c.lineWidth=2.5*k;c.strokeStyle=themeVar("--ts-ontap-line");c.stroke()}
   if(P.cat==="dot"&&P.shape!=="none"){c.beginPath();c.arc(R*0.68,-R*0.68,R*0.24,0,7);c.fillStyle=cat;c.fill();c.lineWidth=1.2*k;c.strokeStyle=c32(WALL_ART.white,1);c.stroke()}
   /* the status ring: the step's line style (its outline level's dash rhythm, D.wall.conditions) in the wall ink over a dark under-stroke
      (it reads on white and on cobalt) */

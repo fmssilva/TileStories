@@ -275,6 +275,22 @@ A grep of `Assets/` (Wall, Find, Card and the rest) found none of the kit's type
 | `tcpClass`, `tcpBtn`, `tcpWords`, `tcpPic`, `tcpSub`, `tcpStrings`, `tcpRow`, `tcpBody`, `tcpFloatHtml`, `tcpFit`, `tcpJoint`, `tcpPathD`, `tcpLineSvg` (its SVG), `tcpIdleApply`, the pointer listeners | **not ported**: OnTapView (World Space UI Toolkit), OnTapLine (LineRenderer: halo, core, the x-ray pass), the balloon sprite |
 | `tapModelBox`, `tapHasRegion` | **not ported**: the host (the model's wall box, the place's presence) |
 
+### 12.0 · To port from Lab round L3b (the developer's review, 2026-12-02): the kit's `OnTapComposeRule` is behind the Lab here
+
+| Lab now | What changes in the kit |
+|---|---|
+| `TAP_PART_ORDER` body, layers, tint, picture, place, look, line, route, marker, sub, lift, facing, entrance, idle (14) | `Order`: Body first; new parts `Tint` (Body colour) and `Lift`; `Parts` 14 registries (Picture gains `piece`) |
+| needs on the dependent option; Body has none; a body's `uses` (none: place, look, marker, sub; sheet, cardonly: none); `{any}`, `{env, min}` (yields), `{env, eq}` (greys) | `TapPartDef.Needs` moves off Body onto Layers / Picture / Sub / Lift; `TapPartDef.Uses` on the Body defs; `TapNeed.Any`, `TapNeed.EnvEq`; `TapEnv` gains `Roles` (the look tells the roles apart) |
+| no `fallback` chain: `tapComposeResolve` keeps a pick that works; data from outside a pick (width, a place's marker) yields to the recipe's (else the first that works), named `"<option> (<why>): using <got>"`; a part the body does not draw, or whose every option fails, is `unused` | `Resolve`: drop `Fallback`; `TapPlan.Unused`; the warning text as the Lab's; `EveryCombination_*` becomes "every pickable combination", and a new test: no pick ever changes Body |
+| `tapOptionWhy(part, key, plan, env)` (the width ignored) | `OptionWhy` → the Editor's greyed popup entries (`GenericMenu.AddDisabledItem` with the reason) |
+| `tapCascade(recipe, over, env)` → `{over, changes}` | `Cascade`: only a Body or Recipe pick moves other cells, in the same Undo group, the changes named in the drawer's note |
+| `TAP_DECL.bunch` (gap 6 pt, seeded sizes, tie points 16-34 pt, the free arcs), `tcpBunchFit`, `tcpTiesDraw`, `tcpJoint` (a balloon's tie) | new `OnTapBunchRule` (pure: slot angles, sizes, positions round the body's ellipse or box, tie points on the main string's points); the knot and `TCP_STRINGS` gone |
+| `TAP_DECL.lift_cm` 10, `lift_max_cm` 12, `layer_k` (picture 0.35, words 0.65, buttons 1), `tapDepth` | `OnTapDecl` gains them; OnTapView: a World Space UIDocument per piece at its z; OnTapLine's end at the joint's z; `--ts-depth-panel` deleted from the Lab's theme (Unity's theme asset keeps it until the parity pass) |
+| `tapSpotKeep`, `tapClampFlat` (the kept offset, the clamp into the band, the eased slide; dock only Sheet, the search's card, no room at all) | `OnTapSpotRule`: `Keep(offset, pose)`, `Clamp(box, band, project, unproject)`; the slide a UiMotion tween (the slow duration) |
+| `tapPictureCrop` (cover, centred on the place, at least `TAP_PIC_UNITS_PX` wall units a px), `TAP_DECL.scrim` (the least alpha for 4.5:1 at the picture's worst pixel, target 4.8) | `OnTapPictureRule.Crop` (TsMaskedImage's uv rect); `OnTapScrimRule` baked per picture at import |
+| `markerSelectedLook` (world/world.js), `world.placeSelected` | MarkerView's selected state (fill the category colour, the line's two-tone ring) |
+| the kit's `open` state (button, iconButton, chip) | ButtonView / IconButtonView / ChipView `:checked` class (the M2 kit) |
+
 ### 12.1 · Effects adapt to the phone (the developer's decision, 2026-12-01; no Lab source) → `Rules/WallLife/DeviceTierRule.cs`
 
 The Lab has no device tiers (its frame time is faked by `ds_frameguard`); the rule is written from the decision. Never a per-device developer setting.
