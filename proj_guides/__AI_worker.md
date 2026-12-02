@@ -151,58 +151,52 @@ WORKER MODEL: Opus + high (layout design in 4 formats, a new shared manager on s
 Report extras: the formats table (screen × format: designed / stretched); the manager's registry; the event list; each item's Unity path.
 System notes: no.
 
-## `And now: Unity block F0a2 -- No unguarded central list · computed roots, discovered appliers, the missing guards, the domain template`
+## `And now: Unity block F0a3 -- Editor dialogs · one switch for unattended runs, Preflight, the guards`
 **Architect notes (2026-12-02, they win over the text below):**
-- F0a is committed. It ALREADY built: `Scope` (App | Wall) on the family descriptor, and the one automatic bake step (`WallDataBakeStep.RemoveStaleWalls`, no menu). Skip those items here; verify them, do not rebuild.
-- From F0a's report: reword the assert message naming `time.json` in `TimeControlSceneTests`; `WallDocumentFamily.cs` line 1 ≤ 15 words (`ctx.py --check`).
-- Plan gate first (`§3.5`): plan + five answers, then stop. Read-only until the go.
-GATE: Unity. Branch: `unity/m2-services` (Unity open: never switch branches). Starts after F0a is merged. Lab rounds run beside you on Lab paths. Heavy lock `%TEMP%/ts_heavy.lock` for every run; a run needs ≥ 1.5 GB available. Commit nothing. Plan gate: `__AI_worker.md` §3.5.
-Goal: every list a new domain must remember is computed, discovered or guarded, and one page says how a domain is added; a family knows its scope and the bake is one step. No visitor-facing change, no data change, no Editor change.
-Replaces:
-- `FrameworkPaths.RuntimeRoots` (`Services/Runtime/Paths/FrameworkPaths.cs:28-32`, hand list): **deleted**, computed in TestKit; its three readers **migrated** (`StaticStateGuardTests.cs:63`, `VisitorStateIsolationTests.cs:70`, `Services/Tests/EditMode/CardStringsTests.cs:154`);
-- the 13 `new` appliers in `LivePlayModeConfigPush.cs:15-30`: **deleted**, discovered;
-- `ItemCountOf` switch (`PoiEditor/Editor/Shell/POIEditorToolWindow.Outline.cs:35-39`): **deleted**, a count provider beside the drawer;
-- `RulePurityTests`' file-suffix scan (`:26`): **merged** into a folder scan;
-- stay as hand lines, now guarded: `AppActions.Build` (`AppShell/Runtime/AppActions.cs:20-25`), `StaticState.Entries`, F0a's family composition.
-First open: nothing new: the POI Editor (same outline, same "(26 POIs)" line), LivingRoom in Play and the live push behave as before. New on disk: guards and `proj_guides/DOMAIN_TEMPLATE.md`.
-Read: `ctx.py PoiEditor`, `ctx.py AppShell`, `ctx.py Services --focus Runtime/Paths`; `B_structure.md` §3 S4, §5, §6; F0a's report (the context, the family composition); `TestKit/EditMode/StaticStateGuardTests.cs`, `RulePurityTests.cs` (the guard form).
+- F0a (cafe14b), F0a2 (357640e) and the index-move pins (this commit) are in; CORE is green. The index now has 10 tabs (`publish`), On tap at 2.7, Find under App 1.3.7.
+- A Lab builder may write `EditorIndex.json` rows under the heavy lock; it moves no node, tab or part this week.
+- Plan gate first (§3.5): plan + five answers, then stop. Read-only until the go.
+GATE: Unity. Branch: `unity/m2-services` (Unity open: never switch branches). Starts after F0a2 is merged. Lab rounds run beside you on Lab paths. Heavy lock `%TEMP%/ts_heavy.lock` for every run; a run needs ≥ 1.5 GB available. Commit nothing. Plan gate: `__AI_worker.md` §3.5.
+Goal: no test, MCP call or batch build can stop on a modal, and none can save, clear, delete or reload by answering one. One public switch, one pre-run check, guards that keep it true. No visitor-facing change, no data change, no index change.
+Replaces (every old path; none survives beside the new one):
+- `EditorNotice.ShowPopups` as an internal static set by reflection from MCP scripts (`Popups/EditorNotice.cs:31`, `:109`): **migrated** (public; a test's override of the default), the reflection step no longer needed;
+- `TestDialogGuard` (`TestKit/EditMode/TestDialogGuard.cs:25-32`, one assembly): **merged** into the shared guard compiled into every test assembly;
+- the source scan in `PoiEditor/Tests/EditMode/EditorDecisionTests.cs:111-129` and its hand list of roots (`PoiEditor/Editor/EditorPaths.cs:12-16`, for this scan only): **deleted**, `NoRawModalTests` scans the folders;
+- `DevFeatureBuildCheck`'s own `Application.isBatchMode` branches (`AppShell/Editor/Build/DevFeatureBuildCheck.cs:27`, `:34`, `:44-48`): **deleted**, the one policy + the `-allowDevSwitches` argument;
+- the raw `OpenFilePanel` / `OpenFolderPanel` calls (`PoiEditor/Editor/AssetPaths/POIEditorToolWindow.AssetPaths.cs:38-39`): **migrated** to `EditorFilePicker`.
+- Stay as they are: the ten questions' texts and buttons (D1-D10 of `G_editor_hierarchy.md` Part 2 §1), `EditorDecision.Responder`, Cancel as the Esc slot, no opt-out on the rig gate, the notice on load (N4: it becomes tab 9.6's rows in M2c).
+First open: the Editor looks and asks as before. New: menu `TileStories/Automation/Unattended`; while it is on, the POI Editor's toolbar shows a chip "Unattended: questions answer Cancel" with an End button, a click on Delete POI deletes nothing and writes one line `[EditorDecision] unattended: "<title>" -> Cancel` to the console, no notice opens; End brings the dialogs back.
+Read: `ctx.py PoiEditor --focus Editor/Popups`, `ctx.py AppShell --focus Editor/Build`, `ctx.py TestKit`; `G_editor_hierarchy.md` Part 2 (all: inventory, holes, policy, blockers); `_5.1` "Popups: the two kinds and when to use which" + "Dialog results, handlers, events and menu items"; skill `editor-rows` §5 (one real test per button); skill `unity-test-run` §1.
 Editor nodes: none (`EditorIndex.json` untouched).
-Guards, every one in this round: as F0a (pure function + one real-tree call; planted cases handed in, never left in a scanned assembly; Editor discovery reads only the `TileStories.Editor` assembly, runtime scans only runtime assemblies; precondition > 0; shrink-only allow-lists with reasons).
+Guards, every one in this round: as F0a (a pure function over a given list + one call on the real tree; a planted case handed to the function or written to a temp folder, never left in a scanned folder; precondition > 0 scanned).
 Build (in order):
-1. **No unguarded central list.**
-   - a. (G1) Static-state roots computed in TestKit: every `Framework/<Domain>/{Runtime,Dev}` + `Services/LookKit` + `DevTools` (the whole folder). Precondition: ≥ 12 roots, today's 12 among them. `RuntimeRoots` deleted from `FrameworkPaths` (readers are tests only: grep first). New statics the wider scan finds: a reset entry in `StaticState`, or an allow-list line with its reason. `CardStringsTests`' scan widens: expected.
-   - b. (G7) Live-push appliers discovered: concrete, non-nested types of the `TileStories.Editor` assembly with a parameterless constructor (as `Card/Tests/Live/LivePlayModeCardTests.cs:127`; the tests' nested `CountingApplier`s never join). Order: `int Order` on `ILivePlayModeApplier`, today's 13 at 10..130. Acceptance: the dispatcher's sequence = today's 13, same order (pinned in the test before the change); handed to the function: two appliers with one order value fail.
-   - c. (G8) Actions: `CardActions` keeps its name; the guard matches `*Actions.Register(ActionRegistry)` in runtime assemblies. Acceptance (reflection, EditMode): each action such a `Register` adds to an empty registry is in `AppActions.Build()`; a domain with no `*Actions` class passes; handed to the function: an unregistered `Register` fails.
-   - d. A list node's item count comes from its part: a count provider beside the drawer, legacy instance form included (`places:pois` is one), through F0a's context for static drawers. Acceptance: `ItemCountOf` deleted; `PoiEditor/Editor/Shell/` holds no part id outside an `[EditorPart(...)]` attribute (test); "(26 POIs)" asserted in `PoiEditorWindowHostTests`.
-2. **The missing guards.**
-   - G3 `RulePurityTests`: every file under `Runtime/Rules/` (not by suffix) + no mutable static (`StaticStateGuardTests`' detector reused, no second regex); allow-list B W1's five (all in `Wall/Runtime/Rules/`).
-   - G4 `NoProfileLiteralsTests`: no quoted literal equal to a declared style, audience or depth option name in `Runtime/` outside `Data/`. Names read from the declared data, never typed in the test: styles today; audience and depth join when M2 declares them. Precondition ≥ 2 names read. Today's hits = a ratchet list, counted in the report.
-   - G6 `DomainShapeTests`: every `Framework/<Domain>` with a runtime asmdef has `Tests/EditMode`, the `.asmref` of each folder it holds (`Runtime/Data`, `Editor`, `Tests/EditMode`, `Tests/PlayMode`, `Dev`; only folders that exist), and is referenced by `AppShell` (AppShell itself exempt), `Editor`, `Editor.Tests`, `Tests.Runtime`, `DevTools`. `Editor.Tests.Live` and the LivingRoom test asmdefs lacking WallTime + Guide: add, or a declared exception with its reason.
-   - G10 `NoNewResourcesFolderTests`: no `Resources` folder under `Apps/**` beyond today's (LivingRoom's two, listed with "leaves at M2a / M3"), none new under `Framework/**` (ratchet of today's: Services, Card).
-   - G11 `WordCellsGuardTests`: every `string` or list field of `TileStories.Data` marked or named as visitor text is word cells (`[{key, value}]`); today's other shapes (plain string, `{lang, value}`) = a shrink-only list, each line with the block that migrates it (`I_data_and_assets.md` §3's table). How a field is known to be visitor text (an attribute, a name rule): decided in the plan gate, the cheapest that needs no data change.
-   - Acceptance: each guard red once on its handed-in case (named in the report), green on the tree.
-3. **`proj_guides/DOMAIN_TEMPLATE.md`**: B §6's 25 steps, true after this round (steps 7, 10, 20, 21 in their new form), terse bullets, one example file to copy per step; the hand edits left, each with its guard. Proposed `10` §1.4 wording differences → the report (the Architect edits rules).
-4. **Family `Scope` + the one bake step** (`I_data_and_assets.md` §2, §4; F0a's ground, its two follow-ups; no data change, no file moved).
-   - `WallDocumentFamily` gains `Scope` (`App` · `Wall`); the store resolves a family's folder through one function per scope (`Data/app/`, `Data/` today). The legacy `app/design.json` family = App. No new field on `WallConfigData`.
-   - The bake = one build step: it follows the build's wall filter for **every** family (time included), and first deletes every `StreamingAssets/<folder>` that is not a wall of this build nor Addressables' own. The menu `TileStories/Data/Bake wall data` → a developer tool "Bake to a temp folder and open it" (never writes under `Assets/`).
-   - `DOMAIN_TEMPLATE.md` carries `_6.0` §3's tree and its six-line rule (`places/` everywhere, never `pois/`).
-   - Acceptance: every family has a scope (test; `app/design.json` = App, the rest Wall); F0a's SHA test of LivingRoom's three baked files still equal; a planted stale folder `StreamingAssets/Old/` is gone after the step and `aa/` is kept (the step's planning as a pure function over a folder list); a wall not in the build is not baked, `time.json` included.
-   - Not here (the Architect, git only, row AC of `_6.0`): `.gitignore` for the whole `StreamingAssets/*/`, the zero-reference deletions.
+1. **`EditorAutomation` (public, `PoiEditor/Editor/Popups/`).** `Unattended` is true when any of: `Application.isBatchMode` · a test guard armed it · `Begin("mcp")` was called (kept in `SessionState`: survives a domain reload, ends with the Editor) · the environment variable `TILESTORIES_UNATTENDED=1`. `End()`; the menu item; the toolbar chip with its End button.
+   - Acceptance (EditMode): each of the four sources alone turns it on; `End()` turns the MCP source off; the chip is drawn only while it is on (real window, `PoiEditorWindowHost`). Live assembly: `Unattended_SurvivesADomainReload` (enter and leave Play Mode, the flag is still on).
+2. **`EditorDecision.Ask` under Unattended.** Each request declares its `SafeDefault` (Cancel unless stated); the ten questions registered by id. Order: `Responder` → Unattended → the real dialog. Under Unattended: no dialog, the safe default returned, one log line.
+   - Acceptance: `Unattended_EveryDecisionReturnsItsSafeDefault`: for each of D1-D10, Unattended on, no Responder → the safe default, nothing changed on disk or in the scene, exactly one log line; with a Responder set, the Responder still wins (the existing per-button tests green, unchanged).
+   - Small, same files: D7's button reads "Unlock"; D6 and D7 name the place through `EditorNames.Poi`.
+3. **Notices, popups, file picks.** Under Unattended `EditorNotice` opens no popup and logs `[EditorNotice] <title>: <message>` (the queue stays readable); `EditorPopup.Show` opens nothing unless a test asks; `EditorFilePicker` = the only caller of the OS file and folder panels, returns "nothing picked" and logs.
+   - Acceptance: one test each (a queued notice is logged and readable, no window opened; a popup request opens no window; a pick returns empty and the caller leaves the field unchanged).
+4. **Build and Play gates, one policy.** Under Unattended, Cancel at the build gates = `BuildFailedException` naming the reason (stand-in markers in the scene: D2; a developer-only switch ON: D3); a build never clears the rig and never ships editor content by itself; `-allowDevSwitches` on the command line keeps today's warn-and-build (the device build script passes it or not: say which in the report). Play gate (D1): Cancel = Play Mode not entered + one error line.
+   - Before changing D2: record what a batch build answers today (which button Unity picks) in the report.
+   - Acceptance (EditMode, the gates' verdict as a pure function of rig state, switches, Unattended, the argument): stand-ins + Unattended → fail with the count; a switch ON + Unattended → fail naming it; with the argument → warn and pass; attended → the question, as today.
+5. **`EditorAutomation.Preflight()`** (one call before any test run, Play or build; returns one text line): the active scene is Untitled → opens the wall's saved scene (the wall picker's wall; LivingRoom's scene today); a saved scene with unsaved changes → refuses, names it (never saves it); the rig holds markers → refuses, says how many (never clears); deletes leftover `Assets/InitTestScene*.unity`; closes every `EditorPopup`; a test job running or a compile → refuses. Plus one `[InitializeOnLoad]` warning when the Editor starts on an Untitled scene.
+   - Acceptance: the verdict as a pure function, one test per branch; one real call on the open Editor returns "ready" or the refusal that is true (line in the report).
+6. **The shared test guard.** One source file compiled into every test assembly (EditMode, Live, LivingRoom's, both PlayMode): arms Unattended for the run, re-armed after a domain reload (`[InitializeOnLoad]` reading the `SessionState` flag), disarmed at the run's end.
+   - Acceptance: `EveryTestAssembly_HasTheAutomationGuard` (every `*.asmdef` with a test reference contains it; handed to the function: an asmdef without it fails).
+7. **Guard tests** (`TestKit/EditMode/Guards/`):
+   - `NoRawModalTests`: every `.cs` under `Assets/Framework` and `Assets/Apps` (the folders; `/Tests/` and `Plugins` out) for `DisplayDialog(Complex)?`, `DisplayCancelableProgressBar`, `Open(File|Folder)Panel`, `Save(File|Folder)Panel`, `SaveCurrentModifiedScenesIfUserWantsTo`, `SaveModifiedSceneIfUserWantsTo`, `ShowModal`, `PopupWindow.Show`, `: PopupWindowContent`; allowed in exactly two files (`Popups/EditorDecision.cs`, `Popups/EditorFilePicker.cs`); asserts those two do contain the calls and that a planted file in a temp folder is reported;
+   - `NoChainedTestRunsTests`: `TestRunnerApi` + `.Execute(` nowhere under `Assets/` (`TestRunRecorderHooks.cs` only registers callbacks).
+   - Acceptance: each red once on its planted case (named in the report), green on the tree.
 TEST PLAN:
-- Baseline: none (F0a's CORE green).
-- Feature, per step (EditMode; **full EditMode** for 1b: the round touches an Editor live push):
-  - 1a: `StaticStateGuardTests`, `StaticStateResetTests`, `VisitorStateIsolationTests`, `CardStringsTests`;
-  - 1b: `LivePlayModeConfigTests`, `LivePushFamiliesTests`, the Live push fixtures (`Card/Tests/Live`);
-  - 1c: `ActionRegistryTests` + the new guard;
-  - 1d: `EditorPartRegistryTests`, `PoiEditorWindowHostTests`;
-  - 2: `RulePurityTests`, `NoProfileLiteralsTests`, `DomainShapeTests`.
-  - 4: `WallDocumentFamilyTests`, `WallDataBakeTests`, `WallDataStoreTests`.
-- End: **one CORE** (`Core` PlayMode + full EditMode, ~9 min; shared ground: `StaticState`, path tables, the live-push list). FULL = the Architect's night run after the merge.
-- Gates: zero failures; new tests present by name; times per run.
-Stop when: 1-4 built, every acceptance shown, CORE green. **Budget stop order:** 1a → 1b → 1c → 1d → 2 (G6, G3, G4, G10, G11) → 3 → 4; past ~500 k tokens hand off the rest in that order (step 4 then becomes M2a's first step: M2a's app files need `Scope`).
-Docs: `DOMAIN_TEMPLATE.md`; file headers; `ctx.py --check`.
-Out: the wall data path and the context's shape (F0a's, read only, but for step 4's two follow-ups); any row, tab or index change; moving legacy drawers or any asset; the dialogs policy, `EditorAutomation`, the scan in `EditorDecisionTests` (F0a3); test fixtures' speed (T1b); `.clinerules/`, `.gitignore`. Paid calls: none. Git: none.
-WORKER MODEL: Opus + high, because the patterns are F0a's; this round applies a known guard form (`StaticStateGuardTests`, `RulePurityTests`) to listed places. SUBAGENTS: Unity single owner; at most one read-only (the statics scan), ceiling Opus + medium.
-Report extras: each guard's planted case; statics found by the wider scan; the ratchet counts (profile literals); what a new domain now edits by hand (expected: `AssemblyLevelTests.Levels`, asmdef references, one guarded line each in `AppActions.Build`, `StaticState.Entries`, the family composition). System notes: no.
+- Baseline: none (F0a2's CORE green).
+- Feature, per step (EditMode unless said): 1-3 `EditorDecisionTests`, the notice and popup fixtures, the new `EditorAutomation` fixture, `PoiEditorWindowHostTests` · 4 the build-check fixtures (`AppShell/Tests`), the rig safety fixtures · 5 the Preflight fixture · 6-7 `TestKit` guards; Live: `Unattended_SurvivesADomainReload` alone.
+- End: **one CORE** (`Core` PlayMode + full EditMode, ~9 min; shared ground: every test assembly's guard, the build gates), started through `Preflight()`.
+- Gates: zero failures; new tests present by name; times per run; the run met no dialog (the console's `[EditorDecision]` lines listed).
+Stop when: 1-7 built, every acceptance shown, CORE green. **Budget stop order:** 1 → 2 → 6 → 5 → 7 → 3 → 4; past ~400 k tokens hand off the rest in that order (1, 2, 6 alone already end the stalls).
+Docs: file headers; `_5.1` "Popups" (the switch, `EditorFilePicker`, the order Responder → Unattended → dialog): proposed text in the report, the Architect applies it and the skills; `ctx.py --check`; `DOMAIN_TEMPLATE.md` (a new test assembly carries the guard).
+Out: tab 9 and the `check` rows, N4 → 9.6, the 9.7 lines, `ReadinessCheck` (M2c); any row or index change; the questions' wording beyond the two small fixes; skills and `.clinerules/` (the Architect's). Paid calls: none. Git: none.
+WORKER MODEL: Opus + high, because the wrapper and its seam exist and the policy is written (`G_editor_hierarchy.md` Part 2 §4); the risk is shared ground (every test assembly, the build gates), not a new pattern. SUBAGENTS: Unity single owner; at most one read-only (the call sites of D1-D10 and of the file panels), ceiling Opus + medium.
+Report extras: the ten questions with their safe defaults; what a batch build answered before; each guard's planted case; `Preflight()`'s line on the real Editor; the proposed `_5.1` and skill lines. System notes: no.
 
 ---
