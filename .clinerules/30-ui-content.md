@@ -16,7 +16,7 @@ Shared. Invariants of every screen. Concrete rules: POI Editor → `_5.1` §0 (s
 - **Credits/licences = warnings until publishing:** severity `warning`, record named, no gate/build/test fails. One "Before publishing" review.
 
 ## 3. Design quality
-- **References:** `proj_guides/design_examples/` (`ex_imgs/`: AR pieces floating off a card; before → after pairs = a boxed card becomes one immersive piece: the picture large, text on a soft gradient, few solid buttons; `kids_styles/`: Playful = bold flat shapes, rounded, layered depth, strong colour). Judge every print against them (skill `visual-check` §1).
+- **References:** `proj_guides/design_examples/` (`ex_imgs/`: AR pieces floating off a card; before → after pairs = a boxed card becomes one immersive piece: the picture large, text on a soft gradient, few solid buttons; `kids_styles/`: Playful = bold flat shapes, rounded, layered depth, strong colour). Judge every print against them (skill `visual-check` §1). Motion: `motion/MOTION_PATTERNS.md` (16 patterns + rules; its numbers are estimates).
 - One focal point per screen.
 - Every element earns its place.
 - No generic template layouts.
