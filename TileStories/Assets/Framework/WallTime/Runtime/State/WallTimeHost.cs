@@ -1,22 +1,18 @@
 using System;
 using System.Collections;
-using System.IO;
 using UnityEngine;
 using TileStories.Data;
-using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.WallTime
 {
     // WallTime's host on a wall: one per WallSession, on the session's object, owning the wall's ONE TimeState (the kit's README 3).
-    // It reads the wall's time.json -- in the Editor the authored Apps/<Wall>/Data/time.json, on a device the copy the build bakes into
-    // StreamingAssets/<Wall>/time.json -- and a wall without one gets an empty definition (no axes: no time features). Every surface
+    // It reads the wall's time through the session's documents (WallTimeRegistrations.Time: the authored file in the Editor, the baked
+    // copy on a device) -- and a wall without one gets an empty definition (no axes: no time features). Every surface
     // (the time control, the card's chip) reads State; only the control and the chip's x write it. WallTimeHost.Of(session) reaches it.
     [DisallowMultipleComponent]
     public sealed class WallTimeHost : MonoBehaviour
     {
-        public const string TimeFileName = "time.json";
-
         private WallSession _session;
 
         // The wall's clock (null until time.json is read)
@@ -39,7 +35,7 @@ namespace TileStories.WallTime
         {
             if (_session == session) return;
             _session = session;
-            StartCoroutine(Load(session.WallFolder));
+            StartCoroutine(Load(session));
         }
 
         // Use this definition now (a test, or a reload of time.json): positions are stop ids, so a reload never moves the wall
@@ -51,23 +47,16 @@ namespace TileStories.WallTime
             Ready?.Invoke();
         }
 
-        private IEnumerator Load(string wallFolder)
+        private IEnumerator Load(WallSession session)
         {
-            string json = null;
-            if (Application.isEditor)
-            {
-                string authored = Path.Combine(Path.GetDirectoryName(Application.dataPath), FrameworkPaths.Apps, wallFolder, "Data", TimeFileName);
-                if (File.Exists(authored)) json = File.ReadAllText(authored);
-            }
-            else
-            {
-                yield return WallConfigLoader.LoadText(wallFolder + "/" + TimeFileName, text => json = text, logMissing: false);
-            }
+            WallTimeDefinition definition = null;
+            // - stepped by hand: in the Editor the read never waits, so the clock exists before Of() returns
+            var read = session.Documents.Read(WallTimeRegistrations.Time, record => definition = record);
+            while (read.MoveNext()) yield return read.Current;
 
-            var definition = string.IsNullOrEmpty(json) ? new WallTimeDefinition() : JsonUtility.FromJson<WallTimeDefinition>(json);
             if (State != null) yield break;   // a test set its own before the file arrived
             Use(definition, DateTime.UtcNow.Year, () => DateTime.UtcNow);
-            Debug.Log("[WallTime] " + wallFolder + ": " + (definition.axes?.Count ?? 0) + " axes");
+            Debug.Log("[WallTime] " + session.WallFolder + ": " + (definition.axes?.Count ?? 0) + " axes");
         }
     }
 }

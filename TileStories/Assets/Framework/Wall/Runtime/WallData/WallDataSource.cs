@@ -14,6 +14,9 @@ namespace TileStories.Wall
     {
         // Load the wall named by its folder ("LivingRoom"); onLoaded gets null when it cannot be read
         IEnumerator Load(string wall, Action<WallConfigData> onLoaded);
+
+        // Read one record document's text by its file under the wall's data ("time.json"); onLoaded gets null when the wall has none
+        IEnumerator LoadText(string wall, string file, Action<string> onLoaded);
     }
 
     // The source this player uses: the authored documents in the Editor, the baked copy everywhere else
@@ -42,6 +45,13 @@ namespace TileStories.Wall
             yield break;
         }
 
+        public IEnumerator LoadText(string wall, string file, Action<string> onLoaded)
+        {
+            string path = DataFolderOf(wall) + "/" + file;
+            onLoaded?.Invoke(File.Exists(path) ? File.ReadAllText(path) : null);
+            yield break;
+        }
+
         // A wall's data folder from the project folder ("Assets/Apps/LivingRoom/Data")
         public static string DataFolderOf(string wall) => FrameworkPaths.Apps + "/" + wall + "/" + DataFolderName;
 
@@ -49,16 +59,14 @@ namespace TileStories.Wall
         public static WallConfigData LoadFolder(string folder, JsonObject developerSwitches = null) =>
             WallDataFiles.Assemble(ReadTree(folder), developerSwitches);
 
-        // Every wall data file under the folder (the map's node files and places/*.json), parsed, by its path under the folder
+        // Every file of the config's families under the folder (WallRegistrations: the node files and places/*.json), parsed, by its
+        // path under the folder. A record family's file is its host's (WallSession.Documents).
         public static SortedDictionary<string, JsonObject> ReadTree(string folder)
         {
             var files = new SortedDictionary<string, JsonObject>(StringComparer.Ordinal);
-            foreach (string path in Directory.GetFiles(folder, "*.json", SearchOption.AllDirectories))
-            {
-                string key = path.Substring(folder.Length + 1).Replace('\\', '/');
-                if (WallDataFileMap.FamilyOf(key) == null) continue;   // time.json and later families have their own readers
-                files[key] = (JsonObject)JsonTree.Parse(File.ReadAllText(path));
-            }
+            foreach (var family in WallRegistrations.ConfigFamilies)
+                foreach (string key in family.KeysIn(folder))
+                    files[key] = (JsonObject)JsonTree.Parse(File.ReadAllText(Path.Combine(folder, key)));
             return files;
         }
     }
@@ -84,6 +92,10 @@ namespace TileStories.Wall
             }
             yield return WallConfigLoader.LoadFromStreamingAssets(wall + "/" + IndexFile, onLoaded);
         }
+
+        // - a wall without the document has no baked file: null, never an error
+        public IEnumerator LoadText(string wall, string file, Action<string> onLoaded) =>
+            WallConfigLoader.LoadText(wall + "/" + file, onLoaded, logMissing: false);
 
         // Why a baked header is refused (missing, another format, a runtime version this code does not know), or null when it is fine
         public static string HeaderRefusal(string headerText)

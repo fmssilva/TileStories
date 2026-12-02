@@ -2,13 +2,15 @@ using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using TileStories.Wall;
 
 namespace TileStories.Editor
 {
     // The one renderer of the POI Editor's tabs (EDITOR_INDEX 5.8 "How Unity draws the index"; `_6.1_Editor_Index/README.md` step 4):
     // the tab bar is the index's eight tabs (0 Editor tools is the chrome above it), and a tab is drawn as its outline -- its first line,
     // then each node's number, name, sub and count, then the node's parts in the index's order. A part with a drawer ([EditorPart(id)])
-    // is drawn by it, collapsed as it always was; a LAB part is skipped; a part drawn inside another drawer says where; a part nobody
+    // is drawn by it (a domain's static drawer through its EditorPartContext, a legacy window method directly), collapsed as it always
+    // was; a LAB part is skipped; a part drawn inside another drawer says where; a part nobody
     // has built yet is one dimmed line with its status and block, and a node with nothing built is one dimmed line in all. A list node's items drawer draws the whole list (its sub-nodes are each
     // item's sections). Only the open foldouts draw their rows, so a closed tab costs its lines.
     public partial class POIEditorToolWindow
@@ -45,12 +47,38 @@ namespace TileStories.Editor
             {
                 // - delegates, never MethodInfo.Invoke: Invoke wraps IMGUI's ExitGUIException and every popup would log an error
                 _partActions = new Dictionary<string, Action>();
+                var host = new PartHost(this);
                 foreach (var drawer in EditorPartRegistry.Drawers)
-                    _partActions[drawer.Key] = (Action)Delegate.CreateDelegate(typeof(Action), this, drawer.Value);
+                {
+                    if (EditorPartRegistry.IsStaticDrawer(drawer.Value))
+                    {
+                        var drawStatic = (Action<EditorPartContext>)Delegate.CreateDelegate(typeof(Action<EditorPartContext>), drawer.Value);
+                        var context = new EditorPartContext(drawer.Key, host);
+                        _partActions[drawer.Key] = () => drawStatic(context);
+                    }
+                    else _partActions[drawer.Key] = (Action)Delegate.CreateDelegate(typeof(Action), this, drawer.Value);
+                }
             }
             if (!_partActions.TryGetValue(partId, out var draw)) return false;
             draw();
             return true;
+        }
+
+        // What a static part drawer reaches of this window, behind its EditorPartContext
+        private sealed class PartHost : IEditorPartHost
+        {
+            private readonly POIEditorToolWindow _window;
+
+            public PartHost(POIEditorToolWindow window) => _window = window;
+
+            public T Record<T>(WallDocumentFamily<T> family) where T : class, new() => _window.Documents.Record(family);
+            public IReadOnlyList<string> Languages => _window.Documents.Languages;
+            public string DataFolder => _window._wallDataFolder;
+            public void Edit(Action edit) => _window.ApplyPopupEdit(edit);
+            public void Repaint() => _window.Repaint();
+
+            public bool FramedFoldout(bool expanded, string title, Action content) =>
+                DrawFramedFoldout(ref expanded, content, title, FoldoutDefaultColor);
         }
 
         // The index's tabs as one row of buttons (wrapped when the window is narrow); the selected one at full colour

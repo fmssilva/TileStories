@@ -40,6 +40,10 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(LivePlayModeConfigDispatcher.FamiliesOf(null), "unknown changes check everything");
             Assert.IsNull(LivePlayModeConfigDispatcher.FamiliesOf(new[] { "#whole-wall" }), "a whole-wall step checks everything");
             CollectionAssert.AreEquivalent(new[] { "dev" }, LivePlayModeConfigDispatcher.FamiliesOf(new[] { WallDataFiles.DeveloperSwitchesKey }));
+            CollectionAssert.AreEquivalent(new[] { "time", "markers" },
+                LivePlayModeConfigDispatcher.FamiliesOf(new[] { TileStories.WallTime.WallTimeRegistrations.Time.Path, "markers.json" }),
+                "a record family's document resolves through the registry, as a config file does");
+            Assert.IsNull(LivePlayModeConfigDispatcher.FamiliesOf(new[] { "stories.json" }), "a document of no family checks everything");
         }
 
         private sealed class CountingApplier : ILivePlayModeApplier

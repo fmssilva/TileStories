@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEditor;
@@ -9,12 +10,17 @@ using TileStories.Wall;
 
 namespace TileStories.Editor
 {
-    // Before every player build (first of the build steps): each wall whose scene is in the build is baked into StreamingAssets/<Wall>/
-    // (WallDataBaker; git-ignored). A validator error cancels the build with the findings by name; warnings are logged (a missing
-    // credit or licence will be one: it never blocks). The Editor's Play Mode reads Data/ and needs no bake. Menu: bake on demand.
+    // Before every player build: each wall whose scene is in the build is baked into StreamingAssets/<Wall>/, every family.
+    // The one bake step (WallDataBaker; the output is git-ignored), automatic, with no menu. A wall's folder left by an earlier
+    // build and not in this one is removed first, so no stale copy ships. A validator error cancels the build with the findings by
+    // name; warnings are logged (a missing credit or licence will be one: it never blocks). The Editor's Play Mode reads Data/ and
+    // needs no bake.
     public class WallDataBakeStep : IPreprocessBuildWithReport
     {
-        // - before DevFeatureBuildCheck (1), which reads the baked copies, and the wall time bake (2)
+        // Addressables' own output under StreamingAssets: never a wall's folder
+        public const string AddressablesFolder = "aa";
+
+        // - before DevFeatureBuildCheck (1), which reads the baked copies
         public int callbackOrder => 0;
 
         public void OnPreprocessBuild(BuildReport report)
@@ -23,28 +29,34 @@ namespace TileStories.Editor
             BakeWalls(wall => scenes.Any(s => s.StartsWith(FrameworkPaths.Apps + "/" + wall + "/")));
         }
 
-        [MenuItem("TileStories/Data/Bake wall data")]
-        private static void BakeFromMenu()
-        {
-            int baked = BakeWalls(_ => true);
-            AssetDatabase.Refresh();
-            Debug.Log("[WallData] baked " + baked + " wall(s) into StreamingAssets");
-        }
-
-        // Bake every wall with a Data/wall.json that the filter takes; throws BuildFailedException on the first refused wall
+        // Bake every wall with a Data/wall.json that the filter takes, after removing the other walls' baked folders; throws
+        // BuildFailedException on the first refused wall
         public static int BakeWalls(System.Func<string, bool> include)
         {
-            int baked = 0;
             if (!Directory.Exists(FrameworkPaths.Apps)) return 0;
-            foreach (string folder in Directory.GetDirectories(FrameworkPaths.Apps))
+            var walls = Directory.GetDirectories(FrameworkPaths.Apps).Select(Path.GetFileName)
+                .Where(wall => File.Exists(Path.Combine(AuthoringWallDataSource.DataFolderOf(wall), WallDataFileMap.WallFile)) && include(wall)).ToList();
+            RemoveStaleWalls(FrameworkPaths.StreamingAssets, walls);
+            foreach (string wall in walls)
+                BakeWall(AuthoringWallDataSource.DataFolderOf(wall), wall, FrameworkPaths.StreamingAssets + "/" + wall);
+            return walls.Count;
+        }
+
+        // Remove every folder of the baked root that is not one of this build's walls (and its .meta); Addressables' folder stays.
+        // Returns the folder names removed.
+        public static List<string> RemoveStaleWalls(string bakedRoot, ICollection<string> wallsInBuild)
+        {
+            var removed = new List<string>();
+            if (!Directory.Exists(bakedRoot)) return removed;
+            foreach (string folder in Directory.GetDirectories(bakedRoot))
             {
-                string wall = Path.GetFileName(folder);
-                string data = AuthoringWallDataSource.DataFolderOf(wall);
-                if (!File.Exists(Path.Combine(data, WallDataFileMap.WallFile)) || !include(wall)) continue;
-                BakeWall(data, wall, FrameworkPaths.StreamingAssets + "/" + wall);
-                baked++;
+                string name = Path.GetFileName(folder);
+                if (name == AddressablesFolder || wallsInBuild.Contains(name)) continue;
+                Directory.Delete(folder, true);
+                if (File.Exists(folder + ".meta")) File.Delete(folder + ".meta");
+                removed.Add(name);
             }
-            return baked;
+            return removed;
         }
 
         // Bake one wall; warnings are logged, an error throws BuildFailedException with the findings by name (the build stops)

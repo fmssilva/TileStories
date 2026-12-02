@@ -63,7 +63,7 @@ namespace TileStories.Editor.Tests
             var back = WallDataFiles.AssembleTexts(WallDataFiles.DocumentTexts(UnityEngine.JsonUtility.ToJson(config)));
             Assert.AreEqual(AppDesignHost.Cut, back.app_design.motion_reduced, "split and assembled: the same");
             Assert.AreEqual("cobalt", back.app_design.theme.knobs.Single().cells.Single().value);
-            Assert.AreEqual(WallDataFileMap.AppDesignFamily, WallDataFileMap.FamilyOf(WallDataFileMap.AppDesignFile), "its family: what the live push filters on");
+            Assert.AreEqual(WallDataFileMap.AppDesignFamily, AppDocumentFamilies.Build().FamilyOf(WallDataFileMap.AppDesignFile).Id, "its family: what the live push filters on");
             CollectionAssert.Contains(new LivePlayModeDesignApplier().Families, WallDataFileMap.AppDesignFamily, "the design applier listens to it");
             Assert.AreEqual(BrightLightRule.Auto, new BrightLightSettings().mode, "bright light's defaults are the rule's");
             Assert.AreEqual(BrightLightRule.DefaultThreshold, new BrightLightSettings().threshold);

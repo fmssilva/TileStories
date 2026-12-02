@@ -58,6 +58,11 @@ namespace TileStories.Wall
         // session's own Apply* methods and those hosts' live appliers are the only writers.
         public WallConfigData Config => _config;
 
+        // The wall's record documents (the families born with their own record, as the wall's time): a host reads its family's
+        // record here, the session names none of them
+        public WallDocuments Documents => _documents ??= new WallDocuments(WallFolder, WallDataSources.ForThisPlayer());
+        private WallDocuments _documents;
+
         // The wall's folder name ("LivingRoom"): its Apps/<Wall> folder and its StreamingAssets folder
         public string WallFolder => wallFolder.Split('/')[0];
 

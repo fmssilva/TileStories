@@ -21,8 +21,9 @@ namespace TileStories.Editor
             SaveConfig();
         }
 
-        // Save the wall's documents: only the files whose canonical text changed are written (WallDataStore), a removed place's file
-        // goes, and the developer switches go to Editor state (DevSwitchStore), never into a file
+        // Save the wall's documents (the config's files and each record family's): only the files whose canonical text changed are
+        // written (WallDataStore), a removed place's file goes, and the developer switches go to Editor state (DevSwitchStore), never
+        // into a file
         private void SaveConfig()
         {
             if (_config == null)
@@ -33,7 +34,7 @@ namespace TileStories.Editor
 
             WallDataSaveResult result;
             AssetDatabase.StartAssetEditing();
-            try { result = WallDataStore.Save(_wallDataFolder, _config, _savedTexts, out var switches); if (result.Refusal == null) DevSwitchStore.Save(WallNameOf(_wallDataFolder), switches); }
+            try { result = WallDataStore.Save(_wallDataFolder, Documents, _savedTexts, out var switches, Families); if (result.Refusal == null) DevSwitchStore.Save(WallNameOf(_wallDataFolder), switches); }
             finally { AssetDatabase.StopAssetEditing(); }
             if (result.Refusal != null)
             {
@@ -59,7 +60,7 @@ namespace TileStories.Editor
         // developer switches from Editor state, then today's repairs
         private void LoadConfig()
         {
-            var load = WallDataStore.LoadAuthoring(_wallDataFolder, DevSwitchStore.Load(WallNameOf(_wallDataFolder)));
+            var load = WallDataStore.LoadAuthoring(_wallDataFolder, DevSwitchStore.Load(WallNameOf(_wallDataFolder)), Families);
             if (load.Refused.Count > 0 || load.Config == null)
             {
                 Debug.LogError("[POIEditor] The wall's data was not loaded: " + string.Join(" ", load.Refused));
@@ -114,6 +115,7 @@ namespace TileStories.Editor
             TryResolveWallIconLibraryFromConfig();
             TryResolveWallFontLibraryFromConfig();
             InitializeConfigHistory();
+            _documentSet = load.Documents;
             _hasUnsavedChanges = repairedKeys + filledPriorities + load.Migrated.Count > 0;
 
             // Non-blocking validation: warn after load if any POI's

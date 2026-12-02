@@ -68,6 +68,9 @@ A grep of `Assets/` on 2026-11-30 found none of the kit's type names already in 
 
 ## 3 · Using it in M1
 
+- **The data:** `time.json` is the document family `WallTimeRegistrations.Time` (id `time`, record `WallTimeDefinition`, version 1, owner WallTime, scope Wall), registered in `AppDocumentFamilies.Build()`. Nothing else names the file.
+  - Running wall: `WallTimeHost` reads it with `session.Documents.Read(WallTimeRegistrations.Time, ...)` (the authored file in the Editor, the baked copy on a device).
+  - POI Editor: the record is one document of the window's set (undo, Save, the validator, the bake); `WallTimeEditorPart` draws it; `WallTimeDocumentRules` hands `TimeValidator`'s problems to the wall data validator as warnings.
 - **The rules:** `var time = new TimeRule(definition, nowYear)` once per loaded wall.
   - A wall without `time.json` passes `new WallTimeDefinition()`.
   - `nowYear` is the visit's year, from the visit clock, so tests own it.

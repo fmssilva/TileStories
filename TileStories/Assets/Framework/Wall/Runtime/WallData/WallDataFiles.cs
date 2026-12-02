@@ -250,7 +250,7 @@ namespace TileStories.Wall
         {
             var doc = new JsonObject();
             doc.Set("format", new JsonString(family));
-            doc.Set("version", new JsonNumber(WallDataFileMap.CurrentVersion.ToString()));
+            doc.Set("version", new JsonNumber(WallRegistrations.ConfigVersion.ToString()));
             if (id != null) doc.Set("id", new JsonString(id));
             return doc;
         }

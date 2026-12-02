@@ -70,15 +70,15 @@ namespace TileStories.Editor
             return output;
         }
 
-        // A whole-record file's canonical text (a family born with its own record, as time.json's WallTimeDefinition): its header, then
-        // its fields without their defaults
-        public static string RecordText(object record, string family)
+        // A record family's canonical text (a family born with its own record, as the wall's time): its header from the family (id
+        // and version, never the record's own header fields), then its fields without their defaults
+        public static string RecordText(object record, WallDocumentFamily family)
         {
             var type = record.GetType();
             var tree = (JsonObject)Drop(Normalise(JsonTree.Parse(JsonUtility.ToJson(record)), type), type, null, out _);
             var doc = new JsonObject();
-            doc.Set("format", new JsonString(family));
-            doc.Set("version", new JsonNumber(WallDataFileMap.CurrentVersion.ToString(CultureInfo.InvariantCulture)));
+            doc.Set("format", new JsonString(family.Id));
+            doc.Set("version", new JsonNumber(family.Version.ToString(CultureInfo.InvariantCulture)));
             foreach (var member in tree.Members)
                 if (member.Key != "format" && member.Key != "version") doc.Set(member.Key, member.Value);
             return JsonTree.Canonical(doc);

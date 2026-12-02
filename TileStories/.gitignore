@@ -90,14 +90,10 @@ InitTestScene*.unity*
 # Addressables default ignores, before user customizations
 /ServerData
 /[Aa]ssets/StreamingAssets/aa*
-# The wall data bake's runtime copies (WallTimeBakeStep): generated at build, never edited
-/[Aa]ssets/StreamingAssets/*/time.json
-/[Aa]ssets/StreamingAssets/*/time.json.meta
-# The wall data bake's device copy (WallDataBakeStep, every build; _6.3_M1_Data_Kit/runtime_bake.md)
-/[Aa]ssets/StreamingAssets/*/index.json
-/[Aa]ssets/StreamingAssets/*/index.json.meta
-/[Aa]ssets/StreamingAssets/*/index.header.json
-/[Aa]ssets/StreamingAssets/*/index.header.json.meta
+# The wall data bake's device copies (WallDataBakeStep, every build, every document family; _6.3_M1_Data_Kit/runtime_bake.md):
+# each wall's whole folder is generated, never edited, never committed
+/[Aa]ssets/StreamingAssets/*/
+/[Aa]ssets/StreamingAssets/*.meta
 /[Aa]ssets/AddressableAssetsData/link.xml*
 /[Aa]ssets/Addressables_Temp*
 # By default, Addressables content builds will generate addressables_content_state.bin

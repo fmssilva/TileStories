@@ -9,6 +9,7 @@ using UnityEngine;
 using TileStories.Data;
 using TileStories.Tests;
 using TileStories.Wall;
+using TileStories.WallTime;
 
 namespace TileStories.Editor.Tests
 {
@@ -56,6 +57,44 @@ namespace TileStories.Editor.Tests
             Assert.Less(result.IndexBytes, 1_000_000, "one index file is enough for the LivingRoom (Q7's budget: 1 MB)");
             Assert.IsFalse(baked.pois.SelectMany(p => p.card.blocks).SelectMany(b => b.fields).SelectMany(f => f.text).Any(t => t.value == null),
                 "no text entry reads back null on a device (the Q5 finding: the full text ships)");
+        }
+
+        [Test]
+        public void TheBake_WritesEachRecordFamilysFile_Compact_AtItsOwnPath()
+        {
+            var result = WallDataBaker.Bake(TestPaths.WallData, TestPaths.Wall, Out);
+            Assert.IsFalse(result.Refused);
+            CollectionAssert.AreEqual(new[] { WallTimeRegistrations.Time.Path }, result.RecordFiles, "the wall's time, the one record family");
+            string authored = File.ReadAllText(Path.Combine(TestPaths.WallData, WallTimeRegistrations.Time.Path));
+            string baked = File.ReadAllText(Path.Combine(Out, WallTimeRegistrations.Time.Path));
+            Assert.AreEqual(JsonTree.Parse(authored).ToCompact(), baked, "the authored document without its white space");
+            Assert.Less(baked.Length, authored.Length);
+            Assert.AreEqual(2, JsonUtility.FromJson<WallTimeDefinition>(baked).axes.Count, "the device reads it into the record");
+            // - the three baked files' SHA-256 as they were before the shared bake took the time over (taken with the old two bakes)
+            Assert.AreEqual("2b9e95ec5e780e085a31a7b4632bd090c3b9587a05fb647a305c760022cd51e5", Sha256(Path.Combine(Out, WallTimeRegistrations.Time.Path)));
+        }
+
+        private static string Sha256(string path)
+        {
+            using var sha = System.Security.Cryptography.SHA256.Create();
+            return string.Concat(sha.ComputeHash(File.ReadAllBytes(path)).Select(b => b.ToString("x2")));
+        }
+
+        [Test]
+        public void TheBuildStep_RemovesTheBakedFoldersOfWallsNotInTheBuild_AndKeepsAddressables()
+        {
+            foreach (string folder in new[] { "LivingRoom", "OldWall", WallDataBakeStep.AddressablesFolder })
+            {
+                Directory.CreateDirectory(Path.Combine(Out, folder));
+                File.WriteAllText(Path.Combine(Out, folder, "index.json"), "{}");
+                File.WriteAllText(Path.Combine(Out, folder + ".meta"), "meta");
+            }
+            var removed = WallDataBakeStep.RemoveStaleWalls(Out, new[] { "LivingRoom" });
+            CollectionAssert.AreEqual(new[] { "OldWall" }, removed, "a wall baked once and not in this build never ships again");
+            Assert.IsFalse(Directory.Exists(Path.Combine(Out, "OldWall")) || File.Exists(Path.Combine(Out, "OldWall.meta")), "its folder and .meta are gone");
+            Assert.IsTrue(File.Exists(Path.Combine(Out, "LivingRoom", "index.json")), "this build's wall stays");
+            Assert.IsTrue(File.Exists(Path.Combine(Out, WallDataBakeStep.AddressablesFolder, "index.json")), "Addressables' folder is never a wall's");
+            CollectionAssert.IsEmpty(WallDataBakeStep.RemoveStaleWalls(Path.Combine(Out, "missing"), new[] { "LivingRoom" }), "no baked root: nothing to do");
         }
 
         [Test]

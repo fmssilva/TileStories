@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using TileStories.AppShell;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.Services;
@@ -11,6 +12,25 @@ namespace TileStories.Editor
 {
     public partial class POIEditorToolWindow
     {
+        // The wall's document families (every domain's), built once per window
+        private WallDocumentFamilyRegistry Families => _families ??= AppDocumentFamilies.Build();
+        private WallDocumentFamilyRegistry _families;
+
+        // The wall's ONE document set: the config (this window's _config) and one record per record family. The dirty check, undo and
+        // redo, Save and the live push read it. The records come with the load; a window handed only a config (a test's host) reads
+        // them from the wall's data folder on first use.
+        private WallDocumentSet Documents
+        {
+            get
+            {
+                _documentSet ??= WallDataStore.LoadRecords(_wallDataFolder, Families);
+                _documentSet.Config = _config;
+                return _documentSet;
+            }
+        }
+        private WallDocumentSet _documentSet;
+
+        // Edits are found by comparing the documents around the drawing: the config's text and each record's
         private void DrawConfigMutationScope(Action drawContent, bool refreshRigOnChange)
         {
             if (_config == null)
@@ -29,13 +49,15 @@ namespace TileStories.Editor
             }
 
             string before = JsonUtility.ToJson(_config, prettyPrint: false);
+            var recordsBefore = Documents.RecordTexts(Families);
             drawContent?.Invoke();
             string after = JsonUtility.ToJson(_config, prettyPrint: false);
+            var recordsAfter = Documents.RecordTexts(Families);
 
-            if (before == after)
+            if (before == after && DocumentHistory.Diff(recordsBefore, recordsAfter).Count == 0)
                 return;
 
-            var changed = RecordConfigChange(before, after);
+            var changed = RecordConfigChange(DocumentsOf(before, recordsBefore), DocumentsOf(after, recordsAfter));
             _hasUnsavedChanges = true;
 
             if (refreshRigOnChange)
@@ -161,13 +183,24 @@ namespace TileStories.Editor
         }
 
         // Record one edit as a step of the per-document history; returns the document keys it changed (null = a whole-wall step)
-        private IReadOnlyList<string> RecordConfigChange(string before, string after)
+        private IReadOnlyList<string> RecordConfigChange(IReadOnlyDictionary<string, string> before, IReadOnlyDictionary<string, string> after)
         {
             if (_isApplyingHistory)
                 return null;
 
-            var step = _history.Record(DocumentsOf(before), DocumentsOf(after), ActiveEditGesture());
+            var step = _history.Record(before, after, ActiveEditGesture());
             return step == null ? null : KeysOf(step);
+        }
+
+        // The whole set's documents: the config's (below) and the records' texts by their file keys
+        private IReadOnlyDictionary<string, string> DocumentsOf(string configJson, SortedDictionary<string, string> records)
+        {
+            var config = DocumentsOf(configJson);
+            if (records.Count == 0) return config;
+            var all = new SortedDictionary<string, string>(StringComparer.Ordinal);
+            foreach (var document in config) all[document.Key] = document.Value;
+            foreach (var record in records) all[record.Key] = record.Value;
+            return all;
         }
 
         // The wall's documents (WallDataFiles.DocumentTexts) for a config text; a config that cannot split (a place id that is not a
@@ -193,11 +226,13 @@ namespace TileStories.Editor
             return keys.Contains(WholeWallDocument) ? null : keys;
         }
 
+        // Forget the history; the records are read again with the next use (a config handed in without a load)
         private void InitializeConfigHistory()
         {
             _history.Clear();
             _documentsJson = null;
             _documents = null;
+            _documentSet = null;
         }
 
         private bool CanUndoConfigChange() => _history.CanUndo;
@@ -222,10 +257,13 @@ namespace TileStories.Editor
         // assembled again from them, then the rig and a running wall follow
         private void ApplyHistoryStep(DocumentHistory.Step step, bool undo)
         {
-            var current = DocumentsOf(JsonUtility.ToJson(_config, prettyPrint: false));
+            var current = DocumentsOf(JsonUtility.ToJson(_config, prettyPrint: false), Documents.RecordTexts(Families));
             var restored = DocumentHistory.Applied(current, step, undo);
 
             _isApplyingHistory = true;
+            // - the records' documents go back to their records; the rest is the config
+            Documents.RestoreRecords(restored, Families);
+            foreach (var family in Families.Records) restored.Remove(family.Path);
             // - a whole-wall document left after the step means that side of it could not split: it is the wall
             _config = restored.TryGetValue(WholeWallDocument, out var whole)
                 ? JsonUtility.FromJson<WallConfigData>(whole)

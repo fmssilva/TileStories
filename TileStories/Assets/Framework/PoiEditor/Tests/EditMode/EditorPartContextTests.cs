@@ -1,0 +1,125 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Tests;
+using TileStories.Wall;
+using TileStories.WallTime;
+
+namespace TileStories.Editor.Tests
+{
+    // A static part drawer on the real window: 3.1.4 The wall's time through its EditorPartContext.
+    // WallTimeEditorPart draws it.
+    // The same section title, axis titles and rows as the window's old partial drew; the foldouts' state is the part's, kept in
+    // SessionState (a fresh context reads it back); the context hands the drawer the wall's record, languages, folder, edit scope
+    // and scope cell.
+    public class EditorPartContextTests
+    {
+        private const string Part = "wall:time";
+        private PoiEditorWindowHost _window;
+        private readonly Dictionary<string, string> _foldouts = new Dictionary<string, string>();
+
+        [SetUp]
+        public void SetUp()
+        {
+            _foldouts.Clear();
+            EditorPartContext.FoldoutProbe = (key, title) => _foldouts[key] = title;
+            ClearState();
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            EditorPartContext.FoldoutProbe = null;
+            _window?.Close();
+            _window = null;
+            ClearState();
+        }
+
+        private static void ClearState()
+        {
+            EditorPartContext.SetOpen(Part, null, false);
+            EditorPartContext.SetOpen(Part, "years", false);
+            EditorPartContext.SetOpen("test:part", "item", false);
+        }
+
+        private static WallTimeDefinition ShippedTime() =>
+            JsonUtility.FromJson<WallTimeDefinition>(File.ReadAllText(TestPaths.WallData + "/" + WallTimeRegistrations.Time.Path));
+
+        private IEnumerator OpenPlaces()
+        {
+            _window = new PoiEditorWindowHost(TestWall.Load(), "_showGlobalMarker");
+            _window.SetWindowField("_selectedTab", "places");
+            yield return _window.WaitForRepaint();
+        }
+
+        [UnityTest]
+        public IEnumerator TheWallsTime_OnTheRealWindow_DrawsTheSameSectionAndAxisTitles_AndItsFoldoutStateIsThePartsOwn()
+        {
+            yield return OpenPlaces();
+            Assert.AreEqual("The wall's time", _foldouts[Part], "the section's framed foldout, as before");
+            Assert.IsFalse(_foldouts.ContainsKey(Part + "/years"), "collapsed by default: no axis is drawn");
+
+            EditorPartContext.SetOpen(Part, null, true);
+            _foldouts.Clear();
+            yield return _window.WaitForRepaint();
+            Assert.AreEqual("Through the years  (7 stops, home c. 1700  As painted)", _foldouts[Part + "/years"], "the Years axis's title, as before");
+            Assert.AreEqual("The day  (4 stops, home Morning)", _foldouts[Part + "/day"], "the Day axis's title, as before");
+            CollectionAssert.AreEquivalent(new[] { Part, Part + "/years", Part + "/day" }, _foldouts.Keys, "the section and one foldout per axis");
+        }
+
+        [Test]
+        public void TheAxisRows_AreTheStopsThenTheHighlights_AsBefore()
+        {
+            var years = ShippedTime().axes.Single(a => a.id == "years");
+            var lines = WallTimeEditorPart.AxisLines(years, "en");
+            Assert.AreEqual(8, lines.Count, "7 stops and 1 highlight");
+            Assert.AreEqual((" ", "1147  The castle is taken"), lines[0]);
+            Assert.AreEqual((" ", "c. 1500  The court moves to the river"), lines[1]);
+            Assert.AreEqual(("Home", "c. 1700  As painted"), lines.Single(l => l.Label == "Home"));
+            Assert.AreEqual(("Highlight", "The earthquake  (1755 - 1755)"), lines[7]);
+            Assert.AreNotEqual(WallTimeEditorPart.AxisTitle(years, "en"), WallTimeEditorPart.AxisTitle(years, "pt"), "the scope's language picks the words");
+        }
+
+        // A host of the test's own: what a drawer reaches without a window
+        private sealed class Host : IEditorPartHost
+        {
+            public int Edits, Repaints;
+            public readonly WallTimeDefinition Time = new WallTimeDefinition();
+            public T Record<T>(WallDocumentFamily<T> family) where T : class, new() => Time as T;
+            public IReadOnlyList<string> Languages { get; set; } = new[] { "pt", "en" };
+            public string DataFolder => TestPaths.WallData;
+            public void Edit(Action edit) { Edits++; edit(); }
+            public bool FramedFoldout(bool expanded, string title, Action content) => expanded;
+            public void Repaint() => Repaints++;
+        }
+
+        [Test]
+        public void AFoldoutOpened_IsStillOpenForAFreshContext_AndTheContextHandsOverTheHosts()
+        {
+            var host = new Host();
+            var first = new EditorPartContext("test:part", host);
+            Assert.IsFalse(EditorPartContext.IsOpen("test:part", "item"), "collapsed by default");
+            EditorPartContext.SetOpen(first.PartId, "item", true);
+            var fresh = new EditorPartContext("test:part", new Host());
+            Assert.IsTrue(EditorPartContext.IsOpen(fresh.PartId, "item"), "the state is kept by part id, not on a context or a window");
+            Assert.IsFalse(EditorPartContext.IsOpen("other:part", "item"), "another part's foldout is its own");
+
+            Assert.AreSame(host.Time, first.Record(WallTimeRegistrations.Time), "the record by family");
+            Assert.AreEqual(TestPaths.WallData, first.DataFolder);
+            Assert.AreEqual("pt", first.Scope.Lang, "the scope cell starts at the wall's first language");
+            first.Scope = new ScopeOptions(lang: "en", audience: "fun");
+            Assert.AreEqual(("en", "fun"), (first.Scope.Lang, first.Scope.Audience), "a test sets the cell");
+            bool ran = false;
+            first.Edit(() => ran = true);
+            first.Repaint();
+            Assert.AreEqual((true, 1, 1), (ran, host.Edits, host.Repaints), "the edit scope and repaint are the host's");
+        }
+    }
+}

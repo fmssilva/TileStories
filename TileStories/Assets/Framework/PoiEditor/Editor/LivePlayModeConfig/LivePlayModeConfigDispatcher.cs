@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using TileStories.AppShell;
 using TileStories.Data;
 using TileStories.Wall;
 
@@ -53,14 +54,17 @@ namespace TileStories.Editor
             return applied;
         }
 
-        // The families of the changed documents; null when unknown (or a key with no family: check everything)
+        private static readonly WallDocumentFamilyRegistry Registered = AppDocumentFamilies.Build();
+
+        // The families of the changed documents (the registry's; "dev" for the developer switches, which are Editor state and no
+        // family); null when unknown (or a key with no family: check everything)
         public static HashSet<string> FamiliesOf(IEnumerable<string> changedDocuments)
         {
             if (changedDocuments == null) return null;
             var families = new HashSet<string>();
             foreach (string key in changedDocuments)
             {
-                string family = WallDataFileMap.FamilyOf(key);
+                string family = key == WallDataFiles.DeveloperSwitchesKey ? WallDataFileMap.DeveloperSwitchesFamily : Registered.FamilyOf(key)?.Id;
                 if (family == null) return null;
                 families.Add(family);
             }

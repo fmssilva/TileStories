@@ -5,6 +5,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using UnityEngine;
+using TileStories.AppShell;
 using TileStories.Data;
 using TileStories.Wall;
 
@@ -15,7 +16,9 @@ namespace TileStories.Editor
     //     the developer switches and the [AuthorOnly] fields reset to their defaults, so the runtime keeps its one model and its one
     //     parse. Defaults are NOT dropped here: JsonUtility reads a dropped string with no initializer as null (the old config held
     //     ""), so the device gets every field, as it always did (about 200 KB for the LivingRoom, far under the 1 MB budget);
-    //   - index.header.json: {format "wall-runtime", version, wall, built {data_hash, editor_version}}, read first by the device.
+    //   - index.header.json: {format "wall-runtime", version, wall, built {data_hash, editor_version}}, read first by the device;
+    //   - one compact file per record family at its own path (the wall's time): the authored document without its white space, read
+    //     by its host through WallSession.Documents.
     // The validator runs first in its blocking mode: an error (an old file version included: the bake never migrates) refuses the
     // bake with the findings by name. Deterministic: two bakes of the same data write the same bytes.
     public static class WallDataBaker
@@ -29,14 +32,17 @@ namespace TileStories.Editor
             public string IndexPath;
             public string HeaderPath;
             public int IndexBytes;
+            // The record families' files written, by path under the wall's folder
+            public readonly List<string> RecordFiles = new List<string>();
             public bool Refused => Findings.Any(f => f.IsError);
         }
 
         // Bake one wall's data folder into outFolder (StreamingAssets/<Wall> for a build, a temp folder for the tests)
-        public static Result Bake(string dataFolder, string wall, string outFolder)
+        public static Result Bake(string dataFolder, string wall, string outFolder, WallDocumentFamilyRegistry families = null)
         {
+            families ??= AppDocumentFamilies.Build();
             var result = new Result();
-            result.Findings.AddRange(WallDataValidator.Run(dataFolder, ValidationMoment.Build));
+            result.Findings.AddRange(WallDataValidator.Run(dataFolder, ValidationMoment.Build, families));
             if (result.Refused) return result;
 
             var config = AuthoringWallDataSource.LoadFolder(dataFolder);
@@ -49,6 +55,15 @@ namespace TileStories.Editor
             WriteIfChanged(result.IndexPath, index);
             WriteIfChanged(result.HeaderPath, header);
             result.IndexBytes = Utf8.GetByteCount(index);
+
+            foreach (var family in families.Records)
+                foreach (string key in family.KeysIn(dataFolder))
+                {
+                    string path = Path.Combine(outFolder, key);
+                    Directory.CreateDirectory(Path.GetDirectoryName(path));
+                    WriteIfChanged(path, JsonTree.Parse(File.ReadAllText(Path.Combine(dataFolder, key))).ToCompact());
+                    result.RecordFiles.Add(key);
+                }
             return result;
         }
 

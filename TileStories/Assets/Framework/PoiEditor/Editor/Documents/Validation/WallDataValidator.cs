@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using UnityEngine;
+using TileStories.AppShell;
 using TileStories.Data;
 using TileStories.Wall;
 
@@ -28,22 +30,24 @@ namespace TileStories.Editor
     }
 
     // The wall data validator's first rules (`_6.3_M1_Data_Kit/undo_and_io.md` section 5), pure over a data folder:
-    //   V1 shape: a known family at its own path, an integer version this Editor knows (at build: exactly the current one);
-    //   V2 shape: no key outside the family (a stray or misspelt key): a warning at load and Save, an error at build;
+    //   V1 shape: a known family at its own path, an integer version this Editor knows (at build: exactly the family's);
+    //   V2 shape: no key outside the family (a stray or misspelt key; a record family: outside its record's fields): a warning at
+    //      load and Save, an error at build;
     //   V3 identity: a place's id is its file name and a slug;
     //   V4 identity: place_order lists every place file exactly once, and nothing else;
-    //   V5 identity: no file outside the known families; no developer switch in any file;
+    //   V5 identity: no file outside the registered families (WallDocumentFamilyRegistry.Unowned, the one "no family" check); no
+    //      developer switch in any file;
     //   V6 references, V8 domain rules: today's seven checks (WallConfigChecks), at their own level (warnings);
     //   V7 words: every localized entry's language is one of the wall's languages (a warning).
+    //   then each record family's own rules (IWallDocumentRules, found by family id), on the whole document set.
     // Credits and licences are warnings when their rules come (they never block a build).
     public static class WallDataValidator
     {
-        // Files under Data/ that belong to families with their own readers (WallTime's time.json)
-        public static readonly IReadOnlyList<string> OtherOwnersFiles = new[] { "time.json" };
-
-        // Validate a data folder at the given moment
-        public static List<WallDataFinding> Run(string dataFolder, ValidationMoment moment)
+        // Validate a data folder at the given moment (families and rules: the app's, or a test's)
+        public static List<WallDataFinding> Run(string dataFolder, ValidationMoment moment, WallDocumentFamilyRegistry families = null,
+            IEnumerable<IWallDocumentRules> rules = null)
         {
+            families ??= AppDocumentFamilies.Build();
             var findings = new List<WallDataFinding>();
             if (!Directory.Exists(dataFolder))
             {
@@ -51,25 +55,30 @@ namespace TileStories.Editor
                 return findings;
             }
 
+            var keys = Directory.GetFiles(dataFolder, "*.json", SearchOption.AllDirectories)
+                .Select(path => path.Substring(dataFolder.TrimEnd('/', '\\').Length + 1).Replace('\\', '/')).ToList();
+            var unowned = WallDocumentFamilyRegistry.Unowned(families.All, keys);
+            foreach (string key in unowned)
+                findings.Add(new WallDataFinding(true, key, "this file is not one of the wall's data files (V5); move it out of Data/"));
+
+            // - the config's files by key, and each record family's file
             var files = new SortedDictionary<string, JsonObject>(StringComparer.Ordinal);
-            foreach (string path in Directory.GetFiles(dataFolder, "*.json", SearchOption.AllDirectories))
+            var records = new SortedDictionary<string, JsonObject>(StringComparer.Ordinal);
+            foreach (string key in keys.Except(unowned))
             {
-                string key = path.Substring(dataFolder.TrimEnd('/', '\\').Length + 1).Replace('\\', '/');
-                if (OtherOwnersFiles.Contains(key)) continue;
-                string family = WallDataFileMap.FamilyOf(key);
-                if (family == null)
+                try
                 {
-                    findings.Add(new WallDataFinding(true, key, "this file is not one of the wall's data files (V5); move it out of Data/"));
-                    continue;
+                    var tree = (JsonObject)JsonTree.Parse(File.ReadAllText(Path.Combine(dataFolder, key)));
+                    (families.FamilyOf(key).IsConfig ? files : records)[key] = tree;
                 }
-                try { files[key] = (JsonObject)JsonTree.Parse(File.ReadAllText(path)); }
                 catch (Exception e) when (e is FormatException || e is InvalidCastException)
                 {
                     findings.Add(new WallDataFinding(true, key, "this file is not a JSON object (" + e.Message + ")"));
                 }
             }
 
-            foreach (var file in files) CheckFile(file.Key, file.Value, moment, findings);
+            foreach (var file in files) CheckFile(file.Key, file.Value, families.FamilyOf(file.Key), moment, findings);
+            foreach (var file in records) CheckRecordFile(file.Key, file.Value, families.FamilyOf(file.Key), moment, findings);
             CheckPlaceOrder(files, findings);
             if (findings.Any(f => f.IsError)) return findings;
 
@@ -83,29 +92,52 @@ namespace TileStories.Editor
             CheckLanguages(config, files, findings);
             foreach (var issue in WallConfigChecks.All(config))
                 findings.Add(new WallDataFinding(false, issue.subject, issue.problem + (string.IsNullOrEmpty(issue.fixHint) ? "" : " " + issue.fixHint)));
+
+            var documents = new WallDocumentSet { Config = config };
+            foreach (var file in records)
+            {
+                var family = families.FamilyOf(file.Key);
+                documents.Records[family.Id] = JsonUtility.FromJson(file.Value.ToCompact(), family.RecordType);
+            }
+            foreach (var familyRules in rules ?? WallDocumentRules.All) familyRules.Validate(documents, moment, findings);
             return findings;
         }
 
         // The errors only (what cancels a build)
         public static List<WallDataFinding> Errors(IEnumerable<WallDataFinding> findings) => findings.Where(f => f.IsError).ToList();
 
-        // V1, V2, V3 and V5's switch rule for one file
-        private static void CheckFile(string key, JsonObject doc, ValidationMoment moment, List<WallDataFinding> findings)
+        // V1 for one file of any family: its format is the family's id, its version a whole number the family knows
+        private static void CheckHeader(string key, JsonObject doc, WallDocumentFamily family, ValidationMoment moment, List<WallDataFinding> findings)
         {
-            string family = WallDataFileMap.FamilyOf(key);
             string format = (doc.Get("format") as JsonString)?.Value;
-            if (format != family)
-                findings.Add(new WallDataFinding(true, key, "its format is '" + format + "' but a file at this path holds '" + family + "' (V1)"));
+            if (format != family.Id)
+                findings.Add(new WallDataFinding(true, key, "its format is '" + format + "' but a file at this path holds '" + family.Id + "' (V1)"));
             var version = doc.Get("version") as JsonNumber;
             if (version == null || version.Value != Math.Floor(version.Value))
                 findings.Add(new WallDataFinding(true, key, "it has no whole-number version (V1)"));
-            else if (version.Value > WallDataFileMap.CurrentVersion)
+            else if (version.Value > family.Version)
                 findings.Add(new WallDataFinding(true, key, "it was made by a newer Editor (version " + version.Text + ") (V1)"));
-            else if (moment == ValidationMoment.Build && version.Value < WallDataFileMap.CurrentVersion)
+            else if (moment == ValidationMoment.Build && version.Value < family.Version)
                 findings.Add(new WallDataFinding(true, key, "it is version " + version.Text + "; open the POI Editor and Save to migrate it (V1)"));
+        }
+
+        // V1 and V2 for a record family's file: its header, and no key outside its record's fields
+        private static void CheckRecordFile(string key, JsonObject doc, WallDocumentFamily family, ValidationMoment moment, List<WallDataFinding> findings)
+        {
+            CheckHeader(key, doc, family, moment, findings);
+            var allowed = new HashSet<string>(JsonTree.HeaderKeys);
+            foreach (string field in SerializedFieldNames(family.RecordType)) allowed.Add(field);
+            foreach (string stray in doc.Keys.Where(k => !allowed.Contains(k)))
+                findings.Add(new WallDataFinding(moment == ValidationMoment.Build, key, "the key '" + stray + "' is not part of this file (misspelt or left over) (V2)"));
+        }
+
+        // V1, V2, V3 and V5's switch rule for one file of the config's families
+        private static void CheckFile(string key, JsonObject doc, WallDocumentFamily family, ValidationMoment moment, List<WallDataFinding> findings)
+        {
+            CheckHeader(key, doc, family, moment, findings);
 
             var allowed = new HashSet<string>(JsonTree.HeaderKeys);
-            if (family == WallDataFileMap.PlaceFamily)
+            if (family.IsFolder)
             {
                 string id = (doc.Get("id") as JsonString)?.Value;
                 string fileId = key.Substring(WallDataFileMap.PlacesFolder.Length + 1, key.Length - WallDataFileMap.PlacesFolder.Length - 1 - ".json".Length);
@@ -115,7 +147,7 @@ namespace TileStories.Editor
             }
             else
             {
-                var row = WallDataFileMap.NodeFiles.First(f => f.Family == family);
+                var row = WallDataFileMap.NodeFiles.First(f => f.Family == family.Id);
                 foreach (var k in row.Keys) allowed.Add(k.FileKey);
                 if (key == WallDataFileMap.WallFile) allowed.Add(WallDataFileMap.PlaceOrderKey);
                 CheckNoDeveloperSwitch(key, doc, row, findings);

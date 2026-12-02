@@ -15,6 +15,13 @@ namespace TileStories.Editor
     // fixtures, and M2 turns it on with ProfileValues (Q1 (a)).
     public static class WallDataMigrator
     {
+        // A file of the family from its version up to the family's; a record family has no step yet (its owner's rules bring the first)
+        public static JsonObject Migrate(JsonObject tree, WallDocumentFamily family, int from)
+        {
+            if (!family.IsConfig) throw new InvalidOperationException("no migration step from version " + from + " for " + family.Id);
+            return Migrate(tree, family.Id, from, family.Version);
+        }
+
         // Run the steps from -> to over one file of the family; throws InvalidOperationException when a step is missing
         public static JsonObject Migrate(JsonObject tree, string family, int from, int to, IReadOnlyList<string> languages = null,
             IReadOnlyList<string> audiences = null)

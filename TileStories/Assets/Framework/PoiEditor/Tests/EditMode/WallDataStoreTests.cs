@@ -7,6 +7,7 @@ using UnityEngine;
 using TileStories.Data;
 using TileStories.Tests;
 using TileStories.Wall;
+using TileStories.WallTime;
 
 namespace TileStories.Editor.Tests
 {
@@ -41,7 +42,103 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(JsonUtility.ToJson(TestWall.Load()), JsonUtility.ToJson(load.Config), "the Editor and Play Mode load the same wall");
             Assert.AreEqual("painting", load.Config.card_settings.demo_card.poi_id, "the switches given are applied");
             Assert.Greater(load.SavedTexts.Count, 20, "every file's text is kept for Save to compare");
-            Assert.IsFalse(load.SavedTexts.ContainsKey("time.json"), "time.json is WallTime's, not the config's");
+            Assert.IsTrue(load.SavedTexts.ContainsKey(WallTimeRegistrations.Time.Path), "a record family's file is one of the wall's documents");
+            Assert.AreEqual(2, load.Documents.Record(WallTimeRegistrations.Time).axes.Count, "and its record is loaded with the wall");
+        }
+
+        // A byte-for-byte copy of the real LivingRoom's data folder (every family's files)
+        private string CopyOfTheLivingRoom()
+        {
+            string copy = Path.Combine(_dir, "Copy");
+            foreach (string path in Directory.GetFiles(TestPaths.WallData, "*.json", SearchOption.AllDirectories))
+            {
+                string target = Path.Combine(copy, path.Substring(TestPaths.WallData.Length + 1));
+                Directory.CreateDirectory(Path.GetDirectoryName(target));
+                File.Copy(path, target);
+            }
+            return copy;
+        }
+
+        private static SortedDictionary<string, string> BytesOf(string folder)
+        {
+            var bytes = new SortedDictionary<string, string>(System.StringComparer.Ordinal);
+            foreach (string path in Directory.GetFiles(folder, "*", SearchOption.AllDirectories))
+                bytes[path.Substring(folder.Length + 1).Replace('\\', '/')] = System.Convert.ToBase64String(File.ReadAllBytes(path));
+            return bytes;
+        }
+
+        [Test]
+        public void OpenAndSave_AndWriteFolder_LeaveEveryFileOfTheLivingRoom_ByteIdentical_TheTimeIncluded()
+        {
+            string copy = CopyOfTheLivingRoom();
+            var before = BytesOf(copy);
+            Assert.Greater(before.Count, 20, "precondition: the copy holds the wall's files");
+            Assert.IsTrue(before.ContainsKey(WallTimeRegistrations.Time.Path), "precondition: the time's file is in the copy");
+
+            var load = WallDataStore.LoadAuthoring(copy, null);
+            CollectionAssert.IsEmpty(load.Refused);
+            var saved = WallDataStore.Save(copy, load.Documents, load.SavedTexts, out _);
+            CollectionAssert.IsEmpty(saved.Written, "nothing changed: nothing is written");
+            CollectionAssert.IsEmpty(saved.Deleted);
+            CollectionAssert.AreEqual(before, BytesOf(copy), "open + Save: every file present and byte-identical");
+
+            WallDataStore.WriteFolder(copy, load.Config);
+            CollectionAssert.AreEqual(before, BytesOf(copy), "WriteFolder: the same, and it never removes a record family's file");
+
+            // - the old delete loops: a Save that knows the time's text and holds no record must still leave its file
+            var configOnly = WallDataStore.Save(copy, load.Config, load.SavedTexts, out _);
+            CollectionAssert.IsEmpty(configOnly.Deleted, "a Save never deletes a file its config did not write");
+            CollectionAssert.AreEqual(before, BytesOf(copy));
+        }
+
+        [Test]
+        public void AnEditOfATimeField_IsOneStep_UndoRestoresTheFilesText_RedoTheEdit_AndSaveWritesOnlyThatFile()
+        {
+            string copy = CopyOfTheLivingRoom();
+            string file = Path.Combine(copy, WallTimeRegistrations.Time.Path);
+            string original = File.ReadAllText(file);
+            var families = TileStories.AppShell.AppDocumentFamilies.Build();
+            var load = WallDataStore.LoadAuthoring(copy, null, families);
+            var documents = load.Documents;
+            var history = new DocumentHistory();
+
+            var before = documents.Texts(families);
+            int homeMinutes = documents.Record(WallTimeRegistrations.Time).rules.home_min;
+            documents.Record(WallTimeRegistrations.Time).rules.home_min = homeMinutes + 15;
+            var after = documents.Texts(families);
+            var step = history.Record(before, after, null);
+            CollectionAssert.AreEqual(new[] { WallTimeRegistrations.Time.Path }, step.Keys, "one step, one document: the time's");
+
+            var edited = WallDataStore.Save(copy, documents, load.SavedTexts, out _, families);
+            CollectionAssert.AreEqual(new[] { WallTimeRegistrations.Time.Path }, edited.Written, "Save writes only the time's file");
+            string editedText = File.ReadAllText(file);
+            StringAssert.Contains("\"home_min\": " + (homeMinutes + 15), editedText);
+            Assert.AreNotEqual(original, editedText);
+
+            documents.Restore(DocumentHistory.Applied(documents.Texts(families), history.Undo(), undo: true), families);
+            Assert.AreEqual(homeMinutes, documents.Record(WallTimeRegistrations.Time).rules.home_min, "one Undo");
+            var undone = WallDataStore.Save(copy, documents, load.SavedTexts, out _, families);
+            CollectionAssert.AreEqual(new[] { WallTimeRegistrations.Time.Path }, undone.Written);
+            Assert.AreEqual(original, File.ReadAllText(file), "Undo + Save: the file's text as it was, byte for byte");
+
+            documents.Restore(DocumentHistory.Applied(documents.Texts(families), history.Redo(), undo: false), families);
+            Assert.AreEqual(homeMinutes + 15, documents.Record(WallTimeRegistrations.Time).rules.home_min, "Redo: the edit");
+            WallDataStore.Save(copy, documents, load.SavedTexts, out _, families);
+            Assert.AreEqual(editedText, File.ReadAllText(file));
+            Assert.IsFalse(history.CanRedo);
+        }
+
+        [Test]
+        public void AWallWithoutTheTimesFile_GetsNone_UntilItsRecordChanges()
+        {
+            var load = WallDataStore.LoadAuthoring(Data, null);
+            string file = Path.Combine(Data, WallTimeRegistrations.Time.Path);
+            Assert.IsFalse(File.Exists(file), "precondition: the hand-made wall has no time");
+            CollectionAssert.IsEmpty(WallDataStore.Save(Data, load.Documents, load.SavedTexts, out _).Written, "a fresh record writes no file");
+
+            load.Documents.Record(WallTimeRegistrations.Time).rules.home_min = 5;
+            CollectionAssert.AreEqual(new[] { WallTimeRegistrations.Time.Path }, WallDataStore.Save(Data, load.Documents, load.SavedTexts, out _).Written);
+            StringAssert.StartsWith("{\n  \"format\": \"time\",\n  \"version\": 1,", File.ReadAllText(file), "the family's header, not the record's fields");
         }
 
         [Test]

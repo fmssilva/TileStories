@@ -8,13 +8,17 @@ namespace TileStories.Editor
     // Every [EditorPart(id)] drawer of the POI Editor, found once through Unity's TypeCache, and the checks that keep the index and the
     // drawers in step (`_6.1_Editor_Index/README.md` "How Unity reads it" 3 and 5; EDITOR_INDEX 5.8): the Unity twin of the Lab's tree.js
     // placement checks, run by EditorPartRegistryTests.
-    //   - A part must have a drawer when Unity holds it already (status Unity-only) or its node is built now (block M1), unless it is a
-    //     LAB part (Unity never builds it) or its node's work is a Unity tool (the Scene view, Timeline...: the hand-off is the tool).
+    //   - A part must have a drawer when Unity holds it already (status Unity-only) or its node's block is built (BuiltBlocks, an exact
+    //     match: a compound block as "M1 . M12" is not required), unless it is a LAB part (Unity never builds it) or its node's work
+    //     is a Unity tool (the Scene view, Timeline...: the hand-off is the tool).
+    //   - A drawer is a static `void Draw(EditorPartContext)` of a class of this assembly, or (legacy) an instance method of
+    //     POIEditorToolWindow with no parameters. Only the TileStories.Editor assembly is read.
     //   - A drawer's id names a part of the index or a list node's items; a part another drawer covers needs none of its own.
     //   - A row's `to` names a node by its number.
     public static class EditorPartRegistry
     {
-        public const string BuiltNowBlock = "M1";
+        // The blocks whose parts must have a drawer: each block's gate adds its id
+        public static readonly IReadOnlyCollection<string> BuiltBlocks = new[] { "M1" };
 
         private static Dictionary<string, MethodInfo> _drawers;
         private static Dictionary<string, string> _coveredBy;
@@ -32,38 +36,66 @@ namespace TileStories.Editor
             if (_drawers != null) return;
             _drawers = new Dictionary<string, MethodInfo>();
             _coveredBy = new Dictionary<string, string>();
-            _problems = new List<string>();
-            foreach (var method in TypeCache.GetMethodsWithAttribute<EditorPartAttribute>())
+            // - this assembly only: a method marked in a test or dev assembly is never a drawer
+            var methods = TypeCache.GetMethodsWithAttribute<EditorPartAttribute>()
+                .Where(m => m.DeclaringType != null && m.DeclaringType.Assembly == typeof(EditorPartRegistry).Assembly);
+            _problems = Read(methods, _drawers, _coveredBy);
+        }
+
+        // Read the marked methods into drawers by part id and the parts they cover; returns the ones that cannot be drawers (neither
+        // form, or a second drawer of one id)
+        public static List<string> Read(IEnumerable<MethodInfo> methods, IDictionary<string, MethodInfo> drawers, IDictionary<string, string> coveredBy)
+        {
+            var problems = new List<string>();
+            foreach (var method in methods)
             {
                 var part = method.GetCustomAttribute<EditorPartAttribute>();
                 string where = method.DeclaringType?.Name + "." + method.Name;
-                if (method.DeclaringType != typeof(POIEditorToolWindow) || method.IsStatic || method.GetParameters().Length > 0
-                    || method.ReturnType != typeof(void))
+                if (!IsStaticDrawer(method) && !IsWindowDrawer(method))
                 {
-                    _problems.Add(where + " (part " + part.Id + "): a drawer is an instance method of POIEditorToolWindow, void, with no parameters");
+                    problems.Add(where + " (part " + part.Id + "): a drawer is `static void Draw(EditorPartContext)`, or an instance method of "
+                        + "POIEditorToolWindow, void, with no parameters");
                     continue;
                 }
-                if (_drawers.TryGetValue(part.Id, out var other))
+                if (drawers.TryGetValue(part.Id, out var other))
                 {
-                    _problems.Add("part " + part.Id + " has two drawers: " + other.Name + " and " + method.Name);
+                    problems.Add("part " + part.Id + " has two drawers: " + other.Name + " and " + method.Name);
                     continue;
                 }
-                _drawers[part.Id] = method;
-                foreach (string covered in part.Covers) _coveredBy[covered] = part.Id;
+                drawers[part.Id] = method;
+                foreach (string covered in part.Covers) coveredBy[covered] = part.Id;
             }
+            return problems;
         }
 
-        // The parts that must have a drawer now, by the rule above
-        public static IEnumerable<(EditorIndex.Node Node, EditorIndex.Part Part)> Required(EditorIndex index) =>
-            index.AllNodes()
+        // A domain's drawer: static, void, one EditorPartContext
+        public static bool IsStaticDrawer(MethodInfo method)
+        {
+            var parameters = method.GetParameters();
+            return method.IsStatic && method.ReturnType == typeof(void) && parameters.Length == 1
+                && parameters[0].ParameterType == typeof(EditorPartContext);
+        }
+
+        // The legacy form: an instance method of the window, void, no parameters
+        private static bool IsWindowDrawer(MethodInfo method) =>
+            method.DeclaringType == typeof(POIEditorToolWindow) && !method.IsStatic && method.GetParameters().Length == 0
+            && method.ReturnType == typeof(void);
+
+        // The parts that must have a drawer now, by the rule above (builtBlocks: BuiltBlocks, or a test's set)
+        public static IEnumerable<(EditorIndex.Node Node, EditorIndex.Part Part)> Required(EditorIndex index, ICollection<string> builtBlocks = null)
+        {
+            builtBlocks ??= (ICollection<string>)BuiltBlocks;
+            return index.AllNodes()
                 .Where(n => string.IsNullOrEmpty(n.UnityTool))
                 .SelectMany(n => n.Parts.Select(p => (n, p)))
                 .Where(x => x.p.Flag != EditorIndex.FlagLab
-                    && (x.p.Status == EditorIndex.StatusUnityOnly || x.n.Block == BuiltNowBlock));
+                    && (x.p.Status == EditorIndex.StatusUnityOnly || builtBlocks.Contains(x.n.Block)));
+        }
 
         // "<part> on <node>" for every required part with no drawer of its own and none covering it
-        public static List<string> MissingDrawers(EditorIndex index, ICollection<string> drawerIds, ICollection<string> coveredIds) =>
-            Required(index).Where(x => !drawerIds.Contains(x.Part.Id) && !coveredIds.Contains(x.Part.Id))
+        public static List<string> MissingDrawers(EditorIndex index, ICollection<string> drawerIds, ICollection<string> coveredIds,
+            ICollection<string> builtBlocks = null) =>
+            Required(index, builtBlocks).Where(x => !drawerIds.Contains(x.Part.Id) && !coveredIds.Contains(x.Part.Id))
                 .Select(x => x.Part.Id + " on " + x.Node.Number + " " + x.Node.Name).ToList();
 
         // Every drawer or covered id the index does not hold (as a part, or as a list node's items)

@@ -33,10 +33,9 @@ namespace TileStories.Wall
     // The ONE table of the wall's data files (`_6.3_M1_Data_Kit/files.md`, the C# twin of livingroom_split.py's NODE_FILES,
     // EDITOR_STATE and PLACE_ORDER_KEY): every WallConfigData path has exactly one home -- a node file's key, a place file, or the
     // developer switches, which are Editor state and never wall data. WallDataFileMapTests walks the model to prove it.
+    // The table's rows are Wall's document families (WallRegistrations): their versions and "which family owns this file" live there.
     public static class WallDataFileMap
     {
-        // Every family's current version (M1 ships every family at 1)
-        public const int CurrentVersion = 1;
         public const string PlacesFolder = "places";
         public const string PlaceFamily = "place";
         public const string PlacesPath = "pois";
@@ -78,17 +77,6 @@ namespace TileStories.Wall
 
         // The developer switches' family name (Editor state, never a file)
         public const string DeveloperSwitchesFamily = "dev";
-
-        // The family of a document key: a node file's, "place" for places/<id>.json, "dev" for the developer switches; null otherwise
-        public static string FamilyOf(string documentKey)
-        {
-            if (documentKey == null) return null;
-            if (documentKey.StartsWith(PlacesFolder + "/", System.StringComparison.Ordinal)) return PlaceFamily;
-            if (documentKey == WallDataFiles.DeveloperSwitchesKey) return DeveloperSwitchesFamily;
-            foreach (var file in NodeFiles)
-                if (file.Path == documentKey) return file.Family;
-            return null;
-        }
 
         // A place's file path from the data folder
         public static string PlaceFile(string placeId) => PlacesFolder + "/" + placeId + ".json";

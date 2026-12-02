@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -53,6 +54,51 @@ namespace TileStories.Editor.Tests
                 EditorPartRegistry.MissingDrawers(Index, drawers.Where(d => d != "g:0").ToList(), covered), "a node without its drawer fails");
             CollectionAssert.Contains(EditorPartRegistry.MissingDrawers(Index, drawers, new List<string>()), "tpl:blocks on 4.5 Templates",
                 "the block templates have no drawer of their own: the Block Library covers them");
+        }
+
+        [Test]
+        public void BuiltBlocks_IsASet_AndAPartOfASecondBuiltBlockWithoutADrawer_IsReported()
+        {
+            CollectionAssert.Contains(EditorPartRegistry.BuiltBlocks, "M1");
+            var made = EditorIndex.Parse("{\"tabs\":[{\"id\":\"t\",\"nodes\":["
+                + "{\"id\":\"a\",\"number\":\"1.1\",\"name\":\"First\",\"block\":\"M1\",\"parts\":[{\"id\":\"p:one\",\"name\":\"One\",\"status\":\"decided\"}]},"
+                + "{\"id\":\"b\",\"number\":\"1.2\",\"name\":\"Second\",\"block\":\"M2.0\",\"parts\":[{\"id\":\"p:two\",\"name\":\"Two\",\"status\":\"decided\"}]},"
+                + "{\"id\":\"c\",\"number\":\"1.3\",\"name\":\"Both\",\"block\":\"M1 \u00b7 M2.0\",\"parts\":[{\"id\":\"p:both\",\"name\":\"Both\",\"status\":\"decided\"}]}]}]}");
+            var drawers = new List<string> { "p:one" };
+            var none = new List<string>();
+            CollectionAssert.IsEmpty(EditorPartRegistry.MissingDrawers(made, drawers, none, new[] { "M1" }), "only M1 built: its part has its drawer");
+            CollectionAssert.AreEqual(new[] { "p:two on 1.2 Second" }, EditorPartRegistry.MissingDrawers(made, drawers, none, new[] { "M1", "M2.0" }),
+                "a second built block: its part without a drawer fails; a compound block is not required");
+        }
+
+        [EditorPart("planted:static")]
+        private static void PlantedStaticDrawer(EditorPartContext ctx) { }
+
+        [EditorPart("planted:wrong")]
+        private static void PlantedWrongSignature(EditorPartContext ctx, int extra) { }
+
+        [EditorPart("planted:static")]
+        private static void PlantedSecondOfOneId(EditorPartContext ctx) { }
+
+        private static MethodInfo Planted(string name) => typeof(EditorPartRegistryTests).GetMethod(name, BindingFlags.NonPublic | BindingFlags.Static);
+
+        [Test]
+        public void AStaticDrawer_IsAccepted_AWrongSignatureAndASecondOfOneId_AreReported_AndOnlyTheEditorAssemblyIsRead()
+        {
+            var drawers = new Dictionary<string, MethodInfo>();
+            var covered = new Dictionary<string, string>();
+            CollectionAssert.IsEmpty(EditorPartRegistry.Read(new[] { Planted(nameof(PlantedStaticDrawer)) }, drawers, covered));
+            CollectionAssert.AreEqual(new[] { "planted:static" }, drawers.Keys);
+
+            var problems = EditorPartRegistry.Read(new[] { Planted(nameof(PlantedWrongSignature)), Planted(nameof(PlantedSecondOfOneId)) }, drawers, covered);
+            Assert.AreEqual(2, problems.Count);
+            StringAssert.Contains("PlantedWrongSignature (part planted:wrong): a drawer is `static void Draw(EditorPartContext)`", problems[0]);
+            StringAssert.Contains("part planted:static has two drawers", problems[1]);
+
+            // - the three planted methods above sit in the test assembly: the registry never reads them
+            CollectionAssert.IsEmpty(EditorPartRegistry.Drawers.Keys.Where(id => id.StartsWith("planted:")));
+            Assert.IsTrue(EditorPartRegistry.IsStaticDrawer(EditorPartRegistry.Drawers["wall:time"]), "the wall's time is drawn by a static drawer");
+            Assert.AreEqual("WallTimeEditorPart", EditorPartRegistry.Drawers["wall:time"].DeclaringType.Name);
         }
 
         [Test]

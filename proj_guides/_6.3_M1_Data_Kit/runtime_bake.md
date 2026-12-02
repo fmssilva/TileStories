@@ -11,8 +11,7 @@ Sources: `_6.0` §3, `data.md` §3.3, §3.10 and §4, and `verdict_structure.md`
 
 | Moment | What happens | Code (new) |
 |---|---|---|
-| **Every player build** | `WallDataBakeStep : IPreprocessBuildWithReport` (runs before the build's own steps):<br>1. For each wall whose scene is in the build: load `Data/`.<br>2. Run `WallDataValidator` in **blocking** mode: an error cancels the build with the findings by name.<br>3. Bake into `StreamingAssets/<Wall>/`. | `Editor/Baker/WallDataBakeStep.cs`, `WallDataBaker.cs` (fills today's empty `Editor/Baker/`) |
-| **On demand** | Menu **TileStories › Data › Bake wall data**: the same bake, for inspecting the output or for a device run without a full build pipeline | the same `WallDataBaker` |
+| **Every player build** | `WallDataBakeStep : IPreprocessBuildWithReport` (runs before the build's own steps), the ONE bake step, automatic, no menu:<br>1. Remove every `StreamingAssets/<folder>` that is not a wall of this build (`aa`, Addressables' own, stays): no stale copy ships.<br>2. For each wall whose scene is in the build: load `Data/`.<br>3. Run `WallDataValidator` in **blocking** mode: an error cancels the build with the findings by name.<br>4. Bake into `StreamingAssets/<Wall>/`, every document family (`AppDocumentFamilies.Build()`). | `Editor/Baker/WallDataBakeStep.cs`, `WallDataBaker.cs` (fills today's empty `Editor/Baker/`) |
 | **Play Mode in the Editor** | **No bake.** `AuthoringWallDataSource` reads `Apps/<Wall>/Data/` directly. A saved edit is what Play Mode loads next; an unsaved edit reaches a running wall by the live push (`undo_and_io.md` §3). | `Wall/Data/WallDataSource.cs` |
 | **EditMode tests** | Tests load the authoring tree (`TestWall.Load()`). Only the bake's own test bakes, into a temporary folder. | `Tests/Editor/Data/WallDataBakeTests.cs` |
 
@@ -29,9 +28,21 @@ The developer switches can no longer reach a build: they are not in `Data/`, and
 ## 2 · What the first bake writes (M1)
 
 ```
-StreamingAssets/<Wall>/          generated, git-ignored
-  index.json                     everything the wall needs, in ONE file (the first bake)
+StreamingAssets/<Wall>/          generated, git-ignored (the whole folder)
+  index.header.json              format, runtime version, data hash: read first
+  index.json                     the wall's config, in ONE file (the first bake)
+  <file>.json                    one compact file per RECORD family at its own path (time.json): the authored document without its white space
+  <folder>.json                  one PACKED file per ITEM-FOLDER family (zones, stories...): decided, built with the first such family (M3)
 ```
+
+**Record families** (a family born with its own record, `WallDocumentFamily<T>`): the bake writes the authored file compact; the host reads it with `session.Documents.Read(family, onRead)` (`WallDocuments`), from `Data/` in the Editor and from this copy on a device.
+
+**Item-folder families, the packed file (shape decided; no code until M3's first family):**
+- Android cannot list `StreamingAssets`, so a folder is one file: `StreamingAssets/<Wall>/<folder>.json`.
+- `{"format": "<family>.pack", "version": <the family's version>, "items": [ ... ]}`.
+- `items`: each item's compact document with its own header and `id`, in ordinal id order (an order the visitor sees lives at the list's owner, as `place_order`).
+- Read by `session.Documents.ReadItems(family, onRead)`, once, cached as a record is.
+- Rejected: one file per item + a manifest (N requests on Android); merged into `index.json` (grows the start's parse).
 
 **`index.json`, as M1 writes it:**
 - **Content:** the wall assembled from its documents (`WallDataFiles.Assemble`), as today's `WallConfigData` in its compact JsonUtility form. Three things are left out:
@@ -118,7 +129,7 @@ StreamingAssets/<Wall>/
 
 ## 6 · Git
 
-- Add to `.gitignore`: `/[Aa]ssets/StreamingAssets/*/` and its `.meta` files, except `aa*`, which is Addressables' own and already ignored at `.gitignore:92`.
+- `.gitignore` holds `/[Aa]ssets/StreamingAssets/*/` and `/[Aa]ssets/StreamingAssets/*.meta` (`aa*`, Addressables' own, has its own line): a new family never needs a line.
 - `git rm` the committed `StreamingAssets/LivingRoom/config.json` and `config.json.backup` (with their `.meta` files). This is a developer-run step: the M1 builder does no git writes without the developer's go.
 - The "both copies byte-identical" assertions are replaced by test 1.
 - **Who reads the streaming copy today:** the 19 references to `TestPaths.WallStreamingConfig` are re-pointed to the authoring loader, because in the Editor the authoring tree *is* the source.

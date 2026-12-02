@@ -1,7 +1,11 @@
 using System.IO;
 using System.Linq;
+using System.Collections.Generic;
 using NUnit.Framework;
+using TileStories.AppShell;
 using TileStories.Tests;
+using TileStories.Wall;
+using TileStories.WallTime;
 
 namespace TileStories.Editor.Tests
 {
@@ -36,6 +40,80 @@ namespace TileStories.Editor.Tests
 
         private static WallDataFinding Single(string dataFolder, ValidationMoment moment, string rule) =>
             WallDataValidator.Run(dataFolder, moment).Single(f => f.Message.Contains("(" + rule + ")"));
+
+        // The real LivingRoom's time beside the hand-written copy's files
+        private string CopyTheTime()
+        {
+            string file = Path.Combine(Data, WallTimeRegistrations.Time.Path);
+            File.Copy(Path.Combine(TestPaths.WallData, WallTimeRegistrations.Time.Path), file);
+            return file;
+        }
+
+        [Test]
+        public void TheShippedLivingRoom_HasTheSameFindingsAsBeforeTheFamilies_AndNoneFromItsTime()
+        {
+            foreach (var moment in new[] { ValidationMoment.Load, ValidationMoment.Save, ValidationMoment.Build })
+            {
+                var findings = WallDataValidator.Run(TestPaths.WallData, moment);
+                Assert.AreEqual(2, findings.Count, moment + ": the two config warnings the wall had (a POI with no level, a custom symbol unset)");
+                Assert.IsTrue(findings.All(f => !f.IsError && f.File != WallTimeRegistrations.Time.Path), moment.ToString());
+            }
+        }
+
+        [Test]
+        public void ATimeProblem_JoinsTheFindingsAsAWarning_AtEveryMoment_NamedByItsFile()
+        {
+            string file = CopyTheTime();
+            CollectionAssert.IsEmpty(WallDataValidator.Run(Data, ValidationMoment.Build).Where(f => f.File == WallTimeRegistrations.Time.Path), "the shipped time is clean");
+            File.WriteAllText(file, File.ReadAllText(file).Replace("\"home\": \"c1700\"", "\"home\": \"c9999\""));
+            foreach (var moment in new[] { ValidationMoment.Load, ValidationMoment.Save, ValidationMoment.Build })
+            {
+                var finding = WallDataValidator.Run(Data, moment).Single(f => f.File == WallTimeRegistrations.Time.Path);
+                Assert.IsFalse(finding.IsError, moment + ": a warning, it never blocks");
+                StringAssert.Contains("its home (c9999) is not one of its stops", finding.Message);
+            }
+        }
+
+        [Test]
+        public void ARecordFamilysFile_HasItsHeaderAndKeysChecked_AsEveryFile()
+        {
+            string file = CopyTheTime();
+            string original = File.ReadAllText(file);
+            File.WriteAllText(file, original.Replace("\"format\": \"time\"", "\"format\": \"clock\""));
+            Assert.IsTrue(Single(Data, ValidationMoment.Load, "V1").IsError, "another format at the time's path");
+            File.WriteAllText(file, original.Replace("\"version\": 1", "\"version\": 7"));
+            StringAssert.Contains("newer Editor", Single(Data, ValidationMoment.Load, "V1").Message);
+            File.WriteAllText(file, original.Replace("\"loupe\":", "\"loup\":"));
+            Assert.IsFalse(Single(Data, ValidationMoment.Save, "V2").IsError, "a stray key warns at Save");
+            Assert.IsTrue(Single(Data, ValidationMoment.Build, "V2").IsError, "and stops the build");
+        }
+
+        private sealed class PlantedRules : IWallDocumentRules
+        {
+            public string Family { get; set; }
+            public void Validate(WallDocumentSet documents, ValidationMoment moment, List<WallDataFinding> findings) =>
+                findings.Add(new WallDataFinding(false, "planted.json", "seen " + documents.Languages.Count + " languages"));
+        }
+
+        [Test]
+        public void EveryFamilysRules_NameARegisteredFamily_Once_AndReceiveTheWholeDocumentSet()
+        {
+            var families = AppDocumentFamilies.Build();
+            Assert.Greater(WallDocumentRules.All.Count, 0, "precondition: the time's rules were found");
+            CollectionAssert.IsEmpty(WallDocumentRules.Problems(WallDocumentRules.All, families));
+            CollectionAssert.Contains(WallDocumentRules.All.Select(r => r.Family).ToList(), WallTimeRegistrations.Time.Id);
+
+            var planted = new IWallDocumentRules[] { new PlantedRules { Family = "time" }, new PlantedRules { Family = "time" }, new PlantedRules { Family = "ghost" } };
+            var problems = WallDocumentRules.Problems(planted, families);
+            Assert.AreEqual(2, problems.Count);
+            StringAssert.Contains("the family 'time' has 2 rule sets", problems[0]);
+            StringAssert.Contains("names the family 'ghost', which is not registered", problems[1]);
+            // - PlantedRules sits in the test assembly: the discovery reads the Editor assembly only
+            Assert.IsFalse(WallDocumentRules.All.Any(r => r is PlantedRules));
+
+            var findings = WallDataValidator.Run(TestPaths.WallData, ValidationMoment.Load, families, new[] { planted[0] });
+            Assert.AreEqual("seen 2 languages", findings.Single(f => f.File == "planted.json").Message, "a family's rules read the config beside their record");
+        }
 
         [Test]
         public void TheShippedLivingRoom_HasNoError_AtAnyMoment()
