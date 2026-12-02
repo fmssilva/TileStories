@@ -19,10 +19,10 @@ namespace TileStories.Editor.Tests
     public class DesignSystemEditorTabTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
-        private static readonly string[] Parts = { "ap:tok", "ap:fonts", "ap:icons", "ap:surf", "ap:comp", "ap:uicues", "ap:acts" };
+        private static readonly string[] Parts = { "ap:tok", "ap:uicues", "ap:acts" };
         // Drawn from their rows in the index (EditorRowDrawersTests owns their rows)
-        private static readonly string[] IndexParts = { "ap:look", "ap:type", "ap:frames", "ap:motion" };
-        private static readonly string[] Shows = { "_showTokens", "_showFonts", "_showUiIcons", "_showSurfaces", "_showComponents", "_showCues", "_showActions" };
+        private static readonly string[] IndexParts = { "ap:look", "ap:type", "ap:frames", "ap:motion", "ap:fonts", "ap:icons", "ap:surf", "ap:comp" };
+        private static readonly string[] Shows = { "_showTokens", "_showCues", "_showActions" };
 
         private PoiEditorWindowHost _window;
         // the config as loaded, before the first paint

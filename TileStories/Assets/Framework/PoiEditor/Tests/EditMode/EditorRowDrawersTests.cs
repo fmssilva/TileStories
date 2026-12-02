@@ -25,7 +25,7 @@ namespace TileStories.Editor.Tests
     public class EditorRowDrawersTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
-        private static readonly string[] OpenParts = { "ap:look", "ap:motion", "ap:type", "ap:frames", "pol:perf", "p:x" };
+        private static readonly string[] OpenParts = { "ap:look", "ap:motion", "ap:type", "ap:frames", "ap:fonts", "ap:icons", "ap:surf", "ap:comp", "pol:perf", "p:x" };
 
         private PoiEditorWindowHost _window;
         // Each row drawn on the last repaint, in order: id -> (family, label, help, value)
@@ -54,6 +54,7 @@ namespace TileStories.Editor.Tests
             EditorPartContext.FoldoutProbe = null;
             foreach (string part in OpenParts) EditorPartContext.SetOpen(part, null, false);
             EditorPartContext.SetOpen("p:x", "r.more", false);
+            EditorPartContext.SetOpen("ap:comp", "app.design-system.components", false);
             _window?.Close();
             _window = null;
             foreach (var left in Resources.FindObjectsOfTypeAll<PlantedWindow>()) left.Close();
@@ -255,6 +256,78 @@ namespace TileStories.Editor.Tests
             Assert.Greater(frames.Count, 0, "precondition: the frames folder holds pictures");
             StringAssert.StartsWith(frames.Count + " pictures: " + frames[0], Value("app.design-system.primitives.playful-frames"));
             foreach (string role in TsText.Roles) StringAssert.Contains(EditorRowDrawers.NameOf(role), Value("app.design-system.primitives.type-roles"));
+        }
+
+        // The rows of a node the way the outline draws them: its parts in order, each part's rows in order; the components list is
+        // drawn by its own drawer (a foldout), so its nested rows stand for it
+        private static IEnumerable<EditorIndex.Row> DrawnOrder(EditorIndex.Node node) =>
+            node.Parts.Where(p => p.Flag != EditorIndex.FlagLab).SelectMany(p => node.RowsOf(p.Id)).Where(r => r.Flag != EditorIndex.FlagLab)
+                .SelectMany(r => r.Kind == EditorIndex.KindList ? r.Rows : new List<EditorIndex.Row> { r });
+
+        [UnityTest]
+        public IEnumerator PrimitivesAndComponents_DrawTheIndexsRows_InOrder_WithTheirOwnersValues_AndTheRefsJump()
+        {
+            EditorPartContext.SetOpen("ap:comp", "app.design-system.components", true);
+            yield return OpenApp(TestWall.Load());
+            foreach (string part in new[] { "ap:fonts", "ap:icons", "ap:surf", "ap:comp" })
+                Assert.IsFalse(EditorPartRegistry.Drawers.ContainsKey(part), part + ": no hand drawer, drawn from its rows");
+            var primitives = DrawnOrder(Node("1.2.3")).ToList();
+            var components = DrawnOrder(Node("1.2.4")).ToList();
+            Assert.AreEqual((8, 7), (primitives.Count, components.Count), "precondition: 1.2.3's eight rows, 1.2.4's seven lines (the list stands for its nested row)");
+            foreach (var (node, rows) in new[] { (Node("1.2.3"), primitives), (Node("1.2.4"), components) })
+            {
+                var drawn = _drawn.Where(d => rows.Any(r => r.Id == d.Id)).ToList();
+                CollectionAssert.AreEqual(rows.Select(r => r.Id), drawn.Select(d => d.Id), node.Number + ": every row, in the index's order");
+                foreach (var row in rows)
+                {
+                    var d = drawn.Single(x => x.Id == row.Id);
+                    if (d.Family == "planned")
+                        Assert.AreEqual(EditorRowDispatch.PlannedLine(node, row), d.Label, row.Id + ": a dimmed line with its block");
+                    else
+                        Assert.AreEqual((row.Name, row.Help), (d.Label, d.Help), row.Id + ": the index's name and (i)");
+                }
+            }
+            Assert.AreEqual("Components (" + DesignRows.ComponentLines().Count + ")", _foldouts["ap:comp/app.design-system.components"], "the list is a foldout over the kit's families");
+            Assert.AreEqual("Fonts", _foldouts["ap:fonts"], "the part's foldout is named by the index");
+
+            string Value(string id) => _drawn.Single(d => d.Id == id).Value;
+            var type = Table.Type;
+            Assert.AreEqual(DesignRows.FontsLine(), Value("app.design-system.fonts"));
+            foreach (string face in new[] { type.DisplayFont, type.BodyFont, type.BodyMediumFont, type.BodyBoldFont })
+                StringAssert.Contains(face, Value("app.design-system.fonts"), "every face of the theme's type");
+            foreach (var style in Table.Options("style").Where(o => o.Type != null && !string.IsNullOrEmpty(o.Type.DisplayFont)))
+                StringAssert.Contains(style.Type.DisplayFont, Value("app.design-system.fonts"), style.Option + "'s display face");
+            Assert.Greater(UiIcons.All.Count, 0, "precondition: the icon set is not empty");
+            StringAssert.StartsWith(UiIcons.All.Count + " line icons: ", Value("app.design-system.ui-icons"));
+            foreach (string icon in UiIcons.All.Keys) StringAssert.Contains(icon, Value("app.design-system.ui-icons"));
+            foreach (string kind in TsPanel.Kinds) StringAssert.Contains(EditorRowDrawers.NameOf(kind), Value("app.design-system.primitives.surfaces"));
+            foreach (string doodles in new[] { "app.design-system.playful-s-doodles-in-ui-icons" })
+                StringAssert.EndsWith("planned, M15", _drawn.Single(d => d.Id == doodles).Label);
+
+            var lines = DesignRows.ComponentLines().ToDictionary(l => l.Family, l => l.Variants);
+            void Has(string family, IEnumerable<string> variants) { foreach (string v in variants) StringAssert.Contains(EditorRowDrawers.NameOf(v), lines[family], family + " lists " + v); }
+            Has("Button", TsButton.Kinds.Concat(TsButton.Roles));
+            Has("Icon button", TsIconButton.Kinds);
+            Has("Chip", TsChip.Kinds);
+            Has("Notice", TsNotice.Kinds.Concat(TsNotice.Statuses));
+            Has("Panel", TsPanel.Kinds);
+            Has("Choice", TsChoice.Layouts);
+            foreach (string size in TsButton.Sizes) StringAssert.Contains(size.ToUpperInvariant(), lines["Button"], "the button's sizes");
+
+            // - the three references: each shows its node's tab on a real input event
+            foreach (var (id, node, tab) in new[]
+            {
+                ("app.design-system.ui-components.components-navigation-bar", "4.6 Card Controls", "card"),
+                ("app.design-system.ui-components.components-pointer", "1.3.4 Main AR screen", "app"),
+                ("app.design-system.the-card-only-parts", "4.6 Card Controls", "card"),
+            })
+            {
+                _window.SetWindowField("_selectedTab", "app");
+                yield return Repaint();
+                Assert.AreEqual(("ref", node), (_drawn.Single(d => d.Id == id).Family, _drawn.Single(d => d.Id == id).Value), id + ": its `to` resolves");
+                Pick(id, "go");
+                Assert.AreEqual(tab, typeof(POIEditorToolWindow).GetField("_selectedTab", Instance).GetValue(_window.Editor), id + ": it shows its node's tab");
+            }
         }
 
         // ---- a planted index on a host of the test's own: a switch, a nested group over an item's field, a row not bound yet

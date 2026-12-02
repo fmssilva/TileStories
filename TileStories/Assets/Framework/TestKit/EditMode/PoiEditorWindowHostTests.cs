@@ -138,7 +138,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator ThePlacesTab_ShowsTheWallsPoiCount_FromTheListsDrawer()
         {
             var titles = new List<string>();
-            POIEditorToolWindow.OutlineTitleProbe = titles.Add;
+            POIEditorToolWindow.OutlineTitleProbe = (title, chip) => titles.Add(title);
             try
             {
                 var wall = TestWall.Load();

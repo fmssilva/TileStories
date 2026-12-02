@@ -1,42 +1,32 @@
-# Plan tracker: Lab round L3b -- On tap, the developer's review (branch unity/m2-services; Lab paths + EditorIndex.json node 2.7 rows; no git)
+# Plan tracker: Lab round L2e -- App shell, M2 ready (branch unity/m2-services; Lab paths + EditorIndex.json rows of 1.2.1, 1.4, 1.5, 1.7, 0.4; no git)
 
-Brief: `__AI_worker.md` "And now: Lab round L3b" + the Architect's GO. GATE: build 0 (49 s). Heavy lock (shared with a Unity worker) for every test run and index write.
-Answers: Q1 Body colour part (look's + 5 roles; greyed where roles look alike); Q2 only Sheet docks + search summary card + "no room at all" (named); Q3 wide pan while On tap open + Preview "Aim off the wall" Lab toggle (off by default, labStore); Q4 delete --ts-depth-panel; Q5 + test15l [contrast] (overrun accepted); Q6 kit `open` state + test10v once; Q7 itemList o.words:"inline" + o.nest general, 2.7 first user.
-Extra: impossible = greyed with reason; possible-but-poor stays pickable. Float slide eased (motion preset duration), line re-routes instantly.
+Brief: `__AI_worker.md` "And now: Lab round L2e" + the Architect's GO (L3b 80130bf, F0b1 6121aba in). Heavy lock (shared with Unity F0b2) for every build, test, print, index write; re-read the index before each write.
+Plan answers (taken): Q1 the selection below; Q2 one 1.5 passive list + generated owner lines; Q3 consent ages as data (study 18, metrics 13); Q4 tablet 820x1180 + check 800x1280. Default device stays phone portrait.
+Budget stop: 1, 2, 3; then 4-8, then additions A-D (drop from the end).
 
-- [x] 1 Body first; needs on dependents; uses; greyed options; Body/Recipe cascade named; selftest skips disabled
-- [x] 2 Turn: persistent spot, clamp into band, eased slide; no slim, dock only Sheet/find/no room
-- [x] 3 Bunch: main string to the balloon's tie, ties on it, compact seeded minis
-- [x] 5 Picture cover fit + Picture piece
-- [x] 6 Marker show by default + selected state
-- [x] 10 Premium = Fan-out redone (bleed soft scrim from pixels, discs fit the plate, pencil, around)
-- [x] 11 Editor 2.7: no Aa bar; inline labels; Media sub-list inside the Media item; index rows (lock)
-- [x] 4 Body colour part; minis role colours
-- [x] 7 Every Line x body draws or greyed
-- [x] 8 Kit `open` state (button, iconButton, chip) + On tap minis
-- [x] 9 Lift part (flat, lifted, layered) + screen-space line; delete --ts-depth-panel
-- [x] 12 Off-wall pan (On tap open + Preview toggle), pointer, Preview hint
-- [x] 13 Idle/entrance re-check
-- [x] Prints lab2/ + design_review/l3b_ok.html (PT-PT)
-- [x] Tests: test15n(+2) incl. MUTATE twins, test15k, test15l, test15j, test11x, test10x, test10y, test10v, runtest8 -tabs global
-- [x] Docs: PROTOTYPE_STRUCTURE, headers, tests/README, 2.7 rows + render_index --check, _6.9 PORT_MAP
+- [ ] GATE build 0
+- [ ] 1 Formats: D.theme.formats + DEVICES safe insets + ts-fmt-* classes; shell screens per format; old .ph.land/.tablet migrated; prints; test15q [formats]
+- [ ] 2 Unprompted manager: services/unprompted(-plan).js; OFFER_PACE/SYS_ORDER/hand checks merged; 34 rows registered; 1.5 list; scene unprompted_burst; test15q [unprompted]
+- [ ] 3 Instruments: services/study(-plan).js, consent.js (guardian + assent), session file, event list v1, readable id + version in Help/About, researcher tools; test15q [instruments]
+- [ ] 4 Camera ask: denied -> Explore; camera line reworded
+- [ ] 5 States prints; packs storage full + resume; weak Wi-Fi voice, battery saver, call: one line each
+- [ ] 6 Cues: earcons + rise tick as cues; one mix table
+- [ ] 7 Tab 9 Publish view + "+ New wall" popup (kPopup); test15q [publish]
+- [ ] 8 labelNumbers effect; test13d sequence
+- [ ] A itemList words:"inline" (+nest) on 1.3 bar, Explore sections, Onboarding questions, quick icons
+- [ ] B test10v green
+- [ ] C Playful Plaque PT fits 390
+- [ ] D Bunch Media open: sub-buttons off the words
+- [ ] Tests (Feature): test15q + MUTATE, test15k, test15p, test10x, test10y, runtest8 -tabs app,publish, test13d, test9l, test9e, node 13w/13z/14b (+ test10v, test15n for B-D)
+- [ ] Prints design_review/l2e/ + l2e_ok.html (PT-PT); docs: PROTOTYPE_STRUCTURE, SCREENS_MAP, STATE_MAP, headers, render_index --check
 
 ---
 
-# Plan tracker: Unity block M2.0b -- Design system, the hand-off (beside L2; branch unity/m2-services; nothing staged)
+# Plan tracker: Unity block F0b2 -- The rest of 1.2 on rows, scope chip, generated shown (branch unity/m2-services; no git)
 
-Brief: `__AI_worker.md` "And now: Unity block M2.0b" + addendum (test-suite audit 3: Feature cap, CORE = Core PlayMode + full EditMode, CardGallery stays default look). GATE: MCP ok (6000.3.19f1, dark skin), compile clean, ctx.py ok.
-Searches: --find UiMotion / "enter preset play", UiCueService / "ui cue sound", IHaptics / "haptic vibration", ItemListField / "item list drawer", RoughFrame / "rough frame wobble", TsMaskedImage / "masked image shader", BrightLightRule / SetSun, MotionService, PlayOneShot; grep ActionRegistry|Haptic|frameReceived|TransitionEndEvent (kit files only).
-Data home: `Apps/<Wall>/Data/app/design.json` (plan §3 `app/`), record `AppDesignSettings` (Services/Runtime/Data -> TileStories.Data), WallConfigData.app_design: undo, Save, live push for free.
-Budget stop: 1-4 first.
+Brief: `__AI_worker.md` "And now: Unity block F0b2" + the Architect's GO (decisions A B C, 2a-2f, rule extension accepted). Index writes under the heavy lock, re-read first.
 
-- [x] 1 UiMotion (9 presets, pivot arg, exit_fade <-> Lab exit) + PlayMode UiMotionTests
-- [x] 2 UiCueService + UiCueRule + IHaptics (NullHaptics Editor/tests; NiceVibrationsHaptics in AppShell; NV 4.1.2 in Plugins); 6 wavs; Sounds / Vibration switches; kit press = Tap
-- [x] 3 AppActions (boot registry, CardActions) + ItemListField drawer + ItemListEdits
-- [x] 4 Drawers 1.2.1-1.2.5 + 1.3.1 on app/design.json (undo, live push via LivePlayModeDesignApplier); dark-skin captures
-- [ ] 5 Remaining views + card parts + families test (hand-off)
-- [~] 6 RoughFrame spike (TsRoughFrame, 0.35 ms median rebuild); TsMaskedImage Shader Graph handed off
-- [x] 7 Bright light: AR frame -> BrightLightRule -> ThemeController.SetSun (BrightLightReader, Play Mode only)
-- [ ] 8 Prints (hand-off)
-- [~] Decided 3 (560 pt, no frame yet: hand-off), 7 (checked, not fixed: hand-off)
-- [ ] Tests: Feature (waiting > 3 GB free); CORE end
+- [x] 1 1.2.3 + 1.2.4 on rows (DesignRows drawers fonts/ui-icons/surfaces/components; indexParts += ap:fonts ap:icons ap:surf ap:comp; hand parts + _show* + literals deleted; mustBind block-aware in EditorRowBinding + render_index; DrawLinkField (i) fix)
+- [x] 2 Node scope (Node.Scope + Shown read; chip on titles and dimmed lines; probe (title, chip))
+- [x] 3 shown generated (render_index.py derive + --check + counts.shown; EditorShownRule in C#; Outline.IsBuilt merged; parity test)
+- [x] Docs (_6.1 README, EDITOR_INDEX.md regenerated, headers, ctx --check), after captures, one CORE

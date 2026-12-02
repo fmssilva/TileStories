@@ -9,20 +9,18 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // The design system's hand parts, 1.3.1 Actions and 1.4 cues drawers.
-    // App > 1.2.2 Tokens, 1.2.3's fonts, icons and surfaces, 1.2.4 Components, 1.3.1 Actions and 1.4 Sound and haptics' cues
-    // (EditorIndex parts ap:tok, ap:fonts, ap:icons, ap:surf, ap:comp, ap:acts, ap:uicues): the Services domain's hand drawers.
-    // 1.2.1 Looks, 1.2.5 Motion and 1.2.3's type and frames are drawn from the index's rows (DesignRows holds their own rows).
-    // Editable rows write the wall's app/design.json (WallConfigData.app_design) inside the window's mutation scope, so each edit is
-    // one Undo step, saved with the wall and pushed live to Play Mode (LivePlayModeDesignApplier). The Mode a visitor starts on stays
-    // CardSettings.default_mode until M2 moves it. Tokens, primitives, components, presets and actions are read from their one owner
-    // (the theme asset's table, the kit, EnterExitPresetRule, AppActions) and shown read only: the author changes the look through the
-    // knobs (E_config Q5). Until the scope bar (0.2) is built in Unity, a knob's edit lands in the start look's cell and fills the
-    // empty cells for everyone (the cell model's default).
+    // The design system's hand parts: 1.2.2 Tokens, 1.3.1 Actions and 1.4 cues.
+    // App > 1.2.2 Tokens, 1.3.1 Actions and 1.4 Sound and haptics' cues (EditorIndex parts ap:tok, ap:acts, ap:uicues): the Services
+    // domain's hand drawers, views over their owners. 1.2.1, 1.2.3, 1.2.4 and 1.2.5 are drawn from the index's rows (DesignRows holds
+    // their own rows). Editable rows write the wall's app/design.json (WallConfigData.app_design) inside the window's mutation scope,
+    // so each edit is one Undo step, saved with the wall and pushed live to Play Mode (LivePlayModeDesignApplier). The Mode a visitor
+    // starts on stays CardSettings.default_mode until M2 moves it. Tokens, presets and actions are read from their one owner (the
+    // theme asset's table, EnterExitPresetRule, AppActions) and shown read only: the author changes the look through the knobs
+    // (E_config Q5). Until the scope bar (0.2) is built in Unity, a knob's edit lands in the start look's cell and fills the empty
+    // cells for everyone (the cell model's default).
     public partial class POIEditorToolWindow
     {
-        [SerializeField] private bool _showTokens, _showFonts, _showUiIcons, _showSurfaces;
-        [SerializeField] private bool _showComponents, _showCues, _showActions;
+        [SerializeField] private bool _showTokens, _showCues, _showActions;
         private readonly Dictionary<string, bool> _designFoldouts = new Dictionary<string, bool>();
 
         private const float TokenNameWidth = 260f;
@@ -101,51 +99,6 @@ namespace TileStories.Editor
             }
             finally { EditorGUIUtility.labelWidth = labelWidth; }
         }
-
-        // ---- 1.2.3 Primitives (read only) ----
-
-        [EditorPart("ap:fonts")]
-        private void DrawFontsPart() => _showFonts = DrawFramedFoldout(ref _showFonts, () =>
-        {
-            var type = DesignTable?.Type;
-            if (type == null) return;
-            EditorGUILayout.LabelField("Display", type.DisplayFont + (type.DisplayWeight > 0 ? "  (" + type.DisplayWeight + ")" : ""));
-            EditorGUILayout.LabelField("Body", string.Join(" . ", new[] { type.BodyFont, type.BodyMediumFont, type.BodyBoldFont }.Where(f => !string.IsNullOrEmpty(f))));
-            foreach (var o in DesignTable.Options("style").Where(o => o.Type != null && !string.IsNullOrEmpty(o.Type.DisplayFont)))
-                EditorGUILayout.LabelField(Title(o.Option) + " display", o.Type.DisplayFont);
-            EditorGUILayout.LabelField("The app's faces as static font atlases (FontAtlasBuilder); a face is added with its licence.", EditorStyles.wordWrappedMiniLabel);
-        }, "Fonts", FoldoutDefaultColor);
-
-        [EditorPart("ap:icons")]
-        private void DrawIconsPart() => _showUiIcons = DrawFramedFoldout(ref _showUiIcons, () =>
-        {
-            EditorGUILayout.LabelField(UiIcons.All.Count + " line icons, drawn at the look's stroke", string.Join(" . ", UiIcons.All.Keys), EditorStyles.wordWrappedMiniLabel);
-            DrawPlannedLine("Playful's doodles in UI icons  --  planned, M15");
-        }, "UI icons", FoldoutDefaultColor);
-
-        [EditorPart("ap:surf")]
-        private void DrawSurfacesPart() => _showSurfaces = DrawFramedFoldout(ref _showSurfaces, () =>
-            EditorGUILayout.LabelField("Surfaces", string.Join(" . ", TsPanel.Kinds.Select(Title)) + "; elevation 1-3 from the Shadows knob; glass is the dense tint.",
-                EditorStyles.wordWrappedMiniLabel), "Surfaces", FoldoutDefaultColor);
-
-        // ---- 1.2.4 Components (read only) ----
-
-        [EditorPart("ap:comp")]
-        private void DrawComponentsPart() => _showComponents = DrawFramedFoldout(ref _showComponents, () =>
-        {
-            void Line(string name, string variants) => EditorGUILayout.LabelField(name, variants, EditorStyles.wordWrappedMiniLabel);
-            Line("Button", string.Join(" . ", TsButton.Kinds.Select(Title)) + "; sizes " + string.Join(" . ", TsButton.Sizes).ToUpperInvariant() + "; roles " + string.Join(" . ", TsButton.Roles.Select(Title)));
-            Line("Icon button", string.Join(" . ", TsIconButton.Kinds.Select(Title)));
-            Line("Chip", string.Join(" . ", TsChip.Kinds.Select(Title)));
-            Line("Notice", string.Join(" . ", TsNotice.Kinds.Select(Title)) + "; " + string.Join(" . ", TsNotice.Statuses.Select(Title)));
-            Line("Panel", string.Join(" . ", TsPanel.Kinds.Select(Title)));
-            Line("Choice", string.Join(" . ", TsChoice.Layouts.Select(Title)));
-            Line("Also", "Switch . List row . Text . Tiles loader . Dots . Icon: each in the component gallery in the four looks");
-            EditorGUILayout.LabelField("A component's enter and exit is a 1.2.5 preset; its options are on the screen that uses it.", EditorStyles.wordWrappedMiniLabel);
-            DrawPlannedLine("Navigation bar . Pointer . Card  --  planned, with the card restyle (M2) and On tap (M3)");
-            DrawPlannedLine("The card-only parts  --  in 4.6 Card Controls");
-            DrawPlannedLine("Map  --  planned, M9");
-        }, "Components", FoldoutDefaultColor);
 
         // ---- 1.2.5 Motion: the presets' values (DesignRows draws them) ----
 

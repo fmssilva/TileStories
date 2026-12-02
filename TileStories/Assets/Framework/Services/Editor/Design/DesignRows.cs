@@ -7,11 +7,12 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // The design system's own Editor rows and lists (App > 1.2.1, 1.2.3, 1.2.5).
-    // The parts ap:look, ap:motion, ap:type and ap:frames are drawn from the index; these are the rows whose storage is no plain
-    // field (a knob's cells, keyed by knob in app/design.json's theme.knobs), the read-only views (the styles, the presets) and
-    // the passive lines' values, plus the lists the theme owns (its styles, modes and each knob's options), never copied into
-    // the index. A knob row finds its knob by the row's data path (D.app.theme.<knob> = the knob's declared path).
+    // The design system's own Editor rows and lists (App > 1.2.1, 1.2.3, 1.2.4, 1.2.5).
+    // The parts ap:look, ap:motion, ap:type, ap:frames, ap:fonts, ap:icons, ap:surf and ap:comp are drawn from the index; these are
+    // the rows whose storage is no plain field (a knob's cells, keyed by knob in app/design.json's theme.knobs), the read-only views
+    // (the styles, the presets, the kit's component families) and the passive lines' values, plus the lists the theme owns (its
+    // styles, modes and each knob's options), never copied into the index. A knob row finds its knob by the row's data path
+    // (D.app.theme.<knob> = the knob's declared path).
     public static class DesignRows
     {
         public const string DesignFamily = "app.design";
@@ -102,6 +103,32 @@ namespace TileStories.Editor
 
         // ---- 1.2.3 Primitives ----
 
+        [EditorRow("app.design-system.fonts")]
+        private static void DrawFonts(EditorPartContext ctx, EditorIndex.Row row) =>
+            EditorRowDrawers.Passive(row, FontsLine());
+
+        // "Display fraunces_semibold (600); Body a . b . c; Playful display fredoka_semibold": the theme's faces
+        public static string FontsLine()
+        {
+            var type = Table?.Type;
+            if (type == null) return "";
+            string display = "Display " + type.DisplayFont + (type.DisplayWeight > 0 ? " (" + type.DisplayWeight + ")" : "");
+            string body = "Body " + string.Join(" . ", new[] { type.BodyFont, type.BodyMediumFont, type.BodyBoldFont }.Where(f => !string.IsNullOrEmpty(f)));
+            var perStyle = Table.Options("style").Where(o => o.Type != null && !string.IsNullOrEmpty(o.Type.DisplayFont))
+                .Select(o => Name(o.Option) + " display " + o.Type.DisplayFont);
+            return string.Join("; ", new[] { display, body }.Concat(perStyle));
+        }
+
+        [EditorRow("app.design-system.ui-icons")]
+        private static void DrawUiIcons(EditorPartContext ctx, EditorIndex.Row row) =>
+            EditorRowDrawers.Passive(row, IconsLine());
+
+        public static string IconsLine() => UiIcons.All.Count + " line icons: " + string.Join(" . ", UiIcons.All.Keys);
+
+        [EditorRow("app.design-system.primitives.surfaces")]
+        private static void DrawSurfaces(EditorPartContext ctx, EditorIndex.Row row) =>
+            EditorRowDrawers.Passive(row, string.Join(" . ", TsPanel.Kinds.Select(Name)));
+
         [EditorRow("app.design-system.primitives.text-steps")]
         private static void DrawTextSteps(EditorPartContext ctx, EditorIndex.Row row) =>
             EditorRowDrawers.Passive(row, TextStepsLine());
@@ -133,6 +160,36 @@ namespace TileStories.Editor
         public static List<string> FrameNames() =>
             AssetDatabase.FindAssets("t:Texture2D", new[] { FrameworkPaths.UiFrames })
                 .Select(g => System.IO.Path.GetFileNameWithoutExtension(AssetDatabase.GUIDToAssetPath(g))).OrderBy(n => n).ToList();
+
+        // ---- 1.2.4 Components ----
+
+        // The kit's families and the variants each declares, one line each: (family, its variants)
+        public static List<(string Family, string Variants)> ComponentLines() => new List<(string, string)>
+        {
+            ("Button", string.Join(" . ", TsButton.Kinds.Select(Name)) + "; sizes " + string.Join(" . ", TsButton.Sizes).ToUpperInvariant()
+                + "; roles " + string.Join(" . ", TsButton.Roles.Select(Name))),
+            ("Icon button", string.Join(" . ", TsIconButton.Kinds.Select(Name))),
+            ("Chip", string.Join(" . ", TsChip.Kinds.Select(Name))),
+            ("Notice", string.Join(" . ", TsNotice.Kinds.Select(Name)) + "; " + string.Join(" . ", TsNotice.Statuses.Select(Name))),
+            ("Panel", string.Join(" . ", TsPanel.Kinds.Select(Name))),
+            ("Choice", string.Join(" . ", TsChoice.Layouts.Select(Name))),
+            ("Also", "Switch . List row . Text . Tiles loader . Dots . Icon: each in the component gallery in the four looks"),
+        };
+
+        // The list: its foldout over the kit's family lines, then its own nested rows (dimmed until their block is built)
+        [EditorRow("app.design-system.components")]
+        private static void DrawComponents(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            var lines = ComponentLines();
+            if (!ctx.Foldout(row.Id, row.Name + " (" + lines.Count + ")")) return;
+            using (new EditorGUI.IndentLevelScope())
+            {
+                foreach (var (family, variants) in lines)
+                    EditorGUILayout.LabelField(family, variants, EditorStyles.wordWrappedMiniLabel);
+                var node = EditorIndex.Shared.AllNodes().First(n => EditorIndex.AllRows(n.Rows).Contains(row));
+                foreach (var inner in row.Rows) EditorRowDrawers.Planned(inner, EditorRowDispatch.PlannedLine(node, inner));
+            }
+        }
 
         // ---- 1.2.5 Motion ----
 

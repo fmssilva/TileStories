@@ -80,7 +80,8 @@ namespace TileStories.Editor
 
     // The binding rule of the index's rows, as one pure function over a given index, the drawers and the fields.
     //   - A row is bound by exactly one of: its `field` in the index, or one [EditorRow(id)] drawer. Every decided, editable,
-    //     unflagged value row (a D.* key) of an index part has one, never both.
+    //     unflagged value row (a D.* key) of an index part whose block is built has one, never both (a row of a block not built yet
+    //     is one dimmed line).
     //   - The index's `indexParts` are exactly the parts Unity must draw that have no hand drawer: the list cannot drift.
     //   - A `field` resolves, and its type fits the row: cells (List<ScopeCell>) exactly when the row has a `cell`; else a
     //     string (with its options or source), a bool, an int or a float.
@@ -125,7 +126,7 @@ namespace TileStories.Editor
                     string name = "row " + row.Id + " (" + row.Name + ")";
                     if (byField && byDrawer) problems.Add(name + ": a `field` and an [EditorRow] drawer, never both");
                     bool mustBind = index.IndexParts.Contains(row.Part) && row.Status == EditorIndex.StatusDecided && string.IsNullOrEmpty(row.Flag)
-                        && row.IsValue && row.Data.StartsWith("D.");
+                        && row.IsValue && row.Data.StartsWith("D.") && index.BuiltBlocks.Contains(node.BlockOf(row));
                     if (mustBind && !byField && !byDrawer) problems.Add(name + ": no binding (a `field` in the index, or an [EditorRow] drawer)");
                     if (!byField && !byDrawer) continue;
 

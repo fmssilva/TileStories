@@ -9,7 +9,7 @@ namespace TileStories.Editor
 {
     // The one renderer of the POI Editor's tabs (EDITOR_INDEX 5.8 "How Unity draws the index"; `_6.1_Editor_Index/README.md` step 4):
     // the tab bar is the index's eight tabs (0 Editor tools is the chrome above it), and a tab is drawn as its outline -- its first line,
-    // then each node's number, name, sub and count, then the node's parts in the index's order. A part with a drawer ([EditorPart(id)])
+    // then each node's number, name, scope chip (App, Wall or Editor), sub and count, then the node's parts in the index's order. A part with a drawer ([EditorPart(id)])
     // is drawn by it (a domain's static drawer through its EditorPartContext, a legacy window method directly), collapsed as it always
     // was; a LAB part is skipped; a part drawn inside another drawer says where; a part nobody
     // has built yet is one dimmed line with its status and block, and a node with nothing built is one dimmed line in all. A part with
@@ -57,14 +57,44 @@ namespace TileStories.Editor
             context.FramedFoldout(part.Name, () => EditorRowDispatch.DrawRows(context, EditorIndex.Shared, node, part));
         }
 
-        // A test's probe: every node title the outline draws ("3.3  A POI  (26 POIs)")
-        internal static Action<string> OutlineTitleProbe;
+        // A test's probe: every node title the outline draws ("3.3  A POI  (26 POIs)", a dimmed node's line too) with its scope chip's words
+        internal static Action<string, string> OutlineTitleProbe;
 
-        private static GUIStyle _outlineLineStyle, _outlineNodeStyle, _outlineSubStyle, _outlinePlannedStyle;
+        private static GUIStyle _outlineLineStyle, _outlineNodeStyle, _outlineSubStyle, _outlinePlannedStyle, _scopeChipStyle;
         private static GUIStyle OutlineLineStyle => _outlineLineStyle ??= new GUIStyle(EditorStyles.miniLabel) { wordWrap = true };
         private static GUIStyle OutlineNodeStyle => _outlineNodeStyle ??= new GUIStyle(EditorStyles.boldLabel);
         private static GUIStyle OutlineSubStyle => _outlineSubStyle ??= new GUIStyle(EditorStyles.miniLabel) { wordWrap = true };
         private static GUIStyle OutlinePlannedStyle => _outlinePlannedStyle ??= new GUIStyle(EditorStyles.miniLabel) { fontStyle = FontStyle.Italic };
+        private static GUIStyle ScopeChipStyle => _scopeChipStyle ??= new GUIStyle(EditorStyles.helpBox)
+        {
+            fontSize = EditorStyles.miniLabel.fontSize, alignment = TextAnchor.MiddleCenter, padding = new RectOffset(6, 6, 1, 1),
+        };
+
+        private const float ScopeChipGap = 6f;
+
+        // The node's scope as a chip right after the title line just drawn: App, Wall or Editor; its tooltip is the legend's sentence
+        private static void DrawScopeChip(EditorIndex.Node node, GUIStyle titleStyle, string title)
+        {
+            string words = EditorIndex.ScopeName(node.Scope);
+            if (words == "") return;
+            EditorIndex.Shared.ScopeHelp.TryGetValue(node.Scope, out string help);
+            var content = new GUIContent(words, help ?? "");
+            // - the label draws at the indented rect: the chip starts where the title's text ends
+            Rect line = EditorGUI.IndentedRect(GUILayoutUtility.GetLastRect());
+            Vector2 size = ScopeChipStyle.CalcSize(content);
+            float x = line.x + titleStyle.CalcSize(new GUIContent(title)).x + ScopeChipGap;
+            GUI.Label(new Rect(x, line.y + (line.height - size.y) / 2f, size.x, size.y), content, ScopeChipStyle);
+        }
+
+        // A node nobody has built yet: one dimmed line, then its chip
+        private static void DrawPlannedNodeLine(string text, EditorIndex.Node node)
+        {
+            var previous = GUI.color;
+            GUI.color = new Color(previous.r, previous.g, previous.b, previous.a * PlannedLineAlpha);
+            EditorGUILayout.LabelField(text, OutlinePlannedStyle);
+            DrawScopeChip(node, OutlinePlannedStyle, text);
+            GUI.color = previous;
+        }
 
         // A list node's item count, from its drawer's own count method (null: no drawer, or one that does not count)
         private int? ItemCountOf(string listItems) =>
@@ -203,15 +233,18 @@ namespace TileStories.Editor
             // - a node nobody has built yet is one dimmed line: the outline stays short and the built parts stand out
             if (!IsBuilt(node))
             {
-                DrawPlannedLine(node.Number + "  " + node.Name + "  --  " + (node.Status == EditorIndex.StatusUnityOnly ? "in Unity" : "planned")
-                    + (string.IsNullOrEmpty(node.Block) ? "" : ", " + node.Block));
+                string line = node.Number + "  " + node.Name + "  --  " + (node.Status == EditorIndex.StatusUnityOnly ? "in Unity" : "planned")
+                    + (string.IsNullOrEmpty(node.Block) ? "" : ", " + node.Block);
+                OutlineTitleProbe?.Invoke(line, EditorIndex.ScopeName(node.Scope));
+                DrawPlannedNodeLine(line, node);
                 return;
             }
             int? count = ItemCountOf(node.ListItems);
             string title = node.Number + "  " + node.Name + (count.HasValue ? "  (" + count + " " + (count == 1 ? node.CountOne : node.CountMany) + ")" : "");
             EditorGUILayout.Space(OutlinePartGap);
-            OutlineTitleProbe?.Invoke(title);
+            OutlineTitleProbe?.Invoke(title, EditorIndex.ScopeName(node.Scope));
             EditorGUILayout.LabelField(title, OutlineNodeStyle);
+            DrawScopeChip(node, OutlineNodeStyle, title);
             if (!string.IsNullOrEmpty(node.Sub)) EditorGUILayout.LabelField(node.Sub, OutlineSubStyle);
 
             // - a list Unity draws today: its drawer draws every item with its sections (the sub-nodes)
@@ -239,17 +272,8 @@ namespace TileStories.Editor
             foreach (var sub in node.Nodes) DrawNodeOutline(sub);
         }
 
-        // Whether a node or one of its sub-nodes has something Unity draws (a part's drawer, its list's, or a live row of the index)
-        private bool IsBuilt(EditorIndex.Node node)
-        {
-            if (!string.IsNullOrEmpty(node.ListItems) && EditorPartRegistry.Drawers.ContainsKey(node.ListItems)) return true;
-            foreach (var part in node.Parts)
-                if (EditorPartRegistry.Drawers.ContainsKey(part.Id) || EditorPartRegistry.CoveredBy.ContainsKey(part.Id)
-                    || (part.Flag != EditorIndex.FlagLab && EditorRowDispatch.HasLiveRow(EditorIndex.Shared, node, part.Id))) return true;
-            foreach (var sub in node.Nodes)
-                if (IsBuilt(sub)) return true;
-            return false;
-        }
+        // Whether a node or one of its sub-nodes has something Unity draws (EditorShownRule: at least one unit drawn)
+        private static bool IsBuilt(EditorIndex.Node node) => EditorShownRule.Of(EditorIndex.Shared, node, EditorShownRule.Live).Done > 0;
 
         internal static void DrawPlannedLine(string text)
         {

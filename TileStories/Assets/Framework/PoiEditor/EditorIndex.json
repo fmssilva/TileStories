@@ -65,10 +65,11 @@
   "part": "the id of the hand-written part that draws the row (the Lab's edPart / foldout id; Unity registers a drawer by the same id)",
   "addedFromLog": "the old index version whose log alone recorded the row (missing from the old §4)",
   "shown": {
-   "built": "its drawer is registered in Unity (built (part): some of its parts are)",
+   "built": "every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are",
    "planned": "decided, waits for its milestone",
    "later": "designed in the Lab round before its milestone",
    "LAB": "only the Lab draws it",
+   "generated": "a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#",
    "rule": "The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer"
   },
   "data": "the record a row writes: D (the author's) and P (the visitor's) are the Lab's model roots (render_index.py fails a key whose root the Lab lacks); other names are Unity's fields",
@@ -93,7 +94,11 @@
   "ap:look",
   "ap:motion",
   "ap:type",
-  "ap:frames"
+  "ap:frames",
+  "ap:fonts",
+  "ap:icons",
+  "ap:surf",
+  "ap:comp"
  ],
  "tabs": [
   {
@@ -103,7 +108,7 @@
    "labTab": null,
    "owner": "editor",
    "block": "M1",
-   "shown": "built",
+   "shown": "built (part)",
    "line": "Outside the tabs: Undo and Redo, the wall picker and Save, the scope bar, the preview, the Scene view and the outline's own tools.",
    "help": "A tab gets a Test node only when it has a whole-tab tool (Detail Card 4.8, Guide 7.6). Unity's per-section Test sub-foldouts stay at the end of each section (DEV).",
    "nodes": [
@@ -1094,7 +1099,7 @@
    "labTab": "app",
    "owner": "services",
    "block": "M2.0",
-   "shown": "planned",
+   "shown": "built (part)",
    "line": "The app around every wall: profiles, the design system, the screens and Find, sound, policy, feedback and phones together. A wall's own values are in Places › The wall.",
    "help": "The theme Unity holds (Theme.default) and the profiles a visitor picks: every screen, the card and the guide read them.",
    "nodes": [
@@ -1596,7 +1601,7 @@
      "sub": "looks, tokens, primitives, components and motion: the theme every screen, the card and the guide draw with",
      "help": "The app's default for every closed choice is here; a wall's own pick is 3.1.1 › Theme, one cell at a time. The closed choices are design cells (Style · Mode); an empty cell shows the style's own value.",
      "block": "M2.0",
-     "shown": "planned",
+     "shown": "built",
      "data": [
       "D.theme",
       "D.app.theme",
@@ -1630,7 +1635,7 @@
        "sub": "the styles, the start a visitor gets and one row per closed choice (knob)",
        "help": "Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Theme, one cell at a time.",
        "block": "M2.0",
-       "shown": "planned",
+       "shown": "built",
        "unity": "ThemeAsset (styles, knobs, options); ThemeController sets the root classes",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
@@ -1904,7 +1909,7 @@
        "sub": "every token by family: its value in each cell (Style · Mode), its contrast, its Addition mark",
        "help": "Developer rows: the token tests pin them; the author changes the look only through the knobs (1.2.1) and the component options (1.2.4). A token the ThemeAsset lacks carries the Addition mark; a family's filter shows only the additions.",
        "block": "M2.0",
-       "shown": "planned",
+       "shown": "built",
        "unity": "ThemeAsset → generated Theme.default.uss (ThemeUssStaleTests)",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
@@ -1950,7 +1955,7 @@
        "sub": "fonts, text steps, type roles, the UI icons, Playful's frames and the surfaces every component stands on",
        "help": "",
        "block": "M2.0",
-       "shown": "planned",
+       "shown": "built",
        "unity": "FontKeyLibrary (Fredoka + Halo), SpriteKeyLibrary (icons), Playful frames as 9-slice sprites",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
@@ -2088,7 +2093,7 @@
        "sub": "every shared component: its variants, parts, states, enter and exit, and the options the author picks",
        "help": "A part one screen alone uses stays on that screen's node (1.3); the card's own parts are 4.6's.",
        "block": "M2.0",
-       "shown": "planned",
+       "shown": "built",
        "unity": "Services/Runtime/Ui/Components/<Family>/XxxView ([UxmlElement]), one USS per family; AppComponents (scope cells)",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
@@ -2128,7 +2133,7 @@
         },
         {
          "id": "app.design-system.ui-components.components-navigation-bar",
-         "name": "Components › Navigation bar",
+         "name": "Navigation bar",
          "kind": "ref",
          "status": "decided",
          "part": "ap:comp",
@@ -2140,7 +2145,7 @@
         },
         {
          "id": "app.design-system.ui-components.components-pointer",
-         "name": "Components › Pointer",
+         "name": "Pointer",
          "kind": "ref",
          "status": "decided",
          "part": "ap:comp",
@@ -2153,7 +2158,7 @@
         },
         {
          "id": "app.design-system.ui-components.components-card",
-         "name": "Components › Card",
+         "name": "Card",
          "kind": "row",
          "status": "decided",
          "part": "ap:comp",
@@ -2174,7 +2179,7 @@
         },
         {
          "id": "app.design-system.components-map",
-         "name": "Components › Map",
+         "name": "Map",
          "kind": "row",
          "status": "later",
          "owner": "map",
@@ -2184,7 +2189,7 @@
         },
         {
          "id": "app.design-system.ui-components.mini-player",
-         "name": "Components › Mini player",
+         "name": "Mini player",
          "kind": "group",
          "status": "later",
          "part": "ap:comp",
@@ -2205,7 +2210,7 @@
        "sub": "the shared enter and exit presets and what Reduce Motion keeps",
        "help": "",
        "block": "M2.0",
-       "shown": "planned",
+       "shown": "built",
        "unity": "UiMotion.Enter/Exit(el, preset); MotionService; UiCueService + IHaptics over app/design.json cues (UiCueSettings)",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
@@ -2343,7 +2348,7 @@
      "sub": "the screens around the wall: the actions, Start and the first run, Settings and You, the main AR screen, On tap, Explore",
      "help": "Each screen's options sit inside the element they configure. On tap also defines its looks [D].",
      "block": "M2.0",
-     "shown": "planned",
+     "shown": "built (part)",
      "data": [],
      "unity": "Runtime/UI/Screen (UI Toolkit screens)",
      "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
@@ -3833,7 +3838,7 @@
      "help": "A Cue is a named haptic plus a sound that a game, a card, a screen or an On-tap layout picks.",
      "note": "Every cue is here (D.app.cues: app/sound.json): the design system's six and the others in one list; 1.2.5 Motion refers here.",
      "block": "M2",
-     "shown": "planned",
+     "shown": "built (part)",
      "data": [
       "D.app.cues",
       "D.app.sound"
@@ -4158,7 +4163,7 @@
      "sub": "what plays at once, comfort on the wall, sound overlap, earbuds and the locked screen; performance",
      "help": "No lower owner on purpose: a wall may only be quieter, never louder (its quieter overrides are 3.1.1's).",
      "block": "M2",
-     "shown": "planned",
+     "shown": "built (part)",
      "data": [
       "D.app.effectPolicy",
       "D.app.offline",
@@ -5429,7 +5434,7 @@
      "sub": "what shows at each level of the wall, and the looks each level picks",
      "help": "Each level's picks override the wall's defaults (2.4); a POI's override the level's. Which places show at each depth is 1.1 › Depth › Places.",
      "block": "M3",
-     "shown": "built",
+     "shown": "built (part)",
      "data": [
       "D.wall.levels",
       "hierarchy_levels"
@@ -6172,7 +6177,7 @@
      "help": "The wall's item opens on its sections 3.1.1-3.1.6, collapsed.",
      "note": "Split into numbered sections like a POI (P4).",
      "block": "M3",
-     "shown": "planned",
+     "shown": "built (part)",
      "list": {
       "heading": "The wall",
       "items": "places:wall",
@@ -6496,7 +6501,7 @@
        "help": "One clock per wall, written only through one setter; every surface reads it. The time control offers the stops.",
        "note": "Time is one of the domains, and a findable node (P4; editor.md §8 #2).",
        "block": "M4",
-       "shown": "built (part)",
+       "shown": "built",
        "data": [
         "D.wall.time",
         "D.wall.dateSounds",
@@ -8087,7 +8092,7 @@
      "sub": "how the sheet opens and looks, the next card's peek, the mini player",
      "help": "The card's default-look picks (the sheet and top band) are design cells (Style · Mode).",
      "block": "M1 · M12",
-     "shown": "built",
+     "shown": "built (part)",
      "data": [
       "D.card.cardCfg",
       "container",
@@ -8355,7 +8360,7 @@
      "sub": "the element looks, the block layouts, each block kind and the guide's entries on a card",
      "help": "A kind's option may be a design cell (Style · Mode) or a content cell (Audience: Knowledge Check's Try again for Fun).",
      "block": "M1 · M12",
-     "shown": "built",
+     "shown": "built (part)",
      "data": [
       "D.card.blockDefs",
       "D.blocks.styles",
@@ -14547,9 +14552,9 @@
   "later": 70,
   "itemLists": 16,
   "shown": {
-   "built": 15,
-   "built (part)": 6,
-   "planned": 68,
+   "built": 19,
+   "built (part)": 12,
+   "planned": 58,
    "later": 6,
    "LAB": 3
   },

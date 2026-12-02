@@ -16,7 +16,9 @@ Every run first checks the index, and writes nothing when a check fails (each a 
   - Unity's generic rows: `builtBlocks` and `indexParts` at the top level; a decided, editable value row of an index part without its
     `cell` and its `options`, `range` or `source` (index_part_problems);
   - the scope: a row whose data root disagrees with its node's scope (root -> scope: SCOPE_ROOTS; a ref, view, passive or action stores
-    nothing and is not checked; P, the visitor's, sits on app nodes; the Editor's own state, ui and LAB, on any node) is an error in blocks M2.0 and M2, a printed list elsewhere.
+    nothing and is not checked; P, the visitor's, sits on app nodes; the Editor's own state, ui and LAB, on any node) is an error in blocks M2.0 and M2, a printed list elsewhere;
+  - `shown` (nodes, tabs, counts.shown) is GENERATED from the C# sources (scan_sources, derive_shown: EditorShownRule is its twin):
+    the plain run rewrites it in the JSON, `--check` fails once on a stale value.
     python render_index.py --stdout        # print the generated section only
     python render_index.py --json PATH --md PATH   # other locations (default: Unity's PoiEditor/EditorIndex.json, the Lab's EDITOR_INDEX.md)
 """
@@ -30,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_JSON = os.path.join(HERE, "..", "..", "TileStories", "Assets", "Framework", "PoiEditor", "EditorIndex.json")
 DEFAULT_MD = os.path.join(HERE, "..", "_4.2_TileStories_Lab", "lab_src", "EDITOR_INDEX.md")
 LAB_SRC = os.path.join(HERE, "..", "_4.2_TileStories_Lab", "lab_src", "src")
+ASSETS = os.path.join(HERE, "..", "..", "TileStories", "Assets")
 BEGIN = "<!-- BEGIN GENERATED: render_index.py from PoiEditor/EditorIndex.json. Do not edit by hand. -->"
 END = "<!-- END GENERATED -->"
 
@@ -143,7 +146,7 @@ def render_rows(rows, out, depth=0):
         render_rows(r.get("rows", []), out, depth + 1)
 
 
-def render_node(n, domains, out, level):
+def render_node(n, domains, out, level, shown):
     h = "#" * level
     title = n["number"] + " · " + n["name"] + (" " + n["role"] if n.get("role") else "")
     if n.get("flag"):
@@ -157,7 +160,7 @@ def render_node(n, domains, out, level):
         out.append(n["help"])
         out.append("")
     facts = ["**Scope:** " + SCOPE_NAME.get(n.get("scope"), "?"), "**Owner:** " + domains.get(n["owner"], n["owner"]), "**Status:** " + n["status"],
-             "**Block:** " + n.get("block", ""), "**Shown:** " + n.get("shown", "")]
+             "**Block:** " + n.get("block", ""), "**Shown:** " + shown.get(n["number"], n.get("shown", ""))]
     if n.get("was"):
         facts.append("**Was:** " + n["was"])
     if n.get("list"):
@@ -205,7 +208,7 @@ def render_node(n, domains, out, level):
         render_rows(n["rows"], out)
         out.append("")
     for c in n.get("nodes", []):
-        render_node(c, domains, out, level + 1)
+        render_node(c, domains, out, level + 1, shown)
 
 
 def row_index(data):
@@ -227,7 +230,7 @@ def row_index(data):
     return idx
 
 
-def render(data):
+def render(data, shown):
     domains = data["legend"]["owner"]
     c = data["counts"]
     out = [BEGIN, "", "## 4 · The tree", ""]
@@ -272,7 +275,7 @@ def render(data):
             out.append(t["help"])
             out.append("")
         for n in t["nodes"]:
-            render_node(n, domains, out, 4)
+            render_node(n, domains, out, 4, shown)
     out.append("### 4.9 · The clean-ups' record")
     out.append("")
     out.append("What the clean-ups retired, renamed and moved: version 0 from the Lab's tree and the old index (`_6.0_Unity_Plan_Inputs/editor.md`), "
@@ -517,11 +520,18 @@ def row_block(n, r):
     return r.get("block") or n.get("block") or ""
 
 
+def row_block_of(n, part_id, r):
+    """The block that builds a row (Node.BlockOf(row)): its own, else its part's, else its node's."""
+    part = next((p for p in n.get("parts", []) if p["id"] == part_id), {})
+    return r.get("block") or part.get("block") or n.get("block") or ""
+
+
 def index_part_problems(data):
     """Unity's generic rows: `builtBlocks` (the blocks whose parts Unity must draw) and `indexParts` (the parts Unity draws from
     their rows, with no hand drawer). A decided, editable, unflagged value row with a D.* root of an index part names its `cell`
     and its `options`, `range` or `source` (the C# owner of a list that is never copied; never beside `options`), and a typed
-    `default` is one of its options. A nested row with no part is its parent's."""
+    `default` is one of its options. A nested row with no part is its parent's. A row of a block not in `builtBlocks` is one dimmed
+    line in Unity and needs none of it."""
     bad = []
     built, parts = data.get("builtBlocks"), data.get("indexParts")
     if not isinstance(built, list) or not all(isinstance(b, str) for b in built):
@@ -534,10 +544,10 @@ def index_part_problems(data):
         if x not in known:
             bad.append("indexParts: %s is no part of the index" % x)
 
-    def walk(rs, part):
+    def walk(rs, part, n):
         for r in rs:
             mine = r.get("part") or part
-            if mine in parts:
+            if mine in parts and row_block_of(n, mine, r) in (built or []):
                 if r.get("options") and r.get("source"):
                     bad.append("row %s (%s, part %s): options and source, never both" % (r["id"], r["name"], mine))
                 if (r["status"] == "decided" and not r.get("flag") and r.get("kind") in VALUE_KINDS
@@ -549,10 +559,10 @@ def index_part_problems(data):
                         bad.append("row %s (%s, index part %s): missing %s" % (r["id"], r["name"], mine, ", ".join(miss)))
                     if r.get("options") and "default" in r and r["default"] not in [o.get("key") for o in r["options"]]:
                         bad.append("row %s: its default %r is none of its options" % (r["id"], r["default"]))
-            walk(r.get("rows", []), mine)
+            walk(r.get("rows", []), mine, n)
 
     for _t, n in nodes:
-        walk(n.get("rows", []), None)
+        walk(n.get("rows", []), None, n)
     return bad
 
 
@@ -666,6 +676,153 @@ def schema_problems(data):
     return bad, loose
 
 
+SHOWN_ORDER = ["built", "built (part)", "planned", "later", "LAB"]
+EDITOR_PART = re.compile(r'\[EditorPart\(\s*"([^"<]+)"(.*?)\)\]')
+EDITOR_ROW = re.compile(r'\[EditorRow\(\s*"([^"<]+)"\s*\)\]')
+
+
+def scan_sources():
+    """What the C# registries find: every [EditorPart] id, the ids it covers and every [EditorRow] id, over the project's Editor/
+    folders (TileStories.Editor by asmref), tests excluded, comment lines skipped. Returns (drawers, covered, row drawers, files)."""
+    drawers, covered, rows, files = set(), set(), set(), 0
+    for dp, _dn, fn in os.walk(ASSETS):
+        parts = dp.replace(os.sep, "/").split("/")
+        if "Editor" not in parts or "Tests" in parts:
+            continue
+        for f in fn:
+            if not f.endswith(".cs"):
+                continue
+            files += 1
+            with open(os.path.join(dp, f), encoding="utf-8-sig") as h:
+                text = "\n".join(l for l in h.read().split("\n") if not l.lstrip().startswith("//"))
+            for m in EDITOR_PART.finditer(text):
+                drawers.add(m.group(1))
+                covered.update(re.findall(r'"([^"]+)"', m.group(2)))
+            rows.update(m.group(1) for m in EDITOR_ROW.finditer(text))
+    return drawers, covered, rows, files
+
+
+def row_live(built, n, r, part_id, row_drawers):
+    """EditorRowDispatch.IsLive: bound by `field` or a drawer, or a decided reference / passive line of a built block."""
+    if r.get("flag") == "LAB":
+        return False
+    part_id = r.get("part") or part_id
+    if r["kind"] == "group":
+        return any(row_live(built, n, x, part_id, row_drawers) for x in r.get("rows", []))
+    if r.get("field") or r["id"] in row_drawers:
+        return True
+    return (r["kind"] in ("ref", "passive") and r["status"] in ("decided", "Unity-only")
+            and row_block_of(n, part_id, r) in built)
+
+
+def node_units(data, n, src):
+    """EditorShownRule.UnitsOf: one bool per unit (a list's items, a non-LAB part, each sub-node's), true when drawn."""
+    drawers, covered, row_drawers, _files = src
+    built = data["builtBlocks"]
+    units = []
+    if (n.get("list") or {}).get("items"):
+        units.append(n["list"]["items"] in drawers)
+    for p in n.get("parts", []):
+        if p.get("flag") == "LAB":
+            continue
+        units.append(p["id"] in drawers or p["id"] in covered
+                     or any(row_live(built, n, r, None, row_drawers) for r in n.get("rows", []) if r.get("part") == p["id"])
+                     or (bool(n.get("unityTool")) and p.get("status") == "Unity-only"))
+    for c in n.get("nodes", []):
+        units += node_units(data, c, src)
+    return units
+
+
+def decide(units, later):
+    done = sum(1 for u in units if u)
+    if units and done == len(units):
+        return "built", done, len(units)
+    if done:
+        return "built (part)", done, len(units)
+    return ("later" if later else "planned"), done, len(units)
+
+
+def derive_shown(data, src):
+    """The `shown` of every node (by number) and tab (by id): (state, drawn, units). The twin of EditorShownRule."""
+    nodes, tabs = {}, {}
+
+    def walk(n):
+        if n.get("block") == "none":
+            nodes[n["number"]] = ("LAB", 0, 0)
+        else:
+            nodes[n["number"]] = decide(node_units(data, n, src), n.get("status") == "later")
+        for c in n.get("nodes", []):
+            walk(c)
+
+    for t in data["tabs"]:
+        live = [n for n in t["nodes"] if n.get("block") != "none"]
+        units = [u for n in live for u in node_units(data, n, src)]
+        tabs[t["id"]] = decide(units, bool(live) and all(n.get("status") == "later" for n in live))
+        for n in t["nodes"]:
+            walk(n)
+    return nodes, tabs
+
+
+def shown_counts(nodes):
+    return {k: sum(1 for v in nodes.values() if v[0] == k) for k in SHOWN_ORDER}
+
+
+def stale_shown(data, nodes, tabs):
+    """A line per typed `shown` that is not what the sources say (nodes, tabs, counts.shown)."""
+    bad = []
+    for t in data["tabs"]:
+        if t.get("shown") != tabs[t["id"]][0]:
+            bad.append("tab %s %s: stored %r, the sources say %r" % (t["number"], t["name"], t.get("shown"), tabs[t["id"]][0]))
+        for n in walk_nodes(t["nodes"]):
+            if n.get("shown") != nodes[n["number"]][0]:
+                bad.append("node %s %s: stored %r, the sources say %r" % (n["number"], n["name"], n.get("shown"), nodes[n["number"]][0]))
+    if data["counts"].get("shown") != shown_counts(nodes):
+        bad.append("counts.shown: stored %r, the sources say %r" % (data["counts"].get("shown"), shown_counts(nodes)))
+    return bad
+
+
+def walk_nodes(nodes):
+    for n in nodes:
+        yield n
+        yield from walk_nodes(n.get("nodes", []))
+
+
+def apply_shown(data, nodes, tabs):
+    for t in data["tabs"]:
+        t["shown"] = tabs[t["id"]][0]
+        for n in walk_nodes(t["nodes"]):
+            n["shown"] = nodes[n["number"]][0]
+    data["counts"]["shown"] = shown_counts(nodes)
+
+
+def shown_text(nodes):
+    """A node's `shown` as the readable index prints it: built (part) says how many of its units are drawn."""
+    return {num: (s + " %d of %d" % (d, t) if s == "built (part)" else s) for num, (s, d, t) in nodes.items()}
+
+
+def dump_json(data):
+    return json.dumps(data, indent=1, ensure_ascii=False) + "\n"
+
+
+def write_shown(path, src):
+    """Re-read the index NOW, set its generated `shown` and write it back (nothing else changes); the Lab's rounds write the same
+    file: never write a copy read earlier. Refuses a file that is not in the canonical form (a rewrite would reformat it)."""
+    with open(path, "rb") as f:
+        raw = f.read().decode("utf-8")
+    fresh = json.loads(raw)
+    if dump_json(fresh) != raw:
+        sys.stderr.write("EditorIndex.json is not in the canonical form (json.dumps indent=1): refusing to rewrite it\n")
+        return None
+    nodes, tabs = derive_shown(fresh, src)
+    apply_shown(fresh, nodes, tabs)
+    out = dump_json(fresh)
+    if out != raw:
+        with open(path, "wb") as f:
+            f.write(out.encode("utf-8"))
+        print("EditorIndex.json: `shown` regenerated from the sources")
+    return fresh
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--json", default=DEFAULT_JSON)
@@ -683,12 +840,26 @@ def main():
     if bad:
         sys.stderr.write("the index breaks its schema (%d; _6.1_Editor_Index/README.md, \"The JSON's shape\"):\n  " % len(bad) + "\n  ".join(bad) + "\n")
         return 1
+    src = scan_sources()
+    if src[3] == 0 or not src[0]:
+        sys.stderr.write("no Editor source found under %s: `shown` cannot be derived\n" % ASSETS)
+        return 1
+    nodes, tabs = derive_shown(data, src)
+    stale = stale_shown(data, nodes, tabs)
+    if stale and a.check:
+        sys.stderr.write("`shown` is generated, never typed: %d stale value(s) (run python render_index.py):\n  " % len(stale) + "\n  ".join(stale) + "\n")
+        return 1
+    if stale and not a.stdout:
+        data = write_shown(a.json, src)
+        if data is None:
+            return 1
+        nodes, tabs = derive_shown(data, src)
     print("keys with no row yet: %d lines, each with its round (EDITOR_INDEX.md 4.9.1)" % len(data.get("keysWithoutRow", [])))
     if loose:
         print("scope: %d rows outside blocks M2.0 / M2 whose data root disagrees with their node's scope (their blocks move them):" % len(loose))
         for x in loose:
             print("  " + x)
-    gen = render(data)
+    gen = render(data, shown_text(nodes))
     if a.stdout:
         sys.stdout.buffer.write(gen.encode("utf-8"))
         return 0

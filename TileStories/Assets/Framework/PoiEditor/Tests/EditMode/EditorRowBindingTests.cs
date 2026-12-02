@@ -60,6 +60,13 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void ADecidedRow_OfABlockNotBuiltYet_NeedsNoBinding_ButOfABuiltBlock_Does()
+        {
+            CollectionAssert.IsEmpty(Problems(Row("one", "\"block\":\"U\"," + Choice)), "block U is not built: the row is one dimmed line");
+            StringAssert.Contains("no binding", Problems(Row("one", "\"block\":\"T\"," + Choice)).Single(), "the same row of the built block T");
+        }
+
+        [Test]
         public void IndexParts_AreExactlyThePartsWithNoHandDrawer()
         {
             string row = Row("one", "\"field\":\"doc:text\"," + Choice);

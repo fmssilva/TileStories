@@ -134,10 +134,13 @@ namespace TileStories.Editor
             DrawEditorRow(out float rowWidth, out _, extraIndentPixels);
             using (new FieldLabelWidthCompensationScope(extraIndentPixels))
             {
-                // - the value keeps the fields' column width, so its (i) sits in the same column as a popup row's
-                EditorGUILayout.PrefixLabel(label);
-                GUILayout.Label(value, EditorStyles.wordWrappedMiniLabel,
-                    GUILayout.Width(Mathf.Max(40f, FieldWidth(rowWidth, helpText) - EditorGUIUtility.labelWidth)), GUILayout.ExpandWidth(false));
+                // - label and value share one group as wide as a popup row, so the (i) sits in the same column as a popup row's
+                //   (two controls side by side add a layout gap of their own, which pushed the (i) right)
+                using (new EditorGUILayout.HorizontalScope(GUILayout.Width(FieldWidth(rowWidth, helpText))))
+                {
+                    EditorGUILayout.PrefixLabel(label);
+                    GUILayout.Label(value, EditorStyles.wordWrappedMiniLabel);
+                }
             }
             DrawRowHelp(label, helpText);
             EditorRowEnd();
@@ -150,12 +153,14 @@ namespace TileStories.Editor
             bool clicked;
             using (new FieldLabelWidthCompensationScope(extraIndentPixels))
             {
-                EditorGUILayout.PrefixLabel(label);
-                // - the fields' column width, so its (i) sits in the same column as a popup row's
-                clicked = GUILayout.Button(link, EditorStyles.linkLabel,
-                    GUILayout.Width(Mathf.Max(40f, FieldWidth(rowWidth, helpText) - EditorGUIUtility.labelWidth)), GUILayout.ExpandWidth(false));
-                if (FieldRowRectProbe != null && Event.current.type == EventType.Repaint)
-                    FieldRowRectProbe(label, GUILayoutUtility.GetLastRect());
+                // - one group as wide as a popup row, so its (i) sits in the same column as a popup row's (see DrawReadOnlyField)
+                using (new EditorGUILayout.HorizontalScope(GUILayout.Width(FieldWidth(rowWidth, helpText))))
+                {
+                    EditorGUILayout.PrefixLabel(label);
+                    clicked = GUILayout.Button(link, EditorStyles.linkLabel);
+                    if (FieldRowRectProbe != null && Event.current.type == EventType.Repaint)
+                        FieldRowRectProbe(label, GUILayoutUtility.GetLastRect());
+                }
             }
             DrawRowHelp(label, helpText);
             EditorRowEnd();
