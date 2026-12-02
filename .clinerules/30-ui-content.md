@@ -22,4 +22,4 @@ Shared. Invariants of every screen. Concrete rules: POI Editor → `_5.1` §0 (s
 - Progressive disclosure: marker/label first, card on request.
 - **Accessibility:** text ≥ 4.5:1 (large text, UI boundaries ≥ 3:1), light + dark, outdoors; taps ≥ 44 px; never colour alone; screen readers tested for real; text size + Reduce Motion honoured.
 - Every core feature works without the camera.
-- **Pilot = Samsung tablet:** phone layout centred at max width must hold; name any screen that breaks. Full tablet layout after the pilot.
+- **User tests = the developer's Android tablet:** every screen is designed in four formats (phone + tablet × portrait + landscape), from one layout rule set on tokens (format classes on the root, breakpoints + safe areas as data; no per-screen hacks). Designed in the Lab first (L2e on), then Unity.
