@@ -1,4 +1,10 @@
 # P · Pilot priorities: wow + research value (read-only analysis, 2 Dec 2026)
+> **Superseded in part (plan pass 3).** This review assumed the app is built from zero; it is not: the Lab is the base and each domain migrates whole.
+> **Do not use:** §3 (must / should / thin slices), §4 (the schedule), §7 (the questions): all settled or replaced by `_6.0` §4.3.
+> **Wrong now:** paper surveys, Ask off, adults only, Portuguese first, the centred phone layout, adb export, the device voice, routes absent.
+> **Settled instead:** surveys in the app, Ask on with Claude, children-ready, PT + EN, four formats, wireless export, Azure voices live, circuits in the tests' line.
+> **Still useful:** §1 (what each thesis claim needs), §5 (the study's instruments, now all in the app), §6 (thesis vs reality mismatches, for R).
+> **Read with:** `_6.0_Unity_Implementation_Plan.md` §4.3 and §9; `README.md` §2.
 - Sources: `report/2-MainMatter/chapter-proposed-solution.tex` (= `ps`), `chapter-introduction.tex` (= `intro`), `chapter-workplan.tex` (= `wp`), `proj_guides/_7.1_Evaluation_protocol.md` (= `_7.1`), `_6.0_Unity_Implementation_Plan.md` (= `_6.0`). Given: pilot ≈ 18-24 Jan; features stop ≈ 15 Jan; own printed wall; one Android tablet; everything inside the build. Slice sizes in §3-§4 are this review's estimates, not measured; the plan's weeks are `_6.0:168-186`.
 
 ## 1. What the thesis claims and what each claim needs
