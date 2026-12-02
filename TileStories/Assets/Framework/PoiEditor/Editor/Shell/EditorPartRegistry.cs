@@ -8,9 +8,10 @@ namespace TileStories.Editor
     // Every [EditorPart(id)] drawer of the POI Editor, found once through Unity's TypeCache, and the checks that keep the index and the
     // drawers in step (`_6.1_Editor_Index/README.md` "How Unity reads it" 3 and 5; EDITOR_INDEX 5.8): the Unity twin of the Lab's tree.js
     // placement checks, run by EditorPartRegistryTests.
-    //   - A part must have a drawer when Unity holds it already (status Unity-only) or its node's block is built (BuiltBlocks, an exact
+    //   - A part must have a drawer when Unity holds it already (status Unity-only) or its block (its own, else its node's) is built (BuiltBlocks, an exact
     //     match: a compound block as "M1 . M12" is not required), unless it is a LAB part (Unity never builds it) or its node's work
-    //     is a Unity tool (the Scene view, Timeline...: the hand-off is the tool).
+    //     is a Unity tool (the Scene view, Timeline...: the hand-off is the tool). A part of the index's `indexParts` is drawn from
+    //     its rows (EditorRowDispatch) and needs no drawer; EditorRowBinding keeps that list true.
     //   - A drawer is a static `void Draw(EditorPartContext)` of a class of this assembly, or (legacy) an instance method of
     //     POIEditorToolWindow with no parameters. Only the TileStories.Editor assembly is read.
     //   - A drawer's id names a part of the index or a list node's items; a part another drawer covers needs none of its own.
@@ -18,8 +19,8 @@ namespace TileStories.Editor
     //   - A row's `to` names a node (its number or id) or a row (its id); a moved node's old id resolves through `moved`.
     public static class EditorPartRegistry
     {
-        // The blocks whose parts must have a drawer: each block's gate adds its id
-        public static readonly IReadOnlyCollection<string> BuiltBlocks = new[] { "M1" };
+        // The blocks whose parts must have a drawer: the index's `builtBlocks` (each block's gate adds its id there)
+        public static IReadOnlyCollection<string> BuiltBlocks => EditorIndex.Shared.BuiltBlocks;
 
         private static Dictionary<string, MethodInfo> _drawers;
         private static Dictionary<string, string> _coveredBy;
@@ -113,13 +114,13 @@ namespace TileStories.Editor
                 .Where(n => string.IsNullOrEmpty(n.UnityTool))
                 .SelectMany(n => n.Parts.Select(p => (n, p)))
                 .Where(x => x.p.Flag != EditorIndex.FlagLab
-                    && (x.p.Status == EditorIndex.StatusUnityOnly || builtBlocks.Contains(x.n.Block)));
+                    && (x.p.Status == EditorIndex.StatusUnityOnly || builtBlocks.Contains(x.n.BlockOf(x.p))));
         }
 
         // "<part> on <node>" for every required part with no drawer of its own and none covering it
         public static List<string> MissingDrawers(EditorIndex index, ICollection<string> drawerIds, ICollection<string> coveredIds,
             ICollection<string> builtBlocks = null) =>
-            Required(index, builtBlocks).Where(x => !drawerIds.Contains(x.Part.Id) && !coveredIds.Contains(x.Part.Id))
+            Required(index, builtBlocks).Where(x => !drawerIds.Contains(x.Part.Id) && !coveredIds.Contains(x.Part.Id) && !index.IndexParts.Contains(x.Part.Id))
                 .Select(x => x.Part.Id + " on " + x.Node.Number + " " + x.Node.Name).ToList();
 
         // Every drawer or covered id the index does not hold (as a part, or as a list node's items)

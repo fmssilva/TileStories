@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 98 nodes, 692 rows (589 decided, 33 Unity-only, 70 later; 16 item lists). Nodes shown: 15 built, 6 built (part), 68 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 98 nodes, 696 rows (593 decided, 33 Unity-only, 70 later; 16 item lists). Nodes shown: 15 built, 6 built (part), 68 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = its drawer is registered in Unity (built (part): some of its parts are); **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -115,7 +115,7 @@ Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2
 ### 4.0 · The tree at a glance
 
 - **0 · Editor tools**: 0.1 Editing (M1, built) · 0.2 The scope bar (M2, planned) · 0.4 Preview (M2, planned) · 0.6 Editor navigation (M1, built) · 0.3 Profile differences (M14, later) · 0.5 The Scene view (M1, built) · 0.7 Unity's developer chrome (M1, built) · 0.8 The assistant's panel (M14, later)
-- **1 · App**: 1.1 Profiles (M2, planned) · 1.2 Design system (M2.0, planned) [1.2.1 Looks (M2.0, planned) · 1.2.2 Tokens (M2.0, planned) · 1.2.3 Primitives (M2.0, planned) · 1.2.4 Components (M2.0, planned) · 1.2.5 Motion (M2.0, planned) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, planned) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2.0, planned) · 1.3.3 Settings and You (M2.0 · M2, planned) · 1.3.4 Main AR screen (M2, planned) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, planned) · 1.5 Policy (M2, planned) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, planned) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
+- **1 · App**: 1.1 Profiles (M2, planned) · 1.2 Design system (M2.0, planned) [1.2.1 Looks (M2.0, planned) · 1.2.2 Tokens (M2.0, planned) · 1.2.3 Primitives (M2.0, planned) · 1.2.4 Components (M2.0, planned) · 1.2.5 Motion (M2.0, planned) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, planned) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, planned) · 1.3.3 Settings and You (M2.0 · M2, planned) · 1.3.4 Main AR screen (M2, planned) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, planned) · 1.5 Policy (M2, planned) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, planned) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
 - **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 Orientation · LOD · Zoom · Displacement (M3, built) · 2.7 On tap (M3, planned)
 - **3 · Places**: 3.1 The wall (M3, planned) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, planned) · 3.1.3 Standing (M3, planned) · 3.1.4 The wall's time (M4, built (part)) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, planned) · 3.1.7 Georeference (M9, planned)] · 3.2 A zone (M3, planned) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, planned) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, planned) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
 - **4 · Detail Card**: 4.1 Card (M1 · M12, built) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.8 Test (none, LAB)
@@ -398,23 +398,23 @@ Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Them
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Styles (list) | decided | `D.theme.knobs` | `ap:look` | Premium · Playful, declared in the ThemeAsset (a style needs its fonts, frames and contrast tests): each style's own knob options, fonts and frames, read only. |
-| Style a visitor starts on | decided | `D.app.theme.style` | `ap:look` | Premium · Playful; a wall's own start is 3.1.1 › Theme. It varies by nothing. |
-| Mode a visitor starts on | decided | `D.app.theme.mode` | `ap:look` | Light · Dark · Follow the phone. It varies by nothing. |
-| Bright light | decided | `D.app.brightLight.mode` | `ap:look` | Auto · Off: outdoors in sun, past its threshold (the camera frame's mean brightness: AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' contact shadow stronger, in every look; tokens only (the sun state). Off: the look's own glass. |
-| Accent | decided | `D.app.theme.accent` | `ap:look` | Heritage · Azulejo · Terracotta · Garden · Cobalt, each measured 7:1. A design cell (Style · Mode). |
-| Roundness | decided | `D.app.theme.roundness` | `ap:look` | Sharp · Soft · Round: the radius steps. A design cell (Style · Mode). |
-| Block cards | decided | `D.app.theme.cards` | `ap:look` | Medium · Large: the card's corner. A design cell (Style · Mode). |
-| Density | decided | `D.app.theme.density` | `ap:look` | Comfortable · Compact: spaces one step down; the card gutter it sets, read only. A design cell (Style · Mode). |
-| Control edges | decided | `D.app.theme.edges` | `ap:look` | Clear · Quiet: the controls' outline. A design cell (Style · Mode). |
-| Focus ring | decided | `D.app.theme.focus` | `ap:look` | Accent · Halo: the ring every focusable part shows. A design cell (Style · Mode). |
-| Shadows | decided | `D.app.theme.shadows` | `ap:look` | Off · Standard · Strong: the shadow recipes. A design cell (Style · Mode). |
-| World depth | decided | `D.app.theme.depth` | `ap:look` | Flat · Layered · Deep: how far the story's parts stand off the wall (label +1 cm, panel +4 cm in Layered), their lean toward the phone (50 %, at most 25 degrees) and their contact shadow. A design cell (Style · Mode); Premium Layered, Playful Flat. |
-| Type voice | decided | `D.app.theme.voice` | `ap:look` | Editorial · Quiet: the entry pages' display line (Display XL 64 / 56 pt, left, tight) or the hero size, centred. A design cell; Premium Editorial, Playful Quiet. |
-| Shape motif | decided | `D.app.theme.motif` | `ap:look` | Arch · Scallop · Cartouche · Soft: the shape of the story's own parts (On tap's picture, a place's name on the wall, entry pictures); never app chrome. A design cell; Premium Arch, Playful Soft. |
-| Button colours | decided | `D.app.theme.buttons` | `ap:look` | Accent · Soft by role · Bold by role: each action its role's face, lip and ink (Story sky, Guide sun, Save coral, Media mint, Play grape), one saturated main per view. A design cell; Premium Accent, Playful Soft by role. |
-| Wobble | decided | `D.app.theme.wobble` | `ap:look` | Neat · Sketchy · Doodle: Playful's hand-drawn frames drawn in code along the whole edge (RoughFrame), three seeds, a bubble's tail in the same outline. At rest a card with words tilts at most 1 degree, a picture 1.6-2.1, a badge or sticker 2.1-2.6 (one token per kind). Consent and system notices stay plain. A design cell; Playful Sketchy. |
-| Glass | decided | `D.app.theme.glass` | `ap:look` | Blur · Solid: the app glass (the dense tint in Unity). A design cell (Style · Mode). |
-| Motion level | decided | `D.app.theme.motion` | `ap:look` | Follow · Calm · Reduced: the motion forms and duration sets. A design cell (Style · Mode). |
+| Style a visitor starts on | decided | `D.app.theme.style` | `ap:look` | Premium · Playful; a wall's own start is 3.1.1 › Theme. It varies by nothing. *field app.design:theme.style; source ThemeTable.Styles.* |
+| Mode a visitor starts on | decided | `D.app.theme.mode` | `ap:look` | Light · Dark · Follow the phone. It varies by nothing. *field card:default_mode; source ThemeTable.Modes.* |
+| Bright light | decided | `D.app.brightLight.mode` | `ap:look` | Auto · Off: outdoors in sun, past its threshold (the camera frame's mean brightness: AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' contact shadow stronger, in every look; tokens only (the sun state). Off: the look's own glass. *field app.design:bright_light.mode; options Auto · Off; default "auto".* |
+| Accent | decided | `D.app.theme.accent` | `ap:look` | Heritage · Azulejo · Terracotta · Garden · Cobalt, each measured 7:1. A design cell (Style · Mode). *source ThemeTable.Knob; cell style-mode.* |
+| Roundness | decided | `D.app.theme.roundness` | `ap:look` | Sharp · Soft · Round: the radius steps. A design cell (Style · Mode). *source ThemeTable.Knob; cell style-mode.* |
+| Block cards | decided | `D.app.theme.cards` | `ap:look` | Medium · Large: the card's corner. A design cell (Style · Mode). *source ThemeTable.Knob; cell style-mode.* |
+| Density | decided | `D.app.theme.density` | `ap:look` | Comfortable · Compact: spaces one step down; the card gutter it sets, read only. A design cell (Style · Mode). *source ThemeTable.Knob; cell style-mode.* |
+| Control edges | decided | `D.app.theme.edges` | `ap:look` | Clear · Quiet: the controls' outline. A design cell (Style · Mode). *source ThemeTable.Knob; cell style-mode.* |
+| Focus ring | decided | `D.app.theme.focus` | `ap:look` | Accent · Halo: the ring every focusable part shows. A design cell (Style · Mode). *source ThemeTable.Knob; cell style-mode.* |
+| Shadows | decided | `D.app.theme.shadows` | `ap:look` | Off · Standard · Strong: the shadow recipes. A design cell (Style · Mode). *source ThemeTable.Knob; cell style-mode.* |
+| World depth | decided | `D.app.theme.depth` | `ap:look` | Flat · Layered · Deep: how far the story's parts stand off the wall (label +1 cm, panel +4 cm in Layered), their lean toward the phone (50 %, at most 25 degrees) and their contact shadow. A design cell (Style · Mode); Premium Layered, Playful Flat. *source ThemeTable.Knob; cell style-mode.* |
+| Type voice | decided | `D.app.theme.voice` | `ap:look` | Editorial · Quiet: the entry pages' display line (Display XL 64 / 56 pt, left, tight) or the hero size, centred. A design cell; Premium Editorial, Playful Quiet. *source ThemeTable.Knob; cell style-mode.* |
+| Shape motif | decided | `D.app.theme.motif` | `ap:look` | Arch · Scallop · Cartouche · Soft: the shape of the story's own parts (On tap's picture, a place's name on the wall, entry pictures); never app chrome. A design cell; Premium Arch, Playful Soft. *source ThemeTable.Knob; cell style-mode.* |
+| Button colours | decided | `D.app.theme.buttons` | `ap:look` | Accent · Soft by role · Bold by role: each action its role's face, lip and ink (Story sky, Guide sun, Save coral, Media mint, Play grape), one saturated main per view. A design cell; Premium Accent, Playful Soft by role. *source ThemeTable.Knob; cell style-mode.* |
+| Wobble | decided | `D.app.theme.wobble` | `ap:look` | Neat · Sketchy · Doodle: Playful's hand-drawn frames drawn in code along the whole edge (RoughFrame), three seeds, a bubble's tail in the same outline. At rest a card with words tilts at most 1 degree, a picture 1.6-2.1, a badge or sticker 2.1-2.6 (one token per kind). Consent and system notices stay plain. A design cell; Playful Sketchy. *source ThemeTable.Knob; cell style-mode.* |
+| Glass | decided | `D.app.theme.glass` | `ap:look` | Blur · Solid: the app glass (the dense tint in Unity). A design cell (Style · Mode). *source ThemeTable.Knob; cell style-mode.* |
+| Motion level | decided | `D.app.theme.motion` | `ap:look` | Follow · Calm · Reduced: the motion forms and duration sets. A design cell (Style · Mode). *source ThemeTable.Knob; cell style-mode.* |
 | Formats · the tablet layout | later · M15 |  | `ap:look` | The phone layout centred on the tablet until M15; the full tablet layout then. *Note: Designed in L15.* |
 
 ##### 1.2.2 · Tokens [D] DEV
@@ -443,14 +443,14 @@ Developer rows: the token tests pin them; the author changes the look only throu
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Fonts | decided | `D.theme` | `ap:fonts` | One library for the UI and the marker labels; each face row holds its pick, its words (Aa) and its Unity key (DEV). |
-| Text steps (read only) | decided |  | `ap:type` | S 0.9 · M 1 · L 1.2 · XL 1.36; a 13 pt floor. |
-| Type roles | decided | `D.theme` | `ap:type` | The eleven type roles (title, eyebrow, body…): font, size step, weight. |
-| UI icons | decided | `D.theme` | `ap:icons` | The one line set. |
+| Fonts (read only) | decided |  | `ap:fonts` | One library for the UI and the marker labels; each face row holds its pick, its words (Aa) and its Unity key (DEV). |
+| Text steps (read only) | decided |  | `ap:type` | S 0.9 · M 1 · L 1.2 · XL 1.36; a 13 pt floor. *source TextStepRule.* |
+| Type roles (read only) | decided |  | `ap:type` | The eleven type roles (title, eyebrow, body…): font, size step, weight. *source TsText.Roles.* |
+| UI icons (read only) | decided |  | `ap:icons` | The one line set. |
 | Playful's doodles in UI icons | later · M15 |  | `ap:icons` | W's kids kit as Playful's icon set. *Note: Designed in L15.* |
-| Shapes (read only) | decided |  | `ap:frames` | The content motif (Arch · Scallop · Cartouche · Soft: TsMaskedImage) and Playful's drawn frame from three seeds with a bubble's tail in the same outline (RoughFrame), drawn as samples. |
-| Playful frames (read only) | decided |  | `ap:frames` | 9 frames × flat/raised × light/dark = 34 pictures; their 9-slice margins (DEV). |
-| Surfaces | decided | `D.theme` | `ap:surf` | Glass · Solid · Photo · Ink grounds, elevation 1-3, the aurora light. |
+| Shapes (read only) | decided |  | `ap:frames` | The content motif (Arch · Scallop · Cartouche · Soft: TsMaskedImage) and Playful's drawn frame from three seeds with a bubble's tail in the same outline (RoughFrame), drawn as samples. *source ThemeTable.Options.* |
+| Playful frames (read only) | decided |  | `ap:frames` | 9 frames × flat/raised × light/dark = 34 pictures; their 9-slice margins (DEV). *source FrameworkPaths.UiFrames.* |
+| Surfaces (read only) | decided |  | `ap:surf` | Glass · Solid · Photo · Ink grounds, elevation 1-3, the aurora light. |
 
 ##### 1.2.4 · Components [D]
 
@@ -486,7 +486,7 @@ A part one screen alone uses stays on that screen's node (1.3); the card's own p
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Enter and exit presets (list) | decided | `D.theme` | `ap:motion` | Rise · Pop · Fade · Grow from its anchor · Reveal · Drop in · Slide from its edge · Alternate sides · Exit fade: what each moves from, its duration and easing tokens (read only); Calm without overshoot, Reduced a 0.2 s fade, Still none. |
-| Under Reduce Motion | decided | `D.app.motion.reduced` | `ap:motion` | What still moves when the visitor asks for less motion: a fade, or nothing. |
+| Under Reduce Motion | decided | `D.app.motion.reduced` | `ap:motion` | What still moves when the visitor asks for less motion: a fade, or nothing. *field app.design:motion_reduced; options Fades · Cuts; default "fade".* |
 | Sound and haptics → app.sound-and-haptics | decided |  | `ap:motion` | Reference: every cue (its sound, its haptic) and their channels are 1.4 Sound and haptics'. |
 
 ##### 1.2.6 · Lab tools [D] LAB
@@ -533,9 +533,9 @@ One registry: a domain registers its actions; every item list picks from it by s
 
 *Start, and the first run: Choose's questions, who's exploring and where it is asked, the first pages*
 
-- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2.0 · **Shown:** planned
+- **Scope:** App · **Owner:** Screens and the phone · **Status:** decided · **Block:** M2a · **Shown:** planned
 - **Data:** `D.app.start`, `D.app.onboarding`
-- **Parts, in order:** `ap:start` Start · `ap:onb` Choose (Lab: `ap:onb`, `n:onb`) · `s8onb` Who's exploring · `gd:g:pages` First pages
+- **Parts, in order:** `ap:start` Start (M2a) · `ap:onb` Choose (Lab: `ap:onb`, `n:onb`; M2a) · `s8onb` Who's exploring (M2a) · `gd:g:pages` First pages (M2a)
 - **Unity:** Runtime/UI/Screen (UI Toolkit screens)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -747,7 +747,7 @@ No lower owner on purpose: a wall may only be quieter, never louder (its quieter
 | › Over the budget for (s) | decided | `D.app.effectPolicy.guard.over_s` | `pol:perf` | How long the frames stay over the budget before a loop steps down (2 s). |
 | › Back after (s) | decided | `D.app.effectPolicy.guard.back_s` | `pol:perf` | How long the frames stay under the budget before every loop comes back (10 s). |
 | › Battery saver | later · M2a |  | `pol:perf` | When the phone saves its battery, the loops in view step down as under the frame guard. *Note: No Lab behaviour: designed with M2a's device state (its key is born there).* |
-| › Bright light from | decided | `D.app.brightLight.threshold` | `pol:perf` | The camera's brightness (0-1) at which Bright light turns on (0.8 by default: a sunlit wall of pale tiles); the look Bright light gives is 1.2.1's. *range 0.5-1; default 0.8.* |
+| › Bright light from | decided | `D.app.brightLight.threshold` | `pol:perf` | The camera's brightness (0-1) at which Bright light turns on (0.8 by default: a sunlit wall of pale tiles); the look Bright light gives is 1.2.1's. *field app.design:bright_light.threshold; range 0.5-1; default 0.8.* |
 
 #### 1.6 · On every wall [I]
 
@@ -1005,27 +1005,31 @@ What a tap on a place shows: its looks [D], the app's default, and the Immersive
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Recipe | decided | `D.app.onTap.recipe` | `tap:looks` | The first row: one pick sets every part of the panel a tap opens: Plaque · Balloon bunch · Bubble · Fan-out (Floating panels) · Panel + ring (Radial) · Constellation · Signpost · Pinned note · Lectern · Minimal · Sheet with tiles · Card only. A design cell per Style x Mode: Premium's Plaque, Playful's Balloon bunch (both modes). A level or a place may pick its own (2.2, 3.3.3). W's six On-tap looks merged in: Minimal, Sheet with tiles and Card only are recipes (Body gains Sheet and Card only), Radial is Panel + ring, Floating panels is Fan-out, the Immersive card is the composer itself. |
+| Recipe | decided | `D.app.onTap.recipe` | `tap:looks` | The first row: one pick sets every part of the panel a tap opens: Plaque · Balloon bunch · Bubble · Fan-out (Floating panels) · Panel + ring (Radial) · Constellation · Signpost · Pinned note · Lectern · Minimal · Sheet with tiles · Card only. A design cell per Style x Mode: Premium's Fan-out (the picture bleeding under a soft scrim, a pencil line round the model, layered), Playful's Balloon bunch (both modes). A level or a place may pick its own (2.2, 3.3.3). Picking a recipe puts back the overrides that no longer work with it and names them. |
 | Its categories → global.categories | decided |  |  | Reference: the panel's symbol and category name are 2.1 Categories'. |
-| **Compose** | decided | `D.app.onTap.compose` | `tap:looks` | One row per part, each its own registry (an option's Unity path in its (i)); "From the recipe" first; an overridden part shows a dot and Back to the recipe. Design cells (Style · Mode). |
-| Compose › Layers | decided | `D.app.onTap.compose.layers` | `tap:looks` | Single · Fan-out · Constellation (600 pt wide only: a phone falls back to Single and says so). |
-| Compose › Body | decided | `D.app.onTap.compose.body` | `tap:looks` | Plaque (shadow box) · Bubble · Card · Lectern · Balloon · Signpost · Pinned note · None (buttons only) · Sheet with tiles · Card only (W's, merged). |
-| Compose › Picture | decided | `D.app.onTap.compose.picture` | `tap:looks` | Arch window (recessed) · Bleed with scrim · Round portrait · Top strip · None. |
-| Compose › Buttons place | decided | `D.app.onTap.compose.place` | `tap:looks` | In the body (one row) · Arc round the marker · Floating beside the body · On strings (balloons). |
-| Compose › Button look | decided | `D.app.onTap.compose.look` | `tap:looks` | Pill + glass discs · Role discs with lips · Mini balloons · Chips. |
-| Compose › Line | decided | `D.app.onTap.compose.line` | `tap:looks` | Straight · String · Spring · Rod (brass) · Post (wood) · Pencil · None. |
-| Compose › Line route | decided | `D.app.onTap.compose.route` | `tap:looks` | Around the model · Direct (x-ray, dashed behind it). |
-| Compose › Marker with a model or region | decided | `D.app.onTap.compose.marker` | `tap:looks` | Show · Small dot · Hide (the wall's; a place may pick its own, 3.3.3). |
-| Compose › Sub-buttons open | decided | `D.app.onTap.compose.sub` | `tap:looks` | Inline swap · Arc fan · Ring turn · Float up. |
+| **Compose** | decided | `D.app.onTap.compose` | `tap:looks` | Body first, then one row per part, each its own registry (an option's Unity path in its (i)); "From the recipe" first; an overridden part shows a dot and Back to the recipe. An option that cannot work with the parts above is greyed with its reason and cannot be picked (a possible one that looks poor stays pickable); a part the body does not draw is a read-only line; only a Body or Recipe pick moves other parts, and the note names each. Design cells (Style · Mode). |
+| Compose › Body | decided | `D.app.onTap.compose.body` | `tap:looks` | The first row; it never changes by another pick or by turning the phone. Plaque (shadow box) · Bubble · Card · Lectern · Balloon · Signpost · Pinned note · None (buttons only) · Sheet with tiles · Card only (W's, merged). Its Coming soon words sit under it. |
+| Compose › Layers | decided | `D.app.onTap.compose.layers` | `tap:looks` | Single · Fan-out · Constellation (flat plates: a Plaque, Bubble or Card body, else greyed; Constellation 600 pt wide only: a phone yields to Single and says so). |
+| Compose › Body colour | decided | `D.app.onTap.compose.tint` | `tap:looks` | The look's · Story (sky) · Guide (sun) · Save (coral) · Media (mint) · Play (grape): the body's ground a role token, its words the role's ink (4.5:1); Balloon, Bubble and Card only, and only where the look tells the roles apart (else greyed). |
+| Compose › Picture | decided | `D.app.onTap.compose.picture` | `tap:looks` | Arch window (recessed) · Bleed with scrim (its scrim the least for 4.5:1 on the picture's own pixels) · Round portrait · Top strip · Picture piece (a balloon in the bunch, a floating plate beside a panel) · None. Every picture covers its frame, centred on the place; a balloon holds only its words (the others greyed). |
+| Compose › Buttons place | decided | `D.app.onTap.compose.place` | `tap:looks` | In the body (one row) · Arc round the marker · Floating beside the body · On strings (the bunch: small balloons close round the body, each tied onto the one main string to the marker). |
+| Compose › Button look | decided | `D.app.onTap.compose.look` | `tap:looks` | Pill + glass discs · Role discs with lips · Mini balloons (role colours, seeded sizes; greyed in the body) · Chips. Media shows it is open (the kit's open state) while its sub-buttons show. |
+| Compose › Line | decided | `D.app.onTap.compose.line` | `tap:looks` | Straight · String · Spring · Rod (brass) · Post (wood) · Pencil · None (greyed with the buttons on strings). Every Line draws with every body that draws a line. |
+| Compose › Line route | decided | `D.app.onTap.compose.route` | `tap:looks` | Around the model (greyed for a rod or a post) · Direct (x-ray, dashed behind it); not used without a line. |
+| Compose › Marker with a model or region | decided | `D.app.onTap.compose.marker` | `tap:looks` | Show (the default: the marker in its selected state while On tap is open) · Small dot · Hide (greyed with the arc). The wall's; a place may pick its own, 3.3.3. |
+| Compose › Sub-buttons open | decided | `D.app.onTap.compose.sub` | `tap:looks` | Inline swap (greyed on a balloon) · Arc fan · Ring turn (with the arc only) · Float up. |
+| Compose › Lift | decided | `D.app.onTap.compose.lift` | `tap:looks` | Flat on the wall · Lifted in front (10 cm, capped) · Layered pieces (the picture, the words and the buttons each a plane at its depth, real parallax; needs pieces apart). Fan-out's default: Layered. |
 | Compose › Facing | decided | `D.app.onTap.compose.facing` | `tap:looks` | Wall (sticky, hinge past 30 deg) · Phone. |
 | Compose › Entrance | decided | `D.app.onTap.compose.entrance` | `tap:looks` | Grow from the line's end · Inflate · Pop · Swing · Slap · Fly from the marker. |
 | Compose › Idle motion | decided | `D.app.onTap.compose.idle` | `tap:looks` | None · Bob · Sway (one of the 3 loops in view; Calm half, Reduce Motion still). |
-| Hinge · line widths (read only) | decided |  | `tap:looks` | Read only, from the code: the hinge at 30 deg; the line 3 pt with a 2 pt halo, the ring 24 pt, the joint 9 pt. *source OnTapFacingRule, OnTapLine.* |
-| Line at most | decided | `D.app.onTap.line_cm` | `tap:looks` | How far from its place the tag may stand, in cm on the real wall (60 by default): the side with the most free wall; none near, it docks. |
-| Buttons (item list) | decided | `D.app.onTap.buttons` | `tap:looks` | The row a tap on a place shows, left to right: each button's action, icon and words; at most 4 shown, never wrapping. *Item list: ActionRegistry, scope place, at most 5.* |
-| Media (item list) | decided | `D.app.onTap.media` | `tap:looks` | What the row's media slot offers: one medium shows its own button; several, a small chooser. *Item list: ActionRegistry, scope place, at most 5.* |
-| From the search (item list) | decided | `D.app.onTap.found` | `tap:looks` | The summary card's row when a place picked in the search is off the screen. *Item list: ActionRegistry, scope place, at most 5.* |
-| Coming soon on the wall | decided | `D.words.tx.tap_soon` | `tap:looks` | Its badge and its line. |
+| Hinge · line widths (read only) | decided |  | `tap:looks` | Read only, from the code: the hinge at 30 deg; the line 3 pt with a 2 pt halo, the ring 24 pt, the joint 9 pt; the bunch (a small balloon 6 pt off the body, its seeded size, its tie on the main string 16-34 pt from the body); the lift (10 cm, at most 12; layered: the picture 0.35, the words 0.65, the buttons 1 of it). *source OnTapFacingRule, OnTapLine, OnTapBunchRule, OnTapDecl.* |
+| Line at most | decided | `D.app.onTap.line_cm` | `tap:looks` | How far from its place the tag may stand, in cm on the real wall (60 by default): the side with the most free wall; none that near, it keeps its body and stays inside the screen (only Sheet docks). |
+| Buttons (item list) | decided | `D.app.onTap.buttons` | `tap:looks` | The row a tap on a place shows, left to right: each button's action, icon and label (one field per language, in its own item); Save holds its Saved label; the Media item holds its sub-buttons. At most 5 shown, never wrapping. *Item list: ActionRegistry, scope place, at most 5.* |
+| Buttons › Save › Label when saved | decided | `D.words.tx.tap_saved` | `tap:looks` | In the Save button's item: its words once the place is in My list, in every language. |
+| Buttons › Media › Its sub-buttons (item list) | decided | `D.app.onTap.media` | `tap:looks` | Inside the Media button's item (locality): what Media offers, each with its action, icon and label; one medium shows its own button, several open from Media (Compose › Sub-buttons open). *Item list: ActionRegistry, scope place, at most 5.* |
+| From the search (item list) | decided | `D.app.onTap.found` | `tap:looks` | The summary card's row when a place picked in the search is off the screen: each button's label in its item, and the card's Close. *Item list: ActionRegistry, scope place, at most 5.* |
+| From the search › Close | decided | `D.words.tx.tap_close` | `tap:looks` | In From the search: the summary card's ✕ (its name for a screen reader), in every language. |
+| Coming soon on the wall | decided | `D.words.tx.tap_soon` | `tap:looks` | Under Compose › Body: its badge and its line, each in every language. |
 
 ### Tab 3 · Places
 

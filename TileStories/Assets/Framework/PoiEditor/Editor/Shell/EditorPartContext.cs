@@ -13,28 +13,38 @@ namespace TileStories.Editor
     {
         // The family's record of the wall being edited
         T Record<T>(WallDocumentFamily<T> family) where T : class, new();
+        // Any family's document by its id, config-node families included (WallDocumentAccess.Document); null when it has none
+        object Document(string familyId);
+        // The stored field a row's `field` names ("<family id>:<key path>"); null when it does not resolve
+        EditorField Field(string field);
         // The wall's languages, in order
         IReadOnlyList<string> Languages { get; }
         // The wall's data folder ("Assets/Apps/LivingRoom/Data")
         string DataFolder { get; }
+        // The window's ONE scope: the options every cell row shows and edits (the start look and the wall's first language until
+        // the scope bar sets it)
+        ScopeOptions Scope { get; set; }
+        // Each dimension's options, from their owners (the theme's styles and modes, the wall's languages)
+        ScopeDimensions Dimensions { get; }
         // Run an edit made outside the draw pass (a popup's write-back) as one undo step, with the unsaved mark and the live push
         void Edit(Action edit);
         // A framed section foldout in the window's look; returns the new state
         bool FramedFoldout(bool expanded, string title, Action content);
+        // Show the tab of a node (its id or number): a reference row's "Edit in ..."
+        void SelectNode(string idOrNumber);
         void Repaint();
     }
 
-    // What a static part drawer draws with: `[EditorPart(id)] static void Draw(EditorPartContext ctx)` in <Domain>/Editor/.
-    // The record by family, the wall's languages and data folder, the edit scope, foldouts whose state is kept by part id in
-    // SessionState (it survives a compile; collapsed by default), the scope cell and repaint. An edit made while drawing needs no
-    // call: the window compares the wall's documents around every part. The kit's rows are the window's static rows
-    // (POIEditorToolWindow.DrawToggleField...), called as they are.
+    // What a static part or row drawer draws with: `[EditorPart(id)] static void Draw(EditorPartContext ctx)` in <Domain>/Editor/.
+    // The record by family, any family's document, the wall's languages and data folder, the window's scope, foldouts whose state
+    // is kept by part id in SessionState (it survives a compile; collapsed by default) and repaint. An edit made while drawing
+    // needs no call: the window compares the wall's documents around the drawing. The kit's rows are the window's static rows
+    // (POIEditorToolWindow.DrawToggleField...) and the family drawers (EditorRowDrawers), called as they are.
     public sealed class EditorPartContext
     {
         private const string FoldoutKeyPrefix = "TileStories.EditorPart.";
 
         private readonly IEditorPartHost _host;
-        private ScopeOptions _scope;
 
         // The part's id in the index ("wall:time")
         public string PartId { get; }
@@ -49,16 +59,20 @@ namespace TileStories.Editor
         }
 
         public T Record<T>(WallDocumentFamily<T> family) where T : class, new() => _host.Record(family);
+        public T Document<T>(string familyId) where T : class => _host.Document(familyId) as T;
+        public EditorField Field(string field) => _host.Field(field);
         public IReadOnlyList<string> Languages => _host.Languages;
         public string DataFolder => _host.DataFolder;
+        public ScopeDimensions Dimensions => _host.Dimensions;
         public void Edit(Action edit) => _host.Edit(edit);
+        public void SelectNode(string idOrNumber) => _host.SelectNode(idOrNumber);
         public void Repaint() => _host.Repaint();
 
-        // The scope cell the part shows and edits: the wall's first language until the scope bar picks it; a test may set it
+        // The scope the part shows and edits: the window's, one for every part
         public ScopeOptions Scope
         {
-            get => _scope ?? new ScopeOptions(lang: Languages != null && Languages.Count > 0 ? Languages[0] : "en");
-            set => _scope = value;
+            get => _host.Scope;
+            set => _host.Scope = value;
         }
 
         // The part's framed section foldout; its state is the part's

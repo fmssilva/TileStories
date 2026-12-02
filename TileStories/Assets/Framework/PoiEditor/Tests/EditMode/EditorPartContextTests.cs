@@ -94,6 +94,11 @@ namespace TileStories.Editor.Tests
             public int Edits, Repaints;
             public readonly WallTimeDefinition Time = new WallTimeDefinition();
             public T Record<T>(WallDocumentFamily<T> family) where T : class, new() => Time as T;
+            public object Document(string familyId) => Time;
+            public EditorField Field(string field) => null;
+            public ScopeOptions Scope { get; set; } = new ScopeOptions(lang: "pt");
+            public ScopeDimensions Dimensions => new ScopeDimensions(null, null, Languages, null, null);
+            public void SelectNode(string idOrNumber) { }
             public IReadOnlyList<string> Languages { get; set; } = new[] { "pt", "en" };
             public string DataFolder => TestPaths.WallData;
             public void Edit(Action edit) { Edits++; edit(); }
@@ -114,9 +119,11 @@ namespace TileStories.Editor.Tests
 
             Assert.AreSame(host.Time, first.Record(WallTimeRegistrations.Time), "the record by family");
             Assert.AreEqual(TestPaths.WallData, first.DataFolder);
-            Assert.AreEqual("pt", first.Scope.Lang, "the scope cell starts at the wall's first language");
+            Assert.AreEqual("pt", first.Scope.Lang, "the scope is the host's");
             first.Scope = new ScopeOptions(lang: "en", audience: "fun");
-            Assert.AreEqual(("en", "fun"), (first.Scope.Lang, first.Scope.Audience), "a test sets the cell");
+            Assert.AreEqual(("en", "fun"), (first.Scope.Lang, first.Scope.Audience), "a part sets it");
+            Assert.AreEqual("en", new EditorPartContext("other:part", host).Scope.Lang, "one scope per host: another part's context reads the same");
+            Assert.AreSame(host.Time, first.Document<WallTimeDefinition>("time"), "any family's document by its id");
             bool ran = false;
             first.Edit(() => ran = true);
             first.Repaint();

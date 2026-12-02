@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.Editor
@@ -11,7 +12,9 @@ namespace TileStories.Editor
     // then each node's number, name, sub and count, then the node's parts in the index's order. A part with a drawer ([EditorPart(id)])
     // is drawn by it (a domain's static drawer through its EditorPartContext, a legacy window method directly), collapsed as it always
     // was; a LAB part is skipped; a part drawn inside another drawer says where; a part nobody
-    // has built yet is one dimmed line with its status and block, and a node with nothing built is one dimmed line in all. A list node's items drawer draws the whole list (its sub-nodes are each
+    // has built yet is one dimmed line with its status and block, and a node with nothing built is one dimmed line in all. A part with
+    // no drawer and a live row is drawn from its rows in the index (EditorRowDispatch), in a framed foldout named by the index.
+    // The window holds the ONE scope every cell row edits (the start look until the scope bar sets it). A list node's items drawer draws the whole list (its sub-nodes are each
     // item's sections). Only the open foldouts draw their rows, so a closed tab costs its lines.
     public partial class POIEditorToolWindow
     {
@@ -27,6 +30,32 @@ namespace TileStories.Editor
 
         // Each part's draw call and, for a list drawer, its item count (built once from EditorPartRegistry)
         private Dictionary<string, (Action Draw, Func<int> Count)> _partActions;
+        // The contexts of the parts drawn from their rows, by part id
+        private readonly Dictionary<string, EditorPartContext> _indexContexts = new Dictionary<string, EditorPartContext>();
+        private PartHost _partHost;
+        // The window's scope once set (null: the start look and the wall's first language); Editor state, never saved
+        [NonSerialized] private ScopeOptions _scope;
+
+        private PartHost HostOfParts => _partHost ??= new PartHost(this);
+
+        private static ThemeTable ScopeTheme => ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey));
+
+        // The scope a fresh window edits: the look a visitor starts on and the wall's first language
+        private ScopeOptions StartScope()
+        {
+            var languages = Documents.Languages;
+            string lang = languages.Count > 0 ? languages[0] : "en";
+            var table = ScopeTheme;
+            if (table == null) return new ScopeOptions(lang: lang);
+            return ThemeCellRule.StartLook(table, _config?.app_design?.theme?.style, _config?.card_settings?.default_mode).With(ScopeDimension.Lang, lang);
+        }
+
+        // Draw a part from its rows in the index, in its framed foldout
+        private void DrawIndexPart(EditorIndex.Node node, EditorIndex.Part part)
+        {
+            if (!_indexContexts.TryGetValue(part.Id, out var context)) _indexContexts[part.Id] = context = new EditorPartContext(part.Id, HostOfParts);
+            context.FramedFoldout(part.Name, () => EditorRowDispatch.DrawRows(context, EditorIndex.Shared, node, part));
+        }
 
         // A test's probe: every node title the outline draws ("3.3  A POI  (26 POIs)")
         internal static Action<string> OutlineTitleProbe;
@@ -57,7 +86,7 @@ namespace TileStories.Editor
             {
                 if (_partActions != null) return _partActions;
                 _partActions = new Dictionary<string, (Action, Func<int>)>();
-                var host = new PartHost(this);
+                var host = HostOfParts;
                 foreach (var drawer in EditorPartRegistry.Drawers)
                 {
                     EditorPartRegistry.Counters.TryGetValue(drawer.Key, out var counter);
@@ -85,6 +114,22 @@ namespace TileStories.Editor
             public PartHost(POIEditorToolWindow window) => _window = window;
 
             public T Record<T>(WallDocumentFamily<T> family) where T : class, new() => _window.Documents.Record(family);
+            public object Document(string familyId) => WallDocumentAccess.Document(_window.Documents, _window.Families, familyId, out _);
+            public EditorField Field(string field) => WallDocumentAccess.Field(_window.Documents, _window.Families, field, out _);
+            public ScopeDimensions Dimensions => new ScopeDimensions(ScopeTheme?.Styles, ScopeTheme?.ModeKeys, _window.Documents.Languages, null, null);
+
+            public ScopeOptions Scope
+            {
+                get => _window._scope ?? _window.StartScope();
+                set => _window._scope = value;
+            }
+
+            public void SelectNode(string idOrNumber)
+            {
+                var (tab, _) = EditorIndex.Shared.Find(idOrNumber);
+                if (tab != null && tab.Id != EditorIndex.ToolsTab) _window._selectedTab = tab.Id;
+                _window.Repaint();
+            }
             public IReadOnlyList<string> Languages => _window.Documents.Languages;
             public string DataFolder => _window._wallDataFolder;
             public void Edit(Action edit) => _window.ApplyPopupEdit(edit);
@@ -182,25 +227,31 @@ namespace TileStories.Editor
                 }
                 if (EditorPartRegistry.CoveredBy.TryGetValue(part.Id, out string host))
                     DrawPlannedLine(part.Name + "  --  inside " + NameOfPart(host));
+                else if (EditorRowDispatch.HasLiveRow(EditorIndex.Shared, node, part.Id))
+                {
+                    DrawIndexPart(node, part);
+                    EditorGUILayout.Space(OutlinePartGap);
+                }
                 else
                     DrawPlannedLine(part.Name + "  --  " + (part.Status == EditorIndex.StatusUnityOnly ? "in Unity" : "planned")
-                        + (string.IsNullOrEmpty(node.Block) ? "" : ", " + node.Block));
+                        + (string.IsNullOrEmpty(node.BlockOf(part)) ? "" : ", " + node.BlockOf(part)));
             }
             foreach (var sub in node.Nodes) DrawNodeOutline(sub);
         }
 
-        // Whether a node or one of its sub-nodes has something Unity draws (a part's drawer, or its list's)
+        // Whether a node or one of its sub-nodes has something Unity draws (a part's drawer, its list's, or a live row of the index)
         private bool IsBuilt(EditorIndex.Node node)
         {
             if (!string.IsNullOrEmpty(node.ListItems) && EditorPartRegistry.Drawers.ContainsKey(node.ListItems)) return true;
             foreach (var part in node.Parts)
-                if (EditorPartRegistry.Drawers.ContainsKey(part.Id) || EditorPartRegistry.CoveredBy.ContainsKey(part.Id)) return true;
+                if (EditorPartRegistry.Drawers.ContainsKey(part.Id) || EditorPartRegistry.CoveredBy.ContainsKey(part.Id)
+                    || (part.Flag != EditorIndex.FlagLab && EditorRowDispatch.HasLiveRow(EditorIndex.Shared, node, part.Id))) return true;
             foreach (var sub in node.Nodes)
                 if (IsBuilt(sub)) return true;
             return false;
         }
 
-        private static void DrawPlannedLine(string text)
+        internal static void DrawPlannedLine(string text)
         {
             var previous = GUI.color;
             GUI.color = new Color(previous.r, previous.g, previous.b, previous.a * PlannedLineAlpha);

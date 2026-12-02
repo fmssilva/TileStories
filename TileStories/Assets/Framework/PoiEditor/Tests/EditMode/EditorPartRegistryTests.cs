@@ -9,6 +9,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using TileStories.Data;
 using TileStories.Tests;
+using TileStories.Wall;
 using Debug = UnityEngine.Debug;
 
 namespace TileStories.Editor.Tests
@@ -30,6 +31,23 @@ namespace TileStories.Editor.Tests
             Assert.Greater(Index.AllNodes().Count(), 70);
             var time = Index.AllNodes().Single(n => n.Id == "places.the-wall.the-wall-s-time");
             Assert.AreEqual(("3.1.4", "wall:time"), (time.Number, time.Parts.Single().Id));
+        }
+
+        [Test]
+        public void TheIndexsRows_AreReadWithTheirFields_AndBuiltBlocksIsTheIndexs()
+        {
+            var json = (JsonObject)JsonTree.Parse(File.ReadAllText(EditorPaths.EditorIndex));
+            CollectionAssert.AreEqual(((JsonArray)json.Get("builtBlocks")).Items.Select(b => ((JsonString)b).Value), EditorPartRegistry.BuiltBlocks, "the index's builtBlocks");
+            CollectionAssert.AreEqual(new[] { "M1", "M2.0" }, Index.BuiltBlocks);
+            var row = Index.AllNodes().Single(n => n.Number == "1.5").Rows.SelectMany(r => r.Rows).Single(r => r.Id == "app.policy.performance.bright-light-from");
+            Assert.AreEqual(("row", "none", "0.8", "app.design:bright_light.threshold", "pol:perf"), (row.Kind, row.Cell, row.Default, row.Field, row.Part),
+                "kind, cell, default and field; a nested row takes its parent's part");
+            Assert.AreEqual((0.5, 1.0, 0.05), (row.Range.Min, row.Range.Max, row.Range.Step), "its range is the JSON's");
+            var light = Index.AllNodes().Single(n => n.Number == "1.2.1").Rows.Single(r => r.Id == "app.design-system.looks.bright-light");
+            CollectionAssert.AreEqual(new[] { "auto:Auto", "off:Off" }, light.Options.Select(o => o.Key + ":" + o.Name), "its typed options");
+            StringAssert.StartsWith("Auto", light.Help, "the (i) text");
+            var onboarding = Index.AllNodes().Single(n => n.Number == "1.3.2");
+            Assert.AreEqual("M2a", onboarding.BlockOf(onboarding.Parts[0]), "a part's own block wins over its node's");
         }
 
         [Test]

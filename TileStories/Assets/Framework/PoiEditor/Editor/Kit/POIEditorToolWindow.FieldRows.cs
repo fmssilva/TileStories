@@ -128,6 +128,40 @@ namespace TileStories.Editor
             return value;
         }
 
+        // A read-only row: the label column, then a value that wraps (a code declaration, a count, a derived state)
+        internal static void DrawReadOnlyField(string label, string value, string helpText = "", float extraIndentPixels = 0f)
+        {
+            DrawEditorRow(out float rowWidth, out _, extraIndentPixels);
+            using (new FieldLabelWidthCompensationScope(extraIndentPixels))
+            {
+                // - the value keeps the fields' column width, so its (i) sits in the same column as a popup row's
+                EditorGUILayout.PrefixLabel(label);
+                GUILayout.Label(value, EditorStyles.wordWrappedMiniLabel,
+                    GUILayout.Width(Mathf.Max(40f, FieldWidth(rowWidth, helpText) - EditorGUIUtility.labelWidth)), GUILayout.ExpandWidth(false));
+            }
+            DrawRowHelp(label, helpText);
+            EditorRowEnd();
+        }
+
+        // A link row: the label column, then a link that reads as one ("Edit in 1.4 Sound and haptics >"); true when clicked
+        internal static bool DrawLinkField(string label, string link, string helpText = "", float extraIndentPixels = 0f)
+        {
+            DrawEditorRow(out float rowWidth, out _, extraIndentPixels);
+            bool clicked;
+            using (new FieldLabelWidthCompensationScope(extraIndentPixels))
+            {
+                EditorGUILayout.PrefixLabel(label);
+                // - the fields' column width, so its (i) sits in the same column as a popup row's
+                clicked = GUILayout.Button(link, EditorStyles.linkLabel,
+                    GUILayout.Width(Mathf.Max(40f, FieldWidth(rowWidth, helpText) - EditorGUIUtility.labelWidth)), GUILayout.ExpandWidth(false));
+                if (FieldRowRectProbe != null && Event.current.type == EventType.Repaint)
+                    FieldRowRectProbe(label, GUILayoutUtility.GetLastRect());
+            }
+            DrawRowHelp(label, helpText);
+            EditorRowEnd();
+            return clicked;
+        }
+
         // A whole-number slider (counts)
         internal static int DrawIntSliderField(string label, int value, int min, int max, string helpText = "", float extraIndentPixels = 0f)
         {

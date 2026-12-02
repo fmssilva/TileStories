@@ -9,9 +9,10 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // The POI Editor's App > 1.2 Design system, 1.3.1 Actions and 1.4 cues drawers.
-    // App > 1.2 Design system, 1.3.1 Actions and 1.4 Sound and haptics' cues (EditorIndex parts ap:look, ap:tok, ap:fonts, ap:type,
-    // ap:icons, ap:frames, ap:surf, ap:comp, ap:motion, ap:acts, ap:uicues): the Services domain's own POI Editor drawers.
+    // The design system's hand parts, 1.3.1 Actions and 1.4 cues drawers.
+    // App > 1.2.2 Tokens, 1.2.3's fonts, icons and surfaces, 1.2.4 Components, 1.3.1 Actions and 1.4 Sound and haptics' cues
+    // (EditorIndex parts ap:tok, ap:fonts, ap:icons, ap:surf, ap:comp, ap:acts, ap:uicues): the Services domain's hand drawers.
+    // 1.2.1 Looks, 1.2.5 Motion and 1.2.3's type and frames are drawn from the index's rows (DesignRows holds their own rows).
     // Editable rows write the wall's app/design.json (WallConfigData.app_design) inside the window's mutation scope, so each edit is
     // one Undo step, saved with the wall and pushed live to Play Mode (LivePlayModeDesignApplier). The Mode a visitor starts on stays
     // CardSettings.default_mode until M2 moves it. Tokens, primitives, components, presets and actions are read from their one owner
@@ -20,21 +21,11 @@ namespace TileStories.Editor
     // empty cells for everyone (the cell model's default).
     public partial class POIEditorToolWindow
     {
-        [SerializeField] private bool _showLooks, _showTokens, _showFonts, _showTypeRoles, _showUiIcons, _showFrames, _showSurfaces;
-        [SerializeField] private bool _showComponents, _showMotion, _showCues, _showActions;
+        [SerializeField] private bool _showTokens, _showFonts, _showUiIcons, _showSurfaces;
+        [SerializeField] private bool _showComponents, _showCues, _showActions;
         private readonly Dictionary<string, bool> _designFoldouts = new Dictionary<string, bool>();
 
-        private const float LooksRowGap = 4f;
         private const float TokenNameWidth = 260f;
-
-        // The index's row names of the knobs (1.2.1), by knob
-        private static readonly Dictionary<string, string> KnobNames = new Dictionary<string, string>
-        {
-            ["accent"] = "Accent", ["roundness"] = "Roundness", ["cards"] = "Block cards", ["density"] = "Density",
-            ["edges"] = "Control edges", ["focus"] = "Focus ring", ["shadows"] = "Shadows", ["depth"] = "World depth",
-            ["voice"] = "Type voice", ["motif"] = "Shape motif", ["buttons"] = "Button colours", ["wobble"] = "Wobble",
-            ["glass"] = "Glass", ["motion"] = "Motion level",
-        };
 
         private static ThemeTable DesignTable => ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey));
         private AppDesignSettings Design => _config.app_design ??= new AppDesignSettings();
@@ -49,74 +40,6 @@ namespace TileStories.Editor
             open = EditorGUILayout.Foldout(open, title, true);
             _designFoldouts[id] = open;
             return open;
-        }
-
-        // ---- 1.2.1 Looks ----
-
-        [EditorPart("ap:look")]
-        private void DrawLooksPart() => _showLooks = DrawFramedFoldout(ref _showLooks, DrawLooksSection, "Looks", FoldoutDefaultColor);
-
-        private void DrawLooksSection()
-        {
-            var table = DesignTable;
-            if (table == null || _config == null)
-            {
-                EditorGUILayout.HelpBox("No theme asset or no wall loaded: the looks cannot be shown.", MessageType.Info);
-                return;
-            }
-            var design = Design;
-            var styles = table.Styles.ToArray();
-            string style = string.IsNullOrEmpty(design.theme.style) ? styles.FirstOrDefault() ?? "" : design.theme.style;
-            string mode = string.IsNullOrEmpty(_config.card_settings?.default_mode) ? table.DefaultMode : _config.card_settings.default_mode;
-
-            if (DesignFoldout("look.styles", "Styles (" + styles.Length + ")"))
-                using (new EditorGUI.IndentLevelScope())
-                    foreach (var s in table.Options("style"))
-                        EditorGUILayout.LabelField(Title(s.Option), string.Join(" . ", ThemeTable.KnobOrder.Where(k => s.Own.ContainsKey(k))
-                            .Select(k => (KnobNames.TryGetValue(k, out var n) ? n : k) + " " + Title(s.Own[k]))), EditorStyles.wordWrappedMiniLabel);
-
-            // - written only when picked: an empty start style shows the first and drawing never writes
-            string startStyle = DrawPopupField("Style a visitor starts on", style, styles, styles.Select(Title).ToArray(),
-                "The style a new visitor sees until they pick their own in Settings. Every style keeps its own option of each knob below.");
-            if (startStyle != style) design.theme.style = startStyle;
-            if (_config.card_settings != null)
-            {
-                string startMode = DrawPopupField("Mode a visitor starts on", mode, CardOptions.Modes, CardOptions.ModeLabels,
-                    "Light or dark for a new visitor; the visitor's own pick wins. Also shown on 4.1.");
-                if (startMode != mode) _config.card_settings.default_mode = startMode;
-            }
-            design.bright_light.mode = DrawPopupField("Bright light", design.bright_light.mode, new[] { BrightLightRule.Auto, BrightLightRule.Off },
-                new[] { "Auto", "Off" }, "Auto: in strong light (the camera's light estimate) glass turns near solid, chips on a picture denser and labels get a stronger shadow. Off never.");
-            using (new EditorGUI.DisabledScope(design.bright_light.mode != BrightLightRule.Auto))
-                design.bright_light.threshold = DrawSliderField("Bright light from", design.bright_light.threshold, 0f, 1f,
-                    "The camera's brightness (0 dark, 1 full sun) at which bright light starts. 0.8 is a sunlit wall.");
-
-            EditorGUILayout.Space(LooksRowGap);
-            EditorGUILayout.LabelField("Knobs: edits land in " + Title(style) + " . " + Title(mode)
-                + " (the start look) and fill every empty cell; a cell left empty shows its style's own option.", EditorStyles.wordWrappedMiniLabel);
-            var dims = new ScopeDimensions(styles, table.ModeKeys, null, null, null);
-            var at = new ScopeOptions(style, mode);
-            // - in the index's order (KnobNames), any knob it lacks after them
-            var knobs = ThemeCellRule.KnobsOf(table);
-            int Rank(KnobDef k) { int i = KnobNames.Keys.ToList().IndexOf(k.Key); return i < 0 ? int.MaxValue : i; }
-            foreach (var knob in knobs.OrderBy(Rank))
-            {
-                var entry = design.theme.knobs.FirstOrDefault(k => k.knob == knob.Key);
-                var value = ThemeCellRule.Resolve(knob, entry?.cells, null, style, mode);
-                string label = KnobNames.TryGetValue(knob.Key, out var n) ? n : Title(knob.Key);
-                var options = knob.Options.ToArray();
-                string picked = DrawPopupField(label, value.Value, options, options.Select(o => Title(o) + (knob.OwnByStyle.TryGetValue(style, out var own) && own == o ? " (style's own)" : "")).ToArray(),
-                    label + ": a closed choice of the theme, per style and mode. Its looks are the theme's; the phone shows it at once.");
-                if (picked != value.Value)
-                {
-                    if (entry == null) design.theme.knobs.Add(entry = new KnobCells { knob = knob.Key });
-                    entry.cells = ProfileValues.Set(entry.cells, ThemeCellRule.Field(knob), dims, at, picked, true);
-                }
-                if (entry != null)
-                    foreach (string problem in ThemeCellRule.Problems(knob, entry.cells, dims))
-                        EditorGUILayout.HelpBox(problem, MessageType.Warning);
-            }
-            DrawPlannedLine("Formats . the tablet layout  --  planned, M15");
         }
 
         // ---- 1.2.2 Tokens (DEV, read only) ----
@@ -193,31 +116,12 @@ namespace TileStories.Editor
             EditorGUILayout.LabelField("The app's faces as static font atlases (FontAtlasBuilder); a face is added with its licence.", EditorStyles.wordWrappedMiniLabel);
         }, "Fonts", FoldoutDefaultColor);
 
-        [EditorPart("ap:type")]
-        private void DrawTypePart() => _showTypeRoles = DrawFramedFoldout(ref _showTypeRoles, () =>
-        {
-            EditorGUILayout.LabelField("Text steps", string.Join(" . ", TextStepRule.Steps.Select(s => s.Key.ToUpperInvariant() + " x" + s.Value.ToString("0.##", CultureInfo.InvariantCulture)))
-                + "  (never under " + TextStepRule.Floor + " pt)", EditorStyles.wordWrappedMiniLabel);
-            EditorGUILayout.LabelField("Type roles", string.Join(" . ", TsText.Roles.Select(Title)), EditorStyles.wordWrappedMiniLabel);
-        }, "Type", FoldoutDefaultColor);
-
         [EditorPart("ap:icons")]
         private void DrawIconsPart() => _showUiIcons = DrawFramedFoldout(ref _showUiIcons, () =>
         {
             EditorGUILayout.LabelField(UiIcons.All.Count + " line icons, drawn at the look's stroke", string.Join(" . ", UiIcons.All.Keys), EditorStyles.wordWrappedMiniLabel);
             DrawPlannedLine("Playful's doodles in UI icons  --  planned, M15");
         }, "UI icons", FoldoutDefaultColor);
-
-        [EditorPart("ap:frames")]
-        private void DrawFramesPart() => _showFrames = DrawFramedFoldout(ref _showFrames, () =>
-        {
-            var motif = DesignTable?.Options("motif").Select(o => Title(o.Option)) ?? Enumerable.Empty<string>();
-            EditorGUILayout.LabelField("Shapes", "The content motif: " + string.Join(" . ", motif) + " (Shape motif, 1.2.1); Playful's drawn frame: Wobble.",
-                EditorStyles.wordWrappedMiniLabel);
-            var frames = AssetDatabase.FindAssets("t:Texture2D", new[] { FrameworkPaths.UiFrames })
-                .Select(g => System.IO.Path.GetFileNameWithoutExtension(AssetDatabase.GUIDToAssetPath(g))).OrderBy(n => n).ToList();
-            EditorGUILayout.LabelField("Playful frames (" + frames.Count + ")", string.Join(" . ", frames), EditorStyles.wordWrappedMiniLabel);
-        }, "Shapes and frames", FoldoutDefaultColor);
 
         [EditorPart("ap:surf")]
         private void DrawSurfacesPart() => _showSurfaces = DrawFramedFoldout(ref _showSurfaces, () =>
@@ -243,26 +147,7 @@ namespace TileStories.Editor
             DrawPlannedLine("Map  --  planned, M9");
         }, "Components", FoldoutDefaultColor);
 
-        // ---- 1.2.5 Motion ----
-
-        [EditorPart("ap:motion")]
-        private void DrawMotionPart() => _showMotion = DrawFramedFoldout(ref _showMotion, DrawMotionSection, "Motion", FoldoutDefaultColor);
-
-        private void DrawMotionSection()
-        {
-            string style = _config != null && !string.IsNullOrEmpty(Design.theme.style) ? Design.theme.style : DesignTable?.Styles.FirstOrDefault() ?? "";
-            if (DesignFoldout("motion.presets", "Enter and exit presets (" + EnterExitPresetRule.Presets.Count + "), as " + Title(style) + " plays them"))
-                using (new EditorGUI.IndentLevelScope())
-                {
-                    var read = TokenReaderFor(style);
-                    foreach (var p in EnterExitPresetRule.Presets)
-                        EditorGUILayout.LabelField(p.Name + ": " + PresetLine(p, read), EditorStyles.wordWrappedMiniLabel);
-                }
-            if (_config == null) return;
-            var design = Design;
-            design.motion_reduced = DrawPopupField("Under Reduce Motion", design.motion_reduced, new[] { "fade", AppDesignHost.Cut },
-                new[] { "Fades", "Cuts" }, "What a transition does when the phone, the visitor or the wall reduces motion: a 0.2 s fade, or a cut. Nothing travels either way.");
-        }
+        // ---- 1.2.5 Motion: the presets' values (DesignRows draws them) ----
 
         // The theme's values as a style shows them (its own knob options) in the theme's default mode, read the way UiMotion reads them
         internal static System.Func<string, string> TokenReaderFor(string style)

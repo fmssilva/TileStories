@@ -19,16 +19,21 @@ namespace TileStories.Editor.Tests
     public class DesignSystemEditorTabTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
-        private static readonly string[] Parts = { "ap:look", "ap:tok", "ap:fonts", "ap:type", "ap:icons", "ap:frames", "ap:surf", "ap:comp", "ap:motion", "ap:uicues", "ap:acts" };
-        private static readonly string[] Shows =
-            { "_showLooks", "_showTokens", "_showFonts", "_showTypeRoles", "_showUiIcons", "_showFrames", "_showSurfaces", "_showComponents", "_showMotion", "_showCues", "_showActions" };
+        private static readonly string[] Parts = { "ap:tok", "ap:fonts", "ap:icons", "ap:surf", "ap:comp", "ap:uicues", "ap:acts" };
+        // Drawn from their rows in the index (EditorRowDrawersTests owns their rows)
+        private static readonly string[] IndexParts = { "ap:look", "ap:type", "ap:frames", "ap:motion" };
+        private static readonly string[] Shows = { "_showTokens", "_showFonts", "_showUiIcons", "_showSurfaces", "_showComponents", "_showCues", "_showActions" };
 
         private PoiEditorWindowHost _window;
         // the config as loaded, before the first paint
         private string _jsonAtOpen;
 
         [TearDown]
-        public void TearDown() => _window?.Close();
+        public void TearDown()
+        {
+            foreach (string part in IndexParts) EditorPartContext.SetOpen(part, null, false);
+            _window?.Close();
+        }
 
         private IEnumerator OpenAppTabAllOpen()
         {
@@ -36,9 +41,10 @@ namespace TileStories.Editor.Tests
             _jsonAtOpen = JsonUtility.ToJson(_window.Config);
             _window.SetWindowField("_selectedTab", "app");
             foreach (string show in Shows) _window.SetWindowField(show, true);
-            // - every inner foldout open too (styles, token families, presets, cues)
+            foreach (string part in IndexParts) EditorPartContext.SetOpen(part, null, true);
+            // - every cue's inner foldout open too
             var inner = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_designFoldouts", Instance).GetValue(_window.Editor);
-            foreach (string id in new[] { "look.styles", "motion.presets" }.Concat(UiCueRule.Ids.Select(i => "cue." + i))) inner[id] = true;
+            foreach (string id in UiCueRule.Ids.Select(i => "cue." + i)) inner[id] = true;
             yield return _window.WaitForRepaint();
             _window.PaintNow();
         }
@@ -48,6 +54,11 @@ namespace TileStories.Editor.Tests
         {
             foreach (string part in Parts)
                 Assert.IsTrue(EditorPartRegistry.Drawers.ContainsKey(part), part + ": drawn by the Services drawer");
+            foreach (string part in IndexParts)
+            {
+                Assert.IsFalse(EditorPartRegistry.Drawers.ContainsKey(part), part + ": no hand drawer");
+                CollectionAssert.Contains(EditorIndex.Shared.IndexParts, part, part + ": drawn from its rows in the index");
+            }
         }
 
         [UnityTest]

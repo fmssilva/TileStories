@@ -33,6 +33,11 @@ namespace TileStories.Services
             return new CellValue(own, own != "" ? CellSource.StyleOwn : CellSource.None, raw);
         }
 
+        // The look a visitor starts on: the author's start style and mode, an empty one the theme's first style / default mode
+        public static ScopeOptions StartLook(ThemeTable table, string style, string mode) =>
+            new ScopeOptions(string.IsNullOrEmpty(style) ? table.Styles.FirstOrDefault() ?? "" : style,
+                string.IsNullOrEmpty(mode) ? table.DefaultMode : mode);
+
         // The theme's knobs as design fields, read from the table (never copied): each knob's options in the table's order, each
         // style's own option from its style option (the Lab's themeStyleOwn); path: app.theme.<knob>
         public static List<KnobDef> KnobsOf(ThemeTable table)

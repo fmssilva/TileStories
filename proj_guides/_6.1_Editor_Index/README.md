@@ -24,11 +24,13 @@ A new node, or a move between tabs, is the developer's decision.
 
 ```
 { format, formatVersion: 1, indexVersion: "1", date, legend{status, role, flag, kind, owner, block, shown, scope, check, until, when, effect, moved, ...},
+  builtBlocks[] (the blocks whose parts Unity draws now), indexParts[] (the parts Unity draws from their rows),
   tabs: [ { id, number, name, labTab, owner, block, shown, line (the tab's first line), help,
             nodes: [ { id, number, name, scope, role, owner, status, flag?, was?, sub, help, note?, block, shown, list?, data[], unity, unityTool?, test,
                        never[], lab{node}, parts: [ {id, name, status, owner?, flag?, block?, lab[]?, was?} ],
                        rows: [ { id, name, kind, status, block?, flag?, owner?, help, note?, part,
                                  data?, options?, range?, cell?, default?, defaultBy?, perItem?,        (a value: row, pick, cue, media)
+                                 field?,                                                                (Unity's storage: "<family id>:<key path>")
                                  to?, shows?, source?, reads?, does?, asks?, registry?, scope?, max?,  (ref, passive, view, action, item list)
                                  check?{group, severity}, until?, when?, effect?, pending?, addedFromLog?, rows[]? } ],
                        nodes[]? } ] } ],
@@ -41,6 +43,9 @@ A new node, or a move between tabs, is the developer's decision.
   - **The scope check:** a row whose data root disagrees with its node's scope is an error in blocks M2.0 and M2 (M2a-M2c), a printed list elsewhere; a `ref`, `view`, `passive` or `action` stores nothing and is not checked; the Editor's own state may sit on any node.
 - **Row `kind`:** one of the 13 families: `row` (a choice, switch or number), `pick`, `ref`, `passive`, `itemList`, `list`, `preset`, `words`, `cue`, `media`, `action`, `group`, `view`.
 - **A value's fields** (`row`, `pick`, `cue`, `media`): `data` (the exact path, one key, unique), `options` [{key, name}] or `range` {min, max, step, unit}, `cell` (`none`, `style-mode`, `audience`, `depth`, `audience-depth`, `language`), `default` (one of the options; `defaultBy` when it differs per item, `perItem` for an item's own field). A list's: `data`, `cell`. Required on every decided, editable, shipped row of the blocks in `FIELD_BLOCKS` (M2 now); a later block's at its Lab round.
+- **`field`** (Unity's binding): `<document family id>:<the file's key path>` (`app.design:bright_light.mode`, `card:default_mode`), only for a row stored in one plain field (a string, a bool, an int, a float) or one cell table (`List<ScopeCell>`). `data` stays the Lab's path. A row whose storage is no plain field has an `[EditorRow("<row id>")]` drawer instead; never both.
+- **`source`** on a value row: the C# owner of a closed list that is never copied into the index (`ThemeTable.Styles`, `ThemeTable.Knob`), read through its `[EditorRowOptions("<source>")]` provider; never beside `options`. On a passive line or a view: the Unity type it reads.
+- **`builtBlocks`** (top level): the blocks whose parts Unity must draw (`EditorPartRegistry.BuiltBlocks` reads it; a block's gate adds its id). **`indexParts`** (top level): the parts Unity draws from their rows, with no hand drawer. A decided, editable, unflagged value row (a `D.*` key) of an index part needs `cell` + `options` | `range` | `source` (`render_index.py`), and a binding (`EditorRowBindingTests`, which also holds `indexParts` equal to the parts of built blocks with no `[EditorPart]` drawer).
 - **`check`** {group 9.1-9.7, severity `warn` · `blocks-build`}: the row's state is a line of tab 9 Publish. Tab 9 stores nothing: each line names a home row whose `check` names its node (checked).
 - **`until`:** the row that replaces this one once built (both stand, marked). **`when`:** the state the row applies in. **`effect`:** `"unproven in the Lab"`: the data shape is decided, the behaviour is its block's; the Lab's self-test lists a NO EFFECT on that row's exact key apart (the index's mark is the one list).
 - **`to`** (a `ref`) and `until` name a node or a row by its **id**; an old id resolves through `moved` (a node's old id carries its rows' ids). Numbers are for display: a vacated number goes to `retiredNumbers` and is never used again.
@@ -110,8 +115,16 @@ M1's plan item is "the Editor's new shell with its part registry and one new nod
    - a drawer's id is not in the JSON;
    - a row's `to` names no node.
    It is the Unity twin of the Lab's `tree.js` placement checks.
-6. **The scope bar and the cell model** (§1.4) come in M2, as `ProfileValues` and `ScopeDimensions`. M1 needs only the shell, the registry and one new node.
-7. **The M1 measurement:** draw a tab with 300 places under a repaint budget. It decides whether the shell stays IMGUI or moves to UI Toolkit, hosting the IMGUI parts (`_6.0` plan §7).
+6. **A part with no hand drawer is drawn from its rows** (`Shell/EditorRowDispatch.cs`), in a framed foldout named by the index, in the index's order:
+   - a row with an `[EditorRow(id)]` drawer → that drawer (`static void X(EditorPartContext, EditorIndex.Row)` in `<Domain>/Editor/`);
+   - a row with `field` → its family drawer by the field's type (`Kit/EditorRowDrawers.cs`: choice, switch, number, cell); its label and (i) are `name` and `help`;
+   - a `ref` or `passive` row of a built block → the reference ("Edit in <node> >") or the read-only line;
+   - a `group` → a plain foldout over its nested rows (drawn flat when it is named like its part);
+   - a LAB row is skipped; any other row is one dimmed line "name -- planned, block".
+   A control writes only on a pick or a move; the window compares the wall's documents around the drawing (one Undo step, the unsaved mark, the live push).
+   **Adding a plain row:** one index line (`name`, `help`, `kind`, `data`, `field`, `cell`, `options` | `range` | `source`, `default`) on a part of `indexParts`; no C#. A row with storage of its own adds one `[EditorRow]` method.
+7. **The scope:** the window holds one scope for every part (`IEditorPartHost.Scope`, the start look and the wall's first language until the scope bar sets it); a cell row reads and writes that cell through `ProfileValues`. The bar's UI is M2a.
+8. **The M1 measurement:** draw a tab with 300 places under a repaint budget. It decides whether the shell stays IMGUI or moves to UI Toolkit, hosting the IMGUI parts (`_6.0` plan §7).
 
 ## The Lab and its tests
 

@@ -13,6 +13,8 @@ Every run first checks the index, and writes nothing when a check fails (each a 
   - the schema (`_6.1_Editor_Index/README.md`, "The JSON's shape"): a field or a row kind outside it; a node without its `scope`; a `check`
     outside 9.1-9.7 / warn · blocks-build; a `to` or `until` that names no node or row (an old id resolves through `moved`); a retired
     number used again; `counts` that disagree with the tree;
+  - Unity's generic rows: `builtBlocks` and `indexParts` at the top level; a decided, editable value row of an index part without its
+    `cell` and its `options`, `range` or `source` (index_part_problems);
   - the scope: a row whose data root disagrees with its node's scope (root -> scope: SCOPE_ROOTS; a ref, view, passive or action stores
     nothing and is not checked; P, the visitor's, sits on app nodes; the Editor's own state, ui and LAB, on any node) is an error in blocks M2.0 and M2, a printed list elsewhere.
     python render_index.py --stdout        # print the generated section only
@@ -44,7 +46,7 @@ PART_FIELDS = {"id", "name", "status", "lab", "block", "flag", "owner", "was"}
 ROW_FIELDS = {"id", "name", "kind", "status", "data", "part", "help", "block", "note", "mark", "flag", "addedFromLog", "rows", "to", "owner", "unity",
               "registry", "scope", "max", "pending", "check", "until", "when", "effect", "options", "range", "cell", "default", "source", "shows",
               "reads", "does", "asks", "element", "keys", "show", "item", "usedBy", "deleteAsks", "presets", "parts", "link", "cascade",
-              "mediaKind", "addInPlace", "defaultBy", "perItem"}
+              "mediaKind", "addInPlace", "defaultBy", "perItem", "field"}
 SCOPES = {"app", "wall", "editor"}
 CELLS = {"none", "style-mode", "audience", "depth", "audience-depth", "language", "language-audience"}
 CHECK_GROUPS = {"9.1", "9.2", "9.3", "9.4", "9.5", "9.6", "9.7"}
@@ -111,6 +113,8 @@ def row_marks(r):
         m.append("effect: " + r["effect"])
     if r.get("check"):
         m.append("Publish " + r["check"].get("group", "?") + " (" + r["check"].get("severity", "?") + ")")
+    if r.get("field"):
+        m.append("field " + r["field"])
     if r.get("source"):
         m.append("source " + r["source"])
     if r.get("reads"):
@@ -513,6 +517,45 @@ def row_block(n, r):
     return r.get("block") or n.get("block") or ""
 
 
+def index_part_problems(data):
+    """Unity's generic rows: `builtBlocks` (the blocks whose parts Unity must draw) and `indexParts` (the parts Unity draws from
+    their rows, with no hand drawer). A decided, editable, unflagged value row with a D.* root of an index part names its `cell`
+    and its `options`, `range` or `source` (the C# owner of a list that is never copied; never beside `options`), and a typed
+    `default` is one of its options. A nested row with no part is its parent's."""
+    bad = []
+    built, parts = data.get("builtBlocks"), data.get("indexParts")
+    if not isinstance(built, list) or not all(isinstance(b, str) for b in built):
+        bad.append("builtBlocks: a list of block ids is missing")
+    if not isinstance(parts, list):
+        return bad + ["indexParts: a list of part ids is missing"]
+    nodes, _rows = walk_index(data)
+    known = {p["id"] for _t, n in nodes for p in n.get("parts", [])}
+    for x in parts:
+        if x not in known:
+            bad.append("indexParts: %s is no part of the index" % x)
+
+    def walk(rs, part):
+        for r in rs:
+            mine = r.get("part") or part
+            if mine in parts:
+                if r.get("options") and r.get("source"):
+                    bad.append("row %s (%s, part %s): options and source, never both" % (r["id"], r["name"], mine))
+                if (r["status"] == "decided" and not r.get("flag") and r.get("kind") in VALUE_KINDS
+                        and (r.get("data") or "").startswith("D.")):
+                    miss = [] if r.get("cell") else ["cell"]
+                    if not (r.get("options") or r.get("range") or r.get("source")):
+                        miss.append("options, range or source")
+                    if miss:
+                        bad.append("row %s (%s, index part %s): missing %s" % (r["id"], r["name"], mine, ", ".join(miss)))
+                    if r.get("options") and "default" in r and r["default"] not in [o.get("key") for o in r["options"]]:
+                        bad.append("row %s: its default %r is none of its options" % (r["id"], r["default"]))
+            walk(r.get("rows", []), mine)
+
+    for _t, n in nodes:
+        walk(n.get("rows", []), None)
+    return bad
+
+
 def schema_problems(data):
     """The schema's named errors, and the scope list for the blocks outside STRICT_BLOCKS (printed, never an error)."""
     bad, loose = [], []
@@ -601,6 +644,7 @@ def schema_problems(data):
         if key and key in seen and r["kind"] != "words":
             bad.append("row %s: its key %s is also %s's" % (r["id"], key, seen[key]))
         seen[key] = r["id"]
+    bad.extend(index_part_problems(data))
     # tab 9 Publish stores nothing: each line a home row whose check names its node
     for t, n in nodes:
         if t.get("number") != "9":

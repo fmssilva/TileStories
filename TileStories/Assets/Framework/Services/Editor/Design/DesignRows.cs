@@ -1,0 +1,152 @@
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using UnityEditor;
+using TileStories.Data;
+using TileStories.Services;
+
+namespace TileStories.Editor
+{
+    // The design system's own Editor rows and lists (App > 1.2.1, 1.2.3, 1.2.5).
+    // The parts ap:look, ap:motion, ap:type and ap:frames are drawn from the index; these are the rows whose storage is no plain
+    // field (a knob's cells, keyed by knob in app/design.json's theme.knobs), the read-only views (the styles, the presets) and
+    // the passive lines' values, plus the lists the theme owns (its styles, modes and each knob's options), never copied into
+    // the index. A knob row finds its knob by the row's data path (D.app.theme.<knob> = the knob's declared path).
+    public static class DesignRows
+    {
+        public const string DesignFamily = "app.design";
+
+        private static ThemeTable Table => ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey));
+
+        private static string Name(string key) => EditorRowDrawers.NameOf(key);
+
+        // The knob a row edits: the one whose declared path is the row's data path
+        public static KnobDef KnobOf(EditorIndex.Row row)
+        {
+            var table = Table;
+            return table == null ? null : ThemeCellRule.KnobsOf(table).FirstOrDefault(k => "D." + k.Path == row.Data);
+        }
+
+        // A knob's row name in the index ("cards" -> "Block cards"); its key when the index has no row for it
+        public static string KnobRowName(string knob)
+        {
+            string data = "D.app.theme." + knob;
+            foreach (var node in EditorIndex.Shared.AllNodes())
+                foreach (var row in node.Rows)
+                    if (row.Data == data && row.HasCell) return row.Name;
+            return Name(knob);
+        }
+
+        [EditorRowOptions("ThemeTable.Styles")]
+        private static IReadOnlyList<EditorIndex.Option> Styles(EditorPartContext ctx, EditorIndex.Row row) =>
+            (Table?.Styles ?? new List<string>()).Select(s => new EditorIndex.Option(s, Name(s))).ToList();
+
+        [EditorRowOptions("ThemeTable.Modes")]
+        private static IReadOnlyList<EditorIndex.Option> Modes(EditorPartContext ctx, EditorIndex.Row row) =>
+            (Table?.ModeKeys ?? new List<string>()).Select(m => new EditorIndex.Option(m, Name(m))).ToList();
+
+        [EditorRowOptions("ThemeTable.Knob")]
+        private static IReadOnlyList<EditorIndex.Option> KnobOptions(EditorPartContext ctx, EditorIndex.Row row) =>
+            (KnobOf(row)?.Options ?? new List<string>()).Select(o => new EditorIndex.Option(o, Name(o))).ToList();
+
+        // ---- 1.2.1 Looks ----
+
+        [EditorRow("app.design-system.looks.styles")]
+        private static void DrawStyles(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            var table = Table;
+            if (table == null)
+            {
+                EditorGUILayout.HelpBox("No theme asset: the looks cannot be shown.", MessageType.Info);
+                return;
+            }
+            var styles = table.Options("style");
+            if (!ctx.Foldout(row.Id, row.Name + " (" + styles.Count + ")")) return;
+            using (new EditorGUI.IndentLevelScope())
+                foreach (var s in styles)
+                    EditorGUILayout.LabelField(Name(s.Option), string.Join(" . ", ThemeTable.KnobOrder.Where(k => s.Own.ContainsKey(k))
+                        .Select(k => KnobRowName(k) + " " + Name(s.Own[k]))), EditorStyles.wordWrappedMiniLabel);
+        }
+
+        [EditorRow("app.design-system.looks.accent")]
+        [EditorRow("app.design-system.looks.roundness")]
+        [EditorRow("app.design-system.looks.block-cards")]
+        [EditorRow("app.design-system.looks.density")]
+        [EditorRow("app.design-system.looks.control-edges")]
+        [EditorRow("app.design-system.looks.focus-ring")]
+        [EditorRow("app.design-system.looks.shadows")]
+        [EditorRow("app.design-system.looks.world-depth")]
+        [EditorRow("app.design-system.looks.voice")]
+        [EditorRow("app.design-system.looks.motif")]
+        [EditorRow("app.design-system.looks.buttons")]
+        [EditorRow("app.design-system.looks.wobble")]
+        [EditorRow("app.design-system.looks.glass")]
+        [EditorRow("app.design-system.looks.motion-level")]
+        private static void DrawKnob(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            var knob = KnobOf(row);
+            var design = ctx.Document<AppDesignSettings>(DesignFamily);
+            if (knob == null || design == null)
+            {
+                EditorRowDrawers.Passive(row, "no theme asset or no wall loaded");
+                return;
+            }
+            var entry = design.theme.knobs.FirstOrDefault(k => k.knob == knob.Key);
+            EditorRowDrawers.Cell(ctx, row, entry?.cells, cells =>
+            {
+                // - the knob's entry is born with its first pick: drawing never writes
+                if (entry == null) design.theme.knobs.Add(entry = new KnobCells { knob = knob.Key });
+                entry.cells = cells;
+            }, ThemeCellRule.Field(knob), EditorRowDrawers.OptionsOf(ctx, row));
+        }
+
+        // ---- 1.2.3 Primitives ----
+
+        [EditorRow("app.design-system.primitives.text-steps")]
+        private static void DrawTextSteps(EditorPartContext ctx, EditorIndex.Row row) =>
+            EditorRowDrawers.Passive(row, TextStepsLine());
+
+        public static string TextStepsLine() =>
+            string.Join(" . ", TextStepRule.Steps.Select(s => s.Key.ToUpperInvariant() + " x" + s.Value.ToString("0.##", CultureInfo.InvariantCulture)))
+            + "  (never under " + TextStepRule.Floor + " pt)";
+
+        [EditorRow("app.design-system.primitives.type-roles")]
+        private static void DrawTypeRoles(EditorPartContext ctx, EditorIndex.Row row) =>
+            EditorRowDrawers.Passive(row, string.Join(" . ", TsText.Roles.Select(Name)));
+
+        [EditorRow("app.design-system.primitives.shapes")]
+        private static void DrawShapes(EditorPartContext ctx, EditorIndex.Row row) =>
+            EditorRowDrawers.Passive(row, ShapesLine());
+
+        public static string ShapesLine() =>
+            "The content motif: " + string.Join(" . ", Table?.Options("motif").Select(o => Name(o.Option)) ?? Enumerable.Empty<string>())
+            + "; Playful's drawn frame: its wobble";
+
+        [EditorRow("app.design-system.primitives.playful-frames")]
+        private static void DrawPlayfulFrames(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            var frames = FrameNames();
+            EditorRowDrawers.Passive(row, frames.Count + " pictures: " + string.Join(" . ", frames));
+        }
+
+        // The frames folder's pictures, by name
+        public static List<string> FrameNames() =>
+            AssetDatabase.FindAssets("t:Texture2D", new[] { FrameworkPaths.UiFrames })
+                .Select(g => System.IO.Path.GetFileNameWithoutExtension(AssetDatabase.GUIDToAssetPath(g))).OrderBy(n => n).ToList();
+
+        // ---- 1.2.5 Motion ----
+
+        [EditorRow("app.design-system.motion.enter-and-exit-presets")]
+        private static void DrawPresets(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            string style = ctx.Scope.Style;
+            if (!ctx.Foldout(row.Id, row.Name + " (" + EnterExitPresetRule.Presets.Count + "), as " + Name(style) + " plays them")) return;
+            using (new EditorGUI.IndentLevelScope())
+            {
+                var read = POIEditorToolWindow.TokenReaderFor(style);
+                foreach (var p in EnterExitPresetRule.Presets)
+                    EditorGUILayout.LabelField(p.Name + ": " + POIEditorToolWindow.PresetLine(p, read), EditorStyles.wordWrappedMiniLabel);
+            }
+        }
+    }
+}

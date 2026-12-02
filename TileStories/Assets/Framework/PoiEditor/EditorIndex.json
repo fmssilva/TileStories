@@ -85,6 +85,16 @@
   "effect": "\"unproven in the Lab\": the data shape is decided, the behaviour is its block's to build (the Lab's self-test lists it apart, never as a failure)",
   "moved": "a node or row that changed place: its old number, its new one, `fromId` (a node's old id, resolved by `to` and `until`) and `id` (the id now; a row keeps its id); `retiredNumbers` are never used again"
  },
+ "builtBlocks": [
+  "M1",
+  "M2.0"
+ ],
+ "indexParts": [
+  "ap:look",
+  "ap:motion",
+  "ap:type",
+  "ap:frames"
+ ],
  "tabs": [
   {
    "id": "tools",
@@ -1655,7 +1665,10 @@
          "status": "decided",
          "data": "D.app.theme.style",
          "part": "ap:look",
-         "help": "Premium · Playful; a wall's own start is 3.1.1 › Theme. It varies by nothing."
+         "help": "Premium · Playful; a wall's own start is 3.1.1 › Theme. It varies by nothing.",
+         "field": "app.design:theme.style",
+         "source": "ThemeTable.Styles",
+         "cell": "none"
         },
         {
          "id": "app.design-system.looks.mode-a-visitor-starts-on",
@@ -1665,7 +1678,10 @@
          "data": "D.app.theme.mode",
          "part": "ap:look",
          "help": "Light · Dark · Follow the phone. It varies by nothing.",
-         "block": "M2.0"
+         "block": "M2.0",
+         "field": "card:default_mode",
+         "source": "ThemeTable.Modes",
+         "cell": "none"
         },
         {
          "id": "app.design-system.looks.bright-light",
@@ -1676,7 +1692,20 @@
          "part": "ap:look",
          "help": "Auto · Off: outdoors in sun, past its threshold (the camera frame's mean brightness: AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' contact shadow stronger, in every look; tokens only (the sun state). Off: the look's own glass.",
          "block": "M2.0",
-         "mark": "new (round L1c)"
+         "mark": "new (round L1c)",
+         "field": "app.design:bright_light.mode",
+         "options": [
+          {
+           "key": "auto",
+           "name": "Auto"
+          },
+          {
+           "key": "off",
+           "name": "Off"
+          }
+         ],
+         "cell": "none",
+         "default": "auto"
         },
         {
          "id": "app.design-system.looks.accent",
@@ -1686,7 +1715,9 @@
          "data": "D.app.theme.accent",
          "part": "ap:look",
          "help": "Heritage · Azulejo · Terracotta · Garden · Cobalt, each measured 7:1. A design cell (Style · Mode).",
-         "block": "M2.0"
+         "block": "M2.0",
+         "source": "ThemeTable.Knob",
+         "cell": "style-mode"
         },
         {
          "id": "app.design-system.looks.roundness",
@@ -1696,7 +1727,9 @@
          "data": "D.app.theme.roundness",
          "part": "ap:look",
          "help": "Sharp · Soft · Round: the radius steps. A design cell (Style · Mode).",
-         "block": "M2.0"
+         "block": "M2.0",
+         "source": "ThemeTable.Knob",
+         "cell": "style-mode"
         },
         {
          "id": "app.design-system.looks.block-cards",
@@ -1706,7 +1739,9 @@
          "data": "D.app.theme.cards",
          "part": "ap:look",
          "help": "Medium · Large: the card's corner. A design cell (Style · Mode).",
-         "block": "M2.0"
+         "block": "M2.0",
+         "source": "ThemeTable.Knob",
+         "cell": "style-mode"
         },
         {
          "id": "app.design-system.looks.density",
@@ -1716,7 +1751,9 @@
          "data": "D.app.theme.density",
          "part": "ap:look",
          "help": "Comfortable · Compact: spaces one step down; the card gutter it sets, read only. A design cell (Style · Mode).",
-         "block": "M2.0"
+         "block": "M2.0",
+         "source": "ThemeTable.Knob",
+         "cell": "style-mode"
         },
         {
          "id": "app.design-system.looks.control-edges",
@@ -1726,7 +1763,9 @@
          "data": "D.app.theme.edges",
          "part": "ap:look",
          "help": "Clear · Quiet: the controls' outline. A design cell (Style · Mode).",
-         "block": "M2.0"
+         "block": "M2.0",
+         "source": "ThemeTable.Knob",
+         "cell": "style-mode"
         },
         {
          "id": "app.design-system.looks.focus-ring",
@@ -1736,7 +1775,9 @@
          "data": "D.app.theme.focus",
          "part": "ap:look",
          "help": "Accent · Halo: the ring every focusable part shows. A design cell (Style · Mode).",
-         "block": "M2.0"
+         "block": "M2.0",
+         "source": "ThemeTable.Knob",
+         "cell": "style-mode"
         },
         {
          "id": "app.design-system.looks.shadows",
@@ -1746,7 +1787,9 @@
          "data": "D.app.theme.shadows",
          "part": "ap:look",
          "help": "Off · Standard · Strong: the shadow recipes. A design cell (Style · Mode).",
-         "block": "M2.0"
+         "block": "M2.0",
+         "source": "ThemeTable.Knob",
+         "cell": "style-mode"
         },
         {
          "id": "app.design-system.looks.world-depth",
@@ -1757,7 +1800,9 @@
          "part": "ap:look",
          "help": "Flat · Layered · Deep: how far the story's parts stand off the wall (label +1 cm, panel +4 cm in Layered), their lean toward the phone (50 %, at most 25 degrees) and their contact shadow. A design cell (Style · Mode); Premium Layered, Playful Flat.",
          "block": "M2.0",
-         "mark": "new (round L1b)"
+         "mark": "new (round L1b)",
+         "source": "ThemeTable.Knob",
+         "cell": "style-mode"
         },
         {
          "id": "app.design-system.looks.voice",
@@ -1768,7 +1813,9 @@
          "part": "ap:look",
          "help": "Editorial · Quiet: the entry pages' display line (Display XL 64 / 56 pt, left, tight) or the hero size, centred. A design cell; Premium Editorial, Playful Quiet.",
          "block": "M2.0",
-         "mark": "new (round L1b)"
+         "mark": "new (round L1b)",
+         "source": "ThemeTable.Knob",
+         "cell": "style-mode"
         },
         {
          "id": "app.design-system.looks.motif",
@@ -1779,7 +1826,9 @@
          "part": "ap:look",
          "help": "Arch · Scallop · Cartouche · Soft: the shape of the story's own parts (On tap's picture, a place's name on the wall, entry pictures); never app chrome. A design cell; Premium Arch, Playful Soft.",
          "block": "M2.0",
-         "mark": "new (round L1b)"
+         "mark": "new (round L1b)",
+         "source": "ThemeTable.Knob",
+         "cell": "style-mode"
         },
         {
          "id": "app.design-system.looks.buttons",
@@ -1790,7 +1839,9 @@
          "part": "ap:look",
          "help": "Accent · Soft by role · Bold by role: each action its role's face, lip and ink (Story sky, Guide sun, Save coral, Media mint, Play grape), one saturated main per view. A design cell; Premium Accent, Playful Soft by role.",
          "block": "M2.0",
-         "mark": "new (round L1b)"
+         "mark": "new (round L1b)",
+         "source": "ThemeTable.Knob",
+         "cell": "style-mode"
         },
         {
          "id": "app.design-system.looks.wobble",
@@ -1801,7 +1852,9 @@
          "part": "ap:look",
          "help": "Neat · Sketchy · Doodle: Playful's hand-drawn frames drawn in code along the whole edge (RoughFrame), three seeds, a bubble's tail in the same outline. At rest a card with words tilts at most 1 degree, a picture 1.6-2.1, a badge or sticker 2.1-2.6 (one token per kind). Consent and system notices stay plain. A design cell; Playful Sketchy.",
          "block": "M2.0",
-         "mark": "new (round L1b)"
+         "mark": "new (round L1b)",
+         "source": "ThemeTable.Knob",
+         "cell": "style-mode"
         },
         {
          "id": "app.design-system.looks.glass",
@@ -1811,7 +1864,9 @@
          "data": "D.app.theme.glass",
          "part": "ap:look",
          "help": "Blur · Solid: the app glass (the dense tint in Unity). A design cell (Style · Mode).",
-         "block": "M2.0"
+         "block": "M2.0",
+         "source": "ThemeTable.Knob",
+         "cell": "style-mode"
         },
         {
          "id": "app.design-system.looks.motion-level",
@@ -1821,7 +1876,9 @@
          "data": "D.app.theme.motion",
          "part": "ap:look",
          "help": "Follow · Calm · Reduced: the motion forms and duration sets. A design cell (Style · Mode).",
-         "block": "M2.0"
+         "block": "M2.0",
+         "source": "ThemeTable.Knob",
+         "cell": "style-mode"
         },
         {
          "id": "app.design-system.looks.formats-the-tablet-layout",
@@ -1945,9 +2002,8 @@
         {
          "id": "app.design-system.fonts",
          "name": "Fonts",
-         "kind": "row",
+         "kind": "passive",
          "status": "decided",
-         "data": "D.theme",
          "part": "ap:fonts",
          "help": "One library for the UI and the marker labels; each face row holds its pick, its words (Aa) and its Unity key (DEV)."
         },
@@ -1958,24 +2014,24 @@
          "status": "decided",
          "part": "ap:type",
          "help": "S 0.9 · M 1 · L 1.2 · XL 1.36; a 13 pt floor.",
-         "block": "M2.0"
+         "block": "M2.0",
+         "source": "TextStepRule"
         },
         {
          "id": "app.design-system.primitives.type-roles",
          "name": "Type roles",
-         "kind": "row",
+         "kind": "passive",
          "status": "decided",
-         "data": "D.theme",
          "part": "ap:type",
          "help": "The eleven type roles (title, eyebrow, body…): font, size step, weight.",
-         "block": "M2.0"
+         "block": "M2.0",
+         "source": "TsText.Roles"
         },
         {
          "id": "app.design-system.ui-icons",
          "name": "UI icons",
-         "kind": "row",
+         "kind": "passive",
          "status": "decided",
-         "data": "D.theme",
          "part": "ap:icons",
          "help": "The one line set."
         },
@@ -1997,7 +2053,8 @@
          "part": "ap:frames",
          "help": "The content motif (Arch · Scallop · Cartouche · Soft: TsMaskedImage) and Playful's drawn frame from three seeds with a bubble's tail in the same outline (RoughFrame), drawn as samples.",
          "block": "M2.0",
-         "mark": "new (round L1c)"
+         "mark": "new (round L1c)",
+         "source": "ThemeTable.Options"
         },
         {
          "id": "app.design-system.primitives.playful-frames",
@@ -2006,14 +2063,14 @@
          "status": "decided",
          "part": "ap:frames",
          "help": "9 frames × flat/raised × light/dark = 34 pictures; their 9-slice margins (DEV).",
-         "block": "M2.0"
+         "block": "M2.0",
+         "source": "FrameworkPaths.UiFrames"
         },
         {
          "id": "app.design-system.primitives.surfaces",
          "name": "Surfaces",
-         "kind": "row",
+         "kind": "passive",
          "status": "decided",
-         "data": "D.theme",
          "part": "ap:surf",
          "help": "Glass · Solid · Photo · Ink grounds, elevation 1-3, the aurora light.",
          "block": "M2.0"
@@ -2065,7 +2122,7 @@
            "data": "D.app.components.message.notice",
            "part": "ap:comp",
            "help": "Edge strip (recommended) · Icon tile: how a notice about the app itself looks (offline, slow, back online, the flat wall, the wall out of view, the pack offer).",
-           "block": "M2.0"
+           "block": "M2a"
           }
          ]
         },
@@ -2103,7 +2160,7 @@
          "help": "Thumb, eyebrow, title, line and its actions (an item list), built on Panel; layouts tag, summary and tile: the Tile uses it; On tap's tag and its summary card take it with the On-tap look picked for M3.",
          "note": "Built in the Lab (L2): components/surfaces.js; the Tile on it; On tap left as is while its look is explored (_6.14 R3). Unity: CardView. Each component's options: D.app.components.<id>.<key> (components/registry.js).",
          "mark": "new (round L2)",
-         "block": "M2.0",
+         "block": "M2a",
          "data": "D.app.components.card"
         },
         {
@@ -2183,7 +2240,20 @@
          "data": "D.app.motion.reduced",
          "part": "ap:motion",
          "help": "What still moves when the visitor asks for less motion: a fade, or nothing.",
-         "block": "M2.0"
+         "block": "M2.0",
+         "field": "app.design:motion_reduced",
+         "options": [
+          {
+           "key": "fade",
+           "name": "Fades"
+          },
+          {
+           "key": "cut",
+           "name": "Cuts"
+          }
+         ],
+         "cell": "none",
+         "default": "fade"
         },
         {
          "id": "app.design-system.motion.cues-ref",
@@ -2341,7 +2411,7 @@
        "status": "decided",
        "sub": "Start, and the first run: Choose's questions, who's exploring and where it is asked, the first pages",
        "help": "",
-       "block": "M2.0",
+       "block": "M2a",
        "shown": "planned",
        "data": [
         "D.app.start",
@@ -2359,7 +2429,8 @@
          "status": "decided",
          "lab": [
           "ap:start"
-         ]
+         ],
+         "block": "M2a"
         },
         {
          "id": "ap:onb",
@@ -2368,7 +2439,8 @@
          "lab": [
           "ap:onb",
           "n:onb"
-         ]
+         ],
+         "block": "M2a"
         },
         {
          "id": "s8onb",
@@ -2376,7 +2448,8 @@
          "status": "decided",
          "lab": [
           "s8onb"
-         ]
+         ],
+         "block": "M2a"
         },
         {
          "id": "gd:g:pages",
@@ -2384,7 +2457,8 @@
          "status": "decided",
          "lab": [
           "gd:g:pages"
-         ]
+         ],
+         "block": "M2a"
         }
        ],
        "rows": [
@@ -4582,7 +4656,8 @@
           "step": 0.05
          },
          "cell": "none",
-         "default": 0.8
+         "default": 0.8,
+         "field": "app.design:bright_light.threshold"
         }
        ]
       }
@@ -5793,10 +5868,10 @@
        "status": "decided",
        "data": "D.app.onTap.recipe",
        "part": "tap:looks",
-       "help": "The first row: one pick sets every part of the panel a tap opens: Plaque · Balloon bunch · Bubble · Fan-out (Floating panels) · Panel + ring (Radial) · Constellation · Signpost · Pinned note · Lectern · Minimal · Sheet with tiles · Card only. A design cell per Style x Mode: Premium's Plaque, Playful's Balloon bunch (both modes). A level or a place may pick its own (2.2, 3.3.3). W's six On-tap looks merged in: Minimal, Sheet with tiles and Card only are recipes (Body gains Sheet and Card only), Radial is Panel + ring, Floating panels is Fan-out, the Immersive card is the composer itself.",
+       "help": "The first row: one pick sets every part of the panel a tap opens: Plaque · Balloon bunch · Bubble · Fan-out (Floating panels) · Panel + ring (Radial) · Constellation · Signpost · Pinned note · Lectern · Minimal · Sheet with tiles · Card only. A design cell per Style x Mode: Premium's Fan-out (the picture bleeding under a soft scrim, a pencil line round the model, layered), Playful's Balloon bunch (both modes). A level or a place may pick its own (2.2, 3.3.3). Picking a recipe puts back the overrides that no longer work with it and names them.",
        "unity": "OnTapComposeRule + OnTapRecipe records (the M3 kit, _6.9)",
        "block": "M3",
-       "mark": "new (round L2b)"
+       "mark": "changed (round L3b)"
       },
       {
        "id": "global.on-tap.its-categories",
@@ -5813,20 +5888,9 @@
        "status": "decided",
        "data": "D.app.onTap.compose",
        "part": "tap:looks",
-       "help": "One row per part, each its own registry (an option's Unity path in its (i)); \"From the recipe\" first; an overridden part shows a dot and Back to the recipe. Design cells (Style · Mode).",
+       "help": "Body first, then one row per part, each its own registry (an option's Unity path in its (i)); \"From the recipe\" first; an overridden part shows a dot and Back to the recipe. An option that cannot work with the parts above is greyed with its reason and cannot be picked (a possible one that looks poor stays pickable); a part the body does not draw is a read-only line; only a Body or Recipe pick moves other parts, and the note names each. Design cells (Style · Mode).",
        "block": "M3",
-       "mark": "new (round L2b)"
-      },
-      {
-       "id": "global.on-tap.compose.layers",
-       "name": "Compose › Layers",
-       "kind": "row",
-       "status": "decided",
-       "data": "D.app.onTap.compose.layers",
-       "part": "tap:looks",
-       "help": "Single · Fan-out · Constellation (600 pt wide only: a phone falls back to Single and says so).",
-       "block": "M3",
-       "mark": "new (round L2b)"
+       "mark": "changed (round L3b)"
       },
       {
        "id": "global.on-tap.compose.body",
@@ -5835,9 +5899,32 @@
        "status": "decided",
        "data": "D.app.onTap.compose.body",
        "part": "tap:looks",
-       "help": "Plaque (shadow box) · Bubble · Card · Lectern · Balloon · Signpost · Pinned note · None (buttons only) · Sheet with tiles · Card only (W's, merged).",
+       "help": "The first row; it never changes by another pick or by turning the phone. Plaque (shadow box) · Bubble · Card · Lectern · Balloon · Signpost · Pinned note · None (buttons only) · Sheet with tiles · Card only (W's, merged). Its Coming soon words sit under it.",
        "block": "M3",
-       "mark": "new (round L2b)"
+       "mark": "changed (round L3b)"
+      },
+      {
+       "id": "global.on-tap.compose.layers",
+       "name": "Compose › Layers",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.app.onTap.compose.layers",
+       "part": "tap:looks",
+       "help": "Single · Fan-out · Constellation (flat plates: a Plaque, Bubble or Card body, else greyed; Constellation 600 pt wide only: a phone yields to Single and says so).",
+       "block": "M3",
+       "mark": "changed (round L3b)"
+      },
+      {
+       "status": "decided",
+       "part": "tap:looks",
+       "block": "M3",
+       "mark": "new (round L3b)",
+       "id": "global.on-tap.compose.tint",
+       "name": "Compose › Body colour",
+       "kind": "row",
+       "data": "D.app.onTap.compose.tint",
+       "help": "The look's · Story (sky) · Guide (sun) · Save (coral) · Media (mint) · Play (grape): the body's ground a role token, its words the role's ink (4.5:1); Balloon, Bubble and Card only, and only where the look tells the roles apart (else greyed).",
+       "unity": "OnTapView tint class on the role tokens"
       },
       {
        "id": "global.on-tap.compose.picture",
@@ -5846,9 +5933,9 @@
        "status": "decided",
        "data": "D.app.onTap.compose.picture",
        "part": "tap:looks",
-       "help": "Arch window (recessed) · Bleed with scrim · Round portrait · Top strip · None.",
+       "help": "Arch window (recessed) · Bleed with scrim (its scrim the least for 4.5:1 on the picture's own pixels) · Round portrait · Top strip · Picture piece (a balloon in the bunch, a floating plate beside a panel) · None. Every picture covers its frame, centred on the place; a balloon holds only its words (the others greyed).",
        "block": "M3",
-       "mark": "new (round L2b)"
+       "mark": "changed (round L3b)"
       },
       {
        "id": "global.on-tap.compose.place",
@@ -5857,9 +5944,9 @@
        "status": "decided",
        "data": "D.app.onTap.compose.place",
        "part": "tap:looks",
-       "help": "In the body (one row) · Arc round the marker · Floating beside the body · On strings (balloons).",
+       "help": "In the body (one row) · Arc round the marker · Floating beside the body · On strings (the bunch: small balloons close round the body, each tied onto the one main string to the marker).",
        "block": "M3",
-       "mark": "new (round L2b)"
+       "mark": "changed (round L3b)"
       },
       {
        "id": "global.on-tap.compose.look",
@@ -5868,9 +5955,9 @@
        "status": "decided",
        "data": "D.app.onTap.compose.look",
        "part": "tap:looks",
-       "help": "Pill + glass discs · Role discs with lips · Mini balloons · Chips.",
+       "help": "Pill + glass discs · Role discs with lips · Mini balloons (role colours, seeded sizes; greyed in the body) · Chips. Media shows it is open (the kit's open state) while its sub-buttons show.",
        "block": "M3",
-       "mark": "new (round L2b)"
+       "mark": "changed (round L3b)"
       },
       {
        "id": "global.on-tap.compose.line",
@@ -5879,9 +5966,9 @@
        "status": "decided",
        "data": "D.app.onTap.compose.line",
        "part": "tap:looks",
-       "help": "Straight · String · Spring · Rod (brass) · Post (wood) · Pencil · None.",
+       "help": "Straight · String · Spring · Rod (brass) · Post (wood) · Pencil · None (greyed with the buttons on strings). Every Line draws with every body that draws a line.",
        "block": "M3",
-       "mark": "new (round L2b)"
+       "mark": "changed (round L3b)"
       },
       {
        "id": "global.on-tap.compose.route",
@@ -5890,9 +5977,9 @@
        "status": "decided",
        "data": "D.app.onTap.compose.route",
        "part": "tap:looks",
-       "help": "Around the model · Direct (x-ray, dashed behind it).",
+       "help": "Around the model (greyed for a rod or a post) · Direct (x-ray, dashed behind it); not used without a line.",
        "block": "M3",
-       "mark": "new (round L2b)"
+       "mark": "changed (round L3b)"
       },
       {
        "id": "global.on-tap.compose.marker",
@@ -5901,9 +5988,9 @@
        "status": "decided",
        "data": "D.app.onTap.compose.marker",
        "part": "tap:looks",
-       "help": "Show · Small dot · Hide (the wall's; a place may pick its own, 3.3.3).",
+       "help": "Show (the default: the marker in its selected state while On tap is open) · Small dot · Hide (greyed with the arc). The wall's; a place may pick its own, 3.3.3.",
        "block": "M3",
-       "mark": "new (round L2b)"
+       "mark": "changed (round L3b)"
       },
       {
        "id": "global.on-tap.compose.sub",
@@ -5912,9 +5999,21 @@
        "status": "decided",
        "data": "D.app.onTap.compose.sub",
        "part": "tap:looks",
-       "help": "Inline swap · Arc fan · Ring turn · Float up.",
+       "help": "Inline swap (greyed on a balloon) · Arc fan · Ring turn (with the arc only) · Float up.",
        "block": "M3",
-       "mark": "new (round L2b)"
+       "mark": "changed (round L3b)"
+      },
+      {
+       "status": "decided",
+       "part": "tap:looks",
+       "block": "M3",
+       "mark": "new (round L3b)",
+       "id": "global.on-tap.compose.lift",
+       "name": "Compose › Lift",
+       "kind": "row",
+       "data": "D.app.onTap.compose.lift",
+       "help": "Flat on the wall · Lifted in front (10 cm, capped) · Layered pieces (the picture, the words and the buttons each a plane at its depth, real parallax; needs pieces apart). Fan-out's default: Layered.",
+       "unity": "World Space UIDocuments at their z; OnTapLine to the lifted joint"
       },
       {
        "id": "global.on-tap.compose.facing",
@@ -5955,11 +6054,11 @@
        "kind": "passive",
        "status": "decided",
        "part": "tap:looks",
-       "help": "Read only, from the code: the hinge at 30 deg; the line 3 pt with a 2 pt halo, the ring 24 pt, the joint 9 pt.",
+       "help": "Read only, from the code: the hinge at 30 deg; the line 3 pt with a 2 pt halo, the ring 24 pt, the joint 9 pt; the bunch (a small balloon 6 pt off the body, its seeded size, its tie on the main string 16-34 pt from the body); the lift (10 cm, at most 12; layered: the picture 0.35, the words 0.65, the buttons 1 of it).",
        "unity": "OnTapFacingRule, OnTapLine constants",
        "block": "M3",
-       "mark": "new (round L2b)",
-       "source": "OnTapFacingRule, OnTapLine"
+       "mark": "changed (round L3b)",
+       "source": "OnTapFacingRule, OnTapLine, OnTapBunchRule, OnTapDecl"
       },
       {
        "id": "global.on-tap.line-at-most",
@@ -5968,8 +6067,9 @@
        "status": "decided",
        "data": "D.app.onTap.line_cm",
        "part": "tap:looks",
-       "help": "How far from its place the tag may stand, in cm on the real wall (60 by default): the side with the most free wall; none near, it docks.",
-       "block": "M3"
+       "help": "How far from its place the tag may stand, in cm on the real wall (60 by default): the side with the most free wall; none that near, it keeps its body and stays inside the screen (only Sheet docks).",
+       "block": "M3",
+       "mark": "changed (round L3b)"
       },
       {
        "id": "global.on-tap.buttons",
@@ -5981,12 +6081,24 @@
        "registry": "ActionRegistry",
        "scope": "place",
        "max": 5,
-       "help": "The row a tap on a place shows, left to right: each button's action, icon and words; at most 4 shown, never wrapping.",
-       "block": "M3"
+       "help": "The row a tap on a place shows, left to right: each button's action, icon and label (one field per language, in its own item); Save holds its Saved label; the Media item holds its sub-buttons. At most 5 shown, never wrapping.",
+       "block": "M3",
+       "mark": "changed (round L3b)"
+      },
+      {
+       "status": "decided",
+       "part": "tap:looks",
+       "block": "M3",
+       "mark": "new (round L3b)",
+       "id": "global.on-tap.saved-label",
+       "name": "Buttons › Save › Label when saved",
+       "kind": "row",
+       "data": "D.words.tx.tap_saved",
+       "help": "In the Save button's item: its words once the place is in My list, in every language."
       },
       {
        "id": "global.on-tap.media",
-       "name": "Media",
+       "name": "Buttons › Media › Its sub-buttons",
        "kind": "itemList",
        "status": "decided",
        "data": "D.app.onTap.media",
@@ -5994,8 +6106,9 @@
        "registry": "ActionRegistry",
        "scope": "place",
        "max": 5,
-       "help": "What the row's media slot offers: one medium shows its own button; several, a small chooser.",
-       "block": "M3"
+       "help": "Inside the Media button's item (locality): what Media offers, each with its action, icon and label; one medium shows its own button, several open from Media (Compose › Sub-buttons open).",
+       "block": "M3",
+       "mark": "changed (round L3b)"
       },
       {
        "id": "global.on-tap.found",
@@ -6007,8 +6120,20 @@
        "registry": "ActionRegistry",
        "scope": "place",
        "max": 5,
-       "help": "The summary card's row when a place picked in the search is off the screen.",
-       "block": "M3"
+       "help": "The summary card's row when a place picked in the search is off the screen: each button's label in its item, and the card's Close.",
+       "block": "M3",
+       "mark": "changed (round L3b)"
+      },
+      {
+       "status": "decided",
+       "part": "tap:looks",
+       "block": "M3",
+       "mark": "new (round L3b)",
+       "id": "global.on-tap.close-label",
+       "name": "From the search › Close",
+       "kind": "row",
+       "data": "D.words.tx.tap_close",
+       "help": "In From the search: the summary card's ✕ (its name for a screen reader), in every language."
       },
       {
        "id": "global.on-tap.coming-soon-on-the-wall",
@@ -6017,7 +6142,8 @@
        "status": "decided",
        "data": "D.words.tx.tap_soon",
        "part": "tap:looks",
-       "help": "Its badge and its line."
+       "help": "Under Compose › Body: its badge and its line, each in every language.",
+       "mark": "changed (round L3b)"
       }
      ]
     }
@@ -14414,9 +14540,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 98,
-  "rows": 692,
+  "rows": 696,
   "rowsAddedFromLog": 96,
-  "decided": 589,
+  "decided": 593,
   "unityOnly": 33,
   "later": 70,
   "itemLists": 16,

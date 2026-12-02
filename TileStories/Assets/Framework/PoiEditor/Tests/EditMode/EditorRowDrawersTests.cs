@@ -1,0 +1,327 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.TestTools;
+using TileStories.Data;
+using TileStories.Services;
+using TileStories.Tests;
+using TileStories.Wall;
+
+namespace TileStories.Editor.Tests
+{
+    // Rows drawn from the index in the real POI Editor window, and a planted index.
+    // 1.2.1 Looks, 1.2.5 Motion, 1.2.3's passives and 1.5's one row.
+    // Each row's label and (i) are the index's, in its order; a knob shows and edits the cell of the window's scope and nothing
+    // else; the plain rows write their field; every edit is one Undo step, marks the wall unsaved and changes the live push's
+    // fingerprint; drawing never writes. A planted index proves the switch, a nested group and a row not bound yet.
+    // A popup's menu cannot be clicked from a test: the pick is handed in (EditorRowDrawers.PickForTest) on a real input event,
+    // and everything after it is the window's own path.
+    [Category("PoiEditor")]
+    public class EditorRowDrawersTests
+    {
+        private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
+        private static readonly string[] OpenParts = { "ap:look", "ap:motion", "ap:type", "ap:frames", "pol:perf", "p:x" };
+
+        private PoiEditorWindowHost _window;
+        // Each row drawn on the last repaint, in order: id -> (family, label, help, value)
+        private readonly List<(string Id, string Family, string Label, string Help, string Value)> _drawn = new List<(string, string, string, string, string)>();
+        private readonly Dictionary<string, string> _foldouts = new Dictionary<string, string>();
+
+        private static EditorIndex Index => EditorIndex.Shared;
+        private static EditorIndex.Node Node(string number) => Index.AllNodes().Single(n => n.Number == number);
+        private static ThemeTable Table => ThemeController.TableOf(ThemeController.Load(ThemeController.DefaultThemeKey));
+
+        [SetUp]
+        public void SetUp()
+        {
+            _drawn.Clear();
+            _foldouts.Clear();
+            EditorRowDrawers.DrawnProbe = (id, family, label, help, value) => _drawn.Add((id, family, label, help, value));
+            EditorPartContext.FoldoutProbe = (key, title) => _foldouts[key] = title;
+            foreach (string part in OpenParts) EditorPartContext.SetOpen(part, null, true);
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            EditorRowDrawers.DrawnProbe = null;
+            EditorRowDrawers.PickForTest = null;
+            EditorPartContext.FoldoutProbe = null;
+            foreach (string part in OpenParts) EditorPartContext.SetOpen(part, null, false);
+            EditorPartContext.SetOpen("p:x", "r.more", false);
+            _window?.Close();
+            _window = null;
+            foreach (var left in Resources.FindObjectsOfTypeAll<PlantedWindow>()) left.Close();
+        }
+
+        private IEnumerator OpenApp(WallConfigData config)
+        {
+            _window = new PoiEditorWindowHost(config, "_showGlobalMarker");
+            _window.SetWindowField("_selectedTab", "app");
+            yield return Repaint();
+        }
+
+        private IEnumerator Repaint()
+        {
+            yield return _window.WaitForRepaint();
+            _drawn.Clear();
+            _window.PaintNow();
+        }
+
+        private IEditorPartHost PartHost => (IEditorPartHost)typeof(POIEditorToolWindow).GetProperty("HostOfParts", Instance).GetValue(_window.Editor);
+
+        // Hand the row its pick on a real input event (the window compares the wall's documents around it)
+        private void Pick(string rowId, string value)
+        {
+            EditorRowDrawers.PickForTest = (row, shown) => row.Id == rowId ? value : null;
+            _window.Send(InputEvent());
+            EditorRowDrawers.PickForTest = null;
+        }
+
+        // An input event every window takes, focused or not, that no control reacts to: the pick rides on it
+        private static Event InputEvent() => new Event { type = EventType.ExecuteCommand, commandName = "TileStoriesTestPick" };
+
+        private string DesignText() => JsonUtility.ToJson(_window.Config.app_design);
+        private static string Fingerprint(WallConfigData config) => new LivePlayModeDesignApplier().Fingerprint(config);
+
+        // The LivingRoom with every knob's four cells filled (each style's own), so a pick can change one cell only
+        private static WallConfigData WallWithFullCells(out ScopeDimensions dims)
+        {
+            var config = TestWall.Load();
+            dims = new ScopeDimensions(Table.Styles, Table.ModeKeys, null, null, null);
+            foreach (var knob in ThemeCellRule.KnobsOf(Table))
+                config.app_design.theme.knobs.Add(new KnobCells { knob = knob.Key, cells = ThemeCellRule.Full(knob, dims) });
+            return config;
+        }
+
+        [UnityTest]
+        public IEnumerator Looks_DrawsTheIndexsRows_InItsOrder_WithItsNamesAndHelp_AndNoSlider()
+        {
+            yield return OpenApp(TestWall.Load());
+            Assert.AreEqual("Looks", _foldouts["ap:look"], "the part's foldout is named by the index");
+            var rows = Node("1.2.1").RowsOf("ap:look").ToList();
+            Assert.AreEqual(19, rows.Count, "precondition: Styles, Style, Mode, Bright light, 14 knobs, Formats");
+            // - Styles is its own view (a foldout); every other row goes through a family drawer or the dimmed line
+            Assert.AreEqual("Styles (" + Table.Styles.Count + ")", _foldouts["ap:look/" + rows[0].Id]);
+            var drawn = _drawn.Where(d => rows.Any(r => r.Id == d.Id)).ToList();
+            CollectionAssert.AreEqual(rows.Skip(1).Select(r => r.Id), drawn.Select(d => d.Id), "the index's order");
+            foreach (var row in rows.Skip(1).Take(17))
+            {
+                var d = drawn.Single(x => x.Id == row.Id);
+                Assert.AreEqual((row.Name, row.Help, "choice"), (d.Label, d.Help, d.Family), row.Id + ": the index's name and (i)");
+            }
+            Assert.AreEqual(("planned", rows[18].Name + "  --  planned, M15"), (drawn[17].Family, drawn[17].Label), "the Formats line comes from its row");
+            Assert.IsFalse(drawn.Any(d => d.Family == "number"), "1.2.1 draws no slider");
+
+            var perf = _drawn.Where(d => Node("1.5").RowsOf("pol:perf").SelectMany(g => g.Rows).Any(r => r.Id == d.Id)).ToList();
+            Assert.AreEqual(1, perf.Count(d => d.Family == "number"), "1.5 shows one live row");
+            Assert.AreEqual("Bright light from", perf.Single(d => d.Family == "number").Label);
+            Assert.IsTrue(perf.Where(d => d.Family != "number").All(d => d.Family == "planned"), "its other rows are dimmed");
+            StringAssert.EndsWith("planned, M3", perf.First(d => d.Label.StartsWith("Frame budget")).Label, "...each with its block");
+        }
+
+        [UnityTest]
+        public IEnumerator AKnob_ShowsAndEditsTheScopesCell_AndNothingElse_InEachOfTheFourCells()
+        {
+            var config = WallWithFullCells(out var dims);
+            yield return OpenApp(config);
+            var knobRows = Node("1.2.1").RowsOf("ap:look").Where(r => r.HasCell).ToList();
+            Assert.AreEqual(14, knobRows.Count, "precondition: the 14 knob rows");
+            int cells = 0;
+            foreach (var at in dims.Combos(new[] { ScopeDimension.Style, ScopeDimension.Mode }))
+            {
+                PartHost.Scope = at;
+                yield return Repaint();
+                StringAssert.Contains("as " + EditorRowDrawers.NameOf(at.Style) + " plays them", _foldouts["ap:motion/app.design-system.motion.enter-and-exit-presets"],
+                    "another part's context reads the same scope");
+                foreach (var row in knobRows)
+                {
+                    var knob = DesignRows.KnobOf(row);
+                    var entry = _window.Config.app_design.theme.knobs.Single(k => k.knob == knob.Key);
+                    string shown = ThemeCellRule.Resolve(knob, entry.cells, null, at.Style, at.Mode).Value;
+                    Assert.AreEqual(shown, _drawn.Single(d => d.Id == row.Id).Value, row.Name + " shows the cell of " + at);
+                    string pick = knob.Options.First(o => o != shown);
+                    string key = ProfileValues.Key(ThemeCellRule.Field(knob), at);
+                    var others = _window.Config.app_design.theme.knobs.Where(k => k != entry).Select(k => JsonUtility.ToJson(k)).ToList();
+                    var rest = entry.cells.Where(c => c.key != key).Select(c => c.key + "=" + c.value).ToList();
+                    int undo = _window.UndoStepsLeft;
+                    string print = Fingerprint(_window.Config);
+
+                    Pick(row.Id, pick);
+
+                    entry = _window.Config.app_design.theme.knobs.Single(k => k.knob == knob.Key);
+                    Assert.AreEqual(pick, entry.cells.Single(c => c.key == key).value, row.Name + ": the pick lands in " + key);
+                    CollectionAssert.AreEqual(rest, entry.cells.Where(c => c.key != key).Select(c => c.key + "=" + c.value), "...its other three cells as they were");
+                    CollectionAssert.AreEqual(others, _window.Config.app_design.theme.knobs.Where(k => k.knob != knob.Key).Select(k => JsonUtility.ToJson(k)), "...every other knob too");
+                    Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+                    Assert.IsTrue(_window.Unsaved, "the wall is unsaved");
+                    Assert.AreNotEqual(print, Fingerprint(_window.Config), "the live push's fingerprint moved");
+                }
+                cells++;
+                string after = DesignText();
+                yield return _window.PressUndo();
+                Assert.AreNotEqual(after, DesignText(), "one Undo takes the last pick back");
+            }
+            Assert.AreEqual(4, cells, "precondition: Style x Mode = four cells");
+        }
+
+        [UnityTest]
+        public IEnumerator OnAnUnsetKnob_APickFillsItsEmptyCells_AndTheStylesOwnIsMarked()
+        {
+            yield return OpenApp(TestWall.Load());
+            var row = Node("1.2.1").RowsOf("ap:look").First(r => r.HasCell);
+            var knob = DesignRows.KnobOf(row);
+            var at = PartHost.Scope;
+            Assert.AreEqual(ThemeCellRule.StartLook(Table, "", _window.Config.card_settings.default_mode).Style, at.Style, "a fresh window edits the start look");
+            Assert.AreEqual(knob.OwnByStyle[at.Style], _drawn.Single(d => d.Id == row.Id).Value, "an empty cell shows the style's own option");
+            Pick(row.Id, knob.Options.First(o => o != knob.OwnByStyle[at.Style]));
+            var cells = _window.Config.app_design.theme.knobs.Single(k => k.knob == knob.Key).cells;
+            Assert.AreEqual(4, cells.Count(c => c.value != ""), "the cell model's default: the pick also fills the field's empty cells");
+        }
+
+        [UnityTest]
+        public IEnumerator ThePlainRows_WriteTheirField_OneUndoEach_AndUndoRestoresTheText()
+        {
+            yield return OpenApp(TestWall.Load());
+            string otherStyle = Table.Styles.Last();
+            // - an empty start mode shows the first: pick another than the one shown
+            string shownMode = string.IsNullOrEmpty(_window.Config.card_settings.default_mode) ? Table.ModeKeys[0] : _window.Config.card_settings.default_mode;
+            string otherMode = Table.ModeKeys.First(m => m != shownMode);
+            var edits = new (string Row, string Pick, Func<WallConfigData, string> Read, string Expected)[]
+            {
+                ("app.design-system.the-style-and-the-mode-a-new-visitor-starts-on", otherStyle, c => c.app_design.theme.style, otherStyle),
+                ("app.design-system.looks.mode-a-visitor-starts-on", otherMode, c => c.card_settings.default_mode, otherMode),
+                ("app.design-system.looks.bright-light", BrightLightRule.Off, c => c.app_design.bright_light.mode, BrightLightRule.Off),
+                ("app.design-system.motion.under-reduce-motion", "cut", c => c.app_design.motion_reduced, "cut"),
+                // - 0.62 is not on the index's 0.05 step: the row snaps it inside its range
+                ("app.policy.performance.bright-light-from", "0.62", c => c.app_design.bright_light.threshold.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture), "0.60"),
+            };
+            foreach (var edit in edits)
+            {
+                yield return Repaint();
+                Assert.IsTrue(_drawn.Any(d => d.Id == edit.Row), "precondition: " + edit.Row + " is drawn");
+                string before = DesignText() + _window.Config.card_settings.default_mode;
+                int undo = _window.UndoStepsLeft;
+                Pick(edit.Row, edit.Pick);
+                Assert.AreEqual(edit.Expected, edit.Read(_window.Config), edit.Row + " writes its field");
+                Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+                Assert.IsTrue(_window.Unsaved);
+                yield return _window.PressUndo();
+                Assert.AreEqual(before, DesignText() + _window.Config.card_settings.default_mode, "Undo restores the design's text");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator DrawingWithEveryIndexPartOpen_NeverWrites_AndTheWallsFilesStayAsTheyAre()
+        {
+            var config = TestWall.Load();
+            var atOpen = CanonicalJsonWriter.Texts(WallDataFiles.Split(config));
+            Assert.IsFalse(atOpen.ContainsKey(WallDataFileMap.AppDesignFile), "precondition: the LivingRoom has no app/design.json");
+            yield return OpenApp(config);
+            _window.Send(InputEvent());
+            yield return Repaint();
+            var now = CanonicalJsonWriter.Texts(WallDataFiles.Split(_window.Config));
+            CollectionAssert.AreEqual(atOpen.Keys, now.Keys, "no file is born (app/design.json stays absent)");
+            Assert.AreEqual(atOpen["card.json"], now["card.json"], "card.json is byte-identical");
+            Assert.AreEqual((false, 0), (_window.Unsaved, _window.UndoStepsLeft), "nothing unsaved, no Undo step");
+            Assert.AreSame(_window.Config.app_design, PartHost.Document("app.design"), "the context hands a config family's live document");
+            Assert.AreSame(_window.Config.card_settings, PartHost.Document("card"));
+        }
+
+        [UnityTest]
+        public IEnumerator Motion_TheReferenceRow_ShowsItsNodesTab_AndThePassivesShowTheirOwnersValues()
+        {
+            yield return OpenApp(TestWall.Load());
+            var reference = _drawn.Single(d => d.Id == "app.design-system.motion.cues-ref");
+            Assert.AreEqual(("ref", "1.4 Sound and haptics"), (reference.Family, reference.Value), "its `to` resolves to the node");
+            _window.SetWindowField("_selectedTab", "app");
+            PartHost.SelectNode("places.the-wall.the-wall-s-time");
+            Assert.AreEqual("places", typeof(POIEditorToolWindow).GetField("_selectedTab", Instance).GetValue(_window.Editor), "a node's tab is shown");
+            _window.SetWindowField("_selectedTab", "app");
+            yield return Repaint();
+            Pick("app.design-system.motion.cues-ref", "go");
+            Assert.AreEqual("app", typeof(POIEditorToolWindow).GetField("_selectedTab", Instance).GetValue(_window.Editor), "1.4 is on the App tab");
+
+            string Value(string id) => _drawn.Single(d => d.Id == id).Value;
+            Assert.AreEqual(DesignRows.TextStepsLine(), Value("app.design-system.primitives.text-steps"));
+            foreach (var step in TextStepRule.Steps) StringAssert.Contains(step.Key.ToUpperInvariant() + " x", Value("app.design-system.primitives.text-steps"));
+            foreach (var motif in Table.Options("motif")) StringAssert.Contains(EditorRowDrawers.NameOf(motif.Option), Value("app.design-system.primitives.shapes"));
+            var frames = DesignRows.FrameNames();
+            Assert.Greater(frames.Count, 0, "precondition: the frames folder holds pictures");
+            StringAssert.StartsWith(frames.Count + " pictures: " + frames[0], Value("app.design-system.primitives.playful-frames"));
+            foreach (string role in TsText.Roles) StringAssert.Contains(EditorRowDrawers.NameOf(role), Value("app.design-system.primitives.type-roles"));
+        }
+
+        // ---- a planted index on a host of the test's own: a switch, a nested group over an item's field, a row not bound yet
+
+        private sealed class PlantedRecord
+        {
+            public bool on = true;
+            public PlantedInner inner = new PlantedInner();
+        }
+
+        private sealed class PlantedInner
+        {
+            public int count = 2;
+        }
+
+        private sealed class PlantedHost : IEditorPartHost
+        {
+            public readonly PlantedRecord Record0 = new PlantedRecord();
+            public T Record<T>(WallDocumentFamily<T> family) where T : class, new() => null;
+            public object Document(string familyId) => Record0;
+            public EditorField Field(string field) => EditorField.On(Record0, field.Substring(field.IndexOf(':') + 1), out _);
+            public IReadOnlyList<string> Languages => new[] { "en" };
+            public string DataFolder => "";
+            public ScopeOptions Scope { get; set; } = new ScopeOptions(lang: "en");
+            public ScopeDimensions Dimensions => new ScopeDimensions(null, null, Languages, null, null);
+            public void Edit(Action edit) => edit();
+            public bool FramedFoldout(bool expanded, string title, Action content) { content(); return expanded; }
+            public void SelectNode(string idOrNumber) { }
+            public void Repaint() { }
+        }
+
+        private sealed class PlantedWindow : EditorWindow
+        {
+            public Action Draw;
+            private void OnGUI() => Draw?.Invoke();
+        }
+
+        [Test]
+        public void APlantedIndex_DrawsASwitch_AFoldoutWithItsRow_AndADimmedLine_AndWritesOnlyOnAPick()
+        {
+            var index = EditorIndex.Parse("{\"builtBlocks\":[\"T\"],\"indexParts\":[\"p:x\"],\"tabs\":[{\"id\":\"t\",\"nodes\":[{\"id\":\"n\",\"number\":\"1.1\",\"name\":\"Node\","
+                + "\"block\":\"T\",\"parts\":[{\"id\":\"p:x\",\"name\":\"Part\",\"status\":\"decided\"}],\"rows\":["
+                + "{\"id\":\"r.on\",\"name\":\"Shown\",\"kind\":\"row\",\"status\":\"decided\",\"part\":\"p:x\",\"help\":\"Whether it shows.\",\"field\":\"doc:on\",\"cell\":\"none\"},"
+                + "{\"id\":\"r.more\",\"name\":\"More\",\"kind\":\"group\",\"status\":\"decided\",\"part\":\"p:x\",\"rows\":["
+                + "{\"id\":\"r.more.count\",\"name\":\"How many\",\"kind\":\"row\",\"status\":\"decided\",\"help\":\"A count.\",\"field\":\"doc:inner.count\",\"cell\":\"none\","
+                + "\"range\":{\"min\":0,\"max\":5,\"step\":1}}]},"
+                + "{\"id\":\"r.later\",\"name\":\"Not yet\",\"kind\":\"row\",\"status\":\"decided\",\"part\":\"p:x\",\"data\":\"D.app.later\",\"block\":\"T9\"}]}]}]}");
+            var node = index.AllNodes().Single();
+            Assert.AreEqual("p:x", node.Rows[1].Rows[0].Part, "a nested row with no part is its parent's");
+            var host = new PlantedHost();
+            var context = new EditorPartContext("p:x", host);
+            EditorPartContext.SetOpen("p:x", "r.more", true);
+            var window = ScriptableObject.CreateInstance<PlantedWindow>();
+            window.Draw = () => EditorRowDispatch.DrawRows(context, index, node, node.Parts[0]);
+            window.ShowUtility();
+            window.position = new Rect(60f, 60f, 500f, 300f);
+            PoiEditorWindowHost.PaintNow(window);
+
+            CollectionAssert.AreEqual(new[] { ("r.on", "switch", "Shown", "true"), ("r.more.count", "number", "How many", "2"), ("r.later", "planned", "Not yet  --  planned, T9", "") },
+                _drawn.Select(d => (d.Id, d.Family, d.Label, d.Value)), "a toggle, the group's row, a dimmed line with its block");
+            Assert.AreEqual("More", _foldouts["p:x/r.more"], "a group is a plain foldout");
+            Assert.AreEqual((true, 2), (host.Record0.on, host.Record0.inner.count), "drawing never writes");
+
+            EditorRowDrawers.PickForTest = (row, shown) => row.Id == "r.on" ? "false" : row.Id == "r.more.count" ? "4" : null;
+            window.SendEvent(InputEvent());
+            Assert.AreEqual((false, 4), (host.Record0.on, host.Record0.inner.count), "a pick writes the bool and the nested item's number");
+            window.Close();
+        }
+    }
+}
