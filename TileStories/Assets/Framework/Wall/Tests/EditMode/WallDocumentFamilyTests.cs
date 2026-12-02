@@ -72,6 +72,21 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void EveryFamily_SitsInItsScopesFolder()
+        {
+            var families = AppDocumentFamilies.Build().All;
+            Assert.Greater(families.Count, 5, "precondition: the composed families were read");
+            CollectionAssert.IsEmpty(families.Where(f => !WallDocumentScopes.InItsFolder(f)).Select(f => f.Id + " (" + f.Path + ")"),
+                "an App family's file is under app/, a Wall family's never");
+            Assert.AreEqual("app", WallDocumentScopes.Folder(WallDocumentScope.App));
+            Assert.AreEqual("", WallDocumentScopes.Folder(WallDocumentScope.Wall));
+            Assert.IsFalse(WallDocumentScopes.InItsFolder(new WallDocumentFamily<WallTimeDefinition>("clock", "app/clock.json", 1, "Stories", WallDocumentScope.Wall)),
+                "a planted Wall family under app/ fails");
+            Assert.IsFalse(WallDocumentScopes.InItsFolder(new WallDocumentFamily<WallTimeDefinition>("sound", "sound.json", 1, "Services", WallDocumentScope.App)),
+                "a planted App family outside app/ fails");
+        }
+
+        [Test]
         public void EveryFamily_DeclaresItsScope_KindAndVersion()
         {
             var families = Families.All;

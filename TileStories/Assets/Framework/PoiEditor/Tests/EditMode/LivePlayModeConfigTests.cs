@@ -78,9 +78,42 @@ namespace TileStories.Editor.Tests
             public CountingApplier(string name, System.Func<WallConfigData, string> fingerprint)
             { Name = name; _fingerprint = fingerprint; }
             public string Name { get; }
+            public int Order { get; set; }
             public System.Collections.Generic.IReadOnlyCollection<string> Families { get; set; } = new[] { "markers" };
             public string Fingerprint(WallConfigData c) => _fingerprint(c);
             public void Apply(WallSession s, WallConfigData copy) { Calls++; LastCopy = copy; }
+        }
+
+        // The push list's appliers, in the order the window's push applies them
+        private static List<string> RegisteredOrder() =>
+            ((List<ILivePlayModeApplier>)typeof(LivePlayModeConfigDispatcher).GetField("_appliers", BindingFlags.NonPublic | BindingFlags.Instance)
+                .GetValue(LivePlayModeConfigPush.CreateDispatcher())).Select(a => a.Name).ToList();
+
+        [Test]
+        public void ThePushList_IsTodaysThirteenDomains_InTheirApplyOrder()
+        {
+            CollectionAssert.AreEqual(new[]
+            {
+                "effects", "orientation", "marker", "poi-level", "lod", "zoom", "demo field", "displacement", "displacement demo",
+                "select filter search", "search demo", "detail card", "design system",
+            }, RegisteredOrder(), "every applier of the Editor assembly, in its Order");
+        }
+
+        // Discovery takes only the Editor assembly's top-level appliers, and two appliers with one Order stop the push list
+        [Test]
+        public void Discovery_SkipsNestedAndForeignTypes_AndTwoAppliersWithOneOrderFail()
+        {
+            CollectionAssert.AreEqual(new[] { typeof(LivePlayModeLodApplier) },
+                LivePlayModeConfigPush.Discoverable(new[] { typeof(LivePlayModeLodApplier), typeof(CountingApplier), typeof(ILivePlayModeApplier) }).ToList(),
+                "a test's nested applier, a type of another assembly and the interface never join");
+
+            var first = new CountingApplier("first", c => "") { Order = 50 };
+            var second = new CountingApplier("second", c => "") { Order = 50 };
+            var ex = Assert.Throws<System.InvalidOperationException>(() => LivePlayModeConfigPush.Ordered(new[] { first, second }));
+            StringAssert.Contains("first, second", ex.Message, "the message names both appliers");
+            CollectionAssert.AreEqual(new[] { "second", "first" },
+                LivePlayModeConfigPush.Ordered(new[] { first, new CountingApplier("second", c => "") { Order = 40 } }).Select(a => a.Name).ToList(),
+                "distinct orders: lowest first");
         }
 
         [Test]

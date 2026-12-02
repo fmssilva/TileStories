@@ -1,19 +1,18 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text.RegularExpressions;
 using NUnit.Framework;
 using TileStories.AppShell;
 using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // StaticState's guard (_6.0 section 6, the red team's P6), held by a scan of the runtime's source: the Framework's Runtime/ and every
-    // wall's Scripts/. A MUTABLE STATIC is a static field that is neither const nor readonly, a static auto-property with a setter, a
-    // static event, or a static readonly collection created empty (filled later, so it is state). Each one the scan finds is either reset
-    // by StaticState (an Entry names it) or in the allow-list below with why it is not visit state. A new mutable static without either
-    // fails here; an allow-list line the scan no longer needs fails too, so the list can only shrink. Comments and string literals are
-    // not code and are not scanned (the same blanking as RenderTargetGuardTests).
+    // StaticState's guard: every mutable runtime static is reset or allow-listed.
+    // (_6.0 section 6, the red team's P6.)
+    // The scan reads every runtime root (SourceRoots.Runtime: computed, so a new domain is scanned with no line to add) and every
+    // wall's Scripts/, through the one detector (MutableStaticScan). Each mutable static it finds is either reset by StaticState (an
+    // Entry names it) or in the allow-list below with why it is not visit state. A new mutable static without either fails here; an
+    // allow-list line the scan no longer needs fails too, so the list can only shrink.
     public class StaticStateGuardTests
     {
         // - "Type.member": the statics that are not visit or session state, each with its reason
@@ -38,89 +37,49 @@ namespace TileStories.Editor.Tests
             ["FacetSelection.None"] = "an empty set returned for a group with no pick, never written",
         };
 
-        // Comments, then string / char literals, blanked in ONE left-to-right pass (a "//" inside a string is not a comment)
-        private static readonly Regex NotCode = new(
-            @"//[^\n]*|/\*.*?\*/|@""(?:[^""]|"""")*""|""(?:[^""\\\n]|\\.)*""|'(?:[^'\\\n]|\\.)'", RegexOptions.Singleline);
-
-        private static readonly Regex TypeHeader = new(@"\b(?:class|struct|record|interface|enum)\s+(?<name>[A-Za-z_]\w*)");
-
-        // A static member's declaration up to what follows its name: "=>" a computed property, "=" or ";" a field or event, "{" a property
-        private static readonly Regex Declaration = new(
-            @"(?<![\w.])static\s+(?:(?:public|private|internal|protected|new|volatile|unsafe)\s+)*(?<event>event\s+)?(?<readonly>readonly\s+)?"
-            + @"(?<type>(?:[\w<>\[\],.?]|\s|(?<=[<,\s])\([^()]*\))+?)\s+(?<name>[A-Za-z_]\w*)\s*(?<tail>=>|=|;|\{)");
-
-        private static readonly Regex AutoSetter = new(
-            @"^\{\s*(?:(?:public|private|internal|protected)\s+)?get\s*;\s*(?:(?:public|private|internal|protected)\s+)?set\s*;");
-
-        private static readonly Regex MutableCollection = new(@"^(?:Dictionary|List|HashSet|Queue|Stack|SortedDictionary|SortedSet|LinkedList)\s*<");
-
-        private static readonly Regex EmptyNew = new(@"^\s*new\s*(?:[\w<>,.\s\[\]()]*?)?\(\s*[^)]*\)\s*;");
-
-        private static readonly HashSet<string> NotAType = new() { "class", "struct", "record", "interface", "enum", "void" };
-
-        // The runtime's source folders: the Framework's runtime roots (one or more per domain) and each wall's Scripts/
+        // The runtime's source folders: the Framework's runtime roots (computed: SourceRoots) and each wall's Scripts/
         private static IEnumerable<string> RuntimeFolders() =>
-            FrameworkPaths.RuntimeRoots.Concat(Directory.GetDirectories(FrameworkPaths.Apps)
+            SourceRoots.Runtime().Concat(Directory.GetDirectories(FrameworkPaths.Apps)
                 .Select(wall => Path.Combine(wall, "Scripts")).Where(Directory.Exists));
 
-        // The mutable statics of every .cs under the folders, as "Type.member"
-        private static List<string> Scan(IEnumerable<string> folders, out int filesScanned)
-        {
-            var found = new List<string>();
-            filesScanned = 0;
-            foreach (string folder in folders)
-                foreach (string file in Directory.GetFiles(folder, "*.cs", SearchOption.AllDirectories))
-                {
-                    filesScanned++;
-                    found.AddRange(MutableStatics(NotCode.Replace(File.ReadAllText(file), m => new string(' ', m.Length))));
-                }
-            return found.Distinct().OrderBy(s => s, System.StringComparer.Ordinal).ToList();
-        }
-
-        // The mutable statics one source declares, each named by its innermost enclosing type
-        private static IEnumerable<string> MutableStatics(string code)
-        {
-            // - each type's body: from its header's "{" to the matching "}"
-            var bodies = new List<(int Start, int End, string Name)>();
-            foreach (Match header in TypeHeader.Matches(code))
-            {
-                int open = code.IndexOf('{', header.Index), semicolon = code.IndexOf(';', header.Index);
-                if (open < 0 || (semicolon >= 0 && semicolon < open)) continue;
-                int depth = 0, close = open;
-                for (; close < code.Length; close++)
-                {
-                    if (code[close] == '{') depth++;
-                    else if (code[close] == '}' && --depth == 0) break;
-                }
-                bodies.Add((open, close, header.Groups["name"].Value));
-            }
-            foreach (Match d in Declaration.Matches(code))
-            {
-                string type = d.Groups["type"].Value.Trim(), name = d.Groups["name"].Value, tail = d.Groups["tail"].Value;
-                if (NotAType.Contains(type) || name == "operator" || type.EndsWith("operator") || tail == "=>") continue;
-                bool mutable;
-                if (d.Groups["event"].Success) mutable = tail != "{";   // an event with its own add / remove keeps a field the scan sees
-                else if (tail == "{") mutable = AutoSetter.IsMatch(code.Substring(d.Index + d.Length - 1));
-                else if (d.Groups["readonly"].Success)
-                    mutable = MutableCollection.IsMatch(type) && tail == "=" && EmptyNew.IsMatch(code.Substring(d.Index + d.Length));
-                else mutable = true;
-                if (!mutable) continue;
-                string owner = bodies.Where(b => b.Start < d.Index && d.Index < b.End).OrderByDescending(b => b.Start)
-                    .Select(b => b.Name).FirstOrDefault() ?? "?";
-                yield return owner + "." + name;
-            }
-        }
+        private static List<string> Scan(IEnumerable<string> folders, out int filesScanned) => MutableStaticScan.Scan(folders, out filesScanned);
 
         // What StaticState resets, as "Type.member"
         private static List<string> Reset() =>
             StaticState.Entries.SelectMany(e => e.Members.Select(m => e.Owner.Name + "." + m)).ToList();
+
+        // The roots are computed: today's twelve among them, and a new domain's Runtime/ and Dev/ join with no line to add
+        [Test]
+        public void TheRoots_AreComputed_TodaysTwelveAmongThem_AndANewDomainJoins()
+        {
+            var roots = SourceRoots.Runtime();
+            Assert.GreaterOrEqual(roots.Count, 12, "precondition: every domain's runtime and dev folders were found");
+            string f = FrameworkPaths.Framework;
+            foreach (string known in new[] { f + "/Services/LookKit", f + "/Services/Runtime", f + "/Wall/Runtime", f + "/WallTime/Runtime",
+                         f + "/Find/Runtime", f + "/Card/Runtime", f + "/Guide/Runtime", f + "/AppShell/Runtime", f + "/DevTools", f + "/Wall/Dev",
+                         f + "/Find/Dev", f + "/Card/Dev" })
+                CollectionAssert.Contains(roots, known);
+
+            string root = Path.Combine(Path.GetTempPath(), "roots_" + System.Guid.NewGuid().ToString("N")).Replace('\\', '/');
+            try
+            {
+                foreach (string folder in new[] { "Geo/Runtime/Rules", "Geo/Dev", "Geo/Editor", "Geo/Tests/EditMode", "Services/LookKit", "DevTools" })
+                    Directory.CreateDirectory(root + "/" + folder);
+                CollectionAssert.AreEqual(new[] { root + "/DevTools", root + "/Geo/Dev", root + "/Geo/Runtime", root + "/Services/LookKit" },
+                    SourceRoots.RuntimeUnder(root), "a planted domain's Runtime/ and Dev/ are roots; Editor/ and Tests/ are not");
+            }
+            finally
+            {
+                if (Directory.Exists(root)) Directory.Delete(root, true);
+            }
+        }
 
         // The scan reads the real runtime: not vacuous (the folders hold the code, and a known static is found)
         [Test]
         public void TheScan_ReadsTheRealRuntime_AndFindsItsKnownStatics()
         {
             var found = Scan(RuntimeFolders(), out int files);
-            Assert.Greater(files, 300, "the scan read the runtime's sources (FrameworkPaths.RuntimeRoots and each wall's Scripts/)");
+            Assert.Greater(files, 300, "the scan read the runtime's sources (SourceRoots.Runtime and each wall's Scripts/)");
             CollectionAssert.Contains(found, "SelectionEventBus.CurrentPoiId", "an auto-property with a setter");
             CollectionAssert.Contains(found, "SelectionEventBus.OnMarkerSelected", "an event");
             CollectionAssert.Contains(found, "CategoryPalette._colorOverrides", "a field");

@@ -10,6 +10,7 @@ namespace TileStories.Editor
     public class LivePlayModeDisplacementDemoApplier : ILivePlayModeApplier
     {
         public string Name => "displacement demo";
+        public int Order => 90;
         // The wall documents this domain reads (WallDataFileMap families; "dev" = the developer switches)
         public System.Collections.Generic.IReadOnlyCollection<string> Families { get; } = new[] { "dev" };
 

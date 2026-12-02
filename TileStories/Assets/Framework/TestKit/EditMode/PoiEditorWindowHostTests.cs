@@ -1,12 +1,14 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
 using TileStories.Data;
+using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
@@ -16,6 +18,7 @@ namespace TileStories.Editor.Tests
     // arrived as "Live head", 40-testing 4.2.3). Another window taking focus from an editor-update callback is that same event,
     // so these tests prove the harness without a person clicking away at the right second, and they pass focused or not (proven:
     // a full EditMode run with Unity in the background; Focus() alone did NOT end editing there, hence FocusThief's explicit call).
+    // Also the real window's outline on the LivingRoom: the POIs node's count line, drawn through the list's own drawer.
     public class PoiEditorWindowHostTests
     {
         private PoiEditorWindowHost _window;
@@ -127,6 +130,28 @@ namespace TileStories.Editor.Tests
 
             Assert.AreEqual("Cracked", Label, "the focus loss committed the WHOLE word, never a part of it");
             Assert.AreEqual(stepsBefore + 1, _window.UndoStepsLeft, "one word = one history step");
+        }
+
+        // The outline's count line comes from the list's own drawer (EditorPart Count): the shell names no part
+        [UnityTest]
+        public IEnumerator ThePlacesTab_ShowsTheWallsPoiCount_FromTheListsDrawer()
+        {
+            var titles = new List<string>();
+            POIEditorToolWindow.OutlineTitleProbe = titles.Add;
+            try
+            {
+                var wall = TestWall.Load();
+                Assert.AreEqual(26, wall.pois.Count, "precondition: the LivingRoom holds 26 POIs");
+                _window = new PoiEditorWindowHost(wall, "_showGlobalMarker");
+                _window.SetWindowField("_selectedTab", "places");
+                yield return _window.WaitForRepaint();
+            }
+            finally
+            {
+                POIEditorToolWindow.OutlineTitleProbe = null;
+            }
+            Assert.IsTrue(titles.Any(t => t.StartsWith("3.3 ") && t.EndsWith("(26 POIs)")),
+                "the POIs node reads \"(26 POIs)\": " + string.Join(" / ", titles.Distinct()));
         }
     }
 }

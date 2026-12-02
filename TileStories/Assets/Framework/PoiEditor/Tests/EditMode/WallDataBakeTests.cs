@@ -97,6 +97,22 @@ namespace TileStories.Editor.Tests
             CollectionAssert.IsEmpty(WallDataBakeStep.RemoveStaleWalls(Path.Combine(Out, "missing"), new[] { "LivingRoom" }), "no baked root: nothing to do");
         }
 
+        // The step's planning over folder names: a stale folder goes, Addressables' stays, and a wall the build's filter refuses
+        // is never baked (no family of it, the time included) while its old baked folder is removed
+        [Test]
+        public void TheStepsPlan_BakesOnlyTheBuildsWalls_RemovesStaleFolders_AndKeepsAddressables()
+        {
+            var plan = WallDataBakeStep.Plan(new[] { "LivingRoom", "Panorama" }, wall => wall == "LivingRoom",
+                new[] { "LivingRoom", "Old", WallDataBakeStep.AddressablesFolder, "Panorama" });
+            CollectionAssert.AreEqual(new[] { "LivingRoom" }, plan.Bake, "only the build's walls are baked");
+            CollectionAssert.AreEqual(new[] { "Old", "Panorama" }, plan.Remove, "a stale folder and a wall outside the build go; aa stays");
+
+            // - a wall outside the build gets no file at all: its families are baked only through BakeWall, which the plan never calls for it
+            var none = WallDataBakeStep.Plan(new[] { "Panorama" }, wall => false, new string[0]);
+            CollectionAssert.IsEmpty(none.Bake);
+            CollectionAssert.IsEmpty(none.Remove);
+        }
+
         [Test]
         public void TwoBakes_AreTheSameBytes()
         {

@@ -10,6 +10,7 @@ namespace TileStories.Editor
     public class LivePlayModeLodApplier : ILivePlayModeApplier
     {
         public string Name => "lod";
+        public int Order => 50;
         // The wall documents this domain reads (WallDataFileMap families; "dev" = the developer switches)
         public System.Collections.Generic.IReadOnlyCollection<string> Families { get; } = new[] { "markers" };
 

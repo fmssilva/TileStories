@@ -14,6 +14,7 @@ namespace TileStories.Editor
     //   - A drawer is a static `void Draw(EditorPartContext)` of a class of this assembly, or (legacy) an instance method of
     //     POIEditorToolWindow with no parameters. Only the TileStories.Editor assembly is read.
     //   - A drawer's id names a part of the index or a list node's items; a part another drawer covers needs none of its own.
+    //   - A list drawer's item count is its own (EditorPartAttribute.Count, a method on the drawer's type): the shell names no part.
     //   - A row's `to` names a node by its number.
     public static class EditorPartRegistry
     {
@@ -22,12 +23,15 @@ namespace TileStories.Editor
 
         private static Dictionary<string, MethodInfo> _drawers;
         private static Dictionary<string, string> _coveredBy;
+        private static Dictionary<string, MethodInfo> _counters;
         private static List<string> _problems;
 
         // Each part id's drawer
         public static IReadOnlyDictionary<string, MethodInfo> Drawers { get { Build(); return _drawers; } }
         // Each covered part id and the drawer id that draws it inside itself
         public static IReadOnlyDictionary<string, string> CoveredBy { get { Build(); return _coveredBy; } }
+        // Each list drawer's item count method, by part id
+        public static IReadOnlyDictionary<string, MethodInfo> Counters { get { Build(); return _counters; } }
         // Drawers that cannot be called (wrong class, parameters, return type) or share an id
         public static IReadOnlyList<string> Problems { get { Build(); return _problems; } }
 
@@ -36,15 +40,17 @@ namespace TileStories.Editor
             if (_drawers != null) return;
             _drawers = new Dictionary<string, MethodInfo>();
             _coveredBy = new Dictionary<string, string>();
+            _counters = new Dictionary<string, MethodInfo>();
             // - this assembly only: a method marked in a test or dev assembly is never a drawer
             var methods = TypeCache.GetMethodsWithAttribute<EditorPartAttribute>()
                 .Where(m => m.DeclaringType != null && m.DeclaringType.Assembly == typeof(EditorPartRegistry).Assembly);
-            _problems = Read(methods, _drawers, _coveredBy);
+            _problems = Read(methods, _drawers, _coveredBy, _counters);
         }
 
-        // Read the marked methods into drawers by part id and the parts they cover; returns the ones that cannot be drawers (neither
-        // form, or a second drawer of one id)
-        public static List<string> Read(IEnumerable<MethodInfo> methods, IDictionary<string, MethodInfo> drawers, IDictionary<string, string> coveredBy)
+        // Read the marked methods into drawers by part id, the parts they cover and their count methods; returns the ones that cannot
+        // be drawers (neither form, a second drawer of one id) or whose count method does not fit their form
+        public static List<string> Read(IEnumerable<MethodInfo> methods, IDictionary<string, MethodInfo> drawers, IDictionary<string, string> coveredBy,
+            IDictionary<string, MethodInfo> counters = null)
         {
             var problems = new List<string>();
             foreach (var method in methods)
@@ -64,8 +70,26 @@ namespace TileStories.Editor
                 }
                 drawers[part.Id] = method;
                 foreach (string covered in part.Covers) coveredBy[covered] = part.Id;
+                if (string.IsNullOrEmpty(part.Count)) continue;
+                var count = CountMethodOf(method, part.Count);
+                if (count == null)
+                    problems.Add(where + " (part " + part.Id + "): its Count '" + part.Count + "' is not "
+                        + (IsStaticDrawer(method) ? "`static int " + part.Count + "(EditorPartContext)`" : "an instance `int " + part.Count + "()`")
+                        + " on " + method.DeclaringType?.Name);
+                else if (counters != null) counters[part.Id] = count;
             }
             return problems;
+        }
+
+        // The drawer's count method by name, when it fits the drawer's form (static: int (EditorPartContext); legacy: an instance int ())
+        private static MethodInfo CountMethodOf(MethodInfo drawer, string name)
+        {
+            const BindingFlags any = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
+            bool isStatic = IsStaticDrawer(drawer);
+            return drawer.DeclaringType?.GetMethods(any).FirstOrDefault(m => m.Name == name && m.ReturnType == typeof(int) && m.IsStatic == isStatic
+                && (isStatic
+                    ? m.GetParameters().Length == 1 && m.GetParameters()[0].ParameterType == typeof(EditorPartContext)
+                    : m.GetParameters().Length == 0));
         }
 
         // A domain's drawer: static, void, one EditorPartContext

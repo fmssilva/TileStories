@@ -25,7 +25,11 @@ namespace TileStories.Editor
         // The selected tab's index id (SessionState-like: kept with the window, never with the wall)
         [SerializeField] private string _selectedTab = DefaultTab;
 
-        private Dictionary<string, Action> _partActions;
+        // Each part's draw call and, for a list drawer, its item count (built once from EditorPartRegistry)
+        private Dictionary<string, (Action Draw, Func<int> Count)> _partActions;
+
+        // A test's probe: every node title the outline draws ("3.3  A POI  (26 POIs)")
+        internal static Action<string> OutlineTitleProbe;
 
         private static GUIStyle _outlineLineStyle, _outlineNodeStyle, _outlineSubStyle, _outlinePlannedStyle;
         private static GUIStyle OutlineLineStyle => _outlineLineStyle ??= new GUIStyle(EditorStyles.miniLabel) { wordWrap = true };
@@ -33,35 +37,44 @@ namespace TileStories.Editor
         private static GUIStyle OutlineSubStyle => _outlineSubStyle ??= new GUIStyle(EditorStyles.miniLabel) { wordWrap = true };
         private static GUIStyle OutlinePlannedStyle => _outlinePlannedStyle ??= new GUIStyle(EditorStyles.miniLabel) { fontStyle = FontStyle.Italic };
 
-        // The count line of a list node's items (", 26 POIs"); the lists Unity draws today
-        private int? ItemCountOf(string listItems) => listItems switch
-        {
-            "places:pois" => _config?.pois?.Count ?? 0,
-            _ => (int?)null,
-        };
+        // A list node's item count, from its drawer's own count method (null: no drawer, or one that does not count)
+        private int? ItemCountOf(string listItems) =>
+            !string.IsNullOrEmpty(listItems) && PartActions.TryGetValue(listItems, out var part) && part.Count != null ? part.Count() : (int?)null;
 
         // Draw one part by its id, when it has a drawer; false when it has none
         private bool DrawPart(string partId)
         {
-            if (_partActions == null)
+            if (!PartActions.TryGetValue(partId, out var part)) return false;
+            part.Draw();
+            return true;
+        }
+
+        // Every drawer as delegates, never MethodInfo.Invoke (Invoke wraps IMGUI's ExitGUIException and every popup would log an error);
+        // a static drawer and its count share the part's one context
+        private Dictionary<string, (Action Draw, Func<int> Count)> PartActions
+        {
+            get
             {
-                // - delegates, never MethodInfo.Invoke: Invoke wraps IMGUI's ExitGUIException and every popup would log an error
-                _partActions = new Dictionary<string, Action>();
+                if (_partActions != null) return _partActions;
+                _partActions = new Dictionary<string, (Action, Func<int>)>();
                 var host = new PartHost(this);
                 foreach (var drawer in EditorPartRegistry.Drawers)
                 {
+                    EditorPartRegistry.Counters.TryGetValue(drawer.Key, out var counter);
                     if (EditorPartRegistry.IsStaticDrawer(drawer.Value))
                     {
                         var drawStatic = (Action<EditorPartContext>)Delegate.CreateDelegate(typeof(Action<EditorPartContext>), drawer.Value);
+                        var countStatic = counter == null ? null
+                            : (Func<EditorPartContext, int>)Delegate.CreateDelegate(typeof(Func<EditorPartContext, int>), counter);
                         var context = new EditorPartContext(drawer.Key, host);
-                        _partActions[drawer.Key] = () => drawStatic(context);
+                        _partActions[drawer.Key] = (() => drawStatic(context), countStatic == null ? null : () => countStatic(context));
                     }
-                    else _partActions[drawer.Key] = (Action)Delegate.CreateDelegate(typeof(Action), this, drawer.Value);
+                    else
+                        _partActions[drawer.Key] = ((Action)Delegate.CreateDelegate(typeof(Action), this, drawer.Value),
+                            counter == null ? null : (Func<int>)Delegate.CreateDelegate(typeof(Func<int>), this, counter));
                 }
+                return _partActions;
             }
-            if (!_partActions.TryGetValue(partId, out var draw)) return false;
-            draw();
-            return true;
         }
 
         // What a static part drawer reaches of this window, behind its EditorPartContext
@@ -152,6 +165,7 @@ namespace TileStories.Editor
             int? count = ItemCountOf(node.ListItems);
             string title = node.Number + "  " + node.Name + (count.HasValue ? "  (" + count + " " + (count == 1 ? node.CountOne : node.CountMany) + ")" : "");
             EditorGUILayout.Space(OutlinePartGap);
+            OutlineTitleProbe?.Invoke(title);
             EditorGUILayout.LabelField(title, OutlineNodeStyle);
             if (!string.IsNullOrEmpty(node.Sub)) EditorGUILayout.LabelField(node.Sub, OutlineSubStyle);
 

@@ -11,6 +11,7 @@ namespace TileStories.Editor
     public class LivePlayModeDesignApplier : ILivePlayModeApplier
     {
         public string Name => "design system";
+        public int Order => 130;
         public System.Collections.Generic.IReadOnlyCollection<string> Families { get; } = new[] { WallDataFileMap.AppDesignFamily };
 
         public string Fingerprint(WallConfigData config) => JsonUtility.ToJson(config.app_design ?? new Services.AppDesignSettings(), false);

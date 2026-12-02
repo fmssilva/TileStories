@@ -13,6 +13,7 @@ namespace TileStories.Editor
     public class LivePlayModeSearchApplier : ILivePlayModeApplier
     {
         public string Name => "select filter search";
+        public int Order => 100;
         // The wall documents this domain reads (WallDataFileMap families; "dev" = the developer switches)
         public System.Collections.Generic.IReadOnlyCollection<string> Families { get; } = new[] { "markers", "terms", "place" };
 

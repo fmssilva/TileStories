@@ -80,7 +80,62 @@ namespace TileStories.Editor.Tests
         [EditorPart("planted:static")]
         private static void PlantedSecondOfOneId(EditorPartContext ctx) { }
 
+        [EditorPart("planted:counted", Count = nameof(PlantedCount))]
+        private static void PlantedCountedDrawer(EditorPartContext ctx) { }
+        private static int PlantedCount(EditorPartContext ctx) => 3;
+
+        [EditorPart("planted:badcount", Count = nameof(PlantedCountWithoutContext))]
+        private static void PlantedBadCountDrawer(EditorPartContext ctx) { }
+        private static int PlantedCountWithoutContext() => 3;
+
         private static MethodInfo Planted(string name) => typeof(EditorPartRegistryTests).GetMethod(name, BindingFlags.NonPublic | BindingFlags.Static);
+
+        // A list drawer counts its own items: a fitting count method is read, one that does not fit the drawer's form is reported,
+        // and the POIs list's count is the legacy window's own method
+        [Test]
+        public void AListDrawersCount_IsItsOwnMethod_AndAWrongCountSignatureIsReported()
+        {
+            var drawers = new Dictionary<string, MethodInfo>();
+            var covered = new Dictionary<string, string>();
+            var counters = new Dictionary<string, MethodInfo>();
+            var problems = EditorPartRegistry.Read(new[] { Planted(nameof(PlantedCountedDrawer)), Planted(nameof(PlantedBadCountDrawer)) }, drawers, covered, counters);
+            CollectionAssert.AreEqual(new[] { "planted:counted" }, counters.Keys);
+            Assert.AreEqual(1, problems.Count);
+            StringAssert.Contains("its Count 'PlantedCountWithoutContext' is not `static int PlantedCountWithoutContext(EditorPartContext)`", problems[0]);
+
+            Assert.IsTrue(EditorPartRegistry.Counters.ContainsKey("places:pois"), "the POIs list counts through its drawer");
+            Assert.AreEqual(typeof(POIEditorToolWindow), EditorPartRegistry.Counters["places:pois"].DeclaringType);
+        }
+
+        // Every quoted string of a source (comments blanked) that equals one of the ids, outside an [EditorPart(...)] attribute
+        public static List<string> PartIdsOutsideAttributes(IEnumerable<(string Path, string Source)> sources, ICollection<string> ids)
+        {
+            var comment = new System.Text.RegularExpressions.Regex(@"//[^\n]*|/\*.*?\*/", System.Text.RegularExpressions.RegexOptions.Singleline);
+            var literal = new System.Text.RegularExpressions.Regex(@"(?<attr>\[EditorPart\(\s*)?""(?<text>(?:[^""\\\n]|\\.)*)""");
+            var found = new List<string>();
+            foreach (var (path, source) in sources)
+                foreach (System.Text.RegularExpressions.Match m in literal.Matches(comment.Replace(source, " ")))
+                    if (!m.Groups["attr"].Success && ids.Contains(m.Groups["text"].Value)) found.Add(path + ": " + m.Groups["text"].Value);
+            return found;
+        }
+
+        // The shell names no part: a part's id lives on its drawer's attribute, never in a switch or a table of the shell
+        [Test]
+        public void TheShell_HoldsNoPartIdOutsideAnEditorPartAttribute()
+        {
+            var ids = new HashSet<string>(Index.AllNodes().SelectMany(n => n.Parts.Select(p => p.Id)));
+            ids.UnionWith(Index.AllNodes().Where(n => !string.IsNullOrEmpty(n.ListItems)).Select(n => n.ListItems));
+            Assert.Greater(ids.Count, 100, "precondition: the index's part ids were read");
+            var shell = Directory.GetFiles(EditorPaths.Root + "/Shell", "*.cs").Select(p => (p.Replace('\\', '/'), File.ReadAllText(p))).ToList();
+            Assert.GreaterOrEqual(shell.Count, 4, "precondition: the shell's sources were read");
+            CollectionAssert.IsEmpty(PartIdsOutsideAttributes(shell, ids), "a part id in the shell: give the part's drawer the behaviour instead");
+
+            var planted = new[]
+            {
+                ("Planted.cs", "[EditorPart(\"tools:nav\")] void A() { }\n// \"wall:time\" in a comment\nint? N(string id) => id switch { \"places:pois\" => 1, _ => null };"),
+            };
+            CollectionAssert.AreEqual(new[] { "Planted.cs: places:pois" }, PartIdsOutsideAttributes(planted, ids));
+        }
 
         [Test]
         public void AStaticDrawer_IsAccepted_AWrongSignatureAndASecondOfOneId_AreReported_AndOnlyTheEditorAssemblyIsRead()

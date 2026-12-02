@@ -151,7 +151,7 @@ namespace TileStories.Editor.Tests
         public void EveryKeyTheCardCodeReads_IsInKeysAll()
         {
             // - a view that reads CardStrings.Keys.X for an X missing from All would never be guarded above
-            CardStringTableChecks.AssertEveryKeyReadInSourceIsListed(FrameworkPaths.RuntimeRoots, "CardStrings.Keys.", typeof(CardStrings.Keys), CardStrings.Keys.All, "framework");
+            CardStringTableChecks.AssertEveryKeyReadInSourceIsListed(SourceRoots.Runtime(), "CardStrings.Keys.", typeof(CardStrings.Keys), CardStrings.Keys.All, "framework");
         }
     }
 }

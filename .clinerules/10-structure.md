@@ -33,6 +33,11 @@ Shared. Where things live. The map is generated (§0), never hand-written.
 - **Levels guard assemblies, not data:** any domain reads any record through `TileStories.Data`.
 - **Editor drawers:** static `Draw(EditorPartContext)` + `[EditorPart(id)]` in `<Domain>/Editor/`; no new `partial class POIEditorToolWindow` (from F0a).
 - **A wall document:** one `WallDocumentFamily`; never a new root field on `WallConfigData`, never an own loader (from F0a).
+- **Guarded composition:** `CompositionRootGuardTests` (actions, families), `StaticStateGuardTests`, `DomainShapeTests`. Source roots are computed (`SourceRoots`), never hand-listed.
+- **Live push:** one `ILivePlayModeApplier` with a free `Order`, discovered (no list). A list's count: `[EditorPart(id, Count = nameof(X))]`.
+- **`Rules/`:** pure and stateless: every file under `Rules/` and rule-named files elsewhere; no scene type, no mutable static (`RulePurityTests`).
+- **Words:** visitor text = `List<ScopeCell>` + `[VisitorText]` (`WordCellsGuardTests`).
+- **New domain:** `proj_guides/DOMAIN_TEMPLATE.md`.
 - **Arrows point down §2.** Upward need → a registry or typed event the lower domain owns (`WallSession` events, `BlockRegistry`, `CardServices`, `CardStringSources`). `AssemblyLevelTests` holds it.
 - One thin host per domain on the session object: `<Host>.Of(session)` (`FindHost`, `CardHost`). `WallSession` names no domain above it.
 - Runtime never names dev code: dev hooks owned by the runtime domain (`WallSession.DemoStagesFactory`, `PoiCardHost.DemoFactory`), filled by `DevTools/DevHooks.cs`. A component a built scene holds = runtime code (mock tracker in `Wall/Runtime/Tracking/`).

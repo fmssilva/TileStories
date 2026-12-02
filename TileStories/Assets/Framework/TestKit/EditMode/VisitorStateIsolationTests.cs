@@ -67,7 +67,8 @@ namespace TileStories.Editor.Tests
         {
             foreach (string path in Allowed.Keys) FileAssert.Exists(path, "an allow-list line names a file that is gone: remove the line");
             var sources = SourceFiles().ToList();
-            Assert.That(sources.Any(s => FrameworkPaths.RuntimeRoots.Any(r => s.Path.StartsWith(r + "/"))), "not vacuous: the scan reads the runtime's sources");
+            var roots = SourceRoots.Runtime();
+            Assert.That(sources.Any(s => roots.Any(r => s.Path.StartsWith(r + "/"))), "not vacuous: the scan reads the runtime's sources");
             var violations = Violations(sources);
             CollectionAssert.IsEmpty(violations, "read or write the visitor's saved state through DeviceStateStore.Current, never PlayerPrefs: " +
                 string.Join(", ", violations));

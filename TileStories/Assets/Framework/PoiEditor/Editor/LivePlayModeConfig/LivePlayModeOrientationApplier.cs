@@ -11,6 +11,7 @@ namespace TileStories.Editor
     public class LivePlayModeOrientationApplier : ILivePlayModeApplier
     {
         public string Name => "orientation";
+        public int Order => 20;
         // The wall documents this domain reads (WallDataFileMap families; "dev" = the developer switches)
         public System.Collections.Generic.IReadOnlyCollection<string> Families { get; } = new[] { "markers", "place", "dev" };
 

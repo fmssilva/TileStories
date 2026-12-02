@@ -9,6 +9,7 @@ namespace TileStories.Editor
     public class LivePlayModeSearchDemoApplier : ILivePlayModeApplier
     {
         public string Name => "search demo";
+        public int Order => 110;
         // The wall documents this domain reads (WallDataFileMap families; "dev" = the developer switches)
         public System.Collections.Generic.IReadOnlyCollection<string> Families { get; } = new[] { "dev" };
 

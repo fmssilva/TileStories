@@ -12,6 +12,7 @@ namespace TileStories.Editor
     public class LivePlayModePoiLevelApplier : ILivePlayModeApplier
     {
         public string Name => "poi-level";
+        public int Order => 40;
         // The wall documents this domain reads (WallDataFileMap families; "dev" = the developer switches)
         public System.Collections.Generic.IReadOnlyCollection<string> Families { get; } = new[] { "markers", "place" };
 

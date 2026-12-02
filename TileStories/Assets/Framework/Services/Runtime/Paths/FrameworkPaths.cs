@@ -24,13 +24,6 @@ namespace TileStories.Services
         public const string WallDev = WallRoot + "/Dev";
         public const string CardDev = CardRoot + "/Dev";
 
-        // - every folder of the runtime's code, one or more per domain: a scan of "the runtime's sources" reads all of them
-        public static readonly string[] RuntimeRoots =
-        {
-            ServicesRoot + "/LookKit", ServicesRoot + "/Runtime", WallRoot + "/Runtime", WallTimeRoot + "/Runtime", FindRoot + "/Runtime", CardRoot + "/Runtime",
-            GuideRoot + "/Runtime", AppShellRoot + "/Runtime", DevTools, WallDev, FindRoot + "/Dev", CardDev,
-        };
-
         // - the runtime's folders
         public const string Blocks = CardRoot + "/Runtime/Blocks";
         public const string BlocksAr = CardRoot + "/Runtime/ArPlacement";

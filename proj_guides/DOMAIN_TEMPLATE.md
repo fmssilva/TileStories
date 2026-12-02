@@ -1,0 +1,71 @@
+# Domain template
+How a new `Framework/<D>` domain is added. Paths under `TileStories/Assets/Framework/` unless they start with `Apps/`. Rules: `.clinerules/10-structure.md`. Example to copy → after each step.
+
+## Steps
+1. **Search first:** `ctx.py --find` (2 wordings) + grep for the name; pick the level (`10` §2). → `AssemblyLevelTests.Levels`
+2. **Folders:** `<D>/Runtime/{Data,Rules,<Feature>/{Screen,World}}`, `Editor/`, `Tests/{EditMode,PlayMode}`, `Dev/` (only those it needs; `Tests/EditMode` always). → `WallTime/`
+3. **Runtime asmdef:** `Runtime/TileStories.<D>.asmdef`, references only lower levels; namespace `TileStories.<D>`. → `WallTime/Runtime/TileStories.WallTime.asmdef`
+4. **`.asmref` per folder:** `Runtime/Data` → Data, `Editor` → Editor, `Tests/EditMode` → Editor.Tests, `Tests/PlayMode` → Tests.Runtime, `Dev` → DevTools. → `WallTime/**/*.asmref`, `Find/Dev/Find.Dev.asmref`
+5. **Referenced by** the asmdefs of `AppShell/Runtime`, `PoiEditor/Editor` (Editor), `TestKit/EditMode` (Editor.Tests), `TestKit/PlayMode` (Tests.Runtime), `DevTools`. → `AppShell/Runtime/TileStories.AppShell.asmdef`
+6. **Level line:** `TestKit/EditMode/AssemblyLevelTests.cs` `Levels` holds `<D>` (planned domains already listed).
+7. **Paths:** nothing to add for the guards (source roots are computed: `TestKit/EditMode/Guards/SourceRoots.cs`). A domain's own asset paths → a `<D>Paths` in the domain when it names any. An `Editor/` folder → one line in `PoiEditor/Editor/EditorPaths.cs` `EditorRoots`.
+8. **Internals for tests:** `Runtime/AssemblyInfo.cs`, `InternalsVisibleTo` the test assemblies. → `Find/Runtime/AssemblyInfo.cs`
+9. **Records:** `Runtime/Data/`, namespace `TileStories.Data`, `[Serializable]`, plain fields, defaults in initializers. → `WallTime/Runtime/Data/WallTimeDefinition.cs`
+10. **Document:** one `WallDocumentFamily<T>` (id = the file's `format`, file, version, owner, `Scope` App · Wall) in `Runtime/<D>Registrations.cs` + its line in `AppShell/Runtime/AppDocumentFamilies.cs`. Never a field on `WallConfigData`, never an own loader; the host reads it through `WallSession.Documents`. → `WallTime/Runtime/WallTimeRegistrations.cs`
+11. **Rules:** `Runtime/Rules/<Feature>/`, static pure functions, no mutable static, no scene type; EditMode tests first. → `Card/Runtime/Rules/Sheet/SheetStopRule.cs`
+12. **Host:** `<D>Host : MonoBehaviour` with `Of(session)` + `Bind`; listens to `WallSession` events; never adds to `WallSession`. → `Find/Runtime/Query/FindHost.cs`
+13. **Upward need:** a registry or typed event the lower domain owns; never a reference up (`10` §1.4).
+14. **Screens:** UI Toolkit under `Screen/`, `ThemeController.Apply(root)`, kit components, tokens only. → `Services/Runtime/Ui/Components/`
+15. **World views:** uGUI under `World/`. Cues `UiCueService.Play`; motion `UiMotion` presets.
+16. **Words:** no visitor string in code. Visitor text in data = `List<ScopeCell>` + `[VisitorText]` (word cells). → `WallTime/Runtime/Data/TimeStop.cs`
+17. **Visitor state:** `DeviceStateStore.Current` only, never `PlayerPrefs`.
+18. **Actions:** `Runtime/<D>Actions.cs` `Register(ActionRegistry)` + its line in `AppShell/Runtime/AppActions.cs` `Build`. → `Card/Runtime/Sheet/CardActions.cs`
+19. **Mutable static:** avoid; else `ResetStaticState()` + an entry in `AppShell/Runtime/StaticState.cs`. → `AppActions.ResetStaticState`
+20. **Editor rows:** node + parts in `EditorIndex.json` first (Architect); drawer = `[EditorPart("<id>")] static void Draw(EditorPartContext ctx)` in `<D>/Editor/`; a list node's count = `[EditorPart("<id>", Count = nameof(X))]`, `static int X(EditorPartContext)`. Never a new `partial class POIEditorToolWindow`. → `WallTime/Editor/WallTimeEditorPart.cs`
+21. **Live push:** one `ILivePlayModeApplier` class in the Editor assembly (top-level, parameterless constructor, a free `Order`): discovered, no list to edit. → `PoiEditor/Editor/LivePlayModeConfig/LivePlayModeDesignApplier.cs`
+22. **Validation + migration:** `IWallDocumentRules` for the family (found by id); version bump + fixture pair on a schema change. → `WallTime/Editor/WallTimeDocumentRules.cs`
+23. **Dev:** gallery in `Dev/`; a runtime dev hook filled in `DevTools/DevHooks.cs`; dev-only switches registered in `AppShell/Editor/Build/DevFeatureBuildGuard.cs`. → `Wall/Dev/MarkerGallery/`
+24. **Tests:** `Tests/EditMode` (rules), `Tests/PlayMode` (gallery + one scene flow), fixtures from `TestKit`; the block joins `EditorPartRegistry.BuiltBlocks`. → `Find/Tests/PlayMode/SearchSceneTests.cs`
+25. **Finish:** a header comment on every file; `ctx.py --check`; full EditMode (every guard) green.
+
+## Hand edits left, each guarded
+| Edit | Guard |
+|---|---|
+| `AssemblyLevelTests.Levels` line | `AssemblyLevelTests` ("not in the level table") |
+| the 5 consumer asmdef references + each folder's `.asmref` | `DomainShapeTests` |
+| `EditorPaths.EditorRoots` line | `DomainShapeTests.EditorRoots_AreTheDomainsEditorFolders` |
+| `AppActions.Build` line | `CompositionRootGuardTests` (actions) |
+| `AppDocumentFamilies.Build` line | `CompositionRootGuardTests` (families) + `WallDocumentFamilyTests` (every file has a family) |
+| `StaticState.Entries` entry | `StaticStateGuardTests` |
+- Everything else is computed or discovered: source roots (`SourceRoots`), live-push appliers (`LivePlayModeConfigPush`), Editor drawers and list counts (`EditorPartRegistry`).
+- Also held: rules pure + stateless (`RulePurityTests`), no option-name literal (`NoProfileLiteralsTests`), no new `Resources/` (`NoNewResourcesFolderTests`), visitor text = word cells (`WordCellsGuardTests`).
+
+## A wall's data
+```
+Assets/Apps/<App>/                       one app with one wall until M14b (each folder its own app)
+  Data/                                  AUTHORED JSON only; git text; written by the POI Editor and import scripts
+    app/                                 APP scope (the App tab), one file per owner: design.json profiles.json screens.json
+                                         sound.json (every cue) policy.json feedback.json every-wall.json authoring.json
+    wall.json                            identity, languages, plane, tracking ids, place_order, zone_order
+    markers.json time.json geo.json card.json card-library.json terms.json questions.json wall-life.json
+    guide.json (Ask under `ask`) guidance.json find.json
+    routes.json stories.json games.json album.json     each domain's shared rules (never one experiences.json)
+    words/<domain>.json                  this wall's rewordings of interface words
+    places/<id>.json                     ONE place: identity, position, picks, texts (every language), card, guide script, tags, facts
+    zones/ routes/ stories/ scenes/ games/ moments/    ONE item per file
+    media/<home>.json                    the media RECORDS of one home
+  Content/                               BINARIES the data names; loaded by media id -> Addressables address, never by path
+    Media/<home>/  Voice/<set>/<lang>/  Maps/  Scenes/  Tracking/  Symbols/
+Assets/Framework/<Domain>/Runtime/Words/<Domain>.words.json    the domain's interface words
+Assets/Framework/<Domain>/Runtime/Resources/TileStories/       ONLY what boot needs by name: a ratchet list
+TileStories/SourceMedia/<App>/           OUTSIDE Assets, git-ignored, backed up: raw, drafts not picked, working files
+```
+- A family's `Scope` picks its folder: App → `Data/app/`, Wall → `Data/` (`WallDocumentScopes.Folder`). Items always under `places/`, never `pois/`.
+- The rule:
+  1. **Owner first.** One place uses it → that place's folder. Two owners → the nearest common owner (`zones/<id>`, then `wall`, then `app`). Never a copy.
+  2. **Text or bytes.** Settings and words → `Data/` JSON. A file a phone plays or shows → `Content/` + one record in `Data/media/<home>.json`.
+  3. **Ids, not names.** An item's id = a lowercase snake slug = its file name; never renamed, never reused. Display names are words (cells).
+  4. **File names:** `<role>[_<nn>][.<lang>].<ext>`; the language only when the file differs by language; no spaces, capitals or wall name.
+  5. **Draft or final = the record's `review` field,** never a folder.
+  6. **Generated things are never committed and never edited:** `StreamingAssets/**`, `Content/Voice/**`, Addressables groups, `Theme/Generated`.
+- The device copy = the automatic build step (`PoiEditor/Editor/Documents/Bake/WallDataBakeStep.cs`): removes every `StreamingAssets/<folder>` but Addressables' `aa`, then bakes this build's walls, every family. No menu; tests bake to a temp folder through `WallDataBaker.Bake`.

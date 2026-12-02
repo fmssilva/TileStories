@@ -5,8 +5,8 @@ using System.Linq;
 
 namespace TileStories.Wall
 {
-    // One family of wall documents: a file or item folder, its record, version, owner, scope.
-    // The file or folder is under Apps/<Wall>/Data/.
+    // One wall document family: its file or item folder, record, version, owner and scope.
+    // The file or folder is under Apps/<Wall>/Data/, in its scope's folder (WallDocumentScopes.Folder).
     // A domain adds a document by registering one family (<Domain>Registrations.Register); AppShell composes the registry
     // (AppDocumentFamilies.Build) for the Editor, the bake and the tests. The store, the validator, the baker and the live push read
     // the registry; a file under Data/ with no family is a finding (WallDocumentFamilyRegistry.Unowned). Inert: data only, the
@@ -14,6 +14,21 @@ namespace TileStories.Wall
 
     // Who a document belongs to: the wall, or the app around every wall (the App tab's files, under Data/app/ while one app is one wall)
     public enum WallDocumentScope { Wall, App }
+
+    // Where each scope's documents live under Data/: the one rule (WallDocumentFamilyTests holds every family to it)
+    public static class WallDocumentScopes
+    {
+        // The scope's folder under Data/ ("app" for the App tab's files; "" = Data/ itself for the wall's)
+        public static string Folder(WallDocumentScope scope) => scope == WallDocumentScope.App ? "app" : "";
+
+        // True when a family's path sits in its scope's folder (an App file under app/, a Wall file outside it)
+        public static bool InItsFolder(WallDocumentFamily family)
+        {
+            string app = Folder(WallDocumentScope.App) + "/";
+            bool underApp = family.Path.StartsWith(app, StringComparison.Ordinal);
+            return family.Scope == WallDocumentScope.App ? underApp : !underApp;
+        }
+    }
 
     // How a family is held: a node file or an item folder of the wall's config (WallConfigData through WallDataFileMap), or a
     // record of its own (one file, one record type)
@@ -77,7 +92,7 @@ namespace TileStories.Wall
         }
     }
 
-    // A family born with its own record: one file, read into T (the host reads it through WallSession.Documents)
+    // A family with its own record: one file, read into T through WallSession.Documents.
     public sealed class WallDocumentFamily<T> : WallDocumentFamily where T : class, new()
     {
         public WallDocumentFamily(string id, string file, int version, string owner, WallDocumentScope scope)

@@ -1,0 +1,88 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using NUnit.Framework;
+using TileStories.AppShell;
+using TileStories.Services;
+using TileStories.Wall;
+
+namespace TileStories.Editor.Tests
+{
+    // The composition root's two hand lists, guarded: AppActions.Build and AppDocumentFamilies.Build.
+    // AppShell is the one place that names each domain's registration (10-structure 1.4), so a domain that writes its
+    // `<Domain>Actions.Register(ActionRegistry)` or `<Domain>Registrations.Register(WallDocumentFamilyRegistry)` must also add its line
+    // there. Found by reflection over the shipping runtime assemblies (SourceRoots.RuntimeAssemblies): each such Register is run on an
+    // empty registry, and every key it adds must be in the composed one. A domain with no such class passes.
+    public class CompositionRootGuardTests
+    {
+        // Every public static `void Register(<registry>)` of a type whose name ends with the suffix, as (type name, call)
+        private static List<(string Owner, Action<T> Register)> Registers<T>(IEnumerable<Assembly> assemblies, string suffix)
+        {
+            var found = new List<(string, Action<T>)>();
+            foreach (var type in assemblies.SelectMany(a => a.GetTypes()).Where(t => t.Name.EndsWith(suffix, StringComparison.Ordinal)))
+            {
+                var method = type.GetMethod("Register", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(T) }, null);
+                if (method != null && method.ReturnType == typeof(void))
+                    found.Add((type.Name, (Action<T>)Delegate.CreateDelegate(typeof(Action<T>), method)));
+            }
+            return found.OrderBy(r => r.Item1, StringComparer.Ordinal).ToList();
+        }
+
+        // "<owner>: <key>" for every key a domain's Register adds to a fresh registry that the composed registry lacks
+        public static List<string> NotComposed<T>(IEnumerable<(string Owner, Action<T> Register)> registers, Func<T> fresh,
+            Func<T, IEnumerable<string>> keys, IEnumerable<string> composed)
+        {
+            var built = new HashSet<string>(composed);
+            var missing = new List<string>();
+            foreach (var (owner, register) in registers)
+            {
+                var registry = fresh();
+                register(registry);
+                missing.AddRange(keys(registry).Where(k => !built.Contains(k)).Select(k => owner + ": " + k));
+            }
+            return missing;
+        }
+
+        private static IEnumerable<string> ActionKeys(ActionRegistry r) => r.All.Select(d => d.Key);
+        private static IEnumerable<string> FamilyIds(WallDocumentFamilyRegistry r) => r.All.Select(f => f.Id);
+
+        [Test]
+        public void EveryDomainsActions_AreInAppActionsBuild()
+        {
+            var assemblies = SourceRoots.RuntimeAssemblies();
+            Assert.GreaterOrEqual(assemblies.Count, 8, "precondition: the shipping runtime assemblies were found");
+            var registers = Registers<ActionRegistry>(assemblies, "Actions");
+            CollectionAssert.Contains(registers.Select(r => r.Owner).ToList(), "CardActions", "precondition: the card's actions were found");
+            var missing = NotComposed(registers, () => new ActionRegistry(), ActionKeys, ActionKeys(AppActions.Build()));
+            CollectionAssert.IsEmpty(missing, "a domain registers actions AppActions.Build never calls: add its Register line there");
+        }
+
+        [Test]
+        public void EveryDomainsDocumentFamilies_AreInAppDocumentFamiliesBuild()
+        {
+            var registers = Registers<WallDocumentFamilyRegistry>(SourceRoots.RuntimeAssemblies(), "Registrations");
+            CollectionAssert.IsSubsetOf(new[] { "WallRegistrations", "WallTimeRegistrations" }, registers.Select(r => r.Owner).ToList(),
+                "precondition: Wall's and WallTime's registrations were found");
+            var missing = NotComposed(registers, () => new WallDocumentFamilyRegistry(), FamilyIds, FamilyIds(AppDocumentFamilies.Build()));
+            CollectionAssert.IsEmpty(missing, "a domain registers document families AppDocumentFamilies.Build never calls: add its line there");
+        }
+
+        // The check catches what it is for, on handed-in registrations: an uncomposed action fails; no registration passes
+        [Test]
+        public void APlantedRegisterNobodyComposes_Fails_AndADomainWithNoneIsFine()
+        {
+            var planted = new List<(string, Action<ActionRegistry>)>
+            {
+                ("CardActions", CardRegister),
+                ("GeoActions", r => r.Register(new ActionDef("geo_planted", "Planted", "lines", "tap_story"))),
+            };
+            CollectionAssert.AreEqual(new[] { "GeoActions: geo_planted" },
+                NotComposed(planted, () => new ActionRegistry(), ActionKeys, ActionKeys(AppActions.Build())));
+            CollectionAssert.IsEmpty(NotComposed(new List<(string, Action<ActionRegistry>)>(), () => new ActionRegistry(), ActionKeys,
+                ActionKeys(AppActions.Build())), "a domain with no *Actions class registers nothing");
+        }
+
+        private static void CardRegister(ActionRegistry registry) => TileStories.Card.CardActions.Register(registry);
+    }
+}

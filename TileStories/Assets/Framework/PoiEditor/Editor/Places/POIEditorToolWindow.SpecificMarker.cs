@@ -10,8 +10,11 @@ namespace TileStories.Editor
 {
     public partial class POIEditorToolWindow
     {
+        // The POIs list's item count (the outline's "(26 POIs)")
+        private int PoiCount() => _config?.pois?.Count ?? 0;
+
         // 3.3 A POI: the POIs list, each POI with its sections (the index's 3.3.1-3.3.7), as it is today
-        [EditorPart("places:pois")]
+        [EditorPart("places:pois", Count = nameof(PoiCount))]
         private void DrawSpecificMarkerOptions()
         {
             if (_config.pois == null || _config.pois.Count == 0)

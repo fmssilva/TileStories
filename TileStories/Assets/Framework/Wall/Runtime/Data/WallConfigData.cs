@@ -394,7 +394,7 @@ namespace TileStories.Data
 
         // The category's name: typed in the editor's Category table, read by visitors (detail card, results,
         // filter chips, search, suggestions). Blank -> the key is shown.
-        public string label;
+        [VisitorText] public string label;
 
         // The category's name in another card language (Category Names Per Language, under the Category table): the card
         // reads the visitor's language here, else `label` (TaxonomyNames.Category with a language)
@@ -424,8 +424,8 @@ namespace TileStories.Data
         // Stable key stored in POIData.badge_category.
         public string key;
 
-        // Human label shown in editor dropdowns.
-        public string label;
+        // The badge's name: the editor's dropdowns, and the visitor's filter chips and search (TaxonomyNames.Badge)
+        [VisitorText] public string label;
 
         // Optional "#RRGGBB" tint for badge background.
         public string color_hex;
@@ -450,8 +450,8 @@ namespace TileStories.Data
         // Stable key for this level (e.g. "intact", "mid", "severe").
         public string key;
 
-        // Human label shown in the editor dropdown (e.g. "25%", "Damaged").
-        public string label;
+        // The level's name (e.g. "25%", "Damaged"): the editor's dropdown, and the visitor's filter chips, card status and search
+        [VisitorText] public string label;
 
         // Numeric anchor used by runtime resolve logic.
         public float pct;
@@ -550,7 +550,7 @@ namespace TileStories.Data
     public class POIData : ISerializationCallbackReceiver
     {
         public string id;
-        public string name;
+        [VisitorText] public string name;
         public string category;
 
         // Edit-scene yaw (degrees) around the marker's up/Y axis, authored via the Scene
@@ -570,7 +570,7 @@ namespace TileStories.Data
 
         public PositionData position;
         public bool position_verified;
-        public string summary;
+        [VisitorText] public string summary;
 
         // Per-POI freeform search keywords (the "Others" bucket).
         // Indexed at keyword rank, no field-key context.
@@ -863,8 +863,8 @@ namespace TileStories.Data
         // (POISearchKeywordField.field_key). Never change after authoring begins.
         public string key;
 
-        // Human-readable label shown in the Specific Marker editor.
-        public string label;
+        // The field's name: the Specific Marker editor, and the visitor's filter tray (its group title)
+        [VisitorText] public string label;
 
         // When true, a warning is shown (and validation fires) if a POI's keyword
         // list for this field is empty. The developer opts specific fields into

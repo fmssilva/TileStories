@@ -51,6 +51,7 @@ namespace TileStories.Editor.Tests
             public int Fingerprints;
             public int Applies;
             public string Name { get; set; }
+            public int Order { get; set; }
             public IReadOnlyCollection<string> Families { get; set; }
             public string Fingerprint(WallConfigData c) { Fingerprints++; return c.pois[0].name + "|" + c.marker_shape; }
             public void Apply(WallSession s, WallConfigData copy) => Applies++;

@@ -315,7 +315,7 @@ namespace TileStories.Data
     public class GlossaryEntry
     {
         // What a card text writes between [[ ]] (matched ignoring case and surrounding spaces)
-        public string term;
+        [VisitorText] public string term;
         public List<LocalizedEntry> definition = new();
     }
 

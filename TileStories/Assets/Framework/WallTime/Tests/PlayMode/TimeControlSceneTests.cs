@@ -25,7 +25,7 @@ namespace TileStories.Tests
             Assert.IsNotNull(_control, "precondition: the scene has the time control");
             var host = WallTimeHost.Of(Session);
             for (int i = 0; i < 120 && (!host.IsReady || _control.Root == null); i++) yield return null;
-            Assert.IsTrue(host.IsReady, "the wall's time.json was read");
+            Assert.IsTrue(host.IsReady, "the wall's time document was read");
             _state = host.State;
             Assert.IsNotNull(_control.Root, "the control mounted on the scene's panel");
         }
