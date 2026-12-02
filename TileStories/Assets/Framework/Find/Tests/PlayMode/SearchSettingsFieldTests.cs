@@ -28,8 +28,12 @@ namespace TileStories.Tests
     // test changes only its field through FindHost.Of(WallSession).ApplySearchSettings (the seam the Editor's live push
     // calls), asserts what really changed on real markers / the real search UI, and saves a render of that
     // state (TestEvidence/Search/Search_Field_*.png) for the vision checklist (_2.6.1).
+    [Category("Find")]
     public class SearchSettingsFieldTests : SearchSceneFixture
     {
+        // A fresh wall before every test: the search UI keeps its field, filters, results and highlight between tests, no reset seam (red on a shared wall)
+        protected override string ReloadsEachTest => "the search UI keeps its field, filters, results and highlight between tests, no reset seam (red on a shared wall)";
+
         private IEnumerator Demo()
         {
             WallDemoHost.Of(Session).ApplySearchDemo(new SearchDemoSettings { enabled = true, markers_per_category = 2, test_cases = true, show_labels = true });

@@ -17,6 +17,7 @@ namespace TileStories.Editor.Tests
     // a visitor reads. Driven for real on the REAL window (PoiEditorWindowHost: real clicks on "+ Add" / trash /
     // name cells, real typing, real Ctrl+Z); what a visitor then reads is checked on the real runtime consumers
     // (FilterTrayView.BuildOptions, POISearchIndex). No mocks.
+    [Category("PoiEditor")]
     public class TaxonomyRowIdentityTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

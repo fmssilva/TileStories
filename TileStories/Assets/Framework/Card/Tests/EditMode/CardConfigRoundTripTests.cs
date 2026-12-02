@@ -17,6 +17,7 @@ namespace TileStories.Editor.Tests
     // serializer of the POI Editor, its undo history and WallConfigLoader. The whole card tree is walked by
     // reflection -- every leaf set to a non-default, every list given one filled element -- so a field added later
     // is covered without touching this test, and the test fails if a card type is never reached.
+    [Category("Card")]
     public class CardConfigRoundTripTests
     {
         private static readonly Type[] CardTypes =

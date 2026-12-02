@@ -5,6 +5,7 @@ namespace TileStories.Editor.Tests
 {
     // _3.1 15.3.4: the cells of a horizontal swipe track fill the strip with a WHOLE number of cells, so a card is never cut in half at the
     // edge of the screen. The numbers below are the phone card's: a 390 px sheet with 16 px sides leaves a 358 px strip.
+    [Category("Card")]
     public class CardTrackRuleTests
     {
         private const float Strip = 358f;

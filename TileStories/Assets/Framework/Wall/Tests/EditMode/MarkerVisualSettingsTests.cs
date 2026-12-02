@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
     // were only ever proven indirectly through full WallSession integration tests; this covers the
     // resolve+clamp step directly, and is where label_gap_ratio/label_font_size_ratio (_2.2.1) join
     // the same pattern.
+    [Category("Wall")]
     public class MarkerVisualSettingsTests
     {
         private static WallConfigData Config() => new WallConfigData

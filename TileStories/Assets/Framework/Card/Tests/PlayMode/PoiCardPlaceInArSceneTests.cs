@@ -17,6 +17,7 @@ namespace TileStories.Tests
     // over the wall's own WallArSurface. Real taps place the arch in the world at The Lamp's wall position; the pose is asserted against
     // ArPlacementRule for every Scale option within the tolerances below; the model is seen in the Game view (real screen pixels); Remove, a
     // second placement, losing the wall and closing the card each do what the brief says, and nothing is left behind.
+    [Category("Card")]
     public class PoiCardPlaceInArSceneTests : SearchSceneFixture
     {
         // The stated tolerances: 1 mm of position, 0.1 degree of rotation, 5 mm of height in the world
@@ -35,9 +36,9 @@ namespace TileStories.Tests
         {
             // - selecting the point already selected would CLEAR it (a second tap on a marker deselects)
             if (SelectionEventBus.CurrentPoiId != poiId) SelectionEventBus.Select(poiId);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
         }
 
         private PlaceInArBlockView View(string blockKey = "block_62")

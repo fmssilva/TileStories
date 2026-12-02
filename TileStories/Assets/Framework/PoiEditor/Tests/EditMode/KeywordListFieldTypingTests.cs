@@ -13,6 +13,7 @@ namespace TileStories.Editor.Tests
     // gives [castle], which joins back to "castle" -- would the comma vanish before the next word is
     // typed? This types into the REAL cell (DrawKeywordListField inside a real OnGUI, a real click to
     // focus it, real KeyDown character events) and reads the resulting list. No mocks.
+    [Category("PoiEditor")]
     public class KeywordListFieldTypingTests
     {
         private static readonly MethodInfo Draw = typeof(POIEditorToolWindow).GetMethod("DrawKeywordListField",

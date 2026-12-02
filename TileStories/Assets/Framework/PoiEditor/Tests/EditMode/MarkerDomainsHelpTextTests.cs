@@ -13,6 +13,7 @@ namespace TileStories.Editor.Tests
     // class, a specific wall or this repo's dev scenes, and never at a control name that no longer
     // exists (_5.1_Editor_Tab.md, "Domain Manual Tests"). Collected by reflection, so a new constant
     // with a domain prefix is scanned automatically.
+    [Category("PoiEditor")]
     public class MarkerDomainsHelpTextTests
     {
         private const BindingFlags Static = BindingFlags.NonPublic | BindingFlags.Static;

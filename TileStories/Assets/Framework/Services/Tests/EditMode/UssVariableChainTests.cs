@@ -13,6 +13,7 @@ namespace TileStories.Tests
     // (USS substitutes at the element that USES the value -- unlike CSS, which computes a custom property where it is declared).
     // An engine upgrade that changes any of this turns this fixture red before a single themed card looks wrong.
     // Real panel: a utility EditorWindow (public API only), closed in TearDown.
+    [Category("Services")]
     public class UssVariableChainTests
     {
         private const string FixtureFolder = TestPaths.ServicesTestsEditMode + "/UssVariableChain/";

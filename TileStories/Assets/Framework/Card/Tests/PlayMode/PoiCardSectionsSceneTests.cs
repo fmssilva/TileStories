@@ -22,6 +22,7 @@ namespace TileStories.Tests
     //   - Tint Depth: a band under the Start fading to the paper at its depth, on the render
     //   - every eyebrow and body text >= 7:1 on the render over every Start at Intensity max, light and dark
     // Renders in TestEvidence/Premium/P3/.
+    [Category("Card")]
     public class PoiCardSectionsSceneTests : SearchSceneFixture
     {
         private const string Domain = "Premium/P3";
@@ -55,10 +56,10 @@ namespace TileStories.Tests
             CardTestInput.HoldTheWallStill(Sheet);
             yield return Push(edit);
             if (!Sheet.IsOpen || Card.ShownPoiId != Painting) SelectionEventBus.Select(Painting);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Assert.IsTrue(Sheet.IsOpen, "precondition: the Ribeira Palace's card is open");
             Sheet.SetStop(stop);
-            yield return CardTestInput.Settle(0.6f);
+            yield return CardTestInput.UntilSettled(Card.Sheet, 0.6f);
             Scroll.scrollOffset = Vector2.zero;
             Stack.HeaderView.Clock = () => 0f;
             Stack.HeaderView.Animate();
@@ -222,7 +223,7 @@ namespace TileStories.Tests
         }
 
         // One case per option value: the value is what the running card's sections draw, read off the card and rendered (light and dark)
-        [Ignore("redesign: the open sections' option values rendered light / dark; M2 - the card onto the global tokens G1-G43")]
+        [Ignore("redesign: the open sections' option values rendered light / dark; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator EveryOptionValue_ChangesWhatTheSectionsDraw([ValueSource(nameof(OptionValues))] string option)
         {
@@ -346,7 +347,7 @@ namespace TileStories.Tests
 
         // Start x Colour on the render: the section's ground, just under its start, takes each colour's tint -- three different pixels for
         // the three colours, and none at all under Plain
-        [Ignore("redesign: Start x Colour tints on the render; M2 - the card onto the global tokens G1-G43")]
+        [Ignore("redesign: Start x Colour tints on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator StartTimesColour_TheGroundUnderTheStart_IsTintedByEachColour_OnTheRender()
         {
@@ -540,7 +541,7 @@ namespace TileStories.Tests
         //   - the default 120 still tints at 60 where a 40 depth is the paper; at 130 both are the paper
         //   - 340 still tints at 160 where 120 is the paper; at 380 both are the paper
         // Light and dark (TestEvidence/Premium/P3d/)
-        [Ignore("redesign: the tint band's fade on the render; M2 - the card onto the global tokens G1-G43")]
+        [Ignore("redesign: the tint band's fade on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator TheTint_IsABandUnderTheStart_FadingToThePaperAtTintDepth_OnTheRender([Values("light", "dark")] string mode)
         {
@@ -654,7 +655,7 @@ namespace TileStories.Tests
 
         // Every eyebrow and every body text of the section's first block keep 7:1 on the render, over every Start at Intensity max, light and
         // dark (the words drawn, then cleared: the ink against what lies under it)
-        [Ignore("redesign: eyebrow and body contrast over every Start on the render; M2 - the card onto the global tokens G1-G43")]
+        [Ignore("redesign: eyebrow and body contrast over every Start on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator EveryEyebrowAndBodyText_Keeps7To1_OverEveryStart_AtIntensityMax_LightAndDark()
         {

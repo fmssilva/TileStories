@@ -125,6 +125,7 @@ namespace TileStories.Tests
     }
 
     // The P4.1 gallery set (block looks, a block under glare, the full view), rendered for the type comparison
+    [Category("Services")]
     public class TypefaceMeasureGalleryTests
     {
         private const string ScenePath = FrameworkPaths.CardNavGalleryScene;
@@ -200,6 +201,7 @@ namespace TileStories.Tests
     }
 
     // The real card on the wall: two cards x two languages x three stops, cropped to the sheet, with the stops and header heights noted
+    [Category("Services")]
     public class TypefaceMeasureSceneTests : SearchSceneFixture
     {
         private static readonly string[] Pois = { "lamp", "painting" };

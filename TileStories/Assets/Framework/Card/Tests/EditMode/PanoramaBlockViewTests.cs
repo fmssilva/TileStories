@@ -13,6 +13,7 @@ namespace TileStories.Editor.Tests
     // the slot is the fake ManualPreviewStage -- the stage is not the subject here; what the view does with the sensor is. The real
     // stage's pixels following the sensor are PanoramaGalleryTests'. The view's timer needs a panel, so a test calls PollAttitude,
     // the method the timer calls.
+    [Category("Card")]
     public class PanoramaBlockViewTests
     {
         private TileStories.Tests.BackgroundSafeInput _input;

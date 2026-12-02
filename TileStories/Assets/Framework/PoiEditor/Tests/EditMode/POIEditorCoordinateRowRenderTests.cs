@@ -17,6 +17,7 @@ using UnityEngine.TestTools;
 
 namespace TileStories.Tests
 {
+    [Category("PoiEditor")]
     public class POIEditorCoordinateRowRenderTests
     {
         private sealed class CoordinateRowHarness : EditorWindow

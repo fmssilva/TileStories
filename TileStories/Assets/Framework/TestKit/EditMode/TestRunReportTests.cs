@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // The test-run recorder (TestRunRecorder + TestRunRecorderHooks) and its jump table (TestRunReport): the switch really
     // gates the file, a written line reads back, every test assembly's top suite carries the per-test action, the run
     // boundary is where the Test Framework looks for it, and the table puts each focus gain in the right test and phase
+    [Category("TestKit")]
     public class TestRunReportTests
     {
         // A run as the recorder writes it: Play Mode entered, a jump while a test sets up, one in a body, one between two tests

@@ -7,6 +7,7 @@ namespace TileStories.Editor.Tests
     // NavBackRule (_3.2 step 4, section 4.5): each system Back press undoes the innermost thing -- the full view closes first, whatever
     // the stop; else the sheet goes one stop down, Full -> Half -> Peek; at Peek the card closes. Back Button = none, or no card open,
     // leaves Back to the app; an unknown value reads as the default.
+    [Category("Card")]
     public class NavBackRuleTests
     {
         private static readonly CardNavigationSettings StepDown = new() { back_button = CardOptions.BackButtonStepDown };

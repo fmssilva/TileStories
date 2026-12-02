@@ -6,6 +6,7 @@ namespace TileStories.Editor.Tests
 {
     // ElementPool (_3.1 15.4.1): the one row pool every card view uses. Pure, so plain objects stand in for rows; what a view gets from it
     // on the card (the same rows reused, none left behind) is proven on the real views by CardGalleryTests and PoiCardSceneTests.
+    [Category("Card")]
     public class ElementPoolTests
     {
         private sealed class Row

@@ -26,8 +26,12 @@ namespace TileStories.Tests
     //     view of the block works again
     //   - a language switch, a live edit and Reduce Motion with the full view open: it stays, redrawn; another point closes it
     //   - renders at 390 px in English and Portuguese: the rows, one open, the full view
+    [Category("Card")]
     public class PoiCardExpandableSceneTests : SearchSceneFixture
     {
+        // A fresh wall before every test: every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back
+        protected override string ReloadsEachTest => "every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back";
+
         private const string Lamp = "lamp";
         private const string LampMilitary = "lamp_military";
 
@@ -89,10 +93,10 @@ namespace TileStories.Tests
             if (SelectionEventBus.CurrentPoiId != poi)
             {
                 SelectionEventBus.Select(poi);
-                yield return CardTestInput.Settle();
+                yield return CardTestInput.UntilSettled(Card.Sheet);
             }
             Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "precondition: the card rests at full");
         }
 

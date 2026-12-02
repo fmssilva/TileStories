@@ -8,6 +8,7 @@ namespace TileStories.Tests
 {
     // Pure Tier-0 tests for MarkerOrientationResolver (_2.1_Marker_Orientation.md v4).
     // No scene, no MonoBehaviour -- every call is a plain static function.
+    [Category("Wall")]
     public class MarkerOrientationResolverTests
     {
         private static GameObject CreateCamera(Vector3 pos, Quaternion rot)

@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
     // An EditMode fixture that enters Play Mode costs 10-45 s; they live in their own assembly (Tests/Editor/Live,
     // TileStories.Editor.Tests.Live) so a block's EditMode half runs without them through assembly_names, and CORE / FULL run all
     // (40-testing.md 4.2). These keep a new one from slowing every block and a fast one from leaving the block's run.
+    [Category("TestKit")]
     public class PlayModeEntryRuleTests
     {
         private const string LiveFolder = TestPaths.TestsLive;

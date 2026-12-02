@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
     // Every Displacement and displacement demo field survives Save All to JSON -> load (JsonUtility, the
     // same serializer the POI Editor and WallConfigLoader use). Walked by reflection, so a new field
     // cannot be forgotten.
+    [Category("PoiEditor")]
     public class DisplacementAuthoringRoundTripTests
     {
         private static object NonDefault(FieldInfo f, object current)

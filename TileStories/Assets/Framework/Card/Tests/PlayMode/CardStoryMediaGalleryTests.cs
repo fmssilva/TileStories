@@ -26,6 +26,7 @@ namespace TileStories.Tests
     //   - motion on the test's clock, frame sequences every 0.1 s over 1 s (TestEvidence/Card/Story/Motion/): a reveal (rows fading in and
     //     rising one by one), a parallax scroll (the picture inside its frame, never an edge), a slow zoom (one mover: the pan beside it holds);
     //     the block's entry on the card; Reduce Motion = identical frames
+    [Category("Card")]
     public class CardStoryMediaGalleryTests
     {
         private const string ScenePath = FrameworkPaths.CardGalleryScene;
@@ -162,7 +163,7 @@ namespace TileStories.Tests
 
         // ---------------- every media element x width x frame x mode ----------------
 
-        [Ignore("redesign: every story media width x frame x mode on the render; M2 - the card onto the global tokens G1-G43")]
+        [Ignore("redesign: every story media width x frame x mode on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator EveryMediaSheet_OnItsPage_EveryWidthAndFrame_FitsAndItsWordsReadSevenToOne_InBothModes(
             [ValueSource(nameof(MediaSheets))] string content, [Values("light", "dark")] string mode)

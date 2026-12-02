@@ -13,6 +13,7 @@ namespace TileStories.Editor.Tests
     // visitor to are exactly the shown blocks of the scrolling stack -- The Lamp's header, its pinned audio hero chip, its sticky footer
     // button and its Show After Reading question (until revealed) are not -- and Check names why a pick leads nowhere. Plus the
     // definition side: BlockRegistry.Validate refuses a broken BlockRef field the way it refuses any other broken field.
+    [Category("Card")]
     public class BlockRefRuleTests
     {
         private const string Lamp = "lamp";

@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
     // full-screen camera over the main one (two grids tie; any grid hides the LOD demo field, which the
     // main camera sees). MakeThisTheOnlyActiveDemoView keeps exactly the one just turned on. Every
     // (view turned on) x (other views already on) combination is checked on the real window method.
+    [Category("PoiEditor")]
     public class DemoGridExclusivityTests
     {
         private static (POIEditorToolWindow window, WallConfigData config) NewWindow(bool effects, bool outline, bool field, bool displacement, bool search)

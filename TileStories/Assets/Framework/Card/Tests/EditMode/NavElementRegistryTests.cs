@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // The navigation elements as data (_3.2 step 5a): NavElementRegistry has BlockRegistry's shape -- its refusals, and an app's own
     // element registered with zero Framework edits --, NavStripRule (the strip's sideways arithmetic) and SwipeGrabRule (which axis a
     // finger's move belongs to).
+    [Category("Card")]
     public class NavElementRegistryTests
     {
         // An app's own element: the registry only needs one to register

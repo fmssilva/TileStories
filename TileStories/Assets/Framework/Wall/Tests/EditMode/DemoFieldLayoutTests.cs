@@ -10,6 +10,7 @@ namespace TileStories.Tests
     // The LOD demo field's placement (DemoFieldLayout), one Editor Tab control at a time: every test
     // changes ONE control of LOD > Test > Add LOD demo field and asserts exactly what that control must
     // change in the generated field and nothing else. Pure: the spawner and these tests read the same list.
+    [Category("Wall")]
     public class DemoFieldLayoutTests
     {
         private static readonly List<HierarchyLevelEntry> Levels = new()

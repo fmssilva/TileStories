@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
     // A clip keyed by its text and the reading head (the Guide kit's GuideVoiceLineTests, `_6.10_Guide_Kit`; the Lab's
     // src/services/voice.js fnvKey, voiceKey, recFile, lineSecs and src/guide/readalong.js), on four lines Ryan - Duarte really rendered
     // (voicebench/out/voicesets.js: key, text, word times). The kit's Glides check waits for M2's MotionRule.
+    [Category("Services")]
     public class VoiceLineTests
     {
         [Test]

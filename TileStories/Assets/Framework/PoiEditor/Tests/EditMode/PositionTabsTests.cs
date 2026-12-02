@@ -8,6 +8,7 @@ namespace TileStories.Tests
 {
     // Tier-0 EditMode tests for the simplified per-POI Position foldout
     // (read-only XYZ + single Verified/Unverified toggle button + Save All to JSON).
+    [Category("PoiEditor")]
     public class PositionTabsTests
     {
         private static WallConfigData CreateMinimalConfig()

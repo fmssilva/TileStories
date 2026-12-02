@@ -11,6 +11,7 @@ namespace TileStories.Tests
     // The wiring of _3.1 step 10A.2b.2: PoiCardHost owns one CardPreviewService over the real CardPreviewStage, and
     // BlockBindContext.Preview reaches it. The Lamp itself gained two real model_3d blocks in 10A.2b.3, so this proves
     // the OWNERSHIP half: opening and closing a real card several times never grows leftover preview GameObjects.
+    [Category("Card")]
     public class PoiCardPreviewWiringTests : SearchSceneFixture
     {
         [UnityTest]

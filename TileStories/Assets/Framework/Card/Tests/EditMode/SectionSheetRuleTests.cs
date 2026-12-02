@@ -10,6 +10,7 @@ namespace TileStories.Tests
     // The card's chapters (_3.3 P4.4c1, R10.7, SectionSheetRule): runs of one family, bare runs for the navigation family, which runs show
     // their opener / are laid over the one before when a layout hides some, and the opener's meta line in the card's real words (EN + PT).
     // The real card's sheets (The Lamp's interleaved families, both modes, the layouts) are SectionSheetSceneTests.
+    [Category("Card")]
     public class SectionSheetRuleTests
     {
         private List<CardStringEntry> _table;

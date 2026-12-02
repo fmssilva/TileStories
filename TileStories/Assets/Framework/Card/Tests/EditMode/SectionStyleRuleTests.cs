@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // tint's amounts (Bands every other section, the fade over Tint Depth), Replay, the sRGB mix painted exactly through the panel's linear blend, and the
     // contrast the Intensity cap keeps -- every eyebrow token and the body ink at 7:1 over every Start at Intensity max, light and dark,
     // over a black and a white camera (the theme's own values)
+    [Category("Card")]
     public class SectionStyleRuleTests
     {
         [Test]

@@ -13,6 +13,7 @@ namespace TileStories.Editor.Tests
     // Hierarchy Levels domain (_2.3_Marker_Hierarchy.md), authoring side. Mirrors
     // EffectsAuthoringTests' guide-contract shape: reads the Test sub-foldout's guide
     // constants and default foldout state by reflection, real code only, no mocks.
+    [Category("PoiEditor")]
     public class HierarchyDesignAuthoringTests
     {
         private const BindingFlags Static = BindingFlags.NonPublic | BindingFlags.Static;

@@ -7,6 +7,7 @@ namespace TileStories.Editor.Tests
 {
     // The time control's arithmetic on the Lab wall's Years axis (LabWallTimeFixture): equal steps between the ticks, the axis moving
     // evenly between two, and the words of a tick and of the value line (world/time-control.js tcVOf, tcFracOf, tcStopWord)
+    [Category("WallTime")]
     public class TimeControlRuleTests
     {
         private static TimeRule Rule() => new TimeRule(LabWallTimeFixture.Definition(), LabWallTimeFixture.NowYear);

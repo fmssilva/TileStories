@@ -16,6 +16,7 @@ namespace TileStories.Editor.Tests
     // (and back when it is turned off); an old config drawn is never rewritten; the Bar Groups table showing the six default groups without
     // writing, its first real click writing them all as ONE undo step; real clicks moving, hiding, adding and deleting a group, real typing
     // of a group's name; the warnings read from what the window draws, naming things, never keys.
+    [Category("PoiEditor")]
     public class NavigationBarEditorTabTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

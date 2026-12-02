@@ -19,6 +19,7 @@ namespace TileStories.Editor.Tests
     // its own scope, closing unbinds it and gives every file back, and the view goes back to the pool. Plus: which kinds offer it, where a row
     // is drawn (never for a pinned or footer look), rows kept open over a rebind of the same point, and a playing video paused on close.
     // Real taps on the row are Phase A / B's (CardGalleryTests.Expandable, PoiCardExpandableSceneTests): Edit Mode has no panel to tap on.
+    [Category("Card")]
     public class ExpandableBlocksTests
     {
         private const string FrameworkStringsPath = FrameworkPaths.CardStrings;

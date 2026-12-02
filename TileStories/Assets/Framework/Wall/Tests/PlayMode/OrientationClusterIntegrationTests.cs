@@ -23,6 +23,7 @@ namespace TileStories.Tests
     // This is the direct regression test for S7 (POI_Cluster.prefab previously had no
     // MarkerBillboard at all and was spawned with Quaternion.identity forever).
     // Harness mirrors ClusterPipelineIntegrationTests.cs's proven real-config approach.
+    [Category("Wall")]
     public class OrientationClusterIntegrationTests
     {
         private const string MarkerPrefab = FrameworkPaths.MarkerPrefab;

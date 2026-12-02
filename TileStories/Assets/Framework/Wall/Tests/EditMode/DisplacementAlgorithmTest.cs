@@ -9,6 +9,7 @@ namespace TileStories.Tests
 {
     // Tier-0 EditMode tests for MarkerOverlapResolver displacement algorithms (Block 3).
     // Verifies candidate_position, force_directed, and fixed_axis algorithms with priority handling.
+    [Category("Wall")]
     public class DisplacementAlgorithmTest
     {
         private DisplacementSettings _defaultSettings;

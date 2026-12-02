@@ -8,6 +8,7 @@ namespace TileStories.Tests
 {
     // Preflight's verdict, one test per branch, and one real call.
     // PreflightRule branch by branch; the real call runs inside a test run, where the true answer is "a test run is active".
+    [Category("PoiEditor")]
     public class PreflightTests
     {
         private static readonly DateTime Now = new DateTime(2026, 12, 2, 12, 0, 0, DateTimeKind.Utc);

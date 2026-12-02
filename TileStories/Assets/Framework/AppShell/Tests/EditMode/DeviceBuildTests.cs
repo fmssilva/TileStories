@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
 {
     // The device build: its size report, the profile's identity, and the development build's device tools (the frame-time window
     // and the Ask key field over a memory store)
+    [Category("AppShell")]
     public class DeviceBuildTests
     {
         private const ulong Mb = 1024UL * 1024UL;

@@ -9,6 +9,7 @@ namespace TileStories.Tests
     // mic-label selection, and listen-bar visibility policy. This is a plain C#
     // class (no MonoBehaviour) so every path is exercised directly with new().
     // (spec _2.6 section 12)
+    [Category("Find")]
     public class VoiceActivityIndicatorViewTests
     {
         [Test]

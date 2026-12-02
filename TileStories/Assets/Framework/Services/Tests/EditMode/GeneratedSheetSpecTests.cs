@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
     // The one generated sheet (core/theme.js applyTokens, themeTextRules, themeClasses; services/motion.js's cut rule; M2 step 0 #2):
     // the same rules, in the same order, with the same declarations as the Lab writes (LabThemeExpected.Sheet, written by the Lab);
     // root classes only; what USS writes and what it never does; the classes an app root carries
+    [Category("Services")]
     public class GeneratedSheetSpecTests
     {
         private static List<SheetRule> Rules() => GeneratedSheetSpec.Rules(LabThemeFixture.Table());

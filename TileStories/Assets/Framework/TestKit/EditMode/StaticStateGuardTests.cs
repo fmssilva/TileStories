@@ -13,6 +13,7 @@ namespace TileStories.Editor.Tests
     // wall's Scripts/, through the one detector (MutableStaticScan). Each mutable static it finds is either reset by StaticState (an
     // Entry names it) or in the allow-list below with why it is not visit state. A new mutable static without either fails here; an
     // allow-list line the scan no longer needs fails too, so the list can only shrink.
+    [Category("TestKit")]
     public class StaticStateGuardTests
     {
         // - "Type.member": the statics that are not visit or session state, each with its reason

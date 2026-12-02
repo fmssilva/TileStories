@@ -14,6 +14,7 @@ namespace TileStories.Editor.Tests
     // and Dev folders that exists joins its assembly by .asmref (Wall's Runtime/Data holds the Data asmdef itself); and each of its
     // runtime asmdefs is referenced by AppShell (but AppShell's own), Editor, Editor.Tests, Tests.Runtime and DevTools. The test
     // asmdefs outside that set (the Live fixtures, the walls' tests) are declared exceptions with their reasons.
+    [Category("TestKit")]
     public class DomainShapeTests
     {
         private const string Data = "TileStories.Data", Editor = "TileStories.Editor", EditorTests = "TileStories.Editor.Tests",

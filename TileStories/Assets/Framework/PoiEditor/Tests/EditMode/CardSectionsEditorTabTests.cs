@@ -15,6 +15,7 @@ namespace TileStories.Editor.Tests
     // order, beside Card Container (right after it); drawing writes nothing (an old config, an out-of-range Intensity); each pick writes its
     // row only, one undo step; Divider Image's row only under Divider = Image; Card Container's Blocks row; and an opened Bar Group's Section
     // Style (the card's Start named in its blank) writes only that group's row
+    [Category("PoiEditor")]
     public class CardSectionsEditorTabTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

@@ -5,6 +5,7 @@ using TileStories.Card;
 namespace TileStories.Editor.Tests
 {
     // The pure preview rules (_3.1 step 10A.2): TurntableRule (model_3d) and PanoramaViewRule (panorama_360)
+    [Category("Card")]
     public class PreviewRulesTests
     {
         [Test]

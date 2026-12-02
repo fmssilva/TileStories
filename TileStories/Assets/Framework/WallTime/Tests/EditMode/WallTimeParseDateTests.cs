@@ -6,6 +6,7 @@ namespace TileStories.Editor.Tests
 {
     // The one date parser (ParseDate.Read). Ports tests/test14f.js [parse] (the Lab's check also owns test13i's [sort] date clause,
     // which repeats it: dropped there, PORT_MAP.md).
+    [Category("WallTime")]
     public class WallTimeParseDateTests
     {
         private const int Now = LabWallTimeFixture.NowYear;

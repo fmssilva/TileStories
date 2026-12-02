@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // Which fields the Editor draws (_3.1 step 15.1): FieldShownWhen judged by FieldVisibilityRule on the REAL built-in kinds -- the look a
     // block is drawn in (its own, else the Block Library's), a Choice's effective option (its own, else the Library's), a row's own words.
     // Hiding never touches a value; BlockRegistry.Validate refuses a ShownWhen that names something the kind does not have.
+    [Category("Card")]
     public class FieldVisibilityRuleTests
     {
         private static BlockInstanceData Block(string kind, string variant = "") => new() { key = "b", kind = kind, variant = variant };

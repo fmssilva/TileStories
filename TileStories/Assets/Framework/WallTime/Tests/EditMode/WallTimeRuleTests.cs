@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
 {
     // The axes' rules (TimeRule): positions, blends, years, the stops a visit sees, the cyclic day, a date's stop, a step's time.
     // Ports tests/test14f.js [at] [visible], tests/test14p.js [day], tests/test14n.js [card] (the event's stop) and [step].
+    [Category("WallTime")]
     public class WallTimeRuleTests
     {
         private TimeRule _time;

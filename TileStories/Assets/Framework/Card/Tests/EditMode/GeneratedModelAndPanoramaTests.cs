@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // _3.1 step 10A: the default library's generated model and 360 picture. The GLB writer's bytes are checked as a glTF reader would
     // read them, the SHIPPED model is the real file glTFast imported (its triangles, its vertex colours), and the SHIPPED panorama is
     // the real JPG, read back pixel by pixel in EquirectRule's own directions -- so the picture and the viewer agree on "ahead".
+    [Category("Card")]
     public class GeneratedModelAndPanoramaTests
     {
         private static string ModelPath => CardMediaLibraryGenerator.ModelsFolder + "/" + CardMediaLibraryGenerator.ArchFile;

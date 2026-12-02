@@ -6,6 +6,7 @@ namespace TileStories.Tests
 {
     // Tier 0 EditMode tests for SearchTokenizer.
     // Pure logic, no MonoBehaviour, no scene -- instantiable with new().
+    [Category("Find")]
     public class SearchTokenizerTests
     {
         [Test]

@@ -19,6 +19,7 @@ namespace TileStories.Editor.Tests
     // The same section title, axis titles and rows as the window's old partial drew; the foldouts' state is the part's, kept in
     // SessionState (a fresh context reads it back); the context hands the drawer the wall's record, languages, folder, edit scope
     // and scope cell.
+    [Category("PoiEditor")]
     public class EditorPartContextTests
     {
         private const string Part = "wall:time";

@@ -16,6 +16,7 @@ namespace TileStories.Editor.Tests
     //   - a config written before elements reads as "no rows, Automatic preview, Auto reading time, nothing overridden"
     //   - The Painting's story keeps every row value, media item, reference and surface value through Save / load
     //   - a row id is never handed out twice in a block, even after the row holding it was deleted
+    [Category("Card")]
     public class ElementDataRoundTripTests
     {
         [TestCase(PaintingStory.AuthoredCopy)]

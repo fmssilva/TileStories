@@ -20,6 +20,7 @@ namespace TileStories.Tests
     // or at the end of the swipe (the audit read "1755 / The" and "Lamp -" as broken), so the strip ends on a card edge: the cells are
     // stretched to a whole number (CardTrackRule) and every title is whole. ON (the default): at rest the strip shows its whole cells and a
     // slice of the next one exactly as wide as the --ts-track-peek token, and the swipe still ends on a whole last card.
+    [Category("Card")]
     public class CardTrackGalleryTests
     {
         private const string ScenePath = FrameworkPaths.CardGalleryScene;

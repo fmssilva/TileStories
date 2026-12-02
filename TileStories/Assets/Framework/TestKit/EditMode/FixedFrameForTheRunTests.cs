@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // pixel size, so a second, unpinned Game view (a developer's own floating one, left open from something else) broke
     // pixel-based card tests exactly as surely as no pin at all (10A.2b.2, found again the same way). The fix pins
     // every open Game view; this test proves it with a real second window, not a single mocked one.
+    [Category("TestKit")]
     public class FixedFrameForTheRunTests
     {
         private EditorWindow _extraGameView;

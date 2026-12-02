@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
     // The highlights and their zoom rulers (TimeRule's zoom part, TimeState.SetZoom, TimeValidator's zoom lines). Ports
     // tests/test14h.js [zoom] (its Fun-ticks clause repeats test14f [visible]: owned there) and tests/test14n.js [zoom] (the hours
     // and the clock's hands).
+    [Category("WallTime")]
     public class WallTimeZoomTests
     {
         private TimeRule _time;

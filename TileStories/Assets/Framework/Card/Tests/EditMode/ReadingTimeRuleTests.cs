@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
 {
     // Reading Time (_3.2 step 11b): the common `minutes` field, which kinds carry it and which read a clip's length instead, the one rule
     // that turns either into the minutes a contents list shows, and what BlockRegistry.Validate refuses about it.
+    [Category("Card")]
     public class ReadingTimeRuleTests
     {
         private static BlockInstanceData WithMinutes(float? minutes)

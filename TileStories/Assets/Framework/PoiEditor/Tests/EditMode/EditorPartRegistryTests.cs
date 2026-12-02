@@ -17,6 +17,7 @@ namespace TileStories.Editor.Tests
     // the Unity twin of the Lab's tree.js placement checks): every part Unity holds or builds now has a drawer, every drawer names a
     // part, every row's `to` names a node. Each check is also shown failing on a case made to fail, so it cannot pass empty.
     // Then the shell's measurement (`_6.0` section 7): ms per repaint of the Places tab with a synthetic wall of 300 places.
+    [Category("PoiEditor")]
     public class EditorPartRegistryTests
     {
         private static EditorIndex Index => EditorIndex.Shared;

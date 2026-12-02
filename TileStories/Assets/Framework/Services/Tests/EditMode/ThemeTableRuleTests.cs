@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
     // The theme table and its resolve (core/theme.js D.theme and themeResolve; the Lab -> Unity parity test of M2 step 0 #1, the port
     // of test10g's per-cell check): the Lab's own resolve of six looks (LabThemeExpected, written by the Lab itself) against
     // ThemeTableRule on the Lab's table (LabThemeFixture)
+    [Category("Services")]
     public class ThemeTableRuleTests
     {
         private static ThemeTable Lab => LabThemeFixture.Table();

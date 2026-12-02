@@ -14,6 +14,7 @@ namespace TileStories.Editor.Tests
     // filled (item rows included) goes into a POI through the POI Editor's own history (DrawConfigMutationScope), is
     // undone and redone, survives Save / load (JsonUtility), is read back value by value through BlockFieldReader, is
     // kept by BlockStackBuilder and binds on the kind's real view. A kind added later is covered with no test edit.
+    [Category("Card")]
     public class BlockKindRoundTripTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

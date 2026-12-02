@@ -24,6 +24,7 @@ namespace TileStories.Tests
     //   - the video: its tap (play in place) is PoiCardPageChromeSceneTests'; the player look is CardStoryMediaGalleryTests'
     //   - light and dark, English and Portuguese renders (TestEvidence/Card/Story/painting_*), for the eye beside the prototype
     //   - the gated cost of the page's motion (TestEvidence/Story/MEASURING): batches and UI Toolkit's CPU with the rows moving vs still
+    [Category("Card")]
     public class PoiCardStorySceneTests : SearchSceneFixture
     {
         private const string Painting = "painting";
@@ -50,17 +51,17 @@ namespace TileStories.Tests
             var copy = ConfigCopy();
             copy.card_settings.languages = language == "en" ? copy.card_settings.languages : new System.Collections.Generic.List<string> { language, "en" };
             CardHost.Of(Session).ApplyCardSettings(copy);
-            yield return CardTestInput.Settle(0.3f);
+            yield return CardTestInput.UntilSettled(Card.Sheet, 0.3f);
             ThemeController.SetMode(mode);
             if (SelectionEventBus.CurrentPoiId != Painting)
             {
                 SelectionEventBus.Clear();
-                yield return CardTestInput.Settle();
+                yield return CardTestInput.UntilSettled(Card.Sheet);
                 SelectionEventBus.Select(Painting);
-                yield return CardTestInput.Settle();
+                yield return CardTestInput.UntilSettled(Card.Sheet);
             }
             Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             float rest = Sheet.Stops.HeightOf(SheetStopRule.Stop.Full);
             for (int frame = 0; frame < 600 && Mathf.Abs(Sheet.Root.layout.height - rest) > OnePixel; frame++) yield return null;
             CardTestInput.HoldTheWallStill(Sheet);

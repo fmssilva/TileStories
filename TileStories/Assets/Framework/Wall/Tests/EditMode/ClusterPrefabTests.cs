@@ -14,6 +14,7 @@ namespace TileStories.Tests
     // that LODController's cluster creation will Instantiate in Phase 2 / Block 4.
     // This is a shell-only asset here: no member wiring logic is exercised, only the
     // component/structure contract.
+    [Category("Wall")]
     public class ClusterPrefabTests
     {
         private const string PrefabPath = FrameworkPaths.ClusterPrefab;

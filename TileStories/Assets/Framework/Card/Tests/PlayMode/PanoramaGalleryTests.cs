@@ -21,6 +21,7 @@ namespace TileStories.Tests
     // as exactly that; a mouse alone cannot make two pointers). What is judged is what the stage DREW: the slot's own RenderTexture, read back,
     // never only the state that says where the view looks. The gyro look is fed by a real Input System attitude sensor. Generic fit / contrast /
     // tap-target / heading / render checks of every entry are CardGalleryTests' own.
+    [Category("Card")]
     public class PanoramaGalleryTests
     {
         private const string ScenePath = FrameworkPaths.CardGalleryScene;

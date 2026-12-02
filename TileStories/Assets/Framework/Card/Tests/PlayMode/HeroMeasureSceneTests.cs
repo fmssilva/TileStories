@@ -13,6 +13,7 @@ namespace TileStories.Tests
     // (LookMeasure): The Lamp and The Painting, English and Portuguese, on the card's default navigation (the Navigation Bar; another
     // component's options are measured in that component's own fixture) -- the sheet's three stops, the pinned header's height, the
     // title's height and the hero's frame, noted per case; Peek, Half and Full rendered, cropped to the sheet.
+    [Category("Card")]
     [MeasuringOnly(LookMeasure.Hero)]
     public class HeroMeasureSceneTests : SearchSceneFixture
     {

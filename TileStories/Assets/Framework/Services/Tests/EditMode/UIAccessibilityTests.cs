@@ -9,6 +9,7 @@ namespace TileStories.Tests
 {
     // Tier-0.5 tests for the WCAG contrast + tap-target helpers used by the
     // accessibility pass (spec _2.6 section 15a). Pure values, no scene.
+    [Category("Services")]
     public class UIAccessibilityTests
     {
         [Test]

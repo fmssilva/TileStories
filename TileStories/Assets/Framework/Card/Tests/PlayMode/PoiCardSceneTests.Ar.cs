@@ -26,7 +26,7 @@ namespace TileStories.Tests
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop);
 
             yield return ScrollAndTap(views[0].Button);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Sheet);
             Assert.AreEqual(SheetStopRule.Stop.Peek, Sheet.Stop, "the card dropped to its peek");
             Assert.IsTrue(Sheet.IsOpen);
             Assert.AreEqual("lamp", SelectionEventBus.CurrentPoiId, "the point stays selected");
@@ -51,7 +51,7 @@ namespace TileStories.Tests
             yield return ScrollTo(neighbours);
             yield return Capture("Card_Lamp_ShowOnWall_Neighbours");
             yield return ScrollAndTap(neighbours.Neighbours[0].Button);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Sheet);
             Assert.AreEqual(expected[0], SelectionEventBus.CurrentPoiId, "a real tap on a neighbour selected it");
             Assert.AreEqual(expected[0], Card.ShownPoiId, "the card is now its card");
         }

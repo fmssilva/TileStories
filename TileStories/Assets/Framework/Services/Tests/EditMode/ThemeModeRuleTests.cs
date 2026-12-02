@@ -5,6 +5,7 @@ using TileStories.Services;
 namespace TileStories.Tests
 {
     // ThemeModeRule (_3.3 P4.4b): the visitor's pick, then the wall's Default Mode, then the theme's -- each only when the theme has it
+    [Category("Services")]
     public class ThemeModeRuleTests
     {
         private static readonly string[] Modes = { "light", "dark" };

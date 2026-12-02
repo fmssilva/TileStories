@@ -16,6 +16,7 @@ namespace TileStories.Editor.Tests
     // registry (framework + the app's kind): The Lamp reproduces section 4.4's worked example exactly, the short fixtures get no
     // navigation, an app family takes its own section where its Order says, a Show After Reading block joins once revealed (the
     // real CardLocalState), group_by = format regroups the very same targets, and Show Navigation From / Bar Slots do what they say.
+    [Category("Card")]
     public class CardNavModelTests
     {
         private sealed class PlainView : IBlockView

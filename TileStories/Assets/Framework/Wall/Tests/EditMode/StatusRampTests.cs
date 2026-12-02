@@ -6,6 +6,7 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
+    [Category("Wall")]
     public class StatusRampTests
     {
         [SetUp]

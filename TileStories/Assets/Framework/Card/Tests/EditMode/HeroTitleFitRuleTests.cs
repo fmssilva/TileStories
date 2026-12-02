@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // _3.3 P4.4b part 2: how many lines a card's title takes in its hero -- HeroTitleFitRule (pure greedy wrap over a measure), the Editor's
     // HeroTitleMeasure (the theme's real display face at the phone's hero size, on the phone's line) and the Card Content notice it feeds.
     // The agreement with the REAL hero label on the card is PoiCardHeroTitleFitSceneTests (PlayMode).
+    [Category("Card")]
     public class HeroTitleFitRuleTests
     {
         // A measure where every character is 10 px wide (spaces too): the expected wraps are plain arithmetic

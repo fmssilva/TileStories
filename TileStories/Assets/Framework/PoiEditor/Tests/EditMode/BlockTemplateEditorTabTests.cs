@@ -22,6 +22,7 @@ namespace TileStories.Editor.Tests
     //   - Card Content: Save as template, "+ From a template...", Re-apply (only the missing rows), the Card Starter's template rows
     //   - the compact dropdown (more than 4 options), the Preview's Tap and Block Entry rows
     // Questions are answered through EditorDecision.Responder: a test never meets a modal (40-testing 4.2.2).
+    [Category("PoiEditor")]
     public class BlockTemplateEditorTabTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

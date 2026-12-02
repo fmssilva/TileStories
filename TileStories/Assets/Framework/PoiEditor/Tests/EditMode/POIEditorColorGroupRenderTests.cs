@@ -21,6 +21,7 @@ using TileStories.Data;
 
 namespace TileStories.Tests
 {
+    [Category("PoiEditor")]
     public class POIEditorColorGroupRenderTests
     {
         private static float ReflectConst(string fieldName)

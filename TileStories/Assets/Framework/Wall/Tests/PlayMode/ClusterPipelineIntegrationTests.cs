@@ -30,6 +30,7 @@ namespace TileStories.Tests
     // the wall origin). Asserts the resulting aggregate's real member set, real
     // per-category counts (6 distinct heritage categories), real pie slices, and the
     // real "+6" count label -- then re-runs the pipeline to prove determinism.
+    [Category("Wall")]
     [Category("Integration/ClusterPipeline/Real")]
     public class ClusterPipelineIntegrationTests
     {

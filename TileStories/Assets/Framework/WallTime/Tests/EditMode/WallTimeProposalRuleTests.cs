@@ -6,6 +6,7 @@ using TileStories.Data;
 namespace TileStories.Editor.Tests
 {
     // The Automatic proposals and their acceptance (TimeProposalRule). Ports tests/test14f.js [proposals].
+    [Category("WallTime")]
     public class WallTimeProposalRuleTests
     {
         private TimeRule _time;

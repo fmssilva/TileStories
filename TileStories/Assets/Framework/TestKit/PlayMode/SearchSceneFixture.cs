@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
+using NUnit.Framework.Interfaces;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -20,34 +21,73 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Tests
 {
-    // Shared set-up for the Select, Filter & Search PlayMode suites: the REAL wall scene (LivingRoomScene --
-    // its WallSession, mock camera, EventSystem, zoom rig and SearchUI object with SearchUIHost + SearchUI.uss,
-    // the shipped config) is loaded, the tests act the way a visitor or the live Editor push does (real
-    // raycast taps, real panel events, FindHost.Of(WallSession).ApplySearchSettings / ApplySearchDemo), and it is unloaded
-    // after. Renders of the real Game view (UI included) are saved as TestEvidence/Search/Search_*.png. Wall settings pinned for every
-    // test: LOD off, and the card's navigation and container at the framework default (the wall's own kept in ShippedNavigation /
-    // ShippedContainer).
-    // A "Layout update is struggling" line from the load to the end of the unload fails the test (LayoutStruggleGuard).
+    // Shared set-up for the wall-scene PlayMode suites: the REAL wall scene (LivingRoomScene -- its WallSession, mock camera, EventSystem,
+    // zoom rig and SearchUI object with SearchUIHost + SearchUI.uss, the shipped config), acted on the way a visitor or the live Editor push
+    // does (real raycast taps, real panel events, FindHost.Of(WallSession).ApplySearchSettings / ApplySearchDemo). Renders of the real Game
+    // view (UI included) are saved as TestEvidence/Search/Search_*.png. Wall settings pinned for every test: LOD off, and the card's
+    // navigation and container at the framework default (the wall's own kept in ShippedNavigation / ShippedContainer).
+    // The scene loads ONCE per fixture and each test ends with a reset (ResetTheWall): the selection through the bus, the running config
+    // through the live push's own appliers, the theme, zoom and camera, the card host's handed-over parts, the statics StaticState lists,
+    // the objects a test added. The leak guard (SceneLeakGuard) then compares the wall with what it was after the load: a difference fails
+    // that test by name. A failed test, a failed reset or a leak reloads the scene before the next test. A fixture whose tests change what no
+    // reset gives back loads before every test instead (ReloadsEachTest, with its reason).
+    // A "Layout update is struggling" line fails the test that heard it (LayoutStruggleGuard), the load included.
     public abstract class SearchSceneFixture
     {
         private const string ScenePath = TestPaths.WallScene;
+
+        // Why this fixture loads a fresh wall before every test; null = its tests share one wall scene, reset between them
+        protected virtual string ReloadsEachTest => null;
 
         protected WallSession Session;
         protected SearchUIHost Host;
         // The POI Detail Card of the same scene (PoiCard object, _3.1)
         protected PoiCardHost Card;
-        // The navigation the shipped wall sets (card_settings.navigation, null = the framework default). SetUp pins every fixture to the
+        // The navigation the shipped wall sets (card_settings.navigation, null = the framework default). The load pins every fixture to the
         // framework default instead; a test about the wall's own choice pushes this back
         protected CardNavigationSettings ShippedNavigation;
         // The card container the shipped wall sets (open stop, Half's cap, Full Height...), pinned to the framework default the same way
         protected CardContainerSettings ShippedContainer;
         protected Camera Cam;
         private readonly List<string> _unexpectedErrors = new();
-        // "Layout update is struggling" fails the test that logged it, from the load to the end of the unload (the collector above stops sooner)
+        // "Layout update is struggling" fails the test that logged it, from its SetUp to the end of its TearDown
         private readonly LayoutStruggleGuard _layoutGuard = new();
-        // The visitor's saved state for THIS test (recent searches, last view, the card's language and mode): fresh before the scene
-        // loads -- the card reads it when it first binds -- and never the developer's PlayerPrefs
+        // The visitor's saved state for THIS test (recent searches, last view, the card's language and mode), never the developer's
+        // PlayerPrefs; a shared wall also holds one for its load (what the scene read while it loaded)
         private IsolatedVisitorState _visitorState;
+        private IsolatedVisitorState _loadVisitorState;
+        // The shared wall: loaded, to be reloaded before the next test, and how it was right after its load
+        private bool _loaded;
+        private bool _dirty;
+        private Loaded _atLoad;
+
+        private bool SharesTheWall => ReloadsEachTest == null;
+
+        // The wall as it stood after its load: what each test's reset gives back
+        private sealed class Loaded
+        {
+            public string ConfigJson;
+            public WallConfigData Config;
+            public StaticSnapshot Statics;
+            public SceneLeakGuard Guard;
+            public int Objects;
+            public bool ObjectsSettled;
+            public string ThemeMode, ThemeStyle, ThemeText;
+            public MotionLevel ThemeMotion;
+            public bool ThemeReduceCut, ThemeSunBright;
+            public Vector3 CameraPlace;
+            public Quaternion CameraTurn;
+            public HashSet<GameObject> Roots;
+            // - what a test may hand the card host or its sheet (its own store, events, clocks, opener): given back as loaded
+            public ICardEvents Events;
+            public CardServices Services;
+            public CardStringSources StringSources;
+            public System.Func<float> HostClock, DragClock, NavClock, LightClock, BarClock, ChromeClock;
+            public System.Func<double> LocateClock;
+            public IUrlOpener UrlOpener;
+            // - the card's owners (a test swaps one for a manual device: no reset gives the app's own back, the wall reloads)
+            public object Audio, Video, Preview, ArPlacement;
+        }
 
         private void CollectUnexpectedErrors(string message, string stack, LogType type)
         {
@@ -56,15 +96,96 @@ namespace TileStories.Tests
                 _unexpectedErrors.Add(type + ": " + message);
         }
 
+        // Load the wall once for the whole fixture (a fixture that reloads per test loads in SetUp instead)
+        [UnityOneTimeSetUp]
+        public IEnumerator LoadTheWallOnce()
+        {
+            if (!SharesTheWall) yield break;
+            LogAssert.ignoreFailingMessages = true;
+            _loadVisitorState = new IsolatedVisitorState();
+            var loadGuard = new LayoutStruggleGuard();
+            _unexpectedErrors.Clear();
+            Application.logMessageReceived += CollectUnexpectedErrors;
+            loadGuard.Begin(ScenePath);
+            yield return LoadTheWall();
+            Application.logMessageReceived -= CollectUnexpectedErrors;
+            loadGuard.End();
+            CollectionAssert.IsEmpty(_unexpectedErrors, "the wall scene logged errors while it loaded");
+        }
+
         [UnitySetUp]
         public IEnumerator SetUp()
         {
             LogAssert.ignoreFailingMessages = true;
             _unexpectedErrors.Clear();
             Application.logMessageReceived += CollectUnexpectedErrors;
-            _visitorState = new IsolatedVisitorState();
-            SelectionEventBus.ResetState();
             _layoutGuard.Begin(ScenePath);
+            if (SharesTheWall)
+            {
+                // - a shared wall reloads only when the last test left it dirty; it read its load's store, the test gets its own after
+                if (_dirty || !_loaded)
+                {
+                    if (_loaded) yield return UnloadTheWall();
+                    yield return LoadTheWall();
+                }
+                _visitorState = new IsolatedVisitorState();
+            }
+            else
+            {
+                // - fresh before the scene loads: the card reads it when it first binds
+                _visitorState = new IsolatedVisitorState();
+                yield return LoadTheWall();
+            }
+            // - the card's own state follows this test's store on its first use (PoiCardHost builds it from DeviceStateStore.Current)
+            Card.State = null;
+            _layoutGuard.Phase("the test");
+        }
+
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            LogAssert.ignoreFailingMessages = true;
+            Application.logMessageReceived -= CollectUnexpectedErrors;
+            List<string> leaks = null;
+            if (SharesTheWall && _loaded)
+            {
+                _layoutGuard.Phase("TearDown, the reset");
+                bool failed = TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed;
+                // - dirty until the reset ran through: an exception in it reloads the wall before the next test
+                _dirty = true;
+                // - the test's store goes first: what the reset makes the card read back is the load's
+                _visitorState?.Dispose();
+                _visitorState = null;
+                yield return ResetTheWall();
+                leaks = SceneLeakGuard.Diff(_atLoad.Guard, ReadTheWall());
+                _dirty = failed || leaks.Count > 0 || MustReload();
+            }
+            else
+            {
+                _layoutGuard.Phase("TearDown, while the scene unloads");
+                yield return UnloadTheWall();
+                _visitorState?.Dispose();
+                _visitorState = null;
+            }
+            _layoutGuard.End();
+            CollectionAssert.IsEmpty(_unexpectedErrors, "the wall scene logged errors");
+            if (leaks != null && leaks.Count > 0)
+                Assert.Fail(TestContext.CurrentContext.Test.FullName + " left the wall changed after its reset: " + string.Join("; ", leaks));
+        }
+
+        // Unload the shared wall after the fixture's last test
+        [UnityOneTimeTearDown]
+        public IEnumerator UnloadTheWallOnce()
+        {
+            if (_loaded) yield return UnloadTheWall();
+            _loadVisitorState?.Dispose();
+            _loadVisitorState = null;
+        }
+
+        // The one load: the scene, its stand-ins dropped, the pins set, then wait until the wall is ready
+        private IEnumerator LoadTheWall()
+        {
+            SelectionEventBus.ResetState();
 #if UNITY_EDITOR
             yield return EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
 #else
@@ -103,40 +224,174 @@ namespace TileStories.Tests
             ShippedContainer = config.card_settings.container;
             config.card_settings.container = new CardContainerSettings();
             CardHost.Of(Session).ApplyCardSettings(config);
-            yield return Wait(0.8f);
-            _layoutGuard.Phase("the test");
+            yield return UntilTheWallIsReady();
+            _loaded = true;
+            _dirty = false;
+            if (SharesTheWall) TakeTheLoadedWall();
         }
 
-        [UnityTearDown]
-        public IEnumerator TearDown()
+        // The pinned frame the wall keeps for its tests: every marker revealed, the search UI and the card laid out on their panels. Capped
+        // at the fixed 0.8 s this replaced (never slower); at the cap it goes on as before and is counted (CardTestInput.CapHits)
+        private IEnumerator UntilTheWallIsReady()
         {
-            LogAssert.ignoreFailingMessages = true;
-            Application.logMessageReceived -= CollectUnexpectedErrors;
-            _layoutGuard.Phase("TearDown, while the scene unloads");
+            const float Cap = 0.8f;
+            const int MinFrames = 5;
+            float end = Time.realtimeSinceStartup + Cap;
+            for (int frame = 0; ; frame++)
+            {
+                string waitingFor = WhatTheWallWaitsFor();
+                if (frame >= MinFrames && waitingFor == null) yield break;
+                if (Time.realtimeSinceStartup >= end)
+                {
+                    CardTestInput.CountCapHit("SearchSceneFixture's ready wait: " + waitingFor);
+                    yield break;
+                }
+                yield return null;
+            }
+        }
+
+        // What the wall still waits for, or null when it is ready: a marker still revealing, the search UI not laid out, the card off its panel
+        private string WhatTheWallWaitsFor()
+        {
+            int revealing = Session.SpawnedMarkers.Count(m => m != null && m.GetComponent<MarkerRevealEffect>() is { IsPlaying: true });
+            if (revealing > 0) return revealing + " markers revealing";
+            if (Host.Root.panel == null || !(Host.Root.layout.height > 0f)) return "the search UI not laid out";
+            return Card.Sheet.Layer.panel == null ? "the card off its panel" : null;
+        }
+
+        // Remember the wall as it stands after its load: what every reset gives back and the leak guard compares against
+        private void TakeTheLoadedWall()
+        {
+            var sheet = Card.Sheet;
+            _atLoad = new Loaded
+            {
+                Config = ConfigCopy(),
+                Statics = StaticSnapshot.Take(),
+                ThemeMode = ThemeController.Mode, ThemeStyle = ThemeController.Style, ThemeText = ThemeController.Text,
+                ThemeMotion = ThemeController.Motion, ThemeReduceCut = ThemeController.ReduceCut, ThemeSunBright = ThemeController.SunBright,
+                CameraPlace = Cam.transform.position,
+                CameraTurn = Cam.transform.rotation,
+                Roots = new HashSet<GameObject>(SceneManager.GetSceneByPath(ScenePath).GetRootGameObjects()),
+                Objects = SceneLeakGuard.ObjectCount(),
+                Events = Card.Events, Services = Card.Services, StringSources = Card.StringSources, HostClock = Card.Clock,
+                DragClock = sheet.Drag.Clock, NavClock = sheet.Nav.Clock, LightClock = sheet.Stack.Light.Clock, BarClock = sheet.Slots.Bar.Clock,
+                ChromeClock = sheet.Chrome.Clock, LocateClock = sheet.Locate.Clock, UrlOpener = sheet.UrlOpener,
+                Audio = Card.Audio, Video = Card.VideoService, Preview = Card.PreviewService, ArPlacement = Card.ArPlacementService,
+            };
+            _atLoad.Guard = ReadTheWall();
+        }
+
+        private SceneLeakGuard ReadTheWall() => SceneLeakGuard.Read(Session, Card, Cam, ScenePath);
+
+        // Give the wall back as it was after its load (the reset between two tests of a shared wall)
+        private IEnumerator ResetTheWall()
+        {
+            var at = _atLoad;
+            var sheet = Card.Sheet;
+            // - the open card's header runs on its own clock again (its view is pooled: reachable only while bound)
+            if (sheet.Stack.HeaderView != null) sheet.Stack.HeaderView.Clock = () => Time.unscaledTime;
+            // - the selection through the bus: the card closes as a visitor's close would
+            SelectionEventBus.Clear();
+            // - the running config through the live push's own appliers (only the domains a test moved)
+            LiveConfigRestore.To(Session, at.Config);
+            // - the theme through its own calls (screens re-marked, listeners told) before the statics are put back
+            yield return null;
+            RestoreTheTheme();
+            // - zoom and camera
+            var zoom = Object.FindFirstObjectByType<ARZoomController>();
+            if (zoom != null) zoom.ResetToBase();
+            ARZoomState.SetZoom(1f, 1f, 4f);
+            Cam.transform.SetPositionAndRotation(at.CameraPlace, at.CameraTurn);
+            // - the card host's and sheet's handed-over parts
+            Card.State = null;
+            Card.Events = at.Events;
+            Card.Services = at.Services;
+            Card.StringSources = at.StringSources;
+            Card.Clock = at.HostClock;
+            sheet.Drag.Clock = at.DragClock;
+            sheet.Nav.Clock = at.NavClock;
+            sheet.Stack.Light.Clock = at.LightClock;
+            sheet.Slots.Bar.Clock = at.BarClock;
+            sheet.Chrome.Clock = at.ChromeClock;
+            sheet.Locate.Clock = at.LocateClock;
+            sheet.UrlOpener = at.UrlOpener;
+            sheet.Layer.parent?.Q("test-still-backdrop")?.RemoveFromHierarchy();
+            // - the statics a test set directly (palettes, levels, listeners): back as loaded, then the theme re-marks every screen
+            at.Statics.Restore();
+            ThemeController.SetMode(ThemeController.Mode);
+            // - the objects a test added at the scene's root
+            foreach (var root in SceneManager.GetSceneByPath(ScenePath).GetRootGameObjects())
+                if (!at.Roots.Contains(root)) Object.Destroy(root);
+            // - the card closes and the frame settles (a frame for the camera's field of view, which ARZoomController sets late)
+            for (int frame = 0; frame < 60 && sheet.IsOpen; frame++) yield return null;
+            yield return null;
+            yield return null;
+        }
+
+        // The theme's mode, style, text step, motion and bright light back as loaded, through ThemeController's own setters
+        private void RestoreTheTheme()
+        {
+            var at = _atLoad;
+            if (ThemeController.Mode != at.ThemeMode) ThemeController.SetMode(at.ThemeMode);
+            if (ThemeController.Style != at.ThemeStyle) ThemeController.SetStyle(at.ThemeStyle);
+            if (ThemeController.Text != at.ThemeText) ThemeController.SetText(at.ThemeText);
+            if (ThemeController.Motion != at.ThemeMotion || ThemeController.ReduceCut != at.ThemeReduceCut)
+                ThemeController.SetMotion(at.ThemeMotion, at.ThemeReduceCut);
+            if (ThemeController.SunBright != at.ThemeSunBright) ThemeController.SetSun(at.ThemeSunBright);
+        }
+
+        // What no reset gives back in place, so the wall reloads before the next test (never a failure): a card owner swapped for a manual
+        // device, or objects that kept growing past the first test's (a lazily built pool is counted once)
+        private bool MustReload()
+        {
+            var at = _atLoad;
+            // - a live marker push hands the markers its own copies of the points (WallSession.ApplyMarkerSettings): the card then reads
+            //   points that are not the config's, and no applier's fingerprint sees it -- only a reload gives the wall's own back
+            var configPois = new HashSet<POIData>(Session.Config.pois);
+            if (FindHost.Of(Session).SearchPois.Any(p => !configPois.Contains(p)))
+            {
+                CardTestInput.CountReload(TestContext.CurrentContext.Test.FullName + " left the markers on copies of the points");
+                return true;
+            }
+            if (!ReferenceEquals(at.Audio, Card.Audio) || !ReferenceEquals(at.Video, Card.VideoService)
+                || !ReferenceEquals(at.Preview, Card.PreviewService) || !ReferenceEquals(at.ArPlacement, Card.ArPlacementService))
+            {
+                CardTestInput.CountReload(TestContext.CurrentContext.Test.FullName + " swapped a card owner for its own device");
+                return true;
+            }
+            int objects = SceneLeakGuard.ObjectCount();
+            if (objects <= at.Objects) return false;
+            if (!at.ObjectsSettled)
+            {
+                at.ObjectsSettled = true;
+                at.Objects = objects;
+                return false;
+            }
+            CardTestInput.CountReload(TestContext.CurrentContext.Test.FullName + " left " + (objects - at.Objects) + " more objects");
+            return true;
+        }
+
+        // The leak guard's lines now, without the reset (the guard's own planted test reads it mid-test)
+        protected List<string> LeakLinesNow() => SharesTheWall && _atLoad != null ? SceneLeakGuard.Diff(_atLoad.Guard, ReadTheWall()) : new List<string>();
+
+        // The wall's own unload: the per-test path's TearDown and the fixture's end
+        private IEnumerator UnloadTheWall()
+        {
             SelectionEventBus.ResetState();
             ARZoomState.SetZoom(1f, 1f, 4f);
             MarkerHierarchyResolver.ResetToDefaults();
             StatusRamp.ResetToDefaults();
-
             var wallScene = SceneManager.GetSceneByPath(ScenePath);
             SceneManager.SetActiveScene(SceneManager.CreateScene("AfterSearchSceneTest"));
             if (wallScene.IsValid() && wallScene.isLoaded)
                 yield return SceneManager.UnloadSceneAsync(wallScene);
             yield return null;
-            _visitorState?.Dispose();
-            _visitorState = null;
-            _layoutGuard.End();
-            CollectionAssert.IsEmpty(_unexpectedErrors, "the wall scene logged errors");
+            _loaded = false;
+            _atLoad = null;
         }
 
         // The running wall's config (a copy to edit and push, like the Editor's live push does)
-        protected WallConfigData ConfigCopy()
-        {
-            var config = (WallConfigData)typeof(WallSession)
-                .GetField("_config", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
-                .GetValue(Session);
-            return JsonUtility.FromJson<WallConfigData>(JsonUtility.ToJson(config));
-        }
+        protected WallConfigData ConfigCopy() => JsonUtility.FromJson<WallConfigData>(JsonUtility.ToJson(Session.Config));
 
         // How many of a point's blocks wait for its card to be read (Show After Reading): on a test's fresh visitor state nothing was read, so
         // their slots are hidden -- a test that walks every slot of the scroll measures the others

@@ -16,6 +16,7 @@ namespace TileStories.Tests
     // Private fields are injected by reflection; the method body runs unmodified (Tier 1).
     // Camera at world origin; co-located members share a screen position -> one group, so
     // grouping is Screen.width-independent and centroid distance maps to FindBand rows.
+    [Category("Wall")]
     public class ClusterReconcileTests
     {
         private const string ClusterPrefab = FrameworkPaths.ClusterPrefab;

@@ -13,6 +13,7 @@ namespace TileStories.Editor.Tests
     // ElementRules and ElementMotionRule on The Painting's story (_3.3 R14.3, R14.8, R17.3, R17.4), and the seams they feed: the card's
     // own ReadingTimeRule / BlockSummaryRule / CompactRowRule / BlockStackBuilder read a composed block's rows with no code of their own.
     // Every expected number is counted here from The Painting's shipped texts (a word = a run of non-spaces), never typed in.
+    [Category("Card")]
     public class ElementRulesTests
     {
         private PaintingStory _s;

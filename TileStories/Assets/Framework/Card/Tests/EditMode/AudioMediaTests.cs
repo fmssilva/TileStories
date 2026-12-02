@@ -13,6 +13,7 @@ namespace TileStories.Editor.Tests
     // The audio side of the media seam (_3.1 step 9A) on the REAL LivingRoom fixture files: the media rule for audio and captions, the
     // clips and caption files load through the real ResourcesMediaSource (the .vtt importer really makes a TextAsset), a clip and its
     // captions with one base name are two assets, and every audio block the shipped wall authors names files that exist.
+    [Category("Card")]
     public class AudioMediaTests
     {
         private const string Root = "LivingRoom/CardMedia";

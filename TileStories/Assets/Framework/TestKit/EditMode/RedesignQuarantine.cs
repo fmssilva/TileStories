@@ -8,7 +8,7 @@ namespace TileStories.Editor.Tests
 {
     // The redesign quarantine (_6.0 section 9), in one place: the tests that guard a look or an element the plan redesigns -- the card's
     // looks before the global tokens G1-G43, the Cards container look Open replaced, the navigation elements kept only until their
-    // rebuild. Each carries [Ignore("redesign: <what it measures>; <the block that revisits it>")] and is never fixed: the block that
+    // rebuild. Each carries [Ignore("redesign: <what it measures>; <what revisits it>, <its block id>")] and is never fixed: the block that
     // redesigns its subject rewrites or deletes it. Tests of stable contracts (data, rules, flows, the Editor's save and undo, tracking)
     // never enter. The list below and the attributes in the source must agree, and Count is the number of quarantined test methods.
     public static class RedesignQuarantine
@@ -96,6 +96,36 @@ namespace TileStories.Editor.Tests
                 .Where(a => a.GetName().Name == "TileStories.Tests.Runtime" || a.GetName().Name == "TileStories.Editor.Tests")
                 .SelectMany(a => a.GetTypes());
 
+        // Every [Ignore] reason of every test assembly (redesign or not), by Class or Class.Method
+        public static Dictionary<string, string> AllIgnoreReasons()
+        {
+            var found = new Dictionary<string, string>(StringComparer.Ordinal);
+            var types = AppDomain.CurrentDomain.GetAssemblies()
+                .Where(a => a.GetName().Name.StartsWith("TileStories.", StringComparison.Ordinal) && a.GetName().Name.Contains(".Tests"))
+                .SelectMany(a => a.GetTypes());
+            foreach (var type in types)
+            {
+                string classReason = IgnoreReason(type);
+                if (classReason != null) found[type.FullName] = classReason;
+                foreach (var method in type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly))
+                {
+                    string reason = IgnoreReason(method);
+                    if (reason != null) found[type.FullName + "." + method.Name] = reason;
+                }
+            }
+            return found;
+        }
+
+        // A reason ends with the id of the block that revisits it: "..., M2b", "..., M12a", "... T1b", "... PUB"
+        public static bool EndsWithABlock(string reason) =>
+            reason != null && System.Text.RegularExpressions.Regex.IsMatch(reason, @"(^|[\s,;])([A-Z]{1,3}\d+[a-z]?\d*|PUB|PR)$");
+
+        private static string IgnoreReason(MemberInfo member)
+        {
+            var ignore = member.GetCustomAttributesData().FirstOrDefault(d => d.AttributeType == typeof(IgnoreAttribute));
+            return ignore == null || ignore.ConstructorArguments.Count == 0 ? null : ignore.ConstructorArguments[0].Value as string;
+        }
+
         private static bool IsTest(MethodInfo m) =>
             m.GetCustomAttributes(true).Any(a => a is TestAttribute || a.GetType().Name == "UnityTestAttribute" || a is TestCaseAttribute
                 || a is TestCaseSourceAttribute);
@@ -110,6 +140,7 @@ namespace TileStories.Editor.Tests
         }
     }
 
+    [Category("TestKit")]
     public class RedesignQuarantineTests
     {
         // The list and the attributes agree, line for line
@@ -123,6 +154,28 @@ namespace TileStories.Editor.Tests
             var stale = RedesignQuarantine.Entries.Where(e => !declared.ContainsKey(e)).ToList();
             Assert.IsEmpty(stale, "listed but carrying no [Ignore(\"redesign: ...\")]: delete them from the list:\n  " + string.Join("\n  ", stale));
             Assert.AreEqual(RedesignQuarantine.Entries.Count, RedesignQuarantine.Entries.Distinct().Count(), "each entry once");
+        }
+
+        // Every [Ignore] of every test assembly ends with its block's id: a quarantine no block owns is never closed
+        [Test]
+        public void EveryIgnore_EndsWithTheIdOfTheBlockThatRevisitsIt()
+        {
+            var reasons = RedesignQuarantine.AllIgnoreReasons();
+            Assert.GreaterOrEqual(reasons.Count, RedesignQuarantine.Declared().Count, "precondition: the scan finds every quarantined test");
+            var nameless = reasons.Where(p => !RedesignQuarantine.EndsWithABlock(p.Value)).Select(p => p.Key + ": " + p.Value).OrderBy(l => l).ToList();
+            Assert.IsEmpty(nameless, "an [Ignore] that names no block (end its reason with \", M2b\" or the block that revisits it):\n  " + string.Join("\n  ", nameless));
+        }
+
+        // The block rule on planted reasons: an id at the end passes, a block named only in words or an id mid-sentence does not
+        [Test]
+        public void TheBlockRule_TakesAnIdAtTheEnd_AndNothingElse()
+        {
+            Assert.IsTrue(RedesignQuarantine.EndsWithABlock("redesign: the bar; the card onto the global tokens G1-G43, M2b"));
+            Assert.IsTrue(RedesignQuarantine.EndsWithABlock("redesign: the pager; the rebuild after the pilot, M12a"));
+            Assert.IsTrue(RedesignQuarantine.EndsWithABlock("a flake; owner: the next card block, M2b"));
+            Assert.IsFalse(RedesignQuarantine.EndsWithABlock("a flake; owner: the next card block"));
+            Assert.IsFalse(RedesignQuarantine.EndsWithABlock("redesign: the bar; M2 - the card onto the global tokens G1-G43"));
+            Assert.IsFalse(RedesignQuarantine.EndsWithABlock(null));
         }
 
         // Every reason says what the test measures and which block revisits it ("redesign: <what>; <block>")

@@ -13,6 +13,7 @@ namespace TileStories.Editor.Tests
     // The POI Editor's undo per document (`_6.3_M1_Data_Kit/undo_and_io.md` section 2), on the real LivingRoom: an edit on one place is
     // one place entry (a small fraction of the wall), an inserted place undoes in one step with place_order and its file, a gesture is
     // one step, the cap drops the oldest steps, and the window's scope never compares on Layout or Repaint.
+    [Category("PoiEditor")]
     public class DocumentHistoryTests
     {
         private const BindingFlags Instance = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;

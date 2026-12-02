@@ -12,6 +12,7 @@ namespace TileStories.Tests
     // The LivingRoom's data (TestWall.Load, as Play reads Apps/LivingRoom/Data) loads, deserialises, and every POI's
     // hierarchy_level_key resolves against the baked level table -- i.e. the
     // editor -> StreamingAssets -> runtime contract holds.
+    [Category("Wall")]
     [Category("Core")]
     public class LivingRoomConfigIntegrationTests
     {

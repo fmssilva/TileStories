@@ -25,7 +25,7 @@ How a new `Framework/<D>` domain is added. Paths under `TileStories/Assets/Frame
 21. **Live push:** one `ILivePlayModeApplier` class in the Editor assembly (top-level, parameterless constructor, a free `Order`): discovered, no list to edit. → `PoiEditor/Editor/LivePlayModeConfig/LivePlayModeDesignApplier.cs`
 22. **Validation + migration:** `IWallDocumentRules` for the family (found by id); version bump + fixture pair on a schema change. → `WallTime/Editor/WallTimeDocumentRules.cs`
 23. **Dev:** gallery in `Dev/`; a runtime dev hook filled in `DevTools/DevHooks.cs`; dev-only switches registered in `AppShell/Editor/Build/DevFeatureBuildGuard.cs`. → `Wall/Dev/MarkerGallery/`
-24. **Tests:** `Tests/EditMode` (rules), `Tests/PlayMode` (gallery + one scene flow), fixtures from `TestKit`; the block joins `EditorPartRegistry.BuiltBlocks`. → `Find/Tests/PlayMode/SearchSceneTests.cs`
+24. **Tests:** `Tests/EditMode` (rules), `Tests/PlayMode` (gallery + one scene flow), fixtures from `TestKit`, each class with `[Category("<D>")]` (`DomainCategoryGuardTests`); the block joins `EditorPartRegistry.BuiltBlocks`. → `Find/Tests/PlayMode/SearchSceneTests.cs`
 25. **Finish:** a header comment on every file; `ctx.py --check`; full EditMode (every guard) green.
 
 ## Hand edits left, each guarded

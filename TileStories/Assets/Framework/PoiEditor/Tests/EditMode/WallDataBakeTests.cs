@@ -16,6 +16,7 @@ namespace TileStories.Editor.Tests
     // The bake (`_6.3_M1_Data_Kit/runtime_bake.md` section 5) of the real LivingRoom into a temp folder: the baked copy is the authored
     // wall (switches at their defaults, author-only fields reset), two bakes are the same bytes, no switch or author-only key ships, an
     // old file version and a dangling place_order refuse the bake (the build step throws), and the device's loader reads the header.
+    [Category("PoiEditor")]
     public class WallDataBakeTests
     {
         private string _dir;
@@ -184,6 +185,7 @@ namespace TileStories.Editor.Tests
     }
 
     // The [AuthorOnly] fields (`runtime_bake.md` section 4), pinned: adding one is a reviewed change with its reason in the attribute
+    [Category("PoiEditor")]
     public class AuthorOnlyFieldsTests
     {
         private static readonly string[] Expected =

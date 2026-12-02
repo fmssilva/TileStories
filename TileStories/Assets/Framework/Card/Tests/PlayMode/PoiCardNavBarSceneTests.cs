@@ -23,6 +23,7 @@ namespace TileStories.Tests
     //     a real tap on it shows the point on the wall (the option's owner; its matrix is NavBarRuleTests')
     // Renders in TestEvidence/Premium/P2/. Core: the default bar, and a real tap that jumps and real drags the bar follows -- the option
     // matrix and the renders are this component's own BLOCK selection, never CORE's.
+    [Category("Card")]
     public class PoiCardNavBarSceneTests : SearchSceneFixture
     {
         private const string Domain = "Premium/P2";
@@ -50,7 +51,7 @@ namespace TileStories.Tests
             look?.Invoke(copy.card_settings.navigation.bar);
             card?.Invoke(copy.card_settings);
             CardHost.Of(Session).ApplyCardSettings(copy);
-            yield return CardTestInput.Settle(0.3f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.3f);
         }
 
         // The Ribeira Palace's card at Full, scrolled to the top (the hero), the bar as `look` sets it on the framework's default
@@ -60,11 +61,11 @@ namespace TileStories.Tests
             yield return Push(look, card);
             // - a card already open on the point is rebound by the push (selecting it again would close it)
             if (!Sheet.IsOpen || Card.ShownPoiId != Painting) SelectionEventBus.Select(Painting);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Sheet);
             Scroll.scrollOffset = Vector2.zero;
             Assert.IsTrue(Sheet.IsOpen, "precondition: the Ribeira Palace's card is open");
             Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle(0.6f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.6f);
             // - the hero's pan and zoom stand at time 0, so a render of the card holds still
             Stack.HeaderView.Clock = () => 0f;
             Stack.HeaderView.Animate();
@@ -78,17 +79,17 @@ namespace TileStories.Tests
         {
             Scroll.scrollOffset = new Vector2(0f, y);
             yield return null;
-            yield return CardTestInput.Settle(0.4f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.4f);
             yield return UntilSettled();
         }
 
         // Past the hero: the bar no longer lies on its picture
         private IEnumerator PastTheHero() => ScrollTo(Stack.HeaderView.HeroBottom() + 240f);
 
-        // The indicators at rest (the slide over)
+        // The indicators at rest (the slide over): the card held still (its own frame, the bar's slide among it), then the slide proven over
         private IEnumerator UntilSettled()
         {
-            for (int i = 0; i < 120 && Bar.Sliding; i++) yield return null;
+            yield return CardTestInput.UntilSettled(Sheet, 2f);
             Assert.IsFalse(Bar.Sliding, "precondition: the indicator came to rest");
         }
 
@@ -206,7 +207,7 @@ namespace TileStories.Tests
                 furthest = Mathf.Max(furthest, Bar.Centre);
                 yield return null;
             }
-            yield return CardTestInput.Settle(1f);
+            yield return CardTestInput.UntilSettled(Sheet, 1f);
             yield return UntilSettled();
             Assert.AreEqual(last, Bar.ChosenIndex, "the tapped group is the chosen one");
             Assert.Greater(furthest, target + 1f, "the bump passed its target on the way (v5's overshoot)");
@@ -227,7 +228,7 @@ namespace TileStories.Tests
                 yield return CardTestInput.TouchDrag(Scroll.panel, new Vector2(reach.center.x, reach.yMin + 40f), new Vector2(0f, reach.height * 0.6f));
                 yield return CardTestInput.UntilStill(Sheet);
             }
-            yield return CardTestInput.Settle(1f);
+            yield return CardTestInput.UntilSettled(Sheet, 1f);
             yield return UntilSettled();
             Assert.Less(Bar.ChosenIndex, last, "after real drags up the card, an earlier group is the one being read");
             Assert.AreEqual(Bar.Items[Bar.ChosenIndex].Button.worldBound.center.x, Bar.Disc.worldBound.center.x, 1f, "the disc followed it");
@@ -266,7 +267,7 @@ namespace TileStories.Tests
                 yield return CardTestInput.UntilStill(Sheet);
                 Assert.Greater(Scroll.scrollOffset.y, before + 20f, name + ": a real stroke from there scrolled the stack (" + before + " -> " + Scroll.scrollOffset.y + ")");
                 yield return PastTheHero();
-                yield return CardTestInput.Settle(0.6f);
+                yield return CardTestInput.UntilSettled(Sheet, 0.6f);
             }
 
             // - the band: a group's button under the finger
@@ -281,7 +282,7 @@ namespace TileStories.Tests
             Assert.IsTrue(onDisc == Bar.Disc || Bar.Disc.Contains(onDisc), "the disc above the band takes the finger, not " + onDisc?.name);
             string first = Bar.Entries[chosen].FirstTarget;
             yield return CardTestInput.Tap(panel, discTop);
-            yield return CardTestInput.Settle(1f);
+            yield return CardTestInput.UntilSettled(Sheet, 1f);
             yield return UntilSettled();
             Assert.AreEqual(Stack.LandingTop(Stack.SlotOfBlock(first)), Scroll.scrollOffset.y, 2f, "a real tap on the disc jumps to the chosen group's first block");
         }
@@ -345,14 +346,14 @@ namespace TileStories.Tests
         // down a shoulder that rises visibly beside the disc (1.5 pt inside: the bar's fill; outside: the hero), and well beside the bell the
         // edge is flat. Read on the solid default bar over the hero (the wall's own bar: the shipped LivingRoom one is this default). Renders
         // zoomed on the bell in TestEvidence/Premium/P3c/
-        [Ignore("redesign: the Raised bump's bell shape on the render; M2 - the card onto the global tokens G1-G43")]
+        [Ignore("redesign: the Raised bump's bell shape on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator TheRaisedBump_IsOneBellWhosePeakIsTheDiscsTop_OnTheRender([Values("bottom", "top")] string position,
             [Values("light", "dark")] string mode)
         {
             yield return Open(b => b.position = position);
             ThemeController.SetMode(mode);
-            yield return CardTestInput.Settle(0.2f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.2f);
             Assert.AreEqual(mode, ThemeController.CurrentMode, "precondition: the card shows " + mode);
             Assert.IsTrue(Bar.OverHero, "precondition: the bar lies on the hero's picture");
             Assert.AreEqual(DisplayStyle.Flex, Bar.Disc.resolvedStyle.display, "precondition: the raised disc");
@@ -452,7 +453,7 @@ namespace TileStories.Tests
             "selected_color=group", "bold=on", "bold=off", "show=always", "show=after_hero", "hide=off", "hide=on",
         };
 
-        [Ignore("redesign: the bar's option values rendered; M2 - the card onto the global tokens G1-G43")]
+        [Ignore("redesign: the bar's option values rendered; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator EveryOptionValue_ChangesWhatTheVisitorSees([ValueSource(nameof(OptionValues))] string option)
         {
@@ -607,7 +608,7 @@ namespace TileStories.Tests
                         yield return CardTestInput.TouchDrag(Scroll.panel, new Vector2(reach.center.x, reach.yMax - 40f), new Vector2(0f, -reach.height * 0.3f));
                         if (value == "on" && !BottomShown) break;
                     }
-                    yield return CardTestInput.Settle(0.6f);
+                    yield return CardTestInput.UntilSettled(Sheet, 0.6f);
                     Assert.AreEqual(value == "off", BottomShown, value == "on" ? "reading down: it slides away" : "off: it stays while reading down");
                     break;
             }
@@ -662,7 +663,7 @@ namespace TileStories.Tests
             yield return Save("raised_top_light_AfterTheHero");
         }
 
-        [Ignore("redesign: the bar labels' contrast on every fill on the render; M2 - the card onto the global tokens G1-G43")]
+        [Ignore("redesign: the bar labels' contrast on every fill on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator TheLabels_ReadAt7To1_OnTheRealRender_OnEveryFill_OverTheHeroAndAfterIt(
             [Values(CardOptions.NavBarBottom, CardOptions.NavBarTop)] string position, [Values("light", "dark")] string mode)
@@ -683,7 +684,7 @@ namespace TileStories.Tests
                 });
                 // - the push re-applies the wall's Default Mode: the mode measured is set after it, and proven
                 ThemeController.SetMode(mode);
-                yield return CardTestInput.Settle(0.2f);
+                yield return CardTestInput.UntilSettled(Sheet, 0.2f);
                 Assert.AreEqual(mode, ThemeController.CurrentMode, "precondition: the card shows " + mode);
                 foreach (bool overHero in new[] { true, false })
                 {
@@ -732,7 +733,7 @@ namespace TileStories.Tests
         // depth; over the disc's centre the painted edge is at the depth's extreme -- the bell's peak (+1), the flat edge (0), the cradle's
         // trough (-1: the gap under the disc) -- with the bar's fill 3 pt inside it and no bar 3 pt outside (the disc hidden in both renders,
         // so the bar's own shape is read). Renders in TestEvidence/Premium/P3c/depth/
-        [Ignore("redesign: Raised Depth's edge shapes on the render; M2 - the card onto the global tokens G1-G43")]
+        [Ignore("redesign: Raised Depth's edge shapes on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator RaisedDepth_OnTheRender_ABellAFlatEdgeOrACradle_TheDiscNeverMoves([Values("bottom", "top")] string position)
         {
@@ -791,7 +792,7 @@ namespace TileStories.Tests
         // -text tone, >= 4.5:1 against what it is drawn over on every fill after the hero (and Solid over it); each group chosen in turn (a
         // tap on it), its disc wears the group's colour and the disc's icon reads >= 4.5:1 on it; Accent / Neutral -- every idle icon in the
         // accent's text tone / the idle ink, >= 4.5:1. The labels' 7:1 is TheLabels_ReadAt7To1_... Renders in TestEvidence/Premium/P3c/icons/
-        [Ignore("redesign: Icon Colour's contrast on every fill on the render; M2 - the card onto the global tokens G1-G43")]
+        [Ignore("redesign: Icon Colour's contrast on every fill on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator IconColour_EveryGroupsIconReadsOnEveryFill_AndEachChosenDiscWearsItsGroup_LightAndDark([Values("light", "dark")] string mode)
         {
@@ -813,7 +814,7 @@ namespace TileStories.Tests
             {
                 yield return Open(b => { b.fill = fill; b.icon_color = icons; b.labels = CardOptions.NavBarLabelsIconAndText; });
                 ThemeController.SetMode(mode);
-                yield return CardTestInput.Settle(0.2f);
+                yield return CardTestInput.UntilSettled(Sheet, 0.2f);
                 Assert.AreEqual(mode, ThemeController.CurrentMode, "precondition: the card shows " + mode);
                 if (!overHero) yield return PastTheHero();
                 Assert.AreEqual(overHero, Bar.OverHero, "precondition: the bar is " + (overHero ? "" : "not ") + "over the hero");
@@ -847,12 +848,12 @@ namespace TileStories.Tests
             // - each group chosen in turn (Solid, the defaults): its disc in its group's colour, the disc's icon readable on it
             yield return Open(b => b.labels = CardOptions.NavBarLabelsIconAndText);
             ThemeController.SetMode(mode);
-            yield return CardTestInput.Settle(0.2f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.2f);
             yield return PastTheHero();
             for (int g = 0; g < Bar.Entries.Count; g++)
             {
                 Assert.IsTrue(Bar.Tap(g), "precondition: group " + g + " takes a tap");
-                yield return CardTestInput.Settle(0.6f);
+                yield return CardTestInput.UntilSettled(Sheet, 0.6f);
                 yield return UntilSettled();
                 if (Bar.ChosenIndex != g) continue; // - a short last group whose landing marks the one before: read the groups it marks
                 string colour = Bar.Entries[g].Item.ColorToken;
@@ -904,7 +905,7 @@ namespace TileStories.Tests
             Assert.AreEqual(first, Bar.Entries[0].FirstTarget, "the merged group lands on the first block of either family");
 
             yield return Push(b => b.enabled = false);
-            yield return CardTestInput.Settle(0.4f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.4f);
             Assert.IsNull(Bar.Root.parent, "off: the bar is out of the card");
             Assert.IsFalse(Sheet.Root.ClassListContains(NavSlots.SheetBarBottomClass), "...and the stack's end no longer keeps clear of it");
         }
@@ -941,7 +942,7 @@ namespace TileStories.Tests
             var button = ((ActionsBlockView)Stack.HeroActionViews[0]).Actions.Single().Button;
             Assert.Less(button.worldBound.yMax, Band.yMin, "precondition: the hero's action stands clear of the bar");
             yield return CardTestInput.Tap(button.panel, button.worldBound.center);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Sheet);
             Assert.AreEqual(SheetStopRule.Stop.Peek, Sheet.Stop, "the card lowers to its title");
             Assert.AreEqual(Painting, SelectionEventBus.CurrentPoiId, "the point stays selected: its marker stays highlighted on the wall");
         }

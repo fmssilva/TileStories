@@ -21,6 +21,7 @@ namespace TileStories.LivingRoom.Tests
     // built-in kind does (CardGalleryChecks.AssertBlockEntry: fit, contrast, tap targets, heading, gap) and a render, then through the
     // promises of THIS kind: both shapes at one scale on one ground line, as large as the stage allows, and the point drawn alone when
     // the app's service is absent. The app's stylesheet is added to the gallery's frame here: the framework's gallery names no app.
+    [Category("LivingRoom")]
     public class SizeComparisonGalleryTests
     {
         private const string GalleryScene = FrameworkPaths.CardGalleryScene;

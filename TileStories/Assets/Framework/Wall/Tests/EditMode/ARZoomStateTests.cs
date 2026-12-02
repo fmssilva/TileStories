@@ -8,6 +8,7 @@ namespace TileStories.Tests
     // lifetime, so it can be asserted in EditMode without a scene -- mirrors the
     // contract of StatusRampTests (spec section 9). All asserts are deterministic;
     // no NaN, no platform-dependent Mathf behaviour beyond Clamp.
+    [Category("Wall")]
     public class ARZoomStateTests
     {
         private const float Min = 1f;

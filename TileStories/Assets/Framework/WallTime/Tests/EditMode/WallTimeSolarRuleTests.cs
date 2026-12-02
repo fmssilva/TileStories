@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
 {
     // The sun at the wall's site (SolarRule). Ports tests/test14n.js [sun] and the pure kernel of the browser check
     // tests/test15a.js [lit] (today's sunset and the museum's hours).
+    [Category("WallTime")]
     public class WallTimeSolarRuleTests
     {
         private const double Lat = LabWallTimeFixture.SiteLatitude;

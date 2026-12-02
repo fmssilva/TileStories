@@ -15,6 +15,7 @@ namespace TileStories.Editor.Tests
     // ONE card shows -- on the SHIPPED Ribeira Palace through the real BlockStackBuilder and CardNavModel -- the group a block belongs to, the
     // words, v5's defaults (an unknown value reads as its default), a pre-v5 config read unchanged, the disc and the over-the-hero rule;
     // the Locate Button and Sticky Action rows (their defaults, a config from before them, Sticky Action's matrix).
+    [Category("Card")]
     public class NavBarRuleTests
     {
         private const string Painting = TileStories.Tests.ReferenceCard.Golden;

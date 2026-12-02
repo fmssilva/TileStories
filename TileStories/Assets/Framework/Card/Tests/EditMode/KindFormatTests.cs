@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
     // because formats are universal while families are a wall's vocabulary. What this fixture pins: every kind the framework
     // AND the app register declares a valid one, the kinds the guide names carry the format it names, and the static Validate
     // (a shape check, it needs no registry) refuses a missing or unknown format so a typo can never reach the navigation.
+    [Category("Card")]
     public class KindFormatTests
     {
         private sealed class PlainView : IBlockView

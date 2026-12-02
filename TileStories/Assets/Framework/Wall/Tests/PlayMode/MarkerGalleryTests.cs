@@ -39,6 +39,7 @@ namespace TileStories.Tests
     // visual harness, asserted instead of eyeballed. Runnable via Unity MCP's
     // run_tests tool with zero screenshots. Grows automatically as Phase 2 adds
     // entries -- no changes needed to this file between phases.
+    [Category("Wall")]
     public class MarkerGalleryTests
     {
         private static (GameObject go, MarkerView view) Spawn(GameObject prefab, MarkerGalleryEntry entry)

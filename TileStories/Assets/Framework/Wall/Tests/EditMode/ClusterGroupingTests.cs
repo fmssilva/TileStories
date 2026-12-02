@@ -11,6 +11,7 @@ namespace TileStories.Tests
     // No scene, no MonoBehaviour, no Camera -- screen-space positions and
     // effective distances are passed in by the caller, so the static math
     // is fully deterministic and EditMode-runnable with new().
+    [Category("Wall")]
     public class ClusterGroupingTests
     {
         private List<LodBandEntry> _defaultBands;

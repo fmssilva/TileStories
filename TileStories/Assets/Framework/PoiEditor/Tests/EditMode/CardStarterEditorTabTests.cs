@@ -18,6 +18,7 @@ namespace TileStories.Editor.Tests
     // back; Start from scratch writes nothing there; on a point with blocks (Lamp - Military, 6) the ONE question names the point by its
     // list title and how many blocks go -- Cancel changes nothing, Confirm replaces them, and one Ctrl+Z gives every block back, walked
     // field by field. Answers are scripted through EditorDecision.Responder: a test never meets a modal (40-testing 4.2.2).
+    [Category("PoiEditor")]
     public class CardStarterEditorTabTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

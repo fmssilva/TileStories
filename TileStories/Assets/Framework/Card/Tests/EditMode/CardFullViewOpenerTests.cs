@@ -18,6 +18,7 @@ namespace TileStories.Editor.Tests
     //   - a same-point rebind that DELETED the open block (a live edit) reopens nothing, and the card stays where it was
     //   - a same-point rebind closes a gallery's lightbox for good: only a block's full view or a bento section is reopened
     //   - a closed card opens nothing, by either door; a section outside the card's map opens no page and says so
+    [Category("Card")]
     public class CardFullViewOpenerTests
     {
         private const string FrameworkStringsPath = FrameworkPaths.CardStrings;

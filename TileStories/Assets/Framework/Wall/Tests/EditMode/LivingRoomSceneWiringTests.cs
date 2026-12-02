@@ -17,6 +17,7 @@ namespace TileStories.Tests
     // contract the app shipped with no LODController at all (LOD, clusters and displacement never
     // ran) and an ARZoomController with no WallSession (zoom silently disabled) while every test
     // stayed green. Reads the SAVED scene file: opened additively when it is not already open.
+    [Category("Wall")]
     public class LivingRoomSceneWiringTests
     {
         private const string ScenePath = TestPaths.WallScene;

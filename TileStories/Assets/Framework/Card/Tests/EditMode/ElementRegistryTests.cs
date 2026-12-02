@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // categories; every element registers, and a NEW row of each is born filled with its defaults with only its required words left to
     // mark; the registry refuses each broken definition (one test case per rule, from a valid definition with one thing broken); an app
     // registers its own element like a framework one; and BlockRegistry knows what an Elements field may be -- the shipped kinds unchanged.
+    [Category("Card")]
     public class ElementRegistryTests
     {
         // The v1 list of R14.2, typed once from the guide: Text, then Media, then Structure

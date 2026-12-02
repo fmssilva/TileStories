@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
     // The item-list row's edits: pick, move, remove and add, warned past the cap.
     // The item-list row's edits (ItemListEdits, what the Editor's ItemListField buttons call) on the Lab's actions: pick, move, remove,
     // add (the first unused action; past the cap it still adds and the list warns, never locks)
+    [Category("PoiEditor")]
     public class ItemListFieldTests
     {
         private static readonly ItemListSpec Buttons = new ItemListSpec("On tap > Buttons", ActionScope.Place, 5, "button");

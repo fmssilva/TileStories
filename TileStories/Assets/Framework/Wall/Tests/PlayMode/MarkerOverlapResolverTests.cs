@@ -14,6 +14,7 @@ namespace TileStories.Tests
     // the camera-facing rotation contract. The grouping/displacement math now lives in
     // DisplacementComputeTests (EditMode) and DisplacementLabelTests (PlayMode); this
     // file keeps only the billboard test it always owned.
+    [Category("Wall")]
     public class MarkerOverlapResolverTests
     {
         // Helper: creates a minimal MarkerView-backed marker for testing.

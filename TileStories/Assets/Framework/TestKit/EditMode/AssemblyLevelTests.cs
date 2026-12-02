@@ -15,6 +15,7 @@ namespace TileStories.Editor.Tests
     // Editor/ -> TileStories.Editor, Tests/EditMode -> the Editor tests, Tests/PlayMode -> the PlayMode tests, Dev/ -> TileStories.DevTools).
     // A reference that breaks a level is either fixed or in the allow-list below with why; a line the files no longer need fails, so the list
     // can only shrink. A domain born later adds its line to the table in its first block (WallTime, Geo, Guide ... are listed already).
+    [Category("TestKit")]
     public class AssemblyLevelTests
     {
         // The levels (_6.0 section 2; verdict_structure section 6). Two assemblies may share a level only when neither references the other.

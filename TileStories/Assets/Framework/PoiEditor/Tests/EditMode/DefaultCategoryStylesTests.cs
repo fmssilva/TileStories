@@ -12,6 +12,7 @@ using TileStories.Data;
 
 namespace TileStories.Editor.Tests
 {
+    [Category("PoiEditor")]
     public class DefaultCategoryStylesTests
     {
         [Test]

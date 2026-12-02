@@ -17,6 +17,7 @@ namespace TileStories.Editor.Tests
     // real window, the Suggest Values contract, the section's show-this-row rules against the
     // runtime's own rules, and the help / guide text contract (_5.1_Editor_Tab.md, "Domain Manual
     // Tests"). No mocks: the window is the production POIEditorToolWindow hosted in a real OnGUI.
+    [Category("PoiEditor")]
     public class LodZoomEditorTabTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

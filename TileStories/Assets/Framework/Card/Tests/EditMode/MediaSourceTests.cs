@@ -15,6 +15,7 @@ namespace TileStories.Editor.Tests
     // is null + one warning (never an exception), ScopedMediaSource gives back exactly what it loaded, and
     // BlockStackView loads lazily on Bind and releases on unbind. No built-in kind shows media before Tier 2, so the
     // stack test registers one kind through the public BlockRegistry API -- the extension point an app uses.
+    [Category("Card")]
     public class MediaSourceTests
     {
         private const string Root = "LivingRoom/CardMedia";

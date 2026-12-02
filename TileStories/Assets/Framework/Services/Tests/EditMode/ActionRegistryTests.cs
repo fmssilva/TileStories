@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
 {
     // The one action registry (screen/router.js actionDef / doAction; _6.0 §1 guard ActionRegistryTests: every action registered with
     // an icon and its words): register, find, resolve an unknown key with its reason, offers, label, run, the Editor's choices
+    [Category("Services")]
     public class ActionRegistryTests
     {
         [Test]

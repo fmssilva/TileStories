@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // The Lab -> Unity parity test (M2 step 0 #1, the port of test10g): the shipped ThemeAsset, read as a table, resolves every look
     // exactly as the Lab does (LabThemeExpected, written by the Lab itself), and writes the Lab's sheet. Lab-only tokens (a shadow's
     // geometry, the layers) are not the asset's.
+    [Category("Services")]
     public class ThemeParityTests
     {
         private const string AssetPath = "Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset";

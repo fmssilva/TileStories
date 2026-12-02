@@ -13,6 +13,7 @@ namespace TileStories.Tests
     // over the card's ONE real AudioSource, playing the real 200 s narration through Unity's audio engine. It needs the machine's audio
     // to work, so it asserts only what the engine reports right after a tap (playing, which clip, where, at what pitch) and never waits
     // for the clip to run: every other audio behaviour is proven in PoiCardAudioSceneTests over a silent device.
+    [Category("Card")]
     public class PoiCardRealAudioTests : SearchSceneFixture
     {
         private PoiCardSheetView Sheet => Card.Sheet;

@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // The pure rules of the audio guide (_3.1 step 9A): captions (VttRule), the speed list, how a time is written and placed, what
     // starting an audio does while another plays, the fade, the interruptions of the work plan's Stage 2 item 3, the Android output
     // watcher and the mini-player's visibility. Every case is a plain `new`-free static call: no scene, no clip, no clock.
+    [Category("Services")]
     public class AudioRulesTests
     {
         // ---------------- VttRule ----------------

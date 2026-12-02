@@ -17,6 +17,7 @@ namespace TileStories.Tests
     // the Lamp's card is opened in Portuguese and every letter outside ASCII that any of its visible texts uses is asked of the
     // font that draws that text -- a letter the font lacks would show as an empty box -- and the blocks a reader meets first
     // (a rich text, the feedback, the poll) are captured to be read item by item.
+    [Category("Card")]
     public class PoiCardPortugueseTests : SearchSceneFixture
     {
         private PoiCardSheetView Sheet => Card.Sheet;
@@ -25,9 +26,9 @@ namespace TileStories.Tests
         {
             CardHost.Of(Session).CardSettings.languages = new List<string> { "pt", "en" };
             SelectionEventBus.Select(poiId);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
         }
 
         [UnityTest]

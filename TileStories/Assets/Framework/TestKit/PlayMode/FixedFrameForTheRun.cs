@@ -30,5 +30,6 @@ public class FixedFrameForTheRun
         _frame = null;
         _visitorState?.Dispose();
         _visitorState = null;
+        CardTestInput.LogTheRunsWaits();
     }
 }

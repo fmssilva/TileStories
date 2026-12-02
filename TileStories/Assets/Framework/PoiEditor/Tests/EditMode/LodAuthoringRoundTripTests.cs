@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // WallConfigLoader deserialize path) plus structural presence of the new
     // foldout wiring.
 
+    [Category("PoiEditor")]
     public class LodEditorRoundTripTests
     {
         [Test]

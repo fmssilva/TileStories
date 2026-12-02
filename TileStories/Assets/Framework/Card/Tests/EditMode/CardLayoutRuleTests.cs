@@ -13,6 +13,7 @@ namespace TileStories.Editor.Tests
     // registry: which layout a card is really drawn in (tabs needs sections to switch between), which blocks the accordion draws as rows,
     // what a jump does first per layout, what the spy names, the Text Tabs fallback, Open One At A Time (AccordionRule, shared with the
     // contents list), where the stack rests after a row closes, the contents block's Rows rule, and the spy at the end of a tabs card.
+    [Category("Card")]
     public class CardLayoutRuleTests
     {
         protected const string Lamp = "lamp";
@@ -208,7 +209,7 @@ namespace TileStories.Editor.Tests
 
         // The contents block's Rows: Sections First by default and for the block the card inserts (always), Every Block when a POI's block
         // or the wall's Block Library says so
-        [Ignore("redesign: the Contents rows' rule (nav_contents); the kept navigation elements' rebuild (after the pilot)")]
+        [Ignore("redesign: the Contents rows' rule (nav_contents); the kept navigation elements' rebuild after the pilot, M12a")]
         [Test]
         public void TheContentsRows_SectionsFirstByDefault_AlwaysForTheCardsOwnBlock_AndEveryBlockWhereAsked()
         {
@@ -253,7 +254,7 @@ namespace TileStories.Editor.Tests
         // The opener in each layout (_3.3 R16, the P4.4c1 review): tabs -- the strip names the section, the opener says no words; pages -- the
         // opener IS the page's title, so the Family Pager says only its place; scroll, accordion and bento as P4.4c1 left them. Every layout
         // the Editor offers is answered (an unknown one reads as scroll through Layout / Effective first)
-        [Ignore("redesign: the Cards openers' words and the Family Pager's name per layout; the kept navigation elements' rebuild (after the pilot)")]
+        [Ignore("redesign: the Cards openers' words and the Family Pager's name per layout; the kept navigation elements' rebuild after the pilot, M12a")]
         [Test]
         public void TheOpenersWordsAndThePagersName_PerLayout_TabsDropTheOpenersWords_PagesDropThePagersName()
         {

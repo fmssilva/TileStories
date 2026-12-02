@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
 {
     // The card's pure rules (_3.1 sections 3-4): BlockFieldReader (typed, language-aware reads), SheetStopRule
     // (stop heights, the half cap, where a released drag snaps) and CardTapRule (tap vs drag, tap-outside dismiss).
+    [Category("Card")]
     public class CardRulesTests
     {
         private static List<LocalizedEntry> Text(params (string lang, string value)[] entries)

@@ -16,6 +16,7 @@ namespace TileStories.Editor.Tests
     // Editor's DrawConfigMutationScope has already closed. Without their own scope they skipped undo,
     // the unsaved flag, the Scene rig refresh and the live Play Mode push. These tests build the REAL
     // popup through the window's factory and fire the exact callback the popup itself calls.
+    [Category("PoiEditor")]
     public class POIEditorPopupEditTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

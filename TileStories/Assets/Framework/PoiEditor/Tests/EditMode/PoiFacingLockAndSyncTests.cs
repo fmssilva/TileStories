@@ -18,6 +18,7 @@ namespace TileStories.Tests
     // trip. Uses a real window instance, a real rig GameObject and the real LivingRoom
     // config -- no mocks. Nothing here calls TogglePoiVerification (its unlock path opens
     // a modal dialog); tests set position_verified directly instead.
+    [Category("PoiEditor")]
     public class PoiFacingLockAndSyncTests
     {
         private POIEditorToolWindow _window;

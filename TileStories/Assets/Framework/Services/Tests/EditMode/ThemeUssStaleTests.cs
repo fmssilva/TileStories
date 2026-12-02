@@ -13,6 +13,7 @@ namespace TileStories.Tests
     // The theme stylesheet is GENERATED from the theme asset and committed (_3.3 R12.1): a stale one would ship colours the asset no
     // longer holds, and C# (ThemeResolver, reading the asset) would then disagree with what the screen draws. These tests hold the
     // committed file to what the generator makes of the committed asset NOW, and prove the check can fail.
+    [Category("Services")]
     public class ThemeUssStaleTests
     {
         private const string AssetPath = FrameworkPaths.ThemeDefaultAsset;

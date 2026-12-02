@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
     // Test renders never land inside Assets/ (_3.1 step 11-fix Part 0): every picture a test saves goes through
     // TileStories.Tests.TestEvidence to TileStories/TestEvidence/<domain>/, which Unity does not import and git ignores. These
     // tests keep a private copy of the old path from coming back and keep the ignore rules in place.
+    [Category("TestKit")]
     public class TestEvidenceRuleTests
     {
         [Test]

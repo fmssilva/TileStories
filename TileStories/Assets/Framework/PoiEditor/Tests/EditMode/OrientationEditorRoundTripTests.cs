@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // JsonUtility, and the runtime WallConfigLoader deserialize path), the
     // HierarchyLevelEntry.facing_mode_override field, a no-block-present defaults
     // test, and structural presence of the editor foldout wiring on the editor window.
+    [Category("PoiEditor")]
     public class OrientationEditorRoundTripTests
     {
         [Test]

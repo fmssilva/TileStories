@@ -6,6 +6,7 @@ namespace TileStories.Editor.Tests
 {
     // The year a picture shows (DepictsRule). Ports tests/test14f.js [depicts] (its first check; the label check is
     // WallTimeValidatorTests').
+    [Category("WallTime")]
     public class WallTimeDepictsRuleTests
     {
         private static Depicts Of(string id) => DepictsRule.Of(LabWallTimeFixture.MediaRecord(id), LabWallTimeFixture.NowYear).Value;

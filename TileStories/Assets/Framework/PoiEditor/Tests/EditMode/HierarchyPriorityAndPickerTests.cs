@@ -12,6 +12,7 @@ namespace TileStories.Tests
 {
     // A new POI's default level follows the developer's own priority numbers, the Priority
     // rules hold, and every row of the symbol picker is clickable anywhere.
+    [Category("PoiEditor")]
     public class HierarchyPriorityAndPickerTests
     {
         private static HierarchyLevelEntry L(string key, int priority) => new HierarchyLevelEntry { key = key, priority = priority };

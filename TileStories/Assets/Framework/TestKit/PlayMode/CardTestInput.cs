@@ -466,6 +466,108 @@ namespace TileStories.Tests
             Assert.AreEqual(next, sheet.Context?.Language, "the tap on " + next + " switched the card");
         }
 
+        // Wait until the card holds still, never longer than `cap` seconds (the fixed Settle time it replaced: never slower). Still = for four
+        // frames in a row nothing of the card moved: the sheet's box, the stack's offset, every block slot's box and opacity, the chrome
+        // slots, the bottom area, the Navigation Bar's slide, and no USS transition running on its panel (WatchTransitions). Clock-driven
+        // loops that never end (the hero's pan, the card light, the Locate Button's float, a section's drift) are not watched. At the cap it
+        // goes on exactly as the fixed wait did and is counted (CapHits): failing there is a later decision, once the counts are known
+        public static IEnumerator UntilSettled(PoiCardSheetView sheet, float cap = 0.45f)
+        {
+            WatchTransitions(sheet.Layer);
+            float end = Time.realtimeSinceStartup + cap;
+            string last = null;
+            int still = 0;
+            while (true)
+            {
+                yield return null;
+                string now = MotionOf(sheet);
+                still = now == last ? still + 1 : 0;
+                last = now;
+                if (still >= 3) yield break;
+                if (Time.realtimeSinceStartup >= end)
+                {
+                    CountCapHit((TestContext.CurrentContext?.Test?.FullName ?? "?") + " (cap " + cap.ToString("F2") + " s): " + now);
+                    yield break;
+                }
+            }
+        }
+
+        // What of the card can move, as one line (equal lines on consecutive frames = still)
+        private static string MotionOf(PoiCardSheetView sheet)
+        {
+            var text = new System.Text.StringBuilder();
+            void Box(VisualElement e)
+            {
+                if (e == null) return;
+                var b = e.worldBound;
+                text.Append(b.x.ToString("F1")).Append(',').Append(b.y.ToString("F1")).Append(',').Append(b.width.ToString("F1")).Append(',')
+                    .Append(b.height.ToString("F1")).Append(',').Append(e.resolvedStyle.opacity.ToString("F2")).Append(';');
+            }
+            Box(sheet.Root);
+            text.Append(sheet.Stack.Scroll.scrollOffset.y.ToString("F1")).Append('|');
+            foreach (var slot in sheet.Stack.Scroll.contentContainer.Children()) Box(slot);
+            Box(sheet.Slots.Top);
+            Box(sheet.Slots.Bottom);
+            Box(sheet.BottomArea);
+            text.Append(sheet.ChromeBand.resolvedStyle.opacity.ToString("F2")).Append('|');
+            text.Append(sheet.Locate.IsShown).Append('|');
+            if (sheet.Slots.Bar != null && sheet.Slots.Bar.Sliding) text.Append("bar sliding|");
+            int running = RunningTransitions(sheet.Layer.panel);
+            if (running > 0) text.Append(running).Append(" transitions|");
+            return text.ToString();
+        }
+
+        // The USS transitions running on each watched panel: added on TransitionRunEvent, dropped on its end or cancel, or when the element
+        // left the panel. Watched from the root, trickling down, so every element of the panel is heard
+        private static readonly System.Collections.Generic.Dictionary<IPanel, System.Collections.Generic.HashSet<(VisualElement, string)>> Running = new();
+
+        // Hear every USS transition of `onPanel`'s panel from now on (once per panel)
+        public static void WatchTransitions(VisualElement onPanel)
+        {
+            var panel = onPanel?.panel;
+            if (panel == null || Running.ContainsKey(panel)) return;
+            foreach (var gone in Running.Keys.Where(p => p.visualTree == null || p.visualTree.panel == null).ToList()) Running.Remove(gone);
+            var set = new System.Collections.Generic.HashSet<(VisualElement, string)>();
+            Running[panel] = set;
+            panel.visualTree.RegisterCallback<TransitionRunEvent>(e =>
+            {
+                foreach (var name in e.stylePropertyNames) set.Add(((VisualElement)e.target, name.ToString()));
+            }, TrickleDown.TrickleDown);
+            EventCallback<TransitionEndEvent> ended = e =>
+            {
+                foreach (var name in e.stylePropertyNames) set.Remove(((VisualElement)e.target, name.ToString()));
+            };
+            panel.visualTree.RegisterCallback(ended, TrickleDown.TrickleDown);
+            panel.visualTree.RegisterCallback<TransitionCancelEvent>(e =>
+            {
+                foreach (var name in e.stylePropertyNames) set.Remove(((VisualElement)e.target, name.ToString()));
+            }, TrickleDown.TrickleDown);
+        }
+
+        private static int RunningTransitions(IPanel panel)
+        {
+            if (panel == null || !Running.TryGetValue(panel, out var set)) return 0;
+            set.RemoveWhere(t => t.Item1.panel != panel);
+            return set.Count;
+        }
+
+        // The waits that reached their cap, and the shared walls reloaded for a leftover, in this run (FixedFrameForTheRun logs them)
+        private static readonly System.Collections.Generic.List<string> CapHits = new();
+        private static readonly System.Collections.Generic.List<string> Reloads = new();
+
+        public static void CountCapHit(string where) => CapHits.Add(where);
+        public static void CountReload(string why) => Reloads.Add(why);
+
+        // One line each for the run's capped waits and reloads (then forgotten: the next run counts its own)
+        public static void LogTheRunsWaits()
+        {
+            Debug.Log("[Waits] UntilSettled hit its cap " + CapHits.Count + " times" + (CapHits.Count > 0 ? ": " + string.Join(" || ", CapHits) : ""));
+            if (Reloads.Count > 0) Debug.Log("[Waits] shared walls reloaded " + Reloads.Count + " times: " + string.Join(" || ", Reloads));
+            CapHits.Clear();
+            Reloads.Clear();
+        }
+
+        // A fixed real-time wait: a timer a test means (a tap window falling due, nothing happening for a while), or a site not yet on UntilSettled
         public static IEnumerator Settle(float seconds = 0.45f)
         {
             float end = Time.realtimeSinceStartup + seconds;

@@ -6,6 +6,7 @@ using TileStories.Services;
 namespace TileStories.Tests
 {
     // DevLog: a domain's detail lines reach Unity's real log only while that domain is on, and as one line (no stack trace)
+    [Category("Services")]
     public class DevLogTests
     {
         private LogDomain _saved;

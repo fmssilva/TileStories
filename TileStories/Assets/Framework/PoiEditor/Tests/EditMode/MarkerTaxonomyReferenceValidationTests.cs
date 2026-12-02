@@ -9,6 +9,7 @@ namespace TileStories.Tests
     // Tier-0 tests for POIEditorToolWindow.ValidateMarkerTaxonomyReferences (_2.2.1/2/3): a POI's
     // category / badge_category / status_level_key / custom_symbol_key must resolve to a real
     // taxonomy row, or the editor silently degrades at runtime with no warning. Pure data, no scene.
+    [Category("PoiEditor")]
     public class MarkerTaxonomyReferenceValidationTests
     {
         private static TileStories.Editor.POIEditorToolWindow CreateWindowWithConfig(WallConfigData config)

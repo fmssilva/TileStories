@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
     // PAGE order, recomputed by every Page edit (a reorder or a delete moves the preview with it); a Page link plays its target's role, a
     // broken one or an unknown element none. Custom: the rows as listed, links resolved, a broken link kept as Broken. UsedPageRows is
     // exactly the Page rows the preview shows (the Editor's "P" marks).
+    [Category("Card")]
     public class ElementPreviewRuleTests
     {
         private PaintingStory _s;

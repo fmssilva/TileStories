@@ -7,6 +7,7 @@ namespace TileStories.Editor.Tests
 {
     // A design cell for style x mode (core/theme.js wallThemeAt, themeStyleOwn; core/scope.js pv and scopeOwn; world/on-tap.js's Line,
     // scopeDeclare("D.app.onTap.line", "design", Premium Straight / Playful Spring); test15j [world]: the Line's cell per style)
+    [Category("Services")]
     public class ThemeCellRuleTests
     {
         private static readonly ScopeDimensions Dims = new ScopeDimensions(new[] { "premium", "playful" }, new[] { "light", "dark" }, null, null, null);

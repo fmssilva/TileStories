@@ -14,6 +14,7 @@ namespace TileStories.Editor.Tests
     // CardContextBuilder (_3.1 15.4.2): what a card is bound with, decided once for both hosts. On the REAL LivingRoom wall (its en + pt
     // Languages, its glossary, the framework's CardStrings.asset); expected words are read from their sources, never retyped. The hosts'
     // real cards (PoiCardSceneTests, PoiCardLanguageSceneTests, CardGalleryTests) prove the context reaches every block.
+    [Category("Card")]
     public class CardContextBuilderTests
     {
         private const string FrameworkStringsPath = FrameworkPaths.CardStrings;

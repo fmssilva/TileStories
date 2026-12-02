@@ -17,6 +17,7 @@ namespace TileStories.Editor.Tests
     // Split / Assemble round-trip, every model path has one home, and the canonical text of the split IS the committed Data/ tree
     // (byte for byte): loading Data/ and writing it back gives the same files, so the canonical form is stable (config.json, the split's
     // source, is gone; the kit's sample_output was the golden file when it was split, `_6.3_M1_Data_Kit`).
+    [Category("PoiEditor")]
     public class WallDataFilesTests
     {
         private static WallConfigData Shipped()

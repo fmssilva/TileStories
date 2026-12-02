@@ -14,6 +14,7 @@ namespace TileStories.Editor.Tests
     // real POIEditorToolWindow, a real mouse click on its override toggle, a real Ctrl+Z key event.
     // What the rows SHOW is read through the LevelLabelStyleProbe seam; what is STORED is read from
     // the owner's live config. No mocks.
+    [Category("PoiEditor")]
     public class MarkerLabelStyleWindowTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

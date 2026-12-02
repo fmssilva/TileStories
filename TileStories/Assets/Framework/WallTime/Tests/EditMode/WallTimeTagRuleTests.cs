@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
     // When: tags on content read against the wall's time (TimeTagRule). Ports tests/test14f.js [when], tests/test14n.js [zoom] (the
     // zoom tag) and [when] (its pure clauses; the wall budget's clauses are Wall Life's), and the pure kernel of the browser check
     // tests/test15a.js [zoom] (a use tagged to a zoom hour beside its years).
+    [Category("WallTime")]
     public class WallTimeTagRuleTests
     {
         private TimeRule _time;

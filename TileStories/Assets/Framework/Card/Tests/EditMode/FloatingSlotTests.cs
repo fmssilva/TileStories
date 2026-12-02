@@ -104,6 +104,7 @@ namespace TileStories.Editor.Tests
     // view), the Floating Button the wall picks, the dial's and the radial's items through the card's one overlay owner (Back and a tap outside
     // close them first), More on the radial, and every state of the chip -- placed or not, this card or another, the control off, released when
     // the card closes. Real layout, real fingers and the visible rect are PoiCardFloatingSceneTests'.
+    [Category("Card")]
     public class FloatingSlotTests : FloatingSlotFixture
     {
         // Section 4.2: the floating layer is the card layer's child over the sheet, BELOW the menu layer (an open drawer covers it) and the full

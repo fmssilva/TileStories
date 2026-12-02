@@ -15,8 +15,12 @@ namespace TileStories.Tests
     // WallDemoHost.Of(WallSession).ApplySearchDemo -- the seam the Editor's live push calls -- and searched through the real
     // search UI. Each demo control is changed alone and what really changed on the real markers is asserted;
     // every test case is found by its query; zoom-on-select runs on the real clump and a real cluster tap.
+    [Category("Find")]
     public class SearchDemoTests : SearchSceneFixture
     {
+        // A fresh wall before every test: the search demo's stage and the search UI keep their state between tests, no reset seam (red on a shared wall)
+        protected override string ReloadsEachTest => "the search demo's stage and the search UI keep their state between tests, no reset seam (red on a shared wall)";
+
         private SearchDemoSettings Demo(System.Action<SearchDemoSettings> edit = null)
         {
             var s = new SearchDemoSettings { enabled = true, markers_per_category = 2, test_cases = true, show_labels = true, distance_m = 3.5f, spacing_cm = 40f };

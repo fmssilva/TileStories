@@ -21,7 +21,8 @@ namespace TileStories.Tests
     //     Start x Colour, light and dark, where the camera's world behind it (the wall, its markers) is measured to differ -- nothing of it shows
     //   - nothing of the hero's words, nor their halo copies, has a rect in view once the visitor scrolled past the hero
     // Renders in TestEvidence/Premium/P3e/.
-    [Ignore("redesign: the bright page's ink, paper ground and halo faces on the render; M2 - the card onto the global tokens G1-G43")]
+    [Category("Card")]
+    [Ignore("redesign: the bright page's ink, paper ground and halo faces on the render; the card onto the global tokens G1-G43, M2b")]
     public class PoiCardBrightPageSceneTests : SearchSceneFixture
     {
         private const string Domain = "Premium/P3e";
@@ -61,15 +62,15 @@ namespace TileStories.Tests
             copy.card_settings.sections = new CardSectionSettings();
             edit?.Invoke(copy.card_settings);
             CardHost.Of(Session).ApplyCardSettings(copy);
-            yield return CardTestInput.Settle(0.3f);
+            yield return CardTestInput.UntilSettled(Card.Sheet, 0.3f);
             if (!Sheet.IsOpen || Card.ShownPoiId != Painting) SelectionEventBus.Select(Painting);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Assert.IsTrue(Sheet.IsOpen, "precondition: the Ribeira Palace's card is open");
             Sheet.SetStop(SheetStopRule.Stop.Full);
             ThemeController.SetMode(mode);
-            yield return CardTestInput.Settle(0.6f);
+            yield return CardTestInput.UntilSettled(Card.Sheet, 0.6f);
             Scroll.scrollOffset = new Vector2(0f, offset());
-            yield return CardTestInput.Settle(0.3f);
+            yield return CardTestInput.UntilSettled(Card.Sheet, 0.3f);
             CardTestInput.HoldSectionsStill(Sheet);
             yield return CardTestInput.UntilStill(Sheet);
         }

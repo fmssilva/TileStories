@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
     // The pure kernel of test15f [consent] (the Lab's feedback/feedback.js fbConsentDue and fbLog's gate, fbStudyEnd's id;
     // feedback-plan.js fbAnonId): ported with ConsentRule for the device build's crash reports (one consent covers metrics and
     // crash reports; a development build on the developer's device always reports)
+    [Category("Services")]
     public class ServicesConsentTests
     {
         [Test]

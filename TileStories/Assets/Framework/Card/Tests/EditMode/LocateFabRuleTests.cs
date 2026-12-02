@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
     // are on and the scroll is not hiding the bar; its bottom over the bar's highest point (the raised disc's top) or a sticky footer or the
     // foot, at the card's numbers; the touch target holding everything that floats in it at every size; the mark's 4.5:1 on the accent from
     // the theme's own values, light and dark (NavBarRule's Locate Button / Sticky Action rows: NavBarRuleTests)
+    [Category("Card")]
     public class LocateFabRuleTests
     {
         private static CardNavigationSettings Nav(System.Action<CardNavBarSettings> edit = null)

@@ -19,8 +19,12 @@ namespace TileStories.Tests
     // Lamp - Military a chip on a 20 s generated tone, Lamp - Economic a player on the long English promotion. Every action is a real
     // tap or drag on the panel. Only the sound DEVICE is a stand-in (a silent ManualAudioOutput) and the fade's clock a number, so the
     // 200 s narration never costs 200 s of waiting; PoiCardRealAudioTests puts the real AudioSource under the same card.
+    [Category("Card")]
     public class PoiCardAudioSceneTests : SearchSceneFixture
     {
+        // A fresh wall before every test: every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back
+        protected override string ReloadsEachTest => "every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back";
+
         private const string GuidePath = "audio/guide_castle_en.mp3";
         private const string EnglishPath = "audio/guide_paco_en.mp3";
 
@@ -85,7 +89,7 @@ namespace TileStories.Tests
             // - selecting the point that is already selected would clear it (a second tap on a marker deselects)
             if (SelectionEventBus.CurrentPoiId != poiId) yield return Select(poiId);
             Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             // - a tap during the rise lands where the button was (_3.3 P4.4b: the hero's Listen missed, and the later "live edit" read Idle)
             for (int frame = 0; frame < 600 && Mathf.Abs(Sheet.Root.layout.height - Sheet.Stops.Full) > 0.5f; frame++) yield return null;
         }

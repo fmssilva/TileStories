@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
     // not a string literal a kind happens to spell. What this fixture pins: a family can be registered and read back, a
     // duplicate key is refused, a kind whose family nobody registered is refused WITH the family named, the built-in nine
     // carry the orders and flags the canvas gives them, and every kind the framework ships belongs to a registered family.
+    [Category("Card")]
     public class FamilyRegistryTests
     {
         private sealed class PlainView : IBlockView

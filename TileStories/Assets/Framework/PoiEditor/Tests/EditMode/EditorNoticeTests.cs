@@ -11,6 +11,7 @@ namespace TileStories.Tests
     // Tests for the one shared "tell the developer" queue. The notice popup itself is covered
     // by EditorPopupTests; here it is switched off (TestDialogGuard) and everything
     // that decides WHAT is shown and WHEN is real code exercised here.
+    [Category("PoiEditor")]
     public class EditorNoticeTests
     {
         private const string TestKey = "test-only-notice-key";

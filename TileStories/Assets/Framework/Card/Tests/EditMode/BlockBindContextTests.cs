@@ -13,6 +13,7 @@ namespace TileStories.Editor.Tests
     // copying fields one by one, so a field added later (Preview, in 10A.2b.3) was silently dropped until someone
     // remembered the copy. ForBlock now copies through reflection instead, so this test -- which itself walks every
     // public field by reflection, never by name -- proves every one of them actually reaches the block's own copy.
+    [Category("Card")]
     public class BlockBindContextTests
     {
         // A block never calls these; they only need to exist as distinct, checkable references.

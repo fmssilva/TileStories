@@ -7,6 +7,7 @@ namespace TileStories.Editor.Tests
     // NavScrollRule (_3.2 section 4.4): where a jump lands, which section the spy names, the freeze while a jump glides, and the
     // three navigation options it reads. Pure numbers in the stack's own content units; every expectation is derived from the
     // rule's own constants (the spy line, the end tolerance), never re-typed.
+    [Category("Card")]
     public class NavScrollRuleTests
     {
         // A stack 3000 tall seen through a 600 viewport (range 2400); four sections whose first targets start at these tops

@@ -7,6 +7,7 @@ namespace TileStories.Editor.Tests
     // ElementValidation on The Painting's story (_3.3 R14.1, R17.8): the story as built has no problem; each broken thing is reported once,
     // naming its ROW -- surface, number, element name, the field -- so the Editor can word it without an id; ids are unique across the Page
     // AND the Preview; and an id problem never hides content (RowIsComplete is what the card shows, not what the Editor tidies).
+    [Category("Card")]
     public class ElementValidationTests
     {
         private PaintingStory _s;

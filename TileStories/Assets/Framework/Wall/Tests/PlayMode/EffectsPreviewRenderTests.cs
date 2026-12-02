@@ -28,6 +28,7 @@ namespace TileStories.Tests
     //            AROUND the symbol (upper half only, so the label below does not count), i.e. an effect
     //            layer is visibly outside the symbol.
     // Animated effects are sampled over ~2 s (longer than every effect period) and judged on their best frame.
+    [Category("Wall")]
     public class EffectsPreviewRenderTests
     {
         private const string MarkerPrefabPath = FrameworkPaths.MarkerPrefab;

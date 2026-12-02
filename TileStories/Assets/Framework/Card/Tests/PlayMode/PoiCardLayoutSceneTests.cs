@@ -26,6 +26,7 @@ namespace TileStories.Tests
     //   - tabs: one section at a time, the others set aside; with the Navigation Bar off and neither a Top nor a Bottom element the card
     //     uses the Family Pager, whose real taps switch sections; a card with nothing to switch between scrolls; back to Scroll, every block
     //     is whole again
+    [Category("Card")]
     public class PoiCardLayoutSceneTests : SearchSceneFixture
     {
         protected const string Lamp = "lamp";
@@ -91,12 +92,12 @@ namespace TileStories.Tests
             if (SelectionEventBus.CurrentPoiId != poi)
             {
                 SelectionEventBus.Clear();
-                yield return CardTestInput.Settle();
+                yield return CardTestInput.UntilSettled(Card.Sheet);
                 SelectionEventBus.Select(poi);
-                yield return CardTestInput.Settle();
+                yield return CardTestInput.UntilSettled(Card.Sheet);
             }
             Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "precondition: the card rests at full");
             float rest = Sheet.Stops.HeightOf(Sheet.Stop);
             for (int frame = 0; frame < 600 && Mathf.Abs(Sheet.Root.layout.height - rest) > OnePixel; frame++) yield return null;
@@ -215,7 +216,7 @@ namespace TileStories.Tests
 
         // ---------------- the tabs layout's own switch ----------------
 
-        [Ignore("redesign: the Family Pager as the top slot with the bar off; the kept navigation elements' rebuild (after the pilot)")]
+        [Ignore("redesign: the Family Pager as the top slot with the bar off; the kept navigation elements' rebuild after the pilot, M12a")]
         [UnityTest]
         public IEnumerator Tabs_WithTheBarOffAndNeitherBar_UsesTheFamilyPager_AndACardWithNothingToSwitchBetweenScrolls()
         {

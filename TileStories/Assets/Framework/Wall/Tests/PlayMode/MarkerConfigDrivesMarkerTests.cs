@@ -20,6 +20,7 @@ namespace TileStories.Tests
     // POIs never exercise -- no status axis, no badge category, no hierarchy level, a custom symbol.
     // Companion to OrientationWallSessionIntegrationTests (same build pattern) and MarkerGalleryTests
     // (fabricated data instead of the real config).
+    [Category("Wall")]
     [Category("Core")]
     public class MarkerConfigDrivesMarkerTests
     {

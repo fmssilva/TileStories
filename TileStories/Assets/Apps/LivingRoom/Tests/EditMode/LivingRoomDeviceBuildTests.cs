@@ -9,6 +9,7 @@ namespace TileStories.LivingRoom.Tests
     // sits in a Resources folder under an Editor folder, which Unity strips from every player build, while Resources.Load
     // still finds it in the Editor by the same media key (the Lamp's block_59, the card's PlayMode tests). It packed to
     // 305 MB of the first device build's 405 MB; these tests keep it, and anything like it, out of the .apk.
+    [Category("LivingRoom")]
     public class LivingRoomDeviceBuildTests
     {
         private const string RoomScanGuid = "38034f43d96bd9c4ab56026a01d4e3fe";

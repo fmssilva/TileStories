@@ -15,6 +15,7 @@ namespace TileStories.Editor.Tests
     // bug the 2026-09-25 review found has its regression test (hierarchy keywords not indexed, badge /
     // outline labels not indexed, reverse name prefix, empty filter set treated as no filter, results mapped
     // by list index). Plain C#, real classes, no mocks.
+    [Category("Find")]
     public class SearchEngineTests
     {
         private static SearchOptions Opt(SearchMatchMode match = SearchMatchMode.All,

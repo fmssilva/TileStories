@@ -7,6 +7,7 @@ using TileStories.Services;
 namespace TileStories.Editor.Tests
 {
     // The device's crash report: what it keeps, how an entry reads, the session file's name, the cap and the old files it deletes
+    [Category("Services")]
     public class CrashReportRuleTests
     {
         [Test]

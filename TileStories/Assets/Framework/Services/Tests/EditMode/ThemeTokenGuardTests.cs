@@ -11,6 +11,7 @@ namespace TileStories.Tests
     // (_3.3 P4.1) a token lives in one of two places: the app theme (generated from the theme asset, on the app root) or the component's
     // own sheets (CardTokens.uss for the card: its sizes and the numbers C# reads). These tests hold every name a screen's stylesheets
     // use to one of those places, and every name to ONE of them (a component re-declaring a theme token would shadow every mode).
+    [Category("Services")]
     public class ThemeTokenGuardTests
     {
         private const string ThemeFolder = FrameworkPaths.ThemeGenerated;

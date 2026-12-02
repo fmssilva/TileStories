@@ -25,8 +25,12 @@ namespace TileStories.Tests
     //     >= 7:1 on its chip; on every hero picture its dark halo's edge or its white disc >= 3:1 (WCAG 1.4.11), no halo on the paper
     //   - it follows the bar: at Top over the sheet's foot; Hide While Scrolling slides it away and back with REAL strokes
     // Renders in TestEvidence/Premium/P3e/.
+    [Category("Card")]
     public class PoiCardLocateFabSceneTests : SearchSceneFixture
     {
+        // A fresh wall before every test: the Locate Button keeps its label's state on its view between cards (red on a shared wall: TheDefault half)
+        protected override string ReloadsEachTest => "the Locate Button keeps its label's state on its view between cards (red on a shared wall: TheDefault half)";
+
         private const string Domain = "Premium/P3e";
         private const string Painting = "painting";
         private const string Lamp = "lamp";
@@ -58,17 +62,17 @@ namespace TileStories.Tests
             copy.card_settings.locate = new CardLocateSettings();
             edit?.Invoke(copy.card_settings);
             CardHost.Of(Session).ApplyCardSettings(copy);
-            yield return CardTestInput.Settle(0.3f);
+            yield return CardTestInput.UntilSettled(Card.Sheet, 0.3f);
             if (!Sheet.IsOpen || Card.ShownPoiId != poi) SelectionEventBus.Select(poi);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Assert.IsTrue(Sheet.IsOpen && Card.ShownPoiId == poi, "precondition: the card of " + poi + " is open");
             Sheet.SetStop(stop);
-            yield return CardTestInput.Settle(0.6f);
+            yield return CardTestInput.UntilSettled(Card.Sheet, 0.6f);
             Scroll.scrollOffset = Vector2.zero;
             Stack.HeaderView.Clock = () => 0f;
             Stack.HeaderView.Animate();
             yield return CardTestInput.UntilStill(Sheet);
-            yield return CardTestInput.Settle(0.3f);
+            yield return CardTestInput.UntilSettled(Card.Sheet, 0.3f);
         }
 
         private static bool Meets(Rect a, Rect b) => a.xMin < b.xMax && b.xMin < a.xMax && a.yMin < b.yMax && b.yMin < a.yMax;
@@ -319,7 +323,7 @@ namespace TileStories.Tests
         // Every Style x Colour, light and dark, after the hero and over it: rendered; the rim (its token, as painted) >= 4.5:1 against what lies
         // round the pin on the render (the pin and its shadow hidden: the ring 2-3 px out from its silhouette), the label's words >= 7:1 on the
         // render round their letters, Glass + Ping's disc drawn round the pin
-        [Ignore("redesign: every pin Style x Colour on the render; M2 - the card onto the global tokens G1-G43")]
+        [Ignore("redesign: every pin Style x Colour on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator EveryStyleAndColour_Renders_TheRim4Point5To1_TheLabel7To1_LightAndDark([Values("light", "dark")] string mode)
         {
@@ -402,7 +406,7 @@ namespace TileStories.Tests
         // tip's side and the chip left out): the darkest drawn pixel in the band at the body's edge (the dark halo) or the white inner disc,
         // against the picture just past the glow on the render with the pin hidden -- one of the two >= 3:1 on EVERY ray. On the paper the halo
         // is off (TestEvidence/Premium/P3e/locate_hero_ratios_<poi>_<mode>.txt)
-        [Ignore("redesign: the pin's 3:1 edge over every hero picture on the render; M2 - the card onto the global tokens G1-G43")]
+        [Ignore("redesign: the pin's 3:1 edge over every hero picture on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator OnEveryHeroPicture_ThePinsEdgeOrItsDisc_Reads3To1_TheHaloOffOnThePaper(
             [ValueSource(nameof(HeroPictures))] string poi, [Values("light", "dark")] string mode)

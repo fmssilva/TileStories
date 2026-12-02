@@ -7,6 +7,7 @@ namespace TileStories.Editor.Tests
 {
     // A Choice field's default (_3.1 10B-pre.1): the block's own value, else the wall's Block Library default for a LibraryDefault
     // field, else the field's own ChoiceDefault -- one read (BlockLibraryRule.Choice) shared by the card views and the Editor
+    [Category("Card")]
     public class BlockLibraryDefaultsTests
     {
         private static CardSettings WallWith(string kind, string key, string value) => new()

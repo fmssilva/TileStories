@@ -14,6 +14,7 @@ namespace TileStories.Editor.Tests
     // ordinary blocks and NO content -- every required field it leaves empty is named by the card's own builder as the author's to fill,
     // and the kinds that need nothing show at once; Start from scratch writes nothing on an empty point; a replaced block's key is never
     // reused; the row's name reads back the starter a point's blocks still follow.
+    [Category("PoiEditor")]
     public class CardStartersTests
     {
         private const string EmptyPoint = "camera";

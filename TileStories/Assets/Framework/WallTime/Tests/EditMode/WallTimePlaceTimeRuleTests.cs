@@ -6,6 +6,7 @@ using TileStories.Data;
 namespace TileStories.Editor.Tests
 {
     // A place through time (PlaceTimeRule). Ports tests/test14f.js [place] and tests/test14n.js [card] (the life line).
+    [Category("WallTime")]
     public class WallTimePlaceTimeRuleTests
     {
         private TimeRule _time;

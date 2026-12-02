@@ -7,6 +7,7 @@ namespace TileStories.Tests
     // Tier-0 tests for PoiFocusResolver: the pure name-resolution step behind
     // the per-POI "Focus in Scene" button. SceneView/Selection cannot run
     // headless, so this tests the real decision logic (null/unknown guards).
+    [Category("PoiEditor")]
     public class PoiFocusResolverTests
     {
         [Test]

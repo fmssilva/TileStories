@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
     // The pure rules of step 8A-fix (_3.1): the swipe's grab rule, the vector glyphs' outlines, and the show-after-reading placement
     // rule with the Editor warning that uses it; and the card's pages (_3.2 step 14): which page a swipe lands on, how a drag follows the
     // finger, and which drags a paged area leaves to the parts inside it.
+    [Category("Card")]
     public class CardGlyphAndReadingRulesTests
     {
         // ---------------- SwipeGrabRule ----------------

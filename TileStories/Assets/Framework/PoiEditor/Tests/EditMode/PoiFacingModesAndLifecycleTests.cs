@@ -20,6 +20,7 @@ namespace TileStories.Tests
     //    the live handler reads, and the leaked scene-GUI handler of a closed window,
     //  - auto-reveal, including when the edit is blocked by the Verified lock.
     // No mocks: real window instance, real prefab, real rig, real Selection, real resolver.
+    [Category("PoiEditor")]
     public class PoiFacingModesAndLifecycleTests
     {
         private const string PrefabPath = FrameworkPaths.MarkerPrefab;

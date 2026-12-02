@@ -26,6 +26,7 @@ namespace TileStories.Editor.Tests
     // snapshot of its images, label, ring, effect parameters and orientation settings, read off the
     // real components. The completeness test makes every serialized field either a row here or an
     // explicit, reasoned exclusion, so a new config field cannot silently skip the live path.
+    [Category("PoiEditor")]
     public class LiveSyncFieldMatrixTests
     {
         private const string MarkerPrefabPath = FrameworkPaths.MarkerPrefab;

@@ -11,6 +11,7 @@ namespace TileStories.Tests
     // The dev-only displacement demo (Displacement > Test > "Add displacement demo"), each control one by
     // one on real markers: the switch (stage, camera, wall POIs paused and back), Markers per Group, Spread,
     // Distance, Show labels, Reference copies and Run LOD on the demo.
+    [Category("Wall")]
     public class DisplacementDemoTests : DisplacementDemoFixture
     {
         [UnityTest]

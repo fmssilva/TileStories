@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // A chained TestRunnerApi.Execute replaces the active scene and Unity asks
     // "Scene(s) Have Been Modified" (a modal that freezes the Editor and the MCP). Runs start only through the MCP's run_tests.
     // Registering callbacks (TestRunRecorderHooks) is fine: the guard looks for a file that names TestRunnerApi AND calls .Execute(.
+    [Category("TestKit")]
     public class NoChainedTestRunsTests
     {
         private static readonly Regex Execute = new Regex(@"\.\s*Execute\s*\(");

@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
 {
     // The wall data validator's first rules (`_6.3_M1_Data_Kit/undo_and_io.md` section 5) over a temp copy of the real LivingRoom, each
     // rule broken once by hand the way a person or a merge would break a file. The shipped wall has no error.
+    [Category("PoiEditor")]
     public class WallDataValidatorTests
     {
         private string _dir;

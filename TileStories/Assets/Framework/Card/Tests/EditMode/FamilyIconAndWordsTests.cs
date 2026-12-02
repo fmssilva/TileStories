@@ -13,6 +13,7 @@ namespace TileStories.Editor.Tests
     // the card's set really draws and a colour the app theme really holds, and every kind has words in English and Portuguese.
     // Read over BlockRegistry.Shared -- the framework's families and kinds AND the app's -- so a tenth family or a new kind cannot be
     // registered without them. Icons: the stylesheets read as text. Colours: the theme asset, through the resolver C# paints with.
+    [Category("Card")]
     public class FamilyIconAndWordsTests
     {
         private static string AllStylesheets() =>

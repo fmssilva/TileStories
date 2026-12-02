@@ -12,6 +12,7 @@ namespace TileStories.Tests
     // UiMotion on a real panel: every enter preset ends at opacity 1 within its duration at each motion level; Reduce Motion plays a
     // 0.2 s fade that moves nothing; an exit removes its element; Cuts shows it at once. One UIDocument on the shared PanelSettings,
     // marked with the theme, so the values are the theme's tokens (the kit's EnterExitPresetRuleTests own the plans' numbers).
+    [Category("Services")]
     public class UiMotionTests
     {
         // A transition's end comes on a frame after its duration: one slow frame, the scheduler's tick and UiMotion's own grace

@@ -29,6 +29,7 @@ namespace TileStories.Editor.Tests
     // Tier 0 of what step 9 decides (_3.2 section 4.2) with the numbers of the run's phone frame (390 x 844, The Lamp's stops 195 /
     // 337.6 / 796, a 48 px slot 16 px from the right edge, 8 px above the sheet): where the floating slot rests at each stop
     // (FloatingSlotRule) and what the placed-model chip says (PlacedModelChipRule: placed or not, this card or another, the control off).
+    [Category("Card")]
     public class NavFloatingRulesTests : NavFloatingRulesFixture
     {
         [Test]

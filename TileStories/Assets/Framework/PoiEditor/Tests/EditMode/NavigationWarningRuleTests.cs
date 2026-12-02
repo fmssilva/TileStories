@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
 {
     // The conditions of Detail Card > Navigation's notes (_3.2 section 7), pure, read from the REAL card maps of the shipped wall.
     // (The Navigation Bar's own "more groups than a phone's bar holds" note is NavigationBarEditorTabTests'.)
+    [Category("PoiEditor")]
     public class NavigationWarningRuleTests
     {
         private static WallConfigData Shipped() =>

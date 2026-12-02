@@ -8,6 +8,7 @@ namespace TileStories.Tests
 {
     // Tier 0 tests for MarkerHierarchyResolver -- pure static-class logic, no
     // scene, no MonoBehaviour. Instantiated via static calls only.
+    [Category("Wall")]
     public class MarkerHierarchyResolverTests
     {
         private List<HierarchyLevelEntry> _testLevels;

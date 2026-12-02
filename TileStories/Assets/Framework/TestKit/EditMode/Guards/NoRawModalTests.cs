@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // Every .cs under Assets/Framework and Assets/Apps (test code and Plugins left out) is scanned
     // for Unity's waiting dialogs, file panels, scene-save prompts and anchored popups. Only Popups/EditorDecision.cs (the questions,
     // answered by EditorAutomation when unattended) and Popups/EditorFilePicker.cs (the file panels) may call them.
+    [Category("TestKit")]
     public class NoRawModalTests
     {
         public static readonly string[] Allowed = { "/Popups/EditorDecision.cs", "/Popups/EditorFilePicker.cs" };

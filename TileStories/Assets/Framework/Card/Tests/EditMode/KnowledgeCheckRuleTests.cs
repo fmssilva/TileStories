@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
 {
     // knowledge_check's pure rules (_3.1 Tier 3): which question rows each look can show and how a swipe is judged, and the
     // feedback vote rule -- plus how the card's builder uses them (the variant it resolves, the Block Library's default).
+    [Category("Card")]
     public class KnowledgeCheckRuleTests
     {
         private const string MultipleChoice = BuiltInBlocks.KnowledgeCheckMultipleChoice;

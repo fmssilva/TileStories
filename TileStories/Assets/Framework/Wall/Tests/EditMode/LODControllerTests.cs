@@ -10,6 +10,7 @@ namespace TileStories.Tests
 {
     // Tier 0 tests for LODController static methods and VisualUnit comparison logic.
     // Pure static-class + struct logic: no scene, no MonoBehaviour, no Camera.
+    [Category("Wall")]
     public class LODControllerTests
     {
         private List<LodBandEntry> _defaultBands;

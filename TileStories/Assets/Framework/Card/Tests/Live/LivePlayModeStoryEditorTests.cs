@@ -23,6 +23,7 @@ namespace TileStories.Editor.Tests
     // REAL clicks and typing in the REAL POI Editor window change it live -- through the path every Card Content row uses
     // (DrawConfigMutationScope -> the card applier -> CardHost.Of(WallSession).ApplyCardSettings -> the host's rebind, the page reopened over it): a row's
     // words, its tone, its motion, a reorder, a delete. Read off the OPEN page each time; real Ctrl+Z presses walk it all back.
+    [Category("Card")]
     public class LivePlayModeStoryEditorTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

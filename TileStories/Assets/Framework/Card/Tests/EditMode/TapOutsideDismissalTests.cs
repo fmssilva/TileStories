@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
     // Tap outside vs double-tap zoom (_3.1 step 5b), the pure rule: a tap on empty space closes the card only after
     // the zoom's double-tap window, a second tap inside it (ARZoomMath.IsDoubleTapOK -- the zoom's own judge) keeps
     // the card open, anything else cancels. Times and tolerances come from a real ZoomSettings.
+    [Category("Card")]
     public class TapOutsideDismissalTests
     {
         private static readonly ZoomSettings Zoom = new() { enabled = true, double_tap_window_s = 0.3f, double_tap_move_tolerance_px = 50f };

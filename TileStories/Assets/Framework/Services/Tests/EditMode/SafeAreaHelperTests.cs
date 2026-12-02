@@ -7,6 +7,7 @@ namespace TileStories.Tests
 {
     // Tier-0 pure-logic assertions for SafeAreaHelper.ComputePadding (no Screen read,
     // no panel) -- grounded directly against the math in SafeAreaHelper.cs.
+    [Category("Services")]
     public class SafeAreaHelperTests
     {
         [Test]

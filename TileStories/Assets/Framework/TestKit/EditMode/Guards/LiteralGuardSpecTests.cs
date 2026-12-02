@@ -5,6 +5,7 @@ namespace TileStories.Editor.Tests
 {
     // The literal guard's rules (UiKitGuardTests, M2 step 0 #8: "a mutation (insert one literal) turns it red"): each pattern on the
     // lines it must reject and the lines it must let through, the files it reads, comments, and the ratchet
+    [Category("TestKit")]
     public class LiteralGuardSpecTests
     {
         private static string[] Rules(string text, GuardFileKind kind) => LiteralGuardSpec.Check(text, kind).Select(h => h.Rule).ToArray();

@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
 {
     // _3.1 15.3.1 / 15.3.2: which language a card speaks and which a text is read in. The rule is pure, so every case is a plain call; the
     // text pick (BlockFieldReader.Pick), the card strings and the glossary are driven with the SAME language + fallback the host hands them.
+    [Category("Services")]
     public class CardLanguageRuleTests
     {
         private static List<LocalizedEntry> Texts(params (string Lang, string Value)[] texts) =>

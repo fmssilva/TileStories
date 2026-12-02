@@ -52,7 +52,7 @@ namespace TileStories.Tests
             CollectionAssert.AreEqual(new[] { "St George's Castle", "Castle Keep" }, compare.Sides.Select(s => s.Title.text), "each named by its card's title");
             CollectionAssert.AreEqual(new[] { "Intact", "Partial Damage" }, compare.Sides.Select(s => s.Level.text));
             Sheet.Stack.Scroll.ScrollTo(compare.Root);
-            yield return CardTestInput.Settle(0.2f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.2f);
             yield return Capture("Card_Lamp_Compare");
 
             // - the other point loses its status (a live marker push): no half pair on the card

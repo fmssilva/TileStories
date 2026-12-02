@@ -26,8 +26,12 @@ namespace TileStories.Tests
     //   - a part that drags by itself keeps its drags: the gallery's strip scrolls, the 3D stage turns, the page stays
     //   - the arriving page binds nothing mid-swipe, listing its blocks as compact rows until the turn
     //   - a card with nothing to switch between scrolls
+    [Category("Card")]
     public class PoiCardPagesSceneTests : SearchSceneFixture
     {
+        // A fresh wall before every test: every test hands the card its own manual devices (ManualAudioOutput and co), which no reset gives back
+        protected override string ReloadsEachTest => "every test hands the card its own manual devices (ManualAudioOutput and co), which no reset gives back";
+
         protected const string Lamp = "lamp";
 
         protected const string LampMilitary = "lamp_military";
@@ -101,12 +105,12 @@ namespace TileStories.Tests
             if (SelectionEventBus.CurrentPoiId != poi)
             {
                 SelectionEventBus.Clear();
-                yield return CardTestInput.Settle();
+                yield return CardTestInput.UntilSettled(Card.Sheet);
                 SelectionEventBus.Select(poi);
-                yield return CardTestInput.Settle();
+                yield return CardTestInput.UntilSettled(Card.Sheet);
             }
             Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "precondition: the card rests at full");
             float rest = Sheet.Stops.HeightOf(Sheet.Stop);
             for (int frame = 0; frame < 600 && Mathf.Abs(Sheet.Root.layout.height - rest) > OnePixel; frame++) yield return null;

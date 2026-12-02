@@ -19,8 +19,12 @@ namespace TileStories.Tests
     // is the video loop. Every action is a real tap on the panel. Only the video DEVICE is a stand-in (a ManualVideoOutput that decodes nothing)
     // and the audio device a silent one, so the 200 s clip never costs 200 s of waiting; PoiCardRealVideoTests puts the real VideoPlayer under
     // the same card.
+    [Category("Card")]
     public class PoiCardVideoSceneTests : SearchSceneFixture
     {
+        // A fresh wall before every test: every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back
+        protected override string ReloadsEachTest => "every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back";
+
         private const string ClipPath = "video/lisbon_square_castle_55s.mp4";
 
         private PoiCardSheetView Sheet => Card.Sheet;
@@ -79,7 +83,7 @@ namespace TileStories.Tests
         {
             if (SelectionEventBus.CurrentPoiId != poiId) yield return Select(poiId);
             Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
         }
 
         private static IEnumerator Tap(VisualElement e)

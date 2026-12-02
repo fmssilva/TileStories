@@ -21,6 +21,7 @@ namespace TileStories.Editor.Tests
     //   - Back closes the full view (never the previous sibling): the card where it was
     //   - a family of one (Listen) has no chips; a block of no section (the sources) has no section in its breadcrumb
     //   - a language switch keeps the sibling shown, in the new words
+    [Category("Card")]
     public class FullViewSiblingsSheetTests
     {
         private const string FrameworkStringsPath = FrameworkPaths.CardStrings;

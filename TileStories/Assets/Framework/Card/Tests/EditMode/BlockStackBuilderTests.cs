@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // which order and variant, and why any other is left out. Kinds are registered through the public
     // BlockRegistry API into a registry of the test's own (the extension point an app uses), so the shared
     // registry is never touched.
+    [Category("Card")]
     public class BlockStackBuilderTests
     {
         private sealed class PlainView : IBlockView

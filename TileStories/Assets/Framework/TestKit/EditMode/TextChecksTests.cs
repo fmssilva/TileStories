@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
 {
     // The two text rules of _3.1 step 9-pre: the Editor's texts stay ASCII (and an accent still fails there), a visitor's text is
     // valid language. The rules are proven on hand-made strings, then on the shipped content.
+    [Category("TestKit")]
     public class TextChecksTests
     {
         private const string Accented = "Descrição útil, comentário, Tão largo como...";

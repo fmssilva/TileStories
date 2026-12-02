@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
     // MarkerVisualResolver: which Outline Types row a KNOWN status draws. The row the developer picked
     // (status_level_key) wins; the percentage only decides when there is no key. Real config, real
     // palettes (MarkerVisualSettings.ApplyPalettes), real resolver -- no scene needed.
+    [Category("Wall")]
     public class MarkerVisualResolverTests
     {
         private WallConfigData _config;

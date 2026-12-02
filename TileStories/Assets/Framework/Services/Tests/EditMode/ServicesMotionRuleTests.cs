@@ -7,6 +7,7 @@ using TileStories.Services;
 namespace TileStories.Editor.Tests
 {
     // test10r [rule], [kinds] and [tokens]' easing (the Lab's services/motion.js reduceMotionFor, motionLevelOf, motionOfFor, motionEase)
+    [Category("Services")]
     public class ServicesMotionRuleTests
     {
         private static readonly MotionResolved Follow = new MotionResolved(false, false, MotionReason.None);

@@ -6,6 +6,7 @@ namespace TileStories.Editor.Tests
     // PreviewFitRule (_3.3 S4a): the story preview's picture gives way so its title is never cut. The numbers are the ones measured on The
     // Ribeira Palace's preview under the Open look (a 406 pt full-bleed frame, a natural picture of 228.38 laid out at 229, room 370): there the
     // answer flipped between "shortened" and "whole" on every layout pass, and UI Toolkit gave up ("Layout update is struggling").
+    [Category("Card")]
     public class PreviewFitRuleTests
     {
         private const float Natural = 228.38f;

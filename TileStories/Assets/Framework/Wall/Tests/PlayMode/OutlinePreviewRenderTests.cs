@@ -23,6 +23,7 @@ namespace TileStories.Tests
     // shared DevPreviewGridLayout, so this file only proves the outline-specific content is correct:
     // one control cell, one real cell per outline level plus "Unknown", correct colour per outline
     // mode, and that only the level cells spin.
+    [Category("Wall")]
     public class OutlinePreviewRenderTests
     {
         private const string MarkerPrefabPath = FrameworkPaths.MarkerPrefab;

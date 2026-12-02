@@ -7,6 +7,7 @@ namespace TileStories.Tests
     // Tier-0 tests for the pure-static zoom math in ARZoomController/ARZoomMath.
     // No scene, no input devices, no ARZoomController instance needed -- mirrors
     // LODController's static-method testability contract (spec section 9).
+    [Category("Wall")]
     public class ARZoomMathTests
     {
         // Defaults mirror the LivingRoom/WallConfigData defaults: min=1, max=4,

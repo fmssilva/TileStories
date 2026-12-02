@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // Under Apps/** none but today's two, each leaving with its block; under Framework/** none beyond today's ratchet (boot assets
     // loaded by name: the theme, cue clips, materials). A Resources folder inside an Editor folder never ships (Unity strips it) and
     // is where test assets go, so it is not counted. Both lists only shrink: a line whose folder is gone fails.
+    [Category("TestKit")]
     public class NoNewResourcesFolderTests
     {
         // - project-relative: the walls' shipping Resources folders today, each with the block that removes it

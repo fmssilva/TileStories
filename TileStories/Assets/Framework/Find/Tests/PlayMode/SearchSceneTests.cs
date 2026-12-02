@@ -18,8 +18,12 @@ namespace TileStories.Tests
     // (FindHost.Of(WallSession).ApplySearchSettings) and checks that the results list, the minimap dots and the markers all
     // show the SAME set -- the composition that was never wired before this review (the views existed, green,
     // but no scene contained them).
+    [Category("Find")]
     public class SearchSceneTests : SearchSceneFixture
     {
+        // A fresh wall before every test: the search UI keeps its field, filters, results and highlight between tests, no reset seam (red on a shared wall)
+        protected override string ReloadsEachTest => "the search UI keeps its field, filters, results and highlight between tests, no reset seam (red on a shared wall)";
+
         private static bool Shown(VisualElement e) => e.style.display != DisplayStyle.None;
 
         private static readonly string[] Military = { "lamp_military", "painting_military", "camera_military", "dev_disp_eq_mil", "dev_marker_custom_symbol" };

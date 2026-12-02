@@ -8,6 +8,7 @@ namespace TileStories.Tests
 {
     // Tests for the simplified POIPositionResolver: non-null position is used,
     // null position falls back to origin. position_verified is editor-only QA.
+    [Category("Wall")]
     public class POIPositionResolverTests
     {
         [Test]

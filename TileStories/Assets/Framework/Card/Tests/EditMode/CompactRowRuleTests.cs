@@ -15,6 +15,7 @@ namespace TileStories.Editor.Tests
     // Editor's Card Content rows show since _3.1 15.1 -- moved to Runtime so both read one copy). On the SHIPPED Lamp through the real
     // BlockStackBuilder, with the framework's real string table: the heading in each language, the kind's default heading, the first
     // words, the kind's words, the format and minutes -- and a clip kind that shows no minutes, because the row never loads its clip.
+    [Category("Card")]
     public class CompactRowRuleTests
     {
         private const string Lamp = "lamp";

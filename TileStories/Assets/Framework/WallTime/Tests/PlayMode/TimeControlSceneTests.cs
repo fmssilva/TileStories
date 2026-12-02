@@ -13,8 +13,12 @@ namespace TileStories.Tests
     // time-card.js): the chip opens the control at the wall's home; a drag moves the years and the value line follows; a tap on the track
     // sweeps there; As painted glides home; the card's chip says the year while the wall is away and its x takes the wall home; Done
     // closes the control and the wall goes home.
+    [Category("WallTime")]
     public class TimeControlSceneTests : SearchSceneFixture
     {
+        // A fresh wall before every test: the wall's time and its control keep their state between tests, no reset seam (red on a shared wall: Done_ClosesTheControl)
+        protected override string ReloadsEachTest => "the wall's time and its control keep their state between tests, no reset seam (red on a shared wall: Done_ClosesTheControl)";
+
         private TimeControlView _control;
         private TimeState _state;
 

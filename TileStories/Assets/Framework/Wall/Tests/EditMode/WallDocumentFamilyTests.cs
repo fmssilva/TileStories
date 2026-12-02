@@ -17,6 +17,7 @@ namespace TileStories.Editor.Tests
     // The guard a new domain meets when it adds a document and forgets its registration: its file has no family. Each check is
     // also shown failing on a case handed to the function. Then the descriptor's fields (scope, kind, version) and the running
     // wall's read of a record through its documents.
+    [Category("Wall")]
     public class WallDocumentFamilyTests
     {
         private static WallDocumentFamilyRegistry Families => AppDocumentFamilies.Build();

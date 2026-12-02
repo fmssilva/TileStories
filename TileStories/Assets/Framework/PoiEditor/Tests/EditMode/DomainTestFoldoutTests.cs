@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
     // DomainTest.cs): one TestGuideState per domain -- Test open by default, its three guides
     // collapsed (_5.1_Editor_Tab.md, "Domain Manual Tests"). Walked by reflection so a new domain is
     // checked automatically, and no domain can grow its own private copy of the foldout logic again.
+    [Category("PoiEditor")]
     public class DomainTestFoldoutTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

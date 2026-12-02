@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // anywhere), each side monotonic, wide soft shoulders, the first and last groups as smooth as a middle one, the flat edge without Raised,
     // the corners per shape, the mirror at Top (the bell hangs down) and the slide's overshoot. The numbers are the card's, read from
     // CardTokens.uss (never retyped), at the phone's frame: a floating bar 358 wide.
+    [Category("Card")]
     public class NavBarShapeRuleTests
     {
         private const float W = 358f;

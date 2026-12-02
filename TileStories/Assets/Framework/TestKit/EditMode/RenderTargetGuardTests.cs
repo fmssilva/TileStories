@@ -16,6 +16,7 @@ namespace TileStories.Tests
     //   - no UnityEngine.UIElements in World/
     // The views that break the rule TODAY are listed in ONE allow-list below, a reason per line: S2 removes them, and an entry the scan
     // no longer needs fails the test, so the list can only shrink. Comments and string literals are not code and are not scanned.
+    [Category("TestKit")]
     public class RenderTargetGuardTests
     {
         private const string SheetType = "sheet-type";

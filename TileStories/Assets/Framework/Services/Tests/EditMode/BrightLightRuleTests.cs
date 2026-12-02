@@ -4,6 +4,7 @@ using TileStories.Services;
 namespace TileStories.Editor.Tests
 {
     // BrightLightRule: Auto sets the sun state at the threshold, Off never; the estimate's brightness, else its lumens, else none
+    [Category("Services")]
     public class BrightLightRuleTests
     {
         [Test]

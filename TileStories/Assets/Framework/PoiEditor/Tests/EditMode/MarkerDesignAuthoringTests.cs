@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // Marker design domain (_2.2.1 marker, _2.2.2 badge, _2.2.3 outline), authoring side: what the
     // POI Editor window offers must be exactly what the runtime understands. Real code only: the real
     // window constants and the real parser.
+    [Category("PoiEditor")]
     public class MarkerDesignAuthoringTests
     {
         private const BindingFlags Static = BindingFlags.NonPublic | BindingFlags.Static;

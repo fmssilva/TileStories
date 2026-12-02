@@ -15,6 +15,7 @@ using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
+    [Category("PoiEditor")]
     public class MarkerSymbolTexturePostprocessorTests
     {
         // A folder whose path contains "/MarkerAssets/" so the postprocessor fires.

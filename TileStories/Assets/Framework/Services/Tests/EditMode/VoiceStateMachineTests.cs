@@ -6,6 +6,7 @@ namespace TileStories.Tests
 {
     // Tier-0 tests for VoiceSearchStateMachine: transition rules and the
     // match-mode resolution (spec _2.6 section 12). No scene required.
+    [Category("Services")]
     public class VoiceStateMachineTests
     {
         private VoiceSearchStateMachine _sm;

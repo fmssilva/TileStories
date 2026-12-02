@@ -18,6 +18,7 @@ namespace TileStories.Tests
     // LivePlayModeCardTests) rebinds the open card in place -- new text, a block added or deleted, another look -- with the sheet's stop and
     // the stack's scroll kept, and never touches a POI's name, category, summary or keywords. Then the developer-only demo card: off by
     // default, and when on it opens the chosen POI's card at the chosen stop by itself.
+    [Category("Card")]
     public class PoiCardLiveUpdateTests : SearchSceneFixture
     {
         private PoiCardSheetView Sheet => Card.Sheet;
@@ -25,9 +26,9 @@ namespace TileStories.Tests
         private IEnumerator OpenFull(string poiId)
         {
             SelectionEventBus.Select(poiId);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
         }
 
         // Push an edit the way the applier does: on a private copy of the running config, through the wall's own seam

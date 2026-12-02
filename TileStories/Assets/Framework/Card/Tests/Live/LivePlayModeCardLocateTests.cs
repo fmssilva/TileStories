@@ -20,6 +20,7 @@ namespace TileStories.Editor.Tests
     // reach the OPEN card's pin through the live-sync path every Detail Card row uses (DrawConfigMutationScope -> the card applier ->
     // CardHost.Of(WallSession).ApplyCardSettings): Style Glass + Ping (the disc, no words), Colour Cyan (the pin's rim token), a REAL click on Float off (its
     // motion stops); Ctrl+Z walks each back on the running card
+    [Category("Card")]
     public class LivePlayModeCardLocateTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
     // The v1 -> v2 step (localized lists become Language x Audience cells, `_6.3_M1_Data_Kit/undo_and_io.md` section 4) on the kit's
     // frozen fixture pairs (Data/Migrations, made by livingroom_split.py --fixtures from the LivingRoom): Migrate(v1) is v2 byte for
     // byte through the canonical text. M1 keeps every family at version 1; M2 turns the step on.
+    [Category("PoiEditor")]
     public class WallDataMigratorTests
     {
         private static readonly string Fixtures = TestPaths.PoiEditorTestsEditMode + "/Data/Migrations";

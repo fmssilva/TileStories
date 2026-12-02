@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // The build guard for developer-only switches (_5.1 "Dev-only features and build safety"): which
     // switches ON in a config would really change the shipped app, per kind of build. The modal
     // "Build anyway?" dialog is not clicked by tests; its decision logic is what is proven here.
+    [Category("AppShell")]
     public class DevFeatureBuildGuardTests
     {
         private static WallConfigData ShippedConfig()

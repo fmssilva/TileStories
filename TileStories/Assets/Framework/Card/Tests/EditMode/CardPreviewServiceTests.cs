@@ -7,6 +7,7 @@ namespace TileStories.Editor.Tests
     // CardPreviewService (_3.1 step 10A.2): the card's slot manager for model_3d/panorama_360 previews, over a fake
     // IPreviewStage (ManualPreviewStage) so "a model loaded/released" is a count, never a real glTFast import or a real
     // RenderTexture camera -- that real pipeline is CardPreviewStage's own concern, proven separately on the real Lamp.
+    [Category("Card")]
     public class CardPreviewServiceTests
     {
         private static IMediaSource NoMedia() => null;

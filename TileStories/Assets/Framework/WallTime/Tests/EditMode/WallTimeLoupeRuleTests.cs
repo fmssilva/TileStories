@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
 {
     // The time loupe (TimeLoupeRule). Ports tests/test14t.js [loupe] (three checks) and [changed]'s third check (the find in the
     // glass and its hold).
+    [Category("WallTime")]
     public class WallTimeLoupeRuleTests
     {
         private TimeRule _time;

@@ -19,6 +19,7 @@ namespace TileStories.Editor.Tests
     // so these tests prove the harness without a person clicking away at the right second, and they pass focused or not (proven:
     // a full EditMode run with Unity in the background; Focus() alone did NOT end editing there, hence FocusThief's explicit call).
     // Also the real window's outline on the LivingRoom: the POIs node's count line, drawn through the list's own drawer.
+    [Category("TestKit")]
     public class PoiEditorWindowHostTests
     {
         private PoiEditorWindowHost _window;

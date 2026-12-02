@@ -12,6 +12,7 @@ namespace TileStories.Tests
     // Tier-0.5 PlayMode tests for MarkerOverlapResolver.ApplyDisplacement against the real
     // POI_Marker prefab (spec _2.5 Section 12). Category "religious" resolves through KnownIcons
     // (no icon-missing warning) so the guardrail test's LogAssert sees only the displacement warn.
+    [Category("Wall")]
     public class DisplacementLabelTests
     {
         

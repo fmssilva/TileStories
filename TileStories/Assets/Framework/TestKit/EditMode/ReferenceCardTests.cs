@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // real registry and builder: every registered kind on the Ribeira Palace (save the named ones), no kind + look twice, every block
     // drawn; BlockOf finds each kind's block, a look among several, and names what is missing; the edge cards are what their names say.
     // A kind registered tomorrow fails here until the golden card holds it.
+    [Category("TestKit")]
     public class ReferenceCardTests
     {
         private WallConfigData _config;

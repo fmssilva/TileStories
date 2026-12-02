@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
     // The card's UI texts (_3.1 step 5b, step 11-fix): the lookup order of CardStrings over the wall's, the app's and the framework's
     // wording, the app-table registry, and the SHIPPED framework table (CardStrings.asset) against every key the card's code reads -- so a
     // view can never show a raw key.
+    [Category("Services")]
     public class CardStringsTests
     {
         private const string AssetPath = FrameworkPaths.CardStrings;

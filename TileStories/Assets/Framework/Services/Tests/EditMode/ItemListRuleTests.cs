@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
     // An item list over the registry (world/on-tap.js tapItems; editor/world-rows.js wrTapList; test15j [row]'s kernels: a sixth
     // button warns and the phone shows 5; a new action picked from the one registry plays): order, unknown and unoffered items, the
     // icon and words, the label, the pin, the cap that warns and never truncates silently, the Editor's add
+    [Category("Services")]
     public class ItemListRuleTests
     {
         private static readonly ItemListSpec Row = new ItemListSpec("On tap › Buttons", ActionScope.Place, 5, "button");

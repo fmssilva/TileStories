@@ -8,6 +8,7 @@ namespace TileStories.Tests
     // LayoutStruggleGuard (_3.2 chunk G) on its own, no scene: the line Unity logs, written as Unity writes it, in each phase a scene fixture
     // goes through. The guard fails naming the test, the scene and every phase it heard the line in; any other error, a line that only
     // mentions the words, or a line logged once it stopped listening, is not its business
+    [Category("TestKit")]
     public class LayoutStruggleGuardTests
     {
         // The line as UI Toolkit's layout updater logs it (Editor-prev.log, 2026-10-21, the audit's morning run)

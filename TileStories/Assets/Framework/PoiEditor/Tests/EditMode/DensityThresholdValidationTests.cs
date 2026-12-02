@@ -9,6 +9,7 @@ namespace TileStories.Tests
     // (spec _2_4 section 6 via _2.7 entry 2.4-d): the shrink/cluster threshold
     // ordering rule, wired through the existing LODController.IsDensityConfigValid
     // detector. Pure data validation, no scene or rendering.
+    [Category("PoiEditor")]
     public class DensityThresholdValidationTests
     {
         private static TileStories.Editor.POIEditorToolWindow CreateWindowWithConfig(TileStories.Data.WallConfigData config)

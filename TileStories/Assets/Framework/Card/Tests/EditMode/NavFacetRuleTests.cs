@@ -14,6 +14,7 @@ namespace TileStories.Editor.Tests
     // LivingRoom wall's real cards, through the real BlockStackBuilder, CardNavModel and ReadingTimeRule: each facet alone, combined,
     // a card with none of a facet, a block with no reading time, and which chips a card offers. A clip's length needs the media a view
     // loads, so here an audio / video block has no time (Phase B measures it with the real clips).
+    [Category("Card")]
     public class NavFacetRuleTests
     {
         private sealed class PlainView : IBlockView

@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
     // The build's check of the wall's time (TimeValidator) and the Depicts label check. Ports tests/test14f.js [problems] (its act
     // clauses are Stories', PORT_MAP.md), tests/test14f.js [depicts] (the label check) and the pure clause of the browser check
     // tests/test14z.js [looks] (a second Day axis).
+    [Category("WallTime")]
     public class WallTimeValidatorTests
     {
         private TimeRule _time;

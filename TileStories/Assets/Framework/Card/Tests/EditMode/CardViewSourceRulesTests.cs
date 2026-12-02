@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // so a later edit cannot slip past them:
     //   - no literal colour or size: views add CLASSES, the card stylesheets + CardTokens.uss hold every value (_3.3 section 1)
     //   - no visitor string in code: a text a visitor reads comes from the config or the card strings table
+    [Category("Card")]
     public class CardViewSourceRulesTests
     {
         // the card's view folders and each block family folder (not UiBlocks whole: BlockFieldReader there reads colours by design)

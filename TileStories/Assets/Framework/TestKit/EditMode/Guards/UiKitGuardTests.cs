@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
     // The UI kit's literal guard (M2.0 step 10; _6.0 section 1): no literal colour or px in a UI sheet, no literal colour or style value
     // in a UI view -- every value a token (LiteralGuardSpec's rules and files). Today's legacy is a ratchet: each file may hold at most
     // its allowance, and a file that holds fewer asks for the allowance to come down. A new file has none.
+    [Category("TestKit")]
     public class UiKitGuardTests
     {
         // The legacy, counted by the first run (2026-12-01): a file's literals; only ever lowered

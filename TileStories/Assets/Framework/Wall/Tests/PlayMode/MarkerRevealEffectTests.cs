@@ -9,6 +9,7 @@ namespace TileStories.Tests
     // Tier 0 / Tier 0.5 tests for MarkerRevealEffect -- verifies the reveal
     // animation respects the delaySeconds and durationSeconds parameters.
     // PlayMode test because coroutines only tick in Play Mode.
+    [Category("Wall")]
     public class MarkerRevealEffectTests
     {
         private GameObject _go;

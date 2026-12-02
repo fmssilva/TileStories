@@ -21,6 +21,7 @@ namespace TileStories.Tests
     // LODController.ReapplyClusterOrientation change what a RUNNING marker does, measured on real
     // rotations of real POI_Marker / POI_Cluster prefabs after real frames (LateUpdate + smoothing).
     // Harness = OrientationWallSessionIntegrationTests / OrientationClusterIntegrationTests idioms.
+    [Category("Wall")]
     public class OrientationLiveUpdateTests
     {
         private const string MarkerPrefabPath = FrameworkPaths.MarkerPrefab;

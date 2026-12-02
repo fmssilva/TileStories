@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // The live push by document (`_6.3_M1_Data_Kit/undo_and_io.md` section 3): each domain declares the wall documents it reads, and a
     // push whose edit touched none of them skips the domain. On the real registry an edit on one place reaches only the domains that
     // read places; with counting appliers the dispatcher checks only those.
+    [Category("PoiEditor")]
     public class LivePushFamiliesTests
     {
         private static List<ILivePlayModeApplier> Registry() =>

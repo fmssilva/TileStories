@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // The displacement demo's pure layout (DisplacementDemoLayout), each demo control one by one: Markers per
     // Group, Spread, Distance, Reference copies, the four scenarios' levels (chosen by Priority, not table
     // order), plus DisplacementDemoSpawner's allow / LOD-pause rules and MarkerOverlapResolver.TakesPart.
+    [Category("Wall")]
     public class DisplacementDemoLayoutTests
     {
         // Table order deliberately differs from priority order

@@ -14,6 +14,7 @@ namespace TileStories.Tests
     // actually insert the between-groups spacer at every logical boundary in
     // header and rows -- the regression that previously let the Color and Search
     // Keywords columns collide with no spacer between them.
+    [Category("PoiEditor")]
     public class POIEditorTableLayoutTests
     {
         private static Type WindowType => typeof(TileStories.Editor.POIEditorToolWindow);

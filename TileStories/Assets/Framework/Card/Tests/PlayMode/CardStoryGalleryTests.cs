@@ -24,6 +24,7 @@ namespace TileStories.Tests
     // shine as frame sequences with the brightest frame's ratio; a Custom preview. Every render is judged with the rows' motion settled
     // (ElementMotion.Finish: a reveal starts transparent); the media elements and the motion are CardStoryMediaGalleryTests'. Renders in
     // TestEvidence/Card/Story/.
+    [Category("Card")]
     public class CardStoryGalleryTests
     {
         private const string ScenePath = FrameworkPaths.CardGalleryScene;
@@ -142,7 +143,7 @@ namespace TileStories.Tests
 
         // ---------------- every element x every option x both modes, on the page ----------------
 
-        [Ignore("redesign: every story element x option x mode on the render; M2 - the card onto the global tokens G1-G43")]
+        [Ignore("redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator EveryElementSheet_OnItsPage_EveryOptionDrawn_FitsAndReadsSevenToOne_InBothModes(
             [ValueSource(nameof(SheetContents))] string content, [Values("light", "dark")] string mode)
@@ -386,7 +387,7 @@ namespace TileStories.Tests
         // The Open Row's three emphases over the card's clock: plain never moves; nudge steps the chevron out NudgeFar and back, the words'
         // colour fixed; shine also sweeps a light across the words -- every glyph's tint on every frame >= 7:1 on the block's surface, the
         // brightest frame included (the frames saved for the eye); Reduce Motion draws shine as plain
-        [Ignore("redesign: the Open Row's emphases as frame sequences on the render; M2 - the card onto the global tokens G1-G43")]
+        [Ignore("redesign: the Open Row's emphases as frame sequences on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne([Values("plain", "nudge", "shine")] string emphasis,
             [Values("light", "dark")] string mode)

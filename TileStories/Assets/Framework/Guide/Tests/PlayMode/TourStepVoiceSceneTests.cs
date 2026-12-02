@@ -14,6 +14,7 @@ namespace TileStories.Tests
     // tour, its clip from the Addressables voice pack (the real 97798edb rendering), and the caption's words light as the clip's time
     // passes them -- through a silent ManualAudioOutput whose time the test sets, so no real-time wait decides a word. The development
     // panel's Play the tour's first step starts it with a real tap.
+    [Category("Guide")]
     public class TourStepVoiceSceneTests : SearchSceneFixture
     {
         private const string FunLine = "Hi! I'm Azu. Kings and queens lived right here, by the river, for a very long time. Want to see their palace?";

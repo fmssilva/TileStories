@@ -7,6 +7,7 @@ namespace TileStories.Editor.Tests
 {
     // The Page Chrome's pure rules (_3.3 S2c, R17.5): which parts a block page shows (the wall's defaults, the block's own override), and
     // which part of the one-line breadcrumb gives way first when the line is too long.
+    [Category("Card")]
     public class PageChromeRuleTests
     {
         private const float Floor = 10f;

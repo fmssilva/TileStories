@@ -7,6 +7,7 @@ namespace TileStories.Editor.Tests
 {
     // A day in 1700: the Day axis along a show's clock (DayShowRule). Ports tests/test14t.js [day] (its stills clause reads the
     // show moment's data: Stories') and the pure kernel of the browser check tests/test15b.js [day] (the show's own day as data).
+    [Category("WallTime")]
     public class WallTimeDayShowRuleTests
     {
         // Lab test14t [day] A day in 1700: dawn at its start, the morning by noon (42 %), dusk (74 %), night at its end; between, a

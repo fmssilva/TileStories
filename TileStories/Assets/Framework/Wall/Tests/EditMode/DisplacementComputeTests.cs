@@ -9,6 +9,7 @@ namespace TileStories.Tests
 {
     // Tier-0 EditMode tests for MarkerOverlapResolver.ComputeOffsets (spec _2.5 Section 12).
     // Pure screen-space math: fabricated positions + ids, no scene/camera.
+    [Category("Wall")]
     public class DisplacementComputeTests
     {
         private static DisplacementSettings DefaultSettings() => new DisplacementSettings

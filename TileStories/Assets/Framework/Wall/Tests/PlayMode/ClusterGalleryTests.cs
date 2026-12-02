@@ -61,6 +61,7 @@ namespace TileStories.Tests
         }
     }
 
+    [Category("Wall")]
     public class ClusterGalleryTests
     {
         private readonly List<GameObject> _tracked = new();

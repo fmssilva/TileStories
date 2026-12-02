@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // The card's ONE audio owner (_3.1 step 9A) on REAL clips: the LivingRoom fixture's 20 s tone and its two long narrations are loaded
     // through the real ResourcesMediaSource, so a clip really is held and given back. Only the sound DEVICE is a stand-in (a silent
     // ManualAudioOutput whose time moves when the test says) and the clock of a fade is a number: no audio time here is ever a wait.
+    [Category("Card")]
     public class CardAudioServiceTests
     {
         private const string Root = "LivingRoom/CardMedia";

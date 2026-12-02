@@ -18,6 +18,7 @@ namespace TileStories.Editor.Tests
     // (ASCII, app-agnostic, Editor Tab controls only, every drawn row and every option explained, nothing the
     // runtime contradicts), undo/redo of every field through the window's real history, the live Play Mode
     // fingerprints, the real OnGUI in every branch, and the Live Displacement Readout's wording.
+    [Category("PoiEditor")]
     public class DisplacementEditorTabTests
     {
         private const BindingFlags Static = BindingFlags.NonPublic | BindingFlags.Static;

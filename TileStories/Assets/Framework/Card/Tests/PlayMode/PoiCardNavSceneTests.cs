@@ -21,6 +21,9 @@ namespace TileStories.Tests
     // asking the host jumps through the same controller, and every jump raises one nav_jump event.
     public partial class PoiCardNavSceneTests : SearchSceneFixture
     {
+        // A fresh wall before every test: the search UI keeps its field and results between tests, no reset seam (red on a shared wall: Escape_WhileTheSearchFieldHoldsTheWords)
+        protected override string ReloadsEachTest => "the search UI keeps its field and results between tests, no reset seam (red on a shared wall: Escape_WhileTheSearchFieldHoldsTheWords)";
+
         // The key a test jump reports as its element (no navigation element exists yet: step 5 adds the first)
         private const string Element = "scene_test_element";
         private const string Lamp = "lamp";
@@ -66,9 +69,9 @@ namespace TileStories.Tests
         private IEnumerator Open(string poiId, SheetStopRule.Stop stop)
         {
             SelectionEventBus.Select(poiId);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Sheet.SetStop(stop);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Assert.AreEqual(stop, Sheet.Stop, "precondition: the card rests at " + stop);
             Assert.IsNotNull(Nav.Model, "precondition: the sheet built the card's navigation model");
         }

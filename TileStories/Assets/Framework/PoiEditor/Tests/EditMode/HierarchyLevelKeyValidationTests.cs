@@ -10,6 +10,7 @@ namespace TileStories.Tests
     // (spec _2_3 section 11b via _2.7 entry 2.3-j): covers BOTH failure modes --
     // unset key (new warning) and stale key reference (existing behaviour).
     // Pure data validation, no scene or rendering.
+    [Category("PoiEditor")]
     public class HierarchyLevelKeyValidationTests
     {
         private static TileStories.Editor.POIEditorToolWindow CreateWindowWithConfig(TileStories.Data.WallConfigData config)

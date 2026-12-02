@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
     // The unattended switch holds across entering and leaving Play Mode.
     // A named session and the run's own flag are both still on after entering and leaving Play. This project enters Play without a domain reload (Enter Play Mode Options), so a reload is held by the flag's home
     // instead: SessionState (EditorAutomationTests.TheSessionAndTheTestRun_LiveInSessionState).
+    [Category("Card")]
     public class UnattendedPlayModeTests
     {
         private string _begunBefore;

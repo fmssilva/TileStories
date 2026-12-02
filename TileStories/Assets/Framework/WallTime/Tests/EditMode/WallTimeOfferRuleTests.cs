@@ -5,6 +5,7 @@ using TileStories.Data;
 namespace TileStories.Editor.Tests
 {
     // The time's offers (TimeOfferRule). Ports tests/test14n.js [offers].
+    [Category("WallTime")]
     public class WallTimeOfferRuleTests
     {
         // Lab test14n [offers] the real hour offers dusk and night (never day or dawn, never the stop the wall is at, once)

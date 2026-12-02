@@ -13,6 +13,7 @@ namespace TileStories.Editor.Tests
     // A field of TileStories.Data is visitor text when it is marked [VisitorText] or holds a {lang, value} list (LocalizedEntry: that
     // shape only ever holds visitor words); it must be a List<ScopeCell> (`[{key, value}]`, key `<lang>` or `<lang>|<audience>`).
     // Today's other shapes are the shrink-only list below, each with the block that migrates it; a new field joins none of them.
+    [Category("TestKit")]
     public class WordCellsGuardTests
     {
         // - "Type.field": the visitor texts not yet in word cells, each with the block that migrates it

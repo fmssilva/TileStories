@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
     // The order a person sees kinds in (_3.1 step 11-fix, re-grounded by _3.2 step 1): grouped by family, the families by their
     // REGISTERED Order (no longer by which kind happened to be registered first), the kinds of a family in registration order.
     // All keeps plain registration order (the catalog's own order).
+    [Category("Card")]
     public class BlockRegistryOrderTests
     {
         private static BlockKindDefinition Kind(string key, string family) => new()

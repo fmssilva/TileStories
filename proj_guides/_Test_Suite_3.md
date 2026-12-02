@@ -210,11 +210,18 @@ Order: F1 + F4 (cheap, now, beside M2.0, test files only), then F2 + F3, then F5
 | tier | before | after F1-F4 | measured after F1-F4 (T1) | after F5 | after F6 |
 |---|---|---|---|---|---|
 | Feature (EditMode half + NavBar + Locate) | 3.0 + 8.6 min | 3.0 + ~3.5 | 3.0 + **3.5** (NavBar 131 s, Locate 80 s) | 3.0 + ~2.5 | 3.0 + ~2 |
-| CORE | 10.8 min (179 + 120) | **~6 min** (85 + full EditMode 2369) | **~9.0 min**: PlayMode 86 = 2.8 min + full EditMode 2522 = 6.2 min (the Live fixtures ~2.4 min of it; the suite grew since this audit) | ~4.5 | ~4 |
-| FULL | 51.1 min | **~41.5** | not run (the Architect's night FULL); PlayMode 1199 -> 1145 tests | **~26** | ~21-23 |
+| CORE | 10.8 min (179 + 120) | **~6 min** (85 + full EditMode 2369) | **~9.0 min**: PlayMode 86 = 2.8 min + full EditMode 2522 = 6.2 min (the Live fixtures ~2.4 min of it; the suite grew since this audit) | ~4.5; **measured (T1b): PlayMode 87 = 2.6 min** + full EditMode 2600 = 6.3 min | **measured (T1b): PlayMode 2.6 min** + full EditMode 8.6 min (machine under load; 6.3 an hour earlier) |
+| FULL | 51.1 min | **~41.5** | not run (the Architect's night FULL); PlayMode 1199 -> 1145 tests | **~26**; T1b estimate ~36 (about 154 shared-wall tests x 1.4 s + the F6 sites; 12 wall fixtures stay per-test, galleries not moved: ~7 min left there) | not run (no FULL in T1b) |
 
 Per fixture, measured (s, before -> after): NavBar 418 -> 131, PageChrome 120 -> 38, Story 56 -> 23, Hero 62 -> 40, Sections 77 -> 65,
 Locate 103 -> 80, ShowAfterReading 45 -> 29, Effects 62 -> 51, PoiCardScene 205 -> 182, HeroMeasure 19 -> 0 (skipped before set-up).
+Measured in T1b (s, S1 before -> F5 shared wall -> F6 condition waits; one machine, memory varied 1.6-9 GB, see the round report):
+- Shared wall: PoiCardScene 133 -> 92 -> 60/65, NavBar 133 -> 157 (1.6 GB free) -> 112/110, LiveUpdate 69 -> 96 (1.6 GB) -> 38, Sections 65 -> 59 -> 52,
+  ShowAfterReading 29 -> 24 -> 23, PageChrome 38 -> 29 -> 20, Story 23 -> 19 -> 15, TapZoom 36 -> 24 -> 22, Language 38 -> 33 -> 22, Model3D 49 -> 40 -> 37,
+  PlaceInAr 57 -> 49 -> 44, FullHeight 17 -> 15, Panorama 19 -> 14, Theme 14 -> 7, Chrome 11 -> 9, SheetDrag 15 -> 10.
+- Per-test (reason in the fixture): Nav 101 -> 91, Locate 80 -> 62, Pages 53 -> 44, Audio 40 -> 39, Hero 40 -> 36, Expandable 39 -> 33, Video 31 -> 27,
+  FullViewSiblings 23 -> 19, SearchSettingsField, SearchScene, SearchDemo, TimeControl (search UI / wall time: no reset seam).
+- Set-up per test: 1.47 s median (PoiCardScene) -> 0; reset 0.07-0.3 s. The ready wait reaches its 0.8 s cap on every load (markers still revealing): no gain there.
 
 ## 11. Not verified here
 - No run. Every "after" number is computed from per-test times in the runs above, not measured.

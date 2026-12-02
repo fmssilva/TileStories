@@ -6,6 +6,7 @@ namespace TileStories.Editor.Tests
     // DropCapRule (_3.3 S2a): where a drop-cap paragraph is cut -- the words filling N lines beside the raised letter, the rest under it. The
     // measure here is 1 unit per character, so every expected cut is arithmetic on the words (the real face's widths are the paragraph
     // component's, checked on the render by CardStoryGalleryTests).
+    [Category("Card")]
     public class DropCapRuleTests
     {
         private static float Chars(string run) => run.Length;

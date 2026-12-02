@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
 {
     // What changed between two stops (WhatChangedRule). Ports tests/test14t.js [changed] (its first two checks; the third is
     // WallTimeLoupeRuleTests').
+    [Category("WallTime")]
     public class WallTimeWhatChangedRuleTests
     {
         // test14t's patch box over the palace's region, painted at the rebuilding and today

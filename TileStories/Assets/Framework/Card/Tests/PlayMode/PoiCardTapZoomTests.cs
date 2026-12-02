@@ -23,6 +23,7 @@ namespace TileStories.Tests
 // (PoiCardHost.Clock) reads the same test time, so no slow frame can decide whether two taps fell inside one window.
     // (Not InputTestFixture: its reset re-enables the scene's shared UI actions against a fresh device set, which
     // throws inside InputSystemUIInputModule once another suite has used them.)
+    [Category("Card")]
     public class PoiCardTapZoomTests : SearchSceneFixture
     {
         private Touchscreen _screen;
@@ -87,7 +88,7 @@ namespace TileStories.Tests
         private IEnumerator OpenLampCard()
         {
             SelectionEventBus.Select("lamp");
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Assert.IsTrue(Card.Sheet.IsOpen, "precondition: the card is open");
             Assert.AreEqual(1f, ARZoomState.ZoomFactor, 1e-4f, "precondition: no zoom");
             Assert.IsTrue(Session.ZoomSettings.enabled && Session.ZoomSettings.double_tap_window_s > 0f, "precondition: the shipped wall has double-tap zoom");
@@ -344,7 +345,7 @@ namespace TileStories.Tests
         // stack. With REAL fingers: a vertical drag that starts on the statement scrolls the stack and answers nothing; a sideways
         // swipe from the same place answers True and does not scroll.
         [UnityTest]
-        [Ignore("S4a finding -- _Test_Suite_1.md F4: since S4a the vertical and the sideways halves never pass in one run under real Input System fingers; owner: the next card block")]
+        [Ignore("S4a finding -- _Test_Suite_1.md F4: since S4a the vertical and the sideways halves never pass in one run under real Input System fingers; owner: the next card block, M2b")]
         public IEnumerator TheLampsTrueFalseStatement_ARealVerticalFingerScrollsTheStack_AndAnswersNothing_ARealSidewaysSwipeAnswers()
         {
             // - the answer goes into a memory store: a test run must never write the developer's saved answers

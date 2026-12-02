@@ -14,6 +14,7 @@ namespace TileStories.Editor.Tests
     // and keeps no mutable static (MutableStaticScan, the detector StaticStateGuardTests uses), so it is tested in EditMode without a
     // scene and the Lab's `*-plan.js` port to it case for case. Unity maths types (Vector3, Color, Mathf) are allowed. A file that
     // breaks this is either fixed or in an allow-list below with why; a line the scan no longer needs fails, so the lists only shrink.
+    [Category("TestKit")]
     public class RulePurityTests
     {
         // - "path relative to Framework/ | word": the rule files that touch a scene type today, each with why

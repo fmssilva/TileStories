@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
     // ElementRefRule on The Painting's story (_3.3 R17.8): a reference resolves in each of its three scopes -- this block's Page, another
     // block of the same POI (found through its kind in the real registry), the POI's shared pool -- one level only (a reference to a
     // reference is invalid in every scope), and every way of pointing at nothing is Broken with its own reason.
+    [Category("Card")]
     public class ElementRefRuleTests
     {
         private PaintingStory _s;

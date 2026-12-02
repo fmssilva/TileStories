@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
     // _3.1 step 13: the Framework's SHIPPED default media library (CardMediaLibraryGenerator's real output, not a
     // fabricated instance) -- every promised key resolves, the whole generated set stays inside its size budget,
     // and it is reachable the same way a wall's own default library would be, through Resources.Load.
+    [Category("Services")]
     public class CardMediaLibraryGeneratorTests
     {
         [Test]

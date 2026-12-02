@@ -14,6 +14,7 @@ namespace TileStories.Tests
     // Phase B of the about family on the real LivingRoomScene: The Lamp's rich_text (and its glossary in Portuguese), pull_quote, status (the
     // marker's own ring), Show Category, the header picture looks switched live. Each block's own behaviour (quick_facts' looks, fun_fact's
     // flip, the parallax) is CardGalleryTests'. The fixture, its SetUp and the shared helpers are in PoiCardSceneTests.cs.
+    [Category("Card")]
     public partial class PoiCardSceneTests
     {
         [UnityTest]
@@ -34,7 +35,7 @@ namespace TileStories.Tests
             CollectionAssert.AreEqual(new[] { "The siege of 1147", "The royal palace", "After the earthquake" }, rich[3].Sections.Select(s => s.Heading.text), "sections");
 
             Sheet.Stack.Scroll.ScrollTo(rich[3].Root);
-            yield return CardTestInput.Settle(0.2f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.2f);
             yield return Capture("Card_Lamp_RichText");
         }
 
@@ -71,7 +72,7 @@ namespace TileStories.Tests
             Assert.IsFalse(CardTestInput.IsShown(quotes[1].Source, quotes[1].Root), "no source written: none shown");
 
             Sheet.Stack.Scroll.ScrollTo(quotes[0].Root);
-            yield return CardTestInput.Settle(0.2f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.2f);
             yield return Capture("Card_Lamp_PullQuotes");
         }
 
@@ -98,7 +99,7 @@ namespace TileStories.Tests
             Assert.AreEqual(marker.Picture, CardTestInput.BackgroundPictureName(status[0].Ring), "and the marker's picture");
             Assert.AreEqual("Intact", status[0].Level.text);
             Sheet.Stack.Scroll.ScrollTo(status[1].Root);
-            yield return CardTestInput.Settle(0.2f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.2f);
             yield return Capture("Card_Lamp_Status");
 
             // - the Editor's live push: outline mode per type, the lamp moved to Partial Damage

@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // block the card can scroll to (BlockRefRule.JumpTargets over the real built stack), so a pin never draws a dead jump -- nothing
     // picked, the title block, a pinned or footer look, a block waiting for Show After Reading and a deleted block all keep the pin's
     // own popup. The fixture: The Lamp's two hotspot blocks carry ONE Opens Block each, and no pin is left with a pick that goes nowhere.
+    [Category("Card")]
     public class HotspotPinRuleTests
     {
         private const string Lamp = "lamp";

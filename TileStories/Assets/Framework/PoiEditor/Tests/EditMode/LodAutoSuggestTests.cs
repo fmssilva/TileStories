@@ -5,6 +5,7 @@ namespace TileStories.Editor.Tests
     // Tier 0 pure-logic tests for LodAutoSuggest (section 6.2 of _2.4).
     // No scene, no EditorWindow -- just Assert on the returned LodSettings.
 
+    [Category("PoiEditor")]
     public class LodAutoSuggestTests
     {
         [Test]

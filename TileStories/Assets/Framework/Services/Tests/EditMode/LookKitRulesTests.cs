@@ -13,6 +13,7 @@ namespace TileStories.Editor.Tests
     // parts, inside its square, the petals turned, the Reveal's squeeze about the centre line), the Wave's path (v6's S handles reflected),
     // the Mosaic (v6's band, a seamless period), the Reveal (the row's place both ways, the tiles in order, Once, Reduce Motion) and the Drift (a seamless
     // loop, Reduce Motion still). And the kit's boundary: its assembly references nothing of the project, its sources name no card type
+    [Category("Services")]
     public class LookKitRulesTests
     {
         private static readonly Color Blue = new(0.1f, 0.3f, 0.6f, 1f);

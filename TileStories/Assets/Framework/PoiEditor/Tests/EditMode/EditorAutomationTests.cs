@@ -15,6 +15,7 @@ namespace TileStories.Tests
     // The unattended switch: its sources, the run hook, the chip and file picks.
     // The four sources, the named session's Begin / End in SessionState, the run hook that arms every test run, the POI Editor's
     // chip with its End button (a real window, real clicks) and a file pick that picks nothing.
+    [Category("PoiEditor")]
     public class EditorAutomationTests
     {
         private string _begunBefore;

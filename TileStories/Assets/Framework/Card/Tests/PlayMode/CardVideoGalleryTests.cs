@@ -19,6 +19,7 @@ namespace TileStories.Tests
     // over the card's real video service and sound coordinator. The video device is the gallery's ManualVideoOutput and video time moves only
     // through AdvanceVideo, so no assertion waits for a clip; what the screen shows is read off a real render (CardGalleryChecks.PixelAt). The
     // generic fit / contrast / tap-target / heading / render checks of every entry are CardGalleryTests' own (the video entries are in its list).
+    [Category("Card")]
     public class CardVideoGalleryTests
     {
         private const string ScenePath = FrameworkPaths.CardGalleryScene;

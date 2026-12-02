@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
     // pass): the wall font library's keys must actually reach the Font popups, and the Scene-view
     // rig preview must actually resolve a wall's font library the same way the running wall does.
     // Real code only, same reflection-driven pattern as DemoGridExclusivityTests.
+    [Category("PoiEditor")]
     public class LabelsAndFontsAuthoringTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

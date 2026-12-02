@@ -17,6 +17,7 @@ namespace TileStories.Tests
     // every look. The families: app chrome (the search pill: a chip over the camera), wall content (a picture in the look's motif under a
     // display title) and system notices (TsNotice) each read as ground, face and shape; every two differ in at least two (the Lab's
     // test15k [families]); no notice is glass, serif or drawn; no chrome takes a motif.
+    [Category("Services")]
     public class ComponentKitViewTests
     {
         private const int MaxFrames = 240;

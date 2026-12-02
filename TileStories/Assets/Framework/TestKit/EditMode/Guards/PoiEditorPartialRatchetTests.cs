@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // A new Editor drawer is a static `Draw(EditorPartContext)` in its domain's Editor/ folder (EditorPartRegistry), never a new
     // partial file of the window. A file declaring the partial class that is not listed fails; a listed file that no longer
     // declares it fails too (remove its line), so the list cannot grow back.
+    [Category("TestKit")]
     public class PoiEditorPartialRatchetTests
     {
         private const string Root = "Assets";

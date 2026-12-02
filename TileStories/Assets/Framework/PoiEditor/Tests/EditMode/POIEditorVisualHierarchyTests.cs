@@ -13,6 +13,7 @@ namespace TileStories.Tests
     // uncolored (editor-default foldout text via FoldoutDefaultColor). The
     // per-POI colored container is removed. These assertions prove the
     // intended wiring is on disk rather than absent due to a stale recompile.
+    [Category("PoiEditor")]
     public class POIEditorVisualHierarchyTests
     {
         private static Type WindowType => typeof(TileStories.Editor.POIEditorToolWindow);

@@ -7,6 +7,7 @@ namespace TileStories.Editor.Tests
     // FixtureTimes on a result tree shaped like this project's runs: the assembly, its no-namespace SetUpFixture (a class whose
     // children are namespaces), namespaces, fixtures holding plain cases and a parameterized method's suite, a fixture that ran
     // nothing; and the file's place next to the recorder's
+    [Category("TestKit")]
     public class FixtureTimesTests
     {
         private static FixtureTimes.Node Case(string name, int passed, int failed = 0, int skipped = 0) =>

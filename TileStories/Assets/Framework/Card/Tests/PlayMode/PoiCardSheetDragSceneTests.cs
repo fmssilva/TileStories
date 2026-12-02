@@ -46,9 +46,9 @@ namespace TileStories.Tests
         protected IEnumerator Open(SheetStopRule.Stop stop)
         {
             SelectionEventBus.Select(Lamp);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Sheet.SetStop(stop);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Assert.AreEqual(stop, Sheet.Stop, "precondition: the card rests at " + stop);
             Assert.AreEqual(Sheet.Stops.HeightOf(stop), Sheet.TargetHeight, Exact, "precondition: at that stop's height");
         }
@@ -69,6 +69,7 @@ namespace TileStories.Tests
     //   - the SPEED decides, not only the distance: the same 30 units up from Peek stay at Peek slowly and reach Half as a flick
     //   - a drag past the top holds at Full; one pulled below 60 % of the peek closes the card through CloseRequested, as the X does
     //   - the top strip takes nothing at touch-down; once a move is clearly vertical the sheet follows it from where the finger went down
+    [Category("Card")]
     public class PoiCardSheetDragSceneTests : PoiCardSheetDragSceneFixture
     {
         [Category("Core")]

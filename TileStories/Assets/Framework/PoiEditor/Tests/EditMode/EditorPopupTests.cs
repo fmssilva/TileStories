@@ -15,6 +15,7 @@ namespace TileStories.Tests
     // The ONE non-blocking popup kind (EditorPopup), driven for real: real windows on screen, real
     // mouse clicks and key presses sent with SendEvent, the real POI Editor factories and config
     // history. Every help (i), Details note, symbol picker, "Aa" label style and notice uses it.
+    [Category("PoiEditor")]
     public class EditorPopupTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

@@ -8,6 +8,7 @@ namespace TileStories.Tests
     // Tier-0 tests for SuggestedSearchesManager: live category distribution,
     // recent-first surfacing and the top-N cap
     // (spec _2.6 section 13).
+    [Category("Find")]
     public class SuggestedSearchesManagerTests
     {
         private WallConfigData _config;

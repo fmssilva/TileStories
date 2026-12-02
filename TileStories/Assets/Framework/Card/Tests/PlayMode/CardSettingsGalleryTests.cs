@@ -19,6 +19,7 @@ namespace TileStories.Tests
     // card and the panel it opens, driven by REAL pointer events. The gallery wall offers English + Portuguese (one and three languages in a
     // test each); the harness re-shows the entry in the language picked (the wall's card does the same through PoiCardHost, and the mode
     // switch, proven in PoiCardThemeSceneTests). Also the fit: the title ends before the buttons, on three structurally different headers.
+    [Category("Card")]
     public class CardSettingsGalleryTests
     {
         private const string ScenePath = FrameworkPaths.CardGalleryScene;
@@ -93,7 +94,7 @@ namespace TileStories.Tests
         // _3.3 S4 third round (v5) + _Test_Suite_1.md F2: settings is a thin "sliders" mark in a 36 pt glass disc at the bar's right, level with
         // the X at its left, a whole touch target; off the hero its mark reads at 7:1 on its glass over the darkest AND the lightest backdrop
         // (over the hero's picture it is measured on the render: PoiCardChromeMarksSceneTests)
-        [Ignore("redesign: the settings mark's glass disc and its contrast on the render; M2 - the card onto the global tokens G1-G43")]
+        [Ignore("redesign: the settings mark's glass disc and its contrast on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator TheSettingsButton_IsASlidersMarkInAGlassDisc_FingerSized_ReadsAt7To1_LevelWithTheX_AtTheRight([Values("light", "dark")] string mode)
         {

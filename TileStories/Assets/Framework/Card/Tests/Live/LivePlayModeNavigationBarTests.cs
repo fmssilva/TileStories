@@ -21,6 +21,7 @@ namespace TileStories.Editor.Tests
     // OPEN card through the live-sync path every Detail Card row uses (DrawConfigMutationScope -> the card applier -> CardHost.Of(WallSession).ApplyCardSettings
     // -> the host's rebind): real typing of a group's name shows as that group's words on the bar, a real click on a group's trash takes it
     // off the bar, an option picked (Indicator: Pill) changes how the chosen group is drawn, and Ctrl+Z walks each back on the running card.
+    [Category("Card")]
     public class LivePlayModeNavigationBarTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

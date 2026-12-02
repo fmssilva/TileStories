@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
 {
     // The sweep between two stops (TimeRule.Sweep, TimeRule.SweepAt). Ports tests/test14h.js [sweep], one Lab check split by its
     // clauses.
+    [Category("WallTime")]
     public class WallTimeSweepTests
     {
         private TimeRule _time;

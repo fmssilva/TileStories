@@ -15,6 +15,7 @@ namespace TileStories.Editor.Tests
     // The App tab's design-system drawers in the real POI Editor window.
     // App > 1.2 Design system and 1.3.1 Actions in the real POI Editor window: every part drawn open on the App tab without writing,
     // and an edit made through the window's own mutation scope is one Undo step that marks the wall unsaved and lands in app/design.json.
+    [Category("Services")]
     public class DesignSystemEditorTabTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

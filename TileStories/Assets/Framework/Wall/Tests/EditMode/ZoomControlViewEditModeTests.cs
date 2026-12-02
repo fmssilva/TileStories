@@ -21,6 +21,7 @@ namespace TileStories.Tests
     // reflect-calling the private handlers to prove they drive the REAL
     // ARZoomController -> observable ARZoomState. Button's own ClickEvent->clicked
     // dispatch is Unity's responsibility, not ours.
+    [Category("Wall")]
     public class ZoomControlViewEditModeTests
     {
         private const string UxmlPath = FrameworkPaths.ZoomControlUxml;

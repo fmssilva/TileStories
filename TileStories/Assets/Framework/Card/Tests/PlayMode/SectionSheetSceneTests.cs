@@ -21,7 +21,8 @@ namespace TileStories.Tests
     // the family with its blocks' count and minutes, in both languages, its words on the pill (D8), not sticky; a jump to a section lands
     // on its sheet's top with the opener in view and the spy naming it; the opener's words >= 7:1 on the RENDER in both modes; captures for
     // the eye. Not Core: the Cards look is an option, and CORE guards the shipped default (the Open sections, PoiCardSectionsSceneTests).
-    [Ignore("redesign: the family glass sheets and their openers on the Cards look; M2 - the Cards container look, superseded by Open")]
+    [Category("Card")]
+    [Ignore("redesign: the family glass sheets and their openers on the Cards look; the Cards container look, superseded by Open, M2b")]
     public class SectionSheetSceneTests : SearchSceneFixture
     {
         // This fixture's subject is the CARDS look (the family glass sheets, the block frame, the moving light): the framework's default is
@@ -57,11 +58,11 @@ namespace TileStories.Tests
         protected IEnumerator Open(string poi, SheetStopRule.Stop stop = SheetStopRule.Stop.Full)
         {
             SelectionEventBus.Clear();
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             SelectionEventBus.Select(poi);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Sheet.SetStop(stop);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Assert.IsTrue(Sheet.IsOpen, "precondition: " + poi + "'s card is open");
         }
 

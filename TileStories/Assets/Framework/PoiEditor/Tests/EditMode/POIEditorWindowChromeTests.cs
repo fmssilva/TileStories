@@ -13,6 +13,7 @@ namespace TileStories.Tests
     // buttons now carry that help). All three are source-text checks -- the same
     // pattern as POIEditorVisualHierarchyTests -- so a future agent cannot
     // reintroduce the clutter silently.
+    [Category("PoiEditor")]
     public class POIEditorWindowChromeTests
     {
         private static string ReadSource(string assetsRelativePath)

@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
     // The developer-only demo card's decisions (_3.1 step 12), from plain data: which builds may show it, which POI it asks for, which stop it
     // rests at, and when its request counts as new. Pure, so every combination is asserted here; PoiCardLiveUpdateTests proves the card really
     // opens (PlayMode, the real scene).
+    [Category("Card")]
     public class CardDemoRuleTests
     {
         private static readonly List<POIData> Pois = new() { new POIData { id = "lamp" }, new POIData { id = "painting" } };

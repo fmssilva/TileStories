@@ -17,6 +17,7 @@ namespace TileStories.Editor.Tests
     // own view stays bound and keeps its files; leaving unbinds that view BEFORE the takeover gives its files back and returns it to the pool;
     // the full view survives a rebind of the same point (a language switch, a live edit, reduce motion) and closes for another point, Back,
     // a lowered card and a block not on the card. The owners handed over and back with real input are PoiCardExpandableSceneTests'.
+    [Category("Card")]
     public class BlockFullViewTests
     {
         private const string FrameworkStringsPath = FrameworkPaths.CardStrings;

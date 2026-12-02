@@ -15,6 +15,7 @@ namespace TileStories.Editor.Tests
     // (real OnGUI, real scroll view, real DrawFramedFoldout indent scope -- the exact stack
     // that once shifted the checkbox hit area off its glyph), and the click is a real
     // MouseDown + MouseUp pair sent to that host. No mocks: the assertion reads the config.
+    [Category("PoiEditor")]
     public class HierarchyTableClickTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

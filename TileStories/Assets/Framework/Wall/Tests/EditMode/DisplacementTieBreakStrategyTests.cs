@@ -7,6 +7,7 @@ namespace TileStories.Tests
 {
     // Tier-0 EditMode tests for DisplacementTieBreakStrategy (spec _2.5 Section 7, correction 2.5-g).
     // Pure decision logic: no scene, no camera, no MonoBehaviour.
+    [Category("Wall")]
     public class DisplacementTieBreakStrategyTests
     {
         [Test]

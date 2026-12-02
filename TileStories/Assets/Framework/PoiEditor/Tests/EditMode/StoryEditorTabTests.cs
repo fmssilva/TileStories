@@ -17,6 +17,7 @@ namespace TileStories.Editor.Tests
     // and a drag, each a one-tick gesture (40-testing 4.2.3): Specific Marker > The Painting > Card Content > its shipped story (17 rows).
     // Every action is read back from the config AND through the card's own rules (ElementPreviewRule, BlockSurfaces, PageChromeRule), is one
     // undo step taken back by a real Ctrl+Z, and lights the unsaved flag; drawing alone writes nothing.
+    [Category("PoiEditor")]
     public class StoryEditorTabTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

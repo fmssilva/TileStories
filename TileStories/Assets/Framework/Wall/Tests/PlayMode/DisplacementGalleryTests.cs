@@ -10,6 +10,7 @@ using TileStories.Wall;
 namespace TileStories.Tests
 {
     // Automated Phase A tests driven by DisplacementGalleryDefinitions.Entries (40-testing §4.4)
+    [Category("Wall")]
     public class DisplacementGalleryTests
     {
         private GameObject _camGO;

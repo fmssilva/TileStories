@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // place_in_ar's placement (_3.1 step 10B.1): the pure pose rule (ArPlacementRule) and the ONE owner (ArPlacementService) over a
     // ManualArWall and the REAL Framework model `default:azulejo_arch` (a real Resources load and instantiate, released through a counting
     // ScopedMediaSource, so "nothing left behind" is a count of live loads and children, not a promise).
+    [Category("Card")]
     public class ArPlacementTests
     {
         private const float Tolerance = 1e-4f;

@@ -9,6 +9,7 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
+    [Category("Wall")]
     [Category("Core")]
     public class MarkerViewRuntimeTests
     {

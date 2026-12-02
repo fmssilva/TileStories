@@ -5,6 +5,7 @@ using TileStories.Wall;
 namespace TileStories.Tests
 {
     // Tier-0 EditMode unit tests for MarkerLayout.ScreenPixelsToWorld conversion math (spec _2.5 §4/§12).
+    [Category("Wall")]
     public class MarkerLayoutPxConversionTests
     {
         private GameObject _camGO;

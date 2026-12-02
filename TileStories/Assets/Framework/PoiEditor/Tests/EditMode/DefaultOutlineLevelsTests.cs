@@ -13,6 +13,7 @@ using TileStories.Data;
 
 namespace TileStories.Editor.Tests
 {
+    [Category("PoiEditor")]
     public class DefaultOutlineLevelsTests
     {
         [Test]

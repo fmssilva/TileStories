@@ -4,6 +4,7 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
+    [Category("Wall")]
     public class EditorCameraLookTests
     {
         // Fixed deltaTime to keep assertions deterministic.

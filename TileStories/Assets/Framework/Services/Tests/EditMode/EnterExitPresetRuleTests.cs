@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
     // The shared enter and exit presets (decision 4; M2 step 0 #5) on the Lab's motion tokens, gated by MotionRule (services/motion.js:
     // an entrance plays at Follow and Calm, Reduced dissolves or cuts) and a look's still form (the On-tap float: rises, its buttons
     // pop one after another; Reduced a fade; still shown at once: test15j [enter]'s kernels)
+    [Category("Services")]
     public class EnterExitPresetRuleTests
     {
         // look: 0 Premium light, 2 Playful light (LabThemeExpected.Looks)

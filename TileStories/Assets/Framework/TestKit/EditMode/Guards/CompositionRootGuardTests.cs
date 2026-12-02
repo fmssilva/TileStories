@@ -14,6 +14,7 @@ namespace TileStories.Editor.Tests
     // `<Domain>Actions.Register(ActionRegistry)` or `<Domain>Registrations.Register(WallDocumentFamilyRegistry)` must also add its line
     // there. Found by reflection over the shipping runtime assemblies (SourceRoots.RuntimeAssemblies): each such Register is run on an
     // empty registry, and every key it adds must be in the composed one. A domain with no such class passes.
+    [Category("TestKit")]
     public class CompositionRootGuardTests
     {
         // Every public static `void Register(<registry>)` of a type whose name ends with the suffix, as (type name, call)

@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
     // story's structure; a template holds structure only (no words, no files); a block made from one gets copies (fresh ids, the looks);
     // Re-apply adds exactly the template rows a block lacks, in their template place, never touching a row it has; template keys are never
     // handed to a new template while a block still names them.
+    [Category("PoiEditor")]
     public class BlockTemplatesTests
     {
         private WallConfigData _config;

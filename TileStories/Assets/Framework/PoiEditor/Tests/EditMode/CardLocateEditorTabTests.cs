@@ -15,6 +15,7 @@ namespace TileStories.Editor.Tests
     // Size, Float), each with its (i), right after Navigation, at their defaults; drawing writes nothing (an old config with no locate block,
     // an out-of-range Size); a Style / Colour pick writes its field only, one undo step; a REAL drag of Size and a REAL click on Float, one
     // undo step each; the help texts ASCII
+    [Category("PoiEditor")]
     public class CardLocateEditorTabTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

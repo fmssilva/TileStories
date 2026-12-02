@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
     // What a tour step says (TourLineRule), on the LivingRoom's real data: the reference place's written tour (places/painting.json,
     // the Lab's step g0) and the words table's mascot name. The Fun line in English is exactly the line voicebench rendered, so its key
     // is the clip M1's voiced step plays.
+    [Category("Guide")]
     public class TourLineRuleTests
     {
         private static GuideStep FirstStep() => TourLineRule.FirstToured(TestWall.Load().pois).tour.steps[0];

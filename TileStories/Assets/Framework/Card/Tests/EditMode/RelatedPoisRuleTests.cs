@@ -8,6 +8,7 @@ namespace TileStories.Tests
 {
     // The related block's picks (_3.1 step 7B): manual / same_category / nearest (RelatedPoisRule.Pick) and
     // next_along_wall (RelatedPoisRule.NextAlongWall, WallAxisRule's own rule)
+    [Category("Card")]
     public class RelatedPoisRuleTests
     {
         private static POIData Poi(string id, string category, Vector3 position) =>

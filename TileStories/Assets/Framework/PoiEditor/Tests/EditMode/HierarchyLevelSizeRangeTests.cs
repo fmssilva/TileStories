@@ -6,6 +6,7 @@ namespace TileStories.Tests
 {
     // Tier 0 tests for MarkerHierarchyResolver.ValidateHierarchyLevelSizeRange --
     // pure static validation logic, no scene, no editor-window instance.
+    [Category("PoiEditor")]
     public class HierarchyLevelSizeRangeTests
     {
         // Builds a HierarchyLevelEntry by key + size. priority is left unset so

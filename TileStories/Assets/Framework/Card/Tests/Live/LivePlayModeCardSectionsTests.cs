@@ -21,6 +21,7 @@ namespace TileStories.Editor.Tests
     // POI Editor window reach the OPEN card through the live-sync path every Detail Card row uses (DrawConfigMutationScope -> the card applier
     // -> CardHost.Of(WallSession).ApplyCardSettings): a REAL drag of Sections > Tint Depth deepens every open section's tint, Replay Once reaches its sections,
     // Navigation Bar > Locate Button off takes the button away; Ctrl+Z walks each back on the running card
+    [Category("Card")]
     public class LivePlayModeCardSectionsTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

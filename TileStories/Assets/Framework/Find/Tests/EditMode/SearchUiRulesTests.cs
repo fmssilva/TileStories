@@ -17,6 +17,7 @@ namespace TileStories.Editor.Tests
     // alpha rule, zoom-on-select, which panels show, the one result set (search + filters + relax), the
     // facet evaluator and tray, the results list, the minimap layout and view, the detail card, the search
     // bar, voice, and the search demo's layout. Views are the real classes built into a plain VisualElement.
+    [Category("Find")]
     public class SearchUiRulesTests
     {
         [SetUp]

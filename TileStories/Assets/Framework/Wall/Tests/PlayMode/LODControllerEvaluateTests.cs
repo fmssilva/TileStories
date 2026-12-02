@@ -16,6 +16,7 @@ using UnityEditor;
 
 namespace TileStories.Tests
 {
+    [Category("Wall")]
     [Category("Integration/Block6Displacement")]
     public class LODControllerEvaluateTests
     {

@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
 {
     // The card's long-text markup and glossary (_3.1 section 6): paragraphs at blank lines, [[term]] and
     // [[shown words|term]], the author's own characters never read as tags, definitions by language.
+    [Category("Card")]
     public class GlossaryMarkupTests
     {
         [Test]

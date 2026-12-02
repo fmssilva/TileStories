@@ -7,6 +7,7 @@ namespace TileStories.Editor.Tests
     // _3.1 step 13: CardMediaLibrary (the ScriptableObject lookup), CardMediaLibraryLookup (wall-over-Framework
     // resolution order) and ResourcesMediaSource's "default:<key>" handling. Pure, no Resources.Load involved --
     // libraries and assets are built in memory and released with Object.DestroyImmediate.
+    [Category("Services")]
     public class CardMediaLibraryTests
     {
         private static Texture2D _wallImage, _frameworkImage;

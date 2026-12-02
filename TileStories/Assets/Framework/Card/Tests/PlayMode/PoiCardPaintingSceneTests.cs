@@ -21,6 +21,7 @@ namespace TileStories.Tests
     //   - every authored block of The Painting shows, in the order the card's own builder gives, its title in English and Portuguese
     //   - Lamp - Residential draws its contents block and nothing of its card is left out
     //   - renders at 390 px: The Painting in EN and PT at Half and Full, and Lamp - Residential's contents block
+    [Category("Card")]
     public class PoiCardPaintingSceneTests : SearchSceneFixture
     {
         protected const string Painting = "painting";
@@ -64,18 +65,18 @@ namespace TileStories.Tests
             if (SelectionEventBus.CurrentPoiId != poi)
             {
                 SelectionEventBus.Clear();
-                yield return CardTestInput.Settle();
+                yield return CardTestInput.UntilSettled(Card.Sheet);
                 SelectionEventBus.Select(poi);
-                yield return CardTestInput.Settle();
+                yield return CardTestInput.UntilSettled(Card.Sheet);
             }
             Scroll.scrollOffset = Vector2.zero;
             Sheet.SetStop(stop);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Assert.AreEqual(stop, Sheet.Stop, "precondition: the card rests at " + stop);
             float rest = Sheet.Stops.HeightOf(Sheet.Stop);
             for (int frame = 0; frame < 600 && Mathf.Abs(Sheet.Root.layout.height - rest) > OnePixel; frame++) yield return null;
             Assert.AreEqual(rest, Sheet.Root.layout.height, OnePixel, "precondition: the sheet rests at its " + stop + " height");
-            yield return CardTestInput.Settle(0.3f);
+            yield return CardTestInput.UntilSettled(Card.Sheet, 0.3f);
         }
 
         // ---------------- The Painting's card ----------------
@@ -123,7 +124,7 @@ namespace TileStories.Tests
 
         // ---------------- Lamp - Residential: the whole domain on one card ----------------
 
-        [Ignore("redesign: the Contents block (nav_contents) drawn on The Lamp; the kept navigation elements' rebuild (after the pilot)")]
+        [Ignore("redesign: the Contents block (nav_contents) drawn on The Lamp; the kept navigation elements' rebuild after the pilot, M12a")]
         [UnityTest]
         public IEnumerator LampResidential_DrawsItsContentsBlock_AndNothingOfItsCardIsLeftOut()
         {

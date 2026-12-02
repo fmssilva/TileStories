@@ -20,6 +20,7 @@ namespace TileStories.Tests
     //   - pages: one section at a time -- the end of a SHORT section (Listen: one block, it fits) is not the card; only once every
     //     section was read to its end does the question show. Tabs park sections the same way (CardLayoutView.Reading): the rule's case by
     //     case is CardLocalStateTests.TheCard_IsRead_WhenTheShownPartIsAtItsEnd_AndEverySectionSetAsideWasReadToItsEnd
+    [Category("Card")]
     public class PoiCardShowAfterReadingSceneTests : SearchSceneFixture
     {
         private const string Lamp = "lamp";
@@ -55,9 +56,9 @@ namespace TileStories.Tests
         private IEnumerator OpenFull()
         {
             SelectionEventBus.Clear();
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             SelectionEventBus.Select(Lamp);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Sheet.SetStop(SheetStopRule.Stop.Full);
             float rest = 0f;
             for (int frame = 0; frame < 600; frame++)

@@ -14,6 +14,7 @@ namespace TileStories.Editor.Tests
     // taxonomy row by key. A plain popup shows index 0 for a key it cannot find and writes index 0
     // back on the next pass, so merely opening a POI whose key went stale (row deleted, typo in the
     // JSON) silently rewrote it. ReferencePopupOptions keeps the stale key as "<key> (missing)".
+    [Category("PoiEditor")]
     public class PoiReferencePopupTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

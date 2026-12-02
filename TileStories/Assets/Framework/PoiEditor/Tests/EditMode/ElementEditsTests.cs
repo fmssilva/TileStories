@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
     // ElementEdits (_3.3 S3a) -- every edit the story's Editor makes -- on The Painting's SHIPPED story (block_19, 17 rows) with the card's
     // own registries: what each edit writes, what the card's rules then read (the Automatic preview, links, overrides, reading time), and
     // that row ids are never handed out twice.
+    [Category("PoiEditor")]
     public class ElementEditsTests
     {
         private WallConfigData _config;

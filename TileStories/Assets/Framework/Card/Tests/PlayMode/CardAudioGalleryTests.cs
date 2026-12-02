@@ -20,6 +20,7 @@ namespace TileStories.Tests
     // sound device is the gallery's silent ManualAudioOutput and audio time moves only through AdvanceAudio, so no assertion waits
     // for a clip. The generic fit / contrast / tap-target / heading / render checks of every entry are CardGalleryTests' own
     // (the audio entries are in the same list).
+    [Category("Card")]
     public class CardAudioGalleryTests
     {
         private const string ScenePath = FrameworkPaths.CardGalleryScene;

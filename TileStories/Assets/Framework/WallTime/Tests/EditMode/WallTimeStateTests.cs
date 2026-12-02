@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
 {
     // The one clock (TimeState). Ports tests/test14f.js [clock], and the pure kernels of the browser checks tests/test14z.js [ids]
     // (stop ids survive an Accept and its Undo) and [rules] (home after a pause).
+    [Category("WallTime")]
     public class WallTimeStateTests
     {
         private TimeRule _time;

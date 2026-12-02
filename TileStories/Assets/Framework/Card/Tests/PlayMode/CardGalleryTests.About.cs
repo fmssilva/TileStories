@@ -18,6 +18,7 @@ namespace TileStories.Tests
 {
     // Phase A promises of the about family (_3.1 section 3): rich_text, quick_facts, fun_fact, status, process_steps, swatches, actions,
     // pull_quote, and the header's picture looks. The fixture, its SetUp and the shared helpers are in CardGalleryTests.cs.
+    [Category("Card")]
     public partial class CardGalleryTests
     {
         // ---------------- rich_text ----------------

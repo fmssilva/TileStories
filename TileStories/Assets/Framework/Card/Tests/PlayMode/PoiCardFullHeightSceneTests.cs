@@ -15,6 +15,7 @@ namespace TileStories.Tests
     //     layer inside it); Leave A Camera Strip: the card's --ts-sheet-top-gap of camera above it; Peek and Half never move
     //   - either way the visitor can still lower it: a real drag down on the grabber (real touch events, the drag's own clock) and the
     //     system Back each take it from Full to Half; the X closes it
+    [Category("Card")]
     public class PoiCardFullHeightSceneTests : SearchSceneFixture
     {
         private const string Lamp = "lamp";
@@ -38,11 +39,11 @@ namespace TileStories.Tests
             var copy = ConfigCopy();
             copy.card_settings.container.full_height = fullHeight;
             CardHost.Of(Session).ApplyCardSettings(copy);
-            yield return CardTestInput.Settle(0.3f);
+            yield return CardTestInput.UntilSettled(Card.Sheet, 0.3f);
             if (SelectionEventBus.CurrentPoiId != Lamp)
             {
                 SelectionEventBus.Select(Lamp);
-                yield return CardTestInput.Settle();
+                yield return CardTestInput.UntilSettled(Card.Sheet);
             }
             Sheet.SetStop(SheetStopRule.Stop.Full);
             yield return RestAt(SheetStopRule.Stop.Full);

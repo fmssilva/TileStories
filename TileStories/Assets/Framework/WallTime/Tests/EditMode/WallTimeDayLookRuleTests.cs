@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
 {
     // The day's looks (DayLookRule): the blend by the Day axis, a painting pixel under a look, a glide's pace. Ports
     // tests/test14n.js [day] and the pure clause of the browser check tests/test14z.js [looks] (Dusk reads warm).
+    [Category("WallTime")]
     public class WallTimeDayLookRuleTests
     {
         private TimeRule _time;

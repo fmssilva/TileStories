@@ -11,6 +11,7 @@ namespace TileStories.Tests
     // The build gates' one policy and the real gates under an unattended run.
     // BuildGateRule, then the real gates: a developer-only switch ON or
     // stand-in markers in the scene fail the build with the reason; -allowDevSwitches warns and builds; attended, the gate asks.
+    [Category("AppShell")]
     public class BuildGateRuleTests
     {
         private GameObject _anchor;

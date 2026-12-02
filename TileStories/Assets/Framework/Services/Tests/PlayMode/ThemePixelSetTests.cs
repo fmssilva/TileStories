@@ -306,6 +306,7 @@ namespace TileStories.Tests
 
     // The gallery part of the set: block looks over the token colours (hero header, text, status ramp, media, a quiz, the audio player), the
     // full view, the mini-player
+    [Category("Services")]
     [Explicit("a measurement: run by name before and after a change that must move no pixel")]
     public class ThemePixelSetGalleryTests
     {
@@ -378,6 +379,7 @@ namespace TileStories.Tests
     }
 
     // The real card on the wall: The Lamp at Half and at Full, cropped to the sheet (the markers behind it animate)
+    [Category("Services")]
     [Explicit("a measurement: run by name before and after a change that must move no pixel")]
     public class ThemePixelSetSceneTests : SearchSceneFixture
     {

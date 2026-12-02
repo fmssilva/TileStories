@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
     // The UI cues: the rule's gates, patterns and defaults, and the service.
     // The UI cues (App > 1.2.5; the Lab's phone/feedback.js feedback): UiCueRule's gates, patterns and the Lab's six defaults, and
     // UiCueService over the null haptics port and an isolated visitor store (its two switches, one moment, the shipped clips).
+    [Category("Services")]
     public class UiCueTests
     {
         private ICardStateStore _storeBefore;

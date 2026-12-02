@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
     // the call never throws. The gated (Game-view-only) and per-key branches are exercised live by a
     // human per _2.3_Marker_Hierarchy.md's Playmode guide -- Input System device state cannot be
     // synthesized from an Editor test without a real OS input event.
+    [Category("Wall")]
     public class DevCameraInputTests
     {
         [Test]

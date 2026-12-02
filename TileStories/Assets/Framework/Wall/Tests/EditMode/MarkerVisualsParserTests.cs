@@ -5,6 +5,7 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
+    [Category("Wall")]
     public class MarkerVisualsParserTests
     {
         [Test]

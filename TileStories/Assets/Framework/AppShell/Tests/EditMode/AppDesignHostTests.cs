@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // The boot's action registry and the wall's app/design.json, as a file and as applied.
     // The app's composition: the boot's one action registry (AppActions), and the wall's app/design.json (AppDesignSettings) as a file,
     // as a live push and as what AppDesignHost hands ThemeController and UiCueService.
+    [Category("AppShell")]
     public class AppDesignHostTests
     {
         private string _styleBefore;

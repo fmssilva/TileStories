@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // DeviceStateStore, and a test run never reads or clears the developer's own (the S2c review: a "dark" picked while playing by hand
     // coloured a test's card). Proven three ways: the run's store is not the app's; the source names PlayerPrefs only in the store itself
     // (production) and in the store's own test (tests, on fresh wall ids); and the scan is proven to catch a planted use.
+    [Category("TestKit")]
     public class VisitorStateIsolationTests
     {
         private const string Root = "Assets";

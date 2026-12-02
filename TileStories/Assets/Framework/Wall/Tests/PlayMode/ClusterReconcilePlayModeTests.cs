@@ -14,6 +14,7 @@ namespace TileStories.Tests
 {
     // PlayMode companion to ClusterReconcileTests: the two Dissolve tests that reach
     // Destroy() in SweepStaleClusterViews must run here (Destroy is illegal in EditMode).
+    [Category("Wall")]
     public class ClusterReconcilePlayModeTests
     {
         private const string ClusterPrefab = FrameworkPaths.ClusterPrefab;

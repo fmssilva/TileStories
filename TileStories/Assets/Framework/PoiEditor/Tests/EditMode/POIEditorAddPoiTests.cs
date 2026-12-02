@@ -8,6 +8,7 @@ using TileStories.Data;
 namespace TileStories.Tests
 {
     // Tier-0 EditMode tests for the POI header rename (pencil button).
+    [Category("PoiEditor")]
     public class POIHeaderRenameTests
     {
         // An unshown window instance. EditorWindow.GetWindow parks a real dock
@@ -113,6 +114,7 @@ namespace TileStories.Tests
     }
 
     // Tier-0 tests for the rename key decision table (Enter/Esc double-press bug).
+    [Category("PoiEditor")]
     public class PoiRenameKeysTests
     {
         [Test]
@@ -173,6 +175,7 @@ namespace TileStories.Tests
     }
 
     // Tier-0 EditMode tests for the "Add POI" button (Step 19).
+    [Category("PoiEditor")]
     public class POIEditorAddPoiTests
     {
         // Unshown window instance -- CreateInstance never docks a tab, so no

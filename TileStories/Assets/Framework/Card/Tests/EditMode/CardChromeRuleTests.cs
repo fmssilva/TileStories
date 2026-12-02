@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
     // heading and two lines beside the strip, one line beside the footer, the strip giving way first -- at The Lamp's measured numbers and just above them.
     // Since step 7a the bottom area is a PAIR (the footer and the bottom bar under it): one floor for both, they go and come back together,
     // and Show Navigation At = Full Only hides the bar alone at Half (it is navigation; the footer is not).
+    [Category("Card")]
     public class CardChromeRuleTests
     {
         // The Lamp at 390 x 844, measured at step 5b (PoiCardChromeSceneTests measures them again on the real card): the sheet at Half and

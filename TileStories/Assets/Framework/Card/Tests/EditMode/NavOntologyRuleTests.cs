@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
     // NavOntologyRule (_3.2 step 2, section 2.5) case by case, on the REAL built-in kind definitions: which block is a navigation
     // target (rule 1, each exclusion read from the kind's own definition), Show Navigation From (rule 3, with its clamp), the direct
     // jump of a single target (rule 4) and the bar's More slot (rule 5, with its clamp). CardNavModelTests runs them on The Lamp.
+    [Category("Card")]
     public class NavOntologyRuleTests
     {
         private static BlockKindDefinition Def(string kind)

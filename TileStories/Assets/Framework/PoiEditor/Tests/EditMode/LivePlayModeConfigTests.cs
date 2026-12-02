@@ -16,6 +16,7 @@ namespace TileStories.Editor.Tests
     // Effects applier driving a REAL WallSession with REAL POI_Marker prefabs (built the same way
     // OrientationWallSessionIntegrationTests builds one). The preview-grid rebuild needs Destroy and
     // is proven in PlayMode (EffectsPreviewSpawnerTests); these tests keep the grid off.
+    [Category("PoiEditor")]
     public class LivePlayModeConfigTests
     {
         private const string MarkerPrefabPath = FrameworkPaths.MarkerPrefab;

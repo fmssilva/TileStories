@@ -10,6 +10,7 @@ namespace TileStories.Tests
     // The live LOD readout (LOD > Test): LodStats counts one evaluation's final units, the window turns
     // them into text. Pure: fabricated units in each state the pipeline can leave a marker in. The same
     // counts on REAL markers are asserted by LodWallSceneTests.
+    [Category("Wall")]
     public class LodStatsTests
     {
         private static readonly List<LodBandEntry> Bands = new()

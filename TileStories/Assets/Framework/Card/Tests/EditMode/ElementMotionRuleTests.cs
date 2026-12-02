@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // view, how rows that enter together follow one another, a reveal's pose frame by frame, parallax inside a frame's room, the slow zoom and
     // the pan there and back, the ONE row that moves by itself, Reduce Motion as a rule; a frame's proportion and an arch's top; where a
     // snapping strip rests. The numbers are a phone's (an 844 pt view) and every expectation is worked out from the rule's own constants.
+    [Category("Card")]
     public class ElementMotionRuleTests
     {
         private const float View = 844f;

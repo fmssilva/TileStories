@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
     // The video side of the media seam (_3.1 step 9B) on REAL files: the media rule for video, the LivingRoom fixture clip through the real
     // ResourcesMediaSource (loaded, counted, given back), the import settings that keep it small in a build, and the Phase A gallery's
     // generated clips matching the lengths CardGalleryDefinitions promises.
+    [Category("Card")]
     public class VideoMediaTests
     {
         private const string Root = "LivingRoom/CardMedia";

@@ -6,6 +6,7 @@ namespace TileStories.Editor.Tests
 {
     // Tier 0 of LitBlockRule: the block whose centre is nearest the line LineFraction down the viewport, among the blocks that show any
     // part of themselves. A 600 px viewport over three 400 px blocks with 24 px gaps (tops 0 / 424 / 848)
+    [Category("Card")]
     public class LitBlockRuleTests
     {
         private const float Viewport = 600f;

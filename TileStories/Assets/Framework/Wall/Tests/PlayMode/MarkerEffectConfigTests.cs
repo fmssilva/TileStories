@@ -17,6 +17,7 @@ namespace TileStories.Tests
     // same Time.time). Structural "which effect is on" checks read the public state of the
     // effect components; the level matrix uses the real LivingRoom config plus a synthetic
     // sweep of every ripple x halo x pulse combination.
+    [Category("Wall")]
     public class MarkerEffectConfigTests
     {
         private const float Tolerance = 0.002f;

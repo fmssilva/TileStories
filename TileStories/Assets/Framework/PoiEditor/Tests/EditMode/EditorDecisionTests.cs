@@ -21,6 +21,7 @@ namespace TileStories.Tests
     // (under the project's Temp/ folder, never the shipped config), the real Clear Rig /
     // Load & Populate / Delete POI / unverify / Play / Build gate code. Rule under test: EVERY
     // button of EVERY question does exactly what its label says -- one test per button.
+    [Category("PoiEditor")]
     public class EditorDecisionTests
     {
         // The generic tests' own question (the registered ones are the framework's: EditorQuestions.All)

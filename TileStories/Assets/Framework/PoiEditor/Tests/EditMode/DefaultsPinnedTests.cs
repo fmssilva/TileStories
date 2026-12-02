@@ -16,6 +16,7 @@ namespace TileStories.Editor.Tests
     // silently changes every wall that omitted it. This pins JsonUtility.ToJson(new T()) of every record a wall's data holds (the types
     // reachable from WallConfigData) in Data/defaults_pinned.json. Changing an initializer fails here: add a migration step that writes the
     // old value into the walls that relied on it, or say in the golden file's update that every wall takes the new default.
+    [Category("PoiEditor")]
     public class DefaultsPinnedTests
     {
         public static readonly string GoldenPath = TestPaths.PoiEditorTestsEditMode + "/Data/defaults_pinned.json";

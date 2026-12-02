@@ -16,6 +16,7 @@ namespace TileStories.Tests
     // established idiom (see POIHeaderRenameTests) of building the window via
     // ScriptableObject.CreateInstance rather than EditorWindow.GetWindow, so nothing
     // leaks into the user's real editor layout.
+    [Category("PoiEditor")]
     public class OrientationEditModePreviewTests
     {
         private POIEditorToolWindow _window;

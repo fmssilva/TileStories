@@ -17,6 +17,7 @@ namespace TileStories.Tests
     // the wall's own config: block_35 (numbered) and block_36 (loupes) each carry ONE Opens Block, read from it below, never re-typed. A pick
     // that leads nowhere (the title block, a footer look, a deleted block, a block waiting for Show After Reading) draws no jump -- the spot
     // keeps its popup -- pushed through the live seam like an Editor edit.
+    [Category("Card")]
     public partial class PoiCardNavSceneTests
     {
         private const string NumberedHotspots = "block_35";

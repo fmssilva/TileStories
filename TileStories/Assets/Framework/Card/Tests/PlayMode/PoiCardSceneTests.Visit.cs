@@ -34,7 +34,7 @@ namespace TileStories.Tests
             Assert.AreEqual(Mathf.Clamp01((places.Axis.Along(viewer) - min) / (max - min)), strip.YouShare, 1e-4f, "the scene camera is the visitor");
             Assert.IsTrue(CardTestInput.IsShown(strip.You, strip.Root), "'You are here' shows in the app");
             Sheet.Stack.Scroll.ScrollTo(strip.Root);
-            yield return CardTestInput.Settle(0.2f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.2f);
             yield return Capture("Card_Lamp_WallLocator_Strip");
 
             var neighbours = locators[1];
@@ -51,7 +51,7 @@ namespace TileStories.Tests
             try
             {
                 yield return CardTestInput.Tap(neighbours.Root.panel, neighbours.Left.worldBound.center);
-                yield return CardTestInput.Settle();
+                yield return CardTestInput.UntilSettled(Sheet);
             }
             finally { SelectionEventBus.OnMarkerSelected -= probe; }
             CollectionAssert.AreEqual(new[] { "lamp_military" }, raised, "one OnMarkerSelected, the event a marker tap raises");
@@ -97,7 +97,7 @@ namespace TileStories.Tests
             Assert.AreEqual("castle_map", bridge.NowMap.Texture?.name, "today's side: the map");
             Assert.AreEqual(Header.TitleText, bridge.ThenTitle.text);
             Sheet.Stack.Scroll.ScrollTo(bridge.Root);
-            yield return CardTestInput.Settle(0.2f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.2f);
             yield return Capture("Card_Lamp_TodayMap_Bridge");
 
             LiveSettings.languages = new System.Collections.Generic.List<string> { "pt", "en" };
@@ -118,7 +118,7 @@ namespace TileStories.Tests
             try
             {
                 yield return CardTestInput.TapInReach(Sheet, target);
-                yield return CardTestInput.Settle();
+                yield return CardTestInput.UntilSettled(Sheet);
             }
             finally { SelectionEventBus.OnMarkerSelected -= probe; }
         }
@@ -219,7 +219,7 @@ namespace TileStories.Tests
             CollectionAssert.AreEqual(new[] { "time", "ticket", "access", "location", "light", "info" }, info.Rows.Select(r => CardIcons.KeyOf(r.Icon)));
             CollectionAssert.AreEqual(new[] { "Open", "Tickets", "Getting in", "Where", "Best light", "Good to know" }, info.Rows.Select(r => r.Label.text));
             Sheet.Stack.Scroll.ScrollTo(info.Root);
-            yield return CardTestInput.Settle(0.2f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.2f);
             yield return Capture("Card_Lamp_PracticalInfo");
         }
     }

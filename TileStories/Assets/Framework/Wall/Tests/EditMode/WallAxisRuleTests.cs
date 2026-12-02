@@ -9,6 +9,7 @@ using TileStories.Wall;
 namespace TileStories.Tests
 {
     // "Along the wall" (_3.1 step 7B): the ONE rule wall_locator and related read
+    [Category("Wall")]
     public class WallAxisRuleTests
     {
         private static List<float> AlongAll(WallAxis axis, IEnumerable<Vector3> positions) => positions.Select(axis.Along).ToList();

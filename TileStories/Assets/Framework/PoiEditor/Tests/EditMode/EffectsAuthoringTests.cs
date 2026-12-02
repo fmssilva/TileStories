@@ -17,6 +17,7 @@ namespace TileStories.Editor.Tests
     // MarkerHierarchyResolver, the shipped LivingRoom config, the constants the window shows.
     // Round trip and undo/redo walk EffectDefaults BY REFLECTION, so a field added later is covered
     // without touching this file.
+    [Category("PoiEditor")]
     public class EffectsAuthoringTests
     {
         private const BindingFlags Static = BindingFlags.NonPublic | BindingFlags.Static;

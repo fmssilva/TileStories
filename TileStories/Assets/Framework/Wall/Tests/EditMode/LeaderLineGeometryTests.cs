@@ -6,6 +6,7 @@ namespace TileStories.Editor.Tests
 {
     // The pure geometry of a leader line (MarkerLeaderLine): where an elbow bends and where the line stops
     // at a label's text edge. The drawn line on real markers is covered by DisplacementRealMarkerTests.
+    [Category("Wall")]
     public class LeaderLineGeometryTests
     {
         [Test]

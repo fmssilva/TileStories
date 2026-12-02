@@ -26,6 +26,7 @@ namespace TileStories.Tests
     // then invoking the private SpawnPOIs() directly - this avoids racing the real
     // LoadConfigCoroutine/IWallTracker lifecycle, which every other integration test in this
     // codebase also avoids for the same reason.
+    [Category("Wall")]
     [Category("Core")]
     public class OrientationWallSessionIntegrationTests
     {

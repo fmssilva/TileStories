@@ -6,6 +6,7 @@ namespace TileStories.Tests
 {
     // Tier-0 tests for RecentSearchesManager: recency ordering, count cap, dedup,
     // persistence round-trip and whitespace handling (spec _2.6 section 13).
+    [Category("Find")]
     public class RecentSearchesManagerTests
     {
         // Each test starts on an empty device store of its own: never the developer's PlayerPrefs (DeviceStateStore)

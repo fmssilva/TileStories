@@ -22,6 +22,7 @@ namespace TileStories.Editor.Tests
     // Live Play Mode for the POI Detail Card (_3.1 step 12): a card_settings edit or a POI's card edit made in the POI Editor window reaches the
     // OPEN card of the running scene. Two layers here: the applier's fingerprint (pure: every leaf of the card's config, by reflection, changes it and
     // nothing else does), and the real thing -- the real window, real typing and clicks, the real wall scene in Play Mode, the open card read back.
+    [Category("Card")]
     public class LivePlayModeCardTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

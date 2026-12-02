@@ -8,6 +8,7 @@ namespace TileStories.Tests
     // The run's one hook (TestRunBoundary) armed EditorAutomation before Play Mode, so the Play gate
     // and every Editor question answer Cancel instead of opening a dialog. Read by reflection: a PlayMode assembly cannot reference
     // the Editor assembly.
+    [Category("TestKit")]
     public class UnattendedRunTests
     {
         [Test, Category("Core")]

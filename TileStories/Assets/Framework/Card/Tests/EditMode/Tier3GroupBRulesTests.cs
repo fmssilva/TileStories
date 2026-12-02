@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
 {
     // The pure rules of Tier 3 group B (_3.1 step 8B): poll, collect, dialogue and show_on_wall -- what each block shows, how its numbers
     // are read, what it stores -- and how the card's builder uses them. Nothing here touches a view.
+    [Category("Card")]
     public class Tier3GroupBRulesTests
     {
         private static List<LocalizedEntry> En(string value) => new() { new LocalizedEntry { lang = "en", value = value } };

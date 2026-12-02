@@ -22,6 +22,7 @@ namespace TileStories.Tests
     // OrientationWallSessionIntegrationTests (WallSession on an inactive GameObject, private fields
     // injected by reflection, SpawnPOIs invoked directly) -- 40-testing.md 4.2.1: the seam between the
     // config switch and the spawner is what these tests exist to prove.
+    [Category("Wall")]
     public class EffectsPreviewSpawnerTests
     {
         private const string MarkerPrefabPath = FrameworkPaths.MarkerPrefab;

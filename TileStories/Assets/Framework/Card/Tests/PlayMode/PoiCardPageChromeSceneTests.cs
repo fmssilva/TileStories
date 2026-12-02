@@ -19,6 +19,7 @@ namespace TileStories.Tests
     // Phase B -- The Painting's story page: a real tap on Back returns to the card at its stop and scroll; real taps on the foot's Previous /
     //   Next cards turn the page and the cards name the neighbours; the hero picture's left and right PIXELS are the phone's edges while the
     //   text keeps its 16 pt gutter; another block's page (the gallery) wears the same chrome; The Painting's story video plays in place
+    [Category("Card")]
     public class PoiCardPageChromeSceneTests : SearchSceneFixture
     {
         private const string Painting = "painting";
@@ -37,17 +38,17 @@ namespace TileStories.Tests
             var copy = ConfigCopy();
             copy.card_settings.languages = language == "en" ? copy.card_settings.languages : new System.Collections.Generic.List<string> { language, "en" };
             CardHost.Of(Session).ApplyCardSettings(copy);
-            yield return CardTestInput.Settle(0.3f);
+            yield return CardTestInput.UntilSettled(Card.Sheet, 0.3f);
             ThemeController.SetMode(mode);
             if (SelectionEventBus.CurrentPoiId != Painting)
             {
                 SelectionEventBus.Clear();
-                yield return CardTestInput.Settle();
+                yield return CardTestInput.UntilSettled(Card.Sheet);
                 SelectionEventBus.Select(Painting);
-                yield return CardTestInput.Settle();
+                yield return CardTestInput.UntilSettled(Card.Sheet);
             }
             Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             float rest = Sheet.Stops.HeightOf(SheetStopRule.Stop.Full);
             for (int frame = 0; frame < 600 && Mathf.Abs(Sheet.Root.layout.height - rest) > OnePixel; frame++) yield return null;
             CardTestInput.HoldTheWallStill(Sheet);
@@ -298,7 +299,7 @@ namespace TileStories.Tests
 
         private static float Distance(Color a, Color b) => Mathf.Abs(a.r - b.r) + Mathf.Abs(a.g - b.g) + Mathf.Abs(a.b - b.b);
 
-        [Ignore("redesign: the 16 pt text gutter on the render (G4 makes it 20); M2 - the card onto the global tokens G1-G43")]
+        [Ignore("redesign: the 16 pt text gutter on the render (G4 makes it 20); the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator AFullBleedPicture_ReachesThePhonesEdges_WhileTheTextKeepsItsGutter()
         {

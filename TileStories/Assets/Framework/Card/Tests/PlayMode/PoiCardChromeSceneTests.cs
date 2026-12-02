@@ -12,6 +12,7 @@ namespace TileStories.Tests
     // The card's chrome (_3.2 step 5b, CardChromeRule + CardChromeView) on the REAL LivingRoomScene, The Lamp's real card, the wall's
     // DEFAULT navigation settings and real input: nothing of the bottom area shows at peek (read past the hero at Full first, then
     // lowered), and Reduce Motion leaves no slide on it.
+    [Category("Card")]
     public class PoiCardChromeSceneTests : SearchSceneFixture
     {
         protected const string Lamp = "lamp";
@@ -48,9 +49,9 @@ namespace TileStories.Tests
         protected IEnumerator Open(string poiId, SheetStopRule.Stop stop)
         {
             SelectionEventBus.Select(poiId);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Sheet.SetStop(stop);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Assert.AreEqual(stop, Sheet.Stop, "precondition: the card rests at " + stop);
             yield return Rested();
         }

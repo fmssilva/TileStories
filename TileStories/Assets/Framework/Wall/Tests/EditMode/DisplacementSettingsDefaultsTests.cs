@@ -8,6 +8,7 @@ namespace TileStories.Tests
     // directly, no scene and no MonoBehaviour. The WallSession.DisplacementSettings
     // accessor merely projects _config?.displacement_settings (mirrors LodSettings) and
     // is covered transitively once Block 6 wires the resolver against it.
+    [Category("Wall")]
     public class DisplacementSettingsDefaultsTests
     {
         private DisplacementSettings _settings;

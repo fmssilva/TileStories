@@ -22,6 +22,7 @@ namespace TileStories.Editor.Tests
     // and that only the owning domain's applier fired. What the runtime DOES with a swapped settings
     // object is proven separately: LodRealPipelineTests (LOD off restores, clusters), the demo-field tests
     // below, and ARZoom tests.
+    [Category("PoiEditor")]
     public class LodZoomLiveSyncTests
     {
         private const string MarkerPrefabPath = FrameworkPaths.MarkerPrefab;

@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
     // The kinds' icons (_3.2 step 17a, BlockKindDefinition.IconKey): what a sibling chip of the full view shows, so a visitor tells a 360
     // panorama from a gallery without opening either. Every kind has one the card's icon set draws; the registry refuses a kind without
     // one; and the kinds that can be siblings of one section never share an icon -- the whole point of a chip is that two of them differ.
+    [Category("Card")]
     public class KindIconTests
     {
         [Test]

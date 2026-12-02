@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // The card's status colour (_3.1 step 5b) comes from the MARKERS' outline rule, on the SHIPPED wall's own Outline
     // Types table: the same colour and line style as the POI's marker ring in every outline mode, the tokens only when
     // the wall draws no ring. Palettes are configured exactly as WallSession does (MarkerVisualSettings.ApplyPalettes).
+    [Category("Card")]
     public class CardStatusRuleTests
     {
         private static WallConfigData Shipped(string mode)

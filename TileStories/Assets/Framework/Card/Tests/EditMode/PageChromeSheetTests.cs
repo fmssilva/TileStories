@@ -16,6 +16,7 @@ namespace TileStories.Editor.Tests
     //   - the top bar: a Back arrow that draws no word, its tooltip the card's own words (EN + PT), the breadcrumb on one line's parts
     //   - the foot: Previous / Next naming the neighbouring pages in the card's words, one card at either end, none for a page alone
     //   - the wall's two switches hide the breadcrumb / the foot, and a block's own override replaces them for that block's page only
+    [Category("Card")]
     public class PageChromeSheetTests
     {
         private const string FrameworkStringsPath = FrameworkPaths.CardStrings;

@@ -14,6 +14,7 @@ namespace TileStories.Tests
     // real button immediately to its right, width = max(MinRowWidth,
     // min(remaining visible panel, MaxRowWidth)). No source-text checks; this
     // asserts on the actual measured layout produced by a real IMGUI pass.
+    [Category("PoiEditor")]
     public class POIEditorAddButtonRowRenderTests
     {
         private sealed class AddButtonRowHarness : EditorWindow

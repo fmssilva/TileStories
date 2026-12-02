@@ -10,6 +10,7 @@ namespace TileStories.Tests
     // Verifies the shared UI Toolkit PanelSettings contract (1c deliverable): one
     // shared panel settings for ALL screen-space UI Toolkit screens, scaled to
     // 390x844 reference (iPhone 14 Pro base) per 10-structure Shared/ spec.
+    [Category("Services")]
     public class PanelSettingsTests
     {
         private const string AssetPath = FrameworkPaths.PanelSettings;

@@ -9,6 +9,7 @@ namespace TileStories.Editor.Tests
 {
     // Pure logic of the Effects domain, tested with plain `new` data (40-testing 4.2): the per-effect
     // switches, the editor's usage / dropdown text, and the preview grid's cell list and placement.
+    [Category("PoiEditor")]
     public class EffectsUsageAndPreviewLayoutTests
     {
         [TearDown]

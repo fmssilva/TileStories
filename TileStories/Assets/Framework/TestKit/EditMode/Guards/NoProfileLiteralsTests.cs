@@ -15,6 +15,7 @@ namespace TileStories.Editor.Tests
     // here: the styles from the theme's `style` knob (Theme.default.asset); audience and depth join when M2 declares them. A look or a
     // text that differs by option is a cell (ProfileValues), never an `if (style == "playful")`. Today's hits = a ratchet list that
     // only shrinks. Comments are blanked; a literal is matched whole, case-insensitively.
+    [Category("TestKit")]
     public class NoProfileLiteralsTests
     {
         private const string StyleKnob = "style";

@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
     // Tier 0 of the navigation model the card's sections read (_3.2 sections 2.5 and 3), on the SHIPPED LivingRoom wall through the real
     // BlockStackBuilder and the shared registry: each section's icon and colour (none under a format), the kinds' words and colours, and
     // every target found in its section and kind in every Block Order.
+    [Category("Card")]
     public class NavTopElementRulesTests
     {
         protected const string Lamp = "lamp";

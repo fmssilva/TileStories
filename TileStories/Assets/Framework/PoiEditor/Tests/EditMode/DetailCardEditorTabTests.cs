@@ -220,6 +220,7 @@ namespace TileStories.Editor.Tests
     // window (PoiEditorWindowHost): real clicks, real typing, real Ctrl+Z / Ctrl+Y through the window's own config
     // history. Every card_settings field is walked by reflection; the texts and the field drawers are guarded so a
     // new kind or a new field cannot slip in without help or without an Editor row.
+    [Category("PoiEditor")]
     public class DetailCardEditorTabTests : DetailCardEditorTabFixture
     {
         // ---------------- the tab ----------------

@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // _3.3 P4.4a: the header's bar and hero, pure -- HeroRule (the hero's height, when the bar shows the title, whether the hero is in
     // view), HeroMotionRule (pan, zoom, parallax, the words' rise and fade, reduce motion), HeroActionsRule (which blocks the hero draws
     // at its foot), the chrome's hero layer (CardChromeRule) and the header's new fields
+    [Category("Card")]
     public class HeroRulesTests
     {
         [Test]

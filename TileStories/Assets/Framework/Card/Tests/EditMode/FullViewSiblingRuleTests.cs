@@ -17,6 +17,7 @@ namespace TileStories.Editor.Tests
     //   - a family of one (The Lamp's Listen: the audio guide alone) has none, nor does a block that is no target (the header, the sources)
     //   - an app kind that does not list Expandable is no sibling, and opens alone
     //   - Group By = format: the section is the format the card shows, so a video's siblings are the card's other video
+    [Category("Card")]
     public class FullViewSiblingRuleTests
     {
         private const string Lamp = "lamp";

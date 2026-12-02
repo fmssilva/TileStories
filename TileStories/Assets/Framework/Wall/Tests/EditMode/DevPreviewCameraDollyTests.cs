@@ -7,6 +7,7 @@ namespace TileStories.Editor.Tests
     // Pure math for the demo grids' scroll-zoom + WASD/mouse-drag pan (DevPreviewCameraDolly),
     // shared by EffectsPreviewFocus and OutlinePreviewFocus. No MonoBehaviour, no Input -- Input
     // polling (DevCameraInput) is proven live in EffectsPreviewSpawnerTests/OutlinePreviewRenderTests.
+    [Category("Wall")]
     public class DevPreviewCameraDollyTests
     {
         // ---------------- zoom ----------------

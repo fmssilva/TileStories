@@ -22,6 +22,7 @@ namespace TileStories.Tests
     // reason ZoomImageBlockView exposes ZoomAbout for its own tests) -- the pointer-tracking code that turns a real
     // second finger into that same call is plain, inspectable C# (OnPointerMove), not re-derived here. Generic fit /
     // contrast / tap-target / heading / render checks of every entry are CardGalleryTests' own.
+    [Category("Card")]
     public class ModelTurntableGalleryTests
     {
         private const string ScenePath = FrameworkPaths.CardGalleryScene;

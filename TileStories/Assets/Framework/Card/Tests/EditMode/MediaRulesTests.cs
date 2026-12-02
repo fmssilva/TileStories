@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // The picture fields' rules (_3.1 step 7): MediaPathRule (what a stored path may be), the path the Editor stores for a
     // picked file, and how BlockStackBuilder / BlockFieldReader use the rule -- a required picture that is outside the
     // media folder or not a picture hides its block (InvalidMedia), a gallery row with such a picture is left out.
+    [Category("Card")]
     public class MediaRulesTests
     {
         [Test]

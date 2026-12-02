@@ -18,6 +18,7 @@ namespace TileStories.Tests
     // Lamp's card in the other language in place (the sheet's stop and the stack's scroll kept), the pick is remembered for the wall's other
     // points, a text missing in the shown language reads the wall's FIRST language (and the other way round), and the developer's Preview
     // Language moves the open card live. The card's state is an in-memory store: the run never touches the developer's saved pick.
+    [Category("Card")]
     public class PoiCardLanguageSceneTests : SearchSceneFixture
     {
         private PoiCardSheetView Sheet => Card.Sheet;
@@ -27,9 +28,9 @@ namespace TileStories.Tests
         private IEnumerator OpenFull(string poiId)
         {
             SelectionEventBus.Select(poiId);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             // - a tap during the rise lands where the chip was: wait for the sheet to REST (an unfocused Editor runs fewer frames per second)
             for (int frame = 0; frame < 600 && Mathf.Abs(Sheet.Root.layout.height - Sheet.Stops.Full) > 0.5f; frame++) yield return null;
         }

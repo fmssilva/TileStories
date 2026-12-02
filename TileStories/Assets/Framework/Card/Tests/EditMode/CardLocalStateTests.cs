@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
 {
     // The card's one local state store (_3.1 step 8A): CardLocalState's scoping, its reading of a damaged store, its reset, on
     // the in-memory store AND on the real PlayerPrefs one (a new instance = the app restarted), plus the pure "content seen" rule.
+    [Category("Card")]
     public class CardLocalStateTests
     {
         // ---------------- scoping ----------------

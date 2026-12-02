@@ -14,6 +14,7 @@ namespace TileStories.Editor.Tests
     // The voice packs made again from the Lab's rendered lines (VoicePackImporter, VoicebenchSets) on the real voicebench output and
     // the real LivingRoom: the reader keeps voicebench's keys and word times, the wall's tours ask for exactly their lines, and an
     // import leaves the clip, its manifest and their Addressables entries where the voiced step loads them, the same on every run.
+    [Category("Guide")]
     public class VoicePackImporterTests
     {
         private static string VoiceSetsText => File.ReadAllText(Path.Combine(EditorPaths.VoicebenchOut, "voicesets.js"), Encoding.UTF8);

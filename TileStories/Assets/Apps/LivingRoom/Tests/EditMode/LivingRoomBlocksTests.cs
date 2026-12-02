@@ -21,6 +21,7 @@ namespace TileStories.LivingRoom.Tests
     // real registries, the real POI Editor window and the shipped config: the kind and the service are there in Edit Mode (no Play Mode),
     // the Editor lists and draws the kind, the builder judges its fields, its view reads the service through the context, and the
     // Framework assemblies never reference the app.
+    [Category("LivingRoom")]
     public class LivingRoomBlocksTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

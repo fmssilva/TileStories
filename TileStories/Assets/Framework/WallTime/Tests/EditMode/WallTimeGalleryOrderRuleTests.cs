@@ -7,6 +7,7 @@ namespace TileStories.Editor.Tests
 {
     // The Gallery by date (GalleryOrderRule). Ports the Gallery clause of tests/test14t.js [session]'s third check (its pairs
     // clause is Games', PORT_MAP.md).
+    [Category("WallTime")]
     public class WallTimeGalleryOrderRuleTests
     {
         // test14t's records: a 1890, b c. 1662, c today, n none

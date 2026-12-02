@@ -14,6 +14,7 @@ namespace TileStories.Tests
     // 15). Driven by OrientationGalleryDefinitions.Entries, spawned through the same
     // OrientationGalleryHarness.SpawnEntry path the visual harness uses -- the composition
     // guarantee 40-testing.md 4.2.1 asks for (a real call site, not a hand-built stand-in).
+    [Category("Wall")]
     public class OrientationGalleryTests
     {
         private GameObject _camGO;

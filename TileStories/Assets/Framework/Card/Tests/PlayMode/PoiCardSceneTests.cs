@@ -27,7 +27,7 @@ namespace TileStories.Tests
         private IEnumerator Select(string poiId)
         {
             SelectionEventBus.Select(poiId);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Sheet);
         }
 
         [UnityTest]
@@ -57,7 +57,7 @@ namespace TileStories.Tests
         {
             yield return Select("lamp");
             yield return CardTestInput.Drag(Sheet.Handle, -(Sheet.Stops.Half - Sheet.Stops.Peek), slowSheet: Sheet);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Sheet);
             Assert.AreEqual(SheetStopRule.Stop.Half, Sheet.Stop);
             Assert.LessOrEqual(Sheet.Root.resolvedStyle.height, Sheet.Layer.layout.height * 0.40f + 1f, "half never passes 40% of the screen");
             // - _3.3 S4a: the hero is the whole sheet at Full, its words at its foot -- Half shows the hero's top, the words wait below
@@ -67,7 +67,7 @@ namespace TileStories.Tests
             yield return Capture("Card_Lamp_Half");
 
             yield return CardTestInput.Drag(Sheet.Handle, -(Sheet.Stops.Full - Sheet.Stops.Half), slowSheet: Sheet);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Sheet);
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop);
             var container = ConfigCopy().card_settings.container;
             Assert.AreEqual(SheetStopRule.FullTopGap(container.full_height, CardTestInput.TokenPx("--ts-sheet-top-gap")),
@@ -86,7 +86,7 @@ namespace TileStories.Tests
             yield return Select("lamp");
             Assert.IsTrue(Host.TopShown, "peek: the search bar shows");
             yield return CardTestInput.Drag(Sheet.Handle, -(Sheet.Stops.Half - Sheet.Stops.Peek), slowSheet: Sheet);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Sheet);
             Assert.AreEqual(SheetStopRule.Stop.Half, Sheet.Stop);
             Assert.IsTrue(Host.TopShown, "half: the search bar shows");
             Assert.AreSame(Sheet.Root.panel, top.panel, "precondition: one shared panel, one coordinate space");
@@ -94,7 +94,7 @@ namespace TileStories.Tests
             Rect bar = top.worldBound;
 
             yield return CardTestInput.Drag(Sheet.Handle, -(Sheet.Stops.Full - Sheet.Stops.Half), slowSheet: Sheet);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Sheet);
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "a real drag up to full");
             Assert.IsFalse(Host.TopShown, "full: the search bar steps aside");
             Assert.Less(Sheet.Root.worldBound.yMin, bar.yMax, "precondition: the full card reaches into where the bar was (the overlap 6C removes)");
@@ -105,21 +105,21 @@ namespace TileStories.Tests
             yield return Capture("Card_Lamp_Full_SearchAside");
 
             SelectionEventBus.Select("lamp_military");
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Sheet);
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "another POI keeps the stop");
             Assert.IsFalse(Host.TopShown, "...and the bar stays aside");
 
             yield return CardTestInput.Drag(Sheet.Handle, Sheet.Stops.Full - Sheet.Stops.Half, slowSheet: Sheet);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Sheet);
             Assert.AreEqual(SheetStopRule.Stop.Half, Sheet.Stop);
             Assert.IsTrue(Host.TopShown, "back at half: the bar is back");
             Assert.GreaterOrEqual(Sheet.Root.worldBound.yMin, top.worldBound.yMax, "...above the card");
 
             SetStopFull();
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Sheet);
             Assert.IsFalse(Host.TopShown);
             Press(Sheet.CloseButton);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Sheet);
             Assert.IsFalse(Sheet.IsOpen);
             Assert.IsTrue(Host.TopShown, "the card closed at full: the bar is back");
             Assert.AreEqual(ConfigCopy().pois.Single(p => p.id == "lamp").name, Host.Root.Q<TextField>("search-field").value, "with the visitor's query still in it");
@@ -150,7 +150,7 @@ namespace TileStories.Tests
                 yield return CardTestInput.Wheel(stack.Scroll.contentViewport, 12f, frames: 4);
                 heroTitleBottom = headerView.HeroTitleBottom();
             }
-            yield return CardTestInput.Settle(0.4f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.4f);
             Assert.Greater(stack.Scroll.scrollOffset.y, headerView.HeroTitleBottom(), "precondition: the real wheel scrolled the hero's title away (offset "
                 + stack.Scroll.scrollOffset.y + ", title bottom " + headerView.HeroTitleBottom() + ")");
             Assert.IsTrue(headerView.BarTitleShown && stack.BarShowsTitle, "the bar carries the title now");
@@ -163,7 +163,7 @@ namespace TileStories.Tests
 
             for (int i = 0; i < 12 && stack.Scroll.scrollOffset.y > 0.01f; i++)
                 yield return CardTestInput.Wheel(stack.Scroll.contentViewport, -40f, frames: 4);
-            yield return CardTestInput.Settle(0.4f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.4f);
             Assert.AreEqual(0f, stack.Scroll.scrollOffset.y, 0.01f, "wheeled back to the top");
             Assert.IsFalse(headerView.BarTitleShown, "at the top: the hero carries the title again");
             Assert.AreEqual(bar, stack.HeaderSlot.worldBound.height, 0.5f, "the bar is the same row");
@@ -174,7 +174,7 @@ namespace TileStories.Tests
                 yield return CardTestInput.Wheel(stack.Scroll.contentViewport, 12f, frames: 4);
             Assert.IsTrue(stack.BarShowsTitle, "precondition: scrolled away again");
             SelectionEventBus.Select("lamp_military");
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Sheet);
             Assert.IsFalse(stack.BarShowsTitle, "another POI's card opens with its hero carrying the title");
         }
 
@@ -255,7 +255,7 @@ namespace TileStories.Tests
         {
             yield return Select("lamp");
             Sheet.SetStop(SheetStopRule.Stop.Half);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Sheet);
             int built = Sheet.Stack.CreatedViewCount;
 
             yield return Select("lamp_military");
@@ -339,7 +339,7 @@ namespace TileStories.Tests
         {
             yield return Select(poiId);
             Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Sheet);
         }
 
         private System.Collections.Generic.List<string> ShownKinds() =>
@@ -463,10 +463,10 @@ namespace TileStories.Tests
             Assert.AreEqual("A", people[0].Monogram.text);
 
             Sheet.Stack.Scroll.ScrollTo(timelines[0].Root);
-            yield return CardTestInput.Settle(0.2f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.2f);
             yield return Capture("Card_Lamp_Timeline");
             Sheet.Stack.Scroll.ScrollTo(swatches.Root);
-            yield return CardTestInput.Settle(0.2f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.2f);
             yield return Capture("Card_Lamp_StepsSwatches");
         }
 
@@ -511,7 +511,7 @@ namespace TileStories.Tests
                 .FirstOrDefault(x => x.p.HasValue && x.p.Value.y > Screen.height * 0.4f && x.p.Value.y < Screen.height * 0.72f);
             Assert.IsNotNull(target.m, "precondition: a marker on screen");
             TapScreen(target.p.Value);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Sheet);
             Assert.IsTrue(Sheet.IsOpen);
             Assert.AreEqual(target.m.PoiId, Card.ShownPoiId);
         }
@@ -520,7 +520,7 @@ namespace TileStories.Tests
         private IEnumerator ScrollTo(IBlockView view)
         {
             Sheet.Stack.Scroll.ScrollTo(Sheet.Stack.SlotOf(view));
-            yield return CardTestInput.Settle(0.2f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.2f);
         }
 
         // A quiet events sink: the run's card events go nowhere, never into the app's log sink
@@ -552,7 +552,7 @@ namespace TileStories.Tests
         {
             for (int notch = 0; notch < 400 && !Sheet.Stack.ContentSeen; notch++) yield return CardTestInput.Wheel(Sheet.Stack.Scroll, 12f);
             Assert.IsTrue(Sheet.Stack.ContentSeen, "the wheel reached the end of the card");
-            yield return CardTestInput.Settle(0.15f);
+            yield return CardTestInput.UntilSettled(Sheet, 0.15f);
         }
 
         // _3.1 step 8A: the card's own state, when nothing replaces it, is the DEVICE's store scoped by the wall's id -- PlayerPrefs in the

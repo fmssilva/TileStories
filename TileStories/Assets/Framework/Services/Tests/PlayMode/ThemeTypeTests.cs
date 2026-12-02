@@ -17,6 +17,7 @@ namespace TileStories.Tests
     // display (Fraunces SemiBold) for exactly the theme's display selectors; and the weights through the UI assets' weight tables: a bold
     // body text draws the Bold cut, a bold display title draws its own SemiBold cut -- never a synthesized bold, which TextCore draws (wider,
     // smeared) when a weight table has no face for the weight asked.
+    [Category("Services")]
     public class ThemeTypeTests : SearchSceneFixture
     {
         // - a sample with wide and narrow letters and the Portuguese marks: two faces (or a real and a fake bold) never measure alike on it
@@ -167,10 +168,10 @@ namespace TileStories.Tests
         private IEnumerator OpenFull(string poiId)
         {
             SelectionEventBus.Select(poiId);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Assert.IsTrue(Card.Sheet.IsOpen, "precondition: " + poiId + "'s card is open");
             Card.Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
         }
 
         private static string Short(string text) => text.Length <= 24 ? text : text.Substring(0, 24) + "...";

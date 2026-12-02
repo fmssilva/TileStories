@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // The card's service lookup (_3.1 step 11): a typed registry an app adds to at startup and a block view reads through
     // BlockBindContext.Service<T>(). Absent is null, registered is the very instance, and it reaches a view through the REAL
     // BlockStackView (the seam between the two, not each on its own). The poll moved onto it: its behaviour is unchanged.
+    [Category("Card")]
     public class CardServicesTests
     {
         private interface IProbeService { string Name { get; } }

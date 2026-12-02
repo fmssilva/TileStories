@@ -11,6 +11,7 @@ namespace TileStories.Editor.Tests
     // The card's video rules and owner (_3.1 step 9B), no scene: TimeCodeRule, ChapterRule, CardSoundRule, and the REAL CardVideoService and
     // CardAudioService joined by the REAL CardSoundCoordinator, over the manual devices (video time and audio time are numbers the test moves)
     // and the Phase A gallery's real generated clips and silent audio (CardGalleryMedia).
+    [Category("Card")]
     public class CardVideoRulesTests
     {
         private const string Poi = "poi_1";

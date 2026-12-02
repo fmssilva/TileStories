@@ -18,6 +18,7 @@ namespace TileStories.LivingRoom.Tests
     // Phase B of the app's own block kind (_3.1 step 11): the REAL LivingRoomScene, its real PoiCardHost, The Lamp's shipped card. The
     // kind and its service are there because the app's own startup registered them (no scene wiring, no Framework field), the card
     // shows the block the wall's config authored, drawn from the app's service, in the card's language.
+    [Category("LivingRoom")]
     public class LivingRoomCardSceneTests : SearchSceneFixture
     {
         private PoiCardSheetView Sheet => Card.Sheet;
@@ -25,9 +26,9 @@ namespace TileStories.LivingRoom.Tests
         private IEnumerator OpenFull(string poiId)
         {
             SelectionEventBus.Select(poiId);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
         }
 
         private IEnumerator ScrollTo(IBlockView view)

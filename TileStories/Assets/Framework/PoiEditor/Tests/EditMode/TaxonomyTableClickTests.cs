@@ -16,6 +16,7 @@ namespace TileStories.Editor.Tests
     // of the space the table reserved for them: the left part of every cell was dead. The REAL
     // window draws inside a host (real OnGUI, real DrawFramedFoldout indent scope) and receives a
     // real MouseDown/MouseUp 4 px inside the reserved cell (same pattern as HierarchyTableClickTests).
+    [Category("PoiEditor")]
     public class TaxonomyTableClickTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

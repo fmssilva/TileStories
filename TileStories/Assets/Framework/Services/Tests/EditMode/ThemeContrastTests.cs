@@ -83,6 +83,7 @@ namespace TileStories.Tests
         public static List<ThemeKnobOption> Accents(ThemeAsset theme) => theme.Knobs.Where(k => k.knob == "accent").ToList();
     }
 
+    [Category("Services")]
     public class ThemeContrastTests
     {
         private const string AssetPath = FrameworkPaths.ThemeDefaultAsset;

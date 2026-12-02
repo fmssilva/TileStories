@@ -15,6 +15,7 @@ namespace TileStories.Tests
     // drag turns the view right on the card), and block_61, the gyro look with Start Heading 90, Display Takeover (a teaser on the card, the
     // viewer full screen through a second slot; this machine has no attitude sensor, so the gyro look behaves as dragging and says so).
     // Closing the card releases every slot (PreviewService.ReleaseAll through PoiCardHost.Close): nothing of a sphere is left behind.
+    [Category("Card")]
     public class PoiCardPanoramaSceneTests : SearchSceneFixture
     {
         private PoiCardSheetView Sheet => Card.Sheet;
@@ -22,9 +23,9 @@ namespace TileStories.Tests
         private IEnumerator OpenFull(string poiId)
         {
             SelectionEventBus.Select(poiId);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
         }
 
         private System.Collections.Generic.List<PanoramaBlockView> Panoramas =>

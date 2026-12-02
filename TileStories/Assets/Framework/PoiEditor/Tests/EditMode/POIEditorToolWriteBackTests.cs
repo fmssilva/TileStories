@@ -8,6 +8,7 @@ namespace TileStories.Editor.Tests
 {
     // Tests for the POI Editor's read-modify-write cycle.
     // Pure data tests — no scene, no Editor window, no Unity dependencies.
+    [Category("PoiEditor")]
     public class POIEditorToolWriteBackTests
     {
         // Simulate the Capture Positions operation: given a config with 3 POIs
@@ -118,6 +119,7 @@ namespace TileStories.Editor.Tests
 
     // Tests for the sync-check method in POIEditorToolWindow.
     // These tests use Unity's EditMode test framework to create scene objects.
+    [Category("PoiEditor")]
     public class POIEditorToolWindowSyncCheckTests
     {
         // Helper to create a test config with captured positions.

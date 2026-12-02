@@ -10,6 +10,7 @@ namespace TileStories.Editor.Tests
     // The POI Editor's own undo (Ctrl+Z / Ctrl+Y) records one step per GESTURE: typing a word into one cell,
     // or dragging one slider, is one step; a new gesture (focus left and came back, another control) is a new
     // step. Driven for real on the REAL window: real clicks, real key events, a real mouse drag.
+    [Category("PoiEditor")]
     public class ConfigUndoGroupingTests
     {
         private PoiEditorWindowHost _window;

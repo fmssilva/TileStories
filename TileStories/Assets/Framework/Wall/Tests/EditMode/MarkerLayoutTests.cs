@@ -5,6 +5,7 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
+    [Category("Wall")]
     public class MarkerLayoutTests
     {
         // Helper: creates a minimal RectTransform for testing

@@ -15,6 +15,7 @@ namespace TileStories.Editor.Tests
     // real LivingRoom: the load gives the same wall the runtime reads, a Save writes only the changed documents (a no-op Save writes
     // nothing), a deleted place takes its file and .meta, a newer or unversioned file refuses the load, an id that is not a file name
     // refuses the Save, and the developer switches live in Editor state (only their non-default values, the "on" ones per session).
+    [Category("PoiEditor")]
     public class WallDataStoreTests
     {
         private string _dir;

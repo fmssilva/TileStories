@@ -5,6 +5,7 @@ using UnityEngine;
 namespace TileStories.Tests
 {
     // The one evidence-path helper (_3.1 step 11-fix Part 0): a render of a domain lands in TestEvidence/<domain>/, next to Assets/
+    [Category("TestKit")]
     public class TestEvidenceTests
     {
         [Test]

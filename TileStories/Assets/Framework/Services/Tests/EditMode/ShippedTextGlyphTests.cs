@@ -16,6 +16,7 @@ namespace TileStories.Editor.Tests
     // what the project ships -- the framework's card string table, the app's own table, the block kinds' option labels and the wall's
     // config.json (ShippedTextCharacters, the same list FontAtlasBuilder builds from). The day someone types a new accent (or a language
     // arrives) a test fails, naming the character, where it came from and the font, instead of a label showing an empty box.
+    [Category("Services")]
     public class ShippedTextGlyphTests
     {
         public static readonly string[] MarkerFontPaths =

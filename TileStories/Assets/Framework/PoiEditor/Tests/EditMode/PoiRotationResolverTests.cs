@@ -10,6 +10,7 @@ namespace TileStories.Tests
     // scene rotation must be exact and stable, and zero on every axis must be
     // identity so a new POI never visually changes a marker. Pure math, no
     // SceneView needed.
+    [Category("PoiEditor")]
     public class PoiRotationResolverTests
     {
         [Test]

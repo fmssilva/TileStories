@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
     // one: a POI is named by its list title ("1. North tower"), a row by its name. Every config validator (found
     // by reflection, so a new one is covered automatically) runs on a real window over a config that breaks every
     // rule at once; the base-marker dropdown and the delete guard are checked the same way.
+    [Category("PoiEditor")]
     public class MessagesNameRowsNotKeysTests
     {
         private const BindingFlags Any = BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static;

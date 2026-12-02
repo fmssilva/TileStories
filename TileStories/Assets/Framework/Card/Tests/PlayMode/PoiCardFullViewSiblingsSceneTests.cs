@@ -26,8 +26,12 @@ namespace TileStories.Tests
     //   - the breadcrumb's section pill, tapped for real, closes the full view and moves the card to that section (one nav_jump, "breadcrumb")
     //   - a family of one (Listen) draws no chips, and a real swipe there turns nothing
     //   - renders: the Media full view with the breadcrumb and the chips, EN and PT, and Listen's with none
+    [Category("Card")]
     public class PoiCardFullViewSiblingsSceneTests : SearchSceneFixture
     {
+        // A fresh wall before every test: every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back
+        protected override string ReloadsEachTest => "every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back";
+
         private const string Lamp = "lamp";
         // - the point with two DIFFERENT clips in one family (The Lamp's two videos share one clip: to the one owner they are the same video)
         private const string Residential = "lamp_residential";
@@ -94,16 +98,16 @@ namespace TileStories.Tests
             if (SelectionEventBus.CurrentPoiId != poi)
             {
                 SelectionEventBus.Clear();
-                yield return CardTestInput.Settle();
+                yield return CardTestInput.UntilSettled(Card.Sheet);
                 SelectionEventBus.Select(poi);
-                yield return CardTestInput.Settle();
+                yield return CardTestInput.UntilSettled(Card.Sheet);
             }
             Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "precondition: the card rests at full");
             float rest = Sheet.Stops.HeightOf(Sheet.Stop);
             for (int frame = 0; frame < 600 && Mathf.Abs(Sheet.Root.layout.height - rest) > OnePixel; frame++) yield return null;
-            yield return CardTestInput.Settle(0.2f);
+            yield return CardTestInput.UntilSettled(Card.Sheet, 0.2f);
         }
 
         // Scroll the CARD until `target` is inside its visible part and still for three frames
@@ -277,7 +281,7 @@ namespace TileStories.Tests
 
         // _3.2 step 17a: every icon of the card's set at three times its size, once on the surface of an unread chip and once on the accent fill of
         // the chip being read -- a contact sheet for the eye (the new kind icons: do they draw, do they read, do they survive the on-accent colour)
-        [Ignore("redesign: a contact sheet of the card's icons, no behaviour asserted; M2 - the card onto the global tokens G1-G43")]
+        [Ignore("redesign: a contact sheet of the card's icons, no behaviour asserted; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator TheCardsIcons_RenderAsOneSheet_OnAnUnreadChipAndOnTheChipBeingRead()
         {

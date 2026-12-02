@@ -15,6 +15,7 @@ namespace TileStories.Tests
     // expects: frames arrive in the RenderTexture the card draws, a seek lands, a pause holds, a header loop is muted and loops, and closing
     // the card gives the clip back. A real decoder cannot be told what time it is: the test waits for CONDITIONS, frame by frame and with a
     // cap -- never for an amount of time -- and asserts no elapsed time.
+    [Category("Card")]
     public class PoiCardRealVideoTests : SearchSceneFixture
     {
         private const string ClipPath = "video/lisbon_square_castle_55s.mp4";
@@ -32,9 +33,9 @@ namespace TileStories.Tests
         private IEnumerator OpenFull(string poiId)
         {
             SelectionEventBus.Select(poiId);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
             Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
+            yield return CardTestInput.UntilSettled(Card.Sheet);
         }
 
         [UnityTest]

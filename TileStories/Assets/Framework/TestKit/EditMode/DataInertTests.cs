@@ -16,6 +16,7 @@ namespace TileStories.Editor.Tests
     // domain's behaviour in. Checked three ways: the assembly's compiled references, every Data/ folder feeding it, and every record's shape
     // (a [Serializable] plain class, struct or enum whose fields hold plain values, enums, Data or Services records, or lists of them). A record
     // that breaks this is either fixed or in the allow-list below with why; a line no longer needed fails, so the list can only shrink.
+    [Category("TestKit")]
     public class DataInertTests
     {
         // - "Type.field | why it breaks" or "Type | why it breaks": the records that break inertness today, each with why (empty: none)

@@ -21,6 +21,7 @@ namespace TileStories.Editor.Tests
     // forgotten -- through undo / redo, the JSON round trip and the live Play Mode fingerprints, the shipped
     // configs, the validation, the real OnGUI in every branch, the readout wording, and the per-POI keyword
     // drawer never writing the config just by drawing.
+    [Category("PoiEditor")]
     public class SearchFilterEditorTabTests
     {
         private const BindingFlags Static = BindingFlags.NonPublic | BindingFlags.Static;

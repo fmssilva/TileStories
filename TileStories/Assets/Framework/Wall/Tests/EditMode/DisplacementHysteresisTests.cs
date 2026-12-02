@@ -9,6 +9,7 @@ namespace TileStories.Tests
     // Tier-0 EditMode tests for MarkerOverlapResolver.CommitGroupMembership (section 9).
     // Pure static: fabricate a stability dict + per-cycle observations, no scene/camera.
     // Mirrors the contract of LODController.CommitDensityState (2-cycle commit gate).
+    [Category("Wall")]
     public class DisplacementHysteresisTests
     {
         private static Dictionary<string, DisplacementStabilityState> NewDict()

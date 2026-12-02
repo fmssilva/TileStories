@@ -14,6 +14,7 @@ namespace TileStories.Editor.Tests
     // place names and real one-line summaries, never fixture labels ("Painting - Military", "POI_painting_military"). Every expectation
     // is read from the shipped config itself (4.2.4b): the test pins the RULE a demo point's identity follows, so a later rename of one
     // point stays green and a fixture label creeping back goes red. Search runs through the real POISearchIndex with the shipped options.
+    [Category("Wall")]
     public class DemoWallIdentityTests
     {
         private static readonly string[] Mains = { "lamp", "painting", "camera" };

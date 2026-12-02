@@ -13,6 +13,7 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
+    [Category("Wall")]
     public class MarkerIconLibraryRuntimeTests
     {
         // Must match marker_icon_library_resources_path in

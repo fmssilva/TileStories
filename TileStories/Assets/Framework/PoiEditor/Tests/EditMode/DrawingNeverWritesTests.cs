@@ -17,6 +17,7 @@ namespace TileStories.Editor.Tests
     // because a section is open -- it lights Save, adds an undo step and, worse, can change what the wall does
     // (an unset Priority became 1 = top priority, a missing Outline mode became "uniform" = outlines ON). A file
     // is made explicit ONCE, on load. Every section of both tabs is opened on the REAL window (PoiEditorWindowHost).
+    [Category("PoiEditor")]
     public class DrawingNeverWritesTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;

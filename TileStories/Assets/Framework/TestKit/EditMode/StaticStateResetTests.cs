@@ -13,6 +13,7 @@ using TileStories.Card;
 using TileStories.Data;
 using TileStories.Find;
 using TileStories.Services;
+using TileStories.Tests;
 using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
@@ -20,6 +21,7 @@ namespace TileStories.Editor.Tests
     // StaticState.ResetAll, owner by owner: state put there through the owner's own API is gone after the call, back to what a fresh
     // domain holds. ResetAll clears the statics of the open Editor too (its selection listeners, the palettes its scene configured), so
     // every test runs between a snapshot of every listed member and its restore: the run and the developer's Editor keep their state.
+    [Category("TestKit")]
     public class StaticStateResetTests
     {
         private StaticSnapshot _snapshot;
@@ -149,63 +151,6 @@ namespace TileStories.Editor.Tests
             VoiceActivityIndicatorView.ParseStyle("m0_style");
             Assert.AreEqual(0, warned.Count, "the displacement warnings are forgotten");
             LogAssert.NoUnexpectedReceived();
-        }
-
-        // A copy of every member StaticState lists, put back after the test (a collection refilled in place: others hold it)
-        private sealed class StaticSnapshot
-        {
-            private readonly List<(FieldInfo Field, object Value, object Contents)> _saved = new();
-
-            public static FieldInfo FieldOf(Type owner, string member)
-            {
-                const BindingFlags Any = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
-                // - an auto-property or an event keeps its value in a compiler-made field: the event's own name, "<Name>k__BackingField"
-                return owner.GetField(member, Any) ?? owner.GetField("<" + member + ">k__BackingField", Any);
-            }
-
-            public static StaticSnapshot Take()
-            {
-                var snapshot = new StaticSnapshot();
-                foreach (var entry in StaticState.Entries)
-                    foreach (string member in entry.Members)
-                    {
-                        var field = FieldOf(entry.Owner, member);
-                        if (field == null) continue;   // EveryEntry_NamesStaticsItsOwnerDeclares names it
-                        object value = field.GetValue(null);
-                        snapshot._saved.Add((field, value, CopyOf(value)));
-                    }
-                return snapshot;
-            }
-
-            public void Restore()
-            {
-                foreach (var (field, value, contents) in _saved)
-                {
-                    if (!field.IsInitOnly) field.SetValue(null, value);
-                    if (contents != null) Refill(value, contents);
-                }
-            }
-
-            // A new collection holding the same items, or null when the value is not a collection
-            private static object CopyOf(object value)
-            {
-                if (value == null || value is string || !(value is IEnumerable) || value.GetType().IsArray) return null;
-                object copy = Activator.CreateInstance(value.GetType());
-                Refill(copy, value);
-                return copy;
-            }
-
-            // Make `target` hold exactly the items of `source`
-            private static void Refill(object target, object source)
-            {
-                target.GetType().GetMethod("Clear", Type.EmptyTypes).Invoke(target, null);
-                if (target is IDictionary dictionary)
-                    foreach (DictionaryEntry item in (IDictionary)source) dictionary.Add(item.Key, item.Value);
-                else if (target is IList list)
-                    foreach (object item in (IEnumerable)source) list.Add(item);
-                else
-                    target.GetType().GetMethod("UnionWith").Invoke(target, new[] { source });
-            }
         }
     }
 }
