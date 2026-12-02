@@ -8,7 +8,8 @@
    - sys_notices: the app-state notices (offline, back online, the flat wall, the wall out of view, the pack offer) in one solid look,
      never glass, docked under the search, stacked, never on each other;
    - ptr_two: at most 2 pointers anywhere along the wall; the place picked in the search first among them;
-   - round L2b, the composer (tests/test15n): ontap_recipes (the 9 recipes x 4 looks), ontap_matrix (every part's options one at a time on
+   - round L2b, the composer (tests/test15n): ontap_recipes (every recipe x 4 looks: round L2c's merged Minimal, Sheet with tiles, Card
+     only too; Card only opens the card), ontap_matrix (every part's options one at a time on
      the default recipe), ontap_turn (0-60 deg: the hinge). */
 var OTSC={};
 function otsSetup(){twSetup();OTSC.k={tap:JSON.stringify(D.app.onTap),ptr:JSON.stringify(D.app.pointing),fav:P.favourites.slice()};ui.camZoom=1;ui.camX=0.5;ui.camY=0.5;camTurn(0,0,0);renderPhone(false)}
@@ -127,15 +128,19 @@ function otsComposeSweep(list){var r={n:0,bad:[],docked:0,warns:{},opened:0},kee
   catch(e){r.bad.push("threw: "+e.message)}
   TAP_PART_ORDER.forEach(function(k){D.app.onTap.compose[k]=JSON.parse(keep[k])});return r}
 
-AGSCENES.push({id:"ontap_recipes",where:"wall",label:"On tap · the 9 recipes in the 4 looks: each opens on the Ribeira Palace, inside the screen, buttons 44 pt, no words on words, every word 4.5:1",
+AGSCENES.push({id:"ontap_recipes",where:"wall",label:"On tap · every recipe (12, W's looks merged) in the 4 looks: each opens on the Ribeira Palace, inside the screen, buttons 44 pt, no words on words, every word 4.5:1; Card only opens the card",
   q:T("nothing: picks each recipe in Premium and Playful, light and dark, and opens the palace","nada: escolhe cada receita em Premium e Playful, claro e escuro, e abre o paço"),
-  expect:T("Plaque, Balloon bunch, Bubble, Fan-out, Panel + ring, Constellation (on a phone: Single, and the Editor says so), Signpost, Pinned note and Lectern each open beside the palace in every look, readable and in reach.","Placa, Balões, Balão de fala, Leque, Painel + anel, Constelação (num telemóvel: Simples, e o Editor diz porquê), Tabuleta, Nota afixada e Púlpito abrem ao lado do paço em todos os aspetos, legíveis e ao alcance."),
+  expect:T("Plaque, Balloon bunch, Bubble, Fan-out, Panel + ring, Constellation (on a phone: Single, and the Editor says so), Signpost, Pinned note, Lectern and Minimal each open beside the palace in every look, readable and in reach; Sheet with tiles docks at the foot; Card only opens the card.","Placa, Balões, Balão de fala, Leque, Painel + anel, Constelação (num telemóvel: Simples, e o Editor diz porquê), Tabuleta, Nota afixada, Púlpito e Mínimo abrem ao lado do paço em todos os aspetos, legíveis e ao alcance; Folha com mosaicos fica ao fundo; Só o cartão abre o cartão."),
   setup:otsSetup,
   act:function(){var d={rows:[]},bad=[],st0=P.profile.style,md0=P.profile.mode,i=0,looks=[["premium","light"],["premium","dark"],["playful","light"],["playful","dark"]],all=[];
     looks.forEach(function(l){TAP_RECIPES.forEach(function(r){all.push([l,r])})});
-    var step=function(){if(i>=all.length){P.profile.style=st0;P.profile.mode=md0;emit("profileChanged","style");return otsEnd([!bad.length,bad.length?bad.slice(0,4).join(" | "):"36 openings: every recipe in every look inside the screen, its buttons 44 pt, its words apart and 4.5:1",d])}
+    var step=function(){if(i>=all.length){P.profile.style=st0;P.profile.mode=md0;emit("profileChanged","style");return otsEnd([!bad.length,bad.length?bad.slice(0,4).join(" | "):all.length+" openings: every recipe in every look inside the screen, its buttons 44 pt, its words apart and 4.5:1; Card only opened the card",d])}
       var l=all[i][0],r=all[i][1];i++;if(P.profile.style!==l[0]||P.profile.mode!==l[1]){P.profile.style=l[0];P.profile.mode=l[1];emit("profileChanged","style")}
-      otsCell("D.app.onTap.recipe",r.key);tapClose();appTapDemo(0);ui.tap.enter=false;tapPaint();var m=otsComposeMeasure(),w=otsComposeBad(m);d.rows.push(l.join(" ")+" "+r.key+(m.docked?" docked":"")+(m.warns&&m.warns.length?" ("+m.warns.join("; ")+")":""));
+      otsCell("D.app.onTap.recipe",r.key);tapClose();appTapDemo(0);
+      /* Card only: no float, the place's card opened at its stop */
+      if(r.parts.body==="cardonly"){var opened=!ui.tap&&ui.view==="main"&&ui.stop!=="closed";d.rows.push(l.join(" ")+" cardonly "+(opened?"the card at "+ui.stop:"no card"));if(!opened)bad.push(l.join(" ")+" Card only: the card did not open");
+        sheetTo("closed");renderPhone(false);return gsWait(120).then(step)}
+      ui.tap.enter=false;tapPaint();var m=otsComposeMeasure(),w=otsComposeBad(m);d.rows.push(l.join(" ")+" "+r.key+(m.docked?" docked":"")+(m.warns&&m.warns.length?" ("+m.warns.join("; ")+")":""));
       if(w)bad.push(l.join(" ")+" "+r.name+": "+w);return gsWait(120).then(step)};
     return step()}});
 
@@ -145,7 +150,9 @@ AGSCENES.push({id:"ontap_matrix",where:"wall",label:"On tap · every part's opti
   setup:otsSetup,
   act:function(){var d={rows:[]},bad=[],list=[];TAP_PART_ORDER.forEach(function(k){TAP_PARTS[k].opts.forEach(function(o){list.push([k,o])})});var i=0;
     var step=function(){if(i>=list.length)return otsEnd([!bad.length,bad.length?bad.slice(0,4).join(" | "):list.length+" options, each applied or named in a warning",d]);
-      var k=list[i][0],o=list[i][1];i++;TAP_PART_ORDER.forEach(function(x){otsCell("D.app.onTap.compose."+x,"recipe")});otsCell("D.app.onTap.compose."+k,o.key);tapClose();appTapDemo(0);ui.tap.enter=false;tapPaint();
+      var k=list[i][0],o=list[i][1];i++;TAP_PART_ORDER.forEach(function(x){otsCell("D.app.onTap.compose."+x,"recipe")});otsCell("D.app.onTap.compose."+k,o.key);tapClose();appTapDemo(0);
+      if(!ui.tap){var op=ui.view==="main"&&ui.stop!=="closed";d.rows.push(k+"="+o.key+" -> "+(op?"the card at "+ui.stop:"nothing"));if(!op)bad.push(k+" "+o.name+": the card did not open");sheetTo("closed");renderPhone(false);return gsWait(80).then(step)}
+      ui.tap.enter=false;tapPaint();
       var m=otsComposeMeasure(),got=ui.tap.plan&&ui.tap.plan[k],named=(ui.tap.warns||[]).filter(function(w){return w.part===k}).map(function(w){return w.text});d.rows.push(k+"="+o.key+" -> "+got+(named.length?" ("+named.join("; ")+")":""));
       if(got!==o.key&&!named.length&&!(k==="picture"&&ui.tap.slim))bad.push(k+" "+o.name+": changed to "+got+" with no warning");if(k==="picture"&&ui.tap.slim)d.rows[d.rows.length-1]+=" (no room here: drawn without its picture)";var w=otsComposeBad(m);if(w)bad.push(k+" "+o.name+": "+w);return gsWait(80).then(step)};
     return step()}});

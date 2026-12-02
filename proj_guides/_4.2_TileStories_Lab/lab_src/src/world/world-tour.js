@@ -171,7 +171,7 @@ function wtFootBand(){var d=ph.querySelector(".gdock");if(!d||!d.getClientRects(
 function wtLayer(){var l=ph.querySelector(".wtour");if(!l){l=document.createElement("div");l.className="wtour";l.innerHTML='<svg class="wt-string" aria-hidden="true"><path class="wt-halo"/><path class="wt-line"/><circle class="wt-knot" r="3"/></svg><div class="wt-stage"></div><div class="wt-slot"></div><div class="wt-restchip">'+compHtml("badge",{text:TXT("wt_resting"),tag:true})+'</div>';
   var w=document.getElementById("wall");ph.insertBefore(l,w?w.nextSibling:null)}l.style.display="";return l}
 /* the place's tag look now (its kind; a demo may show another look's Playing state) */
-function wtTag(p){var k=LAB.wtTagDemo||tapLookOf(p).o.tag||"tag_comp_5";return{key:k,tag:TAP_TAGS[k]||TAP_TAGS.tag_comp_5}}
+function wtTag(p){var k=LAB.wtTagDemo||"tag_comp_5";return{key:k,tag:TAP_TAGS[k]||TAP_TAGS.tag_comp_5}}
 function wtDraw(force){var w=ui.wt,p=wtPlace();if(!w||!p)return;var l=wtLayer(),st=w.look.state,size=w.end?"panel":w.size,tied=lookAwayTied(st)||st==="lowered",
     lines=wtWordsInBalloon()?dkWordK(G.tpText||"")+"|"+(G.tpText||"").length:"",key=[size,w.i,w.end,tied,lines,w.held,D.guide.tourWords,wtTag(p).key,G.scene?G.scene.phase:""].join("|");
   if(force||key!==w.key){w.key=key;l.querySelector(".wt-slot").innerHTML=tied?wtBallHtml(p,size):wtDockHtml(p);

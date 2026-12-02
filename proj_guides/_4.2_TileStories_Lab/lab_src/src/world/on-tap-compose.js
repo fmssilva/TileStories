@@ -3,15 +3,19 @@
    - TAP_PARTS: one registry per part (Layers, Body, Picture, Buttons place, Button look, Line, Line route, Marker with a model or region,
      Sub-buttons open, Facing, Entrance, Idle motion); each option a Def {key, name, unity (its Unity path), cost (EFFECT_COSTS), needs,
      fallback}. needs are data: {part, in | not} on a part resolved before it, or {env, min} on the phone (its width in pt).
-   - TAP_RECIPES: nine records, each a full set of parts; a new recipe is one record. Premium's default Plaque, Playful's Balloon bunch.
+   - TAP_RECIPES: twelve records, each a full set of parts and its focus on the place (ring, spotlight, pulse, none); a new recipe is one
+     record. Premium's default Plaque, Playful's Balloon bunch. W's six On-tap looks merged in (round L2c, addendum 2): Minimal, Sheet with
+     tiles and Card only became recipes (the last two on two new Body options, Sheet and Card only); Radial is Panel + ring (the buttons
+     round the marker), Floating panels is Fan-out (plates at depths), the Immersive card is the composer itself (every recipe).
    - tapComposeResolve(recipe, over, env) (pure; Unity OnTapComposeRule): the parts in TAP_PART_ORDER, each the override, else the
      recipe's; a pick whose needs fail falls back along its Def's fallback (then the part's first option that passes) and the warning
      names it ("Arc round the marker needs a marker: using Small dot"). Never a throw, never a silent change.
    - Data: D.app.onTap.recipe (a design cell per Style x Mode) and D.app.onTap.compose.<part> (a design cell each: "recipe", or an
-     option: an overridden part); a place's Marker with a model (Places › the place › its marker look: p.world.tapMarker, "" = the wall's).
+     option: an overridden part); a level's and a place's own recipe (Marker Config › 2.2 › a level's On tap, Places › the place: l.tap,
+     p.world.tap, "" = the app's), the place's over its level's over the app's; a place's Marker with a model (p.world.tapMarker).
    - TAP_DECL: the code declarations the Editor shows as passive rows (the hinge, the line's widths, the ring and the joint, the idle's caps).
-   The drawing (tcp*: the bodies, pictures, buttons, layers, sub-buttons, the line and its route, the arc) is world/on-tap.js tapPaint's
-   when the look's tag is the Immersive card (the app's default pick); W's other On-tap looks keep their own layouts.
+   The drawing (tcp*: the bodies, pictures, buttons, layers, sub-buttons, the line and its route, the arc) is world/on-tap.js tapPaint's,
+   for every recipe: Sheet draws the docked card with the buttons as tiles, Card only opens the card at Half (no float).
    Unity (M3, _6.9): OnTapComposeRule + the registries (plain C#, EditMode-tested exhaustively), OnTapView (World Space UI Toolkit),
    OnTapLine (LineRenderer: halo, core, the x-ray pass), OnTapArcRule, OnTapFacingRule (the hinge), the idle through EffectDirector. */
 
@@ -35,7 +39,9 @@ var TAP_PARTS={
     {key:"balloon",name:"Balloon",unity:"a balloon sprite (tinted, its highlight), the words in its widest band",cost:"medium",needs:[Object.assign({why:"Fan-out and Constellation lay flat plates, not a balloon"},TAP_ONE_LAYER)],fallback:"bubble"},
     {key:"signpost",name:"Signpost",unity:"a plank sprite (9-slice) with two nails, on its post",cost:"light",needs:[Object.assign({why:"A signpost stands as one plank"},TAP_ONE_LAYER)],fallback:"card"},
     {key:"note",name:"Pinned note",unity:"a paper sprite and two tape sprites (dark: a chalk slate in a frame)",cost:"light",needs:[Object.assign({why:"A pinned note is one sheet"},TAP_ONE_LAYER)],fallback:"card"},
-    {key:"none",name:"None (buttons only)",unity:"no panel: the buttons alone round the marker",cost:"none",needs:[Object.assign({why:"Buttons alone have no plates to lay out"},TAP_ONE_LAYER)],fallback:"card"}]},
+    {key:"none",name:"None (buttons only)",unity:"no panel: the buttons alone round the marker",cost:"none",needs:[Object.assign({why:"Buttons alone have no plates to lay out"},TAP_ONE_LAYER)],fallback:"card"},
+    {key:"sheet",name:"Sheet with tiles",unity:"the docked card at the screen's foot (CardView summary), the buttons as tiles under it (W's Sheet with tiles)",cost:"light",needs:[Object.assign({why:"The sheet is one card at the foot"},TAP_ONE_LAYER)],fallback:"card"},
+    {key:"cardonly",name:"Card only",unity:"no float: the tap opens the place's card at Half (W's Card only)",cost:"none",needs:[Object.assign({why:"Card only opens the card, no plates"},TAP_ONE_LAYER)],fallback:"card"}]},
   picture:{name:"Picture",help:"The place's picture on the body.",opts:[
     {key:"arch",name:"Arch window (recessed)",unity:"TsMaskedImage (_Motif arch) on a quad 1.6 cm behind the panel: it shifts as the phone moves",cost:"light",needs:[{part:"body",not:["none"],why:"Buttons alone show no picture"},{part:"body",not:["balloon"],why:"A balloon has no window"}],fallback:"round"},
     {key:"bleed",name:"Bleed with scrim",unity:"TsMaskedImage under the words (_ScrimStart, _ScrimAlpha, _ScrimTint)",cost:"light",needs:[{part:"body",not:["none"],why:"Buttons alone show no picture"},{part:"body",in:["plaque","bubble","card","lectern"],why:"The picture bleeds only under a panel"}],fallback:"round"},
@@ -89,15 +95,19 @@ var TAP_PARTS={
 
 /* ----- the recipes: one pick sets every part (data: a new recipe is one record) ----- */
 var TAP_RECIPES=[
-  {key:"plaque",name:"Plaque",parts:{layers:"single",body:"plaque",picture:"arch",place:"inbody",look:"pill",line:"straight",route:"around",marker:"dot",sub:"inline",facing:"wall",entrance:"grow",idle:"none"}},
-  {key:"balloon",name:"Balloon bunch",parts:{layers:"single",body:"balloon",picture:"round",place:"strings",look:"minis",line:"string",route:"around",marker:"dot",sub:"floatup",facing:"wall",entrance:"inflate",idle:"bob"}},
-  {key:"bubble",name:"Bubble",parts:{layers:"single",body:"bubble",picture:"none",place:"inbody",look:"roles",line:"string",route:"around",marker:"dot",sub:"inline",facing:"wall",entrance:"pop",idle:"none"}},
-  {key:"fan",name:"Fan-out",parts:{layers:"fan",body:"card",picture:"strip",place:"inbody",look:"pill",line:"straight",route:"around",marker:"dot",sub:"arcfan",facing:"wall",entrance:"fly",idle:"none"}},
-  {key:"ring",name:"Panel + ring",parts:{layers:"single",body:"card",picture:"round",place:"arc",look:"roles",line:"straight",route:"around",marker:"dot",sub:"ringturn",facing:"wall",entrance:"pop",idle:"none"}},
-  {key:"constellation",name:"Constellation",parts:{layers:"constellation",body:"card",picture:"strip",place:"inbody",look:"chips",line:"straight",route:"around",marker:"dot",sub:"inline",facing:"wall",entrance:"fly",idle:"none"}},
-  {key:"signpost",name:"Signpost",parts:{layers:"single",body:"signpost",picture:"none",place:"inbody",look:"roles",line:"post",route:"direct",marker:"dot",sub:"inline",facing:"wall",entrance:"swing",idle:"sway"}},
-  {key:"note",name:"Pinned note",parts:{layers:"single",body:"note",picture:"none",place:"inbody",look:"roles",line:"pencil",route:"around",marker:"dot",sub:"inline",facing:"wall",entrance:"slap",idle:"none"}},
-  {key:"lectern",name:"Lectern",parts:{layers:"single",body:"lectern",picture:"strip",place:"inbody",look:"pill",line:"rod",route:"direct",marker:"dot",sub:"inline",facing:"wall",entrance:"grow",idle:"none"}}];
+  {key:"plaque",name:"Plaque",focus:"spotlight",parts:{layers:"single",body:"plaque",picture:"arch",place:"inbody",look:"pill",line:"straight",route:"around",marker:"dot",sub:"inline",facing:"wall",entrance:"grow",idle:"none"}},
+  {key:"balloon",name:"Balloon bunch",focus:"none",parts:{layers:"single",body:"balloon",picture:"round",place:"strings",look:"minis",line:"string",route:"around",marker:"dot",sub:"floatup",facing:"wall",entrance:"inflate",idle:"bob"}},
+  {key:"bubble",name:"Bubble",focus:"ring",parts:{layers:"single",body:"bubble",picture:"none",place:"inbody",look:"roles",line:"string",route:"around",marker:"dot",sub:"inline",facing:"wall",entrance:"pop",idle:"none"}},
+  {key:"fan",name:"Fan-out (Floating panels)",focus:"pulse",parts:{layers:"fan",body:"card",picture:"strip",place:"inbody",look:"pill",line:"straight",route:"around",marker:"dot",sub:"arcfan",facing:"wall",entrance:"fly",idle:"none"}},
+  {key:"ring",name:"Panel + ring (Radial)",focus:"ring",parts:{layers:"single",body:"card",picture:"round",place:"arc",look:"roles",line:"straight",route:"around",marker:"dot",sub:"ringturn",facing:"wall",entrance:"pop",idle:"none"}},
+  {key:"constellation",name:"Constellation",focus:"pulse",parts:{layers:"constellation",body:"card",picture:"strip",place:"inbody",look:"chips",line:"straight",route:"around",marker:"dot",sub:"inline",facing:"wall",entrance:"fly",idle:"none"}},
+  {key:"signpost",name:"Signpost",focus:"none",parts:{layers:"single",body:"signpost",picture:"none",place:"inbody",look:"roles",line:"post",route:"direct",marker:"dot",sub:"inline",facing:"wall",entrance:"swing",idle:"sway"}},
+  {key:"note",name:"Pinned note",focus:"none",parts:{layers:"single",body:"note",picture:"none",place:"inbody",look:"roles",line:"pencil",route:"around",marker:"dot",sub:"inline",facing:"wall",entrance:"slap",idle:"none"}},
+  {key:"lectern",name:"Lectern",focus:"none",parts:{layers:"single",body:"lectern",picture:"strip",place:"inbody",look:"pill",line:"rod",route:"direct",marker:"dot",sub:"inline",facing:"wall",entrance:"grow",idle:"none"}},
+  /* W's looks, merged (round L2c): Minimal (a small card, chips), Sheet with tiles, Card only */
+  {key:"minimal",name:"Minimal",focus:"ring",parts:{layers:"single",body:"card",picture:"none",place:"inbody",look:"chips",line:"straight",route:"around",marker:"dot",sub:"inline",facing:"wall",entrance:"pop",idle:"none"}},
+  {key:"sheet",name:"Sheet with tiles",focus:"ring",parts:{layers:"single",body:"sheet",picture:"strip",place:"inbody",look:"roles",line:"none",route:"direct",marker:"show",sub:"inline",facing:"phone",entrance:"pop",idle:"none"}},
+  {key:"cardonly",name:"Card only",focus:"ring",parts:{layers:"single",body:"cardonly",picture:"none",place:"inbody",look:"pill",line:"none",route:"direct",marker:"show",sub:"inline",facing:"phone",entrance:"pop",idle:"none"}}];
 /* each Style's default recipe (R3 §0) */
 var TAP_STYLE_RECIPE={premium:"plaque",playful:"balloon"};
 
@@ -129,8 +139,10 @@ function tapModelBox(p){var m=modelWallBoxes().filter(function(x){return x.id===
 function tapHasRegion(p){return placePresence(p)!=="point"&&!!placeBox(p)}
 // The overrides now (ctx: the options; the place's own marker pick wins over the wall's cell)
 function tapOver(p,ctx){var o={};TAP_PART_ORDER.forEach(function(k){var v=pv("D.app.onTap.compose."+k,ctx);if(v&&v!=="recipe")o[k]=v});var m=p&&p.world&&p.world.tapMarker;if(m)o.marker=m;return o}
+// A place's recipe: its own pick, else its level's, else the app's cell (Style x Mode)
+function tapRecipeOf(p,ctx){var own=p&&p.world&&p.world.tap,lv=(p&&placeLevel(p)||{}).tap;return tapRecipe(own)?own:tapRecipe(lv)?lv:pv("D.app.onTap.recipe",ctx)}
 // The plan for a place on this phone now
-function tapPlanFor(p,ctx){return tapComposeResolve(pv("D.app.onTap.recipe",ctx),tapOver(p,ctx),{width:ph.offsetWidth})}
+function tapPlanFor(p,ctx){return tapComposeResolve(tapRecipeOf(p,ctx),tapOver(p,ctx),{width:ph.offsetWidth})}
 
 /* ----- the drawing's pieces (world/on-tap.js tapPaint places them) ----- */
 var TCP_STRINGS={x:[[.5],[.3,.7],[.12,.5,.88],[.08,.3,.7,.92],[.06,.27,.5,.73,.94]],y:[[24],[16,16],[8,40,8],[6,42,42,6],[4,30,50,30,4]]};

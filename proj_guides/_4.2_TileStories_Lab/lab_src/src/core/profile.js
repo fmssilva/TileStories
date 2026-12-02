@@ -29,16 +29,23 @@ var PROFILE_AUDIENCES=["expert","fun"],PROFILE_LENGTHS=["quick","classic","deep"
 var TEXT_STEPS={s:0.9,m:1,l:1.2,xl:1.36};
 /* each audience's content choices: the mascot's liveliness ("" = the guide's own: Guide › the mascot › Liveliness decides). Never a design value (call 37 a), the style nor the visit length (dimensions of their own, call 36 c), nor what it is shown
    (the content's own tags, call 34) */
+/* its traits (round L2c, App › 1.1 › The audiences › each one's Traits): declared content choices behaviour reads instead of the
+   audience's name (audTrait), so a third audience needs no code: playFirst (games and play offers first: Explore's order, the play on the
+   wall), plainTime (time told in plain words: no eras, a stop's own fun name, no exact clock), distance (metres or steps), rewards
+   (score or stamps at the end). Content only, never a look (call 37 a). Unity: AudienceSettings' Traits record (PROPOSED), read by rules */
 D.app.audiences={
-  expert:{mascotLife:""},
-  fun:{mascotLife:"lively"}};
+  expert:{mascotLife:"",traits:{playFirst:false,plainTime:false,distance:"metres",rewards:"score"}},
+  fun:{mascotLife:"lively",traits:{playFirst:true,plainTime:true,distance:"steps",rewards:"stamps"}}};
 /* each audience's name in the Editor (English, the Editor's language; the phone's own words are aud_<id>, core/words.js) */
 var AUDN={expert:"Expert",fun:"Fun"};
 /* the Depth levels (the dimension's options, the shortest first; the key classic is Normal). What each tells is the items' importance
    (core/scope.js DEPTH_LEVELS), its time the real sum (round P10.7t: no minutes, stops or budgets here). places: the highest hierarchy
    rank its places go to (0 = every level); D.app.depth: what every level prepares beyond it (call 147 a: +1 level of places shown, +2
    importances one tap away on a card). App › 1.1. Unity: DepthSettings (PROPOSED) */
-D.app.times={quick:{places:2},classic:{places:0},deep:{places:0}};
+/* each Depth level's traits (round L2c, App › 1.1 › Depth › each level's Traits; depthTrait): asides (a story's callbacks and its end's
+   question, the links' teasers beyond the first: Quick tells none) and scenes (a wall scene on the whole wall, or on its place's region
+   only: Quick's). Unity: DepthSettings' Traits (PROPOSED) */
+D.app.times={quick:{places:2,traits:{asides:false,scenes:"region"}},classic:{places:0,traits:{asides:true,scenes:"wall"}},deep:{places:0,traits:{asides:true,scenes:"wall"}}};
 D.app.depth={extraLevels:1,extraImp:2};
 /* where Who's exploring is asked (at the app's start: the first pages' Choose; on the first card; never) and what else Choose asks:
    D.app.onboarding, screen/choose.js */
@@ -89,6 +96,10 @@ function profileEnv(){var looks={};themeOptions("style").forEach(function(o){loo
 function profileNow(){return profileResolve(P.profile,D.app,wallThemeAt,profileEnv())}
 // The audience now, its definition, the visit length now (Reduce Motion as resolved: services/motion.js, motionNow)
 function audienceNow(){return profileAudience(P.profile,D.app)}
+// One trait of an audience (the visitor's now when a is omitted): what behaviour reads, never the audience's name (round L2c)
+function audTrait(k,a){var d=D.app.audiences[a||audienceNow()]||{};return(d.traits||{})[k]}
+// One trait of a Depth level (the visitor's now when len is omitted)
+function depthTrait(k,len){var d=D.app.times[len||lengthNow()]||{};return(d.traits||{})[k]}
 function audienceDef(){return D.app.audiences[audienceNow()]}
 function lengthNow(){return profileNow().length}
 // The mascot's liveliness: the audience's named pick, else the guide's own (Guide › the mascot)

@@ -43,7 +43,7 @@ function tcTickAt(j,n){return tcTrue()?tcFracOf(tcIdx()[j]):j/n}
    covers an era), tall enough for its words at every text size. Each era reads: its name, or its short form when the name does not fit
    (tcErasFit, measured after the draw), or its initial; a tap (Enter, Space) shows its full title, its years and how long it lasted,
    under the ruler (ui.tc.era). None for Fun */
-function tcEras(){if(audienceNow()==="fun"||typeof termsOf!=="function")return[];var Y=tcYears(),on=ui.tc&&ui.tc.era;
+function tcEras(){if(audTrait("plainTime")||typeof termsOf!=="function")return[];var Y=tcYears(),on=ui.tc&&ui.tc.era;
   return termsOf("era").map(function(e){var lo=Math.max(Y[0],e.from==null?Y[0]:+e.from),hi=Math.min(Y[1],e.to==null?Y[1]:+e.to);if(!(hi>lo))return null;
     var a=tcFracOf(timeVOf("years",lo)),b=tcFracOf(timeVOf("years",hi)),yrs=Math.round(hi-lo),nm=L(e.name),title=tcEraTitle(e,yrs),sh=eraShortOf(e);
     return{from:a,to:b,label:nm,title:title,yrs:yrs,id:e.id,attrs:' data-tc="era" data-era="'+esc(e.id)+'" data-short="'+esc(sh)+'" data-cut="'+esc(eraShort(nm))+'" data-tiny="'+esc(nm.charAt(0)+".")+'" data-form="full" role="button" tabindex="0" aria-label="'+esc(title)+'" aria-pressed="'+(on===e.id)+'"'}}).filter(Boolean)}

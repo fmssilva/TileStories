@@ -12,10 +12,16 @@
    the preview bar's Camera / No camera switch (LAB.noCamera, Lab-only) stands in for a phone without it. Without the camera the
    wall is never drawn, the card opens at Full and closing it goes back to Explore (screen/router.js's sheetTo). */
 LAB.noCamera=false;
-D.app.explore={places:true,tours:true,search:true,gamesFirst:"fun"};
-/* Games before tours (M2, 2026-12-01; the index's "Games · the order by audience"): for these audiences the games and moments come before
-   the tours (Fun: play first); a rule on the order, never a cell. Unity: ExploreOrderRule (plain C#) */
-function exploreGamesFirst(){var g=D.app.explore.gamesFirst;return g==="all"||g===audienceNow()}
+D.app.explore={places:true,tours:true,search:true};
+/* its sections' order (round L2c, App › 1.3.6 › Explore › Sections): an item list over the screens' section registry (host explore), one
+   order per Audience (a declared field: Fun plays first, its games and moments before the tours); the switches (Places, Tours, Stories)
+   are each section's own, shared. Unity: ExploreConfig.sections, a ProfileValues cell per audience, SectionRegistry */
+var XP_ORDER={expert:["mine","place","stories","tour","games","moments"],fun:["mine","place","stories","games","moments","tour"]};
+scopeDeclare("D.app.explore.sections",["audience"]);
+D.app.explore.sections=scopeFull("D.app.explore.sections",function(c){return(XP_ORDER[c.audience]||XP_ORDER.expert).map(function(k){return{section:k}})});
+/* Explore as actions (the action bar's items): the list, and the list at its tours */
+actionDef("explore",{name:"Open Explore",icon:"list",word:"explore_open",scopes:["app"],run:function(){goScreen("explore");renderPhone(false);return true}});
+actionDef("tours",{name:"Explore's tours",icon:"tour",word:"main_bar_tours",scopes:["app"],run:function(){goScreen("explore");renderPhone(false);return true}});
 function cameraOn(){return!LAB.noCamera&&!(LAB.noAR&&D.app.main.noAR==="explore")}
 /* a phone without AR (the developer's idea, 2026-12-01: the no-network design serves phones without AR support too, an accessibility
    path): the wall is its flat tiled copy, panned and zoomed by a finger, with every marker, card, tour and story (all on the phone, as
@@ -31,26 +37,35 @@ function wallPictureOn(){return cameraOn()||firstAnswer("wall.picture")===true}
    place row with its ♥, through the filter: world/find.js findCatOk, the one facetFilter), the Tours, then the Games (explore.secs); round
    80 % Stories: the Stories (world/story-shelf.js) after the places (explore.afterPlaces) or last (explore.secs), by App › 1.3 › Explore
    menu › Stories › Where it sits */
-function exploreScreen(){var ps=poiList(),B=parseFloat(themeVar("--ts-thumb-size"))||64,E=D.app.explore,lis=LAB.wall==="lisbon",
-    sec=function(on,word,kind,body){if(!on||!body)return"";return'<section class="xp-sec" data-xpsec="'+kind+'"><b class="'+compCls("type",["eyebrow"])+'">'+TXH(word)+'</b>'+body+'</section>'},
-    list=function(rows){return rows.length?compHtml("list",{rows:rows}):""};
-  /* My list (on the authored wall): its places in the route's order, Go (the planner's order, Azu leads; without the camera on the rest view) */
-  var mine="";if(lis&&E.places&&typeof minePlan==="function"){var mo=minePlan().order.filter(function(id){return!!placeById(id)});
-    if(mo.length)mine=sec(true,"you_saved_t","mine",list(mo.map(function(id){return placeRow(placeById(id),{heart:true,chev:true,attrs:' data-xpplace="'+id+'" tabindex="0"'})}))+
-      compHtml("button",{label:TXT("mine_go"),icon:"route",kind:"main",width:"full",attrs:' data-xpgo="1"'}))}
-  /* the places by section: every place shown to this visitor and let through by the filter, under its section's name */
+/* one section's frame and a list of rows (every section of Explore draws in them) */
+function xpSec(on,word,kind,body){if(!on||!body)return"";return'<section class="xp-sec" data-xpsec="'+kind+'"><b class="'+compCls("type",["eyebrow"])+'">'+TXH(word)+'</b>'+body+'</section>'}
+function xpList(rows){return rows.length?compHtml("list",{rows:rows}):""}
+/* My list (on the authored wall): its places in the route's order, Go (the planner's order, Azu leads; without the camera on the rest view) */
+sectionDef("explore","mine",{name:"My list",line:"the visitor's places, with Go (shown when the list has one)",draw:function(){var E=D.app.explore,sec=xpSec,list=xpList;
+  if(!(LAB.wall==="lisbon"&&E.places&&typeof minePlan==="function"))return"";var mo=minePlan().order.filter(function(id){return!!placeById(id)});
+  return mo.length?sec(true,"you_saved_t","mine",list(mo.map(function(id){return placeRow(placeById(id),{heart:true,chev:true,attrs:' data-xpplace="'+id+'" tabindex="0"'})}))+
+      compHtml("button",{label:TXT("mine_go"),icon:"route",kind:"main",width:"full",attrs:' data-xpgo="1"'})):""}});
+/* the places by section: every place shown to this visitor and let through by the filter, under its section's name */
+sectionDef("explore","place",{name:"Places",line:"every place, by the wall's sections; a tap opens its card",on:"D.app.explore.places",draw:function(){var ps=poiList(),B=parseFloat(themeVar("--ts-thumb-size"))||64,E=D.app.explore,lis=LAB.wall==="lisbon",sec=xpSec,list=xpList;
   var places="";if(E.places&&lis){var shown=D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())}),idx={};shown.forEach(function(p,i){idx[p.id]=i});
     var ok=shown.filter(function(p){return findCatOk(p)}),zs=wallSections(),body=zs.map(function(z){var inz=ok.filter(function(p){return findSecOf(p)===z.id}).sort(function(a,b){return a.pos.x-b.pos.x});
         return inz.length?'<div class="xp-zone" data-xpzone="'+esc(z.id)+'"><small class="xp-zone__t '+compCls("type",["caption"])+'">'+esc(L(z.z.name))+'</small>'+list(inz.map(function(p){return placeRow(p,{num:idx[p.id]+1,heart:true,chev:true,attrs:' data-xpplace="'+p.id+'" tabindex="0"'})}))+'</div>':""}).join("");
     places=sec(true,"explore_places","place",body||findAzu("find_none_filter",TXT("find_none_filter")))}
   else if(E.places)places=sec(true,"explore_places","place",list(ps.map(function(p,i){var h=pointOf(p.id).hero||{};return{lead:{crop:teThumb(p.id,B)},title:fmtNum(i+1)+". "+L(h.title||p.name),line:L(h.eyebrow||""),trail:{chev:1},attrs:' data-xpopen="'+p.id+'" tabindex="0"'}})));
-  /* Tours: the wall's routes first (explore.tourRows: world/wall-route.js, "A tour of the wall"), then each place's own tour */
-  var tours=E.tours?sec(true,"explore_tours","tour",list(pipe("explore.tourRows",ps.map(function(p){var h=pointOf(p.id).hero||{},nm=L(h.title||p.name);
-    return{lead:{icon:"tour"},title:nameIn(TXT("explore_tour"),"{0}",nm),line:TXT("explore_tour_line"),trail:{chev:1},attrs:' data-xptour="'+p.id+'" tabindex="0"'}})))):"";
+  return places}});
+/* Tours: the wall's routes first (explore.tourRows: world/wall-route.js, "A tour of the wall"), then each place's own tour */
+sectionDef("explore","tour",{name:"Tours",line:"the wall's routes, then each place's guided tour",on:"D.app.explore.tours",draw:function(){var ps=poiList();
+  return xpSec(true,"explore_tours","tour",xpList(pipe("explore.tourRows",ps.map(function(p){var h=pointOf(p.id).hero||{},nm=L(h.title||p.name);
+    return{lead:{icon:"tour"},title:nameIn(TXT("explore_tour"),"{0}",nm),line:TXT("explore_tour_line"),trail:{chev:1},attrs:' data-xptour="'+p.id+'" tabindex="0"'}}))))}});
+/* the title, the search field with its microphone and Filters, the chips, then the sections in the order of the visitor's audience */
+function exploreScreen(){var E=D.app.explore,lis=LAB.wall==="lisbon";
   return'<div class="xp'+(E.search&&findTyping("explore")&&ui.find.open?" xp--finding":"")+'"><div class="xp-h"><div><b class="'+compCls("type",["display"])+'">'+TXH("explore_title")+'</b><small class="'+compCls("type",["caption"])+'">'+TXH("explore_line")+'</small></div>'+
    (cameraOn()?compHtml("iconButton",{icon:"close",aria:TXT("explore_wall"),attrs:' data-xpwall="1" title="'+TXH("explore_wall")+'"'}):"")+'</div>'+
    (E.search?findFieldHtml("explore",TXT("explore_search"),findFieldTools("explore")):"")+(lis&&E.places?'<div class="xp-chips">'+findChipsHtml("explore")+'</div>':"")+
-   '<div class="xp-list">'+mine+places+pipe("explore.afterPlaces","")+(exploreGamesFirst()?pipe("explore.secs","")+tours:tours+pipe("explore.secs",""))+'</div></div>'}
+   '<div class="xp-list">'+sectionsHtml("explore",pv("D.app.explore.sections"),{})+'</div></div>'}
+/* the self-test's signature: Explore as drawn for the bar's options (its sections, in the audience's order) */
+on("modelSig.before",function(cx){if(!sigWant(/^@D\.app\.explore\./))return;cx.xp=sectionsOf("explore",pv("D.app.explore.sections"),{}).join()});
+on("modelSig.sig",function(s,cx){return s+(cx.xp||"")});
 screenDef("explore",{name:"Explore",draw:exploreScreen});
 /* the wall's way in is the action bar's Explore (screen/main.js) */
 on("renderPhone.after",function(){ph.classList.toggle("on-explore",ui.view==="explore")});

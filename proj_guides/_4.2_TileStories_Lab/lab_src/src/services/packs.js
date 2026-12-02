@@ -47,7 +47,8 @@ function packPaint(){var r=ph.querySelector(".vdown");if(r)r.outerHTML=packRowHt
 /* ----- Settings › Downloads (its own area, before Help and about) and Sound and motion › Sound of the place ----- */
 function packRowHtml(){var st=P.packs.full,act=st==="done"?{label:TXT("pack_remove"),kind:"soft",attrs:' data-pk="remove"'}:st==="none"?{label:TXT("pack_get_btn"),kind:"tonal",attrs:' data-pk="get"'}:null;
   return'<div class="vgrp vdown" data-pkstate="'+st+'"><span><b>'+TXH("pack_visit")+' · '+esc(mediaMB(packSize("full")))+'</b><small>'+esc(packState())+'</small></span>'+(act?compHtml("button",Object.assign({size:"s"},act)):"")+'</div>'}
-on("settingsSlot.guide",function(h){return(D.app.settings.downloads!==false?'<section class="vsec" data-varea="downloads">'+settingsArea("cloud","settings_a_downloads","vdownloads")+packRowHtml()+'<small class="vsub">'+TXH("pack_line")+'</small></section>':"")+h});
+sectionDef("settings","downloads",{name:"Downloads",line:"the visit pack's size and state",on:"D.app.settings.downloads",at:["Downloads in Settings","D.app.settings.downloads","1.3.3","n:setyou"],
+  draw:function(){return'<section class="vsec" data-varea="downloads">'+settingsArea("cloud","settings_a_downloads","vdownloads")+packRowHtml()+'<small class="vsub">'+TXH("pack_line")+'</small></section>'}});
 /* Sound of the place: the visitor's switch, shown while the wall has sounds of the place and App › 1.3 offers it */
 P.vis.ambience=true;
 on("settings.soundRows",function(h){return h+(D.app.settings.ambience!==false&&typeof swSections==="function"&&swSections().some(function(s){return!!s.snd.clip})?settingsSwitch(TXT("settings_ambience"),"vambience","vis","ambience",P.vis.ambience!==false):"")});
@@ -69,3 +70,5 @@ rowDemos(function(key){
   if(key==="D.app.packs.offer"||/^tx:pack_offer/.test(key))return{wait:200,act:function(){P.packs={full:"none",offered:false};ui.fbx.consent=false;LAB.phone.net=null;goScreen("main",{stop:"closed"});renderPhone(false);packOfferShow()},ring:".pk-offer"};
   if(/^D\.app\.packs\./.test(key)||/^tx:pack_/.test(key))return{wait:0,act:function(){setOverlay("settings",true);renderPhone(true);var v=ph.querySelector(".vset"),g=v&&v.querySelector(".vdown");if(v&&g)v.scrollTop=Math.max(0,g.offsetTop-80)},ring:".vdown|.vset"}});
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.packs\\.(essential|full|wifi|stream|offer)$|"));
+/* without a network (services/offline.js, round L2c): the visit pack's download follows the Wi-Fi rule */
+offlineFormDef("pack",{name:"The visit pack's download (Full)",owner:"services/packs.js",screens:["settings","start"],forms:{offline:"Waits for Wi-Fi",slow:"Waits for Wi-Fi",mobile:"Follows the Wi-Fi rule (1.5 › Packs and downloads)"}});

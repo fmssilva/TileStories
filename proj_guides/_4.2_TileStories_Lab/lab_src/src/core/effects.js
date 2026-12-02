@@ -48,7 +48,6 @@ var EFFECT_KINDS={
   "point":         {name:"Marker looks · Point",home:"2.4",surface:"wall",motion:"entrance",knobs:["shape","size_pt","fill","cat","icon","icon_ratio","icon_stroke","rim_pt","rim","shadow","label","label_style","label_pt","label_face","label_pos","status","status_gap_pt","badge","badge_ratio","effect","effect_strength","intro"],at:"o",strength:["effect_strength"],looks:effectLib("point")},
   "region":        {name:"Marker looks · Region",home:"2.4",surface:"wall",motion:"entrance",knobs:["line","vertices","fill","motion"],at:"o",looks:effectLib("region")},
   "marker effect": {name:"Marker looks · Marker effects",home:"2.4",surface:"wall",motion:"ambient loop",knobs:["period","strength","count","spread","dur","style"],at:"o",dur:"dur",strength:["strength"],looks:effectLib("marker effect")},
-  "on tap":        {name:"On-tap looks",home:"1.3",surface:"screen",motion:"feedback",knobs:["focus","tag","place","actions","sheet","ask","on_wall","depth_cm","gap"],at:"o",looks:effectLib("on tap")},
   /* round L2b: an opened panel's idle loop (On tap's Idle motion: Bob, Sway), one of the loops in view; Calm halves it (motion kind idle) */
   "idle":          {name:"Idle motions",home:"1.3",surface:"wall",motion:"idle",knobs:["style","amp_pt","tilt_deg","period_s"],at:"o",strength:["amp_pt","tilt_deg"],looks:effectLib("idle")},
   "model on wall": {name:"3D on the wall",home:"5.2",surface:"wall",motion:"transition",knobs:["rotate","zoom","rise","rise_s"],at:"o",looks:effectLib("model on wall")},
@@ -199,8 +198,6 @@ function effectRegion(id,name,o,cost){var k=effectMerge(EFFECT_REGION_BASE,o),id
 var EFFECT_POINT_BASE={shape:"disc",size_pt:32,fill:"glass",cat:"icon",icon:"line",icon_ratio:0.56,icon_stroke:1.6,rim_pt:1,rim:"light",shadow:0.5,label:"always",label_style:"plate",label_pt:14,label_face:"display",label_pos:"right",status:"ring",status_gap_pt:3,badge:false,badge_ratio:0.36,effect:"none",effect_strength:0.6,intro:"pop"};
 function effectPoint(id,name,o){var k=effectMerge(EFFECT_POINT_BASE,o),loop=k.effect!=="none";
   return{id:id,name:name,kind:"point",o:k,calm:loop?{effect:"none"}:"same",reduced:{intro:"fade",effect:"none"},still:"the marker at rest",cost:loop?"light":"none",cue:"view"}}
-function effectTap(id,name,o){var loop=o.focus==="pulse";
-  return{id:id,name:name,kind:"on tap",o:effectMerge({place:"auto",ask:"off",on_wall:{focus:false,tag:false,actions:false},depth_cm:8,gap:0},o),calm:loop?{focus:"ring"}:"same",reduced:loop?{focus:"ring"}:"same",still:"the layout shown at once",cost:"light",cue:"tap"}}
 D.effects={looks:[
   effectPoint("pt_glass","Glass chip",{}),
   effectPoint("pt_dot","Pin dot",{shape:"dot",size_pt:16,fill:"category",cat:"fill",icon:"none",rim_pt:2,shadow:0.6,label_style:"halo",label_pt:13,status:"off"}),
@@ -225,12 +222,6 @@ D.effects={looks:[
   {id:"mk_halo",name:"Halo",kind:"marker effect",o:{period:2,strength:0.8},calm:"still",reduced:"still",still:"the marker at rest",cost:"light",cue:"view"},
   {id:"mk_ripple",name:"Ripple",kind:"marker effect",o:{period:1.8,count:3,strength:0.6},calm:"still",reduced:"still",still:"the marker at rest",cost:"light",cue:"view"},
   {id:"mk_beacon",name:"Beacon",kind:"marker effect",o:{period:2.4,strength:0.6},calm:"still",reduced:"still",still:"the marker at rest",cost:"medium",cue:"view"},
-  effectTap("tap_minimal","Minimal",{focus:"ring",tag:"tag_comp_2",actions:"act_comp_2",sheet:"none"}),
-  effectTap("tap_radial","Radial",{focus:"ring",tag:"tag_comp_2",actions:"act_comp_1",sheet:"peek"}),
-  effectTap("tap_immersive","Immersive card",{focus:"spotlight",tag:"tag_comp_4",actions:"act_comp_3",sheet:"none"}),
-  effectTap("tap_floating","Floating panels",{focus:"pulse",tag:"tag_comp_5",place:"below",actions:"act_comp_3",sheet:"none",on_wall:{focus:true,tag:true,actions:true},depth_cm:10}),
-  effectTap("tap_tiles","Sheet with tiles",{focus:"ring",tag:"tag_comp_1",actions:"act_comp_5",sheet:"peek",ask:"sheet"}),
-  effectTap("tap_card","Card only",{focus:"ring",tag:"none",actions:"none",sheet:"half"}),
   /* round L2b: On tap's idle loops (world/on-tap-compose.js tcpIdle): every point at most 4 pt and 3 deg; Calm half; Reduce Motion still */
   {id:"idle_bob",name:"Bob",kind:"idle",o:{style:"bob",amp_pt:4,tilt_deg:0,period_s:2.4},calm:{amp_pt:2},reduced:"still",still:"the panel at rest",cost:"light",cue:"view"},
   {id:"idle_sway",name:"Sway",kind:"idle",o:{style:"sway",amp_pt:0,tilt_deg:3,period_s:3.2},calm:{tilt_deg:1.5},reduced:"still",still:"the panel at rest",cost:"light",cue:"view"},
@@ -298,7 +289,7 @@ D.effects={looks:[
     words:T("the painted night: the palace at night, lanterns, the windows lit, a few stars","a noite pintada: o paço à noite, lanternas, as janelas acesas, algumas estrelas")},
   {id:"ml_grid",name:"The new grid (an act's part)",kind:"map layer",o:{layer:"grid",width_pt:2.4,casing_pt:2.2,glow_pt:0,band_pt:0,ring_pt:0,dim:0,labels:0,reveal:"draw",reveal_s:3,leaders:false},calm:"same",reduced:{reveal:"fade",reveal_s:"fade"},still:"the grid drawn over the region",cost:"light",cue:"moment",when:{axis:"years",stops:["today"]}}],
   /* each kind's default look pick (Library › 5.2 for its own kinds; a marker kind's is 2.4's, the On-tap layout's 1.3's) */
-  picks:{"point":"pt_glass","region":"rg_soft","marker effect":"mk_pin","on tap":"tap_immersive"}};
+  picks:{"point":"pt_glass","region":"rg_soft","marker effect":"mk_pin"}};
 /* App policy (App › 1.5): one showcase at a time, at most 3 loops in view (EffectDirector applies them at run time, P4); during a tour
    on the wall the rest of the wall dimmed (the told place in the spotlight, its loops alone playing) or as is (round P9.1, call 110 a) */
 D.app.effectPolicy={showcase:1,loops:3,tour:"dim",guard:{budget_ms:33,over_s:2,back_s:10}};

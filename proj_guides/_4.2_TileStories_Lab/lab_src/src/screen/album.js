@@ -23,6 +23,8 @@
    the wall's MedalEntry list (PROPOSED). */
 P.found=[];
 D.app.album={on:"playful",sticker:true};
+/* the album as an action (the action bar's items) */
+actionDef("album",{name:"Open the album",icon:"grid",word:"album_title",scopes:["app"],run:function(){goScreen("album");renderPhone(false);return true}});
 /* round P10.7f (call 145 b, 147 Q4; study _4.7 §6.8): the badges became the wall's medals, each one rule "a facet, a value and a count"
    (world/game-plan.js medalsEarned) over the facets the suggestions and the filters read (world/suggest.js placeFacetVals): the eleven of
    the Lab, every kind of rule once (a route, all, a category, the 1755 fate both ways, today, a person, a style, an interest, the finds);

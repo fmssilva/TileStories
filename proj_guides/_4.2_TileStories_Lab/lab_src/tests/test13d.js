@@ -49,6 +49,8 @@ const { chromium, labUrl } = require('./pw');
   const tap = async sel => { const c = await J(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;e.scrollIntoView({block:"nearest"});var q=e.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()`); if (!c) return false; await p.mouse.click(c[0], c[1]); return true };
   // a control scrolled to the middle of the Editor, never under a node's sticky heading (round P10.7: 6.0 grew shorter by its done todo)
   const clickDoc = async sel => { const c = await J(`(function(){var e=document.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;e.scrollIntoView({block:"center"});var q=e.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()`); if (!c) return false; await p.mouse.click(c[0], c[1]); return true };
+  // the doors: the four (round P10.11: then up to ROUTE_FLEX.welcome_max topic routes, route:theme:<topic>, ranked by the interests)
+  const core = d => d.filter(k => !/^route:/.test(k)).join(',') === 'tour,play,watch,look' && d.filter(k => /^route:/.test(k)).length <= 3 && d.slice(0, 4).join(',') === 'tour,play,watch,look';
   const doors = () => J('[].map.call(ph.querySelectorAll(".wl-doors [data-wl]"),function(b){return b.dataset.wl})');
   const said = () => J('(ph.querySelector(".wl-doors .ts-message__text")||{}).textContent||""');
   const fresh = () => R('rtEndRoute("t13d");if(G.on)stopTour();ambHide();rtLeadHide();wlClose("t13d");D.wall.routes.forEach(function(r){rtDrop(r.id)});ui.rtVisitT0=0;LAB.rtClock=0;D.wall.routes[0].who="azu";D.wall.routes[0].type="list";goScreen("main",{stop:"closed"});renderPhone(false);""');
@@ -58,6 +60,10 @@ const { chromium, labUrl } = require('./pw');
     // over the first pages or after them, on the wall (round L2b: dismissed wherever it comes, so the wall's wake is what is checked)
     const steps = [['[data-start="go"]', 400], ['[data-fbconsent="no"]', 300], ['.gdpages [data-gdpg="skip"]', 400], ['.gdpages [data-gdpg="sys:allow"]', 300]];
     for (let round = 0; round < 3; round++) for (const [sel, ms] of steps) if (await R('!!ph.querySelector(' + JSON.stringify(sel) + ')')) { await tap(sel); await W(ms) }
+    // round L2c (the cause of [continue], [ambient] and [marks] red since L2b): a later launch has no Start button; its loading screen
+    // holds about 2 s, then the consent opens on the wall and the welcome waits under it: the steps go on until the welcome begins (8 s)
+    for (const t0 = Date.now(); Date.now() - t0 < 8000;) { let any = false; for (const [sel, ms] of steps) if (await R('!!ph.querySelector(' + JSON.stringify(sel) + ')')) { await tap(sel); await W(ms); any = true }
+      if (!any && await R('!!ui.wl.phase')) break; await W(150) }
     return c };
   const startAt = async at => { await R(`rtEndRoute("t13d");if(G.on)stopTour();ambHide();rtLeadHide();goScreen("main",{stop:"closed"});renderPhone(false);rfsStand("${at}");goScreen("explore",{stop:"closed"});renderPhone(false);""`); await tap('.xp [data-xproute="wall_tour"]'); };
 
@@ -89,7 +95,7 @@ const { chromium, labUrl } = require('./pw');
   await tap('.mainc'); const skip = await until('ui.wl.phase==="doors"&&!!ph.querySelector(".wl-doors")', 900); await W(300); const lit1 = await J(rowSum), lit = Math.round((lit0 / lit1 - 1) * 1000) / 10;
   const dk = await doors(), d1 = await said(), gate = await J('gdGate(gdContext(),gdNow())||""'), opening = await J('!!(G.gd.cur&&G.gd.cur.item.id==="opening")');
   ok('[wake] Start the app: the wall wakes (the row ' + lit + ' % brighter in its light), a tap skips to the doors; Take the tour · its minutes, Play, Watch the wall, Just look around; guidance quiet, no Opening message',
-    wk0 && lit > 3 && skip && dk.join(',') === 'tour,play,watch,look' && /about \d+ min/.test(d1) && /welcome/.test(gate) && !opening, { wk0, lit, skip, dk, d1, gate, opening });
+    wk0 && lit > 3 && skip && core(dk) && /about \d+ min/.test(d1) && /welcome/.test(gate) && !opening, { wk0, lit, skip, dk, d1, gate, opening });
   const ck = await J('[ui.rtVisitT0,!!ui.route,typeof rtLeft,D.app.times.classic.minutes]');
   ok('[clock] the visit\'s clock starts at the welcome, before any route; it only informs (no visit minutes, no time left: call 143 h)', ck[0] >= before && !ck[1] && ck[2] === 'undefined' && ck[3] == null, { ck, before });
 
@@ -102,7 +108,7 @@ const { chromium, labUrl } = require('./pw');
   await clickDoc('#ed [data-wltry]'); await until('ui.wl.phase==="doors"', 7000);
   await tap('.wl-doors [data-wl="look"]'); await W(300); const lk = await J('[ui.wl.phase,!!ph.querySelector(".wl-doors"),!!ui.route]');
   ok('[doors] Play: games come soon and the doors stay; Watch the wall: the chrome steps back, a tap brings it back; Just look around: the doors go, nothing plays',
-    /soon/.test(pl[0]) && pl[1] === 'tour,play,watch,look' && wa[0] && wa[1] === '0' && !wa[2] && !wb[0] && wb[1] === null && lk[0] === null && !lk[1] && !lk[2], { pl, wa, wb, lk });
+    /soon/.test(pl[0]) && core(pl[1].split(',')) && wa[0] && wa[1] === '0' && !wa[2] && !wb[0] && wb[1] === null && lk[0] === null && !lk[1] && !lk[2], { pl, wa, wb, lk });
 
   // ---------- [continue] ----------
   await clickDoc('#ed [data-wltry]'); await until('ui.wl.phase==="doors"', 7000); await tap('.wl-doors [data-wl="tour"]');

@@ -73,7 +73,12 @@ function gdPauseEl(){var l=['.gdock .gd-mini [data-g="pause"]','.gdock .gd-ctl [
 function gdWords(t){return String(t).split(/(\s+)/).map(function(w){return/^\s*$/.test(w)?w:'<span class="gdw">'+esc(w)+'</span>'}).join("")}
 /* the bubble's chip: How does this work?'s Open a card (cta), or the item's Button (round 6: Show me / Start the tour / Open the card / Ask
    about the view); with Tips stay until I tap them (or On screen for: Until tapped) a dismiss button, so the visitor can close it without acting */
-function gdBtnOf(it){return!it?null:it.cta?{word:it.cta,act:"card"}:it.button&&it.button!=="none"&&GD_BTN_WORD[it.button]?{word:GD_BTN_WORD[it.button],act:it.button}:null}
+function gdBtnOf(it){var a=it&&it.button&&it.button!=="none"&&ACTION[it.button];return!it?null:it.cta?{word:it.cta,act:"card"}:a?{word:it.btnWord||a.word,act:it.button}:null}
+/* the guide's own actions (round L2c, the one registry, scope guide): Show me (the tip's gesture on its target, or How does this work?
+   when it has none) and Start the hunt (Ask about the view's treasure hunt); a tip's Button picks them as it picks the card, the tour, Ask */
+actionDef("show",{name:"Show me (the tip's gesture on its target)",icon:"try",word:"gd_btn_show",scopes:["guide"],run:function(){var f=G.gd.ctaFrom||{};
+  if(f.M)setTimeout(function(){gdShowMe(f.it,f.M)},motionOf("travel")!=="play"?0:180);else gdWalk("Show me");return true}});
+actionDef("hunt",{name:"Start the hunt (Ask about the view's treasure hunt)",icon:"search",word:"gd_btn_hunt",scopes:["guide"],run:function(id,why){gdHuntGo(why||"the tip's button");return true}});
 function gdStays(c){return!!c&&!c.pull&&!c.cue&&(c.item.onScreen==="tap"||!!gdPrefs().stay)}
 function gdBubHtml(c){var bt=gdBtnOf(c.item),cta=bt?'<button type="button" class="gdcta" data-gdcta="'+bt.act+'">'+TXH(bt.word)+'<span aria-hidden="true">&#8250;</span></button>':"";
   /* round 17: the invitation to continue a kept place has its second way: Start again */
@@ -306,10 +311,8 @@ function gdCta(act){var c=G.gd.cur;if(!c)return;var it=c.item,bt=gdBtnOf(it),w=b
   if(act==="tour"){gdStop("tapped its button: "+w,"acted");sheetTo("half");renderPhone(false);emit("card.opened","the tip's button");startTour();return}
   /* round 17: Start again, beside the invitation to continue a kept place: that point's tour from its start */
   if(act==="again"){gdStop("tapped: Start again (the tour of "+(c.slots.point||"the point")+" from its start)","acted");if(c.slots.id)pointOpen(c.slots.id);goScreen("main",{stop:"half"});renderPhone(false);emit("card.opened","the tour invitation");startTour();return}
-  if(act==="view"){gdStop("tapped its button: "+w,"acted");setOverlay("menu",false);setOverlay("ask",true);renderPhone(true);emit("view.opened","the tip's button");return}
-  if(act==="hunt"){gdStop("tapped its button: "+w,"acted");gdHuntGo("the tip's button");return}
-  /* Show me: the gesture on its target (the ghost finger, the ring), or How does this work? when it has no target */
-  if(act==="show"){gdStop("tapped its button: "+w,"acted");if(M)setTimeout(function(){gdShowMe(it,M)},motionOf("travel")!=="play"?0:180);else gdWalk("Show me");return}
+  /* any other action of the registry (round L2c): the tip ends (acted), the action runs (Show me reads the tip it came from) */
+  if(act!=="main"&&ACTION[act]&&act!=="card"){G.gd.ctaFrom={it:it,M:M};gdStop("tapped its button: "+w,"acted");setOverlay("menu",false);doAction(act,null,"the tip's button");return}
   gdStop("tapped: "+w,"acted");goScreen("main",{stop:D.card.cardCfg.openAt});feedback("open");renderPhone(false);emit("card.opened",it.cta?"How does this work?":"the tip's button")}
 ph.addEventListener("click",function(e){var f=e.target.closest("[data-gdfewer]");if(f){e.stopPropagation();if(f.dataset.gdfewer==="yes")gdFewer();else gdKeep();return}
   var ls=e.target.closest("[data-gdless],[data-gdlesspick]");if(ls){e.stopPropagation();if(ls.dataset.gdlesspick)gdLessPick(ls.dataset.gdlesspick);else gdLessOpen();return}

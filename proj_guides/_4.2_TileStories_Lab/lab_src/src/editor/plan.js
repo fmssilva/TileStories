@@ -95,7 +95,8 @@ function edItems(its,inner){return its.map(function(it){var h=fo(it.fo,esc(it.ti
 function edTodos(t,tab){ED_NODES.forEach(function(n){if(n.tab!==tab||n.planned||!n.todo)return;var x=t.querySelector('[data-node="'+cssq(n.id)+'"]'),inn=x&&(n.list?x.querySelector(":scope > .inner > details[data-cur] > .inner"):x.querySelector(":scope > .inner"));
   if(inn)inn.insertAdjacentHTML("beforeend",edTodo(n))})}
 function edCountTag(w){return'<span class="accn">'+esc(w)+'</span>'}
-function edDraw(tab){var lv=ui.level;if(String(ui.q||"").trim())ui.level=9;try{return edDrawAt(tab)}finally{ui.level=lv}}
+function edDraw(tab){if(tab==="plano")return planoHtml();   /* the Plano tab (LAB ONLY, editor/plan-tab.js): no node of the index */
+  var lv=ui.level;if(String(ui.q||"").trim())ui.level=9;try{return edDrawAt(tab)}finally{ui.level=lv}}
 /* Find draws the tab whole (every lazy body built) and keeps what matches */
 function edDrawAt(tab){var T=edTab(tab)||ED_TABS[0];edWasMap();
   var cx={from:null,srcs:[],box:{},el:{},badge:{},rules:"",drawn:{},docs:{}},nodes=ED_NODES.filter(function(n){return n.tab===T.id}),names=[];

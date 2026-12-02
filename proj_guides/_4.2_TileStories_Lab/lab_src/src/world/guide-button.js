@@ -82,6 +82,8 @@ function gbItems(){var wall=ui.stop==="closed",out=[],hw=gdGroupById("howto");if
 function gbMenuHtml(){var c=camView().central;return compHtml("list",{role:"menu",label:TXT("gb_name"),hook:"gbmenu",rows:gbItems().map(function(k){var own=firstAnswer("gb.item",k);if(own)return{button:true,title:own.title,line:own.line||"",lead:{icon:own.icon||"play"},attrs:' data-gbgo="'+k+'"'};
     var sv=k==="tour"&&!G.on?svOffer():null,t=k==="again"?TXT("sv_again"):k==="tour"?(sv?svLabel(sv):TXT("gb_start")+' · '+tourLength(tourMinutes())):k==="view"?(c?nameIn(TXT("gb_view_about"),"{0}",c.name):TXT("gb_view")):k==="how"?TXT("gd_how"):k==="try"?TXT("gd_try"):k==="quiz"?fmt(TXT("tour_menu_quiz"),gdQuizOwed()):k==="next"?TXT("te_title"):TXT("gb_"+k);
     return{button:true,title:t,line:sv&&sv.title?sv.title:"",lead:{icon:GBICO[k]},attrs:' data-gbgo="'+k+'"'}})})}
+/* the ✦ as an action (the action bar's raised middle slot: the ✦ itself stands there, its tap opens its menu) */
+actionDef("menu",{name:"The guide's ✦ and its menu",icon:"sparkles",face:"The ✦ itself (the guide's button stands in its slot)",word:"main_bar_guide",scopes:["app"],run:function(){gbMenu(true);return true}});
 function gbMenu(open){var was=overlayOn("menu");setOverlay("menu",open==null?!overlayOn("menu"):open);fabLayer();if(overlayOn("menu")&&!was)emit("menu.opened","the ✦")}
 function gbGo(k){setOverlay("menu",false);if(firstAnswer("gb.go",k)===true){fabLayer();return}
   if(k==="tour"){if(!G.on&&svOffer())svContinue();else startTour();return}

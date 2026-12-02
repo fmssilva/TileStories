@@ -238,3 +238,5 @@ function voiceNowText(){var n=VO.now;if(!n)return"Nothing at the moment.";var w=
   if(n.src==="live")return"Live · "+n.by+(why?" ("+why+")":n.answer?" (an answer: the live voice comes first)":"");
   return"The phone's voice"+(why?" ("+why+")":" (the voice chosen is the phone's)")+(G.noVoice?" · it has no voice for "+langNow().lang.toUpperCase()+" here: captions only":"")}
 on("stopTour.after",function(){VO.line=null;VO.now=null;VO.held=null;emit("voiceNow",null)});
+/* without a network (services/offline.js, round L2c): a live voice gives way to the phone's */
+offlineFormDef("voice",{name:"A live voice (an answer spoken)",owner:"services/voice.js",screens:["ask","card"],forms:{offline:"The phone's voice",slow:"The phone's voice"}});

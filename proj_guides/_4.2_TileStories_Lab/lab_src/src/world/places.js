@@ -84,7 +84,7 @@ var REGION_ROLES=[["","None"],["window","Window or door"]];
    is unset (the row's position among the keyed rows stands in) */
 D.wall.levels=[{key:"level_1",priority:1,name:T("Hub","Centro"),layers:{point:true,region:true,label:true},point:"pt_medallion",region:"rg_soft",tap:"",reveal_delay_s:0},
   {key:"level_2",priority:2,name:T("Landmark","Marco"),layers:{point:false,region:true,label:true},point:"pt_glass",region:"rg_soft",tap:"",reveal_delay_s:0.4},
-  {key:"level_3",priority:3,name:T("Detail","Detalhe"),layers:{point:true,region:false,label:true},point:"pt_dot",region:"rg_hairline",tap:"tap_minimal",reveal_delay_s:0.8}];
+  {key:"level_3",priority:3,name:T("Detail","Detalhe"),layers:{point:true,region:false,label:true},point:"pt_dot",region:"rg_hairline",tap:"minimal",reveal_delay_s:0.8}];
 /* a place's importance: its hierarchy level's rank (round P10.7t, call 145 d; _2.3's EffectivePriority; Unity: MarkerHierarchyResolver.
    GetLevelPriority). The one reader of the level's order: the fill's place order, the search's tie-break, the pointers and the labels.
    levels: D.wall.levels when omitted. A place with no level, or a deleted one, ranks last (99) */

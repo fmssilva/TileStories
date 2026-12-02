@@ -110,8 +110,10 @@ const url = labUrl('#probe');
   lap('before 5');
   // ---------- 5. each Button chip's action (a real click) ----------
   const btn = {};
-  for (const a of ['show', 'tour', 'card', 'view']) {
-    await fresh(`var it=D.guidance.items.askview;it.button="${a}";it.notBefore=0;G.gd.cur=null;` + show('askview', '{}')); await W(350);
+  // round L2c: a tip's Button is an action of the one registry (scope guide); its words the tip's own (btnWord) or the action's
+  const BW = { show: '', tour: 'gd_btn_tour', card: 'gd_btn_card', ask: 'gd_btn_view' };
+  for (const a of ['show', 'tour', 'card', 'ask']) {
+    await fresh(`var it=D.guidance.items.askview;it.button="${a}";it.btnWord="${BW[a]}";it.notBefore=0;G.gd.cur=null;` + show('askview', '{}')); await W(350);
     const word = await R('(ph.querySelector("#ph [data-gdcta]")||{}).textContent||""');
     await p.locator('#ph [data-gdcta]').click(); await W(450);
     btn[a] = [word, await R('[!!G.gd.cur,gdVisitOf(P.gdVisitor,"askview").how,!!ph.querySelector(".gdfinger"),G.on,ui.stop,!!overlayOn("ask")]')];
@@ -120,7 +122,7 @@ const url = labUrl('#probe');
   ok('Button Show me: the chip reads “Show me›”); a tap ends the tip (acted) and the ghost finger shows the gesture on the ✦', /^Show me/.test(btn.show[0]) && !btn.show[1][0] && btn.show[1][1] === 'acted' && btn.show[1][2], btn.show);
   ok('Button Start the tour: the tour starts (acted)', /^Start the tour/.test(btn.tour[0]) && btn.tour[1][1] === 'acted' && btn.tour[1][3], btn.tour);
   ok('Button Open the card: the card opens (acted)', /^Open the card/.test(btn.card[0]) && btn.card[1][1] === 'acted' && btn.card[1][4] !== 'closed', btn.card);
-  ok('Button Ask about the view: it opens (acted)', /^Ask about the view/.test(btn.view[0]) && btn.view[1][1] === 'acted' && btn.view[1][5], btn.view);
+  ok('Button Ask the guide (its words Ask about the view): it opens (acted)', /^Ask about the view/.test(btn.ask[0]) && btn.ask[1][1] === 'acted' && btn.ask[1][5], btn.ask);
   await fresh('D.guidance.items.askview.button="show";' + show('askview')); await W(300);
   const chip = await R('var c=ph.querySelector("[data-gdcta]"),b=ph.querySelector(".gdbub");[c.offsetHeight,gdOver(gdPR(b),gdPR(ph.querySelector(".gbtn")))]');
   ok('...the chip is a 44 px target; the bubble is not over the ✦', chip[0] >= 44 && chip[1] === 0, chip);

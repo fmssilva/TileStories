@@ -14,7 +14,7 @@ var UR_ART={deep:[16,64,84],teal:[40,128,140],fish:[244,164,64],fish2:[236,104,9
 ui.ur={on:false,since:0,k:0,last:0};
 /* the river's part: the first part with the role river on the wall's places */
 function urRiver(){var r=null;D.wall.pois.forEach(function(p){((p.world&&p.world.parts)||[]).forEach(function(x){if(!r&&x.role==="river"&&x.box)r=x})});return r}
-function urAllowed(){return D.wall.underRiver==="on"&&audienceNow()==="fun"&&LAB.wall==="lisbon"&&ui.view==="main"}
+function urAllowed(){return D.wall.underRiver==="on"&&audTrait("playFirst")&&LAB.wall==="lisbon"&&ui.view==="main"}
 /* is the phone pointed down below the river's line: the point three quarters down the screen lies past the line (the camera looking at
    the wall's foot and tilted down, or close on the river) */
 function urBelow(){var R=urRiver();if(!R)return false;var c=worldFromScreen(ph.offsetWidth/2,ph.offsetHeight*UR_RULES.gaze);return c.y>=R.box.y0}

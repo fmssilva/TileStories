@@ -49,6 +49,8 @@ const { chromium, labUrl } = require('./pw');
   const s1 = await J('[ui.view,!!ph.querySelector(".st .st-t"),!!ph.querySelector(".st .ts-state"),!!ph.querySelector(".st [data-start]"),!G.gd.pages]');
   ok('[start] "Start the app" shows Start: the name, the tiles loader and Start, no first page yet', s1[0] === 'start' && s1[1] && s1[2] && s1[3] && s1[4], s1);
   await click('[data-start]'); await W(600);
+  // round L2b's metrics consent may open over the first pages: answered No, as a visitor would, so Hello's buttons are free
+  if (await R('!!ph.querySelector("[data-fbconsent=no]")')) { await click('[data-fbconsent="no"]'); await W(300) }
   const s2 = [await R('ui.view'), await page()];
   ok('[start] a real click on Start hands over to the first pages: Hello over the main screen', s2[0] === 'main' && s2[1] === 'hello', s2);
 
@@ -79,12 +81,12 @@ const { chromium, labUrl } = require('./pw');
   // ---------- [you] ----------
   await prof('premium', 'light'); await home(); await W(400);
   const bar = await J('[].map.call(ph.querySelectorAll(".mn-bar [data-navsec]"),function(x){return x.dataset.navsec})');
-  ok('[you] the action bar is Explore · ✦ · You (call 55 a)', bar.join() === 'explore,azu,you', bar);
+  ok('[you] the action bar is Explore · ✦ · You (call 55 a)', bar.join() === 'explore,menu,you', bar);
   await click('.mn-bar [data-navsec="you"]'); await W(500); const y1 = await J('[ui.view,!!ph.querySelector(".you .you-head"),!!ph.querySelector(\'.you [data-yousec="settings"]\')]');
   ok('[you] a real click on You opens You: its head, Saved and Settings', y1[0] === 'you' && y1[1] && y1[2], y1);
   await click('.you [data-yousec="settings"] [data-you="settings"]'); await W(500);
   const y2 = await J('[overlayOn("settings"),[].map.call(ph.querySelectorAll(".vset .varea"),function(h){return h.textContent})]');
-  ok('[you] its Settings row opens Settings over You, in W\'s areas with The guide among them', y2[0] && y2[1].join('|') === 'Your visit|Look and reading|On the wall|Sound and motion|The guide|Help and about', y2);
+  ok('[you] its Settings row opens Settings over You, in W\'s areas with The guide among them', y2[0] && y2[1].join('|') === 'Your visit|Look and reading|On the wall|Sound and motion|Downloads|The guide|Help and about', y2);
   await R('closeOverlays();P.favourites=[];""'); await home(); await R('tapOpen("castle_hill");""'); await W(500);
   const sv0 = await click('.tapc [data-tapact="save"]'); await W(300); const sv = await J('[P.favourites,ph.querySelector(\'.tapc [data-tapact="save"]\').getAttribute("aria-pressed")]');
   ok('[you] On tap\'s Save (a real click) lands the place in Saved and the button says so', sv0 && sv[0].join() === 'castle_hill' && sv[1] === 'true', sv);
@@ -139,7 +141,9 @@ const { chromium, labUrl } = require('./pw');
   await R('stateHide();""');
 
   // ---------- [regress] ----------
-  await home(); await fresh(); await R('D.app.start.on=false;gdLaunch("first");""'); await W(300); await click('.gdpages [data-gdpg="next"]'); await W(400); await click('.gdpages [data-gdpg="skip"]'); await W(400);
+  await home(); await fresh(); await R('D.app.start.on=false;gdLaunch("first");""'); await W(300);
+  if (await R('!!ph.querySelector("[data-fbconsent=no]")')) { await click('[data-fbconsent="no"]'); await W(300) }   // round L2b's consent over the first pages
+  await click('.gdpages [data-gdpg="next"]'); await W(400); await click('.gdpages [data-gdpg="skip"]'); await W(400);
   const r1 = [await page(), ...(await J('[P.profile.audience,P.profile.asked,P.profile.style]'))];
   ok('[regress] Skip on Choose skips the rest of the intro with the defaults (Expert, asked); the camera\'s own request still comes', r1[0] === 'camera:prompt' && r1[1] === 'expert' && r1[2] === true && r1[3] === 'premium', r1);
   await R('if(G.gd.pages)gdPagesEnd("test",false);G.gd.camPerm="allowed";P.profile.asked=true;D.app.onboarding.askAudience="card";D.app.settings.wall=false;goScreen("you");openOverlay("settings");renderPhone(true);""'); await W(300);

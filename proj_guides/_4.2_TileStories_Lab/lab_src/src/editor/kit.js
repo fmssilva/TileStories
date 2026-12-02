@@ -431,34 +431,44 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
      drawn after the click's task so the phone's swap stays instant. The rest redraws the Editor and the phone */
   if(q[0]==="mode"){modeInPlace();renderEditorLater()}else renderAll(true)});
 
-/* ----- An item list (EditorIndex.json kind itemList; Unity's ItemListField): an ordered list of the app's actions at `path`
-   ([{action, icon, word, on}]), edited in place. Each item a foldout: Action (a pick from the one action registry, screen/router.js
-   actionDef: every action whose scopes hold `scope`, a new one a domain registers listed at once), Icon (the line set), Words, On / Off,
-   Move earlier / later, Remove; + Add takes the first action not used yet. An action no module registers, or more items on than `max`
-   (the phone shows the first max): a warning, never a lock. One Undo step an edit; "itemList.changed" tells the list's owner.
-   o: {id (its foldout, "il:<path>" by default), title, sub, help (the Action row's (i)), item (its noun: "button"), exclude (action keys)} ----- */
-function itemListActs(scope,o){return Object.keys(ACTION).filter(function(k){var sc=ACTION[k].scopes;return(!sc||sc.indexOf(scope)>=0)&&((o&&o.exclude)||[]).indexOf(k)<0})}
-function itemList(path,scope,max,o){o=o||{};var L=pv(path)||[],id=o.id||"il:"+path,item=o.item||"item",acts=itemListActs(scope,o).map(function(k){return[k,ACTION[k].name||k]}),
-    icons=Object.keys(UI_ICONS).map(function(k){return[k,k]}),words=[];
+/* ----- An item list (EditorIndex.json kind itemList; Unity's ItemListField): an ordered list of a registry's keys at `path`, edited in
+   place. Two registries (screen/router.js), one pattern:
+   - actions (the default): [{action, icon, word, on}], each item Action (a pick from actionDef's registry: every action whose scopes hold
+     `scope`, a new one a domain registers listed at once), Icon (the line set), Words, On / Off;
+   - sections (o.registry "section", `scope` the host: onboarding, settings, explore): [{section, on}], each item its section's own options
+     (its rows(), in place), its On (the item's, its own switch, or where another element switches it; a fixed one never off);
+   then Move earlier / later and Remove; + Add takes the first key not used yet. A key no module registers, or more items on than `max`
+   (the phone shows the first max): a warning, never a lock. A list that varies by Audience (a declared field: Explore's sections) edits
+   the cell of the scope bar's audience. One Undo step an edit; "itemList.changed" tells the list's owner.
+   o: {id (its foldout, "il:<path>" by default), title, sub, help (the Action row's (i)), item (its noun: "button"), exclude (keys), registry} ----- */
+function itemListReg(o){return o&&o.registry==="section"?{reg:SECTION[o.scope]||{},field:"section"}:{reg:ACTION,field:"action"}}
+function itemListActs(scope,o){var R=itemListReg({registry:o&&o.registry,scope:scope});return Object.keys(R.reg).filter(function(k){var sc=R.reg[k].scopes;return(R.field==="section"||!sc||sc.indexOf(scope)>=0)&&((o&&o.exclude)||[]).indexOf(k)<0})}
+/* the path an item list edits: its own, or for a list that varies (a declared field) the cell of the scope bar's options */
+function itemListAt(path){var d=scopeDims(path);return d?path+"."+scopeKey(path,scopeBarAt()):path}
+function itemList(path,scope,max,o){o=o||{};var at=itemListAt(path),L=getPath(at)||[],sec=o.registry==="section",R=itemListReg({registry:o.registry,scope:scope}),F=R.field,id=o.id||"il:"+path,item=o.item||"item",
+    acts=itemListActs(scope,o).map(function(k){return[k,R.reg[k].name||k]}),icons=Object.keys(UI_ICONS).map(function(k){return[k,k]}),words=[];
   Object.keys(ACTION).forEach(function(k){var w=ACTION[k].word;if(w&&words.indexOf(w)<0)words.push(w)});L.forEach(function(it){if(it.word&&words.indexOf(it.word)<0)words.push(it.word)});
-  var wopts=words.map(function(w){return[w,TXT(w)]}),on=L.filter(function(it){return it.on!==false}).length,over=max&&on>max;
+  var wopts=words.map(function(w){return[w,TXT(w)]}),on=L.filter(function(it){return it.on!==false}).length,over=max&&on>max,free=acts.filter(function(a){return!L.some(function(it){return it[F]===a[0]})}).length;
+  var cell=at!==path?note("This order is "+esc(scopeKey(path,scopeBarAt()).split("|").map(function(x){var q=x.split(":");return AUDN[q[1]]||q[1]}).join(" · "))+"'s (the scope bar): each audience keeps its own order; the switches are shared."):"";
   return fo(id,esc(o.title||path)+' <span class="sub">· '+esc(o.sub||"")+'</span>',null,function(){
-    return(over?note("⚠ "+on+" "+item+"s on: the phone shows the first "+max+". Turn one off, remove one, or move the one to hide last.","warn"):"")+
-      L.map(function(it,i){var sp=ACTION[it.action],nm=(sp?TXT(it.word||sp.word||""):"")||it.action,q=path+"."+i,b=esc(path)+"|"+i+"|";
-        return fo(id+":"+i,(i+1)+". "+esc(nm)+' <span class="sub">· '+esc(sp?sp.name:it.action+" (missing: no such action)")+(it.on===false?" · off":"")+'</span>',null,function(){
-          return(sp?"":note("⚠ "+esc(it.action)+" is not an action of the app (none registers it): the phone leaves it out.","warn"))+
-            row("Action",psel(q+".action",acts),o.help||"What it does: one of the app's actions (a new one a feature registers shows here at once). Where it is not offered, it shows nothing.")+
-            row("Icon",psel(q+".icon",icons),"Its icon (the app's line set: App › 1.2.3 › UI icons).")+
-            row("Words",psel(q+".word",wopts),"Its label and its name for a screen reader (edited in this section's Aa).")+
-            row("On",seg("@"+q+".on",["true","false"],["On","Off"],String(it.on!==false)),"Off keeps it in the list, in its place, without showing it.")+
+    return cell+(over?note("⚠ "+on+" "+item+"s on: the phone shows the first "+max+". Turn one off, remove one, or move the one to hide last.","warn"):"")+
+      L.map(function(it,i){var k=it[F],sp=R.reg[k],nm=sec?(sp?sp.name:k):(sp?TXT(it.word||sp.word||""):"")||k,q=at+"."+i,b=esc(at)+"|"+i+"|";
+        var onRow=sec&&sp&&sp.fixed?rowRo("On","Always",sp.fixed):sec&&sp&&sp.at?edRefRow(sp.at[0],sp.at[1],sp.at[2],sp.at[3]):sec&&sp&&sp.on?row("On",pseg(sp.on,["true","false"],["On","Off"]),"Its own switch: Off hides it everywhere it shows."):sec&&sp&&sp.rows?"":
+          row("On",seg("@"+q+".on",["true","false"],["On","Off"],String(it.on!==false)),"Off keeps it in the list, in its place, without showing it.");
+        return fo(id+":"+i,(i+1)+". "+esc(nm)+' <span class="sub">· '+esc(sp?(sec?(sp.line||""):sp.name):k+" (missing: none registers it)")+(it.on===false?" · off":"")+'</span>',null,function(){
+          return(sp?"":note("⚠ "+esc(k)+" is not "+(sec?"a section of this screen":"an action of the app")+" (none registers it): the phone leaves it out.","warn"))+
+            (sec?(sp&&sp.rows?sp.rows():""):
+              row("Action",psel(q+".action",acts),o.help||"What it does: one of the app's actions (a new one a feature registers shows here at once). Where it is not offered, it shows nothing.")+
+              (sp&&sp.face?rowRo("Icon",sp.face,"This action draws its own face, never a line icon."):row("Icon",psel(q+".icon",icons),"Its icon (the app's line set: App › 1.2.3 › UI icons)."))+
+              row("Words",psel(q+".word",wopts),"Its label and its name for a screen reader (edited in this section's Aa)."))+onRow+
             row("Place",'<div class="btnrow"><button class="del" type="button" data-itemlist="'+b+'up"'+(i?"":" disabled")+'>Move earlier</button><button class="del" type="button" data-itemlist="'+b+'down"'+(i<L.length-1?"":" disabled")+'>Move later</button>'+
-              '<button class="del" type="button" data-itemlist="'+b+'del">Remove</button></div>',"Its place in the list, or out of it.",true)},3)}).join("")+
+              (sp&&sp.fixed?"":'<button class="del" type="button" data-itemlist="'+b+'del">Remove</button>')+'</div>',"Its place in the list, or out of it.",true)},3)}).join("")+
       (max?rowRo("At most",max+" on","Declared in code: more may be on; the phone shows the first "+max+"."):"")+
-      '<div class="btnrow"><button class="del" type="button" data-itemlist="'+esc(path)+'||add" data-ilscope="'+esc(scope)+'">+ Add '+(/^[aeiou]/.test(item)?"an ":"a ")+esc(item)+'</button></div>'},2)}
-/* its buttons: add (the first action of the list's scope not used yet), move, remove; the foldout of a new item opens */
+      (sec&&!free?"":'<div class="btnrow"><button class="del" type="button" data-itemlist="'+esc(at)+'||add" data-ilscope="'+esc(scope)+'" data-ilreg="'+(sec?"section":"")+'">+ Add '+(/^[aeiou]/.test(item)?"an ":"a ")+esc(item)+'</button></div>')},2)}
+/* its buttons: add (the first key of the list's registry and scope not used yet), move, remove; the foldout of a new item opens */
 document.getElementById("ed").addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-itemlist]");if(!t||t.disabled)return;e.stopPropagation();
-  var q=t.dataset.itemlist.split("|"),L=pv(q[0]),i=+q[1];if(!Array.isArray(L))return;
-  if(q[2]==="add"){var used=L.map(function(x){return x.action}),acts=itemListActs(t.dataset.ilscope),k=acts.filter(function(a){return used.indexOf(a)<0})[0]||acts[0],sp=ACTION[k];if(!sp)return;
-    L.push({action:k,icon:sp.icon||"spark",word:sp.word||""});var f=t.closest("details[data-fo]");if(f){ui.op[f.dataset.fo]=true;ui.op[f.dataset.fo+":"+(L.length-1)]=true}}
+  var q=t.dataset.itemlist.split("|"),L=getPath(q[0]),i=+q[1];if(!Array.isArray(L))return;
+  if(q[2]==="add"){var o={registry:t.dataset.ilreg,scope:t.dataset.ilscope},R=itemListReg(o),used=L.map(function(x){return x[R.field]}),acts=itemListActs(o.scope,o),k=acts.filter(function(a){return used.indexOf(a)<0})[0]||(R.field==="action"?acts[0]:null),sp=R.reg[k];if(!sp)return;
+    L.push(R.field==="action"?{action:k,icon:sp.icon||"spark",word:sp.word||""}:{section:k,on:true});var f=t.closest("details[data-fo]");if(f){ui.op[f.dataset.fo]=true;ui.op[f.dataset.fo+":"+(L.length-1)]=true}}
   else if(q[2]==="del")L.splice(i,1);else{var j=i+(q[2]==="up"?-1:1);if(j<0||j>=L.length)return;var x=L[i];L[i]=L[j];L[j]=x}
   emit("configChanged");emit("itemList.changed",q[0]);renderAll(true)},true);

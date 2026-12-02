@@ -142,8 +142,8 @@ on("gb.items",function(out){if(ui.stop!=="closed"||!huntPlayable()||ui.hunt||G.o
 on("gb.item",function(k){if(k==="hunt")return{title:TXT("hunt_row"),line:fmt(TXT("hunt_row_line"),fmtNum(huntList().length)),icon:"search"}});
 on("gb.go",function(k){if(k==="hunt"){huntStart("the ✦ menu");return true}});
 /* Explore's Games: the hunt's row and each other game's (explore.games, round P10.6: the quest first for Fun, put the tiles back), one section */
-on("explore.secs",function(h){var rows=pipe("explore.games",huntPlayable()?[{lead:{icon:"search"},title:TXT("hunt_row"),line:fmt(TXT("hunt_row_line"),fmtNum(huntList().length)),trail:{chev:1},attrs:' data-xphunt="1" tabindex="0"'}]:[]);
-  if(!rows.length)return h;return h+'<section class="xp-sec" data-xpsec="games"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("hunt_games")+'</b>'+compHtml("list",{rows:rows})+'</section>'});
+sectionDef("explore","games",{name:"Games",line:"the hunt and each game a visitor may start",draw:function(){var h="",rows=pipe("explore.games",huntPlayable()?[{lead:{icon:"search"},title:TXT("hunt_row"),line:fmt(TXT("hunt_row_line"),fmtNum(huntList().length)),trail:{chev:1},attrs:' data-xphunt="1" tabindex="0"'}]:[]);
+  if(!rows.length)return h;return h+'<section class="xp-sec" data-xpsec="games"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("hunt_games")+'</b>'+compHtml("list",{rows:rows})+'</section>'}});
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-xphunt],[data-xpgame]");if(!t)return;e.stopPropagation();e.preventDefault();feedback("tap");goScreen("main",{stop:"closed"});renderPhone(false);
   if(t.dataset.xpgame)firstAnswer("game.go",t.dataset.xpgame,"Explore");else huntStart("Explore")},true);
 

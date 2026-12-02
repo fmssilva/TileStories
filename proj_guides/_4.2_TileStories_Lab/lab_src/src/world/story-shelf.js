@@ -13,7 +13,7 @@
    - The visit card's Your stories (P8): the stories heard this visit (screen/visit-card.js draws them).
    Unity PROPOSED: StoryMemory (the visit's), StoryShelfView (UI Toolkit ListView, grouped), CardStoriesView, StoryOfferRule in
    AmbientPivotRule. */
-D.app.explore.stories=true;D.app.explore.storiesAt="places";
+D.app.explore.stories=true;
 ["st_shelf","st_shelf_n","st_shelf_here","st_heard","st_len","st_more"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 P.stories=null;
 
@@ -45,8 +45,8 @@ function stShelfRow(r){var m=Math.max(1,Math.round(r.len_s/60)),line=TXT("st_kin
 function stShelfHtml(){if(!stShelfOn())return"";var SL=stShelfNow();if(!SL.n)return"";
   return'<section class="xp-sec xp-st" data-xpsec="stories"><div class="xp-st__h"><b class="'+compCls("type",["eyebrow"])+'">'+TXH("st_shelf")+'</b><small class="xp-st__n '+compCls("type",["caption"])+'">'+esc(fmt(TXT("st_shelf_n"),fmtNum(SL.heard),fmtNum(SL.n)))+'</small></div>'+
     SL.groups.map(function(g){return'<div class="xp-zone" data-xpzone="'+esc(g.id)+'"><small class="xp-zone__t '+compCls("type",["caption"])+'">'+esc(g.name)+'</small>'+compHtml("list",{rows:g.rows.map(stShelfRow)})+'</div>'}).join("")+'</section>'}
-on("explore.afterPlaces",function(h){return D.app.explore.storiesAt==="last"?h:h+stShelfHtml()});
-on("explore.secs",function(h){return D.app.explore.storiesAt==="last"?h+stShelfHtml():h});
+/* the shelf as a section of Explore (round L2c: its place in each audience's order, App › 1.3.6 › Explore › Sections) */
+sectionDef("explore","stories",{name:"Stories",line:"the shelf: every story once, n of m heard",on:"D.app.explore.stories",draw:stShelfHtml});
 /* a row's tap: the story told the way that fits (storyPlay: on the wall with the camera, else like a film) */
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-xpstory]");if(!t)return;e.preventDefault();e.stopPropagation();feedback("tap");if(typeof findReset==="function")findReset();
   storyPlay(t.dataset.xpstory,{by:t.closest(".st-shelf")?"the card's Stories":"the shelf"})},true);

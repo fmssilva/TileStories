@@ -11,10 +11,15 @@
    - The guide: the guide's own slot (settingsSlot.guide: world/guide-button.js, guidance/present.js);
    - Help and about (App's Help and about): See the welcome again (the first pages), Privacy, About (the credits page: its domain answers
      the event settings.help, media/library.js), then the slot settingsSlot.help.
+   The areas' order and On / Off: App › 1.3.3 › Settings › Areas (round L2c), an item list over the screens' section registry (host
+   settings); an area's own switch stays in its element (On the wall: Main AR; Help and about: 1.3.3); Look and reading and Sound and
+   motion are never off (the text size and Reduce motion are accessibility).
    The profile is P.profile (core/profile.js: the ONE profile the Editor's scope bar shows too; setProfile with src "settings"), each
    group one dimension on its own (call 36 c); a follow pick reads Phone / Telemóvel. Forget (Detail Card › Saved answers) clears the
    visitor's memory: the profile back on the defaults (the language with it), P.vis, P.prefs, Saved, the album's finds, the answers,
    the guide's choices (voice, speed, captions, music, the mascot, mute); never D. */
+/* Settings as an action (the action bar's items): the overlay over the screen */
+actionDef("settings",{name:"Open Settings",icon:"gear",word:"main_bar_settings",scopes:["app"],run:function(){openOverlay("settings");renderPhone(true);return true}});
 function visDefaults(){return{sounds:true,vibration:true}}
 P.vis=visDefaults();setOverlay("settings",false);
 /* round P10.7g: suggest (Settings › The guide › Suggestions: visit, look, off) and rallyAlong (› Quiz along the tour: "" not chosen, Off
@@ -50,33 +55,44 @@ function settingsArea(icon,word,cls){return'<h3 class="varea '+cls+'">'+uiIcon(i
 function settingsLink(cls,word,line,act){return'<button type="button" class="vlink '+cls+'"'+(act?' data-vhelp="'+act+'"':"")+'><span><b>'+TXH(word)+'</b>'+(line?'<small>'+TXH(line)+'</small>':"")+'</span>'+uiIcon("chev")+'</button>'}
 /* the screens Settings draws over: the main screen and You (the Lab's demo card has its own, phone/redraw.js) */
 function settingsHost(){return ui.view==="main"||ui.view==="you"}
-function settingsPanel(){var langs=(D.wall.langs&&D.wall.langs.list||[]).filter(function(l){return l.code}),r=profileNow(),pr=P.profile,R=P.prefs,AS=D.app.settings;
-  /* each segment names its field: the profile's (data-prof: the same field the scope bar writes), the visitor's own (data-vis) or a preference (data-vpref) */
-  var grp=function(title,cls,key,attr,items,cur){return settingsSeg(title,cls,attr,key,items,cur)},phone=TXT("mode_phone");
-  var styles=themeOptions("style").map(function(o){return o.option}),ints=pr.interests||[];
-  var topics=wallInterests().length?settingsGroup(TXT("onb_interests"),"vint",compHtml("chipRow",{layout:"wrap",chips:wallInterests().map(function(l){return compHtml("chip",{label:L(l.name),on:ints.indexOf(l.id)>=0,attrs:' data-vint="'+l.id+'"'})})}))+'<small class="vsub">'+TXH("settings_int_line")+'</small>':"";
-  return('<div class="'+compCls("sheet",["sized","full"])+' vset" role="dialog" aria-label="'+TXH("settings_title")+'">'+
+/* the panel: its head, then its areas in the author's order (App › 1.3.3 › Settings › Areas, round L2c: an item list over the screens'
+   section registry, host settings; each area a sectionDef below, Downloads services/packs.js's) */
+function settingsPanel(){return'<div class="'+compCls("sheet",["sized","full"])+' vset" role="dialog" aria-label="'+TXH("settings_title")+'">'+
    compHtml("sheet",{part:"head",title:TXT("settings_title"),trail:compHtml("iconButton",{icon:"close",size:"s",aria:TXT("close"),attrs:' data-vset-close="1"'})})+
-   '<section class="vsec" data-varea="visit">'+settingsArea("pin","settings_a_visit","vvisit")+
-   grp(TXT("settings_aud"),"vaud","audience","prof",PROFILE_AUDIENCES.map(function(a){return[a,TXT("aud_"+a)]}),r.audience)+
-   grp(TXT("settings_length"),"vlength","length","prof",PROFILE_LENGTHS.map(function(t){return[t,TXT("length_"+t)]}),r.length)+
-   '<small class="vsub">'+esc(fmt(TXT("length_minutes"),fmtNum(vtLevelMins()[r.length]||1)))+'</small>'+topics+pipe("settingsSlot.visit","")+'</section>'+
-   '<section class="vsec" data-varea="look">'+settingsArea("eye","settings_a_look","vlook")+
-   grp(TXT("settings_style"),"vstyle","style","prof",styles.map(function(l){return[l,TXT("style_"+l)]}),r.style)+
-   grp(TXT("settings_mode"),"vmode","mode","prof",[["phone",phone],["light",TXT("mode_light")],["dark",TXT("mode_dark")]],pr.mode)+
-   grp(TXT("settings_text"),"vtext","text","prof",PROFILE_TEXTS.map(function(t){return[t,TXT("text_"+t)]}),pr.text)+
-   (langs.length>1&&AS.language!==false?grp(TXT("language_switch"),"vlang","lang","vis",[["phone",phone]].concat(langs.map(function(l){return[l.code,l.name||l.code]})),pr.lang==="phone"?"phone":langNow().lang):"")+'</section>'+
-   (AS.wall!==false?'<section class="vsec" data-varea="wall">'+settingsArea("map","settings_a_wall","vwall")+
-     grp(TXT("settings_minimap"),"vminimap","minimap","vpref",[["auto",TXT("settings_minimap_auto")],["always",TXT("settings_minimap_always")],["off",TXT("settings_off")]],R.minimap)+'<small class="vsub">'+TXH("settings_minimap_line")+'</small>'+
-     settingsSwitch(TXT("settings_labels"),"vlabels","vpref","labels",R.labels)+settingsSwitch(TXT("settings_pointers"),"vpointers","vpref","pointers",R.pointers)+settingsSwitch(TXT("settings_life"),"vlife","vpref","life",R.life)+'</section>':"")+
-   '<section class="vsec" data-varea="sound">'+settingsArea("sound","settings_a_sound","vsound")+
+   sectionsHtml("settings",D.app.settings.areas,{})+'</div>'}
+/* each segment names its field: the profile's (data-prof: the same field the scope bar writes), the visitor's own (data-vis) or a preference (data-vpref) */
+function settingsGrp(title,cls,key,attr,items,cur){return settingsSeg(title,cls,attr,key,items,cur)}
+sectionDef("settings","visit",{name:"Your visit",line:"who is exploring, how long, the topics",draw:function(){var r=profileNow(),pr=P.profile,ints=pr.interests||[];
+  var topics=wallInterests().length?settingsGroup(TXT("onb_interests"),"vint",compHtml("chipRow",{layout:"wrap",chips:wallInterests().map(function(l){return compHtml("chip",{label:L(l.name),on:ints.indexOf(l.id)>=0,attrs:' data-vint="'+l.id+'"'})})}))+'<small class="vsub">'+TXH("settings_int_line")+'</small>':"";
+  return'<section class="vsec" data-varea="visit">'+settingsArea("pin","settings_a_visit","vvisit")+
+   settingsGrp(TXT("settings_aud"),"vaud","audience","prof",PROFILE_AUDIENCES.map(function(a){return[a,TXT("aud_"+a)]}),r.audience)+
+   settingsGrp(TXT("settings_length"),"vlength","length","prof",PROFILE_LENGTHS.map(function(t){return[t,TXT("length_"+t)]}),r.length)+
+   '<small class="vsub">'+esc(fmt(TXT("length_minutes"),fmtNum(vtLevelMins()[r.length]||1)))+'</small>'+topics+pipe("settingsSlot.visit","")+'</section>'}});
+sectionDef("settings","look",{name:"Look and reading",line:"the style, light or dark, the text size, the language",fixed:"The text size is never hidden (accessibility).",draw:function(){
+  var langs=(D.wall.langs&&D.wall.langs.list||[]).filter(function(l){return l.code}),r=profileNow(),pr=P.profile,phone=TXT("mode_phone"),styles=themeOptions("style").map(function(o){return o.option});
+  return'<section class="vsec" data-varea="look">'+settingsArea("eye","settings_a_look","vlook")+
+   settingsGrp(TXT("settings_style"),"vstyle","style","prof",styles.map(function(l){return[l,TXT("style_"+l)]}),r.style)+
+   settingsGrp(TXT("settings_mode"),"vmode","mode","prof",[["phone",phone],["light",TXT("mode_light")],["dark",TXT("mode_dark")]],pr.mode)+
+   settingsGrp(TXT("settings_text"),"vtext","text","prof",PROFILE_TEXTS.map(function(t){return[t,TXT("text_"+t)]}),pr.text)+
+   (langs.length>1&&D.app.settings.language!==false?settingsGrp(TXT("language_switch"),"vlang","lang","vis",[["phone",phone]].concat(langs.map(function(l){return[l.code,l.name||l.code]})),pr.lang==="phone"?"phone":langNow().lang):"")+'</section>'}});
+sectionDef("settings","wall",{name:"On the wall",line:"the mini-map, names, arrows, life on the tiles",on:"D.app.settings.wall",at:["Visitor may change On the wall","D.app.settings.wall","1.3.4","ap:main"],draw:function(){var R=P.prefs;
+  return'<section class="vsec" data-varea="wall">'+settingsArea("map","settings_a_wall","vwall")+
+     settingsGrp(TXT("settings_minimap"),"vminimap","minimap","vpref",[["auto",TXT("settings_minimap_auto")],["always",TXT("settings_minimap_always")],["off",TXT("settings_off")]],R.minimap)+'<small class="vsub">'+TXH("settings_minimap_line")+'</small>'+
+     settingsSwitch(TXT("settings_labels"),"vlabels","vpref","labels",R.labels)+settingsSwitch(TXT("settings_pointers"),"vpointers","vpref","pointers",R.pointers)+settingsSwitch(TXT("settings_life"),"vlife","vpref","life",R.life)+'</section>'}});
+sectionDef("settings","sound",{name:"Sound and motion",line:"Sounds, Vibration, the place's sound, Reduce motion",fixed:"Reduce motion is never hidden (accessibility).",draw:function(){var pr=P.profile,AS=D.app.settings,phone=TXT("mode_phone");
+  return'<section class="vsec" data-varea="sound">'+settingsArea("sound","settings_a_sound","vsound")+
    /* round P10.8: the Sounds switch shows when the app's UI sounds are on, or the wall plays sounds of its own (settings.sounds: the sound walk) */
-   (AS.sound!==false&&(D.card.fb.sound||pipe("settings.sounds",false))?settingsSwitch(TXT("settings_sounds"),"vsounds","vis","sounds",P.vis.sounds!==false):"")+
-   (AS.sound!==false&&D.card.fb.haptics?settingsSwitch(TXT("settings_vibration"),"vvibration","vis","vibration",P.vis.vibration!==false):"")+pipe("settings.soundRows","")+
-   grp(TXT("settings_reduce"),"vreduce","motion","prof",[["phone",phone],["reduced",TXT("reduce_on")]],pr.motion)+'<small class="vsub vreduce-line">'+TXH("settings_reduce_line")+'</small>'+'</section>'+
-   pipe("settingsSlot.guide","")+
-   (AS.help!==false?'<section class="vsec" data-varea="help">'+settingsArea("info","settings_a_help","vhelp")+settingsLink("vwelcome","settings_welcome","settings_welcome_line","welcome")+
-     settingsLink("vprivacy","settings_privacy","settings_privacy_line","privacy")+settingsLink("vabout","settings_about","settings_about_line","credits")+pipe("settingsSlot.help","")+'</section>':pipe("settingsSlot.help",""))+'</div>')}
+   (AS.sound!==false&&(D.app.cues.sound||pipe("settings.sounds",false))?settingsSwitch(TXT("settings_sounds"),"vsounds","vis","sounds",P.vis.sounds!==false):"")+
+   (AS.sound!==false&&D.app.cues.haptics?settingsSwitch(TXT("settings_vibration"),"vvibration","vis","vibration",P.vis.vibration!==false):"")+pipe("settings.soundRows","")+
+   settingsGrp(TXT("settings_reduce"),"vreduce","motion","prof",[["phone",phone],["reduced",TXT("reduce_on")]],pr.motion)+'<small class="vsub vreduce-line">'+TXH("settings_reduce_line")+'</small>'+'</section>'}});
+/* the guide's area: its domains' slot (settingsSlot.guide: world/guide-button.js, guidance/present.js, world/tour-asks.js) */
+sectionDef("settings","guide",{name:"The guide",line:"its voice, speed, captions, music, the mascot, tips and games",draw:function(){return pipe("settingsSlot.guide","")}});
+sectionDef("settings","help",{name:"Help and about",line:"the welcome again, privacy, about, how to use the card",on:"D.app.settings.help",at:["Help and about in Settings","D.app.settings.help","1.3.3","set:help"],draw:function(){
+  return'<section class="vsec" data-varea="help">'+settingsArea("info","settings_a_help","vhelp")+settingsLink("vwelcome","settings_welcome","settings_welcome_line","welcome")+
+     settingsLink("vprivacy","settings_privacy","settings_privacy_line","privacy")+settingsLink("vabout","settings_about","settings_about_line","credits")+pipe("settingsSlot.help","")+'</section>'}});
+/* the self-test's signature: Settings as drawn for the bar's options (its areas, in order) */
+on("modelSig.before",function(cx){if(!sigWant(/^@D\.app\.settings\.areas/))return;cx.setareas=sectionsOf("settings",D.app.settings.areas,{}).join()});
+on("modelSig.sig",function(s,cx){return s+(cx.setareas||"")});
 /* the visitor's own preferences and topics: P, never D (no Undo step); See the welcome again: the first pages again */
 ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest(".vset"))return;
   var pf=t.closest("[data-vpref]");if(pf){e.stopPropagation();var q=pf.dataset.vpref.split("|"),k=q[0];P.prefs[k]=SETTINGS_PREF_WORDS.indexOf(k)>=0?q[1]:q[1]==="true";emit("profileChanged","prefs");renderAll(true);return}

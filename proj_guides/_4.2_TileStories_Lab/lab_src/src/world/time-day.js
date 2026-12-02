@@ -27,7 +27,7 @@ var TD_RULES={pause_s:8,dial:48,ring:17};
 function tdAngle(v){return 270+90*v}
 function tdXY(deg,r){var a=deg*Math.PI/180,c=TD_RULES.dial/2;return[Math.round((c+r*Math.sin(a))*100)/100,Math.round((c-r*Math.cos(a))*100)/100]}
 /* the stop's words: Fun's own, else its name */
-function tdWord(s){return L(audienceNow()==="fun"&&s.fun||s.name)}
+function tdWord(s){return L(audTrait("plainTime")&&s.fun||s.name)}
 /* (80 → 100 %) Fun's lever: the knob on a handle from the dial's middle (a big switch a child pulls round: up the day, down the night), the
    sun on it by day, the moon at night */
 function tdLever(c,k,night){return'<line class="tc-day__lever" x1="'+c+'" y1="'+c+'" x2="'+k[0]+'" y2="'+k[1]+'"></line><circle class="tc-day__hub" cx="'+c+'" cy="'+c+'" r="2.6"></circle>'+

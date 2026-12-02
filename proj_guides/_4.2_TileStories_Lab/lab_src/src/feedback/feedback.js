@@ -118,3 +118,5 @@ function fbDemoPhone(){if(G.on)stopTour();if(LAB.wall!=="lisbon")setWall("lisbon
    opinion's moment, study mode and its questionnaires, the experiments */
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.feedback\\.(endpoint|experiments\\.\\d+\\.on|ask|study|sus|ueqs|metrics)$|"));
 rowDemos(function(key){if(key==="D.app.feedback.metrics"||/^D\.app\.feedback\.(study|experiments\.\d+\.on)$/.test(key)||/^tx:fb_consent/.test(key))return{wall:true,wait:300,act:function(){P.fb.consent=null;fbDemoPhone();fbConsentShow()},ring:".fb-consent"}});
+/* without a network (services/offline.js, round L2c): what is sent waits in the outbox */
+offlineFormDef("send",{name:"Messages, the opinion and the metrics",owner:"feedback/feedback.js",screens:["card","settings"],forms:{offline:"Wait on the phone, then go when the network is back",slow:"Wait on the phone, then go"}});

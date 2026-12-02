@@ -29,7 +29,7 @@ on("route.entryLine",function(line,R,pl){if(!R||!R.starting||!swvOn(R)||!pl)retu
   if(!W.hookSaid&&W.hook){var h=swvWord(W.hook,"tease",R);if(h){line=(line?line+" ":"")+h;W.hookSaid=true;swvSaid(R,"hook",h)}}
   var t=W.teased[pl];if(t&&!W.paid[pl]){var g=swvWord(t,"gist",R);if(g){line=(line?line+" ":"")+g;W.paid[pl]=t;swvSaid(R,"payoff",g)}}return line});
 on("route.exitLine",function(line,R){if(!R||!R.starting||!swvOn(R)||!R.weave||R.exitKind!=="end")return line;var W=R.weave,end=[];if(W.hook&&W.hookSaid)end.push(swvWord(W.hook,"gist",R));
-  var cb=W.order[0]&&R.len!=="quick"?swvWord(W.order[0],"callback",R):"";if(cb)end.push(cb);end=end.filter(Boolean);if(!end.length)return line;swvSaid(R,"end",end.join(" "));return(line?line+" ":"")+end.join(" ")});
+  var cb=W.order[0]&&depthTrait("asides",R.len)?swvWord(W.order[0],"callback",R):"";if(cb)end.push(cb);end=end.filter(Boolean);if(!end.length)return line;swvSaid(R,"end",end.join(" "));return(line?line+" ":"")+end.join(" ")});
 /* a stop ends: once a tour the cameo (held here, then the route goes on); else the teaser for the stop walked to next, said on the link */
 on("route.afterStop",function(R,nx){if(!swvOn(R)||!R.weave)return;var W=R.weave,cur=R.stops[R.i]&&R.stops[R.i].place;
   if(W.cameo&&!W.cameoDone&&W.cameo.place===cur){W.cameoDone=true;swvCameo(R,W.cameo.story);return true}

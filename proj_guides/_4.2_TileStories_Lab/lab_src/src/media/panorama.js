@@ -93,7 +93,7 @@ function panoScreen(){var m=ui.pano||{},pt=m.point||(ui.m&&ui.m.poi)||"painting"
   return mediaViewHtml(TXT("pano_title"),mediaViewName(m,pt),panoHtml(cfg,st&&st.o,"full"))}
 screenDef("pano",{name:"360, full screen",draw:panoScreen,over:"main"});
 /* On tap's 360 (the router's action view, W's key pano) */
-actionDef("pano",{name:"360 view",icon:"compass",word:"tap_360",offers:function(p){return!!panoBlockOf(p.card)},run:function(id,why,place){panoOpen(id,"tap",place);return true}});
+actionDef("pano",{name:"360 view",icon:"compass",word:"tap_360",scopes:["place"],offers:function(p){return!!panoBlockOf(p.card)},run:function(id,why,place){panoOpen(id,"tap",place);return true}});
 ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest("[data-panofull]"))return;e.stopPropagation();e.preventDefault();var c=JSON.parse(t.closest("[data-pano]").dataset.cfg||"{}");panoOpen(c.point,"card",null,c.key)},true);
 function panoNow(){return{state:PANO_STATE,gyro:!!PANO_GYRO,why:MODEL_WHY}}
 

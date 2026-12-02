@@ -25,7 +25,7 @@ function c32(c,a){var h=function(v){v=Math.max(0,Math.min(255,Math.round(v)));re
 function placeLevel(p){return D.wall.levels.filter(function(l){return l.key===p.level})[0]||null}
 /* how a place shows at rest: its own presence, else its level's layers (point, region or both) */
 function placePresence(p){var x=firstAnswer("world.presence",p);if(x)return x;if(p.world.presence)return p.world.presence;var l=placeLevel(p);return!l?"point":l.layers.region&&l.layers.point?"both":l.layers.region?"region":"point"}
-/* the look a place picks for a kind (point, region, on tap), a shape's own first for a region */
+/* the look a place picks for a kind (point, region), a shape's own first for a region (On tap's recipe: world/on-tap-compose.js tapRecipeOf) */
 function placeLookId(p,kind,sh){var l=placeLevel(p)||{},own=kind==="point"?p.world.point:kind==="region"?(sh&&sh.look)||p.world.region:p.world.tap,lv=kind==="point"?l.point:kind==="region"?l.region:l.tap;
   return own||lv||D.effects.picks[kind]}
 /* the place's look, resolved now: its values in .o, its form in .fx */
@@ -313,3 +313,5 @@ on("renderPhone.after",function(){var was=WORLD.on;WORLD.on=worldOn();if(WORLD.o
 on("camPaint.after",function(){worldKick()});
 on("profileChanged",function(){worldKick()});
 on("configChanged",function(){worldKick()});
+/* without a network (services/offline.js, round L2c): the wall is on the phone */
+offlineFormDef("wall",{name:"The wall, the markers, the cards and their pictures",owner:"world/world.js",screens:["main","explore","card"],forms:{}});

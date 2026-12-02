@@ -73,7 +73,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `motionLevel` | the wall's motion level (follow / calm / reduced; Calm: no loop the visitor did not start, the transitions stay): the theme's motion knob (App › 1.2 › Depth and motion; a wall may override it, Places › 3.1 › Theme), resolved with the visitor's pick by the motion service | `D.app.theme.motion`, the wall's `D.wall.theme.motion` over it (`wallTheme()`) | ThemeAsset knob `motion` (proposed; Calm = `CardContainerSettings.reduce_motion` today) picked in the wall's config.json (guess) | editor/app-tab |
 | (new) | what Reduce Motion does to a transition: `reduced` "fade" (a 0.2 s dissolve, the default) / "cut" (instant); the theme's duration tokens follow it | `D.app.motion` (`{reduced}`) | a field of the motion knob's option, or the ThemeAsset's (guess) | services/motion (defaults), editor/app-tab (App › Depth and motion › Under Reduce Motion) |
 | `hints` | the card's cues group On (The card (cues)) | `D.card.hints` | config.json card_settings (CardConfigData.CardSettings) (guess) | card/hints |
-| `fb` | haptics and sounds: on, strength, volume, per event | `D.card.fb` | config.json card_settings (CardConfigData.CardSettings) (guess) | phone/feedback (Settings' Feedback writes P.vis.feedback only) |
+| `cues` | the cues' record (round L2c, out of D.card): haptics, strength, sounds, volume, the cues | `D.app.cues` | config.json card_settings (CardConfigData.CardSettings) (guess) | phone/feedback (Settings' Feedback writes P.vis.feedback only) |
 | `lensCfg` | the See it as chips: on, on the story page, shown from | `D.card.lensCfg` | config.json card_settings (CardConfigData.CardSettings) (guess) | audiences/lenses |
 | `motions` | the motions: entrances, transitions, scroll, emphasis, imported | `D.blocks.motions` | config.json card_settings: the Block Library (guess) | core/state, editor/shell |
 | `inter` | the interactions and their options | `D.blocks.inter` | config.json card_settings: the Block Library (guess) | core/state |
@@ -394,7 +394,7 @@ The Editor's tree (`editor/tree.js`) places these rows on their index node now; 
 
 | Rows | Their node now | Data (unchanged) | Moves with |
 |---|---|---|---|
-| Feedback: haptics, strength, sounds, volume, the moments table (`s4h`) | App › 1.4 Sound and haptics | `D.card.fb` | P4 (the feedback events, `D.app.feedback`, guess) |
+| Feedback: haptics, strength, sounds, volume, the cues (`ap:uicues`, `s4h`) | App › 1.2.5 Cues (1.4 a reference row) | `D.app.cues` | P4 (the feedback events, `D.app.feedback`, guess) |
 | Sound: when another sound starts, when earbuds disconnect, with the screen locked (`s1c`) | App › 1.5 Policy | `D.card.cardCfg.audioOverlap`, `.earbuds`, `.lockScreen` | P4 (`D.app.policy`, proposed) |
 | Media: the media folder, the own stock media (`s1m`, read only) | Places › 3.1 The wall | (text) | P5.3 (the wall's Media) |
 | The wall's topics (`s8topics`) | Detail Card › 4.7 See it as | `D.wall.lenses` | -- (the path is the index's) |

@@ -90,7 +90,7 @@ const url = labUrl('#probe');
   t('Motion › Rise › Easing = Spring (change, a motion row): the demo screen at Rise, ringed', mo, /^demo\//, /m:rise/);
   S_.push(['...the motion plays once (the change and its demo ask one play)', plays === 1, plays]); await R('motionById("rise").ease="out"');
   t('Motion › Rise › Comes in ▸: Rise ringed and played', await label('card', 'motion.from', '[data-fo="mo:rise"]', 'ui.sel.motion="rise";ui.op["mo:rise"]=true;ui.op["mt:entrance"]=true'), /^demo\//, /m:rise/);
-  t('Feedback › Haptics ▸: a tap buzzes, the ring where the phone vibrates', await label('app', 'D.card.fb.haptics'), /^main\/full$/, /hapring/);
+  t('Feedback › Haptics ▸: a tap buzzes, the ring where the phone vibrates', await label('app', 'D.app.cues.haptics'), /^main\/full$/, /hapring/);
   t('App › Depth and motion › Motion level = Reduced (change): the section start ringed', await change('app', 'D.app.theme.motion', 'reduced'), /^main\/full$/, /sec:stories/); await R('D.app.theme.motion=scopeFull("D.app.theme.motion","follow");P.profile.motion="phone"');
   // 5 · Card Controls
   t('Card Controls › Navigation Bar › Indicator = Pill (change): the bar ringed', await change('card', 'D.card.ctl.bar.indicator', 'pill'), /^main\/full$/, /#navbar/); await R('D.card.ctl.bar.indicator="raised"');

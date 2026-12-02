@@ -111,8 +111,8 @@ AGSCENES.push({id:"ds_cues",where:"wall",label:"Design system · the six UI cues
   q:T("nothing: plays each cue, a second apart","nada: toca cada sinal, um segundo de intervalo"),
   expect:T("Each cue plays its sound (Sounds On for the scene) and rings the phone where it would buzz (no ring for the soft oops: it has no haptic); the list says what each played.","Cada sinal toca o seu som (Sons ligados para a cena) e mostra o anel onde o telefone vibraria (sem anel no oops suave: não tem vibração); a lista diz o que cada um tocou."),
   setup:function(){},
-  act:function(){var keep=D.card.fb.sound,seen=[],i=0;D.card.fb.sound=true;ui.fbLog=[];
-    var step=function(){if(i>=UI_CUES.length){D.card.fb.sound=keep;var bad=seen.filter(function(s){var e=cueOf(s.cue);return!s.snd||(e.hap!=="none")!==!!s.hap});
+  act:function(){var keep=D.app.cues.sound,seen=[],i=0;D.app.cues.sound=true;ui.fbLog=[];
+    var step=function(){if(i>=UI_CUES.length){D.app.cues.sound=keep;var bad=seen.filter(function(s){var e=cueOf(s.cue);return!s.snd||(e.hap!=="none")!==!!s.hap});
         return[!bad.length,bad.length?"a cue played nothing: "+bad.map(function(s){return s.cue}).join(", "):"each cue played its sound and its haptic",seen]}
       var id=UI_CUES[i++];ui.fbLastAt=0;feedback(id);seen.push({cue:id,snd:ui.fbLast&&ui.fbLast.snd,hap:ui.fbLast&&ui.fbLast.hap,pattern:hapPattern(cueOf(id).hap),from:sndFrom(cueOf(id).snd)});return gsWait(900).then(step)};
     return gsWait(200).then(step)}});

@@ -29,7 +29,7 @@ var D={
  app:{        /* config.json app settings (W's App tab): the audiences, the times, the onboarding (core/profile.js) */
   /* what the visitor may change in Settings (W's D.app.settings; each switched in its element, App › 1.3 Settings shows them): guide = the guide's choices in Settings › The guide,
      each offered or not; language = Settings › Language (shown with 2 languages or more) */
-  settings:{wall:true,sound:true,help:true,guide:{voice:true,speed:true,captions:true,music:true,mascot:false},language:true,downloads:true,ambience:true}},
+  settings:{areas:[{section:"visit"},{section:"look"},{section:"wall"},{section:"sound"},{section:"downloads"},{section:"guide"},{section:"help"}],wall:true,sound:true,help:true,guide:{voice:true,speed:true,captions:true,music:true,mascot:false},language:true,downloads:true,ambience:true}},
  blocks:{family:"rise",replay:"every",   /* config.json card_settings: the Block Library */
  motions:[
   {id:"rise",name:"Rise",type:"entrance",from:"below",dist:18,dur:420,ease:"out",stagger:70,pieces:"whole",rot:0,calm:"same",reduced:{from:"none",dist:0,rot:0,stagger:0,pieces:"whole",dur:"fade"},still:"the part in its place",cost:"light",cue:"view"},

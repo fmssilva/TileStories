@@ -1,0 +1,34 @@
+/* The card's Mini player's surface per guide panel Look, on the theme's roles.
+   (card/mini-player.js; the guide panel's Mini: guide/dock.css)
+   Its inner parts take the dock's own Look rules (.lk-<look> .gd-mrow, .gd-line, .gd-mt, .gd-capsule, .gd-mprog). The glass is the
+   panel's translucent fill (no backdrop blur in Unity 6.3: the camera-glass shader, as the dock's). Unity: MiniPlayerView's USS, the
+   guide Look template's Mini classes */
+.cmini{position:absolute;z-index:var(--ts-layer-guide);bottom:var(--ts-space-4);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;
+  font-family:var(--ts-font-body);color:var(--ts-ink)}
+/* above the action bar when the bar shows (the ✦ raised in its middle) */
+.ph.mainbar .cmini--guide{bottom:calc(var(--ts-navbar-height) * 1px + var(--ts-space-3) * 2 + var(--ts-space-2))}
+.cmini .gd-mrow{display:flex;align-items:center;gap:var(--ts-space-1);min-width:0}
+.cmini .gd-line{flex:1;min-width:0;cursor:pointer}
+.cmini .gd-mt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmini__time{font-size:var(--ts-size-caption);color:var(--ts-ink-2);font-variant-numeric:tabular-nums}
+.cmini__pic{flex:none;width:var(--ts-chrome-disc);height:var(--ts-chrome-disc);border-radius:var(--ts-radius-round);overflow:hidden;background:var(--ts-surface-2)}
+.cmini__pic img{width:100%;height:100%;object-fit:cover;display:block}
+/* Paper glass: a pill across the screen, the progress on its foot */
+.cmini.lk-paper{left:var(--ts-space-3);right:var(--ts-space-3);height:var(--ts-row-height-2);border-radius:var(--ts-radius-xl);padding:0 var(--ts-space-2) 0 var(--ts-space-3);
+  background:var(--ts-app-glass);border:var(--ts-line-width) solid var(--ts-app-glass-edge);box-shadow:var(--ts-shadow-overlay)}
+/* Ink glass: a capsule in the middle, the picture inside its progress ring */
+.cmini.lk-ink{left:50%;translate:-50% 0;width:max-content;height:calc(var(--ts-icon-button-l) + var(--ts-space-3));border-radius:var(--ts-radius-xl);padding:0 var(--ts-space-2);
+  background:var(--ts-panel);border:var(--ts-line-width) solid var(--ts-app-glass-edge);box-shadow:var(--ts-shadow-overlay)}
+.cmini__ring .cmini__pic{position:absolute;left:var(--ts-space-2);top:var(--ts-space-2)}
+/* Player sheet: a full-width bar, the progress along its top */
+.cmini.lk-player,.cmini.lk-top{left:0;right:0;height:var(--ts-row-height-2);padding:0 var(--ts-space-3);background:var(--ts-panel);border-top:var(--ts-line-width) solid var(--ts-hair);box-shadow:var(--ts-shadow-overlay)}
+.cmini.lk-player .cmini__pic,.cmini.lk-top .cmini__pic{border-radius:var(--ts-radius-m)}
+/* Under the search: the slim bar at the top (any Look), below the search field */
+.cmini.cmini--top{top:calc(var(--ts-touch-target) + var(--ts-space-6) * 2);bottom:auto;left:var(--ts-space-3);right:var(--ts-space-3);border-radius:var(--ts-radius-l);border:var(--ts-line-width) solid var(--ts-hair)}
+.cmini--top .gd-mprog{left:var(--ts-space-3);right:var(--ts-space-3)}
+/* Teleprompter: the title over the sheet's fade, the controls in the media capsule */
+.cmini.lk-prompter{left:0;right:0;bottom:0;padding:var(--ts-space-5) var(--ts-space-5) var(--ts-space-4);align-items:center;gap:var(--ts-space-2);background:var(--ts-sheet-open)}
+.ph.mainbar .cmini.lk-prompter{bottom:calc(var(--ts-navbar-height) * 1px + var(--ts-space-3) * 2)}
+.cmini__say{margin:0;align-self:stretch;text-align:center;font-family:var(--ts-font-display);font-size:var(--ts-size-lede);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmini.lk-prompter .gd-capsule{width:max-content;align-self:center;height:calc(var(--ts-icon-button-m) + var(--ts-space-4));padding:0 var(--ts-space-2) 0 var(--ts-space-3)}
+.cmini.lk-prompter .gd-capsule .cmini__time{color:var(--ts-on-scrim-2);padding:0 var(--ts-space-1)}

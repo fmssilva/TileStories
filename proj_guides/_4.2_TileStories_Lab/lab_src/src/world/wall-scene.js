@@ -36,7 +36,7 @@ LAB.deviceTier=2;
 ["ws_quake_notice","ws_quake_offer","ws_quake_quiet","ws_quake_rebuild","ws_offer_remind","ws_offer_on","ws_show_me","ws_just_tell"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 G.scene=null;G.sceneLast=null;
 function wsCtx(){var m=motionNow(),sc=(D.wall.scenes||[])[0]||{};return{aud:audienceNow(),len:lengthNow(),reduce:!!m.reduce,calm:!!m.calm,tier:LAB.deviceTier,ageMin:audienceNow()==="fun"?7:12,
-  haptics:!!D.card.fb.haptics&&P.vis.vibration!==false,rmHaptics:false,fade_s:D.app.motion.reduced==="cut"?0:(motionMs("fade")||200)/1000,cross_s:+sc.cross_s||1.5}}
+  haptics:!!D.app.cues.haptics&&P.vis.vibration!==false,rmHaptics:false,fade_s:D.app.motion.reduced==="cut"?0:(motionMs("fade")||200)/1000,cross_s:+sc.cross_s||1.5}}
 /* the scene's plan for a visitor: the earthquake's own (scenePlan), with its acts when it has them (world/time-plan.js actsPlan, round P10.9) */
 function wsPlan(sc,ctx){ctx=ctx||wsCtx();var p=scenePlan(sc,ctx);return sc.acts&&typeof actsPlan==="function"?actsPlan(sc,p,ctx):p}
 function wsOn(){return!!G.scene}

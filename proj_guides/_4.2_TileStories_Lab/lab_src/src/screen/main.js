@@ -7,32 +7,32 @@
    - Where am I: the wall mini-map (the panorama, the camera's window, the places' dots; a tap turns there), by default only while the
      phone points away from the wall, with Help's hint ("Point your phone at the tiles"); during a route it is the wall strip, one element
      (world/wall-strip.js draws both);
-   - the action bar (the navigation bar component, glass): 2-5 of the app's destinations, the guide's ✦ in its raised middle slot
-     (world/guide-button.js draws the ✦; it stands there while the bar shows);
+   - the action bar (the navigation bar component, glass): an item list (round L2c, App › 1.3.4 › Action bar › Buttons) of the app's
+     actions (screen/router.js actionDef, scope app: Explore, You, Settings, the album... each registered by its owner), 2 to MAIN_BAR_MAX
+     on; the guide's ✦ (action menu) in its raised middle slot (world/guide-button.js draws the ✦; it stands there while the bar shows);
    - the zoom buttons (Unity's zoom_settings.show_ui_buttons), Pointing (world/pointing.js).
    Lab only: the preview bar's Phone · Scene switch (LAB.screen): Scene is W's Wall view, the wall without the app's chrome, every
    shape outlined. Unity: one UI Toolkit screen over the camera (UI/Screen/Main, new), NavBarView, MinimapView, SearchUIHost. */
 D.app.main={search:{at:"top",voice:"field",filter:true,suggest:true,finds:"all",recent:true,map:true,filters:"both"},minimap:{at:"lost",dots:true,city:"second"},near:"search",
-  buttons:{items:["explore","azu","you","",""]},hints:{tracking:true},zoom:{buttons:false},noAR:"flat"};
+  buttons:{items:[{action:"explore",icon:"list",word:"explore_open"},{action:"menu",icon:"sparkles",word:"main_bar_guide"},{action:"you",icon:"user",word:"main_bar_you"}]},hints:{tracking:true},zoom:{buttons:false},noAR:"flat"};
 /* the action bar's look (M2, 2026-12-01; EDITOR_INDEX 1.2's "The action bar's look"): design cells (Style · Mode), each style's own value
    what an empty cell shows; edited in place on 1.3 › Main AR screen › Action bar (a reference row on 1.2). No current tab: the bar opens a
    place, it is not a tab bar. Unity: NavBarView's classes from the ThemeAsset's cells */
 var MAIN_BAR_LOOK={fill:{premium:"glass",playful:"solid"},labels:{premium:"both",playful:"both"},shape:{premium:"floating",playful:"floating"}};
 D.app.main.bar={};Object.keys(MAIN_BAR_LOOK).forEach(function(k){var p="D.app.main.bar."+k;scopeDeclare(p,"design",MAIN_BAR_LOOK[k]);D.app.main.bar[k]=scopeFull(p,function(c){return MAIN_BAR_LOOK[k][c.style]})});
-/* the action bar's catalogue: what each button is and where it goes (Unity: one ScriptableObject row each); the default bar is W's
-   Explore · ✦ · You (call 55 a): Settings lives inside You */
-var MAIN_BAR={explore:{icon:"list",word:"explore_open",go:function(){goScreen("explore");renderPhone(false)}},
-  azu:{icon:"sparkles",word:"main_bar_guide",go:null},
-  tours:{icon:"tour",word:"main_bar_tours",go:function(){goScreen("explore");renderPhone(false)}},
-  map:{icon:"compass",word:"main_bar_map",go:function(){mainOpenSearch()}},
-  you:{icon:"user",word:"main_bar_you",go:function(){goScreen("you");renderPhone(false)}},
-  album:{icon:"grid",word:"album_title",go:function(){goScreen("album");renderPhone(false)}},
-  settings:{icon:"gear",word:"main_bar_settings",go:function(){openOverlay("settings");renderPhone(true)}}};
+/* the action bar's buttons (round L2c): ItemRefs {action, icon, word, on} over the one action registry (scope app); the default bar is W's
+   Explore · ✦ · You (call 55 a): Settings lives inside You. At most MAIN_BAR_MAX show (declared here: more on is an Editor warning, never a
+   lock); fewer than 2 and the bar does not show. Unity: ActionBarConfig (an ItemList) drawn by NavBarView, ItemListRule.Resolve */
+var MAIN_BAR_MAX=5;
+/* the map as an action (the action bar's items): the search opened on its map */
+actionDef("map",{name:"Open the search's map",icon:"compass",word:"main_bar_map",scopes:["app"],run:function(){mainOpenSearch();return true}});
 /* the chrome shows on the main screen with the camera, while no card, tour, tap or panel covers the wall (the ✦ menu keeps it) */
 function mainOn(){return ui.view==="main"&&ui.stop==="closed"&&cameraOn()&&LAB.screen!=="scene"&&!G.on&&!ui.tap&&!overlayOn("ask")&&!overlayOn("settings")&&!overlayOn("contents")}
-function mainBarItems(){return(D.app.main.buttons.items||[]).filter(function(k){return MAIN_BAR[k]}).slice(0,5)}
+/* the bar's buttons shown: on, registered and fitting the app's lists, the first MAIN_BAR_MAX (their icon and words: the item's, else its action's) */
+function mainBarItems(){return(pv("D.app.main.buttons.items")||[]).filter(function(it){var a=it&&ACTION[it.action];return it.on!==false&&a&&(!a.scopes||a.scopes.indexOf("app")>=0)}).slice(0,MAIN_BAR_MAX)}
+function mainBarKeys(){return mainBarItems().map(function(it){return it.action})}
 /* the ✦ stands in the bar's middle slot when the bar offers the guide */
-function mainBarHasGuide(){return mainOn()&&mainBarItems().indexOf("azu")>=0}
+function mainBarHasGuide(){return mainOn()&&mainBarKeys().indexOf("menu")>=0}
 /* the places a visitor may find on this wall (the authored wall's places on the panorama, a Lab wall's points) */
 function mainPlaces(){return LAB.wall==="lisbon"?D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())}).map(function(p){var s=worldToScreen(p.pos.x,p.pos.y);return{id:p.id,name:L(p.name),cat:p.category,x:s.x,y:s.y,place:p}}):
   (D.wall.wallPois||[]).map(function(p){var s=poiScreen(p);return{id:p.id,name:L(p.name),cat:"",x:s.x,y:s.y,place:null}})}
@@ -60,7 +60,7 @@ function mainHintHtml(){if(!mainOn())return["",""];if(!arOn())return[compHtml("m
 function mainHint(){var h=mainHintHtml();return sysNotice("main","top",h[0],h[1])}
 function mainZoom(){if(!D.app.main.zoom.buttons)return"";return'<div class="mn-zoom">'+compHtml("iconButton",{icon:"add",aria:TXT("main_zoom_in"),attrs:' data-main="zin"'})+compHtml("iconButton",{icon:"minus",aria:TXT("main_zoom_out"),attrs:' data-main="zout"'})+'</div>'}
 function mainBar(){var its=mainBarItems();if(its.length<2)return"";
-  return'<div class="mn-bar">'+compHtml("navBar",{fill:pv("D.app.main.bar.fill"),indicator:"none",iconColour:"neutral",labels:pv("D.app.main.bar.labels"),shape:pv("D.app.main.bar.shape"),items:its.map(function(k){return{id:k,label:TXT(MAIN_BAR[k].word),icon:k==="azu"?"":uiIcon(MAIN_BAR[k].icon),colour:"ink"}})})+'</div>'}
+  return'<div class="mn-bar">'+compHtml("navBar",{fill:pv("D.app.main.bar.fill"),indicator:"none",iconColour:"neutral",labels:pv("D.app.main.bar.labels"),shape:pv("D.app.main.bar.shape"),items:its.map(function(it){var a=ACTION[it.action];return{id:it.action,label:TXT(it.word||a.word),icon:it.action==="menu"?"":uiIcon(it.icon||a.icon),colour:"ink"}})})+'</div>'}
 /* the chrome, laid over the wall (one layer, .mainc; Pointing draws its pointers in it) */
 function mainChrome(){return'<div class="mainc" data-items="'+mainBarItems().length+'"><div class="mn-top">'+mainSearch()+'</div>'+mainMinimap()+mainZoom()+pointersHtml()+mainBar()+'</div>'}
 function mainPaint(){var o=ph.querySelector(".mainc");if(o)o.remove();ph.classList.toggle("mainbar",mainBarHasGuide());ph.classList.toggle("on-scene",LAB.screen==="scene"&&ui.view==="main");
@@ -86,7 +86,7 @@ function mainGoPlace(id){findReset();var p=D.wall.pois.filter(function(x){return
 /* a question the places do not answer goes to Ask about the view, as typed */
 function mainAsk(q){findReset();renderPhone(false);camAsk(q)}
 ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest(".mainc"))return;
-  var it=t.closest("[data-navsec]");if(it&&MAIN_BAR[it.dataset.navsec]&&MAIN_BAR[it.dataset.navsec].go){e.stopPropagation();feedback("tap");MAIN_BAR[it.dataset.navsec].go();return}
+  var it=t.closest("[data-navsec]");if(it&&ACTION[it.dataset.navsec]){e.stopPropagation();feedback("tap");doAction(it.dataset.navsec,null,"the action bar");return}
   var b=t.closest("[data-main]");if(!b)return;e.stopPropagation();var k=b.dataset.main;
   if(k==="filter"){feedback("tap");mainOpenSearch()}
   else if(k==="voice"){findReset();openOverlay("ask");renderPhone(true);emit("view.opened","the search's voice")}
@@ -101,6 +101,6 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 /* the self-test's signature: the chrome as drawn for the bar's options (its words, its parts, the bar's items) */
 /* (the search's own parts, its chips and its map, sign through world/find.js's signature) */
 on("modelSig.before",function(cx){if(!sigWant(/^@D\.app\.(main|pointing)/))return;var un=viewAs("main"),st=ui.stop,keep=[ui.camYaw];ui.stop="closed";
-  try{cx.main=mainHintHtml().join("")+mainChrome()+"#bar:"+mainBarItems().join(",")+"#near:"+mainSearchPh({name:"…"});ui.camYaw=70;cx.main+="#away:"+mainHintHtml().join("")+mainMinimap()}finally{ui.stop=st;ui.camYaw=keep[0];un()}});
+  try{cx.main=mainHintHtml().join("")+mainChrome()+"#bar:"+mainBarKeys().join(",")+"#near:"+mainSearchPh({name:"…"});ui.camYaw=70;cx.main+="#away:"+mainHintHtml().join("")+mainMinimap()}finally{ui.stop=st;ui.camYaw=keep[0];un()}});
 on("modelSig.sig",function(s,cx){return s+(cx.main||"")});
 COMP["ap:main"]=["Screens","Main AR screen"];

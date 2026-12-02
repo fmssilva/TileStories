@@ -251,3 +251,5 @@ on("voice.lines",function(R){var l=R.lang;R.tours(function(T){T.steps.forEach(fu
   if(st.text&&T.aud)txt=L(st.text);R.add("guide/tour",wh,txt,undefined,firstAnswer("stepLine.recipe",st));if(st.after&&wordIn(st.after,l))R.add("guide/tour",wh+" · after the gesture",T.aud?L(st.after):wordIn(st.after,l));
   else if((st.request||{}).on==="flip"){var b=st.ref&&st.ref.indexOf("b:")===0?(pointOf(T.point.id).card||[]).filter(function(x){return x.id===st.ref.slice(2)})[0]:null,bk=b&&kindWords(b).back;
     if(bk)R.add("card/blocks",wh+" · the flipped card's back (the card's words)",wordIn(bk,l))}})})});
+/* without a network (services/offline.js, round L2c): the tours and their recorded voices are on the phone */
+offlineFormDef("tour",{name:"The tours and their recorded voices, the games",owner:"guide/tour.js",screens:["main","card"],forms:{}});

@@ -149,7 +149,7 @@ const { chromium, labUrl } = require('./pw');
     // ---------- [cues] ----------
     const cs = await scene('ds_cues');
     console.log('CUES ' + JSON.stringify(cs[2]));
-    const press = await J('(function(){D.card.fb.haptics=true;ui.fbLast=null;ui.fbLastAt=0;var b=document.createElement("button");b.className="ts-btn";ph.appendChild(b);b.click();b.remove();return ui.fbLast})()');
+    const press = await J('(function(){D.app.cues.haptics=true;ui.fbLast=null;ui.fbLastAt=0;var b=document.createElement("button");b.className="ts-btn";ph.appendChild(b);b.click();b.remove();return ui.fbLast})()');
     const off = await J('(function(){var e=cueOf("found"),k=e.on;e.on=false;ui.fbLastAt=0;feedback("found");var r=ui.fbLast;e.on=k;return r})()');
     ok('[cues] ds_cues: tap, open, found, reward, soft oops and page turn each play their sound and haptic (the soft oops none); a kit button\'s press plays Tap; Off keeps a cue quiet',
       cs[0] && cs[2].length === 6 && cs[2].filter(x => x.cue === 'wrong')[0].hap === null && press && press.cue === 'tap' && off && off.off && !off.snd && !off.hap, { cs: cs.slice(0, 2), press, off });

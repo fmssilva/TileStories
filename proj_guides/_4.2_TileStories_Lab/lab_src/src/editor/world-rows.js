@@ -43,6 +43,8 @@ function wrKnob(base,o,k){var v=wrGet(o,k),p=base+"."+k,r=WR_RANGE[k],lab=effect
 /* a look's foldout at its home: its knobs, its declared forms and its uses (Library › 5.2's lines) */
 function wrLookFo(l,keys,depth){var i=D.effects.looks.indexOf(l),base="D.effects.looks."+i+".o",us=effectUsesOf(l.id).length;
   return fo("wl:l:"+l.id,esc(l.name)+' <span class="sub">· used by '+us+'</span>',null,function(){return(keys||Object.keys(l.o)).map(function(k){return wrKnob(base,l.o,k)}).join("")+looksDecl(l)+looksUses(l)},depth)}
+/* the recipes a level or a place may pick (round L2c: W's On-tap looks merged into the composer) */
+function wrRecipeOpts(first){return[["",first]].concat(TAP_RECIPES.map(function(r){return[r.key,r.name]}))}
 function wrLookOpts(kind,first){return(first?[["",first]]:[]).concat(effectLooks(kind).map(function(l){return[l.id,l.name]}))}
 
 /* ----- Marker Config › 2.4 Markers: the wall's default picks, the point, region and marker effect looks ----- */
@@ -129,7 +131,7 @@ edPart("lv:looks",function(){return fo("lv:looks",'The wall\'s levels <span clas
       row("Label",pseg(b+".layers.label",["true","false"],["On","Off"]),"Its places show their names.")+
       row("Point look",psel(b+".point",wrLookOpts("point","The wall's default")),"The point look its places take (Marker looks, 2.4).")+
       row("Region look",psel(b+".region",wrLookOpts("region","The wall's default")),"The region look its places' shapes take.")+
-      row("On-tap look",psel(b+".tap",wrLookOpts("on tap","The app's default")),"What a tap on one of its places shows (App › Screens › On tap).")+
+      row("On tap",psel(b+".tap",wrRecipeOpts("The app's recipe")),"The recipe a tap on one of its places opens (App › 1.3.5 › On tap › Recipe; the app's by default).")+
       row("Reveal delay (s)",pslider(b+".reveal_delay_s",0,3,0.1),"Its places appear this long after the wall is found (lower levels later).")+
       '<div class="btnrow"><button class="ubtn sm" type="button" data-lvl="del|'+i+'"'+(n>1?'':' disabled title="The wall keeps at least one level"')+'>Remove</button>'+(levelUses(l)&&n>1?'<span class="uses">its '+levelUses(l)+' place'+(levelUses(l)===1?"":"s")+' move to '+esc(L(D.wall.levels[i===n-1?n-2:n-1].name))+'</span>':"")+'</div>'},3)}).join("")+
     '<div class="btnrow"><button class="ubtn sm" type="button" data-lvl="add">+ Add a level</button></div>'},2)});
@@ -217,25 +219,21 @@ edPart("pl:shapes",function(){var p=placeEdited();if(!p)return note("This point 
 edPart("pl:look",function(){var p=placeEdited();if(!p)return note("This point does not stand on the wall's panorama yet: its marker look comes with it.");var i=D.wall.pois.indexOf(p),b="D.wall.pois."+i+".world";
   return fo("pl:look",'Marker look <span class="sub">· '+esc(L(p.name))+': its picks</span>',null,function(){return row("Shows as",psel(b+".presence",[["","Its level's"],["point","A point"],["region","Its regions"],["both","Both"]]),"Its level's layers, or its own.")+
     row("Point look",psel(b+".point",wrLookOpts("point","Its level's")),"Its point's look (Marker Config › Markers).")+row("Region look",psel(b+".region",wrLookOpts("region","Its level's")),"Its shapes' look, unless a shape picks its own.")+
-    row("On-tap look",psel(b+".tap",wrLookOpts("on tap","Its level's")),"What a tap on it shows (App › Screens › On tap).")+
+    row("On tap",psel(b+".tap",wrRecipeOpts("Its level's")),"The recipe a tap on it opens (App › 1.3.5 › On tap › Recipe; its level's, else the app's).")+
     row("On tap · Marker with a model or region",psel(b+".tapMarker",[["","The wall's (App › 1.3.5 › Compose)"]].concat(TAP_PARTS.marker.opts.map(function(o){return[o.key,o.name]}))),"While On tap is open on this place, when it has a model or a region: its marker shows, becomes a small dot in the line's ring, or hides (only the ring). Empty: the wall's pick.")+
     p.world.shapes.map(function(sh,j){return row("Shape · "+sh.name,psel(b+".shapes."+j+".look",wrLookOpts("region","The place's")),"This shape's own region look (a quiet look draws nothing at rest: it still anchors a tap and media).")}).join("")},2)});
 edPart("pl:onwall",function(){var p=placeEdited();if(!p)return note("This point does not stand on the wall's panorama yet: its Media here on the wall comes with it.");var i=D.wall.pois.indexOf(p);
   return fo("pl:onwall",'On the wall <span class="sub">· '+esc(L(p.name))+': its Media here</span>',null,function(){return(p.world.onWall||[]).length?p.world.onWall.map(function(u,j){var b="D.wall.pois."+i+".world.onWall."+j;
     return fo("pw:"+u.id,esc(u.name)+' <span class="sub">· on '+esc(((p.world.shapes.filter(function(sh){return sh.key===u.placement.anchor})[0])||{name:"the wall"}).name)+'</span>',null,function(){return wrUseRows(b,u)},3)}).join(""):note("No Media here on the wall for this place.")},2)});
 
-/* ----- App › 1.3 Screens › On tap: the default look and each On-tap look ----- */
+/* ----- App › 1.3.5 Screens › On tap: the Recipe first (round L2c, addendum 2: one model; W's looks merged into the composer), Compose,
+   the line, the buttons ----- */
 /* its words' owner by name (Languages & Terms, the scope bar's empty list): Screens › On tap; its 14 words' Aa bar is the foldout's own
    (2026-12-01: a word sits on its element; a ⚠ empty row of the scope bar's list opens it here, editor/texts.js goOwner) */
 COMP["tap:looks"]=["Screens","On tap"];
-edPart("tap:looks",function(){return fo("tap:looks",'On tap <span class="sub">· what a tap on a place shows: its look, and the app\'s default</span>',null,function(){
-  var tags=Object.keys(TAP_TAGS).map(function(k){return[k,TAP_TAGS[k].name]}).concat([["none","None"]]),acts=Object.keys(TAP_ACTS).map(function(k){return[k,TAP_ACTS[k].name]}).concat([["none","None"]]);
-  return edRefRow("Its categories: the tag's symbol and name",null,"2.1","cat:table")+row("On-tap look (default)",psel("D.effects.picks.on tap",wrLookOpts("on tap")),"Every level and place that picks none shows this.")+
-    effectLooks("on tap").map(function(l){var i=D.effects.looks.indexOf(l),b="D.effects.looks."+i+".o";return fo("wl:l:"+l.id,esc(l.name)+' <span class="sub">· used by '+effectUsesOf(l.id).length+'</span>',null,function(){
-      return row(effectLabel("focus"),psel(b+".focus",WR_OPTS.focus),WR_HELP)+row(effectLabel("tag"),psel(b+".tag",tags),WR_HELP)+row(effectLabel("place"),psel(b+".place",WR_OPTS.place),WR_HELP)+
-        row(effectLabel("actions"),psel(b+".actions",acts),WR_HELP)+row(effectLabel("sheet"),psel(b+".sheet",WR_OPTS.sheet),WR_HELP)+row(effectLabel("gap"),pslider(b+".gap",0,20,1),WR_HELP)+looksDecl(l)+looksUses(l)},3)}).join("")+
-    '<div class="sub2 gth">In the world <span class="sub">· where the tag and its buttons stand, and what ties them to the place</span></div>'+
-    tapComposeRows()+
+edPart("tap:looks",function(){return fo("tap:looks",'On tap <span class="sub">· what a tap on a place opens: its recipe, its parts, its buttons</span>',null,function(){
+  return tapComposeRows()+edRefRow("Its categories: the tag's symbol and name",null,"2.1","cat:table")+
+    '<div class="sub2 gth">In the world <span class="sub">· where the panel and its buttons stand, and what ties them to the place</span></div>'+
     row("Line, at most",pslider("D.app.onTap.line_cm",20,150,5),"How far from its place the tag may stand, in cm on the real wall (60 by default). It takes the side with the most free wall, clear of the place's own shapes and model, the other places' markers, the search and the bar. No free spot that near: the tag docks as a card at the foot of the screen.",true)+
     itemList("D.app.onTap.buttons","place",TAP_ROW_MAX,{id:"tapl:buttons",title:"Buttons",item:"button",help:WR_TAP_ACT,sub:"the row a tap on a place shows, left to right: each button's action, icon and words; at most "+TAP_ROW_MAX+" shown, never wrapping"})+
     itemList("D.app.onTap.media","place",0,{id:"tapl:media",title:"Media",item:"medium",help:WR_TAP_ACT,exclude:["media"],sub:"what the row's media slot offers (action Media): a place with one of them shows its own button, with several Media opens this small chooser"})+
@@ -247,7 +245,7 @@ edPart("tap:looks",function(){return fo("tap:looks",'On tap <span class="sub">·
 function tapComposeRows(){var at=scopeBarAt(),rc=pv("D.app.onTap.recipe",at),R=tapRecipe(rc)||TAP_RECIPES[0],over={};
   TAP_PART_ORDER.forEach(function(k){var v=pv("D.app.onTap.compose."+k,at);if(v&&v!=="recipe")over[k]=v});
   var res=tapComposeResolve(rc,over,{width:ph.offsetWidth}),n=Object.keys(over).length;
-  return row("Recipe",psel("D.app.onTap.recipe",TAP_RECIPES.map(function(r){return[r.key,r.name]})),"One pick sets every part of the panel a tap opens (Compose, below, overrides a part). Premium's default is Plaque (a shadow-box plaque, a straight line), Playful's the Balloon bunch (the buttons on strings, a string to the marker). A design cell: the scope bar's Style and Mode decide where it lands.")+
+  return row("Recipe",psel("D.app.onTap.recipe",TAP_RECIPES.map(function(r){return[r.key,r.name]})),"One pick sets every part of the panel a tap opens (Compose, below, overrides a part). Premium's default is Plaque (a shadow-box plaque, a straight line), Playful's the Balloon bunch (the buttons on strings, a string to the marker). W's looks are recipes here too: Minimal, Sheet with tiles, Card only; Radial is Panel + ring, Floating panels is Fan-out. A level or a place may pick its own (Marker Config › 2.2, Places). A design cell: the scope bar's Style and Mode decide where it lands.")+
     (res.warns.length?note("On this phone ("+ph.offsetWidth+" pt wide): "+res.warns.map(function(w){return esc(w.text)}).join(" · "),"warn"):"")+
     fo("tapc:compose",'Compose <span class="sub">· '+esc(R.name)+(n?": "+n+" part"+(n>1?"s":"")+" overridden":": every part from the recipe")+'</span>',null,function(){
       return TAP_PART_ORDER.map(function(k){var P=TAP_PARTS[k],path="D.app.onTap.compose."+k,v=pvBar(path),own=v&&v!=="recipe";
@@ -263,17 +261,14 @@ on("itemList.changed",function(path){if(/^D\.app\.onTap\./.test(path)&&ui.tap)ta
 /* ----- each row's demo: the Lisbon 1755 wall, the layer ringed; an On-tap row opens On tap on a place that shows it; a place's row on
    that place ----- */
 function wrDemoWall(){if(LAB.wall!=="lisbon")setWall("lisbon")}
-function wrTapLook(key){var m=/^D\.effects\.(?:looks\.(\d+)|picks\.on tap)/.exec(key),id=m&&m[1]?D.effects.looks[+m[1]].id:D.effects.picks["on tap"];var p=D.wall.pois.filter(function(q){return placeLookId(q,"on tap")===id&&q.card})[0]||D.wall.pois[0];return p}
 rowDemos(function(key){if(/^D\.app\.onTap\./.test(key))return{wall:true,wait:0,act:function(){wrDemoWall();var p=D.wall.pois.filter(function(q){return q.card&&tapMedia(q).length>1})[0]||D.wall.pois.filter(function(q){return q.card==="painting"})[0];if(p){tapOpen(p.id);if(/\.sub$/.test(key)&&ui.tap){ui.tap.media=true;tapPaint()}}},ring:function(){var a=(/^D\.app\.onTap\.(\w+)$/.exec(key)||[])[1];return(a&&a!=="order"?'.tapc [data-tapact="'+a+'"]|':"")+".tapc"}};
-  var tapK=/^D\.effects\.(looks\.(\d+)\.o\.|picks\.on tap)/.exec(key),isTap=tapK&&(!tapK[2]||effectKindOf(D.effects.looks[+tapK[2]])==="on tap");
-  if(isTap)return{wall:true,wait:0,act:function(){wrDemoWall();var p=wrTapLook(key);if(p)tapOpen(p.id)},ring:".tapc .tap-tag|.tapc"};
   var lk=/^D\.effects\.looks\.(\d+)\.o\./.exec(key);if(lk&&effectKindOf(D.effects.looks[+lk[1]])==="wall life")return;
   var pl=/^D\.wall\.pois\.(\d+)\./.exec(key);
   if(/^D\.app\.effectPolicy\./.test(key))return{wall:true,wait:0,act:function(){wrDemoWall();worldReveal()},ring:"#world"};
   if(lk||/^D\.effects\.picks\.(point|region|marker effect)$/.test(key)||/^D\.wall\.(levels|onWall|cats|conditions)\./.test(key)||pl)return{wall:true,wait:0,act:function(){wrDemoWall();if(pl){var p=D.wall.pois[+pl[1]];if(p&&p.card)tapOpen(p.id)}},ring:"#world"}});
 /* the self-test: a world row changes what the layer resolves and draws: each place's picks, presence and resolved looks, the wall's uses,
    and every marker and On-tap look as resolved (the drawing's inputs: an edit to a look no place picks yet shows as soon as one does) */
-function worldSig(){return JSON.stringify(["point","region","marker effect","on tap"].map(function(k){return effectLooks(k).map(function(l){var r=effectResolve({look:l.id});return[r.o,r.fx.form]})}).concat([D.effects.picks]))+JSON.stringify(D.wall.pois.map(function(p){return p.world}))+JSON.stringify(D.wall.pois.map(function(p){return[placePresence(p),placeLook(p,"point").o,p.world.shapes.map(function(sh){return placeLook(p,"region",sh).o}),placeLook(p,"on tap").o,(p.world.onWall||[]).map(function(u){var r=effectResolve(u);return r&&[r.id,r.o,r.fx.cue,r.fx.intensity]})]}).concat([(D.wall.onWall||[]).map(function(u){var r=effectResolve(u);return r&&[r.id,r.o,r.fx.cue,r.fx.intensity]}),D.wall.levels]))}
+function worldSig(){return JSON.stringify(["point","region","marker effect"].map(function(k){return effectLooks(k).map(function(l){var r=effectResolve({look:l.id});return[r.o,r.fx.form]})}).concat([D.effects.picks]))+JSON.stringify(D.wall.pois.map(function(p){return p.world}))+JSON.stringify(D.wall.pois.map(function(p){return[placePresence(p),placeLook(p,"point").o,p.world.shapes.map(function(sh){return placeLook(p,"region",sh).o}),placeLook(p,"on tap").o,(p.world.onWall||[]).map(function(u){var r=effectResolve(u);return r&&[r.id,r.o,r.fx.cue,r.fx.intensity]})]}).concat([(D.wall.onWall||[]).map(function(u){var r=effectResolve(u);return r&&[r.id,r.o,r.fx.cue,r.fx.intensity]}),D.wall.levels]))}
 on("modelSig.sig",function(h){return sigWant(/^@D\.(wall\.(pois|levels|onWall)|effects\.(picks|looks))/)?h+"#world:"+worldSig():h});
 /* the vocabularies (2.1, 2.4 › Condition): what each place's marker draws from them, read through the lookups (its category's colour,
    symbol and words; its step's line style, badge and words), and every row as its users draw it, used by a place or not (the filter chips

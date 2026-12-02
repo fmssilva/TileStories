@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2c · OK em bloco</title>
+<style>
+/* Uma coluna de leitura: cada item decidido é um cartão com o que faz, as impressões, o caminho Unity e o OK. */
+:root{--bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;--ok:#1D6331;--ok-bg:#E2F0E5;--code:#EDEAE4;
+  --f-body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--f-display:Georgia,"Times New Roman",serif;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;--ok:#8FD19E;--ok-bg:#1B3122;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;--ok:#8FD19E;--ok-bg:#1B3122;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 56px}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);margin:0 0 8px}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.item h2{font-size:18px;margin:0 0 6px}.item p{margin:6px 0}
+.u{color:var(--muted);font-size:13px}
+.prints{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:8px;margin-top:10px}
+.prints img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.wide img{grid-column:1/-1}
+label.ok{display:inline-flex;gap:8px;align-items:center;margin-top:10px;padding:6px 10px;border-radius:8px;background:var(--ok-bg);color:var(--ok);font-weight:600;cursor:pointer}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line);margin-top:20px}
+button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+</style>
+</head>
+<body><div class="wrap">
+<h1>L2c · tudo o que o M2 precisa, para um OK em bloco</h1>
+<p class="lede">Uma linha por item decidido nesta ronda (o Lab à frente do Unity): o que faz, as impressões, o caminho Unity. Marque OK nas que aprova; o que não marcar fica como pergunta. No fim, «Copiar respostas».</p>
+
+<div class="item" data-id="plano"><h2>0 · O separador «Plano»</h2>
+<p>Um separador só de leitura no Editor do Lab (LAB ONLY) com o plano Lab → Unity inteiro: um bloco por linha (R, P, M0 … M15, T1), o nome simples, as rondas do Lab antes dele e o estado (feito, a decorrer, pronto, planeado), lidos do <code>_6.0</code> quando o Lab é construído. Se as tabelas do <code>_6.0</code> não se lerem, a construção falha.</p>
+<p class="u">Unity: nenhum (ferramenta do Lab).</p>
+<div class="prints wide"><img src="l2c_ok/editor_plano.png" alt="O separador Plano com o M2 aberto"></div><label class="ok"><input type="checkbox"> OK</label></div>
+
+<div class="item" data-id="bar"><h2>1 · A barra de ações sobre o registo de ações</h2>
+<p>A barra do ecrã AR é uma lista de itens: cada botão é uma ação da app (Explorar, ✦, Você, Definições, o álbum, o mapa, Visitas…), registada pelo seu domínio. No máximo 5 visíveis: mais do que 5 ligados dá um aviso no Editor, nunca um bloqueio. A predefinição continua Explorar · ✦ · Você.</p>
+<p class="u">Unity: <code>ActionRegistry</code> (Services.Ui) + <code>ItemRef</code>/<code>ItemListRule</code> do kit 6.13; <code>ActionBarConfig</code> desenhado pelo <code>NavBarView</code>; Editor <code>ItemListField</code>.</p>
+<div class="prints"><img src="l2c_ok/bar_default.png" alt="A barra predefinida"><img src="l2c_ok/editor_bar.png" alt="1.3.4 › Botões como lista de itens"></div><label class="ok"><input type="checkbox"> OK</label></div>
+
+<div class="item" data-id="lists"><h2>2 · Integração, Definições e Explorar: um padrão, três ecrãs</h2>
+<p>As perguntas do Escolher, as áreas das Definições e as secções do Explorar são listas de secções (um registo de secções por ecrã): ordem, ligado/desligado, e as opções de cada uma dentro do seu item. Explorar guarda uma ordem por audiência (Divertido: jogos antes das visitas). Aspeto e leitura e Som e movimento nunca se desligam (acessibilidade). Os ícones rápidos são ações (claro/escuro, língua, tamanho do texto), com o estado como palavra.</p>
+<p class="u">Unity: <code>SectionRegistry</code> (Services.Ui), <code>OnboardingConfig</code>, <code>SettingsConfig</code>, <code>ExploreConfig.sections</code> (uma célula de ProfileValues por audiência).</p>
+<div class="prints"><img src="l2c_ok/choose_quick.png" alt="Escolher com os ícones rápidos"><img src="l2c_ok/settings_areas.png" alt="Definições pelas áreas"><img src="l2c_ok/explore_fun.png" alt="Explorar para Divertido"><img src="l2c_ok/explore_expert.png" alt="Explorar para Especialista"></div><label class="ok"><input type="checkbox"> OK</label></div>
+
+<div class="item" data-id="guide"><h2>3 · Os botões das dicas do guia vêm do registo</h2>
+<p>O botão de uma dica (Mostre-me, Começar a visita, Abrir o cartão, Perguntar, Vamos jogar) é uma ação do mesmo registo (âmbito «guia»); Mostre-me e a caça passaram a ações. As palavras do botão são as da dica ou as da ação.</p>
+<p class="u">Unity: <code>GuidanceItem.button</code> = uma chave do <code>ActionRegistry</code>, <code>btnWord</code> opcional.</p><label class="ok"><input type="checkbox"> OK</label></div>
+
+<div class="item" data-id="mini"><h2>4 · O mini leitor no lugar do Mini do guia</h2>
+<p>O áudio do cartão continua quando o cartão fecha e aparece no lugar do Mini do guia, no aspeto do painel do guia (vidro de papel, vidro de tinta, folha de leitor, teleponto), acima da barra; ou numa barra fina debaixo da pesquisa. Uma visita do guia ocupa o lugar e para o áudio.</p>
+<p class="u">Unity: <code>MiniPlayerView</code> no lugar do Mini do guia (regra de lugar do AppShell), com as classes do aspeto do painel.</p>
+<div class="prints"><img src="l2c_ok/mini_paper.png" alt="Vidro de papel"><img src="l2c_ok/mini_ink.png" alt="Vidro de tinta"><img src="l2c_ok/mini_player.png" alt="Folha de leitor"><img src="l2c_ok/mini_prompter.png" alt="Teleponto"><img src="l2c_ok/mini_top.png" alt="Debaixo da pesquisa"><img src="l2c_ok/mini_ink_playful_dark.png" alt="Playful escuro"></div><label class="ok"><input type="checkbox"> OK</label></div>
+
+<div class="item" data-id="offline"><h2>5 · O registo das formas sem rede</h2>
+<p>Cada funcionalidade que precisa de rede regista a sua forma sem rede (a parede, as visitas, Você, Perguntar, a voz ao vivo, os envios, as ligações, o pack): o que faz em dados móveis, lenta e sem rede, e em que ecrãs. 1.5 › Sem rede mostra uma linha por forma; a cena <code>net_forms</code> visita cada ecrã sem rede.</p>
+<p class="u">Unity: <code>OfflineFormRegistry</code> (Services), lido pela <code>OfflineRule</code>.</p>
+<div class="prints"><img src="l2c_ok/offline_main.png" alt="Sem rede no ecrã AR"></div><label class="ok"><input type="checkbox"> OK</label></div>
+
+<div class="item" data-id="cues"><h2>6 · Sons e vibração fora do cartão</h2>
+<p>O registo dos sinais saiu do cartão para a app (<code>D.app.cues</code>, a forma do <code>app_design.cues</code> do Unity): canais (vibração e força, sons e volume) e os sinais. Os canais estão em 1.2.5 › Sinais; 1.4 tem uma linha de referência. Nas Definições: Sons cala os sinais, as cenas e o som do lugar, nunca o guia nem a vibração; Vibração cala a vibração.</p>
+<p class="u">Unity: <code>UiCueSettings</code> em <code>app/design.json</code>, <code>UiCueService</code> + <code>IHaptics</code>.</p><label class="ok"><input type="checkbox"> OK</label></div>
+
+<div class="item" data-id="traits"><h2>7 · Traços de audiência e de profundidade</h2>
+<p>Cada audiência declara traços de conteúdo (jogar primeiro, tempo em palavras simples, distâncias em metros ou passos, recompensa em pontos ou carimbos) e cada profundidade os seus (apartes, cena na parede inteira ou na região). O comportamento lê o traço, nunca o nome da audiência; seis leitores já mudaram, os restantes (cerca de 148 ramos) mudam no seu domínio.</p>
+<p class="u">Unity: registo <code>Traits</code> em <code>AudienceSettings</code> e <code>DepthSettings</code> (PROPOSED); regra: nenhum nome de audiência no código.</p><label class="ok"><input type="checkbox"> OK</label></div>
+
+<div class="item" data-id="ontap"><h2>A2 · O toque: um só modelo (Receita + Compor)</h2>
+<p>1.3.5 abre na Receita (Premium: Placa; Playful: Balões). Os seis aspetos antigos fundiram-se no compositor: Mínimo, Folha com mosaicos e Só o cartão são receitas (o Corpo ganha Folha e Só o cartão); Radial = Painel + anel; Painéis flutuantes = Leque; o Cartão imersivo é o próprio compositor. Níveis e lugares escolhem uma receita. As linhas antigas foram retiradas.</p>
+<p class="u">Unity: <code>OnTapComposeRule</code> + registos por parte (kit 6.9), as 12 receitas como dados.</p>
+<div class="prints wide"><img src="../../_6.14_Design_Research/R3_ontap/prints/lab/merged_recipes_sheet.png" alt="Mínimo, Painel + anel, Leque, Folha com mosaicos nos quatro aspetos"></div><label class="ok"><input type="checkbox"> OK</label></div>
+
+<div class="item" data-id="checks"><h2>9-11 · Verificações</h2>
+<p>9 · <code>render_index.py</code> verifica que cada chave de dados do índice existe no modelo do Lab (uma chave em falta é um erro com nome); 10 chaves corrigidas. 10 · O traço do «l» da Fredoka no Lab: 4,12 / 8,43 / 16,79 px a 28 / 56 / 112 px (Unity 4,17 / 8,27 / 16,55): diferença de −1,2 % a +1,9 %, sem efeito de gama. 11 · test13d: a quinta porta (a visita por tema) era uma expectativa antiga; três verificações ainda vermelhas, ver o relatório.</p><label class="ok"><input type="checkbox"> OK</label></div>
+
+<div class="bar"><button type="button" id="copy">Copiar respostas</button> <span id="said" class="u"></span></div>
+</div>
+<script>
+document.getElementById("copy").addEventListener("click",function(){var out=[].map.call(document.querySelectorAll(".item"),function(i){return i.dataset.id+": "+(i.querySelector("input").checked?"OK":"pergunta")}).join("\n");
+  try{navigator.clipboard.writeText(out).then(function(){document.getElementById("said").textContent="Copiado."},function(){document.getElementById("said").textContent=out})}catch(e){document.getElementById("said").textContent=out}});
+</script>
+</body></html>

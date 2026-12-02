@@ -115,16 +115,16 @@ const { chromium, labUrl } = require('./pw');
   ok('[start] a later launch shows Start as a loading screen (the name, the loader, no button) that hands over to the wall by itself', s2[0] === 'start' && !s2[1] && s2[2] && s2[3] && s3 === 'main', [s2, s3]);
 
   // ---------- [sound] ----------
-  await home(); await R('D.card.fb.sound=true;D.card.fb.haptics=true;P.vis=visDefaults();goScreen("you");openOverlay("settings");renderPhone(true);""'); await W(500);
+  await home(); await R('D.app.cues.sound=true;D.app.cues.haptics=true;P.vis=visDefaults();goScreen("you");openOverlay("settings");renderPhone(true);""'); await W(500);
   const sw = await J('[!!ph.querySelector("[data-varea=sound] .vsounds .ts-switch"),!!ph.querySelector("[data-varea=sound] .vvibration .ts-switch")]');
   const fb = () => J('(feedback("jump"),[ui.fbLast.hap,ui.fbLast.snd])');
   const f0 = await fb(); await click('.vsounds .ts-switch'); await W(300); const f1 = await fb(); await click('.vvibration .ts-switch'); await W(300); const f2 = await fb();
   await click('.vsounds .ts-switch'); await W(300); const f3 = await fb();
   ok('[sound] Settings › Sound and motion: Sounds and Vibration; a real tap on Sounds silences only the sounds, on Vibration only the vibration', sw[0] && sw[1] && JSON.stringify(f0) === '["selection","tick"]' && JSON.stringify(f1) === '["selection",null]' && JSON.stringify(f2) === '[null,null]' && JSON.stringify(f3) === '[null,"tick"]', [sw, f0, f1, f2, f3]);
-  await R('D.card.fb.sound=false;P.vis=visDefaults();closeOverlays();""');
+  await R('D.app.cues.sound=false;P.vis=visDefaults();closeOverlays();""');
   // (M2, 2026-12-01) on a wall with no sounds of its own (the sound walk's beds stubbed away: P10.8's Sounds also shows for them, and Sound of the place with them)
-  await R('window.__swS=swSections;swSections=function(){return[]};D.card.fb.sound=false;D.card.fb.haptics=false;openOverlay("settings");renderPhone(true);""'); await W(300);
-  const sw2 = await J('[!!ph.querySelector(".vsounds"),!!ph.querySelector(".vvibration"),!!ph.querySelector("[data-varea=sound] .vreduce"),!!ph.querySelector(".vambience")]'); await R('swSections=window.__swS;D.card.fb.haptics=true;closeOverlays();""');
+  await R('window.__swS=swSections;swSections=function(){return[]};D.app.cues.sound=false;D.app.cues.haptics=false;openOverlay("settings");renderPhone(true);""'); await W(300);
+  const sw2 = await J('[!!ph.querySelector(".vsounds"),!!ph.querySelector(".vvibration"),!!ph.querySelector("[data-varea=sound] .vreduce"),!!ph.querySelector(".vambience")]'); await R('swSections=window.__swS;D.app.cues.haptics=true;closeOverlays();""');
   ok('[sound] ...each switch shows only while App › 1.4 uses its channel (both Off: none; Reduce motion always)', !sw2[0] && !sw2[1] && sw2[2] && !sw2[3], sw2);
 
   // ---------- [onb] ----------

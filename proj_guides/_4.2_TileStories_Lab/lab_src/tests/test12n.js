@@ -96,7 +96,7 @@ const { chromium, labUrl } = require('./pw');
   for (const m of models) { await R(`D.guide.azuModel=scopeFull("D.guide.azuModel","${m}");Azu3D.sync();""`); await until(`Azu3D.state().model==="${m}"&&!Azu3D.state().swapping`, 60000); have[m] = await J('Azu3D.state().info.clips') }
   await R('D.guide.azuModel=scopeFull("D.guide.azuModel","explorer");Azu3D.sync();""'); await until('Azu3D.state().model==="explorer"&&!Azu3D.state().swapping', 60000);
   ok('[knock] the knock clip in every model\'s GLB (the eleven others kept)', models.length === 5 && models.every(m => ['knock', 'celebrate', 'shrug', 'whisper', 'sit', 'idle', 'talk', 'listen', 'think', 'point', 'walk', 'wave'].every(c => have[m].includes(c))), have);
-  const apart = await J('{rec:gestureOf("knock").what,ev:(byId(D.card.fb.events,"knock")||{}).ev,fall:typeof azFall,src:attnKnockFx.toString().indexOf("azFall")}');
+  const apart = await J('{rec:gestureOf("knock").what,ev:(byId(D.app.cues.cues,"knock")||{}).ev,fall:typeof azFall,src:attnKnockFx.toString().indexOf("azFall")}');
   ok('[knock] named apart from azFall: its own record ("Knock on the glass", which names the fall as another thing), its own feedback event, no call to azFall', /Not the long press that knocks the mascot over/.test(apart.rec) && /knocks on the glass/.test(apart.ev) && apart.fall === 'function' && apart.src < 0, apart);
   tsec('knock');
 

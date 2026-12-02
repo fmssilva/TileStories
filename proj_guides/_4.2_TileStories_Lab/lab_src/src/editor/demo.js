@@ -75,7 +75,7 @@ var ROW_DEMO_EXEMPT={
   "D.card.cardCfg.lockScreen":"The screen locking is a system event the Lab cannot make; nothing to show on the phone.",
   "D.card.cardCfg.audioOverlap":"Two sounds at once: the Lab's audio and video blocks make no sound, so what the other sound does cannot be shown.",
   "D.card.cardCfg.resume":"Reopening an audio or a story where the visitor left: the Lab keeps no playback position to show.",
-  "D.card.cardCfg.keepAudio":"The mini player on the wall after the card closes: the Lab's audio block plays nothing, so there is no player to keep.",
+  "plano":"The Plano tab (LAB ONLY): a read-only plan view, read from _6.0 at build time; no control writes, nothing on the phone.",
   "D.card.ctl.bar.hide":"Hide while scrolling: the Lab's Navigation Bar does not slide away yet (a behaviour still to build).",
   "D.wall.langs.fallback":"Every word of the Lab's card has English and Portuguese, so no word falls back: a language added with its words empty shows the fallback's (Ready for visitors counts them)."};
 function rowExempt(k){return ROW_DEMO_EXEMPT.hasOwnProperty(String(k||"").replace(/^@/,""))}

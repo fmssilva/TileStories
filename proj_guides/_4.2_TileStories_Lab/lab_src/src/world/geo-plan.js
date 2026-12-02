@@ -43,7 +43,7 @@ var GEO_PROPOSE={snap_px:12,wd_km:1,dup_m:30,quarters:[0.25,0.5,0.75],dup_wall:2
 var GEO_RULES={R:6371000,tile_cm:14.1,min_points:4,grid:[40,28],worst_m:250,y_scale_max:6,honest_step:5,walk:{ms:1.3,detour:1.3},refuse:["google"],
   credit:{osm:T("© OpenStreetMap contributors","© contribuidores do OpenStreetMap"),wikidata:T("Wikidata (CC0)","Wikidata (CC0)"),dgt:T("Heights: DGT, CC BY 4.0","Alturas: DGT, CC BY 4.0")}};
 /* the wall's georeference (Places › 3.1 › Tracking › Georeference; Unity WallGeoreference). demo: the Lab's numbers are a demo */
-D.wall.geo={demo:true,
+D.wall.geo={demo:true,refused:[],
   /* the Immersal map this record belongs to (Unity; its pose is in the wall's frame) and whether that map is geo-aligned (then the site
      comes from it) */
   map_id:"",aligned:false,

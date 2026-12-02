@@ -87,8 +87,9 @@ const { chromium, labUrl } = require('./pw');
   await R('ui.camX=.92;ui.camZoom=1.1;camPaint();if(ui.tap)tapClose();""'); await W(400);
   let tw = await page(536, 300);
   await p.mouse.click(tw.x, tw.y); await W(700);
-  const t1 = await J('[ui.tap&&ui.tap.id,(ph.querySelector(".tapc .tap-tag")||{}).className,[].map.call(ph.querySelectorAll(".tapc [data-tapact]"),function(b){return b.dataset.tapact}),!!ph.querySelector(".tapc .tap-pic")]');
-  ok('[tap] a real click on the Twin-tower church\'s point opens On tap in its look: the Immersive card with its picture, Story, Tour and Ask', t1[0] === 'twin_tower_church' && /tap-tag--immersive/.test(t1[1]) && t1[3] && ['card', 'tour', 'ask'].every(a => t1[2].includes(a)), t1);
+  // the float where the wall has room, else the docked card at the foot (round M2): either way the composer's row
+  const t1 = await J('[ui.tap&&ui.tap.id,(ph.querySelector(".tapc .tap-float")||ph.querySelector(".tapc .tap-docked")||{}).className,[].map.call(ph.querySelectorAll(".tapc [data-tapact]"),function(b){return b.dataset.tapact})]');
+  ok('[tap] a real click on the Twin-tower church\'s point opens On tap: the composer\'s float (its recipe), Story, Guide and Save', t1[0] === 'twin_tower_church' && /\btcp\b|tap-docked/.test(t1[1] || '') && ['card', 'guide', 'save'].every(a => t1[2].includes(a)), t1);
   const sb = await p.locator('#ph .tapc .tap-row [data-tapact="card"]').first().boundingBox();
   if (sb) await p.mouse.click(sb.x + sb.width / 2, sb.y + sb.height / 2); await W(900);
   /* the card that opens is the place's own (round P10.0, call 118 d: each place a stand-in card, the Twin-tower church the square's) */
@@ -100,16 +101,17 @@ const { chromium, labUrl } = require('./pw');
   tw = await page(536, 300); await p.mouse.click(tw.x, tw.y); await W(500); const e0 = await J('(function(){var r=ph.getBoundingClientRect(),q=r.width/ph.offsetWidth;return{x:r.left+ph.offsetWidth*.5*q,y:r.top+ph.offsetHeight*.22*q}})()'); await p.mouse.click(e0.x, e0.y); await W(400);
   ok('[tap] a click on the empty wall closes On tap', await R('!ui.tap&&!ph.querySelector(".tapc")'));
   await R('ui.camX=.35;camPaint();""'); await W(300); const ag = await page(267, 356); await p.mouse.click(ag.x, ag.y); await W(600);
-  const t3 = await J('[ui.tap&&ui.tap.id,(ph.querySelector(".tapc .tap-tag")||{}).className,!!ph.querySelector(".tapc .tap-cap")]');
-  ok('[tap] the Arched gate (its level\'s Minimal) shows a chip and a capsule of buttons', t3[0] === 'arched_gate' && /tap-tag--chip/.test(t3[1]) && t3[2], t3);
-  await R('D.wall.pois[2].world.tap="tap_floating";tapPaint();""'); await W(200); const pulse = await R('!!ph.querySelector(".tapc .tap-ring--pulse")');
+  // round L2c: W's looks are recipes of the composer: the level's Minimal a small card with chips, Floating panels Fan-out (its pulse)
+  const t3 = await J('[ui.tap&&ui.tap.id,(ph.querySelector(".tapc .tap-float")||{}).className,ph.querySelectorAll(".tapc .tap-float .ts-chip").length]');
+  ok('[tap] the Arched gate (its level\'s Minimal recipe) shows the composer\'s small card with its buttons as chips', t3[0] === 'arched_gate' && /tcp--b-card/.test(t3[1]) && /tcp--lk-chips/.test(t3[1]) && t3[2] > 0, t3);
+  await R('D.wall.pois[2].world.tap="fan";tapPaint();""'); await W(200); const pulse = await R('!!ph.querySelector(".tapc .tap-ring--pulse")');
   await prof('premium', 'light', 'reduced'); await R('tapPaint();""'); await W(200); const rring = await J('[!!ph.querySelector(".tapc .tap-ring--pulse"),!!ph.querySelector(".tapc .tap-ring"),ph.querySelector(".tapc").className]');
-  ok('[tap] a Floating panels pick pulses; under Reduced its pulse becomes its ring (the gate\'s form, .fx-reduced)', pulse && !rring[0] && rring[1] && /fx-reduced/.test(rring[2]), [pulse, rring]);
+  ok('[tap] a Fan-out (Floating panels) pick pulses; under Reduced its pulse becomes its ring (the gate\'s form, .fx-reduced)', pulse && !rring[0] && rring[1] && /fx-reduced/.test(rring[2]), [pulse, rring]);
   await R('D.wall.pois[2].world.tap="";tapClose();""'); await prof('premium', 'light');
 
   // ---------- [labels] ----------
   const PARTS = [['2.4|mk:looks', ['mk:looks', 'mk:pt', 'wl:l:pt_tiledisc', 'mk:rg', 'wl:l:rg_route', 'mk:fx', 'wl:l:mk_ripple']], ['2.2|lv:looks', ['lv:looks', 'lv:level_1']], ['3.1|wall:onwall', ['wall:onwall', 'ow:ow1']],
-    ['3.3.3', ['poi:twin_tower_church', 'pl:look', 'n:3.3.5', 'pl:onwall', 'pw:tw1']], ['1.3|tap:looks', ['tap:looks', 'wl:l:tap_floating']], ['5.2|lk:looks', ['lk:looks', 'lk:k:wall-life', 'lk:l:wl_birds', 'lk:l:wl_night']]];
+    ['3.3.3', ['poi:twin_tower_church', 'pl:look', 'n:3.3.5', 'pl:onwall', 'pw:tw1']], ['1.3|tap:looks', ['tap:looks', 'tapc:compose']], ['5.2|lk:looks', ['lk:looks', 'lk:k:wall-life', 'lk:l:wl_birds', 'lk:l:wl_night']]];
   const codes = await J('Object.keys(EFFECT_LABELS)');
   let bad = [], nrows = 0, forms = '';
   for (const [node, ops] of PARTS) {
@@ -140,7 +142,7 @@ const { chromium, labUrl } = require('./pw');
   ok('[regress] a shape with no pick, on a place and a level with none, falls back to the wall\'s default region look', rg.fb === rg.pick, [rg.fb, rg.pick]);
   /* W's six templates, each at least once (P9.1 added the palace Ships at the quay, a second agent, call 111), and P9.3's file hosts on
      the wall too (calls 114-115: the Living panel video, the sky's flow, the palace's depth layers; world/wall-hosts.js) */
-  ok('[regress] the six Wall Life templates are on the wall, each at least once, and P9.3\'s hosts (video, flow, layers; calls 114-115)', JSON.stringify([...new Set(rg.parts)]) === JSON.stringify(['agent', 'flat', 'flow', 'guest', 'hinged', 'layers', 'particles', 'repaint', 'video']), rg.parts);
+  ok('[regress] the six Wall Life templates are on the wall, each at least once, and P9.3\'s hosts (video, flow, layers; calls 114-115)', JSON.stringify([...new Set(rg.parts)]) === JSON.stringify(['agent', 'flat', 'flow', 'glow', 'guest', 'hinged', 'layers', 'particles', 'repaint', 'sound', 'video']), rg.parts);
   await R('setWall("lisbon");ui.camX=.92;ui.camZoom=1;camPaint();tapOpen("domed_church");""'); await W(1600);
   const sh = await J('lifeNow().filter(function(u){return u.id==="dc1"})[0]');
   ok('[regress] the shutters open on focus (the Domed church tapped)', sh && sh.env > 0.5, sh);

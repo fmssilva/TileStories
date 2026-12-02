@@ -1,5 +1,5 @@
 /* The network (M2, the developer's answers of 2026-12-01: offline is in M2). One rule for what the app does on each network, read by
-   every feature that needs one (netForm, NET_FEATURES): what is on the phone works the same everywhere (the wall, the markers, the cards
+   every feature that needs one (netForm over the offline forms registry, services/offline.js): what is on the phone works the same everywhere (the wall, the markers, the cards
    and their pictures in the Essential and Full packs, the tours with their recorded voices, the games, the album, My list, Settings);
    what needs the network changes its form, and the visitor is told once, in a few warm words:
    - Ask: the live answer gives way to the offline reading (the search over the wall's own texts, guide/ask.js; on the wall the points in
@@ -15,7 +15,7 @@
    null = this computer's, "mobile", "slow", "offline"), ui.net (what the notice shows now).
    Unity PROPOSED: NetworkService (Application.internetReachability: NotReachable, ReachableViaCarrierDataNetwork,
    ReachableViaLocalAreaNetwork; a slow request is a UnityWebRequest past its timeout), OfflineRule (plain C#: a feature and the
-   network -> its form, NET_FEATURES as data), the notice a UI Toolkit banner on the toast layer, OfflineQueue in FeedbackOutbox. */
+   network -> its form, over OfflineFormRegistry), the notice a UI Toolkit banner on the toast layer, OfflineQueue in FeedbackOutbox. */
 COMP["pol:net"]=["Policy","Without a network"];
 D.app.offline={notice:"banner",slowWait:6};
 ui.net={state:null,shown:"",at:0,sent:0};
@@ -27,17 +27,10 @@ function netLive(n){n=n||netNow();return n==="wifi"||n==="mobile"}
 function netWifi(){return netNow()==="wifi"}
 // How long a live request waits on a slow network before it takes its offline form
 function netSlowMs(){return Math.max(1,+D.app.offline.slowWait||6)*1000}
-/* the rule (Unity's OfflineRule, as data): each feature's form on each network that is not plain online; a form missing = works */
-var NET_FEATURES=[
-  {id:"wall",name:"The wall, the markers, the cards and their pictures",forms:{}},
-  {id:"tour",name:"The tours and their recorded voices; games, the album, My list",forms:{}},
-  {id:"ask",name:"Ask (the live answers)",forms:{offline:"The offline reading: the answers from the wall's own texts, with Azu's line",slow:"Waits the slow network's seconds, then the offline reading"}},
-  {id:"voice",name:"A live voice (an answer spoken)",forms:{offline:"The phone's voice",slow:"The phone's voice"}},
-  {id:"send",name:"Messages, the opinion and the metrics",forms:{offline:"Wait on the phone, then go when the network is back",slow:"Wait on the phone, then go"}},
-  {id:"links",name:"Learn more links",forms:{offline:"Open when the network is back",slow:"Open, slowly"}},
-  {id:"pack",name:"The visit pack's download (Full)",forms:{offline:"Waits for Wi-Fi",slow:"Waits for Wi-Fi",mobile:"Follows the Wi-Fi rule (1.5 › Packs and downloads)"}}];
-// A feature's form on a network ("" = it works as usual)
-function netForm(id,n){var f=NET_FEATURES.filter(function(x){return x.id===id})[0];return f&&f.forms[n||netNow()]||""}
+/* the rule (Unity's OfflineRule): a feature's form on a network, from its owner's record (services/offline.js); "" = it works as usual */
+function netForm(id,n){var f=offlineForm(id);return f&&f.forms[n||netNow()]||""}
+/* the screens' names in the Editor (the forms' Shows on) */
+var NET_SCREENS={main:"Main AR",explore:"Explore",card:"the card",you:"You",album:"the album",ask:"Ask",settings:"Settings",start:"Start"};
 /* Azu's line before an offline answer: why the answer is the offline one (Ask set to the live agent only; the scripted modes never say it) */
 function askOfflineNote(){if(D.guide.ask!=="ai")return"";var n=netNow();if(n==="offline")return TXT("net_ask_offline");if(n==="slow")return TXT("net_ask_slow");return sampleFn?"":TXT("guide_ai_offline")}
 
@@ -73,8 +66,9 @@ edPart("pol:net",function(){var O="D.app.offline";return fo("pol:net",'Without a
   return note("Everything on the phone works the same without a network. What needs one changes its form, and the visitor is told once. Try it: the preview bar's Network button (this computer's, Mobile data, Slow, Offline).")+
     row("Tell the visitor",pseg(O+".notice",["banner","mark"],["Banner, then a mark","A mark only"]),"When the network drops: a slim banner over the wall (“You're offline”, what still works, OK), folded after the slow network's seconds to a small Offline mark under the search; the mark opens it again. A mark only: just the mark. A card open at the time shows its own offline state (Detail Card › 4.6). When the network is back: “Back online”, and what waited is sent.")+
     row("A slow network waits",pslider(O+".slowWait",3,15,1),"Seconds a live request (an answer, a live voice) waits on a slow network before it takes its offline form, with Azu's line saying why.",true)+
-    NET_FEATURES.map(function(f){var fs=["mobile","slow","offline"].filter(function(k){return f.forms[k]}).map(function(k){return{mobile:"Mobile data",slow:"Slow",offline:"Offline"}[k]+": "+f.forms[k]});
-      return rowRo(f.name,fs.length?fs.join(" · "):"Works the same, on the phone","The rule (OfflineRule, fixed): this feature's form on each network.",true)}).join("")+
+    '<div class="sub2 gth">Each feature without a network <span class="sub">· one row per form, registered by its owner (services/offline.js)</span></div>'+
+    OFFLINE_FORMS.map(function(f){var fs=["mobile","slow","offline"].filter(function(k){return f.forms[k]}).map(function(k){return{mobile:"Mobile data",slow:"Slow",offline:"Offline"}[k]+": "+f.forms[k]});
+      return rowRo(f.name,(fs.length?fs.join(" · "):"Works the same, on the phone")+" · shows on "+(f.screens||[]).map(function(s){return NET_SCREENS[s]||s}).join(", "),"Read only: its owner's record ("+f.owner+"), the rule OfflineRule reads. A new feature that needs the network registers its form there. The console's net_forms walks each screen offline.",true)}).join("")+
     edRefRow("Ask's offline reading: its answers and Azu's line",null,"7.5","gt3")+
     edRefRow("The card's offline look: Banner or Mascot",null,"4.6","s5states")+
     edRefRow("What waits to be sent: messages, the opinion, metrics",null,"1.7","ap:feedback")+

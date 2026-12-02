@@ -38,7 +38,12 @@ const { chromium, labUrl } = require('./pw');
   if (MUT.includes('needs')) { await R('TAP_PARTS.line.opts.filter(function(o){return o.key==="none"})[0].needs=[];""'); console.log('MUTATION: Line None loses its needs check (On strings needs a line)') }
 
   // ---------- [compose] every combination, both Styles ----------
-  const P_ = await J('({body:TAP_PARTS.body.opts.map(function(o){return o.key}),place:TAP_PARTS.place.opts.map(function(o){return o.key}),line:TAP_PARTS.line.opts.map(function(o){return o.key}),sub:TAP_PARTS.sub.opts.map(function(o){return o.key}),layers:TAP_PARTS.layers.opts.map(function(o){return o.key})})');
+  // round L2c: the merged recipes and the first run's default per Style, read on a fresh page before any reset (a hub place's tap)
+  const fresh = await J('(function(){var out={};["premium","playful"].forEach(function(st){P.profile.style=st;emit("profileChanged","style");setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);appTapDemo(0);out[st]={recipe:tapRecipeOf(D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0]),body:ui.tap.plan.body};tapClose()});P.profile.style="premium";emit("profileChanged","style");return{fresh:out,keys:TAP_RECIPES.map(function(r){return r.key})}})()');
+  ok('[recipes] a fresh first run: Premium opens Plaque, Playful the Balloon bunch; the recipes include W\'s merged Minimal, Sheet with tiles, Card only (12)',
+    fresh.fresh.premium.recipe === 'plaque' && fresh.fresh.premium.body === 'plaque' && fresh.fresh.playful.recipe === 'balloon' && fresh.fresh.playful.body === 'balloon' && fresh.keys.length === 12 && ['minimal', 'sheet', 'cardonly'].every(k => fresh.keys.includes(k)) && !fresh.keys.includes('radial'), fresh);
+  // Card only opens the card (no float to measure): the sweep takes every other body
+  const P_ = await J('({body:TAP_PARTS.body.opts.map(function(o){return o.key}).filter(function(k){return k!=="cardonly"}),place:TAP_PARTS.place.opts.map(function(o){return o.key}),line:TAP_PARTS.line.opts.map(function(o){return o.key}),sub:TAP_PARTS.sub.opts.map(function(o){return o.key}),layers:TAP_PARTS.layers.opts.map(function(o){return o.key})})');
   for (const st of ['premium', 'playful']) {
     await R(base + look(st, 'light') + reset + 'appTapDemo(0);""'); await W(400);
     const tot = { n: 0, bad: [], docked: 0, opened: 0, warns: {} };
@@ -48,7 +53,7 @@ const { chromium, labUrl } = require('./pw');
       tot.n += r.n; tot.docked += r.docked; tot.opened += r.opened; tot.bad.push(...r.bad); Object.keys(r.warns).forEach(k => tot.warns[k] = (tot.warns[k] || 0) + r.warns[k]);
     }
     console.log('COMPOSE ' + st + ': ' + tot.n + ' combinations, ' + tot.docked + ' paints docked, ' + tot.opened + ' with Media\'s kinds open; warnings hit: ' + Object.keys(tot.warns).map(k => tot.warns[k] + ' x ' + k).join(' | '));
-    ok(`[compose] ${st}: every Body x Buttons place x Line x Sub-buttons x Layers (${tot.n}) closed and open: no exception, inside the band, buttons >= 44 pt, no words on words, 4.5:1`, tot.n === 8 * 4 * 7 * 4 * 3 && tot.bad.length === 0, tot.bad.slice(0, 12));
+    ok(`[compose] ${st}: every Body x Buttons place x Line x Sub-buttons x Layers (${tot.n}) closed and open: no exception, inside the band, buttons >= 44 pt, no words on words, 4.5:1`, tot.n === 9 * 4 * 7 * 4 * 3 && tot.bad.length === 0, tot.bad.slice(0, 12));
     tsec('compose ' + st);
   }
   await R(base + look('premium', 'light') + reset + '""');
@@ -87,7 +92,7 @@ const { chromium, labUrl } = require('./pw');
   // ---------- [recipes] round trip; one real pick ----------
   await R(base + look('premium', 'light') + reset + '""');
   const rt = await J('TAP_RECIPES.map(function(r){var x=tapComposeResolve(r.key,{},{width:820});return[r.key,TAP_PART_ORDER.every(function(k){return x.plan[k]===r.parts[k]})&&!x.warns.length]})');
-  ok('[recipes] each of the 9 recipes resolves to its own parts on a tablet, no warning', rt.length === 9 && rt.every(r => r[1]), rt);
+  ok('[recipes] each of the 12 recipes resolves to its own parts on a tablet, no warning', rt.length === 12 && rt.every(r => r[1]), rt);
   await R(base + look('premium', 'light') + reset + 'ui.tab="app";ui.level=9;ui.q="";ui.op={"n:1.3":true,"tap:looks":true};renderEditor();appTapDemo(0);""'); await W(600);
   const v0 = await undoN();
   await p.locator('#ed [data-sel="@D.app.onTap.recipe"]').first().selectOption('signpost'); await W(500);

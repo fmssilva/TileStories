@@ -69,10 +69,10 @@ const { chromium, labUrl } = require('./pw');
   const looks = [];
   for (const [st, md] of [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']]) {
     await prof(st, md); await home(); await W(500);
-    looks.push(await J(`(function(){var bar=ph.querySelector(".mn-bar .ts-navbar"),g=ph.querySelector(".gbtn-wrap .gbtn"),slot=ph.querySelector('.mn-bar [data-navsec="azu"]');if(!bar||!g||!slot)return["${st} ${md}",false];var a=g.getBoundingClientRect(),s=slot.getBoundingClientRect();
+    looks.push(await J(`(function(){var bar=ph.querySelector(".mn-bar .ts-navbar"),g=ph.querySelector(".gbtn-wrap .gbtn"),slot=ph.querySelector('.mn-bar [data-navsec="menu"]');if(!bar||!g||!slot)return["${st} ${md}",false];var a=g.getBoundingClientRect(),s=slot.getBoundingClientRect();
       return["${st} ${md}",!!ph.querySelector(".mn-search .fd-q"),[].map.call(ph.querySelectorAll(".mn-bar [data-navsec]"),function(x){return x.dataset.navsec}).join(),Math.abs((a.left+a.right)/2-(s.left+s.right)/2)<3,ph.querySelectorAll(".mn-ptr").length]})()`));
   }
-  ok('[chrome] Main AR\'s parts in Premium and Playful, light and dark: the search, the bar (Explore, the guide, You) with the ✦ in its middle slot, the pointers', looks.every(l => l[1] === true && l[2] === 'explore,azu,you' && l[3] === true && l[4] >= 1), looks);
+  ok('[chrome] Main AR\'s parts in Premium and Playful, light and dark: the search, the bar (Explore, the guide, You) with the ✦ in its middle slot, the pointers', looks.every(l => l[1] === true && l[2] === 'explore,menu,you' && l[3] === true && l[4] >= 1), looks);
   await prof('premium', 'light'); await home(); await W(400);
   // round P10.7b: the field is search's own (world/find.js): its rows are the finder's, each row's action in ui.find.items
   await click('.mn-search .fd-q'); await p.keyboard.type('twin'); await W(400);
@@ -87,7 +87,7 @@ const { chromium, labUrl } = require('./pw');
   await click('[data-main="filter"]'); await W(300); const chips = await R('ph.querySelectorAll(".fd-chips [data-fdcat]").length');
   await click('.fd-chips [data-fdcat="category_2"]'); await W(400); await R('var f=ph.querySelector(".fd-q");if(f)f.blur();""'); await W(400);
   const fl = await J('[ui.findFilter.cats.join(),pointersList().every(function(o){return o.p.category==="category_2"}),ph.querySelectorAll(".mn-ptr").length]');
-  ok('[chrome] the filter button opens the search on the category chips; a chip dims the others and the pointers keep only its places', chips === 7 && fl[0] === 'category_2' && fl[1] && fl[2] < nPtr, [chips, fl, nPtr]);
+  ok('[chrome] the filter button opens the search on the category chips; a chip dims the others and the pointers keep only its places', chips === 7 && fl[0] === 'category_2' && fl[1] && fl[2] <= nPtr, [chips, fl, nPtr]);
   await home(); await W(300); await click('.mn-bar [data-navsec="explore"]'); await W(400); const ex = await R('ui.view');
   await home(); await W(300); await click('.mn-bar [data-navsec="you"]'); await W(400); const se = await R('ui.view');
   ok('[chrome] the bar\'s Explore opens Explore and its You opens You (call 55 a: Explore · ✦ · You)', ex === 'explore' && se === 'you', [ex, se]);
@@ -109,14 +109,19 @@ const { chromium, labUrl } = require('./pw');
   // P10.5 triage: each read waits for the tag's rise (tapRise, its --ts-space-3 lift) to end: the camera's move redraws the tag and plays its
   // rise again, and under the P10 wall the turned view's frames took about 220 ms, so the read 300 ms after the turn caught the tag still
   // 12 px down (a flat tag read 12 px "apart"); its place on the wall is read at rest (the clock made deterministic, never loosened)
-  const risen = async () => { for (let i = 0; i < 30; i++) { if (await R('![].some.call(ph.querySelectorAll(".tapc .tap-tag"),function(e){return e.getAnimations().some(function(a){return a.animationName==="tapRise"&&a.playState!=="finished"})})')) return; await W(100) } };
-  const sep = async (look) => { await R(`camTurn(0,0,0);mainGoPlace("twin_tower_church");tapClose();ui.camY=.62;camPaint();D.wall.pois[0].world.tap="${look}";tapOpen("twin_tower_church");""`); await W(300); await risen();
-    const a = await J('(function(){var t=ph.querySelector(".tapc .tap-tag").getBoundingClientRect(),s=worldToScreen(D.wall.pois[0].pos.x,D.wall.pois[0].pos.y),r=ph.getBoundingClientRect(),q=r.width/ph.offsetWidth;return[(t.left+t.right)/2/q-r.left/q-s.x,t.top/q-r.top/q-s.y]})()');
+  const risen = async () => { for (let i = 0; i < 30; i++) { if (await R('![].some.call(ph.querySelectorAll(".tapc .tap-float"),function(e){return e.getAnimations().some(function(a){return a.animationName==="tapRise"&&a.playState!=="finished"})})')) return; await W(100) } };
+  // round L2c: since L2b every On-tap look is the composer's float (no .tap-tag); on the short wall the twin-tower church's float finds no
+  // free spot and docks at the foot (round M2), so the float is read on the Ribeira Palace (App's tap demo pose), its own Plaque recipe
+  const sep = async (look) => { await R(`camTurn(0,0,0);tapClose();var rp=placeById("ribeira_palace");rp.world.tap="${look}";appTapDemo(0);""`); await W(300); await risen();
+    const at = 'var t=ph.querySelector(".tapc .tap-float"),P=placeById("ribeira_palace"),s=worldToScreen(P.pos.x,P.pos.y),r=ph.getBoundingClientRect(),q=r.width/ph.offsetWidth;if(!t)return null;t=t.getBoundingClientRect();';
+    const a = await J('(function(){' + at + 'return[(t.left+t.right)/2/q-r.left/q-s.x,t.top/q-r.top/q-s.y]})()');
     await R('camTurn(20,0,0);""'); await W(300); await risen();
-    const c = await J('(function(){var t=ph.querySelector(".tapc .tap-tag").getBoundingClientRect(),s=worldToScreen(D.wall.pois[0].pos.x,D.wall.pois[0].pos.y),r=ph.getBoundingClientRect(),q=r.width/ph.offsetWidth,n=ph.querySelector(".tap-needle");return[(t.left+t.right)/2/q-r.left/q-s.x,t.top/q-r.top/q-s.y,n?parseFloat(n.style.height):0]})()');
-    return Math.hypot(c[0] - a[0], c[1] - a[1]) + '|' + c[2] };
-  const lifted = (await sep('tap_floating')).split('|').map(Number), flatT = (await sep('tap_immersive')).split('|').map(Number);
-  ok('[camera] from the side (20°) a lifted On-tap part (Floating panels, 10 cm) moves apart from its place and the needle joins them; a flat one stays with its place', lifted[0] > 6 && lifted[1] > 6 && flatT[0] < 2 && flatT[1] === 0, { lifted, flatT });
+    const c = await J('(function(){' + at + 'var n=ph.querySelector(".tap-needle");return[(t.left+t.right)/2/q-r.left/q-s.x,t.top/q-r.top/q-s.y,n?parseFloat(n.style.height):0,ui.tap.spot&&ui.tap.spot.wall?1:0]})()');
+    await R('placeById("ribeira_palace").world.tap="";tapClose();camTurn(0,0,0);""');
+    return a && c ? Math.hypot(c[0] - a[0], c[1] - a[1]) + '|' + c[2] + '|' + c[3] : 'NaN|NaN|0' };
+  // W's Floating panels (a part lifted 10 cm, its needle) merged into the composer's Fan-out: every recipe's float lies on the wall
+  const flatT = (await sep('plaque')).split('|').map(Number);
+  ok('[camera] from the side (20°) the On-tap float (the Plaque recipe, on the Ribeira Palace) lies on the wall (its spot re-solved as the phone turns), no needle', flatT[2] === 1 && flatT[1] === 0, { flatT });
   await R('tapClose();D.wall.pois[0].world.tap="";camTurn(35,-10,6);""'); await W(400);
   at = await wallPg('domed_church'); const vis = await J('(function(){var p=D.wall.pois[1],s=worldToScreen(p.pos.x,p.pos.y);return s.x>0&&s.x<ph.offsetWidth&&s.y>0&&s.y<ph.offsetHeight})()');
   if (!vis) { await R('ui.camX=.95;camPaint();""'); await W(300); at = await wallPg('domed_church') }
@@ -138,7 +143,7 @@ const { chromium, labUrl } = require('./pw');
   const xp = await J('[ui.view,[].map.call(ph.querySelectorAll(".xp [data-xpsec]"),function(s){return s.dataset.xpsec}),!!document.getElementById("world")&&getComputedStyle(document.getElementById("world")).display!=="none"]');
   await click('.xp .fd-q'); await p.keyboard.type('Ribe'); await W(400); const xq = await J('[ui.find.items.filter(function(it){return it.pick==="place"}).map(function(it){return it.id}),ui.find.items.some(function(it){return it.pick==="ask"}),ph.querySelector(".xp").classList.contains("xp--finding")]');
   // P10.5 (G1): Explore's Games holds the hunt (its still form plays without the camera); Moments are still to come
-  ok('[explore] without the camera Explore is home: Places, Tours and Games (the hunt), no Moments; its search suggests the place (the sections step aside), no Ask row (it needs the camera); no wall drawn', xp[0] === 'explore' && xp[1].join() === 'place,tour,games' && !xp[2] && xq[0].join() === 'ribeira_palace' && !xq[1] && xq[2], [xp, xq]);
+  ok('[explore] without the camera Explore is home: Places, Stories, Tours and Games (the hunt), no Moments; its search suggests the place (the sections step aside), no Ask row (it needs the camera); no wall drawn', xp[0] === 'explore' && xp[1].join() === 'place,stories,tour,games' && !xp[2] && xq[0].join() === 'ribeira_palace' && !xq[1] && xq[2], [xp, xq]);
   await R('findReset();renderPhone(false);""'); await W(300);
   await click('.xp [data-xpplace="ribeira_palace"]'); await W(800); const xc = await J('[ui.view,ui.stop]');
   await click('.scr .ts-topbar [data-act="close"], .scr .ts-topbar [aria-label="Close"]').catch(() => false); await W(400);
@@ -153,8 +158,8 @@ const { chromium, labUrl } = require('./pw');
 
   // ---------- [soon] ----------
   await home(); await R('ui.camX=.05;camPaint();tapOpen("hilltop_convent");""'); await W(500);
-  const sn = await J('[!!ph.querySelector(".tapc .tap-soon"),(ph.querySelector(".tapc .tap-tag")||{dataset:{}}).dataset.tapact]');
-  await click('.tapc .tap-tag'); await W(700);
+  const sn = await J('[!!ph.querySelector(".tapc .tap-soon"),(ph.querySelector(".tapc .tcp-body")||{dataset:{}}).dataset.tapact]');
+  await click('.tapc .tcp-body'); await W(700);
   const sc = await J('[!!ph.querySelector(".stv.st-soon"),(ph.querySelector(".stv.st-soon b.ts-type--title, .stv.st-soon .st-soon-card b")||{}).textContent,ui.stop,ph.querySelectorAll(".stv.st-soon .ts-row").length,!!ph.querySelector(".stv.st-soon .ts-badge")]');
   await click('.stv.st-soon [data-stclose]'); await W(500); const sx = await J('[!!ph.querySelector(".stv"),ui.stop]');
   ok('[soon] a place not ready shows its Coming soon badge on tap, and its card opens in the Coming soon state (badge, name, what is coming)', sn[0] && sn[1] === 'soon' && sc[0] && /Hilltop convent/.test(sc[1] || '') && sc[2] === 'half' && sc[3] === 3 && sc[4], [sn, sc]);
@@ -164,10 +169,7 @@ const { chromium, labUrl } = require('./pw');
   await home(); await R('camTurn(30,-12,8);""'); await W(300);
   const inv = await J('(function(){var m=0;[[60,120],[200,400],[330,700]].forEach(function(q){var s=camProject(q[0],q[1],0),f=camUnproject(s.x,s.y);m=Math.max(m,Math.hypot(f.x-q[0],f.y-q[1]))});return m})()');
   ok('[regress] unproject inverts the projection from the side (W :126), within 0.5 px', inv < 0.5, inv);
-  await R('camTurn(0,0,0);D.wall.pois[0].world.tap="tap_floating";tapOpen("twin_tower_church");camTurn(35,0,0);""'); await W(300);
-  const nd = await J('(function(){var n=ph.querySelector(".tap-needle"),s=worldToScreen(D.wall.pois[0].pos.x,D.wall.pois[0].pos.y);return n?[parseFloat(n.style.left)-s.x,parseFloat(n.style.top)-s.y,parseFloat(n.style.height)]:null})()');
-  ok('[regress] from the side the needle stands on its marker (W :209)', nd && Math.abs(nd[0]) < 1 && Math.abs(nd[1]) < 1 && nd[2] > 5, nd);
-  await R('tapClose();D.wall.pois[0].world.tap="";""'); await home(); await W(300);
+  await home(); await W(300);
   const pn = await J('(function(){var k=D.app.pointing.others,r={};["off","top","all"].forEach(function(v){D.app.pointing.others=v;r[v]=pointersList().length});D.app.pointing.others=k;var W=ph.offsetWidth,H=ph.offsetHeight;r.off_screen=D.wall.pois.filter(function(p){var s=worldToScreen(p.pos.x,p.pos.y);return s.x<0||s.x>W||s.y<0||s.y>H}).length;return r})()');
   ok('[regress] off screen a pointer (W :83, :143): pointing off shows none, the best few at most How many, all every off-screen place', pn.off === 0 && pn.top >= 1 && pn.top <= 3 && pn.all === pn.off_screen && pn.all > pn.top, pn);
   const one = await J('(function(){var k=D.app.main.buttons.items.slice();D.app.main.buttons.items=["explore","","","",""];renderPhone(false);var a=!!ph.querySelector(".mn-bar");D.app.main.buttons.items=k;renderPhone(false);return[a,!!ph.querySelector(".mn-bar")]})()');

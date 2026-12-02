@@ -39,3 +39,5 @@ function ask(q){if(firstAnswer("ask.answer",q)!==undefined||!q||!q.trim())return
 ph.addEventListener("submit",function(e){if(!e.target.classList.contains("gform"))return;e.preventDefault();var i=ph.querySelector("#gq");if(i)ask(i.value)},true);
 /* the voice registry (services/voice-coverage.js): the answers are made as the visitor asks: live by nature, never recorded */
 on("voice.lines",function(R){R.add("guide/ask","Answers to the visitor's questions (Ask, the live agent, asking during a game)",wordFor(T("(the answers)","(as respostas)"),R.lang),"live")});
+/* without a network (services/offline.js, round L2c): Ask's live answer gives way to the offline reading */
+offlineFormDef("ask",{name:"Ask (the live answers)",owner:"guide/ask.js",screens:["ask","card"],forms:{offline:"The offline reading: the answers from the wall's own texts, with Azu's line",slow:"Waits the slow network's seconds, then the offline reading"}});

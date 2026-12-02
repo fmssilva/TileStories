@@ -13,7 +13,9 @@ function favOn(id){return P.favourites.indexOf(id)>=0}
 /* a place in or out of My list (every ♥: favHeart, On tap's Save, world/on-tap.js), the visitor's own (P), never an Undo step */
 function favToggle(id){var i=P.favourites.indexOf(id);if(i>=0)P.favourites.splice(i,1);else P.favourites.push(id);feedback(i>=0?"tap":"done");emit("favourites.changed",id,i<0)}
 /* Save as an action (the one registry, screen/router.js): the place in or out of My list; On tap stays open, its heart filled */
-actionDef("save",{name:"Save to My list",icon:"heart",word:"tap_save",stays:true,run:function(id,why,place){favToggle(place);return true}});
+actionDef("save",{name:"Save to My list",icon:"heart",word:"tap_save",scopes:["place"],stays:true,run:function(id,why,place){favToggle(place);return true}});
+/* You as an action (App › 1.3.4's action bar, an item list over the registry) */
+actionDef("you",{name:"Open You",icon:"user",word:"main_bar_you",scopes:["app"],run:function(){goScreen("you");renderPhone(false);return true}});
 /* the ♥ of My list on a place (round P10.7b: one heart, the same everywhere: search's rows, Explore's places, My list's rows; On tap's Save
    is its button in On tap's row): pressed when the place is in the list, labelled "Add the Ribeira Palace to my list". cell: its id as the
    second cell of a search row (the grid combobox: the field's aria-activedescendant names it) */
@@ -57,3 +59,5 @@ ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest
   if(k==="close"){back();return}if(k==="settings"){openOverlay("settings");renderPhone(true);return}if(k==="album"){goScreen("album");renderPhone(false)}},true);
 /* the self-test's signature: You as drawn for the bar's options */
 on("modelSig.before",function(cx){if(!sigWant(/^@D\.app\.(you|album)/))return;var un=viewAs("you");try{cx.you=youHtml()}finally{un()}});on("modelSig.sig",function(s,cx){return s+(cx.you||"")});
+/* without a network (services/offline.js, round L2c): My list and the album are the visitor's own, on the phone */
+offlineFormDef("you",{name:"My list, the album, Settings",owner:"screen/you.js",screens:["you","album","settings"],forms:{}});

@@ -93,3 +93,5 @@ rowDemos(function(key){if(key==="D.app.feedback.content"||/^D\.wall\.pois\.\d+\.
   if(/^tx:fb_(pick|form|send|cancel|thanks|field)/.test(key))return{wall:true,wait:400,act:function(){fbDemoCard();fbFormOpen("correction",(D.poi.card||[])[1]||null)},ring:".fb-form"}});
 /* the demo: the Ribeira Palace's card at Full, its foot in view */
 function fbDemoCard(){fbDemoPhone();if(typeof pointOpen==="function"){pointOpen("painting");goScreen("main",{stop:"full"});renderPhone(false)}var f=ph.querySelector(".fb-foot");if(f)f.scrollIntoView({block:"nearest"})}
+/* without a network (services/offline.js, round L2c): a Learn more link waits */
+offlineFormDef("links",{name:"Learn more links",owner:"feedback/feedback-content.js",screens:["card"],forms:{offline:"Open when the network is back",slow:"Open, slowly"}});

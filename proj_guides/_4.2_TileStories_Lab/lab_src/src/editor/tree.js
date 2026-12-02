@@ -86,6 +86,7 @@ var ED_PLAN={
   "1.2.4":[{fo:"ap:comp"}],
   "1.2.5":[{fo:"ap:motion"},{part:"ap:uicues"}],
   "1.2.6":[{fo:"ap:free"}],
+  "1.3.1":[{part:"ap:acts"}],
   "1.3.2":[{part:"ap:start"},{fo:"n:onb",t:"Onboarding",s:"the first run: Choose's questions, who's exploring and where it is asked, the first pages",parts:[{part:"ap:onb"},{part:"s8onb"},{part:"gd:g:pages"}]}],
   "1.3.3":[{fo:"n:setyou",t:"Settings and You",s:"what Settings shows (each switched in its element), its areas and words, and You",parts:[{fo:"ap:set"},{part:"s8set"},{part:"s5settings"},{part:"set:downloads"},{part:"set:ambience"},{part:"ap:you"},{part:"set:help"}]}],
   "1.3.4":[{part:"ap:main"}],

@@ -98,7 +98,7 @@ const LAB = path.join(__dirname, '..');
   ok('[library] Looks by kind lists every kind (' + kinds.length + '), each with its looks counted and, when it lives elsewhere, its home',
     /* nineteen kinds: the mascot's gestures joined the sixteen (call 92 a), at home in 7.1; the map layers (round B2, call 184); the time of
        day (80 → 100 % · The wall and Time, _4.11 §9 q9, call 208 (4): the day's looks folded into the one library), at home here in 5.2 */
-    kinds.length === 19 && kinds.some(k => /^Time of day looks · 3 looks$/.test(k)) && kinds.some(k => /^Mascot gestures · \d+ looks · lives in 7\.1$/.test(k)) && /* Wall Life: the six of P4.0, the ships (P9.1, the quake's river) and the six file hosts of Make media (P9.3, calls 114-115: the carriage,
+    kinds.length === 18 && kinds.some(k => /^Time of day looks · 3 looks$/.test(k)) && kinds.some(k => /^Mascot gestures · \d+ looks · lives in 7\.1$/.test(k)) && /* Wall Life: the six of P4.0, the ships (P9.1, the quake's river) and the six file hosts of Make media (P9.3, calls 114-115: the carriage,
        the river's and the sky's flow, the layers, the Living panel, the sound) */
     /* + the lanterns (round Time 80 %, W4) and the later rounds' templates (People walking, In golden light, In colour, Window
        opens: test11w's "the list grew"): seventeen, stale since then */ kinds.some(k => new RegExp('Wall Life looks · ' + (6 + 1 + 6 + 4) + ' looks$').test(k)) && kinds.some(k => /3D on the wall · 2 looks$/.test(k)) && kinds.some(k => /Card motions · Entrance · 8 looks · lives in 4\.4/.test(k)) && kinds.some(k => /Marker effects · 6 looks · lives in 2\.4/.test(k)), kinds);

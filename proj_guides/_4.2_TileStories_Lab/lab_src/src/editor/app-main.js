@@ -4,7 +4,6 @@
    edit; each row's demo is the main screen on the Lisbon 1755 wall with its part ringed (Explore's: Explore). The finding parts' own
    options and words are Marker Config › Select, Filter & Search's; the coach mark is the guidance's (Guide › The mascot speaks up).
    Unity: the Main screen's settings (UI/Screen/Main, new), NavBarView's items, the Explore screen's sections. */
-var AM_BAR_OPTS=[["","None"],["explore","Explore"],["azu","The guide (✦)"],["you","You"],["tours","Tours"],["map","Map"],["album","The album"],["settings","Settings"]];
 edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR screen <span class="sub">· what the visitor sees over the wall: where am I, help, the bar</span>',null,function(){
   return note("The finding parts (the search box, the filters, the mini-map) are Marker Config › 2.6 Select, Filter & Search's: each with its switch, its place and its words. The coach mark is the guide's (Guide › The mascot speaks up).")+
     edRefRow("Its categories: the chips, the results' lines, the pointers' dot",null,"2.1","cat:table")+
@@ -12,9 +11,10 @@ edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR scre
     row("Hint when the wall is out of view",pseg(M+".hints.tracking",["true","false"],["On","Off"]),"While the phone points away from the wall: “Point your phone at the tiles”.")+
     row("A phone without AR",pseg(M+".noAR",["flat","explore"],["The flat wall","Explore"]),"A phone that cannot run AR (or a visitor who prefers not to): The flat wall (the default) shows the wall's flat tiled copy, panned and zoomed by a finger, with every marker, card, tour and story, as offline (all of it is on the phone); a small mark says so. Explore: the list, as with no camera. Try it: the preview bar's No AR. Unity: ARSession.state Unsupported opens the flat wall (the M1 Panorama Dev Wall's view).")+
     row("Zoom buttons",pseg(M+".zoom.buttons",["true","false"],["On","Off"]),"+ and − at the screen's edge, beside two fingers' zoom (Unity: the wall's zoom settings, Show On-Screen Buttons).")+appSetRow("wall")+
-    fo("ap:bar",'Action bar <span class="sub">· '+esc(mainBarItems().map(function(k){return TXT(MAIN_BAR[k].word)}).join(" · "))+'</span>',null,function(){
-      return note("The bar at the bottom of the main screen: 2 to 5 of the app's destinations, left to right. The guide's ✦ stands in its slot, raised. Fewer than 2: the bar does not show.")+
-        [0,1,2,3,4].map(function(i){return row("Button "+(i+1),psel(M+".buttons.items."+i,AM_BAR_OPTS),"What this place of the bar opens. The default is W's Explore · ✦ · You: Settings and Saved live inside You.")}).join("")+
+    fo("ap:bar",'Action bar <span class="sub">· '+esc(mainBarItems().map(function(it){return TXT(it.word||ACTION[it.action].word)}).join(" · "))+'</span>',null,function(){
+      return note("The bar at the bottom of the main screen: 2 to "+MAIN_BAR_MAX+" of the app's actions, left to right. The guide's ✦ stands in its slot, raised. Fewer than 2 on: the bar does not show.")+
+        itemList(M+".buttons.items","app",MAIN_BAR_MAX,{id:"il:bar",title:"Buttons",item:"button",sub:"left to right, each an action of the app",
+          help:"What this button opens: one of the app's actions (App › 1.3.1; a new one a feature registers shows here at once). The default is Explore · ✦ · You: Settings and My list live inside You."})+
         '<div class="sub2 gth">Its look <span class="sub">· one cell per style and mode, as the scope bar is set; an empty cell shows the style\'s own</span></div>'+
         row("Fill",pseg(M+".bar.fill",["glass","solid"],["Glass","Solid"]),"Glass: the camera blurred behind a light tint (Premium's). Solid: the panel's colour, no blur (Playful's; cheaper on older phones).")+
         row("Labels",pseg(M+".bar.labels",["both","icon"],["Icon and words","Icon only"]),"Icon and words (the default, both styles): the words under each icon. Icon only: a quieter bar; each button keeps its name for a screen reader.")+
@@ -28,13 +28,8 @@ edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR scre
     pipe("apMain.parts","")},2)});
 edPart("ap:explore",function(){var E="D.app.explore";return fo("ap:explore",'Explore menu <span class="sub">· the places, the stories, the tours and the search</span>',null,function(){
   return edRefRow("Its categories: each place's line",null,"2.1","cat:table")+note("Explore lists what there is to see, and without the camera it is the app's home. Games and Moments join it when they open something (Experiences); a wall-only feature is hidden without the camera.")+
-    row("Places",pseg(E+".places",["true","false"],["On","Off"]),"The places with a card, in the wall's order: a tap opens the card.")+
-    row("Tours",pseg(E+".tours",["true","false"],["On","Off"]),"Each place's guided tour: a tap opens its card with the tour.")+
+    itemList(E+".sections","explore",0,{id:"il:xp",registry:"section",title:"Sections",item:"section",sub:"Explore's sections, in order: one order per audience (the scope bar), the switches shared"})+
     row("Search",pseg(E+".search",["true","false"],["On","Off"]),"One field: it filters the places and tours; with the camera, a question no place answers goes to Ask about the view.")+
-    /* round 80 % Stories (_4.9 P6, §5.6): the shelf, finite and honest (world/story-shelf.js) */
-    row("Stories",pseg(E+".stories",["true","false"],["On","Off"]),"The shelf: every story of the wall once, grouped by its sections, each with its kind, its length at this visit and Heard ✓, under “n of m heard”; and the card's Stories section (every story of the place, under its picture). A tap tells it on the wall with the camera, else like a film. A finite list: nothing plays the next story by itself, no streaks. Off: neither shows. Unity: StoryShelfView (PROPOSED).")+
-    row("Games before the tours",pseg(E+".gamesFirst",["fun","all","never"],["For Fun","For everyone","Never"]),"The order of Explore's sections after the places: the games and moments before the tours for Fun (the default: play first), for every audience, or never (the tours first). An order, not a cell: the audience is the visitor's.")+
-    row("Where it sits",pseg(E+".storiesAt",["places","last"],["After the places","Last"]),"Its place among Explore's sections: right after the places (the default), or last, after the tours, the games and the moments.",true)+
     rowRo("The shelf now",typeof stShelfLine==="function"?stShelfLine():"","Passive: what the shelf lists (the stories across places of 6.4, every card's Story block, the album's set stories) and how many this visit has heard.")},2)});
 /* each row's demo: the main screen on the Lisbon 1755 wall, the part ringed (the wall turned away for the mini-map and the hint) */
 function amDemoWall(){if(LAB.wall!=="lisbon")setWall("lisbon")}

@@ -37,7 +37,7 @@
    "passive": "a read-only declaration or line",
    "action": "a button",
    "words": "an Aa word bar",
-   "itemList": "an ordered list of registry keys: pick from the registry, Icon, Words (Aa), On/Off, ↑↓, Remove, + Add; ⚠ an unknown key or over the cap (warns, never locks). Its row names `registry`, `scope` (app · place · guide · keepsake · card) and `max` (declared in code, shown read only). Unity draws it with ItemListField"
+   "itemList": "an ordered list of registry keys: pick from the registry, Icon, Words (Aa), On/Off, ↑↓, Remove, + Add; ⚠ an unknown key or over the cap (warns, never locks). Its row names `registry`, `scope` (an action list: app · place · guide · keepsake · card; a section list: its host screen, onboarding · settings · explore) and `max` (declared in code, shown read only). Unity draws it with ItemListField"
   },
   "owner": {
    "editor": "The Editor (POI Editor)",
@@ -860,7 +860,7 @@
       "D.app.defaultAudience",
       "D.app.defaultLength"
      ],
-     "unity": "AudienceSettings, TimeSettings (ScopeDimensions' owners); config.json app settings",
+     "unity": "AudienceSettings, TimeSettings (ScopeDimensions' owners), each option's Traits record; config.json app settings",
      "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
      "never": [
       "a look pick or any design value (→ that domain's default picks: design varies only by Style and Mode)",
@@ -969,12 +969,10 @@
          "id": "app.profiles.the-audiences.audience-traits",
          "name": "Audience traits",
          "kind": "row",
-         "status": "later",
-         "data": "D.app.audiences",
+         "status": "decided",
+         "data": "D.app.audiences.*.traits",
          "part": "s8look",
-         "help": "Declared traits (playful, opt-in…) that behaviour reads instead of the audience's name.",
-         "note": "Designed in L2.",
-         "block": "M2"
+         "help": "Each audience's traits, content only: Play first, Time in plain words, Distances (metres · steps), Rewards (a score · stamps). Behaviour reads a trait (audTrait), never the audience's name, so a third audience needs no code."
         }
        ]
       },
@@ -1022,6 +1020,14 @@
          "data": "D.app.depth",
          "part": "ap:time",
          "help": "+1 level and +2 importances by default: prepared places show as quieter markers with no name; each further tap on the card's More opens as many importances more."
+        },
+        {
+         "id": "app.profiles.depth.traits",
+         "name": "Traits",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.times.*.traits",
+         "help": "Each Depth level's traits, content only: Asides (a story's callback and its end's question: Quick tells none) and A wall scene plays on (the whole wall · its place's region: Quick's). Behaviour reads a trait (depthTrait), never the level's name."
         }
        ]
       }
@@ -1700,7 +1706,7 @@
        "help": "",
        "block": "M2.0",
        "shown": "planned",
-       "unity": "UiMotion.Enter/Exit(el, preset); MotionService",
+       "unity": "UiMotion.Enter/Exit(el, preset); MotionService; UiCueService + IHaptics over app/design.json cues (UiCueSettings)",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
         "node": "1.2.5"
@@ -1745,11 +1751,20 @@
          "block": "M2.0"
         },
         {
+         "id": "app.design-system.motion.the-cues-channels",
+         "name": "Cues › Haptics · Strength · Sounds · Volume",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.cues",
+         "block": "M2.0",
+         "help": "The cues' channels (app/design.json cues: haptics, haptics_strength, sound, volume): Haptics On (the visitor's Vibration can turn them off), its strength, Sounds Off by default (the visitor's Sounds mutes the cues, the scenes and the sound of the place, never the guide), the volume under each cue's own."
+        },
+        {
          "id": "app.design-system.motion.cues",
          "name": "Cues",
          "kind": "list",
          "status": "decided",
-         "data": "D.card.fb.events",
+         "data": "D.app.cues.cues",
          "part": "ap:uicues",
          "help": "Tap · Open · Found · Reward · Soft oops · Page turn: each On, its volume, its haptic pattern and its sound (a short file); quiet by default, the phone's silent switch and the visitor's Sounds and Vibration keep them quiet, Reduce Motion keeps them. The other cues stay 1.4's.",
          "block": "M2.0",
@@ -1871,7 +1886,7 @@
        "sub": "every action the app's lists can offer, and where each is used",
        "help": "One registry: a domain registers its actions; every item list picks from it by scope.",
        "block": "M2.0",
-       "shown": "planned",
+       "shown": "built",
        "unity": "Services.Ui/Router/ActionRegistry",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
@@ -1881,7 +1896,10 @@
         {
          "id": "ap:acts",
          "name": "Actions",
-         "status": "decided"
+         "status": "decided",
+         "lab": [
+          "ap:acts"
+         ]
         }
        ],
        "rows": [
@@ -2006,7 +2024,7 @@
            "status": "decided",
            "data": "D.app.onboarding",
            "part": "ap:onb",
-           "help": "Asked on the first pages or not."
+           "help": "Inside Questions › Pick a look: its On (asked on the first pages or not)."
           },
           {
            "id": "app.screens.onboarding.how-long-where-to-ask",
@@ -2015,7 +2033,7 @@
            "status": "decided",
            "data": "D.app.onboarding",
            "part": "ap:onb",
-           "help": "At the start · In the tour (the default) · Never. In the tour, How long is the first route's panel."
+           "help": "Inside Questions › How long: At the start · In the tour (the default) · Never. In the tour, How long is the first route's panel."
           },
           {
            "id": "app.screens.onboarding.interests-where-to-ask",
@@ -2024,7 +2042,7 @@
            "status": "decided",
            "data": "D.app.onboarding",
            "part": "ap:onb",
-           "help": "At the start · In the tour (the default) · Never."
+           "help": "Inside Questions › Interests: At the start · In the tour (the default) · Never."
           },
           {
            "id": "app.screens.onboarding.exploring-together-where-to-ask",
@@ -2037,12 +2055,12 @@
           },
           {
            "id": "app.screens.onboarding.quick-icons-layout",
-           "name": "Quick icons · Layout",
+           "name": "Layout",
            "kind": "row",
            "status": "decided",
            "data": "D.app.onboarding",
            "part": "ap:onb",
-           "help": "The first pages' look."
+           "help": "The first pages' layout: one page (the default) or one question per page (the quick icons are their own item list)."
           },
           {
            "id": "app.screens.onboarding.who-s-exploring-where-to-ask",
@@ -2066,26 +2084,24 @@
            "id": "app.screens.onboarding.questions",
            "name": "Onboarding › Questions",
            "kind": "itemList",
-           "status": "later",
-           "data": "D.app.onboarding",
+           "status": "decided",
+           "data": "D.app.onboarding.questions",
            "part": "ap:onb",
            "registry": "SectionRegistry",
-           "scope": "app",
-           "help": "Choose's questions, in order: each a section from the registry, On/Off, its words.",
-           "note": "Designed in L2.",
+           "scope": "onboarding",
+           "help": "Choose's questions, in order: each a section of the onboarding screen (Pick a look, Who's exploring, How long, Interests; a domain registers its own), with its own options inside it: Pick a look's On, How long's and Interests' Where to ask; Who's exploring's Where to ask stays the audiences' own (a reference). Choose asks only those its Where to ask puts At the start.",
            "block": "M2.0"
           },
           {
            "id": "app.screens.onboarding.quick-icons",
            "name": "Onboarding › Quick icons",
            "kind": "itemList",
-           "status": "later",
-           "data": "D.app.onboarding",
+           "status": "decided",
+           "data": "D.app.onboarding.quickIcons",
            "part": "ap:onb",
            "registry": "ActionRegistry",
            "scope": "app",
-           "help": "The quick icons' actions, in order (Quick icons · Layout keeps the layout only).",
-           "note": "Designed in L2.",
+           "help": "The quick icons' actions, in order: Light or dark, the language, the text size (each an action of the app, its words its state now: Light, EN, Text M); none on: no chips.",
            "block": "M2.0"
           }
          ]
@@ -2305,13 +2321,12 @@
          "id": "app.screens.settings-and-you.areas",
          "name": "Settings › Areas",
          "kind": "itemList",
-         "status": "later",
-         "data": "D.app.settings",
+         "status": "decided",
+         "data": "D.app.settings.areas",
          "part": "ap:set",
          "registry": "SectionRegistry",
-         "scope": "app",
-         "help": "Settings' areas, in order: each a section from the registry; the named slots kept.",
-         "note": "Designed in L2.",
+         "scope": "settings",
+         "help": "Settings' areas, in order: Your visit, Look and reading, On the wall, Sound and motion, Downloads, The guide, Help and about (a domain registers its own). An area switched in another element shows that switch as a reference (On the wall: Main AR; Downloads, Help and about: here); Look and reading and Sound and motion are never off (the text size and Reduce motion are accessibility).",
          "block": "M2.0"
         }
        ]
@@ -2386,7 +2401,6 @@
          "scope": "app",
          "max": 5,
          "help": "The bar's buttons, left to right: each an action from the registry, its icon and words, On/Off (it replaces the five Button n picks).",
-         "note": "Built on itemList in L2.",
          "block": "M2"
         },
         {
@@ -2447,9 +2461,9 @@
          "kind": "row",
          "status": "decided",
          "part": "ap:main",
-         "help": "Where the card's Mini player sits after the card closes.",
+         "help": "Where the card's audio plays on after the card closes (4.1 › Mini player › Shown): The guide's Mini slot (the default: in the guide panel's Look, above the action bar; a tour takes the slot) · Under the search (a slim bar at the top, whatever the Look).",
          "block": "M2",
-         "note": "The guide Mini's slot; judged on L2's print."
+         "data": "D.app.main.miniPlayer"
         }
        ]
       },
@@ -2467,8 +2481,7 @@
        "data": [
         "D.app.onTap",
         "D.app.onTap.compose",
-        "D.app.onTap.recipe",
-        "D.effects.looks"
+        "D.app.onTap.recipe"
        ],
        "unity": "Runtime/UI/Screen (UI Toolkit screens)",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
@@ -2487,26 +2500,24 @@
        ],
        "rows": [
         {
-         "id": "app.screens.on-tap.the-app-s-default-layout",
-         "name": "The app's default layout",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.effects.picks",
-         "part": "tap:looks",
-         "help": "A design cell (Style · Mode); a wall's or a level's other pick is 2.4's or 2.2's.",
-         "note": "G §3.2 named D.app.onTap.placement; the Lab's default tag-look pick is D.effects.picks (\"on tap\"); Placement is its own row."
-        },
-        {
          "id": "app.screens.on-tap.recipe",
          "name": "Recipe",
          "kind": "row",
          "status": "decided",
          "data": "D.app.onTap.recipe",
          "part": "tap:looks",
-         "help": "One pick sets every part of the panel: Plaque · Balloon bunch · Bubble · Fan-out · Panel + ring · Constellation · Signpost · Pinned note · Lectern. A design cell (Style · Mode); Premium Plaque, Playful Balloon bunch. An incompatible part falls back to the nearest valid option and the Editor names why.",
+         "help": "The first row: one pick sets every part of the panel a tap opens: Plaque · Balloon bunch · Bubble · Fan-out (Floating panels) · Panel + ring (Radial) · Constellation · Signpost · Pinned note · Lectern · Minimal · Sheet with tiles · Card only. A design cell per Style x Mode: Premium's Plaque, Playful's Balloon bunch (both modes). A level or a place may pick its own (2.2, 3.3.3). W's six On-tap looks merged in: Minimal, Sheet with tiles and Card only are recipes (Body gains Sheet and Card only), Radial is Panel + ring, Floating panels is Fan-out, the Immersive card is the composer itself.",
          "unity": "OnTapComposeRule + OnTapRecipe records (the M3 kit, _6.9)",
          "block": "M3",
          "mark": "new (round L2b)"
+        },
+        {
+         "id": "app.screens.on-tap.its-categories",
+         "name": "Its categories",
+         "kind": "ref",
+         "to": "2.1",
+         "status": "decided",
+         "help": "Reference: the panel's symbol and category name are 2.1 Categories'."
         },
         {
          "id": "app.screens.on-tap.compose",
@@ -2537,7 +2548,7 @@
          "status": "decided",
          "data": "D.app.onTap.compose.body",
          "part": "tap:looks",
-         "help": "Plaque (shadow box) · Bubble · Card · Lectern · Balloon · Signpost · Pinned note · None (buttons only).",
+         "help": "Plaque (shadow box) · Bubble · Card · Lectern · Balloon · Signpost · Pinned note · None (buttons only) · Sheet with tiles · Card only (W's, merged).",
          "block": "M3",
          "mark": "new (round L2b)"
         },
@@ -2674,24 +2685,6 @@
          "block": "M3"
         },
         {
-         "id": "app.screens.on-tap.on-tap-layouts",
-         "name": "On-tap layouts",
-         "kind": "list",
-         "status": "decided",
-         "data": "D.effects.looks",
-         "part": "tap:looks",
-         "help": "What appears around the marker (ring, pulse, spotlight), the tag look it picks from 2.3 and its placement, actions, distance, the screen card."
-        },
-        {
-         "id": "app.screens.on-tap.button-groups",
-         "name": "Button groups",
-         "kind": "list",
-         "status": "decided",
-         "data": "D.effects.looks",
-         "part": "tap:looks",
-         "help": "Radial, capsule, in the tag, dock, tiles; at most; labels under icons."
-        },
-        {
          "id": "app.screens.on-tap.buttons",
          "name": "Buttons",
          "kind": "itemList",
@@ -2731,20 +2724,11 @@
          "block": "M3"
         },
         {
-         "id": "app.screens.on-tap.button-labels-when-the-phone-moves-ask-field",
-         "name": "Button labels · when the phone moves · Ask field",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.onTap",
-         "part": "tap:looks",
-         "help": "Their words and behaviour."
-        },
-        {
          "id": "app.screens.on-tap.coming-soon-on-the-wall",
          "name": "Coming soon on the wall",
          "kind": "row",
          "status": "decided",
-         "data": "D.app.soon",
+         "data": "D.words.tx.tap_soon",
          "part": "tap:looks",
          "help": "Its badge and its line."
         }
@@ -2808,7 +2792,7 @@
            "status": "decided",
            "data": "D.app.explore",
            "part": "ap:explore",
-           "help": "Each entry on or off; an entry's word defaults to its target's name."
+           "help": "Places and Tours: each its section's own switch, inside Sections; Search its own row. An entry's word defaults to its target's name."
           },
           {
            "id": "app.screens.explore-menu.stories",
@@ -2818,7 +2802,7 @@
            "owner": "stories",
            "data": "D.app.explore",
            "part": "ap:explore",
-           "help": "On · Off: one switch for the shelf and the card's Stories section.",
+           "help": "On · Off, inside Sections › Stories: one switch for the shelf and the card's Stories section.",
            "addedFromLog": "2.27.0",
            "block": "M6"
           },
@@ -2826,13 +2810,12 @@
            "id": "app.screens.explore-menu.where-it-sits",
            "name": "Explore › Sections",
            "kind": "itemList",
-           "status": "later",
-           "data": "D.app.explore",
+           "status": "decided",
+           "data": "D.app.explore.sections",
            "part": "ap:explore",
            "registry": "SectionRegistry",
-           "scope": "app",
-           "help": "Explore's sections, in order: each from the registry, On/Off, per Audience (Games first for Fun is a cell of it).",
-           "note": "Replaces Where it sits; designed in L2.",
+           "scope": "explore",
+           "help": "Explore's sections, in order: My list, Places, Stories, Tours, Games, Moments (a domain registers its own). One order per Audience (a cell: Fun's games and moments before the tours); the switches (Places, Tours, Stories) are each section's own, shared, inside its item.",
            "block": "M2"
           },
           {
@@ -2858,16 +2841,6 @@
            "block": "M6",
            "data": "D.wall.moments",
            "note": "Settled from the code: Explore's Moments lists the wall's moments a visitor may start (D.wall.moments, wmVisitor); D.app.explore.stories is the Stories shelf's switch."
-          },
-          {
-           "id": "app.screens.explore-menu.games-the-order-by-audience",
-           "name": "Games · the order by audience",
-           "kind": "row",
-           "status": "decided",
-           "part": "ap:explore",
-           "help": "A Games entry; games before tours for Fun.",
-           "block": "M2",
-           "note": "It becomes a cell of Explore › Sections (Audience), never gamesFirst:\"fun\"."
           }
          ]
         },
@@ -2954,11 +2927,11 @@
      "status": "decided",
      "sub": "haptics, UI sounds, the Cues and the audio mix",
      "help": "A Cue is a named haptic plus a sound that a game, a card, a screen or an On-tap layout picks.",
-     "note": "Was \"feedback events\" (P7). UI sounds, the Cues and the audio mix were never designed in the Lab: they are decided in Unity's services block (M2).",
+     "note": "Was \"feedback events\" (P7). The cues' channels (Haptics, Strength, Sounds, Volume) and the six UI cues are 1.2.5's (app/design.json cues, round L2c); here a reference, the UI sounds, the other cues and the mix.",
      "block": "M2",
      "shown": "planned",
      "data": [
-      "D.card.fb",
+      "D.app.cues",
       "D.app.sound"
      ],
      "unity": "AudioSource one-shots; native haptics",
@@ -2991,23 +2964,13 @@
      "rows": [
       {
        "id": "app.sound-and-haptics.haptics",
-       "name": "Haptics",
-       "kind": "row",
+       "name": "The cues' channels",
+       "kind": "ref",
        "status": "decided",
-       "data": "D.card.fb.haptics",
+       "data": "D.app.cues.haptics",
        "part": "s4h",
-       "help": "On · Off: small vibrations on taps and moments; the visitor can turn them off in Settings.",
-       "note": "Its record moves to D.app.haptics in L2 (out of D.card)."
-      },
-      {
-       "id": "app.sound-and-haptics.haptics-strength",
-       "name": "Haptics' strength",
-       "kind": "row",
-       "status": "decided",
-       "data": "D.card.fb",
-       "part": "s4h",
-       "help": "How strong.",
-       "note": "Its record moves to D.app.haptics in L2 (out of D.card)."
+       "help": "Reference: Haptics, its strength, Sounds and the volume are 1.2.5 › Cues' (app/design.json cues).",
+       "to": "1.2.5"
       },
       {
        "id": "app.sound-and-haptics.ui-sounds",
@@ -3054,7 +3017,6 @@
      "shown": "planned",
      "data": [
       "D.app.effectPolicy",
-      "D.app.policy",
       "D.app.offline",
       "D.app.packs"
      ],
@@ -3142,14 +3104,21 @@
       {
        "id": "app.policy.without-a-network",
        "name": "Without a network",
-       "kind": "itemList",
+       "kind": "group",
        "status": "decided",
        "data": "D.app.offline",
        "part": "pol:net",
-       "registry": "OfflineFormRegistry",
-       "scope": "app",
-       "help": "What each feature does with no network or a slow one (Ask, the tour, links…; each one's words in Aa); the notice and the wait before it shows (D.app.offline.notice, .slowWait).",
-       "block": "M2"
+       "help": "The notice (Tell the visitor: Banner, then a mark · A mark only) and A slow network waits (D.app.offline.notice, .slowWait), then one read-only row per feature's form.",
+       "block": "M2",
+       "rows": [
+        {
+         "id": "app.policy.without-a-network.each-feature",
+         "name": "Each feature without a network",
+         "kind": "passive",
+         "status": "decided",
+         "help": "One row per form, from OfflineFormRegistry (each domain registers its own: the wall, the tours, You, Ask, a live voice, what is sent, links, the pack): its form on Mobile data, Slow and Offline, and the screens it shows on."
+        }
+       ]
       },
       {
        "id": "app.policy.device-tier-battery-saver-the-budget-rules",
@@ -3967,7 +3936,7 @@
        "status": "decided",
        "data": "D.wall.levels",
        "part": "lv:looks",
-       "help": "Its Name (every language), Priority (Hub 1, Landmark 2, Detail 3), its layers and picks (point, region, tag, model, On-tap); a passive Used for line."
+       "help": "Its Name (every language), Priority (Hub 1, Landmark 2, Detail 3), its layers and picks (point, region, model); its On tap: a recipe of 1.3.5 (the app's by default; the Detail level ships Minimal); a passive Used for line."
       },
       {
        "id": "global.hierarchy-levels.add-a-level-remove",
@@ -4038,23 +4007,13 @@
        "block": "M3"
       },
       {
-       "id": "global.labels-and-tags.the-tag-looks",
-       "name": "The tag looks",
-       "kind": "row",
-       "status": "later",
-       "part": "g:0",
-       "help": "One family: label, chip, card, immersive, panel; a level's tag layer uses one at rest, an On-tap layout picks one on tap.",
-       "block": "M3",
-       "note": "Designed in L3."
-      },
-      {
        "id": "global.labels-and-tags.playing",
        "name": "Playing",
        "kind": "row",
        "status": "decided",
-       "data": "D.effects.looks",
+       "data": "D.app.tagPlaying",
        "part": "tag:playing",
-       "help": "Each tag look as the tour balloon on the wall."
+       "help": "Each tag kind the tour on the wall plays a place in (its picture or words only)."
       },
       {
        "id": "global.labels-and-tags.numbers-on-the-places",
@@ -4148,7 +4107,7 @@
        "status": "decided",
        "data": "D.effects.picks",
        "part": "mk:looks",
-       "help": "Point, region, label, tag, On-tap layout, marker effects on: design cells (Style · Mode)."
+       "help": "Point, region and marker effect: design cells (Style · Mode). On tap's default is 1.3.5 › Recipe (one cascade: the app's, a level's, a place's)."
       },
       {
        "id": "global.markers.condition",
@@ -4182,11 +4141,11 @@
       },
       {
        "id": "global.markers.the-wall-s-default-label-and-tag-picks",
-       "name": "The wall's default label and tag picks",
+       "name": "The wall's default label pick",
        "kind": "row",
        "status": "decided",
        "part": "mk:looks",
-       "help": "Beside the marker picks.",
+       "help": "Beside the marker picks; the tag on tap is 1.3.5's Recipe.",
        "block": "M3"
       },
       {
@@ -5683,7 +5642,7 @@
        "shown": "planned",
        "data": [
         "poi.world.point_style",
-        "on_tap.tap_layout",
+        "D.wall.pois[].world.tap",
         "badge_category",
         "has_custom_symbol"
        ],
@@ -5714,12 +5673,12 @@
         },
         {
          "id": "places.a-poi.marker-look.on-tap-layout",
-         "name": "On-tap layout",
+         "name": "On tap",
          "kind": "row",
          "status": "decided",
-         "data": "on_tap.tap_layout",
+         "data": "D.wall.pois[].world.tap",
          "part": "pl:look",
-         "help": "Default: its level's."
+         "help": "The recipe a tap on this place opens (1.3.5's recipes): its level's by default."
         },
         {
          "id": "places.a-poi.marker-look.on-tap-marker",
@@ -6151,8 +6110,7 @@
         "D.tour.tourGuess",
         "D.tour.tourWord",
         "D.tour.tourFind",
-        "D.guide.ptJokes",
-        "D.guide.tePicks",
+        "D.tour.ptJokes",
         "D.guide.teBlock"
        ],
        "unity": "GuideTour; StepWorldUse",
@@ -6268,7 +6226,7 @@
          "name": "Jokes · remarks · Suggested questions",
          "kind": "row",
          "status": "decided",
-         "data": "D.guide.ptJokes",
+         "data": "D.tour.ptJokes",
          "part": "m3",
          "help": "About this place."
         },
@@ -6772,7 +6730,7 @@
        "name": "Card starters",
        "kind": "list",
        "status": "decided",
-       "data": "D.card.starters",
+       "data": "STARTERS (code)",
        "part": "tpl:starters",
        "help": "Copied onto a place's card, then its own."
       },
@@ -9446,8 +9404,7 @@
        "status": "decided",
        "data": "D.guidance.items",
        "part": "gt4",
-       "help": "Each item with its words (content cells), its Shown (in Only if) and its gesture (in Show, with its mark). Each item's Button is a pick from the app's actions (ActionRegistry, scope guide; show and hunt are actions).",
-       "note": "Replaces GD_BUTTONS (L5)."
+       "help": "Each item with its words (content cells), its Shown (in Only if) and its gesture (in Show, with its mark). Each item's Button is a pick from the app's actions (ActionRegistry, scope guide; show and hunt are actions)."
       },
       {
        "id": "guide.the-mascot-speaks-up.azu-the-mascot",
@@ -10138,6 +10095,55 @@
    "was": "6.2",
    "why": "One item of 6.2 › Games (an item list over GameKindRegistry); today's 7 are its default list.",
    "proposal": "G"
+  },
+  {
+   "id": "app.screens.explore-menu.games-the-order-by-audience",
+   "name": "Games · the order by audience",
+   "was": "1.3.6",
+   "why": "A cell of Explore › Sections (one order per Audience): Fun's order puts the games before the tours (round L2c).",
+   "proposal": "L2c"
+  },
+  {
+   "id": "app.sound-and-haptics.haptics-strength",
+   "name": "Haptics' strength",
+   "was": "1.4",
+   "why": "One of the cues' channels, now 1.2.5 › Cues › Haptics · Strength · Sounds · Volume (app/design.json cues, round L2c).",
+   "proposal": "L2c"
+  },
+  {
+   "id": "app.screens.on-tap.the-app-s-default-layout",
+   "name": "The app's default layout",
+   "was": "1.3.5",
+   "why": "W's On-tap look default: the Recipe (a design cell per Style x Mode) is the one default (round L2c, addendum 2).",
+   "proposal": "L2c"
+  },
+  {
+   "id": "app.screens.on-tap.on-tap-layouts",
+   "name": "On-tap layouts",
+   "was": "1.3.5",
+   "why": "W's six On-tap looks merged into the composer's recipes (Minimal, Sheet with tiles, Card only; Radial = Panel + ring, Floating panels = Fan-out, Immersive card = the composer).",
+   "proposal": "L2c"
+  },
+  {
+   "id": "app.screens.on-tap.button-groups",
+   "name": "Button groups",
+   "was": "1.3.5",
+   "why": "W's button groups (Radial ring, Capsule, Links in the tag, Dock, Tiles): the composer's Buttons place and Button look parts.",
+   "proposal": "L2c"
+  },
+  {
+   "id": "app.screens.on-tap.button-labels-when-the-phone-moves-ask-field",
+   "name": "Button labels · when the phone moves · Ask field",
+   "was": "1.3.5",
+   "why": "Merged: each button's words are its item's (Buttons, Media, From the search: Words, Aa); how the panel follows the phone is Compose › Facing.",
+   "proposal": "L2c"
+  },
+  {
+   "id": "global.labels-and-tags.the-tag-looks",
+   "name": "The tag looks",
+   "was": "2.3",
+   "why": "Merged into On tap's composer: the tag's family (label, chip, card, immersive, panel) is Compose › Body and the recipes (1.3.5); a level's label at rest is 2.3 › The marker label looks.",
+   "proposal": "L2c"
   }
  ],
  "renamed": [
@@ -11123,19 +11129,19 @@
  "counts": {
   "tabs": 9,
   "nodes": 92,
-  "rows": 593,
+  "rows": 590,
   "rowsAddedFromLog": 96,
-  "decided": 490,
+  "decided": 493,
   "unityOnly": 29,
-  "later": 74,
-  "itemLists": 17,
+  "later": 68,
+  "itemLists": 16,
   "shown": {
-   "built": 20,
-   "planned": 63,
+   "built": 21,
+   "planned": 62,
    "later": 6,
    "LAB": 3
   },
-  "retired": 27,
+  "retired": 34,
   "labTodos": 100,
   "labParts": 180
  }

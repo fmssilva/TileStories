@@ -17,7 +17,7 @@
 .mn-zoom{position:absolute;right:var(--ts-space-4);top:44%;display:flex;flex-direction:column;gap:var(--ts-space-2)}
 /* the action bar: the navigation bar component; the guide's slot left empty, the ✦ stands in it (world/guide-button.css) */
 .mn-bar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--ts-navbar-height) * 1px + var(--ts-space-3) * 2)}
-.mn-bar .ts-navbar__item[data-navsec="azu"]{visibility:hidden}
+.mn-bar .ts-navbar__item[data-navsec="menu"]{visibility:hidden}
 .ph.mainbar .gbtn-wrap.onwall{left:50%;right:auto;bottom:calc(var(--ts-space-3) + (var(--ts-navbar-height) * 1px - var(--ts-touch-target)) / 2 + var(--ts-space-2));translate:-50% 0;flex-direction:column-reverse;align-items:center}
 .ph.mainbar .gbtn-wrap.onwall .gb-lab{display:none}
 /* Pointing: where a pointer stands (the Pointer component's look is components/nav.css): its middle on its point until placed */

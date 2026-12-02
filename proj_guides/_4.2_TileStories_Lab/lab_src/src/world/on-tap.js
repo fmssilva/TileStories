@@ -1,5 +1,5 @@
 /* On tap (merge P4.1, from the frozen World Lab's 30_tap.js; round M2, the developer's review of 2026-12-01): a tap on a place shows its
-   On-tap look (core/effects.js, kind "on tap", App › 1.3; a place's pick › its level's › the wall's default), resolved: its focus on the
+   recipe (world/on-tap-compose.js, App › 1.3.5; a place's pick › its level's › the app's cell), resolved: its focus on the
    place (ring, pulse, spotlight), its tag (label, chip, compact card, immersive card, floating panel), its buttons (radial, capsule, in the
    tag, dock, tiles) and its screen card (none, peek, half). The parts are the shared components (panel, iconButton, button).
    - The buttons are data (D.app.onTap.buttons, App › 1.3 › On tap › Buttons: add, remove, reorder): each {action, icon, word}, its
@@ -14,11 +14,10 @@
      within Line at most (cm on the real wall), clear of the place's box (its regions, its marker, its standing model), the other places'
      markers and models, the band of the search and the bar, the guide's button and the notices' dock; the side kept while it stays free.
      No free spot: the docked card at the foot. Its size: the tokens' at the default zoom, growing with a closer view up to TAP_SCALE.max.
-     The Immersive card's float (the app's default look) is composed (round L2b, world/on-tap-compose.js): its body, picture, buttons,
-     layers, line and route, marker, Media's kinds, facing (on the wall with the hinge past 30 deg, or facing the phone), entrance and
-     idle are each a part of the resolved plan (a Recipe, each part overridable). W's other looks keep their own layouts and take the
-     plan's Line and Facing. A look that lifts its parts off the wall (Floating panels: on_wall, depth_cm) always faces the phone, moved
-     by camLift (the parallax) and tied by the needle.
+     The float is composed (round L2b, world/on-tap-compose.js): its body, picture, buttons, layers, line and route, marker, Media's kinds,
+     facing (on the wall with the hinge past 30 deg, or facing the phone), entrance and idle are each a part of the resolved plan (a Recipe,
+     each part overridable; the place's recipe over its level's over the app's). W's six On-tap looks are recipes of it (round L2c): no
+     other layout.
    - Its entrance (the look's form, effectGate: cost light): the line draws from the marker, then the float arrives by the plan's
      Entrance, its buttons pop in one after another; Calm: the line still; Reduced: a fade; still: shown at once.
    The summary card (round P10.7c, study _4.6 S2): a place picked in the search while it is off the screen (often metres away on the
@@ -30,11 +29,9 @@
    LineRenderer (alignment TransformZ: flat on the wall; the spring a coil of points), the docked card on the screen layer; PROPOSED:
    OnTapSpotRule (plain C#: the solver, EditMode-tested), OnTapPlacement (Wall · Phone). */
 
-/* the On-tap components the looks pick by key (W's catalogue: a tag's kind and what it shows; a button set's kind, how many, words) */
+/* the tags a tour on the wall plays a place in (world/world-tour.js wtTag, App › 1.3 › a tag while a tour plays: W's catalogue kept for the tour) */
 var TAP_TAGS={tag_comp_1:{name:"Label",kind:"label"},tag_comp_2:{name:"Chip",kind:"chip",cat:true,summary:false},tag_comp_3:{name:"Compact card",kind:"card",cat:true,summary:true},
   tag_comp_4:{name:"Immersive card",kind:"immersive",cat:true,summary:true,buttons:true},tag_comp_5:{name:"Floating panel",kind:"panel",cat:false,summary:true,buttons:true}};
-var TAP_ACTS={act_comp_1:{name:"Radial ring",kind:"radial",labels:true},act_comp_2:{name:"Capsule",kind:"capsule",labels:true},act_comp_3:{name:"Links in the tag",kind:"in_tag",labels:true},
-  act_comp_4:{name:"Dock",kind:"dock",labels:true},act_comp_5:{name:"Tiles",kind:"tiles",labels:true}};
 /* one row, never wrapping: at most this many shown (more is a warning in the Editor, never a lock) */
 var TAP_ROW_MAX=5;
 /* the app's On tap (App › 1.3 › On tap): the row's buttons, the media its media slot offers, the search's summary card's row (each a list of
@@ -53,14 +50,17 @@ function tapItems(list,p){if(p.soon||!p.card)return[];return(list||[]).filter(fu
 /* the media the place offers (the media slot's, App › 1.3 › On tap › Media; the slot itself is never one of them) */
 function tapMedia(p){return tapItems((D.app.onTap.media||[]).filter(function(it){return it.action!=="media"}),p)}
 /* the media slot as an action: offered when the place has a medium; its chooser opens in place */
-actionDef("media",{name:"The place's media (one: its own button; several: Media and its chooser)",icon:"image",word:"tap_media",stays:true,offers:function(p){return tapMedia(p).length>0},
+actionDef("media",{name:"The place's media (one: its own button; several: Media and its chooser)",icon:"image",word:"tap_media",scopes:["place"],stays:true,offers:function(p){return tapMedia(p).length>0},
   run:function(){if(ui.tap)ui.tap.media=!ui.tap.media;return true}});
 /* the place's row: the app's buttons it offers, the media slot as its one medium's own button or Media with its chooser, at most
    TAP_ROW_MAX */
 function tapButtons(p){var md=tapMedia(p);return tapItems(D.app.onTap.buttons,p).map(function(b){if(b.a!=="media")return b;
   return md.length===1?Object.assign({slot:true},md[0]):Object.assign({slot:true,media:md},b)}).slice(0,TAP_ROW_MAX)}
-/* the place's On-tap look, resolved, with its components */
-function tapLookOf(p){var r=placeLook(p,"on tap"),o=r.o;return{r:r,o:o,tag:TAP_TAGS[o.tag]||null,act:TAP_ACTS[o.actions]||null}}
+/* the place's On-tap recipe (round L2c, addendum 2: the one model, world/on-tap-compose.js; W's looks merged into it): its key, its focus
+   on the place, and the motion form it plays in (Reduce Motion, Calm) */
+function tapLookOf(p){var R=tapRecipe(tapRecipeOf(p))||TAP_RECIPES[0],m=motionNow(),form=m.reduce?"reduced":m.calm?"calm":"full",f=R.focus||"none";
+  /* a pulse is a loop: Calm and Reduced keep its ring, still */
+  return{recipe:R.key,o:{focus:f==="pulse"&&form!=="full"?"ring":f,place:"auto",gap:0},form:form}}
 /* the place's own picture: the wall's photo framed on its shapes (stands in for its hero picture); bx: a box of the wall (units) cut as it
    is, no margin (Compare's tiles on the wall in a tour on the wall, world/world-stage.js, so the cut lies exactly on the real tiles) */
 function tapPicture(p,bx){var b=bx||placeBox(p),pl=D.wall.plane,pad=bx?0:0.18,w=bx?b.x1-b.x0:Math.max(40,b.x1-b.x0),h=bx?b.y1-b.y0:Math.max(30,b.y1-b.y0),x0=b.x0-w*pad,y0=b.y0-h*pad,bw=w*(1+2*pad),bh=h*(1+2*pad);
@@ -117,10 +117,6 @@ function tapMorph(from){
 // Land: the card's own hero shows, the clones go
 function tapMorphEnd(){clearTimeout(ui.tapMorphT);ph.querySelectorAll(".tap-morph-wait").forEach(function(x){x.classList.remove("tap-morph-wait")});ph.querySelectorAll(".tap-morph").forEach(function(x){x.remove()});ui.tapMorph=null}
 
-/* a look whose tag or buttons sit lifted off the wall (on_wall, depth_cm: W's floating panels): how far those parts move from where they
-   were laid out from the front as the phone turns (world/camera.js camLift: the parallax), null when nothing is lifted */
-function tapLift(p,o){var w=o.on_wall||{};if(!(w.tag||w.actions)||!(o.depth_cm>0))return null;var g=camGeom(),pl=D.wall.plane,k=g.dw/pl.w;
-  return camLift(g.ox+p.pos.x*k,g.oy+p.pos.y/pl.h*g.dh,o.depth_cm*pl.pxcm*k)}
 /* the docked card stands over the guide's button and the mascot standing by it (their tops, measured on the phone) */
 function tapDockLift(dd){var c=dd.querySelector(".tap-docked");if(!c)return;var pr=ph.getBoundingClientRect(),q=pr.width/ph.offsetWidth,top=Infinity;
   [].forEach.call(ph.querySelectorAll(".gbtn-wrap,.gbtn-wrap *"),function(e){var r=e.getBoundingClientRect();if(r.width&&r.height&&r.bottom>pr.top+pr.height*0.6)top=Math.min(top,r.top)});
@@ -215,76 +211,55 @@ function tapDrawnTail(f,b,E,s){var tg=f.querySelector(".tap-tagp.ts-drawn");if(!
   if(e==="l")f.style.left=(parseFloat(f.style.left)-T*s).toFixed(1)+"px";if(e==="t")f.style.top=(parseFloat(f.style.top)-T*s).toFixed(1)+"px";
   var ox=along?pos:e==="l"?0:tw+T,oy=along?(e==="t"?0:th+T):pos;f.style.setProperty("--ox",ox.toFixed(1)+"px");f.style.setProperty("--oy",oy.toFixed(1)+"px");
   return{x:b.x+(ox-(e==="l"?T:0))*s,y:b.y+(oy-(e==="t"?T:0))*s}}
-/* the layer: drawn for the open place at its place on the phone, each part from its component; the Immersive card's float from the
-   composer's plan (world/on-tap-compose.js: ui.tap.plan, its warnings ui.tap.warns) */
+/* the layer: drawn for the open place at its place on the phone, the float from the composer's plan for every recipe
+   (world/on-tap-compose.js: ui.tap.plan, its warnings ui.tap.warns): Sheet the docked card with its tiles, Card only the card itself */
 function tapPaint(){var old=ph.querySelector(".tapc:not(.tapdet)");if(old)old.remove();if(!ui.tap||!worldOn()||ui.stop!=="closed")return;
-  var p=D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;var T=tapLookOf(p),o=T.o,form=T.r.fx.form,enter=ui.tap.enter;ui.tap.enter=false;
+  var p=D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;var T=tapLookOf(p),o=T.o,form=T.form,enter=ui.tap.enter;ui.tap.enter=false;
   var fxc=(form==="still"?" fx-still":form==="reduced"?" fx-reduced":form==="calm"?" fx-calm":"")+(enter?" tapc--enter":""),w0=document.getElementById("wall");
   var dock=function(){var dd=document.createElement("div");dd.className="tapc tapc--docked"+fxc;dd.dataset.tap=p.id;dd.innerHTML=tapDockHtml(p,T);ph.insertBefore(dd,w0?w0.nextSibling:null);tapDockLift(dd);ui.tap.docked=true;ui.tap.spot=null};
   var PL=tapPlanFor(p),plan=PL.plan;if(ui.tap.slim)plan=Object.assign({},plan,{picture:"none"});ui.tap.plan=plan;ui.tap.warns=PL.warns;
-  if(tapDocked(p)){dock();return}
-  var sw=worldToScreen(p.pos.x,p.pos.y),lift=tapLift(p,o),W=ph.offsetWidth,H=ph.offsetHeight,G0=o.gap||0,name=L(p.name),cat=L(wallCat(p).name),catH=cat?uiIcon(wallCat(p).symbol)+esc(cat):"",
-    sum=p.soon?TXT("tap_soon_line"):L(p.summary),tag=T.tag,act=T.act,comp=!!tag&&tag.kind==="immersive",inside=!comp&&(act&&act.kind==="in_tag"||tag&&tag.buttons&&!act),btns=tapButtons(p),h="",
-    soon=p.soon?'<span class="tap-soon">'+esc(TXT("tap_soon"))+'</span>':"",chooser=comp?"":tapMediaHtml(p,btns),g=camGeom(),pl0=D.wall.plane,band=tapBand();
+  /* Card only: no float, the place's card opens (a place not ready: its Coming soon state) */
+  if(plan.body==="cardonly"&&!ui.tap.find){var cid=p.card,pid=p.id;tapClose();if(p.soon)soonOpen(pid);else if(cid)doAction("card",cid,"tap",pid);return}
+  if(tapDocked(p)||plan.body==="sheet"){dock();return}
+  var sw=worldToScreen(p.pos.x,p.pos.y),W=ph.offsetWidth,H=ph.offsetHeight,btns=tapButtons(p),h="",g=camGeom(),pl0=D.wall.plane,band=tapBand();
   /* the focus on the place */
   if(o.focus==="spotlight")h+='<span class="tap-spot" style="--tx:'+sw.x.toFixed(0)+'px;--ty:'+sw.y.toFixed(0)+'px"></span>';
   if(o.focus==="ring")h+='<span class="tap-ring" style="left:'+sw.x.toFixed(0)+'px;top:'+sw.y.toFixed(0)+'px"></span>';
   if(o.focus==="pulse")h+='<span class="tap-ring tap-ring--pulse" style="left:'+sw.x.toFixed(0)+'px;top:'+sw.y.toFixed(0)+'px"></span>';
-  /* the float: the composed one (the Immersive card), or W's tag (its words and the row inside it when the look says so), the capsule under it */
+  /* the float: the composed one, every recipe */
   var fl="",ent=enter&&form!=="still";
-  if(comp)fl=tcpFloatHtml(p,plan,btns,ent);
-  else if(tag)fl+='<div class="tap-tag tap-tag--'+tag.kind+'" data-family="content"'+(p.soon?' data-tapact="soon"':p.card?' data-tapact="card"':"")+' role="group" aria-label="'+esc(name)+'">'+
-    compHtml("panel",{kind:"glass",bare:true,hook:"tap-tagp ts-drawn",attrs:' data-seed="1"',html:(tag.kind==="card"?'<span class="tap-pic" style="'+tapPicture(p)+'"></span>':"")+
-      '<span class="tap-words">'+(tag.cat&&cat?'<small class="tap-cat'+(ent?" "+uiEnterCls("rise"):"")+'" style="--i:1">'+catH+'</small>':"")+'<b class="tap-name'+(ent?" "+uiEnterCls("rise"):"")+'" style="--i:2">'+esc(name)+'</b>'+soon+(tag.summary&&sum?'<span class="tap-sum'+(ent?" "+uiEnterCls("rise"):"")+'" style="--i:3">'+esc(sum)+'</span>':"")+'</span>'+
-      (inside&&btns.length?tapRowHtml(p,btns,true,""):"")})+'</div>';
-  if(!comp&&act&&btns.length&&act.kind==="capsule")fl+='<div class="tap-cap">'+compHtml("panel",{kind:"glass",bare:true,hook:"tap-capp",html:btns.map(function(b,i){return tapBtn(p,b,act.labels,i)}).join("")})+'</div>';
-  /* the buttons round the place (Radial), at the foot (Dock), or the screen card's tiles */
-  if(!comp&&act&&btns.length&&act.kind==="radial"){var n=btns.length,R=64+G0,toC=Math.atan2(H*0.45-sw.y,W/2-sw.x),span=Math.min(Math.PI*0.9,Math.PI*0.24*(n-1));
-    btns.forEach(function(b,k){var an=toC-span/2+span*k/Math.max(1,n-1);h+='<div class="tap-rad" style="left:'+(sw.x+Math.cos(an)*R).toFixed(0)+'px;top:'+(sw.y+Math.sin(an)*R).toFixed(0)+'px">'+tapBtn(p,b,act.labels,k)+'</div>'})}
-  if(!comp&&act&&btns.length&&act.kind==="dock")h+='<div class="tap-dock">'+btns.map(function(b,i){return tapBtn(p,b,act.labels,i)}).join("")+'</div>';
-  if(o.sheet&&o.sheet!=="none")h+='<div class="tap-sheet tap-sheet--'+o.sheet+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"tap-sheetp",html:(o.sheet==="half"?'<span class="tap-pic tap-pic--ban" style="'+tapPicture(p)+'"></span>':"")+
-    '<small class="tap-cat">'+catH+'</small><b class="tap-name">'+esc(name)+'</b>'+soon+(sum?'<span class="tap-sum">'+esc(sum)+'</span>':"")+
-    (act&&act.kind==="tiles"&&btns.length?chooser+tapRowHtml(p,btns,true,"tap-row--tiles"):"")+
-    (p.soon?compHtml("button",{label:TXT("tap_open_card"),icon:"up",kind:"main",width:"full",attrs:' data-tapact="soon"'}):p.card?compHtml("button",{label:TXT("tap_open_card"),icon:"up",kind:"main",width:"full",attrs:' data-tapact="card"'}):"")})+'</div>';
+  fl=tcpFloatHtml(p,plan,btns,ent);
   var d=document.createElement("div");d.className="tapc"+fxc;d.dataset.tap=p.id;d.innerHTML=h;ph.insertBefore(d,w0?w0.nextSibling:null);ui.tap.docked=false;
   /* the composer's arc round the marker (flat frame's px): its box an obstacle of the solver */
-  var Af={x:g.ox+p.pos.x/pl0.w*g.dw,y:g.oy+p.pos.y/pl0.h*g.dh},arc=comp&&plan.place==="arc"&&btns.length?tcpArc(p,plan,btns,Af,band,1,{x:0,y:0}):null;ui.tap.arc=arc?{box:arc.box,down:arc.down}:null;
+  var Af={x:g.ox+p.pos.x/pl0.w*g.dw,y:g.oy+p.pos.y/pl0.h*g.dh},arc=plan.place==="arc"&&btns.length?tcpArc(p,plan,btns,Af,band,1,{x:0,y:0}):null;ui.tap.arc=arc?{box:arc.box,down:arc.down}:null;
   if(!fl){ui.tap.spot=null;if(arc){var ar=tcpArc(p,plan,btns,sw,band,1,{x:0,y:0});d.insertAdjacentHTML("beforeend",'<div class="tcp-arc">'+ar.html+'</div>');ui.tap.arc={box:ar.box,down:ar.down}}return}
   /* the float measured at its tokens' size, then its spot */
-  var f=document.createElement("div");f.className="tap-float"+(comp?tcpClass(plan,ui.tap.media):"")+(ph.classList.contains("ts-style-playful")&&parseFloat(themeVar("--ts-wobble"))>0&&(!comp||plan.body==="bubble"&&plan.layers==="single"&&plan.picture!=="bleed")?" tap-float--drawn":"");
-  f.innerHTML=fl;d.appendChild(f);if(comp)tcpFit(f,plan);var fw=f.offsetWidth,fh=f.offsetHeight,s=Math.max(TAP_SCALE.min,Math.min(TAP_SCALE.max,ui.camZoom||1)),
-    onWall=!lift&&plan.facing!=="phone";
-  if(lift){/* lifted off the wall: laid out from the front beside the place, moved by the parallax, tied by the needle */
-    var sp0=tapSpotSolve(p,fw,fh,o,Math.max(W,H),ui.tap.side);if(!sp0){f.remove();d.remove();dock();return}ui.tap.side=sp0.side;var lx=sp0.b.x+lift.x,ly=sp0.b.y+lift.y;
-    f.style.left=lx.toFixed(1)+"px";f.style.top=ly.toFixed(1)+"px";
-    d.insertAdjacentHTML("afterbegin",'<span class="tap-needle" style="left:'+sw.x.toFixed(1)+'px;top:'+sw.y.toFixed(1)+'px;height:'+Math.hypot(lift.x,lift.y).toFixed(1)+'px;transform:rotate('+(Math.atan2(lift.y,lift.x)*180/Math.PI-90).toFixed(1)+'deg)"></span>');
-    ui.tap.spot={side:sp0.side,len:0,cm:0,s:1,wall:false};return}
+  var f=document.createElement("div");f.className="tap-float"+tcpClass(plan,ui.tap.media)+(ph.classList.contains("ts-style-playful")&&parseFloat(themeVar("--ts-wobble"))>0&&plan.body==="bubble"&&plan.layers==="single"&&plan.picture!=="bleed"?" tap-float--drawn":"");
+  f.innerHTML=fl;d.appendChild(f);tcpFit(f,plan);var fw=f.offsetWidth,fh=f.offsetHeight,s=Math.max(TAP_SCALE.min,Math.min(TAP_SCALE.max,ui.camZoom||1)),
+    onWall=plan.facing!=="phone";
   var sp=tapSpotSolve(p,fw*s,fh*s,o,tapReachPx(),ui.tap.side,arc?[arc.box]:null);
   /* no free spot for the float with its picture: the same float without it (the words and the row) before docking at the foot */
-  if(!sp&&comp&&plan.picture!=="none"&&!ui.tap.slim){f.remove();d.remove();ui.tap.slim=true;ui.tap.enter=enter;tapPaint();return}
+  if(!sp&&plan.picture!=="none"&&!ui.tap.slim){f.remove();d.remove();ui.tap.slim=true;ui.tap.enter=enter;tapPaint();return}
   if(!sp){f.remove();d.remove();dock();return}
-  /* W's looks: Media's chooser over the float's words, just above its row, so the float keeps its size and its spot */
-  if(chooser&&!(act&&act.kind==="tiles")){f.insertAdjacentHTML("beforeend",chooser);var mc=f.lastElementChild,rw=f.querySelector(".tap-row,.tap-capp");mc.classList.add("tap-media--pop");
-    mc.style.bottom=(rw?fh-rw.offsetTop+(parseFloat(themeVar("--ts-space-1"))||4):fh).toFixed(0)+"px"}
-  var E=comp?tcpJoint(f,sp.b,sp.A,s):sp.E,knot=comp&&plan.place==="strings";
+  var E=tcpJoint(f,sp.b,sp.A,s),knot=plan.place==="strings";
   ui.tap.side=sp.side;ui.tap.spot={side:sp.side,len:sp.len,cm:sp.len/(tapReachPx()/(+D.app.onTap.line_cm||60)),s:s,wall:onWall,x:sp.b.x,y:sp.b.y,w:sp.b.w,h:sp.b.h,A:sp.A,E:E};
   f.insertAdjacentHTML("beforeend",tapTailHtml(sp.b,E,s));f.style.transform=s!==1?"scale("+s.toFixed(3)+")":"";
   /* the entrance's pivot: where the line meets the float (it grows from its marker's side); Fly: from the marker */
   f.style.setProperty("--ox",((E.x-sp.b.x)/s).toFixed(1)+"px");f.style.setProperty("--oy",((E.y-sp.b.y)/s).toFixed(1)+"px");
   f.style.setProperty("--fx",((sp.A.x-sp.b.x-sp.b.w/2)/s).toFixed(1)+"px");f.style.setProperty("--fy",((sp.A.y-sp.b.y-sp.b.h/2)/s).toFixed(1)+"px");
-  var mb=comp?tapModelBox(p):null;
+  var mb=tapModelBox(p);
   if(onWall){/* on the wall: the float, its line and the arc in a layer laid on the wall's plane (the camera's own transform) */
     var pl=document.createElement("div");pl.className="tap-plane";d.appendChild(pl);var m=camPlace(pl),sh=function(q){return{x:q.x+m.x,y:q.y+m.y}};
     pl.appendChild(f);f.style.left=(sp.b.x+m.x).toFixed(1)+"px";f.style.top=(sp.b.y+m.y).toFixed(1)+"px";var E2=tapDrawnTail(f,sp.b,E,s);ui.tap.spot.tip=E2;
-    pl.insertAdjacentHTML("afterbegin",comp?tcpLineSvg(sh(sp.A),sh(E2),plan,mb&&{x:mb.x+m.x,y:mb.y+m.y,w:mb.w,h:mb.h},s,knot):tapLineSvg(sh(sp.A),sh(E2),plan.line));
-    if(arc)pl.insertAdjacentHTML("beforeend",'<div class="tcp-arc">'+tcpArc(p,plan,btns,Af,band,1,m).html+'</div>');tapDepth(pl,f,sp,m,s,comp?plan:null)}
+    pl.insertAdjacentHTML("afterbegin",tcpLineSvg(sh(sp.A),sh(E2),plan,mb&&{x:mb.x+m.x,y:mb.y+m.y,w:mb.w,h:mb.h},s,knot));
+    if(arc)pl.insertAdjacentHTML("beforeend",'<div class="tcp-arc">'+tcpArc(p,plan,btns,Af,band,1,m).html+'</div>');tapDepth(pl,f,sp,m,s,plan)}
   else{/* facing the phone: its middle where the wall's spot is seen (kept inside the band), the line from the marker on the screen to its nearest edge */
     var c=camProject(sp.b.x+sp.b.w/2,sp.b.y+sp.b.h/2,0),bd=tapBand(),bs={x:Math.max(bd.x0,Math.min(bd.x1-sp.b.w,c.x-sp.b.w/2)),y:Math.max(bd.y0,Math.min(bd.y1-sp.b.h,c.y-sp.b.h/2)),w:sp.b.w,h:sp.b.h},Es=comp?tcpJoint(f,bs,sw,s):tapNear(bs,sw.x,sw.y);
     f.style.left=bs.x.toFixed(1)+"px";f.style.top=bs.y.toFixed(1)+"px";var tl=f.querySelector(".tap-tail");if(tl)tl.outerHTML=tapTailHtml(bs,Es,s);Es=tapDrawnTail(f,bs,Es,s);
-    var ms=mb&&tcpScreenBox(mb);d.insertAdjacentHTML("afterbegin",comp?tcpLineSvg(sw,Es,plan,ms,s,knot):tapLineSvg(sw,Es,plan.line));
+    var ms=mb&&tcpScreenBox(mb);d.insertAdjacentHTML("afterbegin",tcpLineSvg(sw,Es,plan,ms,s,knot));
     if(arc){var ar2=tcpArc(p,plan,btns,sw,band,1,{x:0,y:0});d.insertAdjacentHTML("beforeend",'<div class="tcp-arc">'+ar2.html+'</div>');ui.tap.arc={box:ar2.box,down:ar2.down}}
     ui.tap.spot.wall=false;ui.tap.spot.x=bs.x;ui.tap.spot.y=bs.y}
-  if(comp)tcpIdleApply(f,plan)}
+  tcpIdleApply(f,plan)}
 /* a flat-frame box seen on the screen (its corners through the pose) */
 function tcpScreenBox(b){var c=[[b.x,b.y],[b.x+b.w,b.y],[b.x,b.y+b.h],[b.x+b.w,b.y+b.h]].map(function(v){return camProject(v[0],v[1],0)}),xs=c.map(function(v){return v.x}),ys=c.map(function(v){return v.y});
   return{x:Math.min.apply(null,xs),y:Math.min.apply(null,ys),w:Math.max.apply(null,xs)-Math.min.apply(null,xs),h:Math.max.apply(null,ys)-Math.min.apply(null,ys)}}

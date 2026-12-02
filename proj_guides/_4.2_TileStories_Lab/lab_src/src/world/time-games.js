@@ -52,7 +52,7 @@ on("tc.closed",function(h){if(ui.guess&&h==="game"&&ui.guess.phase==="ask"&&audi
 
 /* ----- G4: Which came first? (Fun) ----- */
 function prItems(){return D.wall.pois.filter(function(p){return!p.soon&&(p.built||[]).length&&scopeShown(p,scopeNow())}).map(function(p){return{id:p.id,y:Math.min.apply(null,p.built.filter(function(y){return isFinite(+y)}).map(Number))}})}
-function prOffered(){return tgOnOf("pairs")&&audienceNow()==="fun"&&worldOn()&&ui.stop==="closed"&&!G.scene&&!G.story&&!ui.pairs&&pairRounds(prItems()).length>0}
+function prOffered(){return tgOnOf("pairs")&&audTrait("playFirst")&&worldOn()&&ui.stop==="closed"&&!G.scene&&!G.story&&!ui.pairs&&pairRounds(prItems()).length>0}
 function prStart(){var R=pairRounds(prItems());if(!R.length)return false;if(ui.tl)tlClose();ui.pairs={rounds:R,i:0,res:[],picked:""};prDraw();say(TXT("pr_title"),function(){},function(){});return true}
 function prPick(id){var X=ui.pairs;if(!X||X.picked)return;var r=X.rounds[X.i],ok=id===r.older;X.picked=id;X.res.push(ok);feedback(ok?"right":"tap");prDraw();say(TXT(ok?"pr_right":"pr_wrong"),function(){},function(){});
   setTimeout(function(){if(ui.pairs!==X)return;X.i++;X.picked="";if(X.i>=X.rounds.length){ui.pairsLast=X.res.slice();ui.pairs=null;var el=ph.querySelector(".tg");if(el)el.remove();say(fmt(TXT("pr_end_line"),fmtNum(X.res.filter(Boolean).length)),function(){},function(){});emit("pr.ended",X.res);return}prDraw()},motionOf("feedback")!=="play"?400:1400)}

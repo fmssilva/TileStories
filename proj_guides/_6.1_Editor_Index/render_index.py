@@ -7,6 +7,8 @@ the generated section by hand: change the JSON (Unity owns it from M1) and run t
 Usage (plain Python 3, no packages, no network):
     python render_index.py                 # rewrite the generated section of EDITOR_INDEX.md in place
     python render_index.py --check         # exit 1 if EDITOR_INDEX.md is not what the JSON renders (for a test or CI)
+Every run first checks each data key (a node's and a row's) against the Lab's model: a D./P. path no Lab module defines (an assignment, an
+object literal's key; a path under a value the code makes is open) is a named error, and nothing is written.
     python render_index.py --stdout        # print the generated section only
     python render_index.py --json PATH --md PATH   # other locations (default: Unity's PoiEditor/EditorIndex.json, the Lab's EDITOR_INDEX.md)
 """
@@ -252,27 +254,141 @@ def render(data):
     return "\n".join(out) + "\n"
 
 
-def lab_roots():
-    """The roots of the Lab's D and P models: every D.<x> and P.<x> its modules name."""
-    roots = set()
+IDENT = r"[A-Za-z_$][\w$]*"
+# an assignment to a path of the Lab's roots: D, P or D.x.y (a computed member after it: [k])
+ASSIGN = re.compile(r"(?<![\w$.])([DP](?:\." + IDENT + r")*)\s*(\[[^\]]*\])?\s*=(?!=)")
+KEY = re.compile(r'"([^"]*)"|\'([^\']*)\'|(' + IDENT + r'|\d+)')
+
+
+def skip_ws(s, i):
+    """Skip blanks, commas and comments."""
+    while i < len(s):
+        if s[i] in " \t\r\n,":
+            i += 1
+        elif s.startswith("/*", i):
+            j = s.find("*/", i + 2)
+            i = len(s) if j < 0 else j + 2
+        elif s.startswith("//", i):
+            j = s.find("\n", i)
+            i = len(s) if j < 0 else j + 1
+        else:
+            break
+    return i
+
+
+def skip_str(s, i):
+    q = s[i]
+    i += 1
+    while i < len(s) and s[i] != q:
+        i += 2 if s[i] == "\\" else 1
+    return i + 1
+
+
+def obj_keys(s, i, base, out, opened):
+    """The object literal at s[i] ('{'): each key's path under base (nested literals too). A value that is not a plain literal (a call,
+    a variable, an array) leaves its path open: anything under it is the code's to make."""
+    i += 1
+    while i < len(s):
+        i = skip_ws(s, i)
+        if i >= len(s) or s[i] == "}":
+            return i + 1
+        if s[i] in ")]":
+            return i
+        start = i
+        if s.startswith("...", i):
+            opened.add(base)
+        m = KEY.match(s, i)
+        if m:
+            j = skip_ws(s, m.end())
+            if j < len(s) and s[j] == ":":
+                key = base + "." + (m.group(1) or m.group(2) or m.group(3))
+                out.add(key)
+                i = skip_ws(s, j + 1)
+                if i < len(s) and s[i] == "{":
+                    i = obj_keys(s, i, key, out, opened)
+                    continue
+                if not re.match(r'[-\d"\'tfn]', s[i:i + 1]):
+                    opened.add(key)
+        depth = 0
+        while i < len(s):
+            if s.startswith("/*", i) or s.startswith("//", i):
+                i = skip_ws(s, i)
+                continue
+            c = s[i]
+            if c in "\"'`":
+                i = skip_str(s, i)
+                continue
+            if c in "([{":
+                depth += 1
+            elif c in ")]}":
+                if depth == 0:
+                    break
+                depth -= 1
+            elif c == "," and depth == 0:
+                break
+            i += 1
+        if i == start:
+            return i
+    return i
+
+
+def lab_paths():
+    """Every D./P. path the Lab's modules define (an assignment, an object literal's keys, each prefix) and the open ones (a value the code
+    makes: a call, a variable, an array, a computed member, a declared field's cells)."""
+    defined, opened = set(), set()
     for dirpath, _, files in os.walk(LAB_SRC):
         for f in files:
-            if f.endswith(".js"):
-                with open(os.path.join(dirpath, f), encoding="utf-8") as fh:
-                    roots.update(re.findall(r"\b([DP]\.[A-Za-z_]+)", fh.read()))
-    return roots
+            if not f.endswith(".js"):
+                continue
+            with open(os.path.join(dirpath, f), encoding="utf-8") as fh:
+                s = fh.read()
+            for m in ASSIGN.finditer(s):
+                p = m.group(1)
+                defined.add(p)
+                if m.group(2):
+                    opened.add(p)
+                    continue
+                j = skip_ws(s, m.end())
+                if j < len(s) and s[j] == "{":
+                    obj_keys(s, j, p, defined, opened)
+                elif not re.match(r'[-\d"\'tfn]', s[j:j + 1]):
+                    opened.add(p)
+            for m in re.finditer(r'Object\.assign\(([DP](?:\.' + IDENT + r')*)\s*,\s*(?=\{)', s):
+                obj_keys(s, m.end(), m.group(1), defined, opened)
+            for m in re.finditer(r'scopeDeclare\("([DP]\.[^"]+)"', s):
+                opened.add(m.group(1))
+    for p in list(defined):
+        q = p.split(".")
+        for k in range(2, len(q)):
+            defined.add(".".join(q[:k]))
+    return defined, opened
+
+
+def key_found(key, defined, opened):
+    """A data key the Lab's model holds: defined, or under an open path ("*" or "[]" a list's item)."""
+    key = key.replace("[]", ".*")
+    if key in defined:
+        return True
+    q = key.split(".")
+    for k in range(len(q) - 1, 0, -1):
+        pre = ".".join(q[:k])
+        if pre in opened or (pre in defined and q[k] == "*"):
+            return True
+    return False
 
 
 def bad_data_keys(data):
-    """Every data key (a node's or a row's) whose D/P root the Lab's model lacks."""
-    roots, bad = lab_roots(), []
-    if not roots:
+    """Every data key (a node's or a row's; a list of keys separated by commas) that names a D./P. path the Lab's model lacks, by name."""
+    if not os.path.isdir(LAB_SRC):
         return ["the Lab's src was not found: " + LAB_SRC]
+    defined, opened = lab_paths()
+    bad = []
 
-    def check(where, key):
-        m = re.match(r"^([DP]\.[A-Za-z_]+)", key or "")
-        if m and m.group(1) not in roots:
-            bad.append(where + ": " + key)
+    def check(where, keys):
+        for key in re.split(r",\s*", keys or ""):
+            key = key.strip()
+            if re.match(r"^[DP]\.", key) and not key_found(key, defined, opened):
+                bad.append(where + ": " + key)
 
     def walk_rows(rows):
         for r in rows:
@@ -303,7 +419,7 @@ def main():
         data = json.load(f)
     bad = bad_data_keys(data)
     if bad:
-        sys.stderr.write("data keys whose root the Lab's D/P model lacks:\n  " + "\n  ".join(bad) + "\n")
+        sys.stderr.write("data keys the Lab's D/P model lacks (%d; a row's key must name a path a Lab module defines):\n  " % len(bad) + "\n  ".join(bad) + "\n")
         return 1
     gen = render(data)
     if a.stdout:

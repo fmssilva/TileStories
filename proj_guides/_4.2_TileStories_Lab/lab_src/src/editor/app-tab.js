@@ -101,7 +101,12 @@ function appFreeRows(){var sc=appFreeScope(),t=themeResolve(sc.mode,themePicks()
    Guide › 7.4 › Overall › Talkativeness, by Audience × Visit length with the scope bar) */
 function appAudienceTable(){var cell=function(a,f,opts){return psel("D.app.audiences."+a+"."+f,opts)};
   var rows=[["Age band",function(a){return '<span class="ro">'+(a==="fun"?"7-11":"12+")+'</span>'},"Derived, never set: Fun is 7-11, Expert 12+."],
-    ["The mascot",function(a){return cell(a,"mascotLife",[["","The guide's"],["lively","Lively"],["calm","Calm"]])},"The mascot's liveliness for this audience; the guide's own (Guide › the mascot › Liveliness) when empty."]];
+    ["The mascot",function(a){return cell(a,"mascotLife",[["","The guide's"],["lively","Lively"],["calm","Calm"]])},"The mascot's liveliness for this audience; the guide's own (Guide › the mascot › Liveliness) when empty."],
+    /* its traits (round L2c): what behaviour reads instead of the audience's name, content only */
+    ["Play first",function(a){return pseg("D.app.audiences."+a+".traits.playFirst",["true","false"],["Yes","No"])},"Trait: the games and play offers before the tours (Explore's order starts so for it; the wall's play: Under the river, the pairs). Content, never a look."],
+    ["Time in plain words",function(a){return pseg("D.app.audiences."+a+".traits.plainTime",["true","false"],["Yes","No"])},"Trait: the city through time told plainly: no eras on the band, a stop's own plain name (its Fun name), the day's hours by name."],
+    ["Distances",function(a){return pseg("D.app.audiences."+a+".traits.distance",["metres","steps"],["Metres","Steps"])},"Trait: how far a place is, in metres or in steps."],
+    ["Rewards",function(a){return pseg("D.app.audiences."+a+".traits.rewards",["score","stamps"],["A score","Stamps"])},"Trait: the end of a visit counts a score (Places seen n of m) or stamps."]];
   rows=pipe("appAudienceRows",rows);
   /* one foldout per audience (call 75 d, edit in place): its line names it, its age band and whether it is the default; opened, its rows */
   return PROFILE_AUDIENCES.map(function(a){return fo("aud:"+a,'<b>'+esc(AUDN[a])+'</b> <span class="uses">· '+(a==="fun"?"7-11":"12+")+'</span>'+(a===D.app.defaultAudience?' <span class="sub">· the default</span>':""),null,function(){
@@ -112,8 +117,12 @@ function appAudienceTable(){var cell=function(a,f,opts){return psel("D.app.audie
    2.2's Priority) and, for every level, what is prepared beyond it (D.app.depth: the next hierarchy level(s) of places shown, the next
    importances one tap away on the card). One foldout each, its line its name and its real time */
 var LENGTH_NAMES={quick:"Quick",classic:"Normal",deep:"Deep"};
+/* the traits (round L2c) change what behaviour reads (the order, the words, the play), not a drawing: behaviour for the self-test */
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.(audiences|times)\\.\\w+\\.traits\\.|"));
 function appTimeTable(){var mins=vtLevelMins();return PROFILE_LENGTHS.map(function(k){var d=depthOf(k);return fo("len:"+k,'<b>'+LENGTH_NAMES[k]+'</b> <span class="uses">· importance 1-'+DEPTH_LEVELS[k]+' · the wall tour about '+mins[k]+' min</span>'+(k===D.app.defaultLength?' <span class="sub">· the default</span>':""),null,function(){
     return rowRo("Tells","importance 1-"+DEPTH_LEVELS[k]+(k==="deep"?" (everything)":"")+" · its cards keep 1-"+d.imp+" (the next one tap away)","Code tokens (round P10.7t): "+PROFILE_LENGTHS.map(function(x){return LENGTH_NAMES[x]+": importance 1-"+DEPTH_LEVELS[x]}).join(" · ")+". The visitor sets the time; nothing is cut for them. Each block's importance is its dropdown (Places › the POI › Card, Guide script).")+
+      row("Asides",pseg("D.app.times."+k+".traits.asides",["true","false"],["Told","None"]),"Trait: a story's callback at a link and its end's question, told at this Depth or not (Quick: none). Content, never a look.")+
+      row("A wall scene plays on",pseg("D.app.times."+k+".traits.scenes",["wall","region"],["The whole wall","Its place's region"]),"Trait: where a scene of the wall plays at this Depth: the whole wall, or its place's region only (Quick's, as on a low-tier phone).")+
       row("Places",pslider("D.app.times."+k+".places",0,10,1),"The highest hierarchy rank its places go to (Marker Config › 2.2's Priority: 1 the hubs); 0 = every level. With what is prepared beyond (below), the places shown at this Depth: on the wall, in the search, the pointers and the lists. Now: "+(d.rankPrep>=LEVEL_RANK_NONE?"every level":"ranks 1-"+d.rankPrep)+".")},3)}).join("")+
     row("Prepared beyond · levels",pslider("D.app.depth.extraLevels",0,3,1),"How many more hierarchy levels of places than a Depth asks for are shown, so the visitor can still explore beyond it (call 147 a); they show as quieter markers with no name, the Depth's own places leading (call 153 d). Default +1.")+
     row("Prepared beyond · importance",pslider("D.app.depth.extraImp",0,4,1),"How many more importance numbers than a Depth tells a card keeps one tap away (More about this place, in place, in the author's order); each further tap opens as many more, to the place's end (call 153 d). Default +2: a Quick card shows 1-3, its first More opens 4-5, the next 6-7.")}
@@ -346,11 +355,11 @@ rowDemos({
   "D.app.theme.focus":{stop:"half",wait:0,act:function(){var b=ph.querySelector(".ts-navbar button");if(b)b.focus({focusVisible:true})},ring:".ts-navbar"},
   "D.app.theme.density":{view:"explore",stop:"closed",wait:0,ring:".xp-list .ts-list"},
   "D.app.theme.glass":{wall:true,wait:0,ring:".mn-bar"},
-  "D.app.theme.depth":{wait:0,act:function(){appTapDemo(25)},ring:".tapc .tap-tag"},
+  "D.app.theme.depth":{wait:0,act:function(){appTapDemo(25)},ring:".tapc .tap-float"},
   "D.app.theme.voice":{wait:0,act:function(){startShow(null,true)},ring:".st-t"},
-  "D.app.theme.motif":{wait:0,act:function(){appTapDemo(0)},ring:".tapc .tap-tag"},
+  "D.app.theme.motif":{wait:0,act:function(){appTapDemo(0)},ring:".tapc .tap-float"},
   "D.app.theme.buttons":{wait:0,act:function(){appTapDemo(0)},ring:".tapc .tap-row"},
-  "D.app.theme.wobble":{wait:0,act:function(){appTapDemo(0)},ring:".tapc .tap-tag"},
+  "D.app.theme.wobble":{wait:0,act:function(){appTapDemo(0)},ring:".tapc .tap-float"},
   "D.app.theme.motion":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .ts-opener__strip|"+secSel("stories")},
   "D.app.motion.reduced":{stop:"half",wait:0,act:function(){setProfile("motion","reduced");renderAll(true);var g=scr.querySelector('[data-go="story"]');if(g)g.click()},ring:".hero|.gsec"}});
 /* an audience's row: the phone previews that audience (P.profile, the profile bar shows it); a time's row: Settings, at that time. The

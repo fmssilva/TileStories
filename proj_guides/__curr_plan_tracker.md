@@ -1,17 +1,25 @@
-# Plan tracker: Lab round L2b -- Wall · the On-tap composer (branch unity/m2-services, Lab paths + EditorIndex.json 1.3.5 / 1.2.5 / M2 rows)
+# Plan tracker: Lab round L2c -- Services and the app shell, L2's hand-off (branch unity/m2-services, Lab paths + EditorIndex.json 1.1 / 1.2.5 / 1.3.x / 1.4 / 1.5 rows)
 
-Brief: `__AI_worker.md` "And now: Lab round L2b". GATE: build 0 red. Searches: --find "on tap compose" / "recipe", "idle bob sway" / "loop slot", "frame guard" / "frame budget"; grep TAP_|tapPaint|effectPolicy|placement|onTap.line.
-Decisions: the composer draws the Immersive card look's float (the default pick); W's other looks stay; D.app.onTap.line/.picture/.primary/.placement migrate into parts (Line, Picture, Button look, Facing); override = design cell "recipe" | an option.
+Brief: `__AI_worker.md` "And now: Lab round L2c". GATE: build 0 red (41 s). Heavy lock shared with Unity T1.
+Searches: grep actionDef|ACTION\[|itemList|MAIN_BAR|GD_BUTTONS|GD_BTN_WORD|NET_FEATURES|netForm|D.card.fb|audienceNow()===|lengthNow()===|render_index.
+Decisions: one ACTION registry with scopes on every action; itemList gains a registry option (actions | sections); SECTION registry (host = scope: onboarding, settings, explore); Explore sections a cell per Audience; guidance button = action key + its words (btnWord); offline forms registry services/offline.js (early); D.card.fb -> D.app.cues (Unity UiCueSettings shape, camelCase); traits on D.app.audiences.* / D.app.times.*; render_index data keys checked by a static scan (node + acorn) of D/P paths.
 
-- [x] 1 world/on-tap-compose.js: 12 part registries (Def: key, name, unity, needs, cost, fallback), 9 recipes, resolver (order, needs, fallback, named warnings), design cells, TAP_DECL (hinge 30, line 3 + 2, ring 24, joint 9)
-- [x] 2 Drawing (on-tap.js|css): bodies, pictures, buttons place + look, layers, lines (route, x-ray, ring, joint), marker mode (world.js hook), sub-buttons, facing + hinge, entrances, idle (effects kind idle, hit area at rest, hold 1 s, loop slot), tokens (core/theme.js)
-- [x] 3 Editor 1.3.5: Recipe row, Compose foldout (12 rows, dot + Back to the recipe, warnings), passive declarations; Places › a place's Marker with a model; frame guard rows on 1.2.5
-- [x] 4 Console: ontap_recipes, ontap_matrix, ontap_turn, ds_frameguard
-- [x] 5 Prints R3_ontap/prints/lab/: recipes x 4 looks at 0/45, sunlit, Media open per sub mode
-- [x] 6 L2 items: test13d consent; test10g retired; tag + docked summary on the kit Card; dark surface-2 linear-light check
-- [x] 7 M2 rows decided + Vibration row (EditorIndex.json); 1.3.5 rows; render_index --check
-- [x] 8 Tests (lock): test15n new + MUTATE; test15j, test15k, test10x, test10y, runtest8 -tabs app
-- [x] 9 Docs: PROTOTYPE_STRUCTURE rows, tests/README, headers
+- [x] 0 Addendum: the Plano tab (editor/plan-tab.js, build.py parses _6.0 §4.2 + §5)
+- [x] A2 Addendum 2: On tap one model (12 recipes, W's looks merged, levels/places pick recipes)
+- [x] A3 Addendum 3: the old On-tap rows retired/migrated in the index
+- [x] 1 (i) Action bar: 7 app actions registered by their owners; D.app.main.buttons.items = ItemRefs; itemList on 1.3.4 (max 5, < 2 hides)
+- [x] 2 (k) SECTION registry + itemList(registry) on Onboarding questions, Quick icons, Settings areas, Explore sections (per Audience)
+- [x] 3 (j) Guidance buttons: show, hunt actions; GD_BUTTONS/GD_BTN_WORD gone; pick from registry (scope guide)
+- [x] 4 (a) Mini player in the dock's Mini slot x 4 Looks; 1.3.4 row; prints
+- [x] 5 (l) Offline forms registry + Without a network rows per form; screens; console scene
+- [x] 6 (m) D.card.fb -> D.app.cues; 1.4 refers to 1.2.5; Settings Sounds / Vibration
+- [x] 7 (n) Audience + depth traits on 1.1; readers; sample branches moved
+- [x] 8 (e) _4.12 refresh + bulk OK page (PT-PT, prints)
+- [x] 9 (o) render_index.py: every data key in D/P
+- [x] 10 Fredoka l stem at 28/56/112 on ds_approve
+- [~] 11 test13d: [wake]/[doors] stale (topic route door) fixed; [continue], [ambient], [marks] still red (hand-off)
+- [x] Index rows, PROTOTYPE_STRUCTURE, tests/README, headers
+- [ ] Tests (lock): new test15o + MUTATE; test15k, test10x, test10y, test13d, test11x, test11y, test9ja, test15i, runtest8 -tabs app
 
 ---
 

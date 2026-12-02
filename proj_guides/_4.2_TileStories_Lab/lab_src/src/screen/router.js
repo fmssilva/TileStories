@@ -15,14 +15,25 @@
      to it (the screens above it leave the history), so the history never loops.
    - Action views by key (actionDef / doAction): what a tap on a point can open, by On tap's keys (card, tour, ask; P4 and P5
      add model_screen, pano, then_now...). */
-var SCREEN={},OVERLAY={},ACTION={};
+var SCREEN={},OVERLAY={},ACTION={},SECTION={};
 ui.stop="closed";ui.history=[];ui.overlays=[];
 function screenDef(id,spec){SCREEN[id]=spec}
 function overlayDef(id,spec){OVERLAY[id]=spec}
-/* the app's one action registry (Unity PROPOSED: ActionRegistry, domains register into it): spec {name, run(id, why, place, from), and for a
-   button that offers it (On tap's rows, App › 1.3): icon, word (its default look and words), offers(p) (the place offers it), stays (On tap
-   stays open)} */
+/* the app's one action registry (Unity: ActionRegistry, Services.Ui; _6.13 kit's ActionDef), domains register into it: spec {name, run(id,
+   why, place, from), scopes (the lists it may be picked in: place (On tap), app (the action bar, the quick icons), guide (a guidance item's
+   button); one declaring none fits every list), and for a button that offers it: icon, word (its default look and words), offers(p) (the
+   place offers it), stays (On tap stays open), face (it draws its own face, never a line icon: the ✦)}. Every item list (editor/kit.js itemList) picks from it by scope (App › 1.3.1 lists them) */
 function actionDef(key,spec){ACTION[key]=spec}
+/* the screens' sections (round L2c; Unity: SectionRegistry, Services.Ui): a host screen's parts its author orders in an item list (editor/kit.js
+   itemList, registry "section"): onboarding (Choose's questions), settings (its areas), explore (its sections); a domain registers its own.
+   spec {name (the Editor's), word (its heading's words, edited at its owner), draw(ctx) the html, offers(ctx) (shown now; none = always),
+   rows() (its options, drawn inside its item in the Editor), on (the path of its own On / Off, when it has one), at ([label, path, node,
+   foldout]: its On is switched in another element), fixed (never off: why)} */
+function sectionDef(host,key,spec){(SECTION[host]=SECTION[host]||{})[key]=spec}
+// The sections a list shows now, in its order: on, registered for the host, offered
+function sectionsOf(host,list,ctx){var R=SECTION[host]||{};return(list||[]).filter(function(it){var s=it&&R[it.section];return s&&it.on!==false&&(!s.on||getPath(s.on)!==false)&&(!s.offers||s.offers(ctx))}).map(function(it){return it.section})}
+// The html of a host's sections, in its list's order
+function sectionsHtml(host,list,ctx){var R=SECTION[host]||{};return sectionsOf(host,list,ctx).map(function(k){return R[k].draw(ctx)||""}).join("")}
 function screenHtml(){return SCREEN[ui.view].draw()}
 function screenChanged(d){emit("screenChanged",d)}
 /* go to a screen; o.stop: the card sheet's stop with it (one change); o.reset: a new history (the app's home); o.draw: redraw now */
@@ -64,13 +75,13 @@ overlayDef("try",{name:"Things to try"});
 overlayDef("howknow",{name:"How we know (a reconstruction's evidence)"});
 overlayDef("credits",{name:"Credits (Settings › About)"});
 /* On tap's actions this Lab has (W's keys, data/ACTIONS): the card at its opening stop (from Explore, without the camera: Full) */
-actionDef("card",{name:"Open the card",icon:"lines",word:"tap_story",run:function(id,why,place){if(id&&!pointOpen(id))return false;
+actionDef("card",{name:"Open the card",icon:"lines",word:"tap_story",scopes:["place","guide"],run:function(id,why,place){if(id&&!pointOpen(id))return false;
   goScreen("main",{stop:cameraOn()?D.card.cardCfg.openAt:"full"});feedback("open");uiEnterArm("card");renderPhone(false);emit("card.opened",why||"marker",place||null);return true}});
 /* the tour's stage (call 106 a, G3): On the wall (world/world-tour.js answers tour.stage with the wall's place it can play on, without
    the camera on the rest view of the wall's photo) starts it in the world, the card closed; else in the card, as before */
-actionDef("tour",{name:"Start a tour here",icon:"tour",word:"tap_guide",run:function(id,why,place,from){if(id&&!pointOpen(id))return false;if(place)albumFind(place);
+actionDef("tour",{name:"Start a tour here",icon:"tour",word:"tap_guide",scopes:["place","guide"],run:function(id,why,place,from){if(id&&!pointOpen(id))return false;if(place)albumFind(place);
   var wp=firstAnswer("tour.stage",place,id);if(wp){emit("tour.toWall",wp);if(ui.view!=="main"||ui.stop!=="closed")goScreen("main",{stop:"closed"});renderPhone(false);startTour(from);return true}
   if(ui.view!=="main"||ui.stop==="closed")goScreen("main",{stop:cameraOn()?"half":"full"});renderPhone(false);startTour(from);return true}});
 /* the guide on a place (On tap's Guide, round M2: Tour and Ask in one): its tour when it has a card, else Ask about the view */
-actionDef("guide",{name:"The guide on this place (its tour, else Ask)",icon:"spark",word:"tap_guide",run:function(id,why,place,from){return doAction(id?"tour":"ask",id,why,place,from)}});
-actionDef("ask",{name:"Ask the guide",icon:"chat",word:"tap_guide",run:function(id,why){if(ui.view!=="main")goScreen("main",{stop:"closed"});openOverlay("ask");renderPhone(true);emit("view.opened",why||"an action");return true}});
+actionDef("guide",{name:"The guide on this place (its tour, else Ask)",icon:"spark",word:"tap_guide",scopes:["place"],run:function(id,why,place,from){return doAction(id?"tour":"ask",id,why,place,from)}});
+actionDef("ask",{name:"Ask the guide",icon:"chat",word:"tap_guide",scopes:["place","guide","app"],run:function(id,why){if(ui.view!=="main")goScreen("main",{stop:"closed"});openOverlay("ask");renderPhone(true);emit("view.opened",why||"an action");return true}});

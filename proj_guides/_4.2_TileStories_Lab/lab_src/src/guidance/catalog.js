@@ -376,8 +376,10 @@ var GD_EVENT_MS=20000;
 var GD_FOCUS=[["none","None"],["glint","Glint"],["ring","Ring"],["spotlight","Spotlight"]];
 var GD_STEP_FOCUS=[["tour","As the tour's Focus"],["spotlight","Spotlight"],["ring","Ring"],["none","None"]];
 var GD_GOES=[["beside","Beside it"],["stays","Stays"],["walk","Walks to it"]];
-var GD_BUTTONS=[["none","None"],["show","Show me"],["tour","Start the tour"],["card","Open the card"],["view","Ask about the view"],["hunt","Start the hunt"]];
-var GD_BTN_WORD={show:"gd_btn_show",tour:"gd_btn_tour",card:"gd_btn_card",view:"gd_btn_view",hunt:"gd_btn_hunt"};
+/* a tip's Button (round L2c): an action of the app's one registry (screen/router.js actionDef, scope guide: Show me and Start the hunt
+   registered by guidance/present.js; the card, the tour, Ask by the router), its words the item's btnWord, else the action's. None: no chip */
+function gdButtonOpts(){return[["none","None"]].concat(itemListActs("guide").map(function(k){return[k,ACTION[k].name||k]}))}
+function gdButtonName(k){return!k||k==="none"?"None":ACTION[k]?ACTION[k].name:k+" (missing: no such action)"}
 var GD_FORMS=[["tip","Tip"],["invitation","Invitation"],["remark","Remark"],["moment","Moment"]];
 /* a Moment's prop (Azu's: the Rive file's states in Unity) */
 var GD_PROPS=[["water","A glass of water"],["cookie","A cookie"]];
@@ -398,7 +400,7 @@ function gdNameOf(t,v){return((t.filter(function(x){return x[0]===v})[0])||[0,v]
 /* the gesture a target asks for (the ghost finger): a tap on a marker, a point or the ✦; a drag across a Before / After; a swipe on a strip */
 var GD_GESTURE={marker:"tap",middle:"tap",point:"tap",gbtn:"tap",ba:"drag",strip:"swipe",pause:"tap"};
 var GD_GESTURE_WORDS={tap:"a tap",drag:"a drag across",swipe:"a swipe"};
-var GD_TIP_DEF={dim:0.4,gesture:false,button:"none",event:"card",pokes:0,idleFor:0,visitIs:"",hasUsed:"",notUsed:"",lively:false,notSolemn:false,notAfter:0,prop:"water",talkFor:0,beforeEnd:false,latePause:0,pick:"turn",
+var GD_TIP_DEF={dim:0.4,gesture:false,button:"none",btnWord:"",event:"card",pokes:0,idleFor:0,visitIs:"",hasUsed:"",notUsed:"",lively:false,notSolemn:false,notAfter:0,prop:"water",talkFor:0,beforeEnd:false,latePause:0,pick:"turn",
   afterDismiss:"wait",expires:"target",onScreen:"auto",onScreenS:6,mustSee:true,spoken:"kind",points:false,focus:"none",goes:"stays",tap:"close",form:"tip",when:"pause",screen:"wall",stillFor:0,afterPrev:0,notBefore:0,
   importance:3,essential:false,shows:"visit",max:1,again:0,doneWhen:"",teaches:"",duringTour:"never",along:"kind",about:"nothing",saysBack:""};
 /* round 8: a page's own fields (the Page form): its kind (hello, aud, camera, wall, or a custom page), its title and line, up to 2 buttons
@@ -441,7 +443,7 @@ function gdGestureWords(it){var g=gdGestureOf(it);return g?" The ghost finger sh
 function gdOnlyWords(it){var w=[];if(it.screen==="card")w.push("only on a card");w=w.concat(gdTagWords(it));if(it.visitIs)w.push("only on "+gdNameOf(GD_VISIT_IS,it.visitIs).toLowerCase());
   if(it.hasUsed)w.push("only once "+gdNameOf(GD_USED,it.hasUsed));if(it.notUsed)w.push("only until "+gdNameOf(GD_USED,it.notUsed));if(+it.notAfter>0)w.push("not after "+it.notAfter+" s of the visit");return w}
 /* the look, in words, after the read-back */
-function gdLookWords(it){var f=gdFocusNow(it),g=gdGestureOf(it),b=it.button&&it.button!=="none"?gdNameOf(GD_BUTTONS,it.button):"";
+function gdLookWords(it){var f=gdFocusNow(it),g=gdGestureOf(it),b=it.button&&it.button!=="none"?gdButtonName(it.button):"";
   return" Look: "+gdNameOf(GD_FORMS,it.form).toLowerCase()+", "+(it.goes==="walk"?"The mascot walks to it":it.goes==="beside"?"The mascot hops beside it":"The mascot stays")+(it.points?" and points":"")+", focus "+gdNameOf(GD_FOCUS,f)+
     (f!==it.focus?" (a Spotlight shows as a Ring: "+gdSpotWhy(it).replace(/^Spotlight /,"")+")":"")+(g?", the ghost finger shows "+GD_GESTURE_WORDS[g]:"")+(b?", its button “"+b+"”":"")+"."}
 /* every line an item can say (its variants, a point with a card's own, the returning visitor's, each audience's) */
@@ -469,7 +471,7 @@ function gdNever(it){var r=[],k=gdKindOf(it),g=gdGroupOf(it),ab=gdNameOf(GD_ABOU
 var GD_TEMPLATES=[
   {id:"control",name:"Tip about a control",f:{label:"New tip about the ✦",about:"gbtn",points:true,focus:"ring",gesture:true,tap:"menu",importance:3,shows:"upto",max:2,again:60,notBefore:30},en:"Anything else? Tap {button}.",pt:"Mais alguma coisa? Toque em {button}."},
   {id:"remark",name:"Remark about the point in view",f:{label:"{point}: a new remark",perPoint:true,form:"remark",about:"point",goes:"beside",points:true,when:"settle",stillFor:1.2,tap:"remark",importance:2,shows:"visit"},en:"{point}: see how the blue catches the light.",pt:"{point}: veja como o azul apanha a luz."},
-  {id:"tour",name:"Offer a tour",f:{label:"New tour offer for {point}",form:"invitation",about:"middle",goes:"beside",points:true,tap:"tour",button:"tour",stillFor:1.2,importance:3,shows:"visit",doneWhen:"tour",teaches:"tour",along:"late"},en:"{point} has a story. Shall I tell it?",pt:"{point} tem uma história. Conto-lha?"},
+  {id:"tour",name:"Offer a tour",f:{label:"New tour offer for {point}",form:"invitation",about:"middle",goes:"beside",points:true,tap:"tour",button:"tour",btnWord:"gd_btn_tour",stillFor:1.2,importance:3,shows:"visit",doneWhen:"tour",teaches:"tour",along:"late"},en:"{point} has a story. Shall I tell it?",pt:"{point} tem uma história. Conto-lha?"},
   /* round 12: a Breather (Fun › On the tour): a beat of the tour, Azu's prop and the chips Go on / A question first */
   {id:"moment",name:"Breather",f:{label:"New breather",form:"beat",beat:"breather",prop:"water",props:"date",place:"between",answers:"chips",waits:8,talkFor:90,calm:false,game:false,importance:2,shows:"visit"},en:"Arms tired? Lower the phone a moment, I'll wait.",pt:"Braços cansados? Baixe o telemóvel um momento, eu espero."},
   {id:"step",name:"Step of a sequence",f:{label:"New step",about:"marker",goes:"beside",points:true,focus:"ring",gesture:true,stillFor:1.2,afterPrev:20,importance:3,shows:"until",max:2,again:30,doneWhen:"card",teaches:"card"},en:"Now tap the glowing marker.",pt:"Agora toque no marcador aceso."},

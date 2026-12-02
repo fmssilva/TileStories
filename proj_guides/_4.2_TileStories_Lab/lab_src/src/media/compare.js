@@ -65,7 +65,7 @@ function compareScreen(){var pt=ui.compare&&ui.compare.point||(ui.m&&ui.m.poi)||
   return mediaViewHtml(TXT("compare_title"),mediaViewName(ui.compare,pt),compareHtml(cfg,st&&st.o,"full"))}
 screenDef("compare",{name:"Compare, full screen",draw:compareScreen,over:"main"});
 /* On tap's Then & now (the router's action view, W's key): the place's Compare full screen, over the wall */
-actionDef("then_now",{name:"Then & now",icon:"compare",word:"tap_then_now",offers:function(p){return!!compareBlockOf(p.card)},run:function(id,why,place){compareOpen(id,"tap",place);return true}});
+actionDef("then_now",{name:"Then & now",icon:"compare",word:"tap_then_now",scopes:["place"],offers:function(p){return!!compareBlockOf(p.card)},run:function(id,why,place){compareOpen(id,"tap",place);return true}});
 /* ----- the Editor: the place's Compare, in its block's foldout on Places › 3.3.7 (its one configuration; the card's block and On tap read it) ----- */
 COMP["pl:media"]=["Places","Media"];
 blockMediaDef("before_after","pl:media",function(b0,i0){var i=b0&&b0.kind==="before_after"?i0:-1;if(i<0)D.poi.card.forEach(function(b,j){if(i<0&&b.kind==="before_after")i=j});   /* drawn in its block's foldout (3.3.7, P6.5): that block */

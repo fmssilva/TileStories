@@ -27,7 +27,7 @@ function camGeom(){var wl=curWall(),W=ph.offsetWidth,H=ph.offsetHeight,k=Math.ma
    the route's, search's and the summary card's): "→ 2 m" (Fun: "→ 3 big steps"), "" when the wall's scale is not verified (Places › 3.1:
    a wrong scale never shows a wrong distance), no camera, or there. Unity (PROPOSED): WallGeometry's distance */
 function wallFar(place){var w=rtWall(),h=rtHere(),p=placeById(place);if(!w.verified||h==null||!p)return"";var m=routeMetres(p.pos,w)-h,a=Math.abs(m);if(a<0.5)return"";
-  return(m<0?"← ":"→ ")+(audienceNow()==="fun"?fmt(TXT("rt_far_steps"),fmtNum(Math.max(1,Math.round(a/ROUTE_WAY.step_m)))):fmt(TXT("rt_far_m"),fmtNum(Math.round(a))))}
+  return(m<0?"← ":"→ ")+(audTrait("distance")==="steps"?fmt(TXT("rt_far_steps"),fmtNum(Math.max(1,Math.round(a/ROUTE_WAY.step_m)))):fmt(TXT("rt_far_m"),fmtNum(Math.round(a))))}
 /* the visitor's place along the authored wall (the Wall Locator's You, merge P6.0): the middle of what the camera sees, as a share of the
    wall's width (0 to 1); null when the camera is off or sees another wall. Unity: the AR camera's pose projected on WallConfigData's plane */
 function visitorAlongWall(){if(!cameraOn()||LAB.wall!=="lisbon")return null;var g=camGeom();return g.dw?Math.max(0,Math.min(1,(g.W/2-g.ox)/g.dw)):null}

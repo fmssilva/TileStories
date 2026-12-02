@@ -10,10 +10,9 @@ edPart("ap:start",function(){var SP="D.app.start";return fo("ap:start",'Start <s
     row("Loading lines",pseg(SP+".lines",["true","false"],["On","Off"]),"A line of humour under the tiles loader while the app loads (W's “Painting the tiles… mind your head on the 3D.”).",true)+ownbar("ap:start")+ownPanels("ap:start")},2)});
 edPart("ap:onb",function(){var O="D.app.onboarding";return fo("ap:onb",'Choose <span class="sub">· the first pages\' questions, and where each is asked: the style, who, how long, interests, together</span>',null,function(){
   return note("The first pages' second page (First pages, below, runs the sequence, its Skip and its memory). Each answer is the visitor's pick of the same profile the scope bar and Settings show. Who's exploring is asked here when Where to ask (above) is At the app's start; with no question the page is skipped.")+
-    row("Ask the style",pseg(O+".askStyle",["true","false"],["On","Off"]),"Pick a look: Premium or Playful, the page restyling as it is picked (W's Ask the look).")+
-    row("How long · Where to ask",pseg(O+".askLength",ASK_WHERE.map(function(x){return x[0]}),ASK_WHERE.map(function(x){return x[1]})),"Quick, Normal or Deep, with their minutes. In the tour (the default, call 145 a): asked at the first route's panel (How long shall we take?), Normal until then. At the start: here in Choose. Never: the default stands (Settings › Your visit has it).")+
-    row("Interests · Where to ask",pseg(O+".askInterests",ASK_WHERE.map(function(x){return x[0]}),ASK_WHERE.map(function(x){return x[1]})),"Anything you love? The wall's interests as chips. In the tour (the default): Azu asks once, at "+askById("interests").when+" (its words: Experiences › 6.0 › Azu's offers). At the start: here in Choose. Never: the visit's memory learns instead (Settings › Your visit has it).")+
-    row("Quick icons",pseg(O+".quick",["true","false"],["On","Off"]),"Light or dark, the language and the text size as small chips at the top: one tap each, the phone's own setting by default.")+
+    itemList(O+".questions","onboarding",0,{id:"il:onbq",registry:"section",title:"Questions",item:"question",sub:"Choose's questions, in order; each holds where it is asked"})+
+    itemList(O+".quickIcons","app",0,{id:"il:onbquick",title:"Quick icons",item:"quick icon",sub:"small chips at the top, one tap each: light or dark, the language, the text size",
+      help:"What this chip does: one of the app's actions (App › 1.3.1); its words show its state now (Light, EN, Text M). None on: no chips."})+
     row("Layout",pseg(O+".layout",["one","each"],["One page","One question per page"]),"One page (W's, the default): every question on one scrolling page with Let's go. One question per page: a page each, with the progress dots; Who's exploring alone is the first card's own screen.")+ownbar("ap:onb")+ownPanels("ap:onb")},2)});
 edPart("ap:you",function(){var Y="D.app.you";return fo("ap:you",'You <span class="sub">· the action bar\'s You: who and how, found, My list, the album, Settings</span>',null,function(){
   return note("You is the visitor's own screen: its head (the audience, the visit length and the style as chips: a tap opens Settings), My list (every ♥ in the app lands here: On tap's, search's rows, Explore's places), the album's row (when the album shows) and Settings.")+
@@ -31,10 +30,27 @@ edPart("ap:album",function(){var A="D.app.album";return fo("ap:album",'Album <sp
 /* Show Start and the sticker change what happens (at a launch, at a find), not a drawing: behaviour for the self-test; their demos show them */
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.start\\.on$|D\\.app\\.album\\.sticker$|D\\.app\\.onboarding\\.(layout|askTogether)$|D\\.app\\.depth\\.extra(Levels|Imp)$|"));
 /* each row's demo: the screen it changes */
+/* ----- App › 1.3.1 Actions (round L2c): the one action registry, read only (screen/router.js actionDef): each action's name, key, the
+   lists it fits, its icon and words, when it is offered, and the item lists that use it now (each a link to its home) ----- */
+COMP["ap:acts"]=["Screens","Actions"];
+/* the item lists over the registry (their homes), and the guidance items' Buttons: where an action is used */
+var ACT_USERS=[["D.app.main.buttons.items","the action bar","1.3.4","il:bar"],["D.app.onboarding.quickIcons","the quick icons","1.3.2","il:onbquick"],
+  ["D.app.onTap.buttons","On tap's buttons","1.3.5","tapl:buttons"],["D.app.onTap.media","On tap's media","1.3.5","tapl:media"],["D.app.onTap.found","On tap from the search","1.3.5","tapl:found"]];
+function actUsedIn(k){var out=ACT_USERS.filter(function(u){return(getPath(u[0])||[]).some(function(it){return it&&it.action===k})});
+  var gd=Object.keys(D.guidance.items||{}).filter(function(id){return D.guidance.items[id].button===k}).length;return{lists:out,gd:gd}}
+edPart("ap:acts",function(){return fo("ap:acts",'Actions <span class="sub">· '+Object.keys(ACTION).length+' actions: every button a list can offer, and where each is used</span>',null,function(){
+  return note("One registry: a feature registers its actions in its own code; every item list (the action bar, the quick icons, On tap, a tip's Button) picks from it by the lists it fits. Read only: what each does is its feature's.")+
+    Object.keys(ACTION).map(function(k){var a=ACTION[k],u=actUsedIn(k),sc=a.scopes?a.scopes.join(" · "):"every list";
+      return fo("act:"+k,esc(a.name||k)+' <span class="sub">· '+esc(k)+" · "+esc(sc)+(u.lists.length||u.gd?"":" · not used")+'</span>',null,function(){
+        return rowRo("Fits",sc,"The lists it may be picked in (place: On tap; app: the action bar, the quick icons; guide: a tip's Button).")+
+          rowRo("Icon · words",(a.icon||"none")+" · "+(a.word?TXT(a.word):"none"),"Its default icon (the line set) and words (its Aa at its owner); an item may pick its own.")+
+          rowRo("Offered",a.offers?"when the place or the moment offers it":"always",a.stays?"Running it keeps its host open (On tap stays).":"")+
+          u.lists.map(function(x){return edRefRow("Used in "+x[1],null,x[2],x[3])}).join("")+(u.gd?rowRo("Used by tips",u.gd+" guidance item"+(u.gd>1?"s":"")+"' Button","Guide › 7.4 › each item's Button."):"")},3)}).join("")},2)});
 function asDemoWall(){if(LAB.wall!=="lisbon")setWall("lisbon");if(ui.tap)tapClose()}
 rowDemos(function(key){
   if(/^D\.app\.start\./.test(key))return{wait:0,act:function(){if(G.gd.pages)gdPagesEnd("a demo",false);startShow(null,!/hold/.test(key))},ring:/lines/.test(key)?".st-ld|.st":/hold/.test(key)?".ts-state|.st":".st"};
-  if(/^D\.app\.onboarding\.(askStyle|askLength|askInterests|quick|layout)$/.test(key)){var q={askStyle:"style",askLength:"length",askInterests:"interests"}[key.split(".").pop()];
+  if(/^D\.app\.onboarding\.(askStyle|askLength|askInterests|layout|questions\.|quickIcons\.)/.test(key)){var m=/questions\.(\d+)/.exec(key),it=m&&D.app.onboarding.questions[+m[1]],
+      q=it?it.section:{askStyle:"style",askLength:"length",askInterests:"interests"}[key.split(".").pop()];
     return{wait:0,act:function(){var r=chooseRun(true);gdPagesPreview(q&&r.indexOf("pg_choose:"+q)>=0?"pg_choose:"+q:r[0]||"pg_choose")},ring:q?'.chs [data-chsq="'+q+'"]|.chs':/quick/.test(key)?".chs-quick|.chs":".chs|.gdpages"}}
   if(/^D\.app\.you\./.test(key))return{wait:0,act:function(){asDemoWall();goScreen("you");renderPhone(false)},ring:/saved/.test(key)?'[data-yousec="saved"]|.you':".you-stats|.you"};
   if(/^D\.app\.album\./.test(key))return{wait:0,act:function(){asDemoWall();if(/sticker/.test(key)){goScreen("main",{stop:"closed"});renderPhone(false);ui.sticker={id:"castle_hill",at:Date.now()};stickerPaint()}else{goScreen("album");renderPhone(false)}},ring:/sticker/.test(key)?".al-cel":".al|.you"};
