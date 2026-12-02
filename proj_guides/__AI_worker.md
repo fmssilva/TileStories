@@ -151,52 +151,29 @@ WORKER MODEL: Opus + high (layout design in 4 formats, a new shared manager on s
 Report extras: the formats table (screen × format: designed / stretched); the manager's registry; the event list; each item's Unity path.
 System notes: no.
 
-## `And now: Unity block F0a3 -- Editor dialogs · one switch for unattended runs, Preflight, the guards`
-**Architect notes (2026-12-02, they win over the text below):**
-- F0a (cafe14b), F0a2 (357640e) and the index-move pins (this commit) are in; CORE is green. The index now has 10 tabs (`publish`), On tap at 2.7, Find under App 1.3.7.
-- A Lab builder may write `EditorIndex.json` rows under the heavy lock; it moves no node, tab or part this week.
-- Plan gate first (§3.5): plan + five answers, then stop. Read-only until the go.
-GATE: Unity. Branch: `unity/m2-services` (Unity open: never switch branches). Starts after F0a2 is merged. Lab rounds run beside you on Lab paths. Heavy lock `%TEMP%/ts_heavy.lock` for every run; a run needs ≥ 1.5 GB available. Commit nothing. Plan gate: `__AI_worker.md` §3.5.
-Goal: no test, MCP call or batch build can stop on a modal, and none can save, clear, delete or reload by answering one. One public switch, one pre-run check, guards that keep it true. No visitor-facing change, no data change, no index change.
-Replaces (every old path; none survives beside the new one):
-- `EditorNotice.ShowPopups` as an internal static set by reflection from MCP scripts (`Popups/EditorNotice.cs:31`, `:109`): **migrated** (public; a test's override of the default), the reflection step no longer needed;
-- `TestDialogGuard` (`TestKit/EditMode/TestDialogGuard.cs:25-32`, one assembly): **merged** into the shared guard compiled into every test assembly;
-- the source scan in `PoiEditor/Tests/EditMode/EditorDecisionTests.cs:111-129` and its hand list of roots (`PoiEditor/Editor/EditorPaths.cs:12-16`, for this scan only): **deleted**, `NoRawModalTests` scans the folders;
-- `DevFeatureBuildCheck`'s own `Application.isBatchMode` branches (`AppShell/Editor/Build/DevFeatureBuildCheck.cs:27`, `:34`, `:44-48`): **deleted**, the one policy + the `-allowDevSwitches` argument;
-- the raw `OpenFilePanel` / `OpenFolderPanel` calls (`PoiEditor/Editor/AssetPaths/POIEditorToolWindow.AssetPaths.cs:38-39`): **migrated** to `EditorFilePicker`.
-- Stay as they are: the ten questions' texts and buttons (D1-D10 of `G_editor_hierarchy.md` Part 2 §1), `EditorDecision.Responder`, Cancel as the Esc slot, no opt-out on the rig gate, the notice on load (N4: it becomes tab 9.6's rows in M2c).
-First open: the Editor looks and asks as before. New: menu `TileStories/Automation/Unattended`; while it is on, the POI Editor's toolbar shows a chip "Unattended: questions answer Cancel" with an End button, a click on Delete POI deletes nothing and writes one line `[EditorDecision] unattended: "<title>" -> Cancel` to the console, no notice opens; End brings the dialogs back.
-Read: `ctx.py PoiEditor --focus Editor/Popups`, `ctx.py AppShell --focus Editor/Build`, `ctx.py TestKit`; `G_editor_hierarchy.md` Part 2 (all: inventory, holes, policy, blockers); `_5.1` "Popups: the two kinds and when to use which" + "Dialog results, handlers, events and menu items"; skill `editor-rows` §5 (one real test per button); skill `unity-test-run` §1.
-Editor nodes: none (`EditorIndex.json` untouched).
-Guards, every one in this round: as F0a (a pure function over a given list + one call on the real tree; a planted case handed to the function or written to a temp folder, never left in a scanned folder; precondition > 0 scanned).
-Build (in order):
-1. **`EditorAutomation` (public, `PoiEditor/Editor/Popups/`).** `Unattended` is true when any of: `Application.isBatchMode` · a test guard armed it · `Begin("mcp")` was called (kept in `SessionState`: survives a domain reload, ends with the Editor) · the environment variable `TILESTORIES_UNATTENDED=1`. `End()`; the menu item; the toolbar chip with its End button.
-   - Acceptance (EditMode): each of the four sources alone turns it on; `End()` turns the MCP source off; the chip is drawn only while it is on (real window, `PoiEditorWindowHost`). Live assembly: `Unattended_SurvivesADomainReload` (enter and leave Play Mode, the flag is still on).
-2. **`EditorDecision.Ask` under Unattended.** Each request declares its `SafeDefault` (Cancel unless stated); the ten questions registered by id. Order: `Responder` → Unattended → the real dialog. Under Unattended: no dialog, the safe default returned, one log line.
-   - Acceptance: `Unattended_EveryDecisionReturnsItsSafeDefault`: for each of D1-D10, Unattended on, no Responder → the safe default, nothing changed on disk or in the scene, exactly one log line; with a Responder set, the Responder still wins (the existing per-button tests green, unchanged).
-   - Small, same files: D7's button reads "Unlock"; D6 and D7 name the place through `EditorNames.Poi`.
-3. **Notices, popups, file picks.** Under Unattended `EditorNotice` opens no popup and logs `[EditorNotice] <title>: <message>` (the queue stays readable); `EditorPopup.Show` opens nothing unless a test asks; `EditorFilePicker` = the only caller of the OS file and folder panels, returns "nothing picked" and logs.
-   - Acceptance: one test each (a queued notice is logged and readable, no window opened; a popup request opens no window; a pick returns empty and the caller leaves the field unchanged).
-4. **Build and Play gates, one policy.** Under Unattended, Cancel at the build gates = `BuildFailedException` naming the reason (stand-in markers in the scene: D2; a developer-only switch ON: D3); a build never clears the rig and never ships editor content by itself; `-allowDevSwitches` on the command line keeps today's warn-and-build (the device build script passes it or not: say which in the report). Play gate (D1): Cancel = Play Mode not entered + one error line.
-   - Before changing D2: record what a batch build answers today (which button Unity picks) in the report.
-   - Acceptance (EditMode, the gates' verdict as a pure function of rig state, switches, Unattended, the argument): stand-ins + Unattended → fail with the count; a switch ON + Unattended → fail naming it; with the argument → warn and pass; attended → the question, as today.
-5. **`EditorAutomation.Preflight()`** (one call before any test run, Play or build; returns one text line): the active scene is Untitled → opens the wall's saved scene (the wall picker's wall; LivingRoom's scene today); a saved scene with unsaved changes → refuses, names it (never saves it); the rig holds markers → refuses, says how many (never clears); deletes leftover `Assets/InitTestScene*.unity`; closes every `EditorPopup`; a test job running or a compile → refuses. Plus one `[InitializeOnLoad]` warning when the Editor starts on an Untitled scene.
-   - Acceptance: the verdict as a pure function, one test per branch; one real call on the open Editor returns "ready" or the refusal that is true (line in the report).
-6. **The shared test guard.** One source file compiled into every test assembly (EditMode, Live, LivingRoom's, both PlayMode): arms Unattended for the run, re-armed after a domain reload (`[InitializeOnLoad]` reading the `SessionState` flag), disarmed at the run's end.
-   - Acceptance: `EveryTestAssembly_HasTheAutomationGuard` (every `*.asmdef` with a test reference contains it; handed to the function: an asmdef without it fails).
-7. **Guard tests** (`TestKit/EditMode/Guards/`):
-   - `NoRawModalTests`: every `.cs` under `Assets/Framework` and `Assets/Apps` (the folders; `/Tests/` and `Plugins` out) for `DisplayDialog(Complex)?`, `DisplayCancelableProgressBar`, `Open(File|Folder)Panel`, `Save(File|Folder)Panel`, `SaveCurrentModifiedScenesIfUserWantsTo`, `SaveModifiedSceneIfUserWantsTo`, `ShowModal`, `PopupWindow.Show`, `: PopupWindowContent`; allowed in exactly two files (`Popups/EditorDecision.cs`, `Popups/EditorFilePicker.cs`); asserts those two do contain the calls and that a planted file in a temp folder is reported;
-   - `NoChainedTestRunsTests`: `TestRunnerApi` + `.Execute(` nowhere under `Assets/` (`TestRunRecorderHooks.cs` only registers callbacks).
-   - Acceptance: each red once on its planted case (named in the report), green on the tree.
+## `And now: Unity block T1b -- Limpeza dos testes · the scene once per fixture, waits on conditions, a Feature handle per domain`
+GATE: Unity. Branch: `unity/m2-services` (Unity open: never switch branches). Lab rounds run beside you on Lab paths. Commit nothing. Current commit: 4eb2c30 (CORE green; F0a, F0a2, F0a3 in).
+**Heavy lock:** `C:/Users/franc/AppData/Local/Temp/ts_heavy.lock`; `owner.txt` = lane + tier + what + start time; never under `timeout`. A run needs ≥ 1.5 GB available, checked in the run step. Before every run: `EditorAutomation.Preflight()` (skill `unity-test-run` §1).
+Goal: `_Test_Suite_3.md` §9 F5 + F6, as designed in the T1 hand-off (`proj_guides/__night_diary.md` is not the source; the design is in `_Test_Suite_3.md` §9 and below). Test files and test helpers only; no runtime code. Every guarantee kept.
+Replaces: per-test scene load in `SearchSceneFixture` and the gallery fixtures (migrated to once per fixture + a per-test reset, behind a per-fixture opt-in until each fixture has run green; the old path deleted when the last fixture has moved); fixed sleeps `Wait(0.8f)` / `Settle(x)` (migrated to until-still / until-settled with a cap; the fixed forms deleted where replaced).
+First open: nothing visible changes; the same tests, the same names, shorter runs.
+Read: `_Test_Suite_3.md` (all), skills `test-suite-review`, `unity-test-run`, `unity-playmode-fixture`; `.clinerules/40-testing.md` §3; `TestKit/PlayMode/*` (`SearchSceneFixture`, `CardTestInput`, `TestWall`, `IsolatedVisitorState`); `StaticState.cs`; `DOMAIN_TEMPLATE.md`.
+Build:
+1. **F5 measure first:** one fixture's set-up and tear-down cost (PoiCardSceneTests: fastest test 2.18 s ≈ 2.1 s of scene), written in the report before any change.
+2. **F5 scene once per fixture:** `[UnityOneTimeSetUp]` scene load + a per-test reset: `SelectionEventBus.ResetState`, the config snapshot restored through the live-push entry, a new `IsolatedVisitorState` and a rebuilt `Card.State` / `Card.Events`, `ThemeController` mode, the mock camera's pose and FOV, `ARZoomState`, `StatusRamp` / `MarkerHierarchyResolver` (through `StaticState` where it owns them), objects a test added destroyed. Reuse `StaticState` and the F0a2 guards; no second list of statics.
+3. **The leak guard:** a state digest before and after each test (selection, card stop, theme, camera, visitor state keys, scene object count); a difference fails that test by name. Planted case: a test that leaves a selection is reported.
+4. **Roll-out per fixture, opt-in:** PoiCardScene first, then the other wall-scene fixtures, then the gallery fixtures; each fixture runs green alone before the next; a fixture that cannot share its scene (it changes scene-level state it cannot reset) stays per-test with the reason in a comment.
+5. **F6 condition waits:** `SearchSceneFixture`'s set-up `Wait(0.8f)` → until the wall is ready (capped); `CardTestInput.Settle(x)` (572 call sites) → `UntilStill` / `UntilSettled` with a cap = the old fixed time (never slower than today, never flakier: on timeout fail with what was still moving); the `Open` helpers; Search / LOD `Wait()`. Measure NavBar + PoiCardScene before and after.
+6. **A Feature handle per domain:** `[Category("<Domain>")]` on fixtures (Card, Wall, WallTime, Find, Guide, Services, PoiEditor, AppShell), so a Feature run is `category_names: ["<Domain>"]`; `40` §3 + `unity-test-run` name it (proposed lines in the report).
+7. **Quarantine entries name their block:** each `[Ignore]` reason ends with its block (the card's 27 → M2b "the card onto the global tokens"; the 4 "after the pilot" → M12a; the rest named); a guard: an `[Ignore]` without a block name fails.
 TEST PLAN:
-- Baseline: none (F0a2's CORE green).
-- Feature, per step (EditMode unless said): 1-3 `EditorDecisionTests`, the notice and popup fixtures, the new `EditorAutomation` fixture, `PoiEditorWindowHostTests` · 4 the build-check fixtures (`AppShell/Tests`), the rig safety fixtures · 5 the Preflight fixture · 6-7 `TestKit` guards; Live: `Unattended_SurvivesADomainReload` alone.
-- End: **one CORE** (`Core` PlayMode + full EditMode, ~9 min; shared ground: every test assembly's guard, the build gates), started through `Preflight()`.
-- Gates: zero failures; new tests present by name; times per run; the run met no dialog (the console's `[EditorDecision]` lines listed).
-Stop when: 1-7 built, every acceptance shown, CORE green. **Budget stop order:** 1 → 2 → 6 → 5 → 7 → 3 → 4; past ~400 k tokens hand off the rest in that order (1, 2, 6 alone already end the stalls).
-Docs: file headers; `_5.1` "Popups" (the switch, `EditorFilePicker`, the order Responder → Unattended → dialog): proposed text in the report, the Architect applies it and the skills; `ctx.py --check`; `DOMAIN_TEMPLATE.md` (a new test assembly carries the guard).
-Out: tab 9 and the `check` rows, N4 → 9.6, the 9.7 lines, `ReadinessCheck` (M2c); any row or index change; the questions' wording beyond the two small fixes; skills and `.clinerules/` (the Architect's). Paid calls: none. Git: none.
-WORKER MODEL: Opus + high, because the wrapper and its seam exist and the policy is written (`G_editor_hierarchy.md` Part 2 §4); the risk is shared ground (every test assembly, the build gates), not a new pattern. SUBAGENTS: Unity single owner; at most one read-only (the call sites of D1-D10 and of the file panels), ceiling Opus + medium.
-Report extras: the ten questions with their safe defaults; what a batch build answered before; each guard's planted case; `Preflight()`'s line on the real Editor; the proposed `_5.1` and skill lines. System notes: no.
-
----
+- Baseline: none (4eb2c30 green).
+- Tier Feature per fixture moved (named), ≤ 10 min per run. After F5: one CORE. After F6: one CORE. Shared ground.
+- No FULL: the Architect runs it at night and compares with 41.9 min (PlayMode 920 pass, 225 ignored).
+- Never widen on your own.
+Stop when: 1-7 done, per-fixture times before/after in the report, both COREs green, `_Test_Suite_3.md` §10 "measured" filled. Budget stop: 1-4, then 5 on NavBar + PoiCardScene only; hand off the rest.
+Docs: `_Test_Suite_3.md` §10; `unity-test-run` §5 times (proposed lines, the Architect applies); `DOMAIN_TEMPLATE.md` if a test step changes.
+Out: runtime code; Lab; device builds. Paid calls: none. Git: none.
+WORKER MODEL: Opus + high (shared test ground on a written design). SUBAGENTS: none in Unity.
+Report extras: the fixtures moved / kept per-test with reasons; times before → after per fixture, CORE and the FULL estimate; flakes seen.
+System notes: yes.
