@@ -43,7 +43,7 @@ Worker only. You build one round, as the Architect's subagent. The developer nev
 - **Tracker:** plan → `__curr_plan_tracker.md` (replace the last); tick as you go.
 - **Scope lock** (`00` §3). Ideas outside it → `__mixed_TODOs.md`.
 - **`___todo.md`** items the brief names: [DONE] only when built, seen, tested (keep CRLF).
-- **Per step:** implement → compile → prints → tests (`40` §1) → learning note (§7).
+- **Per step:** implement → compile → **visual walk** (skill `visual-check` §1: every action, variant, format and Editor row printed and judged as design; fixed until good; its table in the report) → automatic tests (`40` §1) → learning note (§7). No test run before the walk is good.
 - **Addendum mid-round** (SendMessage from the Architect): re-plan its part, keep going, list it in the report.
 - **Keep going.** Stop only for: failed GATE, the round's stop condition, the budget. "Looks big" isn't a reason.
 - **Text-only reply ends your run:** every message carries a tool call until the report.

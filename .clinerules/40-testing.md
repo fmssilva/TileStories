@@ -4,7 +4,7 @@ Shared (worker tests; Architect sets tiers + reviews selections). Procedures = s
 ## 1. Order, per step
 1. **Implement** where ctx.py says; reuse first.
 2. **Compile clean:** zero `error CS`, assemblies rebuilt (`00` §4).
-3. **Prints:** capture + judge as design (§5); fix, recapture until right.
+3. **Visual walk:** every action, variant, format and Editor row printed and judged as design (skill `visual-check` §1); fix, recapture until right. A gate: its table goes in the report.
 4. **Automatic tests** against the accepted look: EditMode (pure rules) → PlayMode (real input) → the round's tier.
 - Never test a look about to change. Stop when verified.
 

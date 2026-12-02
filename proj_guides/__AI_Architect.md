@@ -23,7 +23,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 ## 2. Review
 - **Git:** `status`, `log`, `diff --stat`.
 - **Code:** every new/heavily changed file: layer, owner, arrows (`10` §1); duplicates (rerun one `--find` in other words + grep); needless abstraction; size; literals; visitor strings in code; fixture identity fields.
-- **Visuals:** open every capture; check item by item (taps, contrast, colour not alone, clipping at 390 px + 4 formats, rows on nodes).
+- **Visuals:** the report's visual-walk table present (none = sent back, no commit). Open every capture; check item by item (each action pressed, each variant, 4 formats, each Editor row's effect; spread, scrim, contrast, clipping, taps) against `proj_guides/design_examples/`. An ugly or piled-up print = MUST before commit, never "next round".
 - **Tests:** would key asserts fail without the fix? Judge the selection (grep changed types if thin); a red an earlier selection should have caught → tighten the next TEST PLAN. Rerun doubtful claims when no worker runs (skill `unity-test-run`). Lab: rerun the round's own file once; never repeat the builder's runs.
 - **Docs:** status rows, TODOs, index, `_5.1`, `ctx.py --check`, sibling guides. History a worker appended → rewrite (`00` §5).
 - **First open, as the developer:** open the feature at its default (fresh state, the Editor node's first row, the phone's first screen). Is the new thing what shows? An old model beside the new one = BLOCKER.

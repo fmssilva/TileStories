@@ -6,11 +6,19 @@ description: TileStories prints before tests - capture methods, the numbered fal
 # Visual check (worker)
 Rules: `40` §1, §5.
 
-## 1. Design pass (before PlayMode tests)
-- Quick real-scene captures (MCP Game-view screenshot; no fixture): light + dark, its stops, over hero + paper, motion as frames, 4 formats.
-- Judge as a designer: modern, premium, minimal, wow; one focal point; nothing clipped/covered; contrast; living motion.
-- Unity phase: match the Lab's approved print (decision sheet); never invent.
-- Fix, recapture until right; then tests pin it.
+## 1. Visual walk (after compile, BEFORE any automatic test; a gate)
+- **Every action:** press each button and sub-button, open each state (open, selected, empty, loading, error, long text); one print each. Not "it renders": what happens when pressed?
+- **Every variant,** deepest on the likely finals (the defaults per style): Premium / Playful × light / dark.
+- **Four formats:** phone + tablet × portrait + landscape (§3).
+- **Every Editor row of the element** and of its sub-parts: change it, print the phone: the effect shows at once? Any option pickable with the others adjusting, never blocked by a side effect? A row with no visible effect = defect or delete. Too many rows = say which to drop.
+- **Judge each print as a designer,** against `proj_guides/design_examples/` (`30` §3): modern, minimal, wow, immersive, depth, living motion; Premium = one calm piece, the picture large, text on a soft gradient (never a dark blob, never two boxes that read as a broken design); Playful = bold, rounded, layered, colourful.
+  - spread and grouping: nothing piled up, nothing covering text, related things together, equal gaps;
+  - scrim: the lightest that keeps 4.5:1, a smooth ramp; in light mode try a light scrim + dark text;
+  - one focal point; nothing clipped; contrast on the real pixels; targets ≥ 44 pt.
+- **Fix and recapture until each print is good.** A print you would not ship = not done. Unsure between two = both printed side by side, the question in the report.
+- **Report table (no table = round sent back):** action or row | variant | format | print | verdict | fixed or open.
+- Unity phase: match the Lab's approved print; never invent.
+- Only then tests: they pin the accepted look and add the edge cases; tag core / full (`40` §2).
 
 ## 2. Checklist
 - Numbered falsifiable claims, each answered with what you see:
