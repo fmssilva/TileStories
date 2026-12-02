@@ -15,6 +15,7 @@ description: Adding or changing a TileStories POI Editor row, table, popup, noti
 - **One foldout per phone UI element,** named as people say it (Back button, Locate Button). Its options + its own words (one field per language) + demo. Words never in broad sections, shared lists, or an "Aa N words" bar on a parent: each button and sub-button holds its label in its own item, beside its action and icon. Inventory elements → attach words → audit word → key → element.
 - **Locality (the developer, 2026-12-02):** what is inner sits inside its parent, collapsible (a Media button's sub-buttons inside the Media item), never as a sibling list after it.
 - **A pick never changes another row by a side effect.** An option that cannot work with the current parent choice is greyed with its reason; only changing the parent (body, recipe) may change its dependents, and it names them.
+- Unity: a row on an index part needs `field` + `cell` + `options` | `range` | `source` in the index and no drawer code; `EditorRowBindingTests` stays green. Hand code only as `[EditorRow(id)]`.
 
 ## 3. Behaviour
 - **Edit in place:** a list is its accordion (collapsed row = table line). No summary table above. Cross-cutting views read-only, linking back.

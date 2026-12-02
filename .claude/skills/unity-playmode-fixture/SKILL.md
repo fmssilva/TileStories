@@ -32,3 +32,5 @@ description: Writing a TileStories PlayMode or real-click Editor test that never
 - Neighbour panel in captures → `Window/Layouts/Default` (`execute_menu_item`); never skip.
 - Driving the POI Editor via `execute_code`: `TileStories.Editor.EditorAutomation.Begin("mcp")` first (questions answer Cancel and log, notices stay queued, popups and file panels open nothing); before `End()`, clear the notice queue (`EditorNotice.Clear`, internal: reflection) or the load's notice opens. A popup test sets `EditorPopup.ShowWhileUnattended` only around the popup it opens. Split long scripts (CodeDom null-message failures).
 - Focus regression: tick TileStories > Dev > Record Test Runs → `TestEvidence/Harness/TestRunRecorder_report.txt`.
+
+- A test pick in an Editor window rides on an `ExecuteCommand` event (focus-free), never `MouseMove` (needs `wantsMouseMove`).
