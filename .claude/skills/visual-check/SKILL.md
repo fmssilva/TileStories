@@ -27,7 +27,7 @@ Rules: `40` §1, §5.
 
 ## 4. Capturing
 - Game view: `manage_camera` screenshot → `TestEvidence/<domain>/`.
-- POI Editor: `execute_code` window capture or `ReadScreenPixel` (`_5.1` "Verifying and debugging layout"); `EditorNotice.ShowPopups = false`; close after. **Dark skin** by default.
+- POI Editor: `execute_code` window capture or `ReadScreenPixel` (`_5.1` "Verifying and debugging layout"); `EditorAutomation.Begin("capture")` (clear the notice queue before `End()`); close after. **Dark skin** by default.
 - Desktop captures read the screen: open each; another app = private → delete.
 - Unity placement is set by the Architect. Covered → finish pixel-free work, retry once, then record pending + say so.
 - Capture paths go in the report.

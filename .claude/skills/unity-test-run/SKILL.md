@@ -10,7 +10,7 @@ Rules: `40` §3-§4. Paths: worker packet §6.
 - `mcpforunity://editor/state`: `tests.is_running` + `compilation.is_compiling` false. A job runs → wait; never cancel (loses results).
 - Save all → `refresh_unity` → `read_console` (Error) = zero `error CS`. Any later save → compile again.
 - Close capture/helper windows (they steal focus from real-click tests).
-- A saved scene open (LivingRoom): with an Untitled scene the run waits, unstarted, until Unity is brought to the front.
+- Before any run: `execute_code` `return TileStories.Editor.EditorAutomation.Preflight();` → `[Preflight] ready` or a refusal naming the scene / rig count / running job. Fix what it names; never save or clear for it. Every test run is unattended by itself (`TestRunBoundary`): questions answer Cancel and log.
 - Any run/build: ≥ 1.5 GB available (`(Get-Counter '\Memory\Available MBytes')`), else wait.
 
 ## 2. Parameters
@@ -37,7 +37,7 @@ Rules: `40` §3-§4. Paths: worker packet §6.
 - Update §5 when a time moves > ~10 %.
 
 ## 5. Run times
-- EditMode half ~3.0 min (2207). Full EditMode ~6.2 min (2522; the Live fixtures that enter Play Mode ~2.4 min of it). CardSmoke ~1.3 min (22).
+- EditMode half ~3.0 min (2207). Full EditMode ~3.7 min (2596). CardSmoke ~1.3 min (22).
 - CORE ~9.0 min (PlayMode 86 = 2.8 min, then full EditMode 6.2 min). Cap 15.
 - FULL: last measured 51.1 min (PlayMode 48.1, 1157) before the T1 cuts; the Architect's next FULL re-measures.
 

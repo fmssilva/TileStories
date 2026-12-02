@@ -30,5 +30,5 @@ description: Writing a TileStories PlayMode or real-click Editor test that never
 ## Windows and captures
 - `window.Close()` (never only `DestroyImmediate`), then check `Resources.FindObjectsOfTypeAll<EditorWindow>()`. Captures and runs never overlap. Blank windows are safe to close.
 - Neighbour panel in captures → `Window/Layouts/Default` (`execute_menu_item`); never skip.
-- Driving the POI Editor via `execute_code`: `EditorNotice.ShowPopups = false` (reflection) around `LoadConfig` + capture, then restore. Split long scripts (CodeDom null-message failures).
+- Driving the POI Editor via `execute_code`: `TileStories.Editor.EditorAutomation.Begin("mcp")` first (questions answer Cancel and log, notices stay queued, popups and file panels open nothing); before `End()`, clear the notice queue (`EditorNotice.Clear`, internal: reflection) or the load's notice opens. A popup test sets `EditorPopup.ShowWhileUnattended` only around the popup it opens. Split long scripts (CodeDom null-message failures).
 - Focus regression: tick TileStories > Dev > Record Test Runs → `TestEvidence/Harness/TestRunRecorder_report.txt`.

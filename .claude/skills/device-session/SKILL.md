@@ -16,7 +16,7 @@ description: TileStories device work - build the .apk only the evening before a 
 
 ## 2. Build
 - Heavy run: never during tests; ≥ 1.5 GB available.
-- `DeviceBuild` (`AppShell/Editor/Build/`) → `.apk` in `TileStories/Builds/Android/`, build log, size report. `DevFeatureBuildGuard` warns on dev switches. In the Editor (not batch) a dev switch on = an `EditorDecision` modal → MCP freezes: switches off first, or report; never trigger it unattended.
+- `DeviceBuild` (`AppShell/Editor/Build/`) → `.apk` in `TileStories/Builds/Android/`, build log, size report. `DevFeatureBuildGuard` warns on dev switches. A dev switch ON: attended = the Build anyway question; unattended (MCP session, batch) = the build fails naming it; `-allowDevSwitches` on Unity's command line builds anyway with a warning (batch only). `EditorAutomation.Preflight()` first.
 - Report size + time; give `adb install -r <apk>`.
 - No large shipped `Resources/` file (`10` §1.6); no key in the build.
 
