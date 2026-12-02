@@ -1,8 +1,9 @@
 # 6.8 · The Services kit for M2
 
-The Lab's pure profile, scope, words, motion and consent rules (part 1), and its media records and effects (part 2), ported to C#, with
-their records and their EditMode tests, ready for the M2 builder to place in `Assets/Framework/Services/` (and two Data folders) and
-compile. Nothing here has touched the Unity project.
+The Lab's pure profile, scope, words, motion and consent rules (part 1), its media records and effects (part 2), the words importer
+(part 3) and the device state (part 5), ported to C#, with their records and their EditMode tests, ready for the M2 builders to place
+in `Assets/Framework/Services/` (and two Data folders, one Editor folder) and compile. Nothing here has touched the Unity project.
+Part 4 (AppShell) is not in this kit yet.
 
 - **What it holds (part 1):**
   - the scope bar's cells (`ProfileValues`: which cell a value is, what an empty cell shows, how a write fills);
@@ -15,15 +16,22 @@ compile. Nothing here has touched the Unity project.
   - the vocabularies (`MediaVocabulary`: kinds, roles such as Panel, how, rights, review, tiers; where a record is used, such as a hero or a Before and After);
   - the disclosure label and the AI record (`MediaLabelRule`), the credits (`MediaCreditRule`), media validation (`MediaReadyRule`), what plays (`MediaLadderRule`: the file, its code twin, its still) and the reference reader and pack meter (`MediaLibraryRule`);
   - the effects' pure decisions: which form plays under Calm and Reduce Motion (`EffectGateRule`, over `MotionRule`), a played effect's values, timing and easing name (`EffectResolver`), the build check and the wall's budget (`EffectBudgetRule`), the kinds, cues, costs and intensities (`EffectKinds`).
+- **What it holds (parts 3 and 5, §7):** the words importer (the Lab's `ui_words.csv` split by owner into one word file per domain,
+  re-runnable, never overwriting a changed cell; its first real split: `WORDS_SPLIT_REPORT.md`), save slices and the one Forget, the
+  readable session id, the event list v1 with §9's privacy, the local sink's line, the outbox, the visit clock, the device tier (moved
+  from `_6.9`), the network and its notice, the offline forms, packs and the Wi-Fi rule, the media source beside `Resources` and the
+  move test's pure part.
 
-  In all: 22 rule types, 4 Services records, 4 Data files and **98 NUnit tests in 16 fixtures** (71 in part 1, 27 in part 2). The tests port 97 of the Lab's 122 Node checks on part 1's sources and 17 of 22 on part 2's, and the pure kernels of 12 browser checks.
+  In all: 37 rule types, 7 Services record files, 5 Data files, 2 Editor files and **128 NUnit tests in 22 fixtures** (71 in part 1, 27 in
+  part 2, 30 in parts 3 + 5). The tests port 97 of the Lab's 122 Node checks on part 1's sources and 17 of 22 on part 2's, and the pure kernels of 12 browser checks.
 - **What it is not:**
   - the runners: the ProfileService, LanguageService, MotionService, the metrics port, the EffectDirector (state and events), the theme's tokens;
   - the views: the scope bar, Settings, Who's exploring, the consent panel, the screens, the media players and the Reconstruction label;
   - the Editor rows and drawers (part 2's rows are cited in PORT_MAP §12);
-  - the effects' looks as data (M3's wall-life.json), Authoring and Make media, and the offline rules (PORT_MAP §8 and §13 say why each waits).
+  - the effects' looks as data (M3's wall-life.json), Authoring and Make media (PORT_MAP §8 and §13 say why each waits);
+  - part 4 (AppShell), and the unprompted manager and the consent and assent rule, which wait for the Lab's round L2e (§7.6).
 - **The map from the Lab:** `PORT_MAP.md` lists every Lab function and check, where it went or why it stayed out, and what it replaces in the Unity project (§7, §13).
-- **Compiled and run:** all 98 tests pass outside Unity. Every mutation turns at least one test red, and every one of the 98 tests turns red under at least one of them (§5).
+- **Compiled and run:** all 128 tests pass outside Unity (2026-12-02; parts 1-2's 98 unchanged). Every mutation turns at least one test red, and every one of the 98 tests turns red under at least one of them (§5).
 
 ## 1 · Where each file goes
 
@@ -75,7 +83,7 @@ A grep of `Assets/` on 2026-11-30 found none of the kit's type names in use (par
   - `fill` is 0.2 "Filling an empty field" (For everyone = true).
   - The scope bar's "! n empty" is `ProfileValues.EmptyAll`.
   - The ⚠ on a row is `ProfileValues.Cell(...) == ""`.
-- **Words:** `WordCellRule.For(cells, lang, audience, key)` for content words. The Editor's word box writes through `WordCellRule.Set`. Interface words move to Localization with its fallback chain off (PORT_MAP §7).
+- **Words:** `WordCellRule.For(cells, lang, audience, key)` for content words. The Editor's word box writes through `WordCellRule.Set`. Interface words live in each domain's own word file, written by the words importer (part 3, §7; not the Localization package: _6.0 §3), read through the same rule.
 - **What shows:** `ShownRule.IsShown(tags, scopeOptions)` for blocks, rows, places and guidance; `StepShown` for a guide step. The Editor's tag widget writes through `ShownRule.Set`.
 - **Motion:** `ResolvedProfile.Motion`. A view asks `MotionRule.Of(kind, motion, reducedTransition)` and never decides "reduced" itself.
 - **Text size:** `ResolvedProfile.Options.Step`. The theme precomputes each `--ts-size-*` token with `TextStepRule.Size` per step.
@@ -176,8 +184,9 @@ Results:
   - the metrics ignoring the consent, and the schema keeping every field (test15f).
 
 Run the check again with `bash _compile_check/build_and_run.sh <scratch folder>` (Git Bash). Run the mutations with
-`python _compile_check/mutate.py <kit folder> <scratch folder> [ids...]` (140 mutations, about 30 minutes, one compile at a time;
-the ids, such as `ML1 EG3`, run only those).
+`PATH="/usr/bin:$PATH" python _compile_check/mutate.py <kit folder> <scratch folder> [ids...]` (225 mutations since parts 3 + 5,
+about an hour, one compile at a time; the ids, such as `ML1 EG3`, run only those; Git's bash must come first on PATH, and the compile
+passes its arguments through a response file so a long scratch path stays under Windows' command-line limit). The heavy lock first.
 
 **Only Unity can check these:**
 - **JsonUtility on the records:**
@@ -209,6 +218,96 @@ Built on the Architect's decision 4 below: `MediaRecord` and its rules in `TileS
 - **The Editor lines are English and name the record** ("Azulejo arch (a stand-in): In review, not approved"), as every Editor message names things, not ids.
 
 **Only Unity can check, beside §5's list:** `List<float>` (`fits.box`, `focus`) and the nested `MediaMake.inputs` through JsonUtility; a `long` `size` read from a JSON integer; the nested records' initializers kept for missing objects (`fits`, `make`, `evidence` never null).
+
+## 7 · Parts 3 and 5: the words importer and the device state (K2, 2026-12-02)
+
+Ported from the **committed** Lab (HEAD 80130bf, taken with `git archive` into a scratch folder). Round L2e was editing the Lab's
+consent, the unprompted manager, packs and slices in the working tree at the time: none of that is ported (§7.6, the hand-off).
+
+### 7.1 · What it holds
+- **Part 3, the words importer** (`Rules/Words/`, `Records/WordFile.cs`, `Editor/Words/`):
+  - `WordCsvRule`: reads the Lab's `ui_words.csv` (RFC 4180; languages from the headers; owner and where from Shared Comments) and ports `words_csv.js --check`;
+  - `WordImportRule.Plan`: the CSV + the owners map + the audiences + the existing word files → every domain's `WordFile`, the domains to write, and the report. Stable keys; adds in the CSV's order; a key whose owner moved goes to its new domain with the author's cells; a cell the author changed is never overwritten (each entry keeps `lab`, the cells the last run wrote; a Lab change to an author's cell is a reported conflict); orphans reported, never deleted; a row no domain owns reported, never written; an empty text writes no cell;
+  - `WordFileJson.Write`: the canonical file (a re-run that changes nothing writes the same bytes);
+  - `WordOwners.Lab()`: the owner → domain table (data; question 13); `WordImportShell`: the thin file shell + `WordImportReportText`.
+- **Part 5, the device state:**
+  - save slices: `SaveSliceRegistry` (register, owner of a key, undeclared keys, `Forget` → `ForgetPlan`, named partial clears), `SaveSlices.V1` (_6.0 §3's table, the Lab's own), `SaveFileRule` (the file, its version: Fresh, Current, Migrate, Reset);
+  - the study's instruments: `SessionIdRule` (`K7M-3PQ`; the version stamp "0.99 (212)"), `MetricEventList` + `EventListV1` (M2a's row of _6.0 §4.6), `MetricsEventRule.CleanDeclared`, `ForRemote` (§9 Privacy) and the `n` field, `SessionLineRule` (the local sink's line, its reader, consent declined = no file);
+  - `OutboxRule` (live sends at once, offline waits, back online sends oldest first, only the waiting persist), `VisitClockRule` (the welcome starts it; 30 minutes away ends a visit);
+  - `DeviceTierRule` + the thermal port, **moved from `_6.9`** (Services owns it; `_6.9` keeps a pointer);
+  - `NetworkRule` (live, Wi-Fi, the slow wait, Unity's reachability, the notice's banner → mark → Back online), `OfflineFormRegistry` + `OfflineRule`, `PackRule` (the Wi-Fi rule, the download's states, the offer, the budgets), `PacksPolicy` / `OfflinePolicy` (Data), `PacksSlice`, `OutboxEntry`;
+  - the media source beside `Resources`: `MediaSourceRule.Pick` (Addressables by the media id, Resources for a legacy path, the default stock) and the move test's pure part `MediaMoveRule` (`Compare`: every field the same bytes before and after; `IdOf` / `Ids`: the legacy files' ids).
+
+### 7.2 · Counts and checks
+- **128 NUnit tests in 22 fixtures, all passing** outside Unity (2026-12-02; 0 errors, 0 warnings; 17-26 s for the compile and the run). New: **30 tests in 6 fixtures** (`ServicesWordImportTests` 9, `ServicesSaveSliceTests` 4, `ServicesStudyTests` 4, `ServicesNetworkTests` 5, `ServicesPackMediaSourceTests` 4, `ServicesDeviceTierRuleTests` 4); part 1's `ServicesConsentTests` unchanged and green with the schema's `n`.
+- **Rule types: 37** (part 1: 12, part 2: 10, parts 3 + 5: 15: `WordCsvRule`, `WordOwnerMap`, `WordImportRule`, `WordFileJson`, `SaveSliceRegistry` with `SaveSlices` and `SaveFileRule`, `SessionIdRule`, `MetricEventList` with `EventListV1`, `SessionLineRule`, `OutboxRule`, `VisitClockRule`, `DeviceTierRule`, `NetworkRule`, `OfflineFormRegistry` with `OfflineRule`, `PackRule`, `MediaSourceRule` with `MediaMoveRule`). Services record files: 7 (+ `WordFile.cs`, `DeviceTierRecords.cs`, `DeviceStateRecords.cs`). Data: 5 files (+ `ServicesPolicy.cs`). Editor: 2 files.
+- **Lab fixtures** (`_compile_check/export_lab_services.js` on the committed Lab): `LabWordsFixture` (12 CSV words as `words_csv.js` writes them and the Lab's own `D.words.tx` cells), `LabDeviceStateFixture` (`SAVE_SLICES`, `SESSION_STATE`, the 8 `offlineFormDef` records).
+- **The first real split** (`_compile_check/split_words.sh`, `WORDS_SPLIT_REPORT.md`): 2065 rows, **1754 words in 15 domain files**, 4128 cells, 311 audience words, 0 unowned, 0 CSV problems; **7016 reads compared with the Lab's own `D.words.tx`: 0 differ**.
+- **Mutations:** **85 new mutations** (DT 14, WI 11, WC 4, WO 2, WJ 1, SS 9, SI 3, EL 4, PV 3, SL 4, OB 3, VC 3, NW 9, OF 2, PK 6, MS 3, MM 4; `_compile_check/mutate.py` now holds 225), run on 2026-12-02 (23 min): 81 turned a test red at once; 4 were silent (WI8 an empty text written as a cell, WC2 the owner cut at the first space, WO2 the first prefix, SS2 the least specific key) and were met by a sharper assertion or a sharper mutation (WC2 now: where keeps the separator); re-run, **all 85 turn at least one test red, and every one of the 30 new tests is red under at least one**. The Lab tests' `MUTATE` twins among them: SS9 (test15p: Forget skips routes), VC1 (test13c: the clock left to the first route), NW1 and NW6 (test15i: the network always live, the slow wait skipped), PK1 (test15i: the Wi-Fi rule ignored), WC3 (`words_csv.js`: a duplicate key). Part 1's C6-C9 re-run on the refactored `MetricsEventRule`: still red.
+- **`_6.9` after the move:** 97 of 97 pass (its device tier's 4 tests and V1-V13 moved here as `ServicesDeviceTierRuleTests` and DT1-DT14).
+
+### 7.3 · Where each new file goes
+
+| Kit path | `Assets/Framework/...` | Assembly |
+|---|---|---|
+| `Runtime/Rules/{Words,Saves,Study,Outbox,Visit,Device,Network,Packs}/*.cs`, `Runtime/Rules/Media/MediaSourceRule.cs`, `Runtime/Rules/Consent/MetricsEventRule.cs` (updated) | `Services/Runtime/Rules/`, the same subfolders | `TileStories.Services` (L1) |
+| `Runtime/Records/WordFile.cs`, `DeviceTierRecords.cs`, `DeviceStateRecords.cs` | `Services/Runtime/Records/` | `TileStories.Services` |
+| `Runtime/Data/ServicesPolicy.cs` | `Services/Runtime/Data/` (its asmref from part 1) | `TileStories.Data` (L3) |
+| `Editor/Words/WordOwners.cs`, `WordImportShell.cs` | `Services/Editor/Words/` + a new `Services.Editor.asmref` → `TileStories.Editor` | `TileStories.Editor` |
+| `Tests/EditMode/` (6 new fixtures + `LabWordsFixture.cs`, `LabDeviceStateFixture.cs`) | `Services/Tests/EditMode/` | `TileStories.Editor.Tests` |
+| the word files the importer writes | `<Domain>/Runtime/Words/<Domain>.words.json` (15 domains today) | data, read by Services' word service |
+| `WORDS_SPLIT_REPORT.md`, `_compile_check/` (`split_words.sh`, `SplitRunner.cs`, `export_lab_services.js`) | stay in the kit | — |
+
+A grep of `Assets/` on 2026-12-02 found none of the new type names in use (`DeviceTier*` lived only in `_6.9`).
+
+### 7.4 · Using it in M2a (what the builder still writes)
+- **Instruments first:**
+  - `SessionFileSink` (Services): at the consent's Yes and at every Forget, `SessionIdRule.New`; each event through `MetricsEventRule.CleanDeclared(visit, eventList, ...)`, then `SessionLineRule.Line` appended to `FileName(session)` in `persistentDataPath`, only while `MayWrite`; a remote sender (with PUB) gets `ForRemote(e)`;
+  - the metrics port's list: `EventListV1.Registry()` plus each block's own at boot; the session start's `what` is `EventListV1.StartWhat(adaptation switch)`; the frame event's `what` is `DeviceTierRule.Warning(port)` as a word;
+  - Help and about and the dev panel show `SessionIdRule.AppStamp(Application.version, build)` and the session id; Export sessions shares the files (Android's share sheet).
+- **Saves:** `SaveSliceRegistry` composed by AppShell from each domain's Registrations (`SaveSlices.V1`'s Services rows + Card's `card` registered over `CardLocalState`); the store reads and writes one file per slice with `SaveFileRule`; New visitor / Forget runs `Forget()`'s plan (and resets the visit's memory, closes the session file, starts a new id); a guard runs `Undeclared` over every key a domain saves.
+- **Words:** the menu item over `WordImportShell.Run` (JsonUtility as `readFile`), run at each block's start; Services' word service reads each domain's file (chain wall → app → framework, same language) through `WordCellRule.For`; the card's `CardStrings` / `CardStringTable` retire into `Card.words.json` (§7.5's migration list).
+- **Network and packs:** `NetworkService` (reachability each second or on a change; a request past its timeout marks it slow) feeding `NetworkRule.Follow`; the notice view on the system notices' dock (through the unprompted manager once ported); the `OfflineFormRegistry` filled by each Host; the outbox store (`OutboxRule`, `Persisted` saved); Downloads and the offer views over `PackRule` and `PacksSlice` (the download on the installed groups until PUB).
+- **Media:** an `AddressablesMediaSource` beside `ResourcesMediaSource` and a picking source that asks `MediaSourceRule.Pick` per value; the move test walks every media field of every LivingRoom place before and after, hashes the loaded bytes and asserts `MediaMoveRule.Compare` has no Lost, Changed or IdClash; the video spike first (_6.0 §3).
+- **Effects:** the EffectDirector (M3) calls `EffectGuardRule.Step` then `DeviceTierRule.Step(..., guard.Steps, tiers)`; floors from `DeviceTierRule.Floor(state, EffectGuardRule.FormFor(kind, guard.Steps), thermal, tiers)`.
+
+### 7.5 · Decided while porting (the builder's, to confirm) and questions with recommendations
+**Decided while porting:**
+- **The session id is the plan's, not the committed Lab's:** six of `ABCDEFGHJKMNPQRSTUVWXYZ23456789`, `K7M-3PQ` (L2e's draft has the same shape).
+- **The event list's new pairs** (session start/end, place tap, card close, search use, frame perf, study mark) take L2e's draft names; the committed six kinds stay for part 1's `Clean`.
+- **A card's close carries `n`** (the blocks reached): one optional field after `ms`, inside schema v1 (frozen before 17 Dec).
+- **Interface words with an audience's own text** are cells for every audience (`en|expert`, `en|fun`, ...), as the Lab's `TAud`: a new audience gets empty cells, never Fun's text.
+- **An empty CSV text writes no cell**; the report counts it per language (the missing-translations list's input).
+- **A save file from a newer app, or with a missing migration step, resets** (logged); the file is rewritten at the next save.
+- **The importer's memory is in the word file** (`lab` cells beside `cells`): one file per domain, no side file.
+
+**Questions:**
+
+13. **Who owns a word.** 105 of the CSV's 154 owners have no node in EditorIndex.json, and 12 parts have several owners there. The options are:
+    - (a) the kit's `WordOwners.Lab()` table (exact ids, then prefixes), kept by the builder;
+    - (b) `words_csv.js` writes a Domain column from the Lab's own module of each part (the Lab is the source of truth);
+    - (c) the index gives every part id one owner (L2d's schema).
+
+    **Recommended: (b)** in the next Lab round, with (a) until then: the first split already places all 1754 words (DevTools holds the Preview strip's 69).
+14. **The voice offline.** The Lab's voice form says "The phone's voice" offline and slow; _6.0 §9 says never the device's voice. **Recommended:** "The words shown, silent" (offline) and "The words at once, the voice when it comes" (slow), in Unity's record and in the Lab's next round.
+15. **The 35 Unity words the CSV lacks.** Unity's `CardStrings.asset` holds 30 words the Lab retired (`family_*`, `format_*`, `kind_*`, `nav_more`, the language names, `visitor_settings`, `settings_appearance`) and 5 it never had (`time_open`, `time_home`, `time_done`, `time_chip`, `time_chip_back`, M1's). LivingRoom's `LivingRoomCardStrings.asset` holds 5 wall words (`living_room_object_*`, `living_room_kind_size_comparison`). **Recommended:** M2a's migration writes Unity's 179 into `Card.words.json` first and runs the importer over them: the 30 retired show as orphans for the builder to delete with their uses; the 5 `time_*` go to `WallTime.words.json` by hand (and to the Lab's CSV in its next round); LivingRoom's 5 become `Apps/LivingRoom/Data/words/card.json`.
+16. **The Lab's `TXT` shows a word's key when its text is empty** (`L(o)||k`), against call 37 b. **Recommended:** the Lab shows "" for a known key with an empty cell (the key only for a missing key), as `WordCellRule.For`.
+
+### 7.6 · Waiting for the Lab: the hand-off
+`git log --oneline -8 -- proj_guides/_4.2_TileStories_Lab/lab_src/src` on 2026-12-02 (end of K2): the newest commit is still 80130bf, so
+L2e's work is uncommitted and **not ported**. Port each piece from the committed files when L2e lands (`_compile_check/export_lab_services.js`
+re-exports the fixtures; a re-run of `split_words.sh` refreshes the words):
+1. **`UnpromptedRule` + `UnpromptedRegistry`** (the one manager for everything unprompted, _6.0 §2 and §9): L2e's `services/unprompted-plan.js` and `unprompted.js` (the class order safety > notice > answer > ask > offer > remark > tip; the paces offer, tips, state, own, once; `unpromptedMay`, `unpromptedNext`, `unpromptedRank`), the offer pace moved out of `world/suggest-plan.js`, guidance's gates (`guidance/service.js`, `present.js`) and the system notices' priorities (`components/messages.js` `sysNotice`; every module's `unpromptedDef` record, network's and packs' among them). Then `PackRule.OfferDue` and the network notice go through it.
+2. **The consent and assent rule:** the guardian's consent + the child's assent (`feedback/feedback.js`, the consent's `who`: adult, or guardian + assent; the path without consent). Then `ConsentRule` gains `who`, `SessionLineRule.MayWrite` gains the child's path, and the `app consent` event's `what` carries it.
+3. **L2e's other uncommitted changes to re-sync:** packs' pause and resume (`got`, the share downloaded) and Not enough space (`storage`, the phone's free space) → `PackState` + `PacksSlice.got`; the `study` slice (the session files, **kept** by New visitor, erased by id with M13) and `forgetVisitor` ending the session first (`studyEnd("new visitor")`) → `SaveSlices.V1` + `ForgetPlan`; `study-plan.js` (`APP_VERSION`, `STUDY_EVENTS` with `profile change`, `unprompted shown/taken/notnow/ignored`, the condition and the lock) → `EventListV1` (its names were aligned to the draft) and the session start's `what`; `device-state.js` (battery saver: the device tier one step down and every effect's Calm; a call pausing the audio) → `PowerSaveRule`, `AudioInterruptionRule` in Services beside `DeviceTierRule`.
+4. **A slip in L2e's working tree to tell its worker:** `services/network.js` `netSay` now shows the notice `net.say` but its timer still clears `net-say`, so the line would never clear.
+
+### 7.7 · Only Unity can check (beside §5)
+- JsonUtility reading `WordFile` back from `WordFileJson.Write`'s file (the nested `cells` and `lab` lists), `PacksSlice`, `OutboxEntry`, the policies' initializers;
+- `persistentDataPath` appends surviving an app kill (one line lost at most); the share sheet's export;
+- `Application.internetReachability` on the tablet in airplane mode and on a weak Wi-Fi (17 Dec);
+- Addressables' catalog lookup by the media id, and the video spike;
+- System.Text.Json is used only by `_compile_check/SplitRunner.cs` (never copied).
 
 ## Decided by the Architect (2026-11-30, the developer away; to confirm)
 The kit's six questions, each taken as recommended:

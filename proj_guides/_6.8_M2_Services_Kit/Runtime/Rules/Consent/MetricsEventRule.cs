@@ -31,6 +31,8 @@ namespace TileStories.Services
         public string Feature = "";
         public string What = "";
         public int? Ms;
+        // A count (part 5: a card's close carries the blocks reached, _6.0 §4.6)
+        public int? N;
         public string Aud = "";
         public string Look = "";
         public string Len = "";
@@ -38,6 +40,14 @@ namespace TileStories.Services
         public Dictionary<string, string> Variant;
         public bool? Study;
         public string App = "";
+
+        // A copy (its variant too)
+        public MetricsEvent Copy()
+        {
+            var c = (MetricsEvent)MemberwiseClone();
+            if (Variant != null) c.Variant = new Dictionary<string, string>(Variant);
+            return c;
+        }
     }
 
     // The one event schema (the Lab's feedback/feedback-plan.js FB_EVENT_FIELDS, FB_EVENT_KINDS, fbEvent): a place's card opened, a
@@ -50,7 +60,11 @@ namespace TileStories.Services
 
         // The event's fields, in order: what a sender writes, nothing else
         public static readonly string[] Fields =
-            { "v", "id", "session", "t", "ev", "feature", "what", "ms", "aud", "look", "len", "lang", "variant", "study", "app" };
+            { "v", "id", "session", "t", "ev", "feature", "what", "ms", "n", "aud", "look", "len", "lang", "variant", "study", "app" };
+
+        // The profile's fields: written only to the local study file under the study's consent; never sent to a remote service outside
+        // study mode (_6.0 §9 Privacy)
+        public static readonly string[] ProfileFields = { "aud", "look", "len", "lang" };
 
         public static readonly string[] Kinds = { "consent", "open", "complete", "time", "error", "answer" };
 
@@ -59,6 +73,30 @@ namespace TileStories.Services
         public static MetricsEvent Clean(MetricsVisit visit, string ev, string feature, string what = null, double? ms = null, string t = "")
         {
             if (!Kinds.Contains(ev)) return null;
+            return Build(visit, ev, feature, what, ms, null, t);
+        }
+
+        // Part 5: one event of the declared list (EventListV1 and each block's own), null for a pair the list does not declare; n: a
+        // count, whole and never negative
+        public static MetricsEvent CleanDeclared(MetricsVisit visit, MetricEventList list, string feature, string ev, string what = null,
+            double? ms = null, int? n = null, string t = "")
+        {
+            if (list == null || !list.IsDeclared(feature, ev)) return null;
+            return Build(visit, ev, feature, what, ms, n, t);
+        }
+
+        // What a remote sender may carry (_6.0 §9 Privacy): outside study mode the profile's fields are dropped; the local study file
+        // keeps the event whole (SessionLineRule)
+        public static MetricsEvent ForRemote(MetricsEvent e)
+        {
+            if (e == null) return null;
+            var r = e.Copy();
+            if (e.Study != true) r.Aud = r.Look = r.Len = r.Lang = "";
+            return r;
+        }
+
+        private static MetricsEvent Build(MetricsVisit visit, string ev, string feature, string what, double? ms, int? n, string t)
+        {
             visit = visit ?? new MetricsVisit();
             var e = new MetricsEvent
             {
@@ -78,6 +116,7 @@ namespace TileStories.Services
                 App = visit.App ?? "",
             };
             if (ms.HasValue) e.Ms = Math.Max(0, (int)Math.Floor((double.IsNaN(ms.Value) ? 0 : ms.Value) + 0.5));
+            if (n.HasValue) e.N = Math.Max(0, n.Value);
             return e;
         }
 
@@ -99,6 +138,7 @@ namespace TileStories.Services
             Add("feature", e.Feature);
             Add("what", e.What);
             Add("ms", e.Ms);
+            Add("n", e.N);
             Add("aud", e.Aud);
             Add("look", e.Look);
             Add("len", e.Len);

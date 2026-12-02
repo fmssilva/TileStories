@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Throwaway compile check of the kit OUTSIDE Unity (no .NET SDK on this PC): Unity 6's bundled .NET 6 runtime runs its bundled
-# Roslyn csc on Runtime/ + Tests/ + Runner.cs, against the runtime's own assemblies and Unity's NUnit (read only, from the
+# Roslyn csc on Runtime/ + Editor/ (plain C#: the words importer's shell) + Tests/ + Runner.cs, against the runtime's own assemblies and Unity's NUnit (read only, from the
 # project's Library/PackageCache). Output goes to $1 (a scratch folder), never into the kit or the Unity project.
 # Usage: bash build_and_run.sh <scratch folder>
 set -euo pipefail
@@ -19,9 +19,12 @@ for f in "$FW"/System.*.dll "$FW"/Microsoft.*.dll "$FW"/mscorlib.dll "$FW"/netst
   REFS+=("-r:$(cygpath -w "$f")")
 done
 SRC=()
-while IFS= read -r f; do SRC+=("$(cygpath -w "$f")"); done < <(find "$KIT/Runtime" "$KIT/Tests" -name '*.cs'; echo "$KIT/_compile_check/Runner.cs")
-"$DOTNET" "$(cygpath -w "$CSC")" -nologo -langversion:9.0 -nullable:disable -warn:4 -target:exe -out:"$(cygpath -w "$OUT/ServicesKitCheck.dll")" \
-  -nostdlib+ "${REFS[@]}" "-r:$(cygpath -w "$OUT/nunit.framework.dll")" "${SRC[@]}"
+while IFS= read -r f; do SRC+=("$(cygpath -w "$f")"); done < <(find "$KIT/Runtime" "$KIT/Editor" "$KIT/Tests" -name '*.cs'; echo "$KIT/_compile_check/Runner.cs")
+# the arguments through a response file: from a long scratch path the list passes Windows' command-line limit
+RSP="$OUT/csc.rsp"
+{ printf '%s\n' -nologo -langversion:9.0 -nullable:disable -warn:4 -target:exe "\"-out:$(cygpath -w "$OUT/ServicesKitCheck.dll")\"" -nostdlib+
+  for a in "${REFS[@]}" "-r:$(cygpath -w "$OUT/nunit.framework.dll")" "${SRC[@]}"; do printf '"%s"\n' "$a"; done; } > "$RSP"
+"$DOTNET" "$(cygpath -w "$CSC")" "@$(cygpath -w "$RSP")"
 cat > "$OUT/ServicesKitCheck.runtimeconfig.json" <<'JSON'
 { "runtimeOptions": { "tfm": "net6.0", "framework": { "name": "Microsoft.NETCore.App", "version": "6.0.21" } } }
 JSON

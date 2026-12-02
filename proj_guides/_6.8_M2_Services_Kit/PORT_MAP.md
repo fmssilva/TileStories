@@ -2,7 +2,9 @@
 
 Every Lab function of the sources this kit covers and every Lab Node check on them, with its C# home or the reason it stays out.
 Lab paths are under `proj_guides/_4.2_TileStories_Lab/lab_src/`. C# paths are under this kit (`Runtime/`, `Tests/EditMode/`).
-Part 1 (§1-§9): profile, scope, words, motion, consent. Part 2 (§10-§14, 2026-11-30): media records and effects.
+Part 1 (§1-§9): profile, scope, words, motion, consent. Part 2 (§10-§14, 2026-11-30): media records and effects. Parts 3 and 5
+(§15-§21, 2026-12-02): the words importer; save slices, the study's instruments, the outbox, the visit clock, the device tier, the
+network, offline forms, packs, the media source.
 The M2 parts the kit still leaves out (the screens, the offline rules) are listed in §8 with their reasons.
 
 ## Counts
@@ -23,9 +25,21 @@ The M2 parts the kit still leaves out (the screens, the offline rules) are liste
 | **Part 2:** Lab data blocks | `MEDIA_KINDS`, `MEDIA_ROLES`, `MEDIA_HOW`, `MEDIA_RIGHTS`, `MEDIA_TWIN_KINDS`, `MEDIA_REVIEW`, `MEDIA_TIERS`, `MEDIA_SURE`, `MEDIA_FIELDS`, `EFFECT_FORMS`, `EFFECT_CUES`, `EFFECT_COSTS`, `EFFECT_INTENSITY`, `EFFECT_KINDS` (without the knob lists) as tables; `D.media`'s record as `MediaRecord`, `media/<home>.json` as `MediaDocument` | `MEDIA_PROVIDERS`, `MEDIA_PRICES`, `MEDIA_MAKE`, `MEDIA_SOURCES`, `MEDIA_PROTOTYPE`, `EFFECT_LABELS`, `EFFECT_VALUES`, the looks (`D.effects.looks`, `D.blocks.motions` / `effects`), `D.effects.picks`, `D.app.effectPolicy`, `D.wall.onWall`, `D.wall.budget` (M3's and 1.5's data) | |
 | **Part 2:** Lab **Node** checks (test12s ×13, test11v [build] ×3, test12b [ready] / [still] ×5, test13z's ambient cost ×1) | **17** (several partly: §12) | **5** (the quote, the providers' rights, Make media, the published files, the static scan of `src/`) | **22** |
 | **Part 2:** Lab **browser** checks with a pure kernel | **3** kernels (test11v [resolve] ×3) | the real clicks (test11v's Phone motion, [library]), test12b's label pass, test12t's hosts → Phase B scene flows | |
-| NUnit tests in the kit | **98** in 16 fixtures (71 in part 1, 27 in part 2) | | |
+| **Parts 3 + 5:** `tools/words_csv.js` + `src/core/words.js` (the words' shape) | the CSV reader, the check, `TAud`'s cells (§15) | the build's out-of-date gate, `TXT`'s key fallback, the views | |
+| **Parts 3 + 5:** `src/services/slices.js` | 5 (`SAVE_SLICES`, `SESSION_STATE`, `sliceOf`, `forgetVisitor`, `forgetPart`) + check_structure.js's unsliced | 3 (`sliceDropStore`, `LAB_STORES`, the views) | 8 |
+| **Parts 3 + 5:** `src/services/network.js` | 6 (`netNow` as the state, `netLive`, `netWifi`, `netSlowMs`, `netForm`, `netFollow` + its taps and timers) | 6 (`netPaint`, `netSay`, `emit0`, `askOfflineNote`, `netDemo`, the Editor part) | 12 |
+| **Parts 3 + 5:** `src/services/offline.js` | 4 (all) | 0 | 4 |
+| **Parts 3 + 5:** `src/services/packs.js` | 8 (`packMayLoad`, `packLoad`, `packRemove`, the `net.changed` joiner, `packOver`, `packState`, `packOfferDue`, `P.packs`) | 7 (`packSize`: part 2's meter; `packOfferShow`, `packOfferPaint`, `packPaint`, `packRowHtml`, the Downloads section, the Editor parts) | 15 |
+| **Parts 3 + 5:** feedback's outbox and session (`fbSend`, the `net.back` joiner, `fbStart`'s session) | 3 | 2 (`fbOutboxJson`, `fbSheetCsv`: the Lab's views) | 5 |
+| **Parts 3 + 5:** `visitClock` (route-plan.js), `GD_VISIT_GAP` (guidance) | 2 | `routeOverNotice` (Routes, M10) | 3 |
+| **Parts 3 + 5:** Lab checks | `words_csv.js --check`; test15p [slices], [forget], [tips] kernels; check_structure.js unsliced; test13c [clock] ×3; test15i [offline], [slow], [packs] kernels | the real clicks (Phase B) | |
+| NUnit tests in the kit | **128** in 22 fixtures (71 in part 1, 27 in part 2, 30 in parts 3 + 5) | | |
 
-Rule types: 22. Part 1: 12 (`ProfileValues`, `ScopeDeclarations` with `ScopeField`, `WordCellRule`, `LanguageRule`, `LanguagePacks`, `FormatRule`,
+Rule types: 37. Parts 3 + 5: 15 (§15-§19: `WordCsvRule`, `WordOwnerMap`, `WordImportRule`, `WordFileJson`, `SaveSliceRegistry`,
+`SessionIdRule`, `MetricEventList`, `SessionLineRule`, `OutboxRule`, `VisitClockRule`, `DeviceTierRule`, `NetworkRule`,
+`OfflineFormRegistry`, `PackRule`, `MediaSourceRule` with `MediaMoveRule`; their tables `SaveSlices`, `SaveFileRule`, `EventListV1`,
+`OfflineRule`); Services record files + 3 (`WordFile`, `DeviceTierRecords`, `DeviceStateRecords`), Data + 1 file (`ServicesPolicy`).
+Part 1: 12 (`ProfileValues`, `ScopeDeclarations` with `ScopeField`, `WordCellRule`, `LanguageRule`, `LanguagePacks`, `FormatRule`,
 `ProfileRule`, `TextStepRule`, `ShownRule`, `MotionRule`, `ConsentRule`, `MetricsEventRule`; `ScopeDimensions` and `ScopeOptions` are
 their inputs). Part 2: 10 (`MediaVocabulary`, `MediaLibraryRule`, `MediaLabelRule`, `MediaCreditRule`, `MediaReadyRule`, `MediaLadderRule`,
 `EffectKinds`, `EffectGateRule`, `EffectResolver`, `EffectBudgetRule`; `MediaRungContext`, `WallPlane`, `EffectLookFacts`, `EffectFormDecl`
@@ -197,7 +211,7 @@ and `EffectUseFacts` are their inputs). Services records: 4 (`ScopeCell`, `Shown
 | `Card/Runtime/Data/CardConfigData.cs` `CardContainerSettings.reduce_motion` (the wall's switch: a video loop shows its poster) | the theme's motion knob, `MotionLevel.Calm` for that wall (a design cell) |
 | `BlockBindContext.ReduceMotion` (set from `reduce_motion` in `CardContextBuilder`) | from `MotionRule`: until the block views ask `Of(kind)`, `LevelOf(resolved) != Follow` |
 | `LocalizedEntry` (`lang`, `value`) and the WallTime kit's `LangCell` | `ScopeCell` (`key`, `value`): README question 1 |
-| `Services/Runtime/Words/CardStrings`, `CardStringTable` (the interface words) | Unity's Localization package (_6.0 §3), with its fallback chain **off** (call 37 b); the content words stay inline as cells |
+| `Services/Runtime/Words/CardStrings`, `CardStringTable` (the interface words) | each domain's own word file (`<Domain>.words.json`, _6.0 §3; part 3's importer, §15), no fallback across languages (call 37 b); the content words stay inline as cells |
 | `Services/Runtime/Metrics/ICardEvents`, `LogCardEvents` | stay: the metrics port passes every event through `ConsentRule.MaySend` and `MetricsEventRule.Clean` (a block's thumbs, stars or poll become `ev: "answer"`) |
 | `Services/Runtime/Ui/Shared/UIAccessibility` (contrast, tap targets) | stays; the text size is `TextStepRule` |
 
@@ -208,7 +222,7 @@ A grep of `Assets/` on 2026-11-30 found none of the kit's type names in use.
 - **Media records** and **effects**: ported in part 2 (§10-§14), once the Architect decided `MediaRecord` in Services (README question 4).
   What of them still waits is in §13.
 - **The screens** (`screen/router.js`, the screen stack). Views and runners, with no pure rule beyond the router's own state.
-- **The offline rules.** The Lab decided none as a pure rule. 1.5's "pack tier budgets and the Wi-Fi rule" and 5.5's "what is offered before the visit" are `later` in the index; the card's offline look is the card's (3.x states). They are left to M2's own design pass.
+- **The offline rules:** ported in part 5 (§18) from the Lab's L2c `services/network.js`, `offline.js` and `packs.js`. The card's offline look stays the card's (3.x states).
 - **List words** (a block's items: a list per cell, `litems`). `ScopeCell.value` is one string; the list form waits for the card's items to become cells.
 - **The Lab's migrations** (§1) and the path walk: Editor-only work for the data split, not rules.
 - **What the visitor sees for a Depth beyond the tags** (a place's level, `depthPlaceOk`): the wall's, M3.
@@ -341,3 +355,117 @@ A grep of `Assets/` on 2026-11-30 found none of part 2's type names in use (`Med
 - **Seen failing once:** part 2's 59 mutations are listed in `_compile_check/mutate.py` (ML, LB, CR, RD, LD, EG, ER, EB, EK), the Lab tests' `MUTATE` twins among them; each turned at least one test red, and every one of the 27 new tests turned red under at least one (README §5).
 
 - **Lab profile ids (L2, kept in the Lab):** the Lab's `classic` = Unity `normal`, the Lab's `length` = Unity `depth`; `ProfileValues` maps them once on import (`lab_src/STATE_MAP.md`).
+
+# Parts 3 and 5 · The words importer and the device state (K2, 2026-12-02)
+
+Ported from the **committed** Lab (HEAD 80130bf; `git archive` into a scratch folder). The working tree's uncommitted round L2e
+(consent and assent, the unprompted manager, packs' pause and storage, the study slice) is not ported: §21 names each hand-off.
+
+## 15 · Part 3: `tools/words_csv.js`, `ui_words.csv`, `src/core/words.js`
+
+| Lab | C# |
+|---|---|
+| `ui_words.csv` (Key, Id, Shared Comments = `<owner> · <where>`, English(en), Portuguese(pt); `<key>.expert` rows) | `WordCsvRule.Parse` → `WordCsv` (`Langs` from the headers, `WordRow`: key, owner, where, texts); RFC 4180 |
+| `words_csv.js --check` (a duplicate key, not lower snake case, no English, audience words with no row) | `WordCsvRule.Problems` (an Expert row may be empty: `ws_show_beat`'s "Expert has none") |
+| `words_csv.js --check`'s "out of date" | **not ported**: the Lab's own build gate |
+| `TXAUD` + `TAud` (core/words.js: a word with Expert's own text is Language x Audience cells, Fun's = the row's) | `WordImportRule`'s cells: `"<lang>"`, or `"<lang>\|<audience>"` for every audience when the word has an audience row; read back through part 1's `WordCellRule.For` |
+| `D.words.tx`, `TXT`, `TXH` | the run-time reader: Services' word service over each domain's `WordFile` (M2a), `WordCellRule.For`. `TXT`'s key fallback for an empty text is **not** ported (§20) |
+| `REALSTR` / `LABSTR` 7th field (`part`: "Close button") | **not in the CSV**: the entry's `where` lacks it (§20) |
+| (none: the decided model, _6.0 §3) | `WordFile` / `WordEntry` (Services record: format, version, domain, words {key, owner, where, cells, lab}); `WordOwnerMap` (exact, then the longest prefix); `WordImportRule.Plan` → `WordImportPlan` (files, changed domains, `WordImportReport`); `WordFileJson.Write` (canonical JSON) |
+| the owner → domain table | `Editor/Words/WordOwners.Lab()` (data the builder keeps; README question 13) |
+| the importer's IO | `Editor/Words/WordImportShell` (thin: read, plan, write the changed files, the report) + `WordImportReportText` |
+| What it replaces in Unity | `Services/Runtime/Words/CardStrings`, `CardStringTable` and LivingRoom's `LivingRoomCardStrings.asset` (the interface words): each domain's `<Domain>.words.json` (M2a moves the card's strings into `Card.words.json` and its rewordings into `Data/words/card.json`). Part 1's PORT_MAP §7 line "Unity's Localization package" is superseded by _6.0 §3's own word files |
+
+## 16 · Part 5: save slices (`src/services/slices.js`, `check_structure.js`)
+
+| Lab | C# |
+|---|---|
+| `SAVE_SLICES` (id, owner, keys, session, stores, forget, parts) | `SaveSliceDecl` (+ `Version`, `Block`); `SaveSlices.V1` (the twelve, `LabDeviceStateFixture` checks it is the Lab's own) |
+| `SESSION_STATE` (`P.suggest`) | `SaveSlices.SessionOnly` |
+| `sliceOf` | `SaveSliceRegistry.Of` |
+| `forgetVisitor` | `SaveSliceRegistry.Forget` → `ForgetPlan` (clear, keep, the visit's memory, the session file closed, a new session id, consent asked again); the act is the host's |
+| `forgetPart` | `HasPart` (the clear itself is the owner's, guidance's `tips`: M5c) |
+| `check_structure.js` unsliced | `OwnerOf` (the most specific declaration wins), `Undeclared` (Unity's guard over saved keys) |
+| `sliceDropStore`, `LAB_STORES`, the views (New visitor's confirm, the Editor's rows) | **not ported**: browser storage; the Lab's tools; views (AppShell's Settings, M2b) |
+| (_6.0 §3: format + version, a migration per bump) | `SaveFileRule.FileName`, `Action` → `SaveFileAction` (Fresh, Current, Migrate, Reset with why) |
+| What it replaces in Unity | `Card`'s `CardLocalState` (registered as the `card` slice); any `PlayerPrefs` outside Services |
+
+## 17 · Part 5: the study's instruments (`src/feedback/feedback.js`, `feedback-plan.js`; _6.0 §4.6, §9)
+
+| Lab | C# |
+|---|---|
+| `fbStart`'s session (`"s-" + Date.now().toString(36)`) | `SessionIdRule.New` (six of a look-alike-free alphabet, `K7M-3PQ`: the plan's "short, readable"), `IsValid`, `Normalize`, `AppStamp` ("0.99 (212)") |
+| `FB_EVENT_KINDS` + the `fbLog` calls | kept as part 1's `MetricsEventRule.Clean`; part 5 adds `MetricEventList` (a registry) + `EventListV1.M2a` and `MetricsEventRule.CleanDeclared` (a declared feature + ev only) |
+| `FB_EVENT_FIELDS` | `MetricsEventRule.Fields` + `n` (a card's close carries the blocks reached, _6.0 §4.6) |
+| (§9 Privacy) | `MetricsEventRule.ProfileFields`, `ForRemote` (the profile dropped outside study mode); `MetricsEvent.Copy` |
+| `fbSend` / the outbox (state, oldest first on `net.back`) | `OutboxRule.Enqueue`, `Back`, `Waiting`, `Persisted`; `OutboxEntry` (Services record) |
+| (the local sink: _6.0 §4.6) | `SessionLineRule.MayWrite` (Yes only), `FileName`, `Line` (the schema, one line), `Read`, `Events` (a broken last line skipped) |
+| `fbOutboxJson`, `fbSheetCsv`, the live log | **not ported**: the Lab's view of its outbox; the study sheet is Feedback's (M13) |
+
+## 18 · Part 5: the network, offline forms, packs (`src/services/network.js`, `offline.js`, `packs.js`)
+
+| Lab | C# |
+|---|---|
+| `LAB.phone.net`, `netNow` | `NetState`; `NetworkRule.FromReachability` (Unity's `internetReachability` + a request past its timeout) |
+| `netLive`, `netWifi`, `netSlowMs` | `NetworkRule.Live`, `OnWifi`, `SlowMs` |
+| `netFollow` | `NetworkRule.Follow` → `NetStep` (`NetFollow` memory, `NetNotice`: the banner, the mark, Back online; the card's own offline state; the outbox sent; the fold and clear timers) |
+| the banner's OK, the mark's tap, the timers | `NetworkRule.Tap`, `Timeout`; `TitleKey` (the notice's words) |
+| `netPaint`, `netSay`, `askOfflineNote`, `NET_SCREENS`, the Editor part | **not ported**: views (the system notices' dock: the unprompted manager, §21), Ask's line (Guide, M5a), the Editor |
+| `OFFLINE_FORMS`, `offlineFormDef`, `offlineForm`, `offlineFormsOn` | `OfflineFormRegistry.Define`, `Of`, `On`; `OfflineForm` |
+| `netForm` | `OfflineRule.Form` |
+| the 8 `offlineFormDef` records (ask, links, pack, send, tour, voice, wall, you) | `LabDeviceStateFixture.OfflineForms` (each domain's Host registers its own at boot) |
+| `D.app.packs`, `D.app.offline` | `Runtime/Data/ServicesPolicy.cs`: `PacksPolicy`, `OfflinePolicy` (TileStories.Data; app/policy.json) |
+| `P.packs` | `PacksSlice` (Services record; the `packs` slice, kept by Forget) |
+| `packMayLoad` | `PackRule.MayLoad` (+ `ShowcasePlays`: Showcase streams by the same rule) |
+| `packLoad`, the stand-in's timeout, `packRemove`, the `net.changed` joiner | `PackRule.Ask`, `Finished`, `Remove`, `NetChanged` → `PackState` |
+| `packOver`, `packState`, `packOfferDue` | `PackRule.Over` → `PackOver`, `StateWord`, `OfferDue`; `Parse`, `Name` |
+| `packSize` (`mediaPacks`) | part 2's `MediaLibraryRule.Packs` |
+| `packOfferShow`, `packOfferPaint`, `packRowHtml`, the Downloads section, Sound of the place, the Editor parts | **not ported**: views (PackOfferView, DownloadsView: M2a/M2b), the offer's pacing (the unprompted manager, §21) |
+
+## 19 · Part 5: the visit clock, the device tier, the media source
+
+| Lab / plan | C# |
+|---|---|
+| `visitClock` (world/route-plan.js) | `VisitClockRule.Start`, `ElapsedS`, `PastPlanS` |
+| `GD_VISIT_GAP`, `gdLeave`'s test (guidance/service.js) | `VisitClockRule.GapMs`, `AwayEndsVisit` |
+| `routeOverNotice` | **not ported**: Routes' (M10; its once-a-place memory); its clock kernel is `PastPlanS` |
+| the device tier (the developer's decision, 2026-12-01; no Lab source) | `DeviceTierRule` + `DeviceTierRecords.cs`, moved from `_6.9` (its §12.1 and README §8.1 point here). Changed in the move: `Step` takes the guard's steps and `Floor` the guard's floor (Services never names Wall's `EffectGuardRule`); `DeviceTierPolicy` / `DeviceTierDef` became Services records held by Wall's `EffectPolicy.tiers` |
+| the media move out of `Resources` (_6.0 §3) | `MediaSourceRule.Pick` → `MediaSourcePick` (Addressables by the media id, Resources for a legacy path, the default stock), `ResourcesPath`; `MediaMoveRule.Compare` (the move test's pure part) → `MediaMoveProblem`, `IdOf`, `Ids` |
+| What it replaces in Unity | `ResourcesMediaSource` stays as the legacy source; an `AddressablesMediaSource` joins it behind `IMediaSource`, and a picking source asks `MediaSourceRule.Pick` per value; `CardMediaLibraryLookup` serves `DefaultLibrary` until 3.1.1's stock is records |
+
+## 20 · Parts 3 and 5: the Lab checks, findings and deliberate differences
+
+| Lab check | NUnit |
+|---|---|
+| `words_csv.js --check` | `ServicesWordImportTests.Csv_TheLabsCheck_*` |
+| the Lab's own `D.words.tx` for the CSV's keys | `Split_EachWordInItsOwnersDomain_TheCellsAreTheLabsOwn` (`LabWordsFixture`); all 1754 keys in `WORDS_SPLIT_REPORT.md` |
+| test15p [slices] | `ServicesSaveSliceTests.TheTable_IsTheLabsOwn_*` (`LabDeviceStateFixture`) |
+| test15p [forget], [visitor], [editor] (kernels) | `Forget_ClearsEverySliceButPacks_*`; its `MUTATE` (Forget skips routes) is mutation SS9 |
+| test15p [tips] (kernel) | `Forget_*`'s `HasPart` |
+| check_structure.js unsliced | `EveryKey_DeclaredByOneSlice_*` |
+| test13c [clock] ×3 | `ServicesNetworkTests.VisitClock_*`; its `MUTATE` (the clock left to the first route) is VC1 |
+| test15i [offline] (kernels: the banner, OK, the mark, a metric waits, Back online sends) | `Notice_*`, `Outbox_*`; its `MUTATE` (the network always live) is NW1 |
+| test15i [slow] (kernel: the slow wait) | `Network_*`'s `SlowMs`; its `MUTATE` is NW6 |
+| test15i [packs] (kernels: the Wi-Fi rule, the offer once, the budget warning) | `ServicesPackMediaSourceTests.Packs_*`; its `MUTATE` (the Wi-Fi rule ignored) is PK1 |
+| test15f [plan]'s event | part 1's `ServicesConsentTests` (unchanged) |
+| the views of these checks (real clicks), test15i [consent] | Phase B scene flows; the consent waits for L2e (§21) |
+
+**Findings and deliberate differences:**
+- **The voice's offline form contradicts _6.0 §9.** `services/voice.js` registers "The phone's voice" offline and slow (and network.js's header says a live voice gives way to the phone's voice); §9 says never the device's voice: "offline or the service failing → the words shown, silent". The fixture keeps the Lab's words; Unity's record should say "The words shown, silent" (README question 14).
+- **The Lab's `TXT` shows the key for an empty text** (`L(o)||k`), where call 37 b decided an empty word shows nothing. `ws_show_beat`'s Expert row is empty on purpose ("Expert has none"). The importer writes no cell and `WordCellRule.For` shows nothing; the key shows only for a word the table lacks.
+- **The CSV drops the rows' `part`** (the 7th field: "Close button", "Chip"), and `words_csv.js`'s header still says Localization imports the CSV (superseded by _6.0 §3).
+- **105 of the CSV's 154 owners have no node in EditorIndex.json** (`bd:`, `el:`, `s5…`, `gd:i:…`), and 12 parts have two or more owners there. The owner → domain table is therefore data (`WordOwners`, README question 13).
+- **Two visits in the Lab:** the welcome's visit clock (route-plan.js) and guidance's visit with its 30-minute gap. `VisitClockRule` holds both.
+- **A key nested in another slice's key:** prefs' `P.gdVisitor.prefs` inside guidance's `P.gdVisitor`. `OwnerOf` gives the most specific; Unity's separate files keep them apart (guidance's Show me tips again keeps the Tips settings, as the Lab).
+- **The session id follows the plan** (readable), not the committed Lab's time-based `s-…`; the event names of the new pairs follow L2e's draft (§21).
+- **Seen failing once:** parts 3 and 5's 85 mutations in `_compile_check/mutate.py` (DT, WI, WC, WO, WJ, SS, SI, EL, PV, SL, OB, VC, NW, OF, PK, MS, MM), the Lab tests' `MUTATE` twins among them (SS9, VC1, NW1, NW6, PK1, WC3, WI7): README part 5 has the result.
+
+## 21 · Waiting for the Lab: the hand-off
+
+`git log --oneline -8 -- proj_guides/_4.2_TileStories_Lab/lab_src/src` on 2026-12-02 (end of K2): the newest commit is still 80130bf, so
+L2e's work is uncommitted and **not ported**. Port each piece from the committed files when L2e lands (`_compile_check/export_lab_services.js`
+re-exports the fixtures; a re-run of `split_words.sh` refreshes the words):
+1. **`UnpromptedRule` + `UnpromptedRegistry`** (the one manager for everything unprompted, _6.0 §2 and §9): L2e's `services/unprompted-plan.js` and `unprompted.js` (the class order safety > notice > answer > ask > offer > remark > tip; the paces offer, tips, state, own, once; `unpromptedMay`, `unpromptedNext`, `unpromptedRank`), the offer pace moved out of `world/suggest-plan.js`, guidance's gates (`guidance/service.js`, `present.js`) and the system notices' priorities (`components/messages.js` `sysNotice`; every module's `unpromptedDef` record, network's and packs' among them). Then `PackRule.OfferDue` and the network notice go through it.
+2. **The consent and assent rule:** the guardian's consent + the child's assent (`feedback/feedback.js`, the consent's `who`: adult, or guardian + assent; the path without consent). Then `ConsentRule` gains `who`, `SessionLineRule.MayWrite` gains the child's path, and the `app consent` event's `what` carries it.
+3. **L2e's other uncommitted changes to re-sync:** packs' pause and resume (`got`, the share downloaded) and Not enough space (`storage`, the phone's free space) → `PackState` + `PacksSlice.got`; the `study` slice (the session files, **kept** by New visitor, erased by id with M13) and `forgetVisitor` ending the session first (`studyEnd("new visitor")`) → `SaveSlices.V1` + `ForgetPlan`; `study-plan.js` (`APP_VERSION`, `STUDY_EVENTS` with `profile change`, `unprompted shown/taken/notnow/ignored`, the condition and the lock) → `EventListV1` (its names were aligned to the draft) and the session start's `what`; `device-state.js` (battery saver: the device tier one step down and every effect's Calm; a call pausing the audio) → `PowerSaveRule`, `AudioInterruptionRule` in Services beside `DeviceTierRule`.
+4. **A slip in L2e's working tree to tell its worker:** `services/network.js` `netSay` now shows the notice `net.say` but its timer still clears `net-say`, so the line would never clear.

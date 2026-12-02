@@ -16,21 +16,21 @@ session, the zones' checks): §6 says where each decision comes from.
 | `src/world/on-tap.js` functions + `world.js`'s tap | 11 + 3 (`worldHit`, the click, `placeLookId` for On tap) | 14 (views, measured layout, open and close state, the obstacles' and band's measuring, the detail card: Find's) | 28 |
 | `src/world/on-tap-compose.js` functions + its 2 page hooks (round L2b, §12) | 14 (`tapRecipe`, `tapDef`, `tapNeedFail`, `tapComposeResolve`, `tapOver`, `tapPlanFor`, `tcpCrosses`, `tcpRoute`, `tcpBez`, `tcpCoil`, `tcpLinePts`, `tcpArc`'s geometry, `tcpIdle`, `tcpHeld`) + `world.placeMarker`, `effects.loopsTaken` | 17 (the drawing: `tcpClass` … `tcpLineSvg`, `tcpIdleApply`, the pointer listeners, `tapModelBox`, `tapHasRegion`, `effects.guard`'s repaint) | 33 |
 | `src/core/effects.js` frame guard (round L2b) | 3 (`frameGuardStep`, `effectGuardForm`, `EFFECT_GUARD_ORDER`) + the 2 idle looks + `D.app.effectPolicy.guard` | 1 (`effectGuardTick`: the host's frame loop) | 4 |
-| New rules with no Lab source (2026-12-01) | the device tier (`DeviceTierRule`, §12.1: the developer's decision) | | |
+| New rules with no Lab source (2026-12-01) | the device tier (`DeviceTierRule`, §12.1): **moved to the M2 Services kit on 2026-12-02** | | |
 | `src/world/wall-life.js` functions | 8 (`lifeStates` without a moment's parts) + `lifeUses` partly | 16 (the drawing: 11 template functions and 3 avoid boxes; the anchor's shape and in-view test: the host's) | 25 |
 | `src/core/effects.js` data (M2 ported its rules) | the 17 Wall Life looks (fixture), `EFFECT_KINDS["wall life"].knobs` + `EFFECT_LABELS` + `LOOKS_RANGE` as `WallLifeLookRule.Knobs`, `D.app.effectPolicy` as `EffectPolicy`, `D.wall.onWall` and a place's `world.onWall` as `EffectUse` | the other kinds' looks (2.4's marker looks, the card's: their blocks) | |
 | Lab data | `D.wall.plane` (`WallPlaneData`), `D.wall.zones` (`ZoneData`), a shape (`WallShape`), `D.app.onTap` (`OnTapSettings`: buttons, media, found, line_cm, recipe, compose), `TAP_PARTS`, `TAP_RECIPES`, `TAP_STYLE_RECIPE`, `TAP_DECL`, `TAP_TAGS`, `TAP_ACTS`, `TAP_ROW_MAX`, `TAP_SIDES`, `TAP_SCALE`, `LOOK_STATES`, `LOWER_HOLD_S`, `ZONE_CUT.names_max`, `LIFE_FIRE_TTL` | `ZONE_FINDS_LAB`, `ZONE_STORIES_LAB`, `ZONE_SOUNDS_LAB`, `ZONE_NAMES_LAB` (the Lab wall's content; its finds are the tests' fixture), `LONG_WALL` (Lab only) | |
 | Lab **Node** checks (test13e ×20, test12o [look] ×2) | **9** (test13e's [cut] ×5, two of its find-grouping clauses; test12o [look] ×2) | **13** (test13e's sets and stamps ×7: Album; its hunt ×5 and setup: Games) | **22** |
 | Lab **browser** checks with a pure kernel | **18** kernels (test11w [tap] ×4, [life] ×3, [regress] ×1; test12q [onwall]; test12r [spot]; test12b [ontap] ×2; test15n [compose], [recipes], [fallback], [idle], [turn], [guard]) | the real clicks, the drawing, the labels → Phase B scene flows | |
 | New rules with no Lab source | the faces, the tiled copy, the AR session, the zones' checks, the Calm migration (M2 decision 11) | | |
-| NUnit tests in the kit | **101** in 15 fixtures (+ `LabWallFixture`, `PanoramaFixture`, `LabSpotExpected`, `LabComposeExpected`; the Design System kit's `LabActionsFixture`) | | |
+| NUnit tests in the kit | **97** in 14 fixtures (the device tier's 4 moved to the M2 Services kit) (+ `LabWallFixture`, `PanoramaFixture`, `LabSpotExpected`, `LabComposeExpected`; the Design System kit's `LabActionsFixture`) | | |
 
 Rule types: 20 (`WallShapeRule`, `WallUnits`, `WallFaceRule`, `WallSectionRule`, `WallZoneRule`, `WallCopyRule`, `ArSessionRule`,
 `LookAwayRule`, `OnTapRule`, `OnTapSpotRule`, `OnTapComposeRule`, `OnTapRouteRule`, `OnTapArcRule`, `OnTapFacingRule`, `OnTapIdleRule`,
-`WallLifeLookRule`, `WallLifeTriggerRule`, `WallLifeDirector`, `EffectGuardRule`, `DeviceTierRule`) and the `OnTapDecl` table. Wall records (`Runtime/Records`,
+`WallLifeLookRule`, `WallLifeTriggerRule`, `WallLifeDirector`, `EffectGuardRule`; `DeviceTierRule` moved to the M2 Services kit) and the `OnTapDecl` table. Wall records (`Runtime/Records`,
 8 files, 67 types by a grep on 2026-12-01: the rules' inputs, outputs and memories) plus `WallTile` beside its rule. Data records: 4 files, 16 serialisable classes
 (`WallPlaneData`, `WallFace`, `WallKnot`, `WallShape`, `ZoneData`, `WallLifeDocument`, `EffectDefinition`, `LookForm`, `EffectUse`,
-`EffectPlacement`, `EffectPolicy`, `EffectGuardPolicy`, `DeviceTierPolicy`, `DeviceTierDef`, `OnTapSettings`, `TapComposeCells`) and 2 constant tables (`ZoneKinds`, `LookForms`).
+`EffectPlacement`, `EffectPolicy`, `EffectGuardPolicy`, `OnTapSettings`, `TapComposeCells`; `DeviceTierPolicy` and `DeviceTierDef` moved to the M2 Services kit as Services records) and 2 constant tables (`ZoneKinds`, `LookForms`).
 
 Reused, never duplicated: M2's `ScopeCell` (every name, story and knob list), `MotionRule` and `EffectGateRule` (the still and the
 reachable Calm), `EffectKinds` (cues, the kind's motion), `EffectLookFacts` / `EffectUseFacts` / `EffectBudgetRule` (the budget),
@@ -291,7 +291,10 @@ A grep of `Assets/` (Wall, Find, Card and the rest) found none of the kit's type
 | `markerSelectedLook` (world/world.js), `world.placeSelected` | MarkerView's selected state (fill the category colour, the line's two-tone ring) |
 | the kit's `open` state (button, iconButton, chip) | ButtonView / IconButtonView / ChipView `:checked` class (the M2 kit) |
 
-### 12.1 · Effects adapt to the phone (the developer's decision, 2026-12-01; no Lab source) → `Rules/WallLife/DeviceTierRule.cs`
+### 12.1 · Effects adapt to the phone (the developer's decision, 2026-12-01; no Lab source) → moved to `_6.8_M2_Services_Kit/Runtime/Rules/Device/DeviceTierRule.cs`
+
+**Moved (2026-12-02):** the device tier is Services' (_6.0 §2: one scale for media, packs and effects). `DeviceTierRule`, its records (`DeviceTier`, `ThermalWarning`, `IThermalState`, `DeviceHint`, `DeviceTierState`) and `DeviceTierPolicy` / `DeviceTierDef` now live in the M2 Services kit (`_6.8_M2_Services_Kit/Runtime/Rules/Device/`, `Runtime/Records/DeviceTierRecords.cs`, `ServicesDeviceTierRuleTests`, mutations DT1-DT14; its README part 5). `EffectPolicy.tiers` here keeps its field, typed by Services. The rule no longer runs the frame guard: the EffectDirector runs `EffectGuardRule.Step` first, then `DeviceTierRule.Step(state, frameMs, dt, thermal, guard.Steps, tiers)`, and every gate's floor is `DeviceTierRule.Floor(state, EffectGuardRule.FormFor(kind, guard.Steps), thermal, tiers)`; `LoopsCap` and `ShowcaseStill` are unchanged. The decisions below stand (question 17 too).
+
 
 The Lab has no device tiers (its frame time is faked by `ds_frameguard`); the rule is written from the decision. Never a per-device developer setting.
 

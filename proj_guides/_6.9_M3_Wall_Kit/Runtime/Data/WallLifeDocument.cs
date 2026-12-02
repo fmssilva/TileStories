@@ -113,6 +113,7 @@ namespace TileStories.Data
         public int loops = 3;
         public string tour = "dim";
         public EffectGuardPolicy guard = new();
+        // how effects adapt to the phone: Services' DeviceTierPolicy (the M2 Services kit, _6.8 part 5: Services owns the device tier)
         public DeviceTierPolicy tiers = new();
     }
 
@@ -124,51 +125,6 @@ namespace TileStories.Data
         public float budget_ms = 33;
         public float over_s = 2;
         public float back_s = 10;
-    }
-
-    // How effects adapt to the phone at run time (the developer, 2026-12-01: never a per-device setting; DeviceTierRule; App > 1.2.5
-    // beside the frame guard): a 3 s warm-up's median frame time picks the tier (the RAM and GPU class only a hint until it is measured),
-    // each tier's loops in view, showcase and starting form, and High's headroom. Defaults: the Thursday device sessions tune them.
-    [Serializable]
-    public class DeviceTierPolicy
-    {
-        public float warmup_s = 3;
-        // fewer frames than this in the warm-up: the hint decides
-        public int min_samples = 30;
-        // the warm-up's median frame time (ms, the frame's work, not the vsync wait): over low_ms Low, under high_ms High, else Mid
-        public float low_ms = 25;
-        public float high_ms = 12;
-        // the hint: under hint_low_ram_mb or a "low" GPU class Low; from hint_high_ram_mb with a GPU class not "low" High; else Mid
-        public int hint_low_ram_mb = 3072;
-        public int hint_high_ram_mb = 6144;
-        // High only: frames under headroom_ms for headroom_s raise the loops in view by 1, up to the tier's loops
-        public float headroom_ms = 20;
-        public float headroom_s = 30;
-        public List<DeviceTierDef> tiers = new()
-        {
-            new DeviceTierDef("low", 1, false, "calm"), new DeviceTierDef("mid", 3, true, "full"), new DeviceTierDef("high", 5, true, "full"),
-        };
-    }
-
-    // One tier: its key ("low" | "mid" | "high"), its most loops in view, whether a showcase plays (else it shows still), its starting
-    // form ("full" | "calm": the floor of every loop)
-    [Serializable]
-    public class DeviceTierDef
-    {
-        public string tier = "";
-        public int loops = 3;
-        public bool showcase = true;
-        public string form = "full";
-
-        public DeviceTierDef() { }
-
-        public DeviceTierDef(string tier, int loops, bool showcase, string form)
-        {
-            this.tier = tier ?? "";
-            this.loops = loops;
-            this.showcase = showcase;
-            this.form = form ?? "full";
-        }
     }
 
     // App > Screens > On tap (Editor node 1.3 app.screens.on-tap; the Lab's D.app.onTap, rounds M2 and L2b): three item lists over the

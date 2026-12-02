@@ -1,21 +1,21 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using TileStories.Data;
-using TileStories.Services;
 
-namespace TileStories.Wall
+namespace TileStories.Services
 {
-    // Effects adapt to the phone at run time (the developer, 2026-12-01: never a per-device developer setting; Unity EffectDirector, M3;
-    // App > 1.2.5 beside the frame guard; numbers EffectPolicy.tiers, defaults the device sessions tune):
+    // Effects adapt to the phone at run time (the developer, 2026-12-01: never a per-device developer setting; App > 1.2.5 beside the
+    // frame guard; numbers DeviceTierPolicy, defaults the device sessions tune). One scale in Services (_6.0 §2): media, packs and
+    // Wall's effects read it. Moved from the M3 Wall kit on 2026-12-02 (no Lab source; _6.9 keeps a pointer).
     //   - Start: the hint's tier (RAM, GPU class) while the 3 s warm-up runs; then the warm-up's median frame time picks it (over 25 ms
     //     Low, under 12 ms High, else Mid). The measure wins over the hint; too few frames, the hint stays.
     //   - Per tier: the most loops in view (Low 1, Mid 3, High 5) over the policy's own loops, showcases (Low: shown still), the starting
     //     form every loop's floor starts from (Low Calm, Mid and High Full).
-    //   - Live: EffectGuardRule drops a form over budget and restores it after 10 s under; on High with headroom (every frame under
-    //     20 ms for 30 s) the loops in view rise by 1, again each 30 s, up to the tier's; over budget or a thermal warning drops the gain.
+    //   - Live: on High with headroom (every frame under 20 ms for 30 s) the loops in view rise by 1, again each 30 s, up to the tier's;
+    //     the frame guard stepping (Wall's EffectGuardRule, passed in) or a thermal warning drops the gain.
     //   - Thermal: while IThermalState warns (imminent or throttling), every loop drops one form more until it clears.
-    // Pure: every input is an argument (the frame time is the frame's work, FrameTimingManager's, not the vsync interval).
+    // Pure: every input is an argument (the frame time is the frame's work, FrameTimingManager's, not the vsync interval). Services
+    // never names Wall: the guard's steps and its floor come in as numbers.
     public static class DeviceTierRule
     {
         public static ThermalWarning Warning(IThermalState port) => port?.Warning ?? ThermalWarning.None;
@@ -47,13 +47,13 @@ namespace TileStories.Wall
             return new DeviceTierState(measured ?? FromHint(hint, p), measured.HasValue);
         }
 
-        // One frame: the frame guard's step, High's headroom and its loops
-        public static DeviceTierState Step(DeviceTierState st, double frameMs, double dt, ThermalWarning thermal, DeviceTierPolicy p, EffectGuardPolicy guard)
+        // One frame: High's headroom and its loops. guardSteps: the frame guard's steps after this frame (Wall's EffectGuardRule.Step,
+        // run by the director first); any step, like a thermal warning, drops the gain
+        public static DeviceTierState Step(DeviceTierState st, double frameMs, double dt, ThermalWarning thermal, int guardSteps, DeviceTierPolicy p)
         {
             p = p ?? new DeviceTierPolicy();
-            var g = EffectGuardRule.Step(st.Guard, frameMs, dt, guard);
-            if (g.Steps > 0 || thermal != ThermalWarning.None) return new DeviceTierState(st.Tier, st.Measured, 0, 0, g);
-            if (st.Tier != DeviceTier.High || frameMs >= p.headroom_ms) return new DeviceTierState(st.Tier, st.Measured, 0, st.LoopBonus, g);
+            if (guardSteps > 0 || thermal != ThermalWarning.None) return new DeviceTierState(st.Tier, st.Measured, 0, 0);
+            if (st.Tier != DeviceTier.High || frameMs >= p.headroom_ms) return new DeviceTierState(st.Tier, st.Measured, 0, st.LoopBonus);
             double h = st.HeadroomS + dt;
             int bonus = st.LoopBonus;
             if (h >= p.headroom_s)
@@ -61,7 +61,7 @@ namespace TileStories.Wall
                 bonus = Math.Min(bonus + 1, DefOf(st.Tier, p).loops);
                 h = 0;
             }
-            return new DeviceTierState(st.Tier, st.Measured, h, bonus, g);
+            return new DeviceTierState(st.Tier, st.Measured, h, bonus);
         }
 
         // The loops in view now: the policy's own, at most the tier's, plus High's headroom gain up to the tier's (LifeContext.Loops)
@@ -74,13 +74,12 @@ namespace TileStories.Wall
         // A showcase use shows still on a tier that allows none (the host ORs it into LifeUse.Still)
         public static bool ShowcaseStill(bool showcase, DeviceTier tier, DeviceTierPolicy p) => showcase && !DefOf(tier, p).showcase;
 
-        // The floor of a kind of loop now (the gate's floor; null: none): the tier's starting form, the guard's floor, one form more
-        // while the phone warns of heat
-        public static EffectForm? Floor(string kind, DeviceTierState st, ThermalWarning thermal, DeviceTierPolicy p)
+        // The floor of a loop now (the gate's floor; null: none): the tier's starting form, the guard's floor for its kind (Wall's
+        // EffectGuardRule.FormFor(kind, steps), passed in), one form more while the phone warns of heat
+        public static EffectForm? Floor(DeviceTierState st, EffectForm? guardFloor, ThermalWarning thermal, DeviceTierPolicy p)
         {
             var f = FormOf(DefOf(st.Tier, p).form);
-            var g = EffectGuardRule.FormFor(kind, st.Guard.Steps);
-            if (g.HasValue && g.Value > f) f = g.Value;
+            if (guardFloor.HasValue && guardFloor.Value > f) f = guardFloor.Value;
             if (thermal != ThermalWarning.None) f = f == EffectForm.Full ? EffectForm.Calm : EffectForm.Still;
             return f == EffectForm.Full ? (EffectForm?)null : f;
         }

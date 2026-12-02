@@ -1,24 +1,22 @@
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
-using TileStories.Data;
 using TileStories.Services;
-using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // Effects adapt to the phone at run time (the developer, 2026-12-01; DeviceTierRule): the warm-up picks the tier over the hint, each
-    // tier's loops, showcase and starting form, High's headroom raises the loops, a thermal warning drops a form
-    public class WallDeviceTierRuleTests
+    // Effects adapt to the phone at run time (the developer, 2026-12-01; DeviceTierRule, moved from the M3 Wall kit on 2026-12-02): the
+    // warm-up picks the tier over the hint, each tier's loops, showcase and starting form, High's headroom raises the loops, the guard's
+    // step or a thermal warning drops the gain, a thermal warning drops a form. The frame guard itself is Wall's (WallEffectGuardTests).
+    public class ServicesDeviceTierRuleTests
     {
         private static readonly DeviceTierPolicy P = new DeviceTierPolicy();
-        private static readonly EffectGuardPolicy G = new EffectGuardPolicy();
 
         private static List<double> Frames(double ms, int n = 90) => Enumerable.Repeat(ms, n).ToList();
 
-        private static DeviceTierState Run(DeviceTierState st, double ms, double seconds, ThermalWarning thermal = ThermalWarning.None)
+        private static DeviceTierState Run(DeviceTierState st, double ms, double seconds, ThermalWarning thermal = ThermalWarning.None, int guardSteps = 0)
         {
-            for (int i = 0; i < (int)(seconds / 0.05 + 0.5); i++) st = DeviceTierRule.Step(st, ms, 0.05, thermal, P, G);
+            for (int i = 0; i < (int)(seconds / 0.05 + 0.5); i++) st = DeviceTierRule.Step(st, ms, 0.05, thermal, guardSteps, P);
             return st;
         }
 
@@ -47,7 +45,6 @@ namespace TileStories.Editor.Tests
         public void EachTier_ItsLoopsItsShowcaseItsStartingForm_TheDefaultsARecord()
         {
             Assert.AreEqual((3f, 30, 25f, 12f, 20f, 30f), (P.warmup_s, P.min_samples, P.low_ms, P.high_ms, P.headroom_ms, P.headroom_s), "Editor-tunable defaults");
-            Assert.AreSame(new EffectPolicy().tiers.GetType(), typeof(DeviceTierPolicy));
             var low = new DeviceTierState(DeviceTier.Low, true);
             var mid = new DeviceTierState(DeviceTier.Mid, true);
             var high = new DeviceTierState(DeviceTier.High, true);
@@ -57,16 +54,18 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(DeviceTierRule.ShowcaseStill(true, DeviceTier.Low, P), "Low: a showcase shows still");
             Assert.IsFalse(DeviceTierRule.ShowcaseStill(true, DeviceTier.Mid, P));
             Assert.IsFalse(DeviceTierRule.ShowcaseStill(false, DeviceTier.Low, P));
-            Assert.AreEqual(EffectForm.Calm, DeviceTierRule.Floor("wall life", low, ThermalWarning.None, P), "Low starts Calm");
-            Assert.IsNull(DeviceTierRule.Floor("wall life", mid, ThermalWarning.None, P), "Mid starts Full");
-            Assert.IsNull(DeviceTierRule.Floor("idle", high, ThermalWarning.None, P));
+            Assert.AreEqual(EffectForm.Calm, DeviceTierRule.Floor(low, null, ThermalWarning.None, P), "Low starts Calm");
+            Assert.IsNull(DeviceTierRule.Floor(mid, null, ThermalWarning.None, P), "Mid starts Full");
+            Assert.IsNull(DeviceTierRule.Floor(high, null, ThermalWarning.None, P));
+            Assert.AreEqual(EffectForm.Calm, DeviceTierRule.Floor(mid, EffectForm.Calm, ThermalWarning.None, P), "the guard's floor for the kind");
+            Assert.AreEqual(EffectForm.Calm, DeviceTierRule.Floor(low, EffectForm.Full, ThermalWarning.None, P), "a guard floor under the tier's never lifts it");
             var tuned = new DeviceTierPolicy { tiers = { new DeviceTierDef("mid", 2, true, "calm") } };
             tuned.tiers.RemoveAt(1);
-            Assert.AreEqual((2, EffectForm.Calm), (DeviceTierRule.LoopsCap(mid, 3, tuned), DeviceTierRule.Floor("idle", mid, ThermalWarning.None, tuned).Value), "a tuned tier");
+            Assert.AreEqual((2, EffectForm.Calm), (DeviceTierRule.LoopsCap(mid, 3, tuned), DeviceTierRule.Floor(mid, null, ThermalWarning.None, tuned).Value), "a tuned tier");
         }
 
         [Test]
-        public void Headroom_OnHigh_RaisesTheLoopsBy1Each30s_UpToTheTiers_OverBudgetDropsIt()
+        public void Headroom_OnHigh_RaisesTheLoopsBy1Each30s_UpToTheTiers_TheGuardsStepDropsIt()
         {
             var high = new DeviceTierState(DeviceTier.High, true);
             var a = Run(high, 15, 29);
@@ -77,12 +76,10 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(5, DeviceTierRule.LoopsCap(c, 3, P), "up to the tier's 5");
             var broken = Run(Run(high, 15, 20), 22, 0.05);
             Assert.AreEqual(0, broken.HeadroomS, "a frame at 22 ms restarts the count");
+            Assert.AreEqual(4, DeviceTierRule.LoopsCap(Run(b, 22, 0.05), 3, P), "a slow frame keeps the loops earned");
             Assert.AreEqual(3, DeviceTierRule.LoopsCap(Run(broken, 15, 20), 3, P));
-            var over = Run(c, 50, 2.05);
-            Assert.AreEqual((1, 3), (over.Guard.Steps, DeviceTierRule.LoopsCap(over, 3, P)), "over budget 2 s: the guard steps, the gain is gone");
-            Assert.AreEqual(EffectForm.Calm, DeviceTierRule.Floor("wall life", over, ThermalWarning.None, P));
-            var back = Run(over, 15, 10.05);
-            Assert.AreEqual(0, back.Guard.Steps, "10 s under: restored");
+            var over = DeviceTierRule.Step(c, 50, 0.05, ThermalWarning.None, 1, P);
+            Assert.AreEqual((0, 3), (over.LoopBonus, DeviceTierRule.LoopsCap(over, 3, P)), "the guard steps: the gain is gone");
             Assert.AreEqual(2, DeviceTierRule.LoopsCap(Run(new DeviceTierState(DeviceTier.Mid, true), 10, 120), 2, P), "Mid never rises, even under its own 3");
         }
 
@@ -91,12 +88,11 @@ namespace TileStories.Editor.Tests
         {
             var mid = new DeviceTierState(DeviceTier.Mid, true);
             var low = new DeviceTierState(DeviceTier.Low, true);
-            Assert.AreEqual(EffectForm.Calm, DeviceTierRule.Floor("idle", mid, ThermalWarning.Throttling, P), "Full to Calm");
-            Assert.AreEqual(EffectForm.Calm, DeviceTierRule.Floor("idle", mid, ThermalWarning.Imminent, P), "imminent counts");
-            Assert.AreEqual(EffectForm.Still, DeviceTierRule.Floor("idle", low, ThermalWarning.Throttling, P), "Calm to Still");
-            var guarded = new DeviceTierState(DeviceTier.Mid, true, 0, 0, new EffectGuardState(1, 0, 0));
-            Assert.AreEqual(EffectForm.Still, DeviceTierRule.Floor("wall life", guarded, ThermalWarning.Throttling, P), "the guard's Calm, then one more");
-            Assert.IsNull(DeviceTierRule.Floor("idle", mid, ThermalWarning.None, P), "cleared: back");
+            Assert.AreEqual(EffectForm.Calm, DeviceTierRule.Floor(mid, null, ThermalWarning.Throttling, P), "Full to Calm");
+            Assert.AreEqual(EffectForm.Calm, DeviceTierRule.Floor(mid, null, ThermalWarning.Imminent, P), "imminent counts");
+            Assert.AreEqual(EffectForm.Still, DeviceTierRule.Floor(low, null, ThermalWarning.Throttling, P), "Calm to Still");
+            Assert.AreEqual(EffectForm.Still, DeviceTierRule.Floor(mid, EffectForm.Calm, ThermalWarning.Throttling, P), "the guard's Calm, then one more");
+            Assert.IsNull(DeviceTierRule.Floor(mid, null, ThermalWarning.None, P), "cleared: back");
             var high = Run(new DeviceTierState(DeviceTier.High, true), 15, 31);
             Assert.AreEqual(4, DeviceTierRule.LoopsCap(high, 3, P));
             Assert.AreEqual(3, DeviceTierRule.LoopsCap(Run(high, 15, 0.05, ThermalWarning.Throttling), 3, P), "heat drops the headroom's gain");

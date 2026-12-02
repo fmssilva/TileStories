@@ -13,7 +13,7 @@ ARS, LAW, TAP = R + 'Session/ArSessionRule.cs', R + 'Session/LookAwayRule.cs', R
 SPOT = R + 'OnTap/OnTapSpotRule.cs'
 COMP, ROUTE, ARC = R + 'OnTap/OnTapComposeRule.cs', R + 'OnTap/OnTapRouteRule.cs', R + 'OnTap/OnTapArcRule.cs'
 FACE, IDLE, GUARD = R + 'OnTap/OnTapFacingRule.cs', R + 'OnTap/OnTapIdleRule.cs', R + 'WallLife/EffectGuardRule.cs'
-TIER = R + 'WallLife/DeviceTierRule.cs'
+# The device tier's V mutations moved with DeviceTierRule to the M2 Services kit (_6.8 _compile_check/mutate.py, DT1-DT13), 2026-12-02
 WLL, WLT, WLD = R + 'WallLife/WallLifeLookRule.cs', R + 'WallLife/WallLifeTriggerRule.cs', R + 'WallLife/WallLifeDirector.cs'
 FREC = 'Runtime/Records/WallFaceRecords.cs'
 M = [
@@ -219,19 +219,6 @@ M = [
     ('E6 a step every frame once over', GUARD, 'steps++;\n                    over = 0;', 'steps++;'),
     ('D25 the open float\'s idle takes no slot', WLD, ' - ctx.LoopsTaken;', ';'),
     # The device tier (the developer's decision, 2026-12-01)
-    ('V1 the hint wins over the measure', TIER, 'return new DeviceTierState(measured ?? FromHint(hint, p), measured.HasValue);', 'return new DeviceTierState(FromHint(hint, p), measured.HasValue);'),
-    ('V2 the mean, not the median', TIER, 'double m = Median(frameMs);', 'double m = frameMs.Average();'),
-    ('V3 a handful of frames decides', TIER, 'if (frameMs == null || frameMs.Count < Math.Max(1, p.min_samples)) return null;', 'if (frameMs == null || frameMs.Count < 1) return null;'),
-    ('V4 a low GPU class ignored', TIER, 'if (hint.RamMb < p.hint_low_ram_mb || hint.GpuClass == "low") return DeviceTier.Low;', 'if (hint.RamMb < p.hint_low_ram_mb) return DeviceTier.Low;'),
-    ('V5 no headroom gain', TIER, 'bonus = Math.Min(bonus + 1, DefOf(st.Tier, p).loops);', 'bonus = Math.Min(bonus, DefOf(st.Tier, p).loops);'),
-    ('V6 every tier gains', TIER, 'if (st.Tier != DeviceTier.High || frameMs >= p.headroom_ms)', 'if (frameMs >= p.headroom_ms)'),
-    ('V7 a slow frame keeps the count', TIER, 'return new DeviceTierState(st.Tier, st.Measured, 0, st.LoopBonus, g);', 'return new DeviceTierState(st.Tier, st.Measured, st.HeadroomS, st.LoopBonus, g);'),
-    ('V8 the gain kept over budget', TIER, 'if (g.Steps > 0 || thermal != ThermalWarning.None) return new DeviceTierState(st.Tier, st.Measured, 0, 0, g);', 'if (thermal != ThermalWarning.None) return new DeviceTierState(st.Tier, st.Measured, 0, 0, g);'),
-    ('V9 past the tier loops', TIER, 'return Math.Min(max, Math.Min(policyLoops, max) + Math.Max(0, st.LoopBonus));', 'return Math.Min(policyLoops, max) + Math.Max(0, st.LoopBonus);'),
-    ('V10 heat ignored', TIER, 'if (thermal != ThermalWarning.None) f = f == EffectForm.Full ? EffectForm.Calm : EffectForm.Still;', ''),
-    ('V11 the starting form ignored', TIER, 'var f = FormOf(DefOf(st.Tier, p).form);', 'var f = EffectForm.Full;'),
-    ('V12 the guard floor ignored', TIER, 'if (g.HasValue && g.Value > f) f = g.Value;', ''),
-    ('V13 Low plays showcases', TIER, 'showcase && !DefOf(tier, p).showcase', 'false'),
     # Wall Life's looks
     ('W1 the knobs not read', WLL, 'if (k != null && !string.IsNullOrEmpty(k.key)) f.Knobs[k.key] = k.value ?? "";', 'if (false) f.Knobs[k.key] = k.value ?? "";'),
     ('W2 same is missing', WLL, 'case LookForms.Same: return EffectFormDecl.Same;', 'case LookForms.Same: return EffectFormDecl.Missing;'),
