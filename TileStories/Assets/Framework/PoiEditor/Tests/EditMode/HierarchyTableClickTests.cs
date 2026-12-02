@@ -177,7 +177,7 @@ namespace TileStories.Editor.Tests
                 var live = (WallConfigData)typeof(POIEditorToolWindow).GetField("_config", Instance).GetValue(_editor);
                 Assert.AreEqual(0, live.hierarchy_levels.Count, "Delete anyway deletes the level");
             }
-            finally { EditorDecision.Responder = global::TestDialogGuard.CancelEverything; }
+            finally { EditorDecision.Responder = null; }
         }
     }
 }

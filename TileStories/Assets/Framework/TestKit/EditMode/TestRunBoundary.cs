@@ -13,8 +13,10 @@ using UnityEngine.TestTools;
 
 namespace TileStories.Editor.Tests
 {
-    // Marks both ends of every test run: one Editor log line each (always), and the recorder's RunStart / RunEnd (while
-    // TestRunRecorder is ON); at the end it also leaves no dynamic font asset dirty (DiscardDynamicFontChanges). The log lines are what an agent waits on while a run goes in the background: asking the MCP
+    // Marks both ends of every test run: arms the unattended switch for the run (EditorAutomation: no question, notice or popup
+    // waits for a person, in every test assembly, before Play Mode) and disarms it after; one Editor log line each (always), and
+    // the recorder's RunStart / RunEnd (while TestRunRecorder is ON); at the end it also leaves no dynamic font asset dirty
+    // (DiscardDynamicFontChanges). The log lines are what an agent waits on while a run goes in the background: asking the MCP
     // server (get_test_job) during a run raises Unity to the front (its focus nudge, 40-testing 4.2.5), watching the log does not.
     public sealed class TestRunBoundary : IPrebuildSetup, IPostBuildCleanup
     {
@@ -23,6 +25,7 @@ namespace TileStories.Editor.Tests
         // Before the run enters Play Mode
         public void Setup()
         {
+            EditorAutomation.ArmTestRun();
             TestRunRecorderHooks.MarkRunStart();
             Debug.Log(Line(StartLine, InternalEditorUtility.isApplicationActive));
         }
@@ -32,6 +35,7 @@ namespace TileStories.Editor.Tests
         {
             int fonts = DiscardDynamicFontChanges();
             TestRunRecorderHooks.MarkRunEnd();
+            EditorAutomation.DisarmTestRun();
             Debug.Log(Line(EndLine, InternalEditorUtility.isApplicationActive) + (fonts > 0 ? ", " + fonts + " dynamic font asset(s) left as on disk" : ""));
         }
 

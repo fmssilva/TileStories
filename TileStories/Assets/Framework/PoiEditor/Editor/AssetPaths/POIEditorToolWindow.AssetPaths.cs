@@ -33,10 +33,10 @@ namespace TileStories.Editor
 
             if (GUILayout.Button("...", GUILayout.Width(30f)))
             {
-                // - no extension = a folder (the wall's data folder)
+                // - no extension = a folder (the wall's data folder); unattended nothing is picked and the field stays
                 string abs = extension == null
-                    ? EditorUtility.OpenFolderPanel("Select " + label, Application.dataPath, "")
-                    : EditorUtility.OpenFilePanel("Select " + label, Application.dataPath, extension);
+                    ? EditorFilePicker.PickFolder("Select " + label, Application.dataPath)
+                    : EditorFilePicker.PickFile("Select " + label, Application.dataPath, extension);
                 if (!string.IsNullOrWhiteSpace(abs))
                 {
                     string rel = AbsoluteToAssetPath(abs);

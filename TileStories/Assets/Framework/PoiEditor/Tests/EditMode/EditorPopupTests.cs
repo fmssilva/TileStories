@@ -43,6 +43,7 @@ namespace TileStories.Tests
         {
             EditorPopup.CloseAll();
             HelpHost.Repaints = 0;
+            EditorPopup.ShowWhileUnattended = true;   // these tests open real popups in an unattended run
         }
 
         [TearDown]
@@ -53,7 +54,7 @@ namespace TileStories.Tests
             EntryDetailsPopup.TextAreaRectProbe = null;
             NoticePopup.DontShowAgainRectProbe = null;
             NoticePopup.OkRectProbe = null;
-            EditorNotice.ShowPopups = false;   // what TestDialogGuard set for the run
+            EditorPopup.ShowWhileUnattended = false;
             EditorNotice.Clear();
             EditorNotice.Unhide(TestKey);
             if (_host != null) _host.Close();
@@ -251,6 +252,22 @@ namespace TileStories.Tests
             }
         }
 
+        // ---------- unattended: a popup request opens nothing ----------
+
+        // While unattended (this run) and no test asks, Show opens no window: nobody reads it and it would take the focus
+        [Test]
+        public void Unattended_APopupRequest_OpensNoWindow()
+        {
+            EditorPopup.ShowWhileUnattended = false;
+            Assert.IsTrue(EditorAutomation.Unattended, "precondition: the run hook armed this run");
+            Assert.IsFalse(EditorPopup.CanOpen);
+
+            var shown = EditorPopup.Show(new HelpInfoPopup("Help", "Body."));
+
+            Assert.IsNull(shown, "Show opened nothing");
+            Assert.IsEmpty(Resources.FindObjectsOfTypeAll<EditorPopup>(), "no popup window exists");
+        }
+
         // ---------- notices: a message with an OK button, and nothing waits for it ----------
 
         private EditorPopup _notice;
@@ -260,7 +277,6 @@ namespace TileStories.Tests
         private IEnumerator ShowNotice(string key)
         {
             EditorNotice.Unhide(TestKey);
-            EditorNotice.ShowPopups = true;
             EditorNotice.Queue("Advice", "Something worth knowing.", 0f, key);
             typeof(EditorNotice).GetMethod("Pump", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
             Assert.IsFalse(EditorNotice.HasPending, "the pump took the notice");

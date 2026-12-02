@@ -24,7 +24,7 @@ namespace TileStories.Editor.Tests
 
         private static FixtureTimes.Node Run() =>
             Suite("TileStories.Tests.Runtime.dll", false, false, 300,
-                Suite("TestDialogGuard", true, false, 299,                       // the SetUpFixture: a class, but no methods under it
+                Suite("EditModeRunSetUp", true, false, 299,                       // the SetUpFixture: a class, but no methods under it
                     Suite("TileStories", false, false, 298,
                         Suite("Tests", false, false, 297,
                             Suite("TileStories.Tests.Slow", true, false, 200.04,

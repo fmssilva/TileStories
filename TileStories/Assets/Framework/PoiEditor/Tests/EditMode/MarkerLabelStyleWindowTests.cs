@@ -32,6 +32,7 @@ namespace TileStories.Editor.Tests
         [SetUp]
         public void SetUp()
         {
+            EditorPopup.ShowWhileUnattended = true;   // the label style is a real popup
             var config = new WallConfigData
             {
                 pois = new List<POIData>(),
@@ -60,6 +61,7 @@ namespace TileStories.Editor.Tests
         [TearDown]
         public void TearDown()
         {
+            EditorPopup.ShowWhileUnattended = false;
             POIEditorToolWindow.LevelLabelStyleProbe = null;
             if (_window != null) _window.Close();
             if (_owner != null) Object.DestroyImmediate(_owner);

@@ -41,6 +41,12 @@ namespace TileStories.Editor
         // Content objects live only in memory: after a domain reload the window has none and closes
         [NonSerialized] private EditorPopupContent _content;
 
+        // Tests only: a popup test opens its real window even while unattended (set in SetUp, cleared in TearDown)
+        internal static bool ShowWhileUnattended;
+
+        // May a popup open now? Not while unattended (nobody reads it, and it takes the focus), unless a test asks
+        internal static bool CanOpen => !EditorAutomation.Unattended || ShowWhileUnattended;
+
         internal EditorPopupContent Content => _content;
 
         // Show content next to a GUI-space rect of the calling window (call from inside its OnGUI)
@@ -50,10 +56,11 @@ namespace TileStories.Editor
         }
 
         // Show content: reuse the open popup of the same kind (keeping where the developer dragged it),
-        // else open a new one under the anchor, or centred on the Editor when there is no anchor.
+        // else open a new one under the anchor, or centred on the Editor when there is no anchor. Unattended: nothing opens (null).
         internal static EditorPopup Show(EditorPopupContent content, Rect? anchorScreenRect = null)
         {
             if (content == null) throw new ArgumentNullException(nameof(content));
+            if (!CanOpen) return null;
 
             EditorPopup window = FindOpen(content.Kind);
             bool reused = window != null;

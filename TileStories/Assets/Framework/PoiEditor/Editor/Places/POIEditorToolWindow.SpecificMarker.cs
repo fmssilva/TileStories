@@ -314,6 +314,8 @@ namespace TileStories.Editor
             return true;
         }
 
+        [EditorQuestion] internal const string DeletePoiQuestion = "delete-poi";
+
         private void TryDeletePoiAt(int index, POIData poi)
         {
             if (_config == null || _config.pois == null || poi == null)
@@ -322,10 +324,9 @@ namespace TileStories.Editor
             if (index < 0 || index >= _config.pois.Count)
                 return;
 
-            string poiName = string.IsNullOrWhiteSpace(poi.name) ? "this POI" : poi.name;
-            bool confirm = EditorDecision.Ask(
+            bool confirm = EditorDecision.Ask(DeletePoiQuestion,
                 "Delete POI?",
-                $"Are you sure you want to delete \"{poiName}\"?\n\nThis removes the POI from the config and from the Scene rig.",
+                $"Are you sure you want to delete \"{EditorNames.Poi(index, poi)}\"?\n\nThis removes the POI from the config and from the Scene rig.",
                 "Delete") == DecisionAnswer.Confirm;
 
             if (!confirm)

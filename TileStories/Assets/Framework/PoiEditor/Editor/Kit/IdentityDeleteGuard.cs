@@ -13,6 +13,8 @@ namespace TileStories.Editor
 {
     internal static class IdentityDeleteGuard
     {
+        [EditorQuestion] internal const string DeleteUsedRowQuestion = "delete-used-row";
+
         // True when removing the row is safe: either nothing still points at the
         // identity, or the developer confirmed after being told exactly how many
         // POIs would be orphaned. Zero references means no prompt at all, so
@@ -22,7 +24,7 @@ namespace TileStories.Editor
             if (referenceCount <= 0)
                 return true;
 
-            return EditorDecision.Ask(
+            return EditorDecision.Ask(DeleteUsedRowQuestion,
                 $"{rowKind} still in use",
                 $"{referenceCount} POI(s) still reference {(string.IsNullOrWhiteSpace(rowName) ? "this row" : "'" + rowName + "'")}.\n\n" +
                 "Deleting this row leaves them naming a value that no longer exists, so " +

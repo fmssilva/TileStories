@@ -122,6 +122,8 @@ namespace TileStories.Editor
         // Delete a template of the wall's, after ONE question -- every answer's outcome:
         //   Confirm ("Delete Template"): it leaves the list (one undo step: Ctrl+Z brings it back); the blocks made from it keep every row
         //   Cancel (also Esc, the X): nothing changes
+        [EditorQuestion] internal const string DeleteTemplateQuestion = "delete-template";
+
         private void DeleteBlockTemplate(BlockTemplateData template)
         {
             int blocks = BlockTemplates.BlocksMadeFrom(_config.pois, template.key);
@@ -137,6 +139,7 @@ namespace TileStories.Editor
                   " made from it: they keep every row and word, and their Template line will say the template is gone (no Re-apply).";
             return new DecisionRequest
             {
+                Id = DeleteTemplateQuestion,
                 Title = "Delete this template?",
                 Message = "\"" + templateName + "\" leaves Detail Card > Block Library > Templates and the + From a template list.\n" + made +
                           "\nDelete Template: it goes, and one Ctrl+Z brings it back. Cancel: nothing changes.",

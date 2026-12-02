@@ -1,5 +1,6 @@
 using System;
 using UnityEditor;
+using UnityEngine;
 
 namespace TileStories.Editor
 {
@@ -15,11 +16,14 @@ namespace TileStories.Editor
     // [Confirm] [Cancel] [Alternative]. Cancel is always there, always labelled "Cancel".
     internal sealed class DecisionRequest
     {
+        public string Id;                 // the question's registered id ([EditorQuestion] beside the code that asks)
         public string Title;
         public string Message;
         public string ConfirmLabel;
         public string AlternativeLabel;   // null = a two-button question
         public string DontAskAgainKey;    // null = always asked
+        // What an unattended run answers: always the answer that keeps (never a save, delete, clear, unlock or build)
+        public DecisionAnswer SafeDefault = DecisionAnswer.Cancel;
     }
 
     // The ONE way the POI Editor (and its Play / Build gates) asks a question the caller must wait
@@ -32,9 +36,11 @@ namespace TileStories.Editor
     // dialog, so a destructive choice in slot 1 once let Esc discard unsaved work. Here the slot order
     // is fixed once (Resolve), so no caller can get it wrong again.
     //
-    // Tests cannot click a modal dialog (it hangs the run). They set Responder instead: it receives
-    // the exact request and "clicks" a button, so a test runs the REAL flow (Clear Rig, Delete POI...)
-    // with no dialog on screen. TestDialogGuard clears it around every test.
+    // Order: Responder -> Unattended -> the real dialog.
+    //  - Tests cannot click a modal dialog (it hangs the run). They set Responder instead: it receives the exact request and
+    //    "clicks" a button, so a test runs the REAL flow (Clear Rig, Delete POI...) with no dialog on screen.
+    //  - Unattended (EditorAutomation: a test run, an MCP session, batch mode): no dialog, the request's SafeDefault, one log line.
+    //    "Don't ask again" is ignored there: a stored Confirm never answers for nobody.
     internal static class EditorDecision
     {
         public const string CancelLabel = "Cancel";
@@ -43,11 +49,12 @@ namespace TileStories.Editor
 
         // Ask and wait. dontAskAgainKey adds Unity's own "do not show again" checkbox; a hidden
         // question answers Confirm without being shown (TileStories > Reset Hidden Messages brings it back).
-        public static DecisionAnswer Ask(string title, string message, string confirmLabel,
+        public static DecisionAnswer Ask(string id, string title, string message, string confirmLabel,
             string alternativeLabel = null, string dontAskAgainKey = null)
         {
             return Ask(new DecisionRequest
             {
+                Id = id,
                 Title = title,
                 Message = message,
                 ConfirmLabel = confirmLabel,
@@ -59,13 +66,24 @@ namespace TileStories.Editor
         // Same, for a question built elsewhere (a pure builder that picks labels from the real state)
         public static DecisionAnswer Ask(DecisionRequest request)
         {
-            if (request.DontAskAgainKey != null && EditorNotice.IsHidden(request.DontAskAgainKey))
-                return DecisionAnswer.Confirm;
-
+            Debug.Assert(EditorQuestions.IsRegistered(request.Id), "[EditorDecision] \"" + request.Title + "\" has no registered id ([EditorQuestion])");
+            Debug.Assert(request.SafeDefault != DecisionAnswer.Confirm, "[EditorDecision] a safe default never confirms: " + request.Id);
+            bool hidden = request.DontAskAgainKey != null && EditorNotice.IsHidden(request.DontAskAgainKey);
             bool hasAlternative = request.AlternativeLabel != null;
+
             // a scripted click obeys the same rule as a real one: no button, no answer
             if (Responder != null)
-                return OnlyOfferedButtons(Responder(request), hasAlternative);
+                return hidden ? DecisionAnswer.Confirm : OnlyOfferedButtons(Responder(request), hasAlternative);
+
+            if (EditorAutomation.Unattended)
+            {
+                var answer = OnlyOfferedButtons(request.SafeDefault, hasAlternative);
+                Debug.Log("[EditorDecision] unattended: \"" + request.Title + "\" -> " + answer);
+                return answer;
+            }
+
+            if (hidden)
+                return DecisionAnswer.Confirm;
 
             if (!hasAlternative)
                 return AskTwoButtons(request);

@@ -115,7 +115,7 @@ namespace TileStories.Editor.Tests
         // would be missing from the table (a new test assembly adds its own fixture AND the attribute)
         [TestCase("TileStories.Tests.Runtime", "FixedFrameForTheRun")]
         [TestCase("TileStories.LivingRoom.Tests.Runtime", "LivingRoomFixedFrameForTheRun")]
-        [TestCase("TileStories.Editor.Tests", "TestDialogGuard")]
+        [TestCase("TileStories.Editor.Tests", "EditModeRunSetUp")]
         public void EveryTestAssemblysTopSuite_CarriesRecordEachTest(string assembly, string fixture)
         {
             var asm = AppDomain.CurrentDomain.GetAssemblies().Single(a => a.GetName().Name == assembly);

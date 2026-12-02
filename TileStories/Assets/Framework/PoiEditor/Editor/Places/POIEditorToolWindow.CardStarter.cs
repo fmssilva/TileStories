@@ -35,6 +35,8 @@ namespace TileStories.Editor
         //   Confirm ("Replace N Blocks" / "Remove N Blocks"): the blocks are replaced in ONE undo step; Ctrl+Z gives them back
         //   Cancel (also Esc, the X): nothing changes, no undo step, the config stays saved or unsaved as it was
         // On a point with no blocks it asks nothing (nothing authored is at stake, and the apply is undoable)
+        [EditorQuestion] internal const string ApplyCardStarterQuestion = "apply-card-starter";
+
         internal void ApplyCardStarter(string poiId, CardStarters.Starter starter)
         {
             int index = _config?.pois?.FindIndex(p => p != null && p.id == poiId) ?? -1;
@@ -66,6 +68,7 @@ namespace TileStories.Editor
             };
             return new DecisionRequest
             {
+                Id = ApplyCardStarterQuestion,
                 Title = "Replace this card's blocks?",
                 Message = string.Join("\n", lines),
                 ConfirmLabel = confirm,

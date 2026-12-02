@@ -13,8 +13,7 @@ namespace TileStories.Editor.Tests
     // A Framework/<Domain> with a runtime asmdef: has Tests/EditMode; each of its Runtime/Data, Editor, Tests/EditMode, Tests/PlayMode
     // and Dev folders that exists joins its assembly by .asmref (Wall's Runtime/Data holds the Data asmdef itself); and each of its
     // runtime asmdefs is referenced by AppShell (but AppShell's own), Editor, Editor.Tests, Tests.Runtime and DevTools. The test
-    // asmdefs outside that set (the Live fixtures, the walls' tests) are declared exceptions with their reasons. EditorPaths.EditorRoots
-    // (a hand list) must equal the domains' Editor folders.
+    // asmdefs outside that set (the Live fixtures, the walls' tests) are declared exceptions with their reasons.
     public class DomainShapeTests
     {
         private const string Data = "TileStories.Data", Editor = "TileStories.Editor", EditorTests = "TileStories.Editor.Tests",
@@ -127,15 +126,6 @@ namespace TileStories.Editor.Tests
             Assert.GreaterOrEqual(domains, 7, "precondition: AppShell, Card, Find, Guide, Services, Wall, WallTime were checked");
             CollectionAssert.IsEmpty(problems, "a domain is off the template (proj_guides/DOMAIN_TEMPLATE.md)");
             Assert.IsTrue(NarrowByDesign.Values.All(r => !string.IsNullOrWhiteSpace(r)), "every exception says why");
-        }
-
-        [Test]
-        public void EditorRoots_AreTheDomainsEditorFolders()
-        {
-            var folders = SourceRoots.EditorFolders();
-            Assert.GreaterOrEqual(folders.Count, 7, "precondition: the domains' Editor folders were found");
-            CollectionAssert.AreEquivalent(folders, EditorPaths.EditorRoots,
-                "EditorPaths.EditorRoots is a hand list: add (or remove) the domain's Editor folder there");
         }
 
         // The check catches what it is for, on a planted tree: a domain without Tests/EditMode, a folder without its .asmref and a

@@ -94,17 +94,30 @@ namespace TileStories.Tests
             Assert.AreEqual("Notice", EditorNotice.PendingTitle);
         }
 
+        // Unattended (every test run): a queued notice is logged once (a gesture's repeats are not), stays readable, and the real
+        // editor-update pump opens no window for it
         [Test]
-        public void TheTestRun_HasNoticePopupsSwitchedOff_SoQueuedNoticesStayObservable()
+        public void Unattended_ANoticeIsLoggedOnce_StaysReadable_AndOpensNoWindow()
         {
-            Assert.IsFalse(EditorNotice.ShowPopups, "TestDialogGuard must have switched notice popups off for this run.");
+            Assert.IsTrue(EditorAutomation.Unattended, "precondition: the run hook armed this run");
+            EditorPopup.CloseAll();
+            var lines = new List<string>();
+            void Collect(string message, string stack, LogType type) { if (message.StartsWith("[EditorNotice]")) lines.Add(message); }
+            Application.logMessageReceived += Collect;
+            try
+            {
+                EditorNotice.Queue("Would be modal", "msg", EditorNotice.GestureQuietSeconds);
+                EditorNotice.Queue("Would be modal", "msg", EditorNotice.GestureQuietSeconds);
+            }
+            finally { Application.logMessageReceived -= Collect; }
+            CollectionAssert.AreEqual(new[] { "[EditorNotice] Would be modal: msg" }, lines, "logged once, as title: message");
 
-            // Give the real editor-update pump a chance to run: the notice must still be there.
-            EditorNotice.Queue("Would be modal", "msg");
             var pump = typeof(EditorNotice).GetMethod("Pump", BindingFlags.NonPublic | BindingFlags.Static);
             Assert.IsNotNull(pump);
             pump.Invoke(null, null);
-            Assert.IsTrue(EditorNotice.HasPending, "With popups off the pump must leave the queue untouched.");
+            Assert.IsTrue(EditorNotice.HasPending, "the pump leaves the queue readable");
+            Assert.AreEqual("msg", EditorNotice.PendingMessage);
+            Assert.IsEmpty(Resources.FindObjectsOfTypeAll<EditorPopup>(), "no popup window opened");
         }
 
         // ---------- opt-out checkbox ("do not show again") ----------

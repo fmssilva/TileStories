@@ -135,7 +135,10 @@ namespace TileStories.Editor
 
         // The gate before Play or a build while the POI Editor rig still holds its stand-in markers.
         // True = go on, false = stop. Uses the open POI Editor (the one holding a config) to save.
-        // There is deliberately NO opt-out: an opt-out once let a build ship the stand-ins.
+        // There is deliberately NO opt-out: an opt-out once let a build ship the stand-ins. Unattended: Cancel (Play not entered, the build fails).
+        [EditorQuestion] internal const string PlayGateQuestion = "play-gate";
+        [EditorQuestion] internal const string BuildGateQuestion = "build-gate";
+
         internal static bool PromptBeforePlayOrBuild(bool isBuild) =>
             PromptBeforePlayOrBuild(isBuild, FindOpenEditorWithConfig());
 
@@ -196,6 +199,7 @@ namespace TileStories.Editor
 
             return new DecisionRequest
             {
+                Id = isBuild ? BuildGateQuestion : PlayGateQuestion,
                 Title = "POI Editor stand-in markers in the scene",
                 Message = string.Join("\n\n", lines),
                 ConfirmLabel = (save ? "Save, Clear & " : "Clear & ") + run,
@@ -234,7 +238,7 @@ namespace TileStories.Editor
         }
 
         // Safe static accessor -- does NOT require a window instance.
-        private static int GetRigChildCountStatic()
+        internal static int GetRigChildCountStatic()
         {
             var rig = GameObject.Find("POIEditorRig");
             if (rig == null)
@@ -342,6 +346,7 @@ namespace TileStories.Editor
             EndEditGestureIfFocusMoved();
             HandleUndoShortcuts();
 
+            EditorAutomationChip.Draw();
             DrawPart("tools:chrome");
             DrawPart("tools:editing");
 

@@ -27,10 +27,14 @@ namespace TileStories.Editor.Tests
         private PoiEditorWindowHost _window;
         private readonly List<DecisionRequest> _asked = new();
 
+        [SetUp]
+        public void SetUp() => EditorPopup.ShowWhileUnattended = true;   // the picker is a real popup
+
         [TearDown]
         public void TearDown()
         {
-            EditorDecision.Responder = TestDialogGuard.CancelEverything;
+            EditorDecision.Responder = null;
+            EditorPopup.ShowWhileUnattended = false;
             NamedOptionPickerPopup.RowRectProbe = null;
             HelpInfoButton.DrawnProbe = null;
             EditorPopup.CloseAll();

@@ -1,4 +1,5 @@
 using UnityEditor;
+using UnityEngine;
 
 namespace TileStories.Editor
 {
@@ -8,7 +9,8 @@ namespace TileStories.Editor
     // pump shows it in the shared, NON-blocking EditorPopup window (NoticePopup): the
     // developer reads it, drags it aside or closes it with X / Esc, and nothing waits for
     // it -- so a notice can never freeze the Editor, Unity MCP or a test run. A question the
-    // caller must wait for is a different kind: EditorDecision.
+    // caller must wait for is a different kind: EditorDecision. Unattended (EditorAutomation) no popup
+    // opens: the notice is logged once ("[EditorNotice] <title>: <message>") and stays readable in the queue.
     //
     // Two timings:
     //  - discrete event (a click that failed): quietSeconds = 0, shown on the next editor update;
@@ -25,10 +27,6 @@ namespace TileStories.Editor
     internal static class EditorNotice
     {
         public const float GestureQuietSeconds = 0.5f;
-
-        // A test run switches the popups off (TestDialogGuard) so notices queued by the code under
-        // test do not litter the screen; the queue itself stays observable. Not a hang guard any more.
-        internal static bool ShowPopups = true;
 
         internal const DialogOptOutDecisionType OptOutScope = DialogOptOutDecisionType.ForThisMachine;
 
@@ -53,9 +51,14 @@ namespace TileStories.Editor
             if (dontShowAgainKey != null && IsHidden(dontShowAgainKey))
                 return;
 
+            string shownTitle = string.IsNullOrEmpty(title) ? "Notice" : title;
+            // - unattended: logged instead of shown; a gesture re-queues the same notice every event, logged once
+            if (!EditorPopup.CanOpen && !(_pending && _title == shownTitle && _message == message))
+                Debug.Log("[EditorNotice] " + shownTitle + ": " + message);
+
             _pending = true;
             _dontShowAgainKey = dontShowAgainKey;
-            _title = string.IsNullOrEmpty(title) ? "Notice" : title;
+            _title = shownTitle;
             _message = message;
             _dueAt = EditorApplication.timeSinceStartup + quietSeconds;
         }
@@ -103,10 +106,10 @@ namespace TileStories.Editor
         }
 
         // Runs on every editor update: show the due notice, once. Independent of any window,
-        // so it still shows when the POI Editor tab is hidden behind another docked tab.
+        // so it still shows when the POI Editor tab is hidden behind another docked tab. Unattended it waits in the queue.
         private static void Pump()
         {
-            if (!ShowPopups)
+            if (!EditorPopup.CanOpen)
                 return;
             if (TryTakeDue(EditorApplication.timeSinceStartup, out string title, out string message, out string key))
                 EditorPopup.Show(new NoticePopup(title, message, key));

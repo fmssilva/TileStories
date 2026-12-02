@@ -38,11 +38,14 @@ namespace TileStories.Editor
             if (state != PlayModeStateChange.ExitingEditMode)
                 return;
 
-            // Delegate to the tool window's dialog. If the user cancels,
+            // Delegate to the tool window's dialog. If the user cancels (or an unattended run answers Cancel),
             // abort the Play Mode transition.
+            int count = POIEditorToolWindow.GetRigChildCountStatic();
             if (!POIEditorToolWindow.PromptBeforePlayOrBuild(isBuild: false))
             {
                 EditorApplication.isPlaying = false;
+                if (EditorAutomation.Unattended)
+                    Debug.LogError(BuildGateRule.PlayStopped(count));
             }
         }
     }

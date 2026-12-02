@@ -32,12 +32,16 @@ namespace TileStories.Editor.Tests
         private readonly List<DecisionRequest> _asked = new();
 
         [SetUp]
-        public void SetUp() => EditorNotice.Clear();
+        public void SetUp()
+        {
+            EditorNotice.Clear();
+        }
 
         [TearDown]
         public void TearDown()
         {
-            EditorDecision.Responder = TestDialogGuard.CancelEverything;
+            EditorDecision.Responder = null;
+            EditorPopup.ShowWhileUnattended = false;
             NamedOptionPickerPopup.RowRectProbe = null;
             EditorPopup.CloseAll();
             EditorNotice.Clear();
@@ -95,6 +99,7 @@ namespace TileStories.Editor.Tests
         // A real click on the button that opens a picker of `kind`, then a real click on its row `index`
         private IEnumerator PickFrom(string buttonProbe, string kind, int index)
         {
+            EditorPopup.ShowWhileUnattended = true;   // the picker is a real popup (only here: the notices stay in the queue the tests read)
             var seen = new Dictionary<int, Rect>();
             NamedOptionPickerPopup.RowRectProbe = (i, r) => seen[i] = r;
             yield return Click(buttonProbe);
@@ -109,6 +114,7 @@ namespace TileStories.Editor.Tests
             popup.SendEvent(new Event { type = EventType.MouseDown, button = 0, clickCount = 1, mousePosition = seen[index].center });
             yield return _window.WaitForRepaint();
             Assert.IsNull(EditorPopup.FindOpen(kind), "a pick closes the picker");
+            EditorPopup.ShowWhileUnattended = false;
         }
 
         // Set up state through the window's own history (one recorded step, like any popup edit), so what a test measures after it is

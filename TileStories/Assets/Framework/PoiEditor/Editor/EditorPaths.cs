@@ -7,13 +7,8 @@ namespace TileStories.Editor
     // only through here, so moving a folder changes this file and FrameworkPaths, not the call sites (_6.0 M0).
     public static class EditorPaths
     {
-        // - the Editor's folders: the Editor assembly's home (the POI Editor) and every domain's Editor folder in that assembly
+        // - the Editor's folders: the Editor assembly's home (the POI Editor); every domain's Editor folder is computed (SourceRoots.EditorFolders)
         public const string Root = FrameworkPaths.Framework + "/PoiEditor/Editor";
-        public static readonly string[] EditorRoots =
-        {
-            Root, FrameworkPaths.ServicesRoot + "/Editor", FrameworkPaths.WallRoot + "/Editor", FrameworkPaths.WallTimeRoot + "/Editor", FrameworkPaths.CardRoot + "/Editor",
-            FrameworkPaths.GuideRoot + "/Editor", FrameworkPaths.AppShellRoot + "/Editor",
-        };
         public const string PoiEditor = Root;
         // The POI Editor's one tree (tabs, nodes, rows, parts): the outline draws it, render_index.py writes EDITOR_INDEX.md from it
         public const string EditorIndex = FrameworkPaths.Framework + "/PoiEditor/EditorIndex.json";
@@ -32,6 +27,7 @@ namespace TileStories.Editor
         public const string DefaultWall = "LivingRoom";
         public const string DefaultWallFolder = FrameworkPaths.Apps + "/" + DefaultWall;
         public const string DefaultWallData = DefaultWallFolder + "/Data";
+        public const string DefaultWallScene = DefaultWallFolder + "/" + DefaultWall + "Scene.unity";
         public const string DefaultWallCardStrings = DefaultWallFolder + "/Resources/" + DefaultWall + "/" + DefaultWall + "CardStrings.asset";
 
         // - the device builds' output, next to Assets/ (git-ignored by the project's /[Bb]uilds/ line)

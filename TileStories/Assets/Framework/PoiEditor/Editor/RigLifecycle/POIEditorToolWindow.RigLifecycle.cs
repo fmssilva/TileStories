@@ -93,6 +93,9 @@ namespace TileStories.Editor
             return outOfSyncCount == 0;
         }
 
+        [EditorQuestion] internal const string ClearRigQuestion = "clear-rig";
+        [EditorQuestion] internal const string ReloadQuestion = "reload-wall-data";
+
         private void ClearRig()
         {
             Transform rig = GetExistingRig();
@@ -104,7 +107,7 @@ namespace TileStories.Editor
             }
 
             bool inSync = IsRigInSyncWithConfig(out int outOfSyncCount);
-            bool proceed = inSync || EditorDecision.Ask(
+            bool proceed = inSync || EditorDecision.Ask(ClearRigQuestion,
                 "Uncaptured or unsynced positions",
                 $"{outOfSyncCount} marker(s) in the rig don't match the saved data (never captured, or moved since the last capture). Clearing now will lose that placement work. Clear anyway?",
                 "Clear anyway") == DecisionAnswer.Confirm;
@@ -178,6 +181,7 @@ namespace TileStories.Editor
             lines.Add("Save & Reload saves them first, so the reload keeps them. Discard & Reload drops them.");
             return new DecisionRequest
             {
+                Id = ReloadQuestion,
                 Title = "Reload the wall's data?",
                 Message = string.Join("\n", lines),
                 ConfirmLabel = "Save & Reload",

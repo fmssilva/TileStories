@@ -23,6 +23,9 @@ namespace TileStories.Tests
     // button of EVERY question does exactly what its label says -- one test per button.
     public class EditorDecisionTests
     {
+        // The generic tests' own question (the registered ones are the framework's: EditorQuestions.All)
+        [EditorQuestion] internal const string TestQuestion = "test-question";
+
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
         private static readonly string TempDir = Path.GetFullPath("Temp/__EditorDecisionTests");
 
@@ -46,7 +49,7 @@ namespace TileStories.Tests
         [TearDown]
         public void TearDown()
         {
-            EditorDecision.Responder = TestDialogGuard.CancelEverything;
+            EditorDecision.Responder = null;
             if (_unverifyWasHidden) EditorNotice.Hide(NoticeKeys.UnverifyPosition);
             else EditorNotice.Unhide(NoticeKeys.UnverifyPosition);
             EditorNotice.Clear();
@@ -74,7 +77,7 @@ namespace TileStories.Tests
         public void Ask_HandsTheResponderTheExactQuestion_AndReturnsItsAnswer()
         {
             _answer = DecisionAnswer.Alternative;
-            var answer = EditorDecision.Ask("Title", "Message", "Do it", alternativeLabel: "Other way");
+            var answer = EditorDecision.Ask(TestQuestion, "Title", "Message", "Do it", alternativeLabel: "Other way");
 
             Assert.AreEqual(DecisionAnswer.Alternative, answer);
             Assert.AreEqual(1, _asked.Count);
@@ -88,7 +91,7 @@ namespace TileStories.Tests
         public void AScriptedClickOnAButtonThatWasNotOffered_IsACancel()
         {
             _answer = DecisionAnswer.Alternative;
-            Assert.AreEqual(DecisionAnswer.Cancel, EditorDecision.Ask("t", "m", "Do it"),
+            Assert.AreEqual(DecisionAnswer.Cancel, EditorDecision.Ask(TestQuestion, "t", "m", "Do it"),
                 "a two-button question has no Alternative: the seam can do no more than a real click");
         }
 
@@ -97,47 +100,171 @@ namespace TileStories.Tests
         {
             EditorNotice.Hide(NoticeKeys.UnverifyPosition);
             Assert.AreEqual(DecisionAnswer.Confirm,
-                EditorDecision.Ask("t", "m", "Yes", dontAskAgainKey: NoticeKeys.UnverifyPosition));
+                EditorDecision.Ask(TestQuestion, "t", "m", "Yes", dontAskAgainKey: NoticeKeys.UnverifyPosition));
             Assert.IsEmpty(_asked, "a question the developer chose never to see again must not be shown");
 
             typeof(EditorNotice).GetMethod("ResetHiddenMessages", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
-            EditorDecision.Ask("t", "m", "Yes", dontAskAgainKey: NoticeKeys.UnverifyPosition);
+            EditorDecision.Ask(TestQuestion, "t", "m", "Yes", dontAskAgainKey: NoticeKeys.UnverifyPosition);
             Assert.AreEqual(1, _asked.Count, "after TileStories > Reset Hidden Messages it is asked again");
         }
 
-        // No second path to a blocking dialog anywhere in the Editor code, and no anchored
-        // PopupWindow (the old not-draggable popup kind) either.
+
+        // ---------- unattended: every question answers its safe default ----------
+
+        // Every registered question (D1-D10, by id), unattended and with no Responder: nothing is saved, deleted, cleared, unlocked,
+        // reloaded or built -- the files and the scene stay as they were -- and exactly one log line names the question
         [Test]
-        public void TheEditorCode_HasNoDialogOrPopupWindowOutsideTheSharedPopups()
+        public void Unattended_EveryDecisionReturnsItsSafeDefault()
         {
-            var offenders = new List<string>();
-            string[] files = EditorPaths.EditorRoots.SelectMany(root => Directory.GetFiles(Path.GetFullPath(root), "*.cs", SearchOption.AllDirectories)).ToArray();
-            Assert.Greater(files.Length, 0, "not vacuous: the scan read the Editor's sources in " + string.Join(", ", EditorPaths.EditorRoots));
-            foreach (string file in files)
+            Assert.IsTrue(EditorAutomation.Unattended, "precondition: the run hook armed this run (TestRunBoundary)");
+            EditorDecision.Responder = null;
+            var scenarios = new Dictionary<string, Action>
             {
-                bool isDecision = file.Replace('\\', '/').EndsWith("/Popups/EditorDecision.cs");
-                string[] lines = File.ReadAllLines(file);
-                for (int i = 0; i < lines.Length; i++)
+                [POIEditorToolWindow.PlayGateQuestion] = () =>
                 {
-                    string code = Regex.Replace(lines[i], @"//.*$", "");
-                    if ((!isDecision && Regex.IsMatch(code, @"\bDisplayDialog(Complex)?\s*\("))
-                        || Regex.IsMatch(code, @"\bPopupWindow\s*\.\s*Show\b|:\s*PopupWindowContent\b|\bShowModal"))
-                        offenders.Add(Path.GetFileName(file) + ":" + (i + 1));
+                    WindowOnTempFiles();
+                    var rig = RigWithMovedMarkerAndUnsavedEdit();
+                    string before = FolderText(SourcePath);
+                    Assert.IsFalse(POIEditorToolWindow.PromptBeforePlayOrBuild(false, _window), "Play is not entered");
+                    Assert.AreEqual(2, rig.childCount, "no stand-in cleared");
+                    Assert.AreEqual(before, FolderText(SourcePath), "nothing saved");
+                    Assert.IsTrue(Unsaved, "the unsaved edit is still unsaved");
+                },
+                [POIEditorToolWindow.BuildGateQuestion] = () =>
+                {
+                    WindowOnTempFiles();
+                    var rig = RigWithMovedMarkerAndUnsavedEdit();
+                    string before = FolderText(SourcePath);
+                    var e = Assert.Throws<BuildFailedException>(POIEditorRigBuildCheck.StopIfRigHoldsMarkers, "the build fails");
+                    StringAssert.Contains("2 POI Editor stand-in marker(s)", e.Message, "the reason names the count");
+                    Assert.AreEqual(2, rig.childCount, "a build never clears the rig by itself");
+                    Assert.AreEqual(before, FolderText(SourcePath), "nothing saved");
+                },
+                [DevFeatureBuildCheck.DevSwitchBuildQuestion] = () =>
+                {
+                    var e = Assert.Throws<BuildFailedException>(() => DevFeatureBuildCheck.ConfirmOrStopBuild(
+                        new List<string> { "LivingRoom: Add effects demo grid is ON" }, allowDevSwitches: false), "the build fails");
+                    StringAssert.Contains("Add effects demo grid is ON", e.Message, "the reason names the switch");
+                },
+                [POIEditorToolWindow.ClearRigQuestion] = () =>
+                {
+                    var rig = Rig("poi_moved");
+                    Window(new POIData { id = "poi_moved", position = new PositionData { x = 5f } });
+                    Call("ClearRig");
+                    Assert.AreEqual(1, rig.childCount, "no marker cleared");
+                },
+                [POIEditorToolWindow.ReloadQuestion] = () =>
+                {
+                    WindowOnTempFiles();
+                    var rig = RigWithMovedMarkerAndUnsavedEdit();
+                    string before = FolderText(SourcePath);
+                    var configBefore = Config;
+                    Call("LoadAndPopulateRig");
+                    Assert.AreEqual(before, FolderText(SourcePath), "nothing saved");
+                    Assert.AreSame(configBefore, Config, "nothing reloaded");
+                    Assert.AreEqual(5f, rig.Find("poi_a").localPosition.x, 1e-4f, "the moved marker stays");
+                },
+                [POIEditorToolWindow.DeletePoiQuestion] = () =>
+                {
+                    var rig = Rig("poi_a");
+                    var poi = new POIData { id = "poi_a", name = "Lamp" };
+                    Window(poi);
+                    Call("TryDeletePoiAt", 0, poi);
+                    Assert.AreEqual(1, Config.pois.Count, "the POI stays");
+                    Assert.AreEqual(1, rig.childCount, "its marker stays");
+                },
+                [POIEditorToolWindow.UnlockVerifiedQuestion] = () =>
+                {
+                    var poi = new POIData { id = "poi_a", name = "Lamp", position = new PositionData(), position_verified = true };
+                    Window(poi);
+                    _window.TogglePoiVerification(poi);
+                    Assert.IsTrue(Config.pois[0].position_verified, "it stays verified");
+                },
+                [IdentityDeleteGuard.DeleteUsedRowQuestion] = () =>
+                    Assert.IsFalse(IdentityDeleteGuard.Confirm("Category", "religious", 3), "the row is kept"),
+                [POIEditorToolWindow.DeleteTemplateQuestion] = () =>
+                {
+                    var config = new WallConfigData();
+                    var template = new BlockTemplateData { key = "template_1", name = "Two pictures" };
+                    config.card_settings.block_templates.Add(template);
+                    WindowOn(config);
+                    Call("DeleteBlockTemplate", template);
+                    Assert.AreEqual(1, Config.card_settings.block_templates.Count, "the template stays");
+                },
+                [POIEditorToolWindow.ApplyCardStarterQuestion] = () =>
+                {
+                    var poi = new POIData { id = "poi_a", name = "Lamp" };
+                    poi.card.blocks.Add(new BlockInstanceData { key = "block_1", kind = "rich_text" });
+                    Window(poi);
+                    _window.ApplyCardStarter("poi_a", CardStarters.All[0]);
+                    Assert.AreEqual(1, Config.pois[0].card.blocks.Count, "the blocks stay");
+                    Assert.AreEqual("block_1", Config.pois[0].card.blocks[0].key);
+                },
+            };
+            var ids = EditorQuestions.All();
+            Assert.GreaterOrEqual(ids.Count, 10, "precondition: the ten questions are registered");
+            CollectionAssert.AreEquivalent(ids, scenarios.Keys, "one scenario per registered question (a new question needs one here)");
+
+            var lines = new List<string>();
+            void Collect(string message, string stack, LogType type) { if (message.StartsWith("[EditorDecision] unattended:")) lines.Add(message); }
+            Application.logMessageReceived += Collect;
+            try
+            {
+                foreach (var scenario in scenarios)
+                {
+                    lines.Clear();
+                    Fresh();
+                    scenario.Value();
+                    Assert.AreEqual(1, lines.Count, scenario.Key + ": exactly one log line, got " + string.Join(" / ", lines));
+                    StringAssert.EndsWith("-> Cancel", lines[0], scenario.Key + ": the safe default is Cancel");
                 }
             }
-            Assert.IsEmpty(offenders, "Ask with EditorDecision, show everything else with EditorPopup: " + string.Join(", ", offenders));
+            finally { Application.logMessageReceived -= Collect; }
+        }
+
+        // A question the developer chose never to see again ("don't ask again" = Confirm) is still asked as Cancel when nobody is there
+        [Test]
+        public void Unattended_IgnoresDontAskAgain_AndAnswersTheSafeDefault()
+        {
+            EditorDecision.Responder = null;
+            EditorNotice.Hide(NoticeKeys.UnverifyPosition);
+            var poi = new POIData { id = "poi_a", name = "Lamp", position = new PositionData(), position_verified = true };
+            Window(poi);
+            _window.TogglePoiVerification(poi);
+            Assert.IsTrue(Config.pois[0].position_verified, "an unattended run never unlocks a verified place");
+        }
+
+        // The tests' Responder wins over Unattended: a scripted click still runs the real button
+        [Test]
+        public void Unattended_AResponderStillWins()
+        {
+            Assert.IsTrue(EditorAutomation.Unattended, "precondition: unattended");
+            _answer = DecisionAnswer.Confirm;
+            Assert.AreEqual(DecisionAnswer.Confirm, EditorDecision.Ask(TestQuestion, "t", "m", "Do it"));
+            Assert.AreEqual(1, _asked.Count, "the Responder was asked");
+        }
+
+        // Back to a clean test state between scenarios of one test
+        private void Fresh()
+        {
+            if (_window != null) UnityEngine.Object.DestroyImmediate(_window);
+            if (_anchor != null) UnityEngine.Object.DestroyImmediate(_anchor);
+            _window = null;
+            _anchor = null;
+            if (Directory.Exists(TempDir)) Directory.Delete(TempDir, true);
         }
 
         // ---------- fixtures: a real window, a real rig, real files ----------
 
-        private POIEditorToolWindow Window(params POIData[] pois)
+        private POIEditorToolWindow WindowOn(WallConfigData config)
         {
             _window = ScriptableObject.CreateInstance<POIEditorToolWindow>();
-            var config = new WallConfigData { pois = pois.ToList() };
             typeof(POIEditorToolWindow).GetField("_config", Instance).SetValue(_window, config);
             typeof(POIEditorToolWindow).GetMethod("InitializeConfigHistory", Instance).Invoke(_window, null);
             return _window;
         }
+
+        private POIEditorToolWindow Window(params POIData[] pois) => WindowOn(new WallConfigData { pois = pois.ToList() });
 
         private WallConfigData Config => (WallConfigData)typeof(POIEditorToolWindow).GetField("_config", Instance).GetValue(_window);
         private bool Unsaved => (bool)typeof(POIEditorToolWindow).GetField("_hasUnsavedChanges", Instance).GetValue(_window);
@@ -346,7 +473,7 @@ namespace TileStories.Tests
             _answer = DecisionAnswer.Cancel;
             Call("TryDeletePoiAt", 0, poi);
             Assert.AreEqual(1, _asked.Count);
-            StringAssert.Contains("\"Lamp\"", _asked[0].Message);
+            StringAssert.Contains("\"1. Lamp\"", _asked[0].Message, "the place by its list title");
             Assert.AreEqual("Delete", _asked[0].ConfirmLabel);
             Assert.AreEqual(1, Config.pois.Count, "Cancel keeps the POI");
             Assert.AreEqual(1, rig.childCount);
@@ -374,7 +501,7 @@ namespace TileStories.Tests
         }
 
         [Test]
-        public void Unverify_YesUnlock_Unlocks_Cancel_StaysLocked_AndOffersDontAskAgain()
+        public void Unverify_Unlock_Unlocks_Cancel_StaysLocked_AndOffersDontAskAgain()
         {
             var poi = new POIData { id = "poi_a", name = "Lamp", position = new PositionData(), position_verified = true };
             Window(poi);
@@ -382,14 +509,15 @@ namespace TileStories.Tests
             _answer = DecisionAnswer.Cancel;
             _window.TogglePoiVerification(poi);
             Assert.AreEqual(1, _asked.Count);
-            Assert.AreEqual("Yes, Unlock", _asked[0].ConfirmLabel);
+            Assert.AreEqual("Unlock", _asked[0].ConfirmLabel);
+            StringAssert.Contains("\"1. Lamp\"", _asked[0].Message, "the place by its list title");
             Assert.AreEqual(NoticeKeys.UnverifyPosition, _asked[0].DontAskAgainKey, "the native 'do not show again' box is offered");
             Assert.IsNull(_asked[0].AlternativeLabel, "no home-made third button any more");
             Assert.IsTrue(Config.pois[0].position_verified, "Cancel keeps it verified");
 
             _answer = DecisionAnswer.Confirm;
             _window.TogglePoiVerification(Config.pois[0]);
-            Assert.IsFalse(Config.pois[0].position_verified, "Yes, Unlock unverifies it");
+            Assert.IsFalse(Config.pois[0].position_verified, "Unlock unverifies it");
         }
 
         // ---------- Play / Build gate: the labels follow the real state ----------
@@ -551,7 +679,7 @@ namespace TileStories.Tests
             var findings = new List<string> { "LivingRoom: Add effects demo grid is ON" };
 
             _answer = DecisionAnswer.Confirm;
-            Assert.DoesNotThrow(() => DevFeatureBuildCheck.ConfirmOrStopBuild(findings, batchMode: false), "Build anyway: the build goes on");
+            Assert.DoesNotThrow(() => DevFeatureBuildCheck.ConfirmOrStopBuild(findings, allowDevSwitches: false), "Build anyway: the build goes on");
             Assert.AreEqual("Build anyway", _asked[0].ConfirmLabel);
             StringAssert.Contains("Add effects demo grid is ON", _asked[0].Message, "the question names the switch");
 
@@ -560,12 +688,12 @@ namespace TileStories.Tests
         }
 
         [Test]
-        public void DevSwitchBuildCheck_NoFindingsOrBatchMode_AsksNothing()
+        public void DevSwitchBuildCheck_NoFindingsOrTheArgument_AsksNothing()
         {
             DevFeatureBuildCheck.ConfirmOrStopBuild(new List<string>(), false);
-            UnityEngine.TestTools.LogAssert.Expect(LogType.Warning, new Regex(@"\[DevFeatureBuildCheck\]"));
-            DevFeatureBuildCheck.ConfirmOrStopBuild(new List<string> { "x: y is ON" }, batchMode: true);
-            Assert.IsEmpty(_asked, "batch mode cannot ask: it warns instead");
+            UnityEngine.TestTools.LogAssert.Expect(LogType.Warning, new Regex(@"\[DevFeatureBuildCheck\] built with -allowDevSwitches: x: y is ON"));
+            Assert.DoesNotThrow(() => DevFeatureBuildCheck.ConfirmOrStopBuild(new List<string> { "x: y is ON" }, allowDevSwitches: true));
+            Assert.IsEmpty(_asked, "-allowDevSwitches: a warning, the build goes on, nothing asked");
         }
     }
 }

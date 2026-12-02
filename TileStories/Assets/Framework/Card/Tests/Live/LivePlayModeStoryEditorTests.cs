@@ -32,9 +32,13 @@ namespace TileStories.Editor.Tests
         private PoiEditorWindowHost _window;
         private PoiCardSheetView _sheet;
 
+        [SetUp]
+        public void SetUp() => EditorPopup.ShowWhileUnattended = true;   // the template picker is a real popup
+
         [TearDown]
         public void TearDown()
         {
+            EditorPopup.ShowWhileUnattended = false;
             _window?.Close();
             _window = null;
         }

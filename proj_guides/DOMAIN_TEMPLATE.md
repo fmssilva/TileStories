@@ -8,7 +8,7 @@ How a new `Framework/<D>` domain is added. Paths under `TileStories/Assets/Frame
 4. **`.asmref` per folder:** `Runtime/Data` → Data, `Editor` → Editor, `Tests/EditMode` → Editor.Tests, `Tests/PlayMode` → Tests.Runtime, `Dev` → DevTools. → `WallTime/**/*.asmref`, `Find/Dev/Find.Dev.asmref`
 5. **Referenced by** the asmdefs of `AppShell/Runtime`, `PoiEditor/Editor` (Editor), `TestKit/EditMode` (Editor.Tests), `TestKit/PlayMode` (Tests.Runtime), `DevTools`. → `AppShell/Runtime/TileStories.AppShell.asmdef`
 6. **Level line:** `TestKit/EditMode/AssemblyLevelTests.cs` `Levels` holds `<D>` (planned domains already listed).
-7. **Paths:** nothing to add for the guards (source roots are computed: `TestKit/EditMode/Guards/SourceRoots.cs`). A domain's own asset paths → a `<D>Paths` in the domain when it names any. An `Editor/` folder → one line in `PoiEditor/Editor/EditorPaths.cs` `EditorRoots`.
+7. **Paths:** nothing to add for the guards (source roots are computed: `TestKit/EditMode/Guards/SourceRoots.cs`). A domain's own asset paths → a `<D>Paths` in the domain when it names any. An `Editor/` folder: nothing (`SourceRoots.EditorFolders()`). A new test assembly: nothing for dialogs (every run is unattended: `TestRunBoundary` arms `EditorAutomation`).
 8. **Internals for tests:** `Runtime/AssemblyInfo.cs`, `InternalsVisibleTo` the test assemblies. → `Find/Runtime/AssemblyInfo.cs`
 9. **Records:** `Runtime/Data/`, namespace `TileStories.Data`, `[Serializable]`, plain fields, defaults in initializers. → `WallTime/Runtime/Data/WallTimeDefinition.cs`
 10. **Document:** one `WallDocumentFamily<T>` (id = the file's `format`, file, version, owner, `Scope` App · Wall) in `Runtime/<D>Registrations.cs` + its line in `AppShell/Runtime/AppDocumentFamilies.cs`. Never a field on `WallConfigData`, never an own loader; the host reads it through `WallSession.Documents`. → `WallTime/Runtime/WallTimeRegistrations.cs`
@@ -33,7 +33,6 @@ How a new `Framework/<D>` domain is added. Paths under `TileStories/Assets/Frame
 |---|---|
 | `AssemblyLevelTests.Levels` line | `AssemblyLevelTests` ("not in the level table") |
 | the 5 consumer asmdef references + each folder's `.asmref` | `DomainShapeTests` |
-| `EditorPaths.EditorRoots` line | `DomainShapeTests.EditorRoots_AreTheDomainsEditorFolders` |
 | `AppActions.Build` line | `CompositionRootGuardTests` (actions) |
 | `AppDocumentFamilies.Build` line | `CompositionRootGuardTests` (families) + `WallDocumentFamilyTests` (every file has a family) |
 | `StaticState.Entries` entry | `StaticStateGuardTests` |

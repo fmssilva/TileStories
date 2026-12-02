@@ -227,6 +227,8 @@ namespace TileStories.Editor
             EditorRowEnd();
         }
 
+        [EditorQuestion] internal const string UnlockVerifiedQuestion = "unlock-verified";
+
         // Toggles a POI's verification status with confirmation gating when unlocking.
         internal void TogglePoiVerification(POIData poi)
         {
@@ -262,10 +264,10 @@ namespace TileStories.Editor
 
                 // Verified -> Unverified: confirm the developer really wants to unlock editing
                 // (Unity's own "do not show again" box; a hidden question answers Confirm)
-                var answer = EditorDecision.Ask(
+                var answer = EditorDecision.Ask(UnlockVerifiedQuestion,
                     "Edit Verified Positions",
-                    $"The position and facing for '{poi.name}' are already verified.\n\nAre you sure you want to edit this POI's position and facing again?",
-                    "Yes, Unlock",
+                    $"The position and facing for \"{EditorNames.Poi(_config?.pois, poi)}\" are already verified.\n\nAre you sure you want to edit this POI's position and facing again?",
+                    "Unlock",
                     dontAskAgainKey: NoticeKeys.UnverifyPosition);
 
                 if (answer == DecisionAnswer.Confirm)
