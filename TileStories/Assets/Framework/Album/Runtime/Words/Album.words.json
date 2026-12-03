@@ -468,9 +468,9 @@
     {
       "key": "album_count",
       "owner": "ap:album",
-      "where": "The album's count ({0} found of {1}).",
-      "cells": [{"key": "en", "value": "{0} of {1} found on the wall"}, {"key": "pt", "value": "{0} de {1} encontrados na parede"}],
-      "lab": [{"key": "en", "value": "{0} of {1} found on the wall"}, {"key": "pt", "value": "{0} de {1} encontrados na parede"}]
+      "where": "The album's count ({0} found of {1}; Fun's here, Expert's in its cell).",
+      "cells": [{"key": "en|expert", "value": "{0} of {1} found on the wall"}, {"key": "pt|expert", "value": "{0} de {1} encontrados na parede"}, {"key": "en|fun", "value": "{0} of {1} stickers found"}, {"key": "pt|fun", "value": "{0} de {1} autocolantes encontrados"}],
+      "lab": [{"key": "en|expert", "value": "{0} of {1} found on the wall"}, {"key": "pt|expert", "value": "{0} de {1} encontrados na parede"}, {"key": "en|fun", "value": "{0} of {1} stickers found"}, {"key": "pt|fun", "value": "{0} de {1} autocolantes encontrados"}]
     },
     {
       "key": "album_count_fun",

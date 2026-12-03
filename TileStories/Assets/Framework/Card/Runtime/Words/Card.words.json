@@ -1876,8 +1876,8 @@
       "key": "settings_a_visit",
       "owner": "s5settings",
       "where": "Settings' first area.",
-      "cells": [{"key": "en", "value": "Your visit"}, {"key": "pt", "value": "A sua visita"}],
-      "lab": [{"key": "en", "value": "Your visit"}, {"key": "pt", "value": "A sua visita"}]
+      "cells": [{"key": "en", "value": "Your visit"}, {"key": "pt", "value": "A tua visita"}],
+      "lab": [{"key": "en", "value": "Your visit"}, {"key": "pt", "value": "A tua visita"}]
     },
     {
       "key": "settings_a_look",
@@ -1974,8 +1974,8 @@
       "key": "settings_welcome_line",
       "owner": "s5settings",
       "where": "Under See the welcome again.",
-      "cells": [{"key": "en", "value": "Choose your look, who and how long"}, {"key": "pt", "value": "Escolha o estilo, quem e quanto tempo"}],
-      "lab": [{"key": "en", "value": "Choose your look, who and how long"}, {"key": "pt", "value": "Escolha o estilo, quem e quanto tempo"}]
+      "cells": [{"key": "en", "value": "Choose your look, who and how long"}, {"key": "pt", "value": "Escolhe o estilo, quem e quanto tempo"}],
+      "lab": [{"key": "en", "value": "Choose your look, who and how long"}, {"key": "pt", "value": "Escolhe o estilo, quem e quanto tempo"}]
     },
     {
       "key": "settings_privacy",

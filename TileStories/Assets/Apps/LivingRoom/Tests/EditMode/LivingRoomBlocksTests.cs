@@ -450,7 +450,10 @@ namespace TileStories.LivingRoom.Tests
         {
             // - the app's words are the wall's own (Data/words/card.json), read over the framework's word files
             var wall = ShippedConfig().card_settings.strings;
-            CollectionAssert.AreEquivalent(LivingRoomCardTexts.Keys.All, wall.Select(w => w.key).ToList(), "the wall's words file holds the app's words, and no other");
+            // - a wall also rewords framework words (the place's name on Start and Hello): those keys are the framework's, never new ones
+            var own = wall.Select(w => w.key).Where(k => !WordKeyChecks.Framework.Has(k)).ToList();
+            Assert.Greater(wall.Count, own.Count, "precondition: the wall rewords some framework words");
+            CollectionAssert.AreEquivalent(LivingRoomCardTexts.Keys.All, own, "beside its rewordings, the wall's words file holds the app's words, and no other");
             WordKeyChecks.AssertEveryKeyIsAWord(WordKeyChecks.Framework.WithWall(wall), LivingRoomCardTexts.Keys.All, "LivingRoom");
             // - the same source scan the framework's keys get: every key the app's code reads is listed (a key read but not listed would never be guarded)
             WordKeyChecks.AssertEveryKeyReadInSourceIsListed(AppFolder + "/Scripts", "LivingRoomCardTexts.Keys.", typeof(LivingRoomCardTexts.Keys),

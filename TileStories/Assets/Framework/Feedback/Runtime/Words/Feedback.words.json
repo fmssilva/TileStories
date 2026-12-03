@@ -408,6 +408,27 @@
       "where": "The child's no: nothing is kept.",
       "cells": [{"key": "en", "value": "I'd rather not"}, {"key": "pt", "value": "Prefiro que não"}],
       "lab": [{"key": "en", "value": "I'd rather not"}, {"key": "pt", "value": "Prefiro que não"}]
+    },
+    {
+      "key": "fb_privacy_h_yes",
+      "owner": "ap:feedback",
+      "where": "The privacy sheet: the heading over what a yes does (round L3d: the sheet reads as three short groups).",
+      "cells": [{"key": "en", "value": "What your yes does"}, {"key": "pt", "value": "O que o teu sim faz"}],
+      "lab": [{"key": "en", "value": "What your yes does"}, {"key": "pt", "value": "O que o teu sim faz"}]
+    },
+    {
+      "key": "fb_privacy_h_where",
+      "owner": "ap:feedback",
+      "where": "The privacy sheet: the heading over where things go.",
+      "cells": [{"key": "en", "value": "Where it goes"}, {"key": "pt", "value": "Para onde vai"}],
+      "lab": [{"key": "en", "value": "Where it goes"}, {"key": "pt", "value": "Para onde vai"}]
+    },
+    {
+      "key": "fb_privacy_h_cam",
+      "owner": "ap:feedback",
+      "where": "The privacy sheet: the heading over the camera's line.",
+      "cells": [{"key": "en", "value": "The camera"}, {"key": "pt", "value": "A câmara"}],
+      "lab": [{"key": "en", "value": "The camera"}, {"key": "pt", "value": "A câmara"}]
     }
   ]
 }

@@ -770,8 +770,8 @@
       "key": "cam_ask",
       "owner": "s7cam",
       "where": "The pill, when no point is in view; {name} the mascot's name.",
-      "cells": [{"key": "en", "value": "Ask {name} about what you see"}, {"key": "pt", "value": "Pergunte ao {name} sobre o que vê"}],
-      "lab": [{"key": "en", "value": "Ask {name} about what you see"}, {"key": "pt", "value": "Pergunte ao {name} sobre o que vê"}]
+      "cells": [{"key": "en", "value": "Ask {name} about what you see"}, {"key": "pt", "value": "Pergunta ao {name} sobre o que vês"}],
+      "lab": [{"key": "en", "value": "Ask {name} about what you see"}, {"key": "pt", "value": "Pergunta ao {name} sobre o que vês"}]
     },
     {
       "key": "cam_ask_about",
@@ -784,8 +784,8 @@
       "key": "cam_hint",
       "owner": "s7cam",
       "where": "In the panel, before a question.",
-      "cells": [{"key": "en", "value": "Point at the wall and ask, or pick a suggestion."}, {"key": "pt", "value": "Aponte para a parede e pergunte, ou escolha uma sugestão."}],
-      "lab": [{"key": "en", "value": "Point at the wall and ask, or pick a suggestion."}, {"key": "pt", "value": "Aponte para a parede e pergunte, ou escolha uma sugestão."}]
+      "cells": [{"key": "en", "value": "Point at the wall and ask, or pick a suggestion."}, {"key": "pt", "value": "Aponta para a parede e pergunta, ou escolhe uma sugestão."}],
+      "lab": [{"key": "en", "value": "Point at the wall and ask, or pick a suggestion."}, {"key": "pt", "value": "Aponta para a parede e pergunta, ou escolhe uma sugestão."}]
     },
     {
       "key": "cam_chip_what",
@@ -917,8 +917,8 @@
       "key": "cam_hunt",
       "owner": "s7cam",
       "where": "The treasure hunt: {0} = the point to find.",
-      "cells": [{"key": "en", "value": "Treasure hunt! Find {0} and tap it."}, {"key": "pt", "value": "Caça ao tesouro! Encontre {0} e toque-lhe."}],
-      "lab": [{"key": "en", "value": "Treasure hunt! Find {0} and tap it."}, {"key": "pt", "value": "Caça ao tesouro! Encontre {0} e toque-lhe."}]
+      "cells": [{"key": "en", "value": "Treasure hunt! Find {0} and tap it."}, {"key": "pt", "value": "Caça ao tesouro! Encontra {0} e toca-lhe."}],
+      "lab": [{"key": "en", "value": "Treasure hunt! Find {0} and tap it."}, {"key": "pt", "value": "Caça ao tesouro! Encontra {0} e toca-lhe."}]
     },
     {
       "key": "cam_found",
@@ -931,15 +931,15 @@
       "key": "cam_not_it",
       "owner": "s7cam",
       "where": "Another point tapped.",
-      "cells": [{"key": "en", "value": "Not that one. Look again!"}, {"key": "pt", "value": "Esse não. Procure outra vez!"}],
-      "lab": [{"key": "en", "value": "Not that one. Look again!"}, {"key": "pt", "value": "Esse não. Procure outra vez!"}]
+      "cells": [{"key": "en", "value": "Not that one. Look again!"}, {"key": "pt", "value": "Esse não. Procura outra vez!"}],
+      "lab": [{"key": "en", "value": "Not that one. Look again!"}, {"key": "pt", "value": "Esse não. Procura outra vez!"}]
     },
     {
       "key": "cam_none",
       "owner": "s7cam",
       "where": "No point in view.",
-      "cells": [{"key": "en", "value": "I can't see any point of the wall right now. Point the phone at the tiles."}, {"key": "pt", "value": "Não vejo nenhum ponto da parede agora. Aponte o telemóvel para os azulejos."}],
-      "lab": [{"key": "en", "value": "I can't see any point of the wall right now. Point the phone at the tiles."}, {"key": "pt", "value": "Não vejo nenhum ponto da parede agora. Aponte o telemóvel para os azulejos."}]
+      "cells": [{"key": "en", "value": "I can't see any point of the wall right now. Point the phone at the tiles."}, {"key": "pt", "value": "Não vejo nenhum ponto da parede agora. Aponta o telemóvel para os azulejos."}],
+      "lab": [{"key": "en", "value": "I can't see any point of the wall right now. Point the phone at the tiles."}, {"key": "pt", "value": "Não vejo nenhum ponto da parede agora. Aponta o telemóvel para os azulejos."}]
     },
     {
       "key": "dock_label",
@@ -1806,8 +1806,8 @@
       "key": "settings_tips_off_note",
       "owner": "gd:overall",
       "where": "Under Tips, when Off.",
-      "cells": [{"key": "en", "value": "You can always tap ✦ for help."}, {"key": "pt", "value": "Pode sempre tocar em ✦ para ajuda."}],
-      "lab": [{"key": "en", "value": "You can always tap ✦ for help."}, {"key": "pt", "value": "Pode sempre tocar em ✦ para ajuda."}]
+      "cells": [{"key": "en", "value": "You can always tap ✦ for help."}, {"key": "pt", "value": "Podes sempre tocar em ✦ para ajuda."}],
+      "lab": [{"key": "en", "value": "You can always tap ✦ for help."}, {"key": "pt", "value": "Podes sempre tocar em ✦ para ajuda."}]
     },
     {
       "key": "settings_tips_stay",
@@ -1945,9 +1945,9 @@
     {
       "key": "gd_pg_hello",
       "owner": "gd:i:pg_hello",
-      "where": "Hello's line: who the guide is.",
-      "cells": [{"key": "en", "value": "I'm your guide to Lisbon's tiles."}, {"key": "pt", "value": "Sou o seu guia dos azulejos de Lisboa."}],
-      "lab": [{"key": "en", "value": "I'm your guide to Lisbon's tiles."}, {"key": "pt", "value": "Sou o seu guia dos azulejos de Lisboa."}]
+      "where": "Hello's line: who the guide is (the framework's; a wall says its own).",
+      "cells": [{"key": "en", "value": "I'm your guide to the stories on this wall."}, {"key": "pt", "value": "Sou o teu guia das histórias desta parede."}],
+      "lab": [{"key": "en", "value": "I'm your guide to the stories on this wall."}, {"key": "pt", "value": "Sou o teu guia das histórias desta parede."}]
     },
     {
       "key": "gd_pg_go",
@@ -1960,8 +1960,8 @@
       "key": "gd_pg_how",
       "owner": "gd:i:pg_hello",
       "where": "Hello's second button: the next page, and How to use the card's bubble on the wall after the pages.",
-      "cells": [{"key": "en", "value": "Show me how it works"}, {"key": "pt", "value": "Mostre-me como funciona"}],
-      "lab": [{"key": "en", "value": "Show me how it works"}, {"key": "pt", "value": "Mostre-me como funciona"}]
+      "cells": [{"key": "en", "value": "Show me how it works"}, {"key": "pt", "value": "Mostra-me como funciona"}],
+      "lab": [{"key": "en", "value": "Show me how it works"}, {"key": "pt", "value": "Mostra-me como funciona"}]
     },
     {
       "key": "gd_pg_lang",
@@ -1974,8 +1974,8 @@
       "key": "gd_pg_cam_t",
       "owner": "gd:i:pg_camera",
       "where": "The camera page's title (asked when needed: before the wall).",
-      "cells": [{"key": "en", "value": "Let me see the tiles"}, {"key": "pt", "value": "Deixe-me ver os azulejos"}],
-      "lab": [{"key": "en", "value": "Let me see the tiles"}, {"key": "pt", "value": "Deixe-me ver os azulejos"}]
+      "cells": [{"key": "en", "value": "Let me see the tiles"}, {"key": "pt", "value": "Deixa-me ver os azulejos"}],
+      "lab": [{"key": "en", "value": "Let me see the tiles"}, {"key": "pt", "value": "Deixa-me ver os azulejos"}]
     },
     {
       "key": "gd_pg_cam",
@@ -1995,8 +1995,8 @@
       "key": "gd_pg_cam_usage",
       "owner": "gd:i:pg_camera",
       "where": "The line in the phone's own request (iOS: the camera usage description, NSCameraUsageDescription).",
-      "cells": [{"key": "en", "value": "To see the tiles you point at. Nothing is recorded."}, {"key": "pt", "value": "Para ver os azulejos para onde aponta. Nada é gravado."}],
-      "lab": [{"key": "en", "value": "To see the tiles you point at. Nothing is recorded."}, {"key": "pt", "value": "Para ver os azulejos para onde aponta. Nada é gravado."}]
+      "cells": [{"key": "en", "value": "To see the tiles you point at. Nothing is recorded."}, {"key": "pt", "value": "Para ver os azulejos para onde apontas. Nada é gravado."}],
+      "lab": [{"key": "en", "value": "To see the tiles you point at. Nothing is recorded."}, {"key": "pt", "value": "Para ver os azulejos para onde apontas. Nada é gravado."}]
     },
     {
       "key": "gd_pg_off_t",
@@ -2037,8 +2037,8 @@
       "key": "gd_pg_wall",
       "owner": "gd:i:pg_wall",
       "where": "Straight to the wall: the Opening message's short line, right after the first pages.",
-      "cells": [{"key": "en", "value": "Point at the tiles and tap a glowing marker."}, {"key": "pt", "value": "Aponte para os azulejos e toque num marcador aceso."}],
-      "lab": [{"key": "en", "value": "Point at the tiles and tap a glowing marker."}, {"key": "pt", "value": "Aponte para os azulejos e toque num marcador aceso."}]
+      "cells": [{"key": "en", "value": "Point at the tiles and tap a glowing marker."}, {"key": "pt", "value": "Aponta para os azulejos e toca num marcador aceso."}],
+      "lab": [{"key": "en", "value": "Point at the tiles and tap a glowing marker."}, {"key": "pt", "value": "Aponta para os azulejos e toca num marcador aceso."}]
     },
     {
       "key": "gd_pg_skip",

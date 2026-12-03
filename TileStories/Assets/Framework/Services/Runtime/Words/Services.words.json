@@ -175,8 +175,8 @@
       "key": "pack_offer_title",
       "owner": "ml:offer",
       "where": "The offer before the visit (once, after the consent, on Wi-Fi): its title.",
-      "cells": [{"key": "en", "value": "Take the visit with you?"}, {"key": "pt", "value": "Levar a visita consigo?"}],
-      "lab": [{"key": "en", "value": "Take the visit with you?"}, {"key": "pt", "value": "Levar a visita consigo?"}]
+      "cells": [{"key": "en", "value": "Take the visit with you?"}, {"key": "pt", "value": "Levas a visita contigo?"}],
+      "lab": [{"key": "en", "value": "Take the visit with you?"}, {"key": "pt", "value": "Levas a visita contigo?"}]
     },
     {
       "key": "pack_offer_line",
