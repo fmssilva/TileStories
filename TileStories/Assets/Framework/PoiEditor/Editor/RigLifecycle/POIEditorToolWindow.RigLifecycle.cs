@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using TileStories.Data;
@@ -187,6 +188,37 @@ namespace TileStories.Editor
                 ConfirmLabel = "Save & Reload",
                 AlternativeLabel = "Discard & Reload",
             };
+        }
+
+        // Bring the rig's markers in line with the config's places after an Undo or Redo: a gone place's marker leaves, a place
+        // with no marker gets one at its stored position; markers that stay keep their place (a drag not yet saved is kept)
+        private void ReconcileRigPlaces()
+        {
+            var rig = GetExistingRig();
+            if (rig == null || _config?.pois == null) return;
+            var ids = new HashSet<string>(_config.pois.Where(p => p != null).Select(p => p.id));
+            for (int i = rig.childCount - 1; i >= 0; i--)
+            {
+                var child = rig.GetChild(i);
+                if (!ids.Contains(child.name)) Undo.DestroyObjectImmediate(child.gameObject);
+            }
+
+            GameObject prefab = null;
+            MarkerVisualSettings settings = null;
+            foreach (var poi in _config.pois)
+            {
+                if (poi == null || rig.Find(poi.id) != null) continue;
+                if (!POIPositionResolver.TryResolvePosition(poi, out Vector3 localPos, logErrors: false)) continue;
+                prefab ??= AssetDatabase.LoadAssetAtPath<GameObject>(_prefabPath);
+                if (prefab == null) return;
+                settings ??= PrepareRigVisuals();
+                var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, rig);
+                instance.name = poi.id;
+                instance.transform.localPosition = localPos;
+                instance.transform.localRotation = PoiRotationResolver.ToEulerQuaternion(poi.editor_rotation_x_deg, poi.editor_rotation_deg, poi.editor_rotation_z_deg);
+                Undo.RegisterCreatedObjectUndo(instance, $"Restore marker for {poi.id}");
+                ConfigureRigChild(poi, instance.transform, settings);
+            }
         }
 
         private void PopulateRig()

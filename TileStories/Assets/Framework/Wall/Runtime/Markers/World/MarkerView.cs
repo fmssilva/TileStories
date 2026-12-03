@@ -280,7 +280,7 @@ namespace TileStories.Wall
             // Label text, then layout after every element is configured
             if (labelText != null)
             {
-                string name = poi.name;
+                string name = PlaceText.Name(poi);
                 if (name.Length > 29)
                     name = name.Substring(0, 26) + "...";
                 labelText.text = name;

@@ -44,9 +44,9 @@ namespace TileStories.Find
             var words = new List<Word>();
             if (poi == null) return words;
 
-            Add(words, poi.name, POISearchIndex.MatchSource.Name, POISearchIndex.RankName, OriginName);
+            Add(words, PlaceText.Name(poi), POISearchIndex.MatchSource.Name, POISearchIndex.RankName, OriginName);
             AddOwnKeywords(words, config, poi);
-            Add(words, poi.summary, POISearchIndex.MatchSource.Summary, POISearchIndex.RankSummary, OriginSummary);
+            Add(words, PlaceText.Summary(poi), POISearchIndex.MatchSource.Summary, POISearchIndex.RankSummary, OriginSummary);
             if (config != null) AddTaxonomy(words, config, poi);
             if (config?.synonym_groups != null) AddSynonyms(words, config.synonym_groups);
             return words;

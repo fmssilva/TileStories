@@ -203,7 +203,6 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
 
             Debug.Log($"[WallSession] Wall localised. Spawning {_config.pois.Count} POIs.");
             SpawnPOIs();
-            _didSpawn = true;
         }
 
         // Make this session's demo stages through the dev hook, once (no hook: none)
@@ -348,7 +347,8 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
 
         // Swap in new marker/badge/outline settings on a running wall: every spawned marker re-applies
         // its visuals (no reveal restart). `source` is the caller's own copy of the config, never the
-        // authoring object; its POIs replace each marker's data so per-POI edits show up too.
+        // authoring object; its POIs' values are written into the wall's own points by id, so per-POI edits
+        // show up and every reader (markers, search, card) keeps reading the one set of points.
         public void ApplyMarkerSettings(WallConfigData source)
         {
             if (_config == null || source == null) return;
@@ -376,13 +376,13 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             ReplaceHierarchyLevels(source.hierarchy_levels);
             RefreshVisualSettings();
 
+            TakePlaceValues(_config.pois, source.pois);
             foreach (var marker in SpawnedMarkers)
             {
                 if (marker == null) continue;
-                var anchor = marker.GetComponentInParent<POIAnchor>();
-                if (anchor == null) continue;
-                var poi = source.pois?.Find(p => p.id == anchor.Data?.id);
-                if (poi != null) anchor.Initialise(poi);
+                // - a dev demo's marker runs its own point: it takes the same values by id
+                var own = marker.GetComponentInParent<POIAnchor>()?.Data;
+                if (own != null && !_config.pois.Contains(own)) TakePlaceValues(new List<POIData> { own }, source.pois);
                 marker.ReapplyVisuals(_visualSettings);
             }
 
@@ -489,81 +489,17 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             if (AnyDemoOn) RebuildRunningMarkers();
         }
 
+        // The first spawn: the wall's look resolved, every place's marker made (ReconcilePlaces' one path), the selection
+        // responders wired, then the running markers announced
         private void SpawnPOIs()
         {
             AttachDemoStages();
             var stopwatch = System.Diagnostics.Stopwatch.StartNew();
             _effectDefaults = _config.effect_defaults;
             RefreshVisualSettings();
-
-            // Collect spawned MarkerViews for overlap detection
-            var spawnedMarkerViews = new List<MarkerView>();
-
-            foreach (var poi in _config.pois)
-            {
-                // Resolve position via the dedicated resolver (no position logic in this class)
-                if (!POIPositionResolver.TryResolvePosition(poi, out Vector3 localPos))
-                {
-                    Debug.LogWarning($"[WallSession] Skipping POI '{poi.id}' -- position could not be resolved.");
-                    continue;
-                }
-
-                // Instantiate new marker from prefab (always fresh, no reuse logic)
-                var go = poiAnchorPrefab != null
-                    ? Instantiate(poiAnchorPrefab, correctionAnchor != null ? correctionAnchor : transform)
-                    : CreateAnchorOnlyObject(correctionAnchor != null ? correctionAnchor : transform, poi.id);
-
-                go.transform.localPosition = localPos;
-                // The POI's authored editor rotation, so MarkerBillboard.Configure (below)
-                // captures it as the "authored" rotation wall_fixed uses fully and yaw_only
-                // uses partially (X/Z) at runtime (_2.1_Marker_Orientation.md section 13
-                // point 2). always_facing_camera ignores this value entirely, so setting it
-                // unconditionally here changes nothing for that facing mode.
-                go.transform.localRotation = AuthoredRotationOf(poi);
-                go.name = poi.id;
-
-                var anchor = go.GetComponent<POIAnchor>() ?? go.AddComponent<POIAnchor>();
-                anchor.Initialise(poi);
-
-                // Initialize MarkerView with style/shape/effects from config
-                var markerView = go.GetComponentInChildren<MarkerView>();
-                if (markerView != null)
-                {
-                    markerView.Initialise(anchor, _visualSettings, MarkerEffectFlags.None, _effectDefaults);
-                    spawnedMarkerViews.Add(markerView);
-                }
-
-                // Orient this marker per the wall's OrientationSettings, next to the
-                // MarkerView.Initialise call above (_2.1_Marker_Orientation.md section 13).
-                ConfigureBillboard(go, poi.hierarchy_level_key);
-
-                _spawnedPOIs.Add(go);
-
-                // Per-POI placement detail: only with TileStories > Detail Logs > Wall ticked (one line per POI per spawn)
-                if (DevLog.IsOn(LogDomain.Wall))
-                {
-                    var cam = Camera.main;
-                    if (cam != null)
-                    {
-                        Vector3 worldPos = go.transform.position;
-                        var toMarker = (worldPos - cam.transform.position);
-                        var distance = toMarker.magnitude;
-                        var forwardDot = Vector3.Dot(cam.transform.forward, toMarker.normalized);
-                        var inFront = forwardDot > 0f;
-                        DevLog.Detail(LogDomain.Wall, $"[WallSession] POI ready id={poi.id} localPos={localPos} dist={distance:F2}m inFront={inFront} dot={forwardDot:F3}");
-                    }
-                    else
-                    {
-                        DevLog.Detail(LogDomain.Wall, $"[WallSession] POI ready id={poi.id} localPos={localPos} (no Camera.main found)");
-                    }
-                }
-            }
-
-                        // Displacement is no longer a one-shot spawn-time step. MarkerOverlapResolver.ApplyDisplacement
-            // is invoked per-cycle by LODController (step 8 of the §2.4 pipeline) over the surviving
-            // VisualUnits, so screen-space grouping stays consistent with LOD/density state.
-            _wallMarkers = spawnedMarkerViews;
-            SpawnedMarkers = spawnedMarkerViews;
+            _didSpawn = true;
+            ReconcileMarkers(out _);
+            SpawnedMarkers = _wallMarkers;
 
             // Selection responders first: rebuilding the demos rebuilds the search index, which tells the
             // search UI -- the highlight must already be there to take its result sets
@@ -579,6 +515,150 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             // The dev preview grids (effects, then outline; Editor + development builds only) spawn on this event
             AttachDemoStages();
             Spawned?.Invoke();
+        }
+
+        // Make the wall's places these (a live edit's copy, by id): a known id keeps its own point and takes the new values, a new
+        // id joins, a gone id leaves; after the first spawn a new place gets its marker, a gone one's marker is destroyed, a moved
+        // one moves, the rest stay as they are. The one way markers come and go after the first spawn.
+        public void ReconcilePlaces(IReadOnlyList<POIData> pois)
+        {
+            if (_config == null || pois == null) return;
+            TakePlaces(pois);
+            if (!_didSpawn || !ReconcileMarkers(out bool removed)) return;
+            // - a gone place cannot stay selected
+            if (removed) SelectionEventBus.Clear();
+            RebuildRunningMarkers();
+        }
+
+        // The wall's own point list becomes `pois`' ids in their order: a known id keeps its object (its values overwritten),
+        // a new id's point joins as given
+        private void TakePlaces(IReadOnlyList<POIData> pois)
+        {
+            _config.pois ??= new List<POIData>();
+            if (ReferenceEquals(pois, _config.pois)) return;
+            var own = new Dictionary<string, POIData>();
+            foreach (var p in _config.pois) if (p != null && !string.IsNullOrEmpty(p.id)) own[p.id] = p;
+            var next = new List<POIData>();
+            foreach (var p in pois)
+            {
+                if (p == null || string.IsNullOrEmpty(p.id)) continue;
+                if (own.TryGetValue(p.id, out var mine))
+                {
+                    if (!ReferenceEquals(mine, p)) JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(p), mine);
+                    next.Add(mine);
+                }
+                else next.Add(p);
+            }
+            _config.pois.Clear();
+            _config.pois.AddRange(next);
+        }
+
+        // Write a pushed copy's values into the matching points by id (none added or removed: the places are ReconcilePlaces')
+        private static void TakePlaceValues(List<POIData> own, List<POIData> pushed)
+        {
+            if (own == null || pushed == null) return;
+            foreach (var mine in own)
+            {
+                var from = mine == null ? null : pushed.Find(p => p != null && p.id == mine.id);
+                if (from != null && !ReferenceEquals(from, mine)) JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(from), mine);
+            }
+        }
+
+        // Bring the wall's markers in line with its places: destroy a gone place's, make a new place's, move a moved one's, point
+        // each anchor at the wall's own point. Returns whether the set or a position changed (removed: a marker went).
+        private bool ReconcileMarkers(out bool removed)
+        {
+            removed = false;
+            var ids = new HashSet<string>();
+            foreach (var p in _config.pois) if (p != null) ids.Add(p.id);
+            var byId = new Dictionary<string, GameObject>();
+            bool changed = false;
+            for (int i = _spawnedPOIs.Count - 1; i >= 0; i--)
+            {
+                var go = _spawnedPOIs[i];
+                string id = go != null ? go.GetComponent<POIAnchor>()?.Data?.id : null;
+                if (go != null && id != null && ids.Contains(id) && !byId.ContainsKey(id)) { byId[id] = go; continue; }
+                DestroyMarker(go);
+                _spawnedPOIs.RemoveAt(i);
+                changed = removed = true;
+            }
+
+            var markers = new List<MarkerView>();
+            foreach (var poi in _config.pois)
+            {
+                if (poi == null) continue;
+                byId.TryGetValue(poi.id, out var go);
+                // Resolve position via the dedicated resolver (no position logic in this class)
+                if (!POIPositionResolver.TryResolvePosition(poi, out Vector3 localPos))
+                {
+                    Debug.LogWarning($"[WallSession] Skipping POI '{poi.id}' -- position could not be resolved.");
+                    if (go != null) { _spawnedPOIs.Remove(go); DestroyMarker(go); changed = removed = true; }
+                    continue;
+                }
+                if (go == null) { go = SpawnPlace(poi, localPos); changed = true; }
+                else
+                {
+                    var anchor = go.GetComponent<POIAnchor>();
+                    if (!ReferenceEquals(anchor.Data, poi)) anchor.Initialise(poi);
+                    if (go.transform.localPosition != localPos) { go.transform.localPosition = localPos; changed = true; }
+                }
+                var view = go.GetComponentInChildren<MarkerView>();
+                if (view != null) markers.Add(view);
+            }
+
+            // - the list object stays the wall's own (a same set is no swap for RebuildRunningMarkers: the selection stays)
+            _wallMarkers.Clear();
+            _wallMarkers.AddRange(markers);
+            return changed;
+        }
+
+        // A gone place's marker leaves the scene (a test's wall in Edit Mode included)
+        private static void DestroyMarker(GameObject go)
+        {
+            if (go == null) return;
+            if (Application.isPlaying) Destroy(go);
+            else DestroyImmediate(go);
+        }
+
+        // One place's marker: the prefab at its spot, its authored facing, the wall's look and orientation
+        private GameObject SpawnPlace(POIData poi, Vector3 localPos)
+        {
+            // Instantiate new marker from prefab (always fresh, no reuse logic)
+            var go = poiAnchorPrefab != null
+                ? Instantiate(poiAnchorPrefab, MarkerSpawnRoot)
+                : CreateAnchorOnlyObject(MarkerSpawnRoot, poi.id);
+
+            go.transform.localPosition = localPos;
+            // The POI's authored editor rotation, so MarkerBillboard.Configure (below) captures it as the "authored" rotation
+            // wall_fixed uses fully and yaw_only uses partially (X/Z) (_2.1_Marker_Orientation.md section 13 point 2)
+            go.transform.localRotation = AuthoredRotationOf(poi);
+            go.name = poi.id;
+
+            var anchor = go.GetComponent<POIAnchor>() ?? go.AddComponent<POIAnchor>();
+            anchor.Initialise(poi);
+
+            var markerView = go.GetComponentInChildren<MarkerView>();
+            if (markerView != null)
+                markerView.Initialise(anchor, _visualSettings, MarkerEffectFlags.None, _effectDefaults);
+
+            // Orient this marker per the wall's OrientationSettings (_2.1_Marker_Orientation.md section 13)
+            ConfigureBillboard(go, poi.hierarchy_level_key);
+            _spawnedPOIs.Add(go);
+
+            // Per-POI placement detail: only with TileStories > Detail Logs > Wall ticked (one line per POI per spawn)
+            if (DevLog.IsOn(LogDomain.Wall))
+            {
+                var cam = Camera.main;
+                if (cam != null)
+                {
+                    var toMarker = go.transform.position - cam.transform.position;
+                    float forwardDot = Vector3.Dot(cam.transform.forward, toMarker.normalized);
+                    DevLog.Detail(LogDomain.Wall, $"[WallSession] POI ready id={poi.id} localPos={localPos} dist={toMarker.magnitude:F2}m inFront={forwardDot > 0f} dot={forwardDot:F3}");
+                }
+                else
+                    DevLog.Detail(LogDomain.Wall, $"[WallSession] POI ready id={poi.id} localPos={localPos} (no Camera.main found)");
+            }
+            return go;
         }
 
         // Create the selection responders while the Select, Filter & Search domain is on, dispose them

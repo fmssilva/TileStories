@@ -53,7 +53,7 @@ namespace TileStories.Editor.Tests
         public void Kinds_FollowPlaysEverything_CalmStopsOnlyTheLoopsVideoAndSpin()
         {
             var t = Table();
-            Assert.AreEqual(15, t.Count);
+            Assert.AreEqual(16, t.Count);
             Assert.IsTrue(t.Values.All(v => v[0] == MotionForm.Play));
             Assert.AreEqual("3D auto-spin,ambient loop,video", string.Join(",", t.Where(p => p.Value[1] != MotionForm.Play).Select(p => p.Key).OrderBy(k => k, StringComparer.Ordinal)));
         }

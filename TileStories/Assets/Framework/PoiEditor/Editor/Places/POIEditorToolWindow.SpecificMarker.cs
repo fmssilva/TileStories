@@ -894,6 +894,8 @@ namespace TileStories.Editor
 
             // Select and frame the new marker.
             FocusPoiInScene(poi);
+            // - the position was set after the add's push: a running wall moves the new place's marker to it
+            LivePlayModeConfigPush.PushToRunningWall(_config, null, Documents);
         }
 
         // Strip the "N. " numbering prefix the header prepends for display.

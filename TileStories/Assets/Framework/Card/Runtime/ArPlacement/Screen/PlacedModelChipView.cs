@@ -2,6 +2,7 @@ using System;
 using UnityEngine.UIElements;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Card
 {
@@ -115,6 +116,6 @@ namespace TileStories.Card
         }
 
         // The name a visitor knows the point by (its id only when it has none)
-        private static string NameOf(POIData poi) => poi == null ? "" : string.IsNullOrWhiteSpace(poi.name) ? poi.id : poi.name;
+        private static string NameOf(POIData poi) => poi == null ? "" : string.IsNullOrWhiteSpace(PlaceText.Name(poi)) ? poi.id : PlaceText.Name(poi);
     }
 }

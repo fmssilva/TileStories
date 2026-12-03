@@ -43,5 +43,16 @@ namespace TileStories.Tests
             Assert.IsTrue(lines.Any(l => l.StartsWith("selection: lamp (was none)")), "the selection is reported: " + string.Join("; ", lines));
             Assert.IsTrue(lines.Any(l => l.StartsWith("card: open on lamp")), "and the card it opened: " + string.Join("; ", lines));
         }
+
+        // The planted search: a query left in the bar shows in the guard's lines (it keeps a result set on the markers)
+        [UnityTest]
+        public IEnumerator AQueryLeftBehind_IsReported()
+        {
+            Assert.IsEmpty(LeakLinesNow(), "precondition: the wall is as it was after its load");
+            Host.SetQuery("lamp");
+            yield return null;
+            var lines = LeakLinesNow();
+            Assert.IsTrue(lines.Any(l => l.StartsWith("search: query 'lamp'")), "the query is reported: " + string.Join("; ", lines));
+        }
     }
 }

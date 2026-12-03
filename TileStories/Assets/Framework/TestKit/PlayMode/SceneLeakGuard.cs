@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Find;
 using TileStories.Services;
 using TileStories.Wall;
 
@@ -11,8 +12,8 @@ namespace TileStories.Tests
 {
     // The leak guard of a shared wall scene: what the wall shows, as named lines.
     // The leak guard of a scene fixture that keeps its wall between tests (SearchSceneFixture): what a visitor or the next test would see,
-    // read as named lines -- the selection, the card, the theme, the camera, the zoom, the run's visitor store, the running config, the
-    // scene's root objects. Read once after the wall loads, again after each test's reset: a line that differs is something the reset
+    // read as named lines -- the selection, the card, the visitor's search, the theme, the camera, the zoom, the run's visitor store, the
+    // running config, the scene's root objects. Read once after the wall loads, again after each test's reset: a line that differs is something the reset
     // could not give back, and the test that left it fails by name (Diff). The scene is then reloaded, so nothing reaches the next test.
     public sealed class SceneLeakGuard
     {
@@ -23,13 +24,15 @@ namespace TileStories.Tests
         public readonly SortedDictionary<string, string> Readings = new();
 
         // Read what the wall shows now
-        public static SceneLeakGuard Read(WallSession session, PoiCardHost card, Camera cam, string scenePath)
+        public static SceneLeakGuard Read(WallSession session, PoiCardHost card, SearchUIHost search, Camera cam, string scenePath)
         {
             var guard = new SceneLeakGuard();
             var r = guard.Readings;
             r["selection"] = SelectionEventBus.CurrentPoiId ?? "none";
             var sheet = card != null ? card.Sheet : null;
             r["card"] = sheet == null ? "none" : sheet.IsOpen ? "open on " + card.ShownPoiId + " at " + sheet.Stop : "closed";
+            // - a query or a filter left on keeps a result set on the markers: the next test's selection dims nothing it expects
+            r["search"] = search == null ? "none" : "query '" + search.Query + "', " + (search.Tray?.Selection.Count ?? 0) + " filters";
             r["theme"] = ThemeController.CurrentMode + " / " + ThemeController.Style + " / " + ThemeController.Text + " / " + ThemeController.Motion
                 + (ThemeController.SunBright ? " / bright" : "");
             if (cam != null)

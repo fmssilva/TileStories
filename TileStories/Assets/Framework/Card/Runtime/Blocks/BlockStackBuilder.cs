@@ -194,8 +194,8 @@ namespace TileStories.Card
                 kind = BuiltInBlocks.HeaderKind,
                 fields = new List<BlockFieldValue>
                 {
-                    new() { key = HeaderTitleField, text = InEvery(poi.name) },
-                    new() { key = HeaderSubtitleField, text = InEvery(poi.summary) },
+                    new() { key = HeaderTitleField, text = InEvery(PlaceText.Name(poi)) },
+                    new() { key = HeaderSubtitleField, text = InEvery(PlaceText.Summary(poi)) },
                 },
             };
         }
@@ -257,7 +257,7 @@ namespace TileStories.Card
                     string title = new BlockFieldReader(block, at).Text(HeaderTitleField);
                     if (title.Length > 0) return title;
                 }
-            return poi.name ?? "";
+            return PlaceText.Name(poi);
         }
     }
 }

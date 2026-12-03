@@ -280,7 +280,7 @@ namespace TileStories.Tests
             _atLoad.Guard = ReadTheWall();
         }
 
-        private SceneLeakGuard ReadTheWall() => SceneLeakGuard.Read(Session, Card, Cam, ScenePath);
+        private SceneLeakGuard ReadTheWall() => SceneLeakGuard.Read(Session, Card, Host, Cam, ScenePath);
 
         // Give the wall back as it was after its load (the reset between two tests of a shared wall)
         private IEnumerator ResetTheWall()
@@ -291,6 +291,9 @@ namespace TileStories.Tests
             if (sheet.Stack.HeaderView != null) sheet.Stack.HeaderView.Clock = () => Time.unscaledTime;
             // - the selection through the bus: the card closes as a visitor's close would
             SelectionEventBus.Clear();
+            // - the visitor's search: no query, no filter (either keeps a result set on the markers)
+            Host.SetQuery("");
+            Host.Tray.ClearAll();
             // - the running config through the live push's own appliers (only the domains a test moved)
             LiveConfigRestore.To(Session, at.Config);
             // - the theme through its own calls (screens re-marked, listeners told) before the statics are put back
@@ -343,14 +346,11 @@ namespace TileStories.Tests
         private bool MustReload()
         {
             var at = _atLoad;
-            // - a live marker push hands the markers its own copies of the points (WallSession.ApplyMarkerSettings): the card then reads
-            //   points that are not the config's, and no applier's fingerprint sees it -- only a reload gives the wall's own back
+            // - the wall holds one set of points: no live push ever hands the markers copies (WallSession.ApplyMarkerSettings writes
+            //   into the wall's own by id)
             var configPois = new HashSet<POIData>(Session.Config.pois);
-            if (FindHost.Of(Session).SearchPois.Any(p => !configPois.Contains(p)))
-            {
-                CardTestInput.CountReload(TestContext.CurrentContext.Test.FullName + " left the markers on copies of the points");
-                return true;
-            }
+            Assert.IsFalse(FindHost.Of(Session).SearchPois.Any(p => !configPois.Contains(p)),
+                TestContext.CurrentContext.Test.FullName + " left the markers on points that are not the wall's own");
             if (!ReferenceEquals(at.Audio, Card.Audio) || !ReferenceEquals(at.Video, Card.VideoService)
                 || !ReferenceEquals(at.Preview, Card.PreviewService) || !ReferenceEquals(at.ArPlacement, Card.ArPlacementService))
             {

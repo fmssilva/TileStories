@@ -24,8 +24,8 @@ namespace TileStories.Editor.Tests
         {
             var families = LivePlayModeConfigDispatcher.FamiliesOf(new[] { "places/lamp.json" });
             var reached = Registry().Where(a => a.Families.Any(families.Contains)).Select(a => a.Name).OrderBy(n => n).ToList();
-            CollectionAssert.AreEqual(new[] { "detail card", "marker", "orientation", "poi-level", "select filter search" }, reached,
-                "a place holds its marker picks, its facing, its search keywords and its card");
+            CollectionAssert.AreEqual(new[] { "detail card", "marker", "orientation", "places", "poi-level", "select filter search" }, reached,
+                "a place holds its position, its marker picks, its facing, its search keywords and its card");
         }
 
         [Test]

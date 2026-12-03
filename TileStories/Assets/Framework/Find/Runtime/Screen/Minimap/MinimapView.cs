@@ -113,7 +113,7 @@ namespace TileStories.Find
         // One hit zone (the tap target, invisible) centred on the POI, with the visible dot inside it
         private VisualElement AddDot(POIData poi, Vector2 p, float dotPx, float tapPx, string iconStyle, SpriteKeyLibrary icons)
         {
-            var hit = new VisualElement { name = "minimap-hit-" + poi.id, tooltip = poi.name, pickingMode = PickingMode.Ignore };
+            var hit = new VisualElement { name = "minimap-hit-" + poi.id, tooltip = PlaceText.Name(poi), pickingMode = PickingMode.Ignore };
             hit.AddToClassList("minimap-hit");
             hit.style.left = Length.Percent(p.x * 100f);
             hit.style.top = Length.Percent((1f - p.y) * 100f);

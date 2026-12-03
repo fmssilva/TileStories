@@ -273,6 +273,8 @@ namespace TileStories.Editor
             _isApplyingHistory = false;
 
             _hasUnsavedChanges = true;
+            // - an undone add or delete: the rig gains or loses that place's marker, as the running wall does (the places applier)
+            ReconcileRigPlaces();
             RefreshRigVisuals();
             LivePlayModeConfigPush.PushToRunningWall(_config, KeysOf(step), Documents);
             Repaint();

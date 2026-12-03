@@ -60,7 +60,7 @@ namespace TileStories.Services
 
         public const string MapLayer = "map layer";
 
-        // The 19 kinds, the Lab's names
+        // The 20 kinds, the Lab's names
         public static readonly IReadOnlyList<EffectKind> All = new[]
         {
             new EffectKind("entrance", "Card motions · Entrance", Card, CardId, EffectSurface.Card, "entrance", "dur"),
@@ -77,6 +77,7 @@ namespace TileStories.Services
             new EffectKind("region", "Marker looks · Region", "2.4", "global.markers", EffectSurface.Wall, "entrance"),
             new EffectKind("marker effect", "Marker looks · Marker effects", "2.4", "global.markers", EffectSurface.Wall, "ambient loop", "dur", "strength"),
             new EffectKind("on tap", "On-tap looks", "2.7", "global.on-tap", EffectSurface.Screen, "feedback"),
+            new EffectKind("idle", "Idle motions", "2.7", "global.on-tap", EffectSurface.Wall, "idle", null, "amp_pt", "tilt_deg"),
             new EffectKind("model on wall", "3D on the wall", Looks, LooksId, EffectSurface.Wall, "transition"),
             new EffectKind(MapLayer, "Map layer looks", Looks, LooksId, EffectSurface.Wall, "transition", "reveal_s"),
             new EffectKind("wall life", "Wall Life looks", Looks, LooksId, EffectSurface.Wall, "ambient loop", null, "strength", "amp_cm", "flow_cm"),

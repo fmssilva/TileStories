@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Card
 {
@@ -182,7 +183,7 @@ namespace TileStories.Card
         {
             var read = new BlockFieldReader(instance, context.At);
             string title = read.Text(BlockStackBuilder.HeaderTitleField);
-            _title.text = title.Length > 0 ? title : context.Poi?.name ?? "";
+            _title.text = title.Length > 0 ? title : PlaceText.Name(context.Poi);
             HeroTitle.text = _title.text;
             _reduceMotion = context.ReduceMotion;
 

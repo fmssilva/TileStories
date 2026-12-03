@@ -1,3 +1,14 @@
+# Plan tracker: Unity block M3a part 2 -- Wall · Fechar as mudancas puras: o vermelho do Show on Wall, os testes, CORE (branch unity/m2-services; no git)
+
+Brief: packet round part (part 1's hand-off wins). Step 3 WallMarkerStyle: its own part later.
+
+- [x] 1 The red: the shared wall's reset left the search query (AtFull); the copy-branch reload had hidden it. Reset clears query + filters; SceneLeakGuard reads `search`; planted red seen; PoiCardSceneTests green twice in order
+- [x] 2 EditMode half + live places (planted reds seen: places x2, surface guard); kit guard fixes (categories, [Scoped]); NoProfileLiterals red = question
+- [x] 3 LivingRoom Save in the POI Editor: 0 files written, Data/ byte-identical
+- [x] 5 CORE: PlayMode Core 93/0 (2.7 min); full EditMode 3038, 5 red named (3 index rows of baa97f6, NoProfileLiterals question, ScopeBarTests order-only) (10.8 min)
+- [x] 4 Walk: 4 looks/formats + selection as before; live Undo frames: a neighbour stands full + labels overlap (open, dev-only path)
+- [ ] 6 Tap-flake repeats: not run (budget)
+
 # Plan tracker: Unity block M2a4 part 2 -- Os pacotes, o nivel do aparelho e as linhas de 1.5, 5.5 e Downloads (+ M2a6 part 1 step 5, the offer) (branch unity/m2-services; no git)
 
 Brief: `_6.15_Foundation_Review/M2a4_brief.md` head + part 2; `M2a6_brief.md` part 1 step 5.

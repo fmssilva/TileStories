@@ -421,7 +421,7 @@ namespace TileStories.AppShell
         {
             var pois = _wall != null && _wall.Config != null ? _wall.Config.pois : null;
             if (pois == null) return "";
-            foreach (var p in pois) if (p != null && !string.IsNullOrEmpty(p.name)) return p.name;
+            foreach (var p in pois) if (p != null && PlaceText.Name(p).Length > 0) return PlaceText.Name(p);
             return "";
         }
 

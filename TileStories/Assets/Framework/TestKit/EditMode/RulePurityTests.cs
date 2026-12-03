@@ -9,8 +9,8 @@ namespace TileStories.Editor.Tests
 {
     // The rules layer stays pure and stateless, held by a scan of every domain's runtime.
     // (_6.0 section 1, verdict_structure section 3.)
-    // A rule file is every file under a Rules/ folder, and any `*Rule`, `*Rules`, `*Resolver` or `*Plan` file elsewhere (its name
-    // promises a rule). It decides with plain values and touches no scene object -- no MonoBehaviour, no GameObject, no UIElements --
+    // A rule file is every file under a Rules/ or Records/ folder (records are plain values the rules read), and any `*Rule`, `*Rules`,
+    // `*Resolver` or `*Plan` file elsewhere (its name promises a rule). It decides with plain values and touches no scene object -- no MonoBehaviour, no GameObject, no UIElements --
     // and keeps no mutable static (MutableStaticScan, the detector StaticStateGuardTests uses), so it is tested in EditMode without a
     // scene and the Lab's `*-plan.js` port to it case for case. Unity maths types (Vector3, Color, Mathf) are allowed. A file that
     // breaks this is either fixed or in an allow-list below with why; a line the scan no longer needs fails, so the lists only shrink.
@@ -45,8 +45,8 @@ namespace TileStories.Editor.Tests
 
         private static readonly Regex RuleName = new(@"(Rule|Rules|Resolver|Plan)\.cs$");
 
-        // A rule file: under a Rules/ folder, or named as a rule
-        private static bool IsRuleFile(string path) => path.Contains("/Rules/") || RuleName.IsMatch(path);
+        // A rule file: under a Rules/ or Records/ folder, or named as a rule
+        private static bool IsRuleFile(string path) => path.Contains("/Rules/") || path.Contains("/Records/") || RuleName.IsMatch(path);
 
         // What a scan found: scene types as "path | word", mutable statics as "Type.member", and the rule files read
         private sealed class Findings
@@ -92,7 +92,10 @@ namespace TileStories.Editor.Tests
             var found = Scan(FrameworkPaths.Framework, RuntimeFolders());
             Assert.Greater(found.Rules, 140, "the scan read every file of the Rules/ folders and the rule-named files elsewhere");
             foreach (string example in new[] { "Card/Runtime/Rules/Sheet/SheetStopRule.cs", "Wall/Runtime/Rules/MarkerOverlapResolver.cs",
-                         "Guide/Runtime/Tour/TourLineRule.cs" })
+                         "Guide/Runtime/Tour/TourLineRule.cs",
+                         // - the Wall kit's rules not named *Rule (WallUnits, WallLifeDirector; OnTapDecl lives in OnTapComposeRule) and its records
+                         "Wall/Runtime/Rules/Units/WallUnits.cs", "Wall/Runtime/Rules/WallLife/WallLifeDirector.cs",
+                         "Wall/Runtime/Rules/OnTap/OnTapComposeRule.cs", "Wall/Runtime/Records/OnTapComposeRecords.cs" })
                 Assert.IsTrue(File.Exists(FrameworkPaths.Framework + "/" + example), "the scan reaches " + example);
             CollectionAssert.Contains(found.Statics, "CategoryPalette._colorOverrides", "the detector finds a known rule static");
         }

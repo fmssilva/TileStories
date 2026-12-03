@@ -502,7 +502,7 @@ TileStories/Assets/Framework/Wall/Runtime/Data	assembly TileStories.Data (L3, na
 TileStories/Assets/Framework/Wall/Runtime/Data/MarkerEffectFlags.cs	the six selectable effects as bitflags, plus MarkerEffectNames (display names shared by the editor and the preview grid)
 TileStories/Assets/Framework/Wall/Runtime/Data/MarkerOutlineMode.cs	enum for whether and how the status contour ring renders (Uniform, SameHue, PerType, None; P5: Gold renamed to Uniform, PerType added)
 TileStories/Assets/Framework/Wall/Runtime/Data/MarkerShape.cs	enum of symbol silhouettes (circle, rounded square, hexagon, diamond, star, none)
-TileStories/Assets/Framework/Wall/Runtime/Data/WallConfigData.cs	the wall's object model (Apps/<Wall>/Data assembled): WallConfigData, POIData, PositionData, taxonomy entries; the author-only fields carry [AuthorOnly]
+TileStories/Assets/Framework/Wall/Runtime/Data/WallConfigData.cs	the wall's object model's root (Apps/<Wall>/Data assembled); its record groups in MarkerLookData, PlaceData, WallRuntimeSettings, SearchSettingsData, DevSwitchesData
 TileStories/Assets/Framework/Wall/Runtime/Markers	the marker pipeline: LODController and MarkerVisualSettings; World/ holds the uGUI marker views
 TileStories/Assets/Framework/Wall/Runtime/Markers/LODController.cs	the per-cycle pipeline: distance banding, culling, density response, clustering, displacement; ReapplyClusterOrientation re-points on-screen clusters
 TileStories/Assets/Framework/Wall/Runtime/Markers/World	world-space uGUI markers: views, labels, clusters, leader lines, prefabs, key libraries, fonts and icons
@@ -525,6 +525,7 @@ TileStories/Assets/Framework/Wall/Runtime/Markers/World/Rings	5 contour ring PNG
 TileStories/Assets/Framework/Wall/Runtime/Markers/World/ShapeLibrary.asset	framework default symbol silhouettes
 TileStories/Assets/Framework/Wall/Runtime/Markers/World/Shapes	4 non-circle symbol silhouettes: diamond, hexagon, rounded square, star
 TileStories/Assets/Framework/Wall/Runtime/Markers/World/SymbolCircle.png	the default circular symbol sprite
+TileStories/Assets/Framework/Wall/Runtime/Records	the Wall kit's plain records the rules read and answer (On tap, AR session, faces, sections, Wall Life); RulePurityTests scans them
 TileStories/Assets/Framework/Wall/Runtime/Rules	pure: positions, palettes, hierarchy, orientation, overlap and displacement, visuals, clusters, selection alpha, status ramps, taxonomy names, the wall languages record read (WallLanguageRule)
 TileStories/Assets/Framework/Wall/Runtime/Rules/ClusterGrouping.cs	deterministic grouping of dense markers into cluster aggregates; RepresentativeDistance
 TileStories/Assets/Framework/Wall/Runtime/Rules/DisplacementTieBreakStrategy.cs	decides which marker of an overlapping pair moves

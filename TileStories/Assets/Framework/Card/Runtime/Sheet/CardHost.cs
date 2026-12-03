@@ -39,7 +39,7 @@ namespace TileStories.Card
             if (config == null || source == null) return;
             config.card_settings = source.card_settings ?? new CardSettings();
             foreach (var poi in config.pois) TakeCardFrom(poi, source);
-            // - the card reads the POIs the markers run (FindHost.SearchPois): the same objects in a normal wall, but a demo may run its own
+            // - the card reads the POIs the markers run (FindHost.SearchPois): the wall's own points, but a demo may run its own
             foreach (var poi in FindHost.Of(_session).SearchPois) TakeCardFrom(poi, source);
             CardSettingsChanged?.Invoke();
         }

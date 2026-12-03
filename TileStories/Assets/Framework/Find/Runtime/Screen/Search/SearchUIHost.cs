@@ -175,7 +175,7 @@ namespace TileStories.Find
 
             var rows = new List<ResultsListView.Row>();
             foreach (var r in State.Results)
-                rows.Add(new ResultsListView.Row { PoiId = r.PoiId, Name = r.Poi.name, Subtitle = PoiSubtitle.Of(r.Poi, FindHost.Of(wallSession).SearchConfig) });
+                rows.Add(new ResultsListView.Row { PoiId = r.PoiId, Name = PlaceText.Name(r.Poi), Subtitle = PoiSubtitle.Of(r.Poi, FindHost.Of(wallSession).SearchConfig) });
             string relaxText = null;
             System.Action relaxAction = null;
             if (State.Relax.HasValue)
