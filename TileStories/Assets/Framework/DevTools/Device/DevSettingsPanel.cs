@@ -21,6 +21,7 @@ namespace TileStories.DevTools
     //   - Logs: one switch per LogDomain (DevLog.Enabled: the detail lines, off by default).
     //   - Ask's Anthropic API key, pasted once and kept in the device's secure storage (DeviceSecrets); the field never shows a
     //     stored key and the panel never logs one; Remove forgets it.
+    //   - Media spike (M2a5 part 1, temporary): a video, a picture and a sound from Addressables groups, timed (MediaSpikeSection).
     //   - Play the tour's first step (the walking skeleton's voiced step, TourStepVoice, until the hero's tour button is built).
     // Development builds only (TileStories.DevTools); a release build has no such panel. Developer English, no visitor words.
     public sealed class DevSettingsPanel : VisualElement
@@ -46,6 +47,8 @@ namespace TileStories.DevTools
         public Button RemoveButton { get; }
         public Button CloseButton { get; }
         public Button TourStepButton { get; }
+        // The Media spike section (M2a5 part 1): the video from an Addressables group, played on the tablet
+        public MediaSpikeSection MediaSpike { get; }
 
         // The Study section's parts
         public Label SessionLine { get; }
@@ -297,6 +300,11 @@ namespace TileStories.DevTools
             TourStepButton = Action("Play the tour's first step", "tour-step-play", PlayTourStep);
             TourStepButton.style.marginTop = 8;
             Add(TourStepButton);
+            // ---- Media spike (M2a5 part 1, temporary) ----
+            Add(Section("Media spike"));
+            MediaSpike = new MediaSpikeSection(() => parent);
+            Add(MediaSpike);
+
             ShowConfirm(false);
             Refresh();
             RefreshNetwork();

@@ -252,8 +252,8 @@ TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardSceneTests.Ar.cs	partial
 TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardTapZoomTests.cs	a real two-finger pinch on empty space still zooms the camera, on the card never (nor a double tap); a real pinch on The Lamp's zoom_image enlarges
 TileStories/Assets/Framework/Card/Tests/PlayMode/SectionSheetSceneTests.cs	Phase B on the real scene: The Lamp's blocks one sheet per run of a family (interleaved: a family that comes back opens a new sheet), the frame's
 TileStories/Assets/Framework/DevTools	assembly TileStories.DevTools (Editor and development builds only, namespace TileStories.DevTools): the dev hooks' registration and shared dev doubles; every domain's Dev/ joins it by .asmref
-TileStories/Assets/Framework/DevTools/Device	the development build's device tools (started on a device only)
-TileStories/Assets/Framework/DevTools/TileStories.DevTools.asmdef	the DevTools assembly: define-constrained to UNITY_EDITOR || DEVELOPMENT_BUILD, not auto-referenced; references every runtime assembly, Input System, Immersal, TextMesh Pro
+TileStories/Assets/Framework/DevTools/Device	the development build's device tools (started on a device only): frame time, the developer settings, and the media spike (M2a5 part 1, temporary: MediaSpikeSection + MediaSpikeRig + MediaSpikeRule)
+TileStories/Assets/Framework/DevTools/TileStories.DevTools.asmdef	the DevTools assembly: define-constrained to UNITY_EDITOR || DEVELOPMENT_BUILD, not auto-referenced; references every runtime assembly, Input System, Immersal, TextMesh Pro, Addressables
 TileStories/Assets/Framework/Find	the one finder: the search index, query state, filter, results and the minimap
 TileStories/Assets/Framework/Find/Dev	the finder's dev code (TileStories.DevTools by .asmref): the search demo (layout, spawner) and its check
 TileStories/Assets/Framework/Find/Dev/SearchDemoSpawner.cs	IsAllowed / ShouldSpawn (the LOD field and the displacement demo win) / PausesLod
@@ -387,7 +387,7 @@ TileStories/Assets/Framework/PoiEditor/Tests/EditMode/WallDataFilesTests.cs	Json
 TileStories/Assets/Framework/Services	the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme); names no domain above it
 TileStories/Assets/Framework/Services/Editor	Editor tools of the shared services (TileStories.Editor by .asmref): the DevLog menu, fonts, media, theme
 TileStories/Assets/Framework/Services/Editor/Fonts	the static font atlases' builder and the shipped characters it builds them from
-TileStories/Assets/Framework/Services/Editor/Media	the stock media library generator and the .vtt importer
+TileStories/Assets/Framework/Services/Editor/Media	the stock media library generator, the .vtt importer and the media spike's two Addressables groups (M2a5 part 1, temporary)
 TileStories/Assets/Framework/Services/Editor/Media/CardMediaLibraryGenerator.cs	Menu "TileStories/Dev/Regenerate Default Media Library": writes 6 pictures + a README (Texture2D.EncodeToPNG), 2 audio clips + one .vtt
 TileStories/Assets/Framework/Services/Editor/Theme	the theme stylesheet's generator, the theme asset's inspector and the hero title measure
 TileStories/Assets/Framework/Services/Editor/Theme/ThemeAssetEditor.cs	the ThemeAsset Inspector: the values, whether the generated USS still matches them, and the Regenerate USS button (no menu item)
