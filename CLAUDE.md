@@ -7,7 +7,7 @@ Unity 6.3 AR framework for stories on tile walls + its HTML Lab prototype.
 - Anyone else: answer the developer.
 
 **Never lose** (the home after → wins)
-1. Architect or worker, after a compaction: re-read your packet's round part (Architect: `__Architect_Todo.md`) + `__curr_plan_tracker.md`. → `00` §3
+1. Architect or worker, after a compaction: re-read your packet's round part (Architect: `__Architect_Refresh.md` + `__Architect_Todo.md`) + `__curr_plan_tracker.md`. → `00` §3
 2. Only the Architect talks to the developer: plain chat, no forms. Worker: questions in its report, recommendation taken, keeps going. → `00` §1
 3. Done = re-derived proof. Status words and test counts aren't proof. → `00` §4
 4. Search before creating: `tools/ctx.py --find` + grep. → `10` §0
