@@ -31,7 +31,7 @@ Why: the row holds four owners (the wall's data and markers, the AR session, On 
 
 ## Versions this block bumps (read `WallRegistrations.VersionOf` at the part's start; take the next number)
 
-Today: wall 2, markers 1, place 1, card 1, card-library 1, terms 1, words 2, guide 1, app.design 1. Expected before M3: M2a3 part 3 → place 2, markers 2 (+ card, card-library, terms); M2a5 → wall 3, place 3.
+Today (after M2a3 part 3, 367c390): wall 2, place 2, markers 2, card 2, card-library 2, terms 2, words 2, guide 1, app.design 1. Expected before M3b: M2a5 → wall 3, place 3.
 
 | Family | Step | Expected | What moves |
 |---|---|---|---|
