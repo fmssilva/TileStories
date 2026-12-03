@@ -1,6 +1,7 @@
 /* The sheet: its stops (ui.stop, stopTop), the camera behind it, the markers that open it, a tap outside that closes it. */
 /* ----- the wall, the marker and the sheet ----- */
-function stopTop(st){var ans=firstAnswer("stopTop.answer",st);if(ans!==undefined)return ans;var H=devH();if(st==="closed")return H+10;if(devLand())return 0;if(st==="peek")return H-200;if(st==="half")return Math.round(H*(1-D.card.cardCfg.halfMax));if(st==="full")return 0;return H+10}
+/* a landscape's side sheet has no vertical stops: open or closed, full height; closed it leaves sideways (screen/formats.css, round V1) */
+function stopTop(st){var ans=firstAnswer("stopTop.answer",st);if(ans!==undefined)return ans;var H=devH();if(devLand())return 0;if(st==="closed")return H+10;if(st==="peek")return H-200;if(st==="half")return Math.round(H*(1-D.card.cardCfg.halfMax));if(st==="full")return 0;return H+10}
 on("renderPhone.after",function(keep){var inWall=ui.view==="main";
   document.getElementById("camera").style.backgroundImage=inWall&&wallPictureOn()?"url("+mediaSrc("media:paco_gallery_1")+")":"none";
   var w=wallLayer();w.style.display=inWall&&wallPictureOn()?"":"none";

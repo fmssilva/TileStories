@@ -29,7 +29,7 @@ function tcdFirst(list){if(!timeAway())return list;var A=axisOf("years");if(!A)r
   return list.filter(fit).concat(list.filter(function(x){return!fit(x)}))}
 on("cardRuns.runs",function(runs){return timeAway()?runs.map(function(r){return{sec:r.sec,blocks:tcdFirst(r.blocks)}}):runs});
 on("story.rows",function(rows){return tcdFirst(rows)});
-on("cardScreen.html",function(h){var c=tcdChipHtml();if(!c)return h;var i=h.indexOf('<div class="hero"');if(i<0)return c+h;var j=h.indexOf("</div></div>",i);return j<0?h:h.slice(0,j+12)+c+h.slice(j+12)});
+on("cardScreen.html",function(h){var c=tcdChipHtml();if(!c)return h;return cardAfterHero(h,c)});
 /* the strip opens on the lit event (the wall's year): scrolled to it once a card drawing */
 on("renderPhone.after",function(){if(!timeAway())return;[].forEach.call(ph.querySelectorAll(".tlr[data-follow]"),function(st){var at=st.querySelector(".tlr__ev.is-at");if(!at)return;var pad=parseFloat(getComputedStyle(st).scrollPaddingInlineStart)||0;st.scrollLeft=Math.max(0,at.offsetLeft-st.offsetLeft-pad)});
   if(ph.querySelector("[data-tmchip]")&&!TCD.said.chip){TCD.said.chip=1;say(TXT("tm_chip_line"),function(){},function(){})}});

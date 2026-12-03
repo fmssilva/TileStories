@@ -40,11 +40,13 @@ function screenChanged(d){emit("screenChanged",d)}
 function goScreen(id,o){o=o||{};if(!SCREEN[id])throw new Error("No screen "+id+" (screenDef)");var from=ui.view,was=ui.stop;
   if(from!==id){var i=ui.history.indexOf(id);if(i>=0)ui.history.length=i;else if(from&&SCREEN[from])ui.history.push(from);ui.view=id}
   if(o.reset)ui.history=[];
-  if(o.stop!==undefined&&o.stop!==null)ui.stop=o.stop;
+  if(o.stop!==undefined&&o.stop!==null)ui.stop=stopFor(o.stop);
   if(from!==id||was!==ui.stop)screenChanged({kind:from!==id?"screen":"stop",from:from,to:id,stop:ui.stop,was:was});
   if(o.draw)renderPhone(false)}
 /* the card sheet to a stop (closed, peek, half, full); without the camera, closing the card goes back to where it came from */
-function sheetTo(st){if(st===ui.stop)return;
+/* a landscape's side sheet is open or closed: Peek opens it (round V1: Opens at Peek drew a blank full-screen head over the wall) */
+function stopFor(st){return st==="peek"&&devLand()?"half":st}
+function sheetTo(st){st=stopFor(st);if(st===ui.stop)return;
   if(st==="closed"&&ui.view==="main"&&!wallPictureOn()){goScreen(ui.history.length?ui.history[ui.history.length-1]:"explore",{stop:"closed"});return}
   var was=ui.stop;ui.stop=st;screenChanged({kind:"stop",from:ui.view,to:ui.view,stop:st,was:was})}
 function overlayOn(id){return ui.overlays.indexOf(id)>=0}

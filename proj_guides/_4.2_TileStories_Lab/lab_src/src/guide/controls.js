@@ -28,7 +28,10 @@ function hideStopUi(){clearTimeout(G.toastT);ph.querySelectorAll(".gtoast,.gstop
 /* the message's Place option (Toasts appear: at the bottom, at the top): at the top it sits under the card's top bar (F17) */
 function placeStopUi(d){var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,top=ph.offsetHeight-12;
   if(compOpt("message","place")==="top"){var sb=scr.getBoundingClientRect();d.style.bottom="auto";d.style.top=Math.round((sb.top-pr.top)/q)+"px";d.classList.add("gt-top");return}
-  [ph.querySelector(".gdock"),ph.querySelector(".gbtn-wrap"),ph.querySelector(".gbubble"),document.getElementById("navbar")].forEach(function(e){if(!e||getComputedStyle(e).display==="none")return;var r=e.getBoundingClientRect();if(r.height&&r.top>pr.top+pr.height/2)top=Math.min(top,(r.top-pr.top)/q)});
+  /* only what stands under the message lifts it (round V1: a landscape phone's ✦ sits in the rail at the trailing edge, beside the message, and
+     lifted it over the notices under the search) */
+  var dr=d.getBoundingClientRect();
+  [ph.querySelector(".gdock"),ph.querySelector(".gbtn-wrap"),ph.querySelector(".gbubble"),document.getElementById("navbar")].forEach(function(e){if(!e||getComputedStyle(e).display==="none")return;var r=e.getBoundingClientRect();if(r.height&&r.top>pr.top+pr.height/2&&r.left<dr.right&&r.right>dr.left)top=Math.min(top,(r.top-pr.top)/q)});
   d.style.bottom=Math.round(ph.offsetHeight-top+10)+"px"}
 function stopUi(kind){hideStopUi();var w=document.createElement("div");w.innerHTML=stopUiHtml(kind);var d=w.firstChild;ph.appendChild(d);placeStopUi(d);if(kind!=="ask")G.toastT=setTimeout(hideStopUi,5000);return d}
 on("stopTap.answer",function(){if(!G.on)return;if(D.guide.stopUndo==="ask"){G.explicitPause=true;pauseTour();G.explicitPause=false;stopUi("ask");return true}

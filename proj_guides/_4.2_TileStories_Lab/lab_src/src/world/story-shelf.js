@@ -70,7 +70,7 @@ ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
   ui.xpStoryAt=t.dataset.stmore||"";goScreen("explore",{stop:"closed"});renderPhone(false)},true);
 on("renderPhone.after",function(){if(ui.view!=="explore"||ui.xpStoryAt==null)return;var z=ph.querySelector('.xp-st [data-xpzone="'+ui.xpStoryAt+'"]')||ph.querySelector(".xp-st");ui.xpStoryAt=null;if(z)z.scrollIntoView({block:"start"})});
 on("cardScreen.html",function(h){if(typeof inDemoCard!=="undefined"&&inDemoCard)return h;var pt=ui.m&&ui.m.poi||"painting",c=stCardHtml(pt);if(!c)return h;
-  var i=h.indexOf('<div class="hero"');if(i<0)return c+h;var j=h.indexOf("</div></div>",i);return j<0?h:h.slice(0,j+12)+c+h.slice(j+12)});
+  return cardAfterHero(h,c)});
 on("story.memory",function(){if(ui.view==="explore"||ph.querySelector(".st-shelf"))renderPhone(false)});
 
 /* ----- the ambient story offer (P7): one owner, amb.woke, after the one pace ----- */

@@ -42,8 +42,9 @@ function mainNear(){if(camAway())return null;var W=ph.offsetWidth,H=ph.offsetHei
 function mainOpenSearch(){var q=ph.querySelector(".mn-search .fd-q");if(q)q.focus({preventScroll:true})}
 
 /* ----- the chrome's parts ----- */
-/* the field's placeholder: "Near …" the place nearest the centre (when the option is on and a place is near), else the plain one */
-function mainSearchPh(np){return D.app.main.near==="search"&&np?nameIn(TXT("main_near"),"{0}",np.name):TXT("main_search_ph")}
+/* the field's placeholder: "Near …" the place nearest the centre (when the option is on, a place is near and the wall is found: never while
+   the session is still finding it, round V1), else the plain one */
+function mainSearchPh(np){return D.app.main.near==="search"&&np&&(typeof arContent!=="function"||arContent()==="shown")?nameIn(TXT("main_near"),"{0}",np.name):TXT("main_search_ph")}
 /* the search field: search's own (world/find.js findFieldHtml: its suggestions, keys and live region), with the voice and filter buttons */
 function mainSearch(){var Sr=D.app.main.search;if(Sr.at==="off")return"";var ph1=mainSearchPh(mainNear());
   /* the voice (1.3.7 › Search box › Voice, round P10.7e): its microphone fills the field (search's own, world/find.js), or opens Ask */

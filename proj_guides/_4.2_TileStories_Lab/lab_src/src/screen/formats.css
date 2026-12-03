@@ -7,6 +7,9 @@
 
 /* ----- the card: a side sheet in both landscapes, a centred sheet on the tablet's portrait ----- */
 .ph.ts-fmt-land .scr{left:auto;right:var(--ts-safe-right);width:var(--ts-fmt-side-sheet);border-radius:var(--ts-radius-xl) 0 0 var(--ts-radius-xl);box-shadow:calc(-1 * var(--ts-space-2)) 0 var(--ts-space-5) var(--ts-elevation-3)   /* unity: sprite */}
+/* the side sheet enters and leaves sideways, never down (round V1: closed it dropped below the screen like a portrait's sheet) */
+.ph.ts-fmt-land:not(.ts-motion-reduced) .scr.ts-sheet--placed:not(.ts-sheet--still){transition:translate var(--ts-duration-slow) var(--ts-ease)}
+.ph.ts-fmt-land .scr.ts-sheet--closed{translate:calc(100% + var(--ts-space-5)) 0}
 .ph.ts-fmt-land #navbar{left:auto;right:calc(var(--ts-space-3) + var(--ts-safe-right));width:calc(var(--ts-fmt-side-sheet) - var(--ts-space-5))}
 .ph.ts-fmt-land > .ts-sheet__foot{left:auto;right:var(--ts-safe-right);width:var(--ts-fmt-side-sheet)}
 .ph.ts-fmt-tablet-p > .ts-sheet__foot{left:50%;right:auto;width:var(--ts-fmt-column);translate:-50% 0}
@@ -47,12 +50,17 @@
    mini-map, the zoom buttons and the Mini player step away from it */
 .ph.ts-fmt-phone-l .mn-bar{left:auto;right:var(--ts-safe-right);top:0;bottom:0;width:calc(var(--ts-navbar-height) * 1px + var(--ts-space-3) * 2);height:auto}
 .ph.ts-fmt-phone-l .mn-bar .ts-navbar{left:var(--ts-space-3);right:var(--ts-space-3);top:var(--ts-space-3);bottom:var(--ts-space-3);height:auto;flex-direction:column;padding:var(--ts-space-2) 0}
+.ph.ts-fmt-wide .mn-bar .ts-navbar--shape-full{left:0;right:0;width:auto;translate:none}
+/* Shape · Full width reaches the edges in every format (round V1: the rail stayed floating, the tablet's bar stayed 560 wide): the rail full height at the trailing edge */
+.ph.ts-fmt-phone-l .mn-bar .ts-navbar--shape-full{top:0;bottom:0;right:0;left:var(--ts-space-3);border-radius:0;border-width:0 0 0 var(--ts-outline-width)}
 .ph.ts-fmt-phone-l.mainbar .gbtn-wrap.onwall{left:auto;right:calc(var(--ts-safe-right) + var(--ts-space-3) + (var(--ts-navbar-height) * 1px - var(--ts-touch-target)) / 2);bottom:50%;translate:0 50%}
 .ph.ts-fmt-phone-l .mn-map{right:auto;left:calc(var(--ts-space-4) + var(--ts-safe-left));bottom:var(--ts-space-4)}
 .ph.ts-fmt-phone-l .mn-zoom{right:calc(var(--ts-navbar-height) * 1px + var(--ts-space-3) * 2 + var(--ts-space-3) + var(--ts-safe-right))}
 .ph.ts-fmt-phone-l.mainbar .cmini--guide{bottom:var(--ts-space-4);left:calc(var(--ts-space-4) + var(--ts-safe-left));right:auto;width:var(--ts-fmt-search);translate:none}
 /* the guide's offers on the wall (an ask, a look, the ambient and the time offers: .rt-offer) at the search's width, centred */
 .ph.ts-fmt-land .rt-offer,.ph.ts-fmt-wide .rt-offer{left:50%;right:auto;width:var(--ts-fmt-search);translate:-50% 0}
+/* the Mini player Under the search: at the leading edge, the search's width (round V1: full width it ran under a landscape phone's rail) */
+.ph.ts-fmt-land .cmini.cmini--top,.ph.ts-fmt-wide .cmini.cmini--top{left:calc(var(--ts-space-4) + var(--ts-safe-left));right:auto;width:var(--ts-fmt-search);translate:none}
 /* the tablet's Mini player: centred over the bar at the search's width */
 .ph.ts-fmt-wide .cmini--guide{left:50%;right:auto;width:var(--ts-fmt-search);translate:-50% 0}
 

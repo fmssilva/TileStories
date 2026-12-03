@@ -4,7 +4,7 @@
 // [size] each device's logical size (390 x 844, 844 x 390, 820 x 1180, 1180 x 820), its frame scaled to fit the window (never
 //   resized), the format classes ts-fmt-land / ts-fmt-wide (round L2e: core/theme.js formatOf); [stops] the card's stops by the test's own arithmetic: portrait Peek H - 64, Half
 //   H x (1 - Half max), Full 0, closed below the screen; [land] landscape: a full-height side sheet at the right (360 px) at Peek,
-//   Half and Full, hidden when closed, no grabber; [guide] the tour from the hero's Start: its dock inside the phone, the card too.
+//   Half and Full, closed off the trailing edge (round V1: sideways, never dropped below the screen), no grabber; [guide] the tour from the hero's Start: its dock inside the phone, the card too.
 // [type] round L3e: the tablet type scale: on a tablet every title size is the phone's x --ts-fmt-title and every other size x --ts-fmt-body
 //   (D.theme.formats), at text M and XL, both styles; the entry keeps its own look (--ts-fmt-type = 1.4 over the body's factor).
 // MUTATE=1: landscape never recognised (devLand false): the checks named [land] turn red; the format factors ignored ([type] red).
@@ -41,7 +41,7 @@ const DEV = { phone_p: [390, 844], phone_l: [844, 390], tablet_p: [820, 1180], t
     const stops = {};
     for (const s of ['peek', 'half', 'full', 'closed']) {
       await R(`sheetTo("${s}");renderPhone(false);""`); await W(500);
-      stops[s] = JSON.parse(await R('var g=document.getElementById("grab");JSON.stringify({top:parseFloat(scr.style.top),left:scr.offsetLeft,w:scr.offsetWidth,grab:!!g&&g.style.display!=="none"})'));
+      stops[s] = JSON.parse(await R('var g=document.getElementById("grab");var q=ph.getBoundingClientRect(),k=q.height/ph.offsetHeight;JSON.stringify({top:parseFloat(scr.style.top),left:scr.offsetLeft,x:Math.round((scr.getBoundingClientRect().left-q.left)/k),w:scr.offsetWidth,grab:!!g&&g.style.display!=="none"})'));
     }
     if (!land) {
       const want2 = { peek: h - 64, half: Math.round(h * (1 - cfg.half)), full: cfg.full === 'strip' ? 42 : 0 };
@@ -50,8 +50,8 @@ const DEV = { phone_p: [390, 844], phone_l: [844, 390], tablet_p: [820, 1180], t
         stops.peek.top === want2.peek && stops.half.top === want2.half && stops.full.top === want2.full && stops.closed.top >= h && stops.peek.w === sw && stops.half.grab, { stops, want2, sw });
     } else {
       const sw = d.side;   // the format's side sheet (--ts-fmt-side-sheet: 360 on a phone, 440 on a tablet)
-      ok(`[land] ${want}: a full-height side sheet at the right (top 0, ${sw} px wide, left ${w - sw}) at Peek, Half and Full; hidden when closed; no grabber`,
-        sw >= 360 && ['peek', 'half', 'full'].every(s => stops[s].top === 0 && stops[s].w === sw && stops[s].left === w - sw && !stops[s].grab) && stops.closed.top >= h, { stops, sw });
+      ok(`[land] ${want}: a full-height side sheet at the right (top 0, ${sw} px wide, left ${w - sw}) at Peek, Half and Full; closed off the trailing edge, sideways (top 0, left >= ${w}); no grabber`,
+        sw >= 360 && ['peek', 'half', 'full'].every(s => stops[s].top === 0 && stops[s].w === sw && stops[s].left === w - sw && !stops[s].grab) && stops.closed.top === 0 && stops.closed.x >= w, { stops, sw });
     }
     // the guide: the tour from the hero's Start, its dock inside the phone, the card too
     await R('sheetTo("full");renderPhone(false);scr.scrollTop=0;""'); await W(400);
