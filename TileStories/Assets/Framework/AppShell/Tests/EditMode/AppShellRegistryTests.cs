@@ -8,6 +8,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
+    // The screens' registries against the Lab's fixture.
     // The screens' registries (the Lab's screen/router.js screenDef, overlayDef, sectionDef, sectionsOf; round L2c's three hosts on one
     // item list; test15o's shell_lists and shell_bar kernels): the Lab's screens, overlays and sections registered; Choose's questions over
     // every where-to-ask case, Settings' areas and Explore's sections per audience compared with the Lab's own sectionsOf; the action bar

@@ -7,6 +7,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
+    // The launch over a memory store: first run, later launch, Start Off.
     // The launch over a memory store: a first run's Start button, a later launch's hold, Start Off, New visitor, the formats' sheet.
     [Category("AppShell")]
     public class AppLaunchTests

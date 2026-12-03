@@ -27,6 +27,7 @@ namespace TileStories.AppShell
         public override string ToString() => string.Join(":", Kind, From, To, Stop, Was, Id, Back ? "back" : "");
     }
 
+    // The screen router's pure rule: screens, the card's stop, overlays, back.
     // The screen router (the Lab's screen/router.js, M2b's AppShell router over UI Toolkit: one UIDocument per screen and a stack of panels
     // over it). Pure: the state, the registries and the camera's answer are arguments; each call returns the changes it made, in order.
     //   - Go: to a screen (an unknown one is an error naming it); one already in the history is returned to (the screens above it leave

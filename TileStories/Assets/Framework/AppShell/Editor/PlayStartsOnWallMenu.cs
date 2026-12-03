@@ -3,6 +3,7 @@ using TileStories.AppShell;
 
 namespace TileStories.Editor
 {
+    // The Dev menu tick that makes the Editor's Play Mode skip Start.
     // TileStories > Dev > Play starts on the wall: the Editor's Play Mode skips Start (the launch preset Wall).
     // Unticked (the default) Play Mode opens as the app does: Start, then the wall. Ticked, or during a test run (every run begins
     // on the wall: an entry fixture sets the real launch itself), Play Mode opens straight on the wall and writes no launch memory.

@@ -8,6 +8,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
+    // The composed screen registries and the app's router's changes.
     // The composed screen registries and the app's router: its changes in order, and the guard that no owner's screens go uncomposed.
     [Category("AppShell")]
     public class AppRouterTests

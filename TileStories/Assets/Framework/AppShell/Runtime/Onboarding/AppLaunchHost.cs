@@ -10,6 +10,7 @@ using TileStories.Wall;
 
 namespace TileStories.AppShell
 {
+    // The app's launch: Start, its button or its hold, then the wall.
     // The app's launch: after the first wall scene loads, AppFlowRule.Launch decides Start, its button or its hold, then the wall.
     // One launch per run of the app (AppBoot arms it). The host covers the wall at once, reads the wall's app/screens.json, builds the
     // rule's config and state (the visitor's memory from the guidance slice: the visits, the first pages) and applies the rule's
@@ -24,6 +25,8 @@ namespace TileStories.AppShell
         private static bool _launched;
         private static AppScreensSettings _settings;
         private static WallSession _wall;
+        // The hold now waited for (a replay ends the one before it)
+        private static int _hold;
 
         // The framework's stock tile picture (Start's picture when the wall names none)
         public const string StockPicture = "TileStories/CardMedia/pictures/azulejo_blue";
@@ -43,6 +46,7 @@ namespace TileStories.AppShell
             _launched = false;
             _settings = null;
             _wall = null;
+            _hold = 0;
             AppScreens.Views[RouterRule.Start] = MakeStart;
             SceneManager.sceneLoaded -= OnSceneLoaded;
             SceneManager.sceneLoaded += OnSceneLoaded;
@@ -58,6 +62,7 @@ namespace TileStories.AppShell
             _launched = false;
             _settings = null;
             _wall = null;
+            _hold = 0;
         }
 
         // Start as it shows now: the wall's settings and picture, its button on a first run
@@ -100,7 +105,7 @@ namespace TileStories.AppShell
             _settings = record ?? new AppScreensSettings();
             var store = DeviceStateStore.Current;
             Begin(store, _settings);
-            if (_state.StartTimer) session.StartCoroutine(HoldThenHandOver(session, _settings.start.hold));
+            if (_state.StartTimer) session.StartCoroutine(HoldThenHandOver(session, _settings.start.hold, ++_hold));
         }
 
         // The launch itself over a store (the tests' entry): the memory read, the rule asked, its changes applied, the visits saved
@@ -123,7 +128,8 @@ namespace TileStories.AppShell
         // Start's button
         public static void StartGo()
         {
-            if (_state == null) return;
+            // - Start still fades away after its tap: a second tap is no second hand-over
+            if (_state == null || AppScreens.Router.View != RouterRule.Start) return;
             AppFlowRule.StartGo(_state, _config);
             WriteMemory(DeviceStateStore.Current, _state.Visitor);
             Flush();
@@ -148,11 +154,34 @@ namespace TileStories.AppShell
             _host.Redraw(RouterRule.Start);
         }
 
-        private static IEnumerator HoldThenHandOver(WallSession session, float hold)
+        // The wall's screens settings changed under the running app (the POI Editor's live push): the launch plays again as the next
+        // one would. Show Start Off: the wall at once. Else Start, redrawn from the new settings: with its button for a visitor who
+        // never passed the first pages, else the loading screen, which holds and hands over
+        public static void UseSettings(AppScreensSettings settings)
+        {
+            if (_state == null || _config == null || _host == null) return;
+            _settings = settings ?? new AppScreensSettings();
+            _config.Start = _settings.start;
+            _config.Onboarding = _settings.onboarding;
+            int run = ++_hold;
+            if (!_settings.start.on)
+            {
+                _state.StartTimer = false;
+                AppScreens.Router.Go(RouterRule.Main, RouterRule.Closed, true);
+                return;
+            }
+            bool first = _state.Visitor.Pages == null;
+            ShowStartAgain(first);
+            if (first || _wall == null) return;
+            _state.StartTimer = true;
+            _wall.StartCoroutine(HoldThenHandOver(_wall, _settings.start.hold, run));
+        }
+
+        private static IEnumerator HoldThenHandOver(WallSession session, float hold, int run)
         {
             float until = Time.realtimeSinceStartup + Mathf.Max(0f, hold);
             while (Time.realtimeSinceStartup < until || session.Config == null) yield return null;
-            Hold();
+            if (run == _hold) Hold();
         }
 
         // Hand the rule's changes to the router's listeners

@@ -8,17 +8,27 @@ using TileStories.Wall;
 
 namespace TileStories.AppShell
 {
+    // A screen's view whose words leave before the view itself does (Start: the words leave, the picture clears, the wall is there)
+    public interface IScreenLeave
+    {
+        // Play the words' exit, then call `then`
+        void Leave(System.Action then);
+    }
+
+    // The app's screens on one boot-made UIDocument over the wall's.
     // The app's screens on one boot-made UIDocument over the wall's: three layers, each view made lazily by key.
     // Made at the first wall scene's load on the scene's own PanelSettings (no scene edit), sort order 10 over the wall's documents
     // (0-2), kept across scenes. Its root is a marked app root (theme, look, format). Layers: screens, overlays, entry. While the
     // router's screen is not the wall's, an opaque ground covers the wall and takes every tap (the wall's documents and its markers
-    // get none); on the wall's screen nothing here picks. A view enters and leaves through UiMotion. The card's sheet tells the
-    // router its stop; Android's back (the escape key) asks the router, and with nothing to go back to the app goes to the background.
+    // get none); on the wall's screen nothing here picks. A view enters and leaves through UiMotion: a leaving view's words go first
+    // (IScreenLeave), then the view fades, and on the way to the wall the ground clears with it; under Calm and Reduce Motion it all
+    // goes at once. The card's sheet tells the router its stop; Android's back (the escape key) asks the router, and with nothing to go back to the app goes to the background.
     public sealed class AppScreensHost : MonoBehaviour
     {
         public const int SortingOrder = 10;
         public const string RootClass = "app-screens", GroundClass = "app-screens__ground", GroundOnClass = "app-screens__ground--on";
         public const string LayerClass = "app-screens__layer", ViewClass = "app-screens__view";
+        public const string GroundLeavingClass = "app-screens__ground--leaving";
         public const string EnterPreset = "fade", ExitPreset = "exit_fade";
 
         private UIDocument _document;
@@ -142,11 +152,12 @@ namespace TileStories.AppShell
             var old = _view;
             _view = null;
             bool wall = key == RouterRule.Main;
+            bool covered = Covering;
             _ground.EnableInClassList(GroundOnClass, !wall);
             if (old != null)
             {
                 old.pickingMode = PickingMode.Ignore;
-                if (moving) UiMotion.Exit(old, ExitPreset);
+                if (moving) Leave(old, wall && covered);
                 else old.RemoveFromHierarchy();
             }
             if (wall) return;
@@ -154,6 +165,29 @@ namespace TileStories.AppShell
             _view.AddToClassList(ViewClass);
             _screens.Add(_view);
             if (moving && old != null) UiMotion.Enter(_view, EnterPreset);
+        }
+
+        // The view `old` leaves: its words first (IScreenLeave), then the view fades; `clearing`: a stand-in for the ground fades
+        // with it (the wall shows through). At once under Calm and Reduce Motion (the still floor)
+        private void Leave(VisualElement old, bool clearing)
+        {
+            EffectForm? floor = ThemeController.Motion == MotionLevel.Follow ? (EffectForm?)null : EffectForm.Still;
+            VisualElement ground = null;
+            if (clearing)
+            {
+                ground = new VisualElement { pickingMode = PickingMode.Ignore };
+                ground.AddToClassList(GroundClass);
+                ground.AddToClassList(GroundOnClass);
+                ground.AddToClassList(GroundLeavingClass);
+                Root.Insert(Root.IndexOf(_ground) + 1, ground);
+            }
+            System.Action clear = () =>
+            {
+                UiMotion.Exit(old, ExitPreset, floor: floor);
+                if (ground != null) UiMotion.Exit(ground, ExitPreset, floor: floor);
+            };
+            if (floor == null && old is IScreenLeave staged) staged.Leave(clear);
+            else clear();
         }
 
         // Nothing to go back to: Android sends the app to the background (the Editor and other platforms do nothing)

@@ -7,6 +7,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
+    // The screen router's rule against the Lab's recorded changes.
     // The screen router (the Lab's screen/router.js goScreen, sheetTo, setOverlay, closeOverlays, back, topOverlay; main.js mainOn): the
     // Lab's 11 scripted tap sequences replayed step by step (the screen, the stop, the history, the overlays, what Back would close, each
     // call's answer, the changes it announced: byte for byte the Lab's), the chrome over 448 cases, the card's stop and the home

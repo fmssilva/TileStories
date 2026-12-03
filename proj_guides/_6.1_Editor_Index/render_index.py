@@ -59,9 +59,9 @@ SCOPE_ROOTS = [("D.effects.looks", "app"), ("D.effects.picks", "wall"), ("D.word
                ("D.card", "app"), ("D.blocks", "app"), ("D.guide", "app"), ("D.agent", "app"), ("D.guidance", "app"), ("D.authoring", "app"),
                ("D.wall", "wall"), ("D.poi", "wall"), ("D.tour", "wall"), ("D.media", "wall"), ("P", "visitor"), ("ui", "editor"),
                ("LAB", "editor"), ("history", "editor")]
-STRICT_BLOCKS = {"M2.0", "M2", "M2a", "M2b", "M2c", "M2a1", "M2a2", "M2a3", "M2a4", "M2a5", "M2a6"}
+STRICT_BLOCKS = {"M2.0", "M2", "M2a", "M2b", "M2c", "M2a1", "M2a2", "M2a3", "M2a4", "M2a5", "M2a6", "M2b1", "M2b2", "M2b3", "M2b4", "M2b5", "M2b6", "M2b7", "M2b8"}
 # the blocks whose decided editable rows must carry their family's fields (F0b reads them): M2 now, the next block's at its Lab round
-FIELD_BLOCKS = {"M2", "M2a1", "M2a2", "M2a3", "M2a4", "M2a5", "M2a6"}
+FIELD_BLOCKS = {"M2", "M2a1", "M2a2", "M2a3", "M2a4", "M2a5", "M2a6", "M2b1", "M2b2", "M2b3", "M2b4", "M2b5", "M2b6", "M2b7", "M2b8"}
 VALUE_KINDS = {"row", "pick", "cue", "media"}
 LIST_KINDS = {"list", "itemList", "words", "preset"}
 STORES_NOTHING = {"ref", "view", "passive", "action"}

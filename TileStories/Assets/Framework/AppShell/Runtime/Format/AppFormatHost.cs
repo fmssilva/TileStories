@@ -4,6 +4,7 @@ using TileStories.Services;
 
 namespace TileStories.AppShell
 {
+    // The screen's format, live: its classes on every root and the panel's scale.
     // The screen's format, live: size, dpi and safe area to the theme's format classes and the panel's scale.
     // On the app's own object (AppBoot). Each frame it compares the screen's size, dpi and safe area with the last it saw; on a change
     // ScreenFormatRule.Now picks the format and ThemeController.SetFormat swaps the root classes of every marked screen (USS has no

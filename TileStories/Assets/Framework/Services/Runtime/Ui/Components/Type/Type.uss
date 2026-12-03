@@ -1,4 +1,4 @@
-/* Type and states: the type roles' sizes and inks, the tiles loader.
+/* Type and states: the type roles' sizes and inks, the loaders (tiles, spinner, skeleton).
    Type and states (the Lab's components/type.css): TsText's roles on the size tokens (each follows the text step), the display roles'
    face from the generated sheet (the theme's display selectors), and the tiles loader. Unity limits: no text-transform (TsText
    upper-cases a caps eyebrow), no em letter-spacing (the Display XL tracking -0.02em is not drawn). The display roles draw their face's
@@ -21,12 +21,15 @@
 .ts-style-premium .ts-type--eyebrow { --ts-type-caps: 1; letter-spacing: var(--ts-open-eyebrow-tracking); }
 .ts-style-playful .ts-type--eyebrow { --ts-type-caps: 0; letter-spacing: 0; }
 
-/* the tiles loader: five azulejo tiles breathing in turn (TsTiles tweens their opacity) */
-.ts-tiles { flex-direction: row; }
+/* the tiles loader: five azulejo tiles (the accent's two corner quarters and its centre dot on its wash), each swinging between
+   its low form and its full form (TsTiles flips ts-tiles__tile--low per tile, in turn). Premium breathes; Playful hops. Each loader
+   declares --ts-loader-beat: an element with a custom property is told when its style resolves (a look or a motion class changed). */
+.ts-tiles { flex-direction: row; --ts-loader-beat: var(--ts-duration-slower); }
 .ts-tiles__tile {
     width: var(--ts-space-5);
     height: var(--ts-space-5);
     margin-right: var(--ts-space-2);
+    overflow: hidden;
     border-top-left-radius: var(--ts-radius-s);
     border-top-right-radius: var(--ts-radius-s);
     border-bottom-left-radius: var(--ts-radius-s);
@@ -34,19 +37,82 @@
     background-color: var(--ts-result-fill);
     border-width: var(--ts-line-width);
     border-color: var(--ts-accent);
+    transition-property: opacity, translate;
+    transition-duration: var(--ts-duration-slower);
+    transition-timing-function: var(--ts-ease);
 }
-.ts-tiles__dot {
+.ts-tiles__corner, .ts-tiles__dot {
     position: absolute;
-    left: 25%;
-    top: 25%;
-    width: 50%;
-    height: 50%;
     border-top-left-radius: var(--ts-radius-round);
     border-top-right-radius: var(--ts-radius-round);
     border-bottom-left-radius: var(--ts-radius-round);
     border-bottom-right-radius: var(--ts-radius-round);
     background-color: var(--ts-accent);
 }
-.ts-tiles__tile { transition-property: opacity; transition-duration: var(--ts-duration-slower); transition-timing-function: var(--ts-ease); }
-.ts-tiles__tile--faint { opacity: var(--ts-alpha-faint); }
-.ts-motion-reduced .ts-tiles__tile--faint { opacity: 1; }
+/* a quarter disc on two opposite corners (its centre on the corner), the dot in the middle: shares of the tile's side */
+.ts-tiles__corner { width: 74%; height: 74%; }
+.ts-tiles__corner--a { left: -37%; top: -37%; }
+.ts-tiles__corner--b { right: -37%; bottom: -37%; }
+.ts-tiles__dot { left: 38%; top: 38%; width: 24%; height: 24%; }
+.ts-tiles__tile--low { opacity: var(--ts-alpha-faint); }
+/* Playful: outlined rounded squares (28 % of the side: its own radii would make a disc and lose the corners), a little tilted,
+   hopping: the low form sits a step down, the row keeps that room at its foot */
+.ts-style-playful .ts-tiles { padding-bottom: var(--ts-space-2); }
+.ts-style-playful .ts-tiles__tile {
+    border-top-left-radius: 28%;
+    border-top-right-radius: 28%;
+    border-bottom-left-radius: 28%;
+    border-bottom-right-radius: 28%;
+    border-width: var(--ts-outline-width);
+    border-color: var(--ts-outline);
+    transition-timing-function: var(--ts-ease-emphasis);
+}
+.ts-style-playful .ts-tiles__tile--odd { rotate: -4deg; }
+.ts-style-playful .ts-tiles__tile--even { rotate: 4deg; }
+.ts-style-playful .ts-tiles__tile--low { translate: 0 var(--ts-space-2); }
+
+/* the spinner: a round track, its top quarter the accent, turning (TsSpinner restarts the turn each beat) */
+.ts-spinner {
+    --ts-loader-beat: var(--ts-duration-slower);
+    flex-shrink: 0;
+    width: var(--ts-icon-button-m);
+    height: var(--ts-icon-button-m);
+    border-width: var(--ts-segment-height);
+    border-color: var(--ts-surface-2);
+    border-top-color: var(--ts-accent);
+    border-top-left-radius: var(--ts-radius-round);
+    border-top-right-radius: var(--ts-radius-round);
+    border-bottom-left-radius: var(--ts-radius-round);
+    border-bottom-right-radius: var(--ts-radius-round);
+}
+.ts-spinner--turn { rotate: 360deg; transition-property: rotate; transition-duration: var(--ts-duration-slower); transition-timing-function: linear; }
+
+/* the skeleton: a picture and two lines per row, breathing (TsSkeleton flips ts-skeleton--low) */
+.ts-skeleton { flex-direction: column; width: 100%; --ts-loader-beat: var(--ts-duration-slower); }
+.ts-skeleton__row { flex-direction: row; align-items: center; margin-bottom: var(--ts-space-3); }
+.ts-skeleton__pic, .ts-skeleton__line {
+    background-color: var(--ts-hair);
+    transition-property: opacity;
+    transition-duration: var(--ts-duration-slower);
+    transition-timing-function: var(--ts-ease);
+}
+.ts-skeleton__pic {
+    flex-shrink: 0;
+    width: var(--ts-chrome-disc);
+    height: var(--ts-chrome-disc);
+    margin-right: var(--ts-space-3);
+    border-top-left-radius: var(--ts-radius-m);
+    border-top-right-radius: var(--ts-radius-m);
+    border-bottom-left-radius: var(--ts-radius-m);
+    border-bottom-right-radius: var(--ts-radius-m);
+}
+.ts-skeleton__lines { flex-grow: 1; flex-direction: column; }
+.ts-skeleton__line {
+    height: var(--ts-space-3);
+    border-top-left-radius: var(--ts-radius-s);
+    border-top-right-radius: var(--ts-radius-s);
+    border-bottom-left-radius: var(--ts-radius-s);
+    border-bottom-right-radius: var(--ts-radius-s);
+}
+.ts-skeleton__line--short { width: 60%; margin-top: var(--ts-space-2); }
+.ts-skeleton--low .ts-skeleton__pic, .ts-skeleton--low .ts-skeleton__line { opacity: var(--ts-alpha-faint); }

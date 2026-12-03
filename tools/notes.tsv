@@ -710,7 +710,7 @@ TileStories/Assets/Framework/WallTime/Runtime/Words	the domain's interface words
 TileStories/Assets/Framework/WallTime/Runtime/Words/WallTime.words.json	the domain's interface words (key, owner, where, cells per language and audience); written by Tools > TileStories > Import Lab words
 TileStories/Assets/Framework/AppShell/Runtime/Data	AppShell records in TileStories.Data (by .asmref): the screens document
 TileStories/Assets/Framework/AppShell/Runtime/Data/AppShell.Runtime.Data.asmref	joins this folder to TileStories.Data (by GUID)
-TileStories/Assets/Framework/AppShell/Runtime/Format	the screen format host: size, dpi and safe area to the root classes and the panel scale
+TileStories/Assets/Framework/AppShell/Runtime/Format	the screen format host: size, dpi and safe area to root classes and panel scale
 TileStories/Assets/Framework/AppShell/Runtime/Rules	pure AppShell rules, one sub-folder per feature
 TileStories/Assets/Framework/AppShell/Runtime/Rules/Router	pure rules: the screen router and the action bar
 TileStories/Assets/Framework/AppShell/Runtime/Rules/Onboarding	pure rules: the launch and the first pages
@@ -724,3 +724,6 @@ TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryRampBody.pn
 TileStories/Assets/Framework/AppShell/Tests/PlayMode	PlayMode (TileStories.Tests by .asmref): the screens host and Start on the real scene
 TileStories/Assets/Framework/AppShell/Tests/PlayMode/AppShell.Tests.PlayMode.asmref	joins this folder to TileStories.Tests (by GUID)
 TileStories/Assets/Framework/Services/Runtime/Ui/Screens	the screen, overlay, section and foot-control registries and the router port
+TileStories/Assets/Framework/AppShell/Editor/Onboarding	Start's Editor lists: the pictures Start can stand on (App > 1.3.2)
+TileStories/Assets/Apps/LivingRoom/Data/app	LivingRoom's app documents (app/*.json): only the records that differ from the framework's
+TileStories/Assets/Apps/LivingRoom/Data/app/screens.json	LivingRoom's screens settings: Start stands on the Lab's draft picture of Lisbon

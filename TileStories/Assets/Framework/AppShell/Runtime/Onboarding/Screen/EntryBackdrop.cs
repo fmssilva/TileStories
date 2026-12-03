@@ -4,6 +4,7 @@ using TileStories.Services;
 
 namespace TileStories.AppShell
 {
+    // The entry pages' backdrop: the wall's picture, a veil, Playful's hills.
     // The entry pages' backdrop: the wall's picture drifting slowly, a veil of the page's ground, Playful's two hills.
     // The Lab's entryBgHtml and Start's .st-pic. Kinds: start (the picture alone: Start lays its own band), figure (a clear band for
     // a figure, Playful's hills) and words (the picture faint behind the words). The drift is a USS transition on scale whose class
@@ -13,6 +14,8 @@ namespace TileStories.AppShell
         public const string Block = "entry-bg";
         public const string Start = "start", Figure = "figure", Words = "words";
         public const string FarClass = Block + "__pic--far";
+        // The drift's first leg starts this long after the picture's first layout
+        public const long FirstLegAfterMs = 100;
 
         private readonly VisualElement _pic;
 
@@ -31,7 +34,15 @@ namespace TileStories.AppShell
             Add(new EntryHill("front"));
             Part("__veil");
             _pic.RegisterCallback<TransitionEndEvent>(_ => Flip());
-            RegisterCallback<AttachToPanelEvent>(_ => schedule.Execute(Flip));
+            // - the first leg starts once the picture is laid out with its own style: a class set before its first style pass is
+            //   no transition (the picture would jump to the far scale and stay there)
+            EventCallback<GeometryChangedEvent> laidOut = null;
+            laidOut = _ =>
+            {
+                _pic.UnregisterCallback(laidOut);
+                schedule.Execute(Flip).StartingIn(FirstLegAfterMs);
+            };
+            _pic.RegisterCallback(laidOut);
         }
 
         private VisualElement Part(string name)

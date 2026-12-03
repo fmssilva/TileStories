@@ -4,6 +4,7 @@ using System.Linq;
 
 namespace TileStories.Services
 {
+    // The screen, overlay, section and foot-control registries.
     // One screen of the app (the Lab's screen/router.js screenDef): its key, its Editor name, the screen whose frame it draws in ("main":
     // a page over the card's frame, the main screen's own layers hidden; "" its own) and its owner (the domain that registers it).
     public sealed class ScreenDef

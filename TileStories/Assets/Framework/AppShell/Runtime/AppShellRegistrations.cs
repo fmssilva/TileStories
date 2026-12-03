@@ -4,6 +4,7 @@ using TileStories.Wall;
 
 namespace TileStories.AppShell
 {
+    // AppShell's registrations: its app documents, its screens and its overlay.
     // AppShell's registrations: the app documents Services owns (Services sits under Wall and cannot name a family).
     // AppDocumentFamilies.Build calls Register; a host reads its record through WallSession.Documents.
     public static class AppShellRegistrations

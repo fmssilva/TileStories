@@ -126,6 +126,7 @@ namespace TileStories.Services
             };
     }
 
+    // The screen's format from its size in dp: one of four, its classes and tokens.
     // The screen's format (the Lab's core/theme.js formatOf and formatClasses, screen/formats.css; _6.0 M2b "phone + tablet × portrait +
     // landscape"): the size in dp picks one of the four; the root's classes follow (ts-fmt-<id>, ts-fmt-land, ts-fmt-wide: USS has no
     // media query, so every view's sheet keys these); the tokens are the format's data. Set on the root's GeometryChangedEvent. Pure.

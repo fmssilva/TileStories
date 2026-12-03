@@ -90,7 +90,8 @@
   "M1",
   "M2.0",
   "M2a1",
-  "M2a2"
+  "M2a2",
+  "M2b1"
  ],
  "indexParts": [
   "ap:look",
@@ -105,7 +106,8 @@
   "set:help",
   "ap:defaults",
   "s8look",
-  "ap:time"
+  "ap:time",
+  "ap:start"
  ],
  "tabs": [
   {
@@ -1913,7 +1915,7 @@
          "status": "decided",
          "source": "FormatRule",
          "part": "ap:look",
-         "block": "M2b",
+         "block": "M2b1",
          "help": "Read only: phone or tablet, portrait or landscape, from the screen's size (shortest side 600 or more: a tablet; wider than tall: landscape); each format's tokens (the reading column, the side sheet, the bar's width, the columns, the search's width) lay the shell out for it; the safe area through SafeAreaHelper.",
          "note": "Lab: D.theme.formats + screen/formats.css (round L2e); the four formats printed in design_review/l2e/."
         }
@@ -2439,7 +2441,7 @@
        "sub": "Start, and the first run: Choose's questions, who's exploring and where it is asked, the first pages",
        "help": "",
        "block": "M2a",
-       "shown": "planned",
+       "shown": "built (part)",
        "data": [
         "D.app.start",
         "D.app.onboarding"
@@ -2457,7 +2459,7 @@
          "lab": [
           "ap:start"
          ],
-         "block": "M2a"
+         "block": "M2b1"
         },
         {
          "id": "ap:onb",
@@ -2503,29 +2505,81 @@
            "name": "Show Start",
            "kind": "row",
            "status": "decided",
-           "data": "D.app.start",
+           "data": "D.app.start.on",
            "part": "ap:start",
-           "help": "On · Off."
+           "help": "On: every launch opens on Start. Off: the app opens straight on the wall.",
+           "block": "M2b1",
+           "options": [
+            {
+             "key": true,
+             "name": "On"
+            },
+            {
+             "key": false,
+             "name": "Off"
+            }
+           ],
+           "cell": "none",
+           "default": true,
+           "field": "app.screens:start.on"
           },
           {
            "id": "app.screens.start.a-later-launch-holds",
            "name": "A later launch holds",
            "kind": "row",
            "status": "decided",
-           "data": "D.app.start",
+           "data": "D.app.start.hold",
            "part": "ap:start",
-           "help": "How long Start stays on a later launch."
+           "help": "How many seconds Start stays on a later launch before it hands over by itself (a first run waits for its Start button).",
+           "block": "M2b1",
+           "range": {
+            "min": 1,
+            "max": 4,
+            "step": 1,
+            "unit": "s"
+           },
+           "cell": "none",
+           "default": 2,
+           "field": "app.screens:start.hold"
           },
           {
            "id": "app.screens.start.loading-lines",
            "name": "Loading lines",
            "kind": "row",
            "status": "decided",
-           "data": "D.app.start",
+           "data": "D.app.start.lines",
            "part": "ap:start",
-           "help": "Its words (Aa) and its own picture."
+           "help": "On: the loader's line of words shows beside the tiles. Off: the tiles alone.",
+           "block": "M2b1",
+           "options": [
+            {
+             "key": true,
+             "name": "On"
+            },
+            {
+             "key": false,
+             "name": "Off"
+            }
+           ],
+           "cell": "none",
+           "default": true,
+           "field": "app.screens:start.lines"
+          },
+          {
+           "id": "app.screens.start.picture",
+           "name": "Picture",
+           "kind": "row",
+           "status": "Unity-only",
+           "part": "ap:start",
+           "help": "The picture Start stands on: one of the wall's own pictures (its media folder's images), or the framework's tile picture.",
+           "block": "M2b1",
+           "cell": "none",
+           "default": "",
+           "field": "app.screens:start.picture",
+           "source": "Screens.Pictures"
           }
-         ]
+         ],
+         "block": "M2b1"
         },
         {
          "id": "app.screens.onboarding",
@@ -14653,16 +14707,16 @@
  "counts": {
   "tabs": 10,
   "nodes": 98,
-  "rows": 705,
+  "rows": 706,
   "rowsAddedFromLog": 96,
   "decided": 603,
-  "unityOnly": 33,
+  "unityOnly": 34,
   "later": 69,
   "itemLists": 16,
   "shown": {
    "built": 22,
-   "built (part)": 13,
-   "planned": 54,
+   "built (part)": 14,
+   "planned": 53,
    "later": 6,
    "LAB": 3
   },

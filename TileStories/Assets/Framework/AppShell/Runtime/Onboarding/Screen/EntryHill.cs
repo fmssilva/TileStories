@@ -65,6 +65,13 @@ namespace TileStories.AppShell
             p.fillColor = _fill;
             p.Fill();
             if (_lineWidth <= 0f) return;
+            // - the outline: up the left side, over the top, down the right side; never along the foot (the screen's edge)
+            p.BeginPath();
+            p.MoveTo(new Vector2(0f, h));
+            p.LineTo(new Vector2(0f, ry));
+            p.BezierCurveTo(new Vector2(0f, ry - ry * Kappa), new Vector2(rx - rx * Kappa, 0f), new Vector2(rx, 0f));
+            p.BezierCurveTo(new Vector2(rx + rx * Kappa, 0f), new Vector2(w, ry - ry * Kappa), new Vector2(w, ry));
+            p.LineTo(new Vector2(w, h));
             p.strokeColor = _line;
             p.lineWidth = _lineWidth;
             p.Stroke();

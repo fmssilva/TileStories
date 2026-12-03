@@ -93,6 +93,18 @@ namespace TileStories.Editor
                         .Select(k => KnobRowName(k) + " " + Name(s.Own[k]))), EditorStyles.wordWrappedMiniLabel);
         }
 
+        [EditorRow("app.design-system.looks.formats-the-tablet-layout")]
+        private static void DrawFormats(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, FormatsLine(Table));
+
+        // "Phone portrait (column 100%, type 1) . Tablet portrait (column 640px, type 1.4) ...": the theme's formats, each with its
+        // reading column and its type factor
+        public static string FormatsLine(ThemeTable table)
+        {
+            if (table == null || table.Formats.Count == 0) return "";
+            return string.Join(" \u00b7 ", table.Formats.Select(f => f.name + " (column " + ScreenFormatRule.Token(f, ScreenFormats.Column)
+                + ", type " + ScreenFormatRule.TypeScale(f).ToString("0.##", CultureInfo.InvariantCulture) + ")"));
+        }
+
         [EditorRow("app.design-system.looks.accent")]
         [EditorRow("app.design-system.looks.roundness")]
         [EditorRow("app.design-system.looks.block-cards")]

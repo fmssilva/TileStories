@@ -38,7 +38,7 @@ namespace TileStories.Editor.Tests
         {
             var json = (JsonObject)JsonTree.Parse(File.ReadAllText(EditorPaths.EditorIndex));
             CollectionAssert.AreEqual(((JsonArray)json.Get("builtBlocks")).Items.Select(b => ((JsonString)b).Value), EditorPartRegistry.BuiltBlocks, "the index's builtBlocks");
-            CollectionAssert.AreEqual(new[] { "M1", "M2.0", "M2a1", "M2a2" }, Index.BuiltBlocks);
+            CollectionAssert.AreEqual(new[] { "M1", "M2.0", "M2a1", "M2a2", "M2b1" }, Index.BuiltBlocks);
             var row = Index.AllNodes().Single(n => n.Number == "1.5").Rows.SelectMany(r => r.Rows).Single(r => r.Id == "app.policy.performance.bright-light-from");
             Assert.AreEqual(("row", "none", "0.8", "app.design:bright_light.threshold", "pol:perf"), (row.Kind, row.Cell, row.Default, row.Field, row.Part),
                 "kind, cell, default and field; a nested row takes its parent's part");
@@ -47,7 +47,7 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "auto:Auto", "off:Off" }, light.Options.Select(o => o.Key + ":" + o.Name), "its typed options");
             StringAssert.StartsWith("Auto", light.Help, "the (i) text");
             var onboarding = Index.AllNodes().Single(n => n.Number == "1.3.2");
-            Assert.AreEqual("M2a", onboarding.BlockOf(onboarding.Parts[0]), "a part's own block wins over its node's");
+            Assert.AreEqual("M2b1", onboarding.BlockOf(onboarding.Parts[0]), "a part's own block wins over its node's");
         }
 
         [Test]

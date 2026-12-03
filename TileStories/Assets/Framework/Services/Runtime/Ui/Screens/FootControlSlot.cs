@@ -31,6 +31,7 @@ namespace TileStories.Services
         public bool HeldByScene;
     }
 
+    // The main screen's foot control slot: one control at a time.
     // One control on screen (the Lab's time-control.js tcShow, map-layers.js mlOpen, time-loupe.js tlOpen; "the one opening takes the
     // other's place": two controls of the same clock compete for the visitor's eye and thumb). Decided for Unity: the newest open wins
     // for all three (the Lab keeps the loupe beside the city bar, and the time control beside the loupe: PORT_MAP §23.5); no priority, a

@@ -102,7 +102,8 @@ namespace TileStories.DevTools
                 new TsNotice("You are offline: the stories you saved still play.", "system", "warn"),
                 new TsNotice("Saved to your album.", "system", "ok"),
                 new TsNotice("Tap a tile to hear its story.", "toast"),
-                Row(new TsDots(3, 1), new TsTiles())));
+                Row(new TsDots(3, 1), new TsTiles(), new TsSpinner()),
+                new TsSkeleton()));
 
             var list = new TsChoice("list");
             list.AddOption("Expert", "Dates, sources and the details", "expert");

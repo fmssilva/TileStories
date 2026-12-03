@@ -6,6 +6,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
+    // The four formats against the Lab's fixture: classes, tokens, type sizes.
     // The four formats (the Lab's core/theme.js formatOf, formatClasses and D.theme.formats; screen/device.js DEVICES; round L2e):
     // the defaults are the Lab's, every size of the Lab's table picks the Lab's format and classes, pixels turn into dp before the
     // rule, the safe insets follow, and the live wall keeps its share beside a card in both landscapes (_6.0 M2b's gate)

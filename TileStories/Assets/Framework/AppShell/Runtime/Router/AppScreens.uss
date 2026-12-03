@@ -1,5 +1,6 @@
-/* The app's screens' document (AppScreensHost): the root and its layers fill the screen; the ground covers the wall while another
-   screen shows. Tokens only. */
+/* The app's screens' document: its root, its layers and the ground.
+   AppScreensHost's sheet: the root and its layers fill the screen; the ground covers the wall while another screen shows (a
+   stand-in with app-screens__ground--leaving fades away with a leaving view). Tokens only. */
 .app-screens { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .app-screens__ground { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-bg); display: none; }
 .app-screens__ground--on { display: flex; }

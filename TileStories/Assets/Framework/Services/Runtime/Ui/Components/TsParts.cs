@@ -26,6 +26,14 @@ namespace TileStories.Services
             foreach (string v in values) root.EnableInClassList(block + "--" + option + "-" + v, v == value);
         }
 
+        // Whether a loop under `el` stands still now: Calm or Reduce Motion on a root above it (ThemeController's motion classes)
+        public static bool LoopsStill(VisualElement el)
+        {
+            for (var e = el; e != null; e = e.parent)
+                if (e.ClassListContains("ts-motion-reduced") || e.ClassListContains("ts-motion-calm")) return true;
+            return false;
+        }
+
         // Playful's frame and the focus ring: two non-picking children behind the part's content
         public static void AddFrameAndRing(VisualElement root)
         {

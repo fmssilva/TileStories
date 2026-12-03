@@ -6,6 +6,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
+    // The Lab's app shell registered the Unity way, for the kit's fixtures.
     // The Lab's app shell registered the Unity way (as each owner's Registrations would at boot): its 17 screens, its 7 overlays (Ask,
     // Settings and Contents cover the chrome: main.js mainOn), its 17 sections with their switches and offers over plain facts the tests
     // set (the Lab's D.app.settings / D.app.explore switches, the camera, the wall), Choose's four questions through OnboardingQuestions
