@@ -64,6 +64,8 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - **Unity only implements** (the developer, 2026-12-02): before Unity reaches a block, its Lab round is committed and decided, its kit holds the C# records + pure rules with tests green outside Unity, and its brief is written and has passed the plan gate's questions. Unity = port, wire, verify. Parallelise everything else: Lab round, kit, brief, critic.
 - **No asking what is in the user tests:** priority order + time decide; the calendar is re-read every two weeks (next: 2026-12-16).
 - **Lab ahead of Unity** (the developer, 2026-12-01): Unity never waits on the Lab.
+- **Two blocks validated ahead** (the developer, 2026-12-03; very important): ≥ 2 Unity blocks validated by him in the Lab at all times; fewer → alert him at once with what to open in the Lab. Order: I clean the block in the Lab (prints judged, fixed) → PT-PT validation page (artifact) with prints + what to check + where → his OK → only then the Unity brief. Every report: each M's status, the next 3 blocks, "validado por ti?" per block; round content in plain words, never bare codes.
+- **Test cadence in briefs:** feature tests per round (after the visual walk: looks × formats × orientations × text S/M/L × PT/EN + Editor rows' effect); CORE every 4-5 rounds; FULL every 12-15 or before a device build. Never "one CORE" by default. Diary counts rounds since each.
   - Lab round Ln (`_6.0` §5) done + decided + Mn brief written before Unity starts Mn; target 2 Lab rounds ahead.
   - Next Lab brief written while the current Lab round runs; launch it the moment the last one is committed.
   - Unity about to idle → a Unity-only round (test-suite, kit port, health, spike), never a half-ready block.
