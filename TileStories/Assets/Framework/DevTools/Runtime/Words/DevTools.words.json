@@ -301,8 +301,8 @@
       "key": "tmap_you",
       "owner": "s0card",
       "where": "round 80 % · The map (M14): the Today Map's You (the museum). Fun's words here, Expert's its own.",
-      "cells": [{"key": "en|expert", "value": "You (the museum)"}, {"key": "pt|expert", "value": "Você (o museu)"}, {"key": "en|fun", "value": "You"}, {"key": "pt|fun", "value": "Tu"}],
-      "lab": [{"key": "en|expert", "value": "You (the museum)"}, {"key": "pt|expert", "value": "Você (o museu)"}, {"key": "en|fun", "value": "You"}, {"key": "pt|fun", "value": "Tu"}]
+      "cells": [{"key": "en|expert", "value": "You (the museum)"}, {"key": "pt|expert", "value": "Tu (o museu)"}, {"key": "en|fun", "value": "You"}, {"key": "pt|fun", "value": "Tu"}],
+      "lab": [{"key": "en|expert", "value": "You (the museum)"}, {"key": "pt|expert", "value": "Tu (o museu)"}, {"key": "en|fun", "value": "You"}, {"key": "pt|fun", "value": "Tu"}]
     },
     {
       "key": "pbar_wall_lisbon",
@@ -576,6 +576,13 @@
       "where": "The Preview's Lab-only group (round L2): the phone's keyboard and microphone have stand-ins.",
       "cells": [{"key": "en", "value": "The keyboard and the microphone have stand-ins on the phone: they show when the search has the focus, or when the browser cannot listen."}, {"key": "pt", "value": "O teclado e o microfone têm substitutos no telemóvel: aparecem quando a pesquisa tem o foco, ou quando o navegador não consegue ouvir."}],
       "lab": [{"key": "en", "value": "The keyboard and the microphone have stand-ins on the phone: they show when the search has the focus, or when the browser cannot listen."}, {"key": "pt", "value": "O teclado e o microfone têm substitutos no telemóvel: aparecem quando a pesquisa tem o foco, ou quando o navegador não consegue ouvir."}]
+    },
+    {
+      "key": "pbar_tip_arstate",
+      "owner": "s0bar",
+      "where": "The Preview strip's AR menu's tooltip (round L3f, Lab only).",
+      "cells": [{"key": "en", "value": "What the phone's AR sees (a stand-in, never in the app): tracking, finding the wall, too dark, moving fast, too far, lost, finding it again, the camera off"}, {"key": "pt", "value": "O que a RA do telemóvel vê (um substituto, nunca na app): a seguir, à procura da parede, escuro, rápido, longe, perdida, a reencontrar, câmara desligada"}],
+      "lab": [{"key": "en", "value": "What the phone's AR sees (a stand-in, never in the app): tracking, finding the wall, too dark, moving fast, too far, lost, finding it again, the camera off"}, {"key": "pt", "value": "O que a RA do telemóvel vê (um substituto, nunca na app): a seguir, à procura da parede, escuro, rápido, longe, perdida, a reencontrar, câmara desligada"}]
     }
   ]
 }

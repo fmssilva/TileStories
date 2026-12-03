@@ -16,7 +16,7 @@ using TileStories.Wall;
 namespace TileStories.Editor.Tests
 {
     // App > 1.3.2 Start on the real POI Editor window, drawn from the index's rows.
-    //   - Four rows bound by `field` to app/screens.json: Show Start, A later launch holds, Loading lines, Picture. Each row's name
+    //   - Four rows bound by `field` to app/screens.json: Show Start, Holds at least, Loading lines, Picture. Each row's name
     //     and (i) are the index's; each edit is one Undo step, marks the wall unsaved, and the record saves and reads back.
     //   - The node's other parts (Choose, Who's exploring, First pages) wait for their blocks: no live row.
     //   - Picture's list is the wall's own pictures after the framework's tile picture.
@@ -88,7 +88,7 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual((Row(id).Name, Row(id).Help), (drawn.Label, drawn.Help), id + ": the index's name and (i)");
                 StringAssert.DoesNotContain("Lab", drawn.Help, id + ": its help reads true in Unity");
             }
-            CollectionAssert.AreEqual(new[] { "Show Start", "A later launch holds", "Loading lines", "Picture" }, Rows.Select(id => Row(id).Name).ToList());
+            CollectionAssert.AreEqual(new[] { "Show Start", "Holds at least", "Loading lines", "Picture" }, Rows.Select(id => Row(id).Name).ToList());
             Assert.AreEqual(("switch", "number", "switch", "choice"),
                 (_rows.Single(r => r.Id == ShowStart).Family, _rows.Single(r => r.Id == Hold).Family, _rows.Single(r => r.Id == Lines).Family,
                     _rows.Single(r => r.Id == Picture).Family), "each row's control");
@@ -96,7 +96,11 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual((record.start.on ? "true" : "false", EditorRowBinding.Text(record.start.hold), record.start.lines ? "true" : "false", record.start.picture),
                 (_rows.Single(r => r.Id == ShowStart).Value, _rows.Single(r => r.Id == Hold).Value, _rows.Single(r => r.Id == Lines).Value,
                     _rows.Single(r => r.Id == Picture).Value), "each shows the record's value");
-            Assert.AreEqual((1.0, 4.0, 1.0), (Row(Hold).Range.Min, Row(Hold).Range.Max, Row(Hold).Range.Step), "the hold: 1 to 4 seconds, whole");
+            // - the hold: 0.6 to 3 seconds, by 0.2 (tolerance: the index's decimals read as floats)
+            const double Exact = 1e-4;
+            Assert.AreEqual(0.6, Row(Hold).Range.Min, Exact, "the hold's least");
+            Assert.AreEqual(3.0, Row(Hold).Range.Max, Exact, "the hold's most");
+            Assert.AreEqual(0.2, Row(Hold).Range.Step, Exact, "the hold's step");
 
             // - the first pages' items wait for their block (Choose and Who's exploring are M2b3's: OnboardingEditorTests)
             CollectionAssert.Contains(EditorIndex.Shared.BuiltBlocks, Node.BlockOf(Node.Parts.Single(p => p.Id == Part)));
@@ -115,7 +119,7 @@ namespace TileStories.Editor.Tests
             var edits = new (string Row, string Pick, Func<AppScreensSettings, string> Read)[]
             {
                 (ShowStart, Record.start.on ? "false" : "true", r => r.start.on ? "true" : "false"),
-                (Hold, Record.start.hold == 4f ? "1" : "4", r => EditorRowBinding.Text(r.start.hold)),
+                (Hold, Record.start.hold == 2f ? "1" : "2", r => EditorRowBinding.Text(r.start.hold)),
                 (Lines, Record.start.lines ? "false" : "true", r => r.start.lines ? "true" : "false"),
                 (Picture, other, r => r.start.picture),
             };

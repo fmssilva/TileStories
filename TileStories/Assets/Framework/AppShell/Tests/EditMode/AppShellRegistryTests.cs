@@ -39,43 +39,55 @@ namespace TileStories.Editor.Tests
                 Assert.IsNotNull(d, x.Host + " › " + x.Key);
                 Assert.AreEqual(x.Name + "|" + x.Line + "|" + (x.On != "") + "|" + x.Fixed + "|" + x.Offers,
                     d.Name + "|" + d.Line + "|" + (d.Switch != null) + "|" + d.Fixed + "|" + (d.Offers != null), x.Host + " › " + x.Key);
+                Assert.AreEqual(x.Page, d.Page, x.Host + " › " + x.Key + ": its page");
             }
             Assert.Throws<ArgumentException>(() => shell.Sections.Register("settings", new SectionDef("look", "Look again")));
-            CollectionAssert.AreEqual(new[] { "style", "length", "interests", "aud" }, shell.Sections.Of(SectionRegistry.Onboarding).Select(d => d.Key), "the Lab's registration order");
+            CollectionAssert.AreEqual(new[] { "style", "length", "interests", "aud", "mode", "text", "lang" }, shell.Sections.Of(SectionRegistry.Onboarding).Select(d => d.Key), "the Lab's registration order");
         }
 
         [Test]
         public void Choose_EveryWhereToAskCase_TheLabsQuestionsAndRuns()
         {
             var shell = new LabShell();
-            var order = new Dictionary<string, string[]> { ["def"] = new[] { "style", "aud", "length", "interests" }, ["rev"] = new[] { "length", "interests", "aud", "style" } };
-            Assert.AreEqual(1296, LabAppShellFixture.ChooseCases.Length);
+            var order = new Dictionary<string, string[]>
+            {
+                ["def"] = new[] { "style", "mode", "text", "aud", "lang", "length", "interests" }, ["rev"] = new[] { "length", "interests", "lang", "aud", "text", "mode", "style" },
+            };
+            Assert.AreEqual(3240, LabAppShellFixture.ChooseCases.Length);
             foreach (string c in LabAppShellFixture.ChooseCases)
             {
                 string[] k = c.Split('=')[0].Split(','), want = c.Split('=')[1].Split('|');
                 var o = new OnboardingSettings
                 {
-                    askStyle = k[1] == "1", askAudience = k[2], askLength = k[3], askInterests = k[4],
+                    askStyle = k[1][0] == '1', askMode = k[1][1] == '1', askText = k[1][2] == '1', askLang = k[2][0] == '1',
+                    askLength = k[3], askInterests = k[4], askAudience = k[5],
                     questions = order[k[0] == "rev" ? "rev" : "def"].Select(q => new SectionItem(q, !(k[0] == "off" && q == "length"))).ToList(),
                 };
                 shell.Facts.Settings = o;
-                shell.Facts.Asked = k[5] == "1";
-                shell.Facts.WallHasInterests = k[6] != "0";
-                bool all = k[7] == "1";
+                shell.Facts.Asked = k[6] == "1";
+                shell.Facts.WallHasInterests = k[7] != "0";
+                shell.Facts.Languages = k[2][1] - '0';
+                bool all = k[8] == "1";
                 Assert.AreEqual(want[0], string.Join(",", ChooseRule.Questions(o, shell.Sections, all)), c);
                 o.layout = "each";
                 Assert.AreEqual(want[1], string.Join(",", ChooseRule.Run(o, shell.Sections, all)), c + " (one a page)");
                 o.layout = "one";
                 Assert.AreEqual(want[2], string.Join(",", ChooseRule.Run(o, shell.Sections, all)), c + " (one page)");
+                o.layout = "two";
+                Assert.AreEqual(want[3], string.Join(",", ChooseRule.Run(o, shell.Sections, all)), c + " (the look and the visit)");
             }
+            Assert.AreEqual("visit", OnboardingQuestions.PageOf(shell.Sections, "nowhere"), "a question with no page sits on the visit's (the Lab's chsPageOf)");
+            Assert.AreEqual("look", OnboardingQuestions.PageOf(shell.Sections, "mode"));
             var dims = new ScopeDimensions(new[] { "premium", "playful" }, new[] { "light", "dark" }, new[] { "en" }, new[] { "expert", "fun" }, new[] { "quick", "normal", "deep" });
             CollectionAssert.AreEqual(new[] { "premium", "playful" }, OnboardingQuestions.Options("style", dims, null));
             CollectionAssert.AreEqual(new[] { "quick", "normal", "deep" }, OnboardingQuestions.Options("length", dims, null), "How long's options are the depths");
             CollectionAssert.AreEqual(new[] { "tiles" }, OnboardingQuestions.Options("interests", dims, new[] { "tiles" }));
             CollectionAssert.AreEqual(LabAppShellFixture.OnboardingQuestions, new OnboardingSettings().questions.Select(q => q.section));
             var lab = new OnboardingSettings();
-            Assert.AreEqual(LabAppShellFixture.AskAudience + LabAppShellFixture.AskLength + LabAppShellFixture.AskInterests + LabAppShellFixture.Layout + LabAppShellFixture.AskStyle,
-                lab.askAudience + lab.askLength + lab.askInterests + lab.layout + lab.askStyle, "D.app.onboarding's defaults");
+            Assert.AreEqual(LabAppShellFixture.AskAudience + LabAppShellFixture.AskLength + LabAppShellFixture.AskInterests + LabAppShellFixture.Layout + LabAppShellFixture.AskStyle +
+                LabAppShellFixture.AskMode + LabAppShellFixture.AskText + LabAppShellFixture.AskLang, lab.askAudience + lab.askLength + lab.askInterests + lab.layout + lab.askStyle +
+                lab.askMode + lab.askText + lab.askLang, "D.app.onboarding's defaults");
+            Assert.AreEqual(LabAppShellFixture.NoCam, new MainScreenSettings().noCam, "D.app.main.noCam");
             CollectionAssert.AreEqual(LabAppShellFixture.QuickIcons.Select(q => q.Action + q.Icon + q.Word), lab.quickIcons.Select(q => q.action + q.icon + q.word));
         }
 

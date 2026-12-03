@@ -111,10 +111,13 @@ namespace TileStories.Services
         public readonly string Node;
         public readonly Func<SectionContext, bool> Offers;
         public readonly string Owner;
+        // the page a question sits on in a two-page Choose ("look" | "visit"; "" = the visit's: the Lab's chsPageOf)
+        public readonly string Page;
 
         public SectionDef(string key, string name, string line = "", Func<bool> sw = null, string fixedWhy = "", string node = "",
-            Func<SectionContext, bool> offers = null, string owner = "")
+            Func<SectionContext, bool> offers = null, string owner = "", string page = "")
         {
+            Page = page ?? "";
             Key = key ?? "";
             Name = name ?? "";
             Line = line ?? "";

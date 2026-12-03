@@ -77,8 +77,8 @@
       "key": "gw_here",
       "owner": "wall:geo",
       "where": "round 80 % · The map (M9): You are here, on the wall's tag and the city screen. Fun's words here, Expert's its own.",
-      "cells": [{"key": "en|expert", "value": "You are here"}, {"key": "pt|expert", "value": "Está aqui"}, {"key": "en|fun", "value": "You are here!"}, {"key": "pt|fun", "value": "Estás aqui!"}],
-      "lab": [{"key": "en|expert", "value": "You are here"}, {"key": "pt|expert", "value": "Está aqui"}, {"key": "en|fun", "value": "You are here!"}, {"key": "pt|fun", "value": "Estás aqui!"}]
+      "cells": [{"key": "en|expert", "value": "You are here"}, {"key": "pt|expert", "value": "Estás aqui"}, {"key": "en|fun", "value": "You are here!"}, {"key": "pt|fun", "value": "Estás aqui!"}],
+      "lab": [{"key": "en|expert", "value": "You are here"}, {"key": "pt|expert", "value": "Estás aqui"}, {"key": "en|fun", "value": "You are here!"}, {"key": "pt|fun", "value": "Estás aqui!"}]
     },
     {
       "key": "gw_here_past",
@@ -203,8 +203,8 @@
       "key": "gw_grownup",
       "owner": "wall:geo",
       "where": "round 80 % · The map (M11): Fun's line over the sheet's title, addressed to the grown-up.",
-      "cells": [{"key": "en", "value": "For the grown-up: the way there in your maps app"}, {"key": "pt", "value": "Para o adulto: o caminho na sua app de mapas"}],
-      "lab": [{"key": "en", "value": "For the grown-up: the way there in your maps app"}, {"key": "pt", "value": "Para o adulto: o caminho na sua app de mapas"}]
+      "cells": [{"key": "en", "value": "For the grown-up: the way there in your maps app"}, {"key": "pt", "value": "Para o adulto: o caminho na tua app de mapas"}],
+      "lab": [{"key": "en", "value": "For the grown-up: the way there in your maps app"}, {"key": "pt", "value": "Para o adulto: o caminho na tua app de mapas"}]
     },
     {
       "key": "gw_save",
@@ -273,15 +273,15 @@
       "key": "gw_ring",
       "owner": "wall:geo",
       "where": "round 80 → 100 % · The map (M10): the ring at the screen's edge, for the screen reader.",
-      "cells": [{"key": "en", "value": "All of Lisbon around you"}, {"key": "pt", "value": "Toda a Lisboa à sua volta"}],
-      "lab": [{"key": "en", "value": "All of Lisbon around you"}, {"key": "pt", "value": "Toda a Lisboa à sua volta"}]
+      "cells": [{"key": "en", "value": "All of Lisbon around you"}, {"key": "pt", "value": "Toda a Lisboa à tua volta"}],
+      "lab": [{"key": "en", "value": "All of Lisbon around you"}, {"key": "pt", "value": "Toda a Lisboa à tua volta"}]
     },
     {
       "key": "gw_route_end_line",
       "owner": "wall:geo",
       "where": "round 80 → 100 % · The map (M11): the guide's offer at a route's end: today's city, or go and see the last stop. Fun's words here, Expert's its own. A voice line (registered, not rendered).",
-      "cells": [{"key": "en|expert", "value": "That's the route. Shall I show you where these places stand in today's city?"}, {"key": "pt|expert", "value": "Fica o percurso. Quer ver onde ficam estes lugares na cidade de hoje?"}, {"key": "en|fun", "value": "We did it! Want to see where these places are in the city today?"}, {"key": "pt|fun", "value": "Conseguimos! Queres ver onde estão estes lugares na cidade de hoje?"}],
-      "lab": [{"key": "en|expert", "value": "That's the route. Shall I show you where these places stand in today's city?"}, {"key": "pt|expert", "value": "Fica o percurso. Quer ver onde ficam estes lugares na cidade de hoje?"}, {"key": "en|fun", "value": "We did it! Want to see where these places are in the city today?"}, {"key": "pt|fun", "value": "Conseguimos! Queres ver onde estão estes lugares na cidade de hoje?"}]
+      "cells": [{"key": "en|expert", "value": "That's the route. Shall I show you where these places stand in today's city?"}, {"key": "pt|expert", "value": "Fica o percurso. Queres ver onde ficam estes lugares na cidade de hoje?"}, {"key": "en|fun", "value": "We did it! Want to see where these places are in the city today?"}, {"key": "pt|fun", "value": "Conseguimos! Queres ver onde estão estes lugares na cidade de hoje?"}],
+      "lab": [{"key": "en|expert", "value": "That's the route. Shall I show you where these places stand in today's city?"}, {"key": "pt|expert", "value": "Fica o percurso. Queres ver onde ficam estes lugares na cidade de hoje?"}, {"key": "en|fun", "value": "We did it! Want to see where these places are in the city today?"}, {"key": "pt|fun", "value": "Conseguimos! Queres ver onde estão estes lugares na cidade de hoje?"}]
     },
     {
       "key": "gw_here_line",
@@ -301,15 +301,15 @@
       "key": "gw_go_line",
       "owner": "wall:geo",
       "where": "round 80 % · The map (M11): the guide's warm line before the hand-off ({place}: the place's name today). Fun's words here, Expert's its own. A voice line (registered, not rendered).",
-      "cells": [{"key": "en|expert", "value": "If you have time after the museum, {place} is waiting for you. Here's the way."}, {"key": "pt|expert", "value": "Se tiver tempo depois do museu, {place} está à sua espera. Aqui fica o caminho."}, {"key": "en|fun", "value": "Ask a grown-up to take you to see {place} for real! It's waiting for you."}, {"key": "pt|fun", "value": "Pede a um adulto para te levar a ver {place} a sério! Está à tua espera."}],
-      "lab": [{"key": "en|expert", "value": "If you have time after the museum, {place} is waiting for you. Here's the way."}, {"key": "pt|expert", "value": "Se tiver tempo depois do museu, {place} está à sua espera. Aqui fica o caminho."}, {"key": "en|fun", "value": "Ask a grown-up to take you to see {place} for real! It's waiting for you."}, {"key": "pt|fun", "value": "Pede a um adulto para te levar a ver {place} a sério! Está à tua espera."}]
+      "cells": [{"key": "en|expert", "value": "If you have time after the museum, {place} is waiting for you. Here's the way."}, {"key": "pt|expert", "value": "Se tiveres tempo depois do museu, {place} está à tua espera. Aqui fica o caminho."}, {"key": "en|fun", "value": "Ask a grown-up to take you to see {place} for real! It's waiting for you."}, {"key": "pt|fun", "value": "Pede a um adulto para te levar a ver {place} a sério! Está à tua espera."}],
+      "lab": [{"key": "en|expert", "value": "If you have time after the museum, {place} is waiting for you. Here's the way."}, {"key": "pt|expert", "value": "Se tiveres tempo depois do museu, {place} está à tua espera. Aqui fica o caminho."}, {"key": "en|fun", "value": "Ask a grown-up to take you to see {place} for real! It's waiting for you."}, {"key": "pt|fun", "value": "Pede a um adulto para te levar a ver {place} a sério! Está à tua espera."}]
     },
     {
       "key": "gw_save_line",
       "owner": "wall:geo",
       "where": "round 80 % · The map (M11): the guide's line on Save it for later. Fun's words here, Expert's its own. A voice line (registered, not rendered).",
-      "cells": [{"key": "en|expert", "value": "Saved for later: you'll find it in your list and on your visit card."}, {"key": "pt|expert", "value": "Guardado para depois: está na sua lista e no seu cartão da visita."}, {"key": "en|fun", "value": "Saved! It'll be on your visit card, so you won't forget."}, {"key": "pt|fun", "value": "Guardado! Fica no teu cartão da visita, para não te esqueceres."}],
-      "lab": [{"key": "en|expert", "value": "Saved for later: you'll find it in your list and on your visit card."}, {"key": "pt|expert", "value": "Guardado para depois: está na sua lista e no seu cartão da visita."}, {"key": "en|fun", "value": "Saved! It'll be on your visit card, so you won't forget."}, {"key": "pt|fun", "value": "Guardado! Fica no teu cartão da visita, para não te esqueceres."}]
+      "cells": [{"key": "en|expert", "value": "Saved for later: you'll find it in your list and on your visit card."}, {"key": "pt|expert", "value": "Guardado para depois: está na tua lista e no teu cartão da visita."}, {"key": "en|fun", "value": "Saved! It'll be on your visit card, so you won't forget."}, {"key": "pt|fun", "value": "Guardado! Fica no teu cartão da visita, para não te esqueceres."}],
+      "lab": [{"key": "en|expert", "value": "Saved for later: you'll find it in your list and on your visit card."}, {"key": "pt|expert", "value": "Guardado para depois: está na tua lista e no teu cartão da visita."}, {"key": "en|fun", "value": "Saved! It'll be on your visit card, so you won't forget."}, {"key": "pt|fun", "value": "Guardado! Fica no teu cartão da visita, para não te esqueceres."}]
     },
     {
       "key": "ml_city3d",
@@ -455,8 +455,8 @@
       "key": "ml_offer",
       "owner": "wall:geo",
       "where": "Today's city (round B2, _4.10 M1-M3): the guide's offer when the time control reaches Today. Fun's words here, Expert's its own. A voice line.",
-      "cells": [{"key": "en|expert", "value": "We've reached today. Shall I draw today's streets over the painting, so you can see where the old city went?"}, {"key": "pt|expert", "value": "Chegámos a hoje. Quer que desenhe as ruas de hoje sobre a pintura, para ver por onde anda a cidade antiga?"}, {"key": "en|fun", "value": "This is the city today! Want me to draw today's streets right on the painting?"}, {"key": "pt|fun", "value": "Esta é a cidade de hoje! Queres que desenhe as ruas de hoje mesmo na pintura?"}],
-      "lab": [{"key": "en|expert", "value": "We've reached today. Shall I draw today's streets over the painting, so you can see where the old city went?"}, {"key": "pt|expert", "value": "Chegámos a hoje. Quer que desenhe as ruas de hoje sobre a pintura, para ver por onde anda a cidade antiga?"}, {"key": "en|fun", "value": "This is the city today! Want me to draw today's streets right on the painting?"}, {"key": "pt|fun", "value": "Esta é a cidade de hoje! Queres que desenhe as ruas de hoje mesmo na pintura?"}]
+      "cells": [{"key": "en|expert", "value": "We've reached today. Shall I draw today's streets over the painting, so you can see where the old city went?"}, {"key": "pt|expert", "value": "Chegámos a hoje. Queres que desenhe as ruas de hoje sobre a pintura, para veres por onde anda a cidade antiga?"}, {"key": "en|fun", "value": "This is the city today! Want me to draw today's streets right on the painting?"}, {"key": "pt|fun", "value": "Esta é a cidade de hoje! Queres que desenhe as ruas de hoje mesmo na pintura?"}],
+      "lab": [{"key": "en|expert", "value": "We've reached today. Shall I draw today's streets over the painting, so you can see where the old city went?"}, {"key": "pt|expert", "value": "Chegámos a hoje. Queres que desenhe as ruas de hoje sobre a pintura, para veres por onde anda a cidade antiga?"}, {"key": "en|fun", "value": "This is the city today! Want me to draw today's streets right on the painting?"}, {"key": "pt|fun", "value": "Esta é a cidade de hoje! Queres que desenhe as ruas de hoje mesmo na pintura?"}]
     },
     {
       "key": "ml_streets_line",
@@ -483,8 +483,8 @@
       "key": "ml_honest_line",
       "owner": "wall:geo",
       "where": "Today's city (round B2, _4.10 M1-M3): the guide's honesty line on how close the drawing is. Fun's words here, Expert's its own. A voice line.",
-      "cells": [{"key": "en|expert", "value": "A word of honesty: the painters drew by eye, not by survey, so read these lines as 'about here', within a street or so."}, {"key": "pt|expert", "value": "Uma nota de honestidade: os pintores desenhavam a olho, não com medições, por isso leia estas linhas como 'mais ou menos aqui', com a margem de uma rua."}, {"key": "en|fun", "value": "The painters drew by eye, so my lines are a tiny bit wobbly, but close!"}, {"key": "pt|fun", "value": "Os pintores desenhavam a olho, por isso as minhas linhas são um bocadinho tortas, mas andam perto!"}],
-      "lab": [{"key": "en|expert", "value": "A word of honesty: the painters drew by eye, not by survey, so read these lines as 'about here', within a street or so."}, {"key": "pt|expert", "value": "Uma nota de honestidade: os pintores desenhavam a olho, não com medições, por isso leia estas linhas como 'mais ou menos aqui', com a margem de uma rua."}, {"key": "en|fun", "value": "The painters drew by eye, so my lines are a tiny bit wobbly, but close!"}, {"key": "pt|fun", "value": "Os pintores desenhavam a olho, por isso as minhas linhas são um bocadinho tortas, mas andam perto!"}]
+      "cells": [{"key": "en|expert", "value": "A word of honesty: the painters drew by eye, not by survey, so read these lines as 'about here', within a street or so."}, {"key": "pt|expert", "value": "Uma nota de honestidade: os pintores desenhavam a olho, não com medições, por isso lê estas linhas como 'mais ou menos aqui', com a margem de uma rua."}, {"key": "en|fun", "value": "The painters drew by eye, so my lines are a tiny bit wobbly, but close!"}, {"key": "pt|fun", "value": "Os pintores desenhavam a olho, por isso as minhas linhas são um bocadinho tortas, mas andam perto!"}],
+      "lab": [{"key": "en|expert", "value": "A word of honesty: the painters drew by eye, not by survey, so read these lines as 'about here', within a street or so."}, {"key": "pt|expert", "value": "Uma nota de honestidade: os pintores desenhavam a olho, não com medições, por isso lê estas linhas como 'mais ou menos aqui', com a margem de uma rua."}, {"key": "en|fun", "value": "The painters drew by eye, so my lines are a tiny bit wobbly, but close!"}, {"key": "pt|fun", "value": "Os pintores desenhavam a olho, por isso as minhas linhas são um bocadinho tortas, mas andam perto!"}]
     },
     {
       "key": "gw_streetview",

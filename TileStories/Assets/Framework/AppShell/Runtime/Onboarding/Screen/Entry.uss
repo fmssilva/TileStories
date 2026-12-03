@@ -193,10 +193,38 @@
 /* Yes and No the same size, side by side (one above the other when a label does not fit its half); the links under them */
 .entry-page__acts { flex-direction: row; }
 .entry-page__acts > .ts-btn { flex-grow: 1; flex-basis: 0; width: auto; margin-top: 0; }
-.entry-page__acts > .entry-page__yes { margin-right: var(--ts-space-2); }
+.entry-page__acts > .entry-page__no { margin-right: var(--ts-space-2); }
 .entry-page__acts--stacked { flex-direction: column; }
 .entry-page__acts--stacked > .ts-btn { flex-basis: auto; }
-.entry-page__acts--stacked > .entry-page__yes { margin-right: 0; margin-bottom: var(--ts-space-2); }
+.entry-page__acts--stacked > .entry-page__no { margin-right: 0; margin-bottom: var(--ts-space-2); }
+/* round L3g: the consent's two lists (We collect: a check on the positive tone; We never collect: a cross on the tonal disc), one under
+   the other on a phone, side by side on a landscape or wide screen; the promise, then the AI line */
+.entry-page__gs { flex-direction: column; margin-top: var(--ts-space-4); }
+.entry-page__g { flex-direction: column; min-width: 0; margin-bottom: var(--ts-space-4); }
+.entry-page__g > .entry-page__line { margin-top: var(--ts-space-2); }
+.entry-page .entry-page__g-h { margin-bottom: var(--ts-space-1); }
+.entry-page .entry-page__g--yes > .entry-page__g-h { color: var(--ts-positive); }
+.entry-page .entry-page__g--no > .entry-page__g-h { color: var(--ts-ink-2); }
+.entry-page__g--yes .entry-page__ic { background-color: var(--ts-positive); color: var(--ts-on-positive); }
+.entry-page__g--no .entry-page__ic { color: var(--ts-ink-2); }
+/* Azu's welcome: his question under his line, then the two ways in */
+.entry-page .entry-page__ask { font-size: var(--ts-entry-line); color: var(--ts-ink); -unity-font-style: bold; -unity-text-align: upper-center; white-space: normal; max-width: var(--ts-fmt-search); margin-top: var(--ts-space-3); }
+.entry-page__ways > .ts-choice { width: 100%; }
+.entry-page__g--yes .entry-page__ic > .ts-icon { -unity-background-image-tint-color: var(--ts-on-positive); }
+.entry-page__g--no .entry-page__ic > .ts-icon { -unity-background-image-tint-color: var(--ts-ink-2); }
+.ts-fmt-land .entry-page__gs, .ts-fmt-wide .entry-page__gs { flex-direction: row; }
+.ts-fmt-land .entry-page__g, .ts-fmt-wide .entry-page__g { flex-grow: 1; flex-basis: 0; }
+.ts-fmt-land .entry-page__g--yes, .ts-fmt-wide .entry-page__g--yes { margin-right: var(--ts-space-4); }
+.entry-page .entry-page__promise { font-size: var(--ts-entry-note); color: var(--ts-ink); -unity-font-style: bold; white-space: normal; }
+.entry-page .entry-page__ai { font-size: var(--ts-entry-note); color: var(--ts-ink-2); white-space: normal; margin-top: var(--ts-space-1); }
+.ts-fmt-phone-l .entry-page__gs { margin-top: var(--ts-space-2); }
+.ts-fmt-phone-l .entry-page__g { margin-bottom: var(--ts-space-2); }
+/* a landscape phone: the consent's eyebrow and its lists' marks give way to the words (Lab L3h) */
+.ts-fmt-phone-l .consent .entry-page__eyebrow { display: none; }
+/* round L3g: the language chip at the top of every page from the consent on (a words page shows no dots) */
+.consent .entry-page__top { display: flex; position: absolute; top: 0; right: 0; }
+.consent .entry-page__dots { display: none; }
+.ts-fmt-phone-l .entry-page__g .entry-page__ic { display: none; }
 .entry-page__links { flex-direction: row; justify-content: space-between; margin-top: var(--ts-space-2); }
 .entry-page__links > .ts-btn { width: auto; flex-grow: 0; flex-shrink: 1; margin-top: 0; }
 /* the privacy sheet: each group its heading, then each sentence on its own marked line; the yes as a switch */

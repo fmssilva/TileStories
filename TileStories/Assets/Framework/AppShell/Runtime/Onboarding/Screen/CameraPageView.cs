@@ -5,13 +5,14 @@ using TileStories.Services;
 
 namespace TileStories.AppShell
 {
-    // The camera's page: the live demo, "Let me see the tiles", Allow the camera, Skip; refused: the camera off and three ways on.
-    // The camera's page (the Lab's guidance/present.js gdPagePaint, page "camera", gdCamDemoHtml; rounds L2f, L3d): a figure page of the
-    // entry's frame. Asking: a 16:9 viewfinder over a band of the wall's picture where three markers appear one after another and the
-    // top one opens its name (the wall's first place), on a loop; still with all shown under Calm and Reduce Motion. Then the title
-    // (gd_pg_cam_t), its line (gd_pg_cam), Allow the camera (main) and Skip (text). Refused (and while the phone's Settings are open):
-    // the camera-off pictogram on a disc, gd_pg_off_t, gd_pg_off, Open Settings (main), Try again (outline), Explore without the camera
-    // (text): equal width, in that order. Direct (the pages Off: the phone's request alone): the viewfinder only, no words, no button.
+    // The camera's panel: its demo, Turn on the camera, Continue without camera; refused, two ways.
+    // The camera's panel (the Lab's guidance/present.js gdPagePaint, page "camera", gdCamDemoHtml; rounds L2f, L3d, L3g): over the
+    // wall's photo, right after Azu's welcome. Asking: a 16:9 viewfinder over a band of the wall's picture where three markers appear
+    // one after another and the top one opens its name (the wall's first place), on a loop; still with all shown under Calm and Reduce
+    // Motion. Then the title (gd_pg_cam_t), its line (gd_pg_cam), Turn on the camera (main: the phone's request) and Continue without
+    // camera (outline: the wall's photo, AppFlowRule.CamLater). Refused (and while the phone's Settings are open): the camera-off
+    // pictogram on a disc, gd_pg_off_t, gd_pg_off, Continue with the photo (main: AppFlowRule.CamOffGo) and Open Settings (outline).
+    // Direct (the pages Off: the phone's request alone): the viewfinder only, no words, no button.
     // A landscape phone puts the viewfinder beside the words (Entry.uss).
     public sealed class CameraPageView : EntryPageView
     {
@@ -26,7 +27,7 @@ namespace TileStories.AppShell
         private readonly VisualElement[] _marks = new VisualElement[3];
         private readonly VisualElement _tag;
         private readonly TsText _tagWords, _title, _line;
-        private readonly TsButton _allow, _skip, _settings, _retry, _explore;
+        private readonly TsButton _allow, _later, _settings, _offGo;
         private IVisualElementScheduledItem _demo;
         private int _beat;
 
@@ -37,16 +38,15 @@ namespace TileStories.AppShell
         public TsText Title => _title;
         public TsText Line => _line;
         public TsButton AllowButton => _allow;
-        public TsButton SkipButton => _skip;
+        public TsButton LaterButton => _later;
         public TsButton SettingsButton => _settings;
-        public TsButton RetryButton => _retry;
-        public TsButton ExploreButton => _explore;
+        public TsButton OffGoButton => _offGo;
         // The demo's markers shown now (0-3) and its name open
         public int MarksShown { get { int n = 0; foreach (var m in _marks) if (m.ClassListContains(MarkOnClass)) n++; return n; } }
         public bool TagShown => _tag.ClassListContains(TagOnClass);
 
         // place: the name the demo's open marker shows ("" none)
-        public CameraPageView(Texture2D picture, string place, Action allow, Action skip, Action settings, Action retry, Action explore)
+        public CameraPageView(Texture2D picture, string place, Action allow, Action later, Action settings, Action offGo)
             : base(EntryBackdrop.Figure, picture)
         {
             AddToClassList("cam");
@@ -92,10 +92,9 @@ namespace TileStories.AppShell
             _title = Text(_words, "display", "__hello");
             _line = Text(_words, "body", "__line");
             _allow = Button(Foot, "main", allow, "__go");
-            _settings = Button(Foot, "main", settings, "__go");
-            _retry = Button(Foot, "outline", retry, "__how");
-            _skip = Button(Foot, "text", skip, "__skip");
-            _explore = Button(Foot, "text", explore, "__skip");
+            _later = Button(Foot, "outline", later, "__how");
+            _offGo = Button(Foot, "main", offGo, "__go");
+            _settings = Button(Foot, "outline", settings, "__how");
             EntrancePart(Top, "fade");
             EntrancePart(_art, "pop");
             EntrancePart(_title, "rise");
@@ -117,10 +116,9 @@ namespace TileStories.AppShell
             _off.EnableInClassList(Block + "__off", !Off);
             _words.EnableInClassList(Block + "__off", Direct);
             _allow.EnableInClassList(Block + "__off", Off || Direct);
-            _skip.EnableInClassList(Block + "__off", Off || Direct);
+            _later.EnableInClassList(Block + "__off", Off || Direct);
+            _offGo.EnableInClassList(Block + "__off", !Off);
             _settings.EnableInClassList(Block + "__off", !Off);
-            _retry.EnableInClassList(Block + "__off", !Off);
-            _explore.EnableInClassList(Block + "__off", !Off);
             Fill();
         }
 
@@ -131,10 +129,9 @@ namespace TileStories.AppShell
             _line.Words = AppWords.Get(Off ? "gd_pg_off" : "gd_pg_cam");
             UIAccessibility.SetRoleAndLabel(this, "dialog", _title.Words);
             Say(_allow, AppWords.Get("gd_pg_cam_allow"));
-            Say(_skip, AppWords.Get("gd_pg_skip"));
+            Say(_later, AppWords.Get("gd_pg_cam_later"));
+            Say(_offGo, AppWords.Get("gd_pg_off_go"));
             Say(_settings, AppWords.Get("gd_pg_settings"));
-            Say(_retry, AppWords.Get("gd_pg_retry"));
-            Say(_explore, AppWords.Get("gd_pg_explore"));
         }
 
         // The demo: still (all shown) under Calm and Reduce Motion, else a marker each beat, the name, a hold, again

@@ -111,7 +111,7 @@ namespace TileStories.Editor.Tests
                 (Style, "false", r => r.onboarding.askStyle ? "true" : "false"),
                 (Length, "start", r => r.onboarding.askLength),
                 (Interests, "never", r => r.onboarding.askInterests),
-                (Who, "start", r => r.onboarding.askAudience),
+                (Who, "card", r => r.onboarding.askAudience),
             };
             foreach (var edit in edits)
             {

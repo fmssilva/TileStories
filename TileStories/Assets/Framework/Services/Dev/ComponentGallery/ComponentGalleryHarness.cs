@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -16,7 +17,7 @@ namespace TileStories.DevTools
     [RequireComponent(typeof(UIDocument))]
     public sealed class ComponentGalleryHarness : MonoBehaviour
     {
-        public enum Page { Kit, Start, Hello, Choose, Consent, Settings, Controls, Lists, Talk, Overlays, Media, Downloads }
+        public enum Page { Kit, Start, Hello, Choose, Consent, Settings, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff }
 
         public static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
@@ -33,6 +34,9 @@ namespace TileStories.DevTools
         [SerializeField] private Texture2D backdrop;
 
         public Page Shown => page;
+
+        // The format classes of the print being made (the root's ts-fmt-* as AppFormatHost gives them; none outside a capture)
+        private List<string> _formatClasses = new List<string>();
 
         private void OnEnable() => Build();
         private void OnValidate() { if (isActiveAndEnabled) Build(); }
@@ -72,6 +76,7 @@ namespace TileStories.DevTools
             col.AddToClassList("cg-col");
             col.EnableInClassList("cg-col--full", full);
             ThemeController.ApplyLook(col, style, mode);
+            foreach (string c in _formatClasses) col.AddToClassList(c);
             col.Add(ComponentGalleryPages.Build(page, backdrop));
             return col;
         }
@@ -89,6 +94,7 @@ namespace TileStories.DevTools
             {
                 foreach (var (fname, w, h) in Formats)
                 {
+                    _formatClasses = ScreenFormatRule.Classes(ScreenFormatRule.Of(w, h, ScreenFormats.Defaults()));
                     var settings = Instantiate(shared);
                     var rt = new RenderTexture(w * 2, h * 2, 24, RenderTextureFormat.ARGB32);
                     settings.targetTexture = rt;
@@ -134,6 +140,7 @@ namespace TileStories.DevTools
             finally
             {
                 doc.panelSettings = shared;
+                _formatClasses = new List<string>();
                 look = -1;
                 Build();
             }

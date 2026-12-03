@@ -19,6 +19,10 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.Hello: return Hello(backdrop);
                 case ComponentGalleryHarness.Page.Choose: return Choose(backdrop);
                 case ComponentGalleryHarness.Page.Consent: return Consent(backdrop);
+                case ComponentGalleryHarness.Page.Guardian: return Consent(backdrop, TileStories.Services.ConsentStep.Guardian);
+                case ComponentGalleryHarness.Page.Assent: return Consent(backdrop, TileStories.Services.ConsentStep.Assent);
+                case ComponentGalleryHarness.Page.Camera: return Camera(backdrop, false);
+                case ComponentGalleryHarness.Page.CameraOff: return Camera(backdrop, true);
                 case ComponentGalleryHarness.Page.Settings: return Settings();
                 case ComponentGalleryHarness.Page.Controls: return Controls();
                 case ComponentGalleryHarness.Page.Lists: return Lists(backdrop);
@@ -350,12 +354,12 @@ namespace TileStories.DevTools
 
         // ----- Start: the real view (AppShell's StartView) with its words from the word table, a first run -----
         private static VisualElement Start(Texture2D backdrop) =>
-            new TileStories.AppShell.StartView(new TileStories.Data.StartScreenSettings(), true, backdrop, null);
+            new TileStories.AppShell.StartView(new TileStories.Data.StartScreenSettings(), backdrop);
 
         // ----- Hello: the real view (AppShell's HelloView, the guide's still) with its words from the word table, the EN and PT chip -----
         private static VisualElement Hello(Texture2D backdrop)
         {
-            var view = new TileStories.AppShell.HelloView(backdrop, null, null, null);
+            var view = new TileStories.AppShell.HelloView(backdrop, null, null);
             view.SetProgress(0, 3);
             view.SetLanguages(new[] { "en", "pt" }, "en", null);
             return view;
@@ -374,9 +378,24 @@ namespace TileStories.DevTools
             return view;
         }
 
-        // ----- the consent: the real page (AppShell's ConsentView, its adult step) with its words from the word table -----
-        private static VisualElement Consent(Texture2D backdrop) =>
-            new TileStories.AppShell.ConsentView(backdrop, TileStories.AppShell.AppConsent.AloneAge, false, null, null);
+        // ----- the consent: the real page (AppShell's ConsentView: the adult's step, the guardian's, the child's) with the EN and PT chip -----
+        private static VisualElement Consent(Texture2D backdrop, TileStories.Services.ConsentStep step = TileStories.Services.ConsentStep.Adult)
+        {
+            var view = new TileStories.AppShell.ConsentView(backdrop, TileStories.AppShell.AppConsent.AloneAge, false, null, null);
+            view.ShowStep(step);
+            view.SetLanguages(new[] { "en", "pt" }, "en", null);
+            return view;
+        }
+
+        // ----- the camera's panel: the real view (AppShell's CameraPageView), asking or refused -----
+        private static VisualElement Camera(Texture2D backdrop, bool off)
+        {
+            var view = new TileStories.AppShell.CameraPageView(backdrop, "St George's Castle", null, null, null, null);
+            view.Show(off, false);
+            view.SetProgress(3, 4);
+            view.SetLanguages(new[] { "en", "pt" }, "en", null);
+            return view;
+        }
 
         // ----- Settings: the look, light or dark, text size, language, motion, sound -----
         private static VisualElement Settings()

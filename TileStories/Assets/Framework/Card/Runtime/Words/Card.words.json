@@ -1393,8 +1393,8 @@
       "key": "state_lost_line",
       "owner": "s5states",
       "where": "Its line: what to do.",
-      "cells": [{"key": "en", "value": "Point your phone at the tiles and hold still."}, {"key": "pt", "value": "Aponte o telemóvel para os azulejos e fique quieto."}],
-      "lab": [{"key": "en", "value": "Point your phone at the tiles and hold still."}, {"key": "pt", "value": "Aponte o telemóvel para os azulejos e fique quieto."}]
+      "cells": [{"key": "en", "value": "Point your phone at the tiles and hold still."}, {"key": "pt", "value": "Aponta o telemóvel para os azulejos e fica quieto."}],
+      "lab": [{"key": "en", "value": "Point your phone at the tiles and hold still."}, {"key": "pt", "value": "Aponta o telemóvel para os azulejos e fica quieto."}]
     },
     {
       "key": "state_empty_title",
@@ -1407,8 +1407,8 @@
       "key": "state_empty_line",
       "owner": "s5states",
       "where": "Its line.",
-      "cells": [{"key": "en", "value": "Try fewer filters."}, {"key": "pt", "value": "Experimente menos filtros."}],
-      "lab": [{"key": "en", "value": "Try fewer filters."}, {"key": "pt", "value": "Experimente menos filtros."}]
+      "cells": [{"key": "en", "value": "Try fewer filters."}, {"key": "pt", "value": "Experimenta menos filtros."}],
+      "lab": [{"key": "en", "value": "Try fewer filters."}, {"key": "pt", "value": "Experimenta menos filtros."}]
     },
     {
       "key": "state_empty_action",
@@ -1421,15 +1421,15 @@
       "key": "state_offline_title",
       "owner": "s5states",
       "where": "No connection: the title.",
-      "cells": [{"key": "en", "value": "You're offline"}, {"key": "pt", "value": "Está sem ligação"}],
-      "lab": [{"key": "en", "value": "You're offline"}, {"key": "pt", "value": "Está sem ligação"}]
+      "cells": [{"key": "en", "value": "You're offline"}, {"key": "pt", "value": "Estás sem ligação"}],
+      "lab": [{"key": "en", "value": "You're offline"}, {"key": "pt", "value": "Estás sem ligação"}]
     },
     {
       "key": "state_offline_line",
       "owner": "s5states",
       "where": "Its line.",
-      "cells": [{"key": "en", "value": "What you've opened still works."}, {"key": "pt", "value": "O que já abriu continua a funcionar."}],
-      "lab": [{"key": "en", "value": "What you've opened still works."}, {"key": "pt", "value": "O que já abriu continua a funcionar."}]
+      "cells": [{"key": "en", "value": "What you've opened still works."}, {"key": "pt", "value": "O que já abriste continua a funcionar."}],
+      "lab": [{"key": "en", "value": "What you've opened still works."}, {"key": "pt", "value": "O que já abriste continua a funcionar."}]
     },
     {
       "key": "state_retry",
@@ -1498,8 +1498,8 @@
       "key": "compare_name",
       "owner": "el:before_after",
       "where": "Compare's name for screen readers (the wipe is a slider).",
-      "cells": [{"key": "en", "value": "Then and now: drag to compare"}, {"key": "pt", "value": "Antes e agora: arraste para comparar"}],
-      "lab": [{"key": "en", "value": "Then and now: drag to compare"}, {"key": "pt", "value": "Antes e agora: arraste para comparar"}]
+      "cells": [{"key": "en", "value": "Then and now: drag to compare"}, {"key": "pt", "value": "Antes e agora: arrasta para comparar"}],
+      "lab": [{"key": "en", "value": "Then and now: drag to compare"}, {"key": "pt", "value": "Antes e agora: arrasta para comparar"}]
     },
     {
       "key": "compare_full",
@@ -1512,8 +1512,8 @@
       "key": "compare_title",
       "owner": "el:before_after",
       "where": "The full-screen Compare's line over the place's name.",
-      "cells": [{"key": "en", "value": "Then & now · drag"}, {"key": "pt", "value": "Antes e agora · arraste"}],
-      "lab": [{"key": "en", "value": "Then & now · drag"}, {"key": "pt", "value": "Antes e agora · arraste"}]
+      "cells": [{"key": "en", "value": "Then & now · drag"}, {"key": "pt", "value": "Antes e agora · arrasta"}],
+      "lab": [{"key": "en", "value": "Then & now · drag"}, {"key": "pt", "value": "Antes e agora · arrasta"}]
     },
     {
       "key": "compare_tiles",
@@ -1561,15 +1561,15 @@
       "key": "model_title",
       "owner": "el:model_3d",
       "where": "The full-screen 3D's line over the place's name.",
-      "cells": [{"key": "en", "value": "3D · drag to turn"}, {"key": "pt", "value": "3D · arraste para rodar"}],
-      "lab": [{"key": "en", "value": "3D · drag to turn"}, {"key": "pt", "value": "3D · arraste para rodar"}]
+      "cells": [{"key": "en", "value": "3D · drag to turn"}, {"key": "pt", "value": "3D · arrasta para rodar"}],
+      "lab": [{"key": "en", "value": "3D · drag to turn"}, {"key": "pt", "value": "3D · arrasta para rodar"}]
     },
     {
       "key": "pano_name",
       "owner": "el:panorama",
       "where": "The 360 panorama's name for screen readers.",
-      "cells": [{"key": "en", "value": "360 view of the place: drag to look around"}, {"key": "pt", "value": "Vista 360 do lugar: arraste para olhar à volta"}],
-      "lab": [{"key": "en", "value": "360 view of the place: drag to look around"}, {"key": "pt", "value": "Vista 360 do lugar: arraste para olhar à volta"}]
+      "cells": [{"key": "en", "value": "360 view of the place: drag to look around"}, {"key": "pt", "value": "Vista 360 do lugar: arrasta para olhar à volta"}],
+      "lab": [{"key": "en", "value": "360 view of the place: drag to look around"}, {"key": "pt", "value": "Vista 360 do lugar: arrasta para olhar à volta"}]
     },
     {
       "key": "pano_full",
@@ -1582,8 +1582,8 @@
       "key": "pano_title",
       "owner": "el:panorama",
       "where": "The full-screen 360's line over the place's name.",
-      "cells": [{"key": "en", "value": "360° · look around"}, {"key": "pt", "value": "360° · olhe à volta"}],
-      "lab": [{"key": "en", "value": "360° · look around"}, {"key": "pt", "value": "360° · olhe à volta"}]
+      "cells": [{"key": "en", "value": "360° · look around"}, {"key": "pt", "value": "360° · olha à volta"}],
+      "lab": [{"key": "en", "value": "360° · look around"}, {"key": "pt", "value": "360° · olha à volta"}]
     },
     {
       "key": "carousel_next",
@@ -1680,8 +1680,8 @@
       "key": "poll_votes",
       "owner": "bd:poll",
       "where": "Poll, its results after a vote: the votes counted ({0}), the visitor's among them (a CardStrings addition).",
-      "cells": [{"key": "en", "value": "{0} votes, yours included"}, {"key": "pt", "value": "{0} votos, incluindo o seu"}],
-      "lab": [{"key": "en", "value": "{0} votes, yours included"}, {"key": "pt", "value": "{0} votos, incluindo o seu"}]
+      "cells": [{"key": "en", "value": "{0} votes, yours included"}, {"key": "pt", "value": "{0} votos, incluindo o teu"}],
+      "lab": [{"key": "en", "value": "{0} votes, yours included"}, {"key": "pt", "value": "{0} votos, incluindo o teu"}]
     },
     {
       "key": "collect_album",
@@ -1820,8 +1820,8 @@
       "key": "gw_maps_line",
       "owner": "s5settings",
       "where": "round 80 % · The map (M11): Settings › Maps app's line (the privacy rule).",
-      "cells": [{"key": "en", "value": "Go see it opens this app with only the destination: nothing about you is shared."}, {"key": "pt", "value": "Ir ver abre esta app só com o destino: nada sobre si é partilhado."}],
-      "lab": [{"key": "en", "value": "Go see it opens this app with only the destination: nothing about you is shared."}, {"key": "pt", "value": "Ir ver abre esta app só com o destino: nada sobre si é partilhado."}]
+      "cells": [{"key": "en", "value": "Go see it opens this app with only the destination: nothing about you is shared."}, {"key": "pt", "value": "Ir ver abre esta app só com o destino: nada sobre ti é partilhado."}],
+      "lab": [{"key": "en", "value": "Go see it opens this app with only the destination: nothing about you is shared."}, {"key": "pt", "value": "Ir ver abre esta app só com o destino: nada sobre ti é partilhado."}]
     },
     {
       "key": "gallery_years_today",

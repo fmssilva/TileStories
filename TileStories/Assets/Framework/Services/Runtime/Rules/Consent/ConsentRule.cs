@@ -130,6 +130,36 @@ namespace TileStories.Services
         }
     }
 
+    // One of the consent page's two lists: its heading and its lines (word keys)
+    public sealed class ConsentList
+    {
+        public readonly string Heading;
+        public readonly string[] Keys;
+
+        public ConsentList(string heading, string[] keys)
+        {
+            Heading = heading;
+            Keys = keys;
+        }
+    }
+
+    // The consent page's records (ConsentFlowRule.Page): lead lines, what a yes collects, what is never collected, the promise, the AI line
+    public sealed class ConsentPage
+    {
+        public readonly string[] Lead;
+        public readonly ConsentList Collect, Never;
+        public readonly string Promise, Ai;
+
+        public ConsentPage(string[] lead, ConsentList collect, ConsentList never, string promise, string ai)
+        {
+            Lead = lead;
+            Collect = collect;
+            Never = never;
+            Promise = promise;
+            Ai = ai;
+        }
+    }
+
     // The consent with a child's path (the Lab's feedback/feedback.js fbConsentShow, fbConsentAge, fbConsentLines, fbConsentChildHtml,
     // fbConsent; round L2e, children-ready):
     //   - "adult": who may say yes alone (from AloneAge: study mode the study's age, else the metrics'), Yes, No thanks, More, and "A
@@ -163,15 +193,35 @@ namespace TileStories.Services
             }
         }
 
-        // The step's lines (word keys, in order; the details are the privacy sheet's)
+        // The step's age line under its title: who may say yes alone (the adult's), why the grown-up decides (the guardian's, Lab L3h),
+        // none (the child's); its {0} is ConsentFlowRule.AloneAge
+        public static string AgeLine(ConsentStep step) =>
+            step == ConsentStep.Adult ? "fb_consent_who_adult" : step == ConsentStep.Guardian ? "fb_guardian_why" : "";
+
+        // The step's page (round L3g, the developer: a question, then two lists): its lead lines (the study's line; the guardian's line; the
+        // child's three lines), what a yes collects and what is never collected (each its heading and its lines), the promise and the AI line
+        // (Ask's questions go to an AI service whatever the answer, so "never your voice" stays true). The child's assent has no lists. The
+        // details are the privacy sheet's. ConsentView draws the two lists side by side on a wide screen, one under the other on a phone.
+        public static ConsentPage Page(ConsentStep step, bool studyOn)
+        {
+            if (step == ConsentStep.Closed) return new ConsentPage(new string[0], null, null, "", "");
+            if (step == ConsentStep.Assent) return new ConsentPage(new[] { "fb_assent_l1", "fb_assent_l2", "fb_assent_l3" }, null, null, "", "");
+            var lead = new List<string>();
+            if (studyOn) lead.Add("fb_consent_study_l0");
+            if (step == ConsentStep.Guardian) lead.Add("fb_guardian_line");
+            return new ConsentPage(lead.ToArray(), new ConsentList("fb_consent_h_yes", new[] { "fb_consent_y1", "fb_consent_y2", "fb_consent_y3" }),
+                new ConsentList("fb_consent_h_no", new[] { "fb_consent_n1", "fb_consent_n2", "fb_consent_n3" }), "fb_consent_promise", "fb_consent_ai");
+        }
+
+        // The step's lines (word keys, in order, headings left out)
         public static IReadOnlyList<string> Lines(ConsentStep step, bool studyOn)
         {
-            var l = new List<string>();
-            if (step == ConsentStep.Assent) return new[] { "fb_assent_l1", "fb_assent_l2", "fb_assent_l3" };
-            if (step == ConsentStep.Closed) return l;
-            if (studyOn) l.Add("fb_consent_study_l0");
-            if (step == ConsentStep.Guardian) l.AddRange(new[] { "fb_guardian_line", "fb_consent_l1", "fb_consent_l2", "fb_consent_l3" });
-            else l.AddRange(new[] { "fb_consent_l1", "fb_consent_l2", "fb_consent_l3", "fb_consent_l4" });
+            var p = Page(step, studyOn);
+            var l = new List<string>(p.Lead);
+            if (p.Collect != null) l.AddRange(p.Collect.Keys);
+            if (p.Never != null) l.AddRange(p.Never.Keys);
+            if (p.Promise != "") l.Add(p.Promise);
+            if (p.Ai != "") l.Add(p.Ai);
             return l;
         }
 

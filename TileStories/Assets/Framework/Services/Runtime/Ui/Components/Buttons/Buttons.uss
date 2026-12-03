@@ -46,6 +46,9 @@
 .ts-btn--glass { background-color: var(--ts-app-glass); border-width: var(--ts-line-width); border-color: var(--ts-app-glass-edge); }
 .ts-btn--outline { background-color: var(--ts-clear); border-width: var(--ts-choice-border); border-color: var(--ts-ink); }
 .ts-btn--text, .ts-btn--soft { min-width: 0; padding: 0 var(--ts-space-2); background-color: var(--ts-clear); }
+/* positive: a yes that agrees (the consent's Yes), the same size as the No beside it: colour, never size, says which is which */
+.ts-btn--positive { background-color: var(--ts-positive); }
+.ts-btn--positive > .ts-btn__words, .ts-btn--positive > .ts-icon { color: var(--ts-on-positive); }
 .ts-btn--tonal > .ts-btn__words, .ts-btn--glass > .ts-btn__words, .ts-btn--outline > .ts-btn__words,
 .ts-btn--tonal > .ts-icon, .ts-btn--glass > .ts-icon, .ts-btn--outline > .ts-icon { color: var(--ts-ink); }
 .ts-btn--text > .ts-btn__words, .ts-btn--text > .ts-icon { color: var(--ts-accent-text); }
@@ -98,6 +101,8 @@
 .ts-style-playful .ts-btn > .ts-btn__words { color: var(--ts-ink); }
 .ts-style-playful .ts-btn--main { background-color: var(--ts-accent); }
 .ts-style-playful .ts-btn--main > .ts-btn__words, .ts-style-playful .ts-btn--main > .ts-icon { color: var(--ts-on-accent); }
+.ts-style-playful .ts-btn--positive { background-color: var(--ts-positive); }
+.ts-style-playful .ts-btn--positive > .ts-btn__words, .ts-style-playful .ts-btn--positive > .ts-icon { color: var(--ts-on-positive); }
 .ts-style-playful .ts-btn--s { border-bottom-width: var(--ts-lip-s); }
 .ts-style-playful .ts-btn--l { border-bottom-width: var(--ts-lip-l); }
 .ts-style-playful .ts-btn--text, .ts-style-playful .ts-btn--soft { border-width: 0; background-color: var(--ts-clear); }

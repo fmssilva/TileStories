@@ -112,8 +112,8 @@
       "key": "net_off_line",
       "owner": "pol:net",
       "where": "The offline banner's line over the wall (its title: Loading and states' You're offline).",
-      "cells": [{"key": "en", "value": "Everything on your phone still works. What you send goes later."}, {"key": "pt", "value": "Tudo o que está no telemóvel continua a funcionar. O que enviar segue mais tarde."}],
-      "lab": [{"key": "en", "value": "Everything on your phone still works. What you send goes later."}, {"key": "pt", "value": "Tudo o que está no telemóvel continua a funcionar. O que enviar segue mais tarde."}]
+      "cells": [{"key": "en", "value": "Everything on your phone still works. What you send goes later."}, {"key": "pt", "value": "Tudo o que está no telemóvel continua a funcionar. O que enviares segue mais tarde."}],
+      "lab": [{"key": "en", "value": "Everything on your phone still works. What you send goes later."}, {"key": "pt", "value": "Tudo o que está no telemóvel continua a funcionar. O que enviares segue mais tarde."}]
     },
     {
       "key": "net_slow_title",
@@ -154,8 +154,8 @@
       "key": "net_back",
       "owner": "pol:net",
       "where": "The toast when the network comes back.",
-      "cells": [{"key": "en", "value": "Back online"}, {"key": "pt", "value": "Já tem rede"}],
-      "lab": [{"key": "en", "value": "Back online"}, {"key": "pt", "value": "Já tem rede"}]
+      "cells": [{"key": "en", "value": "Back online"}, {"key": "pt", "value": "Já tens rede"}],
+      "lab": [{"key": "en", "value": "Back online"}, {"key": "pt", "value": "Já tens rede"}]
     },
     {
       "key": "net_back_sent",
@@ -182,8 +182,8 @@
       "key": "pack_offer_line",
       "owner": "ml:offer",
       "where": "The offer's line: {0} the visit pack's size.",
-      "cells": [{"key": "en", "value": "Download it now ({0}) and it works even without a network."}, {"key": "pt", "value": "Descarregue-a agora ({0}) e funciona mesmo sem rede."}],
-      "lab": [{"key": "en", "value": "Download it now ({0}) and it works even without a network."}, {"key": "pt", "value": "Descarregue-a agora ({0}) e funciona mesmo sem rede."}]
+      "cells": [{"key": "en", "value": "Download it now ({0}) and it works even without a network."}, {"key": "pt", "value": "Descarrega-a agora ({0}) e funciona mesmo sem rede."}],
+      "lab": [{"key": "en", "value": "Download it now ({0}) and it works even without a network."}, {"key": "pt", "value": "Descarrega-a agora ({0}) e funciona mesmo sem rede."}]
     },
     {
       "key": "pack_offer_yes",

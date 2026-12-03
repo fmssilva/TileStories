@@ -8,7 +8,7 @@ using TileStories.Services;
 namespace TileStories.Editor.Tests
 {
     // The launch over a memory store: first run, later launch, Start Off.
-    // The launch over a memory store: a first run's Start button, a later launch's hold, Start Off, New visitor, the formats' sheet.
+    // The launch over a memory store: Start's hand-over after its hold and ready, a later launch, Start Off, New visitor, the formats' sheet.
     [Category("AppShell")]
     public class AppLaunchTests
     {
@@ -34,38 +34,68 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void AFreshStore_ShowsStartWithItsButton_StartGoGoesHome_AndTheMemoryIsWritten()
+        public void AFreshStore_ShowsStart_ItHandsOverAfterHoldAndReady_AndTheMemoryIsWritten()
         {
             AppLaunchHost.Begin(_store, new AppScreensSettings());
             Assert.AreEqual(RouterRule.Start, AppScreens.Router.View);
-            Assert.IsTrue(AppLaunchHost.StartFirst, "a first run: the Start button");
+            Assert.IsTrue(AppLaunchHost.StartFirst, "a first run: the pages follow Start");
             Assert.IsFalse(_store.TryGet(GuideRegistrations.PagesVisit, out _), "precondition: the first pages not remembered yet");
-            AppLaunchHost.StartGo();
+            AppLaunchHost.Hold();
+            AppLaunchHost.Ready();
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View);
             Assert.IsTrue(AppLaunchHost.State.ConsentShowing, "the metrics on, never answered: the consent's page over the wall");
-            CollectionAssert.AreEqual(new[] { "pg_hello", "pg_choose" }, AppLaunchHost.State.Pages.Run, "the run: Hello, Choose (the look; the camera allowed)");
+            CollectionAssert.AreEqual(new[] { "pg_choose:@look", "pg_choose:@visit", "pg_hello" }, AppLaunchHost.State.Pages.Run, "the run: the look, the visit, Azu's welcome (the camera allowed)");
             Assert.IsFalse(_store.TryGet(GuideRegistrations.PagesVisit, out _), "nothing remembered before the pages end");
             AppLaunchHost.Answer(false, ConsentWho.None);
             AppLaunchHost.PagesNext(false);
             AppLaunchHost.PagesNext(false);
+            Assert.AreEqual(2, AppLaunchHost.State.Pages.I, "on Azu's welcome");
+            AppLaunchHost.PagesEntry(AppLaunchHost.EntryOwn);
             Assert.IsTrue(_store.TryGet(GuideRegistrations.PagesVisit, out string visit) && visit == "1", "the run ended and was remembered");
             Assert.IsTrue(_store.TryGet(GuideRegistrations.Visits, out string visits) && visits == "1");
             Assert.AreSame(AppScreens.Router, ScreenRouter.Current, "the port lower domains read is the app's router");
         }
 
         [Test]
-        public void TheNextLaunch_HasNoButton_AndHoldHandsOver()
+        public void StartHandsOver_OnlyAfterBothHoldAndReady_InEitherOrder()
+        {
+            // - ready first, then the hold
+            AppLaunchHost.Begin(_store, new AppScreensSettings());
+            Assert.AreEqual((false, false), (AppLaunchHost.State.StartHeld, AppLaunchHost.State.StartReady), "precondition: neither done");
+            AppLaunchHost.Ready();
+            Assert.AreEqual(RouterRule.Start, AppScreens.Router.View, "ready alone: Start stays");
+            Assert.AreEqual((false, true), (AppLaunchHost.State.StartHeld, AppLaunchHost.State.StartReady));
+            AppLaunchHost.Hold();
+            Assert.AreEqual(RouterRule.Main, AppScreens.Router.View, "both done: it hands over");
+            // - the hold first, then ready
+            AppLaunchHost.Begin(_store, new AppScreensSettings());
+            Assert.AreEqual(RouterRule.Start, AppScreens.Router.View, "precondition: Start again");
+            AppLaunchHost.Hold();
+            Assert.AreEqual(RouterRule.Start, AppScreens.Router.View, "the hold alone: Start stays");
+            Assert.AreEqual((true, false), (AppLaunchHost.State.StartHeld, AppLaunchHost.State.StartReady));
+            AppLaunchHost.Ready();
+            Assert.AreEqual(RouterRule.Main, AppScreens.Router.View, "both done: it hands over");
+        }
+
+        [Test]
+        public void TheNextLaunch_HasNoPages_AndHoldAndReadyHandOver()
         {
             AppLaunchHost.Begin(_store, new AppScreensSettings());
-            AppLaunchHost.StartGo();
+            AppLaunchHost.Hold();
+            AppLaunchHost.Ready();
             AppLaunchHost.Answer(false, ConsentWho.None);
             AppLaunchHost.PagesSkip();
+            Assert.AreEqual(2, AppLaunchHost.State.Pages.I, "Skip on a Choose page lands on Azu's welcome");
+            AppLaunchHost.PagesEntry(AppLaunchHost.EntryOwn);
             AppLaunchHost.Begin(_store, new AppScreensSettings());
             Assert.AreEqual(RouterRule.Start, AppScreens.Router.View);
-            Assert.IsFalse(AppLaunchHost.StartFirst, "a later launch: the loading screen, no button");
+            Assert.IsFalse(AppLaunchHost.StartFirst, "a later launch: the loading screen, no pages");
             Assert.IsTrue(_store.TryGet(GuideRegistrations.Visits, out string visits) && visits == "2");
             AppLaunchHost.Hold();
-            Assert.AreEqual(RouterRule.Main, AppScreens.Router.View, "the hold hands over by itself");
+            Assert.AreEqual(RouterRule.Start, AppScreens.Router.View, "the hold alone does not hand over");
+            AppLaunchHost.Ready();
+            Assert.AreEqual(RouterRule.Main, AppScreens.Router.View, "hold and ready hand over by themselves");
+            Assert.IsNull(AppLaunchHost.State.Pages, "no pages on a later launch");
         }
 
         [Test]
@@ -75,10 +105,13 @@ namespace TileStories.Editor.Tests
             off.start.on = false;
             AppLaunchHost.Begin(_store, off);
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View, "Start Off: straight home");
-            Assert.IsNotNull(AppLaunchHost.State.Pages, "and the first pages run (Hello)");
+            Assert.IsNotNull(AppLaunchHost.State.Pages, "and the first pages run (the look first)");
+            Assert.AreEqual(3, AppLaunchHost.State.Pages.Run.Count, "the look, the visit, Azu's welcome");
+            Assert.AreEqual("pg_choose:@look", AppLaunchHost.State.Pages.Run[0]);
             AppLaunchHost.PagesNext(false);
             AppLaunchHost.PagesNext(false);
-            Assert.IsTrue(_store.TryGet(GuideRegistrations.PagesVisit, out _), "Let's go ends them: remembered");
+            AppLaunchHost.PagesEntry(AppLaunchHost.EntryOwn);
+            Assert.IsTrue(_store.TryGet(GuideRegistrations.PagesVisit, out _), "Azu's welcome ends them: remembered");
 
             var cleared = VisitorReset.NewVisitor(AppSaveSlices.Build(), _store, null);
             CollectionAssert.Contains(cleared.ToList(), "guidance");
@@ -95,7 +128,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("app/screens.json", family.Path);
             var fresh = new AppScreensSettings();
             Assert.IsTrue(fresh.start.on);
-            Assert.AreEqual(2f, fresh.start.hold);
+            Assert.AreEqual(1.2f, fresh.start.hold);
             Assert.AreEqual("", fresh.start.picture, "no picture: the framework's stock tile picture");
         }
 

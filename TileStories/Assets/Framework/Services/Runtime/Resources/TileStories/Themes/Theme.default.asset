@@ -1990,6 +1990,16 @@ MonoBehaviour:
         role: 
         state: 3
         note: 
+      - name: --ts-positive
+        value: {r: 0.18431373, g: 0.47843137, b: 0.29411766, a: 1}
+        role: 
+        state: 3
+        note: 
+      - name: --ts-on-positive
+        value: {r: 1, g: 1, b: 1, a: 1}
+        role: 
+        state: 3
+        note: 
       lengths:
       - name: --ts-rim-band
         value:
@@ -3060,6 +3070,16 @@ MonoBehaviour:
         role: 
         state: 3
         note: 
+      - name: --ts-positive
+        value: {r: 0.49803922, g: 0.79607844, b: 0.5764706, a: 1}
+        role: 
+        state: 3
+        note: 
+      - name: --ts-on-positive
+        value: {r: 0.05490196, g: 0.101960786, b: 0.07058824, a: 1}
+        role: 
+        state: 3
+        note: 
       lengths:
       - name: --ts-rim-band
         value:
@@ -3867,6 +3887,16 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
+        - name: --ts-positive
+          value: {r: 0.11764706, g: 0.49019608, b: 0.27058825, a: 1}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-on-positive
+          value: {r: 1, g: 1, b: 1, a: 1}
+          role: 
+          state: 0
+          note: 
         lengths: []
         numbers: []
         durations: []
@@ -3994,6 +4024,16 @@ MonoBehaviour:
           note: 
         - name: --ts-system-ok
           value: {r: 0.18039216, g: 0.49019608, b: 0.19607843, a: 1}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-positive
+          value: {r: 0.43529412, g: 0.85882354, b: 0.59607846, a: 1}
+          role: 
+          state: 0
+          note: 
+        - name: --ts-on-positive
+          value: {r: 0.05882353, g: 0.14117648, b: 0.09411765, a: 1}
           role: 
           state: 0
           note: 

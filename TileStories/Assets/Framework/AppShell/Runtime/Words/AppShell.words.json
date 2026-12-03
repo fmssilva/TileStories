@@ -77,8 +77,8 @@
       "key": "settings_length",
       "owner": "s8set",
       "where": "Settings: the Depth row (Quick, Normal, Deep).",
-      "cells": [{"key": "en", "value": "How long do you have?"}, {"key": "pt", "value": "Quanto tempo tem?"}],
-      "lab": [{"key": "en", "value": "How long do you have?"}, {"key": "pt", "value": "Quanto tempo tem?"}]
+      "cells": [{"key": "en", "value": "How long do you have?"}, {"key": "pt", "value": "Quanto tempo tens?"}],
+      "lab": [{"key": "en", "value": "How long do you have?"}, {"key": "pt", "value": "Quanto tempo tens?"}]
     },
     {
       "key": "length_quick",
@@ -119,15 +119,15 @@
       "key": "depth_pick_quick",
       "owner": "ap:onb",
       "where": "Azu's word under the start's Depth when Quick is picked (round P10.7t, call 147 a): what it means. A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Quick it is: the best moment of every place. You can always open more on any card."}, {"key": "pt|expert", "value": "Rápida, então: o melhor momento de cada lugar. Em qualquer cartão pode sempre abrir mais."}, {"key": "en|fun", "value": "Quick and fun: the best bits of every place! Tap any card for more."}, {"key": "pt|fun", "value": "Rápida e divertida: o melhor de cada sítio! Toca num cartão para veres mais."}],
-      "lab": [{"key": "en|expert", "value": "Quick it is: the best moment of every place. You can always open more on any card."}, {"key": "pt|expert", "value": "Rápida, então: o melhor momento de cada lugar. Em qualquer cartão pode sempre abrir mais."}, {"key": "en|fun", "value": "Quick and fun: the best bits of every place! Tap any card for more."}, {"key": "pt|fun", "value": "Rápida e divertida: o melhor de cada sítio! Toca num cartão para veres mais."}]
+      "cells": [{"key": "en|expert", "value": "Quick it is: the best moment of every place. You can always open more on any card."}, {"key": "pt|expert", "value": "Rápida, então: o melhor momento de cada lugar. Em qualquer cartão podes sempre abrir mais."}, {"key": "en|fun", "value": "Quick and fun: the best bits of every place! Tap any card for more."}, {"key": "pt|fun", "value": "Rápida e divertida: o melhor de cada sítio! Toca num cartão para veres mais."}],
+      "lab": [{"key": "en|expert", "value": "Quick it is: the best moment of every place. You can always open more on any card."}, {"key": "pt|expert", "value": "Rápida, então: o melhor momento de cada lugar. Em qualquer cartão podes sempre abrir mais."}, {"key": "en|fun", "value": "Quick and fun: the best bits of every place! Tap any card for more."}, {"key": "pt|fun", "value": "Rápida e divertida: o melhor de cada sítio! Toca num cartão para veres mais."}]
     },
     {
       "key": "depth_pick_classic",
       "owner": "ap:onb",
       "where": "Azu's word under the start's Depth when Normal is picked. A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Normal: the whole story of each place, at an easy pace, with more on every card if you want it."}, {"key": "pt|expert", "value": "Normal: a história de cada lugar, com calma, e mais em cada cartão se quiser."}, {"key": "en|fun", "value": "Normal: the whole story of every place, nice and easy!"}, {"key": "pt|fun", "value": "Normal: a história toda de cada sítio, com calma!"}],
-      "lab": [{"key": "en|expert", "value": "Normal: the whole story of each place, at an easy pace, with more on every card if you want it."}, {"key": "pt|expert", "value": "Normal: a história de cada lugar, com calma, e mais em cada cartão se quiser."}, {"key": "en|fun", "value": "Normal: the whole story of every place, nice and easy!"}, {"key": "pt|fun", "value": "Normal: a história toda de cada sítio, com calma!"}]
+      "cells": [{"key": "en|expert", "value": "Normal: the whole story of each place, at an easy pace, with more on every card if you want it."}, {"key": "pt|expert", "value": "Normal: a história de cada lugar, com calma, e mais em cada cartão se quiseres."}, {"key": "en|fun", "value": "Normal: the whole story of every place, nice and easy!"}, {"key": "pt|fun", "value": "Normal: a história toda de cada sítio, com calma!"}],
+      "lab": [{"key": "en|expert", "value": "Normal: the whole story of each place, at an easy pace, with more on every card if you want it."}, {"key": "pt|expert", "value": "Normal: a história de cada lugar, com calma, e mais em cada cartão se quiseres."}, {"key": "en|fun", "value": "Normal: the whole story of every place, nice and easy!"}, {"key": "pt|fun", "value": "Normal: a história toda de cada sítio, com calma!"}]
     },
     {
       "key": "depth_pick_deep",
@@ -196,8 +196,8 @@
       "key": "rt_strip",
       "owner": "ap:main",
       "where": "The wall strip's name for a screen reader (round P10.2, C2: the Wall mini-map during a route).",
-      "cells": [{"key": "en", "value": "The wall strip: your way along the wall"}, {"key": "pt", "value": "A faixa da parede: o seu caminho ao longo da parede"}],
-      "lab": [{"key": "en", "value": "The wall strip: your way along the wall"}, {"key": "pt", "value": "A faixa da parede: o seu caminho ao longo da parede"}]
+      "cells": [{"key": "en", "value": "The wall strip: your way along the wall"}, {"key": "pt", "value": "A faixa da parede: o teu caminho ao longo da parede"}],
+      "lab": [{"key": "en", "value": "The wall strip: your way along the wall"}, {"key": "pt", "value": "A faixa da parede: o teu caminho ao longo da parede"}]
     },
     {
       "key": "rt_strip_open",
@@ -217,8 +217,8 @@
       "key": "rt_strip_you",
       "owner": "ap:main",
       "where": "The visitor's mark on the wall strip (round P10.2).",
-      "cells": [{"key": "en", "value": "You"}, {"key": "pt", "value": "Você"}],
-      "lab": [{"key": "en", "value": "You"}, {"key": "pt", "value": "Você"}]
+      "cells": [{"key": "en", "value": "You"}, {"key": "pt", "value": "Tu"}],
+      "lab": [{"key": "en", "value": "You"}, {"key": "pt", "value": "Tu"}]
     },
     {
       "key": "rt_strip_left",
@@ -280,8 +280,8 @@
       "key": "city_stops",
       "owner": "ap:main",
       "where": "round 80 % · The map (M13): the route's stops on the map.",
-      "cells": [{"key": "en|expert", "value": "Your route"}, {"key": "pt|expert", "value": "O seu percurso"}, {"key": "en|fun", "value": "Your route"}, {"key": "pt|fun", "value": "O teu percurso"}],
-      "lab": [{"key": "en|expert", "value": "Your route"}, {"key": "pt|expert", "value": "O seu percurso"}, {"key": "en|fun", "value": "Your route"}, {"key": "pt|fun", "value": "O teu percurso"}]
+      "cells": [{"key": "en|expert", "value": "Your route"}, {"key": "pt|expert", "value": "O teu percurso"}, {"key": "en|fun", "value": "Your route"}, {"key": "pt|fun", "value": "O teu percurso"}],
+      "lab": [{"key": "en|expert", "value": "Your route"}, {"key": "pt|expert", "value": "O teu percurso"}, {"key": "en|fun", "value": "Your route"}, {"key": "pt|fun", "value": "O teu percurso"}]
     },
     {
       "key": "city_m",
@@ -434,8 +434,8 @@
       "key": "main_map",
       "owner": "ap:main",
       "where": "The wall mini-map's name for a screen reader.",
-      "cells": [{"key": "en", "value": "The wall map: tap to turn there"}, {"key": "pt", "value": "O mapa da parede: toque para virar para lá"}],
-      "lab": [{"key": "en", "value": "The wall map: tap to turn there"}, {"key": "pt", "value": "O mapa da parede: toque para virar para lá"}]
+      "cells": [{"key": "en", "value": "The wall map: tap to turn there"}, {"key": "pt", "value": "O mapa da parede: toca para virar para lá"}],
+      "lab": [{"key": "en", "value": "The wall map: tap to turn there"}, {"key": "pt", "value": "O mapa da parede: toca para virar para lá"}]
     },
     {
       "key": "main_hint",
@@ -742,8 +742,8 @@
       "key": "you_empty",
       "owner": "ap:you",
       "where": "My list, empty: the guide's line (round P10.7b; Fun's here, Expert's in its cell), said the first time it shows in a visit. A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Tap the heart on any place to keep it here, in your list."}, {"key": "pt|expert", "value": "Toque no coração de um lugar para o guardar aqui, na sua lista."}, {"key": "en|fun", "value": "Tap the heart on any place you like, and I'll keep it here for you!"}, {"key": "pt|fun", "value": "Toca no coração de um lugar de que gostes, e eu guardo-o aqui para ti!"}],
-      "lab": [{"key": "en|expert", "value": "Tap the heart on any place to keep it here, in your list."}, {"key": "pt|expert", "value": "Toque no coração de um lugar para o guardar aqui, na sua lista."}, {"key": "en|fun", "value": "Tap the heart on any place you like, and I'll keep it here for you!"}, {"key": "pt|fun", "value": "Toca no coração de um lugar de que gostes, e eu guardo-o aqui para ti!"}]
+      "cells": [{"key": "en|expert", "value": "Tap the heart on any place to keep it here, in your list."}, {"key": "pt|expert", "value": "Toca no coração de um lugar para o guardar aqui, na tua lista."}, {"key": "en|fun", "value": "Tap the heart on any place you like, and I'll keep it here for you!"}, {"key": "pt|fun", "value": "Toca no coração de um lugar de que gostes, e eu guardo-o aqui para ti!"}],
+      "lab": [{"key": "en|expert", "value": "Tap the heart on any place to keep it here, in your list."}, {"key": "pt|expert", "value": "Toca no coração de um lugar para o guardar aqui, na tua lista."}, {"key": "en|fun", "value": "Tap the heart on any place you like, and I'll keep it here for you!"}, {"key": "pt|fun", "value": "Toca no coração de um lugar de que gostes, e eu guardo-o aqui para ti!"}]
     },
     {
       "key": "you_coll",
@@ -776,9 +776,9 @@
     {
       "key": "main_flat",
       "owner": "ap:main",
-      "where": "The flat wall's small mark (a phone without AR): the wall is its flat copy, moved by a finger.",
-      "cells": [{"key": "en", "value": "Flat wall · drag to look around"}, {"key": "pt", "value": "Parede plana · arraste para percorrer"}],
-      "lab": [{"key": "en", "value": "Flat wall · drag to look around"}, {"key": "pt", "value": "Parede plana · arraste para percorrer"}]
+      "where": "The flat wall's small mark (a phone without AR): the wall is its photo, moved and zoomed by a finger.",
+      "cells": [{"key": "en", "value": "AR is off · drag to look around"}, {"key": "pt", "value": "RA desligada · arrasta para percorrer"}],
+      "lab": [{"key": "en", "value": "AR is off · drag to look around"}, {"key": "pt", "value": "RA desligada · arrasta para percorrer"}]
     },
     {
       "key": "explore_cam",
@@ -793,6 +793,167 @@
       "where": "That row's second line.",
       "cells": [{"key": "en", "value": "Point at the wall and its places light up."}, {"key": "pt", "value": "Aponta para a parede e os lugares acendem-se."}],
       "lab": [{"key": "en", "value": "Point at the wall and its places light up."}, {"key": "pt", "value": "Aponta para a parede e os lugares acendem-se."}]
+    },
+    {
+      "key": "gd_pg_go",
+      "owner": "ap:onb",
+      "where": "The look and the visit pages' button: the next page.",
+      "cells": [{"key": "en", "value": "Let's go"}, {"key": "pt", "value": "Vamos lá"}],
+      "lab": [{"key": "en", "value": "Let's go"}, {"key": "pt", "value": "Vamos lá"}]
+    },
+    {
+      "key": "onb_look_t",
+      "owner": "ap:onb",
+      "where": "The look page's title (round L3g: Choose's first page, the app's look, the page restyling as it is picked).",
+      "cells": [{"key": "en", "value": "Make it yours"}, {"key": "pt", "value": "Escolhe o teu estilo"}],
+      "lab": [{"key": "en", "value": "Make it yours"}, {"key": "pt", "value": "Escolhe o teu estilo"}]
+    },
+    {
+      "key": "onb_look_l",
+      "owner": "ap:onb",
+      "where": "Under the look page's title.",
+      "cells": [{"key": "en", "value": "Every pick shows at once."}, {"key": "pt", "value": "Cada escolha vê-se logo."}],
+      "lab": [{"key": "en", "value": "Every pick shows at once."}, {"key": "pt", "value": "Cada escolha vê-se logo."}]
+    },
+    {
+      "key": "onb_mode",
+      "owner": "ap:onb",
+      "where": "The look page's Light or dark question.",
+      "cells": [{"key": "en", "value": "Light or dark"}, {"key": "pt", "value": "Claro ou escuro"}],
+      "lab": [{"key": "en", "value": "Light or dark"}, {"key": "pt", "value": "Claro ou escuro"}]
+    },
+    {
+      "key": "onb_text",
+      "owner": "ap:onb",
+      "where": "The look page's Text size question.",
+      "cells": [{"key": "en", "value": "Text size"}, {"key": "pt", "value": "Tamanho do texto"}],
+      "lab": [{"key": "en", "value": "Text size"}, {"key": "pt", "value": "Tamanho do texto"}]
+    },
+    {
+      "key": "onb_sample_l",
+      "owner": "ap:onb",
+      "where": "The look page's preview card: its line (the preview's title is the wall's first place).",
+      "cells": [{"key": "en", "value": "Tap a place on the wall to open its story."}, {"key": "pt", "value": "Toca num lugar da parede para abrires a sua história."}],
+      "lab": [{"key": "en", "value": "Tap a place on the wall to open its story."}, {"key": "pt", "value": "Toca num lugar da parede para abrires a sua história."}]
+    },
+    {
+      "key": "onb_lang",
+      "owner": "ap:onb",
+      "where": "The visit page's Language question.",
+      "cells": [{"key": "en", "value": "Language"}, {"key": "pt", "value": "Língua"}],
+      "lab": [{"key": "en", "value": "Language"}, {"key": "pt", "value": "Língua"}]
+    },
+    {
+      "key": "onb_lang_l",
+      "owner": "ap:onb",
+      "where": "Under the Language question.",
+      "cells": [{"key": "en", "value": "{name} speaks it too."}, {"key": "pt", "value": "O {name} também fala nela."}],
+      "lab": [{"key": "en", "value": "{name} speaks it too."}, {"key": "pt", "value": "O {name} também fala nela."}]
+    },
+    {
+      "key": "ar_find",
+      "owner": "ap:main",
+      "where": "The AR states (round L3f): the words that join the scan frame while the app still looks for the wall (after 3 s).",
+      "cells": [{"key": "en", "value": "Looking for the tiles"}, {"key": "pt", "value": "À procura dos azulejos"}],
+      "lab": [{"key": "en", "value": "Looking for the tiles"}, {"key": "pt", "value": "À procura dos azulejos"}]
+    },
+    {
+      "key": "ar_find_line",
+      "owner": "ap:main",
+      "where": "The line under Looking for the tiles.",
+      "cells": [{"key": "en", "value": "Hold the phone up, facing the whole panel"}, {"key": "pt", "value": "Levanta o telemóvel, de frente para o painel todo"}],
+      "lab": [{"key": "en", "value": "Hold the phone up, facing the whole panel"}, {"key": "pt", "value": "Levanta o telemóvel, de frente para o painel todo"}]
+    },
+    {
+      "key": "ar_dark",
+      "owner": "ap:main",
+      "where": "The AR states: the camera sees too little light to follow the tiles.",
+      "cells": [{"key": "en", "value": "More light, please"}, {"key": "pt", "value": "Mais luz, por favor"}],
+      "lab": [{"key": "en", "value": "More light, please"}, {"key": "pt", "value": "Mais luz, por favor"}]
+    },
+    {
+      "key": "ar_dark_line",
+      "owner": "ap:main",
+      "where": "The line under More light, please.",
+      "cells": [{"key": "en", "value": "The camera can't see the tiles in the dark"}, {"key": "pt", "value": "A câmara não vê os azulejos no escuro"}],
+      "lab": [{"key": "en", "value": "The camera can't see the tiles in the dark"}, {"key": "pt", "value": "A câmara não vê os azulejos no escuro"}]
+    },
+    {
+      "key": "ar_fast",
+      "owner": "ap:main",
+      "where": "The AR states: the phone moves too fast for the camera to follow the wall.",
+      "cells": [{"key": "en", "value": "A little slower"}, {"key": "pt", "value": "Um pouco mais devagar"}],
+      "lab": [{"key": "en", "value": "A little slower"}, {"key": "pt", "value": "Um pouco mais devagar"}]
+    },
+    {
+      "key": "ar_fast_line",
+      "owner": "ap:main",
+      "where": "The line under A little slower.",
+      "cells": [{"key": "en", "value": "Move the phone gently and the wall stays with you"}, {"key": "pt", "value": "Move o telemóvel com calma e a parede acompanha-te"}],
+      "lab": [{"key": "en", "value": "Move the phone gently and the wall stays with you"}, {"key": "pt", "value": "Move o telemóvel com calma e a parede acompanha-te"}]
+    },
+    {
+      "key": "ar_far",
+      "owner": "ap:main",
+      "where": "The AR states: the visitor stands too far from the wall for the camera to know it.",
+      "cells": [{"key": "en", "value": "Come a little closer"}, {"key": "pt", "value": "Chega-te um pouco mais perto"}],
+      "lab": [{"key": "en", "value": "Come a little closer"}, {"key": "pt", "value": "Chega-te um pouco mais perto"}]
+    },
+    {
+      "key": "ar_far_line",
+      "owner": "ap:main",
+      "where": "The line under Come a little closer.",
+      "cells": [{"key": "en", "value": "The tiles are too far for the camera"}, {"key": "pt", "value": "Os azulejos estão longe demais para a câmara"}],
+      "lab": [{"key": "en", "value": "The tiles are too far for the camera"}, {"key": "pt", "value": "Os azulejos estão longe demais para a câmara"}]
+    },
+    {
+      "key": "ar_again",
+      "owner": "ap:main",
+      "where": "The AR states: the app finds the wall again after losing it or after a pause (after 4 s of the scan frame).",
+      "cells": [{"key": "en", "value": "Finding the wall again"}, {"key": "pt", "value": "A reencontrar a parede"}],
+      "lab": [{"key": "en", "value": "Finding the wall again"}, {"key": "pt", "value": "A reencontrar a parede"}]
+    },
+    {
+      "key": "ar_again_line",
+      "owner": "ap:main",
+      "where": "The line under Finding the wall again.",
+      "cells": [{"key": "en", "value": "Keep the phone still, facing the tiles"}, {"key": "pt", "value": "Mantém o telemóvel parado, de frente para os azulejos"}],
+      "lab": [{"key": "en", "value": "Keep the phone still, facing the tiles"}, {"key": "pt", "value": "Mantém o telemóvel parado, de frente para os azulejos"}]
+    },
+    {
+      "key": "ar_camoff",
+      "owner": "ap:main",
+      "where": "The AR states: the camera stopped mid-visit (another app took it, or its permission was turned off in the phone's settings); the flat wall shows meanwhile.",
+      "cells": [{"key": "en", "value": "The camera is off"}, {"key": "pt", "value": "A câmara está desligada"}],
+      "lab": [{"key": "en", "value": "The camera is off"}, {"key": "pt", "value": "A câmara está desligada"}]
+    },
+    {
+      "key": "ar_camoff_line",
+      "owner": "ap:main",
+      "where": "The line under The camera is off.",
+      "cells": [{"key": "en", "value": "Meanwhile, here is the wall's photo"}, {"key": "pt", "value": "Entretanto, aqui tens a foto da parede"}],
+      "lab": [{"key": "en", "value": "Meanwhile, here is the wall's photo"}, {"key": "pt", "value": "Entretanto, aqui tens a foto da parede"}]
+    },
+    {
+      "key": "ar_camoff_on",
+      "owner": "ap:main",
+      "where": "The Turn on button of The camera is off.",
+      "cells": [{"key": "en", "value": "Turn on"}, {"key": "pt", "value": "Ligar"}],
+      "lab": [{"key": "en", "value": "Turn on"}, {"key": "pt", "value": "Ligar"}]
+    },
+    {
+      "key": "ar_nocam",
+      "owner": "ap:main",
+      "where": "The AR states: the camera not on yet (Continue without camera, or refused): the wall's photo with a quiet mark.",
+      "cells": [{"key": "en", "value": "The wall in a photo"}, {"key": "pt", "value": "A parede numa foto"}],
+      "lab": [{"key": "en", "value": "The wall in a photo"}, {"key": "pt", "value": "A parede numa foto"}]
+    },
+    {
+      "key": "ar_nocam_on",
+      "owner": "ap:main",
+      "where": "The mark's button: the camera panel again.",
+      "cells": [{"key": "en", "value": "Turn on the camera"}, {"key": "pt", "value": "Ligar a câmara"}],
+      "lab": [{"key": "en", "value": "Turn on the camera"}, {"key": "pt", "value": "Ligar a câmara"}]
     }
   ]
 }

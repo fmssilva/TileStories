@@ -1,3 +1,18 @@
+# Plan tracker: Unity block M2bE -- AppShell · A entrada nova (do Lab L3g/L3h) (branch unity/m2-services; no git)
+
+Stop order 0 -> 1 -> 2 -> 4 -> 3 -> 7 -> 5 -> 6 -> 8.
+
+- [x] 0 before sheet (M2b2/M2b3 cells, views unchanged since); --check WARN only
+- [x] 1 kit K5 3-way port (12 files) + F18-F21 from Lab L3h; LabAppShellFixture re-exported from L3h (1bb4a17); words re-imported
+- [x] 2 --ts-positive / --ts-on-positive (fixture lines, ThemeTableImport, USS regenerated); TsButton kind positive
+- [x] 4 consent two lists, No left / Yes positive right, guardian why line, language chip, child presets Playful + Fun
+- [x] 3 Start without button, Hold + Ready hand-over
+- [~] 7 camera panel buttons (Turn on / Continue without camera; refused: photo / Settings), CamAgain from Explore; panel-over-wall look, no-camera mark, finding/found: not done
+- [ ] 5 look/visit pages' Mode/Text/Lang sections + live preview (quick icons interim)
+- [~] 6 Azu's welcome: two ways (Choice list), no Skip, Entry remembered; voice/captions not done
+- [ ] 8 motion
+- [x] feature tests: EditMode 102/0, PlayMode 14/0; CORE running
+
 # Plan tracker: Lab round L3h -- A entrada repensada (fecho) (no git)
 
 - [x] 1 Reprints opened and fixed (look landscape preview, panel tablet-l foot, pointers under the panel, consent phone-l)

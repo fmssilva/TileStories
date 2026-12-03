@@ -102,27 +102,32 @@ namespace TileStories.Services
     {
         public const string PhonePortrait = "phone-p", PhoneLandscape = "phone-l", TabletPortrait = "tablet-p", TabletLandscape = "tablet-l";
         public const string Column = "--ts-fmt-column", SideSheet = "--ts-fmt-side-sheet", BarMax = "--ts-fmt-bar-max", Col = "--ts-fmt-col", Search = "--ts-fmt-search";
+        // round L3e: the system notices' width in a landscape and the On tap panel's on a tablet (first in a format's lengths when it has them)
+        public const string Toast = "--ts-fmt-toast", OnTapPanel = "--ts-ontap-panel";
         // the format's type scale (round L2f: the entry pages' titles and lines larger on a tablet)
         public const string Type = "--ts-fmt-type";
+        // round L3e: the type scale of the whole app per format: every title size times Title, every other size times Body (after the
+        // visitor's text step); the entry pages' own extra, Type, comes on top of the body's factor (1.2 x 1.17 = 1.4 on a tablet)
+        public const string Title = "--ts-fmt-title", Body = "--ts-fmt-body";
 
         public static List<ScreenFormat> Defaults() => new List<ScreenFormat>
         {
-            Make(PhonePortrait, "Phone, portrait", false, false, "100%", "100%", "100%", "100%", "100%", "1"),
-            Make(PhoneLandscape, "Phone, landscape", true, false, "560px", "360px", "100%", "50%", "360px", "1"),
-            Make(TabletPortrait, "Tablet, portrait", false, true, "640px", "100%", "560px", "50%", "480px", "1.4"),
-            Make(TabletLandscape, "Tablet, landscape", true, true, "880px", "440px", "560px", "33.333%", "480px", "1.4"),
+            Make(PhonePortrait, "Phone, portrait", false, false, "100%", "100%", "100%", "100%", "100%", "1", "1", "1"),
+            Make(PhoneLandscape, "Phone, landscape", true, false, "560px", "360px", "100%", "50%", "360px", "1", "1", "1", toast: "520px"),
+            Make(TabletPortrait, "Tablet, portrait", false, true, "640px", "100%", "560px", "50%", "480px", "1.17", "1.25", "1.2", ontapPanel: "348px"),
+            Make(TabletLandscape, "Tablet, landscape", true, true, "880px", "440px", "560px", "33.333%", "480px", "1.17", "1.25", "1.2", toast: "540px", ontapPanel: "348px"),
         };
 
-        private static ScreenFormat Make(string id, string name, bool land, bool wide, string column, string side, string bar, string col, string search, string type) =>
+        private static ScreenFormat Make(string id, string name, bool land, bool wide, string column, string side, string bar, string col, string search, string type, string title, string body, string toast = "", string ontapPanel = "") =>
             new ScreenFormat
             {
                 format = id, name = name, land = land, wide = wide,
-                lengths = new List<FormatToken>
+                lengths = new[] { new FormatToken(Toast, toast), new FormatToken(OnTapPanel, ontapPanel) }.Where(x => x.value != "").Concat(new[]
                 {
                     new FormatToken(Column, column), new FormatToken(SideSheet, side), new FormatToken(BarMax, bar), new FormatToken(Col, col),
                     new FormatToken(Search, search),
-                },
-                numbers = new List<FormatToken> { new FormatToken(Type, type) },
+                }).ToList(),
+                numbers = new List<FormatToken> { new FormatToken(Type, type), new FormatToken(Title, title), new FormatToken(Body, body) },
             };
     }
 
@@ -181,9 +186,13 @@ namespace TileStories.Services
             };
         }
 
-        // The format's type scale (--ts-fmt-type; 1 when it has none)
-        public static float TypeScale(ScreenFormat f) =>
-            float.TryParse(Token(f, ScreenFormats.Type), NumberStyles.Float, CultureInfo.InvariantCulture, out float k) && k > 0 ? k : 1f;
+        // The format's type scales (--ts-fmt-type the entry's extra, --ts-fmt-title every title size, --ts-fmt-body every other size; 1 when it has none)
+        public static float TypeScale(ScreenFormat f) => Scale(f, ScreenFormats.Type);
+        public static float TitleScale(ScreenFormat f) => Scale(f, ScreenFormats.Title);
+        public static float BodyScale(ScreenFormat f) => Scale(f, ScreenFormats.Body);
+
+        private static float Scale(ScreenFormat f, string token) =>
+            float.TryParse(Token(f, token), NumberStyles.Float, CultureInfo.InvariantCulture, out float k) && k > 0 ? k : 1f;
 
         // A text size on a format (USS has no calc(): the generated sheet writes each format's size): the Lab's calc(size * type) for
         // the entry pages' titles, calc(size * (1 + type) / 2) for their lines (half the step)

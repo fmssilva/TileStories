@@ -88,7 +88,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Category("Core")]
-        public IEnumerator TheRealLaunch_ShowsStart_ItsButtonTappedGoesToTheWall_AndALaterLaunchHasNoButton()
+        public IEnumerator TheRealLaunch_ShowsStartWithNoButton_ItHandsOverAfterHoldAndReady_ThenTheNewOrderByRealTaps()
         {
             yield return null;
             AppLaunchHost.Begin(DeviceStateStore.Current, new AppScreensSettings());
@@ -99,38 +99,45 @@ namespace TileStories.Tests
             Assert.IsTrue(host.Covering);
             Assert.AreEqual(AppWords.Get("start_title"), start.Title.Words);
             Assert.IsFalse(string.IsNullOrEmpty(start.Title.Words), "precondition: the word table holds Start's title");
-            Assert.IsNotNull(start.GoButton, "a first run: the Start button");
-            Assert.GreaterOrEqual(start.GoButton.worldBound.height, CardTestInput.TokenPx("--ts-touch-target") - 0.5f, "a target of at least the touch target");
-            Assert.IsTrue(start.worldBound.Contains(start.GoButton.worldBound.center), "the button is on the screen");
-            Assert.Less(start.Title.worldBound.yMax, start.GoButton.worldBound.yMin + 0.5f, "the name above the button");
+            Assert.AreEqual(0, start.Query<Button>().ToList().Count, "round L3g: Start has no button");
 
-            yield return CardTestInput.Tap(start.panel, start.GoButton.worldBound.center);
+            AppLaunchHost.Hold();
             for (int i = 0; i < 3; i++) yield return null;
-            Assert.AreEqual(RouterRule.Main, AppScreens.Router.View, "Start's tap hands over to the wall");
+            Assert.AreEqual(RouterRule.Start, AppScreens.Router.View, "the hold alone: Start stays until the launch is ready");
+            AppLaunchHost.Ready();
+            for (int i = 0; i < 3; i++) yield return null;
+            Assert.AreEqual(RouterRule.Main, AppScreens.Router.View, "hold and ready: Start hands over to the wall by itself");
             Assert.IsFalse(host.Covering);
-            // - the consent's page covers the wall in the same frame (the metrics on, never answered); a No, then Hello's Let's go
+            // - the consent's page covers the wall in the same frame (the metrics on, never answered); a No, then the look, the visit
             var consent = host.EntryPage as ConsentView;
             Assert.IsNotNull(consent, "the consent's page over the wall");
+            Assert.IsNotNull(consent.Lists.Q(className: ConsentView.YesListClass), "its two lists");
             yield return CardTestInput.Tap(consent.panel, consent.NoButton.worldBound.center);
             for (int i = 0; i < 3; i++) yield return null;
-            var hello = host.EntryPage as HelloView;
-            Assert.IsNotNull(hello, "a real tap on No: Hello next");
             Assert.AreEqual(ConsentAnswer.No, AppMetrics.Session.Consent);
-            yield return CardTestInput.Tap(hello.panel, hello.GoButton.worldBound.center);
+            foreach (string page in new[] { "@look", "@visit" })
+            {
+                var choose = host.EntryPage as ChooseView;
+                Assert.IsNotNull(choose, "a real tap: Choose's " + page + " page next");
+                Assert.AreEqual(page, AppFlowRule.PageNow(AppLaunchHost.State, new AppFlowConfig()).Question);
+                yield return CardTestInput.Tap(choose.panel, choose.GoButton.worldBound.center);
+                for (int i = 0; i < 3; i++) yield return null;
+            }
+            var hello = host.EntryPage as HelloView;
+            Assert.IsNotNull(hello, "then Azu's welcome");
+            Assert.AreEqual(2, hello.Ways.childCount, "its two ways in");
+            yield return CardTestInput.Tap(hello.panel, hello.OwnButton.worldBound.center);
             for (int i = 0; i < 3; i++) yield return null;
-            var choose = host.EntryPage as ChooseView;
-            Assert.IsNotNull(choose, "a real tap on Let's go: Choose (the look; the Editor's camera is allowed)");
-            yield return CardTestInput.Tap(choose.panel, choose.GoButton.worldBound.center);
-            for (int i = 0; i < 3; i++) yield return null;
-            Assert.IsNull(host.EntryPage, "Choose's Let's go: the pages end on the wall");
+            Assert.IsNull(host.EntryPage, "On my own: the pages end on the wall (the Editor's camera is allowed)");
+            Assert.AreEqual("own", AppLaunchHost.State.Visitor.Pages.Entry);
 
             AppLaunchHost.Begin(DeviceStateStore.Current, new AppScreensSettings());
             for (int i = 0; i < 3; i++) yield return null;
             start = host.View as StartView;
             Assert.IsNotNull(start);
-            Assert.IsNull(start.GoButton, "a later launch: the loading screen has no button");
             Assert.IsNotNull(start.LoadingLine, "Loading lines On: its line");
             AppLaunchHost.Hold();
+            AppLaunchHost.Ready();
             yield return null;
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View);
         }
@@ -149,14 +156,16 @@ namespace TileStories.Tests
             var start = host.View as StartView;
             Assert.IsNotNull(start, "precondition: Start shows");
 
-            AppLaunchHost.StartGo();
+            AppLaunchHost.Hold();
+            AppLaunchHost.Ready();
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View);
             Assert.IsNull(host.View);
             Assert.IsFalse(host.Covering, "the ground itself is off: the wall takes taps again");
             Assert.IsNotNull(start.panel, "Start is still drawn: it fades away");
             Assert.IsNotNull(host.Root.Q(className: AppScreensHost.GroundLeavingClass), "a ground stands in under it while it leaves");
-            AppLaunchHost.StartGo();
-            Assert.AreEqual(RouterRule.Main, AppScreens.Router.View, "a second tap while it leaves changes nothing");
+            AppLaunchHost.Hold();
+            AppLaunchHost.Ready();
+            Assert.AreEqual(RouterRule.Main, AppScreens.Router.View, "a second hand-over while it leaves changes nothing");
 
             bool wordsFirst = false;
             float until = Time.realtimeSinceStartup + WaitSeconds;
@@ -169,9 +178,10 @@ namespace TileStories.Tests
             Assert.IsTrue(wordsFirst, "the words had left while the picture still stood");
             yield return null;
             Assert.IsNull(host.Root.Q(className: AppScreensHost.GroundLeavingClass), "and the stand-in ground went with it");
-            // - the first pages end (a No, then Skip; the Editor's camera is allowed): the next launches are later ones
+            // - the first pages end (a No, Skip to Azu's welcome, On my own; the Editor's camera is allowed): the next launches are later ones
             AppLaunchHost.Answer(false, ConsentWho.None);
             AppLaunchHost.PagesSkip();
+            AppLaunchHost.PagesEntry(AppLaunchHost.EntryOwn);
 
             var (level, cut) = (ThemeController.Motion, ThemeController.ReduceCut);
             try
@@ -184,6 +194,7 @@ namespace TileStories.Tests
                     start = host.View as StartView;
                     Assert.IsNotNull(start, "precondition: Start shows (" + still + ")");
                     AppLaunchHost.Hold();
+                    AppLaunchHost.Ready();
                     Assert.AreEqual(RouterRule.Main, AppScreens.Router.View);
                     Assert.IsNull(start.panel, still + ": Start goes at once");
                     Assert.IsNull(host.Root.Q(className: AppScreensHost.GroundLeavingClass), still + ": no ground lingers");
@@ -202,19 +213,20 @@ namespace TileStories.Tests
             Assert.IsNotNull((host.View as StartView)?.LoadingLine, "precondition: Start with its loading line");
             Assert.AreEqual("azulejo_blue", Picture(host).name, "precondition: no picture named: the framework's tile picture");
 
-            // - a visitor who never passed Start: Start again with its button, drawn from the new settings
+            // - a visitor who never passed the first pages: Start again, drawn from the new settings
             AppLaunchHost.UseSettings(new AppScreensSettings { start = new StartScreenSettings { lines = false, picture = "images/lisbon_1755" } });
             yield return null;
             var start = host.View as StartView;
             Assert.IsNotNull(start, "Start shows again");
             Assert.IsNull(start.LoadingLine, "Loading lines Off: no line");
-            Assert.IsNotNull(start.GoButton, "still a first run: its button");
             Assert.AreEqual("lisbon_1755", Picture(host).name, "the wall's own picture");
-            AppLaunchHost.StartGo();
+            AppLaunchHost.Hold();
+            AppLaunchHost.Ready();
             yield return null;
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View);
             AppLaunchHost.Answer(false, ConsentWho.None);
             AppLaunchHost.PagesSkip();
+            AppLaunchHost.PagesEntry(AppLaunchHost.EntryOwn);
 
             // - once passed: the loading screen, which holds, then hands over by itself
             float began = Time.realtimeSinceStartup;
@@ -222,7 +234,6 @@ namespace TileStories.Tests
             yield return null;
             start = host.View as StartView;
             Assert.IsNotNull(start, "Start shows again from the wall");
-            Assert.IsNull(start.GoButton, "a later launch: no button");
             Assert.IsNotNull(start.LoadingLine);
             while (AppScreens.Router.View != RouterRule.Main && Time.realtimeSinceStartup < began + WaitSeconds) yield return null;
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View, "the hold handed over by itself");
@@ -263,7 +274,7 @@ namespace TileStories.Tests
                 Assert.LessOrEqual(word, room + 0.5f, "the name fits its column: it never breaks inside the word");
                 Assert.Less(start.Title.worldBound.height, oneLine * 1.6f, "one line (its XL size, never two lines' height)");
                 Assert.Greater(start.Title.resolvedStyle.fontSize, normal - 0.5f, "XL never makes the name smaller than the normal step");
-                Assert.IsTrue(start.worldBound.Contains(start.GoButton.worldBound.center), "Start's button is still on the screen");
+                Assert.IsTrue(start.worldBound.Contains(start.Title.worldBound.center), "Start's name is still on the screen");
             }
             finally { service.Set(ProfileService.Text, "", ProfileService.StudySource); }
             for (int i = 0; i < 8; i++) yield return null;
@@ -292,7 +303,8 @@ namespace TileStories.Tests
             try
             {
                 ThemeController.SetMotion(MotionLevel.Reduced, false);
-                AppLaunchHost.StartGo();
+                AppLaunchHost.Hold();
+                AppLaunchHost.Ready();
                 AppLaunchHost.Begin(DeviceStateStore.Current, new AppScreensSettings());
                 began = Time.realtimeSinceStartup;
                 while (Time.realtimeSinceStartup < began + 0.6f) yield return null;

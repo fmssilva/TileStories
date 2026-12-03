@@ -35,8 +35,8 @@
       "key": "rt_link_up",
       "owner": "exp:route",
       "where": "A route's link to its next stop, higher up the wall ({0}: the next place). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Let your eyes climb the hill with me, to our next place: {0}."}, {"key": "pt|expert", "value": "Suba o olhar comigo pela colina, até ao nosso próximo lugar: {0}."}, {"key": "en|fun", "value": "Look up the hill with me! Can you spot it? {0}."}, {"key": "pt|fun", "value": "Olha comigo lá para cima, para a colina! Consegues ver? {0}."}],
-      "lab": [{"key": "en|expert", "value": "Let your eyes climb the hill with me, to our next place: {0}."}, {"key": "pt|expert", "value": "Suba o olhar comigo pela colina, até ao nosso próximo lugar: {0}."}, {"key": "en|fun", "value": "Look up the hill with me! Can you spot it? {0}."}, {"key": "pt|fun", "value": "Olha comigo lá para cima, para a colina! Consegues ver? {0}."}]
+      "cells": [{"key": "en|expert", "value": "Let your eyes climb the hill with me, to our next place: {0}."}, {"key": "pt|expert", "value": "Sobe o olhar comigo pela colina, até ao nosso próximo lugar: {0}."}, {"key": "en|fun", "value": "Look up the hill with me! Can you spot it? {0}."}, {"key": "pt|fun", "value": "Olha comigo lá para cima, para a colina! Consegues ver? {0}."}],
+      "lab": [{"key": "en|expert", "value": "Let your eyes climb the hill with me, to our next place: {0}."}, {"key": "pt|expert", "value": "Sobe o olhar comigo pela colina, até ao nosso próximo lugar: {0}."}, {"key": "en|fun", "value": "Look up the hill with me! Can you spot it? {0}."}, {"key": "pt|fun", "value": "Olha comigo lá para cima, para a colina! Consegues ver? {0}."}]
     },
     {
       "key": "rt_link_down",
@@ -49,8 +49,8 @@
       "key": "rt_end",
       "owner": "exp:route",
       "where": "A route's end, said instead of its last stop's last line, before What next? ({0}: its places). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "That was the wall from end to end, {0} places. What would you like to do next?"}, {"key": "pt|expert", "value": "Esta foi a parede de uma ponta à outra, {0} lugares. O que gostaria de fazer a seguir?"}, {"key": "en|fun", "value": "And that's the whole wall, from one end to the other: {0} places! What shall we do next?"}, {"key": "pt|fun", "value": "E é a parede toda, de uma ponta à outra: {0} lugares! O que fazemos a seguir?"}],
-      "lab": [{"key": "en|expert", "value": "That was the wall from end to end, {0} places. What would you like to do next?"}, {"key": "pt|expert", "value": "Esta foi a parede de uma ponta à outra, {0} lugares. O que gostaria de fazer a seguir?"}, {"key": "en|fun", "value": "And that's the whole wall, from one end to the other: {0} places! What shall we do next?"}, {"key": "pt|fun", "value": "E é a parede toda, de uma ponta à outra: {0} lugares! O que fazemos a seguir?"}]
+      "cells": [{"key": "en|expert", "value": "That was the wall from end to end, {0} places. What would you like to do next?"}, {"key": "pt|expert", "value": "Esta foi a parede de uma ponta à outra, {0} lugares. O que gostarias de fazer a seguir?"}, {"key": "en|fun", "value": "And that's the whole wall, from one end to the other: {0} places! What shall we do next?"}, {"key": "pt|fun", "value": "E é a parede toda, de uma ponta à outra: {0} lugares! O que fazemos a seguir?"}],
+      "lab": [{"key": "en|expert", "value": "That was the wall from end to end, {0} places. What would you like to do next?"}, {"key": "pt|expert", "value": "Esta foi a parede de uma ponta à outra, {0} lugares. O que gostarias de fazer a seguir?"}, {"key": "en|fun", "value": "And that's the whole wall, from one end to the other: {0} places! What shall we do next?"}, {"key": "pt|fun", "value": "E é a parede toda, de uma ponta à outra: {0} lugares! O que fazemos a seguir?"}]
     },
     {
       "key": "rt_next",
@@ -98,15 +98,15 @@
       "key": "rt_start_here",
       "owner": "exp:route",
       "where": "A route's start when the visitor stands in its middle with places on both sides (round P10.1): said at the first stop instead of its teaser ({0}: its places, {1}: its minutes, {2}: the place here, {3}: the next place, just behind, {4}: the way after it, rt_dir_right or rt_dir_left). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "A tour of the whole wall: {0} places, about {1} minutes. You are standing right by {2}, so we begin here. {3} is just behind you; after it, we walk {4} along the wall."}, {"key": "pt|expert", "value": "Uma volta à parede inteira: {0} lugares, cerca de {1} minutos. {2} está mesmo aqui ao seu lado, por isso começamos por aqui. {3} fica logo atrás de si; depois seguimos {4} ao longo da parede."}, {"key": "en|fun", "value": "Let's walk the whole wall together! {0} places, about {1} minutes. You're right by {2}, so let's begin here. {3} is just behind you, and then we'll walk {4} along the wall."}, {"key": "pt|fun", "value": "Vamos percorrer a parede toda juntos! {0} lugares, cerca de {1} minutos. {2} está mesmo aqui ao teu lado, por isso começamos por aqui. {3} fica logo atrás de ti, e depois seguimos {4} ao longo da parede."}],
-      "lab": [{"key": "en|expert", "value": "A tour of the whole wall: {0} places, about {1} minutes. You are standing right by {2}, so we begin here. {3} is just behind you; after it, we walk {4} along the wall."}, {"key": "pt|expert", "value": "Uma volta à parede inteira: {0} lugares, cerca de {1} minutos. {2} está mesmo aqui ao seu lado, por isso começamos por aqui. {3} fica logo atrás de si; depois seguimos {4} ao longo da parede."}, {"key": "en|fun", "value": "Let's walk the whole wall together! {0} places, about {1} minutes. You're right by {2}, so let's begin here. {3} is just behind you, and then we'll walk {4} along the wall."}, {"key": "pt|fun", "value": "Vamos percorrer a parede toda juntos! {0} lugares, cerca de {1} minutos. {2} está mesmo aqui ao teu lado, por isso começamos por aqui. {3} fica logo atrás de ti, e depois seguimos {4} ao longo da parede."}]
+      "cells": [{"key": "en|expert", "value": "A tour of the whole wall: {0} places, about {1} minutes. You are standing right by {2}, so we begin here. {3} is just behind you; after it, we walk {4} along the wall."}, {"key": "pt|expert", "value": "Uma volta à parede inteira: {0} lugares, cerca de {1} minutos. {2} está mesmo aqui ao teu lado, por isso começamos por aqui. {3} fica logo atrás de ti; depois seguimos {4} ao longo da parede."}, {"key": "en|fun", "value": "Let's walk the whole wall together! {0} places, about {1} minutes. You're right by {2}, so let's begin here. {3} is just behind you, and then we'll walk {4} along the wall."}, {"key": "pt|fun", "value": "Vamos percorrer a parede toda juntos! {0} lugares, cerca de {1} minutos. {2} está mesmo aqui ao teu lado, por isso começamos por aqui. {3} fica logo atrás de ti, e depois seguimos {4} ao longo da parede."}],
+      "lab": [{"key": "en|expert", "value": "A tour of the whole wall: {0} places, about {1} minutes. You are standing right by {2}, so we begin here. {3} is just behind you; after it, we walk {4} along the wall."}, {"key": "pt|expert", "value": "Uma volta à parede inteira: {0} lugares, cerca de {1} minutos. {2} está mesmo aqui ao teu lado, por isso começamos por aqui. {3} fica logo atrás de ti; depois seguimos {4} ao longo da parede."}, {"key": "en|fun", "value": "Let's walk the whole wall together! {0} places, about {1} minutes. You're right by {2}, so let's begin here. {3} is just behind you, and then we'll walk {4} along the wall."}, {"key": "pt|fun", "value": "Vamos percorrer a parede toda juntos! {0} lugares, cerca de {1} minutos. {2} está mesmo aqui ao teu lado, por isso começamos por aqui. {3} fica logo atrás de ti, e depois seguimos {4} ao longo da parede."}]
     },
     {
       "key": "rt_start_on",
       "owner": "exp:route",
       "where": "A route's start from a place with every other place on one side (round P10.1; {0}: its places, {1}: its minutes, {2}: the place here, {3}: the way, rt_dir_right or rt_dir_left). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "A tour of the whole wall: {0} places, about {1} minutes. You are standing right by {2}, so we begin here and then walk {3} along the wall."}, {"key": "pt|expert", "value": "Uma volta à parede inteira: {0} lugares, cerca de {1} minutos. {2} está mesmo aqui ao seu lado: começamos por aqui e depois seguimos {3} ao longo da parede."}, {"key": "en|fun", "value": "Let's walk the whole wall together! {0} places, about {1} minutes. You're right by {2}, so let's begin here, and then we'll walk {3} along the wall."}, {"key": "pt|fun", "value": "Vamos percorrer a parede toda juntos! {0} lugares, cerca de {1} minutos. {2} está mesmo aqui ao teu lado, por isso começamos por aqui, e depois seguimos {3} ao longo da parede."}],
-      "lab": [{"key": "en|expert", "value": "A tour of the whole wall: {0} places, about {1} minutes. You are standing right by {2}, so we begin here and then walk {3} along the wall."}, {"key": "pt|expert", "value": "Uma volta à parede inteira: {0} lugares, cerca de {1} minutos. {2} está mesmo aqui ao seu lado: começamos por aqui e depois seguimos {3} ao longo da parede."}, {"key": "en|fun", "value": "Let's walk the whole wall together! {0} places, about {1} minutes. You're right by {2}, so let's begin here, and then we'll walk {3} along the wall."}, {"key": "pt|fun", "value": "Vamos percorrer a parede toda juntos! {0} lugares, cerca de {1} minutos. {2} está mesmo aqui ao teu lado, por isso começamos por aqui, e depois seguimos {3} ao longo da parede."}]
+      "cells": [{"key": "en|expert", "value": "A tour of the whole wall: {0} places, about {1} minutes. You are standing right by {2}, so we begin here and then walk {3} along the wall."}, {"key": "pt|expert", "value": "Uma volta à parede inteira: {0} lugares, cerca de {1} minutos. {2} está mesmo aqui ao teu lado: começamos por aqui e depois seguimos {3} ao longo da parede."}, {"key": "en|fun", "value": "Let's walk the whole wall together! {0} places, about {1} minutes. You're right by {2}, so let's begin here, and then we'll walk {3} along the wall."}, {"key": "pt|fun", "value": "Vamos percorrer a parede toda juntos! {0} lugares, cerca de {1} minutos. {2} está mesmo aqui ao teu lado, por isso começamos por aqui, e depois seguimos {3} ao longo da parede."}],
+      "lab": [{"key": "en|expert", "value": "A tour of the whole wall: {0} places, about {1} minutes. You are standing right by {2}, so we begin here and then walk {3} along the wall."}, {"key": "pt|expert", "value": "Uma volta à parede inteira: {0} lugares, cerca de {1} minutos. {2} está mesmo aqui ao teu lado: começamos por aqui e depois seguimos {3} ao longo da parede."}, {"key": "en|fun", "value": "Let's walk the whole wall together! {0} places, about {1} minutes. You're right by {2}, so let's begin here, and then we'll walk {3} along the wall."}, {"key": "pt|fun", "value": "Vamos percorrer a parede toda juntos! {0} lugares, cerca de {1} minutos. {2} está mesmo aqui ao teu lado, por isso começamos por aqui, e depois seguimos {3} ao longo da parede."}]
     },
     {
       "key": "rt_from_start",
@@ -182,8 +182,8 @@
       "key": "rt_choose",
       "owner": "exp:route",
       "where": "A route's last line at a stop when 6.0's At each stop is Choices (round P10.2, T6; {0}: the next place): the balloon then shows the choices. A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Next along the wall: {0}. Shall we go on, or would you prefer another way?"}, {"key": "pt|expert", "value": "A seguir, na parede: {0}. Seguimos, ou prefere outro caminho?"}, {"key": "en|fun", "value": "What a place! Next along the wall is {0}. Shall we go on, or pick another way?"}, {"key": "pt|fun", "value": "Que lugar! A seguir, na parede, vem {0}. Seguimos, ou escolhes outro caminho?"}],
-      "lab": [{"key": "en|expert", "value": "Next along the wall: {0}. Shall we go on, or would you prefer another way?"}, {"key": "pt|expert", "value": "A seguir, na parede: {0}. Seguimos, ou prefere outro caminho?"}, {"key": "en|fun", "value": "What a place! Next along the wall is {0}. Shall we go on, or pick another way?"}, {"key": "pt|fun", "value": "Que lugar! A seguir, na parede, vem {0}. Seguimos, ou escolhes outro caminho?"}]
+      "cells": [{"key": "en|expert", "value": "Next along the wall: {0}. Shall we go on, or would you prefer another way?"}, {"key": "pt|expert", "value": "A seguir, na parede: {0}. Seguimos, ou preferes outro caminho?"}, {"key": "en|fun", "value": "What a place! Next along the wall is {0}. Shall we go on, or pick another way?"}, {"key": "pt|fun", "value": "Que lugar! A seguir, na parede, vem {0}. Seguimos, ou escolhes outro caminho?"}],
+      "lab": [{"key": "en|expert", "value": "Next along the wall: {0}. Shall we go on, or would you prefer another way?"}, {"key": "pt|expert", "value": "A seguir, na parede: {0}. Seguimos, ou preferes outro caminho?"}, {"key": "en|fun", "value": "What a place! Next along the wall is {0}. Shall we go on, or pick another way?"}, {"key": "pt|fun", "value": "Que lugar! A seguir, na parede, vem {0}. Seguimos, ou escolhes outro caminho?"}]
     },
     {
       "key": "rt_ask",
@@ -196,22 +196,22 @@
       "key": "rt_skip_q",
       "owner": "exp:route",
       "where": "The question when the visitor skips a stop (round P10.2: the Mini's Next at a stop's start, or Skip in the choices; {0}: the place). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Skip {0}? Have you seen it already, or would you rather come back to it later?"}, {"key": "pt|expert", "value": "Saltamos {0}? Já viu, ou prefere voltar mais tarde?"}, {"key": "en|fun", "value": "Skip {0}? Have you seen it already, or shall we save it for later?"}, {"key": "pt|fun", "value": "Saltamos {0}? Já viste, ou guardamos para mais tarde?"}],
-      "lab": [{"key": "en|expert", "value": "Skip {0}? Have you seen it already, or would you rather come back to it later?"}, {"key": "pt|expert", "value": "Saltamos {0}? Já viu, ou prefere voltar mais tarde?"}, {"key": "en|fun", "value": "Skip {0}? Have you seen it already, or shall we save it for later?"}, {"key": "pt|fun", "value": "Saltamos {0}? Já viste, ou guardamos para mais tarde?"}]
+      "cells": [{"key": "en|expert", "value": "Skip {0}? Have you seen it already, or would you rather come back to it later?"}, {"key": "pt|expert", "value": "Saltamos {0}? Já viste, ou preferes voltar mais tarde?"}, {"key": "en|fun", "value": "Skip {0}? Have you seen it already, or shall we save it for later?"}, {"key": "pt|fun", "value": "Saltamos {0}? Já viste, ou guardamos para mais tarde?"}],
+      "lab": [{"key": "en|expert", "value": "Skip {0}? Have you seen it already, or would you rather come back to it later?"}, {"key": "pt|expert", "value": "Saltamos {0}? Já viste, ou preferes voltar mais tarde?"}, {"key": "en|fun", "value": "Skip {0}? Have you seen it already, or shall we save it for later?"}, {"key": "pt|fun", "value": "Saltamos {0}? Já viste, ou guardamos para mais tarde?"}]
     },
     {
       "key": "rt_later_near",
       "owner": "exp:route",
       "where": "The offer when the route passes a stop skipped with Later (round P10.2; {0}: the place). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "We are passing {0}, which you skipped. Would you like to hear it now?"}, {"key": "pt|expert", "value": "Estamos a passar por {0}, que saltou. Quer ouvir agora?"}, {"key": "en|fun", "value": "On our way: {0}, the one you skipped. Want to hear it now?"}, {"key": "pt|fun", "value": "Pelo caminho: {0}, aquele que saltaste. Queres ouvir agora?"}],
-      "lab": [{"key": "en|expert", "value": "We are passing {0}, which you skipped. Would you like to hear it now?"}, {"key": "pt|expert", "value": "Estamos a passar por {0}, que saltou. Quer ouvir agora?"}, {"key": "en|fun", "value": "On our way: {0}, the one you skipped. Want to hear it now?"}, {"key": "pt|fun", "value": "Pelo caminho: {0}, aquele que saltaste. Queres ouvir agora?"}]
+      "cells": [{"key": "en|expert", "value": "We are passing {0}, which you skipped. Would you like to hear it now?"}, {"key": "pt|expert", "value": "Estamos a passar por {0}, que saltaste. Queres ouvir agora?"}, {"key": "en|fun", "value": "On our way: {0}, the one you skipped. Want to hear it now?"}, {"key": "pt|fun", "value": "Pelo caminho: {0}, aquele que saltaste. Queres ouvir agora?"}],
+      "lab": [{"key": "en|expert", "value": "We are passing {0}, which you skipped. Would you like to hear it now?"}, {"key": "pt|expert", "value": "Estamos a passar por {0}, que saltaste. Queres ouvir agora?"}, {"key": "en|fun", "value": "On our way: {0}, the one you skipped. Want to hear it now?"}, {"key": "pt|fun", "value": "Pelo caminho: {0}, aquele que saltaste. Queres ouvir agora?"}]
     },
     {
       "key": "rt_later_end",
       "owner": "exp:route",
       "where": "The last stop's last line when a stop skipped with Later is still left (round P10.2; {0}: the place). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Before we finish: {0}, which you skipped. Would you like to hear it now?"}, {"key": "pt|expert", "value": "Antes de terminarmos: {0}, que saltou. Quer ouvir agora?"}, {"key": "en|fun", "value": "Before we finish: you skipped {0}. Shall we hear it now?"}, {"key": "pt|fun", "value": "Antes de acabarmos: saltaste {0}. Ouvimos agora?"}],
-      "lab": [{"key": "en|expert", "value": "Before we finish: {0}, which you skipped. Would you like to hear it now?"}, {"key": "pt|expert", "value": "Antes de terminarmos: {0}, que saltou. Quer ouvir agora?"}, {"key": "en|fun", "value": "Before we finish: you skipped {0}. Shall we hear it now?"}, {"key": "pt|fun", "value": "Antes de acabarmos: saltaste {0}. Ouvimos agora?"}]
+      "cells": [{"key": "en|expert", "value": "Before we finish: {0}, which you skipped. Would you like to hear it now?"}, {"key": "pt|expert", "value": "Antes de terminarmos: {0}, que saltaste. Queres ouvir agora?"}, {"key": "en|fun", "value": "Before we finish: you skipped {0}. Shall we hear it now?"}, {"key": "pt|fun", "value": "Antes de acabarmos: saltaste {0}. Ouvimos agora?"}],
+      "lab": [{"key": "en|expert", "value": "Before we finish: {0}, which you skipped. Would you like to hear it now?"}, {"key": "pt|expert", "value": "Antes de terminarmos: {0}, que saltaste. Queres ouvir agora?"}, {"key": "en|fun", "value": "Before we finish: you skipped {0}. Shall we hear it now?"}, {"key": "pt|fun", "value": "Antes de acabarmos: saltaste {0}. Ouvimos agora?"}]
     },
     {
       "key": "rt_busy_other",
@@ -238,8 +238,8 @@
       "key": "rt_end_here",
       "owner": "exp:route",
       "where": "A route ended early with End here (round P10.2; {0}: the places seen, {1}: its places). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "We shall stop here: {0} of {1} places seen. What would you like to do next?"}, {"key": "pt|expert", "value": "Ficamos por aqui: {0} de {1} lugares vistos. O que gostaria de fazer a seguir?"}, {"key": "en|fun", "value": "Okay, let's stop here. {0} of {1} places, well done! What shall we do next?"}, {"key": "pt|fun", "value": "Está bem, ficamos por aqui. {0} de {1} lugares, muito bem! O que fazemos a seguir?"}],
-      "lab": [{"key": "en|expert", "value": "We shall stop here: {0} of {1} places seen. What would you like to do next?"}, {"key": "pt|expert", "value": "Ficamos por aqui: {0} de {1} lugares vistos. O que gostaria de fazer a seguir?"}, {"key": "en|fun", "value": "Okay, let's stop here. {0} of {1} places, well done! What shall we do next?"}, {"key": "pt|fun", "value": "Está bem, ficamos por aqui. {0} de {1} lugares, muito bem! O que fazemos a seguir?"}]
+      "cells": [{"key": "en|expert", "value": "We shall stop here: {0} of {1} places seen. What would you like to do next?"}, {"key": "pt|expert", "value": "Ficamos por aqui: {0} de {1} lugares vistos. O que gostarias de fazer a seguir?"}, {"key": "en|fun", "value": "Okay, let's stop here. {0} of {1} places, well done! What shall we do next?"}, {"key": "pt|fun", "value": "Está bem, ficamos por aqui. {0} de {1} lugares, muito bem! O que fazemos a seguir?"}],
+      "lab": [{"key": "en|expert", "value": "We shall stop here: {0} of {1} places seen. What would you like to do next?"}, {"key": "pt|expert", "value": "Ficamos por aqui: {0} de {1} lugares vistos. O que gostarias de fazer a seguir?"}, {"key": "en|fun", "value": "Okay, let's stop here. {0} of {1} places, well done! What shall we do next?"}, {"key": "pt|fun", "value": "Está bem, ficamos por aqui. {0} de {1} lugares, muito bem! O que fazemos a seguir?"}]
     },
     {
       "key": "rt_c_skip",
@@ -322,43 +322,43 @@
       "key": "rt_you_start",
       "owner": "exp:route",
       "where": "A route's start when the visitor leads it, You, in order (round P10.3; {0}: its places, {1}: its minutes, {2}: the first place). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "You lead this tour: {0} places, about {1} minutes. Our first place is {2}. I will tell you about it when you arrive."}, {"key": "pt|expert", "value": "É você quem guia esta visita: {0} lugares, cerca de {1} minutos. O primeiro lugar é {2}. Conto-lhe tudo quando lá chegar."}, {"key": "en|fun", "value": "Your turn to lead! {0} places, about {1} minutes. Our first place is {2}. I'll tell you all about it as soon as you get there."}, {"key": "pt|fun", "value": "Agora és tu que guias! {0} lugares, cerca de {1} minutos. O primeiro lugar é {2}. Conto-te tudo assim que lá chegares."}],
-      "lab": [{"key": "en|expert", "value": "You lead this tour: {0} places, about {1} minutes. Our first place is {2}. I will tell you about it when you arrive."}, {"key": "pt|expert", "value": "É você quem guia esta visita: {0} lugares, cerca de {1} minutos. O primeiro lugar é {2}. Conto-lhe tudo quando lá chegar."}, {"key": "en|fun", "value": "Your turn to lead! {0} places, about {1} minutes. Our first place is {2}. I'll tell you all about it as soon as you get there."}, {"key": "pt|fun", "value": "Agora és tu que guias! {0} lugares, cerca de {1} minutos. O primeiro lugar é {2}. Conto-te tudo assim que lá chegares."}]
+      "cells": [{"key": "en|expert", "value": "You lead this tour: {0} places, about {1} minutes. Our first place is {2}. I will tell you about it when you arrive."}, {"key": "pt|expert", "value": "És tu quem guia esta visita: {0} lugares, cerca de {1} minutos. O primeiro lugar é {2}. Conto-te tudo quando lá chegares."}, {"key": "en|fun", "value": "Your turn to lead! {0} places, about {1} minutes. Our first place is {2}. I'll tell you all about it as soon as you get there."}, {"key": "pt|fun", "value": "Agora és tu que guias! {0} lugares, cerca de {1} minutos. O primeiro lugar é {2}. Conto-te tudo assim que lá chegares."}],
+      "lab": [{"key": "en|expert", "value": "You lead this tour: {0} places, about {1} minutes. Our first place is {2}. I will tell you about it when you arrive."}, {"key": "pt|expert", "value": "És tu quem guia esta visita: {0} lugares, cerca de {1} minutos. O primeiro lugar é {2}. Conto-te tudo quando lá chegares."}, {"key": "en|fun", "value": "Your turn to lead! {0} places, about {1} minutes. Our first place is {2}. I'll tell you all about it as soon as you get there."}, {"key": "pt|fun", "value": "Agora és tu que guias! {0} lugares, cerca de {1} minutos. O primeiro lugar é {2}. Conto-te tudo assim que lá chegares."}]
     },
     {
       "key": "rt_open_start",
       "owner": "exp:route",
       "where": "A route's start when the visitor leads it in any order, You, open (round P10.3, C4; {0}: its places, {2}: the nearest place). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Explore the wall in any order you like: {0} places. Stop in front of one and I will tell you about it. The nearest is {2}."}, {"key": "pt|expert", "value": "Explore a parede pela ordem que preferir: {0} lugares. Pare em frente a um e conto-lhe a sua história. O mais próximo é {2}."}, {"key": "en|fun", "value": "Explore the wall your way! {0} places, in any order you like. Walk up to one and I'll tell you its story. The nearest is {2}."}, {"key": "pt|fun", "value": "Explora a parede à tua maneira! {0} lugares, pela ordem que quiseres. Aproxima-te de um e eu conto-te a sua história. O mais perto é {2}."}],
-      "lab": [{"key": "en|expert", "value": "Explore the wall in any order you like: {0} places. Stop in front of one and I will tell you about it. The nearest is {2}."}, {"key": "pt|expert", "value": "Explore a parede pela ordem que preferir: {0} lugares. Pare em frente a um e conto-lhe a sua história. O mais próximo é {2}."}, {"key": "en|fun", "value": "Explore the wall your way! {0} places, in any order you like. Walk up to one and I'll tell you its story. The nearest is {2}."}, {"key": "pt|fun", "value": "Explora a parede à tua maneira! {0} lugares, pela ordem que quiseres. Aproxima-te de um e eu conto-te a sua história. O mais perto é {2}."}]
+      "cells": [{"key": "en|expert", "value": "Explore the wall in any order you like: {0} places. Stop in front of one and I will tell you about it. The nearest is {2}."}, {"key": "pt|expert", "value": "Explora a parede pela ordem que preferires: {0} lugares. Pára em frente a um e conto-te a sua história. O mais próximo é {2}."}, {"key": "en|fun", "value": "Explore the wall your way! {0} places, in any order you like. Walk up to one and I'll tell you its story. The nearest is {2}."}, {"key": "pt|fun", "value": "Explora a parede à tua maneira! {0} lugares, pela ordem que quiseres. Aproxima-te de um e eu conto-te a sua história. O mais perto é {2}."}],
+      "lab": [{"key": "en|expert", "value": "Explore the wall in any order you like: {0} places. Stop in front of one and I will tell you about it. The nearest is {2}."}, {"key": "pt|expert", "value": "Explora a parede pela ordem que preferires: {0} lugares. Pára em frente a um e conto-te a sua história. O mais próximo é {2}."}, {"key": "en|fun", "value": "Explore the wall your way! {0} places, in any order you like. Walk up to one and I'll tell you its story. The nearest is {2}."}, {"key": "pt|fun", "value": "Explora a parede à tua maneira! {0} lugares, pela ordem que quiseres. Aproxima-te de um e eu conto-te a sua história. O mais perto é {2}."}]
     },
     {
       "key": "rt_wake",
       "owner": "exp:route",
       "where": "A stop that wakes when the visitor reaches it (round P10.3: its place in the middle of the view for 1.2 s), said instead of its teaser ({0}: the place, {1}: its summary). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "You found your way to {0}. {1}"}, {"key": "pt|expert", "value": "Muito bem, chegou: {0}. {1}"}, {"key": "en|fun", "value": "You found it: {0}! {1}"}, {"key": "pt|fun", "value": "Encontraste: {0}! {1}"}],
-      "lab": [{"key": "en|expert", "value": "You found your way to {0}. {1}"}, {"key": "pt|expert", "value": "Muito bem, chegou: {0}. {1}"}, {"key": "en|fun", "value": "You found it: {0}! {1}"}, {"key": "pt|fun", "value": "Encontraste: {0}! {1}"}]
+      "cells": [{"key": "en|expert", "value": "You found your way to {0}. {1}"}, {"key": "pt|expert", "value": "Muito bem, chegaste: {0}. {1}"}, {"key": "en|fun", "value": "You found it: {0}! {1}"}, {"key": "pt|fun", "value": "Encontraste: {0}! {1}"}],
+      "lab": [{"key": "en|expert", "value": "You found your way to {0}. {1}"}, {"key": "pt|expert", "value": "Muito bem, chegaste: {0}. {1}"}, {"key": "en|fun", "value": "You found it: {0}! {1}"}, {"key": "pt|fun", "value": "Encontraste: {0}! {1}"}]
     },
     {
       "key": "rt_lead_next",
       "owner": "exp:route",
       "where": "A stop's last line when the visitor leads, You, in order (round P10.3; {0}: the next place, {1}: the way, rt_dir_right or rt_dir_left). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Our next place is {0}. Walk {1} along the wall at your own pace. I will tell you about it when you arrive."}, {"key": "pt|expert", "value": "O nosso próximo lugar é {0}. Siga {1} ao longo da parede ao seu ritmo. Conto-lhe tudo quando lá chegar."}, {"key": "en|fun", "value": "Your turn to lead! Our next place is {0}. Walk {1} along the wall. I'll tell you about it when you get there."}, {"key": "pt|fun", "value": "Agora guias tu! O próximo lugar é {0}. Segue {1} ao longo da parede. Conto-te tudo quando lá chegares."}],
-      "lab": [{"key": "en|expert", "value": "Our next place is {0}. Walk {1} along the wall at your own pace. I will tell you about it when you arrive."}, {"key": "pt|expert", "value": "O nosso próximo lugar é {0}. Siga {1} ao longo da parede ao seu ritmo. Conto-lhe tudo quando lá chegar."}, {"key": "en|fun", "value": "Your turn to lead! Our next place is {0}. Walk {1} along the wall. I'll tell you about it when you get there."}, {"key": "pt|fun", "value": "Agora guias tu! O próximo lugar é {0}. Segue {1} ao longo da parede. Conto-te tudo quando lá chegares."}]
+      "cells": [{"key": "en|expert", "value": "Our next place is {0}. Walk {1} along the wall at your own pace. I will tell you about it when you arrive."}, {"key": "pt|expert", "value": "O nosso próximo lugar é {0}. Segue {1} ao longo da parede ao teu ritmo. Conto-te tudo quando lá chegares."}, {"key": "en|fun", "value": "Your turn to lead! Our next place is {0}. Walk {1} along the wall. I'll tell you about it when you get there."}, {"key": "pt|fun", "value": "Agora guias tu! O próximo lugar é {0}. Segue {1} ao longo da parede. Conto-te tudo quando lá chegares."}],
+      "lab": [{"key": "en|expert", "value": "Our next place is {0}. Walk {1} along the wall at your own pace. I will tell you about it when you arrive."}, {"key": "pt|expert", "value": "O nosso próximo lugar é {0}. Segue {1} ao longo da parede ao teu ritmo. Conto-te tudo quando lá chegares."}, {"key": "en|fun", "value": "Your turn to lead! Our next place is {0}. Walk {1} along the wall. I'll tell you about it when you get there."}, {"key": "pt|fun", "value": "Agora guias tu! O próximo lugar é {0}. Segue {1} ao longo da parede. Conto-te tudo quando lá chegares."}]
     },
     {
       "key": "rt_open_next",
       "owner": "exp:route",
       "where": "A stop's last line when the visitor leads in any order, You, open (round P10.3, C4; {0}: the nearest place not yet seen). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Where to next is up to you. The nearest place you have not seen yet is {0}. The arrow shows the way."}, {"key": "pt|expert", "value": "Para onde seguir é consigo. O lugar mais próximo que ainda não viu é {0}. A seta mostra o caminho."}, {"key": "en|fun", "value": "Where to next? You choose! The nearest place you haven't seen yet is {0}. Just follow the arrow."}, {"key": "pt|fun", "value": "E agora, para onde? Escolhes tu! O lugar mais perto que ainda não viste é {0}. É só seguir a seta."}],
-      "lab": [{"key": "en|expert", "value": "Where to next is up to you. The nearest place you have not seen yet is {0}. The arrow shows the way."}, {"key": "pt|expert", "value": "Para onde seguir é consigo. O lugar mais próximo que ainda não viu é {0}. A seta mostra o caminho."}, {"key": "en|fun", "value": "Where to next? You choose! The nearest place you haven't seen yet is {0}. Just follow the arrow."}, {"key": "pt|fun", "value": "E agora, para onde? Escolhes tu! O lugar mais perto que ainda não viste é {0}. É só seguir a seta."}]
+      "cells": [{"key": "en|expert", "value": "Where to next is up to you. The nearest place you have not seen yet is {0}. The arrow shows the way."}, {"key": "pt|expert", "value": "Para onde seguir é contigo. O lugar mais próximo que ainda não viste é {0}. A seta mostra o caminho."}, {"key": "en|fun", "value": "Where to next? You choose! The nearest place you haven't seen yet is {0}. Just follow the arrow."}, {"key": "pt|fun", "value": "E agora, para onde? Escolhes tu! O lugar mais perto que ainda não viste é {0}. É só seguir a seta."}],
+      "lab": [{"key": "en|expert", "value": "Where to next is up to you. The nearest place you have not seen yet is {0}. The arrow shows the way."}, {"key": "pt|expert", "value": "Para onde seguir é contigo. O lugar mais próximo que ainda não viste é {0}. A seta mostra o caminho."}, {"key": "en|fun", "value": "Where to next? You choose! The nearest place you haven't seen yet is {0}. Just follow the arrow."}, {"key": "pt|fun", "value": "E agora, para onde? Escolhes tu! O lugar mais perto que ainda não viste é {0}. É só seguir a seta."}]
     },
     {
       "key": "rt_story_away",
       "owner": "exp:route",
       "where": "A story route's start when the visitor stands away from its first stop (round P10.3, rule 8; {0}: its first place, {1}: the way, rt_dir_right or rt_dir_left). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "This story begins with {0}. You can walk {1} along the wall to it. Or we can start here, on the picture."}, {"key": "pt|expert", "value": "Esta história começa com {0}. Pode seguir {1} ao longo da parede até lá. Ou começamos aqui, na imagem."}, {"key": "en|fun", "value": "This story begins with {0}. Walk {1} along the wall to get there. Or start right here, on the picture!"}, {"key": "pt|fun", "value": "Esta história começa com {0}. Segue {1} ao longo da parede até lá. Ou começa já aqui, na imagem!"}],
-      "lab": [{"key": "en|expert", "value": "This story begins with {0}. You can walk {1} along the wall to it. Or we can start here, on the picture."}, {"key": "pt|expert", "value": "Esta história começa com {0}. Pode seguir {1} ao longo da parede até lá. Ou começamos aqui, na imagem."}, {"key": "en|fun", "value": "This story begins with {0}. Walk {1} along the wall to get there. Or start right here, on the picture!"}, {"key": "pt|fun", "value": "Esta história começa com {0}. Segue {1} ao longo da parede até lá. Ou começa já aqui, na imagem!"}]
+      "cells": [{"key": "en|expert", "value": "This story begins with {0}. You can walk {1} along the wall to it. Or we can start here, on the picture."}, {"key": "pt|expert", "value": "Esta história começa com {0}. Podes seguir {1} ao longo da parede até lá. Ou começamos aqui, na imagem."}, {"key": "en|fun", "value": "This story begins with {0}. Walk {1} along the wall to get there. Or start right here, on the picture!"}, {"key": "pt|fun", "value": "Esta história começa com {0}. Segue {1} ao longo da parede até lá. Ou começa já aqui, na imagem!"}],
+      "lab": [{"key": "en|expert", "value": "This story begins with {0}. You can walk {1} along the wall to it. Or we can start here, on the picture."}, {"key": "pt|expert", "value": "Esta história começa com {0}. Podes seguir {1} ao longo da parede até lá. Ou começamos aqui, na imagem."}, {"key": "en|fun", "value": "This story begins with {0}. Walk {1} along the wall to get there. Or start right here, on the picture!"}, {"key": "pt|fun", "value": "Esta história começa com {0}. Segue {1} ao longo da parede até lá. Ou começa já aqui, na imagem!"}]
     },
     {
       "key": "rt_story_walk",
@@ -378,8 +378,8 @@
       "key": "rt_switch",
       "owner": "exp:route",
       "where": "Parallel Tracks (round P10.11, _4.5.1 §4.1, §4.3): the Butterfly, asked by the guide when the visitor starts another route during a route ({0}: the other route's name). Fun's words here, Expert's its own. A voice line.",
-      "cells": [{"key": "en|expert", "value": "Switch to “{0}”? Your place here is kept."}, {"key": "pt|expert", "value": "Mudar para «{0}»? O seu lugar aqui fica guardado."}, {"key": "en|fun", "value": "Ooh, want to switch to “{0}”? Don't worry, I'll keep your place here!"}, {"key": "pt|fun", "value": "Queres mudar para «{0}»? Não te preocupes, eu guardo o teu lugar aqui!"}],
-      "lab": [{"key": "en|expert", "value": "Switch to “{0}”? Your place here is kept."}, {"key": "pt|expert", "value": "Mudar para «{0}»? O seu lugar aqui fica guardado."}, {"key": "en|fun", "value": "Ooh, want to switch to “{0}”? Don't worry, I'll keep your place here!"}, {"key": "pt|fun", "value": "Queres mudar para «{0}»? Não te preocupes, eu guardo o teu lugar aqui!"}]
+      "cells": [{"key": "en|expert", "value": "Switch to “{0}”? Your place here is kept."}, {"key": "pt|expert", "value": "Mudar para «{0}»? O teu lugar aqui fica guardado."}, {"key": "en|fun", "value": "Ooh, want to switch to “{0}”? Don't worry, I'll keep your place here!"}, {"key": "pt|fun", "value": "Queres mudar para «{0}»? Não te preocupes, eu guardo o teu lugar aqui!"}],
+      "lab": [{"key": "en|expert", "value": "Switch to “{0}”? Your place here is kept."}, {"key": "pt|expert", "value": "Mudar para «{0}»? O teu lugar aqui fica guardado."}, {"key": "en|fun", "value": "Ooh, want to switch to “{0}”? Don't worry, I'll keep your place here!"}, {"key": "pt|fun", "value": "Queres mudar para «{0}»? Não te preocupes, eu guardo o teu lugar aqui!"}]
     },
     {
       "key": "rt_switch_yes",
@@ -420,15 +420,15 @@
       "key": "rt_ambient",
       "owner": "exp:route",
       "where": "The ambient offer (round P10.3): with no route playing, a place held in the middle of the view for 12 s ({0}: the place); at most 14 words with the longest name (round L2). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "{0} has caught your eye. Shall I tell you its story?"}, {"key": "pt|expert", "value": "{0} chamou-lhe a atenção. Conto-lhe a sua história?"}, {"key": "en|fun", "value": "You keep looking at {0}! Want to hear its story?"}, {"key": "pt|fun", "value": "Não tiras os olhos de {0}! Queres ouvir a sua história?"}],
-      "lab": [{"key": "en|expert", "value": "{0} has caught your eye. Shall I tell you its story?"}, {"key": "pt|expert", "value": "{0} chamou-lhe a atenção. Conto-lhe a sua história?"}, {"key": "en|fun", "value": "You keep looking at {0}! Want to hear its story?"}, {"key": "pt|fun", "value": "Não tiras os olhos de {0}! Queres ouvir a sua história?"}]
+      "cells": [{"key": "en|expert", "value": "{0} has caught your eye. Shall I tell you its story?"}, {"key": "pt|expert", "value": "{0} chamou-te a atenção. Conto-te a sua história?"}, {"key": "en|fun", "value": "You keep looking at {0}! Want to hear its story?"}, {"key": "pt|fun", "value": "Não tiras os olhos de {0}! Queres ouvir a sua história?"}],
+      "lab": [{"key": "en|expert", "value": "{0} has caught your eye. Shall I tell you its story?"}, {"key": "pt|expert", "value": "{0} chamou-te a atenção. Conto-te a sua história?"}, {"key": "en|fun", "value": "You keep looking at {0}! Want to hear its story?"}, {"key": "pt|fun", "value": "Não tiras os olhos de {0}! Queres ouvir a sua história?"}]
     },
     {
       "key": "wl_hello",
       "owner": "ap:welcome",
       "where": "Azu's welcome after the wall wakes (round P10.4, _4.5 E1; {0}: the tour's honest minutes). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Welcome. I would be glad to take you along the whole wall, in about {0} minutes, or you may choose another way to begin."}, {"key": "pt|expert", "value": "Bem-vindo. Terei todo o gosto em acompanhá-lo ao longo da parede, em cerca de {0} minutos, ou escolha outra forma de começar."}, {"key": "en|fun", "value": "Look, the wall just woke up to say hello! Shall we take the tour together? It's about {0} minutes. Or choose another way below."}, {"key": "pt|fun", "value": "Olha, a parede acordou para te dizer olá! Fazemos a visita juntos? São cerca de {0} minutos. Ou escolhe outra opção aqui em baixo."}],
-      "lab": [{"key": "en|expert", "value": "Welcome. I would be glad to take you along the whole wall, in about {0} minutes, or you may choose another way to begin."}, {"key": "pt|expert", "value": "Bem-vindo. Terei todo o gosto em acompanhá-lo ao longo da parede, em cerca de {0} minutos, ou escolha outra forma de começar."}, {"key": "en|fun", "value": "Look, the wall just woke up to say hello! Shall we take the tour together? It's about {0} minutes. Or choose another way below."}, {"key": "pt|fun", "value": "Olha, a parede acordou para te dizer olá! Fazemos a visita juntos? São cerca de {0} minutos. Ou escolhe outra opção aqui em baixo."}]
+      "cells": [{"key": "en|expert", "value": "Welcome. I would be glad to take you along the whole wall, in about {0} minutes, or you may choose another way to begin."}, {"key": "pt|expert", "value": "Bem-vindo. Terei todo o gosto em acompanhar-te ao longo da parede, em cerca de {0} minutos, ou escolhe outra forma de começar."}, {"key": "en|fun", "value": "Look, the wall just woke up to say hello! Shall we take the tour together? It's about {0} minutes. Or choose another way below."}, {"key": "pt|fun", "value": "Olha, a parede acordou para te dizer olá! Fazemos a visita juntos? São cerca de {0} minutos. Ou escolhe outra opção aqui em baixo."}],
+      "lab": [{"key": "en|expert", "value": "Welcome. I would be glad to take you along the whole wall, in about {0} minutes, or you may choose another way to begin."}, {"key": "pt|expert", "value": "Bem-vindo. Terei todo o gosto em acompanhar-te ao longo da parede, em cerca de {0} minutos, ou escolhe outra forma de começar."}, {"key": "en|fun", "value": "Look, the wall just woke up to say hello! Shall we take the tour together? It's about {0} minutes. Or choose another way below."}, {"key": "pt|fun", "value": "Olha, a parede acordou para te dizer olá! Fazemos a visita juntos? São cerca de {0} minutos. Ou escolhe outra opção aqui em baixo."}]
     },
     {
       "key": "wl_back",
@@ -448,15 +448,15 @@
       "key": "wl_watch",
       "owner": "ap:welcome",
       "where": "The Watch the wall door (round P10.4): the chrome steps back until a tap. A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Let us simply watch the wall for a while. Tap anywhere whenever you are ready."}, {"key": "pt|expert", "value": "Fiquemos simplesmente a ver a parede um pouco. Toque em qualquer sítio quando quiser."}, {"key": "en|fun", "value": "Let's just watch for a while. Look how the wall comes alive! Tap anywhere when you want me."}, {"key": "pt|fun", "value": "Vamos só ficar a ver um bocadinho. Olha como a parede ganha vida! Toca em qualquer sítio quando precisares de mim."}],
-      "lab": [{"key": "en|expert", "value": "Let us simply watch the wall for a while. Tap anywhere whenever you are ready."}, {"key": "pt|expert", "value": "Fiquemos simplesmente a ver a parede um pouco. Toque em qualquer sítio quando quiser."}, {"key": "en|fun", "value": "Let's just watch for a while. Look how the wall comes alive! Tap anywhere when you want me."}, {"key": "pt|fun", "value": "Vamos só ficar a ver um bocadinho. Olha como a parede ganha vida! Toca em qualquer sítio quando precisares de mim."}]
+      "cells": [{"key": "en|expert", "value": "Let us simply watch the wall for a while. Tap anywhere whenever you are ready."}, {"key": "pt|expert", "value": "Fiquemos simplesmente a ver a parede um pouco. Toca em qualquer sítio quando quiseres."}, {"key": "en|fun", "value": "Let's just watch for a while. Look how the wall comes alive! Tap anywhere when you want me."}, {"key": "pt|fun", "value": "Vamos só ficar a ver um bocadinho. Olha como a parede ganha vida! Toca em qualquer sítio quando precisares de mim."}],
+      "lab": [{"key": "en|expert", "value": "Let us simply watch the wall for a while. Tap anywhere whenever you are ready."}, {"key": "pt|expert", "value": "Fiquemos simplesmente a ver a parede um pouco. Toca em qualquer sítio quando quiseres."}, {"key": "en|fun", "value": "Let's just watch for a while. Look how the wall comes alive! Tap anywhere when you want me."}, {"key": "pt|fun", "value": "Vamos só ficar a ver um bocadinho. Olha como a parede ganha vida! Toca em qualquer sítio quando precisares de mim."}]
     },
     {
       "key": "wl_look",
       "owner": "ap:welcome",
       "where": "The Just look around door (round P10.4): the wall is the visitor's. A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Take your time and look around. Tap any place that catches your eye, and I will tell you its story."}, {"key": "pt|expert", "value": "Esteja à vontade para olhar ao seu ritmo. Toque num lugar que lhe chame a atenção e conto-lhe a sua história."}, {"key": "en|fun", "value": "Off you go, explorer! Look wherever you like, and tap any place that catches your eye."}, {"key": "pt|fun", "value": "Vai lá, explorador! Olha para onde quiseres e toca em qualquer lugar que te chame a atenção."}],
-      "lab": [{"key": "en|expert", "value": "Take your time and look around. Tap any place that catches your eye, and I will tell you its story."}, {"key": "pt|expert", "value": "Esteja à vontade para olhar ao seu ritmo. Toque num lugar que lhe chame a atenção e conto-lhe a sua história."}, {"key": "en|fun", "value": "Off you go, explorer! Look wherever you like, and tap any place that catches your eye."}, {"key": "pt|fun", "value": "Vai lá, explorador! Olha para onde quiseres e toca em qualquer lugar que te chame a atenção."}]
+      "cells": [{"key": "en|expert", "value": "Take your time and look around. Tap any place that catches your eye, and I will tell you its story."}, {"key": "pt|expert", "value": "Fica à vontade para olhar ao teu ritmo. Toca num lugar que te chame a atenção e conto-te a sua história."}, {"key": "en|fun", "value": "Off you go, explorer! Look wherever you like, and tap any place that catches your eye."}, {"key": "pt|fun", "value": "Vai lá, explorador! Olha para onde quiseres e toca em qualquer lugar que te chame a atenção."}],
+      "lab": [{"key": "en|expert", "value": "Take your time and look around. Tap any place that catches your eye, and I will tell you its story."}, {"key": "pt|expert", "value": "Fica à vontade para olhar ao teu ritmo. Toca num lugar que te chame a atenção e conto-te a sua história."}, {"key": "en|fun", "value": "Off you go, explorer! Look wherever you like, and tap any place that catches your eye."}, {"key": "pt|fun", "value": "Vai lá, explorador! Olha para onde quiseres e toca em qualquer lugar que te chame a atenção."}]
     },
     {
       "key": "wl_d_tour",
@@ -490,8 +490,8 @@
       "key": "wl_doors",
       "owner": "ap:welcome",
       "where": "The welcome's doors for a screen reader (round P10.4).",
-      "cells": [{"key": "en", "value": "The wall's welcome: how would you like to begin?"}, {"key": "pt", "value": "As boas-vindas da parede: como quer começar?"}],
-      "lab": [{"key": "en", "value": "The wall's welcome: how would you like to begin?"}, {"key": "pt", "value": "As boas-vindas da parede: como quer começar?"}]
+      "cells": [{"key": "en", "value": "The wall's welcome: how would you like to begin?"}, {"key": "pt", "value": "As boas-vindas da parede: como queres começar?"}],
+      "lab": [{"key": "en", "value": "The wall's welcome: how would you like to begin?"}, {"key": "pt", "value": "As boas-vindas da parede: como queres começar?"}]
     },
     {
       "key": "rt_amb_go",
@@ -504,8 +504,8 @@
       "key": "mine_title",
       "owner": "exp:mine",
       "where": "The visitor's own route's name (round P10.7d): My list played as a route (the log, the screen reader).",
-      "cells": [{"key": "en|expert", "value": "Your route"}, {"key": "pt|expert", "value": "A sua rota"}, {"key": "en|fun", "value": "Your route"}, {"key": "pt|fun", "value": "A tua rota"}],
-      "lab": [{"key": "en|expert", "value": "Your route"}, {"key": "pt|expert", "value": "A sua rota"}, {"key": "en|fun", "value": "Your route"}, {"key": "pt|fun", "value": "A tua rota"}]
+      "cells": [{"key": "en|expert", "value": "Your route"}, {"key": "pt|expert", "value": "A tua rota"}, {"key": "en|fun", "value": "Your route"}, {"key": "pt|fun", "value": "A tua rota"}],
+      "lab": [{"key": "en|expert", "value": "Your route"}, {"key": "pt|expert", "value": "A tua rota"}, {"key": "en|fun", "value": "Your route"}, {"key": "pt|fun", "value": "A tua rota"}]
     },
     {
       "key": "mine_pill",
@@ -546,29 +546,29 @@
       "key": "mine_start",
       "owner": "exp:mine",
       "where": "Your route's start at its first place, in the planner's order ({2}: the first place). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Your route is ready, in the shortest walk I could find. We begin with {2}."}, {"key": "pt|expert", "value": "A sua rota está pronta, pelo caminho mais curto que encontrei. Começamos por {2}."}, {"key": "en|fun", "value": "Your route is ready, and I've found the best way round. We begin with {2}!"}, {"key": "pt|fun", "value": "A tua rota está pronta, e já encontrei o melhor caminho. Começamos por {2}!"}],
-      "lab": [{"key": "en|expert", "value": "Your route is ready, in the shortest walk I could find. We begin with {2}."}, {"key": "pt|expert", "value": "A sua rota está pronta, pelo caminho mais curto que encontrei. Começamos por {2}."}, {"key": "en|fun", "value": "Your route is ready, and I've found the best way round. We begin with {2}!"}, {"key": "pt|fun", "value": "A tua rota está pronta, e já encontrei o melhor caminho. Começamos por {2}!"}]
+      "cells": [{"key": "en|expert", "value": "Your route is ready, in the shortest walk I could find. We begin with {2}."}, {"key": "pt|expert", "value": "A tua rota está pronta, pelo caminho mais curto que encontrei. Começamos por {2}."}, {"key": "en|fun", "value": "Your route is ready, and I've found the best way round. We begin with {2}!"}, {"key": "pt|fun", "value": "A tua rota está pronta, e já encontrei o melhor caminho. Começamos por {2}!"}],
+      "lab": [{"key": "en|expert", "value": "Your route is ready, in the shortest walk I could find. We begin with {2}."}, {"key": "pt|expert", "value": "A tua rota está pronta, pelo caminho mais curto que encontrei. Começamos por {2}."}, {"key": "en|fun", "value": "Your route is ready, and I've found the best way round. We begin with {2}!"}, {"key": "pt|fun", "value": "A tua rota está pronta, e já encontrei o melhor caminho. Começamos por {2}!"}]
     },
     {
       "key": "mine_start_mine",
       "owner": "exp:mine",
       "where": "Your route's start in the visitor's own order ({2}: the first place). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Your route, in the order you chose. We begin with {2}."}, {"key": "pt|expert", "value": "A sua rota, pela ordem que escolheu. Começamos por {2}."}, {"key": "en|fun", "value": "Your route, in your own order! We begin with {2}."}, {"key": "pt|fun", "value": "A tua rota, pela tua ordem! Começamos por {2}."}],
-      "lab": [{"key": "en|expert", "value": "Your route, in the order you chose. We begin with {2}."}, {"key": "pt|expert", "value": "A sua rota, pela ordem que escolheu. Começamos por {2}."}, {"key": "en|fun", "value": "Your route, in your own order! We begin with {2}."}, {"key": "pt|fun", "value": "A tua rota, pela tua ordem! Começamos por {2}."}]
+      "cells": [{"key": "en|expert", "value": "Your route, in the order you chose. We begin with {2}."}, {"key": "pt|expert", "value": "A tua rota, pela ordem que escolheste. Começamos por {2}."}, {"key": "en|fun", "value": "Your route, in your own order! We begin with {2}."}, {"key": "pt|fun", "value": "A tua rota, pela tua ordem! Começamos por {2}."}],
+      "lab": [{"key": "en|expert", "value": "Your route, in the order you chose. We begin with {2}."}, {"key": "pt|expert", "value": "A tua rota, pela ordem que escolheste. Começamos por {2}."}, {"key": "en|fun", "value": "Your route, in your own order! We begin with {2}."}, {"key": "pt|fun", "value": "A tua rota, pela tua ordem! Começamos por {2}."}]
     },
     {
       "key": "mine_first_away",
       "owner": "exp:mine",
       "where": "The visitor's order starts away from where they stand: the lead to its first place ({0}: the place, {1}: the way, rt_dir_right or rt_dir_left). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Your first place is {0}. Walk {1} along the wall, and I will begin when you arrive."}, {"key": "pt|expert", "value": "O seu primeiro lugar é {0}. Siga {1} ao longo da parede, e eu começo quando lá chegar."}, {"key": "en|fun", "value": "Your first place is {0}. Walk {1} along the wall, and I'll begin when you get there!"}, {"key": "pt|fun", "value": "O teu primeiro lugar é {0}. Segue {1} ao longo da parede, e eu começo quando lá chegares!"}],
-      "lab": [{"key": "en|expert", "value": "Your first place is {0}. Walk {1} along the wall, and I will begin when you arrive."}, {"key": "pt|expert", "value": "O seu primeiro lugar é {0}. Siga {1} ao longo da parede, e eu começo quando lá chegar."}, {"key": "en|fun", "value": "Your first place is {0}. Walk {1} along the wall, and I'll begin when you get there!"}, {"key": "pt|fun", "value": "O teu primeiro lugar é {0}. Segue {1} ao longo da parede, e eu começo quando lá chegares!"}]
+      "cells": [{"key": "en|expert", "value": "Your first place is {0}. Walk {1} along the wall, and I will begin when you arrive."}, {"key": "pt|expert", "value": "O teu primeiro lugar é {0}. Segue {1} ao longo da parede, e eu começo quando lá chegares."}, {"key": "en|fun", "value": "Your first place is {0}. Walk {1} along the wall, and I'll begin when you get there!"}, {"key": "pt|fun", "value": "O teu primeiro lugar é {0}. Segue {1} ao longo da parede, e eu começo quando lá chegares!"}],
+      "lab": [{"key": "en|expert", "value": "Your first place is {0}. Walk {1} along the wall, and I will begin when you arrive."}, {"key": "pt|expert", "value": "O teu primeiro lugar é {0}. Segue {1} ao longo da parede, e eu começo quando lá chegares."}, {"key": "en|fun", "value": "Your first place is {0}. Walk {1} along the wall, and I'll begin when you get there!"}, {"key": "pt|fun", "value": "O teu primeiro lugar é {0}. Segue {1} ao longo da parede, e eu começo quando lá chegares!"}]
     },
     {
       "key": "mine_take",
       "owner": "exp:mine",
       "where": "Take me there, the place away: the lead to it ({0}: the place, {1}: the way). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "{0}? Walk {1} along the wall, and I will show you the way."}, {"key": "pt|expert", "value": "{0}? Siga {1} ao longo da parede, e eu mostro-lhe o caminho."}, {"key": "en|fun", "value": "{0}? Follow me! Walk {1} along the wall and I'll show you."}, {"key": "pt|fun", "value": "{0}? Vem comigo! Segue {1} ao longo da parede e eu mostro-te."}],
-      "lab": [{"key": "en|expert", "value": "{0}? Walk {1} along the wall, and I will show you the way."}, {"key": "pt|expert", "value": "{0}? Siga {1} ao longo da parede, e eu mostro-lhe o caminho."}, {"key": "en|fun", "value": "{0}? Follow me! Walk {1} along the wall and I'll show you."}, {"key": "pt|fun", "value": "{0}? Vem comigo! Segue {1} ao longo da parede e eu mostro-te."}]
+      "cells": [{"key": "en|expert", "value": "{0}? Walk {1} along the wall, and I will show you the way."}, {"key": "pt|expert", "value": "{0}? Segue {1} ao longo da parede, e eu mostro-te o caminho."}, {"key": "en|fun", "value": "{0}? Follow me! Walk {1} along the wall and I'll show you."}, {"key": "pt|fun", "value": "{0}? Vem comigo! Segue {1} ao longo da parede e eu mostro-te."}],
+      "lab": [{"key": "en|expert", "value": "{0}? Walk {1} along the wall, and I will show you the way."}, {"key": "pt|expert", "value": "{0}? Segue {1} ao longo da parede, e eu mostro-te o caminho."}, {"key": "en|fun", "value": "{0}? Follow me! Walk {1} along the wall and I'll show you."}, {"key": "pt|fun", "value": "{0}? Vem comigo! Segue {1} ao longo da parede e eu mostro-te."}]
     },
     {
       "key": "mine_take_here",
@@ -602,8 +602,8 @@
       "key": "mine_moved",
       "owner": "exp:mine",
       "where": "Azu's word the first time the visitor moves a place in My list: their order is kept. A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Your order it is. I will keep to it."}, {"key": "pt|expert", "value": "Fica a sua ordem. Vou segui-la."}, {"key": "en|fun", "value": "Your order it is! I'll follow it."}, {"key": "pt|fun", "value": "Fica a tua ordem! Eu sigo-a."}],
-      "lab": [{"key": "en|expert", "value": "Your order it is. I will keep to it."}, {"key": "pt|expert", "value": "Fica a sua ordem. Vou segui-la."}, {"key": "en|fun", "value": "Your order it is! I'll follow it."}, {"key": "pt|fun", "value": "Fica a tua ordem! Eu sigo-a."}]
+      "cells": [{"key": "en|expert", "value": "Your order it is. I will keep to it."}, {"key": "pt|expert", "value": "Fica a tua ordem. Vou segui-la."}, {"key": "en|fun", "value": "Your order it is! I'll follow it."}, {"key": "pt|fun", "value": "Fica a tua ordem! Eu sigo-a."}],
+      "lab": [{"key": "en|expert", "value": "Your order it is. I will keep to it."}, {"key": "pt|expert", "value": "Fica a tua ordem. Vou segui-la."}, {"key": "en|fun", "value": "Your order it is! I'll follow it."}, {"key": "pt|fun", "value": "Fica a tua ordem! Eu sigo-a."}]
     },
     {
       "key": "mine_letazu",
@@ -616,8 +616,8 @@
       "key": "mine_extra_m",
       "owner": "exp:mine",
       "where": "Beside Let the guide order it, once the wall's scale is verified ({0}: the metres the visitor's order adds).",
-      "cells": [{"key": "en|expert", "value": "Your order adds about {0} m of walking"}, {"key": "pt|expert", "value": "A sua ordem acrescenta cerca de {0} m a pé"}, {"key": "en|fun", "value": "Your order adds about {0} m of walking"}, {"key": "pt|fun", "value": "A tua ordem acrescenta cerca de {0} m a pé"}],
-      "lab": [{"key": "en|expert", "value": "Your order adds about {0} m of walking"}, {"key": "pt|expert", "value": "A sua ordem acrescenta cerca de {0} m a pé"}, {"key": "en|fun", "value": "Your order adds about {0} m of walking"}, {"key": "pt|fun", "value": "A tua ordem acrescenta cerca de {0} m a pé"}]
+      "cells": [{"key": "en|expert", "value": "Your order adds about {0} m of walking"}, {"key": "pt|expert", "value": "A tua ordem acrescenta cerca de {0} m a pé"}, {"key": "en|fun", "value": "Your order adds about {0} m of walking"}, {"key": "pt|fun", "value": "A tua ordem acrescenta cerca de {0} m a pé"}],
+      "lab": [{"key": "en|expert", "value": "Your order adds about {0} m of walking"}, {"key": "pt|expert", "value": "A tua ordem acrescenta cerca de {0} m a pé"}, {"key": "en|fun", "value": "Your order adds about {0} m of walking"}, {"key": "pt|fun", "value": "A tua ordem acrescenta cerca de {0} m a pé"}]
     },
     {
       "key": "mine_extra",
@@ -644,8 +644,8 @@
       "key": "mine_made",
       "owner": "exp:mine",
       "where": "After Make it mine ({0}: the places copied). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "{0} places are now in your list. Change what you like, then press Go."}, {"key": "pt|expert", "value": "{0} lugares estão agora na sua lista. Mude o que quiser e carregue em Ir."}, {"key": "en|fun", "value": "I've put {0} places in your list. Change anything you like, then press Go!"}, {"key": "pt|fun", "value": "Pus {0} lugares na tua lista. Muda o que quiseres e carrega em Vamos!"}],
-      "lab": [{"key": "en|expert", "value": "{0} places are now in your list. Change what you like, then press Go."}, {"key": "pt|expert", "value": "{0} lugares estão agora na sua lista. Mude o que quiser e carregue em Ir."}, {"key": "en|fun", "value": "I've put {0} places in your list. Change anything you like, then press Go!"}, {"key": "pt|fun", "value": "Pus {0} lugares na tua lista. Muda o que quiseres e carrega em Vamos!"}]
+      "cells": [{"key": "en|expert", "value": "{0} places are now in your list. Change what you like, then press Go."}, {"key": "pt|expert", "value": "{0} lugares estão agora na tua lista. Muda o que quiseres e carrega em Ir."}, {"key": "en|fun", "value": "I've put {0} places in your list. Change anything you like, then press Go!"}, {"key": "pt|fun", "value": "Pus {0} lugares na tua lista. Muda o que quiseres e carrega em Vamos!"}],
+      "lab": [{"key": "en|expert", "value": "{0} places are now in your list. Change what you like, then press Go."}, {"key": "pt|expert", "value": "{0} lugares estão agora na tua lista. Muda o que quiseres e carrega em Ir."}, {"key": "en|fun", "value": "I've put {0} places in your list. Change anything you like, then press Go!"}, {"key": "pt|fun", "value": "Pus {0} lugares na tua lista. Muda o que quiseres e carrega em Vamos!"}]
     },
     {
       "key": "sg_look",
@@ -658,8 +658,8 @@
       "key": "sg_because",
       "owner": "exp:suggest",
       "where": "Suggestions (round P10.7g, _4.7 §4.7): the visit's memory's prefix, a suggestion that comes from a place the visitor liked ({0}: that place). Fun's words here, Expert's its own.",
-      "cells": [{"key": "en|expert", "value": "Because you liked {0}:"}, {"key": "pt|expert", "value": "Como gostou de {0}:"}, {"key": "en|fun", "value": "You liked {0}, so…"}, {"key": "pt|fun", "value": "Gostaste de {0}, por isso…"}],
-      "lab": [{"key": "en|expert", "value": "Because you liked {0}:"}, {"key": "pt|expert", "value": "Como gostou de {0}:"}, {"key": "en|fun", "value": "You liked {0}, so…"}, {"key": "pt|fun", "value": "Gostaste de {0}, por isso…"}]
+      "cells": [{"key": "en|expert", "value": "Because you liked {0}:"}, {"key": "pt|expert", "value": "Como gostaste de {0}:"}, {"key": "en|fun", "value": "You liked {0}, so…"}, {"key": "pt|fun", "value": "Gostaste de {0}, por isso…"}],
+      "lab": [{"key": "en|expert", "value": "Because you liked {0}:"}, {"key": "pt|expert", "value": "Como gostaste de {0}:"}, {"key": "en|fun", "value": "You liked {0}, so…"}, {"key": "pt|fun", "value": "Gostaste de {0}, por isso…"}]
     },
     {
       "key": "sg_add",
@@ -686,8 +686,8 @@
       "key": "sg_foryou",
       "owner": "exp:suggest",
       "where": "Suggestions (round P10.7g, W4, W5): the For you row's title at What next? and in the search. Fun's words here, Expert's its own.",
-      "cells": [{"key": "en|expert", "value": "For you"}, {"key": "pt|expert", "value": "Para si"}, {"key": "en|fun", "value": "Just for you"}, {"key": "pt|fun", "value": "Só para ti"}],
-      "lab": [{"key": "en|expert", "value": "For you"}, {"key": "pt|expert", "value": "Para si"}, {"key": "en|fun", "value": "Just for you"}, {"key": "pt|fun", "value": "Só para ti"}]
+      "cells": [{"key": "en|expert", "value": "For you"}, {"key": "pt|expert", "value": "Para ti"}, {"key": "en|fun", "value": "Just for you"}, {"key": "pt|fun", "value": "Só para ti"}],
+      "lab": [{"key": "en|expert", "value": "For you"}, {"key": "pt|expert", "value": "Para ti"}, {"key": "en|fun", "value": "Just for you"}, {"key": "pt|fun", "value": "Só para ti"}]
     },
     {
       "key": "sg_foryou_fun",
@@ -700,8 +700,8 @@
       "key": "sg_go",
       "owner": "exp:suggest",
       "where": "Suggestions (round P10.7g, A1): the look's main answer: the camera to the place and its On tap. Fun's words here, Expert's its own.",
-      "cells": [{"key": "en|expert", "value": "Take me there"}, {"key": "pt|expert", "value": "Leve-me lá"}, {"key": "en|fun", "value": "Let's go!"}, {"key": "pt|fun", "value": "Vamos!"}],
-      "lab": [{"key": "en|expert", "value": "Take me there"}, {"key": "pt|expert", "value": "Leve-me lá"}, {"key": "en|fun", "value": "Let's go!"}, {"key": "pt|fun", "value": "Vamos!"}]
+      "cells": [{"key": "en|expert", "value": "Take me there"}, {"key": "pt|expert", "value": "Leva-me lá"}, {"key": "en|fun", "value": "Let's go!"}, {"key": "pt|fun", "value": "Vamos!"}],
+      "lab": [{"key": "en|expert", "value": "Take me there"}, {"key": "pt|expert", "value": "Leva-me lá"}, {"key": "en|fun", "value": "Let's go!"}, {"key": "pt|fun", "value": "Vamos!"}]
     },
     {
       "key": "sg_keep",
@@ -819,8 +819,8 @@
       "key": "sg_r_interest",
       "owner": "exp:suggest",
       "where": "Suggestions (H5): the reason, one of the visitor's interests ({0}). Fun's words here, Expert's its own.",
-      "cells": [{"key": "en|expert", "value": "You enjoy {0}"}, {"key": "pt|expert", "value": "Gosta de {0}"}, {"key": "en|fun", "value": "You love {0}!"}, {"key": "pt|fun", "value": "Adoras {0}!"}],
-      "lab": [{"key": "en|expert", "value": "You enjoy {0}"}, {"key": "pt|expert", "value": "Gosta de {0}"}, {"key": "en|fun", "value": "You love {0}!"}, {"key": "pt|fun", "value": "Adoras {0}!"}]
+      "cells": [{"key": "en|expert", "value": "You enjoy {0}"}, {"key": "pt|expert", "value": "Gostas de {0}"}, {"key": "en|fun", "value": "You love {0}!"}, {"key": "pt|fun", "value": "Adoras {0}!"}],
+      "lab": [{"key": "en|expert", "value": "You enjoy {0}"}, {"key": "pt|expert", "value": "Gostas de {0}"}, {"key": "en|fun", "value": "You love {0}!"}, {"key": "pt|fun", "value": "Adoras {0}!"}]
     },
     {
       "key": "sg_r_motif",
@@ -847,8 +847,8 @@
       "key": "sg_r_from",
       "owner": "exp:suggest",
       "where": "Suggestions (H5): the reason from the visit's memory ({0}: the place the visitor liked). Fun's words here, Expert's its own.",
-      "cells": [{"key": "en|expert", "value": "Because you liked {0}"}, {"key": "pt|expert", "value": "Porque gostou de {0}"}, {"key": "en|fun", "value": "You liked {0}"}, {"key": "pt|fun", "value": "Gostaste de {0}"}],
-      "lab": [{"key": "en|expert", "value": "Because you liked {0}"}, {"key": "pt|expert", "value": "Porque gostou de {0}"}, {"key": "en|fun", "value": "You liked {0}"}, {"key": "pt|fun", "value": "Gostaste de {0}"}]
+      "cells": [{"key": "en|expert", "value": "Because you liked {0}"}, {"key": "pt|expert", "value": "Porque gostaste de {0}"}, {"key": "en|fun", "value": "You liked {0}"}, {"key": "pt|fun", "value": "Gostaste de {0}"}],
+      "lab": [{"key": "en|expert", "value": "Because you liked {0}"}, {"key": "pt|expert", "value": "Porque gostaste de {0}"}, {"key": "en|fun", "value": "You liked {0}"}, {"key": "pt|fun", "value": "Gostaste de {0}"}]
     }
   ]
 }

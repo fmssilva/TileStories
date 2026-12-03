@@ -11,17 +11,18 @@ using TileStories.Wall;
 
 namespace TileStories.AppShell
 {
-    // The app's launch: Start, its button or its hold, the consent, the first pages, then the wall.
-    // The app's launch: after the first wall scene loads, AppFlowRule.Launch decides Start, its button or its hold, then the wall.
-    // One launch per run of the app (AppBoot arms it). The host covers the wall at once, reads the wall's app/screens.json, builds the
-    // rule's config and state (the visitor's memory from the guidance slice: the visits, the first pages; the consent's answer from
-    // the study's session) and applies the rule's changes to the router. A first run shows Start with its button (StartGo); a later
-    // launch is the loading screen: it hands over when its hold has passed and the wall's data is read (Hold). Start handing over
-    // goes home (the wall), and the entry layer covers it with the consent's page when it is due (the metrics on, never answered),
-    // then the first pages the run names: Hello, Choose (its questions), the camera's page while the phone has not allowed it (its
-    // Allow → the phone's request; refused: Open Settings, Try again, Explore without the camera). The pages' end writes the memory and
-    // the entry layer clears onto the wall. The wall scene's AR session (saved disabled: ARFoundation asks for the camera when its
-    // session starts) is enabled once the camera is allowed. Under the Wall preset nothing shows, nothing is written, the AR session runs.
+    // The app's launch: Start and its hold, the consent, the first pages, then the wall.
+    // The app's launch (round L3g, the entry rethought): after the first wall scene loads, AppFlowRule.Launch decides Start, then the
+    // wall. One launch per run of the app (AppBoot arms it). The host covers the wall at once, reads the wall's app/screens.json, builds
+    // the rule's config and state (the visitor's memory from the guidance slice: the visits, the first pages; the consent's answer from
+    // the study's session) and applies the rule's changes to the router. Start has no button: it hands over by itself once its hold
+    // has passed (Hold) and the wall's data is read (Ready). Start handing over goes home (the wall), and the entry layer covers it with
+    // the consent's page when it is due (the metrics on, never answered), then the first pages the run names: Choose's look and visit
+    // pages, Azu's welcome (Guide me / On my own: AppFlowRule.Entry), the camera's panel while the phone has not allowed it (Turn on
+    // the camera -> the phone's request; Continue without camera -> the wall's photo; refused: Continue with the photo, Open Settings).
+    // The pages' end writes the memory and the entry layer clears onto the wall. The wall scene's AR session (saved disabled:
+    // ARFoundation asks for the camera when its session starts) is enabled at the rule's "ar.start" (the Allow, or Allowed in the phone's
+    // Settings) or once the camera is allowed. Under the Wall preset nothing shows, nothing is written, the AR session runs.
     public static class AppLaunchHost
     {
         public const string HelloPage = "hello", ChoosePage = "choose", CameraPage = "camera";
@@ -54,7 +55,7 @@ namespace TileStories.AppShell
         // The wall's screens settings as read at launch (the defaults before)
         public static AppScreensSettings Settings => _settings ?? (_settings = new AppScreensSettings());
 
-        // Start shows its button (a first run)
+        // A first run (the pages follow Start)
         public static bool StartFirst => _state != null && _state.StartFirst;
 
         // Arm the launch for this run of the app and hook the scene's load (AppBoot, before the first scene)
@@ -101,14 +102,15 @@ namespace TileStories.AppShell
             Settings = Settings.onboarding ?? new OnboardingSettings(),
             Asked = _state != null ? _state.Asked : AppProfile.Service != null && AppProfile.Service.Stored().asked,
             WallHasInterests = false,
+            Languages = AppProfileHost.Languages().Languages.Count,
         };
 
-        // Explore as it shows now: the row "Turn on the camera" while the camera is refused
+        // Explore as it shows now: the row "Turn on the camera" while the camera is not on
         public static UnityEngine.UIElements.VisualElement MakeExplore() =>
             new ExploreView(CameraAccess.Port.State != CameraPermission.Allowed, TurnOnCamera);
 
-        // Start as it shows now: the wall's settings and picture, its button on a first run
-        public static UnityEngine.UIElements.VisualElement MakeStart() => new StartView(Settings.start, StartFirst, Picture(), StartGo);
+        // Start as it shows now: the wall's settings and picture (no button: it hands over by itself)
+        public static UnityEngine.UIElements.VisualElement MakeStart() => new StartView(Settings.start, Picture());
 
         // Start's picture: the wall's own (a path under its media folder), else the framework's stock tile picture
         public static Texture2D Picture()
@@ -152,6 +154,8 @@ namespace TileStories.AppShell
             var store = DeviceStateStore.Current;
             Begin(store, _settings);
             if (_state.StartTimer) session.StartCoroutine(HoldThenHandOver(session, _settings.start.hold, ++_hold));
+            // - the wall's records are read: the launch is ready (Start hands over once its hold has passed too)
+            Ready();
         }
 
         // The launch itself over a store (the tests' entry): the memory read, the rule asked, its changes applied, the visits saved
@@ -163,7 +167,7 @@ namespace TileStories.AppShell
             var set = AppScreens.Current;
             _config = new AppFlowConfig
             {
-                Start = _settings.start, Onboarding = _settings.onboarding, PagesOn = true, MetricsOn = AppConsent.MetricsOn,
+                Start = _settings.start, Onboarding = _settings.onboarding, Main = _settings.main, PagesOn = true, MetricsOn = AppConsent.MetricsOn,
                 Screens = set.Screens, Overlays = set.Overlays, Sections = set.Sections,
             };
             _asking = false;
@@ -191,16 +195,7 @@ namespace TileStories.AppShell
         public static Behaviour ArSession => Object.FindFirstObjectByType<UnityEngine.XR.ARFoundation.ARSession>(FindObjectsInactive.Include);
         public static bool ArRunning => ArSession != null && ArSession.enabled;
 
-        // Start's button
-        public static void StartGo()
-        {
-            // - Start still fades away after its tap: a second tap is no second hand-over
-            if (_state == null || AppScreens.Router.View != RouterRule.Start) return;
-            AppFlowRule.StartGo(_state, _config);
-            Apply();
-        }
-
-        // A later launch's hold has passed and the wall's data is read
+        // Start's hold has passed (it hands over once the launch is ready too)
         public static void Hold()
         {
             if (_state == null) return;
@@ -208,19 +203,27 @@ namespace TileStories.AppShell
             Apply();
         }
 
-        // Start again as it would show now (the POI Editor's row demo; first: with its button)
+        // The launch is ready: the wall's records read (it hands over once Start's hold has passed too)
+        public static void Ready()
+        {
+            if (_state == null) return;
+            AppFlowRule.Ready(_state, _config);
+            Apply();
+        }
+
+        // Start again as it would show now (the POI Editor's row demo; first: a first run, the pages after it)
         public static void ShowStartAgain(bool first)
         {
             if (_state == null || _host == null) return;
             _state.StartFirst = first;
             _state.StartTimer = false;
+            _state.StartHeld = false;
             AppScreens.Router.Go(RouterRule.Start, RouterRule.Closed, true);
             _host.Redraw(RouterRule.Start);
         }
 
         // The wall's screens settings changed under the running app (the POI Editor's live push): the launch plays again as the next
-        // one would. Show Start Off: the wall at once. Else Start, redrawn from the new settings: with its button for a visitor who
-        // never passed the first pages, else the loading screen, which holds and hands over
+        // one would. Show Start Off: the wall at once. Else Start, redrawn from the new settings, which holds and hands over
         public static void UseSettings(AppScreensSettings settings)
         {
             if (_state == null || _config == null || _host == null) return;
@@ -240,7 +243,7 @@ namespace TileStories.AppShell
             }
             bool first = _state.Visitor.Pages == null;
             ShowStartAgain(first);
-            if (first || _wall == null) return;
+            if (_wall == null) return;
             _state.StartTimer = true;
             _wall.StartCoroutine(HoldThenHandOver(_wall, _settings.start.hold, run));
         }
@@ -337,6 +340,7 @@ namespace TileStories.AppShell
             bool same = shown == _shown && _host.EntryPage != null;
             _shown = shown;
             if (n.Page == HelloPage) { if (!same || !(_host.EntryPage is HelloView)) _host.ShowEntry(MakeHello()); }
+            // - each Choose page is its own view (the look, the visit: "@look", "@visit")
             else if (n.Page == ChoosePage) { if (!same || !(_host.EntryPage is ChooseView)) _host.ShowEntry(MakeChoose(n.Question)); }
             else if (n.Page == CameraPage)
             {
@@ -351,15 +355,23 @@ namespace TileStories.AppShell
 
         private static bool Drawn(string page) => page == HelloPage || page == ChoosePage || page == CameraPage;
 
-        // Choose as the run shows it now: one question (one a page) or the run's questions; the quick icons; the profile's options
+        // The questions ChooseView draws today; Light or dark, the text size and the language stay on the quick icons until their
+        // sections come (the look and visit pages' own rows: M2bE step 5)
+        public static readonly IReadOnlyList<string> DrawnQuestions = new[] { OnboardingQuestions.Style, OnboardingQuestions.Audience, OnboardingQuestions.Length };
+
+        // Choose as the run shows it now: a page's questions ("@look", "@visit"), one question (one a page) or the run's questions; the
+        // quick icons; the profile's options
         public static ChooseView MakeChoose(string question)
         {
-            var qs = question != "" ? new List<string> { question } : new List<string>(_state != null && _state.Pages != null ? _state.Pages.Questions : new List<string>());
+            var all = new List<string>(_state != null && _state.Pages != null ? _state.Pages.Questions : new List<string>());
+            bool onPage = question != "" && question[0] == '@';
+            var qs = question == "" ? all : onPage ? ChooseRule.OnPage(all, AppScreens.Current.Sections, question.Substring(1)) : new List<string> { question };
+            qs = qs.FindAll(q => ((IList<string>)DrawnQuestions).Contains(q));
             var ctx = AppProfileHost.Context();
             var options = new ChooseOptions { Styles = ctx.Styles, Audiences = ctx.Audiences, Lengths = ctx.Lengths };
             bool quick = qs.Count > 1 || Settings.onboarding.layout != "each" || (qs.Count > 0 && qs[0] == OnboardingQuestions.Style);
             var view = new ChooseView(Picture(), qs, options, quick ? (System.Func<IReadOnlyList<QuickIcon>>)QuickIcons : null, Quick, Pick,
-                () => PagesNext(false), qs.Count == 1 && qs[0] == OnboardingQuestions.Audience ? (System.Action)SkipWho : PagesSkip);
+                () => PagesNext(false), qs.Count == 1 && qs[0] == OnboardingQuestions.Audience && !onPage ? (System.Action)SkipWho : PagesSkip, onPage);
             var r = _state != null ? _state.Pages : null;
             if (r != null) view.SetProgress(r.I, r.Run.Count);
             return view;
@@ -407,10 +419,10 @@ namespace TileStories.AppShell
             PagesNext(false);
         }
 
-        // The camera's page now: the demo's place (the wall's first named point), its buttons wired to the flow
+        // The camera's panel now: the demo's place (the wall's first named point), its buttons wired to the flow
         public static CameraPageView MakeCamera(bool off, bool direct)
         {
-            var view = new CameraPageView(Picture(), PlaceName(), CamAllow, PagesSkip, CamSettings, CamRetry, CamExplore);
+            var view = new CameraPageView(Picture(), PlaceName(), CamAllow, CamLater, CamSettings, CamOffGo);
             view.Show(off, direct);
             var r = _state != null ? _state.Pages : null;
             if (r != null) view.SetProgress(r.I, r.Run.Count);
@@ -425,7 +437,7 @@ namespace TileStories.AppShell
             return "";
         }
 
-        // Allow the camera: the phone's own request
+        // Turn on the camera: the phone's own request
         public static void CamAllow()
         {
             if (_state == null || _state.Pages == null) return;
@@ -442,7 +454,6 @@ namespace TileStories.AppShell
                 _asking = false;
                 if (_state == null || _state.Pages == null) return;
                 AppFlowRule.CamAnswer(_state, _config, allowed);
-                if (allowed) StartArWhenAllowed();
                 Apply();
             });
         }
@@ -456,20 +467,19 @@ namespace TileStories.AppShell
             CameraAccess.Port.OpenSettings();
         }
 
-        // Refused: Try again (the phone's request once more; a phone that stopped asking opens its Settings instead)
-        public static void CamRetry()
+        // Continue without camera: the wall's photo, the camera asked later (the wall's mark, Explore's row); Explore by noCam
+        public static void CamLater()
         {
             if (_state == null || _state.Pages == null) return;
-            if (CameraAccess.Port.StopsAsking) { CamSettings(); return; }
-            AppFlowRule.CamRetry(_state);
+            AppFlowRule.CamLater(_state, _config);
             Apply();
         }
 
-        // Refused: Explore without the camera (the pages end, Explore is home)
-        public static void CamExplore()
+        // Refused: Continue with the photo (the pages end on the wall's photo, or Explore by App > 1.3.4 > Without the camera)
+        public static void CamOffGo()
         {
             if (_state == null || _state.Pages == null) return;
-            AppFlowRule.CamExplore(_state, _config);
+            AppFlowRule.CamOffGo(_state, _config);
             Apply();
         }
 
@@ -483,18 +493,20 @@ namespace TileStories.AppShell
             {
                 _state.Camera = now == CameraPermission.Allowed ? CameraPermission.Allowed : CameraPermission.Denied;
                 AppFlowRule.CamBack(_state, _config);
-                StartArWhenAllowed();
                 Apply();
                 return;
             }
             if (_state.Pages == null && now == CameraPermission.Allowed && AppScreens.Router.View == RouterRule.Explore) CameraOnFromExplore();
         }
 
-        // Explore's row "Turn on the camera": the phone's request again (a phone that stopped asking: its Settings)
+        // Explore's row and the wall's mark "Turn on the camera": the camera's panel again over the wall (AppFlowRule.CamAgain)
         public static void TurnOnCamera()
         {
-            if (CameraAccess.Port.StopsAsking) { CameraAccess.Port.OpenSettings(); return; }
-            CameraAccess.Port.Ask(allowed => { if (allowed) CameraOnFromExplore(); });
+            if (_state == null || _config == null) return;
+            _state.Camera = CameraAccess.Port.State;
+            AppFlowRule.CamAgain(_state, _config);
+            _shown = "";
+            Apply();
         }
 
         private static void CameraOnFromExplore()
@@ -520,19 +532,27 @@ namespace TileStories.AppShell
             var view = new ConsentView(Picture(), AppConsent.AloneAge, AppConsent.StudyOn,
                 r => Answer(r.Answer == ConsentAnswer.Yes, r.Who), OpenPrivacy);
             view.ShowStep(step);
+            SetLanguages(view);
             return view;
         }
 
-        // Hello as the run shows it now: the pages' dots, the wall's languages
+        // Azu's welcome as the run shows it now: the pages' dots, the wall's languages, the two ways in (the tour's minutes wait for
+        // Routes, M10: its line is left out)
         public static HelloView MakeHello()
         {
-            var view = new HelloView(Picture(), () => PagesNext(false), () => PagesNext(true), PagesSkip);
+            var view = new HelloView(Picture(), () => PagesEntry(EntryGuided), () => PagesEntry(EntryOwn));
             var r = _state != null ? _state.Pages : null;
             if (r != null) view.SetProgress(r.I, r.Run.Count);
+            SetLanguages(view);
+            return view;
+        }
+
+        // The language chip at the top of a page (the wall's languages; shown with two or more)
+        private static void SetLanguages(EntryPageView view)
+        {
             var codes = new List<string>();
             foreach (var l in AppProfileHost.Languages().Languages) codes.Add(l.Code);
             view.SetLanguages(codes, AppWords.Language, PickLanguage);
-            return view;
         }
 
         // The consent answered (its page, or the privacy sheet's switch): the study's answer first (a Yes writes `app consent`, then
@@ -541,6 +561,9 @@ namespace TileStories.AppShell
         {
             if (yes) _wasChild = who == ConsentWho.GuardianAssent;
             AppMetrics.Session?.Answer(yes, who);
+            // - a child's yes (the guardian's, then the child's own): the next pages start on Playful and Fun (Lab L3h); an adult keeps
+            //   the defaults
+            if (yes && who == ConsentWho.GuardianAssent) ChildPresets();
             // - answered on its page (not the privacy sheet's switch later): the slot hears Yes as taken, No as not now
             if (_host != null && _host.EntryPage is ConsentView)
                 AppUnprompted.Host?.Answer("consent", yes ? UnpromptedOutcome.Taken : UnpromptedOutcome.NotNow);
@@ -588,7 +611,27 @@ namespace TileStories.AppShell
             else if (_host != null) _host.ShowEntry(MakeConsent(ConsentStep.Guardian));
         }
 
-        // Hello's Let's go (how: Show me how it works, remembered; the walk is Guide's, M5b)
+        // The child path's looks: Playful and Fun, as the visitor's own picks (Settings and the pages still change them)
+        private static void ChildPresets()
+        {
+            var service = AppProfileHost.Service;
+            if (service == null) return;
+            service.Set(ProfileService.Style, ChildPathPresets.Style, ProfileService.SettingsSource);
+            service.Set(ProfileService.Audience, ChildPathPresets.Audience, ProfileService.SettingsSource);
+            if (_state != null) _state.Audience = ChildPathPresets.Audience;
+        }
+
+        public const string EntryGuided = "guided", EntryOwn = "own";
+
+        // Azu's welcome answered: Guide me or On my own (the wall's welcome takes it once: AppFlowRule.TakeEntry)
+        public static void PagesEntry(string way)
+        {
+            if (_state == null || _state.Pages == null) return;
+            AppFlowRule.Entry(_state, _config, way);
+            Apply();
+        }
+
+        // Let's go on a Choose page (how: an authored "Next, and How to use the card" button, remembered; the walk is Guide's, M5b)
         public static void PagesNext(bool how)
         {
             if (_state == null || _state.Pages == null) return;
@@ -606,9 +649,10 @@ namespace TileStories.AppShell
         // The language chip on a page: the visitor's language, every word on the page redrawn at once
         private static void PickLanguage(string code) => AppProfileHost.Service?.Set(ProfileService.Lang, code, ProfileService.SettingsSource);
 
-        // Hand the rule's changes to the router's listeners
+        // Hand the rule's changes to the router's listeners; the rule's "ar.start" starts the wall's AR session
         private static void Flush()
         {
+            if (_state.Events.Contains("ar.start")) StartAr(true);
             var changes = _state.Changes.ToArray();
             _state.Changes.Clear();
             _state.Events.Clear();
@@ -624,6 +668,9 @@ namespace TileStories.AppShell
                     Visit = Int(store, GuideRegistrations.PagesVisit),
                     How = Int(store, GuideRegistrations.PagesHow) == 1,
                     Skipped = Int(store, GuideRegistrations.PagesSkipped) == 1,
+                    Entry = store.TryGet(GuideRegistrations.PagesEntry, out string entry) ? entry : "",
+                    EntryUsed = Int(store, GuideRegistrations.PagesEntryUsed) == 1,
+                    CamLater = Int(store, GuideRegistrations.PagesCamLater) == 1,
                 };
             return m;
         }
@@ -635,6 +682,9 @@ namespace TileStories.AppShell
             store.Set(GuideRegistrations.PagesVisit, m.Pages.Visit.ToString(CultureInfo.InvariantCulture));
             store.Set(GuideRegistrations.PagesHow, m.Pages.How ? "1" : "0");
             store.Set(GuideRegistrations.PagesSkipped, m.Pages.Skipped ? "1" : "0");
+            store.Set(GuideRegistrations.PagesEntry, m.Pages.Entry ?? "");
+            store.Set(GuideRegistrations.PagesEntryUsed, m.Pages.EntryUsed ? "1" : "0");
+            store.Set(GuideRegistrations.PagesCamLater, m.Pages.CamLater ? "1" : "0");
         }
 
         private static int Int(ICardStateStore store, string key) =>

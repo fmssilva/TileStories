@@ -68,7 +68,7 @@ namespace TileStories.AppShell
 
         // questions: the run's (one page: all; one a page: one); quickItems: the quick icons now (none when not shown)
         public ChooseView(Texture2D picture, IReadOnlyList<string> questions, ChooseOptions options, Func<IReadOnlyList<QuickIcon>> quickItems,
-            Action<string> quick, Action<string, string> pick, Action go, Action skip)
+            Action<string> quick, Action<string, string> pick, Action go, Action skip, bool page = false)
             : base(EntryBackdrop.Words, picture)
         {
             AddToClassList("chs");
@@ -78,7 +78,8 @@ namespace TileStories.AppShell
             _quick = quick;
             _pick = pick;
             _goAction = go;
-            Alone = _questions.Count == 1 && _questions[0] == OnboardingQuestions.Audience;
+            // - Who's exploring alone is its own screen, never a page of the two-page layout (the visit page keeps its Let's go)
+            Alone = !page && _questions.Count == 1 && _questions[0] == OnboardingQuestions.Audience;
             EnableInClassList(AloneClass, Alone);
             UIAccessibility.SetRoleAndLabel(this, "dialog", "");
             var words = El(Mid.contentContainer, "__chs");

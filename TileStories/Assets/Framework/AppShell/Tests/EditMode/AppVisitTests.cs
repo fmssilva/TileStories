@@ -45,11 +45,15 @@ namespace TileStories.Editor.Tests
         {
             Assert.AreEqual((0L, 0.0), (AppVisit.Clock.T0, AppVisit.Clock.ElapsedS), "not started: 0");
             AppLaunchHost.Begin(_store, new AppScreensSettings());
-            AppLaunchHost.StartGo();
+            AppLaunchHost.Hold();
+            Assert.AreEqual(0L, AppVisit.Clock.T0, "the hold alone: Start still shows");
+            AppLaunchHost.Ready();
             Assert.AreEqual(0L, AppVisit.Clock.T0, "the consent's page over the wall: the wall not shown yet");
             AppLaunchHost.Answer(false, ConsentWho.None);
-            _now = T + 5000;
             AppLaunchHost.PagesSkip();
+            Assert.AreEqual(0L, AppVisit.Clock.T0, "Skip lands on Azu's welcome: the pages still run");
+            _now = T + 5000;
+            AppLaunchHost.PagesEntry(AppLaunchHost.EntryOwn);
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View, "precondition: handed over");
             Assert.AreEqual(T + 5000, AppVisit.Clock.T0, "the wall's first showing starts the visit");
             _now = T + 65000;

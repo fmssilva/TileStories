@@ -35,8 +35,8 @@
       "key": "main_ask_line",
       "owner": "g:10s",
       "where": "Under the search's Ask row: the guide's line (round P10.7b; Fun's here, Expert's in its cell), said the first time the row shows in a visit. A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Not a place? Ask me about anything you see."}, {"key": "pt|expert", "value": "Não é um lugar? Pergunte-me sobre o que estiver a ver."}, {"key": "en|fun", "value": "Not a place? Ask me, and I'll tell you all about what you see!"}, {"key": "pt|fun", "value": "Não é um lugar? Pergunta-me, e eu conto-te tudo sobre o que vês!"}],
-      "lab": [{"key": "en|expert", "value": "Not a place? Ask me about anything you see."}, {"key": "pt|expert", "value": "Não é um lugar? Pergunte-me sobre o que estiver a ver."}, {"key": "en|fun", "value": "Not a place? Ask me, and I'll tell you all about what you see!"}, {"key": "pt|fun", "value": "Não é um lugar? Pergunta-me, e eu conto-te tudo sobre o que vês!"}]
+      "cells": [{"key": "en|expert", "value": "Not a place? Ask me about anything you see."}, {"key": "pt|expert", "value": "Não é um lugar? Pergunta-me sobre o que estiveres a ver."}, {"key": "en|fun", "value": "Not a place? Ask me, and I'll tell you all about what you see!"}, {"key": "pt|fun", "value": "Não é um lugar? Pergunta-me, e eu conto-te tudo sobre o que vês!"}],
+      "lab": [{"key": "en|expert", "value": "Not a place? Ask me about anything you see."}, {"key": "pt|expert", "value": "Não é um lugar? Pergunta-me sobre o que estiveres a ver."}, {"key": "en|fun", "value": "Not a place? Ask me, and I'll tell you all about what you see!"}, {"key": "pt|fun", "value": "Não é um lugar? Pergunta-me, e eu conto-te tudo sobre o que vês!"}]
     },
     {
       "key": "find_rows",
@@ -49,15 +49,15 @@
       "key": "find_none",
       "owner": "g:10s",
       "where": "Nothing on the wall matches the words typed: the guide's line (round P10.7b), said the first time it shows in a visit; then Did you mean and the Ask row. A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Nothing on the wall goes by that name. Try a church or the river, or ask me."}, {"key": "pt|expert", "value": "Nada na parede tem esse nome. Experimente uma igreja ou o rio, ou pergunte-me."}, {"key": "en|fun", "value": "Hmm, I can't find that on the wall. Try a church or the river, or ask me!"}, {"key": "pt|fun", "value": "Hum, não encontro isso na parede. Experimenta uma igreja ou o rio, ou pergunta-me!"}],
-      "lab": [{"key": "en|expert", "value": "Nothing on the wall goes by that name. Try a church or the river, or ask me."}, {"key": "pt|expert", "value": "Nada na parede tem esse nome. Experimente uma igreja ou o rio, ou pergunte-me."}, {"key": "en|fun", "value": "Hmm, I can't find that on the wall. Try a church or the river, or ask me!"}, {"key": "pt|fun", "value": "Hum, não encontro isso na parede. Experimenta uma igreja ou o rio, ou pergunta-me!"}]
+      "cells": [{"key": "en|expert", "value": "Nothing on the wall goes by that name. Try a church or the river, or ask me."}, {"key": "pt|expert", "value": "Nada na parede tem esse nome. Experimenta uma igreja ou o rio, ou pergunta-me."}, {"key": "en|fun", "value": "Hmm, I can't find that on the wall. Try a church or the river, or ask me!"}, {"key": "pt|fun", "value": "Hum, não encontro isso na parede. Experimenta uma igreja ou o rio, ou pergunta-me!"}],
+      "lab": [{"key": "en|expert", "value": "Nothing on the wall goes by that name. Try a church or the river, or ask me."}, {"key": "pt|expert", "value": "Nada na parede tem esse nome. Experimenta uma igreja ou o rio, ou pergunta-me."}, {"key": "en|fun", "value": "Hmm, I can't find that on the wall. Try a church or the river, or ask me!"}, {"key": "pt|fun", "value": "Hum, não encontro isso na parede. Experimenta uma igreja ou o rio, ou pergunta-me!"}]
     },
     {
       "key": "find_mean",
       "owner": "g:10s",
       "where": "Above the one row the typo rule finds when nothing matches exactly.",
-      "cells": [{"key": "en|expert", "value": "Did you mean…"}, {"key": "pt|expert", "value": "Queria dizer…"}, {"key": "en|fun", "value": "Did you mean…"}, {"key": "pt|fun", "value": "Querias dizer…"}],
-      "lab": [{"key": "en|expert", "value": "Did you mean…"}, {"key": "pt|expert", "value": "Queria dizer…"}, {"key": "en|fun", "value": "Did you mean…"}, {"key": "pt|fun", "value": "Querias dizer…"}]
+      "cells": [{"key": "en|expert", "value": "Did you mean…"}, {"key": "pt|expert", "value": "Querias dizer…"}, {"key": "en|fun", "value": "Did you mean…"}, {"key": "pt|fun", "value": "Querias dizer…"}],
+      "lab": [{"key": "en|expert", "value": "Did you mean…"}, {"key": "pt|expert", "value": "Querias dizer…"}, {"key": "en|fun", "value": "Did you mean…"}, {"key": "pt|fun", "value": "Querias dizer…"}]
     },
     {
       "key": "find_recent_t",
@@ -70,8 +70,8 @@
       "key": "find_recent_empty",
       "owner": "g:10s",
       "where": "Recent, with nothing in it yet (Expert): the guide's line (round P10.7b), said the first time it shows in a visit. A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Your searches will wait here, so you can return to a place in one tap."}, {"key": "pt|expert", "value": "As suas pesquisas ficam aqui, para voltar a um lugar com um só toque."}, {"key": "en|fun", "value": "Your searches will wait for you here, so you can find a place again in one tap."}, {"key": "pt|fun", "value": "As tuas pesquisas ficam aqui à tua espera, para voltares a um lugar com um só toque."}],
-      "lab": [{"key": "en|expert", "value": "Your searches will wait here, so you can return to a place in one tap."}, {"key": "pt|expert", "value": "As suas pesquisas ficam aqui, para voltar a um lugar com um só toque."}, {"key": "en|fun", "value": "Your searches will wait for you here, so you can find a place again in one tap."}, {"key": "pt|fun", "value": "As tuas pesquisas ficam aqui à tua espera, para voltares a um lugar com um só toque."}]
+      "cells": [{"key": "en|expert", "value": "Your searches will wait here, so you can return to a place in one tap."}, {"key": "pt|expert", "value": "As tuas pesquisas ficam aqui, para voltares a um lugar com um só toque."}, {"key": "en|fun", "value": "Your searches will wait for you here, so you can find a place again in one tap."}, {"key": "pt|fun", "value": "As tuas pesquisas ficam aqui à tua espera, para voltares a um lugar com um só toque."}],
+      "lab": [{"key": "en|expert", "value": "Your searches will wait here, so you can return to a place in one tap."}, {"key": "pt|expert", "value": "As tuas pesquisas ficam aqui, para voltares a um lugar com um só toque."}, {"key": "en|fun", "value": "Your searches will wait for you here, so you can find a place again in one tap."}, {"key": "pt|fun", "value": "As tuas pesquisas ficam aqui à tua espera, para voltares a um lugar com um só toque."}]
     },
     {
       "key": "find_recent_rm",
@@ -112,8 +112,8 @@
       "key": "find_map_slide",
       "owner": "g:10s",
       "where": "The search map's caption, the field empty (round P10.7c): the strip at the panel's foot opens the loupe.",
-      "cells": [{"key": "en|expert", "value": "Slide along the map to look closer"}, {"key": "pt|expert", "value": "Deslize no mapa para ver de perto"}, {"key": "en|fun", "value": "Slide along the map to look closer"}, {"key": "pt|fun", "value": "Desliza no mapa para ver de perto"}],
-      "lab": [{"key": "en|expert", "value": "Slide along the map to look closer"}, {"key": "pt|expert", "value": "Deslize no mapa para ver de perto"}, {"key": "en|fun", "value": "Slide along the map to look closer"}, {"key": "pt|fun", "value": "Desliza no mapa para ver de perto"}]
+      "cells": [{"key": "en|expert", "value": "Slide along the map to look closer"}, {"key": "pt|expert", "value": "Desliza no mapa para ver de perto"}, {"key": "en|fun", "value": "Slide along the map to look closer"}, {"key": "pt|fun", "value": "Desliza no mapa para ver de perto"}],
+      "lab": [{"key": "en|expert", "value": "Slide along the map to look closer"}, {"key": "pt|expert", "value": "Desliza no mapa para ver de perto"}, {"key": "en|fun", "value": "Slide along the map to look closer"}, {"key": "pt|fun", "value": "Desliza no mapa para ver de perto"}]
     },
     {
       "key": "find_map_hits",
@@ -126,8 +126,8 @@
       "key": "find_map_aria",
       "owner": "g:10s",
       "where": "The strip for screen readers: one adjustable element ({0}: the places found).",
-      "cells": [{"key": "en|expert", "value": "Wall map, {0} found. Double-tap to open the magnifier."}, {"key": "pt|expert", "value": "Mapa da parede, {0} encontrados. Toque duas vezes para abrir a lupa."}, {"key": "en|fun", "value": "Wall map, {0} found. Double-tap to open the magnifier."}, {"key": "pt|fun", "value": "Mapa da parede, {0} encontrados. Toca duas vezes para abrir a lupa."}],
-      "lab": [{"key": "en|expert", "value": "Wall map, {0} found. Double-tap to open the magnifier."}, {"key": "pt|expert", "value": "Mapa da parede, {0} encontrados. Toque duas vezes para abrir a lupa."}, {"key": "en|fun", "value": "Wall map, {0} found. Double-tap to open the magnifier."}, {"key": "pt|fun", "value": "Mapa da parede, {0} encontrados. Toca duas vezes para abrir a lupa."}]
+      "cells": [{"key": "en|expert", "value": "Wall map, {0} found. Double-tap to open the magnifier."}, {"key": "pt|expert", "value": "Mapa da parede, {0} encontrados. Toca duas vezes para abrir a lupa."}, {"key": "en|fun", "value": "Wall map, {0} found. Double-tap to open the magnifier."}, {"key": "pt|fun", "value": "Mapa da parede, {0} encontrados. Toca duas vezes para abrir a lupa."}],
+      "lab": [{"key": "en|expert", "value": "Wall map, {0} found. Double-tap to open the magnifier."}, {"key": "pt|expert", "value": "Mapa da parede, {0} encontrados. Toca duas vezes para abrir a lupa."}, {"key": "en|fun", "value": "Wall map, {0} found. Double-tap to open the magnifier."}, {"key": "pt|fun", "value": "Mapa da parede, {0} encontrados. Toca duas vezes para abrir a lupa."}]
     },
     {
       "key": "find_map_empty",
@@ -196,22 +196,22 @@
       "key": "find_none_filter",
       "owner": "g:10s",
       "where": "The filters leave no place for the words typed (or none at all): the guide's line (round P10.7c), said the first time it shows in a visit. A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Nothing matches with these filters on. Tap All to search the whole wall."}, {"key": "pt|expert", "value": "Nada corresponde com estes filtros. Toque em Todos para procurar em toda a parede."}, {"key": "en|fun", "value": "Nothing like that with these filters on. Tap All, and we'll look all over the wall!"}, {"key": "pt|fun", "value": "Nada assim com estes filtros. Toca em Todos, e procuramos pela parede toda!"}],
-      "lab": [{"key": "en|expert", "value": "Nothing matches with these filters on. Tap All to search the whole wall."}, {"key": "pt|expert", "value": "Nada corresponde com estes filtros. Toque em Todos para procurar em toda a parede."}, {"key": "en|fun", "value": "Nothing like that with these filters on. Tap All, and we'll look all over the wall!"}, {"key": "pt|fun", "value": "Nada assim com estes filtros. Toca em Todos, e procuramos pela parede toda!"}]
+      "cells": [{"key": "en|expert", "value": "Nothing matches with these filters on. Tap All to search the whole wall."}, {"key": "pt|expert", "value": "Nada corresponde com estes filtros. Toca em Todos para procurar em toda a parede."}, {"key": "en|fun", "value": "Nothing like that with these filters on. Tap All, and we'll look all over the wall!"}, {"key": "pt|fun", "value": "Nada assim com estes filtros. Toca em Todos, e procuramos pela parede toda!"}],
+      "lab": [{"key": "en|expert", "value": "Nothing matches with these filters on. Tap All to search the whole wall."}, {"key": "pt|expert", "value": "Nada corresponde com estes filtros. Toca em Todos para procurar em toda a parede."}, {"key": "en|fun", "value": "Nothing like that with these filters on. Tap All, and we'll look all over the wall!"}, {"key": "pt|fun", "value": "Nada assim com estes filtros. Toca em Todos, e procuramos pela parede toda!"}]
     },
     {
       "key": "find_loupe_hint",
       "owner": "g:10s",
       "where": "The search map's caption, the first time it shows in a visit: the guide's hint (round P10.7c). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Slide your finger along the little map to look closer at any part of the wall."}, {"key": "pt|expert", "value": "Deslize o dedo pelo pequeno mapa para ver de perto qualquer parte da parede."}, {"key": "en|fun", "value": "Slide your finger along the little map, and I'll show you that bit up close!"}, {"key": "pt|fun", "value": "Desliza o dedo pelo mapinha, e eu mostro-te esse pedaço bem de perto!"}],
-      "lab": [{"key": "en|expert", "value": "Slide your finger along the little map to look closer at any part of the wall."}, {"key": "pt|expert", "value": "Deslize o dedo pelo pequeno mapa para ver de perto qualquer parte da parede."}, {"key": "en|fun", "value": "Slide your finger along the little map, and I'll show you that bit up close!"}, {"key": "pt|fun", "value": "Desliza o dedo pelo mapinha, e eu mostro-te esse pedaço bem de perto!"}]
+      "cells": [{"key": "en|expert", "value": "Slide your finger along the little map to look closer at any part of the wall."}, {"key": "pt|expert", "value": "Desliza o dedo pelo pequeno mapa para ver de perto qualquer parte da parede."}, {"key": "en|fun", "value": "Slide your finger along the little map, and I'll show you that bit up close!"}, {"key": "pt|fun", "value": "Desliza o dedo pelo mapinha, e eu mostro-te esse pedaço bem de perto!"}],
+      "lab": [{"key": "en|expert", "value": "Slide your finger along the little map to look closer at any part of the wall."}, {"key": "pt|expert", "value": "Desliza o dedo pelo pequeno mapa para ver de perto qualquer parte da parede."}, {"key": "en|fun", "value": "Slide your finger along the little map, and I'll show you that bit up close!"}, {"key": "pt|fun", "value": "Desliza o dedo pelo mapinha, e eu mostro-te esse pedaço bem de perto!"}]
     },
     {
       "key": "find_hint",
       "owner": "g:10s",
       "where": "Search during a game (round P10.7e, S8): the warm row in place of a game's answer the visitor typed; a tap gives the game's next hint. Said the first time it shows in a visit. A new voice line.",
-      "cells": [{"key": "en|expert", "value": "That one is part of the game. Would you like a clue?"}, {"key": "pt|expert", "value": "Esse faz parte do jogo. Quer uma pista?"}, {"key": "en|fun", "value": "Shh, that's one we're hunting! Want a little hint?"}, {"key": "pt|fun", "value": "Chiu, esse é um dos que andamos a procurar! Queres uma pista?"}],
-      "lab": [{"key": "en|expert", "value": "That one is part of the game. Would you like a clue?"}, {"key": "pt|expert", "value": "Esse faz parte do jogo. Quer uma pista?"}, {"key": "en|fun", "value": "Shh, that's one we're hunting! Want a little hint?"}, {"key": "pt|fun", "value": "Chiu, esse é um dos que andamos a procurar! Queres uma pista?"}]
+      "cells": [{"key": "en|expert", "value": "That one is part of the game. Would you like a clue?"}, {"key": "pt|expert", "value": "Esse faz parte do jogo. Queres uma pista?"}, {"key": "en|fun", "value": "Shh, that's one we're hunting! Want a little hint?"}, {"key": "pt|fun", "value": "Chiu, esse é um dos que andamos a procurar! Queres uma pista?"}],
+      "lab": [{"key": "en|expert", "value": "That one is part of the game. Would you like a clue?"}, {"key": "pt|expert", "value": "Esse faz parte do jogo. Queres uma pista?"}, {"key": "en|fun", "value": "Shh, that's one we're hunting! Want a little hint?"}, {"key": "pt|fun", "value": "Chiu, esse é um dos que andamos a procurar! Queres uma pista?"}]
     },
     {
       "key": "find_mic",
@@ -231,8 +231,8 @@
       "key": "find_mic_none",
       "owner": "g:10s",
       "where": "Under the field when the phone's microphone cannot listen (blocked or missing): typing still works.",
-      "cells": [{"key": "en|expert", "value": "The microphone is not available. You can type instead."}, {"key": "pt|expert", "value": "O microfone não está disponível. Pode escrever."}, {"key": "en|fun", "value": "The microphone can't listen right now. You can type instead!"}, {"key": "pt|fun", "value": "O microfone não pode ouvir agora. Podes escrever!"}],
-      "lab": [{"key": "en|expert", "value": "The microphone is not available. You can type instead."}, {"key": "pt|expert", "value": "O microfone não está disponível. Pode escrever."}, {"key": "en|fun", "value": "The microphone can't listen right now. You can type instead!"}, {"key": "pt|fun", "value": "O microfone não pode ouvir agora. Podes escrever!"}]
+      "cells": [{"key": "en|expert", "value": "The microphone is not available. You can type instead."}, {"key": "pt|expert", "value": "O microfone não está disponível. Podes escrever."}, {"key": "en|fun", "value": "The microphone can't listen right now. You can type instead!"}, {"key": "pt|fun", "value": "O microfone não pode ouvir agora. Podes escrever!"}],
+      "lab": [{"key": "en|expert", "value": "The microphone is not available. You can type instead."}, {"key": "pt|expert", "value": "O microfone não está disponível. Podes escrever."}, {"key": "en|fun", "value": "The microphone can't listen right now. You can type instead!"}, {"key": "pt|fun", "value": "O microfone não pode ouvir agora. Podes escrever!"}]
     },
     {
       "key": "find_det_eye",

@@ -13,9 +13,9 @@
     {
       "key": "fb_consent_title",
       "owner": "ap:feedback",
-      "where": "The consent's title.",
-      "cells": [{"key": "en", "value": "Help us make this visit better?"}, {"key": "pt", "value": "Ajudas-nos a melhorar esta visita?"}],
-      "lab": [{"key": "en", "value": "Help us make this visit better?"}, {"key": "pt", "value": "Ajudas-nos a melhorar esta visita?"}]
+      "where": "The consent's title: the question.",
+      "cells": [{"key": "en", "value": "Can we collect usage metrics to improve the app?"}, {"key": "pt", "value": "Podemos recolher métricas de uso para melhorar a app?"}],
+      "lab": [{"key": "en", "value": "Can we collect usage metrics to improve the app?"}, {"key": "pt", "value": "Podemos recolher métricas de uso para melhorar a app?"}]
     },
     {
       "key": "fb_consent_line",
@@ -34,16 +34,16 @@
     {
       "key": "fb_consent_yes",
       "owner": "ap:feedback",
-      "where": "The consent's yes.",
-      "cells": [{"key": "en", "value": "Yes, count it"}, {"key": "pt", "value": "Sim, podem contar"}],
-      "lab": [{"key": "en", "value": "Yes, count it"}, {"key": "pt", "value": "Sim, podem contar"}]
+      "where": "The consent's yes (on the right, the positive colour; the same size as No).",
+      "cells": [{"key": "en", "value": "Yes, I agree"}, {"key": "pt", "value": "Sim, aceito"}],
+      "lab": [{"key": "en", "value": "Yes, I agree"}, {"key": "pt", "value": "Sim, aceito"}]
     },
     {
       "key": "fb_consent_no",
       "owner": "ap:feedback",
-      "where": "The consent's no: nothing is measured this visit.",
-      "cells": [{"key": "en", "value": "No thanks"}, {"key": "pt", "value": "Não, obrigado"}],
-      "lab": [{"key": "en", "value": "No thanks"}, {"key": "pt", "value": "Não, obrigado"}]
+      "where": "The consent's no: nothing is measured this visit (on the left, a real button the same size as Yes).",
+      "cells": [{"key": "en", "value": "No, thanks"}, {"key": "pt", "value": "Não, obrigado"}],
+      "lab": [{"key": "en", "value": "No, thanks"}, {"key": "pt", "value": "Não, obrigado"}]
     },
     {
       "key": "fb_foot_more",
@@ -429,6 +429,83 @@
       "where": "The privacy sheet: the heading over the camera's line.",
       "cells": [{"key": "en", "value": "The camera"}, {"key": "pt", "value": "A câmara"}],
       "lab": [{"key": "en", "value": "The camera"}, {"key": "pt", "value": "A câmara"}]
+    },
+    {
+      "key": "fb_consent_ai",
+      "owner": "ap:feedback",
+      "where": "The consent's small print: Ask's questions go to an AI service, whatever the answer (so We never collect stays true).",
+      "cells": [{"key": "en", "value": "What you ask {name} goes to an AI service, only to answer you."}, {"key": "pt", "value": "O que perguntas ao {name} vai a um serviço de IA, só para te responder."}],
+      "lab": [{"key": "en", "value": "What you ask {name} goes to an AI service, only to answer you."}, {"key": "pt", "value": "O que perguntas ao {name} vai a um serviço de IA, só para te responder."}]
+    },
+    {
+      "key": "fb_consent_h_yes",
+      "owner": "ap:feedback",
+      "where": "The consent: the heading over what a yes collects.",
+      "cells": [{"key": "en", "value": "We collect"}, {"key": "pt", "value": "Recolhemos"}],
+      "lab": [{"key": "en", "value": "We collect"}, {"key": "pt", "value": "Recolhemos"}]
+    },
+    {
+      "key": "fb_consent_y1",
+      "owner": "ap:feedback",
+      "where": "What a yes collects (1).",
+      "cells": [{"key": "en", "value": "What you open, and for how long"}, {"key": "pt", "value": "O que abres, e durante quanto tempo"}],
+      "lab": [{"key": "en", "value": "What you open, and for how long"}, {"key": "pt", "value": "O que abres, e durante quanto tempo"}]
+    },
+    {
+      "key": "fb_consent_y2",
+      "owner": "ap:feedback",
+      "where": "What a yes collects (2): the crash reports.",
+      "cells": [{"key": "en", "value": "When something goes wrong"}, {"key": "pt", "value": "Quando algo corre mal"}],
+      "lab": [{"key": "en", "value": "When something goes wrong"}, {"key": "pt", "value": "Quando algo corre mal"}]
+    },
+    {
+      "key": "fb_consent_y3",
+      "owner": "ap:feedback",
+      "where": "What a yes collects (3).",
+      "cells": [{"key": "en", "value": "Your choices in the app"}, {"key": "pt", "value": "As tuas escolhas na app"}],
+      "lab": [{"key": "en", "value": "Your choices in the app"}, {"key": "pt", "value": "As tuas escolhas na app"}]
+    },
+    {
+      "key": "fb_consent_h_no",
+      "owner": "ap:feedback",
+      "where": "The consent: the heading over what is never collected.",
+      "cells": [{"key": "en", "value": "We never collect"}, {"key": "pt", "value": "Nunca recolhemos"}],
+      "lab": [{"key": "en", "value": "We never collect"}, {"key": "pt", "value": "Nunca recolhemos"}]
+    },
+    {
+      "key": "fb_consent_n1",
+      "owner": "ap:feedback",
+      "where": "Never collected (1).",
+      "cells": [{"key": "en", "value": "Your name or who you are"}, {"key": "pt", "value": "O teu nome ou quem és"}],
+      "lab": [{"key": "en", "value": "Your name or who you are"}, {"key": "pt", "value": "O teu nome ou quem és"}]
+    },
+    {
+      "key": "fb_consent_n2",
+      "owner": "ap:feedback",
+      "where": "Never collected (2).",
+      "cells": [{"key": "en", "value": "Photos, the camera or your voice"}, {"key": "pt", "value": "Fotos, a câmara ou a tua voz"}],
+      "lab": [{"key": "en", "value": "Photos, the camera or your voice"}, {"key": "pt", "value": "Fotos, a câmara ou a tua voz"}]
+    },
+    {
+      "key": "fb_consent_n3",
+      "owner": "ap:feedback",
+      "where": "Never collected (3).",
+      "cells": [{"key": "en", "value": "Where you are"}, {"key": "pt", "value": "Onde estás"}],
+      "lab": [{"key": "en", "value": "Where you are"}, {"key": "pt", "value": "Onde estás"}]
+    },
+    {
+      "key": "fb_consent_promise",
+      "owner": "ap:feedback",
+      "where": "The consent's promise, over the buttons.",
+      "cells": [{"key": "en", "value": "All anonymous. We never sell or share it, and the app works the same either way."}, {"key": "pt", "value": "Tudo anónimo. Não vendemos nem partilhamos, e a app funciona igual com sim ou não."}],
+      "lab": [{"key": "en", "value": "All anonymous. We never sell or share it, and the app works the same either way."}, {"key": "pt", "value": "Tudo anónimo. Não vendemos nem partilhamos, e a app funciona igual com sim ou não."}]
+    },
+    {
+      "key": "fb_guardian_why",
+      "owner": "ap:feedback",
+      "where": "The guardian's consent: why this page exists ({0}: the age a visitor may say yes alone, App › Feedback › ages; study mode the study's).",
+      "cells": [{"key": "en", "value": "Under {0}, you decide."}, {"key": "pt", "value": "Para menores de {0} anos, és tu quem decide."}],
+      "lab": [{"key": "en", "value": "Under {0}, you decide."}, {"key": "pt", "value": "Para menores de {0} anos, és tu quem decide."}]
     }
   ]
 }

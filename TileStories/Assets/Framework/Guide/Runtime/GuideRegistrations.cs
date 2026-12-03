@@ -12,7 +12,8 @@ namespace TileStories.Guide
         // The slice's keys, every one under the prefix the slice declares
         public const string Prefix = "ts.guidance.";
         public const string Visits = Prefix + "visits";
-        public const string PagesVisit = Prefix + "pages.visit", PagesHow = Prefix + "pages.how", PagesSkipped = Prefix + "pages.skipped";
+        public const string PagesVisit = Prefix + "pages.visit", PagesHow = Prefix + "pages.how", PagesSkipped = Prefix + "pages.skipped",
+            PagesEntry = Prefix + "pages.entry", PagesEntryUsed = Prefix + "pages.entry_used", PagesCamLater = Prefix + "pages.cam_later";
 
         // guidance: how many launches, and how the first pages ended (seen at which visit, Show me how it works, Skip)
         public static void Register(SaveSliceRegistry slices) =>

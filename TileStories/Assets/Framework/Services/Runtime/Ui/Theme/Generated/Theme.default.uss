@@ -407,6 +407,8 @@
     --ts-system-info: rgb(157, 180, 245);
     --ts-system-warn: rgb(240, 160, 75);
     --ts-system-ok: rgb(127, 203, 131);
+    --ts-positive: rgb(47, 122, 75);
+    --ts-on-positive: rgb(255, 255, 255);
     /* The rim's metal band, the band the moving light rides (_3.3 S4a: wider in light so the light reads) */
     --ts-rim-band: 3px;
     /* The rim light's width in degrees of its turn (R11 v3: narrower on dark metal) */
@@ -718,6 +720,8 @@
     --ts-system-info: rgb(30, 58, 138);
     --ts-system-warn: rgb(163, 84, 0);
     --ts-system-ok: rgb(46, 125, 50);
+    --ts-positive: rgb(127, 203, 147);
+    --ts-on-positive: rgb(14, 26, 18);
     --ts-rim-band: 1px;
     --ts-rim-sweep-arc: 40;
     --ts-app-glass-blur: 24;
@@ -818,6 +822,8 @@
     --ts-system-info: rgb(175, 192, 255);
     --ts-system-warn: rgb(255, 180, 92);
     --ts-system-ok: rgb(143, 217, 154);
+    --ts-positive: rgb(30, 125, 69);
+    --ts-on-positive: rgb(255, 255, 255);
 }
 
 .ts-app.ts-theme-default.ts-style-playful.ts-mode-dark {
@@ -844,6 +850,8 @@
     --ts-system-info: rgb(37, 70, 200);
     --ts-system-warn: rgb(163, 84, 0);
     --ts-system-ok: rgb(46, 125, 50);
+    --ts-positive: rgb(111, 219, 152);
+    --ts-on-positive: rgb(15, 36, 24);
 }
 
 .ts-app.ts-theme-default.ts-style-playful {

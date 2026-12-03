@@ -7,8 +7,8 @@
       "key": "tour_promise",
       "owner": "gd:i:quizpromise",
       "where": "The quiz promise, after the introduction (Games on the tour): the star appears at the end of the progress line.",
-      "cells": [{"key": "en|expert", "value": "Want three tough questions at the end?"}, {"key": "pt|expert", "value": "Quer três perguntas difíceis no fim?"}, {"key": "en|fun", "value": "Just so you know: at the end I'll ask you three questions. Pay attention ;)"}, {"key": "pt|fun", "value": "Só para saber: no fim faço-lhe três perguntas. Esteja atento ;)"}],
-      "lab": [{"key": "en|expert", "value": "Want three tough questions at the end?"}, {"key": "pt|expert", "value": "Quer três perguntas difíceis no fim?"}, {"key": "en|fun", "value": "Just so you know: at the end I'll ask you three questions. Pay attention ;)"}, {"key": "pt|fun", "value": "Só para saber: no fim faço-lhe três perguntas. Esteja atento ;)"}]
+      "cells": [{"key": "en|expert", "value": "Want three tough questions at the end?"}, {"key": "pt|expert", "value": "Queres três perguntas difíceis no fim?"}, {"key": "en|fun", "value": "Just so you know: at the end I'll ask you three questions. Pay attention ;)"}, {"key": "pt|fun", "value": "Só para saber: no fim faço-te três perguntas. Está atento ;)"}],
+      "lab": [{"key": "en|expert", "value": "Want three tough questions at the end?"}, {"key": "pt|expert", "value": "Queres três perguntas difíceis no fim?"}, {"key": "en|fun", "value": "Just so you know: at the end I'll ask you three questions. Pay attention ;)"}, {"key": "pt|fun", "value": "Só para saber: no fim faço-te três perguntas. Está atento ;)"}]
     },
     {
       "key": "tour_deal",
@@ -112,8 +112,8 @@
       "key": "tour_showme",
       "owner": "gd:i:quizfinale",
       "where": "After a wrong answer: the chip that goes to the block the question came from.",
-      "cells": [{"key": "en", "value": "Show me"}, {"key": "pt", "value": "Mostre-me"}],
-      "lab": [{"key": "en", "value": "Show me"}, {"key": "pt", "value": "Mostre-me"}]
+      "cells": [{"key": "en", "value": "Show me"}, {"key": "pt", "value": "Mostra-me"}],
+      "lab": [{"key": "en", "value": "Show me"}, {"key": "pt", "value": "Mostra-me"}]
     },
     {
       "key": "tour_next_q",
@@ -147,15 +147,15 @@
       "key": "tour_tapsay",
       "owner": "gd:i:quizfinale",
       "where": "Under the choices when the mic is allowed: answers by tap always, voice as an extra.",
-      "cells": [{"key": "en", "value": "Tap your answer, or say it"}, {"key": "pt", "value": "Toque na resposta, ou diga-a"}],
-      "lab": [{"key": "en", "value": "Tap your answer, or say it"}, {"key": "pt", "value": "Toque na resposta, ou diga-a"}]
+      "cells": [{"key": "en", "value": "Tap your answer, or say it"}, {"key": "pt", "value": "Toca na resposta, ou di-la"}],
+      "lab": [{"key": "en", "value": "Tap your answer, or say it"}, {"key": "pt", "value": "Toca na resposta, ou di-la"}]
     },
     {
       "key": "tour_tap",
       "owner": "gd:i:quizfinale",
       "where": "Under the choices without the mic.",
-      "cells": [{"key": "en", "value": "Tap your answer"}, {"key": "pt", "value": "Toque na resposta"}],
-      "lab": [{"key": "en", "value": "Tap your answer"}, {"key": "pt", "value": "Toque na resposta"}]
+      "cells": [{"key": "en", "value": "Tap your answer"}, {"key": "pt", "value": "Toca na resposta"}],
+      "lab": [{"key": "en", "value": "Tap your answer"}, {"key": "pt", "value": "Toca na resposta"}]
     },
     {
       "key": "tour_score_all",
@@ -182,15 +182,15 @@
       "key": "tour_score_none",
       "owner": "gd:i:quizfinale",
       "where": "The score, none right: it still ends on what was learnt.",
-      "cells": [{"key": "en", "value": "Zero… but now you know {1} new things!"}, {"key": "pt", "value": "Zero… mas agora sabe {1} coisas novas!"}],
-      "lab": [{"key": "en", "value": "Zero… but now you know {1} new things!"}, {"key": "pt", "value": "Zero… mas agora sabe {1} coisas novas!"}]
+      "cells": [{"key": "en", "value": "Zero… but now you know {1} new things!"}, {"key": "pt", "value": "Zero… mas agora sabes {1} coisas novas!"}],
+      "lab": [{"key": "en", "value": "Zero… but now you know {1} new things!"}, {"key": "pt", "value": "Zero… mas agora sabes {1} coisas novas!"}]
     },
     {
       "key": "tour_best",
       "owner": "gd:i:quizfinale",
       "where": "The best score at this point, kept on the phone only.",
-      "cells": [{"key": "en", "value": "Your best here: {0} of {1}"}, {"key": "pt", "value": "O seu melhor aqui: {0} em {1}"}],
-      "lab": [{"key": "en", "value": "Your best here: {0} of {1}"}, {"key": "pt", "value": "O seu melhor aqui: {0} em {1}"}]
+      "cells": [{"key": "en", "value": "Your best here: {0} of {1}"}, {"key": "pt", "value": "O teu melhor aqui: {0} em {1}"}],
+      "lab": [{"key": "en", "value": "Your best here: {0} of {1}"}, {"key": "pt", "value": "O teu melhor aqui: {0} em {1}"}]
     },
     {
       "key": "tour_quiz_few",
@@ -210,29 +210,29 @@
       "key": "tour_menu_quiz",
       "owner": "gd:i:quizfinale",
       "where": "The ✦ menu after a stop: the promised quiz, from the steps heard; {0} how many.",
-      "cells": [{"key": "en", "value": "Your {0} questions"}, {"key": "pt", "value": "As suas {0} perguntas"}],
-      "lab": [{"key": "en", "value": "Your {0} questions"}, {"key": "pt", "value": "As suas {0} perguntas"}]
+      "cells": [{"key": "en", "value": "Your {0} questions"}, {"key": "pt", "value": "As tuas {0} perguntas"}],
+      "lab": [{"key": "en", "value": "Your {0} questions"}, {"key": "pt", "value": "As tuas {0} perguntas"}]
     },
     {
       "key": "tour_guess",
       "owner": "gd:i:guessyear",
       "where": "Guess the year, before the step that holds it (its question is the step's, in the Guide script).",
-      "cells": [{"key": "en", "value": "Before I tell you, a guess!"}, {"key": "pt", "value": "Antes de lhe dizer, um palpite!"}],
-      "lab": [{"key": "en", "value": "Before I tell you, a guess!"}, {"key": "pt", "value": "Antes de lhe dizer, um palpite!"}]
+      "cells": [{"key": "en", "value": "Before I tell you, a guess!"}, {"key": "pt", "value": "Antes de te dizer, um palpite!"}],
+      "lab": [{"key": "en", "value": "Before I tell you, a guess!"}, {"key": "pt", "value": "Antes de te dizer, um palpite!"}]
     },
     {
       "key": "tour_tellme",
       "owner": "gd:i:guessyear",
       "where": "The guess's button.",
-      "cells": [{"key": "en", "value": "Tell me"}, {"key": "pt", "value": "Diga-me"}],
-      "lab": [{"key": "en", "value": "Tell me"}, {"key": "pt", "value": "Diga-me"}]
+      "cells": [{"key": "en", "value": "Tell me"}, {"key": "pt", "value": "Diz-me"}],
+      "lab": [{"key": "en", "value": "Tell me"}, {"key": "pt", "value": "Diz-me"}]
     },
     {
       "key": "tour_guess_you",
       "owner": "gd:i:guessyear",
       "where": "The guess's pin.",
-      "cells": [{"key": "en", "value": "Your guess"}, {"key": "pt", "value": "O seu palpite"}],
-      "lab": [{"key": "en", "value": "Your guess"}, {"key": "pt", "value": "O seu palpite"}]
+      "cells": [{"key": "en", "value": "Your guess"}, {"key": "pt", "value": "O teu palpite"}],
+      "lab": [{"key": "en", "value": "Your guess"}, {"key": "pt", "value": "O teu palpite"}]
     },
     {
       "key": "tour_guess_it",
@@ -301,8 +301,8 @@
       "key": "tour_breather",
       "owner": "gd:i:water",
       "where": "The breather (Games on the tour): the mascot catches its breath and drinks.",
-      "cells": [{"key": "en", "value": "Enjoying it so far? Let me just catch my breath…"}, {"key": "pt", "value": "Está a gostar até agora? Deixe-me só recuperar o fôlego…"}],
-      "lab": [{"key": "en", "value": "Enjoying it so far? Let me just catch my breath…"}, {"key": "pt", "value": "Está a gostar até agora? Deixe-me só recuperar o fôlego…"}]
+      "cells": [{"key": "en", "value": "Enjoying it so far? Let me just catch my breath…"}, {"key": "pt", "value": "Estás a gostar até agora? Deixa-me só recuperar o fôlego…"}],
+      "lab": [{"key": "en", "value": "Enjoying it so far? Let me just catch my breath…"}, {"key": "pt", "value": "Estás a gostar até agora? Deixa-me só recuperar o fôlego…"}]
     },
     {
       "key": "tour_breather_ask",
@@ -350,8 +350,8 @@
       "key": "tour_word",
       "owner": "gd:i:dontsay",
       "where": "Don't say it!'s announce, at the seam before its span; {thing} the word (Places › Guide script).",
-      "cells": [{"key": "en", "value": "Just for fun: in this part I'll try not to say “{thing}”. If I say it, tap me so I know you're paying attention!"}, {"key": "pt", "value": "Só por diversão: nesta parte vou tentar não dizer “{thing}”. Se eu a disser, toque-me, para eu saber que está atento!"}],
-      "lab": [{"key": "en", "value": "Just for fun: in this part I'll try not to say “{thing}”. If I say it, tap me so I know you're paying attention!"}, {"key": "pt", "value": "Só por diversão: nesta parte vou tentar não dizer “{thing}”. Se eu a disser, toque-me, para eu saber que está atento!"}]
+      "cells": [{"key": "en", "value": "Just for fun: in this part I'll try not to say “{thing}”. If I say it, tap me so I know you're paying attention!"}, {"key": "pt", "value": "Só por diversão: nesta parte vou tentar não dizer “{thing}”. Se eu a disser, toca-me, para eu saber que estás atento!"}],
+      "lab": [{"key": "en", "value": "Just for fun: in this part I'll try not to say “{thing}”. If I say it, tap me so I know you're paying attention!"}, {"key": "pt", "value": "Só por diversão: nesta parte vou tentar não dizer “{thing}”. Se eu a disser, toca-me, para eu saber que estás atento!"}]
     },
     {
       "key": "tour_word_eye",
@@ -378,15 +378,15 @@
       "key": "tour_word_caught",
       "owner": "gd:i:dontsay",
       "where": "The pip by the word card after a catch; {0} how many.",
-      "cells": [{"key": "en", "value": "Caught {0}"}, {"key": "pt", "value": "Apanhou {0}"}],
-      "lab": [{"key": "en", "value": "Caught {0}"}, {"key": "pt", "value": "Apanhou {0}"}]
+      "cells": [{"key": "en", "value": "Caught {0}"}, {"key": "pt", "value": "Apanhaste {0}"}],
+      "lab": [{"key": "en", "value": "Caught {0}"}, {"key": "pt", "value": "Apanhaste {0}"}]
     },
     {
       "key": "tour_word_caughtme",
       "owner": "gd:i:dontsay",
       "where": "The mascot's 2-word aside at the end of the sentence after a catch (a bubble, the voice goes on).",
-      "cells": [{"key": "en", "value": "Caught me!"}, {"key": "pt", "value": "Apanhou-me!"}],
-      "lab": [{"key": "en", "value": "Caught me!"}, {"key": "pt", "value": "Apanhou-me!"}]
+      "cells": [{"key": "en", "value": "Caught me!"}, {"key": "pt", "value": "Apanhaste-me!"}],
+      "lab": [{"key": "en", "value": "Caught me!"}, {"key": "pt", "value": "Apanhaste-me!"}]
     },
     {
       "key": "tour_word_nope",
@@ -413,29 +413,29 @@
       "key": "tour_word_all",
       "owner": "gd:i:dontsay",
       "where": "The result: every slip caught, no false alarms; {0} how many.",
-      "cells": [{"key": "en", "value": "{0} times, and you caught me every time. Sharp ears!"}, {"key": "pt", "value": "{0} vezes, e apanhou-me sempre. Que ouvido!"}],
-      "lab": [{"key": "en", "value": "{0} times, and you caught me every time. Sharp ears!"}, {"key": "pt", "value": "{0} vezes, e apanhou-me sempre. Que ouvido!"}]
+      "cells": [{"key": "en", "value": "{0} times, and you caught me every time. Sharp ears!"}, {"key": "pt", "value": "{0} vezes, e apanhaste-me sempre. Que ouvido!"}],
+      "lab": [{"key": "en", "value": "{0} times, and you caught me every time. Sharp ears!"}, {"key": "pt", "value": "{0} vezes, e apanhaste-me sempre. Que ouvido!"}]
     },
     {
       "key": "tour_word_all1",
       "owner": "gd:i:dontsay",
       "where": "The result: the one slip caught.",
-      "cells": [{"key": "en", "value": "I said it once, and you caught me. Sharp ears!"}, {"key": "pt", "value": "Disse-a uma vez, e apanhou-me. Que ouvido!"}],
-      "lab": [{"key": "en", "value": "I said it once, and you caught me. Sharp ears!"}, {"key": "pt", "value": "Disse-a uma vez, e apanhou-me. Que ouvido!"}]
+      "cells": [{"key": "en", "value": "I said it once, and you caught me. Sharp ears!"}, {"key": "pt", "value": "Disse-a uma vez, e apanhaste-me. Que ouvido!"}],
+      "lab": [{"key": "en", "value": "I said it once, and you caught me. Sharp ears!"}, {"key": "pt", "value": "Disse-a uma vez, e apanhaste-me. Que ouvido!"}]
     },
     {
       "key": "tour_word_some",
       "owner": "gd:i:dontsay",
       "where": "The result: some caught; {0} said, {1} caught.",
-      "cells": [{"key": "en", "value": "I said it {0} times. You caught {1}!"}, {"key": "pt", "value": "Disse-a {0} vezes. Apanhou {1}!"}],
-      "lab": [{"key": "en", "value": "I said it {0} times. You caught {1}!"}, {"key": "pt", "value": "Disse-a {0} vezes. Apanhou {1}!"}]
+      "cells": [{"key": "en", "value": "I said it {0} times. You caught {1}!"}, {"key": "pt", "value": "Disse-a {0} vezes. Apanhaste {1}!"}],
+      "lab": [{"key": "en", "value": "I said it {0} times. You caught {1}!"}, {"key": "pt", "value": "Disse-a {0} vezes. Apanhaste {1}!"}]
     },
     {
       "key": "tour_word_none",
       "owner": "gd:i:dontsay",
       "where": "The result: none caught; {0} said.",
-      "cells": [{"key": "en", "value": "Hey, I said it {0} times and you didn't tap once!"}, {"key": "pt", "value": "Ei, disse-a {0} vezes e não tocou nem uma vez!"}],
-      "lab": [{"key": "en", "value": "Hey, I said it {0} times and you didn't tap once!"}, {"key": "pt", "value": "Ei, disse-a {0} vezes e não tocou nem uma vez!"}]
+      "cells": [{"key": "en", "value": "Hey, I said it {0} times and you didn't tap once!"}, {"key": "pt", "value": "Ei, disse-a {0} vezes e não tocaste nem uma vez!"}],
+      "lab": [{"key": "en", "value": "Hey, I said it {0} times and you didn't tap once!"}, {"key": "pt", "value": "Ei, disse-a {0} vezes e não tocaste nem uma vez!"}]
     },
     {
       "key": "tour_word_zero",
@@ -455,8 +455,8 @@
       "key": "tour_word_missed",
       "owner": "gd:i:dontsay",
       "where": "Before the missed slip is played back (Play my slip back: On).",
-      "cells": [{"key": "en", "value": "Here's the one you missed:"}, {"key": "pt", "value": "Aqui está a que lhe escapou:"}],
-      "lab": [{"key": "en", "value": "Here's the one you missed:"}, {"key": "pt", "value": "Aqui está a que lhe escapou:"}]
+      "cells": [{"key": "en", "value": "Here's the one you missed:"}, {"key": "pt", "value": "Aqui está a que te escapou:"}],
+      "lab": [{"key": "en", "value": "Here's the one you missed:"}, {"key": "pt", "value": "Aqui está a que te escapou:"}]
     },
     {
       "key": "tour_word_gotcha",
@@ -469,8 +469,8 @@
       "key": "tour_word_dream",
       "owner": "gd:i:dontsay",
       "where": "After the slip played back, none caught: never mocking.",
-      "cells": [{"key": "en", "value": "Were you dreaming of pastéis de nata?"}, {"key": "pt", "value": "Estava a sonhar com pastéis de nata?"}],
-      "lab": [{"key": "en", "value": "Were you dreaming of pastéis de nata?"}, {"key": "pt", "value": "Estava a sonhar com pastéis de nata?"}]
+      "cells": [{"key": "en", "value": "Were you dreaming of pastéis de nata?"}, {"key": "pt", "value": "Estavas a sonhar com pastéis de nata?"}],
+      "lab": [{"key": "en", "value": "Were you dreaming of pastéis de nata?"}, {"key": "pt", "value": "Estavas a sonhar com pastéis de nata?"}]
     },
     {
       "key": "tour_word_later",
@@ -483,22 +483,22 @@
       "key": "tour_word_callback",
       "owner": "gd:i:dontsay",
       "where": "Said once more in the quiz's score; {thing} the word, {0} caught, {1} said.",
-      "cells": [{"key": "en", "value": "And you caught me saying “{thing}” {0} of {1} times."}, {"key": "pt", "value": "E apanhou-me a dizer “{thing}” {0} de {1} vezes."}],
-      "lab": [{"key": "en", "value": "And you caught me saying “{thing}” {0} of {1} times."}, {"key": "pt", "value": "E apanhou-me a dizer “{thing}” {0} de {1} vezes."}]
+      "cells": [{"key": "en", "value": "And you caught me saying “{thing}” {0} of {1} times."}, {"key": "pt", "value": "E apanhaste-me a dizer “{thing}” {0} de {1} vezes."}],
+      "lab": [{"key": "en", "value": "And you caught me saying “{thing}” {0} of {1} times."}, {"key": "pt", "value": "E apanhaste-me a dizer “{thing}” {0} de {1} vezes."}]
     },
     {
       "key": "tour_find",
       "owner": "gd:i:findwall",
       "where": "Find it on the wall, between steps (the wall only); {thing} the point (Guide script › Find it on the wall).",
-      "cells": [{"key": "en", "value": "Lower the card and find {thing} on the real wall. Point me at it."}, {"key": "pt", "value": "Baixe o cartão e procure {thing} na parede verdadeira. Aponte-me para lá."}],
-      "lab": [{"key": "en", "value": "Lower the card and find {thing} on the real wall. Point me at it."}, {"key": "pt", "value": "Baixe o cartão e procure {thing} na parede verdadeira. Aponte-me para lá."}]
+      "cells": [{"key": "en", "value": "Lower the card and find {thing} on the real wall. Point me at it."}, {"key": "pt", "value": "Baixa o cartão e procura {thing} na parede verdadeira. Aponta-me para lá."}],
+      "lab": [{"key": "en", "value": "Lower the card and find {thing} on the real wall. Point me at it."}, {"key": "pt", "value": "Baixa o cartão e procura {thing} na parede verdadeira. Aponta-me para lá."}]
     },
     {
       "key": "tour_find_eye",
       "owner": "gd:i:findwall",
       "where": "The eyebrow of the find's card.",
-      "cells": [{"key": "en", "value": "Find it"}, {"key": "pt", "value": "Procure"}],
-      "lab": [{"key": "en", "value": "Find it"}, {"key": "pt", "value": "Procure"}]
+      "cells": [{"key": "en", "value": "Find it"}, {"key": "pt", "value": "Procura"}],
+      "lab": [{"key": "en", "value": "Find it"}, {"key": "pt", "value": "Procura"}]
     },
     {
       "key": "tour_find_found",
@@ -602,8 +602,8 @@
       "key": "gd_how_wall",
       "owner": "gd:g:howto",
       "where": "How does this work? on the wall: one bubble beside the nearest marker, the mascot pointing at it (Guide › The mascot speaks up › How to use the card).",
-      "cells": [{"key": "en", "value": "Point me at the tiles. When a marker glows, tap it and I'll open its story."}, {"key": "pt", "value": "Aponte-me aos azulejos e toque num marcador aceso: abro a sua história."}],
-      "lab": [{"key": "en", "value": "Point me at the tiles. When a marker glows, tap it and I'll open its story."}, {"key": "pt", "value": "Aponte-me aos azulejos e toque num marcador aceso: abro a sua história."}]
+      "cells": [{"key": "en", "value": "Point me at the tiles. When a marker glows, tap it and I'll open its story."}, {"key": "pt", "value": "Aponta-me aos azulejos e toca num marcador aceso: abro a sua história."}],
+      "lab": [{"key": "en", "value": "Point me at the tiles. When a marker glows, tap it and I'll open its story."}, {"key": "pt", "value": "Aponta-me aos azulejos e toca num marcador aceso: abro a sua história."}]
     },
     {
       "key": "gd_how_open",
@@ -616,15 +616,15 @@
       "key": "hint_navbar",
       "owner": "gd:i:navbar",
       "where": "The tip over the Navigation Bar the first time it shows (a hint).",
-      "cells": [{"key": "en", "value": "Jump to any part"}, {"key": "pt", "value": "Salte para qualquer parte"}],
-      "lab": [{"key": "en", "value": "Jump to any part"}, {"key": "pt", "value": "Salte para qualquer parte"}]
+      "cells": [{"key": "en", "value": "Jump to any part"}, {"key": "pt", "value": "Salta para qualquer parte"}],
+      "lab": [{"key": "en", "value": "Jump to any part"}, {"key": "pt", "value": "Salta para qualquer parte"}]
     },
     {
       "key": "how_grab",
       "owner": "gd:i:wk_grab",
       "where": "How to use the card, step 1: the grabber.",
-      "cells": [{"key": "en", "value": "Tap the bar at the top, or drag it, to open the card wider or smaller."}, {"key": "pt", "value": "Toque na barra no topo, ou arraste-a, para abrir o cartão mais ou menos."}],
-      "lab": [{"key": "en", "value": "Tap the bar at the top, or drag it, to open the card wider or smaller."}, {"key": "pt", "value": "Toque na barra no topo, ou arraste-a, para abrir o cartão mais ou menos."}]
+      "cells": [{"key": "en", "value": "Tap the bar at the top, or drag it, to open the card wider or smaller."}, {"key": "pt", "value": "Toca na barra no topo, ou arrasta-a, para abrir o cartão mais ou menos."}],
+      "lab": [{"key": "en", "value": "Tap the bar at the top, or drag it, to open the card wider or smaller."}, {"key": "pt", "value": "Toca na barra no topo, ou arrasta-a, para abrir o cartão mais ou menos."}]
     },
     {
       "key": "how_settings",
@@ -651,8 +651,8 @@
       "key": "how_block",
       "owner": "gd:i:wk_block",
       "where": "Step 5: a block and its page.",
-      "cells": [{"key": "en", "value": "Tap a block to open its page; Back brings you here."}, {"key": "pt", "value": "Toque num bloco para abrir a sua página; Voltar traz de volta aqui."}],
-      "lab": [{"key": "en", "value": "Tap a block to open its page; Back brings you here."}, {"key": "pt", "value": "Toque num bloco para abrir a sua página; Voltar traz de volta aqui."}]
+      "cells": [{"key": "en", "value": "Tap a block to open its page; Back brings you here."}, {"key": "pt", "value": "Toca num bloco para abrir a sua página; Voltar traz de volta aqui."}],
+      "lab": [{"key": "en", "value": "Tap a block to open its page; Back brings you here."}, {"key": "pt", "value": "Toca num bloco para abrir a sua página; Voltar traz de volta aqui."}]
     },
     {
       "key": "guide_novoice",
@@ -665,36 +665,36 @@
       "key": "fab_label",
       "owner": "s7mascot",
       "where": "The mascot as the guide's button, for a screen reader; {name} its name.",
-      "cells": [{"key": "en", "value": "{name}, your guide"}, {"key": "pt", "value": "{name}, o seu guia"}],
-      "lab": [{"key": "en", "value": "{name}, your guide"}, {"key": "pt", "value": "{name}, o seu guia"}]
+      "cells": [{"key": "en", "value": "{name}, your guide"}, {"key": "pt", "value": "{name}, o teu guia"}],
+      "lab": [{"key": "en", "value": "{name}, your guide"}, {"key": "pt", "value": "{name}, o teu guia"}]
     },
     {
       "key": "fab_comment_1",
       "owner": "gd:i:inview",
       "where": "The mascot's remark on the point that settles in the middle, the first of three in turn; {point} is its name (Guide › The mascot speaks up › What's in view › {point} in the middle).",
-      "cells": [{"key": "en", "value": "In the middle: {point}. Tap to hear more."}, {"key": "pt", "value": "Ao centro: {point}. Toque para saber mais."}],
-      "lab": [{"key": "en", "value": "In the middle: {point}. Tap to hear more."}, {"key": "pt", "value": "Ao centro: {point}. Toque para saber mais."}]
+      "cells": [{"key": "en", "value": "In the middle: {point}. Tap to hear more."}, {"key": "pt", "value": "Ao centro: {point}. Toca para saber mais."}],
+      "lab": [{"key": "en", "value": "In the middle: {point}. Tap to hear more."}, {"key": "pt", "value": "Ao centro: {point}. Toca para saber mais."}]
     },
     {
       "key": "fab_comment_2",
       "owner": "gd:i:inview",
       "where": "The mascot's remark, the second of three in turn.",
-      "cells": [{"key": "en", "value": "That's {point} right there. Want the story? Tap me."}, {"key": "pt", "value": "Ali está {point}. Quer a história? Toque-me."}],
-      "lab": [{"key": "en", "value": "That's {point} right there. Want the story? Tap me."}, {"key": "pt", "value": "Ali está {point}. Quer a história? Toque-me."}]
+      "cells": [{"key": "en", "value": "That's {point} right there. Want the story? Tap me."}, {"key": "pt", "value": "Ali está {point}. Queres a história? Toca-me."}],
+      "lab": [{"key": "en", "value": "That's {point} right there. Want the story? Tap me."}, {"key": "pt", "value": "Ali está {point}. Queres a história? Toca-me."}]
     },
     {
       "key": "fab_comment_3",
       "owner": "gd:i:inview",
       "where": "The mascot's remark, the third of three in turn.",
-      "cells": [{"key": "en", "value": "Look: {point}! Tap to know more."}, {"key": "pt", "value": "Olhe: {point}! Toque para saber mais."}],
-      "lab": [{"key": "en", "value": "Look: {point}! Tap to know more."}, {"key": "pt", "value": "Olhe: {point}! Toque para saber mais."}]
+      "cells": [{"key": "en", "value": "Look: {point}! Tap to know more."}, {"key": "pt", "value": "Olha: {point}! Toca para saber mais."}],
+      "lab": [{"key": "en", "value": "Look: {point}! Tap to know more."}, {"key": "pt", "value": "Olha: {point}! Toca para saber mais."}]
     },
     {
       "key": "fab_comment_card",
       "owner": "gd:i:inview",
       "where": "The mascot's remark on a point with a card (its own line, when Lines per point says so): a tap starts its tour.",
-      "cells": [{"key": "en", "value": "In the middle: {point}. Tap and I'll show you around."}, {"key": "pt", "value": "Ao centro: {point}. Toque e eu mostro-lhe tudo."}],
-      "lab": [{"key": "en", "value": "In the middle: {point}. Tap and I'll show you around."}, {"key": "pt", "value": "Ao centro: {point}. Toque e eu mostro-lhe tudo."}]
+      "cells": [{"key": "en", "value": "In the middle: {point}. Tap and I'll show you around."}, {"key": "pt", "value": "Ao centro: {point}. Toca e eu mostro-te tudo."}],
+      "lab": [{"key": "en", "value": "In the middle: {point}. Tap and I'll show you around."}, {"key": "pt", "value": "Ao centro: {point}. Toca e eu mostro-te tudo."}]
     },
     {
       "key": "ag_thinking",
@@ -924,8 +924,8 @@
       "key": "cam_found",
       "owner": "s7cam",
       "where": "The right point tapped.",
-      "cells": [{"key": "en", "value": "You found it! Well done."}, {"key": "pt", "value": "Encontrou! Muito bem."}],
-      "lab": [{"key": "en", "value": "You found it! Well done."}, {"key": "pt", "value": "Encontrou! Muito bem."}]
+      "cells": [{"key": "en", "value": "You found it! Well done."}, {"key": "pt", "value": "Encontraste! Muito bem."}],
+      "lab": [{"key": "en", "value": "You found it! Well done."}, {"key": "pt", "value": "Encontraste! Muito bem."}]
     },
     {
       "key": "cam_not_it",
@@ -966,8 +966,8 @@
       "key": "dock_tap_talk",
       "owner": "s7dock",
       "where": "Under the talk button, at rest.",
-      "cells": [{"key": "en", "value": "Tap to talk · hold to talk"}, {"key": "pt", "value": "Toque para falar · mantenha para falar"}],
-      "lab": [{"key": "en", "value": "Tap to talk · hold to talk"}, {"key": "pt", "value": "Toque para falar · mantenha para falar"}]
+      "cells": [{"key": "en", "value": "Tap to talk · hold to talk"}, {"key": "pt", "value": "Toca para falar · mantém para falar"}],
+      "lab": [{"key": "en", "value": "Tap to talk · hold to talk"}, {"key": "pt", "value": "Toca para falar · mantém para falar"}]
     },
     {
       "key": "dock_listening",
@@ -987,36 +987,36 @@
       "key": "dock_tap_stop",
       "owner": "s7dock",
       "where": "While the mascot speaks.",
-      "cells": [{"key": "en", "value": "Tap to interrupt"}, {"key": "pt", "value": "Toque para interromper"}],
-      "lab": [{"key": "en", "value": "Tap to interrupt"}, {"key": "pt", "value": "Toque para interromper"}]
+      "cells": [{"key": "en", "value": "Tap to interrupt"}, {"key": "pt", "value": "Toca para interromper"}],
+      "lab": [{"key": "en", "value": "Tap to interrupt"}, {"key": "pt", "value": "Toca para interromper"}]
     },
     {
       "key": "dock_go_ahead",
       "owner": "s7dock",
       "where": "Just interrupted.",
-      "cells": [{"key": "en", "value": "Go ahead…"}, {"key": "pt", "value": "Diga…"}],
-      "lab": [{"key": "en", "value": "Go ahead…"}, {"key": "pt", "value": "Diga…"}]
+      "cells": [{"key": "en", "value": "Go ahead…"}, {"key": "pt", "value": "Diz…"}],
+      "lab": [{"key": "en", "value": "Go ahead…"}, {"key": "pt", "value": "Diz…"}]
     },
     {
       "key": "dock_not_heard",
       "owner": "s7dock",
       "where": "Nothing heard.",
-      "cells": [{"key": "en", "value": "Didn't catch that. Hold the button, or type."}, {"key": "pt", "value": "Não percebi. Mantenha o botão, ou escreva."}],
-      "lab": [{"key": "en", "value": "Didn't catch that. Hold the button, or type."}, {"key": "pt", "value": "Não percebi. Mantenha o botão, ou escreva."}]
+      "cells": [{"key": "en", "value": "Didn't catch that. Hold the button, or type."}, {"key": "pt", "value": "Não percebi. Mantém o botão, ou escreve."}],
+      "lab": [{"key": "en", "value": "Didn't catch that. Hold the button, or type."}, {"key": "pt", "value": "Não percebi. Mantém o botão, ou escreve."}]
     },
     {
       "key": "dock_hold_hint",
       "owner": "s7dock",
       "where": "With Hold only, after a tap.",
-      "cells": [{"key": "en", "value": "Hold the button while you speak."}, {"key": "pt", "value": "Mantenha o botão enquanto fala."}],
-      "lab": [{"key": "en", "value": "Hold the button while you speak."}, {"key": "pt", "value": "Mantenha o botão enquanto fala."}]
+      "cells": [{"key": "en", "value": "Hold the button while you speak."}, {"key": "pt", "value": "Mantém o botão enquanto falas."}],
+      "lab": [{"key": "en", "value": "Hold the button while you speak."}, {"key": "pt", "value": "Mantém o botão enquanto falas."}]
     },
     {
       "key": "dock_type",
       "owner": "s7dock",
       "where": "The keyboard button and the text field.",
-      "cells": [{"key": "en", "value": "Type a question"}, {"key": "pt", "value": "Escreva uma pergunta"}],
-      "lab": [{"key": "en", "value": "Type a question"}, {"key": "pt", "value": "Escreva uma pergunta"}]
+      "cells": [{"key": "en", "value": "Type a question"}, {"key": "pt", "value": "Escreve uma pergunta"}],
+      "lab": [{"key": "en", "value": "Type a question"}, {"key": "pt", "value": "Escreve uma pergunta"}]
     },
     {
       "key": "dock_send",
@@ -1043,22 +1043,22 @@
       "key": "dock_mic_framed",
       "owner": "s7dock",
       "where": "In the conversation when the microphone is blocked inside a page (a preview).",
-      "cells": [{"key": "en", "value": "The microphone is not available in this preview. Type your question instead."}, {"key": "pt", "value": "O microfone não está disponível nesta pré-visualização. Escreva a sua pergunta."}],
-      "lab": [{"key": "en", "value": "The microphone is not available in this preview. Type your question instead."}, {"key": "pt", "value": "O microfone não está disponível nesta pré-visualização. Escreva a sua pergunta."}]
+      "cells": [{"key": "en", "value": "The microphone is not available in this preview. Type your question instead."}, {"key": "pt", "value": "O microfone não está disponível nesta pré-visualização. Escreve a tua pergunta."}],
+      "lab": [{"key": "en", "value": "The microphone is not available in this preview. Type your question instead."}, {"key": "pt", "value": "O microfone não está disponível nesta pré-visualização. Escreve a tua pergunta."}]
     },
     {
       "key": "dock_mic_none",
       "owner": "s7dock",
       "where": "When the device has no speech recognition.",
-      "cells": [{"key": "en", "value": "Speaking is not available on this device. Type your question instead."}, {"key": "pt", "value": "Falar não está disponível neste dispositivo. Escreva a sua pergunta."}],
-      "lab": [{"key": "en", "value": "Speaking is not available on this device. Type your question instead."}, {"key": "pt", "value": "Falar não está disponível neste dispositivo. Escreva a sua pergunta."}]
+      "cells": [{"key": "en", "value": "Speaking is not available on this device. Type your question instead."}, {"key": "pt", "value": "Falar não está disponível neste dispositivo. Escreve a tua pergunta."}],
+      "lab": [{"key": "en", "value": "Speaking is not available on this device. Type your question instead."}, {"key": "pt", "value": "Falar não está disponível neste dispositivo. Escreve a tua pergunta."}]
     },
     {
       "key": "guide_intro",
       "owner": "s7mascot",
       "where": "The first introduction: what the mascot says the very first time it talks, before the tour's first step (round 19). {name} its name, {ask} the control the visitor sees to ask (intro_ask_*), {0} the point (optional).",
-      "cells": [{"key": "en", "value": "Hi, I'm {name}, and I can't wait to show you around! Curious about anything? Just tap {ask}."}, {"key": "pt", "value": "Olá, sou o {name} e mal posso esperar por lhe mostrar tudo! Tem curiosidade sobre alguma coisa? Toque {ask}."}],
-      "lab": [{"key": "en", "value": "Hi, I'm {name}, and I can't wait to show you around! Curious about anything? Just tap {ask}."}, {"key": "pt", "value": "Olá, sou o {name} e mal posso esperar por lhe mostrar tudo! Tem curiosidade sobre alguma coisa? Toque {ask}."}]
+      "cells": [{"key": "en", "value": "Hi, I'm {name}, and I can't wait to show you around! Curious about anything? Just tap {ask}."}, {"key": "pt", "value": "Olá, sou o {name} e mal posso esperar por te mostrar tudo! Tens curiosidade sobre alguma coisa? Toca {ask}."}],
+      "lab": [{"key": "en", "value": "Hi, I'm {name}, and I can't wait to show you around! Curious about anything? Just tap {ask}."}, {"key": "pt", "value": "Olá, sou o {name} e mal posso esperar por te mostrar tudo! Tens curiosidade sobre alguma coisa? Toca {ask}."}]
     },
     {
       "key": "guide_moving_on",
@@ -1071,8 +1071,8 @@
       "key": "guide_nudge_answer_1",
       "owner": "s7coach",
       "where": "A quiz's wait: asking again (1st time) to answer.",
-      "cells": [{"key": "en", "value": "Take a guess: tap one of the answers."}, {"key": "pt", "value": "Arrisque: toque numa das respostas."}],
-      "lab": [{"key": "en", "value": "Take a guess: tap one of the answers."}, {"key": "pt", "value": "Arrisque: toque numa das respostas."}]
+      "cells": [{"key": "en", "value": "Take a guess: tap one of the answers."}, {"key": "pt", "value": "Arrisca: toca numa das respostas."}],
+      "lab": [{"key": "en", "value": "Take a guess: tap one of the answers."}, {"key": "pt", "value": "Arrisca: toca numa das respostas."}]
     },
     {
       "key": "guide_nudge_answer_2",
@@ -1190,8 +1190,8 @@
       "key": "mascot_water",
       "owner": "s7mascot",
       "where": "The breather (Guide › Games on the tour › The breather): the mascot asks for a tap on the glass.",
-      "cells": [{"key": "en", "value": "A sip of water? Tap the glass."}, {"key": "pt", "value": "Um gole de água? Toque no copo."}],
-      "lab": [{"key": "en", "value": "A sip of water? Tap the glass."}, {"key": "pt", "value": "Um gole de água? Toque no copo."}]
+      "cells": [{"key": "en", "value": "A sip of water? Tap the glass."}, {"key": "pt", "value": "Um gole de água? Toca no copo."}],
+      "lab": [{"key": "en", "value": "A sip of water? Tap the glass."}, {"key": "pt", "value": "Um gole de água? Toca no copo."}]
     },
     {
       "key": "mascot_ahh",
@@ -1204,8 +1204,8 @@
       "key": "mascot_hungry",
       "owner": "s7mascot",
       "where": "The cookie, before the tour's end (Guide › Games on the tour › Cookie): the mascot asks for a tap on it.",
-      "cells": [{"key": "en", "value": "A little hungry... a cookie? Tap it."}, {"key": "pt", "value": "Uma fominha... uma bolacha? Toque nela."}],
-      "lab": [{"key": "en", "value": "A little hungry... a cookie? Tap it."}, {"key": "pt", "value": "Uma fominha... uma bolacha? Toque nela."}]
+      "cells": [{"key": "en", "value": "A little hungry... a cookie? Tap it."}, {"key": "pt", "value": "Uma fominha... uma bolacha? Toca nela."}],
+      "lab": [{"key": "en", "value": "A little hungry... a cookie? Tap it."}, {"key": "pt", "value": "Uma fominha... uma bolacha? Toca nela."}]
     },
     {
       "key": "mascot_thanks",
@@ -1218,29 +1218,29 @@
       "key": "wall_tip",
       "owner": "gd:i:tapmarker",
       "where": "The guide's tip beside the nearest marker, pointing at it (Guide › The mascot speaks up › The start › Tap a marker; it was the wall hint's pill).",
-      "cells": [{"key": "en", "value": "Tap here."}, {"key": "pt", "value": "Toque aqui."}],
-      "lab": [{"key": "en", "value": "Tap here."}, {"key": "pt", "value": "Toque aqui."}]
+      "cells": [{"key": "en", "value": "Tap here."}, {"key": "pt", "value": "Toca aqui."}],
+      "lab": [{"key": "en", "value": "Tap here."}, {"key": "pt", "value": "Toca aqui."}]
     },
     {
       "key": "gd_opening",
       "owner": "gd:i:opening",
       "where": "The guide's opening message on the wall, the visit's first (Guide › The mascot speaks up › The start › Opening message).",
-      "cells": [{"key": "en", "value": "Hi! Point me at the tiles. When a marker glows, tap it and I'll tell you its story."}, {"key": "pt", "value": "Olá! Aponte-me aos azulejos. Quando um marcador brilhar, toque e conto-lhe a história."}],
-      "lab": [{"key": "en", "value": "Hi! Point me at the tiles. When a marker glows, tap it and I'll tell you its story."}, {"key": "pt", "value": "Olá! Aponte-me aos azulejos. Quando um marcador brilhar, toque e conto-lhe a história."}]
+      "cells": [{"key": "en", "value": "Hi! Point me at the tiles. When a marker glows, tap it and I'll tell you its story."}, {"key": "pt", "value": "Olá! Aponta-me aos azulejos. Quando um marcador brilhar, toca e conto-te a história."}],
+      "lab": [{"key": "en", "value": "Hi! Point me at the tiles. When a marker glows, tap it and I'll tell you its story."}, {"key": "pt", "value": "Olá! Aponta-me aos azulejos. Quando um marcador brilhar, toca e conto-te a história."}]
     },
     {
       "key": "gd_opening_back",
       "owner": "gd:i:opening",
       "where": "The opening message for a returning visitor.",
-      "cells": [{"key": "en", "value": "Welcome back! Tap a marker to begin."}, {"key": "pt", "value": "Bem-vindo de volta! Toque num marcador para começar."}],
-      "lab": [{"key": "en", "value": "Welcome back! Tap a marker to begin."}, {"key": "pt", "value": "Bem-vindo de volta! Toque num marcador para começar."}]
+      "cells": [{"key": "en", "value": "Welcome back! Tap a marker to begin."}, {"key": "pt", "value": "Bem-vindo de volta! Toca num marcador para começar."}],
+      "lab": [{"key": "en", "value": "Welcome back! Tap a marker to begin."}, {"key": "pt", "value": "Bem-vindo de volta! Toca num marcador para começar."}]
     },
     {
       "key": "gd_askview",
       "owner": "gd:i:askview",
       "where": "The guide's tip beside the ✦ (its menu holds Ask about the view), the mascot pointing at it (Guide › The mascot speaks up › The wall › Ask about the view).",
-      "cells": [{"key": "en", "value": "Ask me about anything you see."}, {"key": "pt", "value": "Pergunte-me sobre tudo o que vê."}],
-      "lab": [{"key": "en", "value": "Ask me about anything you see."}, {"key": "pt", "value": "Pergunte-me sobre tudo o que vê."}]
+      "cells": [{"key": "en", "value": "Ask me about anything you see."}, {"key": "pt", "value": "Pergunta-me sobre tudo o que vês."}],
+      "lab": [{"key": "en", "value": "Ask me about anything you see."}, {"key": "pt", "value": "Pergunta-me sobre tudo o que vês."}]
     },
     {
       "key": "gd_tourof",
@@ -1309,22 +1309,22 @@
       "key": "guide_block_line",
       "owner": "s7block",
       "where": "The Guide block's second line ({0} the tour's length, as the hero's button says it: round 16c).",
-      "cells": [{"key": "en", "value": "Narrated tour · {0} · ask anything, any time"}, {"key": "pt", "value": "Visita narrada · {0} · pergunte a qualquer momento"}],
-      "lab": [{"key": "en", "value": "Narrated tour · {0} · ask anything, any time"}, {"key": "pt", "value": "Visita narrada · {0} · pergunte a qualquer momento"}]
+      "cells": [{"key": "en", "value": "Narrated tour · {0} · ask anything, any time"}, {"key": "pt", "value": "Visita narrada · {0} · pergunta a qualquer momento"}],
+      "lab": [{"key": "en", "value": "Narrated tour · {0} · ask anything, any time"}, {"key": "pt", "value": "Visita narrada · {0} · pergunta a qualquer momento"}]
     },
     {
       "key": "guide_your_turn",
       "owner": "s7coach",
       "where": "Under the captions while the guide waits for the visitor (a Request, a quiz's answer).",
-      "cells": [{"key": "en", "value": "Your turn…"}, {"key": "pt", "value": "Experimente…"}],
-      "lab": [{"key": "en", "value": "Your turn…"}, {"key": "pt", "value": "Experimente…"}]
+      "cells": [{"key": "en", "value": "Your turn…"}, {"key": "pt", "value": "Experimenta…"}],
+      "lab": [{"key": "en", "value": "Your turn…"}, {"key": "pt", "value": "Experimenta…"}]
     },
     {
       "key": "guide_coach_answer",
       "owner": "s7coach",
       "where": "Quiz hint: the chip at a quiz while the guide waits for the answer.",
-      "cells": [{"key": "en", "value": "Tap an answer"}, {"key": "pt", "value": "Toque numa resposta"}],
-      "lab": [{"key": "en", "value": "Tap an answer"}, {"key": "pt", "value": "Toque numa resposta"}]
+      "cells": [{"key": "en", "value": "Tap an answer"}, {"key": "pt", "value": "Toca numa resposta"}],
+      "lab": [{"key": "en", "value": "Tap an answer"}, {"key": "pt", "value": "Toca numa resposta"}]
     },
     {
       "key": "guide_ctrl_prev",
@@ -1386,8 +1386,8 @@
       "key": "guide_ask_title",
       "owner": "s7ask",
       "where": "The title of the Ask panel.",
-      "cells": [{"key": "en", "value": "Ask the guide"}, {"key": "pt", "value": "Pergunte ao guia"}],
-      "lab": [{"key": "en", "value": "Ask the guide"}, {"key": "pt", "value": "Pergunte ao guia"}]
+      "cells": [{"key": "en", "value": "Ask the guide"}, {"key": "pt", "value": "Pergunta ao guia"}],
+      "lab": [{"key": "en", "value": "Ask the guide"}, {"key": "pt", "value": "Pergunta ao guia"}]
     },
     {
       "key": "guide_ask_mode_ai",
@@ -1421,15 +1421,15 @@
       "key": "guide_ask_placeholder",
       "owner": "s7ask",
       "where": "The question box's placeholder.",
-      "cells": [{"key": "en", "value": "Type your question…"}, {"key": "pt", "value": "Escreva a sua pergunta…"}],
-      "lab": [{"key": "en", "value": "Type your question…"}, {"key": "pt", "value": "Escreva a sua pergunta…"}]
+      "cells": [{"key": "en", "value": "Type your question…"}, {"key": "pt", "value": "Escreve a tua pergunta…"}],
+      "lab": [{"key": "en", "value": "Type your question…"}, {"key": "pt", "value": "Escreve a tua pergunta…"}]
     },
     {
       "key": "guide_ask_mic",
       "owner": "s7ask",
       "where": "The microphone button's name.",
-      "cells": [{"key": "en", "value": "Speak your question"}, {"key": "pt", "value": "Diga a sua pergunta"}],
-      "lab": [{"key": "en", "value": "Speak your question"}, {"key": "pt", "value": "Diga a sua pergunta"}]
+      "cells": [{"key": "en", "value": "Speak your question"}, {"key": "pt", "value": "Diz a tua pergunta"}],
+      "lab": [{"key": "en", "value": "Speak your question"}, {"key": "pt", "value": "Diz a tua pergunta"}]
     },
     {
       "key": "guide_ask_send",
@@ -1463,8 +1463,8 @@
       "key": "guide_req_remind",
       "owner": "gt:ladder",
       "where": "A Request's rung 1, Remind, when its step has no line of its own: {0} is the asked action (the four words below).",
-      "cells": [{"key": "en|expert", "value": "Whenever you're ready, {0}."}, {"key": "pt|expert", "value": "Quando quiser, {0}."}, {"key": "en|fun", "value": "Go on, {0}!"}, {"key": "pt|fun", "value": "Vá lá, {0}!"}],
-      "lab": [{"key": "en|expert", "value": "Whenever you're ready, {0}."}, {"key": "pt|expert", "value": "Quando quiser, {0}."}, {"key": "en|fun", "value": "Go on, {0}!"}, {"key": "pt|fun", "value": "Vá lá, {0}!"}]
+      "cells": [{"key": "en|expert", "value": "Whenever you're ready, {0}."}, {"key": "pt|expert", "value": "Quando quiseres, {0}."}, {"key": "en|fun", "value": "Go on, {0}!"}, {"key": "pt|fun", "value": "Vá lá, {0}!"}],
+      "lab": [{"key": "en|expert", "value": "Whenever you're ready, {0}."}, {"key": "pt|expert", "value": "Quando quiseres, {0}."}, {"key": "en|fun", "value": "Go on, {0}!"}, {"key": "pt|fun", "value": "Vá lá, {0}!"}]
     },
     {
       "key": "guide_req_closer",
@@ -1484,36 +1484,36 @@
       "key": "guide_req_show",
       "owner": "gt:ladder",
       "where": "A Request given up, I'll show you, when its step has no line of its own: then the guide's hand does it.",
-      "cells": [{"key": "en|expert", "value": "Let me show you."}, {"key": "pt|expert", "value": "Deixe-me mostrar."}, {"key": "en|fun", "value": "No worries, I'll show you!"}, {"key": "pt|fun", "value": "Não faz mal, eu mostro-te!"}],
-      "lab": [{"key": "en|expert", "value": "Let me show you."}, {"key": "pt|expert", "value": "Deixe-me mostrar."}, {"key": "en|fun", "value": "No worries, I'll show you!"}, {"key": "pt|fun", "value": "Não faz mal, eu mostro-te!"}]
+      "cells": [{"key": "en|expert", "value": "Let me show you."}, {"key": "pt|expert", "value": "Deixa-me mostrar."}, {"key": "en|fun", "value": "No worries, I'll show you!"}, {"key": "pt|fun", "value": "Não faz mal, eu mostro-te!"}],
+      "lab": [{"key": "en|expert", "value": "Let me show you."}, {"key": "pt|expert", "value": "Deixa-me mostrar."}, {"key": "en|fun", "value": "No worries, I'll show you!"}, {"key": "pt|fun", "value": "Não faz mal, eu mostro-te!"}]
     },
     {
       "key": "guide_req_tap",
       "owner": "gt:ladder",
       "where": "The asked action in Remind's line: a tap.",
-      "cells": [{"key": "en|expert", "value": "tap here"}, {"key": "pt|expert", "value": "toque aqui"}, {"key": "en|fun", "value": "tap here"}, {"key": "pt|fun", "value": "toca aqui"}],
-      "lab": [{"key": "en|expert", "value": "tap here"}, {"key": "pt|expert", "value": "toque aqui"}, {"key": "en|fun", "value": "tap here"}, {"key": "pt|fun", "value": "toca aqui"}]
+      "cells": [{"key": "en|expert", "value": "tap here"}, {"key": "pt|expert", "value": "toca aqui"}, {"key": "en|fun", "value": "tap here"}, {"key": "pt|fun", "value": "toca aqui"}],
+      "lab": [{"key": "en|expert", "value": "tap here"}, {"key": "pt|expert", "value": "toca aqui"}, {"key": "en|fun", "value": "tap here"}, {"key": "pt|fun", "value": "toca aqui"}]
     },
     {
       "key": "guide_req_drag",
       "owner": "gt:ladder",
       "where": "The asked action in Remind's line: a drag.",
-      "cells": [{"key": "en|expert", "value": "drag across it"}, {"key": "pt|expert", "value": "arraste por cima"}, {"key": "en|fun", "value": "drag across it"}, {"key": "pt|fun", "value": "arrasta por cima"}],
-      "lab": [{"key": "en|expert", "value": "drag across it"}, {"key": "pt|expert", "value": "arraste por cima"}, {"key": "en|fun", "value": "drag across it"}, {"key": "pt|fun", "value": "arrasta por cima"}]
+      "cells": [{"key": "en|expert", "value": "drag across it"}, {"key": "pt|expert", "value": "arrasta por cima"}, {"key": "en|fun", "value": "drag across it"}, {"key": "pt|fun", "value": "arrasta por cima"}],
+      "lab": [{"key": "en|expert", "value": "drag across it"}, {"key": "pt|expert", "value": "arrasta por cima"}, {"key": "en|fun", "value": "drag across it"}, {"key": "pt|fun", "value": "arrasta por cima"}]
     },
     {
       "key": "guide_req_turn",
       "owner": "gt:ladder",
       "where": "The asked action in Remind's line: a turn.",
-      "cells": [{"key": "en|expert", "value": "turn it"}, {"key": "pt|expert", "value": "rode-o"}, {"key": "en|fun", "value": "give it a turn"}, {"key": "pt|fun", "value": "dá-lhe uma volta"}],
-      "lab": [{"key": "en|expert", "value": "turn it"}, {"key": "pt|expert", "value": "rode-o"}, {"key": "en|fun", "value": "give it a turn"}, {"key": "pt|fun", "value": "dá-lhe uma volta"}]
+      "cells": [{"key": "en|expert", "value": "turn it"}, {"key": "pt|expert", "value": "roda-o"}, {"key": "en|fun", "value": "give it a turn"}, {"key": "pt|fun", "value": "dá-lhe uma volta"}],
+      "lab": [{"key": "en|expert", "value": "turn it"}, {"key": "pt|expert", "value": "roda-o"}, {"key": "en|fun", "value": "give it a turn"}, {"key": "pt|fun", "value": "dá-lhe uma volta"}]
     },
     {
       "key": "guide_req_swipe",
       "owner": "gt:ladder",
       "where": "The asked action in Remind's line: a swipe.",
-      "cells": [{"key": "en|expert", "value": "swipe it along"}, {"key": "pt|expert", "value": "deslize para o lado"}, {"key": "en|fun", "value": "swipe it along"}, {"key": "pt|fun", "value": "desliza para o lado"}],
-      "lab": [{"key": "en|expert", "value": "swipe it along"}, {"key": "pt|expert", "value": "deslize para o lado"}, {"key": "en|fun", "value": "swipe it along"}, {"key": "pt|fun", "value": "desliza para o lado"}]
+      "cells": [{"key": "en|expert", "value": "swipe it along"}, {"key": "pt|expert", "value": "desliza para o lado"}, {"key": "en|fun", "value": "swipe it along"}, {"key": "pt|fun", "value": "desliza para o lado"}],
+      "lab": [{"key": "en|expert", "value": "swipe it along"}, {"key": "pt|expert", "value": "desliza para o lado"}, {"key": "en|fun", "value": "swipe it along"}, {"key": "pt|fun", "value": "desliza para o lado"}]
     },
     {
       "key": "guide_not_found",
@@ -1673,8 +1673,8 @@
       "key": "dock_ask_ph",
       "owner": "s7dock",
       "where": "The ask field's placeholder; {name} the mascot's name.",
-      "cells": [{"key": "en", "value": "Ask {name} anything"}, {"key": "pt", "value": "Pergunte ao {name}"}],
-      "lab": [{"key": "en", "value": "Ask {name} anything"}, {"key": "pt", "value": "Pergunte ao {name}"}]
+      "cells": [{"key": "en", "value": "Ask {name} anything"}, {"key": "pt", "value": "Pergunta ao {name}"}],
+      "lab": [{"key": "en", "value": "Ask {name} anything"}, {"key": "pt", "value": "Pergunta ao {name}"}]
     },
     {
       "key": "dock_voice",
@@ -1771,8 +1771,8 @@
       "key": "gb_hint",
       "owner": "gd:i:gbhint",
       "where": "The mascot's tip beside the ✦, pointing at it; {button} is the ✦, or the word when the button shows the mascot's face or the word (Guide › The mascot speaks up › The wall › The ✦).",
-      "cells": [{"key": "en", "value": "Need anything? Tap {button}."}, {"key": "pt", "value": "Precisa de alguma coisa? Toque em {button}."}],
-      "lab": [{"key": "en", "value": "Need anything? Tap {button}."}, {"key": "pt", "value": "Precisa de alguma coisa? Toque em {button}."}]
+      "cells": [{"key": "en", "value": "Need anything? Tap {button}."}, {"key": "pt", "value": "Precisas de alguma coisa? Toca em {button}."}],
+      "lab": [{"key": "en", "value": "Need anything? Tap {button}."}, {"key": "pt", "value": "Precisas de alguma coisa? Toca em {button}."}]
     },
     {
       "key": "settings_tips",
@@ -1855,8 +1855,8 @@
       "key": "gd_btn_show",
       "owner": "gd:overall",
       "where": "A tip's Button: shows the gesture on its target.",
-      "cells": [{"key": "en", "value": "Show me"}, {"key": "pt", "value": "Mostre-me"}],
-      "lab": [{"key": "en", "value": "Show me"}, {"key": "pt", "value": "Mostre-me"}]
+      "cells": [{"key": "en", "value": "Show me"}, {"key": "pt", "value": "Mostra-me"}],
+      "lab": [{"key": "en", "value": "Show me"}, {"key": "pt", "value": "Mostra-me"}]
     },
     {
       "key": "gd_btn_tour",
@@ -1890,8 +1890,8 @@
       "key": "gd_hunt",
       "owner": "gd:i:hunt",
       "where": "The treasure hunt invitation (Fun only, once a visit, after the visitor has opened a card); {thing} = the point the hunt asks for (Guide › The mascot speaks up › Fun › Play › Treasure hunt?).",
-      "cells": [{"key": "en", "value": "Want a treasure hunt? Find {thing} on the wall."}, {"key": "pt", "value": "Uma caça ao tesouro? Encontre {thing} na parede."}],
-      "lab": [{"key": "en", "value": "Want a treasure hunt? Find {thing} on the wall."}, {"key": "pt", "value": "Uma caça ao tesouro? Encontre {thing} na parede."}]
+      "cells": [{"key": "en", "value": "Want a treasure hunt? Find {thing} on the wall."}, {"key": "pt", "value": "Uma caça ao tesouro? Encontra {thing} na parede."}],
+      "lab": [{"key": "en", "value": "Want a treasure hunt? Find {thing} on the wall."}, {"key": "pt", "value": "Uma caça ao tesouro? Encontra {thing} na parede."}]
     },
     {
       "key": "gd_season_antonio",
@@ -1938,23 +1938,16 @@
     {
       "key": "gd_pg_hello_t",
       "owner": "gd:i:pg_hello",
-      "where": "Hello's title, the app's first word (Guide › The mascot speaks up › Sequences › First pages › Hello).",
-      "cells": [{"key": "en", "value": "Olá!"}, {"key": "pt", "value": "Olá!"}],
-      "lab": [{"key": "en", "value": "Olá!"}, {"key": "pt", "value": "Olá!"}]
+      "where": "Azu's welcome's title (round L3g: the first pages' last page, after the choices, so he speaks in the visitor's language and audience).",
+      "cells": [{"key": "en", "value": "Hi! I'm {name}"}, {"key": "pt", "value": "Olá! Sou o {name}"}],
+      "lab": [{"key": "en", "value": "Hi! I'm {name}"}, {"key": "pt", "value": "Olá! Sou o {name}"}]
     },
     {
       "key": "gd_pg_hello",
       "owner": "gd:i:pg_hello",
-      "where": "Hello's line: who the guide is (the framework's; a wall says its own).",
-      "cells": [{"key": "en", "value": "I'm your guide to the stories on this wall."}, {"key": "pt", "value": "Sou o teu guia das histórias desta parede."}],
-      "lab": [{"key": "en", "value": "I'm your guide to the stories on this wall."}, {"key": "pt", "value": "Sou o teu guia das histórias desta parede."}]
-    },
-    {
-      "key": "gd_pg_go",
-      "owner": "gd:i:pg_hello",
-      "where": "Hello's first button: the next page.",
-      "cells": [{"key": "en", "value": "Let's go"}, {"key": "pt", "value": "Vamos lá"}],
-      "lab": [{"key": "en", "value": "Let's go"}, {"key": "pt", "value": "Vamos lá"}]
+      "where": "Azu's welcome's line, said aloud (the framework's; a wall says its own). A voice line.",
+      "cells": [{"key": "en", "value": "I know every story hidden in these tiles."}, {"key": "pt", "value": "Conheço todas as histórias escondidas nestes azulejos."}],
+      "lab": [{"key": "en", "value": "I know every story hidden in these tiles."}, {"key": "pt", "value": "Conheço todas as histórias escondidas nestes azulejos."}]
     },
     {
       "key": "gd_pg_how",
@@ -1965,31 +1958,31 @@
     },
     {
       "key": "gd_pg_lang",
-      "owner": "gd:i:pg_hello",
-      "where": "The language chip on Hello, for a screen reader (it switches the app's language).",
-      "cells": [{"key": "en", "value": "Language"}, {"key": "pt", "value": "Idioma"}],
-      "lab": [{"key": "en", "value": "Language"}, {"key": "pt", "value": "Idioma"}]
+      "owner": "gd:g:pages",
+      "where": "The language chip at the top of every entry page (the consent, the look, the visit, the welcome), for a screen reader: it switches the app's language.",
+      "cells": [{"key": "en", "value": "Language"}, {"key": "pt", "value": "Língua"}],
+      "lab": [{"key": "en", "value": "Language"}, {"key": "pt", "value": "Língua"}]
     },
     {
       "key": "gd_pg_cam_t",
       "owner": "gd:i:pg_camera",
-      "where": "The camera page's title (asked when needed: before the wall).",
-      "cells": [{"key": "en", "value": "Let me see the tiles"}, {"key": "pt", "value": "Deixa-me ver os azulejos"}],
-      "lab": [{"key": "en", "value": "Let me see the tiles"}, {"key": "pt", "value": "Deixa-me ver os azulejos"}]
+      "where": "The camera panel's title (round L3g: a panel over the wall's photo, right after the welcome).",
+      "cells": [{"key": "en", "value": "See the stories on the real wall"}, {"key": "pt", "value": "Vê as histórias na parede verdadeira"}],
+      "lab": [{"key": "en", "value": "See the stories on the real wall"}, {"key": "pt", "value": "Vê as histórias na parede verdadeira"}]
     },
     {
       "key": "gd_pg_cam",
       "owner": "gd:i:pg_camera",
-      "where": "The camera page's line: why, and that nothing is recorded.",
-      "cells": [{"key": "en", "value": "I need the camera to see the tiles. What it sees is never recorded: a photo or a clip you take stays on this phone, and asking about the view sends just that picture to the AI."}, {"key": "pt", "value": "Preciso da câmara para ver os azulejos. O que ela vê nunca é gravado: uma foto ou um vídeo que tires fica neste telemóvel, e perguntar sobre o que vês envia só essa imagem à IA."}],
-      "lab": [{"key": "en", "value": "I need the camera to see the tiles. What it sees is never recorded: a photo or a clip you take stays on this phone, and asking about the view sends just that picture to the AI."}, {"key": "pt", "value": "Preciso da câmara para ver os azulejos. O que ela vê nunca é gravado: uma foto ou um vídeo que tires fica neste telemóvel, e perguntar sobre o que vês envia só essa imagem à IA."}]
+      "where": "The camera panel's line: what the camera does, and that nothing is recorded.",
+      "cells": [{"key": "en", "value": "Point the camera at the tiles and their places light up. Nothing is recorded."}, {"key": "pt", "value": "Aponta a câmara aos azulejos e os lugares acendem-se. Nada é gravado."}],
+      "lab": [{"key": "en", "value": "Point the camera at the tiles and their places light up. Nothing is recorded."}, {"key": "pt", "value": "Aponta a câmara aos azulejos e os lugares acendem-se. Nada é gravado."}]
     },
     {
       "key": "gd_pg_cam_allow",
       "owner": "gd:i:pg_camera",
-      "where": "Its button: the phone's own request comes next.",
-      "cells": [{"key": "en", "value": "Allow the camera"}, {"key": "pt", "value": "Permitir a câmara"}],
-      "lab": [{"key": "en", "value": "Allow the camera"}, {"key": "pt", "value": "Permitir a câmara"}]
+      "where": "Its main button: the phone's own request comes next.",
+      "cells": [{"key": "en", "value": "Turn on the camera"}, {"key": "pt", "value": "Ligar a câmara"}],
+      "lab": [{"key": "en", "value": "Turn on the camera"}, {"key": "pt", "value": "Ligar a câmara"}]
     },
     {
       "key": "gd_pg_cam_usage",
@@ -2001,16 +1994,16 @@
     {
       "key": "gd_pg_off_t",
       "owner": "gd:i:pg_camera",
-      "where": "The camera refused: the title.",
-      "cells": [{"key": "en", "value": "The camera is off"}, {"key": "pt", "value": "A câmara está desligada"}],
-      "lab": [{"key": "en", "value": "The camera is off"}, {"key": "pt", "value": "A câmara está desligada"}]
+      "where": "The camera refused: the panel's title.",
+      "cells": [{"key": "en", "value": "No camera for now"}, {"key": "pt", "value": "Sem câmara, por agora"}],
+      "lab": [{"key": "en", "value": "No camera for now"}, {"key": "pt", "value": "Sem câmara, por agora"}]
     },
     {
       "key": "gd_pg_off",
       "owner": "gd:i:pg_camera",
-      "where": "The camera refused: how to allow it.",
-      "cells": [{"key": "en", "value": "I can't see the tiles without it. Turn it on in Settings › Camera, or explore without it."}, {"key": "pt", "value": "Sem ela não vejo os azulejos. Liga-a em Definições › Câmara, ou explora sem ela."}],
-      "lab": [{"key": "en", "value": "I can't see the tiles without it. Turn it on in Settings › Camera, or explore without it."}, {"key": "pt", "value": "Sem ela não vejo os azulejos. Liga-a em Definições › Câmara, ou explora sem ela."}]
+      "where": "The camera refused: what happens, and how to allow it later.",
+      "cells": [{"key": "en", "value": "You'll see the wall in a photo. Turn the camera on in Settings whenever you like."}, {"key": "pt", "value": "Vês a parede numa foto. Liga a câmara nas Definições quando quiseres."}],
+      "lab": [{"key": "en", "value": "You'll see the wall in a photo. Turn the camera on in Settings whenever you like."}, {"key": "pt", "value": "Vês a parede numa foto. Liga a câmara nas Definições quando quiseres."}]
     },
     {
       "key": "gd_pg_explore",
@@ -2043,7 +2036,7 @@
     {
       "key": "gd_pg_skip",
       "owner": "gd:g:pages",
-      "where": "Every page's Skip: the rest of the intro (the camera's own request still comes).",
+      "where": "The look and the visit pages' Skip: their defaults stand (the welcome and the camera still come).",
       "cells": [{"key": "en", "value": "Skip"}, {"key": "pt", "value": "Saltar"}],
       "lab": [{"key": "en", "value": "Skip"}, {"key": "pt", "value": "Saltar"}]
     },
@@ -2072,8 +2065,8 @@
       "key": "gd_try_all",
       "owner": "gd:overall",
       "where": "The sheet's line at the top once every row is done (the rows stay, ticked).",
-      "cells": [{"key": "en", "value": "You've tried them all. Well done!"}, {"key": "pt", "value": "Já experimentou todas. Muito bem!"}],
-      "lab": [{"key": "en", "value": "You've tried them all. Well done!"}, {"key": "pt", "value": "Já experimentou todas. Muito bem!"}]
+      "cells": [{"key": "en", "value": "You've tried them all. Well done!"}, {"key": "pt", "value": "Já experimentaste todas. Muito bem!"}],
+      "lab": [{"key": "en", "value": "You've tried them all. Well done!"}, {"key": "pt", "value": "Já experimentaste todas. Muito bem!"}]
     },
     {
       "key": "gd_try_done",
@@ -2100,8 +2093,8 @@
       "key": "gd_fewer_try",
       "owner": "gd:overall",
       "where": "The toast's second line when the group rested is an App group: the way back to them.",
-      "cells": [{"key": "en", "value": "You can always find these in Things to try."}, {"key": "pt", "value": "Pode sempre encontrá-las em Coisas a experimentar."}],
-      "lab": [{"key": "en", "value": "You can always find these in Things to try."}, {"key": "pt", "value": "Pode sempre encontrá-las em Coisas a experimentar."}]
+      "cells": [{"key": "en", "value": "You can always find these in Things to try."}, {"key": "pt", "value": "Podes sempre encontrá-las em Coisas a experimentar."}],
+      "lab": [{"key": "en", "value": "You can always find these in Things to try."}, {"key": "pt", "value": "Podes sempre encontrá-las em Coisas a experimentar."}]
     },
     {
       "key": "gd_try_card",
@@ -2114,8 +2107,8 @@
       "key": "gd_tryhow_card",
       "owner": "gd:i:tapmarker",
       "where": "Ask the mascot's answer to “how do I open a card?” (offline, and the live agent's show_how).",
-      "cells": [{"key": "en", "value": "Point at the tiles and tap a glowing marker: its card opens."}, {"key": "pt", "value": "Aponte para os azulejos e toque num marcador aceso: o cartão abre-se."}],
-      "lab": [{"key": "en", "value": "Point at the tiles and tap a glowing marker: its card opens."}, {"key": "pt", "value": "Aponte para os azulejos e toque num marcador aceso: o cartão abre-se."}]
+      "cells": [{"key": "en", "value": "Point at the tiles and tap a glowing marker: its card opens."}, {"key": "pt", "value": "Aponta para os azulejos e toca num marcador aceso: o cartão abre-se."}],
+      "lab": [{"key": "en", "value": "Point at the tiles and tap a glowing marker: its card opens."}, {"key": "pt", "value": "Aponta para os azulejos e toca num marcador aceso: o cartão abre-se."}]
     },
     {
       "key": "gd_try_view",
@@ -2128,8 +2121,8 @@
       "key": "gd_tryhow_view",
       "owner": "gd:i:askview",
       "where": "Ask the mascot's answer to “how do I ask about what I see?”; {button} = the ✦.",
-      "cells": [{"key": "en", "value": "On the wall, tap {button}, then Ask about the view."}, {"key": "pt", "value": "Na parede, toque em {button} e depois em Perguntar sobre a vista."}],
-      "lab": [{"key": "en", "value": "On the wall, tap {button}, then Ask about the view."}, {"key": "pt", "value": "Na parede, toque em {button} e depois em Perguntar sobre a vista."}]
+      "cells": [{"key": "en", "value": "On the wall, tap {button}, then Ask about the view."}, {"key": "pt", "value": "Na parede, toca em {button} e depois em Perguntar sobre a vista."}],
+      "lab": [{"key": "en", "value": "On the wall, tap {button}, then Ask about the view."}, {"key": "pt", "value": "Na parede, toca em {button} e depois em Perguntar sobre a vista."}]
     },
     {
       "key": "gd_try_menu",
@@ -2142,8 +2135,8 @@
       "key": "gd_tryhow_menu",
       "owner": "gd:i:gbhint",
       "where": "Ask the mascot's answer to “how do I find the menu?”; {button} = the ✦.",
-      "cells": [{"key": "en", "value": "Tap {button}: the tour, questions and settings are there."}, {"key": "pt", "value": "Toque em {button}: a visita, as perguntas e as definições estão aí."}],
-      "lab": [{"key": "en", "value": "Tap {button}: the tour, questions and settings are there."}, {"key": "pt", "value": "Toque em {button}: a visita, as perguntas e as definições estão aí."}]
+      "cells": [{"key": "en", "value": "Tap {button}: the tour, questions and settings are there."}, {"key": "pt", "value": "Toca em {button}: a visita, as perguntas e as definições estão aí."}],
+      "lab": [{"key": "en", "value": "Tap {button}: the tour, questions and settings are there."}, {"key": "pt", "value": "Toca em {button}: a visita, as perguntas e as definições estão aí."}]
     },
     {
       "key": "gd_try_locate",
@@ -2156,8 +2149,8 @@
       "key": "gd_tryhow_locate",
       "owner": "gd:i:label",
       "where": "Ask the mascot's answer to “how do I find it on the wall?”.",
-      "cells": [{"key": "en", "value": "On a card, tap the pin: the card lowers and shows where it is."}, {"key": "pt", "value": "Num cartão, toque no pino: o cartão baixa e mostra onde fica."}],
-      "lab": [{"key": "en", "value": "On a card, tap the pin: the card lowers and shows where it is."}, {"key": "pt", "value": "Num cartão, toque no pino: o cartão baixa e mostra onde fica."}]
+      "cells": [{"key": "en", "value": "On a card, tap the pin: the card lowers and shows where it is."}, {"key": "pt", "value": "Num cartão, toca no pino: o cartão baixa e mostra onde fica."}],
+      "lab": [{"key": "en", "value": "On a card, tap the pin: the card lowers and shows where it is."}, {"key": "pt", "value": "Num cartão, toca no pino: o cartão baixa e mostra onde fica."}]
     },
     {
       "key": "gd_try_navbar",
@@ -2170,8 +2163,8 @@
       "key": "gd_tryhow_navbar",
       "owner": "gd:i:navbar",
       "where": "Ask the mascot's answer to “how do I jump to a part?”.",
-      "cells": [{"key": "en", "value": "Tap a part in the bar at the foot of the card."}, {"key": "pt", "value": "Toque numa parte na barra ao fundo do cartão."}],
-      "lab": [{"key": "en", "value": "Tap a part in the bar at the foot of the card."}, {"key": "pt", "value": "Toque numa parte na barra ao fundo do cartão."}]
+      "cells": [{"key": "en", "value": "Tap a part in the bar at the foot of the card."}, {"key": "pt", "value": "Toca numa parte na barra ao fundo do cartão."}],
+      "lab": [{"key": "en", "value": "Tap a part in the bar at the foot of the card."}, {"key": "pt", "value": "Toca numa parte na barra ao fundo do cartão."}]
     },
     {
       "key": "gd_try_ba",
@@ -2184,8 +2177,8 @@
       "key": "gd_tryhow_ba",
       "owner": "gd:i:ba",
       "where": "Ask the mascot's answer to “how do I see the before and after?”.",
-      "cells": [{"key": "en", "value": "Drag the line across the picture to compare then and now."}, {"key": "pt", "value": "Arraste a linha sobre a imagem para comparar antes e agora."}],
-      "lab": [{"key": "en", "value": "Drag the line across the picture to compare then and now."}, {"key": "pt", "value": "Arraste a linha sobre a imagem para comparar antes e agora."}]
+      "cells": [{"key": "en", "value": "Drag the line across the picture to compare then and now."}, {"key": "pt", "value": "Arrasta a linha sobre a imagem para comparar antes e agora."}],
+      "lab": [{"key": "en", "value": "Drag the line across the picture to compare then and now."}, {"key": "pt", "value": "Arrasta a linha sobre a imagem para comparar antes e agora."}]
     },
     {
       "key": "gd_try_strip",
@@ -2198,8 +2191,8 @@
       "key": "gd_tryhow_strip",
       "owner": "gd:i:strip",
       "where": "Ask the mascot's answer to “how do I see more pictures?”.",
-      "cells": [{"key": "en", "value": "Swipe a strip sideways to see more."}, {"key": "pt", "value": "Deslize uma faixa para o lado para ver mais."}],
-      "lab": [{"key": "en", "value": "Swipe a strip sideways to see more."}, {"key": "pt", "value": "Deslize uma faixa para o lado para ver mais."}]
+      "cells": [{"key": "en", "value": "Swipe a strip sideways to see more."}, {"key": "pt", "value": "Desliza uma faixa para o lado para ver mais."}],
+      "lab": [{"key": "en", "value": "Swipe a strip sideways to see more."}, {"key": "pt", "value": "Desliza uma faixa para o lado para ver mais."}]
     },
     {
       "key": "gd_try_pause",
@@ -2212,8 +2205,8 @@
       "key": "gd_tryhow_pause",
       "owner": "gd:i:pause",
       "where": "Ask the mascot's answer to “how do I pause?”.",
-      "cells": [{"key": "en", "value": "During the tour, tap ⏸ beside the talk button."}, {"key": "pt", "value": "Durante a visita, toque em ⏸ ao lado do botão de falar."}],
-      "lab": [{"key": "en", "value": "During the tour, tap ⏸ beside the talk button."}, {"key": "pt", "value": "Durante a visita, toque em ⏸ ao lado do botão de falar."}]
+      "cells": [{"key": "en", "value": "During the tour, tap ⏸ beside the talk button."}, {"key": "pt", "value": "Durante a visita, toca em ⏸ ao lado do botão de falar."}],
+      "lab": [{"key": "en", "value": "During the tour, tap ⏸ beside the talk button."}, {"key": "pt", "value": "Durante a visita, toca em ⏸ ao lado do botão de falar."}]
     },
     {
       "key": "at_time_min",
@@ -2338,15 +2331,15 @@
       "key": "at_in_story_3",
       "owner": "s7auto",
       "where": "The mascot's intro line 3 for the story, as it opens, said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "Let me tell you its story; it's full of wonderful details."}, {"key": "pt", "value": "Deixe-me contar-lhe a sua história, cheia de pormenores maravilhosos."}],
-      "lab": [{"key": "en", "value": "Let me tell you its story; it's full of wonderful details."}, {"key": "pt", "value": "Deixe-me contar-lhe a sua história, cheia de pormenores maravilhosos."}]
+      "cells": [{"key": "en", "value": "Let me tell you its story; it's full of wonderful details."}, {"key": "pt", "value": "Deixa-me contar-te a sua história, cheia de pormenores maravilhosos."}],
+      "lab": [{"key": "en", "value": "Let me tell you its story; it's full of wonderful details."}, {"key": "pt", "value": "Deixa-me contar-te a sua história, cheia de pormenores maravilhosos."}]
     },
     {
       "key": "at_in_story_4",
       "owner": "s7auto",
       "where": "The mascot's intro line 4 for the story, as it opens, said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "Come with me into the story, page by page."}, {"key": "pt", "value": "Venha comigo para dentro da história, página a página."}],
-      "lab": [{"key": "en", "value": "Come with me into the story, page by page."}, {"key": "pt", "value": "Venha comigo para dentro da história, página a página."}]
+      "cells": [{"key": "en", "value": "Come with me into the story, page by page."}, {"key": "pt", "value": "Vem comigo para dentro da história, página a página."}],
+      "lab": [{"key": "en", "value": "Come with me into the story, page by page."}, {"key": "pt", "value": "Vem comigo para dentro da história, página a página."}]
     },
     {
       "key": "at_in_story_5",
@@ -2366,22 +2359,22 @@
       "key": "at_in_text_2",
       "owner": "s7auto",
       "where": "The mascot's intro line 2 for a text (Inline), said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "Listen to this; it says a lot about the place."}, {"key": "pt", "value": "Ouça isto: diz muito sobre este lugar."}],
-      "lab": [{"key": "en", "value": "Listen to this; it says a lot about the place."}, {"key": "pt", "value": "Ouça isto: diz muito sobre este lugar."}]
+      "cells": [{"key": "en", "value": "Listen to this; it says a lot about the place."}, {"key": "pt", "value": "Ouve isto: diz muito sobre este lugar."}],
+      "lab": [{"key": "en", "value": "Listen to this; it says a lot about the place."}, {"key": "pt", "value": "Ouve isto: diz muito sobre este lugar."}]
     },
     {
       "key": "at_in_text_3",
       "owner": "s7auto",
       "where": "The mascot's intro line 3 for a text (Inline), said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "There's something I'd love to share with you."}, {"key": "pt", "value": "Há uma coisa que gostava muito de partilhar consigo."}],
-      "lab": [{"key": "en", "value": "There's something I'd love to share with you."}, {"key": "pt", "value": "Há uma coisa que gostava muito de partilhar consigo."}]
+      "cells": [{"key": "en", "value": "There's something I'd love to share with you."}, {"key": "pt", "value": "Há uma coisa que gostava muito de partilhar contigo."}],
+      "lab": [{"key": "en", "value": "There's something I'd love to share with you."}, {"key": "pt", "value": "Há uma coisa que gostava muito de partilhar contigo."}]
     },
     {
       "key": "at_in_text_4",
       "owner": "s7auto",
       "where": "The mascot's intro line 4 for a text (Inline), said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "Let me tell you a little more about {point}."}, {"key": "pt", "value": "Deixe-me contar-lhe um pouco mais sobre {point}."}],
-      "lab": [{"key": "en", "value": "Let me tell you a little more about {point}."}, {"key": "pt", "value": "Deixe-me contar-lhe um pouco mais sobre {point}."}]
+      "cells": [{"key": "en", "value": "Let me tell you a little more about {point}."}, {"key": "pt", "value": "Deixa-me contar-te um pouco mais sobre {point}."}],
+      "lab": [{"key": "en", "value": "Let me tell you a little more about {point}."}, {"key": "pt", "value": "Deixa-me contar-te um pouco mais sobre {point}."}]
     },
     {
       "key": "at_in_text_5",
@@ -2415,8 +2408,8 @@
       "key": "at_in_flip_4",
       "owner": "s7auto",
       "where": "The mascot's intro line 4 for a flip card, said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "I've kept a little surprise for you on this card."}, {"key": "pt", "value": "Guardei-lhe uma pequena surpresa neste cartão."}],
-      "lab": [{"key": "en", "value": "I've kept a little surprise for you on this card."}, {"key": "pt", "value": "Guardei-lhe uma pequena surpresa neste cartão."}]
+      "cells": [{"key": "en", "value": "I've kept a little surprise for you on this card."}, {"key": "pt", "value": "Guardei-te uma pequena surpresa neste cartão."}],
+      "lab": [{"key": "en", "value": "I've kept a little surprise for you on this card."}, {"key": "pt", "value": "Guardei-te uma pequena surpresa neste cartão."}]
     },
     {
       "key": "at_in_flip_5",
@@ -2443,8 +2436,8 @@
       "key": "at_in_callout_3",
       "owner": "s7auto",
       "where": "The mascot's intro line 3 for a callout (a heading and its words), said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "Let me show you something special."}, {"key": "pt", "value": "Deixe-me mostrar-lhe algo especial."}],
-      "lab": [{"key": "en", "value": "Let me show you something special."}, {"key": "pt", "value": "Deixe-me mostrar-lhe algo especial."}]
+      "cells": [{"key": "en", "value": "Let me show you something special."}, {"key": "pt", "value": "Deixa-me mostrar-te algo especial."}],
+      "lab": [{"key": "en", "value": "Let me show you something special."}, {"key": "pt", "value": "Deixa-me mostrar-te algo especial."}]
     },
     {
       "key": "at_in_callout_4",
@@ -2471,8 +2464,8 @@
       "key": "at_in_pics_2",
       "owner": "s7auto",
       "where": "The mascot's intro line 2 for a gallery or a picture, said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "Look closely at the pictures:"}, {"key": "pt", "value": "Repare bem nas imagens:"}],
-      "lab": [{"key": "en", "value": "Look closely at the pictures:"}, {"key": "pt", "value": "Repare bem nas imagens:"}]
+      "cells": [{"key": "en", "value": "Look closely at the pictures:"}, {"key": "pt", "value": "Repara bem nas imagens:"}],
+      "lab": [{"key": "en", "value": "Look closely at the pictures:"}, {"key": "pt", "value": "Repara bem nas imagens:"}]
     },
     {
       "key": "at_in_pics_3",
@@ -2492,15 +2485,15 @@
       "key": "at_in_pics_5",
       "owner": "s7auto",
       "where": "The mascot's intro line 5 for a gallery or a picture, said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "Let the pictures take you there:"}, {"key": "pt", "value": "Deixe-se levar pelas imagens:"}],
-      "lab": [{"key": "en", "value": "Let the pictures take you there:"}, {"key": "pt", "value": "Deixe-se levar pelas imagens:"}]
+      "cells": [{"key": "en", "value": "Let the pictures take you there:"}, {"key": "pt", "value": "Deixa-te levar pelas imagens:"}],
+      "lab": [{"key": "en", "value": "Let the pictures take you there:"}, {"key": "pt", "value": "Deixa-te levar pelas imagens:"}]
     },
     {
       "key": "at_in_dates_1",
       "owner": "s7auto",
       "where": "The mascot's intro line 1 for a timeline, said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "Picture the years going by:"}, {"key": "pt", "value": "Imagine os anos a passar:"}],
-      "lab": [{"key": "en", "value": "Picture the years going by:"}, {"key": "pt", "value": "Imagine os anos a passar:"}]
+      "cells": [{"key": "en", "value": "Picture the years going by:"}, {"key": "pt", "value": "Imagina os anos a passar:"}],
+      "lab": [{"key": "en", "value": "Picture the years going by:"}, {"key": "pt", "value": "Imagina os anos a passar:"}]
     },
     {
       "key": "at_in_dates_2",
@@ -2520,8 +2513,8 @@
       "key": "at_in_dates_4",
       "owner": "s7auto",
       "where": "The mascot's intro line 4 for a timeline, said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "Here's how the years unfolded:"}, {"key": "pt", "value": "Veja como os anos se sucederam:"}],
-      "lab": [{"key": "en", "value": "Here's how the years unfolded:"}, {"key": "pt", "value": "Veja como os anos se sucederam:"}]
+      "cells": [{"key": "en", "value": "Here's how the years unfolded:"}, {"key": "pt", "value": "Vê como os anos se sucederam:"}],
+      "lab": [{"key": "en", "value": "Here's how the years unfolded:"}, {"key": "pt", "value": "Vê como os anos se sucederam:"}]
     },
     {
       "key": "at_in_dates_5",
@@ -2534,15 +2527,15 @@
       "key": "at_in_ba_1",
       "owner": "s7auto",
       "where": "The mascot's intro line 1 for a before and after, said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "Now you can watch the place change."}, {"key": "pt", "value": "Agora pode ver este lugar a mudar."}],
-      "lab": [{"key": "en", "value": "Now you can watch the place change."}, {"key": "pt", "value": "Agora pode ver este lugar a mudar."}]
+      "cells": [{"key": "en", "value": "Now you can watch the place change."}, {"key": "pt", "value": "Agora podes ver este lugar a mudar."}],
+      "lab": [{"key": "en", "value": "Now you can watch the place change."}, {"key": "pt", "value": "Agora podes ver este lugar a mudar."}]
     },
     {
       "key": "at_in_ba_2",
       "owner": "s7auto",
       "where": "The mascot's intro line 2 for a before and after, said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "See for yourself how much has changed."}, {"key": "pt", "value": "Veja com os seus próprios olhos o quanto mudou."}],
-      "lab": [{"key": "en", "value": "See for yourself how much has changed."}, {"key": "pt", "value": "Veja com os seus próprios olhos o quanto mudou."}]
+      "cells": [{"key": "en", "value": "See for yourself how much has changed."}, {"key": "pt", "value": "Vê com os teus próprios olhos o quanto mudou."}],
+      "lab": [{"key": "en", "value": "See for yourself how much has changed."}, {"key": "pt", "value": "Vê com os teus próprios olhos o quanto mudou."}]
     },
     {
       "key": "at_in_ba_3",
@@ -2576,8 +2569,8 @@
       "key": "at_in_quiz_2",
       "owner": "s7auto",
       "where": "The mascot's intro line 2 for the quiz (Knowledge Check), said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "Let's see what stayed with you."}, {"key": "pt", "value": "Vamos ver o que lhe ficou na memória."}],
-      "lab": [{"key": "en", "value": "Let's see what stayed with you."}, {"key": "pt", "value": "Vamos ver o que lhe ficou na memória."}]
+      "cells": [{"key": "en", "value": "Let's see what stayed with you."}, {"key": "pt", "value": "Vamos ver o que te ficou na memória."}],
+      "lab": [{"key": "en", "value": "Let's see what stayed with you."}, {"key": "pt", "value": "Vamos ver o que te ficou na memória."}]
     },
     {
       "key": "at_in_quiz_3",
@@ -2590,8 +2583,8 @@
       "key": "at_in_quiz_4",
       "owner": "s7auto",
       "where": "The mascot's intro line 4 for the quiz (Knowledge Check), said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "Let me ask you something."}, {"key": "pt", "value": "Deixe-me fazer-lhe uma pergunta."}],
-      "lab": [{"key": "en", "value": "Let me ask you something."}, {"key": "pt", "value": "Deixe-me fazer-lhe uma pergunta."}]
+      "cells": [{"key": "en", "value": "Let me ask you something."}, {"key": "pt", "value": "Deixa-me fazer-te uma pergunta."}],
+      "lab": [{"key": "en", "value": "Let me ask you something."}, {"key": "pt", "value": "Deixa-me fazer-te uma pergunta."}]
     },
     {
       "key": "at_in_quiz_5",
@@ -2604,8 +2597,8 @@
       "key": "at_in_back_1",
       "owner": "s7auto",
       "where": "The mascot's intro line 1 for back on the card, after the story, said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "Let's go back to the card; I've saved something for you."}, {"key": "pt", "value": "Voltemos ao cartão; guardei-lhe mais uma coisa."}],
-      "lab": [{"key": "en", "value": "Let's go back to the card; I've saved something for you."}, {"key": "pt", "value": "Voltemos ao cartão; guardei-lhe mais uma coisa."}]
+      "cells": [{"key": "en", "value": "Let's go back to the card; I've saved something for you."}, {"key": "pt", "value": "Voltemos ao cartão; guardei-te mais uma coisa."}],
+      "lab": [{"key": "en", "value": "Let's go back to the card; I've saved something for you."}, {"key": "pt", "value": "Voltemos ao cartão; guardei-te mais uma coisa."}]
     },
     {
       "key": "at_in_back_2",
@@ -2625,8 +2618,8 @@
       "key": "at_in_back_4",
       "owner": "s7auto",
       "where": "The mascot's intro line 4 for back on the card, after the story, said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "That was the story; the card still has more for you."}, {"key": "pt", "value": "Esta foi a história; o cartão ainda tem mais para si."}],
-      "lab": [{"key": "en", "value": "That was the story; the card still has more for you."}, {"key": "pt", "value": "Esta foi a história; o cartão ainda tem mais para si."}]
+      "cells": [{"key": "en", "value": "That was the story; the card still has more for you."}, {"key": "pt", "value": "Esta foi a história; o cartão ainda tem mais para ti."}],
+      "lab": [{"key": "en", "value": "That was the story; the card still has more for you."}, {"key": "pt", "value": "Esta foi a história; o cartão ainda tem mais para ti."}]
     },
     {
       "key": "at_in_back_5",
@@ -2667,8 +2660,8 @@
       "key": "at_in_other_5",
       "owner": "s7auto",
       "where": "The mascot's intro line 5 for any other block, said as its step opens (round 16c; one of its set, picked by the point and the step).",
-      "cells": [{"key": "en", "value": "Stay with me a moment longer:"}, {"key": "pt", "value": "Fique comigo mais um momento:"}],
-      "lab": [{"key": "en", "value": "Stay with me a moment longer:"}, {"key": "pt", "value": "Fique comigo mais um momento:"}]
+      "cells": [{"key": "en", "value": "Stay with me a moment longer:"}, {"key": "pt", "value": "Fica comigo mais um momento:"}],
+      "lab": [{"key": "en", "value": "Stay with me a moment longer:"}, {"key": "pt", "value": "Fica comigo mais um momento:"}]
     },
     {
       "key": "at_name_it",
@@ -2737,22 +2730,22 @@
       "key": "at_try_flip",
       "owner": "s7auto",
       "where": "A flip card's Request, after its words.",
-      "cells": [{"key": "en", "value": "Tap the card and turn it over: there's more on the back."}, {"key": "pt", "value": "Toque no cartão e vire-o: há mais no verso."}],
-      "lab": [{"key": "en", "value": "Tap the card and turn it over: there's more on the back."}, {"key": "pt", "value": "Toque no cartão e vire-o: há mais no verso."}]
+      "cells": [{"key": "en", "value": "Tap the card and turn it over: there's more on the back."}, {"key": "pt", "value": "Toca no cartão e vira-o: há mais no verso."}],
+      "lab": [{"key": "en", "value": "Tap the card and turn it over: there's more on the back."}, {"key": "pt", "value": "Toca no cartão e vira-o: há mais no verso."}]
     },
     {
       "key": "at_try_drag",
       "owner": "s7auto",
       "where": "A before and after's Request, after its labels.",
-      "cells": [{"key": "en", "value": "Drag across the picture and watch it change."}, {"key": "pt", "value": "Arraste sobre a imagem e veja a mudança."}],
-      "lab": [{"key": "en", "value": "Drag across the picture and watch it change."}, {"key": "pt", "value": "Arraste sobre a imagem e veja a mudança."}]
+      "cells": [{"key": "en", "value": "Drag across the picture and watch it change."}, {"key": "pt", "value": "Arrasta sobre a imagem e vê a mudança."}],
+      "lab": [{"key": "en", "value": "Drag across the picture and watch it change."}, {"key": "pt", "value": "Arrasta sobre a imagem e vê a mudança."}]
     },
     {
       "key": "at_try_answer",
       "owner": "s7auto",
       "where": "A quiz step, after its question.",
-      "cells": [{"key": "en", "value": "Tap the answer you think is right."}, {"key": "pt", "value": "Toque na resposta que lhe parece certa."}],
-      "lab": [{"key": "en", "value": "Tap the answer you think is right."}, {"key": "pt", "value": "Toque na resposta que lhe parece certa."}]
+      "cells": [{"key": "en", "value": "Tap the answer you think is right."}, {"key": "pt", "value": "Toca na resposta que te parece certa."}],
+      "lab": [{"key": "en", "value": "Tap the answer you think is right."}, {"key": "pt", "value": "Toca na resposta que te parece certa."}]
     },
     {
       "key": "at_status",
@@ -2779,36 +2772,36 @@
       "key": "at_show_video",
       "owner": "s7auto",
       "where": "A video's step, after its caption.",
-      "cells": [{"key": "en", "value": "Tap to play it."}, {"key": "pt", "value": "Toque para o ver."}],
-      "lab": [{"key": "en", "value": "Tap to play it."}, {"key": "pt", "value": "Toque para o ver."}]
+      "cells": [{"key": "en", "value": "Tap to play it."}, {"key": "pt", "value": "Toca para o ver."}],
+      "lab": [{"key": "en", "value": "Tap to play it."}, {"key": "pt", "value": "Toca para o ver."}]
     },
     {
       "key": "at_show_spots",
       "owner": "s7auto",
       "where": "A hotspot picture's step.",
-      "cells": [{"key": "en", "value": "Tap a spot to read about it."}, {"key": "pt", "value": "Toque num ponto para saber mais."}],
-      "lab": [{"key": "en", "value": "Tap a spot to read about it."}, {"key": "pt", "value": "Toque num ponto para saber mais."}]
+      "cells": [{"key": "en", "value": "Tap a spot to read about it."}, {"key": "pt", "value": "Toca num ponto para saber mais."}],
+      "lab": [{"key": "en", "value": "Tap a spot to read about it."}, {"key": "pt", "value": "Toca num ponto para saber mais."}]
     },
     {
       "key": "at_show_model",
       "owner": "s7auto",
       "where": "A 3D model's step.",
-      "cells": [{"key": "en", "value": "Turn it with a finger."}, {"key": "pt", "value": "Rode-o com um dedo."}],
-      "lab": [{"key": "en", "value": "Turn it with a finger."}, {"key": "pt", "value": "Rode-o com um dedo."}]
+      "cells": [{"key": "en", "value": "Turn it with a finger."}, {"key": "pt", "value": "Roda-o com um dedo."}],
+      "lab": [{"key": "en", "value": "Turn it with a finger."}, {"key": "pt", "value": "Roda-o com um dedo."}]
     },
     {
       "key": "at_show_360",
       "owner": "s7auto",
       "where": "A 360 panorama's step.",
-      "cells": [{"key": "en", "value": "Drag to look around."}, {"key": "pt", "value": "Arraste para olhar em volta."}],
-      "lab": [{"key": "en", "value": "Drag to look around."}, {"key": "pt", "value": "Arraste para olhar em volta."}]
+      "cells": [{"key": "en", "value": "Drag to look around."}, {"key": "pt", "value": "Arrasta para olhar em volta."}],
+      "lab": [{"key": "en", "value": "Drag to look around."}, {"key": "pt", "value": "Arrasta para olhar em volta."}]
     },
     {
       "key": "at_show_look",
       "owner": "s7auto",
       "where": "A block shown with no words of its own.",
-      "cells": [{"key": "en", "value": "Have a look."}, {"key": "pt", "value": "Dê uma vista de olhos."}],
-      "lab": [{"key": "en", "value": "Have a look."}, {"key": "pt", "value": "Dê uma vista de olhos."}]
+      "cells": [{"key": "en", "value": "Have a look."}, {"key": "pt", "value": "Dá uma vista de olhos."}],
+      "lab": [{"key": "en", "value": "Have a look."}, {"key": "pt", "value": "Dá uma vista de olhos."}]
     },
     {
       "key": "at_recap",
@@ -2821,50 +2814,50 @@
       "key": "at_in_end_1",
       "owner": "s7auto",
       "where": "The mascot's last words at the end of a tour made from a card, after its recap: a thank-you and what to do next (round 16c; one of its set, picked by the point; {point} the point's name).",
-      "cells": [{"key": "en", "value": "Thank you for exploring {point} with me. Curious about anything? Just ask, or find the next point on the wall."}, {"key": "pt", "value": "Foi um prazer explorar {point} consigo. Alguma curiosidade? Pergunte-me, ou procure o próximo ponto na parede."}],
-      "lab": [{"key": "en", "value": "Thank you for exploring {point} with me. Curious about anything? Just ask, or find the next point on the wall."}, {"key": "pt", "value": "Foi um prazer explorar {point} consigo. Alguma curiosidade? Pergunte-me, ou procure o próximo ponto na parede."}]
+      "cells": [{"key": "en", "value": "Thank you for exploring {point} with me. Curious about anything? Just ask, or find the next point on the wall."}, {"key": "pt", "value": "Foi um prazer explorar {point} contigo. Alguma curiosidade? Pergunta-me, ou procura o próximo ponto na parede."}],
+      "lab": [{"key": "en", "value": "Thank you for exploring {point} with me. Curious about anything? Just ask, or find the next point on the wall."}, {"key": "pt", "value": "Foi um prazer explorar {point} contigo. Alguma curiosidade? Pergunta-me, ou procura o próximo ponto na parede."}]
     },
     {
       "key": "at_in_end_2",
       "owner": "s7auto",
       "where": "The mascot's last words at the end of a tour made from a card, after its recap: a thank-you and what to do next (round 16c; one of its set, picked by the point; {point} the point's name).",
-      "cells": [{"key": "en", "value": "Thank you for your company. Ask me anything you like, or find another point on the wall."}, {"key": "pt", "value": "Foi bom ter a sua companhia. Pergunte-me o que quiser, ou procure outro ponto na parede."}],
-      "lab": [{"key": "en", "value": "Thank you for your company. Ask me anything you like, or find another point on the wall."}, {"key": "pt", "value": "Foi bom ter a sua companhia. Pergunte-me o que quiser, ou procure outro ponto na parede."}]
+      "cells": [{"key": "en", "value": "Thank you for your company. Ask me anything you like, or find another point on the wall."}, {"key": "pt", "value": "Foi bom ter a tua companhia. Pergunta-me o que quiseres, ou procura outro ponto na parede."}],
+      "lab": [{"key": "en", "value": "Thank you for your company. Ask me anything you like, or find another point on the wall."}, {"key": "pt", "value": "Foi bom ter a tua companhia. Pergunta-me o que quiseres, ou procura outro ponto na parede."}]
     },
     {
       "key": "at_in_end_3",
       "owner": "s7auto",
       "where": "The mascot's last words at the end of a tour made from a card, after its recap: a thank-you and what to do next (round 16c; one of its set, picked by the point; {point} the point's name).",
-      "cells": [{"key": "en", "value": "I hope you enjoyed {point} as much as I do. I'm here if you have a question."}, {"key": "pt", "value": "Espero que tenha gostado de {point} tanto como eu. Estou aqui se tiver alguma pergunta."}],
-      "lab": [{"key": "en", "value": "I hope you enjoyed {point} as much as I do. I'm here if you have a question."}, {"key": "pt", "value": "Espero que tenha gostado de {point} tanto como eu. Estou aqui se tiver alguma pergunta."}]
+      "cells": [{"key": "en", "value": "I hope you enjoyed {point} as much as I do. I'm here if you have a question."}, {"key": "pt", "value": "Espero que tenhas gostado de {point} tanto como eu. Estou aqui se tiveres alguma pergunta."}],
+      "lab": [{"key": "en", "value": "I hope you enjoyed {point} as much as I do. I'm here if you have a question."}, {"key": "pt", "value": "Espero que tenhas gostado de {point} tanto como eu. Estou aqui se tiveres alguma pergunta."}]
     },
     {
       "key": "at_in_end_4",
       "owner": "s7auto",
       "where": "The mascot's last words at the end of a tour made from a card, after its recap: a thank-you and what to do next (round 16c; one of its set, picked by the point; {point} the point's name).",
-      "cells": [{"key": "en", "value": "That's our tour. Have a question? Just ask me, or let the wall show you its next story."}, {"key": "pt", "value": "E assim termina a nossa visita. Tem alguma pergunta? É só perguntar-me, ou deixe a parede mostrar-lhe a próxima história."}],
-      "lab": [{"key": "en", "value": "That's our tour. Have a question? Just ask me, or let the wall show you its next story."}, {"key": "pt", "value": "E assim termina a nossa visita. Tem alguma pergunta? É só perguntar-me, ou deixe a parede mostrar-lhe a próxima história."}]
+      "cells": [{"key": "en", "value": "That's our tour. Have a question? Just ask me, or let the wall show you its next story."}, {"key": "pt", "value": "E assim termina a nossa visita. Tens alguma pergunta? É só perguntar-me, ou deixa a parede mostrar-te a próxima história."}],
+      "lab": [{"key": "en", "value": "That's our tour. Have a question? Just ask me, or let the wall show you its next story."}, {"key": "pt", "value": "E assim termina a nossa visita. Tens alguma pergunta? É só perguntar-me, ou deixa a parede mostrar-te a próxima história."}]
     },
     {
       "key": "at_in_end_5",
       "owner": "s7auto",
       "where": "The mascot's last words at the end of a tour made from a card, after its recap: a thank-you and what to do next (round 16c; one of its set, picked by the point; {point} the point's name).",
-      "cells": [{"key": "en", "value": "It was a pleasure telling you this story. Take your time with the picture, and ask me anything."}, {"key": "pt", "value": "Foi um prazer contar-lhe esta história. Demore-se na imagem e pergunte-me o que quiser."}],
-      "lab": [{"key": "en", "value": "It was a pleasure telling you this story. Take your time with the picture, and ask me anything."}, {"key": "pt", "value": "Foi um prazer contar-lhe esta história. Demore-se na imagem e pergunte-me o que quiser."}]
+      "cells": [{"key": "en", "value": "It was a pleasure telling you this story. Take your time with the picture, and ask me anything."}, {"key": "pt", "value": "Foi um prazer contar-te esta história. Demora-te na imagem e pergunta-me o que quiseres."}],
+      "lab": [{"key": "en", "value": "It was a pleasure telling you this story. Take your time with the picture, and ask me anything."}, {"key": "pt", "value": "Foi um prazer contar-te esta história. Demora-te na imagem e pergunta-me o que quiseres."}]
     },
     {
       "key": "at_in_teaser_1",
       "owner": "s7auto",
       "where": "The teaser's opening line 1, after the hook ({time} the tour's length: short tour, or tour of about N minutes; {0} what it covers; round 17).",
-      "cells": [{"key": "en", "value": "Come along on a {time}: {0}."}, {"key": "pt", "value": "Venha comigo numa {time}: {0}."}],
-      "lab": [{"key": "en", "value": "Come along on a {time}: {0}."}, {"key": "pt", "value": "Venha comigo numa {time}: {0}."}]
+      "cells": [{"key": "en", "value": "Come along on a {time}: {0}."}, {"key": "pt", "value": "Vem comigo numa {time}: {0}."}],
+      "lab": [{"key": "en", "value": "Come along on a {time}: {0}."}, {"key": "pt", "value": "Vem comigo numa {time}: {0}."}]
     },
     {
       "key": "at_in_teaser_2",
       "owner": "s7auto",
       "where": "The teaser's opening line 2, after the hook ({time} the tour's length; {0} what it covers; round 17).",
-      "cells": [{"key": "en", "value": "I've planned a {time} for you: {0}."}, {"key": "pt", "value": "Preparei-lhe uma {time}: {0}."}],
-      "lab": [{"key": "en", "value": "I've planned a {time} for you: {0}."}, {"key": "pt", "value": "Preparei-lhe uma {time}: {0}."}]
+      "cells": [{"key": "en", "value": "I've planned a {time} for you: {0}."}, {"key": "pt", "value": "Preparei-te uma {time}: {0}."}],
+      "lab": [{"key": "en", "value": "I've planned a {time} for you: {0}."}, {"key": "pt", "value": "Preparei-te uma {time}: {0}."}]
     },
     {
       "key": "at_in_teaser_3",
@@ -2877,15 +2870,15 @@
       "key": "at_in_teaser_4",
       "owner": "s7auto",
       "where": "The teaser's opening line 4, after the hook ({time} the tour's length; {0} what it covers; round 17).",
-      "cells": [{"key": "en", "value": "Join me for a {time}: {0}."}, {"key": "pt", "value": "Junte-se a mim numa {time}: {0}."}],
-      "lab": [{"key": "en", "value": "Join me for a {time}: {0}."}, {"key": "pt", "value": "Junte-se a mim numa {time}: {0}."}]
+      "cells": [{"key": "en", "value": "Join me for a {time}: {0}."}, {"key": "pt", "value": "Junta-te a mim numa {time}: {0}."}],
+      "lab": [{"key": "en", "value": "Join me for a {time}: {0}."}, {"key": "pt", "value": "Junta-te a mim numa {time}: {0}."}]
     },
     {
       "key": "at_in_teaser_5",
       "owner": "s7auto",
       "where": "The teaser's opening line 5, after the hook ({time} the tour's length; {0} what it covers; round 17).",
-      "cells": [{"key": "en", "value": "Here's a {time}, made just for you: {0}."}, {"key": "pt", "value": "Aqui está uma {time}, feita para si: {0}."}],
-      "lab": [{"key": "en", "value": "Here's a {time}, made just for you: {0}."}, {"key": "pt", "value": "Aqui está uma {time}, feita para si: {0}."}]
+      "cells": [{"key": "en", "value": "Here's a {time}, made just for you: {0}."}, {"key": "pt", "value": "Aqui está uma {time}, feita para ti: {0}."}],
+      "lab": [{"key": "en", "value": "Here's a {time}, made just for you: {0}."}, {"key": "pt", "value": "Aqui está uma {time}, feita para ti: {0}."}]
     },
     {
       "key": "at_in_fact1_1",
@@ -2912,8 +2905,8 @@
       "key": "at_in_fact1_4",
       "owner": "s7auto",
       "where": "The mascot's intro line 4 for one fact left to tell (Quick Facts with a single fact; round 17), leading into the fact.",
-      "cells": [{"key": "en", "value": "Keep this one in mind:"}, {"key": "pt", "value": "Guarde este facto na memória:"}],
-      "lab": [{"key": "en", "value": "Keep this one in mind:"}, {"key": "pt", "value": "Guarde este facto na memória:"}]
+      "cells": [{"key": "en", "value": "Keep this one in mind:"}, {"key": "pt", "value": "Guarda este facto na memória:"}],
+      "lab": [{"key": "en", "value": "Keep this one in mind:"}, {"key": "pt", "value": "Guarda este facto na memória:"}]
     },
     {
       "key": "at_in_fact1_5",
@@ -2940,15 +2933,15 @@
       "key": "tm_more",
       "owner": "s7more",
       "where": "The chip on the guide panel while a step with more to tell plays (round 17): a tap says the step's deep part, then goes on.",
-      "cells": [{"key": "en", "value": "Tell me more"}, {"key": "pt", "value": "Conte-me mais"}],
-      "lab": [{"key": "en", "value": "Tell me more"}, {"key": "pt", "value": "Conte-me mais"}]
+      "cells": [{"key": "en", "value": "Tell me more"}, {"key": "pt", "value": "Conta-me mais"}],
+      "lab": [{"key": "en", "value": "Tell me more"}, {"key": "pt", "value": "Conta-me mais"}]
     },
     {
       "key": "tm_more_on",
       "owner": "s7more",
       "where": "The chip once tapped, or at the visitor's deep pace: the deep part comes after this line (round 17).",
-      "cells": [{"key": "en", "value": "More coming"}, {"key": "pt", "value": "Já lhe conto mais"}],
-      "lab": [{"key": "en", "value": "More coming"}, {"key": "pt", "value": "Já lhe conto mais"}]
+      "cells": [{"key": "en", "value": "More coming"}, {"key": "pt", "value": "Já te conto mais"}],
+      "lab": [{"key": "en", "value": "More coming"}, {"key": "pt", "value": "Já te conto mais"}]
     },
     {
       "key": "at_more_pics",
@@ -2968,15 +2961,15 @@
       "key": "at_in_morepics_1",
       "owner": "s7auto",
       "where": "The mascot's lead 1 into a gallery's deep part (Tell me more; {0} its pictures said one after another; round 17b).",
-      "cells": [{"key": "en", "value": "Swipe through and you'll find {0}."}, {"key": "pt", "value": "Percorra as imagens e vai encontrar {0}."}],
-      "lab": [{"key": "en", "value": "Swipe through and you'll find {0}."}, {"key": "pt", "value": "Percorra as imagens e vai encontrar {0}."}]
+      "cells": [{"key": "en", "value": "Swipe through and you'll find {0}."}, {"key": "pt", "value": "Percorre as imagens e vais encontrar {0}."}],
+      "lab": [{"key": "en", "value": "Swipe through and you'll find {0}."}, {"key": "pt", "value": "Percorre as imagens e vais encontrar {0}."}]
     },
     {
       "key": "at_in_morepics_2",
       "owner": "s7auto",
       "where": "The mascot's lead 2 into a gallery's deep part (Tell me more; {0} its pictures said one after another; round 17b).",
-      "cells": [{"key": "en", "value": "Look a little closer and you'll see {0}."}, {"key": "pt", "value": "Olhe com mais atenção e vai ver {0}."}],
-      "lab": [{"key": "en", "value": "Look a little closer and you'll see {0}."}, {"key": "pt", "value": "Olhe com mais atenção e vai ver {0}."}]
+      "cells": [{"key": "en", "value": "Look a little closer and you'll see {0}."}, {"key": "pt", "value": "Olha com mais atenção e vais ver {0}."}],
+      "lab": [{"key": "en", "value": "Look a little closer and you'll see {0}."}, {"key": "pt", "value": "Olha com mais atenção e vais ver {0}."}]
     },
     {
       "key": "at_in_morepics_3",
@@ -2989,8 +2982,8 @@
       "key": "at_in_morepics_4",
       "owner": "s7auto",
       "where": "The mascot's lead 4 into a gallery's deep part (Tell me more; {0} its pictures said one after another; round 17b).",
-      "cells": [{"key": "en", "value": "Take your time as you swipe: you'll meet {0}."}, {"key": "pt", "value": "Sem pressa, ao percorrer as imagens vai encontrar {0}."}],
-      "lab": [{"key": "en", "value": "Take your time as you swipe: you'll meet {0}."}, {"key": "pt", "value": "Sem pressa, ao percorrer as imagens vai encontrar {0}."}]
+      "cells": [{"key": "en", "value": "Take your time as you swipe: you'll meet {0}."}, {"key": "pt", "value": "Sem pressa, ao percorrer as imagens vais encontrar {0}."}],
+      "lab": [{"key": "en", "value": "Take your time as you swipe: you'll meet {0}."}, {"key": "pt", "value": "Sem pressa, ao percorrer as imagens vais encontrar {0}."}]
     },
     {
       "key": "at_more_facts",
@@ -3003,8 +2996,8 @@
       "key": "tm_ask",
       "owner": "s7more",
       "where": "What Ask the mascot hears as Tell me more during a tour, typed or spoken (one phrase a line, | between them; round 17).",
-      "cells": [{"key": "en", "value": "tell me more|more please|go on|i want to know more"}, {"key": "pt", "value": "conte-me mais|diga-me mais|mais|quero saber mais|continue"}],
-      "lab": [{"key": "en", "value": "tell me more|more please|go on|i want to know more"}, {"key": "pt", "value": "conte-me mais|diga-me mais|mais|quero saber mais|continue"}]
+      "cells": [{"key": "en", "value": "tell me more|more please|go on|i want to know more"}, {"key": "pt", "value": "conta-me mais|diz-me mais|conte-me mais|diga-me mais|mais|quero saber mais|continua|continue"}],
+      "lab": [{"key": "en", "value": "tell me more|more please|go on|i want to know more"}, {"key": "pt", "value": "conta-me mais|diz-me mais|conte-me mais|diga-me mais|mais|quero saber mais|continua|continue"}]
     },
     {
       "key": "sv_continue",
@@ -3045,8 +3038,8 @@
       "key": "at_in_after_1",
       "owner": "s7auto",
       "where": "The mascot's question beside the What next? panel after a tour (round 17c; one of its set, picked by the point; {point} the point's name).",
-      "cells": [{"key": "en", "value": "So, what would you like to do now?"}, {"key": "pt", "value": "Então, o que gostaria de fazer agora?"}],
-      "lab": [{"key": "en", "value": "So, what would you like to do now?"}, {"key": "pt", "value": "Então, o que gostaria de fazer agora?"}]
+      "cells": [{"key": "en", "value": "So, what would you like to do now?"}, {"key": "pt", "value": "Então, o que gostarias de fazer agora?"}],
+      "lab": [{"key": "en", "value": "So, what would you like to do now?"}, {"key": "pt", "value": "Então, o que gostarias de fazer agora?"}]
     },
     {
       "key": "at_in_after_2",
@@ -3059,8 +3052,8 @@
       "key": "at_in_after_3",
       "owner": "s7auto",
       "where": "The mascot's question beside the What next? panel after a tour (round 17c; one of its set, picked by the point; {point} the point's name).",
-      "cells": [{"key": "en", "value": "I loved showing you {point}. What shall we do now?"}, {"key": "pt", "value": "Adorei mostrar-lhe {point}. O que fazemos agora?"}],
-      "lab": [{"key": "en", "value": "I loved showing you {point}. What shall we do now?"}, {"key": "pt", "value": "Adorei mostrar-lhe {point}. O que fazemos agora?"}]
+      "cells": [{"key": "en", "value": "I loved showing you {point}. What shall we do now?"}, {"key": "pt", "value": "Adorei mostrar-te {point}. O que fazemos agora?"}],
+      "lab": [{"key": "en", "value": "I loved showing you {point}. What shall we do now?"}, {"key": "pt", "value": "Adorei mostrar-te {point}. O que fazemos agora?"}]
     },
     {
       "key": "at_in_after_4",
@@ -3122,8 +3115,8 @@
       "key": "ga_h1_look",
       "owner": "s7gask",
       "where": "Hint 1, where to look: the card's block whose words hold the answer ({0} its heading; round 18).",
-      "cells": [{"key": "en", "value": "Have a look at “{0}”: the answer is hiding there."}, {"key": "pt", "value": "Espreite “{0}”: a resposta está lá escondida."}],
-      "lab": [{"key": "en", "value": "Have a look at “{0}”: the answer is hiding there."}, {"key": "pt", "value": "Espreite “{0}”: a resposta está lá escondida."}]
+      "cells": [{"key": "en", "value": "Have a look at “{0}”: the answer is hiding there."}, {"key": "pt", "value": "Espreita “{0}”: a resposta está lá escondida."}],
+      "lab": [{"key": "en", "value": "Have a look at “{0}”: the answer is hiding there."}, {"key": "pt", "value": "Espreita “{0}”: a resposta está lá escondida."}]
     },
     {
       "key": "ga_h1_own",
@@ -3136,15 +3129,15 @@
       "key": "ga_showme",
       "owner": "s7gask",
       "where": "Hint 1's chip: the card scrolls to the block while the game stays paused (round 18).",
-      "cells": [{"key": "en", "value": "Show me"}, {"key": "pt", "value": "Mostre-me"}],
-      "lab": [{"key": "en", "value": "Show me"}, {"key": "pt", "value": "Mostre-me"}]
+      "cells": [{"key": "en", "value": "Show me"}, {"key": "pt", "value": "Mostra-me"}],
+      "lab": [{"key": "en", "value": "Show me"}, {"key": "pt", "value": "Mostra-me"}]
     },
     {
       "key": "ga_h2_opt",
       "owner": "s7gask",
       "where": "Hint 2 on a multiple choice: one wrong answer fades ({0} the wrong answer; round 18).",
-      "cells": [{"key": "en", "value": "It's not {0}, that much I can tell you."}, {"key": "pt", "value": "Não é {0}, isso posso dizer-lhe."}],
-      "lab": [{"key": "en", "value": "It's not {0}, that much I can tell you."}, {"key": "pt", "value": "Não é {0}, isso posso dizer-lhe."}]
+      "cells": [{"key": "en", "value": "It's not {0}, that much I can tell you."}, {"key": "pt", "value": "Não é {0}, isso posso dizer-te."}],
+      "lab": [{"key": "en", "value": "It's not {0}, that much I can tell you."}, {"key": "pt", "value": "Não é {0}, isso posso dizer-te."}]
     },
     {
       "key": "ga_h2_before",
@@ -3164,15 +3157,15 @@
       "key": "ga_h3",
       "owner": "s7gask",
       "where": "Step 3: the visitor's choice, the answer now without its star, or another try (round 18).",
-      "cells": [{"key": "en", "value": "Shall I just tell you? Then this one won't earn its star."}, {"key": "pt", "value": "Quer que lhe diga? Assim esta não ganha a estrela."}],
-      "lab": [{"key": "en", "value": "Shall I just tell you? Then this one won't earn its star."}, {"key": "pt", "value": "Quer que lhe diga? Assim esta não ganha a estrela."}]
+      "cells": [{"key": "en", "value": "Shall I just tell you? Then this one won't earn its star."}, {"key": "pt", "value": "Queres que te diga? Assim esta não ganha a estrela."}],
+      "lab": [{"key": "en", "value": "Shall I just tell you? Then this one won't earn its star."}, {"key": "pt", "value": "Queres que te diga? Assim esta não ganha a estrela."}]
     },
     {
       "key": "ga_tell",
       "owner": "s7gask",
       "where": "Step 3's button: the answer and its explanation, no star (round 18).",
-      "cells": [{"key": "en", "value": "Tell me"}, {"key": "pt", "value": "Diga-me"}],
-      "lab": [{"key": "en", "value": "Tell me"}, {"key": "pt", "value": "Diga-me"}]
+      "cells": [{"key": "en", "value": "Tell me"}, {"key": "pt", "value": "Diz-me"}],
+      "lab": [{"key": "en", "value": "Tell me"}, {"key": "pt", "value": "Diz-me"}]
     },
     {
       "key": "ga_try",
@@ -3192,22 +3185,22 @@
       "key": "ga_spoil",
       "owner": "s7gask",
       "where": "The mascot's answer to a question about something else during a game, when the whole answer would give the game's answer away (round 21).",
-      "cells": [{"key": "en", "value": "I'd love to, but that would give our quiz away. Ask me again once you've answered!"}, {"key": "pt", "value": "Adorava, mas isso revelava o nosso quiz. Pergunte-me outra vez depois de responder!"}],
-      "lab": [{"key": "en", "value": "I'd love to, but that would give our quiz away. Ask me again once you've answered!"}, {"key": "pt", "value": "Adorava, mas isso revelava o nosso quiz. Pergunte-me outra vez depois de responder!"}]
+      "cells": [{"key": "en", "value": "I'd love to, but that would give our quiz away. Ask me again once you've answered!"}, {"key": "pt", "value": "Adorava, mas isso revelava o nosso quiz. Pergunta-me outra vez depois de responderes!"}],
+      "lab": [{"key": "en", "value": "I'd love to, but that would give our quiz away. Ask me again once you've answered!"}, {"key": "pt", "value": "Adorava, mas isso revelava o nosso quiz. Pergunta-me outra vez depois de responderes!"}]
     },
     {
       "key": "ga_spoil_more",
       "owner": "s7gask",
       "where": "After the part of an answer the mascot can say during a game, when the rest would give the game's answer away (round 21).",
-      "cells": [{"key": "en", "value": "The rest would give our quiz away: ask me again once you've answered!"}, {"key": "pt", "value": "O resto revelava o nosso quiz: pergunte-me outra vez depois de responder!"}],
-      "lab": [{"key": "en", "value": "The rest would give our quiz away: ask me again once you've answered!"}, {"key": "pt", "value": "O resto revelava o nosso quiz: pergunte-me outra vez depois de responder!"}]
+      "cells": [{"key": "en", "value": "The rest would give our quiz away: ask me again once you've answered!"}, {"key": "pt", "value": "O resto revelava o nosso quiz: pergunta-me outra vez depois de responderes!"}],
+      "lab": [{"key": "en", "value": "The rest would give our quiz away: ask me again once you've answered!"}, {"key": "pt", "value": "O resto revelava o nosso quiz: pergunta-me outra vez depois de responderes!"}]
     },
     {
       "key": "ga_none",
       "owner": "s7gask",
       "where": "A question about the game's question with every step of the hint ladder Off (round 18).",
-      "cells": [{"key": "en", "value": "That's the question I'm asking you! Have a go first."}, {"key": "pt", "value": "Essa é a pergunta que lhe faço! Experimente primeiro."}],
-      "lab": [{"key": "en", "value": "That's the question I'm asking you! Have a go first."}, {"key": "pt", "value": "Essa é a pergunta que lhe faço! Experimente primeiro."}]
+      "cells": [{"key": "en", "value": "That's the question I'm asking you! Have a go first."}, {"key": "pt", "value": "Essa é a pergunta que te faço! Experimenta primeiro."}],
+      "lab": [{"key": "en", "value": "That's the question I'm asking you! Have a go first."}, {"key": "pt", "value": "Essa é a pergunta que te faço! Experimenta primeiro."}]
     },
     {
       "key": "tour_guess_eye",
@@ -3220,8 +3213,8 @@
       "key": "tour_word_none1",
       "owner": "gd:i:dontsay",
       "where": "The result: the word said once, not caught.",
-      "cells": [{"key": "en", "value": "Hey, I said it once and you didn't tap!"}, {"key": "pt", "value": "Ei, disse-a uma vez e não tocou!"}],
-      "lab": [{"key": "en", "value": "Hey, I said it once and you didn't tap!"}, {"key": "pt", "value": "Ei, disse-a uma vez e não tocou!"}]
+      "cells": [{"key": "en", "value": "Hey, I said it once and you didn't tap!"}, {"key": "pt", "value": "Ei, disse-a uma vez e não tocaste!"}],
+      "lab": [{"key": "en", "value": "Hey, I said it once and you didn't tap!"}, {"key": "pt", "value": "Ei, disse-a uma vez e não tocaste!"}]
     },
     {
       "key": "tour_word_nopes1",
@@ -3304,15 +3297,15 @@
       "key": "tour_word_callback1",
       "owner": "gd:i:dontsay",
       "where": "Said once more in the quiz's score, the word said once and caught; {thing} the word.",
-      "cells": [{"key": "en", "value": "And you caught me saying “{thing}” the one time I did."}, {"key": "pt", "value": "E apanhou-me a dizer “{thing}” da única vez que o disse."}],
-      "lab": [{"key": "en", "value": "And you caught me saying “{thing}” the one time I did."}, {"key": "pt", "value": "E apanhou-me a dizer “{thing}” da única vez que o disse."}]
+      "cells": [{"key": "en", "value": "And you caught me saying “{thing}” the one time I did."}, {"key": "pt", "value": "E apanhaste-me a dizer “{thing}” da única vez que o disse."}],
+      "lab": [{"key": "en", "value": "And you caught me saying “{thing}” the one time I did."}, {"key": "pt", "value": "E apanhaste-me a dizer “{thing}” da única vez que o disse."}]
     },
     {
       "key": "tour_word_callback0",
       "owner": "gd:i:dontsay",
       "where": "Said once more in the quiz's score, the word said once and not caught; {thing} the word.",
-      "cells": [{"key": "en", "value": "And I said “{thing}” once, and you missed it."}, {"key": "pt", "value": "E eu disse “{thing}” uma vez, e escapou-lhe."}],
-      "lab": [{"key": "en", "value": "And I said “{thing}” once, and you missed it."}, {"key": "pt", "value": "E eu disse “{thing}” uma vez, e escapou-lhe."}]
+      "cells": [{"key": "en", "value": "And I said “{thing}” once, and you missed it."}, {"key": "pt", "value": "E eu disse “{thing}” uma vez, e escapou-te."}],
+      "lab": [{"key": "en", "value": "And I said “{thing}” once, and you missed it."}, {"key": "pt", "value": "E eu disse “{thing}” uma vez, e escapou-te."}]
     },
     {
       "key": "wt_card",
@@ -3367,22 +3360,22 @@
       "key": "wt_look_left",
       "owner": "gt:world",
       "where": "What the guide says when a step needs the place and the visitor looks away to its right ({0}: the place). A new voice line.",
-      "cells": [{"key": "en", "value": "{0} is just to your left."}, {"key": "pt", "value": "{0} está mesmo à sua esquerda."}],
-      "lab": [{"key": "en", "value": "{0} is just to your left."}, {"key": "pt", "value": "{0} está mesmo à sua esquerda."}]
+      "cells": [{"key": "en", "value": "{0} is just to your left."}, {"key": "pt", "value": "{0} está mesmo à tua esquerda."}],
+      "lab": [{"key": "en", "value": "{0} is just to your left."}, {"key": "pt", "value": "{0} está mesmo à tua esquerda."}]
     },
     {
       "key": "wt_look_right",
       "owner": "gt:world",
       "where": "What the guide says when a step needs the place and the visitor looks away to its left ({0}: the place). A new voice line.",
-      "cells": [{"key": "en", "value": "{0} is just to your right."}, {"key": "pt", "value": "{0} está mesmo à sua direita."}],
-      "lab": [{"key": "en", "value": "{0} is just to your right."}, {"key": "pt", "value": "{0} está mesmo à sua direita."}]
+      "cells": [{"key": "en", "value": "{0} is just to your right."}, {"key": "pt", "value": "{0} está mesmo à tua direita."}],
+      "lab": [{"key": "en", "value": "{0} is just to your right."}, {"key": "pt", "value": "{0} está mesmo à tua direita."}]
     },
     {
       "key": "wt_tip_lower",
       "owner": "gt:world",
       "where": "The tip at the top of a tour on the wall once the phone has been held up the longest phone-up time (App › 1.5 › Comfort): the phone may come down.",
-      "cells": [{"key": "en", "value": "You can lower the phone: the tour goes on."}, {"key": "pt", "value": "Pode baixar o telemóvel: a visita continua."}],
-      "lab": [{"key": "en", "value": "You can lower the phone: the tour goes on."}, {"key": "pt", "value": "Pode baixar o telemóvel: a visita continua."}]
+      "cells": [{"key": "en", "value": "You can lower the phone: the tour goes on."}, {"key": "pt", "value": "Podes baixar o telemóvel: a visita continua."}],
+      "lab": [{"key": "en", "value": "You can lower the phone: the tour goes on."}, {"key": "pt", "value": "Podes baixar o telemóvel: a visita continua."}]
     },
     {
       "key": "ask_today_line",
@@ -3409,71 +3402,71 @@
       "key": "ws_flip_ask",
       "owner": "gt:world",
       "where": "The flip card's step on the wall: its Request says to tap the tile (the card's own step says the card).",
-      "cells": [{"key": "en", "value": "Here is something surprising. Tap the glowing tile to turn it over."}, {"key": "pt", "value": "Aqui está algo surpreendente. Toque no azulejo que brilha para o virar."}],
-      "lab": [{"key": "en", "value": "Here is something surprising. Tap the glowing tile to turn it over."}, {"key": "pt", "value": "Aqui está algo surpreendente. Toque no azulejo que brilha para o virar."}]
+      "cells": [{"key": "en", "value": "Here is something surprising. Tap the glowing tile to turn it over."}, {"key": "pt", "value": "Aqui está algo surpreendente. Toca no azulejo que brilha para o virar."}],
+      "lab": [{"key": "en", "value": "Here is something surprising. Tap the glowing tile to turn it over."}, {"key": "pt", "value": "Aqui está algo surpreendente. Toca no azulejo que brilha para o virar."}]
     },
     {
       "key": "ws_flip_remind",
       "owner": "gt:world",
       "where": "The flip card's step on the wall: its Remind.",
-      "cells": [{"key": "en", "value": "Go on, tap the glowing tile."}, {"key": "pt", "value": "Vá, toque no azulejo que brilha."}],
-      "lab": [{"key": "en", "value": "Go on, tap the glowing tile."}, {"key": "pt", "value": "Vá, toque no azulejo que brilha."}]
+      "cells": [{"key": "en", "value": "Go on, tap the glowing tile."}, {"key": "pt", "value": "Vá, toca no azulejo que brilha."}],
+      "lab": [{"key": "en", "value": "Go on, tap the glowing tile."}, {"key": "pt", "value": "Vá, toca no azulejo que brilha."}]
     },
     {
       "key": "ws_flip_closer",
       "owner": "gt:world",
       "where": "The flip card's step on the wall: its Come closer.",
-      "cells": [{"key": "en", "value": "Just one tap on the tile, and you'll see its other side."}, {"key": "pt", "value": "Basta um toque no azulejo e vê o outro lado."}],
-      "lab": [{"key": "en", "value": "Just one tap on the tile, and you'll see its other side."}, {"key": "pt", "value": "Basta um toque no azulejo e vê o outro lado."}]
+      "cells": [{"key": "en", "value": "Just one tap on the tile, and you'll see its other side."}, {"key": "pt", "value": "Basta um toque no azulejo e vês o outro lado."}],
+      "lab": [{"key": "en", "value": "Just one tap on the tile, and you'll see its other side."}, {"key": "pt", "value": "Basta um toque no azulejo e vês o outro lado."}]
     },
     {
       "key": "ask_list_offer",
       "owner": "s7cam",
       "where": "Ask's offer to fill My list (round P10.7e, S9; the agent's list_add and the offline route chip; {0}: how many places).",
-      "cells": [{"key": "en|expert", "value": "Add {0} places to your list?"}, {"key": "pt|expert", "value": "Juntar {0} lugares à sua lista?"}, {"key": "en|fun", "value": "Add {0} places to my list?"}, {"key": "pt|fun", "value": "Junto {0} lugares à tua lista?"}],
-      "lab": [{"key": "en|expert", "value": "Add {0} places to your list?"}, {"key": "pt|expert", "value": "Juntar {0} lugares à sua lista?"}, {"key": "en|fun", "value": "Add {0} places to my list?"}, {"key": "pt|fun", "value": "Junto {0} lugares à tua lista?"}]
+      "cells": [{"key": "en|expert", "value": "Add {0} places to your list?"}, {"key": "pt|expert", "value": "Juntar {0} lugares à tua lista?"}, {"key": "en|fun", "value": "Add {0} places to my list?"}, {"key": "pt|fun", "value": "Junto {0} lugares à tua lista?"}],
+      "lab": [{"key": "en|expert", "value": "Add {0} places to your list?"}, {"key": "pt|expert", "value": "Juntar {0} lugares à tua lista?"}, {"key": "en|fun", "value": "Add {0} places to my list?"}, {"key": "pt|fun", "value": "Junto {0} lugares à tua lista?"}]
     },
     {
       "key": "ask_list_offer_one",
       "owner": "s7cam",
       "where": "Ask's offer to fill My list when it is one place (the agent may name one).",
-      "cells": [{"key": "en|expert", "value": "Add it to your list?"}, {"key": "pt|expert", "value": "Juntar à sua lista?"}, {"key": "en|fun", "value": "Add it to my list?"}, {"key": "pt|fun", "value": "Junto-o à tua lista?"}],
-      "lab": [{"key": "en|expert", "value": "Add it to your list?"}, {"key": "pt|expert", "value": "Juntar à sua lista?"}, {"key": "en|fun", "value": "Add it to my list?"}, {"key": "pt|fun", "value": "Junto-o à tua lista?"}]
+      "cells": [{"key": "en|expert", "value": "Add it to your list?"}, {"key": "pt|expert", "value": "Juntar à tua lista?"}, {"key": "en|fun", "value": "Add it to my list?"}, {"key": "pt|fun", "value": "Junto-o à tua lista?"}],
+      "lab": [{"key": "en|expert", "value": "Add it to your list?"}, {"key": "pt|expert", "value": "Juntar à tua lista?"}, {"key": "en|fun", "value": "Add it to my list?"}, {"key": "pt|fun", "value": "Junto-o à tua lista?"}]
     },
     {
       "key": "ask_list_line_one",
       "owner": "s7cam",
       "where": "Ask's answer before the offer, one place. A new voice line.",
-      "cells": [{"key": "en|expert", "value": "One place is in view. Shall I add it to your list?"}, {"key": "pt|expert", "value": "Há um lugar à vista. Junto-o à sua lista?"}, {"key": "en|fun", "value": "I found a place for you right here. Shall I put it in your list?"}, {"key": "pt|fun", "value": "Encontrei um lugar para ti aqui mesmo. Ponho-o na tua lista?"}],
-      "lab": [{"key": "en|expert", "value": "One place is in view. Shall I add it to your list?"}, {"key": "pt|expert", "value": "Há um lugar à vista. Junto-o à sua lista?"}, {"key": "en|fun", "value": "I found a place for you right here. Shall I put it in your list?"}, {"key": "pt|fun", "value": "Encontrei um lugar para ti aqui mesmo. Ponho-o na tua lista?"}]
+      "cells": [{"key": "en|expert", "value": "One place is in view. Shall I add it to your list?"}, {"key": "pt|expert", "value": "Há um lugar à vista. Junto-o à tua lista?"}, {"key": "en|fun", "value": "I found a place for you right here. Shall I put it in your list?"}, {"key": "pt|fun", "value": "Encontrei um lugar para ti aqui mesmo. Ponho-o na tua lista?"}],
+      "lab": [{"key": "en|expert", "value": "One place is in view. Shall I add it to your list?"}, {"key": "pt|expert", "value": "Há um lugar à vista. Junto-o à tua lista?"}, {"key": "en|fun", "value": "I found a place for you right here. Shall I put it in your list?"}, {"key": "pt|fun", "value": "Encontrei um lugar para ti aqui mesmo. Ponho-o na tua lista?"}]
     },
     {
       "key": "ask_list_time_one",
       "owner": "s7cam",
       "where": "Ask's answer before the offer, one place, when the visitor named a time ({1}: the minutes asked). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "About {1} minutes: one place in view fits well. Shall I add it to your list?"}, {"key": "pt|expert", "value": "Cerca de {1} minutos: um lugar à vista cabe bem. Junto-o à sua lista?"}, {"key": "en|fun", "value": "A {1}-minute walk? I found a place for it. Shall I put it in your list?"}, {"key": "pt|fun", "value": "Um passeio de {1} minutos? Encontrei um lugar para isso. Ponho-o na tua lista?"}],
-      "lab": [{"key": "en|expert", "value": "About {1} minutes: one place in view fits well. Shall I add it to your list?"}, {"key": "pt|expert", "value": "Cerca de {1} minutos: um lugar à vista cabe bem. Junto-o à sua lista?"}, {"key": "en|fun", "value": "A {1}-minute walk? I found a place for it. Shall I put it in your list?"}, {"key": "pt|fun", "value": "Um passeio de {1} minutos? Encontrei um lugar para isso. Ponho-o na tua lista?"}]
+      "cells": [{"key": "en|expert", "value": "About {1} minutes: one place in view fits well. Shall I add it to your list?"}, {"key": "pt|expert", "value": "Cerca de {1} minutos: um lugar à vista cabe bem. Junto-o à tua lista?"}, {"key": "en|fun", "value": "A {1}-minute walk? I found a place for it. Shall I put it in your list?"}, {"key": "pt|fun", "value": "Um passeio de {1} minutos? Encontrei um lugar para isso. Ponho-o na tua lista?"}],
+      "lab": [{"key": "en|expert", "value": "About {1} minutes: one place in view fits well. Shall I add it to your list?"}, {"key": "pt|expert", "value": "Cerca de {1} minutos: um lugar à vista cabe bem. Junto-o à tua lista?"}, {"key": "en|fun", "value": "A {1}-minute walk? I found a place for it. Shall I put it in your list?"}, {"key": "pt|fun", "value": "Um passeio de {1} minutos? Encontrei um lugar para isso. Ponho-o na tua lista?"}]
     },
     {
       "key": "ask_list_line",
       "owner": "s7cam",
       "where": "Ask's answer before the offer, the places in view ({0}: how many). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "{0} places are in view. Shall I add them to your list?"}, {"key": "pt|expert", "value": "Há {0} lugares à vista. Junto-os à sua lista?"}, {"key": "en|fun", "value": "I found {0} places right here. Shall I put them in your list?"}, {"key": "pt|fun", "value": "Encontrei {0} lugares aqui mesmo. Ponho-os na tua lista?"}],
-      "lab": [{"key": "en|expert", "value": "{0} places are in view. Shall I add them to your list?"}, {"key": "pt|expert", "value": "Há {0} lugares à vista. Junto-os à sua lista?"}, {"key": "en|fun", "value": "I found {0} places right here. Shall I put them in your list?"}, {"key": "pt|fun", "value": "Encontrei {0} lugares aqui mesmo. Ponho-os na tua lista?"}]
+      "cells": [{"key": "en|expert", "value": "{0} places are in view. Shall I add them to your list?"}, {"key": "pt|expert", "value": "Há {0} lugares à vista. Junto-os à tua lista?"}, {"key": "en|fun", "value": "I found {0} places right here. Shall I put them in your list?"}, {"key": "pt|fun", "value": "Encontrei {0} lugares aqui mesmo. Ponho-os na tua lista?"}],
+      "lab": [{"key": "en|expert", "value": "{0} places are in view. Shall I add them to your list?"}, {"key": "pt|expert", "value": "Há {0} lugares à vista. Junto-os à tua lista?"}, {"key": "en|fun", "value": "I found {0} places right here. Shall I put them in your list?"}, {"key": "pt|fun", "value": "Encontrei {0} lugares aqui mesmo. Ponho-os na tua lista?"}]
     },
     {
       "key": "ask_list_time",
       "owner": "s7cam",
       "where": "Ask's answer before the offer when the visitor named a time ({0}: how many places, {1}: the minutes asked). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "About {1} minutes: {0} places in view fit well. Shall I add them to your list?"}, {"key": "pt|expert", "value": "Cerca de {1} minutos: {0} lugares à vista cabem bem. Junto-os à sua lista?"}, {"key": "en|fun", "value": "A {1}-minute walk? Easy! I found {0} places for it. Shall I put them in your list?"}, {"key": "pt|fun", "value": "Um passeio de {1} minutos? Fácil! Encontrei {0} lugares para isso. Ponho-os na tua lista?"}],
-      "lab": [{"key": "en|expert", "value": "About {1} minutes: {0} places in view fit well. Shall I add them to your list?"}, {"key": "pt|expert", "value": "Cerca de {1} minutos: {0} lugares à vista cabem bem. Junto-os à sua lista?"}, {"key": "en|fun", "value": "A {1}-minute walk? Easy! I found {0} places for it. Shall I put them in your list?"}, {"key": "pt|fun", "value": "Um passeio de {1} minutos? Fácil! Encontrei {0} lugares para isso. Ponho-os na tua lista?"}]
+      "cells": [{"key": "en|expert", "value": "About {1} minutes: {0} places in view fit well. Shall I add them to your list?"}, {"key": "pt|expert", "value": "Cerca de {1} minutos: {0} lugares à vista cabem bem. Junto-os à tua lista?"}, {"key": "en|fun", "value": "A {1}-minute walk? Easy! I found {0} places for it. Shall I put them in your list?"}, {"key": "pt|fun", "value": "Um passeio de {1} minutos? Fácil! Encontrei {0} lugares para isso. Ponho-os na tua lista?"}],
+      "lab": [{"key": "en|expert", "value": "About {1} minutes: {0} places in view fit well. Shall I add them to your list?"}, {"key": "pt|expert", "value": "Cerca de {1} minutos: {0} lugares à vista cabem bem. Junto-os à tua lista?"}, {"key": "en|fun", "value": "A {1}-minute walk? Easy! I found {0} places for it. Shall I put them in your list?"}, {"key": "pt|fun", "value": "Um passeio de {1} minutos? Fácil! Encontrei {0} lugares para isso. Ponho-os na tua lista?"}]
     },
     {
       "key": "ask_list_added",
       "owner": "s7cam",
       "where": "Ask's answer once the places are in My list, before Go (the planner orders them). A new voice line.",
-      "cells": [{"key": "en|expert", "value": "They are in your list, in the shortest walk. Shall we go?"}, {"key": "pt|expert", "value": "Já estão na sua lista, pelo caminho mais curto. Vamos?"}, {"key": "en|fun", "value": "Done, they're in your list! I've put them in the shortest walk. Ready to go?"}, {"key": "pt|fun", "value": "Pronto, já estão na tua lista! Pus tudo no caminho mais curto. Vamos?"}],
-      "lab": [{"key": "en|expert", "value": "They are in your list, in the shortest walk. Shall we go?"}, {"key": "pt|expert", "value": "Já estão na sua lista, pelo caminho mais curto. Vamos?"}, {"key": "en|fun", "value": "Done, they're in your list! I've put them in the shortest walk. Ready to go?"}, {"key": "pt|fun", "value": "Pronto, já estão na tua lista! Pus tudo no caminho mais curto. Vamos?"}]
+      "cells": [{"key": "en|expert", "value": "They are in your list, in the shortest walk. Shall we go?"}, {"key": "pt|expert", "value": "Já estão na tua lista, pelo caminho mais curto. Vamos?"}, {"key": "en|fun", "value": "Done, they're in your list! I've put them in the shortest walk. Ready to go?"}, {"key": "pt|fun", "value": "Pronto, já estão na tua lista! Pus tudo no caminho mais curto. Vamos?"}],
+      "lab": [{"key": "en|expert", "value": "They are in your list, in the shortest walk. Shall we go?"}, {"key": "pt|expert", "value": "Já estão na tua lista, pelo caminho mais curto. Vamos?"}, {"key": "en|fun", "value": "Done, they're in your list! I've put them in the shortest walk. Ready to go?"}, {"key": "pt|fun", "value": "Pronto, já estão na tua lista! Pus tudo no caminho mais curto. Vamos?"}]
     },
     {
       "key": "ask_time_left",
@@ -3486,22 +3479,22 @@
       "key": "ask_interests",
       "owner": "exp:offers",
       "where": "In-tour asks (round P10.7g, call 145 a, _4.7 §6.7): the interests, at the end of the first place heard. Fun's words here, Expert's its own. A new voice line.",
-      "cells": [{"key": "en|expert", "value": "I'd love to tell you more of what you enjoy. What catches your eye?"}, {"key": "pt|expert", "value": "Gostava de lhe contar mais do que gosta. O que lhe chama a atenção?"}, {"key": "en|fun", "value": "What do you like best? Pick one, or let me surprise you!"}, {"key": "pt|fun", "value": "De que gostas mais? Escolhe um, ou deixa-me surpreender-te!"}],
-      "lab": [{"key": "en|expert", "value": "I'd love to tell you more of what you enjoy. What catches your eye?"}, {"key": "pt|expert", "value": "Gostava de lhe contar mais do que gosta. O que lhe chama a atenção?"}, {"key": "en|fun", "value": "What do you like best? Pick one, or let me surprise you!"}, {"key": "pt|fun", "value": "De que gostas mais? Escolhe um, ou deixa-me surpreender-te!"}]
+      "cells": [{"key": "en|expert", "value": "I'd love to tell you more of what you enjoy. What catches your eye?"}, {"key": "pt|expert", "value": "Gostava de te contar mais do que gostas. O que te chama a atenção?"}, {"key": "en|fun", "value": "What do you like best? Pick one, or let me surprise you!"}, {"key": "pt|fun", "value": "De que gostas mais? Escolhe um, ou deixa-me surpreender-te!"}],
+      "lab": [{"key": "en|expert", "value": "I'd love to tell you more of what you enjoy. What catches your eye?"}, {"key": "pt|expert", "value": "Gostava de te contar mais do que gostas. O que te chama a atenção?"}, {"key": "en|fun", "value": "What do you like best? Pick one, or let me surprise you!"}, {"key": "pt|fun", "value": "De que gostas mais? Escolhe um, ou deixa-me surpreender-te!"}]
     },
     {
       "key": "ask_surprise",
       "owner": "exp:offers",
       "where": "In-tour asks: the interests' last answer (nothing set: the visit's memory learns). Fun's words here, Expert's its own.",
-      "cells": [{"key": "en|expert", "value": "Surprise me"}, {"key": "pt|expert", "value": "Surpreenda-me"}, {"key": "en|fun", "value": "Surprise me!"}, {"key": "pt|fun", "value": "Surpreende-me!"}],
-      "lab": [{"key": "en|expert", "value": "Surprise me"}, {"key": "pt|expert", "value": "Surpreenda-me"}, {"key": "en|fun", "value": "Surprise me!"}, {"key": "pt|fun", "value": "Surpreende-me!"}]
+      "cells": [{"key": "en|expert", "value": "Surprise me"}, {"key": "pt|expert", "value": "Surpreende-me"}, {"key": "en|fun", "value": "Surprise me!"}, {"key": "pt|fun", "value": "Surpreende-me!"}],
+      "lab": [{"key": "en|expert", "value": "Surprise me"}, {"key": "pt|expert", "value": "Surpreende-me"}, {"key": "en|fun", "value": "Surprise me!"}, {"key": "pt|fun", "value": "Surpreende-me!"}]
     },
     {
       "key": "ask_quiz",
       "owner": "exp:offers",
       "where": "In-tour asks (round P10.7g): the quiz along the tour, at the second stop's end of the first route. Fun's words here, Expert's its own. A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Sorry to interrupt: shall we do a little quiz now and then, to keep us sharp?"}, {"key": "pt|expert", "value": "Desculpe interromper: fazemos um pequeno questionário de vez em quando, para nos mantermos atentos?"}, {"key": "en|fun", "value": "Hey, quick idea! Shall I ask you a riddle now and then? The answers are on the wall!"}, {"key": "pt|fun", "value": "Olha, tive uma ideia! Faço-te uma adivinha de vez em quando? As respostas estão na parede!"}],
-      "lab": [{"key": "en|expert", "value": "Sorry to interrupt: shall we do a little quiz now and then, to keep us sharp?"}, {"key": "pt|expert", "value": "Desculpe interromper: fazemos um pequeno questionário de vez em quando, para nos mantermos atentos?"}, {"key": "en|fun", "value": "Hey, quick idea! Shall I ask you a riddle now and then? The answers are on the wall!"}, {"key": "pt|fun", "value": "Olha, tive uma ideia! Faço-te uma adivinha de vez em quando? As respostas estão na parede!"}]
+      "cells": [{"key": "en|expert", "value": "Sorry to interrupt: shall we do a little quiz now and then, to keep us sharp?"}, {"key": "pt|expert", "value": "Desculpa interromper: fazemos um pequeno questionário de vez em quando, para nos mantermos atentos?"}, {"key": "en|fun", "value": "Hey, quick idea! Shall I ask you a riddle now and then? The answers are on the wall!"}, {"key": "pt|fun", "value": "Olha, tive uma ideia! Faço-te uma adivinha de vez em quando? As respostas estão na parede!"}],
+      "lab": [{"key": "en|expert", "value": "Sorry to interrupt: shall we do a little quiz now and then, to keep us sharp?"}, {"key": "pt|expert", "value": "Desculpa interromper: fazemos um pequeno questionário de vez em quando, para nos mantermos atentos?"}, {"key": "en|fun", "value": "Hey, quick idea! Shall I ask you a riddle now and then? The answers are on the wall!"}, {"key": "pt|fun", "value": "Olha, tive uma ideia! Faço-te uma adivinha de vez em quando? As respostas estão na parede!"}]
     },
     {
       "key": "ask_quiz_yes",
@@ -3521,15 +3514,15 @@
       "key": "ask_together",
       "owner": "exp:offers",
       "where": "In-tour asks (round P10.7g): exploring together, at the first game's start (Yes, together · Just me). Fun's words here, Expert's its own. A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Are you exploring together? I can give the grown-up some secret hints."}, {"key": "pt|expert", "value": "Está a explorar acompanhado? Posso dar umas pistas secretas ao adulto."}, {"key": "en|fun", "value": "Is someone playing with you? I've got secret hints for grown-ups!"}, {"key": "pt|fun", "value": "Está alguém a jogar contigo? Tenho pistas secretas para os crescidos!"}],
-      "lab": [{"key": "en|expert", "value": "Are you exploring together? I can give the grown-up some secret hints."}, {"key": "pt|expert", "value": "Está a explorar acompanhado? Posso dar umas pistas secretas ao adulto."}, {"key": "en|fun", "value": "Is someone playing with you? I've got secret hints for grown-ups!"}, {"key": "pt|fun", "value": "Está alguém a jogar contigo? Tenho pistas secretas para os crescidos!"}]
+      "cells": [{"key": "en|expert", "value": "Are you exploring together? I can give the grown-up some secret hints."}, {"key": "pt|expert", "value": "Estás a explorar acompanhado? Posso dar umas pistas secretas ao adulto."}, {"key": "en|fun", "value": "Is someone playing with you? I've got secret hints for grown-ups!"}, {"key": "pt|fun", "value": "Está alguém a jogar contigo? Tenho pistas secretas para os crescidos!"}],
+      "lab": [{"key": "en|expert", "value": "Are you exploring together? I can give the grown-up some secret hints."}, {"key": "pt|expert", "value": "Estás a explorar acompanhado? Posso dar umas pistas secretas ao adulto."}, {"key": "en|fun", "value": "Is someone playing with you? I've got secret hints for grown-ups!"}, {"key": "pt|fun", "value": "Está alguém a jogar contigo? Tenho pistas secretas para os crescidos!"}]
     },
     {
       "key": "ask_captions",
       "owner": "exp:offers",
       "where": "In-tour asks (round P10.7g): captions, after a voiced line while the sound is off. Fun's words here, Expert's its own. A new voice line.",
-      "cells": [{"key": "en|expert", "value": "Your sound seems to be off. Shall I write my words on the screen?"}, {"key": "pt|expert", "value": "Parece que o som está desligado. Quer que escreva as minhas palavras no ecrã?"}, {"key": "en|fun", "value": "I can't hear myself! Shall I write what I say?"}, {"key": "pt|fun", "value": "Não me consigo ouvir! Escrevo o que digo?"}],
-      "lab": [{"key": "en|expert", "value": "Your sound seems to be off. Shall I write my words on the screen?"}, {"key": "pt|expert", "value": "Parece que o som está desligado. Quer que escreva as minhas palavras no ecrã?"}, {"key": "en|fun", "value": "I can't hear myself! Shall I write what I say?"}, {"key": "pt|fun", "value": "Não me consigo ouvir! Escrevo o que digo?"}]
+      "cells": [{"key": "en|expert", "value": "Your sound seems to be off. Shall I write my words on the screen?"}, {"key": "pt|expert", "value": "Parece que o som está desligado. Queres que escreva as minhas palavras no ecrã?"}, {"key": "en|fun", "value": "I can't hear myself! Shall I write what I say?"}, {"key": "pt|fun", "value": "Não me consigo ouvir! Escrevo o que digo?"}],
+      "lab": [{"key": "en|expert", "value": "Your sound seems to be off. Shall I write my words on the screen?"}, {"key": "pt|expert", "value": "Parece que o som está desligado. Queres que escreva as minhas palavras no ecrã?"}, {"key": "en|fun", "value": "I can't hear myself! Shall I write what I say?"}, {"key": "pt|fun", "value": "Não me consigo ouvir! Escrevo o que digo?"}]
     },
     {
       "key": "ask_captions_yes",
@@ -3563,15 +3556,64 @@
       "key": "net_ask_offline",
       "owner": "s7ask",
       "where": "Before an answer with no network (Ask set to the live agent): the offline reading answers, in the guide's voice.",
-      "cells": [{"key": "en", "value": "I'm offline right now, so here's what I know from the wall: "}, {"key": "pt", "value": "Agora estou sem rede, por isso digo-lhe o que sei da parede: "}],
-      "lab": [{"key": "en", "value": "I'm offline right now, so here's what I know from the wall: "}, {"key": "pt", "value": "Agora estou sem rede, por isso digo-lhe o que sei da parede: "}]
+      "cells": [{"key": "en", "value": "I'm offline right now, so here's what I know from the wall: "}, {"key": "pt", "value": "Agora estou sem rede, por isso digo-te o que sei da parede: "}],
+      "lab": [{"key": "en", "value": "I'm offline right now, so here's what I know from the wall: "}, {"key": "pt", "value": "Agora estou sem rede, por isso digo-te o que sei da parede: "}]
     },
     {
       "key": "net_ask_slow",
       "owner": "s7ask",
       "where": "Before an answer on a slow network, after its wait (App › 1.5 › A slow network waits).",
-      "cells": [{"key": "en", "value": "The network is slow, so here's what I know from the wall: "}, {"key": "pt", "value": "A rede está lenta, por isso digo-lhe o que sei da parede: "}],
-      "lab": [{"key": "en", "value": "The network is slow, so here's what I know from the wall: "}, {"key": "pt", "value": "A rede está lenta, por isso digo-lhe o que sei da parede: "}]
+      "cells": [{"key": "en", "value": "The network is slow, so here's what I know from the wall: "}, {"key": "pt", "value": "A rede está lenta, por isso digo-te o que sei da parede: "}],
+      "lab": [{"key": "en", "value": "The network is slow, so here's what I know from the wall: "}, {"key": "pt", "value": "A rede está lenta, por isso digo-te o que sei da parede: "}]
+    },
+    {
+      "key": "gd_pg_ask",
+      "owner": "gd:i:pg_hello",
+      "where": "Azu's welcome: his question over the two ways in, said aloud after his line. A voice line.",
+      "cells": [{"key": "en", "value": "Shall I guide you, or will you explore on your own?"}, {"key": "pt", "value": "Queres que te guie, ou preferes explorar por tua conta?"}],
+      "lab": [{"key": "en", "value": "Shall I guide you, or will you explore on your own?"}, {"key": "pt", "value": "Queres que te guie, ou preferes explorar por tua conta?"}]
+    },
+    {
+      "key": "gd_pg_guided",
+      "owner": "gd:i:pg_hello",
+      "where": "Azu's welcome: the guided way in (the wall's tour starts after the wall wakes).",
+      "cells": [{"key": "en", "value": "Guide me"}, {"key": "pt", "value": "Guia-me"}],
+      "lab": [{"key": "en", "value": "Guide me"}, {"key": "pt", "value": "Guia-me"}]
+    },
+    {
+      "key": "gd_pg_guided_l",
+      "owner": "gd:i:pg_hello",
+      "where": "Under Guide me: {0} the tour's honest minutes at the visitor's Depth.",
+      "cells": [{"key": "en", "value": "A tour of the wall, about {0} min"}, {"key": "pt", "value": "Uma visita à parede, cerca de {0} min"}],
+      "lab": [{"key": "en", "value": "A tour of the wall, about {0} min"}, {"key": "pt", "value": "Uma visita à parede, cerca de {0} min"}]
+    },
+    {
+      "key": "gd_pg_own",
+      "owner": "gd:i:pg_hello",
+      "where": "Azu's welcome: the visitor's own way in (the wall is theirs; the ✦ for help).",
+      "cells": [{"key": "en", "value": "On my own"}, {"key": "pt", "value": "Por minha conta"}],
+      "lab": [{"key": "en", "value": "On my own"}, {"key": "pt", "value": "Por minha conta"}]
+    },
+    {
+      "key": "gd_pg_own_l",
+      "owner": "gd:i:pg_hello",
+      "where": "Under On my own.",
+      "cells": [{"key": "en", "value": "The wall is yours. Tap ✦ for help anytime."}, {"key": "pt", "value": "A parede é tua. Toca em ✦ quando precisares."}],
+      "lab": [{"key": "en", "value": "The wall is yours. Tap ✦ for help anytime."}, {"key": "pt", "value": "A parede é tua. Toca em ✦ quando precisares."}]
+    },
+    {
+      "key": "gd_pg_cam_later",
+      "owner": "gd:i:pg_camera",
+      "where": "Its second button: the wall's photo, the camera asked later (the wall's Turn on the camera mark).",
+      "cells": [{"key": "en", "value": "Continue without camera"}, {"key": "pt", "value": "Continuar sem câmara"}],
+      "lab": [{"key": "en", "value": "Continue without camera"}, {"key": "pt", "value": "Continuar sem câmara"}]
+    },
+    {
+      "key": "gd_pg_off_go",
+      "owner": "gd:i:pg_camera",
+      "where": "The camera refused: the way on, the wall's photo (or Explore, by App › 1.3.2 › Without the camera).",
+      "cells": [{"key": "en", "value": "Continue with the photo"}, {"key": "pt", "value": "Continuar com a foto"}],
+      "lab": [{"key": "en", "value": "Continue with the photo"}, {"key": "pt", "value": "Continuar com a foto"}]
     }
   ]
 }

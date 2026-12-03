@@ -82,12 +82,14 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(360f, ScreenFormatRule.SideSheet(formats[1], 844));
             Assert.AreEqual(440f, ScreenFormatRule.SideSheet(formats[3], 1180));
             Assert.AreEqual("880px", ScreenFormatRule.Token(formats[3], ScreenFormats.Column));
-            Assert.AreEqual(28f * 1.4f, ScreenFormatRule.TypeSize(28, formats[2]), 0.001f, "a tablet's entry title: the Lab's calc(size * type), precomputed (USS has no calc)");
-            Assert.AreEqual(17f * 1.2f, ScreenFormatRule.TypeSize(17, formats[3], half: true), 0.001f, "its lines: calc(size * (1 + type) / 2)");
+            Assert.AreEqual(28f * 1.17f, ScreenFormatRule.TypeSize(28, formats[2]), 0.001f, "a tablet's entry title: the Lab's calc(size * type), precomputed (USS has no calc)");
+            Assert.AreEqual(17f * (1f + 1.17f) / 2f, ScreenFormatRule.TypeSize(17, formats[3], half: true), 0.001f, "its lines: calc(size * (1 + type) / 2)");
             Assert.AreEqual(17f, ScreenFormatRule.TypeSize(17, formats[0]), "a phone: as drawn");
             Assert.AreEqual(1f, ScreenFormatRule.TypeScale(new ScreenFormat()), "none: 1");
+            Assert.AreEqual((1.25f, 1.2f, 1f, 1f), (ScreenFormatRule.TitleScale(formats[2]), ScreenFormatRule.BodyScale(formats[3]), ScreenFormatRule.TitleScale(formats[0]), ScreenFormatRule.BodyScale(new ScreenFormat())),
+                "L3e's type scale per format: titles and the rest, a tablet's, none: 1");
             var broken = ScreenFormats.Defaults();
-            broken[2].lengths[0].value = "wide";
+            broken[2].lengths.First(t => t.name == ScreenFormats.Column).value = "wide";
             broken.RemoveAt(0);
             CollectionAssert.AreEqual(new[] { "Formats: \"phone-p\" is there 0 times (once each)", "Tablet, portrait: --ts-fmt-column \"wide\" is not a length" },
                 ScreenFormatRule.Problems(broken));

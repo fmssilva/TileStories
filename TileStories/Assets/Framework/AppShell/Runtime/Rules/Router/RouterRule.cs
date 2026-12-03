@@ -121,7 +121,8 @@ namespace TileStories.AppShell
         // The card's opening stop: the author's (App › 4 › Opens at) with the camera, Full without it (the Lab's actionDef("card"))
         public static string CardStop(bool cameraOn, string openAt) => cameraOn ? openAt : Full;
 
-        // The app's home: the wall with the camera, Explore without it (the camera refused, no camera, a phone without AR set to Explore)
+        // The app's home: the wall (the camera's picture, or since L3g the wall's flat photo under a mark while the camera is not on), Explore
+        // only when there is no camera at all, or a phone without AR / a camera not on is set to Explore (AppFlowRule.CameraOn decides)
         public static string Home(bool cameraOn) => cameraOn ? Main : Explore;
 
         // The screens Settings draws over (the Lab's settingsHost): the main screen and You

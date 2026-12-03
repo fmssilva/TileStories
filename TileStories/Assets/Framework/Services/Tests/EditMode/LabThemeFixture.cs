@@ -364,6 +364,8 @@ namespace TileStories.Editor.Tests
             F.Add(m_light, TokenKind.Colours, "--ts-system-info", "#9DB4F5", "d");
             F.Add(m_light, TokenKind.Colours, "--ts-system-warn", "#F0A04B", "d");
             F.Add(m_light, TokenKind.Colours, "--ts-system-ok", "#7FCB83", "d");
+            F.Add(m_light, TokenKind.Colours, "--ts-positive", "#2F7A4B", "d");
+            F.Add(m_light, TokenKind.Colours, "--ts-on-positive", "#FFFFFF", "d");
             F.Add(m_light, TokenKind.Lengths, "--ts-rim-band", "3px", "");
             F.Add(m_light, TokenKind.Numbers, "--ts-rim-sweep-arc", "62", "");
             F.Add(m_light, TokenKind.Numbers, "--ts-app-glass-blur", "28", "a");
@@ -564,6 +566,8 @@ namespace TileStories.Editor.Tests
             F.Add(m_dark, TokenKind.Colours, "--ts-system-info", "#1E3A8A", "d");
             F.Add(m_dark, TokenKind.Colours, "--ts-system-warn", "#A35400", "d");
             F.Add(m_dark, TokenKind.Colours, "--ts-system-ok", "#2E7D32", "d");
+            F.Add(m_dark, TokenKind.Colours, "--ts-positive", "#7FCB93", "d");
+            F.Add(m_dark, TokenKind.Colours, "--ts-on-positive", "#0E1A12", "d");
             F.Add(m_dark, TokenKind.Lengths, "--ts-rim-band", "1px", "");
             F.Add(m_dark, TokenKind.Numbers, "--ts-rim-sweep-arc", "40", "");
             F.Add(m_dark, TokenKind.Numbers, "--ts-app-glass-blur", "24", "a");
@@ -666,6 +670,8 @@ namespace TileStories.Editor.Tests
             F.Add(o6.ModeSet("light"), TokenKind.Colours, "--ts-system-info", "#AFC0FF", "");
             F.Add(o6.ModeSet("light"), TokenKind.Colours, "--ts-system-warn", "#FFB45C", "");
             F.Add(o6.ModeSet("light"), TokenKind.Colours, "--ts-system-ok", "#8FD99A", "");
+            F.Add(o6.ModeSet("light"), TokenKind.Colours, "--ts-positive", "#1E7D45", "");
+            F.Add(o6.ModeSet("light"), TokenKind.Colours, "--ts-on-positive", "#FFFFFF", "");
             F.Add(o6.ModeSet("dark"), TokenKind.Colours, "--ts-bg", "#10173A", "");
             F.Add(o6.ModeSet("dark"), TokenKind.Colours, "--ts-surface", "#263070", "d");
             F.Add(o6.ModeSet("dark"), TokenKind.Colours, "--ts-surface-2", "#263070", "d");
@@ -689,6 +695,8 @@ namespace TileStories.Editor.Tests
             F.Add(o6.ModeSet("dark"), TokenKind.Colours, "--ts-system-info", "#2546C8", "");
             F.Add(o6.ModeSet("dark"), TokenKind.Colours, "--ts-system-warn", "#A35400", "");
             F.Add(o6.ModeSet("dark"), TokenKind.Colours, "--ts-system-ok", "#2E7D32", "");
+            F.Add(o6.ModeSet("dark"), TokenKind.Colours, "--ts-positive", "#6FDB98", "");
+            F.Add(o6.ModeSet("dark"), TokenKind.Colours, "--ts-on-positive", "#0F2418", "");
             o6.Own["accent"] = "cobalt";
             o6.Own["roundness"] = "round";
             o6.Own["density"] = "comfortable";
