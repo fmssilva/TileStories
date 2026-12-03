@@ -10,8 +10,11 @@ public static class Runner
     public static int Main()
     {
         int passed = 0, failed = 0;
+        // KIT_FIXTURES (comma list): run only these fixtures (mutate.py --fixtures, so a batch stays under its time cap)
+        var only = (Environment.GetEnvironmentVariable("KIT_FIXTURES") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries);
         var fixtures = Assembly.GetExecutingAssembly().GetTypes()
             .Where(t => t.IsClass && t.GetMethods().Any(m => m.GetCustomAttribute<TestAttribute>() != null))
+            .Where(t => only.Length == 0 || only.Contains(t.Name))
             .OrderBy(t => t.Name);
         foreach (var type in fixtures)
         {

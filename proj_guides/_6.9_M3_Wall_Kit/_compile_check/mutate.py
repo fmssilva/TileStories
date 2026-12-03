@@ -1,8 +1,8 @@
 """Mutation check for the M3 Wall kit: copy the kit to a scratch folder, apply one mutation at a time, build and run with Unity's
 csc (the kit's own build_and_run.sh, which compiles the M2, WallTime and Design System kits once into the scratch folder), record which tests turn
 red. Never touches the kit itself.
-Usage: python mutate.py <kit dir> <scratch dir> [ids...]      (python mutate.py <kit dir> <scratch dir> --check: only checks that
-every mutation applies once)"""
+Usage: python mutate.py <kit dir> <scratch dir> [ids...] [--fixtures=A,B]      (python mutate.py <kit dir> <scratch dir> --check: only
+checks that every mutation applies once; --fixtures: run only those test fixtures, so a batch stays under its time cap)"""
 import json, os, shutil, subprocess, sys
 
 KIT, SCRATCH = sys.argv[1], sys.argv[2]
@@ -13,6 +13,10 @@ ARS, LAW, TAP = R + 'Session/ArSessionRule.cs', R + 'Session/LookAwayRule.cs', R
 SPOT = R + 'OnTap/OnTapSpotRule.cs'
 COMP, ROUTE, ARC = R + 'OnTap/OnTapComposeRule.cs', R + 'OnTap/OnTapRouteRule.cs', R + 'OnTap/OnTapArcRule.cs'
 FACE, IDLE, GUARD = R + 'OnTap/OnTapFacingRule.cs', R + 'OnTap/OnTapIdleRule.cs', R + 'WallLife/EffectGuardRule.cs'
+# M3-0 (Lab L3b-L3e): the bunch, the ramp, the depth, the crop, the row and the exit; the composer's records
+BUNCH, SCRIM, DEPTH = R + 'OnTap/OnTapBunchRule.cs', R + 'OnTap/OnTapScrimRule.cs', R + 'OnTap/OnTapDepthRule.cs'
+PICT, ROW, EXIT = R + 'OnTap/OnTapPictureRule.cs', R + 'OnTap/OnTapRowRule.cs', R + 'OnTap/OnTapExitRule.cs'
+CREC = 'Runtime/Records/OnTapComposeRecords.cs'
 # The device tier's V mutations moved with DeviceTierRule to the M2 Services kit (_6.8 _compile_check/mutate.py, DT1-DT13), 2026-12-02
 WLL, WLT, WLD = R + 'WallLife/WallLifeLookRule.cs', R + 'WallLife/WallLifeTriggerRule.cs', R + 'WallLife/WallLifeDirector.cs'
 FREC = 'Runtime/Records/WallFaceRecords.cs'
@@ -163,23 +167,98 @@ M = [
     ('P16 no Line at most reaches nothing', SPOT, '(lineCm > 0 ? lineCm : 60)', 'lineCm'),
     ('P17 the scale unbounded', SPOT, 'Math.Max(1, Math.Min(1.25, zoom))', 'Math.Max(1, zoom)'),
     # The composer (src/world/on-tap-compose.js; test15n [compose], [recipes], [fallback])
-    ('K1 LAB test15n: Line None loses its need', COMP, 'new TapPartDef("none", "None", "no line", "none", "string", TapNeed.PartNot(Place, "On strings needs a line", "strings"))', 'new TapPartDef("none", "None", "no line", "none", "string")'),
-    ('K2 an env need never fails', COMP, 'if (!(env.Get(n.Env) >= n.Min)) return n;', 'if (false) return n;'),
-    ('K3 a not-in need ignored', COMP, 'if (n.Not != null && n.Not.Contains(v) || n.In != null && !n.In.Contains(v)) return n;', 'if (n.In != null && !n.In.Contains(v)) return n;'),
-    ('K4 an in need ignored', COMP, 'if (n.Not != null && n.Not.Contains(v) || n.In != null && !n.In.Contains(v)) return n;', 'if (n.Not != null && n.Not.Contains(v)) return n;'),
-    ('K5 the overrides ignored', COMP, 'over.TryGetValue(part.Key, out var o) && !string.IsNullOrEmpty(o) && o != FromRecipe ? o : own', 'own'),
-    ('K6 "recipe" read as an option', COMP, '&& o != FromRecipe ? o : own', '? o : own'),
+    # K the composer (rewritten for Lab L3b-L3e, M3-0: Body first, no fallback chain, unused parts, the greyed options, the cascade)
+    ('K1 LAB test15n: Line None loses its need', COMP, 'new TapPartDef("none", "None", "no line", "none", TapNeed.PartNot(Place, "the buttons on strings tie onto the line", "strings"))', 'new TapPartDef("none", "None", "no line", "none")'),
+    ('K2 a width need never fails', COMP, 'return env.Get(n.Env) >= n.Min;', 'return true;'),
+    ('K3 a not-in need ignored', COMP, 'return !(n.Not != null && n.Not.Contains(v) || n.In != null && !n.In.Contains(v));', 'return !(n.In != null && !n.In.Contains(v));'),
+    ('K4 an in need ignored', COMP, 'return !(n.Not != null && n.Not.Contains(v) || n.In != null && !n.In.Contains(v));', 'return !(n.Not != null && n.Not.Contains(v));'),
+    ('K5 the overrides ignored', COMP, 'string want = over != null && over.TryGetValue(part.Key, out o) && !string.IsNullOrEmpty(o) && o != FromRecipe ? o : own;', 'string want = own;'),
+    ('K6 "recipe" read as an option', COMP, '&& o != FromRecipe ? o : own;', '? o : own;'),
     ('K7 an unknown key taken silently', COMP, 'warns.Add(new TapComposeWarning(part.Key, want, own, part.Name + ": no option " + want + ": using the recipe\'s " + (part.Def(own)?.Name ?? own)));', ''),
-    ('K8 the fallback ignored', COMP, '!string.IsNullOrEmpty(d.Fallback) && !seen.Contains(d.Fallback) ? d.Fallback : ', ''),
-    ('K9 a silent change', COMP, 'if (k != want) warns.Add(', 'if (false) warns.Add('),
-    ('K10 the last failed need named', COMP, 'first = first ?? f;', 'first = f;'),
+    ('K8 the body\'s uses ignored', COMP, 'if (!Uses(plan, part.Key, registry))\n                {', 'if (false)\n                {'),
+    ('K9 a silent change', COMP, 'warns.Add(new TapComposeWarning(part.Key, want, got,', 'if (false) warns.Add(new TapComposeWarning(part.Key, want, got,'),
+    ('K10 a yield skips the recipe\'s', COMP, 'string got = NeedFail(part.Def(own), plan, env) == null ? own : first.Key;', 'string got = first.Key;'),
     ('K11 the place\'s marker loses', COMP, 'if (!string.IsNullOrEmpty(placeTapMarker)) over[Marker] = placeTapMarker;', ''),
     ('K12 an unknown cell silent', COMP, 'else if (v.Unknown != "") over[part] = v.Unknown;', ''),
     ('K13 the Recipe cell ignored', COMP, 'ThemeCellRule.Resolve(RecipeDef, settings?.recipe, null, style, mode).Value', 'ThemeCellRule.Resolve(RecipeDef, null, null, style, mode).Value'),
-    ('K14 Playful\'s default the Plaque', COMP, '["premium"] = "plaque", ["playful"] = "balloon" }', '["premium"] = "plaque", ["playful"] = "plaque" }'),
+    ('K14 Premium\'s default the Plaque', COMP, '["premium"] = "fan", ["playful"] = "balloon" }', '["premium"] = "plaque", ["playful"] = "balloon" }'),
     ('K15 the Marker part on any place', COMP, 'open && !docked && hasModelOrRegion && plan != null', 'open && !docked && plan != null'),
     ('K16 Reduce Motion keeps the entrance', COMP, 'form == EffectForm.Reduced ? "fade" : ', ''),
-    ('K17 a recipe record changed', COMP, '"post", "direct", "dot", "inline", "wall", "swing", "sway")', '"post", "direct", "dot", "inline", "wall", "swing", "none")'),
+    ('K17 a recipe record changed', COMP, '"post", "direct", "look", "show", "inline", "flat", "wall", "swing", "sway")', '"post", "direct", "look", "show", "inline", "flat", "wall", "swing", "none")'),
+    ('K18 nothing works and the part is used', COMP, 'plan[part.Key] = want;\n                    unused.Add(part.Key);', 'plan[part.Key] = want;'),
+    ('K19 any need read as all', COMP, 'if (NeedOk(m, plan, env)) return true;\n                return false;', 'if (!NeedOk(m, plan, env)) return false;\n                return true;'),
+    ('K20 a roles need ignored', COMP, 'return b == null || b.Value == n.Eq.Value;', 'return true;'),
+    ('K21 an unknown roles flag fails', COMP, 'return b == null || b.Value == n.Eq.Value;', 'return b != null && b.Value == n.Eq.Value;'),
+    ('K22 the grey counts the width', COMP, 'if (noEnv && n.Yields) continue;', ''),
+    ('K23 the grey ignores the roles', CREC, 'public bool Yields => Env != null && Eq == null;', 'public bool Yields => Env != null;'),
+    ('K24 an unknown body draws nothing', COMP, 'return b == null || b.Uses == null || b.Uses.Contains(part);', 'return b != null && b.Uses != null && b.Uses.Contains(part);'),
+    ('K25 the cascade keeps a broken override', COMP, 'if (recipeOk) kept.Remove(part.Key);\n                else kept[part.Key] = to;', ''),
+    ('K26 the cascade names nothing', COMP, 'changes.Add(new TapCascadeChange(part.Key, want, to));', ''),
+    ('K27 the cascade keeps an unknown override', COMP, '&& part.Def(o) != null ? o : null;', '? o : null;'),
+    ('K28 the level over the place', COMP, 'Recipe(placeTap) != null ? placeTap\n            : Recipe(levelTap) != null ? levelTap', 'Recipe(levelTap) != null ? levelTap\n            : Recipe(placeTap) != null ? placeTap'),
+    ('K29 the balloon body yields again (L2b)', CREC, 'new TapPartDef(key, name, unityPath, cost, new TapNeed[0], uses, unused);', 'new TapPartDef(key, name, unityPath, cost, key == "balloon" ? new[] { TapNeed.PartIn("layers", "w", "single") } : new TapNeed[0], uses, unused);'),
+    # B the bunch (tcpBunchFit, tcpTiesDraw, tcpTieAt)
+    ('B1 the fan never narrowed', BUNCH, 'double step = n > 1 ? Math.Min(B.StepDeg, 2 * B.SpreadDeg / (n - 1)) : 0;', 'double step = n > 1 ? B.StepDeg : 0;'),
+    ('B2 the outer strings as short as the inner', BUNCH, '(B.LenPt[0] + (B.LenPt[1] - B.LenPt[0]) * Math.Abs(u)) * bk', 'B.LenPt[0] * bk'),
+    ('B3 the hand at the tie', BUNCH, 'ty + B.HandPt * bk - len * Math.Cos(th)', 'ty - len * Math.Cos(th)'),
+    ('B4 a landscape band not held beside', BUNCH, 'bool held = balloon && land;', 'bool held = false;'),
+    ('B5 the columns not staggered', BUNCH, '+ (i % 2 == 1 ? rb * 2.3 : 0), y0c + i * stc)', ', y0c + i * stc)'),
+    ('B6 a panel\'s row not staggered', BUNCH, 'coreH + r + (i % 2 == 1 ? gap : 0)', 'coreH + r'),
+    ('B7 the picture balloon on the other shoulder', BUNCH, 'balloon ? new SpotPoint(coreW * B.PicAt[0], coreH * B.PicAt[1])', 'balloon ? new SpotPoint(coreW * (1 - B.PicAt[0]), coreH * B.PicAt[1])'),
+    ('B8 the hub not the Media balloon', BUNCH, 'if (buttons[i].Media) { hub = i; break; }', 'if (false) { hub = i; break; }'),
+    ('B9 the kinds on the near side', BUNCH, 'double side = h.X >= tx ? 1 : -1', 'double side = h.X >= tx ? -1 : 1'),
+    ('B10 a landscape bloom not farther', BUNCH, 'B.KindsRPt * (land ? B.LandRK : 1)', 'B.KindsRPt'),
+    ('B11 large text blooms as normal', BUNCH, 'bigText ? B.BigFromDeg : B.KindsFromDeg', 'B.KindsFromDeg'),
+    ('B12 nothing gives way', BUNCH, 'if (bigText && !land && balloon)', 'if (false)'),
+    ('B13 the corner ignores the ball\'s offset', BUNCH, 'cen[i].X - it.BallX - it.BallW / 2', 'cen[i].X - it.BallW / 2'),
+    ('B14 no room for the balloon\'s foot', BUNCH, 'coreH + (balloon ? 10 : 0)', 'coreH'),
+    ('B15 a balloon\'s ties at the panel\'s points', BUNCH, 'balloon ? B.HandPt * (land ? B.LandK : 1) : ', ''),
+    ('B16 past the string its far end', BUNCH, '            return points[0];\n', '            return points[points.Count - 1];\n'),
+    # J the ramp (tcpRampTone, tcpScrimFit)
+    ('J1 paper from the darkest quarter', SCRIM, 'var part = kind == "paper" ? by.Skip(by.Count - n) : by.Take(n);', 'var part = by.Take(n);'),
+    ('J2 the tone from one sample', SCRIM, 'int n = Math.Max(1, (int)Math.Floor(by.Count / 4.0 + 0.5));', 'int n = 1;'),
+    ('J3 paper not lightened', SCRIM, 'for (int i = 0; i < 3; i++) c[i] += (1 - c[i]) * t;', ''),
+    ('J4 deep not darkened', SCRIM, 'for (int i = 0; i < 3; i++) c[i] *= k;', ''),
+    ('J5 the target 4.5 without its margin', SCRIM, 'if (r.k >= K.Target) return', 'if (r.k >= 4.5) return'),
+    ('J6 one ink only', SCRIM, 'foreach (var ink in inks)\n                    {', 'foreach (var ink in inks.Take(1))\n                    {'),
+    ('J7 not met: the least alpha', SCRIM, 'return new TapScrim(K.Max, w.g, w.k, false);', 'return new TapScrim(K.Min, w.g, w.k, false);'),
+    ('J8 the ramp linear', SCRIM, 'e = u * u * (3 - 2 * u);', 'e = u;'),
+    ('J9 the ramp from the top', SCRIM, 'double ya = y0 * K.Start;', 'double ya = 0;'),
+    ('J10 no foot', SCRIM, 'Math.Min(0.97, alpha + K.Foot)', 'alpha'),
+    ('J11 the texture upside down', SCRIM, 'double y = (i + 0.5) / n * extent;', 'double y = (n - i - 0.5) / n * extent;'),
+    ('J12 the contrast without its flare', SCRIM, '(Math.Max(l1, l2) + 0.05) / (Math.Min(l1, l2) + 0.05)', '(Math.Max(l1, l2) + 0.05) / (Math.Min(l1, l2) + 0.01)'),
+    # M the depth (tapDepth)
+    ('M1 the lift not capped at 10 cm', DEPTH, 'Math.Min(OnTapDecl.LiftCm, OnTapDecl.LiftMaxCm)', 'OnTapDecl.LiftMaxCm'),
+    ('M2 a refit lowers nothing', DEPTH, 'z *= RefitK;', 'z *= 1;'),
+    ('M3 six refits', DEPTH, 'i < MaxRefits && z > 0.5', 'i < 6 && z > 0.5'),
+    ('M4 the layered picture on the front plane', DEPTH, 'layered ? z * K.Pic : z', 'z'),
+    ('M5 the line meets the front plane', DEPTH, 'z * (layered ? K.Words : 1)', 'z'),
+    ('M6 a layered float leans', DEPTH, 'lean = layered ? 0 : Math.Max(', 'lean = Math.Max('),
+    ('M7 a hinged float leans', DEPTH, 'if (facing.HingeDeg != 0) lean = 0;', ''),
+    ('M8 the lean not clamped', DEPTH, 'Math.Max(-leanMaxDeg, Math.Min(leanMaxDeg, lean))', 'lean'),
+    # N the picture's crop (tapPictureCrop)
+    ('N1 the crop not grown', PICT, 'public const double Grow = 1.36;', 'public const double Grow = 1;'),
+    # N2: either floor implies the other (cw >= bh * k >= frameW * 0.4 * 1.36), so the floor itself is mutated, not one axis's
+    ('N2 a big frame blows the picture up', PICT, 'public const double UnitsPerPx = 0.4;', 'public const double UnitsPerPx = 0;'),
+    ('N3 the crop leaves the picture', PICT, 'Math.Max(0, Math.Min(planeW - cw, cx - cw / 2))', 'cx - cw / 2'),
+    ('N4 a wide crop stretched', PICT, 'cw = planeW;\n                ch = cw / k;', 'cw = planeW;'),
+    # V the kept spot (tapClampFlat, tapSpotKeep)
+    ('V1 the front clamp off', SPOT, 'double x = Math.Max(band.X0, Math.Min(band.X1 - b.W, b.X))', 'double x = b.X'),
+    ('V2 a box wider than the band not centred', SPOT, 'if (sb.W > band.X1 - band.X0) dx = (band.X0 + band.X1) / 2 - (sb.X + sb.W / 2);', 'if (false) dx = 0;'),
+    ('V3 the move not taken back onto the wall', SPOT, 'var u = unproject(new SpotPoint(c.X + mv.dx, c.Y + mv.dy));', 'var u = new SpotPoint(c.X + mv.dx, c.Y + mv.dy);'),
+    ('V4 behind the phone stays on the wall', SPOT, 'if (sb == null) return new TapClamp(cur, false, true);', 'if (sb == null) return new TapClamp(cur, true, true);'),
+    ('V5 the kept offset ignores the anchor', SPOT, 'offset.X + oldAnchor.X - newAnchor.X, offset.Y + oldAnchor.Y - newAnchor.Y', 'offset.X, offset.Y'),
+    ('V6 a far solved spot taken', SPOT, ') < KeepNearPx;', ') < 1e9;'),
+    ('V7 the slide linear', SPOT, 'e = 1 - Math.Pow(1 - k, 3);', 'e = k;'),
+    # X the row and the exit (tcpFit, tapExit, tcpOut)
+    ('X1 no slack on the row', ROW, 'rowW <= clientW + 1 ? TapRowFit.Normal', 'rowW <= clientW ? TapRowFit.Normal'),
+    ('X2 the row never wraps', ROW, 'tightW <= clientW + 1 ? TapRowFit.Tight : TapRowFit.Wrap', 'TapRowFit.Tight'),
+    ('X3 no floor on the clear picture', ROW, 'Math.Max((decl ?? OnTapDecl.Ramp).MinClearPt, marginPt - over)', 'marginPt - over'),
+    ('X4 the band not over the fit scale', ROW, 'floatH - bandH / FitScale', 'floatH - bandH'),
+    ('X5 a landscape piece gives up its picture', ROW, 'if (!bleed || landscape) return marginPt;', 'if (!bleed) return marginPt;'),
+    ('X6 the exit halfway back', EXIT, 'public const double Share = 0.3;', 'public const double Share = 0.5;'),
+    ('X7 Reduce Motion plays the exit', EXIT, 'buttonAction || reduceMotion ||', 'buttonAction ||'),
+    ('X8 no float still animates', EXIT, '|| !hasFloat;', ';'),
     # The line's route (tcpRoute, tcpCoil)
     ('O1 the elbow not scaled', ROUTE, 'double r = OnTapDecl.ElbowPt * s;', 'double r = OnTapDecl.ElbowPt;'),
     ('O2 always round the right side', ROUTE, 'int side = e.X >= m.X + m.W / 2 ? 1 : -1;', 'int side = 1;'),
@@ -271,12 +350,16 @@ M = [
 ]
 
 
+FIX = next((a.split('=', 1)[1] for a in sys.argv[3:] if a.startswith('--fixtures=')), '')
+
+
 def run(kit, out):
-    p = subprocess.run([shutil.which('bash'), os.path.join(kit, '_compile_check', 'build_and_run.sh'), out], capture_output=True, text=True)
+    env = dict(os.environ, KIT_FIXTURES=FIX)
+    p = subprocess.run([shutil.which('bash'), os.path.join(kit, '_compile_check', 'build_and_run.sh'), out], capture_output=True, text=True, env=env)
     return p.returncode, (p.stdout + p.stderr).splitlines()
 
 
-only = [a for a in sys.argv[3:] if a != '--check']
+only = [a for a in sys.argv[3:] if a != '--check' and not a.startswith('--fixtures=')]
 if '--check' in sys.argv:
     bad = 0
     for label, rel, old, new in M:

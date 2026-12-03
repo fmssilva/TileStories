@@ -13,22 +13,22 @@ session, the zones' checks): §6 says where each decision comes from.
 | `src/world/zone-plan.js` functions | 8 | 8 (the album's sets and stamps: Album; the hunt: Games; the sound walk: Stories) | 16 |
 | `src/world/zones.js` functions | 4 (`zonePlaces` as `WallPlaceFacts`, `zoneNameFrom`, `zonesCutWall`, `zoneMetres`) | 6 (three one-line readers, the Editor's current zone and sub-line, the sound walk's sound) | 10 |
 | `src/world/look-away.js` functions | 4 (all) | 0 | 4 |
-| `src/world/on-tap.js` functions + `world.js`'s tap | 11 + 3 (`worldHit`, the click, `placeLookId` for On tap) | 14 (views, measured layout, open and close state, the obstacles' and band's measuring, the detail card: Find's) | 28 |
-| `src/world/on-tap-compose.js` functions + its 2 page hooks (round L2b, §12) | 14 (`tapRecipe`, `tapDef`, `tapNeedFail`, `tapComposeResolve`, `tapOver`, `tapPlanFor`, `tcpCrosses`, `tcpRoute`, `tcpBez`, `tcpCoil`, `tcpLinePts`, `tcpArc`'s geometry, `tcpIdle`, `tcpHeld`) + `world.placeMarker`, `effects.loopsTaken` | 17 (the drawing: `tcpClass` … `tcpLineSvg`, `tcpIdleApply`, the pointer listeners, `tapModelBox`, `tapHasRegion`, `effects.guard`'s repaint) | 33 |
+| `src/world/on-tap.js` functions + `world.js`'s tap | 11 + 3 (round M2: `worldHit`, the click, `placeLookId` for On tap) + 5 (M3·0, L3b-L3c: `tapPictureCrop`, `tapClampFlat`, `tapDepth`'s lift, `tapExit`'s at-once, `tapSpotKeep`'s kept offset, near spot and slide) | the rest (views, measured layout, open and close state, the obstacles' and band's measuring, the detail card: Find's; the file has 47 functions at `be2ae5b`) | 47 + 3 |
+| `src/world/on-tap-compose.js` functions + its 2 page hooks (rounds L2b, L3b-L3e, §12) | 29 (`tapRecipe`, `tapDef`, `tapNeedOk`, `tapNeedFail`, `tapUses`, `tapComposeResolve`, `tapOptionWhy`, `tapCascade`, `tapOver`, `tapRecipeOf`, `tapPlanFor`, `tapEnv`, `tcpRamp`, `tcpBunchK`, `tcpBunchFit`, `tcpTiesDraw`'s tie points, `tcpTieAt`, `tcpJoint`'s tie, `tcpRampTone`, `tcpScrimFit`'s alpha and stops, `tcpFit`'s row and clear picture, `tcpCrosses`, `tcpRoute`, `tcpBez`, `tcpCoil`, `tcpLinePts`, `tcpArc`'s geometry, `tcpIdle`, `tcpHeld`) + `world.placeMarker`, `effects.loopsTaken` | 18 (the drawing: `tcpClass`, `tcpBtn`, `tcpWords`, `tcpPic`, `tcpSub`, `tcpBunchItems`, `tcpPieceHtml`, `tcpRow`, `tcpBody`, `tcpFloatHtml`, `tcpIn`, `tcpPicturesFit`, `tcpScrimPixels`, `tcpPathD`, `tcpLineSvg`, `tcpIdleApply`; `tapModelBox`, `tapHasRegion`: the host's) | 47 |
 | `src/core/effects.js` frame guard (round L2b) | 3 (`frameGuardStep`, `effectGuardForm`, `EFFECT_GUARD_ORDER`) + the 2 idle looks + `D.app.effectPolicy.guard` | 1 (`effectGuardTick`: the host's frame loop) | 4 |
 | New rules with no Lab source (2026-12-01) | the device tier (`DeviceTierRule`, §12.1): **moved to the M2 Services kit on 2026-12-02** | | |
 | `src/world/wall-life.js` functions | 8 (`lifeStates` without a moment's parts) + `lifeUses` partly | 16 (the drawing: 11 template functions and 3 avoid boxes; the anchor's shape and in-view test: the host's) | 25 |
 | `src/core/effects.js` data (M2 ported its rules) | the 17 Wall Life looks (fixture), `EFFECT_KINDS["wall life"].knobs` + `EFFECT_LABELS` + `LOOKS_RANGE` as `WallLifeLookRule.Knobs`, `D.app.effectPolicy` as `EffectPolicy`, `D.wall.onWall` and a place's `world.onWall` as `EffectUse` | the other kinds' looks (2.4's marker looks, the card's: their blocks) | |
 | Lab data | `D.wall.plane` (`WallPlaneData`), `D.wall.zones` (`ZoneData`), a shape (`WallShape`), `D.app.onTap` (`OnTapSettings`: buttons, media, found, line_cm, recipe, compose), `TAP_PARTS`, `TAP_RECIPES`, `TAP_STYLE_RECIPE`, `TAP_DECL`, `TAP_TAGS`, `TAP_ACTS`, `TAP_ROW_MAX`, `TAP_SIDES`, `TAP_SCALE`, `LOOK_STATES`, `LOWER_HOLD_S`, `ZONE_CUT.names_max`, `LIFE_FIRE_TTL` | `ZONE_FINDS_LAB`, `ZONE_STORIES_LAB`, `ZONE_SOUNDS_LAB`, `ZONE_NAMES_LAB` (the Lab wall's content; its finds are the tests' fixture), `LONG_WALL` (Lab only) | |
 | Lab **Node** checks (test13e ×20, test12o [look] ×2) | **9** (test13e's [cut] ×5, two of its find-grouping clauses; test12o [look] ×2) | **13** (test13e's sets and stamps ×7: Album; its hunt ×5 and setup: Games) | **22** |
-| Lab **browser** checks with a pure kernel | **18** kernels (test11w [tap] ×4, [life] ×3, [regress] ×1; test12q [onwall]; test12r [spot]; test12b [ontap] ×2; test15n [compose], [recipes], [fallback], [idle], [turn], [guard]) | the real clicks, the drawing, the labels → Phase B scene flows | |
+| Lab **browser** checks with a pure kernel | **18** kernels (test11w [tap] ×4, [life] ×3, [regress] ×1; test12q [onwall]; test12r [spot]; test12b [ontap] ×2; test15n [compose], [recipes], [fallback], [idle], [turn], [guard]) + the L3b-L3e pieces exported directly from the Lab's own functions (bunch, ramp, depth, crop, clamp, row, exit) | the real clicks, the drawing, the labels → Phase B scene flows | |
 | New rules with no Lab source | the faces, the tiled copy, the AR session, the zones' checks, the Calm migration (M2 decision 11) | | |
-| NUnit tests in the kit | **97** in 14 fixtures (the device tier's 4 moved to the M2 Services kit) (+ `LabWallFixture`, `PanoramaFixture`, `LabSpotExpected`, `LabComposeExpected`; the Design System kit's `LabActionsFixture`) | | |
+| NUnit tests in the kit | **112** in 17 fixtures (M3·0, 2026-12-03; the device tier's 4 moved to the M2 Services kit) (+ `LabWallFixture`, `PanoramaFixture`, `LabSpotExpected`, `LabComposeExpected`; the Design System kit's `LabActionsFixture`) | | |
 
-Rule types: 20 (`WallShapeRule`, `WallUnits`, `WallFaceRule`, `WallSectionRule`, `WallZoneRule`, `WallCopyRule`, `ArSessionRule`,
+Rule types: 25 (`WallShapeRule`, `WallUnits`, `WallFaceRule`, `WallSectionRule`, `WallZoneRule`, `WallCopyRule`, `ArSessionRule`,
 `LookAwayRule`, `OnTapRule`, `OnTapSpotRule`, `OnTapComposeRule`, `OnTapRouteRule`, `OnTapArcRule`, `OnTapFacingRule`, `OnTapIdleRule`,
-`WallLifeLookRule`, `WallLifeTriggerRule`, `WallLifeDirector`, `EffectGuardRule`; `DeviceTierRule` moved to the M2 Services kit) and the `OnTapDecl` table. Wall records (`Runtime/Records`,
-8 files, 67 types by a grep on 2026-12-01: the rules' inputs, outputs and memories) plus `WallTile` beside its rule. Data records: 4 files, 16 serialisable classes
+`WallLifeLookRule`, `WallLifeTriggerRule`, `WallLifeDirector`, `EffectGuardRule`; M3·0: `OnTapBunchRule`, `OnTapScrimRule`, `OnTapDepthRule`, `OnTapPictureRule`, `OnTapRowRule`, `OnTapExitRule`; `DeviceTierRule` moved to the M2 Services kit) and the `OnTapDecl` table. Wall records (`Runtime/Records`,
+8 files, 76 types by a grep on 2026-12-03: the rules' inputs, outputs and memories) plus `WallTile` beside its rule. Data records: 4 files, 16 serialisable classes
 (`WallPlaneData`, `WallFace`, `WallKnot`, `WallShape`, `ZoneData`, `WallLifeDocument`, `EffectDefinition`, `LookForm`, `EffectUse`,
 `EffectPlacement`, `EffectPolicy`, `EffectGuardPolicy`, `OnTapSettings`, `TapComposeCells`; `DeviceTierPolicy` and `DeviceTierDef` moved to the M2 Services kit as Services records) and 2 constant tables (`ZoneKinds`, `LookForms`).
 
@@ -188,10 +188,10 @@ M2's `WallPlane` (`WallUnits.MediaPlane`); the WallTime kit's `TimeTag` (a use's
 | test15j [reach] (measured, printed) | the host's: the share of places with a free spot, from `OnTapSpotRule.Solve` on the Panorama at the device session |
 | test11w [draw], [labels]; test12q's scenes; test13q, test13r (the long wall) | the drawing, the Editor's words, the scenes (M4-M7) and the Lab-only long wall: Phase B scene flows or not at all |
 | M2 test11v [build] (`EffectBudgetRule`) on M3's data | `WallLifeLookRuleTests.TheWallsAndThePalacesUses_WithinTheBudget25_*` |
-| test15n [compose]: every Body × Buttons place × Line × Sub-buttons × Layers, both Styles (the resolver's part; the drawing's measures are Phase B's) | `WallOnTapComposeRuleTests.EveryCombination_*` (10 752 plans at 390 and 844 pt: no need broken, every change named, the Lab's digest), `TheRegistriesAndRecipes_*` |
-| test15n [looks] `ontap_recipes`, `ontap_matrix` | the drawing (Phase B prints); every option's resolution: `EveryCombination_*`, `TheRegistriesAndRecipes_*` |
-| test15n [fallback]: the named warnings; 1.3.5's picks Arc + Hide → Small dot, Back to the recipe (kernels) | `TheNamedWarnings_*`, `TheCells_*`, `TheFallbackChain_*` (K1: its MUTATE, Line None loses its need) |
-| test15n [recipes]: the 9 round-trip; one Recipe pick sets every part | `TheNineRecipes_*`, `TheCells_*` |
+| test15n [compose]: every pickable Body × Layers × Picture × Buttons place × Line × Sub-buttons × Lift, every recipe, both roles (the resolver's part; the drawing's measures are Phase B's) | `WallOnTapComposeRuleTests.EveryPickableCombination_*` (2 903 040 plans at 390 and 844 pt: the body kept, no need broken on a used part, every change named once, the Lab's own answers by digest), `NoPick_EverChangesTheBody_*` |
+| test15n [looks] `ontap_recipes`, `ontap_matrix` | the drawing (Phase B prints); every option's resolution: `EveryPickableCombination_*`, `TheRegistriesAndRecipes_*` |
+| test15n [fallback]: the named warnings; 2.7's picks Arc + Hide → Show (the recipe's), Back to the recipe (kernels) | `TheNamedWarnings_*`, `TheCells_*`, `NoOptionWorks_*` (K1: its MUTATE, Line None loses its need) |
+| test15n [recipes]: the 12 round-trip; one Recipe pick sets every part | `TheTwelveRecipes_*`, `TheCells_*` |
 | test15n [idle]: rest centres hit at 8 phases, at most 4 pt, held while pressed and 1 s after, Calm half, Reduced still, one loop slot (kernels) | `WallEffectGuardTests.TheIdle_*`, `WallLifeDirectorTests.LoopCap_*` (the slot); the hit at rest is the view's (`TapIdle.MaxMovePt` grows it) |
 | test15n [turn]: at 45 deg the plaque hinges 15 deg on its near edge, seen at 30 | `WallOnTapGeometryTests.TheHinge_*` (H1) |
 | test15n [guard]: 2 s over 33 ms one step, 10 s under back; lowest first; 3 steps: the idle's Calm | `WallEffectGuardTests.TheGuard_*`, `TheGuardsFloors_*`, `TheIdle_UnderTheGuardsThirdStep_*` |
@@ -240,21 +240,24 @@ A grep of `Assets/` (Wall, Find, Card and the rest) found none of the kit's type
 - **Rounding:** every half-up rounding is JavaScript's (`Math.Floor(x + 0.5)`), not .NET's banker's rounding.
 - **Seen failing once:** 244 mutations (README §8: the composer's 50, the device tier's 13 and T21-T24 run on the new code); before that 181 mutations in `_compile_check/mutate.py` since the On tap update (README §7: T and P re-run on the new code); first 156 (G, U, F, S, Z, C, A, L, T, W, R, D), the Lab tests' `MUTATE` twins among them; README §5 has the result.
 
-## 12 · `src/world/on-tap-compose.js` and `core/effects.js`'s frame guard → `Rules/OnTap/`, `Rules/WallLife/EffectGuardRule.cs` (round L2b, 2026-12-01)
+## 12 · `src/world/on-tap-compose.js` and `core/effects.js`'s frame guard → `Rules/OnTap/`, `Rules/WallLife/EffectGuardRule.cs` (round L2b, 2026-12-01; brought to L3b-L3e by M3·0, 2026-12-03, from the committed Lab `be2ae5b`)
 
 | Lab | C# |
 |---|---|
-| `TAP_PART_ORDER` | `OnTapComposeRule.Order` (and the part keys `Layers` … `Idle`) |
-| `TAP_PARTS` (12 registries, 51 Defs `{key, name, unity, cost, needs, fallback}`), `TAP_ONE_LAYER` | `OnTapComposeRule.Parts` → `TapPart` (`Key`, `Name`, `Help`, `Options`) → `TapPartDef` (`Key`, `Name`, `UnityPath`, `Cost`, `Needs`, `Fallback`) → `TapNeed` (`PartIn`, `PartNot`, `EnvMin`; `Why`) |
-| `TAP_RECIPES` (9), `TAP_STYLE_RECIPE` | `OnTapComposeRule.Recipes` → `TapRecipe`, `StyleRecipe`; both in `Registry` (`TapComposeRegistry`: a test may pass its own) |
+| `TAP_PART_ORDER` (14, Body first) | `OnTapComposeRule.Order` (and the part keys `Body` … `Idle`, with `Tint` and `Lift`); `AllUses` (`TAP_ALL_USES`) |
+| `TAP_PARTS` (14 registries, 63 Defs `{key, name, unity, cost, needs, uses, unused}`), `TAP_PLATES`, `TAP_NOT_BALLOON`, `TAP_HAS_BODY` | `OnTapComposeRule.Parts` → `TapPart` (`Key`, `Name`, `Help`, `Options`) → `TapPartDef` (`Key`, `Name`, `UnityPath`, `Cost`, `Needs`, `Uses`, `Unused`; `TapPartDef.Body(…)`) → `TapNeed` (`PartIn`, `PartNot`, `AnyOf`, `EnvMin`, `EnvEq`; `Why`, `Yields`) |
+| `TAP_RECIPES` (12, each with its `focus`), `TAP_STYLE_RECIPE` (premium `fan`) | `OnTapComposeRule.Recipes` → `TapRecipe` (`Focus`), `StyleRecipe`; both in `Registry` (`TapComposeRegistry`: a test may pass its own) |
 | `tapRecipe`, `tapDef` | `Recipe(key)`, `Def(part, key)` |
-| `tapNeedFail` | `NeedFail(def, plan, env)` (`TapEnv.Get`: an unknown env name is NaN, so it fails) |
-| `tapComposeResolve(recipe, over, env)` | `Resolve(recipe, over, env, registry)` → `TapPlan` (`Recipe`, `Parts`, `Warnings` → `TapComposeWarning`) |
+| `tapNeedOk`, `tapNeedFail` (noEnv), `tapUses` | `NeedOk`, `NeedFail(def, plan, env, noEnv)` (`TapEnv.Get`: an unknown number is NaN, it fails; `TapEnv.Flag`: an unknown flag is null, it passes), `Uses(plan, part)` |
+| `tapComposeResolve(recipe, over, env)` (no fallback chain; `unused`) | `Resolve(recipe, over, env, registry)` → `TapPlan` (`Recipe`, `Parts`, `Warnings` → `TapComposeWarning`, `Unused`) |
+| `tapOptionWhy(part, key, plan, env)` | `OptionWhy(part, key, plan, env)` → the Editor's greyed popup entries (`GenericMenu.AddDisabledItem` with the reason) |
+| `tapCascade(recipe, over, env)` → `{over, changes}` | `Cascade(recipe, over, env)` → `TapCascade` (`Over`, `Changes` → `TapCascadeChange`): only a Body or Recipe pick, one Undo group, the changes in the drawer's note |
+| `tapRecipeOf(p, ctx)` (the place's, its level's, the app's) | `RecipeOf(settings, style, mode, placeTap, levelTap)` (`POIData.tap`, `HierarchyLevelEntry.tap`: the builder's fields, M3d) |
 | `scopeDeclare("D.app.onTap.recipe", "design", …)`, `D.app.onTap.compose.<part>` | `OnTapSettings.recipe`, `compose` (→ `TapComposeCells {part, cells}`); `RecipeDef`, `ComposeDef(part)` (`KnobDef`s read by `ThemeCellRule`) |
 | `tapOver(p, ctx)` (`p.world.tapMarker` wins) | `OverridesOf(settings, style, mode, placeTapMarker)` (an unknown cell is passed on, so the resolver names it) |
-| `tapPlanFor(p, ctx)` (`{width: ph.offsetWidth}`) | `PlanFor(settings, style, mode, placeTapMarker, new TapEnv(screen width in pt))` |
+| `tapPlanFor(p, ctx)`, `tapEnv()` (`{width, roles}`) | `PlanFor(settings, style, mode, placeTapMarker, new TapEnv(safe-area width in pt, roles told apart), placeTap, levelTap)` |
 | `on("world.placeMarker")` | `MarkerOf(plan, open, docked, hasModelOrRegion)` |
-| `TAP_DECL` | `OnTapDecl` (the 1.3.5 passive row `hinge-and-line-widths` reads it) |
+| `TAP_DECL` (with `lift_cm`, `lift_max_cm`, `layer_k`, `scrim`, `ramp`, `bunch`, `land_pt`) | `OnTapDecl` (+ `LayerK`, `Scrim`, `Ramp`, `Bunch` → `TapLayerK`, `TapScrimDecl`, `TapRampDecl`, `TapBunchDecl`; `Landscape(bandH)`) (2.7's passive row `global.on-tap.hinge-and-line-widths` reads it) |
 | `tcpCrosses`, `tcpRoute`, `tcpBez`, `tcpCoil` | `OnTapRouteRule.Crosses`, `Route`, `Bezier`, `Coil` |
 | `tcpLineSvg`'s points (the ring's start, the coil), its widths, ring and x-ray runs; `tcpLinePts` | `Points(a, e, kind, route, model, s, RingRadius(marker, s))`, `WidthPt`, `HaloWidthPt`, `Start`, `Xray`; the SVG itself is OnTapLine's (LineRenderer) |
 | `tcpArc`'s geometry (radius `--ts-ontap-arc` 104, the disc 56, its label 24, the side pad 8; the items; the look on the arc) | `OnTapArcRule.Layout(marker, n, band foot, s)` → `TapArc`, `Items(row, ringTurnOpen)`, `OnTapComposeRule.ArcLook` |
@@ -271,23 +274,23 @@ A grep of `Assets/` (Wall, Find, Card and the rest) found none of the kit's type
 | `effectGate`'s `ctx.guard` floor | M2's `EffectGateRule.Gate(look, motion, reduced, floor: EffectGuardRule.FormFor(kind, steps))` (no copy) |
 | `effectGuardTick` | **not ported**: EffectDirector's frame loop (`Time.unscaledDeltaTime`, the frame time measured on the device; the Lab fakes it with `ds_frameguard`) |
 | `on("effects.guard")` | **not ported**: the host redraws what loops when `Steps` changes |
-| `TCP_STRINGS` | **not ported**: OnTapView's strings layout (copy its x fractions and y pt per count of buttons) |
-| `tcpClass`, `tcpBtn`, `tcpWords`, `tcpPic`, `tcpSub`, `tcpStrings`, `tcpRow`, `tcpBody`, `tcpFloatHtml`, `tcpFit`, `tcpJoint`, `tcpPathD`, `tcpLineSvg` (its SVG), `tcpIdleApply`, the pointer listeners | **not ported**: OnTapView (World Space UI Toolkit), OnTapLine (LineRenderer: halo, core, the x-ray pass), the balloon sprite |
+| `tcpBunchFit`, `tcpBunchK` (rounds L3b, L3c, L3e: the held bunch, the landscape column, the bloom, large text) | `OnTapBunchRule.Layout(coreW, coreH, balloon, land, bigText, buttons, picture, kinds)` → `TapBunchLayout`; the items measured by the view (`TapBunchItem`) |
+| `tcpTiesDraw`'s tie points, `tcpTieAt`, `tcpJoint`'s balloon tie | `OnTapBunchRule.TieDistance`, `TieAt`, `Tie`; the ties' drawing is OnTapLine's (a LineRenderer each) |
+| `tcpRamp`, `tcpRampTone`, `tcpScrimFit`'s alpha search and its stops | `OnTapScrimRule.KindOf`, `Tone`, `Alpha` (→ `TapScrim`, `Met`), `Stops` (→ `TapRampStop`), `Texture` (1 × 64); baked at import; `tcpScrimPixels` is the importer's mip read |
+| `on-tap.js` `tapDepth`'s lift, layers, refits and lean | `OnTapDepthRule.Of(lift, facing, yaw, leanK, leanMaxDeg, pxPerCm, fits)` → `TapDepth`; the shadow quad and the 3D are OnTapView's |
+| `on-tap.js` `tapPictureCrop`, `TAP_PIC_UNITS_PX` | `OnTapPictureRule.Crop(placeBox, frameW, frameH, planeW, planeH)` → `TapCrop` (TsMaskedImage's uv rect) |
+| `on-tap.js` `tapClampFlat`, `tapSpotKeep`'s kept offset, `TAP_NEAR_MAX`, `TAP_TURN_ROOM`, the slide | `OnTapSpotRule.Clamp(box, band, flat, seen, project, unproject)` → `TapClamp`; `KeptOffset`, `TakeSolved`, `KeepNearPx`, `TurnRoomPt`, `SlideAt` |
+| `tcpFit`'s row (tight, then wrap), the words' pad, the clear picture; `TAP_SCALE.fit` | `OnTapRowRule.Fit` → `TapRowFit`, `ClearPicturePt`, `FitScale` |
+| `on-tap.js` `tapClose`, `tapExit`; `on-tap-compose.css` `tcpOut` | `OnTapExitRule.Share`, `Scale`, `AtOnce`, `Toward`; the tween is OnTapView's (`motionMs("exit")`) |
+| `tcpClass`, `tcpBtn`, `tcpWords`, `tcpPic`, `tcpSub`, `tcpBunchItems`, `tcpPieceHtml`, `tcpRow`, `tcpBody`, `tcpFloatHtml`, `tcpIn`, `tcpPicturesFit`, `tcpPathD`, `tcpLineSvg` (its SVG), `tcpIdleApply`, the pointer listeners | **not ported**: OnTapView (World Space UI Toolkit), OnTapLine (LineRenderer: halo, core, the x-ray pass), the balloon sprite |
 | `tapModelBox`, `tapHasRegion` | **not ported**: the host (the model's wall box, the place's presence) |
 
-### 12.0 · To port from Lab round L3b (the developer's review, 2026-12-02): the kit's `OnTapComposeRule` is behind the Lab here
+### 12.0 · Lab rounds L3b-L3e: closed into §12 (M3·0, 2026-12-03)
 
-| Lab now | What changes in the kit |
+Every row of the L3b list is ported above (README §8.2) but two, which are the views' and stay the builder's:
+
+| Lab | Unity (the builder's) |
 |---|---|
-| `TAP_PART_ORDER` body, layers, tint, picture, place, look, line, route, marker, sub, lift, facing, entrance, idle (14) | `Order`: Body first; new parts `Tint` (Body colour) and `Lift`; `Parts` 14 registries (Picture gains `piece`) |
-| needs on the dependent option; Body has none; a body's `uses` (none: place, look, marker, sub; sheet, cardonly: none); `{any}`, `{env, min}` (yields), `{env, eq}` (greys) | `TapPartDef.Needs` moves off Body onto Layers / Picture / Sub / Lift; `TapPartDef.Uses` on the Body defs; `TapNeed.Any`, `TapNeed.EnvEq`; `TapEnv` gains `Roles` (the look tells the roles apart) |
-| no `fallback` chain: `tapComposeResolve` keeps a pick that works; data from outside a pick (width, a place's marker) yields to the recipe's (else the first that works), named `"<option> (<why>): using <got>"`; a part the body does not draw, or whose every option fails, is `unused` | `Resolve`: drop `Fallback`; `TapPlan.Unused`; the warning text as the Lab's; `EveryCombination_*` becomes "every pickable combination", and a new test: no pick ever changes Body |
-| `tapOptionWhy(part, key, plan, env)` (the width ignored) | `OptionWhy` → the Editor's greyed popup entries (`GenericMenu.AddDisabledItem` with the reason) |
-| `tapCascade(recipe, over, env)` → `{over, changes}` | `Cascade`: only a Body or Recipe pick moves other cells, in the same Undo group, the changes named in the drawer's note |
-| `TAP_DECL.bunch` (gap 6 pt, seeded sizes, tie points 16-34 pt, the free arcs), `tcpBunchFit`, `tcpTiesDraw`, `tcpJoint` (a balloon's tie) | new `OnTapBunchRule` (pure: slot angles, sizes, positions round the body's ellipse or box, tie points on the main string's points); the knot and `TCP_STRINGS` gone |
-| `TAP_DECL.lift_cm` 10, `lift_max_cm` 12, `layer_k` (picture 0.35, words 0.65, buttons 1), `tapDepth` | `OnTapDecl` gains them; OnTapView: a World Space UIDocument per piece at its z; OnTapLine's end at the joint's z; `--ts-depth-panel` deleted from the Lab's theme (Unity's theme asset keeps it until the parity pass) |
-| `tapSpotKeep`, `tapClampFlat` (the kept offset, the clamp into the band, the eased slide; dock only Sheet, the search's card, no room at all) | `OnTapSpotRule`: `Keep(offset, pose)`, `Clamp(box, band, project, unproject)`; the slide a UiMotion tween (the slow duration) |
-| `tapPictureCrop` (cover, centred on the place, at least `TAP_PIC_UNITS_PX` wall units a px), `TAP_DECL.scrim` (the least alpha for 4.5:1 at the picture's worst pixel, target 4.8) | `OnTapPictureRule.Crop` (TsMaskedImage's uv rect); `OnTapScrimRule` baked per picture at import |
 | `markerSelectedLook` (world/world.js), `world.placeSelected` | MarkerView's selected state (fill the category colour, the line's two-tone ring) |
 | the kit's `open` state (button, iconButton, chip) | ButtonView / IconButtonView / ChipView `:checked` class (the M2 kit) |
 
@@ -314,5 +317,7 @@ The Lab has no device tiers (its frame time is faked by `ds_frameguard`); the ru
 - **Sway's cap is the exact chord.** The Lab caps the turn at `asin(4 / half)`; a corner then moves `2 · half · sin(tilt / 2)`, up to 0.0003 pt more than 4. The kit caps at `2 · asin(4 / (2 · half))`, so every point moves at most 4 pt exactly.
 - **An unknown Recipe cell.** The Lab's resolver takes its first recipe (Plaque) silently. The kit's resolver does the same, but the cell is read through `ThemeCellRule` first: an unknown cell shows the style's own (Playful: Balloon bunch) and `ThemeCellRule.Problems(RecipeDef, …)` names it in the Editor.
 - **An unknown Compose cell** would be turned into "recipe" silently by `ThemeCellRule`; `OverridesOf` passes its value on, so the resolver names it as the Lab does.
-- **The registries hold 51 options**, not 59 (12 parts: 3 + 8 + 5 + 4 + 4 + 7 + 2 + 3 + 4 + 2 + 6 + 3).
-- **A chain where nothing passes** ends on the last option tried (the Lab's guard); the app's registries never get there (every combination passes: `EveryCombination_*`).
+- **The registries hold 63 options** (14 parts: 10 + 3 + 6 + 6 + 4 + 4 + 7 + 2 + 3 + 4 + 3 + 2 + 6 + 3).
+- **No option works:** the part keeps the wanted value and is unused, as the Lab (`NoOptionWorks_*`); the fallback chain is gone.
+- **`TapScrim.Met`.** The Lab keeps Max silently when no alpha reaches 4.8:1; the kit reports it so the importer names it.
+- **The bunch's measures are the view's.** The Lab reads its items' offsets from the page; the kit takes them as `TapBunchItem`s (the export plants the same boxes on a fake page).
