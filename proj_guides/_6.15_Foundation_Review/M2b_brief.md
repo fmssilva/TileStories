@@ -776,6 +776,46 @@ WORKER MODEL: Opus + high. Report: round-close; the scenes' table; the event lin
 
 ---
 
+## `And now: Unity block M2bE -- AppShell · A entrada nova (do Lab L3g/L3h)`
+
+GATE state: M2b1-M2b3 committed (the old entry runs: Start button → consent → Hello → Choose → camera page → wall / Explore); kit K5 committed (7d347b3, `_6.8` PORT_MAP §23.8, 164 tests); Lab L3g (baa97f6) + L3h committed (the developer approved the flow on 2026-12-03). **Owed first, under the lock:** "before" prints of today's Unity entry (Start, consent, Hello, Choose, camera page) at phone portrait, Premium light.
+
+Goal: Unity's first run is the Lab's new entry, screen for screen, in the four looks × four formats, with the kit's rules: Start (no button) → consent (two lists) → O teu estilo → A tua visita → Azu's welcome (Guia-me / Por minha conta, spoken) → the wall's photo with the camera panel → Allow → finding → found → tour or look line.
+
+Replaces (this part): `StartView`'s button and `StartGo` on tap; `ConsentView`'s flat lines and its unequal buttons; Choose's one-page default; `HelloView`'s "Show me how" / Skip-all; `CameraPageView` as a full page (→ a panel over the main screen's flat wall); `CamExplore` / `CamRetry` on the page; the old page order.
+
+Read first:
+1. Shared list (above).
+2. Kit `_6.8_M2_Services_Kit/README.md` §10, `PORT_MAP.md` §23.2-§23.4 and §23.8 (every Unity file it names), `Runtime/AppShell/Onboarding/AppFlowRule.cs`, `Runtime/Rules/Consent/ConsentRule.cs`, `Runtime/Ui/Screens/ScreenRegistries.cs`, `Runtime/Data/AppShellSettings.cs`, `Runtime/Ui/Format/ScreenFormatRule.cs` (L3e type scale: `TitleScale`, `BodyScale`), `Tests/EditMode/LabAppShellFixture.cs`.
+3. The Lab: `_4.2_TileStories_Lab/design_review/l3g_ok.html` (+ L3h's additions: the child's pages, the child path's Playful + Fun presets, flow fixes F18-F21), prints `design_review/l3g/*.jpg` and L3h's; code `lab_src/src/guidance/{catalog,service,present}.js` + `present.css`, `screen/{start,choose}.js` + `.css`, `feedback/feedback.js` + `.css`, `world/{ar-states,wall-welcome}.js`, `core/theme.js` (`--ts-positive`, `--ts-on-positive`), `components/buttons.*` (kind `positive`).
+4. Unity today: `AppShell/Runtime/Onboarding/` (all), `AppShell/Runtime/Rules/Onboarding/AppFlowRule.cs`, `Router/AppRouter.cs`, `AppScreens.cs`, `Guide/Runtime/Voice/VoicePackLoader.cs` (Azu's lines are rendered: `voicebench/out/azure-ryan-duarte`, keys `gd_pg_hello` framework + Lisbon wall, `gd_pg_ask`).
+
+Editor rows: the index already holds them (L3g): 1.3.2 Start › "Holds at least" (id `app.screens.start.a-later-launch-holds`, 0.6-3 s, default 1.2), Layout "Two pages", "Ask light or dark", "Ask the text size", "Ask the language", who's exploring where-to-ask default "start"; 1.3.4 "Without the camera" (flat wall | Explore). Bind each (field or `[EditorRow]`); the three named reds (`EditorRowBindingTests.TheRealTree_…`, `StartEditorTests` ×2) go green. Index edit at the close: `builtBlocks` += `M2bE` (the Architect commits `EditorIndex.json`).
+
+Build:
+0. **GATE.** Before prints; `--check` 0.
+1. **Rules from the kit** (namespaces as the PORT_MAP says): `AppFlowRule` (Hold + Ready hand over; pages wait under the consent; order Choose @look, @visit → Hello → camera; Skip on Choose pages only, never past Hello; `Entry(guided|own)` in `PagesMemory`, `TakeEntry` once; `CamLater`, `CamOffGo`, `CamAgain`; `CameraOn`, `ArOn`; `ar.start` at Allow), `AppShellSettings` (hold 1.2, `noCam`), `ScreenRegistries` (`SectionDef.Page`; Mode, Text, Lang; Lang only with ≥ 2 languages), `ConsentFlowRule.Page` (lead, Collect, Never, promise, AI line), `PositiveRole`, `ScreenFormatRule` scales; `LabAppShellFixture` + the kit's AppShell tests ported. Acceptance: the kit's fixtures green in Unity (counts = the kit's); the L3h flow fixes ported from the Lab where the kit predates them (name each).
+2. **Theme + button:** `--ts-positive` / `--ts-on-positive` in the four looks through the generated sheet (`GeneratedSheetSpec`, `ThemeUssGenerator.Write`, `ThemeUssStaleTests`); `ButtonView` kind `positive`. Contrast on real pixels ≥ 4.5:1 (Unity blends in linear colour).
+3. **Start:** no button; the wall's picture, its name, the loader row; hands over at max(hold, ready); its picture carries into the next screen (fade over).
+4. **Consent:** the question, Collect (3, ✓ marks) and Never collect (3, ✕ marks) in two columns where they fit (one column on a phone portrait), the promise, the AI line; No (outlined) left and Yes (positive) right, the same size; More and "A child, with a grown-up" as links; the language chip at the top of every page from here on. The guardian's and the child's pages in the same form (L3h); the child path presets Playful + Fun on the next pages.
+5. **O teu estilo / A tua visita:** two pages, the live preview card on the look page (the whole page restyles at each tap); Skip keeps the defaults and goes to Azu.
+6. **Azu's welcome:** the figure (still picture first; `MascotFigureView`) forms and waves; his line and question play from the rendered pack (word times drive the caption); two cards from opposite sides: "Guia-me · cerca de N min" (the route's length) and "Por minha conta"; no Skip.
+7. **The camera panel over the wall's photo:** appears by itself after Azu; the viewfinder demo (as the Lab's: built from what Unity has); "Ligar a câmara" → the OS request (`ICameraPermission`) → Allow: the AR session starts (`ar.start`), finding (corners) → found → the wall wakes; refused → "Sem câmara, por agora" with "Continuar com a foto" / "Abrir Definições"; "Continuar sem câmara" → the flat wall + the quiet mark "A parede numa foto · Ligar a câmara" (reopens the panel); noCam = Explore → Explore. Guia-me → the tour starts, no doors; Por minha conta → Azu's look line.
+8. **Motion:** each screen fades over the next; the panel rises first, then its parts, buttons last; the ways cards from opposite sides; all cut under Reduce Motion (`MotionRule`); stagger by `--ts-stagger`.
+
+LOOK (before tests): Start, consent, guardian, assent, More, look, visit, Azu, panel, refused, no-camera mark, finding / found × Premium light / dark, Playful light / dark × phone portrait, phone landscape, tablet portrait, tablet landscape; each button pressed; entrance frames at ≤ 60 ms; text XL on consent and look; side by side with the Lab's prints; the walk table in the report.
+
+TEST PLAN:
+- Feature per step: 1 the ported kit fixtures, `AppShellFlowTests`, `AppShellRegistryTests`, `AppShellRouterTests`, `EditorRowBindingTests`, `StartEditorTests`; 2 `ThemeUssStaleTests`, the contrast check; 3-8 the entry's PlayMode scene tests rewritten on the new order (one real-tap run Start → tour, one → no camera, one refused, one child path); `ConsentViewTests`, `ChooseViewTests`.
+- End: **one CORE**. Gates: zero failures; new tests seen red once; times per run.
+
+Stop when: 0-8 built, CORE green. **Stop order:** 0 → 1 → 2 → 4 → 3 → 7 → 5 → 6 → 8 (the live 3D Azu is out: still picture). Budget ~400 k; past it hand off 6-8.
+Out: the live 3D guide, Explore / You / Settings, the wall's chrome (M2b4), paid media. Device-only: AR after Allow on the tablet (the device session's list).
+WORKER MODEL: Opus + high. SUBAGENTS: Sonnet + medium for the kit-to-Unity test port (mechanical) and a read-only map of today's entry callers.
+Report: round-close + walk table; the ported rules and tests with counts; exact paths; one-line commit message.
+
+---
+
 ## M2b9 · Som: a mistura e os sinais (outline; its brief after M2b4's report)
 - **Goal:** one mix table (voice › scene › music bed › place beds › UI) with one ducking rule; UI sounds and cues from 1.4's rows; a call or another app's audio pauses and resumes cleanly.
 - **Replaces:** the two ducking rules and the sounds outside the cue list (`_6.15` README row 29); `Services/Runtime/Ui/Cues/UiCueService.cs` stays the cues' player.
