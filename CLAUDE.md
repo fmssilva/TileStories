@@ -14,7 +14,7 @@ Unity 6.3 AR framework for stories on tile walls + its HTML Lab prototype.
 5. Unity: one owner, one job. No compile during a run; no `get_test_job` before the end line. → `40` §4
 6. One heavy process at a time, ≥ 1.5 GB available. → `00` §3
 7. Stage explicit paths; `git commit -m "..." -- <paths>`. Never push unless the developer asks in that chat. → `__AI_Architect.md` §3
-8. Unity open: never checkout/switch branches; `git push . HEAD:master`. → `__AI_Architect.md` §3
+8. Unity open: never checkout/switch branches; `git update-ref refs/heads/master HEAD`. → `__AI_Architect.md` §3
 9. Never print, paste, log or commit a key. → `00` §3
 10. Never switch off a tool's safety check. → `50` §1
 

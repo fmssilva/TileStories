@@ -35,7 +35,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - **Only when certain:** tier green as planned, selection judged, tree clean, no worker writing these paths. Doubt → no commit, say why.
 - **Pathspec always:** `git diff --cached --name-only`, then `git commit -m "<msg>" -- <paths>`. Never `add -A`/`add .`/`commit -a`. Never stage `___todo.md`, `___oliv.md`, `__cond.md`, `IPCE/`, `report/`. Mis-staged → `git reset -- <paths>`.
 - **Message:** one line, imperative, ~50-72 chars, no step codes/trailer. Name commits by message in chat.
-- **Branches:** one per Unity block, `git checkout -b unity/<block>` (fine with Unity open). **Unity open → never checkout/switch;** gate → `git push . HEAD:master`. CRLF noise blocks a merge → `git diff --ignore-cr-at-eol`; renormalise next block. Doc/kit work → master by paths.
+- **Branches:** one per Unity block, `git checkout -b unity/<block>` (fine with Unity open). **Unity open → never checkout/switch;** gate → `git update-ref refs/heads/master HEAD` (never `git push .`: its LFS hook uploads). CRLF noise blocks a merge → `git diff --ignore-cr-at-eol`; renormalise next block. Doc/kit work → master by paths.
 - Untracked: delete only certain scratch; else ask.
 
 ## 4. Tests across rounds (`40` §3)
@@ -111,7 +111,7 @@ Report extras: <numbers>. System notes: <yes every 4-5 rounds | no>.
 - **FULL after merged blocks** (§4).
 - **Domain briefing before each Unity block** (`_6.0` §4): PT-PT page in `_7.0_Domain_Briefings/`: what the block builds; each feature as the visitor meets it + Lab scene/button + print; its Editor node id + row. His OK in the Lab first; gaps → short Lab round. Kits may come earlier.
 - **Commit by pathspec while a builder works** (§3).
-- **Never checkout with Unity open;** `git push . HEAD:master` (§3).
+- **Never checkout with Unity open;** `git update-ref refs/heads/master HEAD` (never `git push .`: its LFS hook uploads) (§3).
 - **Device build:** only the evening before a Thursday session (`device-session`).
 - **Guide voice lines:** after review, render new lines (Ryan · Duarte only), no asking; report characters. Other paid generation → ask.
 - **`___todo.md`** (his, untracked, CRLF): briefs name items; workers tick [DONE] when built, seen, tested; you verify ticks.
