@@ -474,9 +474,10 @@ var GD_CAMOFF_SVG=uiIcon("cameraOff");
 var GD_SYS={title:T("Allow the camera?","Permitir a câmara?"),allow:T("Allow","Permitir"),deny:T("Don't Allow","Não permitir"),standin:T("The phone's own request · a stand-in in the Lab","O pedido do próprio telemóvel · uma simulação no Lab"),
   back:T("Back to the app","Voltar à app"),settings:T("Settings","Definições"),access:T("Allow access to","Permitir acesso a"),camera:T("Camera","Câmara"),setin:T("The phone's Settings · a stand-in in the Lab","As Definições do telemóvel · uma simulação no Lab")};
 function gdAzuOn(){return gbAzu()}
-function gdPagesLayer(){ph.querySelectorAll(".gdpages.gd-out").forEach(function(x){x.remove()});var L=ph.querySelector(".gdpages");
+/* the one pages layer: never the fading ghost of a page that left (screen/start.js entryGhost: a run started under it painted into the ghost and vanished with it, round L3h) */
+function gdPagesLayer(){ph.querySelectorAll(".gdpages.gd-out:not(.ent-ghost)").forEach(function(x){x.remove()});var L=ph.querySelector(".gdpages:not(.ent-ghost)");
   if(!L){L=document.createElement("div");L.className="gdpages";L.setAttribute("role","dialog");L.setAttribute("aria-modal","true");ph.appendChild(L)}return L}
-function gdPagesUnpaint(){var L=ph.querySelector(".gdpages:not(.gd-out)");if(!L)return;L.classList.add("gd-out");L.removeAttribute("aria-modal");setTimeout(function(){L.remove()},motionOf("transition")!=="play"?0:220)}
+function gdPagesUnpaint(){var L=ph.querySelector(".gdpages:not(.gd-out):not(.ent-ghost)");if(!L)return;L.classList.add("gd-out");L.removeAttribute("aria-modal");setTimeout(function(){L.remove()},motionOf("transition")!=="play"?0:220)}
 /* Azu on a page: the tile it forms from, and Azu (the guide's own still: the 3D model's picture) */
 function gdPgAzu(it){if(!gdAzuOn()||it.azu==="none")return"";return'<div class="gdpg-art" data-azu="'+(motionOf("mascot")!=="play"?"still":it.azu)+'"><span class="gdpg-tile">'+TILE+'</span><span class="gdpg-azu">'+mascotStill()+'</span></div>'}
 function gdPgSys(it){return'<div class="gdpg-sys"><div class="gdpg-scrim"></div><div class="gdpg-alert" role="alertdialog" aria-label="'+esc(L(GD_SYS.title))+'"><b>'+esc(L(GD_SYS.title))+'</b><p>'+TXH(it.usage||"gd_pg_cam_usage")+'</p>'+
@@ -490,11 +491,12 @@ function gdPagePaint(anim){var Pl=G.gd.pages,n=gdPageNow();if(!Pl||!n||noDraw)re
   /* round L3g: the dots count the pages (the camera is a panel on the wall, not a page); the language chip on every page (screen/start.js) */
   var pgs=Pl.run.filter(function(x){return!/^pg_camera/.test(x)}),pi=pgs.indexOf(Pl.run[Pl.i]),panel=kind==="camera";
   var dots='<div class="gdpg-dots" role="img" aria-label="'+esc(fmt(TXT("gd_pg_dots"),pi+1,pgs.length))+'">'+(pgs.length>1&&!panel?pgs.map(function(x,i){return'<i'+(i===pi?' class="on"':i<pi?' class="done"':"")+'></i>'}).join(""):"")+'</div>';
-  var lang=panel?"":entryLangHtml();
+  /* a page whose Language chip row is Hidden (Azu's welcome: its langChip) draws none (round L3h: the row had stopped reaching the phone) */
+  var lang=panel||((kind==="hello"||kind==="custom")&&it.langChip===false)?"":entryLangHtml();
 /* round L2f: every first page stands on the entry's backdrop (screen/start.js entryBgHtml): Hello and the camera's page with a clear band, Choose with the picture faint */
   /* round L3g: the camera's panel stands on the wall itself (no backdrop, no top strip); the page before it fades away over it */
   var top=panel?"":entryBgHtml()+'<div class="gdpg-top">'+dots+lang+'</div>';if(anim&&panel&&Lr.innerHTML&&!Lr.classList.contains("gdpg-panel"))entryGhost(Lr);
-  Lr.classList.toggle("gdpg-panel",panel);Lr.classList.toggle("ent-figure",kind==="hello");Lr.classList.toggle("ent-words",kind==="choose");
+  Lr.classList.toggle("gdpg-panel",panel);ph.classList.toggle("gd-panel-up",panel);Lr.classList.toggle("ent-figure",kind==="hello");Lr.classList.toggle("ent-words",kind==="choose");
   /* Choose (screen/choose.js): its questions, Let's go and Skip; Who's exploring alone is the audiences' own screen, in the layer */
   if(kind==="choose"){var pgk=n.q&&n.q.charAt(0)==="@"?n.q.slice(1):"",qs=pgk?chsOnPage(Pl.chs,pgk):n.q?[n.q]:Pl.chs;Lr.dataset.q=qs.join(",");Lr.dataset.chpage=pgk;
     if(qs.length===1&&qs[0]==="aud"){var ha=top+"|aud|"+langNow().lang+"|"+P.profile.audience;if(!anim&&Lr._html===ha&&Lr.querySelector(".onb"))return;Lr._html=ha;Lr.innerHTML=top+'<div class="gdpg-stage"></div>';onbShow(Lr.querySelector(".gdpg-stage"));return}

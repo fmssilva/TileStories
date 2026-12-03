@@ -400,6 +400,9 @@
 .ph.ts-fmt-tablet-l .gdpages[data-page="hello"] .gdpg-ways{flex:1 1 0}
 /* the camera's panel: the wall's photo stays in view above it (the layer clear); a sheet at the foot, the demo, the words, two buttons */
 .gdpages.gdpg-panel{background:none;justify-content:flex-end}
+/* round L3h: while the camera's panel is up, the wall's pointers and the ✦ under it step away (half-hidden chips read as broken). Unity:
+   CameraPanelView hides the PointerLayer and the guide button while shown (display none), back at its close */
+.ph.gd-panel-up .mn-ptr,.ph.gd-panel-up .gbtn-wrap{visibility:hidden}
 .gdpg-panel > .gdpg-body{flex:none;margin:0 var(--ts-space-3) calc(var(--ts-space-3) + var(--ts-safe-bottom));padding:var(--ts-space-5);border-radius:var(--ts-radius-xl);background:var(--ts-sheet-open);box-shadow:var(--ts-shadow-floating)}
 .ts-style-playful .gdpg-panel > .gdpg-body{border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:0 var(--ts-lip-m) 0 0 var(--ts-shadow-hard)}
 .gdpg-panel .gdpg-mid{flex:none;padding-bottom:var(--ts-space-4)}
@@ -422,7 +425,7 @@
 .ph.ts-fmt-tablet-l .gdpg-panel .gdpg-mid{flex-direction:row;align-items:center;gap:var(--ts-space-5);text-align:left}
 .ph.ts-fmt-tablet-l .gdpg-panel .gdpg-view{width:44%;margin-bottom:0}
 .ph.ts-fmt-tablet-l .gdpg-panel .gdpg-words{flex:1 1 0;align-items:flex-start}
-.ph.ts-fmt-tablet-l .gdpg-panel .gdpg-foot{flex-direction:row;max-width:none;width:100%}
+.ph.ts-fmt-tablet-l .gdpg-panel .gdpg-foot{flex:none;flex-direction:row;max-width:none;width:100%}
 .ph.ts-fmt-tablet-l .gdpg-panel .gdpg-foot .ts-btn{flex:1 1 0}
 .ph.ts-fmt-tablet-l .gdpg-panel .gdpg-mid{flex:none}
 .ph.ts-fmt-tablet-l .gdpg-panel > .gdpg-body{padding:var(--ts-space-5);margin-bottom:calc(var(--ts-space-4) + var(--ts-safe-bottom))}

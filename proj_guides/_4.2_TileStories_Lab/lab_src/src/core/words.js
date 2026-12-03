@@ -1425,6 +1425,7 @@ var LABSTR=[["tour_promise", "gd:i:quizpromise", "The quiz promise, after the in
  ["fb_guardian_eye", "ap:feedback", "The guardian's consent: its eyebrow.", "For the grown-up", "Para o adulto", "", "Guardian · eyebrow"],
  ["fb_guardian_title", "ap:feedback", "The guardian's consent: its title.", "May your child take part?", "A criança pode participar?", "", "Guardian · title"],
  ["fb_guardian_line", "ap:feedback", "The guardian's consent: you decide, then the child is asked too.", "You decide first; then we ask the child too, in simple words.", "Decides tu primeiro; depois perguntamos também à criança, com palavras simples.", "", "Guardian · line"],
+ ["fb_guardian_why", "ap:feedback", "The guardian's consent: why this page exists ({0}: the age a visitor may say yes alone, App › Feedback › ages; study mode the study's).", "Under {0}, you decide.", "Para menores de {0} anos, és tu quem decide.", "", "Guardian · why"],
  ["fb_guardian_yes", "ap:feedback", "The guardian's yes (then the child's assent).", "I agree, as their guardian", "Concordo, como responsável", "", "Guardian · yes"],
  ["fb_assent_eye", "ap:feedback", "The child's assent: its eyebrow.", "Now you", "Agora tu", "", "Assent · eyebrow"],
  ["fb_assent_title", "ap:feedback", "The child's assent: its title, in a child's words.", "Is it OK with you?", "Concordas?", "", "Assent · title"],

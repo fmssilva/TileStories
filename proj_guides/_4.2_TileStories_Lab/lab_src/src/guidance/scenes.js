@@ -332,8 +332,9 @@ function gd8Done(r){var k=G.gd.sc8;if(k){if(G.gd.pages)gdPagesEnd("the scene end
 /* the app started as a visitor starts it (round L3g): Start hands over by itself (the scene does not wait out its hold: the launch is
    ready at once), the consent answered No (a scene measures nothing), then the first pages */
 function gd8Launch(k){gdLaunch(k);if(ui.view==="start")startGo();if(ui.fbx&&ui.fbx.consent)fbConsent("no")}
-function gd8Page(){var L=ph.querySelector(".gdpages:not(.gd-out)");return L?L.dataset.page+(L.dataset.cam?":"+L.dataset.cam:""):""}
-function gd8Tap(sel){var e=ph.querySelector(".gdpages:not(.gd-out) "+sel);return e?gsTouch(e):false}
+/* the page showing: never the ghost of the page that left (screen/start.js entryGhost, round L3h) */
+function gd8Page(){var L=ph.querySelector(".gdpages:not(.gd-out):not(.ent-ghost)");return L?L.dataset.page+(L.dataset.cam?":"+L.dataset.cam:""):""}
+function gd8Tap(sel){var e=ph.querySelector(".gdpages:not(.gd-out):not(.ent-ghost) "+sel);return e?gsTouch(e):false}
 function gd8Wait(page,ms){return gdScWait(function(){return gd8Page()===page},ms||2500)}
 var GDSCENES8=[
   {id:"gd8_first",label:"Guidance · first run: the look, the visit, Azu's welcome, the camera's panel, the wall",setup:function(){gd8Keep("start")},

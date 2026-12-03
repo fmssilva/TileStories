@@ -87,7 +87,7 @@
 /* one journey: the screen that leaves fades over the next (screen/start.js entryGhost); it takes no touch */
 .ent-ghost{z-index:calc(var(--ts-layer-dialog) + 2);pointer-events:none}
 /* the look page's live preview: a band of the wall, one marker and a place's words, in the look, the mode and the text size just picked */
-.chs-pv{position:relative;display:block;width:100%;aspect-ratio:16/7;margin-top:var(--ts-space-3);border-radius:var(--ts-radius-l);overflow:hidden;background:var(--ts-surface-2);box-shadow:var(--ts-shadow-raised),0 0 0 var(--ts-outline-width) var(--ts-outline)}
+.chs-pv{position:relative;display:block;width:100%;aspect-ratio:16/6;margin-top:var(--ts-space-3);border-radius:var(--ts-radius-l);overflow:hidden;background:var(--ts-surface-2);box-shadow:var(--ts-shadow-raised),0 0 0 var(--ts-outline-width) var(--ts-outline)}
 .chs-pv__pic{position:absolute;inset:0;background-repeat:no-repeat}
 .chs-pv__mk{position:absolute;translate:-50% -50%}
 .chs-pv__card{position:absolute;right:var(--ts-space-3);bottom:var(--ts-space-3);max-width:62%;display:flex;flex-direction:column;gap:var(--ts-space-1);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-m);background:var(--ts-sheet-open);color:var(--ts-ink);box-shadow:var(--ts-shadow-floating)}
@@ -98,13 +98,15 @@
 .chs-lede{color:var(--ts-ink-2)}
 /* the look page: the segmented answers fill their row */
 .chs .ts-seg{width:100%}
-/* a landscape phone: the preview beside the title (the height is the scarce side) */
-.ph.ts-fmt-phone-l .chs--look .chs-head{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--ts-space-4);align-items:end}
-.ph.ts-fmt-phone-l .chs--look .chs-head > :not(.chs-pv){grid-column:1}
-.ph.ts-fmt-phone-l .chs--look .chs-pv{grid-column:2;grid-row:1 / span 3;margin-top:0}
-/* the preview's size per format: never taller than the questions need (a tablet: a band of the column, centred); a landscape phone: the
+/* landscape (phone and tablet): the preview beside the title (the height is the scarce side) */
+.ph.ts-fmt-land .chs--look .chs-head{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--ts-space-4);align-items:end}
+.ph.ts-fmt-land .chs--look .chs-head > :not(.chs-pv){grid-column:1}
+.ph.ts-fmt-land .chs--look .chs-pv{grid-column:2;grid-row:1 / span 3;margin-top:0}
+/* the preview's size per format: never taller than the questions need (a portrait phone: a low band, so Playful's three questions fit; a portrait tablet: a band of the column, centred); landscape: beside the title; a landscape phone: the
    place's name alone on it */
 .ph.ts-fmt-wide .chs-pv{width:min(100%,calc(var(--ts-fmt-search) * 1.15));align-self:center}
-.ph.ts-fmt-phone-l .chs--look .chs-pv{aspect-ratio:16/9;align-self:center}
+.ph:not(.ts-fmt-wide):not(.ts-fmt-land) .chs-pv{aspect-ratio:16/5}
+.ph.ts-fmt-land .chs--look .chs-pv{aspect-ratio:16/9;align-self:center}
 .ph.ts-fmt-phone-l .chs-pv__l{display:none}
-.ph.ts-fmt-phone-l .chs-pv__card{right:var(--ts-space-2);bottom:var(--ts-space-2);padding:var(--ts-space-1) var(--ts-space-2)}
+.ph.ts-fmt-phone-l .chs-pv__card{right:var(--ts-space-2);bottom:var(--ts-space-2);max-width:72%;padding:var(--ts-space-1) var(--ts-space-2)}
+.ph.ts-fmt-phone-l .chs-pv__t{font-size:var(--ts-size-caption)}

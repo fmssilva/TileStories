@@ -20,6 +20,7 @@
 //               with its class, pacing, owner node and Unity owner; a system notice holds every offer back, a safety notice beats it,
 //               one at a time, the visitor's own answer holds them; the burst's order (notice, ask, look, time offer); the dock orders
 //               its notices by class and priority; OFFER_PACE, sgPace and SYS_ORDER are gone.
+// [instruments] (round L3h: a child's visit: the guardian's why line, Playful and Fun preselected after the child's yes)
 // [instruments] the study (services/study-plan.js, services/study.js, feedback/feedback.js): without consent nothing is written and every
 //               feature works; a child's path (the guardian's consent, then the child's assent) by real taps; the readable session id
 //               and the version in Help and about; one event of each declared M2a kind read back from the session's file; Adaptive Off
@@ -258,12 +259,16 @@ const { chromium, labUrl } = require('./pw');
   await R(light + 'forgetVisitor();LAB.study.adapt=true;studyAdapt(false);P.fb.consent=null;fbConsentShow();renderPhone(true);""'); await W(300);
   await p.click('#ph .fb-consent [data-fbconsent="child"]'); await W(250);
   const g1 = await J('(ph.querySelector(".fb-consent")||{dataset:{}}).dataset.fbstep');
+  const why = await J('[(ph.querySelector(".fb-consent .fb-consent__why")||{}).textContent,langNow().lang,D.app.feedback.study,P.profile.style,P.profile.audience]');
   await p.click('#ph .fb-consent [data-fbconsent="guardian"]'); await W(250);
   const g2 = await J('(ph.querySelector(".fb-consent")||{dataset:{}}).dataset.fbstep');
   await p.click('#ph .fb-consent [data-fbconsent="assent"]'); await W(400);
   const ch = await J('({c:P.fb.consent,who:P.fb.who,id:P.fb.session,okid:studyIdOk(P.fb.session),ev:studyEvents().map(function(e){return e.feature+"."+e.ev+":"+(e.what||"")+":"+(e.adapt||"")})})');
   ok('[instruments] a child: A child, with a grown-up -> the guardian\'s consent -> the child\'s assent -> yes, as "guardian + assent"; a readable session id (AAA-AAA)',
     g1 === 'guardian' && g2 === 'assent' && ch.c === 'yes' && ch.who === 'guardian + assent' && ch.okid, { g1, g2, ch });
+  const kid = await J('[P.profile.style,P.profile.audience]');
+  ok('[instruments] a child\'s visit (round L3h): the guardian\'s page says why it is there (“Under 13, you decide.”, the age from App › Feedback); after the child\'s yes the look and the visit start on Playful and Fun (their defaults)',
+    why[0] === 'Under 13, you decide.' && why[1] === 'en' && !why[2] && why[3] !== 'playful' && kid[0] === 'playful' && kid[1] === 'fun', { why, kid });
   ok('[instruments] the session\'s start in its file: the consent, then the profile with Adaptive Off and the condition',
     /^app\.consent:yes · guardian \+ assent/.test(ch.ev[0] || '') && /^session\.start:.*:off$/.test(ch.ev[1] || ''), ch.ev.slice(0, 3));
   await R('openOverlay("settings");renderPhone(true);""'); await W(300);
@@ -363,6 +368,22 @@ const { chromium, labUrl } = require('./pw');
   await R(BASEP + '""');
   tsec('path');
 
+  // ---------- [fixes] round L3h, the kit worker's F18-F21: the camera's panel run again, by real taps ----------
+  const fxTap = async sel => { const r = await p.click('#ph .gdpages:not(.gd-out) ' + sel, { timeout: 2500 }).then(() => true, () => false); await W(250); return r; };
+  const fxAgain = (x) => R(light + 'D.app.start.on=false;D.app.main.noCam="flat";G.gd.camLater=false;LAB.ar.dev="tracking";' + (x || '') + 'G.gd.camPerm="ask";gdCamAgain("t15q");renderPhone(false);""');
+  await fxAgain(); await fxTap('[data-gdpg="camera"]'); await fxTap('[data-gdpg="sys:deny"]'); await fxTap('[data-gdpg="settings"]'); await fxTap('[data-gdpg="switch"]'); const f18t = await fxTap('[data-gdpg="back"]');
+  const f18 = await J('[!G.gd.pages,G.gd.camPerm,LAB.ar.dev]');
+  ok('[fixes] F18: the camera allowed later in the phone\'s Settings (refused, Open Settings, the switch, Back): the AR session starts (finding the wall)', f18t && f18[0] && f18[1] === 'allowed' && f18[2] === 'finding', [f18t, f18]);
+  await fxAgain('D.app.main.noCam="explore";'); const f19t = await fxTap('[data-gdpg="later"]'); await W(200);
+  const f19 = await J('[!G.gd.pages,ui.view,G.gd.camLater]');
+  ok('[fixes] F19: Continue without camera with App › 1.3.4 › Without the camera = Explore ends on Explore (as Continue with the photo)', f19t && f19[0] && f19[1] === 'explore' && f19[2] === true, [f19t, f19]);
+  await fxAgain('P.gdVisitor.pages={at:gdNow(),visit:P.gdVisitor.visits,how:false,skipped:true,entry:"guided"};'); const f20t = await fxTap('[data-gdpg="later"]');
+  const f20 = await J('[!G.gd.pages,(P.gdVisitor.pages||{}).entry,(P.gdVisitor.pages||{}).skipped,(P.gdVisitor.pages||{}).camLater]');
+  ok('[fixes] F20: the camera\'s panel run again keeps the earlier answers (Azu\'s welcome\'s Guide me, Skip)', f20t && f20[0] && f20[1] === 'guided' && f20[2] === true, [f20t, f20]);
+  await R('G.gd.camLater=false;gdLaunch("later");""'); await W(400);
+  const f21 = await J('[G.gd.camLater,!G.gd.pages,G.gd.camPerm,arNow(),!!ph.querySelector(\'.ar-hint--nocam [data-ar="cam"]\')]');
+  ok('[fixes] F21: Continue without camera is remembered with the visitor\'s pages: a later launch keeps the wall\'s photo and its Turn on the camera mark, no panel (a first run asks again)', f20[3] === true && f21[0] === true && f21[1] && f21[3] === 'nocam' && f21[4], [f20, f21]);
+  await R(light + 'G.gd.camLater=false;if(P.gdVisitor.pages)P.gdVisitor.pages.camLater=false;LAB.ar.dev="tracking";renderPhone(false);""');
   ok('no page error', errs.length === 0, errs.slice(0, 5));
   } catch (e) { fails++; console.log('FAIL the run finished: ' + e.message) }
   await b.close();

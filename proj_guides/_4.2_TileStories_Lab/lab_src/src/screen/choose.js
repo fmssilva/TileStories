@@ -104,6 +104,10 @@ ph.addEventListener("click",function(e){var qa=e.target.closest&&e.target.closes
   if(k==="length")say(TXT("depth_pick_"+v),function(){},function(){},{owner:"screen/choose"})},true);
 /* Let's go on a page that asked Who's exploring: the audience is answered (the default stands when the visitor picked none) */
 function chooseDone(n){if(!n||!n.it||n.it.page!=="choose")return;var qs=n.q?(n.q.charAt(0)==="@"?chsOnPage(chooseQs(),n.q.slice(1)):[n.q]):chooseQs();if(qs.indexOf("aud")>=0)P.profile.asked=true}
+/* a child's visit (round L3h): the guardian's and the child's yes preselect Playful (the look page) and Fun (the visit page); nothing
+   locked, an adult's yes keeps the app's defaults. Unity: ConsentRule's ChildPath sets the entry's profile defaults before ChooseView */
+on("fb.consent",function(v){if(v!=="yes"||P.fb.who!=="guardian + assent")return;setProfile("style","playful","settings");setProfile("audience","fun","settings");
+  if(typeof gdLog==="function")gdLog("event","a child's visit: Playful and Fun preselected");renderAll(true);if(G.gd.pages)gdPagePaint(false)});
 /* the self-test's signature: Choose as drawn for the bar's options (its questions, its layout's run) */
 on("modelSig.before",function(cx){if(!sigWant(/^@D\.app\.onboarding\.(ask(Style|Mode|Text|Lang|Length|Interests)|quick|layout|questions)/))return;var q=chooseQs(true);cx.choose=chooseRun(true).join()+chooseHtml(q)+CHS_PAGES.map(function(x){return chooseHtml(chsOnPage(q,x),x)}).join("")});
 on("modelSig.sig",function(s,cx){return s+(cx.choose||"")});

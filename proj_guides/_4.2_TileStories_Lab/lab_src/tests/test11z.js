@@ -42,7 +42,7 @@ const { chromium, labUrl } = require('./pw');
   const drag = async (bb, f, y) => { await p.mouse.move(bb.x + bb.width * 0.5, bb.y + bb.height * (y || 0.6)); await p.mouse.down(); await p.mouse.move(bb.x + bb.width * f, bb.y + bb.height * (y || 0.6), { steps: 8 }); await p.mouse.up(); await W(250) };
   const swipe = async (bb, dir) => { const y = bb.y + bb.height * 0.5; await p.mouse.move(bb.x + bb.width * (dir > 0 ? 0.8 : 0.2), y); await p.mouse.down(); await p.mouse.move(bb.x + bb.width * (dir > 0 ? 0.2 : 0.8), y, { steps: 8 }); await p.mouse.up(); await W(900) };
   const click = async sel => { const bb = await see('#ph ' + sel); if (!bb) return false; await p.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2); return true };
-  const home = () => R('if(G.gd.pages)gdPagesEnd("test",false);if(ui.tap)tapClose();closeOverlays();ui.compare=null;ui.gallery=null;setWall("lisbon");goScreen("main",{stop:"closed",reset:true});renderPhone(false);""');
+  const home = () => R('if(G.gd.pages)gdPagesEnd("test",false);if(ui.fbx&&ui.fbx.consent)fbConsent("no");G.gd.camPerm="allowed";G.gd.camLater=false;if(ui.tap)tapClose();closeOverlays();ui.compare=null;ui.gallery=null;setWall("lisbon");goScreen("main",{stop:"closed",reset:true});renderPhone(false);""');
   const card = () => R('if(ui.tap)tapClose();closeOverlays();goScreen("main",{stop:"full",reset:true});renderPhone(false);""');
   const BA = 'D.poi.card.filter(function(b){return b.kind==="before_after"})[0]';
 

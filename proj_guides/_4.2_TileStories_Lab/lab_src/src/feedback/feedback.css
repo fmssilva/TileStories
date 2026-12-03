@@ -91,3 +91,13 @@
 .fb-consent__ai{margin:0;color:var(--ts-ink-2);font:400 calc(var(--ts-size-caption) * var(--ts-fmt-type))/1.4 var(--ts-font-body)}
 .ph.ts-fmt-phone-l .fb-consent__g .fb-consent__lines{font-size:var(--ts-size-caption)}
 .ph.ts-fmt-phone-l .fb-consent__gs{gap:var(--ts-space-3);margin-top:0}
+/* a landscape phone (round L3h): the height is the scarce side: the page's eyebrow and the lists' icons step out (the lists' coloured heads say which is which) and the lists sit tighter, so the small print stays
+   on the screen in Playful too */
+.ph.ts-fmt-phone-l .fb-consent .fb-page__words > .ts-type--eyebrow{display:none}
+.ph.ts-fmt-phone-l .fb-consent__g .fb-consent__lines{line-height:1.25}
+.ph.ts-fmt-phone-l .fb-consent__g .fb-consent__ic{display:none}
+/* a portrait phone (round L3h): the lists' icons a step smaller and the words a step closer, so study mode's extra line keeps the small print
+   on the screen (the tablets keep theirs: .ts-fmt-wide above) */
+.ph:not(.ts-fmt-wide):not(.ts-fmt-land) .fb-consent__g .fb-consent__ic{width:var(--ts-space-5);height:var(--ts-space-5)}
+.ph:not(.ts-fmt-wide):not(.ts-fmt-land) .fb-consent__g .fb-consent__ic .ts-icon{width:calc(var(--ts-icon-size) * .6);height:calc(var(--ts-icon-size) * .6)}
+.ph:not(.ts-fmt-wide):not(.ts-fmt-land) .fb-consent .fb-page__words{gap:var(--ts-space-2)}

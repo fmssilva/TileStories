@@ -40,7 +40,7 @@ const { chromium, labUrl } = require('./pw');
   await R('P.gdVisitor&&(P.gdVisitor.prefs.tips="off");if(typeof gdStop==="function")gdStop("test");D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;""');
   const prof = (style, mode) => R(`P.profile.style="${style}";P.profile.mode="${mode}";emit("profileChanged","test");renderAll(true);""`);
   const click = async sel => { const lc = p.locator('#ph ' + sel).first(); if (!(await lc.count())) return false; await lc.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {}); const bx = await lc.boundingBox({ timeout: 3000 }).catch(() => null); if (!bx) return false; await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); return true };
-  const home = () => R('if(G.gd.pages)gdPagesEnd("test",false);if(ui.tap)tapClose();stateHide();closeOverlays();findReset();LAB.noCamera=false;camTurn(0,0,0);setWall("lisbon");goScreen("main",{stop:"closed",reset:true});renderPhone(false);""');
+  const home = () => R('if(G.gd.pages)gdPagesEnd("test",false);G.gd.camPerm="allowed";G.gd.camLater=false;if(ui.fbx&&ui.fbx.consent)fbConsent("no");if(ui.tap)tapClose();stateHide();closeOverlays();findReset();LAB.noCamera=false;camTurn(0,0,0);setWall("lisbon");goScreen("main",{stop:"closed",reset:true});renderPhone(false);""');
   const page = () => R('var L=ph.querySelector(".gdpages:not(.gd-out)");L?L.dataset.page+(L.dataset.cam?":"+L.dataset.cam:""):""');
   const fresh = () => R('if(G.gd.pages)gdPagesEnd("test",false);gdResetVisitor();G.gd.camPerm="allowed";P.profile=profileDefaults();D.app.start.on=true;D.app.onboarding.askAudience="start";D.app.onboarding.askStyle=true;D.app.onboarding.askLength="start";D.app.onboarding.askInterests="start";D.app.onboarding.layout="one";""');
 

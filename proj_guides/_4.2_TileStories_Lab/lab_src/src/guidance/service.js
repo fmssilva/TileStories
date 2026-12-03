@@ -410,6 +410,8 @@ function gdLaunch(kind){if(noDraw)return false;var later=kind==="later",killed=!
   if(later&&!P.gdVisitor.pages&&!killed){P.gdVisitor.pages={at:gdNow(),visit:P.gdVisitor.visits,how:false,skipped:false,earlier:true}}
   gdVisitStart(later,later?"a later launch":"Start the app: a first run");
   var first=!P.gdVisitor.pages;if(!later){G.gd.camPerm="ask";G.gd.camLater=false}
+  /* (round L3h, F21) a later launch keeps Continue without camera from the visitor's pages memory: the wall's photo and its mark, no panel */
+  else if(P.gdVisitor.pages&&P.gdVisitor.pages.camLater&&G.gd.camPerm!=="allowed")G.gd.camLater=true;
   /* a first run: the audience not yet asked (Who's exploring asks again where it is asked), a new visitor's audience and visit length */
   if(first){var nv=profileDefaults();P.profile.asked=false;P.profile.audience=nv.audience;P.profile.length=nv.length}
   /* Start first (screen/start.js, App › 1.3 › Start), then the pages or the wall */
@@ -449,15 +451,17 @@ function gdPagesSkip(){var Pl=G.gd.pages;if(!Pl)return;var n=gdPageNow();Pl.skip
 function gdCamAsk(){var Pl=G.gd.pages;if(!Pl)return;Pl.cam="prompt";if(!Pl.preview)gdLog("event","the camera: the phone's own request");gdPagePaint(false)}
 function gdCamAnswer(ok){var Pl=G.gd.pages;if(!Pl)return;G.gd.camPerm=ok?"allowed":"denied";
   if(!Pl.preview)gdLog("event",ok?"the camera allowed: the AR session starts (finding the wall)":"the camera refused: the panel says so, Continue with the photo or Open Settings");
-  if(ok){G.gd.camLater=false;gdPagesNext();if(typeof arStartSession==="function")arStartSession();return}Pl.cam="refused";gdPagePaint(true)}
+  if(ok){G.gd.camLater=false;if(P.gdVisitor.pages)P.gdVisitor.pages.camLater=false;gdPagesNext();if(typeof arStartSession==="function")arStartSession();return}Pl.cam="refused";gdPagePaint(true)}
 /* Continue without camera (round L3g): the wall's photo, the camera asked later (the wall's mark Turn on the camera, Explore's first row) */
-function gdCamLater(){var Pl=G.gd.pages;if(!Pl)return;G.gd.camLater=true;if(!Pl.preview)gdLog("event","the camera: Continue without camera (the wall's photo; its mark offers the camera)");gdPagesNext()}
+function gdCamLater(){var Pl=G.gd.pages;if(!Pl)return;G.gd.camLater=true;if(!Pl.preview)gdLog("event","the camera: Continue without camera (the wall's photo; its mark offers the camera)");var xp=D.app.main.noCam==="explore";gdPagesNext();
+  /* (round L3h, F19) Without the camera = Explore: the run ends on Explore, as Continue with the photo does */
+  if(xp&&!G.gd.pages&&!Pl.preview){goScreen("explore",{stop:"closed",reset:true});renderPhone(false)}}
 /* the camera's panel again (the wall's mark, Explore's row): over the wall, as on the first run (the camera asked again) */
 function gdCamAgain(why){var it=D.guidance.items.pg_camera;G.gd.camLater=false;if(G.gd.camPerm!=="allowed")G.gd.camPerm="ask";closeOverlays();goScreen("main",{stop:"closed",reset:true});renderPhone(false);
   gdLog("event",(why||"Turn on the camera")+": the camera's panel again");return gdPagesStart([it&&it.on!==false?"pg_camera":"pg_camera:direct"])}
 function gdCamSettings(){var Pl=G.gd.pages;if(!Pl)return;Pl.cam="settings";gdPagePaint(true)}
 function gdCamSwitch(){var Pl=G.gd.pages;if(!Pl)return;G.gd.camPerm=G.gd.camPerm==="allowed"?"denied":"allowed";gdPagePaint(false)}
-function gdCamBack(){var Pl=G.gd.pages;if(!Pl)return;if(G.gd.camPerm==="allowed"){if(!Pl.preview)gdLog("event","the camera allowed in Settings: back to the app");gdPagesNext();return}Pl.cam="refused";gdPagePaint(true)}
+function gdCamBack(){var Pl=G.gd.pages;if(!Pl)return;if(G.gd.camPerm==="allowed"){if(!Pl.preview)gdLog("event","the camera allowed in Settings: back to the app (the AR session starts)");G.gd.camLater=false;if(P.gdVisitor.pages)P.gdVisitor.pages.camLater=false;gdPagesNext();if(typeof arStartSession==="function")arStartSession();return}Pl.cam="refused";gdPagePaint(true)}
 /* refused, Continue with the photo (round L3g): the pages end on the wall's photo, or on Explore when App › 1.3.4 › Without the camera says so */
 function gdCamOffGo(){var Pl=G.gd.pages;if(!Pl)return;var xp=D.app.main.noCam==="explore";if(!Pl.preview)gdLog("event","the camera refused: "+(xp?"Explore without the camera":"the wall's photo"));
   gdPagesEnd("the camera refused",!Pl.preview);goScreen(xp?"explore":"main",{stop:"closed",reset:true});renderPhone(false)}
@@ -469,9 +473,11 @@ function gdCamRetry(){var Pl=G.gd.pages;if(!Pl)return;Pl.cam="prompt";gdPagePain
 /* the wall arrives (round L3d): as the pages leave, the wall's chrome comes in by its parts, each from its own side (screen/main.css
    .wall-enter: the search from above, the bar from below, the pointers fading, Azu popping); cut under Reduce Motion */
 function gdWallEnter(){if(motionOf("transition")!=="play"||ui.view!=="main")return;ph.classList.add("wall-enter");setTimeout(function(){ph.classList.remove("wall-enter")},motionMs("slow")*3)}
-function gdPagesEnd(why,done){var Pl=G.gd.pages;if(!Pl)return;G.gd.pages=null;gdPagesUnpaint();if(ui.view==="main"&&typeof mainPaint==="function")mainPaint();if(done)gdWallEnter();
+function gdPagesEnd(why,done){var Pl=G.gd.pages;if(!Pl)return;G.gd.pages=null;gdPagesUnpaint();ph.classList.remove("gd-panel-up");if(ui.view==="main"&&typeof mainPaint==="function")mainPaint();if(done)gdWallEnter();
   if(!done||Pl.preview){if(!Pl.preview)gdLog("event","the first pages closed: "+why);return}gdPagesDone(Pl,why)}
-function gdPagesDone(Pl,why){var V=P.gdVisitor,now=gdNow();V.pages={at:now,visit:V.visits,how:!!Pl.how,skipped:!!Pl.skipped,entry:Pl.entry||""};V.visit.pages=true;
+/* (round L3h, F20) a run of the camera's panel alone (gdCamAgain) keeps the earlier answers: Azu's welcome's way in, Show me how, Skip;
+   (F21) Continue without camera is remembered for a later launch */
+function gdPagesDone(Pl,why){var V=P.gdVisitor,now=gdNow(),O=V.pages||{};V.pages={at:now,visit:V.visits,how:!!(Pl.how||O.how),skipped:!!(Pl.skipped||O.skipped),entry:Pl.entry||O.entry||"",camLater:!!G.gd.camLater};V.visit.pages=true;
   /* asked at the app's start and its page Off, or never reached: no question on the first card either */
   if(D.app.onboarding.askAudience==="start"&&!P.profile.asked)P.profile.asked=true;
   gdLog("event","the first pages ended ("+why+"): the wall, "+(Pl.how?"How to use the card's bubble":"the Opening message's short line"));

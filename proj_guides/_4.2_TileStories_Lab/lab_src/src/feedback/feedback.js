@@ -84,7 +84,7 @@ function fbConsentDraw(){var el=ph.querySelector(".fb-consent:not(.fb-out)");if(
 /* the guardian's consent, then the child's assent: the same page, its own words */
 function fbConsentChildHtml(st){var g=st==="guardian",lines=g?(fbStudyOn()?["fb_consent_study_l0"]:[]).concat(["fb_guardian_line"]):["fb_assent_l1","fb_assent_l2","fb_assent_l3"];
   return fbPageHtml({hook:"fb-consent",attrs:' data-fbstep="'+st+'"',eyebrow:TXT(g?"fb_guardian_eye":"fb_assent_eye"),title:TXT(g?"fb_guardian_title":"fb_assent_title"),
-    html:fbLinesHtml(lines,lines.map(function(k){return TXT(k)}))+(g?fbListsHtml():""),
+    html:(g?'<p class="fb-consent__age fb-consent__why">'+esc(fmt(TXT("fb_guardian_why"),fmtNum(fbConsentAge())))+'</p>':"")+fbLinesHtml(lines,lines.map(function(k){return TXT(k)}))+(g?fbListsHtml():""),
     foot:fbYesNo(g?"fb_consent_no":"fb_assent_no",g?"fb_guardian_yes":"fb_assent_yes",g?"guardian":"assent")})}
 /* the privacy sheet (the consent's More, Settings › Help and about › Privacy): the details, where things go, the camera's line and the
    yes as a switch (the visitor changes their answer at any time: Off stops the counting, On starts it with a new anonymous session) */
